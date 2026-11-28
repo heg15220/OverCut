@@ -506,6 +506,12 @@ export const garageShot = (focus) => {
  * SIGHT_EVERY frames that the tower still sees the car - after two failed
  * checks it cuts to another tower that does, or to the helicopter.
  *
+ * Shot length (RF-3D-04; broadcast.json zonesPolicy): `dt` is wall-clock. A fixed tower is held
+ * past its zone until it has been on air minShotSec (car within holdMaxM, still in sight), and the
+ * helicopter the TV falls back on minFallbackSec before a tower is tried again (`state.shotSec`).
+ * With `state.simDt` (race seconds this frame) at fastForward.enterX× or more the TV flies the
+ * helicopter instead of towers, until the rate falls under exitX×.
+ *
  * TV extras (CAM-2): `state.seed` the race seed for the zone draw, `focus.lap` (else the whole
  * part of `focus.share`), `focus.rival` { x, z } to frame a pair. `state.lockCam` (CAM-3, a
  * replay angle) holds that rig camera whatever the car does. The TV shot also returns
@@ -614,12 +620,35 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
   };
   // No tower sees a car under a roof; otherwise one ray march over the height grid.
   const clear = (cam) => !field || (!covered && (isMoving(cam) || field.sight(camPos(cam), target)));
+  // Shot length (zonesPolicy.minShotSec, wall-clock: RF-3D-04): a fixed tower stays on air past the
+  // end of its zone until the shot has lasted that long, while the car is within holdMaxM of it and
+  // in sight; at ×4-×16 the zones go by in fractions of a second and every one used to be a cut.
+  state.shotSec = (Number.isFinite(state.shotSec) ? state.shotSec : 0) + Math.max(0, Number.isFinite(dt) ? dt : 0);
+  const held = (cam) => Boolean(cam) && !isMoving(cam) && state.shotSec < ZONES.minShotSec && Math.hypot(cam.x - focus.x, cam.z - focus.z) < ZONES.holdMaxM;
+  // Fast-forward (zonesPolicy.fastForward, RF-3D-04, RF-CMD-04): from enterX race seconds per wall
+  // second no tower can hold the car minShotSec, so the TV flies the helicopter until the rate falls
+  // under exitX (hysteresis on an eased rate: no swapping at the threshold).
+  const ff = ZONES.fastForward;
+  const rate = dt > 0 && Number.isFinite(state.simDt) ? state.simDt / dt : 1;
+  state.ffRate = Number.isFinite(state.ffRate) ? state.ffRate + (rate - state.ffRate) * Math.min(1, Math.max(0, dt) / ff.easeSec) : rate;
+  const wasFast = Boolean(state.fastForward);
+  state.fastForward = !state.lockCam && state.ffRate >= (wasFast ? ff.exitX : ff.enterX);
+  if (state.fastForward) {
+    const shot = covered ? chaseShot() : heliShot(car, dir, y0, field, abs, focus, state, dt, "tvFast");
+    if (!wasFast || state.fallbackCovered !== covered) shot.snap = true;
+    if (!wasFast) state.shotSec = 0;
+    state.fallbackCovered = covered;
+    state.fallback = true;
+    state.tvCam = null;
+    return shot;
+  }
   let current = null;
   if (state.lockCam) {
     // A replay angle (CAM-3): this tower and no other, wherever the car goes.
     current = state.lockCam;
     state.fallback = false;
     state.cut = state.tvCam !== current;
+    if (state.cut) state.shotSec = 0;
     state.tvCam = current;
   } else if (real) {
     state.tick = (state.tick || 0) + 1;
@@ -628,7 +657,7 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
       if (!inSpan(share, cam.from, cam.to)) state.skip.delete(cam);
     });
     const kept = state.tvCam;
-    if (kept && !state.skip.has(kept) && (inSpan(share, kept.from, kept.to) || (state.tvLoose && Math.hypot(kept.x - focus.x, kept.z - focus.z) < ZONES.looseRadiusM))) current = kept;
+    if (kept && !state.skip.has(kept) && (inSpan(share, kept.from, kept.to) || (state.tvLoose && Math.hypot(kept.x - focus.x, kept.z - focus.z) < ZONES.looseRadiusM) || held(kept))) current = kept;
     // The occlusion check - one ray march over the height grid - a few frames apart.
     if (current && field && (!isMoving(current) || covered) && state.tick % SIGHT_EVERY === 0) {
       state.hidden = clear(current) ? 0 : (state.hidden || 0) + 1;
@@ -638,7 +667,9 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
         current = null;
       }
     }
-    if (!current && (!state.fallback || state.tick % SIGHT_EVERY === 0)) {
+    // Back from the helicopter only once it has been on air minFallbackSec: a tower seen and lost
+    // every few frames swapped tower and helicopter several times a second.
+    if (!current && (!state.fallback || (state.tick % SIGHT_EVERY === 0 && state.shotSec >= ZONES.minFallbackSec))) {
       const covering = choose(rig.filter((cam) => inSpan(share, cam.from, cam.to))).filter((cam) => !state.skip.has(cam));
       current = covering.find(clear) || null;
       state.tvLoose = false;
@@ -652,6 +683,7 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
         state.tvLoose = Boolean(current);
       }
       state.cut = current !== state.tvCam || Boolean(state.fallback);
+      if (state.cut && current) state.shotSec = 0;
       state.tvCam = current;
       state.hidden = 0;
     }
@@ -659,13 +691,14 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
       // No tower sees the car: the helicopter takes the shot until one does (the chase camera under cover).
       const shot = covered ? chaseShot() : heliShot(car, dir, y0, field, abs, focus, state, dt, "tv");
       shot.snap = !state.fallback || state.fallbackCovered !== covered;
+      if (!state.fallback) state.shotSec = 0;
       state.fallbackCovered = covered;
       state.fallback = true;
       return shot;
     }
     state.fallback = false;
   } else {
-    current = state.tvCam && inSpan(share, state.tvCam.from, state.tvCam.to) ? state.tvCam : null;
+    current = state.tvCam && (inSpan(share, state.tvCam.from, state.tvCam.to) || held(state.tvCam)) ? state.tvCam : null;
     if (!current) {
       current = choose(rig.filter((cam) => inSpan(share, cam.from, cam.to)))[0];
       if (!current) {
@@ -679,6 +712,7 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
       }
       state.tvCam = current;
       state.cut = true;
+      state.shotSec = 0;
     }
     if (!current) return { pos: car.clone().add(v3(0, 40, 40)), look: car, fov: 50 };
   }

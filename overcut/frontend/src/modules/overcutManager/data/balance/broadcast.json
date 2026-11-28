@@ -114,6 +114,11 @@
       "line": ["grandstand", "cable", "passPan"]
     },
     "looseRadiusM": 260,
+    "minShotSec": 3.5,
+    "holdMaxM": 320,
+    "minFallbackSec": 2.5,
+    "fastForward": {"enterX": 3.5, "exitX": 2.5, "easeSec": 0.5, "note": "RF-3D-04, RF-CMD-04, NV, diseño propio: a partir de enterX segundos de carrera por segundo real (×4 y más) un coche a 70-80 m/s sale de holdMaxM de una torre en menos de minShotSec, así que la TV vuela el helicóptero hasta bajar de exitX; histéresis sobre el ritmo suavizado en easeSec."},
+    "shotHoldNote": "RF-3D-04, NV, diseño propio: un plano de torre fija dura al menos minShotSec de reloj real aunque el coche haya salido de su zona (mientras siga a menos de holdMaxM y a la vista); el helicóptero de respaldo se mantiene minFallbackSec antes de volver a probar una torre. Las zonas cortan por posición y a ×4-×16 pasaban en décimas de segundo: cada una era un corte. 3,5 s es el orden de un plano de TV en directo (cameras.md §2: 18-24 planos en una vuelta de ~93 s a 1x); holdMaxM por encima de looseRadiusM para que el coche no se pierda del cuadro.",
     "nearRadiusM": 400,
     "circuits": {
       "shanghai-1": {

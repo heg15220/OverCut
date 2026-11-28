@@ -326,6 +326,21 @@
         },
         "looseRadiusM": {"type": "number", "exclusiveMinimum": 0, "maximum": 2000},
         "nearRadiusM": {"type": "number", "exclusiveMinimum": 0, "maximum": 5000},
+        "minShotSec": {"type": "number", "minimum": 0, "maximum": 30},
+        "holdMaxM": {"type": "number", "exclusiveMinimum": 0, "maximum": 2000},
+        "minFallbackSec": {"type": "number", "minimum": 0, "maximum": 30},
+        "fastForward": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enterX", "exitX", "easeSec"],
+          "properties": {
+            "enterX": {"type": "number", "minimum": 1, "maximum": 64},
+            "exitX": {"type": "number", "minimum": 1, "maximum": 64},
+            "easeSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 10},
+            "note": {"$ref": "#/definitions/text"}
+          }
+        },
+        "shotHoldNote": {"$ref": "#/definitions/text"},
         "circuits": {
           "type": "object",
           "propertyNames": {"pattern": "^[a-z0-9-]+$"},

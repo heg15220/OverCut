@@ -153,9 +153,74 @@ describe("cameras on a real circuit (RF-3D-03, RF-3D-04)", () => {
     expect(state.fallback).toBe(true);
     expect(shot.fov).toBeCloseTo(heliGeometry().vfov, 9);
     open = true;
-    for (let i = 0; i < SIGHT_EVERY; i += 1) shot = frame("tv", focus, circuit, rig, state, 0.016, { heightAt, field: live });
+    // RF-3D-04: the helicopter holds minFallbackSec of wall clock before a tower is tried again.
+    const fallbackFrames = Math.floor(broadcastData.zonesPolicy.minFallbackSec / 0.016) - SIGHT_EVERY * 3;
+    for (let i = 0; i < fallbackFrames; i += 1) shot = frame("tv", focus, circuit, rig, state, 0.016, { heightAt, field: live });
+    expect(state.fallback).toBe(true);
+    for (let i = 0; i < SIGHT_EVERY * 4; i += 1) shot = frame("tv", focus, circuit, rig, state, 0.016, { heightAt, field: live });
     expect(state.fallback).toBe(false);
     expect(state.tvCam).not.toBe(tower);
+  });
+
+  it("holds a tower minShotSec of wall clock past its zone, then cuts to the zone the car is in (RF-3D-04)", () => {
+    const { minShotSec, holdMaxM } = broadcastData.zonesPolicy;
+    expect(minShotSec).toBeGreaterThanOrEqual(3);
+    expect(holdMaxM).toBeGreaterThan(broadcastData.zonesPolicy.looseRadiusM);
+    // Shanghai's plan: ~30 zones a lap. ×2 at 60 m/s: 120 m of road per wall second.
+    const china = circuitFor({ name: "Chinese Grand Prix", circuit: "shanghai" }, 2013);
+    const rig = buildZoneRig(china);
+    const L = china.length;
+    const film = (hold) => {
+      const state = { seed: 7 };
+      const shots = [];
+      let share = 0.1;
+      for (let i = 0; i < 60 * 60; i += 1) {
+        const p = poseAt(china, share % 1);
+        const before = state.tvCam;
+        if (!hold) state.shotSec = Infinity;
+        frame("tv", { x: p.x, z: p.y, heading: p.heading, speed: 60, share }, china, rig, state, 1 / 60);
+        if (state.tvCam !== before) {
+          // Why the last shot ended: the car out of holdMaxM of a fixed tower, or a moving camera.
+          const away = before ? Math.hypot(before.x - p.x, before.z - p.y) : 0;
+          if (shots.length) Object.assign(shots[shots.length - 1], { to: i / 60, away, moving: Boolean(before?.moving || before?.type === "cable") });
+          shots.push({ from: i / 60 });
+        }
+        share += 120 / 60 / L;
+      }
+      return shots.filter((shot) => shot.to !== undefined).map((shot) => ({ ...shot, length: shot.to - shot.from }));
+    };
+    const held = film(true);
+    const zoned = film(false);
+    expect(held.length).toBeGreaterThan(5);
+    // Without the hold the zones give shots under minShotSec.
+    expect(zoned.some((shot) => shot.length < minShotSec - 1 / 60)).toBe(true);
+    // With it a fixed tower stays on air minShotSec, unless the car got holdMaxM away from it first.
+    const cutShort = held.filter((shot) => shot.length < minShotSec - 1 / 60 && !shot.moving);
+    expect(cutShort.filter((shot) => shot.away < holdMaxM)).toEqual([]);
+  });
+
+  it("at fast-forward the TV flies the helicopter, with hysteresis, and cuts back to a tower (RF-3D-04, RF-CMD-04)", () => {
+    const { enterX, exitX } = broadcastData.zonesPolicy.fastForward;
+    expect(exitX).toBeLessThan(enterX);
+    const rig = buildZoneRig(circuit);
+    const state = { seed: 3 };
+    const at = (share, x) => {
+      state.simDt = x / 60;
+      const p = poseAt(circuit, share % 1);
+      return frame("tv", { x: p.x, z: p.y, heading: p.heading, speed: 80, share }, circuit, rig, state, 1 / 60);
+    };
+    let shot = at(0.1, 1);
+    expect(state.fastForward).toBe(false);
+    for (let i = 0; i < 120; i += 1) shot = at(0.1 + i * 0.001, 16);
+    expect(state.fastForward).toBe(true);
+    expect(state.fallback).toBe(true);
+    expect(shot.held).toBe(true);
+    // Between exitX and enterX it stays in the air.
+    for (let i = 0; i < 120; i += 1) shot = at(0.3 + i * 0.001, (enterX + exitX) / 2);
+    expect(state.fastForward).toBe(true);
+    for (let i = 0; i < 120; i += 1) shot = at(0.5 + i * 0.001, 1);
+    expect(state.fastForward).toBe(false);
+    expect(state.tvCam).not.toBeNull();
   });
 });
 
