@@ -1,7 +1,7 @@
 {
  "$comment": "GENERADO por tools/assets/build_assets.py: no editar a mano (SRS 4.3, RF-3D-01). Las rutas son relativas a /manager-assets/.",
  "version": 1,
- "hash": "4c884b30070898a2",
+ "hash": "dde1b39e9c68e5d5",
  "baseUrl": "/manager-assets/",
  "cars": [
   {
@@ -15824,6 +15824,54 @@
    "provenanceEvidence": [
     "Sketchfab https://sketchfab.com/3d-models/istanbul-park-ce0d64f6f3bd4d9491abb0de9ff1700f: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
     "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
+   ]
+  },
+  {
+   "circuitRef": "melbourne",
+   "layoutId": "melbourne-1",
+   "layoutRef": "albert_park",
+   "validFrom": 1996,
+   "validTo": 2019,
+   "release": "circuitos-albert-park-circuit-melbourne-2018-layout",
+   "sourceFile": "albert_park_circuit_melbourne_2018_layout.glb",
+   "file": "circuits/melbourne-1.glb",
+   "bytes": 22680020,
+   "sha256": "149af3810608b7a4",
+   "splineId": "melbourne-1",
+   "spline": "splines/melbourne-1.json",
+   "lengthM": 5300.1,
+   "realKm": 5.303,
+   "lengthError": -0.0005,
+   "deviation": {
+    "maxM": 0.1,
+    "p95M": 0.05,
+    "meanM": 0.008,
+    "measuredShare": 0.994,
+    "rawMaxM": 0.15,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (líneas pintadas), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": true,
+   "reviewApproved": true,
+   "edgeReference": "líneas pintadas",
+   "geoFit": null,
+   "start": {
+    "source": "manual",
+    "shiftM": 0,
+    "confidence": "reviewed"
+   },
+   "geoCheck": null,
+   "author": "Dave Love SketchFab",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/albert-park-circuit-melbourne-2018-layout-98baf7817404430f9caaa5cee7a1c7a7",
+   "title": "Albert Park Circuit Melbourne 2018 layout",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/albert-park-circuit-melbourne-2018-layout-98baf7817404430f9caaa5cee7a1c7a7: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+    "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
    ]
   },
   {

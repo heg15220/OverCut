@@ -140,8 +140,12 @@ primero, GTA V después); el coche de seguridad de 1996 sigue sintetizado.
 - Coches: 157 de 455 equipos en las 38 temporadas (completas 2010, 2012, 2013, 2014; sin modelos en 1995 y 1996; ver carCoverage.test.js). Casi todos tienen ruedas giratorias: para mallas
   troceadas en miles de piezas (BMW Sauber y McLaren de 2008), `normalize_car.py` ajusta el cilindro de cada neumático
   y recorta sus caras.
-- Circuitos (11): Monza, Spa, Silverstone 1999, Shanghái, Hungaroring, Interlagos, Montreal, Bahrain, Mónaco, Suzuka y
+- Circuitos (21): Monza, Spa, Silverstone 1999, Shanghái, Hungaroring, Interlagos, Montreal, Bahrain, Mónaco, Suzuka y
   Nürburgring GP.
+  - Añadidos el 2026-11-28: Albert Park 1996-2019, COTA, Sepang, Yas Marina 2009-2020, Estambul, Yeongam,
+    Hockenheim 2002-2019, Spa 1983-2002, Imola 2020-2025 y Nürburgring 1995-2001.
+  - Los 234 releases de circuitos y por qué se integra o no cada uno están en
+    `docs/manager/validation/circuits-inventory.md`.
   - Cumplen el criterio 7.2 por medición: Silverstone, Shanghái, Interlagos, Montreal, Bahrain, Mónaco, Suzuka y
     Nürburgring.
   - Monza, Spa y Hungaroring entran con revisión aprobada.

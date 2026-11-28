@@ -6,6 +6,7 @@ import z_hungaroring_3 from "./hungaroring-3/camera-zones.json";
 import z_imola_3 from "./imola-3/camera-zones.json";
 import z_interlagos_2 from "./interlagos-2/camera-zones.json";
 import z_istanbul_1 from "./istanbul-1/camera-zones.json";
+import z_melbourne_1 from "./melbourne-1/camera-zones.json";
 import z_monaco_6 from "./monaco-6/camera-zones.json";
 import z_montreal_6 from "./montreal-6/camera-zones.json";
 import z_monza_7 from "./monza-7/camera-zones.json";
@@ -28,6 +29,7 @@ const zones = {
   "imola-3": z_imola_3,
   "interlagos-2": z_interlagos_2,
   "istanbul-1": z_istanbul_1,
+  "melbourne-1": z_melbourne_1,
   "monaco-6": z_monaco_6,
   "montreal-6": z_montreal_6,
   "monza-7": z_monza_7,

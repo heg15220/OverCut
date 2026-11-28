@@ -541,6 +541,27 @@
       }
     },
     {
+      "splineId": "melbourne-1",
+      "circuitId": "melbourne",
+      "layoutRef": "albert_park",
+      "layoutId": "melbourne-1",
+      "validFrom": 1996,
+      "validTo": 2019,
+      "km": 5.303,
+      "direction": "CLOCKWISE",
+      "geoId": null,
+      "release": "circuitos-albert-park-circuit-melbourne-2018-layout",
+      "file": "albert_park_circuit_melbourne_2018_layout.glb",
+      "method": "cycle",
+      "group": "material",
+      "review": {
+        "approved": true,
+        "startNear": [10.8, 579.8],
+        "startReviewed": true,
+        "note": "Revisado el 28/11 en melbourne-1.track.png: Albert Park de 2018 (layout 1996-2019), forma correcta alrededor del lago, sentido horario. Cumple el criterio 7.2 (máx 0,10 m en el 99 %, líneas pintadas); 5.300 m (-0,1 %). Meta movida del boceto (lado del lago) a la mitad de los garajes de la recta de boxes, antes de Brabham-Jones (T1-T2). Con la meta revisada, extract_pitlane encuentra la calle junto a los garajes."
+      }
+    },
+    {
       "splineId": "austin-1",
       "circuitId": "austin",
       "layoutRef": "americas",

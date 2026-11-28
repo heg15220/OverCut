@@ -26,6 +26,7 @@ import austin1 from "../../data/circuits/austin-1/kerbs.json";
 import hockenheimring4 from "../../data/circuits/hockenheimring-4/kerbs.json";
 import imola3 from "../../data/circuits/imola-3/kerbs.json";
 import istanbul1 from "../../data/circuits/istanbul-1/kerbs.json";
+import melbourne1 from "../../data/circuits/melbourne-1/kerbs.json";
 import nurburgring3 from "../../data/circuits/nurburgring-3/kerbs.json";
 import sepang1 from "../../data/circuits/sepang-1/kerbs.json";
 import spaFrancorchamps2 from "../../data/circuits/spa-francorchamps-2/kerbs.json";
@@ -34,7 +35,7 @@ import yeongam1 from "../../data/circuits/yeongam-1/kerbs.json";
 
 /** splineId → kerbs.json. */
 export const KERB_FILES = Object.fromEntries(
-  [bahrain1, hungaroring3, interlagos2, monaco6, montreal6, monza7, nurburgring4, shanghai1, silverstone7, spaFrancorchamps4, suzuka2, austin1, hockenheimring4, imola3, istanbul1, nurburgring3, sepang1, spaFrancorchamps2, yasMarina1, yeongam1].map((data) => [data.splineId, data]),
+  [bahrain1, hungaroring3, interlagos2, monaco6, montreal6, monza7, nurburgring4, shanghai1, silverstone7, spaFrancorchamps4, suzuka2, austin1, hockenheimring4, imola3, istanbul1, melbourne1, nurburgring3, sepang1, spaFrancorchamps2, yasMarina1, yeongam1].map((data) => [data.splineId, data]),
 );
 
 const splineIdOf = (circuit) => {

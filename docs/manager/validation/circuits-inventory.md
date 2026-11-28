@@ -7,9 +7,9 @@ Fuente: `gh release list -R heg15220/f1-3d-assets` (234 releases `circuitos-*`) 
 ## Resumen
 
 - Releases de circuitos: 234. De circuitos que han albergado un GP del Mundial (o candidatos a uno): 88; el resto (146) no son de F1.
-- Integrados en esta pasada con spline aprobada o que cumple 7.2: 9.
+- Integrados en esta pasada con spline aprobada o que cumple 7.2: 10.
 - Integrados antes (sin cambios): 11.
-- Procesados sin spline aprobada (GLB generado; el motor usa el trazado procedural, RF-3D-02): 11.
+- Procesados sin spline aprobada (GLB generado; el motor usa el trazado procedural, RF-3D-02): 10.
 - Intentados sin resultado (la extracción de la spline falla; trazado procedural): 9.
 - Descartados por ser otra versión del mismo layout f1db: 37. Descartados por otros motivos: 11.
 
@@ -50,7 +50,7 @@ Una spline entra en el motor y en `manager-assets.json` solo si cumple el criter
 | `circuitos-marina-bay-street-circuit` | Descartado | marina-bay | marina-bay-1..4 | 2008-2026 | - | Tyler_Dave (ripeado), año del trazado sin identificar; no probado en esta pasada (el de SidewalkNZ cubre marina-bay-1) |
 | `circuitos-marina-bay-street-circuit-sidewalknz` | Procesado, spline sin aprobar (trazado procedural) | marina-bay | marina-bay-1 | 2008-2012 | marina-bay-1 | SidewalkNZ (F1 2010). desv. máx 3.7 m en el 30 %; Revisado el 28/11 en marina-bay-1.png: SidewalkNZ (F1 2010). El ciclo elegido tiene la forma general del trazado 2008-2012, pero la línea serpentea (se pega a bordes de acera) y solo se puede medir el 30 % de la vuelta (máx 3,7 m, p95 1,8 m): no cumple el criterio 7.2 y no se aprueba. El motor sigue con el trazado procedural (RF-3D-02). Pendiente: probar con guía del trazado real (sg-2008 es el de 2023, distinto en T16-T19). |
 | `circuitos-albert-park` | Descartado: duplicado de melbourne-1 | melbourne | melbourne-1 | 1996-2019 | - | SidewalkNZ (F1 2010); mismo layout que el de 2018 y 160 MB |
-| `circuitos-albert-park-circuit-melbourne-2018-layout` | Procesado, retirado del motor (pendiente de decisión) | melbourne | melbourne-1 | 1996-2019 | melbourne-1 | Tyler_Dave (Assetto Corsa ripeado); trazado de 2018 = layout 1996-2019 de f1db. Procesado y revisado el 28/11: forma correcta, cumple el criterio 7.2 (máx 0,10 m en el 99 %, 5.300 m), meta revisada en la recta de boxes (startNear [10,8, 579,8]) y calle de boxes encontrada. RETIRADO de assets.config.json antes del commit: con su spline cambian las carreras de Australia del golden del modo rápido (engine/raceGolden.test.js, 1994-2015), y como cumple 7.2 no basta con approved: false para dejarlo fuera del motor. Decidir si se regenera el golden (WRITE_GOLDEN=1) y se vuelve a añadir |
+| `circuitos-albert-park-circuit-melbourne-2018-layout` | Integrado (cumple 7.2) | melbourne | melbourne-1 | 1996-2019 | melbourne-1 | Tyler_Dave (Assetto Corsa ripeado); trazado de 2018 = layout 1996-2019 de f1db. Integrado tras aprobación del usuario (28/11): su spline cambia las carreras de Australia del golden del modo rápido, que se regeneró (RNF-05). desv. máx 0.1 m en el 99 % |
 | `circuitos-melbourne-circuit` | Descartado: duplicado de melbourne-1 | melbourne | melbourne-1 | 1996-2019 | - | amogusstrikesback2 (Real Racing 3); mismo layout |
 | `circuitos-race-track-australian-grand-prix-real-f1-neon` | Descartado | melbourne | - | - | - | Estilizado (neón), 0,1 MB: sin asfalto modelado |
 | `circuitos-asphalt-injection-monaco` | Descartado: duplicado de monaco-6 | monaco | - | - | - | Asphalt Injection (ripeado), trazado de juego |
@@ -295,14 +295,14 @@ Una spline entra en el motor y en `manager-assets.json` solo si cumple el criter
   probablemente Hockenheim 1988 no están a escala 1:1. `extract_spline.py` tiene `--geo-scale`, pero
   `build_assets.py` no lo pasa: es lo primero que habría que añadir para recuperarlos.
 - **Licencias.** Los tres modelos de autoría propia que se probaron (Paul Ricard, Jeddah y Jerez) tienen
-  `riskRipped: false`, pero ninguno se integra. Los 9 integrados en esta pasada son de Tyler_Dave o de SidewalkNZ
+  `riskRipped: false`, pero ninguno se integra. Los 10 integrados en esta pasada son de Tyler_Dave o de SidewalkNZ
   (`riskRipped: true`, `tools/assets/provenance.json`), así que las builds públicas no los cargan (SRS 3.3, 7.3).
 - **Tests (2026-11-28).** Con las splines nuevas, `physics.test.js` deja la vuelta física del mejor coche fuera de la
   banda de ±3 % de la pole en Catalunya 2012 (-4,1 %), Valencia 2012 (-3,4 %) y Zandvoort 2024 (+15 %). La
   anchura de Silverstone 2010 sale de 7 m (`calibratedCircuit.test.js`). Albert Park cambia las carreras de Australia del
   golden del modo rápido (`raceGolden.test.js`). No se ha tocado ninguna tolerancia. Los cuatro primeros quedan con
-  `approved: false` y Albert Park se retira de la configuración: cumple 7.2 por medición y `approved: false` no lo
-  sacaría del motor.
+  `approved: false`. Albert Park, que cumple 7.2, entra con la aprobación del usuario: el golden se regeneró con
+  `WRITE_GOLDEN=1` y solo cambian las carreras de Australia (años de la prueba 1994, 2005, 2008, 2009, 2010, 2012 y 2015).
 - **Datos derivados.** Las zonas de cámara (`tools/assets/camera_zones.mjs`) y los pianos
-  (`blender/extract_kerbs.py`) de los 9 circuitos nuevos se generan con sus scripts, porque los tests exigen uno por
+  (`blender/extract_kerbs.py`) de los 10 circuitos nuevos se generan con sus scripts, porque los tests exigen uno por
   spline calibrada. `three/audio/kerbs.js` importa los nuevos `kerbs.json`.
