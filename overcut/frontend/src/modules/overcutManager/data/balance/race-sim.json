@@ -64,8 +64,20 @@
   },
   "drs": {
     "$comment": "RF-SIM-08. Cuándo hay DRS (era, vuelta, agua, hueco de detección) lo decide rules.drsOpen con el reglamento de la temporada; aquí, lo que el DRS hace en el modo por pasos: ganancia de velocidad en la zona y bonificación en la frenada que la sigue.",
-    "speedGain": 0.03,
+    "dragCut": 0.12,
+    "dragCutSource": "S/NV: 0,12 da los 10-12 km/h que estima la FIA al final de la zona (speeds.test.js: 8-14 km/h en Monza 2012 y Baréin 2024; con 0,15 salían 15 km/h); la estimación técnica es que el coche pierde ~15 % de su resistencia total (~30 % de la del alerón trasero), estimación técnica citada en https://en.wikipedia.org/wiki/Drag_reduction_system; la FIA estima 10-12 km/h más al final de la zona (misma fuente). engine/sim/aero.js integra la velocidad con la CdA reducida desde el inicio de la zona hasta la frenada (speeds.test.js: 8-14 km/h en Monza 2012 y Baréin 2024).",
+    "closeDrop": 0.002,
+    "closeDropNote": "NV, diseño propio: la aleta se cierra en el primer tramo de tiempo en que la traza de referencia frena más de esta fracción (el piloto toca el freno); también al final de la zona.",
     "duelBonus": 0.12
+  },
+  "activeAero": {
+    "$comment": "RF-SIM-05, SRS §6.2 (2026, aero activa en lugar de DRS; engine/sim/aero.js). Modo recta (alerón delantero y trasero abiertos) para todos los coches, sin hueco de detección, en las rectas a fondo de al menos minStraightM; modo curva (la carga normal de la era, race-physics.json) en el resto. Se cierra al frenar o levantar (S: https://www.formula1.com/en/latest/article/2026-regulations-explained-all-you-need-to-know-about-f1s-new-aerodynamics.7IAt0auc32UkCEFE5ypkTB y https://www.silverstone.co.uk/news/active-aero-explained-f101-beginners-guide-f1s-aerodynamics-2026: zonas de activación designadas por la FIA, el modo vuelve a curva al frenar o levantar). La forma es neutra en el presupuesto: el tiempo de vuelta real ya lleva el modo recta.",
+    "straightDragCut": 0.3,
+    "straightDragCutNote": "NV, diseño propio: la FIA no publica cuánto baja la resistencia en modo recta; se toma el doble del DRS porque abren los dos alerones.",
+    "minStraightM": 400,
+    "minStraightNote": "NV, diseño propio: las zonas de activación reales las fija la FIA por circuito (no están en f1db); se aproximan con las rectas a fondo de la traza de al menos esta longitud.",
+    "neutralisedClosed": true,
+    "neutralisedNote": "NV, diseño propio: cerrado con SC, VSC y bandera roja y en el pit lane."
   },
   "redFlag": {
     "$comment": "WP11 de SIM-FISICA.md (RF-SIM-10): tras la bandera roja la parrilla se forma conduciendo. Los coches que ya pasaron la línea esperan parados; los demás llegan a su hueco a ritmo de coche de seguridad y la carrera se reanuda cuando todos están formados o, como mucho, lineUpTimeoutLaps vueltas de referencia después (entonces el que falte se coloca en su hueco). Antes se colocaba a todos de golpe y sus vueltas salían de 50-75 s.",

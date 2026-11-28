@@ -77,6 +77,49 @@
       "required": ["repayMaxShare", "fuelSource"],
       "properties": {"$comment": {"type": "string"}, "repayMaxShare": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2}, "fuelSource": {"$ref": "#/definitions/text"}}
     },
+    "turboBoost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["effects", "eras"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "effects": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lapPerPowerShare", "burnPerPowerShare", "riskPerPowerShare", "minRisk"],
+          "properties": {
+            "lapPerPowerShare": {"type": "number", "minimum": 0, "maximum": 1},
+            "burnPerPowerShare": {"type": "number", "minimum": 0, "maximum": 3},
+            "riskPerPowerShare": {"type": "number", "minimum": 0, "maximum": 20},
+            "minRisk": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+            "note": {"type": "string"}
+          }
+        },
+        "eras": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "popOffBar", "fuelLimitL", "levels", "source"],
+            "properties": {
+              "from": {"type": "integer", "minimum": 1977, "maximum": 1988},
+              "to": {"type": "integer", "minimum": 1977, "maximum": 1988},
+              "popOffBar": {"type": ["number", "null"], "exclusiveMinimum": 1},
+              "fuelLimitL": {"type": ["number", "null"], "exclusiveMinimum": 0},
+              "levels": {
+                "type": "object",
+                "required": ["race"],
+                "propertyNames": {"enum": ["low", "race", "high", "qualifying"]},
+                "additionalProperties": {"type": "number", "exclusiveMinimum": 0.5, "maximum": 2},
+                "properties": {"race": {"const": 1}}
+              },
+              "source": {"type": "string", "minLength": 3}
+            }
+          }
+        }
+      }
+    },
     "liftCoast": {
       "type": "object",
       "additionalProperties": false,

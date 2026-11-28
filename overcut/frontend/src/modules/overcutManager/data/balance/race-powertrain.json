@@ -40,6 +40,23 @@
     "maxShareOfStraight": 0.5,
     "searchMaxMetres": 400
   },
+  "turboBoost": {
+    "$comment": "RF-CMD-01, RF-SIM-04, RF-SIM-09 (engine/turboBoost.js, SRS §6.2): presión de turbo por coche en 1977-1988, solo en motores turbo (los 3,5 l atmosféricos de 1987-1988 no tienen). Cada nivel es la potencia relativa al reglaje de carrera ('race' = 1). La potencia mueve el tiempo de vuelta (lapPerPowerShare), el consumo (burnPerPowerShare) y el riesgo de avería (riskPerPowerShare). 'qualifying' solo en clasificación y solo donde la presión era libre (hasta 1986); la válvula de alivio (popOffBar) de 1987-1988 recorta todo nivel por encima de 'race'.",
+    "effects": {
+      "lapPerPowerShare": 0.2,
+      "burnPerPowerShare": 1.0,
+      "riskPerPowerShare": 5.0,
+      "minRisk": 0.6,
+      "note": "NV, diseño propio: lapPerPowerShare como fracción de la vuelta por fracción de potencia (en los 80 ~60 % de la vuelta a fondo, y la velocidad crece menos que la potencia); burnPerPowerShare 1 = consumo específico constante (S: física, la masa de aire y de combustible crecen con la presión de admisión); riskPerPowerShare y minRisk NV."
+    },
+    "eras": [
+      {"from": 1977, "to": 1983, "popOffBar": null, "fuelLimitL": null, "levels": {"low": 0.92, "race": 1, "high": 1.08, "qualifying": 1.3}, "source": "S: sin límite de presión ni de combustible en el reglamento (https://www.autosport.com/f1/feature/5832/f1-first-turbo-revolution); repostaje legal en 1982-83. Potencias relativas NV, diseño propio."},
+      {"from": 1984, "to": 1985, "popOffBar": null, "fuelLimitL": 220, "levels": {"low": 0.92, "race": 1, "high": 1.08, "qualifying": 1.35}, "source": "S: 220 l de combustible desde 1984 (https://www.motorsportmagazine.com/articles/single-seaters/f1/80s-month-f1-turbos-defiant-last-hurrah). Potencias relativas NV."},
+      {"from": 1986, "to": 1986, "popOffBar": null, "fuelLimitL": 195, "levels": {"low": 0.92, "race": 1, "high": 1.08, "qualifying": 1.4}, "source": "S: 195 l desde 1986, presión libre (misma fuente). 'qualifying' NV: motores de clasificación de 1986 muy por encima de la potencia de carrera."},
+      {"from": 1987, "to": 1987, "popOffBar": 4.0, "fuelLimitL": 195, "levels": {"low": 0.92, "race": 1, "high": 1.04}, "source": "S: válvula de alivio a 4,0 bar y 195 l (https://historicdb.fia.com/sites/default/files/regulations/1728483251/formula_one_techical_regulations_1987.pdf, https://en.wikipedia.org/wiki/Arrows_A10). 'high' NV: margen hasta la válvula sobre el reglaje de carrera."},
+      {"from": 1988, "to": 1988, "popOffBar": 2.5, "fuelLimitL": 150, "levels": {"low": 0.92, "race": 1}, "source": "S: 2,5 bar y 150 l para los turbo (https://www.motorsportmagazine.com/articles/single-seaters/f1/80s-month-f1-turbos-defiant-last-hurrah; Autosport da 155 l, minoritario). Con la válvula el reglaje de carrera ya es el máximo: solo se puede bajar."}
+    ]
+  },
   "eras": [
     {
       "from": 1950,

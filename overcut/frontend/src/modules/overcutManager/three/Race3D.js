@@ -80,6 +80,7 @@ import { isScSnapshot, scLightLevels, scLightsOn, scPoseOf } from "./safetyCarVi
 import { createRenderer, environmentFor } from "./studio";
 import { carAssetFor, circuitAssetFor } from "./assets/manifest";
 import { createAssetCar } from "./assets/assetCar";
+import { flapStep, targetOf } from "./aeroFlaps";
 import { buildHeightField, loadCircuitAsset } from "./assets/assetCircuit";
 import { pruneOldCaches } from "./assets/loader";
 import LOOK from "../data/balance/view-look.json";
@@ -447,7 +448,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       tag.appendChild(gapNode);
       tag.userData = { position, gapNode };
       state.overlay.appendChild(tag);
-      state.carObjects.set(car.id, { object, lateral: 0, last: null, compound: car.compound, spin: 0, yaw: 0, speed: 0, latAcc: 0, lonAcc: 0, steer: 0, turn: 0 });
+      state.carObjects.set(car.id, { object, lateral: 0, last: null, compound: car.compound, spin: 0, yaw: 0, speed: 0, latAcc: 0, lonAcc: 0, steer: 0, turn: 0, wing: 0, frontWing: 0 });
       state.tags.set(car.id, tag);
       created.push(car.id);
     });
@@ -605,6 +606,18 @@ function step(state, props, dt) {
     if (state.heightAt && Number.isFinite(pose.progress) && !pose.inPit) {
       const slope = (state.heightAt(pose.progress + 3 / length) - state.heightAt(pose.progress - 3 / length)) / 6;
       object.rotation.z = (entry.pitch || 0) + Math.atan(slope);
+    }
+    // RF-3D-05 / RF-SIM-08 (three/aeroFlaps.js): the DRS / active-aero flaps follow the engine's opening
+    // in this frame's pose (live or replayed), eased over race time so they travel as the real ones do
+    // (cameras.json aeroFlaps openSec / closeSec) and stay put while the race is paused.
+    if (object.userData.setAero) {
+      const rearWing = flapStep(entry.wing, targetOf(pose.wingOpen), simDt);
+      const frontWing = flapStep(entry.frontWing, targetOf(pose.frontWingOpen), simDt);
+      if (rearWing !== entry.wing || frontWing !== entry.frontWing) {
+        entry.wing = rearWing;
+        entry.frontWing = frontWing;
+        object.userData.setAero(rearWing, frontWing);
+      }
     }
     if (entry.compound !== car.compound) {
       object.userData.setCompound(car.compound);

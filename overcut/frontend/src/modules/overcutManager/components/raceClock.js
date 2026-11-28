@@ -329,6 +329,18 @@ const driveAt = (a, b, f, index, near) => {
 };
 
 /**
+ * RF-3D-05 / RF-SIM-08: the wing flaps' opening the engine sends per step (trail `wo` rear, `fwo`
+ * front, 0..100 like the other drive fields; the engine's snapshot cars[].wingOpen / frontWingOpen),
+ * eased between the two snapshots. Empty when the trail has none: the view keeps the flaps shut.
+ */
+export const wingsAt = (a, b, f, index) => {
+  const out = {};
+  if (a.wo && b.wo) out.wingOpen = (a.wo[index] + (b.wo[index] - a.wo[index]) * f) / 100;
+  if (a.fwo && b.fwo) out.frontWingOpen = (a.fwo[index] + (b.fwo[index] - a.fwo[index]) * f) / 100;
+  return out;
+};
+
+/**
  * Lap progress between two snapshots, eased with the engine's speeds at both ends (cubic Hermite)
  * instead of a straight line: the position and its speed stay continuous across snapshots. With a
  * straight line the speed was constant inside each 0,25 s step and jumped at every snapshot (~40
@@ -393,7 +405,7 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
   // WP9: the engine's own speed (m/s), pit-lane phase and stop stage, error being paid (older trails lack them).
   const v = a.v && b.v ? a.v[index] + (b.v[index] - a.v[index]) * f : undefined;
   const near = f < 0.5 ? a : b;
-  const sim = { v, pitPhase: near.ph ? near.ph[index] : null, pitStage: near.st ? near.st[index] : null, incident: near.inc ? near.inc[index] : null, ...driveAt(a, b, f, index, near) };
+  const sim = { v, pitPhase: near.ph ? near.ph[index] : null, pitStage: near.st ? near.st[index] : null, incident: near.inc ? near.inc[index] : null, ...driveAt(a, b, f, index, near), ...wingsAt(a, b, f, index) };
   if (inPit) {
     const lane = laneAt(circuit, d);
     if (lane) return { ...lane, progress, laps: done, inPit: true, lateral: 0, ...sim };

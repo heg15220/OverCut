@@ -43,6 +43,7 @@
 
 import * as THREE from "three";
 import { box, fairing, loft, merge, plate, rod, smoothSections, tube, wingSpan } from "./geometry";
+import { aeroFlapsFor, frontFlapAngle, rearFlapAngle } from "./aeroFlaps";
 
 /** A cross-section of bodywork; see `loft`. */
 const H = (x, w, yb, yt, more = {}) => ({ x, w, yb, yt, n: 2.6, ...more });
@@ -363,7 +364,10 @@ const frontWing = (spec, p) => {
       const tipLift = i > 0 ? Math.max(0, u - 0.55) * 0.05 * i : 0;
       return { x: start - sweep, y: y0 + rise + tipLift, chord: chord * (fw.onNose && u < 0.12 ? 1.1 : 1), angle: angle + (fw.onNose ? Math.max(0, u - 0.6) * 0.3 : 0) };
     };
-    const target = i === 0 ? p.trim : p.carbon;
+    // RF-3D-05 / SRS §6.2: with active aero (2026) the flaps behind the mainplane move: their spans go
+    // into one geometry per element, pivoted on its leading edge at the centreline.
+    const moving = i > 0 && p.flapRow && frontFlapAngle(p.flapRow) > 0;
+    const target = moving ? [] : i === 0 ? p.trim : p.carbon;
     if (inner > 0) {
       both((side) => target.push(wingSpan({ z0: side * inner, z1: side * (half - 0.01), steps: 14, at })));
     } else if (fw.sides && i === 0) {
@@ -371,6 +375,12 @@ const frontWing = (spec, p) => {
       both((side) => target.push(wingSpan({ z0: side * 0.1, z1: side * (half - 0.01), steps: 10, at })));
     } else {
       target.push(wingSpan({ z0: -half + 0.01, z1: half - 0.01, steps: 24, at }));
+    }
+    if (moving) {
+      const hinge = at(0);
+      const geometry = merge(target);
+      geometry.translate(-hinge.x, -hinge.y, 0);
+      p.flaps.push({ part: "front", material: "carbon", geometry, hinge: [hinge.x, hinge.y], maxAngle: frontFlapAngle(p.flapRow) });
     }
     lead -= chord * 0.78;
   }
@@ -426,7 +436,17 @@ const rearWing = (spec, p) => {
       const spoon = rw.swept ? -0.02 * Math.max(0, 1 - u / 0.6) : 0;
       return { x: start, y: y + roll + spoon, chord, angle };
     };
-    (i === 0 ? p.trim : p.carbon).push(wingSpan({ z0: -half + 0.01, z1: half - 0.01, steps: 20, at }));
+    const span = wingSpan({ z0: -half + 0.01, z1: half - 0.01, steps: 20, at });
+    if (i === n - 1 && i > 0 && rw.drs && p.flapRow) {
+      // RF-3D-05 / RF-SIM-08: the DRS (2011-25) or active-aero (2026) flap, pivoted on its trailing edge
+      // at the centreline; opening lifts its leading edge by the era's slot gap (cameras.json aeroFlaps).
+      const lip = at(0);
+      const hinge = [lip.x - chord * Math.cos(lip.angle), lip.y + chord * Math.sin(lip.angle)];
+      span.translate(-hinge[0], -hinge[1], 0);
+      // The angle from the chord of all the flaps behind the mainplane (rw.chord × 0.4): on a three-element
+      // wing (2026) the top element alone is too short a lever and the gap would turn it past 60°.
+      p.flaps.push({ part: "rear", material: "carbon", geometry: span, hinge, maxAngle: rearFlapAngle(p.flapRow, rw.chord * 0.4) });
+    } else (i === 0 ? p.trim : p.carbon).push(span);
     lead -= chord * 0.72;
   }
   // Gurney on the trailing edge of the top flap.
@@ -484,6 +504,10 @@ const rearWing = (spec, p) => {
 export const bodyGeometry = (spec) => {
   const p = { paint: [], trim: [], carbon: [], black: [], metal: [], glass: [], halo: [], light: [], belt: [] };
   const { cockpit, head, year } = spec;
+  // The moving flaps of the year (aeroFlaps.js), kept out of the merged materials: see `out.flaps`.
+  const flaps = [];
+  Object.defineProperty(p, "flaps", { value: flaps, enumerable: false });
+  Object.defineProperty(p, "flapRow", { value: aeroFlapsFor(year), enumerable: false });
   const gearbox = tubHalf(spec, spec.rear);
 
   // The survival cell: nose, cockpit, fuel cell, up to the gearbox.
@@ -794,6 +818,8 @@ export const bodyGeometry = (spec) => {
   Object.entries(p).forEach(([key, list]) => {
     out[key] = merge(list);
   });
+  // [{ part: "rear" | "front", material, geometry (about its hinge), hinge: [x, y], maxAngle (rad) }]
+  out.flaps = flaps;
   return out;
 };
 

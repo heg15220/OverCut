@@ -17,6 +17,7 @@
  */
 
 import { clamp } from "../../../overcutTrayectoria/engine/rng";
+import { isTurboFormula } from "../turboBoost";
 import { eraProfileFor } from "../../../overcutTrayectoria/engine/eras";
 import { circuitProfile } from "../../../overcutTrayectoria/engine/circuits";
 import balance from "../../data/balance/pack-world.json";
@@ -412,6 +413,8 @@ export const buildPackWorld = ({ pack, bootstrap, reference: rawReference, seed 
       facility: clamp(Math.round(1 + prestige * 4), 1, 5),
       chassis: team.chassis.map((chassis) => chassis.name),
       engines: team.engines.map((engine) => engine.manufacturerName),
+      // RF-CMD-01 (engine/turboBoost.js): a turbo engine in the pack (f1db formula), for the boost of 1977-1988.
+      turbo: team.engines.some((engine) => isTurboFormula(engine.formula)),
       tyreSuppliers: team.tyreSuppliers,
       asset: team.car || null,
       rounds,

@@ -76,7 +76,7 @@
  * SIM-C2 (F1M24-CHINA §2.2 GS-04 / VIEW-09, §1.5 «Claves del duelo»; RF-SIM-07, RF-SIM-08, RF-SIM-15, SRS 4.2): the
  * pass with DRS on the straight, STRAIGHT_PASS. On a braking zone fed by a DRS zone, a car with the flap open makes
  * its attempt `straightPass.decideAfterM` into the zone instead of at the attack point, if its gap then, less what the
- * flap gains it by the attack point (race-sim.json drs.speedGain), is within the trigger. The roll is the attack
+ * flap gains it by the attack point (aero.js zoneGain: race-sim.json drs.dragCut), is within the trigger. The roll is the attack
  * point's own - the same chance, the same draws in the same order, one per braking zone and lap - so the passes per
  * lap stay the quick mode's: only where the pass happens changes. A pass won there is driven on the straight in three
  * readable phases: `pullOut` (the attacker moves over at lateral.maxRate), `alongside` (overlapping by less than a
@@ -437,7 +437,9 @@ export const straightGapOf = (sim, i, z, ahead = sim.ahead[i]) => {
   // A car ahead with its own flap open in the same zone (a DRS train) gives nothing back: the gap stays as it is.
   if (ahead >= 0 && sim.drsOpen[ahead] > 0 && sim.drsOpen[ahead] - 1 === attack.drs) return sim.gapS[i];
   const toAttack = fracOf(attack.tau - fracOf(sim.tau[i])) * sim.budget[i];
-  return sim.gapS[i] - toAttack * sim.balance.drs.speedGain;
+  // RF-SIM-08 (aero.js): the zone's mean speed gain over its open bins, the drag cut of the flap.
+  const gain = sim.aero && sim.aero.drs ? sim.aero.drs.zoneGain[attack.drs] || 0 : 0;
+  return sim.gapS[i] - toAttack * gain;
 };
 
 /** SIM-C2: start driving the pass won on the straight (startPass with `straight`). */

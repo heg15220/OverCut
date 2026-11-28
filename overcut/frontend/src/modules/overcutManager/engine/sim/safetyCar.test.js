@@ -177,7 +177,10 @@ describe("SIM-5 the safety car on the ring (sc-fisico)", () => {
   });
 
   it("lets the lapped cars through in the eras that unlap (UNLAPPING lists them), late in the race", () => {
-    const late = ["sc-late-a", "sc-late-b"].map((seed) => neutralised(stepRaceOf({ seed, year: 2024 }), 3600, false));
+    // 28/11/2026 (DRS as drag, engine/sim/aero.js; RF-SIM-08): DRS gives back less than the old flat 3 % over the zone,
+    // so at 3600 s the backmarkers of both seeds were 0.82-0.88 of a lap down and nobody was lapped; at 4200 s (lap ~44
+    // of 57) seed a has three lapped cars. The test is about the procedure, not the moment.
+    const late = ["sc-late-a", "sc-late-b"].map((seed) => neutralised(stepRaceOf({ seed, year: 2024 }), 4200, false));
     const unlapped = late.flatMap(({ events }) => events.filter((event) => event.type === "sc-phase" && event.phase === "UNLAPPING"));
     expect(unlapped.length).toBeGreaterThan(0);
     unlapped.forEach((event) => expect(event.carIds.length).toBeGreaterThan(0));

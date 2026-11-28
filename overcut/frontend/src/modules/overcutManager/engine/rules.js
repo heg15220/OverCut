@@ -23,6 +23,7 @@ import eraDefaults from "../data/seasons/curated/era-defaults.json";
 import balance from "../data/balance/race-eras.json";
 import simBalance from "../data/balance/race-sim.json";
 import { eraProfileFor } from "../../overcutTrayectoria/engine/eras";
+import { boostLevelsFor } from "./turboBoost";
 
 export const RULES_YEAR_MIN = 1950;
 export const RULES_YEAR_MAX = 2026;
@@ -416,6 +417,8 @@ export const commandsFor = (eraOrYear) => {
     overtakeMode: rules.energy.overtakeMode,
     fuelMix: rules.refuelling ? [] : Object.keys(balance.fuel.mixes),
     liftAndCoast: !rules.refuelling,
+    // RF-CMD-01 (engine/turboBoost.js): the race boost levels of 1977-1988, for the turbo cars only (race.js setBoost).
+    boost: boostLevelsFor(rules.year),
     pit: {
       compounds: [...rules.tyres.compounds, "inter", "wet"],
       tyres: rules.tyres.changesInRace,

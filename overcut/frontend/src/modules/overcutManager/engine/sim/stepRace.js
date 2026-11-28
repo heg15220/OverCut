@@ -66,7 +66,7 @@ import balanceData from "../../data/balance/race-sim.json";
 import { clamp, createStream } from "../../../overcutTrayectoria/engine/rng";
 import {
   applyContact, applyPitStop, cancelPit as quickCancelPit, createRace, decideInvestigations, investigate, pitStopTime, delayStop as quickDelayStop, skipStop as quickSkipStop, duePitPenalty, energyStep, jumpStartChecks, markPenaltyServed, mixEffect, modeEffect, pitLaneLoss,
-  rainRedFlagCheck, redFlagRestart, redFlagTyres, requestPit as quickRequestPit, restartProcedureOf, setErs as quickSetErs, setMix as quickSetMix,
+  rainRedFlagCheck, redFlagRestart, redFlagTyres, requestPit as quickRequestPit, restartProcedureOf, setErs as quickSetErs, setMix as quickSetMix, setBoost as quickSetBoost, boostOfCar,
   setMode as quickSetMode, setTeamOrder as quickSetTeamOrder, showRedFlag, spotOn, stateRules, waveYellow,
   activeDebris, applyDebrisPuncture, debrisPass, judgeTrackLimits, rollFloorDamage, rollTrackLimits, setTactics as quickSetTactics, tacticTime,
   cleanAirOf, launchLapOf,
@@ -85,6 +85,7 @@ import { PHASE, PHASE_NAMES, PIT_LANE_BALANCE, boxPosition, buildProfile, create
 import { stageAt, stageInfoAt } from "./pitStop";
 import { WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot } from "../weather";
 import { POWERTRAIN, coastDecel, coastPlan, createDrive, curvatureBins, driveSnapshot, launchAccel, powertrainFor, updateDrive } from "./powertrain";
+import { aeroSetup, wingsOf } from "./aero";
 import { ENERGY, cellsFor, energyPlanOf, ersSpecOf, fuelEraOf, fuelFlowOf, lapDeployOf, referenceDeployOf, storeKwAt, traceDriveOf } from "../energy";
 import { SC_BALANCE, neutralAfter, neutralLeader, neutralLine, neutralStep, pitClosedFor, scLimit, scRateCap, scSnapshot, unlapExempt, vscDeltaStep, vscRate, vscSnapshot, weaveOf } from "./safetyCar";
 import { TYRE_THERMAL, heatStep, legacyIndexOf, loadOf, windowFor } from "../tyres/thermal";
@@ -387,6 +388,8 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
   };
   // RF-SIM-04 / RF-SIM-05 (engine/energy.js): the era's energy store and fuel flow on this circuit.
   Object.assign(sim, energySetup(state, rules, tables, sim.pt, n));
+  // RF-SIM-08 / RF-SIM-05 (aero.js): the DRS flap and 2026's straight mode as drag, per time bin of this circuit.
+  sim.aero = aeroSetup(tables, sim.pt, rules, sim.fullBin);
   for (let i = 0; i < n; i += 1) sim.order[i] = i;
   state._sim = sim;
   state.mode = "step";
@@ -1202,7 +1205,8 @@ const advance = (state, i) => {
     if (gapS < balance.traffic.followWindowSec) sim.lapFlags[i] |= 8;
     // RF-SIM-11: the spray of the car ahead, all round the lap (the quick mode adds it to the wake).
     if (sim.sprayH[i] > 0) mult -= sprayLossOf(sim.sprayH[i], gapS) / sim.budget[i];
-    if (sim.drsOpen[i] > 0) mult += balance.drs.speedGain;
+    // RF-SIM-08 (aero.js): the open flap's drag cut, growing down the straight until the flap shuts at the braking point.
+    if (sim.drsOpen[i] > 0 && sim.aero && sim.aero.drs) mult += sim.aero.drs.gain[cell];
     // SIM-7 tacticas: in clean-air mode the driver lifts within the target gap, maxDropSecPerLap a lap (as the quick mode).
     // SIM-C4 (GS-11): with spray the gap and the lift grow (race.js cleanAirOf, the quick mode's rule).
     if (car.tactics && car.tactics.cleanAir && sim.lapDiff[i] === 0) {
@@ -1290,6 +1294,9 @@ const advance = (state, i) => {
     const away = Math.abs(sim.lat[i]) - off.lineHalfWidthM;
     if (away > 0) mult /= 1 + sim.offPen[i] * Math.min(1, away / (off.fullAtM - off.lineHalfWidthM));
   }
+  // RF-SIM-05 / SRS §6.2 (2026, aero.js): straight mode on the long straights, corner mode elsewhere, for every car
+  // racing; budget-neutral, so the lap keeps the quick mode's length (SRS 4.2).
+  if (sim.aero && sim.aero.active && !sc && !sim.red && sim.inPit[i] === 0) mult *= sim.aero.active.factor[cell];
   mult = shapeDrive(state, i, cell, rate, Math.max(0, mult), sc);
   // SIM-C2 (GS-04): a pass won on a DRS straight is driven there at the closing speed of its phase (duel.js).
   if (!sc && (sim.spPhase[i] === SP.PULL_OUT || sim.spPhase[i] === SP.ALONGSIDE)) mult = straightMult(sim, i, sim.tau[i], rate, mult);
@@ -2717,6 +2724,9 @@ export const snapshot = (state) => {
     // `lateral` (safetyCar.js weaveOf; 0 elsewhere). The view only: the simulation's line, boxes and fuel stay as
     // they were (SRS 4.2, RNF-05); the engine tone behind the SC already moves through the corners (AUD-C9 test).
     weave: weaveLatOf(state, i),
+    // RF-SIM-08 / RF-SIM-05 (aero.js; contract with three/): rear flap `wingOpen` (DRS open or 2026 straight mode) and
+    // front flap `frontWingOpen` (2026 straight mode only), 0 or 1; 0 in every season without either (SRS §6.2).
+    ...wingsOf(sim, i, Math.min(sim.tables.M - 1, (frac(sim.tau[i]) * sim.tables.M) | 0), Boolean(state.safetyCar) || Boolean(sim.red)),
   }));
   // SIM-3 / F1M24-GAMEPLAY §1.7 `snapshot.start` (on the array, so `snapshot(state)[i]` stays per car).
   cars.start = startOf(state);
@@ -2832,6 +2842,8 @@ const retimed = (state, carId, apply, termOf) => {
 
 export const setMode = (state, carId, mode) => retimed(state, carId, () => quickSetMode(state, carId, mode), (car) => modeEffect(car.mode).time);
 export const setMix = (state, carId, mix) => retimed(state, carId, () => quickSetMix(state, carId, mix), (car) => mixEffect(car.fuelMode).time);
+/** RF-CMD-01 (engine/turboBoost.js): the turbo boost of 1977-1988, felt from now on like the fuel mixture. */
+export const setBoost = (state, carId, level) => retimed(state, carId, () => quickSetBoost(state, carId, level), (car) => boostOfCar(state, car).time);
 /** RF-CMD-01 energy mode (race.js setErs, era-checked): the lap time it is worth on a charged battery (race.js energyStep); 2026's overtake mode is run by distance. */
 export const setErs = (state, carId, mode) => {
   const termOf = (car) => (car.battery === null || car.battery === undefined ? 0 : energyStep({ rules: stateRules(state), mode: car.ersMode, battery: 100, gapAhead: null }).time);

@@ -33,6 +33,7 @@
 import * as THREE from "three";
 import { merge, rod, tyre } from "./geometry";
 import { bodyGeometry, carSpec, eraOf, markings } from "./carBody";
+import { flapEase } from "./aeroFlaps";
 import cameraData from "../data/balance/cameras.json";
 import { CANVAS as WHEEL_CANVAS, drawWheelDisplay, gearText, wheelLayoutFor } from "./wheelDisplay";
 
@@ -481,6 +482,17 @@ export const buildCar = ({ year = 2024, color = "#c8102e", color2, name = "", nu
   add(body.halo, spec.year >= 2019 ? m.carbon : m.halo);
   add(body.light, m.light);
   add(body.belt, m.suit);
+  // RF-3D-05 / RF-SIM-08 (aeroFlaps.js): the moving flaps of the year on their own pivots at the hinge.
+  const flaps = (body.flaps || []).map((flap) => {
+    const pivot = new THREE.Group();
+    pivot.name = `flap-${flap.part}`;
+    pivot.position.set(flap.hinge[0], flap.hinge[1], 0);
+    const mesh = new THREE.Mesh(flap.geometry, m[flap.material] || m.carbon);
+    mesh.castShadow = shadows;
+    pivot.add(mesh);
+    car.add(pivot);
+    return { part: flap.part, pivot, maxAngle: flap.maxAngle };
+  });
   add(helmet.shell, m.helmet);
   add(helmet.visor, m.visor);
   add(helmet.stripe, m.trim);
@@ -553,6 +565,20 @@ export const buildCar = ({ year = 2024, color = "#c8102e", color2, name = "", nu
   });
   car.userData.wheels = wheels;
   car.userData.spec = spec;
+  car.userData.flaps = flaps;
+  car.userData.aero = { rear: 0, front: 0 };
+  /**
+   * The flaps' opening (0..1 each, already eased per frame by the caller, aeroFlaps.flapStep): the
+   * angle follows flapEase of it. A year without moving flaps ignores it. No allocation (RNF-02).
+   */
+  car.userData.setAero = (rear, front) => {
+    car.userData.aero.rear = rear;
+    car.userData.aero.front = front;
+    for (let k = 0; k < flaps.length; k += 1) {
+      const flap = flaps[k];
+      flap.pivot.rotation.z = flap.maxAngle * flapEase(flap.part === "rear" ? rear : front);
+    }
+  };
   if (hasWheelDisplay(year)) attachWheelDisplay(car, spec);
   car.userData.setCompound = (next) => {
     bands.forEach((band) => {

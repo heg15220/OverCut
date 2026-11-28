@@ -21,10 +21,17 @@
  * best level there is: the manifest's `hero` (LOD0 geometry with textures up to
  * 2048 px, built only for the showroom) or LOD0 (`hero: false`, e.g. the podium,
  * three cars at 15 m). The race never loads `hero`.
+ *
+ * Moving flaps (RF-3D-05, RF-SIM-08; three/aeroFlaps.js): an entry may name its flap nodes,
+ *   flapNodes: { rear: { node, axis?: "x", sign?: 1, chordM? }, front: [{ node, axis?, sign? }] }
+ * (node origin on the hinge, axis in the GLB frame); `userData.setAero(rear, front)` then turns them
+ * by the era's angle in a year with moving flaps (cameras.json aeroFlaps). Without the key, or before
+ * the GLB arrives, it drives the placeholder's flaps only. No manifest entry names flap nodes today.
  */
 
 import * as THREE from "three";
 import { carSpec } from "../carBody";
+import { aeroFlapsFor, flapEase, frontFlapAngle, rearFlapAngle } from "../aeroFlaps";
 import { LOD_DISTANCES } from "./manifest";
 import { loadGltf } from "./loader";
 import { anisotropyFor } from "../studio";
@@ -85,7 +92,31 @@ export const levelFrom = (gltf, asset, renderer = null) => {
     }
   });
   holder.userData.wheelNodes = wheels;
+  holder.userData.flapNodes = flapNodesOf(scene, asset);
   return holder;
+};
+
+/**
+ * The GLB's named flap nodes for its season (asset.flapNodes), each with the angle it turns fully
+ * open and its rest rotation; [] when the entry names none or the year has no moving flap.
+ */
+export const flapNodesOf = (scene, asset) => {
+  const row = aeroFlapsFor(asset?.season);
+  const named = asset?.flapNodes;
+  if (!row || !named) return [];
+  const wanted = [];
+  if (named.rear && named.rear.node) wanted.push({ ...named.rear, part: "rear", maxAngle: rearFlapAngle(row, named.rear.chordM || 0.2) });
+  (Array.isArray(named.front) ? named.front : []).forEach((entry) => {
+    if (entry && entry.node && frontFlapAngle(row) > 0) wanted.push({ ...entry, part: "front", maxAngle: frontFlapAngle(row) });
+  });
+  return wanted
+    .map((entry) => {
+      const node = scene.getObjectByName(entry.node);
+      if (!node) return null;
+      const axis = entry.axis === "y" || entry.axis === "z" ? entry.axis : "x";
+      return { node, axis, sign: entry.sign === -1 ? -1 : 1, part: entry.part, maxAngle: entry.maxAngle, rest: node.rotation[axis] };
+    })
+    .filter(Boolean);
 };
 
 /**
@@ -123,6 +154,18 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
         node.rotation.y = proxy.steer ? proxy.pivot.rotation.y : 0;
       });
     });
+  };
+
+  /** RF-3D-05: the flaps' opening (0..1), on the placeholder and on every loaded level's named nodes. */
+  car.userData.setAero = (rear, front) => {
+    placeholder.userData.setAero?.(rear, front);
+    for (let k = 0; k < levels.length; k += 1) {
+      const nodes = levels[k].userData.flapNodes;
+      for (let j = 0; j < nodes.length; j += 1) {
+        const flap = nodes[j];
+        flap.node.rotation[flap.axis] = flap.rest + flap.sign * flap.maxAngle * flapEase(flap.part === "rear" ? rear : front);
+      }
+    }
   };
 
   const swapIn = () => {

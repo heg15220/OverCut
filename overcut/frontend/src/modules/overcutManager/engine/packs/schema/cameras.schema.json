@@ -189,6 +189,36 @@
         }
       }
     },
+    "aeroFlaps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["openSec", "closeSec", "timingStatus", "timingSource", "byEra"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "openSec": {"$ref": "#/definitions/positive"},
+        "closeSec": {"$ref": "#/definitions/positive"},
+        "timingStatus": {"$ref": "#/definitions/status"},
+        "timingSource": {"$ref": "#/definitions/text"},
+        "byEra": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "kind", "rear", "front", "status", "source"],
+            "properties": {
+              "from": {"type": "integer", "minimum": 2011, "maximum": 2100},
+              "to": {"$ref": "#/definitions/year"},
+              "kind": {"enum": ["drs", "activeAero"]},
+              "rear": {"type": "object", "additionalProperties": false, "required": ["gapMm"], "properties": {"gapMm": {"type": "number", "exclusiveMinimum": 0, "maximum": 200}}},
+              "front": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["angleRad"], "properties": {"angleRad": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.6}}}]},
+              "status": {"$ref": "#/definitions/status"},
+              "source": {"$ref": "#/definitions/text"}
+            }
+          }
+        }
+      }
+    },
     "wheelDisplay": {
       "type": "object",
       "additionalProperties": false,

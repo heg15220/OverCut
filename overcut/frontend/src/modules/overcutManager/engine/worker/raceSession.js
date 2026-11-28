@@ -94,6 +94,9 @@ export const createRaceSession = () => {
       lat: cars.map((car) => Math.round((car.latG ?? 0) * 100)),
       pi: cars.map((car) => Math.round((car.pitch ?? 0) * 100)),
       ro: cars.map((car) => Math.round((car.roll ?? 0) * 100)),
+      // RF-SIM-08 / RF-SIM-05 (engine/sim/aero.js): rear and front flap opening (0..100), read by raceClock.js wingsAt.
+      wo: cars.map((car) => Math.round((car.wingOpen ?? 0) * 100)),
+      fwo: cars.map((car) => Math.round((car.frontWingOpen ?? 0) * 100)),
     };
   };
 

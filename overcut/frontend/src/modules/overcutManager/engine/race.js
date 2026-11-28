@@ -64,6 +64,7 @@ import {
   updateLapWater, wetTyreAgeTime, weatherTimeline as weatherOf,
 } from "./weather";
 import { circuitFor } from "./venue";
+import { boostEffectOf, boostLevelsFor } from "./turboBoost";
 import { WET_CONTROL, commandsFor, drsControlEvent, drsOpen, drsStatus, penaltyFor, pitLaneSpeedFor, raceBalance as BALANCE, rulesFor, wetDrsClosed } from "./rules";
 import { boxQueue, circuitIdOf, pitLaneFor, previewPit, scTrainSpacingSec } from "./sim/pitLane";
 import { expectedStationary, planStop } from "./sim/pitStop";
@@ -770,6 +771,9 @@ export const createRace = ({
         tyreTemp: legacyIndexOf(gridHeat, windowFor(wetStart || plan.compounds[0], rules.year ?? year), THERMAL),
         fuel: refuel ? stintLengths(plan, laps)[0] : fuelStart,
         fuelMode: "standard",
+        // RF-CMD-01 / SRS §6.2 (engine/turboBoost.js): the turbo cars of 1977-1988 carry a boost level ("race" the reference).
+        turbo: Boolean(entrant.turbo) && boostLevelsFor(rules.year ?? year).length > 0,
+        boost: Boolean(entrant.turbo) && boostLevelsFor(rules.year ?? year).length > 0 ? "race" : null,
         battery: hasEnergy ? 100 : null,
         ersMode: hasEnergy ? "balanced" : null,
         overtakeActive: false,
@@ -1087,6 +1091,20 @@ export const setMix = (state, carId, mix) => {
   return state;
 };
 
+/**
+ * RF-CMD-01 (engine/turboBoost.js): the turbo boost of a turbo car in 1977-1988 - a level of
+ * boostLevelsFor(year) for a race ("qualifying" is a session level, never a race one). Anything else is ignored.
+ */
+export const setBoost = (state, carId, level) => {
+  const car = state.cars.find((entry) => entry.id === carId);
+  const levels = boostLevelsFor(stateRules(state).year ?? state.year);
+  if (car && car.turbo && levels.includes(level)) car.boost = level;
+  return state;
+};
+
+/** Pure: the lap effect of a car's boost (time, fuel, risk), neutral without a turbo (both modes). */
+export const boostOfCar = (state, car, rules = stateRules(state)) => boostEffectOf({ year: rules.year ?? state.year, level: car.boost || "race", turbo: Boolean(car.turbo), baseLap: state.race?.baseLap || 90 });
+
 /** RF-CMD-01: an energy mode is only accepted in an era with KERS/ERS, on a car that has it ("overtake" only in 2026). */
 export const setErs = (state, carId, mode) => {
   const car = state.cars.find((entry) => entry.id === carId);
@@ -1336,13 +1354,14 @@ export const mistakeChanceOf = ({ driver = 1, mode = "normal", compound, wetness
  * against the field, unit wear and part damage, the driver's consistency, the circuit), the
  * pace mode, the safety car, a problem already on the car, the water and the wrong tyre.
  */
-export const incidentChanceOf = ({ hazard, wetness = 0, mode = "normal", sc = false, issue = 0, compound = "hard", gapAhead = null }) => {
+export const incidentChanceOf = ({ hazard, wetness = 0, mode = "normal", sc = false, issue = 0, compound = "hard", gapAhead = null, boostRisk = 1 }) => {
   const mech = REL.mechanical;
   const acc = REL.accident;
   const risk = modeEffect(mode).risk;
   const mismatch = !isWetTyre(compound) && wetness > 0.3 ? acc.mismatch : 1;
   return {
-    mechanical: hazard.mech * risk * (sc ? mech.scFactor : 1) * (issue ? mech.issueFactor : 1),
+    // RF-SIM-09 (engine/turboBoost.js): more boost, more strain on the engine (1977-1988).
+    mechanical: hazard.mech * risk * boostRisk * (sc ? mech.scFactor : 1) * (issue ? mech.issueFactor : 1),
     // RF-SIM-11: following in the spray raises the risk (race-weather.json spray).
     accident: hazard.accident * risk * wetRiskOf(wetness) * mismatch * (sc ? acc.scFactor : 1) * (sc ? 1 : sprayRiskOf(depthOfWetness(wetness), gapAhead)),
     issue: hazard.issue,
@@ -1446,6 +1465,7 @@ export const lapBudget = (state, car, { lap = state.lap, wetness, sc = state.saf
   const refuel = rules.refuelling;
   const mode = modeEffect(car.mode);
   const mix = mixEffect(car.fuelMode);
+  const boost = boostOfCar(state, car, rules);
   const pace = car.pace[climate] ?? car.pace.dry;
 
   // Tyres: their heat through the lap, in °C (SIM-6, engine/tyres/thermal.js), decides how they grip and wear.
@@ -1487,7 +1507,7 @@ export const lapBudget = (state, car, { lap = state.lap, wetness, sc = state.saf
   const volatility = baseLap * NOISE.lapShare * volatilityFactorOf(car) * (1 + wetness * NOISE.wetGain);
   // What the car would do with no scatter: the speed a following driver can actually use to pass.
   const expected =
-    baseLap - pace * spp + tyre + fuel + mode.time + mix.time + energyTime + thermal + evolution + car.setup + car.damage + car.issue + (car.form || 0) * baseLap -
+    baseLap - pace * spp + tyre + fuel + mode.time + mix.time + boost.time + energyTime + thermal + evolution + car.setup + car.damage + car.issue + (car.form || 0) * baseLap -
     wing * wetness * baseLap * 0.012 +
     tacticTime(car, baseLap);
   car.expected = expected;
@@ -1641,7 +1661,7 @@ export const applyDebrisPuncture = (state, car, hit, lap = state.lap) => {
 export const endLapWear = (state, car, plan, { wetness, sc = state.safetyCar, rules = stateRules(state), lap = state.lap } = {}) => {
   car.tyreAge += 1;
   if (rules.refuelling) car.fuel = Math.max(0, car.fuel - 1);
-  else car.fuel -= plan.mix.burn * (MODES[car.mode]?.burn ?? MODE_BURN[car.mode] ?? 1) * (sc ? SC_BURN : 1);
+  else car.fuel -= plan.mix.burn * boostOfCar(state, car, rules).burn * (MODES[car.mode]?.burn ?? MODE_BURN[car.mode] ?? 1) * (sc ? SC_BURN : 1);
 
   // SIM-6: the heat the lap left in the tyre (lapBudget's integration, or the same one now for a caller without it).
   const heat = plan.heat || heatLapOf(state, car, { lap, wetness, sc, rules, dirty: plan.dirty || 0 });
@@ -1669,7 +1689,7 @@ export const jumpStartChecks = (state, cars, lap = state.lap) => {
  */
 export const failureOf = (state, car, { lap = state.lap, wetness, sc = state.safetyCar, rules = stateRules(state), stream } = {}) => {
   if (!car.hazard) ensureHazards(state);
-  const risk = incidentChanceOf({ hazard: car.hazard, wetness, mode: car.mode, sc: Boolean(sc), issue: car.issue, compound: car.compound, gapAhead: lap > 1 ? car.gapAhead : null });
+  const risk = incidentChanceOf({ hazard: car.hazard, wetness, mode: car.mode, sc: Boolean(sc), issue: car.issue, compound: car.compound, gapAhead: lap > 1 ? car.gapAhead : null, boostRisk: boostOfCar(state, car, rules).risk });
   const roll = stream.next();
   if (roll < risk.mechanical) {
     // RF-SIM-14: which component broke, by the era's real split (and the car's worn units).

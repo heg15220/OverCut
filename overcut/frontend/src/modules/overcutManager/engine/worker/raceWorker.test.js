@@ -68,6 +68,30 @@ describe("SRS 4 race worker: the session handler", () => {
     shot.forEach((car, i) => expect(last.l[i]).toBeCloseTo((car.lateral ?? 0) + (car.weave || 0), 6));
   });
 
+  it("RF-SIM-08 / RF-SIM-05: the trail carries the flaps (wo, fwo: 0..100) as the snapshot has them (aero.js)", () => {
+    const { args } = sunday();
+    const session = createRaceSession();
+    session.handle({ type: "create", args });
+    let seen = 0;
+    let opened = 0;
+    for (let k = 0; k < 600; k += 1) {
+      const reply = session.handle({ type: "step", seconds: 1 });
+      const trail = reply.trail || [];
+      trail.forEach((entry) => {
+        expect(entry.wo).toHaveLength(args.entrants.length);
+        expect(entry.fwo).toHaveLength(args.entrants.length);
+        entry.wo.forEach((value) => expect([0, 100]).toContain(value));
+        // Before 2026 the front flap never opens (SRS §6.2).
+        entry.fwo.forEach((value) => expect(value).toBe(0));
+        seen += 1;
+        if (entry.wo.some((value) => value === 100)) opened += 1;
+      });
+    }
+    expect(seen).toBeGreaterThan(0);
+    // 2024 (the kit's default season) has DRS: some car opens its flap within two minutes of racing.
+    expect(opened).toBeGreaterThan(0);
+  });
+
   it("RF-SIM-15 / RNF-05: the same messages give the same race as the sim in-thread, byte for byte", () => {
     const { args, career } = sunday("determinism");
     const userId = args.entrants.find((entrant) => entrant.isUser).id;

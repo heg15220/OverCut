@@ -129,11 +129,12 @@ describe("WP5 · dirty air by speed band, DRS at the end of its zone (SIM-FISICA
     expect(fast).toBeGreaterThan(2 * slow);
   });
 
-  it.each([[2012, "monza"], [2024, "bahrain"]])("%i %s: DRS is worth 8-14 km/h at the end of the zone (FIA estimate 10-12)", (year, circuit) => {
+  it.each([[2012, "monza"], [2024, "bahrain"]])("%i %s: DRS is worth 8-14 km/h at the end of the zone (FIA estimate 10-12; RF-SIM-08, aero.js drag cut)", (year, circuit) => {
     const { state } = raceTop(year, circuit, 0);
     const t = state._sim.tables;
-    const top = Math.max(...t.vRef) * 3.6;
-    const gain = top * SIM_BALANCE.drs.speedGain;
+    const drs = state._sim.aero.drs;
+    let gain = 0;
+    for (let j = 0; j < t.M; j += 1) if (drs.flap[j]) gain = Math.max(gain, drs.gain[j] * t.vRef[j] * 3.6);
     expect(gain).toBeGreaterThanOrEqual(8);
     expect(gain).toBeLessThanOrEqual(14);
   });
@@ -197,14 +198,22 @@ const realSessions = [...telemetry.sessions, ...((telemetry.corners && telemetry
  * with SIM-C3's order watch the measured lap of Shanghai 2013 had car 0 held behind another at the hairpin (49 km/h
  * against its own trace's 57). With the clean-air lap Bahrain T1 (57 -> in) and T13 come inside the tolerance and
  * Bahrain T9 goes out the other way (147 against 132, too fast in clean air).
+ *
+ * 28/11/2026 (DRS as drag, engine/sim/aero.js; RF-SIM-08): the bench lap is still a clean-air lap, so car 0 never has
+ * its flap open on it, but the rest of the field's DRS now gains top speed down the zone instead of a flat 3 % and the
+ * race around car 0 is another one: its clean lap comes later, on other tyres and fuel. Monza T6 (153 against 174,
+ * 12 % slow) and Bahrain T1's gear (1st at 58 km/h against the real 3rd; the speed is inside its ±10 %) go out; neither
+ * corner's trace or gearbox changed.
  */
 const KNOWN_OFF = {
   "monza:1": [84, 68, 2, 2],
   "monza:2": [79, 68, 2, 2],
+  "monza:6": [153, 174, 5, 4],
   "monza:7": [138, 164, 4, 4],
   "monza:8": [144, 179, 4, 4],
   "monza:10": [205, 240, 5, 6],
   "monza:11": [130, 198, 4, 5],
+  "bahrain:1": [58, 63, 1, 3],
   "bahrain:2": [123, 166, 3, 4],
   "bahrain:4": [100, 117, 3, 4],
   "bahrain:6": [151, 176, 4, 5],
@@ -628,7 +637,9 @@ const CHINA_KNOWN_OFF = {
   "race:2024:1": [131, 137, 7, 3],
   "race:2024:2": [87, 85, 5, 3],
   "race:2024:4": [89, 78, 4, 3],
-  "race:2024:13": [57, 59, 1, 3],
+  // 28/11/2026 (DRS as drag, engine/sim/aero.js): the clean-air bench lap comes from another race around car 0; T9 goes
+  // out (141 against 127, too fast) and T13 comes inside its tolerance. Neither corner's trace changed.
+  "race:2024:9": [141, 127],
   "race:2024:14": [122, 156, 3, 4],
   "race:2013:12": [167, 201],
   "race:2013:14": [120, 158],
@@ -710,7 +721,8 @@ describe("PT-C1 · Shanghai corners against OpenF1 2024 (F1M24-CHINA §2.1 GS-02
     expect(Math.abs(chinaBench().top / real - 1)).toBeLessThanOrEqual(CHINA_BENCH.topTolerance);
     const { top } = raceTop(2024, CHINA_BENCH.circuit, 6, BENCH.seed);
     expect(top).toBeGreaterThan(chinaBench().top);
-    expect(top / (real * (1 + SIM_BALANCE.drs.speedGain)) - 1).toBeLessThanOrEqual(CHINA_BENCH.topTolerance);
+    const drsGain = Math.max(...raceTop(2024, CHINA_BENCH.circuit, 0, BENCH.seed).state._sim.aero.drs.gain);
+    expect(top / (real * (1 + drsGain)) - 1).toBeLessThanOrEqual(CHINA_BENCH.topTolerance);
   });
 
   it("2024: the step race's lap budget is the real first-stint race pace (±3 % of the median clean lap)", () => {

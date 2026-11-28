@@ -334,6 +334,8 @@ export const entrantsFor = (career) => {
         color: team.color,
         color2: team.color2,
         carRating: carRatingOf(car) + (guide?.pace ?? 0),
+        // RF-CMD-01 (engine/turboBoost.js): the team's engine has a turbo (pack seasons; the boost of 1977-1988).
+        turbo: Boolean(team.turbo),
         reliability,
         developmentSlope: 0,
         powerBias,

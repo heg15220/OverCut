@@ -77,6 +77,7 @@
     "dirtyAir",
     "slipstream",
     "drs",
+    "activeAero",
     "redFlag",
     "duel",
     "defence",
@@ -244,19 +245,47 @@
         }
       }
     },
+    "activeAero": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["straightDragCut", "minStraightM", "neutralisedClosed"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "straightDragCut": {"type": "number", "minimum": 0, "maximum": 0.7},
+        "straightDragCutNote": {"type": "string"},
+        "minStraightM": {"type": "number", "minimum": 50, "maximum": 3000},
+        "minStraightNote": {"type": "string"},
+        "neutralisedClosed": {"type": "boolean"},
+        "neutralisedNote": {"type": "string"}
+      }
+    },
     "drs": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "speedGain",
+        "dragCut",
+        "closeDrop",
         "duelBonus"
       ],
       "properties": {
         "$comment": {
           "type": "string"
         },
-        "speedGain": {
-          "$ref": "#/definitions/nonNegative"
+        "dragCut": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.6
+        },
+        "dragCutSource": {
+          "type": "string"
+        },
+        "closeDrop": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "closeDropNote": {
+          "type": "string"
         },
         "duelBonus": {
           "$ref": "#/definitions/nonNegative"
