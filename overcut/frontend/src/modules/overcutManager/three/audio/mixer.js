@@ -32,9 +32,10 @@
  * of the view snapshot's `music` (only `menu` has one): 0 live, in a pause, a replay and fast
  * forward. It fades with the view's transition; a camera cut never touches it.
  *
- * Recorded engines (AUD-C10): `defaults.recorded` is false; a mix saved before
- * `settingsVersion` keeps its volumes but not its `recorded`, which was the old default and
- * never the viewer's choice.
+ * Recorded engines: on by default (`defaults.recorded`, 2026-11-28, the F1 2020 mod banks
+ * first, audio.json samples.cars[]), in every build that ships the banks (engineSamples
+ * bankAllowed). A mix saved before `settingsVersion` keeps its volumes but not its
+ * `recorded`, which was a default and not the viewer's choice.
  */
 
 import audioData from "../../data/balance/audio.json";

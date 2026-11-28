@@ -6,11 +6,11 @@
  * samples.safetyCar) sounds recorded once its bank has loaded; any other car, or every car
  * while a bank is loading or failed, keeps the synthesised voice (engineSynth.js).
  *
- * Every bank is riskRipped (its source declares no licence): public builds
- * (PUBLIC_BUILD=1, or REACT_APP_PUBLIC_BUILD=true in the browser bundle) never load them
- * and scripts/prunePublicSounds.js removes their files from the build (SRS 3.3, 7.3;
- * F1M24-CHINA §1.4 rule 6, AUD-C10). They never sound by default either: the mixer setting
- * `recorded` starts false and only the viewer turns it on, in a local build.
+ * Every bank is riskRipped (its source declares no licence). By the author's decision
+ * (2026-11-28, proposed amendment to SRS 7.3, replacing AUD-C10) they sound by default
+ * (mixer `recorded` true) and a public build (PUBLIC_BUILD=1, or REACT_APP_PUBLIC_BUILD=true
+ * in the bundle) ships the licensed ones and those audio.json samples.publicBanks declares
+ * public (today all); scripts/prunePublicSounds.js removes any other bank from the build.
  *
  * The maths, pure and tested (engineSamples.test.js):
  *   bank speed   a bank loop is one four-stroke cycle repeated, so its pitch is rpm / 120,
@@ -43,8 +43,17 @@ export const bankEntry = (id, manifest = soundManifest) => (manifest.banks || []
 /** Is a bank known to be safe to ship: not riskRipped and with a declared licence? */
 export const bankLicensed = (entry) => Boolean(entry) && entry.riskRipped === false && typeof entry.license === "string" && entry.license.length > 0;
 
-/** May this bank sound in this build? (riskRipped, unverified or without a licence: never in a public build.) */
-export const bankAllowed = (entry, { isPublic = publicBuild() } = {}) => Boolean(entry) && (!isPublic || bankLicensed(entry));
+/**
+ * Is this bank one the author publishes despite riskRipped (audio.json samples.publicBanks,
+ * 2026-11-28, proposed amendment to SRS 7.3)? Its id matches `idPattern`; without the rule, none is.
+ */
+export const bankDeclaredPublic = (entry, rule = SAMPLES.publicBanks) => Boolean(entry && typeof entry.id === "string" && rule && typeof rule.idPattern === "string") && new RegExp(rule.idPattern).test(entry.id);
+
+/** May this bank ship in a public build: licensed, or declared public by the author (samples.publicBanks)? */
+export const bankShippable = (entry, rule = SAMPLES.publicBanks) => bankLicensed(entry) || bankDeclaredPublic(entry, rule);
+
+/** May this bank sound in this build? (A public build: only shippable banks.) */
+export const bankAllowed = (entry, { isPublic = publicBuild() } = {}) => Boolean(entry) && (!isPublic || bankShippable(entry));
 
 /**
  * Could recorded engines sound by default (F1M24-CHINA §1.4 rule 6)? Only when every bank of
@@ -53,7 +62,7 @@ export const bankAllowed = (entry, { isPublic = publicBuild() } = {}) => Boolean
 export const recordedDefaultAllowed = (manifest = soundManifest) => (manifest.banks || []).every(bankLicensed);
 
 /** The files of the banks a public build must not ship (relative to the manifest's baseUrl). */
-export const publicExcludedFiles = (manifest = soundManifest) => (manifest.banks || []).filter((bank) => !bankLicensed(bank)).map((bank) => bank.file);
+export const publicExcludedFiles = (manifest = soundManifest, rule = SAMPLES.publicBanks) => (manifest.banks || []).filter((bank) => !bankShippable(bank, rule)).map((bank) => bank.file);
 
 /** Does this build have any recorded bank at all (the sound panel only offers the switch then)? */
 export const recordedAvailable = (options = {}, manifest = soundManifest) => (manifest.banks || []).some((bank) => bankAllowed(bank, options));

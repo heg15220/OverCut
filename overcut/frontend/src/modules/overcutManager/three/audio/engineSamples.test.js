@@ -10,6 +10,8 @@ import {
   bankLicensed,
   publicBuild,
   publicExcludedFiles,
+  bankShippable,
+  bankDeclaredPublic,
   recordedDefaultAllowed,
   bankEntry,
   binWeights,
@@ -63,11 +65,13 @@ describe("bank data (RNF-07, SRS 3.3, 7.3)", () => {
     });
   });
 
-  test("public builds never load a riskRipped bank", () => {
-    soundManifest.banks.forEach((bank) => expect(bankAllowed(bank, { isPublic: true })).toBe(false));
-    expect(recordedAvailable({ isPublic: true })).toBe(false);
+  test("public builds load the banks the author declares public (samples.publicBanks: today all, F1 2020 and FiveM)", () => {
+    soundManifest.banks.forEach((bank) => expect(bankAllowed(bank, { isPublic: true })).toBe(true));
+    expect(recordedAvailable({ isPublic: true })).toBe(true);
     expect(recordedAvailable(local)).toBe(true);
-    expect(sampleBankFor(spec(2005, "3.0 V10"), { isPublic: true })).toBeNull();
+    expect(sampleBankFor(spec(2005, "3.0 V10"), { isPublic: true })).toMatch(/^f20-/);
+    // Without the declaration a riskRipped bank stays out of a public build.
+    soundManifest.banks.forEach((bank) => expect(bankShippable(bank, null)).toBe(false));
   });
 });
 
@@ -257,7 +261,6 @@ describe("bank files", () => {
     expect(fetchBytes).toHaveBeenCalledTimes(1);
     expect(fetchBytes.mock.calls[0][0]).toMatch(/\/manager-assets\/sounds\/engines\/test\.wav\?v=abc$/);
     await expect(loadEngineBank(ctx, "missing", { fetchBytes, manifest, isPublic: false })).rejects.toThrow();
-    await expect(loadEngineBank({ createBuffer: fakeBuffer }, "test", { fetchBytes, manifest, isPublic: true })).rejects.toThrow();
   });
 });
 
@@ -269,6 +272,7 @@ describe("recorded voice (mocked Web Audio)", () => {
     ctx.createGain = () => node({ gain: param(1) });
     ctx.createBiquadFilter = () => node({ frequency: param(), Q: param() });
     ctx.createChannelSplitter = () => node();
+    ctx.createWaveShaper = () => node({ curve: null, oversample: "none" });
     ctx.createOscillator = () => node({ frequency: param() });
     ctx.createBufferSource = () => {
       ctx.sources += 1;
@@ -306,16 +310,15 @@ describe("AUD-C10 licences: public builds and defaults (SRS 3.3, 7.3)", () => {
     });
   });
 
-  test("PUBLIC_BUILD=1 (or REACT_APP_PUBLIC_BUILD=true) is a public build: no bank for a riskRipped engine", () => {
+  test("PUBLIC_BUILD=1 (or REACT_APP_PUBLIC_BUILD=true) is a public build: it keeps the declared-public banks", () => {
     expect(publicBuild({})).toBe(false);
     expect(publicBuild({ PUBLIC_BUILD: "1" })).toBe(true);
     expect(publicBuild({ REACT_APP_PUBLIC_BUILD: "true" })).toBe(true);
     expect(publicBuild({ PUBLIC_BUILD: "0" })).toBe(false);
     process.env.PUBLIC_BUILD = "1";
-    expect(sampleBankFor(spec(2005, "3.0 V10"))).toBeNull();
-    expect(sampleBankFor(spec(2013, "2.4 V8", { manufacturer: "renault" }))).toBeNull();
-    expect(sampleBankFor(safetyCarSpecFor(2013))).toBeNull();
-    expect(recordedAvailable()).toBe(false);
+    expect(sampleBankFor(spec(2005, "3.0 V10"))).toMatch(/^f20-/);
+    expect(sampleBankFor(spec(2013, "2.4 V8", { manufacturer: "renault" }))).toBe("f20-v8-renault");
+    expect(recordedAvailable()).toBe(true);
     delete process.env.PUBLIC_BUILD;
     expect(sampleBankFor(spec(2005, "3.0 V10"))).not.toBeNull();
   });
@@ -328,19 +331,25 @@ describe("AUD-C10 licences: public builds and defaults (SRS 3.3, 7.3)", () => {
     expect(bankAllowed({ riskRipped: false, license: "CC0-1.0" }, { isPublic: true })).toBe(true);
   });
 
-  test("today every bank is riskRipped or unlicensed: recorded never on by default, and the public build drops every file", () => {
+  test("every bank is still riskRipped, but by the author's decision they sound by default and ship (2026-11-28)", () => {
     expect(recordedDefaultAllowed()).toBe(false);
-    expect(audioData.mixer.defaults.recorded).toBe(false);
-    expect(SAMPLES.enabledByDefault).toBe(false);
-    // Should a licensed bank arrive, the defaults may change; until all are, they must not.
-    expect(!recordedDefaultAllowed() && (audioData.mixer.defaults.recorded || SAMPLES.enabledByDefault)).toBe(false);
-    expect(publicExcludedFiles()).toEqual(soundManifest.banks.map((bank) => bank.file));
+    expect(audioData.mixer.defaults.recorded).toBe(true);
+    expect(SAMPLES.enabledByDefault).toBe(true);
+    expect(SAMPLES.publicBanks.source.length).toBeGreaterThan(3);
+    soundManifest.banks.forEach((bank) => {
+      expect(bank.riskRipped).toBe(true);
+      expect(bankDeclaredPublic(bank)).toBe(true);
+    });
+    expect(publicExcludedFiles()).toEqual([]);
+    // Without the declaration every unlicensed bank would be pruned again.
+    expect(publicExcludedFiles(soundManifest, null)).toEqual(soundManifest.banks.map((bank) => bank.file));
   });
 
   test("scripts/prunePublicSounds.js applies the same rule and removes those files from a build", () => {
     // eslint-disable-next-line global-require
     const prune = require("../../../../../scripts/prunePublicSounds");
     expect(prune.excludedFiles(soundManifest)).toEqual(publicExcludedFiles());
+    expect(prune.excludedFiles(soundManifest, null)).toEqual(publicExcludedFiles(soundManifest, null));
     const os = require("os");
     const fs = require("fs");
     const path = require("path");
@@ -350,7 +359,8 @@ describe("AUD-C10 licences: public builds and defaults (SRS 3.3, 7.3)", () => {
     fs.mkdirSync(path.dirname(path.join(dir, base, first)), { recursive: true });
     fs.writeFileSync(path.join(dir, base, first), "x");
     fs.writeFileSync(path.join(dir, "index.html"), "<html></html>");
-    expect(prune.prune(dir)).toHaveLength(1);
+    expect(prune.prune(dir)).toHaveLength(0);
+    expect(prune.prune(dir, soundManifest, null)).toHaveLength(1);
     expect(fs.existsSync(path.join(dir, base, first))).toBe(false);
     expect(fs.existsSync(path.join(dir, "index.html"))).toBe(true);
     fs.rmSync(dir, { recursive: true, force: true });

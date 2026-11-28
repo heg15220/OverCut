@@ -187,6 +187,9 @@ class UiContext {
     return node({ frequency: param(), Q: param() });
   }
 
+  createWaveShaper() {
+    return node({ curve: null, oversample: "none" });
+  }
   createOscillator() {
     const osc = node({ frequency: param(), setPeriodicWave: jest.fn() });
     this.oscs.push(osc);

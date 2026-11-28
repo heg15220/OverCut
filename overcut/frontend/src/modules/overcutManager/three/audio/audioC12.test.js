@@ -113,6 +113,7 @@ describe("AUD-C6 timbre per maker (RF-3D-04, RNF-07, SRS §6.2)", () => {
         waves.push(wave);
         return wave;
       },
+      createWaveShaper: () => node({ curve: null, oversample: "none" }),
       createOscillator: () => node({ frequency: param(), setPeriodicWave: jest.fn() }),
     };
     const made = [];
@@ -293,6 +294,9 @@ class C12Context {
   }
   createBiquadFilter() {
     return node({ frequency: param(), Q: param() });
+  }
+  createWaveShaper() {
+    return node({ curve: null, oversample: "none" });
   }
   createOscillator() {
     this.oscs += 1;

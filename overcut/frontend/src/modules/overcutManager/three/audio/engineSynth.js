@@ -30,7 +30,7 @@
  *                     spec shape, from 1993 only (rules.js raceControl.safetyCar, SRS 6.2)
  *
  * The voice (Web Audio, only in the browser after a click):
- *   oscillator(PeriodicWave per cylinder count) ─┐
+ *   oscillator(PeriodicWave per cylinder count) ► saturation (grit.drive), gain shaken by jitter noise ─┐
  *   noise ► band-pass at the exhaust order ──────┼─► low-pass (load) ► cut (shift, limiter) ► out
  *   noise ► band-pass at the intake order ───────┤
  *   turbo / MGU-K / MGU-H tones (their era) ─────┘
@@ -506,9 +506,29 @@ export const limiterDepthOf = (drive) => {
   return drive.limiter ? VOICING.limiterDepth : 0;
 };
 
+/**
+ * The saturation curve of the engine wave (voicing.grit): tanh(drive·x) / tanh(drive) over
+ * x in [-1, 1], `size` points, so ±1 stays ±1 and the overtones it adds fill the gaps
+ * between the firing orders (without it the wave was close to a sine and sounded like a beep).
+ */
+export const saturationCurve = (drive = VOICING.grit.drive, size = VOICING.grit.curveSize) => {
+  const curve = new Float32Array(size);
+  const norm = Math.tanh(drive);
+  for (let i = 0; i < size; i += 1) {
+    const x = (i * 2) / (size - 1) - 1;
+    curve[i] = Math.tanh(drive * x) / norm;
+  }
+  return curve;
+};
+
 // ------------------------------------------------------------------ Web Audio voice
 
 const waveCache = new WeakMap();
+const curveCache = new WeakMap();
+const curveFor = (ctx) => {
+  if (!curveCache.has(ctx)) curveCache.set(ctx, saturationCurve());
+  return curveCache.get(ctx);
+};
 
 /** One PeriodicWave per (context, cylinders, voicing), shared by every car with that engine. */
 const waveFor = (ctx, spec, random) => {
@@ -538,9 +558,23 @@ export const createEngineVoice = (ctx, noiseBuffer, random) => {
   tone.Q.value = VOICING.filter.q;
   tone.connect(cut).connect(out);
 
+  // The wave, saturated (voicing.grit.drive) and shaken by combustion jitter: low-passed noise
+  // added to the wave's gain, so no two cycles are quite alike (voicing.grit.jitter*).
   const osc = ctx.createOscillator();
   const oscGain = ctx.createGain();
-  osc.connect(oscGain).connect(tone);
+  const shaper = ctx.createWaveShaper();
+  shaper.curve = curveFor(ctx);
+  shaper.oversample = "2x";
+  osc.connect(oscGain).connect(shaper).connect(tone);
+  const jitterSrc = ctx.createBufferSource();
+  jitterSrc.buffer = noiseBuffer;
+  jitterSrc.loop = true;
+  const jitterFilter = ctx.createBiquadFilter();
+  jitterFilter.type = "lowpass";
+  jitterFilter.frequency.value = VOICING.grit.jitterHz;
+  const jitterGain = ctx.createGain();
+  jitterGain.gain.value = VOICING.grit.jitterGain;
+  jitterSrc.connect(jitterFilter).connect(jitterGain).connect(oscGain.gain);
 
   const band = (gainValue) => {
     const src = ctx.createBufferSource();
@@ -577,6 +611,11 @@ export const createEngineVoice = (ctx, noiseBuffer, random) => {
 
   const sources = [osc, exhaust.src, intake.src, whine, electric, limiterLfo];
   sources.forEach((node) => node.start());
+  // Each pooled voice reads the shared noise from its own point (seeded), so the cars' jitter
+  // is not in step.
+  const noiseSeconds = noiseBuffer?.duration > 0 ? noiseBuffer.duration : 0;
+  jitterSrc.start(0, noiseSeconds && random ? random() * noiseSeconds : 0);
+  sources.push(jitterSrc);
   let cutUntil = 0;
   let pitchUntil = 0;
   let lastBase = null;

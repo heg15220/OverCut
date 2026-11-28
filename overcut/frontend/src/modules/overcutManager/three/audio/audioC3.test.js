@@ -58,6 +58,9 @@ class FakeContext {
   createBiquadFilter() {
     return node({ frequency: param(), Q: param(), gain: param() });
   }
+  createWaveShaper() {
+    return node({ curve: null, oversample: "none" });
+  }
   createOscillator() {
     this.oscillators += 1;
     return node({ frequency: param(), setPeriodicWave: jest.fn() });

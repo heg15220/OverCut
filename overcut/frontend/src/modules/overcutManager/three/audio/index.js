@@ -72,9 +72,9 @@
  * (stingIn / stingOut) or, without it, on entering and leaving the replay; and the menus carry
  * our own generative music (music.js) on the `music` bus, silent in every live view.
  *
- * Recorded engines (AUD-C10): off by default (mixer.defaults.recorded false); every bank is
- * riskRipped or without a licence, so it only sounds when the viewer turns it on in a local
- * build, never in a public one (engineSamples.bankAllowed).
+ * Recorded engines: on by default (mixer.defaults.recorded true, 2026-11-28, author's decision
+ * replacing AUD-C10). Every bank is riskRipped; a public build ships the ones audio.json
+ * samples.publicBanks declares public (today all) and the licensed ones (engineSamples.bankAllowed).
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";

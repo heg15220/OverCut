@@ -13,7 +13,7 @@ import schema from "../../engine/packs/schema/audio.schema.json";
 import audioData from "../../data/balance/audio.json";
 import {
   cycleFrequency, driveStep, engineSpecFor, eraFor, firingFrequency, gearSpeeds, harmonicWeights, hybridTones, loadFromAccel, nextGear, parseFormula, rpmByYear,
-  shiftCutGain, shiftEnvelope, shiftProfileFor, pitLimiterFor, pitHoldKmh, limiterDepthOf, rpmInGear, createEngineVoice,
+  shiftCutGain, shiftEnvelope, shiftProfileFor, pitLimiterFor, pitHoldKmh, limiterDepthOf, rpmInGear, createEngineVoice, saturationCurve,
 } from "./engineSynth";
 import { assignVoices, blendMix, busGains, cameraListener, cameraMix, cameraUsable, createMixer, cutEnvelope, dbToGain, makeupDb, onboardLoudness, distanceGain, dopplerFactor, fastForwardOn, listenerFor, loadSettings, resolveView, saveSettings, selectVoices, settingsCurrent, sliderToGain, transitionAt, viewMix, viewTransition } from "./mixer";
 import { createFastForwardBed, fastForwardBedLevel } from "./fastForwardBed";
@@ -144,6 +144,23 @@ describe("engine maths", () => {
     expect(w[0]).toBe(0);
   });
 
+  test("the wave is not a beep: the firing note carries well under half the energy (RF-3D-04, voicing.grit)", () => {
+    [4, 6, 8, 10, 12].forEach((cylinders) => {
+      const w = harmonicWeights(cylinders, audioData.voicing.byCylinders[String(cylinders)], audioData.voicing.byCylinders[String(cylinders)].halfOrder);
+      const energy = w.reduce((sum, x) => sum + x * x, 0);
+      expect((w[cylinders] * w[cylinders]) / energy).toBeLessThan(0.45);
+      // Something between the firing orders too (the cycle's own orders, the half order).
+      const between = w.reduce((sum, x, n) => (n % cylinders === 0 ? sum : sum + x * x), 0);
+      expect(between / energy).toBeGreaterThan(0.06);
+    });
+    const curve = saturationCurve(2.2, 1025);
+    expect(curve).toHaveLength(1025);
+    expect(curve[0]).toBeCloseTo(-1, 6);
+    expect(curve[1024]).toBeCloseTo(1, 6);
+    expect(curve[512]).toBeCloseTo(0, 6);
+    for (let i = 1; i < curve.length; i += 1) expect(curve[i]).toBeGreaterThan(curve[i - 1]);
+  });
+
   test("gearbox: shifts up at the shift point, down with hysteresis, limiter past top speed", () => {
     const spec = engineSpecFor(2012, { formula: "2.4 V8" });
     const speeds = gearSpeeds(spec);
@@ -241,9 +258,10 @@ describe("mixer", () => {
         throw new Error("blocked");
       },
     };
-    expect(loadSettings(broken)).toEqual(audioData.mixer.defaults);
+    const expected = audioData.mixer.defaults;
+    expect(loadSettings(broken)).toEqual(expected);
     expect(() => saveSettings({ master: 0.5 }, broken)).not.toThrow();
-    expect(loadSettings({ getItem: () => "{not json" })).toEqual(audioData.mixer.defaults);
+    expect(loadSettings({ getItem: () => "{not json" })).toEqual(expected);
   });
 
   test("inverse distance law and Doppler", () => {
@@ -335,6 +353,9 @@ class FakeContext {
   }
   createBiquadFilter() {
     return node({ frequency: param(), Q: param() });
+  }
+  createWaveShaper() {
+    return node({ curve: null, oversample: "none" });
   }
   createOscillator() {
     this.oscillators += 1;
@@ -1082,22 +1103,25 @@ const gainSpy = () => {
   return box;
 };
 
-describe("AUD-C10 recorded engines off by default (SRS 3.3, 7.3; F1M24-CHINA §1.4 rule 6)", () => {
-  test("defaults: synthesised (recorded false, samples off) while any bank is riskRipped or has no licence", () => {
-    expect(audioData.mixer.defaults.recorded).toBe(false);
-    expect(audioData.samples.enabledByDefault).toBe(false);
-    expect(loadSettings(null).recorded).toBe(false);
+describe("recorded engines on by default in every build (2026-11-28, author's decision; proposed amendment to SRS 7.3, replaces AUD-C10)", () => {
+  test("defaults: recorded on, F1 2020 mod banks first", () => {
+    expect(audioData.mixer.defaults.recorded).toBe(true);
+    expect(audioData.samples.enabledByDefault).toBe(true);
+    expect(loadSettings(null).recorded).toBe(true);
   });
 
-  test("a mix saved before settingsVersion keeps its volumes but not the old default recorded: true", () => {
+  test("a mix saved before settingsVersion keeps its volumes but not its recorded; the viewer's choice now is kept", () => {
     const store = new Map();
     const fake = { getItem: (key) => (store.has(key) ? store.get(key) : null), setItem: (key, value) => store.set(key, value) };
-    store.set(audioData.mixer.storageKey, JSON.stringify({ master: 0.4, engine: 0.5, ambience: 0.2, muted: false, recorded: true }));
-    expect(loadSettings(fake)).toMatchObject({ master: 0.4, engine: 0.5, recorded: false });
-    // The viewer's own choice, saved now, is kept.
-    saveSettings({ ...loadSettings(fake), recorded: true }, fake);
+    store.set(audioData.mixer.storageKey, JSON.stringify({ master: 0.4, engine: 0.5, ambience: 0.2, muted: false, recorded: false, v: 2 }));
+    expect(loadSettings(fake)).toMatchObject({ master: 0.4, engine: 0.5, recorded: true });
+    saveSettings({ ...loadSettings(fake), recorded: false }, fake);
     expect(settingsCurrent(JSON.parse(store.get(audioData.mixer.storageKey)))).toBe(true);
-    expect(loadSettings(fake).recorded).toBe(true);
+    expect(loadSettings(fake).recorded).toBe(false);
+  });
+
+  test("the local default prefers the F1 2020 mod banks (samples.cars[])", () => {
+    audioData.samples.cars.forEach((row) => expect(row.bank[0]).toMatch(/^f20-/));
   });
 });
 

@@ -250,7 +250,7 @@
     "voicing": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["maxHarmonics", "byCylinders", "layoutHalfOrder", "turboMuffle", "noise", "filter", "load", "downshiftShare", "launchShare", "limiterHz", "limiterDepth", "downshift", "pitLimiter", "crackleRatePerSec", "crackleGain", "smoothingSec"],
+      "required": ["maxHarmonics", "byCylinders", "layoutHalfOrder", "turboMuffle", "grit", "noise", "filter", "load", "downshiftShare", "launchShare", "limiterHz", "limiterDepth", "downshift", "pitLimiter", "crackleRatePerSec", "crackleGain", "smoothingSec"],
       "properties": {
         "$comment": {"type": "string"},
         "maxHarmonics": {"type": "integer", "minimum": 8, "maximum": 256},
@@ -263,6 +263,18 @@
           "properties": {"$comment": {"type": "string"}, "V": {"$ref": "#/definitions/positive"}, "F": {"$ref": "#/definitions/positive"}, "W": {"$ref": "#/definitions/positive"}, "L": {"$ref": "#/definitions/positive"}}
         },
         "turboMuffle": {"$ref": "#/definitions/share"},
+        "grit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["drive", "curveSize", "jitterHz", "jitterGain"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "drive": {"type": "number", "minimum": 0.1, "maximum": 10},
+            "curveSize": {"type": "integer", "minimum": 65, "maximum": 8193},
+            "jitterHz": {"$ref": "#/definitions/positive"},
+            "jitterGain": {"type": "number", "minimum": 0, "maximum": 10}
+          }
+        },
         "noise": {
           "type": "object",
           "additionalProperties": false,
@@ -527,7 +539,7 @@
       "properties": {
         "$comment": {"type": "string"},
         "enabledByDefault": {"type": "boolean"},
-        "enabledByDefaultNote": {"type": "string"},
+        "enabledByDefaultNote": {"type": "string"}, "publicBanks": {"type": "object", "additionalProperties": false, "required": ["idPattern", "source"], "properties": {"$comment": {"type": "string"}, "idPattern": {"type": "string", "minLength": 2}, "source": {"type": "string", "minLength": 3}}},
         "pitchFollow": {"type": "number", "minimum": 0, "maximum": 1},
         "minRate": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
         "maxRate": {"type": "number", "minimum": 1, "maximum": 4},
@@ -561,6 +573,7 @@
       "properties": {
         "storageKey": {"$ref": "#/definitions/text"},
         "settingsVersion": {"type": "integer", "minimum": 1},
+        "recordedNote": {"type": "string"},
         "settingsVersionNote": {"type": "string"},
         "defaults": {
           "type": "object",
