@@ -1,7 +1,7 @@
 {
  "$comment": "GENERADO por tools/assets/build_assets.py: no editar a mano (SRS 4.3, RF-3D-01). Las rutas son relativas a /manager-assets/.",
  "version": 1,
- "hash": "1a182cd81009fa63",
+ "hash": "4c884b30070898a2",
  "baseUrl": "/manager-assets/",
  "cars": [
   {
@@ -15446,6 +15446,60 @@
  ],
  "circuits": [
   {
+   "circuitRef": "austin",
+   "layoutId": "austin-1",
+   "layoutRef": "americas",
+   "validFrom": 2012,
+   "validTo": 2026,
+   "release": "circuitos-austin-circuit-of-the-americas-2012-layout",
+   "sourceFile": "austin_circuit_of_the_americas_2012_layout.glb",
+   "file": "circuits/austin-1.glb",
+   "bytes": 10736876,
+   "sha256": "873ee1d5dd2b187f",
+   "splineId": "austin-1",
+   "spline": "splines/austin-1.json",
+   "lengthM": 5432.2,
+   "realKm": 5.513,
+   "lengthError": -0.0147,
+   "deviation": {
+    "maxM": 2.15,
+    "p95M": 0.1,
+    "meanM": 0.037,
+    "measuredShare": 0.819,
+    "rawMaxM": 2.65,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (líneas pintadas), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": false,
+   "reviewApproved": true,
+   "edgeReference": "líneas pintadas",
+   "geoFit": null,
+   "start": {
+    "source": "manual",
+    "shiftM": 0,
+    "confidence": "reviewed"
+   },
+   "geoCheck": {
+    "id": "us-2012",
+    "rmsAsIs": 13,
+    "rmsMirrored": 219,
+    "mirrored": false,
+    "orderAsGeo": false
+   },
+   "author": "Dave Love SketchFab",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/austin-circuit-of-the-americas-2012-layout-5fb6c4716f3c4ff2bd056bf72cd1a102",
+   "title": "Austin Circuit of the Americas 2012 layout",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/austin-circuit-of-the-americas-2012-layout-5fb6c4716f3c4ff2bd056bf72cd1a102: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+    "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+   ]
+  },
+  {
    "circuitRef": "bahrain",
    "layoutId": "bahrain-1",
    "layoutRef": "bahrain",
@@ -15498,6 +15552,60 @@
     "Sketchfab https://sketchfab.com/3d-models/bahrain-international-circuit-e93b0a1892c44efebbe0a92bf1ff479d: title 'Bahrain International Circuit', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-21; self-applied tags: Ripped, asseto-corsa, asseto-corsa-3d-model, ripped-model",
     "Description is Wikipedia text about the circuit; no authorship or origin claim.",
     "GLB materials Bahrainv3001791Mtl_97, Material_41.001_n; nodes bahrain_v3.001127 plus an embedded second Sketchfab_model root: a merged re-export of someone else's 'bahrain_v3' model."
+   ]
+  },
+  {
+   "circuitRef": "hockenheimring",
+   "layoutId": "hockenheimring-4",
+   "layoutRef": "hockenheimring",
+   "validFrom": 2002,
+   "validTo": 2019,
+   "release": "circuitos-hockenheimring-sidewalknz",
+   "sourceFile": "hockenheimring.glb",
+   "file": "circuits/hockenheimring-4.glb",
+   "bytes": 22499424,
+   "sha256": "031cf87a2e838d9d",
+   "splineId": "hockenheimring-4",
+   "spline": "splines/hockenheimring-4.json",
+   "lengthM": 4579.8,
+   "realKm": 4.574,
+   "lengthError": 0.0013,
+   "deviation": {
+    "maxM": 3,
+    "p95M": 0.05,
+    "meanM": 0.02,
+    "measuredShare": 0.967,
+    "rawMaxM": 4,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (líneas pintadas), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": false,
+   "reviewApproved": true,
+   "edgeReference": "líneas pintadas",
+   "geoFit": null,
+   "start": {
+    "source": "pit-lane",
+    "shiftM": 0,
+    "confidence": "reviewed"
+   },
+   "geoCheck": {
+    "id": "de-1932",
+    "rmsAsIs": 4,
+    "rmsMirrored": 212,
+    "mirrored": false,
+    "orderAsGeo": false
+   },
+   "author": "SidewalkNZ",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/hockenheimring-baaf504a7b8b4a2aa04e0fde5d6f9866",
+   "title": "Hockenheimring",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/hockenheimring-baaf504a7b8b4a2aa04e0fde5d6f9866: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+    "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
    ]
   },
   {
@@ -15556,6 +15664,60 @@
    ]
   },
   {
+   "circuitRef": "imola",
+   "layoutId": "imola-3",
+   "layoutRef": "imola",
+   "validFrom": 2020,
+   "validTo": 2025,
+   "release": "circuitos-imola-circuit-2024-layout",
+   "sourceFile": "imola_circuit_2024_layout.glb",
+   "file": "circuits/imola-3.glb",
+   "bytes": 24410916,
+   "sha256": "59dac7af40055afa",
+   "splineId": "imola-3",
+   "spline": "splines/imola-3.json",
+   "lengthM": 4857.7,
+   "realKm": 4.909,
+   "lengthError": -0.0104,
+   "deviation": {
+    "maxM": 3.7,
+    "p95M": 0.25,
+    "meanM": 0.076,
+    "measuredShare": 0.712,
+    "rawMaxM": 5.95,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (líneas pintadas), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": false,
+   "reviewApproved": true,
+   "edgeReference": "líneas pintadas",
+   "geoFit": null,
+   "start": {
+    "source": "pit-complex",
+    "shiftM": 0,
+    "confidence": "reviewed"
+   },
+   "geoCheck": {
+    "id": "it-1953",
+    "rmsAsIs": 15,
+    "rmsMirrored": 108,
+    "mirrored": false,
+    "orderAsGeo": false
+   },
+   "author": "Dave Love SketchFab",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/imola-circuit-2024-layout-72f958df3530472cb75464218b3d657c",
+   "title": "Imola Circuit 2024 layout",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/imola-circuit-2024-layout-72f958df3530472cb75464218b3d657c: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+    "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+   ]
+  },
+  {
    "circuitRef": "interlagos",
    "layoutId": "interlagos-2",
    "layoutRef": "interlagos",
@@ -15608,6 +15770,60 @@
     "Sketchfab https://sketchfab.com/3d-models/failed-import-interlagos-circuit-2023-layout-4e5f0ebb2f2b48d289d5f6231c22512b: title '(failed import) Interlagos Circuit 2023 layout', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-16; self-applied tags: Ripped, asseto-corsa, asseto-corsa-3d-model, ripped-model",
     "Description is Wikipedia text about the circuit; no authorship or origin claim.",
     "Title starts '(failed import)'. GLB node interlagos_dcgp, materials rmbla.004_n: a converted mod track."
+   ]
+  },
+  {
+   "circuitRef": "istanbul",
+   "layoutId": "istanbul-1",
+   "layoutRef": "istanbul",
+   "validFrom": 2005,
+   "validTo": 2021,
+   "release": "circuitos-istanbul-park",
+   "sourceFile": "istanbul_park.glb",
+   "file": "circuits/istanbul-1.glb",
+   "bytes": 32709552,
+   "sha256": "0e42bd61bc60b6e5",
+   "splineId": "istanbul-1",
+   "spline": "splines/istanbul-1.json",
+   "lengthM": 5301.5,
+   "realKm": 5.338,
+   "lengthError": -0.0068,
+   "deviation": {
+    "maxM": 0.297,
+    "p95M": 0.047,
+    "meanM": 0.012,
+    "measuredShare": 0.935,
+    "rawMaxM": 0.75,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (asfalto), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": true,
+   "reviewApproved": true,
+   "edgeReference": "asfalto",
+   "geoFit": null,
+   "start": {
+    "source": "pit-lane",
+    "shiftM": 0,
+    "confidence": "reviewed"
+   },
+   "geoCheck": {
+    "id": "tr-2005",
+    "rmsAsIs": 9,
+    "rmsMirrored": 203,
+    "mirrored": false,
+    "orderAsGeo": false
+   },
+   "author": "SidewalkNZ",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/istanbul-park-ce0d64f6f3bd4d9491abb0de9ff1700f",
+   "title": "Istanbul Park",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/istanbul-park-ce0d64f6f3bd4d9491abb0de9ff1700f: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+    "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
    ]
   },
   {
@@ -15776,6 +15992,54 @@
   },
   {
    "circuitRef": "nurburgring",
+   "layoutId": "nurburgring-3",
+   "layoutRef": "nurburgring",
+   "validFrom": 1995,
+   "validTo": 2001,
+   "release": "circuitos-nurburgring-gp-1995-layout-display",
+   "sourceFile": "nurburgring_gp_1995_layout_display.glb",
+   "file": "circuits/nurburgring-3.glb",
+   "bytes": 12226356,
+   "sha256": "8f0bdf60025890c5",
+   "splineId": "nurburgring-3",
+   "spline": "splines/nurburgring-3.json",
+   "lengthM": 4550,
+   "realKm": 4.556,
+   "lengthError": -0.0013,
+   "deviation": {
+    "maxM": 2.094,
+    "p95M": 0.047,
+    "meanM": 0.017,
+    "measuredShare": 0.814,
+    "rawMaxM": 3.828,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (asfalto), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": false,
+   "reviewApproved": true,
+   "edgeReference": "asfalto",
+   "geoFit": null,
+   "start": {
+    "source": "manual",
+    "shiftM": 0,
+    "confidence": "reviewed"
+   },
+   "geoCheck": null,
+   "author": "Dave Bored SketchFab",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/read-description-nurburgring-gp-1995-layout-b86a0096abd141abbc6e22984af2d26a",
+   "title": "(READ DESCRIPTION) Nürburgring GP 1995 layout",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/read-description-nurburgring-gp-1995-layout-b86a0096abd141abbc6e22984af2d26a: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+    "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+   ]
+  },
+  {
+   "circuitRef": "nurburgring",
    "layoutId": "nurburgring-4",
    "layoutRef": "nurburgring",
    "validFrom": 2002,
@@ -15826,6 +16090,60 @@
    "provenanceEvidence": [
     "Sketchfab https://sketchfab.com/3d-models/esda-nurburgring-grand-prix-04fabfa7b44741dbb48701d158b64daa: title 'ESDA Nürburgring Grand Prix', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-11; self-applied tags: Ripped, asseto-corsa, asseto-corsa-3d-model, ripped-model",
     "Description: \"24H LAYOUT (with Nordschleife and GP) : https://mega.nz/file/NRdQUR6C#Dxsps2rd85hdFqAkZtU1ZMJilLvRENdP_cHxoMwkMaw The Nürburgring Grand Prix (GP) circuit is a modern, FIA Grade 1 motorsports facility located in Nürburg, ...\""
+   ]
+  },
+  {
+   "circuitRef": "sepang",
+   "layoutId": "sepang-1",
+   "layoutRef": "sepang",
+   "validFrom": 1999,
+   "validTo": 2026,
+   "release": "circuitos-sepang-international-circuit",
+   "sourceFile": "sepang_international_circuit.glb",
+   "file": "circuits/sepang-1.glb",
+   "bytes": 22233424,
+   "sha256": "9499e4cfa3b0125a",
+   "splineId": "sepang-1",
+   "spline": "splines/sepang-1.json",
+   "lengthM": 5551.9,
+   "realKm": 5.543,
+   "lengthError": 0.0016,
+   "deviation": {
+    "maxM": 0.15,
+    "p95M": 0.05,
+    "meanM": 0.01,
+    "measuredShare": 0.976,
+    "rawMaxM": 1.9,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (líneas pintadas), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": true,
+   "reviewApproved": true,
+   "edgeReference": "líneas pintadas",
+   "geoFit": null,
+   "start": {
+    "source": "pit-complex",
+    "shiftM": 0,
+    "confidence": "reviewed"
+   },
+   "geoCheck": {
+    "id": "my-1999",
+    "rmsAsIs": 4,
+    "rmsMirrored": 147,
+    "mirrored": false,
+    "orderAsGeo": true
+   },
+   "author": "SidewalkNZ",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/sepang-international-circuit-660c2b579d53473b90236b8ffd1fe096",
+   "title": "Sepang International Circuit",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/sepang-international-circuit-660c2b579d53473b90236b8ffd1fe096: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+    "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
    ]
   },
   {
@@ -15930,6 +16248,54 @@
     "Sketchfab https://sketchfab.com/3d-models/silverstone-circuit-1999-layout-cad872e65ded4292a2061a7cc3b48d78: title 'Silverstone Circuit 1999 layout', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-07; self-applied tags: Ripped, asseto-corsa, asseto-corsa-3d-model, ripped-model",
     "Description is Wikipedia text about the circuit; no authorship or origin claim.",
     "GLB materials BUILDF, BUILDF_n; node silverstone_1999: a 1999 layout, as in the ISI F1 Challenge 99-02 / rFactor track mods."
+   ]
+  },
+  {
+   "circuitRef": "spa-francorchamps",
+   "layoutId": "spa-francorchamps-2",
+   "layoutRef": "spa",
+   "validFrom": 1983,
+   "validTo": 2002,
+   "release": "circuitos-circuit-de-spa-francorchamps-1998-layout",
+   "sourceFile": "circuit_de_spa_francorchamps_1998_layout.glb",
+   "file": "circuits/spa-francorchamps-2.glb",
+   "bytes": 6823832,
+   "sha256": "5c25563eeae7e2d4",
+   "splineId": "spa-francorchamps-2",
+   "spline": "splines/spa-francorchamps-2.json",
+   "lengthM": 6833.8,
+   "realKm": 7.001,
+   "lengthError": -0.0239,
+   "deviation": {
+    "maxM": 0.5,
+    "p95M": 0.047,
+    "meanM": 0.018,
+    "measuredShare": 0.874,
+    "rawMaxM": 1.781,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (asfalto), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": true,
+   "reviewApproved": true,
+   "edgeReference": "asfalto",
+   "geoFit": null,
+   "start": {
+    "source": "manual",
+    "shiftM": 0,
+    "confidence": "reviewed"
+   },
+   "geoCheck": null,
+   "author": "Dave Love SketchFab",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/circuit-de-spa-francorchamps-1998-layout-2e1bba313b38460bbcf6573f3c93f5d2",
+   "title": "Circuit de Spa-Francorchamps 1998 layout",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/circuit-de-spa-francorchamps-1998-layout-2e1bba313b38460bbcf6573f3c93f5d2: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+    "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
    ]
   },
   {
@@ -16039,6 +16405,102 @@
    "provenanceEvidence": [
     "Sketchfab https://sketchfab.com/3d-models/suzuka-3fb86f8c589748a9af81341db4ae8822: title 'Suzuka', licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ), published 2026-10-30",
     "Description: \"F1 2010\""
+   ]
+  },
+  {
+   "circuitRef": "yas-marina",
+   "layoutId": "yas-marina-1",
+   "layoutRef": "yas_marina",
+   "validFrom": 2009,
+   "validTo": 2020,
+   "release": "circuitos-yas-marina-circuit",
+   "sourceFile": "yas_marina_circuit.glb",
+   "file": "circuits/yas-marina-1.glb",
+   "bytes": 28723528,
+   "sha256": "999b889ee62ebb6e",
+   "splineId": "yas-marina-1",
+   "spline": "splines/yas-marina-1.json",
+   "lengthM": 5548,
+   "realKm": 5.554,
+   "lengthError": -0.0011,
+   "deviation": {
+    "maxM": 0.2,
+    "p95M": 0.05,
+    "meanM": 0.028,
+    "measuredShare": 0.97,
+    "rawMaxM": 0.3,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (líneas pintadas), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": true,
+   "reviewApproved": true,
+   "edgeReference": "líneas pintadas",
+   "geoFit": null,
+   "start": {
+    "source": "pit-lane",
+    "shiftM": 0,
+    "confidence": "reviewed"
+   },
+   "geoCheck": null,
+   "author": "SidewalkNZ",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/yas-marina-circuit-4e4f5c4f902b4fe2b28314400fa59521",
+   "title": "Yas Marina Circuit",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/yas-marina-circuit-4e4f5c4f902b4fe2b28314400fa59521: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+    "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
+   ]
+  },
+  {
+   "circuitRef": "yeongam",
+   "layoutId": "yeongam-1",
+   "layoutRef": "yeongam",
+   "validFrom": 2010,
+   "validTo": 2013,
+   "release": "circuitos-korean-international-circuit",
+   "sourceFile": "korean_international_circuit.glb",
+   "file": "circuits/yeongam-1.glb",
+   "bytes": 32611372,
+   "sha256": "59a4832dbbdd3496",
+   "splineId": "yeongam-1",
+   "spline": "splines/yeongam-1.json",
+   "lengthM": 5585.3,
+   "realKm": 5.615,
+   "lengthError": -0.0053,
+   "deviation": {
+    "maxM": 0.15,
+    "p95M": 0.05,
+    "meanM": 0.01,
+    "measuredShare": 0.976,
+    "rawMaxM": 0.35,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (líneas pintadas), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": true,
+   "reviewApproved": true,
+   "edgeReference": "líneas pintadas",
+   "geoFit": null,
+   "start": {
+    "source": "manual",
+    "shiftM": 0,
+    "confidence": "reviewed"
+   },
+   "geoCheck": null,
+   "author": "SidewalkNZ",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/korean-international-circuit-be4aa4358e7a46acad194d31167b28c9",
+   "title": "Korean International Circuit",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/korean-international-circuit-be4aa4358e7a46acad194d31167b28c9: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+    "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
    ]
   }
  ]

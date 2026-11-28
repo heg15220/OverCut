@@ -478,6 +478,567 @@
         "note": "ESDA Nürburgring Grand Prix (Tyler_Dave, CC BY; ripeado según provenance.json): el GLB 'GP 2016 layout' está a escala 0,85 (vuelta de 4,4 km). Asfalto por material ('asphalt-'), ciclo del grafo con el puente de carretera partido por altura. Cumple el criterio 7.2: máx 0,25 m (p95 0,05 m) en el 86 %; 5.142 m (-0,1 %). Forma correcta con Mercedes Arena; meta a media recta de boxes. Sin reflejar (ICP recortado 2,2 m frente a 45,4 m)."
       },
       "group": "material"
+    },
+    {
+      "splineId": "silverstone-8",
+      "circuitId": "silverstone",
+      "layoutRef": "silverstone",
+      "layoutId": "silverstone-8",
+      "validFrom": 2010,
+      "validTo": 2026,
+      "km": 5.891,
+      "direction": "CLOCKWISE",
+      "geoId": "gb-1948",
+      "release": "circuitos-silverstone-circuit-2024-layout",
+      "file": "silverstone_circuit_2024_layout.glb",
+      "method": "cycle-geo",
+      "review": {
+        "approved": false,
+        "startNear": [22.0, -843.5],
+        "startReviewed": true,
+        "note": "Revisado el 28/11 en silverstone-8.track.png: trazado Arena 2010-2026 correcto (Abbey, Village-Loop, Wellington, Brooklands-Luffield, Copse, Maggotts-Becketts, Hangar, Stowe, Club), sentido horario, sin reflejar (ICP 7 m frente a 168 m), meta en la recta de The Wing. SIN APROBAR: la malla de pista del modelo es solo la banda de goma ('groove', 7 m de ancho; la pista real tiene unos 15 m), así que la anchura y la trazada salen mal (calibratedCircuit.test.js pide una mediana de 8-18 m). Extraída por material cumplía el criterio 7.2 (máx 0,06 m), pero con esa anchura; por mallas, tampoco cumple (máx 3,8 m en el 73 %). El motor sigue con el trazado procedural para 2010-2026."
+      }
+    },
+    {
+      "splineId": "catalunya-4",
+      "circuitId": "catalunya",
+      "layoutRef": "catalunya",
+      "layoutId": "catalunya-4",
+      "validFrom": 2007,
+      "validTo": 2020,
+      "km": 4.655,
+      "direction": "CLOCKWISE",
+      "geoId": "es-1991",
+      "release": "circuitos-circuit-de-catalunya-sidewalknz",
+      "file": "circuit_de_catalunya.glb",
+      "method": "cycle-geo",
+      "group": "material",
+      "review": {
+        "approved": false,
+        "startReviewed": true,
+        "note": "Revisado el 28/11 en catalunya-4.track.png: SidewalkNZ (F1 2010) con la chicane de 2007 antes de la última curva; forma correcta (Elf-Renault-Repsol, Seat, La Caixa, chicane, New Holland), sentido horario; calle de boxes con entrada tras la última curva y salida pasada la T1. Desviación máx 3,6 m (p95 0,03 m) medida en el 91 %: el máximo es un cruce con la escapatoria. 4.641 m (-0,3 %). Sin reflejar (ICP 13 m frente a 172 m). Meta a mitad de la recta de boxes (complejo de boxes), revisada. SIN APROBAR tras los tests (28/11): con esta spline la vuelta física del mejor coche de 2012 sale un 4,1 % por debajo de la pole real (physics.test.js, banda ±3 %); hasta encontrar la causa, el motor sigue con el trazado procedural."
+      }
+    },
+    {
+      "splineId": "catalunya-6",
+      "circuitId": "catalunya",
+      "layoutRef": "catalunya",
+      "layoutId": "catalunya-6",
+      "validFrom": 2023,
+      "validTo": 2026,
+      "km": 4.657,
+      "direction": "CLOCKWISE",
+      "geoId": null,
+      "release": "circuitos-barcelona-catalunya-grand-prix-2023-layout",
+      "file": "barcelona_catalunya_grand_prix_2023_layout.glb",
+      "method": "cycle",
+      "group": "material",
+      "review": {
+        "approved": false,
+        "startNear": [279.1, -74.3],
+        "startReviewed": true,
+        "note": "Revisado el 28/11 en catalunya-6.track.png: forma correcta del trazado 2023-2026 (sin chicane final) y meta en la recta de boxes, pero la línea central tiene quiebros donde las líneas pintadas se cortan (salida de la T9, T10, T12) y la desviación máx es de 2,55 m medida en el 74 %. Además, extract_pitlane toma como calle de boxes una vía de servicio por fuera de la T1-T3 (1.170 m). Sin aprobar: el motor sigue con el trazado procedural para 2023-2026. Con guía del trazado real (es-1991) no sale ningún ciclo (1.504 m)."
+      }
+    },
+    {
+      "splineId": "austin-1",
+      "circuitId": "austin",
+      "layoutRef": "americas",
+      "layoutId": "austin-1",
+      "validFrom": 2012,
+      "validTo": 2026,
+      "km": 5.513,
+      "direction": "ANTI_CLOCKWISE",
+      "geoId": "us-2012",
+      "release": "circuitos-austin-circuit-of-the-americas-2012-layout",
+      "file": "austin_circuit_of_the_americas_2012_layout.glb",
+      "method": "cycle-geo",
+      "group": "material",
+      "review": {
+        "approved": true,
+        "startNear": [-542.9, 780.4],
+        "startReviewed": true,
+        "note": "Revisado el 28/11 en austin-1.track.png: COTA 2012, forma correcta (horquilla T1 en alto, eses, horquilla T11, contrarrecta, estadio), antihorario. Desviación máx 2,15 m (p95 0,10 m) medida en el 82 %: algo por encima del criterio 7.2 en un cruce; aprobada. 5.432 m (-1,5 %). Sin reflejar (ICP 13 m frente a 219 m). Meta movida de la contrarrecta (complejo de boxes mal detectado) a la recta de boxes junto a los garajes, antes de la T1. Con la meta revisada, extract_pitlane encuentra la calle junto a los garajes."
+      }
+    },
+    {
+      "splineId": "sepang-1",
+      "circuitId": "sepang",
+      "layoutRef": "sepang",
+      "layoutId": "sepang-1",
+      "validFrom": 1999,
+      "validTo": 2026,
+      "km": 5.543,
+      "direction": "CLOCKWISE",
+      "geoId": "my-1999",
+      "release": "circuitos-sepang-international-circuit",
+      "file": "sepang_international_circuit.glb",
+      "method": "cycle-geo",
+      "group": "material",
+      "review": {
+        "approved": true,
+        "startReviewed": true,
+        "note": "Revisado el 28/11 en sepang-1.track.png: SidewalkNZ (F1 2010), forma correcta (T1-T2, Langkawi, horquilla final entre las dos rectas), sentido horario. Cumple el criterio 7.2 (máx 0,15 m en el 98 %, líneas pintadas); 5.552 m (+0,2 %). Sin reflejar (ICP 4 m frente a 147 m). Meta a mitad de la recta principal, revisada. La calle de boxes detectada va bajo la tribuna entre las dos rectas (no junto a los garajes): longitud similar a la real, pendiente de revisar si importa al motor."
+      }
+    },
+    {
+      "splineId": "yas-marina-1",
+      "circuitId": "yas-marina",
+      "layoutRef": "yas_marina",
+      "layoutId": "yas-marina-1",
+      "validFrom": 2009,
+      "validTo": 2020,
+      "km": 5.554,
+      "direction": "ANTI_CLOCKWISE",
+      "geoId": null,
+      "release": "circuitos-yas-marina-circuit",
+      "file": "yas_marina_circuit.glb",
+      "method": "cycle",
+      "group": "material",
+      "review": {
+        "approved": true,
+        "startReviewed": true,
+        "note": "Revisado el 28/11 en yas-marina-1.track.png: SidewalkNZ (F1 2010), trazado 2009-2020 correcto (chicane y horquilla T5-T7, contrarrecta de 1,2 km, puerto deportivo, hotel), antihorario; la salida de boxes en túnel va en otra capa (multinivel). Cumple el criterio 7.2 (máx 0,20 m en el 97 %, líneas pintadas); 5.548 m (-0,1 %). Meta en la recta de boxes junto al edificio de garajes (detectada por la calle de boxes), revisada. extract_pitlane no encuentra la calle (sale en túnel): el motor usa la calle procedural."
+      }
+    },
+    {
+      "splineId": "yas-marina-2",
+      "circuitId": "yas-marina",
+      "layoutRef": "yas_marina",
+      "layoutId": "yas-marina-2",
+      "validFrom": 2021,
+      "validTo": 2026,
+      "km": 5.281,
+      "direction": "ANTI_CLOCKWISE",
+      "geoId": "ae-2009",
+      "release": "circuitos-yas-marina-circuit-abu-dhabi-2021-layout",
+      "file": "yas_marina_circuit_abu_dhabi_2021_layout.glb",
+      "group": "material",
+      "review": {
+        "approved": false,
+        "note": "No procesado (28/11): extract_spline.py no saca la vuelta con ningún método (cycle-geo por material o por mallas, auto). La malla de asfalto más larga ('tentrail_32', 4,2 km) no cubre toda la vuelta de 5.281 m y el esqueleto no forma ningún ciclo útil. El motor sigue con el trazado procedural para 2021-2026."
+      }
+    },
+    {
+      "splineId": "marina-bay-1",
+      "circuitId": "marina-bay",
+      "layoutRef": "marina_bay",
+      "layoutId": "marina-bay-1",
+      "validFrom": 2008,
+      "validTo": 2012,
+      "km": 5.073,
+      "direction": "ANTI_CLOCKWISE",
+      "geoId": null,
+      "release": "circuitos-marina-bay-street-circuit-sidewalknz",
+      "file": "marina_bay_street_circuit.glb",
+      "method": "cycle",
+      "group": "material",
+      "review": {
+        "approved": false,
+        "note": "Revisado el 28/11 en marina-bay-1.png: SidewalkNZ (F1 2010). El ciclo elegido tiene la forma general del trazado 2008-2012, pero la línea serpentea (se pega a bordes de acera) y solo se puede medir el 30 % de la vuelta (máx 3,7 m, p95 1,8 m): no cumple el criterio 7.2 y no se aprueba. El motor sigue con el trazado procedural (RF-3D-02). Pendiente: probar con guía del trazado real (sg-2008 es el de 2023, distinto en T16-T19)."
+      }
+    },
+    {
+      "splineId": "istanbul-1",
+      "circuitId": "istanbul",
+      "layoutRef": "istanbul",
+      "layoutId": "istanbul-1",
+      "validFrom": 2005,
+      "validTo": 2021,
+      "km": 5.338,
+      "direction": "ANTI_CLOCKWISE",
+      "geoId": "tr-2005",
+      "release": "circuitos-istanbul-park",
+      "file": "istanbul_park.glb",
+      "method": "cycle-geo",
+      "group": "material",
+      "review": {
+        "approved": true,
+        "startReviewed": true,
+        "note": "Revisado el 28/11 en istanbul-1.track.png: SidewalkNZ (F1 2010), forma correcta (T1 en bajada, T8 de cuatro vértices, chicane final), antihorario. Cumple el criterio 7.2 (máx 0,30 m en el 94 %); 5.302 m (-0,7 %). Sin reflejar (ICP 9 m frente a 203 m). Meta en la recta de boxes junto a los garajes (detectada por la calle de boxes), revisada. La calle de boxes sale larga (1.218 m, salida tras la T2-T3)."
+      }
+    },
+    {
+      "splineId": "yeongam-1",
+      "circuitId": "yeongam",
+      "layoutRef": "yeongam",
+      "layoutId": "yeongam-1",
+      "validFrom": 2010,
+      "validTo": 2013,
+      "km": 5.615,
+      "direction": "ANTI_CLOCKWISE",
+      "geoId": null,
+      "release": "circuitos-korean-international-circuit",
+      "file": "korean_international_circuit.glb",
+      "method": "cycle",
+      "group": "material",
+      "review": {
+        "approved": true,
+        "startNear": [374.5, 506.3],
+        "startReviewed": true,
+        "note": "Revisado el 28/11 en yeongam-1.track.png: SidewalkNZ (F1 2010), forma correcta (T1, recta larga a la horquilla T3, sector de curvas enlazadas, puerto deportivo), antihorario. Cumple el criterio 7.2 (máx 0,15 m en el 98 %, líneas pintadas); 5.585 m (-0,5 %). Meta movida del boceto (sector de enlazadas) a la recta de boxes junto a los garajes, antes de la T1. Con la meta revisada, extract_pitlane encuentra la calle junto a los garajes."
+      }
+    },
+    {
+      "splineId": "valencia-1",
+      "circuitId": "valencia",
+      "layoutRef": "valencia",
+      "layoutId": "valencia-1",
+      "validFrom": 2008,
+      "validTo": 2012,
+      "km": 5.419,
+      "direction": "CLOCKWISE",
+      "geoId": null,
+      "release": "circuitos-valencia-street-circuit",
+      "file": "valencia_street_circuit.glb",
+      "method": "cycle",
+      "group": "material",
+      "review": {
+        "approved": false,
+        "startReviewed": true,
+        "note": "Revisado el 28/11 en valencia-1.track.png: SidewalkNZ (F1 2010), forma correcta (puerto de Valencia, puente giratorio, recta del muelle), sentido horario. Desviación máx 0,50 m (p95 0,10 m) pero medida solo en el 59 % (muros y aceras de circuito urbano). 5.404 m (-0,3 %). Meta en la recta de boxes (detectada por la calle de boxes), revisada. SIN APROBAR tras los tests (28/11): con esta spline la vuelta física del mejor coche de 2012 sale un 3,4 % por debajo de la pole real (physics.test.js, banda ±3 %); hasta encontrar la causa, el motor sigue con el trazado procedural."
+      }
+    },
+    {
+      "splineId": "spielberg-3",
+      "circuitId": "spielberg",
+      "layoutRef": "red_bull_ring",
+      "layoutId": "spielberg-3",
+      "validFrom": 1997,
+      "validTo": 2026,
+      "km": 4.318,
+      "direction": "CLOCKWISE",
+      "geoId": "at-1969",
+      "release": "circuitos-redbull-ring-2025-layout",
+      "file": "redbull_ring_2025_layout.glb",
+      "group": "material",
+      "review": {
+        "approved": false,
+        "note": "Revisado el 28/11 en spielberg-3.track.png (método auto con trazado real at-1969; cycle-geo no forma ciclo): la forma general es la del Red Bull Ring, pero en la recta de meta y la T1 la línea va por la explanada exterior y no por el asfalto de la pista. Desviación máx 4,45 m (p95 0,35 m) medida en el 74 %; 4.169 m (-3,5 %). Sin aprobar: el motor sigue con el trazado procedural."
+      }
+    },
+    {
+      "splineId": "hockenheimring-4",
+      "circuitId": "hockenheimring",
+      "layoutRef": "hockenheimring",
+      "layoutId": "hockenheimring-4",
+      "validFrom": 2002,
+      "validTo": 2019,
+      "km": 4.574,
+      "direction": "CLOCKWISE",
+      "geoId": "de-1932",
+      "release": "circuitos-hockenheimring-sidewalknz",
+      "file": "hockenheimring.glb",
+      "method": "cycle-geo",
+      "group": "material",
+      "review": {
+        "approved": true,
+        "startReviewed": true,
+        "note": "Revisado el 28/11 en hockenheimring-4.track.png: SidewalkNZ (F1 2010), trazado corto 2002-2019 correcto (Nordkurve, Parabolika, Spitzkehre, Mobil 1, Motodrom, Südkurve), sentido horario. Desviación máx 3,0 m (p95 0,05 m) medida en el 97 %: el máximo es un cruce con el trazado del Motodrom; aprobada. 4.580 m (+0,1 %). Sin reflejar (ICP 4 m frente a 212 m). Meta al sur de la recta de boxes, tras la Südkurve (detectada por la calle de boxes), revisada."
+      }
+    },
+    {
+      "splineId": "hockenheimring-2",
+      "circuitId": "hockenheimring",
+      "layoutRef": "hockenheimring",
+      "layoutId": "hockenheimring-2",
+      "validFrom": 1982,
+      "validTo": 1991,
+      "km": 6.802,
+      "direction": "CLOCKWISE",
+      "geoId": null,
+      "release": "circuitos-hockenheimring-1988-layout",
+      "file": "hockenheimring_1988_layout.glb",
+      "method": "cycle",
+      "review": {
+        "approved": false,
+        "note": "No procesado (28/11): por material y por mallas el único ciclo largo mide 5.174 m (real 6.802 m, -24 %): el modelo parece estar a escala reducida (como el GLB de Nürburgring 2016, README). Haría falta reescalarlo. El motor sigue con el trazado procedural para 1982-1991."
+      }
+    },
+    {
+      "splineId": "monza-6",
+      "circuitId": "monza",
+      "layoutRef": "monza",
+      "layoutId": "monza-6",
+      "validFrom": 1976,
+      "validTo": 1999,
+      "km": 5.8,
+      "direction": "CLOCKWISE",
+      "geoId": null,
+      "release": "circuitos-monza-circuit-1998-layout",
+      "file": "monza_circuit_1998_layout.glb",
+      "method": "cycle",
+      "review": {
+        "approved": false,
+        "note": "No procesado (28/11): extract_spline.py no encuentra la vuelta; por material el mejor ciclo mide 4.908 m y por mallas 2.497 m (real 5.800 m): el asfalto del modelo está troceado en mallas que no se unen. El motor sigue con el trazado procedural para 1976-1999."
+      }
+    },
+    {
+      "splineId": "spa-francorchamps-2",
+      "circuitId": "spa-francorchamps",
+      "layoutRef": "spa",
+      "layoutId": "spa-francorchamps-2",
+      "validFrom": 1983,
+      "validTo": 2002,
+      "km": 7.001,
+      "direction": "CLOCKWISE",
+      "geoId": null,
+      "release": "circuitos-circuit-de-spa-francorchamps-1998-layout",
+      "file": "circuit_de_spa_francorchamps_1998_layout.glb",
+      "method": "cycle",
+      "group": "material",
+      "review": {
+        "approved": true,
+        "startNear": [-214.8, 179.7],
+        "startReviewed": true,
+        "note": "Revisado el 28/11 en spa-francorchamps-2.track.png: trazado de 1998 (layout 1983-2002 de f1db) correcto (Bus Stop antigua, La Source, Eau Rouge, Kemmel, Les Combes, Rivage, Pouhon, Stavelot, Blanchimont), sentido horario. Cumple el criterio 7.2 (máx 0,50 m en el 87 %); 6.834 m (-2,4 %). Meta movida de Blanchimont (calle de boxes mal detectada) a la bajada de La Source junto a los garajes, donde estaba la parrilla hasta 2002. Con la meta revisada, extract_pitlane encuentra la calle junto a los garajes (confianza alta)."
+      }
+    },
+    {
+      "splineId": "suzuka-1",
+      "circuitId": "suzuka",
+      "layoutRef": "suzuka",
+      "layoutId": "suzuka-1",
+      "validFrom": 1987,
+      "validTo": 2002,
+      "km": 5.86,
+      "direction": "CLOCKWISE",
+      "geoId": "jp-1962",
+      "release": "circuitos-suzuka-circuit-2001-layout",
+      "file": "suzuka_circuit_2001_layout.glb",
+      "method": "cycle-geo",
+      "group": "material",
+      "review": {
+        "approved": false,
+        "note": "No procesado (28/11): extract_spline.py no encuentra la vuelta. Por mallas, el mejor ciclo mide 4.123 m; por material y guiado por el trazado real (jp-1962), 3.421 m (real 5.860 m): el asfalto del modelo está troceado y el puente del ocho no se resuelve. El motor sigue con el trazado procedural para 1987-2002."
+      }
+    },
+    {
+      "splineId": "imola-3",
+      "circuitId": "imola",
+      "layoutRef": "imola",
+      "layoutId": "imola-3",
+      "validFrom": 2020,
+      "validTo": 2025,
+      "km": 4.909,
+      "direction": "ANTI_CLOCKWISE",
+      "geoId": "it-1953",
+      "release": "circuitos-imola-circuit-2024-layout",
+      "file": "imola_circuit_2024_layout.glb",
+      "method": "cycle-geo",
+      "group": "material",
+      "review": {
+        "approved": true,
+        "startReviewed": true,
+        "note": "Revisado el 28/11 en imola-3.track.png: trazado 2020-2025 correcto (Tamburello, Villeneuve, Tosa, Piratella, Acque Minerali, Variante Alta, Rivazza), antihorario. Desviación máx 3,7 m (p95 0,25 m) medida en el 71 % (líneas pintadas; las escapatorias de asfalto de Tamburello y Rivazza desplazan el borde): aprobada a ojo. 4.858 m (-1,0 %). Sin reflejar (ICP 15 m frente a 108 m). Meta en la recta de boxes junto a los garajes (complejo de boxes), revisada. extract_pitlane no encuentra la calle: calle procedural en el motor."
+      }
+    },
+    {
+      "splineId": "zandvoort-5",
+      "circuitId": "zandvoort",
+      "layoutRef": "zandvoort",
+      "layoutId": "zandvoort-5",
+      "validFrom": 2021,
+      "validTo": 2026,
+      "km": 4.259,
+      "direction": "CLOCKWISE",
+      "geoId": "nl-1948",
+      "release": "circuitos-circuit-zandvoort-2023-layout",
+      "file": "circuit_zandvoort_2023_layout.glb",
+      "method": "cycle-geo",
+      "group": "material",
+      "review": {
+        "approved": false,
+        "startNear": [250.9, 98.6],
+        "startReviewed": true,
+        "note": "Revisado el 28/11 en zandvoort-5.track.png: trazado 2021-2026 correcto (Tarzan, Hugenholtz peraltada, Scheivlak, Arie Luyendyk peraltada), sentido horario. Desviación máx 4,1 m (p95 0,15 m) medida en el 82 % (líneas pintadas; peraltes y escapatorias). 4.241 m (-0,4 %). Sin reflejar (ICP 19 m frente a 157 m). Meta movida de la zona de Scheivlak (calle de boxes mal detectada) a la recta de boxes junto a los garajes, antes de Tarzan. extract_pitlane no encuentra la calle: calle procedural en el motor. SIN APROBAR tras los tests (28/11): con esta spline la vuelta física del mejor coche de 2024 sale un 15 % por encima de la pole real (physics.test.js, banda ±3 %); probablemente los peraltes de Hugenholtz y Arie Luyendyk, que la física no modela. El motor sigue con el trazado procedural."
+      }
+    },
+    {
+      "splineId": "magny-cours-3",
+      "circuitId": "magny-cours",
+      "layoutRef": "magny_cours",
+      "layoutId": "magny-cours-3",
+      "validFrom": 2003,
+      "validTo": 2008,
+      "km": 4.411,
+      "direction": "CLOCKWISE",
+      "geoId": "fr-1960",
+      "release": "circuitos-circuit-de-nevers-magny-cours-2019-layout",
+      "file": "circuit_de_nevers_magny_cours_2019_layout.glb",
+      "method": "cycle-geo",
+      "review": {
+        "approved": false,
+        "note": "No procesado (28/11): extract_spline.py no encuentra la vuelta. Por material, el asfalto se queda en un ciclo de 723 m. Por mallas y guiado por el trazado real (fr-1960, a 13 m de media), el esqueleto se rompe al podar ('ningún ciclo útil'). El motor sigue con el trazado procedural para 2003-2008."
+      }
+    },
+    {
+      "splineId": "paul-ricard-3",
+      "circuitId": "paul-ricard",
+      "layoutRef": "ricard",
+      "layoutId": "paul-ricard-3",
+      "validFrom": 2018,
+      "validTo": 2022,
+      "km": 5.842,
+      "direction": "CLOCKWISE",
+      "geoId": "fr-1969",
+      "release": "circuitos-paul-ricard-f1-circuit",
+      "file": "paul_ricard_f1_circuit.glb",
+      "method": "cycle-geo",
+      "group": "material",
+      "review": {
+        "approved": false,
+        "note": "No procesado (28/11): extract_spline.py no encuentra asfalto. Modelo low-poly de narlankaaditya con 6 mallas (bordillos y carretera) a una escala que no es la real (rejilla de 5,6 x 3,6 km para un circuito de 1,8 km): ninguna malla tiene ancho de pista. Haría falta reescalar el GLB (--geo-scale, que build_assets.py no pasa). El motor sigue con el trazado procedural."
+      }
+    },
+    {
+      "splineId": "jeddah-1",
+      "circuitId": "jeddah",
+      "layoutRef": "jeddah",
+      "layoutId": "jeddah-1",
+      "validFrom": 2021,
+      "validTo": 2025,
+      "km": 6.174,
+      "direction": "ANTI_CLOCKWISE",
+      "geoId": "sa-2021",
+      "release": "circuitos-yeddah-f1-circuit",
+      "file": "yeddah_f1_circuit.glb",
+      "method": "cycle-geo",
+      "group": "material",
+      "review": {
+        "approved": false,
+        "note": "No procesado (28/11): el modelo (Luis Adrian V., 2,9 MB) está a escala reducida (esqueleto de 4.176 m para 6.174 m reales, ancho medio 16,6 m) y el esqueleto no forma ningún ciclo útil. Haría falta reescalar el GLB (--geo-scale). El motor sigue con el trazado procedural."
+      }
+    },
+    {
+      "splineId": "indianapolis-2",
+      "circuitId": "indianapolis",
+      "layoutRef": "indianapolis",
+      "layoutId": "indianapolis-2",
+      "validFrom": 2000,
+      "validTo": 2007,
+      "km": 4.192,
+      "direction": "CLOCKWISE",
+      "geoId": "us-1909",
+      "release": "circuitos-indianapolis-motor-speedway",
+      "file": "indianapolis_motor_speedway.glb",
+      "group": "material",
+      "review": {
+        "approved": false,
+        "note": "Revisado el 28/11 en indianapolis-2.track.png (método auto; cycle-geo no forma ciclo): la línea sigue casi todo el óvalo con una pequeña entrada al infield, no el trazado mixto de F1 2000-2007 (ajuste de forma 178 m contra us-1909). Sin aprobar: el motor sigue con el trazado procedural."
+      }
+    },
+    {
+      "splineId": "nurburgring-3",
+      "circuitId": "nurburgring",
+      "layoutRef": "nurburgring",
+      "layoutId": "nurburgring-3",
+      "validFrom": 1995,
+      "validTo": 2001,
+      "km": 4.556,
+      "direction": "CLOCKWISE",
+      "geoId": null,
+      "release": "circuitos-nurburgring-gp-1995-layout-display",
+      "file": "nurburgring_gp_1995_layout_display.glb",
+      "method": "cycle",
+      "group": "material",
+      "review": {
+        "approved": true,
+        "startNear": [106.0, -124.9],
+        "startReviewed": true,
+        "note": "Revisado el 28/11 en nurburgring-3.track.png: GP-Strecke de 1995 (layout 1995-2001, sin Mercedes-Arena) correcta (Castrol-S, Dunlop-Kehre, Veedol-Schikane, Coca-Cola-Kurve), sentido horario. Desviación máx 2,09 m (p95 0,05 m) medida en el 81 %: en el límite del criterio 7.2, aprobada. 4.550 m (-0,1 %). El puente de carretera va en otra capa (multinivel). Meta movida del tramo de la Dunlop-Kehre (complejo de boxes mal detectado) a la recta de boxes junto a los garajes. Con la meta revisada, extract_pitlane encuentra la calle junto a los garajes (confianza alta)."
+      }
+    },
+    {
+      "splineId": "jerez-2",
+      "circuitId": "jerez",
+      "layoutRef": "jerez",
+      "layoutId": "jerez-2",
+      "validFrom": 1994,
+      "validTo": 1997,
+      "km": 4.428,
+      "direction": "CLOCKWISE",
+      "geoId": null,
+      "release": "circuitos-motogp-jerez-track",
+      "file": "motogp_jerez_track.glb",
+      "method": "cycle",
+      "review": {
+        "approved": false,
+        "note": "No procesado (28/11): el modelo de antoniopepe (MotoGP, para un plató de realidad aumentada) no está a escala real (esqueletos de asfalto de 11-12 km para 4,4 km reales) y el esqueleto no forma ningún ciclo útil. Haría falta reescalar el GLB. El motor sigue con el trazado procedural."
+      }
+    },
+    {
+      "splineId": "fuji-2",
+      "circuitId": "fuji",
+      "layoutRef": "fuji",
+      "layoutId": "fuji-2",
+      "validFrom": 2007,
+      "validTo": 2008,
+      "km": 4.563,
+      "direction": "CLOCKWISE",
+      "geoId": null,
+      "release": "circuitos-race-driver-grid-ds-fuji-speedway",
+      "file": "race_driver_grid_ds_fuji_speedway.glb",
+      "method": "cycle",
+      "group": "material",
+      "review": {
+        "approved": false,
+        "note": "Revisado el 28/11 en fuji-2.track.png: la forma general de Fuji 2005 es correcta (recta de 1,5 km, horquilla T1, sector final lento), pero el modelo de Race Driver GRID DS (1,9 MB) tiene el asfalto en piezas y la spline va pegada a un borde: desviación p95 7,4 m (máx 8,1 m) medida en el 47 %. No cumple el criterio 7.2 y no se aprueba: el motor sigue con el trazado procedural."
+      }
+    },
+    {
+      "splineId": "bahrain-2",
+      "circuitId": "bahrain",
+      "layoutRef": "bahrain",
+      "layoutId": "bahrain-2",
+      "validFrom": 2010,
+      "validTo": 2010,
+      "km": 6.299,
+      "direction": "CLOCKWISE",
+      "geoId": null,
+      "release": "circuitos-bahrain-international-circuit",
+      "file": "bahrain_international_circuit.glb",
+      "method": "cycle",
+      "review": {
+        "approved": false,
+        "note": "Revisado el 28/11 en bahrain-2.track.png: el ciclo de 6.297 m que elige el método de longitudes no es el trazado de resistencia de 2010 (bucle extra tras la T4): mezcla tramos de los trazados interiores y sale del asfalto (desviación máx 10 m, medida solo en el 21 %). No se aprueba; el GP de 2010 sigue con el trazado procedural. El GLB es el mismo que bahrain-1."
+      }
+    },
+    {
+      "splineId": "zolder-2",
+      "circuitId": "zolder",
+      "layoutRef": "zolder",
+      "layoutId": "zolder-2",
+      "validFrom": 1975,
+      "validTo": 1984,
+      "km": 4.262,
+      "direction": "CLOCKWISE",
+      "geoId": null,
+      "release": "circuitos-circuit-zolder",
+      "file": "circuit_zolder.glb",
+      "method": "cycle",
+      "review": {
+        "approved": false,
+        "note": "Revisado el 28/11 en zolder-2.track.png: la spline sigue bien el asfalto (máx 3,1 m, p95 0,2 m, medida en el 70 %; 4.180 m, -1,9 %), pero el modelo es el Zolder actual (chicanes de los años 80 y 2000), no el layout 1975-1984 de f1db que corrió la F1 en 1976. Por coherencia histórica (SRS §6) no se aprueba: el GP de Bélgica de 1976 sigue con el trazado procedural."
+      }
+    },
+    {
+      "splineId": "brands-hatch-2",
+      "circuitId": "brands-hatch",
+      "layoutRef": "brands_hatch",
+      "layoutId": "brands-hatch-2",
+      "validFrom": 1976,
+      "validTo": 1986,
+      "km": 4.207,
+      "direction": "CLOCKWISE",
+      "geoId": null,
+      "release": "circuitos-brands-hatch",
+      "file": "brands_hatch.glb",
+      "method": "cycle",
+      "review": {
+        "approved": false,
+        "note": "No procesado (28/11): extract_spline.py no encuentra caras horizontales (2.862 mallas de Real Racing 3 con otra orientación). Además es el trazado actual de 3,9 km, no el de 4,2 km de 1976-1986. El motor sigue con el trazado procedural."
+      }
     }
   ],
   "pending": []

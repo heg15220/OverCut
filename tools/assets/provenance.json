@@ -3114,6 +3114,516 @@
       "note": "Re-upload by Tyler_Dave of a car built from a sim/game mod (names in the GLB); the uploader is not the author, so the CC BY label is not a grant from the rights holder.",
       "licenseOnSketchfab": "CC Attribution",
       "licenseMatchesManifest": true
+    },
+    {
+      "kind": "circuit",
+      "splineId": "silverstone-8",
+      "release": "circuitos-silverstone-circuit-2024-layout",
+      "repoFolder": "Silverstone Circuit 2024 layout",
+      "source": "https://sketchfab.com/3d-models/silverstone-circuit-2024-layout-bbaf4b12d5244c76998fd44f771fc0b3",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/silverstone-circuit-2024-layout-bbaf4b12d5244c76998fd44f771fc0b3: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "catalunya-4",
+      "release": "circuitos-circuit-de-catalunya-sidewalknz",
+      "repoFolder": "Circuit de Catalunya - SidewalkNZ",
+      "source": "https://sketchfab.com/3d-models/circuit-de-catalunya-9a5ac309b3104a329704ccda2117bd28",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/circuit-de-catalunya-9a5ac309b3104a329704ccda2117bd28: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+        "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "catalunya-6",
+      "release": "circuitos-barcelona-catalunya-grand-prix-2023-layout",
+      "repoFolder": "Barcelona-Catalunya Grand Prix 2023 layout",
+      "source": "https://sketchfab.com/3d-models/barcelona-catalunya-grand-prix-2023-layout-60075d2b2d124fb18da7bfaa3b02fab1",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/barcelona-catalunya-grand-prix-2023-layout-60075d2b2d124fb18da7bfaa3b02fab1: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "melbourne-1",
+      "release": "circuitos-albert-park-circuit-melbourne-2018-layout",
+      "repoFolder": "Albert Park Circuit Melbourne 2018 layout",
+      "source": "https://sketchfab.com/3d-models/albert-park-circuit-melbourne-2018-layout-98baf7817404430f9caaa5cee7a1c7a7",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/albert-park-circuit-melbourne-2018-layout-98baf7817404430f9caaa5cee7a1c7a7: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "austin-1",
+      "release": "circuitos-austin-circuit-of-the-americas-2012-layout",
+      "repoFolder": "Austin Circuit of the Americas 2012 layout",
+      "source": "https://sketchfab.com/3d-models/austin-circuit-of-the-americas-2012-layout-5fb6c4716f3c4ff2bd056bf72cd1a102",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/austin-circuit-of-the-americas-2012-layout-5fb6c4716f3c4ff2bd056bf72cd1a102: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "sepang-1",
+      "release": "circuitos-sepang-international-circuit",
+      "repoFolder": "Sepang International Circuit",
+      "source": "https://sketchfab.com/3d-models/sepang-international-circuit-660c2b579d53473b90236b8ffd1fe096",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/sepang-international-circuit-660c2b579d53473b90236b8ffd1fe096: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+        "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "yas-marina-1",
+      "release": "circuitos-yas-marina-circuit",
+      "repoFolder": "Yas Marina Circuit",
+      "source": "https://sketchfab.com/3d-models/yas-marina-circuit-4e4f5c4f902b4fe2b28314400fa59521",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/yas-marina-circuit-4e4f5c4f902b4fe2b28314400fa59521: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+        "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "yas-marina-2",
+      "release": "circuitos-yas-marina-circuit-abu-dhabi-2021-layout",
+      "repoFolder": "Yas Marina Circuit Abu Dhabi 2021 layout",
+      "source": "https://sketchfab.com/3d-models/yas-marina-circuit-abu-dhabi-2021-layout-c41b4e19912b4d79886bcd8d7d2536af",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/yas-marina-circuit-abu-dhabi-2021-layout-c41b4e19912b4d79886bcd8d7d2536af: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "marina-bay-1",
+      "release": "circuitos-marina-bay-street-circuit-sidewalknz",
+      "repoFolder": "Marina Bay Street Circuit - SidewalkNZ",
+      "source": "https://sketchfab.com/3d-models/marina-bay-street-circuit-6965f79a73dc42faa57c108af93b6a0b",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/marina-bay-street-circuit-6965f79a73dc42faa57c108af93b6a0b: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+        "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "istanbul-1",
+      "release": "circuitos-istanbul-park",
+      "repoFolder": "Istanbul Park",
+      "source": "https://sketchfab.com/3d-models/istanbul-park-ce0d64f6f3bd4d9491abb0de9ff1700f",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/istanbul-park-ce0d64f6f3bd4d9491abb0de9ff1700f: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+        "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "yeongam-1",
+      "release": "circuitos-korean-international-circuit",
+      "repoFolder": "Korean International Circuit",
+      "source": "https://sketchfab.com/3d-models/korean-international-circuit-be4aa4358e7a46acad194d31167b28c9",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/korean-international-circuit-be4aa4358e7a46acad194d31167b28c9: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+        "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "valencia-1",
+      "release": "circuitos-valencia-street-circuit",
+      "repoFolder": "Valencia Street Circuit",
+      "source": "https://sketchfab.com/3d-models/valencia-street-circuit-0ec22fbcf127449a95242cce3d55fdca",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/valencia-street-circuit-0ec22fbcf127449a95242cce3d55fdca: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+        "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "spielberg-3",
+      "release": "circuitos-redbull-ring-2025-layout",
+      "repoFolder": "Redbull Ring 2025 Layout",
+      "source": "https://sketchfab.com/3d-models/redbull-ring-2025-layout-f73494f1cdad41678cb85c59057baeb9",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/redbull-ring-2025-layout-f73494f1cdad41678cb85c59057baeb9: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "hockenheimring-4",
+      "release": "circuitos-hockenheimring-sidewalknz",
+      "repoFolder": "Hockenheimring - SidewalkNZ",
+      "source": "https://sketchfab.com/3d-models/hockenheimring-baaf504a7b8b4a2aa04e0fde5d6f9866",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/hockenheimring-baaf504a7b8b4a2aa04e0fde5d6f9866: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+        "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "hockenheimring-2",
+      "release": "circuitos-hockenheimring-1988-layout",
+      "repoFolder": "Hockenheimring 1988 layout",
+      "source": "https://sketchfab.com/3d-models/hockenheimring-1988-layout-ef748b4a0c774a0d9027276650936a38",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/hockenheimring-1988-layout-ef748b4a0c774a0d9027276650936a38: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "monza-6",
+      "release": "circuitos-monza-circuit-1998-layout",
+      "repoFolder": "Monza Circuit 1998 layout",
+      "source": "https://sketchfab.com/3d-models/monza-circuit-1998-layout-01ee75b53e6d4e2895b6f69ea9cb4f5c",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/monza-circuit-1998-layout-01ee75b53e6d4e2895b6f69ea9cb4f5c: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "spa-francorchamps-2",
+      "release": "circuitos-circuit-de-spa-francorchamps-1998-layout",
+      "repoFolder": "Circuit de Spa-Francorchamps 1998 layout",
+      "source": "https://sketchfab.com/3d-models/circuit-de-spa-francorchamps-1998-layout-2e1bba313b38460bbcf6573f3c93f5d2",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/circuit-de-spa-francorchamps-1998-layout-2e1bba313b38460bbcf6573f3c93f5d2: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "suzuka-1",
+      "release": "circuitos-suzuka-circuit-2001-layout",
+      "repoFolder": "Suzuka Circuit 2001 layout",
+      "source": "https://sketchfab.com/3d-models/suzuka-circuit-2001-layout-0b1085d93dfa4e81aab2c83c26bf185b",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/suzuka-circuit-2001-layout-0b1085d93dfa4e81aab2c83c26bf185b: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "imola-3",
+      "release": "circuitos-imola-circuit-2024-layout",
+      "repoFolder": "Imola Circuit 2024 layout",
+      "source": "https://sketchfab.com/3d-models/imola-circuit-2024-layout-72f958df3530472cb75464218b3d657c",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/imola-circuit-2024-layout-72f958df3530472cb75464218b3d657c: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "zandvoort-5",
+      "release": "circuitos-circuit-zandvoort-2023-layout",
+      "repoFolder": "Circuit Zandvoort 2023 layout",
+      "source": "https://sketchfab.com/3d-models/circuit-zandvoort-2023-layout-cba9c3284344481a97e0fe881f78eb7c",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/circuit-zandvoort-2023-layout-cba9c3284344481a97e0fe881f78eb7c: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "magny-cours-3",
+      "release": "circuitos-circuit-de-nevers-magny-cours-2019-layout",
+      "repoFolder": "Circuit de Nevers Magny-Cours 2019 layout",
+      "source": "https://sketchfab.com/3d-models/circuit-de-nevers-magny-cours-2019-layout-d3328a7386494aeebf503e9781ed56f8",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/circuit-de-nevers-magny-cours-2019-layout-d3328a7386494aeebf503e9781ed56f8: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "paul-ricard-3",
+      "release": "circuitos-paul-ricard-f1-circuit",
+      "repoFolder": "Paul Ricard F1 circuit",
+      "source": "https://sketchfab.com/3d-models/paul-ricard-f1-circuit-d71a363f263a4504aff08d17366e7ccf",
+      "riskRipped": false,
+      "confidence": "medium",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/paul-ricard-f1-circuit-d71a363f263a4504aff08d17366e7ccf: licence 'CC Attribution', uploader narlankaaditya (narlankaaditya)",
+        "Sketchfab API (2026-11-28): description 'This is simple model of the Paul Ricard F1 RaceTrack ... I have tried to match height gradient as precisely as possible'; same small account as the clean Monaco low-poly (authors.narlankaaditya). Own work, no game naming."
+      ],
+      "note": "Own work by the uploader; CC BY with attribution.",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "jeddah-1",
+      "release": "circuitos-yeddah-f1-circuit",
+      "repoFolder": "Yeddah F1 Circuit",
+      "source": "https://sketchfab.com/3d-models/yeddah-f1-circuit-da6e69cc76de41579a07979de6b8cf69",
+      "riskRipped": false,
+      "confidence": "medium",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/yeddah-f1-circuit-da6e69cc76de41579a07979de6b8cf69: licence 'CC Attribution', uploader Luis Adrian V. (luis.adrian.designs3D)",
+        "Sketchfab API (2026-11-28): description 'Welcome to my new design, this is the yeddah track of the formula 1 2021 calendar'; tags designer3d, architecture. Presented as own design, no game naming."
+      ],
+      "note": "Own work by the uploader; CC BY with attribution.",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "indianapolis-2",
+      "release": "circuitos-indianapolis-motor-speedway",
+      "repoFolder": "Indianapolis Motor Speedway",
+      "source": "https://sketchfab.com/3d-models/indianapolis-motor-speedway-63935d209ac14ff495b913669619855a",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/indianapolis-motor-speedway-63935d209ac14ff495b913669619855a: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "nurburgring-3",
+      "release": "circuitos-nurburgring-gp-1995-layout-display",
+      "repoFolder": "Nurburgring GP 1995 layout (display)",
+      "source": "https://sketchfab.com/3d-models/read-description-nurburgring-gp-1995-layout-b86a0096abd141abbc6e22984af2d26a",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/read-description-nurburgring-gp-1995-layout-b86a0096abd141abbc6e22984af2d26a: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "jerez-2",
+      "release": "circuitos-motogp-jerez-track",
+      "repoFolder": "MotoGp Jerez Track",
+      "source": "https://sketchfab.com/3d-models/motogp-jerez-track-adeb424254414c718b3ea81af955eb2c",
+      "riskRipped": false,
+      "confidence": "medium",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/motogp-jerez-track-adeb424254414c718b3ea81af955eb2c: licence 'CC Attribution', uploader antoniopepe (antoniopepe)",
+        "Sketchfab API (2026-11-28): description 'I made 18 Track of the MotoGP to use live studio VIZRT ... Modelling, Texturing, Lighting & Texture Baking' (2015). Presented as own work for a broadcast studio."
+      ],
+      "note": "Own work by the uploader; CC BY with attribution.",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "fuji-2",
+      "release": "circuitos-race-driver-grid-ds-fuji-speedway",
+      "repoFolder": "race driver grid ds - fuji speedway",
+      "source": "https://sketchfab.com/3d-models/race-driver-grid-ds-fuji-speedway-209ea0c14eba416690b73b5841800708",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/race-driver-grid-ds-fuji-speedway-209ea0c14eba416690b73b5841800708: licence 'CC Attribution', uploader amogusstrikesback2 (amogusstrikesback2) (repo ATTRIBUTION.txt)",
+        "Uploader amogusstrikesback2 is a self-declared ripper (Real Racing 3, GRID DS...) (authors.amogusstrikesback2)."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "bahrain-2",
+      "release": "circuitos-bahrain-international-circuit",
+      "repoFolder": "Bahrain International Circuit",
+      "source": "https://sketchfab.com/3d-models/bahrain-international-circuit-e93b0a1892c44efebbe0a92bf1ff479d",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/bahrain-international-circuit-e93b0a1892c44efebbe0a92bf1ff479d: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "zolder-2",
+      "release": "circuitos-circuit-zolder",
+      "repoFolder": "Circuit Zolder",
+      "source": "https://sketchfab.com/3d-models/circuit-zolder-5ef3c9334cbb45af8a71f16b4f070369",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/circuit-zolder-5ef3c9334cbb45af8a71f16b4f070369: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
+    },
+    {
+      "kind": "circuit",
+      "splineId": "brands-hatch-2",
+      "release": "circuitos-brands-hatch",
+      "repoFolder": "brands hatch",
+      "source": "https://sketchfab.com/3d-models/brands-hatch-a1c396b9a50949699f8725cbfb1d2e99",
+      "riskRipped": true,
+      "confidence": "high",
+      "evidence": [
+        "Sketchfab https://sketchfab.com/3d-models/brands-hatch-a1c396b9a50949699f8725cbfb1d2e99: licence 'CC Attribution', uploader amogusstrikesback2 (amogusstrikesback2) (repo ATTRIBUTION.txt)",
+        "Uploader amogusstrikesback2 is a self-declared ripper (Real Racing 3, GRID DS...) (authors.amogusstrikesback2)."
+      ],
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "licenseOnSketchfab": "CC Attribution",
+      "licenseMatchesAttribution": true,
+      "checked": "2026-11-28"
     }
   ]
 }
