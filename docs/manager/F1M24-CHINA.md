@@ -849,6 +849,27 @@ Se suman a las de F1M24-GAMEPLAY §4, que siguen sin aplicar.
 12. **Criterio 7.2.** Añadir dos criterios medibles: «En vivo, ningún coche avanza entre dos fotogramas más de lo que
     permite su velocidad salvo en un salto explícito de repetición» y «la holgura lateral entre coches se mide sobre la
     trazada, no sobre el eje central» (cierra la ambigüedad que dejó abierto CAM-3).
+13. **VIEW-19 «Luz por hora, noche y lluvia» (RF-3D-04, RF-SIM-11; rama `wp/lighting`).** VIEW-06 solo cubría el día.
+    Criterios propuestos: la noche sale de la hora y del sol (no del circuito); focos solo en los circuitos y años de
+    `view-look.json lighting.floodlit` (SRS §6); de día los focos pesan la relación de lux (≈2 %); la lluvia atenúa la luz
+    según su intensidad del motor; la luz mezcla el estado de la vuelta con el de la siguiente del timeline; el entorno de
+    reflexión es el cielo (nunca un estudio); los coches se mojan sin cambiar su albedo (allowRecolor, SRS 3.3); luz de
+    lluvia por era y nunca faros. El p2 de luminancia de VIEW-06 (0,05–0,12) no vale de noche: rango de noche propuesto
+    0,02–0,06 (diseño, sin medir aún). Huecos de datos NV: años de la luz trasera obligatoria y de su regla de uso, luces
+    en las derivas, parpadeo de recuperación y del limitador, lux y temperatura de color de cada instalación de focos, y
+    la hora de salida de Sepang y Melbourne 2009 (sites.json/climate.json dicen 15:00; la memoria dice 17:00).
+    Revisión del rig (2026-11-29, `three/lighting/lightingReview.test.js`): número de luces y de sombras fijo
+    (RNF-02: en three r170 `visible`/`castShadow` recompilan todos los materiales; ahora intensidad 0 y
+    `shadow.intensity`); clave y relleno mezclados por el peso del sol y de los focos (sin salto al cruzarse);
+    coche mojado con el `envMap` de la escena explícito (r170 pisa `envMapIntensity` sin él); limitador de la luz
+    de lluvia solo desde `pitLimiterFlash.fromYear` (NV), con límite de velocidad del año (`pitLaneSpeedFor`) y en
+    las fases de la zona limitada del motor; un `PMREMGenerator` por vista; sombras de nubes con media 1 sobre
+    Kasten–Czeplak y suavizadas en el reloj. Sombras del GLB en calidad alta: los GLB agrupan por material todo el
+    circuito, así que manda el nombre del material (receptores nunca, estructuras sí) y los atlas fusionados no
+    proyectan. Medido sobre los 32 GLB de circuito (accesores POSITION y transformaciones de nodo, sin GPU):
+    triángulos en el pase de sombra de 0,5–2,0 M por circuito a ≤ 0,26 M (Imola 1,57 M → 0,26 M; Monza 1,19 M →
+    0,19 M; Yas Marina 1,80 M → 0,01 M; 83–100 % menos). Pendiente: fps a 1080p en alta con GPU (RNF-02) y separar
+    las mallas de los GLB de atlas por función en `tools/assets` para que sus tribunas vuelvan a dar sombra.
 
 ---
 
