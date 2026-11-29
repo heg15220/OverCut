@@ -3,8 +3,20 @@
   "$comment": "RNF-07: esquema de data/balance/view-look.json (cielo, sol, niebla, grading, exposición, desenfoque, mojado, lluvia y efectos de la vista 3D; RF-3D-04, RF-SIM-11, RNF-02). Contrato completo de la ola 1 (F1M24-CHINA §3.2): LOOK-C2 rellenó wet y rain (con las claves que necesitan sus módulos, three/rain/*) y LOOK-C3 rellena fx sin cambiar su forma. Lo comprueba three/sky.test.js.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["$comment", "version", "sky", "fog", "grade", "exposure", "blur", "quality", "wet", "rain", "fx"],
+  "required": ["$comment", "version", "sky", "fog", "grade", "exposure", "blur", "quality", "wet", "rain", "fx", "lighting"],
   "definitions": {
+    "gradeProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lift", "gamma", "saturation", "temperature", "tint"],
+      "properties": {
+        "lift": { "type": "number", "minimum": 0, "maximum": 0.3 },
+        "gamma": { "type": "number", "minimum": 0.5, "maximum": 2 },
+        "saturation": { "type": "number", "minimum": 0, "maximum": 2 },
+        "temperature": { "type": "number", "minimum": -0.3, "maximum": 0.3 },
+        "tint": { "type": "number", "minimum": -0.3, "maximum": 0.3 }
+      }
+    },
     "status": { "enum": ["sourced", "current", "design", "pending", "measured"] },
     "share": { "type": "number", "minimum": 0, "maximum": 1 },
     "positive": { "type": "number", "exclusiveMinimum": 0 },
@@ -576,6 +588,374 @@
             "maxSizeM": { "$ref": "#/definitions/positive" },
             "minAboveM": { "$ref": "#/definitions/positive" },
             "everySec": { "$ref": "#/definitions/positive" }
+          }
+        }
+      }
+    },
+    "lighting": {
+      "$comment": "VIEW-19 propuesto: rig de luz de día, crepúsculo, noche con focos y lluvia (three/lighting/*). Cada entrada de floodlit y carLights.eras lleva source y status (lighting.test.js).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "status", "headlights", "twilight", "floodlit", "flood", "nightSky", "rain", "transition", "cloudShadow", "env", "exposureKey", "grade", "bloom", "shadow", "particles", "wetCar", "carLights"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "status": { "$ref": "#/definitions/status" },
+        "headlights": { "const": false },
+        "twilight": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "dayFromDeg", "dayFullDeg", "nightBelowDeg", "nightHemiShare"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "dayFromDeg": { "type": "number", "minimum": -18, "maximum": 0 },
+            "dayFullDeg": { "type": "number", "minimum": 0, "maximum": 30 },
+            "nightBelowDeg": { "type": "number", "minimum": -18, "maximum": 0 },
+            "nightHemiShare": { "$ref": "#/definitions/valued" }
+          }
+        },
+        "floodlit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "alwaysOnSessions", "circuits"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "alwaysOnSessions": { "type": "boolean" },
+            "circuits": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["circuitId", "from", "to", "source", "status"],
+                "properties": {
+                  "circuitId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                  "from": { "type": "integer", "minimum": 1950, "maximum": 2100 },
+                  "to": { "oneOf": [{ "type": "null" }, { "type": "integer", "minimum": 1950, "maximum": 2100 }] },
+                  "source": { "type": "string", "minLength": 1 },
+                  "status": { "$ref": "#/definitions/status" }
+                }
+              }
+            }
+          }
+        },
+        "flood": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "onBelowDeg", "keyIntensity", "keyElevationDeg", "hemiGain", "colourK", "trackLux", "dayLux", "poleSpacingM", "poleLateralM", "poleHeightM", "excludeShare", "headEmissive", "headSizeM", "pointLights", "pointIntensity", "pointDistanceM", "pointDecay"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "onBelowDeg": { "type": "number", "minimum": -18, "maximum": 90 },
+            "keyIntensity": { "$ref": "#/definitions/nonNegative" },
+            "keyElevationDeg": { "type": "number", "minimum": 10, "maximum": 90 },
+            "hemiGain": { "$ref": "#/definitions/nonNegative" },
+            "colourK": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["default", "byCircuit", "status"],
+              "properties": {
+                "default": { "type": "number", "minimum": 1667, "maximum": 25000 },
+                "byCircuit": { "type": "object", "additionalProperties": { "type": "number", "minimum": 1667, "maximum": 25000 } },
+                "status": { "$ref": "#/definitions/status" }
+              }
+            },
+            "trackLux": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["default", "byCircuit", "status"],
+              "properties": {
+                "default": { "$ref": "#/definitions/positive" },
+                "byCircuit": { "type": "object", "additionalProperties": { "$ref": "#/definitions/positive" } },
+                "status": { "$ref": "#/definitions/status" }
+              }
+            },
+            "dayLux": { "$ref": "#/definitions/positive" },
+            "poleSpacingM": { "$ref": "#/definitions/positive" },
+            "poleLateralM": { "$ref": "#/definitions/positive" },
+            "poleHeightM": { "$ref": "#/definitions/positive" },
+            "excludeShare": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/definitions/share" } },
+            "headEmissive": { "$ref": "#/definitions/nonNegative" },
+            "headSizeM": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "#/definitions/positive" } },
+            "pointLights": { "$ref": "#/definitions/byQuality" },
+            "pointIntensity": { "$ref": "#/definitions/nonNegative" },
+            "pointDistanceM": { "$ref": "#/definitions/positive" },
+            "pointDecay": { "$ref": "#/definitions/nonNegative" }
+          }
+        },
+        "nightSky": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "top", "horizon", "twilightTop", "twilightHorizon", "glow", "glowHeightDeg", "hemiSky", "hemiGround", "haze", "floodHaze", "byCircuit"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "top": { "$ref": "#/definitions/colour" },
+            "horizon": { "$ref": "#/definitions/colour" },
+            "twilightTop": { "$ref": "#/definitions/colour" },
+            "twilightHorizon": { "$ref": "#/definitions/colour" },
+            "glow": { "$ref": "#/definitions/colour" },
+            "glowHeightDeg": { "type": "number", "minimum": 0, "maximum": 90 },
+            "hemiSky": { "$ref": "#/definitions/colour" },
+            "hemiGround": { "$ref": "#/definitions/colour" },
+            "haze": { "$ref": "#/definitions/colour" },
+            "floodHaze": { "$ref": "#/definitions/colour" },
+            "byCircuit": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "top": { "$ref": "#/definitions/colour" },
+                  "horizon": { "$ref": "#/definitions/colour" },
+                  "glow": { "$ref": "#/definitions/colour" }
+                }
+              }
+            }
+          }
+        },
+        "rain": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "transmittanceByMmH", "hemiExponent", "fullMmH"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "transmittanceByMmH": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["mmH", "t"],
+                "properties": { "mmH": { "$ref": "#/definitions/nonNegative" }, "t": { "$ref": "#/definitions/share" } }
+              }
+            },
+            "hemiExponent": { "$ref": "#/definitions/nonNegative" },
+            "fullMmH": { "$ref": "#/definitions/positive" }
+          }
+        },
+        "transition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "blendFromLapFrac", "rainAheadDim", "quantum"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "blendFromLapFrac": { "type": "number", "minimum": 0, "exclusiveMaximum": 1 },
+            "rainAheadDim": { "$ref": "#/definitions/share" },
+            "quantum": { "$ref": "#/definitions/positive" }
+          }
+        },
+        "cloudShadow": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "fromCloud", "toCloud", "cellM", "windMps", "minLight", "edge", "byQuality"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "fromCloud": { "$ref": "#/definitions/share" },
+            "toCloud": { "$ref": "#/definitions/share" },
+            "cellM": { "$ref": "#/definitions/positive" },
+            "windMps": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/definitions/nonNegative" } },
+            "minLight": { "$ref": "#/definitions/share" },
+            "edge": { "$ref": "#/definitions/positive" },
+            "byQuality": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["low", "medium", "high"],
+              "properties": { "low": { "type": "boolean" }, "medium": { "type": "boolean" }, "high": { "type": "boolean" } }
+            }
+          }
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "regenDeg", "regenCloud", "regenFlood", "intensityDay", "intensityNight", "intensityRain", "ringCount", "ringHeightDeg", "ringEmissive", "sunEmissive", "sunSizeDeg"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "regenDeg": { "$ref": "#/definitions/positive" },
+            "regenCloud": { "$ref": "#/definitions/positive" },
+            "regenFlood": { "$ref": "#/definitions/positive" },
+            "intensityDay": { "$ref": "#/definitions/nonNegative" },
+            "intensityNight": { "$ref": "#/definitions/nonNegative" },
+            "intensityRain": { "$ref": "#/definitions/nonNegative" },
+            "ringCount": { "type": "integer", "minimum": 0, "maximum": 128 },
+            "ringHeightDeg": { "type": "number", "minimum": 0, "maximum": 90 },
+            "ringEmissive": { "$ref": "#/definitions/nonNegative" },
+            "sunEmissive": { "$ref": "#/definitions/nonNegative" },
+            "sunSizeDeg": { "$ref": "#/definitions/positive" }
+          }
+        },
+        "exposureKey": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "day", "twilight", "night", "floodlit", "rain"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "day": { "$ref": "#/definitions/positive" },
+            "twilight": { "$ref": "#/definitions/positive" },
+            "night": { "$ref": "#/definitions/positive" },
+            "floodlit": { "$ref": "#/definitions/positive" },
+            "rain": { "$ref": "#/definitions/positive" }
+          }
+        },
+        "grade": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "profiles"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "profiles": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["day", "twilight", "night", "rain"],
+              "properties": {
+                "day": { "$ref": "#/definitions/gradeProfile" },
+                "twilight": { "$ref": "#/definitions/gradeProfile" },
+                "night": { "$ref": "#/definitions/gradeProfile" },
+                "rain": { "$ref": "#/definitions/gradeProfile" }
+              }
+            }
+          }
+        },
+        "bloom": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "byQuality", "nightFrom", "strength", "threshold", "radius", "resolutionScale"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "byQuality": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["low", "medium", "high"],
+              "properties": {
+                "low": { "enum": ["off", "night", "always"] },
+                "medium": { "enum": ["off", "night", "always"] },
+                "high": { "enum": ["off", "night", "always"] }
+              }
+            },
+            "nightFrom": { "$ref": "#/definitions/share" },
+            "strength": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["day", "night", "rain"],
+              "properties": { "day": { "$ref": "#/definitions/nonNegative" }, "night": { "$ref": "#/definitions/nonNegative" }, "rain": { "$ref": "#/definitions/nonNegative" } }
+            },
+            "threshold": { "$ref": "#/definitions/nonNegative" },
+            "radius": { "$ref": "#/definitions/share" },
+            "resolutionScale": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+          }
+        },
+        "shadow": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "mapSize", "boxM", "assetCasters", "assetCasterMinSizeM", "floodShadowRadius", "floodShadowOpacity"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "mapSize": { "$ref": "#/definitions/byQuality" },
+            "boxM": { "$ref": "#/definitions/byQuality" },
+            "assetCasters": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["low", "medium", "high"],
+              "properties": { "low": { "type": "boolean" }, "medium": { "type": "boolean" }, "high": { "type": "boolean" } }
+            },
+            "assetCasterMinSizeM": { "$ref": "#/definitions/positive" },
+            "floodShadowRadius": { "$ref": "#/definitions/nonNegative" },
+            "floodShadowOpacity": { "$ref": "#/definitions/share" }
+          }
+        },
+        "particles": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "minLum", "maxLum", "nightTint", "streakColour"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "minLum": { "$ref": "#/definitions/share" },
+            "maxLum": { "$ref": "#/definitions/positive" },
+            "nightTint": { "$ref": "#/definitions/colour" },
+            "streakColour": { "$ref": "#/definitions/colour" }
+          }
+        },
+        "wetCar": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "fromWetness", "roughnessMul", "clearcoatRoughness", "envBoost", "quantum"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "fromWetness": { "$ref": "#/definitions/share" },
+            "roughnessMul": { "$ref": "#/definitions/share" },
+            "clearcoatRoughness": { "$ref": "#/definitions/share" },
+            "envBoost": { "type": "number", "minimum": 1, "maximum": 4 },
+            "quantum": { "$ref": "#/definitions/positive" }
+          }
+        },
+        "carLights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "eras", "onWhen", "pitLimiterFlash", "flashHz", "emissiveOn", "emissiveOff", "asset"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "eras": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["from", "to", "rainLight", "endplates", "harvestFlash", "source", "status"],
+                "properties": {
+                  "from": { "type": "integer", "minimum": 1950, "maximum": 2100 },
+                  "to": { "type": "integer", "minimum": 1950, "maximum": 2100 },
+                  "rainLight": { "type": "boolean" },
+                  "endplates": { "type": "boolean" },
+                  "harvestFlash": { "type": "boolean" },
+                  "source": { "type": "string", "minLength": 1 },
+                  "status": { "$ref": "#/definitions/status" }
+                }
+              }
+            },
+            "onWhen": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["compounds", "fallbackRainMmH", "source", "status"],
+              "properties": {
+                "compounds": { "type": "array", "items": { "enum": ["inter", "wet"] } },
+                "fallbackRainMmH": { "$ref": "#/definitions/nonNegative" },
+                "source": { "type": "string" },
+                "status": { "$ref": "#/definitions/status" }
+              }
+            },
+            "pitLimiterFlash": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["value", "source", "status"],
+              "properties": { "value": { "type": "boolean" }, "source": { "type": "string" }, "status": { "$ref": "#/definitions/status" } }
+            },
+            "flashHz": { "$ref": "#/definitions/positive" },
+            "emissiveOn": { "$ref": "#/definitions/nonNegative" },
+            "emissiveOff": { "$ref": "#/definitions/nonNegative" },
+            "asset": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["insetM", "heightM", "sizeM", "endplateHeightM", "endplateHalfSpanM", "status"],
+              "properties": {
+                "insetM": { "$ref": "#/definitions/nonNegative" },
+                "heightM": { "$ref": "#/definitions/positive" },
+                "sizeM": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "#/definitions/positive" } },
+                "endplateHeightM": { "$ref": "#/definitions/positive" },
+                "endplateHalfSpanM": { "$ref": "#/definitions/positive" },
+                "status": { "$ref": "#/definitions/status" }
+              }
+            }
           }
         }
       }

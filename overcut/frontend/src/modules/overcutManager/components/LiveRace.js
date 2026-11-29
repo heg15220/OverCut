@@ -135,6 +135,7 @@ import { controlBanners, engineHasDrsControl, raceControlLabel, raceControlState
 import { hudOpacityOf } from "./hudStart";
 import { REPLAY, createReplayBuffer, createReplayQueue, enqueueReplay, nextReplay, planReplay, replayFrameAt, replayPoseAt, replaySpan } from "./replay/replayBuffer";
 import ReplayOverlay from "./replay/ReplayOverlay";
+import { weatherAheadOf } from "../three/lighting/transition";
 
 // three.js is only fetched when a race is watched in 3D, so the rest of OverCut stays light.
 const Race3D = React.lazy(() => import("../three/Race3D"));
@@ -836,6 +837,10 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   // HUD-C3 (hooks of AUD-C-3 / AUD-C-4, F1M24-CHINA §1.5 «Spray»): the engine's weather in the §1.5 shape (the
   // worker's weatherNow renamed, nothing computed) and each car's spray when the worker sends it; absent, null.
   const frameWeather = source.steps ? frameWeatherOf(current.weatherNow) : null;
+  // VIEW-19 (three/lighting/transition.js): this lap's and the next lap's state and rain from the engine's fixed
+  // timeline (read only) and the leader's progress through the lap, so the light blends instead of jumping at the line.
+  const leaderProgress = Number.isFinite(leader?.pose?.progress) ? leader.pose.progress : 0;
+  const weatherAhead = weatherAheadOf(current.weather, Math.min(displayLap, current.laps), leaderProgress - Math.floor(leaderProgress));
   // The engine's spray is by its car index; the sound and the 3D view get it by car id / in their own order.
   const sprayById = source.steps && Array.isArray(current.spray) ? Object.fromEntries(current.cars.map((car, index) => [car.id, current.spray[index]]).filter(([, level]) => Number.isFinite(level))) : null;
   const frameSpray = sprayById;
@@ -1163,6 +1168,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
               director={cameraMode === "tv" ? director.current : null}
               session={raceSession}
               weather={frameWeather}
+              weatherAhead={weatherAhead}
               spray={sprayById ? stageCars.map((item) => sprayById[item.car.id] ?? null) : null}
               cameraBus={audio.cameraBus}
             />

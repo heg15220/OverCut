@@ -16,10 +16,15 @@ import LOOK from "../../data/balance/view-look.json";
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
-/** EV the meter asks for at a mean luminance (0..1, display-referred): −completeness·log2(lum/key). */
-export const targetEvFor = (meanLuminance, cfg = LOOK.exposure) => {
+/**
+ * EV the meter asks for at a mean luminance (0..1, display-referred): −completeness·log2(lum/key). VIEW-19:
+ * `key` is the light rig's for the moment (view-look.json lighting.exposureKey: lower at night, so the
+ * camera does not lift a night towards grey); without one, exposure.key.
+ */
+export const targetEvFor = (meanLuminance, cfg = LOOK.exposure, key = cfg.key) => {
   const lum = Math.max(cfg.meter.lowClip, meanLuminance);
-  return clamp(-cfg.completeness * Math.log2(lum / cfg.key), cfg.minEv, cfg.maxEv);
+  const k = Number.isFinite(key) && key > 0 ? key : cfg.key;
+  return clamp(-cfg.completeness * Math.log2(lum / k), cfg.minEv, cfg.maxEv);
 };
 
 /** A fresh exposure state, already settled on `meanLuminance` when given (first shot of a session). */
@@ -41,9 +46,9 @@ const approach = (value, target, tau, dt) => (dt <= 0 ? value : tau > 0 ? target
  * brighter than the exposure expects (target EV below the current one) uses the brighten constants.
  * Returns a new state (the input is not changed).
  */
-export const stepExposure = (state, meanLuminance, dt, cfg = LOOK.exposure) => {
+export const stepExposure = (state, meanLuminance, dt, cfg = LOOK.exposure, key = cfg.key) => {
   const step = Math.max(0, Number.isFinite(dt) ? dt : 0);
-  const target = targetEvFor(meanLuminance, cfg);
+  const target = targetEvFor(meanLuminance, cfg, key);
   const brighter = target < evOf(state);
   const tau = cfg.tauSec;
   return {

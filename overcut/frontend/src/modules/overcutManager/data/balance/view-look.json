@@ -277,5 +277,185 @@
       "minAboveM": 25,
       "everySec": 10
     }
+  },
+  "lighting": {
+    "$comment": "VIEW-19 propuesto (F1M24-CHINA §4; RF-3D-04, RF-SIM-11, RNF-02, RNF-05, RNF-07, SRS §6): un único rig de luz puro (three/lighting/rig.js lightRigFor) para día, crepúsculo, noche con focos y lluvia, que sustituye la bifurcación applyDaylight/applyWeather. Todo sale del sol real (sky.js lookAt con sites.json o el calendario del pack en sesiones) y del clima del motor (snapshot.weather, timeline weather.states); nada se inventa. La noche ya no es un booleano del bioma: los focos solo existen en los circuitos y años de floodlit (SRS §6) y su peso visible sube cuando el cielo se apaga (dayWeight). Las constantes físicas (curva de Planck por Kang et al. 2002, definición de los crepúsculos del USNO) van en el código con su cita; todo lo demás aquí. status: como en el resto del fichero.",
+    "status": "pending",
+    "headlights": false,
+    "twilight": {
+      "$comment": "dayFromDeg = −6°: fin del crepúsculo civil (USNO, 'Rise, Set, and Twilight Definitions'); nightBelowDeg = −12°: fin del náutico, cielo de noche plena por debajo (USNO). dayFullDeg: desde aquí la luz del cielo es la de día plena (diseño).",
+      "status": "sourced",
+      "dayFromDeg": -6,
+      "dayFullDeg": 6,
+      "nightBelowDeg": -12,
+      "nightHemiShare": { "value": 0.06, "status": "design" }
+    },
+    "floodlit": {
+      "$comment": "Circuitos y años con iluminación artificial para correr de noche o al crepúsculo. Fuera de esta lista nunca hay focos (SRS §6): Sepang 2009 o Melbourne 2009 se oscurecen sin ellos. alwaysOnSessions: en un GP con focos se encienden en todas las sesiones (también los libres de día), aunque de día su luz apenas se nota (flood.dayLux). Los ids son los de f1db en data/circuits/sites.json.",
+      "status": "pending",
+      "alwaysOnSessions": true,
+      "circuits": [
+        { "circuitId": "marina-bay", "from": 2008, "to": null, "source": "sites.json: salida 20:00 desde 2008; primer GP nocturno de F1 (memoria, verificar)", "status": "sourced" },
+        { "circuitId": "yas-marina", "from": 2009, "to": null, "source": "sites.json: salida 17:00 desde 2009, carrera de día a noche (memoria, verificar)", "status": "sourced" },
+        { "circuitId": "bahrain", "from": 2014, "to": null, "source": "sites.json: 14:00 hasta 2013 y 18:00 desde 2014", "status": "sourced" },
+        { "circuitId": "lusail", "from": 2021, "to": null, "source": "sites.json: 19:00", "status": "sourced" },
+        { "circuitId": "jeddah", "from": 2021, "to": null, "source": "sites.json: 20:00", "status": "sourced" },
+        { "circuitId": "las-vegas", "from": 2023, "to": null, "source": "sites.json: 20:00 y 22:00; el Caesars Palace de 1981-82 (caesars-palace, ref las_vegas) corrió de día", "status": "sourced" }
+      ]
+    },
+    "flood": {
+      "$comment": "Focos. onBelowDeg: altura del sol por debajo de la cual se encienden si no van siempre encendidos (diseño). Luz visible = keyIntensity × max(trackLux/dayLux, 1 − dayWeight) × trackLux/trackLux.default: los focos dan siempre los mismos lux, pero la cámara expone para el cielo, así que de día su parte es la relación de lux (≈2 %) y de noche toda (diseño; keyIntensity = 2, la luz de 'noche de focos' de trackScene.js applyWeather: current). colourK: temperatura de color de proyectores de halogenuro metálico o LED de TV (NV). trackLux: lux en pista (NV: cifra de prensa de Singapur ~3000 lux, de memoria); dayLux: sol de mediodía ~100000 lux (orden de magnitud, NV). keyElevationDeg: altura de la luz clave de los focos (diseño). hemiGain: rebote de los focos en el cielo y el suelo (diseño). Postes: los de scenery.js floodlights (current: cada 140 m alternando lado, a 32 m del eje, 26 m de alto, fuera de la recta principal excludeShare). Cabezas emisivas HDR (headEmissive > 1 para el bloom). pointLights: PointLights sin sombra en los postes más cercanos al coche enfocado (charcos de luz en el asfalto y brillos en la pintura), número fijo por calidad para no recompilar.",
+      "status": "pending",
+      "onBelowDeg": 15,
+      "keyIntensity": 2,
+      "keyElevationDeg": 62,
+      "hemiGain": 0.35,
+      "colourK": { "default": 5600, "byCircuit": { "marina-bay": 5200 }, "status": "pending" },
+      "trackLux": { "default": 2000, "byCircuit": { "marina-bay": 3000 }, "status": "pending" },
+      "dayLux": 100000,
+      "poleSpacingM": 140,
+      "poleLateralM": 32,
+      "poleHeightM": 26,
+      "excludeShare": [0.07, 0.93],
+      "headEmissive": 6,
+      "headSizeM": [3, 1.4, 3],
+      "pointLights": { "low": 0, "medium": 4, "high": 8 },
+      "pointIntensity": 900,
+      "pointDistanceM": 90,
+      "pointDecay": 2
+    },
+    "nightSky": {
+      "$comment": "Cielo de noche y de crepúsculo (cúpula propia sobre la Preetham, con opacidad 1 − dayWeight). Colores de la noche: los del preset night de biomes.js (current) y el horizonte cálido de Yas Marina (current); los del crepúsculo civil, diseño. glow: resplandor urbano y de los focos sobre el horizonte (glowHeightDeg). hemi: color de la luz de cielo de noche. haze/floodHaze: color de la calima de noche sin y con focos (current: rain.hookup.haze.night y biomes night).",
+      "status": "current",
+      "top": "#05070f",
+      "horizon": "#2a3350",
+      "twilightTop": "#1b2a52",
+      "twilightHorizon": "#d98c5a",
+      "glow": "#3a3550",
+      "glowHeightDeg": 12,
+      "hemiSky": "#a9b8e8",
+      "hemiGround": "#1d2230",
+      "haze": "#10141e",
+      "floodHaze": "#151b2c",
+      "byCircuit": { "yas-marina": { "horizon": "#3a3f6a", "glow": "#c98a5a" } }
+    },
+    "rain": {
+      "$comment": "Transmitancia de la luz (directa y de cielo) bajo nubes de lluvia frente a la intensidad del motor (mm/h, race-weather.json states): orden de magnitud de nimboestratos, pending de calibrar con radiación de onda corta de ERA5 u OpenF1 en días de lluvia. Así llovizna y tormenta ya no tienen la misma luz (Kasten–Czeplak se satura en N = 1). hemiExponent: la luz de cielo cae menos que la directa (diseño). fullMmH: intensidad desde la que la exposición y el grading son los de lluvia plena (diseño).",
+      "status": "pending",
+      "transmittanceByMmH": [
+        { "mmH": 0, "t": 1 },
+        { "mmH": 0.15, "t": 0.85 },
+        { "mmH": 1.5, "t": 0.65 },
+        { "mmH": 5, "t": 0.5 },
+        { "mmH": 12, "t": 0.35 }
+      ],
+      "hemiExponent": 0.6,
+      "fullMmH": 5
+    },
+    "transition": {
+      "$comment": "El estado del motor es por vuelta: la luz mezcla el estado de esta vuelta con el de la siguiente del timeline (la verdad, no el pronóstico) desde blendFromLapFrac de la vuelta del líder, y si la siguiente trae lluvia el cielo se oscurece rainAheadDim antes (diseño). quantum: paso del índice mezclado para no reiluminar cada fotograma.",
+      "status": "design",
+      "blendFromLapFrac": 0.6,
+      "rainAheadDim": 0.15,
+      "quantum": 0.02
+    },
+    "cloudShadow": {
+      "$comment": "Sombras de nubes que pasan con cielo nuboso: ruido de valor sembrado (seedOf del circuito y la fecha) que se desplaza con un viento sembrado entre windMps y el reloj de carrera (RNF-05); la luz directa sobre el coche enfocado baja hasta minLight cuando una nube lo tapa. Solo entre fromCloud y toCloud. Variante global (toda la escena a la vez): la máscara por fragmento queda pendiente. Diseño, NV.",
+      "status": "design",
+      "fromCloud": 0.3,
+      "toCloud": 0.9,
+      "cellM": 600,
+      "windMps": [3, 9],
+      "minLight": 0.35,
+      "edge": 0.08,
+      "byQuality": { "low": false, "medium": true, "high": true }
+    },
+    "env": {
+      "$comment": "Entorno de reflexión desde el cielo (three/lighting/environment.js) en lugar del RoomEnvironment de estudio: de día la cúpula con el color del cielo y el sol, de noche el degradado con una corona de focos emisivos (solo con focos) para que la pintura y el asfalto mojado reflejen franjas de luz. Se regenera solo cuando el sol se mueve regenDeg, la nube regenCloud o cambia el modo. intensityDay: el 0,55 de Race3D.js (current); noche y lluvia, diseño. PMREM de three r170 a 256 fijo (no hay tamaño por calidad). ringCount/ringHeightDeg/ringEmissive: corona de focos (diseño).",
+      "status": "design",
+      "regenDeg": 1,
+      "regenCloud": 0.05,
+      "regenFlood": 0.1,
+      "intensityDay": 0.55,
+      "intensityNight": 0.25,
+      "intensityRain": 0.7,
+      "ringCount": 24,
+      "ringHeightDeg": 10,
+      "ringEmissive": 8,
+      "sunEmissive": 30,
+      "sunSizeDeg": 3
+    },
+    "exposureKey": {
+      "$comment": "Gris medio que busca la autoexposición por condición (exposure.key = 0,18 de día: current). De noche más bajo para que la autoexposición no aclare la noche hacia un gris; con focos (floodlit) la cámara expone para la pista iluminada, casi como de día (mezcla por el peso de los focos); con lluvia algo más bajo (diseño).",
+      "status": "design",
+      "day": 0.18,
+      "twilight": 0.14,
+      "night": 0.11,
+      "floodlit": 0.16,
+      "rain": 0.15
+    },
+    "grade": {
+      "$comment": "Perfiles del grading (post/grade.js gradeFor), mezclados con los pesos de día, crepúsculo, noche y lluvia. day = el grading de siempre (grade: current). Noche: negros sin levantar y algo más fría; crepúsculo más cálido; lluvia desaturada y fría (diseño). temperature: + calienta (R arriba, B abajo); tint: + verde.",
+      "status": "design",
+      "profiles": {
+        "day": { "lift": 0.06, "gamma": 1.02, "saturation": 0.85, "temperature": 0, "tint": 0 },
+        "twilight": { "lift": 0.035, "gamma": 1.04, "saturation": 0.9, "temperature": 0.05, "tint": -0.01 },
+        "night": { "lift": 0.012, "gamma": 1.06, "saturation": 0.92, "temperature": -0.03, "tint": 0 },
+        "rain": { "lift": 0.05, "gamma": 1, "saturation": 0.7, "temperature": -0.035, "tint": 0.005 }
+      }
+    },
+    "bloom": {
+      "$comment": "UnrealBloomPass a resolutionScale de la imagen, en HDR lineal antes del tone mapping. Por calidad: nunca en low, en medium solo de noche (nightFrom = peso de noche o de focos), siempre en high (diseño; presupuesto RNF-02 ≤ 1,2 ms a media resolución).",
+      "status": "design",
+      "byQuality": { "low": "off", "medium": "night", "high": "always" },
+      "nightFrom": 0.5,
+      "strength": { "day": 0.12, "night": 0.6, "rain": 0.3 },
+      "threshold": 1,
+      "radius": 0.4,
+      "resolutionScale": 0.5
+    },
+    "shadow": {
+      "$comment": "Mapa de sombra y caja alrededor del coche enfocado por calidad (medium = 2048 y ±60 m: current). En high las mallas grandes del GLB de circuito (tribunas, puentes; lado ≥ assetCasterMinSizeM) también proyectan sombra (diseño). minSunForShadow: por debajo de esta intensidad la sombra la proyectan los focos (si los hay) en vez del sol.",
+      "status": "design",
+      "mapSize": { "low": 1024, "medium": 2048, "high": 4096 },
+      "boxM": { "low": 80, "medium": 120, "high": 160 },
+      "assetCasters": { "low": false, "medium": false, "high": true },
+      "assetCasterMinSizeM": 6,
+      "floodShadowRadius": 4,
+      "floodShadowOpacity": 0.55
+    },
+    "particles": {
+      "$comment": "Spray y rayas de lluvia iluminados por la escena: luminancia = (sol·cosθ + cielo + focos) / referencia del día a pleno sol, con un mínimo minLum; de noche el color tira a nightTint (diseño).",
+      "status": "design",
+      "minLum": 0.12,
+      "maxLum": 1,
+      "nightTint": "#9fb2d8",
+      "streakColour": "#c9dcf0"
+    },
+    "wetCar": {
+      "$comment": "Coche mojado: solo rugosidad, clearcoat y reflejo, nunca el albedo (respeta allowRecolor:false, CC BY-ND, SRS 3.3). Desde fromWetness de humedad de la trazada del motor (engine/weather wetnessOfDepth), pleno a 1 (diseño, pending de fotogramas FOM).",
+      "status": "pending",
+      "fromWetness": 0.2,
+      "roughnessMul": 0.55,
+      "clearcoatRoughness": 0.04,
+      "envBoost": 1.3,
+      "quantum": 0.02
+    },
+    "carLights": {
+      "$comment": "Luz trasera de lluvia por era. rainLight: el coche la lleva; endplates: luces LED en las derivas del alerón trasero; harvestFlash: parpadea al recuperar energía (solo si la pose del motor trae harvesting o el modo ERS de recarga: ausente = sin efecto). onWhen: encendida con intermedios o lluvia (compuesto de la pose o engine/weather tyreForDepth del agua de la trazada) o, sin compuesto ni agua, con lluvia desde fallbackRainMmH. pitLimiterFlash: parpadea con el limitador en el pit lane. Todo NV hasta leer los reglamentos técnico y deportivo FIA de cada año. Posición en los GLB (sin nodo de luz): insetM por delante de la cola (metrics.tailZ) a heightM del suelo (pending de anotar por coche en tools/assets). flashHz NV; emissiveOn HDR para el bloom (diseño).",
+      "status": "pending",
+      "eras": [
+        { "from": 1950, "to": 1984, "rainLight": false, "endplates": false, "harvestFlash": false, "source": "current: carBody.js light: year >= 1985 en la era 1977-88; verificar en el reglamento técnico FIA", "status": "pending" },
+        { "from": 1985, "to": 2013, "rainLight": true, "endplates": false, "harvestFlash": false, "source": "current: carBody.js; verificar el año de la luz trasera obligatoria en el reglamento técnico FIA", "status": "pending" },
+        { "from": 2014, "to": 2018, "rainLight": true, "endplates": false, "harvestFlash": true, "source": "NV: la luz trasera parpadea al recuperar energía desde la era híbrida; verificar", "status": "pending" },
+        { "from": 2019, "to": 2100, "rainLight": true, "endplates": true, "harvestFlash": true, "source": "NV: luces LED en las derivas del alerón trasero desde 2019; verificar", "status": "pending" }
+      ],
+      "onWhen": { "compounds": ["inter", "wet"], "fallbackRainMmH": 0.15, "source": "NV: el reglamento deportivo exige encenderla con intermedios o de lluvia; año de inicio por verificar", "status": "pending" },
+      "pitLimiterFlash": { "value": true, "source": "NV: parpadeo con el limitador del pit lane; año por verificar", "status": "pending" },
+      "flashHz": 4,
+      "emissiveOn": 2.2,
+      "emissiveOff": 0,
+      "asset": { "insetM": 0.02, "heightM": 0.34, "sizeM": [0.05, 0.08, 0.2], "endplateHeightM": 0.85, "endplateHalfSpanM": 0.5, "status": "pending" }
+    }
   }
 }

@@ -18,7 +18,7 @@ import * as THREE from "three";
 import { merge, ribbon, wall } from "./geometry";
 import { offsetSpan, poseAt } from "../engine/trackGeometry";
 import { biomeFor } from "./biomes";
-import { floodlights, groundMaterials, horizon, skyDome, skyline, vegetation, water } from "./scenery";
+import { groundMaterials, horizon, skyDome, skyline, vegetation, water } from "./scenery";
 import LOOK from "../data/balance/view-look.json";
 import { enableWetSurface, fillRacingLine, wetAttributes, wetLookFor } from "./rain/wetSurface";
 import { rainHazeOf } from "./rain/hookup";
@@ -454,11 +454,44 @@ export const buildTrack = (circuit, { teams = [], street = null, year = 2020 } =
   // The country around it.
   group.add(vegetation(circuit, biome, { street: isStreet }));
   group.add(horizon(circuit, biome));
-  if (biome.skyline || isStreet) group.add(skyline(circuit, biome));
+  const city = biome.skyline || isStreet ? skyline(circuit, biome) : null;
+  if (city) group.add(city);
   group.add(water(circuit, biome));
   const paintedSky = skyDome(circuit, biome);
   group.add(paintedSky);
-  if (biome.night) group.add(floodlights(circuit));
+  // VIEW-19: the floodlights are no longer part of the procedural track: Race3D.js hangs them from the scene
+  // (three/lighting/floodlights.js) on the circuits and years of lighting.floodlit, so they stand on a GLB too.
+
+  /**
+   * VIEW-19: one light rig for day, dusk, night and rain (three/lighting/rig.js lightRigFor), replacing the
+   * day/night fork. The rig's key light (the sun, or the floodlights when they are stronger) casts the
+   * shadow; its fill is the other one. `dome`: the Preetham sky of sky.js is drawn (the painted dome steps
+   * aside). `fogDensity`: the air (rain/fog.js with rain, else the look's haze). Sets the city lights.
+   */
+  const applyRig = (state, rig, { dome = false, fogDensity = null, lookFog = null } = {}) => {
+    const fogColour = new THREE.Color(rig.fog.colour);
+    state.scene.background = dome ? null : fogColour.clone();
+    const density = Number.isFinite(fogDensity) ? fogDensity : lookFog;
+    state.scene.fog = Number.isFinite(density) ? new THREE.FogExp2(fogColour, density) : new THREE.Fog(fogColour, 320, 2200);
+    paintedSky.visible = !dome;
+    state.sun.color.set(rig.key.colour);
+    state.sun.intensity = rig.key.intensity;
+    state.sun.castShadow = rig.key.castShadow;
+    state.sun.shadow.intensity = rig.key.shadowOpacity;
+    state.sun.shadow.radius = rig.key.shadowRadius;
+    if (state.fill) {
+      state.fill.color.set(rig.fill.colour);
+      state.fill.intensity = rig.fill.intensity;
+      state.fill.visible = rig.fill.intensity > 0;
+    }
+    state.hemi.color.set(rig.hemi.sky);
+    state.hemi.groundColor.set(biome.sand && rig.dayWeight > 0.5 ? "#8a7550" : rig.hemi.ground);
+    state.hemi.intensity = rig.hemi.intensity;
+    state.scene.environmentIntensity = rig.env.intensity;
+    const lights = city?.userData.cityLights;
+    if (lights) lights.material.emissiveIntensity = lights.full * rig.cityLights;
+    return true;
+  };
 
   /**
    * VIEW-06 (LOOK-C3): daylight from the real sun and the engine's clouds. `look` is three/sky.js lookAt
@@ -529,6 +562,7 @@ export const buildTrack = (circuit, { teams = [], street = null, year = 2020 } =
     biome,
     applyWeather,
     applyDaylight,
+    applyRig,
     setLights: (count) => {
       lights.forEach((light) => {
         light.mesh.material = light.index < count ? m.lightOn : m.lightOff;

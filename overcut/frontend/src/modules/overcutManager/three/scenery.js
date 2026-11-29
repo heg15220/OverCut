@@ -263,7 +263,21 @@ export const skyline = (circuit, biome) => {
       }
     }
   });
-  const material = new THREE.MeshStandardMaterial({ map: windows, roughness: 0.6, emissive: biome.night ? "#ffffff" : "#000000", emissiveMap: biome.night ? windows : null, emissiveIntensity: biome.night ? 0.9 : 0 });
+  // VIEW-19: the lit windows on their own map (own seed, so the blocks stand where they always did); the
+  // light rig turns them on as the day goes (trackScene.js applyRig, rig.cityLights).
+  const litRandom = rng(Math.round(circuit.length) + 23);
+  const lit = texture(64, 128, (g, w, h) => {
+    g.fillStyle = "#000000";
+    g.fillRect(0, 0, w, h);
+    for (let y = 4; y < h; y += 10) {
+      for (let x = 4; x < w; x += 10) {
+        g.fillStyle = litRandom() > 0.45 ? "#ffd98a" : "#000000";
+        g.fillRect(x, y, 6, 6);
+      }
+    }
+  });
+  const material = new THREE.MeshStandardMaterial({ map: windows, roughness: 0.6, emissive: "#ffffff", emissiveMap: lit, emissiveIntensity: biome.night ? 0.9 : 0 });
+  group.userData.cityLights = { material, full: 0.9 };
   const geometry = new THREE.BoxGeometry(1, 1, 1);
   geometry.translate(0, 0.5, 0);
   const blocks = [];

@@ -484,7 +484,9 @@ export const buildCar = ({ year = 2024, color = "#c8102e", color2, name = "", nu
   add(body.metal, m.metal);
   add(body.glass, m.glass);
   add(body.halo, spec.year >= 2019 ? m.carbon : m.halo);
-  add(body.light, m.light);
+  // VIEW-19 (three/lighting/carLights.js): the rain light, named so the live view can give each car its own material.
+  const rainLight = add(body.light, m.light);
+  if (rainLight) rainLight.name = "rain-light";
   add(body.belt, m.suit);
   // RF-3D-05 / RF-SIM-08 (aeroFlaps.js): the moving flaps of the year on their own pivots at the hinge.
   const flaps = (body.flaps || []).map((flap) => {

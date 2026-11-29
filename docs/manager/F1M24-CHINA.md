@@ -849,6 +849,15 @@ Se suman a las de F1M24-GAMEPLAY §4, que siguen sin aplicar.
 12. **Criterio 7.2.** Añadir dos criterios medibles: «En vivo, ningún coche avanza entre dos fotogramas más de lo que
     permite su velocidad salvo en un salto explícito de repetición» y «la holgura lateral entre coches se mide sobre la
     trazada, no sobre el eje central» (cierra la ambigüedad que dejó abierto CAM-3).
+13. **VIEW-19 «Luz por hora, noche y lluvia» (RF-3D-04, RF-SIM-11; rama `wp/lighting`).** VIEW-06 solo cubría el día.
+    Criterios propuestos: la noche sale de la hora y del sol (no del circuito); focos solo en los circuitos y años de
+    `view-look.json lighting.floodlit` (SRS §6); de día los focos pesan la relación de lux (≈2 %); la lluvia atenúa la luz
+    según su intensidad del motor; la luz mezcla el estado de la vuelta con el de la siguiente del timeline; el entorno de
+    reflexión es el cielo (nunca un estudio); los coches se mojan sin cambiar su albedo (allowRecolor, SRS 3.3); luz de
+    lluvia por era y nunca faros. El p2 de luminancia de VIEW-06 (0,05–0,12) no vale de noche: rango de noche propuesto
+    0,02–0,06 (diseño, sin medir aún). Huecos de datos NV: años de la luz trasera obligatoria y de su regla de uso, luces
+    en las derivas, parpadeo de recuperación y del limitador, lux y temperatura de color de cada instalación de focos, y
+    la hora de salida de Sepang y Melbourne 2009 (sites.json/climate.json dicen 15:00; la memoria dice 17:00).
 
 ---
 

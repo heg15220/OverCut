@@ -1,6 +1,7 @@
 /**
  * Post-processing chain of the live view (VIEW-05, VIEW-06, LOOK-C1; RF-3D-04, RNF-02, RNF-07):
- * RenderPass → motion blur (own car masked) → OutputPass (tone mapping and sRGB) → grade.
+ * RenderPass → motion blur (own car masked) → lens drops → bloom (VIEW-19, HDR) → OutputPass (tone mapping
+ * and sRGB) → grade.
  *
  * Which passes run depends on the quality level (view-look.json quality.levels): none in `low`
  * (proposed amendment 10, F1M24-CHINA §4: blur and post off in low LOD or mobile). Built lazily from
@@ -33,12 +34,15 @@ export const meterFor = (quality = "medium") => {
  * `lens` adds the drops on the onboard lens (three/rain/lens.js) before the tone mapping; the pass stays
  * off while there is no drop on the lens.
  */
-export const postPlanFor = (quality = "medium", { lens = false } = {}) => {
+export const postPlanFor = (quality = "medium", { lens = false, bloom = false } = {}) => {
   const level = LOOK.quality.levels[quality] || LOOK.quality.levels.medium;
   if (!level.post) return [];
   const plan = ["render"];
   if (level.motionBlur && level.blurTaps >= 2) plan.push("motionBlur");
   if (lens) plan.push("lens");
+  // VIEW-19: the floodlights' and lamps' glow, in linear HDR before the tone mapping; never on a level
+  // whose lighting.bloom.byQuality is "off" (low). Whether it runs each frame is the rig's (bloomActiveFor).
+  if (bloom && (LOOK.lighting.bloom.byQuality[quality] ?? "off") !== "off") plan.push("bloom");
   plan.push("output");
   if (level.grade) plan.push("grade");
   return plan;
@@ -73,8 +77,8 @@ export const renderMask = (THREE, renderer, scene, camera, target, maskMaterial)
  * `{plan, composer, render(), setSize(w, h), update({grade, blur, maskTexture}), dispose()}`;
  * with an empty plan `render()` is a plain renderer.render.
  */
-export const createPostChain = async ({ renderer, scene, camera, quality = "medium", lens = false }) => {
-  const plan = postPlanFor(quality, { lens });
+export const createPostChain = async ({ renderer, scene, camera, quality = "medium", lens = false, bloom = false }) => {
+  const plan = postPlanFor(quality, { lens, bloom });
   if (!plan.length) {
     return {
       plan,
@@ -95,6 +99,7 @@ export const createPostChain = async ({ renderer, scene, camera, quality = "medi
     import("three/examples/jsm/shaders/CopyShader.js"),
     import("three"),
   ]);
+  const { UnrealBloomPass } = plan.includes("bloom") ? await import("three/examples/jsm/postprocessing/UnrealBloomPass.js") : {};
   const composer = new EffectComposer(renderer);
   const passes = {};
   const metered = meterFor(quality);
@@ -135,6 +140,15 @@ export const createPostChain = async ({ renderer, scene, camera, quality = "medi
       passes.lens = new ShaderPass(LensDropShader);
       passes.lens.enabled = false;
     }
+    if (id === "bloom") {
+      const B = LOOK.lighting.bloom;
+      const pass = new UnrealBloomPass(new THREE.Vector2(256, 256), 0, B.radius, B.threshold);
+      // At lighting.bloom.resolutionScale of the frame (RNF-02 budget); off until the rig asks for it.
+      const setSize = pass.setSize.bind(pass);
+      pass.setSize = (w, h) => setSize(Math.max(1, Math.round(w * B.resolutionScale)), Math.max(1, Math.round(h * B.resolutionScale)));
+      pass.enabled = false;
+      passes.bloom = pass;
+    }
     if (id === "output") passes.output = new OutputPass();
     if (id === "grade") passes.grade = new ShaderPass(GradeShader);
     if (id === "grade" && meter) {
@@ -151,7 +165,14 @@ export const createPostChain = async ({ renderer, scene, camera, quality = "medi
     /** Mean display luminance of the last metered frame (0..1), null before the first or without a meter. */
     luminance: () => (meter ? meter.value : null),
     setSize: (w, h) => composer.setSize(w, h),
-    update: ({ grade, blur, maskTexture, lens: drops } = {}) => {
+    update: ({ grade, blur, maskTexture, lens: drops, bloom } = {}) => {
+      // VIEW-19: the rig's bloom (rig.js lightRigFor bloom): on at night (medium) or always (high).
+      if (bloom && passes.bloom) {
+        passes.bloom.enabled = Boolean(bloom.enabled) && bloom.strength > 0;
+        passes.bloom.strength = bloom.strength;
+        passes.bloom.threshold = bloom.threshold;
+        passes.bloom.radius = bloom.radius;
+      }
       // LOOK-C4: the drops of the onboard lens; with none the pass is skipped.
       if (drops && passes.lens) {
         applyLens(passes.lens.uniforms, drops.drops || [], { aspect: drops.aspect });

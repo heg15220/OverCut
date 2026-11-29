@@ -15,6 +15,9 @@
  *   sky         gradient and haze; some races run at night under floodlights
  */
 
+import { circuitIdFor } from "./sky";
+import { floodlitFor } from "./lighting/rig";
+
 const B = (base, extra = {}) => ({ ...BIOMES[base], ...extra, base });
 
 const BIOMES = {
@@ -60,23 +63,29 @@ const BIOMES = {
   },
 };
 
-/** Night races: floodlit, a dark sky. */
+/**
+ * The decor of a floodlit venue (VIEW-19): the painted sky and air of the fallback light, dark water and lit
+ * skyline windows. Which circuits and years are floodlit is view-look.json lighting.floodlit (rig.js
+ * floodlitFor), no longer a flag here; and the light itself is the rig's (the sun's hour, not this flag).
+ */
 const night = { night: true, sky: ["#05070f", "#141c33", "#2a3350"], haze: "#151b2c", sun: 0.25, warm: "#9fb2ff" };
+/** Venue colours of the floodlit decor (current: Yas Marina's dusk). */
+const NIGHT_DECOR = { yas_marina: { sky: ["#0d1530", "#3a3f6a", "#c98a5a"], haze: "#3a3550" } };
 
 const VENUES = {
-  bahrain: (year) => B("desert", year >= 2014 ? night : {}),
-  yas_marina: () => B("desert", { ...night, sky: ["#0d1530", "#3a3f6a", "#c98a5a"], haze: "#3a3550", water: "sea", skyline: true }),
-  losail: () => B("desert", night),
-  jeddah: () => B("desert", { ...night, water: "sea", skyline: true }),
+  bahrain: () => B("desert"),
+  yas_marina: () => B("desert", { water: "sea", skyline: true }),
+  losail: () => B("desert"),
+  jeddah: () => B("desert", { water: "sea", skyline: true }),
   "ain-diab": () => B("desert", { water: "sea", density: 0.5 }),
-  vegas: () => B("desert", { ...night, skyline: true, density: 0.1 }),
+  vegas: () => B("desert", { skyline: true, density: 0.1 }),
   las_vegas: () => B("desert", { skyline: true, density: 0.1 }),
   phoenix: () => B("desert", { skyline: true, density: 0.15 }),
   dallas: () => B("steppe", { skyline: true }),
   riverside: () => B("desert", { horizon: "hills", hillColor: "#a8916a" }),
   buddh: () => B("steppe", { density: 0.4 }),
   sepang: () => B("tropical"),
-  marina_bay: () => B("urban", { ...night, water: "harbour", trees: { palm: 0.6, broad: 0.4 } }),
+  marina_bay: () => B("urban", { water: "harbour", trees: { palm: 0.6, broad: 0.4 } }),
   miami: () => B("tropical", { skyline: true, water: "lake", trees: { palm: 0.9, broad: 0.1 }, density: 0.8 }),
   jacarepagua: () => B("tropical", { horizon: "mountains", hillColor: "#3d6640", snow: false, water: "lake" }),
   interlagos: () => B("tropical", { skyline: true, density: 1.2, water: "lake" }),
@@ -145,5 +154,7 @@ const VENUES = {
 /** The setting of a circuit in a given season. */
 export const biomeFor = (ref, year = 2020) => {
   const make = VENUES[ref];
-  return make ? make(year) : B("temperate");
+  const biome = make ? make(year) : B("temperate");
+  if (!floodlitFor(circuitIdFor(ref), year)) return biome;
+  return { ...biome, ...night, ...(NIGHT_DECOR[ref] || {}), floodlit: true };
 };
