@@ -53,6 +53,41 @@ que las del LOD0 (packs de 2010 y 2013, a 1024) o si el LOD0 ya pasa de 6,8 MiB 
 presupuesto: McLaren 1988, Arrows 1999…); entonces el showroom usa el LOD0. El manifiesto lo publica como
 `hero: { file, bytes, sha256, triangles, textureSize: [base, mapas] }`.
 
+**Volante y pantalla (`blender/find_steering.py`, RF-3D-05, CAM-C4 VIEW-15).** `build_assets.py steering` busca
+el volante de cada coche ya procesado en el marco del GLB normalizado y escribe
+`overcut/frontend/src/modules/overcutManager/data/car-steering.json` (versionado; el manifiesto y su hash no
+cambian). Primero por nombre (materiales u objetos `steer`, `wheel`, `stwhl`, `sw_`, `volante`, `lcd`…) dentro
+de la caja de la cabina (|x| < 0,3 m, entre ejes, delante de la cabeza del coche procedural de la era, que da
+`car_heads.mjs`); si lo nombrado es solo una parte (< 0,2 m de ancho) o no hay nombres, por geometría: la pieza
+suelta centrada con forma de aro (0,16–0,39 m de ancho, alto ≥ 0,4 del ancho, algo de fondo, mirando hacia
+delante o atrás) más cercana a la posición esperada, con las piezas pequeñas que caen dentro de su caja. La
+orientación es la del plano del aro sin guiñada, por las caras que miran adelante o atrás (|n_z| ≥ 0,7; las de
+arriba y abajo del aro, las empuñaduras y las levas no cuentan), con la inclinación entre −30° y 45°. Si lo
+nombrado es solo la pantalla del modelo y no hay aro alrededor (Ferrari de 1994, `INT_LCD`), sale `method: "lcd"`
+con `lcdM` y sin `rimM`: una pantalla nunca se da por aro. La pantalla va donde un rayo desde el piloto toca el
+propio volante arriba en el centro (o sobre la pantalla del modelo si tiene un material `lcd`/`display` de tamaño
+creíble en el aro, y entonces la llena con la proporción de la era); un rayo que atraviesa un aro abierto y cae en
+el salpicadero se descarta y se prueba más abajo. Además calcula el ojo del piloto de cada coche con aro
+(`cameras.json` `driverEye`: detrás y encima del centro del volante; lo usan las cámaras Visor y Cabina alta en el
+juego) y comprueba con rayos que el ojo no cae en la carrocería (`eyeClearM`, `eyeOpenShare`), que ve la pantalla
+(`eyeSeesScreen`) y que ninguna malla la tapa o la corta vista desde el ojo (`screenOccluded`, rejilla de 5×3 con
+el tamaño de la pantalla de la era y `wheelDisplay.onRim`). Con `--renders <carpeta>` deja cinco imágenes por
+coche para revisarlas a ojo (vista desde detrás del volante con la pantalla en verde, corte lateral, corte del
+volante por su centro, la cámara Visor desde el ojo medido y la de antes desde la cabeza procedural con la
+pantalla antigua en amarillo). Los argumentos van a Blender en un fichero (`@steering.args.txt`): 157 coches no
+caben en la línea de órdenes de Windows. `OVERCUT_ASSETS_OUT` permite leer los coches procesados de otra copia del
+repo. Correcciones a mano en `assets.config.json` `steering.review` (`reject`, `confidence`, `note`). Revisión
+del 2026-11-29: 155 de 157 coches medidos (el Benetton de 1986 y el McLaren de 1997 salían con el morro a +Z y
+ahora se giran con `cars.overrides.<id>.noseFlip`, ver abajo); sin medida el Ferrari de 2023 y el McLaren de 2025
+(sin volante en el modelo).
+
+**Coches al revés (`cars.overrides.<id>.noseFlip`).** `normalize_car.py` pone el morro a −Z suponiendo que el
+punto más alto del modelo es el alerón trasero. En el Benetton de 1986 y el McLaren de 1997 lo más alto es la toma
+de aire y el arco, y salían con el morro a +Z; `noseFlip: true` invierte esa decisión solo para ellos
+(`--flip-nose`). `build_assets.py manifest --only <id>` rehace solo la entrada de ese coche en
+`manager-assets.json` (el resto de coches, los circuitos y las splines del motor quedan como están), sin necesitar
+todos los GLB procesados en la copia.
+
 ## Circuitos (`blender/extract_spline.py` → `align_spline.mjs` → `blender/prepare_circuit.py`)
 
 1. **Asfalto.** Las mallas se rasterizan (caras horizontales) y se esqueletizan; el asfalto es la malla larga

@@ -1,0 +1,16 @@
+{
+ "$comment": "GENERADO por tools/assets/build_assets.py steering (blender/find_steering.py): no editar a mano; las correcciones van en tools/assets/assets.config.json steering.review. RF-3D-05, CAM-C4 VIEW-15. Marco del GLB normalizado (metros, Y arriba, morro a -Z, origen en el eje trasero a nivel del suelo, como metrics.wheelHubs de manager-assets.json). centre: centro del aro; normal: hacia el piloto; up: arriba en el plano del volante; rimM: [ancho, alto] del aro (no está con method lcd: solo se encontró la pantalla del modelo, lcdM, no el aro); screen: punto de la superficie del volante, arriba en el centro (o la pantalla del propio modelo, lcdM), donde three/assets/assetCar.js pone la pantalla. status fallback: sin medida (reason); assetCar.js usa entonces cameras.json wheelDisplay.assetOffset.",
+ "version": 1,
+ "reviewedOn": "2026-11-29",
+ "reviewNote": "Revisados a ojo los 157 coches con tres imágenes por coche (build_assets.py steering --renders): vista desde detrás del volante con la pantalla en verde, corte lateral |x| < 0,2 m con el centro del aro, la pantalla y la cámara Visor, y la propia cámara Visor del juego con la pantalla antigua (assetOffset) en amarillo.",
+ "cars": {
+  "1986-benetton": {
+   "status": "fallback",
+   "reason": "Modelo con el morro a +Z (al revés): el volante B186_SWHEEL y su columna quedan detrás de la cabeza del piloto, junto al eje trasero, y la cámara Visor cae dentro de la carrocería. Hay que girar el GLB en normalize_car.py antes de medirlo."
+  },
+  "1997-mclaren": {
+   "status": "fallback",
+   "reason": "Cabina sin volante modelado en su sitio (solo un plano WHEELBACK junto al eje trasero) y la cámara Visor cae dentro de la carrocería: la cabina del modelo no está donde la cabeza del coche procedural."
+  }
+ }
+}

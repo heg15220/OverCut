@@ -57,6 +57,7 @@
       "id": "cockpitHigh",
       "label": ["Cabina alta", "High cockpit"],
       "mount": { "anchor": "head", "ahead": -0.05, "side": 0, "up": 0.3, "pitchDeg": 0 },
+      "eyeMount": { "ahead": -0.13, "up": 0.28 },
       "aim": { "horizonShare": 0.33 },
       "hfovDeg": 85,
       "near": 0.05,
@@ -89,6 +90,7 @@
       "id": "visor",
       "label": ["Visor", "Visor"],
       "mount": { "anchor": "head", "ahead": 0.08, "side": 0, "up": 0.02, "pitchDeg": 0 },
+      "eyeMount": { "ahead": 0, "up": 0 },
       "aim": { "anchor": "road", "ahead": 30, "side": 0, "up": 0.55 },
       "hfovDeg": 114.19,
       "near": 0.05,
@@ -180,12 +182,20 @@
       { "from": 2026, "to": 2100, "kind": "activeAero", "rear": { "gapMm": 85 }, "front": { "angleRad": 0.14 }, "status": "pending", "source": "NV: aero activa de 2026 (aletas trasera y delanteras se aplanan en recta, SRS §6.2); hueco trasero y giro delantero sin verificar contra el reglamento técnico FIA 2026" }
     ]
   },
+  "driverEye": {
+    "fromWheel": { "behindM": 0.55, "aboveM": 0.24 },
+    "status": "pending",
+    "source": "PLACEHOLDER",
+    "$comment": "RF-3D-04, RF-3D-05 (2026-11-29): el ojo del piloto de los coches GLB con volante medido (data/car-steering.json, three/assets/steering.js driverEyeOf), del que salen las cámaras del ojo del piloto (onboard[].eyeMount: Visor y Cabina alta) en vez de la cabeza del coche procedural de la era. Las demás cámaras (T-cam, halo, laterales, morro) siguen ancladas a la cabeza procedural."
+  },
   "wheelDisplay": {
     "from": 1976,
     "to": 2100,
     "offset": { "ahead": 0.3, "up": -0.15 },
     "assetOffset": {"ahead": 0.5, "up": -0.06},
-    "assetOffsetNote": "2026-11-29: en los coches GLB (three/assets/assetCar.js) el volante del modelo está más adelante y más alto que el aro del coche procedural; medido en la vista Visor del McLaren MP4-27 de 2012 (Melbourne): el volante abarca ~33° de ancho (a ~0,45 m del ojo con un aro de ~0,27 m) y su centro ~12,5° por debajo del horizonte, es decir cabeza + (0,53; -0,08) m; la pantalla va arriba en el centro del aro. NV para el resto de modelos (dependen de la malla de cada uno).",
+    "onRim": {"liftM": 0.008, "widthShare": 0.4},
+    "onRimNote": "2026-11-29 (RF-3D-05, VIEW-15): en los coches GLB con el volante medido por el pipeline (data/car-steering.json, tools/assets/build_assets.py steering) la pantalla va centrada en el punto de la superficie del volante arriba en el centro (o sobre la pantalla del propio modelo), separada liftM hacia el piloto para no pelear en profundidad con la malla, orientada con la normal del volante y con el ancho de la pantalla de la era sin pasar de widthShare del ancho del aro (misma proporción). liftM y widthShare son de diseño propio (revisados a ojo en las imágenes del pipeline), status pending. assetOffset queda solo para los coches sin medida (status fallback en car-steering.json).",
+    "assetOffsetNote": "2026-11-29: solo para los coches GLB sin volante medido (ver onRimNote). En los coches GLB (three/assets/assetCar.js) el volante del modelo está más adelante y más alto que el aro del coche procedural; medido en la vista Visor del McLaren MP4-27 de 2012 (Melbourne): el volante abarca ~33° de ancho (a ~0,45 m del ojo con un aro de ~0,27 m) y su centro ~12,5° por debajo del horizonte, es decir cabeza + (0,53; -0,08) m; la pantalla va arriba en el centro del aro. NV para el resto de modelos (dependen de la malla de cada uno).",
     "size": [0.08, 0.04],
     "tiltRad": -0.35,
     "colors": { "fg": "#f2f5f8", "bg": "#0c0e12" },

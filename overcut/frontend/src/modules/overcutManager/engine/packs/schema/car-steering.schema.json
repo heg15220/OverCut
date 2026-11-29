@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Esquema de data/car-steering.json (RF-3D-05, CAM-C4 VIEW-15, RNF-07): el volante de cada coche GLB medido por tools/assets/build_assets.py steering (blender/find_steering.py), en el marco del GLB normalizado (metros, Y arriba, morro a -Z, origen en el eje trasero a nivel del suelo). Lo comprueba three/assets/steering.test.js.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$comment", "version", "reviewedOn", "cars"],
+  "definitions": {
+    "vec": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "point": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": [
+        {"type": "number", "minimum": -0.5, "maximum": 0.5},
+        {"type": "number", "minimum": 0.1, "maximum": 1.2},
+        {"type": "number", "minimum": -4.5, "maximum": 0}
+      ]
+    },
+    "size": {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5}, "minItems": 2, "maxItems": 2},
+    "measured": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "method", "confidence", "centre", "normal", "up", "screen"],
+      "$comment": "method lcd: solo se encontró la pantalla del modelo (lcdM), no el aro: sin rimM. Los demás métodos miden el aro (rimM obligatorio).",
+      "if": {"properties": {"method": {"const": "lcd"}}},
+      "then": {"required": ["lcdM"], "properties": {"rimM": false}},
+      "else": {"required": ["rimM"]},
+      "properties": {
+        "status": {"const": "measured"},
+        "method": {"enum": ["names", "names+geometry", "geometry", "lcd"]},
+        "confidence": {"enum": ["high", "medium", "low"]},
+        "centre": {"$ref": "#/definitions/point"},
+        "normal": {"$ref": "#/definitions/vec"},
+        "up": {"$ref": "#/definitions/vec"},
+        "rimM": {"$ref": "#/definitions/size"},
+        "screen": {"$ref": "#/definitions/point"},
+        "lcdM": {"$ref": "#/definitions/size"},
+        "note": {"type": "string", "minLength": 1}
+      }
+    },
+    "fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reason"],
+      "properties": {
+        "status": {"const": "fallback"},
+        "reason": {"type": "string", "minLength": 10}
+      }
+    }
+  },
+  "properties": {
+    "$comment": {"type": "string"},
+    "version": {"const": 1},
+    "reviewedOn": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "reviewNote": {"type": ["string", "null"]},
+    "cars": {
+      "type": "object",
+      "propertyNames": {"pattern": "^\\d{4}-[a-z0-9-]+$"},
+      "additionalProperties": {"oneOf": [{"$ref": "#/definitions/measured"}, {"$ref": "#/definitions/fallback"}]}
+    }
+  }
+}

@@ -49,13 +49,17 @@ WHEELS = ("wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr")
 def parse():
     args = script_args()
     source, out_dir, ident = args[0], args[1], args[2]
-    options = {"length": None, "lods": [1.0, 0.4, 0.12], "force_length": False}
+    options = {"length": None, "lods": [1.0, 0.4, 0.12], "force_length": False, "flip_nose": False}
     i = 3
     while i < len(args):
         if args[i] == "--length":
             options["length"] = float(args[i + 1]); i += 2
         elif args[i] == "--force-length":
             options["force_length"] = True; i += 1
+        elif args[i] == "--flip-nose":
+            # cars.overrides.<id>.noseFlip: the high point of the model is not its rear wing (the 1986 Benetton's
+            # and the 1997 McLaren's tall airbox and roll hoop), so the rear-wing rule turns it nose to +Z.
+            options["flip_nose"] = True; i += 1
         elif args[i] == "--lods":
             options["lods"] = [float(v) for v in args[i + 1].split(",")]; i += 2
         else:
@@ -109,8 +113,9 @@ def vertex_bbox(meshes):
     return Vector(pts.min(axis=0)), Vector(pts.max(axis=0))
 
 
-def orient(meshes, wanted_length, force_length=False):
-    """Longitud sobre +Y de Blender (= -Z glTF), morro delante, suelo en z=0, centrado en x."""
+def orient(meshes, wanted_length, force_length=False, flip_nose=False):
+    """Longitud sobre +Y de Blender (= -Z glTF), morro delante, suelo en z=0, centrado en x.
+    flip_nose invierte la decisión de la regla del alerón (cars.overrides.<id>.noseFlip, revisado a ojo)."""
     lo, hi = vertex_bbox(meshes)
     size = hi - lo
     rotate = Matrix.Identity(4)
@@ -125,7 +130,7 @@ def orient(meshes, wanted_length, force_length=False):
     top = pts[np.argpartition(-pts[:, 2], k)[:k]]
     mid = (lo.y + hi.y) / 2
     rear_at = float(top[:, 1].mean())
-    if rear_at > mid:  # el alerón está en +Y: el morro mira a -Y, se da la vuelta
+    if (rear_at > mid) != flip_nose:  # el alerón está en +Y: el morro mira a -Y, se da la vuelta
         flip = Matrix.Rotation(math.pi, 4, "Z")
         for ob in meshes:
             ob.data.transform(flip)
@@ -478,10 +483,10 @@ def join(objects, name):
     return ob
 
 
-def build(meshes, wanted_length, force_length=False):
+def build(meshes, wanted_length, force_length=False, flip_nose=False):
     flatten(meshes)
     log("aplanado", len(meshes), "mallas")
-    factor = orient(meshes, wanted_length, force_length)
+    factor = orient(meshes, wanted_length, force_length, flip_nose)
     log("orientado")
     try:
         corners, groups = separate_wheels(meshes)
@@ -591,7 +596,7 @@ def main():
     source, out_dir, ident, options = parse()
     os.makedirs(out_dir, exist_ok=True)
     meshes = import_glb(source)
-    body, wheels, factor = build(meshes, options["length"], options["force_length"])
+    body, wheels, factor = build(meshes, options["length"], options["force_length"], options["flip_nose"])
     info = {"generator": f"normalize_car.py v{VERSION}", "source": os.path.basename(source), "id": ident, **metrics(body, wheels, factor), "lods": []}
     meshes_now = [body] + [w["object"] for w in wheels.values()]
     base = triangles(meshes_now)

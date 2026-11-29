@@ -49,6 +49,18 @@ export const hasWheelDisplay = (year) => year >= WHEEL_DISPLAY.from && year <= W
 export { gearText };
 
 /**
+ * The matrix that takes a PlaneGeometry (facing +Z, up +Y) onto a wheel-screen pose: its face along
+ * `pose.normal`, its top along `pose.up`, its centre at `pose.position` (RF-3D-05, VIEW-15).
+ */
+export const wheelScreenMatrix = (pose) => {
+  const normal = new THREE.Vector3(...pose.normal).normalize();
+  const up = new THREE.Vector3(...pose.up).normalize();
+  const right = new THREE.Vector3().crossVectors(up, normal).normalize();
+  up.crossVectors(normal, right);
+  return new THREE.Matrix4().makeBasis(right, up, normal).setPosition(...pose.position);
+};
+
+/**
  * The steering-wheel screen (F1M24-GAMEPLAY §2.5 onboard-mounts; CAM-C4 VIEW-15): a small screen in
  * the middle of the wheel facing the driver with what its era shows (three/wheelDisplay.js: gear, revs,
  * speed, KERS/ERS, shift lights from the revs and the era's lamps - DRS, AERO, KERS, ERS, OVT, BOOST),
@@ -56,13 +68,17 @@ export { gearText };
  * a canvas only when something on it changes, and only once an onboard first asks for it (cheap for
  * the twenty cars nobody rides in).
  * `setDisplay(frame)` takes a wheelFrameOf frame; `setGear(gear)` is the gear alone.
+ * `pose` ({ position, normal, up, size } in the car's frame, three/assets/steering.js wheelScreenPose) puts
+ * the screen on a GLB car's measured wheel; without it the screen goes at `offset` from the spec's head,
+ * tilted by wheelDisplay.tiltRad, as on the procedural wheel.
  */
-export const attachWheelDisplay = (car, spec, offset = WHEEL_DISPLAY.offset) => {
+export const attachWheelDisplay = (car, spec, offset = WHEEL_DISPLAY.offset, pose = null) => {
   let shown = null;
   let display = null;
   const layout = wheelLayoutFor(spec.year);
   if (!layout) return;
-  const size = layout.size || WHEEL_DISPLAY.size;
+  const size = pose ? pose.size : layout.size || WHEEL_DISPLAY.size;
+  car.userData.wheelScreen = pose;
   car.userData.setGear = (gear) => car.userData.setDisplay({ style: layout.style, gear: gearText(gear), speed: null, rpm: null, energy: null, lights: { lit: 0, count: 0, share: 0 }, lamps: [], leds: null, key: `gear|${gearText(gear)}` });
   car.userData.wheelLayout = layout;
   car.userData.setDisplay = (frame) => {
@@ -77,10 +93,13 @@ export const attachWheelDisplay = (car, spec, offset = WHEEL_DISPLAY.offset) => 
       const texture = new THREE.CanvasTexture(canvas);
       texture.colorSpace = THREE.SRGBColorSpace;
       const geometry = new THREE.PlaneGeometry(size[0], size[1]);
-      // Facing the driver (-x), tilted with the wheel rim.
-      geometry.rotateY(-Math.PI / 2);
-      geometry.rotateZ(WHEEL_DISPLAY.tiltRad);
-      geometry.translate(spec.head[0] + offset.ahead, spec.head[1] + offset.up, 0);
+      if (pose) geometry.applyMatrix4(wheelScreenMatrix(pose));
+      else {
+        // Facing the driver (-x), tilted with the wheel rim.
+        geometry.rotateY(-Math.PI / 2);
+        geometry.rotateZ(WHEEL_DISPLAY.tiltRad);
+        geometry.translate(spec.head[0] + offset.ahead, spec.head[1] + offset.up, 0);
+      }
       const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }));
       mesh.name = "wheel-display";
       car.add(mesh);

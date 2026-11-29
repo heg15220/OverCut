@@ -1,7 +1,7 @@
 {
  "$comment": "GENERADO por tools/assets/build_assets.py: no editar a mano (SRS 4.3, RF-3D-01). Las rutas son relativas a /manager-assets/.",
  "version": 1,
- "hash": "dde1b39e9c68e5d5",
+ "hash": "326d4529ab2fd7b6",
  "baseUrl": "/manager-assets/",
  "cars": [
   {
@@ -116,31 +116,31 @@
    "lods": [
     {
      "file": "cars/1986/1986-benetton.lod0.glb",
-     "bytes": 3219072,
-     "sha256": "4b98a531228c2185",
+     "bytes": 3222340,
+     "sha256": "39101826f418e274",
      "triangles": 56814
     },
     {
      "file": "cars/1986/1986-benetton.lod1.glb",
-     "bytes": 1547112,
-     "sha256": "2bdc8eeeaa8daf44",
+     "bytes": 1546644,
+     "sha256": "ba6b8687f043b820",
      "triangles": 22723
     },
     {
      "file": "cars/1986/1986-benetton.lod2.glb",
-     "bytes": 578528,
-     "sha256": "060c9e054009fd94",
+     "bytes": 578360,
+     "sha256": "505b2b61843564a7",
      "triangles": 6815
     }
    ],
    "hero": {
     "file": "cars/1986/1986-benetton.hero.glb",
-    "bytes": 4863440,
-    "sha256": "7d249a4f161630f7",
+    "bytes": 3677812,
+    "sha256": "b0f86be5281d920e",
     "triangles": 56814,
     "textureSize": [
      2048,
-     2048
+     1024
     ]
    },
    "thumb": "thumbs/1986-benetton.png",
@@ -149,8 +149,8 @@
     "widthM": 2.249,
     "heightM": 1.009,
     "wheelbaseM": 2.683,
-    "trackFrontM": 1.741,
-    "trackRearM": 1.916,
+    "trackFrontM": 1.916,
+    "trackRearM": 1.741,
     "wheelRadiusM": {
      "wheel_fl": 0.286,
      "wheel_fr": 0.286,
@@ -159,28 +159,28 @@
     },
     "wheelHubs": {
      "wheel_fl": [
-      -0.8703,
+      -0.9579,
       0.3037,
       -2.683
      ],
      "wheel_fr": [
-      0.8703,
+      0.9579,
       0.3037,
       -2.683
      ],
      "wheel_rl": [
-      -0.9579,
+      -0.8703,
       0.3037,
       -0.0
      ],
      "wheel_rr": [
-      0.9579,
+      0.8703,
       0.3037,
-      -0.0
+      0.0
      ]
     },
-    "noseZ": -3.337,
-    "tailZ": 1.005,
+    "noseZ": -3.688,
+    "tailZ": 0.654,
     "scaleApplied": 1.0,
     "wheels": "nodes"
    },
@@ -1382,31 +1382,31 @@
    "lods": [
     {
      "file": "cars/1997/1997-mclaren.lod0.glb",
-     "bytes": 2921228,
-     "sha256": "499d3bd519ca97f3",
+     "bytes": 2927696,
+     "sha256": "5938f7a8cdce9b2a",
      "triangles": 59516
     },
     {
      "file": "cars/1997/1997-mclaren.lod1.glb",
-     "bytes": 1361164,
-     "sha256": "83b3d39574f837b1",
-     "triangles": 23803
+     "bytes": 1365476,
+     "sha256": "6276000a6ab1f5ca",
+     "triangles": 23804
     },
     {
      "file": "cars/1997/1997-mclaren.lod2.glb",
-     "bytes": 591580,
-     "sha256": "f1ad8fd86c7afce8",
+     "bytes": 591968,
+     "sha256": "c2fb10c713a218be",
      "triangles": 7136
     }
    ],
    "hero": {
     "file": "cars/1997/1997-mclaren.hero.glb",
-    "bytes": 4481928,
-    "sha256": "27a1687629f0d763",
+    "bytes": 3299784,
+    "sha256": "5bc7b624f7a2f132",
     "triangles": 59516,
     "textureSize": [
      2048,
-     2048
+     1024
     ]
    },
    "thumb": "thumbs/1997-mclaren.png",
@@ -1415,8 +1415,8 @@
     "widthM": 2.106,
     "heightM": 1.257,
     "wheelbaseM": 3.073,
-    "trackFrontM": 1.748,
-    "trackRearM": 1.762,
+    "trackFrontM": 1.762,
+    "trackRearM": 1.748,
     "wheelRadiusM": {
      "wheel_fl": 0.324,
      "wheel_fr": 0.324,
@@ -1425,28 +1425,28 @@
     },
     "wheelHubs": {
      "wheel_fl": [
-      -0.874,
-      0.3248,
+      -0.881,
+      0.3238,
       -3.073
      ],
      "wheel_fr": [
-      0.874,
-      0.3248,
+      0.881,
+      0.3238,
       -3.073
      ],
      "wheel_rl": [
-      -0.881,
-      0.3238,
+      -0.874,
+      0.3248,
       -0.0
      ],
      "wheel_rr": [
-      0.881,
-      0.3238,
-      -0.0
+      0.874,
+      0.3248,
+      0.0
      ]
     },
-    "noseZ": -3.612,
-    "tailZ": 0.996,
+    "noseZ": -4.069,
+    "tailZ": 0.539,
     "scaleApplied": 1.0,
     "wheels": "nodes"
    },

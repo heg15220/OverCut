@@ -733,7 +733,13 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
       if (p.side) at.add(side.clone().multiplyScalar(p.side));
       return at.setY(road(ahead) + up);
     };
-    const pos = point(onboard.mount);
+    // RF-3D-04, RF-3D-05: a driver-eye camera (eyeMount) of a GLB car with a measured wheel rides on the
+    // driver's eye behind that wheel (spec.driverEye, three/assets/steering.js driverEyeOf), not on the
+    // procedural era head the model's cockpit may not match; every other camera keeps the head.
+    const eye = onboard.eyeMount && Array.isArray(spec.driverEye) ? spec.driverEye : null;
+    const pos = eye
+      ? point({ anchor: "ground", ahead: eye[0] + onboard.eyeMount.ahead, side: (eye[2] || 0) + (onboard.mount.side || 0), up: eye[1] + onboard.eyeMount.up })
+      : point(onboard.mount);
     // CAM-C1 (VIEW-03): a horizontal lens for the season, made vertical for this canvas.
     const fov = vfovOf(onboardHfov(onboard, state.year ?? null), aspect);
     let look;
