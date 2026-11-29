@@ -353,8 +353,31 @@ const matchCorners = (sim, track, real, raceLaps) => {
   // Each sim corner (its slowest point) against a real minimum within matchShare of it on the aligned
   // lap, one to one, the closest pairs first; a corner the real car takes without slowing (no minimum
   // left near it) is compared with the real speed at that point.
+  // The sim's speed at distance share `share`, interpolated by distance between the two samples around it (the
+  // gear of the nearer one): a point on the lap, whatever the phase of the 0.25 s steps.
+  const interpolated = (share) => {
+    const n = sim.length;
+    let hi = 0;
+    while (hi < n && sim[hi].share < share) hi += 1;
+    const a = sim[(hi - 1 + n) % n];
+    const b = sim[hi % n];
+    const span = (((b.share - a.share) % 1) + 1) % 1;
+    const w = span > 0 ? Math.min(1, Math.max(0, ((((share - a.share) % 1) + 1) % 1) / span)) : 0;
+    return { share, v: a.v + (b.v - a.v) * w, gear: w < 0.5 ? a.gear : b.gear };
+  };
   const rows = track.corners.map((corner) => {
-    const simMin = sim.filter((car) => inSpan(car.share, corner.from, corner.to)).reduce((low, car) => (!low || car.v < low.v ? car : low), null);
+    const start = ((corner.from % 1) + 1) % 1;
+    const along = (car) => (((car.share - start) % 1) + 1) % 1;
+    const inside = sim.filter((car) => inSpan(car.share, corner.from, corner.to)).sort((x, y) => along(x) - along(y));
+    let simMin = inside.reduce((low, car) => (!low || car.v < low.v ? car : low), null);
+    // The slowest point of the stretch, interpolated by distance: where the slowest sample is the first or the last of
+    // the span - the speed only rises or falls through it, on the way out of the corner before or into the one after
+    // (Hungaroring T9 on the exit of T8) - the minimum over the stretch is at its edge, read there and not at the first
+    // 0.25 s sample past it, whose place moves with the phase of the steps (wp/sim-traction: 19 to 35 m).
+    if (simMin && inside.length > 1) {
+      if (simMin === inside[0]) simMin = interpolated(start);
+      else if (simMin === inside[inside.length - 1]) simMin = interpolated(((corner.to % 1) + 1) % 1);
+    }
     const realShare = simMin ? (simMin.share - best.off + 1) % 1 : null;
     return { corner, simMin, realShare };
   });

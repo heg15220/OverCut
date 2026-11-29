@@ -1311,11 +1311,16 @@ const advance = (state, i) => {
     const on = !sc && a >= 0 && sim.inPit[i] === 0 && (car.ersLap || car.ersMode) === "overtake" && sim.lapDiff[i] === 0 && gapS < ot.gap && (car.battery ?? 0) > ot.minCharge;
     // ERS-4: only on the power (sim.fullBin), scaled by the share of the lap there, so a lap in the mode gains
     // the era's time (race-eras.json ers2026 modes.overtake against deploy) and drains its charge (SRS 4.2).
-    if (on && sim.fullBin[cell] === 1) {
+    const deploying = on && sim.fullBin[cell] === 1;
+    if (deploying) {
       mult += ot.gain / (sim.budget[i] * ot.fullShare);
       car.battery = Math.max(0, car.battery - (ot.drain * dt) / (sim.budget[i] * ot.fullShare));
     }
-    car.overtakeActive = on;
+    // `overtakeActive` is the extra deployment itself (what the view, the sound and the store's kW read): off in the
+    // corners and under braking. `overtakeArmed` is the mode live - within the gap, charged, on the lead lap - which
+    // the duel's attack bonus, the pass's log and 2026's extra harvest allowance read (race.js energyPush).
+    car.overtakeArmed = on;
+    car.overtakeActive = deploying;
   }
   // RF-SIM-10: a local yellow - everyone lifts through that corner.
   if (sim.yellows.length && !sc) {
@@ -2410,7 +2415,7 @@ const energyStepOf = (state, i, v, cell, inLane) => {
     const braking = (pt.mass * -drive.lonA[i] * v) / 1000;
     const most = spec.harvestKw * spec.harvestShare;
     harv = ((braking < most ? braking : most) * dt) / 1000;
-    const cap = spec.harvestPerLapMJ === null ? Infinity : spec.harvestPerLapMJ + (car.overtakeActive ? spec.overtakeExtraHarvestMJ || 0 : 0) - en.lapHarv[i];
+    const cap = spec.harvestPerLapMJ === null ? Infinity : spec.harvestPerLapMJ + ((car.overtakeArmed ?? car.overtakeActive) ? spec.overtakeExtraHarvestMJ || 0 : 0) - en.lapHarv[i];
     const window = spec.storeMJ - en.soc[i];
     const room = cap < window ? cap : window;
     if (harv > room) harv = room > 0 ? room : 0;
@@ -2546,8 +2551,12 @@ export const setStepMode = (state, mode, { onLine = null } = {}) => {
  * own, e.g. sessionSim qualifyingPaceOf: SRS 4.2 equivalence with the quick session). The trace, the wet sectors
  * and the driver's corners are set as for a race lap (the corners' noise on its own stream, as in a race); no
  * error, failure or offence is rolled here (the session rolls its own).
+ * TYR-1 (RF-SIM-03, RF-WKD-03): `tyreTime` is the share of that budget that is the set's own loss of grip against a
+ * new set of its compound (sessionSim/session.js lapTimeOf `tyreWearTime`: the trace the session runs on is the
+ * best car's qualifying lap, on a new set), spent where grip limits the car (trackTables tyreSens) as in a race
+ * lap: a worn set loses its time in the corners and out of the slow ones, a new one keeps the trace's shape.
  */
-export const beginSessionLap = (state, i, lap, t, budget) => {
+export const beginSessionLap = (state, i, lap, t, budget, tyreTime = 0) => {
   const sim = state._sim;
   sim.lapStart[i] = t;
   sim.lapFlags[i] = 0;
@@ -2562,8 +2571,8 @@ export const beginSessionLap = (state, i, lap, t, budget) => {
   drive.coastZone[i] = 0;
   drive.coasting[i] = 0;
   sim.budget[i] = Math.max(1, budget);
-  // A session lap's budget is the session's own (no tyre split: q = 0, the WP3 shape).
-  splitBudget(sim, i, 0, 0);
+  // A session lap's budget is the session's own; the set's share of it goes by tyreSens (TYR-1), the rest by band.
+  splitBudget(sim, i, Number.isFinite(tyreTime) ? tyreTime : 0, sim.budget[i]);
   wetLap(state, i, lap);
   driverLap(state, i);
   sim.t1Tau[i] = -1;

@@ -282,6 +282,28 @@ const trackTempOf = (air, state, night = false, temp = W.temperature) => {
 };
 const isNight = (climate) => climate.startHour >= W.temperature.nightFromHour || climate.startHour < W.temperature.dayFromHour;
 
+/**
+ * WX-2 (RF-SIM-03, RF-SIM-13; RNF-05): the dry track temperature a Grand Prix starts at in its climate - the
+ * mean of the start's track temperature (as race.js reads it, trackTargetOf) over the dry states of the circuit's
+ * start-hour distribution (climate.json `start`, ERA5) at its mean dry air. No stream: the same for every seed,
+ * so the strategists' calibration on the real stops (race.js strategyScales) is the Grand Prix's, not one
+ * afternoon's.
+ */
+export const climateTrackTempOf = (race = {}) => {
+  const climate = climateFor(race);
+  const air = climate.airC?.dry ?? W.temperature.fallbackAirC;
+  const night = isNight(climate);
+  const weights = Array.isArray(climate.start) ? climate.start : [1];
+  let sum = 0;
+  let total = 0;
+  weights.forEach((p, s) => {
+    if (s >= RAIN_FROM || !(p > 0)) return;
+    sum += p * trackTempOf(air, s, night);
+    total += p;
+  });
+  return total > 0 ? sum / total : trackTempOf(air, 0, night);
+};
+
 // ------------------------------------------------------------------ the sun on the track (GS-14)
 
 const SUN = W.temperature.sun;
