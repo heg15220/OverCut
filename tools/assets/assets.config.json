@@ -250,6 +250,7 @@
       "release": "circuitos-autodromo-nazionale-monza-circuit-2020-layout",
       "file": "autodromo_nazionale_monza_circuit_2020_layout.glb",
       "review": {
+        "grid": {"poleM": 13.4, "slotPitchM": 8.0, "poleColumnM": -14.25, "otherColumnM": -6.25, "startLineM": 16.5, "use": false, "note": "Revisado el 29/11: medido a ojo en el desenrollado a 0,1 m/px (extract_grid.py no lo saca solo). Línea de salida: raya a cuadros, leída a ojo. No se usa: la recta de meta del motor va por el muro de boxes (asfalto unido, wl/wr topados a 6,5 m): las casillas están a -6/-14 m del eje, hasta 11 m fuera; antes hay que medir el ancho real de la recta."},
         "approved": true,
         "startNear": [
           -142.8,
@@ -279,6 +280,7 @@
       "release": "circuitos-circuit-de-spa-francorchamps-2009-layout",
       "file": "circuit_de_spa_francorchamps_2009_layout.glb",
       "review": {
+        "grid": {"status": "none", "note": "Revisado el 29/11: casillas en t -8..-13 m entre -255 y +50 m, pero la spline parece salirse de la recta tras la Bus Stop: revisar la spline antes. Parrilla por defecto (race-sim.json grid)."},
         "approved": true,
         "startNear": [
           -293.1,
@@ -302,6 +304,7 @@
       "release": "circuitos-silverstone-circuit-1999-layout",
       "file": "silverstone_circuit_1999_layout.glb",
       "review": {
+        "grid": {"status": "none", "note": "Revisado el 29/11: sin casillas en la textura; raya a cuadros en ~+76 m. Parrilla por defecto (race-sim.json grid)."},
         "startReviewed": true,
         "note": "Cumple el criterio 7.2. Meta en la recta Woodcote-Copse (detectada junto a boxes). Sin reflejar: ICP recortado contra el trazado actual 4,6 m frente a 35,8 m reflejado."
       }
@@ -319,6 +322,7 @@
       "release": "circuitos-shanghai-international-circuit-2018-layout",
       "file": "shanghai_international_circuit_2018_layout.glb",
       "review": {
+        "grid": {"status": "none", "note": "Revisado el 29/11: sin casillas en la textura; raya transversal en ~+91 m (sin confirmar que sea la de salida). Parrilla por defecto (race-sim.json grid)."},
         "approved": true,
         "startNear": [
           8.7,
@@ -343,6 +347,7 @@
       "file": "hungaroring_2020_layout.glb",
       "method": "cycle",
       "review": {
+        "grid": {"status": "none", "note": "Revisado el 29/11: sin casillas en la pista (lo detectado está fuera, en hierba/boxes). Parrilla por defecto (race-sim.json grid)."},
         "approved": true,
         "startReviewed": true,
         "note": "Método de ciclos. Forma correcta (recta principal en diagonal hacia la horquilla de la T1); meta por la calle de boxes. Desviación máx 2,7 m (p95 0,15 m) en el 75 %: algo por encima del criterio, aprobada a ojo. Meta movida +390 m: estaba en la última curva; los garajes van de 178 a 604 m tras ella (extract_pitlane.py).",
@@ -362,6 +367,7 @@
       "release": "circuitos-interlagos-circuit-2023-layout",
       "file": "interlagos_circuit_2023_layout.glb",
       "review": {
+        "grid": {"poleM": -132.6, "slotPitchM": 7.69, "poleColumnM": 4.17, "otherColumnM": -2.8, "note": "Revisado el 29/11: extract_grid.py (peine) revisado a ojo en el desenrollado."},
         "approved": true,
         "startNear": [
           -387.2,
@@ -385,6 +391,7 @@
       "release": "circuitos-circuit-gilles-villeneuve-montreal-2019-layout",
       "file": "circuit_gilles_villeneuve_montreal_2019_layout.glb",
       "review": {
+        "grid": {"poleM": -191.2, "slotPitchM": 8.01, "poleColumnM": 4.55, "otherColumnM": 9.97, "startLineM": -176.2, "use": false, "note": "Revisado el 29/11: extract_grid.py (peine) revisado a ojo en el desenrollado. No se usa: la columna exterior cae hasta 5,8 m fuera del asfalto del motor (wl/wr) en 11 casillas; antes hay que medir el ancho real de la recta."},
         "startReviewed": true,
         "note": "Método de ciclos (cumple el criterio 7.2). Forma correcta (isla Notre-Dame, horquilla); meta en la recta de boxes tras la chicane final."
       },
@@ -403,6 +410,7 @@
       "release": "circuitos-bahrain-international-circuit",
       "file": "bahrain_international_circuit.glb",
       "review": {
+        "grid": {"status": "none", "note": "Revisado el 29/11: sin casillas en la textura de la recta (-460..360 m). Parrilla por defecto (race-sim.json grid)."},
         "approved": true,
         "startReviewed": true,
         "note": "Reextraída el 22/11 por material con ciclo guiado por el trazado real (elige el GP entre los trazados de la malla; antes la línea pasaba por tejados de garajes y pórticos): cumple el criterio 7.2 (máx 0,73 m en el 97 %); 5.398 m (-0,3 %); sobre asfalto el 94 %. Meta a media recta de boxes (explanada de boxes), revisada."
@@ -423,6 +431,7 @@
       "release": "circuitos-circuit-de-monaco",
       "file": "circuit_de_monaco.glb",
       "review": {
+        "grid": {"poleM": -23.3, "slotPitchM": 8.09, "poleColumnM": 6.1, "otherColumnM": 0.6, "startLineM": -19.2, "use": false, "note": "Revisado el 29/11: medido a ojo en el desenrollado a 0,1 m/px (extract_grid.py no lo saca solo). Línea de salida: raya gruesa, leída a ojo. Paso ajustado por mínimos cuadrados a 14 casillas irregulares (error ≤ 2 m). No se usa: hasta 2,6 m fuera en 9 casillas (calle estrecha, spline desplazada); antes hay que medir el ancho real de la recta."},
         "startNear": [
           -345.1,
           192.0
@@ -448,6 +457,7 @@
       "method": "cycle",
       "group": "material",
       "review": {
+        "grid": {"status": "none", "note": "Revisado el 29/11: casillas escalonadas en un carril separado de la spline por una franja, junto a los edificios (t -8..-14 m): no se confirma que sea la pista (el pit lane está a la derecha según extract_pitlane). Parrilla por defecto (race-sim.json grid)."},
         "startNear": [
           702.6,
           36.3
@@ -470,6 +480,7 @@
       "file": "esda_nurburgring_grand_prix.glb",
       "method": "cycle",
       "review": {
+        "grid": {"status": "none", "note": "Revisado el 29/11: sin casillas en la textura; raya a cuadros en ~-208 m. Parrilla por defecto (race-sim.json grid)."},
         "startNear": [
           -10.7,
           -552.3
@@ -555,6 +566,7 @@
       "method": "cycle",
       "group": "material",
       "review": {
+        "grid": {"poleM": 166.3, "slotPitchM": 8.03, "poleColumnM": -3.0, "otherColumnM": 3.45, "startLineM": 167.3, "note": "Revisado el 29/11: extract_grid.py (peine) revisado a ojo en el desenrollado. Línea de salida: raya discontinua, leída a ojo."},
         "approved": true,
         "startNear": [10.8, 579.8],
         "startReviewed": true,
@@ -576,6 +588,7 @@
       "method": "cycle-geo",
       "group": "material",
       "review": {
+        "grid": {"poleM": 67.9, "slotPitchM": 8.0, "poleColumnM": 3.95, "otherColumnM": -3.9, "startLineM": 74.6, "note": "Revisado el 29/11: extract_grid.py (peine) revisado a ojo en el desenrollado."},
         "approved": true,
         "startNear": [-542.9, 780.4],
         "startReviewed": true,
@@ -597,6 +610,7 @@
       "method": "cycle-geo",
       "group": "material",
       "review": {
+        "grid": {"status": "none", "note": "Revisado el 29/11: sin casillas en la textura (solo una retícula de puntos en -110..-95 m que no es parrilla). Parrilla por defecto (race-sim.json grid)."},
         "approved": true,
         "startReviewed": true,
         "note": "Revisado el 28/11 en sepang-1.track.png: SidewalkNZ (F1 2010), forma correcta (T1-T2, Langkawi, horquilla final entre las dos rectas), sentido horario. Cumple el criterio 7.2 (máx 0,15 m en el 98 %, líneas pintadas); 5.552 m (+0,2 %). Sin reflejar (ICP 4 m frente a 147 m). Meta a mitad de la recta principal, revisada. La calle de boxes detectada va bajo la tribuna entre las dos rectas (no junto a los garajes): longitud similar a la real, pendiente de revisar si importa al motor."
@@ -617,6 +631,7 @@
       "method": "cycle",
       "group": "material",
       "review": {
+        "grid": {"poleM": -230.8, "slotPitchM": 8.0, "poleColumnM": 4.67, "otherColumnM": -5.3, "startLineM": -228.4, "note": "Revisado el 29/11: medido a ojo en el desenrollado a 0,1 m/px (extract_grid.py no lo saca solo). Línea de salida: raya fina, leída a ojo."},
         "approved": true,
         "startReviewed": true,
         "note": "Revisado el 28/11 en yas-marina-1.track.png: SidewalkNZ (F1 2010), trazado 2009-2020 correcto (chicane y horquilla T5-T7, contrarrecta de 1,2 km, puerto deportivo, hotel), antihorario; la salida de boxes en túnel va en otra capa (multinivel). Cumple el criterio 7.2 (máx 0,20 m en el 97 %, líneas pintadas); 5.548 m (-0,1 %). Meta en la recta de boxes junto al edificio de garajes (detectada por la calle de boxes), revisada. extract_pitlane no encuentra la calle (sale en túnel): el motor usa la calle procedural."
@@ -674,6 +689,7 @@
       "method": "cycle-geo",
       "group": "material",
       "review": {
+        "grid": {"poleM": -140.5, "slotPitchM": 8.01, "poleColumnM": -3.25, "otherColumnM": 5.05, "startLineM": -129.2, "note": "Revisado el 29/11: extract_grid.py (peine) revisado a ojo en el desenrollado."},
         "approved": true,
         "startReviewed": true,
         "note": "Revisado el 28/11 en istanbul-1.track.png: SidewalkNZ (F1 2010), forma correcta (T1 en bajada, T8 de cuatro vértices, chicane final), antihorario. Cumple el criterio 7.2 (máx 0,30 m en el 94 %); 5.302 m (-0,7 %). Sin reflejar (ICP 9 m frente a 203 m). Meta en la recta de boxes junto a los garajes (detectada por la calle de boxes), revisada. La calle de boxes sale larga (1.218 m, salida tras la T2-T3)."
@@ -694,6 +710,7 @@
       "method": "cycle",
       "group": "material",
       "review": {
+        "grid": {"poleM": 31.4, "slotPitchM": 8.0, "poleColumnM": 3.95, "otherColumnM": -3.55, "startLineM": 32.4, "note": "Revisado el 29/11: extract_grid.py (peine) revisado a ojo en el desenrollado. Línea de salida: raya a cuadros, leída a ojo."},
         "approved": true,
         "startNear": [374.5, 506.3],
         "startReviewed": true,
@@ -753,6 +770,7 @@
       "method": "cycle-geo",
       "group": "material",
       "review": {
+        "grid": {"poleM": 161.9, "slotPitchM": 7.99, "poleColumnM": 3.47, "otherColumnM": -3.65, "startLineM": 162.0, "note": "Revisado el 29/11: extract_grid.py (peine) revisado a ojo en el desenrollado. Línea de salida: raya oblicua: cruza el eje a la altura de la raya de la pole, leída a ojo."},
         "approved": true,
         "startReviewed": true,
         "note": "Revisado el 28/11 en hockenheimring-4.track.png: SidewalkNZ (F1 2010), trazado corto 2002-2019 correcto (Nordkurve, Parabolika, Spitzkehre, Mobil 1, Motodrom, Südkurve), sentido horario. Desviación máx 3,0 m (p95 0,05 m) medida en el 97 %: el máximo es un cruce con el trazado del Motodrom; aprobada. 4.580 m (+0,1 %). Sin reflejar (ICP 4 m frente a 212 m). Meta al sur de la recta de boxes, tras la Südkurve (detectada por la calle de boxes), revisada."
@@ -809,6 +827,7 @@
       "method": "cycle",
       "group": "material",
       "review": {
+        "grid": {"status": "none", "note": "Revisado el 29/11: sin casillas en la textura. Parrilla por defecto (race-sim.json grid)."},
         "approved": true,
         "startNear": [-214.8, 179.7],
         "startReviewed": true,
@@ -849,6 +868,7 @@
       "method": "cycle-geo",
       "group": "material",
       "review": {
+        "grid": {"poleM": -131.2, "slotPitchM": 7.93, "poleColumnM": 4.0, "otherColumnM": 9.2, "startLineM": -130.6, "use": false, "note": "Revisado el 29/11: medido a ojo en el desenrollado a 0,1 m/px (extract_grid.py no lo saca solo). Línea de salida: raya continua, leída a ojo. No se usa: la spline va por el borde izquierdo de la recta (asfalto de 0 a +13 m): hasta 6,8 m fuera en 12 casillas; antes hay que medir el ancho real de la recta."},
         "approved": true,
         "startReviewed": true,
         "note": "Revisado el 28/11 en imola-3.track.png: trazado 2020-2025 correcto (Tamburello, Villeneuve, Tosa, Piratella, Acque Minerali, Variante Alta, Rivazza), antihorario. Desviación máx 3,7 m (p95 0,25 m) medida en el 71 % (líneas pintadas; las escapatorias de asfalto de Tamburello y Rivazza desplazan el borde): aprobada a ojo. 4.858 m (-1,0 %). Sin reflejar (ICP 15 m frente a 108 m). Meta en la recta de boxes junto a los garajes (complejo de boxes), revisada. extract_pitlane no encuentra la calle: calle procedural en el motor."
@@ -964,6 +984,7 @@
       "method": "cycle",
       "group": "material",
       "review": {
+        "grid": {"status": "none", "note": "Revisado el 29/11: sin casillas en la recta; unas pocas en -456..-408 m tras una curva, sin explicar (¿sentido?). Parrilla por defecto (race-sim.json grid)."},
         "approved": true,
         "startNear": [106.0, -124.9],
         "startReviewed": true,

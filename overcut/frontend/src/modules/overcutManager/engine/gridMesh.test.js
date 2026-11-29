@@ -1,0 +1,135 @@
+/**
+ * RF-SIM-10 / RF-3D-03 (F1M24-CHINA, cameras.md: "parrilla con los coches en sus casillas y salida parada"):
+ * the starting grid painted on a calibrated circuit's mesh (data/splines.json grid, measured by
+ * tools/assets/extract_grid.py and reviewed in tools/assets/assets.config.json review.grid) is where the
+ * step race puts the cars, and the start line where the view hangs the gantry. Circuits without a
+ * measured grid keep race-sim.json grid exactly as before.
+ */
+
+import calibrated from "../data/splines.json";
+import raceSim from "../data/balance/race-sim.json";
+import racePhysics from "../data/balance/race-physics.json";
+import { circuitFor } from "./venue";
+import { gridOf, gridSlotOf, lineAt, positionAt, startLineShareOf, trackDataFor } from "./trackData";
+import { gantryShareOf, scriptAnchorM, START_GANTRY } from "../three/cameras";
+
+const GRID = raceSim.grid;
+const LATERAL_RATE = racePhysics.lateral.maxRate;
+const SLOTS = 22;
+const splines = calibrated.splines;
+const withGrid = Object.keys(splines).filter((id) => splines[id].grid);
+const withoutGrid = Object.keys(splines).filter((id) => !splines[id].grid);
+const circuitOf = (id) => circuitFor({ name: "Grand Prix", layoutId: splines[id].layoutId }, splines[id].validFrom);
+const frac = (x) => ((x % 1) + 1) % 1;
+
+describe("the grid painted on the mesh (RF-SIM-10, RF-3D-03)", () => {
+  it("is measured for the circuits whose boxes were reviewed, and never on the ones marked unusable", () => {
+    // assets.config.json review.grid: 7 in use; Monza, Montreal, Imola and Mónaco measured but off the
+    // engine's asphalt (use: false) until their start straights' widths are measured.
+    expect(withGrid.sort()).toEqual(["austin-1", "hockenheimring-4", "interlagos-2", "istanbul-1", "melbourne-1", "yas-marina-1", "yeongam-1"]);
+    ["monza-7", "montreal-6", "imola-3", "monaco-6"].forEach((id) => expect(splines[id].grid).toBeUndefined());
+  });
+
+  it.each(withGrid)("%s: staggered 1-1, pitch 7.5-8.5 m, columns 4-11 m apart, start line a little ahead of the pole", (id) => {
+    const g = splines[id].grid;
+    expect(g.slotPitchM).toBeGreaterThanOrEqual(7.5);
+    expect(g.slotPitchM).toBeLessThanOrEqual(8.5);
+    expect(Math.abs(g.poleColumnM - g.otherColumnM)).toBeGreaterThanOrEqual(4);
+    expect(Math.abs(g.poleColumnM - g.otherColumnM)).toBeLessThanOrEqual(11);
+    // Without a measured start line, gridOf puts it race-sim.json startLineAheadM ahead of the pole's line.
+    const ahead = (g.startLineM ?? g.poleM + GRID.startLineAheadM) - g.poleM;
+    expect(ahead).toBeGreaterThanOrEqual(0);
+    expect(ahead).toBeLessThanOrEqual(20);
+  });
+
+  it.each(withGrid)("%s: every slot sits in its painted box and on the engine's asphalt (no jump at lights out)", (id) => {
+    const circuit = circuitOf(id);
+    expect(circuit.splineId).toBe(id);
+    const g = gridOf(circuit);
+    expect(g.source).toBe("mesh");
+    const k = circuit.length / splines[id].lengthM;
+    const td = trackDataFor(circuit);
+    for (let slot = 0; slot < SLOTS; slot += 1) {
+      const s = gridSlotOf(circuit, slot);
+      // The car's centre carToFrontLineM behind its box's front line, one pitch per slot.
+      expect(s.P * circuit.length).toBeCloseTo((splines[id].grid.poleM - slot * splines[id].grid.slotPitchM) * k - GRID.carToFrontLineM, 6);
+      // Odd grid numbers (the pole's) in the pole column.
+      expect(s.axis).toBe(slot % 2 ? splines[id].grid.otherColumnM : splines[id].grid.poleColumnM);
+      // Where the engine and the view put it is that column: the asphalt's clamp does not move it.
+      expect(positionAt(circuit, s.P, s.lat).axisOffset).toBeCloseTo(s.axis, 2);
+      expect(lineAt(circuit, s.P, s.lat).offset + s.lat).toBeCloseTo(s.axis, 2);
+      expect(td.source).toBe("mesh");
+    }
+  });
+
+  it.each(withGrid)("%s: the gantry and the start shots stand on the painted start line", (id) => {
+    const circuit = circuitOf(id);
+    const g = gridOf(circuit);
+    expect(startLineShareOf(circuit, 0.123)).toBeCloseTo(frac(g.startLineM / circuit.length), 9);
+    expect(gantryShareOf(circuit)).toBeCloseTo(frac(g.startLineM / circuit.length), 9);
+    expect(scriptAnchorM("line", 20, circuit)).toBeCloseTo(g.startLineM, 9);
+    expect(scriptAnchorM("pole", 20, circuit)).toBeCloseTo(g.poleM, 9);
+    expect(scriptAnchorM("gridBack", 20, circuit)).toBeCloseTo(g.poleM - 19 * g.pitchM, 9);
+    expect(scriptAnchorM("scParked", 20, circuit)).toBeLessThan(scriptAnchorM("gridBack", 20, circuit));
+  });
+
+  it.each(withoutGrid)("%s (no measured grid): race-sim.json grid and the old gantry share, unchanged", (id) => {
+    const circuit = circuitOf(id);
+    const g = gridOf(circuit);
+    expect(g).toEqual({ source: "default", poleM: -GRID.poleBackMetres, pitchM: GRID.gapMetres, columns: [-GRID.staggerMetres, GRID.staggerMetres], fromCentre: false, startLineM: 0 });
+    expect(gantryShareOf(circuit)).toBe(START_GANTRY.lineShare);
+    ["pole", "gridMid", "gridBack", "scParked", "line"].forEach((anchor) => expect(scriptAnchorM(anchor, 20, circuit)).toBe(scriptAnchorM(anchor, 20)));
+  });
+});
+
+describe("a standing start from the painted grid (RF-SIM-01, RF-SIM-10)", () => {
+  // eslint-disable-next-line global-require
+  const { packContext, weekend } = require("./sim/simTestKit");
+  // eslint-disable-next-line global-require
+  const { createStepRace, runStepToFinish, stepOnce } = require("./sim/stepRace");
+  // eslint-disable-next-line global-require
+  const { eraOf, entrantsFor } = require("./career");
+  let context = null;
+  beforeAll(async () => {
+    context = await packContext();
+  });
+
+  it.each([
+    [2012, "albert_park", "melbourne-1"],
+    [2013, "yeongam", "yeongam-1"],
+  ])("%i %s: cars wait still in their boxes, pull away forwards without a sideways jump and run the race", (year, ref, id) => {
+    const { career, race } = weekend({ year, circuit: ref, seed: "grid", context });
+    const args = { race: { ...race, laps: 3 }, era: eraOf(career), year: career.year, entrants: entrantsFor(career), seed: "grid" };
+    const state = createStepRace(args);
+    const sim = state._sim;
+    expect(sim.side.track.splineId).toBe(id);
+    const running = state.cars.map((car, i) => (car.status === "running" ? i : -1)).filter((i) => i >= 0);
+    expect(running.length).toBeGreaterThan(15);
+    // Lights out on the first step (no preStart asked): every car starts from its box, at rest.
+    stepOnce(state);
+    const L = sim.side.track.length;
+    running.forEach((i) => {
+      const slot = gridSlotOf(sim.side.track, i, sim.gridNo[i]);
+      const moved = (sim.P[i] - slot.P) * L;
+      expect(moved).toBeGreaterThanOrEqual(0);
+      expect(moved).toBeLessThan(1);
+      expect(Math.abs(sim.lat[i] - slot.lat)).toBeLessThan(0.3);
+    });
+    // The next two seconds: pulling away forwards, and across only as a car steers - no faster than the
+    // lateral model's maxRate (race-physics.json), so nothing jumps out of its box.
+    const perStep = LATERAL_RATE * raceSim.step.dt + 1e-9;
+    for (let k = 0; k < 8; k += 1) {
+      const P0 = Float64Array.from(sim.P);
+      const lat0 = Float64Array.from(sim.lat);
+      stepOnce(state);
+      running.forEach((i) => {
+        expect(sim.P[i]).toBeGreaterThan(P0[i]);
+        expect(Math.abs(sim.lat[i] - lat0[i])).toBeLessThanOrEqual(perStep);
+      });
+    }
+    const done = runStepToFinish(state);
+    const finished = done.cars.filter((car) => car.status === "running" || car.status === "finished");
+    expect(finished.length).toBeGreaterThan(15);
+    finished.forEach((car) => expect(car.laps ?? car.lapsDone ?? 3).toBeGreaterThanOrEqual(2));
+  });
+});

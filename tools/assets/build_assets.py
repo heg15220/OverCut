@@ -557,6 +557,13 @@ def engine_spline(item, data):
             pit.update({k: marks[k] for k in ("entryLine", "limitFrom", "limitTo", "exitBlend", "marksSource")})
     if pit:
         entry["pit"] = pit
+    # Parrilla pintada en la malla (RF-SIM-10, RF-3D-03): medida con extract_grid.py y revisada a ojo en
+    # assets.config.json review.grid (metros de la spline desde la meta, + = derecha del sentido de carrera).
+    grid = item.get("review", {}).get("grid") or {}
+    # use: false = medida guardada pero fuera del asfalto que conoce el motor (wl/wr): no se usa todavía.
+    if grid.get("use", True) and all(isinstance(grid.get(k), (int, float)) for k in ("poleM", "slotPitchM", "poleColumnM", "otherColumnM")):
+        entry["grid"] = {k: grid[k] for k in ("poleM", "slotPitchM", "poleColumnM", "otherColumnM", "startLineM")
+                         if isinstance(grid.get(k), (int, float))}
     return entry
 
 

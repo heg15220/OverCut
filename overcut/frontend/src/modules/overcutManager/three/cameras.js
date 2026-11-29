@@ -30,7 +30,7 @@
 
 import * as THREE from "three";
 import { poseAt } from "../engine/trackGeometry";
-import { positionAt } from "../engine/trackData";
+import { gridOf, positionAt, startLineShareOf } from "../engine/trackData";
 import cameraData from "../data/balance/cameras.json";
 import broadcast from "../data/balance/broadcast.json";
 import raceSim from "../data/balance/race-sim.json";
@@ -937,24 +937,26 @@ const SCRIPT_RIG = broadcast.scriptRig;
 const GRID = raceSim.grid;
 
 /**
- * Metres along the lap from the line (negative: behind it) of a scriptRig anchor (F1M24-GAMEPLAY
- * §2.5 start-finish-scripts, CAM-4): the grid slots of the step race (race-sim.json grid:
- * poleBackMetres + k·gapMetres behind the line), the safety car scParkedBackM behind the last
- * slot, the line itself. null for `subject` (the car on air).
+ * Metres along the lap from the finish line (negative: behind it) of a scriptRig anchor (F1M24-GAMEPLAY
+ * §2.5 start-finish-scripts, CAM-4): the grid slots of the step race - with `circuit`, its grid
+ * (engine/trackData.js gridOf: the boxes painted on a calibrated mesh, RF-SIM-10, RF-3D-03); without
+ * it, or on a circuit with no measured grid, race-sim.json grid (poleBackMetres + k·gapMetres behind
+ * the line) -, the safety car scParkedBackM behind the last slot, the start line. null for `subject`.
  */
-export const scriptAnchorM = (anchor, gridCount = 20) => {
+export const scriptAnchorM = (anchor, gridCount = 20, circuit = null) => {
   const last = Math.max(0, (gridCount || 1) - 1);
+  const g = circuit?.length ? gridOf(circuit) : { poleM: -GRID.poleBackMetres, pitchM: GRID.gapMetres, startLineM: 0 };
   switch (anchor) {
     case "pole":
-      return -GRID.poleBackMetres;
+      return g.poleM;
     case "gridMid":
-      return -(GRID.poleBackMetres + (GRID.gapMetres * last) / 2);
+      return g.poleM - (g.pitchM * last) / 2;
     case "gridBack":
-      return -(GRID.poleBackMetres + GRID.gapMetres * last);
+      return g.poleM - g.pitchM * last;
     case "scParked":
-      return -(GRID.poleBackMetres + GRID.gapMetres * last + SCRIPT_RIG.scParkedBackM);
+      return g.poleM - g.pitchM * last - SCRIPT_RIG.scParkedBackM;
     case "line":
-      return 0;
+      return g.startLineM;
     default:
       return null;
   }
@@ -962,13 +964,19 @@ export const scriptAnchorM = (anchor, gridCount = 20) => {
 
 /** Where the safety car waits behind the grid before the start ({ x, y, heading, progress } in the sim plane). */
 export const scParkedPose = (circuit, gridCount = 20) => {
-  const progress = wrap(scriptAnchorM("scParked", gridCount) / circuit.length);
+  const progress = wrap(scriptAnchorM("scParked", gridCount, circuit) / circuit.length);
   return { ...poseAt(circuit, progress), progress };
 };
 
 // CAM-C4 (VIEW-10, F1M24-CHINA §2.5): the start gantry, one layout for the scene and the camera.
 const GANTRY = SCRIPT_RIG.gantry;
 export const START_GANTRY = GANTRY;
+
+/**
+ * The gantry's share of the lap on `circuit` (RF-SIM-10, RF-3D-03): over the start line painted on a
+ * calibrated mesh (engine/trackData.js startLineShareOf), else scriptRig.gantry.lineShare as before.
+ */
+export const gantryShareOf = (circuit) => startLineShareOf(circuit, GANTRY.lineShare);
 
 /** Lateral offset (metres across the road) of each light of the gantry, left to right (broadcast.json scriptRig.gantry). */
 export const gantryLightOffsets = () => Array.from({ length: GANTRY.count }, (_, i) => (i - (GANTRY.count - 1) / 2) * GANTRY.lightSpacingM);
@@ -979,7 +987,7 @@ export const gantryLightOffsets = () => Array.from({ length: GANTRY.count }, (_,
  * heightM above `ground` (the road's height there on a real circuit, 0 on the procedural one).
  */
 export const gantryLightPoints = (circuit, ground = 0) => {
-  const line = poseAt(circuit, GANTRY.lineShare);
+  const line = poseAt(circuit, gantryShareOf(circuit));
   // trackScene's gantry group is turned by -heading: its local z is the road's left-right axis.
   return gantryLightOffsets().map((across, index) => ({
     x: line.x - Math.sin(line.heading) * across,
@@ -1006,7 +1014,7 @@ export const scriptShot = (id, focus, circuit, { gridCount = 20, world = null } 
       const y = focus.z + Math.sin(focus.heading) * alongM;
       return { x, y, heading: focus.heading };
     }
-    return poseAt(circuit, wrap((scriptAnchorM(anchor, gridCount) + alongM) / L));
+    return poseAt(circuit, wrap((scriptAnchorM(anchor, gridCount, circuit) + alongM) / L));
   };
   const base = at(cam.anchor, cam.alongM);
   const px = base.x - Math.sin(base.heading) * sign * cam.sideM;
@@ -1020,7 +1028,7 @@ export const scriptShot = (id, focus, circuit, { gridCount = 20, world = null } 
   // CAM-C4 (VIEW-10): aim 'gantry' looks gantryShare of the way from the anchor to the lights, so the
   // pole sitter and the gantry share the frame.
   if (cam.aim === "gantry") {
-    const lineAt = poseAt(circuit, GANTRY.lineShare);
+    const lineAt = poseAt(circuit, gantryShareOf(circuit));
     const ground = real ? world.field.floorNear(lineAt.x, lineAt.y, level) ?? level : 0;
     const lights = gantryLightPoints(circuit, ground);
     const centre = new THREE.Vector3();

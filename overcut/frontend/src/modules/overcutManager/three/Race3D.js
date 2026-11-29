@@ -66,7 +66,7 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { buildCar } from "./carModel";
 import { buildTrack } from "./trackScene";
-import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, critDampStep, fitRig, frame, garageShot, isOnboard, modeForYear, onboardFor, onboardWobble, pitShot, rigCamOfType, roadRoughness, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, tvRival } from "./cameras";
+import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, critDampStep, fitRig, frame, garageShot, isOnboard, modeForYear, onboardFor, onboardWobble, pitShot, rigCamOfType, roadRoughness, gantryShareOf, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, tvRival } from "./cameras";
 import { layoutTags, tagPolicyOf } from "./nameTags";
 import { shiftRpmFor, wheelFrameOf } from "./wheelDisplay";
 import { kerbZonesFor, onKerb } from "./audio/kerbs";
@@ -368,7 +368,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
           // (broadcast.json scriptRig.gantry.showOnAsset), standing on the mesh's road.
           if (track.gantry && START_GANTRY.showOnAsset !== "never") {
             state.scene.attach(own(track.gantry, "track"));
-            track.gantry.position.y = heightAt(START_GANTRY.lineShare) || 0;
+            track.gantry.position.y = heightAt(gantryShareOf(circuit)) || 0;
             state.assetGantry = track.gantry;
           }
           // LOOK-C4: its materials get the engine's water through a mask of the road, on the first wet frame.

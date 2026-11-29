@@ -8,12 +8,18 @@ Uso:
 2. La imagen se desenrolla a lo largo de la spline: columnas = metros desde la meta (negativo = antes de la
    línea), filas = desplazamiento lateral (+ = derecha del sentido de carrera, el de three/racingLine.js).
 3. Las casillas pintadas son marcas blancas transversales (la raya delantera de cada casilla) a ~8 m de la
-   anterior, alternando lado. Se buscan picos de blancura en cada mitad de la pista; se toma la serie
-   periódica más larga y se mide: primera casilla (pole), paso entre casillas, lado de la pole y distancia
-   lateral de cada columna. La línea de salida es una raya blanca de lado a lado por delante de la pole.
+   anterior, alternando lado. En cada desplazamiento lateral, un filtro de peine (paso de columna 15-17,5 m,
+   comb_bands) da la fase con más pintura frente a las demás: el muro, las líneas continuas y los pianos
+   responden igual en todas y se anulan. Se emparejan dos columnas a 3,5-11 m con la cadena más larga de
+   marcas que alternan a medio paso (stagger_chain), sin las rayas de lado a lado (salida, meta), y se mide:
+   pole (final de la cadena), paso entre casillas, lado de la pole y centro de cada columna (tramo blanco
+   continuo de su raya transversal). La línea de salida es una raya de lado a lado poco por delante de la pole.
+   --search desde hasta tMin tMax (o review.grid.search) limita el tramo y el lado donde buscar.
 4. Escribe .cache/grid/<id>.grid.json con el resultado y la confianza, y .cache/grid/<id>.unrolled.png con
-   las marcas detectadas para revisarlo a ojo. Donde la detección falla, se fija a mano en
-   assets.config.json review.grid (build_assets.py la prefiere a la medida).
+   las marcas detectadas. Es una ayuda: lo que manda es assets.config.json review.grid, revisado a ojo en el
+   desenrollado (poleM, slotPitchM, poleColumnM, otherColumnM, startLineM; use: false si las casillas caen
+   fuera del asfalto que conoce el motor; status: none si la malla no tiene casillas). build_assets.py
+   splines lo copia a data/splines.json grid.
 """
 
 import json
@@ -122,8 +128,113 @@ def series(marks, pitch_lo=14.0, pitch_hi=18.5, tol=1.2):
     return best, pitch
 
 
-def detect(sid):
+def comb_bands(s, t, white, thr=45, half_band=0.6, search=None):
+    """Filtro de peine: en cada desplazamiento lateral, la energía de las rayas blancas transversales con paso
+    de columna p (15-17,5 m) y fase fija, menos la mediana de las demás fases. Una columna de casillas responde
+    en una fase; el muro, las líneas continuas y los pianos (periodo corto) responden igual en todas y se anulan.
+    Devuelve, por banda con respuesta clara, las casillas presentes en la racha más larga: [{t, run, pitch}]."""
+    search = search or {}
+    if search:
+        # Con pista, el contraste se mide dentro del tramo buscado (marcas tenues junto a pintura muy blanca).
+        box = ((s >= search.get("fromM", s[0])) & (s < search.get("toM", 340)))[None, :] &             ((t >= search.get("tMinM", -15.0)) & (t <= search.get("tMaxM", 15.0)))[:, None]
+        white = white * (100.0 / max(8.0, float(np.percentile(white[box], 99.0))))
+    B = (white > thr).astype(np.float32)
+    rows = int(round(half_band / STEP))
+    kern = np.ones(2 * rows + 1) / (2 * rows + 1)
+    P = np.apply_along_axis(lambda c: np.convolve(c, kern, mode="same"), 0, B)  # media en ±half_band de través
+    search = search or {}
+    keep = (s < search.get("toM", 340)) & (s >= search.get("fromM", s[0]))
+    t_lo, t_hi = search.get("tMinM", -15.0), search.get("tMaxM", 15.0)
+    bin_w = 0.2
+    cand = []
+    for r in range(rows, len(t) - rows, 2):
+        if not t_lo <= t[r] <= t_hi:
+            continue
+        prof = P[r, keep]
+        ss = s[keep]
+        best = None
+        for p in np.arange(15.0, 17.55, 0.05):
+            nb = int(round(p / bin_w))
+            idx = (np.mod(ss, p) / bin_w).astype(int) % nb
+            fold = np.bincount(idx, weights=prof, minlength=nb)
+            fold = fold + np.roll(fold, 1) + np.roll(fold, -1)
+            k = int(np.argmax(fold))
+            score = float(fold[k] - np.median(fold))
+            if not best or score > best[0]:
+                best = (score, float(p), (k + 0.5) * bin_w)
+        cand.append((best[0], float(t[r]), best[1], best[2], r))
+    if not cand:
+        return []
+    scores = np.array([c[0] for c in cand])
+    floor = max(1.0, 0.4 * float(scores.max()))
+    bands = []
+    for score, tt, p, phase, r in cand:
+        if score < floor:
+            continue
+        # Casillas presentes: raya dentro de ±0,4 m de cada diente del peine.
+        prof = P[r]
+        a0 = float(s[keep][0])
+        teeth = np.arange(phase + p * np.floor((a0 - phase) / p), float(s[keep][-1]), p)
+        present = []
+        for m in teeth:
+            sel = (s >= m - 0.4) & (s <= m + 0.4)
+            present.append(sel.any() and float(prof[sel].max()) > 0.3)
+        # Racha más larga (se tolera un hueco: una casilla borrada o tapada).
+        runs, cur, gaps = [], [], 0
+        for m, ok in zip(teeth, present):
+            if ok:
+                cur.append(float(m)); gaps = 0
+            elif cur and gaps == 0:
+                gaps = 1
+            else:
+                if cur: runs.append(cur)
+                cur, gaps = [], 0
+        if cur:
+            runs.append(cur)
+        run = max(runs, key=len) if runs else []
+        if len(run) >= 3:
+            # Posición fina de cada raya: el máximo local cerca del diente.
+            fine = []
+            for m in run:
+                sel = np.where((s >= m - 0.5) & (s <= m + 0.5))[0]
+                fine.append(round(float(s[sel[np.argmax(prof[sel])]]), 2))
+            bands.append({"t": tt, "run": fine, "pitch": p, "score": score})
+    return bands
+
+
+def stagger_chain(a, b, tol=1.2):
+    """La cadena más larga de marcas que alternan de columna a medio paso (parrilla escalonada 1-1):
+    [(s, 0 si es de a, 1 si es de b)], de atrás adelante. Descarta lo periódico que no alterna (muro, pianos)."""
+    half = (a["pitch"] + b["pitch"]) / 4
+    marks = sorted([(m, 0) for m in a["run"]] + [(m, 1) for m in b["run"]])
+    best = []
+    for i in range(len(marks)):
+        chain = [marks[i]]
+        while True:
+            m, k = chain[-1]
+            nxt = [q for q in marks if q[1] != k and abs(q[0] - m - half) <= tol]
+            if not nxt:
+                break
+            chain.append(min(nxt, key=lambda q: abs(q[0] - m - half)))
+        if len(chain) > len(best):
+            best = chain
+    return best
+
+
+def review_of(sid):
+    """review.grid del circuito en assets.config.json: search (tramo y lado donde buscar) o valores fijados."""
+    cfg = json.loads((HERE / "assets.config.json").read_text(encoding="utf-8"))
+    for c in cfg.get("circuits", []):
+        if c.get("splineId") == sid:
+            return (c.get("review") or {}).get("grid") or {}
+    return {}
+
+
+def detect(sid, search=None):
     s, t, strip, total = unroll(sid)
+    review = review_of(sid)
+    if search:
+        review = dict(review, search=search)
     # Blancura relativa al asfalto local (mediana por columna de la franja).
     road = np.median(strip, axis=0)
     white = strip - road[None, :]
@@ -133,29 +244,27 @@ def detect(sid):
     # Bandas de 2 m de ancho cada 0,5 m de través: en cada una, la serie periódica (paso de columna ~16 m)
     # más larga de rayas transversales. Las dos columnas de la parrilla son dos bandas separadas 5-11 m con
     # series desfasadas medio paso (casillas alternas, FIA).
-    bands = []
-    for centre in np.arange(-13.0, 13.01, 0.5):
-        sel = (t >= centre - 1.0) & (t <= centre + 1.0)
-        prof = (white[sel] > 45).mean(axis=0)
-        floor = max(0.3, 0.5 * float(np.percentile(prof, 99.7)))
-        marks = [m for m in peaks(np.where(prof > floor, prof, 0), s) if m[0] < 340]
-        run, pitch = series(marks)
-        if len(run) >= 3:
-            bands.append({"t": float(centre), "run": run, "pitch": pitch})
+    bands = comb_bands(s, t, white, search=review.get("search"))
     best = None
     for i, a in enumerate(bands):
         for b in bands[i + 1:]:
             gap = abs(a["t"] - b["t"])
-            if not 5.0 <= gap <= 11.0:
+            if not 3.5 <= gap <= 11.0:
                 continue
-            pitch = (a["pitch"] + b["pitch"]) / 2
-            stagger = (a["run"][-1] - b["run"][-1])
-            phase = (stagger % pitch) / pitch
-            if abs(phase - 0.5) > 0.12:
+            chain = stagger_chain(a, b)
+            # Fuera las rayas de lado a lado (salida, meta): blancas también entre las dos columnas.
+            mid = (a["t"] + b["t"]) / 2
+            rows_mid = (t >= mid - 1.0) & (t <= mid + 1.0)
+            def across(m):
+                sel = (s >= m - 0.25) & (s <= m + 0.25)
+                return float((white[rows_mid][:, sel].max(axis=1) > 20).mean()) > 0.5
+            while chain and across(chain[-1][0]):
+                chain.pop()
+            if len(chain) < 4:
                 continue
-            score = min(len(a["run"]), len(b["run"])) + 0.1 * (len(a["run"]) + len(b["run"]))
+            score = len(chain) - 0.05 * abs(a["t"] + b["t"]) / 2  # a igual cadena, la más centrada en la pista
             if not best or score > best[0]:
-                best = (score, a, b)
+                best = (score, dict(a, run=[m for m, k in chain if k == 0]), dict(b, run=[m for m, k in chain if k == 1]))
     sides = {}
     if best:
         _, a, b = best
@@ -180,16 +289,25 @@ def detect(sid):
             for m in sides[name]["run"]:
                 c = int(round((m - s[0]) / STEP))
                 column = white[:, max(0, c - 2):c + 3].max(axis=1)
-                lo, hi = sides[name]["centreM"] - 2.5, sides[name]["centreM"] + 2.5
-                sel = (t >= lo) & (t <= hi) & (column > 45)
-                if sel.any():
-                    rows.append((t[sel].min() + t[sel].max()) / 2)
+                # El tramo blanco continuo (la raya transversal de la casilla, 1-4 m) más cercano a la banda.
+                on = column > 45
+                near = np.where(on & (np.abs(t - sides[name]["centreM"]) <= 1.5))[0]
+                if not len(near):
+                    continue
+                k = near[np.argmin(np.abs(t[near] - sides[name]["centreM"]))]
+                lo = hi = k
+                while lo > 0 and on[lo - 1]:
+                    lo -= 1
+                while hi < len(t) - 1 and on[hi + 1]:
+                    hi += 1
+                if 1.0 <= t[hi] - t[lo] <= 4.0:
+                    rows.append((t[lo] + t[hi]) / 2)
             if rows:
                 sides[name]["centreM"] = round(float(np.median(rows)), 2)
         # Start line: a transverse line across both columns a little ahead of the pole box.
         lo_t, hi_t = sides["left"]["centreM"] - 1.5, sides["right"]["centreM"] + 1.5
         full = (white[(t >= lo_t) & (t <= hi_t)] > 45).mean(axis=0)
-        ahead = [m[0] for m in peaks(np.where(full > 0.6, full, 0), s, 1.0) if 0.3 < m[0] - front < 20]
+        ahead = [m[0] for m in peaks(np.where(full > 0.45, full, 0), s, 1.0) if 0.3 < m[0] - front < 20]
         result["startLineM"] = round(min(ahead), 1) if ahead else None
     else:
         result["confidence"] = "none"
@@ -225,4 +343,9 @@ if __name__ == "__main__":
     sid = sys.argv[1]
     if "--render" in sys.argv:
         render(sid)
-    print(json.dumps(detect(sid), indent=1))
+    search = None
+    if "--search" in sys.argv:
+        k = sys.argv.index("--search")
+        a, b, lo, hi = (float(v) for v in sys.argv[k + 1:k + 5])
+        search = {"fromM": a, "toM": b, "tMinM": lo, "tMaxM": hi}
+    print(json.dumps(detect(sid, search), indent=1))

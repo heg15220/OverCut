@@ -239,6 +239,17 @@ export const gridOf = (circuit, splines = calibrated.splines || {}) => {
 };
 
 /**
+ * The start line as a share of the lap (RF-SIM-10, RF-3D-03): on a circuit whose mesh grid was measured,
+ * where the start line is painted (gridOf startLineM, often not the finish line at share 0); elsewhere
+ * `fallback` (the view's procedural gantry share, broadcast.json scriptRig.gantry.lineShare).
+ */
+export const startLineShareOf = (circuit, fallback = 0) => {
+  const g = gridOf(circuit);
+  if (g.source !== "mesh") return fallback;
+  return (((g.startLineM / circuit.length) % 1) + 1) % 1;
+};
+
+/**
  * Grid slot `slot` (0 = pole) for the car that starts `gridNumber`-th (its parity picks the column, as it
  * always did): `P` the distance share of the car's centre (negative behind the finish line), `lat` the
  * engine's lateral off the racing line (stepRace sim.lat) and `axis` its distance from the centreline,

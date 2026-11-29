@@ -23,7 +23,7 @@ import LOOK from "../data/balance/view-look.json";
 import { enableWetSurface, fillRacingLine, wetAttributes, wetLookFor } from "./rain/wetSurface";
 import { rainHazeOf } from "./rain/hookup";
 import { hazeColourFor } from "./sky";
-import { START_GANTRY, gantryLightOffsets } from "./cameras";
+import { START_GANTRY, gantryLightOffsets, gantryShareOf } from "./cameras";
 
 const STREET = new Set(["monaco", "marina_bay", "baku", "detroit", "dallas", "phoenix", "adelaide", "long_beach", "valencia", "jeddah", "vegas", "las_vegas", "pedralbes", "monsanto", "boavista", "pescara", "montjuic", "miami"]);
 
@@ -424,7 +424,7 @@ export const buildTrack = (circuit, { teams = [], street = null, year = 2020 } =
 
   // Start gantry with its five lights.
   // CAM-C4 (VIEW-10): one layout for the gantry and the start camera that frames it (broadcast.json scriptRig.gantry).
-  const line = poseAt(circuit, START_GANTRY.lineShare);
+  const line = poseAt(circuit, gantryShareOf(circuit));
   const gantry = new THREE.Group();
   gantry.name = "start-gantry";
   const span = HALF * 2 + 4;
