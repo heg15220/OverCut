@@ -17,7 +17,7 @@ import {
   CAMERA_LABELS, CAMERA_MODES, ONBOARDS, SIGHT_EVERY, buildCameraZones, buildPitRig, buildRig, buildZoneRig, critDampStep, fitRig, frame, frameWidth, framingFor,
   laneBoxOf, lanePoseAt, modeForYear, onboardsFor, pickVariant, pitShot, seedOf, shakeOffset, tvRival, zonesFor,
   heliGeometry, hfovOf, onboardFor, vfovOf, REF_ASPECT, angularShake, carBodyFrame, onboardWobble, roadRoughness,
-  carScreenShare, recedeOf, roadAhead, shotRuleFor, shotVerdict, towerAhead,
+  carScreenShare, recedeOf, roadAhead, shotRuleFor, shotVerdict, towerAhead, visibleOn,
 } from "./cameras";
 import { onRacingLine } from "./racingLine";
 import { positionAt, trackDataFor } from "../engine/trackData";
@@ -161,6 +161,32 @@ describe("cameras on a real circuit (RF-3D-03, RF-3D-04)", () => {
     for (let i = 0; i < SIGHT_EVERY * 4; i += 1) shot = frame("tv", focus, circuit, rig, state, 0.016, { heightAt, field: live });
     expect(state.fallback).toBe(false);
     expect(state.tvCam).not.toBe(tower);
+  });
+
+  it("keep which part of its stretch each tower sees and cut the moment the car enters a hidden one (RF-3D-04, zonesPolicy.sightMask)", () => {
+    const open = { topNear: () => 98, floorNear: () => null, sight: () => true };
+    const cam0 = fitRig(buildRig(circuit), circuit, open, heightAt).find((c) => !c.moving && c.type !== "cable" && ((c.to - c.from + 1) % 1) > 0.004);
+    const span = (cam0.to - cam0.from + 1) % 1;
+    const at = (k) => (cam0.from + span * k) % 1;
+    // A grandstand hides the second half of its stretch (from 60 %) from where it stands; nothing else sees.
+    const hidden = Array.from({ length: 41 }, (_, i) => positionAt(circuit, at(0.6 + (0.4 * i) / 40), 0));
+    const behind = (b) => hidden.some((p) => Math.hypot(p.x - b.x, p.y - b.z) < 6);
+    const field = { topNear: () => 98, floorNear: () => null, sight: (a, b) => Math.hypot(a.x - cam0.x, a.z - cam0.z) < 0.5 && !behind(b) };
+    const cam = fitRig(buildRig(circuit), circuit, field, heightAt).find((c) => c.from === cam0.from && c.to === cam0.to && c.type === cam0.type);
+    expect(cam.mask).toHaveLength(broadcastData.zonesPolicy.sightMask.samples);
+    expect(visibleOn(cam, at(0.2))).toBe(true);
+    expect(visibleOn(cam, at(0.85))).toBe(false);
+    expect(visibleOn(cam, (cam.to + 0.2) % 1)).toBe(true);
+    expect(visibleOn({ from: 0, to: 0.1 }, 0.05)).toBe(true);
+    const rig = [cam];
+    const state = {};
+    const world = { heightAt, field };
+    frame("tv", focusAt(at(0.2), heightAt(at(0.2))), circuit, rig, state, 0.016, world);
+    expect(state.tvCam).toBe(cam);
+    // One frame into the hidden part: off air at once, not after two checks SIGHT_EVERY frames apart.
+    frame("tv", focusAt(at(0.85), heightAt(at(0.85))), circuit, rig, state, 0.016, world);
+    expect(state.tvCam).not.toBe(cam);
+    expect(state.fallback).toBe(true);
   });
 
   it("each camera type has its own shot grammar: wide shots hold longest, tele and head-on end as the car runs away (RF-3D-04)", () => {

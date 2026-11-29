@@ -331,6 +331,7 @@
         "nearRadiusM": {"type": "number", "exclusiveMinimum": 0, "maximum": 5000},
         "sightAheadM": {"type": "number", "minimum": 0, "maximum": 500},
         "sightAheadNote": {"$ref": "#/definitions/text"},
+        "sightMask": {"type": "object", "required": ["samples", "carHeightM", "note"], "additionalProperties": false, "properties": {"samples": {"type": "integer", "minimum": 3, "maximum": 65}, "carHeightM": {"type": "number", "minimum": 0.1, "maximum": 1.5}, "note": {"$ref": "#/definitions/text"}}},
         "shotByType": {"type":"object","required":["default"],"propertyNames":{"anyOf":[{"const":"$comment"},{"const":"default"},{"$ref":"#/definitions/rigTypeName"}]},"properties":{"$comment":{"$ref":"#/definitions/text"},"default":{"allOf":[{"$ref":"#/definitions/shotRule"},{"type":"object","required":["minSec","maxSec","minScreenShare","recedeCut","recedeCos"]}]}},"additionalProperties":{"$ref":"#/definitions/shotRule"}},
         "holdMaxM": {"type": "number", "exclusiveMinimum": 0, "maximum": 2000},
         "minFallbackSec": {"type": "number", "minimum": 0, "maximum": 30},

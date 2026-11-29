@@ -390,14 +390,15 @@ export const roadAhead = (circuit, share, aheadM, samples, heightAt = null, car 
  * within `reachM` of the tower and in its line of sight (`sight(from, to)`, every point clear
  * without it), as a share of the points; plus `typeBias[type]` and `approachBonus` when the car
  * comes towards the tower (recedeOf < 0). Fixed towers only (never the cable or the tracking
- * camera), none of `exclude`; a tower that does not see the car now scores nothing. `posOf(cam)`
+ * camera), none of `exclude` nor any `visible(cam)` says is blind there (fitRig mask); a tower that
+ * does not see the car now scores nothing. `posOf(cam)`
  * is where the tower stands. Returns { cam, cover, score } or null.
  */
-export const towerAhead = ({ rig, posOf, points, reachM, sight = null, heading, typeBias = {}, approachBonus = 0, exclude = null }) => {
+export const towerAhead = ({ rig, posOf, points, reachM, sight = null, heading, typeBias = {}, approachBonus = 0, exclude = null, visible = null }) => {
   let best = null;
   const [car] = points;
   rig.forEach((cam) => {
-    if (isMoving(cam) || (exclude && exclude.has(cam))) return;
+    if (isMoving(cam) || (exclude && exclude.has(cam)) || (visible && !visible(cam))) return;
     const at = posOf(cam);
     if (Math.hypot(at.x - car.x, at.z - car.z) > reachM) return;
     let run = 0;
@@ -486,7 +487,9 @@ export const frameWidth = (cam, pairGapM = null) => {
  * under it (the ground, or a roof), and must see the road it covers - a car's
  * height above five points of its stretch. If it does not, it is tried closer
  * to the track and on a taller tower, in that order; a camera that still sees
- * less than 40 % of its stretch is dropped. `field` is a height field (see
+ * less than 40 % of its stretch is dropped. Each kept camera carries `mask`: which of
+ * zonesPolicy.sightMask.samples points of its stretch it sees half a car of (visibleOn), so the
+ * director never puts it on air where it does not. `field` is a height field (see
  * assets/assetCircuit.js); `heightAt(share)` the road height along the lap.
  * Returns the cameras with absolute positions (`abs: true`).
  */
@@ -517,9 +520,36 @@ export const fitRig = (rig, circuit, field, heightAt) => {
       if (seen >= 0.8) break;
     }
     if (best.seen < 0.4) return;
-    fitted.push({ ...cam, x: best.pos.x, y: best.pos.y, z: best.pos.z, abs: true, seen: best.seen });
+    const mask = sightMaskOf(best.pos, circuit, field, heightAt, cam.from, span);
+    fitted.push({ ...cam, x: best.pos.x, y: best.pos.y, z: best.pos.z, abs: true, seen: best.seen, mask });
   });
   return fitted;
+};
+
+/** Where `pos` sees half a car along a stretch (zonesPolicy.sightMask): 1 visible, 0 hidden, per sample. */
+const sightMaskOf = (pos, circuit, field, heightAt, from, span) => {
+  const { samples, carHeightM } = ZONES.sightMask;
+  const mask = new Uint8Array(samples);
+  for (let k = 0; k < samples; k += 1) {
+    const s = wrap(from + (span * k) / (samples - 1));
+    const p = positionAt(circuit, s, 0);
+    mask[k] = field.sight(pos, { x: p.x, y: heightAt(s) + carHeightM, z: p.y }) ? 1 : 0;
+  }
+  return mask;
+};
+
+/**
+ * Does a fitted tower see the car at lap share `share` (fitRig's mask, the nearest sample)? true
+ * for a camera without a mask (procedural circuit, moving camera) or a share outside its stretch
+ * (a shot held past its zone is left to the live line-of-sight check).
+ */
+export const visibleOn = (cam, share) => {
+  const mask = cam?.mask;
+  if (!mask || !mask.length) return true;
+  const span = wrap(cam.to - cam.from);
+  const into = wrap(share - cam.from);
+  if (!(span > 0) || into > span) return true;
+  return mask[Math.round((into / span) * (mask.length - 1))] === 1;
 };
 
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -721,7 +751,8 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
     return v3(cam.x, cam.abs || !real ? cam.y : cam.y + y0, cam.z);
   };
   // No tower sees a car under a roof; otherwise one ray march over the height grid.
-  const clear = (cam) => !field || (!covered && (isMoving(cam) || field.sight(camPos(cam), target)));
+  // A fitted tower's mask (fitRig) first: a table read that knows the stretches it cannot see.
+  const clear = (cam) => !field || (!covered && (isMoving(cam) || (visibleOn(cam, share) && field.sight(camPos(cam), target))));
   // Shot length by camera (zonesPolicy.shotByType, wall-clock: RF-3D-04): each type has its own
   // minimum, maximum and end - a tele or a head-on is spent once the car runs away from it, a wide
   // shot holds a small car longer, a tracking camera has a ceiling. shotVerdict decides; at ×4-×16
@@ -764,19 +795,23 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
     state.tick = (state.tick || 0) + 1;
     let kept = state.tvCam && !isMoving(state.tvCam) ? state.tvCam : null;
     let spent = false;
+    let dropped = null;
     if (kept) {
       const at = camPos(kept);
       const d = Math.hypot(at.x - focus.x, at.z - focus.z);
       if (field && state.tick % SIGHT_EVERY === 0) state.hidden = clear(kept) ? 0 : (state.hidden || 0) + 1;
-      const lost = covered || (state.hidden || 0) >= 2 || d > ff.reachM;
+      const lost = covered || (state.hidden || 0) >= 2 || d > ff.reachM || !visibleOn(kept, share);
       spent = state.shotSec >= ff.minSec && recedeOf(at, focus, dir.x, dir.z) >= ff.recedeCos && d > ff.releaseM;
-      if (lost) kept = null;
+      if (lost) {
+        dropped = kept;
+        kept = null;
+      }
     }
     // A new tower when the one on air has lost the car or the car runs away from it (looked for a few
     // frames apart while the helicopter holds: every look is a few ray marches per tower in reach).
     if ((!kept || spent) && !covered && (!state.fallback || state.tick % SIGHT_EVERY === 0)) {
       const aheadM = Math.max(ff.aheadMinM, Math.max(0, focus.speed || 0) * state.ffRate * ff.aheadSec);
-      const best = towerAhead({ rig, posOf: camPos, points: aheadOf(aheadM), reachM: ff.reachM, sight: sightOf, heading: dir, typeBias: ff.typeBias, approachBonus: ff.approachBonus, exclude: kept ? new Set([kept]) : null });
+      const best = towerAhead({ rig, posOf: camPos, points: aheadOf(aheadM), reachM: ff.reachM, sight: sightOf, heading: dir, typeBias: ff.typeBias, approachBonus: ff.approachBonus, exclude: kept || dropped ? new Set([kept || dropped]) : null, visible: (cam) => visibleOn(cam, share) });
       if (best) {
         state.cut = best.cam !== state.tvCam || Boolean(state.fallback);
         if (state.cut) state.shotSec = 0;
@@ -824,7 +859,13 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
         }
       }
     }
-    // The occlusion check - one ray march over the height grid - a few frames apart.
+    // The occlusion check: every frame against the tower's mask (the car entering a stretch it does
+    // not see is cut at once), and one ray march over the height grid a few frames apart.
+    if (current && field && !isMoving(current) && !covered && !visibleOn(current, share)) {
+      state.skip.add(current);
+      state.hidden = 0;
+      current = null;
+    }
     if (current && field && (!isMoving(current) || covered) && state.tick % SIGHT_EVERY === 0) {
       state.hidden = clear(current) ? 0 : (state.hidden || 0) + 1;
       if (state.hidden >= 2) {
@@ -841,12 +882,13 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
       // (zonesPolicy.sightAheadM: a tower about to lose the car behind a tree is not cut to); else
       // the first that sees it now.
       const ahead = field ? roadAhead(circuit, share, ZONES.sightAheadM, 2, world.heightAt, target)[1] : null;
-      current = covering.find((cam) => clear(cam) && (!ahead || field.sight(camPos(cam), ahead))) || covering.find(clear) || null;
+      const aheadShare = wrap(share + ZONES.sightAheadM / L);
+      current = covering.find((cam) => clear(cam) && visibleOn(cam, aheadShare) && (!ahead || field.sight(camPos(cam), ahead))) || covering.find(clear) || null;
       state.tvLoose = false;
       if (!current && !covered) {
         // No camera of the zone sees it: the tower near by that holds the car longest (towerAhead),
         // before the helicopter.
-        const best = towerAhead({ rig, posOf: camPos, points: aheadOf(ff.aheadMinM), reachM: ZONES.nearRadiusM, sight: sightOf, heading: dir, typeBias: ff.typeBias, approachBonus: ff.approachBonus, exclude: state.skip });
+        const best = towerAhead({ rig, posOf: camPos, points: aheadOf(ff.aheadMinM), reachM: ZONES.nearRadiusM, sight: sightOf, heading: dir, typeBias: ff.typeBias, approachBonus: ff.approachBonus, exclude: state.skip, visible: (cam) => visibleOn(cam, share) });
         current = best?.cam || null;
         state.tvLoose = Boolean(current);
       }
