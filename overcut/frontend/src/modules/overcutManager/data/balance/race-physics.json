@@ -540,6 +540,17 @@
       -0.08,
       0.3
     ],
+    "tyre": {
+      "$comment": "TYR-1 / TYR-2 (RF-SIM-03, RF-SIM-01, SRS 4.2): el tiempo del neumático del presupuesto (race.js lapBudget: tyreTime con compuesto, desgaste, cliff y agua, más el coste térmico heat.cost.time y el graining de race-tyres.json track) no se reparte con los pesos de banda del resto (combustible, coche, piloto): va donde un neumático con menos agarre pierde de verdad. trackGeometry corre la traza del mismo coche con probeGrip del agarre (μ lateral, de tracción y de frenada; physics.tyreGripCar) y trackTables reparte por v_ref / v_probe − 1 con media 1 (tyreSens): curvas y salidas lentas con tracción limitada, la recta tras una salida lenta con una parte que se apaga al acercarse a la punta de resistencia aerodinámica y el final de una recta larga casi nada. La vuelta sigue durando el presupuesto (media 1, equivalence.test.js) y no se tira ningún dado (RNF-05). probeGrip: pérdida pequeña para quedarse en la zona lineal (NV, decisión de modelo). share acota q = tiempo de neumático / presupuesto (fuera de rango el resto vuelve al reparto general). Pirelli describe la degradación como pérdida de agarre (NV para la cifra).",
+      "status": "NV",
+      "probeGrip": 0.96,
+      "refLaps": 5.5,
+      "refLapsSource": "Medido: budget.sensitivity se midió en las vueltas limpias 3-8 del primer stint del poleman (PT-3, OpenF1 car_data, fixture raceLaps de engine/sim/speeds.test.js), así que su neumático (≈ 5,5 vueltas de uso) ya está en esos pesos; solo se reparte aparte lo que el set se aleja de él.",
+      "share": [
+        -0.1,
+        0.35
+      ]
+    },
     "radiusExponent": {
       "$comment": "GS-02 (docs/manager/F1M24-CHINA.md §2.1, PT-C1, 27/11/2026): dentro de cada banda de curva el peso del presupuesto sigue a r^value, normalizado para que la banda conserve su peso (engine/sim/physics.js budgetWeights; con 0 da bit a bit el `sens` de trackTables). Aún NO lo lee engine/sim/trackTables.js: ese fichero no tiene carril en F1M24-CHINA §3.2 y PT-C1 no lo escribe; el enganche es sustituir su bucle de bandas por budgetWeights(vRef, esquina, carFor del año del circuito). Medido con el enganche en una prueba local (27/11): la punta de carrera de Monza 2012 queda en +5,08 % (límite ±5 %) y la vuelta 4 del banco de Shanghái cae bajo coche de seguridad; hay que repetir speeds.test.js y la validación 7.2 al engancharlo.",
       "value": 0.5,

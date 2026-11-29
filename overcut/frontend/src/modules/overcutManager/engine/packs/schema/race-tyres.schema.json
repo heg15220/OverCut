@@ -17,7 +17,7 @@
   },
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "integration", "model", "paceHeat", "dirtyAirHeat", "neutralHeat", "wet", "load", "formation", "blankets", "windows", "gripCurve", "calls", "calibration"],
+  "required": ["version", "integration", "model", "paceHeat", "dirtyAirHeat", "neutralHeat", "wet", "load", "formation", "blankets", "windows", "gripCurve", "calls", "calibration", "track"],
   "properties": {
     "$comment": { "type": "string" },
     "version": { "type": "integer", "minimum": 1 },
@@ -194,6 +194,56 @@
           "maxItems": 2
         },
         "flyingLapLossSec": { "$ref": "#/definitions/nonNegative" }
+      }
+    },
+    "track": {
+      "$comment": "WX-2 (RF-SIM-03, RF-SIM-11): goma, abrasión y graining en el desgaste (race.js lapBudget).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rubber", "abrasion", "graining"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "rubber": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "refEvolution", "wearPerUnit", "min", "max"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "enum": ["NV", "pending", "measured"] },
+            "refEvolution": { "type": "number", "minimum": 0, "maximum": 1 },
+            "wearPerUnit": { "type": "number", "minimum": 0, "maximum": 2 },
+            "min": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "max": { "type": "number", "minimum": 1, "maximum": 3 }
+          }
+        },
+        "abrasion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "defaultLevel", "perLevel", "levels"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "enum": ["NV", "pending", "measured"] },
+            "defaultLevel": { "type": "number", "minimum": 1, "maximum": 5 },
+            "perLevel": { "type": "number", "minimum": 0, "maximum": 1 },
+            "levels": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1, "maximum": 5 } }
+          }
+        },
+        "graining": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "greenBelow", "coldBelowC", "fullColdC", "timeSec", "wearGain", "lastsLaps", "byCompound"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "enum": ["NV", "pending", "measured"] },
+            "greenBelow": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "coldBelowC": { "$ref": "#/definitions/celsius" },
+            "fullColdC": { "$ref": "#/definitions/celsius" },
+            "timeSec": { "$ref": "#/definitions/nonNegative" },
+            "wearGain": { "$ref": "#/definitions/nonNegative" },
+            "lastsLaps": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 },
+            "byCompound": { "type": "object", "required": ["default"], "properties": { "default": { "$ref": "#/definitions/nonNegative" } }, "additionalProperties": { "$ref": "#/definitions/nonNegative" } }
+          }
+        }
       }
     }
   }

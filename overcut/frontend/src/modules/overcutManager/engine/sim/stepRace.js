@@ -80,7 +80,7 @@ import { gridSlotOf, positionAt } from "../trackData";
 import { cornerNoiseSigmaOf, profileFactorsOf } from "../drivers/skills";
 import { beginLeaderLap, finishRace, pitDecision, planLap, pushEvent, radioFor, retire, rivalCalls, rollFailure, wetnessAt } from "./lapModel";
 import physicsData from "../../data/balance/race-physics.json";
-import { buildTrackTables, dAt, dirtyAt, inCorner, sensAt, tauAtD } from "./trackTables";
+import { buildTrackTables, dAt, dirtyAt, inCorner, shapeAt, shapeAtTau, tauAtD } from "./trackTables";
 import { PHASE, PHASE_NAMES, PIT_LANE_BALANCE, boxPosition, buildProfile, createLaneState, laneGeometry, limitSpeed, pitExitLineEvents, pitLinesFor, sampleProfile, timeAtS } from "./pitLane";
 import { stageAt, stageInfoAt } from "./pitStop";
 import { WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot } from "../weather";
@@ -273,6 +273,8 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     budget: new Float64Array(n),
     // WP3: share of the budget over the physical trace, spent by band (race-physics.json `budget`).
     dev: new Float64Array(n),
+    // TYR-1 (RF-SIM-03): the tyre's share of the budget (race.js lapBudget tyreTime), spent by trackTables tyreSens.
+    tyreQ: new Float64Array(n),
     // RF-SIM-11: this lap's share of the budget per sector (wetter sectors take more, mean-preserving),
     // the extra cost off the drier racing line and the water the spray comes from (engine/weather).
     sectorF: new Float64Array(n * 3).fill(1),
@@ -392,6 +394,13 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
   Object.assign(sim, energySetup(state, rules, tables, sim.pt, n));
   // RF-SIM-08 / RF-SIM-05 (aero.js): the DRS flap and 2026's straight mode as drag, per time bin of this circuit.
   sim.aero = aeroSetup(tables, sim.pt, rules, sim.fullBin);
+  // ERS-4 (RF-SIM-05, SRS 6.2 2026): the overtake mode's extra deployment goes where the car is on the power
+  // (fullBin), so its share of the lap's time there sets how much faster it is there - the same time a lap.
+  if (sim.overtake) {
+    let full = 0;
+    for (let j = 0; j < tables.M; j += 1) full += sim.fullBin[j];
+    sim.overtake.fullShare = full > 0 ? full / tables.M : 1;
+  }
   for (let i = 0; i < n; i += 1) sim.order[i] = i;
   state._sim = sim;
   state.mode = "step";
@@ -722,6 +731,23 @@ const devOf = (tables, budget) => {
 };
 
 /**
+ * TYR-1 / TYR-2 (RF-SIM-03, SRS 4.2): car `i`'s budget split for the lap - the share `q` that is the tyre's
+ * (`tyreTime` of a lap planned at `planned` s, within race-physics.json budget.tyre.share) goes by trackTables
+ * tyreSens, the rest by band with its own deviation from the trace (devOf). The power share reads the rest
+ * only: a worn tyre loses traction, not power. No trace: q = 0 (as before).
+ */
+const splitBudget = (sim, i, tyreTime, planned) => {
+  const [lo, hi] = physicsData.budget.tyre.share;
+  const q = sim.tables.traceLap && planned > 0 && tyreTime ? clamp(tyreTime / planned, lo, hi) : 0;
+  sim.tyreQ[i] = q;
+  const rest = sim.budget[i] * (1 - q);
+  sim.dev[i] = devOf(sim.tables, rest);
+  // The car's share of the era's peak power: its straight-line speed against the reference trace, cubed (drag).
+  const straight = sim.tables.traceLap ? sim.tables.traceLap / (rest * (1 - sim.dev[i] + sim.dev[i] * sim.straightSens)) : 1;
+  sim.drive.powerShare[i] = straight >= 1 ? 1 : straight * straight * straight;
+};
+
+/**
  * RF-STF-02 (WP8, SIM-FISICA §3.3/§3.6): the driver's share of the lap. A good braker spends
  * less of the lap in the braking zones, a good corner driver less in the corners (drvBrake,
  * drvCorner), and every corner gets this lap's noise of the driver's accuracy, zero mean over
@@ -746,10 +772,11 @@ const driverLap = (state, i) => {
     for (let k = 0; k < K; k += 1) sim.cornerNoise[base + k] = Math.max(-0.5, sim.cornerNoise[base + k] - mean);
   }
   const dev = sim.dev[i];
+  const q = sim.tyreQ[i];
   let plain = 0;
   let shaped = 0;
   for (let j = 0; j < tables.M; j += 1) {
-    const b = (1 - dev + dev * tables.sens[j]) * sim.sectorF[i * 3 + tables.sectorOf[j]];
+    const b = shapeAt(tables, dev, q, j) * sim.sectorF[i * 3 + tables.sectorOf[j]];
     plain += b;
     shaped += b * driverShape(sim, i, j, base);
   }
@@ -777,6 +804,7 @@ const beginLap = (state, i, lap, t) => {
   const fuelBefore = car.fuel;
   const lapOut = sim.lapOut;
   lapOut.energyTime = 0;
+  lapOut.tyreTime = 0;
   // SIM-6: the view's tyre heat back on the lap model's before this lap is planned (planLap moves it to the lap's end).
   heatAtLine(state, i);
   // SIM-C2: the pace of the lap that ends here, for a straight pass decided before the line (duel.js openDuel).
@@ -785,6 +813,7 @@ const beginLap = (state, i, lap, t) => {
     sim.expLap[i] = lap;
   }
   let budget = planLap(state, car, lap, stream, { gridIndex: i, scrumShare: sim.balance.lapOne.scrumShare }, lapOut);
+  const planned = budget;
   const en = sim.en;
   en.lapFuel[i] = 0;
   en.lapDep[i] = 0;
@@ -812,10 +841,7 @@ const beginLap = (state, i, lap, t) => {
   drive.coasting[i] = sim.coast && car.fuelMode === "lean" ? 1 : 0;
   if (drive.coasting[i]) budget -= sim.coast.loss;
   sim.budget[i] = Math.max(1, budget);
-  sim.dev[i] = devOf(sim.tables, sim.budget[i]);
-  // The car's share of the era's peak power: its straight-line speed against the reference trace, cubed (drag).
-  const straight = sim.tables.traceLap ? sim.tables.traceLap / (sim.budget[i] * (1 - sim.dev[i] + sim.dev[i] * sim.straightSens)) : 1;
-  drive.powerShare[i] = straight >= 1 ? 1 : straight * straight * straight;
+  splitBudget(sim, i, lapOut.tyreTime, planned);
   wetLap(state, i, lap);
   driverLap(state, i);
   sim.mistakeTau[i] = -1;
@@ -897,9 +923,11 @@ const wetLap = (state, i, lap) => {
   const { sectorTime, sectorSens } = sim.tables;
   const compound = state.cars[i].compound;
   const dev = sim.dev[i];
+  const q = sim.tyreQ[i];
+  const { sectorTyre } = sim.tables;
   const sectors = weather.sectors[k];
   let norm = 0;
-  for (let j = 0; j < 3; j += 1) norm += ((1 - dev) * sectorTime[j] + dev * sectorSens[j]) * gripRatio(compound, sectors[j]);
+  for (let j = 0; j < 3; j += 1) norm += ((1 - q) * ((1 - dev) * sectorTime[j] + dev * sectorSens[j]) + q * sectorTyre[j]) * gripRatio(compound, sectors[j]);
   for (let j = 0; j < 3; j += 1) sim.sectorF[base + j] = gripRatio(compound, sectors[j]) / norm;
   const onLine = gripRatio(compound, h);
   sim.offPen[i] = Math.max(0, (gripRatio(compound, weather.offLine[k]) - onLine) / onLine);
@@ -1131,8 +1159,7 @@ const measureGaps = (sim) => {
     const gapD = frac(P[a] - P[i]);
     sim.gapM[i] = gapD * tables.length;
     // Seconds at this car's pace over that stretch: its time share times its local density (WP3).
-    const dev = sim.dev[i];
-    sim.gapS[i] = frac(tauAtD(tables, frac(P[a])) - frac(tau[i])) * budget[i] * (1 - dev + dev * sensAt(tables, tau[i]));
+    sim.gapS[i] = frac(tauAtD(tables, frac(P[a])) - frac(tau[i])) * budget[i] * shapeAtTau(tables, sim.dev[i], sim.tyreQ[i], tau[i]);
     sim.lapDiff[i] = Math.round(P[a] - P[i] - gapD);
     // SIM-8: in a session the lap counts mean nothing on the road - one lap for all, except that a car giving
     // way (on its out- or in-lap, setSessionYield) is let by as a lapped car is in a race (blue flags).
@@ -1150,10 +1177,12 @@ const measureGaps = (sim) => {
  * corner (dirty air: the era's loss per lap, spent in the corners) or on a straight (the
  * tow: the era's gain per lap, spent on the straights). Zero outside the windows.
  */
-export const airEffect = (sim, budget, gapSec, corner, dev = 0) => {
+export const airEffect = (sim, budget, gapSec, corner, dev = 0, q = 0) => {
   const { dirtyAir, slipstream } = sim.balance;
-  // The share of this car's lap time spent in corners, with its budget spent by band (WP3).
-  const cornerShare = (1 - dev) * sim.tables.cornerTime + dev * (sim.tables.cornerSens ?? sim.tables.cornerTime);
+  // The share of this car's lap time spent in corners, with its budget spent by band (WP3) and the tyre's share
+  // by tyreSens (TYR-1).
+  const banded = (1 - dev) * sim.tables.cornerTime + dev * (sim.tables.cornerSens ?? sim.tables.cornerTime);
+  const cornerShare = q === 0 ? banded : (1 - q) * banded + q * (sim.tables.cornerTyre ?? banded);
   if (corner) return gapSec < dirtyAir.windowSec ? -(sim.dirtyLoss * (1 - gapSec / dirtyAir.windowSec)) / budget / cornerShare : 0;
   return gapSec < slipstream.windowSec ? (sim.slipGain * (1 - gapSec / slipstream.windowSec)) / budget / (1 - cornerShare) : 0;
 };
@@ -1185,7 +1214,7 @@ const advance = (state, i) => {
   const cell = Math.min(tables.M - 1, (frac(sim.tau[i]) * tables.M) | 0);
   // RF-SIM-05: the lap's energy time is spent where the deployment differs (planEnergy), the rest as before.
   const en = sim.en;
-  const base = (1 - dev + dev * tables.sens[cell]) * sim.sectorF[i * 3 + tables.sectorOf[cell]] * driverShape(sim, i, cell, i * Math.max(1, tables.nCorners)) * sim.drvNorm[i];
+  const base = shapeAt(tables, dev, sim.tyreQ[i], cell) * sim.sectorF[i * 3 + tables.sectorOf[cell]] * driverShape(sim, i, cell, i * Math.max(1, tables.nCorners)) * sim.drvNorm[i];
   let span = (sim.budget[i] - en.eTime[i]) * base;
   if (en.eRate[i] !== 0) {
     const r = sim.ers.plan.rank[cell];
@@ -1209,7 +1238,7 @@ const advance = (state, i) => {
   } else if (a >= 0 && sim.inPit[i] === 0) {
     const inTurn = inCorner(tables, d0);
     // WP5: in a corner, the era's loss spread by speed band (fast corners lose most).
-    mult += airEffect(sim, sim.budget[i], gapS, inTurn, sim.dev[i]) * (inTurn ? dirtyAt(tables, sim.tau[i]) : 1);
+    mult += airEffect(sim, sim.budget[i], gapS, inTurn, sim.dev[i], sim.tyreQ[i]) * (inTurn ? dirtyAt(tables, sim.tau[i]) : 1);
     if (gapS < balance.traffic.followWindowSec) sim.lapFlags[i] |= 8;
     // RF-SIM-11: the spray of the car ahead, all round the lap (the quick mode adds it to the wake).
     if (sim.sprayH[i] > 0) mult -= sprayLossOf(sim.sprayH[i], gapS) / sim.budget[i];
@@ -1280,9 +1309,11 @@ const advance = (state, i) => {
   const ot = sim.overtake;
   if (ot) {
     const on = !sc && a >= 0 && sim.inPit[i] === 0 && (car.ersLap || car.ersMode) === "overtake" && sim.lapDiff[i] === 0 && gapS < ot.gap && (car.battery ?? 0) > ot.minCharge;
-    if (on) {
-      mult += ot.gain / sim.budget[i];
-      car.battery = Math.max(0, car.battery - (ot.drain * dt) / sim.budget[i]);
+    // ERS-4: only on the power (sim.fullBin), scaled by the share of the lap there, so a lap in the mode gains
+    // the era's time (race-eras.json ers2026 modes.overtake against deploy) and drains its charge (SRS 4.2).
+    if (on && sim.fullBin[cell] === 1) {
+      mult += ot.gain / (sim.budget[i] * ot.fullShare);
+      car.battery = Math.max(0, car.battery - (ot.drain * dt) / (sim.budget[i] * ot.fullShare));
     }
     car.overtakeActive = on;
   }
@@ -2531,9 +2562,8 @@ export const beginSessionLap = (state, i, lap, t, budget) => {
   drive.coastZone[i] = 0;
   drive.coasting[i] = 0;
   sim.budget[i] = Math.max(1, budget);
-  sim.dev[i] = devOf(sim.tables, sim.budget[i]);
-  const straight = sim.tables.traceLap ? sim.tables.traceLap / (sim.budget[i] * (1 - sim.dev[i] + sim.dev[i] * sim.straightSens)) : 1;
-  drive.powerShare[i] = straight >= 1 ? 1 : straight * straight * straight;
+  // A session lap's budget is the session's own (no tyre split: q = 0, the WP3 shape).
+  splitBudget(sim, i, 0, 0);
   wetLap(state, i, lap);
   driverLap(state, i);
   sim.t1Tau[i] = -1;

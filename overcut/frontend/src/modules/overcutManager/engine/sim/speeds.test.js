@@ -205,10 +205,15 @@ const realSessions = [...telemetry.sessions, ...((telemetry.corners && telemetry
  * 12 % slow) and Bahrain T1's gear (1st at 58 km/h against the real 3rd; the speed is inside its ±10 %) go out; neither
  * corner's trace or gearbox changed.
  */
+// wp/sim-traction (29/11/2026; TYR-1, WX-2): the tyre's time is spent where grip limits the car and the asphalt moves
+// the wear, so the bench laps come from other races around car 0 (Monza lap 11 was 17, Bahrain 10 was 14). Monza T6 and
+// Bahrain T9 come inside their tolerance and leave the list. Hungaroring T9 goes out on the same lap 5 of the same car,
+// with the same minimum (122.6 km/h now, 120.7 before, measured at 2 494 m): the corner's span starts 19 m after that
+// minimum, on the exit, so the bench reads the first 0.25 s sample of a 10 km/h-per-step climb (141.5 at 2 522 m now,
+// 151.4 at 2 529 m before) - the phase of the step's samples, not the corner's speed; its gear is 3rd against 4th.
 const KNOWN_OFF = {
   "monza:1": [84, 68, 2, 2],
   "monza:2": [79, 68, 2, 2],
-  "monza:6": [153, 174, 5, 4],
   "monza:7": [138, 164, 4, 4],
   "monza:8": [144, 179, 4, 4],
   "monza:10": [205, 240, 5, 6],
@@ -217,7 +222,6 @@ const KNOWN_OFF = {
   "bahrain:2": [123, 166, 3, 4],
   "bahrain:4": [100, 117, 3, 4],
   "bahrain:6": [151, 176, 4, 5],
-  "bahrain:9": [147, 132, 4, 3],
   "bahrain:11": [119, 149, 3, 4],
   "bahrain:14": [95, 117, 3, 4],
   "hungaroring:2": [121, 109, 4, 3],
@@ -226,6 +230,7 @@ const KNOWN_OFF = {
   "hungaroring:6": [127, 102, 3, 3],
   "hungaroring:7": [158, 121, 3, 3],
   "hungaroring:8": [121, 150, 3, 4],
+  "hungaroring:9": [142, 163, 3, 4],
   "hungaroring:10": [240, 211, 6, 5],
   "hungaroring:11": [176, 206, 6, 6],
   "hungaroring:14": [106, 130, 3, 4],
@@ -643,6 +648,13 @@ const CHINA_KNOWN_OFF = {
   "race:2024:14": [122, 156, 3, 4],
   "race:2013:12": [167, 201],
   "race:2013:14": [120, 158],
+  // 29/11/2026 (wp/sim-traction: TYR-1 tyre time by grip, WX-2 asphalt in the wear): the bench laps come from other
+  // races around car 0 (2024 lap 5, was 21; 2013 lap 11, was 10). 2024 T13 is back in 1st against Verstappen's 3rd at
+  // 57 against 59 km/h (the shift.brakingG cause above); 2013 T4 is the single-lap T4 of the note above (92 against 79,
+  // like 2024 T4) and 2013 T9 the corner whose trace is already 19 % under the pole (trace:2013:9).
+  "race:2024:13": [57, 59, 1, 3],
+  "race:2013:4": [92, 79],
+  "race:2013:9": [147, 177],
 };
 
 const offOf = (rows, tolerance) => rows.filter((row) => Math.abs(row.sim / row.real - 1) > tolerance);

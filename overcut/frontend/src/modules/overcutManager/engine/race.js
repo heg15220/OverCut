@@ -75,6 +75,7 @@ import {
   wetRiskOf,
 } from "./incidents";
 import simBalance from "../data/balance/race-sim.json";
+import physicsBalance from "../data/balance/race-physics.json";
 import { circuitScFactor, deployNeutralisation, pitClosedFor, wetReleaseEvent, wetReleaseOf, wetStartOf } from "./sim/safetyCar";
 import {
   TYRE_THERMAL, airOf, coldForPass, freshSet, gridSet, gripC, heatCost, heatInputs, hotForRadio, hotForSave, lapHeat, legacyIndexOf, windowFor,
@@ -1444,6 +1445,42 @@ export const restoreKers = (rules, car) => {
   if (rules.energy.kers && car.battery !== null && car.battery !== undefined) car.battery = 100;
 };
 
+const TRACK_TYRES = TYRE_THERMAL.track;
+/** TYR-1: the reference set the step sim's band weights were measured on (race-physics.json budget.tyre). */
+const PHYSICS_TYRE = physicsBalance.budget.tyre;
+
+/**
+ * Pure (WX-2; RF-SIM-03, RF-SIM-11, RNF-05): the asphalt's factor on a dry tyre's wear this lap -
+ * the rubber laid down (`evolution`, race.js beginLapWorld: 0 green, 1 rubbered in, below 0 washed) and the
+ * surface's abrasion on the circuit `circuitId` (Pirelli's 1-5 scale, race-tyres.json track.abrasion), which
+ * sets how much a hot track over trackRefC wears more (race-eras.json tyres.thermal.trackWearPerC). Both are 1
+ * on the mean race (refEvolution, trackRefC), so the wear the real stops were calibrated with stays (strategyScales).
+ */
+export const trackWearOf = ({ evolution = 0, trackTemp = THERMAL.trackRefC, circuitId = null }) => {
+  const r = TRACK_TYRES.rubber;
+  const a = TRACK_TYRES.abrasion;
+  const rubber = clamp(1 + r.wearPerUnit * (r.refEvolution - evolution), r.min, r.max);
+  const level = (circuitId && a.levels[circuitId]) ?? a.defaultLevel;
+  const abrasion = Math.max(0, 1 + (level - 3) * a.perLevel);
+  const heat = Math.max(0.2, 1 + (trackTemp - THERMAL.trackRefC) * THERMAL.trackWearPerC * abrasion);
+  return { rubber, abrasion, heat, factor: rubber * heat };
+};
+
+/**
+ * Pure (WX-2, RF-SIM-03 graining): how grained a dry set is this lap, 0..1 - a green track (rubber below
+ * track.graining.greenBelow) and a cold one (below coldBelowC, fully at fullColdC) on a new set, gone after
+ * lastsLaps laps of the set, softer compounds more. Returns the lap time it costs and its extra wear share.
+ */
+export const grainingOf = ({ compound, tyreAge = 0, evolution = 0, trackTemp = THERMAL.trackRefC, wetTyre = false }) => {
+  const g = TRACK_TYRES.graining;
+  if (wetTyre) return { level: 0, time: 0, wear: 0 };
+  const green = clamp((g.greenBelow - evolution) / g.greenBelow, 0, 1);
+  const cold = clamp((g.coldBelowC - trackTemp) / (g.coldBelowC - g.fullColdC), 0, 1);
+  const fresh = clamp(1 - tyreAge / g.lastsLaps, 0, 1);
+  const level = green * cold * fresh * (g.byCompound[compound] ?? g.byCompound.default);
+  return { level, time: g.timeSec * level, wear: g.wearGain * level };
+};
+
 /**
  * RF-SIM-02..06: one car's lap before traffic, the model both modes share (SRS 4.2).
  * Wears the tyres for the lap, spends the battery, and returns the parts: `expected`
@@ -1474,8 +1511,12 @@ export const lapBudget = (state, car, { lap = state.lap, wetness, sc = state.saf
   // The mistake chance reads the cold in its own unit (race-tyres.json gripCurve.mistakeColdPerC).
   const cold = heat.lap.coldC * TYRE_THERMAL.gripCurve.mistakeColdPerC;
   const wing = car.wing ?? 0;
+  // WX-2 (RF-SIM-03, RF-SIM-11): the asphalt - rubber, abrasion and its heat - and graining on a green, cold track.
+  const wetTyre = isWetTyre(car.compound);
+  const asphalt = trackWearOf({ evolution: state.evolution || 0, trackTemp, circuitId: state.pitLane?.circuitId ?? null });
+  const grain = grainingOf({ compound: car.compound, tyreAge: car.tyreAge, evolution: state.evolution || 0, trackTemp, wetTyre });
   const wearRate =
-    car.wearFactor * mode.wear * (1 + heat.cost.wear + dirty * THERMAL.dirtyWear + Math.max(0, -wing) * THERMAL.negativeWingWear) * (1 + (trackTemp - THERMAL.trackRefC) * THERMAL.trackWearPerC);
+    car.wearFactor * mode.wear * (1 + heat.cost.wear + dirty * THERMAL.dirtyWear + Math.max(0, -wing) * THERMAL.negativeWingWear) * (wetTyre ? 1 + (trackTemp - THERMAL.trackRefC) * THERMAL.trackWearPerC : asphalt.factor) * (1 + grain.wear);
   car.tyreWear += wearRate * (sc ? THERMAL.scWear : 1);
   const tyre = isWetTyre(car.compound)
     ? tyreTime({ compound: car.compound, age: car.tyreAge, wetness, era: rules, baseLap })
@@ -1499,7 +1540,7 @@ export const lapBudget = (state, car, { lap = state.lap, wetness, sc = state.saf
     energyTime = step.time;
   }
 
-  const thermal = heat.cost.time;
+  const thermal = heat.cost.time + grain.time;
   // Dirty air, and in the wet the spray of the car ahead (race-weather.json spray; the step sim applies it by distance).
   const spray = sc || lap <= 1 ? 0 : sprayLossOf(depthOfWetness(wetness), car.gapAhead);
   const wake = dirty * rules.dirtyAir + spray;
@@ -1511,7 +1552,18 @@ export const lapBudget = (state, car, { lap = state.lap, wetness, sc = state.saf
     wing * wetness * baseLap * 0.012 +
     tacticTime(car, baseLap);
   car.expected = expected;
-  return { expected, wake, volatility, dirty, cold, wing, wetness, mix, energyTime, spray, rubber: state.evolution || 0, heat };
+  // TYR-1 (RF-SIM-03): the grip this set has lost or kept against the reference set - its wear and cliff against
+  // the same set after race-physics.json budget.tyre.refLaps laps at this lap's wear rate, its heat out of the window
+  // and graining - which the step sim spends where grip limits the car (engine/sim/trackTables.js tyreSens) instead
+  // of by band like the rest. budget.sensitivity was measured on first-stint race laps (PT-3, OpenF1 laps 3-8), so
+  // their tyre is already in it: only the difference from it moves (a new set gains in the corners and the exits, a
+  // worn one loses there). The compound's offset and the water stay with the rest (the wet sectors share the water:
+  // stepRace wetLap).
+  const refAge = PHYSICS_TYRE.refLaps * wearRate;
+  const reference = isWetTyre(car.compound)
+    ? tyreTime({ compound: car.compound, age: PHYSICS_TYRE.refLaps, wetness, era: rules, baseLap })
+    : tyreTime({ compound: car.compound, age: refAge, wetness, era: rules, wearFactor: 1, baseLap });
+  return { expected, wake, volatility, dirty, cold, wing, wetness, mix, energyTime, spray, rubber: state.evolution || 0, heat, tyreTime: tyre - reference + thermal };
 };
 
 /**

@@ -97,5 +97,67 @@
     "source": "OpenF1 laps/stints: Baréin 2023 (7953), Baréin 2024 (9472), España 2024 (9539); 128 tandas de 10 vueltas o más tras una parada",
     "outLapLossSec": [0.2, 0.6],
     "flyingLapLossSec": 0.05
+  },
+  "track": {
+    "$comment": "WX-2 (RF-SIM-03, RF-SIM-11, RNF-07): el asfalto y su goma en el desgaste y el graining (race.js lapBudget trackWearOf / grainingOf). Todo multiplicativo y sin dados (RNF-05). El desgaste de cada GP está calibrado con las paradas reales (race.js strategyScales, wearScale), así que los factores se normalizan para valer 1 en la carrera media: la goma con refEvolution (la media de state.evolution en una carrera seca que empieza en 0 y llega a 1 en el 55 % de las vueltas: 0,55 × 0,5 + 0,45 × 1 = 0,725) y la abrasión solo cambia cuánto pesa la temperatura de la pista sobre trackRefC (race-eras.json tyres.thermal), así que a trackRefC vale 1 en todos los circuitos.",
+    "rubber": {
+      "$comment": "Pista verde o lavada (goma por debajo de la media de carrera): más deslizamiento y más desgaste; pista engomada: menos. Factor 1 + wearPerUnit × (refEvolution − goma), acotado por min y max. NV: la idea de Pirelli de que una pista verde desgasta más y la goma lo reduce; la cifra es una decisión de modelo.",
+      "status": "NV",
+      "refEvolution": 0.725,
+      "wearPerUnit": 0.2,
+      "min": 0.85,
+      "max": 1.35
+    },
+    "abrasion": {
+      "$comment": "Abrasión del asfalto en la escala 1-5 de las previas de Pirelli (circuitos por id de f1db). Multiplica la sensibilidad del desgaste a la temperatura: 1 + (nivel − 3) × perLevel. Así una pista abrasiva y caliente (Baréin a 40 °C) desgasta más que una lisa a la misma temperatura, y el neumático nuevo saca más ventaja en tracción (TYR-1). NV: niveles escritos de memoria de las infografías de Pirelli 2023-2024, pendientes de verificar; los circuitos sin nivel usan defaultLevel.",
+      "status": "NV",
+      "defaultLevel": 3,
+      "perLevel": 0.35,
+      "levels": {
+        "bahrain": 5,
+        "jeddah": 2,
+        "melbourne": 2,
+        "suzuka": 4,
+        "shanghai": 3,
+        "miami": 2,
+        "imola": 3,
+        "monaco": 1,
+        "montreal": 2,
+        "catalunya": 4,
+        "spielberg": 3,
+        "silverstone": 4,
+        "hungaroring": 3,
+        "spa-francorchamps": 4,
+        "zandvoort": 4,
+        "monza": 2,
+        "baku": 2,
+        "marina-bay": 3,
+        "austin": 4,
+        "mexico-city": 2,
+        "interlagos": 3,
+        "las-vegas": 1,
+        "lusail": 4,
+        "yas-marina": 3
+      }
+    },
+    "graining": {
+      "$comment": "RF-SIM-03 (graining opcional, C): en pista verde (goma bajo greenBelow) y fría (pista bajo coldBelowC, a tope en fullColdC) un set de seco nuevo se granula: pierde timeSec por vuelta y desgasta × (1 + wearGain) a tope, y se le pasa en lastsLaps vueltas del set. Es tiempo de agarre: el paso por pasos lo reparte como el del neumático (race-physics.json budget.tyre). byCompound: los blandos granulan más. NV: el fenómeno lo describe Pirelli; las cifras son decisión de modelo.",
+      "status": "NV",
+      "greenBelow": 0.35,
+      "coldBelowC": 28,
+      "fullColdC": 15,
+      "timeSec": 0.6,
+      "wearGain": 0.25,
+      "lastsLaps": 6,
+      "byCompound": {
+        "default": 0.7,
+        "hypersoft": 1.2,
+        "ultrasoft": 1.1,
+        "supersoft": 1.05,
+        "soft": 1,
+        "medium": 0.7,
+        "hard": 0.45
+      }
+    }
   }
 }

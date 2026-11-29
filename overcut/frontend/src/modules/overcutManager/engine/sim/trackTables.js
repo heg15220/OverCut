@@ -73,6 +73,35 @@ export const buildTrackTables = (circuit, { size = 2048, approachMetres = 160 } 
     sensSum += w;
   }
   for (let j = 0; j < M; j += 1) sens[j] = traceLap ? (sens[j] * M) / sensSum : 1;
+  // TYR-1 / TYR-2 (RF-SIM-03, RF-SIM-01): where the tyre's time goes. Per time-share bin, how much slower the
+  // trace on tyres with budget.tyre.probeGrip of the grip is there (circuit.tyreSpeed, trackGeometry), as
+  // v_ref / v_tyre − 1, normalised to mean 1 over the lap: the corners and the traction-limited exits carry
+  // it, the straight after a slow exit a share that fades as the car nears its drag-limited top speed, and
+  // the end of a long straight next to nothing - a worn tyre loses traction, not power. Without the probe
+  // (an old circuit object) the tyre's time goes where the rest of the budget goes (`sens`).
+  const tyreSens = Float64Array.from(sens);
+  const VS = circuit.speed;
+  const VT = circuit.tyreSpeed;
+  const DS = circuit.distShare;
+  if (traceLap && VS && VT && DS && VT.length === VS.length && DS.length >= VS.length) {
+    const n = VS.length;
+    const slow = new Float64Array(M);
+    let total = 0;
+    let p = 0;
+    for (let j = 0; j < M; j += 1) {
+      const d = (dOfTau[j] + dOfTau[j + 1]) / 2;
+      while (p < n - 1 && DS[p + 1] <= d) p += 1;
+      const q = (p + 1) % n;
+      const span = (p + 1 < DS.length ? DS[p + 1] : 1) - DS[p];
+      const w = span > 0 ? Math.min(1, Math.max(0, (d - DS[p]) / span)) : 0;
+      const vr = VS[p] + (VS[q] - VS[p]) * w;
+      const vt = VT[p] + (VT[q] - VT[p]) * w;
+      const r = vt > 0 ? vr / vt - 1 : 0;
+      slow[j] = r > 0 ? r : 0;
+      total += slow[j];
+    }
+    if (total > 0) for (let j = 0; j < M; j += 1) tyreSens[j] = (slow[j] * M) / total;
+  }
   // WP5 (SIM-FISICA §3.4, RF-SIM-06): dirty air takes downforce, so it bites in fast corners and
   // hardly in slow ones. Weight per bin (race-physics.json wake.dirtyBand by the trace's speed band;
   // 0 on straights), normalised so its mean over the corners' time is 1: the lap loses the same.
@@ -92,7 +121,12 @@ export const buildTrackTables = (circuit, { size = 2048, approachMetres = 160 } 
   // The corners' share of the weighted time (∫ sens over corner time shares): with a share `dev`
   // spent by band, a car spends (1 − dev)·cornerTime + dev·cornerSens of its lap in corners.
   let cornerSens = 0;
-  for (let j = 0; j < M; j += 1) if (corner[Math.min(M - 1, Math.floor(((dOfTau[j] + dOfTau[j + 1]) / 2) * M))]) cornerSens += sens[j] / M;
+  let cornerTyre = 0;
+  for (let j = 0; j < M; j += 1) {
+    if (!corner[Math.min(M - 1, Math.floor(((dOfTau[j] + dOfTau[j + 1]) / 2) * M))]) continue;
+    cornerSens += sens[j] / M;
+    cornerTyre += tyreSens[j] / M;
+  }
 
   // Attack points: approachMetres before each braking zone, with the corner that follows
   // it, how much the zone is worth (its straight against the longest) and whether a DRS
@@ -137,12 +171,14 @@ export const buildTrackTables = (circuit, { size = 2048, approachMetres = 160 } 
   const sectorOf = new Uint8Array(M);
   const sectorTime = [0, 0, 0];
   const sectorSens = [0, 0, 0];
+  const sectorTyre = [0, 0, 0];
   for (let j = 0; j < M; j += 1) {
     const d = (dOfTau[j] + dOfTau[j + 1]) / 2;
     const k = d >= sectorStarts[2] ? 2 : d >= sectorStarts[1] ? 1 : 0;
     sectorOf[j] = k;
     sectorTime[k] += 1 / M;
     sectorSens[k] += sens[j] / M;
+    sectorTyre[k] += tyreSens[j] / M;
   }
 
   // RF-STF-02 (WP8, SIM-FISICA §3.3/§3.6): per time-share bin, what the driver is doing - braking
@@ -179,6 +215,7 @@ export const buildTrackTables = (circuit, { size = 2048, approachMetres = 160 } 
     sectorOf,
     sectorTime,
     sectorSens,
+    sectorTyre,
     key,
     M,
     length,
@@ -191,6 +228,8 @@ export const buildTrackTables = (circuit, { size = 2048, approachMetres = 160 } 
     vRef,
     sens,
     cornerSens,
+    tyreSens,
+    cornerTyre,
     dirtyW,
     attacks,
     drsZones,
@@ -224,6 +263,16 @@ export const tauAtD = (tables, d) => {
   const t = tables.tauOfD;
   return lap + t[i] + (t[i + 1] - t[i]) * (x - i);
 };
+
+/**
+ * WP3 + TYR-1 (RF-SIM-01, RF-SIM-03): the time density of a car's lap in bin `j` (mean 1 over the lap):
+ * the share `q` of the budget that is the tyre's goes by `tyreSens`, the rest by band (`sens`, with the
+ * share `dev` over the physical trace). q = 0 is the WP3 density bit for bit.
+ */
+export const shapeAt = (tables, dev, q, j) => (q === 0 ? 1 - dev + dev * tables.sens[j] : (1 - q) * (1 - dev + dev * tables.sens[j]) + q * tables.tyreSens[j]);
+
+/** shapeAt at time share `tau`. */
+export const shapeAtTau = (tables, dev, q, tau) => shapeAt(tables, dev, q, Math.min(tables.M - 1, (frac(tau) * tables.M) | 0));
 
 /** WP3: the band weight at time share `tau` (mean 1 over the lap). */
 export const sensAt = (tables, tau) => tables.sens[Math.min(tables.M - 1, (frac(tau) * tables.M) | 0)];
