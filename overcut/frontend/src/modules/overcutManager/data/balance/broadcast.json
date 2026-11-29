@@ -46,11 +46,11 @@
       { "type": "corner", "dist": 52, "height": 7, "width": 30, "priority": 2, "weight": 3, "spanM": { "from": -30, "to": 60 }, "byKind": { "slow": { "dist": 38, "height": 9 }, "medium": { "dist": 52, "height": 7 }, "fast": { "dist": 68, "height": 7 } }, "status": "current", "note": "Torre por fuera del vértice; distancia y altura por tipo de curva como en buildRig; spanM desde el inicio (from) y el final (to) de la curva" },
       { "type": "straight", "dist": 30, "height": 4, "width": 40, "priority": 1, "weight": 2, "offsetM": 60, "everyM": 260, "spanM": { "from": -140, "to": 130 }, "status": "current", "note": "Rig por prioridad: una cada everyM de recta sin cubrir; rig por zonas: una por tramo de recta" },
       { "type": "grandstand", "dist": 46, "height": 20, "width": 46, "priority": 4, "weight": 3, "spanM": { "from": -110, "to": 60 }, "status": "current" },
-      { "type": "cable", "dist": 0, "height": 24, "width": 40, "priority": 5, "weight": 1, "lagM": 18, "spanM": { "from": -360, "to": -110 }, "status": "current", "note": "Sobre la recta principal, lagM por detrás del coche" },
+      { "type": "cable", "dist": 0, "height": 24, "width": 40, "priority": 5, "weight": 0.5, "lagM": 18, "spanM": { "from": -360, "to": -110 }, "status": "current", "note": "Sobre la recta principal, lagM por detrás del coche" },
       { "type": "headOn", "dist": 14, "height": 6, "width": 22, "priority": 3, "weight": 2, "offsetM": 70, "status": "pending", "note": "Frontal de recta (TS frontal, cameras.md §5): más allá del final de la recta y cerca del eje, teleobjetivo largo. Diseño propio" },
       { "type": "passPan", "dist": 12, "height": 3, "width": 24, "priority": 2, "weight": 2, "status": "pending", "note": "Paso con barrido (cameras.md §5): pegada al borde en mitad del tramo; el coche pasa por delante y la cámara gira hasta ~180°. Diseño propio" },
-      { "type": "lateralTrack", "dist": 16, "height": 2, "width": 20, "priority": 2, "weight": 1, "lagM": 4, "status": "pending", "note": "Seguimiento lateral (cameras.md §5): corre en paralelo al coche, lagM por detrás, fondo barrido. Diseño propio" },
-      { "type": "highWide", "dist": 80, "height": 25, "width": 70, "priority": 2, "weight": 2, "status": "pending", "note": "Pista alta / gran angular en curva (TW, cameras.md §5). Diseño propio" },
+      { "type": "lateralTrack", "dist": 16, "height": 2, "width": 20, "priority": 2, "weight": 0.5, "lagM": 4, "status": "pending", "note": "Seguimiento lateral (cameras.md §5): corre en paralelo al coche, lagM por detrás, fondo barrido. Diseño propio" },
+      { "type": "highWide", "dist": 80, "height": 25, "width": 70, "priority": 2, "weight": 0.5, "status": "pending", "note": "Pista alta / gran angular en curva (TW, cameras.md §5). Diseño propio" },
       { "type": "longLens", "dist": 40, "height": 8, "width": 24, "priority": 3, "weight": 3, "offsetM": 0, "status": "pending", "note": "CAM-C1 (VIEW-02, F1M24-CHINA §2.3): teleobjetivo muy largo por fuera del vértice de una curva lenta al final de una recta (T6 de Shanghái), de frente al coche durante toda la frenada; su zona mide 300-500 m y el campo baja hasta framing.fovDeg.min (3,5°). Posición y anchura de diseño propio, pending de calibrar con retransmisiones FOM de China" }
     ]
   },
@@ -103,6 +103,8 @@
   },
   "zonesPolicy": {
     "avoidRepeat": true,
+    "repeatWeight": 0.5,
+    "mixNote": "RF-3D-04, NV, diseño propio (2026-11-29): en la retransmisión de referencia las cámaras de pista bajas con tele (TS) son el 40 % del tiempo y las altas o de gran angular (TW) el 7,5 %, el helicóptero solo cuando lo elige el usuario y el seguimiento lateral es un plano de 2-3 s ocasional (f1m24-analysis/cameras.md §2 y §4; solo referencia). Por eso los tipos altos o móviles (highWide, cable, lateralTrack) pesan 0,5 frente a 2-3 de las torres bajas (rigTemplate weight), y repeatWeight multiplica el peso de la cámara que tuvo la zona en la vuelta anterior en vez de prohibirla: con avoidRepeat estricto una zona de dos cámaras alternaba 50/50 y media vuelta salía en plano general alto. repeatWeight 0 = no repetir nunca (como antes).",
     "seedSalt": "camera-zones",
     "status": "pending",
     "note": "CAM-2 (camera-zones): la vuelta se parte en zonas (curvas, frenadas, tramos de recta, meta); el plano dura lo que el coche tarda en cruzar su zona y al salir el realizador corta a una cámara de la siguiente, elegida por peso (rigTemplate weight) con la semilla de la carrera y sin repetir la de esa zona en la vuelta anterior: los cortes caen por posición, no por tiempo (cameras.md §5). layout y cams son diseño propio ajustado a la densidad de referencia (18-24 planos por vuelta en Baréin a 1x, cameras.md §2); data/circuits/<splineId>/camera-zones.json (tools/assets/camera_zones.mjs) lo fija por circuito y se puede editar a mano. looseRadiusM y nearRadiusM: los 260 y 400 m que cameras.js tenía en código para tomar la torre más cercana (current).",
@@ -114,12 +116,27 @@
       "line": ["grandstand", "cable", "passPan"]
     },
     "looseRadiusM": 260,
-    "minShotSec": 3.5,
+    "shotByType": {
+      "$comment": "RF-3D-04, NV, diseño propio (2026-11-28, sustituye a minShotSec 3,5 s para todas): cada tipo de cámara tiene su gramática de plano. minSec: ningún corte por estas reglas antes (la oclusión sí corta). maxSec: pasado ese tiempo el plano se da por gastado y se cede a otra cámara que cubra al coche (null: sin techo). minScreenShare: fracción del ancho del cuadro que el coche llena con el objetivo más largo (framing.fovDeg.min); por debajo es un punto y el plano se cede. recedeCut/recedeCos: en un tele o un frontal el plano se acaba cuando el coche se aleja de la cámara (coseno entre su rumbo y la línea cámara-coche >= recedeCos; 0,5 = a menos de 60° de irse de espaldas). Generales (highWide, grandstand) aguantan más y con el coche más pequeño; tele y frontal son cortos y acaban al pasar el coche; barridos (passPan) acaban cuando el coche ya se va; las móviles (cable, lateralTrack) tienen techo. Orden de magnitud: planos de 2-6 s en la realización en directo (cameras.md §2), ninguna cifra copiada.",
+      "default": {"minSec": 3.0, "maxSec": null, "minScreenShare": 0.06, "recedeCut": false, "recedeCos": 0.5},
+      "corner": {"minSec": 3.5, "minScreenShare": 0.06},
+      "straight": {"minSec": 3.0, "minScreenShare": 0.07},
+      "highWide": {"minSec": 5.0, "maxSec": 9.0, "minScreenShare": 0.03},
+      "grandstand": {"minSec": 4.5, "maxSec": 8.0, "minScreenShare": 0.04},
+      "braking": {"minSec": 2.2, "minScreenShare": 0.08, "recedeCut": true, "recedeCos": 0.3},
+      "headOn": {"minSec": 2.0, "minScreenShare": 0.08, "recedeCut": true, "recedeCos": 0.2},
+      "longLens": {"minSec": 2.5, "minScreenShare": 0.1, "recedeCut": true, "recedeCos": 0.4},
+      "passPan": {"minSec": 2.0, "maxSec": 5.0, "minScreenShare": 0.08, "recedeCut": true, "recedeCos": 0.6},
+      "lateralTrack": {"minSec": 2.0, "maxSec": 3.5},
+      "cable": {"minSec": 3.0, "maxSec": 9.0}
+    },
     "holdMaxM": 320,
     "minFallbackSec": 2.5,
-    "fastForward": {"enterX": 3.5, "exitX": 2.5, "easeSec": 0.5, "note": "RF-3D-04, RF-CMD-04, NV, diseño propio: a partir de enterX segundos de carrera por segundo real (×4 y más) un coche a 70-80 m/s sale de holdMaxM de una torre en menos de minShotSec, así que la TV vuela el helicóptero hasta bajar de exitX; histéresis sobre el ritmo suavizado en easeSec."},
-    "shotHoldNote": "RF-3D-04, NV, diseño propio: un plano de torre fija dura al menos minShotSec de reloj real aunque el coche haya salido de su zona (mientras siga a menos de holdMaxM y a la vista); el helicóptero de respaldo se mantiene minFallbackSec antes de volver a probar una torre. Las zonas cortan por posición y a ×4-×16 pasaban en décimas de segundo: cada una era un corte. 3,5 s es el orden de un plano de TV en directo (cameras.md §2: 18-24 planos en una vuelta de ~93 s a 1x); holdMaxM por encima de looseRadiusM para que el coche no se pierda del cuadro.",
+    "fastForward": {"enterX": 3.5, "exitX": 2.5, "easeSec": 0.5, "heliX": 12, "heliExitX": 10, "reachM": 600, "aheadSec": 2.5, "aheadMinM": 120, "samples": 6, "minSec": 1.6, "recedeCos": 0.35, "releaseM": 140, "typeBias": {"highWide": -0.6, "grandstand": -0.3, "longLens": 0.15, "headOn": 0.15, "braking": 0.1}, "approachBonus": 0.25, "note": "RF-3D-04, RF-CMD-04, NV, diseño propio (2026-11-29, sustituye al helicóptero desde ×4): a partir de enterX segundos de carrera por segundo real las zonas pasan en décimas de segundo, así que el realizador ya no corta por zona: toma la torre fija (nunca cable ni seguimiento) que verá al coche durante más tramo por delante - samples puntos de la trazada en aheadSec de reloj real (mínimo aheadMinM), cada uno a menos de reachM y con línea de visión sobre la malla -, con typeBias por tipo (los generales altos restan) y approachBonus si el coche viene hacia ella; la mantiene al menos minSec y la cede cuando el coche sale de reachM, se pierde de vista o ya se aleja (coseno >= recedeCos) a más de releaseM. El helicóptero solo vuela desde heliX (×16; baja en heliExitX) o si ninguna torre ve al coche. En la retransmisión de referencia a ×2 y ×4 los relevos siguen siendo de torres de pista (f1m24-analysis/cameras.md §5); ninguna cifra copiada. Histéresis sobre el ritmo suavizado en easeSec."},
+    "shotHoldNote": "RF-3D-04, NV, diseño propio: un plano de torre fija dura al menos el minSec de su tipo (shotByType) de reloj real aunque el coche haya salido de su zona (mientras siga a menos de holdMaxM y a la vista); el helicóptero de respaldo se mantiene minFallbackSec antes de volver a probar una torre. Las zonas cortan por posición y a ×4-×16 pasaban en décimas de segundo: cada una era un corte. holdMaxM por encima de looseRadiusM para que el coche no se pierda del cuadro.",
     "nearRadiusM": 400,
+    "sightAheadM": 40,
+    "sightAheadNote": "RF-3D-04, NV, diseño propio (2026-11-29): al cortar a una cámara de la zona, el realizador prefiere la que ve al coche ahora y también sightAheadM más adelante en la trazada (un árbol o una tribuna a punto de taparlo); los planos cortados por oclusión se veían como interferencias.",
     "circuits": {
       "shanghai-1": {
         "label": "Shanghái (2004-)",

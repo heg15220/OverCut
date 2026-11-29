@@ -19,10 +19,20 @@
  */
 
 import { distanceAtTimeShare, pitPoseAt, poseAt, timeShareAtDistance } from "../engine/trackGeometry";
+import { gridSlotOf, positionAt } from "../engine/trackData";
 
-/** Metres between grid slots, and how far behind the line pole sits. */
-const GRID_GAP = 8;
-const POLE_BACK = 6;
+/**
+ * A car's grid slot (RF-SIM-10, RF-3D-03): the engine's (engine/trackData.js gridSlotOf - the boxes painted
+ * on a calibrated circuit's mesh, else race-sim.json grid), so the grid drawn is the one the step race
+ * starts from. Slot k is the car that starts (k + 1)-th.
+ */
+const gridSlot = (circuit, car) => gridSlotOf(circuit, Math.max(0, (car.grid ?? 1) - 1), car.grid ?? 1);
+
+/** The pose of a car standing in its grid slot: on the engine's own placement (positionAt), facing down the road. */
+const gridPose = (circuit, slot) => {
+  const at = positionAt(circuit, slot.P, slot.lat);
+  return { x: at.x, y: at.y, heading: poseAt(circuit, slot.P).heading };
+};
 
 const lateral = (pose, metres) => ({ ...pose, x: pose.x - Math.sin(pose.heading) * metres, y: pose.y + Math.cos(pose.heading) * metres });
 
@@ -61,7 +71,8 @@ const GARAGE_BAY_METRES = 6.5;
 export const carAt = (car, tau, circuit, lapRef = 90) => {
   const history = car.history || [];
   const length = circuit.length;
-  const gridShare = car.garage ? 0 : (POLE_BACK + (car.grid - 1) * GRID_GAP) / length;
+  const slot = car.garage ? null : gridSlot(circuit, car);
+  const gridShare = slot ? -slot.P : 0;
   const index = entryIndex(history, tau);
   // Each team has its own box along the pit lane; sessions start and end in it.
   const pitBox = car.boxSlot !== undefined ? circuit.pit.lineAt * (0.22 + 0.7 * car.boxSlot) : circuit.pit.boxAt;
@@ -78,8 +89,7 @@ export const carAt = (car, tau, circuit, lapRef = 90) => {
 
   if (index === -1) {
     if (car.garage) return inGarage();
-    const pose = lateral(poseAt(circuit, 1 - gridShare), (car.grid % 2 ? -1 : 1) * 2.6);
-    return { ...pose, progress: -gridShare, laps: 0, onGrid: true };
+    return { ...gridPose(circuit, slot), progress: -gridShare, laps: 0, onGrid: true };
   }
 
   const entry = history[index];
@@ -393,12 +403,14 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
   // `created` shot (clock 0) carries no positions yet (p = 0, on the line for everyone): interpolated from
   // it, the whole field slid back from the line to its slots in a quarter of a second (141 m for P18 in
   // China 2013, the jump the capture showed).
-  const fromGrid = a.clock <= 0 && a !== b && !history.length && a.p[index] === 0 && b.p[index] < 0;
-  const gridShare = (POLE_BACK + ((car.grid ?? 1) - 1) * GRID_GAP) / circuit.length;
+  // A grid past the finish line (the start line ahead of it, measured on the mesh) starts at p > 0.
+  const fromGrid = a.clock <= 0 && a !== b && !history.length && a.p[index] === 0 && b.p[index] !== 0;
+  const slot = gridSlot(circuit, car);
+  const gridShare = -slot.P;
   let progress = fromGrid ? -gridShare + (b.p[index] + gridShare) * f : easedProgress(a, b, f, index);
   // Never ahead of a line crossing the view has not reached yet.
   if (progress > done + 1) progress = done + 0.9999;
-  const gridLat = ((car.grid ?? 1) % 2 ? -1 : 1) * 2.6;
+  const gridLat = slot.lat;
   const lat = fromGrid ? gridLat + (b.l[index] - gridLat) * f : a.l[index] + (b.l[index] - a.l[index]) * f;
   const d = frac(progress);
   const inPit = (f < 0.5 ? a.pit[index] : b.pit[index]) === 1;

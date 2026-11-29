@@ -141,6 +141,15 @@
         },
         "staggerMetres": {
           "$ref": "#/definitions/nonNegative"
+        },
+        "carToFrontLineM": {
+          "$ref": "#/definitions/nonNegative"
+        },
+        "startLineAheadM": {
+          "$ref": "#/definitions/nonNegative"
+        },
+        "meshNote": {
+          "type": "string"
         }
       }
     },

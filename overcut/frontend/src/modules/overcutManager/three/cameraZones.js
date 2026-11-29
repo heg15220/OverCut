@@ -55,29 +55,33 @@ const hash01 = (seed, n) => {
 export const zoneSeed = (seed, policy = broadcast.zonesPolicy) => (fnv(policy.seedSalt) ^ (typeof seed === "number" ? seed >>> 0 : fnv(seed ?? ""))) >>> 0;
 
 /**
- * The camera of a zone on a lap: a weighted draw on (seed, zone, lap); with `avoidRepeat` never
- * the camera that zone had the lap before (the chain is walked from lap 0, so the answer depends
- * only on the seed, the zone and the lap - not on what the viewer watched before; RNF-05).
+ * The camera of a zone on a lap: a weighted draw on (seed, zone, lap); with `avoidRepeat` the
+ * camera that zone had the lap before weighs `repeatWeight` times its weight (0, or no
+ * repeatWeight: never again; RF-3D-04, broadcast.json zonesPolicy.mixNote). The chain is walked
+ * from lap 0, so the answer depends only on the seed, the zone and the lap - not on what the
+ * viewer watched before; RNF-05.
  */
 export const pickVariant = (cams, { seed = 0, zoneIndex = 0, lap = 0 } = {}, policy = broadcast.zonesPolicy) => {
   if (!cams?.length) return -1;
   if (cams.length === 1) return 0;
   const weights = cams.map((cam) => Math.max(0, cam.weight ?? rigType(cam.type)?.weight ?? 1));
   const salted = zoneSeed(seed, policy);
+  const again = policy.avoidRepeat ? Math.min(1, Math.max(0, policy.repeatWeight ?? 0)) : 1;
   let prev = -1;
   let pick = 0;
   const last = Math.max(0, Math.floor(Number.isFinite(lap) ? lap : 0));
   for (let l = 0; l <= last; l += 1) {
     const allowed = [];
-    for (let i = 0; i < cams.length; i += 1) if (!policy.avoidRepeat || i !== prev) allowed.push(i);
-    const total = allowed.reduce((sum, i) => sum + weights[i], 0);
+    for (let i = 0; i < cams.length; i += 1) if (i !== prev || again > 0) allowed.push(i);
+    const drawn = weights.map((w, i) => w * (i === prev ? again : 1));
+    const total = allowed.reduce((sum, i) => sum + drawn[i], 0);
     const r = hash01(salted, Math.imul(zoneIndex + 1, 65537) + l);
     if (total <= 0) pick = allowed[Math.floor(r * allowed.length)];
     else {
       let left = r * total;
       pick = allowed[allowed.length - 1];
       for (const i of allowed) {
-        left -= weights[i];
+        left -= drawn[i];
         if (left < 0) {
           pick = i;
           break;

@@ -76,7 +76,7 @@ import { calibrationFor, damageOf } from "../incidents";
 import { circuitFor } from "../venue";
 import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimTouchStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, lineRadio, openDuel, passTellStep, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, trySwitchback } from "./duel";
 import { alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, gateBoxes, lateralSetup, rejoin, roomAt, stepLateral } from "./lateral";
-import { positionAt } from "../trackData";
+import { gridSlotOf, positionAt } from "../trackData";
 import { cornerNoiseSigmaOf, profileFactorsOf } from "../drivers/skills";
 import { beginLeaderLap, finishRace, pitDecision, planLap, pushEvent, radioFor, retire, rivalCalls, rollFailure, wetnessAt } from "./lapModel";
 import physicsData from "../../data/balance/race-physics.json";
@@ -316,6 +316,8 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     // SIM-2 (RF-SIM-07): the era's car box, the room across this circuit's measured asphalt and
     // each car's lateral speed (lateral.js, race-physics.json lateral).
     side: lateralSetup(track, rules.year ?? state.year, n),
+    // RF-SIM-10: each car's grid number (its column on the grid; engine/trackData.js gridSlotOf).
+    gridNo: state.cars.map((car, i) => car.grid ?? i + 1),
     // RF-STF-02 (WP8): the driver's time density in braking zones and corners, this lap's noise per
     // corner (accuracy) and the factor that keeps the lap at its budget (driverLap).
     drvBrake: new Float64Array(n).fill(1),
@@ -436,8 +438,14 @@ const startPlanOf = (rules, balance, seed) => {
   return { procedure: name, formationLap: Boolean(era.formationLap), spec, holdSec: hold };
 };
 
-/** The grid slot of car index `i`, as a share of the lap behind the line (the quick mode's grid, race-sim.json grid). */
-const gridBackOf = (sim, i) => (sim.balance.grid.poleBackMetres + i * sim.balance.grid.gapMetres) / sim.tables.length;
+/**
+ * The grid slot of car index `i`, as a share of the lap behind the finish line (negative: past it): the boxes
+ * painted on a calibrated circuit's mesh, else race-sim.json grid as before (engine/trackData.js gridSlotOf;
+ * RF-SIM-10, RF-3D-03). The lap-1 budget is spread over whatever distance the slot leaves (start below).
+ */
+const gridBackOf = (sim, i) => -gridSlotOf(sim.side.track, i, sim.gridNo[i]).P;
+/** The engine's lateral (off the racing line) of car `i` in its grid slot (its column). */
+const gridLatOf = (sim, i) => gridSlotOf(sim.side.track, i, sim.gridNo[i]).lat;
 
 /**
  * SIM-3: the PRE_START phase, when the caller asks for it (`preStart: { formation: "drive" | "skip" }`;
@@ -475,7 +483,7 @@ const preStartOf = (state, options) => {
   state.cars.forEach((car, i) => {
     if (car.status !== "running") return;
     sim.P[i] = -gridBackOf(sim, i) - (formation ? 1 : 0);
-    sim.lat[i] = (car.grid % 2 ? -1 : 1) * sim.balance.grid.staggerMetres;
+    sim.lat[i] = gridLatOf(sim, i);
     sim.v[i] = 0;
   });
   return pre;
@@ -678,7 +686,7 @@ const start = (state) => {
     sim.laps[i] = 0;
     sim.active[i] = car.status === "running" ? 1 : 0;
     sim.v[i] = 0;
-    sim.lat[i] = (car.grid % 2 ? -1 : 1) * balance.grid.staggerMetres;
+    sim.lat[i] = gridLatOf(sim, i);
     // RF-SIM-01: a standing start in first gear, limited by traction until the car reaches the trace.
     sim.drive.launching[i] = sim.active[i];
     sim.drive.vLaunch[i] = 0;

@@ -318,6 +318,102 @@ export const buildRig = (circuit) => {
 /** Cameras that move with the car (the cable and the tracking camera): placed every frame, never fitted to the mesh. */
 const isMoving = (cam) => cam.type === "cable" || Boolean(cam.moving);
 
+// ------------------------------------------------------------------ shot length by camera (RF-3D-04)
+
+/** The shot rule of a camera type (broadcast.json zonesPolicy.shotByType, over its `default`). */
+export const shotRuleFor = (type) => ({ ...ZONES.shotByType.default, ...(ZONES.shotByType[type] || {}) });
+
+/**
+ * The largest share of the frame's width the car can fill from `distanceM` at the longest lens
+ * the TV has (framing.fovDeg.min, made horizontal at the reference aspect): under the type's
+ * minScreenShare the car is a dot and the shot has had its day.
+ */
+export const carScreenShare = (distanceM, aspect = REF_ASPECT) => {
+  const hfov = hfovOf(FRAMING.fovDeg.min, aspect) * RAD;
+  const d = Math.max(1, distanceM);
+  return Math.min(1, broadcast.rigTemplate.carLengthM / (2 * d * Math.tan(hfov / 2)));
+};
+
+/**
+ * How squarely the car runs away from the camera: the cosine between its heading (dx, dz) and the
+ * line camera → car, on the ground. 1 straight away (a tail shot), 0 crossing, -1 coming at it.
+ */
+export const recedeOf = (cam, car, dx, dz) => {
+  const ax = car.x - cam.x;
+  const az = car.z - cam.z;
+  const len = Math.hypot(ax, az) * Math.hypot(dx, dz);
+  return len > 0 ? (ax * dx + az * dz) / len : 0;
+};
+
+/**
+ * The verdict on the shot on air, pure (RF-3D-04; zonesPolicy.shotByType): `rule` from
+ * shotRuleFor, `shotSec` on air, `inZone` whether the car is still in the camera's stretch,
+ * `distanceM`, `share` (carScreenShare) and `recede` (recedeOf).
+ *   "keep"     stay on this camera;
+ *   "release"  in its zone, the shot is spent (the car runs away from a tele or a head-on, it is a
+ *              dot, or the shot passed maxSec): cut if another camera covers the car;
+ *   "end"      out of its zone and the hold is over: cut to the zone the car is in.
+ * No shot is cut by these rules before its type's minSec; a lost car (occlusion) still is.
+ */
+export const shotVerdict = ({ rule, shotSec, inZone, distanceM, share, recede, moving = false }) => {
+  const runningAway = Boolean(rule.recedeCut) && recede >= rule.recedeCos;
+  if (inZone) {
+    if (shotSec < rule.minSec) return "keep";
+    const spent = runningAway || share < rule.minScreenShare || (Number.isFinite(rule.maxSec) && shotSec >= rule.maxSec);
+    return spent ? "release" : "keep";
+  }
+  if (moving) return "end";
+  const hold = shotSec < rule.minSec && distanceM < ZONES.holdMaxM && share >= rule.minScreenShare && !runningAway;
+  return hold ? "keep" : "end";
+};
+
+/**
+ * The car's road ahead for the director (RF-3D-04, CAM-C2 racing line): `samples` points on the
+ * engine's racing line from `share` to `aheadM` metres on, at a car's height over `heightAt`
+ * (flat without it); the first is the car itself when `car` ({ x, y, z }) is given.
+ */
+export const roadAhead = (circuit, share, aheadM, samples, heightAt = null, car = null) => {
+  const L = circuit.length;
+  const points = [];
+  for (let k = 0; k < samples; k += 1) {
+    const s = wrap(share + (aheadM * k) / Math.max(1, samples - 1) / L);
+    const p = positionAt(circuit, s, 0);
+    points.push({ x: p.x, y: (heightAt ? heightAt(s) : 0) + 0.8, z: p.y });
+  }
+  if (car && points.length) points[0] = { x: car.x, y: car.y, z: car.z };
+  return points;
+};
+
+/**
+ * The trackside tower that will hold the car longest from here (RF-3D-04; broadcast.json
+ * zonesPolicy.fastForward): over `points` (roadAhead, the car first) the run of points each
+ * within `reachM` of the tower and in its line of sight (`sight(from, to)`, every point clear
+ * without it), as a share of the points; plus `typeBias[type]` and `approachBonus` when the car
+ * comes towards the tower (recedeOf < 0). Fixed towers only (never the cable or the tracking
+ * camera), none of `exclude`; a tower that does not see the car now scores nothing. `posOf(cam)`
+ * is where the tower stands. Returns { cam, cover, score } or null.
+ */
+export const towerAhead = ({ rig, posOf, points, reachM, sight = null, heading, typeBias = {}, approachBonus = 0, exclude = null }) => {
+  let best = null;
+  const [car] = points;
+  rig.forEach((cam) => {
+    if (isMoving(cam) || (exclude && exclude.has(cam))) return;
+    const at = posOf(cam);
+    if (Math.hypot(at.x - car.x, at.z - car.z) > reachM) return;
+    let run = 0;
+    for (const p of points) {
+      if (Math.hypot(at.x - p.x, at.z - p.z) > reachM || (sight && !sight(at, p))) break;
+      run += 1;
+    }
+    if (!run) return;
+    const cover = run / points.length;
+    const coming = recedeOf(at, car, heading.x, heading.z) < 0;
+    const score = cover + (typeBias[cam.type] || 0) + (coming ? approachBonus : 0);
+    if (!best || score > best.score + 1e-9) best = { cam, cover, score };
+  });
+  return best;
+};
+
 /**
  * The rig by zones (F1M24-GAMEPLAY §2.5 camera-zones, CAM-2): the cameras of every zone of
  * `zones` (three/cameraZones.js zonesFor: the circuit's camera-zones.json or the built ones),
@@ -504,13 +600,19 @@ export const garageShot = (focus) => {
  * cameras ride the road profile along the lap around the car, the helicopter
  * stays above the tallest thing under it, and the TV director checks every
  * SIGHT_EVERY frames that the tower still sees the car - after two failed
- * checks it cuts to another tower that does, or to the helicopter.
+ * checks it cuts to another tower that does (one of the zone that also sees
+ * sightAheadM down the road, else the tower near by that holds the car longest,
+ * towerAhead), and only with none to the helicopter.
  *
- * Shot length (RF-3D-04; broadcast.json zonesPolicy): `dt` is wall-clock. A fixed tower is held
- * past its zone until it has been on air minShotSec (car within holdMaxM, still in sight), and the
- * helicopter the TV falls back on minFallbackSec before a tower is tried again (`state.shotSec`).
- * With `state.simDt` (race seconds this frame) at fastForward.enterX× or more the TV flies the
- * helicopter instead of towers, until the rate falls under exitX×.
+ * Shot length (RF-3D-04; broadcast.json zonesPolicy.shotByType): `dt` is wall-clock. Each camera
+ * type keeps its shot at least its minSec - past its zone too, while the car is within holdMaxM, big
+ * enough in the frame and not running away from a tele or a head-on - and hands it over early once
+ * spent (shotVerdict); the helicopter the TV falls back on holds minFallbackSec (`state.shotSec`).
+ * With `state.simDt` (race seconds this frame) at fastForward.enterX× or more (until it falls under
+ * exitX×) the director stops cutting by zone: it takes the fixed tower that will see the car longest
+ * down the road (towerAhead), holds it at least fastForward.minSec and hands over when the car is out
+ * of reach, hidden or running away from it; the helicopter flies only from heliX× or when no tower
+ * sees the car.
  *
  * TV extras (CAM-2): `state.seed` the race seed for the zone draw, `focus.lap` (else the whole
  * part of `focus.share`), `focus.rival` { x, z } to frame a pair. `state.lockCam` (CAM-3, a
@@ -620,30 +722,74 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
   };
   // No tower sees a car under a roof; otherwise one ray march over the height grid.
   const clear = (cam) => !field || (!covered && (isMoving(cam) || field.sight(camPos(cam), target)));
-  // Shot length (zonesPolicy.minShotSec, wall-clock: RF-3D-04): a fixed tower stays on air past the
-  // end of its zone until the shot has lasted that long, while the car is within holdMaxM of it and
-  // in sight; at ×4-×16 the zones go by in fractions of a second and every one used to be a cut.
+  // Shot length by camera (zonesPolicy.shotByType, wall-clock: RF-3D-04): each type has its own
+  // minimum, maximum and end - a tele or a head-on is spent once the car runs away from it, a wide
+  // shot holds a small car longer, a tracking camera has a ceiling. shotVerdict decides; at ×4-×16
+  // the zones go by in fractions of a second and every one used to be a cut.
   state.shotSec = (Number.isFinite(state.shotSec) ? state.shotSec : 0) + Math.max(0, Number.isFinite(dt) ? dt : 0);
-  const held = (cam) => Boolean(cam) && !isMoving(cam) && state.shotSec < ZONES.minShotSec && Math.hypot(cam.x - focus.x, cam.z - focus.z) < ZONES.holdMaxM;
+  const verdictOf = (cam, inZone) => {
+    const at = camPos(cam);
+    const distanceM = Math.hypot(at.x - focus.x, at.z - focus.z);
+    return shotVerdict({ rule: shotRuleFor(cam.type), shotSec: state.shotSec, inZone, distanceM, share: carScreenShare(distanceM, aspect), recede: recedeOf(at, focus, dir.x, dir.z), moving: isMoving(cam) });
+  };
   // Fast-forward (zonesPolicy.fastForward, RF-3D-04, RF-CMD-04): from enterX race seconds per wall
-  // second no tower can hold the car minShotSec, so the TV flies the helicopter until the rate falls
-  // under exitX (hysteresis on an eased rate: no swapping at the threshold).
+  // second the zones go by in fractions of a second, so the director stops cutting by zone and takes
+  // the tower that will see the car longest down the road (towerAhead); only from heliX, or when no
+  // tower sees the car, does the helicopter fly (hysteresis on an eased rate: no swapping at the
+  // thresholds).
   const ff = ZONES.fastForward;
   const rate = dt > 0 && Number.isFinite(state.simDt) ? state.simDt / dt : 1;
   state.ffRate = Number.isFinite(state.ffRate) ? state.ffRate + (rate - state.ffRate) * Math.min(1, Math.max(0, dt) / ff.easeSec) : rate;
   const wasFast = Boolean(state.fastForward);
   state.fastForward = !state.lockCam && state.ffRate >= (wasFast ? ff.exitX : ff.enterX);
-  if (state.fastForward) {
-    const shot = covered ? chaseShot() : heliShot(car, dir, y0, field, abs, focus, state, dt, "tvFast");
-    if (!wasFast || state.fallbackCovered !== covered) shot.snap = true;
-    if (!wasFast) state.shotSec = 0;
+  const wasHeli = Boolean(state.ffHeli);
+  state.ffHeli = state.fastForward && state.ffRate >= (wasHeli ? ff.heliExitX : ff.heliX);
+  const fallbackShot = (key) => {
+    // No tower sees the car: the helicopter takes the shot until one does (the chase camera under cover).
+    const shot = covered ? chaseShot() : heliShot(car, dir, y0, field, abs, focus, state, dt, key);
+    shot.snap = !state.fallback || state.fallbackCovered !== covered || state.fallbackKey !== key;
+    if (shot.snap) state.shotSec = 0;
     state.fallbackCovered = covered;
+    state.fallbackKey = key;
     state.fallback = true;
     state.tvCam = null;
     return shot;
-  }
+  };
+  if (state.ffHeli) return fallbackShot("tvFast");
+  const sightOf = field ? (a, b) => field.sight(a, b) : null;
+  // The road the car will cover in `aheadM`, from the car itself (for towerAhead).
+  const aheadOf = (aheadM) => roadAhead(circuit, share, aheadM, ff.samples, real ? world.heightAt : null, target);
   let current = null;
-  if (state.lockCam) {
+  if (state.fastForward) {
+    state.tick = (state.tick || 0) + 1;
+    let kept = state.tvCam && !isMoving(state.tvCam) ? state.tvCam : null;
+    let spent = false;
+    if (kept) {
+      const at = camPos(kept);
+      const d = Math.hypot(at.x - focus.x, at.z - focus.z);
+      if (field && state.tick % SIGHT_EVERY === 0) state.hidden = clear(kept) ? 0 : (state.hidden || 0) + 1;
+      const lost = covered || (state.hidden || 0) >= 2 || d > ff.reachM;
+      spent = state.shotSec >= ff.minSec && recedeOf(at, focus, dir.x, dir.z) >= ff.recedeCos && d > ff.releaseM;
+      if (lost) kept = null;
+    }
+    // A new tower when the one on air has lost the car or the car runs away from it (looked for a few
+    // frames apart while the helicopter holds: every look is a few ray marches per tower in reach).
+    if ((!kept || spent) && !covered && (!state.fallback || state.tick % SIGHT_EVERY === 0)) {
+      const aheadM = Math.max(ff.aheadMinM, Math.max(0, focus.speed || 0) * state.ffRate * ff.aheadSec);
+      const best = towerAhead({ rig, posOf: camPos, points: aheadOf(aheadM), reachM: ff.reachM, sight: sightOf, heading: dir, typeBias: ff.typeBias, approachBonus: ff.approachBonus, exclude: kept ? new Set([kept]) : null });
+      if (best) {
+        state.cut = best.cam !== state.tvCam || Boolean(state.fallback);
+        if (state.cut) state.shotSec = 0;
+        kept = best.cam;
+        state.tvCam = kept;
+        state.hidden = 0;
+      }
+    }
+    if (!kept) return fallbackShot("tv");
+    if (state.fallback) state.cut = true;
+    current = kept;
+    state.fallback = false;
+  } else if (state.lockCam) {
     // A replay angle (CAM-3): this tower and no other, wherever the car goes.
     current = state.lockCam;
     state.fallback = false;
@@ -657,7 +803,27 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
       if (!inSpan(share, cam.from, cam.to)) state.skip.delete(cam);
     });
     const kept = state.tvCam;
-    if (kept && !state.skip.has(kept) && (inSpan(share, kept.from, kept.to) || (state.tvLoose && Math.hypot(kept.x - focus.x, kept.z - focus.z) < ZONES.looseRadiusM) || held(kept))) current = kept;
+    if (kept && !state.skip.has(kept)) {
+      const inZone = inSpan(share, kept.from, kept.to) || (state.tvLoose && Math.hypot(kept.x - focus.x, kept.z - focus.z) < ZONES.looseRadiusM);
+      const verdict = verdictOf(kept, inZone);
+      if (verdict === "keep") current = kept;
+      else if (verdict === "release") {
+        // A spent shot hands over only to another camera that covers the car and sees it (checked
+        // a few frames apart, like the occlusion); with none, it stays on air.
+        current = kept;
+        if (state.tick % SIGHT_EVERY === 0) {
+          const other = choose(rig.filter((cam) => cam !== kept && inSpan(share, cam.from, cam.to))).filter((cam) => !state.skip.has(cam)).find(clear);
+          if (other) {
+            current = other;
+            state.cut = true;
+            state.shotSec = 0;
+            state.tvCam = other;
+            state.tvLoose = false;
+            state.hidden = 0;
+          }
+        }
+      }
+    }
     // The occlusion check - one ray march over the height grid - a few frames apart.
     if (current && field && (!isMoving(current) || covered) && state.tick % SIGHT_EVERY === 0) {
       state.hidden = clear(current) ? 0 : (state.hidden || 0) + 1;
@@ -671,15 +837,17 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
     // every few frames swapped tower and helicopter several times a second.
     if (!current && (!state.fallback || (state.tick % SIGHT_EVERY === 0 && state.shotSec >= ZONES.minFallbackSec))) {
       const covering = choose(rig.filter((cam) => inSpan(share, cam.from, cam.to))).filter((cam) => !state.skip.has(cam));
-      current = covering.find(clear) || null;
+      // The zone's cameras in draw order, the first that sees the car now and a little down the road
+      // (zonesPolicy.sightAheadM: a tower about to lose the car behind a tree is not cut to); else
+      // the first that sees it now.
+      const ahead = field ? roadAhead(circuit, share, ZONES.sightAheadM, 2, world.heightAt, target)[1] : null;
+      current = covering.find((cam) => clear(cam) && (!ahead || field.sight(camPos(cam), ahead))) || covering.find(clear) || null;
       state.tvLoose = false;
-      if (!current) {
-        const near = rig
-          .filter((cam) => !isMoving(cam) && !state.skip.has(cam))
-          .map((cam) => ({ cam, d: Math.hypot(cam.x - focus.x, cam.z - focus.z) }))
-          .filter((item) => item.d < ZONES.nearRadiusM)
-          .sort((a, b) => a.d - b.d);
-        current = near.find((item) => clear(item.cam))?.cam || null;
+      if (!current && !covered) {
+        // No camera of the zone sees it: the tower near by that holds the car longest (towerAhead),
+        // before the helicopter.
+        const best = towerAhead({ rig, posOf: camPos, points: aheadOf(ff.aheadMinM), reachM: ZONES.nearRadiusM, sight: sightOf, heading: dir, typeBias: ff.typeBias, approachBonus: ff.approachBonus, exclude: state.skip });
+        current = best?.cam || null;
         state.tvLoose = Boolean(current);
       }
       state.cut = current !== state.tvCam || Boolean(state.fallback);
@@ -687,18 +855,10 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
       state.tvCam = current;
       state.hidden = 0;
     }
-    if (!current) {
-      // No tower sees the car: the helicopter takes the shot until one does (the chase camera under cover).
-      const shot = covered ? chaseShot() : heliShot(car, dir, y0, field, abs, focus, state, dt, "tv");
-      shot.snap = !state.fallback || state.fallbackCovered !== covered;
-      if (!state.fallback) state.shotSec = 0;
-      state.fallbackCovered = covered;
-      state.fallback = true;
-      return shot;
-    }
+    if (!current) return fallbackShot("tv");
     state.fallback = false;
   } else {
-    current = state.tvCam && (inSpan(share, state.tvCam.from, state.tvCam.to) || held(state.tvCam)) ? state.tvCam : null;
+    current = state.tvCam && verdictOf(state.tvCam, inSpan(share, state.tvCam.from, state.tvCam.to)) !== "end" ? state.tvCam : null;
     if (!current) {
       current = choose(rig.filter((cam) => inSpan(share, cam.from, cam.to)))[0];
       if (!current) {

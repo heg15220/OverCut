@@ -10,7 +10,10 @@
     "$comment": "Igual que components/raceClock.js para que la parrilla física y la dibujada coincidan. staggerMetres: desplazamiento lateral de cada columna respecto a la trazada (impares a un lado, pares al otro); antes era un literal de stepRace.js (SIM-2, RNF-07). NV.",
     "gapMetres": 8,
     "poleBackMetres": 6,
-    "staggerMetres": 2.6
+    "staggerMetres": 2.6,
+    "carToFrontLineM": 2.9,
+    "startLineAheadM": 2,
+    "meshNote": "RF-SIM-10 / RF-3D-03: en un circuito calibrado la parrilla es la pintada en su malla (data/splines.json grid, medida por tools/assets/extract_grid.py: raya delantera de la casilla de la pole, paso entre casillas, lado de la pole y centro de cada columna desde el eje) y gapMetres/poleBackMetres/staggerMetres solo valen para los trazados sin malla. carToFrontLineM: del centro del coche (origen del modelo, entre ejes) a la raya delantera de su casilla: media longitud de un F1 (~5 m) más unos 0,4 m de margen; NV, diseño propio. startLineAheadM: la línea de salida por delante de la raya de la pole cuando la malla no deja medirla; NV. El paso de 8 m entre posiciones consecutivas coincide con lo medido en las mallas (7,7-8,2 m) y con la parrilla escalonada 1-1 del reglamento deportivo de la FIA (de memoria: verificar el artículo)."
   },
   "lapOne": {
     "$comment": "El modo rápido suma 0,22 s por puesto de salida para representar el tráfico de la primera vuelta; aquí el tráfico es real, así que solo se conserva esta fracción.",

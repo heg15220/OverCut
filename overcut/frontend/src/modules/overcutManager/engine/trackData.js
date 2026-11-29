@@ -27,6 +27,7 @@
  */
 
 import calibrated from "../data/splines.json";
+import raceSim from "../data/balance/race-sim.json";
 import { lineCurvature, minCurvatureLine } from "./racingLineSolver";
 import { poseAt } from "./trackGeometry";
 
@@ -195,4 +196,58 @@ export const positionAt = (circuit, P, lat = 0) => {
   const x = pose.x - s * lat;
   const y = pose.y + c * lat;
   return { x: x - s * offset, y: y + c * offset, heading: pose.heading + angle, lineOffset: offset, lateral: lat, axisOffset: offset + lat };
+};
+
+// ------------------------------------------------------------- the painted grid (RF-SIM-10, RF-3D-03)
+
+const GRID = raceSim.grid;
+const gridCache = new WeakMap();
+const splineIdOf = (circuit) => circuit.splineId || (typeof circuit.id === "string" && circuit.id.startsWith("spline:") ? circuit.id.slice(7) : null);
+
+/**
+ * The starting grid of a circuit (RF-SIM-10, RF-3D-03, criterio 7.2): on a calibrated circuit the boxes
+ * painted on its mesh, measured offline by tools/assets/extract_grid.py into splines.json `grid` (the front
+ * line of the pole box, metres from the finish line along the lap - positive when the start line is past
+ * it -, the pitch between slots, the side of the pole and each column's centre across the road from the
+ * centreline); elsewhere race-sim.json grid as before (poleBackMetres behind the line, gapMetres apart,
+ * staggerMetres either side). Returns { source, poleM (where the pole car's centre sits, metres along
+ * the lap), pitchM, columns [pole column, other column] (metres, + right of travel), fromCentre (columns
+ * measured from the centreline: true on a mesh; on the default grid they are the engine's own lateral,
+ * off the racing line, as they always were), startLineM }. Cached per circuit object.
+ */
+export const gridOf = (circuit, splines = calibrated.splines || {}) => {
+  if (gridCache.has(circuit)) return gridCache.get(circuit);
+  const id = splineIdOf(circuit);
+  const spline = id ? splines[id] : null;
+  const g = spline?.grid;
+  let grid;
+  if (g && Number.isFinite(g.poleM) && g.slotPitchM > 0 && Number.isFinite(g.poleColumnM) && Number.isFinite(g.otherColumnM)) {
+    const k = circuit.length / (spline.lengthM || circuit.length);
+    grid = {
+      source: "mesh",
+      poleM: g.poleM * k - GRID.carToFrontLineM,
+      pitchM: g.slotPitchM * k,
+      columns: [g.poleColumnM, g.otherColumnM],
+      fromCentre: true,
+      startLineM: (Number.isFinite(g.startLineM) ? g.startLineM : g.poleM + GRID.startLineAheadM) * k,
+    };
+  } else {
+    grid = { source: "default", poleM: -GRID.poleBackMetres, pitchM: GRID.gapMetres, columns: [-GRID.staggerMetres, GRID.staggerMetres], fromCentre: false, startLineM: 0 };
+  }
+  gridCache.set(circuit, grid);
+  return grid;
+};
+
+/**
+ * Grid slot `slot` (0 = pole) for the car that starts `gridNumber`-th (its parity picks the column, as it
+ * always did): `P` the distance share of the car's centre (negative behind the finish line), `lat` the
+ * engine's lateral off the racing line (stepRace sim.lat) and `axis` its distance from the centreline,
+ * the two the view draws it with (on the grid by `axis`, once racing by `lat`, three/racingLine.js).
+ */
+export const gridSlotOf = (circuit, slot, gridNumber = slot + 1) => {
+  const g = gridOf(circuit);
+  const P = (g.poleM - slot * g.pitchM) / circuit.length;
+  const column = g.columns[gridNumber % 2 ? 0 : 1];
+  if (!g.fromCentre) return { P, lat: column, axis: column };
+  return { P, lat: column - lineAt(circuit, P, 0).offset, axis: column };
 };
