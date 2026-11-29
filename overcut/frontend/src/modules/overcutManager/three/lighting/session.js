@@ -10,9 +10,27 @@
  * the zone that of the race weekend in data/circuits/sites.json. Pure: no wall clock.
  */
 
+import LOOK from "../../data/balance/view-look.json";
+import { depthOfWetness } from "../../engine/weather";
 import { siteFor } from "../sky";
 
 const pad = (v) => String(v).padStart(2, "0");
+
+/**
+ * The weather a practice or qualifying session hands the live view (VIEW-19 review, mixed conditions): the
+ * session engine has one wetness index for the session (engine/weather sessionWetness, the mean over it;
+ * no per-lap timeline, so there is no `weatherAhead` to blend into), and the view used to read it only as a
+ * wet/dry flag. Here it becomes the §1.5 snapshot shape with the engine's own water for that wetness
+ * (engine/weather depthOfWetness) on the line and rain.hookup.flagFallback's off-line factor and rain rate
+ * from its fromWetness - so a damp session (between dry and wet) gets damp paint, a wet track and its
+ * rain light by the engine's tyre rule, instead of either dry or a full wet look. Null when dry.
+ */
+export const sessionWeatherOf = (wetness, cfg = LOOK.rain.hookup.flagFallback) => {
+  const w = Number.isFinite(wetness) ? Math.min(1, Math.max(0, wetness)) : 0;
+  if (!(w > 0)) return null;
+  const line = depthOfWetness(w);
+  return { state: null, rainRate: w >= cfg.fromWetness ? cfg.rainMmH : 0, waterMm: { line, off: line * cfg.offOverLine, sectors: [] } };
+};
 
 /** "YYYY-MM-DD" plus `days` (whole days, Gregorian, in UTC so no zone moves it). */
 export const addDays = (date, days) => {

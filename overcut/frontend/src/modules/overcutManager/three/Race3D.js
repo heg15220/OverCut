@@ -97,13 +97,13 @@ import { buildHeightField, loadCircuitAsset } from "./assets/assetCircuit";
 import { pruneOldCaches } from "./assets/loader";
 import LOOK from "../data/balance/view-look.json";
 import { applySkyDome, circuitIdFor, createSkyDome, lookAt, lookContextFor, lookIsStale } from "./sky";
-import { floodlitFor, lightRigFor, shadowSetupFor } from "./lighting/rig";
+import { assetCastsShadow, atlasStemsOf, floodlitFor, keyFillIntensitiesOf, lightRigFor, materialStemOf, shadowSetupFor } from "./lighting/rig";
 import { lightWeatherOf } from "./lighting/transition";
 import { createFloodlights } from "./lighting/floodlights";
-import { createNightDome, envIsStale, envKeyOf, skyEnvironmentFor } from "./lighting/environment";
-import { cloudLightAt } from "./lighting/cloudShadow";
-import { attachRainLights, flashPhaseOf, harvestingOf, rainLightLevel } from "./lighting/carLights";
-import { applyWetPaint, paintMaterialsOf, restoreDry, wetPaintFor } from "./lighting/wetCar";
+import { createEnvironmentBaker, createNightDome, envIsStale, envKeyOf } from "./lighting/environment";
+import { cloudLightAt, smoothCloudLight } from "./lighting/cloudShadow";
+import { attachRainLights, flashPhaseOf, harvestingOf, pitLimitKmhFor, pitPhaseOf, rainLightLevel } from "./lighting/carLights";
+import { createWetPaint, paintMaterialsOf, wetPaintFor } from "./lighting/wetCar";
 import { wetnessOfDepth } from "../engine/weather";
 import { createPostChain, qualityFor, renderMask } from "./post/chain";
 import { cutExposure, createExposure, exposureMultiplier, sceneLuminanceFrom, stepExposure } from "./post/exposure";
@@ -117,6 +117,9 @@ import { poseAt } from "../engine/trackGeometry";
 
 const MASK_LAYER = LOOK.blur.maskLayer;
 const SUN_DISTANCE = LOOK.sky.shadow.lightDistanceM;
+// VIEW-19: the steps the light's rain and ahead-dim are rounded to before a relight (lighting.quantise, RNF-07).
+const QUANT = LOOK.lighting.quantise;
+const quantise = (value, step) => Math.round((Number.isFinite(value) ? value : 0) / step) * step;
 
 
 const idle = (fn) => (typeof window !== "undefined" && window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 500 }) : setTimeout(fn, 0));
@@ -131,10 +134,13 @@ const relightScene = (state, { raining, rainFog, lightRain, aheadDim }) => {
   const biome = state.track.biome || {};
   const rig = state.look ? lightRigFor({ look: state.look, floodlit: state.floodlit, rainMmH: lightRain, quality: state.quality, circuitId: state.circuitId, haze: biome.haze, sand: biome.sand, aheadDim }) : null;
   state.lightRig = rig;
+  // The cloud field's seed text of this circuit and day (lighting/cloudShadow.js), built per relight, not per frame.
+  state.cloudSeed = `${state.circuitId ?? ""}|${state.lookCtx?.date ?? ""}`;
   if (rig) state.track.applyRig(state, rig, { dome: Boolean(state.dome), fogDensity: rainFog, lookFog: state.look.fogDensity });
   else {
     state.track.applyWeather(state, raining, { fogDensity: rainFog });
-    state.fill.visible = false;
+    // RNF-02: off is intensity 0, never `visible` (that changes the light count and recompiles).
+    state.fill.intensity = 0;
   }
   state.daylit = Boolean(rig && rig.sky.domeVisible);
   if (state.dome) {
@@ -152,10 +158,11 @@ const relightScene = (state, { raining, rainFog, lightRain, aheadDim }) => {
       // The latest rig (a newer one may have come while waiting).
       const now = state.lightRig;
       if (state.disposed || !now) return;
-      const texture = skyEnvironmentFor(state.renderer, now);
-      state.envTexture?.dispose();
-      state.envTexture = texture;
-      state.scene.environment = texture;
+      // Review 5: the view's one PMREMGenerator (lighting/environment.js createEnvironmentBaker).
+      const target = state.envBaker.bake(now);
+      state.envTarget?.dispose();
+      state.envTarget = target;
+      state.scene.environment = target.texture;
       state.envKey = envKeyOf(now);
     });
   }
@@ -278,9 +285,9 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     sun.shadow.bias = -0.0004;
     scene.add(sun, sun.target);
     // The other of the two (no shadow): the floodlights at dusk while the sun still keys, the low sun at night.
+    // RNF-02: both directional lights are always visible and the key always casts (fixed light count).
     const fill = new THREE.DirectionalLight("#ffffff", 0);
     fill.castShadow = false;
-    fill.visible = false;
     scene.add(fill, fill.target);
     const nightDome = createNightDome();
     own(nightDome.mesh, "sky");
@@ -314,7 +321,8 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       heightAt: null,
       field: null,
       renderer, scene, camera, sun, fill, hemi, sky, rain, drops, streakCapacity, sprayLayer, overlay, host, nightDome,
-      lightRig: null, envKey: null, envTexture: null, envPending: false, flood: null, floodlit: false, shadowSetup,
+      lightRig: null, envKey: null, envTarget: null, envPending: false, envBaker: createEnvironmentBaker(renderer), flood: null, floodlit: false, shadowSetup,
+      wetPaint: createWetPaint(), sunLit: null, pitLimitKmh: null,
       raining: false, assetScene: null, assetWet: null,
       quality: level, qualityLevel: LOOK.quality.levels[level], sparks, exposure: createExposure(), post: null, dome: null, look: null, lookCtx: null,
       track: null, carObjects: new Map(), tags: new Map(), crews: new Map(), safetyCar: null, rig: [], camState: {},
@@ -394,7 +402,10 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       state.assetWet?.dispose();
       sparks.dispose();
       nightDome.dispose();
-      state.envTexture?.dispose();
+      state.envTarget?.dispose();
+      state.envBaker.dispose();
+      // Every paint material the view made wet (shared liveries, GLB materials, old LODs) back to dry.
+      state.wetPaint.restore();
       state.post?.dispose();
       if (state.mask) {
         state.mask.target.dispose();
@@ -423,6 +434,9 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     // hung from the scene so they also stand on a GLB circuit; their point lights by quality.
     state.circuitId = circuitIdFor(circuit.ref);
     state.floodlit = floodlitFor(state.circuitId, year);
+    // VIEW-19 (SRS §6, review 3): the season's pit lane speed limit at this circuit (engine/rules.js), for the rain light.
+    state.pitLimitKmh = pitLimitKmhFor(year, { circuitId: state.circuitId, date: props.current.session?.date ?? null });
+    state.sunLit = null;
     if (state.flood) {
       state.scene.remove(state.flood.group);
       state.flood.dispose();
@@ -472,16 +486,24 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
           state.heightAt = heightAt;
           state.roadTop = roadTopOf(heightAt);
           state.strayAt = null;
-          // VIEW-19: the towers on the mesh's road; in high quality its big meshes (stands, bridges) cast shadows.
+          // VIEW-19: the towers on the mesh's road; in high quality its big standing meshes (stands, bridges,
+          // buildings) cast shadows - never the receivers (asphalt, terrain, walls: rig.js assetCastsShadow).
           state.flood?.place({ heightAt });
           if (state.shadowSetup.assetCasters) {
             const box = new THREE.Box3();
             const size = new THREE.Vector3();
             scene.updateMatrixWorld(true);
+            const meshes = [];
             scene.traverse((node) => {
-              if (!node.isMesh) return;
+              if (node.isMesh) meshes.push(node);
+            });
+            const nameOf = (node) => (Array.isArray(node.material) ? node.material[0] : node.material)?.name || "";
+            // A texture atlas names dozens of whole-circuit batches after one object: those names say nothing.
+            const atlas = atlasStemsOf(meshes.map(nameOf));
+            meshes.forEach((node) => {
               box.setFromObject(node).getSize(size);
-              if (Math.max(size.x, size.y, size.z) >= state.shadowSetup.assetCasterMinSizeM) node.castShadow = true;
+              const name = nameOf(node);
+              if (assetCastsShadow(size, state.shadowSetup, atlas.has(materialStemOf(name)) ? "" : name)) node.castShadow = true;
             });
           }
           // Once per circuit: what stands around the road, then the rig fitted to it (RF-3D-04).
@@ -564,7 +586,8 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       state.overlay.appendChild(tag);
       // VIEW-19: the car's own rain lights (by era) and its paint for the wet (lighting/carLights.js, wetCar.js).
       const rainLights = attachRainLights(object, { year, asset });
-      state.carObjects.set(car.id, { object, lateral: 0, last: null, compound: car.compound, spin: 0, yaw: 0, speed: 0, latAcc: 0, lonAcc: 0, steer: 0, turn: 0, wing: 0, frontWing: 0, rainLights, paint: paintMaterialsOf(object), paintLoaded: object.userData.loaded ?? 0, wetShare: 0 });
+      state.wetPaint.track(paintMaterialsOf(object));
+      state.carObjects.set(car.id, { object, lateral: 0, last: null, compound: car.compound, spin: 0, yaw: 0, speed: 0, latAcc: 0, lonAcc: 0, steer: 0, turn: 0, wing: 0, frontWing: 0, rainLights, paintLoaded: object.userData.loaded ?? 0 });
       state.tags.set(car.id, tag);
       created.push(car.id);
     });
@@ -574,8 +597,8 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
         if (entry) {
           state.scene.remove(entry.object);
           entry.rainLights?.dispose();
-          // Shared livery and GLB materials back to dry (the showroom sees them as they were).
-          restoreDry(entry.paint || []);
+          // The wet paint stays tracked by the view (shared materials other cars may still wear): all of it,
+          // old LODs included, goes back to dry when the view closes (state.wetPaint.restore).
         }
         state.carObjects.delete(id);
         state.tags.get(id)?.remove();
@@ -860,8 +883,8 @@ function step(state, props, dt) {
   // blends this lap's state into the next lap's and darkens ahead of rain; else the frame's own state.
   const ahead = lightWeatherOf(weatherAhead);
   const lookState = ahead ? ahead.state : frameWeather.state;
-  const lightRain = Math.round((ahead ? ahead.rainMmH : frameWeather.rainRate) * 20) / 20;
-  const aheadDim = ahead ? Math.round(ahead.aheadDim * 50) / 50 : 0;
+  const lightRain = quantise(ahead ? ahead.rainMmH : frameWeather.rainRate, QUANT.rainMmH);
+  const aheadDim = ahead ? quantise(ahead.aheadDim, QUANT.aheadDim) : 0;
   // LOOK-C3 (VIEW-06): the sun of this circuit at the session's hour on the race clock, the engine's clouds.
   const ctx = lookContextFor({ circuit, year, tau: tau ?? 0, session, weather: lookState !== null && lookState !== undefined ? { ...frameWeather, state: lookState } : null, wet: raining, humidity });
   if (ctx ? lookIsStale(state.lookCtx, ctx) : state.lookCtx !== null || state.look) {
@@ -878,8 +901,9 @@ function step(state, props, dt) {
   // VIEW-07: the rain's air thickens and thins with the rain rate between relights.
   if (raining && state.track) state.track.setRainFog(state, rainFog);
 
-  // VIEW-19: every car's rain light (era rule, the engine's tyre or water, pit limiter, harvesting) and its
-  // wet paint from the engine's wetness of the line (engine/weather wetnessOfDepth), on the race clock.
+  // VIEW-19: every car's rain light (era rule, the engine's tyre or water, pit limiter by era and the
+  // engine's pit phase, harvesting) and its wet paint from the engine's wetness of the line
+  // (engine/weather wetnessOfDepth), on the race clock.
   const lineMm = frameWeather.waterMm?.line ?? 0;
   const carWetness = Number.isFinite(weather?.wetness) ? weather.wetness : frameWeather.source === "none" ? 0 : wetnessOfDepth(lineMm);
   const paint = wetPaintFor(carWetness);
@@ -896,25 +920,24 @@ function step(state, props, dt) {
           compound: pose.compound ?? item.car.tyre ?? item.car.compound ?? null,
           waterMm: frameWeather.source === "none" ? null : lineMm,
           rainMmH: frameWeather.rainRate,
-          inPitLimiter: Boolean(pose.inPit && !pose.garage && !pose.parked && !pose.stopped),
+          // Review 3: the engine's phase (LIMITER, BOX_APPROACH, RELEASE), never inPit: no flash on the entry road.
+          pitPhase: pose.inPit && !pose.garage && !pose.parked ? pitPhaseOf(pose) : null,
+          pitLimitKmh: state.pitLimitKmh,
           harvesting: harvestingOf(pose),
           tau: lightTau,
           phase: entry.lightPhase,
         }),
       );
     }
-    // A GLB car's materials arrive later: collect them again as its levels load.
+    // A GLB car's materials arrive later (and change with its LOD): track the new ones too.
     const loaded = entry.object.userData.loaded ?? 0;
     if (loaded !== entry.paintLoaded) {
-      entry.paint = paintMaterialsOf(entry.object);
+      state.wetPaint.track(paintMaterialsOf(entry.object));
       entry.paintLoaded = loaded;
-      entry.wetShare = -1;
-    }
-    if (entry.wetShare !== paint.share) {
-      entry.paint.forEach((material) => applyWetPaint(material, paint));
-      entry.wetShare = paint.share;
     }
   });
+  // Review 2: the wetness reaches the shader through each paint's explicit envMap (lighting/wetCar.js).
+  state.wetPaint.update(paint, { map: state.scene.environment, intensity: state.scene.environmentIntensity });
 
   // Camera.
   if (focus) {
@@ -1124,10 +1147,13 @@ function step(state, props, dt) {
       const f = lightRig.fill.dir;
       state.fill.position.set(focus.x + f.x * SUN_DISTANCE, base + f.y * SUN_DISTANCE, focus.z + f.z * SUN_DISTANCE);
       state.fill.target.position.set(focus.x, base, focus.z);
-      // Clouds drifting over the sun on the car on air (lighting/cloudShadow.js, seeded, race clock).
-      const sunLit = cloudLightAt({ seedText: `${state.circuitId ?? ""}|${state.lookCtx?.date ?? ""}`, tau: tau ?? state.viewTime ?? 0, x: focus.x, z: focus.z, cloud: lightRig.cloud, quality: state.quality });
-      if (lightRig.key.from === "sun") state.sun.intensity = lightRig.key.intensity * sunLit;
-      else state.fill.intensity = lightRig.fill.intensity * sunLit;
+      // Clouds drifting over the sun on the car on air (lighting/cloudShadow.js, seeded, race clock): the
+      // normalised mask (mean 1 over Kasten–Czeplak), followed in time so a cut does not jump (review 7).
+      const target = cloudLightAt({ seedText: state.cloudSeed, tau: tau ?? state.viewTime ?? 0, x: focus.x, z: focus.z, cloud: lightRig.cloud, quality: state.quality });
+      state.sunLit = smoothCloudLight(state.sunLit, target, simDt);
+      const lit = keyFillIntensitiesOf(lightRig, state.sunLit);
+      state.sun.intensity = lit.key;
+      state.fill.intensity = lit.fill;
     } else state.sun.position.set(focus.x + 60, base + 120, focus.z + 40);
     state.sun.target.position.set(focus.x, base, focus.z);
     if (state.dome) state.dome.position.copy(camera.position);

@@ -5,7 +5,7 @@
  * engine's clouds (three/sky.js lookAt), whether the circuit has floodlights that year, the engine's rain
  * rate and the quality level - into every light the scene needs: sun, floodlight key, sky (hemisphere),
  * reflections, haze, night sky, exposure key, grading, bloom, the lamps of the floodlights and the
- * brightness of spray and rain streaks. The view only applies it (trackScene.js applyRig, Race3D.js).
+ * brightness of spray and rain streaks. The view only applies it (lighting/applyLights.js, Race3D.js).
  *
  *   day/twilight/night   by the sun's elevation: dayWeight 0 at the end of civil twilight (−6°) and 1 at
  *                        +6°; nightWeight 1 below the end of nautical twilight (−12°). Definitions of the
@@ -14,12 +14,16 @@
  *                        dusk race on a circuit without them (Sepang 2009) just gets dark. Their light is
  *                        constant in lux; relative to what the camera exposes for it is trackLux/dayLux by
  *                        day and all of it at night: max(trackLux/dayLux, 1 − dayWeight).
- *   rain                 the engine's mm/h dims direct and sky light (lighting.rain.transmittanceByMmH):
- *                        drizzle and a storm no longer share the light of "overcast".
+ *   key and fill         two directional lights, blended by the sun's and the floodlights' shares of the
+ *                        light (keyFillOf): continuous when the floodlights overtake the sun (RNF-02).
+ *   rain                 the engine's mm/h dims direct and sky light (lighting.rain.transmittanceByMmH);
+ *                        the haze and the sky follow its share of a full rain (rainShareOf), never a
+ *                        boolean, so the first drop does not jump the picture.
  *
- * No clock and no Math.random: the same inputs give the same rig (RNF-05). Every tunable number is in
- * data/balance/view-look.json lighting (RNF-07); the colour of a black body (Kang et al. 2002) is physics
- * and stays here, as the NOAA series do in sky.js.
+ * Colours mix in linear light (mixHex). No clock and no Math.random: the same inputs give the same rig
+ * (RNF-05). Every tunable number is in data/balance/view-look.json lighting (RNF-07); the colour of a black
+ * body (Kang et al. 2002) and the sRGB transfer function (IEC 61966-2-1) are physics and stay here, as the
+ * NOAA series do in sky.js.
  */
 
 import LOOK from "../../data/balance/view-look.json";
@@ -46,21 +50,27 @@ const hexToRgb = (hex) => {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 };
 const rgbToHex = (rgb) => `#${rgb.map((c) => clamp(Math.round(c), 0, 255).toString(16).padStart(2, "0")).join("")}`;
-/** Mix two sRGB hex colours (in sRGB, as the rest of the view's tables). */
+// sRGB transfer function (IEC 61966-2-1): code value 0..255 to linear light 0..1 and back.
+const toLin = (c) => {
+  const v = c / 255;
+  return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+};
+const toSrgb = (v) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+
+/**
+ * Mix two sRGB hex colours in linear light (VIEW-19 review: lights add in linear, so half of each is the
+ * mean of their linear values, not of their code values). Exactly `a` at t ≤ 0 and `b` at t ≥ 1.
+ */
 export const mixHex = (a, b, t) => {
-  const ca = hexToRgb(a);
+  const k = clamp(finite(t) ? t : 0, 0, 1);
+  if (k <= 0) return rgbToHex(hexToRgb(a));
+  if (k >= 1) return rgbToHex(hexToRgb(b));
   const cb = hexToRgb(b);
-  return rgbToHex(ca.map((c, k) => lerp(c, cb[k], clamp(t, 0, 1))));
+  return rgbToHex(hexToRgb(a).map((c, i) => toSrgb(lerp(toLin(c), toLin(cb[i]), k))));
 };
+
 /** Scale an sRGB hex colour by a factor in linear light (so 0.5 is half the light, not half the code value). */
-export const scaleHex = (hex, factor) => {
-  const toLin = (c) => {
-    const v = c / 255;
-    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  };
-  const toSrgb = (v) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
-  return rgbToHex(hexToRgb(hex).map((c) => toSrgb(clamp(toLin(c) * Math.max(0, factor), 0, 1))));
-};
+export const scaleHex = (hex, factor) => rgbToHex(hexToRgb(hex).map((c) => toSrgb(clamp(toLin(c) * Math.max(0, factor), 0, 1))));
 
 /**
  * The colour of a black body at `kelvin` as an sRGB hex, brightest channel at 1. Planckian locus in CIE
@@ -144,7 +154,7 @@ export const rainDimOf = (rainMmH, table = L.rain.transmittanceByMmH) => {
   return table[table.length - 1].t;
 };
 
-/** How much of a full rain look (exposure, grade, bloom) a rain rate is: 0 dry, 1 from lighting.rain.fullMmH. */
+/** How much of a full rain look (exposure, grade, bloom, haze, sky) a rain rate is: 0 dry, 1 from lighting.rain.fullMmH. Continuous. */
 export const rainShareOf = (rainMmH, cfg = L.rain) => clamp((finite(rainMmH) ? rainMmH : 0) / cfg.fullMmH, 0, 1);
 
 /** The weights of the four looks (day, twilight, night, rain) for a moment; they sum to 1. */
@@ -189,14 +199,76 @@ export const nightSkyFor = (circuitId, cfg = L.nightSky) => ({ ...cfg, ...(cfg.b
 
 /**
  * Direction towards the floodlights' key light: high above, from the side of the sun's azimuth as the scene
- * has it (so a dusk race does not flip its shadows), else from the scene's south. Unit vector.
+ * has it (so a dusk race does not flip its shadows), else from lighting.flood.keyFallbackDir. Unit vector.
  */
 const floodDirOf = (sun, cfg = L.flood) => {
   const el = (cfg.keyElevationDeg * Math.PI) / 180;
   const h = Math.hypot(sun?.x || 0, sun?.z || 0);
-  const ax = h > 1e-6 ? sun.x / h : 0.6;
-  const az = h > 1e-6 ? sun.z / h : 0.8;
+  const [fx, fz] = cfg.keyFallbackDir;
+  const fh = Math.hypot(fx, fz) || 1;
+  const ax = h > 1e-6 ? sun.x / h : fx / fh;
+  const az = h > 1e-6 ? sun.z / h : fz / fh;
   return { x: ax * Math.cos(el), y: Math.sin(el), z: az * Math.cos(el) };
+};
+
+/** Normalised weighted sum of two unit directions; `a` when the sum vanishes. */
+const blendDir = (a, b, wa, wb) => {
+  const x = a.x * wa + b.x * wb;
+  const y = a.y * wa + b.y * wb;
+  const z = a.z * wa + b.z * wb;
+  const n = Math.hypot(x, y, z);
+  return n > 1e-9 ? { x: x / n, y: y / n, z: z / n } : { x: a.x, y: a.y, z: a.z };
+};
+
+/**
+ * The two directional lights of the view from the sun (intensity S towards sunDir) and the floodlights
+ * (F towards floodDir), continuous through the moment the floodlights overtake the sun (VIEW-19 review 4,
+ * RNF-02). With the shares wS = S/(S+F), wF = 1 − wS: the key (the light that casts the shadow) has the
+ * stronger's intensity max(S, F), the direction normalize(wS·sunDir + wF·floodDir) and the colour mixed
+ * by wF; the fill has min(S, F), normalize(wF·sunDir + wS·floodDir) and the colour mixed by wS. At a share
+ * of 1 that is exactly the sun or the floodlights; at the crossover key and fill coincide, so nothing
+ * jumps. The shadow's opacity and radius mix the sun's and the floodlights' by the same shares (opacity 0
+ * for a light that casts none). `from` names the stronger ("sun" on a tie); `sunShare`: the sun's share of
+ * the weight of the light's direction.
+ */
+export const keyFillOf = ({ sun, sunDir, flood, floodDir, sunColour, floodColour, sunShadow, floodShadow }) => {
+  const S = Math.max(0, finite(sun) ? sun : 0);
+  const F = Math.max(0, finite(flood) ? flood : 0);
+  const total = S + F;
+  const wS = total > 0 ? S / total : 1;
+  const wF = 1 - wS;
+  const sunKeys = S >= F;
+  const shadowOpacity = total > 0 ? wS * sunShadow.opacity + wF * floodShadow.opacity : 0;
+  return {
+    key: {
+      from: sunKeys ? "sun" : "flood",
+      sunShare: wS,
+      dir: blendDir(sunDir, floodDir, wS, wF),
+      colour: mixHex(sunColour, floodColour, wF),
+      intensity: Math.max(S, F),
+      // Applied as DirectionalLight.shadow.intensity: the light always casts (castShadow fixed, RNF-02).
+      shadowOpacity,
+      shadowRadius: wS * sunShadow.radius + wF * floodShadow.radius,
+    },
+    fill: {
+      from: sunKeys ? "flood" : "sun",
+      sunShare: wF,
+      dir: blendDir(sunDir, floodDir, wF, wS),
+      colour: mixHex(sunColour, floodColour, wS),
+      intensity: Math.min(S, F),
+    },
+  };
+};
+
+/**
+ * The key's and the fill's intensities with only the sun's light scaled by `sunLit` (a passing cloud,
+ * cloudShadow.js): the sun is the key while it is the stronger, else the fill. Continuous at the crossover,
+ * where key and fill share direction and colour.
+ */
+export const keyFillIntensitiesOf = (rig, sunLit = 1) => {
+  const lit = finite(sunLit) ? Math.max(0, sunLit) : 1;
+  if (rig.key.from === "sun") return { key: rig.key.intensity * lit, fill: rig.fill.intensity };
+  return { key: rig.key.intensity, fill: rig.fill.intensity * lit };
 };
 
 /**
@@ -216,7 +288,6 @@ export const lightRigFor = ({ look, floodlit = false, rainMmH = 0, quality = "me
   const elevation = look.sun.elevationDeg;
   const cloud = clamp(finite(look.cloud) ? look.cloud : 0, 0, 1);
   const rain = finite(rainMmH) ? Math.max(0, rainMmH) : 0;
-  const raining = rain > 0;
   const dayWeight = dayWeightOf(elevation);
   const nightWeight = nightWeightOf(elevation);
   // transition.js rainAheadDim: the sky darkens ahead of rain the next lap brings.
@@ -225,47 +296,56 @@ export const lightRigFor = ({ look, floodlit = false, rainMmH = 0, quality = "me
   const rainShare = rainShareOf(rain);
   const floodOn = floodOnOf({ floodlit, elevationDeg: elevation });
   const floodWeight = floodWeightOf({ floodlit, elevationDeg: elevation, circuitId });
+  const floodShare = clamp(floodWeight, 0, 1);
   const luxScale = trackLuxFor(circuitId) / L.flood.trackLux.default;
   const floodColour = floodColourFor(circuitId);
   const night = nightSkyFor(circuitId);
+  const mix = L.mix;
 
   // The sun: sky.js (Meinel × Kasten–Czeplak) under the rain's transmittance.
   const light = look.light;
   const sunIntensity = Math.max(0, light.sunIntensity * dim);
+  const sunDir = { x: look.sun.x, y: look.sun.y, z: look.sun.z };
   // The floodlights' key light, overhead.
   const floodIntensity = L.flood.keyIntensity * floodWeight * luxScale;
-  const sunKeys = sunIntensity >= floodIntensity;
   const sh = L.shadow;
-  const key = sunKeys
-    ? { from: "sun", dir: { x: look.sun.x, y: look.sun.y, z: look.sun.z }, colour: light.sunColour, intensity: sunIntensity, castShadow: Boolean(light.castShadow) && sunIntensity > 0, shadowOpacity: light.shadowOpacity, shadowRadius: light.shadowRadius }
-    : { from: "flood", dir: floodDirOf(look.sun), colour: floodColour, intensity: floodIntensity, castShadow: floodIntensity > 0, shadowOpacity: sh.floodShadowOpacity, shadowRadius: sh.floodShadowRadius };
-  const fill = sunKeys
-    ? { from: "flood", dir: floodDirOf(look.sun), colour: floodColour, intensity: floodIntensity }
-    : { from: "sun", dir: { x: look.sun.x, y: look.sun.y, z: look.sun.z }, colour: light.sunColour, intensity: sunIntensity };
+  const sunCasts = Boolean(light.castShadow) && sunIntensity > 0;
+  const { key, fill } = keyFillOf({
+    sun: sunIntensity,
+    sunDir,
+    flood: floodIntensity,
+    floodDir: floodDirOf(look.sun),
+    sunColour: light.sunColour,
+    floodColour,
+    sunShadow: { opacity: sunCasts ? light.shadowOpacity : 0, radius: light.shadowRadius },
+    floodShadow: { opacity: floodIntensity > 0 ? sh.floodShadowOpacity : 0, radius: sh.floodShadowRadius },
+  });
 
   // The sky's light: the day's from sky.js, fading through the twilights to a night sky, plus the floodlights' bounce.
   const skyShare = lerp(L.twilight.nightHemiShare.value, 1, dayWeight);
   const hemiIntensity = light.hemiIntensity * hemiDim * skyShare + L.flood.hemiGain * floodWeight * luxScale;
-  const nightHemi = floodWeight > 0 ? mixHex(night.hemiSky, floodColour, 0.5) : night.hemiSky;
+  // The floodlights tint the night sky's light by their weight (no step when they come on).
+  const nightHemi = mixHex(night.hemiSky, floodColour, mix.nightHemiFlood * floodShare);
   const hemiSky = mixHex(nightHemi, light.hemiSkyColour, dayWeight);
-  const hemiGround = mixHex(night.hemiGround, sand ? "#8a7550" : light.hemiGroundColour, dayWeight);
+  // The only ground colour of the sky light: the view applies it as it is (review 10).
+  const hemiGround = mixHex(night.hemiGround, sand ? mix.sandGround : light.hemiGroundColour, dayWeight);
 
-  // The air: the day's haze, the night's (lit by the floodlights when there are any), the rain's.
-  const dayHaze = raining ? rainHaze.day : hazeColourFor(haze, cloud);
-  const nightHaze = raining ? rainHaze.night : floodWeight > 0 ? night.floodHaze : night.haze;
+  // The air: the day's haze, the night's (lit by the floodlights by their weight) and the rain's by its share
+  // of a full rain (review 9: no jump at the first 0.05 mm/h).
+  const dayHaze = mixHex(hazeColourFor(haze, cloud), rainHaze.day, rainShare);
+  const nightHaze = mixHex(mixHex(night.haze, night.floodHaze, floodShare), rainHaze.night, rainShare);
   const fogColour = mixHex(nightHaze, dayHaze, dayWeight);
 
   // The sky above: Preetham dome by day; a night dome over it as the day goes (top/horizon of the twilight → the night).
   const skyTop = mixHex(night.twilightTop, night.top, nightWeight);
   const skyHorizon = mixHex(night.twilightHorizon, night.horizon, nightWeight);
-  const skyRain = raining ? rainShare : 0;
   const sky = {
     domeVisible: dayWeight > 0,
     nightAlpha: 1 - dayWeight,
-    top: mixHex(skyTop, rainHaze.night, skyRain * 0.5),
-    horizon: mixHex(skyHorizon, rainHaze.night, skyRain * 0.5),
-    glow: floodWeight > 0 ? mixHex(night.glow, floodColour, 0.25) : night.glow,
-    glowStrength: Math.max(floodWeight, nightWeight * 0.4),
+    top: mixHex(skyTop, rainHaze.night, rainShare * mix.skyRainShare),
+    horizon: mixHex(skyHorizon, rainHaze.night, rainShare * mix.skyRainShare),
+    glow: mixHex(night.glow, floodColour, mix.skyGlowFlood * floodShare),
+    glowStrength: Math.max(floodWeight, nightWeight * mix.nightGlowShare),
     glowHeightDeg: night.glowHeightDeg,
   };
 
@@ -295,12 +375,13 @@ export const lightRigFor = ({ look, floodlit = false, rainMmH = 0, quality = "me
     elevationDeg: elevation,
     cloud,
     rainMmH: rain,
+    rainShare,
     dayWeight,
     nightWeight,
     floodWeight,
     floodOn,
     mode: dayWeight >= 1 ? "day" : nightWeight >= 1 ? "night" : "twilight",
-    sun: { intensity: sunIntensity, colour: light.sunColour },
+    sun: { intensity: sunIntensity, colour: light.sunColour, dir: sunDir },
     key,
     fill,
     hemi: { sky: hemiSky, ground: hemiGround, intensity: hemiIntensity },
@@ -319,4 +400,57 @@ export const lightRigFor = ({ look, floodlit = false, rainMmH = 0, quality = "me
 };
 
 /** Shadow map size and box for a quality level (lighting.shadow), for the renderer set-up. */
-export const shadowSetupFor = (quality = "medium", cfg = L.shadow) => ({ mapSize: cfg.mapSize[quality] ?? cfg.mapSize.medium, boxM: cfg.boxM[quality] ?? cfg.boxM.medium, assetCasters: Boolean(cfg.assetCasters[quality]), assetCasterMinSizeM: cfg.assetCasterMinSizeM });
+export const shadowSetupFor = (quality = "medium", cfg = L.shadow) => ({
+  mapSize: cfg.mapSize[quality] ?? cfg.mapSize.medium,
+  boxM: cfg.boxM[quality] ?? cfg.boxM.medium,
+  assetCasters: Boolean(cfg.assetCasters[quality]),
+  assetCasterMinSizeM: cfg.assetCasterMinSizeM,
+  assetCasterMinHeightM: cfg.assetCasterMinHeightM,
+  assetCasterMinAspect: cfg.assetCasterMinAspect,
+  assetCasterMaxSpanM: cfg.assetCasterMaxSpanM,
+  assetCasterReceivers: cfg.assetCasterReceivers,
+  assetCasterStanding: cfg.assetCasterStanding,
+});
+
+const nameHas = (name, words) => words.some((word) => name.includes(word));
+
+/** A material name without its numbered copies ("monitorstation_cats_013_45" → "monitorstation_cats"). */
+export const materialStemOf = (name) => String(name || "").toLowerCase().replace(/([._-]\d+)+$/, "");
+
+/**
+ * The stems that name an atlas, not a thing: a GLB merged by texture atlas calls dozens of whole-circuit
+ * batches after its first object ("building5_1" … "building5_90"), so a stem shared by more than
+ * lighting.shadow.assetCasterNameMaxRepeat materials says nothing of what they are (the box decides).
+ */
+export const atlasStemsOf = (names, cfg = L.shadow) => {
+  const counts = new Map();
+  names.forEach((name) => {
+    const stem = materialStemOf(name);
+    counts.set(stem, (counts.get(stem) || 0) + 1);
+  });
+  return new Set([...counts].filter(([, n]) => n > cfg.assetCasterNameMaxRepeat).map(([stem]) => stem));
+};
+
+/**
+ * Whether a GLB circuit mesh of world size {x, y, z} (its bounding box, metres) and material name casts a
+ * shadow in a quality that allows asset casters (VIEW-19 review 6, RNF-02/RNF-03). The GLBs batch their
+ * meshes by material across the whole circuit, so the box alone cannot tell a grandstand from the asphalt:
+ *   1. a receiver by its material's name (lighting.shadow.assetCasterReceivers: asphalt, grass, kerbs,
+ *      lines, walls, barriers…) never casts;
+ *   2. a standing structure by name (assetCasterStanding: stands, bridges, buildings, garages…) casts when
+ *      it is big enough (a side ≥ assetCasterMinSizeM) and at least assetCasterMinHeightM tall;
+ *   3. with no telling name, the box: big enough, tall enough, not flatter than assetCasterMinAspect (height
+ *      over the longest horizontal side) and not wider than assetCasterMaxSpanM (a terrain or a
+ *      whole-circuit batch of everything).
+ */
+export const assetCastsShadow = (size, setup = shadowSetupFor("high"), materialName = "") => {
+  if (!size || !setup.assetCasters) return false;
+  const name = String(materialName || "").toLowerCase();
+  if (name && nameHas(name, setup.assetCasterReceivers || [])) return false;
+  const span = Math.max(size.x, size.z);
+  if (Math.max(span, size.y) < setup.assetCasterMinSizeM) return false;
+  if (size.y < setup.assetCasterMinHeightM) return false;
+  if (name && nameHas(name, setup.assetCasterStanding || [])) return true;
+  if (span > setup.assetCasterMaxSpanM) return false;
+  return span <= 0 || size.y / span >= setup.assetCasterMinAspect;
+};

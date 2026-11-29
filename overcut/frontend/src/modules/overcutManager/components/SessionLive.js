@@ -52,7 +52,7 @@ import { FoldToggle, ImmersiveHost, ImmersiveToggle, useHudShell } from "./HudZo
 import { cardOpenOf, hudZonesOf, towerRowsShown, zoneStyleOf } from "./hudLayout";
 import { sessionConditionsOf } from "./hudConditions";
 import { localClockOf } from "../engine/sessionSim/session";
-import { sessionLookOf } from "../three/lighting/session";
+import { sessionLookOf, sessionWeatherOf } from "../three/lighting/session";
 import RaceStage from "./RaceStage";
 import { COMPOUND, PROGRAM, QUALI_STYLE, lapTime, t } from "./texts";
 import { canRender3D } from "../three/support";
@@ -384,6 +384,9 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [engine, engine.segment, year],
   );
+  // VIEW-19 (review, mixed conditions): the session engine's wetness as the view's weather (water, rain light,
+  // wet paint by degree); the session has no per-lap timeline, so no weatherAhead (three/lighting/session.js).
+  const sessionWeather = useMemo(() => sessionWeatherOf(engine.wetness), [engine.wetness]);
   const flag = engine.flag || now >= segment.duration;
   const over = engine.over;
   const alive = engine.cars.filter((car) => !car.eliminated);
@@ -590,7 +593,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
       <div className="lv-stage">
         {in3D ? (
           <React.Suspense fallback={<div className="lv-loading">{t("Cargando el circuito en 3D…", "Loading the circuit in 3D…")}</div>}>
-            <Race3D circuit={circuit} year={year} cars={stageCars} focusId={focusId} mode={cameraMode} wet={engine.wetness || 0} session={lookSession} lights={0} safetyCar={null} teams={teams} onPick={setFocusId} labels={{ near: sessionTitle }} clock={tau} sample={sample} cameraBus={audio.cameraBus} />
+            <Race3D circuit={circuit} year={year} cars={stageCars} focusId={focusId} mode={cameraMode} wet={engine.wetness || 0} weather={sessionWeather} session={lookSession} lights={0} safetyCar={null} teams={teams} onPick={setFocusId} labels={{ near: sessionTitle }} clock={tau} sample={sample} cameraBus={audio.cameraBus} />
           </React.Suspense>
         ) : (
           <RaceStage

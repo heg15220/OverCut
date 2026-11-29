@@ -32,7 +32,7 @@ import {
 } from "./rig";
 import { blendOf, cloudAt, lightWeatherOf, rainAheadDim, stateAt, weatherAheadOf } from "./transition";
 import { cloudCookieOffset, cloudLightAt, cloudWindOf } from "./cloudShadow";
-import { attachRainLights, flashPhaseOf, rainLightLevel, rainLightRuleFor } from "./carLights";
+import { attachRainLights, flashPhaseOf, harvestingOf, pitLimitKmhFor, pitPhaseOf, rainLightLevel, rainLightRuleFor } from "./carLights";
 import { applyWetPaint, paintMaterialsOf, restoreDry, wetPaintFor } from "./wetCar";
 import { floodPolesFor, nearestPoles } from "./floodlights";
 import { envIsStale, envKeyOf, environmentSceneFor } from "./environment";
@@ -343,14 +343,14 @@ describe("determinismo (RNF-05)", () => {
     spy.mockRestore();
   });
 
-  it("las nubes pasan: con cielo nuboso la luz del sol sube y baja con el reloj, nunca bajo minLight; sin ellas, 1", () => {
+  it("las nubes pasan: con cielo nuboso la luz del sol sube y baja con el reloj, nunca negativa; sin ellas, 1", () => {
     const wind = cloudWindOf("monza|2024-09-01");
     const speed = Math.hypot(wind.x, wind.z);
     expect(speed).toBeGreaterThanOrEqual(L.cloudShadow.windMps[0]);
     expect(speed).toBeLessThanOrEqual(L.cloudShadow.windMps[1]);
     const values = [];
     for (let tau = 0; tau <= 3600; tau += 30) values.push(cloudLightAt({ seedText: "monza|2024-09-01", tau, cloud: 0.69 }));
-    expect(Math.min(...values)).toBeGreaterThanOrEqual(L.cloudShadow.minLight - 1e-9);
+    expect(Math.min(...values)).toBeGreaterThanOrEqual(0);
     expect(Math.max(...values) - Math.min(...values)).toBeGreaterThan(0.2);
     expect(cloudLightAt({ seedText: "monza|2024-09-01", tau: 50, cloud: 0.19 })).toBe(1);
     expect(cloudLightAt({ seedText: "monza|2024-09-01", tau: 50, cloud: 0.69, quality: "low" })).toBe(1);
@@ -375,13 +375,62 @@ describe("luces de lluvia de los coches", () => {
     expect(rainLightLevel({ year: 2012, rainMmH: 0 })).toBe(0);
   });
 
-  it("parpadea al recuperar energía solo con la pose que lo dice y en una era que lo tiene; y en el pit lane", () => {
+  it("parpadea al recuperar energía solo con la pose que lo dice y en una era que lo tiene; y con el limitador en su era", () => {
     const frames = (input) => Array.from({ length: 40 }, (_, k) => rainLightLevel({ ...input, tau: k / 40 }));
     const flash16 = frames({ year: 2016, compound: "soft", waterMm: 0, harvesting: true });
     expect(new Set(flash16).size).toBe(2);
     expect(frames({ year: 2012, compound: "soft", waterMm: 0, harvesting: true }).every((v) => v === 0)).toBe(true);
     expect(frames({ year: 2016, compound: "soft", waterMm: 0 }).every((v) => v === 0)).toBe(true);
-    expect(new Set(frames({ year: 2012, compound: "soft", waterMm: 0, inPitLimiter: true })).size).toBe(2);
+    // Review 3 (SRS §6): with the limiter only from carLights.pitLimiterFlash.fromYear, with a pit speed limit
+    // and in the engine's limited-zone phases; 2016 at Monza has 80 km/h (era-defaults.json pitLaneSpeed).
+    expect(new Set(frames({ year: 2016, compound: "soft", waterMm: 0, pitPhase: "LIMITER", pitLimitKmh: 80 })).size).toBe(2);
+  });
+
+  it("revisión 3: el limitador solo en su era, con límite de velocidad y en la fase del motor (nunca frenando en la entrada)", () => {
+    const frames = (input) => Array.from({ length: 40 }, (_, k) => rainLightLevel({ compound: "soft", waterMm: 0, ...input, tau: k / 40 }));
+    const flashes = (input) => new Set(frames(input)).size === 2;
+    const from = L.carLights.pitLimiterFlash.fromYear;
+    // The limit of the season from the engine's rules (era-defaults.json pitLaneSpeed): none before Monaco 1994.
+    expect(pitLimitKmhFor(1990, { circuitId: "monza" })).toBeNull();
+    expect(pitLimitKmhFor(2016, { circuitId: "monza" })).toBe(80);
+    expect(pitLimitKmhFor(2016, { circuitId: "monaco" })).toBe(60);
+    // In its era, every phase of the limited zone flashes; the entry road (braking for the line) and the exit do not.
+    L.carLights.pitLimiterFlash.phases.forEach((phase) => expect(flashes({ year: 2016, pitPhase: phase, pitLimitKmh: 80 })).toBe(true));
+    expect(flashes({ year: 2016, pitPhase: "ENTRY_ROAD", pitLimitKmh: 80 })).toBe(false);
+    expect(flashes({ year: 2016, pitPhase: "EXIT_ROAD", pitLimitKmh: 80 })).toBe(false);
+    expect(flashes({ year: 2016, pitPhase: null, pitLimitKmh: 80 })).toBe(false);
+    // Before the era of the limiter flash (a rain light, a speed limit, but no flash): never.
+    expect(flashes({ year: from - 1, pitPhase: "LIMITER", pitLimitKmh: pitLimitKmhFor(from - 1, { circuitId: "monza" }) })).toBe(false);
+    // A season without a pit speed limit has no limiter to flash with (engine phase LIMITER still exists).
+    expect(flashes({ year: 2016, pitPhase: "LIMITER", pitLimitKmh: null })).toBe(false);
+    // Every season from 1950: never a limiter flash in a year with no pit speed limit or before fromYear.
+    for (let year = 1950; year <= 2026; year += 1) {
+      const limit = pitLimitKmhFor(year, { circuitId: "monza" });
+      const on = flashes({ year, pitPhase: "LIMITER", pitLimitKmh: limit });
+      if (on) {
+        expect(year).toBeGreaterThanOrEqual(from);
+        expect(limit).toBeGreaterThan(0);
+      }
+    }
+    // The pose's phase: the worker trail's pitPhase, or stepRace's pit.phase.
+    expect(pitPhaseOf({ pitPhase: "LIMITER" })).toBe("LIMITER");
+    expect(pitPhaseOf({ pit: { phase: "BOX_APPROACH" } })).toBe("BOX_APPROACH");
+    expect(pitPhaseOf({ inPit: true })).toBeNull();
+  });
+
+  it("menor: la recuperación de energía es la señal instantánea del motor (rastro hv o energy.harvestKw), nunca un modo ERS", () => {
+    expect(harvestingOf({ harvesting: true })).toBe(true);
+    expect(harvestingOf({ energy: { harvestKw: 120 } })).toBe(true);
+    expect(harvestingOf({ energy: { harvestKw: 0 } })).toBe(false);
+    // The pose has no ersMode: a mode the engine does not send is not a signal.
+    expect(harvestingOf({ ersMode: "recharge" })).toBe(false);
+    expect(harvestingOf(null)).toBe(false);
+  });
+
+  it("menor: la regla de la era se cachea (sin búsqueda por fotograma)", () => {
+    expect(rainLightRuleFor(2016)).toBe(rainLightRuleFor(2016));
+    expect(rainLightRuleFor(2016).limiterFlash).toBe(true);
+    expect(rainLightRuleFor(1980).rainLight).toBe(false);
   });
 
   it("cada coche lleva su propio material de luz; un GLB recibe la suya en la cola", () => {

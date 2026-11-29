@@ -97,6 +97,9 @@ export const createRaceSession = () => {
       // RF-SIM-08 / RF-SIM-05 (engine/sim/aero.js): rear and front flap opening (0..100), read by raceClock.js wingsAt.
       wo: cars.map((car) => Math.round((car.wingOpen ?? 0) * 100)),
       fwo: cars.map((car) => Math.round((car.frontWingOpen ?? 0) * 100)),
+      // VIEW-19 (RF-SIM-05; three/lighting/carLights.js harvestingOf): 1 while the energy store harvests now
+      // (snapshot energy.harvestKw > 0), for the hybrid-era rain light; 0 without an energy system.
+      hv: cars.map((car) => (car.energy && car.energy.harvestKw > 0 ? 1 : 0)),
     };
   };
 

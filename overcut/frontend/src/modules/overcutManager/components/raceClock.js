@@ -418,6 +418,8 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
   const v = a.v && b.v ? a.v[index] + (b.v[index] - a.v[index]) * f : undefined;
   const near = f < 0.5 ? a : b;
   const sim = { v, pitPhase: near.ph ? near.ph[index] : null, pitStage: near.st ? near.st[index] : null, incident: near.inc ? near.inc[index] : null, ...driveAt(a, b, f, index, near), ...wingsAt(a, b, f, index) };
+  // VIEW-19: the engine's instantaneous harvest (trail `hv`, raceSession.js) for the rain light; absent in older trails.
+  if (near.hv) sim.harvesting = near.hv[index] === 1;
   if (inPit) {
     const lane = laneAt(circuit, d);
     if (lane) return { ...lane, progress, laps: done, inPit: true, lateral: 0, ...sim };

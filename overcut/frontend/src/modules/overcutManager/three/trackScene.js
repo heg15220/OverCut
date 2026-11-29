@@ -24,6 +24,7 @@ import { enableWetSurface, fillRacingLine, wetAttributes, wetLookFor } from "./r
 import { rainHazeOf } from "./rain/hookup";
 import { hazeColourFor } from "./sky";
 import { START_GANTRY, gantryLightOffsets, gantryShareOf } from "./cameras";
+import { applyRigAir, applyRigLights } from "./lighting/applyLights";
 
 const STREET = new Set(["monaco", "marina_bay", "baku", "detroit", "dallas", "phoenix", "adelaide", "long_beach", "valencia", "jeddah", "vegas", "las_vegas", "pedralbes", "monsanto", "boavista", "pescara", "montjuic", "miami"]);
 
@@ -467,26 +468,15 @@ export const buildTrack = (circuit, { teams = [], street = null, year = 2020 } =
    * day/night fork. The rig's key light (the sun, or the floodlights when they are stronger) casts the
    * shadow; its fill is the other one. `dome`: the Preetham sky of sky.js is drawn (the painted dome steps
    * aside). `fogDensity`: the air (rain/fog.js with rain, else the look's haze). Sets the city lights.
+   * RNF-02 (review 1): only colours and intensities change (lighting/applyLights.js) - never a light's
+   * `visible` or `castShadow`, which would change the light count and recompile every material; the fog
+   * and the background are updated in place.
    */
   const applyRig = (state, rig, { dome = false, fogDensity = null, lookFog = null } = {}) => {
-    const fogColour = new THREE.Color(rig.fog.colour);
-    state.scene.background = dome ? null : fogColour.clone();
     const density = Number.isFinite(fogDensity) ? fogDensity : lookFog;
-    state.scene.fog = Number.isFinite(density) ? new THREE.FogExp2(fogColour, density) : new THREE.Fog(fogColour, 320, 2200);
+    applyRigAir(state.scene, rig.fog.colour, { dome, density });
     paintedSky.visible = !dome;
-    state.sun.color.set(rig.key.colour);
-    state.sun.intensity = rig.key.intensity;
-    state.sun.castShadow = rig.key.castShadow;
-    state.sun.shadow.intensity = rig.key.shadowOpacity;
-    state.sun.shadow.radius = rig.key.shadowRadius;
-    if (state.fill) {
-      state.fill.color.set(rig.fill.colour);
-      state.fill.intensity = rig.fill.intensity;
-      state.fill.visible = rig.fill.intensity > 0;
-    }
-    state.hemi.color.set(rig.hemi.sky);
-    state.hemi.groundColor.set(biome.sand && rig.dayWeight > 0.5 ? "#8a7550" : rig.hemi.ground);
-    state.hemi.intensity = rig.hemi.intensity;
+    applyRigLights(state, rig);
     state.scene.environmentIntensity = rig.env.intensity;
     const lights = city?.userData.cityLights;
     if (lights) lights.material.emissiveIntensity = lights.full * rig.cityLights;
@@ -513,8 +503,8 @@ export const buildTrack = (circuit, { teams = [], street = null, year = 2020 } =
     paintedSky.visible = !dome;
     state.sun.color.set(light.sunColour);
     state.sun.intensity = light.sunIntensity;
-    state.sun.castShadow = light.castShadow;
-    state.sun.shadow.intensity = light.shadowOpacity;
+    // RNF-02: castShadow stays as created (true); a sun that casts none fades its shadow instead.
+    state.sun.shadow.intensity = light.castShadow ? light.shadowOpacity : 0;
     state.sun.shadow.radius = light.shadowRadius;
     state.hemi.color.set(light.hemiSkyColour);
     state.hemi.groundColor.set(biome.sand ? "#8a7550" : light.hemiGroundColour);
