@@ -326,6 +326,8 @@ def build_car(job, force):
         length = CONFIG["cars"]["lengthBySeason"].get(str(job["season"]))
         lods = override.get("lods", CONFIG["cars"]["lods"])
         extra = ["--force-length"] if override.get("forceLength") else []
+        # noseFlip: modelo que la regla del alerón deja con el morro a +Z (revisado a ojo en las imágenes).
+        extra += ["--flip-nose"] if override.get("noseFlip") else []
         blender("normalize_car.py", source, work, job["id"], "--length", length, "--lods", ",".join(map(str, lods)), *extra,
                 logfile=work / f"{job['id']}.blender.log")
     info = json.loads(info_path.read_text(encoding="utf-8"))
@@ -619,6 +621,23 @@ def visor_rig():
     return ",".join(str(v) for v in (visor["mount"]["ahead"], visor["mount"]["up"], visor["aim"]["ahead"], visor["aim"]["up"], hfov))
 
 
+def eye_rig():
+    """The driver's eye from the measured wheel (data/balance/cameras.json driverEye.fromWheel) as
+    find_steering.py --eye wants it: metres behind, metres above the wheel's centre."""
+    cameras = json.loads((FRONTEND_DATA / "balance" / "cameras.json").read_text(encoding="utf-8"))
+    eye = cameras["driverEye"]["fromWheel"]
+    return f"{eye['behindM']},{eye['aboveM']}"
+
+
+def screen_rig(season):
+    """The screen's size on the wheel in `season` (three/wheelDisplay.js wheelLayoutFor: the era's row size, else
+    wheelDisplay.size) and wheelDisplay.onRim, so find_steering.py places it as the game does."""
+    display = json.loads((FRONTEND_DATA / "balance" / "cameras.json").read_text(encoding="utf-8"))["wheelDisplay"]
+    row = next((r for r in display.get("byEra", []) if r["from"] <= season <= r["to"]), None)
+    size = (row or {}).get("size") or display["size"]
+    return size, f"{display['onRim']['liftM']},{display['onRim']['widthShare']}"
+
+
 def stage_steering(only, renders=None):
     """Volante de cada coche procesado (RF-3D-05, CAM-C4 VIEW-15): blender/find_steering.py sobre los LOD0 de
     .cache/out/cars y, con --renders, imágenes de revisión (vista del piloto, corte lateral, cámara Visor).
@@ -632,14 +651,19 @@ def stage_steering(only, renders=None):
             continue
         info = json.loads(info_path.read_text(encoding="utf-8"))
         head = heads[str(job["season"])]
-        args += [lod0, "--wheelbase", f"{job['id']}={info['wheelbaseM']}", "--head", f"{job['id']}={head[0]},{head[1]}"]
+        size, on_rim = screen_rig(job["season"])
+        args += [lod0, "--wheelbase", f"{job['id']}={info['wheelbaseM']}", "--head", f"{job['id']}={head[0]},{head[1]}",
+                 "--plate", f"{job['id']}={size[0]},{size[1]}", "--on-rim", on_rim]
     if not args:
         return []
     STEERING.mkdir(parents=True, exist_ok=True)
     raw_path = STEERING / "steering.raw.json"
     part = STEERING / "steering.part.json"
     extra = ["--renders", renders] if renders else []
-    blender("find_steering.py", part, *args, "--visor", visor_rig(), *extra, logfile=STEERING / "steering.blender.log")
+    # The arguments go in a file: 157 cars with their wheelbase, head and screen pass Windows' 32k command line.
+    arg_file = STEERING / "steering.args.txt"
+    arg_file.write_text("\n".join(map(str, [*args, "--visor", visor_rig(), "--eye", eye_rig(), *extra])) + "\n", encoding="utf-8")
+    blender("find_steering.py", part, f"@{arg_file}", logfile=STEERING / "steering.blender.log")
     raw = json.loads(raw_path.read_text(encoding="utf-8")) if raw_path.exists() and only else {}
     raw.update(json.loads(part.read_text(encoding="utf-8")))
     raw_path.write_text(json.dumps(raw, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -650,8 +674,8 @@ def stage_steering(only, renders=None):
 
 def steering_confidence(row):
     """high: found by name with a whole rim and the screen spot on its surface; medium: by geometry; low: a
-    partial rim or no surface under the screen spot."""
-    if not row["screen"]["onSurface"] or row["rimM"][0] < 0.2:
+    partial rim, only the model's screen (method lcd, no rim) or no surface under the screen spot."""
+    if row["method"] == "lcd" or not row["screen"]["onSurface"] or row["rimM"][0] < 0.2:
         return "low"
     return "medium" if row["method"] == "geometry" else "high"
 
@@ -671,16 +695,19 @@ def write_steering(raw):
             continue
         entry = {
             "status": "measured", "method": row["method"], "confidence": note.get("confidence") or steering_confidence(row),
-            "centre": row["centre"], "normal": row["normal"], "up": row["up"], "rimM": row["rimM"],
+            "centre": row["centre"], "normal": row["normal"], "up": row["up"],
             "screen": row["screen"]["centre"],
         }
+        # Method lcd: only the model's screen was found, never reported as the rim (lcdM carries its size).
+        if row.get("rimM"):
+            entry["rimM"] = row["rimM"]
         if row.get("lcd"):
             entry["lcdM"] = row["lcd"]["sizeM"]
         if note.get("note"):
             entry["note"] = note["note"]
         cars[ident] = entry
     data = {
-        "$comment": "GENERADO por tools/assets/build_assets.py steering (blender/find_steering.py): no editar a mano; las correcciones van en tools/assets/assets.config.json steering.review. RF-3D-05, CAM-C4 VIEW-15. Marco del GLB normalizado (metros, Y arriba, morro a -Z, origen en el eje trasero a nivel del suelo, como metrics.wheelHubs de manager-assets.json). centre: centro del aro; normal: hacia el piloto; up: arriba en el plano del volante; rimM: [ancho, alto] del aro; screen: punto de la superficie del volante, arriba en el centro (o la pantalla del propio modelo, lcdM), donde three/assets/assetCar.js pone la pantalla. status fallback: sin medida (reason); assetCar.js usa entonces cameras.json wheelDisplay.assetOffset.",
+        "$comment": "GENERADO por tools/assets/build_assets.py steering (blender/find_steering.py): no editar a mano; las correcciones van en tools/assets/assets.config.json steering.review. RF-3D-05, CAM-C4 VIEW-15. Marco del GLB normalizado (metros, Y arriba, morro a -Z, origen en el eje trasero a nivel del suelo, como metrics.wheelHubs de manager-assets.json). centre: centro del aro; normal: hacia el piloto; up: arriba en el plano del volante; rimM: [ancho, alto] del aro (no está con method lcd: solo se encontró la pantalla del modelo, lcdM, no el aro); screen: punto de la superficie del volante, arriba en el centro (o la pantalla del propio modelo, lcdM), donde three/assets/assetCar.js pone la pantalla. status fallback: sin medida (reason); assetCar.js usa entonces cameras.json wheelDisplay.assetOffset.",
         "version": 1,
         "reviewedOn": cfg.get("reviewedOn"),
         "reviewNote": cfg.get("reviewNote"),
@@ -692,13 +719,16 @@ def write_steering(raw):
     log(f"volantes: {measured} medidos, {len(cars) - measured} sin medida -> {target.relative_to(ROOT)}")
 
 
-def stage_manifest():
+def stage_manifest(only=None):
+    """manager-assets.json. With --only (a car id, team or season) only those cars' entries are rebuilt from this
+    checkout's .cache/out and public dir; every other car, the circuits and the engine splines stay as they are
+    (a single re-normalised car, e.g. cars.overrides noseFlip, without the 6 GB of every processed GLB)."""
     copy_transcoder()
     car_risk, circuit_risk = load_provenance()
     chassis = chassis_names()
     curated = json.loads(CURATED.read_text(encoding="utf-8"))
     cars, circuits, engine = [], [], {}
-    for job in car_jobs(None):
+    for job in car_jobs(only):
         info_path = OUT / "cars" / f"{job['id']}.json"
         lods = [PUBLIC / "cars" / str(job["season"]) / f"{job['id']}.lod{k}.glb" for k in range(len(CONFIG["cars"]["lods"]))]
         if not info_path.exists() or not all(p.exists() for p in lods):
@@ -723,7 +753,12 @@ def stage_manifest():
             "riskRipped": None,
             **car_risk.get((job["season"], job["teamRef"]), {}),
         })
-    for item in CONFIG["circuits"]:
+    if only:
+        previous = json.loads((ROOT / CONFIG["manifest"]).read_text(encoding="utf-8"))
+        rebuilt = {(c["season"], c["teamRef"]) for c in cars}
+        cars += [c for c in previous["cars"] if (c["season"], c["teamRef"]) not in rebuilt]
+        circuits = previous["circuits"]
+    for item in ([] if only else CONFIG["circuits"]):
         sid = item["splineId"]
         aligned = CACHE / "splines" / f"{sid}.json"
         glb = PUBLIC / "circuits" / f"{sid}.glb"
@@ -766,7 +801,8 @@ def stage_manifest():
         "circuits": sorted(circuits, key=lambda c: (c["circuitRef"], c["validFrom"])),
     }
     (ROOT / CONFIG["manifest"]).write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    write_engine_splines(engine)
+    if not only:
+        write_engine_splines(engine)
     log(f"manifiesto: {len(cars)} coches, {len(circuits)} circuitos, hash {digest}")
 
 
@@ -787,7 +823,7 @@ def main():
     if "steering" in stages:
         failures += stage_steering(only, renders)
     if "manifest" in stages:
-        stage_manifest()
+        stage_manifest(only)
     elif "splines" in stages:
         stage_splines()
     if failures:

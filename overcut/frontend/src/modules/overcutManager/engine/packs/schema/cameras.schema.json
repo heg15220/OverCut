@@ -3,7 +3,7 @@
   "$comment": "RNF-07: esquema de data/balance/cameras.json (cámaras que viajan con el coche, RF-3D-04, RF-3D-05, SRS 6.2). Lo comprueba three/cameras.test.js. CAM-C1 (F1M24-CHINA §3.2): campos de visión horizontales (hfovDeg, número o por eras), aim por horizonShare, refAspect, helicóptero por elevación y cuota de cuadro, y los contratos de la ola 1 shake.hf/bob/head y wheelDisplay.byEra. CAM-C2 (VIEW-04): shakeModel, shake.fullSpeedMs y en hf/bob/head los ejes, kerbGain, roughGain y driftHz.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "refAspect", "horizonReachM", "sources", "shakeModel", "onboard", "follow", "wheelDisplay"],
+  "required": ["version", "refAspect", "horizonReachM", "sources", "shakeModel", "onboard", "follow", "wheelDisplay", "driverEye"],
   "definitions": {
     "num": {"type": "number"},
     "positive": {"type": "number", "exclusiveMinimum": 0},
@@ -97,6 +97,11 @@
           }
         },
         "replayOnly": {"type": "boolean"},
+        "eyeMount": {
+          "$comment": "Cámara del ojo del piloto (RF-3D-04, RF-3D-05): en un coche GLB con volante medido el montaje es el ojo (driverEye, three/assets/steering.js driverEyeOf) más este desplazamiento en lugar de la cabeza del coche procedural más mount.",
+          "type": "object", "additionalProperties": false, "required": ["ahead", "up"],
+          "properties": {"ahead": {"type": "number", "minimum": -0.5, "maximum": 0.5}, "up": {"type": "number", "minimum": -0.3, "maximum": 0.5}}
+        },
         "status": {"$ref": "#/definitions/status"},
         "source": {"$ref": "#/definitions/text"}
       }
@@ -217,6 +222,18 @@
             }
           }
         }
+      }
+    },
+    "driverEye": {
+      "type": "object", "additionalProperties": false, "required": ["fromWheel", "status", "source"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "fromWheel": {
+          "type": "object", "additionalProperties": false, "required": ["behindM", "aboveM"],
+          "properties": {"behindM": {"type": "number", "minimum": 0.25, "maximum": 0.8}, "aboveM": {"type": "number", "minimum": 0, "maximum": 0.35}}
+        },
+        "status": {"$ref": "#/definitions/status"},
+        "source": {"$ref": "#/definitions/text"}
       }
     },
     "wheelDisplay": {

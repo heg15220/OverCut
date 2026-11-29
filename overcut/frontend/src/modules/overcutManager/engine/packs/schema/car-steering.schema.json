@@ -18,10 +18,14 @@
     "measured": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "method", "confidence", "centre", "normal", "up", "rimM", "screen"],
+      "required": ["status", "method", "confidence", "centre", "normal", "up", "screen"],
+      "$comment": "method lcd: solo se encontró la pantalla del modelo (lcdM), no el aro: sin rimM. Los demás métodos miden el aro (rimM obligatorio).",
+      "if": {"properties": {"method": {"const": "lcd"}}},
+      "then": {"required": ["lcdM"], "properties": {"rimM": false}},
+      "else": {"required": ["rimM"]},
       "properties": {
         "status": {"const": "measured"},
-        "method": {"enum": ["names", "names+geometry", "geometry"]},
+        "method": {"enum": ["names", "names+geometry", "geometry", "lcd"]},
         "confidence": {"enum": ["high", "medium", "low"]},
         "centre": {"$ref": "#/definitions/point"},
         "normal": {"$ref": "#/definitions/vec"},

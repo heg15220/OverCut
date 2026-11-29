@@ -5,8 +5,14 @@
  * blender/find_steering.py): per car (`<season>-<teamRef>`), the wheel measured in the normalised GLB frame
  * (metres, Y up, nose to -Z, origin on the rear axle at ground level) - centre, normal towards the driver,
  * in-plane up, rim size - and `screen`, the spot on the wheel's own surface, top-centre (or the model's own
- * screen), where the display belongs. Cars the pipeline could not measure carry `status: "fallback"` and a
- * reason; three/assets/assetCar.js then keeps the single global wheelDisplay.assetOffset.
+ * screen), where the display belongs. A car whose model names only its screen and has no rim around it
+ * (`method: "lcd"`, the 1994 Ferrari) carries the screen's size in `lcdM` and no `rimM`. Cars the pipeline could
+ * not measure carry `status: "fallback"` and a reason; three/assets/assetCar.js then keeps the single global
+ * wheelDisplay.assetOffset.
+ *
+ * The driver's eye (RF-3D-04; cameras.json driverEye): on a car with a measured rim, `driverEyeOf` puts it
+ * behind and above the wheel's centre, and the driver-eye onboards (onboard[].eyeMount: Visor, high cockpit)
+ * ride there instead of at the procedural era head.
  *
  * The car object three/assets/assetCar.js builds faces +X with its origin mid-wheelbase (levelFrom turns the
  * GLB by -90 deg about Y and shifts it back half the wheelbase), so a GLB point (x, y, z) is the car point
@@ -18,6 +24,7 @@ import cameraData from "../../data/balance/cameras.json";
 
 export const STEERING = steeringData;
 const ON_RIM = cameraData.wheelDisplay.onRim;
+const EYE_FROM_WHEEL = cameraData.driverEye.fromWheel;
 
 /** The id the pipeline gives a car: `<season>-<teamRef>` (the stem of its GLB files). */
 export const steeringIdOf = (asset) => (asset ? `${asset.season}-${asset.teamRef}` : null);
@@ -43,7 +50,8 @@ const unit = (v) => {
  * Where the display sits on a measured wheel, in the car object's frame: centred on the wheel's screen spot,
  * `onRim.liftM` in front of the surface towards the driver (no z-fighting with the model's own screen),
  * facing the driver along the wheel's normal, upright in the wheel's plane, and as wide as the era's screen
- * but never wider than `onRim.widthShare` of the rim (same aspect as the era's screen).
+ * but never wider than `onRim.widthShare` of the rim (same aspect as the era's screen). On the model's own
+ * screen (`lcdM`) it fills that screen instead, with the era's aspect: the model's LCD is the screen.
  * Returns { position, normal, up, size } or null without a measurement.
  */
 export const wheelScreenPose = (steering, wheelbaseM, layoutSize, onRim = ON_RIM) => {
@@ -52,6 +60,22 @@ export const wheelScreenPose = (steering, wheelbaseM, layoutSize, onRim = ON_RIM
   const up = unit(glbDirToCar(steering.up));
   const at = glbPointToCar(steering.screen, wheelbaseM);
   const position = at.map((value, k) => value + normal[k] * onRim.liftM);
-  const width = Math.min(layoutSize[0], steering.rimM[0] * onRim.widthShare);
-  return { position, normal, up, size: [width, (width * layoutSize[1]) / layoutSize[0]] };
+  const aspect = layoutSize[0] / layoutSize[1];
+  const lcd = Array.isArray(steering.lcdM) ? steering.lcdM : null;
+  const width = lcd ? Math.min(lcd[0], lcd[1] * aspect) : Math.min(layoutSize[0], steering.rimM[0] * onRim.widthShare);
+  return { position, normal, up, size: [width, width / aspect] };
+};
+
+/**
+ * The driver's eye of a GLB car with a measured rim, in the car object's frame as [ahead, up, side] (metres;
+ * the procedural spec.head's [ahead, up] plus the side): `fromWheel.behindM` behind and `fromWheel.aboveM`
+ * above the wheel's centre, on the wheel's side line (a wheel modelled off the centreline keeps the driver
+ * behind it). Null without a measured rim (no entry, a fallback, or only the model's screen: method "lcd").
+ * tools/assets/blender/find_steering.py eye_of does the same in the GLB frame for the review renders.
+ */
+export const driverEyeOf = (steering, wheelbaseM, fromWheel = EYE_FROM_WHEEL) => {
+  if (!steering || !Array.isArray(steering.centre) || !Array.isArray(steering.rimM)) return null;
+  const [x, y, z] = steering.centre;
+  const at = glbPointToCar([x, y + fromWheel.aboveM, z + fromWheel.behindM], wheelbaseM);
+  return [at[0], at[1], at[2]];
 };

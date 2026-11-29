@@ -8,10 +8,10 @@
     "$comment": "Volante de cada coche GLB (build_assets.py steering, blender/find_steering.py; RF-3D-05, CAM-C4 VIEW-15). review: por id <temporada>-<teamRef>, reject (motivo: queda sin medida y assetCar.js usa wheelDisplay.assetOffset), confidence (sustituye la calculada) o note.",
     "data": "overcut/frontend/src/modules/overcutManager/data/car-steering.json",
     "reviewedOn": "2026-11-29",
-    "reviewNote": "Revisados a ojo los 157 coches con tres imágenes por coche (build_assets.py steering --renders): vista desde detrás del volante con la pantalla en verde, corte lateral |x| < 0,2 m con el centro del aro, la pantalla y la cámara Visor, y la propia cámara Visor del juego con la pantalla antigua (assetOffset) en amarillo.",
+    "reviewNote": "Revisados a ojo los 157 coches con tres imágenes por coche (build_assets.py steering --renders): vista desde detrás del volante con la pantalla en verde, corte lateral |x| < 0,2 m con el centro del aro, la pantalla y la cámara Visor, y la propia cámara Visor del juego con la pantalla antigua (assetOffset) en amarillo. 2026-11-29 (segunda revisión): inclinación por las caras del volante que miran adelante o atrás (las de arriba y abajo de aro, empuñaduras y levas la torcían hasta -37°), pantalla del modelo sola (1994 Ferrari) como method lcd sin rimM, el ojo del piloto detrás del volante (cameras.json driverEye) con la cámara Visor desde él y corte del volante por su centro (.wheel.png); comprobado en todos que el ojo ve la pantalla sin malla delante (screenOccluded 0).",
     "review": {
-      "1986-benetton": {"reject": "Modelo con el morro a +Z (al revés): el volante B186_SWHEEL y su columna quedan detrás de la cabeza del piloto, junto al eje trasero, y la cámara Visor cae dentro de la carrocería. Hay que girar el GLB en normalize_car.py antes de medirlo."},
-      "1997-mclaren": {"reject": "Cabina sin volante modelado en su sitio (solo un plano WHEELBACK junto al eje trasero) y la cámara Visor cae dentro de la carrocería: la cabina del modelo no está donde la cabeza del coche procedural."},
+      "1986-benetton": {"note": "2026-11-29: el GLB salía con el morro a +Z; normalize_car.py le da la vuelta (cars.overrides noseFlip) y el volante B186_SWHEEL queda delante del piloto."},
+      "1997-mclaren": {"note": "2026-11-29: el GLB salía con el morro a +Z (cars.overrides noseFlip); girado, el volante está en la cabina. Solo su placa trasera se llama WHEELBACK: la pantalla va sobre la cara del volante que tiene delante (FRONT_MARGIN_M)."},
       "2023-ferrari": {"reject": "El modelo no tiene volante ni interior de cabina (cubeta vacía bajo el halo)."},
       "2025-mclaren": {"reject": "Concepto del autor sin volante (solo halo y reposacabezas en la cabina)."},
       "1999-arrows": {"note": "El volante del modelo está desplazado 12 cm a la derecha del eje del coche; la pantalla va sobre él."},
@@ -108,6 +108,14 @@
       "2026": 5.3
     },
     "overrides": {
+      "1986-benetton": {
+        "noseFlip": true,
+        "note": "2026-11-29 (RF-3D-05): la regla del alerón (el punto más alto es el alerón trasero) lo dejaba con el morro a +Z; el punto alto es la toma de aire y el arco: se le da la vuelta"
+      },
+      "1997-mclaren": {
+        "noseFlip": true,
+        "note": "2026-11-29 (RF-3D-05): igual que el Benetton de 1986, salía con el morro a +Z (la cabina quedaba detrás de la toma de aire, junto al eje 'trasero'): se le da la vuelta"
+      },
       "1988-mclaren": {
         "lods": [
           0.3,

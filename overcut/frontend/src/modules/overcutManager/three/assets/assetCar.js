@@ -37,7 +37,7 @@ import { loadGltf } from "./loader";
 import { anisotropyFor } from "../studio";
 import { attachWheelDisplay } from "../carModel";
 import { WHEEL_DISPLAY, wheelLayoutFor } from "../wheelDisplay";
-import { steeringOf, wheelScreenPose } from "./steering";
+import { driverEyeOf, steeringOf, wheelScreenPose } from "./steering";
 
 /** A heavier level is requested a little before it is needed, so it is usually there when it shows. */
 export const UPGRADE_MARGIN = 1.15;
@@ -143,9 +143,17 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
   // The steering-wheel screen on the real car too (CAM-C4 VIEW-15, three/carModel.js): on the model's own
   // wheel as the asset pipeline measured it (data/car-steering.json, three/assets/steering.js); a car without
   // a measurement keeps the single global offset from the era's head (wheelDisplay.assetOffset).
+  // `userData.wheelScreen` is that GLB pose; it is only drawn once the GLB shows (swapIn): until then (or if
+  // the GLB never arrives) the screen is the placeholder's own, on the procedural wheel it goes with (RF-3D-05).
   const layout = wheelLayoutFor(year);
-  const screenPose = layout ? wheelScreenPose(steeringOf(asset), half * 2, layout.size || WHEEL_DISPLAY.size) : null;
+  const steering = steeringOf(asset);
+  const screenPose = layout ? wheelScreenPose(steering, half * 2, layout.size || WHEEL_DISPLAY.size) : null;
   attachWheelDisplay(car, { ...spec, ...car.userData.spec, year }, WHEEL_DISPLAY.assetOffset || WHEEL_DISPLAY.offset, screenPose);
+  const glbDisplay = car.userData.setDisplay;
+  if (glbDisplay) car.userData.setDisplay = (frame) => (lod.visible ? glbDisplay(frame) : placeholder.userData.setDisplay?.(frame));
+  // The driver's eye on the measured wheel (RF-3D-04; cameras.json driverEye): the driver-eye onboards ride
+  // there once the GLB shows; before, the procedural head of the placeholder (spec.head).
+  const driverEye = driverEyeOf(steering, half * 2);
   car.userData.asset = asset;
   // How many levels have arrived: a close-up re-bakes its contact shadow when this changes.
   car.userData.loaded = 0;
@@ -181,6 +189,7 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
     if (lod.visible) return;
     lod.visible = true;
     placeholder.visible = false;
+    if (driverEye) car.userData.spec.driverEye = driverEye;
     car.userData.wheels = proxies;
     car.userData.setCompound = () => {};
   };

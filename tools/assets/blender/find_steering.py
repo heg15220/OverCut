@@ -2,20 +2,25 @@
 
 Uso:
   blender -b --python find_steering.py -- <salida.json> <coche.lod0.glb> [<coche.lod0.glb> ...]
+  blender -b --python find_steering.py -- <salida.json> @<fichero con el resto de argumentos, uno por línea>
       [--renders <carpeta>] [--wheelbase <id>=<m> ...] [--head <id>=<adelante>,<alto> ...]
-      [--visor <adelante>,<alto>,<mira adelante>,<mira alto>,<campo horizontal>]
+      [--visor <adelante>,<alto>,<mira adelante>,<mira alto>,<campo horizontal>] [--eye <detrás>,<encima>]
+      [--on-rim <liftM>,<widthShare>] [--plate <id>=<ancho>,<alto> ...]
 
 Busca el volante en el marco del GLB normalizado (metros, Y arriba, morro a -Z, origen en el eje trasero a nivel
 del suelo; el mismo que `metrics.wheelHubs`) y escribe, por coche:
 
   centre   centro del aro [x, y, z]
-  normal   dirección hacia la que mira la cara del volante (hacia el piloto: +Z, sin guiñada, inclinada hacia
-           arriba entre -10° y 45°)
+  normal   dirección hacia la que mira la cara del volante (hacia el piloto: +Z, sin guiñada, inclinada entre
+           -30° (cara mirando hacia abajo, arriba del aro hacia el piloto) y 45° (hacia arriba); TILT_RANGE)
   up       eje "arriba" en el plano del volante
-  rimM     [ancho, alto] del aro; slabM [atrás, cara] su fondo a lo largo de la normal desde el centro
+  rimM     [ancho, alto] del aro; slabM [atrás, cara] su fondo a lo largo de la normal desde el centro (no está
+           con method "lcd": entonces solo se encontró la pantalla del modelo, no el aro)
   lcd      centro y tamaño de la pantalla del modelo, si tiene un material de pantalla de tamaño creíble en el aro
   screen   { centre, onSurface }: dónde va la pantalla, en la superficie del volante arriba en el centro
-  method   "names", "names+geometry", "geometry" o "none" (sin volante encontrado: motivo en `reason`)
+  method   "names", "names+geometry", "geometry", "lcd" (lo nombrado es solo la pantalla del modelo y no hay aro
+           por geometría alrededor: centre, normal y up son los de la pantalla, sin rimM) o "none" (sin volante
+           encontrado: motivo en `reason`)
 
 Método por nombre: triángulos cuyo material u objeto se llama como un volante (steer, wheel, stwhl, sw_, volante,
 lcd...) dentro de la caja de la cabina (|x| < 0,3 m, sobre el suelo, entre ejes) y delante de la cabeza del coche
@@ -29,6 +34,19 @@ Con --renders deja tres imágenes por coche: la vista desde detrás del volante 
 un corte lateral (solo |x| < 0,2 m) y la cámara Visor del juego (--visor) con la pantalla donde la ponía el
 desplazamiento global wheelDisplay.assetOffset (amarillo); en el resultado, `_side` da los puntos del corte
 (centro del aro, pantalla, cámara Visor, pantalla antigua) para marcarlos sobre la imagen.
+
+Con --eye (cameras.json driverEye.fromWheel, que pasa build_assets.py) calcula además el ojo del piloto del coche
+medido, `eye`: detrás y encima del centro del volante en el marco del GLB (el mismo cálculo que
+three/assets/steering.js driverEyeOf), con `eyeClearM` (distancia a la malla más cercana por rayos en 26
+direcciones) y `eyeOpenShare` (parte de los rayos hacia delante y arriba que salen libres: ~0 si el ojo cae dentro
+de la carrocería), `eyeSeesScreen` (el rayo del ojo a la pantalla llega a ella sin tocar antes la malla) y
+`eyeSeesRoad` (el rayo hacia el punto de mira de la cámara Visor sale libre del coche). La cámara Visor de las
+imágenes sale entonces de ese ojo (`.visor.png`) y la antigua, de la cabeza del coche procedural (`.visorHead.png`).
+
+Con --on-rim (cameras.json wheelDisplay.onRim) y --plate (tamaño de la pantalla de la era de cada coche) coloca la
+pantalla como three/assets/steering.js wheelScreenPose y comprueba que no se mete en la malla: `screenOccluded` es
+la parte de una rejilla de 5x3 puntos de la pantalla con malla delante (hacia el piloto) a menos de
+OCCLUDE_REACH_M; `.wheel.png` es un corte lateral del volante por su centro con la pantalla (verde).
 """
 
 import math
@@ -53,16 +71,31 @@ COCKPIT_HALF_X = 0.30
 # Visor onboard for the renders: ahead and up from the head, aim ahead and height, horizontal FOV (deg).
 # build_assets.py passes data/balance/cameras.json onboard "visor"; these are only the defaults.
 VISOR = [0.08, 0.02, 30.0, 0.55, 114.19]
+# Driver's eye from the measured wheel: metres behind (+Z of the GLB) and above its centre (--eye).
+EYE = None
+# The screen on the wheel as the game places it (--on-rim liftM,widthShare; --plate per car: the era's size).
+ON_RIM = None
+PLATES = {}
 
 
 def parse():
     args = script_args()
+    if len(args) == 2 and args[1].startswith("@"):
+        # <salida.json> @<fichero>: the rest of the arguments, one per line (157 cars pass Windows' 32k command line).
+        with open(args[1][1:], encoding="utf-8") as handle:
+            args = [args[0]] + [line.rstrip("\n") for line in handle if line.strip()]
     out, files, renders, wheelbase, head = args[0], [], None, {}, {}
-    global VISOR
+    global VISOR, EYE, ON_RIM
     i = 1
     while i < len(args):
         if args[i] == "--renders":
             renders = args[i + 1]; i += 2
+        elif args[i] == "--on-rim":
+            ON_RIM = [float(v) for v in args[i + 1].split(",")]; i += 2
+        elif args[i] == "--plate":
+            key, value = args[i + 1].split("="); PLATES[key] = [float(v) for v in value.split(",")]; i += 2
+        elif args[i] == "--eye":
+            EYE = [float(v) for v in args[i + 1].split(",")]; i += 2
         elif args[i] == "--visor":
             VISOR = [float(v) for v in args[i + 1].split(",")]; i += 2
         elif args[i] == "--wheelbase":
@@ -129,6 +162,10 @@ def weighted_median(values, weights):
     return values[order][np.searchsorted(cum, cum[-1] / 2)]
 
 
+# Triangles that count for the facing of a wheel: those looking fore or aft at least this much (cos 45.6 deg).
+FACE_MIN_Z = 0.7
+
+
 def plane_of(c, area, normal, keep):
     """Centre, facing normal (towards +Z, the driver), in-plane up and size of a cluster of triangles."""
     pts = c[keep].reshape(-1, 3)
@@ -144,7 +181,15 @@ def plane_of(c, area, normal, keep):
     pca = vecs[:, 0]
     if pca[2] < 0:
         pca = -pca
-    facing = mean / np.linalg.norm(mean) if np.linalg.norm(mean) > 1e-9 else pca
+    # The plate's own faces: only the triangles that look fore or aft (|n_z| >= FACE_MIN_Z). The tops and
+    # bottoms of the rim, the grips and the paddles look up or down with a sign that depends on a tiny z: in
+    # the plain mean they tilted six wheels by -11 to -37 deg that their side sections show upright.
+    fore_aft = np.abs(n[:, 2]) >= FACE_MIN_Z
+    faces = (n[fore_aft] * sign[fore_aft, None] * a[fore_aft, None]).sum(axis=0)
+    if np.linalg.norm(faces) > 1e-9:
+        facing = faces / np.linalg.norm(faces)
+    else:
+        facing = mean / np.linalg.norm(mean) if np.linalg.norm(mean) > 1e-9 else pca
     # A steering wheel faces the driver square on the car's centre plane (no yaw: the cars are symmetric),
     # tilted back within TILT_RANGE; a cluster's stray normals (grips, paddles) only move the tilt.
     tilt = math.degrees(math.atan2(facing[1], max(1e-6, facing[2]))) if facing[2] > 0.2 else 15.0
@@ -190,8 +235,11 @@ RIM_ASPECT = 0.4
 # A named cluster narrower than this is only part of the wheel (its screen, its hub or a dashboard): the
 # geometric rim around it is preferred when there is one.
 NAMED_MIN_WIDTH = 0.2
-# Facing of the wheel: tilted back (top towards the nose) between these angles from the vertical (deg).
-TILT_RANGE = (-10.0, 45.0)
+# Facing of the wheel: tilted from the vertical between these angles (deg; positive = top towards the nose, the
+# face looking up at the driver; negative = top towards the driver). -30: the 2026-11-29 review measured -14 to
+# -25 deg on six cars (1997 Benetton, 2005 and 2018 Renault, 2021 and 2025 Red Bull, 2023 Mercedes) that the old
+# -10 clamped; no car measures below -30.
+TILT_RANGE = (-30.0, 45.0)
 # A screen material is taken as the wheel's screen only with a plausible size (m): wider than tall.
 LCD_WIDTH = (0.04, 0.17)
 LCD_HEIGHT = (0.012, 0.09)
@@ -283,6 +331,10 @@ def measure(path, wheelbase, head):
                         keep = rim
                         method = "names+geometry"
                         result["materials"] = sorted(set(s.split("|")[0] for s in names[keep]))[:12]
+                if method == "names" and all(SCREEN.search(s.split("|")[0]) for s in names[keep]):
+                    # Only the model's screen by name and no rim around it (1994 Ferrari, INT_LCD): the screen is
+                    # not the rim, so its size is never reported as rimM.
+                    method = "lcd"
     if method is None:
         keep = geometry_wheel(c, inbox, head_z, head_y, area, normal)
         if keep is not None:
@@ -295,7 +347,7 @@ def measure(path, wheelbase, head):
         else:
             reason = "sin volante reconocible en la cabina (ni por nombre ni por geometría)"
         result.update({"method": "none", "reason": reason})
-        return result, None
+        return result, None, c
     ctr, facing, up, width, height, depth = plane_of(c, area, normal, keep)
     along = (c[keep].reshape(-1, 3) - ctr) @ facing
     result.update({
@@ -303,11 +355,15 @@ def measure(path, wheelbase, head):
         "centre": [round(float(v), 4) for v in ctr],
         "normal": [round(float(v), 4) for v in facing],
         "up": [round(float(v), 4) for v in up],
-        "rimM": [round(width, 3), round(height, 3)],
         # The wheel's extent along its normal from the centre: [back, face] (the face is the driver's side).
         "slabM": [round(float(np.percentile(along, 2)), 4), round(float(np.percentile(along, 98)), 4)],
         "areaM2": round(float(area[keep].sum()), 4),
     })
+    if method != "lcd":
+        result["rimM"] = [round(width, 3), round(height, 3)]
+    else:
+        # The screen's own outline stands in for the rim only to accept it as the screen below.
+        width, height = width + 0.02, height + 0.02
     screen = (keep | screen_pool) & np.array([bool(SCREEN.search(s.split("|")[0])) for s in names])
     if area[screen].sum() > 2e-4:
         pts = c[screen].reshape(-1, 3)
@@ -330,7 +386,7 @@ def measure(path, wheelbase, head):
         else:
             result["lcdOffWheel"] = lcd
     near = np.all(np.abs(centre - ctr) < 0.45, axis=1)
-    return result, c[near]
+    return result, c[near], c
 
 
 # ------------------------------------------------------------------ renders
@@ -424,12 +480,16 @@ PROBE_SHARES = (TOP_SHARE, 0.12, 0.0)
 
 
 SLAB_MARGIN_M = 0.03
+# A hit up to this far in front of the named slab (towards the driver) is still the wheel: the face of a wheel
+# whose name only covers its back plate (the 1997 McLaren's WHEELBACK). Mesh in front of a wheel's top centre
+# that close can only be the wheel itself.
+FRONT_MARGIN_M = 0.08
 
 
 def surface_point(result, near_tris):
     """The wheel's surface seen from the driver at the screen spot: a ray from behind along -normal on everything
-    near the wheel, kept only when the hit lies in the wheel's own slab (between its back and its face, plus a
-    margin): a ray through an open rim that lands on the dashboard behind, or on the cockpit edge in front, is
+    near the wheel, kept only when the hit lies in the wheel's own slab (between its back and its face, plus
+    SLAB_MARGIN_M behind and FRONT_MARGIN_M in front): a ray through an open rim that lands on the dashboard behind, or on the cockpit edge in front, is
     refused and the next spot down is tried."""
     normal = np.array(result["normal"])
     up = np.array(result["up"])
@@ -440,7 +500,10 @@ def surface_point(result, near_tris):
     named = result.get("named")
     if named:
         aims += [np.array(named["centre"]) + up * named["heightM"] * share for share in PROBE_SHARES]
-    aims += [centre + up * result["rimM"][1] * share for share in PROBE_SHARES]
+    if result.get("rimM"):
+        aims += [centre + up * result["rimM"][1] * share for share in PROBE_SHARES]
+    else:
+        aims.append(centre)
     for aim in aims:
         origin = aim + normal * PROBE_BACK_M
         t = ray_hit(origin, -normal, near_tris)
@@ -448,23 +511,105 @@ def surface_point(result, near_tris):
             continue
         hit = origin - normal * t
         depth = float((hit - centre) @ normal)
-        if back - SLAB_MARGIN_M <= depth <= face + SLAB_MARGIN_M:
+        if back - SLAB_MARGIN_M <= depth <= face + FRONT_MARGIN_M:
             return [round(float(v), 4) for v in hit], True
     # Nothing of the wheel there: the top spot on the face plane.
     return [round(float(v), 4) for v in aims[0] + normal * (face - float((aims[0] - centre) @ normal))], False
 
 
+def eye_of(result):
+    """The driver's eye of a measured car in the GLB frame: EYE[0] behind and EYE[1] above the wheel's centre,
+    on its side line (three/assets/steering.js driverEyeOf)."""
+    if not EYE or not result.get("centre"):
+        return None
+    x, y, z = result["centre"]
+    return [x, y + EYE[1], z + EYE[0]]
+
+
+def eye_rays():
+    dirs = []
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                if dx or dy or dz:
+                    v = np.array([dx, dy, dz], dtype=np.float64)
+                    dirs.append(v / np.linalg.norm(v))
+    return dirs
+
+
+def eye_check(eye, tris):
+    """Clearance of the eye to the mesh (nearest hit over 26 rays) and the share of the rays ahead and up
+    (towards the nose, -Z, and the sky) that leave the car without hitting it within 3 m."""
+    origin = np.array(eye, dtype=np.float64)
+    near = tris[np.min(np.linalg.norm(tris - origin, axis=2), axis=1) < 3.5]
+    clear, open_up, up_rays = 9.0, 0, 0
+    for d in eye_rays():
+        t = ray_hit(origin, d, near)
+        if t is not None:
+            clear = min(clear, t)
+        if d[1] > 0 and d[2] <= 0:
+            up_rays += 1
+            open_up += 1 if (t is None or t > 3.0) else 0
+    return round(float(clear), 3), round(open_up / max(1, up_rays), 2)
+
+
+def first_hit(origin, target, tris):
+    """The first triangle on the ray from origin towards target (its distance or None), and the target's distance."""
+    origin = np.array(origin, dtype=np.float64)
+    d = np.array(target, dtype=np.float64) - origin
+    length = float(np.linalg.norm(d))
+    return ray_hit(origin, d / length, tris), length
+
+
+def plate_of(result, plate):
+    """The screen as three/assets/steering.js wheelScreenPose places it: centre, normal, up, size."""
+    lift, share = ON_RIM
+    normal = np.array(result["normal"])
+    centre = np.array(result["screen"]["centre"]) + normal * lift
+    aspect = plate[0] / plate[1]
+    lcd = (result.get("lcd") or {}).get("sizeM")
+    width = min(lcd[0], lcd[1] * aspect) if lcd else min(plate[0], result["rimM"][0] * share)
+    return centre, normal, np.array(result["up"]), (width, width / aspect)
+
+
+# Without an eye: mesh in front of the screen (towards the driver, along its normal) closer than this covers it.
+OCCLUDE_REACH_M = 0.08
+
+
+def screen_occluded(result, plate, tris, eye=None):
+    """Share of a 5x3 grid on the screen that the mesh covers or cuts: seen from the driver's eye (a ray from the
+    eye that hits the mesh before reaching the grid point), or without an eye, mesh in front of the point along the
+    screen's normal within OCCLUDE_REACH_M."""
+    centre, normal, up, size = plate_of(result, plate)
+    side = np.cross(up, normal)
+    covered = 0
+    points = [(i / 4 - 0.5, j / 2 - 0.5) for i in range(5) for j in range(3)]
+    for u, v in points:
+        at = centre + side * u * size[0] * 0.96 + up * v * size[1] * 0.96
+        if eye is not None:
+            t, reach = first_hit(eye, at, tris)
+            covered += 1 if (t is not None and t < reach - 1e-3) else 0
+        else:
+            t = ray_hit(at + normal * 1e-4, normal, tris)
+            covered += 1 if (t is not None and t < OCCLUDE_REACH_M) else 0
+    return round(covered / len(points), 2)
+
+
 def draw(result, renders, key, wb, head, visor_rig):
     head_z = -(wb / 2 + head[0])
     ahead, up_m, aim_ahead, aim_up, hfov = visor_rig
-    visor = [0.0, head[1] + up_m, head_z - ahead]
+    visor_head = [0.0, head[1] + up_m, head_z - ahead]
+    visor = result.get("eye") or visor_head
     old = [0.0, head[1] - 0.06, head_z - 0.5]
-    points = {"visor": visor, "old": old}
+    points = {"visor": visor, "visorHead": visor_head, "old": old}
     # The screen where the single global offset put it (cameras.json wheelDisplay.assetOffset), in yellow.
     plate("old", old, [0.0, 0.34, 0.94], [0.0, 0.94, -0.34], (0.1, 0.05), (1.0, 0.85, 0.0))
     if result.get("centre"):
-        at = np.array(result["screen"]["centre"]) + np.array(result["normal"]) * 0.006
-        size = (result.get("lcd") or {}).get("sizeM") or (0.1, 0.05)
+        if result.get("_plate"):
+            at, _, _, size = plate_of(result, result["_plate"])
+        else:
+            at = np.array(result["screen"]["centre"]) + np.array(result["normal"]) * 0.006
+            size = (result.get("lcd") or {}).get("sizeM") or (0.1, 0.05)
         plate("display", at, result["normal"], result["up"], size, (0.0, 1.0, 0.2))
         up = np.array(result["up"])
         points.update({"centre": result["centre"], "display": [float(v) for v in at],
@@ -485,10 +630,22 @@ def draw(result, renders, key, wb, head, visor_rig):
     # Section of the cockpit seen from the right: only |x| < 0.2 m (clip planes of an ortho camera).
     look_camera([3.0, mid[1], mid[2]], mid, 0, ortho=SIDE_ORTHO, clip=3.0 - 0.2, clip_end=3.0 + 0.2)
     render(os.path.join(renders, f"{key}.side.png"))
-    # The game's Visor onboard (cameras.json onboard visor) as it frames this GLB, 16:9.
-    cam = look_camera(visor, [0.0, aim_up, head_z - aim_ahead], hfov, clip=0.05)
-    cam.data.sensor_fit = "HORIZONTAL"
-    render(os.path.join(renders, f"{key}.visor.png"), (480, 270))
+    if result.get("centre"):
+        # Close section through the wheel's centre (2 cm either side), seen from the right: its tilt and the
+        # screen (green) on its face.
+        c = result["centre"]
+        look_camera([c[0] + 3.0, c[1], c[2]], c, 0, ortho=0.45, clip=3.0 - 0.02, clip_end=3.0 + 0.02)
+        render(os.path.join(renders, f"{key}.wheel.png"), (360, 360))
+    # The game's Visor onboard (cameras.json onboard visor) as it frames this GLB, 16:9: its aim is on the road
+    # aim_ahead metres ahead of the car's middle (three/cameras.js anchor "road"). From the measured eye when
+    # there is one (.visor.png), and from the procedural head as before (.visorHead.png).
+    shots = [(visor, "visor")] + ([(visor_head, "visorHead")] if result.get("eye") else [])
+    for at, name in shots:
+        # The old screen (yellow) only in the shot from the procedural head it belonged to.
+        old_plate.hide_render = name == "visor" and bool(result.get("eye"))
+        cam = look_camera(at, [0.0, aim_up, -wb / 2 - aim_ahead], hfov, clip=0.05)
+        cam.data.sensor_fit = "HORIZONTAL"
+        render(os.path.join(renders, f"{key}.{name}.png"), (480, 270))
     result["_side"] = {"mid": mid, "ortho": SIDE_ORTHO, "points": points}
 
 
@@ -500,14 +657,27 @@ def main():
         wb = wheelbases.get(key, 3.2)
         head = heads.get(key, [0.15, 0.7])
         try:
-            result, wheel_tris = measure(path, wb, head)
+            result, wheel_tris, all_tris = measure(path, wb, head)
         except Exception as error:  # noqa: BLE001
-            result = {"method": "none", "reason": f"error: {error}"}
+            result, all_tris = {"method": "none", "reason": f"error: {error}"}, None
         if result.get("centre"):
             point, hit = surface_point(result, wheel_tris)
             result["screen"] = {"centre": point, "onSurface": hit}
+            eye = eye_of(result)
+            if eye is not None:
+                result["eye"] = [round(float(v), 4) for v in eye]
+                result["eyeClearM"], result["eyeOpenShare"] = eye_check(eye, all_tris)
+                aim = [0.0, VISOR[3], -wb / 2 - VISOR[2]]
+                road_hit, _ = first_hit(eye, aim, all_tris)
+                result["eyeSeesRoad"] = road_hit is None or road_hit > 3.0
+                screen_hit, reach = first_hit(eye, result["screen"]["centre"], all_tris)
+                result["eyeSeesScreen"] = screen_hit is None or screen_hit > reach - 0.03
+            plate_size = PLATES.get(key)
+            if ON_RIM and plate_size:
+                result["_plate"] = plate_size
+                result["screenOccluded"] = screen_occluded(result, plate_size, all_tris, result.get("eye"))
         results[key] = result
-        log(key, result.get("method"), result.get("centre"), result.get("rimM"), "lcd" if result.get("lcd") else "")
+        log(key, result.get("method"), result.get("centre"), result.get("rimM"), "lcd" if result.get("lcd") else "", result.get("eyeClearM"), result.get("eyeOpenShare"), result.get("eyeSeesRoad"), result.get("eyeSeesScreen"), result.get("screenOccluded"))
         if renders:
             os.makedirs(renders, exist_ok=True)
             try:
