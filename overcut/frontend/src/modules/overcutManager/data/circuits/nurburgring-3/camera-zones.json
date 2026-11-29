@@ -376,22 +376,44 @@
   },
   {
    "fromM": 4117.7,
+   "toM": 4302.3,
+   "kind": "straight",
+   "cams": [
+    {
+     "type": "straight",
+     "atM": 4210,
+     "side": -1
+    },
+    {
+     "type": "passPan",
+     "atM": 4210,
+     "side": -1
+    },
+    {
+     "type": "lateralTrack",
+     "atM": 4210,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 4302.3,
    "toM": 4418.1,
    "kind": "straight",
    "cams": [
     {
      "type": "straight",
-     "atM": 4302.3,
+     "atM": 4394.6,
      "side": -1
     },
     {
      "type": "passPan",
-     "atM": 4302.3,
+     "atM": 4394.6,
      "side": -1
     },
     {
      "type": "lateralTrack",
-     "atM": 4302.3,
+     "atM": 4394.6,
      "side": -1
     }
    ]

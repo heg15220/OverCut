@@ -480,21 +480,20 @@ export const frameWidth = (cam, pairGapM = null) => {
 };
 
 /**
- * The rig fitted to a real circuit (RF-3D-03, RF-3D-04). `buildRig` places the
- * cameras on the flat sim plane; on a GLB circuit the ground climbs and falls
- * and grandstands, walls and trees stand around the road. For each camera,
- * once when the circuit loads: the camera goes `y` metres above whatever stands
- * under it (the ground, or a roof), and must see the road it covers - a car's
- * height above five points of its stretch. If it does not, it is tried closer
- * to the track and on a taller tower, in that order; a camera that still sees
- * less than 40 % of its stretch is dropped. Each kept camera carries `mask`: which of
- * zonesPolicy.sightMask.samples points of its stretch it sees half a car of (visibleOn), so the
- * director never puts it on air where it does not. `field` is a height field (see
- * assets/assetCircuit.js); `heightAt(share)` the road height along the lap.
- * Returns the cameras with absolute positions (`abs: true`).
+ * The rig fitted to a real circuit (RF-3D-03, RF-3D-04). `buildRig` places the cameras on the flat
+ * sim plane; on a GLB circuit the ground climbs and falls and grandstands, walls and trees stand
+ * around the road. For each fixed camera, once when the circuit loads, candidates around its template
+ * point (zonesPolicy.fit: along the road, the other side, nearer or farther, small rises - larger ones
+ * only for the high types) are scored by how much of its stretch they see half a car of, less a
+ * penalty for straying from the template; a low camera never stands on a roof (maxPlinthM). The best
+ * is kept if it sees at least minSeen of its stretch, with `mask` (visibleOn) so the director never
+ * puts it on air where it does not. Moving cameras pass through. `field` is a height field (see
+ * assets/assetCircuit.js); `heightAt(share)` the road height along the lap. Returns the cameras with
+ * absolute positions (`abs: true`).
  */
-export const FIT_TRIES = [[1, 0], [0.7, 0], [1, 8], [0.7, 8], [0.45, 0], [1, 18], [0.7, 18], [0.45, 8], [1, 32], [0.7, 32], [0.45, 18]];
 export const fitRig = (rig, circuit, field, heightAt) => {
+  const fit = ZONES.fit;
+  const L = circuit.length;
   const fitted = [];
   rig.forEach((cam) => {
     if (isMoving(cam)) {
@@ -502,28 +501,53 @@ export const fitRig = (rig, circuit, field, heightAt) => {
       return;
     }
     const span = wrap(cam.to - cam.from);
-    const shares = [0, 0.25, 0.5, 0.75, 1].map((k) => wrap(cam.from + span * k));
-    // CAM-C2 (GS-07 / VIEW-08): the stretch a camera must see is where the cars are drawn - on
-    // the engine's racing line (engine/trackData.js positionAt) - not the centreline.
-    const targets = shares.map((s) => {
-      const p = positionAt(circuit, s, 0);
-      return { x: p.x, y: heightAt(s) + 0.8, z: p.y };
+    const high = fit.highTypes.includes(cam.type);
+    const anchor = cam.at ?? wrap(cam.from + span / 2);
+    const side = cam.side ?? 1;
+    const dist = cam.dist ?? Math.max(4, Math.hypot(cam.x - poseAt(circuit, anchor).x, cam.z - poseAt(circuit, anchor).y));
+    const candidates = [];
+    fit.alongM.forEach((along) => {
+      (fit.otherSide ? [side, -side] : [side]).forEach((sd) => {
+        fit.distScale.forEach((scale) => {
+          (high ? fit.rise.high : fit.rise.low).forEach((rise) => {
+            const cost = (Math.abs(along) / 15) * fit.penalty.alongPer15M + (sd !== side ? fit.penalty.otherSide : 0) + Math.abs(Math.log(scale)) * fit.penalty.distLog + rise * fit.penalty.risePerM;
+            candidates.push({ along, sd, scale, rise, cost });
+          });
+        });
+      });
     });
-    const road = heightAt(cam.at ?? shares[2]);
+    candidates.sort((a, b) => a.cost - b.cost);
     let best = null;
-    for (const [far, rise] of FIT_TRIES) {
-      const p = cam.at === undefined ? cam : outsidePoint(circuit, cam.at, cam.side, cam.dist * far, cam.y);
-      const ground = Math.max(field.topNear(p.x, p.z, 1) ?? road, road);
-      const pos = { x: p.x, y: ground + cam.y + rise, z: p.z };
-      const seen = targets.filter((t) => field.sight(pos, t)).length / targets.length;
-      if (!best || seen > best.seen + 1e-9) best = { pos, seen };
-      if (seen >= 0.8) break;
-    }
-    if (best.seen < 0.4) return;
+    candidates.forEach((c) => {
+      if (best && best.score >= 1 - c.cost) return; // cannot beat it even seeing everything
+      const share = wrap(anchor + c.along / L);
+      const p = outsidePoint(circuit, share, c.sd, dist * c.scale, cam.y);
+      const road = heightAt(share);
+      const below = field.topNear(p.x, p.z, 1);
+      if (!high && below !== null && below - road > fit.maxPlinthM) return;
+      const ground = Math.max(below ?? road, road);
+      const pos = { x: p.x, y: ground + cam.y + c.rise, z: p.z };
+      const seen = seenShare(pos, circuit, field, heightAt, cam.from, span, fit.scoreSamples);
+      const score = seen - c.cost;
+      if (!best || score > best.score) best = { pos, seen, score, side: c.sd };
+    });
+    if (!best || best.seen < fit.minSeen) return;
     const mask = sightMaskOf(best.pos, circuit, field, heightAt, cam.from, span);
-    fitted.push({ ...cam, x: best.pos.x, y: best.pos.y, z: best.pos.z, abs: true, seen: best.seen, mask });
+    fitted.push({ ...cam, x: best.pos.x, y: best.pos.y, z: best.pos.z, side: best.side, abs: true, seen: best.seen, mask });
   });
   return fitted;
+};
+
+/** The share of a stretch `pos` sees half a car of, over `samples` points from its start to its end. */
+const seenShare = (pos, circuit, field, heightAt, from, span, samples) => {
+  const { carHeightM } = ZONES.sightMask;
+  let seen = 0;
+  for (let k = 0; k < samples; k += 1) {
+    const s = wrap(from + (span * k) / (samples - 1));
+    const q = positionAt(circuit, s, 0);
+    if (field.sight(pos, { x: q.x, y: heightAt(s) + carHeightM, z: q.y })) seen += 1;
+  }
+  return seen / samples;
 };
 
 /** Where `pos` sees half a car along a stretch (zonesPolicy.sightMask): 1 visible, 0 hidden, per sample. */
@@ -536,6 +560,27 @@ const sightMaskOf = (pos, circuit, field, heightAt, from, span) => {
     mask[k] = field.sight(pos, { x: p.x, y: heightAt(s) + carHeightM, z: p.y }) ? 1 : 0;
   }
   return mask;
+};
+
+/**
+ * Metres of road from lap share `share` on that a fitted tower does not see (its mask, from the nearest
+ * sample forward to the next one it sees or the end of its stretch): 0 where it sees the car or has no
+ * mask (zonesPolicy.hideToleranceM: a short blind run is held, a long one cut).
+ */
+export const hiddenAheadM = (cam, share, L) => {
+  const mask = cam?.mask;
+  if (!mask || !mask.length) return 0;
+  const span = wrap(cam.to - cam.from);
+  const into = wrap(share - cam.from);
+  if (!(span > 0) || into > span) return 0;
+  const n = mask.length;
+  let k = Math.round((into / span) * (n - 1));
+  let run = 0;
+  while (k < n && mask[k] === 0) {
+    run += 1;
+    k += 1;
+  }
+  return run === 0 ? 0 : (run * span * L) / (n - 1);
 };
 
 /**
@@ -671,7 +716,10 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
   const abs = real;
   // Under a roof, a canopy or a bridge (something over the car itself, more than 2.5 m up)?
   const overhead = field ? field.topNear(focus.x, focus.z, 0) : null;
-  const covered = overhead !== null && overhead > y0 + 2.5;
+  // ...for coverMinSec of wall clock in a row: a sponsor bridge passed in 0.2 s does not count.
+  const underRoof = overhead !== null && overhead > y0 + 2.5;
+  state.coverSec = underRoof ? (state.coverSec || 0) + Math.max(0, Number.isFinite(dt) ? dt : 0) : 0;
+  const covered = underRoof && state.coverSec >= ZONES.coverMinSec;
   const chase = FOLLOW.chase;
   const chaseShot = () => ({ pos: car.clone().add(dir.clone().multiplyScalar(-chase.back)).setY(road(-chase.back) + chase.up), look: car.clone().add(dir.clone().multiplyScalar(chase.lookAhead)).setY(road(chase.lookAhead) + chase.lookUp), fov: chase.fovDeg, lag: chase.lag, abs });
 
@@ -705,7 +753,7 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
     state.droneSide = (state.droneSide ?? 1) * (1 - d.swing) + Math.sign(focus.turn || 0) * -d.swing;
     const offset = side.clone().multiplyScalar(d.side * state.droneSide);
     const pos = car.clone().add(dir.clone().multiplyScalar(-d.back)).add(offset).setY(road(-d.back) + d.up);
-    if (covered) {
+    if (underRoof) {
       // Under cover it flies below the roof.
       pos.y = Math.max(y0 + d.minAboveCar, Math.min(pos.y, overhead - d.underRoofClearance));
     } else if (field) {
@@ -717,9 +765,9 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
   }
   // The helicopter cannot see a car under cover: the chase camera follows it in.
   if (mode === "heli") {
-    const shot = covered ? chaseShot() : heliShot(car, dir, y0, field, abs, focus, state, dt, "heli");
-    if (state.heliCovered !== undefined && state.heliCovered !== covered) shot.snap = true;
-    state.heliCovered = covered;
+    const shot = underRoof ? chaseShot() : heliShot(car, dir, y0, field, abs, focus, state, dt, "heli");
+    if (state.heliCovered !== undefined && state.heliCovered !== underRoof) shot.snap = true;
+    state.heliCovered = underRoof;
     return shot;
   }
   if (mode === "chase") return chaseShot();
@@ -777,7 +825,9 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
   state.ffHeli = state.fastForward && state.ffRate >= (wasHeli ? ff.heliExitX : ff.heliX);
   const fallbackShot = (key) => {
     // No tower sees the car: the helicopter takes the shot until one does (the chase camera under cover).
-    const shot = covered ? chaseShot() : heliShot(car, dir, y0, field, abs, focus, state, dt, key);
+    // zonesPolicy.autoHeli false: the low chase shot, not the helicopter (only at fast forward's heliX).
+    const heli = !covered && (ZONES.autoHeli || key === "tvFast");
+    const shot = heli ? heliShot(car, dir, y0, field, abs, focus, state, dt, key) : chaseShot();
     shot.snap = !state.fallback || state.fallbackCovered !== covered || state.fallbackKey !== key;
     if (shot.snap) state.shotSec = 0;
     state.fallbackCovered = covered;
@@ -800,7 +850,10 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
       const at = camPos(kept);
       const d = Math.hypot(at.x - focus.x, at.z - focus.z);
       if (field && state.tick % SIGHT_EVERY === 0) state.hidden = clear(kept) ? 0 : (state.hidden || 0) + 1;
-      const lost = covered || (state.hidden || 0) >= 2 || d > ff.reachM || !visibleOn(kept, share);
+      // A blind run of the tower's mask counts as lost only past hideToleranceM scaled by the rate (the
+      // same blink in wall-clock time as at 1x).
+      const blind = hiddenAheadM(kept, share, L) > ZONES.hideToleranceM * Math.max(1, state.ffRate);
+      const lost = covered || (state.hidden || 0) >= 2 || d > ff.reachM || blind;
       spent = state.shotSec >= ff.minSec && recedeOf(at, focus, dir.x, dir.z) >= ff.recedeCos && d > ff.releaseM;
       if (lost) {
         dropped = kept;
@@ -861,7 +914,7 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
     }
     // The occlusion check: every frame against the tower's mask (the car entering a stretch it does
     // not see is cut at once), and one ray march over the height grid a few frames apart.
-    if (current && field && !isMoving(current) && !covered && !visibleOn(current, share)) {
+    if (current && field && !isMoving(current) && !covered && hiddenAheadM(current, share, L) > ZONES.hideToleranceM) {
       state.skip.add(current);
       state.hidden = 0;
       current = null;
@@ -1065,7 +1118,8 @@ export const scriptShot = (id, focus, circuit, { gridCount = 20, world = null } 
   const level = real ? focus.y || 0 : 0;
   const floor = real ? world.field.floorNear(px, pz, level) ?? level : 0;
   const pos = new THREE.Vector3(px, floor + cam.height, pz);
-  const aimAt = cam.aim === "subject" ? { x: focus.x, y: focus.z } : at(cam.aim === "gridMid" ? "gridMid" : cam.anchor);
+  // aimAnchor/aimAlongM: a look point of its own on the grid (startFront looks back down it from past the line).
+  const aimAt = cam.aim === "subject" ? { x: focus.x, y: focus.z } : cam.aimAnchor ? at(cam.aimAnchor, cam.aimAlongM || 0) : at(cam.aim === "gridMid" ? "gridMid" : cam.anchor);
   const look = new THREE.Vector3(aimAt.x, level + FRAMING.aimUpM, aimAt.y);
   // CAM-C4 (VIEW-10): aim 'gantry' looks gantryShare of the way from the anchor to the lights, so the
   // pole sitter and the gantry share the frame.

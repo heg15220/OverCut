@@ -111,50 +111,50 @@
   },
   {
    "fromM": 1276,
-   "toM": 1564.5,
+   "toM": 1571.9,
    "kind": "straight",
    "cams": [
     {
      "type": "straight",
-     "atM": 1420.3,
+     "atM": 1424,
      "side": -1
     },
     {
      "type": "passPan",
-     "atM": 1420.3,
+     "atM": 1424,
      "side": -1
     },
     {
      "type": "lateralTrack",
-     "atM": 1420.3,
+     "atM": 1424,
      "side": -1
     }
    ]
   },
   {
-   "fromM": 1564.5,
-   "toM": 1853.1,
+   "fromM": 1571.9,
+   "toM": 1867.9,
    "kind": "straight",
    "cams": [
     {
      "type": "straight",
-     "atM": 1708.8,
-     "side": -1
+     "atM": 1719.9,
+     "side": 1
     },
     {
      "type": "passPan",
-     "atM": 1708.8,
-     "side": -1
+     "atM": 1719.9,
+     "side": 1
     },
     {
      "type": "lateralTrack",
-     "atM": 1708.8,
-     "side": -1
+     "atM": 1719.9,
+     "side": 1
     }
    ]
   },
   {
-   "fromM": 1853.1,
+   "fromM": 1867.9,
    "toM": 2217.9,
    "kind": "braking",
    "cams": [
@@ -335,13 +335,10 @@
   },
   {
    "fromM": 3871,
-   "toM": 4610.7,
+   "toM": 4073.3,
    "kind": "corner",
    "corners": [
-    9,
-    10,
-    11,
-    12
+    9
    ],
    "cams": [
     {
@@ -354,6 +351,69 @@
      "type": "highWide",
      "atM": 3984.1,
      "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 4073.3,
+   "toM": 4174.9,
+   "kind": "corner",
+   "corners": [
+    10
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 4127.2,
+     "side": 1,
+     "cornerKind": "fast"
+    },
+    {
+     "type": "highWide",
+     "atM": 4127.2,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 4174.9,
+   "toM": 4386.8,
+   "kind": "corner",
+   "corners": [
+    11
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 4318.3,
+     "side": -1,
+     "cornerKind": "medium"
+    },
+    {
+     "type": "highWide",
+     "atM": 4318.3,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 4386.8,
+   "toM": 4610.7,
+   "kind": "corner",
+   "corners": [
+    12
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 4467.3,
+     "side": -1,
+     "cornerKind": "medium"
+    },
+    {
+     "type": "highWide",
+     "atM": 4467.3,
+     "side": -1
     }
    ]
   }

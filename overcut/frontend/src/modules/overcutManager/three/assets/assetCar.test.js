@@ -76,6 +76,9 @@ describe("RF-3D-05 · asset car", () => {
     const lod = car.children.find((child) => child.isLOD);
     expect(lod.levels.map((level) => level.distance)).toEqual([0, 28, 80]);
     expect(car.userData.spec).toMatchObject({ front: 1.7, rear: -1.7 });
+    // The real car carries the steering-wheel screen of its era too (CAM-C4 VIEW-15): gear, revs, lamps.
+    expect(typeof car.userData.setDisplay).toBe("function");
+    expect(car.userData.wheelLayout).toMatchObject({ style: "classic", indicators: ["drs", "kers"] });
   });
 
   it("the race fetches LOD1 and LOD0 only when the camera comes near (RNF-02, RNF-03)", async () => {

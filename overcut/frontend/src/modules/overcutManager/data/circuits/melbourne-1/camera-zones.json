@@ -6,7 +6,29 @@
  "source": "buildCameraZones (three/cameraZones.js) + broadcast.json zonesPolicy",
  "zones": [
   {
-   "fromM": 61.9,
+   "fromM": 60,
+   "toM": 134.6,
+   "kind": "straight",
+   "cams": [
+    {
+     "type": "straight",
+     "atM": 5268.5,
+     "side": 1
+    },
+    {
+     "type": "passPan",
+     "atM": 5268.5,
+     "side": 1
+    },
+    {
+     "type": "lateralTrack",
+     "atM": 5268.5,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 134.6,
    "toM": 484.6,
    "kind": "braking",
    "cams": [
@@ -170,12 +192,10 @@
   },
   {
    "fromM": 1997,
-   "toM": 2541.5,
+   "toM": 2109.8,
    "kind": "corner",
    "corners": [
-    6,
-    7,
-    8
+    6
    ],
    "cams": [
     {
@@ -187,6 +207,48 @@
     {
      "type": "highWide",
      "atM": 2074,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 2109.8,
+   "toM": 2217.6,
+   "kind": "corner",
+   "corners": [
+    7
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 2163.7,
+     "side": 1,
+     "cornerKind": "medium"
+    },
+    {
+     "type": "highWide",
+     "atM": 2163.7,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 2217.6,
+   "toM": 2541.5,
+   "kind": "corner",
+   "corners": [
+    8
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 2355.5,
+     "side": -1,
+     "cornerKind": "fast"
+    },
+    {
+     "type": "highWide",
+     "atM": 2355.5,
      "side": -1
     }
    ]
@@ -237,28 +299,28 @@
   },
   {
    "fromM": 2929,
-   "toM": 3034.3,
+   "toM": 3107,
    "kind": "straight",
    "cams": [
     {
      "type": "straight",
-     "atM": 2981.6,
+     "atM": 3018,
      "side": 1
     },
     {
      "type": "passPan",
-     "atM": 2981.6,
+     "atM": 3018,
      "side": 1
     },
     {
      "type": "lateralTrack",
-     "atM": 2981.6,
+     "atM": 3018,
      "side": 1
     }
    ]
   },
   {
-   "fromM": 3034.3,
+   "fromM": 3107,
    "toM": 3457,
    "kind": "braking",
    "cams": [
@@ -484,7 +546,7 @@
   },
   {
    "fromM": 5118.5,
-   "toM": 5345.8,
+   "toM": 5343.9,
    "kind": "line",
    "cams": [
     {
@@ -494,12 +556,12 @@
     },
     {
      "type": "cable",
-     "atM": 5232.2,
+     "atM": 5231.2,
      "side": -1
     },
     {
      "type": "passPan",
-     "atM": 5232.2,
+     "atM": 5231.2,
      "side": -1
     }
    ]

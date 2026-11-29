@@ -83,10 +83,30 @@
   },
   {
    "fromM": 619.2,
+   "toM": 845,
+   "kind": "corner",
+   "corners": [
+    3
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 756.5,
+     "side": 1,
+     "cornerKind": "medium"
+    },
+    {
+     "type": "highWide",
+     "atM": 756.5,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 845,
    "toM": 1027.6,
    "kind": "corner",
    "corners": [
-    3,
     4
    ],
    "cams": [
@@ -105,15 +125,10 @@
   },
   {
    "fromM": 1027.6,
-   "toM": 1623.2,
+   "toM": 1146.7,
    "kind": "corner",
    "corners": [
-    5,
-    6,
-    7,
-    8,
-    9,
-    10
+    5
    ],
    "cams": [
     {
@@ -125,6 +140,111 @@
     {
      "type": "highWide",
      "atM": 1109.3,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 1146.7,
+   "toM": 1239.2,
+   "kind": "corner",
+   "corners": [
+    6
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 1226.2,
+     "side": 1,
+     "cornerKind": "slow"
+    },
+    {
+     "type": "highWide",
+     "atM": 1226.2,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 1239.2,
+   "toM": 1300.6,
+   "kind": "corner",
+   "corners": [
+    7
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 1273.7,
+     "side": 1,
+     "cornerKind": "slow"
+    },
+    {
+     "type": "highWide",
+     "atM": 1273.7,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 1300.6,
+   "toM": 1369.4,
+   "kind": "corner",
+   "corners": [
+    8
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 1349.1,
+     "side": 1,
+     "cornerKind": "slow"
+    },
+    {
+     "type": "highWide",
+     "atM": 1349.1,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 1369.4,
+   "toM": 1460.8,
+   "kind": "corner",
+   "corners": [
+    9
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 1377.4,
+     "side": 1,
+     "cornerKind": "slow"
+    },
+    {
+     "type": "highWide",
+     "atM": 1377.4,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 1460.8,
+   "toM": 1623.2,
+   "kind": "corner",
+   "corners": [
+    10
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 1491.4,
+     "side": -1,
+     "cornerKind": "slow"
+    },
+    {
+     "type": "highWide",
+     "atM": 1491.4,
      "side": -1
     }
    ]
@@ -229,14 +349,73 @@
   },
   {
    "fromM": 2580.2,
-   "toM": 3043.6,
+   "toM": 2662.6,
    "kind": "corner",
    "corners": [
-    15,
-    16,
-    17,
-    18,
-    19
+    15
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 2651.4,
+     "side": -1,
+     "cornerKind": "slow"
+    },
+    {
+     "type": "highWide",
+     "atM": 2651.4,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 2662.6,
+   "toM": 2716.9,
+   "kind": "corner",
+   "corners": [
+    16
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 2690,
+     "side": 1,
+     "cornerKind": "slow"
+    },
+    {
+     "type": "highWide",
+     "atM": 2690,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 2716.9,
+   "toM": 2827.7,
+   "kind": "corner",
+   "corners": [
+    17
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 2773.9,
+     "side": 1,
+     "cornerKind": "medium"
+    },
+    {
+     "type": "highWide",
+     "atM": 2773.9,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 2827.7,
+   "toM": 2886.6,
+   "kind": "corner",
+   "corners": [
+    18
    ],
    "cams": [
     {
@@ -248,6 +427,27 @@
     {
      "type": "highWide",
      "atM": 2872.7,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 2886.6,
+   "toM": 3043.6,
+   "kind": "corner",
+   "corners": [
+    19
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 2937.5,
+     "side": -1,
+     "cornerKind": "slow"
+    },
+    {
+     "type": "highWide",
+     "atM": 2937.5,
      "side": -1
     }
    ]

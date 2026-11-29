@@ -315,10 +315,30 @@
   },
   {
    "fromM": 3301,
+   "toM": 3484.4,
+   "kind": "corner",
+   "corners": [
+    12
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 3395.6,
+     "side": -1,
+     "cornerKind": "slow"
+    },
+    {
+     "type": "highWide",
+     "atM": 3395.6,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 3484.4,
    "toM": 3833.2,
    "kind": "corner",
    "corners": [
-    12,
     13
    ],
    "cams": [

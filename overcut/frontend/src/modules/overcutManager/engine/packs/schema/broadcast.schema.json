@@ -58,6 +58,7 @@
         "lateSec": {"type": "number", "minimum": 0, "maximum": 60},
         "holdShotSec": {"$ref": "#/definitions/secOrNull"},
         "holdShotNote": {"type": "string"},
+        "startFrontNote": {"type": "string"},
         "guionNote": {"type": "string"},
         "shots": {"type": "array", "items": {"$ref": "#/definitions/shot"}}
       }
@@ -82,7 +83,7 @@
         },
         "approach": {
           "type": "object", "additionalProperties": false, "required": ["maxShare", "ofStraight"],
-          "properties": {"maxShare": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5}, "ofStraight": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}}
+          "properties": {"maxShare": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5}, "ofStraight": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}, "maxM": {"type": "number", "exclusiveMinimum": 0, "maximum": 2000}}
         },
         "byKind": {
           "type": "object", "additionalProperties": false, "required": ["slow", "medium", "fast"],
@@ -129,6 +130,8 @@
         "width": {"type": "number", "exclusiveMinimum": 0, "maximum": 500},
         "aim": {"enum": ["anchor", "subject", "gridMid", "gantry"]},
         "gantryShare": {"type": "number", "minimum": 0, "maximum": 1},
+        "aimAnchor": {"enum": ["pole", "gridMid", "gridBack", "scParked", "line"]},
+        "aimAlongM": {"type": "number", "minimum": -500, "maximum": 500},
         "label": {"type": "array", "items": {"$ref": "#/definitions/text"}, "minItems": 2, "maxItems": 2}
       }
     },
@@ -315,9 +318,11 @@
             "cornerExitM": {"type": "number", "minimum": 0, "maximum": 300},
             "chicaneGapM": {"type": "number", "minimum": 0, "maximum": 300},
             "straightMaxM": {"type": "number", "exclusiveMinimum": 0, "maximum": 3000},
-            "minZoneM": {"type": "number", "minimum": 0, "maximum": 500}
+            "minZoneM": {"type": "number", "minimum": 0, "maximum": 500},
+            "splitGroupsOverM": {"type": "number", "exclusiveMinimum": 0, "maximum": 3000}
           }
         },
+        "layoutNote": {"$ref": "#/definitions/text"},
         "cams": {
           "type": "object", "additionalProperties": false, "required": ["corner", "braking", "straight", "line"],
           "properties": {
@@ -331,6 +336,11 @@
         "nearRadiusM": {"type": "number", "exclusiveMinimum": 0, "maximum": 5000},
         "sightAheadM": {"type": "number", "minimum": 0, "maximum": 500},
         "sightAheadNote": {"$ref": "#/definitions/text"},
+        "autoHeli": {"type": "boolean"},
+        "coverMinSec": {"type": "number", "minimum": 0, "maximum": 10},
+        "hideToleranceM": {"type": "number", "minimum": 0, "maximum": 200},
+        "occlusionNote": {"$ref": "#/definitions/text"},
+        "fit": {"type": "object", "required": ["alongM", "distScale", "otherSide", "rise", "highTypes", "maxPlinthM", "scoreSamples", "minSeen", "penalty", "note"], "additionalProperties": false, "properties": {"alongM": {"type": "array", "minItems": 1, "items": {"type": "number", "minimum": -200, "maximum": 200}}, "distScale": {"type": "array", "minItems": 1, "items": {"type": "number", "exclusiveMinimum": 0, "maximum": 4}}, "otherSide": {"type": "boolean"}, "rise": {"type": "object", "required": ["low", "high"], "additionalProperties": false, "properties": {"low": {"type": "array", "minItems": 1, "items": {"type": "number", "minimum": 0, "maximum": 60}}, "high": {"type": "array", "minItems": 1, "items": {"type": "number", "minimum": 0, "maximum": 60}}}}, "highTypes": {"type": "array", "items": {"$ref": "#/definitions/rigTypeName"}}, "maxPlinthM": {"type": "number", "minimum": 0, "maximum": 50}, "scoreSamples": {"type": "integer", "minimum": 3, "maximum": 33}, "minSeen": {"type": "number", "minimum": 0, "maximum": 1}, "penalty": {"type": "object", "required": ["alongPer15M", "otherSide", "distLog", "risePerM"], "additionalProperties": false, "properties": {"alongPer15M": {"type": "number", "minimum": 0, "maximum": 1}, "otherSide": {"type": "number", "minimum": 0, "maximum": 1}, "distLog": {"type": "number", "minimum": 0, "maximum": 1}, "risePerM": {"type": "number", "minimum": 0, "maximum": 1}}}, "note": {"$ref": "#/definitions/text"}}},
         "sightMask": {"type": "object", "required": ["samples", "carHeightM", "note"], "additionalProperties": false, "properties": {"samples": {"type": "integer", "minimum": 3, "maximum": 65}, "carHeightM": {"type": "number", "minimum": 0.1, "maximum": 1.5}, "note": {"$ref": "#/definitions/text"}}},
         "shotByType": {"type":"object","required":["default"],"propertyNames":{"anyOf":[{"const":"$comment"},{"const":"default"},{"$ref":"#/definitions/rigTypeName"}]},"properties":{"$comment":{"$ref":"#/definitions/text"},"default":{"allOf":[{"$ref":"#/definitions/shotRule"},{"type":"object","required":["minSec","maxSec","minScreenShare","recedeCut","recedeCos"]}]}},"additionalProperties":{"$ref":"#/definitions/shotRule"}},
         "holdMaxM": {"type": "number", "exclusiveMinimum": 0, "maximum": 2000},
@@ -340,6 +350,7 @@
           "additionalProperties": false,
           "required": ["enterX", "exitX", "easeSec", "heliX", "heliExitX", "reachM", "aheadSec", "aheadMinM", "samples", "minSec", "recedeCos", "releaseM"],
           "properties": {
+            "ffNote": {"$ref": "#/definitions/text"},
             "enterX": {"type": "number", "minimum": 1, "maximum": 64},
             "exitX": {"type": "number", "minimum": 1, "maximum": 64},
             "easeSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 10},

@@ -50,16 +50,20 @@ export { gearText };
 
 /**
  * The steering-wheel screen (F1M24-GAMEPLAY §2.5 onboard-mounts; CAM-C4 VIEW-15): a small screen in
- * the middle of the wheel facing the driver with what its era shows (three/wheelDisplay.js: gear,
- * speed, KERS/ERS, shift lights from the revs), drawn on a canvas only when something on it changes,
- * and only once an onboard first asks for it (cheap for the twenty cars nobody rides in).
+ * the middle of the wheel facing the driver with what its era shows (three/wheelDisplay.js: gear, revs,
+ * speed, KERS/ERS, shift lights from the revs and the era's lamps - DRS, AERO, KERS, ERS, OVT, BOOST),
+ * on every car from 1976 (the procedural one and the team's GLB, three/assets/assetCar.js), drawn on
+ * a canvas only when something on it changes, and only once an onboard first asks for it (cheap for
+ * the twenty cars nobody rides in).
  * `setDisplay(frame)` takes a wheelFrameOf frame; `setGear(gear)` is the gear alone.
  */
-const attachWheelDisplay = (car, spec) => {
+export const attachWheelDisplay = (car, spec, offset = WHEEL_DISPLAY.offset) => {
   let shown = null;
   let display = null;
   const layout = wheelLayoutFor(spec.year);
-  car.userData.setGear = (gear) => car.userData.setDisplay({ gear: gearText(gear), speed: null, energy: null, lights: { lit: 0, count: 0, share: 0 }, leds: null, key: `${gearText(gear)}|||0` });
+  if (!layout) return;
+  const size = layout.size || WHEEL_DISPLAY.size;
+  car.userData.setGear = (gear) => car.userData.setDisplay({ style: layout.style, gear: gearText(gear), speed: null, rpm: null, energy: null, lights: { lit: 0, count: 0, share: 0 }, lamps: [], leds: null, key: `gear|${gearText(gear)}` });
   car.userData.wheelLayout = layout;
   car.userData.setDisplay = (frame) => {
     if (!frame || frame.key === shown) return;
@@ -72,11 +76,11 @@ const attachWheelDisplay = (car, spec) => {
       if (!g) return;
       const texture = new THREE.CanvasTexture(canvas);
       texture.colorSpace = THREE.SRGBColorSpace;
-      const geometry = new THREE.PlaneGeometry(WHEEL_DISPLAY.size[0], WHEEL_DISPLAY.size[1]);
+      const geometry = new THREE.PlaneGeometry(size[0], size[1]);
       // Facing the driver (-x), tilted with the wheel rim.
       geometry.rotateY(-Math.PI / 2);
       geometry.rotateZ(WHEEL_DISPLAY.tiltRad);
-      geometry.translate(spec.head[0] + WHEEL_DISPLAY.offset.ahead, spec.head[1] + WHEEL_DISPLAY.offset.up, 0);
+      geometry.translate(spec.head[0] + offset.ahead, spec.head[1] + offset.up, 0);
       const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }));
       mesh.name = "wheel-display";
       car.add(mesh);

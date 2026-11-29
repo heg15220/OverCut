@@ -109,50 +109,72 @@
   },
   {
    "fromM": 1303.7,
-   "toM": 1608.1,
+   "toM": 1537,
    "kind": "straight",
    "cams": [
     {
      "type": "straight",
-     "atM": 1455.9,
-     "side": -1
-    },
-    {
-     "type": "passPan",
-     "atM": 1455.9,
-     "side": -1
-    },
-    {
-     "type": "lateralTrack",
-     "atM": 1455.9,
-     "side": -1
-    }
-   ]
-  },
-  {
-   "fromM": 1608.1,
-   "toM": 1912.6,
-   "kind": "straight",
-   "cams": [
-    {
-     "type": "straight",
-     "atM": 1760.4,
+     "atM": 1420.4,
      "side": 1
     },
     {
      "type": "passPan",
-     "atM": 1760.4,
+     "atM": 1420.4,
      "side": 1
     },
     {
      "type": "lateralTrack",
-     "atM": 1760.4,
+     "atM": 1420.4,
      "side": 1
     }
    ]
   },
   {
-   "fromM": 1912.6,
+   "fromM": 1537,
+   "toM": 1770.4,
+   "kind": "straight",
+   "cams": [
+    {
+     "type": "straight",
+     "atM": 1653.7,
+     "side": 1
+    },
+    {
+     "type": "passPan",
+     "atM": 1653.7,
+     "side": 1
+    },
+    {
+     "type": "lateralTrack",
+     "atM": 1653.7,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 1770.4,
+   "toM": 2003.8,
+   "kind": "straight",
+   "cams": [
+    {
+     "type": "straight",
+     "atM": 1887.1,
+     "side": 1
+    },
+    {
+     "type": "passPan",
+     "atM": 1887.1,
+     "side": 1
+    },
+    {
+     "type": "lateralTrack",
+     "atM": 1887.1,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 2003.8,
    "toM": 2353.8,
    "kind": "braking",
    "cams": [
@@ -213,28 +235,28 @@
   },
   {
    "fromM": 2840.2,
-   "toM": 2939.8,
+   "toM": 3024.2,
    "kind": "straight",
    "cams": [
     {
      "type": "straight",
-     "atM": 2890,
-     "side": 1
+     "atM": 2932.2,
+     "side": -1
     },
     {
      "type": "passPan",
-     "atM": 2890,
-     "side": 1
+     "atM": 2932.2,
+     "side": -1
     },
     {
      "type": "lateralTrack",
-     "atM": 2890,
-     "side": 1
+     "atM": 2932.2,
+     "side": -1
     }
    ]
   },
   {
-   "fromM": 2939.8,
+   "fromM": 3024.2,
    "toM": 3374.2,
    "kind": "braking",
    "cams": [

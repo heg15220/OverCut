@@ -110,8 +110,9 @@ export const zonePlanFor = (circuit, policy = broadcast.zonesPolicy) => (circuit
  * straightMaxM; a piece shorter than minZoneM joins its neighbour. The piece of straight across
  * the line is the `line` zone.
  *
- * A circuit plan (zonePlanFor, CAM-C1) can also: override `layout` keys; split a group of
- * corners longer than `splitGroupsOverM` into one zone per corner (they meet half way between
+ * A group of corners longer than layout.splitGroupsOverM is one zone per corner. A circuit plan
+ * (zonePlanFor, CAM-C1) can also: override `layout` keys and its own `splitGroupsOverM` (a group of
+ * corners longer than that into one zone per corner (they meet half way between
  * the end of one and the start of the next); give a corner its own `cams` and split its zone
  * `splitExitM` past the apex into an apex and an exit zone (`exitCams`, at the corner's end);
  * cut the straight up to a corner (`straights[].toCorner`) into `pieces` with a list of camera
@@ -193,7 +194,8 @@ export const buildCameraZones = (circuit, policy = broadcast.zonesPolicy) => {
     const next = groups[(i + 1) % n];
     const shift = i === n - 1 ? L : 0;
     let parts;
-    if (plan?.splitGroupsOverM && group.corners.length > 1 && group.to - group.from > plan.splitGroupsOverM) {
+    const splitOver = plan?.splitGroupsOverM ?? policy.layout.splitGroupsOverM;
+    if (splitOver && group.corners.length > 1 && group.to - group.from > splitOver) {
       // One zone per corner of a long group, meeting half way between them (CAM-C1 plan).
       parts = group.corners.flatMap((corner, k) => {
         const prev = group.corners[k - 1];
@@ -219,7 +221,7 @@ export const buildCameraZones = (circuit, policy = broadcast.zonesPolicy) => {
     const brake = (circuit.brakingZones || []).find((item) => next.corners.some((corner) => corner.number === item.corner));
     let straightTo = gapTo;
     if (brake && braking) {
-      const approach = chain?.brakingM ?? Math.min(braking.approach.maxShare * L, braking.approach.ofStraight * brake.metres);
+      const approach = chain?.brakingM ?? Math.min(braking.approach.maxShare * L, braking.approach.ofStraight * brake.metres, braking.approach.maxM ?? Infinity);
       let from = Math.max(gapFrom, gapTo - approach);
       if (from - gapFrom < minZoneM) from = gapFrom;
       raw.push({ from, to: gapTo, kind: "braking", cams: camsOf("braking", policy, () => ({ atM: gapTo, side: sideOf(target) })) });

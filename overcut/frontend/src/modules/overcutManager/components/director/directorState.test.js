@@ -170,7 +170,7 @@ describe("directorState (F1M24-GAMEPLAY §2.5)", () => {
 // ------------------------------------------------------------------------------------------
 // CAM-C3 (F1M24-CHINA §2.5 / §3.3; VIEW-13 and VIEW-10, the script; RF-3D-04, RF-SIM-10, RF-SIM-15,
 // RNF-05, RNF-07): priorities with override and restore, the sting, the restart behind the safety
-// car with the train, and the start script startLightsLow → startHigh, deterministic by seed.
+// car with the train, and the start script startFront → startHigh, deterministic by seed.
 
 const PRI = broadcast.directorPriorities;
 const lineRows = (n, { inPit = -1, progress = 5.5 } = {}) =>
@@ -375,7 +375,7 @@ describe("the restart behind the safety car (CAM-C3, VIEW-13: sequences.scRestar
   });
 });
 
-describe("the start script: startLightsLow → startHigh (CAM-C3, VIEW-10)", () => {
+describe("the start script: startFront → startHigh (CAM-C3, VIEW-10)", () => {
   const bahrain = circuitFor({ name: "Bahrain Grand Prix", circuit: "bahrain" }, 2024);
   const zones = zonesFor(bahrain);
   const OUT = 15.3;
@@ -399,7 +399,7 @@ describe("the start script: startLightsLow → startHigh (CAM-C3, VIEW-10)", () 
 
   test("the low lights shot from the first light to lights out plus holdShotSec, then the high shot until the leader brakes for T1", () => {
     const cuts = run(5);
-    const low = cuts.find((cut) => cut.key === "start:startLightsLow");
+    const low = cuts.find((cut) => cut.key === "start:startFront");
     expect(low.t).toBeCloseTo(10, 6);
     const high = cuts.find((cut) => cut.key === "start:startHigh");
     expect(high.t).toBeCloseTo(OUT + broadcast.sequences.start.holdShotSec, 6);

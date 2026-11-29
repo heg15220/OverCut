@@ -20,6 +20,7 @@ import { shiftLightsOf, shiftRpmFor, wheelFrameOf, wheelLayoutFor, WHEEL_DISPLAY
 import { START_GANTRY, gantryLightPoints, scriptAnchorM, scriptShot } from "./cameras";
 import { eraOf as powertrainEraOf } from "../engine/sim/powertrain";
 import { circuitFor } from "../engine/venue";
+import { gridSlotOf, positionAt } from "../engine/trackData";
 import { poseAt } from "../engine/trackGeometry";
 
 // A seeded stream for the stress layouts (RNF-05: no Math.random in tests either).
@@ -117,16 +118,51 @@ describe("CAM-C4 · VIEW-11: name tags by policy, no overlap (RF-3D-04, RNF-09, 
 });
 
 describe("CAM-C4 · VIEW-15: the steering-wheel screen by era, shift lights from pose.rpm (RF-3D-04, RF-SIM-05, SRS §6, RNF-07)", () => {
-  it("cameras.json validates with the lights; every era from 1998 has them; nothing before the wheel had a screen", () => {
+  it("cameras.json validates; every playable year from 1976 has gear, revs and shift lights (classic to 2013, screen from 2014)", () => {
     const ajv = new Ajv({ allErrors: true });
     expect(ajv.validate(cameraSchema, cameraData)).toBe(true);
-    expect(wheelLayoutFor(WHEEL_DISPLAY.from - 1)).toBeNull();
-    expect(wheelLayoutFor(1976)).toBeNull();
-    WHEEL_DISPLAY.byEra.forEach((row) => {
-      expect(row.leds).not.toBeNull();
+    expect(WHEEL_DISPLAY.from).toBe(1976);
+    expect(wheelLayoutFor(1975)).toBeNull();
+    for (let year = 1976; year <= 2026; year += 1) {
+      const row = wheelLayoutFor(year);
+      expect(row).not.toBeNull();
+      expect(row.fields).toEqual(expect.arrayContaining(["gear", "rpm"]));
       expect(row.leds.count).toBeGreaterThan(0);
+      expect(row.style).toBe(year >= 2014 ? "screen" : "classic");
       expect(row.status).toBe("pending");
-    });
+    }
+  });
+
+  it("the lamps only in their era (SRS §6): BOOST 1977-88, KERS 2009 and 2011-13, DRS 2011-2025, ERS 2014-2025, AERO and OVT 2026", () => {
+    const lampsOf = (year) => wheelLayoutFor(year).indicators.slice().sort();
+    expect(lampsOf(1976)).toEqual([]);
+    expect(lampsOf(1977)).toEqual(["boost"]);
+    expect(lampsOf(1988)).toEqual(["boost"]);
+    expect(lampsOf(1989)).toEqual([]);
+    expect(lampsOf(2008)).toEqual([]);
+    expect(lampsOf(2009)).toEqual(["kers"]);
+    expect(lampsOf(2010)).toEqual([]);
+    expect(lampsOf(2012)).toEqual(["drs", "kers"]);
+    expect(lampsOf(2014)).toEqual(["drs", "ers"]);
+    expect(lampsOf(2025)).toEqual(["drs", "ers"]);
+    expect(lampsOf(2026)).toEqual(["aero", "ovt"]);
+    const years = Array.from({ length: 51 }, (_, k) => 1976 + k);
+    expect(years.filter((year) => wheelLayoutFor(year).indicators.includes("drs"))).toEqual(years.filter((year) => year >= 2011 && year <= 2025));
+    expect(years.filter((year) => wheelLayoutFor(year).indicators.includes("boost"))).toEqual(years.filter((year) => year >= 1977 && year <= 1988));
+  });
+
+  it("the lamps light from the engine: DRS with the flap open, ERS while deploying, OVT in the overtake mode, BOOST above race pressure", () => {
+    const at = (year, pose, extra = {}) => Object.fromEntries(wheelFrameOf({ year, pose: { gear: 7, rpm: 11000, v: 80, ...pose }, ...extra }).lamps.map((lamp) => [lamp.id, lamp.on]));
+    expect(at(2024, { wingOpen: 1 }, { ersMode: "balanced" })).toEqual({ drs: true, ers: false });
+    expect(at(2024, { wingOpen: 0 }, { ersMode: "deploy" })).toEqual({ drs: false, ers: true });
+    expect(at(2026, { wingOpen: 0.9 }, { ersMode: "overtake" })).toEqual({ aero: true, ovt: true });
+    expect(at(1986, {}, { boostShare: 1.12 })).toEqual({ boost: true });
+    expect(at(1986, {}, { boostShare: 1 })).toEqual({ boost: false });
+    // The revs read in steps of 100, the frame redrawn only when something on it changes.
+    const a = wheelFrameOf({ year: 1990, pose: { gear: 5, rpm: 12345 } });
+    expect(a.rpm).toBe(12300);
+    expect(wheelFrameOf({ year: 1990, pose: { gear: 5, rpm: 12349 } }).key).toBe(a.key);
+    expect(wheelFrameOf({ year: 2024, pose: { gear: 5, rpm: 11000, wingOpen: 1 } }).key).not.toBe(wheelFrameOf({ year: 2024, pose: { gear: 5, rpm: 11000, wingOpen: 0 } }).key);
   });
 
   it("all lights at shiftRpm, ≤ 60 % at 0,85·shiftRpm and none well below, in every year of every era", () => {
@@ -157,7 +193,7 @@ describe("CAM-C4 · VIEW-15: the steering-wheel screen by era, shift lights from
   it("energy only in its era and only with the engine's charge: none before 2009, none in 2010, KERS 2009/2011-13, ERS from 2014", () => {
     const pose = { gear: 7, rpm: 10000, v: 80 };
     const label = (year, battery = 60) => wheelFrameOf({ year, pose, battery })?.energy?.label ?? null;
-    expect(wheelFrameOf({ year: 1990, pose, battery: 60 })).toBeNull();
+    expect(label(1990)).toBeNull();
     expect(label(2005)).toBeNull();
     expect(label(2008)).toBeNull();
     expect(label(2009)).toBe("KERS");
@@ -228,14 +264,15 @@ describe("CAM-C4 · VIEW-10: the low start-lights shot keeps the gantry in frame
   };
   const lightsInFrame = (circuit, aspect, gridCount = 20) => {
     const { focus } = poleFocus(circuit, gridCount);
-    const frustum = frustumOf(scriptShot("startLightsLow", focus, circuit, { gridCount }), aspect);
+    const frustum = frustumOf(scriptShot("startFront", focus, circuit, { gridCount }), aspect);
     return gantryLightPoints(circuit).filter((p) => frustum.containsPoint(new THREE.Vector3(p.x, p.y, p.z))).length;
   };
 
-  it("broadcast.json validates with the gantry; startLightsLow aims at it", () => {
+  it("broadcast.json validates with the gantry; the start shot (startFront) aims at it", () => {
     const ajv = new Ajv({ allErrors: true });
     expect(ajv.validate(broadcastSchema, broadcastData)).toBe(true);
-    expect(broadcastData.scriptRig.cams.find((cam) => cam.id === "startLightsLow").aim).toBe("gantry");
+    expect(broadcastData.sequences.start.shots[0]).toMatchObject({ trigger: "start:lights", cam: "startFront" });
+    expect(broadcastData.scriptRig.cams.find((cam) => cam.id === "startFront").aim).toBe("gantry");
     expect(START_GANTRY.count).toBe(5);
   });
 
@@ -249,8 +286,37 @@ describe("CAM-C4 · VIEW-10: the low start-lights shot keeps the gantry in frame
   it("the pole sitter stays in the same frame", () => {
     circuits.forEach(([, circuit]) => {
       const { pole, focus } = poleFocus(circuit, 20);
-      const frustum = frustumOf(scriptShot("startLightsLow", focus, circuit, { gridCount: 20 }), 16 / 9);
+      const frustum = frustumOf(scriptShot("startFront", focus, circuit, { gridCount: 20 }), 16 / 9);
       expect(frustum.containsPoint(new THREE.Vector3(pole.x, 0.6, pole.y))).toBe(true);
+    });
+  });
+
+  it("as in F1 Manager 24: past the line, looking back at the grid, the lights in the top quarter and the first rows in frame", () => {
+    circuits.forEach(([, circuit]) => {
+      const { focus } = poleFocus(circuit, 20);
+      const shot = scriptShot("startFront", focus, circuit, { gridCount: 20 });
+      const camera = new THREE.PerspectiveCamera(shot.fov, 16 / 9, 0.3, 4000);
+      camera.position.copy(shot.pos);
+      camera.lookAt(shot.look);
+      camera.updateMatrixWorld(true);
+      // Looking against the direction of the race (back down the grid).
+      const view = shot.look.clone().sub(shot.pos);
+      expect(view.x * Math.cos(focus.heading) + view.z * Math.sin(focus.heading)).toBeLessThan(0);
+      gantryLightPoints(circuit).forEach((p) => {
+        const v = new THREE.Vector3(p.x, p.y, p.z).project(camera);
+        expect(v.y).toBeGreaterThan(0.5);
+        expect(v.y).toBeLessThan(1);
+        expect(Math.abs(v.x)).toBeLessThan(1);
+      });
+      // The first ten slots (both columns) in frame, below the lights.
+      for (let k = 0; k < 10; k += 1) {
+        const s = gridSlotOf(circuit, k);
+        const q = positionAt(circuit, s.P, s.lat);
+        const v = new THREE.Vector3(q.x, 0.5, q.y).project(camera);
+        expect(Math.abs(v.x)).toBeLessThan(1);
+        expect(v.y).toBeGreaterThan(-1);
+        expect(v.y).toBeLessThan(0.3);
+      }
     });
   });
 

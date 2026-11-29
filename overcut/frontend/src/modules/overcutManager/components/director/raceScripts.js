@@ -16,8 +16,9 @@
  *   stepInsert(prev, input, cfg?)     → state
  *
  * `input` of stepScript: { start, events, tau, viewSec, seed, year, subjectId, rows, skipPreRace, zones }.
- * - CAM-C3 (F1M24-CHINA §2.5 VIEW-10, the script): the start is `startLightsLow` (the gantry in
- *   frame, low by the pole) from the first light until lights out plus sequences.start.holdShotSec,
+ * - CAM-C3 (F1M24-CHINA §2.5 VIEW-10, the script): the start is `startFront` (past the line, looking
+ *   back down the grid with the gantry in a top corner, as in F1 Manager 24) from the first light until
+ *   lights out plus sequences.start.holdShotSec,
  *   then `startHigh` (high and wide from the line) until the leader brakes for the first corner
  *   (`until: "zone:braking"` on three/cameraZones `zones`; its maxSec when the view gives no zones),
  *   then the trackside burst. A held shot (`until`) also ends at its maxSec, if it has one.
@@ -148,8 +149,10 @@ export const untilFires = (until, { start = null, outAt = null, now = 0, hold = 
     const progress = row?.pose?.progress;
     if (!Number.isFinite(progress) || progress < 0) return false;
     if (progress >= 1) return true;
-    const index = zoneIndexAt(zones, progress);
-    return index >= 0 && zones.zones[index].kind === value;
+    // Reached: in or past the lap's first zone of that kind (a long held shot before it - the start's
+    // head-on, holdShotSec - may have let the leader through the braking zone already).
+    const first = zones.zones.find((zone) => zone.kind === value);
+    return Boolean(first) && progress * zones.lengthM >= first.fromM;
   }
   return false;
 };

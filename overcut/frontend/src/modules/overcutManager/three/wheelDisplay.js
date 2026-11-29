@@ -55,31 +55,58 @@ export const gearText = (gear) => (!Number.isFinite(gear) ? "" : gear === 0 ? "N
 
 const MS_TO_KMH = 3.6;
 
+/** Labels of the indicator lamps: technical names, the same in Spanish and English (RNF-08). */
+export const INDICATOR_LABELS = { drs: "DRS", aero: "AERO", kers: "KERS", ers: "ERS", ovt: "OVT", boost: "BOOST" };
+
 /**
- * What the screen shows this frame: { gear, speed, energy, lights, key } for a car of `year` with the
- * pose of the race clock (`pose.gear`, `pose.rpm`, `pose.v` m/s). `battery` is the car's charge in %
- * (null when the engine gives none: then no energy field is drawn, not a made-up one). `key` changes
- * only when something drawn changes, so the canvas repaints only then. null without a display.
+ * Which lamps of `indicators` are lit this frame (SRS §6: a row only lists its era's): drs / aero with the
+ * rear flap open (pose.wingOpen, the engine's DRS or active aero), kers / ers while deploying
+ * (car.ersMode deploy or overtake), ovt in the overtake mode, boost with a turbo pressure above the
+ * race one (`boostShare` > 1, engine/turboBoost.js boostEffectOf). [{ id, label, on }].
  */
-export const wheelFrameOf = ({ year, pose = {}, battery = null, shiftRpm = null, layout = wheelLayoutFor(year) } = {}) => {
+export const indicatorsOf = (indicators = [], { wingOpen = null, ersMode = null, boostShare = null } = {}) =>
+  indicators.map((id) => {
+    let on = false;
+    if (id === "drs" || id === "aero") on = Number.isFinite(wingOpen) && wingOpen > 0.5;
+    else if (id === "kers" || id === "ers") on = ersMode === "deploy" || ersMode === "overtake";
+    else if (id === "ovt") on = ersMode === "overtake";
+    else if (id === "boost") on = Number.isFinite(boostShare) && boostShare > 1;
+    return { id, label: INDICATOR_LABELS[id] || id.toUpperCase(), on };
+  });
+
+/**
+ * What the wheel shows this frame: { style, gear, speed, rpm, energy, lights, lamps, key } for a car of
+ * `year` with the pose of the race clock (`pose.gear`, `pose.rpm`, `pose.v` m/s, `pose.wingOpen`).
+ * `battery` is the car's charge in % (null when the engine gives none: no energy bar, not a made-up
+ * one); `ersMode` and `boostShare` light the lamps. `key` changes only when something drawn changes
+ * (the revs in steps of 100), so the canvas repaints only then. null without a display.
+ */
+export const wheelFrameOf = ({ year, pose = {}, battery = null, shiftRpm = null, ersMode = null, boostShare = null, layout = wheelLayoutFor(year) } = {}) => {
   if (!layout) return null;
   const fields = layout.fields || [];
   const gear = fields.includes("gear") ? gearText(pose.gear) : "";
   const speed = fields.includes("speed") && Number.isFinite(pose.v) ? Math.round(pose.v * MS_TO_KMH) : null;
+  const rpm = fields.includes("rpm") && Number.isFinite(pose.rpm) ? Math.max(0, Math.round(pose.rpm / 100) * 100) : null;
   const energyField = fields.find((field) => field === "kers" || field === "ers") || null;
   const energy = energyField && Number.isFinite(battery) ? { label: energyField.toUpperCase(), share: Math.min(1, Math.max(0, battery / 100)) } : null;
   const lights = shiftLightsOf(pose.rpm, shiftRpm ?? shiftRpmFor(year), layout.leds);
-  const key = `${gear}|${speed ?? ""}|${energy ? `${energy.label}${Math.round(energy.share * 20)}` : ""}|${lights.lit}`;
-  return { gear, speed, energy, lights, leds: layout.leds, key };
+  const lamps = indicatorsOf(layout.indicators, { wingOpen: pose.wingOpen, ersMode, boostShare });
+  const style = layout.style || "classic";
+  const key = `${style}|${gear}|${speed ?? ""}|${rpm ?? ""}|${energy ? `${energy.label}${Math.round(energy.share * 20)}` : ""}|${lights.lit}|${lamps.map((lamp) => (lamp.on ? 1 : 0)).join("")}`;
+  return { style, gear, speed, rpm, energy, lights, lamps, leds: layout.leds, key };
 };
 
 /** Canvas size (px) of the screen texture. */
-export const CANVAS = { width: 128, height: 64 };
+export const CANVAS = { width: 256, height: 128 };
+
+const LAMP_COLOURS = { drs: "#2fd34a", aero: "#2fd34a", kers: "#ffd21f", ers: "#ffd21f", ovt: "#c04dff", boost: "#ff8a1f" };
 
 /**
- * Paint a frame on a 2D context `g` of CANVAS size: the lights in a row on top, the gear big in the
- * middle, the speed to the left and the energy bar to the right when the era has them. Only numbers
- * and the technical names KERS / ERS (the same in Spanish and English, RNF-08).
+ * Paint a frame on a 2D context `g` of CANVAS size. Both styles: the shift lights in a row on top, the
+ * gear big in the middle, the revs and the era's lamps (DRS, AERO, KERS, ERS, OVT, BOOST) along the
+ * bottom. `classic` (to 2013): a black panel, revs to the right of the gear. `screen` (from 2014): the
+ * speed to the left, the revs to the right and the energy bar under the gear. Only numbers and technical
+ * names (the same in Spanish and English, RNF-08).
  */
 export const drawWheelDisplay = (g, frame, colors = WHEEL_DISPLAY.colors) => {
   const { width, height } = CANVAS;
@@ -87,23 +114,40 @@ export const drawWheelDisplay = (g, frame, colors = WHEEL_DISPLAY.colors) => {
   g.fillRect(0, 0, width, height);
   if (!frame) return;
   const leds = frame.leds;
-  if (leds && frame.lights.count > 0) {
+  if (leds && frame.lights?.count > 0) {
     const step = width / frame.lights.count;
     for (let i = 0; i < frame.lights.count; i += 1) {
       g.fillStyle = i < frame.lights.lit ? ledColourOf(leds, i) : leds.offColor || "#1b1f26";
-      g.fillRect(i * step + 1, 2, step - 2, 8);
+      g.fillRect(i * step + 2, 3, step - 4, 14);
     }
   }
+  const screen = frame.style === "screen";
   g.fillStyle = colors.fg;
   g.textAlign = "center";
   g.textBaseline = "middle";
-  g.font = "900 38px Arial, sans-serif";
-  if (frame.gear) g.fillText(frame.gear, width / 2, 40);
-  g.font = "700 16px Arial, sans-serif";
-  if (frame.speed !== null) g.fillText(String(frame.speed), 22, 40);
+  g.font = "900 64px Arial, sans-serif";
+  if (frame.gear) g.fillText(frame.gear, width / 2, 62);
+  g.font = "700 22px Arial, sans-serif";
+  if (frame.rpm !== null && frame.rpm !== undefined) g.fillText(String(frame.rpm), screen ? width - 44 : width - 52, screen ? 50 : 62);
+  if (screen && frame.speed !== null && frame.speed !== undefined) g.fillText(String(frame.speed), 44, 50);
+  else if (!screen && frame.speed !== null && frame.speed !== undefined) g.fillText(String(frame.speed), 52, 62);
   if (frame.energy) {
-    g.font = "700 10px Arial, sans-serif";
-    g.fillText(frame.energy.label, width - 20, 24);
-    g.fillRect(width - 32, 50, 24 * frame.energy.share, 6);
+    g.font = "700 13px Arial, sans-serif";
+    g.fillText(frame.energy.label, screen ? 44 : width - 52, screen ? 78 : 84);
+    g.fillStyle = "#2a2f38";
+    g.fillRect(screen ? 96 : width - 76, screen ? 92 : 92, screen ? 64 : 48, 6);
+    g.fillStyle = "#ffd21f";
+    g.fillRect(screen ? 96 : width - 76, 92, (screen ? 64 : 48) * frame.energy.share, 6);
+  }
+  const lamps = frame.lamps || [];
+  if (lamps.length) {
+    const w = width / lamps.length;
+    g.font = "800 14px Arial, sans-serif";
+    lamps.forEach((lamp, i) => {
+      g.fillStyle = lamp.on ? LAMP_COLOURS[lamp.id] || "#ffffff" : "#1b1f26";
+      g.fillRect(i * w + 4, 104, w - 8, 20);
+      g.fillStyle = lamp.on ? "#0c0e12" : "#5b6270";
+      g.fillText(lamp.label, i * w + w / 2, 115);
+    });
   }
 };

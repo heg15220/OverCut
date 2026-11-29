@@ -69,6 +69,27 @@ describe("height field from the circuit mesh", () => {
     expect(field.floorNear(0, 0, 40)).toBeNull();
     expect(field.topNear(5000, 5000)).toBeNull();
   });
+
+  it("lets a line of sight pass under a bridge over the road, never through a wall as tall (RF-3D-04)", async () => {
+    // Along a straight on the x axis: a sponsor arch 7 m up across the road at x = 0 (deck 1 m thick, no
+    // legs on the road), and elsewhere a wall of the same height across a second road at z = 100.
+    const world = new THREE.Group();
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400, 8, 8).rotateX(-Math.PI / 2));
+    floor.position.y = 10;
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(2, 1, 30));
+    deck.position.set(0, 17.5, 0);
+    const wall2 = new THREE.Mesh(new THREE.BoxGeometry(2, 8, 30));
+    wall2.position.set(0, 14, 100);
+    world.add(floor, deck, wall2);
+    const pts = [[-120, 10, -20], [120, 10, -20], [120, 10, 120], [-120, 10, 120]];
+    const field = await buildHeightField(world, pts, { yieldTo: now });
+    expect(field.topNear(0, 0)).toBeCloseTo(18, 3);
+    // A trackside camera 3 m up, 80 m down the straight, sees a car 80 m the other side of the arch...
+    expect(field.sight({ x: -80, y: 13, z: 0 }, { x: 80, y: 10.5, z: 0 })).toBe(true);
+    // ...but not through the wall, nor through the arch's deck.
+    expect(field.sight({ x: -80, y: 13, z: 100 }, { x: 80, y: 10.5, z: 100 })).toBe(false);
+    expect(field.sight({ x: -80, y: 17.5, z: 0 }, { x: 80, y: 17.5, z: 0 })).toBe(false);
+  });
 });
 
 describe("cameras on a procedural circuit (no world)", () => {
@@ -120,7 +141,12 @@ describe("cameras on a real circuit (RF-3D-03, RF-3D-04)", () => {
     expect(heli.pos.y).toBeLessThan(focus.y + 4.5);
     const drone = frame("drone", focus, circuit, [], {}, 0.016, world);
     expect(drone.pos.y).toBeLessThan(focus.y + 4.5);
-    const tv = frame("tv", focus, circuit, fitRig(buildRig(circuit), circuit, { topNear: () => 98, sight: () => true }, heightAt), {}, 0.016, world);
+    // The TV director counts a roof only after zonesPolicy.coverMinSec in a row (a bridge is not a roof).
+    const rig = fitRig(buildRig(circuit), circuit, { topNear: () => 98, sight: () => true }, heightAt);
+    const tvState = {};
+    const frames = Math.ceil(broadcastData.zonesPolicy.coverMinSec / 0.016) + 1;
+    let tv = null;
+    for (let i = 0; i < frames; i += 1) tv = frame("tv", focus, circuit, rig, tvState, 0.016, world);
     expect(tv.fov).toBe(56);
   });
 
@@ -136,7 +162,7 @@ describe("cameras on a real circuit (RF-3D-03, RF-3D-04)", () => {
     expect(blind.map((cam) => cam.type)).toEqual(["cable"]);
   });
 
-  it("cut away from a tower that loses the car, to the helicopter if none sees it", () => {
+  it("cut away from a tower that loses the car, to the low chase shot (never the helicopter) if none sees it", () => {
     let open = true;
     const live = { topNear: () => 98, floorNear: () => null, sight: () => open };
     const rig = fitRig(buildRig(circuit), circuit, live, heightAt);
@@ -152,7 +178,10 @@ describe("cameras on a real circuit (RF-3D-03, RF-3D-04)", () => {
     let shot = null;
     for (let i = 0; i < SIGHT_EVERY * 3; i += 1) shot = frame("tv", focus, circuit, rig, state, 0.016, { heightAt, field: live });
     expect(state.fallback).toBe(true);
-    expect(shot.fov).toBeCloseTo(heliGeometry().vfov, 9);
+    // zonesPolicy.autoHeli false: the helicopter is the user's camera, not the director's fallback.
+    expect(broadcastData.zonesPolicy.autoHeli).toBe(false);
+    expect(shot.fov).toBe(cameraData.follow.chase.fovDeg);
+    expect(shot.fov).not.toBeCloseTo(heliGeometry().vfov, 3);
     open = true;
     // RF-3D-04: the helicopter holds minFallbackSec of wall clock before a tower is tried again.
     const fallbackFrames = Math.floor(broadcastData.zonesPolicy.minFallbackSec / 0.016) - SIGHT_EVERY * 3;
@@ -168,8 +197,8 @@ describe("cameras on a real circuit (RF-3D-03, RF-3D-04)", () => {
     const cam0 = fitRig(buildRig(circuit), circuit, open, heightAt).find((c) => !c.moving && c.type !== "cable" && ((c.to - c.from + 1) % 1) > 0.004);
     const span = (cam0.to - cam0.from + 1) % 1;
     const at = (k) => (cam0.from + span * k) % 1;
-    // A grandstand hides the second half of its stretch (from 60 %) from where it stands; nothing else sees.
-    const hidden = Array.from({ length: 41 }, (_, i) => positionAt(circuit, at(0.6 + (0.4 * i) / 40), 0));
+    // A grandstand hides the last 30 % of its stretch from where it stands; nothing else sees.
+    const hidden = Array.from({ length: 31 }, (_, i) => positionAt(circuit, at(0.7 + (0.3 * i) / 30), 0));
     const behind = (b) => hidden.some((p) => Math.hypot(p.x - b.x, p.y - b.z) < 6);
     const field = { topNear: () => 98, floorNear: () => null, sight: (a, b) => Math.hypot(a.x - cam0.x, a.z - cam0.z) < 0.5 && !behind(b) };
     const cam = fitRig(buildRig(circuit), circuit, field, heightAt).find((c) => c.from === cam0.from && c.to === cam0.to && c.type === cam0.type);
@@ -454,7 +483,7 @@ describe("cameras.json (RNF-07, F1M24-GAMEPLAY §2.5 onboard-mounts)", () => {
 });
 
 describe("the gear on the steering wheel (F1M24-GAMEPLAY §2.5)", () => {
-  it("reads the power unit's gear, only on cars of the years with a wheel display", () => {
+  it("reads the power unit's gear on the wheel of every car from 1976 (classic or screen)", () => {
     const drawn = [];
     const getContext = jest.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(() =>
       new Proxy({}, { get: (target, key) => (key in target ? target[key] : key === "fillText" ? (text) => drawn.push(text) : () => ({ addColorStop: () => {} })), set: (target, key, value) => { target[key] = value; return true; } }),
@@ -467,7 +496,8 @@ describe("the gear on the steering wheel (F1M24-GAMEPLAY §2.5)", () => {
       expect(gearText(7)).toBe("7");
       expect(gearText(undefined)).toBe("");
       expect(hasWheelDisplay(cameraData.wheelDisplay.from - 1)).toBe(false);
-      expect(buildCar({ year: 1976, color: "#c8102e" }).userData.setGear).toBeUndefined();
+      expect(hasWheelDisplay(1976)).toBe(true);
+      expect(typeof buildCar({ year: 1976, color: "#c8102e" }).userData.setGear).toBe("function");
       const car = buildCar({ year: 2024, color: "#c8102e" });
       expect(car.getObjectByName("wheel-display")).toBeUndefined();
       drawn.length = 0;

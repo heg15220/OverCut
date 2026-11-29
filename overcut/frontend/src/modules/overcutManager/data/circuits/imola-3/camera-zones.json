@@ -67,22 +67,44 @@
   },
   {
    "fromM": 600.8,
+   "toM": 779.3,
+   "kind": "straight",
+   "cams": [
+    {
+     "type": "straight",
+     "atM": 690.1,
+     "side": -1
+    },
+    {
+     "type": "passPan",
+     "atM": 690.1,
+     "side": -1
+    },
+    {
+     "type": "lateralTrack",
+     "atM": 690.1,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 779.3,
    "toM": 957.9,
    "kind": "straight",
    "cams": [
     {
      "type": "straight",
-     "atM": 779.3,
+     "atM": 868.6,
      "side": -1
     },
     {
      "type": "passPan",
-     "atM": 779.3,
+     "atM": 868.6,
      "side": -1
     },
     {
      "type": "lateralTrack",
-     "atM": 779.3,
+     "atM": 868.6,
      "side": -1
     }
    ]
@@ -356,44 +378,66 @@
   },
   {
    "fromM": 3960.9,
-   "toM": 4406.1,
+   "toM": 4257.7,
    "kind": "straight",
    "cams": [
     {
      "type": "straight",
-     "atM": 4183.5,
-     "side": -1
+     "atM": 4109.3,
+     "side": 1
     },
     {
      "type": "passPan",
-     "atM": 4183.5,
-     "side": -1
+     "atM": 4109.3,
+     "side": 1
     },
     {
      "type": "lateralTrack",
-     "atM": 4183.5,
-     "side": -1
+     "atM": 4109.3,
+     "side": 1
     }
    ]
   },
   {
-   "fromM": 4406.1,
+   "fromM": 4257.7,
+   "toM": 4554.5,
+   "kind": "straight",
+   "cams": [
+    {
+     "type": "straight",
+     "atM": 4406.1,
+     "side": 1
+    },
+    {
+     "type": "passPan",
+     "atM": 4406.1,
+     "side": 1
+    },
+    {
+     "type": "lateralTrack",
+     "atM": 4406.1,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 4554.5,
    "toM": 4703.3,
    "kind": "straight",
    "cams": [
     {
      "type": "straight",
-     "atM": 4628.8,
+     "atM": 4703,
      "side": 1
     },
     {
      "type": "passPan",
-     "atM": 4628.8,
+     "atM": 4703,
      "side": 1
     },
     {
      "type": "lateralTrack",
-     "atM": 4628.8,
+     "atM": 4703,
      "side": 1
     }
    ]

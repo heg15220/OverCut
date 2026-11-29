@@ -552,28 +552,28 @@
   },
   {
    "fromM": 5151.6,
-   "toM": 5309,
+   "toM": 5292.6,
    "kind": "straight",
    "cams": [
     {
      "type": "straight",
-     "atM": 5250.9,
-     "side": -1
+     "atM": 5222.1,
+     "side": 1
     },
     {
      "type": "passPan",
-     "atM": 5250.9,
-     "side": -1
+     "atM": 5222.1,
+     "side": 1
     },
     {
      "type": "lateralTrack",
-     "atM": 5250.9,
-     "side": -1
+     "atM": 5222.1,
+     "side": 1
     }
    ]
   },
   {
-   "fromM": 5309,
+   "fromM": 5292.6,
    "toM": 5479,
    "kind": "line",
    "cams": [
@@ -584,13 +584,13 @@
     },
     {
      "type": "cable",
-     "atM": 5394,
-     "side": 1
+     "atM": 5385.8,
+     "side": -1
     },
     {
      "type": "passPan",
-     "atM": 5394,
-     "side": 1
+     "atM": 5385.8,
+     "side": -1
     }
    ]
   }

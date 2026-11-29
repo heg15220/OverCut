@@ -69,6 +69,7 @@ import { buildTrack } from "./trackScene";
 import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, critDampStep, fitRig, frame, garageShot, isOnboard, modeForYear, onboardFor, onboardWobble, pitShot, rigCamOfType, roadRoughness, gantryShareOf, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, tvRival } from "./cameras";
 import { layoutTags, tagPolicyOf } from "./nameTags";
 import { shiftRpmFor, wheelFrameOf } from "./wheelDisplay";
+import { boostEffectOf } from "../engine/turboBoost";
 import { kerbZonesFor, onKerb } from "./audio/kerbs";
 import cameraData from "../data/balance/cameras.json";
 import { onRacingLine } from "./racingLine";
@@ -632,7 +633,10 @@ function step(state, props, dt) {
         // The era's shift point, the one the step race shifts at (stepRace builds powertrainFor without a
         // maker; when the engine assigns makers' units, pass the car's maker here too).
         if (entry.shiftRpm === undefined) entry.shiftRpm = shiftRpmFor(year);
-        object.userData.setDisplay(wheelFrameOf({ year, pose, battery: Number.isFinite(car.battery) ? car.battery : null, shiftRpm: entry.shiftRpm, layout: object.userData.wheelLayout }));
+        // Lamps (DRS / AERO with the flap open in this pose, KERS / ERS / OVT with the car's energy mode,
+        // BOOST with the turbo pressure above the race one): engine/turboBoost.js, read only.
+        const boostShare = car.turbo && car.boost ? boostEffectOf({ year, level: car.boost, turbo: true }).share : null;
+        object.userData.setDisplay(wheelFrameOf({ year, pose, battery: Number.isFinite(car.battery) ? car.battery : null, shiftRpm: entry.shiftRpm, ersMode: car.ersLap || car.ersMode || null, boostShare, layout: object.userData.wheelLayout }));
       } else if (onboard && Number.isFinite(pose.gear)) object.userData.setGear?.(pose.gear);
     }
 
@@ -853,6 +857,21 @@ function step(state, props, dt) {
       shot.look = shot.look.clone();
       shot.pos.y += focus.y;
       shot.look.y += focus.y;
+    }
+    // RF-3D-04 QA: every cut (the shot on air changes: another script shot, pit shot, tower or mode) counted
+    // on the host with the shot's kind, for tests and captures (an onboard snapped every frame is not a cut).
+    if (state.host) {
+      const cs = state.camState || {};
+      const tvCam = cs.tvCam;
+      const fallback = `${mode}:fallback:${cs.fallbackKey ?? "-"}${cs.fallbackCovered ? ":covered" : ""}${cs.fastForward ? ":ff" : ""}`;
+      const label = scriptKey ? `script:${scriptKey.split("|")[0]}` : seqCam ? `pit:${seqCam}` : tvCam && mode === "tv" ? `tv:${tvCam.type}${cs.fastForward ? ":ff" : ""}` : cs.fallback && mode === "tv" ? fallback : mode;
+      const key = `${label}|${scriptKey ? "" : tvCam?.id ?? ""}`;
+      if (key !== state.cutKey) {
+        state.cutKey = key;
+        state.cuts = (state.cuts || 0) + 1;
+        state.host.dataset.cuts = String(state.cuts);
+        state.host.dataset.shot = label;
+      }
     }
     // A shot that comes already smoothed (`held`: the helicopter's damped bearing, CAM-C1) is taken as it is.
     if (shot.snap || shot.held || cam.pos.distanceTo(shot.pos) > 120) {
