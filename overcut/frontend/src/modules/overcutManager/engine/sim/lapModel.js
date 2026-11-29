@@ -53,7 +53,11 @@ export const planLap = (state, car, lap, stream, { gridIndex = 0, scrumShare = 1
   const sc = state.safetyCar;
   const plan = lapBudget(state, car, { lap, wetness, sc, rules, energyGap: rules.energy.overtakeMode ? null : undefined });
   // RF-SIM-05: the lap's energy time (race.js energyStep), which the step sim spends where the store deploys.
-  if (out) out.energyTime = plan.energyTime;
+  if (out) {
+    out.energyTime = plan.energyTime;
+    // TYR-1 (RF-SIM-03): the lap's tyre time (compound, wear, heat, water, graining), which the step sim spends where grip limits the car.
+    out.tyreTime = plan.tyreTime ?? 0;
+  }
   let time = plan.expected + stream.normal(0, plan.volatility);
   if (lap === 1) time += startTerm(car, gridIndex, stream, scrumShare);
   car.mistakeKind = rollMistake(car, plan, stream);

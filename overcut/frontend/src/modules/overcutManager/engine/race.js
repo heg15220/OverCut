@@ -61,7 +61,7 @@ import { fieldMomentsOf, paceOf } from "../../overcutTrayectoria/engine/race";
 import { WEATHER } from "../../overcutTrayectoria/engine/weather";
 import {
   INTER_CAPACITY_MM, WEATHER_BALANCE as WB, aquaplaningOf, depthOfWetness, gripRatio, sprayLevelOf, sprayLossOf, sprayRiskOf, tyreForWetness as tyreForWater, trackTargetOf,
-  updateLapWater, wetTyreAgeTime, weatherTimeline as weatherOf,
+  updateLapWater, wetTyreAgeTime, weatherTimeline as weatherOf, climateTrackTempOf, rubberAtSessionStart,
 } from "./weather";
 import { circuitFor } from "./venue";
 import { boostEffectOf, boostLevelsFor } from "./turboBoost";
@@ -75,6 +75,7 @@ import {
   wetRiskOf,
 } from "./incidents";
 import simBalance from "../data/balance/race-sim.json";
+import physicsBalance from "../data/balance/race-physics.json";
 import { circuitScFactor, deployNeutralisation, pitClosedFor, wetReleaseEvent, wetReleaseOf, wetStartOf } from "./sim/safetyCar";
 import {
   TYRE_THERMAL, airOf, coldForPass, freshSet, gridSet, gripC, heatCost, heatInputs, hotForRadio, hotForSave, lapHeat, legacyIndexOf, windowFor,
@@ -330,18 +331,19 @@ const candidatePlans = (eraOrYear, laps, firstCompound = null) => {
 export const wearFactorFor = (profile) => clamp(0.75 + (profile.aero ?? 0.6) * 0.35 + ((profile.attrition ?? 1) - 1) * 0.4, 0.6, 1.35);
 
 /** The best plan for a dry race, plus its cost so alternatives can be compared. */
-export const suggestPlan = ({ year, era, laps, baseLap, profile, crew = 60, firstCompound = null, laneLoss = null, wearScale = 1, stopScale = 1, fuel = null }) => {
-  const wearFactor = wearFactorFor(profile) * wearScale;
+export const suggestPlan = ({ year, era, laps, baseLap, profile, crew = 60, firstCompound = null, laneLoss = null, wearScale = 1, stopScale = 1, fuel = null, trackWear = 1 }) => {
+  // WX-2: `trackWear`, the asphalt's mean factor on the wear over the race (meanTrackWearOf), as the race charges it.
+  const wearFactor = wearFactorFor(profile) * wearScale * trackWear;
   const ranked = candidatePlans(era ?? year, laps, firstCompound)
     .map((plan) => ({ plan, cost: planCost({ plan, laps, year, era, baseLap, wearFactor, crew, laneLoss, stopScale, fuel }) }))
     .sort((a, b) => a.cost - b.cost);
-  if (!ranked[0] && firstCompound) return suggestPlan({ year, era, laps, baseLap, profile, crew, laneLoss, wearScale, stopScale, fuel });
+  if (!ranked[0] && firstCompound) return suggestPlan({ year, era, laps, baseLap, profile, crew, laneLoss, wearScale, stopScale, fuel, trackWear });
   return ranked[0] ? { ...ranked[0].plan, cost: ranked[0].cost } : { stops: [], compounds: [compoundsFor(era ?? year)[0]], cost: 0 };
 };
 
 /** The cost of any plan the player builds, for the "+4.2 s against the best" read-out. */
-export const evaluatePlan = ({ plan, year, era, laps, baseLap, profile, crew, laneLoss = null, wearScale = 1, stopScale = 1, fuel = null }) =>
-  planCost({ plan, laps, year, era, baseLap, wearFactor: wearFactorFor(profile) * wearScale, crew, laneLoss, stopScale, fuel });
+export const evaluatePlan = ({ plan, year, era, laps, baseLap, profile, crew, laneLoss = null, wearScale = 1, stopScale = 1, fuel = null, trackWear = 1 }) =>
+  planCost({ plan, laps, year, era, baseLap, wearFactor: wearFactorFor(profile) * wearScale * trackWear, crew, laneLoss, stopScale, fuel });
 
 /**
  * WP11 (SIM-FISICA §5; RF-SIM-13, SRS 6.1 guided anchor): the real stops of this Grand Prix
@@ -355,6 +357,9 @@ export const evaluatePlan = ({ plan, year, era, laps, baseLap, profile, crew, la
  * Both 1 without real stops, where tyres are not changed and fuel is not taken (2005 is fuel
  * only: it calibrates stopScale), or when the real race was wet (refLaps). With a half-stop
  * median (1.5) the scale sits where the plan changes from one count to the other.
+ * WX-2: the plans it counts stops on see the asphalt's mean factor of a normal dry Sunday in the Grand Prix's
+ * climate (strategyTrackWearOf, `trackWear`), so the scale is what is left of the real stops once the circuit's
+ * abrasion at its usual track temperature is counted; createRace plans with that day's own factor (planWear).
  */
 const scaleCache = new Map();
 
@@ -367,9 +372,11 @@ export const strategyContextOf = ({ race, era, year }) => {
   const laps = Math.max(5, race.laps || 60);
   const pitLane = pitLaneOf({ circuit: circuitFor(race, year), race, rules });
   const fuel = raceFuelOf({ race, rules, laps, year: rules.year ?? year });
-  return { laneLoss: pitLane.stop, fuel, ...strategyScales({ race, rules, laps, laneLoss: pitLane.stop, fuel }) };
+  // Before the race (no afternoon drawn yet): the asphalt's factor of the Grand Prix's climate (WX-2).
+  const trackWear = strategyTrackWearOf({ race, rules, laps, year: rules.year ?? year });
+  return { laneLoss: pitLane.stop, fuel, trackWear, ...strategyScales({ race, rules, laps, laneLoss: pitLane.stop, fuel, trackWear }) };
 };
-export const strategyScales = ({ race, rules, laps, baseLap = race.baseLap, laneLoss = null, fuel = null }) => {
+export const strategyScales = ({ race, rules, laps, baseLap = race.baseLap, laneLoss = null, fuel = null, trackWear = null }) => {
   const neutral = { wearScale: 1, stopScale: 1 };
   const real = race.pitStops;
   const cfg = BALANCE.strategy.realStops;
@@ -378,9 +385,10 @@ export const strategyScales = ({ race, rules, laps, baseLap = race.baseLap, lane
   if (!kind) return neutral;
   const ref = race.refLaps;
   if (ref && ref.pole > 0 && ref.fastestRaceLap > ref.pole * cfg.wetRaceRatio) return neutral;
-  const key = `${kind}|${rules.year}|${race.round}|${race.name}|${laps}|${baseLap}|${laneLoss}|${real.median}|${fuel ? fuel.secPerLap : null}`;
+  const wear = Number.isFinite(trackWear) ? trackWear : strategyTrackWearOf({ race, rules, laps });
+  const key = `${kind}|${rules.year}|${race.round}|${race.name}|${laps}|${baseLap}|${laneLoss}|${real.median}|${fuel ? fuel.secPerLap : null}|${wear}`;
   if (scaleCache.has(key)) return scaleCache.get(key);
-  const stopsWith = (scale) => suggestPlan({ era: rules, laps, baseLap, profile: race.profile, laneLoss, fuel, [kind]: scale }).stops.length;
+  const stopsWith = (scale) => suggestPlan({ era: rules, laps, baseLap, profile: race.profile, laneLoss, fuel, trackWear: wear, [kind]: scale }).stops.length;
   const ratio = (cfg.scaleMax / cfg.scaleMin) ** (1 / (cfg.steps - 1));
   const grid = Array.from({ length: cfg.steps }, (_, k) => cfg.scaleMin * ratio ** k);
   // More wear means more stops; a dearer stop means fewer: read the grid so the count rises.
@@ -667,7 +675,8 @@ export const energyPush = (rules, car) => {
     return { attack: kers.passBonus, defend: mode === "deploy" ? spec.defendBonus : 0 };
   }
   if (car.battery <= spec.minChargeToAttack) return { attack: 0, defend: 0 };
-  if (car.overtakeActive) return { attack: spec.modes.overtake.passBonus, defend: 0 };
+  // The step race tells the mode live (overtakeArmed) from its deployment on the power (overtakeActive, ERS-4).
+  if (car.overtakeArmed ?? car.overtakeActive) return { attack: spec.modes.overtake.passBonus, defend: 0 };
   const deploying = mode === "deploy" || mode === "overtake";
   return { attack: deploying ? spec.modes.deploy.passBonus : 0, defend: deploying ? spec.defendBonus : 0 };
 };
@@ -694,11 +703,18 @@ export const createRace = ({
   // WP11 (RF-SIM-13): the circuit's tyre wear (or, refuelling, what a stop is worth) that year, from the real stops.
   // RF-SIM-04: kg a lap, a lap of fuel in seconds, the era's limit (engine/energy.js).
   const fuelSpec = raceFuelOf({ race, rules, laps, year });
-  const { wearScale, stopScale } = strategyScales({ race, rules, laps, laneLoss: pitLane.stop, fuel: fuelSpec });
+  const { wearScale, stopScale } = strategyScales({ race, rules, laps, laneLoss: pitLane.stop, fuel: fuelSpec, trackWear: strategyTrackWearOf({ race, rules, laps, year: rules.year ?? year }) });
   const refuel = rules.refuelling;
   const energy = rules.energy.system === "none" ? null : rules.energy.system;
   // Track temperature: the circuit's air at the start hour (ERA5) plus the sun or the rain (OpenF1, race-weather.json temperature).
   const trackTemp = Math.round(trackTargetOf(timeline, 0) * 10) / 10;
+  // WX-2 (RF-SIM-03, RF-SIM-13): the asphalt's mean factor on the wear over this race - this afternoon's track, the
+  // rubber it starts with, the circuit's abrasion that season - which the strategists plan with (suggestPlan
+  // trackWear, stintWearOf) as the race charges it (lapBudget trackWearOf).
+  const planWear = meanTrackWearOf({ laps, evolution: rubber, trackTemp, circuitId: pitLane.circuitId, year: rules.year ?? year });
+  // The rubber on the track at the start on the weekend's scale (graining, trackRubberOf): a dry Sunday morning keeps
+  // Saturday's under the night's loss (sessions.json evolution.days); a washed track its own.
+  const rubberStart = rubber < 0 ? 0 : rubberAtSessionStart({ rubber: TRACK_TYRES.graining.saturdayRubber, sameDay: false });
   // Outside refuelling: the race plus a margin, never more than the era's maximum (a car that must save).
   const fuelStart = refuel ? laps : fuelSpec.startLaps;
 
@@ -731,7 +747,7 @@ export const createRace = ({
       const ownTyre = qualifyingTyre && startTyres?.[id] && rules.tyres.compounds.includes(startTyres[id]) ? startTyres[id] : qualifyingTyre;
       const startsOnQualifyingTyre = ownTyre && index < 10;
       const suggested = () =>
-        suggestPlan({ year, era: rules, laps, baseLap: race.baseLap, profile: race.profile, crew: crews[entrant.teamId], firstCompound: startsOnQualifyingTyre ? ownTyre : null, laneLoss: pitLane.stop, wearScale, stopScale, fuel: fuelSpec });
+        suggestPlan({ year, era: rules, laps, baseLap: race.baseLap, profile: race.profile, crew: crews[entrant.teamId], firstCompound: startsOnQualifyingTyre ? ownTyre : null, laneLoss: pitLane.stop, wearScale, stopScale, fuel: fuelSpec, trackWear: planWear });
       let plan = normalisePlan(plans[id] || suggested(), laps, rules);
       if (startsOnQualifyingTyre && plan.compounds[0] !== ownTyre) {
         // The player's plan keeps its stops; a rival re-plans around the tyre it must start on.
@@ -851,6 +867,8 @@ export const createRace = ({
     fuelSpec,
     // The rubber on the track at the start: a wet Saturday washed some off (race-weather.json rubber).
     evolution: rubber,
+    rubberStart,
+    planWear,
     track: {
       ref: circuit.ref,
       km: circuit.km,
@@ -1281,7 +1299,7 @@ export const rivalCalls = (state, car, lap = state.lap) => {
   // How far the tyres must still go: to the next stop, or the flag.
   const nextStop = car.plan.stops.find((stop) => stop >= lap);
   const stintLeft = (nextStop ?? state.laps) - lap + 1;
-  const spare = 1 - life - (stintLeft * (car.wearFactor ?? 1)) / Math.max(1, tyreSpec(car.compound, rules).life);
+  const spare = 1 - life - (stintLeft * stintWearOf(state, car)) / Math.max(1, tyreSpec(car.compound, rules).life);
   if (hotForSave(gripC(tyreThermalOf(state, car, rules)), tyreWindowOf(car, rules)) || life > 0.92) car.mode = "save";
   else if (car.outLap) car.mode = "push";
   else if (stuck && remaining > 3) car.mode = ai.cleanAirMode;
@@ -1419,7 +1437,7 @@ export const beginLapWorld = (state, lap) => {
   // pulls it towards the air plus the rain's offset (race-weather.json temperature, OpenF1). A cloud
   // passing in the dry does not move it lap by lap.
   if (state.trackTempBase !== undefined) {
-    const drift = Math.sin((lap / state.laps) * Math.PI) * 3 - (lap / state.laps) * 2;
+    const drift = trackDriftAt(lap, state.laps);
     const raining = weather.states && weather.states[Math.min(lap, state.laps)] >= WB.states.rainFrom;
     const target = (raining ? Math.min(state.trackTempBase, trackTargetOf(weather, lap)) : weather.states ? state.trackTempBase : state.trackTempBase - wetness * 16) + drift;
     state.trackTemp = Math.round((state.trackTemp + (target - state.trackTemp) * WB.temperature.relaxPerLap) * 10) / 10;
@@ -1429,7 +1447,7 @@ export const beginLapWorld = (state, lap) => {
   // Rubber goes down through a dry race and the track quickens; water washes it off (race-weather.json rubber).
   const h = weather.water ? weather.water[Math.min(lap, state.laps)] ?? 0 : depthOfWetness(wetness);
   state.evolution =
-    h > WB.grip.dryBelowMm ? Math.max(Math.min(0, state.evolution || 0), (state.evolution || 0) - WB.rubber.washPerMm * h) : Math.min(1, (state.evolution || 0) + 1 / Math.max(10, state.laps * 0.55));
+    h > WB.grip.dryBelowMm ? Math.max(Math.min(0, state.evolution || 0), (state.evolution || 0) - WB.rubber.washPerMm * h) : rubberAfterDryLap(state.evolution, state.laps);
 
   if (weatherClass(previousWetness) !== climate && lap > 1) {
     pushEvent(state, { type: wetness > previousWetness ? "rain" : "drying", wetness }, lap);
@@ -1442,6 +1460,100 @@ export const beginLapWorld = (state, lap) => {
 /** KERS (RF-SIM-05): the deploy budget is restored at the line every lap. */
 export const restoreKers = (rules, car) => {
   if (rules.energy.kers && car.battery !== null && car.battery !== undefined) car.battery = 100;
+};
+
+const TRACK_TYRES = TYRE_THERMAL.track;
+/** TYR-1: the reference set the step sim's band weights were measured on (race-physics.json budget.tyre). */
+const PHYSICS_TYRE = physicsBalance.budget.tyre;
+
+/**
+ * Pure (WX-2, SRS §6): the abrasion level of circuit `circuitId`'s asphalt in season `year` (race-tyres.json
+ * track.abrasion.levels: per circuit, the seasons of each surface; a year outside them - the asphalt before a
+ * resurfacing, whose level is not known - and a circuit without a row take defaultLevel). Without a year, the
+ * last surface listed.
+ */
+export const abrasionLevelOf = (circuitId, year = null, a = TRACK_TYRES.abrasion) => {
+  const periods = circuitId ? a.levels[circuitId] : null;
+  if (!Array.isArray(periods) || !periods.length) return a.defaultLevel;
+  if (!Number.isFinite(year)) return periods[periods.length - 1].level;
+  const hit = periods.find((p) => (p.from === null || year >= p.from) && (p.to === null || year <= p.to));
+  return hit ? hit.level : a.defaultLevel;
+};
+
+/**
+ * Pure (RF-SIM-11): the rubber race.js beginLapWorld lays down on a dry lap of a `laps`-lap race - full at 55 %
+ * of the distance (at least ten laps) - from `evolution`.
+ */
+export const rubberAfterDryLap = (evolution, laps) => Math.min(1, (evolution || 0) + 1 / Math.max(10, laps * 0.55));
+
+/** Pure: the afternoon's drift of the dry track temperature over the race on lap `lap` of `laps` (beginLapWorld). */
+export const trackDriftAt = (lap, laps) => Math.sin((lap / laps) * Math.PI) * 3 - (lap / laps) * 2;
+
+/**
+ * Pure (WX-2, RF-SIM-13, SRS 4.2): the mean factor of the asphalt on the wear over a dry race of `laps` laps that
+ * starts with `evolution` of rubber and a `trackTemp` °C track - the rubber laid down lap by lap and the
+ * afternoon's drift, as the race charges them (lapBudget trackWearOf) - so the plan sees the wear the race will
+ * charge. 1 on the mean race at trackRefC (refEvolution).
+ */
+export const meanTrackWearOf = ({ laps, evolution = 0, trackTemp = THERMAL.trackRefC, circuitId = null, year = null }) => {
+  const n = Math.max(1, Math.round(laps || 1));
+  let rubber = evolution || 0;
+  let sum = 0;
+  for (let lap = 1; lap <= n; lap += 1) {
+    rubber = rubber < 0 ? rubber : rubberAfterDryLap(rubber, n);
+    sum += trackWearOf({ evolution: rubber, trackTemp: trackTemp + trackDriftAt(lap, n), circuitId, year }).factor;
+  }
+  return sum / n;
+};
+
+/**
+ * WX-2 / WP11 (RF-SIM-13): the asphalt's factor a Grand Prix's strategists are calibrated with on its real stops
+ * (strategyScales): a normal dry Sunday (rubber 0 at the start) at the dry track temperature of its climate
+ * (weather climateTrackTempOf, ERA5 at the start hour), on its asphalt that season.
+ */
+export const strategyTrackWearOf = ({ race, rules, laps, year = rules?.year ?? null }) => {
+  const circuitId = circuitIdOf(race, circuitFor(race, year).ref);
+  return meanTrackWearOf({ laps, evolution: 0, trackTemp: climateTrackTempOf(race), circuitId, year });
+};
+
+/**
+ * Pure (WX-2, RF-SIM-03 graining): the rubber on the track itself, 0..1, on the weekend's scale (sessions.json
+ * evolution.days) - not the race's own 0..1 (`evolution`, which starts at 0 on every dry Sunday): the Sunday
+ * morning's `rubberStart` (createRace) plus what the race lays down from there; a washed track (evolution below 0)
+ * is as the water left it.
+ */
+export const trackRubberOf = ({ evolution = 0, rubberStart = 0 }) => (evolution < 0 ? evolution : rubberStart + (1 - rubberStart) * evolution);
+
+/**
+ * Pure (WX-2; RF-SIM-03, RF-SIM-11, RNF-05): the asphalt's factor on a dry tyre's wear this lap -
+ * the rubber laid down (`evolution`, race.js beginLapWorld: 0 green, 1 rubbered in, below 0 washed) and the
+ * surface's abrasion on the circuit `circuitId` (Pirelli's 1-5 scale, race-tyres.json track.abrasion), which
+ * sets how much a hot track over trackRefC wears more (race-eras.json tyres.thermal.trackWearPerC). Both are 1
+ * on the mean race (refEvolution, trackRefC), so the wear the real stops were calibrated with stays (strategyScales).
+ */
+export const trackWearOf = ({ evolution = 0, trackTemp = THERMAL.trackRefC, circuitId = null, year = null }) => {
+  const r = TRACK_TYRES.rubber;
+  const a = TRACK_TYRES.abrasion;
+  const rubber = clamp(1 + r.wearPerUnit * (r.refEvolution - evolution), r.min, r.max);
+  // The scale's neutral level is defaultLevel (3 of Pirelli's 1-5): 1 there at any temperature.
+  const abrasion = Math.max(0, 1 + (abrasionLevelOf(circuitId, year) - a.defaultLevel) * a.perLevel);
+  const heat = Math.max(0.2, 1 + (trackTemp - THERMAL.trackRefC) * THERMAL.trackWearPerC * abrasion);
+  return { rubber, abrasion, heat, factor: rubber * heat };
+};
+
+/**
+ * Pure (WX-2, RF-SIM-03 graining): how grained a dry set is this lap, 0..1 - a green track (rubber below
+ * track.graining.greenBelow) and a cold one (below coldBelowC, fully at fullColdC) on a new set, gone after
+ * lastsLaps laps of the set, softer compounds more. Returns the lap time it costs and its extra wear share.
+ */
+export const grainingOf = ({ compound, tyreAge = 0, evolution = 0, trackTemp = THERMAL.trackRefC, wetTyre = false }) => {
+  const g = TRACK_TYRES.graining;
+  if (wetTyre) return { level: 0, time: 0, wear: 0 };
+  const green = clamp((g.greenBelow - evolution) / g.greenBelow, 0, 1);
+  const cold = clamp((g.coldBelowC - trackTemp) / (g.coldBelowC - g.fullColdC), 0, 1);
+  const fresh = clamp(1 - tyreAge / g.lastsLaps, 0, 1);
+  const level = green * cold * fresh * (g.byCompound[compound] ?? g.byCompound.default);
+  return { level, time: g.timeSec * level, wear: g.wearGain * level };
 };
 
 /**
@@ -1474,8 +1586,13 @@ export const lapBudget = (state, car, { lap = state.lap, wetness, sc = state.saf
   // The mistake chance reads the cold in its own unit (race-tyres.json gripCurve.mistakeColdPerC).
   const cold = heat.lap.coldC * TYRE_THERMAL.gripCurve.mistakeColdPerC;
   const wing = car.wing ?? 0;
+  // WX-2 (RF-SIM-03, RF-SIM-11): the asphalt - rubber, abrasion and its heat - and graining on a green, cold track.
+  const wetTyre = isWetTyre(car.compound);
+  const asphalt = trackWearOf({ evolution: state.evolution || 0, trackTemp, circuitId: state.pitLane?.circuitId ?? null, year: rules.year ?? state.year });
+  // Graining reads the rubber on the track (the weekend's, trackRubberOf), not the race's own scale.
+  const grain = grainingOf({ compound: car.compound, tyreAge: car.tyreAge, evolution: trackRubberOf({ evolution: state.evolution || 0, rubberStart: state.rubberStart ?? 0 }), trackTemp, wetTyre });
   const wearRate =
-    car.wearFactor * mode.wear * (1 + heat.cost.wear + dirty * THERMAL.dirtyWear + Math.max(0, -wing) * THERMAL.negativeWingWear) * (1 + (trackTemp - THERMAL.trackRefC) * THERMAL.trackWearPerC);
+    car.wearFactor * mode.wear * (1 + heat.cost.wear + dirty * THERMAL.dirtyWear + Math.max(0, -wing) * THERMAL.negativeWingWear) * (wetTyre ? 1 + (trackTemp - THERMAL.trackRefC) * THERMAL.trackWearPerC : asphalt.factor) * (1 + grain.wear);
   car.tyreWear += wearRate * (sc ? THERMAL.scWear : 1);
   const tyre = isWetTyre(car.compound)
     ? tyreTime({ compound: car.compound, age: car.tyreAge, wetness, era: rules, baseLap })
@@ -1499,7 +1616,7 @@ export const lapBudget = (state, car, { lap = state.lap, wetness, sc = state.saf
     energyTime = step.time;
   }
 
-  const thermal = heat.cost.time;
+  const thermal = heat.cost.time + grain.time;
   // Dirty air, and in the wet the spray of the car ahead (race-weather.json spray; the step sim applies it by distance).
   const spray = sc || lap <= 1 ? 0 : sprayLossOf(depthOfWetness(wetness), car.gapAhead);
   const wake = dirty * rules.dirtyAir + spray;
@@ -1511,7 +1628,22 @@ export const lapBudget = (state, car, { lap = state.lap, wetness, sc = state.saf
     wing * wetness * baseLap * 0.012 +
     tacticTime(car, baseLap);
   car.expected = expected;
-  return { expected, wake, volatility, dirty, cold, wing, wetness, mix, energyTime, spray, rubber: state.evolution || 0, heat };
+  // TYR-1 (RF-SIM-03): the grip this set has lost or kept against the reference set - its wear and cliff against
+  // the same set after race-physics.json budget.tyre.refLaps laps at this lap's wear rate, its heat out of the window
+  // and graining - which the step sim spends where grip limits the car (engine/sim/trackTables.js tyreSens) instead
+  // of by band like the rest. budget.sensitivity was measured on first-stint race laps (PT-3, OpenF1 laps 3-8), so
+  // their tyre is already in it: only the difference from it moves (a new set gains in the corners and the exits, a
+  // worn one loses there). The compound's offset and the water stay with the rest (the wet sectors share the water:
+  // stepRace wetLap). The reference set is refLaps laps old at this set's base wear rate - the car and the circuit
+  // (car.wearFactor) on the mean race's asphalt (rubber at refEvolution, the track at trackRefC: trackWearOf is 1
+  // there), in the normal mode, in clean air, without graining and not behind the safety car - so neither this lap's
+  // conditions nor its graining move the reference and tyreTime is the set's own loss against it (a safety-car lap
+  // wears the set at scWear and the reference stays where it was).
+  const refAge = PHYSICS_TYRE.refLaps * car.wearFactor * trackWearOf({ evolution: TRACK_TYRES.rubber.refEvolution }).factor;
+  const reference = isWetTyre(car.compound)
+    ? tyreTime({ compound: car.compound, age: PHYSICS_TYRE.refLaps, wetness, era: rules, baseLap })
+    : tyreTime({ compound: car.compound, age: refAge, wetness, era: rules, wearFactor: 1, baseLap });
+  return { expected, wake, volatility, dirty, cold, wing, wetness, mix, energyTime, spray, rubber: state.evolution || 0, heat, tyreTime: tyre - reference + thermal };
 };
 
 /**
@@ -2394,7 +2526,7 @@ export const scStopCall = (state, car, stream, { lap = state.lap, remaining = st
   // The set fitted runs to the stop after the one brought forward, or to the flag.
   const later = car.plan.stops.find((stop) => stop > soon);
   const stint = (later ?? state.laps) - lap;
-  const wear = car.wearFactor ?? 1;
+  const wear = stintWearOf(state, car);
   let compound = nextPlannedCompound(car, rules);
   if (tyreSpec(compound, rules).life < stint * 0.85 * wear) {
     compound = dryCompoundFor(stint, rules, wear);
@@ -2454,7 +2586,7 @@ export const pitDecision = (state, car, wetness, stream, { lap = state.lap, orde
       }
     }
     if (!wanted && isWetTyre(car.compound) && wetness < 0.16 + gamble * 0.08 && reactsNow) {
-      return { compound: dryCompoundFor(remaining, rules, car.wearFactor), planned: false, fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
+      return { compound: dryCompoundFor(remaining, rules, stintWearOf(state, car)), planned: false, fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
     }
     if (isWetTyre(car.compound)) return null;
     // RF-SIM-09: a broken front wing costing more than contact.repairAbove s a lap is changed.
@@ -2481,7 +2613,7 @@ export const pitDecision = (state, car, wetness, stream, { lap = state.lap, orde
     const lastStint = !car.plan.stops.some((stop) => stop > lap);
     // The last set must reach the flag: a softer planned tyre gives way to one that lasts.
     const planned = nextPlannedCompound(car, rules);
-    const compound = tyreChanges && !car.isUser && lastStint && tyreSpec(planned, rules).life < remaining * 0.85 * (car.wearFactor ?? 1) ? dryCompoundFor(remaining, rules, car.wearFactor) : planned;
+    const compound = tyreChanges && !car.isUser && lastStint && tyreSpec(planned, rules).life < remaining * 0.85 * stintWearOf(state, car) ? dryCompoundFor(remaining, rules, stintWearOf(state, car)) : planned;
     return { compound, planned: true, fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
   }
 
@@ -2493,7 +2625,7 @@ export const pitDecision = (state, car, wetness, stream, { lap = state.lap, orde
 
   // Tyres off the cliff with a long way to go: an unplanned stop (only where tyres may be changed).
   if (tyreChanges && !car.isUser && !isWetTyre(car.compound) && tyreLifeUsed(car, rules) > 1.15 && remaining > 8) {
-    return { ...unplannedStop(car, lap, dryCompoundFor(remaining, rules, car.wearFactor)), fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
+    return { ...unplannedStop(car, lap, dryCompoundFor(remaining, rules, stintWearOf(state, car))), fuel: refuel ? fuelToNextStop(car, lap, state.laps) : 0 };
   }
 
   return null;
@@ -2568,6 +2700,9 @@ export const nextPlannedCompound = (car, eraOrRules) => {
 };
 
 /** The dry tyre that gets you to the flag from here: the softest one that lasts (its life in laps at `wearFactor`). */
+/** WX-2: the wear a lap of a stint costs this car as the strategist reads it - its own and the asphalt's (state.planWear). */
+export const stintWearOf = (state, car) => (car.wearFactor ?? 1) * (state.planWear ?? 1);
+
 export const dryCompoundFor = (remaining, eraOrRules, wearFactor = 1) => {
   const rules = rulesFor(eraOrRules);
   const options = rules.tyres.compounds;

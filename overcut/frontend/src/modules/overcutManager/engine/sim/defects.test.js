@@ -40,8 +40,10 @@ describe("WP11 · no lap quicker than 0.9 x baseLap after a red flag or a safety
   // since SIM-C3 - fewer duel touches, calibration.stepCollision against f1db -, "r40" since WX-C2 - "r13" was a
   // wet race and the measured spray loss, GS-11, moved it; "r13" after SIM-C1,
   // "r10" before, "r6" before the fuel's real weight, RF-SIM-04 - and "r2" in the quick one); Monza 2012
-  // safety cars. r6 is a dry race, so later weather changes do not move it.
-  const cases = [...["r6", "r1", "r2"].map((seed) => [2005, "silverstone", seed]), ...["r8", "r3"].map((seed) => [2012, "monza", seed])];
+  // safety cars. r6 is a dry race, so later weather changes do not move it. "r10" again since wp/sim-traction
+  // (TYR-1 tyre time spent where grip limits the car, WX-2 rubber/abrasion/graining in the wear): r6 no longer
+  // stops; r10 is the first dry seed with a step-race red flag (r10, r35 wet, r42 in r1-r60).
+  const cases = [...["r10", "r1", "r2"].map((seed) => [2005, "silverstone", seed]), ...["r8", "r3"].map((seed) => [2012, "monza", seed])];
   let runs = [];
   beforeAll(() => {
     runs = cases.map(([year, circuit, seed]) => both(year, circuit, seed));

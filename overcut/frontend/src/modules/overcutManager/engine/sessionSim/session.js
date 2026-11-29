@@ -523,6 +523,14 @@ const pickSet = (car, compound, choice) => {
 
 // ------------------------------------------------------------------ laps
 
+/**
+ * TYR-1 (RF-SIM-03, RF-WKD-03): what set `set` ({compound, laps}) has lost against a new set of its compound, in
+ * seconds a lap, in `wetness` of `era` - the share of a timed lap the step session spends where grip limits the
+ * car (engine/sim/stepRace.js beginSessionLap `tyreTime`); the compound's own offset stays with the rest of the lap.
+ */
+export const sessionTyreWearTimeOf = ({ set, wetness = 0, era }) =>
+  tyreTime({ compound: set.compound, age: Math.max(1, set.laps), wetness, era }) - tyreTime({ compound: set.compound, age: 1, wetness, era });
+
 /** The time of a lap of this kind starting now (and its sectors), drawn from the car's own stream. */
 const lapTimeOf = (state, car, kind) => {
   const plan = car.run.plan;
@@ -551,7 +559,8 @@ const lapTimeOf = (state, car, kind) => {
   const where = car.stream.int(0, 2);
   const shares = [a, b - a, 1 - b];
   const sectors = shares.map((share, index) => clean * share + extra * (B.pace.sectorNoiseShare * (split[index] / sum) + (index === where ? 1 - B.pace.sectorNoiseShare : 0)));
-  return { time, sectors, mistake: mistake > 0, where };
+  // TYR-1: the set's wear in the lap, for the step session to spend by tyreSens (beginSessionLap).
+  return { time, sectors, mistake: mistake > 0, where, tyreWear: sessionTyreWearTimeOf({ set, wetness: wet, era: state.era }) };
 };
 
 // ------------------------------------------------------------------ local yellows (SES-3)

@@ -97,5 +97,68 @@
     "source": "OpenF1 laps/stints: Baréin 2023 (7953), Baréin 2024 (9472), España 2024 (9539); 128 tandas de 10 vueltas o más tras una parada",
     "outLapLossSec": [0.2, 0.6],
     "flyingLapLossSec": 0.05
+  },
+  "track": {
+    "$comment": "WX-2 (RF-SIM-03, RF-SIM-11, RNF-07): el asfalto y su goma en el desgaste y el graining (race.js lapBudget trackWearOf / grainingOf). Todo multiplicativo y sin dados (RNF-05). El desgaste de cada GP está calibrado con las paradas reales (race.js strategyScales, wearScale). La goma se normaliza para valer 1 en la carrera media (refEvolution: la media de state.evolution en una carrera seca que empieza en 0 y llega a 1 en el 55 % de las vueltas: 0,55 × 0,5 + 0,45 × 1 = 0,725). La abrasión multiplica la sensibilidad a la temperatura de la pista sobre trackRefC (race-eras.json tyres.thermal): solo vale 1 en todos los circuitos a trackRefC (30 °C); a otra temperatura el factor del asfalto se aleja de 1, más cuanto más abrasivo. Por eso la calibración con las paradas reales se hace con el factor que tendría ese GP en su clima (race.js strategyTrackWearOf: la pista seca media del ERA5 a la hora de salida, la goma media) y el estratega de cada carrera planifica con el de su pista de ese día (createRace): lo que la carrera cobra es lo que el plan ve.",
+    "rubber": {
+      "$comment": "Pista verde o lavada (goma por debajo de la media de carrera): más deslizamiento y más desgaste; pista engomada: menos. Factor 1 + wearPerUnit × (refEvolution − goma), acotado por min y max. NV: la idea de Pirelli de que una pista verde desgasta más y la goma lo reduce; la cifra es una decisión de modelo.",
+      "status": "NV",
+      "refEvolution": 0.725,
+      "wearPerUnit": 0.2,
+      "min": 0.85,
+      "max": 1.35
+    },
+    "abrasion": {
+      "$comment": "Abrasión del asfalto en la escala 1-5 de las previas de Pirelli (circuitos por id de f1db). Multiplica la sensibilidad del desgaste a la temperatura: 1 + (nivel − 3) × perLevel. Así una pista abrasiva y caliente (Baréin a 40 °C) desgasta más que una lisa a la misma temperatura, y el neumático nuevo saca más ventaja en tracción (TYR-1). NV: niveles escritos de memoria de las infografías de Pirelli 2023-2024, pendientes de verificar; los circuitos sin nivel usan defaultLevel (el nivel neutro de la escala, 3). Cada nivel vale para su asfalto: levels[circuito] es una lista de tramos {from, to, level} por temporada (null: sin límite) y fuera de ellos, con el asfalto anterior a un repavimentado (Silverstone 2019, Barcelona 2018, Melbourne 2022, Monza 2024...), defaultLevel: el nivel de ese asfalto viejo no se conoce. Las fechas de obra son NV (de memoria), cada una con su nota; race.js abrasionLevelOf.",
+      "status": "NV",
+      "defaultLevel": 3,
+      "perLevel": 0.35,
+      "levels": {
+        "bahrain": [{"from": null, "to": null, "level": 5, "status": "NV", "note": "sin fecha de repavimentado conocida: vale para todos los años (NV: verificar las obras del asfalto)"}],
+        "jeddah": [{"from": 2021, "to": null, "level": 2, "status": "NV", "note": "circuito nuevo (2021)"}],
+        "melbourne": [{"from": 2022, "to": null, "level": 2, "status": "NV", "note": "repavimentado con el cambio de trazado de 2022 (NV: verificar)"}],
+        "suzuka": [{"from": null, "to": null, "level": 4, "status": "NV", "note": "sin fecha de repavimentado conocida: vale para todos los años (NV: verificar las obras del asfalto)"}],
+        "shanghai": [{"from": null, "to": null, "level": 3, "status": "NV", "note": "sin fecha de repavimentado conocida: vale para todos los años (NV: verificar las obras del asfalto)"}],
+        "miami": [{"from": 2022, "to": null, "level": 2, "status": "NV", "note": "circuito nuevo (2022); repavimentado en 2023 (NV: verificar)"}],
+        "imola": [{"from": null, "to": null, "level": 3, "status": "NV", "note": "sin fecha de repavimentado conocida: vale para todos los años (NV: verificar las obras del asfalto)"}],
+        "monaco": [{"from": null, "to": null, "level": 1, "status": "NV", "note": "sin fecha de repavimentado conocida: vale para todos los años (NV: verificar las obras del asfalto)"}],
+        "montreal": [{"from": null, "to": null, "level": 2, "status": "NV", "note": "sin fecha de repavimentado conocida: vale para todos los años (NV: verificar las obras del asfalto)"}],
+        "catalunya": [{"from": 2018, "to": null, "level": 4, "status": "NV", "note": "repavimentado antes de 2018 (NV: verificar)"}],
+        "spielberg": [{"from": null, "to": null, "level": 3, "status": "NV", "note": "sin fecha de repavimentado conocida: vale para todos los años (NV: verificar las obras del asfalto)"}],
+        "silverstone": [{"from": 2019, "to": null, "level": 4, "status": "NV", "note": "repavimentado entero en 2019 tras el bacheado del de 2018 (NV: verificar la fecha)"}],
+        "hungaroring": [{"from": 2016, "to": null, "level": 3, "status": "NV", "note": "repavimentado en 2016 (NV: verificar)"}],
+        "spa-francorchamps": [{"from": null, "to": null, "level": 4, "status": "NV", "note": "sin fecha de repavimentado conocida: vale para todos los años (NV: verificar las obras del asfalto)"}],
+        "zandvoort": [{"from": 2021, "to": null, "level": 4, "status": "NV", "note": "el trazado de la vuelta a F1 (2021)"}],
+        "monza": [{"from": 2024, "to": null, "level": 2, "status": "NV", "note": "repavimentado entero antes del GP de 2024 (NV: verificar; las infografías de 2023 son del asfalto anterior)"}],
+        "baku": [{"from": 2016, "to": null, "level": 2, "status": "NV", "note": "primer GP (2016)"}],
+        "marina-bay": [{"from": null, "to": null, "level": 3, "status": "NV", "note": "sin fecha de repavimentado conocida: vale para todos los años (NV: verificar las obras del asfalto)"}],
+        "austin": [{"from": 2012, "to": null, "level": 4, "status": "NV", "note": "primer GP (2012); parcheado en 2022 por los baches (NV)"}],
+        "mexico-city": [{"from": 2015, "to": null, "level": 2, "status": "NV", "note": "trazado y asfalto nuevos para la vuelta de 2015"}],
+        "interlagos": [{"from": 2014, "to": null, "level": 3, "status": "NV", "note": "repavimentado en 2014 (NV: verificar)"}],
+        "las-vegas": [{"from": 2023, "to": null, "level": 1, "status": "NV", "note": "circuito nuevo (2023)"}],
+        "lusail": [{"from": 2021, "to": null, "level": 4, "status": "NV", "note": "primer GP (2021); repavimentado en 2023 (NV: verificar)"}],
+        "yas-marina": [{"from": null, "to": null, "level": 3, "status": "NV", "note": "sin fecha de repavimentado conocida: vale para todos los años (NV: verificar las obras del asfalto)"}]
+      }
+    },
+    "graining": {
+      "$comment": "RF-SIM-03 (graining opcional, C): en pista verde (goma bajo greenBelow) y fría (pista bajo coldBelowC, a tope en fullColdC) un set de seco nuevo se granula: pierde timeSec por vuelta y desgasta × (1 + wearGain) a tope, y se le pasa en lastsLaps vueltas del set. Es tiempo de agarre: el paso por pasos lo reparte como el del neumático (race-physics.json budget.tyre). byCompound: los blandos granulan más. La goma que mira es la de la pista, no la de la carrera: el domingo seco amanece con la goma del sábado (saturdayRubber, la Q3 la deja al tope de la era: NV) pasada por sessions.json evolution.days (rocío y noche, nextDay; nunca bajo supportFloor, la de las carreras de apoyo: weather rubberAtSessionStart) y la carrera la sube desde ahí (state.evolution 0 → 1); una pista lavada (sundayRubber negativo, race-weather.json rubber) empieza en su goma. Así una salida en seco con frío no granula siempre: solo una pista lavada o sin goma. NV: el fenómeno lo describe Pirelli; las cifras son decisión de modelo.",
+      "status": "NV",
+      "greenBelow": 0.35,
+      "saturdayRubber": 1,
+      "coldBelowC": 28,
+      "fullColdC": 15,
+      "timeSec": 0.6,
+      "wearGain": 0.25,
+      "lastsLaps": 6,
+      "byCompound": {
+        "default": 0.7,
+        "hypersoft": 1.2,
+        "ultrasoft": 1.1,
+        "supersoft": 1.05,
+        "soft": 1,
+        "medium": 0.7,
+        "hard": 0.45
+      }
+    }
   }
 }

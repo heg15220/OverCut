@@ -17,7 +17,7 @@
   },
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "integration", "model", "paceHeat", "dirtyAirHeat", "neutralHeat", "wet", "load", "formation", "blankets", "windows", "gripCurve", "calls", "calibration"],
+  "required": ["version", "integration", "model", "paceHeat", "dirtyAirHeat", "neutralHeat", "wet", "load", "formation", "blankets", "windows", "gripCurve", "calls", "calibration", "track"],
   "properties": {
     "$comment": { "type": "string" },
     "version": { "type": "integer", "minimum": 1 },
@@ -194,6 +194,76 @@
           "maxItems": 2
         },
         "flyingLapLossSec": { "$ref": "#/definitions/nonNegative" }
+      }
+    },
+    "track": {
+      "$comment": "WX-2 (RF-SIM-03, RF-SIM-11): goma, abrasión y graining en el desgaste (race.js lapBudget).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rubber", "abrasion", "graining"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "rubber": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "refEvolution", "wearPerUnit", "min", "max"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "enum": ["NV", "pending", "measured"] },
+            "refEvolution": { "type": "number", "minimum": 0, "maximum": 1 },
+            "wearPerUnit": { "type": "number", "minimum": 0, "maximum": 2 },
+            "min": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "max": { "type": "number", "minimum": 1, "maximum": 3 }
+          }
+        },
+        "abrasion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "defaultLevel", "perLevel", "levels"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "enum": ["NV", "pending", "measured"] },
+            "defaultLevel": { "type": "number", "minimum": 1, "maximum": 5 },
+            "perLevel": { "type": "number", "minimum": 0, "maximum": 1 },
+            "levels": {
+              "$comment": "Por circuito (id de f1db), los tramos de temporadas de su asfalto: fuera de ellos vale defaultLevel.",
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["from", "to", "level", "status"],
+                  "properties": {
+                    "from": { "type": ["integer", "null"], "minimum": 1950, "maximum": 2100 },
+                    "to": { "type": ["integer", "null"], "minimum": 1950, "maximum": 2100 },
+                    "level": { "type": "integer", "minimum": 1, "maximum": 5 },
+                    "status": { "enum": ["NV", "pending", "measured"] },
+                    "note": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "graining": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "greenBelow", "saturdayRubber", "coldBelowC", "fullColdC", "timeSec", "wearGain", "lastsLaps", "byCompound"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "enum": ["NV", "pending", "measured"] },
+            "greenBelow": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "saturdayRubber": { "type": "number", "minimum": 0, "maximum": 1 },
+            "coldBelowC": { "$ref": "#/definitions/celsius" },
+            "fullColdC": { "$ref": "#/definitions/celsius" },
+            "timeSec": { "$ref": "#/definitions/nonNegative" },
+            "wearGain": { "$ref": "#/definitions/nonNegative" },
+            "lastsLaps": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 },
+            "byCompound": { "type": "object", "required": ["default"], "properties": { "default": { "$ref": "#/definitions/nonNegative" } }, "additionalProperties": { "$ref": "#/definitions/nonNegative" } }
+          }
+        }
       }
     }
   }

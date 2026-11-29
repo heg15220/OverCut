@@ -197,9 +197,23 @@
     "budget": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["sensitivity", "share"],
+      "required": ["sensitivity", "share", "tyre"],
       "properties": {
         "$comment": {"type": "string"},
+        "tyre": {
+          "$comment": "TYR-1/TYR-2 (RF-SIM-03): reparto propio del tiempo del neumático por la traza con menos agarre (engine/sim/trackTables.js tyreSens, trackGeometry tyreSpeed).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "probeGrip", "refLaps", "refLapsSource", "share"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "status": {"enum": ["NV", "measured", "pending"]},
+            "probeGrip": {"type": "number", "minimum": 0.8, "exclusiveMaximum": 1},
+            "refLaps": {"type": "number", "minimum": 0, "maximum": 30},
+            "refLapsSource": {"$ref": "#/definitions/text"},
+            "share": {"type": "array", "items": {"type": "number", "minimum": -0.5, "maximum": 1}, "minItems": 2, "maxItems": 2}
+          }
+        },
         "sensitivity": {
           "type": "object",
           "additionalProperties": false,

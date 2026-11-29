@@ -196,8 +196,18 @@ const roughFrameOf = (track, spec, lo, hi) => {
   return { roughX, roughY, roughNx, roughNy, roughErr, roughDiag: diag };
 };
 
+/** A lateral `l` outside the room at distance share `d` (by more than rounding). */
+const outsideRoom = (G, d, l) => {
+  const k = Math.min(G.m - 1, (frac(d) * G.m) | 0);
+  return l > G.hi[k] + 1e-9 || l < G.lo[k] - 1e-9;
+};
+
 /** GS-07: are cars at (Pa, la) and (Pb, lb) certainly too far apart for their drawn boxes to touch? */
 const roughApart = (G, Pa, la, Pb, lb) => {
+  // The rough error was measured for laterals inside the room only (roughFrameOf): a car held outside it (rule 3
+  // keeps last step's lateral while the room narrows under it) is drawn clamped onto the edge (trackData.js
+  // lineAt), off the rough place by more than the bound - such a pair is always tested where drawn (GS-07, nos88-1).
+  if (outsideRoom(G, Pa, la) || outsideRoom(G, Pb, lb)) return false;
   const n = G.roughX.length;
   const fa = frac(Pa) * n;
   const fb = frac(Pb) * n;

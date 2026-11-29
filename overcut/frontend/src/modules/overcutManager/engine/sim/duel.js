@@ -940,7 +940,7 @@ export const startPass = (state, a, b, sign, extra = {}) => {
     const event = {
       type, carId: state.cars[a].id, otherId: state.cars[b].id, corner: extra.corner ?? null, drs: Boolean(extra.drs),
       ...(extra.switchback ? { switchback: true } : {}),
-      ...(state.cars[a].overtakeActive ? { overtakeMode: true } : {}),
+      ...((state.cars[a].overtakeArmed ?? state.cars[a].overtakeActive) ? { overtakeMode: true } : {}),
     };
     // SIM-C2: a pass won on a DRS straight is driven there first; its event is told when it is made (finishStraight).
     if (extra.straight !== undefined && sim.spPhase) {

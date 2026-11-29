@@ -166,7 +166,10 @@ describe("HUD-5 · a real quick race with a safety car", () => {
       // The live check below steps to the first neutralisation the flag names: a VSC before the SC
       // would be that one (a race that has both is not what it measures).
       const vscFirst = state.events.slice(0, Math.max(0, deployed)).some((event) => event.type === "vsc");
-      if (deployed >= 0 && !vscFirst && state.events.slice(deployed).some((event) => event.type === "sc-in" && !event.virtual)) return state;
+      // The live check reaches it with at most 60 "next event" steps: a safety car out before half distance
+      // (wp/sim-traction moved the first race found to one with its safety car on lap 44 of 57, 100 events in).
+      const early = deployed >= 0 && state.events[deployed].lap <= state.laps / 2;
+      if (early && !vscFirst && state.events.slice(deployed).some((event) => event.type === "sc-in" && !event.virtual)) return state;
     }
     return null;
   };

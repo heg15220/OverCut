@@ -21,7 +21,7 @@
  * imports but the point-mass car (sim/physics.js), so a layout can also be checked from a script.
  */
 
-import { carFor, splineGeometry, topSpeedOf, traceOf } from "./sim/physics";
+import { carFor, physicsData, splineGeometry, topSpeedOf, traceOf, tyreGripCar } from "./sim/physics";
 
 const TAU = Math.PI * 2;
 
@@ -146,8 +146,13 @@ const refOf = (layout) => layout.ref || String(layout.id || "").split("#")[0] ||
 const speedTrace = (sampleRadii, ds, env, kappa = null) => {
   const n = sampleRadii.length;
   const k = kappa && kappa.length === n ? kappa : Float64Array.from(sampleRadii, (radius) => (radius === Infinity ? 0 : 1 / Math.max(1, radius)));
-  const trace = traceOf(env.car, k, Float64Array.from(ds));
-  return Array.from(trace.v);
+  const d = Float64Array.from(ds);
+  const trace = traceOf(env.car, k, d);
+  const out = Array.from(trace.v);
+  // TYR-1 (RF-SIM-03): the same lap on tyres with race-physics.json budget.tyre.probeGrip of the grip, so the
+  // step race knows where a grip loss costs time (engine/sim/trackTables.js tyreSens). Same arithmetic (RNF-05).
+  out.tyre = Array.from(traceOf(tyreGripCar(env.car, physicsData.budget.tyre.probeGrip), k, d).v);
+  return out;
 };
 
 /**
@@ -449,6 +454,7 @@ const finishCircuit = ({ layout, points, s, total, speed, time, lapTime, heading
   const rot = (array) => array.slice(lineIndex, n).concat(array.slice(0, lineIndex));
   const P = rot(points);
   const V = rot(speed);
+  const VT = speed.tyre && speed.tyre.length === n ? rot(speed.tyre) : null;
   const H = rot(heading);
   const SM = rot(samples);
   const dist = accumulate(P);
@@ -590,6 +596,8 @@ const finishCircuit = ({ layout, points, s, total, speed, time, lapTime, heading
     points: P,
     heading: H,
     speed: V,
+    // TYR-1: the trace on tyres with budget.tyre.probeGrip of the grip, per sample (null on an old circuit object).
+    tyreSpeed: VT,
     dist,
     timeShare,
     distShare,

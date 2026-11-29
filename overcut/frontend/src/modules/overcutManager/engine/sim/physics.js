@@ -81,6 +81,20 @@ export const carFor = ({ year = 2020, layoutRef = null, stats = {}, fuelKg = nul
   };
 };
 
+/**
+ * TYR-1 (RF-SIM-03, RF-SIM-01): the same car on tyres with `factor` of the grip - lateral (μ per band),
+ * traction and braking μ scaled alike; power, aero and the brake system's own limit unchanged. A worn,
+ * cold or harder tyre is a grip loss (Pirelli describes degradation as lost grip, NV for the figure), so
+ * its trace is slower where the tyre limits the car - corners and the traction-limited exits - and the
+ * same where the power does (the end of a long straight converges on the drag-limited top speed).
+ */
+export const tyreGripCar = (car, factor) => ({
+  ...car,
+  mu: { slow: car.mu.slow * factor, medium: car.mu.medium * factor, fast: car.mu.fast * factor },
+  muTraction: car.muTraction * factor,
+  muBrake: car.muBrake * factor,
+});
+
 // ------------------------------------------------------------------ car model
 
 /** Grip at speed v (m/s): slow below the slow band, fast above the fast one, linear through medium. */

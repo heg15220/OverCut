@@ -540,13 +540,15 @@ const stretchTime = (sim, index, pace, capLap, capBins = null) => {
   const M = tables.M || 0;
   const sens = tables.sens;
   const dev = sim.dev && index >= 0 && Number.isFinite(sim.dev[index]) ? sim.dev[index] : 0;
+  const q = sim.tyreQ && index >= 0 && Number.isFinite(sim.tyreQ[index]) ? sim.tyreQ[index] : 0;
   if (!M || !sens) return (to - from) * Math.max(pace, capLap);
   let total = 0;
   for (let k = Math.floor(from * M); k < Math.ceil(to * M); k += 1) {
     const lo = Math.max(from, k / M);
     const hi = Math.min(to, (k + 1) / M);
     if (!(hi > lo)) continue;
-    const own = pace * (1 - dev + dev * sens[k % M]);
+    // TYR-1: the tyre's share of the pace goes where the tyre loses time (trackTables shapeAt).
+    const own = pace * (q === 0 || !tables.tyreSens ? 1 - dev + dev * sens[k % M] : (1 - q) * (1 - dev + dev * sens[k % M]) + q * tables.tyreSens[k % M]);
     // capBins: seconds per lap of time share in each bin (the safety car's own profile), else flat.
     const cap = capBins ? capBins[k % M] : capLap;
     total += (hi - lo) * Math.max(own, cap);
