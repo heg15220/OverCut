@@ -53,6 +53,24 @@ que las del LOD0 (packs de 2010 y 2013, a 1024) o si el LOD0 ya pasa de 6,8 MiB 
 presupuesto: McLaren 1988, Arrows 1999…); entonces el showroom usa el LOD0. El manifiesto lo publica como
 `hero: { file, bytes, sha256, triangles, textureSize: [base, mapas] }`.
 
+**Volante y pantalla (`blender/find_steering.py`, RF-3D-05, CAM-C4 VIEW-15).** `build_assets.py steering` busca
+el volante de cada coche ya procesado en el marco del GLB normalizado y escribe
+`overcut/frontend/src/modules/overcutManager/data/car-steering.json` (versionado; el manifiesto y su hash no
+cambian). Primero por nombre (materiales u objetos `steer`, `wheel`, `stwhl`, `sw_`, `volante`, `lcd`…) dentro
+de la caja de la cabina (|x| < 0,3 m, entre ejes, delante de la cabeza del coche procedural de la era, que da
+`car_heads.mjs`); si lo nombrado es solo una parte (< 0,2 m de ancho) o no hay nombres, por geometría: la pieza
+suelta centrada con forma de aro (0,16–0,39 m de ancho, alto ≥ 0,4 del ancho, algo de fondo, mirando hacia
+delante o atrás) más cercana a la posición esperada, con las piezas pequeñas que caen dentro de su caja. La
+orientación es la del plano del aro sin guiñada (inclinación entre −10° y 45°). La pantalla va donde un rayo
+desde el piloto toca el propio volante arriba en el centro (o sobre la pantalla del modelo si tiene un material
+`lcd`/`display` de tamaño creíble en el aro); un rayo que atraviesa un aro abierto y cae en el salpicadero se
+descarta y se prueba más abajo. Con `--renders <carpeta>` deja tres imágenes por coche para revisarlas a ojo
+(vista desde detrás del volante con la pantalla en verde, corte lateral y la cámara Visor del juego con la
+pantalla antigua en amarillo). `OVERCUT_ASSETS_OUT` permite leer los coches procesados de otra copia del repo.
+Correcciones a mano en `assets.config.json` `steering.review` (`reject`, `confidence`, `note`). Revisión del
+2026-11-29: 153 de 157 coches medidos; sin medida el Benetton de 1986 (GLB con el morro a +Z), el McLaren de
+1997 (cabina vacía donde va la cabeza), el Ferrari de 2023 y el McLaren de 2025 (sin volante en el modelo).
+
 ## Circuitos (`blender/extract_spline.py` → `align_spline.mjs` → `blender/prepare_circuit.py`)
 
 1. **Asfalto.** Las mallas se rasterizan (caras horizontales) y se esqueletizan; el asfalto es la malla larga

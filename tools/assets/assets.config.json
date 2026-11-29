@@ -4,6 +4,22 @@
   "publicDir": "overcut/frontend/public/manager-assets",
   "manifest": "overcut/frontend/src/modules/overcutManager/data/manager-assets.json",
   "engineSplines": "overcut/frontend/src/modules/overcutManager/data/splines.json",
+  "steering": {
+    "$comment": "Volante de cada coche GLB (build_assets.py steering, blender/find_steering.py; RF-3D-05, CAM-C4 VIEW-15). review: por id <temporada>-<teamRef>, reject (motivo: queda sin medida y assetCar.js usa wheelDisplay.assetOffset), confidence (sustituye la calculada) o note.",
+    "data": "overcut/frontend/src/modules/overcutManager/data/car-steering.json",
+    "reviewedOn": "2026-11-29",
+    "reviewNote": "Revisados a ojo los 157 coches con tres imágenes por coche (build_assets.py steering --renders): vista desde detrás del volante con la pantalla en verde, corte lateral |x| < 0,2 m con el centro del aro, la pantalla y la cámara Visor, y la propia cámara Visor del juego con la pantalla antigua (assetOffset) en amarillo.",
+    "review": {
+      "1986-benetton": {"reject": "Modelo con el morro a +Z (al revés): el volante B186_SWHEEL y su columna quedan detrás de la cabeza del piloto, junto al eje trasero, y la cámara Visor cae dentro de la carrocería. Hay que girar el GLB en normalize_car.py antes de medirlo."},
+      "1997-mclaren": {"reject": "Cabina sin volante modelado en su sitio (solo un plano WHEELBACK junto al eje trasero) y la cámara Visor cae dentro de la carrocería: la cabina del modelo no está donde la cabeza del coche procedural."},
+      "2023-ferrari": {"reject": "El modelo no tiene volante ni interior de cabina (cubeta vacía bajo el halo)."},
+      "2025-mclaren": {"reject": "Concepto del autor sin volante (solo halo y reposacabezas en la cabina)."},
+      "1999-arrows": {"note": "El volante del modelo está desplazado 12 cm a la derecha del eje del coche; la pantalla va sobre él."},
+      "2025-alpine": {"note": "El volante del modelo está desplazado 11 cm a la derecha del eje del coche; la pantalla va sobre él."},
+      "1986-tyrrell": {"note": "Volante clásico abierto: la pantalla queda en el salpicadero visible por encima del cubo, dentro del aro."},
+      "1994-ferrari": {"confidence": "low", "note":"La pantalla va sobre el LCD del salpicadero del modelo (INT_LCD), por encima del aro."}
+    }
+  },
   "cars": {
     "seasons": [
       1976,

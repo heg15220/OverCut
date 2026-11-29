@@ -1,7 +1,7 @@
 """Pipeline offline de assets de OverCut Manager (ADR-001, SRS 4.3, fase 2).
 
 Uso (desde la raíz del repo OverCut o desde tools/assets):
-  python tools/assets/build_assets.py [cars] [heroes] [circuits] [splines] [manifest] [--only <id>] [--jobs 3] [--force]
+  python tools/assets/build_assets.py [cars] [heroes] [circuits] [splines] [manifest] [steering] [--only <id>] [--jobs 3] [--force] [--renders <carpeta>]
 
 Sin etapas, ejecuta las tres. Cada paso se salta si su salida ya existe y es más nueva que su entrada
 (--force lo repite). Necesita: gh (GitHub CLI), Blender 5.2 (BLENDER_BIN), Node con las dependencias de
@@ -19,6 +19,11 @@ Etapas:
             marcas del pit lane; docs/manager/SIM-FISICA.md WP1), sin tocar el manifiesto.
   manifest  escribe manager-assets.json (SRS 4.3) con licencia y autor sacados de cada GLB, el fichero
             compacto de splines que lee el motor y copia las splines completas junto a los GLB.
+  steering  busca el volante de cada coche ya procesado (blender/find_steering.py: por nombre de material u
+            objeto y, si no, por geometría) y escribe data/car-steering.json, donde three/assets/assetCar.js pone
+            la pantalla del volante (RF-3D-05, CAM-C4 VIEW-15). Solo con esta etapa explícita; --renders <carpeta>
+            deja imágenes de revisión por coche (vista del piloto con la pantalla en verde, corte lateral, cámara
+            Visor con la pantalla antigua en amarillo). Revisión a mano en assets.config.json steering.review.
 
 Los binarios generados van a overcut/frontend/public/manager-assets/ (ignorado por git; se sirven con nginx).
 El manifiesto y las splines del motor sí se versionan.
@@ -40,6 +45,10 @@ ROOT = HERE.parent.parent
 CACHE = HERE / ".cache"
 RAW = CACHE / "raw"
 OUT = CACHE / "out"
+# The steering stage only reads the processed cars: OVERCUT_ASSETS_OUT can point it at another checkout's
+# .cache/out (read-only) while it writes its own results under this checkout's .cache/steering.
+CARS_IN = Path(os.environ["OVERCUT_ASSETS_OUT"]) / "cars" if os.environ.get("OVERCUT_ASSETS_OUT") else OUT / "cars"
+STEERING = CACHE / "steering"
 CONFIG = json.loads((HERE / "assets.config.json").read_text(encoding="utf-8"))
 CURATED = ROOT / "overcut/frontend/src/modules/overcutManager/data/seasons/curated/car-assets.json"
 PUBLIC = ROOT / CONFIG["publicDir"]
@@ -599,6 +608,90 @@ def stage_splines():
     write_engine_splines(engine)
 
 
+FRONTEND_DATA = ROOT / "overcut/frontend/src/modules/overcutManager/data"
+
+
+def visor_rig():
+    """The Visor onboard of data/balance/cameras.json as find_steering.py --visor wants it."""
+    cameras = json.loads((FRONTEND_DATA / "balance" / "cameras.json").read_text(encoding="utf-8"))
+    visor = next(o for o in cameras["onboard"] if o["id"] == "visor")
+    hfov = visor["hfovDeg"] if isinstance(visor["hfovDeg"], (int, float)) else visor["hfovDeg"][-1]["deg"]
+    return ",".join(str(v) for v in (visor["mount"]["ahead"], visor["mount"]["up"], visor["aim"]["ahead"], visor["aim"]["up"], hfov))
+
+
+def stage_steering(only, renders=None):
+    """Volante de cada coche procesado (RF-3D-05, CAM-C4 VIEW-15): blender/find_steering.py sobre los LOD0 de
+    .cache/out/cars y, con --renders, imágenes de revisión (vista del piloto, corte lateral, cámara Visor).
+    Deja .cache/steering/steering.raw.json y escribe data/car-steering.json (write_steering)."""
+    heads = json.loads(subprocess.check_output(["node", str(HERE / "car_heads.mjs")], cwd=HERE, text=True))
+    args = []
+    for job in car_jobs(only):
+        info_path = CARS_IN / f"{job['id']}.json"
+        lod0 = CARS_IN / f"{job['id']}.lod0.glb"
+        if not info_path.exists() or not lod0.exists():
+            continue
+        info = json.loads(info_path.read_text(encoding="utf-8"))
+        head = heads[str(job["season"])]
+        args += [lod0, "--wheelbase", f"{job['id']}={info['wheelbaseM']}", "--head", f"{job['id']}={head[0]},{head[1]}"]
+    if not args:
+        return []
+    STEERING.mkdir(parents=True, exist_ok=True)
+    raw_path = STEERING / "steering.raw.json"
+    part = STEERING / "steering.part.json"
+    extra = ["--renders", renders] if renders else []
+    blender("find_steering.py", part, *args, "--visor", visor_rig(), *extra, logfile=STEERING / "steering.blender.log")
+    raw = json.loads(raw_path.read_text(encoding="utf-8")) if raw_path.exists() and only else {}
+    raw.update(json.loads(part.read_text(encoding="utf-8")))
+    raw_path.write_text(json.dumps(raw, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    part.unlink()
+    write_steering(raw)
+    return []
+
+
+def steering_confidence(row):
+    """high: found by name with a whole rim and the screen spot on its surface; medium: by geometry; low: a
+    partial rim or no surface under the screen spot."""
+    if not row["screen"]["onSurface"] or row["rimM"][0] < 0.2:
+        return "low"
+    return "medium" if row["method"] == "geometry" else "high"
+
+
+def write_steering(raw):
+    """data/car-steering.json: the wheel of every GLB car in the GLB frame (versioned; the manifest and its hash
+    stay as they are, so no client re-downloads a GLB for it). assets.config.json steering.review can drop a
+    measurement (reject: reason) or note a visual check."""
+    cfg = CONFIG["steering"]
+    review = cfg.get("review", {})
+    cars = {}
+    for ident in sorted(raw):
+        row = raw[ident]
+        note = review.get(ident, {})
+        if row.get("method") == "none" or note.get("reject"):
+            cars[ident] = {"status": "fallback", "reason": note.get("reject") or row.get("reason") or "sin medida"}
+            continue
+        entry = {
+            "status": "measured", "method": row["method"], "confidence": note.get("confidence") or steering_confidence(row),
+            "centre": row["centre"], "normal": row["normal"], "up": row["up"], "rimM": row["rimM"],
+            "screen": row["screen"]["centre"],
+        }
+        if row.get("lcd"):
+            entry["lcdM"] = row["lcd"]["sizeM"]
+        if note.get("note"):
+            entry["note"] = note["note"]
+        cars[ident] = entry
+    data = {
+        "$comment": "GENERADO por tools/assets/build_assets.py steering (blender/find_steering.py): no editar a mano; las correcciones van en tools/assets/assets.config.json steering.review. RF-3D-05, CAM-C4 VIEW-15. Marco del GLB normalizado (metros, Y arriba, morro a -Z, origen en el eje trasero a nivel del suelo, como metrics.wheelHubs de manager-assets.json). centre: centro del aro; normal: hacia el piloto; up: arriba en el plano del volante; rimM: [ancho, alto] del aro; screen: punto de la superficie del volante, arriba en el centro (o la pantalla del propio modelo, lcdM), donde three/assets/assetCar.js pone la pantalla. status fallback: sin medida (reason); assetCar.js usa entonces cameras.json wheelDisplay.assetOffset.",
+        "version": 1,
+        "reviewedOn": cfg.get("reviewedOn"),
+        "reviewNote": cfg.get("reviewNote"),
+        "cars": cars,
+    }
+    target = ROOT / cfg["data"]
+    target.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    measured = sum(1 for c in cars.values() if c["status"] == "measured")
+    log(f"volantes: {measured} medidos, {len(cars) - measured} sin medida -> {target.relative_to(ROOT)}")
+
+
 def stage_manifest():
     copy_transcoder()
     car_risk, circuit_risk = load_provenance()
@@ -679,8 +772,9 @@ def stage_manifest():
 
 def main():
     args = sys.argv[1:]
-    stages = [a for a in args if a in ("cars", "heroes", "circuits", "splines", "manifest")] or ["cars", "circuits", "manifest"]
+    stages = [a for a in args if a in ("cars", "heroes", "circuits", "splines", "manifest", "steering")] or ["cars", "circuits", "manifest"]
     only = args[args.index("--only") + 1] if "--only" in args else None
+    renders = args[args.index("--renders") + 1] if "--renders" in args else None
     jobs_n = int(args[args.index("--jobs") + 1]) if "--jobs" in args else 3
     force = "--force" in args
     failures = []
@@ -690,6 +784,8 @@ def main():
         failures += stage_cars(only, jobs_n, force)
     elif "heroes" in stages:
         failures += stage_heroes(only, jobs_n, force)
+    if "steering" in stages:
+        failures += stage_steering(only, renders)
     if "manifest" in stages:
         stage_manifest()
     elif "splines" in stages:
