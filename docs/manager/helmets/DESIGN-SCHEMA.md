@@ -6,7 +6,7 @@
   (`validateHelmetDesigns`, `ruleErrors`, `designFor`). `engine/packs/helmetDesigns.test.js` valida **todo**
   `data/helmets/designs-<desde>-<hasta>.json` automáticamente y comprueba que cada piloto de `drivers-1980.json` está
   en uno solo.
-- Ficheros: `designs-1980-1984`, `-1985-1989`, `-1990-2001`, `-2002-2013` y `-2014-2026` (293 pilotos, 487 diseños).
+- Ficheros: `designs-1980-1984`, `-1985-1989`, `-1990-2001`, `-2002-2013` y `-2014-2026` (291 pilotos, 489 diseños; `driverId` = id del piloto en los packs de temporada).
 - Muestra de los tests (Senna, Michael Schumacher y Hamilton): `three/assets/__fixtures__/helmet-designs-sample.json`;
   no entra en la build ni en el pipeline.
 - Fuentes: [SOURCES.md](SOURCES.md).

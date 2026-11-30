@@ -235,11 +235,11 @@
       ]
     },
     {
-      "driverId": "alessandro-zanardi",
-      "name": "Alessandro Zanardi",
+      "driverId": "alex-zanardi",
+      "name": "Alex Zanardi",
       "designs": [
         {
-          "id": "alessandro-zanardi-1",
+          "id": "alex-zanardi-1",
           "from": 1991,
           "to": 1999,
           "base": "#FFFFFF",
@@ -3977,11 +3977,11 @@
       ]
     },
     {
-      "driverId": "massimiliano-papis",
-      "name": "Massimiliano Papis",
+      "driverId": "max-papis",
+      "name": "Max Papis",
       "designs": [
         {
-          "id": "massimiliano-papis-1",
+          "id": "max-papis-1",
           "from": 1995,
           "to": 1995,
           "base": "#FFFFFF",
@@ -7333,7 +7333,7 @@
           "fallback": false,
           "id": "kimi-raikkonen-6",
           "from": 2012,
-          "to": 2021,
+          "to": 2013,
           "base": "#111111",
           "layers": [
             {
@@ -7370,7 +7370,7 @@
               }
             }
           ],
-          "notes": "Desde su regreso en 2012: negro con círculo blanco arriba, diagonal blanca hacia la visera y otra roja más gruesa debajo. 2014-2021 se supone una evolución de esta base (en 2018 añadió elementos azules); no verificado año a año.",
+          "notes": "Regreso con Lotus: negro con círculo blanco arriba, diagonal blanca hacia la visera y otra roja más gruesa debajo (2012 según las fuentes). Que 2013 siga igual es inferido.",
           "sources": [
             {
               "url": "https://turboglove.blogspot.com/2012/11/kimi-raikkonens-helmet.html",
@@ -7378,9 +7378,127 @@
               "what": "Blog de aficionado: azul con detalles blancos y plata (2001), azul y blanco con rojo (2003-05), negro (2006), blanco/negro/rojo en Ferrari, negro con círculo blanco en 2012."
             },
             {
+              "url": "https://en.wikipedia.org/wiki/Kimi_R%C3%A4ikk%C3%B6nen",
+              "kind": "text",
+              "what": "Sección Helmet: a su regreso (2012) negro con diagonales blancas y rojas; Mónaco 2012 réplica del casco de James Hunt; al volver a Ferrari en 2014 base roja con líneas diagonales blancas cruzando desde cada lado; en 2015 vuelve a una base blanca. El tridente es rojo desde 2006."
+            }
+          ],
+          "confidence": "V"
+        },
+        {
+          "finish": "gloss",
+          "visorStrip": null,
+          "visorTint": "clear",
+          "fallback": false,
+          "id": "kimi-raikkonen-9",
+          "from": 2014,
+          "to": 2014,
+          "base": "#D7141A",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#FFFFFF",
+              "zone": "top",
+              "params": {
+                "position": 0.88,
+                "size": 0.2
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.03,
+                "length": 0.45,
+                "angle": 30,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.43,
+                "width": 0.03,
+                "length": 0.4,
+                "angle": 30,
+                "mirror": true
+              }
+            }
+          ],
+          "notes": "Vuelta a Ferrari en 2014: base roja con diagonales blancas que cruzan desde cada lado (Wikipedia); RaceFans lo describe rojo, blanco y negro. El negro como segunda diagonal, el círculo blanco del tridente y el grosor de las líneas son inferidos.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Kimi_R%C3%A4ikk%C3%B6nen",
+              "kind": "text",
+              "what": "Sección Helmet: a su regreso (2012) negro con diagonales blancas y rojas; Mónaco 2012 réplica del casco de James Hunt; al volver a Ferrari en 2014 base roja con líneas diagonales blancas cruzando desde cada lado; en 2015 vuelve a una base blanca. El tridente es rojo desde 2006."
+            },
+            {
+              "url": "https://www.racefans.net/2014/04/11/f1-drivers-helmets-2014/",
+              "kind": "text",
+              "what": "Cascos de 2014: el de Räikkönen es rojo, blanco y negro, parecido al último que llevó en Ferrari en 2009."
+            }
+          ],
+          "confidence": "V"
+        },
+        {
+          "finish": "gloss",
+          "visorStrip": null,
+          "visorTint": "clear",
+          "fallback": false,
+          "id": "kimi-raikkonen-10",
+          "from": 2015,
+          "to": 2021,
+          "base": "#FFFFFF",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#D7141A",
+              "zone": "top",
+              "params": {
+                "position": 0.88,
+                "size": 0.2
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.03,
+                "length": 0.45,
+                "angle": 30,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7141A",
+              "zone": "side",
+              "params": {
+                "position": 0.43,
+                "width": 0.04,
+                "length": 0.4,
+                "angle": 30,
+                "mirror": true
+              }
+            }
+          ],
+          "notes": "Desde 2015 vuelve a una base blanca (Wikipedia). Las diagonales negra y roja, el tridente rojo arriba y que siga igual hasta 2021 son inferidos; los toques azul hielo de 2018 (crash.net) no se dibujan.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Kimi_R%C3%A4ikk%C3%B6nen",
+              "kind": "text",
+              "what": "Sección Helmet: a su regreso (2012) negro con diagonales blancas y rojas; Mónaco 2012 réplica del casco de James Hunt; al volver a Ferrari en 2014 base roja con líneas diagonales blancas cruzando desde cada lado; en 2015 vuelve a una base blanca. El tridente es rojo desde 2006."
+            },
+            {
               "url": "https://www.crash.net/f1/news/889178/1/raikkonen-reveals-helmet-design-f1-2018",
               "kind": "text",
-              "what": "Casco 2018: añade elementos azules a su diseño existente."
+              "what": "Casco 2018: añade elementos azul hielo y algo más de negro delante sobre su diseño existente; no dice cuál es la base."
             }
           ],
           "confidence": "V"

@@ -732,26 +732,6 @@
    ]
   },
   {
-   "designId": "alessandro-zanardi-1",
-   "driverId": "alessandro-zanardi",
-   "name": "Alessandro Zanardi",
-   "from": 1991,
-   "to": 1999,
-   "confidence": "NV",
-   "fallback": true,
-   "sources": [],
-   "designFile": "designs-1990-2001.json",
-   "thumb": {
-    "file": "helmets/thumbs/alessandro-zanardi-1.png",
-    "bytes": 59226
-   },
-   "shells": [
-    "1980",
-    "1993",
-    "1997"
-   ]
-  },
-  {
    "designId": "alex-caffi-1",
    "driverId": "alex-caffi",
    "name": "Alex Caffi",
@@ -790,6 +770,26 @@
     "bytes": 61048
    },
    "shells": [
+    "1997"
+   ]
+  },
+  {
+   "designId": "alex-zanardi-1",
+   "driverId": "alex-zanardi",
+   "name": "Alex Zanardi",
+   "from": 1991,
+   "to": 1999,
+   "confidence": "NV",
+   "fallback": true,
+   "sources": [],
+   "designFile": "designs-1990-2001.json",
+   "thumb": {
+    "file": "helmets/thumbs/alex-zanardi-1.png",
+    "bytes": 59226
+   },
+   "shells": [
+    "1980",
+    "1993",
     "1997"
    ]
   },
@@ -1063,35 +1063,6 @@
    "shells": [
     "1980",
     "1993"
-   ]
-  },
-  {
-   "designId": "andrea-kimi-antonelli-1",
-   "driverId": "andrea-kimi-antonelli",
-   "name": "Andrea Kimi Antonelli",
-   "from": 2025,
-   "to": 2025,
-   "confidence": "V",
-   "fallback": false,
-   "sources": [
-    {
-     "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
-     "kind": "text",
-     "what": "2025: rojo, blanco y verde de Italia con azul cielo y negro."
-    },
-    {
-     "url": "https://www.gpfans.com/en/f1-news/1040935/mercedes-f1-kimi-antonelli-release-2025-new-helmet",
-     "kind": "text",
-     "what": "Presentación del casco de 2025."
-    }
-   ],
-   "designFile": "designs-2014-2026.json",
-   "thumb": {
-    "file": "helmets/thumbs/andrea-kimi-antonelli-1.png",
-    "bytes": 84195
-   },
-   "shells": [
-    "2019"
    ]
   },
   {
@@ -1471,9 +1442,9 @@
    ]
   },
   {
-   "designId": "carlos-sainz-1",
-   "driverId": "carlos-sainz",
-   "name": "Carlos Sainz",
+   "designId": "carlos-sainz-jr-1",
+   "driverId": "carlos-sainz-jr",
+   "name": "Carlos Sainz Jr.",
    "from": 2015,
    "to": 2018,
    "confidence": "V",
@@ -1497,7 +1468,7 @@
    ],
    "designFile": "designs-2014-2026.json",
    "thumb": {
-    "file": "helmets/thumbs/carlos-sainz-1.png",
+    "file": "helmets/thumbs/carlos-sainz-jr-1.png",
     "bytes": 84338
    },
    "shells": [
@@ -1505,9 +1476,9 @@
    ]
   },
   {
-   "designId": "carlos-sainz-2",
-   "driverId": "carlos-sainz",
-   "name": "Carlos Sainz",
+   "designId": "carlos-sainz-jr-2",
+   "driverId": "carlos-sainz-jr",
+   "name": "Carlos Sainz Jr.",
    "from": 2019,
    "to": 2020,
    "confidence": "V",
@@ -1526,7 +1497,7 @@
    ],
    "designFile": "designs-2014-2026.json",
    "thumb": {
-    "file": "helmets/thumbs/carlos-sainz-2.png",
+    "file": "helmets/thumbs/carlos-sainz-jr-2.png",
     "bytes": 85030
    },
    "shells": [
@@ -1534,9 +1505,9 @@
    ]
   },
   {
-   "designId": "carlos-sainz-3",
-   "driverId": "carlos-sainz",
-   "name": "Carlos Sainz",
+   "designId": "carlos-sainz-jr-3",
+   "driverId": "carlos-sainz-jr",
+   "name": "Carlos Sainz Jr.",
    "from": 2021,
    "to": 2024,
    "confidence": "V",
@@ -1560,7 +1531,7 @@
    ],
    "designFile": "designs-2014-2026.json",
    "thumb": {
-    "file": "helmets/thumbs/carlos-sainz-3.png",
+    "file": "helmets/thumbs/carlos-sainz-jr-3.png",
     "bytes": 88318
    },
    "shells": [
@@ -1568,9 +1539,9 @@
    ]
   },
   {
-   "designId": "carlos-sainz-4",
-   "driverId": "carlos-sainz",
-   "name": "Carlos Sainz",
+   "designId": "carlos-sainz-jr-4",
+   "driverId": "carlos-sainz-jr",
+   "name": "Carlos Sainz Jr.",
    "from": 2025,
    "to": 2025,
    "confidence": "V",
@@ -1589,7 +1560,7 @@
    ],
    "designFile": "designs-2014-2026.json",
    "thumb": {
-    "file": "helmets/thumbs/carlos-sainz-4.png",
+    "file": "helmets/thumbs/carlos-sainz-jr-4.png",
     "bytes": 88129
    },
    "shells": [
@@ -1597,7 +1568,7 @@
    ]
   },
   {
-   "designId": "carlos-sainz-jr-1",
+   "designId": "carlos-sainz-jr-5",
    "driverId": "carlos-sainz-jr",
    "name": "Carlos Sainz Jr.",
    "from": 2026,
@@ -1613,7 +1584,7 @@
    ],
    "designFile": "designs-2014-2026.json",
    "thumb": {
-    "file": "helmets/thumbs/carlos-sainz-jr-1.png",
+    "file": "helmets/thumbs/carlos-sainz-jr-5.png",
     "bytes": 86404
    },
    "shells": [
@@ -5630,6 +5601,31 @@
    ]
   },
   {
+   "designId": "jj-lehto-1",
+   "driverId": "jj-lehto",
+   "name": "JJ Lehto",
+   "from": 1989,
+   "to": 1994,
+   "confidence": "V",
+   "fallback": false,
+   "sources": [
+    {
+     "url": "https://commons.wikimedia.org/wiki/File:JJ_Lehto_Integralhelm_1992.png",
+     "kind": "image",
+     "what": "Casco de 1992: blanco, bandas azul marino con barras inclinadas y filetes rojos. Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
+    }
+   ],
+   "designFile": "designs-1985-1989.json",
+   "thumb": {
+    "file": "helmets/thumbs/jj-lehto-1.png",
+    "bytes": 61153
+   },
+   "shells": [
+    "1980",
+    "1993"
+   ]
+  },
+  {
    "designId": "jo-gartner-1",
    "driverId": "jo-gartner",
    "name": "Jo Gartner",
@@ -6058,31 +6054,6 @@
    ]
   },
   {
-   "designId": "jyrki-jarvilehto-1",
-   "driverId": "jyrki-jarvilehto",
-   "name": "Jyrki Järvilehto",
-   "from": 1989,
-   "to": 1994,
-   "confidence": "V",
-   "fallback": false,
-   "sources": [
-    {
-     "url": "https://commons.wikimedia.org/wiki/File:JJ_Lehto_Integralhelm_1992.png",
-     "kind": "image",
-     "what": "Casco de 1992: blanco, bandas azul marino con barras inclinadas y filetes rojos. Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
-    }
-   ],
-   "designFile": "designs-1985-1989.json",
-   "thumb": {
-    "file": "helmets/thumbs/jyrki-jarvilehto-1.png",
-    "bytes": 61153
-   },
-   "shells": [
-    "1980",
-    "1993"
-   ]
-  },
-  {
    "designId": "kamui-kobayashi-1",
    "driverId": "kamui-kobayashi",
    "name": "Kamui Kobayashi",
@@ -6351,6 +6322,35 @@
    "designId": "kimi-antonelli-1",
    "driverId": "kimi-antonelli",
    "name": "Kimi Antonelli",
+   "from": 2025,
+   "to": 2025,
+   "confidence": "V",
+   "fallback": false,
+   "sources": [
+    {
+     "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+     "kind": "text",
+     "what": "2025: rojo, blanco y verde de Italia con azul cielo y negro."
+    },
+    {
+     "url": "https://www.gpfans.com/en/f1-news/1040935/mercedes-f1-kimi-antonelli-release-2025-new-helmet",
+     "kind": "text",
+     "what": "Presentación del casco de 2025."
+    }
+   ],
+   "designFile": "designs-2014-2026.json",
+   "thumb": {
+    "file": "helmets/thumbs/kimi-antonelli-1.png",
+    "bytes": 84195
+   },
+   "shells": [
+    "2019"
+   ]
+  },
+  {
+   "designId": "kimi-antonelli-2",
+   "driverId": "kimi-antonelli",
+   "name": "Kimi Antonelli",
    "from": 2026,
    "to": 2026,
    "confidence": "V",
@@ -6364,7 +6364,7 @@
    ],
    "designFile": "designs-2014-2026.json",
    "thumb": {
-    "file": "helmets/thumbs/kimi-antonelli-1.png",
+    "file": "helmets/thumbs/kimi-antonelli-2.png",
     "bytes": 84195
    },
    "shells": [
@@ -6393,6 +6393,36 @@
    },
    "shells": [
     "1997"
+   ]
+  },
+  {
+   "designId": "kimi-raikkonen-10",
+   "driverId": "kimi-raikkonen",
+   "name": "Kimi Räikkönen",
+   "from": 2015,
+   "to": 2021,
+   "confidence": "V",
+   "fallback": false,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kimi_R%C3%A4ikk%C3%B6nen",
+     "kind": "text",
+     "what": "Sección Helmet: a su regreso (2012) negro con diagonales blancas y rojas; Mónaco 2012 réplica del casco de James Hunt; al volver a Ferrari en 2014 base roja con líneas diagonales blancas cruzando desde cada lado; en 2015 vuelve a una base blanca. El tridente es rojo desde 2006."
+    },
+    {
+     "url": "https://www.crash.net/f1/news/889178/1/raikkonen-reveals-helmet-design-f1-2018",
+     "kind": "text",
+     "what": "Casco 2018: añade elementos azul hielo y algo más de negro delante sobre su diseño existente; no dice cuál es la base."
+    }
+   ],
+   "designFile": "designs-1990-2001.json",
+   "thumb": {
+    "file": "helmets/thumbs/kimi-raikkonen-10.png",
+    "bytes": 56673
+   },
+   "shells": [
+    "2011",
+    "2019"
    ]
   },
   {
@@ -6507,7 +6537,7 @@
    "driverId": "kimi-raikkonen",
    "name": "Kimi Räikkönen",
    "from": 2012,
-   "to": 2021,
+   "to": 2013,
    "confidence": "V",
    "fallback": false,
    "sources": [
@@ -6517,19 +6547,18 @@
      "what": "Blog de aficionado: azul con detalles blancos y plata (2001), azul y blanco con rojo (2003-05), negro (2006), blanco/negro/rojo en Ferrari, negro con círculo blanco en 2012."
     },
     {
-     "url": "https://www.crash.net/f1/news/889178/1/raikkonen-reveals-helmet-design-f1-2018",
+     "url": "https://en.wikipedia.org/wiki/Kimi_R%C3%A4ikk%C3%B6nen",
      "kind": "text",
-     "what": "Casco 2018: añade elementos azules a su diseño existente."
+     "what": "Sección Helmet: a su regreso (2012) negro con diagonales blancas y rojas; Mónaco 2012 réplica del casco de James Hunt; al volver a Ferrari en 2014 base roja con líneas diagonales blancas cruzando desde cada lado; en 2015 vuelve a una base blanca. El tridente es rojo desde 2006."
     }
    ],
    "designFile": "designs-1990-2001.json",
    "thumb": {
     "file": "helmets/thumbs/kimi-raikkonen-6.png",
-    "bytes": 83391
+    "bytes": 81802
    },
    "shells": [
-    "2011",
-    "2019"
+    "2011"
    ]
   },
   {
@@ -6580,6 +6609,35 @@
    },
    "shells": [
     "2019"
+   ]
+  },
+  {
+   "designId": "kimi-raikkonen-9",
+   "driverId": "kimi-raikkonen",
+   "name": "Kimi Räikkönen",
+   "from": 2014,
+   "to": 2014,
+   "confidence": "V",
+   "fallback": false,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kimi_R%C3%A4ikk%C3%B6nen",
+     "kind": "text",
+     "what": "Sección Helmet: a su regreso (2012) negro con diagonales blancas y rojas; Mónaco 2012 réplica del casco de James Hunt; al volver a Ferrari en 2014 base roja con líneas diagonales blancas cruzando desde cada lado; en 2015 vuelve a una base blanca. El tridente es rojo desde 2006."
+    },
+    {
+     "url": "https://www.racefans.net/2014/04/11/f1-drivers-helmets-2014/",
+     "kind": "text",
+     "what": "Cascos de 2014: el de Räikkönen es rojo, blanco y negro, parecido al último que llevó en Ferrari en 2009."
+    }
+   ],
+   "designFile": "designs-1990-2001.json",
+   "thumb": {
+    "file": "helmets/thumbs/kimi-raikkonen-9.png",
+    "bytes": 85701
+   },
+   "shells": [
+    "2011"
    ]
   },
   {
@@ -7741,24 +7799,6 @@
    ]
   },
   {
-   "designId": "massimiliano-papis-1",
-   "driverId": "massimiliano-papis",
-   "name": "Massimiliano Papis",
-   "from": 1995,
-   "to": 1995,
-   "confidence": "NV",
-   "fallback": true,
-   "sources": [],
-   "designFile": "designs-1990-2001.json",
-   "thumb": {
-    "file": "helmets/thumbs/massimiliano-papis-1.png",
-    "bytes": 58736
-   },
-   "shells": [
-    "1993"
-   ]
-  },
-  {
    "designId": "mauricio-gugelmin-1",
    "driverId": "mauricio-gugelmin",
    "name": "Maurício Gugelmin",
@@ -7816,6 +7856,24 @@
    },
    "shells": [
     "2011"
+   ]
+  },
+  {
+   "designId": "max-papis-1",
+   "driverId": "max-papis",
+   "name": "Max Papis",
+   "from": 1995,
+   "to": 1995,
+   "confidence": "NV",
+   "fallback": true,
+   "sources": [],
+   "designFile": "designs-1990-2001.json",
+   "thumb": {
+    "file": "helmets/thumbs/max-papis-1.png",
+    "bytes": 58736
+   },
+   "shells": [
+    "1993"
    ]
   },
   {
@@ -13114,87 +13172,6 @@
    "riskRipped": false
   },
   {
-   "designId": "alessandro-zanardi-1",
-   "driverId": "alessandro-zanardi",
-   "shell": "1980",
-   "from": 1991,
-   "to": 1992,
-   "lods": [
-    {
-     "level": "lod0",
-     "file": "helmets/alessandro-zanardi-1.1980.lod0.glb",
-     "bytes": 77540,
-     "sha256": "a967acf2e38b7ca16edf138f67215db0a4e48e4a86e469da2940ba7a10c6e1b5",
-     "triangles": 12076,
-     "textureSize": 1024
-    },
-    {
-     "level": "lod1",
-     "file": "helmets/alessandro-zanardi-1.1980.lod1.glb",
-     "bytes": 33516,
-     "sha256": "14b11f472dab952046f8aa0fb97199bd3d1f7126ea81cb184222e3a7ce9fb6b4",
-     "triangles": 3172,
-     "textureSize": 512
-    }
-   ],
-   "license": "own",
-   "riskRipped": false
-  },
-  {
-   "designId": "alessandro-zanardi-1",
-   "driverId": "alessandro-zanardi",
-   "shell": "1993",
-   "from": 1993,
-   "to": 1996,
-   "lods": [
-    {
-     "level": "lod0",
-     "file": "helmets/alessandro-zanardi-1.1993.lod0.glb",
-     "bytes": 83840,
-     "sha256": "b8df3c870a19a63b2e29257961bdb769b7c9a376b92758482611049b91079f10",
-     "triangles": 12340,
-     "textureSize": 1024
-    },
-    {
-     "level": "lod1",
-     "file": "helmets/alessandro-zanardi-1.1993.lod1.glb",
-     "bytes": 38924,
-     "sha256": "b5db9a07bd378a17ad401626ab43b6e9165e4b5f582f4430f6ba1e903e703e58",
-     "triangles": 3412,
-     "textureSize": 512
-    }
-   ],
-   "license": "own",
-   "riskRipped": false
-  },
-  {
-   "designId": "alessandro-zanardi-1",
-   "driverId": "alessandro-zanardi",
-   "shell": "1997",
-   "from": 1997,
-   "to": 1999,
-   "lods": [
-    {
-     "level": "lod0",
-     "file": "helmets/alessandro-zanardi-1.1997.lod0.glb",
-     "bytes": 86008,
-     "sha256": "ffe4cfaa66540b2e6d54a62009e7f2639f45aade14c951608e7cdf0bd954a067",
-     "triangles": 12156,
-     "textureSize": 1024
-    },
-    {
-     "level": "lod1",
-     "file": "helmets/alessandro-zanardi-1.1997.lod1.glb",
-     "bytes": 41236,
-     "sha256": "752d975bb0adcf9f6eadbfee90cf6c9495803a9273ac9798939ffa92f8fbf4c4",
-     "triangles": 3300,
-     "textureSize": 512
-    }
-   ],
-   "license": "own",
-   "riskRipped": false
-  },
-  {
    "designId": "alex-caffi-1",
    "driverId": "alex-caffi",
    "shell": "1980",
@@ -13241,6 +13218,87 @@
      "file": "helmets/alex-yoong-1.1997.lod1.glb",
      "bytes": 41060,
      "sha256": "96df8eec413cddf27f6d49d9dfa0b065db6c6ab4e283e8f6602f4b0b9342a661",
+     "triangles": 3300,
+     "textureSize": 512
+    }
+   ],
+   "license": "own",
+   "riskRipped": false
+  },
+  {
+   "designId": "alex-zanardi-1",
+   "driverId": "alex-zanardi",
+   "shell": "1980",
+   "from": 1991,
+   "to": 1992,
+   "lods": [
+    {
+     "level": "lod0",
+     "file": "helmets/alex-zanardi-1.1980.lod0.glb",
+     "bytes": 77528,
+     "sha256": "e41eadbf965f30206e64664e0efe638c1acdf8c67c83d89ab779f567a547ae27",
+     "triangles": 12076,
+     "textureSize": 1024
+    },
+    {
+     "level": "lod1",
+     "file": "helmets/alex-zanardi-1.1980.lod1.glb",
+     "bytes": 33504,
+     "sha256": "5cefb8a6d6ffe443202bad91e93d37198475e962e8e2134f50a67ba347847723",
+     "triangles": 3172,
+     "textureSize": 512
+    }
+   ],
+   "license": "own",
+   "riskRipped": false
+  },
+  {
+   "designId": "alex-zanardi-1",
+   "driverId": "alex-zanardi",
+   "shell": "1993",
+   "from": 1993,
+   "to": 1996,
+   "lods": [
+    {
+     "level": "lod0",
+     "file": "helmets/alex-zanardi-1.1993.lod0.glb",
+     "bytes": 83828,
+     "sha256": "80a85c2ad1e56d2ea3c493e7cbec98f8045f7956a785ea6c4629c2dad76f5328",
+     "triangles": 12340,
+     "textureSize": 1024
+    },
+    {
+     "level": "lod1",
+     "file": "helmets/alex-zanardi-1.1993.lod1.glb",
+     "bytes": 38912,
+     "sha256": "3f0d0fb3e3fa2ad10fc4f8141655766adf8e0bc8f804678589ab2e87dfca3ae0",
+     "triangles": 3412,
+     "textureSize": 512
+    }
+   ],
+   "license": "own",
+   "riskRipped": false
+  },
+  {
+   "designId": "alex-zanardi-1",
+   "driverId": "alex-zanardi",
+   "shell": "1997",
+   "from": 1997,
+   "to": 1999,
+   "lods": [
+    {
+     "level": "lod0",
+     "file": "helmets/alex-zanardi-1.1997.lod0.glb",
+     "bytes": 85996,
+     "sha256": "632565ac1e495c419a615014ee15b9453afbc00c3d6627860b2573cd02e5b0b8",
+     "triangles": 12156,
+     "textureSize": 1024
+    },
+    {
+     "level": "lod1",
+     "file": "helmets/alex-zanardi-1.1997.lod1.glb",
+     "bytes": 41224,
+     "sha256": "6c0545ced7a901d06f2e17046aebf73c3e31e1515a3d9e71948a44ab16c2704f",
      "triangles": 3300,
      "textureSize": 512
     }
@@ -13566,33 +13624,6 @@
      "bytes": 40716,
      "sha256": "f6626fa7504af32c097fc48c7ff70ef8f88e76eab757b5dc4770d75fe818361b",
      "triangles": 3412,
-     "textureSize": 512
-    }
-   ],
-   "license": "own",
-   "riskRipped": false
-  },
-  {
-   "designId": "andrea-kimi-antonelli-1",
-   "driverId": "andrea-kimi-antonelli",
-   "shell": "2019",
-   "from": 2025,
-   "to": 2025,
-   "lods": [
-    {
-     "level": "lod0",
-     "file": "helmets/andrea-kimi-antonelli-1.2019.lod0.glb",
-     "bytes": 90672,
-     "sha256": "4ddec8fe1c1c00d3780ac0c6c6f1469e66403913b150c00f7c863a5cbd660f9e",
-     "triangles": 12628,
-     "textureSize": 1024
-    },
-    {
-     "level": "lod1",
-     "file": "helmets/andrea-kimi-antonelli-1.2019.lod1.glb",
-     "bytes": 42256,
-     "sha256": "d055c7560568227dfe65e0becaed1c97b8fdcb31f364ac2cf0c76fd91e317b72",
-     "triangles": 3192,
      "textureSize": 512
     }
    ],
@@ -14140,25 +14171,25 @@
    "riskRipped": false
   },
   {
-   "designId": "carlos-sainz-1",
-   "driverId": "carlos-sainz",
+   "designId": "carlos-sainz-jr-1",
+   "driverId": "carlos-sainz-jr",
    "shell": "2011",
    "from": 2015,
    "to": 2018,
    "lods": [
     {
      "level": "lod0",
-     "file": "helmets/carlos-sainz-1.2011.lod0.glb",
-     "bytes": 95916,
-     "sha256": "ade3c38ee8ca538ec9558ad5b8e063548105405210175720b0145eb681c6eb6e",
+     "file": "helmets/carlos-sainz-jr-1.2011.lod0.glb",
+     "bytes": 95920,
+     "sha256": "f71636718342b1b5d12dc2d40aca41140d27ec428a2b857222dfe701450624da",
      "triangles": 12668,
      "textureSize": 1024
     },
     {
      "level": "lod1",
-     "file": "helmets/carlos-sainz-1.2011.lod1.glb",
-     "bytes": 46368,
-     "sha256": "dc132792cbf7f04a7078050b31f5ca968948fbb6d211623b01bb505046d1d021",
+     "file": "helmets/carlos-sainz-jr-1.2011.lod1.glb",
+     "bytes": 46372,
+     "sha256": "96e8df82bdcf5c9e9255c2fa9d52aecddb4ce0e73fcafad370aeddfa7c4c8900",
      "triangles": 3364,
      "textureSize": 512
     }
@@ -14167,25 +14198,25 @@
    "riskRipped": false
   },
   {
-   "designId": "carlos-sainz-2",
-   "driverId": "carlos-sainz",
+   "designId": "carlos-sainz-jr-2",
+   "driverId": "carlos-sainz-jr",
    "shell": "2019",
    "from": 2019,
    "to": 2020,
    "lods": [
     {
      "level": "lod0",
-     "file": "helmets/carlos-sainz-2.2019.lod0.glb",
-     "bytes": 94168,
-     "sha256": "ea1bb697061f90b9b1b907051b12823eb691522818c47f920b61b861b8433245",
+     "file": "helmets/carlos-sainz-jr-2.2019.lod0.glb",
+     "bytes": 94172,
+     "sha256": "f98ab9fa869fcc1810424e983a17f7ef12762cba02460e052a23aaf463584f9d",
      "triangles": 12628,
      "textureSize": 1024
     },
     {
      "level": "lod1",
-     "file": "helmets/carlos-sainz-2.2019.lod1.glb",
-     "bytes": 43912,
-     "sha256": "b6d14115852cb8a5195e37c7f83ac900a744e76d1baf13ecc98fc39a31e2f41d",
+     "file": "helmets/carlos-sainz-jr-2.2019.lod1.glb",
+     "bytes": 43916,
+     "sha256": "060e164287749260db68ba97ca464c4cbe1b0b6cb34aa6ce8c891dd9bf802a29",
      "triangles": 3192,
      "textureSize": 512
     }
@@ -14194,25 +14225,25 @@
    "riskRipped": false
   },
   {
-   "designId": "carlos-sainz-3",
-   "driverId": "carlos-sainz",
+   "designId": "carlos-sainz-jr-3",
+   "driverId": "carlos-sainz-jr",
    "shell": "2019",
    "from": 2021,
    "to": 2024,
    "lods": [
     {
      "level": "lod0",
-     "file": "helmets/carlos-sainz-3.2019.lod0.glb",
-     "bytes": 95232,
-     "sha256": "2a5928d5db1992100745a766150fae0741797c5307abebbf8471eb899af68cfa",
+     "file": "helmets/carlos-sainz-jr-3.2019.lod0.glb",
+     "bytes": 95236,
+     "sha256": "726ca23de8052f074ac116dfb9850b6371b97abe2b4f87bbe5d83722cb9ce711",
      "triangles": 12628,
      "textureSize": 1024
     },
     {
      "level": "lod1",
-     "file": "helmets/carlos-sainz-3.2019.lod1.glb",
-     "bytes": 44712,
-     "sha256": "b94f695260d52b38161a5b7f4c21dbe635d4a333674ef49f25efce626c61a132",
+     "file": "helmets/carlos-sainz-jr-3.2019.lod1.glb",
+     "bytes": 44720,
+     "sha256": "ede5ed7b35aea6cc0f7e4bf8acea393d402a94aeae76c9775815a115c04f0f64",
      "triangles": 3192,
      "textureSize": 512
     }
@@ -14221,25 +14252,25 @@
    "riskRipped": false
   },
   {
-   "designId": "carlos-sainz-4",
-   "driverId": "carlos-sainz",
+   "designId": "carlos-sainz-jr-4",
+   "driverId": "carlos-sainz-jr",
    "shell": "2019",
    "from": 2025,
    "to": 2025,
    "lods": [
     {
      "level": "lod0",
-     "file": "helmets/carlos-sainz-4.2019.lod0.glb",
-     "bytes": 103576,
-     "sha256": "a8215d8c45783b09e1f4c6b7a580efc0dadf571019bf50c5ab8ba0d67f633ab3",
+     "file": "helmets/carlos-sainz-jr-4.2019.lod0.glb",
+     "bytes": 103584,
+     "sha256": "7594200a47fb455402a5af70870e8e0663d2249855f8f1a92177ff54241dc9d4",
      "triangles": 12628,
      "textureSize": 1024
     },
     {
      "level": "lod1",
-     "file": "helmets/carlos-sainz-4.2019.lod1.glb",
-     "bytes": 48852,
-     "sha256": "e3db300b44c44a56eb2d9a3161583166bdf3187c980b1dbba22b380828f75b91",
+     "file": "helmets/carlos-sainz-jr-4.2019.lod1.glb",
+     "bytes": 48860,
+     "sha256": "000341cdf9ec1499bd926fee1b293cea75898024c0f9d9e8138b585b6c619d7c",
      "triangles": 3192,
      "textureSize": 512
     }
@@ -14248,7 +14279,7 @@
    "riskRipped": false
   },
   {
-   "designId": "carlos-sainz-jr-1",
+   "designId": "carlos-sainz-jr-5",
    "driverId": "carlos-sainz-jr",
    "shell": "2019",
    "from": 2026,
@@ -14256,17 +14287,17 @@
    "lods": [
     {
      "level": "lod0",
-     "file": "helmets/carlos-sainz-jr-1.2019.lod0.glb",
+     "file": "helmets/carlos-sainz-jr-5.2019.lod0.glb",
      "bytes": 94492,
-     "sha256": "106ce1bf6732f96cba0cf1349b35376a4b80a335f6f713c906647e90d5423b57",
+     "sha256": "60dd3b23ba2eac66782681d4a7c8ab6c73fa17e85e0481b5fe64287e4740ff9d",
      "triangles": 12628,
      "textureSize": 1024
     },
     {
      "level": "lod1",
-     "file": "helmets/carlos-sainz-jr-1.2019.lod1.glb",
+     "file": "helmets/carlos-sainz-jr-5.2019.lod1.glb",
      "bytes": 44076,
-     "sha256": "711678555a772c58c419cdef1504ec2b0fece7f97740e989ff213c89d2280f11",
+     "sha256": "9765501164732c061b36ec01f72edd9c8eb46a81e22235204a7c991304ed8561",
      "triangles": 3192,
      "textureSize": 512
     }
@@ -19513,6 +19544,60 @@
    "riskRipped": false
   },
   {
+   "designId": "jj-lehto-1",
+   "driverId": "jj-lehto",
+   "shell": "1980",
+   "from": 1989,
+   "to": 1992,
+   "lods": [
+    {
+     "level": "lod0",
+     "file": "helmets/jj-lehto-1.1980.lod0.glb",
+     "bytes": 92932,
+     "sha256": "3b25e0037b1b23b333c781cf6578aaf1af479832a111df06aa0dace1544eef72",
+     "triangles": 12188,
+     "textureSize": 1024
+    },
+    {
+     "level": "lod1",
+     "file": "helmets/jj-lehto-1.1980.lod1.glb",
+     "bytes": 40872,
+     "sha256": "554fe514269090856c984b742d0667e960d331a0b6ac9114ba154936ca0b8626",
+     "triangles": 3200,
+     "textureSize": 512
+    }
+   ],
+   "license": "own",
+   "riskRipped": false
+  },
+  {
+   "designId": "jj-lehto-1",
+   "driverId": "jj-lehto",
+   "shell": "1993",
+   "from": 1993,
+   "to": 1994,
+   "lods": [
+    {
+     "level": "lod0",
+     "file": "helmets/jj-lehto-1.1993.lod0.glb",
+     "bytes": 99232,
+     "sha256": "bc874388f702028cb7b56286d0095206fa863ccf903413dc7257b4d93e46d2be",
+     "triangles": 12452,
+     "textureSize": 1024
+    },
+    {
+     "level": "lod1",
+     "file": "helmets/jj-lehto-1.1993.lod1.glb",
+     "bytes": 46284,
+     "sha256": "09faccf7ce933dcd666c15e598acf0359affc083df48db806e9a177a177dc9af",
+     "triangles": 3440,
+     "textureSize": 512
+    }
+   ],
+   "license": "own",
+   "riskRipped": false
+  },
+  {
    "designId": "jo-gartner-1",
    "driverId": "jo-gartner",
    "shell": "1980",
@@ -20134,60 +20219,6 @@
    "riskRipped": false
   },
   {
-   "designId": "jyrki-jarvilehto-1",
-   "driverId": "jyrki-jarvilehto",
-   "shell": "1980",
-   "from": 1989,
-   "to": 1992,
-   "lods": [
-    {
-     "level": "lod0",
-     "file": "helmets/jyrki-jarvilehto-1.1980.lod0.glb",
-     "bytes": 92948,
-     "sha256": "78e3d5f5b1346c06ddaa304d1a684aa5ee861b9fd9a83e8c02cdb233566a23e2",
-     "triangles": 12188,
-     "textureSize": 1024
-    },
-    {
-     "level": "lod1",
-     "file": "helmets/jyrki-jarvilehto-1.1980.lod1.glb",
-     "bytes": 40888,
-     "sha256": "9d2ed6e2ca5c5723d61c29f66c8bb70159c9cfc7fca48d71ba3e8e7b516c8815",
-     "triangles": 3200,
-     "textureSize": 512
-    }
-   ],
-   "license": "own",
-   "riskRipped": false
-  },
-  {
-   "designId": "jyrki-jarvilehto-1",
-   "driverId": "jyrki-jarvilehto",
-   "shell": "1993",
-   "from": 1993,
-   "to": 1994,
-   "lods": [
-    {
-     "level": "lod0",
-     "file": "helmets/jyrki-jarvilehto-1.1993.lod0.glb",
-     "bytes": 99248,
-     "sha256": "402929a29b78b46f19adb09057d14bed7d27790aba5dfebac2c5cd83e51a81fc",
-     "triangles": 12452,
-     "textureSize": 1024
-    },
-    {
-     "level": "lod1",
-     "file": "helmets/jyrki-jarvilehto-1.1993.lod1.glb",
-     "bytes": 46300,
-     "sha256": "653fd027d95c947d2fed8c0fc22c1385e28c273b800467d88029f3d611edc934",
-     "triangles": 3440,
-     "textureSize": 512
-    }
-   ],
-   "license": "own",
-   "riskRipped": false
-  },
-  {
    "designId": "kamui-kobayashi-1",
    "driverId": "kamui-kobayashi",
    "shell": "2003",
@@ -20569,14 +20600,14 @@
    "designId": "kimi-antonelli-1",
    "driverId": "kimi-antonelli",
    "shell": "2019",
-   "from": 2026,
-   "to": 2026,
+   "from": 2025,
+   "to": 2025,
    "lods": [
     {
      "level": "lod0",
      "file": "helmets/kimi-antonelli-1.2019.lod0.glb",
      "bytes": 90660,
-     "sha256": "b1df5d369d51271678c86b77cf470e47492334b981fb0efa6d522e536875aab8",
+     "sha256": "1426b19b34f20a8817ab7775bb74fd2d23bc583ad5772eb02576157ef4b1d514",
      "triangles": 12628,
      "textureSize": 1024
     },
@@ -20584,7 +20615,34 @@
      "level": "lod1",
      "file": "helmets/kimi-antonelli-1.2019.lod1.glb",
      "bytes": 42244,
-     "sha256": "e333108766ebbddb897766d10128019bdb30c1717a64971eebbe6e8a60fee668",
+     "sha256": "6b1e108e424307ce1a0826d629dff5ef88c4ab236659d8f9c47f8d0135963cde",
+     "triangles": 3192,
+     "textureSize": 512
+    }
+   ],
+   "license": "own",
+   "riskRipped": false
+  },
+  {
+   "designId": "kimi-antonelli-2",
+   "driverId": "kimi-antonelli",
+   "shell": "2019",
+   "from": 2026,
+   "to": 2026,
+   "lods": [
+    {
+     "level": "lod0",
+     "file": "helmets/kimi-antonelli-2.2019.lod0.glb",
+     "bytes": 90660,
+     "sha256": "4667c5bfb82c147175b561b0a271dcf758529288c6c908e01d0248f592ebd438",
+     "triangles": 12628,
+     "textureSize": 1024
+    },
+    {
+     "level": "lod1",
+     "file": "helmets/kimi-antonelli-2.2019.lod1.glb",
+     "bytes": 42244,
+     "sha256": "4c81ad718d8dcaba0b9ab43a1eb0fb94c5317819eaa6c13bea8500e58f870172",
      "triangles": 3192,
      "textureSize": 512
     }
@@ -20613,6 +20671,60 @@
      "bytes": 41140,
      "sha256": "22cd45017a7119850b59e5b64abc51ac32a0358dec2f03e06a80341aadaf6ad9",
      "triangles": 3300,
+     "textureSize": 512
+    }
+   ],
+   "license": "own",
+   "riskRipped": false
+  },
+  {
+   "designId": "kimi-raikkonen-10",
+   "driverId": "kimi-raikkonen",
+   "shell": "2011",
+   "from": 2015,
+   "to": 2018,
+   "lods": [
+    {
+     "level": "lod0",
+     "file": "helmets/kimi-raikkonen-10.2011.lod0.glb",
+     "bytes": 102012,
+     "sha256": "bc1817cbd0165fef1a7c0d61cb50984800819e210cd7e79cdc7c17e0ec37c1e4",
+     "triangles": 12668,
+     "textureSize": 1024
+    },
+    {
+     "level": "lod1",
+     "file": "helmets/kimi-raikkonen-10.2011.lod1.glb",
+     "bytes": 49272,
+     "sha256": "f7dc2bbce2f022c4d0b515ac226222e3e93005ba6d353a64dde12bba097612c1",
+     "triangles": 3364,
+     "textureSize": 512
+    }
+   ],
+   "license": "own",
+   "riskRipped": false
+  },
+  {
+   "designId": "kimi-raikkonen-10",
+   "driverId": "kimi-raikkonen",
+   "shell": "2019",
+   "from": 2019,
+   "to": 2021,
+   "lods": [
+    {
+     "level": "lod0",
+     "file": "helmets/kimi-raikkonen-10.2019.lod0.glb",
+     "bytes": 100368,
+     "sha256": "1d65711adfe58b107cc76529972dabb30300003e2f26543a5cd50012b38cf782",
+     "triangles": 12628,
+     "textureSize": 1024
+    },
+    {
+     "level": "lod1",
+     "file": "helmets/kimi-raikkonen-10.2019.lod1.glb",
+     "bytes": 46964,
+     "sha256": "d750a8b17be9d52aecdc1a712ca19e27d7b3274aaca9bebec8ce7eee9e3aee38",
+     "triangles": 3192,
      "textureSize": 512
     }
    ],
@@ -20759,13 +20871,13 @@
    "driverId": "kimi-raikkonen",
    "shell": "2011",
    "from": 2012,
-   "to": 2018,
+   "to": 2013,
    "lods": [
     {
      "level": "lod0",
      "file": "helmets/kimi-raikkonen-6.2011.lod0.glb",
      "bytes": 101800,
-     "sha256": "53c7e60dff95127e0112d6d2ca5e93057ea28c5981135faf0332c8b7d9cf348e",
+     "sha256": "2b6f28f854c8443948fb52b8aa42c6e24b209bf91aa45ca813f187a504eb3511",
      "triangles": 12668,
      "textureSize": 1024
     },
@@ -20773,35 +20885,8 @@
      "level": "lod1",
      "file": "helmets/kimi-raikkonen-6.2011.lod1.glb",
      "bytes": 49152,
-     "sha256": "47ca0ddeb5d940649ecb8fed64a8a7b1b4a47a6f1b716465dc491c965c17b28c",
+     "sha256": "364b57ba6e8293fd3c79d0adeabe1ff9be472d576cb0c90e1fb0260aa68cc536",
      "triangles": 3364,
-     "textureSize": 512
-    }
-   ],
-   "license": "own",
-   "riskRipped": false
-  },
-  {
-   "designId": "kimi-raikkonen-6",
-   "driverId": "kimi-raikkonen",
-   "shell": "2019",
-   "from": 2019,
-   "to": 2021,
-   "lods": [
-    {
-     "level": "lod0",
-     "file": "helmets/kimi-raikkonen-6.2019.lod0.glb",
-     "bytes": 100156,
-     "sha256": "d2265a093b56b8f53abcf99b39343458fd317d130487fa1d66e835ef22fbcd72",
-     "triangles": 12628,
-     "textureSize": 1024
-    },
-    {
-     "level": "lod1",
-     "file": "helmets/kimi-raikkonen-6.2019.lod1.glb",
-     "bytes": 46840,
-     "sha256": "21d4fc359a031791614a94b1b6685b17a69aded05ea2af214fa3793250cecc84",
-     "triangles": 3192,
      "textureSize": 512
     }
    ],
@@ -20856,6 +20941,33 @@
      "bytes": 42348,
      "sha256": "b2ce8668601018883251edc67c3221650ad7d5d271d9b068bbe81e827eeae66a",
      "triangles": 3192,
+     "textureSize": 512
+    }
+   ],
+   "license": "own",
+   "riskRipped": false
+  },
+  {
+   "designId": "kimi-raikkonen-9",
+   "driverId": "kimi-raikkonen",
+   "shell": "2011",
+   "from": 2014,
+   "to": 2014,
+   "lods": [
+    {
+     "level": "lod0",
+     "file": "helmets/kimi-raikkonen-9.2011.lod0.glb",
+     "bytes": 101472,
+     "sha256": "97342263b5683745feb64b9bc5ba61031b3ebb36e855c72e8203bbe0657e841e",
+     "triangles": 12668,
+     "textureSize": 1024
+    },
+    {
+     "level": "lod1",
+     "file": "helmets/kimi-raikkonen-9.2011.lod1.glb",
+     "bytes": 48944,
+     "sha256": "53add340de667c20465d12a72bdbcc8b594db2cbefe12019989c8363c2f474d3",
+     "triangles": 3364,
      "textureSize": 512
     }
    ],
@@ -22267,33 +22379,6 @@
    "riskRipped": false
   },
   {
-   "designId": "massimiliano-papis-1",
-   "driverId": "massimiliano-papis",
-   "shell": "1993",
-   "from": 1995,
-   "to": 1995,
-   "lods": [
-    {
-     "level": "lod0",
-     "file": "helmets/massimiliano-papis-1.1993.lod0.glb",
-     "bytes": 83840,
-     "sha256": "b0ec703fcaf522a5db6bb6c420fa0cf5a30cae7505617a62fb0522d17e70dbd9",
-     "triangles": 12340,
-     "textureSize": 1024
-    },
-    {
-     "level": "lod1",
-     "file": "helmets/massimiliano-papis-1.1993.lod1.glb",
-     "bytes": 38924,
-     "sha256": "e9621adcd4cc018706c264cd20b9a09d7f2ea52b431a304597f19eed9c37d393",
-     "triangles": 3412,
-     "textureSize": 512
-    }
-   ],
-   "license": "own",
-   "riskRipped": false
-  },
-  {
    "designId": "mauricio-gugelmin-1",
    "driverId": "mauricio-gugelmin",
    "shell": "1980",
@@ -22368,6 +22453,33 @@
      "bytes": 44284,
      "sha256": "7b2c9bbda785377122b973d40d6714676f6fd8cf4ba547edc65323b95d12a777",
      "triangles": 3364,
+     "textureSize": 512
+    }
+   ],
+   "license": "own",
+   "riskRipped": false
+  },
+  {
+   "designId": "max-papis-1",
+   "driverId": "max-papis",
+   "shell": "1993",
+   "from": 1995,
+   "to": 1995,
+   "lods": [
+    {
+     "level": "lod0",
+     "file": "helmets/max-papis-1.1993.lod0.glb",
+     "bytes": 83824,
+     "sha256": "6c449a9ec1da6d9181a83b0c72273dd258e9aa674c8e874cb90c55bbb4a42b7f",
+     "triangles": 12340,
+     "textureSize": 1024
+    },
+    {
+     "level": "lod1",
+     "file": "helmets/max-papis-1.1993.lod1.glb",
+     "bytes": 38904,
+     "sha256": "3d8b08feeebd87f9db3fd2e8552ca3310726dc7bed6686912060ba42cb319d44",
+     "triangles": 3412,
      "textureSize": 512
     }
    ],
@@ -28936,5 +29048,5 @@
    "riskRipped": false
   }
  ],
- "hash": "9322ce61e0f4258c"
+ "hash": "d9c895e2fed10b54"
 }

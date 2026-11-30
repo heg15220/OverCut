@@ -2019,11 +2019,11 @@
       ]
     },
     {
-      "driverId": "jyrki-jarvilehto",
-      "name": "Jyrki Järvilehto",
+      "driverId": "jj-lehto",
+      "name": "JJ Lehto",
       "designs": [
         {
-          "id": "jyrki-jarvilehto-1",
+          "id": "jj-lehto-1",
           "from": 1989,
           "to": 1994,
           "base": "#FFFFFF",

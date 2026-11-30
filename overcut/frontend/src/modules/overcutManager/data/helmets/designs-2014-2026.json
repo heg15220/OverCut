@@ -395,11 +395,11 @@
    ]
   },
   {
-   "driverId": "carlos-sainz",
-   "name": "Carlos Sainz",
+   "driverId": "carlos-sainz-jr",
+   "name": "Carlos Sainz Jr.",
    "designs": [
     {
-     "id": "carlos-sainz-1",
+     "id": "carlos-sainz-jr-1",
      "from": 2015,
      "to": 2018,
      "base": "#1E2F5E",
@@ -471,7 +471,7 @@
      "fallback": false
     },
     {
-     "id": "carlos-sainz-2",
+     "id": "carlos-sainz-jr-2",
      "from": 2019,
      "to": 2020,
      "base": "#8A8D91",
@@ -537,7 +537,7 @@
      "fallback": false
     },
     {
-     "id": "carlos-sainz-3",
+     "id": "carlos-sainz-jr-3",
      "from": 2021,
      "to": 2024,
      "base": "#D40000",
@@ -612,7 +612,7 @@
      "fallback": false
     },
     {
-     "id": "carlos-sainz-4",
+     "id": "carlos-sainz-jr-4",
      "from": 2025,
      "to": 2025,
      "base": "#0A2A6B",
@@ -687,6 +687,68 @@
        "url": "https://www.gamereactor.eu/carlos-sainzs-era-in-williams-begins-first-look-at-his-helmet-for-the-2025-season-1497433/",
        "kind": "text",
        "what": "2025: casco que mezcla azul, amarillo y rojo."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "carlos-sainz-jr-5",
+     "from": 2026,
+     "to": 2026,
+     "base": "#0A2A6B",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#D7101B",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.6,
+        "width": 0.08
+       }
+      },
+      {
+       "type": "band",
+       "color": "#FFC400",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.52,
+        "width": 0.06
+       }
+      },
+      {
+       "type": "number",
+       "color": "#FFFFFF",
+       "zone": "top",
+       "params": {
+        "position": 0.92,
+        "size": 0.12,
+        "value": "55"
+       }
+      },
+      {
+       "type": "star",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "u": 0.35,
+        "position": 0.35,
+        "size": 0.04,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Rojo y amarillo con azul añadido, la guindilla (no dibujada) y el 55 arriba. Que el azul sea la base es inferido.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: rojo y amarillo con azul, guindilla y 55 arriba."
       }
      ],
      "confidence": "V",
@@ -4249,11 +4311,11 @@
    ]
   },
   {
-   "driverId": "andrea-kimi-antonelli",
-   "name": "Andrea Kimi Antonelli",
+   "driverId": "kimi-antonelli",
+   "name": "Kimi Antonelli",
    "designs": [
     {
-     "id": "andrea-kimi-antonelli-1",
+     "id": "kimi-antonelli-1",
      "from": 2025,
      "to": 2025,
      "base": "#74ACDF",
@@ -4312,6 +4374,66 @@
        "url": "https://www.gpfans.com/en/f1-news/1040935/mercedes-f1-kimi-antonelli-release-2025-new-helmet",
        "kind": "text",
        "what": "Presentación del casco de 2025."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "kimi-antonelli-2",
+     "from": 2026,
+     "to": 2026,
+     "base": "#74ACDF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#009246",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.55,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "band",
+       "color": "#CE2B37",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "crown",
+       "color": "#111111",
+       "zone": "top",
+       "params": {
+        "position": 0.9,
+        "size": 0.18
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Diseño por capas con rojo, blanco y verde de Italia más azul cielo y negro, muy parecido al de 2025. Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: capas con rojo, blanco y verde de Italia, azul cielo y negro."
       }
      ],
      "confidence": "V",
@@ -4592,140 +4714,6 @@
        "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
        "kind": "text",
        "what": "2026: verde neón, azules y rojo con el 41 en cursiva."
-      }
-     ],
-     "confidence": "V",
-     "fallback": false
-    }
-   ]
-  },
-  {
-   "driverId": "carlos-sainz-jr",
-   "name": "Carlos Sainz Jr.",
-   "designs": [
-    {
-     "id": "carlos-sainz-jr-1",
-     "from": 2026,
-     "to": 2026,
-     "base": "#0A2A6B",
-     "finish": "gloss",
-     "layers": [
-      {
-       "type": "band",
-       "color": "#D7101B",
-       "zone": "visor-rim",
-       "params": {
-        "mirror": true,
-        "position": 0.6,
-        "width": 0.08
-       }
-      },
-      {
-       "type": "band",
-       "color": "#FFC400",
-       "zone": "visor-rim",
-       "params": {
-        "mirror": true,
-        "position": 0.52,
-        "width": 0.06
-       }
-      },
-      {
-       "type": "number",
-       "color": "#FFFFFF",
-       "zone": "top",
-       "params": {
-        "position": 0.92,
-        "size": 0.12,
-        "value": "55"
-       }
-      },
-      {
-       "type": "star",
-       "color": "#D7101B",
-       "zone": "side",
-       "params": {
-        "u": 0.35,
-        "position": 0.35,
-        "size": 0.04,
-        "mirror": true
-       }
-      }
-     ],
-     "visorStrip": null,
-     "visorTint": "clear",
-     "notes": "Mismo piloto que carlos-sainz (id del pack de 2026). Rojo y amarillo con azul añadido, la guindilla (no dibujada) y el 55 arriba. Que el azul sea la base es inferido.",
-     "sources": [
-      {
-       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
-       "kind": "text",
-       "what": "2026: rojo y amarillo con azul, guindilla y 55 arriba."
-      }
-     ],
-     "confidence": "V",
-     "fallback": false
-    }
-   ]
-  },
-  {
-   "driverId": "kimi-antonelli",
-   "name": "Kimi Antonelli",
-   "designs": [
-    {
-     "id": "kimi-antonelli-1",
-     "from": 2026,
-     "to": 2026,
-     "base": "#74ACDF",
-     "finish": "gloss",
-     "layers": [
-      {
-       "type": "band",
-       "color": "#009246",
-       "zone": "side",
-       "params": {
-        "mirror": true,
-        "position": 0.55,
-        "width": 0.05
-       }
-      },
-      {
-       "type": "band",
-       "color": "#FFFFFF",
-       "zone": "side",
-       "params": {
-        "mirror": true,
-        "position": 0.5,
-        "width": 0.05
-       }
-      },
-      {
-       "type": "band",
-       "color": "#CE2B37",
-       "zone": "side",
-       "params": {
-        "mirror": true,
-        "position": 0.45,
-        "width": 0.05
-       }
-      },
-      {
-       "type": "crown",
-       "color": "#111111",
-       "zone": "top",
-       "params": {
-        "position": 0.9,
-        "size": 0.18
-       }
-      }
-     ],
-     "visorStrip": null,
-     "visorTint": "clear",
-     "notes": "Mismo piloto que andrea-kimi-antonelli (id del pack de 2026). Diseño por capas con rojo, blanco y verde de Italia más azul cielo y negro, muy parecido al de 2025. Reparto inferido.",
-     "sources": [
-      {
-       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
-       "kind": "text",
-       "what": "2026: capas con rojo, blanco y verde de Italia, azul cielo y negro."
       }
      ],
      "confidence": "V",

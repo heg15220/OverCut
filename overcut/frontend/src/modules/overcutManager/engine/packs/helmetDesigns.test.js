@@ -10,18 +10,15 @@ import path from "path";
 import workList from "../../data/helmets/drivers-1980.json";
 import sample from "../../three/assets/__fixtures__/helmet-designs-sample.json";
 import { designFor, ruleErrors, schemaErrors, validateHelmetDesigns } from "./helmetDesigns";
+import { designIndexOf, pickDesign } from "../../three/assets/helmetPick";
 
 const HELMETS = path.join(__dirname, "../../data/helmets");
 const SEASONS = path.join(__dirname, "../../data/seasons");
 
-const calendars = Object.fromEntries(
-  fs.readdirSync(SEASONS)
-    .filter((name) => /^\d{4}\.json$/.test(name))
-    .map((name) => {
-      const pack = JSON.parse(fs.readFileSync(path.join(SEASONS, name), "utf8"));
-      return [pack.year, pack.calendar.map((race) => race.grandPrixId)];
-    }),
-);
+const packs = fs.readdirSync(SEASONS)
+  .filter((name) => /^\d{4}\.json$/.test(name))
+  .map((name) => JSON.parse(fs.readFileSync(path.join(SEASONS, name), "utf8")));
+const calendars = Object.fromEntries(packs.map((pack) => [pack.year, pack.calendar.map((race) => race.grandPrixId)]));
 const roundOf = (year, gp) => (calendars[year] || []).indexOf(gp) + 1;
 
 const designFiles = fs.readdirSync(HELMETS).filter((name) => /^designs-\d{4}-\d{4}\.json$/.test(name));
@@ -55,6 +52,30 @@ describe("helmet design files", () => {
         expect(listed && listed.first >= from && listed.first <= to).toBe(true);
       });
     });
+  });
+});
+
+describe("helmet ids match the season packs (the view picks by the pack's driverId)", () => {
+  const index = designIndexOf(designFiles.map((name) => JSON.parse(fs.readFileSync(path.join(HELMETS, name), "utf8"))));
+  const modern = packs.filter((pack) => pack.year >= 1980);
+
+  it("every driver of a 1980+ pack is in drivers-1980.json under the pack id", () => {
+    const listed = new Set(workList.drivers.map((driver) => driver.driverId));
+    const missing = modern.flatMap((pack) =>
+      [...new Set(pack.entries.map((entry) => entry.driverId))].filter((id) => !listed.has(id)).map((id) => `${pack.year} ${id}`));
+    expect(missing).toEqual([]);
+  });
+
+  it("no (pack driver, Grand Prix) falls back to team colours", () => {
+    const fallbacks = [];
+    modern.forEach((pack) => {
+      const calendar = calendars[pack.year];
+      pack.entries.forEach((entry) => {
+        const { match } = pickDesign({ driverId: entry.driverId, year: pack.year, round: entry.round, calendar }, index);
+        if (match === "fallback") fallbacks.push(`${pack.year} r${entry.round} ${entry.driverId}`);
+      });
+    });
+    expect([...new Set(fallbacks)]).toEqual([]);
   });
 });
 

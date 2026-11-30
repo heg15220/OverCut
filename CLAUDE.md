@@ -73,14 +73,15 @@ Reglas:
   2011-2025 / aero activa y adelantamiento 2026 / KERS-ERS con su carga) solo con la pose del motor por pasos; rótulo
   inferior en TV y exteriores con cronómetro contra la VR (carrera) o el P1 (sesiones); placa de radio. Zonas `centre` y
   `radio` en `hudLayout.js`. Diseño propio con la marca (oro/navy/hueso, Archivo/Chivo Mono, esquina `--mn-cut`).
-- Cascos y piloto (2026-11-30, `docs/manager/helmets/`: contrato `DESIGN-SCHEMA.md` y `SOURCES.md`): 293 pilotos desde
-  1980 (`data/helmets/drivers-1980.json`) con 487 diseños en `data/helmets/designs-<desde>-<hasta>.json` (solo hechos:
+- Cascos y piloto (2026-11-30, `docs/manager/helmets/`: contrato `DESIGN-SCHEMA.md` y `SOURCES.md`): 291 pilotos desde
+  1980 (`data/helmets/drivers-1980.json`) con 489 diseños en `data/helmets/designs-<desde>-<hasta>.json` (solo hechos:
   colores y disposición con su URL y confianza S/V/NV; nunca imágenes, logos ni marcas; 122 respaldos con la bandera
   marcados `fallback`), esquema y reglas en `engine/packs/helmetDesigns.js`. Pipeline `python tools/assets/build_assets.py
   helmets` (librea propia `helmet_livery.py`, carcasa por época `data/helmet-shells.json`: HANS desde 2003, Zylon
-  2011-2018, 8860 desde 2019; cuerpo genérico por época) → 599 GLB × 2 LOD (≤ 300 KB) y `data/manager-helmets.json`;
+  2011-2018, 8860 desde 2019; cuerpo genérico por época) → 601 GLB × 2 LOD (≤ 300 KB) y `data/manager-helmets.json`;
   runtime `three/assets/helmetPick.js` y `helmets.js` (`driver-figure.json`). La muestra es fixture de tests
-  (`three/assets/__fixtures__/helmet-designs-sample.json`).
+  (`three/assets/__fixtures__/helmet-designs-sample.json`). Los `driverId` son los de los packs (el
+  test de `helmetDesigns.test.js` exige que ningún piloto de un pack desde 1980 caiga en los colores del equipo).
 - Tests del Manager: `CI=true npx react-scripts test --watchAll=false --testPathPattern overcutManager`.
   `npm install` necesita `--legacy-peer-deps` (conflicto previo de react-vis con React 18).
 - Ningún valor de balance en código (RNF-07): va a los packs de temporada con esquema JSON.

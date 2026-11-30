@@ -1,6 +1,6 @@
 # Cascos de pilotos: fuentes (investigación del 2026-11-30)
 
-Para cada piloto de F1 desde 1980 y cada temporada (293 pilotos, lista en
+Para cada piloto de F1 desde 1980 y cada temporada (291 pilotos, lista en
 `overcut/frontend/src/modules/overcutManager/data/helmets/drivers-1980.json`) queremos su casco sobre un piloto genérico con
 mono. Requisitos: RF-3D-02 (respaldo procedural), RF-3D-05 (normalización), RF-3D-06 (procedencia y licencia en el
 showroom), RNF-03 (peso), RNF-07 (datos fuera del código), SRS §6 (nada fuera de su era) y SRS §3.3 / §7.3 (licencias,

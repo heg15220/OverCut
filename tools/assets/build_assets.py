@@ -132,7 +132,7 @@ def provenance(path):
     }
 
 
-def compress(src, dst, texture_size, keep_nodes, extra=()):
+def compress(src, dst, texture_size, keep_nodes, extra=(), logfile=None):
     dst.parent.mkdir(parents=True, exist_ok=True)
     cmd = [NPX, "gltf-transform", "optimize", str(src), str(dst), "--compress", "meshopt", "--texture-compress", "ktx2",
            "--texture-size", str(texture_size), "--simplify", "false"]
@@ -140,7 +140,7 @@ def compress(src, dst, texture_size, keep_nodes, extra=()):
         # Las ruedas tienen que seguir siendo nodos con nombre.
         cmd += ["--flatten", "false", "--join", "false", "--instance", "false", "--palette", "false"]
     cmd += list(extra)
-    run(cmd, logfile=str(dst) + ".log")
+    run(cmd, logfile=str(logfile or (str(dst) + ".log")))
 
 
 # ---------------------------------------------------------------------- hero
@@ -884,7 +884,7 @@ def stage_helmets(only, jobs_n, force, review=None):
     thumbs = out_dir / "thumbs"
     raw = HELMET_CACHE / "raw"
     textures = HELMET_CACHE / "livery"
-    for folder in (out_dir, thumbs, raw, textures):
+    for folder in (out_dir, thumbs, raw, textures, HELMET_CACHE / "logs"):
         folder.mkdir(parents=True, exist_ok=True)
     if review:
         Path(review).mkdir(parents=True, exist_ok=True)
@@ -964,7 +964,9 @@ def stage_helmets(only, jobs_n, force, review=None):
         def squeeze(it):
             var = it["_var"]
             for name, src in var["raw"].items():
-                compress(src, var["out"][name], size_of[name], keep_nodes=True)
+                # El registro va a la caché: lo que hay en public/ lo copia la build de CRA.
+                compress(src, var["out"][name], size_of[name], keep_nodes=True,
+                         logfile=HELMET_CACHE / "logs" / (var["out"][name].name + ".log"))
             return it
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, jobs_n)) as pool:
@@ -997,7 +999,8 @@ def stage_helmets(only, jobs_n, force, review=None):
             for lod in shells_data["driver"]["lods"]:
                 name = f"driver-{era['shell']}.{lod['name']}.glb"
                 # Sin prune: los vacíos head_socket y shoulder_l/r tienen que llegar al juego.
-                compress(driver_raw / name, driver_dir / name, 64, keep_nodes=True, extra=["--prune", "false"])
+                compress(driver_raw / name, driver_dir / name, 64, keep_nodes=True, extra=["--prune", "false"],
+                         logfile=HELMET_CACHE / "logs" / (name + ".log"))
         state["driver"] = driver_key
         state_path.write_text(json.dumps(state, indent=1, sort_keys=True), encoding="utf-8")
 

@@ -1,6 +1,6 @@
 {
  "$comment": "Pilotos con al menos una carrera de F1 desde 1980 (f1db career_lineups 1980-2025 + pack 2026). driverId = id de los packs de temporada cuando el nombre coincide (idFrom pack), si no slug del nombre (idFrom slug). seasons: año -> equipos. Lista de trabajo de los cascos; generada, no editar a mano.",
- "count": 293,
+ "count": 291,
  "drivers": [
   {
    "driverId": "alain-prost",
@@ -2542,9 +2542,9 @@
    "last": 2000
   },
   {
-   "driverId": "jyrki-jarvilehto",
-   "name": "Jyrki Järvilehto",
-   "idFrom": "slug",
+   "driverId": "jj-lehto",
+   "name": "JJ Lehto",
+   "idFrom": "pack",
    "seasons": {
     "1989": [
      "Onyx"
@@ -2702,9 +2702,9 @@
    "last": 1997
   },
   {
-   "driverId": "alessandro-zanardi",
-   "name": "Alessandro Zanardi",
-   "idFrom": "slug",
+   "driverId": "alex-zanardi",
+   "name": "Alex Zanardi",
+   "idFrom": "pack",
    "seasons": {
     "1991": [
      "Jordan"
@@ -3682,9 +3682,9 @@
    "last": 1995
   },
   {
-   "driverId": "massimiliano-papis",
-   "name": "Massimiliano Papis",
-   "idFrom": "slug",
+   "driverId": "max-papis",
+   "name": "Max Papis",
+   "idFrom": "pack",
    "seasons": {
     "1995": [
      "Footwork"
@@ -5931,9 +5931,9 @@
    "last": 2015
   },
   {
-   "driverId": "carlos-sainz",
-   "name": "Carlos Sainz",
-   "idFrom": "slug",
+   "driverId": "carlos-sainz-jr",
+   "name": "Carlos Sainz Jr.",
+   "idFrom": "pack",
    "seasons": {
     "2015": [
      "Toro Rosso"
@@ -5968,10 +5968,11 @@
     ],
     "2025": [
      "Williams"
-    ]
+    ],
+    "2026": []
    },
    "first": 2015,
-   "last": 2025
+   "last": 2026
   },
   {
    "driverId": "felipe-nasr",
@@ -6621,16 +6622,17 @@
    "last": 2026
   },
   {
-   "driverId": "andrea-kimi-antonelli",
-   "name": "Andrea Kimi Antonelli",
-   "idFrom": "slug",
+   "driverId": "kimi-antonelli",
+   "name": "Kimi Antonelli",
+   "idFrom": "pack",
    "seasons": {
     "2025": [
      "Mercedes"
-    ]
+    ],
+    "2026": []
    },
    "first": 2025,
-   "last": 2025
+   "last": 2026
   },
   {
    "driverId": "gabriel-bortoleto",
@@ -6661,26 +6663,6 @@
   {
    "driverId": "arvid-lindblad",
    "name": "Arvid Lindblad",
-   "idFrom": "pack",
-   "seasons": {
-    "2026": []
-   },
-   "first": 2026,
-   "last": 2026
-  },
-  {
-   "driverId": "carlos-sainz-jr",
-   "name": "Carlos Sainz Jr.",
-   "idFrom": "pack",
-   "seasons": {
-    "2026": []
-   },
-   "first": 2026,
-   "last": 2026
-  },
-  {
-   "driverId": "kimi-antonelli",
-   "name": "Kimi Antonelli",
    "idFrom": "pack",
    "seasons": {
     "2026": []
