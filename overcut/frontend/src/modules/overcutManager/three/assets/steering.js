@@ -70,12 +70,14 @@ export const wheelScreenPose = (steering, wheelbaseM, layoutSize, onRim = ON_RIM
  * The driver's eye of a GLB car with a measured rim, in the car object's frame as [ahead, up, side] (metres;
  * the procedural spec.head's [ahead, up] plus the side): `fromWheel.behindM` behind and `fromWheel.aboveM`
  * above the wheel's centre, on the wheel's side line (a wheel modelled off the centreline keeps the driver
- * behind it). Null without a measured rim (no entry, a fallback, or only the model's screen: method "lcd").
+ * behind it). A cockpit shorter than that (the eye in the seat back) carries its own `eyeBehindM`, measured by
+ * the pipeline. Null without a measured rim (no entry, a fallback, or only the model's screen: method "lcd").
  * tools/assets/blender/find_steering.py eye_of does the same in the GLB frame for the review renders.
  */
 export const driverEyeOf = (steering, wheelbaseM, fromWheel = EYE_FROM_WHEEL) => {
   if (!steering || !Array.isArray(steering.centre) || !Array.isArray(steering.rimM)) return null;
   const [x, y, z] = steering.centre;
-  const at = glbPointToCar([x, y + fromWheel.aboveM, z + fromWheel.behindM], wheelbaseM);
+  const behind = typeof steering.eyeBehindM === "number" ? steering.eyeBehindM : fromWheel.behindM;
+  const at = glbPointToCar([x, y + fromWheel.aboveM, z + behind], wheelbaseM);
   return [at[0], at[1], at[2]];
 };

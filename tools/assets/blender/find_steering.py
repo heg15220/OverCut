@@ -40,8 +40,10 @@ medido, `eye`: detrás y encima del centro del volante en el marco del GLB (el m
 three/assets/steering.js driverEyeOf), con `eyeClearM` (distancia a la malla más cercana por rayos en 26
 direcciones) y `eyeOpenShare` (parte de los rayos hacia delante y arriba que salen libres: ~0 si el ojo cae dentro
 de la carrocería), `eyeSeesScreen` (el rayo del ojo a la pantalla llega a ella sin tocar antes la malla) y
-`eyeSeesRoad` (el rayo hacia el punto de mira de la cámara Visor sale libre del coche). La cámara Visor de las
-imágenes sale entonces de ese ojo (`.visor.png`) y la antigua, de la cabeza del coche procedural (`.visorHead.png`).
+`eyeSeesRoad` (el rayo hacia el punto de mira de la cámara Visor sale libre del coche). En una cabina más corta que
+driverEye.fromWheel.behindM (el ojo dentro del respaldo o del reposacabezas) el ojo avanza hacia el volante hasta
+ver la pantalla con la cabina abierta encima, y el coche lleva su propio `eyeBehindM` (eye_in_open). La cámara
+Visor de las imágenes sale entonces de ese ojo (`.visor.png`) y la antigua, de la cabeza del coche procedural (`.visorHead.png`).
 
 Con --on-rim (cameras.json wheelDisplay.onRim) y --plate (tamaño de la pantalla de la era de cada coche) coloca la
 pantalla como three/assets/steering.js wheelScreenPose y comprueba que no se mete en la malla: `screenOccluded` es
@@ -61,9 +63,10 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(__file__))
 from common import import_glb, log, write_json, script_args  # noqa: E402
 
-# "wheel" alone also names steering wheels (RB06WHEEL, Wheel1Mtl, FERRARIWHEEL...): the road wheels never reach
-# the cockpit box, so a material of theirs cannot be picked there.
-NAME = re.compile(r"steer|wheel|stwhl|volante|(^|[^a-z])sw($|[^a-z])|sw_|_sw|lcd|display", re.I)
+# "wheel" alone also names steering wheels (RB06WHEEL, Wheel1Mtl, FERRARIWHEEL...), and so does "whl" (BARWHL,
+# JORWHL, and the 1997 McLaren's COULTWHL, whose only "wheel" is a WHEELBACK plate 0.2 m ahead, behind the
+# dashboard): the road wheels never reach the cockpit box, so a material of theirs cannot be picked there.
+NAME = re.compile(r"steer|wheel|whl|volante|(^|[^a-z])sw($|[^a-z])|sw_|_sw|lcd|display", re.I)
 NOT_NAME = re.compile(r"hub|blur|nut|(^|_)rim|cover|windlet|screw|tyre|tire|laptop", re.I)
 SCREEN = re.compile(r"lcd|display", re.I)
 
@@ -517,13 +520,40 @@ def surface_point(result, near_tris):
     return [round(float(v), 4) for v in aims[0] + normal * (face - float((aims[0] - centre) @ normal))], False
 
 
-def eye_of(result):
-    """The driver's eye of a measured car in the GLB frame: EYE[0] behind and EYE[1] above the wheel's centre,
-    on its side line (three/assets/steering.js driverEyeOf)."""
+def eye_of(result, behind=None):
+    """The driver's eye of a measured car in the GLB frame: `behind` (EYE[0] by default) behind and EYE[1] above
+    the wheel's centre, on its side line (three/assets/steering.js driverEyeOf)."""
     if not EYE or not result.get("centre"):
         return None
     x, y, z = result["centre"]
-    return [x, y + EYE[1], z + EYE[0]]
+    return [x, y + EYE[1], z + (EYE[0] if behind is None else behind)]
+
+
+# A cockpit shorter than driverEye.fromWheel.behindM puts the eye in the seat back or the headrest (the 2002
+# Minardi's: 0.53 m behind its wheel): the eye then moves towards the wheel in EYE_STEP_M steps, at most
+# EYE_MAX_FORWARD_M, until it sees the screen and most rays ahead and up leave the car (EYE_OPEN_SHARE), and the
+# car carries its own `eyeBehindM`.
+EYE_STEP_M = 0.02
+EYE_MAX_FORWARD_M = 0.24
+EYE_OPEN_SHARE = 0.9
+
+
+def eye_in_open(result, all_tris):
+    """The eye's distance behind the wheel: EYE[0], or the first spot towards the wheel from which the driver sees
+    the screen with the cockpit open above (None: the default spot is fine, or no spot up to EYE_MAX_FORWARD_M is)."""
+    def fine(behind):
+        eye = eye_of(result, behind)
+        _, open_share = eye_check(eye, all_tris)
+        hit, reach = first_hit(eye, result["screen"]["centre"], all_tris)
+        return open_share >= EYE_OPEN_SHARE and (hit is None or hit > reach - 0.03)
+    if fine(EYE[0]):
+        return None
+    steps = int(round(EYE_MAX_FORWARD_M / EYE_STEP_M))
+    for k in range(1, steps + 1):
+        behind = round(EYE[0] - k * EYE_STEP_M, 3)
+        if fine(behind):
+            return behind
+    return None
 
 
 def eye_rays():
@@ -663,7 +693,10 @@ def main():
         if result.get("centre"):
             point, hit = surface_point(result, wheel_tris)
             result["screen"] = {"centre": point, "onSurface": hit}
-            eye = eye_of(result)
+            behind = eye_in_open(result, all_tris) if EYE else None
+            if behind is not None:
+                result["eyeBehindM"] = behind
+            eye = eye_of(result, behind)
             if eye is not None:
                 result["eye"] = [round(float(v), 4) for v in eye]
                 result["eyeClearM"], result["eyeOpenShare"] = eye_check(eye, all_tris)

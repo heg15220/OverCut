@@ -71,10 +71,13 @@ describe("RF-3D-05 · VIEW-15: data/car-steering.json", () => {
       .filter(([, r]) => r.status === "measured")
       .map(([id, r]) => [id, (Math.atan2(r.normal[1], r.normal[2]) * 180) / Math.PI]);
     tilts.forEach(([id, deg]) => expect([id, deg >= -30 && deg <= 45]).toEqual([id, true]));
-    // The six cars the old range clamped now carry their own measured tilt (-14 to -25 deg in the review).
+    // None sits on the old -10 deg bound. The six cars it clamped were tilted by the rim's top and bottom faces,
+    // grips and paddles (down to -37 deg); by the faces looking ahead or back only, they stand nearly upright,
+    // as the section through each wheel's centre shows (.wheel.png in the review, 2026-11-30).
+    tilts.forEach(([id, deg]) => expect([id, Math.abs(deg + 10) > 0.5]).toEqual([id, true]));
     ["1997-benetton", "2005-renault", "2018-renault", "2021-red-bull", "2023-mercedes", "2025-red-bull"].forEach((id) => {
       const deg = tilts.find(([key]) => key === id)[1];
-      expect([id, deg < -10.5 && deg > -30]).toEqual([id, true]);
+      expect([id, Math.abs(deg) < 5]).toEqual([id, true]);
     });
   });
 
@@ -293,6 +296,27 @@ describe("RF-3D-04 · the driver-eye onboards on the measured wheel (cameras.jso
     expect(eye[2]).toBeCloseTo(centre[2], 9);
     expect(driverEyeOf(STEERING.cars["1994-ferrari"], 2.9)).toBeNull();
     expect(driverEyeOf(null, 3)).toBeNull();
+  });
+
+  it("keeps the eye out of a short cockpit's seat back: the 2002 Minardi carries its own eyeBehindM", () => {
+    // Its seat back starts 0.53 m behind its wheel: at behindM (0.55 m) the eye fell inside it.
+    const row = STEERING.cars["2002-minardi"];
+    expect(row.eyeBehindM).toBeLessThan(EYE.behindM);
+    expect(row.eyeBehindM).toBeLessThanOrEqual(0.52);
+    const wb = manifest.cars.find((car) => steeringIdOf(car) === "2002-minardi").metrics.wheelbaseM;
+    const centre = glbPointToCar(row.centre, wb);
+    expect(driverEyeOf(row, wb)[0]).toBeCloseTo(centre[0] - row.eyeBehindM, 9);
+    // Only where it was needed: every other car keeps cameras.json driverEye.fromWheel.
+    const own = Object.keys(STEERING.cars).filter((id) => STEERING.cars[id].eyeBehindM !== undefined);
+    expect(own).toEqual(["2002-minardi"]);
+  });
+
+  it("finds the 1997 McLaren's wheel by its own name (COULTWHL), not the WHEELBACK plate behind the dashboard", () => {
+    const row = STEERING.cars["1997-mclaren"];
+    expect(row).toMatchObject({ status: "measured", method: "names" });
+    // The plate sat 0.2 m further ahead (z = -2.34) with the dashboard between it and the driver.
+    expect(row.centre[2]).toBeGreaterThan(-2.2);
+    expect(row.rimM[1]).toBeGreaterThan(0.2);
   });
 
   it("lists the driver-eye cameras: Visor at the eye, the high cockpit above it; the T-cam and the rest keep the head", () => {
