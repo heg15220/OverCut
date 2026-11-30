@@ -703,6 +703,9 @@ def write_steering(raw):
             entry["rimM"] = row["rimM"]
         if row.get("lcd"):
             entry["lcdM"] = row["lcd"]["sizeM"]
+        # A cockpit shorter than driverEye.fromWheel.behindM: the eye find_steering.py moved towards the wheel.
+        if row.get("eyeBehindM") is not None:
+            entry["eyeBehindM"] = row["eyeBehindM"]
         if note.get("note"):
             entry["note"] = note["note"]
         cars[ident] = entry

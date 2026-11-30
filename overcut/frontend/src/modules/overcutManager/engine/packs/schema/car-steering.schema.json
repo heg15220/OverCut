@@ -21,8 +21,8 @@
       "required": ["status", "method", "confidence", "centre", "normal", "up", "screen"],
       "$comment": "method lcd: solo se encontró la pantalla del modelo (lcdM), no el aro: sin rimM. Los demás métodos miden el aro (rimM obligatorio).",
       "if": {"properties": {"method": {"const": "lcd"}}},
-      "then": {"required": ["lcdM"], "properties": {"rimM": false}},
-      "else": {"required": ["rimM"]},
+      "then": {"required": ["lcdM"], "properties": {"lcdM": true, "rimM": false}},
+      "else": {"required": ["rimM"], "properties": {"rimM": true}},
       "properties": {
         "status": {"const": "measured"},
         "method": {"enum": ["names", "names+geometry", "geometry", "lcd"]},
@@ -33,6 +33,7 @@
         "rimM": {"$ref": "#/definitions/size"},
         "screen": {"$ref": "#/definitions/point"},
         "lcdM": {"$ref": "#/definitions/size"},
+        "eyeBehindM": {"type": "number", "exclusiveMinimum": 0.2, "maximum": 0.6, "$comment": "Solo en cabinas más cortas que cameras.json driverEye.fromWheel.behindM: el ojo del piloto a esta distancia detrás del centro del volante (find_steering.py eye_in_open), para que no caiga dentro del respaldo."},
         "note": {"type": "string", "minLength": 1}
       }
     },
