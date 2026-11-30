@@ -1,7 +1,7 @@
 """Pipeline offline de assets de OverCut Manager (ADR-001, SRS 4.3, fase 2).
 
 Uso (desde la raíz del repo OverCut o desde tools/assets):
-  python tools/assets/build_assets.py [cars] [heroes] [circuits] [splines] [manifest] [steering] [--only <id>] [--jobs 3] [--force] [--renders <carpeta>]
+  python tools/assets/build_assets.py [cars] [heroes] [circuits] [splines] [manifest] [steering] [helmets] [--only <id>] [--jobs 3] [--force] [--renders <carpeta>] [--review <carpeta>]
 
 Sin etapas, ejecuta las tres. Cada paso se salta si su salida ya existe y es más nueva que su entrada
 (--force lo repite). Necesita: gh (GitHub CLI), Blender 5.2 (BLENDER_BIN), Node con las dependencias de
@@ -25,6 +25,12 @@ Etapas:
             deja imágenes de revisión por coche (vista del piloto con la pantalla en verde, corte lateral, cámara
             Visor con la pantalla antigua en amarillo). Revisión a mano en assets.config.json steering.review.
 
+  helmets   cascos de geometría y librea propias: textura por diseño (helmet_livery.py), un GLB por diseño, época de
+            carcasa y LOD (blender/build_helmet.py) en public/manager-assets/helmets/, miniatura por diseño en
+            helmets/thumbs/, piloto genérico por época (blender/build_driver.py) en driver/ y el manifiesto
+            data/manager-helmets.json. Solo con la etapa explícita; --only <designId|driverId>[,...]; --review
+            <carpeta> deja vistas de frente, tres cuartos, lateral y trasera de cada diseño y el piloto con casco.
+
 Los binarios generados van a overcut/frontend/public/manager-assets/ (ignorado por git; se sirven con nginx).
 El manifiesto y las splines del motor sí se versionan.
 """
@@ -33,6 +39,7 @@ import concurrent.futures
 import hashlib
 import json
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -125,13 +132,14 @@ def provenance(path):
     }
 
 
-def compress(src, dst, texture_size, keep_nodes):
+def compress(src, dst, texture_size, keep_nodes, extra=()):
     dst.parent.mkdir(parents=True, exist_ok=True)
     cmd = [NPX, "gltf-transform", "optimize", str(src), str(dst), "--compress", "meshopt", "--texture-compress", "ktx2",
            "--texture-size", str(texture_size), "--simplify", "false"]
     if keep_nodes:
         # Las ruedas tienen que seguir siendo nodos con nombre.
         cmd += ["--flatten", "false", "--join", "false", "--instance", "false", "--palette", "false"]
+    cmd += list(extra)
     run(cmd, logfile=str(dst) + ".log")
 
 
@@ -809,9 +817,279 @@ def stage_manifest(only=None):
     log(f"manifiesto: {len(cars)} coches, {len(circuits)} circuitos, hash {digest}")
 
 
+# ---------------------------------------------------------------------- helmets
+
+# Cascos (RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-04, RNF-07, SRS §6, SRS §3.3/§7.3). Geometría y librea propias:
+# helmet_livery.py pinta la textura de cada diseño (data/helmets/designs-*.json) y blender/build_helmet.py la
+# monta en la carcasa de cada época que toca el diseño (data/helmet-shells.json); blender/build_driver.py hace el
+# piloto genérico de cada época. Nada de terceros: ni imágenes, ni modelos, ni logos.
+HELMETS = CONFIG["helmets"]
+HELMET_CACHE = CACHE / "helmets"
+HELMET_SCRIPTS = [HERE / "helmet_livery.py", HERE / "blender" / "helmet_geometry.py", HERE / "blender" / "build_helmet.py"]
+DRIVER_SCRIPTS = [HERE / "blender" / "helmet_geometry.py", HERE / "blender" / "build_driver.py"]
+
+
+def _digest(*parts):
+    h = hashlib.sha256()
+    for part in parts:
+        if isinstance(part, Path):
+            h.update(part.read_bytes())
+        else:
+            h.update(json.dumps(part, sort_keys=True, ensure_ascii=False).encode("utf-8"))
+    return h.hexdigest()[:16]
+
+
+def helmet_designs():
+    """Diseños de los data/helmets/designs-<desde>-<hasta>.json (la muestra es un fixture de tests y no entra)."""
+    folder = ROOT / HELMETS["designsDir"]
+    files = sorted(p for p in folder.glob("designs-*.json") if re.fullmatch(r"designs-\d{4}-\d{4}\.json", p.name))
+    seen_drivers, out = set(), []
+    for path in files:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for driver in data["drivers"]:
+            if driver["driverId"] in seen_drivers:
+                continue
+            seen_drivers.add(driver["driverId"])
+            for design in driver["designs"]:
+                out.append({"driver": driver, "design": design, "file": path.name})
+    return out
+
+
+def helmet_variants(design, shells):
+    """Carcasas (épocas) que toca el diseño: un GLB por (diseño, época) para no sacar nada de su era (SRS §6)."""
+    out = []
+    for shell in shells:
+        lo, hi = max(design["from"], shell["from"]), min(design["to"], shell["to"])
+        if lo <= hi:
+            out.append({"shell": shell["id"], "from": lo, "to": hi})
+    return out
+
+
+def _render_livery(args):
+    design, target = args
+    sys.path.insert(0, str(HERE))
+    import helmet_livery
+    livery = helmet_livery.load_livery()
+    helmet_livery.render(design, livery, livery["texture"]["size"]).save(target, optimize=True)
+    return design["id"]
+
+
+def stage_helmets(only, jobs_n, force, review=None):
+    shells_data = json.loads((ROOT / HELMETS["shells"]).read_text(encoding="utf-8"))
+    livery = json.loads((ROOT / HELMETS["livery"]).read_text(encoding="utf-8"))
+    shells = shells_data["shells"]
+    spec_by_id = {s["id"]: s for s in shells}
+    lods = shells_data["geometry"]["lods"]
+    out_dir = PUBLIC / "helmets"
+    thumbs = out_dir / "thumbs"
+    raw = HELMET_CACHE / "raw"
+    textures = HELMET_CACHE / "livery"
+    for folder in (out_dir, thumbs, raw, textures):
+        folder.mkdir(parents=True, exist_ok=True)
+    if review:
+        Path(review).mkdir(parents=True, exist_ok=True)
+    state_path = HELMET_CACHE / "state.json"
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() and not force else {}
+    entries = helmet_designs()
+    if only:
+        wanted = set(only.split(","))
+        entries = [e for e in entries if e["design"]["id"] in wanted or e["driver"]["driverId"] in wanted]
+    scripts_key = _digest(*HELMET_SCRIPTS)
+    livery_key = _digest(livery, shells_data["geometry"]["apertureNominal"], HERE / "helmet_livery.py")
+    failures = []
+
+    # 1. Texturas de librea (deterministas; se rehacen si cambia el diseño, el JSON de librea o el script).
+    todo = []
+    for e in entries:
+        d = e["design"]
+        key = _digest(d, livery_key)
+        e["texture"] = textures / f"{d['id']}.{key}.png"
+        if not e["texture"].exists():
+            todo.append((d, str(e["texture"])))
+    if todo:
+        log(f"cascos: {len(todo)} texturas de librea")
+        with concurrent.futures.ProcessPoolExecutor(max_workers=max(1, jobs_n)) as pool:
+            for _ in pool.map(_render_livery, todo):
+                pass
+
+    # 2. GLB sin comprimir por (diseño, época, LOD) con Blender, en lotes paralelos.
+    items = []
+    for e in entries:
+        d = e["design"]
+        e["variants"] = helmet_variants(d, shells)
+        if not e["variants"]:
+            failures.append((d["id"], "ningún año del diseño cae en una carcasa"))
+            continue
+        for k, var in enumerate(e["variants"]):
+            spec = spec_by_id[var["shell"]]
+            key = _digest(d.get("finish"), d.get("visorTint"), d.get("visorStrip"), spec, shells_data["geometry"], livery["finishes"],
+                          livery["visorTints"], livery["parts"], e["texture"].name, HELMETS["thumbSize"], scripts_key)
+            var["key"] = key
+            var["raw"] = {lod["name"]: raw / f"{d['id']}.{var['shell']}.{lod['name']}.glb" for lod in lods}
+            var["out"] = {lod["name"]: out_dir / f"{d['id']}.{var['shell']}.{lod['name']}.glb" for lod in lods}
+            last = k == len(e["variants"]) - 1
+            thumb = thumbs / f"{d['id']}.png" if last else None
+            fresh = state.get(f"{d['id']}|{var['shell']}") == key and all(p.exists() for p in var["out"].values()) and (not thumb or thumb.exists())
+            if fresh and not review:
+                continue
+            # Franja de la visera: la del diseño; en las épocas con Zylon obligatorio, la del diseño o una negra.
+            strip = d.get("visorStrip") or (livery["parts"]["zylonDefault"] if spec["visor"]["zylonStrip"] else None)
+            items.append({"designId": d["id"], "shell": var["shell"], "texture": str(e["texture"]), "finish": d.get("finish", "gloss"),
+                          "visorTint": d.get("visorTint", "clear"), "visorStripColour": strip,
+                          "out": {n: str(p) for n, p in var["raw"].items()}, "thumb": str(thumb) if thumb else None,
+                          "review": str(Path(review) / f"{d['id']}.{var['shell']}") if review else None, "_var": var})
+    if items:
+        n_batches = max(1, min(jobs_n, len(items)))
+        log(f"cascos: {len(items)} variantes con Blender en {n_batches} lotes")
+        batches = [items[i::n_batches] for i in range(n_batches)]
+        reports = []
+
+        def run_batch(index_batch):
+            index, batch = index_batch
+            job = HELMET_CACHE / f"job-{index}.json"
+            rep = HELMET_CACHE / f"report-{index}.json"
+            job.write_text(json.dumps({"shells": str(ROOT / HELMETS["shells"]), "livery": str(ROOT / HELMETS["livery"]),
+                                       "thumbSize": HELMETS["thumbSize"], "report": str(rep),
+                                       "items": [{k: v for k, v in it.items() if k != "_var"} for it in batch]}, indent=1), encoding="utf-8")
+            blender("build_helmet.py", job, logfile=str(HELMET_CACHE / f"job-{index}.log"))
+            return json.loads(rep.read_text(encoding="utf-8"))
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=n_batches) as pool:
+            for result in pool.map(run_batch, enumerate(batches)):
+                reports += result
+        tris = {(r["designId"], r["shell"]): r["triangles"] for r in reports}
+        # 3. Meshopt + KTX2 con gltf-transform (la textura de lod1 baja a 512).
+        size_of = {lod["name"]: lod["textureSize"] for lod in lods}
+
+        def squeeze(it):
+            var = it["_var"]
+            for name, src in var["raw"].items():
+                compress(src, var["out"][name], size_of[name], keep_nodes=True)
+            return it
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, jobs_n)) as pool:
+            for it in pool.map(squeeze, items):
+                state[f"{it['designId']}|{it['shell']}"] = it["_var"]["key"]
+                state[f"tris|{it['designId']}|{it['shell']}"] = tris.get((it["designId"], it["shell"]), {})
+        state_path.write_text(json.dumps(state, indent=1, sort_keys=True), encoding="utf-8")
+
+    # 4. Piloto genérico por época (con casco de muestra en la vista de revisión).
+    driver_dir = PUBLIC / "driver"
+    driver_raw = HELMET_CACHE / "driver-raw"
+    driver_report = HELMET_CACHE / "driver-report.json"
+    driver_key = _digest(shells_data["driver"], shells_data["shells"], shells_data["geometry"], *DRIVER_SCRIPTS)
+    complete = driver_report.exists() and all((driver_dir / f"driver-{era['shell']}.{lod['name']}.glb").exists()
+                                              for era in shells_data["driver"]["eras"] for lod in shells_data["driver"]["lods"])
+    if force or review or state.get("driver") != driver_key or not complete:
+        log("cascos: piloto genérico")
+        args = [ROOT / HELMETS["shells"], driver_raw, driver_report]
+        if review:
+            helmet_map = HELMET_CACHE / "review-helmets.json"
+            sample = {}
+            for e in entries:
+                for var in e.get("variants", []):
+                    if "raw" in var and var["raw"]["lod0"].exists():
+                        sample[var["shell"]] = str(var["raw"]["lod0"])   # sin KTX2: Blender no lo importa
+            helmet_map.write_text(json.dumps(sample), encoding="utf-8")
+            args += ["--thumbs", review, "--helmets", helmet_map]
+        blender("build_driver.py", *args, logfile=str(HELMET_CACHE / "driver.log"))
+        for era in shells_data["driver"]["eras"]:
+            for lod in shells_data["driver"]["lods"]:
+                name = f"driver-{era['shell']}.{lod['name']}.glb"
+                # Sin prune: los vacíos head_socket y shoulder_l/r tienen que llegar al juego.
+                compress(driver_raw / name, driver_dir / name, 64, keep_nodes=True, extra=["--prune", "false"])
+        state["driver"] = driver_key
+        state_path.write_text(json.dumps(state, indent=1, sort_keys=True), encoding="utf-8")
+
+    failures += write_helmet_manifest(helmet_designs(), shells_data, state)
+    return failures
+
+
+def write_helmet_manifest(entries, shells_data, state):
+    """data/manager-helmets.json (RF-3D-06): listas que lee three/assets/helmetPick.js.
+
+    shells: época de carcasa con sus rasgos (hans, zylon, spoiler...). bodies: piloto genérico por época con su
+    head_socket. designs: un registro por diseño (fuentes, confianza, miniatura). helmets: un GLB por (diseño,
+    época) con sus LOD de más pesado a más ligero.
+    """
+    failures = []
+    out_dir = PUBLIC / "helmets"
+    driver_dir = PUBLIC / "driver"
+    lods = [lod["name"] for lod in shells_data["geometry"]["lods"]]
+    texture_size = {lod["name"]: lod["textureSize"] for lod in shells_data["geometry"]["lods"]}
+    driver_report = {r["shell"]: r for r in json.loads((HELMET_CACHE / "driver-report.json").read_text(encoding="utf-8"))}
+    shells, bodies = [], []
+    for spec in shells_data["shells"]:
+        shells.append({
+            "id": spec["id"], "from": spec["from"], "to": spec["to"], "label": spec["label"],
+            "features": {"hans": bool(spec.get("hansPosts")), "zylon": spec["visor"]["zylonStrip"], "spoiler": bool(spec.get("spoiler")),
+                         "chinSpoiler": bool(spec.get("chinSpoiler")), "topVent": bool(spec.get("topVent")),
+                         "apertureTopDeg": spec["aperture"]["topDeg"], "apertureBottomDeg": spec["aperture"]["bottomDeg"]},
+            "sources": spec["sources"], "confidence": spec["confidence"],
+        })
+        rep = driver_report[spec["id"]]
+        files = []
+        for name in sorted(rep["lods"]):
+            info = rep["lods"][name]
+            path = driver_dir / info["file"]
+            files.append({"level": name, "file": f"driver/{info['file']}", "bytes": path.stat().st_size, "sha256": sha256(path), "triangles": info["triangles"]})
+        bodies.append({"id": f"driver-{spec['id']}", "shell": spec["id"], "from": spec["from"], "to": spec["to"], "lods": files,
+                       "headSocketNode": "head_socket", "headSocketM": rep["headSocket"], "headSocketRotation": [0, 0, 0, 1],
+                       "wheelCentreM": rep["wheelCentre"], "license": "own", "riskRipped": False})
+    designs, helmets = [], []
+    budget = HELMETS["budgetBytes"]
+    for e in entries:
+        d = e["design"]
+        built = []
+        for var in helmet_variants(d, shells_data["shells"]):
+            files = []
+            for name in lods:
+                path = out_dir / f"{d['id']}.{var['shell']}.{name}.glb"
+                if not path.exists():
+                    break
+                size = path.stat().st_size
+                if size > budget:
+                    failures.append((f"{d['id']}.{var['shell']}.{name}", f"{size} bytes > {budget} (RNF-03)"))
+                files.append({"level": name, "file": f"helmets/{path.name}", "bytes": size, "sha256": sha256(path),
+                              "triangles": state.get(f"tris|{d['id']}|{var['shell']}", {}).get(name, 0), "textureSize": texture_size[name]})
+            if len(files) == len(lods):
+                built.append({"designId": d["id"], "driverId": e["driver"]["driverId"], "shell": var["shell"], "from": var["from"], "to": var["to"],
+                              "lods": files, "license": "own", "riskRipped": False})
+        if not built:
+            continue
+        helmets += built
+        thumb = out_dir / "thumbs" / f"{d['id']}.png"
+        entry = {"designId": d["id"], "driverId": e["driver"]["driverId"], "name": e["driver"]["name"], "from": d["from"], "to": d["to"]}
+        for key in ("fromRace", "race"):
+            if d.get(key):
+                entry[key] = d[key]
+        entry.update({"confidence": d["confidence"], "fallback": d["fallback"], "sources": d["sources"], "designFile": e["file"],
+                      "thumb": {"file": f"helmets/thumbs/{thumb.name}", "bytes": thumb.stat().st_size} if thumb.exists() else None,
+                      "shells": [h["shell"] for h in built]})
+        designs.append(entry)
+    manifest = {
+        "$comment": "Generado por tools/assets/build_assets.py helmets (no editar a mano). Cascos de geometría y librea propias por diseño y época, y piloto genérico por época (RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-04, SRS §6). Rutas relativas a baseUrl; marco glTF (Y arriba, -Z adelante); el origen del casco va en el nodo head_socket del cuerpo (headSocketM). Lo lee three/assets/helmetPick.js. Esquema: engine/packs/schema/manager-helmets.schema.json.",
+        "version": 1,
+        "pipelineVersion": PIPELINE_VERSION,
+        "baseUrl": "/manager-assets/",
+        "license": {"author": "OverCut (geometría y render propios, tools/assets)", "license": "own", "riskRipped": False,
+                    "note": "Ningún modelo, imagen ni logo de terceros: hechos de cada diseño (colores y disposición) con su fuente, dibujados por nuestro render."},
+        "budgetBytes": budget,
+        "shells": shells,
+        "bodies": bodies,
+        "designs": sorted(designs, key=lambda x: x["designId"]),
+        "helmets": sorted(helmets, key=lambda x: (x["designId"], x["from"])),
+    }
+    manifest["hash"] = hashlib.sha256(json.dumps(manifest, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+    (ROOT / HELMETS["manifest"]).write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    log(f"manifiesto de cascos: {len(designs)} diseños, {len(helmets)} GLB de casco, hash {manifest['hash']}")
+    return failures
+
+
 def main():
     args = sys.argv[1:]
-    stages = [a for a in args if a in ("cars", "heroes", "circuits", "splines", "manifest", "steering")] or ["cars", "circuits", "manifest"]
+    stages = [a for a in args if a in ("cars", "heroes", "circuits", "splines", "manifest", "steering", "helmets")] or ["cars", "circuits", "manifest"]
+    review = args[args.index("--review") + 1] if "--review" in args else None
     only = args[args.index("--only") + 1] if "--only" in args else None
     renders = args[args.index("--renders") + 1] if "--renders" in args else None
     jobs_n = int(args[args.index("--jobs") + 1]) if "--jobs" in args else 3
@@ -825,6 +1103,8 @@ def main():
         failures += stage_heroes(only, jobs_n, force)
     if "steering" in stages:
         failures += stage_steering(only, renders)
+    if "helmets" in stages:
+        failures += stage_helmets(only, jobs_n, force, review)
     if "manifest" in stages:
         stage_manifest(only)
     elif "splines" in stages:

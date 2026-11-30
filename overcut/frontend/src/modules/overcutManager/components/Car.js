@@ -34,6 +34,9 @@ import { Badge, Bar, EmptyState, Livery, Meter, PageHeader, Panel, Rating, Segme
 import { AREA, AREA_HINT, CONDITION, PACE, PART, SIZE, STAT, UNIT_COMPONENT, money, ordinal, raceName, t } from "./texts";
 import "./styles/car.css";
 
+// RF-3D-06: the helmets of the season's drivers with their sources; fetched only when opened (designs data).
+const HelmetCredits = React.lazy(() => import("../three/HelmetCredits"));
+
 const CONDITION_TONE = { perfect: "pos", light: "warn", heavy: "neg", destroyed: "neg" };
 
 const signed = (value, digits = 1) => `${value >= 0 ? "+" : "−"}${Math.abs(value).toFixed(digits)}`;
@@ -138,12 +141,36 @@ function Stage({ team, chassis, rank, count }) {
         </div>
       </header>
       <div className="mn-carx-stage__floor">
-        <Livery color={team.color} color2={team.color2} width={720} height="100%" year={career.year} name={team.name} teamRef={team.custom ? null : team.id} />
+        <Livery color={team.color} color2={team.color2} width={720} height="100%" year={career.year} name={team.name} teamRef={team.custom ? null : team.id} drivers={team.drivers.map((id) => ({ driverId: id, name: career.world.drivers[id]?.name || id }))} />
       </div>
+      <SeasonHelmets />
       {!asset && (
         <p className="mn-carx-stage__note">{t(`Modelo procedural de la era ${career.year}: no hay modelo 3D de este equipo`, `Procedural model of the ${career.year} era: there is no 3D model of this team`)}</p>
       )}
     </section>
+  );
+}
+
+/** Every driver of the season with his helmet, how it was picked, its confidence and sources (RF-3D-06). */
+function SeasonHelmets() {
+  const { career } = useManager();
+  const [open, setOpen] = useState(false);
+  const drivers = useMemo(
+    () =>
+      Object.values(career.world.teams).flatMap((team) =>
+        (team.drivers || []).map((id) => ({ driverId: id, name: career.world.drivers[id]?.name || id, team: { id: team.id, color: team.color, color2: team.color2 } })),
+      ),
+    [career.world.teams, career.world.drivers],
+  );
+  return (
+    <details className="mn-carx-helmets" onToggle={(event) => setOpen(event.currentTarget.open)}>
+      <summary>{t(`Cascos de ${career.year}`, `${career.year} helmets`)}</summary>
+      {open && (
+        <React.Suspense fallback={null}>
+          <HelmetCredits year={career.year} drivers={drivers} />
+        </React.Suspense>
+      )}
+    </details>
   );
 }
 

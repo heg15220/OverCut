@@ -151,6 +151,49 @@
   left: var(--mn-s-6);
 }
 
+/* Helmets of the drivers (RF-3D-06): under the stage, small print like the car's credit. */
+.mn-carx-stage__floor .mn-helmet-credits {
+  position: absolute;
+  left: var(--mn-s-6);
+  top: var(--mn-s-4);
+  max-width: min(60%, 520px);
+}
+
+.mn-helmet-credits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--mn-fs-11);
+  line-height: 1.4;
+  color: var(--mn-text-3);
+}
+
+.mn-helmet-credits a {
+  color: var(--mn-text-2);
+}
+
+.mn-helmet-credits abbr {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.mn-carx-helmets {
+  margin-top: var(--mn-s-4);
+  font-size: var(--mn-fs-12, 12px);
+  color: var(--mn-text-2);
+}
+
+.mn-carx-helmets summary {
+  cursor: pointer;
+}
+
+.mn-carx-helmets .mn-helmet-credits {
+  margin-top: var(--mn-s-3);
+  max-height: 320px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
 /* ------------------------------------------------------- performance */
 
 .mn-carx-areas {

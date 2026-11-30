@@ -38,6 +38,7 @@ import { anisotropyFor } from "../studio";
 import { attachWheelDisplay } from "../carModel";
 import { WHEEL_DISPLAY, wheelLayoutFor } from "../wheelDisplay";
 import { driverEyeOf, steeringOf, wheelScreenPose } from "./steering";
+import { hideGlbDriver } from "./helmets";
 
 /** A heavier level is requested a little before it is needed, so it is usually there when it shows. */
 export const UPGRADE_MARGIN = 1.15;
@@ -86,6 +87,9 @@ export const levelFrom = (gltf, asset, renderer = null) => {
     }
   });
   holder.add(scene);
+  // A model that brings its own driver: hidden only when driver-figure.json glbDriverMeshes says so; our
+  // driver then sits in it (three/assets/helmets.js dressDriver).
+  hideGlbDriver(scene, asset);
   const wheels = {};
   WHEEL_NODES.forEach((name) => {
     const node = scene.getObjectByName(name);
@@ -155,6 +159,11 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
   // there once the GLB shows; before, the procedural head of the placeholder (spec.head).
   const driverEye = driverEyeOf(steering, half * 2);
   car.userData.asset = asset;
+  // The procedural car shown until the GLB arrives, and who wants to know when the GLB shows (the
+  // seated driver of three/assets/helmets.js).
+  car.userData.placeholder = placeholder;
+  car.userData.shown = false;
+  car.userData.onShow = [];
   // How many levels have arrived: a close-up re-bakes its contact shadow when this changes.
   car.userData.loaded = 0;
   const levels = [];
@@ -192,6 +201,8 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
     if (driverEye) car.userData.spec.driverEye = driverEye;
     car.userData.wheels = proxies;
     car.userData.setCompound = () => {};
+    car.userData.shown = true;
+    (car.userData.onShow || []).forEach((listener) => listener());
   };
 
   const load = ({ entry, distance }) => {

@@ -19,26 +19,36 @@ const CACHE_PREFIX = "overcut-manager-assets-";
 
 const cacheName = () => `${CACHE_PREFIX}${manifestHash()}`;
 
-/** Drop caches written for an older manifest (RNF-04). */
-export const pruneOldCaches = async () => {
+/**
+ * A second family of caches for files versioned by another manifest (the helmets and driver bodies of
+ * data/manager-helmets.json, three/assets/helmets.js): `{ prefix, hash }`. Each family keeps only the
+ * cache of its current hash (RNF-04), so a new helmet manifest does not drop the cached cars.
+ */
+export const namedCache = (family) => (family ? `${family.prefix}${family.hash || "0"}` : cacheName());
+
+/** Drop caches written for an older manifest (RNF-04): the cars' family, or `family`'s. */
+export const pruneOldCaches = async (family = null) => {
   if (typeof caches === "undefined") return;
+  const prefix = family ? family.prefix : CACHE_PREFIX;
+  const keep = namedCache(family);
   try {
     const names = await caches.keys();
-    await Promise.all(names.filter((name) => name.startsWith(CACHE_PREFIX) && name !== cacheName()).map((name) => caches.delete(name)));
+    await Promise.all(names.filter((name) => name.startsWith(prefix) && name !== keep).map((name) => caches.delete(name)));
   } catch {
     // A private window or blocked storage: no cache, the network still works.
   }
 };
 
-let cachePromise = null;
-const openCache = () => {
+const cachePromises = new Map();
+const openCache = (family = null) => {
   if (typeof caches === "undefined") return Promise.resolve(null);
-  if (!cachePromise) {
-    cachePromise = caches.open(cacheName()).catch(() => null);
+  const name = namedCache(family);
+  if (!cachePromises.has(name)) {
+    cachePromises.set(name, caches.open(name).catch(() => null));
     // The first time a page opens the current cache, the old manifests' caches go.
-    pruneOldCaches();
+    pruneOldCaches(family);
   }
-  return cachePromise;
+  return cachePromises.get(name);
 };
 
 /** Lower runs first: LOD2, then everything that is not a car LOD (circuits, splines), then LOD1 and LOD0. */
@@ -86,9 +96,9 @@ const inflight = new Map();
  * otherwise (and then cached). A screen's request raises a queued prefetch of
  * the same file to the screen's priority.
  */
-export const fetchCached = async (url, { prefetch = false } = {}) => {
+export const fetchCached = async (url, { prefetch = false, family = null } = {}) => {
   const priority = priorityOf(url) + (prefetch ? PREFETCH : 0);
-  const cache = await openCache();
+  const cache = await openCache(family);
   const hit = cache ? await cache.match(url).catch(() => null) : null;
   if (hit) return hit.arrayBuffer();
   const current = inflight.get(url);

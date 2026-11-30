@@ -1182,6 +1182,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
             <Race3D
               circuit={circuit}
               year={current.year}
+              round={current.race?.round ?? null}
               cars={stageCars}
               focusId={tvSubjectId}
               mode={cameraMode}

@@ -1,0 +1,2370 @@
+{
+  "$comment": "Diseños de casco de los pilotos con first entre 1985 y 1989 en drivers-1980.json (engine/packs/schema/helmet-designs.schema.json; docs/manager/helmets/DESIGN-SCHEMA.md). Hechos escritos con nuestras palabras y con la fuente de donde se leyeron; colores aproximados. Sin imágenes, logos ni marcas (SRS §7.3, RF-3D-02, RF-3D-05, RF-3D-06, RNF-07). Los diseños fallback no describen el casco real.",
+  "version": 1,
+  "range": [
+    1985,
+    1989
+  ],
+  "drivers": [
+    {
+      "driverId": "christian-danner",
+      "name": "Christian Danner",
+      "designs": [
+        {
+          "id": "christian-danner-1",
+          "from": 1985,
+          "to": 1989,
+          "base": "#F2EEE0",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "checker",
+              "color": "#3A9AD9",
+              "zone": "side",
+              "params": {
+                "position": 0.12,
+                "width": 0.08,
+                "size": 0.04,
+                "mirror": true
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Casco blanco roto (crema) casi liso; en la parte baja, alrededor de toda la carcasa, una franja de rombos azul claro y blanco (losanges de Baviera). El escudo de Baviera sobre la franja y los rótulos de patrocinadores no se dibujan. El dibujo está fechado solo como «años 80»: el rango 1985-1989 es inferido.",
+          "sources": [
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Christian_Danner_Integralhelm_1980er.png",
+              "kind": "image",
+              "what": "Casco de Danner en los años 80: blanco crema y franja baja de rombos azul y blanco. Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "ivan-capelli",
+      "name": "Ivan Capelli",
+      "designs": [
+        {
+          "id": "ivan-capelli-1",
+          "from": 1985,
+          "to": 1993,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#1F4FA8",
+              "zone": "crown",
+              "params": {
+                "position": 0.8,
+                "size": 0.42
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7141A",
+              "zone": "all",
+              "params": {
+                "position": 0.7,
+                "width": 0.012
+              }
+            },
+            {
+              "type": "band",
+              "color": "#00923F",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.06,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#C9A44C",
+              "zone": "all",
+              "params": {
+                "position": 0.6,
+                "width": 0.012
+              }
+            },
+            {
+              "type": "band",
+              "color": "#D7141A",
+              "zone": "all",
+              "params": {
+                "position": 0.42,
+                "width": 0.08
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#C9A44C",
+              "zone": "all",
+              "params": {
+                "position": 0.36,
+                "width": 0.012
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1F3A8A",
+              "zone": "all",
+              "params": {
+                "position": 0.22,
+                "width": 0.015
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Fondo blanco con la bandera italiana tumbada: disco azul grande en lo alto (llega casi a la banda verde), banda verde justo encima de la visera, blanco y banda roja por debajo; un filete azul oscuro bajo el rojo y perfiles dorados finos, poco habituales en la época. El azul empezó más oscuro y se aclaró con los años; el nombre en el costado (letra manuscrita o de máquina según el año) y los logos de Marlboro en Ferrari (1992), que encogieron el disco, no se modelan.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/03/29/cascos-historicos-ivan-capelli/",
+              "kind": "text",
+              "what": "Fondo blanco, disco azul grande arriba, verde sobre la visera, rojo debajo con línea azul oscura, perfiles dorados; azul cada vez más claro; disco reducido en Ferrari."
+            },
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Ivan_Capelli_Integralhelm_1992.png",
+              "kind": "image",
+              "what": "Casco de 1992 (Ferrari): blanco, casquete azul, verde, rojo y filete azul con perfiles dorados. Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "alessandro-nannini",
+      "name": "Alessandro Nannini",
+      "designs": [
+        {
+          "id": "alessandro-nannini-1",
+          "from": 1986,
+          "to": 1990,
+          "base": "#1E1E20",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "halo",
+              "color": "#8E9196",
+              "zone": "visor-rim",
+              "params": {
+                "width": 0.04
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#1E63C8",
+              "zone": "side",
+              "params": {
+                "u": 0.38,
+                "position": 0.62,
+                "width": 0.3,
+                "length": 0.1,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#3FA9E8",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.62,
+                "width": 0.3,
+                "length": 0.06
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#8E9196",
+              "zone": "side",
+              "params": {
+                "position": 0.22,
+                "width": 0.012,
+                "length": 0.7,
+                "count": 2,
+                "spacing": 0.04,
+                "mirror": true
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Casco negro (casi grafito) con gris alrededor de la visera y en detalles de la parte baja; barras azules (azul medio y azul claro) en la parte alta de los costados y la nuca, perfiladas en gris. Negro y gris por los colores de Siena, su ciudad. Llevaba una carcasa Bieffe de forma propia, distinta de las demás de la parrilla: la forma la elige el render (JSON de presentación), no este diseño. Logos de patrocinadores omitidos.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/02/16/cascos-historicos-alessandro-nannini/",
+              "kind": "text",
+              "what": "Casco mayormente negro con gris arriba y alrededor de la visera, barras azules en costados y nuca; colores de Siena; carcasa Bieffe."
+            },
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Alessandro_Nannini_Integralhelm_1989.png",
+              "kind": "image",
+              "what": "Casco de 1989 (Benetton): negro con perfil gris y paneles azules en la parte trasera alta. Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "alex-caffi",
+      "name": "Alex Caffi",
+      "designs": [
+        {
+          "id": "alex-caffi-1",
+          "from": 1986,
+          "to": 1991,
+          "base": "#D01818",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#D9B36C",
+              "zone": "side",
+              "params": {
+                "position": 0.78,
+                "width": 0.07,
+                "length": 0.65,
+                "angle": -35,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#D9B36C",
+              "zone": "all",
+              "params": {
+                "position": 0.2,
+                "width": 0.1
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Casco rojo con dos franjas color oro viejo (beige dorado) perfiladas en negro: una ancha que sale de encima de la visera, cruza el casquete y baja por la nuca, y otra horizontal ancha en la parte baja, con un filete rojo por debajo. Único dibujo hallado: 1992 (inscrito con Andrea Moda, no llegó a correr); se supone el mismo diseño en 1986-1991.",
+          "sources": [
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Alex_Caffi_Integralhelm_1992.png",
+              "kind": "image",
+              "what": "Casco de 1992: rojo con franja dorada sobre el casquete y banda dorada baja. Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "allen-berg",
+      "name": "Allen Berg",
+      "designs": [
+        {
+          "id": "allen-berg-1",
+          "from": 1986,
+          "to": 1986,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#D52B1E",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.07,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#D52B1E",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.5,
+                "width": 0.06,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "position": 0.4,
+                "width": 0.1,
+                "country": "CA"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "RESPALDO: no se encontró ninguna fuente fiable (ni dibujo libre en Commons, ni texto en Wikipedia, ni artículo de cascos) que describa su casco de F1. Diseño genérico con los colores de la bandera de Canadá (rojo y blanco), sin relación con el casco real; equipo de su primera temporada: Osella. Revisar con fotos fechadas (Commons por GP, subastas) antes de darlo por bueno.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "johnny-dumfries",
+      "name": "Johnny Dumfries",
+      "designs": [
+        {
+          "id": "johnny-dumfries-1",
+          "from": 1986,
+          "to": 1986,
+          "base": "#1B3F8F",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "chevron",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.3,
+                "width": 0.06,
+                "angle": 30,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D4AF37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.63,
+                "width": 0.012,
+                "count": 2,
+                "spacing": 0.025,
+                "mirror": true
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Casco azul con la cruz de San Andrés blanca en la parte baja: los brazos se cruzan justo bajo la visera y forman una cuña que se estrecha hacia la nuca; líneas doradas finas alrededor del casco justo encima de la visera. El grosor de la cruz varió por año; el azul se oscureció después de su etapa en F1. El artículo atribuye las líneas doradas a su temporada en F1 con Lotus sin dar el año exacto.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/06/28/cascos-historicos-johnny-dumfries/",
+              "kind": "text",
+              "what": "Fondo azul, cruz de San Andrés blanca en cuña bajo la visera, líneas doradas sobre la visera en su temporada de F1 con Lotus."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "adrian-campos",
+      "name": "Adrián Campos",
+      "designs": [
+        {
+          "id": "adrian-campos-1",
+          "from": 1987,
+          "to": 1988,
+          "base": "#F4F4F4",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#D0101B",
+              "zone": "crown",
+              "params": {
+                "position": 0.84,
+                "size": 0.3
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#F4F4F4",
+              "zone": "crown",
+              "params": {
+                "position": 0.88,
+                "width": 0.01
+              }
+            },
+            {
+              "type": "flame",
+              "color": "#D0101B",
+              "zone": "side",
+              "params": {
+                "position": 0.6,
+                "width": 0.05,
+                "length": 0.6,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flame",
+              "color": "#F2B705",
+              "zone": "side",
+              "params": {
+                "position": 0.48,
+                "width": 0.06,
+                "length": 0.7,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flame",
+              "color": "#D0101B",
+              "zone": "side",
+              "params": {
+                "position": 0.3,
+                "width": 0.1,
+                "length": 0.8,
+                "mirror": true
+              }
+            }
+          ],
+          "visorStrip": "#111111",
+          "visorTint": "clear",
+          "notes": "Casco blanco con casquete rojo (con un filete blanco dentro) y, en los costados, la bandera española en llamas: tres franjas rojo-amarillo-rojo que salen del frente y se deshilachan en lenguas hacia la nuca; la roja de abajo, más ancha, ocupa la mentonera. Franja de visera negra lisa. Dibujo fechado en 1987 (Minardi); 1988 inferido.",
+          "sources": [
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Adrian_Campos_Integralhelm_1987.png",
+              "kind": "image",
+              "what": "Casco de 1987 (Minardi): blanco, casquete rojo y llamas rojas y amarillas en los costados. Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "franco-forini",
+      "name": "Franco Forini",
+      "designs": [
+        {
+          "id": "franco-forini-1",
+          "from": 1987,
+          "to": 1987,
+          "base": "#D52B1E",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.07,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.5,
+                "width": 0.06,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "position": 0.4,
+                "width": 0.1,
+                "country": "CH"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "RESPALDO: no se encontró ninguna fuente fiable (ni dibujo libre en Commons, ni texto en Wikipedia, ni artículo de cascos) que describa su casco de F1. Diseño genérico con los colores de la bandera de Suiza (rojo con blanco), sin relación con el casco real; equipo de su primera temporada: Osella. Revisar con fotos fechadas (Commons por GP, subastas) antes de darlo por bueno.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "gabriele-tarquini",
+      "name": "Gabriele Tarquini",
+      "designs": [
+        {
+          "id": "gabriele-tarquini-1",
+          "from": 1987,
+          "to": 1995,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009246",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.07,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#CE2B37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.5,
+                "width": 0.06,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "position": 0.4,
+                "width": 0.1,
+                "country": "IT"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "RESPALDO: no se encontró ninguna fuente fiable (ni dibujo libre en Commons, ni texto en Wikipedia, ni artículo de cascos) que describa su casco de F1. Diseño genérico con los colores de la bandera de Italia (verde, blanco y rojo), sin relación con el casco real; equipo de su primera temporada: Osella. Revisar con fotos fechadas (Commons por GP, subastas) antes de darlo por bueno.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "nicola-larini",
+      "name": "Nicola Larini",
+      "designs": [
+        {
+          "id": "nicola-larini-1",
+          "from": 1987,
+          "to": 1997,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009246",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.07,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#CE2B37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.5,
+                "width": 0.06,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "position": 0.4,
+                "width": 0.1,
+                "country": "IT"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "RESPALDO: no se encontró ninguna fuente fiable (ni dibujo libre en Commons, ni texto en Wikipedia, ni artículo de cascos) que describa su casco de F1. Diseño genérico con los colores de la bandera de Italia (verde, blanco y rojo), sin relación con el casco real; equipo de su primera temporada: Coloni. Revisar con fotos fechadas (Commons por GP, subastas) antes de darlo por bueno.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "pascal-fabre",
+      "name": "Pascal Fabre",
+      "designs": [
+        {
+          "id": "pascal-fabre-1",
+          "from": 1987,
+          "to": 1987,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#0055A4",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.07,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#EF4135",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.5,
+                "width": 0.06,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "position": 0.4,
+                "width": 0.1,
+                "country": "FR"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "RESPALDO: no se encontró ninguna fuente fiable (ni dibujo libre en Commons, ni texto en Wikipedia, ni artículo de cascos) que describa su casco de F1. Diseño genérico con los colores de la bandera de Francia (azul, blanco y rojo), sin relación con el casco real; equipo de su primera temporada: AGS. Revisar con fotos fechadas (Commons por GP, subastas) antes de darlo por bueno.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "satoru-nakajima",
+      "name": "Satoru Nakajima",
+      "designs": [
+        {
+          "id": "satoru-nakajima-1",
+          "from": 1987,
+          "to": 1991,
+          "base": "#F2F2F2",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#D2141E",
+              "zone": "side",
+              "params": {
+                "position": 0.66,
+                "width": 0.1,
+                "mirror": true
+              }
+            },
+            {
+              "type": "text",
+              "color": "#F2F2F2",
+              "zone": "side",
+              "params": {
+                "position": 0.66,
+                "size": 0.06,
+                "mirror": true,
+                "value": "NAKAJIMA"
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D2141E",
+              "zone": "side",
+              "params": {
+                "position": 0.32,
+                "width": 0.012,
+                "length": 0.9,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D2141E",
+              "zone": "side",
+              "params": {
+                "position": 0.26,
+                "width": 0.012,
+                "length": 0.9,
+                "mirror": true
+              }
+            },
+            {
+              "type": "halo",
+              "color": "#D2141E",
+              "zone": "chin",
+              "params": {
+                "width": 0.02
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Casco blanco con dos franjas rojas laterales: la de arriba maciza, con el apellido NAKAJIMA en blanco, sube hacia la nuca; la de abajo hueca (dos filetes rojos) y ambas acaban en curva sobre la mentonera. Apenas cambió en su carrera salvo los logos; en Lotus (1987-1989) añadió el amarillo de los logos de su patrocinador, que no se dibuja. El «777» del borde inferior del dibujo y los logos se omiten.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Satoru_Nakajima",
+              "kind": "text",
+              "what": "Sección Helmet: blanco con dos líneas rojas que terminan en curva en la mentonera y una línea ancha atrás con NAKAJIMA."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/12/29/cascos-historicos-satoru-kazuki-y-daisuke-nakajima/",
+              "kind": "text",
+              "what": "Fondo blanco, dos franjas rojas (la inferior hueca, la superior maciza con el nombre) que suben hacia atrás; casi sin cambios."
+            },
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Satoru_Nakajima_Integralhelm_1987.png",
+              "kind": "image",
+              "what": "Casco de 1987 (Lotus). Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "stefano-modena",
+      "name": "Stefano Modena",
+      "designs": [
+        {
+          "id": "stefano-modena-1",
+          "from": 1987,
+          "to": 1992,
+          "base": "#F1EEDF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#2DA84A",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.03,
+                "length": 0.85,
+                "angle": 22,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#0B6B3A",
+              "zone": "side",
+              "params": {
+                "position": 0.44,
+                "width": 0.03,
+                "length": 0.85,
+                "angle": 22,
+                "mirror": true
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Casco blanco roto (crema) con dos líneas verdes paralelas (verde claro encima, verde oscuro debajo) que nacen horizontales en la nuca y bajan en diagonal hacia el frente hasta la mentonera. Logos omitidos. Único dibujo: 1991 (Tyrrell); el resto de años es inferido.",
+          "sources": [
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Stefano_Modena_Integralhelm_1991.png",
+              "kind": "image",
+              "what": "Casco de 1991: crema con dos líneas verdes que bajan en diagonal hacia delante. Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "yannick-dalmas",
+      "name": "Yannick Dalmas",
+      "designs": [
+        {
+          "id": "yannick-dalmas-1",
+          "from": 1987,
+          "to": 1994,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#0055A4",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.07,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#EF4135",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.5,
+                "width": 0.06,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "position": 0.4,
+                "width": 0.1,
+                "country": "FR"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "RESPALDO: no se encontró ninguna fuente fiable (ni dibujo libre en Commons, ni texto en Wikipedia, ni artículo de cascos) que describa su casco de F1. Diseño genérico con los colores de la bandera de Francia (azul, blanco y rojo), sin relación con el casco real; equipo de su primera temporada: Larrousse. Revisar con fotos fechadas (Commons por GP, subastas) antes de darlo por bueno.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "aguri-suzuki",
+      "name": "Aguri Suzuki",
+      "designs": [
+        {
+          "id": "aguri-suzuki-1",
+          "from": 1988,
+          "to": 1995,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "ring",
+              "color": "#D2141E",
+              "color2": "#111111",
+              "zone": "crown",
+              "params": {
+                "position": 0.78,
+                "width": 0.04
+              }
+            },
+            {
+              "type": "crown",
+              "color": "#111111",
+              "zone": "crown",
+              "params": {
+                "position": 0.93,
+                "size": 0.14
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D2141E",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.03,
+                "length": 0.55,
+                "angle": -35,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.45,
+                "width": 0.015,
+                "length": 0.55,
+                "angle": -35,
+                "mirror": true
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Casco blanco: una línea roja con bordes negros rodea la parte alta, un círculo negro en el cénit y una línea roja y negra baja desde la nuca hasta la mentonera formando una «A». Solo descripción textual, sin foto fechada por temporada: la geometría exacta (ángulos, anchos) es inferida.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Aguri_Suzuki",
+              "kind": "text",
+              "what": "Sección Helmet: blanco, línea roja con lados negros rodeando la parte alta, línea roja y negra de la nuca a la mentonera en forma de A, círculo negro arriba."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "bernd-schneider",
+      "name": "Bernd Schneider",
+      "designs": [
+        {
+          "id": "bernd-schneider-1",
+          "from": 1988,
+          "to": 1990,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#1A1A1A",
+              "zone": "crown",
+              "params": {
+                "position": 0.92,
+                "width": 0.05
+              }
+            },
+            {
+              "type": "band",
+              "color": "#DD0000",
+              "zone": "crown",
+              "params": {
+                "position": 0.86,
+                "width": 0.05
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFCC00",
+              "zone": "crown",
+              "params": {
+                "position": 0.8,
+                "width": 0.05
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFCC00",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.04,
+                "length": 0.3,
+                "angle": 65,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#DD0000",
+              "zone": "side",
+              "params": {
+                "position": 0.45,
+                "width": 0.05,
+                "length": 0.3,
+                "angle": 65,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1A1A1A",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "width": 0.05,
+                "length": 0.3,
+                "angle": 65,
+                "mirror": true
+              }
+            },
+            {
+              "type": "text",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.1,
+                "size": 0.04,
+                "mirror": true,
+                "value": "Bernd Schneider"
+              }
+            }
+          ],
+          "visorStrip": "#111111",
+          "visorTint": "clear",
+          "notes": "Casco blanco con los colores de Alemania: casquete con bandas negra, roja y oro de arriba abajo, y en la parte trasera de los costados tres franjas anchas casi verticales (oro, rojo, negro) con filetes blancos que bajan hacia la nuca; nombre en letra manuscrita blanca abajo. Franja de visera oscura con rótulo del equipo (solo color). Dibujo de 1989 (Zakspeed); 1988 y 1990 inferidos.",
+          "sources": [
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Bernd_Schneider_Integralhelm_1989.png",
+              "kind": "image",
+              "what": "Casco de 1989: blanco, bandas negro-rojo-oro en lo alto y franjas inclinadas atrás. Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "julian-bailey",
+      "name": "Julian Bailey",
+      "designs": [
+        {
+          "id": "julian-bailey-1",
+          "from": 1988,
+          "to": 1991,
+          "base": "#F2F2F2",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#E0A526",
+              "zone": "crown",
+              "params": {
+                "position": 0.62,
+                "size": 0.5
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#111111",
+              "zone": "crown",
+              "params": {
+                "position": 0.82,
+                "width": 0.02,
+                "length": 0.1,
+                "angle": 70,
+                "count": 6,
+                "spacing": 0.05
+              }
+            },
+            {
+              "type": "band",
+              "color": "#111111",
+              "zone": "all",
+              "params": {
+                "position": 0.52,
+                "width": 0.12
+              }
+            },
+            {
+              "type": "text",
+              "color": "#E0A526",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "size": 0.04,
+                "mirror": true,
+                "value": "Julian Bailey"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "chin": "#111111",
+          "notes": "Mitad alta ámbar/oro con rayas negras cortas tipo tigre en el casquete, banda negra ancha a la altura de la visera (con el nombre en letra manuscrita dorada) que se prolonga por la mentonera, y mitad baja blanca. Logos omitidos. Dibujo de 1991 (Lotus); 1988 (Tyrrell) inferido.",
+          "sources": [
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Julian_Bailey_Integralhelm_1991.png",
+              "kind": "image",
+              "what": "Casco de 1991: ámbar con rayas negras arriba, banda negra y parte baja blanca. Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "luis-perez-sala",
+      "name": "Luis Pérez-Sala",
+      "designs": [
+        {
+          "id": "luis-perez-sala-1",
+          "from": 1988,
+          "to": 1989,
+          "base": "#C60B1E",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#FFC400",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.07,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFC400",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.5,
+                "width": 0.06,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "position": 0.4,
+                "width": 0.1,
+                "country": "ES"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "RESPALDO: no se encontró ninguna fuente fiable (ni dibujo libre en Commons, ni texto en Wikipedia, ni artículo de cascos) que describa su casco de F1. Diseño genérico con los colores de la bandera de España (rojo y amarillo), sin relación con el casco real; equipo de su primera temporada: Minardi. Revisar con fotos fechadas (Commons por GP, subastas) antes de darlo por bueno.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "mauricio-gugelmin",
+      "name": "Maurício Gugelmin",
+      "designs": [
+        {
+          "id": "mauricio-gugelmin-1",
+          "from": 1988,
+          "to": 1992,
+          "base": "#D7261E",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#C8E62A",
+              "zone": "crown",
+              "params": {
+                "position": 0.88,
+                "size": 0.3
+              }
+            },
+            {
+              "type": "band",
+              "color": "#F5C518",
+              "color2": "#111111",
+              "zone": "crown",
+              "params": {
+                "position": 0.78,
+                "width": 0.08
+              }
+            },
+            {
+              "type": "band",
+              "color": "#F07A1A",
+              "color2": "#111111",
+              "zone": "crown",
+              "params": {
+                "position": 0.68,
+                "width": 0.08
+              }
+            },
+            {
+              "type": "outline",
+              "color": "#111111",
+              "zone": "crown"
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Casco rojo con franjas concéntricas en la mitad alta: verde lima en el cénit, luego amarillo y naranja, cada una perfilada en negro; en el costado las franjas forman una «S» que baja hacia la nuca y vuelve hacia delante. El trazo en S se aproxima con bandas; logos omitidos. Dibujo de 1991 (Leyton House); el resto de años es inferido.",
+          "sources": [
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Mauricio_Gugelmin_Integralhelm_1991.png",
+              "kind": "image",
+              "what": "Casco de 1991: rojo con ondas lima, amarilla y naranja perfiladas en negro. Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "oscar-larrauri",
+      "name": "Oscar Larrauri",
+      "designs": [
+        {
+          "id": "oscar-larrauri-1",
+          "from": 1988,
+          "to": 1989,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#75AADB",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.07,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#75AADB",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.5,
+                "width": 0.06,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "position": 0.4,
+                "width": 0.1,
+                "country": "AR"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "RESPALDO: no se encontró ninguna fuente fiable (ni dibujo libre en Commons, ni texto en Wikipedia, ni artículo de cascos) que describa su casco de F1. Diseño genérico con los colores de la bandera de Argentina (celeste y blanco), sin relación con el casco real; equipo de su primera temporada: Euro Brun. Revisar con fotos fechadas (Commons por GP, subastas) antes de darlo por bueno.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "pierre-henri-raphanel",
+      "name": "Pierre-Henri Raphanel",
+      "designs": [
+        {
+          "id": "pierre-henri-raphanel-1",
+          "from": 1988,
+          "to": 1989,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#0055A4",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.07,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#EF4135",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.5,
+                "width": 0.06,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "position": 0.4,
+                "width": 0.1,
+                "country": "FR"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "RESPALDO: no se encontró ninguna fuente fiable (ni dibujo libre en Commons, ni texto en Wikipedia, ni artículo de cascos) que describa su casco de F1. Diseño genérico con los colores de la bandera de Francia (azul, blanco y rojo), sin relación con el casco real; equipo de su primera temporada: Larrousse. Revisar con fotos fechadas (Commons por GP, subastas) antes de darlo por bueno.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "bertrand-gachot",
+      "name": "Bertrand Gachot",
+      "designs": [
+        {
+          "id": "bertrand-gachot-1",
+          "from": 1989,
+          "to": 1995,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#F5D90A",
+              "zone": "all",
+              "params": {
+                "position": 0.45,
+                "width": 0.22
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#2A4CB0",
+              "zone": "all",
+              "params": {
+                "position": 0.6,
+                "width": 0.015
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#2A4CB0",
+              "zone": "all",
+              "params": {
+                "position": 0.32,
+                "width": 0.015
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#003399",
+              "zone": "side",
+              "params": {
+                "u": 0.35,
+                "position": 0.47,
+                "size": 0.12,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stars",
+              "color": "#FFCC00",
+              "zone": "side",
+              "params": {
+                "u": 0.35,
+                "position": 0.47,
+                "count": 12,
+                "size": 0.012,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#2A4CB0",
+              "zone": "all",
+              "params": {
+                "position": 0.08,
+                "width": 0.06
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Casco blanco con una banda amarilla ancha a la altura de la visera, perfilada por filetes azules, y en cada costado la bandera de Europa (círculo de doce estrellas amarillas sobre azul), por su sentimiento europeísta; borde inferior azul. Logos omitidos. Dibujo de 1990 (Coloni); el resto de años es inferido.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Bertrand_Gachot",
+              "kind": "text",
+              "what": "Su casco lleva el círculo de estrellas amarillas sobre azul de la bandera de Europa."
+            },
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Bertrand_Gachot_Integralhelm_1990.png",
+              "kind": "image",
+              "what": "Casco de 1990: blanco, banda amarilla con filetes azules y bandera europea en el costado. Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "emanuele-pirro",
+      "name": "Emanuele Pirro",
+      "designs": [
+        {
+          "id": "emanuele-pirro-1",
+          "from": 1989,
+          "to": 1991,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009246",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.07,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#CE2B37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.5,
+                "width": 0.06,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "position": 0.4,
+                "width": 0.1,
+                "country": "IT"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "RESPALDO: no se encontró ninguna fuente fiable (ni dibujo libre en Commons, ni texto en Wikipedia, ni artículo de cascos) que describa su casco de F1. Diseño genérico con los colores de la bandera de Italia (verde, blanco y rojo), sin relación con el casco real; equipo de su primera temporada: Benetton. Revisar con fotos fechadas (Commons por GP, subastas) antes de darlo por bueno.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "enrico-bertaggia",
+      "name": "Enrico Bertaggia",
+      "designs": [
+        {
+          "id": "enrico-bertaggia-1",
+          "from": 1989,
+          "to": 1989,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009246",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.07,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#CE2B37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.5,
+                "width": 0.06,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "position": 0.4,
+                "width": 0.1,
+                "country": "IT"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "RESPALDO: no se encontró ninguna fuente fiable (ni dibujo libre en Commons, ni texto en Wikipedia, ni artículo de cascos) que describa su casco de F1. Diseño genérico con los colores de la bandera de Italia (verde, blanco y rojo), sin relación con el casco real; equipo de su primera temporada: Coloni. Revisar con fotos fechadas (Commons por GP, subastas) antes de darlo por bueno.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "eric-bernard",
+      "name": "Éric Bernard",
+      "designs": [
+        {
+          "id": "eric-bernard-1",
+          "from": 1989,
+          "to": 1994,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#D52B1E",
+              "zone": "crown",
+              "params": {
+                "position": 0.84,
+                "size": 0.3
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#1A2F9E",
+              "zone": "side",
+              "params": {
+                "u": 0.38,
+                "position": 0.62,
+                "width": 0.07,
+                "length": 0.18,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#D52B1E",
+              "zone": "side",
+              "params": {
+                "u": 0.38,
+                "position": 0.42,
+                "width": 0.1,
+                "length": 0.18,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.42,
+                "width": 0.008,
+                "length": 0.18,
+                "count": 2,
+                "spacing": 0.03,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#1A2F9E",
+              "zone": "front",
+              "params": {
+                "u": 0,
+                "position": 0.35,
+                "width": 0.5,
+                "length": 0.3
+              }
+            }
+          ],
+          "visorStrip": "#FFFFFF",
+          "visorTint": "clear",
+          "chin": "#1A2F9E",
+          "notes": "Casco blanco con casquete rojo; en la parte trasera de los costados, franjas horizontales azul y roja con filetes blancos (tricolor francés); toda la parte delantera baja, alrededor de la visera y la mentonera, en azul. Logos de patrocinador omitidos (franja de visera blanca lisa). Dibujo de 1994 (Ligier); 1989-1991 inferidos.",
+          "sources": [
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Eric_Bernard_Integralhelm_1994.png",
+              "kind": "image",
+              "what": "Casco de 1994: blanco, casquete rojo, franjas azul y roja atrás y frente bajo azul. Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "gregor-foitek",
+      "name": "Gregor Foitek",
+      "designs": [
+        {
+          "id": "gregor-foitek-1",
+          "from": 1989,
+          "to": 1990,
+          "base": "#D52B1E",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.07,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.5,
+                "width": 0.06,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "position": 0.4,
+                "width": 0.1,
+                "country": "CH"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "RESPALDO: no se encontró ninguna fuente fiable (ni dibujo libre en Commons, ni texto en Wikipedia, ni artículo de cascos) que describa su casco de F1. Diseño genérico con los colores de la bandera de Suiza (rojo con blanco), sin relación con el casco real; equipo de su primera temporada: Rial. Revisar con fotos fechadas (Commons por GP, subastas) antes de darlo por bueno.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "jean-alesi",
+      "name": "Jean Alesi",
+      "designs": [
+        {
+          "id": "jean-alesi-1",
+          "from": 1989,
+          "to": 1998,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#0A2A7A",
+              "zone": "crown",
+              "params": {
+                "position": 0.8,
+                "size": 0.36
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D2141E",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.025,
+                "length": 0.35,
+                "angle": -55,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.44,
+                "width": 0.025,
+                "length": 0.35,
+                "angle": -55,
+                "mirror": true
+              }
+            },
+            {
+              "type": "text",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.28,
+                "size": 0.04,
+                "mirror": true,
+                "value": "ALESI"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Homenaje a Elio de Angelis: fondo blanco con líneas roja y negra que bajan por la parte delantera de los costados y su nombre escrito; casquete azul oscuro en forma de gota (con gotas más pequeñas dentro, no modeladas). Ángulo y anchura de las líneas inferidos.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Jean_Alesi",
+              "kind": "text",
+              "what": "Sección Helmet: blanco con líneas negra y roja que bajan por el frente, su nombre y parte alta azul oscuro; plateado desde 1999."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/03/31/cascos-historicos-elio-de-angelis-y-jean-alesi/",
+              "kind": "text",
+              "what": "Líneas roja y negra heredadas de De Angelis a ambos lados; casquete azul en gota; fondo blanco que pasó a cromado."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "jean-alesi-2",
+          "from": 1999,
+          "to": 2001,
+          "base": "#C0C4C8",
+          "finish": "chrome",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#0A2A7A",
+              "zone": "crown",
+              "params": {
+                "position": 0.8,
+                "size": 0.36
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D2141E",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.025,
+                "length": 0.35,
+                "angle": -55,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.44,
+                "width": 0.025,
+                "length": 0.35,
+                "angle": -55,
+                "mirror": true
+              }
+            },
+            {
+              "type": "text",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.28,
+                "size": 0.04,
+                "mirror": true,
+                "value": "ALESI"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "El mismo diseño con el fondo blanco cambiado a plateado/cromado. Wikipedia lo fecha en 1999 (Sauber); Diario Motor dice que Bell le dio el fondo cromado por su 150.º GP y que volvió a veces al blanco antes de retirarse en 2001: las carreras en blanco de 1999-2001 no se modelan.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Jean_Alesi",
+              "kind": "text",
+              "what": "En 1999 el casco pasó de blanco a plateado."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/03/31/cascos-historicos-elio-de-angelis-y-jean-alesi/",
+              "kind": "text",
+              "what": "Fondo cromado por su 150.º GP; ocasionalmente volvió al blanco antes de retirarse a final de 2001."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "joachim-winkelhock",
+      "name": "Joachim Winkelhock",
+      "designs": [
+        {
+          "id": "joachim-winkelhock-1",
+          "from": 1989,
+          "to": 1989,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#111111",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.07,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#DD0000",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.56,
+                "width": 0.05,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFCC00",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.5,
+                "width": 0.05,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "position": 0.4,
+                "width": 0.1,
+                "country": "DE"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "RESPALDO: no se encontró ninguna fuente fiable (ni dibujo libre en Commons, ni texto en Wikipedia, ni artículo de cascos) que describa su casco de F1. Diseño genérico con los colores de la bandera de Alemania (negro, rojo y oro), sin relación con el casco real; equipo de su primera temporada: AGS. Revisar con fotos fechadas (Commons por GP, subastas) antes de darlo por bueno.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "johnny-herbert",
+      "name": "Johnny Herbert",
+      "designs": [
+        {
+          "id": "johnny-herbert-1",
+          "from": 1989,
+          "to": 1998,
+          "base": "#D7141E",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.34,
+                "width": 0.02,
+                "length": 1,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#2A0F14",
+              "zone": "side",
+              "params": {
+                "position": 0.17,
+                "width": 0.16,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.55,
+                "width": 0.4,
+                "length": 0.04
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Casco rojo con una línea blanca que va de la nuca por los costados hasta la mentonera, parte baja de los costados en negro (granate muy oscuro en el dibujo de 1991) y franja negra en la nuca, al estilo de Patrick Depailler. Logos omitidos.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Johnny_Herbert",
+              "kind": "text",
+              "what": "Sección Helmet: rojo, línea blanca de la nuca a la mentonera, negro en la parte baja de los costados y franja negra atrás; verde en 1999 con gota y Union Jack arriba; azul en 2000."
+            },
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Johnny_Herbert_Integralhelm_1991.png",
+              "kind": "image",
+              "what": "Casco de 1991 (Lotus): rojo con parte baja oscura y línea blanca. Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "johnny-herbert-2",
+          "from": 1999,
+          "to": 1999,
+          "base": "#D7141E",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.34,
+                "width": 0.02,
+                "length": 1,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#006A3A",
+              "zone": "side",
+              "params": {
+                "position": 0.17,
+                "width": 0.16,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.55,
+                "width": 0.4,
+                "length": 0.04
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "top",
+              "params": {
+                "position": 0.93,
+                "width": 0.08,
+                "country": "GB"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Con Stewart: la parte baja de los costados pasa a verde y en lo alto aparece una gota con la Union Jack (aquí bandera GB en el cénit). Sin foto fechada: tonos inferidos.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Johnny_Herbert",
+              "kind": "text",
+              "what": "En 1999 (Stewart) las franjas bajas pasan a verde y se añade una gota con la Union Jack arriba."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "johnny-herbert-3",
+          "from": 2000,
+          "to": 2000,
+          "base": "#D7141E",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.34,
+                "width": 0.02,
+                "length": 1,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#1F3D7A",
+              "zone": "side",
+              "params": {
+                "position": 0.17,
+                "width": 0.16,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.55,
+                "width": 0.4,
+                "length": 0.04
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "top",
+              "params": {
+                "position": 0.93,
+                "width": 0.08,
+                "country": "GB"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Con Jaguar: las zonas verdes de 1999 pasan a azul. Que se mantenga la gota con la Union Jack es inferido.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Johnny_Herbert",
+              "kind": "text",
+              "what": "En 2000 (Jaguar) las zonas verdes pasan a azul."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "jyrki-jarvilehto",
+      "name": "Jyrki Järvilehto",
+      "designs": [
+        {
+          "id": "jyrki-jarvilehto-1",
+          "from": 1989,
+          "to": 1994,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#12206B",
+              "zone": "crown",
+              "params": {
+                "position": 0.84,
+                "width": 0.08
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D2141E",
+              "zone": "crown",
+              "params": {
+                "position": 0.8,
+                "width": 0.008
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D2141E",
+              "zone": "crown",
+              "params": {
+                "position": 0.88,
+                "width": 0.008
+              }
+            },
+            {
+              "type": "band",
+              "color": "#12206B",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.22,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.012,
+                "length": 0.6,
+                "angle": 75,
+                "count": 7,
+                "spacing": 0.05,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D2141E",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.006,
+                "length": 0.6,
+                "angle": 75,
+                "count": 7,
+                "spacing": 0.05,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D2141E",
+              "zone": "all",
+              "params": {
+                "position": 0.38,
+                "width": 0.008
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D2141E",
+              "zone": "all",
+              "params": {
+                "position": 0.62,
+                "width": 0.008
+              }
+            },
+            {
+              "type": "band",
+              "color": "#12206B",
+              "zone": "all",
+              "params": {
+                "position": 0.06,
+                "width": 0.05
+              }
+            }
+          ],
+          "visorStrip": "#FFFFFF",
+          "visorTint": "clear",
+          "notes": "Casco blanco con banda azul marino en lo alto (perfilada en rojo), una banda azul marino ancha a la altura de la visera cruzada por barras inclinadas blancas con filete rojo, franja blanca debajo (zona de patrocinio, sin logos) y borde inferior azul marino. Franja de visera blanca lisa. Dibujo de 1992 (Dallara); el resto de años es inferido.",
+          "sources": [
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:JJ_Lehto_Integralhelm_1992.png",
+              "kind": "image",
+              "what": "Casco de 1992: blanco, bandas azul marino con barras inclinadas y filetes rojos. Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "martin-donnelly",
+      "name": "Martin Donnelly",
+      "designs": [
+        {
+          "id": "martin-donnelly-1",
+          "from": 1989,
+          "to": 1990,
+          "base": "#F28C28",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#1F3D8F",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.62,
+                "width": 0.1,
+                "mirror": true
+              }
+            },
+            {
+              "type": "crown",
+              "color": "#1F3D8F",
+              "zone": "crown",
+              "params": {
+                "position": 0.85,
+                "size": 0.25
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Las fuentes solo confirman que el casco era naranja y azul (diseño atribuido a Frank Nolan). La disposición (fondo naranja, banda azul sobre la visera y casquete azul) es inventada para dibujar esos dos colores: no verificada.",
+          "sources": [
+            {
+              "url": "https://www.autosport.com/f1/feature/6632/the-crash-that-stopped-the-next-mansell",
+              "kind": "text",
+              "what": "Jerez 1990: «naranja y azul del casco» de Donnelly; no describe la disposición."
+            }
+          ],
+          "confidence": "NV",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "olivier-grouillard",
+      "name": "Olivier Grouillard",
+      "designs": [
+        {
+          "id": "olivier-grouillard-1",
+          "from": 1989,
+          "to": 1992,
+          "base": "#1A1A1A",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "halo",
+              "color": "#F26A1E",
+              "zone": "visor-rim",
+              "params": {
+                "width": 0.05
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#F26A1E",
+              "zone": "side",
+              "params": {
+                "position": 0.3,
+                "width": 0.025,
+                "length": 0.8,
+                "angle": -10,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.34,
+                "width": 0.008,
+                "length": 0.75,
+                "angle": -10,
+                "count": 2,
+                "spacing": 0.02,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#A7A9AC",
+              "zone": "chin",
+              "params": {
+                "position": 0.15,
+                "width": 0.18
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "chin": "#A7A9AC",
+          "notes": "Casco negro con una franja naranja (con filetes blancos dentro) que rodea la abertura de la visera y baja hacia la nuca por la parte baja de los costados; zona baja delantera y mentonera en gris plata. Logos omitidos. Dibujo de 1990 (Osella); el resto de años es inferido.",
+          "sources": [
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Olivier_Grouillard_Integralhelm_1990.png",
+              "kind": "image",
+              "what": "Casco de 1990: negro, franja naranja con filetes blancos alrededor de la visera y parte baja gris. Dibujo libre de Wikimedia Commons (serie «Integralhelm»), solo consulta visual de la disposición y colores; no se descarga al repo."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "paolo-barilla",
+      "name": "Paolo Barilla",
+      "designs": [
+        {
+          "id": "paolo-barilla-1",
+          "from": 1989,
+          "to": 1990,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009246",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.07,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#CE2B37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.5,
+                "width": 0.06,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "position": 0.4,
+                "width": 0.1,
+                "country": "IT"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "RESPALDO: no se encontró ninguna fuente fiable (ni dibujo libre en Commons, ni texto en Wikipedia, ni artículo de cascos) que describa su casco de F1. Diseño genérico con los colores de la bandera de Italia (verde, blanco y rojo), sin relación con el casco real; equipo de su primera temporada: Minardi. Revisar con fotos fechadas (Commons por GP, subastas) antes de darlo por bueno.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "volker-weidler",
+      "name": "Volker Weidler",
+      "designs": [
+        {
+          "id": "volker-weidler-1",
+          "from": 1989,
+          "to": 1989,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#111111",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.07,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#DD0000",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.56,
+                "width": 0.05,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFCC00",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.5,
+                "width": 0.05,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "position": 0.4,
+                "width": 0.1,
+                "country": "DE"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "RESPALDO: no se encontró ninguna fuente fiable (ni dibujo libre en Commons, ni texto en Wikipedia, ni artículo de cascos) que describa su casco de F1. Diseño genérico con los colores de la bandera de Alemania (negro, rojo y oro), sin relación con el casco real; equipo de su primera temporada: Rial. Revisar con fotos fechadas (Commons por GP, subastas) antes de darlo por bueno.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    }
+  ]
+}

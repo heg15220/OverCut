@@ -1,0 +1,6712 @@
+{
+ "$comment": "Pilotos con al menos una carrera de F1 desde 1980 (f1db career_lineups 1980-2025 + pack 2026). driverId = id de los packs de temporada cuando el nombre coincide (idFrom pack), si no slug del nombre (idFrom slug). seasons: año -> equipos. Lista de trabajo de los cascos; generada, no editar a mano.",
+ "count": 293,
+ "drivers": [
+  {
+   "driverId": "alain-prost",
+   "name": "Alain Prost",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "McLaren"
+    ],
+    "1981": [
+     "Renault"
+    ],
+    "1982": [
+     "Renault"
+    ],
+    "1983": [
+     "Renault"
+    ],
+    "1984": [
+     "McLaren"
+    ],
+    "1985": [
+     "McLaren"
+    ],
+    "1986": [
+     "McLaren"
+    ],
+    "1987": [
+     "McLaren"
+    ],
+    "1988": [
+     "McLaren"
+    ],
+    "1989": [
+     "McLaren"
+    ],
+    "1990": [
+     "Ferrari"
+    ],
+    "1991": [
+     "Ferrari"
+    ],
+    "1993": [
+     "Williams"
+    ]
+   },
+   "first": 1980,
+   "last": 1993
+  },
+  {
+   "driverId": "alan-jones",
+   "name": "Alan Jones",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Williams"
+    ],
+    "1981": [
+     "Williams"
+    ],
+    "1983": [
+     "Arrows"
+    ],
+    "1985": [
+     "Lola"
+    ],
+    "1986": [
+     "Lola"
+    ]
+   },
+   "first": 1980,
+   "last": 1986
+  },
+  {
+   "driverId": "andrea-de-cesaris",
+   "name": "Andrea de Cesaris",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Alfa Romeo"
+    ],
+    "1981": [
+     "McLaren"
+    ],
+    "1982": [
+     "Alfa Romeo"
+    ],
+    "1983": [
+     "Alfa Romeo"
+    ],
+    "1984": [
+     "Ligier"
+    ],
+    "1985": [
+     "Ligier"
+    ],
+    "1986": [
+     "Minardi"
+    ],
+    "1987": [
+     "Brabham"
+    ],
+    "1988": [
+     "Rial"
+    ],
+    "1989": [
+     "Dallara"
+    ],
+    "1990": [
+     "Dallara"
+    ],
+    "1991": [
+     "Jordan"
+    ],
+    "1992": [
+     "Tyrrell"
+    ],
+    "1993": [
+     "Tyrrell"
+    ],
+    "1994": [
+     "Jordan",
+     "Sauber"
+    ]
+   },
+   "first": 1980,
+   "last": 1994
+  },
+  {
+   "driverId": "bruno-giacomelli",
+   "name": "Bruno Giacomelli",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Alfa Romeo"
+    ],
+    "1981": [
+     "Alfa Romeo"
+    ],
+    "1982": [
+     "Alfa Romeo"
+    ],
+    "1983": [
+     "Toleman"
+    ],
+    "1990": [
+     "Life"
+    ]
+   },
+   "first": 1980,
+   "last": 1990
+  },
+  {
+   "driverId": "carlos-reutemann",
+   "name": "Carlos Reutemann",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Williams"
+    ],
+    "1981": [
+     "Williams"
+    ],
+    "1982": [
+     "Williams"
+    ]
+   },
+   "first": 1980,
+   "last": 1982
+  },
+  {
+   "driverId": "clay-regazzoni",
+   "name": "Clay Regazzoni",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Ensign"
+    ]
+   },
+   "first": 1980,
+   "last": 1980
+  },
+  {
+   "driverId": "dave-kennedy",
+   "name": "Dave Kennedy",
+   "idFrom": "slug",
+   "seasons": {
+    "1980": [
+     "Shadow"
+    ]
+   },
+   "first": 1980,
+   "last": 1980
+  },
+  {
+   "driverId": "derek-daly",
+   "name": "Derek Daly",
+   "idFrom": "slug",
+   "seasons": {
+    "1980": [
+     "Tyrrell"
+    ],
+    "1981": [
+     "March"
+    ],
+    "1982": [
+     "Williams",
+     "Theodore"
+    ]
+   },
+   "first": 1980,
+   "last": 1982
+  },
+  {
+   "driverId": "desire-wilson",
+   "name": "Desiré Wilson",
+   "idFrom": "slug",
+   "seasons": {
+    "1980": [
+     "Williams"
+    ]
+   },
+   "first": 1980,
+   "last": 1980
+  },
+  {
+   "driverId": "didier-pironi",
+   "name": "Didier Pironi",
+   "idFrom": "slug",
+   "seasons": {
+    "1980": [
+     "Ligier"
+    ],
+    "1981": [
+     "Ferrari"
+    ],
+    "1982": [
+     "Ferrari"
+    ]
+   },
+   "first": 1980,
+   "last": 1982
+  },
+  {
+   "driverId": "eddie-cheever",
+   "name": "Eddie Cheever",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Osella"
+    ],
+    "1981": [
+     "Tyrrell"
+    ],
+    "1982": [
+     "Ligier"
+    ],
+    "1983": [
+     "Renault"
+    ],
+    "1984": [
+     "Alfa Romeo"
+    ],
+    "1985": [
+     "Alfa Romeo"
+    ],
+    "1986": [
+     "Lola"
+    ],
+    "1987": [
+     "Arrows"
+    ],
+    "1988": [
+     "Arrows"
+    ],
+    "1989": [
+     "Arrows"
+    ]
+   },
+   "first": 1980,
+   "last": 1989
+  },
+  {
+   "driverId": "elio-de-angelis",
+   "name": "Elio de Angelis",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Team Lotus"
+    ],
+    "1981": [
+     "Team Lotus"
+    ],
+    "1982": [
+     "Team Lotus"
+    ],
+    "1983": [
+     "Team Lotus"
+    ],
+    "1984": [
+     "Team Lotus"
+    ],
+    "1985": [
+     "Team Lotus"
+    ],
+    "1986": [
+     "Brabham"
+    ]
+   },
+   "first": 1980,
+   "last": 1986
+  },
+  {
+   "driverId": "emerson-fittipaldi",
+   "name": "Emerson Fittipaldi",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Fittipaldi"
+    ]
+   },
+   "first": 1980,
+   "last": 1980
+  },
+  {
+   "driverId": "geoff-lees",
+   "name": "Geoff Lees",
+   "idFrom": "slug",
+   "seasons": {
+    "1980": [
+     "Williams",
+     "Ensign",
+     "Shadow"
+    ],
+    "1982": [
+     "Team Lotus",
+     "Theodore"
+    ]
+   },
+   "first": 1980,
+   "last": 1982
+  },
+  {
+   "driverId": "gilles-villeneuve",
+   "name": "Gilles Villeneuve",
+   "idFrom": "slug",
+   "seasons": {
+    "1980": [
+     "Ferrari"
+    ],
+    "1981": [
+     "Ferrari"
+    ],
+    "1982": [
+     "Ferrari"
+    ]
+   },
+   "first": 1980,
+   "last": 1982
+  },
+  {
+   "driverId": "harald-ertl",
+   "name": "Harald Ertl",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "ATS"
+    ]
+   },
+   "first": 1980,
+   "last": 1980
+  },
+  {
+   "driverId": "hector-rebaque",
+   "name": "Hector Rebaque",
+   "idFrom": "slug",
+   "seasons": {
+    "1980": [
+     "Brabham"
+    ],
+    "1981": [
+     "Brabham"
+    ]
+   },
+   "first": 1980,
+   "last": 1981
+  },
+  {
+   "driverId": "jacques-laffite",
+   "name": "Jacques Laffite",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Ligier"
+    ],
+    "1981": [
+     "Ligier"
+    ],
+    "1982": [
+     "Ligier"
+    ],
+    "1983": [
+     "Williams"
+    ],
+    "1984": [
+     "Williams"
+    ],
+    "1985": [
+     "Ligier"
+    ],
+    "1986": [
+     "Ligier"
+    ]
+   },
+   "first": 1980,
+   "last": 1986
+  },
+  {
+   "driverId": "jan-lammers",
+   "name": "Jan Lammers",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "ATS",
+     "Ensign"
+    ],
+    "1981": [
+     "ATS"
+    ],
+    "1982": [
+     "Theodore"
+    ],
+    "1992": [
+     "March"
+    ]
+   },
+   "first": 1980,
+   "last": 1992
+  },
+  {
+   "driverId": "jean-pierre-jabouille",
+   "name": "Jean-Pierre Jabouille",
+   "idFrom": "slug",
+   "seasons": {
+    "1980": [
+     "Renault"
+    ],
+    "1981": [
+     "Ligier"
+    ]
+   },
+   "first": 1980,
+   "last": 1981
+  },
+  {
+   "driverId": "jean-pierre-jarier",
+   "name": "Jean-Pierre Jarier",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Tyrrell"
+    ],
+    "1981": [
+     "Ligier",
+     "Osella"
+    ],
+    "1982": [
+     "Osella"
+    ],
+    "1983": [
+     "Ligier"
+    ]
+   },
+   "first": 1980,
+   "last": 1983
+  },
+  {
+   "driverId": "jochen-mass",
+   "name": "Jochen Mass",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Arrows"
+    ],
+    "1982": [
+     "March"
+    ]
+   },
+   "first": 1980,
+   "last": 1982
+  },
+  {
+   "driverId": "jody-scheckter",
+   "name": "Jody Scheckter",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Ferrari"
+    ]
+   },
+   "first": 1980,
+   "last": 1980
+  },
+  {
+   "driverId": "john-watson",
+   "name": "John Watson",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "McLaren"
+    ],
+    "1981": [
+     "McLaren"
+    ],
+    "1982": [
+     "McLaren"
+    ],
+    "1983": [
+     "McLaren"
+    ],
+    "1985": [
+     "McLaren"
+    ]
+   },
+   "first": 1980,
+   "last": 1985
+  },
+  {
+   "driverId": "keke-rosberg",
+   "name": "Keke Rosberg",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Fittipaldi"
+    ],
+    "1981": [
+     "Fittipaldi"
+    ],
+    "1982": [
+     "Williams"
+    ],
+    "1983": [
+     "Williams"
+    ],
+    "1984": [
+     "Williams"
+    ],
+    "1985": [
+     "Williams"
+    ],
+    "1986": [
+     "McLaren"
+    ]
+   },
+   "first": 1980,
+   "last": 1986
+  },
+  {
+   "driverId": "kevin-cogan",
+   "name": "Kevin Cogan",
+   "idFrom": "slug",
+   "seasons": {
+    "1980": [
+     "Williams"
+    ],
+    "1981": [
+     "Tyrrell"
+    ]
+   },
+   "first": 1980,
+   "last": 1981
+  },
+  {
+   "driverId": "manfred-winkelhock",
+   "name": "Manfred Winkelhock",
+   "idFrom": "slug",
+   "seasons": {
+    "1980": [
+     "Arrows"
+    ],
+    "1982": [
+     "ATS"
+    ],
+    "1983": [
+     "ATS"
+    ],
+    "1984": [
+     "Brabham",
+     "ATS"
+    ],
+    "1985": [
+     "RAM"
+    ]
+   },
+   "first": 1980,
+   "last": 1985
+  },
+  {
+   "driverId": "marc-surer",
+   "name": "Marc Surer",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "ATS"
+    ],
+    "1981": [
+     "Ensign",
+     "Theodore"
+    ],
+    "1982": [
+     "Arrows"
+    ],
+    "1983": [
+     "Arrows"
+    ],
+    "1984": [
+     "Arrows"
+    ],
+    "1985": [
+     "Brabham"
+    ],
+    "1986": [
+     "Arrows"
+    ]
+   },
+   "first": 1980,
+   "last": 1986
+  },
+  {
+   "driverId": "mario-andretti",
+   "name": "Mario Andretti",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Team Lotus"
+    ],
+    "1981": [
+     "Alfa Romeo"
+    ],
+    "1982": [
+     "Williams",
+     "Ferrari"
+    ]
+   },
+   "first": 1980,
+   "last": 1982
+  },
+  {
+   "driverId": "mike-thackwell",
+   "name": "Mike Thackwell",
+   "idFrom": "slug",
+   "seasons": {
+    "1980": [
+     "Arrows",
+     "Tyrrell"
+    ],
+    "1984": [
+     "RAM",
+     "Tyrrell"
+    ]
+   },
+   "first": 1980,
+   "last": 1984
+  },
+  {
+   "driverId": "nelson-piquet",
+   "name": "Nelson Piquet",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Brabham"
+    ],
+    "1981": [
+     "Brabham"
+    ],
+    "1982": [
+     "Brabham"
+    ],
+    "1983": [
+     "Brabham"
+    ],
+    "1984": [
+     "Brabham"
+    ],
+    "1985": [
+     "Brabham"
+    ],
+    "1986": [
+     "Williams"
+    ],
+    "1987": [
+     "Williams"
+    ],
+    "1988": [
+     "Team Lotus"
+    ],
+    "1989": [
+     "Team Lotus"
+    ],
+    "1990": [
+     "Benetton"
+    ],
+    "1991": [
+     "Benetton"
+    ]
+   },
+   "first": 1980,
+   "last": 1991
+  },
+  {
+   "driverId": "nigel-mansell",
+   "name": "Nigel Mansell",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Team Lotus"
+    ],
+    "1981": [
+     "Team Lotus"
+    ],
+    "1982": [
+     "Team Lotus"
+    ],
+    "1983": [
+     "Team Lotus"
+    ],
+    "1984": [
+     "Team Lotus"
+    ],
+    "1985": [
+     "Williams"
+    ],
+    "1986": [
+     "Williams"
+    ],
+    "1987": [
+     "Williams"
+    ],
+    "1988": [
+     "Williams"
+    ],
+    "1989": [
+     "Ferrari"
+    ],
+    "1990": [
+     "Ferrari"
+    ],
+    "1991": [
+     "Williams"
+    ],
+    "1992": [
+     "Williams"
+    ],
+    "1994": [
+     "Williams"
+    ],
+    "1995": [
+     "McLaren"
+    ]
+   },
+   "first": 1980,
+   "last": 1995
+  },
+  {
+   "driverId": "patrick-depailler",
+   "name": "Patrick Depailler",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Alfa Romeo"
+    ]
+   },
+   "first": 1980,
+   "last": 1980
+  },
+  {
+   "driverId": "rene-arnoux",
+   "name": "René Arnoux",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Renault"
+    ],
+    "1981": [
+     "Renault"
+    ],
+    "1982": [
+     "Renault"
+    ],
+    "1983": [
+     "Ferrari"
+    ],
+    "1984": [
+     "Ferrari"
+    ],
+    "1985": [
+     "Ferrari"
+    ],
+    "1986": [
+     "Ligier"
+    ],
+    "1987": [
+     "Ligier"
+    ],
+    "1988": [
+     "Ligier"
+    ],
+    "1989": [
+     "Ligier"
+    ]
+   },
+   "first": 1980,
+   "last": 1989
+  },
+  {
+   "driverId": "ricardo-zunino",
+   "name": "Ricardo Zunino",
+   "idFrom": "slug",
+   "seasons": {
+    "1980": [
+     "Brabham"
+    ],
+    "1981": [
+     "Tyrrell"
+    ]
+   },
+   "first": 1980,
+   "last": 1981
+  },
+  {
+   "driverId": "riccardo-patrese",
+   "name": "Riccardo Patrese",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Arrows"
+    ],
+    "1981": [
+     "Arrows"
+    ],
+    "1982": [
+     "Brabham"
+    ],
+    "1983": [
+     "Brabham"
+    ],
+    "1984": [
+     "Alfa Romeo"
+    ],
+    "1985": [
+     "Alfa Romeo"
+    ],
+    "1986": [
+     "Brabham"
+    ],
+    "1987": [
+     "Brabham",
+     "Williams"
+    ],
+    "1988": [
+     "Williams"
+    ],
+    "1989": [
+     "Williams"
+    ],
+    "1990": [
+     "Williams"
+    ],
+    "1991": [
+     "Williams"
+    ],
+    "1992": [
+     "Williams"
+    ],
+    "1993": [
+     "Benetton"
+    ]
+   },
+   "first": 1980,
+   "last": 1993
+  },
+  {
+   "driverId": "rupert-keegan",
+   "name": "Rupert Keegan",
+   "idFrom": "slug",
+   "seasons": {
+    "1980": [
+     "Williams"
+    ],
+    "1982": [
+     "March"
+    ]
+   },
+   "first": 1980,
+   "last": 1982
+  },
+  {
+   "driverId": "stefan-johansson",
+   "name": "Stefan Johansson",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Shadow"
+    ],
+    "1983": [
+     "Spirit"
+    ],
+    "1984": [
+     "Toleman",
+     "Tyrrell"
+    ],
+    "1985": [
+     "Ferrari",
+     "Tyrrell"
+    ],
+    "1986": [
+     "Ferrari"
+    ],
+    "1987": [
+     "McLaren"
+    ],
+    "1988": [
+     "Ligier"
+    ],
+    "1989": [
+     "Onyx"
+    ],
+    "1990": [
+     "Onyx"
+    ],
+    "1991": [
+     "Footwork",
+     "AGS"
+    ]
+   },
+   "first": 1980,
+   "last": 1991
+  },
+  {
+   "driverId": "stephen-south",
+   "name": "Stephen South",
+   "idFrom": "slug",
+   "seasons": {
+    "1980": [
+     "McLaren"
+    ]
+   },
+   "first": 1980,
+   "last": 1980
+  },
+  {
+   "driverId": "tiff-needell",
+   "name": "Tiff Needell",
+   "idFrom": "slug",
+   "seasons": {
+    "1980": [
+     "Ensign"
+    ]
+   },
+   "first": 1980,
+   "last": 1980
+  },
+  {
+   "driverId": "vittorio-brambilla",
+   "name": "Vittorio Brambilla",
+   "idFrom": "pack",
+   "seasons": {
+    "1980": [
+     "Alfa Romeo"
+    ]
+   },
+   "first": 1980,
+   "last": 1980
+  },
+  {
+   "driverId": "beppe-gabbiani",
+   "name": "Beppe Gabbiani",
+   "idFrom": "slug",
+   "seasons": {
+    "1981": [
+     "Osella"
+    ]
+   },
+   "first": 1981,
+   "last": 1981
+  },
+  {
+   "driverId": "brian-henton",
+   "name": "Brian Henton",
+   "idFrom": "slug",
+   "seasons": {
+    "1981": [
+     "Toleman"
+    ],
+    "1982": [
+     "Tyrrell",
+     "Arrows"
+    ]
+   },
+   "first": 1981,
+   "last": 1982
+  },
+  {
+   "driverId": "chico-serra",
+   "name": "Chico Serra",
+   "idFrom": "slug",
+   "seasons": {
+    "1981": [
+     "Fittipaldi"
+    ],
+    "1982": [
+     "Fittipaldi"
+    ],
+    "1983": [
+     "Arrows"
+    ]
+   },
+   "first": 1981,
+   "last": 1983
+  },
+  {
+   "driverId": "derek-warwick",
+   "name": "Derek Warwick",
+   "idFrom": "pack",
+   "seasons": {
+    "1981": [
+     "Toleman"
+    ],
+    "1982": [
+     "Toleman"
+    ],
+    "1983": [
+     "Toleman"
+    ],
+    "1984": [
+     "Renault"
+    ],
+    "1985": [
+     "Renault"
+    ],
+    "1986": [
+     "Brabham"
+    ],
+    "1987": [
+     "Arrows"
+    ],
+    "1988": [
+     "Arrows"
+    ],
+    "1989": [
+     "Arrows"
+    ],
+    "1990": [
+     "Team Lotus"
+    ],
+    "1993": [
+     "Footwork"
+    ]
+   },
+   "first": 1981,
+   "last": 1993
+  },
+  {
+   "driverId": "eliseo-salazar",
+   "name": "Eliseo Salazar",
+   "idFrom": "slug",
+   "seasons": {
+    "1981": [
+     "March",
+     "Osella",
+     "Ensign"
+    ],
+    "1982": [
+     "ATS"
+    ],
+    "1983": [
+     "RAM"
+    ]
+   },
+   "first": 1981,
+   "last": 1983
+  },
+  {
+   "driverId": "giorgio-francia",
+   "name": "Giorgio Francia",
+   "idFrom": "slug",
+   "seasons": {
+    "1981": [
+     "Osella"
+    ]
+   },
+   "first": 1981,
+   "last": 1981
+  },
+  {
+   "driverId": "jacques-villeneuve-sr",
+   "name": "Jacques Villeneuve Sr.",
+   "idFrom": "slug",
+   "seasons": {
+    "1981": [
+     "Arrows"
+    ],
+    "1983": [
+     "RAM"
+    ]
+   },
+   "first": 1981,
+   "last": 1983
+  },
+  {
+   "driverId": "michele-alboreto",
+   "name": "Michele Alboreto",
+   "idFrom": "pack",
+   "seasons": {
+    "1981": [
+     "Tyrrell"
+    ],
+    "1982": [
+     "Tyrrell"
+    ],
+    "1983": [
+     "Tyrrell"
+    ],
+    "1984": [
+     "Ferrari"
+    ],
+    "1985": [
+     "Ferrari"
+    ],
+    "1986": [
+     "Ferrari"
+    ],
+    "1987": [
+     "Ferrari"
+    ],
+    "1988": [
+     "Ferrari"
+    ],
+    "1989": [
+     "Larrousse",
+     "Tyrrell"
+    ],
+    "1990": [
+     "Arrows"
+    ],
+    "1991": [
+     "Footwork"
+    ],
+    "1992": [
+     "Footwork"
+    ],
+    "1993": [
+     "Lola"
+    ],
+    "1994": [
+     "Minardi"
+    ]
+   },
+   "first": 1981,
+   "last": 1994
+  },
+  {
+   "driverId": "miguel-angel-guerra",
+   "name": "Miguel Ángel Guerra",
+   "idFrom": "slug",
+   "seasons": {
+    "1981": [
+     "Osella"
+    ]
+   },
+   "first": 1981,
+   "last": 1981
+  },
+  {
+   "driverId": "patrick-tambay",
+   "name": "Patrick Tambay",
+   "idFrom": "pack",
+   "seasons": {
+    "1981": [
+     "Ligier",
+     "Theodore"
+    ],
+    "1982": [
+     "Ferrari"
+    ],
+    "1983": [
+     "Ferrari"
+    ],
+    "1984": [
+     "Renault"
+    ],
+    "1985": [
+     "Renault"
+    ],
+    "1986": [
+     "Lola"
+    ]
+   },
+   "first": 1981,
+   "last": 1986
+  },
+  {
+   "driverId": "piercarlo-ghinzani",
+   "name": "Piercarlo Ghinzani",
+   "idFrom": "pack",
+   "seasons": {
+    "1981": [
+     "Osella"
+    ],
+    "1983": [
+     "Osella"
+    ],
+    "1984": [
+     "Osella"
+    ],
+    "1985": [
+     "Toleman",
+     "Osella"
+    ],
+    "1986": [
+     "Osella"
+    ],
+    "1987": [
+     "Ligier"
+    ],
+    "1988": [
+     "Zakspeed"
+    ],
+    "1989": [
+     "Osella"
+    ]
+   },
+   "first": 1981,
+   "last": 1989
+  },
+  {
+   "driverId": "ricardo-londono",
+   "name": "Ricardo Londoño",
+   "idFrom": "slug",
+   "seasons": {
+    "1981": [
+     "Ensign"
+    ]
+   },
+   "first": 1981,
+   "last": 1981
+  },
+  {
+   "driverId": "siegfried-stohr",
+   "name": "Siegfried Stohr",
+   "idFrom": "slug",
+   "seasons": {
+    "1981": [
+     "Arrows"
+    ]
+   },
+   "first": 1981,
+   "last": 1981
+  },
+  {
+   "driverId": "slim-borgudd",
+   "name": "Slim Borgudd",
+   "idFrom": "slug",
+   "seasons": {
+    "1981": [
+     "ATS"
+    ],
+    "1982": [
+     "Tyrrell"
+    ]
+   },
+   "first": 1981,
+   "last": 1982
+  },
+  {
+   "driverId": "emilio-de-villota",
+   "name": "Emilio de Villota",
+   "idFrom": "pack",
+   "seasons": {
+    "1982": [
+     "March"
+    ]
+   },
+   "first": 1982,
+   "last": 1982
+  },
+  {
+   "driverId": "mauro-baldi",
+   "name": "Mauro Baldi",
+   "idFrom": "slug",
+   "seasons": {
+    "1982": [
+     "Arrows"
+    ],
+    "1983": [
+     "Alfa Romeo"
+    ],
+    "1984": [
+     "Spirit"
+    ],
+    "1985": [
+     "Spirit"
+    ]
+   },
+   "first": 1982,
+   "last": 1985
+  },
+  {
+   "driverId": "niki-lauda",
+   "name": "Niki Lauda",
+   "idFrom": "pack",
+   "seasons": {
+    "1982": [
+     "McLaren"
+    ],
+    "1983": [
+     "McLaren"
+    ],
+    "1984": [
+     "McLaren"
+    ],
+    "1985": [
+     "McLaren"
+    ]
+   },
+   "first": 1982,
+   "last": 1985
+  },
+  {
+   "driverId": "raul-boesel",
+   "name": "Raul Boesel",
+   "idFrom": "slug",
+   "seasons": {
+    "1982": [
+     "March"
+    ],
+    "1983": [
+     "Ligier"
+    ]
+   },
+   "first": 1982,
+   "last": 1983
+  },
+  {
+   "driverId": "riccardo-paletti",
+   "name": "Riccardo Paletti",
+   "idFrom": "slug",
+   "seasons": {
+    "1982": [
+     "Osella"
+    ]
+   },
+   "first": 1982,
+   "last": 1982
+  },
+  {
+   "driverId": "roberto-guerrero",
+   "name": "Roberto Guerrero",
+   "idFrom": "slug",
+   "seasons": {
+    "1982": [
+     "Ensign"
+    ],
+    "1983": [
+     "Theodore"
+    ]
+   },
+   "first": 1982,
+   "last": 1983
+  },
+  {
+   "driverId": "roberto-moreno",
+   "name": "Roberto Moreno",
+   "idFrom": "pack",
+   "seasons": {
+    "1982": [
+     "Team Lotus"
+    ],
+    "1987": [
+     "AGS"
+    ],
+    "1989": [
+     "Coloni"
+    ],
+    "1990": [
+     "Benetton",
+     "Euro Brun"
+    ],
+    "1991": [
+     "Benetton",
+     "Jordan",
+     "Minardi"
+    ],
+    "1992": [
+     "Andrea Moda"
+    ],
+    "1995": [
+     "Forti"
+    ]
+   },
+   "first": 1982,
+   "last": 1995
+  },
+  {
+   "driverId": "teo-fabi",
+   "name": "Teo Fabi",
+   "idFrom": "pack",
+   "seasons": {
+    "1982": [
+     "Toleman"
+    ],
+    "1984": [
+     "Brabham"
+    ],
+    "1985": [
+     "Toleman"
+    ],
+    "1986": [
+     "Benetton"
+    ],
+    "1987": [
+     "Benetton"
+    ]
+   },
+   "first": 1982,
+   "last": 1987
+  },
+  {
+   "driverId": "tommy-byrne",
+   "name": "Tommy Byrne",
+   "idFrom": "slug",
+   "seasons": {
+    "1982": [
+     "Theodore"
+    ]
+   },
+   "first": 1982,
+   "last": 1982
+  },
+  {
+   "driverId": "corrado-fabi",
+   "name": "Corrado Fabi",
+   "idFrom": "slug",
+   "seasons": {
+    "1983": [
+     "Osella"
+    ],
+    "1984": [
+     "Brabham"
+    ]
+   },
+   "first": 1983,
+   "last": 1984
+  },
+  {
+   "driverId": "danny-sullivan",
+   "name": "Danny Sullivan",
+   "idFrom": "slug",
+   "seasons": {
+    "1983": [
+     "Tyrrell"
+    ]
+   },
+   "first": 1983,
+   "last": 1983
+  },
+  {
+   "driverId": "jean-louis-schlesser",
+   "name": "Jean-Louis Schlesser",
+   "idFrom": "pack",
+   "seasons": {
+    "1983": [
+     "RAM"
+    ],
+    "1988": [
+     "Williams"
+    ]
+   },
+   "first": 1983,
+   "last": 1988
+  },
+  {
+   "driverId": "johnny-cecotto",
+   "name": "Johnny Cecotto",
+   "idFrom": "slug",
+   "seasons": {
+    "1983": [
+     "Theodore"
+    ],
+    "1984": [
+     "Toleman"
+    ]
+   },
+   "first": 1983,
+   "last": 1984
+  },
+  {
+   "driverId": "jonathan-palmer",
+   "name": "Jonathan Palmer",
+   "idFrom": "pack",
+   "seasons": {
+    "1983": [
+     "Williams"
+    ],
+    "1984": [
+     "RAM"
+    ],
+    "1985": [
+     "Zakspeed"
+    ],
+    "1986": [
+     "Zakspeed"
+    ],
+    "1987": [
+     "Tyrrell"
+    ],
+    "1988": [
+     "Tyrrell"
+    ],
+    "1989": [
+     "Tyrrell"
+    ]
+   },
+   "first": 1983,
+   "last": 1989
+  },
+  {
+   "driverId": "kenny-acheson",
+   "name": "Kenny Acheson",
+   "idFrom": "slug",
+   "seasons": {
+    "1983": [
+     "RAM"
+    ],
+    "1985": [
+     "RAM"
+    ]
+   },
+   "first": 1983,
+   "last": 1985
+  },
+  {
+   "driverId": "thierry-boutsen",
+   "name": "Thierry Boutsen",
+   "idFrom": "pack",
+   "seasons": {
+    "1983": [
+     "Arrows"
+    ],
+    "1984": [
+     "Arrows"
+    ],
+    "1985": [
+     "Arrows"
+    ],
+    "1986": [
+     "Arrows"
+    ],
+    "1987": [
+     "Benetton"
+    ],
+    "1988": [
+     "Benetton"
+    ],
+    "1989": [
+     "Williams"
+    ],
+    "1990": [
+     "Williams"
+    ],
+    "1991": [
+     "Ligier"
+    ],
+    "1992": [
+     "Ligier"
+    ],
+    "1993": [
+     "Jordan"
+    ]
+   },
+   "first": 1983,
+   "last": 1993
+  },
+  {
+   "driverId": "ayrton-senna",
+   "name": "Ayrton Senna",
+   "idFrom": "pack",
+   "seasons": {
+    "1984": [
+     "Toleman"
+    ],
+    "1985": [
+     "Team Lotus"
+    ],
+    "1986": [
+     "Team Lotus"
+    ],
+    "1987": [
+     "Team Lotus"
+    ],
+    "1988": [
+     "McLaren"
+    ],
+    "1989": [
+     "McLaren"
+    ],
+    "1990": [
+     "McLaren"
+    ],
+    "1991": [
+     "McLaren"
+    ],
+    "1992": [
+     "McLaren"
+    ],
+    "1993": [
+     "McLaren"
+    ],
+    "1994": [
+     "Williams"
+    ]
+   },
+   "first": 1984,
+   "last": 1994
+  },
+  {
+   "driverId": "francois-hesnault",
+   "name": "François Hesnault",
+   "idFrom": "slug",
+   "seasons": {
+    "1984": [
+     "Ligier"
+    ],
+    "1985": [
+     "Brabham",
+     "Renault"
+    ]
+   },
+   "first": 1984,
+   "last": 1985
+  },
+  {
+   "driverId": "gerhard-berger",
+   "name": "Gerhard Berger",
+   "idFrom": "pack",
+   "seasons": {
+    "1984": [
+     "ATS"
+    ],
+    "1985": [
+     "Arrows"
+    ],
+    "1986": [
+     "Benetton"
+    ],
+    "1987": [
+     "Ferrari"
+    ],
+    "1988": [
+     "Ferrari"
+    ],
+    "1989": [
+     "Ferrari"
+    ],
+    "1990": [
+     "McLaren"
+    ],
+    "1991": [
+     "McLaren"
+    ],
+    "1992": [
+     "McLaren"
+    ],
+    "1993": [
+     "Ferrari"
+    ],
+    "1994": [
+     "Ferrari"
+    ],
+    "1995": [
+     "Ferrari"
+    ],
+    "1996": [
+     "Benetton"
+    ],
+    "1997": [
+     "Benetton"
+    ]
+   },
+   "first": 1984,
+   "last": 1997
+  },
+  {
+   "driverId": "huub-rothengatter",
+   "name": "Huub Rothengatter",
+   "idFrom": "pack",
+   "seasons": {
+    "1984": [
+     "Spirit"
+    ],
+    "1985": [
+     "Osella"
+    ],
+    "1986": [
+     "Zakspeed"
+    ]
+   },
+   "first": 1984,
+   "last": 1986
+  },
+  {
+   "driverId": "jo-gartner",
+   "name": "Jo Gartner",
+   "idFrom": "slug",
+   "seasons": {
+    "1984": [
+     "Osella"
+    ]
+   },
+   "first": 1984,
+   "last": 1984
+  },
+  {
+   "driverId": "martin-brundle",
+   "name": "Martin Brundle",
+   "idFrom": "pack",
+   "seasons": {
+    "1984": [
+     "Tyrrell"
+    ],
+    "1985": [
+     "Tyrrell"
+    ],
+    "1986": [
+     "Tyrrell"
+    ],
+    "1987": [
+     "Zakspeed"
+    ],
+    "1988": [
+     "Williams"
+    ],
+    "1989": [
+     "Brabham"
+    ],
+    "1991": [
+     "Brabham"
+    ],
+    "1992": [
+     "Benetton"
+    ],
+    "1993": [
+     "Ligier"
+    ],
+    "1994": [
+     "McLaren"
+    ],
+    "1995": [
+     "Ligier"
+    ],
+    "1996": [
+     "Jordan"
+    ]
+   },
+   "first": 1984,
+   "last": 1996
+  },
+  {
+   "driverId": "philippe-alliot",
+   "name": "Philippe Alliot",
+   "idFrom": "pack",
+   "seasons": {
+    "1984": [
+     "RAM"
+    ],
+    "1985": [
+     "RAM"
+    ],
+    "1986": [
+     "Ligier"
+    ],
+    "1987": [
+     "Larrousse"
+    ],
+    "1988": [
+     "Larrousse"
+    ],
+    "1989": [
+     "Larrousse"
+    ],
+    "1990": [
+     "Ligier"
+    ],
+    "1993": [
+     "Larrousse"
+    ],
+    "1994": [
+     "McLaren",
+     "Larrousse"
+    ]
+   },
+   "first": 1984,
+   "last": 1994
+  },
+  {
+   "driverId": "philippe-streiff",
+   "name": "Philippe Streiff",
+   "idFrom": "pack",
+   "seasons": {
+    "1984": [
+     "Renault"
+    ],
+    "1985": [
+     "Tyrrell",
+     "Ligier"
+    ],
+    "1986": [
+     "Tyrrell"
+    ],
+    "1987": [
+     "Tyrrell"
+    ],
+    "1988": [
+     "AGS"
+    ]
+   },
+   "first": 1984,
+   "last": 1988
+  },
+  {
+   "driverId": "pierluigi-martini",
+   "name": "Pierluigi Martini",
+   "idFrom": "pack",
+   "seasons": {
+    "1984": [
+     "Toleman"
+    ],
+    "1985": [
+     "Minardi"
+    ],
+    "1988": [
+     "Minardi"
+    ],
+    "1989": [
+     "Minardi"
+    ],
+    "1990": [
+     "Minardi"
+    ],
+    "1991": [
+     "Minardi"
+    ],
+    "1992": [
+     "Dallara"
+    ],
+    "1993": [
+     "Minardi"
+    ],
+    "1994": [
+     "Minardi"
+    ],
+    "1995": [
+     "Minardi"
+    ]
+   },
+   "first": 1984,
+   "last": 1995
+  },
+  {
+   "driverId": "stefan-bellof",
+   "name": "Stefan Bellof",
+   "idFrom": "slug",
+   "seasons": {
+    "1984": [
+     "Tyrrell"
+    ],
+    "1985": [
+     "Tyrrell"
+    ]
+   },
+   "first": 1984,
+   "last": 1985
+  },
+  {
+   "driverId": "christian-danner",
+   "name": "Christian Danner",
+   "idFrom": "pack",
+   "seasons": {
+    "1985": [
+     "Zakspeed"
+    ],
+    "1986": [
+     "Arrows",
+     "Osella"
+    ],
+    "1987": [
+     "Zakspeed"
+    ],
+    "1989": [
+     "Rial"
+    ]
+   },
+   "first": 1985,
+   "last": 1989
+  },
+  {
+   "driverId": "ivan-capelli",
+   "name": "Ivan Capelli",
+   "idFrom": "pack",
+   "seasons": {
+    "1985": [
+     "Tyrrell"
+    ],
+    "1986": [
+     "AGS"
+    ],
+    "1987": [
+     "March"
+    ],
+    "1988": [
+     "March"
+    ],
+    "1989": [
+     "March"
+    ],
+    "1990": [
+     "Leyton House"
+    ],
+    "1991": [
+     "Leyton House"
+    ],
+    "1992": [
+     "Ferrari"
+    ],
+    "1993": [
+     "Jordan"
+    ]
+   },
+   "first": 1985,
+   "last": 1993
+  },
+  {
+   "driverId": "alessandro-nannini",
+   "name": "Alessandro Nannini",
+   "idFrom": "pack",
+   "seasons": {
+    "1986": [
+     "Minardi"
+    ],
+    "1987": [
+     "Minardi"
+    ],
+    "1988": [
+     "Benetton"
+    ],
+    "1989": [
+     "Benetton"
+    ],
+    "1990": [
+     "Benetton"
+    ]
+   },
+   "first": 1986,
+   "last": 1990
+  },
+  {
+   "driverId": "alex-caffi",
+   "name": "Alex Caffi",
+   "idFrom": "pack",
+   "seasons": {
+    "1986": [
+     "Osella"
+    ],
+    "1987": [
+     "Osella"
+    ],
+    "1988": [
+     "Dallara"
+    ],
+    "1989": [
+     "Dallara"
+    ],
+    "1990": [
+     "Arrows"
+    ],
+    "1991": [
+     "Footwork"
+    ]
+   },
+   "first": 1986,
+   "last": 1991
+  },
+  {
+   "driverId": "allen-berg",
+   "name": "Allen Berg",
+   "idFrom": "pack",
+   "seasons": {
+    "1986": [
+     "Osella"
+    ]
+   },
+   "first": 1986,
+   "last": 1986
+  },
+  {
+   "driverId": "johnny-dumfries",
+   "name": "Johnny Dumfries",
+   "idFrom": "pack",
+   "seasons": {
+    "1986": [
+     "Team Lotus"
+    ]
+   },
+   "first": 1986,
+   "last": 1986
+  },
+  {
+   "driverId": "adrian-campos",
+   "name": "Adrián Campos",
+   "idFrom": "pack",
+   "seasons": {
+    "1987": [
+     "Minardi"
+    ],
+    "1988": [
+     "Minardi"
+    ]
+   },
+   "first": 1987,
+   "last": 1988
+  },
+  {
+   "driverId": "franco-forini",
+   "name": "Franco Forini",
+   "idFrom": "slug",
+   "seasons": {
+    "1987": [
+     "Osella"
+    ]
+   },
+   "first": 1987,
+   "last": 1987
+  },
+  {
+   "driverId": "gabriele-tarquini",
+   "name": "Gabriele Tarquini",
+   "idFrom": "pack",
+   "seasons": {
+    "1987": [
+     "Osella"
+    ],
+    "1988": [
+     "Coloni"
+    ],
+    "1989": [
+     "AGS"
+    ],
+    "1990": [
+     "AGS"
+    ],
+    "1991": [
+     "AGS",
+     "Fondmetal"
+    ],
+    "1992": [
+     "Fondmetal"
+    ],
+    "1995": [
+     "Tyrrell"
+    ]
+   },
+   "first": 1987,
+   "last": 1995
+  },
+  {
+   "driverId": "nicola-larini",
+   "name": "Nicola Larini",
+   "idFrom": "pack",
+   "seasons": {
+    "1987": [
+     "Coloni"
+    ],
+    "1988": [
+     "Osella"
+    ],
+    "1989": [
+     "Osella"
+    ],
+    "1990": [
+     "Ligier"
+    ],
+    "1991": [
+     "Lambo"
+    ],
+    "1992": [
+     "Ferrari"
+    ],
+    "1994": [
+     "Ferrari"
+    ],
+    "1997": [
+     "Sauber"
+    ]
+   },
+   "first": 1987,
+   "last": 1997
+  },
+  {
+   "driverId": "pascal-fabre",
+   "name": "Pascal Fabre",
+   "idFrom": "slug",
+   "seasons": {
+    "1987": [
+     "AGS"
+    ]
+   },
+   "first": 1987,
+   "last": 1987
+  },
+  {
+   "driverId": "satoru-nakajima",
+   "name": "Satoru Nakajima",
+   "idFrom": "pack",
+   "seasons": {
+    "1987": [
+     "Team Lotus"
+    ],
+    "1988": [
+     "Team Lotus"
+    ],
+    "1989": [
+     "Team Lotus"
+    ],
+    "1990": [
+     "Tyrrell"
+    ],
+    "1991": [
+     "Tyrrell"
+    ]
+   },
+   "first": 1987,
+   "last": 1991
+  },
+  {
+   "driverId": "stefano-modena",
+   "name": "Stefano Modena",
+   "idFrom": "pack",
+   "seasons": {
+    "1987": [
+     "Brabham"
+    ],
+    "1988": [
+     "Euro Brun"
+    ],
+    "1989": [
+     "Brabham"
+    ],
+    "1990": [
+     "Brabham"
+    ],
+    "1991": [
+     "Tyrrell"
+    ],
+    "1992": [
+     "Jordan"
+    ]
+   },
+   "first": 1987,
+   "last": 1992
+  },
+  {
+   "driverId": "yannick-dalmas",
+   "name": "Yannick Dalmas",
+   "idFrom": "pack",
+   "seasons": {
+    "1987": [
+     "Larrousse"
+    ],
+    "1988": [
+     "Larrousse"
+    ],
+    "1989": [
+     "Larrousse",
+     "AGS"
+    ],
+    "1990": [
+     "AGS"
+    ],
+    "1994": [
+     "Larrousse"
+    ]
+   },
+   "first": 1987,
+   "last": 1994
+  },
+  {
+   "driverId": "aguri-suzuki",
+   "name": "Aguri Suzuki",
+   "idFrom": "pack",
+   "seasons": {
+    "1988": [
+     "Larrousse"
+    ],
+    "1989": [
+     "Zakspeed"
+    ],
+    "1990": [
+     "Larrousse"
+    ],
+    "1991": [
+     "Lola",
+     "Larrousse"
+    ],
+    "1992": [
+     "Footwork"
+    ],
+    "1993": [
+     "Footwork"
+    ],
+    "1994": [
+     "Jordan"
+    ],
+    "1995": [
+     "Ligier"
+    ]
+   },
+   "first": 1988,
+   "last": 1995
+  },
+  {
+   "driverId": "bernd-schneider",
+   "name": "Bernd Schneider",
+   "idFrom": "pack",
+   "seasons": {
+    "1988": [
+     "Zakspeed"
+    ],
+    "1989": [
+     "Zakspeed"
+    ],
+    "1990": [
+     "Arrows"
+    ]
+   },
+   "first": 1988,
+   "last": 1990
+  },
+  {
+   "driverId": "julian-bailey",
+   "name": "Julian Bailey",
+   "idFrom": "pack",
+   "seasons": {
+    "1988": [
+     "Tyrrell"
+    ],
+    "1991": [
+     "Team Lotus"
+    ]
+   },
+   "first": 1988,
+   "last": 1991
+  },
+  {
+   "driverId": "luis-perez-sala",
+   "name": "Luis Pérez-Sala",
+   "idFrom": "pack",
+   "seasons": {
+    "1988": [
+     "Minardi"
+    ],
+    "1989": [
+     "Minardi"
+    ]
+   },
+   "first": 1988,
+   "last": 1989
+  },
+  {
+   "driverId": "mauricio-gugelmin",
+   "name": "Maurício Gugelmin",
+   "idFrom": "pack",
+   "seasons": {
+    "1988": [
+     "March"
+    ],
+    "1989": [
+     "March"
+    ],
+    "1990": [
+     "Leyton House"
+    ],
+    "1991": [
+     "Leyton House"
+    ],
+    "1992": [
+     "Jordan"
+    ]
+   },
+   "first": 1988,
+   "last": 1992
+  },
+  {
+   "driverId": "oscar-larrauri",
+   "name": "Oscar Larrauri",
+   "idFrom": "pack",
+   "seasons": {
+    "1988": [
+     "Euro Brun"
+    ],
+    "1989": [
+     "Euro Brun"
+    ]
+   },
+   "first": 1988,
+   "last": 1989
+  },
+  {
+   "driverId": "pierre-henri-raphanel",
+   "name": "Pierre-Henri Raphanel",
+   "idFrom": "pack",
+   "seasons": {
+    "1988": [
+     "Larrousse"
+    ],
+    "1989": [
+     "Coloni",
+     "Rial"
+    ]
+   },
+   "first": 1988,
+   "last": 1989
+  },
+  {
+   "driverId": "bertrand-gachot",
+   "name": "Bertrand Gachot",
+   "idFrom": "pack",
+   "seasons": {
+    "1989": [
+     "Onyx",
+     "Rial"
+    ],
+    "1990": [
+     "Coloni"
+    ],
+    "1991": [
+     "Jordan",
+     "Larrousse"
+    ],
+    "1992": [
+     "Larrousse"
+    ],
+    "1994": [
+     "Pacific"
+    ],
+    "1995": [
+     "Pacific"
+    ]
+   },
+   "first": 1989,
+   "last": 1995
+  },
+  {
+   "driverId": "emanuele-pirro",
+   "name": "Emanuele Pirro",
+   "idFrom": "pack",
+   "seasons": {
+    "1989": [
+     "Benetton"
+    ],
+    "1990": [
+     "Dallara"
+    ],
+    "1991": [
+     "Dallara"
+    ]
+   },
+   "first": 1989,
+   "last": 1991
+  },
+  {
+   "driverId": "enrico-bertaggia",
+   "name": "Enrico Bertaggia",
+   "idFrom": "pack",
+   "seasons": {
+    "1989": [
+     "Coloni"
+    ]
+   },
+   "first": 1989,
+   "last": 1989
+  },
+  {
+   "driverId": "eric-bernard",
+   "name": "Éric Bernard",
+   "idFrom": "pack",
+   "seasons": {
+    "1989": [
+     "Larrousse"
+    ],
+    "1990": [
+     "Larrousse"
+    ],
+    "1991": [
+     "Lola",
+     "Larrousse"
+    ],
+    "1994": [
+     "Ligier",
+     "Team Lotus"
+    ]
+   },
+   "first": 1989,
+   "last": 1994
+  },
+  {
+   "driverId": "gregor-foitek",
+   "name": "Gregor Foitek",
+   "idFrom": "pack",
+   "seasons": {
+    "1989": [
+     "Rial",
+     "Euro Brun"
+    ],
+    "1990": [
+     "Brabham",
+     "Onyx"
+    ]
+   },
+   "first": 1989,
+   "last": 1990
+  },
+  {
+   "driverId": "jean-alesi",
+   "name": "Jean Alesi",
+   "idFrom": "pack",
+   "seasons": {
+    "1989": [
+     "Tyrrell"
+    ],
+    "1990": [
+     "Tyrrell"
+    ],
+    "1991": [
+     "Ferrari"
+    ],
+    "1992": [
+     "Ferrari"
+    ],
+    "1993": [
+     "Ferrari"
+    ],
+    "1994": [
+     "Ferrari"
+    ],
+    "1995": [
+     "Ferrari"
+    ],
+    "1996": [
+     "Benetton"
+    ],
+    "1997": [
+     "Benetton"
+    ],
+    "1998": [
+     "Sauber"
+    ],
+    "1999": [
+     "Sauber"
+    ],
+    "2000": [
+     "Prost"
+    ],
+    "2001": [
+     "Jordan",
+     "Prost"
+    ]
+   },
+   "first": 1989,
+   "last": 2001
+  },
+  {
+   "driverId": "joachim-winkelhock",
+   "name": "Joachim Winkelhock",
+   "idFrom": "slug",
+   "seasons": {
+    "1989": [
+     "AGS"
+    ]
+   },
+   "first": 1989,
+   "last": 1989
+  },
+  {
+   "driverId": "johnny-herbert",
+   "name": "Johnny Herbert",
+   "idFrom": "pack",
+   "seasons": {
+    "1989": [
+     "Benetton",
+     "Tyrrell"
+    ],
+    "1990": [
+     "Team Lotus"
+    ],
+    "1991": [
+     "Team Lotus"
+    ],
+    "1992": [
+     "Team Lotus"
+    ],
+    "1993": [
+     "Team Lotus"
+    ],
+    "1994": [
+     "Ligier",
+     "Benetton",
+     "Team Lotus"
+    ],
+    "1995": [
+     "Benetton"
+    ],
+    "1996": [
+     "Sauber"
+    ],
+    "1997": [
+     "Sauber"
+    ],
+    "1998": [
+     "Sauber"
+    ],
+    "1999": [
+     "Stewart"
+    ],
+    "2000": [
+     "Jaguar"
+    ]
+   },
+   "first": 1989,
+   "last": 2000
+  },
+  {
+   "driverId": "jyrki-jarvilehto",
+   "name": "Jyrki Järvilehto",
+   "idFrom": "slug",
+   "seasons": {
+    "1989": [
+     "Onyx"
+    ],
+    "1990": [
+     "Onyx"
+    ],
+    "1991": [
+     "Dallara"
+    ],
+    "1992": [
+     "Dallara"
+    ],
+    "1993": [
+     "Sauber"
+    ],
+    "1994": [
+     "Sauber",
+     "Benetton"
+    ]
+   },
+   "first": 1989,
+   "last": 1994
+  },
+  {
+   "driverId": "martin-donnelly",
+   "name": "Martin Donnelly",
+   "idFrom": "pack",
+   "seasons": {
+    "1989": [
+     "Arrows"
+    ],
+    "1990": [
+     "Team Lotus"
+    ]
+   },
+   "first": 1989,
+   "last": 1990
+  },
+  {
+   "driverId": "olivier-grouillard",
+   "name": "Olivier Grouillard",
+   "idFrom": "pack",
+   "seasons": {
+    "1989": [
+     "Ligier"
+    ],
+    "1990": [
+     "Osella"
+    ],
+    "1991": [
+     "AGS",
+     "Fondmetal"
+    ],
+    "1992": [
+     "Tyrrell"
+    ]
+   },
+   "first": 1989,
+   "last": 1992
+  },
+  {
+   "driverId": "paolo-barilla",
+   "name": "Paolo Barilla",
+   "idFrom": "pack",
+   "seasons": {
+    "1989": [
+     "Minardi"
+    ],
+    "1990": [
+     "Minardi"
+    ]
+   },
+   "first": 1989,
+   "last": 1990
+  },
+  {
+   "driverId": "volker-weidler",
+   "name": "Volker Weidler",
+   "idFrom": "slug",
+   "seasons": {
+    "1989": [
+     "Rial"
+    ]
+   },
+   "first": 1989,
+   "last": 1989
+  },
+  {
+   "driverId": "claudio-langes",
+   "name": "Claudio Langes",
+   "idFrom": "pack",
+   "seasons": {
+    "1990": [
+     "Euro Brun"
+    ]
+   },
+   "first": 1990,
+   "last": 1990
+  },
+  {
+   "driverId": "david-brabham",
+   "name": "David Brabham",
+   "idFrom": "pack",
+   "seasons": {
+    "1990": [
+     "Brabham"
+    ],
+    "1994": [
+     "Simtek"
+    ]
+   },
+   "first": 1990,
+   "last": 1994
+  },
+  {
+   "driverId": "gary-brabham",
+   "name": "Gary Brabham",
+   "idFrom": "pack",
+   "seasons": {
+    "1990": [
+     "Life"
+    ]
+   },
+   "first": 1990,
+   "last": 1990
+  },
+  {
+   "driverId": "gianni-morbidelli",
+   "name": "Gianni Morbidelli",
+   "idFrom": "pack",
+   "seasons": {
+    "1990": [
+     "Dallara",
+     "Minardi"
+    ],
+    "1991": [
+     "Ferrari",
+     "Minardi"
+    ],
+    "1992": [
+     "Minardi"
+    ],
+    "1994": [
+     "Footwork"
+    ],
+    "1995": [
+     "Footwork"
+    ],
+    "1997": [
+     "Sauber"
+    ]
+   },
+   "first": 1990,
+   "last": 1997
+  },
+  {
+   "driverId": "alessandro-zanardi",
+   "name": "Alessandro Zanardi",
+   "idFrom": "slug",
+   "seasons": {
+    "1991": [
+     "Jordan"
+    ],
+    "1992": [
+     "Minardi"
+    ],
+    "1993": [
+     "Team Lotus"
+    ],
+    "1994": [
+     "Team Lotus"
+    ],
+    "1999": [
+     "Williams"
+    ]
+   },
+   "first": 1991,
+   "last": 1999
+  },
+  {
+   "driverId": "eric-van-de-poele",
+   "name": "Eric van de Poele",
+   "idFrom": "pack",
+   "seasons": {
+    "1991": [
+     "Lambo"
+    ],
+    "1992": [
+     "Fondmetal",
+     "Brabham"
+    ]
+   },
+   "first": 1991,
+   "last": 1992
+  },
+  {
+   "driverId": "erik-comas",
+   "name": "Érik Comas",
+   "idFrom": "pack",
+   "seasons": {
+    "1991": [
+     "Ligier"
+    ],
+    "1992": [
+     "Ligier"
+    ],
+    "1993": [
+     "Larrousse"
+    ],
+    "1994": [
+     "Larrousse"
+    ]
+   },
+   "first": 1991,
+   "last": 1994
+  },
+  {
+   "driverId": "fabrizio-barbazza",
+   "name": "Fabrizio Barbazza",
+   "idFrom": "pack",
+   "seasons": {
+    "1991": [
+     "AGS"
+    ],
+    "1993": [
+     "Minardi"
+    ]
+   },
+   "first": 1991,
+   "last": 1993
+  },
+  {
+   "driverId": "karl-wendlinger",
+   "name": "Karl Wendlinger",
+   "idFrom": "pack",
+   "seasons": {
+    "1991": [
+     "Leyton House"
+    ],
+    "1992": [
+     "March"
+    ],
+    "1993": [
+     "Sauber"
+    ],
+    "1994": [
+     "Sauber"
+    ],
+    "1995": [
+     "Sauber"
+    ]
+   },
+   "first": 1991,
+   "last": 1995
+  },
+  {
+   "driverId": "mark-blundell",
+   "name": "Mark Blundell",
+   "idFrom": "pack",
+   "seasons": {
+    "1991": [
+     "Brabham"
+    ],
+    "1993": [
+     "Ligier"
+    ],
+    "1994": [
+     "Tyrrell"
+    ],
+    "1995": [
+     "McLaren"
+    ]
+   },
+   "first": 1991,
+   "last": 1995
+  },
+  {
+   "driverId": "michael-bartels",
+   "name": "Michael Bartels",
+   "idFrom": "pack",
+   "seasons": {
+    "1991": [
+     "Team Lotus"
+    ]
+   },
+   "first": 1991,
+   "last": 1991
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "idFrom": "pack",
+   "seasons": {
+    "1991": [
+     "Benetton",
+     "Jordan"
+    ],
+    "1992": [
+     "Benetton"
+    ],
+    "1993": [
+     "Benetton"
+    ],
+    "1994": [
+     "Benetton"
+    ],
+    "1995": [
+     "Benetton"
+    ],
+    "1996": [
+     "Ferrari"
+    ],
+    "1997": [
+     "Ferrari"
+    ],
+    "1998": [
+     "Ferrari"
+    ],
+    "1999": [
+     "Ferrari"
+    ],
+    "2000": [
+     "Ferrari"
+    ],
+    "2001": [
+     "Ferrari"
+    ],
+    "2002": [
+     "Ferrari"
+    ],
+    "2003": [
+     "Ferrari"
+    ],
+    "2004": [
+     "Ferrari"
+    ],
+    "2005": [
+     "Ferrari"
+    ],
+    "2006": [
+     "Ferrari"
+    ],
+    "2010": [
+     "Mercedes"
+    ],
+    "2011": [
+     "Mercedes"
+    ],
+    "2012": [
+     "Mercedes"
+    ]
+   },
+   "first": 1991,
+   "last": 2012
+  },
+  {
+   "driverId": "mika-hakkinen",
+   "name": "Mika Häkkinen",
+   "idFrom": "pack",
+   "seasons": {
+    "1991": [
+     "Team Lotus"
+    ],
+    "1992": [
+     "Team Lotus"
+    ],
+    "1993": [
+     "McLaren"
+    ],
+    "1994": [
+     "McLaren"
+    ],
+    "1995": [
+     "McLaren"
+    ],
+    "1996": [
+     "McLaren"
+    ],
+    "1997": [
+     "McLaren"
+    ],
+    "1998": [
+     "McLaren"
+    ],
+    "1999": [
+     "McLaren"
+    ],
+    "2000": [
+     "McLaren"
+    ],
+    "2001": [
+     "McLaren"
+    ]
+   },
+   "first": 1991,
+   "last": 2001
+  },
+  {
+   "driverId": "naoki-hattori",
+   "name": "Naoki Hattori",
+   "idFrom": "pack",
+   "seasons": {
+    "1991": [
+     "Coloni"
+    ]
+   },
+   "first": 1991,
+   "last": 1991
+  },
+  {
+   "driverId": "pedro-chaves",
+   "name": "Pedro Chaves",
+   "idFrom": "pack",
+   "seasons": {
+    "1991": [
+     "Coloni"
+    ]
+   },
+   "first": 1991,
+   "last": 1991
+  },
+  {
+   "driverId": "andrea-chiesa",
+   "name": "Andrea Chiesa",
+   "idFrom": "pack",
+   "seasons": {
+    "1992": [
+     "Fondmetal"
+    ]
+   },
+   "first": 1992,
+   "last": 1992
+  },
+  {
+   "driverId": "christian-fittipaldi",
+   "name": "Christian Fittipaldi",
+   "idFrom": "pack",
+   "seasons": {
+    "1992": [
+     "Minardi"
+    ],
+    "1993": [
+     "Minardi"
+    ],
+    "1994": [
+     "Footwork"
+    ]
+   },
+   "first": 1992,
+   "last": 1994
+  },
+  {
+   "driverId": "damon-hill",
+   "name": "Damon Hill",
+   "idFrom": "pack",
+   "seasons": {
+    "1992": [
+     "Brabham"
+    ],
+    "1993": [
+     "Williams"
+    ],
+    "1994": [
+     "Williams"
+    ],
+    "1995": [
+     "Williams"
+    ],
+    "1996": [
+     "Williams"
+    ],
+    "1997": [
+     "Arrows"
+    ],
+    "1998": [
+     "Jordan"
+    ],
+    "1999": [
+     "Jordan"
+    ]
+   },
+   "first": 1992,
+   "last": 1999
+  },
+  {
+   "driverId": "emanuele-naspetti",
+   "name": "Emanuele Naspetti",
+   "idFrom": "pack",
+   "seasons": {
+    "1992": [
+     "March"
+    ],
+    "1993": [
+     "Jordan"
+    ]
+   },
+   "first": 1992,
+   "last": 1993
+  },
+  {
+   "driverId": "giovanna-amati",
+   "name": "Giovanna Amati",
+   "idFrom": "pack",
+   "seasons": {
+    "1992": [
+     "Brabham"
+    ]
+   },
+   "first": 1992,
+   "last": 1992
+  },
+  {
+   "driverId": "paul-belmondo",
+   "name": "Paul Belmondo",
+   "idFrom": "pack",
+   "seasons": {
+    "1992": [
+     "March"
+    ],
+    "1994": [
+     "Pacific"
+    ]
+   },
+   "first": 1992,
+   "last": 1994
+  },
+  {
+   "driverId": "perry-mccarthy",
+   "name": "Perry McCarthy",
+   "idFrom": "pack",
+   "seasons": {
+    "1992": [
+     "Andrea Moda"
+    ]
+   },
+   "first": 1992,
+   "last": 1992
+  },
+  {
+   "driverId": "ukyo-katayama",
+   "name": "Ukyo Katayama",
+   "idFrom": "pack",
+   "seasons": {
+    "1992": [
+     "Larrousse"
+    ],
+    "1993": [
+     "Tyrrell"
+    ],
+    "1994": [
+     "Tyrrell"
+    ],
+    "1995": [
+     "Tyrrell"
+    ],
+    "1996": [
+     "Tyrrell"
+    ],
+    "1997": [
+     "Minardi"
+    ]
+   },
+   "first": 1992,
+   "last": 1997
+  },
+  {
+   "driverId": "eddie-irvine",
+   "name": "Eddie Irvine",
+   "idFrom": "pack",
+   "seasons": {
+    "1993": [
+     "Jordan"
+    ],
+    "1994": [
+     "Jordan"
+    ],
+    "1995": [
+     "Jordan"
+    ],
+    "1996": [
+     "Ferrari"
+    ],
+    "1997": [
+     "Ferrari"
+    ],
+    "1998": [
+     "Ferrari"
+    ],
+    "1999": [
+     "Ferrari"
+    ],
+    "2000": [
+     "Jaguar"
+    ],
+    "2001": [
+     "Jaguar"
+    ],
+    "2002": [
+     "Jaguar"
+    ]
+   },
+   "first": 1993,
+   "last": 2002
+  },
+  {
+   "driverId": "jean-marc-gounon",
+   "name": "Jean-Marc Gounon",
+   "idFrom": "pack",
+   "seasons": {
+    "1993": [
+     "Minardi"
+    ],
+    "1994": [
+     "Simtek"
+    ]
+   },
+   "first": 1993,
+   "last": 1994
+  },
+  {
+   "driverId": "luca-badoer",
+   "name": "Luca Badoer",
+   "idFrom": "pack",
+   "seasons": {
+    "1993": [
+     "Lola"
+    ],
+    "1995": [
+     "Minardi"
+    ],
+    "1996": [
+     "Forti"
+    ],
+    "1999": [
+     "Minardi"
+    ],
+    "2009": [
+     "Ferrari"
+    ]
+   },
+   "first": 1993,
+   "last": 2009
+  },
+  {
+   "driverId": "marco-apicella",
+   "name": "Marco Apicella",
+   "idFrom": "pack",
+   "seasons": {
+    "1993": [
+     "Jordan"
+    ]
+   },
+   "first": 1993,
+   "last": 1993
+  },
+  {
+   "driverId": "michael-andretti",
+   "name": "Michael Andretti",
+   "idFrom": "pack",
+   "seasons": {
+    "1993": [
+     "McLaren"
+    ]
+   },
+   "first": 1993,
+   "last": 1993
+  },
+  {
+   "driverId": "pedro-lamy",
+   "name": "Pedro Lamy",
+   "idFrom": "pack",
+   "seasons": {
+    "1993": [
+     "Team Lotus"
+    ],
+    "1994": [
+     "Team Lotus"
+    ],
+    "1995": [
+     "Minardi"
+    ],
+    "1996": [
+     "Minardi"
+    ]
+   },
+   "first": 1993,
+   "last": 1996
+  },
+  {
+   "driverId": "rubens-barrichello",
+   "name": "Rubens Barrichello",
+   "idFrom": "pack",
+   "seasons": {
+    "1993": [
+     "Jordan"
+    ],
+    "1994": [
+     "Jordan"
+    ],
+    "1995": [
+     "Jordan"
+    ],
+    "1996": [
+     "Jordan"
+    ],
+    "1997": [
+     "Stewart"
+    ],
+    "1998": [
+     "Stewart"
+    ],
+    "1999": [
+     "Stewart"
+    ],
+    "2000": [
+     "Ferrari"
+    ],
+    "2001": [
+     "Ferrari"
+    ],
+    "2002": [
+     "Ferrari"
+    ],
+    "2003": [
+     "Ferrari"
+    ],
+    "2004": [
+     "Ferrari"
+    ],
+    "2005": [
+     "Ferrari"
+    ],
+    "2006": [
+     "Honda"
+    ],
+    "2007": [
+     "Honda"
+    ],
+    "2008": [
+     "Honda"
+    ],
+    "2009": [
+     "Brawn"
+    ],
+    "2010": [
+     "Williams"
+    ],
+    "2011": [
+     "Williams"
+    ]
+   },
+   "first": 1993,
+   "last": 2011
+  },
+  {
+   "driverId": "toshio-suzuki",
+   "name": "Toshio Suzuki",
+   "idFrom": "pack",
+   "seasons": {
+    "1993": [
+     "Larrousse"
+    ]
+   },
+   "first": 1993,
+   "last": 1993
+  },
+  {
+   "driverId": "andrea-montermini",
+   "name": "Andrea Montermini",
+   "idFrom": "pack",
+   "seasons": {
+    "1994": [
+     "Simtek"
+    ],
+    "1995": [
+     "Pacific"
+    ],
+    "1996": [
+     "Forti"
+    ]
+   },
+   "first": 1994,
+   "last": 1996
+  },
+  {
+   "driverId": "david-coulthard",
+   "name": "David Coulthard",
+   "idFrom": "pack",
+   "seasons": {
+    "1994": [
+     "Williams"
+    ],
+    "1995": [
+     "Williams"
+    ],
+    "1996": [
+     "McLaren"
+    ],
+    "1997": [
+     "McLaren"
+    ],
+    "1998": [
+     "McLaren"
+    ],
+    "1999": [
+     "McLaren"
+    ],
+    "2000": [
+     "McLaren"
+    ],
+    "2001": [
+     "McLaren"
+    ],
+    "2002": [
+     "McLaren"
+    ],
+    "2003": [
+     "McLaren"
+    ],
+    "2004": [
+     "McLaren"
+    ],
+    "2005": [
+     "Red Bull"
+    ],
+    "2006": [
+     "Red Bull"
+    ],
+    "2007": [
+     "Red Bull"
+    ],
+    "2008": [
+     "Red Bull"
+    ]
+   },
+   "first": 1994,
+   "last": 2008
+  },
+  {
+   "driverId": "domenico-schiattarella",
+   "name": "Domenico Schiattarella",
+   "idFrom": "pack",
+   "seasons": {
+    "1994": [
+     "Simtek"
+    ],
+    "1995": [
+     "Simtek"
+    ]
+   },
+   "first": 1994,
+   "last": 1995
+  },
+  {
+   "driverId": "franck-lagorce",
+   "name": "Franck Lagorce",
+   "idFrom": "pack",
+   "seasons": {
+    "1994": [
+     "Ligier"
+    ]
+   },
+   "first": 1994,
+   "last": 1994
+  },
+  {
+   "driverId": "heinz-harald-frentzen",
+   "name": "Heinz-Harald Frentzen",
+   "idFrom": "pack",
+   "seasons": {
+    "1994": [
+     "Sauber"
+    ],
+    "1995": [
+     "Sauber"
+    ],
+    "1996": [
+     "Sauber"
+    ],
+    "1997": [
+     "Williams"
+    ],
+    "1998": [
+     "Williams"
+    ],
+    "1999": [
+     "Jordan"
+    ],
+    "2000": [
+     "Jordan"
+    ],
+    "2001": [
+     "Jordan",
+     "Prost"
+    ],
+    "2002": [
+     "Sauber",
+     "Arrows"
+    ],
+    "2003": [
+     "Sauber"
+    ]
+   },
+   "first": 1994,
+   "last": 2003
+  },
+  {
+   "driverId": "hideki-noda",
+   "name": "Hideki Noda",
+   "idFrom": "pack",
+   "seasons": {
+    "1994": [
+     "Larrousse"
+    ]
+   },
+   "first": 1994,
+   "last": 1994
+  },
+  {
+   "driverId": "jean-denis-deletraz",
+   "name": "Jean-Denis Délétraz",
+   "idFrom": "pack",
+   "seasons": {
+    "1994": [
+     "Larrousse"
+    ],
+    "1995": [
+     "Pacific"
+    ]
+   },
+   "first": 1994,
+   "last": 1995
+  },
+  {
+   "driverId": "jos-verstappen",
+   "name": "Jos Verstappen",
+   "idFrom": "pack",
+   "seasons": {
+    "1994": [
+     "Benetton"
+    ],
+    "1995": [
+     "Simtek"
+    ],
+    "1996": [
+     "Footwork"
+    ],
+    "1997": [
+     "Tyrrell"
+    ],
+    "1998": [
+     "Stewart"
+    ],
+    "2000": [
+     "Arrows"
+    ],
+    "2001": [
+     "Arrows"
+    ],
+    "2003": [
+     "Minardi"
+    ]
+   },
+   "first": 1994,
+   "last": 2003
+  },
+  {
+   "driverId": "mika-salo",
+   "name": "Mika Salo",
+   "idFrom": "pack",
+   "seasons": {
+    "1994": [
+     "Team Lotus"
+    ],
+    "1995": [
+     "Tyrrell"
+    ],
+    "1996": [
+     "Tyrrell"
+    ],
+    "1997": [
+     "Tyrrell"
+    ],
+    "1998": [
+     "Arrows"
+    ],
+    "1999": [
+     "BAR",
+     "Ferrari"
+    ],
+    "2000": [
+     "Sauber"
+    ],
+    "2002": [
+     "Toyota"
+    ]
+   },
+   "first": 1994,
+   "last": 2002
+  },
+  {
+   "driverId": "olivier-beretta",
+   "name": "Olivier Beretta",
+   "idFrom": "pack",
+   "seasons": {
+    "1994": [
+     "Larrousse"
+    ]
+   },
+   "first": 1994,
+   "last": 1994
+  },
+  {
+   "driverId": "olivier-panis",
+   "name": "Olivier Panis",
+   "idFrom": "pack",
+   "seasons": {
+    "1994": [
+     "Ligier"
+    ],
+    "1995": [
+     "Ligier"
+    ],
+    "1996": [
+     "Ligier"
+    ],
+    "1997": [
+     "Prost"
+    ],
+    "1998": [
+     "Prost"
+    ],
+    "1999": [
+     "Prost"
+    ],
+    "2001": [
+     "BAR"
+    ],
+    "2002": [
+     "BAR"
+    ],
+    "2003": [
+     "Toyota"
+    ],
+    "2004": [
+     "Toyota"
+    ]
+   },
+   "first": 1994,
+   "last": 2004
+  },
+  {
+   "driverId": "philippe-adams",
+   "name": "Philippe Adams",
+   "idFrom": "pack",
+   "seasons": {
+    "1994": [
+     "Team Lotus"
+    ]
+   },
+   "first": 1994,
+   "last": 1994
+  },
+  {
+   "driverId": "roland-ratzenberger",
+   "name": "Roland Ratzenberger",
+   "idFrom": "pack",
+   "seasons": {
+    "1994": [
+     "Simtek"
+    ]
+   },
+   "first": 1994,
+   "last": 1994
+  },
+  {
+   "driverId": "taki-inoue",
+   "name": "Taki Inoue",
+   "idFrom": "pack",
+   "seasons": {
+    "1994": [
+     "Simtek"
+    ],
+    "1995": [
+     "Footwork"
+    ]
+   },
+   "first": 1994,
+   "last": 1995
+  },
+  {
+   "driverId": "giovanni-lavaggi",
+   "name": "Giovanni Lavaggi",
+   "idFrom": "pack",
+   "seasons": {
+    "1995": [
+     "Pacific"
+    ],
+    "1996": [
+     "Minardi"
+    ]
+   },
+   "first": 1995,
+   "last": 1996
+  },
+  {
+   "driverId": "jan-magnussen",
+   "name": "Jan Magnussen",
+   "idFrom": "pack",
+   "seasons": {
+    "1995": [
+     "McLaren"
+    ],
+    "1997": [
+     "Stewart"
+    ],
+    "1998": [
+     "Stewart"
+    ]
+   },
+   "first": 1995,
+   "last": 1998
+  },
+  {
+   "driverId": "jean-christophe-boullion",
+   "name": "Jean-Christophe Boullion",
+   "idFrom": "pack",
+   "seasons": {
+    "1995": [
+     "Sauber"
+    ]
+   },
+   "first": 1995,
+   "last": 1995
+  },
+  {
+   "driverId": "massimiliano-papis",
+   "name": "Massimiliano Papis",
+   "idFrom": "slug",
+   "seasons": {
+    "1995": [
+     "Footwork"
+    ]
+   },
+   "first": 1995,
+   "last": 1995
+  },
+  {
+   "driverId": "pedro-diniz",
+   "name": "Pedro Diniz",
+   "idFrom": "pack",
+   "seasons": {
+    "1995": [
+     "Forti"
+    ],
+    "1996": [
+     "Ligier"
+    ],
+    "1997": [
+     "Arrows"
+    ],
+    "1998": [
+     "Arrows"
+    ],
+    "1999": [
+     "Sauber"
+    ],
+    "2000": [
+     "Sauber"
+    ]
+   },
+   "first": 1995,
+   "last": 2000
+  },
+  {
+   "driverId": "giancarlo-fisichella",
+   "name": "Giancarlo Fisichella",
+   "idFrom": "pack",
+   "seasons": {
+    "1996": [
+     "Minardi"
+    ],
+    "1997": [
+     "Jordan"
+    ],
+    "1998": [
+     "Benetton"
+    ],
+    "1999": [
+     "Benetton"
+    ],
+    "2000": [
+     "Benetton"
+    ],
+    "2001": [
+     "Benetton"
+    ],
+    "2002": [
+     "Jordan"
+    ],
+    "2003": [
+     "Jordan"
+    ],
+    "2004": [
+     "Sauber"
+    ],
+    "2005": [
+     "Renault"
+    ],
+    "2006": [
+     "Renault"
+    ],
+    "2007": [
+     "Renault"
+    ],
+    "2008": [
+     "Force India"
+    ],
+    "2009": [
+     "Ferrari",
+     "Force India"
+    ]
+   },
+   "first": 1996,
+   "last": 2009
+  },
+  {
+   "driverId": "jacques-villeneuve",
+   "name": "Jacques Villeneuve",
+   "idFrom": "pack",
+   "seasons": {
+    "1996": [
+     "Williams"
+    ],
+    "1997": [
+     "Williams"
+    ],
+    "1998": [
+     "Williams"
+    ],
+    "1999": [
+     "BAR"
+    ],
+    "2000": [
+     "BAR"
+    ],
+    "2001": [
+     "BAR"
+    ],
+    "2002": [
+     "BAR"
+    ],
+    "2003": [
+     "BAR"
+    ],
+    "2004": [
+     "Renault"
+    ],
+    "2005": [
+     "Sauber"
+    ],
+    "2006": [
+     "BMW Sauber"
+    ]
+   },
+   "first": 1996,
+   "last": 2006
+  },
+  {
+   "driverId": "ricardo-rosset",
+   "name": "Ricardo Rosset",
+   "idFrom": "pack",
+   "seasons": {
+    "1996": [
+     "Footwork"
+    ],
+    "1997": [
+     "Lola"
+    ],
+    "1998": [
+     "Tyrrell"
+    ]
+   },
+   "first": 1996,
+   "last": 1998
+  },
+  {
+   "driverId": "tarso-marques",
+   "name": "Tarso Marques",
+   "idFrom": "pack",
+   "seasons": {
+    "1996": [
+     "Minardi"
+    ],
+    "1997": [
+     "Minardi"
+    ],
+    "2001": [
+     "Minardi"
+    ]
+   },
+   "first": 1996,
+   "last": 2001
+  },
+  {
+   "driverId": "alexander-wurz",
+   "name": "Alexander Wurz",
+   "idFrom": "pack",
+   "seasons": {
+    "1997": [
+     "Benetton"
+    ],
+    "1998": [
+     "Benetton"
+    ],
+    "1999": [
+     "Benetton"
+    ],
+    "2000": [
+     "Benetton"
+    ],
+    "2005": [
+     "McLaren"
+    ],
+    "2007": [
+     "Williams"
+    ]
+   },
+   "first": 1997,
+   "last": 2007
+  },
+  {
+   "driverId": "jarno-trulli",
+   "name": "Jarno Trulli",
+   "idFrom": "pack",
+   "seasons": {
+    "1997": [
+     "Minardi",
+     "Prost"
+    ],
+    "1998": [
+     "Prost"
+    ],
+    "1999": [
+     "Prost"
+    ],
+    "2000": [
+     "Jordan"
+    ],
+    "2001": [
+     "Jordan"
+    ],
+    "2002": [
+     "Renault"
+    ],
+    "2003": [
+     "Renault"
+    ],
+    "2004": [
+     "Renault",
+     "Toyota"
+    ],
+    "2005": [
+     "Toyota"
+    ],
+    "2006": [
+     "Toyota"
+    ],
+    "2007": [
+     "Toyota"
+    ],
+    "2008": [
+     "Toyota"
+    ],
+    "2009": [
+     "Toyota"
+    ],
+    "2010": [
+     "Lotus"
+    ],
+    "2011": [
+     "Lotus"
+    ]
+   },
+   "first": 1997,
+   "last": 2011
+  },
+  {
+   "driverId": "norberto-fontana",
+   "name": "Norberto Fontana",
+   "idFrom": "pack",
+   "seasons": {
+    "1997": [
+     "Sauber"
+    ]
+   },
+   "first": 1997,
+   "last": 1997
+  },
+  {
+   "driverId": "ralf-schumacher",
+   "name": "Ralf Schumacher",
+   "idFrom": "pack",
+   "seasons": {
+    "1997": [
+     "Jordan"
+    ],
+    "1998": [
+     "Jordan"
+    ],
+    "1999": [
+     "Williams"
+    ],
+    "2000": [
+     "Williams"
+    ],
+    "2001": [
+     "Williams"
+    ],
+    "2002": [
+     "Williams"
+    ],
+    "2003": [
+     "Williams"
+    ],
+    "2004": [
+     "Williams"
+    ],
+    "2005": [
+     "Toyota"
+    ],
+    "2006": [
+     "Toyota"
+    ],
+    "2007": [
+     "Toyota"
+    ]
+   },
+   "first": 1997,
+   "last": 2007
+  },
+  {
+   "driverId": "shinji-nakano",
+   "name": "Shinji Nakano",
+   "idFrom": "pack",
+   "seasons": {
+    "1997": [
+     "Prost"
+    ],
+    "1998": [
+     "Minardi"
+    ]
+   },
+   "first": 1997,
+   "last": 1998
+  },
+  {
+   "driverId": "vincenzo-sospiri",
+   "name": "Vincenzo Sospiri",
+   "idFrom": "pack",
+   "seasons": {
+    "1997": [
+     "Lola"
+    ]
+   },
+   "first": 1997,
+   "last": 1997
+  },
+  {
+   "driverId": "esteban-tuero",
+   "name": "Esteban Tuero",
+   "idFrom": "pack",
+   "seasons": {
+    "1998": [
+     "Minardi"
+    ]
+   },
+   "first": 1998,
+   "last": 1998
+  },
+  {
+   "driverId": "toranosuke-takagi",
+   "name": "Toranosuke Takagi",
+   "idFrom": "pack",
+   "seasons": {
+    "1998": [
+     "Tyrrell"
+    ],
+    "1999": [
+     "Arrows"
+    ]
+   },
+   "first": 1998,
+   "last": 1999
+  },
+  {
+   "driverId": "marc-gene",
+   "name": "Marc Gené",
+   "idFrom": "pack",
+   "seasons": {
+    "1999": [
+     "Minardi"
+    ],
+    "2000": [
+     "Minardi"
+    ],
+    "2003": [
+     "Williams"
+    ],
+    "2004": [
+     "Williams"
+    ]
+   },
+   "first": 1999,
+   "last": 2004
+  },
+  {
+   "driverId": "pedro-de-la-rosa",
+   "name": "Pedro de la Rosa",
+   "idFrom": "pack",
+   "seasons": {
+    "1999": [
+     "Arrows"
+    ],
+    "2000": [
+     "Arrows"
+    ],
+    "2001": [
+     "Jaguar"
+    ],
+    "2002": [
+     "Jaguar"
+    ],
+    "2005": [
+     "McLaren"
+    ],
+    "2006": [
+     "McLaren"
+    ],
+    "2010": [
+     "Sauber"
+    ],
+    "2011": [
+     "Sauber"
+    ],
+    "2012": [
+     "HRT"
+    ]
+   },
+   "first": 1999,
+   "last": 2012
+  },
+  {
+   "driverId": "ricardo-zonta",
+   "name": "Ricardo Zonta",
+   "idFrom": "pack",
+   "seasons": {
+    "1999": [
+     "BAR"
+    ],
+    "2000": [
+     "BAR"
+    ],
+    "2001": [
+     "Jordan"
+    ],
+    "2004": [
+     "Toyota"
+    ],
+    "2005": [
+     "Toyota"
+    ]
+   },
+   "first": 1999,
+   "last": 2005
+  },
+  {
+   "driverId": "stephane-sarrazin",
+   "name": "Stéphane Sarrazin",
+   "idFrom": "pack",
+   "seasons": {
+    "1999": [
+     "Minardi"
+    ]
+   },
+   "first": 1999,
+   "last": 1999
+  },
+  {
+   "driverId": "gaston-mazzacane",
+   "name": "Gastón Mazzacane",
+   "idFrom": "pack",
+   "seasons": {
+    "2000": [
+     "Minardi"
+    ],
+    "2001": [
+     "Prost"
+    ]
+   },
+   "first": 2000,
+   "last": 2001
+  },
+  {
+   "driverId": "jenson-button",
+   "name": "Jenson Button",
+   "idFrom": "pack",
+   "seasons": {
+    "2000": [
+     "Williams"
+    ],
+    "2001": [
+     "Benetton"
+    ],
+    "2002": [
+     "Renault"
+    ],
+    "2003": [
+     "BAR"
+    ],
+    "2004": [
+     "BAR"
+    ],
+    "2005": [
+     "BAR"
+    ],
+    "2006": [
+     "Honda"
+    ],
+    "2007": [
+     "Honda"
+    ],
+    "2008": [
+     "Honda"
+    ],
+    "2009": [
+     "Brawn"
+    ],
+    "2010": [
+     "McLaren"
+    ],
+    "2011": [
+     "McLaren"
+    ],
+    "2012": [
+     "McLaren"
+    ],
+    "2013": [
+     "McLaren"
+    ],
+    "2014": [
+     "McLaren"
+    ],
+    "2015": [
+     "McLaren"
+    ],
+    "2016": [
+     "McLaren"
+    ],
+    "2017": [
+     "McLaren"
+    ]
+   },
+   "first": 2000,
+   "last": 2017
+  },
+  {
+   "driverId": "luciano-burti",
+   "name": "Luciano Burti",
+   "idFrom": "pack",
+   "seasons": {
+    "2000": [
+     "Jaguar"
+    ],
+    "2001": [
+     "Jaguar",
+     "Prost"
+    ]
+   },
+   "first": 2000,
+   "last": 2001
+  },
+  {
+   "driverId": "nick-heidfeld",
+   "name": "Nick Heidfeld",
+   "idFrom": "pack",
+   "seasons": {
+    "2000": [
+     "Prost"
+    ],
+    "2001": [
+     "Sauber"
+    ],
+    "2002": [
+     "Sauber"
+    ],
+    "2003": [
+     "Sauber"
+    ],
+    "2004": [
+     "Jordan"
+    ],
+    "2005": [
+     "Williams"
+    ],
+    "2006": [
+     "BMW Sauber"
+    ],
+    "2007": [
+     "BMW Sauber"
+    ],
+    "2008": [
+     "BMW Sauber"
+    ],
+    "2009": [
+     "BMW Sauber"
+    ],
+    "2010": [
+     "Sauber"
+    ],
+    "2011": [
+     "Renault"
+    ]
+   },
+   "first": 2000,
+   "last": 2011
+  },
+  {
+   "driverId": "alex-yoong",
+   "name": "Alex Yoong",
+   "idFrom": "pack",
+   "seasons": {
+    "2001": [
+     "Minardi"
+    ],
+    "2002": [
+     "Minardi"
+    ]
+   },
+   "first": 2001,
+   "last": 2002
+  },
+  {
+   "driverId": "enrique-bernoldi",
+   "name": "Enrique Bernoldi",
+   "idFrom": "pack",
+   "seasons": {
+    "2001": [
+     "Arrows"
+    ],
+    "2002": [
+     "Arrows"
+    ]
+   },
+   "first": 2001,
+   "last": 2002
+  },
+  {
+   "driverId": "fernando-alonso",
+   "name": "Fernando Alonso",
+   "idFrom": "pack",
+   "seasons": {
+    "2001": [
+     "Minardi"
+    ],
+    "2003": [
+     "Renault"
+    ],
+    "2004": [
+     "Renault"
+    ],
+    "2005": [
+     "Renault"
+    ],
+    "2006": [
+     "Renault"
+    ],
+    "2007": [
+     "McLaren"
+    ],
+    "2008": [
+     "Renault"
+    ],
+    "2009": [
+     "Renault"
+    ],
+    "2010": [
+     "Ferrari"
+    ],
+    "2011": [
+     "Ferrari"
+    ],
+    "2012": [
+     "Ferrari"
+    ],
+    "2013": [
+     "Ferrari"
+    ],
+    "2014": [
+     "Ferrari"
+    ],
+    "2015": [
+     "McLaren"
+    ],
+    "2016": [
+     "McLaren"
+    ],
+    "2017": [
+     "McLaren"
+    ],
+    "2018": [
+     "McLaren"
+    ],
+    "2021": [
+     "Alpine F1 Team"
+    ],
+    "2022": [
+     "Alpine F1 Team"
+    ],
+    "2023": [
+     "Aston Martin"
+    ],
+    "2024": [
+     "Aston Martin"
+    ],
+    "2025": [
+     "Aston Martin"
+    ],
+    "2026": []
+   },
+   "first": 2001,
+   "last": 2026
+  },
+  {
+   "driverId": "juan-pablo-montoya",
+   "name": "Juan Pablo Montoya",
+   "idFrom": "pack",
+   "seasons": {
+    "2001": [
+     "Williams"
+    ],
+    "2002": [
+     "Williams"
+    ],
+    "2003": [
+     "Williams"
+    ],
+    "2004": [
+     "Williams"
+    ],
+    "2005": [
+     "McLaren"
+    ],
+    "2006": [
+     "McLaren"
+    ]
+   },
+   "first": 2001,
+   "last": 2006
+  },
+  {
+   "driverId": "kimi-raikkonen",
+   "name": "Kimi Räikkönen",
+   "idFrom": "pack",
+   "seasons": {
+    "2001": [
+     "Sauber"
+    ],
+    "2002": [
+     "McLaren"
+    ],
+    "2003": [
+     "McLaren"
+    ],
+    "2004": [
+     "McLaren"
+    ],
+    "2005": [
+     "McLaren"
+    ],
+    "2006": [
+     "McLaren"
+    ],
+    "2007": [
+     "Ferrari"
+    ],
+    "2008": [
+     "Ferrari"
+    ],
+    "2009": [
+     "Ferrari"
+    ],
+    "2012": [
+     "Lotus F1"
+    ],
+    "2013": [
+     "Lotus F1"
+    ],
+    "2014": [
+     "Ferrari"
+    ],
+    "2015": [
+     "Ferrari"
+    ],
+    "2016": [
+     "Ferrari"
+    ],
+    "2017": [
+     "Ferrari"
+    ],
+    "2018": [
+     "Ferrari"
+    ],
+    "2019": [
+     "Alfa Romeo"
+    ],
+    "2020": [
+     "Alfa Romeo"
+    ],
+    "2021": [
+     "Alfa Romeo"
+    ]
+   },
+   "first": 2001,
+   "last": 2021
+  },
+  {
+   "driverId": "tomas-enge",
+   "name": "Tomáš Enge",
+   "idFrom": "pack",
+   "seasons": {
+    "2001": [
+     "Prost"
+    ]
+   },
+   "first": 2001,
+   "last": 2001
+  },
+  {
+   "driverId": "allan-mcnish",
+   "name": "Allan McNish",
+   "idFrom": "pack",
+   "seasons": {
+    "2002": [
+     "Toyota"
+    ]
+   },
+   "first": 2002,
+   "last": 2002
+  },
+  {
+   "driverId": "anthony-davidson",
+   "name": "Anthony Davidson",
+   "idFrom": "pack",
+   "seasons": {
+    "2002": [
+     "Minardi"
+    ],
+    "2005": [
+     "BAR"
+    ],
+    "2007": [
+     "Super Aguri"
+    ],
+    "2008": [
+     "Super Aguri"
+    ]
+   },
+   "first": 2002,
+   "last": 2008
+  },
+  {
+   "driverId": "felipe-massa",
+   "name": "Felipe Massa",
+   "idFrom": "pack",
+   "seasons": {
+    "2002": [
+     "Sauber"
+    ],
+    "2004": [
+     "Sauber"
+    ],
+    "2005": [
+     "Sauber"
+    ],
+    "2006": [
+     "Ferrari"
+    ],
+    "2007": [
+     "Ferrari"
+    ],
+    "2008": [
+     "Ferrari"
+    ],
+    "2009": [
+     "Ferrari"
+    ],
+    "2010": [
+     "Ferrari"
+    ],
+    "2011": [
+     "Ferrari"
+    ],
+    "2012": [
+     "Ferrari"
+    ],
+    "2013": [
+     "Ferrari"
+    ],
+    "2014": [
+     "Williams"
+    ],
+    "2015": [
+     "Williams"
+    ],
+    "2016": [
+     "Williams"
+    ],
+    "2017": [
+     "Williams"
+    ]
+   },
+   "first": 2002,
+   "last": 2017
+  },
+  {
+   "driverId": "mark-webber",
+   "name": "Mark Webber",
+   "idFrom": "pack",
+   "seasons": {
+    "2002": [
+     "Minardi"
+    ],
+    "2003": [
+     "Jaguar"
+    ],
+    "2004": [
+     "Jaguar"
+    ],
+    "2005": [
+     "Williams"
+    ],
+    "2006": [
+     "Williams"
+    ],
+    "2007": [
+     "Red Bull"
+    ],
+    "2008": [
+     "Red Bull"
+    ],
+    "2009": [
+     "Red Bull"
+    ],
+    "2010": [
+     "Red Bull"
+    ],
+    "2011": [
+     "Red Bull"
+    ],
+    "2012": [
+     "Red Bull"
+    ],
+    "2013": [
+     "Red Bull"
+    ]
+   },
+   "first": 2002,
+   "last": 2013
+  },
+  {
+   "driverId": "takuma-sato",
+   "name": "Takuma Sato",
+   "idFrom": "pack",
+   "seasons": {
+    "2002": [
+     "Jordan"
+    ],
+    "2003": [
+     "BAR"
+    ],
+    "2004": [
+     "BAR"
+    ],
+    "2005": [
+     "BAR"
+    ],
+    "2006": [
+     "Super Aguri"
+    ],
+    "2007": [
+     "Super Aguri"
+    ],
+    "2008": [
+     "Super Aguri"
+    ]
+   },
+   "first": 2002,
+   "last": 2008
+  },
+  {
+   "driverId": "antonio-pizzonia",
+   "name": "Antônio Pizzonia",
+   "idFrom": "pack",
+   "seasons": {
+    "2003": [
+     "Jaguar"
+    ],
+    "2004": [
+     "Williams"
+    ],
+    "2005": [
+     "Williams"
+    ]
+   },
+   "first": 2003,
+   "last": 2005
+  },
+  {
+   "driverId": "cristiano-da-matta",
+   "name": "Cristiano da Matta",
+   "idFrom": "pack",
+   "seasons": {
+    "2003": [
+     "Toyota"
+    ],
+    "2004": [
+     "Toyota"
+    ]
+   },
+   "first": 2003,
+   "last": 2004
+  },
+  {
+   "driverId": "justin-wilson",
+   "name": "Justin Wilson",
+   "idFrom": "pack",
+   "seasons": {
+    "2003": [
+     "Jaguar",
+     "Minardi"
+    ]
+   },
+   "first": 2003,
+   "last": 2003
+  },
+  {
+   "driverId": "nicolas-kiesa",
+   "name": "Nicolas Kiesa",
+   "idFrom": "pack",
+   "seasons": {
+    "2003": [
+     "Minardi"
+    ]
+   },
+   "first": 2003,
+   "last": 2003
+  },
+  {
+   "driverId": "ralph-firman",
+   "name": "Ralph Firman",
+   "idFrom": "pack",
+   "seasons": {
+    "2003": [
+     "Jordan"
+    ]
+   },
+   "first": 2003,
+   "last": 2003
+  },
+  {
+   "driverId": "zsolt-baumgartner",
+   "name": "Zsolt Baumgartner",
+   "idFrom": "pack",
+   "seasons": {
+    "2003": [
+     "Jordan"
+    ],
+    "2004": [
+     "Minardi"
+    ]
+   },
+   "first": 2003,
+   "last": 2004
+  },
+  {
+   "driverId": "christian-klien",
+   "name": "Christian Klien",
+   "idFrom": "pack",
+   "seasons": {
+    "2004": [
+     "Jaguar"
+    ],
+    "2005": [
+     "Red Bull"
+    ],
+    "2006": [
+     "Red Bull"
+    ],
+    "2010": [
+     "HRT"
+    ]
+   },
+   "first": 2004,
+   "last": 2010
+  },
+  {
+   "driverId": "gianmaria-bruni",
+   "name": "Gianmaria Bruni",
+   "idFrom": "pack",
+   "seasons": {
+    "2004": [
+     "Minardi"
+    ]
+   },
+   "first": 2004,
+   "last": 2004
+  },
+  {
+   "driverId": "giorgio-pantano",
+   "name": "Giorgio Pantano",
+   "idFrom": "pack",
+   "seasons": {
+    "2004": [
+     "Jordan"
+    ]
+   },
+   "first": 2004,
+   "last": 2004
+  },
+  {
+   "driverId": "timo-glock",
+   "name": "Timo Glock",
+   "idFrom": "pack",
+   "seasons": {
+    "2004": [
+     "Jordan"
+    ],
+    "2008": [
+     "Toyota"
+    ],
+    "2009": [
+     "Toyota"
+    ],
+    "2010": [
+     "Virgin"
+    ],
+    "2011": [
+     "Virgin"
+    ],
+    "2012": [
+     "Marussia"
+    ]
+   },
+   "first": 2004,
+   "last": 2012
+  },
+  {
+   "driverId": "christijan-albers",
+   "name": "Christijan Albers",
+   "idFrom": "pack",
+   "seasons": {
+    "2005": [
+     "Minardi"
+    ],
+    "2006": [
+     "MF1",
+     "Spyker MF1"
+    ],
+    "2007": [
+     "Spyker"
+    ]
+   },
+   "first": 2005,
+   "last": 2007
+  },
+  {
+   "driverId": "narain-karthikeyan",
+   "name": "Narain Karthikeyan",
+   "idFrom": "pack",
+   "seasons": {
+    "2005": [
+     "Jordan"
+    ],
+    "2011": [
+     "HRT"
+    ],
+    "2012": [
+     "HRT"
+    ]
+   },
+   "first": 2005,
+   "last": 2012
+  },
+  {
+   "driverId": "patrick-friesacher",
+   "name": "Patrick Friesacher",
+   "idFrom": "pack",
+   "seasons": {
+    "2005": [
+     "Minardi"
+    ]
+   },
+   "first": 2005,
+   "last": 2005
+  },
+  {
+   "driverId": "robert-doornbos",
+   "name": "Robert Doornbos",
+   "idFrom": "pack",
+   "seasons": {
+    "2005": [
+     "Minardi"
+    ],
+    "2006": [
+     "Red Bull"
+    ]
+   },
+   "first": 2005,
+   "last": 2006
+  },
+  {
+   "driverId": "tiago-monteiro",
+   "name": "Tiago Monteiro",
+   "idFrom": "pack",
+   "seasons": {
+    "2005": [
+     "Jordan"
+    ],
+    "2006": [
+     "MF1",
+     "Spyker MF1"
+    ]
+   },
+   "first": 2005,
+   "last": 2006
+  },
+  {
+   "driverId": "vitantonio-liuzzi",
+   "name": "Vitantonio Liuzzi",
+   "idFrom": "pack",
+   "seasons": {
+    "2005": [
+     "Red Bull"
+    ],
+    "2006": [
+     "Toro Rosso"
+    ],
+    "2007": [
+     "Toro Rosso"
+    ],
+    "2009": [
+     "Force India"
+    ],
+    "2010": [
+     "Force India"
+    ],
+    "2011": [
+     "HRT"
+    ]
+   },
+   "first": 2005,
+   "last": 2011
+  },
+  {
+   "driverId": "franck-montagny",
+   "name": "Franck Montagny",
+   "idFrom": "pack",
+   "seasons": {
+    "2006": [
+     "Super Aguri"
+    ]
+   },
+   "first": 2006,
+   "last": 2006
+  },
+  {
+   "driverId": "nico-rosberg",
+   "name": "Nico Rosberg",
+   "idFrom": "pack",
+   "seasons": {
+    "2006": [
+     "Williams"
+    ],
+    "2007": [
+     "Williams"
+    ],
+    "2008": [
+     "Williams"
+    ],
+    "2009": [
+     "Williams"
+    ],
+    "2010": [
+     "Mercedes"
+    ],
+    "2011": [
+     "Mercedes"
+    ],
+    "2012": [
+     "Mercedes"
+    ],
+    "2013": [
+     "Mercedes"
+    ],
+    "2014": [
+     "Mercedes"
+    ],
+    "2015": [
+     "Mercedes"
+    ],
+    "2016": [
+     "Mercedes"
+    ]
+   },
+   "first": 2006,
+   "last": 2016
+  },
+  {
+   "driverId": "robert-kubica",
+   "name": "Robert Kubica",
+   "idFrom": "pack",
+   "seasons": {
+    "2006": [
+     "BMW Sauber"
+    ],
+    "2007": [
+     "BMW Sauber"
+    ],
+    "2008": [
+     "BMW Sauber"
+    ],
+    "2009": [
+     "BMW Sauber"
+    ],
+    "2010": [
+     "Renault"
+    ],
+    "2019": [
+     "Williams"
+    ],
+    "2021": [
+     "Alfa Romeo"
+    ]
+   },
+   "first": 2006,
+   "last": 2021
+  },
+  {
+   "driverId": "sakon-yamamoto",
+   "name": "Sakon Yamamoto",
+   "idFrom": "pack",
+   "seasons": {
+    "2006": [
+     "Super Aguri"
+    ],
+    "2007": [
+     "Spyker"
+    ],
+    "2010": [
+     "HRT"
+    ]
+   },
+   "first": 2006,
+   "last": 2010
+  },
+  {
+   "driverId": "scott-speed",
+   "name": "Scott Speed",
+   "idFrom": "pack",
+   "seasons": {
+    "2006": [
+     "Toro Rosso"
+    ],
+    "2007": [
+     "Toro Rosso"
+    ]
+   },
+   "first": 2006,
+   "last": 2007
+  },
+  {
+   "driverId": "yuji-ide",
+   "name": "Yuji Ide",
+   "idFrom": "pack",
+   "seasons": {
+    "2006": [
+     "Super Aguri"
+    ]
+   },
+   "first": 2006,
+   "last": 2006
+  },
+  {
+   "driverId": "adrian-sutil",
+   "name": "Adrian Sutil",
+   "idFrom": "pack",
+   "seasons": {
+    "2007": [
+     "Spyker"
+    ],
+    "2008": [
+     "Force India"
+    ],
+    "2009": [
+     "Force India"
+    ],
+    "2010": [
+     "Force India"
+    ],
+    "2011": [
+     "Force India"
+    ],
+    "2013": [
+     "Force India"
+    ],
+    "2014": [
+     "Sauber"
+    ]
+   },
+   "first": 2007,
+   "last": 2014
+  },
+  {
+   "driverId": "heikki-kovalainen",
+   "name": "Heikki Kovalainen",
+   "idFrom": "pack",
+   "seasons": {
+    "2007": [
+     "Renault"
+    ],
+    "2008": [
+     "McLaren"
+    ],
+    "2009": [
+     "McLaren"
+    ],
+    "2010": [
+     "Lotus"
+    ],
+    "2011": [
+     "Lotus"
+    ],
+    "2012": [
+     "Caterham"
+    ],
+    "2013": [
+     "Lotus F1"
+    ]
+   },
+   "first": 2007,
+   "last": 2013
+  },
+  {
+   "driverId": "kazuki-nakajima",
+   "name": "Kazuki Nakajima",
+   "idFrom": "pack",
+   "seasons": {
+    "2007": [
+     "Williams"
+    ],
+    "2008": [
+     "Williams"
+    ],
+    "2009": [
+     "Williams"
+    ]
+   },
+   "first": 2007,
+   "last": 2009
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "idFrom": "pack",
+   "seasons": {
+    "2007": [
+     "McLaren"
+    ],
+    "2008": [
+     "McLaren"
+    ],
+    "2009": [
+     "McLaren"
+    ],
+    "2010": [
+     "McLaren"
+    ],
+    "2011": [
+     "McLaren"
+    ],
+    "2012": [
+     "McLaren"
+    ],
+    "2013": [
+     "Mercedes"
+    ],
+    "2014": [
+     "Mercedes"
+    ],
+    "2015": [
+     "Mercedes"
+    ],
+    "2016": [
+     "Mercedes"
+    ],
+    "2017": [
+     "Mercedes"
+    ],
+    "2018": [
+     "Mercedes"
+    ],
+    "2019": [
+     "Mercedes"
+    ],
+    "2020": [
+     "Mercedes"
+    ],
+    "2021": [
+     "Mercedes"
+    ],
+    "2022": [
+     "Mercedes"
+    ],
+    "2023": [
+     "Mercedes"
+    ],
+    "2024": [
+     "Mercedes"
+    ],
+    "2025": [
+     "Ferrari"
+    ],
+    "2026": []
+   },
+   "first": 2007,
+   "last": 2026
+  },
+  {
+   "driverId": "markus-winkelhock",
+   "name": "Markus Winkelhock",
+   "idFrom": "pack",
+   "seasons": {
+    "2007": [
+     "Spyker"
+    ]
+   },
+   "first": 2007,
+   "last": 2007
+  },
+  {
+   "driverId": "sebastian-vettel",
+   "name": "Sebastian Vettel",
+   "idFrom": "pack",
+   "seasons": {
+    "2007": [
+     "BMW Sauber",
+     "Toro Rosso"
+    ],
+    "2008": [
+     "Toro Rosso"
+    ],
+    "2009": [
+     "Red Bull"
+    ],
+    "2010": [
+     "Red Bull"
+    ],
+    "2011": [
+     "Red Bull"
+    ],
+    "2012": [
+     "Red Bull"
+    ],
+    "2013": [
+     "Red Bull"
+    ],
+    "2014": [
+     "Red Bull"
+    ],
+    "2015": [
+     "Ferrari"
+    ],
+    "2016": [
+     "Ferrari"
+    ],
+    "2017": [
+     "Ferrari"
+    ],
+    "2018": [
+     "Ferrari"
+    ],
+    "2019": [
+     "Ferrari"
+    ],
+    "2020": [
+     "Ferrari"
+    ],
+    "2021": [
+     "Aston Martin"
+    ],
+    "2022": [
+     "Aston Martin"
+    ]
+   },
+   "first": 2007,
+   "last": 2022
+  },
+  {
+   "driverId": "nelson-piquet-jr",
+   "name": "Nelson Piquet Jr.",
+   "idFrom": "pack",
+   "seasons": {
+    "2008": [
+     "Renault"
+    ],
+    "2009": [
+     "Renault"
+    ]
+   },
+   "first": 2008,
+   "last": 2009
+  },
+  {
+   "driverId": "sebastien-bourdais",
+   "name": "Sébastien Bourdais",
+   "idFrom": "pack",
+   "seasons": {
+    "2008": [
+     "Toro Rosso"
+    ],
+    "2009": [
+     "Toro Rosso"
+    ]
+   },
+   "first": 2008,
+   "last": 2009
+  },
+  {
+   "driverId": "jaime-alguersuari",
+   "name": "Jaime Alguersuari",
+   "idFrom": "pack",
+   "seasons": {
+    "2009": [
+     "Toro Rosso"
+    ],
+    "2010": [
+     "Toro Rosso"
+    ],
+    "2011": [
+     "Toro Rosso"
+    ]
+   },
+   "first": 2009,
+   "last": 2011
+  },
+  {
+   "driverId": "kamui-kobayashi",
+   "name": "Kamui Kobayashi",
+   "idFrom": "pack",
+   "seasons": {
+    "2009": [
+     "Toyota"
+    ],
+    "2010": [
+     "Sauber"
+    ],
+    "2011": [
+     "Sauber"
+    ],
+    "2012": [
+     "Sauber"
+    ],
+    "2014": [
+     "Caterham"
+    ]
+   },
+   "first": 2009,
+   "last": 2014
+  },
+  {
+   "driverId": "romain-grosjean",
+   "name": "Romain Grosjean",
+   "idFrom": "pack",
+   "seasons": {
+    "2009": [
+     "Renault"
+    ],
+    "2012": [
+     "Lotus F1"
+    ],
+    "2013": [
+     "Lotus F1"
+    ],
+    "2014": [
+     "Lotus F1"
+    ],
+    "2015": [
+     "Lotus F1"
+    ],
+    "2016": [
+     "Haas F1 Team"
+    ],
+    "2017": [
+     "Haas F1 Team"
+    ],
+    "2018": [
+     "Haas F1 Team"
+    ],
+    "2019": [
+     "Haas F1 Team"
+    ],
+    "2020": [
+     "Haas F1 Team"
+    ]
+   },
+   "first": 2009,
+   "last": 2020
+  },
+  {
+   "driverId": "sebastien-buemi",
+   "name": "Sébastien Buemi",
+   "idFrom": "pack",
+   "seasons": {
+    "2009": [
+     "Toro Rosso"
+    ],
+    "2010": [
+     "Toro Rosso"
+    ],
+    "2011": [
+     "Toro Rosso"
+    ]
+   },
+   "first": 2009,
+   "last": 2011
+  },
+  {
+   "driverId": "bruno-senna",
+   "name": "Bruno Senna",
+   "idFrom": "pack",
+   "seasons": {
+    "2010": [
+     "HRT"
+    ],
+    "2011": [
+     "Renault"
+    ],
+    "2012": [
+     "Williams"
+    ]
+   },
+   "first": 2010,
+   "last": 2012
+  },
+  {
+   "driverId": "karun-chandhok",
+   "name": "Karun Chandhok",
+   "idFrom": "pack",
+   "seasons": {
+    "2010": [
+     "HRT"
+    ],
+    "2011": [
+     "Lotus"
+    ]
+   },
+   "first": 2010,
+   "last": 2011
+  },
+  {
+   "driverId": "lucas-di-grassi",
+   "name": "Lucas di Grassi",
+   "idFrom": "pack",
+   "seasons": {
+    "2010": [
+     "Virgin"
+    ]
+   },
+   "first": 2010,
+   "last": 2010
+  },
+  {
+   "driverId": "nico-hulkenberg",
+   "name": "Nico Hülkenberg",
+   "idFrom": "pack",
+   "seasons": {
+    "2010": [
+     "Williams"
+    ],
+    "2012": [
+     "Force India"
+    ],
+    "2013": [
+     "Sauber"
+    ],
+    "2014": [
+     "Force India"
+    ],
+    "2015": [
+     "Force India"
+    ],
+    "2016": [
+     "Force India"
+    ],
+    "2017": [
+     "Renault"
+    ],
+    "2018": [
+     "Renault"
+    ],
+    "2019": [
+     "Renault"
+    ],
+    "2020": [
+     "Racing Point"
+    ],
+    "2022": [
+     "Aston Martin"
+    ],
+    "2023": [
+     "Haas F1 Team"
+    ],
+    "2024": [
+     "Haas F1 Team"
+    ],
+    "2025": [
+     "Sauber"
+    ],
+    "2026": []
+   },
+   "first": 2010,
+   "last": 2026
+  },
+  {
+   "driverId": "vitaly-petrov",
+   "name": "Vitaly Petrov",
+   "idFrom": "pack",
+   "seasons": {
+    "2010": [
+     "Renault"
+    ],
+    "2011": [
+     "Renault"
+    ],
+    "2012": [
+     "Caterham"
+    ]
+   },
+   "first": 2010,
+   "last": 2012
+  },
+  {
+   "driverId": "daniel-ricciardo",
+   "name": "Daniel Ricciardo",
+   "idFrom": "pack",
+   "seasons": {
+    "2011": [
+     "HRT"
+    ],
+    "2012": [
+     "Toro Rosso"
+    ],
+    "2013": [
+     "Toro Rosso"
+    ],
+    "2014": [
+     "Red Bull"
+    ],
+    "2015": [
+     "Red Bull"
+    ],
+    "2016": [
+     "Red Bull"
+    ],
+    "2017": [
+     "Red Bull"
+    ],
+    "2018": [
+     "Red Bull"
+    ],
+    "2019": [
+     "Renault"
+    ],
+    "2020": [
+     "Renault"
+    ],
+    "2021": [
+     "McLaren"
+    ],
+    "2022": [
+     "McLaren"
+    ],
+    "2023": [
+     "AlphaTauri"
+    ],
+    "2024": [
+     "RB F1 Team"
+    ]
+   },
+   "first": 2011,
+   "last": 2024
+  },
+  {
+   "driverId": "jerome-dambrosio",
+   "name": "Jérôme d'Ambrosio",
+   "idFrom": "pack",
+   "seasons": {
+    "2011": [
+     "Virgin"
+    ],
+    "2012": [
+     "Lotus F1"
+    ]
+   },
+   "first": 2011,
+   "last": 2012
+  },
+  {
+   "driverId": "pastor-maldonado",
+   "name": "Pastor Maldonado",
+   "idFrom": "pack",
+   "seasons": {
+    "2011": [
+     "Williams"
+    ],
+    "2012": [
+     "Williams"
+    ],
+    "2013": [
+     "Williams"
+    ],
+    "2014": [
+     "Lotus F1"
+    ],
+    "2015": [
+     "Lotus F1"
+    ]
+   },
+   "first": 2011,
+   "last": 2015
+  },
+  {
+   "driverId": "paul-di-resta",
+   "name": "Paul di Resta",
+   "idFrom": "pack",
+   "seasons": {
+    "2011": [
+     "Force India"
+    ],
+    "2012": [
+     "Force India"
+    ],
+    "2013": [
+     "Force India"
+    ],
+    "2017": [
+     "Williams"
+    ]
+   },
+   "first": 2011,
+   "last": 2017
+  },
+  {
+   "driverId": "sergio-perez",
+   "name": "Sergio Pérez",
+   "idFrom": "pack",
+   "seasons": {
+    "2011": [
+     "Sauber"
+    ],
+    "2012": [
+     "Sauber"
+    ],
+    "2013": [
+     "McLaren"
+    ],
+    "2014": [
+     "Force India"
+    ],
+    "2015": [
+     "Force India"
+    ],
+    "2016": [
+     "Force India"
+    ],
+    "2017": [
+     "Force India"
+    ],
+    "2018": [
+     "Force India"
+    ],
+    "2019": [
+     "Racing Point"
+    ],
+    "2020": [
+     "Racing Point"
+    ],
+    "2021": [
+     "Red Bull"
+    ],
+    "2022": [
+     "Red Bull"
+    ],
+    "2023": [
+     "Red Bull"
+    ],
+    "2024": [
+     "Red Bull"
+    ],
+    "2026": []
+   },
+   "first": 2011,
+   "last": 2026
+  },
+  {
+   "driverId": "charles-pic",
+   "name": "Charles Pic",
+   "idFrom": "pack",
+   "seasons": {
+    "2012": [
+     "Marussia"
+    ],
+    "2013": [
+     "Caterham"
+    ]
+   },
+   "first": 2012,
+   "last": 2013
+  },
+  {
+   "driverId": "jean-eric-vergne",
+   "name": "Jean-Éric Vergne",
+   "idFrom": "pack",
+   "seasons": {
+    "2012": [
+     "Toro Rosso"
+    ],
+    "2013": [
+     "Toro Rosso"
+    ],
+    "2014": [
+     "Toro Rosso"
+    ]
+   },
+   "first": 2012,
+   "last": 2014
+  },
+  {
+   "driverId": "esteban-gutierrez",
+   "name": "Esteban Gutiérrez",
+   "idFrom": "pack",
+   "seasons": {
+    "2013": [
+     "Sauber"
+    ],
+    "2014": [
+     "Sauber"
+    ],
+    "2016": [
+     "Haas F1 Team"
+    ]
+   },
+   "first": 2013,
+   "last": 2016
+  },
+  {
+   "driverId": "giedo-van-der-garde",
+   "name": "Giedo van der Garde",
+   "idFrom": "pack",
+   "seasons": {
+    "2013": [
+     "Caterham"
+    ]
+   },
+   "first": 2013,
+   "last": 2013
+  },
+  {
+   "driverId": "jules-bianchi",
+   "name": "Jules Bianchi",
+   "idFrom": "pack",
+   "seasons": {
+    "2013": [
+     "Marussia"
+    ],
+    "2014": [
+     "Marussia"
+    ]
+   },
+   "first": 2013,
+   "last": 2014
+  },
+  {
+   "driverId": "max-chilton",
+   "name": "Max Chilton",
+   "idFrom": "pack",
+   "seasons": {
+    "2013": [
+     "Marussia"
+    ],
+    "2014": [
+     "Marussia"
+    ]
+   },
+   "first": 2013,
+   "last": 2014
+  },
+  {
+   "driverId": "valtteri-bottas",
+   "name": "Valtteri Bottas",
+   "idFrom": "pack",
+   "seasons": {
+    "2013": [
+     "Williams"
+    ],
+    "2014": [
+     "Williams"
+    ],
+    "2015": [
+     "Williams"
+    ],
+    "2016": [
+     "Williams"
+    ],
+    "2017": [
+     "Mercedes"
+    ],
+    "2018": [
+     "Mercedes"
+    ],
+    "2019": [
+     "Mercedes"
+    ],
+    "2020": [
+     "Mercedes"
+    ],
+    "2021": [
+     "Mercedes"
+    ],
+    "2022": [
+     "Alfa Romeo"
+    ],
+    "2023": [
+     "Alfa Romeo"
+    ],
+    "2024": [
+     "Sauber"
+    ],
+    "2026": []
+   },
+   "first": 2013,
+   "last": 2026
+  },
+  {
+   "driverId": "andre-lotterer",
+   "name": "André Lotterer",
+   "idFrom": "pack",
+   "seasons": {
+    "2014": [
+     "Caterham"
+    ]
+   },
+   "first": 2014,
+   "last": 2014
+  },
+  {
+   "driverId": "daniil-kvyat",
+   "name": "Daniil Kvyat",
+   "idFrom": "pack",
+   "seasons": {
+    "2014": [
+     "Toro Rosso"
+    ],
+    "2015": [
+     "Red Bull"
+    ],
+    "2016": [
+     "Red Bull",
+     "Toro Rosso"
+    ],
+    "2017": [
+     "Toro Rosso"
+    ],
+    "2019": [
+     "Toro Rosso"
+    ],
+    "2020": [
+     "AlphaTauri"
+    ]
+   },
+   "first": 2014,
+   "last": 2020
+  },
+  {
+   "driverId": "kevin-magnussen",
+   "name": "Kevin Magnussen",
+   "idFrom": "pack",
+   "seasons": {
+    "2014": [
+     "McLaren"
+    ],
+    "2015": [
+     "McLaren"
+    ],
+    "2016": [
+     "Renault"
+    ],
+    "2017": [
+     "Haas F1 Team"
+    ],
+    "2018": [
+     "Haas F1 Team"
+    ],
+    "2019": [
+     "Haas F1 Team"
+    ],
+    "2020": [
+     "Haas F1 Team"
+    ],
+    "2022": [
+     "Haas F1 Team"
+    ],
+    "2023": [
+     "Haas F1 Team"
+    ],
+    "2024": [
+     "Haas F1 Team"
+    ]
+   },
+   "first": 2014,
+   "last": 2024
+  },
+  {
+   "driverId": "marcus-ericsson",
+   "name": "Marcus Ericsson",
+   "idFrom": "pack",
+   "seasons": {
+    "2014": [
+     "Caterham"
+    ],
+    "2015": [
+     "Sauber"
+    ],
+    "2016": [
+     "Sauber"
+    ],
+    "2017": [
+     "Sauber"
+    ],
+    "2018": [
+     "Sauber"
+    ]
+   },
+   "first": 2014,
+   "last": 2018
+  },
+  {
+   "driverId": "will-stevens",
+   "name": "Will Stevens",
+   "idFrom": "pack",
+   "seasons": {
+    "2014": [
+     "Caterham"
+    ],
+    "2015": [
+     "Manor Marussia"
+    ]
+   },
+   "first": 2014,
+   "last": 2015
+  },
+  {
+   "driverId": "alexander-rossi",
+   "name": "Alexander Rossi",
+   "idFrom": "slug",
+   "seasons": {
+    "2015": [
+     "Manor Marussia"
+    ]
+   },
+   "first": 2015,
+   "last": 2015
+  },
+  {
+   "driverId": "carlos-sainz",
+   "name": "Carlos Sainz",
+   "idFrom": "slug",
+   "seasons": {
+    "2015": [
+     "Toro Rosso"
+    ],
+    "2016": [
+     "Toro Rosso"
+    ],
+    "2017": [
+     "Renault",
+     "Toro Rosso"
+    ],
+    "2018": [
+     "Renault"
+    ],
+    "2019": [
+     "McLaren"
+    ],
+    "2020": [
+     "McLaren"
+    ],
+    "2021": [
+     "Ferrari"
+    ],
+    "2022": [
+     "Ferrari"
+    ],
+    "2023": [
+     "Ferrari"
+    ],
+    "2024": [
+     "Ferrari"
+    ],
+    "2025": [
+     "Williams"
+    ]
+   },
+   "first": 2015,
+   "last": 2025
+  },
+  {
+   "driverId": "felipe-nasr",
+   "name": "Felipe Nasr",
+   "idFrom": "pack",
+   "seasons": {
+    "2015": [
+     "Sauber"
+    ],
+    "2016": [
+     "Sauber"
+    ]
+   },
+   "first": 2015,
+   "last": 2016
+  },
+  {
+   "driverId": "max-verstappen",
+   "name": "Max Verstappen",
+   "idFrom": "pack",
+   "seasons": {
+    "2015": [
+     "Toro Rosso"
+    ],
+    "2016": [
+     "Red Bull",
+     "Toro Rosso"
+    ],
+    "2017": [
+     "Red Bull"
+    ],
+    "2018": [
+     "Red Bull"
+    ],
+    "2019": [
+     "Red Bull"
+    ],
+    "2020": [
+     "Red Bull"
+    ],
+    "2021": [
+     "Red Bull"
+    ],
+    "2022": [
+     "Red Bull"
+    ],
+    "2023": [
+     "Red Bull"
+    ],
+    "2024": [
+     "Red Bull"
+    ],
+    "2025": [
+     "Red Bull"
+    ],
+    "2026": []
+   },
+   "first": 2015,
+   "last": 2026
+  },
+  {
+   "driverId": "roberto-merhi",
+   "name": "Roberto Merhi",
+   "idFrom": "slug",
+   "seasons": {
+    "2015": [
+     "Manor Marussia"
+    ]
+   },
+   "first": 2015,
+   "last": 2015
+  },
+  {
+   "driverId": "esteban-ocon",
+   "name": "Esteban Ocon",
+   "idFrom": "pack",
+   "seasons": {
+    "2016": [
+     "Manor Marussia"
+    ],
+    "2017": [
+     "Force India"
+    ],
+    "2018": [
+     "Force India"
+    ],
+    "2020": [
+     "Renault"
+    ],
+    "2021": [
+     "Alpine F1 Team"
+    ],
+    "2022": [
+     "Alpine F1 Team"
+    ],
+    "2023": [
+     "Alpine F1 Team"
+    ],
+    "2024": [
+     "Alpine F1 Team"
+    ],
+    "2025": [
+     "Haas F1 Team"
+    ],
+    "2026": []
+   },
+   "first": 2016,
+   "last": 2026
+  },
+  {
+   "driverId": "jolyon-palmer",
+   "name": "Jolyon Palmer",
+   "idFrom": "pack",
+   "seasons": {
+    "2016": [
+     "Renault"
+    ],
+    "2017": [
+     "Renault"
+    ]
+   },
+   "first": 2016,
+   "last": 2017
+  },
+  {
+   "driverId": "pascal-wehrlein",
+   "name": "Pascal Wehrlein",
+   "idFrom": "pack",
+   "seasons": {
+    "2016": [
+     "Manor Marussia"
+    ],
+    "2017": [
+     "Sauber"
+    ]
+   },
+   "first": 2016,
+   "last": 2017
+  },
+  {
+   "driverId": "rio-haryanto",
+   "name": "Rio Haryanto",
+   "idFrom": "pack",
+   "seasons": {
+    "2016": [
+     "Manor Marussia"
+    ]
+   },
+   "first": 2016,
+   "last": 2016
+  },
+  {
+   "driverId": "stoffel-vandoorne",
+   "name": "Stoffel Vandoorne",
+   "idFrom": "pack",
+   "seasons": {
+    "2016": [
+     "McLaren"
+    ],
+    "2017": [
+     "McLaren"
+    ],
+    "2018": [
+     "McLaren"
+    ]
+   },
+   "first": 2016,
+   "last": 2018
+  },
+  {
+   "driverId": "antonio-giovinazzi",
+   "name": "Antonio Giovinazzi",
+   "idFrom": "pack",
+   "seasons": {
+    "2017": [
+     "Sauber"
+    ],
+    "2019": [
+     "Alfa Romeo"
+    ],
+    "2020": [
+     "Alfa Romeo"
+    ],
+    "2021": [
+     "Alfa Romeo"
+    ]
+   },
+   "first": 2017,
+   "last": 2021
+  },
+  {
+   "driverId": "brendon-hartley",
+   "name": "Brendon Hartley",
+   "idFrom": "pack",
+   "seasons": {
+    "2017": [
+     "Toro Rosso"
+    ],
+    "2018": [
+     "Toro Rosso"
+    ]
+   },
+   "first": 2017,
+   "last": 2018
+  },
+  {
+   "driverId": "lance-stroll",
+   "name": "Lance Stroll",
+   "idFrom": "pack",
+   "seasons": {
+    "2017": [
+     "Williams"
+    ],
+    "2018": [
+     "Williams"
+    ],
+    "2019": [
+     "Racing Point"
+    ],
+    "2020": [
+     "Racing Point"
+    ],
+    "2021": [
+     "Aston Martin"
+    ],
+    "2022": [
+     "Aston Martin"
+    ],
+    "2023": [
+     "Aston Martin"
+    ],
+    "2024": [
+     "Aston Martin"
+    ],
+    "2025": [
+     "Aston Martin"
+    ],
+    "2026": []
+   },
+   "first": 2017,
+   "last": 2026
+  },
+  {
+   "driverId": "pierre-gasly",
+   "name": "Pierre Gasly",
+   "idFrom": "pack",
+   "seasons": {
+    "2017": [
+     "Toro Rosso"
+    ],
+    "2018": [
+     "Toro Rosso"
+    ],
+    "2019": [
+     "Red Bull",
+     "Toro Rosso"
+    ],
+    "2020": [
+     "AlphaTauri"
+    ],
+    "2021": [
+     "AlphaTauri"
+    ],
+    "2022": [
+     "AlphaTauri"
+    ],
+    "2023": [
+     "Alpine F1 Team"
+    ],
+    "2024": [
+     "Alpine F1 Team"
+    ],
+    "2025": [
+     "Alpine F1 Team"
+    ],
+    "2026": []
+   },
+   "first": 2017,
+   "last": 2026
+  },
+  {
+   "driverId": "charles-leclerc",
+   "name": "Charles Leclerc",
+   "idFrom": "pack",
+   "seasons": {
+    "2018": [
+     "Sauber"
+    ],
+    "2019": [
+     "Ferrari"
+    ],
+    "2020": [
+     "Ferrari"
+    ],
+    "2021": [
+     "Ferrari"
+    ],
+    "2022": [
+     "Ferrari"
+    ],
+    "2023": [
+     "Ferrari"
+    ],
+    "2024": [
+     "Ferrari"
+    ],
+    "2025": [
+     "Ferrari"
+    ],
+    "2026": []
+   },
+   "first": 2018,
+   "last": 2026
+  },
+  {
+   "driverId": "sergey-sirotkin",
+   "name": "Sergey Sirotkin",
+   "idFrom": "pack",
+   "seasons": {
+    "2018": [
+     "Williams"
+    ]
+   },
+   "first": 2018,
+   "last": 2018
+  },
+  {
+   "driverId": "alexander-albon",
+   "name": "Alexander Albon",
+   "idFrom": "pack",
+   "seasons": {
+    "2019": [
+     "Red Bull",
+     "Toro Rosso"
+    ],
+    "2020": [
+     "Red Bull"
+    ],
+    "2022": [
+     "Williams"
+    ],
+    "2023": [
+     "Williams"
+    ],
+    "2024": [
+     "Williams"
+    ],
+    "2025": [
+     "Williams"
+    ],
+    "2026": []
+   },
+   "first": 2019,
+   "last": 2026
+  },
+  {
+   "driverId": "george-russell",
+   "name": "George Russell",
+   "idFrom": "pack",
+   "seasons": {
+    "2019": [
+     "Williams"
+    ],
+    "2020": [
+     "Mercedes",
+     "Williams"
+    ],
+    "2021": [
+     "Williams"
+    ],
+    "2022": [
+     "Mercedes"
+    ],
+    "2023": [
+     "Mercedes"
+    ],
+    "2024": [
+     "Mercedes"
+    ],
+    "2025": [
+     "Mercedes"
+    ],
+    "2026": []
+   },
+   "first": 2019,
+   "last": 2026
+  },
+  {
+   "driverId": "lando-norris",
+   "name": "Lando Norris",
+   "idFrom": "pack",
+   "seasons": {
+    "2019": [
+     "McLaren"
+    ],
+    "2020": [
+     "McLaren"
+    ],
+    "2021": [
+     "McLaren"
+    ],
+    "2022": [
+     "McLaren"
+    ],
+    "2023": [
+     "McLaren"
+    ],
+    "2024": [
+     "McLaren"
+    ],
+    "2025": [
+     "McLaren"
+    ],
+    "2026": []
+   },
+   "first": 2019,
+   "last": 2026
+  },
+  {
+   "driverId": "jack-aitken",
+   "name": "Jack Aitken",
+   "idFrom": "pack",
+   "seasons": {
+    "2020": [
+     "Williams"
+    ]
+   },
+   "first": 2020,
+   "last": 2020
+  },
+  {
+   "driverId": "nicholas-latifi",
+   "name": "Nicholas Latifi",
+   "idFrom": "pack",
+   "seasons": {
+    "2020": [
+     "Williams"
+    ],
+    "2021": [
+     "Williams"
+    ],
+    "2022": [
+     "Williams"
+    ]
+   },
+   "first": 2020,
+   "last": 2022
+  },
+  {
+   "driverId": "pietro-fittipaldi",
+   "name": "Pietro Fittipaldi",
+   "idFrom": "pack",
+   "seasons": {
+    "2020": [
+     "Haas F1 Team"
+    ]
+   },
+   "first": 2020,
+   "last": 2020
+  },
+  {
+   "driverId": "mick-schumacher",
+   "name": "Mick Schumacher",
+   "idFrom": "pack",
+   "seasons": {
+    "2021": [
+     "Haas F1 Team"
+    ],
+    "2022": [
+     "Haas F1 Team"
+    ]
+   },
+   "first": 2021,
+   "last": 2022
+  },
+  {
+   "driverId": "nikita-mazepin",
+   "name": "Nikita Mazepin",
+   "idFrom": "pack",
+   "seasons": {
+    "2021": [
+     "Haas F1 Team"
+    ]
+   },
+   "first": 2021,
+   "last": 2021
+  },
+  {
+   "driverId": "yuki-tsunoda",
+   "name": "Yuki Tsunoda",
+   "idFrom": "pack",
+   "seasons": {
+    "2021": [
+     "AlphaTauri"
+    ],
+    "2022": [
+     "AlphaTauri"
+    ],
+    "2023": [
+     "AlphaTauri"
+    ],
+    "2024": [
+     "RB F1 Team"
+    ],
+    "2025": [
+     "RB F1 Team",
+     "Red Bull"
+    ],
+    "2026": []
+   },
+   "first": 2021,
+   "last": 2026
+  },
+  {
+   "driverId": "guanyu-zhou",
+   "name": "Guanyu Zhou",
+   "idFrom": "pack",
+   "seasons": {
+    "2022": [
+     "Alfa Romeo"
+    ],
+    "2023": [
+     "Alfa Romeo"
+    ],
+    "2024": [
+     "Sauber"
+    ]
+   },
+   "first": 2022,
+   "last": 2024
+  },
+  {
+   "driverId": "nyck-de-vries",
+   "name": "Nyck de Vries",
+   "idFrom": "pack",
+   "seasons": {
+    "2022": [
+     "Williams"
+    ],
+    "2023": [
+     "AlphaTauri"
+    ]
+   },
+   "first": 2022,
+   "last": 2023
+  },
+  {
+   "driverId": "liam-lawson",
+   "name": "Liam Lawson",
+   "idFrom": "pack",
+   "seasons": {
+    "2023": [
+     "AlphaTauri"
+    ],
+    "2024": [
+     "RB F1 Team"
+    ],
+    "2025": [
+     "RB F1 Team",
+     "Red Bull"
+    ],
+    "2026": []
+   },
+   "first": 2023,
+   "last": 2026
+  },
+  {
+   "driverId": "logan-sargeant",
+   "name": "Logan Sargeant",
+   "idFrom": "pack",
+   "seasons": {
+    "2023": [
+     "Williams"
+    ],
+    "2024": [
+     "Williams"
+    ]
+   },
+   "first": 2023,
+   "last": 2024
+  },
+  {
+   "driverId": "oscar-piastri",
+   "name": "Oscar Piastri",
+   "idFrom": "pack",
+   "seasons": {
+    "2023": [
+     "McLaren"
+    ],
+    "2024": [
+     "McLaren"
+    ],
+    "2025": [
+     "McLaren"
+    ],
+    "2026": []
+   },
+   "first": 2023,
+   "last": 2026
+  },
+  {
+   "driverId": "franco-colapinto",
+   "name": "Franco Colapinto",
+   "idFrom": "pack",
+   "seasons": {
+    "2024": [
+     "Williams"
+    ],
+    "2025": [
+     "Alpine F1 Team"
+    ],
+    "2026": []
+   },
+   "first": 2024,
+   "last": 2026
+  },
+  {
+   "driverId": "jack-doohan",
+   "name": "Jack Doohan",
+   "idFrom": "pack",
+   "seasons": {
+    "2024": [
+     "Alpine F1 Team"
+    ],
+    "2025": [
+     "Alpine F1 Team"
+    ]
+   },
+   "first": 2024,
+   "last": 2025
+  },
+  {
+   "driverId": "oliver-bearman",
+   "name": "Oliver Bearman",
+   "idFrom": "pack",
+   "seasons": {
+    "2024": [
+     "Ferrari",
+     "Haas F1 Team"
+    ],
+    "2025": [
+     "Haas F1 Team"
+    ],
+    "2026": []
+   },
+   "first": 2024,
+   "last": 2026
+  },
+  {
+   "driverId": "andrea-kimi-antonelli",
+   "name": "Andrea Kimi Antonelli",
+   "idFrom": "slug",
+   "seasons": {
+    "2025": [
+     "Mercedes"
+    ]
+   },
+   "first": 2025,
+   "last": 2025
+  },
+  {
+   "driverId": "gabriel-bortoleto",
+   "name": "Gabriel Bortoleto",
+   "idFrom": "pack",
+   "seasons": {
+    "2025": [
+     "Sauber"
+    ],
+    "2026": []
+   },
+   "first": 2025,
+   "last": 2026
+  },
+  {
+   "driverId": "isack-hadjar",
+   "name": "Isack Hadjar",
+   "idFrom": "pack",
+   "seasons": {
+    "2025": [
+     "RB F1 Team"
+    ],
+    "2026": []
+   },
+   "first": 2025,
+   "last": 2026
+  },
+  {
+   "driverId": "arvid-lindblad",
+   "name": "Arvid Lindblad",
+   "idFrom": "pack",
+   "seasons": {
+    "2026": []
+   },
+   "first": 2026,
+   "last": 2026
+  },
+  {
+   "driverId": "carlos-sainz-jr",
+   "name": "Carlos Sainz Jr.",
+   "idFrom": "pack",
+   "seasons": {
+    "2026": []
+   },
+   "first": 2026,
+   "last": 2026
+  },
+  {
+   "driverId": "kimi-antonelli",
+   "name": "Kimi Antonelli",
+   "idFrom": "pack",
+   "seasons": {
+    "2026": []
+   },
+   "first": 2026,
+   "last": 2026
+  },
+  {
+   "driverId": "rafael-camara",
+   "name": "Rafael Câmara",
+   "idFrom": "pack",
+   "seasons": {
+    "2026": []
+   },
+   "first": 2026,
+   "last": 2026
+  },
+  {
+   "driverId": "ryo-hirakawa",
+   "name": "Ryō Hirakawa",
+   "idFrom": "pack",
+   "seasons": {
+    "2026": []
+   },
+   "first": 2026,
+   "last": 2026
+  }
+ ]
+}

@@ -1,0 +1,1335 @@
+{
+ "$comment": "Muestra del contrato engine/packs/schema/helmet-designs.schema.json con tres pilotos completos (docs/manager/helmets/DESIGN-SCHEMA.md). Hechos escritos con nuestras palabras y con fuente por diseño; colores aproximados. Sin imágenes, logos ni marcas (SRS §7.3).",
+ "version": 1,
+ "range": [
+  1980,
+  2026
+ ],
+ "drivers": [
+  {
+   "driverId": "ayrton-senna",
+   "name": "Ayrton Senna",
+   "designs": [
+    {
+     "id": "ayrton-senna-1",
+     "from": 1984,
+     "to": 1993,
+     "base": "#F6C800",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#00843D",
+       "color2": "#2F6DB5",
+       "zone": "visor-rim",
+       "params": {
+        "position": 0.62,
+        "width": 0.1,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#FFFFFF",
+       "zone": "visor-rim",
+       "params": {
+        "position": 0.565,
+        "width": 0.012,
+        "mirror": true
+       }
+      },
+      {
+       "type": "band",
+       "color": "#2F6DB5",
+       "color2": "#00843D",
+       "zone": "visor-rim",
+       "params": {
+        "position": 0.5,
+        "width": 0.07,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#F6C800",
+     "notes": "Casco amarillo entero (amarillo sol intenso). Dos bandas horizontales salen de la abertura de la visera y rodean el casco hacia la nuca: verde ancha por encima de la visera y azul metálico claro, más estrecha, por debajo; cada banda va perfilada con el color de la otra (color2) y entre ellas corre un filete blanco fino. Variantes no modeladas: en algunas carreras de 1985 y 1986 el amarillo fue flúor y a veces la banda azul fue negra. Sin franja de visera verificada.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Ayrton_Senna#Helmet_design",
+       "kind": "text",
+       "what": "Diseño de Sid Mosca desde 1979: fondo amarillo, franja verde sobre la visera y azul metálico claro bajo ella, perfiladas con el color de la otra; amarillo flúor en algunas carreras de 1985-86; azul a veces negro."
+      },
+      {
+       "url": "https://www.mclaren.com/racing/heritage/formula-1/drivers/ayrton-senna/the-story-behind-ayrton-sennas-helmet-f1s-most-iconic-design/",
+       "kind": "text",
+       "what": "Verde arriba y azul abajo saliendo de la mirada del piloto, con detalle blanco fino entre las líneas."
+      },
+      {
+       "url": "https://www.goodwood.com/estate/estate-news/origin-of-an-icon/",
+       "kind": "text",
+       "what": "Dos bandas horizontales desde la abertura de la visera; colores de la bandera de Brasil; solo ajustes ocasionales en 15 años."
+      },
+      {
+       "url": "https://commons.wikimedia.org/wiki/Category:Helmets_of_Ayrton_Senna",
+       "kind": "image",
+       "what": "Fotos con licencia libre de cascos de Senna, solo consulta visual de la disposición (no se descargan)."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "ayrton-senna-2",
+     "from": 1994,
+     "to": 1994,
+     "base": "#F3E27A",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#00843D",
+       "color2": "#2F6DB5",
+       "zone": "visor-rim",
+       "params": {
+        "position": 0.62,
+        "width": 0.1,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#FFFFFF",
+       "zone": "visor-rim",
+       "params": {
+        "position": 0.565,
+        "width": 0.012,
+        "mirror": true
+       }
+      },
+      {
+       "type": "band",
+       "color": "#2F6DB5",
+       "color2": "#00843D",
+       "zone": "visor-rim",
+       "params": {
+        "position": 0.5,
+        "width": 0.07,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#F3E27A",
+     "notes": "Mismo diseño de bandas verde y azul, pero con un amarillo más claro y pálido para casar con el azul y blanco del Williams de 1994.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Ayrton_Senna#Helmet_design",
+       "kind": "text",
+       "what": "En 1994 el casco fue de un amarillo más claro y pálido para complementar el azul y blanco del Williams."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "designs": [
+    {
+     "id": "michael-schumacher-1",
+     "from": 1991,
+     "to": 2000,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "crown",
+       "color": "#1C3F94",
+       "zone": "crown",
+       "params": {
+        "position": 0.78,
+        "size": 0.38
+       }
+      },
+      {
+       "type": "stars",
+       "color": "#FFFFFF",
+       "zone": "crown",
+       "params": {
+        "position": 0.86,
+        "count": 8,
+        "size": 0.05
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "position": 0.42,
+        "width": 0.12,
+        "length": 0.35,
+        "mirror": true,
+        "country": "DE"
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#111111",
+       "zone": "rear",
+       "params": {
+        "position": 0.4,
+        "width": 0.12,
+        "country": "DE"
+       }
+      },
+      {
+       "type": "text",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "position": 0.3,
+        "size": 0.05,
+        "mirror": true,
+        "value": "M SCHUMACHER"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#FFFFFF",
+     "notes": "Casco blanco con un círculo azul en lo alto sembrado de estrellas blancas y los colores de la bandera alemana (negro, rojo y oro) en los costados y la nuca; nombre en el costado. Desde el debut en Spa 1991 hasta el GP de Mónaco de 2000 (exclusive). Número y posición exactos de las estrellas por confirmar con fotos fechadas.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Michael_Schumacher#Helmet",
+       "kind": "text",
+       "what": "Casco original con los colores de la bandera alemana; arriba un círculo azul con estrellas blancas; cambio a rojo desde Mónaco 2000."
+      },
+      {
+       "url": "https://www.porsche.com/stories/design/the-porsche-guide-to-motorsports-most-iconic-racing-helmets/",
+       "kind": "text",
+       "what": "Estrellas en lo alto, azul y más tarde rojo; colores alemanes en costados y nuca; nombre en el costado; así desde Spa 1991."
+      },
+      {
+       "url": "https://commons.wikimedia.org/wiki/Category:Helmets_of_Michael_Schumacher",
+       "kind": "image",
+       "what": "Subcategorías por año 1992-2013 con fotos de los cascos (consulta visual)."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "michael-schumacher-2",
+     "from": 2000,
+     "to": 2006,
+     "fromRace": "monaco",
+     "base": "#D40000",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "crown",
+       "color": "#D40000",
+       "zone": "crown",
+       "params": {
+        "position": 0.78,
+        "size": 0.38
+       }
+      },
+      {
+       "type": "stars",
+       "color": "#FFFFFF",
+       "zone": "crown",
+       "params": {
+        "position": 0.86,
+        "count": 8,
+        "size": 0.05
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "position": 0.42,
+        "width": 0.12,
+        "length": 0.35,
+        "mirror": true,
+        "country": "DE"
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#111111",
+       "zone": "rear",
+       "params": {
+        "position": 0.4,
+        "width": 0.12,
+        "country": "DE"
+       }
+      },
+      {
+       "type": "text",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "position": 0.3,
+        "size": 0.05,
+        "mirror": true,
+        "value": "M SCHUMACHER"
+       }
+      },
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "visor-rim",
+       "params": {
+        "position": 0.56,
+        "width": 0.08,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#D40000",
+     "notes": "Desde Mónaco 2000, para distinguirse de Barrichello, el azul de arriba y parte del blanco pasan a rojo: casco mayoritariamente rojo con las estrellas blancas en lo alto y la bandera alemana en costados y nuca. Qué zonas blancas quedan (aquí, una banda alrededor de la visera) está inferido: confirmar con las fotos de 2000-2006.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Michael_Schumacher#Helmet",
+       "kind": "text",
+       "what": "Desde el GP de Mónaco de 2000 cambió el azul superior y algunas zonas blancas a rojo."
+      },
+      {
+       "url": "https://commons.wikimedia.org/wiki/Category:Helmets_of_Michael_Schumacher",
+       "kind": "image",
+       "what": "Fotos 2000-2006 (Schuberth desde Malasia 2001) para verificar las zonas blancas."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "michael-schumacher-3",
+     "from": 2006,
+     "to": 2006,
+     "race": "brazil",
+     "base": "#D40000",
+     "finish": "gloss",
+     "layers": [],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#D40000",
+     "notes": "Casco especial de su última carrera con Ferrari: todo rojo con los nombres de sus 91 victorias escritos (no se reproducen; el render lo deja rojo liso).",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Michael_Schumacher#Helmet",
+       "kind": "text",
+       "what": "En el GP de Brasil de 2006 llevó un casco todo rojo con los nombres de sus 91 victorias."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    },
+    {
+     "id": "michael-schumacher-4",
+     "from": 2010,
+     "to": 2012,
+     "base": "#D40000",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "crown",
+       "color": "#D40000",
+       "zone": "crown",
+       "params": {
+        "position": 0.78,
+        "size": 0.38
+       }
+      },
+      {
+       "type": "stars",
+       "color": "#FFFFFF",
+       "zone": "crown",
+       "params": {
+        "position": 0.86,
+        "count": 8,
+        "size": 0.05
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "position": 0.42,
+        "width": 0.12,
+        "length": 0.35,
+        "mirror": true,
+        "country": "DE"
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#111111",
+       "zone": "rear",
+       "params": {
+        "position": 0.4,
+        "width": 0.12,
+        "country": "DE"
+       }
+      },
+      {
+       "type": "text",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "position": 0.3,
+        "size": 0.05,
+        "mirror": true,
+        "value": "M SCHUMACHER"
+       }
+      },
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "visor-rim",
+       "params": {
+        "position": 0.56,
+        "width": 0.08,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#D40000",
+     "notes": "Vuelta con Mercedes (2007-2009 sin carreras): sigue con el casco rojo de la etapa Ferrari, estrellas blancas arriba y bandera alemana. En 2011 añade un dragón y un carácter chino en la nuca, que no se dibujan.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Michael_Schumacher#Helmet",
+       "kind": "text",
+       "what": "Pie de foto del casco Schuberth de 2011: siguió con un casco rojo en Mercedes; dragón y carácter chino en la nuca."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "michael-schumacher-5",
+     "from": 2011,
+     "to": 2011,
+     "race": "belgium",
+     "base": "#C9A13B",
+     "finish": "metallic",
+     "layers": [],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#C9A13B",
+     "notes": "Casco con pan de oro en Spa 2011 por los 20 años de su debut y sus siete títulos.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Michael_Schumacher#Helmet",
+       "kind": "text",
+       "what": "Casco especial con pan de oro en el GP de Bélgica de 2011, 20.º aniversario de su debut."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    },
+    {
+     "id": "michael-schumacher-6",
+     "from": 2012,
+     "to": 2012,
+     "race": "belgium",
+     "base": "#D8DADC",
+     "finish": "chrome",
+     "layers": [],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#D8DADC",
+     "notes": "Casco con hoja de platino en su GP número 300 (Spa 2012), con un mensaje alusivo que no se reproduce.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Michael_Schumacher#Helmet",
+       "kind": "text",
+       "what": "Casco con hoja de platino en el GP de Bélgica de 2012, su 300.ª carrera."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "designs": [
+    {
+     "id": "lewis-hamilton-1",
+     "from": 2007,
+     "to": 2012,
+     "base": "#FFD400",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "ring",
+       "color": "#FFFFFF",
+       "zone": "crown",
+       "params": {
+        "position": 0.8,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#1F5FBF",
+       "zone": "side",
+       "params": {
+        "position": 0.55,
+        "width": 0.035,
+        "length": 0.45,
+        "angle": -12,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#1E9E3E",
+       "zone": "side",
+       "params": {
+        "position": 0.5,
+        "width": 0.035,
+        "length": 0.45,
+        "angle": -12,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "position": 0.45,
+        "width": 0.035,
+        "length": 0.45,
+        "angle": -12,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#FFD400",
+     "notes": "Casco amarillo de la época del karting y McLaren: cintas azul, verde y roja en los costados y un anillo blanco en lo alto (añadido en sus últimos años de karting). Posición exacta de cintas y anillo por confirmar con fotos fechadas.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton#Helmet",
+       "kind": "text",
+       "what": "Casco de karting amarillo con cintas azul, verde y roja; luego anillo blanco y cintas adelantadas; amarillo al principio de su etapa en F1."
+      },
+      {
+       "url": "https://www.formula1.com/en/latest/article/lewis-hamiltons-best-helmets-through-the-years.4ouvU4h5ACxxHU4g6uhvZW",
+       "kind": "text",
+       "what": "2007 y 2008: casco predominantemente amarillo."
+      },
+      {
+       "url": "https://f1technical.net/news/26233",
+       "kind": "text",
+       "what": "2007-2012 (McLaren): esquema predominantemente amarillo."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "lewis-hamilton-2",
+     "from": 2013,
+     "to": 2013,
+     "base": "#FFD400",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#111111",
+       "zone": "top",
+       "params": {
+        "position": 0.95,
+        "width": 0.08,
+        "length": 0.5
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#1F5FBF",
+       "zone": "side",
+       "params": {
+        "position": 0.55,
+        "width": 0.035,
+        "length": 0.45,
+        "angle": -12,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#1E9E3E",
+       "zone": "side",
+       "params": {
+        "position": 0.5,
+        "width": 0.035,
+        "length": 0.45,
+        "angle": -12,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "position": 0.45,
+        "width": 0.035,
+        "length": 0.45,
+        "angle": -12,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#FFD400",
+     "notes": "Primer año en Mercedes: sigue amarillo, con una franja negra en lo alto y las cintas verde, roja y azul adelantadas en los costados; primeros toques de rojo.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton#Helmet",
+       "kind": "text",
+       "what": "Pie de foto: primer casco Mercedes de 2013 con las cintas de color adelantadas."
+      },
+      {
+       "url": "https://f1technical.net/news/26233",
+       "kind": "text",
+       "what": "Franja negra arriba y verde, rojo y azul en ambos costados."
+      },
+      {
+       "url": "https://www.formula1.com/en/latest/article/lewis-hamiltons-best-helmets-through-the-years.4ouvU4h5ACxxHU4g6uhvZW",
+       "kind": "text",
+       "what": "2013: diseño amarillo similar con los primeros toques de rojo."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "lewis-hamilton-3",
+     "from": 2014,
+     "to": 2014,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "position": 0.5,
+        "width": 0.035,
+        "length": 0.5,
+        "angle": -12,
+        "count": 3,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#FFFFFF",
+     "notes": "Cambio a casco blanco con tres cintas rojas en el costado; lema en la nuca (texto no reproducido).",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton#Helmet",
+       "kind": "text",
+       "what": "En 2014 cambió a un diseño blanco con tres cintas rojas en el costado."
+      },
+      {
+       "url": "https://www.formula1.com/en/latest/article/lewis-hamiltons-best-helmets-through-the-years.4ouvU4h5ACxxHU4g6uhvZW",
+       "kind": "text",
+       "what": "2014: el rojo y el blanco pasan a ser habituales; lema en la nuca."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    },
+    {
+     "id": "lewis-hamilton-4",
+     "from": 2015,
+     "to": 2015,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "position": 0.5,
+        "width": 0.035,
+        "length": 0.5,
+        "angle": -12,
+        "count": 3,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stars",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "position": 0.32,
+        "count": 2,
+        "size": 0.04,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#FFFFFF",
+     "notes": "Blanco con las tres cintas rojas y dos estrellas por sus títulos. Wikipedia sitúa las estrellas a partir de 2016; se sigue a F1.com para 2015.",
+     "sources": [
+      {
+       "url": "https://www.formula1.com/en/latest/article/lewis-hamiltons-best-helmets-through-the-years.4ouvU4h5ACxxHU4g6uhvZW",
+       "kind": "text",
+       "what": "2015: rojo y blanco añadiendo dos estrellas."
+      },
+      {
+       "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton#Helmet",
+       "kind": "text",
+       "what": "Las tres estrellas bajo las cintas llegan en 2016."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "lewis-hamilton-5",
+     "from": 2016,
+     "to": 2016,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#C8102E",
+       "zone": "side",
+       "params": {
+        "position": 0.5,
+        "width": 0.035,
+        "length": 0.5,
+        "angle": -12,
+        "count": 3,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stars",
+       "color": "#C8102E",
+       "zone": "side",
+       "params": {
+        "position": 0.32,
+        "count": 3,
+        "size": 0.04,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#FFFFFF",
+     "notes": "Blanco con las cintas en rojo manzana caramelizada y tres estrellas bajo las cintas.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton#Helmet",
+       "kind": "text",
+       "what": "En 2016 añadió tres estrellas bajo las cintas."
+      },
+      {
+       "url": "https://www.formula1.com/en/latest/article/lewis-hamiltons-best-helmets-through-the-years.4ouvU4h5ACxxHU4g6uhvZW",
+       "kind": "text",
+       "what": "2016: rojo 'candy apple'; dos estrellas pasan a ser tres."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    },
+    {
+     "id": "lewis-hamilton-6",
+     "from": 2017,
+     "to": 2017,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "split",
+       "color": "#FFD400",
+       "zone": "rear",
+       "params": {
+        "position": 0.5
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "position": 0.5,
+        "width": 0.03,
+        "length": 0.5,
+        "angle": -12,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#F28C00",
+       "zone": "side",
+       "params": {
+        "position": 0.45,
+        "width": 0.03,
+        "length": 0.5,
+        "angle": -12,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stars",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "position": 0.32,
+        "count": 3,
+        "size": 0.04,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#FFFFFF",
+     "notes": "Diseño elegido entre propuestas de aficionados: base blanca y amarilla con detalles rojos y naranjas. F1.com habla de franjas azul, verde y amarilla: conflicto de fuentes; reparto blanco/amarillo inferido.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton#Helmet",
+       "kind": "text",
+       "what": "2017: diseño de aficionados con base blanca y amarilla y detalles rojos y naranjas."
+      },
+      {
+       "url": "https://www.formula1.com/en/latest/article/lewis-hamiltons-best-helmets-through-the-years.4ouvU4h5ACxxHU4g6uhvZW",
+       "kind": "text",
+       "what": "2017: algo de rojo con franjas azul, verde y amarilla."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "lewis-hamilton-7",
+     "from": 2018,
+     "to": 2018,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "position": 0.5,
+        "width": 0.035,
+        "length": 0.5,
+        "angle": -12,
+        "count": 3,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stars",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "position": 0.32,
+        "count": 4,
+        "size": 0.04,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#FFFFFF",
+     "notes": "Vuelta a un diseño blanco y rojo inspirado en 2014, con cuatro estrellas (una por título).",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton#Helmet",
+       "kind": "text",
+       "what": "En 2018 volvió a un diseño blanco y rojo inspirado en 2014; añade una estrella por título."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "lewis-hamilton-8",
+     "from": 2019,
+     "to": 2019,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "position": 0.5,
+        "width": 0.035,
+        "length": 0.5,
+        "angle": -12,
+        "count": 3,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stars",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "position": 0.32,
+        "count": 5,
+        "size": 0.04,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#FFFFFF",
+     "notes": "Igual que 2018, con más peso del rojo y cinco estrellas.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton#Helmet",
+       "kind": "text",
+       "what": "Diseño blanco y rojo; una estrella más por cada título."
+      },
+      {
+       "url": "https://www.formula1.com/en/latest/article/lewis-hamiltons-best-helmets-through-the-years.4ouvU4h5ACxxHU4g6uhvZW",
+       "kind": "text",
+       "what": "2019: diseño con mucho rojo."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "lewis-hamilton-9",
+     "from": 2020,
+     "to": 2020,
+     "base": "#111111",
+     "finish": "matte",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#6A2C91",
+       "zone": "side",
+       "params": {
+        "position": 0.5,
+        "width": 0.035,
+        "length": 0.5,
+        "angle": -12,
+        "count": 3,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stars",
+       "color": "#6A2C91",
+       "zone": "side",
+       "params": {
+        "position": 0.32,
+        "count": 6,
+        "size": 0.04,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#111111",
+     "notes": "Negro mate con detalles morados y seis estrellas. f1technical.net lo describe blanco y morado: conflicto de fuentes, se sigue a Wikipedia.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton#Helmet",
+       "kind": "text",
+       "what": "2020: negro mate como base con detalles morados."
+      },
+      {
+       "url": "https://www.formula1.com/en/latest/article/lewis-hamiltons-best-helmets-through-the-years.4ouvU4h5ACxxHU4g6uhvZW",
+       "kind": "text",
+       "what": "2020: casco morado y negro."
+      },
+      {
+       "url": "https://f1technical.net/news/26233",
+       "kind": "text",
+       "what": "2020: blanco y morado con seis estrellas."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "lewis-hamilton-10",
+     "from": 2021,
+     "to": 2021,
+     "base": "#111111",
+     "finish": "matte",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#6A2C91",
+       "zone": "side",
+       "params": {
+        "position": 0.5,
+        "width": 0.035,
+        "length": 0.5,
+        "angle": -12,
+        "count": 3,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stars",
+       "color": "#6A2C91",
+       "zone": "side",
+       "params": {
+        "position": 0.32,
+        "count": 7,
+        "size": 0.04,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#111111",
+     "notes": "Continúa el negro mate y morado de 2020, ahora con siete estrellas.",
+     "sources": [
+      {
+       "url": "https://f1technical.net/news/26233",
+       "kind": "text",
+       "what": "2021: el diseño de 2020 se mantiene."
+      },
+      {
+       "url": "https://www.formula1.com/en/latest/article/lewis-hamiltons-best-helmets-through-the-years.4ouvU4h5ACxxHU4g6uhvZW",
+       "kind": "text",
+       "what": "2021: morado, su color favorito."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "lewis-hamilton-11",
+     "from": 2022,
+     "to": 2023,
+     "base": "#FFD400",
+     "finish": "fluo",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#6A2C91",
+       "zone": "side",
+       "params": {
+        "position": 0.5,
+        "width": 0.035,
+        "length": 0.5,
+        "angle": -12,
+        "count": 3,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stars",
+       "color": "#6A2C91",
+       "zone": "side",
+       "params": {
+        "position": 0.32,
+        "count": 7,
+        "size": 0.04,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#FFD400",
+     "notes": "Amarillo flúor con detalles morados y las siete estrellas.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton#Helmet",
+       "kind": "text",
+       "what": "En 2022 pasó a un diseño amarillo flúor manteniendo los detalles morados y las estrellas."
+      },
+      {
+       "url": "https://www.formula1.com/en/latest/article/lewis-hamiltons-best-helmets-through-the-years.4ouvU4h5ACxxHU4g6uhvZW",
+       "kind": "text",
+       "what": "2023: sus favoritos, morado y amarillo, acabado metálico."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "lewis-hamilton-12",
+     "from": 2024,
+     "to": 2024,
+     "base": "#FFD400",
+     "finish": "fluo",
+     "layers": [
+      {
+       "type": "panel",
+       "color": "#111111",
+       "zone": "top",
+       "params": {
+        "position": 0.9,
+        "size": 0.3
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#6A2C91",
+       "zone": "side",
+       "params": {
+        "position": 0.5,
+        "width": 0.035,
+        "length": 0.5,
+        "angle": -12,
+        "count": 3,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stars",
+       "color": "#6A2C91",
+       "zone": "side",
+       "params": {
+        "position": 0.32,
+        "count": 7,
+        "size": 0.04,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#FFD400",
+     "notes": "Último año en Mercedes: amarillo, morado y elementos negros. Reparto de los negros inferido.",
+     "sources": [
+      {
+       "url": "https://f1technical.net/news/26233",
+       "kind": "text",
+       "what": "2024: elementos amarillos, morados y negros."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "lewis-hamilton-13",
+     "from": 2025,
+     "to": 2025,
+     "base": "#FFD400",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "position": 0.5,
+        "width": 0.02,
+        "length": 0.6,
+        "angle": -10,
+        "count": 2,
+        "spacing": 0.04,
+        "mirror": true
+       }
+      },
+      {
+       "type": "number",
+       "color": "#D7101B",
+       "zone": "top",
+       "params": {
+        "position": 0.9,
+        "size": 0.12,
+        "value": "44"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#FFD400",
+     "notes": "Llegada a Ferrari: vuelta al amarillo de su infancia con líneas rojas y el 44 arriba. El emblema de la escudería del frontal no se dibuja.",
+     "sources": [
+      {
+       "url": "https://www.the-race.com/formula-1/lewis-hamilton-ferrari-f1-helmet-design/",
+       "kind": "text",
+       "what": "Casco amarillo con líneas rojas; emblema del equipo al frente; número 44 y logotipo personal arriba."
+      },
+      {
+       "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton#Helmet",
+       "kind": "text",
+       "what": "2025: base amarilla con acentos rojos y estrellas de campeón."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    },
+    {
+     "id": "lewis-hamilton-14",
+     "from": 2026,
+     "to": 2026,
+     "base": "#FFD400",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "position": 0.5,
+        "width": 0.02,
+        "length": 0.6,
+        "angle": -10,
+        "count": 2,
+        "spacing": 0.04,
+        "mirror": true
+       }
+      },
+      {
+       "type": "stars",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "position": 0.32,
+        "count": 7,
+        "size": 0.04,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#FFD400",
+     "notes": "Continúa todo amarillo con acentos rojos (antes negros) y siete estrellas por sus títulos.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: sigue el amarillo de 2025 pasando de acentos negros a rojos, con siete estrellas."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    },
+    {
+     "id": "lewis-hamilton-15",
+     "from": 2017,
+     "to": 2017,
+     "race": "abu-dhabi",
+     "base": "#D4AF37",
+     "finish": "metallic",
+     "layers": [
+      {
+       "type": "stars",
+       "color": "#FFFFFF",
+       "zone": "top",
+       "params": {
+        "position": 0.92,
+        "count": 4,
+        "size": 0.05
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#D4AF37",
+     "notes": "Casco dorado en la última carrera de 2017 con cuatro estrellas en lo alto y el texto de campeón (no reproducido).",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton#Helmet",
+       "kind": "text",
+       "what": "GP de Abu Dabi 2017: casco dorado con cuatro estrellas arriba y texto de campeón del mundo."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    },
+    {
+     "id": "lewis-hamilton-16",
+     "from": 2019,
+     "to": 2019,
+     "race": "monaco",
+     "base": "#D7101B",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "visor-rim",
+       "params": {
+        "position": 0.55,
+        "width": 0.12,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#D7101B",
+     "notes": "Homenaje a Niki Lauda en Mónaco 2019 con su paleta roja y blanca; el nombre de la nuca no se dibuja. Disposición del blanco inferida.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton#Helmet",
+       "kind": "text",
+       "what": "Antes del GP de Mónaco de 2019 llevó un casco con la paleta roja y blanca clásica de Lauda."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  }
+ ]
+}

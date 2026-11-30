@@ -145,6 +145,64 @@ en los modelos: salen de la geometría (`marksSource: "geometry"`) y piden revis
 Una spline entra en el motor solo si cumple el criterio 7.2 (desviación máxima ≤ 2 m medida en ≥ 60 % de la
 vuelta) o si tiene `approved: true`. El manifiesto guarda `meetsCriterion` y `reviewApproved` por separado.
 
+## Cascos y piloto genérico (etapa `helmets`)
+
+```bash
+python tools/assets/build_assets.py helmets --jobs 4                     # todos los data/helmets/designs-*.json
+python tools/assets/build_assets.py helmets --only ayrton-senna,lewis-hamilton-8 --review .cache/helmets/review
+```
+
+Geometría y librea **propias** (RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-07, SRS §6, SRS §3.3 / §7.3): ningún modelo,
+foto ni logo de terceros. Los diseños son hechos con fuente (`data/helmets/designs-*.json`, contrato en
+`docs/manager/helmets/DESIGN-SCHEMA.md`); la forma por época y el cuerpo están en `data/helmet-shells.json` y los
+valores del render en `data/helmet-livery.json` (los dos con esquema en `engine/packs/schema/`).
+
+1. **Librea** (`helmet_livery.py`, numpy + Pillow, determinista): pinta cada diseño en una textura de 1024 px en
+   coordenadas nominales (U = u + 0,5 con el frente en el centro, V = v). Bandas, franjas, estrellas, damero,
+   llamas, paneles lisos, banderas simplificadas por ISO (franjas y figuras, sin escudos), dorsal y nombre del piloto
+   con la fuente de Pillow. Por encima de `metric.polarFrom` las formas se dibujan en proyección cenital para que no
+   se estiren cerca del cénit. Sobremuestreo ×2.
+2. **Carcasa** (`blender/helmet_geometry.py` + `build_helmet.py`): superficie paramétrica con la abertura alineada
+   con filas y columnas y esquinas redondeadas; piezas `shell`, `chin`, `visor`, `visor_strip`, `visor_seal` (junta
+   y canto), `visor_pivots` (pivotes y lengüeta tear-off), `interior`, `spoiler`, `chin_spoiler`, `top_vent`
+   (+ `top_vent_mouth`) y `hans_posts`. Normales analíticas (sin costuras entre carcasa y mentonera). Las UV de cada
+   época llevan la abertura siempre a |u| ≤ 0,12 y v 0,35–0,60, así la misma textura vale para todas las carcasas.
+   Un GLB por (diseño, época, LOD): un diseño de 1991–2000 sale en las carcasas 1980, 1993 y 1997, nunca fuera de su
+   era. Materiales: `helmet_livery` (acabado gloss/matte/metallic/chrome/fluo con clearcoat), `helmet_visor`
+   (transparente, tinte clear/smoke/iridium/gold), `helmet_visor_strip` (franja de la visera del diseño; en
+   2011–2018 la de Zylon, negra si el diseño no da color), `helmet_trim`, `helmet_interior`.
+3. **Piloto** (`blender/build_driver.py`): esqueleto de puntos con radios → modificador Skin + Subdivision, brazos
+   con IK de dos huesos hasta el volante (`wheelCentre` por época), guantes, botas, verdugo y collarín HANS con
+   correas a los postes del casco desde 2003. Origen en el punto H, morro a -Z, vacío `head_socket` donde va el origen
+   del casco (centro de la cabeza, sin giro). Materiales blancos para teñir en three.js: `suit_primary`,
+   `suit_secondary` (mangas y costados), `suit_accent` (cuello, cinturón y puños), `gloves`, `boots`; fijos
+   `balaclava` y `hans`. ≤ 8.000 triángulos (`driver.maxTriangles`).
+4. gltf-transform (Meshopt + KTX2; la textura de lod1 baja a 512) y manifiesto versionado
+   `data/manager-helmets.json` (esquema `manager-helmets.schema.json`): por diseño, piloto, años, `race`/`fromRace`,
+   fuentes y confianza copiadas, miniatura y una variante por época con ficheros, bytes, sha256, triángulos y
+   tamaño de textura; por época, las banderas de forma (`features`), el cuerpo, el `headSocket` y el volante. Solo
+   entran los `designs-<desde>-<hasta>.json`; la antigua muestra es un fixture de tests
+   (`three/assets/__fixtures__/helmet-designs-sample.json`).
+
+| Época | Años | Qué cambia | Fuente |
+| --- | --- | --- | --- |
+| `1980` | 1980–1992 | Carcasa redonda, abertura grande (57–96°), sin alerones ni tomas | Cronología de Bell (bellracing.com/product-evolution), McLaren |
+| `1993` | 1993–1996 | Trasera plana con gurneys en la nuca y la mentonera | Bell Feuling SS (1993) |
+| `1997` | 1997–2002 | Alerón trasero integrado y toma de aire sobre la visera | Bell Dominator (1997), McLaren, The Drive |
+| `2003` | 2003–2010 | Postes HANS | FIA: HANS obligatorio en F1 desde el 1-1-2003 (crash.net, grandprix.com) |
+| `2011` | 2011–2018 | Franja de Zylon de 50 mm en la visera | FIA 2011 visor spec, autoracing1, auto123 (recomendada/obligatoria según la fuente) |
+| `2019` | 2019–2026 | FIA 8860-2018: borde superior de la abertura ~10 mm (4°) más bajo, sin Zylon | fia.com, formula1.com, motorsport.com |
+
+Salidas: `public/manager-assets/helmets/<designId>.<época>.<lod>.glb`, `helmets/thumbs/<designId>.png` (tres cuartos
+delantero por el costado izquierdo, 320 px, en la carcasa más reciente del diseño), `driver/driver-<época>.<lod>.glb`;
+intermedios en `.cache/helmets/` (texturas por hash del diseño, GLB sin comprimir, `state.json` para no repetir lo
+que no cambió). Medido en la muestra (24 diseños, 30 variantes): casco lod0 75–105 KB (~12.500 triángulos, textura
+1024), lod1 32–50 KB (~3.300, 512), presupuesto 300 KB por fichero (`helmets.budgetBytes`); cuerpo lod0 22–33 KB
+(3.000–5.200 triángulos), lod1 11–15 KB; miniatura 47–67 KB. Una pasada completa de la muestra tarda ~50 s con 4 lotes. Pasada completa (2026-11-30, 487 diseños): 599
+variantes × 2 LOD = 1.198 GLB de casco, 77,8 MB en total, el mayor 150 KB; 487 miniaturas (35 MB); ~6 min con 8 lotes.
+`engine/packs/helmetAssets.test.js` comprueba esquemas, épocas contiguas, HANS/Zylon/8860 en sus años, banderas de
+todas las nacionalidades y que ninguna variante del manifiesto cae fuera de su época.
+
 ## Motores grabados (`engine_sounds.py`)
 
 ```bash

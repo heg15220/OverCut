@@ -1,0 +1,5367 @@
+{
+  "$comment": "Diseños de casco de los pilotos cuyo primer año en drivers-1980.json está entre 1980 y 1984 (RF-3D-02, RF-3D-05, RF-3D-06, RNF-07, SRS §6, SRS §3.3/§7.3). Hechos escritos con nuestras palabras y su fuente; sin imágenes, logos ni marcas. Contrato en docs/manager/helmets/DESIGN-SCHEMA.md. Senna se copia de designs-sample.json.",
+  "version": 1,
+  "range": [
+    1980,
+    1984
+  ],
+  "drivers": [
+    {
+      "driverId": "alain-prost",
+      "name": "Alain Prost",
+      "designs": [
+        {
+          "id": "alain-prost-1",
+          "from": 1980,
+          "to": 1980,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "halo",
+              "color": "#1E3C96",
+              "zone": "front",
+              "params": {
+                "width": 0.06
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "position": 0.36,
+                "width": 0.025,
+                "length": 0.45,
+                "mirror": true
+              }
+            },
+            {
+              "type": "text",
+              "color": "#1E3C96",
+              "zone": "side",
+              "params": {
+                "position": 0.3,
+                "size": 0.05,
+                "mirror": true,
+                "value": "PROST"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Primera etapa en McLaren: casco blanco con azul alrededor de la abertura de la visera y una línea roja lateral que lleva el apellido. Wikipedia menciona además un símbolo blanco en forma de Y invertida con filetes rojos y líneas rojas en lo alto, que no se modela por falta de detalle. Logos omitidos.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Alain_Prost",
+              "kind": "text",
+              "what": "Casco con los colores de la bandera francesa y el nombre en el costado; al principio blanco con azul alrededor de la visera; en Renault más azul detrás; en 1985 azul alrededor de la visera y franja lateral azul en forma de P, aro blanco con filetes rojos arriba y mitad trasera azul; lo mantuvo en Ferrari y Williams."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/09/08/cascos-historicos-alain-prost/",
+              "kind": "text",
+              "what": "Debut en McLaren: blanco con detalles azules en la visera y línea roja con el apellido; Renault: más azul detrás y medio disco azul arriba; 1984: banda blanca entre dos filetes rojos sobre la visera; 1985: azul en el frente; 1993: aro azul con hueco blanco arriba (patrocinador)."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "alain-prost-2",
+          "from": 1981,
+          "to": 1983,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "halo",
+              "color": "#1E3C96",
+              "zone": "front",
+              "params": {
+                "width": 0.06
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#1E3C96",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.45,
+                "width": 0.4,
+                "length": 0.25
+              }
+            },
+            {
+              "type": "crown",
+              "color": "#1E3C96",
+              "zone": "crown",
+              "params": {
+                "position": 0.8,
+                "size": 0.3
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "position": 0.36,
+                "width": 0.025,
+                "length": 0.45,
+                "mirror": true
+              }
+            },
+            {
+              "type": "text",
+              "color": "#1E3C96",
+              "zone": "side",
+              "params": {
+                "position": 0.3,
+                "size": 0.05,
+                "mirror": true,
+                "value": "PROST"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Etapa Renault: más azul, sobre todo en la nuca y en medio casquete superior (un medio disco en vez del disco completo). La extensión exacta del medio disco se modela como casquete; el render no distingue la mitad trasera. Rango 1981-1983 inferido por el equipo.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Alain_Prost",
+              "kind": "text",
+              "what": "Casco con los colores de la bandera francesa y el nombre en el costado; al principio blanco con azul alrededor de la visera; en Renault más azul detrás; en 1985 azul alrededor de la visera y franja lateral azul en forma de P, aro blanco con filetes rojos arriba y mitad trasera azul; lo mantuvo en Ferrari y Williams."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/09/08/cascos-historicos-alain-prost/",
+              "kind": "text",
+              "what": "Debut en McLaren: blanco con detalles azules en la visera y línea roja con el apellido; Renault: más azul detrás y medio disco azul arriba; 1984: banda blanca entre dos filetes rojos sobre la visera; 1985: azul en el frente; 1993: aro azul con hueco blanco arriba (patrocinador)."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "alain-prost-3",
+          "from": 1984,
+          "to": 1984,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "halo",
+              "color": "#1E3C96",
+              "zone": "front",
+              "params": {
+                "width": 0.05
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1E3C96",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "width": 0.05,
+                "length": 0.4,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "color2": "#D7101B",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.66,
+                "width": 0.05,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#1E3C96",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.7,
+                "width": 0.25,
+                "length": 0.25
+              }
+            },
+            {
+              "type": "text",
+              "color": "#1E3C96",
+              "zone": "side",
+              "params": {
+                "position": 0.28,
+                "size": 0.05,
+                "mirror": true,
+                "value": "ALAIN PROST"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Vuelta a McLaren: vuelve la línea lateral azul unida al frente, que deja un área blanca con forma de P; banda blanca perfilada por dos filetes rojos justo encima de la visera; nombre y apellido en letra más pequeña.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Alain_Prost",
+              "kind": "text",
+              "what": "Casco con los colores de la bandera francesa y el nombre en el costado; al principio blanco con azul alrededor de la visera; en Renault más azul detrás; en 1985 azul alrededor de la visera y franja lateral azul en forma de P, aro blanco con filetes rojos arriba y mitad trasera azul; lo mantuvo en Ferrari y Williams."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/09/08/cascos-historicos-alain-prost/",
+              "kind": "text",
+              "what": "Debut en McLaren: blanco con detalles azules en la visera y línea roja con el apellido; Renault: más azul detrás y medio disco azul arriba; 1984: banda blanca entre dos filetes rojos sobre la visera; 1985: azul en el frente; 1993: aro azul con hueco blanco arriba (patrocinador)."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "alain-prost-4",
+          "from": 1985,
+          "to": 1991,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "halo",
+              "color": "#1E3C96",
+              "zone": "front",
+              "params": {
+                "width": 0.09
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1E3C96",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "width": 0.06,
+                "length": 0.4,
+                "mirror": true
+              }
+            },
+            {
+              "type": "ring",
+              "color": "#FFFFFF",
+              "color2": "#D7101B",
+              "zone": "crown",
+              "params": {
+                "position": 0.82,
+                "width": 0.06
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#1E3C96",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.78,
+                "width": 0.2,
+                "length": 0.3
+              }
+            },
+            {
+              "type": "text",
+              "color": "#1E3C96",
+              "zone": "side",
+              "params": {
+                "position": 0.28,
+                "size": 0.05,
+                "mirror": true,
+                "value": "ALAIN PROST"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Diseño más reconocible, desde 1985: azul envolviendo el frente y perfilando la visera, franja lateral azul que forma una P dentro del blanco, aro blanco con filetes rojos en lo alto y mitad trasera del casquete azul. Se mantiene en Ferrari (1990-1991). 1992 no corrió.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Alain_Prost",
+              "kind": "text",
+              "what": "Casco con los colores de la bandera francesa y el nombre en el costado; al principio blanco con azul alrededor de la visera; en Renault más azul detrás; en 1985 azul alrededor de la visera y franja lateral azul en forma de P, aro blanco con filetes rojos arriba y mitad trasera azul; lo mantuvo en Ferrari y Williams."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/09/08/cascos-historicos-alain-prost/",
+              "kind": "text",
+              "what": "Debut en McLaren: blanco con detalles azules en la visera y línea roja con el apellido; Renault: más azul detrás y medio disco azul arriba; 1984: banda blanca entre dos filetes rojos sobre la visera; 1985: azul en el frente; 1993: aro azul con hueco blanco arriba (patrocinador)."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "alain-prost-5",
+          "from": 1993,
+          "to": 1993,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "halo",
+              "color": "#1E3C96",
+              "zone": "front",
+              "params": {
+                "width": 0.09
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1E3C96",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "width": 0.06,
+                "length": 0.4,
+                "mirror": true
+              }
+            },
+            {
+              "type": "ring",
+              "color": "#1E3C96",
+              "zone": "crown",
+              "params": {
+                "position": 0.82,
+                "width": 0.06
+              }
+            },
+            {
+              "type": "crown",
+              "color": "#FFFFFF",
+              "zone": "crown",
+              "params": {
+                "position": 0.88,
+                "size": 0.2
+              }
+            },
+            {
+              "type": "text",
+              "color": "#1E3C96",
+              "zone": "side",
+              "params": {
+                "position": 0.28,
+                "size": 0.05,
+                "mirror": true,
+                "value": "ALAIN PROST"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Williams 1993: el patrocinador ocupa lo alto y la parte superior queda como un aro azul alrededor de un espacio blanco. El logo de ese espacio se omite.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Alain_Prost",
+              "kind": "text",
+              "what": "Casco con los colores de la bandera francesa y el nombre en el costado; al principio blanco con azul alrededor de la visera; en Renault más azul detrás; en 1985 azul alrededor de la visera y franja lateral azul en forma de P, aro blanco con filetes rojos arriba y mitad trasera azul; lo mantuvo en Ferrari y Williams."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/09/08/cascos-historicos-alain-prost/",
+              "kind": "text",
+              "what": "Debut en McLaren: blanco con detalles azules en la visera y línea roja con el apellido; Renault: más azul detrás y medio disco azul arriba; 1984: banda blanca entre dos filetes rojos sobre la visera; 1985: azul en el frente; 1993: aro azul con hueco blanco arriba (patrocinador)."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "alan-jones",
+      "name": "Alan Jones",
+      "designs": [
+        {
+          "id": "alan-jones-1",
+          "from": 1980,
+          "to": 1986,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#D40000",
+              "zone": "side",
+              "params": {
+                "position": 0.6,
+                "width": 0.025,
+                "length": 0.45,
+                "angle": -15,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D40000",
+              "zone": "side",
+              "params": {
+                "position": 0.45,
+                "width": 0.025,
+                "length": 0.4,
+                "angle": 20,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#D40000",
+              "zone": "side",
+              "params": {
+                "position": 0.25,
+                "width": 0.025,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Solo blanco y rojo: las líneas rojas del costado dibujan el contorno de un casco abierto de los 60-70 y una línea horizontal baja es decorativa. La silueta de canguro que llevó en algunas carreras no se modela (fechas desconocidas). 1983-1986 no descritos: inferido igual.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/05/17/cascos-historicos-alan-jones/",
+              "kind": "text",
+              "what": "Blanco con líneas rojas que dibujan el perfil de un casco abierto; línea horizontal baja decorativa; logos crecientes en Williams."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "andrea-de-cesaris",
+      "name": "Andrea de Cesaris",
+      "designs": [
+        {
+          "id": "andrea-de-cesaris-1",
+          "from": 1980,
+          "to": 1994,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "panel",
+              "color": "#009246",
+              "zone": "side",
+              "params": {
+                "u": 0.18,
+                "position": 0.45,
+                "width": 0.3,
+                "length": 0.15,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#CE2B37",
+              "zone": "side",
+              "params": {
+                "u": 0.34,
+                "position": 0.45,
+                "width": 0.3,
+                "length": 0.15,
+                "mirror": true
+              }
+            },
+            {
+              "type": "ring",
+              "color": "#CE2B37",
+              "zone": "crown",
+              "params": {
+                "position": 0.85,
+                "width": 0.015
+              }
+            },
+            {
+              "type": "band",
+              "color": "#009246",
+              "zone": "all",
+              "params": {
+                "position": 0.12,
+                "width": 0.015,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Blanco con verde y rojo en diagonal en los costados (visto desde la izquierda, verde delante y rojo detrás con un hueco blanco entre ellos: tricolor); filete rojo fino arriba y verde fino en la base. Evolucionó poco (líneas laterales más marcadas); el aro superior para patrocinadores se añadió después sin fecha clara y no se modela.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/06/16/cascos-historicos-andrea-de-cesaris/",
+              "kind": "text",
+              "what": "Fondo blanco, verde y rojo en diagonal en los costados con hueco blanco, filete rojo arriba y verde abajo."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "bruno-giacomelli",
+      "name": "Bruno Giacomelli",
+      "designs": [
+        {
+          "id": "bruno-giacomelli-1",
+          "from": 1980,
+          "to": 1990,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009246",
+              "color2": "#CE2B37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "IT"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (IT) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "carlos-reutemann",
+      "name": "Carlos Reutemann",
+      "designs": [
+        {
+          "id": "carlos-reutemann-1",
+          "from": 1980,
+          "to": 1982,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#1B2F6B",
+              "zone": "crown",
+              "params": {
+                "position": 0.82,
+                "size": 0.3
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#F6D000",
+              "zone": "side",
+              "params": {
+                "u": 0.25,
+                "position": 0.45,
+                "width": 0.2,
+                "length": 0.25,
+                "mirror": true
+              }
+            },
+            {
+              "type": "outline",
+              "color": "#C9A13B",
+              "zone": "side"
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Blanco con un círculo azul oscuro arriba y trapecios amarillos en los costados, con bordes dorados (colores del escudo de Santa Fe). Sin patrocinador llevaba la bandera argentina en la zona amarilla (no modelado). Prácticamente igual toda su carrera.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/03/15/cascos-historicos-carlos-reutemann/",
+              "kind": "text",
+              "what": "Blanco, círculo azul oscuro arriba, trapecios amarillos a los lados con bordes dorados; colores del escudo de Santa Fe."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "clay-regazzoni",
+      "name": "Clay Regazzoni",
+      "designs": [
+        {
+          "id": "clay-regazzoni-1",
+          "from": 1980,
+          "to": 1980,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#D40000",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.05,
+                "length": 0.4,
+                "angle": -20,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "front",
+              "params": {
+                "position": 0.75,
+                "size": 0.1,
+                "country": "CH"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Casco integral blanco con un trazo rojo curvo en el costado y la bandera suiza en lo alto del frente; la firma del costado no se dibuja. El fondo blanco viene de su casco abierto anterior y se infiere para el integral.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/11/24/cascos-historicos-suiza-y-sus-pilotos/",
+              "kind": "text",
+              "what": "Primero abierto, blanco con detalles rojos; después integral con la bandera suiza arriba en el centro, un trazo rojo curvo y su firma en el costado."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "dave-kennedy",
+      "name": "Dave Kennedy",
+      "designs": [
+        {
+          "id": "dave-kennedy-1",
+          "from": 1980,
+          "to": 1980,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#169B62",
+              "color2": "#FF883E",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "IE"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (IE) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "derek-daly",
+      "name": "Derek Daly",
+      "designs": [
+        {
+          "id": "derek-daly-1",
+          "from": 1980,
+          "to": 1982,
+          "base": "#169B62",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "arrow",
+              "color": "#F6D000",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "length": 0.35,
+                "size": 0.25,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Una crónica de 1978 menciona la flecha amarilla característica de su casco. El fondo verde (Irlanda) y la forma de la flecha son inferidos; no se ha encontrado foto descrita de 1980-1982.",
+          "sources": [
+            {
+              "url": "https://www.the42.ie/derek-daly-formula-1-4140901-Jul2018/",
+              "kind": "text",
+              "what": "Resumen del buscador: crónica de 1978 que cita la flecha amarilla de su casco (la página no se pudo abrir)."
+            }
+          ],
+          "confidence": "NV",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "desire-wilson",
+      "name": "Desiré Wilson",
+      "designs": [
+        {
+          "id": "desire-wilson-1",
+          "from": 1980,
+          "to": 1980,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#FF7F00",
+              "color2": "#002395",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (ZA) de la época (naranja, blanco y azul; sin capa flag para no dibujar la bandera posterior a 1994). Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "didier-pironi",
+      "name": "Didier Pironi",
+      "designs": [
+        {
+          "id": "didier-pironi-1",
+          "from": 1980,
+          "to": 1982,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#1B2F6B",
+              "zone": "crown",
+              "params": {
+                "position": 0.82,
+                "size": 0.3
+              }
+            },
+            {
+              "type": "band",
+              "color": "#1B2F6B",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.09,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#1B2F6B",
+              "zone": "side",
+              "params": {
+                "u": 0.25,
+                "position": 0.5,
+                "width": 0.16,
+                "length": 0.12,
+                "mirror": true
+              }
+            },
+            {
+              "type": "text",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.12,
+                "size": 0.05,
+                "mirror": true,
+                "value": "DIDIER PIRONI"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Inferido: las fuentes dicen que el diseño de Keke Rosberg (blanco, disco azul arriba, rectángulo azul sobre la visera y rectángulos detrás) era muy parecido al de Pironi; la réplica de Ferrari 1982 lleva su nombre en negro en el borde inferior de cada costado. Colores y disposición no verificados.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Keke_Rosberg",
+              "kind": "text",
+              "what": "La disposición del casco de Rosberg se parecía a la de Didier Pironi."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/02/23/cascos-historicos-keke-y-nico-rosberg/",
+              "kind": "text",
+              "what": "Rectángulos redondeados de costados y nuca con un diseño muy parecido al de Pironi."
+            },
+            {
+              "url": "https://hofcollection.com/products/1982-didier-pironi-replica-gpa-scuderia-ferrari-f1-helmet-helmet",
+              "kind": "text",
+              "what": "Resumen del buscador de una réplica de 1982: nombre en negro en el borde inferior de cada costado (la página no se pudo abrir)."
+            }
+          ],
+          "confidence": "NV",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "eddie-cheever",
+      "name": "Eddie Cheever",
+      "designs": [
+        {
+          "id": "eddie-cheever-1",
+          "from": 1980,
+          "to": 1989,
+          "base": "#C8102E",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "split",
+              "color": "#1B2F6B",
+              "zone": "all",
+              "params": {
+                "position": 0.5,
+                "angle": 0
+              }
+            },
+            {
+              "type": "star",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "u": 0.25,
+                "size": 0.18,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.015,
+                "length": 0.3,
+                "count": 5,
+                "spacing": 0.04,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "front",
+              "params": {
+                "position": 0.66,
+                "width": 0.04,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Mitad superior roja y mitad inferior azul; una gran estrella blanca en el costado de cuyas puntas salen cinco líneas blancas; barra blanca sobre la visera (en una carrera fue azul). Sin cambios en sus diez años de F1 salvo logos y visera.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/09/15/cascos-historicos-eddie-cheever/",
+              "kind": "text",
+              "what": "Rojo arriba y azul abajo, estrella blanca grande en el costado con cinco líneas; barra blanca sobre la visera; mismo diseño en F1."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "elio-de-angelis",
+      "name": "Elio de Angelis",
+      "designs": [
+        {
+          "id": "elio-de-angelis-1",
+          "from": 1980,
+          "to": 1986,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.035,
+                "length": 0.5,
+                "angle": -10,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.44,
+                "width": 0.035,
+                "length": 0.5,
+                "angle": -10,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Líneas roja y negra a lo largo de cada costado, diseño sencillo. El fondo blanco se infiere del homenaje de Jean Alesi (blanco con líneas roja y negra); la forma exacta de las líneas no está verificada.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/03/31/cascos-historicos-elio-de-angelis-y-jean-alesi/",
+              "kind": "text",
+              "what": "Líneas rojas y negras a lo largo de cada costado; casco Simpson Bandit; Alesi lo copió como homenaje."
+            },
+            {
+              "url": "https://www.autosport.com/f1/news/ten-best-f1-helmet-designs-villeneuve-hill-and-other-iconic-helmets-5017127/5017127/",
+              "kind": "text",
+              "what": "El casco de Alesi, homenaje a De Angelis: líneas roja y negra sobre fondo blanco."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "emerson-fittipaldi",
+      "name": "Emerson Fittipaldi",
+      "designs": [
+        {
+          "id": "emerson-fittipaldi-1",
+          "from": 1980,
+          "to": 1980,
+          "base": "#2A4C9A",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "panel",
+              "color": "#F26B1D",
+              "zone": "front",
+              "params": {
+                "u": 0,
+                "position": 0.75,
+                "width": 0.2,
+                "length": 0.3
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#D40000",
+              "zone": "side",
+              "params": {
+                "u": 0.3,
+                "position": 0.25,
+                "width": 0.15,
+                "length": 0.3,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Diseño de Sid Mosca: azul oscuro (más claro desde su etapa en su propio equipo) con naranja en la parte alta delantera y rojo en la baja lateral. Disposición exacta de 1980 no descrita.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/07/14/cascos-historicos-emerson-fittipaldi/",
+              "kind": "text",
+              "what": "Base azul oscuro con naranja arriba delante y rojo abajo en el costado; el azul se aclaró en su propio equipo."
+            },
+            {
+              "url": "https://www.autosport.com/f1/news/ten-best-f1-helmet-designs-villeneuve-hill-and-other-iconic-helmets-5017127/5017127/",
+              "kind": "text",
+              "what": "Trazos rojos sobre fondo azul oscuro o negro con pequeña bandera brasileña."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "geoff-lees",
+      "name": "Geoff Lees",
+      "designs": [
+        {
+          "id": "geoff-lees-1",
+          "from": 1980,
+          "to": 1982,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#012169",
+              "color2": "#C8102E",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "GB"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (GB) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "gilles-villeneuve",
+      "name": "Gilles Villeneuve",
+      "designs": [
+        {
+          "id": "gilles-villeneuve-1",
+          "from": 1980,
+          "to": 1982,
+          "base": "#111111",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "chevron",
+              "color": "#D40000",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "size": 0.35,
+                "angle": 50,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Casco negro con una V roja estilizada en cada costado, diseñada con su mujer Joann. No se documentan cambios en sus años de Ferrari. Logos omitidos.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Gilles_Villeneuve",
+              "kind": "text",
+              "what": "Casco negro con una V roja estilizada en cada costado, diseñado con su mujer."
+            },
+            {
+              "url": "https://www.autosport.com/f1/news/ten-best-f1-helmet-designs-villeneuve-hill-and-other-iconic-helmets-5017127/5017127/",
+              "kind": "text",
+              "what": "V roja estilizada sobre fondo oscuro, a juego con el rojo de Ferrari."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "harald-ertl",
+      "name": "Harald Ertl",
+      "designs": [
+        {
+          "id": "harald-ertl-1",
+          "from": 1980,
+          "to": 1980,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#ED2939",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "AT"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (AT) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "hector-rebaque",
+      "name": "Hector Rebaque",
+      "designs": [
+        {
+          "id": "hector-rebaque-1",
+          "from": 1980,
+          "to": 1981,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#006847",
+              "color2": "#CE1126",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "MX"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (MX) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "jacques-laffite",
+      "name": "Jacques Laffite",
+      "designs": [
+        {
+          "id": "jacques-laffite-1",
+          "from": 1980,
+          "to": 1986,
+          "base": "#0F3B24",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "panel",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "u": 0.25,
+                "position": 0.45,
+                "width": 0.08,
+                "length": 0.3,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Verde muy oscuro (cercano al verde inglés; en fotos parece negro o azul) sin gráficos; adhesivos blancos y rojos de una escuela de pilotaje rodean los costados (marca: aquí un bloque blanco liso). El tono varía según el año.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/07/05/cascos-historicos-jacques-laffite/",
+              "kind": "text",
+              "what": "Verde muy oscuro sin gráficos, con adhesivos blancos y rojos de la escuela Winfield en los costados; tono variable por año."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "jan-lammers",
+      "name": "Jan Lammers",
+      "designs": [
+        {
+          "id": "jan-lammers-1",
+          "from": 1980,
+          "to": 1992,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#AE1C28",
+              "color2": "#21468B",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "NL"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (NL) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "jean-pierre-jabouille",
+      "name": "Jean-Pierre Jabouille",
+      "designs": [
+        {
+          "id": "jean-pierre-jabouille-1",
+          "from": 1980,
+          "to": 1981,
+          "base": "#D40000",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#1E3C96",
+              "color2": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.5,
+                "width": 0.12,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "top",
+              "params": {
+                "position": 0.95,
+                "width": 0.02,
+                "length": 1
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Rojo con una banda azul en los costados que rodea el casco, separada del rojo por dos filetes blancos, y una línea blanca que cruza lo alto de delante atrás (colores de París). En Ligier (1981) un casco de abertura más estrecha hacía más visible el azul; colores iguales.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/04/12/cascos-historicos-jean-pierre-jabouille/",
+              "kind": "text",
+              "what": "Base roja, banda azul envolvente con dos filetes blancos y línea blanca por lo alto; en Ligier abertura más estrecha."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "jean-pierre-jarier",
+      "name": "Jean-Pierre Jarier",
+      "designs": [
+        {
+          "id": "jean-pierre-jarier-1",
+          "from": 1980,
+          "to": 1983,
+          "base": "#0055A4",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "color2": "#EF4135",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "FR"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (FR) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "jochen-mass",
+      "name": "Jochen Mass",
+      "designs": [
+        {
+          "id": "jochen-mass-1",
+          "from": 1980,
+          "to": 1982,
+          "base": "#111111",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#DD0000",
+              "color2": "#FFCE00",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "DE"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (DE) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "jody-scheckter",
+      "name": "Jody Scheckter",
+      "designs": [
+        {
+          "id": "jody-scheckter-1",
+          "from": 1980,
+          "to": 1980,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#F28C00",
+              "color2": "#1B2F6B",
+              "zone": "all",
+              "params": {
+                "position": 0.5,
+                "width": 0.1,
+                "mirror": true
+              }
+            },
+            {
+              "type": "text",
+              "color": "#1B2F6B",
+              "zone": "side",
+              "params": {
+                "position": 0.3,
+                "size": 0.05,
+                "mirror": true,
+                "value": "JODY"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Blanco con una banda naranja (a veces leída como amarilla) alrededor del costado, separada por dos filetes azul oscuro; «JODY» en azul oscuro en la parte baja del costado. Igual toda su carrera salvo logos en la visera.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/01/12/cascos-historicos-jody-scheckter/",
+              "kind": "text",
+              "what": "Blanco, banda naranja con filetes azul oscuro, «JODY» en azul oscuro abajo; sin cambios salvo logos."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "john-watson",
+      "name": "John Watson",
+      "designs": [
+        {
+          "id": "john-watson-1",
+          "from": 1980,
+          "to": 1985,
+          "base": "#FF6A13",
+          "finish": "fluo",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#C0C4CC",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.04,
+                "length": 0.5,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Una ficha de subasta de una réplica de 1980 lo describe en naranja flúor con gráficos plateados. Disposición de los gráficos no descrita: la franja plateada es una aproximación. Resto de años inferido.",
+          "sources": [
+            {
+              "url": "https://catawiki.com/en/l/88236129-mclaren-john-watson-1980-replica-helmet",
+              "kind": "text",
+              "what": "Resumen del buscador de una réplica de 1980: naranja flúor con gráficos plateados (la página no se pudo abrir)."
+            }
+          ],
+          "confidence": "NV",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "keke-rosberg",
+      "name": "Keke Rosberg",
+      "designs": [
+        {
+          "id": "keke-rosberg-1",
+          "from": 1980,
+          "to": 1983,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#1B2F6B",
+              "zone": "crown",
+              "params": {
+                "position": 0.82,
+                "size": 0.3
+              }
+            },
+            {
+              "type": "band",
+              "color": "#1B2F6B",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.09,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#6E9FD6",
+              "zone": "side",
+              "params": {
+                "u": 0.25,
+                "position": 0.5,
+                "width": 0.16,
+                "length": 0.12,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#6E9FD6",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.5,
+                "width": 0.16,
+                "length": 0.12
+              }
+            },
+            {
+              "type": "text",
+              "color": "#1B2F6B",
+              "zone": "side",
+              "params": {
+                "position": 0.25,
+                "size": 0.05,
+                "mirror": true,
+                "value": "KEKE"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Diseño de 1979 de Sid Mosca: blanco, disco azul marino arriba, banda azul sobre la visera y rectángulos redondeados azul más claro en costados y nuca; «Keke» en la parte baja del costado. Lo llevó hasta 1983.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Keke_Rosberg",
+              "kind": "text",
+              "what": "Blanco con círculo azul arriba, rectángulo azul grande sobre la visera y rectángulos azules menores detrás (diseño de Sid Mosca); en 1984 los rectángulos pasan a un trapecio amarillo."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/02/23/cascos-historicos-keke-y-nico-rosberg/",
+              "kind": "text",
+              "what": "1980-1983 disco azul arriba, banda azul alrededor de la visera y rectángulos redondeados azul claro en costados y nuca, «Keke» abajo; 1984 un gran panel amarillo; desde finales de 1984 un filete negro perfila las zonas."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "keke-rosberg-2",
+          "from": 1984,
+          "to": 1986,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#1B2F6B",
+              "zone": "crown",
+              "params": {
+                "position": 0.82,
+                "size": 0.3
+              }
+            },
+            {
+              "type": "band",
+              "color": "#1B2F6B",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.64,
+                "width": 0.09,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#F6D000",
+              "zone": "side",
+              "params": {
+                "u": 0.3,
+                "position": 0.5,
+                "width": 0.2,
+                "length": 0.3,
+                "mirror": true
+              }
+            },
+            {
+              "type": "outline",
+              "color": "#111111",
+              "zone": "side"
+            },
+            {
+              "type": "text",
+              "color": "#1B2F6B",
+              "zone": "side",
+              "params": {
+                "position": 0.25,
+                "size": 0.05,
+                "mirror": true,
+                "value": "KEKE"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Desde 1984 los rectángulos de costados y nuca se funden en un gran panel (trapecio) amarillo; se mantienen el disco y la banda azul marino. Un filete negro fino perfila las zonas desde finales de 1984 (fecha exacta no verificada); se modela en todo el rango.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Keke_Rosberg",
+              "kind": "text",
+              "what": "Blanco con círculo azul arriba, rectángulo azul grande sobre la visera y rectángulos azules menores detrás (diseño de Sid Mosca); en 1984 los rectángulos pasan a un trapecio amarillo."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/02/23/cascos-historicos-keke-y-nico-rosberg/",
+              "kind": "text",
+              "what": "1980-1983 disco azul arriba, banda azul alrededor de la visera y rectángulos redondeados azul claro en costados y nuca, «Keke» abajo; 1984 un gran panel amarillo; desde finales de 1984 un filete negro perfila las zonas."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "kevin-cogan",
+      "name": "Kevin Cogan",
+      "designs": [
+        {
+          "id": "kevin-cogan-1",
+          "from": 1980,
+          "to": 1981,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#3C3B6E",
+              "color2": "#B22234",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "US"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (US) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "manfred-winkelhock",
+      "name": "Manfred Winkelhock",
+      "designs": [
+        {
+          "id": "manfred-winkelhock-1",
+          "from": 1980,
+          "to": 1985,
+          "base": "#111111",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#DD0000",
+              "color2": "#FFCE00",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "DE"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (DE) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "marc-surer",
+      "name": "Marc Surer",
+      "designs": [
+        {
+          "id": "marc-surer-1",
+          "from": 1980,
+          "to": 1986,
+          "base": "#D52B1E",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "CH"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (CH) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "mario-andretti",
+      "name": "Mario Andretti",
+      "designs": [
+        {
+          "id": "mario-andretti-1",
+          "from": 1980,
+          "to": 1982,
+          "base": "#C0C4CC",
+          "finish": "metallic",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#D40000",
+              "color2": "#1E3C96",
+              "zone": "top",
+              "params": {
+                "position": 0.95,
+                "width": 0.1,
+                "length": 1
+              }
+            },
+            {
+              "type": "text",
+              "color": "#D40000",
+              "zone": "side",
+              "params": {
+                "position": 0.35,
+                "size": 0.05,
+                "mirror": true,
+                "value": "ANDRETTI"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Plata con una franja roja central que va de la nuca por lo alto hasta el frente, más ancha que la lateral de sus primeros años, con filetes azules finos a cada lado; apellido manuscrito en el costado. La fuente describe la época del casco integral sin fechas: rango inferido.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/10/27/cascos-historicos-familia-andretti/",
+              "kind": "text",
+              "what": "Casco plateado con franja central roja de la nuca al frente, filetes azules finos y apellido manuscrito en el costado."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "mike-thackwell",
+      "name": "Mike Thackwell",
+      "designs": [
+        {
+          "id": "mike-thackwell-1",
+          "from": 1980,
+          "to": 1984,
+          "base": "#00247D",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#CC142B",
+              "color2": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "NZ"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (NZ) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "nelson-piquet",
+      "name": "Nelson Piquet",
+      "designs": [
+        {
+          "id": "nelson-piquet-1",
+          "from": 1980,
+          "to": 1987,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#D40000",
+              "color2": "#111111",
+              "zone": "all",
+              "params": {
+                "position": 0.62,
+                "width": 0.05,
+                "length": 1,
+                "angle": -20,
+                "mirror": true
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#D40000",
+              "color2": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.62,
+                "count": 2,
+                "size": 0.12,
+                "mirror": true
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#D40000",
+              "color2": "#111111",
+              "zone": "top",
+              "params": {
+                "position": 0.93,
+                "count": 1,
+                "size": 0.1
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Blanco con la «costura de pelota de tenis» (línea gruesa sinuosa que rodea el casco) y gotas en las zonas redondeadas de costados y cénit, en rojo intenso con perfil negro (Brabham y Williams). La costura se aproxima con una línea inclinada que da la vuelta; el render no hace curvas en S. Logos omitidos.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Nelson_Piquet",
+              "kind": "text",
+              "what": "Casco blanco con una línea central gruesa como la costura de una pelota de tenis y gotas en los costados y arriba, en rojo o naranja con perfil negro; en Lotus partes amarillas; con Benetton vuelve a rojo intenso."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/06/30/cascos-historicos-nelson-nelsinho-y-pedro-piquet/",
+              "kind": "text",
+              "what": "Fondo blanco con rojo; dos gotas rojas por costado; rojo más intenso en Brabham y Williams; en Lotus las gotas pasan a amarillo y el rojo tira a naranja; con Benetton vuelve al rojo."
+            },
+            {
+              "url": "https://www.autosport.com/f1/news/ten-best-f1-helmet-designs-villeneuve-hill-and-other-iconic-helmets-5017127/5017127/",
+              "kind": "text",
+              "what": "Forma de gota con una cinta roja que la rodea."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "nelson-piquet-2",
+          "from": 1988,
+          "to": 1989,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#F26B1D",
+              "color2": "#111111",
+              "zone": "all",
+              "params": {
+                "position": 0.62,
+                "width": 0.05,
+                "length": 1,
+                "angle": -20,
+                "mirror": true
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#F6D000",
+              "color2": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.62,
+                "count": 2,
+                "size": 0.12,
+                "mirror": true
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#F6D000",
+              "color2": "#111111",
+              "zone": "top",
+              "params": {
+                "position": 0.93,
+                "count": 1,
+                "size": 0.1
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Lotus: la costura pasa a naranja y las gotas de los costados a amarillo (zona del patrocinador); el logo se omite.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Nelson_Piquet",
+              "kind": "text",
+              "what": "Casco blanco con una línea central gruesa como la costura de una pelota de tenis y gotas en los costados y arriba, en rojo o naranja con perfil negro; en Lotus partes amarillas; con Benetton vuelve a rojo intenso."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/06/30/cascos-historicos-nelson-nelsinho-y-pedro-piquet/",
+              "kind": "text",
+              "what": "Fondo blanco con rojo; dos gotas rojas por costado; rojo más intenso en Brabham y Williams; en Lotus las gotas pasan a amarillo y el rojo tira a naranja; con Benetton vuelve al rojo."
+            },
+            {
+              "url": "https://www.autosport.com/f1/news/ten-best-f1-helmet-designs-villeneuve-hill-and-other-iconic-helmets-5017127/5017127/",
+              "kind": "text",
+              "what": "Forma de gota con una cinta roja que la rodea."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "nelson-piquet-3",
+          "from": 1990,
+          "to": 1991,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#C00000",
+              "color2": "#111111",
+              "zone": "all",
+              "params": {
+                "position": 0.62,
+                "width": 0.05,
+                "length": 1,
+                "angle": -20,
+                "mirror": true
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#C00000",
+              "color2": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.62,
+                "count": 2,
+                "size": 0.12,
+                "mirror": true
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#C00000",
+              "color2": "#111111",
+              "zone": "top",
+              "params": {
+                "position": 0.93,
+                "count": 1,
+                "size": 0.1
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Benetton: vuelve al rojo intenso de siempre sobre blanco.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Nelson_Piquet",
+              "kind": "text",
+              "what": "Casco blanco con una línea central gruesa como la costura de una pelota de tenis y gotas en los costados y arriba, en rojo o naranja con perfil negro; en Lotus partes amarillas; con Benetton vuelve a rojo intenso."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/06/30/cascos-historicos-nelson-nelsinho-y-pedro-piquet/",
+              "kind": "text",
+              "what": "Fondo blanco con rojo; dos gotas rojas por costado; rojo más intenso en Brabham y Williams; en Lotus las gotas pasan a amarillo y el rojo tira a naranja; con Benetton vuelve al rojo."
+            },
+            {
+              "url": "https://www.autosport.com/f1/news/ten-best-f1-helmet-designs-villeneuve-hill-and-other-iconic-helmets-5017127/5017127/",
+              "kind": "text",
+              "what": "Forma de gota con una cinta roja que la rodea."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "nigel-mansell",
+      "name": "Nigel Mansell",
+      "designs": [
+        {
+          "id": "nigel-mansell-1",
+          "from": 1980,
+          "to": 1990,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "arrow",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "length": 0.4,
+                "size": 0.3,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#1E3C96",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.5,
+                "width": 0.5,
+                "length": 0.2
+              }
+            },
+            {
+              "type": "text",
+              "color": "#1E3C96",
+              "zone": "side",
+              "params": {
+                "position": 0.28,
+                "size": 0.05,
+                "mirror": true,
+                "value": "NIGEL MANSELL"
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "chin",
+              "params": {
+                "position": 0.15,
+                "size": 0.1,
+                "country": "GB"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Blanco con una flecha roja que apunta a la visera y azul en la parte trasera (Union Jack estilizada); nombre manuscrito y bandera británica en la mentonera (más tarde pasó a los costados; fecha no verificada). Prácticamente igual en Lotus, Williams y Ferrari salvo logos.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/05/19/cascos-historicos-nigel-leo-y-greg-mansell/",
+              "kind": "text",
+              "what": "Fondo blanco; líneas rojas que forman una flecha hacia delante y azul detrás, inspiradas en la Union Jack; nombre manuscrito; bandera británica en la mentonera y luego en los costados; desde su vuelta a Williams (1991) un aro azul en lo alto hasta el final de su carrera."
+            },
+            {
+              "url": "https://www.autosport.com/f1/news/ten-best-f1-helmet-designs-villeneuve-hill-and-other-iconic-helmets-5017127/5017127/",
+              "kind": "text",
+              "what": "Colores de la Union Jack durante toda su carrera, con una flecha que apunta a la visera."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "nigel-mansell-2",
+          "from": 1991,
+          "to": 1995,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "arrow",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "length": 0.4,
+                "size": 0.3,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#1E3C96",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.5,
+                "width": 0.5,
+                "length": 0.2
+              }
+            },
+            {
+              "type": "text",
+              "color": "#1E3C96",
+              "zone": "side",
+              "params": {
+                "position": 0.28,
+                "size": 0.05,
+                "mirror": true,
+                "value": "NIGEL MANSELL"
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "chin",
+              "params": {
+                "position": 0.15,
+                "size": 0.1,
+                "country": "GB"
+              }
+            },
+            {
+              "type": "ring",
+              "color": "#1E3C96",
+              "zone": "crown",
+              "params": {
+                "position": 0.85,
+                "width": 0.06
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Desde la vuelta a Williams en 1991 añade un aro azul en lo alto, que mantiene hasta el final (1992, 1994, McLaren 1995). 1993 no corrió en F1.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/05/19/cascos-historicos-nigel-leo-y-greg-mansell/",
+              "kind": "text",
+              "what": "Fondo blanco; líneas rojas que forman una flecha hacia delante y azul detrás, inspiradas en la Union Jack; nombre manuscrito; bandera británica en la mentonera y luego en los costados; desde su vuelta a Williams (1991) un aro azul en lo alto hasta el final de su carrera."
+            },
+            {
+              "url": "https://www.autosport.com/f1/news/ten-best-f1-helmet-designs-villeneuve-hill-and-other-iconic-helmets-5017127/5017127/",
+              "kind": "text",
+              "what": "Colores de la Union Jack durante toda su carrera, con una flecha que apunta a la visera."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "patrick-depailler",
+      "name": "Patrick Depailler",
+      "designs": [
+        {
+          "id": "patrick-depailler-1",
+          "from": 1980,
+          "to": 1980,
+          "base": "#1E4FA0",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.5,
+                "width": 0.05,
+                "length": 1,
+                "angle": 8
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "all",
+              "params": {
+                "position": 0.56,
+                "width": 0.02,
+                "length": 1,
+                "angle": -8
+              }
+            },
+            {
+              "type": "text",
+              "color": "#FFFFFF",
+              "zone": "front",
+              "params": {
+                "position": 0.3,
+                "size": 0.05,
+                "mirror": true,
+                "value": "p.depailler"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Azul Francia; una banda blanca rodea el casco, bajo la visera delante y por encima detrás; una línea roja va encima delante, la cruza y pasa por debajo detrás (tricolor estilizada). Nombre en minúsculas blancas bajo la visera. Igual desde 1974 hasta 1980.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/10/06/cascos-historicos-patrick-depailler/",
+              "kind": "text",
+              "what": "Azul Francia con banda blanca inclinada y línea roja que la cruza; nombre en minúsculas blancas bajo la visera; sin cambios de 1974 a 1980."
+            }
+          ],
+          "confidence": "S",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "rene-arnoux",
+      "name": "René Arnoux",
+      "designs": [
+        {
+          "id": "rene-arnoux-1",
+          "from": 1980,
+          "to": 1989,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#141A2E",
+              "zone": "all",
+              "params": {
+                "position": 0.62,
+                "width": 0.012,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#141A2E",
+              "zone": "all",
+              "params": {
+                "position": 0.6,
+                "width": 0.012,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#141A2E",
+              "zone": "all",
+              "params": {
+                "position": 0.42,
+                "width": 0.012,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#141A2E",
+              "zone": "all",
+              "params": {
+                "position": 0.4,
+                "width": 0.012,
+                "mirror": true
+              }
+            },
+            {
+              "type": "text",
+              "color": "#141A2E",
+              "zone": "side",
+              "params": {
+                "position": 0.51,
+                "size": 0.05,
+                "mirror": true,
+                "value": "RENE ARNOUX"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Blanco con dos líneas dobles azul muy oscuro, casi negro, que rodean todo el casco, y el nombre entre ellas en el mismo color (letra caligráfica). Sin cambios desde la F2 hasta 1989 según Diariomotor; posiciones de las líneas aproximadas.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/05/05/cascos-historicos-rene-arnoux/",
+              "kind": "text",
+              "what": "Fondo blanco con dos líneas dobles azul casi negro alrededor del casco y el nombre entre ellas; mismo diseño de la F2 a 1989."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "ricardo-zunino",
+      "name": "Ricardo Zunino",
+      "designs": [
+        {
+          "id": "ricardo-zunino-1",
+          "from": 1980,
+          "to": 1981,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#74ACDF",
+              "color2": "#F6B40E",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "AR"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (AR) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "riccardo-patrese",
+      "name": "Riccardo Patrese",
+      "designs": [
+        {
+          "id": "riccardo-patrese-1",
+          "from": 1980,
+          "to": 1993,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#1E3C96",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.025,
+                "length": 0.5,
+                "count": 2,
+                "spacing": 0.05,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Solo se ha encontrado que llevaba líneas azules en el casco (comentario de un piloto que lo homenajeó) y que se le asocia al azul y blanco. Base blanca y disposición inferidas. Pendiente de confirmar con fotos fechadas de Commons.",
+          "sources": [
+            {
+              "url": "https://sportskeeda.com/f1/news-watch-when-christian-horner-flaunted-riccardo-patrese-tribute-helmet-tested-red-bull-goodwood-festival-speed",
+              "kind": "text",
+              "what": "Resumen del buscador: Horner dice que Patrese llevaba líneas azules en el casco (la página no se pudo abrir)."
+            },
+            {
+              "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/the-secret-to-a-long-f1-career-patrese-looks-back-on-brabham-bt52",
+              "kind": "text",
+              "what": "Resumen del buscador: se le recuerda en azul y blanco."
+            }
+          ],
+          "confidence": "NV",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "rupert-keegan",
+      "name": "Rupert Keegan",
+      "designs": [
+        {
+          "id": "rupert-keegan-1",
+          "from": 1980,
+          "to": 1982,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#012169",
+              "color2": "#C8102E",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "GB"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (GB) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "stefan-johansson",
+      "name": "Stefan Johansson",
+      "designs": [
+        {
+          "id": "stefan-johansson-1",
+          "from": 1980,
+          "to": 1980,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#D40000",
+              "zone": "crown",
+              "params": {
+                "position": 0.75,
+                "size": 0.3
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Primeros intentos con Shadow: blanco con detalles rojos en la parte alta, sin significado especial. Forma exacta de los detalles no descrita.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/01/26/cascos-historicos-stefan-johansson/",
+              "kind": "text",
+              "what": "Shadow: blanco con detalles rojos arriba; 1981-1983 negro sin decoración; desde 1984 blanco con negro o azul oscuro en costados y nuca baja, casquete azul, líneas amarillas y azules, tres hojas."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "stefan-johansson-2",
+          "from": 1983,
+          "to": 1983,
+          "base": "#111111",
+          "finish": "gloss",
+          "layers": [],
+          "visorTint": "clear",
+          "notes": "Vuelta a la F1 con Spirit: casco negro liso sin decoración (hubo otro diseño sencillo durante pocas carreras antes de 1984, no descrito).",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/01/26/cascos-historicos-stefan-johansson/",
+              "kind": "text",
+              "what": "Shadow: blanco con detalles rojos arriba; 1981-1983 negro sin decoración; desde 1984 blanco con negro o azul oscuro en costados y nuca baja, casquete azul, líneas amarillas y azules, tres hojas."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "stefan-johansson-3",
+          "from": 1984,
+          "to": 1991,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "panel",
+              "color": "#141A2E",
+              "zone": "side",
+              "params": {
+                "u": 0.3,
+                "position": 0.3,
+                "width": 0.3,
+                "length": 0.35,
+                "mirror": true
+              }
+            },
+            {
+              "type": "crown",
+              "color": "#1E4FA0",
+              "zone": "crown",
+              "params": {
+                "position": 0.82,
+                "size": 0.3
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#F6D000",
+              "zone": "side",
+              "params": {
+                "position": 0.35,
+                "width": 0.012,
+                "length": 0.35,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1E4FA0",
+              "zone": "side",
+              "params": {
+                "position": 0.32,
+                "width": 0.012,
+                "length": 0.35,
+                "mirror": true
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#2E8B3A",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "count": 3,
+                "size": 0.05,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Diseño definitivo desde 1984: blanco con negro o azul oscuro en costados y parte baja trasera, casquete azul y líneas finas amarillas y azules (Suecia); tres hojas verdes apuntando abajo en cada costado (aquí puntos verdes, aproximación). Más tarde las hojas pasaron a azul (fecha no verificada).",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/01/26/cascos-historicos-stefan-johansson/",
+              "kind": "text",
+              "what": "Shadow: blanco con detalles rojos arriba; 1981-1983 negro sin decoración; desde 1984 blanco con negro o azul oscuro en costados y nuca baja, casquete azul, líneas amarillas y azules, tres hojas."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "stephen-south",
+      "name": "Stephen South",
+      "designs": [
+        {
+          "id": "stephen-south-1",
+          "from": 1980,
+          "to": 1980,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#012169",
+              "color2": "#C8102E",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "GB"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (GB) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "tiff-needell",
+      "name": "Tiff Needell",
+      "designs": [
+        {
+          "id": "tiff-needell-1",
+          "from": 1980,
+          "to": 1980,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#012169",
+              "color2": "#C8102E",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "GB"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (GB) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "vittorio-brambilla",
+      "name": "Vittorio Brambilla",
+      "designs": [
+        {
+          "id": "vittorio-brambilla-1",
+          "from": 1980,
+          "to": 1980,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009246",
+              "color2": "#CE2B37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "IT"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (IT) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "beppe-gabbiani",
+      "name": "Beppe Gabbiani",
+      "designs": [
+        {
+          "id": "beppe-gabbiani-1",
+          "from": 1981,
+          "to": 1981,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009246",
+              "color2": "#CE2B37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "IT"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (IT) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "brian-henton",
+      "name": "Brian Henton",
+      "designs": [
+        {
+          "id": "brian-henton-1",
+          "from": 1981,
+          "to": 1982,
+          "base": "#1E3C96",
+          "finish": "gloss",
+          "layers": [],
+          "visorTint": "clear",
+          "notes": "Motor Sport (1985) cuenta que llevó su diseño en verde en 1979 y el mismo diseño en azul en 1980; la disposición no se describe, así que solo se modela el azul de base. Años 1981-1982 inferidos.",
+          "sources": [
+            {
+              "url": "https://www.motorsportmagazine.com/archive/page/april-1985/62",
+              "kind": "text",
+              "what": "Henton: casco verde en 1979 y el mismo diseño en azul en 1980; disposición no descrita."
+            }
+          ],
+          "confidence": "NV",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "chico-serra",
+      "name": "Chico Serra",
+      "designs": [
+        {
+          "id": "chico-serra-1",
+          "from": 1981,
+          "to": 1983,
+          "base": "#FFDF00",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009C3B",
+              "color2": "#002776",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "BR"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (BR) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "derek-warwick",
+      "name": "Derek Warwick",
+      "designs": [
+        {
+          "id": "derek-warwick-1",
+          "from": 1981,
+          "to": 1993,
+          "base": "#1B3A8C",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "top",
+              "params": {
+                "position": 0.9,
+                "width": 0.08,
+                "length": 0.5
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "chin",
+              "params": {
+                "position": 0.15,
+                "width": 0.02,
+                "mirror": true
+              }
+            },
+            {
+              "type": "text",
+              "color": "#FFFFFF",
+              "zone": "chin",
+              "params": {
+                "position": 0.2,
+                "size": 0.05,
+                "mirror": true,
+                "value": "DEREK WARWICK"
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "chin",
+              "params": {
+                "position": 0.12,
+                "size": 0.06,
+                "country": "GB"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "chin": "#FFFFFF",
+          "notes": "Azul con la mentonera blanca y una franja blanca que cruza lo alto de delante atrás; a cada lado de la mentonera una franja, el nombre y una Union Jack. Sin cambios documentados entre 1981 y 1993: rango inferido.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Derek_Warwick",
+              "kind": "text",
+              "what": "Sección Helmet: azul, mentonera blanca y franja blanca por lo alto; franja a cada lado de la mentonera con el nombre y la Union Jack."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "eliseo-salazar",
+      "name": "Eliseo Salazar",
+      "designs": [
+        {
+          "id": "eliseo-salazar-1",
+          "from": 1981,
+          "to": 1983,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#0039A6",
+              "color2": "#D52B1E",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "CL"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (CL) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "giorgio-francia",
+      "name": "Giorgio Francia",
+      "designs": [
+        {
+          "id": "giorgio-francia-1",
+          "from": 1981,
+          "to": 1981,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009246",
+              "color2": "#CE2B37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "IT"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (IT) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "jacques-villeneuve-sr",
+      "name": "Jacques Villeneuve Sr.",
+      "designs": [
+        {
+          "id": "jacques-villeneuve-sr-1",
+          "from": 1981,
+          "to": 1983,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#FF0000",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "CA"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (CA) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "michele-alboreto",
+      "name": "Michele Alboreto",
+      "designs": [
+        {
+          "id": "michele-alboreto-1",
+          "from": 1981,
+          "to": 1983,
+          "base": "#1B3A8C",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#F6D000",
+              "color2": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.64,
+                "width": 0.1,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Tyrrell: azul con banda amarilla perfilada en blanco, más alta que en años posteriores. Posición exacta inferida.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Michele_Alboreto",
+              "kind": "text",
+              "what": "Casco azul con una franja amarilla en el centro perfilada en blanco, homenaje a Ronnie Peterson."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/01/05/cascos-historicos-michele-alboreto/",
+              "kind": "text",
+              "what": "Azul arriba y abajo con banda amarilla central separada por filetes blancos; la banda empezó más alta, en Ferrari se centró; en Lola (1993-1994) vuelve una franja blanca de patrocinio; diseño casi sin cambios."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "michele-alboreto-2",
+          "from": 1984,
+          "to": 1992,
+          "base": "#1B3A8C",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#F6D000",
+              "color2": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.55,
+                "width": 0.1,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Desde Ferrari la banda amarilla queda centrada con su grosor original (los bloques blancos del patrocinador la habían desplazado; se omiten). Diariomotor cita una sección amarilla extra en la base durante una sola temporada, sin año: no se modela. Igual en Tyrrell, Larrousse, Arrows y Footwork.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Michele_Alboreto",
+              "kind": "text",
+              "what": "Casco azul con una franja amarilla en el centro perfilada en blanco, homenaje a Ronnie Peterson."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/01/05/cascos-historicos-michele-alboreto/",
+              "kind": "text",
+              "what": "Azul arriba y abajo con banda amarilla central separada por filetes blancos; la banda empezó más alta, en Ferrari se centró; en Lola (1993-1994) vuelve una franja blanca de patrocinio; diseño casi sin cambios."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "michele-alboreto-3",
+          "from": 1993,
+          "to": 1994,
+          "base": "#1B3A8C",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#F6D000",
+              "color2": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.55,
+                "width": 0.1,
+                "mirror": true
+              }
+            },
+            {
+              "type": "ring",
+              "color": "#FFFFFF",
+              "zone": "crown",
+              "params": {
+                "position": 0.8,
+                "width": 0.06
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Lola y Minardi: vuelve una franja blanca para patrocinadores (posición en lo alto inferida). Logos omitidos.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Michele_Alboreto",
+              "kind": "text",
+              "what": "Casco azul con una franja amarilla en el centro perfilada en blanco, homenaje a Ronnie Peterson."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/01/05/cascos-historicos-michele-alboreto/",
+              "kind": "text",
+              "what": "Azul arriba y abajo con banda amarilla central separada por filetes blancos; la banda empezó más alta, en Ferrari se centró; en Lola (1993-1994) vuelve una franja blanca de patrocinio; diseño casi sin cambios."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "miguel-angel-guerra",
+      "name": "Miguel Ángel Guerra",
+      "designs": [
+        {
+          "id": "miguel-angel-guerra-1",
+          "from": 1981,
+          "to": 1981,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#74ACDF",
+              "color2": "#F6B40E",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "AR"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (AR) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "patrick-tambay",
+      "name": "Patrick Tambay",
+      "designs": [
+        {
+          "id": "patrick-tambay-1",
+          "from": 1981,
+          "to": 1983,
+          "base": "#1E4FA0",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.55,
+                "width": 0.16,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.7,
+                "width": 0.015,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.4,
+                "width": 0.015,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Azul Francia con una banda blanca gruesa alrededor de todo el casco flanqueada por dos líneas blancas finas. La banda empezó muy ancha y se estrechó con los años; el corte en 1983/1984 es inferido.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/02/09/cascos-historicos-patrick-y-adrien-tambay/",
+              "kind": "text",
+              "what": "Azul Francia con una línea blanca gruesa que rodea el casco entre dos líneas blancas finas; la central se fue estrechando con los años hasta el grosor de la visera."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "patrick-tambay-2",
+          "from": 1984,
+          "to": 1986,
+          "base": "#1E4FA0",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.55,
+                "width": 0.09,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.65,
+                "width": 0.015,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.45,
+                "width": 0.015,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Mismo concepto con la banda central más estrecha (cerca del alto de la visera). Rango inferido.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/02/09/cascos-historicos-patrick-y-adrien-tambay/",
+              "kind": "text",
+              "what": "Azul Francia con una línea blanca gruesa que rodea el casco entre dos líneas blancas finas; la central se fue estrechando con los años hasta el grosor de la visera."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "piercarlo-ghinzani",
+      "name": "Piercarlo Ghinzani",
+      "designs": [
+        {
+          "id": "piercarlo-ghinzani-1",
+          "from": 1981,
+          "to": 1989,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009246",
+              "color2": "#CE2B37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "IT"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (IT) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "ricardo-londono",
+      "name": "Ricardo Londoño",
+      "designs": [
+        {
+          "id": "ricardo-londono-1",
+          "from": 1981,
+          "to": 1981,
+          "base": "#FCD116",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#003893",
+              "color2": "#CE1126",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "CO"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (CO) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "siegfried-stohr",
+      "name": "Siegfried Stohr",
+      "designs": [
+        {
+          "id": "siegfried-stohr-1",
+          "from": 1981,
+          "to": 1981,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009246",
+              "color2": "#CE2B37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "IT"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (IT) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "slim-borgudd",
+      "name": "Slim Borgudd",
+      "designs": [
+        {
+          "id": "slim-borgudd-1",
+          "from": 1981,
+          "to": 1982,
+          "base": "#006AA7",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#FECC00",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "SE"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (SE) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "emilio-de-villota",
+      "name": "Emilio de Villota",
+      "designs": [
+        {
+          "id": "emilio-de-villota-1",
+          "from": 1982,
+          "to": 1982,
+          "base": "#AA151B",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#F1BF00",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "ES"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (ES) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "mauro-baldi",
+      "name": "Mauro Baldi",
+      "designs": [
+        {
+          "id": "mauro-baldi-1",
+          "from": 1982,
+          "to": 1985,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009246",
+              "color2": "#CE2B37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "IT"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (IT) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "niki-lauda",
+      "name": "Niki Lauda",
+      "designs": [
+        {
+          "id": "niki-lauda-1",
+          "from": 1982,
+          "to": 1982,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "panel",
+              "color": "#D40000",
+              "zone": "side",
+              "params": {
+                "u": 0.25,
+                "position": 0.5,
+                "size": 0.18,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Vuelta a McLaren: casco blanco; en cada costado la L roja de su aerolínea, que es una marca y se sustituye por un bloque rojo liso. Patrocinador en lo alto omitido. Su gorra no forma parte del casco.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Niki_Lauda",
+              "kind": "text",
+              "what": "1982: casco blanco con la L roja de su aerolínea en los costados; 1983-1985: colores invertidos, rojo con L blanca (dato marcado como falto de cita)."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/08/11/cascos-historicos-niki-lauda/",
+              "kind": "text",
+              "what": "1982 blanco con la L de su aerolínea; 1983 vuelve a base roja menos intensa con la L en blanco."
+            }
+          ],
+          "confidence": "S",
+          "fallback": false
+        },
+        {
+          "id": "niki-lauda-2",
+          "from": 1983,
+          "to": 1985,
+          "base": "#C8102E",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "panel",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "u": 0.25,
+                "position": 0.5,
+                "size": 0.18,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Colores invertidos: rojo (menos intenso que el de los 70) con la L de la aerolínea en blanco, aquí un bloque blanco liso. Diariomotor lo fecha en 1983; 1984-1985 inferidos (Wikipedia, sin cita).",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Niki_Lauda",
+              "kind": "text",
+              "what": "1982: casco blanco con la L roja de su aerolínea en los costados; 1983-1985: colores invertidos, rojo con L blanca (dato marcado como falto de cita)."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/08/11/cascos-historicos-niki-lauda/",
+              "kind": "text",
+              "what": "1982 blanco con la L de su aerolínea; 1983 vuelve a base roja menos intensa con la L en blanco."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "raul-boesel",
+      "name": "Raul Boesel",
+      "designs": [
+        {
+          "id": "raul-boesel-1",
+          "from": 1982,
+          "to": 1983,
+          "base": "#FFDF00",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009C3B",
+              "color2": "#002776",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "BR"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (BR) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "riccardo-paletti",
+      "name": "Riccardo Paletti",
+      "designs": [
+        {
+          "id": "riccardo-paletti-1",
+          "from": 1982,
+          "to": 1982,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009246",
+              "color2": "#CE2B37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "IT"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (IT) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "roberto-guerrero",
+      "name": "Roberto Guerrero",
+      "designs": [
+        {
+          "id": "roberto-guerrero-1",
+          "from": 1982,
+          "to": 1983,
+          "base": "#FCD116",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#003893",
+              "color2": "#CE1126",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "CO"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (CO) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "roberto-moreno",
+      "name": "Roberto Moreno",
+      "designs": [
+        {
+          "id": "roberto-moreno-1",
+          "from": 1982,
+          "to": 1995,
+          "base": "#FFDF00",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009C3B",
+              "color2": "#002776",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "BR"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (BR) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "teo-fabi",
+      "name": "Teo Fabi",
+      "designs": [
+        {
+          "id": "teo-fabi-1",
+          "from": 1982,
+          "to": 1987,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009246",
+              "color2": "#CE2B37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "IT"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (IT) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "tommy-byrne",
+      "name": "Tommy Byrne",
+      "designs": [
+        {
+          "id": "tommy-byrne-1",
+          "from": 1982,
+          "to": 1982,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [],
+          "visorTint": "clear",
+          "notes": "Motor Sport (1985) lo describe en 1983 con un casco blanco liso (con unos auriculares pintados como broma, que no se modelan). Que fuera igual en sus GP de 1982 es inferido.",
+          "sources": [
+            {
+              "url": "https://www.motorsportmagazine.com/archive/page/april-1985/62",
+              "kind": "text",
+              "what": "Tommy Byrne: casco blanco liso con unos auriculares pintados encima (1983)."
+            }
+          ],
+          "confidence": "NV",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "corrado-fabi",
+      "name": "Corrado Fabi",
+      "designs": [
+        {
+          "id": "corrado-fabi-1",
+          "from": 1983,
+          "to": 1984,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009246",
+              "color2": "#CE2B37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "IT"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (IT) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "danny-sullivan",
+      "name": "Danny Sullivan",
+      "designs": [
+        {
+          "id": "danny-sullivan-1",
+          "from": 1983,
+          "to": 1983,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#3C3B6E",
+              "color2": "#B22234",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "US"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (US) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "jean-louis-schlesser",
+      "name": "Jean-Louis Schlesser",
+      "designs": [
+        {
+          "id": "jean-louis-schlesser-1",
+          "from": 1983,
+          "to": 1988,
+          "base": "#0055A4",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "color2": "#EF4135",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "FR"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (FR) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "johnny-cecotto",
+      "name": "Johnny Cecotto",
+      "designs": [
+        {
+          "id": "johnny-cecotto-1",
+          "from": 1983,
+          "to": 1984,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "flame",
+              "color": "#D40000",
+              "color2": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "length": 0.4,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Blanco con franjas rojas en forma de cola de escorpión perfiladas en negro. La fuente lo describe como su diseño anterior a la etapa BMW, al que volvió después; que lo llevara en F1 (Theodore y Toleman) es inferido.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/12/15/cascos-historicos-familia-cecotto/",
+              "kind": "text",
+              "what": "Diseño anterior: blanco con franjas rojas en forma de cola de escorpión perfiladas en negro."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "jonathan-palmer",
+      "name": "Jonathan Palmer",
+      "designs": [
+        {
+          "id": "jonathan-palmer-1",
+          "from": 1983,
+          "to": 1989,
+          "base": "#1B3A8C",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.012,
+                "length": 0.5,
+                "count": 3,
+                "spacing": 0.03,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "position": 0.45,
+                "width": 0.012,
+                "length": 0.5,
+                "count": 2,
+                "spacing": 0.03,
+                "mirror": true
+              }
+            },
+            {
+              "type": "text",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.3,
+                "size": 0.05,
+                "mirror": true,
+                "value": "JP"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Esquema de filetes azul, blanco y rojo con las iniciales JP en cada costado (pintado por Doug Eyre), descrito en cascos de 1987-1989. Color de base y disposición de los filetes inferidos; 1983-1986 inferido igual.",
+          "sources": [
+            {
+              "url": "https://hofcollection.com/products/1989-jonathan-palmer-race-used-tyrrell-f1-helmet",
+              "kind": "text",
+              "what": "Resumen del buscador de la ficha: casco de Tyrrell 1989 con su esquema clásico de filetes azul, blanco y rojo e iniciales JP a cada lado (la página no se pudo abrir)."
+            }
+          ],
+          "confidence": "NV",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "kenny-acheson",
+      "name": "Kenny Acheson",
+      "designs": [
+        {
+          "id": "kenny-acheson-1",
+          "from": 1983,
+          "to": 1985,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#012169",
+              "color2": "#C8102E",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "GB"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (GB) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "thierry-boutsen",
+      "name": "Thierry Boutsen",
+      "designs": [
+        {
+          "id": "thierry-boutsen-1",
+          "from": 1983,
+          "to": 1988,
+          "base": "#141A2E",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "color2": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.55,
+                "width": 0.045,
+                "length": 0.5,
+                "angle": 15,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#F26B1D",
+              "color2": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.045,
+                "length": 0.5,
+                "angle": 0,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#F6D000",
+              "color2": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.45,
+                "width": 0.045,
+                "length": 0.5,
+                "angle": -15,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Azul marino casi negro con cintas roja, naranja y amarilla perfiladas en blanco que rodean la visera y la nuca y se cruzan en X en los costados; anchas en sus primeros años. El corte 1988/1989 es inferido.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Thierry_Boutsen",
+              "kind": "text",
+              "what": "Negro con cintas roja, naranja y amarilla alrededor de la visera y la nuca."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/01/19/cascos-historicos-thierry-boutsen/",
+              "kind": "text",
+              "what": "Azul marino casi negro; dos cintas por costado se cruzan en X, en rojo, amarillo y naranja con filetes blancos; anchas al principio y cada vez más finas hacia los 90."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "thierry-boutsen-2",
+          "from": 1989,
+          "to": 1993,
+          "base": "#141A2E",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "color2": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.55,
+                "width": 0.025,
+                "length": 0.5,
+                "angle": 15,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#F26B1D",
+              "color2": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.025,
+                "length": 0.5,
+                "angle": 0,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#F6D000",
+              "color2": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "position": 0.45,
+                "width": 0.025,
+                "length": 0.5,
+                "angle": -15,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Mismo diseño con las cintas cada vez más finas hacia los 90. Logos del patrocinador de motor omitidos.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Thierry_Boutsen",
+              "kind": "text",
+              "what": "Negro con cintas roja, naranja y amarilla alrededor de la visera y la nuca."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/01/19/cascos-historicos-thierry-boutsen/",
+              "kind": "text",
+              "what": "Azul marino casi negro; dos cintas por costado se cruzan en X, en rojo, amarillo y naranja con filetes blancos; anchas al principio y cada vez más finas hacia los 90."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "ayrton-senna",
+      "name": "Ayrton Senna",
+      "designs": [
+        {
+          "id": "ayrton-senna-1",
+          "from": 1984,
+          "to": 1993,
+          "base": "#F6C800",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#00843D",
+              "color2": "#2F6DB5",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.62,
+                "width": 0.1,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.565,
+                "width": 0.012,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#2F6DB5",
+              "color2": "#00843D",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.32,
+                "width": 0.07,
+                "mirror": true
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "chin": "#F6C800",
+          "notes": "Casco amarillo entero (amarillo sol intenso). Dos bandas horizontales salen de la abertura de la visera y rodean el casco hacia la nuca: verde ancha por encima de la visera y azul metálico claro, más estrecha, por debajo; cada banda va perfilada con el color de la otra (color2) y entre ellas corre un filete blanco fino. Variantes no modeladas: en algunas carreras de 1985 y 1986 el amarillo fue flúor y a veces la banda azul fue negra. Sin franja de visera verificada.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Ayrton_Senna#Helmet_design",
+              "kind": "text",
+              "what": "Diseño de Sid Mosca desde 1979: fondo amarillo, franja verde sobre la visera y azul metálico claro bajo ella, perfiladas con el color de la otra; amarillo flúor en algunas carreras de 1985-86; azul a veces negro."
+            },
+            {
+              "url": "https://www.mclaren.com/racing/heritage/formula-1/drivers/ayrton-senna/the-story-behind-ayrton-sennas-helmet-f1s-most-iconic-design/",
+              "kind": "text",
+              "what": "Verde arriba y azul abajo saliendo de la mirada del piloto, con detalle blanco fino entre las líneas."
+            },
+            {
+              "url": "https://www.goodwood.com/estate/estate-news/origin-of-an-icon/",
+              "kind": "text",
+              "what": "Dos bandas horizontales desde la abertura de la visera; colores de la bandera de Brasil; solo ajustes ocasionales en 15 años."
+            },
+            {
+              "url": "https://commons.wikimedia.org/wiki/Category:Helmets_of_Ayrton_Senna",
+              "kind": "image",
+              "what": "Fotos con licencia libre de cascos de Senna, solo consulta visual de la disposición (no se descargan)."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "ayrton-senna-2",
+          "from": 1994,
+          "to": 1994,
+          "base": "#F3E27A",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#00843D",
+              "color2": "#2F6DB5",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.62,
+                "width": 0.1,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.565,
+                "width": 0.012,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#2F6DB5",
+              "color2": "#00843D",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.32,
+                "width": 0.07,
+                "mirror": true
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "chin": "#F3E27A",
+          "notes": "Mismo diseño de bandas verde y azul, pero con un amarillo más claro y pálido para casar con el azul y blanco del Williams de 1994.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Ayrton_Senna#Helmet_design",
+              "kind": "text",
+              "what": "En 1994 el casco fue de un amarillo más claro y pálido para complementar el azul y blanco del Williams."
+            }
+          ],
+          "confidence": "S",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "francois-hesnault",
+      "name": "François Hesnault",
+      "designs": [
+        {
+          "id": "francois-hesnault-1",
+          "from": 1984,
+          "to": 1985,
+          "base": "#0055A4",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "color2": "#EF4135",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "FR"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (FR) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "gerhard-berger",
+      "name": "Gerhard Berger",
+      "designs": [
+        {
+          "id": "gerhard-berger-1",
+          "from": 1984,
+          "to": 1984,
+          "base": "#1B2F6B",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#F6D000",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.02,
+                "length": 0.5,
+                "count": 3,
+                "spacing": 0.05,
+                "mirror": true
+              }
+            },
+            {
+              "type": "halo",
+              "color": "#6EC1E4",
+              "zone": "front",
+              "params": {
+                "width": 0.04
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "ATS: azul oscuro con varias líneas amarillas finas y detalles celeste y blanco junto a la visera. Número y disposición exacta de las líneas no verificados.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Gerhard_Berger",
+              "kind": "text",
+              "what": "Original azul con líneas amarillas y detalles celeste y blanco junto a la visera; 1986 a juego con el Benetton; 1987 gris azulado oscuro con bandera austriaca en cada costado; Portugal 1995 especial; 1996 bandera girada a horizontal."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/03/08/cascos-historicos-gerhard-berger/",
+              "kind": "text",
+              "what": "1984 azul oscuro con líneas amarillas; 1985 azul más oscuro, líneas más anchas y bandera vertical enmarcada en blanco; 1986 multicolor Benetton; 1987 casi negro con espacio blanco; McLaren bloques blancos detrás y alrededor de la visera; segunda etapa Ferrari bloque trasero azulado con borde blanco; 1996-97 bandera horizontal."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "gerhard-berger-2",
+          "from": 1985,
+          "to": 1985,
+          "base": "#14244F",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "stripe",
+              "color": "#F6D000",
+              "zone": "side",
+              "params": {
+                "position": 0.5,
+                "width": 0.04,
+                "length": 0.5,
+                "count": 2,
+                "spacing": 0.07,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.45,
+                "mirror": true,
+                "country": "AT",
+                "angle": 90,
+                "length": 0.12,
+                "width": 0.16
+              },
+              "color2": "#FFFFFF"
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Arrows: azul más oscuro, líneas amarillas más anchas y bandera austriaca en cada costado, girada (franjas verticales) y enmarcada en blanco. La bandera va girada (angle 90 en la capa flag).",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Gerhard_Berger",
+              "kind": "text",
+              "what": "Original azul con líneas amarillas y detalles celeste y blanco junto a la visera; 1986 a juego con el Benetton; 1987 gris azulado oscuro con bandera austriaca en cada costado; Portugal 1995 especial; 1996 bandera girada a horizontal."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/03/08/cascos-historicos-gerhard-berger/",
+              "kind": "text",
+              "what": "1984 azul oscuro con líneas amarillas; 1985 azul más oscuro, líneas más anchas y bandera vertical enmarcada en blanco; 1986 multicolor Benetton; 1987 casi negro con espacio blanco; McLaren bloques blancos detrás y alrededor de la visera; segunda etapa Ferrari bloque trasero azulado con borde blanco; 1996-97 bandera horizontal."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "gerhard-berger-3",
+          "from": 1986,
+          "to": 1986,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "panel",
+              "color": "#00843D",
+              "zone": "side",
+              "params": {
+                "u": 0.2,
+                "position": 0.5,
+                "size": 0.15,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#F6D000",
+              "zone": "side",
+              "params": {
+                "u": 0.3,
+                "position": 0.6,
+                "size": 0.12,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#D7101B",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.5,
+                "size": 0.15
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#1E3C96",
+              "zone": "crown",
+              "params": {
+                "u": 0.4,
+                "position": 0.8,
+                "size": 0.15
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Benetton: diseño único de un año en los colores multicolores del equipo (proyecto del equipo que llevaba la librea hasta los flancos de los neumáticos). Las fuentes no detallan la disposición: los bloques de colores son una aproximación.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Gerhard_Berger",
+              "kind": "text",
+              "what": "Original azul con líneas amarillas y detalles celeste y blanco junto a la visera; 1986 a juego con el Benetton; 1987 gris azulado oscuro con bandera austriaca en cada costado; Portugal 1995 especial; 1996 bandera girada a horizontal."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/03/08/cascos-historicos-gerhard-berger/",
+              "kind": "text",
+              "what": "1984 azul oscuro con líneas amarillas; 1985 azul más oscuro, líneas más anchas y bandera vertical enmarcada en blanco; 1986 multicolor Benetton; 1987 casi negro con espacio blanco; McLaren bloques blancos detrás y alrededor de la visera; segunda etapa Ferrari bloque trasero azulado con borde blanco; 1996-97 bandera horizontal."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "gerhard-berger-4",
+          "from": 1987,
+          "to": 1989,
+          "base": "#141A2E",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "panel",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "u": 0.2,
+                "position": 0.5,
+                "width": 0.1,
+                "length": 0.25,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.45,
+                "mirror": true,
+                "country": "AT",
+                "angle": 90,
+                "length": 0.12,
+                "width": 0.16
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Ferrari: vuelve al concepto de 1985 con azul tan oscuro que parece negro; las líneas amarillas se sustituyen por un único espacio blanco para el patrocinador (bloque liso, logo omitido); bandera austriaca en cada costado.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Gerhard_Berger",
+              "kind": "text",
+              "what": "Original azul con líneas amarillas y detalles celeste y blanco junto a la visera; 1986 a juego con el Benetton; 1987 gris azulado oscuro con bandera austriaca en cada costado; Portugal 1995 especial; 1996 bandera girada a horizontal."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/03/08/cascos-historicos-gerhard-berger/",
+              "kind": "text",
+              "what": "1984 azul oscuro con líneas amarillas; 1985 azul más oscuro, líneas más anchas y bandera vertical enmarcada en blanco; 1986 multicolor Benetton; 1987 casi negro con espacio blanco; McLaren bloques blancos detrás y alrededor de la visera; segunda etapa Ferrari bloque trasero azulado con borde blanco; 1996-97 bandera horizontal."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "gerhard-berger-5",
+          "from": 1990,
+          "to": 1992,
+          "base": "#141A2E",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "panel",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "u": 0.2,
+                "position": 0.5,
+                "width": 0.1,
+                "length": 0.25,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#FFFFFF",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.55,
+                "width": 0.25,
+                "length": 0.2
+              }
+            },
+            {
+              "type": "halo",
+              "color": "#FFFFFF",
+              "zone": "front",
+              "params": {
+                "width": 0.05
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.45,
+                "mirror": true,
+                "country": "AT",
+                "angle": 90,
+                "length": 0.12,
+                "width": 0.16
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "McLaren: se añaden bloques blancos en la nuca y alrededor de la visera, a juego con el blanco del coche. Años 1990-1992 inferidos por el equipo.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Gerhard_Berger",
+              "kind": "text",
+              "what": "Original azul con líneas amarillas y detalles celeste y blanco junto a la visera; 1986 a juego con el Benetton; 1987 gris azulado oscuro con bandera austriaca en cada costado; Portugal 1995 especial; 1996 bandera girada a horizontal."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/03/08/cascos-historicos-gerhard-berger/",
+              "kind": "text",
+              "what": "1984 azul oscuro con líneas amarillas; 1985 azul más oscuro, líneas más anchas y bandera vertical enmarcada en blanco; 1986 multicolor Benetton; 1987 casi negro con espacio blanco; McLaren bloques blancos detrás y alrededor de la visera; segunda etapa Ferrari bloque trasero azulado con borde blanco; 1996-97 bandera horizontal."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "gerhard-berger-6",
+          "from": 1993,
+          "to": 1995,
+          "base": "#141A2E",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "panel",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "u": 0.2,
+                "position": 0.5,
+                "width": 0.1,
+                "length": 0.25,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#3A5A9A",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.55,
+                "width": 0.25,
+                "length": 0.2
+              }
+            },
+            {
+              "type": "outline",
+              "color": "#FFFFFF",
+              "zone": "rear"
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.45,
+                "mirror": true,
+                "country": "AT",
+                "angle": 90,
+                "length": 0.12,
+                "width": 0.16
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Segunda etapa en Ferrari: desaparece el bloque blanco delantero; el trasero queda con solo el borde blanco y relleno azulado. Años inferidos por el equipo.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Gerhard_Berger",
+              "kind": "text",
+              "what": "Original azul con líneas amarillas y detalles celeste y blanco junto a la visera; 1986 a juego con el Benetton; 1987 gris azulado oscuro con bandera austriaca en cada costado; Portugal 1995 especial; 1996 bandera girada a horizontal."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/03/08/cascos-historicos-gerhard-berger/",
+              "kind": "text",
+              "what": "1984 azul oscuro con líneas amarillas; 1985 azul más oscuro, líneas más anchas y bandera vertical enmarcada en blanco; 1986 multicolor Benetton; 1987 casi negro con espacio blanco; McLaren bloques blancos detrás y alrededor de la visera; segunda etapa Ferrari bloque trasero azulado con borde blanco; 1996-97 bandera horizontal."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "gerhard-berger-7",
+          "from": 1995,
+          "to": 1995,
+          "race": "portugal",
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "flag",
+              "color": "#D40000",
+              "zone": "top",
+              "params": {
+                "position": 0.9,
+                "size": 0.3,
+                "country": "AT"
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.5,
+                "width": 0.15,
+                "length": 0.25
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Especial del GP de Portugal 1995, ganador de un concurso: fondo blanco con banderas de varios países, lo alto pintado como la bandera austriaca y un recuadro negro en la nuca con un lema pacifista en blanco (el texto no se dibuja). Las banderas pequeñas no se modelan.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Gerhard_Berger",
+              "kind": "text",
+              "what": "Original azul con líneas amarillas y detalles celeste y blanco junto a la visera; 1986 a juego con el Benetton; 1987 gris azulado oscuro con bandera austriaca en cada costado; Portugal 1995 especial; 1996 bandera girada a horizontal."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/03/08/cascos-historicos-gerhard-berger/",
+              "kind": "text",
+              "what": "1984 azul oscuro con líneas amarillas; 1985 azul más oscuro, líneas más anchas y bandera vertical enmarcada en blanco; 1986 multicolor Benetton; 1987 casi negro con espacio blanco; McLaren bloques blancos detrás y alrededor de la visera; segunda etapa Ferrari bloque trasero azulado con borde blanco; 1996-97 bandera horizontal."
+            }
+          ],
+          "confidence": "S",
+          "fallback": false
+        },
+        {
+          "id": "gerhard-berger-8",
+          "from": 1996,
+          "to": 1997,
+          "base": "#141A2E",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "panel",
+              "color": "#FFFFFF",
+              "zone": "side",
+              "params": {
+                "u": 0.2,
+                "position": 0.5,
+                "width": 0.1,
+                "length": 0.25,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#3A5A9A",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.55,
+                "width": 0.25,
+                "length": 0.2
+              }
+            },
+            {
+              "type": "outline",
+              "color": "#FFFFFF",
+              "zone": "rear"
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.45,
+                "size": 0.12,
+                "mirror": true,
+                "country": "AT"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Benetton 1996-1997: mismo diseño, pero la bandera austriaca pasa de franjas verticales a horizontales (orientación normal de la bandera). Último cambio de su carrera.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Gerhard_Berger",
+              "kind": "text",
+              "what": "Original azul con líneas amarillas y detalles celeste y blanco junto a la visera; 1986 a juego con el Benetton; 1987 gris azulado oscuro con bandera austriaca en cada costado; Portugal 1995 especial; 1996 bandera girada a horizontal."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/03/08/cascos-historicos-gerhard-berger/",
+              "kind": "text",
+              "what": "1984 azul oscuro con líneas amarillas; 1985 azul más oscuro, líneas más anchas y bandera vertical enmarcada en blanco; 1986 multicolor Benetton; 1987 casi negro con espacio blanco; McLaren bloques blancos detrás y alrededor de la visera; segunda etapa Ferrari bloque trasero azulado con borde blanco; 1996-97 bandera horizontal."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "huub-rothengatter",
+      "name": "Huub Rothengatter",
+      "designs": [
+        {
+          "id": "huub-rothengatter-1",
+          "from": 1984,
+          "to": 1986,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#AE1C28",
+              "color2": "#21468B",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "NL"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (NL) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "jo-gartner",
+      "name": "Jo Gartner",
+      "designs": [
+        {
+          "id": "jo-gartner-1",
+          "from": 1984,
+          "to": 1984,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#ED2939",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "AT"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (AT) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "martin-brundle",
+      "name": "Martin Brundle",
+      "designs": [
+        {
+          "id": "martin-brundle-1",
+          "from": 1984,
+          "to": 1994,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#D7101B",
+              "color2": "#C9A13B",
+              "zone": "side",
+              "params": {
+                "position": 0.36,
+                "width": 0.03,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#1E3C96",
+              "color2": "#C9A13B",
+              "zone": "side",
+              "params": {
+                "position": 0.31,
+                "width": 0.03,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#D7101B",
+              "color2": "#C9A13B",
+              "zone": "side",
+              "params": {
+                "position": 0.26,
+                "width": 0.03,
+                "mirror": true
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Blanco con tres líneas bajo la visera que van de la mentonera a la nuca: roja, azul y roja, perfiladas en oro. En 1984 llevaba además líneas rojas y logos de tabaco arriba (omitidos). Las líneas se estilizaron poco a poco; no hay detalle por año.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Martin_Brundle",
+              "kind": "text",
+              "what": "Blanco con dos franjas rojas y una azul entre ellas de la mentonera a la nuca, inspirado en la bandera británica; en 1996 un aro dorado y una B azul."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/04/19/cascos-historicos-martin-y-alex-brundle/",
+              "kind": "text",
+              "what": "1984: blanco con tres líneas bajo la visera (roja, azul, roja) perfiladas en oro; se simplificó con los años; 1995 líneas curvas y B azul arriba; 1996 franja dorada en lo alto."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "martin-brundle-2",
+          "from": 1995,
+          "to": 1995,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#D7101B",
+              "color2": "#C9A13B",
+              "zone": "side",
+              "params": {
+                "position": 0.36,
+                "width": 0.03,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#1E3C96",
+              "color2": "#C9A13B",
+              "zone": "side",
+              "params": {
+                "position": 0.31,
+                "width": 0.03,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#D7101B",
+              "color2": "#C9A13B",
+              "zone": "side",
+              "params": {
+                "position": 0.26,
+                "width": 0.03,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#1E3C96",
+              "zone": "crown",
+              "params": {
+                "u": 0,
+                "position": 0.8,
+                "size": 0.08
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "1995: las líneas pasan de rectas a curvas (el render no las curva) y aparece una B azul en lo alto, por su apellido; aquí un bloque azul liso.",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Martin_Brundle",
+              "kind": "text",
+              "what": "Blanco con dos franjas rojas y una azul entre ellas de la mentonera a la nuca, inspirado en la bandera británica; en 1996 un aro dorado y una B azul."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/04/19/cascos-historicos-martin-y-alex-brundle/",
+              "kind": "text",
+              "what": "1984: blanco con tres líneas bajo la visera (roja, azul, roja) perfiladas en oro; se simplificó con los años; 1995 líneas curvas y B azul arriba; 1996 franja dorada en lo alto."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "martin-brundle-3",
+          "from": 1996,
+          "to": 1996,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#D7101B",
+              "color2": "#C9A13B",
+              "zone": "side",
+              "params": {
+                "position": 0.36,
+                "width": 0.03,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#1E3C96",
+              "color2": "#C9A13B",
+              "zone": "side",
+              "params": {
+                "position": 0.31,
+                "width": 0.03,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#D7101B",
+              "color2": "#C9A13B",
+              "zone": "side",
+              "params": {
+                "position": 0.26,
+                "width": 0.03,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#1E3C96",
+              "zone": "crown",
+              "params": {
+                "u": 0,
+                "position": 0.8,
+                "size": 0.08
+              }
+            },
+            {
+              "type": "ring",
+              "color": "#C9A13B",
+              "zone": "crown",
+              "params": {
+                "position": 0.85,
+                "width": 0.06
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "1996 (Jordan): se añade un aro dorado en lo alto, en la zona del patrocinador (texto omitido).",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Martin_Brundle",
+              "kind": "text",
+              "what": "Blanco con dos franjas rojas y una azul entre ellas de la mentonera a la nuca, inspirado en la bandera británica; en 1996 un aro dorado y una B azul."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2016/04/19/cascos-historicos-martin-y-alex-brundle/",
+              "kind": "text",
+              "what": "1984: blanco con tres líneas bajo la visera (roja, azul, roja) perfiladas en oro; se simplificó con los años; 1995 líneas curvas y B azul arriba; 1996 franja dorada en lo alto."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "driverId": "philippe-alliot",
+      "name": "Philippe Alliot",
+      "designs": [
+        {
+          "id": "philippe-alliot-1",
+          "from": 1984,
+          "to": 1994,
+          "base": "#0055A4",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "color2": "#EF4135",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "FR"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (FR) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "philippe-streiff",
+      "name": "Philippe Streiff",
+      "designs": [
+        {
+          "id": "philippe-streiff-1",
+          "from": 1984,
+          "to": 1988,
+          "base": "#0055A4",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "color2": "#EF4135",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "FR"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (FR) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "pierluigi-martini",
+      "name": "Pierluigi Martini",
+      "designs": [
+        {
+          "id": "pierluigi-martini-1",
+          "from": 1984,
+          "to": 1995,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#009246",
+              "color2": "#CE2B37",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.6,
+                "width": 0.08,
+                "mirror": true
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.4,
+                "size": 0.1,
+                "mirror": true,
+                "country": "IT"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (IT) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "sources": [],
+          "confidence": "NV",
+          "fallback": true
+        }
+      ]
+    },
+    {
+      "driverId": "stefan-bellof",
+      "name": "Stefan Bellof",
+      "designs": [
+        {
+          "id": "stefan-bellof-1",
+          "from": 1984,
+          "to": 1985,
+          "base": "#111111",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#D40000",
+              "zone": "all",
+              "params": {
+                "position": 0.56,
+                "width": 0.05,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#F6C800",
+              "zone": "all",
+              "params": {
+                "position": 0.5,
+                "width": 0.05,
+                "mirror": true
+              }
+            },
+            {
+              "type": "text",
+              "color": "#D40000",
+              "zone": "front",
+              "params": {
+                "position": 0.53,
+                "size": 0.05,
+                "mirror": true,
+                "value": "BELLOF"
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Negro con bandas roja y amarilla simétricas (bandera alemana), los mismos colores del Tyrrell 012 de 1984; «Bellof» en rojo inclinado en el frente, en la versión más conocida interrumpiendo la franja. 1985 no descrito: inferido igual.",
+          "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/04/07/cascos-historicos-stefan-bellof/",
+              "kind": "text",
+              "what": "Base negra con bandas roja y amarilla simétricas (bandera alemana); nombre en rojo inclinado delante."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        }
+      ]
+    }
+  ]
+}

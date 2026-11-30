@@ -1,0 +1,180 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Esquema de data/balance/driver-figure.json (RF-3D-02, RF-3D-04, RF-3D-05, RF-3D-06, RNF-07): presentación del piloto y del casco en la vista 3D. Lo comprueba three/assets/helmets.test.js.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$comment", "version", "status", "source", "helmetLodDistances", "upgradeMargin", "seat", "procedural", "glbFrame", "suit", "fallbackDesign", "painter", "hideOwnHeadOnboards", "glbDriverMeshes"],
+  "definitions": {
+    "color": { "type": "string", "pattern": "^#[0-9A-F]{6}$" },
+    "share": { "type": "number", "minimum": 0, "maximum": 1 },
+    "range": { "type": "array", "items": { "type": "number", "minimum": -0.5, "maximum": 1.5 }, "minItems": 2, "maxItems": 2 },
+    "metres": { "type": "number", "minimum": -1, "maximum": 1 },
+    "names": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+    "zone": {
+      "type": "object", "additionalProperties": false, "required": ["u", "v"],
+      "properties": { "u": { "type": "array", "items": { "$ref": "#/definitions/range" }, "minItems": 1 }, "v": { "$ref": "#/definitions/range" } }
+    },
+    "finish": {
+      "type": "object", "additionalProperties": false, "required": ["roughness", "metalness", "clearcoat"],
+      "properties": { "roughness": { "$ref": "#/definitions/share" }, "metalness": { "$ref": "#/definitions/share" }, "clearcoat": { "$ref": "#/definitions/share" } }
+    }
+  },
+  "properties": {
+    "$comment": { "type": "string" },
+    "version": { "const": 1 },
+    "status": { "enum": ["pending", "current"] },
+    "source": { "type": "string", "minLength": 10 },
+    "helmetLodDistances": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 1, "maxItems": 3 },
+    "upgradeMargin": { "type": "number", "minimum": 1, "maximum": 2 },
+    "seat": {
+      "type": "object", "additionalProperties": false, "required": ["headFromEye", "gripShare", "gripDrop"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "headFromEye": { "type": "array", "items": { "$ref": "#/definitions/metres" }, "minItems": 2, "maxItems": 2 },
+        "gripShare": { "$ref": "#/definitions/share" },
+        "gripDrop": { "$ref": "#/definitions/metres" }
+      }
+    },
+    "procedural": {
+      "type": "object", "additionalProperties": false,
+      "required": ["helmetRadiusM", "helmetScale", "shellThetaShare", "wheelFromHead", "shoulderFromHead", "upperArmM", "forearmM", "elbowDrop", "armRadiusM", "handRadiusM", "segments", "torso"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "helmetRadiusM": { "type": "number", "minimum": 0.1, "maximum": 0.2 },
+        "helmetScale": { "type": "array", "items": { "type": "number", "minimum": 0.5, "maximum": 1.5 }, "minItems": 3, "maxItems": 3 },
+        "shellThetaShare": { "type": "number", "minimum": 0.5, "maximum": 1 },
+        "wheelFromHead": {
+          "type": "object", "additionalProperties": false, "required": ["ahead", "up", "halfWidth"],
+          "properties": { "ahead": { "$ref": "#/definitions/metres" }, "up": { "$ref": "#/definitions/metres" }, "halfWidth": { "type": "number", "minimum": 0.05, "maximum": 0.3 } }
+        },
+        "shoulderFromHead": {
+          "type": "object", "additionalProperties": false, "required": ["ahead", "up", "side"],
+          "properties": { "ahead": { "$ref": "#/definitions/metres" }, "up": { "$ref": "#/definitions/metres" }, "side": { "type": "number", "minimum": 0.05, "maximum": 0.4 } }
+        },
+        "upperArmM": { "type": "number", "minimum": 0.15, "maximum": 0.5 },
+        "forearmM": { "type": "number", "minimum": 0.15, "maximum": 0.5 },
+        "elbowDrop": { "$ref": "#/definitions/metres" },
+        "armRadiusM": { "type": "number", "minimum": 0.01, "maximum": 0.08 },
+        "handRadiusM": { "type": "number", "minimum": 0.01, "maximum": 0.08 },
+        "segments": { "type": "integer", "minimum": 4, "maximum": 32 },
+        "torso": {
+          "type": "object", "additionalProperties": false, "required": ["radiusM", "lengthM", "fromHead", "tiltDeg"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "radiusM": { "type": "number", "minimum": 0.05, "maximum": 0.3 },
+            "lengthM": { "type": "number", "minimum": 0.1, "maximum": 0.8 },
+            "fromHead": {
+              "type": "object", "additionalProperties": false, "required": ["ahead", "up"],
+              "properties": { "ahead": { "$ref": "#/definitions/metres" }, "up": { "$ref": "#/definitions/metres" } }
+            },
+            "tiltDeg": { "type": "number", "minimum": -90, "maximum": 90 }
+          }
+        }
+      }
+    },
+    "glbFrame": {
+      "type": "object", "additionalProperties": false, "required": ["forwardAxis", "headSocketNode", "shoulderNodes", "suitMaterials", "suitAccentMaterials", "armsFrom"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "forwardAxis": { "const": "-Z" },
+        "headSocketNode": { "type": "string", "minLength": 1 },
+        "shoulderNodes": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2 },
+        "suitMaterials": { "$ref": "#/definitions/names" },
+        "suitAccentMaterials": { "$ref": "#/definitions/names" },
+        "armsFrom": { "enum": ["procedural", "glb"] }
+      }
+    },
+    "suit": {
+      "type": "object", "additionalProperties": false, "required": ["neutralColor", "eraNeutralTo", "glovesColor", "roughness"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "neutralColor": { "$ref": "#/definitions/color" },
+        "eraNeutralTo": { "type": "integer", "minimum": 1950, "maximum": 2100 },
+        "glovesColor": { "$ref": "#/definitions/color" },
+        "roughness": { "$ref": "#/definitions/share" }
+      }
+    },
+    "fallbackDesign": {
+      "type": "object", "additionalProperties": false, "required": ["shade", "finish", "visorTint", "layers"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "shade": { "type": "number", "minimum": -1, "maximum": 1 },
+        "finish": { "enum": ["gloss", "matte", "metallic", "chrome", "fluo"] },
+        "visorTint": { "enum": ["clear", "smoke", "iridium", "gold"] },
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["type", "colorFrom"],
+            "properties": {
+              "type": { "enum": ["band", "stripe", "crown", "ring", "split", "panel"] },
+              "colorFrom": { "enum": ["color", "color2"] },
+              "zone": { "type": "string" },
+              "params": { "type": "object", "additionalProperties": { "type": "number" } }
+            }
+          }
+        }
+      }
+    },
+    "painter": {
+      "type": "object", "additionalProperties": false, "required": ["textureSize", "zones", "visor", "visorStripV", "visorTints", "defaults", "finishes"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "textureSize": { "type": "array", "items": { "type": "integer", "minimum": 64, "maximum": 2048 }, "minItems": 2, "maxItems": 2 },
+        "zones": {
+          "type": "object",
+          "required": ["all", "top", "crown", "side", "sideLeft", "front", "rear", "chin", "visor-rim"],
+          "additionalProperties": false,
+          "properties": { "all": { "$ref": "#/definitions/zone" }, "top": { "$ref": "#/definitions/zone" }, "crown": { "$ref": "#/definitions/zone" }, "side": { "$ref": "#/definitions/zone" }, "sideLeft": { "$ref": "#/definitions/zone" }, "front": { "$ref": "#/definitions/zone" }, "rear": { "$ref": "#/definitions/zone" }, "chin": { "$ref": "#/definitions/zone" }, "visor-rim": { "$ref": "#/definitions/zone" } }
+        },
+        "visor": {
+          "type": "object", "additionalProperties": false, "required": ["u", "v"],
+          "properties": { "u": { "$ref": "#/definitions/range" }, "v": { "$ref": "#/definitions/range" } }
+        },
+        "visorStripV": { "$ref": "#/definitions/range" },
+        "visorTints": {
+          "type": "object", "additionalProperties": false, "required": ["clear", "smoke", "iridium", "gold"],
+          "properties": { "clear": { "$ref": "#/definitions/color" }, "smoke": { "$ref": "#/definitions/color" }, "iridium": { "$ref": "#/definitions/color" }, "gold": { "$ref": "#/definitions/color" } }
+        },
+        "defaults": {
+          "type": "object", "additionalProperties": false, "required": ["position", "width", "length", "angle", "count", "spacing", "size", "u"],
+          "properties": {
+            "position": { "$ref": "#/definitions/share" }, "width": { "$ref": "#/definitions/share" }, "length": { "$ref": "#/definitions/share" },
+            "angle": { "type": "number", "minimum": -90, "maximum": 90 }, "count": { "type": "integer", "minimum": 1, "maximum": 32 },
+            "spacing": { "$ref": "#/definitions/share" }, "size": { "$ref": "#/definitions/share" }, "u": { "$ref": "#/definitions/share" }
+          }
+        },
+        "finishes": {
+          "type": "object", "additionalProperties": false, "required": ["gloss", "matte", "metallic", "chrome", "fluo"],
+          "properties": {
+            "gloss": { "$ref": "#/definitions/finish" }, "matte": { "$ref": "#/definitions/finish" }, "metallic": { "$ref": "#/definitions/finish" },
+            "chrome": { "$ref": "#/definitions/finish" }, "fluo": { "$ref": "#/definitions/finish" }
+          }
+        }
+      }
+    },
+    "hideOwnHeadOnboards": {
+      "type": "object", "additionalProperties": false, "required": ["ids"],
+      "properties": { "$comment": { "type": "string" }, "ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true } }
+    },
+    "glbDriverMeshes": {
+      "type": "object", "additionalProperties": false, "required": ["cars"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "cars": {
+          "type": "object",
+          "propertyNames": { "pattern": "^\\d{4}-[a-z0-9-]+$" },
+          "additionalProperties": {
+            "type": "object", "additionalProperties": false, "required": ["materials", "hide", "seatOwn", "status", "note"],
+            "properties": {
+              "materials": { "$ref": "#/definitions/names" },
+              "hide": { "type": "boolean" },
+              "seatOwn": { "type": "boolean" },
+              "status": { "enum": ["pending", "current"] },
+              "note": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

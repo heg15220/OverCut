@@ -1,0 +1,433 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "data/helmets/designs-<from>-<to>.json (y designs-sample.json): HECHOS sobre el diseño del casco de cada piloto por temporada (colores y disposición escritos con nuestras palabras, con su fuente), que el pipeline de cascos convierte en geometría y textura PROPIAS (RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-07, SRS §6, SRS §3.3/§7.3). Nunca imágenes, logos ni marcas: una zona de patrocinador es como mucho un bloque de color liso (panel). Reglas que el esquema no puede expresar (cobertura de temporadas, sin solapes, fromRace/race) en docs/manager/helmets/DESIGN-SCHEMA.md y en engine/packs/helmetDesigns.test.js.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "range",
+    "drivers"
+  ],
+  "properties": {
+    "$comment": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "range": {
+      "$comment": "[desde, hasta] del campo first de drivers-1980.json (primer año desde 1980) de los pilotos de este fichero; el fichero de muestra usa [1980, 2026]. fromRace: el diseño de temporada empieza en ese GP del año from (el anterior termina ese mismo año). race: casco de un solo GP, exige from = to y se superpone al de temporada.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/definitions/year"
+      }
+    },
+    "drivers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/driver"
+      }
+    }
+  },
+  "definitions": {
+    "year": {
+      "type": "integer",
+      "minimum": 1980,
+      "maximum": 2026
+    },
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9A-F]{6}$"
+    },
+    "grandPrixId": {
+      "$comment": "grandPrixId de f1db, el mismo de calendar[].grandPrixId de los packs de temporada (único dentro de un año).",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "unit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "driver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "driverId",
+        "name",
+        "designs"
+      ],
+      "properties": {
+        "driverId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2
+        },
+        "designs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/design"
+          }
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "from",
+        "to",
+        "base",
+        "layers",
+        "notes",
+        "sources",
+        "confidence",
+        "fallback"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-[0-9]+$"
+        },
+        "from": {
+          "$ref": "#/definitions/year"
+        },
+        "to": {
+          "$ref": "#/definitions/year"
+        },
+        "fromRace": {
+          "$ref": "#/definitions/grandPrixId"
+        },
+        "race": {
+          "$ref": "#/definitions/grandPrixId"
+        },
+        "base": {
+          "$ref": "#/definitions/hex"
+        },
+        "finish": {
+          "enum": [
+            "gloss",
+            "matte",
+            "metallic",
+            "chrome",
+            "fluo"
+          ]
+        },
+        "layers": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/definitions/layer"
+          }
+        },
+        "visorStrip": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/hex"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "visorTint": {
+          "enum": [
+            "clear",
+            "smoke",
+            "iridium",
+            "gold"
+          ]
+        },
+        "chin": {
+          "$ref": "#/definitions/hex"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200
+        },
+        "sources": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/definitions/source"
+          }
+        },
+        "confidence": {
+          "enum": [
+            "S",
+            "V",
+            "NV"
+          ]
+        },
+        "fallback": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "fallback": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sources": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "fallback": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "confidence": {
+                "const": "NV"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "race": true
+            },
+            "required": [
+              "race"
+            ]
+          },
+          "then": {
+            "not": {
+              "properties": {
+                "fromRace": true
+              },
+              "required": [
+                "fromRace"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "kind",
+        "what"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "text",
+            "model",
+            "video"
+          ]
+        },
+        "what": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "color"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "band",
+            "stripe",
+            "chevron",
+            "arrow",
+            "ring",
+            "crown",
+            "halo",
+            "split",
+            "fade",
+            "star",
+            "stars",
+            "checker",
+            "flame",
+            "dots",
+            "outline",
+            "panel",
+            "flag",
+            "number",
+            "text"
+          ]
+        },
+        "color": {
+          "$ref": "#/definitions/hex"
+        },
+        "color2": {
+          "$ref": "#/definitions/hex"
+        },
+        "zone": {
+          "enum": [
+            "top",
+            "crown",
+            "side",
+            "front",
+            "rear",
+            "chin",
+            "visor-rim",
+            "all"
+          ]
+        },
+        "params": {
+          "$ref": "#/definitions/params"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "number",
+                  "text"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "params"
+            ],
+            "properties": {
+              "params": {
+                "required": [
+                  "value"
+                ],
+                "type": "object",
+                "properties": {
+                  "value": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "flag"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "params"
+            ],
+            "properties": {
+              "params": {
+                "required": [
+                  "country"
+                ],
+                "type": "object",
+                "properties": {
+                  "country": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "params": {
+      "$comment": "Coordenadas de la carcasa (ver DESIGN-SCHEMA.md): v de 0 (borde inferior) a 1 (cénit); u alrededor de 0 (centro de la visera) a 0,5 (nuca) y 1 de vuelta al frente, 0,25 = lado izquierdo del piloto.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "$ref": "#/definitions/unit"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "length": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "u": {
+          "$ref": "#/definitions/unit"
+        },
+        "angle": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "spacing": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "mirror": {
+          "type": "boolean"
+        },
+        "serrated": {
+          "type": "boolean"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        }
+      }
+    }
+  }
+}

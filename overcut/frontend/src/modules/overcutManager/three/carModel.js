@@ -439,10 +439,15 @@ const wheelGeometry = (t, spec) => {
   return { tyre: merge(parts.tyre), rim: merge(parts.rim), carbon: merge(parts.carbon), dark: merge(parts.dark), band: merge(bands) };
 };
 
-/** The driver's helmet: shell, visor (open face with goggles before 1970) and a stripe. */
+/**
+ * The driver's helmet: shell, visor (open face with goggles before 1970) and a stripe. The primitive the
+ * driver wears until his own helmet is painted on it or its GLB arrives (three/assets/helmets.js, RF-3D-02).
+ * The shell's texture seam is at the nape (phiStart pi): u = 0 is the front and 0.25 the driver's left, as in
+ * the helmet design contract (docs/manager/helmets/DESIGN-SCHEMA.md).
+ */
 const helmetGeometry = (spec) => {
   const [hx, hy] = spec.head;
-  const shell = new THREE.SphereGeometry(0.135, 28, 20);
+  const shell = new THREE.SphereGeometry(0.135, 28, 20, Math.PI);
   shell.scale(1.1, 1, 0.95);
   shell.translate(hx, hy, 0);
   const open = spec.year < 1970;
@@ -518,9 +523,24 @@ export const buildCar = ({ year = 2024, color = "#c8102e", color2, name = "", nu
     car.add(pivot);
     return { part: flap.part, pivot, maxAngle: flap.maxAngle };
   });
-  add(helmet.shell, m.helmet);
-  add(helmet.visor, m.visor);
-  add(helmet.stripe, m.trim);
+  // The driver's head (RF-3D-04): its own group, so a camera from the driver's eyes can hide it, and the
+  // primitive helmet's meshes by name, for three/assets/helmets.js to paint the driver's design on them.
+  const head = new THREE.Group();
+  head.name = "driver-head";
+  car.add(head);
+  const headMesh = (geometry, material, name) => {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.name = name;
+    mesh.castShadow = shadows;
+    head.add(mesh);
+    return mesh;
+  };
+  car.userData.head = head;
+  car.userData.helmet = {
+    shell: headMesh(helmet.shell, m.helmet, "helmet-shell"),
+    visor: headMesh(helmet.visor, m.visor, "helmet-visor"),
+    stripe: headMesh(helmet.stripe, m.trim, "helmet-stripe"),
+  };
 
   // Decals: the team's name on the rear wing (where the cameras behind see it)
   // and on the endplates, the number on the nose, the T-camera on the airbox.

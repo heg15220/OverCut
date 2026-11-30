@@ -1,0 +1,691 @@
+/**
+ * The driver in every car: his helmet of that season and the generic driver of the era in the team's
+ * suit (RF-3D-02, RF-3D-04, RF-3D-05, RF-3D-06, RNF-02, RNF-03, RNF-04, RNF-07, SRS §6).
+ *
+ *   - Which helmet: three/assets/helmetPick.js (design for driver and year, nearest earlier design, or the
+ *     team-colour fallback; the GLB of that design on the shell of that year).
+ *   - The primitive helmet the procedural car draws (three/carModel.js, `userData.helmet`) is painted with
+ *     the design's facts at once (our own rendering of colours and layout: no images, no logos) and stays
+ *     while the helmet GLB loads, or for good when the pipeline has not built it.
+ *   - The helmet GLB loads through the asset loader and its own Cache Storage family, by levels of detail
+ *     like the cars: the lightest first, the heavier ones when a camera comes near (driver-figure.json
+ *     helmetLodDistances).
+ *   - GLB cars: the driver sits by the measured wheel (data/car-steering.json): the head at the measured
+ *     eye (+ seat.headFromEye), the hands on the rim. A GLB's own driver (driver-figure.json
+ *     glbDriverMeshes) is hidden only when the data says so. The body is the era's GLB from the helmet
+ *     manifest when there is one, else a torso of our own; the suit wears the team's colours of the season.
+ *   - Onboards from the driver's eyes (driver-figure.json hideOwnHeadOnboards, the Visor) hide the own
+ *     head and helmet (`setOwnHeadHidden`); every other camera sees them.
+ */
+
+import * as THREE from "three";
+import { carSpec } from "../carBody";
+import { merge, rod } from "../geometry";
+import { loadGltfUrl } from "./loader";
+import { driverEyeOf, glbDirToCar, glbPointToCar, steeringOf } from "./steering";
+import { FIGURE, baseMaterialName, bodyFor, glbDriverOf, helmetCacheFamily, helmetFor, helmetUrl, HELMET_MANIFEST } from "./helmetPick";
+
+const P = FIGURE.painter;
+const PROC = FIGURE.procedural;
+
+// ------------------------------------------------------------------ painting a design
+
+/** The canvas coordinates of the contract's (u, v) on the primitive shell's texture. */
+export const painterFrame = (width, height, share = PROC.shellThetaShare) => ({
+  x: (u) => u * width,
+  y: (v) => (1 - (1 - share + v * share)) * height,
+  width,
+  height,
+  share,
+});
+
+/** Fill u0..u1 (wrapping round the seam) x v0..v1. */
+const fillUV = (g, f, u0, u1, v0, v1) => {
+  const lo = Math.min(v0, v1);
+  const hi = Math.max(v0, v1);
+  if (hi <= lo) return;
+  const span = u1 - u0;
+  if (span <= 0) return;
+  const rect = (a, b) => g.fillRect(f.x(a), f.y(hi), f.x(b) - f.x(a), f.y(lo) - f.y(hi));
+  if (span >= 1) {
+    rect(0, 1);
+    return;
+  }
+  const a = ((u0 % 1) + 1) % 1;
+  const b = a + span;
+  if (b <= 1) rect(a, b);
+  else {
+    rect(a, 1);
+    rect(0, b - 1);
+  }
+};
+
+
+/** A layer's zone (driver-figure.json painter.zones); `side` with mirror false is the left side only. */
+export const zoneOf = (layer) => {
+  const name = layer.zone || "all";
+  if (name === "side" && layer.params?.mirror === false) return P.zones.sideLeft;
+  return P.zones[name] || P.zones.all;
+};
+
+const fillZoneBand = (g, f, zone, v0, v1) => {
+  const lo = Math.max(zone.v[0], v0);
+  const hi = Math.min(zone.v[1], v1);
+  zone.u.forEach(([a, b]) => fillUV(g, f, a, b, lo, hi));
+};
+
+const polygon = (g, f, points) => {
+  g.beginPath();
+  points.forEach(([u, v], index) => (index ? g.lineTo(f.x(u), f.y(v)) : g.moveTo(f.x(u), f.y(v))));
+  g.closePath();
+  g.fill();
+};
+
+const star = (g, f, u, v, size) => {
+  const r = size / 2;
+  // In u the shell is about share/2 as long per unit as it is tall in v: keep the star round on the shell.
+  const ku = f.share / 2;
+  const points = [];
+  for (let k = 0; k < 10; k += 1) {
+    const a = -Math.PI / 2 + (k * Math.PI) / 5;
+    const scale = k % 2 ? 0.45 : 1;
+    points.push([u + Math.cos(a) * r * scale * ku, v - Math.sin(a) * r * scale]);
+  }
+  polygon(g, f, points);
+};
+
+/** The side spans of a "from the front backwards" shape: the left side, and its mirror on the right. */
+const sideSpans = (layer, length, start = 0.02) => {
+  const end = Math.min(0.5, start + length);
+  const left = [start, end];
+  return layer.params?.mirror === false || (layer.zone && layer.zone !== "side") ? [left] : [left, [1 - end, 1 - start]];
+};
+
+const text = (g, f, value, u, v, size, color) => {
+  const px = Math.max(6, size * f.share * f.height);
+  g.fillStyle = color;
+  g.font = `900 ${Math.round(px)}px Arial, sans-serif`;
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText(String(value), f.x(u), f.y(v));
+};
+
+/**
+ * Paint a design's facts on a 2D context (any object with the CanvasRenderingContext2D calls used):
+ * base, layers in order, chin, visor and visor strip. Logos are never in the data, so never drawn.
+ */
+export const paintDesign = (g, design, f) => {
+  g.fillStyle = design.base;
+  g.fillRect(0, 0, f.width, f.height);
+  (design.layers || []).forEach((layer) => {
+    const p = { ...P.defaults, ...(layer.params || {}) };
+    const zone = zoneOf(layer);
+    const color = layer.color;
+    g.fillStyle = color;
+    switch (layer.type) {
+      case "band":
+      case "ring": {
+        fillZoneBand(g, f, zone, p.position - p.width / 2, p.position + p.width / 2);
+        if (layer.color2) {
+          const edge = p.width * 0.18;
+          g.fillStyle = layer.color2;
+          fillZoneBand(g, f, zone, p.position + p.width / 2 - edge, p.position + p.width / 2);
+          fillZoneBand(g, f, zone, p.position - p.width / 2, p.position - p.width / 2 + edge);
+        }
+        break;
+      }
+      case "stripe": {
+        const count = layer.params?.count || 1;
+        const width = layer.params?.width ?? p.width / 4;
+        for (let i = 0; i < count; i += 1) {
+          const v = p.position - i * p.spacing;
+          if (layer.zone === "side") {
+            const slope = Math.tan((p.angle * Math.PI) / 180) * 2;
+            sideSpans(layer, p.length).forEach(([a, b], index) => {
+              // From the front backwards: the slope runs away from the front on both sides.
+              const front = index === 0 ? a : b;
+              const back = index === 0 ? b : a;
+              const dv = slope * Math.abs(back - front);
+              polygon(g, f, [[front, v + width / 2], [back, v + dv + width / 2], [back, v + dv - width / 2], [front, v - width / 2]]);
+            });
+          } else fillZoneBand(g, f, zone, v - width / 2, v + width / 2);
+        }
+        break;
+      }
+      case "crown":
+        fillZoneBand(g, f, zone, p.position, 1);
+        break;
+      case "split":
+        if (Math.abs(p.angle) >= 45) zone.u.length && fillUV(g, f, 0.25, 0.75, zone.v[0], zone.v[1]);
+        else fillZoneBand(g, f, zone, p.position, 1);
+        break;
+      case "fade": {
+        const grad = g.createLinearGradient(0, f.y(zone.v[0]), 0, f.y(zone.v[1]));
+        grad.addColorStop(0, layer.color2 ? color : design.base);
+        grad.addColorStop(1, layer.color2 || color);
+        g.fillStyle = grad;
+        fillZoneBand(g, f, zone, zone.v[0], zone.v[1]);
+        break;
+      }
+      case "star":
+        star(g, f, p.u, p.position, p.size);
+        if (layer.zone === "side" && layer.params?.mirror !== false) star(g, f, 1 - p.u, p.position, p.size);
+        break;
+      case "stars": {
+        const spans = zone.u;
+        const total = spans.reduce((sum, [a, b]) => sum + (b - a), 0);
+        for (let i = 0; i < p.count; i += 1) {
+          let at = ((i + 0.5) / p.count) * total;
+          const span = spans.find(([a, b]) => {
+            if (at <= b - a) return true;
+            at -= b - a;
+            return false;
+          }) || spans[0];
+          star(g, f, span[0] + at, p.position, p.size);
+        }
+        break;
+      }
+      case "checker": {
+        const dv = p.size;
+        const du = (p.size * f.share) / 2;
+        zone.u.forEach(([a, b]) => {
+          for (let u = a, i = 0; u < b; u += du, i += 1) {
+            for (let v = zone.v[0], j = 0; v < zone.v[1]; v += dv, j += 1) {
+              if ((i + j) % 2 === 0) fillUV(g, f, u, Math.min(b, u + du), v, Math.min(zone.v[1], v + dv));
+            }
+          }
+        });
+        break;
+      }
+      case "dots": {
+        const r = p.size / 2;
+        const spans = zone.u;
+        for (let i = 0; i < p.count; i += 1) {
+          const [a, b] = spans[i % spans.length];
+          const u = a + ((Math.floor(i / spans.length) + 0.5) / Math.ceil(p.count / spans.length)) * (b - a);
+          g.beginPath();
+          g.ellipse(f.x(u), f.y(p.position), Math.max(1, f.x((r * f.share) / 2)), Math.max(1, (r * f.share * f.height)), 0, 0, Math.PI * 2);
+          g.fill();
+        }
+        break;
+      }
+      case "chevron":
+      case "arrow":
+      case "flame": {
+        const tips = layer.type === "flame" ? 3 : 1;
+        sideSpans({ ...layer, zone: "side" }, Math.min(p.length, 0.35), 0.1).forEach(([a, b], index) => {
+          const tip = index === 0 ? a : b;
+          const back = index === 0 ? b : a;
+          for (let k = 0; k < tips; k += 1) {
+            const v = p.position - (k - (tips - 1) / 2) * p.width;
+            polygon(g, f, [[tip, v], [back, v + p.width / 2], [back, v - p.width / 2]]);
+          }
+        });
+        break;
+      }
+      case "halo": {
+        const [u0, u1] = P.visor.u;
+        const [v0, v1] = P.visor.v;
+        const w = layer.params?.width ?? p.width / 3;
+        fillUV(g, f, u0 - w, u1 + w, v1, v1 + w);
+        fillUV(g, f, u0 - w, u1 + w, v0 - w, v0);
+        fillUV(g, f, u0 - w, u0, v0, v1);
+        fillUV(g, f, u1, u1 + w, v0, v1);
+        break;
+      }
+      case "panel":
+      case "flag": {
+        const du = layer.params?.length ?? (p.size * f.share) / 2;
+        const dv = layer.params?.width ?? p.size;
+        const centres = layer.zone === "side" && layer.params?.mirror !== false ? [p.u, 1 - p.u] : layer.zone === "rear" ? [0.5] : [p.u];
+        centres.forEach((u) => {
+          fillUV(g, f, u - du / 2, u + du / 2, p.position - dv / 2, p.position + dv / 2);
+          if (layer.type === "flag" && layer.color2) {
+            g.fillStyle = layer.color2;
+            fillUV(g, f, u - du / 2, u + du / 2, p.position - dv / 2, p.position);
+            g.fillStyle = color;
+          }
+        });
+        break;
+      }
+      case "number":
+      case "text": {
+        const centres = layer.zone === "side" && layer.params?.mirror !== false ? [p.u, 1 - p.u] : layer.zone === "rear" ? [0.5] : layer.zone === "front" ? [0] : [p.u];
+        centres.forEach((u) => text(g, f, layer.params?.value ?? "", u, p.position, p.size, color));
+        break;
+      }
+      default:
+        // outline: a profile of the layer before; not drawn by the procedural painter.
+        break;
+    }
+  });
+  if (design.chin) {
+    g.fillStyle = design.chin;
+    const zone = P.zones.chin;
+    zone.u.forEach(([a, b]) => fillUV(g, f, a, b, zone.v[0], zone.v[1]));
+  }
+  g.fillStyle = P.visorTints[design.visorTint || "smoke"] || P.visorTints.smoke;
+  fillUV(g, f, P.visor.u[0], P.visor.u[1], P.visor.v[0], P.visor.v[1]);
+  if (design.visorStrip) {
+    g.fillStyle = design.visorStrip;
+    fillUV(g, f, P.visor.u[0], P.visor.u[1], P.visorStripV[0], P.visorStripV[1]);
+  }
+};
+
+const textureCache = new Map();
+/** The painted texture of a design, or null where there is no 2D canvas (tests, workers). */
+export const helmetTexture = (design) => {
+  const key = `${design.id}|${design.base}`;
+  if (textureCache.has(key)) return textureCache.get(key);
+  let texture = null;
+  if (typeof document !== "undefined") {
+    try {
+      const canvas = document.createElement("canvas");
+      [canvas.width, canvas.height] = P.textureSize;
+      const g = canvas.getContext && canvas.getContext("2d");
+      if (g) {
+        paintDesign(g, design, painterFrame(canvas.width, canvas.height));
+        texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 4;
+      }
+    } catch {
+      texture = null;
+    }
+  }
+  textureCache.set(key, texture);
+  return texture;
+};
+
+const materialCache = new Map();
+/** The shell material of a design: its painted texture (or its base colour) with its finish. Shared. */
+export const helmetMaterialFor = (design) => {
+  const key = `${design.id}|${design.base}|${design.finish || "gloss"}`;
+  if (materialCache.has(key)) return materialCache.get(key);
+  const finish = P.finishes[design.finish || "gloss"] || P.finishes.gloss;
+  const map = helmetTexture(design);
+  const material = new THREE.MeshPhysicalMaterial({ color: map ? "#ffffff" : design.base, map, roughness: finish.roughness, metalness: finish.metalness, clearcoat: finish.clearcoat });
+  material.name = `helmet:${design.id}`;
+  material.userData.shared = true;
+  materialCache.set(key, material);
+  return material;
+};
+
+const visorCache = new Map();
+export const visorMaterialFor = (tint = "smoke") => {
+  if (visorCache.has(tint)) return visorCache.get(tint);
+  const material = new THREE.MeshPhysicalMaterial({ color: P.visorTints[tint] || P.visorTints.smoke, roughness: 0.05, metalness: 0.6, clearcoat: 1 });
+  material.userData.shared = true;
+  visorCache.set(tint, material);
+  return material;
+};
+
+const suitCache = new Map();
+/** The suit of a team in a season: its first colour (neutral before team colours, suit.eraNeutralTo). */
+export const suitColorOf = (year, team = {}) => (year <= FIGURE.suit.eraNeutralTo || !team.color ? FIGURE.suit.neutralColor : team.color);
+const suitMaterial = (color) => {
+  if (!suitCache.has(color)) {
+    const material = new THREE.MeshStandardMaterial({ color, roughness: FIGURE.suit.roughness });
+    material.userData.shared = true;
+    suitCache.set(color, material);
+  }
+  return suitCache.get(color);
+};
+const gloves = () => suitMaterial(FIGURE.suit.glovesColor);
+
+// ------------------------------------------------------------------ where the driver sits
+
+const unit = (v) => {
+  const n = Math.hypot(v[0], v[1], v[2]) || 1;
+  return [v[0] / n, v[1] / n, v[2] / n];
+};
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+
+/**
+ * Head centre and the two grips (left, right) in the car object's frame (+X ahead, +Z right). A GLB car
+ * with a measured rim: the measured eye and wheel; otherwise the era's procedural head and wheel.
+ */
+export const seatFor = ({ year, asset = null, spec = carSpec(year) } = {}) => {
+  const steering = asset ? steeringOf(asset) : null;
+  const wheelbase = asset?.metrics?.wheelbaseM || 3.2;
+  const eye = steering ? driverEyeOf(steering, wheelbase) : null;
+  if (eye) {
+    const head = [eye[0] + FIGURE.seat.headFromEye[0], eye[1] + FIGURE.seat.headFromEye[1], eye[2]];
+    const centre = glbPointToCar(steering.centre, wheelbase);
+    const normal = unit(glbDirToCar(steering.normal));
+    const up = unit(glbDirToCar(steering.up));
+    const right = unit(cross(up, normal));
+    const half = (steering.rimM[0] / 2) * FIGURE.seat.gripShare;
+    const grips = [-1, 1].map((side) => add(add(centre, right, side * half), up, -FIGURE.seat.gripDrop));
+    return { head, grips, measured: true };
+  }
+  const [hx, hy] = spec.head;
+  const w = PROC.wheelFromHead;
+  const grips = [-1, 1].map((side) => [hx + w.ahead, hy + w.up, side * w.halfWidth]);
+  return { head: [hx, hy, 0], grips, measured: false };
+};
+
+/** Shoulder, elbow and hand of each arm: a two-bone arm, the elbow dropped down and out. */
+export const armsFor = (seat) => {
+  const s = PROC.shoulderFromHead;
+  return seat.grips.map((grip, index) => {
+    const side = index === 0 ? -1 : 1;
+    const shoulder = [seat.head[0] + s.ahead, seat.head[1] + s.up, seat.head[2] + side * s.side];
+    const reach = [grip[0] - shoulder[0], grip[1] - shoulder[1], grip[2] - shoulder[2]];
+    const d = Math.hypot(...reach) || 1e-6;
+    const L1 = PROC.upperArmM;
+    const L2 = PROC.forearmM;
+    const dir = reach.map((value) => value / d);
+    let elbow;
+    if (d >= L1 + L2) elbow = add(shoulder, dir, (L1 / (L1 + L2)) * d);
+    else {
+      const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+      const h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+      const bendRaw = [0, -1 - PROC.elbowDrop, side * 0.6];
+      const along = bendRaw[0] * dir[0] + bendRaw[1] * dir[1] + bendRaw[2] * dir[2];
+      const bend = unit(add(bendRaw, dir, -along));
+      elbow = add(add(shoulder, dir, a), bend, h);
+    }
+    return { shoulder, elbow, hand: grip };
+  });
+};
+
+const armGeometryCache = new Map();
+const armsGeometry = (seat) => {
+  const key = [...seat.head, ...seat.grips.flat()].map((v) => v.toFixed(3)).join(",");
+  if (!armGeometryCache.has(key)) {
+    const arms = armsFor(seat);
+    const sleeves = merge(arms.flatMap(({ shoulder, elbow, hand }) => [rod(shoulder, elbow, PROC.armRadiusM, PROC.segments), rod(elbow, hand, PROC.armRadiusM * 0.85, PROC.segments)]));
+    const hands = merge(arms.map(({ hand }) => new THREE.SphereGeometry(PROC.handRadiusM, PROC.segments, Math.max(4, PROC.segments / 2)).translate(...hand)));
+    armGeometryCache.set(key, { sleeves, hands });
+  }
+  return armGeometryCache.get(key);
+};
+
+/** The arms of a seated driver in the suit's colour, gloves on the grips. */
+export const buildArms = (seat, suitColor) => {
+  const group = new THREE.Group();
+  group.name = "driver-arms";
+  const { sleeves, hands } = armsGeometry(seat);
+  group.add(new THREE.Mesh(sleeves, suitMaterial(suitColor)), new THREE.Mesh(hands, gloves()));
+  return group;
+};
+
+/** Our own primitive helmet (the same shape as three/carModel.js's), centred on the origin. */
+let primitiveGeometry = null;
+const helmetPrimitive = () => {
+  if (!primitiveGeometry) {
+    const shell = new THREE.SphereGeometry(PROC.helmetRadiusM, 28, 20, Math.PI);
+    shell.scale(...PROC.helmetScale);
+    const visor = new THREE.SphereGeometry(PROC.helmetRadiusM * 1.022, 24, 8, -0.95, 1.9, 1.2, 0.45);
+    visor.rotateY(Math.PI / 2);
+    primitiveGeometry = { shell, visor };
+  }
+  return primitiveGeometry;
+};
+
+let torsoGeometry = null;
+const torso = () => {
+  if (!torsoGeometry) {
+    const t = PROC.torso;
+    torsoGeometry = new THREE.CapsuleGeometry(t.radiusM, t.lengthM, 4, PROC.segments);
+    torsoGeometry.rotateZ((t.tiltDeg * Math.PI) / 180);
+  }
+  return torsoGeometry;
+};
+
+// ------------------------------------------------------------------ GLB levels
+
+const glbLevel = (gltf) => {
+  const wrapper = new THREE.Group();
+  const scene = gltf.scene.clone(true);
+  scene.rotation.y = -Math.PI / 2; // -Z forward -> +X forward, as the cars (assetCar.levelFrom)
+  scene.traverse((node) => {
+    if (node.isMesh) node.castShadow = true;
+  });
+  wrapper.add(scene);
+  return wrapper;
+};
+
+/**
+ * A helmet GLB by levels of detail: the lightest now (all of them in a close-up), the heavier ones when a
+ * camera comes within their distance (helmetLodDistances x upgradeMargin). `onShow` runs once the first
+ * level is in.
+ */
+export const createHelmetLod = ({ asset, manifest = HELMET_MANIFEST, renderer = null, closeUp = false, onShow = () => {}, load = loadGltfUrl }) => {
+  const lod = new THREE.LOD();
+  lod.name = "helmet-glb";
+  lod.visible = false;
+  const distances = FIGURE.helmetLodDistances;
+  const distanceOf = (level) => distances[Math.min(level, distances.length - 1)] ?? level * 10;
+  const family = helmetCacheFamily(manifest);
+  const fetchLevel = (level) => {
+    const entry = asset.lods[level];
+    if (!entry) return;
+    load(helmetUrl(entry.file, manifest), renderer, { family, label: entry.file })
+      .then((gltf) => {
+        if (lod.userData.disposed) return;
+        lod.addLevel(glbLevel(gltf), closeUp ? 0 : distanceOf(level));
+        if (!lod.visible) {
+          lod.visible = true;
+          onShow();
+        }
+      })
+      .catch(() => {});
+  };
+  const lightest = asset.lods.length - 1;
+  if (closeUp) {
+    fetchLevel(lightest);
+    if (lightest > 0) fetchLevel(0);
+    return lod;
+  }
+  fetchLevel(lightest);
+  let next = lightest - 1;
+  const eye = new THREE.Vector3();
+  const at = new THREE.Vector3();
+  const update = lod.update.bind(lod);
+  lod.update = (camera) => {
+    if (next >= 0) {
+      eye.setFromMatrixPosition(camera.matrixWorld);
+      at.setFromMatrixPosition(lod.matrixWorld);
+      const distance = eye.distanceTo(at) / (camera.zoom || 1);
+      while (next >= 0 && distance < distanceOf(next + 1) * FIGURE.upgradeMargin) {
+        fetchLevel(next);
+        next -= 1;
+      }
+    }
+    update(camera);
+  };
+  return lod;
+};
+
+/** Tint a body GLB's suit materials with the team's colours (driver-figure.json glbFrame). */
+export const tintSuit = (root, color, color2 = null) => {
+  const suit = new Set(FIGURE.glbFrame.suitMaterials);
+  const accent = new Set(FIGURE.glbFrame.suitAccentMaterials);
+  root.traverse((node) => {
+    if (!node.isMesh) return;
+    const list = Array.isArray(node.material) ? node.material : [node.material];
+    const next = list.map((material) => {
+      const name = baseMaterialName(material?.name);
+      const tint = suit.has(name) ? color : accent.has(name) && color2 ? color2 : null;
+      if (!tint) return material;
+      const copy = material.clone();
+      copy.color?.set(tint);
+      return copy;
+    });
+    node.material = Array.isArray(node.material) ? next : next[0];
+  });
+};
+
+/** Hide a GLB car's own driver when driver-figure.json says so (materials by name). */
+export const hideGlbDriver = (root, asset) => {
+  const own = glbDriverOf(asset);
+  if (!own || !own.hide) return 0;
+  const names = new Set(own.materials);
+  let hidden = 0;
+  root.traverse((node) => {
+    if (!node.isMesh) return;
+    (Array.isArray(node.material) ? node.material : [node.material]).forEach((material) => {
+      if (material && names.has(baseMaterialName(material.name)) && material.visible) {
+        material.visible = false;
+        hidden += 1;
+      }
+    });
+  });
+  return hidden;
+};
+
+// ------------------------------------------------------------------ dressing a car
+
+/** Paint the design on a primitive helmet ({ shell, visor, stripe } meshes). */
+const paintPrimitive = (helmet, design) => {
+  if (!helmet) return;
+  if (helmet.shell) helmet.shell.material = helmetMaterialFor(design);
+  if (helmet.visor) helmet.visor.material = visorMaterialFor(design.visorTint);
+  // The procedural stripe is the old generic look; the design draws its own.
+  if (helmet.stripe) helmet.stripe.visible = false;
+};
+const showPrimitive = (helmet, visible) => {
+  if (!helmet) return;
+  if (helmet.shell) helmet.shell.visible = visible;
+  if (helmet.visor) helmet.visor.visible = visible;
+};
+
+/**
+ * One head: the primitive (painted) and, when the pipeline built it, the helmet GLB at `at` (head centre
+ * in the head group's frame). Replaces whatever GLB the head showed for another pick.
+ */
+const dressHead = (slot, pick, { at, renderer, closeUp, manifest, load }) => {
+  if (slot.lod) {
+    slot.lod.userData.disposed = true;
+    slot.group.remove(slot.lod);
+    slot.lod = null;
+  }
+  paintPrimitive(slot.helmet, pick.design);
+  showPrimitive(slot.helmet, true);
+  if (!pick.asset) return;
+  const lod = createHelmetLod({ asset: pick.asset, manifest, renderer, closeUp, load, onShow: () => showPrimitive(slot.helmet, false) });
+  lod.position.set(...at);
+  slot.group.add(lod);
+  slot.lod = lod;
+};
+
+/** The figure of a GLB car: head (primitive + GLB), body (era GLB or our torso), arms on the measured rim. */
+const buildGlbFigure = ({ year, asset, team, renderer, closeUp, manifest, load }) => {
+  const seat = seatFor({ year, asset });
+  const figure = new THREE.Group();
+  figure.name = "driver-figure";
+  const head = new THREE.Group();
+  head.name = "driver-head";
+  head.position.set(...seat.head);
+  const geometry = helmetPrimitive();
+  const helmet = { shell: new THREE.Mesh(geometry.shell), visor: new THREE.Mesh(geometry.visor) };
+  helmet.shell.name = "helmet-shell";
+  helmet.visor.name = "helmet-visor";
+  helmet.shell.castShadow = true;
+  head.add(helmet.shell, helmet.visor);
+  figure.add(head);
+  const suit = suitColorOf(year, team);
+  const arms = buildArms(seat, suit);
+  figure.add(arms);
+  const body = bodyFor(year, manifest);
+  const placeTorso = () => {
+    const t = PROC.torso;
+    const mesh = new THREE.Mesh(torso(), suitMaterial(suit));
+    mesh.name = "driver-torso";
+    mesh.position.set(seat.head[0] + t.fromHead.ahead, seat.head[1] + t.fromHead.up, seat.head[2]);
+    figure.add(mesh);
+    return mesh;
+  };
+  if (body && Array.isArray(body.lods) && body.lods.length) {
+    const entry = body.lods[body.lods.length - 1];
+    const fallback = placeTorso();
+    load(helmetUrl(entry.file, manifest), renderer, { family: helmetCacheFamily(manifest), label: entry.file })
+      .then((gltf) => {
+        const level = glbLevel(gltf);
+        tintSuit(level, suit, team.color2 || null);
+        level.updateMatrixWorld(true);
+        const socket = level.getObjectByName(FIGURE.glbFrame.headSocketNode);
+        // Without a socket node, the entry's headSocketM (GLB frame: -Z ahead) turned like the level.
+        const given = Array.isArray(body.headSocketM) ? new THREE.Vector3(...body.headSocketM).applyAxisAngle(new THREE.Vector3(0, 1, 0), -Math.PI / 2) : new THREE.Vector3();
+        const offset = socket ? new THREE.Vector3().setFromMatrixPosition(socket.matrixWorld) : given;
+        level.position.set(seat.head[0] - offset.x, seat.head[1] - offset.y, seat.head[2] - offset.z);
+        level.name = "driver-body";
+        figure.add(level);
+        fallback.visible = false;
+        if (FIGURE.glbFrame.armsFrom === "glb") arms.visible = false;
+      })
+      .catch(() => {});
+  } else placeTorso();
+  return { figure, slot: { group: head, helmet, lod: null }, seat };
+};
+
+/**
+ * Put the driver into a car built by three/carModel.js buildCar or three/assets/assetCar.js
+ * createAssetCar. `context`: { driverId, year, grandPrixId?, round?, calendar?, team: { id, color,
+ * color2 }, renderer?, closeUp? }. Returns the controller kept in `car.userData.driver`:
+ * { pick, key, heads, update(patch) } - `update` re-picks (e.g. once the season's calendar is known) and
+ * redraws only when the helmet changed.
+ */
+export const dressDriver = (car, context, { index, manifest = HELMET_MANIFEST, load = loadGltfUrl, isPublic } = {}) => {
+  const ctx = { team: {}, ...context };
+  const asset = car.userData.asset || null;
+  const placeholder = asset ? car.userData.placeholder || null : car;
+  const year = ctx.year;
+  const options = { manifest, renderer: ctx.renderer || null, closeUp: Boolean(ctx.closeUp), load };
+  const slots = [];
+  const heads = [];
+
+  if (placeholder?.userData.helmet) {
+    const [hx, hy] = (placeholder.userData.spec || carSpec(year)).head;
+    slots.push({ slot: { group: placeholder.userData.head, helmet: placeholder.userData.helmet, lod: null }, at: [hx, hy, 0] });
+    if (placeholder.userData.head) heads.push(placeholder.userData.head);
+    // Arms on the procedural wheel; the torso is the car's own (carModel.js belt, in the suit colour).
+    const arms = buildArms(seatFor({ year, spec: placeholder.userData.spec || carSpec(year) }), suitColorOf(year, ctx.team));
+    placeholder.add(arms);
+  }
+
+  let figure = null;
+  const own = glbDriverOf(asset);
+  if (asset && (!own || own.seatOwn)) {
+    const built = buildGlbFigure({ year, asset, team: ctx.team, ...options });
+    figure = built.figure;
+    // Shown with the GLB car (assetCar.js onShow): until then the placeholder's own driver is on screen.
+    figure.visible = Boolean(car.userData.shown);
+    (car.userData.onShow = car.userData.onShow || []).push(() => {
+      figure.visible = true;
+    });
+    car.add(figure);
+    slots.push({ slot: built.slot, at: [0, 0, 0] });
+    heads.push(built.slot.group);
+  }
+
+  const controller = {
+    pick: null,
+    key: null,
+    heads,
+    figure,
+    update(patch = {}) {
+      Object.assign(ctx, patch);
+      const pick = helmetFor(ctx, { ...(index ? { index } : {}), manifest, ...(isPublic === undefined ? {} : { isPublic }) });
+      if (pick.key === controller.key) return false;
+      controller.pick = pick;
+      controller.key = pick.key;
+      slots.forEach(({ slot, at }) => dressHead(slot, pick, { ...options, at }));
+      return true;
+    },
+  };
+  controller.update();
+  car.userData.driver = controller;
+  return controller;
+};
+
+/** Hide (or show again) a car's own head and helmet: for the onboards from the driver's eyes (RF-3D-04). */
+export const setOwnHeadHidden = (car, hidden) => {
+  const heads = car?.userData.driver?.heads || (car?.userData.head ? [car.userData.head] : []);
+  heads.forEach((head) => {
+    head.visible = !hidden;
+  });
+};
