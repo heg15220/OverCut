@@ -1,0 +1,457 @@
+/*
+ * Broadcast plates over the live picture (components/BroadcastHud.js; RF-3D-04, RNF-09).
+ * OverCut's own look: the brand ramp (navy surfaces, bone text, gold accent), Archivo for words and
+ * Chivo Mono for figures, hairlines for depth, and one signature - the brand's cut corner (--mn-cut)
+ * on every plate. Colour lives in the telemetry (revs, pedals, the era's systems) and in the team rail.
+ */
+
+.bc-plate,
+.bc-lower,
+.bc-radio {
+  --bc-surface: rgba(14, 21, 32, 0.88);
+  --bc-raised: rgba(26, 36, 54, 0.92);
+  box-sizing: border-box;
+  background: var(--bc-surface);
+  color: var(--mn-text);
+  font-family: var(--mn-font);
+  box-shadow: inset 0 0 0 1px var(--mn-hairline);
+  clip-path: var(--mn-cut);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- onboard band */
+.bc-band {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.bc-band__svg {
+  display: block;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+.bc-band__plate {
+  fill: rgba(11, 17, 27, 0.8);
+  stroke: var(--mn-hairline-strong);
+  stroke-width: 1;
+}
+
+.bc-band__track,
+.bc-band__redline,
+.bc-band__revs,
+.bc-band__over {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: butt;
+}
+
+.bc-band__track {
+  stroke: rgba(226, 232, 242, 0.1);
+}
+
+.bc-band__redline {
+  stroke: var(--mn-accent-line);
+}
+
+.bc-band__revs {
+  stroke: var(--mn-brand-bone);
+}
+
+.bc-band__over {
+  stroke: var(--mn-accent);
+}
+
+.bc-band__tick line {
+  stroke: var(--mn-text-3);
+  stroke-width: 1;
+}
+
+.bc-band__tick.is-major line {
+  stroke: var(--mn-text-2);
+  stroke-width: 1.5;
+}
+
+.bc-band__tick text {
+  fill: var(--mn-text-3);
+  font-family: var(--mn-mono);
+  font-size: 11px;
+}
+
+.bc-band__speed {
+  fill: var(--mn-text);
+  font-family: var(--mn-mono);
+  font-size: 40px;
+  font-weight: 500;
+}
+
+.bc-band__unit,
+.bc-band__caption {
+  fill: var(--mn-text-3);
+  font-family: var(--mn-font);
+  font-size: 11px;
+}
+
+.bc-band__speed2 {
+  fill: var(--mn-text-2);
+  font-family: var(--mn-mono);
+  font-size: 13px;
+}
+
+.bc-band__gearbox rect {
+  fill: var(--mn-surface-2);
+  stroke: var(--mn-hairline-strong);
+}
+
+.bc-band__gearbox text:not(.bc-band__caption) {
+  fill: var(--mn-text);
+  font-family: var(--mn-mono);
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.bc-band__svg[data-shift="on"] .bc-band__gearbox rect {
+  stroke: var(--mn-accent);
+}
+
+.bc-band__rpmbox text:not(.bc-band__caption) {
+  fill: var(--mn-text-2);
+  font-family: var(--mn-mono);
+  font-size: 18px;
+}
+
+.bc-band__pedal-track {
+  fill: rgba(226, 232, 242, 0.1);
+}
+
+.bc-band__pedal[data-pedal="throttle"] .bc-band__pedal-fill {
+  fill: var(--mn-pos);
+}
+
+.bc-band__pedal[data-pedal="brake"] .bc-band__pedal-fill {
+  fill: var(--mn-neg);
+}
+
+/* The era's chips under the arc: words first, colour only backs them up (RNF-09). */
+.bc-band__chips {
+  display: flex;
+  justify-content: center;
+  gap: var(--mn-s-2);
+  height: 24px;
+  margin-top: var(--mn-s-1);
+}
+
+.bc-band__systems {
+  display: contents;
+}
+
+.bc-chip--who b {
+  font-family: var(--mn-mono);
+  color: var(--mn-text-2);
+}
+
+.bc-chip--who i {
+  width: 3px;
+  height: 14px;
+  background: var(--rail, var(--mn-text-3));
+}
+
+.bc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mn-s-2);
+  height: 24px;
+  padding: 0 var(--mn-s-3);
+  background: rgba(14, 21, 32, 0.88);
+  box-shadow: inset 0 0 0 1px var(--mn-hairline);
+  clip-path: var(--mn-cut);
+  font-size: var(--mn-fs-12);
+  color: var(--mn-text-3);
+  transition: color var(--mn-dur-1) var(--mn-ease), background-color var(--mn-dur-1) var(--mn-ease);
+}
+
+.bc-chip b {
+  font-weight: 500;
+}
+
+.bc-chip[data-on="on"] {
+  color: var(--mn-text);
+  background: rgba(26, 36, 54, 0.95);
+}
+
+.bc-chip[data-chip="drs"][data-on="on"],
+.bc-chip[data-chip="aero"][data-on="on"] {
+  color: #0e1712;
+  background: var(--mn-pos);
+}
+
+.bc-chip[data-chip="overtake"][data-on="on"] {
+  color: #140f1d;
+  background: var(--mn-best);
+}
+
+.bc-chip__bar {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 4px;
+  background: rgba(226, 232, 242, 0.12);
+}
+
+.bc-chip__bar > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  transform: scaleX(var(--share, 0));
+  transform-origin: left center;
+  background: var(--mn-accent);
+}
+
+.bc-chip__value {
+  min-width: 32px;
+  font-family: var(--mn-mono);
+  color: var(--mn-text-2);
+  text-align: right;
+}
+
+/* ---------------------------------------------------------------- lower third */
+.bc-lower {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bc-lower__pos {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  background: var(--bc-raised);
+  font-family: var(--mn-mono);
+  font-size: var(--mn-fs-28);
+  font-weight: 500;
+}
+
+.bc-lower__rail {
+  flex: 0 0 4px;
+  background: var(--rail);
+}
+
+.bc-lower__who {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 var(--mn-s-4);
+}
+
+.bc-lower__who b {
+  overflow: hidden;
+  font-size: var(--mn-fs-20);
+  font-weight: 500;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bc-lower__who small,
+.bc-lower__lap small,
+.bc-lower__speed small {
+  overflow: hidden;
+  font-size: var(--mn-fs-12);
+  color: var(--mn-text-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bc-lower__lap {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  min-width: 132px;
+  padding: 0 var(--mn-s-4);
+  box-shadow: inset 1px 0 0 var(--mn-hairline);
+}
+
+.bc-lower__lap b {
+  font-family: var(--mn-mono);
+  font-size: var(--mn-fs-20);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.bc-lower__lap b[data-phase="out"],
+.bc-lower__lap b[data-phase="in"] {
+  color: var(--mn-text-3);
+}
+
+.bc-lower__lap em {
+  font-style: normal;
+}
+
+.bc-lower__lap[data-tone="best"] b,
+.bc-lower__lap[data-tone="best"] em {
+  color: var(--mn-best);
+}
+
+.bc-lower__lap[data-tone="pb"] b,
+.bc-lower__lap[data-tone="pb"] em {
+  color: var(--mn-pos);
+}
+
+.bc-lower__speed {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--mn-s-4);
+  padding: 0 var(--mn-s-5) 0 var(--mn-s-4);
+  background: var(--bc-raised);
+}
+
+.bc-lower__speed > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.bc-lower__speed b {
+  min-width: 3ch;
+  font-family: var(--mn-mono);
+  font-size: var(--mn-fs-20);
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: right;
+}
+
+.bc-lower__speed > span + span b {
+  min-width: 1ch;
+}
+
+/* ---------------------------------------------------------------- team radio */
+.bc-radio {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr;
+  column-gap: var(--mn-s-3);
+  width: 100%;
+  height: 100%;
+  padding: var(--mn-s-2) var(--mn-s-4) var(--mn-s-2) var(--mn-s-3);
+  pointer-events: none;
+}
+
+.bc-radio__head {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: var(--mn-s-2);
+  font-size: var(--mn-fs-12);
+  color: var(--mn-text-3);
+}
+
+.bc-radio__head i {
+  width: 3px;
+  height: 12px;
+  background: var(--rail);
+}
+
+.bc-radio__head b {
+  font-weight: 500;
+  color: var(--mn-text);
+}
+
+.bc-radio__text {
+  display: -webkit-box;
+  margin: var(--mn-s-1) 0 0;
+  overflow: hidden;
+  font-size: var(--mn-fs-13);
+  line-height: 1.35;
+  color: var(--mn-text-2);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.bc-radio__wave {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 2px;
+  height: 32px;
+}
+
+.bc-radio__wave i {
+  width: 2px;
+  height: 100%;
+  background: var(--mn-accent);
+  transform: scaleY(var(--h, 0.5));
+  animation: bc-wave 840ms var(--mn-ease) var(--d, 0ms) infinite alternate;
+}
+
+@keyframes bc-wave {
+  from {
+    transform: scaleY(calc(var(--h, 0.5) * 0.35));
+  }
+  to {
+    transform: scaleY(var(--h, 0.5));
+  }
+}
+
+/* ---------------------------------------------------------------- zones and entrances */
+.lv > .bc-zone {
+  pointer-events: none;
+}
+
+.lv.is-zoned > .bc-zone[data-zone="centre"] {
+  left: var(--z-centre-x);
+  top: var(--z-centre-y);
+  width: var(--z-centre-w);
+  height: var(--z-centre-h);
+}
+
+.lv.is-zoned > .bc-zone[data-zone="radio"] {
+  left: var(--z-radio-x);
+  top: var(--z-radio-y);
+  width: var(--z-radio-w);
+  height: var(--z-radio-h);
+}
+
+.lv.is-zoned > .bc-zone > * {
+  animation: bc-enter 320ms var(--mn-ease) both;
+}
+
+@keyframes bc-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Outside the zones (the stacked layout of narrow windows) the plates sit over the picture's foot. */
+.lv:not(.is-zoned) .bc-zone {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-radio__wave i,
+  .lv.is-zoned > .bc-zone > * {
+    animation: none;
+  }
+}

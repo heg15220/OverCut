@@ -249,11 +249,11 @@
     "gapPx": 8,
     "immersive": { "enabled": true, "default": true, "exitKey": "Escape" },
     "blocks": {
-      "status": { "anchor": "top-right", "maxWidthPct": 34, "heightPx": 36 },
+      "status": { "anchor": "top-right", "maxWidthPct": 34, "heightPx": 56 },
       "play": { "anchor": "top-center", "maxWidthPct": 44, "heightPx": 44, "rows": 1 },
-      "tower": { "anchor": "top-left", "widthPx": 232, "maxHeightPct": 72, "headPx": 40, "flagPx": 26, "modesPx": 34, "rowPx": 24, "morePx": 26, "foldedRows": 10 },
+      "tower": { "anchor": "top-left", "widthPx": 232, "maxHeightPct": 72, "headPx": 40, "flagPx": 26, "modesPx": 40, "rowPx": 24, "morePx": 26, "foldedRows": 10 },
       "side": { "anchor": "bottom-right", "widthPx": 220, "mapHeightPx": 132, "feedHeightPct": 30, "feedOpen": false },
-      "cards": { "anchor": "bottom", "widthPct": 30, "maxWidthPx": 460, "foldedHeightPx": 40, "openMaxHeightPct": 40, "midWidthPx": 168, "midHeightPx": 64 }
+      "cards": { "anchor": "bottom", "widthPct": 30, "maxWidthPx": 460, "foldedHeightPx": 40, "openMaxHeightPct": 40, "midWidthPx": 280, "midHeightPx": 76 }
     },
     "cards": { "foldable": true, "defaultOpen": "focus", "openInGarage": true },
     "target": { "freeFolded": 0.65, "freeOneCard": 0.5, "grid": [32, 18], "viewports": [[1280, 720], [1920, 1080]] }
@@ -297,6 +297,39 @@
     "rubber": {
       "bandsFrom": "race-weather.json rubber.levels.bands",
       "tones": { "veryLow": "low", "low": "low", "normal": "neutral", "high": "high", "veryHigh": "high" }
+    }
+  },
+  "broadcast": {
+    "$comment": "Gráficos de retransmisión sobre la imagen en directo (RF-3D-04, RNF-09, RNF-08; diseño propio de OverCut a partir de referencias de TV, ningún asset, texto ni valor de F1 TV ni de F1 Manager 24). Todo sale del motor (pose de engine/sim/powertrain.js vía el rastro del worker: v, gear, rpm, throttle, brake, wingOpen; car.battery y car.ersMode) y de las reglas de la era (rules: drs, activeAero, energía): nada que la era no tenga (SRS §6). telemetry: banda onboard en las cámaras a bordo (views), velocidad (units[0] grande, units[1] pequeña), marcha, arco de vueltas desde rpmFromShare del limitRpm de la era (data/balance/race-powertrain.json) con aviso desde el shiftRpm, marcas cada tickRpm y número cada labelEveryRpm, pedales y chips de la era (DRS 2011-2025, aero activa y modo adelantamiento 2026, KERS/ERS con su carga). plate: rótulo inferior del coche en pantalla en TV y cámaras exteriores (views): posición, nombre, dorsal, cronómetro de la vuelta en curso y la referencia (vuelta rápida de carrera, o el P1 en libres y clasificación); al cruzar la línea enseña la vuelta hecha durante lastLapHoldSec con su diferencia (morado mejor de todos, verde mejor propia). speed: velocidad y marcha en directo junto al rótulo. radio: placa de la radio del equipo durante showSec segundos de carrera tras el mensaje, con onda de bars barras (estática con prefers-reduced-motion). widthPx/heightPx: tamaño de cada placa en la zona de hudLayout.js (fila inferior central, sobre las órdenes de equipo; la radio sobre el minimapa). Decisiones de presentación de OverCut, sin fuente que medir.",
+    "status": "behaviour",
+    "telemetry": {
+      "enabled": true,
+      "views": ["onboard"],
+      "units": ["kmh", "mph"],
+      "rpmFromShare": 0.4,
+      "tickRpm": 1000,
+      "labelEveryRpm": 2000,
+      "arcDeg": 150,
+      "widthPx": 440,
+      "heightPx": 180
+    },
+    "plate": {
+      "enabled": true,
+      "views": ["tv", "exterior"],
+      "lastLapHoldSec": 6,
+      "widthPx": 520,
+      "heightPx": 64
+    },
+    "speed": {
+      "enabled": true,
+      "views": ["tv", "exterior"]
+    },
+    "radio": {
+      "enabled": true,
+      "showSec": 8,
+      "bars": 18,
+      "widthPx": 300,
+      "heightPx": 76
     }
   },
   "$transitionSec": "WKD-1 (session-options-transition, §2.12.2: hud.json transitionSec): segundos de la transición con el logotipo de OverCut entre pantallas del fin de semana; saltable y sin animación con prefers-reduced-motion. pending: null = la fija WKD-1; mientras, sin transición (hoy).",

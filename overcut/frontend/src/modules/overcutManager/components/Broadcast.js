@@ -120,6 +120,45 @@ export const SectorBars = ({ sectors, best = [], own = [] }) => (
   </span>
 );
 
+/** More modes than this and the tower picks its data with one stepper line instead of a grid of buttons. */
+const MODE_STEP_FROM = 3;
+
+/**
+ * The tower's data picker on one line: the mode in words between a previous and a next button (the arrow
+ * keys step too). The modes stay a radio group for assistive tech, with the current one checked.
+ */
+export const ModeStepper = ({ options, value, onChange }) => {
+  const index = Math.max(0, options.findIndex((option) => option.value === value));
+  const step = (delta) => onChange(options[(index + delta + options.length) % options.length].value);
+  const current = options[index];
+  return (
+    <div
+      className="lv-modestep"
+      role="group"
+      aria-label={t("Dato de la torre", "Tower data")}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          step(event.key === "ArrowLeft" ? -1 : 1);
+        }
+      }}
+    >
+      <button type="button" className="lv-modestep__btn" aria-label={t("Dato anterior", "Previous data")} title={t("Dato anterior", "Previous data")} onClick={() => step(-1)}>
+        <IconChevronLeft size={16} />
+      </button>
+      <span className="lv-modestep__value" role="status" aria-live="polite">
+        {current?.label}
+        <small aria-hidden="true">
+          {index + 1}/{options.length}
+        </small>
+      </span>
+      <button type="button" className="lv-modestep__btn" aria-label={t("Dato siguiente", "Next data")} title={t("Dato siguiente", "Next data")} onClick={() => step(1)}>
+        <IconChevronRight size={16} />
+      </button>
+    </div>
+  );
+};
+
 /**
  * The tower. `rows` are { id, position, code, color, value, flags: { user, out, pit, eliminated,
  * fastest, focus, battle, danger, incident, outLap, inLap, finished } }; `modes` is
@@ -157,7 +196,7 @@ export const TimingTower = ({ title, subtitle, modes, rows, onPick, label, flag 
       )}
       {modes && (
         <div className="lv-tower__modes">
-          <Segmented label={t("Dato de la torre", "Tower data")} value={modes.value} onChange={modes.onChange} options={modes.options} />
+          {modes.options.length > MODE_STEP_FROM ? <ModeStepper {...modes} /> : <Segmented label={t("Dato de la torre", "Tower data")} value={modes.value} onChange={modes.onChange} options={modes.options} />}
         </div>
       )}
       <ol className="lv-tower__rows" aria-label={label}>

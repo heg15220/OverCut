@@ -246,3 +246,60 @@
     transition: none;
   }
 }
+
+/* The conditions in their zone on two lines: the flag and the clock (and race control) first, the
+   weather under them; the era's note goes (the onboard band and the card say it). */
+.lv.is-zoned > .lv-status {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--mn-s-1);
+  padding: var(--mn-s-2) var(--mn-s-4);
+}
+
+.lv.is-zoned > .lv-status .lv-status__top,
+.lv.is-zoned > .lv-status .lv-status__grid {
+  min-height: 0;
+  height: 20px;
+}
+
+.lv.is-zoned > .lv-status .lv-status__top {
+  min-width: 0;
+  justify-content: space-between;
+}
+
+.lv.is-zoned > .lv-status .lv-status__note {
+  display: none;
+}
+
+.lv.is-zoned > .lv-status .lv-status__grid {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--mn-fs-12);
+}
+
+/* Team orders between your cards: the words over one row of choices. */
+.lv.is-zoned > .lv-cards > [data-zone="mid"] .lv-orders__team {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--mn-s-1);
+  width: 100%;
+  height: 100%;
+  padding: var(--mn-s-2) var(--mn-s-3);
+}
+
+.lv.is-zoned > .lv-cards > [data-zone="mid"] .lv-orders__team > span {
+  line-height: 16px;
+}
+
+.lv.is-zoned > .lv-cards > [data-zone="mid"] .mn-seg {
+  flex-direction: row;
+  width: 100%;
+}
+
+.lv.is-zoned > .lv-cards > [data-zone="mid"] .mn-seg button {
+  flex: 1;
+  padding: 0 var(--mn-s-2);
+  white-space: nowrap;
+}

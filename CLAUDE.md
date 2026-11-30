@@ -68,6 +68,11 @@ Reglas:
   rápido del sonido); validación 7.2 en 35/38 y Spearman 0,9185 tras la ola 3 (objetivo 0,92 de SIM-C3 sin cumplir);
   **7.2 tras las olas 4 y 5 pendiente** (SIM-C4 regeneró el golden); ningún Playwright ejecutado; parciales GS-02,
   GS-11 y otros en su §5.4.
+- HUD de retransmisión (2026-11-30): `components/BroadcastHud.js` + `broadcastModel.js` (`data/balance/hud.json broadcast`):
+  banda onboard por era (arco de vueltas de `race-powertrain.json`, velocidad km/h y mph, marcha, pedales, chips DRS
+  2011-2025 / aero activa y adelantamiento 2026 / KERS-ERS con su carga) solo con la pose del motor por pasos; rótulo
+  inferior en TV y exteriores con cronómetro contra la VR (carrera) o el P1 (sesiones); placa de radio. Zonas `centre` y
+  `radio` en `hudLayout.js`. Diseño propio con la marca (oro/navy/hueso, Archivo/Chivo Mono, esquina `--mn-cut`).
 - Tests del Manager: `CI=true npx react-scripts test --watchAll=false --testPathPattern overcutManager`.
   `npm install` necesita `--legacy-peer-deps` (conflicto previo de react-vis con React 18).
 - Ningún valor de balance en código (RNF-07): va a los packs de temporada con esquema JSON.

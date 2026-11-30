@@ -50,6 +50,8 @@ import { IconExit, IconFlag, IconLock, IconNextEvent, IconPlay } from "./icons";
 import { carAt, clockModeOf, createContinuity } from "./raceClock";
 import { FoldToggle, ImmersiveHost, ImmersiveToggle, useHudShell } from "./HudZones";
 import { cardOpenOf, hudZonesOf, towerRowsShown, zoneStyleOf } from "./hudLayout";
+import { LowerThird } from "./BroadcastHud";
+import { BROADCAST, broadcastViewOf, lapClockOf, showsIn } from "./broadcastModel";
 import { sessionConditionsOf } from "./hudConditions";
 import { localClockOf } from "../engine/sessionSim/session";
 import { sessionLookOf, sessionWeatherOf } from "../three/lighting/session";
@@ -556,6 +558,17 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
     });
   };
 
+  // The lower third (hud.json broadcast plate; BroadcastHud.js) on TV and the exterior cameras: the car
+  // you follow on a timed lap or on its way, its running lap against the session's P1 and, at the line,
+  // the lap with its delta. The session engine's pose has no gear or revs (only the step race has them),
+  // so there is no onboard band here rather than a made-up one.
+  const airView = broadcastViewOf(cameraMode, view === "camera" ? cameraSegmentOf(shownCamera) : null);
+  const airCar = engine.cars.find((car) => car.id === focusId) || null;
+  const airStatus = airCar ? statuses[airCar.id] : null;
+  const showPlate = Boolean(airCar && !airCar.eliminated && airStatus && runPhaseOf(airStatus) !== "GARAGE" && showsIn("plate", airView));
+  const poleCar = ordered[0] && statuses[ordered[0].id]?.best !== null ? ordered[0] : null;
+  const airReference = poleCar ? { label: "P1", code: code(poleCar.name), time: statuses[poleCar.id].best } : null;
+
   // VIEW-01: the HUD by zones over the picture (hudLayout.js, hud.json layout).
   const userIds = users.map((user) => user.id);
   const zoneState = {
@@ -566,6 +579,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
     towerModes: towerModes.length > 1,
     feedOpen,
     map: cameraMode !== "map",
+    centre: showPlate ? "plate" : null,
   };
   const zones = shell.canZone ? hudZonesOf(shell.box, zoneState) : { zoned: false };
   const zoned = Boolean(zones.zoned);
@@ -639,6 +653,17 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
           )}
         </div>
       </div>
+
+      {zones.rects?.centre && showPlate && (
+        <div className="bc-zone" data-zone="centre">
+          <LowerThird
+            who={{ position: positionOf[airCar.id] ?? "–", name: airCar.name, team: byId[airCar.id]?.teamName, color: airCar.color || byId[airCar.id]?.color }}
+            clock={lapClockOf(airCar.history || [], now, BROADCAST.plate.lastLapHoldSec)}
+            reference={airReference && airReference.time !== null ? airReference : null}
+            ownBest={airStatus.best}
+          />
+        </div>
+      )}
 
       <TimingTower
         label={t("Torre de tiempos", "Timing tower")}

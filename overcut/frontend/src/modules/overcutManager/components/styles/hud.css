@@ -320,7 +320,8 @@
 .lv--race > .lv-side,
 .lv--race .lv-overlay,
 .lv--race .lv-pittimer,
-.lv--race .lv-chip {
+.lv--race .lv-chip,
+.lv--race > .bc-zone {
   opacity: var(--hud-fade, 1);
 }
 .lv--race[data-hud-hidden] > .lv-status,
@@ -344,4 +345,23 @@
 .lv-status__rc b {
   margin-right: 0.35em;
   font-weight: 600;
+}
+
+/* The driver card over the picture: the tabs span the card (they were cut in its first column), a figure
+   never breaks across lines, and an open card is as tall as what it holds, from the bottom up, never a
+   fixed block with an empty foot (its zone stays the most it may take, hudLayout.js). */
+.lv-cards .lv-card > .lv-card__tabs {
+  grid-column: 1 / -1;
+}
+
+.lv-cards .lv-card .lv-ctl__value b,
+.lv-cards .lv-card .lv-ctl__value small {
+  white-space: nowrap;
+}
+
+.lv.is-zoned > .lv-cards > .lv-card[data-zone="card0"],
+.lv.is-zoned > .lv-cards > .lv-card[data-zone="card1"] {
+  top: auto;
+  bottom: var(--z-gap);
+  height: auto;
 }

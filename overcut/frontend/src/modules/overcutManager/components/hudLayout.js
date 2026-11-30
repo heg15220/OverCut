@@ -30,9 +30,11 @@ const pct = (value, of) => (value / 100) * of;
  * `{ w, h }`. `state`: `cards` - one `{ open }` per driver card; `mid` - the team-orders box between
  * them is there; `towerRows` - rows the tower shows now (all when open, layout.blocks.tower.foldedRows
  * and yours when folded); `towerFlag` / `towerModes` - the tower shows its flag line / its mode picker;
- * `feedOpen` - the radio is open under the map; `map` - the map is drawn (not in the map view).
+ * `feedOpen` - the radio is open under the map; `map` - the map is drawn (not in the map view);
+ * `centre` - "telemetry" (the onboard band) or "plate" (the lower third) along the bottom, or none;
+ * `radio` - the team radio plate is up (hud.json broadcast).
  */
-export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT) => {
+export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT, broadcast = HUD.broadcast) => {
   const min = layout.minViewportPx;
   if (!(w >= min.w && h >= min.h)) return { zoned: false, w, h, rects: null };
   const { cards = [], mid = false, towerRows = layout.blocks.tower.foldedRows, towerFlag = true, towerModes = true, feedOpen = layout.blocks.side.feedOpen, map = true } = state;
@@ -72,14 +74,42 @@ export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT) => {
     ? { x: (cardRects[0].x + cardRects[0].w + cardRects[1].x - B.cards.midWidthPx) / 2, y: h - g - B.cards.midHeightPx, w: B.cards.midWidthPx, h: B.cards.midHeightPx }
     : null;
 
-  return { zoned: true, w, h, rects: { tower, status, play, side: sideH > 0 ? side : null, cards: cardRects, mid: midRect } };
+  // The broadcast plates (hud.json broadcast; components/BroadcastHud.js): the onboard band or the
+  // lower third centred along the bottom, over the team orders and the folded cards; the radio over the
+  // map. Each moves clear of an open card (up for the radio, sideways for the centre one).
+  const solid = [tower, status, play, sideH > 0 ? side : null, midRect, ...cardRects].filter(Boolean);
+  const firstHit = (rect) => solid.find((other) => rect.x < other.x + other.w && rect.x + rect.w > other.x && rect.y < other.y + other.h && rect.y + rect.h > other.y) || null;
+  const hits = (rect) => Boolean(firstHit(rect));
+  let centre = null;
+  const centreSpec = state.centre === "telemetry" ? broadcast.telemetry : state.centre === "plate" ? broadcast.plate : null;
+  if (centreSpec) {
+    const cw = Math.min(centreSpec.widthPx, w - 2 * g);
+    const floor = Math.min(midRect ? midRect.y : h - g, ...cardRects.map((rect) => rect.y + rect.h - B.cards.foldedHeightPx)) - g;
+    centre = { x: (w - cw) / 2, y: floor - centreSpec.heightPx, w: cw, h: centreSpec.heightPx };
+    if (hits(centre)) {
+      const open = cardRects.filter((rect) => rect.h > B.cards.foldedHeightPx);
+      const left = Math.max(g, ...open.filter((rect) => rect.x + rect.w / 2 < w / 2).map((rect) => rect.x + rect.w + g));
+      const right = Math.min(w - g, ...open.filter((rect) => rect.x + rect.w / 2 >= w / 2).map((rect) => rect.x - g));
+      centre.w = Math.max(0, Math.min(cw, right - left));
+      centre.x = Math.min(Math.max(centre.x, left), right - centre.w);
+    }
+  }
+  let radio = null;
+  if (state.radio) {
+    const spec = broadcast.radio;
+    radio = { x: w - g - spec.widthPx, y: (sideH > 0 ? side.y : h - g) - g - spec.heightPx, w: spec.widthPx, h: spec.heightPx };
+    for (let guard = 0, blocker = firstHit(radio); guard < 4 && blocker; guard += 1, blocker = firstHit(radio)) radio.y = blocker.y - g - spec.heightPx;
+    if (radio.y < status.y + status.h + g) radio = null;
+  }
+
+  return { zoned: true, w, h, rects: { tower, status, play, side: sideH > 0 ? side : null, cards: cardRects, mid: midRect, centre, radio } };
 };
 
 /** Every block's rectangle in a flat list (the empty ones left out). */
 export const rectsOf = (zones) => {
   if (!zones?.rects) return [];
-  const { tower, status, play, side, cards, mid } = zones.rects;
-  return [tower, status, play, side, mid, ...(cards || [])].filter((rect) => rect && rect.w > 0 && rect.h > 0);
+  const { tower, status, play, side, cards, mid, centre, radio } = zones.rects;
+  return [tower, status, play, side, mid, centre, radio, ...(cards || [])].filter((rect) => rect && rect.w > 0 && rect.h > 0);
 };
 
 /**
@@ -112,7 +142,9 @@ export const zoneStyleOf = (zones) => {
     style[`--z-${name}-w`] = px(rect.w);
     style[`--z-${name}-h`] = px(rect.h);
   };
-  const { tower, status, play, side, cards, mid } = zones.rects;
+  const { tower, status, play, side, cards, mid, centre, radio } = zones.rects;
+  put("centre", centre);
+  put("radio", radio);
   put("tower", tower);
   put("status", status);
   put("play", play);

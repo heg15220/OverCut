@@ -136,6 +136,8 @@ import { hudOpacityOf } from "./hudStart";
 import { REPLAY, createReplayBuffer, createReplayQueue, enqueueReplay, nextReplay, planReplay, replayFrameAt, replayPoseAt, replaySpan } from "./replay/replayBuffer";
 import ReplayOverlay from "./replay/ReplayOverlay";
 import { weatherAheadOf } from "../three/lighting/transition";
+import { LowerThird, RadioPlate, TelemetryBand, chipWords, useTelemetryBus } from "./BroadcastHud";
+import { BROADCAST, broadcastViewOf, lapClockOf, radioNowOf, rpmScaleOf, showsIn, telemetryFrameOf } from "./broadcastModel";
 
 // three.js is only fetched when a race is watched in 3D, so the rest of OverCut stays light.
 const Race3D = React.lazy(() => import("../three/Race3D"));
@@ -577,6 +579,10 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const playRef = useRef({ playing, auto, playingRaw: playing });
   // The audio is fed from the animation loop, every frame (below), not on React's repaints.
   const audioPump = useRef(null);
+  // The broadcast plates' per-frame channel (components/BroadcastHud.js): the onboard band and the live
+  // speed repaint from the loop below, without a React render per frame (RNF-02).
+  const broadcastPump = useRef(null);
+  const telemetryBus = useTelemetryBus();
   playRef.current = { playing: playing && !auto.held, auto, playingRaw: playing };
   const repaint = () => setFrame((value) => (value + 1) % 1e9);
 
@@ -638,6 +644,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       // The sound follows the clock every frame, as the 3D view does: fed only on React's repaints
       // (every 90 ms in 3D) the revs moved in steps eleven times a second and the engines stumbled.
       if (audioPump.current) audioPump.current();
+      if (broadcastPump.current) broadcastPump.current();
       // The 3D view samples the clock itself every frame; the data around it
       // only needs repainting a dozen times a second.
       if (!in3DRef.current || time - lastPaint >= 90) {
@@ -1105,6 +1112,32 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   // VIEW-16 (HUD-C2): the lap countdown in the tower header (hud.json lapCountdown), from the leader's line crossings.
   const countdown = hudLive && !replay ? lapCountdownOf({ laps: current.laps, completed: leader?.completed ?? 0, finished: leaderFinished }) : null;
 
+  // ---- the broadcast plates (hud.json broadcast; BroadcastHud.js): the car on air (the director's subject
+  // on TV, the followed car on a camera), the onboard band on the onboards, the lower third on TV and the
+  // exterior cameras, your team's radio. Telemetry only from the step engine's pose (RF-SIM-01): the quick
+  // mode has no speed, gear or revs to show, so it shows none.
+  const airView = broadcastViewOf(cameraMode, view === "camera" ? cameraSegmentOf(shownCamera) : null);
+  const airRow = rowOf[tvSubjectId] && !rowOf[tvSubjectId].out && !rowOf[tvSubjectId].pose.gone ? rowOf[tvSubjectId] : null;
+  const onAir = hudLive && !replay && !leaderFinished && airRow;
+  const showBand = Boolean(onAir && source.steps && in3D && showsIn("telemetry", airView));
+  const showPlate = Boolean(onAir && showsIn("plate", airView));
+  const showSpeed = Boolean(showPlate && source.steps && showsIn("speed", airView));
+  const airEra = { drs: Boolean(commands.drs), activeAero: Boolean(commands.activeAero) };
+  const rpmScale = rpmScaleOf(current.year);
+  broadcastPump.current = showBand || showSpeed
+    ? () => {
+        const car = airRow.car;
+        const pose = source.sample(car, tau.current) || airRow.pose;
+        telemetryBus.publish(telemetryFrameOf({ pose, car, year: current.year, rules: airEra, energy, words: chipWords(), scale: rpmScale }));
+      }
+    : null;
+  const fastestNow = fastest && Number.isFinite(fastest.time) ? { label: t("VR", "FL"), code: code(names[fastest.carId] || ""), time: fastest.time } : null;
+  const airClock = showPlate ? lapClockOf(airRow.car.history || [], tau.current, BROADCAST.plate.lastLapHoldSec) : null;
+  const airBest = showPlate ? (airRow.car.history || []).filter((lap) => lap.end <= tau.current && !lap.retired && !lap.deleted && !lap.pit && lap.lap > 1).reduce((best, lap) => Math.min(best, lap.end - lap.start), Infinity) : null;
+  const radioOn = hudLive && !replay && BROADCAST.radio.enabled
+    ? radioNowOf((current.radio || []).filter((message) => userCars.some((car) => car.id === message.carId) || !message.carId), source.radioTime, tau.current, BROADCAST.radio.showSec)
+    : null;
+
   // ---- VIEW-01: the HUD by zones over the picture (hudLayout.js, hud.json layout)
   const userIds = userCars.map((car) => car.id);
   const zoneState = {
@@ -1115,6 +1148,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     towerModes: towerModes.length > 1,
     feedOpen,
     map: cameraMode !== "map",
+    centre: showBand ? "telemetry" : showPlate ? "plate" : null,
+    radio: Boolean(radioOn) && !feedOpen,
   };
   const zones = shell.canZone ? hudZonesOf(shell.box, zoneState) : { zoned: false };
   const zoned = Boolean(zones.zoned);
@@ -1222,6 +1257,27 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
           </div>
         )}
       </div>
+
+      {zones.rects?.centre && (showBand || showPlate) && (
+        <div className="bc-zone" data-zone="centre" key={showBand ? "band" : "plate"}>
+          {showBand ? (
+            <TelemetryBand bus={telemetryBus} scale={rpmScale} who={{ position: airRow.position, code: code(airRow.car.name), color: airRow.car.color }} />
+          ) : (
+            <LowerThird
+              who={{ position: airRow.position, name: airRow.car.name, team: airRow.car.teamName, color: airRow.car.color }}
+              clock={airClock}
+              reference={fastestNow}
+              ownBest={Number.isFinite(airBest) ? airBest : null}
+              speed={showSpeed ? { bus: telemetryBus } : null}
+            />
+          )}
+        </div>
+      )}
+      {zones.rects?.radio && radioOn && (
+        <div className="bc-zone" data-zone="radio" key={`radio-${radioOn.at}`}>
+          <RadioPlate radio={radioOn} name={byId[radioOn.message.carId]?.name || t("Muro", "Pit wall")} color={byId[radioOn.message.carId]?.color || userCars[0]?.color} text={radioText(career, radioOn.message, names)} />
+        </div>
+      )}
 
       <TimingTower
         label={t("Torre de tiempos", "Timing tower")}
