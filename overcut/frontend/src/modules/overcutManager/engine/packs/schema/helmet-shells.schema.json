@@ -1,0 +1,239 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Esquema de data/helmet-shells.json (RF-3D-02, RF-3D-05, RNF-07, SRS §6): carcasa de casco por época y piloto genérico, leídos por tools/assets/blender/build_helmet.py y build_driver.py. Lo comprueba engine/packs/helmetAssets.test.js.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$comment", "version", "geometry", "shells", "driver"],
+  "definitions": {
+    "deg": {"type": "number", "minimum": 0, "maximum": 180},
+    "metres": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+    "year": {"type": "integer", "minimum": 1950, "maximum": 2100},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "what"],
+      "properties": {"url": {"type": "string", "pattern": "^https://"}, "what": {"type": "string", "minLength": 1}}
+    },
+    "vec3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "shell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "from", "to", "label", "size", "bottomDeg", "chinForwardM", "aperture", "visor", "spoiler", "chinSpoiler", "topVent", "hansPosts", "sources", "confidence", "notes"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[0-9]{4}$"},
+        "from": {"$ref": "#/definitions/year"},
+        "to": {"$ref": "#/definitions/year"},
+        "label": {"type": "string", "minLength": 1},
+        "size": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["halfWidthM", "frontM", "rearM", "topM", "lowerM", "lowerTaper"],
+          "properties": {
+            "halfWidthM": {"type": "number", "minimum": 0.1, "maximum": 0.16},
+            "frontM": {"type": "number", "minimum": 0.1, "maximum": 0.18},
+            "rearM": {"type": "number", "minimum": 0.1, "maximum": 0.18},
+            "topM": {"type": "number", "minimum": 0.1, "maximum": 0.18},
+            "lowerM": {"type": "number", "minimum": 0.05, "maximum": 0.2},
+            "lowerTaper": {"type": "number", "minimum": 0, "maximum": 0.4}
+          }
+        },
+        "bottomDeg": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["front", "side", "rear"],
+          "properties": {"front": {"$ref": "#/definitions/deg"}, "side": {"$ref": "#/definitions/deg"}, "rear": {"$ref": "#/definitions/deg"}}
+        },
+        "chinForwardM": {"type": "number", "minimum": 0, "maximum": 0.05},
+        "aperture": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["topDeg", "bottomDeg", "halfWidthDeg", "cornerDeg"],
+          "properties": {
+            "topDeg": {"$ref": "#/definitions/deg"},
+            "bottomDeg": {"$ref": "#/definitions/deg"},
+            "halfWidthDeg": {"type": "number", "minimum": 20, "maximum": 60},
+            "cornerDeg": {"type": "number", "minimum": 0, "maximum": 15}
+          }
+        },
+        "visor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["overlapDeg", "aboveDeg", "belowDeg", "offsetM", "pivotDeg", "stripHeightM", "zylonStrip", "tearOffTab"],
+          "properties": {
+            "overlapDeg": {"$ref": "#/definitions/deg"},
+            "aboveDeg": {"$ref": "#/definitions/deg"},
+            "belowDeg": {"$ref": "#/definitions/deg"},
+            "offsetM": {"type": "number", "minimum": 0, "maximum": 0.02},
+            "pivotDeg": {"$ref": "#/definitions/deg"},
+            "stripHeightM": {"type": "number", "minimum": 0, "maximum": 0.08},
+            "zylonStrip": {"type": "boolean"},
+            "tearOffTab": {"type": "boolean"}
+          }
+        },
+        "spoiler": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["thetaDeg", "chordDeg", "halfSpanDeg", "heightM", "sweepDeg"],
+              "properties": {
+                "thetaDeg": {"$ref": "#/definitions/deg"},
+                "chordDeg": {"$ref": "#/definitions/deg"},
+                "halfSpanDeg": {"$ref": "#/definitions/deg"},
+                "heightM": {"type": "number", "minimum": 0, "maximum": 0.05},
+                "sweepDeg": {"type": "number", "minimum": -30, "maximum": 30}
+              }
+            }
+          ]
+        },
+        "chinSpoiler": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["halfSpanDeg", "heightM"],
+              "properties": {"halfSpanDeg": {"$ref": "#/definitions/deg"}, "heightM": {"type": "number", "minimum": 0, "maximum": 0.03}}
+            }
+          ]
+        },
+        "topVent": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["halfWidthDeg", "frontGapDeg", "lengthDeg", "heightM"],
+              "properties": {
+                "halfWidthDeg": {"$ref": "#/definitions/deg"},
+                "frontGapDeg": {"$ref": "#/definitions/deg"},
+                "lengthDeg": {"$ref": "#/definitions/deg"},
+                "heightM": {"type": "number", "minimum": 0, "maximum": 0.03}
+              }
+            }
+          ]
+        },
+        "hansPosts": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["phiDeg", "thetaDeg", "radiusM", "lengthM"],
+              "properties": {
+                "phiDeg": {"$ref": "#/definitions/deg"},
+                "thetaDeg": {"$ref": "#/definitions/deg"},
+                "radiusM": {"type": "number", "minimum": 0.003, "maximum": 0.03},
+                "lengthM": {"type": "number", "minimum": 0.003, "maximum": 0.04}
+              }
+            }
+          ]
+        },
+        "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/source"}},
+        "confidence": {"enum": ["S", "V", "NV"]},
+        "notes": {"type": "string"}
+      }
+    }
+  },
+  "properties": {
+    "$comment": {"type": "string"},
+    "version": {"const": 1},
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "apertureNominal", "lods", "shellThicknessM"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "apertureNominal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["uHalf", "vBottom", "vTop"],
+          "properties": {
+            "uHalf": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.25},
+            "vBottom": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+            "vTop": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}
+          }
+        },
+        "lods": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "columns", "rows", "interiorColumns", "interiorRows", "visorColumns", "visorRows", "partSegments", "textureSize"],
+            "properties": {
+              "name": {"type": "string", "pattern": "^lod[0-9]$"},
+              "columns": {"type": "integer", "minimum": 16, "maximum": 256},
+              "rows": {"type": "integer", "minimum": 8, "maximum": 128},
+              "interiorColumns": {"type": "integer", "minimum": 4},
+              "interiorRows": {"type": "integer", "minimum": 2},
+              "visorColumns": {"type": "integer", "minimum": 4},
+              "visorRows": {"type": "integer", "minimum": 2},
+              "partSegments": {"type": "integer", "minimum": 4, "maximum": 64},
+              "textureSize": {"enum": [256, 512, 1024, 2048]}
+            }
+          }
+        },
+        "shellThicknessM": {"$ref": "#/definitions/metres"}
+      }
+    },
+    "shells": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/shell"}},
+    "driver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "segments", "radii", "wheel", "maxTriangles", "lods", "zones", "eras", "hansCollar", "sources"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "segments": {"type": "object", "additionalProperties": {"$ref": "#/definitions/metres"}},
+        "radii": {"type": "object", "additionalProperties": {"$ref": "#/definitions/metres"}},
+        "wheel": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["gripHalfM", "gripTiltDeg"],
+          "properties": {"gripHalfM": {"$ref": "#/definitions/metres"}, "gripTiltDeg": {"$ref": "#/definitions/deg"}}
+        },
+        "maxTriangles": {"type": "integer", "minimum": 500, "maximum": 20000},
+        "lods": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "subdivisions", "decimate"],
+            "properties": {
+              "name": {"type": "string", "pattern": "^lod[0-9]$"},
+              "subdivisions": {"type": "integer", "minimum": 0, "maximum": 2},
+              "decimate": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+            }
+          }
+        },
+        "zones": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}},
+        "eras": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["shell", "seatBackDeg", "headPitchDeg", "wheelCentre", "kneeLift", "hans"],
+            "properties": {
+              "shell": {"type": "string", "pattern": "^[0-9]{4}$"},
+              "seatBackDeg": {"type": "number", "minimum": 0, "maximum": 60},
+              "headPitchDeg": {"type": "number", "minimum": 0, "maximum": 45},
+              "wheelCentre": {"$ref": "#/definitions/vec3"},
+              "kneeLift": {"type": "number", "minimum": 0, "maximum": 0.4},
+              "hans": {"type": "boolean"}
+            }
+          }
+        },
+        "hansCollar": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["backHeightM", "yokeHalfM", "thicknessM"],
+          "properties": {"backHeightM": {"$ref": "#/definitions/metres"}, "yokeHalfM": {"$ref": "#/definitions/metres"}, "thicknessM": {"$ref": "#/definitions/metres"}}
+        },
+        "sources": {"type": "array", "items": {"$ref": "#/definitions/source"}}
+      }
+    }
+  }
+}

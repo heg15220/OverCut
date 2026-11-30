@@ -65,18 +65,20 @@ const measure = (name, start) => {
 
 const parsed = new Map();
 
-/** Parsed glTF for a manifest path, once per session. */
-export const loadGltf = (path, renderer) => {
-  const url = assetUrl(path);
+/**
+ * Parsed glTF for an absolute asset URL, once per session. `family` picks the Cache Storage family
+ * (cacheStore.namedCache): the cars' by default, the helmets' for three/assets/helmets.js.
+ */
+export const loadGltfUrl = (url, renderer, { family = null, label = url } = {}) => {
   if (!parsed.has(url)) {
     const start = now();
-    const pending = fetchCached(url).then((buffer) => {
-      measure(`mn:glb-fetch ${path}`, start);
+    const pending = fetchCached(url, { family }).then((buffer) => {
+      measure(`mn:glb-fetch ${label}`, start);
       const parseStart = now();
       return gltfLoader(renderer)
         .parseAsync(buffer, "")
         .then((gltf) => {
-          measure(`mn:glb-parse ${path}`, parseStart);
+          measure(`mn:glb-parse ${label}`, parseStart);
           return gltf;
         });
     });
@@ -85,6 +87,9 @@ export const loadGltf = (path, renderer) => {
   }
   return parsed.get(url);
 };
+
+/** Parsed glTF for a path of the cars' manifest, once per session. */
+export const loadGltf = (path, renderer) => loadGltfUrl(assetUrl(path), renderer, { label: path });
 
 /** Forget parsed files (tests, or after a manifest change in development). */
 export const clearParsed = () => parsed.clear();

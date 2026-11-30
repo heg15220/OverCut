@@ -92,6 +92,9 @@ import { isScSnapshot, scLightLevels, scLightsOn, scPoseOf } from "./safetyCarVi
 import { createRenderer, environmentFor } from "./studio";
 import { carAssetFor, circuitAssetFor } from "./assets/manifest";
 import { createAssetCar } from "./assets/assetCar";
+import { dressDriver, setOwnHeadHidden } from "./assets/helmets";
+import { hidesOwnHead } from "./assets/helmetPick";
+import { hasSeasonPack, loadSeasonPack } from "../engine/packs/seasonPacks";
 import { flapStep, targetOf } from "./aeroFlaps";
 import { buildHeightField, loadCircuitAsset } from "./assets/assetCircuit";
 import { pruneOldCaches } from "./assets/loader";
@@ -249,7 +252,7 @@ const buildCrew = (color) => {
 const CREW_LEAD_SEC = broadcast.sequences.pitStop.crewLeadSec;
 const SC_VIEW = broadcast.scView;
 
-export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights, sc, safetyCar, teams, onPick, labels, clock, sample, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy }) {
+export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights, sc, safetyCar, teams, onPick, labels, clock, sample, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, grandPrixId = null, round = null }) {
   const mount = useRef(null);
   const props = useRef({});
   props.current = { cars, focusId, mode, wet, lights, sc, safetyCar, onPick, clock, sample, year, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy };
@@ -560,6 +563,8 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       const asset = carAssetFor(year, car.teamId);
       const object = asset ? createAssetCar({ asset, placeholder: procedural, renderer: state.renderer, year }) : procedural;
       object.userData.carId = car.id;
+      // The driver in his helmet of this season and the team's suit (three/assets/helmets.js; RF-3D-02, RF-3D-05).
+      dressDriver(object, { driverId: car.driverId ?? car.id, year, grandPrixId, round, calendar: state.calendar || null, team: { id: car.teamId, color: car.color, color2: car.color2 }, renderer: state.renderer });
       own(object, "car");
       state.scene.add(object);
       // F1-game name tag: position on the team colour, flag, surname, gap.
@@ -608,6 +613,24 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     // Cars are created once per race; their positions arrive through the ref.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [year, circuit]);
+
+  // A helmet changed mid-season (designs' fromRace) or a one-off for one Grand Prix needs the season's
+  // calendar: once the pack is in, every driver re-picks, and only a changed helmet is redrawn (helmets.js).
+  useEffect(() => {
+    const state = world.current;
+    if (!state || !hasSeasonPack(year) || (!grandPrixId && !Number.isFinite(round))) return undefined;
+    let live = true;
+    loadSeasonPack(year)
+      .then(({ pack }) => {
+        if (!live) return;
+        state.calendar = pack.calendar.map((race) => race.grandPrixId);
+        state.carObjects.forEach((entry) => entry.object.userData.driver?.update({ calendar: state.calendar, grandPrixId, round }));
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [year, grandPrixId, round]);
 
   return <div ref={mount} className="mn-race3d" role="img" aria-label={labels?.near || "3D"} />;
 }
@@ -1091,6 +1114,15 @@ function step(state, props, dt) {
     const mount = !inGarage && scriptBus?.kind === "onboard" ? onboardFor(scriptBus.id) : !inGarage && !scriptBus && onboard ? onboardFor(mode) : null;
     const shakeSeed = seedOf(`${focus.item?.car?.id ?? ""}|${mode}`);
     const rider = mount && !seqCam ? focus.entry : null;
+    // RF-3D-04: an onboard from the driver's own eyes (driver-figure.json hideOwnHeadOnboards) does not see
+    // the inside of his helmet - that car's head is hidden for this camera only, and shown again after.
+    const eyeCam = rider ? (scriptBus?.kind === "onboard" ? scriptBus.id : mode) : null;
+    const headless = eyeCam && hidesOwnHead(eyeCam) ? rider.object : null;
+    if (state.headless !== headless) {
+      if (state.headless) setOwnHeadHidden(state.headless, false);
+      if (headless) setOwnHeadHidden(headless, true);
+      state.headless = headless;
+    }
     if (rider) {
       // CAM-C2 (VIEW-04): the onboard is a child of the car - it turns with the chassis' own pitch
       // and roll (the body motion the engine gives the pose, as the car's group is drawn) - and its

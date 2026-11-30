@@ -1,0 +1,594 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Esquema de data/helmet-livery.json (RNF-07, SRS §3.3 / §7.3): valores por defecto del render de libreas de casco (tools/assets/helmet_livery.py y blender/build_helmet.py). Banderas simplificadas propias, sin escudos. Lo comprueba engine/packs/helmetAssets.test.js.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$comment",
+    "version",
+    "texture",
+    "metric",
+    "zones",
+    "defaults",
+    "outlineWidth",
+    "sideStart",
+    "font",
+    "finishes",
+    "visorTints",
+    "parts",
+    "flags"
+  ],
+  "definitions": {
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9A-F]{6}$"
+    },
+    "unit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "range": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/unit"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "$ref": "#/definitions/unit"
+        },
+        "width": {
+          "$ref": "#/definitions/unit"
+        },
+        "length": {
+          "$ref": "#/definitions/unit"
+        },
+        "u": {
+          "$ref": "#/definitions/unit"
+        },
+        "angle": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "spacing": {
+          "$ref": "#/definitions/unit"
+        },
+        "size": {
+          "$ref": "#/definitions/unit"
+        }
+      }
+    },
+    "finish": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "roughness",
+        "metallic",
+        "clearcoat",
+        "emission"
+      ],
+      "properties": {
+        "roughness": {
+          "$ref": "#/definitions/unit"
+        },
+        "metallic": {
+          "$ref": "#/definitions/unit"
+        },
+        "clearcoat": {
+          "$ref": "#/definitions/unit"
+        },
+        "emission": {
+          "$ref": "#/definitions/unit"
+        }
+      }
+    },
+    "tint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "color",
+        "alpha",
+        "roughness",
+        "metallic"
+      ],
+      "properties": {
+        "color": {
+          "$ref": "#/definitions/hex"
+        },
+        "alpha": {
+          "$ref": "#/definitions/unit"
+        },
+        "roughness": {
+          "$ref": "#/definitions/unit"
+        },
+        "metallic": {
+          "$ref": "#/definitions/unit"
+        }
+      }
+    },
+    "stripes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/hex"
+      },
+      "minItems": 1,
+      "maxItems": 13
+    },
+    "flag": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "h": {
+          "$ref": "#/definitions/stripes"
+        },
+        "v": {
+          "$ref": "#/definitions/stripes"
+        },
+        "weights": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "disc": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "color",
+            "r"
+          ],
+          "properties": {
+            "color": {
+              "$ref": "#/definitions/hex"
+            },
+            "r": {
+              "$ref": "#/definitions/unit"
+            },
+            "at": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/unit"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "box": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "color",
+            "w",
+            "h"
+          ],
+          "properties": {
+            "color": {
+              "$ref": "#/definitions/hex"
+            },
+            "w": {
+              "$ref": "#/definitions/unit"
+            },
+            "h": {
+              "$ref": "#/definitions/unit"
+            }
+          }
+        },
+        "triangle": {
+          "$ref": "#/definitions/hex"
+        },
+        "cross": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "cross"
+          ],
+          "properties": {
+            "field": {
+              "$ref": "#/definitions/hex"
+            },
+            "cross": {
+              "$ref": "#/definitions/hex"
+            },
+            "inner": {
+              "$ref": "#/definitions/hex"
+            },
+            "centred": {
+              "type": "boolean"
+            }
+          }
+        },
+        "rhombus": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "rhombus",
+            "disc"
+          ],
+          "properties": {
+            "field": {
+              "$ref": "#/definitions/hex"
+            },
+            "rhombus": {
+              "$ref": "#/definitions/hex"
+            },
+            "disc": {
+              "$ref": "#/definitions/hex"
+            }
+          }
+        },
+        "union": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "white",
+            "red"
+          ],
+          "properties": {
+            "field": {
+              "$ref": "#/definitions/hex"
+            },
+            "white": {
+              "$ref": "#/definitions/hex"
+            },
+            "red": {
+              "$ref": "#/definitions/hex"
+            }
+          }
+        },
+        "canton": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "union",
+            "dots"
+          ],
+          "properties": {
+            "field": {
+              "$ref": "#/definitions/hex"
+            },
+            "union": {
+              "type": "boolean"
+            },
+            "dots": {
+              "$ref": "#/definitions/hex"
+            }
+          }
+        }
+      }
+    },
+    "zone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "u",
+        "v",
+        "anchorU"
+      ],
+      "properties": {
+        "u": {
+          "$ref": "#/definitions/range"
+        },
+        "v": {
+          "$ref": "#/definitions/range"
+        },
+        "anchorU": {
+          "$ref": "#/definitions/unit"
+        }
+      }
+    }
+  },
+  "properties": {
+    "$comment": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "texture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size",
+        "supersample"
+      ],
+      "properties": {
+        "size": {
+          "enum": [
+            512,
+            1024,
+            2048
+          ]
+        },
+        "supersample": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        }
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$comment",
+        "uToV",
+        "polarFrom",
+        "circumference"
+      ],
+      "properties": {
+        "$comment": {
+          "type": "string"
+        },
+        "uToV": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "polarFrom": {
+          "$ref": "#/definitions/unit"
+        },
+        "circumference": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/unit"
+          },
+          "minItems": 2
+        }
+      }
+    },
+    "zones": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all",
+        "top",
+        "crown",
+        "side",
+        "front",
+        "rear",
+        "chin",
+        "visor-rim"
+      ],
+      "properties": {
+        "all": {
+          "$ref": "#/definitions/zone"
+        },
+        "top": {
+          "$ref": "#/definitions/zone"
+        },
+        "crown": {
+          "$ref": "#/definitions/zone"
+        },
+        "side": {
+          "$ref": "#/definitions/zone"
+        },
+        "front": {
+          "$ref": "#/definitions/zone"
+        },
+        "rear": {
+          "$ref": "#/definitions/zone"
+        },
+        "chin": {
+          "$ref": "#/definitions/zone"
+        },
+        "visor-rim": {
+          "$ref": "#/definitions/zone"
+        }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "band",
+        "stripe",
+        "chevron",
+        "arrow",
+        "ring",
+        "crown",
+        "halo",
+        "split",
+        "fade",
+        "star",
+        "stars",
+        "checker",
+        "flame",
+        "dots",
+        "outline",
+        "panel",
+        "flag",
+        "number",
+        "text"
+      ],
+      "properties": {
+        "band": {
+          "$ref": "#/definitions/params"
+        },
+        "stripe": {
+          "$ref": "#/definitions/params"
+        },
+        "chevron": {
+          "$ref": "#/definitions/params"
+        },
+        "arrow": {
+          "$ref": "#/definitions/params"
+        },
+        "ring": {
+          "$ref": "#/definitions/params"
+        },
+        "crown": {
+          "$ref": "#/definitions/params"
+        },
+        "halo": {
+          "$ref": "#/definitions/params"
+        },
+        "split": {
+          "$ref": "#/definitions/params"
+        },
+        "fade": {
+          "$ref": "#/definitions/params"
+        },
+        "star": {
+          "$ref": "#/definitions/params"
+        },
+        "stars": {
+          "$ref": "#/definitions/params"
+        },
+        "checker": {
+          "$ref": "#/definitions/params"
+        },
+        "flame": {
+          "$ref": "#/definitions/params"
+        },
+        "dots": {
+          "$ref": "#/definitions/params"
+        },
+        "outline": {
+          "$ref": "#/definitions/params"
+        },
+        "panel": {
+          "$ref": "#/definitions/params"
+        },
+        "flag": {
+          "$ref": "#/definitions/params"
+        },
+        "number": {
+          "$ref": "#/definitions/params"
+        },
+        "text": {
+          "$ref": "#/definitions/params"
+        }
+      }
+    },
+    "outlineWidth": {
+      "$ref": "#/definitions/unit"
+    },
+    "sideStart": {
+      "$ref": "#/definitions/unit"
+    },
+    "font": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stroke"
+      ],
+      "properties": {
+        "$comment": {
+          "type": "string"
+        },
+        "stroke": {
+          "$ref": "#/definitions/unit"
+        }
+      }
+    },
+    "finishes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gloss",
+        "matte",
+        "metallic",
+        "chrome",
+        "fluo"
+      ],
+      "properties": {
+        "gloss": {
+          "$ref": "#/definitions/finish"
+        },
+        "matte": {
+          "$ref": "#/definitions/finish"
+        },
+        "metallic": {
+          "$ref": "#/definitions/finish"
+        },
+        "chrome": {
+          "$ref": "#/definitions/finish"
+        },
+        "fluo": {
+          "$ref": "#/definitions/finish"
+        }
+      }
+    },
+    "visorTints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clear",
+        "smoke",
+        "iridium",
+        "gold"
+      ],
+      "properties": {
+        "clear": {
+          "$ref": "#/definitions/tint"
+        },
+        "smoke": {
+          "$ref": "#/definitions/tint"
+        },
+        "iridium": {
+          "$ref": "#/definitions/tint"
+        },
+        "gold": {
+          "$ref": "#/definitions/tint"
+        }
+      }
+    },
+    "parts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trim",
+        "interior",
+        "zylonDefault",
+        "visorStripDefault"
+      ],
+      "properties": {
+        "trim": {
+          "$ref": "#/definitions/hex"
+        },
+        "interior": {
+          "$ref": "#/definitions/hex"
+        },
+        "zylonDefault": {
+          "$ref": "#/definitions/hex"
+        },
+        "visorStripDefault": {
+          "$ref": "#/definitions/hex"
+        }
+      }
+    },
+    "flags": {
+      "type": "object",
+      "properties": {
+        "$comment": {
+          "type": "string"
+        }
+      },
+      "patternProperties": {
+        "^[A-Z]{2}$": {
+          "$ref": "#/definitions/flag"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

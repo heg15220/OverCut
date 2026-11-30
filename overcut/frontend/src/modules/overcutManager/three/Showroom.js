@@ -17,6 +17,8 @@ import { createContactShadow } from "./contactShadow";
 import { carAssetFor } from "./assets/manifest";
 import { createAssetCar } from "./assets/assetCar";
 import { frameTurntable } from "./showroomFraming";
+import { dressDriver } from "./assets/helmets";
+import { HelmetCredits } from "./HelmetCredits";
 
 // Mounted turntables, oldest first. Only the newest one on screen draws (RNF-02): a moment's showroom over
 // Central's car card, or a card scrolled out of view, keeps its last frame and costs no GPU time.
@@ -56,7 +58,11 @@ const measure = (turntable, car) => {
   return { radius: Math.hypot(size.x, size.z) / 2, minY: box.min.y, maxY: box.max.y };
 };
 
-export default function Showroom({ year = 2024, color = "#c8102e", color2, name = "", number = null, height = 220, className = "", label, teamRef = null, margin = 0.06 }) {
+export default function Showroom({ year = 2024, color = "#c8102e", color2, name = "", number = null, height = 220, className = "", label, teamRef = null, margin = 0.06, drivers = null }) {
+  // RF-3D-06: the team's drivers of the season - the first one sits in the car with his helmet, and every
+  // helmet is credited with its sources and confidence (three/assets/helmetPick.js helmetCredits).
+  const seated = Array.isArray(drivers) && drivers.length ? drivers[0] : null;
+  const seatedId = seated?.driverId || null;
   // The team's real car of that season when the manifest has it (RF-3D-01), with its author and licence (RF-3D-06).
   const asset = teamRef ? carAssetFor(year, teamRef) : null;
   const mount = useRef(null);
@@ -220,6 +226,7 @@ export default function Showroom({ year = 2024, color = "#c8102e", color2, name 
     // screen, phone at 2x). Small cards (Central at 1x) get LOD0, which the race needs anyway.
     const devicePixels = (mount.current?.clientWidth || 0) * (window.devicePixelRatio || 1);
     const car = asset ? createAssetCar({ asset, placeholder: procedural, renderer: s.renderer, year, closeUp: true, hero: devicePixels >= HERO_MIN_PX }) : procedural;
+    dressDriver(car, { driverId: seatedId, year, team: { id: teamRef, color, color2 }, renderer: s.renderer, closeUp: true });
     s.turntable.add(car);
     s.car = car;
     s.fit = measure(s.turntable, car);
@@ -229,7 +236,7 @@ export default function Showroom({ year = 2024, color = "#c8102e", color2, name 
       s.turntable.remove(car);
       if (s.car === car) s.car = null;
     };
-  }, [year, color, color2, name, number, asset, height]);
+  }, [year, color, color2, name, number, asset, height, seatedId, teamRef]);
 
   return (
     <figure className={`mn-showroom-frame ${className}`}>
@@ -249,6 +256,7 @@ export default function Showroom({ year = 2024, color = "#c8102e", color2, name 
           {asset.status === "review" ? " · por revisar" : ""}
         </figcaption>
       )}
+      {Array.isArray(drivers) && drivers.length > 0 && <HelmetCredits year={year} drivers={drivers.map((driver) => ({ ...driver, team: { id: teamRef, color, color2 } }))} />}
     </figure>
   );
 }

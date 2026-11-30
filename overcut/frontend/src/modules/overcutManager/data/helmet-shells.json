@@ -1,0 +1,576 @@
+{
+ "$comment": "Carcasas de casco por época y cuerpo del piloto genérico (RF-3D-02, RF-3D-05, RNF-03, RNF-07, SRS §6). Datos de presentación que lee tools/assets/blender/build_helmet.py y build_driver.py; la forma va por año, nunca en data/helmets/designs-*.json. Metros y grados; marco de Blender (Y adelante, Z arriba) con origen en el centro de la cabeza; el GLB sale con -Z adelante e Y arriba. Geometría propia: ninguna malla de terceros. Esquema: engine/packs/schema/helmet-shells.schema.json.",
+ "version": 1,
+ "geometry": {
+  "$comment": "Superficie paramétrica: phi = ángulo alrededor (0 = frente, +90 = costado izquierdo del piloto), theta = ángulo desde el cénit hasta el borde inferior thetaBottom(phi); s = 1 - theta/thetaBottom (0 = borde inferior, 1 = cénit). Las UV de la librea son las coordenadas nominales de DESIGN-SCHEMA.md: la abertura de cada época cae siempre en u ±apertureNominal.uHalf y v apertureNominal.vBottom..vTop, así una textura sirve para todas las carcasas. Por debajo del ecuador la carcasa baja lowerM por cada 40 grados de theta y se estrecha lowerTaper (cuadrático), como la parte baja casi cilíndrica de un integral.",
+  "apertureNominal": {
+   "uHalf": 0.12,
+   "vBottom": 0.35,
+   "vTop": 0.6
+  },
+  "lods": [
+   {
+    "name": "lod0",
+    "columns": 88,
+    "rows": 34,
+    "interiorColumns": 32,
+    "interiorRows": 12,
+    "visorColumns": 28,
+    "visorRows": 8,
+    "partSegments": 16,
+    "textureSize": 1024
+   },
+   {
+    "name": "lod1",
+    "columns": 44,
+    "rows": 17,
+    "interiorColumns": 16,
+    "interiorRows": 6,
+    "visorColumns": 14,
+    "visorRows": 4,
+    "partSegments": 8,
+    "textureSize": 512
+   }
+  ],
+  "shellThicknessM": 0.012
+ },
+ "shells": [
+  {
+   "id": "1980",
+   "from": 1980,
+   "to": 1992,
+   "label": "Integral clásico de los 80: carcasa redonda, abertura grande, sin alerones ni tomas",
+   "size": {
+    "halfWidthM": 0.128,
+    "frontM": 0.142,
+    "rearM": 0.146,
+    "topM": 0.146,
+    "lowerM": 0.118,
+    "lowerTaper": 0.1
+   },
+   "bottomDeg": {
+    "front": 134,
+    "side": 124,
+    "rear": 121
+   },
+   "chinForwardM": 0.0116,
+   "aperture": {
+    "topDeg": 57,
+    "bottomDeg": 96,
+    "halfWidthDeg": 44,
+    "cornerDeg": 7
+   },
+   "visor": {
+    "overlapDeg": 9,
+    "aboveDeg": 4,
+    "belowDeg": 3,
+    "offsetM": 0.004,
+    "pivotDeg": 62,
+    "stripHeightM": 0.03,
+    "zylonStrip": false,
+    "tearOffTab": true
+   },
+   "spoiler": null,
+   "chinSpoiler": null,
+   "topVent": null,
+   "hansPosts": null,
+   "sources": [
+    {
+     "url": "https://bellracing.com/product-evolution",
+     "what": "Cronología de Bell: integrales de carcasa lisa (Star, XFM-1) sin elementos aerodinámicos integrados hasta el Feuling SS de 1993."
+    },
+    {
+     "url": "https://www.mclaren.com/racing/team/driver-helmets-through-ages/",
+     "what": "Repaso de los cascos de McLaren por épocas: carcasas lisas y redondas en los 80 antes de los alerones esculpidos."
+    }
+   ],
+   "confidence": "V",
+   "notes": "Años 1980-1992 inferidos de la cronología de Bell (primer casco con gurneys en 1993) y de fotos de época; algunos pilotos llevaron cascos con tomas en lo alto antes de 1993."
+  },
+  {
+   "id": "1993",
+   "from": 1993,
+   "to": 1996,
+   "label": "Trasera plana con gurneys en la nuca y en la mentonera",
+   "size": {
+    "halfWidthM": 0.127,
+    "frontM": 0.143,
+    "rearM": 0.15,
+    "topM": 0.144,
+    "lowerM": 0.12,
+    "lowerTaper": 0.12
+   },
+   "bottomDeg": {
+    "front": 135,
+    "side": 124,
+    "rear": 121
+   },
+   "chinForwardM": 0.0148,
+   "aperture": {
+    "topDeg": 60,
+    "bottomDeg": 96,
+    "halfWidthDeg": 42,
+    "cornerDeg": 7
+   },
+   "visor": {
+    "overlapDeg": 9,
+    "aboveDeg": 4,
+    "belowDeg": 3,
+    "offsetM": 0.004,
+    "pivotDeg": 60,
+    "stripHeightM": 0.03,
+    "zylonStrip": false,
+    "tearOffTab": true
+   },
+   "spoiler": {
+    "thetaDeg": 62,
+    "chordDeg": 10,
+    "halfSpanDeg": 40,
+    "heightM": 0.009,
+    "sweepDeg": 0
+   },
+   "chinSpoiler": {
+    "halfSpanDeg": 40,
+    "heightM": 0.0056
+   },
+   "topVent": null,
+   "hansPosts": null,
+   "sources": [
+    {
+     "url": "https://bellracing.com/product-evolution",
+     "what": "Feuling SS (1993): trasera plana con gurneys en la mentonera y en la nuca contra el bataneo y la sustentación."
+    }
+   ],
+   "confidence": "V",
+   "notes": "Las fechas siguen a Bell; otras marcas (Arai, Simpson) adoptaron formas parecidas en esos años."
+  },
+  {
+   "id": "1997",
+   "from": 1997,
+   "to": 2002,
+   "label": "Alerón trasero integrado en la carcasa y toma de aire sobre la visera",
+   "size": {
+    "halfWidthM": 0.128,
+    "frontM": 0.144,
+    "rearM": 0.154,
+    "topM": 0.145,
+    "lowerM": 0.12,
+    "lowerTaper": 0.12
+   },
+   "bottomDeg": {
+    "front": 136,
+    "side": 124,
+    "rear": 121
+   },
+   "chinForwardM": 0.0148,
+   "aperture": {
+    "topDeg": 62,
+    "bottomDeg": 95,
+    "halfWidthDeg": 41,
+    "cornerDeg": 8
+   },
+   "visor": {
+    "overlapDeg": 9,
+    "aboveDeg": 4,
+    "belowDeg": 3,
+    "offsetM": 0.004,
+    "pivotDeg": 58,
+    "stripHeightM": 0.028,
+    "zylonStrip": false,
+    "tearOffTab": true
+   },
+   "spoiler": {
+    "thetaDeg": 50,
+    "chordDeg": 14,
+    "halfSpanDeg": 30,
+    "heightM": 0.012,
+    "sweepDeg": 8
+   },
+   "chinSpoiler": {
+    "halfSpanDeg": 40,
+    "heightM": 0.007
+   },
+   "topVent": {
+    "halfWidthDeg": 11,
+    "frontGapDeg": 5,
+    "lengthDeg": 16,
+    "heightM": 0.012
+   },
+   "hansPosts": null,
+   "sources": [
+    {
+     "url": "https://bellracing.com/product-evolution",
+     "what": "Dominator (1997): primer casco de Bell con los gurneys integrados en la carcasa."
+    },
+    {
+     "url": "https://www.mclaren.com/racing/team/driver-helmets-through-ages/",
+     "what": "Finales de los 90: cascos con babero delantero esculpido y alerón trasero perfilado."
+    },
+    {
+     "url": "https://www.thedrive.com/news/do-helmet-spoilers-actually-work.md",
+     "what": "Para qué sirven los alerones de casco (sustentación y bataneo)."
+    }
+   ],
+   "confidence": "V",
+   "notes": "Año de inicio por el Dominator de Bell; la toma superior es la disposición típica de la época, no un reglamento."
+  },
+  {
+   "id": "2003",
+   "from": 2003,
+   "to": 2010,
+   "label": "Como 1997 más postes HANS (obligatorio en F1 desde 2003)",
+   "size": {
+    "halfWidthM": 0.128,
+    "frontM": 0.145,
+    "rearM": 0.155,
+    "topM": 0.146,
+    "lowerM": 0.121,
+    "lowerTaper": 0.12
+   },
+   "bottomDeg": {
+    "front": 136,
+    "side": 125,
+    "rear": 121
+   },
+   "chinForwardM": 0.0148,
+   "aperture": {
+    "topDeg": 63,
+    "bottomDeg": 95,
+    "halfWidthDeg": 41,
+    "cornerDeg": 8
+   },
+   "visor": {
+    "overlapDeg": 9,
+    "aboveDeg": 4,
+    "belowDeg": 3,
+    "offsetM": 0.004,
+    "pivotDeg": 58,
+    "stripHeightM": 0.028,
+    "zylonStrip": false,
+    "tearOffTab": true
+   },
+   "spoiler": {
+    "thetaDeg": 49,
+    "chordDeg": 15,
+    "halfSpanDeg": 32,
+    "heightM": 0.0142,
+    "sweepDeg": 8
+   },
+   "chinSpoiler": {
+    "halfSpanDeg": 40,
+    "heightM": 0.007
+   },
+   "topVent": {
+    "halfWidthDeg": 11,
+    "frontGapDeg": 5,
+    "lengthDeg": 16,
+    "heightM": 0.012
+   },
+   "hansPosts": {
+    "phiDeg": 118,
+    "thetaDeg": 112,
+    "radiusM": 0.011,
+    "lengthM": 0.016
+   },
+   "sources": [
+    {
+     "url": "https://crash.net/f1/news/42631/1/hans-made-compulsory-for-2003",
+     "what": "El Consejo Mundial de la FIA hace obligatorio el HANS en F1 desde el 1 de enero de 2003."
+    },
+    {
+     "url": "https://www.grandprix.com/news/fia-stands-by-hans-device.html",
+     "what": "Marzo de 2003: la FIA mantiene el HANS tras la dispensa de Barrichello en Malasia."
+    }
+   ],
+   "confidence": "S",
+   "notes": "Barrichello corrió Malasia 2003 sin HANS con dispensa; el render no modela excepciones."
+  },
+  {
+   "id": "2011",
+   "from": 2011,
+   "to": 2018,
+   "label": "Como 2003 más la franja de Zylon de 50 mm en lo alto de la visera",
+   "size": {
+    "halfWidthM": 0.129,
+    "frontM": 0.146,
+    "rearM": 0.156,
+    "topM": 0.147,
+    "lowerM": 0.121,
+    "lowerTaper": 0.12
+   },
+   "bottomDeg": {
+    "front": 136,
+    "side": 125,
+    "rear": 121
+   },
+   "chinForwardM": 0.0148,
+   "aperture": {
+    "topDeg": 63,
+    "bottomDeg": 95,
+    "halfWidthDeg": 41,
+    "cornerDeg": 8
+   },
+   "visor": {
+    "overlapDeg": 9,
+    "aboveDeg": 4,
+    "belowDeg": 3,
+    "offsetM": 0.004,
+    "pivotDeg": 58,
+    "stripHeightM": 0.05,
+    "zylonStrip": true,
+    "tearOffTab": true
+   },
+   "spoiler": {
+    "thetaDeg": 48,
+    "chordDeg": 16,
+    "halfSpanDeg": 34,
+    "heightM": 0.0158,
+    "sweepDeg": 8
+   },
+   "chinSpoiler": {
+    "halfSpanDeg": 40,
+    "heightM": 0.0077
+   },
+   "topVent": {
+    "halfWidthDeg": 12,
+    "frontGapDeg": 5,
+    "lengthDeg": 17,
+    "heightM": 0.013
+   },
+   "hansPosts": {
+    "phiDeg": 118,
+    "thetaDeg": 112,
+    "radiusM": 0.011,
+    "lengthM": 0.016
+   },
+   "sources": [
+    {
+     "url": "https://www.fia.com/sites/default/files/regulation/file/2011 F1 Visor Specification v0.4.pdf",
+     "what": "Especificación FIA de 2011 del refuerzo de la visera."
+    },
+    {
+     "url": "https://www.autoracing1.com/?p=202561",
+     "what": "Franja de Zylon de 50 mm en todo el ancho de la visera, respuesta al accidente de Massa en Hungría 2009."
+    },
+    {
+     "url": "https://www.auto123.com/en/news/f1-safer-helmets-mandatory-at-suzuka/10588",
+     "what": "Previsto obligatorio desde Japón 2011; la FIA lo recomendó por carta y la mayoría de pilotos ya lo llevaba."
+    }
+   ],
+   "confidence": "V",
+   "notes": "Las fuentes no coinciden en si la franja fue obligatoria o solo recomendada en 2011; se aplica a toda la temporada 2011 porque casi toda la parrilla la usó. Desaparece con los cascos FIA 8860-2018."
+  },
+  {
+   "id": "2019",
+   "from": 2019,
+   "to": 2026,
+   "label": "FIA 8860-2018: borde superior de la abertura 10 mm más bajo, sin franja de Zylon",
+   "size": {
+    "halfWidthM": 0.13,
+    "frontM": 0.147,
+    "rearM": 0.157,
+    "topM": 0.148,
+    "lowerM": 0.122,
+    "lowerTaper": 0.12
+   },
+   "bottomDeg": {
+    "front": 137,
+    "side": 125,
+    "rear": 121
+   },
+   "chinForwardM": 0.0148,
+   "aperture": {
+    "topDeg": 67,
+    "bottomDeg": 95,
+    "halfWidthDeg": 40,
+    "cornerDeg": 8
+   },
+   "visor": {
+    "overlapDeg": 9,
+    "aboveDeg": 4,
+    "belowDeg": 3,
+    "offsetM": 0.004,
+    "pivotDeg": 58,
+    "stripHeightM": 0.03,
+    "zylonStrip": false,
+    "tearOffTab": true
+   },
+   "spoiler": {
+    "thetaDeg": 47,
+    "chordDeg": 17,
+    "halfSpanDeg": 36,
+    "heightM": 0.0173,
+    "sweepDeg": 8
+   },
+   "chinSpoiler": {
+    "halfSpanDeg": 40,
+    "heightM": 0.0084
+   },
+   "topVent": {
+    "halfWidthDeg": 12,
+    "frontGapDeg": 4,
+    "lengthDeg": 18,
+    "heightM": 0.014
+   },
+   "hansPosts": {
+    "phiDeg": 118,
+    "thetaDeg": 112,
+    "radiusM": 0.011,
+    "lengthM": 0.016
+   },
+   "sources": [
+    {
+     "url": "https://www.fia.com/news/ultra-protective-helmet-based-new-fia-standard-makes-f1-debut",
+     "what": "Norma FIA 8860-2018, obligatoria en F1 desde 2019; borde superior de la abertura 10 mm más bajo contra impactos de objetos."
+    },
+    {
+     "url": "https://www.formula1.com/en/latest/article/new-f1-helmet-safety-standard-to-be-introduced-for-2019.6fF05YDXlCEu6M2yIKqEYa",
+     "what": "F1.com: casco nuevo obligatorio en 2019 con la visera rebajada 10 mm."
+    },
+    {
+     "url": "https://www.motorsport.com/f1/news/max-verstappen-helmet-red-bull/4551880/",
+     "what": "Con los cascos nuevos desaparecen las franjas de Zylon."
+    }
+   ],
+   "confidence": "S",
+   "notes": "4 grados de abertura a unos 0,15 m del centro equivalen a los 10 mm de la norma."
+  }
+ ],
+ "driver": {
+  "$comment": "Piloto genérico sentado (build_driver.py). subdivisions: niveles de Subdivision de brazos, piernas y guantes; tronco y cabeza llevan uno más. Origen en el punto H (cadera), Y adelante, Z arriba. Un cuerpo por carcasa (el HANS y la postura cambian por época). Las ranuras de material suit_primary, suit_secondary y suit_accent salen en blanco para que three.js las tiña con los colores del equipo.",
+  "segments": {
+   "spineM": 0.47,
+   "neckM": 0.1,
+   "shoulderHalfM": 0.2,
+   "upperArmM": 0.3,
+   "forearmM": 0.27,
+   "handM": 0.08,
+   "thighM": 0.44,
+   "shinM": 0.44
+  },
+  "radii": {
+   "pelvisM": 0.15,
+   "waistM": 0.13,
+   "chestM": 0.16,
+   "shoulderM": 0.06,
+   "upperArmM": 0.05,
+   "elbowM": 0.042,
+   "wristM": 0.032,
+   "handM": 0.04,
+   "neckM": 0.055,
+   "headM": 0.085,
+   "thighM": 0.075,
+   "kneeM": 0.05,
+   "ankleM": 0.04,
+   "footM": 0.045
+  },
+  "wheel": {
+   "gripHalfM": 0.135,
+   "gripTiltDeg": 20
+  },
+  "maxTriangles": 8000,
+  "lods": [
+   {
+    "name": "lod0",
+    "subdivisions": 1,
+    "decimate": 1.0
+   },
+   {
+    "name": "lod1",
+    "subdivisions": 0,
+    "decimate": 1.0
+   }
+  ],
+  "zones": {
+   "accentCollarM": 0.05,
+   "accentCuffM": 0.04,
+   "accentBeltM": 0.04,
+   "secondarySideShare": 0.72
+  },
+  "eras": [
+   {
+    "shell": "1980",
+    "seatBackDeg": 22,
+    "headPitchDeg": 10,
+    "wheelCentre": [
+     0,
+     0.34,
+     0.4
+    ],
+    "kneeLift": 0.2,
+    "hans": false
+   },
+   {
+    "shell": "1993",
+    "seatBackDeg": 28,
+    "headPitchDeg": 14,
+    "wheelCentre": [
+     0,
+     0.32,
+     0.38
+    ],
+    "kneeLift": 0.17,
+    "hans": false
+   },
+   {
+    "shell": "1997",
+    "seatBackDeg": 32,
+    "headPitchDeg": 18,
+    "wheelCentre": [
+     0,
+     0.3,
+     0.37
+    ],
+    "kneeLift": 0.16,
+    "hans": false
+   },
+   {
+    "shell": "2003",
+    "seatBackDeg": 34,
+    "headPitchDeg": 20,
+    "wheelCentre": [
+     0,
+     0.3,
+     0.36
+    ],
+    "kneeLift": 0.15,
+    "hans": true
+   },
+   {
+    "shell": "2011",
+    "seatBackDeg": 36,
+    "headPitchDeg": 22,
+    "wheelCentre": [
+     0,
+     0.3,
+     0.35
+    ],
+    "kneeLift": 0.15,
+    "hans": true
+   },
+   {
+    "shell": "2019",
+    "seatBackDeg": 38,
+    "headPitchDeg": 24,
+    "wheelCentre": [
+     0,
+     0.3,
+     0.35
+    ],
+    "kneeLift": 0.15,
+    "hans": true
+   }
+  ],
+  "hansCollar": {
+   "backHeightM": 0.09,
+   "yokeHalfM": 0.11,
+   "thicknessM": 0.022
+  },
+  "sources": [
+   {
+    "url": "https://www.blender.org/download/demo-files/",
+    "what": "Proporciones de referencia de las Human Base Meshes (CC0); la malla se genera con nuestro propio esqueleto y el modificador Skin, sin copiar ninguna."
+   }
+  ]
+ }
+}

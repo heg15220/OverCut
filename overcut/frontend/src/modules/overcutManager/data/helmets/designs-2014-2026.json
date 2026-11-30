@@ -1,0 +1,4786 @@
+{
+ "$comment": "Diseños de casco de los pilotos con primera temporada desde 1980 entre 2014 y 2026 (drivers-1980.json). Hechos leídos en las fuentes citadas y escritos con nuestras palabras; sin logos, lemas ni marcas (RF-3D-02, RF-3D-05, RF-3D-06, RNF-07, SRS §6, SRS §7.3). Contrato: docs/manager/helmets/DESIGN-SCHEMA.md.",
+ "version": 1,
+ "range": [
+  2014,
+  2026
+ ],
+ "drivers": [
+  {
+   "driverId": "andre-lotterer",
+   "name": "André Lotterer",
+   "designs": [
+    {
+     "id": "andre-lotterer-1",
+     "from": 2014,
+     "to": 2014,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "checker",
+       "color": "#D7101B",
+       "zone": "top",
+       "params": {
+        "position": 0.9,
+        "size": 0.08
+       }
+      },
+      {
+       "type": "band",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.68,
+        "width": 0.03
+       }
+      },
+      {
+       "type": "band",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.62,
+        "width": 0.03
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.42,
+        "width": 0.1,
+        "length": 0.2,
+        "country": "DE"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Diseño que viene de su karting: casillas rojas y blancas de la bandera de Perú (origen de su padre) en lo alto, dos barras que se conservaron al modernizarlo y la bandera alemana en los costados. El color de las barras y el reparto exacto son inferidos; la entrevista es del periodo de Le Mans 2014 y no confirma que en Spa con Caterham llevara la misma pintura.",
+     "sources": [
+      {
+       "url": "https://www.24h-lemans.com/en/news/le-mans-2014-andre-lotterer-audi-talks-about-his-helmet-colours-15739",
+       "kind": "text",
+       "what": "Lotterer explica en 2014 las casillas de Perú arriba, la bandera alemana a los lados y las dos barras."
+      },
+      {
+       "url": "https://www.racefans.net/?p=270668",
+       "kind": "text",
+       "what": "Ficha de Lotterer con foto de su casco de Caterham 2014 (sin descripción en texto)."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "daniil-kvyat",
+   "name": "Daniil Kvyat",
+   "designs": [
+    {
+     "id": "daniil-kvyat-1",
+     "from": 2014,
+     "to": 2017,
+     "base": "#D7101B",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.6,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "band",
+       "color": "#0039A6",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.3,
+        "width": 0.12
+       }
+      },
+      {
+       "type": "panel",
+       "color": "#6A2C91",
+       "zone": "front",
+       "params": {
+        "u": 0,
+        "position": 0.68,
+        "width": 0.08,
+        "length": 0.12
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Diseño habitual de base roja (así lo llama la prensa en 2017) con blanco y azul de Rusia. El bloque morado de la frente es la zona de patrocinio que critica el repaso de 2015 (bloque liso, sin marca). Lector de RaceFans: el diseño apenas cambió de 2014 a 2017. Reparto de bandas inferido.",
+     "sources": [
+      {
+       "url": "https://www.motorsport.com/f1/news/kvyat-helmet-russian-gp-fia/4548711/",
+       "kind": "text",
+       "what": "2019: el especial de Sochi cambiaba su diseño habitual de base roja por uno blanco con colores rusos."
+      },
+      {
+       "url": "https://bleacherreport.com/articles/2522324-power-ranking-the-2015-formula-1-drivers-helmets",
+       "kind": "text",
+       "what": "2015: muchos logotipos grandes y una mancha morada; poco diseño propio."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "daniil-kvyat-2",
+     "from": 2019,
+     "to": 2020,
+     "base": "#1B2A5C",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.55,
+        "width": 0.08
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.49,
+        "width": 0.015,
+        "length": 0.6
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "A su vuelta en 2019 la prensa describe como normal un casco azul (en Monza llevó uno predominantemente rojo, que fue su cambio permitido del año). Detalles de disposición inferidos; las fuentes no coinciden del todo sobre su color habitual, ver kvyat-1.",
+     "sources": [
+      {
+       "url": "https://www.espn.com/f1/story/_/id/27713447/russian-gp-diary-kvyat-defy-f1-joke-helmet-change-rule",
+       "kind": "text",
+       "what": "2019: en Monza llevó un especial rojo en lugar de su azul más habitual; en Sochi le negaron otro blanco con la bandera rusa."
+      },
+      {
+       "url": "https://www.motorsport.com/f1/news/masi-kvyat-helmet-design-sochi/4550883/",
+       "kind": "text",
+       "what": "Masi explica que el de Sochi habría sido su tercer diseño de 2019."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "kevin-magnussen",
+   "name": "Kevin Magnussen",
+   "designs": [
+    {
+     "id": "kevin-magnussen-1",
+     "from": 2014,
+     "to": 2024,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "crown",
+       "color": "#D7101B",
+       "zone": "crown",
+       "params": {
+        "position": 0.75
+       }
+      },
+      {
+       "type": "band",
+       "color": "#1B2A5C",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.25,
+        "width": 0.14
+       }
+      },
+      {
+       "type": "text",
+       "color": "#D7101B",
+       "color2": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "size": 0.18,
+        "value": "K"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Rasgo constante de todos sus cascos: una K grande en los costados. Azul, rojo y blanco dominan (descripción de la réplica de 2022: versión apenas modificada de los anteriores). Reparto exacto de rojo y azul inferido; en 2014 la prensa solo cita la K. Hay casco de 2016 con Renault en subasta.",
+     "sources": [
+      {
+       "url": "https://clone.racefans.net/2014/04/11/f1-drivers-helmets-2014/",
+       "kind": "text",
+       "what": "2014: una K grande identifica el casco del nuevo piloto de McLaren."
+      },
+      {
+       "url": "https://www.tibormodel.com/en/p/kevin-magnussen-2022-haas-helmet-1-2-bell",
+       "kind": "text",
+       "what": "Réplica 2022: versión levemente modificada de sus cascos anteriores, azul, rojo y blanco con la K en los costados."
+      },
+      {
+       "url": "https://www.autosport.com/f1/news/the-fashion-evolution-that-transformed-f1-drivers-helmet-designs/10593682/",
+       "kind": "text",
+       "what": "El pintor lo destaca por la K grande que dice claramente que es Kevin."
+      },
+      {
+       "url": "https://hofcollection.com/products/2016-kevin-magnussen-race-used-renault-f1-helmet",
+       "kind": "text",
+       "what": "Casco usado en carrera en 2016 con Renault."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "marcus-ericsson",
+   "name": "Marcus Ericsson",
+   "designs": [
+    {
+     "id": "marcus-ericsson-1",
+     "from": 2014,
+     "to": 2018,
+     "base": "#1F4FA3",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#F6C800",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.6,
+        "width": 0.09
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Inspirado en Ronnie Peterson: azul con franja amarilla, colores de Suecia. En Caterham llevó el diseño exacto de Peterson y en 2018 (Sauber) uno retro inspirado en él, pintado por Mikovic sobre diseño de Sean Bull. Tonos y posición de la franja inferidos; los años 2015-2017 no tienen foto fechada vista.",
+     "sources": [
+      {
+       "url": "https://www.crash.net/f1/news/889875/1/sauber-drivers-show-2018-f1-helmets",
+       "kind": "text",
+       "what": "2018: casco retro inspirado en Ronnie Peterson."
+      },
+      {
+       "url": "https://racingline.hu/forma-1/ronnie-petersonos-sisak-ericsson",
+       "kind": "text",
+       "what": "En Caterham llevaba el diseño exacto de Peterson."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "will-stevens",
+   "name": "Will Stevens",
+   "designs": [
+    {
+     "id": "will-stevens-1",
+     "from": 2014,
+     "to": 2015,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "panel",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.18,
+        "length": 0.25
+       }
+      },
+      {
+       "type": "panel",
+       "color": "#D7101B",
+       "zone": "crown",
+       "params": {
+        "u": 0.5,
+        "position": 0.8,
+        "size": 0.2
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Solo se ha leído que su casco de 2015 tenía zonas rojas con dibujo sobre una base bastante genérica y pocos patrocinadores. Base blanca y posición de los bloques rojos no verificadas; 2014 (Abu Dabi con Caterham) se supone igual.",
+     "sources": [
+      {
+       "url": "https://bleacherreport.com/articles/2522324-power-ranking-the-2015-formula-1-drivers-helmets",
+       "kind": "text",
+       "what": "2015: zonas rojas con dibujo sobre una base genérica, pocos patrocinadores."
+      }
+     ],
+     "confidence": "NV",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "alexander-rossi",
+   "name": "Alexander Rossi",
+   "designs": [
+    {
+     "id": "alexander-rossi-1",
+     "from": 2015,
+     "to": 2015,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#1B2A5C",
+       "zone": "crown",
+       "params": {
+        "position": 0.75,
+        "width": 0.12
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.02,
+        "length": 0.6,
+        "count": 2,
+        "spacing": 0.04
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Respaldo: no se encontró descripción de su casco con Manor en 2015. Colores de la bandera de Estados Unidos sobre base blanca; no representa su diseño real.",
+     "sources": [],
+     "confidence": "NV",
+     "fallback": true
+    }
+   ]
+  },
+  {
+   "driverId": "carlos-sainz-jr",
+   "name": "Carlos Sainz Jr.",
+   "designs": [
+    {
+     "id": "carlos-sainz-jr-1",
+     "from": 2015,
+     "to": 2018,
+     "base": "#1E2F5E",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#D7101B",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.62,
+        "width": 0.08
+       }
+      },
+      {
+       "type": "band",
+       "color": "#FFC400",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.54,
+        "width": 0.06
+       }
+      },
+      {
+       "type": "number",
+       "color": "#FFFFFF",
+       "zone": "top",
+       "params": {
+        "position": 0.92,
+        "size": 0.12,
+        "value": "55"
+       }
+      },
+      {
+       "type": "star",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "u": 0.35,
+        "position": 0.4,
+        "size": 0.04,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Toro Rosso y Renault (Arai hasta 2017, Schuberth en 2018): colores de la bandera de España que destacan entre los logotipos, el 55 arriba y la estrella por María de Villota desde 2014. La base azul oscura de la época Red Bull y el reparto de bandas son inferidos; en Renault 2018 el fondo pudo cambiar.",
+     "sources": [
+      {
+       "url": "https://bleacherreport.com/articles/2522324-power-ranking-the-2015-formula-1-drivers-helmets",
+       "kind": "text",
+       "what": "2015: los colores de la bandera dan toques vivos entre varios logotipos."
+      },
+      {
+       "url": "https://es.motorsport.com/f1/news/todos-cascos-carlos-sainz-f1/4337468/",
+       "kind": "text",
+       "what": "Repaso de todos sus cascos: Arai en Toro Rosso, Schuberth desde 2018, el 55 en lo alto."
+      },
+      {
+       "url": "https://www.essentiallysports.com/f1-news-know-the-emotional-story-behind-special-star-on-ferrari-carlos-sainz-helmet",
+       "kind": "text",
+       "what": "La estrella homenajea a María de Villota."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "carlos-sainz-jr-2",
+     "from": 2019,
+     "to": 2020,
+     "base": "#8A8D91",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#D7101B",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.6,
+        "width": 0.07
+       }
+      },
+      {
+       "type": "band",
+       "color": "#FFC400",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.53,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#D7101B",
+       "zone": "chin",
+       "params": {
+        "position": 0.15,
+        "width": 0.1,
+        "country": "ES"
+       }
+      },
+      {
+       "type": "number",
+       "color": "#FFFFFF",
+       "zone": "top",
+       "params": {
+        "position": 0.92,
+        "size": 0.12,
+        "value": "55"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "McLaren: fondo gris (probó varios tonos para que casara con la bandera) con la bandera de España como motivo principal, también bajo el casco. Disposición de bandas inferida.",
+     "sources": [
+      {
+       "url": "https://www.essentiallysports.com/carlos-sainz-jr-reveals-a-new-helmet-to-go-with-his-2020-f1-car/",
+       "kind": "text",
+       "what": "2020: la bandera de España sigue siendo el motivo principal; prueba tonos de gris."
+      },
+      {
+       "url": "https://www.gpfans.com/nl/f1-nieuws/11758/dit-zijn-de-nieuwe-helmen-van-carlos-sainz-en-lando-norris/",
+       "kind": "text",
+       "what": "Presentación de los cascos de 2019 de Sainz y Norris."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "carlos-sainz-jr-3",
+     "from": 2021,
+     "to": 2024,
+     "base": "#D40000",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#FFC400",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.58,
+        "width": 0.06
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.02,
+        "length": 0.5,
+        "count": 3,
+        "spacing": 0.04
+       }
+      },
+      {
+       "type": "number",
+       "color": "#FFFFFF",
+       "zone": "top",
+       "params": {
+        "position": 0.92,
+        "size": 0.12,
+        "value": "55"
+       }
+      },
+      {
+       "type": "star",
+       "color": "#FFC400",
+       "zone": "side",
+       "params": {
+        "u": 0.35,
+        "position": 0.35,
+        "size": 0.04,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Ferrari: rojo y amarillo de España, dibujos negros brillo/mate en relieve, el 55 y la guindilla (no dibujada) y la estrella de María de Villota. En 2023 rojo más profundo y sin la zona blanca de 2022. Detalles de posición inferidos.",
+     "sources": [
+      {
+       "url": "https://thedrive.com/accelerator/39754/formula-1-drivers-and-their-helmet-designs-for-the-2021-season",
+       "kind": "text",
+       "what": "2021: rojo y amarillo de la bandera española, dibujos negros brillo y mate en relieve, el 55."
+      },
+      {
+       "url": "https://www.planetf1.com/features/f1-helmets-2023-season",
+       "kind": "text",
+       "what": "2023: rojo más profundo y se quita la zona blanca."
+      },
+      {
+       "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/2024-f1-helmet-designs-every-drivers-racing-lid-for-new-campaign",
+       "kind": "text",
+       "what": "2024: diseño dominado casi por completo por el rojo Ferrari."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "carlos-sainz-jr-4",
+     "from": 2025,
+     "to": 2025,
+     "base": "#0A2A6B",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#D7101B",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.6,
+        "width": 0.07
+       }
+      },
+      {
+       "type": "band",
+       "color": "#FFC400",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.53,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.42,
+        "width": 0.015,
+        "length": 0.6,
+        "angle": -8,
+        "count": 3,
+        "spacing": 0.03
+       }
+      },
+      {
+       "type": "number",
+       "color": "#FFFFFF",
+       "zone": "top",
+       "params": {
+        "position": 0.92,
+        "size": 0.12,
+        "value": "55"
+       }
+      },
+      {
+       "type": "star",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "u": 0.35,
+        "position": 0.35,
+        "size": 0.04,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Williams: azul, amarillo y rojo; bandera de España, 55, estrella de De Villota y guindilla (no dibujada), con efecto de movimiento hacia delante (rayas). Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: colores Williams con la bandera de España, 55, estrella y efecto de avance."
+      },
+      {
+       "url": "https://www.gamereactor.eu/carlos-sainzs-era-in-williams-begins-first-look-at-his-helmet-for-the-2025-season-1497433/",
+       "kind": "text",
+       "what": "2025: casco que mezcla azul, amarillo y rojo."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "carlos-sainz-jr-5",
+     "from": 2026,
+     "to": 2026,
+     "base": "#0A2A6B",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#D7101B",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.6,
+        "width": 0.08
+       }
+      },
+      {
+       "type": "band",
+       "color": "#FFC400",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.52,
+        "width": 0.06
+       }
+      },
+      {
+       "type": "number",
+       "color": "#FFFFFF",
+       "zone": "top",
+       "params": {
+        "position": 0.92,
+        "size": 0.12,
+        "value": "55"
+       }
+      },
+      {
+       "type": "star",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "u": 0.35,
+        "position": 0.35,
+        "size": 0.04,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Rojo y amarillo con azul añadido, la guindilla (no dibujada) y el 55 arriba. Que el azul sea la base es inferido.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: rojo y amarillo con azul, guindilla y 55 arriba."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "felipe-nasr",
+   "name": "Felipe Nasr",
+   "designs": [
+    {
+     "id": "felipe-nasr-1",
+     "from": 2015,
+     "to": 2016,
+     "base": "#D7101B",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "panel",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.12,
+        "length": 0.2
+       }
+      },
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.58,
+        "width": 0.04
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Casco predominantemente rojo con zonas rojas y blancas; su nombre en árabe cerca de la nuca (no reproducido). 2016 se supone igual (sin descripción vista); el especial de Monza 2016 con fotos de pilotos italianos no se modela.",
+     "sources": [
+      {
+       "url": "https://bleacherreport.com/articles/2522324-power-ranking-the-2015-formula-1-drivers-helmets",
+       "kind": "text",
+       "what": "2015: predominantemente rojo con zonas rojas y blancas; nombre en árabe atrás."
+      },
+      {
+       "url": "https://www.racefans.net/?p=327477",
+       "kind": "text",
+       "what": "Contexto de 2016 (especial de Monza)."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "max-verstappen",
+   "name": "Max Verstappen",
+   "designs": [
+    {
+     "id": "max-verstappen-1",
+     "from": 2015,
+     "to": 2016,
+     "base": "#1E2F5E",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "chevron",
+       "color": "#B8BEC6",
+       "zone": "front",
+       "params": {
+        "position": 0.7,
+        "angle": 60
+       }
+      },
+      {
+       "type": "band",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.55,
+        "width": 0.06
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#F6C800",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.47,
+        "width": 0.02,
+        "length": 0.6
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "chin": "#F6C800",
+     "notes": "Toro Rosso y primer año en Red Bull: colores de lata de Red Bull (azul oscuro, plata, rojo, amarillo), con formas en V y alas sobre la carcasa (casco de España 2016); rojo y azul más oscuros en la versión final de 2015. Mentonera amarilla y reparto inferidos.",
+     "sources": [
+      {
+       "url": "https://www.formula1.com/en/latest/article/10-of-max-verstappens-best-helmet-designs-a-decade-on-from-his-first-win.3VgFPWDoS8Dl5ROt7FAcRo",
+       "kind": "text",
+       "what": "España 2016: formas en V y alas; luego actualizado con colores Red Bull."
+      },
+      {
+       "url": "https://bleacherreport.com/articles/2522324-power-ranking-the-2015-formula-1-drivers-helmets",
+       "kind": "text",
+       "what": "2015: muchos patrocinadores y colores de lata de bebida."
+      },
+      {
+       "url": "https://news.verstappen.com/en/article/2032",
+       "kind": "text",
+       "what": "2015: diseño muy parecido al anterior de Toro Rosso con pequeños cambios de color."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "max-verstappen-2",
+     "from": 2017,
+     "to": 2018,
+     "base": "#1E2F5E",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#D7101B",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.6,
+        "width": 0.08
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#F6C800",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.53,
+        "width": 0.02
+       }
+      },
+      {
+       "type": "crown",
+       "color": "#111111",
+       "zone": "top",
+       "params": {
+        "position": 0.88,
+        "size": 0.25
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Azul oscuro (antes del blanco de 2019) con rojo, negro y amarillo, limpio y a juego con el mono Red Bull; el león aparece arriba en 2017 (no dibujado, casquete negro como sustituto). Disposición inferida.",
+     "sources": [
+      {
+       "url": "https://www.formula1.com/en/latest/article/10-of-max-verstappens-best-helmet-designs-a-decade-on-from-his-first-win.3VgFPWDoS8Dl5ROt7FAcRo",
+       "kind": "text",
+       "what": "2018: diseño limpio rojo, negro y amarillo; el león debuta en 2017."
+      },
+      {
+       "url": "https://www.autosport.com/f1/news/the-fashion-evolution-that-transformed-f1-drivers-helmet-designs/10593682/",
+       "kind": "text",
+       "what": "Pasó de azul oscuro a blanco en 2019."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "max-verstappen-3",
+     "from": 2019,
+     "to": 2022,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "band",
+       "color": "#1F4FA3",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.42,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "crown",
+       "color": "#4A4D52",
+       "zone": "top",
+       "params": {
+        "position": 0.9,
+        "size": 0.2
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Desde 2019 casco blanco ('mi tercer año con casco blanco' en 2021) con rojo y azul de Países Bajos y el león arriba (no dibujado). 2021 con cambios sutiles y 2022 con colores algo distintos. Disposición inferida.",
+     "sources": [
+      {
+       "url": "https://www.formula1.com/en/latest/article/verstappen-reveals-his-2021-f1-helmet-design-ahead-of-rb16b-shakedown-at.7Jxj10a0kRMWAEY1X3YPf8",
+       "kind": "text",
+       "what": "2021: cambios sutiles respecto a 2020; tercer año con casco blanco."
+      },
+      {
+       "url": "https://thedrive.com/accelerator/39754/formula-1-drivers-and-their-helmet-designs-for-the-2021-season",
+       "kind": "text",
+       "what": "2021: mayormente blanco con un león minimalista."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "max-verstappen-4",
+     "from": 2023,
+     "to": 2024,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.012,
+        "length": 0.6,
+        "count": 3,
+        "spacing": 0.02
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#1F4FA3",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.42,
+        "width": 0.012,
+        "length": 0.6,
+        "count": 3,
+        "spacing": 0.02
+       }
+      },
+      {
+       "type": "stars",
+       "color": "#C9A227",
+       "zone": "rear",
+       "params": {
+        "position": 0.5,
+        "count": 2,
+        "size": 0.04
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "2023: blanco con rojo y azul en líneas finas, sin purpurina, estilo clásico; nuca limpia con dos estrellas por sus títulos (tres en 2024). León arriba (no dibujado). 2024 se supone igual con una estrella más.",
+     "sources": [
+      {
+       "url": "https://www.formula1.com/en/latest/article/gallery-verstappen-goes-old-school-with-new-helmet-for-2023.5xXrYBFDpI7Sh7NXWvOYLG",
+       "kind": "text",
+       "what": "2023: blanco, rojo y azul en líneas finas, dos estrellas atrás, león arriba."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "max-verstappen-5",
+     "from": 2025,
+     "to": 2025,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.48,
+        "width": 0.02,
+        "length": 0.7
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#1F4FA3",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.43,
+        "width": 0.02,
+        "length": 0.7
+       }
+      },
+      {
+       "type": "star",
+       "color": "#C9A227",
+       "zone": "rear",
+       "params": {
+        "u": 0.5,
+        "position": 0.55,
+        "size": 0.04
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "'Vuelta a las raíces': lo más sencillo posible, inspirado en su casco de karting (diseño de su padre). Líneas roja y azul de la bandera de Países Bajos, león arriba (no dibujado) y una cuarta estrella dorada. Base blanca inferida de las fotos descritas.",
+     "sources": [
+      {
+       "url": "https://www.formula1.com/en/latest/article/verstappen-goes-back-to-the-roots-as-he-reveals-helmet-design-for-2025.3S1DZvQWmwhSeGOcWyHskl",
+       "kind": "text",
+       "what": "2025: diseño simple inspirado en el de su padre, con el león arriba."
+      },
+      {
+       "url": "https://www.si.com/onsi/f1/news/max-verstappen-unveils-stunning-2025-helmet-with-brand-new-design-01jkzpbar56q",
+       "kind": "text",
+       "what": "2025: rojo, blanco y azul y cuarta estrella dorada."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "max-verstappen-6",
+     "from": 2026,
+     "to": 2026,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#1F4FA3",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.12
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "top",
+       "params": {
+        "position": 0.5,
+        "width": 0.06,
+        "length": 0.5,
+        "angle": 90
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Rojo, blanco y azul de Países Bajos; león arriba (no dibujado), franja azul en bloque que cruza el casco y una cruz roja que sube desde abajo hasta arriba. Proporciones inferidas.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: esquema rojo, blanco y azul, león arriba, franja azul y cruz roja de abajo arriba."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "max-verstappen-7",
+     "from": 2019,
+     "to": 2019,
+     "race": "austria",
+     "base": "#F6C800",
+     "finish": "fluo",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.04
+       }
+      },
+      {
+       "type": "band",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.44,
+        "width": 0.03
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.4,
+        "width": 0.015,
+        "length": 0.6
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "iridium",
+     "notes": "Especial de Austria 2019: amarillo vivo con detalles rojos, negros y blancos y visera espejada. Disposición inferida.",
+     "sources": [
+      {
+       "url": "https://www.formula1.com/en/latest/article/10-of-max-verstappens-best-helmet-designs-a-decade-on-from-his-first-win.3VgFPWDoS8Dl5ROt7FAcRo",
+       "kind": "text",
+       "what": "Austria 2019: amarillo vivo, detalles rojos, negros y blancos, visera espejada."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "roberto-merhi",
+   "name": "Roberto Merhi",
+   "designs": [
+    {
+     "id": "roberto-merhi-1",
+     "from": 2015,
+     "to": 2015,
+     "base": "#F6C800",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#00843D",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.6,
+        "width": 0.08
+       }
+      },
+      {
+       "type": "band",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.4,
+        "width": 0.08
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Debut con Manor en un casco en el que predominan el amarillo, el verde y el rojo (un único diseño todo 2015 por la regla FIA). Una sola fuente; disposición inferida.",
+     "sources": [
+      {
+       "url": "https://www.motor.es/formula-1/cascos-pilotos-f1-temporada-2015-201520298.html",
+       "kind": "text",
+       "what": "2015: Merhi debuta con un casco en el que predominan amarillo, verde y rojo."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "esteban-ocon",
+   "name": "Esteban Ocon",
+   "designs": [
+    {
+     "id": "esteban-ocon-1",
+     "from": 2016,
+     "to": 2016,
+     "base": "#111111",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "crown",
+       "color": "#D7101B",
+       "zone": "crown",
+       "params": {
+        "position": 0.72
+       }
+      },
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.6,
+        "width": 0.03
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Con Manor: combinación de negro y rojo, la que la prensa dice que usó siempre antes de 2021, con estilo inspirado en Schumacher. Disposición inferida; no hay descripción fechada de 2016.",
+     "sources": [
+      {
+       "url": "https://www.gpblog.com/en/news/alpine-livery-inspires-ocon-to-create-a-completely-new-helmet-design.html",
+       "kind": "text",
+       "what": "Hasta 2021 siempre eligió una combinación de negro y rojo."
+      },
+      {
+       "url": "https://www.gpblog.com/en/news/ocon-pays-tribute-to-schumacher-in-latest-helmet-design.html",
+       "kind": "text",
+       "what": "Ocon toma a Schumacher como ejemplo y basa su casco en el suyo."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "esteban-ocon-2",
+     "from": 2017,
+     "to": 2018,
+     "base": "#F363B9",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "flame",
+       "color": "#C2187A",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5
+       }
+      },
+      {
+       "type": "outline",
+       "color": "#111111"
+      },
+      {
+       "type": "outline",
+       "color": "#FFFFFF"
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Force India con BWT: los pilotos llevaron casco rosa a juego con el coche; gráficos rosa oscuro con filete negro y blanco sobre rosa claro (descripción de un casco de Jens Munser preparado para Abu Dabi 2017). 2018 se supone igual.",
+     "sources": [
+      {
+       "url": "https://www.formula1.com/en/latest/article/f1-gallery-pretty-in-pink-cars-helmets.74hks5xJYWSkcE0WwqKeKG",
+       "kind": "text",
+       "what": "2017: Pérez y Ocon llevarán cascos rosas."
+      },
+      {
+       "url": "https://hofcollection.com/products/2017-esteban-ocon-force-india-replica-bell-hp-7-f1-helmet",
+       "kind": "text",
+       "what": "Casco 2017: gráficos rosa oscuro con filetes negros y blancos sobre rosa claro."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "esteban-ocon-3",
+     "from": 2020,
+     "to": 2020,
+     "base": "#111111",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "crown",
+       "color": "#D7101B",
+       "zone": "crown",
+       "params": {
+        "position": 0.72
+       }
+      },
+      {
+       "type": "stars",
+       "color": "#FFFFFF",
+       "zone": "crown",
+       "params": {
+        "position": 0.85,
+        "count": 5,
+        "size": 0.03
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Vuelta con Renault: mantiene el homenaje a Schumacher en su casco negro y rojo. Estrellas y reparto inferidos.",
+     "sources": [
+      {
+       "url": "https://www.gpblog.com/en/news/ocon-pays-tribute-to-schumacher-in-latest-helmet-design.html",
+       "kind": "text",
+       "what": "Sigue basando su casco en el de Schumacher al volver con Renault en 2020."
+      },
+      {
+       "url": "https://www.gpblog.com/en/news/alpine-livery-inspires-ocon-to-create-a-completely-new-helmet-design.html",
+       "kind": "text",
+       "what": "Antes de 2021, siempre negro y rojo."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "esteban-ocon-4",
+     "from": 2021,
+     "to": 2022,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#0055A4",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.12
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.37,
+        "width": 0.02,
+        "length": 0.6
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#0055A4",
+       "zone": "rear",
+       "params": {
+        "position": 0.4,
+        "width": 0.08,
+        "country": "FR"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Alpine: deja el negro y rojo por los colores de Francia; blanco, azul y rojo casi todo 2022, franja con la bandera francesa en la nuca. Torre Eiffel arriba (no dibujada). Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.gpblog.com/en/news/alpine-livery-inspires-ocon-to-create-a-completely-new-helmet-design.html",
+       "kind": "text",
+       "what": "2021: colores de la bandera francesa."
+      },
+      {
+       "url": "https://thedrive.com/accelerator/39754/formula-1-drivers-and-their-helmet-designs-for-the-2021-season",
+       "kind": "text",
+       "what": "2021: rojo, blanco y azul con bandera francesa en la nuca."
+      },
+      {
+       "url": "https://www.formula1.com/en/latest/article/gallery-have-a-look-at-the-f1-drivers-2023-helmets-including-esteban-ocons.UU3lzziHcV9XkS5ejxfJ7",
+       "kind": "text",
+       "what": "Blanco, rojo y azul casi todo 2022."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "esteban-ocon-5",
+     "from": 2023,
+     "to": 2024,
+     "base": "#111111",
+     "finish": "matte",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.08
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#0055A4",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.38,
+        "width": 0.015,
+        "length": 0.6
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "2023: cambio al 'modo oscuro'; en su último año en Alpine ya era rojo y negro (según el repaso de 2025). Disposición y acabado inferidos.",
+     "sources": [
+      {
+       "url": "https://www.formula1.com/en/latest/article/gallery-have-a-look-at-the-f1-drivers-2023-helmets-including-esteban-ocons.UU3lzziHcV9XkS5ejxfJ7",
+       "kind": "text",
+       "what": "2023: pasa a un diseño oscuro."
+      },
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: sigue con el rojo y negro de su última temporada en Alpine."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "esteban-ocon-6",
+     "from": 2025,
+     "to": 2025,
+     "base": "#111111",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "split",
+       "color": "#D7101B",
+       "zone": "all",
+       "params": {
+        "position": 0.5,
+        "angle": 20
+       }
+      },
+      {
+       "type": "number",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.4,
+        "size": 0.1,
+        "value": "31"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Haas: rojo y negro con su dorsal y la torre Eiffel arriba (no dibujada). Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: rojo y negro, dorsal y torre Eiffel arriba."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "esteban-ocon-7",
+     "from": 2026,
+     "to": 2026,
+     "base": "#D7101B",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "crown",
+       "color": "#111111",
+       "zone": "top",
+       "params": {
+        "position": 0.9,
+        "size": 0.15
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Todo rojo, manteniendo la torre Eiffel arriba (no dibujada; casquete oscuro como sustituto).",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: todo rojo con la torre Eiffel arriba."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "jolyon-palmer",
+   "name": "Jolyon Palmer",
+   "designs": [
+    {
+     "id": "jolyon-palmer-1",
+     "from": 2016,
+     "to": 2017,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#0055A4",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.6,
+        "width": 0.08
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.53,
+        "width": 0.02
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#0055A4",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.4,
+        "width": 0.08,
+        "length": 0.15,
+        "country": "GB"
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#0055A4",
+       "zone": "rear",
+       "params": {
+        "position": 0.4,
+        "width": 0.08,
+        "country": "FR"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Mantuvo en 2016 el diseño de 2015 con los colores de Francia y del Reino Unido. 2017 sin descripción vista, se supone igual. Disposición inferida.",
+     "sources": [
+      {
+       "url": "https://f1i.com/magazine/47119-all-of-the-2016-f1-helmet-designs.html",
+       "kind": "text",
+       "what": "2016: mantiene el diseño del año anterior con colores de Francia y Reino Unido."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "pascal-wehrlein",
+   "name": "Pascal Wehrlein",
+   "designs": [
+    {
+     "id": "pascal-wehrlein-1",
+     "from": 2016,
+     "to": 2016,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#FF6A00",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.14
+       }
+      },
+      {
+       "type": "crown",
+       "color": "#111111",
+       "zone": "crown",
+       "params": {
+        "position": 0.78
+       }
+      },
+      {
+       "type": "number",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.4,
+        "size": 0.1,
+        "value": "94"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Debut con Manor: naranja, negro y blanco con el 94 en el costado (su año de nacimiento). Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://africa.espn.com/f1/story/_/id/14784960/manor-pascal-wehrlein-reveals-helmet-rookie-f1-season",
+       "kind": "text",
+       "what": "2016: casco naranja, negro y blanco con el 94 en el lateral."
+      },
+      {
+       "url": "https://f1i.com/news/41325-wehrlein-unveils-new-helmet-design-for-f1-debut.html",
+       "kind": "text",
+       "what": "Presentación del casco de su debut."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    },
+    {
+     "id": "pascal-wehrlein-2",
+     "from": 2017,
+     "to": 2017,
+     "base": "#C9A227",
+     "finish": "metallic",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#B8BEC6",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.1
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.38,
+        "width": 0.02,
+        "length": 0.6
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Sauber: predominantemente dorado con plata y rojo; tapó en negro la estrella de su marca de motores sobre la visera (no dibujada). Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.gptoday.net/en/news/f1/222519/wehrlein-gives-us-a-glimpse-of-his-new-helmet",
+       "kind": "text",
+       "what": "2017: casco predominantemente dorado con plata y rojo."
+      },
+      {
+       "url": "https://www.f1-fansite.com/f1-news/wehrlein-explains-blacked-mercedes-logo/",
+       "kind": "text",
+       "what": "Explica el logotipo tapado en negro sobre la visera."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "rio-haryanto",
+   "name": "Rio Haryanto",
+   "designs": [
+    {
+     "id": "rio-haryanto-1",
+     "from": 2016,
+     "to": 2016,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "split",
+       "color": "#D7101B",
+       "zone": "all",
+       "params": {
+        "position": 0.55,
+        "angle": 0
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Respaldo: no se encontró descripción de su casco con Manor. Rojo arriba y blanco abajo como la bandera de Indonesia; no representa su diseño real.",
+     "sources": [],
+     "confidence": "NV",
+     "fallback": true
+    }
+   ]
+  },
+  {
+   "driverId": "stoffel-vandoorne",
+   "name": "Stoffel Vandoorne",
+   "designs": [
+    {
+     "id": "stoffel-vandoorne-1",
+     "from": 2016,
+     "to": 2018,
+     "base": "#111111",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#F6C800",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.6,
+        "width": 0.07
+       }
+      },
+      {
+       "type": "band",
+       "color": "#D7101B",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.52,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "number",
+       "color": "#F6C800",
+       "zone": "top",
+       "params": {
+        "position": 0.92,
+        "size": 0.12,
+        "value": "2"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "2017 (Bell): su dorsal 2 y los colores de Bélgica estilizados, descrito como dorado, rojo y negro. 2016 (Bahréin, sustituyendo a Alonso) y 2018 se suponen parecidos. Especiales de Spa 2017 y 2018 (homenaje naranja a McLaren) no modelados. Disposición inferida.",
+     "sources": [
+      {
+       "url": "https://f1i.com/news/89669-vandoorne-reveals-2017-f1-helmet-design.html",
+       "kind": "text",
+       "what": "2017: dorsal 2 y colores de Bélgica estilizados."
+      },
+      {
+       "url": "https://www.gptoday.net/en/news/f1/222443/stoffel-vandoorne-reveals-helmet-design",
+       "kind": "text",
+       "what": "2017: casco dorado, rojo y negro."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "antonio-giovinazzi",
+   "name": "Antonio Giovinazzi",
+   "designs": [
+    {
+     "id": "antonio-giovinazzi-1",
+     "from": 2017,
+     "to": 2021,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "split",
+       "color": "#009246",
+       "zone": "all",
+       "params": {
+        "position": 0.33,
+        "angle": 90
+       }
+      },
+      {
+       "type": "split",
+       "color": "#CE2B37",
+       "zone": "all",
+       "params": {
+        "position": 0.66,
+        "angle": 90
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Tricolor italiano como es habitual en él: verde, blanco y rojo a partes iguales (2021) y avispa en la nuca (no dibujada). 2019 descrito como homenaje al tricolor; 2017 y 2020 se suponen en la misma línea. Reparto en tres partes inferido.",
+     "sources": [
+      {
+       "url": "https://www.formula1.com/en/latest/article/giovinazzi-unveils-bold-new-helmet-design-for-2021-season.6nh9xW6HVWfUOHnwOVu043",
+       "kind": "text",
+       "what": "2021: verde, blanco y rojo en proporciones iguales."
+      },
+      {
+       "url": "https://racingnews365.com/first-look-at-giovinazzis-2021-f1-helmet",
+       "kind": "text",
+       "what": "Tricolor habitual y avispa en la nuca."
+      },
+      {
+       "url": "https://f1grandprix.motorionline.com/en/tag/caschi-raikkonen-e-giovinazzi/",
+       "kind": "text",
+       "what": "2019: casco homenaje al tricolor italiano."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "brendon-hartley",
+   "name": "Brendon Hartley",
+   "designs": [
+    {
+     "id": "brendon-hartley-1",
+     "from": 2017,
+     "to": 2018,
+     "base": "#111111",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.58,
+        "width": 0.06
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Respaldo: no se encontró una descripción fiable de su casco con Toro Rosso (solo un comentario de foro sobre un círculo amarillo que desaparece en 2018). Negro y blanco de Nueva Zelanda; no representa su diseño real.",
+     "sources": [],
+     "confidence": "NV",
+     "fallback": true
+    }
+   ]
+  },
+  {
+   "driverId": "lance-stroll",
+   "name": "Lance Stroll",
+   "designs": [
+    {
+     "id": "lance-stroll-1",
+     "from": 2017,
+     "to": 2020,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.1
+       }
+      },
+      {
+       "type": "crown",
+       "color": "#111111",
+       "zone": "top",
+       "params": {
+        "position": 0.88,
+        "size": 0.2
+       }
+      },
+      {
+       "type": "number",
+       "color": "#D7101B",
+       "color2": "#B8BEC6",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.35,
+        "size": 0.08,
+        "value": "18"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Williams 2017: iniciales y 18 en rojo perfilado en cromo (casco usado en carrera). Base blanca y negro inferidos; 2019-2020 con Racing Point sin descripción vista (su casco de 2020 se cita como popular), se suponen parecidos.",
+     "sources": [
+      {
+       "url": "https://hofcollection.com/products/2017-lance-stroll-martini-williams-formula1-worn-helmet",
+       "kind": "text",
+       "what": "2017: iniciales y 18 en rojo perfilado en cromo."
+      },
+      {
+       "url": "https://astonmartinf1.com/en-GB/news/feature/ls100-celebrating-lance-strolls-100th-f1-grand-prix",
+       "kind": "text",
+       "what": "Su casco de 2020 se cita como uno de los más populares."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "lance-stroll-2",
+     "from": 2021,
+     "to": 2024,
+     "base": "#00594F",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "arrow",
+       "color": "#B8BEC6",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.55,
+        "size": 0.15
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Todo verde de carreras Aston Martin con las alas plateadas en el costado (propuesta de un aficionado, Mark Antar); 2022 evolución del mismo y versión revisada en su GP 100. Alas como punta lateral; logotipo no dibujado.",
+     "sources": [
+      {
+       "url": "https://astonmartinf1.com/en-GB/articles/video-the-social-media-post-that-led-to-lances-helmet-design",
+       "kind": "text",
+       "what": "2021: casco todo verde con alas plateadas en el costado."
+      },
+      {
+       "url": "https://astonmartinf1.com/en-GB/news/announcement/revealed-lance-strolls-2022-f1-helmet",
+       "kind": "text",
+       "what": "2022: evolución del anterior con el mismo diseñador."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    },
+    {
+     "id": "lance-stroll-3",
+     "from": 2025,
+     "to": 2025,
+     "base": "#00594F",
+     "finish": "matte",
+     "layers": [
+      {
+       "type": "arrow",
+       "color": "#B8BEC6",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.55,
+        "size": 0.15
+       }
+      },
+      {
+       "type": "panel",
+       "color": "#C9A227",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.4,
+        "size": 0.06
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Sigue todo verde, con iniciales doradas y zonas en mate.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: verde Aston Martin con iniciales doradas, mate en algunas zonas."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    },
+    {
+     "id": "lance-stroll-4",
+     "from": 2026,
+     "to": 2026,
+     "base": "#111111",
+     "finish": "matte",
+     "layers": [
+      {
+       "type": "arrow",
+       "color": "#4A4D52",
+       "zone": "front",
+       "params": {
+        "position": 0.55,
+        "size": 0.15,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Casi todo negro mate con 'alas' gris oscuro a ambos lados de la visera.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: negro mate con alas gris oscuro a los lados de la visera."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "pierre-gasly",
+   "name": "Pierre Gasly",
+   "designs": [
+    {
+     "id": "pierre-gasly-1",
+     "from": 2017,
+     "to": 2022,
+     "base": "#1B2A5C",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#0055A4",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.1
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.43,
+        "width": 0.02,
+        "length": 0.6
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#0055A4",
+       "zone": "crown",
+       "params": {
+        "position": 0.85,
+        "width": 0.08,
+        "country": "FR"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Toro Rosso, Red Bull y AlphaTauri: tricolor francés en tonos del equipo (2018), azul oscuro de Red Bull (2019), rojo y azul parecido en 2020 con iniciales AH y JB10. Bandera francesa con 'JB17' en el cénit (texto no dibujado). Mismo diseño que Tsunoda en 2021 según la prensa neerlandesa. Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.as-web.jp/f1/342752/3",
+       "kind": "text",
+       "what": "2018: tricolor francés adaptado a los tonos de Toro Rosso."
+      },
+      {
+       "url": "https://www.motorsportweek.com/2020/05/21/gasly-unveils-winning-helmet-design-for-first-2020-grand-prix",
+       "kind": "text",
+       "what": "2020: rojo y azul parecido al de 2019; AH y JB10."
+      },
+      {
+       "url": "https://www.autosport.com/f1/news/toro-rosso-f1-driver-gasly-unveils-hubert-tribute-helmet-4989073/4989073/",
+       "kind": "text",
+       "what": "Bandera francesa con JB17 en el casquete."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "pierre-gasly-2",
+     "from": 2023,
+     "to": 2024,
+     "base": "#0055A4",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.02,
+        "length": 0.6,
+        "count": 3,
+        "spacing": 0.04
+       }
+      },
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.4,
+        "width": 0.03
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.37,
+        "width": 0.02,
+        "length": 0.7
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Alpine: casco azul con rayas; en 2024 una franja tricolor recorre el casco y dos leopardos de Normandía en la nuca (no dibujados). Disposición inferida.",
+     "sources": [
+      {
+       "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/2024-f1-helmet-designs-every-drivers-racing-lid-for-new-campaign",
+       "kind": "text",
+       "what": "2024: esquema sencillo de dos colores."
+      },
+      {
+       "url": "https://www.pierregasly.com/en/scale-models/457-gasly-mini-helmet-2024-3701565501861.html",
+       "kind": "text",
+       "what": "2024: franja tricolor a lo largo del casco y dos leopardos atrás."
+      },
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: mantiene el azul de 2024, con camuflaje en lugar de rayas."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "pierre-gasly-3",
+     "from": 2025,
+     "to": 2025,
+     "base": "#0055A4",
+     "finish": "matte",
+     "layers": [
+      {
+       "type": "dots",
+       "color": "#1B2A5C",
+       "zone": "all",
+       "params": {
+        "count": 32,
+        "size": 0.05
+       }
+      },
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.03
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#0055A4",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.47,
+        "width": 0.01,
+        "length": 0.8
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.43,
+        "width": 0.01,
+        "length": 0.8
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Azul con dibujo de camuflaje (manchas) y una sola franja azul, blanca y roja por el centro; dos leones en la nuca e iniciales de Bianchi y Hubert (no dibujados).",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: camuflaje azul, una franja tricolor por el centro, dos leones atrás e iniciales JB y AH."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    },
+    {
+     "id": "pierre-gasly-4",
+     "from": 2026,
+     "to": 2026,
+     "base": "#0055A4",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.03
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#0055A4",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.47,
+        "width": 0.01,
+        "length": 0.8
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.43,
+        "width": 0.01,
+        "length": 0.8
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Azul en bloque con una sola franja roja, blanca y azul que forma la bandera francesa.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: azul en bloque con una franja tricolor."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "charles-leclerc",
+   "name": "Charles Leclerc",
+   "designs": [
+    {
+     "id": "charles-leclerc-1",
+     "from": 2018,
+     "to": 2018,
+     "base": "#111111",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#D7101B",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.6,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#FFFFFF",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.54,
+        "width": 0.02
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Debut con Sauber: pasa de un diseño blanco a uno predominantemente negro (Bell, Adrien Paviot, BS Design). En Mónaco 2018 llevó el diseño de su padre (no modelado). Detalles rojo y blanco inferidos.",
+     "sources": [
+      {
+       "url": "https://www.crash.net/f1/news/889875/1/sauber-drivers-show-2018-f1-helmets",
+       "kind": "text",
+       "what": "2018: cambia de base blanca a predominantemente negra."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "charles-leclerc-2",
+     "from": 2019,
+     "to": 2022,
+     "base": "#D40000",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.1
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#FFFFFF",
+       "zone": "top",
+       "params": {
+        "position": 0.6,
+        "width": 0.05,
+        "length": 0.5,
+        "angle": 90
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D40000",
+       "zone": "top",
+       "params": {
+        "position": 0.6,
+        "width": 0.025,
+        "length": 0.5,
+        "angle": 90
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Ferrari: rojo, negro y blanco con dibujos complejos (marcas tipo grafiti en 2021) y la bandera de Mónaco de la visera a la nuca. Especiales (Mónaco 2019 padre/Bianchi, Monza amarillo) no modelados salvo Mónaco 2022.",
+     "sources": [
+      {
+       "url": "https://www.nss-sports.com/en/interviews/44572/charles-leclerc-ferrari-helmet-design",
+       "kind": "text",
+       "what": "Primeros años en Ferrari: rojo, negro y blanco con dibujos complejos."
+      },
+      {
+       "url": "https://thedrive.com/accelerator/39754/formula-1-drivers-and-their-helmet-designs-for-the-2021-season",
+       "kind": "text",
+       "what": "2021: rojo, blanco y negro con marcas tipo grafiti."
+      },
+      {
+       "url": "https://www.cmhelmets.com/?p=51314",
+       "kind": "text",
+       "what": "2019: rojo, negro y blanco con la bandera de Mónaco de la visera a la nuca."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "charles-leclerc-3",
+     "from": 2023,
+     "to": 2023,
+     "base": "#D40000",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.015,
+        "length": 0.6,
+        "count": 2,
+        "spacing": 0.03
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "2023: el rojo domina y quedan pocos detalles blancos ('todo rojo' según F1.com). Posición de los detalles inferida.",
+     "sources": [
+      {
+       "url": "https://www.gpblog.com/en/news/ferrari-overalls-helmets-f1-2023.html",
+       "kind": "text",
+       "what": "2023: el rojo domina y solo quedan algunos detalles blancos."
+      },
+      {
+       "url": "https://www.formula1.com/en/latest/article/gallery-have-a-look-at-the-f1-drivers-2023-helmets-including-esteban-ocons.UU3lzziHcV9XkS5ejxfJ7",
+       "kind": "text",
+       "what": "2023: casco todo rojo."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "charles-leclerc-4",
+     "from": 2024,
+     "to": 2025,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "split",
+       "color": "#D40000",
+       "zone": "all",
+       "params": {
+        "position": 0.55,
+        "angle": 0
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Adopta como casco habitual el diseño de Mónaco 2022: rojo arriba y blanco abajo como la bandera monegasca, minimalista; en 2025 algo más de blanco y homenaje a su padre y a Bianchi. 'Dos años después' de 2022 según su pintor; 2024 en la línea de la descripción de Motorsport Magazine (rojo Ferrari dominante).",
+     "sources": [
+      {
+       "url": "https://www.nss-sports.com/en/interviews/44572/charles-leclerc-ferrari-helmet-design",
+       "kind": "text",
+       "what": "El diseño rojo arriba y blanco abajo de Mónaco 2022 pasa a ser habitual dos años después."
+      },
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: rojo y blanco de Mónaco, visto distinto desde cada ángulo."
+      },
+      {
+       "url": "https://www.monaco-tribune.com/en/2025/01/f1-leclercs-new-helmet-a-tribute-to-his-family/",
+       "kind": "text",
+       "what": "2025: aspecto minimalista con algo más de blanco."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "charles-leclerc-5",
+     "from": 2026,
+     "to": 2026,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "split",
+       "color": "#D40000",
+       "zone": "all",
+       "params": {
+        "position": 0.55,
+        "angle": 0
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#9CD3F0",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.52,
+        "width": 0.015,
+        "length": 0.7
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Rojo y blanco en bloques como la bandera de Mónaco, con un toque azul bebé (su color favorito). Sitio exacto del azul inferido.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: rojo y blanco en bloques, como la bandera de Mónaco."
+      },
+      {
+       "url": "https://www.gpblog.com/en/news/charles-leclerc-reveals-baby-blue-twist-on-ferrari-helmet-for-2026-season",
+       "kind": "text",
+       "what": "2026: añade azul bebé."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "charles-leclerc-6",
+     "from": 2022,
+     "to": 2022,
+     "race": "monaco",
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "split",
+       "color": "#D40000",
+       "zone": "all",
+       "params": {
+        "position": 0.55,
+        "angle": 0
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Especial de Mónaco 2022: rojo arriba y blanco abajo como la bandera; 'Monaco 2022' en el cénit (texto no dibujado).",
+     "sources": [
+      {
+       "url": "https://www.nss-sports.com/en/interviews/44572/charles-leclerc-ferrari-helmet-design",
+       "kind": "text",
+       "what": "Mónaco 2022: rojo arriba y blanco abajo, solo en esa carrera."
+      },
+      {
+       "url": "https://www.formula1.com/en/latest/article/gallery-leclerc-hamilton-gasly-and-more-gear-up-for-monaco-with-special.1zO4GUTOJwJmgxugw9lP6F",
+       "kind": "text",
+       "what": "Mónaco 2022: 'Monaco 2022' en la cúpula con la bandera."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "sergey-sirotkin",
+   "name": "Sergey Sirotkin",
+   "designs": [
+    {
+     "id": "sergey-sirotkin-1",
+     "from": 2018,
+     "to": 2018,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#0039A6",
+       "zone": "crown",
+       "params": {
+        "position": 0.78,
+        "width": 0.02,
+        "length": 0.5,
+        "count": 2,
+        "spacing": 0.03
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "crown",
+       "params": {
+        "position": 0.72,
+        "width": 0.02,
+        "length": 0.5
+       }
+      },
+      {
+       "type": "band",
+       "color": "#0039A6",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.25,
+        "width": 0.12
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Combinación de los colores clásicos de su patrocinador de equipo arriba (rayas azul y roja) con una banda azul abajo para su patrocinador personal; otra fuente habla de colores rusos coordinados con el azul y rojo del equipo. Reparto inferido; el especial de Sochi no se modela.",
+     "sources": [
+      {
+       "url": "https://gptoday.net/en/news/f1/236296/sirotkin-shows-off-new-helmet-ahead-of-debut-season",
+       "kind": "text",
+       "what": "2018: colores del patrocinador del equipo arriba y banda azul abajo."
+      },
+      {
+       "url": "https://f1i.com/images/318282-sergey-sirotkin-gets-a-new-lid-for-home-race.html",
+       "kind": "text",
+       "what": "Sochi 2018: casco con los colores de Rusia."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "alexander-albon",
+   "name": "Alexander Albon",
+   "designs": [
+    {
+     "id": "alexander-albon-1",
+     "from": 2019,
+     "to": 2020,
+     "base": "#1B2A5C",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#FF6A00",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.12
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.42,
+        "width": 0.015,
+        "length": 0.6
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Toro Rosso 2019: naranja y azul. Siguió con él al pasar a Red Bull en Spa 2019 (cambió de Bell a Arai en Monza); el diseño de 2020 no tiene descripción vista. Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.racefans.net/?p=388371",
+       "kind": "text",
+       "what": "2019: Albon eligió colores naranja y azul."
+      },
+      {
+       "url": "https://www.gpblog.com/en/news/alex-albon-reveals-new-helmet-for-2020-season-.html",
+       "kind": "text",
+       "what": "Presentación de su casco de 2020."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "alexander-albon-2",
+     "from": 2022,
+     "to": 2025,
+     "base": "#1B2A5C",
+     "finish": "matte",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#F363B9",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.015,
+        "length": 0.6,
+        "count": 2,
+        "spacing": 0.03
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#1B2A5C",
+       "zone": "side",
+       "params": {
+        "u": 0.3,
+        "position": 0.2,
+        "width": 0.06,
+        "length": 0.08,
+        "country": "TH"
+       }
+      },
+      {
+       "type": "text",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "u": 0.3,
+        "position": 0.12,
+        "size": 0.04,
+        "value": "ALBON"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Williams: azul marino mate con toques rosa y su logotipo AA (no dibujado); nombre completo en tailandés arriba (no dibujado), 'Albon' junto a la bandera de Tailandia abajo a la izquierda y su segundo apellido en tailandés abajo a la derecha. En 2025 solo cambian los colores del AA.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "Mantiene en Williams el azul marino mate con notas rosa; 2025 cambia los colores del logotipo AA."
+      },
+      {
+       "url": "https://www.alexalbon.com/articles/d080ee6c-1cd5-4ce8-af3a-0afc5290c86f/a-closer-look-at-alex-2025-lid",
+       "kind": "text",
+       "what": "2025: nombre en tailandés arriba, 'Albon' junto a la bandera tailandesa abajo a la izquierda."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    },
+    {
+     "id": "alexander-albon-3",
+     "from": 2026,
+     "to": 2026,
+     "base": "#FFFFFF",
+     "finish": "chrome",
+     "layers": [
+      {
+       "type": "fade",
+       "color": "#B8BEC6",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.4
+       }
+      },
+      {
+       "type": "crown",
+       "color": "#0A2A6B",
+       "zone": "crown",
+       "params": {
+        "position": 0.8
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Ruptura con el azul marino y rosa: blanco cromado brillante con tonos plata y azul Williams arriba.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: blanco cromado con plata y azul Williams arriba."
+      },
+      {
+       "url": "https://www.alexalbon.com/articles/fa0139a3-53d7-4406-bd52-bc12065f9119/revealed-alex-2026-helmet",
+       "kind": "text",
+       "what": "2026: cambia su diseño principal."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "george-russell",
+   "name": "George Russell",
+   "designs": [
+    {
+     "id": "george-russell-1",
+     "from": 2019,
+     "to": 2021,
+     "base": "#D7101B",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "visor-rim",
+       "params": {
+        "mirror": true,
+        "position": 0.58,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "band",
+       "color": "#0A2A6B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.3,
+        "width": 0.12
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Predominantemente rojo desde su debut en 2019, en la línea del azul, blanco y rojo del Williams. Lo dejó en 2022 por respeto a Schumacher. Reparto de blanco y azul inferido; especial Montoya en China 2019 no modelado.",
+     "sources": [
+      {
+       "url": "https://www.eurosport.co.uk/formula-1/george-russell-changes-helmet-colour-out-of-respect-to-michael-schumacher-ahead-of-mercedes-w13-unve_sto8796644/story.shtml",
+       "kind": "text",
+       "what": "Su casco era predominantemente rojo desde su debut en 2019."
+      },
+      {
+       "url": "https://www.racefans.net/?p=391346",
+       "kind": "text",
+       "what": "2019: casco a juego con el azul, blanco y rojo del coche."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "george-russell-2",
+     "from": 2022,
+     "to": 2025,
+     "base": "#111111",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#8FD3F2",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.06
+       }
+      },
+      {
+       "type": "number",
+       "color": "#8FD3F2",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.35,
+        "size": 0.1,
+        "value": "63"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Mercedes: cambia el rojo por el negro como color principal (respeto a Schumacher); en 2025 azul hielo y negro, conservando gran parte del de 2024 y el 63. Detalles 2022-2024 inferidos.",
+     "sources": [
+      {
+       "url": "https://www.the-race.com/formula-1/russell-changes-helmet-design-out-of-respect-for-schumacher/",
+       "kind": "text",
+       "what": "2022: pasa del rojo al negro por respeto a Schumacher."
+      },
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: azul hielo y negro, mantiene mucho del de 2024 y el 63."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "george-russell-3",
+     "from": 2026,
+     "to": 2026,
+     "base": "#8FD3F2",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "flame",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.4
+       }
+      },
+      {
+       "type": "number",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.35,
+        "size": 0.1,
+        "value": "63"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Base azul cielo con adornos negros y el 63.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: azul cielo con adornos negros y el 63."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "lando-norris",
+   "name": "Lando Norris",
+   "designs": [
+    {
+     "id": "lando-norris-1",
+     "from": 2019,
+     "to": 2022,
+     "base": "#E6FF00",
+     "finish": "fluo",
+     "layers": [
+      {
+       "type": "flame",
+       "color": "#1F4FA3",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.4
+       }
+      },
+      {
+       "type": "crown",
+       "color": "#1F4FA3",
+       "zone": "top",
+       "params": {
+        "position": 0.9,
+        "size": 0.2
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Amarillo flúor y azul inspirado en Valentino Rossi, traído de F2; en 2022 el azul seguía presente. 2020 con muchas variantes y especiales por carrera (pizza en Monza, diseño infantil en Silverstone), no modelados. Disposición del azul inferida.",
+     "sources": [
+      {
+       "url": "https://www.gpblog.com/en/news/king-of-helmet-designs-opts-for-complete-redesign-in-2021.html",
+       "kind": "text",
+       "what": "Llevó a F1 el diseño amarillo y azul de F2."
+      },
+      {
+       "url": "https://racingnews365.com/lando-norris-incredible-helmet-collection",
+       "kind": "text",
+       "what": "Amarillo y azul inspirado en Rossi; 2021 vuelve a ese aspecto clásico."
+      },
+      {
+       "url": "https://www.gpblog.com/en/general/norris-unveils-helmet-2023.html",
+       "kind": "text",
+       "what": "2023 cambia por carbono el azul que llevaba en 2022."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "lando-norris-2",
+     "from": 2023,
+     "to": 2023,
+     "base": "#E6FF00",
+     "finish": "fluo",
+     "layers": [
+      {
+       "type": "flame",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.4
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Mismo amarillo flúor con su dibujo lateral, pero carbono visto en lugar del azul (negro como aproximación del carbono).",
+     "sources": [
+      {
+       "url": "https://racingnews365.com/norris-reveals-exposed-carbon-helmet-for-2023",
+       "kind": "text",
+       "what": "2023: base amarilla con carbono visto en lugar del azul."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    },
+    {
+     "id": "lando-norris-3",
+     "from": 2024,
+     "to": 2025,
+     "base": "#111111",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "flame",
+       "color": "#B6FF00",
+       "zone": "all",
+       "params": {
+        "position": 0.5
+       }
+      },
+      {
+       "type": "crown",
+       "color": "#B6FF00",
+       "zone": "top",
+       "params": {
+        "position": 0.9,
+        "size": 0.2
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Mezcla casi psicodélica de negro profundo y verde neón; 2025 mantiene su diseño neón con adornos y el logotipo LN (no dibujado). Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/2024-f1-helmet-designs-every-drivers-racing-lid-for-new-campaign",
+       "kind": "text",
+       "what": "2024: negro profundo y verde neón, casi psicodélico."
+      },
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: mantiene su diseño neón icónico."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "lando-norris-4",
+     "from": 2026,
+     "to": 2026,
+     "base": "#B6FF00",
+     "finish": "fluo",
+     "layers": [
+      {
+       "type": "flame",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45
+       }
+      },
+      {
+       "type": "star",
+       "color": "#C9A227",
+       "zone": "side",
+       "params": {
+        "u": 0.3,
+        "position": 0.15,
+        "size": 0.03,
+        "mirror": true
+       }
+      },
+      {
+       "type": "number",
+       "color": "#111111",
+       "zone": "top",
+       "params": {
+        "position": 0.92,
+        "size": 0.12,
+        "value": "1"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Base verde neón con adornos negros, una pequeña estrella dorada cerca del borde y el 1 de campeón arriba en lugar del 4.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: verde neón con adornos negros, estrella dorada abajo y el 1 arriba."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "jack-aitken",
+   "name": "Jack Aitken",
+   "designs": [
+    {
+     "id": "jack-aitken-1",
+     "from": 2020,
+     "to": 2020,
+     "base": "#0A2A6B",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "chevron",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "position": 0.5,
+        "angle": 60,
+        "count": 3,
+        "spacing": 0.05,
+        "mirror": true
+       }
+      },
+      {
+       "type": "checker",
+       "color": "#00843D",
+       "color2": "#1B2A5C",
+       "zone": "rear",
+       "params": {
+        "position": 0.4,
+        "size": 0.03
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Sakhir 2020 con Williams: mantiene el dibujo geométrico de todo el año en azul y blanco Williams, con un panel de tartán por sus raíces escocesas (aproximado con damero). Formas exactas inferidas.",
+     "sources": [
+      {
+       "url": "https://www.racefans.net/?p=442297",
+       "kind": "text",
+       "what": "Sakhir 2020: dibujo geométrico en azul y blanco Williams y un tartán escocés."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "nicholas-latifi",
+   "name": "Nicholas Latifi",
+   "designs": [
+    {
+     "id": "nicholas-latifi-1",
+     "from": 2020,
+     "to": 2022,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.48,
+        "width": 0.02,
+        "length": 0.6
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#0A2A6B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.43,
+        "width": 0.02,
+        "length": 0.6
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Diseño sobrio predominantemente blanco en 2020 y repetido en 2021; 2022 se supone igual. Las franjas roja y azul son inferidas. Especiales (Mónaco 2021, Canadá 2022 con jarabe de arce) no modelados.",
+     "sources": [
+      {
+       "url": "https://www.gpblog.com/en/news/new-helmet-for-latifi-debunks-rumours-of-deal-between-williams-and-bwt.html",
+       "kind": "text",
+       "what": "2021: vuelve el diseño sobrio de 2020, predominantemente blanco."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "pietro-fittipaldi",
+   "name": "Pietro Fittipaldi",
+   "designs": [
+    {
+     "id": "pietro-fittipaldi-1",
+     "from": 2020,
+     "to": 2020,
+     "base": "#D7101B",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "outline",
+       "color": "#B8BEC6"
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Debut en Sakhir: variación de sus cascos anteriores toda en rojo, con líneas plateadas que resaltan la forma habitual (guiño al casco de su abuelo). Se usa también para Abu Dabi.",
+     "sources": [
+      {
+       "url": "https://www.racefans.net/?p=442297",
+       "kind": "text",
+       "what": "Sakhir 2020: diseño todo rojo con líneas plateadas."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "mick-schumacher",
+   "name": "Mick Schumacher",
+   "designs": [
+    {
+     "id": "mick-schumacher-1",
+     "from": 2021,
+     "to": 2021,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#1F4FA3",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.12
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#B6FF00",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.37,
+        "width": 0.015,
+        "length": 0.6
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#111111",
+       "zone": "rear",
+       "params": {
+        "position": 0.4,
+        "width": 0.08,
+        "country": "DE"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Conflicto de fuentes: Auto Bild dice blanco y azul en 2021 tras un diseño verde neón; Motorsport Week dice que llevó casco mayormente verde toda su carrera hasta Spa. Se sigue a Auto Bild; tricolor alemán en la nuca (sustituido en 2022). Disposición inferida.",
+     "sources": [
+      {
+       "url": "https://www.autobild.de/artikel/formel-1-mick-schumacher-helm-2022-21242351.html",
+       "kind": "text",
+       "what": "2021 blanco y azul; 2022 basado en él con turquesa y negro en lugar del tricolor alemán atrás."
+      },
+      {
+       "url": "https://www.motorsportweek.com/2021/08/27/schumacher-reveals-helmet-design-to-mark-fathers-f1-debut/",
+       "kind": "text",
+       "what": "Había llevado un casco mayormente verde hasta el especial de Spa."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "mick-schumacher-2",
+     "from": 2022,
+     "to": 2022,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#1F4FA3",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.12
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#B6FF00",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.37,
+        "width": 0.015,
+        "length": 0.6
+       }
+      },
+      {
+       "type": "split",
+       "color": "#30D5C8",
+       "zone": "rear",
+       "params": {
+        "position": 0.5,
+        "angle": 90
+       }
+      },
+      {
+       "type": "band",
+       "color": "#111111",
+       "zone": "rear",
+       "params": {
+        "position": 0.3,
+        "width": 0.1
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Basado en el de 2021; el mayor cambio es turquesa y negro en la nuca en lugar del tricolor alemán. Motorsport Magazine habla de vuelta al verde: conflicto anotado.",
+     "sources": [
+      {
+       "url": "https://www.autobild.de/artikel/formel-1-mick-schumacher-helm-2022-21242351.html",
+       "kind": "text",
+       "what": "2022: turquesa y negro en la nuca en lugar del tricolor."
+      },
+      {
+       "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/gallery-2022-formula-1-driver-helmets",
+       "kind": "text",
+       "what": "2022: vuelta al verde que usó antes."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "mick-schumacher-3",
+     "from": 2021,
+     "to": 2021,
+     "race": "belgium",
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "crown",
+       "color": "#1F4FA3",
+       "zone": "crown",
+       "params": {
+        "position": 0.72
+       }
+      },
+      {
+       "type": "stars",
+       "color": "#FFFFFF",
+       "zone": "crown",
+       "params": {
+        "position": 0.84,
+        "count": 8,
+        "size": 0.04
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Spa 2021: réplica del diseño de su padre en su debut de 1991 por el 30 aniversario (blanco con casquete azul y estrellas, como michael-schumacher-1 de la muestra).",
+     "sources": [
+      {
+       "url": "https://www.formula1.com/en/latest/article/gallery-mick-schumacher-marks-anniversary-of-his-fathers-f1-debut-with-a.4Pd45NZeSklD1u9Ha6k9kJ",
+       "kind": "text",
+       "what": "Spa 2021: casco especial por los 30 años del debut de su padre."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "nikita-mazepin",
+   "name": "Nikita Mazepin",
+   "designs": [
+    {
+     "id": "nikita-mazepin-1",
+     "from": 2021,
+     "to": 2021,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.1
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.37,
+        "width": 0.02,
+        "length": 0.6
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Solo se ha encontrado descrito su especial de Rusia 2021 (blanco, negro y rojo, con nombres de deportistas olímpicos y un logotipo dorado tipo medalla). Se usa esa paleta para la temporada; disposición y vigencia no verificadas.",
+     "sources": [
+      {
+       "url": "https://www.racefans.net/?p=462705",
+       "kind": "text",
+       "what": "Rusia 2021: casco especial blanco, negro y rojo."
+      }
+     ],
+     "confidence": "NV",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "yuki-tsunoda",
+   "name": "Yuki Tsunoda",
+   "designs": [
+    {
+     "id": "yuki-tsunoda-1",
+     "from": 2021,
+     "to": 2021,
+     "base": "#1B2A5C",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#FF6A00",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.48,
+        "width": 0.12
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.4,
+        "width": 0.015,
+        "length": 0.6
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "2021: azul y naranja con detalles blancos (azul oscuro de AlphaTauri). Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://sportskeeda.com/lifestyle/news-cutest-helmet-damn-fans-excited-verdy-designs-f1-helmet-yuki-tsunoda",
+       "kind": "text",
+       "what": "2021: casco azul y naranja con detalles blancos; 2022 blanco y naranja con dibujos azules."
+      },
+      {
+       "url": "https://www.gpblog.com/nl/nieuws/alphatauri-duo-moeilijk-uit-elkaar-te-houden-tsunoda-en-gasly-zelfde-design-helm.html",
+       "kind": "text",
+       "what": "2021: tono anaranjado con el azul oscuro de AlphaTauri."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "yuki-tsunoda-2",
+     "from": 2022,
+     "to": 2023,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#FF6A00",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.48,
+        "width": 0.1
+       }
+      },
+      {
+       "type": "dots",
+       "color": "#1B2A5C",
+       "zone": "side",
+       "params": {
+        "position": 0.35,
+        "count": 12,
+        "size": 0.03,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "2022: blanco y naranja con dibujos azules; 2023 cubre el blanco con hojas de otoño en tonos naranja (aproximado). Especial de Suzuka 2022 no modelado.",
+     "sources": [
+      {
+       "url": "https://sportskeeda.com/lifestyle/news-cutest-helmet-damn-fans-excited-verdy-designs-f1-helmet-yuki-tsunoda",
+       "kind": "text",
+       "what": "2022: blanco y naranja con dibujos azules."
+      },
+      {
+       "url": "https://www.racefans.net/?p=498382",
+       "kind": "text",
+       "what": "2023: convierte el naranja en un paisaje de otoño sobre base blanca."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "yuki-tsunoda-3",
+     "from": 2024,
+     "to": 2026,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "dots",
+       "color": "#FF6A00",
+       "zone": "all",
+       "params": {
+        "count": 20,
+        "size": 0.06
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "2024 (diseño de Verdy) y 2025 ('continuidad', también al subir a Red Bull): blanco con motivo de hojas de arce naranja (aproximadas como manchas). 2026 sin descripción vista, se supone igual.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: mantiene el diseño blanco con hojas de arce de 2024; lo lleva también a Red Bull."
+      },
+      {
+       "url": "https://sportskeeda.com/lifestyle/news-cutest-helmet-damn-fans-excited-verdy-designs-f1-helmet-yuki-tsunoda",
+       "kind": "text",
+       "what": "2024: diseño de Verdy; el naranja es su color desde el karting."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "guanyu-zhou",
+   "name": "Guanyu Zhou",
+   "designs": [
+    {
+     "id": "guanyu-zhou-1",
+     "from": 2022,
+     "to": 2022,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "crown",
+       "color": "#6A2C91",
+       "zone": "crown",
+       "params": {
+        "position": 0.7
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#B6FF00",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.015,
+        "length": 0.6
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Blanco y morado con detalles verde claro, flores y el perfil de Shanghái (no dibujados). Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.gpblog.com/en/news/bottas-deviates-from-original-helmet-design-zhou-comes-up-with-eye-catcher.html",
+       "kind": "text",
+       "what": "2022: blanco y morado con verde claro, flores y el perfil de Shanghái."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "guanyu-zhou-2",
+     "from": 2023,
+     "to": 2024,
+     "base": "#6A2C91",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "stripe",
+       "color": "#F6C800",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.02,
+        "length": 0.6
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#00843D",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.015,
+        "length": 0.6
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.41,
+        "width": 0.015,
+        "length": 0.6
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "2023: misma plantilla, sin blanco, más morado con amarillo, verde y rojo; flores bajo la visera y en el casquete (no dibujadas). 2024 sin descripción vista, se supone igual.",
+     "sources": [
+      {
+       "url": "https://www.formula1.com/en/latest/article/zhou-outlines-key-areas-for-improvement-in-sophomore-year-as-he-unveils-new.63N9oJJdAuwDYnJWfKRe0K",
+       "kind": "text",
+       "what": "2023: deja el blanco, más morado con amarillo, verde y rojo."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "nyck-de-vries",
+   "name": "Nyck de Vries",
+   "designs": [
+    {
+     "id": "nyck-de-vries-1",
+     "from": 2022,
+     "to": 2023,
+     "base": "#FF6A00",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#1B2A5C",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.1
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Respaldo: la prensa dice que en 2023 mantuvo su plantilla habitual con los colores de Red Bull y AlphaTauri y que se inspiró en sus cascos de niño, pero no describe colores. Naranja neerlandés y azul del equipo; no representa su diseño real.",
+     "sources": [],
+     "confidence": "NV",
+     "fallback": true
+    }
+   ]
+  },
+  {
+   "driverId": "liam-lawson",
+   "name": "Liam Lawson",
+   "designs": [
+    {
+     "id": "liam-lawson-1",
+     "from": 2023,
+     "to": 2026,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "fade",
+       "color": "#F363B9",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.35
+       }
+      },
+      {
+       "type": "flame",
+       "color": "#B8BEC6",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Blanco y rosa, colores de toda su carrera en categorías inferiores, con el helecho plateado de Nueva Zelanda (aproximado como motivo plata). 2023-2024 sin descripción fechada; 2025 y 2026 confirmados.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: blanco y rosa con el helecho plateado, como en las categorías inferiores."
+      },
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: predominantemente blanco con rosa y el helecho plateado."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "logan-sargeant",
+   "name": "Logan Sargeant",
+   "designs": [
+    {
+     "id": "logan-sargeant-1",
+     "from": 2023,
+     "to": 2024,
+     "base": "#0A2A6B",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.06
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#0A2A6B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.35,
+        "width": 0.08,
+        "length": 0.15,
+        "country": "US"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Azul Williams y blanco con la bandera de Estados Unidos en el costado (y en el dorsal). 2024 se supone igual. Especial de Miami 2023 no modelado.",
+     "sources": [
+      {
+       "url": "https://www.formula1.com/en/latest/article/bottas-reveals-new-mean-helmet-for-2023-as-sargeant-unveils-his-design-for.2Bi9cQiLv7lPdEbS50yEtq",
+       "kind": "text",
+       "what": "2023: azul y blanco con la bandera de EE. UU. en el costado."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "oscar-piastri",
+   "name": "Oscar Piastri",
+   "designs": [
+    {
+     "id": "oscar-piastri-1",
+     "from": 2023,
+     "to": 2026,
+     "base": "#E6FF00",
+     "finish": "fluo",
+     "layers": [
+      {
+       "type": "flame",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#1F4FA3",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.38,
+        "width": 0.02,
+        "length": 0.6
+       }
+      },
+      {
+       "type": "crown",
+       "color": "#111111",
+       "zone": "top",
+       "params": {
+        "position": 0.88,
+        "size": 0.22
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#1F4FA3",
+       "zone": "rear",
+       "params": {
+        "position": 0.4,
+        "width": 0.08,
+        "country": "AU"
+       }
+      },
+      {
+       "type": "number",
+       "color": "#E6FF00",
+       "zone": "top",
+       "params": {
+        "position": 0.92,
+        "size": 0.12,
+        "value": "81"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Colores flúor de su título de F2: amarillo, rojo y azul con la bandera australiana; desde 2025 cénit negro a juego con el 81. 2026 muy parecido a 2025.",
+     "sources": [
+      {
+       "url": "https://www.formula1.com/en/latest/article/oscar-piastri-shows-off-new-helmet-for-rookie-f1-campaign.tnDad91ZOuzdat0Sg9W0J",
+       "kind": "text",
+       "what": "2023: bandera australiana entre amarillo, rojo y azul flúor."
+      },
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: rojo, amarillo y azul, cénit negro con el 81 y bandera australiana."
+      },
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: parecido al de 2025."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "franco-colapinto",
+   "name": "Franco Colapinto",
+   "designs": [
+    {
+     "id": "franco-colapinto-1",
+     "from": 2024,
+     "to": 2025,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#74ACDF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.55,
+        "width": 0.08
+       }
+      },
+      {
+       "type": "band",
+       "color": "#74ACDF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.35,
+        "width": 0.08
+       }
+      },
+      {
+       "type": "checker",
+       "color": "#111111",
+       "zone": "top",
+       "params": {
+        "position": 0.88,
+        "size": 0.05
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Celeste y blanco de Argentina que rodea el casco y dibujo en la parte alta (2025); en 2024 retoma el esquema de su carrera en categorías inferiores. Especiales de 2024 (Reutemann, Mundial) aparte. Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: motivo de bandera argentina que envuelve el casco y dibujo arriba."
+      },
+      {
+       "url": "https://www.francolapinto.com/articles/27a785f0-a503-4ae1-9104-6eb7e7aff24b/franco-s-2024-headgear",
+       "kind": "text",
+       "what": "2024: vuelve al esquema de su ascenso por las categorías inferiores."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "franco-colapinto-2",
+     "from": 2026,
+     "to": 2026,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#74ACDF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.55,
+        "width": 0.08
+       }
+      },
+      {
+       "type": "band",
+       "color": "#74ACDF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.35,
+        "width": 0.08
+       }
+      },
+      {
+       "type": "flame",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#CE2B37",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.25,
+        "width": 0.015,
+        "length": 0.5
+       }
+      },
+      {
+       "type": "checker",
+       "color": "#F363B9",
+       "color2": "#1F4FA3",
+       "zone": "top",
+       "params": {
+        "position": 0.88,
+        "size": 0.05
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Bandera argentina que envuelve el casco, dibujos negros, rojo claro y blancos en los costados y triángulos de varios colores arriba (aproximados con damero).",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: bandera argentina envolvente, dibujos negro/rojo claro/blanco y triángulos multicolor arriba."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    },
+    {
+     "id": "franco-colapinto-3",
+     "from": 2024,
+     "to": 2024,
+     "race": "mexico",
+     "base": "#74ACDF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.1
+       }
+      },
+      {
+       "type": "band",
+       "color": "#F6C800",
+       "color2": "#C9A227",
+       "zone": "rear",
+       "params": {
+        "position": 0.45,
+        "width": 0.2
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Homenaje a Carlos Reutemann (México y Brasil 2024): bandera argentina rodeada por el recuadro amarillo que corre por la nuca, con finas líneas doradas entre elementos.",
+     "sources": [
+      {
+       "url": "https://www.williamsf1.com/posts/7c9d4061-6551-494a-b993-819fcea8fcb7/the-inspiration-behind-francos-helmet",
+       "kind": "text",
+       "what": "Casco de México y Brasil 2024 inspirado en Reutemann."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "franco-colapinto-4",
+     "from": 2024,
+     "to": 2024,
+     "race": "sao-paulo",
+     "base": "#74ACDF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.1
+       }
+      },
+      {
+       "type": "band",
+       "color": "#F6C800",
+       "color2": "#C9A227",
+       "zone": "rear",
+       "params": {
+        "position": 0.45,
+        "width": 0.2
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Mismo homenaje a Reutemann que en México 2024.",
+     "sources": [
+      {
+       "url": "https://www.williamsf1.com/posts/7c9d4061-6551-494a-b993-819fcea8fcb7/the-inspiration-behind-francos-helmet",
+       "kind": "text",
+       "what": "Casco de México y Brasil 2024 inspirado en Reutemann."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "jack-doohan",
+   "name": "Jack Doohan",
+   "designs": [
+    {
+     "id": "jack-doohan-1",
+     "from": 2024,
+     "to": 2025,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#00843D",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.08
+       }
+      },
+      {
+       "type": "band",
+       "color": "#F6C800",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.42,
+        "width": 0.06
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Respaldo: se sabe que mantiene la misma base desde la F4 británica, con guiños a Australia y a su padre Mick, y que en Alpine solo cambió la marca del equipo, pero no se encontró descripción de colores. Verde y oro australianos; no representa su diseño real.",
+     "sources": [],
+     "confidence": "NV",
+     "fallback": true
+    }
+   ]
+  },
+  {
+   "driverId": "oliver-bearman",
+   "name": "Oliver Bearman",
+   "designs": [
+    {
+     "id": "oliver-bearman-1",
+     "from": 2024,
+     "to": 2025,
+     "base": "#E6FF00",
+     "finish": "fluo",
+     "layers": [
+      {
+       "type": "flame",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#1F4FA3",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.38,
+        "width": 0.02,
+        "length": 0.6
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "2025: amarillo neón, negro y azul con su logotipo del oso arriba (no dibujado), versión refinada de su diseño de categorías inferiores; 2024 (Ferrari en Arabia y Haas) se supone igual. Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: amarillo neón, negro y azul con el oso arriba."
+      },
+      {
+       "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/2025-f1-helmet-designs-every-drivers-racing-lid-for-new-campaign",
+       "kind": "text",
+       "what": "2025: colores vivos con su logotipo."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "oliver-bearman-2",
+     "from": 2026,
+     "to": 2026,
+     "base": "#1F4FA3",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.06
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#E6FF00",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.38,
+        "width": 0.02,
+        "length": 0.6
+       }
+      },
+      {
+       "type": "number",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.3,
+        "size": 0.08,
+        "value": "87"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Predominantemente azul con detalles blancos y neón (la descripción de PlanetF1 está cortada); réplica de 2026 con azul, amarillo y blanco, oso y 87. En los test de Barcelona llevó otro negro y rojo de lunares. Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: predominantemente azul con detalles blancos y neón."
+      },
+      {
+       "url": "https://competitionmotorsport.com/products/bell-1-2-scale-f1-mini-helmet-oliver-bearman-haas-2026-f1-season",
+       "kind": "text",
+       "what": "Réplica 2026: azul, amarillo y blanco, oso y 87."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "kimi-antonelli",
+   "name": "Kimi Antonelli",
+   "designs": [
+    {
+     "id": "kimi-antonelli-1",
+     "from": 2025,
+     "to": 2025,
+     "base": "#74ACDF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#009246",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.55,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "band",
+       "color": "#CE2B37",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "crown",
+       "color": "#111111",
+       "zone": "top",
+       "params": {
+        "position": 0.9,
+        "size": 0.18
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Primer casco en F1: rojo, blanco y verde de Italia en varias capas con azul cielo y negro (otra fuente habla de base azul Saboya con tricolor). Especiales de Monza (Rossi) y Brasil (Senna) no modelados. Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: rojo, blanco y verde de Italia con azul cielo y negro."
+      },
+      {
+       "url": "https://www.gpfans.com/en/f1-news/1040935/mercedes-f1-kimi-antonelli-release-2025-new-helmet",
+       "kind": "text",
+       "what": "Presentación del casco de 2025."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "kimi-antonelli-2",
+     "from": 2026,
+     "to": 2026,
+     "base": "#74ACDF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#009246",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.55,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "band",
+       "color": "#CE2B37",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45,
+        "width": 0.05
+       }
+      },
+      {
+       "type": "crown",
+       "color": "#111111",
+       "zone": "top",
+       "params": {
+        "position": 0.9,
+        "size": 0.18
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Diseño por capas con rojo, blanco y verde de Italia más azul cielo y negro, muy parecido al de 2025. Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: capas con rojo, blanco y verde de Italia, azul cielo y negro."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "gabriel-bortoleto",
+   "name": "Gabriel Bortoleto",
+   "designs": [
+    {
+     "id": "gabriel-bortoleto-1",
+     "from": 2025,
+     "to": 2025,
+     "base": "#FEDD00",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#009C3B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.12
+       }
+      },
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.4,
+        "width": 0.04
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Amarillo, verde y blanco que reflejan la bandera de Brasil; la prensa brasileña cita además un homenaje a Senna. Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: amarillo, verde y blanco como la bandera brasileña."
+      },
+      {
+       "url": "https://www.band.com.br/esportes/automobilismo/formula-1/noticias/gabriel-bortoleto-apresenta-capacete-para-a-temporada-2025-da-formula-1-202502241327",
+       "kind": "text",
+       "what": "Presentación del casco de 2025."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "gabriel-bortoleto-2",
+     "from": 2026,
+     "to": 2026,
+     "base": "#009C3B",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#FEDD00",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.55,
+        "width": 0.08
+       }
+      },
+      {
+       "type": "band",
+       "color": "#FFFFFF",
+       "zone": "all",
+       "params": {
+        "position": 0.38,
+        "width": 0.08
+       }
+      },
+      {
+       "type": "flag",
+       "color": "#009C3B",
+       "zone": "top",
+       "params": {
+        "position": 0.92,
+        "width": 0.08,
+        "country": "BR"
+       }
+      },
+      {
+       "type": "arrow",
+       "color": "#C9A227",
+       "zone": "crown",
+       "params": {
+        "position": 0.8,
+        "size": 0.1,
+        "mirror": true
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Verde y amarillo de Brasil por todo el casco, bandera de Brasil y alas doradas arriba (alas aproximadas con puntas) y una banda blanca que lo rodea para patrocinadores.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: verde y amarillo, bandera y alas doradas arriba, banda blanca envolvente."
+      },
+      {
+       "url": "https://www.gpblog.com/en/news/bortoleto-leads-the-way-as-first-f1-2026-helmet-design-revealed",
+       "kind": "text",
+       "what": "Primer casco de 2026 presentado."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "isack-hadjar",
+   "name": "Isack Hadjar",
+   "designs": [
+    {
+     "id": "isack-hadjar-1",
+     "from": 2025,
+     "to": 2025,
+     "base": "#B6FF00",
+     "finish": "fluo",
+     "layers": [
+      {
+       "type": "flame",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45
+       }
+      },
+      {
+       "type": "crown",
+       "color": "#6A2C91",
+       "zone": "top",
+       "params": {
+        "position": 0.9,
+        "size": 0.2
+       }
+      },
+      {
+       "type": "number",
+       "color": "#111111",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.3,
+        "size": 0.08,
+        "value": "6"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Racing Bulls: PlanetF1 lo describe verde neón y negro con el 6; Motorsport.com dice que ya combinaba amarillo (su primer color) y morado con una galaxia arriba (morado del cénit). Conflicto anotado; reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/features/f1-driver-helmets-revealed-confirmed-designs",
+       "kind": "text",
+       "what": "2025: verde neón y negro con el 6."
+      },
+      {
+       "url": "https://www.motorsport.com/f1/news/isack-hadjar-reveals-bold-ayrton-senna-inspired-2026-f1-helmet/10792923/",
+       "kind": "text",
+       "what": "El de 2025 ya combinaba amarillo y morado con galaxia arriba."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    },
+    {
+     "id": "isack-hadjar-2",
+     "from": 2026,
+     "to": 2026,
+     "base": "#F6C800",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#6A2C91",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.12
+       }
+      },
+      {
+       "type": "crown",
+       "color": "#111111",
+       "zone": "top",
+       "params": {
+        "position": 0.88,
+        "size": 0.22
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Red Bull: amarillo (guiño a Senna), morado y negro; ecuación física en la nuca por su padre (no dibujada). Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.motorsport.com/f1/news/isack-hadjar-reveals-bold-ayrton-senna-inspired-2026-f1-helmet/10792923/",
+       "kind": "text",
+       "what": "2026: amarillo y morado, amarillo por Senna, ecuación en la nuca."
+      },
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: pasa del verde neón al amarillo, morado y negro."
+      }
+     ],
+     "confidence": "S",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "arvid-lindblad",
+   "name": "Arvid Lindblad",
+   "designs": [
+    {
+     "id": "arvid-lindblad-1",
+     "from": 2026,
+     "to": 2026,
+     "base": "#B6FF00",
+     "finish": "fluo",
+     "layers": [
+      {
+       "type": "flame",
+       "color": "#1F4FA3",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.45
+       }
+      },
+      {
+       "type": "stripe",
+       "color": "#D7101B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.38,
+        "width": 0.02,
+        "length": 0.6
+       }
+      },
+      {
+       "type": "number",
+       "color": "#1B2A5C",
+       "zone": "top",
+       "params": {
+        "position": 0.92,
+        "size": 0.12,
+        "value": "41"
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Multicolor: verde neón, azules y rojo; el 41 en cursiva imitando sus iniciales. Reparto inferido.",
+     "sources": [
+      {
+       "url": "https://www.planetf1.com/news/f1-driver-helmets-2026-season",
+       "kind": "text",
+       "what": "2026: verde neón, azules y rojo con el 41 en cursiva."
+      }
+     ],
+     "confidence": "V",
+     "fallback": false
+    }
+   ]
+  },
+  {
+   "driverId": "rafael-camara",
+   "name": "Rafael Câmara",
+   "designs": [
+    {
+     "id": "rafael-camara-1",
+     "from": 2026,
+     "to": 2026,
+     "base": "#FEDD00",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "band",
+       "color": "#009C3B",
+       "zone": "side",
+       "params": {
+        "mirror": true,
+        "position": 0.5,
+        "width": 0.12
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Respaldo: debutó con Haas en São Paulo 2026 y no se encontró descripción de su casco. Verde y amarillo de Brasil; no representa su diseño real.",
+     "sources": [],
+     "confidence": "NV",
+     "fallback": true
+    }
+   ]
+  },
+  {
+   "driverId": "ryo-hirakawa",
+   "name": "Ryō Hirakawa",
+   "designs": [
+    {
+     "id": "ryo-hirakawa-1",
+     "from": 2026,
+     "to": 2026,
+     "base": "#FFFFFF",
+     "finish": "gloss",
+     "layers": [
+      {
+       "type": "crown",
+       "color": "#D7101B",
+       "zone": "top",
+       "params": {
+        "position": 0.88,
+        "size": 0.2
+       }
+      }
+     ],
+     "visorStrip": null,
+     "visorTint": "clear",
+     "notes": "Respaldo: debutó con Haas en México 2026 con un casco diseñado por su hija pequeña, sin descripción de colores encontrada. Blanco con círculo rojo de Japón; no representa su diseño real.",
+     "sources": [],
+     "confidence": "NV",
+     "fallback": true
+    }
+   ]
+  }
+ ]
+}

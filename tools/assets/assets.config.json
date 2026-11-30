@@ -3,6 +3,15 @@
   "repo": "heg15220/f1-3d-assets",
   "publicDir": "overcut/frontend/public/manager-assets",
   "manifest": "overcut/frontend/src/modules/overcutManager/data/manager-assets.json",
+  "helmets": {
+    "$comment": "Etapa helmets (cascos por diseño y época y piloto genérico; RF-3D-02, RF-3D-05, RF-3D-06, RNF-03). Geometría y render propios: data/helmet-shells.json y data/helmet-livery.json. budgetBytes = tope por GLB de casco (RNF-03).",
+    "designsDir": "overcut/frontend/src/modules/overcutManager/data/helmets",
+    "manifest": "overcut/frontend/src/modules/overcutManager/data/manager-helmets.json",
+    "shells": "overcut/frontend/src/modules/overcutManager/data/helmet-shells.json",
+    "livery": "overcut/frontend/src/modules/overcutManager/data/helmet-livery.json",
+    "thumbSize": 320,
+    "budgetBytes": 307200
+  },
   "engineSplines": "overcut/frontend/src/modules/overcutManager/data/splines.json",
   "steering": {
     "$comment": "Volante de cada coche GLB (build_assets.py steering, blender/find_steering.py; RF-3D-05, CAM-C4 VIEW-15). review: por id <temporada>-<teamRef>, reject (motivo: queda sin medida y assetCar.js usa wheelDisplay.assetOffset), confidence (sustituye la calculada) o note.",

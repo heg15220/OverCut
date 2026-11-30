@@ -1,0 +1,94 @@
+{
+  "$comment": "Presentación del piloto en la vista 3D (RF-3D-02, RF-3D-05, RF-3D-06, RF-3D-04, RNF-07): casco por piloto y año (data/helmets/designs-*.json y su GLB en data/manager-helmets.json) y cuerpo genérico de la era con el mono en los colores del equipo de esa temporada. Lo leen three/assets/helmets.js y three/driverFigure.js; lo comprueba three/assets/helmets.test.js contra engine/packs/schema/driver-figure.schema.json. Ningún número de presentación en el código.",
+  "version": 1,
+  "status": "pending",
+  "source": "Diseño propio (2026-11-30), revisado a ojo en el coche procedural y en los GLB con volante medido; pendiente de comparar con onboards de TV por era.",
+  "helmetLodDistances": [0, 6, 24],
+  "upgradeMargin": 1.15,
+  "seat": {
+    "$comment": "Coches GLB con volante medido (data/car-steering.json, three/assets/steering.js driverEyeOf): el centro de la cabeza va a headFromEye del ojo medido ([adelante, arriba] en metros, marco del coche +X adelante); las manos en el aro a gripShare de medio ancho del aro (rimM[0]/2) a cada lado, gripDrop por debajo del centro en el plano del volante. Coches sin medida (o procedurales): la cabeza de la era (carSpec(year).head) y el volante a procedural.wheelFromHead.",
+    "headFromEye": [-0.08, 0.02],
+    "gripShare": 0.9,
+    "gripDrop": 0.02
+  },
+  "procedural": {
+    "$comment": "Cuerpo genérico propio (sin modelo de terceros): la cabeza y el torso los dibuja el coche (three/carModel.js belt, en el color del mono); aquí brazos y casco. Medidas en metros, marco del coche (+X adelante, +Y arriba, +Z a la derecha del coche).",
+    "helmetRadiusM": 0.135,
+    "helmetScale": [1.1, 1, 0.95],
+    "shellThetaShare": 0.78,
+    "wheelFromHead": { "ahead": 0.32, "up": -0.2, "halfWidth": 0.13 },
+    "shoulderFromHead": { "ahead": -0.08, "up": -0.24, "side": 0.19 },
+    "upperArmM": 0.3,
+    "forearmM": 0.3,
+    "elbowDrop": 0.06,
+    "armRadiusM": 0.042,
+    "handRadiusM": 0.045,
+    "segments": 10,
+    "torso": { "$comment": "Solo en los coches GLB sin cuerpo del pipeline: torso propio (cápsula) bajo la cabeza; en los procedurales el torso es el del coche (carModel.js belt).", "radiusM": 0.15, "lengthM": 0.3, "fromHead": { "ahead": -0.1, "up": -0.36 }, "tiltDeg": 30 }
+  },
+  "glbFrame": {
+    "$comment": "Marco de los GLB de casco y cuerpo del pipeline (tools/assets, data/helmet-shells.json): metros, Y arriba, frente a -Z, como los coches. Casco: origen en el centro de la cabeza. Cuerpo (origen en el punto H): el centro de la cabeza es el nodo headSocketNode o, sin él, headSocketM de su entrada del manifiesto; con armsFrom glb los brazos del cuerpo (posados en su volante) sustituyen a los propios cuando el GLB llega. Ranuras de material del mono: suit_primary (color 1 del equipo), suit_secondary y suit_accent (color 2).",
+    "forwardAxis": "-Z",
+    "headSocketNode": "head_socket",
+    "shoulderNodes": ["shoulder_l", "shoulder_r"],
+    "suitMaterials": ["suit_primary", "suit"],
+    "suitAccentMaterials": ["suit_secondary", "suit_accent"],
+    "armsFrom": "glb"
+  },
+  "suit": {
+    "$comment": "Mono del color 1 del equipo de esa temporada (los mismos colores que el coche, Race3D cars[].color/color2); antes de 1975 sin color de equipo (eraNeutralTo) beis.",
+    "neutralColor": "#C9C4B4",
+    "eraNeutralTo": 1974,
+    "glovesColor": "#1A1C20",
+    "roughness": 0.85
+  },
+  "fallbackDesign": {
+    "$comment": "Casco determinista cuando el piloto no tiene diseño (ni de esa temporada ni anterior): base = color 1 del equipo, banda de la visera = color 2 (o el 1 aclarado/oscurecido shade), cénit del color 2. confidence NV, fallback true (DESIGN-SCHEMA regla 6).",
+    "shade": 0.3,
+    "finish": "gloss",
+    "visorTint": "smoke",
+    "layers": [
+      { "type": "band", "colorFrom": "color2", "zone": "visor-rim", "params": { "position": 0.63, "width": 0.08 } },
+      { "type": "crown", "colorFrom": "color2", "zone": "top", "params": { "position": 0.88 } }
+    ]
+  },
+  "painter": {
+    "$comment": "Pintado propio de los hechos de un diseño sobre la carcasa procedural (mientras llega el GLB o si no hay GLB): textura equirectangular u (0 = frente, 0,25 = costado izquierdo) por v (0 = borde inferior, 1 = cénit). Zonas como DESIGN-SCHEMA.md; valores por defecto de los parámetros que el diseño no da.",
+    "textureSize": [512, 256],
+    "zones": {
+      "all": { "u": [[0, 1]], "v": [0, 1] },
+      "top": { "u": [[0, 1]], "v": [0.85, 1] },
+      "crown": { "u": [[0, 1]], "v": [0.6, 1] },
+      "side": { "u": [[0.1, 0.4], [0.6, 0.9]], "v": [0, 1] },
+      "sideLeft": { "u": [[0.1, 0.4]], "v": [0, 1] },
+      "front": { "u": [[0.9, 1], [0, 0.1]], "v": [0, 1] },
+      "rear": { "u": [[0.4, 0.6]], "v": [0, 1] },
+      "chin": { "u": [[0.85, 1], [0, 0.15]], "v": [0, 0.35] },
+      "visor-rim": { "u": [[0, 1]], "v": [0.3, 0.75] }
+    },
+    "visor": { "u": [-0.12, 0.12], "v": [0.36, 0.6] },
+    "visorStripV": [0.6, 0.66],
+    "visorTints": { "clear": "#2A3440", "smoke": "#101418", "iridium": "#3A2E5C", "gold": "#8A6A1E" },
+    "defaults": { "position": 0.5, "width": 0.06, "length": 0.5, "angle": 0, "count": 5, "spacing": 0.05, "size": 0.06, "u": 0.25 },
+    "finishes": {
+      "gloss": { "roughness": 0.25, "metalness": 0.05, "clearcoat": 1 },
+      "matte": { "roughness": 0.7, "metalness": 0, "clearcoat": 0 },
+      "metallic": { "roughness": 0.3, "metalness": 0.6, "clearcoat": 1 },
+      "chrome": { "roughness": 0.08, "metalness": 1, "clearcoat": 1 },
+      "fluo": { "roughness": 0.35, "metalness": 0, "clearcoat": 0.6 }
+    }
+  },
+  "hideOwnHeadOnboards": {
+    "$comment": "RF-3D-04: cámaras desde los ojos del piloto (cameras.json onboard[].eyeMount Visor) que van dentro de la carcasa: el casco y la cabeza del coche que lleva la cámara se ocultan solo en ellas. La cámara alta de cabina (cockpitHigh) va por encima del casco y lo ve, como en TV.",
+    "ids": ["visor"]
+  },
+  "glbDriverMeshes": {
+    "$comment": "Coches GLB que ya traen piloto (materiales por nombre, sin el sufijo .NNN de Blender), vistos con un escaneo de los materiales de los LOD0 (2026-11-30). hide true: se ocultan esos materiales y se sienta el piloto propio; hide false: se dejan y, con seatOwn false, no se sienta el propio. status pending: sin revisar a ojo.",
+    "cars": {
+      "1999-arrows": { "materials": ["RT_DriverSuit", "RT_Gloves", "RT_DRIVER_Face"], "hide": true, "seatOwn": true, "status": "pending", "note": "Mono, guantes y cara del piloto del modelo." },
+      "2025-alpine": { "materials": ["RT_DriverSuit1", "RT_DriverSuit2", "RT_Gloves", "RT_Gloves2", "RT_DRIVER_Face"], "hide": true, "seatOwn": true, "status": "pending", "note": "Mono, guantes y cara del piloto del modelo." },
+      "1992-williams": { "materials": ["VISOR", "VISOR_IN"], "hide": true, "seatOwn": true, "status": "pending", "note": "Material VISOR: probablemente la visera de un casco del modelo; sin revisar a ojo." },
+      "2009-brawn": { "materials": ["VISOR"], "hide": true, "seatOwn": true, "status": "pending", "note": "Material VISOR: probablemente la visera de un casco del modelo; sin revisar a ojo." }
+    }
+  }
+}
