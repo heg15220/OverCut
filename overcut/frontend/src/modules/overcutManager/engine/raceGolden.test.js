@@ -30,6 +30,10 @@
  * race moves.
  * 2026-11-27, WX-C2 (GS-11, RF-SIM-11): race-weather.json spray.lossSec measured on OpenF1 2023-2025 wet races
  * (1.83 s, was 0.6 from memory); only races with water on track move (11 of 48), the spray loss stays 0 in the dry.
+ * 2026-11-29, wp/sim-traction (RF-SIM-03, RF-SIM-13, SRS 4.2): the strategists plan with the asphalt's wear the race
+ * charges (suggestPlan trackWear: planWear on the day, strategyTrackWearOf for the real-stops scale), the rivals'
+ * save call reads the same stint wear (stintWearOf), the graining reads the weekend's rubber at the start
+ * (rubberStart) and the abrasion its seasons; every dry race moves (stops and stints), the wet ones by their dry laps.
  */
 
 import crypto from "crypto";

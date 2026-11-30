@@ -1,18 +1,18 @@
 {
- "generated": "2026-11-29T14:01:01.979Z",
+ "generated": "2026-11-30T18:49:02.672Z",
  "mode": "strict",
  "runsPerSeason": 1000,
  "sets": [],
  "timing": {
-  "seconds": 2056.39,
+  "seconds": 2590.98,
   "runs": 38000,
-  "workers": 15
+  "workers": 10
  },
  "verdict": {
   "seasons": 38,
   "championHits": 35,
   "championShare": 0.9210526315789473,
-  "meanSpearman": 0.9187526118618258,
+  "meanSpearman": 0.918264706784447,
   "pass": true
  },
  "seasons": [
@@ -20,578 +20,574 @@
    "year": 1976,
    "runs": 1000,
    "realChampion": "ferrari",
-   "realChampionShare": 0.338,
+   "realChampionShare": 0.314,
    "realChampionRank": 2,
    "mostProbable": "mclaren",
    "realChampionMostProbable": false,
    "distribution": [
     {
      "teamId": "mclaren",
-     "share": 0.413
+     "share": 0.44
     },
     {
      "teamId": "ferrari",
-     "share": 0.338
+     "share": 0.314
     },
     {
      "teamId": "tyrrell",
-     "share": 0.246
+     "share": 0.239
     },
     {
      "teamId": "shadow",
-     "share": 0.003
+     "share": 0.007
     }
    ],
-   "meanSpearman": 0.7857857142857128,
-   "sdSpearman": 0.07671474354327293,
+   "meanSpearman": 0.7855769230769237,
+   "sdSpearman": 0.07712599029987924,
    "meanPosition": {
-    "mclaren": 1.914,
-    "ferrari": 2.027,
-    "tyrrell": 2.241,
-    "surtees": 7.548,
-    "shadow": 4.704,
-    "march": 7.293,
-    "lotus": 7.22,
-    "penske": 6.576,
-    "brabham": 7.852,
-    "ligier": 9.777,
-    "wolf-williams": 12.705,
-    "boro": 15.348,
-    "fittipaldi": 12.558,
-    "parnelli": 15.418,
-    "kojima": 15.827,
-    "ensign": 11.877,
-    "hesketh": 13.159,
-    "brm": 17.699,
-    "maki": 18.257
+    "mclaren": 1.861,
+    "tyrrell": 2.247,
+    "shadow": 4.696,
+    "ferrari": 2.061,
+    "lotus": 7.182,
+    "march": 7.301,
+    "penske": 6.596,
+    "brabham": 7.818,
+    "surtees": 7.521,
+    "fittipaldi": 12.542,
+    "ligier": 9.803,
+    "ensign": 11.881,
+    "wolf-williams": 12.718,
+    "hesketh": 13.15,
+    "kojima": 15.955,
+    "boro": 15.322,
+    "maki": 18.27,
+    "parnelli": 15.412,
+    "brm": 17.664
    }
   },
   {
    "year": 1986,
    "runs": 1000,
    "realChampion": "williams",
-   "realChampionShare": 0.833,
+   "realChampionShare": 0.853,
    "realChampionRank": 1,
    "mostProbable": "williams",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "williams",
-     "share": 0.833
+     "share": 0.853
     },
     {
      "teamId": "mclaren",
-     "share": 0.108
+     "share": 0.08
     },
     {
      "teamId": "lotus",
-     "share": 0.055
+     "share": 0.064
     },
     {
      "teamId": "ligier",
-     "share": 0.003
+     "share": 0.002
     },
     {
      "teamId": "ferrari",
      "share": 0.001
     }
    ],
-   "meanSpearman": 0.8596606060606061,
-   "sdSpearman": 0.07954228932598209,
+   "meanSpearman": 0.853975757575757,
+   "sdSpearman": 0.0840104307904136,
    "meanPosition": {
-    "williams": 1.2,
-    "lotus": 2.825,
-    "mclaren": 2.51,
-    "ligier": 4.353,
-    "ferrari": 5.176,
-    "benetton": 6.096,
-    "brabham": 8.708,
-    "tyrrell": 8.126,
-    "lola": 8.286,
-    "arrows": 8.354,
-    "minardi": 12.283,
-    "zakspeed": 10.718,
-    "osella": 12.437,
-    "ags": 13.928
+    "williams": 1.164,
+    "lotus": 2.849,
+    "mclaren": 2.527,
+    "ligier": 4.32,
+    "ferrari": 5.198,
+    "benetton": 6.173,
+    "tyrrell": 8.183,
+    "brabham": 8.66,
+    "zakspeed": 10.654,
+    "lola": 8.395,
+    "arrows": 8.217,
+    "minardi": 12.293,
+    "osella": 12.428,
+    "ags": 13.939
    }
   },
   {
    "year": 1988,
    "runs": 1000,
    "realChampion": "mclaren",
-   "realChampionShare": 0.993,
+   "realChampionShare": 0.99,
    "realChampionRank": 1,
    "mostProbable": "mclaren",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "mclaren",
-     "share": 0.993
+     "share": 0.99
     },
     {
      "teamId": "ferrari",
-     "share": 0.006
-    },
-    {
-     "teamId": "lotus",
-     "share": 0.001
+     "share": 0.01
     }
    ],
-   "meanSpearman": 0.908327272727275,
-   "sdSpearman": 0.05123115284869918,
+   "meanSpearman": 0.9069333333333368,
+   "sdSpearman": 0.054788343718524306,
    "meanPosition": {
-    "mclaren": 1.007,
-    "ferrari": 2.191,
-    "lotus": 3.485,
-    "arrows": 5.514,
-    "benetton": 4.27,
-    "march": 5.799,
-    "williams": 6.601,
-    "lola": 8.566,
-    "ligier": 12.856,
-    "zakspeed": 15.279,
-    "tyrrell": 10.772,
-    "eurobrun": 13.3,
-    "rial": 13.246,
-    "dallara": 12.042,
-    "minardi": 10.584,
-    "coloni": 15.495,
-    "osella": 16.693,
-    "ags": 13.3
+    "mclaren": 1.01,
+    "ferrari": 2.188,
+    "lotus": 3.455,
+    "arrows": 5.55,
+    "benetton": 4.338,
+    "march": 5.786,
+    "williams": 6.473,
+    "lola": 8.526,
+    "ligier": 12.913,
+    "ags": 13.409,
+    "tyrrell": 10.686,
+    "minardi": 10.619,
+    "rial": 13.26,
+    "coloni": 15.524,
+    "osella": 16.739,
+    "dallara": 12.045,
+    "eurobrun": 13.291,
+    "zakspeed": 15.188
    }
   },
   {
    "year": 1990,
    "runs": 1000,
    "realChampion": "mclaren",
-   "realChampionShare": 0.866,
+   "realChampionShare": 0.858,
    "realChampionRank": 1,
    "mostProbable": "mclaren",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "mclaren",
-     "share": 0.866
+     "share": 0.858
     },
     {
      "teamId": "ferrari",
-     "share": 0.083
-    },
-    {
-     "teamId": "benetton",
-     "share": 0.022
+     "share": 0.086
     },
     {
      "teamId": "williams",
-     "share": 0.018
+     "share": 0.019
+    },
+    {
+     "teamId": "benetton",
+     "share": 0.019
     },
     {
      "teamId": "tyrrell",
-     "share": 0.011
+     "share": 0.018
     }
    ],
-   "meanSpearman": 0.844787878787878,
-   "sdSpearman": 0.06611643759972449,
+   "meanSpearman": 0.8404969696969675,
+   "sdSpearman": 0.06969093599788212,
    "meanPosition": {
-    "mclaren": 1.2,
-    "tyrrell": 3.98,
-    "ferrari": 2.774,
-    "benetton": 3.501,
-    "williams": 3.705,
-    "minardi": 7.274,
-    "ligier": 7.624,
-    "lotus": 9.221,
-    "lola": 9.366,
-    "leyton-house": 11.319,
-    "arrows": 10.787,
-    "osella": 14.747,
-    "ags": 15.191,
-    "dallara": 12.198,
-    "onyx": 14.88,
-    "brabham": 9.928,
-    "coloni": 17.733,
-    "eurobrun": 16.091,
-    "life": 18.481
+    "mclaren": 1.192,
+    "ferrari": 2.798,
+    "tyrrell": 3.915,
+    "benetton": 3.581,
+    "williams": 3.662,
+    "lotus": 9.205,
+    "leyton-house": 11.292,
+    "brabham": 9.735,
+    "minardi": 7.419,
+    "ligier": 7.69,
+    "lola": 9.367,
+    "arrows": 10.759,
+    "eurobrun": 16.048,
+    "dallara": 12.184,
+    "osella": 14.729,
+    "onyx": 14.93,
+    "ags": 15.255,
+    "coloni": 17.767,
+    "life": 18.472
    }
   },
   {
    "year": 1991,
    "runs": 1000,
    "realChampion": "mclaren",
-   "realChampionShare": 0.707,
+   "realChampionShare": 0.701,
    "realChampionRank": 1,
    "mostProbable": "mclaren",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "mclaren",
-     "share": 0.707
+     "share": 0.701
     },
     {
      "teamId": "williams",
-     "share": 0.293
+     "share": 0.299
     }
    ],
-   "meanSpearman": 0.8101118881118883,
-   "sdSpearman": 0.08829532069256849,
+   "meanSpearman": 0.8082867132867136,
+   "sdSpearman": 0.08916106906273354,
    "meanPosition": {
-    "mclaren": 1.293,
-    "williams": 1.707,
-    "minardi": 8.808,
-    "ferrari": 3.217,
-    "benetton": 5.333,
-    "tyrrell": 5.036,
-    "jordan": 9.991,
-    "brabham": 11.406,
-    "footwork": 13.027,
-    "ligier": 8.936,
-    "modena": 8.958,
-    "dallara": 11.692,
-    "lotus": 10.226,
-    "ags": 13.327,
-    "leyton-house": 11.582,
-    "lola": 14.166,
-    "fondmetal": 14.481,
-    "coloni": 17.814
+    "mclaren": 1.299,
+    "williams": 1.701,
+    "ferrari": 3.169,
+    "tyrrell": 5.041,
+    "modena": 9.025,
+    "benetton": 5.373,
+    "minardi": 8.683,
+    "jordan": 9.879,
+    "ligier": 9.087,
+    "brabham": 11.31,
+    "lotus": 10.194,
+    "footwork": 13.228,
+    "lola": 14.027,
+    "ags": 13.449,
+    "leyton-house": 11.528,
+    "dallara": 11.731,
+    "fondmetal": 14.445,
+    "coloni": 17.831
    }
   },
   {
    "year": 1992,
    "runs": 1000,
    "realChampion": "williams",
-   "realChampionShare": 0.944,
+   "realChampionShare": 0.947,
    "realChampionRank": 1,
    "mostProbable": "williams",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "williams",
-     "share": 0.944
+     "share": 0.947
     },
     {
      "teamId": "benetton",
-     "share": 0.045
+     "share": 0.042
     },
     {
      "teamId": "mclaren",
      "share": 0.011
     }
    ],
-   "meanSpearman": 0.7652747252747247,
-   "sdSpearman": 0.0877396310858328,
+   "meanSpearman": 0.7642307692307694,
+   "sdSpearman": 0.09379288179934314,
    "meanPosition": {
-    "williams": 1.064,
-    "benetton": 2.257,
-    "mclaren": 2.732,
-    "footwork": 5.011,
-    "ferrari": 5.643,
-    "dallara": 8.199,
-    "ligier": 7.353,
-    "venturi": 11.317,
-    "tyrrell": 10.126,
-    "lotus": 7.817,
-    "minardi": 10.426,
-    "jordan": 12.689,
-    "march": 7.987,
-    "fondmetal": 13.192,
-    "andrea-moda": 15.474,
-    "brabham": 14.713
+    "williams": 1.054,
+    "benetton": 2.252,
+    "mclaren": 2.738,
+    "ferrari": 5.717,
+    "tyrrell": 10.17,
+    "dallara": 8.351,
+    "lotus": 7.92,
+    "minardi": 10.538,
+    "footwork": 4.939,
+    "ligier": 7.156,
+    "march": 7.886,
+    "fondmetal": 13.208,
+    "jordan": 12.636,
+    "venturi": 11.265,
+    "brabham": 14.688,
+    "andrea-moda": 15.482
    }
   },
   {
    "year": 1993,
    "runs": 1000,
    "realChampion": "williams",
-   "realChampionShare": 0.998,
+   "realChampionShare": 0.999,
    "realChampionRank": 1,
    "mostProbable": "williams",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "williams",
-     "share": 0.998
+     "share": 0.999
     },
     {
      "teamId": "benetton",
      "share": 0.001
-    },
-    {
-     "teamId": "mclaren",
-     "share": 0.001
     }
    ],
-   "meanSpearman": 0.8079454545454535,
-   "sdSpearman": 0.09892585859649013,
+   "meanSpearman": 0.8140181818181822,
+   "sdSpearman": 0.09504742076464875,
    "meanPosition": {
-    "williams": 1.002,
-    "mclaren": 2.605,
-    "ligier": 4.462,
-    "benetton": 2.526,
-    "lotus": 7.355,
-    "jordan": 9.14,
-    "sauber": 8.365,
-    "larrousse": 8.189,
-    "minardi": 8.779,
-    "footwork": 8.478,
-    "ferrari": 5.589,
-    "tyrrell": 12.018,
-    "lola": 12.492
+    "williams": 1.001,
+    "benetton": 2.514,
+    "mclaren": 2.61,
+    "ligier": 4.456,
+    "lotus": 7.302,
+    "sauber": 8.364,
+    "minardi": 8.865,
+    "jordan": 9.11,
+    "larrousse": 8.267,
+    "ferrari": 5.503,
+    "footwork": 8.514,
+    "tyrrell": 11.951,
+    "lola": 12.543
    }
   },
   {
    "year": 1994,
    "runs": 1000,
    "realChampion": "williams",
-   "realChampionShare": 0.508,
-   "realChampionRank": 1,
-   "mostProbable": "williams",
-   "realChampionMostProbable": true,
+   "realChampionShare": 0.46,
+   "realChampionRank": 2,
+   "mostProbable": "benetton",
+   "realChampionMostProbable": false,
    "distribution": [
     {
-     "teamId": "williams",
-     "share": 0.508
+     "teamId": "benetton",
+     "share": 0.524
     },
     {
-     "teamId": "benetton",
-     "share": 0.467
+     "teamId": "williams",
+     "share": 0.46
     },
     {
      "teamId": "ferrari",
-     "share": 0.025
+     "share": 0.015
+    },
+    {
+     "teamId": "mclaren",
+     "share": 0.001
     }
    ],
-   "meanSpearman": 0.9118636363636347,
-   "sdSpearman": 0.04745700640277372,
+   "meanSpearman": 0.9138909090909075,
+   "sdSpearman": 0.044420130842413245,
    "meanPosition": {
-    "williams": 1.569,
-    "benetton": 1.609,
-    "ferrari": 2.994,
-    "ligier": 4.925,
-    "jordan": 5.778,
-    "tyrrell": 8.989,
-    "mclaren": 4.825,
-    "minardi": 9.265,
-    "lotus": 8.998,
-    "sauber": 7.978,
-    "simtek": 11.801,
-    "footwork": 10.155,
-    "larrousse": 12.24,
-    "pacific": 13.874
+    "benetton": 1.549,
+    "williams": 1.621,
+    "ferrari": 3.02,
+    "sauber": 7.953,
+    "mclaren": 4.779,
+    "lotus": 9.026,
+    "ligier": 4.982,
+    "minardi": 9.288,
+    "tyrrell": 8.934,
+    "jordan": 5.752,
+    "larrousse": 12.278,
+    "footwork": 10.15,
+    "simtek": 11.816,
+    "pacific": 13.852
    }
   },
   {
    "year": 1995,
    "runs": 1000,
    "realChampion": "benetton",
-   "realChampionShare": 0.911,
+   "realChampionShare": 0.903,
    "realChampionRank": 1,
    "mostProbable": "benetton",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "benetton",
-     "share": 0.911
+     "share": 0.903
     },
     {
      "teamId": "williams",
-     "share": 0.089
+     "share": 0.097
     }
    ],
-   "meanSpearman": 0.8708606060606063,
-   "sdSpearman": 0.05501065045006581,
+   "meanSpearman": 0.8718424242424245,
+   "sdSpearman": 0.05486124901691577,
    "meanPosition": {
-    "benetton": 1.089,
-    "williams": 1.959,
+    "benetton": 1.098,
+    "williams": 1.963,
     "ferrari": 3.524,
-    "mclaren": 5.121,
-    "sauber": 4.044,
-    "ligier": 5.776,
-    "jordan": 6.88,
-    "tyrrell": 8.492,
-    "minardi": 9.478,
-    "footwork": 9.063,
-    "simtek": 11.523,
-    "pacific": 12.098,
-    "forti": 11.953
+    "sauber": 4.035,
+    "mclaren": 5.087,
+    "ligier": 5.77,
+    "jordan": 6.936,
+    "tyrrell": 8.554,
+    "footwork": 8.967,
+    "minardi": 9.485,
+    "pacific": 12.083,
+    "simtek": 11.488,
+    "forti": 12.01
    }
   },
   {
    "year": 1996,
    "runs": 1000,
    "realChampion": "williams",
-   "realChampionShare": 0.998,
+   "realChampionShare": 0.997,
    "realChampionRank": 1,
    "mostProbable": "williams",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "williams",
-     "share": 0.998
+     "share": 0.997
+    },
+    {
+     "teamId": "benetton",
+     "share": 0.002
     },
     {
      "teamId": "ferrari",
-     "share": 0.002
+     "share": 0.001
     }
    ],
-   "meanSpearman": 0.929549999999998,
-   "sdSpearman": 0.04529795757554719,
+   "meanSpearman": 0.9266666666666642,
+   "sdSpearman": 0.04778487737367037,
    "meanPosition": {
-    "williams": 1.002,
-    "ferrari": 2.735,
-    "mclaren": 3.303,
-    "benetton": 3.08,
-    "jordan": 5.046,
-    "ligier": 6.431,
-    "sauber": 7.269,
-    "footwork": 8.127,
-    "minardi": 9.793,
-    "tyrrell": 8.424,
-    "forti": 10.79
+    "williams": 1.003,
+    "ferrari": 2.776,
+    "benetton": 3.137,
+    "mclaren": 3.214,
+    "jordan": 5.051,
+    "ligier": 6.384,
+    "sauber": 7.295,
+    "footwork": 8.088,
+    "tyrrell": 8.44,
+    "minardi": 9.818,
+    "forti": 10.794
    }
   },
   {
    "year": 1997,
    "runs": 1000,
    "realChampion": "williams",
-   "realChampionShare": 0.779,
+   "realChampionShare": 0.733,
    "realChampionRank": 1,
    "mostProbable": "williams",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "williams",
-     "share": 0.779
+     "share": 0.733
     },
     {
      "teamId": "benetton",
-     "share": 0.176
+     "share": 0.215
     },
     {
      "teamId": "ferrari",
-     "share": 0.045
+     "share": 0.052
     }
    ],
-   "meanSpearman": 0.8827030303030289,
-   "sdSpearman": 0.04212666151756149,
+   "meanSpearman": 0.8827151515151506,
+   "sdSpearman": 0.0410343482800352,
    "meanPosition": {
-    "williams": 1.269,
-    "benetton": 2.072,
-    "ferrari": 2.784,
-    "sauber": 4.365,
-    "jordan": 5.702,
-    "mclaren": 5.793,
-    "arrows": 8.176,
-    "prost": 6.115,
-    "stewart": 9.899,
-    "minardi": 10.194,
-    "tyrrell": 9.662,
-    "lola": 11.969
+    "williams": 1.319,
+    "benetton": 2.039,
+    "ferrari": 2.748,
+    "sauber": 4.371,
+    "jordan": 5.696,
+    "prost": 6.114,
+    "mclaren": 5.8,
+    "arrows": 8.188,
+    "stewart": 9.885,
+    "tyrrell": 9.654,
+    "minardi": 10.212,
+    "lola": 11.974
    }
   },
   {
    "year": 1998,
    "runs": 1000,
    "realChampion": "mclaren",
-   "realChampionShare": 0.569,
+   "realChampionShare": 0.562,
    "realChampionRank": 1,
    "mostProbable": "mclaren",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "mclaren",
-     "share": 0.569
+     "share": 0.562
     },
     {
      "teamId": "ferrari",
-     "share": 0.43
-    },
-    {
-     "teamId": "williams",
-     "share": 0.001
+     "share": 0.438
     }
    ],
-   "meanSpearman": 0.9215333333333283,
-   "sdSpearman": 0.03382493678590983,
+   "meanSpearman": 0.9198833333333265,
+   "sdSpearman": 0.03335731119575143,
    "meanPosition": {
-    "mclaren": 1.445,
-    "ferrari": 1.584,
-    "benetton": 4.187,
-    "williams": 3.067,
-    "jordan": 5.108,
-    "sauber": 5.658,
-    "arrows": 9.265,
-    "tyrrell": 8.254,
-    "minardi": 10.185,
-    "prost": 8.573,
-    "stewart": 8.674
+    "mclaren": 1.447,
+    "ferrari": 1.573,
+    "williams": 3.083,
+    "benetton": 4.148,
+    "jordan": 5.111,
+    "sauber": 5.691,
+    "tyrrell": 8.288,
+    "prost": 8.537,
+    "stewart": 8.637,
+    "arrows": 9.411,
+    "minardi": 10.074
    }
   },
   {
    "year": 1999,
    "runs": 1000,
    "realChampion": "ferrari",
-   "realChampionShare": 0.807,
+   "realChampionShare": 0.809,
    "realChampionRank": 1,
    "mostProbable": "ferrari",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "ferrari",
-     "share": 0.807
+     "share": 0.809
     },
     {
      "teamId": "mclaren",
-     "share": 0.193
+     "share": 0.191
     }
    ],
-   "meanSpearman": 0.9605818181818272,
-   "sdSpearman": 0.03000734437097514,
+   "meanSpearman": 0.9600848484848565,
+   "sdSpearman": 0.029594410690398525,
    "meanPosition": {
-    "ferrari": 1.195,
-    "mclaren": 1.82,
-    "jordan": 3.209,
-    "stewart": 4.302,
-    "williams": 5.149,
-    "benetton": 5.671,
-    "sauber": 8.657,
-    "prost": 7.19,
-    "bar": 8.314,
-    "minardi": 10.078,
-    "arrows": 10.415
+    "ferrari": 1.191,
+    "mclaren": 1.826,
+    "jordan": 3.225,
+    "stewart": 4.262,
+    "benetton": 5.682,
+    "williams": 5.166,
+    "prost": 7.174,
+    "bar": 8.374,
+    "minardi": 10.04,
+    "sauber": 8.61,
+    "arrows": 10.45
    }
   },
   {
    "year": 2000,
    "runs": 1000,
    "realChampion": "ferrari",
-   "realChampionShare": 0.494,
-   "realChampionRank": 2,
-   "mostProbable": "mclaren",
-   "realChampionMostProbable": false,
+   "realChampionShare": 0.519,
+   "realChampionRank": 1,
+   "mostProbable": "ferrari",
+   "realChampionMostProbable": true,
    "distribution": [
     {
-     "teamId": "mclaren",
-     "share": 0.506
+     "teamId": "ferrari",
+     "share": 0.519
     },
     {
-     "teamId": "ferrari",
-     "share": 0.494
+     "teamId": "mclaren",
+     "share": 0.481
     }
    ],
-   "meanSpearman": 0.8690545454545435,
-   "sdSpearman": 0.06077697984677939,
+   "meanSpearman": 0.867309090909089,
+   "sdSpearman": 0.06346439069203064,
    "meanPosition": {
-    "mclaren": 1.494,
-    "ferrari": 1.506,
-    "bar": 4.354,
-    "williams": 3.799,
-    "benetton": 4.941,
-    "jaguar": 6.303,
-    "sauber": 7.325,
-    "jordan": 6.562,
-    "prost": 10.389,
-    "arrows": 9.359,
-    "minardi": 9.968
+    "ferrari": 1.481,
+    "mclaren": 1.519,
+    "williams": 3.792,
+    "bar": 4.318,
+    "jaguar": 6.262,
+    "jordan": 6.484,
+    "benetton": 5.036,
+    "sauber": 7.363,
+    "prost": 10.377,
+    "arrows": 9.406,
+    "minardi": 9.962
    }
   },
   {
@@ -608,50 +604,54 @@
      "share": 1
     }
    ],
-   "meanSpearman": 0.9293363636363645,
-   "sdSpearman": 0.040048398279872464,
+   "meanSpearman": 0.9280727272727293,
+   "sdSpearman": 0.04297472119016149,
    "meanPosition": {
     "ferrari": 1,
-    "williams": 2.777,
-    "mclaren": 2.245,
-    "jordan": 4.767,
-    "sauber": 5.354,
-    "prost": 7.407,
-    "bar": 5.384,
-    "jaguar": 8.257,
-    "benetton": 8.162,
-    "arrows": 10.119,
-    "minardi": 10.528
+    "williams": 2.797,
+    "mclaren": 2.247,
+    "sauber": 5.368,
+    "bar": 5.347,
+    "jordan": 4.814,
+    "benetton": 8.106,
+    "prost": 7.392,
+    "jaguar": 8.26,
+    "minardi": 10.539,
+    "arrows": 10.13
    }
   },
   {
    "year": 2002,
    "runs": 1000,
    "realChampion": "ferrari",
-   "realChampionShare": 1,
+   "realChampionShare": 0.998,
    "realChampionRank": 1,
    "mostProbable": "ferrari",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "ferrari",
-     "share": 1
+     "share": 0.998
+    },
+    {
+     "teamId": "williams",
+     "share": 0.002
     }
    ],
-   "meanSpearman": 0.8991909090909076,
-   "sdSpearman": 0.0511930310580284,
+   "meanSpearman": 0.8966545454545448,
+   "sdSpearman": 0.05309486807054568,
    "meanPosition": {
-    "ferrari": 1,
-    "williams": 2.001,
-    "mclaren": 3.057,
-    "jordan": 5.677,
-    "toyota": 7.975,
-    "renault": 4.775,
-    "sauber": 4.973,
-    "jaguar": 8.89,
-    "bar": 7.927,
-    "minardi": 9.83,
-    "arrows": 9.895
+    "ferrari": 1.002,
+    "williams": 1.999,
+    "mclaren": 3.044,
+    "renault": 4.798,
+    "sauber": 4.959,
+    "jordan": 5.721,
+    "toyota": 7.917,
+    "jaguar": 8.95,
+    "bar": 7.883,
+    "minardi": 9.847,
+    "arrows": 9.88
    }
   },
   {
@@ -676,160 +676,156 @@
      "share": 0.024
     }
    ],
-   "meanSpearman": 0.8849818181818161,
-   "sdSpearman": 0.049192337192614684,
+   "meanSpearman": 0.8834303030303008,
+   "sdSpearman": 0.04971638073853242,
    "meanPosition": {
-    "ferrari": 1.272,
-    "williams": 1.924,
-    "mclaren": 2.866,
-    "renault": 3.939,
-    "toyota": 5.733,
-    "bar": 6.755,
-    "jaguar": 6.627,
-    "jordan": 8.319,
-    "sauber": 7.628,
-    "minardi": 9.937
+    "ferrari": 1.271,
+    "williams": 1.925,
+    "mclaren": 2.868,
+    "renault": 3.938,
+    "bar": 6.784,
+    "toyota": 5.748,
+    "jaguar": 6.576,
+    "sauber": 7.655,
+    "jordan": 8.31,
+    "minardi": 9.925
    }
   },
   {
    "year": 2004,
    "runs": 1000,
    "realChampion": "ferrari",
-   "realChampionShare": 0.999,
+   "realChampionShare": 1,
    "realChampionRank": 1,
    "mostProbable": "ferrari",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "ferrari",
-     "share": 0.999
-    },
-    {
-     "teamId": "bar",
-     "share": 0.001
+     "share": 1
     }
    ],
-   "meanSpearman": 0.9701333333333427,
-   "sdSpearman": 0.023542865507128124,
+   "meanSpearman": 0.9687878787878873,
+   "sdSpearman": 0.02585805975895783,
    "meanPosition": {
-    "ferrari": 1.001,
-    "bar": 2.292,
-    "renault": 3.122,
-    "williams": 4.036,
-    "mclaren": 4.823,
-    "sauber": 6.196,
-    "jaguar": 6.95,
-    "toyota": 7.598,
-    "jordan": 9.104,
-    "minardi": 9.878
+    "ferrari": 1,
+    "renault": 3.165,
+    "williams": 3.992,
+    "mclaren": 4.819,
+    "bar": 2.313,
+    "sauber": 6.197,
+    "jaguar": 6.924,
+    "toyota": 7.607,
+    "jordan": 9.095,
+    "minardi": 9.888
    }
   },
   {
    "year": 2005,
    "runs": 1000,
    "realChampion": "renault",
-   "realChampionShare": 0.818,
+   "realChampionShare": 0.829,
    "realChampionRank": 1,
    "mostProbable": "renault",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "renault",
-     "share": 0.818
+     "share": 0.829
     },
     {
      "teamId": "mclaren",
-     "share": 0.172
+     "share": 0.16
     },
     {
      "teamId": "ferrari",
-     "share": 0.005
+     "share": 0.01
     },
     {
      "teamId": "toyota",
-     "share": 0.005
+     "share": 0.001
     }
    ],
-   "meanSpearman": 0.9439878787878854,
-   "sdSpearman": 0.03412349265059735,
+   "meanSpearman": 0.9429939393939447,
+   "sdSpearman": 0.03599736876540822,
    "meanPosition": {
-    "renault": 1.205,
-    "mclaren": 2.054,
-    "ferrari": 3.178,
-    "toyota": 3.658,
-    "williams": 5.49,
-    "bar": 6.716,
-    "sauber": 6.584,
-    "red-bull": 7.171,
-    "jordan": 9.155,
-    "minardi": 9.789
+    "renault": 1.186,
+    "ferrari": 3.182,
+    "mclaren": 2.058,
+    "toyota": 3.676,
+    "williams": 5.508,
+    "sauber": 6.57,
+    "bar": 6.769,
+    "red-bull": 7.109,
+    "jordan": 9.152,
+    "minardi": 9.79
    }
   },
   {
    "year": 2006,
    "runs": 1000,
    "realChampion": "renault",
-   "realChampionShare": 0.122,
+   "realChampionShare": 0.107,
    "realChampionRank": 2,
    "mostProbable": "ferrari",
    "realChampionMostProbable": false,
    "distribution": [
     {
      "teamId": "ferrari",
-     "share": 0.878
+     "share": 0.893
     },
     {
      "teamId": "renault",
-     "share": 0.122
+     "share": 0.107
     }
    ],
-   "meanSpearman": 0.9664272727272835,
-   "sdSpearman": 0.01850819763850898,
+   "meanSpearman": 0.9653181818181926,
+   "sdSpearman": 0.018976131445555988,
    "meanPosition": {
-    "ferrari": 1.122,
-    "renault": 1.88,
-    "honda": 3.339,
-    "mclaren": 3.691,
-    "bmw-sauber": 5.307,
-    "toyota": 6.41,
-    "williams": 7.985,
-    "red-bull": 6.573,
-    "toro-rosso": 8.891,
-    "midland": 9.973,
-    "super-aguri": 10.829
+    "ferrari": 1.107,
+    "renault": 1.896,
+    "honda": 3.329,
+    "mclaren": 3.701,
+    "bmw-sauber": 5.316,
+    "toyota": 6.392,
+    "red-bull": 6.613,
+    "williams": 7.98,
+    "toro-rosso": 8.868,
+    "midland": 9.997,
+    "super-aguri": 10.801
    }
   },
   {
    "year": 2007,
    "runs": 1000,
    "realChampion": "ferrari",
-   "realChampionShare": 0.999,
+   "realChampionShare": 0.998,
    "realChampionRank": 1,
    "mostProbable": "ferrari",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "ferrari",
-     "share": 0.999
+     "share": 0.998
     },
     {
      "teamId": "bmw-sauber",
-     "share": 0.001
+     "share": 0.002
     }
    ],
-   "meanSpearman": 0.9297090909090948,
-   "sdSpearman": 0.03911418055158707,
+   "meanSpearman": 0.929721212121215,
+   "sdSpearman": 0.039838052323488464,
    "meanPosition": {
-    "ferrari": 1.001,
-    "bmw-sauber": 2.036,
-    "renault": 3.091,
-    "williams": 4.262,
-    "red-bull": 5.449,
-    "toyota": 5.681,
-    "honda": 6.929,
-    "super-aguri": 7.919,
-    "toro-rosso": 8.849,
-    "spyker": 9.783,
+    "ferrari": 1.002,
+    "bmw-sauber": 2.052,
+    "renault": 3.053,
+    "williams": 4.258,
+    "toyota": 5.68,
+    "red-bull": 5.468,
+    "honda": 6.963,
+    "super-aguri": 7.894,
+    "toro-rosso": 8.855,
+    "spyker": 9.775,
     "mclaren": 11
    }
   },
@@ -837,226 +833,226 @@
    "year": 2008,
    "runs": 1000,
    "realChampion": "ferrari",
-   "realChampionShare": 0.574,
+   "realChampionShare": 0.568,
    "realChampionRank": 1,
    "mostProbable": "ferrari",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "ferrari",
-     "share": 0.574
+     "share": 0.568
     },
     {
      "teamId": "mclaren",
-     "share": 0.326
+     "share": 0.315
     },
     {
      "teamId": "bmw-sauber",
-     "share": 0.1
+     "share": 0.117
     }
    ],
-   "meanSpearman": 0.953054545454548,
-   "sdSpearman": 0.027369779087282168,
+   "meanSpearman": 0.9537454545454578,
+   "sdSpearman": 0.02718348611057334,
    "meanPosition": {
-    "mclaren": 1.928,
-    "ferrari": 1.568,
-    "bmw-sauber": 2.504,
-    "red-bull": 5.635,
-    "toyota": 4.831,
-    "renault": 5.162,
-    "toro-rosso": 6.477,
-    "williams": 8.064,
-    "honda": 8.902,
-    "force-india": 10.059,
-    "super-aguri": 10.87
+    "ferrari": 1.571,
+    "mclaren": 1.923,
+    "bmw-sauber": 2.506,
+    "toyota": 4.851,
+    "renault": 5.137,
+    "red-bull": 5.652,
+    "toro-rosso": 6.456,
+    "williams": 8.086,
+    "honda": 8.89,
+    "force-india": 10.032,
+    "super-aguri": 10.896
    }
   },
   {
    "year": 2009,
    "runs": 1000,
    "realChampion": "brawn",
-   "realChampionShare": 0.869,
+   "realChampionShare": 0.873,
    "realChampionRank": 1,
    "mostProbable": "brawn",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "brawn",
-     "share": 0.869
+     "share": 0.873
     },
     {
      "teamId": "red-bull",
-     "share": 0.129
+     "share": 0.126
     },
     {
      "teamId": "mclaren",
-     "share": 0.002
+     "share": 0.001
     }
    ],
-   "meanSpearman": 0.9356000000000058,
-   "sdSpearman": 0.0314632877878858,
+   "meanSpearman": 0.9370303030303079,
+   "sdSpearman": 0.03174238089609038,
    "meanPosition": {
-    "brawn": 1.136,
-    "red-bull": 1.972,
-    "ferrari": 3.532,
-    "mclaren": 3.41,
-    "toyota": 5.504,
-    "renault": 6.21,
-    "bmw-sauber": 7.105,
-    "williams": 7.133,
-    "toro-rosso": 9.506,
-    "force-india": 9.492
+    "brawn": 1.132,
+    "red-bull": 1.951,
+    "ferrari": 3.579,
+    "mclaren": 3.398,
+    "toyota": 5.483,
+    "renault": 6.234,
+    "bmw-sauber": 7.057,
+    "williams": 7.171,
+    "force-india": 9.515,
+    "toro-rosso": 9.48
    }
   },
   {
    "year": 2010,
    "runs": 1000,
    "realChampion": "red-bull",
-   "realChampionShare": 0.559,
+   "realChampionShare": 0.545,
    "realChampionRank": 1,
    "mostProbable": "red-bull",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "red-bull",
-     "share": 0.559
+     "share": 0.545
     },
     {
      "teamId": "mclaren",
-     "share": 0.307
+     "share": 0.326
     },
     {
      "teamId": "ferrari",
-     "share": 0.134
+     "share": 0.129
     }
    ],
-   "meanSpearman": 0.969930069930069,
-   "sdSpearman": 0.01485172202631987,
+   "meanSpearman": 0.970517482517482,
+   "sdSpearman": 0.01555892085923046,
    "meanPosition": {
-    "mclaren": 1.962,
-    "red-bull": 1.58,
-    "ferrari": 2.493,
-    "mercedes": 4.161,
-    "renault": 4.892,
-    "williams": 6.029,
-    "force-india": 7.08,
-    "sauber": 8.325,
-    "toro-rosso": 8.517,
-    "virgin": 10.749,
-    "lotus-racing": 10.694,
-    "hrt": 11.518
+    "red-bull": 1.586,
+    "ferrari": 2.503,
+    "mclaren": 1.934,
+    "mercedes": 4.158,
+    "renault": 4.89,
+    "williams": 6.057,
+    "force-india": 7.077,
+    "toro-rosso": 8.51,
+    "hrt": 11.49,
+    "sauber": 8.318,
+    "lotus-racing": 10.695,
+    "virgin": 10.782
    }
   },
   {
    "year": 2011,
    "runs": 1000,
    "realChampion": "red-bull",
-   "realChampionShare": 0.984,
+   "realChampionShare": 0.989,
    "realChampionRank": 1,
    "mostProbable": "red-bull",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "red-bull",
-     "share": 0.984
+     "share": 0.989
     },
     {
      "teamId": "mclaren",
-     "share": 0.016
+     "share": 0.011
     }
    ],
-   "meanSpearman": 0.9789999999999994,
-   "sdSpearman": 0.012059571771310814,
+   "meanSpearman": 0.9789090909090917,
+   "sdSpearman": 0.012747749352496094,
    "meanPosition": {
-    "red-bull": 1.016,
-    "mclaren": 2.228,
-    "ferrari": 2.773,
-    "mercedes": 3.996,
-    "force-india": 5.492,
-    "renault": 5.549,
-    "toro-rosso": 8.022,
-    "sauber": 7.35,
-    "williams": 8.593,
-    "virgin": 11.096,
-    "lotus-racing": 10.325,
-    "hrt": 11.56
+    "red-bull": 1.011,
+    "mclaren": 2.231,
+    "ferrari": 2.782,
+    "mercedes": 3.99,
+    "renault": 5.506,
+    "force-india": 5.539,
+    "sauber": 7.345,
+    "toro-rosso": 7.999,
+    "williams": 8.624,
+    "lotus-racing": 10.343,
+    "virgin": 11.058,
+    "hrt": 11.572
    }
   },
   {
    "year": 2012,
    "runs": 1000,
    "realChampion": "red-bull",
-   "realChampionShare": 0.755,
+   "realChampionShare": 0.745,
    "realChampionRank": 1,
    "mostProbable": "red-bull",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "red-bull",
-     "share": 0.755
+     "share": 0.745
     },
     {
      "teamId": "ferrari",
-     "share": 0.19
+     "share": 0.188
     },
     {
      "teamId": "mclaren",
-     "share": 0.055
+     "share": 0.067
     }
    ],
-   "meanSpearman": 0.9426923076923066,
-   "sdSpearman": 0.019536388780058374,
+   "meanSpearman": 0.9421818181818175,
+   "sdSpearman": 0.020778770389273837,
    "meanPosition": {
-    "red-bull": 1.301,
-    "ferrari": 2.094,
-    "mclaren": 2.654,
-    "lotus-f1": 3.992,
-    "mercedes": 6.442,
-    "force-india": 6.369,
-    "williams": 5.613,
-    "sauber": 7.557,
-    "toro-rosso": 8.999,
-    "caterham": 10.124,
-    "marussia": 11.144,
-    "hrt": 11.711
+    "red-bull": 1.314,
+    "mclaren": 2.636,
+    "ferrari": 2.104,
+    "lotus-f1": 3.991,
+    "williams": 5.589,
+    "force-india": 6.452,
+    "sauber": 7.5,
+    "mercedes": 6.439,
+    "toro-rosso": 8.994,
+    "caterham": 10.134,
+    "marussia": 11.183,
+    "hrt": 11.664
    }
   },
   {
    "year": 2013,
    "runs": 1000,
    "realChampion": "red-bull",
-   "realChampionShare": 0.788,
+   "realChampionShare": 0.785,
    "realChampionRank": 1,
    "mostProbable": "red-bull",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "red-bull",
-     "share": 0.788
+     "share": 0.785
     },
     {
      "teamId": "mercedes",
-     "share": 0.208
+     "share": 0.212
     },
     {
      "teamId": "ferrari",
-     "share": 0.004
+     "share": 0.003
     }
    ],
-   "meanSpearman": 0.9804363636363742,
-   "sdSpearman": 0.012625648906733485,
+   "meanSpearman": 0.9808545454545555,
+   "sdSpearman": 0.011464477491866656,
    "meanPosition": {
-    "red-bull": 1.22,
-    "mercedes": 1.855,
-    "ferrari": 2.981,
-    "lotus-f1": 4.071,
-    "mclaren": 4.905,
-    "force-india": 6.843,
-    "sauber": 6.217,
-    "toro-rosso": 8.064,
-    "williams": 8.954,
-    "caterham": 10.591,
-    "marussia": 10.299
+    "red-bull": 1.225,
+    "mercedes": 1.822,
+    "ferrari": 3.007,
+    "mclaren": 4.935,
+    "lotus-f1": 4.044,
+    "sauber": 6.166,
+    "force-india": 6.885,
+    "toro-rosso": 8.049,
+    "williams": 8.978,
+    "caterham": 10.597,
+    "marussia": 10.292
    }
   },
   {
@@ -1073,20 +1069,20 @@
      "share": 1
     }
    ],
-   "meanSpearman": 0.9580272727272799,
-   "sdSpearman": 0.023210908360684287,
+   "meanSpearman": 0.9596272727272799,
+   "sdSpearman": 0.023961860995185626,
    "meanPosition": {
     "mercedes": 1,
-    "williams": 2.344,
-    "red-bull": 2.95,
-    "ferrari": 3.801,
-    "mclaren": 4.953,
-    "force-india": 5.954,
-    "toro-rosso": 7.2,
-    "lotus-f1": 8.625,
-    "caterham": 10.564,
-    "marussia": 9.936,
-    "sauber": 8.673
+    "red-bull": 2.907,
+    "ferrari": 3.8,
+    "mclaren": 4.98,
+    "williams": 2.371,
+    "force-india": 5.946,
+    "toro-rosso": 7.191,
+    "sauber": 8.723,
+    "lotus-f1": 8.599,
+    "caterham": 10.575,
+    "marussia": 9.908
    }
   },
   {
@@ -1103,86 +1099,90 @@
      "share": 1
     }
    ],
-   "meanSpearman": 0.9788090909090994,
-   "sdSpearman": 0.01689758624724158,
+   "meanSpearman": 0.9806454545454637,
+   "sdSpearman": 0.015553921899956294,
    "meanPosition": {
     "mercedes": 1,
-    "red-bull": 2.025,
-    "ferrari": 2.975,
-    "williams": 4.799,
-    "force-india": 4.22,
-    "mclaren": 6.409,
-    "toro-rosso": 6.622,
-    "haas": 8.14,
-    "renault": 9.523,
-    "sauber": 9.973,
-    "manor": 10.314
+    "red-bull": 2.019,
+    "ferrari": 2.982,
+    "force-india": 4.205,
+    "williams": 4.802,
+    "toro-rosso": 6.663,
+    "mclaren": 6.39,
+    "haas": 8.113,
+    "manor": 10.37,
+    "renault": 9.458,
+    "sauber": 9.998
    }
   },
   {
    "year": 2018,
    "runs": 1000,
    "realChampion": "mercedes",
-   "realChampionShare": 0.849,
+   "realChampionShare": 0.838,
    "realChampionRank": 1,
    "mostProbable": "mercedes",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "mercedes",
-     "share": 0.849
+     "share": 0.838
     },
     {
      "teamId": "ferrari",
-     "share": 0.151
+     "share": 0.162
     }
    ],
-   "meanSpearman": 0.9191515151515159,
-   "sdSpearman": 0.03490275908778506,
+   "meanSpearman": 0.9193696969696983,
+   "sdSpearman": 0.035233645630846834,
    "meanPosition": {
-    "mercedes": 1.151,
-    "ferrari": 1.849,
+    "mercedes": 1.162,
+    "ferrari": 1.838,
     "red-bull": 3,
-    "force-india": 5.279,
-    "haas": 4.967,
-    "renault": 4.811,
-    "sauber": 7.07,
-    "mclaren": 8.316,
-    "toro-rosso": 8.577,
-    "williams": 9.98
+    "renault": 4.79,
+    "force-india": 5.288,
+    "haas": 4.98,
+    "toro-rosso": 8.564,
+    "mclaren": 8.32,
+    "sauber": 7.071,
+    "williams": 9.987
    }
   },
   {
    "year": 2019,
    "runs": 1000,
    "realChampion": "mercedes",
-   "realChampionShare": 0.985,
+   "realChampionShare": 0.98,
    "realChampionRank": 1,
    "mostProbable": "mercedes",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "mercedes",
-     "share": 0.985
+     "share": 0.98
     },
     {
      "teamId": "ferrari",
-     "share": 0.015
+     "share": 0.019
+    },
+    {
+     "teamId": "red-bull",
+     "share": 0.001
     }
    ],
-   "meanSpearman": 0.9732484848484941,
-   "sdSpearman": 0.022792026336571583,
+   "meanSpearman": 0.9733333333333428,
+   "sdSpearman": 0.024254554553036985,
    "meanPosition": {
-    "mercedes": 1.015,
-    "ferrari": 2.183,
-    "red-bull": 2.802,
-    "mclaren": 4.109,
-    "renault": 5.503,
-    "racing-point": 7.015,
-    "alfa-romeo": 7.667,
-    "toro-rosso": 5.913,
-    "haas": 8.794,
-    "williams": 9.999
+    "mercedes": 1.02,
+    "red-bull": 2.806,
+    "ferrari": 2.174,
+    "mclaren": 4.115,
+    "toro-rosso": 5.927,
+    "renault": 5.47,
+    "alfa-romeo": 7.631,
+    "racing-point": 7.057,
+    "haas": 8.805,
+    "williams": 9.995
    }
   },
   {
@@ -1199,52 +1199,52 @@
      "share": 1
     }
    ],
-   "meanSpearman": 0.9463515151515248,
-   "sdSpearman": 0.02705911633893968,
+   "meanSpearman": 0.9443515151515236,
+   "sdSpearman": 0.028102120201688917,
    "meanPosition": {
     "mercedes": 1,
-    "red-bull": 2.002,
-    "racing-point": 3.407,
-    "mclaren": 3.82,
-    "ferrari": 5.536,
-    "renault": 5.57,
-    "alphatauri": 6.665,
-    "williams": 8.607,
-    "alfa-romeo": 8.846,
-    "haas": 9.547
+    "red-bull": 2.007,
+    "racing-point": 3.398,
+    "mclaren": 3.833,
+    "renault": 5.593,
+    "ferrari": 5.512,
+    "alphatauri": 6.657,
+    "haas": 9.536,
+    "williams": 8.566,
+    "alfa-romeo": 8.898
    }
   },
   {
    "year": 2021,
    "runs": 1000,
    "realChampion": "mercedes",
-   "realChampionShare": 0.86,
+   "realChampionShare": 0.866,
    "realChampionRank": 1,
    "mostProbable": "mercedes",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "mercedes",
-     "share": 0.86
+     "share": 0.866
     },
     {
      "teamId": "red-bull",
-     "share": 0.14
+     "share": 0.134
     }
    ],
-   "meanSpearman": 0.969987878787892,
-   "sdSpearman": 0.01725922471256508,
+   "meanSpearman": 0.9709454545454659,
+   "sdSpearman": 0.016739996470837272,
    "meanPosition": {
-    "mercedes": 1.14,
-    "red-bull": 1.86,
-    "ferrari": 3.351,
-    "mclaren": 3.653,
-    "alphatauri": 5.035,
-    "alpine": 6.039,
-    "aston-martin": 7.416,
-    "alfa-romeo": 8.672,
-    "williams": 7.853,
-    "haas": 9.981
+    "mercedes": 1.134,
+    "red-bull": 1.866,
+    "mclaren": 3.664,
+    "ferrari": 3.339,
+    "alphatauri": 5.038,
+    "alpine": 6.023,
+    "williams": 7.872,
+    "aston-martin": 7.409,
+    "alfa-romeo": 8.668,
+    "haas": 9.987
    }
   },
   {
@@ -1265,19 +1265,19 @@
      "share": 0.039
     }
    ],
-   "meanSpearman": 0.9391757575757619,
-   "sdSpearman": 0.03775398081505132,
+   "meanSpearman": 0.9377333333333369,
+   "sdSpearman": 0.035943071045012036,
    "meanPosition": {
     "red-bull": 1.039,
     "ferrari": 1.978,
     "mercedes": 2.983,
-    "mclaren": 4.29,
+    "mclaren": 4.287,
     "alpine": 4.713,
-    "alfa-romeo": 6.774,
-    "haas": 8.661,
-    "alphatauri": 7.469,
-    "aston-martin": 7.449,
-    "williams": 9.644
+    "aston-martin": 7.444,
+    "alfa-romeo": 6.823,
+    "alphatauri": 7.4,
+    "williams": 9.661,
+    "haas": 8.672
    }
   },
   {
@@ -1294,56 +1294,56 @@
      "share": 1
     }
    ],
-   "meanSpearman": 0.9419878787878856,
-   "sdSpearman": 0.0296665130009803,
+   "meanSpearman": 0.9407636363636412,
+   "sdSpearman": 0.02907065704907117,
    "meanPosition": {
     "red-bull": 1,
-    "ferrari": 2.016,
-    "mercedes": 3.127,
-    "mclaren": 3.886,
-    "aston-martin": 4.975,
-    "alpine": 6.034,
-    "williams": 7.519,
-    "haas": 8.212,
-    "alphatauri": 8.543,
-    "alfa-romeo": 9.688
+    "ferrari": 2.022,
+    "mercedes": 3.125,
+    "mclaren": 3.883,
+    "aston-martin": 4.974,
+    "alpine": 6.021,
+    "williams": 7.595,
+    "alphatauri": 8.496,
+    "haas": 8.18,
+    "alfa-romeo": 9.704
    }
   },
   {
    "year": 2024,
    "runs": 1000,
    "realChampion": "mclaren",
-   "realChampionShare": 0.883,
+   "realChampionShare": 0.914,
    "realChampionRank": 1,
    "mostProbable": "mclaren",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "mclaren",
-     "share": 0.883
+     "share": 0.914
     },
     {
      "teamId": "red-bull",
-     "share": 0.086
+     "share": 0.067
     },
     {
      "teamId": "ferrari",
-     "share": 0.031
+     "share": 0.019
     }
    ],
-   "meanSpearman": 0.9349333333333392,
-   "sdSpearman": 0.029046224060417708,
+   "meanSpearman": 0.9350545454545485,
+   "sdSpearman": 0.029789283547445436,
    "meanPosition": {
-    "mclaren": 1.127,
-    "ferrari": 2.628,
-    "red-bull": 2.266,
-    "mercedes": 3.979,
-    "aston-martin": 5.041,
-    "haas": 6.618,
-    "rb": 6.664,
-    "williams": 8.682,
-    "alpine": 8.099,
-    "kick-sauber": 9.896
+    "mclaren": 1.093,
+    "ferrari": 2.639,
+    "red-bull": 2.288,
+    "mercedes": 3.98,
+    "aston-martin": 5.054,
+    "haas": 6.575,
+    "rb": 6.688,
+    "williams": 8.662,
+    "alpine": 8.12,
+    "kick-sauber": 9.901
    }
   },
   {
@@ -1360,57 +1360,53 @@
      "share": 1
     }
    ],
-   "meanSpearman": 0.9623878787878916,
-   "sdSpearman": 0.020272480636949527,
+   "meanSpearman": 0.9626424242424362,
+   "sdSpearman": 0.021927499030772065,
    "meanPosition": {
     "mclaren": 1,
-    "red-bull": 2.1,
-    "mercedes": 3.036,
-    "ferrari": 3.864,
-    "williams": 5.503,
-    "aston-martin": 6.802,
-    "racing-bulls": 5.819,
-    "alpine": 9.288,
-    "haas": 8.146,
-    "kick-sauber": 9.442
+    "red-bull": 2.093,
+    "mercedes": 3.05,
+    "ferrari": 3.857,
+    "williams": 5.483,
+    "aston-martin": 6.845,
+    "racing-bulls": 5.829,
+    "haas": 8.072,
+    "alpine": 9.292,
+    "kick-sauber": 9.479
    }
   },
   {
    "year": 2026,
    "runs": 1000,
    "realChampion": "mercedes",
-   "realChampionShare": 0.932,
+   "realChampionShare": 0.922,
    "realChampionRank": 1,
    "mostProbable": "mercedes",
    "realChampionMostProbable": true,
    "distribution": [
     {
      "teamId": "mercedes",
-     "share": 0.932
+     "share": 0.922
     },
     {
      "teamId": "ferrari",
-     "share": 0.067
-    },
-    {
-     "teamId": "red-bull",
-     "share": 0.001
+     "share": 0.078
     }
    ],
-   "meanSpearman": 0.976018181818193,
-   "sdSpearman": 0.013567045584168614,
+   "meanSpearman": 0.9754636363636472,
+   "sdSpearman": 0.014038859245243139,
    "meanPosition": {
-    "mercedes": 1.068,
-    "ferrari": 2.029,
-    "mclaren": 3.453,
-    "red-bull": 3.45,
-    "racing-bulls": 5.193,
-    "alpine": 5.903,
-    "audi": 7.012,
-    "haas": 8,
-    "williams": 9.026,
-    "aston-martin": 10.165,
-    "cadillac": 10.701
+    "mercedes": 1.079,
+    "ferrari": 1.998,
+    "red-bull": 3.443,
+    "mclaren": 3.48,
+    "racing-bulls": 5.192,
+    "alpine": 5.905,
+    "audi": 7.022,
+    "haas": 8.044,
+    "aston-martin": 10.16,
+    "williams": 8.972,
+    "cadillac": 10.705
    }
   }
  ]

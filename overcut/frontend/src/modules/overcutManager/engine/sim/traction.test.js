@@ -299,13 +299,23 @@ describe("RF-SIM-05 · deploy against harvest on the power (Bahrain 2024, lone c
       car.ersMode = mode;
     });
     const sim = state._sim;
+    const { M } = sim.tables;
     const time = { full: 0, off: 0 };
     while (!state.finished && sim.laps[0] < 3) {
+      const lap = sim.laps[0];
+      const from = sim.tau[0] - Math.floor(sim.tau[0]);
       stepOnce(state);
-      if (sim.laps[0] < 1) continue;
-      const cell = Math.min(sim.tables.M - 1, ((sim.tau[0] - Math.floor(sim.tau[0])) * sim.tables.M) | 0);
-      if (sim.fullBin[cell] === 1) time.full += sim.dt;
-      else time.off += sim.dt;
+      if (lap < 1 || sim.laps[0] !== lap) continue;
+      // The step's 0.25 s shared over the time bins it crossed, by the share of its advance in each (a step crosses
+      // ~5 bins; sampling only the bin it ends in puts ±0.25 s on every switch between power and corner).
+      const to = sim.tau[0] - Math.floor(sim.tau[0]);
+      if (!(to > from)) continue;
+      for (let j = (from * M) | 0; j <= Math.min(M - 1, (to * M) | 0); j += 1) {
+        const share = (Math.min(to, (j + 1) / M) - Math.max(from, j / M)) / (to - from);
+        if (share <= 0) continue;
+        if (sim.fullBin[j] === 1) time.full += sim.dt * share;
+        else time.off += sim.dt * share;
+      }
     }
     return { ...time, battery: state.cars[0].battery, soc: sim.en.soc[0] };
   };
@@ -372,8 +382,9 @@ describe("ERS-4 · 2026 overtake mode only on the power (the 2026 season's first
     while (!state.finished && sim.laps[1] < 2) {
       const cell = Math.min(sim.tables.M - 1, ((sim.tau[1] - Math.floor(sim.tau[1])) * sim.tables.M) | 0);
       stepOnce(state);
-      // Only the steps the mode was live on, inside a lap (the line moves the ledger by the lap model's own amount).
-      if (sim.laps[1] === lap && car.overtakeActive && !state.safetyCar) {
+      // Only the steps the mode was live on, inside a lap (the line moves the ledger by the lap model's own amount):
+      // overtakeArmed is the mode live (within the gap, charged, on the lead lap); overtakeActive only its deployment.
+      if (sim.laps[1] === lap && car.overtakeArmed && !state.safetyCar) {
         const used = before - car.battery;
         if (sim.fullBin[cell] === 1) {
           drain.full += used;

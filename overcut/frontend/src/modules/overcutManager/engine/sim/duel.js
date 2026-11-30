@@ -216,7 +216,28 @@ export const duelGeometrySetup = (n) => ({
   rePassUntil: new Float64Array(n * n),
   // SIM-C3 (VIEW-09): the pass of each attacker waiting to be made on the road before it is told (passTellStep).
   passPending: new Array(n).fill(null),
+  // SIM-C3 (VIEW-09): the confirmedAt of the last pass told of `i` on `j` (passConfirmAt[i·n+j]), until it is reached.
+  passConfirmAt: new Float64Array(n * n),
 });
+
+/**
+ * SIM-C3 (VIEW-09, F1M24-CHINA §3.1 «0 pases invertidos tras confirmedAt»): tell the pass `event` of `a` on `b`. If `b`'s
+ * own pass on `a` is told and its timing line not reached yet, this pass undoes it before any timing point shows it
+ * (`undoes: true`: the view drops that pass, components/hudBanners.js, as the timing loops OpenF1's positions come from
+ * would show no change). It is still a pass, with its own confirmedAt; a switchback (the answer at the corner's exit)
+ * already says so.
+ */
+const tellPass = (state, a, b, event) => {
+  const sim = state._sim;
+  const at = sim.passConfirmAt;
+  if (at && b >= 0 && event.type === "pass") {
+    const n = sim.n;
+    if (!event.switchback && at[b * n + a] > sim.clock) event.undoes = true;
+    at[b * n + a] = 0;
+    if (Number.isFinite(event.confirmedAt)) at[a * n + b] = event.confirmedAt;
+  }
+  pushEvent(state, sim.laps[a] + 1, event);
+};
 
 /**
  * SIM-C3 (GS-05 / VIEW-09, race-sim.json duel.rePass): `b` has just been passed by `a` - it holds off `a` for
@@ -550,7 +571,7 @@ const finishStraight = (state, a, completed) => {
     sim.spEvent[a] = null;
   } else if (event) {
     const zone = sim.tables.attacks[z];
-    pushEvent(state, sim.laps[a] + 1, {
+    tellPass(state, a, b, {
       ...event,
       // straight: made on the straight (true) or carried on into the braking zone (false).
       straight: completed,
@@ -954,7 +975,7 @@ export const startPass = (state, a, b, sign, extra = {}) => {
     }
     // SIM-4 (§1.7): the timing line after the corner confirms the pass.
     if (type === "pass" && sim.timingTau) event.confirmedAt = confirmTimeOf(sim, a, extra.exitTau ?? sim.tau[a]);
-    pushEvent(state, sim.laps[a] + 1, event);
+    tellPass(state, a, b, event);
   }
 };
 
@@ -987,7 +1008,7 @@ export const passTellStep = (state) => {
       const from = exit !== null && fracOf(exit - fracOf(sim.tau[a])) < 0.5 ? exit : sim.tau[a];
       event.confirmedAt = confirmTimeOf(sim, a, from);
     }
-    pushEvent(state, sim.laps[a] + 1, event);
+    tellPass(state, a, b, event);
   }
 };
 
