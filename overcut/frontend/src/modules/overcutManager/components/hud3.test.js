@@ -64,6 +64,17 @@ describe("HUD-3 · event banners (event-banners)", () => {
     expect(plain.at).toBe(300);
   });
 
+  it("a pass undone before its timing line (the engine's `undoes`) earns no banner; the pass that undid it does (VIEW-09)", () => {
+    const events = [
+      { type: "pass", carId: "a", otherId: "b", lap: 4, at: 300, confirmedAt: 324 },
+      { type: "pass", carId: "b", otherId: "a", lap: 4, at: 318, confirmedAt: 324.2, undoes: true },
+    ];
+    expect(eventBanners({ events, positions, isUser }).map((banner) => [banner.carId, banner.at])).toEqual([["b", 324.2]]);
+    // Undone after its timing line: both were shown at the line.
+    const late = [events[0], { ...events[1], at: 330, confirmedAt: 340 }];
+    expect(eventBanners({ events: late, positions, isUser }).map((banner) => banner.carId)).toEqual(["a", "b"]);
+  });
+
   it("scope: passes at the back only when one of your cars is in them; race control for everybody", () => {
     const events = [
       { type: "pass", carId: "d", otherId: "c", lap: 5, at: 10 },

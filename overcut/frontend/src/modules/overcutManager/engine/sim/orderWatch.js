@@ -107,7 +107,8 @@ export const watchOrder = ({ seed, year = 2024, teamId = "ferrari", circuit = nu
       if (b !== undefined && event.type === "contact") carHit[b] = 1;
       // VIEW-09: a pass told with its confirmation time, to check then; a switchback answers the pass it undoes.
       if (event.type === "pass" && b !== undefined) {
-        if (event.switchback) {
+        // ... and a pass told before the timing line of the other's pass on it (`undoes`) answers that pass too.
+        if (event.switchback || event.undoes) {
           for (let k = confirm.length - 1; k >= 0; k -= 1) if (confirm[k].a === b && confirm[k].b === a) confirm.splice(k, 1);
         }
         if (!event.switchback && Number.isFinite(event.confirmedAt)) confirm.push({ a, b, at: event.confirmedAt });

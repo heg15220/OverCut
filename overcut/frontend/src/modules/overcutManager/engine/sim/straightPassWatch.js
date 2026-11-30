@@ -54,8 +54,9 @@ export const watchPasses = ({ seed, year = 2024, teamId = "ferrari", circuit = "
     const events = state.events;
     for (; read < events.length; read += 1) {
       const event = events[read];
-      if (event.type === "pass" && event.switchback) {
-        // The passed car took the place back: the pass it answered is no longer this check's.
+      if (event.type === "pass" && (event.switchback || event.undoes)) {
+        // The passed car took the place back (at the exit, or before the timing line, `undoes`): the pass it answered is
+        // no longer this check's.
         for (let k = pending.length - 1; k >= 0; k -= 1) if (pending[k].a === id.get(event.otherId) && pending[k].b === id.get(event.carId)) pending.splice(k, 1);
       }
       if (event.type === "pass" && !event.switchback && Number.isFinite(event.confirmedAt)) pending.push({ a: id.get(event.carId), b: id.get(event.otherId), at: event.confirmedAt, straight: Boolean(event.straight) });

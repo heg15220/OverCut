@@ -282,6 +282,9 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     sprayH: new Float64Array(n),
     // Speed on the road this step (m/s), for the view and the tests (SIM-FISICA §3.7).
     v: new Float64Array(n),
+    // RF-SIM-04 (powertrain.js coastPlan): 1 when last step's place was cut below the car's free one by the traffic,
+    // the safety car, the red flag's grid or the box gate (shapeDrive reads it where a lift-and-coast zone starts).
+    heldStep: new Uint8Array(n),
     lapStart: new Float64Array(n),
     active: new Uint8Array(n),
     inPit: new Uint8Array(n),
@@ -1351,6 +1354,7 @@ const advance = (state, i) => {
   // where the gate put it (lateral.js gateBoxes), not where its time share maps back.
   let P1 = laps + dAt(tables, tau1);
   if (P1 < sim.P0[i]) P1 = sim.P0[i];
+  const Pfree = P1;
 
   // Nobody drives through the car in front (unless passing it or lapping it).
   if (a >= 0 && sim.inPit[i] === 0) {
@@ -1361,12 +1365,28 @@ const advance = (state, i) => {
       // SIM-5 (art. 55.13): a lapped car let through passes the cars on the lead lap.
       unlapExempt(sim, i);
     // SIM-C3 (GS-05, orderWatch.js): passing the car ahead lets it through that car only - not, in the same step,
-    // through the next one too (a second place gained with no duel of its own).
+    // through the next one too (a second place gained with no duel of its own). The same for lapping it: a car let
+    // through a lapped car (or a lapped car let by the one lapping it) is not let through a car on its own lap
+    // running just past it (Bahrain 2024 gs5-25: Perez lapping Albon went through Piastri, side by side with Albon,
+    // with no duel between them).
     const a2 = sim.ahead[a];
-    if (exempt && sim.duelOther[i] === a && a2 >= 0 && a2 !== i && sim.duelOther[i] !== a2 && !unlapExempt(sim, i) && Math.abs(sim.P[a2] - sim.P0[i]) < 0.5) {
+    if (exempt && a2 >= 0 && a2 !== i && sim.duelOther[i] !== a2 && !unlapExempt(sim, i) && Math.abs(sim.P[a2] - sim.P0[i]) < 0.5) {
       const limit2 = sim.P0[i] + frac(sim.P[a2] - sim.P0[i]) - balance.traffic.minGapMetres / tables.length;
       if (P1 > limit2) {
         P1 = Math.max(sim.P0[i], limit2);
+        tau1 = tauAtD(tables, P1 - laps);
+        if (tau1 < tau0) tau1 = tau0;
+        sim.lapFlags[i] |= 8;
+      }
+    }
+    // SIM-C3 (GS-05, orderWatch.js): a car giving way (YIELDING) is let into the box of the car passing it - alongside,
+    // nose to nose - but never back past it while it gives way: its answer is the switchback at the exit (SIM-8) or a
+    // new attempt. Held by the car ahead of the pair, the passer was retaken on the road by the car it was passing and
+    // then passed it again, three changes of place in one move (Bahrain 2024 gs5-10, Sainz on Bottas at T1).
+    if (exempt && sim.duelOther[i] === a && sim.duelRole[i] === ROLE.YIELDING) {
+      const limit = sim.P0[i] + frac(sim.P[a] - sim.P0[i]);
+      if (P1 > limit) {
+        P1 = Math.max(sim.P0[i], limit);
         tau1 = tauAtD(tables, P1 - laps);
         if (tau1 < tau0) tau1 = tau0;
         sim.lapFlags[i] |= 8;
@@ -1435,6 +1455,7 @@ const advance = (state, i) => {
       sim.lapFlags[i] |= 8;
     }
   }
+  sim.heldStep[i] = P1 < Pfree ? 1 : 0;
   sim.v[i] = ((P1 - sim.P0[i]) * tables.length) / dt;
   sim.P[i] = P1;
   sim.tau[i] = tau1;
@@ -1495,7 +1516,13 @@ const shapeDrive = (state, i, cell, rate, mult, sc) => {
   if (zone > 0 && !capped) {
     if (drive.coastZone[i] !== zone) {
       drive.coastZone[i] = zone;
-      drive.vCoast[i] = sim.v[i] > 0 ? sim.v[i] : vFree;
+      // The lift is made at the car's own trace speed (coastPlan: "lift at the trace's speed there"). A car that
+      // reaches the zone held below it - nose to tail behind a slower car, cut by the box gate - does not coast down
+      // from the speed it was held to: coasting from 30 m/s on a lift zone planned from 85 took it to the 1 m/s floor
+      // and kept it there for the rest of the zone (SIM-C3 GS-05, Bahrain 2024 gs5-25: a train crawled at 1 m/s for
+      // 40 s in green, and the order changed through it with no duel). The car behind it stays held by the traffic.
+      const from = sim.v[i] > 0 ? sim.v[i] : vFree;
+      drive.vCoast[i] = sim.heldStep[i] && vFree > from ? vFree : from;
       drive.allowance[i] += sim.coast.zones[zone - 1].loss;
     }
     const vc = drive.vCoast[i] - coastDecel(pt, drive.vCoast[i], drive.rpm[i]) * dt;

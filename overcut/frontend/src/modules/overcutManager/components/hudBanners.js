@@ -64,9 +64,24 @@ const EVENT_KINDS = { pass: "pass", mistake: "mistake", contact: "contact", inve
  */
 export const eventBanners = ({ events = [], timeOf = (event) => event.at ?? 0, positions = {}, isUser = () => false, hud = HUD } = {}) => {
   const out = [];
+  // SIM-C3 (VIEW-09): a pass the other car undid before its timing line (the engine's `undoes`, engine/sim/duel.js
+  // tellPass) never reached a timing point, so it earns no banner; the pass that undid it does.
+  const undoneAt = new Map();
+  events.forEach((event) => {
+    if (event.type !== "pass" || !event.undoes) return;
+    const key = `${event.otherId}>${event.carId}`;
+    if (!undoneAt.has(key)) undoneAt.set(key, []);
+    undoneAt.get(key).push(timeOf(event));
+  });
+  const undone = (event) => {
+    const times = Number.isFinite(event.confirmedAt) ? undoneAt.get(`${event.carId}>${event.otherId}`) : null;
+    const from = timeOf(event);
+    return Boolean(times && times.some((at) => at >= from && at <= event.confirmedAt));
+  };
   events.forEach((event) => {
     const kind = EVENT_KINDS[event.type];
     if (!kind || !bannerOn(kind, hud)) return;
+    if (kind === "pass" && undone(event)) return;
     const spec = kindSpec(kind, hud);
     if (kind === "mistake" && Array.isArray(spec.kinds) && !spec.kinds.includes(event.kind)) return;
     if (!inScope(kind, event, positions, isUser, hud)) return;
