@@ -73,59 +73,132 @@
           "finish": "gloss",
           "layers": [
             {
-              "type": "halo",
-              "color": "#1E3C96",
+              "type": "split",
+              "color": "#1F50B8",
+              "zone": "all",
+              "params": {
+                "position": 0.42,
+                "angle": -120
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFFFFF",
               "zone": "front",
               "params": {
-                "width": 0.06
+                "position": 0.85,
+                "width": 0.3
               }
             },
             {
-              "type": "panel",
-              "color": "#1E3C96",
-              "zone": "rear",
-              "params": {
-                "u": 0.5,
-                "position": 0.45,
-                "width": 0.4,
-                "length": 0.25
-              }
-            },
-            {
-              "type": "crown",
-              "color": "#1E3C96",
+              "type": "split",
+              "color": "#1F50B8",
               "zone": "crown",
               "params": {
-                "position": 0.8,
-                "size": 0.3
+                "position": 0.55,
+                "angle": 90
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.66,
+                "width": 0.1,
+                "length": 0.4,
+                "u": 0.1,
+                "angle": -5
               }
             },
             {
               "type": "stripe",
               "color": "#D7101B",
+              "zone": "all",
+              "params": {
+                "position": 0.7,
+                "width": 0.022,
+                "length": 0.4,
+                "u": 0.1,
+                "angle": -5
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1F50B8",
+              "zone": "all",
+              "params": {
+                "position": 0.665,
+                "width": 0.022,
+                "length": 0.36,
+                "u": 0.14,
+                "angle": -5
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "all",
+              "params": {
+                "position": 0.15,
+                "width": 0.022
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1F50B8",
+              "zone": "all",
+              "params": {
+                "position": 0.085,
+                "width": 0.025
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1F50B8",
               "zone": "side",
               "params": {
-                "position": 0.36,
-                "width": 0.025,
-                "length": 0.45,
-                "mirror": true
+                "position": 0.03,
+                "width": 0.05,
+                "length": 0.12,
+                "u": 0.3
               }
             },
             {
               "type": "text",
-              "color": "#1E3C96",
+              "color": "#2A2D3C",
               "zone": "side",
               "params": {
                 "position": 0.3,
-                "size": 0.05,
-                "mirror": true,
+                "size": 0.085,
                 "value": "PROST"
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#D7101B",
+              "zone": "top",
+              "params": {
+                "u": 0.0,
+                "position": 0.93,
+                "size": 0.08
               }
             }
           ],
+          "visorStrip": "#FFFFFF",
           "visorTint": "clear",
-          "notes": "Etapa Renault: más azul, sobre todo en la nuca y en medio casquete superior (un medio disco en vez del disco completo). La extensión exacta del medio disco se modela como casquete; el render no distingue la mitad trasera. Rango 1981-1983 inferido por el equipo.",
+          "notes": "Etapa Renault: blanco con el frente, la mentonera y el contorno de la visera en azul Renault; mitad trasera del casquete azul que forma una punta hacia el frente vista desde arriba; filete rojo y filete azul que bajan en diagonal desde lo alto del frente hacia la nuca, y filetes rojo, blanco y azul por el borde inferior. Apellido grande en gris oscuro en el costado (1981: PROST; la réplica de 1983 lleva ALAIN PROST más pequeño, misma composición). Franja de visera blanca sin texto. Se omiten los logos de patrocinadores del casquete, la visera, el costado y la mentonera; la pajarita roja del cénit es un elemento del diseño sin texto y se aproxima con un panel rojo. 1982 sin réplica: se da por igual a 1981 y 1983.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/alain-prost-1981-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
+            {
+              "url": "https://www.allracinghelmets.com/products/alain-prost-1983-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
             {
               "url": "https://en.wikipedia.org/wiki/Alain_Prost",
               "kind": "text",
@@ -148,61 +221,293 @@
           "finish": "gloss",
           "layers": [
             {
-              "type": "halo",
-              "color": "#1E3C96",
-              "zone": "front",
+              "type": "split",
+              "color": "#1E2A78",
+              "zone": "all",
               "params": {
-                "width": 0.05
+                "position": 0.37,
+                "angle": -125
               }
             },
             {
               "type": "stripe",
-              "color": "#1E3C96",
+              "color": "#1E2A78",
               "zone": "side",
               "params": {
-                "position": 0.4,
-                "width": 0.05,
-                "length": 0.4,
-                "mirror": true
+                "position": 0.6,
+                "width": 0.2,
+                "length": 0.1,
+                "u": 0.08
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1E2A78",
+              "zone": "side",
+              "params": {
+                "position": 0.51,
+                "width": 0.065,
+                "length": 0.24,
+                "u": 0.08
               }
             },
             {
               "type": "band",
               "color": "#FFFFFF",
-              "color2": "#D7101B",
-              "zone": "visor-rim",
+              "zone": "front",
               "params": {
-                "position": 0.66,
-                "width": 0.05,
-                "mirror": true
+                "position": 0.86,
+                "width": 0.3
+              }
+            },
+            {
+              "type": "split",
+              "color": "#1E2A78",
+              "zone": "crown",
+              "params": {
+                "position": 0.5,
+                "angle": 90
               }
             },
             {
               "type": "panel",
-              "color": "#1E3C96",
-              "zone": "rear",
+              "color": "#1E2A78",
+              "zone": "top",
               "params": {
                 "u": 0.5,
-                "position": 0.7,
-                "width": 0.25,
-                "length": 0.25
+                "position": 0.97,
+                "size": 0.18
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.59,
+                "width": 0.04,
+                "length": 0.25,
+                "u": 0.25
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1E2A78",
+              "zone": "all",
+              "params": {
+                "position": 0.04,
+                "width": 0.08,
+                "length": 0.2,
+                "u": 0.3
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "all",
+              "params": {
+                "position": 0.17,
+                "width": 0.02,
+                "length": 0.24,
+                "u": 0.26
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "front",
+              "color2": "#D7101B",
+              "params": {
+                "position": 0.655,
+                "width": 0.03
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "all",
+              "params": {
+                "position": 0.655,
+                "width": 0.014,
+                "length": 0.25,
+                "u": 0.25
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1E2A78",
+              "zone": "all",
+              "params": {
+                "position": 0.625,
+                "width": 0.016,
+                "length": 0.17,
+                "u": 0.33
               }
             },
             {
               "type": "text",
-              "color": "#1E3C96",
+              "color": "#111111",
               "zone": "side",
               "params": {
-                "position": 0.28,
+                "position": 0.3,
+                "size": 0.045,
+                "value": "ALAIN PROST",
+                "u": 0.3
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "smoke",
+          "notes": "Vuelta a McLaren: nace el diseño en P en azul marino. Frente y mentonera azules con el borde trasero en diagonal, bloque azul sobre la visera con un brazo horizontal hacia atrás que deja una P blanca en el costado, nuca baja azul con filete rojo encima que pasa bajo el nombre, mitad trasera del casquete azul con punta hacia delante en el cénit y filetes azul y rojo bajo ella. Filetes rojos y blancos sobre la visera. Visera oscura en la réplica. Logos omitidos (óvalo del cénit, bloques del costado y de la mentonera). Nombre en negro.",
+          "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/alain-prost-1984-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
+            {
+              "url": "https://en.wikipedia.org/wiki/Alain_Prost",
+              "kind": "text",
+              "what": "Casco con los colores de la bandera francesa y el nombre en el costado; al principio blanco con azul alrededor de la visera; en Renault más azul detrás; en 1985 azul alrededor de la visera y franja lateral azul en forma de P, aro blanco con filetes rojos arriba y mitad trasera azul; lo mantuvo en Ferrari y Williams."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/09/08/cascos-historicos-alain-prost/",
+              "kind": "text",
+              "what": "Debut en McLaren: blanco con detalles azules en la visera y línea roja con el apellido; Renault: más azul detrás y medio disco azul arriba; 1984: banda blanca entre dos filetes rojos sobre la visera; 1985: azul en el frente; 1993: aro azul con hueco blanco arriba (patrocinador)."
+            }
+          ],
+          "confidence": "S",
+          "fallback": false
+        },
+        {
+          "id": "alain-prost-4",
+          "from": 1985,
+          "to": 1986,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "split",
+              "color": "#3A84CC",
+              "zone": "all",
+              "params": {
+                "position": 0.37,
+                "angle": -125
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#3A84CC",
+              "zone": "side",
+              "params": {
+                "position": 0.6,
+                "width": 0.2,
+                "length": 0.1,
+                "u": 0.08
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#3A84CC",
+              "zone": "side",
+              "params": {
+                "position": 0.51,
+                "width": 0.065,
+                "length": 0.24,
+                "u": 0.08
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "front",
+              "params": {
+                "position": 0.86,
+                "width": 0.3
+              }
+            },
+            {
+              "type": "split",
+              "color": "#3A84CC",
+              "zone": "crown",
+              "params": {
+                "position": 0.5,
+                "angle": 90
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#3A84CC",
+              "zone": "top",
+              "params": {
+                "u": 0.5,
+                "position": 0.97,
+                "size": 0.18
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.59,
+                "width": 0.04,
+                "length": 0.25,
+                "u": 0.25
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "all",
+              "params": {
+                "position": 0.17,
+                "width": 0.02,
+                "length": 0.24,
+                "u": 0.26
+              }
+            },
+            {
+              "type": "ring",
+              "color": "#FFFFFF",
+              "zone": "crown",
+              "color2": "#D7101B",
+              "params": {
+                "position": 0.66,
+                "width": 0.08
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#3A84CC",
+              "zone": "all",
+              "params": {
+                "position": 0.59,
+                "width": 0.016,
+                "length": 0.16,
+                "u": 0.34
+              }
+            },
+            {
+              "type": "text",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.3,
                 "size": 0.05,
-                "mirror": true,
                 "value": "ALAIN PROST"
               }
             }
           ],
+          "visorStrip": "#2E6FC0",
           "visorTint": "clear",
-          "notes": "Vuelta a McLaren: vuelve la línea lateral azul unida al frente, que deja un área blanca con forma de P; banda blanca perfilada por dos filetes rojos justo encima de la visera; nombre y apellido en letra más pequeña.",
+          "notes": "McLaren 1985: el diseño en P en azul claro. Frente, mentonera y contorno de la visera azules con borde diagonal, brazo horizontal hacia atrás, aro blanco con filetes rojos alrededor del casquete (lleva el patrocinador, omitido), mitad trasera del casquete azul con punta hacia delante, filete azul bajo el aro en la nuca y filete rojo bajo el nombre; la nuca baja queda blanca (la nuca azul es de 1984 y 1989-1993). Franja de visera azul sin texto. 1986 sin réplica: se supone igual (el azul se oscurece en algún momento entre 1986 y 1989).",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/alain-prost-1985-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
             {
               "url": "https://en.wikipedia.org/wiki/Alain_Prost",
               "kind": "text",
@@ -218,67 +523,299 @@
           "fallback": false
         },
         {
-          "id": "alain-prost-4",
-          "from": 1985,
-          "to": 1991,
+          "id": "alain-prost-6",
+          "from": 1987,
+          "to": 1989,
           "base": "#FFFFFF",
           "finish": "gloss",
           "layers": [
             {
-              "type": "halo",
-              "color": "#1E3C96",
-              "zone": "front",
+              "type": "split",
+              "color": "#1E2A78",
+              "zone": "all",
               "params": {
-                "width": 0.09
+                "position": 0.37,
+                "angle": -125
               }
             },
             {
               "type": "stripe",
-              "color": "#1E3C96",
+              "color": "#1E2A78",
               "zone": "side",
               "params": {
-                "position": 0.4,
-                "width": 0.06,
-                "length": 0.4,
-                "mirror": true
+                "position": 0.6,
+                "width": 0.2,
+                "length": 0.1,
+                "u": 0.08
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1E2A78",
+              "zone": "side",
+              "params": {
+                "position": 0.51,
+                "width": 0.065,
+                "length": 0.24,
+                "u": 0.08
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "front",
+              "params": {
+                "position": 0.86,
+                "width": 0.3
+              }
+            },
+            {
+              "type": "split",
+              "color": "#1E2A78",
+              "zone": "crown",
+              "params": {
+                "position": 0.5,
+                "angle": 90
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#1E2A78",
+              "zone": "top",
+              "params": {
+                "u": 0.5,
+                "position": 0.97,
+                "size": 0.18
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.59,
+                "width": 0.04,
+                "length": 0.25,
+                "u": 0.25
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1E2A78",
+              "zone": "all",
+              "params": {
+                "position": 0.04,
+                "width": 0.08,
+                "length": 0.2,
+                "u": 0.3
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "all",
+              "params": {
+                "position": 0.17,
+                "width": 0.02,
+                "length": 0.24,
+                "u": 0.26
               }
             },
             {
               "type": "ring",
               "color": "#FFFFFF",
-              "color2": "#D7101B",
               "zone": "crown",
+              "color2": "#D7101B",
               "params": {
-                "position": 0.82,
-                "width": 0.06
+                "position": 0.66,
+                "width": 0.08
               }
             },
             {
-              "type": "panel",
-              "color": "#1E3C96",
-              "zone": "rear",
+              "type": "stripe",
+              "color": "#1E2A78",
+              "zone": "all",
               "params": {
-                "u": 0.5,
-                "position": 0.78,
-                "width": 0.2,
-                "length": 0.3
+                "position": 0.59,
+                "width": 0.016,
+                "length": 0.16,
+                "u": 0.34
               }
             },
             {
               "type": "text",
-              "color": "#1E3C96",
+              "color": "#111111",
               "zone": "side",
               "params": {
-                "position": 0.28,
+                "position": 0.3,
                 "size": 0.05,
-                "mirror": true,
                 "value": "ALAIN PROST"
               }
             }
           ],
+          "visorStrip": "#1E2A78",
           "visorTint": "clear",
-          "notes": "Diseño más reconocible, desde 1985: azul envolviendo el frente y perfilando la visera, franja lateral azul que forma una P dentro del blanco, aro blanco con filetes rojos en lo alto y mitad trasera del casquete azul. Se mantiene en Ferrari (1990-1991). 1992 no corrió.",
+          "notes": "McLaren de 1987 a 1989: mismo diseño en P que en 1985 pero en azul marino. Aro blanco con filetes rojos en el casquete (patrocinador omitido), mitad trasera del casquete azul, nuca baja azul con filete rojo y filete rojo bajo el nombre. Franja de visera azul marino sin texto (en 1989 llevaba el nombre del motorista, omitido). Réplica de 1989; 1987-1988 inferidos por continuidad.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/alain-prost-1989-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
+            {
+              "url": "https://en.wikipedia.org/wiki/Alain_Prost",
+              "kind": "text",
+              "what": "Casco con los colores de la bandera francesa y el nombre en el costado; al principio blanco con azul alrededor de la visera; en Renault más azul detrás; en 1985 azul alrededor de la visera y franja lateral azul en forma de P, aro blanco con filetes rojos arriba y mitad trasera azul; lo mantuvo en Ferrari y Williams."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/09/08/cascos-historicos-alain-prost/",
+              "kind": "text",
+              "what": "Debut en McLaren: blanco con detalles azules en la visera y línea roja con el apellido; Renault: más azul detrás y medio disco azul arriba; 1984: banda blanca entre dos filetes rojos sobre la visera; 1985: azul en el frente; 1993: aro azul con hueco blanco arriba (patrocinador)."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "alain-prost-7",
+          "from": 1990,
+          "to": 1991,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "split",
+              "color": "#1E2A78",
+              "zone": "all",
+              "params": {
+                "position": 0.37,
+                "angle": -125
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1E2A78",
+              "zone": "side",
+              "params": {
+                "position": 0.6,
+                "width": 0.2,
+                "length": 0.1,
+                "u": 0.08
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1E2A78",
+              "zone": "side",
+              "params": {
+                "position": 0.51,
+                "width": 0.065,
+                "length": 0.24,
+                "u": 0.08
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "front",
+              "params": {
+                "position": 0.86,
+                "width": 0.3
+              }
+            },
+            {
+              "type": "split",
+              "color": "#1E2A78",
+              "zone": "crown",
+              "params": {
+                "position": 0.5,
+                "angle": 90
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#1E2A78",
+              "zone": "top",
+              "params": {
+                "u": 0.5,
+                "position": 0.97,
+                "size": 0.18
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.59,
+                "width": 0.04,
+                "length": 0.25,
+                "u": 0.25
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1E2A78",
+              "zone": "all",
+              "params": {
+                "position": 0.04,
+                "width": 0.08,
+                "length": 0.2,
+                "u": 0.3
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "all",
+              "params": {
+                "position": 0.17,
+                "width": 0.02,
+                "length": 0.24,
+                "u": 0.26
+              }
+            },
+            {
+              "type": "ring",
+              "color": "#FFFFFF",
+              "zone": "crown",
+              "color2": "#D7101B",
+              "params": {
+                "position": 0.66,
+                "width": 0.08
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1E2A78",
+              "zone": "all",
+              "params": {
+                "position": 0.59,
+                "width": 0.016,
+                "length": 0.16,
+                "u": 0.34
+              }
+            },
+            {
+              "type": "text",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "position": 0.3,
+                "size": 0.05,
+                "value": "ALAIN PROST"
+              }
+            }
+          ],
+          "visorStrip": "#D40000",
+          "visorTint": "clear",
+          "notes": "Ferrari: el mismo diseño en P en azul marino de McLaren, con franja de visera roja sin texto ni escudo. Réplica de 1990; 1991 se supone igual. Logos omitidos (aro del casquete, mentonera, costados).",
+          "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/alain-prost-1990-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
             {
               "url": "https://en.wikipedia.org/wiki/Alain_Prost",
               "kind": "text",
@@ -301,57 +838,95 @@
           "finish": "gloss",
           "layers": [
             {
-              "type": "halo",
-              "color": "#1E3C96",
-              "zone": "front",
+              "type": "split",
+              "color": "#22398C",
+              "zone": "all",
               "params": {
-                "width": 0.09
+                "position": 0.37,
+                "angle": -125
               }
             },
             {
               "type": "stripe",
-              "color": "#1E3C96",
+              "color": "#22398C",
               "zone": "side",
               "params": {
-                "position": 0.4,
-                "width": 0.06,
-                "length": 0.4,
-                "mirror": true
+                "position": 0.6,
+                "width": 0.2,
+                "length": 0.1,
+                "u": 0.08
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#22398C",
+              "zone": "side",
+              "params": {
+                "position": 0.51,
+                "width": 0.065,
+                "length": 0.24,
+                "u": 0.08
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "front",
+              "params": {
+                "position": 0.86,
+                "width": 0.3
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#22398C",
+              "zone": "all",
+              "params": {
+                "position": 0.04,
+                "width": 0.08,
+                "length": 0.2,
+                "u": 0.3
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "all",
+              "params": {
+                "position": 0.17,
+                "width": 0.02,
+                "length": 0.24,
+                "u": 0.26
               }
             },
             {
               "type": "ring",
-              "color": "#1E3C96",
+              "color": "#22398C",
               "zone": "crown",
               "params": {
-                "position": 0.82,
-                "width": 0.06
+                "position": 0.775,
+                "width": 0.1
               }
             },
             {
-              "type": "crown",
-              "color": "#FFFFFF",
+              "type": "ring",
+              "color": "#D7101B",
               "zone": "crown",
               "params": {
-                "position": 0.88,
-                "size": 0.2
-              }
-            },
-            {
-              "type": "text",
-              "color": "#1E3C96",
-              "zone": "side",
-              "params": {
-                "position": 0.28,
-                "size": 0.05,
-                "mirror": true,
-                "value": "ALAIN PROST"
+                "position": 0.69,
+                "width": 0.014
               }
             }
           ],
+          "visorStrip": "#111111",
           "visorTint": "clear",
-          "notes": "Williams 1993: el patrocinador ocupa lo alto y la parte superior queda como un aro azul alrededor de un espacio blanco. El logo de ese espacio se omite.",
+          "notes": "Williams 1993: el diseño en P en azul, pero sin aro de patrocinio blanco: en lo alto un aro azul ancho alrededor del cénit blanco (lleva el patrocinador, omitido, y una ilustración en el cénit que tampoco se dibuja) con un filete rojo debajo; nuca baja azul con filete rojo encima. Franja de visera negra sin texto. Logos omitidos (bloques de los costados, mentonera, frente, fabricante). La réplica no lleva el nombre grande en el costado (solo una firma pequeña junto al pivote de la visera), así que no se dibuja texto.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/alain-prost-1993-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
             {
               "url": "https://en.wikipedia.org/wiki/Alain_Prost",
               "kind": "text",
@@ -363,7 +938,7 @@
               "what": "Debut en McLaren: blanco con detalles azules en la visera y línea roja con el apellido; Renault: más azul detrás y medio disco azul arriba; 1984: banda blanca entre dos filetes rojos sobre la visera; 1985: azul en el frente; 1993: aro azul con hueco blanco arriba (patrocinador)."
             }
           ],
-          "confidence": "V",
+          "confidence": "S",
           "fallback": false
         }
       ]
@@ -376,47 +951,131 @@
           "id": "alan-jones-1",
           "from": 1980,
           "to": 1986,
-          "base": "#FFFFFF",
+          "base": "#F2F2F2",
           "finish": "gloss",
           "layers": [
             {
-              "type": "stripe",
-              "color": "#D40000",
-              "zone": "side",
-              "params": {
-                "position": 0.6,
-                "width": 0.025,
-                "length": 0.45,
-                "angle": -15,
-                "mirror": true
-              }
-            },
-            {
-              "type": "stripe",
-              "color": "#D40000",
-              "zone": "side",
-              "params": {
-                "position": 0.45,
-                "width": 0.025,
-                "length": 0.4,
-                "angle": 20,
-                "mirror": true
-              }
-            },
-            {
               "type": "band",
-              "color": "#D40000",
+              "color": "#D8261E",
+              "zone": "all",
+              "params": {
+                "position": 0.13,
+                "width": 0.02
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D8261E",
               "zone": "side",
               "params": {
-                "position": 0.25,
-                "width": 0.025,
+                "u": 0.1,
+                "position": 0.76,
+                "width": 0.024,
+                "length": 0.17,
                 "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D8261E",
+              "zone": "side",
+              "params": {
+                "u": 0.262,
+                "position": 0.54,
+                "width": 0.16,
+                "length": 0.0065,
+                "angle": 84,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D8261E",
+              "zone": "side",
+              "params": {
+                "u": 0.12,
+                "position": 0.14,
+                "width": 0.032,
+                "length": 0.15,
+                "angle": 45,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#D8261E",
+              "zone": "all",
+              "params": {
+                "u": 0.46,
+                "position": 0.5,
+                "width": 0.7,
+                "length": 0.01
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#D8261E",
+              "zone": "all",
+              "params": {
+                "u": 0.54,
+                "position": 0.5,
+                "width": 0.7,
+                "length": 0.01
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#D8261E",
+              "zone": "all",
+              "params": {
+                "u": 0.38,
+                "position": 0.48,
+                "width": 0.66,
+                "length": 0.01
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#D8261E",
+              "zone": "all",
+              "params": {
+                "u": 0.62,
+                "position": 0.48,
+                "width": 0.66,
+                "length": 0.01
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#D8261E",
+              "zone": "all",
+              "params": {
+                "u": 0.035,
+                "position": 0.74,
+                "width": 0.2,
+                "length": 0.01
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#D8261E",
+              "zone": "all",
+              "params": {
+                "u": 0.965,
+                "position": 0.74,
+                "width": 0.2,
+                "length": 0.01
               }
             }
           ],
           "visorTint": "clear",
-          "notes": "Solo blanco y rojo: las líneas rojas del costado dibujan el contorno de un casco abierto de los 60-70 y una línea horizontal baja es decorativa. La silueta de canguro que llevó en algunas carreras no se modela (fechas desconocidas). 1983-1986 no descritos: inferido igual.",
+          "notes": "Blanco con filetes rojos: en cada costado dibujan el perfil de un casco abierto (línea alta por el casquete, bajada tras la visera y diagonal hasta la parte baja delantera), una línea horizontal baja da la vuelta entera y dos pares de líneas bajan rectas por la nuca y siguen por el cénit hasta el frente (en el render convergen hacia lo alto). Franja de la visera negra (sin texto). Banda negra de patrocinio sobre la frente, logos y texto conmemorativo de la réplica omitidos; la silueta de canguro de algunas carreras no se modela. Réplica de 1980; 1981 y 1983-1986 se suponen iguales según la descripción de su carrera (inferido). Revisión: la línea alta, la bajada y la diagonal del costado se unen en un único perfil continuo, como en la réplica.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/alan-jones-1980-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
             {
               "url": "https://www.diariomotor.com/competicion/2016/05/17/cascos-historicos-alan-jones/",
               "kind": "text",
@@ -424,7 +1083,8 @@
             }
           ],
           "confidence": "V",
-          "fallback": false
+          "fallback": false,
+          "visorStrip": "#111111"
         }
       ]
     },
@@ -959,36 +1619,98 @@
           "id": "emerson-fittipaldi-1",
           "from": 1980,
           "to": 1980,
-          "base": "#2A4C9A",
+          "base": "#1C2A55",
           "finish": "gloss",
           "layers": [
             {
-              "type": "panel",
-              "color": "#F26B1D",
-              "zone": "front",
+              "type": "band",
+              "color": "#FF4A1C",
+              "zone": "all",
               "params": {
-                "u": 0,
-                "position": 0.75,
-                "width": 0.2,
-                "length": 0.3
+                "position": 0.13,
+                "width": 0.22
               }
             },
             {
               "type": "panel",
-              "color": "#D40000",
+              "color": "#FF4A1C",
+              "zone": "side",
+              "params": {
+                "u": 0.135,
+                "position": 0.55,
+                "length": 0.07,
+                "width": 0.8,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FF4A1C",
+              "zone": "side",
+              "params": {
+                "u": 0.12,
+                "position": 0.0,
+                "width": 1.0,
+                "length": 0.16,
+                "angle": -51,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#FF4A1C",
+              "zone": "all",
+              "params": {
+                "u": 0,
+                "position": 0.8,
+                "length": 0.34,
+                "width": 0.3
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#FF4A1C",
+              "zone": "all",
+              "params": {
+                "u": 0.5,
+                "position": 0.75,
+                "length": 0.075,
+                "width": 1.0
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FF4A1C",
+              "zone": "rear",
+              "params": {
+                "position": 0.14,
+                "width": 0.24
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#009C3B",
               "zone": "side",
               "params": {
                 "u": 0.3,
-                "position": 0.25,
-                "width": 0.15,
-                "length": 0.3,
-                "mirror": true
+                "position": 0.58,
+                "width": 0.12,
+                "length": 0.09,
+                "mirror": true,
+                "country": "BR"
               }
             }
           ],
+          "visorStrip": "#111111",
           "visorTint": "clear",
-          "notes": "Diseño de Sid Mosca: azul oscuro (más claro desde su etapa en su propio equipo) con naranja en la parte alta delantera y rojo en la baja lateral. Disposición exacta de 1980 no descrita.",
+          "chin": "#1C2A55",
+          "notes": "Azul muy oscuro (casi negro en la réplica) con rojo anaranjado: frente y parte delantera del casquete por encima de la visera; franja estrecha justo detrás de la visera (por delante del pivote) que baja y se ensancha hacia atrás en la parte baja del costado; banda baja alrededor del casco que llega a la nuca; franja central que va de la frente por el cénit y baja por la nuca hasta abrirse en todo el ancho del cuarto inferior; borde inferior oscuro y bandera de Brasil pequeña junto al pivote en cada costado. Mentonera azul oscuro. Franja de visera oscura. Texto de patrocinio (café, tabaco, petrolera) omitido. La disposición sale de una réplica de 1974 (McLaren); para 1980 se usa la misma composición: año inferido, sin foto fechada de 1980. Tono: la réplica es casi negra; las fuentes de texto hablan de un azul que se aclaró en su propio equipo, por eso se usa un azul oscuro intermedio (#1C2A55), también inferido.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/emerson-fittipaldi-1974-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca); casco de 1974, solo como referencia de la disposición"
+            },
             {
               "url": "https://www.diariomotor.com/competicion/2015/07/14/cascos-historicos-emerson-fittipaldi/",
               "kind": "text",
@@ -1055,28 +1777,94 @@
           "id": "gilles-villeneuve-1",
           "from": 1980,
           "to": 1982,
-          "base": "#111111",
+          "base": "#D8101A",
           "finish": "gloss",
           "layers": [
             {
-              "type": "chevron",
-              "color": "#D40000",
+              "type": "crown",
+              "color": "#111111",
+              "zone": "crown",
+              "params": {
+                "position": 0.74
+              }
+            },
+            {
+              "type": "band",
+              "color": "#111111",
+              "zone": "front",
+              "params": {
+                "position": 0.74,
+                "width": 0.24
+              }
+            },
+            {
+              "type": "arrow",
+              "color": "#111111",
+              "color2": "#D8101A",
               "zone": "side",
               "params": {
-                "position": 0.5,
-                "size": 0.35,
-                "angle": 50,
+                "u": 0.16,
+                "position": 0.73,
+                "width": 0.14,
+                "length": 0.12,
                 "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#111111",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.56,
+                "width": 0.12
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D8101A",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.565,
+                "width": 0.014
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#111111",
+              "zone": "rear",
+              "params": {
+                "u": 0.4,
+                "position": 0.79,
+                "width": 0.12,
+                "length": 0.1,
+                "angle": -45
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D8101A",
+              "zone": "rear",
+              "params": {
+                "u": 0.45,
+                "position": 0.62,
+                "width": 0.03,
+                "length": 0.05,
+                "angle": -45
               }
             }
           ],
           "visorTint": "clear",
-          "notes": "Casco negro con una V roja estilizada en cada costado, diseñada con su mujer Joann. No se documentan cambios en sus años de Ferrari. Logos omitidos.",
+          "notes": "Casco rojo con el casquete negro, panel negro sobre la visera (patrocinadores omitidos) y una banda negra ancha a la altura de la visera que rodea el casco con un filete rojo dentro; en lo alto de cada costado, junto a la visera, una punta negra perfilada en rojo que apunta al frente, y en la nuca el negro del casquete baja en V y la banda se abre en dos trapecios con una V roja (dos trazos inclinados que se juntan en la nuca: V negra del casquete y V roja sobre la banda). Logos y nombres de patrocinadores omitidos. La réplica es de 1979; el diseño no cambió en Ferrari hasta 1982 según las fuentes de texto, por eso V para 1980-1982. Corrige la versión anterior (negro con V roja), que invertía los colores.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/gilles-villeneuve-1979-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
             {
               "url": "https://en.wikipedia.org/wiki/Gilles_Villeneuve",
               "kind": "text",
-              "what": "Casco negro con una V roja estilizada en cada costado, diseñado con su mujer."
+              "what": "V roja estilizada en la banda negra; fondo rojo según las fotos."
             },
             {
               "url": "https://www.autosport.com/f1/news/ten-best-f1-helmet-designs-villeneuve-hill-and-other-iconic-helmets-5017127/5017127/",
@@ -1085,7 +1873,9 @@
             }
           ],
           "confidence": "V",
-          "fallback": false
+          "fallback": false,
+          "visorStrip": null,
+          "chin": "#D8101A"
         }
       ]
     },
@@ -1439,31 +2229,145 @@
           "id": "john-watson-1",
           "from": 1980,
           "to": 1985,
-          "base": "#FF6A13",
-          "finish": "fluo",
+          "base": "#A9ABAE",
+          "finish": "gloss",
           "layers": [
             {
-              "type": "stripe",
-              "color": "#C0C4CC",
+              "type": "halo",
+              "color": "#FF3B1F",
+              "zone": "all",
+              "params": {
+                "width": 0.07
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#FF3B1F",
+              "color2": "#111111",
+              "zone": "all",
+              "params": {
+                "u": 0,
+                "position": 0.72,
+                "length": 0.34,
+                "width": 0.2
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#FF3B1F",
+              "color2": "#111111",
+              "zone": "all",
+              "params": {
+                "u": 0.5,
+                "position": 0.42,
+                "length": 0.13,
+                "width": 0.84
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#FF3B1F",
+              "color2": "#111111",
+              "zone": "all",
+              "params": {
+                "u": 0.5,
+                "position": 0.96,
+                "length": 0.13,
+                "width": 0.34
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FF3B1F",
+              "color2": "#111111",
+              "zone": "all",
+              "params": {
+                "position": 0.47,
+                "width": 0.13
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#FF3B1F",
+              "color2": "#111111",
+              "zone": "all",
+              "params": {
+                "u": 0,
+                "position": 0.17,
+                "length": 0.3,
+                "width": 0.34
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#FF3B1F",
+              "zone": "all",
+              "params": {
+                "u": 0.5,
+                "position": 0.42,
+                "length": 0.13,
+                "width": 0.84
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#FF3B1F",
+              "zone": "all",
+              "params": {
+                "u": 0.5,
+                "position": 0.96,
+                "length": 0.13,
+                "width": 0.34
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FF3B1F",
+              "zone": "all",
+              "params": {
+                "position": 0.47,
+                "width": 0.13
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#A9ABAE",
+              "zone": "all",
+              "params": {
+                "u": 0,
+                "position": 0.24,
+                "length": 0.18,
+                "width": 0.16
+              }
+            },
+            {
+              "type": "text",
+              "color": "#111111",
               "zone": "side",
               "params": {
-                "position": 0.5,
-                "width": 0.04,
-                "length": 0.5,
-                "mirror": true
+                "position": 0.47,
+                "size": 0.07,
+                "mirror": true,
+                "value": "WATSON"
               }
             }
           ],
+          "visorStrip": "#FFFFFF",
           "visorTint": "clear",
-          "notes": "Una ficha de subasta de una réplica de 1980 lo describe en naranja flúor con gráficos plateados. Disposición de los gráficos no descrita: la franja plateada es una aproximación. Resto de años inferido.",
+          "notes": "Plata con rojo anaranjado vivo perfilado en negro: marco rojo alrededor de la visera que sube por la frente, banda horizontal a media altura que da la vuelta con el nombre WATSON en negro en los costados, franja vertical en la nuca que forma una cruz con la banda y sigue por el cénit hacia delante, y rojo en la parte baja delantera con un panel plata en la mentonera. Franja de visera blanca. Logos del patrocinador de tabaco y del fabricante omitidos. La réplica es de 1979 (McLaren); se usa para 1980-1985 porque una réplica de 1980 se describe igual (naranja flúor con gráficos plateados); no hay foto fechada de cada año, y 1984 no corrió.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/john-watson-1979-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca); casco de 1979, misma disposición que la descrita para 1980"
+            },
             {
               "url": "https://catawiki.com/en/l/88236129-mclaren-john-watson-1980-replica-helmet",
               "kind": "text",
               "what": "Resumen del buscador de una réplica de 1980: naranja flúor con gráficos plateados (la página no se pudo abrir)."
             }
           ],
-          "confidence": "NV",
+          "confidence": "V",
           "fallback": false
         }
       ]
@@ -1846,50 +2750,101 @@
         {
           "id": "nelson-piquet-1",
           "from": 1980,
-          "to": 1987,
-          "base": "#FFFFFF",
+          "to": 1980,
+          "base": "#D2121C",
           "finish": "gloss",
           "layers": [
             {
-              "type": "stripe",
-              "color": "#D40000",
+              "type": "band",
+              "color": "#F4F4F2",
               "color2": "#111111",
               "zone": "all",
               "params": {
-                "position": 0.62,
-                "width": 0.05,
-                "length": 1,
-                "angle": -20,
-                "mirror": true
+                "position": 0.505,
+                "width": 0.43
               }
             },
             {
               "type": "dots",
-              "color": "#D40000",
+              "color": "#D2121C",
               "color2": "#111111",
               "zone": "side",
               "params": {
-                "position": 0.62,
-                "count": 2,
-                "size": 0.12,
+                "u": 0.49,
+                "position": 0.5,
+                "count": 1,
+                "size": 0.5,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#F4F4F2",
+              "color2": "#111111",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.42,
+                "width": 0.84,
+                "length": 0.075
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#D2121C",
+              "color2": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.33,
+                "position": 0.5,
+                "count": 1,
+                "size": 0.2,
+                "mirror": true
+              }
+            },
+            {
+              "type": "arrow",
+              "color": "#D2121C",
+              "color2": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.255,
+                "position": 0.5,
+                "length": 0.14,
+                "width": 0.15,
                 "mirror": true
               }
             },
             {
               "type": "dots",
-              "color": "#D40000",
-              "color2": "#111111",
-              "zone": "top",
+              "color": "#D2121C",
+              "zone": "side",
               "params": {
-                "position": 0.93,
+                "u": 0.33,
+                "position": 0.5,
                 "count": 1,
-                "size": 0.1
+                "size": 0.2,
+                "mirror": true
+              }
+            },
+            {
+              "type": "ring",
+              "color": "#F4F4F2",
+              "zone": "crown",
+              "params": {
+                "position": 0.86,
+                "width": 0.012
               }
             }
           ],
           "visorTint": "clear",
-          "notes": "Blanco con la «costura de pelota de tenis» (línea gruesa sinuosa que rodea el casco) y gotas en las zonas redondeadas de costados y cénit, en rojo intenso con perfil negro (Brabham y Williams). La costura se aproxima con una línea inclinada que da la vuelta; el render no hace curvas en S. Logos omitidos.",
+          "notes": "Brabham 1980: misma disposición que la réplica de 1981 (nelson-piquet-4): rojo intenso con la «costura» blanca perfilada en negro que rodea la visera y sigue por los costados hasta la nuca, lágrima roja con perfil negro en cada costado, lóbulo rojo a cada lado de la nuca con una franja blanca central que sube en V, filete blanco cerca del cénit. Año inferido: mismo equipo y mismos colores Brabham que la réplica de 1981; no hay foto fechada de 1980. La descripción de las fuentes de texto («casco blanco con la costura roja») corresponde a la misma costura vista desde la zona blanca. Logos de patrocinadores omitidos; franja de visera blanca lisa.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/nelson-piquet-1981-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Disposición de la réplica de 1981 (costura blanca perfilada en negro, lágrimas y lóbulos rojos, franja de nuca en V)"
+            },
             {
               "url": "https://en.wikipedia.org/wiki/Nelson_Piquet",
               "kind": "text",
@@ -1907,26 +2862,270 @@
             }
           ],
           "confidence": "V",
+          "fallback": false,
+          "visorStrip": "#F4F4F2"
+        },
+        {
+          "id": "nelson-piquet-4",
+          "from": 1981,
+          "to": 1981,
+          "base": "#D2121C",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#F4F4F2",
+              "color2": "#111111",
+              "zone": "all",
+              "params": {
+                "position": 0.505,
+                "width": 0.43
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#D2121C",
+              "color2": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.49,
+                "position": 0.5,
+                "count": 1,
+                "size": 0.5,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#F4F4F2",
+              "color2": "#111111",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.42,
+                "width": 0.84,
+                "length": 0.075
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#D2121C",
+              "color2": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.33,
+                "position": 0.5,
+                "count": 1,
+                "size": 0.2,
+                "mirror": true
+              }
+            },
+            {
+              "type": "arrow",
+              "color": "#D2121C",
+              "color2": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.255,
+                "position": 0.5,
+                "length": 0.14,
+                "width": 0.15,
+                "mirror": true
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#D2121C",
+              "zone": "side",
+              "params": {
+                "u": 0.33,
+                "position": 0.5,
+                "count": 1,
+                "size": 0.2,
+                "mirror": true
+              }
+            },
+            {
+              "type": "ring",
+              "color": "#F4F4F2",
+              "zone": "crown",
+              "params": {
+                "position": 0.86,
+                "width": 0.012
+              }
+            }
+          ],
+          "visorStrip": "#F4F4F2",
+          "visorTint": "clear",
+          "notes": "Brabham 1981: rojo intenso con la «costura» en blanco perfilada en negro: una franja blanca ancha rodea la visera y continúa por los costados hasta media nuca, donde se cierra en curva; dentro, en cada costado, una lágrima roja con perfil negro que apunta a la visera; detrás, a cada lado, un lóbulo rojo y una franja blanca vertical en el centro de la nuca que sube estrechándose hasta el casquete. Casquete rojo con un filete blanco fino cerca del cénit y parte baja roja. Los rótulos de patrocinadores del casquete, la mentonera y la franja de visera se omiten (franja de visera blanca lisa). La réplica no tiene vista cenital: el cénit se supone rojo.",
+          "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/nelson-piquet-1981-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, nuca e interior; sin vista cenital)"
+            }
+          ],
+          "confidence": "S",
           "fallback": false
+        },
+        {
+          "id": "nelson-piquet-5",
+          "from": 1982,
+          "to": 1987,
+          "base": "#D2121C",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#F4F4F2",
+              "color2": "#111111",
+              "zone": "all",
+              "params": {
+                "position": 0.505,
+                "width": 0.43
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#D2121C",
+              "color2": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.49,
+                "position": 0.5,
+                "count": 1,
+                "size": 0.5,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#F4F4F2",
+              "color2": "#111111",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.42,
+                "width": 0.84,
+                "length": 0.075
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#D2121C",
+              "color2": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.33,
+                "position": 0.5,
+                "count": 1,
+                "size": 0.2,
+                "mirror": true
+              }
+            },
+            {
+              "type": "arrow",
+              "color": "#D2121C",
+              "color2": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.255,
+                "position": 0.5,
+                "length": 0.14,
+                "width": 0.15,
+                "mirror": true
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#D2121C",
+              "zone": "side",
+              "params": {
+                "u": 0.33,
+                "position": 0.5,
+                "count": 1,
+                "size": 0.2,
+                "mirror": true
+              }
+            },
+            {
+              "type": "ring",
+              "color": "#F4F4F2",
+              "zone": "crown",
+              "params": {
+                "position": 0.86,
+                "width": 0.012
+              }
+            }
+          ],
+          "visorTint": "clear",
+          "notes": "Brabham 1982-1985 y Williams 1986-1987: disposición de la réplica de 1981 (nelson-piquet-4): rojo intenso con la «costura» blanca perfilada en negro alrededor de la visera y por los costados hasta la nuca, lágrima roja con perfil negro en cada costado, lóbulos rojos y franja blanca central en V en la nuca, filete blanco cerca del cénit. Mismos colores Brabham/Williams inferidos (las fuentes de texto dicen rojo intenso en Brabham y Williams); sin foto fechada de estos años. Logos de patrocinadores omitidos; franja de visera blanca lisa.",
+          "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/nelson-piquet-1981-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Disposición de la réplica de 1981 (costura blanca perfilada en negro, lágrimas y lóbulos rojos, franja de nuca en V)"
+            },
+            {
+              "url": "https://en.wikipedia.org/wiki/Nelson_Piquet",
+              "kind": "text",
+              "what": "Casco blanco con una línea central gruesa como la costura de una pelota de tenis y gotas en los costados y arriba, en rojo o naranja con perfil negro; en Lotus partes amarillas; con Benetton vuelve a rojo intenso."
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/06/30/cascos-historicos-nelson-nelsinho-y-pedro-piquet/",
+              "kind": "text",
+              "what": "Fondo blanco con rojo; dos gotas rojas por costado; rojo más intenso en Brabham y Williams; en Lotus las gotas pasan a amarillo y el rojo tira a naranja; con Benetton vuelve al rojo."
+            },
+            {
+              "url": "https://www.autosport.com/f1/news/ten-best-f1-helmet-designs-villeneuve-hill-and-other-iconic-helmets-5017127/5017127/",
+              "kind": "text",
+              "what": "Forma de gota con una cinta roja que la rodea."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false,
+          "visorStrip": "#F4F4F2"
         },
         {
           "id": "nelson-piquet-2",
           "from": 1988,
           "to": 1989,
-          "base": "#FFFFFF",
+          "base": "#F26B1D",
           "finish": "gloss",
           "layers": [
             {
-              "type": "stripe",
-              "color": "#F26B1D",
+              "type": "band",
+              "color": "#F4F4F2",
               "color2": "#111111",
               "zone": "all",
               "params": {
-                "position": 0.62,
-                "width": 0.05,
-                "length": 1,
-                "angle": -20,
+                "position": 0.505,
+                "width": 0.43
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#F26B1D",
+              "color2": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.49,
+                "position": 0.5,
+                "count": 1,
+                "size": 0.5,
                 "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#F4F4F2",
+              "color2": "#111111",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.42,
+                "width": 0.84,
+                "length": 0.075
               }
             },
             {
@@ -1935,27 +3134,56 @@
               "color2": "#111111",
               "zone": "side",
               "params": {
-                "position": 0.62,
-                "count": 2,
-                "size": 0.12,
+                "u": 0.33,
+                "position": 0.5,
+                "count": 1,
+                "size": 0.2,
+                "mirror": true
+              }
+            },
+            {
+              "type": "arrow",
+              "color": "#F6D000",
+              "color2": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.255,
+                "position": 0.5,
+                "length": 0.14,
+                "width": 0.15,
                 "mirror": true
               }
             },
             {
               "type": "dots",
               "color": "#F6D000",
-              "color2": "#111111",
-              "zone": "top",
+              "zone": "side",
               "params": {
-                "position": 0.93,
+                "u": 0.33,
+                "position": 0.5,
                 "count": 1,
-                "size": 0.1
+                "size": 0.2,
+                "mirror": true
+              }
+            },
+            {
+              "type": "ring",
+              "color": "#F4F4F2",
+              "zone": "crown",
+              "params": {
+                "position": 0.86,
+                "width": 0.012
               }
             }
           ],
           "visorTint": "clear",
-          "notes": "Lotus: la costura pasa a naranja y las gotas de los costados a amarillo (zona del patrocinador); el logo se omite.",
+          "notes": "Lotus 1988-1989: la misma disposición de la réplica de 1981 (costura blanca perfilada en negro, lágrimas laterales, lóbulos y franja en V en la nuca) con el rojo cambiado a rojo anaranjado y las lágrimas de los costados en amarillo con perfil negro, como dicen las fuentes de texto (zona del patrocinador amarilla; logo omitido). Disposición y tonos inferidos: no hay foto de estos años.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/nelson-piquet-1981-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Disposición de la réplica de 1981 (costura blanca perfilada en negro, lágrimas y lóbulos rojos, franja de nuca en V)"
+            },
             {
               "url": "https://en.wikipedia.org/wiki/Nelson_Piquet",
               "kind": "text",
@@ -1973,26 +3201,24 @@
             }
           ],
           "confidence": "V",
-          "fallback": false
+          "fallback": false,
+          "visorStrip": "#F4F4F2"
         },
         {
           "id": "nelson-piquet-3",
           "from": 1990,
           "to": 1991,
-          "base": "#FFFFFF",
+          "base": "#C00000",
           "finish": "gloss",
           "layers": [
             {
-              "type": "stripe",
-              "color": "#C00000",
+              "type": "band",
+              "color": "#F4F4F2",
               "color2": "#111111",
               "zone": "all",
               "params": {
-                "position": 0.62,
-                "width": 0.05,
-                "length": 1,
-                "angle": -20,
-                "mirror": true
+                "position": 0.505,
+                "width": 0.43
               }
             },
             {
@@ -2001,27 +3227,81 @@
               "color2": "#111111",
               "zone": "side",
               "params": {
-                "position": 0.62,
-                "count": 2,
-                "size": 0.12,
+                "u": 0.49,
+                "position": 0.5,
+                "count": 1,
+                "size": 0.5,
                 "mirror": true
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#F4F4F2",
+              "color2": "#111111",
+              "zone": "rear",
+              "params": {
+                "u": 0.5,
+                "position": 0.42,
+                "width": 0.84,
+                "length": 0.075
               }
             },
             {
               "type": "dots",
               "color": "#C00000",
               "color2": "#111111",
-              "zone": "top",
+              "zone": "side",
               "params": {
-                "position": 0.93,
+                "u": 0.33,
+                "position": 0.5,
                 "count": 1,
-                "size": 0.1
+                "size": 0.2,
+                "mirror": true
+              }
+            },
+            {
+              "type": "arrow",
+              "color": "#C00000",
+              "color2": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.255,
+                "position": 0.5,
+                "length": 0.14,
+                "width": 0.15,
+                "mirror": true
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#C00000",
+              "zone": "side",
+              "params": {
+                "u": 0.33,
+                "position": 0.5,
+                "count": 1,
+                "size": 0.2,
+                "mirror": true
+              }
+            },
+            {
+              "type": "ring",
+              "color": "#F4F4F2",
+              "zone": "crown",
+              "params": {
+                "position": 0.86,
+                "width": 0.012
               }
             }
           ],
           "visorTint": "clear",
-          "notes": "Benetton: vuelve al rojo intenso de siempre sobre blanco.",
+          "notes": "Benetton 1990-1991: vuelve el rojo intenso sobre la costura blanca, con la disposición de la réplica de 1981 (costura blanca perfilada en negro, lágrimas laterales, lóbulos y franja en V en la nuca). Disposición inferida de la réplica de 1981 y de las fuentes de texto; no hay foto de estos años. Logos omitidos; franja de visera blanca lisa.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/nelson-piquet-1981-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Disposición de la réplica de 1981 (costura blanca perfilada en negro, lágrimas y lóbulos rojos, franja de nuca en V)"
+            },
             {
               "url": "https://en.wikipedia.org/wiki/Nelson_Piquet",
               "kind": "text",
@@ -2039,7 +3319,8 @@
             }
           ],
           "confidence": "V",
-          "fallback": false
+          "fallback": false,
+          "visorStrip": "#F4F4F2"
         }
       ]
     },
@@ -2050,39 +3331,160 @@
         {
           "id": "nigel-mansell-1",
           "from": 1980,
-          "to": 1990,
+          "to": 1984,
           "base": "#FFFFFF",
           "finish": "gloss",
           "layers": [
             {
-              "type": "arrow",
-              "color": "#D7101B",
-              "zone": "side",
+              "type": "crown",
+              "color": "#1B2550",
+              "zone": "crown",
               "params": {
-                "position": 0.5,
-                "length": 0.4,
-                "size": 0.3,
-                "mirror": true
+                "position": 0.7
               }
             },
             {
               "type": "panel",
-              "color": "#1E3C96",
-              "zone": "rear",
+              "color": "#FFFFFF",
+              "zone": "crown",
               "params": {
-                "u": 0.5,
-                "position": 0.5,
-                "width": 0.5,
-                "length": 0.2
+                "u": 0.0,
+                "position": 0.78,
+                "width": 0.24,
+                "length": 0.22
               }
             },
             {
-              "type": "text",
-              "color": "#1E3C96",
+              "type": "outline",
+              "color": "#D7101B",
+              "zone": "crown",
+              "params": {
+                "width": 0.012
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.265,
+                "position": 0.026,
+                "width": 0.056,
+                "length": 0.235
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.249,
+                "position": 0.077,
+                "width": 0.056,
+                "length": 0.251
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.234,
+                "position": 0.129,
+                "width": 0.056,
+                "length": 0.266
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.218,
+                "position": 0.181,
+                "width": 0.056,
+                "length": 0.282
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.203,
+                "position": 0.232,
+                "width": 0.056,
+                "length": 0.297
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.187,
+                "position": 0.284,
+                "width": 0.056,
+                "length": 0.313
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "all",
+              "params": {
+                "u": 0.15,
+                "position": 0.665,
+                "width": 0.042,
+                "length": 0.35
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "visor-rim",
+              "params": {
+                "u": 0.16,
+                "position": 0.36,
+                "width": 0.045,
+                "length": 0.34
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
               "zone": "side",
               "params": {
-                "position": 0.28,
-                "size": 0.05,
+                "u": 0.15,
+                "position": 0.62,
+                "width": 0.04,
+                "length": 0.14,
+                "angle": 50,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "u": 0.15,
+                "position": 0.4,
+                "width": 0.04,
+                "length": 0.12,
+                "angle": -55,
+                "mirror": true
+              },
+              "color2": "#FFFFFF"
+            },
+            {
+              "type": "text",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.16,
+                "position": 0.14,
+                "size": 0.04,
                 "mirror": true,
                 "value": "NIGEL MANSELL"
               }
@@ -2092,15 +3494,610 @@
               "color": "#111111",
               "zone": "chin",
               "params": {
-                "position": 0.15,
-                "size": 0.1,
+                "u": 0.0,
+                "position": 0.2,
+                "width": 0.13,
+                "length": 0.12,
                 "country": "GB"
               }
             }
           ],
           "visorTint": "clear",
-          "notes": "Blanco con una flecha roja que apunta a la visera y azul en la parte trasera (Union Jack estilizada); nombre manuscrito y bandera británica en la mentonera (más tarde pasó a los costados; fecha no verificada). Prácticamente igual en Lotus, Williams y Ferrari salvo logos.",
+          "notes": "Época Lotus (1980-1984): sin réplica fotográfica de estos años. Se usa la misma composición de las réplicas de 1985-1987 (blanco, casquete azul marino con lengua blanca perfilada de rojo, dos bandas rojas en la nuca hasta la bisagra, diagonales rojas que forman la flecha hacia la visera, bajo azul marino detrás, nombre manuscrito y Union Jack en la mentonera), porque las fuentes de texto describen los mismos elementos (flecha roja hacia la visera, azul detrás, bandera en la mentonera) y dicen que apenas cambió entre Lotus, Williams y Ferrari salvo logos. V: disposición inferida; franja de visera de color desconocido.",
           "sources": [
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/05/19/cascos-historicos-nigel-leo-y-greg-mansell/",
+              "kind": "text",
+              "what": "Fondo blanco; líneas rojas que forman una flecha hacia delante y azul detrás, inspiradas en la Union Jack; nombre manuscrito; bandera británica en la mentonera y luego en los costados; desde su vuelta a Williams (1991) un aro azul en lo alto hasta el final de su carrera."
+            },
+            {
+              "url": "https://www.autosport.com/f1/news/ten-best-f1-helmet-designs-villeneuve-hill-and-other-iconic-helmets-5017127/5017127/",
+              "kind": "text",
+              "what": "Colores de la Union Jack durante toda su carrera, con una flecha que apunta a la visera."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false,
+          "visorStrip": null
+        },
+        {
+          "id": "nigel-mansell-3",
+          "from": 1985,
+          "to": 1987,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#1B2550",
+              "zone": "crown",
+              "params": {
+                "position": 0.7
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#FFFFFF",
+              "zone": "crown",
+              "params": {
+                "u": 0.0,
+                "position": 0.78,
+                "width": 0.24,
+                "length": 0.22
+              }
+            },
+            {
+              "type": "outline",
+              "color": "#D7101B",
+              "zone": "crown",
+              "params": {
+                "width": 0.012
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.265,
+                "position": 0.026,
+                "width": 0.056,
+                "length": 0.235
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.249,
+                "position": 0.077,
+                "width": 0.056,
+                "length": 0.251
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.234,
+                "position": 0.129,
+                "width": 0.056,
+                "length": 0.266
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.218,
+                "position": 0.181,
+                "width": 0.056,
+                "length": 0.282
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.203,
+                "position": 0.232,
+                "width": 0.056,
+                "length": 0.297
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.187,
+                "position": 0.284,
+                "width": 0.056,
+                "length": 0.313
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "all",
+              "params": {
+                "u": 0.15,
+                "position": 0.665,
+                "width": 0.042,
+                "length": 0.35
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "visor-rim",
+              "params": {
+                "u": 0.16,
+                "position": 0.36,
+                "width": 0.045,
+                "length": 0.34
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "u": 0.15,
+                "position": 0.62,
+                "width": 0.04,
+                "length": 0.14,
+                "angle": 50,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "u": 0.15,
+                "position": 0.4,
+                "width": 0.04,
+                "length": 0.12,
+                "angle": -55,
+                "mirror": true
+              },
+              "color2": "#FFFFFF"
+            },
+            {
+              "type": "text",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.16,
+                "position": 0.14,
+                "size": 0.04,
+                "mirror": true,
+                "value": "NIGEL MANSELL"
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "chin",
+              "params": {
+                "u": 0.0,
+                "position": 0.2,
+                "width": 0.13,
+                "length": 0.12,
+                "country": "GB"
+              }
+            }
+          ],
+          "visorStrip": "#3FB6C6",
+          "visorTint": "clear",
+          "notes": "Williams-Honda. Blanco con casquete azul marino en lo alto y la nuca (con una lengua blanca delante perfilada de rojo en el cénit), dos bandas rojas horizontales alrededor de la nuca, bajo azul marino detrás y dos diagonales rojas que convergen en la bisagra de la visera formando la flecha (Union Jack estilizada). Union Jack grande en el centro de la mentonera y nombre manuscrito a los dos lados. Franja de visera turquesa (la de Honda, sin texto). Logos omitidos (Denim, Mobil 1, Boss, Honda, Arai). V: la réplica se titula «1989» y su handle dice 1992, pero los patrocinadores (Honda, Mobil 1, Denim) son los de Williams-Honda 1985-1987; el rango se infiere de ahí.",
+          "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/nigel-mansell-1992-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/05/19/cascos-historicos-nigel-leo-y-greg-mansell/",
+              "kind": "text",
+              "what": "Fondo blanco; líneas rojas que forman una flecha hacia delante y azul detrás, inspiradas en la Union Jack; nombre manuscrito; bandera británica en la mentonera y luego en los costados; desde su vuelta a Williams (1991) un aro azul en lo alto hasta el final de su carrera."
+            },
+            {
+              "url": "https://www.autosport.com/f1/news/ten-best-f1-helmet-designs-villeneuve-hill-and-other-iconic-helmets-5017127/5017127/",
+              "kind": "text",
+              "what": "Colores de la Union Jack durante toda su carrera, con una flecha que apunta a la visera."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "nigel-mansell-4",
+          "from": 1988,
+          "to": 1988,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#1B2550",
+              "zone": "crown",
+              "params": {
+                "position": 0.7
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#FFFFFF",
+              "zone": "crown",
+              "params": {
+                "u": 0.0,
+                "position": 0.78,
+                "width": 0.24,
+                "length": 0.22
+              }
+            },
+            {
+              "type": "outline",
+              "color": "#D7101B",
+              "zone": "crown",
+              "params": {
+                "width": 0.012
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.265,
+                "position": 0.026,
+                "width": 0.056,
+                "length": 0.235
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.249,
+                "position": 0.077,
+                "width": 0.056,
+                "length": 0.251
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.234,
+                "position": 0.129,
+                "width": 0.056,
+                "length": 0.266
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.218,
+                "position": 0.181,
+                "width": 0.056,
+                "length": 0.282
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.203,
+                "position": 0.232,
+                "width": 0.056,
+                "length": 0.297
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.187,
+                "position": 0.284,
+                "width": 0.056,
+                "length": 0.313
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "all",
+              "params": {
+                "u": 0.15,
+                "position": 0.665,
+                "width": 0.042,
+                "length": 0.35
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "visor-rim",
+              "params": {
+                "u": 0.16,
+                "position": 0.36,
+                "width": 0.045,
+                "length": 0.34
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "u": 0.15,
+                "position": 0.62,
+                "width": 0.04,
+                "length": 0.14,
+                "angle": 50,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "u": 0.15,
+                "position": 0.4,
+                "width": 0.04,
+                "length": 0.12,
+                "angle": -55,
+                "mirror": true
+              },
+              "color2": "#FFFFFF"
+            },
+            {
+              "type": "text",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.16,
+                "position": 0.14,
+                "size": 0.04,
+                "mirror": true,
+                "value": "NIGEL MANSELL"
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "chin",
+              "params": {
+                "u": 0.0,
+                "position": 0.2,
+                "width": 0.13,
+                "length": 0.12,
+                "country": "GB"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Williams-Judd 1988: sin réplica de ese año; se extiende la disposición de 1985-1987 (casquete azul marino, dos bandas rojas, flecha de diagonales rojas, bajo azul detrás, Union Jack en la mentonera) para tapar el hueco, sin la franja turquesa de Honda (motor Judd). V: año sin evidencia fotográfica.",
+          "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/nigel-mansell-1992-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de Williams-Honda 1985-1987 (titulada «1989»), usada como referencia de la disposición; no muestra 1988"
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/05/19/cascos-historicos-nigel-leo-y-greg-mansell/",
+              "kind": "text",
+              "what": "Fondo blanco; líneas rojas que forman una flecha hacia delante y azul detrás, inspiradas en la Union Jack; nombre manuscrito; bandera británica en la mentonera y luego en los costados; desde su vuelta a Williams (1991) un aro azul en lo alto hasta el final de su carrera."
+            },
+            {
+              "url": "https://www.autosport.com/f1/news/ten-best-f1-helmet-designs-villeneuve-hill-and-other-iconic-helmets-5017127/5017127/",
+              "kind": "text",
+              "what": "Colores de la Union Jack durante toda su carrera, con una flecha que apunta a la visera."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "nigel-mansell-5",
+          "from": 1989,
+          "to": 1990,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#1B2550",
+              "zone": "crown",
+              "params": {
+                "position": 0.7
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#FFFFFF",
+              "zone": "crown",
+              "params": {
+                "u": 0.0,
+                "position": 0.78,
+                "width": 0.24,
+                "length": 0.22
+              }
+            },
+            {
+              "type": "outline",
+              "color": "#D7101B",
+              "zone": "crown",
+              "params": {
+                "width": 0.012
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.265,
+                "position": 0.026,
+                "width": 0.056,
+                "length": 0.235
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.249,
+                "position": 0.077,
+                "width": 0.056,
+                "length": 0.251
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.234,
+                "position": 0.129,
+                "width": 0.056,
+                "length": 0.266
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.218,
+                "position": 0.181,
+                "width": 0.056,
+                "length": 0.282
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.203,
+                "position": 0.232,
+                "width": 0.056,
+                "length": 0.297
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.187,
+                "position": 0.284,
+                "width": 0.056,
+                "length": 0.313
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "all",
+              "params": {
+                "u": 0.15,
+                "position": 0.665,
+                "width": 0.042,
+                "length": 0.35
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "visor-rim",
+              "params": {
+                "u": 0.16,
+                "position": 0.36,
+                "width": 0.045,
+                "length": 0.34
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "u": 0.15,
+                "position": 0.62,
+                "width": 0.04,
+                "length": 0.14,
+                "angle": 50,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "u": 0.15,
+                "position": 0.4,
+                "width": 0.04,
+                "length": 0.12,
+                "angle": -55,
+                "mirror": true
+              },
+              "color2": "#FFFFFF"
+            },
+            {
+              "type": "text",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.16,
+                "position": 0.14,
+                "size": 0.04,
+                "mirror": true,
+                "value": "NIGEL MANSELL"
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "all",
+              "params": {
+                "u": 0.1,
+                "position": 0.23,
+                "width": 0.07,
+                "length": 0.045,
+                "mirror": true,
+                "country": "GB"
+              }
+            }
+          ],
+          "visorStrip": "#D7101B",
+          "visorTint": "clear",
+          "notes": "Ferrari. Misma composición: blanco, casquete azul marino casi negro en lo alto y la nuca, dos bandas rojas horizontales alrededor de la nuca, bajo azul marino detrás y diagonales rojas que forman la flecha hacia la visera; franja de visera roja lisa; Union Jack pequeña en los costados bajos delanteros, junto al nombre manuscrito. Logos omitidos (Marlboro en lo alto, costados y mentonera, Ferrari, Arai). S para 1990 (réplica de ese año); 1989 V, mismo equipo, inferido.",
+          "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/nigel-mansell-1990-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
             {
               "url": "https://www.diariomotor.com/competicion/2015/05/19/cascos-historicos-nigel-leo-y-greg-mansell/",
               "kind": "text",
@@ -2118,39 +4115,160 @@
         {
           "id": "nigel-mansell-2",
           "from": 1991,
-          "to": 1995,
+          "to": 1992,
           "base": "#FFFFFF",
           "finish": "gloss",
           "layers": [
             {
-              "type": "arrow",
-              "color": "#D7101B",
-              "zone": "side",
+              "type": "crown",
+              "color": "#1B2550",
+              "zone": "crown",
               "params": {
-                "position": 0.5,
-                "length": 0.4,
-                "size": 0.3,
-                "mirror": true
+                "position": 0.7
               }
             },
             {
               "type": "panel",
-              "color": "#1E3C96",
-              "zone": "rear",
+              "color": "#FFFFFF",
+              "zone": "crown",
               "params": {
-                "u": 0.5,
-                "position": 0.5,
-                "width": 0.5,
-                "length": 0.2
+                "u": 0.0,
+                "position": 0.78,
+                "width": 0.24,
+                "length": 0.22
               }
             },
             {
-              "type": "text",
-              "color": "#1E3C96",
+              "type": "outline",
+              "color": "#D7101B",
+              "zone": "crown",
+              "params": {
+                "width": 0.012
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.265,
+                "position": 0.026,
+                "width": 0.056,
+                "length": 0.235
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.249,
+                "position": 0.077,
+                "width": 0.056,
+                "length": 0.251
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.234,
+                "position": 0.129,
+                "width": 0.056,
+                "length": 0.266
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.218,
+                "position": 0.181,
+                "width": 0.056,
+                "length": 0.282
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.203,
+                "position": 0.232,
+                "width": 0.056,
+                "length": 0.297
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.187,
+                "position": 0.284,
+                "width": 0.056,
+                "length": 0.313
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "all",
+              "params": {
+                "u": 0.15,
+                "position": 0.665,
+                "width": 0.042,
+                "length": 0.35
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "visor-rim",
+              "params": {
+                "u": 0.16,
+                "position": 0.36,
+                "width": 0.045,
+                "length": 0.34
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
               "zone": "side",
               "params": {
-                "position": 0.28,
-                "size": 0.05,
+                "u": 0.15,
+                "position": 0.62,
+                "width": 0.04,
+                "length": 0.14,
+                "angle": 50,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "u": 0.15,
+                "position": 0.4,
+                "width": 0.04,
+                "length": 0.12,
+                "angle": -55,
+                "mirror": true
+              },
+              "color2": "#FFFFFF"
+            },
+            {
+              "type": "text",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.16,
+                "position": 0.14,
+                "size": 0.04,
                 "mirror": true,
                 "value": "NIGEL MANSELL"
               }
@@ -2158,26 +4276,229 @@
             {
               "type": "flag",
               "color": "#111111",
-              "zone": "chin",
+              "zone": "all",
               "params": {
-                "position": 0.15,
-                "size": 0.1,
+                "u": 0.1,
+                "position": 0.23,
+                "width": 0.07,
+                "length": 0.045,
+                "mirror": true,
                 "country": "GB"
-              }
-            },
-            {
-              "type": "ring",
-              "color": "#1E3C96",
-              "zone": "crown",
-              "params": {
-                "position": 0.85,
-                "width": 0.06
               }
             }
           ],
           "visorTint": "clear",
-          "notes": "Desde la vuelta a Williams en 1991 añade un aro azul en lo alto, que mantiene hasta el final (1992, 1994, McLaren 1995). 1993 no corrió en F1.",
+          "notes": "Vuelta a Williams-Renault. Blanco, casquete azul marino en lo alto y la nuca con una lengua blanca delante perfilada de rojo (la «U» que rodea el cénit visto desde arriba), dos bandas rojas horizontales alrededor de la nuca, bajo azul marino detrás y diagonales rojas que convergen en la bisagra de la visera (flecha, Union Jack estilizada). Union Jack pequeña en los costados bajos delanteros y nombre manuscrito. Franja de visera negra lisa. Logos omitidos (Labatt's y Canon en el cénit, elf/Renault, Harrods, Camel en paneles amarillos de la parte baja, Zeon, Arai). Réplicas de 1991 y 1992 iguales.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/copy-of-nigel-mansell-1991-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
+            {
+              "url": "https://www.allracinghelmets.com/products/nigel-mansell-1992-f1-replica-helmet-scale-1-2",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
+            {
+              "url": "https://www.diariomotor.com/competicion/2015/05/19/cascos-historicos-nigel-leo-y-greg-mansell/",
+              "kind": "text",
+              "what": "Fondo blanco; líneas rojas que forman una flecha hacia delante y azul detrás, inspiradas en la Union Jack; nombre manuscrito; bandera británica en la mentonera y luego en los costados; desde su vuelta a Williams (1991) un aro azul en lo alto hasta el final de su carrera."
+            },
+            {
+              "url": "https://www.autosport.com/f1/news/ten-best-f1-helmet-designs-villeneuve-hill-and-other-iconic-helmets-5017127/5017127/",
+              "kind": "text",
+              "what": "Colores de la Union Jack durante toda su carrera, con una flecha que apunta a la visera."
+            }
+          ],
+          "confidence": "S",
+          "fallback": false,
+          "visorStrip": "#111111"
+        },
+        {
+          "id": "nigel-mansell-6",
+          "from": 1994,
+          "to": 1995,
+          "base": "#FFFFFF",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "crown",
+              "color": "#1B2550",
+              "zone": "crown",
+              "params": {
+                "position": 0.7
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#FFFFFF",
+              "zone": "crown",
+              "params": {
+                "u": 0.0,
+                "position": 0.78,
+                "width": 0.24,
+                "length": 0.22
+              }
+            },
+            {
+              "type": "outline",
+              "color": "#D7101B",
+              "zone": "crown",
+              "params": {
+                "width": 0.012
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.265,
+                "position": 0.026,
+                "width": 0.056,
+                "length": 0.235
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.249,
+                "position": 0.077,
+                "width": 0.056,
+                "length": 0.251
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.234,
+                "position": 0.129,
+                "width": 0.056,
+                "length": 0.266
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.218,
+                "position": 0.181,
+                "width": 0.056,
+                "length": 0.282
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.203,
+                "position": 0.232,
+                "width": 0.056,
+                "length": 0.297
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#1B2550",
+              "zone": "all",
+              "params": {
+                "u": 0.187,
+                "position": 0.284,
+                "width": 0.056,
+                "length": 0.313
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "all",
+              "params": {
+                "u": 0.15,
+                "position": 0.665,
+                "width": 0.042,
+                "length": 0.35
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "visor-rim",
+              "params": {
+                "u": 0.16,
+                "position": 0.36,
+                "width": 0.045,
+                "length": 0.34
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "u": 0.15,
+                "position": 0.62,
+                "width": 0.04,
+                "length": 0.14,
+                "angle": 50,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "u": 0.15,
+                "position": 0.4,
+                "width": 0.04,
+                "length": 0.12,
+                "angle": -55,
+                "mirror": true
+              },
+              "color2": "#FFFFFF"
+            },
+            {
+              "type": "text",
+              "color": "#111111",
+              "zone": "side",
+              "params": {
+                "u": 0.16,
+                "position": 0.14,
+                "size": 0.04,
+                "mirror": true,
+                "value": "NIGEL MANSELL"
+              }
+            },
+            {
+              "type": "flag",
+              "color": "#111111",
+              "zone": "all",
+              "params": {
+                "u": 0.1,
+                "position": 0.23,
+                "width": 0.07,
+                "length": 0.045,
+                "mirror": true,
+                "country": "GB"
+              }
+            }
+          ],
+          "visorStrip": null,
+          "visorTint": "clear",
+          "notes": "Williams 1994 y McLaren 1995: sin réplica de esos años; se extiende la disposición de 1991-1992 (casquete azul marino con lengua blanca, dos bandas rojas, flecha de diagonales rojas, Union Jack en los costados) para tapar el hueco. 1993 no corrió en F1 (la réplica de IndyCar de 1993 confirma que mantenía la misma composición). V: años sin evidencia fotográfica; franja de visera de color desconocido.",
+          "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/nigel-mansell-1992-f1-replica-helmet-scale-1-2",
+              "kind": "image",
+              "what": "Réplica 1:1 de 1992, usada como referencia de la disposición; no muestra 1994-1995"
+            },
             {
               "url": "https://www.diariomotor.com/competicion/2015/05/19/cascos-historicos-nigel-leo-y-greg-mansell/",
               "kind": "text",
@@ -2202,53 +4523,120 @@
           "id": "patrick-depailler-1",
           "from": 1980,
           "to": 1980,
-          "base": "#1E4FA0",
+          "base": "#1B2350",
           "finish": "gloss",
           "layers": [
             {
-              "type": "stripe",
-              "color": "#FFFFFF",
+              "type": "band",
+              "color": "#F2F2F2",
+              "zone": "all",
+              "params": {
+                "position": 0.68,
+                "width": 0.1
+              }
+            },
+            {
+              "type": "band",
+              "color": "#D7101B",
               "zone": "all",
               "params": {
                 "position": 0.5,
-                "width": 0.05,
-                "length": 1,
-                "angle": 8
+                "width": 0.13
               }
             },
             {
               "type": "stripe",
+              "color": "#1B2350",
+              "zone": "all",
+              "params": {
+                "position": 0.535,
+                "width": 0.015
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#D7101B",
+              "zone": "side",
+              "params": {
+                "u": 0.15,
+                "position": 0.62,
+                "length": 0.07,
+                "width": 0.24,
+                "mirror": true
+              }
+            },
+            {
+              "type": "panel",
               "color": "#D7101B",
               "zone": "all",
               "params": {
-                "position": 0.56,
-                "width": 0.02,
-                "length": 1,
-                "angle": -8
+                "u": 0,
+                "position": 0.8,
+                "length": 0.3,
+                "width": 0.28
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#1B2350",
+              "zone": "all",
+              "params": {
+                "u": 0,
+                "position": 0.86,
+                "length": 0.05,
+                "width": 0.3
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#F2F2F2",
+              "zone": "all",
+              "params": {
+                "u": 0,
+                "position": 0.28,
+                "length": 0.26,
+                "width": 0.13
+              }
+            },
+            {
+              "type": "panel",
+              "color": "#D7101B",
+              "zone": "all",
+              "params": {
+                "u": 0,
+                "position": 0.28,
+                "length": 0.1,
+                "width": 0.07
               }
             },
             {
               "type": "text",
               "color": "#FFFFFF",
-              "zone": "front",
+              "zone": "all",
               "params": {
-                "position": 0.3,
-                "size": 0.05,
-                "mirror": true,
+                "u": 0,
+                "position": 0.08,
+                "size": 0.1,
                 "value": "p.depailler"
               }
             }
           ],
+          "visorStrip": "#FFFFFF",
           "visorTint": "clear",
-          "notes": "Azul Francia; una banda blanca rodea el casco, bajo la visera delante y por encima detrás; una línea roja va encima delante, la cruza y pasa por debajo detrás (tricolor estilizada). Nombre en minúsculas blancas bajo la visera. Igual desde 1974 hasta 1980.",
+          "notes": "Azul marino con banda blanca alta y banda roja más baja con un filete azul dentro, alrededor de todo el casco (en la nuca: casquete azul, blanco, rojo fino, filete azul, rojo ancho y azul abajo). Delante el rojo sube por detrás de la visera hasta la frente, que es roja con una franja azul en el centro. Bajo la visera, un bloque rojo sobre fondo blanco y el nombre p.depailler en minúsculas blancas junto al borde. Franja de visera blanca. Logos de patrocinadores (tabaco, petrolera, neumáticos) omitidos. La réplica es de 1979 (Ligier); se usa para 1980 porque la fuente de texto da el diseño sin cambios de 1974 a 1980, pero no hay foto fechada de su temporada en Alfa Romeo.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/patrick-depailler-1979-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca); casco de 1979, diseño que la fuente de texto da igual en 1980"
+            },
             {
               "url": "https://www.diariomotor.com/competicion/2015/10/06/cascos-historicos-patrick-depailler/",
               "kind": "text",
               "what": "Azul Francia con banda blanca inclinada y línea roja que la cruza; nombre en minúsculas blancas bajo la visera; sin cambios de 1974 a 1980."
             }
           ],
-          "confidence": "S",
+          "confidence": "V",
           "fallback": false
         }
       ]
@@ -2924,7 +5312,7 @@
             }
           ],
           "visorTint": "clear",
-          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (CL) y la bandera en los costados. Pendiente de fotos fechadas de Commons.",
+          "notes": "Respaldo sin fuente: no se ha encontrado ninguna descripción fiable de su casco en las fuentes consultadas (Wikipedia, serie «Cascos históricos» de Diariomotor, fichas de subastas). Diseño genérico con los colores de la bandera de su nacionalidad (CL) y la bandera en los costados. Pendiente de fotos fechadas de Commons. Réplica de allracinghelmets.com Eliseo Salazar 2000 omitida: casco de IRL/Indy de 2000, fuera de sus temporadas de F1 1981-1983.",
           "sources": [],
           "confidence": "NV",
           "fallback": true
@@ -3579,24 +5967,68 @@
           "id": "niki-lauda-2",
           "from": 1983,
           "to": 1985,
-          "base": "#C8102E",
+          "base": "#D7141E",
           "finish": "gloss",
           "layers": [
             {
-              "type": "panel",
+              "type": "band",
+              "color": "#FFFFFF",
+              "color2": "#D7141E",
+              "zone": "all",
+              "params": {
+                "position": 0.13,
+                "width": 0.26
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7141E",
+              "zone": "all",
+              "params": {
+                "position": 0.12,
+                "width": 0.01
+              }
+            },
+            {
+              "type": "stripe",
               "color": "#FFFFFF",
               "zone": "side",
               "params": {
-                "u": 0.25,
-                "position": 0.5,
-                "size": 0.18,
+                "u": 0.18,
+                "position": 0.25,
+                "width": 0.18,
+                "length": 0.14,
+                "angle": 40,
                 "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.665,
+                "width": 0.13
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#D7141E",
+              "zone": "all",
+              "params": {
+                "position": 0.592,
+                "width": 0.008
               }
             }
           ],
           "visorTint": "clear",
-          "notes": "Colores invertidos: rojo (menos intenso que el de los 70) con la L de la aerolínea en blanco, aquí un bloque blanco liso. Diariomotor lo fecha en 1983; 1984-1985 inferidos (Wikipedia, sin cita).",
+          "notes": "Rojo brillante con la L de su aerolínea en blanco en cada costado: es un logotipo y se reduce a formas lisas: banda blanca baja ancha alrededor de la carcasa (v 0-0,26) con un filete rojo fino que recorre nuca y costados, y un trazo blanco ancho e inclinado (la parte alta hacia la nuca) que sube del costado bajo hasta la banda alta; el trazo es una aproximación de la letra. Banda blanca ancha por encima de la visera que da toda la vuelta, con un filete rojo debajo; cénit rojo. Omitidos: patrocinadores de la banda alta, de la franja de visera (blanca con bloque azul) y de la mentonera, y el logotipo del frente. La réplica 1:1 es de 1984; 1983 por Diariomotor (base roja con la L blanca) y 1985 inferido (Wikipedia, sin cita). Omitidas las réplicas de 1975 y 1976 de allracinghelmets.com: son de su etapa en Ferrari, fuera de las temporadas jugables (1982-1985).",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/niki-lauda-1984-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
             {
               "url": "https://en.wikipedia.org/wiki/Niki_Lauda",
               "kind": "text",
@@ -3609,7 +6041,9 @@
             }
           ],
           "confidence": "V",
-          "fallback": false
+          "fallback": false,
+          "visorStrip": "#FFFFFF",
+          "chin": "#D7141E"
         }
       ]
     },
@@ -4255,19 +6689,60 @@
       "name": "Ayrton Senna",
       "designs": [
         {
-          "id": "ayrton-senna-1",
+          "id": "ayrton-senna-3",
           "from": 1984,
-          "to": 1993,
-          "base": "#F6C800",
+          "to": 1984,
+          "base": "#F6C300",
           "finish": "gloss",
           "layers": [
             {
               "type": "band",
               "color": "#00843D",
-              "color2": "#2F6DB5",
+              "color2": "#111111",
               "zone": "visor-rim",
               "params": {
-                "position": 0.62,
+                "position": 0.635,
+                "width": 0.125,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.713,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.557,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.415,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#1B2650",
+              "color2": "#00843D",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.35,
                 "width": 0.1,
                 "mirror": true
               }
@@ -4277,32 +6752,304 @@
               "color": "#FFFFFF",
               "zone": "visor-rim",
               "params": {
-                "position": 0.565,
-                "width": 0.012,
-                "mirror": true
-              }
-            },
-            {
-              "type": "band",
-              "color": "#2F6DB5",
-              "color2": "#00843D",
-              "zone": "visor-rim",
-              "params": {
-                "position": 0.32,
-                "width": 0.07,
+                "position": 0.285,
+                "width": 0.008,
                 "mirror": true
               }
             }
           ],
           "visorStrip": null,
           "visorTint": "clear",
-          "chin": "#F6C800",
-          "notes": "Casco amarillo entero (amarillo sol intenso). Dos bandas horizontales salen de la abertura de la visera y rodean el casco hacia la nuca: verde ancha por encima de la visera y azul metálico claro, más estrecha, por debajo; cada banda va perfilada con el color de la otra (color2) y entre ellas corre un filete blanco fino. Variantes no modeladas: en algunas carreras de 1985 y 1986 el amarillo fue flúor y a veces la banda azul fue negra. Sin franja de visera verificada.",
+          "notes": "Toleman 1984. Amarillo intenso; banda verde ancha sobre la visera perfilada en negro fino y banda azul marino oscuro bajo ella perfilada en verde, con filetes blancos finos por fuera de cada perfil; las bandas rodean el casco hasta la nuca. Cénit amarillo liso. Carcasa de visera ancha de la época. Logos de patrocinadores en el casquete, la mentonera y los costados omitidos. Visera transparente sin franja. Mentonera en el color base: la banda inferior y sus filetes la cruzan bajo la visera, como en la vista frontal de la réplica; filete blanco fino por encima y por debajo de la banda verde.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/ayrton-senna-1984-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
             {
               "url": "https://en.wikipedia.org/wiki/Ayrton_Senna#Helmet_design",
               "kind": "text",
-              "what": "Diseño de Sid Mosca desde 1979: fondo amarillo, franja verde sobre la visera y azul metálico claro bajo ella, perfiladas con el color de la otra; amarillo flúor en algunas carreras de 1985-86; azul a veces negro."
+              "what": "Diseño de Sid Mosca desde 1979: fondo amarillo, franja verde sobre la visera y azul metálico claro bajo ella, perfiladas con el color de la otra; amarillo flúor en algunas carreras de 1985-86; azul a veces negro; en 1994 amarillo más claro."
+            },
+            {
+              "url": "https://www.mclaren.com/racing/heritage/formula-1/drivers/ayrton-senna/the-story-behind-ayrton-sennas-helmet-f1s-most-iconic-design/",
+              "kind": "text",
+              "what": "Verde arriba y azul abajo saliendo de la mirada del piloto, con detalle blanco fino entre las líneas."
+            }
+          ],
+          "confidence": "S",
+          "fallback": false
+        },
+        {
+          "id": "ayrton-senna-4",
+          "from": 1985,
+          "to": 1986,
+          "base": "#D6E43A",
+          "finish": "fluo",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#007A3D",
+              "color2": "#111111",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.635,
+                "width": 0.125,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.713,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.557,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.415,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#141414",
+              "color2": "#007A3D",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.35,
+                "width": 0.1,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.285,
+                "width": 0.008,
+                "mirror": true
+              }
+            }
+          ],
+          "visorStrip": "#FFFFFF",
+          "visorTint": "clear",
+          "notes": "Lotus 1985-1986. La réplica (misma serie de fotos para 1985 y 1986) muestra amarillo flúor lima y la banda inferior negra en vez de azul, con la banda verde y los filetes blancos y verdes de siempre; Wikipedia lo sitúa solo en algunas carreras de 1985-86 y el resto del año el amarillo habitual: V por el rango. Franja de visera blanca con los extremos celestes (logos omitidos). Logos del casquete, la mentonera y los costados omitidos. Mentonera en el color base: la banda inferior y sus filetes la cruzan bajo la visera, como en la vista frontal de la réplica; filete blanco fino por encima y por debajo de la banda verde.",
+          "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/ayrton-senna-1985-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
+            {
+              "url": "https://www.allracinghelmets.com/products/ayrton-senna-1986-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
+            {
+              "url": "https://en.wikipedia.org/wiki/Ayrton_Senna#Helmet_design",
+              "kind": "text",
+              "what": "Diseño de Sid Mosca desde 1979: fondo amarillo, franja verde sobre la visera y azul metálico claro bajo ella, perfiladas con el color de la otra; amarillo flúor en algunas carreras de 1985-86; azul a veces negro; en 1994 amarillo más claro."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "ayrton-senna-5",
+          "from": 1987,
+          "to": 1987,
+          "base": "#F2B400",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#00843D",
+              "color2": "#111111",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.635,
+                "width": 0.125,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.713,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.557,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.415,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#1B2650",
+              "color2": "#00843D",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.35,
+                "width": 0.1,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.285,
+                "width": 0.008,
+                "mirror": true
+              }
+            }
+          ],
+          "visorStrip": "#FFFFFF",
+          "visorTint": "smoke",
+          "notes": "Lotus 1987. Amarillo de siempre (la réplica sale más anaranjada, casi ámbar, probablemente por la luz o la pintura; se acerca al amarillo habitual), con la banda verde y la azul marino perfiladas y los filetes blancos; visera ahumada con franja blanca de extremos celestes (logos omitidos). Tono inferido: V. Logos del casquete, la mentonera y los costados omitidos. Mentonera en el color base: la banda inferior y sus filetes la cruzan bajo la visera, como en la vista frontal de la réplica; filete blanco fino por encima y por debajo de la banda verde.",
+          "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/copy-of-ayrton-senna-1987-f1-replica-helmet-scale-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
+            {
+              "url": "https://en.wikipedia.org/wiki/Ayrton_Senna#Helmet_design",
+              "kind": "text",
+              "what": "Diseño de Sid Mosca desde 1979: fondo amarillo, franja verde sobre la visera y azul metálico claro bajo ella, perfiladas con el color de la otra; amarillo flúor en algunas carreras de 1985-86; azul a veces negro; en 1994 amarillo más claro."
+            }
+          ],
+          "confidence": "V",
+          "fallback": false
+        },
+        {
+          "id": "ayrton-senna-6",
+          "from": 1988,
+          "to": 1989,
+          "base": "#F4C300",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#00843D",
+              "color2": "#111111",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.635,
+                "width": 0.125,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.713,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.557,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.415,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#1B2650",
+              "color2": "#00843D",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.35,
+                "width": 0.1,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.285,
+                "width": 0.008,
+                "mirror": true
+              }
+            }
+          ],
+          "visorStrip": "#111111",
+          "visorTint": "clear",
+          "notes": "McLaren 1988-1989. Amarillo intenso; banda verde ancha sobre la visera perfilada en negro fino y banda azul marino oscuro bajo ella perfilada en verde, con filetes blancos finos por fuera de cada perfil; rodean el casco hasta la nuca. Cénit amarillo liso. Visera transparente (réplicas de 1988 y 1989) con franja negra (logos omitidos). Logos del casquete, la mentonera y los costados omitidos. Mentonera en el color base: la banda inferior y sus filetes la cruzan bajo la visera; filete blanco fino por encima y por debajo de la banda verde. Productos omitidos: karting 1977, 1978 y 1979, Fórmula Ford 1600 de 1981 y test F1 de 1983 (fuera de las temporadas de F1), karting de París-Bercy 1993 (no es F1), test de Paul Ricard 1994 (no es un GP), «10 years Platinum Edition» (edición conmemorativa) y casco Salah Al Lawati (encargo de un cliente, no lo llevó Senna).",
+          "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/ayrton-senna-1988-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
+            {
+              "url": "https://www.allracinghelmets.com/products/ayrton-senna-1989-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
+            {
+              "url": "https://en.wikipedia.org/wiki/Ayrton_Senna#Helmet_design",
+              "kind": "text",
+              "what": "Diseño de Sid Mosca desde 1979: fondo amarillo, franja verde sobre la visera y azul metálico claro bajo ella, perfiladas con el color de la otra; amarillo flúor en algunas carreras de 1985-86; azul a veces negro; en 1994 amarillo más claro."
             },
             {
               "url": "https://www.mclaren.com/racing/heritage/formula-1/drivers/ayrton-senna/the-story-behind-ayrton-sennas-helmet-f1s-most-iconic-design/",
@@ -4320,23 +7067,64 @@
               "what": "Fotos con licencia libre de cascos de Senna, solo consulta visual de la disposición (no se descargan)."
             }
           ],
-          "confidence": "V",
+          "confidence": "S",
           "fallback": false
         },
         {
-          "id": "ayrton-senna-2",
-          "from": 1994,
-          "to": 1994,
-          "base": "#F3E27A",
+          "id": "ayrton-senna-1",
+          "from": 1990,
+          "to": 1993,
+          "base": "#F4C300",
           "finish": "gloss",
           "layers": [
             {
               "type": "band",
               "color": "#00843D",
-              "color2": "#2F6DB5",
+              "color2": "#111111",
               "zone": "visor-rim",
               "params": {
-                "position": 0.62,
+                "position": 0.635,
+                "width": 0.125,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.713,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.557,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.415,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#1B2650",
+              "color2": "#00843D",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.35,
                 "width": 0.1,
                 "mirror": true
               }
@@ -4346,35 +7134,146 @@
               "color": "#FFFFFF",
               "zone": "visor-rim",
               "params": {
-                "position": 0.565,
-                "width": 0.012,
+                "position": 0.285,
+                "width": 0.008,
+                "mirror": true
+              }
+            }
+          ],
+          "visorStrip": "#111111",
+          "visorTint": "smoke",
+          "notes": "McLaren 1990-1993. Amarillo intenso; banda verde ancha sobre la visera perfilada en negro fino y banda azul marino oscuro (más oscura que el azul metálico claro que citan los textos) bajo ella perfilada en verde, con filetes blancos finos por fuera de cada perfil; rodean el casco hasta la nuca. Cénit amarillo liso. Franja de visera negra (logos omitidos); visera ahumada (1988-1989 van en ayrton-senna-6 con visera transparente). Variantes de patrocinio no modeladas: franja blanca en Phoenix 1990 y Kenwood en 1993 (solo cambian logos). Logos del casquete, la mentonera, los costados y la banda azul de 1993 omitidos. Mentonera en el color base: la banda inferior y sus filetes la cruzan bajo la visera, como en la vista frontal de la réplica; filete blanco fino por encima y por debajo de la banda verde. Variantes Rheos y Rheos Acura de 1990 omitidas: solo cambian logos.",
+          "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/ayrton-senna-1990-f1-replica-helmet-scale-1-2",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
+            {
+              "url": "https://www.allracinghelmets.com/products/ayrton-senna-1990-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
+            {
+              "url": "https://www.allracinghelmets.com/products/ayrton-senna-1992-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
+            {
+              "url": "https://www.allracinghelmets.com/products/ayrton-senna-1993-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
+            {
+              "url": "https://en.wikipedia.org/wiki/Ayrton_Senna#Helmet_design",
+              "kind": "text",
+              "what": "Diseño de Sid Mosca desde 1979: fondo amarillo, franja verde sobre la visera y azul metálico claro bajo ella, perfiladas con el color de la otra; amarillo flúor en algunas carreras de 1985-86; azul a veces negro; en 1994 amarillo más claro."
+            },
+            {
+              "url": "https://www.mclaren.com/racing/heritage/formula-1/drivers/ayrton-senna/the-story-behind-ayrton-sennas-helmet-f1s-most-iconic-design/",
+              "kind": "text",
+              "what": "Verde arriba y azul abajo saliendo de la mirada del piloto, con detalle blanco fino entre las líneas."
+            },
+            {
+              "url": "https://www.goodwood.com/estate/estate-news/origin-of-an-icon/",
+              "kind": "text",
+              "what": "Dos bandas horizontales desde la abertura de la visera; colores de la bandera de Brasil; solo ajustes ocasionales en 15 años."
+            },
+            {
+              "url": "https://commons.wikimedia.org/wiki/Category:Helmets_of_Ayrton_Senna",
+              "kind": "image",
+              "what": "Fotos con licencia libre de cascos de Senna, solo consulta visual de la disposición (no se descargan)."
+            }
+          ],
+          "confidence": "S",
+          "fallback": false
+        },
+        {
+          "id": "ayrton-senna-2",
+          "from": 1994,
+          "to": 1994,
+          "base": "#F5CC1C",
+          "finish": "gloss",
+          "layers": [
+            {
+              "type": "band",
+              "color": "#00843D",
+              "color2": "#111111",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.635,
+                "width": 0.125,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.713,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.557,
+                "width": 0.008,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.415,
+                "width": 0.008,
                 "mirror": true
               }
             },
             {
               "type": "band",
-              "color": "#2F6DB5",
+              "color": "#1B2650",
               "color2": "#00843D",
               "zone": "visor-rim",
               "params": {
-                "position": 0.32,
-                "width": 0.07,
+                "position": 0.35,
+                "width": 0.1,
+                "mirror": true
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#FFFFFF",
+              "zone": "visor-rim",
+              "params": {
+                "position": 0.285,
+                "width": 0.008,
                 "mirror": true
               }
             }
           ],
-          "visorStrip": null,
+          "visorStrip": "#111111",
           "visorTint": "clear",
-          "chin": "#F3E27A",
-          "notes": "Mismo diseño de bandas verde y azul, pero con un amarillo más claro y pálido para casar con el azul y blanco del Williams de 1994.",
+          "notes": "Williams 1994. Misma disposición de bandas verde y azul marino con perfiles y filetes. Wikipedia habla de un amarillo más claro y pálido para casar con el Williams; la réplica lo muestra apenas más claro que el de McLaren, así que el tono es un término medio: V. Franja de visera negra con zona central blanca (logos omitidos). Logos del casquete, la mentonera y los costados omitidos. Mentonera en el color base: la banda inferior y sus filetes la cruzan bajo la visera, como en la vista frontal de la réplica; filete blanco fino por encima y por debajo de la banda verde.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/ayrton-senna-1994-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
             {
               "url": "https://en.wikipedia.org/wiki/Ayrton_Senna#Helmet_design",
               "kind": "text",
-              "what": "En 1994 el casco fue de un amarillo más claro y pálido para complementar el azul y blanco del Williams."
+              "what": "Diseño de Sid Mosca desde 1979: fondo amarillo, franja verde sobre la visera y azul metálico claro bajo ella, perfiladas con el color de la otra; amarillo flúor en algunas carreras de 1985-86; azul a veces negro; en 1994 amarillo más claro."
             }
           ],
-          "confidence": "S",
+          "confidence": "V",
           "fallback": false
         }
       ]
@@ -4527,55 +7426,135 @@
           "id": "gerhard-berger-3",
           "from": 1986,
           "to": 1986,
-          "base": "#FFFFFF",
+          "base": "#1F3A7A",
           "finish": "gloss",
           "layers": [
             {
-              "type": "panel",
-              "color": "#00843D",
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.05,
+                "width": 0.012
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#F4D000",
+              "color2": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "u": 0,
+                "position": 0.2,
+                "width": 0.2,
+                "length": 0.34
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#E8231E",
+              "color2": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "u": 0,
+                "position": 0.385,
+                "width": 0.15,
+                "length": 0.34
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#148A3C",
+              "color2": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "u": 0,
+                "position": 0.54,
+                "width": 0.13,
+                "length": 0.34
+              }
+            },
+            {
+              "type": "flame",
+              "color": "#F4D000",
+              "color2": "#FFFFFF",
               "zone": "side",
               "params": {
-                "u": 0.2,
-                "position": 0.5,
-                "size": 0.15,
-                "mirror": true
+                "u": 0.31,
+                "position": 0.2,
+                "width": 0.22000000000000003,
+                "length": 0.09,
+                "count": 4
               }
             },
             {
-              "type": "panel",
-              "color": "#F6D000",
+              "type": "flame",
+              "color": "#E8231E",
+              "color2": "#FFFFFF",
               "zone": "side",
               "params": {
-                "u": 0.3,
-                "position": 0.6,
-                "size": 0.12,
-                "mirror": true
+                "u": 0.31,
+                "position": 0.385,
+                "width": 0.165,
+                "length": 0.09,
+                "count": 4
               }
             },
             {
-              "type": "panel",
-              "color": "#D7101B",
-              "zone": "rear",
+              "type": "flame",
+              "color": "#148A3C",
+              "color2": "#FFFFFF",
+              "zone": "side",
               "params": {
-                "u": 0.5,
-                "position": 0.5,
-                "size": 0.15
+                "u": 0.31,
+                "position": 0.54,
+                "width": 0.14300000000000002,
+                "length": 0.09,
+                "count": 4
               }
             },
             {
-              "type": "panel",
-              "color": "#1E3C96",
-              "zone": "crown",
+              "type": "stripe",
+              "color": "#F4D000",
+              "zone": "all",
               "params": {
-                "u": 0.4,
-                "position": 0.8,
-                "size": 0.15
+                "u": 0,
+                "position": 0.2,
+                "width": 0.2,
+                "length": 0.34
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#E8231E",
+              "zone": "all",
+              "params": {
+                "u": 0,
+                "position": 0.385,
+                "width": 0.15,
+                "length": 0.34
+              }
+            },
+            {
+              "type": "stripe",
+              "color": "#148A3C",
+              "zone": "all",
+              "params": {
+                "u": 0,
+                "position": 0.54,
+                "width": 0.13,
+                "length": 0.34
               }
             }
           ],
           "visorTint": "clear",
-          "notes": "Benetton: diseño único de un año en los colores multicolores del equipo (proyecto del equipo que llevaba la librea hasta los flancos de los neumáticos). Las fuentes no detallan la disposición: los bloques de colores son una aproximación.",
+          "notes": "Benetton 1986: fondo azul con tres franjas de los colores del equipo que nacen en el frente y acaban hacia la nuca en un borde deshilachado perfilado en blanco: amarilla ancha en la mentonera y la parte baja, roja a la altura de la visera y verde por encima (también la franja de la visera es verde). Casquete y nuca azules, filete blanco cerca del borde inferior. El borde deshilachado se aproxima con llamas cortas perfiladas en blanco al final de cada franja (hacia u 0,35-0,4, visibles desde la nuca); logos de patrocinadores y del equipo omitidos. Revisión: franjas roja y verde algo más anchas para que solo las separe el filete blanco, como en las fotos.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/gerhard-berger-1986-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
             {
               "url": "https://en.wikipedia.org/wiki/Gerhard_Berger",
               "kind": "text",
@@ -4587,8 +7566,9 @@
               "what": "1984 azul oscuro con líneas amarillas; 1985 azul más oscuro, líneas más anchas y bandera vertical enmarcada en blanco; 1986 multicolor Benetton; 1987 casi negro con espacio blanco; McLaren bloques blancos detrás y alrededor de la visera; segunda etapa Ferrari bloque trasero azulado con borde blanco; 1996-97 bandera horizontal."
             }
           ],
-          "confidence": "V",
-          "fallback": false
+          "confidence": "S",
+          "fallback": false,
+          "visorStrip": "#148A3C"
         },
         {
           "id": "gerhard-berger-4",
@@ -4826,52 +7806,74 @@
           "id": "gerhard-berger-8",
           "from": 1996,
           "to": 1997,
-          "base": "#141A2E",
+          "base": "#1C1F4E",
           "finish": "gloss",
           "layers": [
+            {
+              "type": "band",
+              "color": "#F2F2F2",
+              "zone": "all",
+              "params": {
+                "position": 0.76,
+                "width": 0.12
+              }
+            },
             {
               "type": "panel",
               "color": "#FFFFFF",
               "zone": "side",
               "params": {
-                "u": 0.2,
-                "position": 0.5,
-                "width": 0.1,
-                "length": 0.25,
+                "u": 0.26,
+                "position": 0.45,
+                "width": 0.38,
+                "length": 0.2,
                 "mirror": true
               }
             },
             {
-              "type": "panel",
-              "color": "#3A5A9A",
-              "zone": "rear",
+              "type": "flag",
+              "color": "#ED2939",
+              "zone": "side",
               "params": {
-                "u": 0.5,
-                "position": 0.55,
-                "width": 0.25,
-                "length": 0.2
+                "u": 0.26,
+                "position": 0.45,
+                "width": 0.34,
+                "length": 0.18,
+                "mirror": true,
+                "country": "AT"
               }
             },
             {
-              "type": "outline",
+              "type": "panel",
               "color": "#FFFFFF",
-              "zone": "rear"
+              "zone": "all",
+              "params": {
+                "u": 0.5,
+                "position": 0.4,
+                "width": 0.56,
+                "length": 0.26
+              }
             },
             {
-              "type": "flag",
-              "color": "#111111",
-              "zone": "side",
+              "type": "panel",
+              "color": "#1C1F4E",
+              "zone": "all",
               "params": {
-                "position": 0.45,
-                "size": 0.12,
-                "mirror": true,
-                "country": "AT"
+                "u": 0.5,
+                "position": 0.4,
+                "width": 0.52,
+                "length": 0.24
               }
             }
           ],
           "visorTint": "clear",
-          "notes": "Benetton 1996-1997: mismo diseño, pero la bandera austriaca pasa de franjas verticales a horizontales (orientación normal de la bandera). Último cambio de su carrera.",
+          "notes": "Benetton 1996-1997: azul marino con una banda blanca alrededor del casquete; en cada costado, un recuadro redondeado con la bandera austriaca en horizontal (rojo, blanco, rojo) perfilado en blanco, y en la nuca un gran recuadro del color de fondo con borde blanco. El producto se titula 1987, pero los patrocinadores (los del Benetton-Renault) y la bandera horizontal lo sitúan en 1996-1997: año del título descartado, por eso V. Logos de patrocinadores y del fabricante omitidos; el recuadro azul claro de patrocinio sobre la visera no se dibuja. Revisión: el recuadro de cada costado se agranda (de detrás de la visera casi hasta el recuadro de la nuca y de la banda del casquete a la altura de la mentonera), con solo un filete blanco alrededor de la bandera; el recuadro de la nuca se estrecha un poco para que no se toquen.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/gerhard-berger-1987-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
             {
               "url": "https://en.wikipedia.org/wiki/Gerhard_Berger",
               "kind": "text",
@@ -4884,7 +7886,8 @@
             }
           ],
           "confidence": "V",
-          "fallback": false
+          "fallback": false,
+          "visorStrip": "#F2F2F2"
         }
       ]
     },

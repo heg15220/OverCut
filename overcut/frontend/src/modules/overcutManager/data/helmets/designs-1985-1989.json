@@ -1633,12 +1633,15 @@
           "finish": "gloss",
           "layers": [
             {
-              "type": "crown",
-              "color": "#0A2A7A",
-              "zone": "crown",
+              "type": "stripe",
+              "color": "#111111",
+              "zone": "side",
               "params": {
-                "position": 0.8,
-                "size": 0.36
+                "u": 0.22,
+                "position": 0.0,
+                "width": 0.42,
+                "angle": 74,
+                "mirror": true
               }
             },
             {
@@ -1646,11 +1649,20 @@
               "color": "#D2141E",
               "zone": "side",
               "params": {
-                "position": 0.5,
-                "width": 0.025,
-                "length": 0.35,
-                "angle": -55,
+                "u": 0.28,
+                "position": 0.0,
+                "width": 0.57,
+                "angle": 74,
                 "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#FFFFFF",
+              "zone": "all",
+              "params": {
+                "position": 0.71,
+                "width": 0.18
               }
             },
             {
@@ -1658,29 +1670,85 @@
               "color": "#111111",
               "zone": "side",
               "params": {
-                "position": 0.44,
-                "width": 0.025,
-                "length": 0.35,
-                "angle": -55,
+                "u": 0.28,
+                "position": 0.583,
+                "width": 0.075,
+                "length": 0.2,
+                "angle": 0,
                 "mirror": true
               }
             },
             {
-              "type": "text",
-              "color": "#111111",
+              "type": "stripe",
+              "color": "#D2141E",
               "zone": "side",
               "params": {
-                "position": 0.28,
-                "size": 0.04,
+                "u": 0.33,
+                "position": 0.485,
+                "width": 0.1,
+                "length": 0.15,
+                "angle": 0,
+                "mirror": true
+              }
+            },
+            {
+              "type": "crown",
+              "color": "#1C5DB0",
+              "zone": "crown",
+              "params": {
+                "position": 0.8
+              }
+            },
+            {
+              "type": "outline",
+              "color": "#111111",
+              "params": {
+                "width": 0.008
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#6CC8F2",
+              "zone": "top",
+              "params": {
+                "position": 0.93,
+                "count": 8,
+                "size": 0.04
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#6CC8F2",
+              "zone": "crown",
+              "params": {
+                "position": 0.86,
+                "count": 14,
+                "size": 0.04
+              }
+            },
+            {
+              "type": "text",
+              "color": "#C9CDD2",
+              "zone": "side",
+              "params": {
+                "u": 0.39,
+                "position": 0.583,
+                "size": 0.045,
                 "mirror": true,
-                "value": "ALESI"
+                "value": "JEAN ALESI"
               }
             }
           ],
-          "visorStrip": null,
+          "visorStrip": "#D2141E",
           "visorTint": "clear",
-          "notes": "Homenaje a Elio de Angelis: fondo blanco con líneas roja y negra que bajan por la parte delantera de los costados y su nombre escrito; casquete azul oscuro en forma de gota (con gotas más pequeñas dentro, no modeladas). Ángulo y anchura de las líneas inferidos.",
+          "chin": "#FFFFFF",
+          "notes": "Homenaje a Elio de Angelis: fondo blanco; en cada costado una «L» invertida doble: línea negra (delante) y roja (detrás) que bajan casi verticales desde detrás de la visera hasta el borde inferior y giran hacia la nuca en dos franjas horizontales (negra encima, roja debajo) que no se tocan en el centro de la nuca (hueco blanco). Casquete azul con gotas azul claro y perfil negro; su nombre en plateado sobre la franja negra. Comprobado con la réplica de 1995 (Ferrari): franja roja en la parte alta de la visera; los logos del patrocinador de tabaco (banda blanca bajo el casquete, mentonera) y del fabricante se omiten. 1989-1994 y 1996-1998 se suponen iguales salvo patrocinadores (las fuentes describen el mismo diseño hasta 1998). La franja roja de visera solo se ve en la réplica de 1995 (años de Ferrari, colores del patrocinador de tabaco, sin texto); en 1989-1990 (Tyrrell), 1996-1997 (Benetton) y 1998 (Sauber) se mantiene por inferencia, sin foto.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/jean-alesi-1995-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Réplica 1:1 de allracinghelmets.com (vistas costado, frente, cénit y nuca)"
+            },
             {
               "url": "https://en.wikipedia.org/wiki/Jean_Alesi",
               "kind": "text",
@@ -1703,12 +1771,15 @@
           "finish": "chrome",
           "layers": [
             {
-              "type": "crown",
-              "color": "#0A2A7A",
-              "zone": "crown",
+              "type": "stripe",
+              "color": "#111111",
+              "zone": "side",
               "params": {
-                "position": 0.8,
-                "size": 0.36
+                "u": 0.22,
+                "position": 0.0,
+                "width": 0.42,
+                "angle": 74,
+                "mirror": true
               }
             },
             {
@@ -1716,11 +1787,20 @@
               "color": "#D2141E",
               "zone": "side",
               "params": {
-                "position": 0.5,
-                "width": 0.025,
-                "length": 0.35,
-                "angle": -55,
+                "u": 0.28,
+                "position": 0.0,
+                "width": 0.57,
+                "angle": 74,
                 "mirror": true
+              }
+            },
+            {
+              "type": "band",
+              "color": "#C0C4C8",
+              "zone": "all",
+              "params": {
+                "position": 0.71,
+                "width": 0.18
               }
             },
             {
@@ -1728,29 +1808,84 @@
               "color": "#111111",
               "zone": "side",
               "params": {
-                "position": 0.44,
-                "width": 0.025,
-                "length": 0.35,
-                "angle": -55,
+                "u": 0.28,
+                "position": 0.583,
+                "width": 0.075,
+                "length": 0.2,
+                "angle": 0,
                 "mirror": true
               }
             },
             {
-              "type": "text",
-              "color": "#111111",
+              "type": "stripe",
+              "color": "#D2141E",
               "zone": "side",
               "params": {
-                "position": 0.28,
-                "size": 0.04,
+                "u": 0.33,
+                "position": 0.485,
+                "width": 0.1,
+                "length": 0.15,
+                "angle": 0,
+                "mirror": true
+              }
+            },
+            {
+              "type": "crown",
+              "color": "#1C5DB0",
+              "zone": "crown",
+              "params": {
+                "position": 0.8
+              }
+            },
+            {
+              "type": "outline",
+              "color": "#111111",
+              "params": {
+                "width": 0.008
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#6CC8F2",
+              "zone": "top",
+              "params": {
+                "position": 0.93,
+                "count": 8,
+                "size": 0.04
+              }
+            },
+            {
+              "type": "dots",
+              "color": "#6CC8F2",
+              "zone": "crown",
+              "params": {
+                "position": 0.86,
+                "count": 14,
+                "size": 0.04
+              }
+            },
+            {
+              "type": "text",
+              "color": "#C9CDD2",
+              "zone": "side",
+              "params": {
+                "u": 0.39,
+                "position": 0.583,
+                "size": 0.045,
                 "mirror": true,
-                "value": "ALESI"
+                "value": "JEAN ALESI"
               }
             }
           ],
           "visorStrip": null,
           "visorTint": "clear",
-          "notes": "El mismo diseño con el fondo blanco cambiado a plateado/cromado. Wikipedia lo fecha en 1999 (Sauber); Diario Motor dice que Bell le dio el fondo cromado por su 150.º GP y que volvió a veces al blanco antes de retirarse en 2001: las carreras en blanco de 1999-2001 no se modelan.",
+          "notes": "El mismo diseño con el fondo blanco cambiado a plateado/cromado (disposición de las líneas tomada de la réplica de 1995 del diseño blanco). Wikipedia lo fecha en 1999 (Sauber); Diario Motor dice que Bell le dio el fondo cromado por su 150.º GP y que volvió a veces al blanco antes de retirarse en 2001: las carreras en blanco de 1999-2001 no se modelan.",
           "sources": [
+            {
+              "url": "https://www.allracinghelmets.com/products/jean-alesi-1995-f1-replica-helmet-scale-1-1",
+              "kind": "image",
+              "what": "Disposición de líneas y casquete del diseño blanco de 1995 (el fondo cromado no aparece)"
+            },
             {
               "url": "https://en.wikipedia.org/wiki/Jean_Alesi",
               "kind": "text",
