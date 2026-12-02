@@ -17,7 +17,7 @@ import { objectiveStatus } from "../engine/board";
 import { driversOf } from "../engine/world";
 import { canRender3D } from "../three/support";
 import { useManager } from "./context";
-import { Badge, Flag, Livery, Rating, TeamBadge, TeamStripe, Layer, layerStyle, useLayerHost } from "./atoms";
+import { Badge, Flag, Livery, Rating, TeamBadge, TeamStripe, Layer, layerStyle, useLayerHost, seatedDrivers } from "./atoms";
 import { EventChoices } from "./Inbox";
 import { GAME_MODE, OBJECTIVE_STATE, inboxBody, inboxTitle, money, objectiveText, ordinal, raceName, t } from "./texts";
 import "./styles/inbox.css";
@@ -104,7 +104,7 @@ export default function Moments() {
       <Frame
         kicker={[career.year, career.owner ? t("Equipo propio", "Your own team") : t("Jefe de equipo", "Team principal"), GAME_MODE[modeOf(career)].name()].join(" · ")}
         title={team.name}
-        stage={<Livery color={team.color} color2={team.color2} width={560} height={320} year={career.year} name={team.name} teamRef={team.custom ? null : team.id} />}
+        stage={<Livery color={team.color} color2={team.color2} width={560} height={320} year={career.year} name={team.name} teamRef={team.custom ? null : team.id} drivers={seatedDrivers(career.world, team)} />}
         strap={
           <>
             <TeamStripe color={team.color} height={20} />
@@ -363,7 +363,7 @@ export default function Moments() {
       <Frame
         kicker={t("Nueva temporada", "New season")}
         title={`${team.name} ${career.year}`}
-        stage={<Livery color={team.color} color2={team.color2} width={560} height={320} year={career.year} name={team.name} teamRef={team.custom ? null : team.id} />}
+        stage={<Livery color={team.color} color2={team.color2} width={560} height={320} year={career.year} name={team.name} teamRef={team.custom ? null : team.id} drivers={seatedDrivers(career.world, team)} />}
         strap={
           <>
             <TeamStripe color={team.color} height={20} />

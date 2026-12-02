@@ -16,7 +16,7 @@ import { circuitFor } from "../engine/venue";
 import { raceRainChance } from "../engine/weather";
 import { pathOf, poseAt } from "../engine/trackGeometry";
 import { useManager } from "./context";
-import { Badge, Bar, DataTable, EmptyState, Flag, Livery, Meter, PageHeader, Panel, Rating, StatTile, Tabs, TeamBadge, TeamStripe } from "./atoms";
+import { Badge, Bar, DataTable, EmptyState, Flag, Livery, Meter, PageHeader, Panel, Rating, StatTile, Tabs, TeamBadge, TeamStripe, seatedDrivers } from "./atoms";
 import { IconAlert, IconChevronRight, IconFastForward, IconRain } from "./icons";
 import ContinueButton from "./ContinueButton";
 import { AREA, OBJECTIVE_STATE, gapText, inboxTitle, money, newsText, objectiveText, ordinal, raceName, shortDate, t } from "./texts";
@@ -169,7 +169,7 @@ function CarCard() {
       }
     >
       <div className="mn-home-car__stage">
-        <Livery color={team.color} color2={team.color2} width={420} height={150} year={career.year} name={team.name} teamRef={team.custom ? null : team.id} />
+        <Livery color={team.color} color2={team.color2} width={420} height={150} year={career.year} name={team.name} teamRef={team.custom ? null : team.id} drivers={seatedDrivers(career.world, team)} />
       </div>
       <dl className="mn-home-car__rating">
         <dt>{t("Valoración del coche", "Car rating")}</dt>

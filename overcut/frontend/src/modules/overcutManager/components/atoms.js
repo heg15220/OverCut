@@ -62,6 +62,13 @@ export const Flag = ({ code, width = 18, title }) =>
  * The car in the team's colours, as the cars of that era looked: a 3D model on
  * a turntable where the browser can draw one, the side view otherwise.
  */
+/**
+ * The drivers a real team's car is shown with: the first sits in it wearing his own helmet of that season
+ * (RF-3D-05, RF-3D-06). Without them the Showroom can only paint a helmet in the team's colours.
+ */
+export const seatedDrivers = (world, team) =>
+  team && !team.custom ? (team.drivers || []).map((id) => ({ driverId: id, name: world?.drivers?.[id]?.name || id })) : null;
+
 export const Livery = ({ color = "#f2b705", color2 = "#10294f", width = 120, year = 2024, name = "", height, teamRef = null, drivers = null }) => {
   const side = <CarSide year={year} color={color} color2={color2} width={width} />;
   if (!canRender3D()) return side;

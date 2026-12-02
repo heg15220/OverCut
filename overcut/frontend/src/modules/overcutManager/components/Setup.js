@@ -20,7 +20,7 @@ import { BACKERS, CUSTOM_COLORS, HEADQUARTERS, enginesFor, shortCode } from "../
 import { DEFAULT_MODE, MODES, seasonWorld, startableYears } from "../engine/career";
 import { ensureSeasonPack, hasSeasonPack, seasonPackYears } from "../engine/packs/seasonPacks";
 import { importCareer, importFile } from "../engine/save";
-import { Bar, Flag, Livery, Rating, Sheet, Tabs, TeamBadge, readableOn } from "./atoms";
+import { Bar, Flag, Livery, Rating, Sheet, Tabs, TeamBadge, readableOn, seatedDrivers } from "./atoms";
 import { IconCheck, IconFlag, IconPlay } from "./icons";
 import { IconArrowLeft, IconArrowRight, IconBranch, IconLock, IconPlus, IconShuffle, IconStar, IconTrash, IconUpload, IconWrench } from "./icons";
 import { AREA, BACKER, GAME_MODE, TIER, locale, money, ordinal, t } from "./texts";
@@ -559,7 +559,7 @@ function TeamPreview({ world, team, rank, total, year }) {
         </div>
       </header>
       <div className="mn-su-stage">
-        <Livery color={team.color} color2={team.color2} width={420} height={210} year={year} name={team.name} teamRef={team.custom ? null : team.id} />
+        <Livery color={team.color} color2={team.color2} width={420} height={210} year={year} name={team.name} teamRef={team.custom ? null : team.id} drivers={seatedDrivers(world, team)} />
       </div>
       <dl className="mn-su-preview__facts">
         <div>
@@ -826,7 +826,7 @@ function ContractCard({ world, kind, teamId, custom, customName, year, name, eng
         </div>
       </div>
       <div className="mn-su-stage mn-su-contract__car">
-        <Livery color={team.color} color2={team.color2} width={480} height={240} year={year} name={team.name} teamRef={team.custom ? null : team.id} />
+        <Livery color={team.color} color2={team.color2} width={480} height={240} year={year} name={team.name} teamRef={team.custom ? null : team.id} drivers={seatedDrivers(world, team)} />
       </div>
     </div>
   );
