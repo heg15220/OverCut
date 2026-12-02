@@ -1,0 +1,549 @@
+{
+ "$comment": "Base de malla de los cascos (RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-07, SRS §3.3/§6/§7.3). La lee tools/assets/blender/prepare_helmet_base.py: importa el modelo de origen (CC BY 4.0, modificado), lo lleva a tamaño real y al marco de las carcasas (Blender: Y adelante, Z arriba, origen en el centro de la cabeza, el mismo que helmet_geometry.Shell), separa sus piezas sueltas y las clasifica con las reglas de `parts` (coordenadas de origen: las de Blender tras importar el GLB, antes de escalar), calcula la UV nominal de la librea (docs/manager/helmets/DESIGN-SCHEMA.md), quita toda la librea, texto y relieve del original, reduce cada LOD y guarda una base por época (helmet-shells.json shells[].base). Esquema: engine/packs/schema/helmet-base.schema.json.",
+ "version": 1,
+ "source": {
+  "id": "f1-helmet-zhouguanyu-24",
+  "title": "F1 Helmet ZhouGuanyu 24",
+  "author": "Miopass",
+  "authorUrl": "https://sketchfab.com/miopass",
+  "url": "https://sketchfab.com/3d-models/f1-helmet-zhouguanyu-24-1124fa1f754645d7b9d54de84009d463",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modified": true,
+  "modifications": "Solo se usa la forma: se escala a tamaño real, se separa en piezas, se reduce de 99.000 a unos 15.000 triángulos (lod0), se le da una UV propia y se sustituyen todas sus texturas (librea, rótulos, número 24, skyline, franja de la visera con texto y mapas de relieve) por la librea procedural de OverCut y materiales lisos; las épocas anteriores a 2019 quitan, escalan o añaden piezas.",
+  "attribution": "\"F1 Helmet ZhouGuanyu 24\" by Miopass (https://sketchfab.com/miopass), CC BY 4.0, modified: geometry only, livery and textures replaced.",
+  "cachePath": "tools/assets/.cache/sources/helmet-base/f1_helmet_zhouguanyu_24.glb",
+  "sha256": "6b2c779831b578258b2fc2d140e97bb3ed3b678ec9aea96155fa341e3376a5c2",
+  "bytes": 60024940,
+  "riskRipped": false,
+  "allowRecolor": true
+ },
+ "fit": {
+  "$comment": "Tamaño y origen: el ancho máximo de la carcasa = 2 × halfWidthM, su cénit a topM sobre el origen y su nuca, a la altura del origen, a rearM detrás (size de la carcasa fitShell de helmet-shells.json, la del casco de origen). sliceM: medio grosor del corte horizontal con que se mide la nuca.",
+  "fitShell": "2019",
+  "sliceM": 0.004
+ },
+ "parts": {
+  "$comment": "Reglas de clasificación por pieza suelta (en orden; gana la primera). mesh = material del GLB de origen; box = centroide en coordenadas de origen ([x], [y], [z]; con absX se compara |x|); uvBox = centroide UV en la textura de origen; largest = la pieza más grande de esa malla. count = cuántas piezas debe encontrar la regla (si el origen cambia, el script falla). object = nodo de salida o null para tirarla; material = ranura si no es la del nodo (tornillos del alerón y de las tomas, que se van con su pieza).",
+  "rules": [
+   {
+    "role": "shell",
+    "mesh": "Helmet_main",
+    "largest": true,
+    "object": "shell",
+    "count": 1
+   },
+   {
+    "role": "neck-trim",
+    "mesh": "Helmet_main",
+    "box": [
+     [
+      -2,
+      2
+     ],
+     [
+      -2,
+      2
+     ],
+     [
+      -1.2,
+      -0.6
+     ]
+    ],
+    "object": "neck_trim",
+    "count": 8
+   },
+   {
+    "role": "eyeport-seal",
+    "mesh": "Helmet_main",
+    "box": [
+     [
+      -2,
+      2
+     ],
+     [
+      0.4,
+      1.6
+     ],
+     [
+      -0.3,
+      0.6
+     ]
+    ],
+    "object": "visor_seal",
+    "count": 1
+   },
+   {
+    "role": "spoiler-fastener",
+    "mesh": "Helmet_main",
+    "box": [
+     [
+      -2,
+      2
+     ],
+     [
+      -1.6,
+      -1.0
+     ],
+     [
+      0.3,
+      0.7
+     ]
+    ],
+    "object": "spoiler",
+    "count": 6,
+    "material": "trim"
+   },
+   {
+    "role": "top-vent-fastener",
+    "mesh": "Helmet_main",
+    "box": [
+     [
+      -2,
+      2
+     ],
+     [
+      -0.5,
+      0.6
+     ],
+     [
+      1.0,
+      1.4
+     ]
+    ],
+    "object": "top_vent",
+    "count": 26,
+    "material": "trim"
+   },
+   {
+    "role": "spoiler",
+    "mesh": "Helmet_Component",
+    "box": [
+     [
+      -2,
+      2
+     ],
+     [
+      -1.6,
+      -0.6
+     ],
+     [
+      0.3,
+      1.2
+     ]
+    ],
+    "object": "spoiler",
+    "count": 2
+   },
+   {
+    "role": "hans-post",
+    "mesh": "Helmet_Component",
+    "box": [
+     [
+      0.5,
+      1.0
+     ],
+     [
+      -1.0,
+      -0.4
+     ],
+     [
+      -0.8,
+      -0.2
+     ]
+    ],
+    "absX": true,
+    "object": "hans_posts",
+    "count": 10
+   },
+   {
+    "role": "visor-pivot",
+    "mesh": "Helmet_Component",
+    "box": [
+     [
+      0.85,
+      1.2
+     ],
+     [
+      0.0,
+      0.4
+     ],
+     [
+      0.0,
+      0.45
+     ]
+    ],
+    "absX": true,
+    "object": "visor_pivots",
+    "count": 8
+   },
+   {
+    "role": "chin-vent",
+    "mesh": "Helmet_Component",
+    "box": [
+     [
+      0.1,
+      0.7
+     ],
+     [
+      1.0,
+      1.6
+     ],
+     [
+      -0.4,
+      0.0
+     ]
+    ],
+    "absX": true,
+    "object": "chin_vents",
+    "count": 2
+   },
+   {
+    "role": "top-vent",
+    "mesh": "Helmet_glass",
+    "box": [
+     [
+      -2,
+      2
+     ],
+     [
+      -0.5,
+      0.6
+     ],
+     [
+      0.85,
+      1.5
+     ]
+    ],
+    "object": "top_vent",
+    "count": 8
+   },
+   {
+    "role": "chin-spoiler",
+    "mesh": "Helmet_glass",
+    "box": [
+     [
+      -2,
+      2
+     ],
+     [
+      0.7,
+      1.6
+     ],
+     [
+      -0.6,
+      -0.15
+     ]
+    ],
+    "object": "chin_spoiler",
+    "count": 2
+   },
+   {
+    "role": "visor-pivot-cap",
+    "mesh": "Helmet_glass",
+    "box": [
+     [
+      0.95,
+      1.2
+     ],
+     [
+      -0.2,
+      0.5
+     ],
+     [
+      0.0,
+      0.45
+     ]
+    ],
+    "absX": true,
+    "object": "visor_pivots",
+    "count": 5
+   },
+   {
+    "role": "visor",
+    "mesh": "Helmet_glass",
+    "uvBox": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.74,
+      1.0
+     ]
+    ],
+    "object": "visor",
+    "count": 1
+   },
+   {
+    "role": "visor-inner",
+    "mesh": "Helmet_glass",
+    "uvBox": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.2,
+      0.47
+     ]
+    ],
+    "object": null,
+    "count": 1
+   },
+   {
+    "role": "visor-frame",
+    "mesh": "Helmet_glass",
+    "uvBox": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.47,
+      0.74
+     ]
+    ],
+    "object": "visor_frame",
+    "count": 1
+   },
+   {
+    "role": "interior",
+    "mesh": "Helmet_inside",
+    "object": "interior",
+    "count": 2
+   }
+  ]
+ },
+ "objects": {
+  "$comment": "Nodos de salida (hijos del vacío helmet). material: ranura de `materials`; livery: lleva la capa UV nominal y la textura de la librea. lod: triángulos objetivo por nivel (Decimate colapsar); 0 = el nodo no va en ese nivel.",
+  "shell": {
+   "material": "livery",
+   "livery": true,
+   "lod": {
+    "lod0": 9000,
+    "lod1": 2800
+   }
+  },
+  "spoiler": {
+   "material": "livery",
+   "livery": true,
+   "lod": {
+    "lod0": 1400,
+    "lod1": 420
+   }
+  },
+  "top_vent": {
+   "material": "livery",
+   "livery": true,
+   "lod": {
+    "lod0": 900,
+    "lod1": 240
+   }
+  },
+  "chin_spoiler": {
+   "material": "livery",
+   "livery": true,
+   "lod": {
+    "lod0": 500,
+    "lod1": 160
+   }
+  },
+  "visor": {
+   "material": "visor",
+   "livery": false,
+   "lod": {
+    "lod0": 900,
+    "lod1": 300
+   }
+  },
+  "visor_frame": {
+   "material": "trim",
+   "livery": false,
+   "lod": {
+    "lod0": 500,
+    "lod1": 160
+   }
+  },
+  "visor_seal": {
+   "material": "trim",
+   "livery": false,
+   "lod": {
+    "lod0": 300,
+    "lod1": 100
+   }
+  },
+  "visor_pivots": {
+   "material": "trim",
+   "livery": false,
+   "lod": {
+    "lod0": 500,
+    "lod1": 120
+   }
+  },
+  "chin_vents": {
+   "material": "trim",
+   "livery": false,
+   "lod": {
+    "lod0": 160,
+    "lod1": 60
+   }
+  },
+  "hans_posts": {
+   "material": "trim",
+   "livery": false,
+   "lod": {
+    "lod0": 500,
+    "lod1": 120
+   }
+  },
+  "neck_trim": {
+   "material": "trim",
+   "livery": false,
+   "lod": {
+    "lod0": 500,
+    "lod1": 160
+   }
+  },
+  "interior": {
+   "material": "interior",
+   "livery": false,
+   "lod": {
+    "lod0": 700,
+    "lod1": 240
+   }
+  }
+ },
+ "materials": {
+  "$comment": "Materiales limpios (ninguna textura del origen). Los colores de trim, interior y franja salen de helmet-livery.json parts; aquí solo lo que no está allí. build_helmet.py cambia la imagen del nodo `livery` de helmet_livery y los valores de acabado y tinte por diseño. placeholderRoughness y visorStripRoughness: rugosidad de la librea de relleno y de la franja (build_helmet.py solo cambia el color de la franja). cullBackfaces: ranuras opacas de una sola cara (glTF doubleSided = false); visera, franja y lengüeta quedan a dos caras.",
+  "names": {
+   "livery": "helmet_livery",
+   "visor": "helmet_visor",
+   "visor_strip": "helmet_visor_strip",
+   "trim": "helmet_trim",
+   "interior": "helmet_interior",
+   "tearoff": "helmet_tearoff"
+  },
+  "trimRoughness": 0.45,
+  "interiorRoughness": 0.9,
+  "tearoff": {
+   "color": "#E9EDF0",
+   "alpha": 0.55,
+   "roughness": 0.3
+  },
+  "placeholderLivery": "#B8BCC4",
+  "placeholderRoughness": 0.2,
+  "visorStripRoughness": 0.35,
+  "cullBackfaces": [
+   "livery",
+   "trim",
+   "interior"
+  ]
+ },
+ "uv": {
+  "$comment": "UV nominal de la librea (DESIGN-SCHEMA.md): phi = ángulo alrededor desde el centro de la cabeza (0 = frente, + = costado izquierdo), t = elevación. El borde real de la abertura de la carcasa (rayos desde el centro entre rayElevationDeg, paso rayStepDeg y bisección hasta edgeToleranceDeg; lados tabulados en sideSamples alturas) cae justo en el rectángulo apertureNominal. Solo la abertura queda clavada: a partir de su borde más ancho, en outside.falloffDeg, la u pasa a depender solo de phi (meridianos rectos, con el medio ancho de la abertura a media altura) y la banda vBottom..vTop pasa a la altura z que tiene en la carcasa primitiva de ajuste (helmet_geometry.Shell), con su alto escalado por bandScale alrededor de su centro (la abertura de la base es más ancha que la de la primitiva y deja algo menos de arco por unidad de u en los costados; así un glifo conserva su proporción), y la u crece con la longitud de arco de la sección horizontal a media banda, así números e iniciales de costados y nuca salen rectos y con sus proporciones; abajo, el borde inferior (v = 0) queda al menos minBottomMarginDeg bajo la banda. minGapDeg: hueco mínimo de la abertura en un rayo (los agujeros de tornillos y tomas son menores). cornerFraction: parte del ancho de la abertura con borde recto (las esquinas redondeadas usan el valor de ese punto). crown.blendSpan: por encima de la banda, en esa fracción del camino hasta el cénit, las líneas de v pasan a círculos de elevación constante (la de vTop en los costados) y la u a ángulo uniforme, para que el casquete no herede la forma de la abertura. polarCapDeg: una cara con algún vértice por encima toma entera la u media de los demás (sin abanico de u en el polo). vClamp: límites de v (con margen: la textura se muestrea con REPEAT y el cénit no debe mezclarse con el borde inferior en los mipmaps). flankMaxDeg: en las piezas sobre la carcasa, las caras de canto (normal a más de ese ángulo de la radial) toman un color liso, el de la carcasa bajo su centro. check: comprobación numérica en meridianos (meridiansDeg, a ambos lados): deriva de u entre vBottom y vTop <= maxUDrift, alto de la banda y proporción de un glifo frente a la primitiva dentro de bandRatio y aspectRatio; si falla, prepare_helmet_base.py se detiene.",
+  "layer": "UVMap",
+  "rayStepDeg": 1.0,
+  "edgeToleranceDeg": 0.05,
+  "cornerFraction": 0.8,
+  "polarCapDeg": 87.0,
+  "vClamp": [
+   0.01,
+   0.99
+  ],
+  "minGapDeg": 6.0,
+  "rayElevationDeg": [
+   -80,
+   90
+  ],
+  "sideSamples": 24,
+  "flankMaxDeg": 60,
+  "outside": {
+   "falloffDeg": 20,
+   "minBottomMarginDeg": 2,
+   "bandScale": 0.9
+  },
+  "check": {
+   "meridiansDeg": [
+    90,
+    150
+   ],
+   "stepDeg": 0.25,
+   "maxUDrift": 0.005,
+   "bandRatio": [
+    0.85,
+    1.15
+   ],
+   "aspectRatio": [
+    0.85,
+    1.15
+   ]
+  },
+  "crown": {
+   "blendSpan": 0.8
+  }
+ },
+ "shading": {
+  "smoothAngleDeg": 40
+ },
+ "visorStrip": {
+  "$comment": "Franja de la visera: copia de la parte alta de la visera, de su borde superior hacia abajo stripHeightM (helmet-shells.json shells[].visor), dentro de |phi| <= halfSpanDeg y separada offsetM hacia fuera. sourceUvBox: la franja del origen en su textura (solo para medirla en el informe; su texto no se usa). El borde superior se mide por intervalos de edgeBinDeg en phi, con edgeSamples puntos por arista de contorno.",
+  "offsetM": 0.0008,
+  "halfSpanDeg": 60,
+  "sourceUvBox": [
+   [
+    0.138,
+    0.861
+   ],
+   [
+    0.794,
+    0.849
+   ]
+  ],
+  "edgeBinDeg": 0.5,
+  "edgeSamples": 16
+ },
+ "tearOff": {
+  "$comment": "Lengüeta de las láminas tear-off: en la esquina inferior izquierda de la visera (phiFraction del ancho de la abertura, aboveBottomDeg sobre su borde inferior), caja de sizeM (ancho, alto, grosor). searchDeg: ventana en phi para buscar el borde inferior de la visera; liftM: separación sobre la visera.",
+  "phiFraction": 0.9,
+  "aboveBottomDeg": 3,
+  "sizeM": [
+   0.01,
+   0.018,
+   0.002
+  ],
+  "searchDeg": 2,
+  "liftM": 0.0004
+ },
+ "apertureShift": {
+  "$comment": "Épocas con la abertura más alta que la carcasa de origen (8860 desde 2019): el borde superior sube shells[].base.apertureTopShiftDeg con caída suave hasta aboveFalloffDeg por encima del borde y sideFalloffDeg más allá de los lados; abajo, la visera se estira hasta el borde inferior de la abertura.",
+  "aboveFalloffDeg": 28,
+  "sideFalloffDeg": 14
+ },
+ "generated": {
+  "$comment": "Nodos que no salen del origen sino de los datos: franja de la visera, lengüeta tear-off y labio de la nuca de 1993-1996 (shells[].spoiler con base.spoiler.mode = lip). napeLip: perfil del labio (hundido sinkM bajo la carcasa en sus dos bordes, cresta elevada liftM además de shells[].spoiler.heightM, borde inferior lowerChordDeg por debajo de la cuerda y estrechamiento sin(pi·k)^taperExponent hacia las puntas).",
+  "visor_strip": {
+   "material": "visor_strip",
+   "livery": false
+  },
+  "tear_off": {
+   "material": "tearoff",
+   "livery": false
+  },
+  "nape_gurney": {
+   "material": "livery",
+   "livery": true
+  },
+  "napeLip": {
+   "sinkM": 0.001,
+   "liftM": 0.0005,
+   "lowerChordDeg": 3,
+   "taperExponent": 0.6
+  }
+ },
+ "shell": {
+  "$comment": "Agujeros de la carcasa de hasta fillHolesMaxEdges aristas (tornillos del alerón y de las tomas superiores del origen, y las grietas que el colapso simétrico abre en el plano X = 0) se tapan: las épocas sin esas piezas no deben enseñarlos. La abertura, el borde inferior y las tomas de la mentonera (35 aristas) son mayores. weldM: soldadura de vértices tras reducir.",
+  "fillHolesMaxEdges": 16,
+  "weldM": 0.0003
+ }
+}

@@ -82,6 +82,12 @@ Reglas:
   runtime `three/assets/helmetPick.js` y `helmets.js` (`driver-figure.json`). La muestra es fixture de tests
   (`three/assets/__fixtures__/helmet-designs-sample.json`). Los `driverId` son los de los packs (el
   test de `helmetDesigns.test.js` exige que ningún piloto de un pack desde 1980 caiga en los colores del equipo).
+  Desde el 2026-12-02 todos los cascos se construyen sobre el GLB "F1 Helmet ZhouGuanyu 24" de Miopass (CC-BY 4.0,
+  modificado; atribución en `manager-helmets.json base`, showroom y `SOURCES.md`). Origen en
+  `tools/assets/.cache/sources/helmet-base/` (ignorado por git). `blender/prepare_helmet_base.py` le quita la librea
+  de Zhou, le da una UV nominal calibrada a su abertura real y saca las variantes por época
+  (`data/helmet-base.json`, `helmet-shells.json`). Pendiente: todas las épocas usan la carcasa moderna 8860; solo
+  cambian las piezas (alerón, tomas, HANS, Zylon) y el borde superior de la abertura.
 - Tests del Manager: `CI=true npx react-scripts test --watchAll=false --testPathPattern overcutManager`.
   `npm install` necesita `--legacy-peer-deps` (conflicto previo de react-vis con React 18).
 - Ningún valor de balance en código (RNF-07): va a los packs de temporada con esquema JSON.

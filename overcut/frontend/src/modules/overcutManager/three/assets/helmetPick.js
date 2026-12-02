@@ -15,6 +15,9 @@
  *     GLB per (design, shell). A helmet GLB is used only when its shell is the shell of the year shown, so
  *     a design that spans two shells never shows the wrong era's shell (SRS §6). Public builds leave out
  *     anything not known to be safe (manifest.js allowed, SRS §7.3).
+ *   - Base model: every helmet GLB is the shape of one third-party CC BY 4.0 model, modified (geometry
+ *     only, its textures replaced by our livery; data/helmet-base.json). The manifest's `base` carries
+ *     its title, author, licence and source for the showroom (helmetBaseOf, helmetBaseCredit).
  *   - Cache: the helmet files are versioned by the helmet manifest's hash, in their own Cache Storage
  *     family (cacheStore.namedCache), so a new helmet build does not drop the cached cars (RNF-04).
  */
@@ -142,13 +145,42 @@ const inYears = (entry, year) => Number.isFinite(year) && entry.from <= year && 
 
 /**
  * A shell's era features (SRS §6): from the manifest's `features`, or from the pipeline's era data
- * (data/helmet-shells.json: `hansPosts`, `visor.zylonStrip`, `spoiler`).
+ * (data/helmet-shells.json: `hansPosts`, `visor.zylonStrip`, `spoiler`, `chinSpoiler`, `topVent`).
  */
-export const shellFeatures = (shell) => ({
-  hans: Boolean(shell?.features?.hans ?? shell?.hansPosts),
-  zylon: Boolean(shell?.features?.zylon ?? shell?.visor?.zylonStrip),
-  spoiler: Boolean(shell?.features?.spoiler ?? shell?.spoiler),
-});
+export const shellFeatures = (shell) => {
+  // Parts a shell may not state (older manifests): undefined, so nothing is hidden for them.
+  const part = (key) => (shell?.features && key in shell.features ? Boolean(shell.features[key]) : shell && key in shell ? Boolean(shell[key]) : undefined);
+  return {
+    hans: Boolean(shell?.features?.hans ?? shell?.hansPosts),
+    zylon: Boolean(shell?.features?.zylon ?? shell?.visor?.zylonStrip),
+    spoiler: Boolean(shell?.features?.spoiler ?? shell?.spoiler),
+    chinSpoiler: part("chinSpoiler"),
+    topVent: part("topVent"),
+  };
+};
+
+/**
+ * The base model every helmet GLB is built on (the manifest's `base`, copied by the pipeline from
+ * data/helmet-base.json `source`): a third-party CC BY model, modified, whose author, licence and source
+ * must reach the showroom (RF-3D-06, SRS §3.3/§7.3). Accepts `licence` or `license`, `sourceUrl` or `url`.
+ * Null when the manifest has none (helmets of our own geometry only).
+ */
+export const helmetBaseOf = (raw) => {
+  const base = raw?.base;
+  if (!base || typeof base !== "object") return null;
+  return {
+    id: base.id || null,
+    title: base.title || "",
+    author: base.author || "",
+    authorUrl: base.authorUrl || null,
+    licence: base.licence || base.license || "",
+    licenceUrl: base.licenceUrl || base.licenseUrl || null,
+    sourceUrl: base.sourceUrl || base.url || null,
+    modified: Boolean(base.modified),
+    attribution: base.attribution || null,
+    riskRipped: base.riskRipped ?? false,
+  };
+};
 
 /**
  * The helmet manifest with every list present (the pipeline may not have written them all yet). Without
@@ -160,6 +192,7 @@ export const normaliseManifest = (raw = rawManifest, eras = shellEras) => {
   return {
     hash: raw?.hash || "0",
     baseUrl: raw?.baseUrl || "/manager-assets/",
+    base: helmetBaseOf(raw),
     shells: shells.map((shell) => ({ ...shell, features: shellFeatures(shell) })),
     bodies: Array.isArray(raw?.bodies) ? raw.bodies : Array.isArray(raw?.drivers) ? raw.drivers : [],
     helmets: Array.isArray(raw?.helmets) ? raw.helmets : [],
@@ -239,6 +272,14 @@ export const helmetCredits = (drivers, year, options = {}) =>
       shell: pick.shell?.id || null,
     };
   });
+
+/**
+ * The credit line of the base model when any of `rows` (helmetCredits) is drawn by a helmet GLB, else
+ * null: every GLB used must show its author and licence (RF-3D-06, criterion 7.2), and the painted
+ * primitive is ours.
+ */
+export const helmetBaseCredit = (rows, manifest = HELMET_MANIFEST) =>
+  manifest?.base && (rows || []).some((row) => row.model === "glb") ? manifest.base : null;
 
 /** Is an onboard camera one from the driver's own eyes, which must not see the inside of the own helmet? */
 export const hidesOwnHead = (cameraId, config = figure) => config.hideOwnHeadOnboards.ids.includes(cameraId);

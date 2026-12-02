@@ -2,11 +2,13 @@
  * The helmets of a season's drivers with where their facts come from (RF-3D-06, SRS §3.3/§7.3): design,
  * how it was picked (that season, a one-off, the nearest earlier design, or the team-colour fallback),
  * confidence (S / V / NV), the sources it was read from, and whether a 3D model or our painted primitive
- * draws it. No pictures of the real helmets: only links to where the facts were read.
+ * draws it. No pictures of the real helmets: only links to where the facts were read. When a 3D model
+ * draws any of them, the base model those GLBs are built on is credited too: title, author, licence,
+ * source and "modified" (CC BY 4.0, data/helmet-base.json; criterion 7.2 "autor y licencia de cada GLB").
  */
 
 import React, { useMemo } from "react";
-import { helmetCredits } from "./assets/helmetPick";
+import { HELMET_MANIFEST, helmetBaseCredit, helmetCredits } from "./assets/helmetPick";
 import { t } from "../components/texts";
 
 const MATCH = {
@@ -30,8 +32,46 @@ const hostOf = (url) => {
   }
 };
 
+/** The base model's credit: "Title" by Author · licence · modified. */
+export function HelmetBaseCredit({ base }) {
+  if (!base) return null;
+  const title = base.sourceUrl ? (
+    <a href={base.sourceUrl} target="_blank" rel="noopener noreferrer">
+      “{base.title}”
+    </a>
+  ) : (
+    `“${base.title}”`
+  );
+  const author = base.authorUrl ? (
+    <a href={base.authorUrl} target="_blank" rel="noopener noreferrer">
+      {base.author}
+    </a>
+  ) : (
+    base.author
+  );
+  const licence = base.licenceUrl ? (
+    <a href={base.licenceUrl} target="_blank" rel="noopener noreferrer">
+      {base.licence}
+    </a>
+  ) : (
+    base.licence
+  );
+  return (
+    <li className="mn-helmet-credits__base" data-licence={base.licence}>
+      {t("Modelo base de los cascos: ", "Helmet base model: ")}
+      {title}
+      {t(" de ", " by ")}
+      {author}
+      {" · "}
+      {licence}
+      {base.modified && ` · ${t("modificado (solo la forma; librea y texturas propias)", "modified (shape only; own livery and textures)")}`}
+    </li>
+  );
+}
+
 export function HelmetCredits({ year, drivers, options }) {
   const rows = useMemo(() => helmetCredits(drivers, year, options), [drivers, year, options]);
+  const base = useMemo(() => helmetBaseCredit(rows, options?.manifest || HELMET_MANIFEST), [rows, options]);
   if (!rows.length) return null;
   return (
     <ul className="mn-helmet-credits" aria-label={t("Cascos", "Helmets")}>
@@ -55,6 +95,7 @@ export function HelmetCredits({ year, drivers, options }) {
           ))}
         </li>
       ))}
+      <HelmetBaseCredit base={base} />
     </ul>
   );
 }

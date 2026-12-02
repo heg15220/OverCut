@@ -25,8 +25,9 @@ Etapas:
             deja imágenes de revisión por coche (vista del piloto con la pantalla en verde, corte lateral, cámara
             Visor con la pantalla antigua en amarillo). Revisión a mano en assets.config.json steering.review.
 
-  helmets   cascos de geometría y librea propias: textura por diseño (helmet_livery.py), un GLB por diseño, época de
-            carcasa y LOD (blender/build_helmet.py) en public/manager-assets/helmets/, miniatura por diseño en
+  helmets   cascos con librea propia sobre la base de malla CC BY 4.0 modificada (data/helmet-base.json; la prepara
+            blender/prepare_helmet_base.py cuando cambian sus entradas): textura por diseño (helmet_livery.py), un
+            GLB por diseño, época y LOD (blender/build_helmet.py) en public/manager-assets/helmets/, miniatura por diseño en
             helmets/thumbs/, piloto genérico por época (blender/build_driver.py) en driver/ y el manifiesto
             data/manager-helmets.json. Solo con la etapa explícita; --only <designId|driverId>[,...]; --review
             <carpeta> deja vistas de frente, tres cuartos, lateral y trasera de cada diseño y el piloto con casco.
@@ -84,8 +85,11 @@ def run(cmd, logfile=None):
         raise RuntimeError(f"falló ({result.returncode}): {' '.join(map(str, cmd))}" + (f" — ver {logfile}" if logfile else ""))
 
 
-def blender(script, *args, logfile=None):
-    run([BLENDER, "-b", "--python", str(HERE / "blender" / script), "--", *map(str, args)], logfile)
+def blender(script, *args, logfile=None, strict=False):
+    # strict: --python-exit-code 1, para que una excepción del script pare la build (cascos y su base; los coches y
+    # circuitos siguen como estaban hasta probarlo con ellos).
+    flags = ["--python-exit-code", "1"] if strict else []
+    run([BLENDER, "-b", *flags, "--python", str(HERE / "blender" / script), "--", *map(str, args)], logfile)
 
 
 def download(release, file):
@@ -819,13 +823,20 @@ def stage_manifest(only=None):
 
 # ---------------------------------------------------------------------- helmets
 
-# Cascos (RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-04, RNF-07, SRS §6, SRS §3.3/§7.3). Geometría y librea propias:
-# helmet_livery.py pinta la textura de cada diseño (data/helmets/designs-*.json) y blender/build_helmet.py la
-# monta en la carcasa de cada época que toca el diseño (data/helmet-shells.json); blender/build_driver.py hace el
-# piloto genérico de cada época. Nada de terceros: ni imágenes, ni modelos, ni logos.
+# Cascos (RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-04, RNF-07, SRS §6, SRS §3.3/§7.3). Librea propia sobre una
+# base de malla CC BY 4.0 modificada: helmet_livery.py pinta la textura de cada diseño (data/helmets/designs-*.json),
+# blender/prepare_helmet_base.py deja la base de cada época y LOD (data/helmet-base.json, helmet-shells.json
+# shells[].base) y blender/build_helmet.py la viste con cada diseño en las épocas que toca; blender/build_driver.py
+# hace el piloto genérico de cada época. De terceros solo la forma de la base, con su atribución en el manifiesto
+# (`base`); ni imágenes, ni texturas, ni logos.
 HELMETS = CONFIG["helmets"]
 HELMET_CACHE = CACHE / "helmets"
-HELMET_SCRIPTS = [HERE / "helmet_livery.py", HERE / "blender" / "helmet_geometry.py", HERE / "blender" / "build_helmet.py"]
+HELMET_SCRIPTS = [HERE / "helmet_livery.py", HERE / "blender" / "build_helmet.py"]
+# Base de malla (data/helmet-base.json, modelo CC BY 4.0 modificado): blender/prepare_helmet_base.py deja una
+# <época>.<lod>.blend por época y LOD en HELMET_BASE_DIR. Se rehace cuando cambia cualquiera de sus entradas.
+HELMET_BASE_DIR = CACHE / "helmet-base"
+HELMET_BASE_SCRIPTS = [HERE / "blender" / "prepare_helmet_base.py", HERE / "blender" / "helmet_geometry.py",
+                       HERE / "blender" / "common.py"]
 DRIVER_SCRIPTS = [HERE / "blender" / "helmet_geometry.py", HERE / "blender" / "build_driver.py"]
 
 
@@ -874,8 +885,45 @@ def _render_livery(args):
     return design["id"]
 
 
+def ensure_helmet_base(shells_data, force=False):
+    """Bases por época y LOD al día (RF-3D-05, RF-3D-06, SRS §3.3/§7.3); devuelve su clave para las de los diseños.
+
+    La clave cubre helmet-base.json (con el sha256 del modelo de origen), helmet-shells.json, helmet-livery.json
+    (colores de trim, interior y franja de relleno) y los scripts. Sin el modelo de origen la build se para con un
+    mensaje claro: el GLB no va en git (tools/assets/.cache/sources/, ver docs/manager/helmets/SOURCES.md).
+    """
+    base_cfg = json.loads((ROOT / HELMETS["base"]).read_text(encoding="utf-8"))
+    livery = json.loads((ROOT / HELMETS["livery"]).read_text(encoding="utf-8"))
+    key = _digest(base_cfg, shells_data, livery, *HELMET_BASE_SCRIPTS)
+    blends = [HELMET_BASE_DIR / f"{s['id']}.{lod['name']}.blend" for s in shells_data["shells"] for lod in shells_data["geometry"]["lods"]]
+    key_file = HELMET_BASE_DIR / "base-key.txt"
+    current = key_file.read_text(encoding="utf-8").strip() if key_file.exists() else None
+    if not force and current == key and all(b.exists() for b in blends):
+        return key
+    src = base_cfg["source"]
+    path = ROOT / src["cachePath"]
+    if not path.exists():
+        raise SystemExit(f"cascos: falta el modelo de origen de la base {path} ({src['title']}, {src['author']}, "
+                         f"{src['license']}, {src['url']}). Copiar ahí el GLB descargado (sha256 {src['sha256']}); "
+                         "ver docs/manager/helmets/SOURCES.md.")
+    digest = sha256(path)
+    if digest != src["sha256"]:
+        raise SystemExit(f"cascos: {path} no es el modelo de origen esperado (sha256 {digest}, se esperaba {src['sha256']}).")
+    HELMET_BASE_DIR.mkdir(parents=True, exist_ok=True)
+    log("cascos: preparando la base de malla por época y LOD (prepare_helmet_base.py)")
+    if key_file.exists():
+        key_file.unlink()
+    blender("prepare_helmet_base.py", "--out", HELMET_BASE_DIR, logfile=str(HELMET_BASE_DIR / "prepare.log"), strict=True)
+    missing = [b.name for b in blends if not b.exists()]
+    if missing:
+        raise SystemExit(f"cascos: prepare_helmet_base.py no dejó {missing} (ver {HELMET_BASE_DIR / 'prepare.log'})")
+    key_file.write_text(key, encoding="utf-8")
+    return key
+
+
 def stage_helmets(only, jobs_n, force, review=None):
     shells_data = json.loads((ROOT / HELMETS["shells"]).read_text(encoding="utf-8"))
+    base_key = ensure_helmet_base(shells_data, force)
     livery = json.loads((ROOT / HELMETS["livery"]).read_text(encoding="utf-8"))
     shells = shells_data["shells"]
     spec_by_id = {s["id"]: s for s in shells}
@@ -887,6 +935,8 @@ def stage_helmets(only, jobs_n, force, review=None):
     for folder in (out_dir, thumbs, raw, textures, HELMET_CACHE / "logs"):
         folder.mkdir(parents=True, exist_ok=True)
     if review:
+        # Absoluta: Blender corre con otra carpeta de trabajo y una ruta relativa iría a parar a C:\.
+        review = str(Path(review).resolve())
         Path(review).mkdir(parents=True, exist_ok=True)
     state_path = HELMET_CACHE / "state.json"
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() and not force else {}
@@ -894,7 +944,7 @@ def stage_helmets(only, jobs_n, force, review=None):
     if only:
         wanted = set(only.split(","))
         entries = [e for e in entries if e["design"]["id"] in wanted or e["driver"]["driverId"] in wanted]
-    scripts_key = _digest(*HELMET_SCRIPTS)
+    scripts_key = _digest(*HELMET_SCRIPTS, base_key)
     livery_key = _digest(livery, shells_data["geometry"]["apertureNominal"], HERE / "helmet_livery.py")
     failures = []
 
@@ -949,9 +999,10 @@ def stage_helmets(only, jobs_n, force, review=None):
             job = HELMET_CACHE / f"job-{index}.json"
             rep = HELMET_CACHE / f"report-{index}.json"
             job.write_text(json.dumps({"shells": str(ROOT / HELMETS["shells"]), "livery": str(ROOT / HELMETS["livery"]),
+                                       "geometry": "base", "base": {"config": str(ROOT / HELMETS["base"]), "dir": str(HELMET_BASE_DIR)},
                                        "thumbSize": HELMETS["thumbSize"], "report": str(rep),
                                        "items": [{k: v for k, v in it.items() if k != "_var"} for it in batch]}, indent=1), encoding="utf-8")
-            blender("build_helmet.py", job, logfile=str(HELMET_CACHE / f"job-{index}.log"))
+            blender("build_helmet.py", job, logfile=str(HELMET_CACHE / f"job-{index}.log"), strict=True)
             return json.loads(rep.read_text(encoding="utf-8"))
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=n_batches) as pool:
@@ -994,7 +1045,7 @@ def stage_helmets(only, jobs_n, force, review=None):
                         sample[var["shell"]] = str(var["raw"]["lod0"])   # sin KTX2: Blender no lo importa
             helmet_map.write_text(json.dumps(sample), encoding="utf-8")
             args += ["--thumbs", review, "--helmets", helmet_map]
-        blender("build_driver.py", *args, logfile=str(HELMET_CACHE / "driver.log"))
+        blender("build_driver.py", *args, logfile=str(HELMET_CACHE / "driver.log"), strict=True)
         for era in shells_data["driver"]["eras"]:
             for lod in shells_data["driver"]["lods"]:
                 name = f"driver-{era['shell']}.{lod['name']}.glb"
@@ -1039,6 +1090,12 @@ def write_helmet_manifest(entries, shells_data, state):
         bodies.append({"id": f"driver-{spec['id']}", "shell": spec["id"], "from": spec["from"], "to": spec["to"], "lods": files,
                        "headSocketNode": "head_socket", "headSocketM": rep["headSocket"], "headSocketRotation": [0, 0, 0, 1],
                        "wheelCentreM": rep["wheelCentre"], "license": "own", "riskRipped": False})
+    # Base de malla de todos los cascos (CC BY 4.0, modificada): la atribución llega al juego y al showroom
+    # (RF-3D-06, SRS §3.3/§7.3). Cada GLB de casco es obra derivada: lleva la licencia de la base.
+    src = json.loads((ROOT / HELMETS["base"]).read_text(encoding="utf-8"))["source"]
+    base = {"id": src["id"], "title": src["title"], "author": src["author"], "authorUrl": src["authorUrl"],
+            "licence": src["license"], "licenceUrl": src["licenseUrl"], "sourceUrl": src["url"], "modified": src["modified"],
+            "modifications": src["modifications"], "attribution": src["attribution"], "riskRipped": src["riskRipped"]}
     designs, helmets = [], []
     budget = HELMETS["budgetBytes"]
     for e in entries:
@@ -1057,7 +1114,7 @@ def write_helmet_manifest(entries, shells_data, state):
                               "triangles": state.get(f"tris|{d['id']}|{var['shell']}", {}).get(name, 0), "textureSize": texture_size[name]})
             if len(files) == len(lods):
                 built.append({"designId": d["id"], "driverId": e["driver"]["driverId"], "shell": var["shell"], "from": var["from"], "to": var["to"],
-                              "lods": files, "license": "own", "riskRipped": False})
+                              "lods": files, "license": base["licence"], "base": base["id"], "riskRipped": base["riskRipped"]})
         if not built:
             continue
         helmets += built
@@ -1071,12 +1128,13 @@ def write_helmet_manifest(entries, shells_data, state):
                       "shells": [h["shell"] for h in built]})
         designs.append(entry)
     manifest = {
-        "$comment": "Generado por tools/assets/build_assets.py helmets (no editar a mano). Cascos de geometría y librea propias por diseño y época, y piloto genérico por época (RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-04, SRS §6). Rutas relativas a baseUrl; marco glTF (Y arriba, -Z adelante); el origen del casco va en el nodo head_socket del cuerpo (headSocketM). Lo lee three/assets/helmetPick.js. Esquema: engine/packs/schema/manager-helmets.schema.json.",
+        "$comment": "Generado por tools/assets/build_assets.py helmets (no editar a mano). Cascos por diseño y época sobre la base de malla `base` (CC BY 4.0, modificada: solo su forma; librea, texturas y render propios), y piloto genérico por época (RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-04, SRS §6). Rutas relativas a baseUrl; marco glTF (Y arriba, -Z adelante); el origen del casco va en el nodo head_socket del cuerpo (headSocketM). Lo lee three/assets/helmetPick.js. Esquema: engine/packs/schema/manager-helmets.schema.json.",
         "version": 1,
         "pipelineVersion": PIPELINE_VERSION,
         "baseUrl": "/manager-assets/",
-        "license": {"author": "OverCut (geometría y render propios, tools/assets)", "license": "own", "riskRipped": False,
-                    "note": "Ningún modelo, imagen ni logo de terceros: hechos de cada diseño (colores y disposición) con su fuente, dibujados por nuestro render."},
+        "license": {"author": "OverCut (librea, texturas y render propios, tools/assets)", "license": "own", "riskRipped": False,
+                    "note": "Librea propia: hechos de cada diseño (colores y disposición) con su fuente, dibujados por nuestro render; ninguna imagen ni logo de terceros. La malla de los cascos deriva de `base` (ver su licencia y atribución); los cuerpos del piloto son geometría propia."},
+        "base": base,
         "budgetBytes": budget,
         "shells": shells,
         "bodies": bodies,

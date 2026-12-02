@@ -4,11 +4,12 @@
   "publicDir": "overcut/frontend/public/manager-assets",
   "manifest": "overcut/frontend/src/modules/overcutManager/data/manager-assets.json",
   "helmets": {
-    "$comment": "Etapa helmets (cascos por diseño y época y piloto genérico; RF-3D-02, RF-3D-05, RF-3D-06, RNF-03). Geometría y render propios: data/helmet-shells.json y data/helmet-livery.json. budgetBytes = tope por GLB de casco (RNF-03).",
+    "$comment": "Etapa helmets (cascos por diseño y época y piloto genérico; RF-3D-02, RF-3D-05, RF-3D-06, RNF-03). Malla de la base CC BY 4.0 modificada (base: data/helmet-base.json, preparada por blender/prepare_helmet_base.py en .cache/helmet-base/), épocas en data/helmet-shells.json y librea y render propios (data/helmet-livery.json). budgetBytes = tope por GLB de casco (RNF-03).",
     "designsDir": "overcut/frontend/src/modules/overcutManager/data/helmets",
     "manifest": "overcut/frontend/src/modules/overcutManager/data/manager-helmets.json",
     "shells": "overcut/frontend/src/modules/overcutManager/data/helmet-shells.json",
     "livery": "overcut/frontend/src/modules/overcutManager/data/helmet-livery.json",
+    "base": "overcut/frontend/src/modules/overcutManager/data/helmet-base.json",
     "thumbSize": 320,
     "budgetBytes": 307200
   },

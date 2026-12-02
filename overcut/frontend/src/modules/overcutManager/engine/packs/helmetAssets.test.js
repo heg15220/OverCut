@@ -7,21 +7,33 @@
  *   - Shell eras cover 1980-2026 without gaps or overlaps, and the era features sit in
  *     their real years: HANS posts from 2003, the Zylon visor strip 2011-2018, the
  *     FIA 8860-2018 aperture (top edge ~10 mm lower) from 2019 (sources in the JSON).
+ *   - data/helmet-base.json (mesh base from a CC BY 4.0 model, modified) passes its schema,
+ *     carries author, licence, source URL and "modified", and every era derives from it
+ *     only with the parts of its years (shells[].base matches the shell features).
  *   - Every flag a design uses, and every driver nationality of the season packs, has a
  *     simplified flag in helmet-livery.json.
  *   - The manifest only holds designs of data/helmets/designs-*.json, every variant
  *     lies inside its design years and its shell era (nothing out of era), and every
  *     helmet GLB stays under the per-file budget (RNF-03).
+ *   - The manifest credits the base model every helmet GLB is built on (`base`: title,
+ *     author, licence CC BY, source, modified) exactly as helmet-base.json gives it, for
+ *     the showroom (RF-3D-06, criterion 7.2); a fixture checks the agreed shape until the
+ *     pipeline rebuilds the real manifest (required from pipelineVersion 2).
+ *   - The runtime's node and material names (driver-figure.json helmetGlb) are the ones the
+ *     base writes (RF-3D-05), and its see-through slots are the double-sided ones.
  */
 
 import fs from "fs";
 import path from "path";
 import Ajv from "ajv";
 import shells from "../../data/helmet-shells.json";
+import helmetBase from "../../data/helmet-base.json";
 import livery from "../../data/helmet-livery.json";
 import shellsSchema from "./schema/helmet-shells.schema.json";
+import baseSchema from "./schema/helmet-base.schema.json";
 import liverySchema from "./schema/helmet-livery.schema.json";
 import manifestSchema from "./schema/manager-helmets.schema.json";
+import figure from "../../data/balance/driver-figure.json";
 
 const DATA = path.join(__dirname, "../../data");
 const MANIFEST = path.join(DATA, "manager-helmets.json");
@@ -72,6 +84,171 @@ describe("helmet shells (helmet-shells.json)", () => {
     shells.driver.eras.forEach((era) => {
       const shell = shells.shells.find((s) => s.id === era.shell);
       expect(era.hans).toBe(Boolean(shell.hansPosts));
+    });
+  });
+});
+
+describe("helmet mesh base (helmet-base.json)", () => {
+  it("passes its schema", () => {
+    expect(errorsOf(baseSchema, helmetBase)).toEqual([]);
+  });
+
+  it("credits the CC BY source as modified (SRS §3.3 / §7.3)", () => {
+    const { source } = helmetBase;
+    expect(source.license).toBe("CC-BY-4.0");
+    expect(source.modified).toBe(true);
+    expect(source.attribution).toContain(source.author);
+    expect(source.attribution).toContain(source.authorUrl);
+    expect(source.attribution).toMatch(/modified/);
+    expect(source.riskRipped).toBe(false);
+  });
+
+  it("sends every classified part to a declared node and fits a real shell", () => {
+    const nodes = Object.keys(helmetBase.objects).filter((k) => k !== "$comment");
+    helmetBase.parts.rules.forEach((rule) => {
+      if (rule.object !== null) expect(nodes).toContain(rule.object);
+      expect(Boolean(rule.largest) || Boolean(rule.box) || Boolean(rule.uvBox) || rule.mesh === "Helmet_inside").toBe(true);
+    });
+    expect(shells.shells.map((s) => s.id)).toContain(helmetBase.fit.fitShell);
+    expect(helmetBase.objects.shell.livery).toBe(true);
+  });
+
+  it("keeps the livery UV straight outside the eyeport and culls only opaque slots (RF-3D-05, RNF-07)", () => {
+    const { uv, materials } = helmetBase;
+    // Sides and nape: straight meridians and the primitive's band within 15 % (uv.check gates prepare_helmet_base.py).
+    expect(uv.check.maxUDrift).toBeLessThanOrEqual(0.005);
+    expect(uv.check.bandRatio[0]).toBeGreaterThanOrEqual(0.85);
+    expect(uv.check.bandRatio[1]).toBeLessThanOrEqual(1.15);
+    expect(uv.check.meridiansDeg).toEqual(expect.arrayContaining([90, 150]));
+    // REPEAT sampler: the crown must not reach the texture edge (it would blend with the bottom row in mipmaps).
+    expect(uv.vClamp[0]).toBeGreaterThan(0.002);
+    expect(uv.vClamp[1]).toBeLessThan(0.998);
+    expect(materials.cullBackfaces).not.toContain("visor");
+    expect(materials.cullBackfaces).not.toContain("visor_strip");
+    expect(materials.cullBackfaces).not.toContain("tearoff");
+  });
+
+  it("derives each era from the base with only the parts of its years (SRS §6)", () => {
+    const fit = shells.shells.find((s) => s.id === helmetBase.fit.fitShell);
+    shells.shells.forEach((shell) => {
+      const { base } = shell;
+      expect(base.hansPosts).toBe(Boolean(shell.hansPosts));
+      expect(base.spoiler === null).toBe(shell.spoiler === null);
+      expect(base.topVent === null).toBe(shell.topVent === null);
+      expect(base.chinSpoiler === null).toBe(shell.chinSpoiler === null);
+      expect(base.apertureTopShiftDeg).toBeCloseTo(fit.aperture.topDeg - shell.aperture.topDeg, 6);
+      [["spoiler", "spoiler"], ["topVent", "topVent"], ["chinSpoiler", "chinSpoiler"]].forEach(([key, part]) => {
+        if (base[key] && base[key].mode === "source") {
+          expect(base[key].heightScale).toBeCloseTo(shell[part].heightM / fit[part].heightM, 2);
+        }
+      });
+      if (shell.id === fit.id) expect(base.apertureTopShiftDeg).toBe(0);
+    });
+    // No spoiler or top intake before 1993, no HANS posts before 2003 (sources in helmet-shells.json).
+    shells.shells.filter((s) => s.to < 1993).forEach((s) => expect([s.base.spoiler, s.base.topVent]).toEqual([null, null]));
+    shells.shells.filter((s) => s.to < 2003).forEach((s) => expect(s.base.hansPosts).toBe(false));
+  });
+});
+
+describe("runtime contract of the helmet GLBs (driver-figure.json helmetGlb, RF-3D-05)", () => {
+  const slotOfRuntime = { livery: "livery", visor: "visor", visorStrip: "visor_strip", trim: "trim", interior: "interior", tearOff: "tearoff" };
+
+  it("names nodes the base writes", () => {
+    const written = new Set([
+      ...Object.keys(helmetBase.objects),
+      ...Object.keys(helmetBase.generated).filter((k) => helmetBase.generated[k] && typeof helmetBase.generated[k] === "object" && "material" in helmetBase.generated[k]),
+    ]);
+    Object.values(figure.helmetGlb.nodes).forEach((name) => expect([name, written.has(name)]).toEqual([name, true]));
+  });
+
+  it("names materials the base writes, and only its double-sided slots draw as see-through", () => {
+    Object.entries(figure.helmetGlb.materials).forEach(([slot, name]) => {
+      expect(helmetBase.materials.names[slotOfRuntime[slot]]).toBe(name);
+    });
+    figure.helmetGlb.transparentMaterials.forEach((slot) => {
+      expect(helmetBase.materials.cullBackfaces).not.toContain(slotOfRuntime[slot]);
+    });
+    expect(figure.helmetGlb.transparentMaterials).not.toContain("livery");
+  });
+
+  it("guards only era parts whose features the manifest shells carry (SRS §6)", () => {
+    Object.entries(figure.helmetGlb.eraParts).forEach(([role, feature]) => {
+      expect(figure.helmetGlb.nodes[role]).toBeDefined();
+      expect(["hans", "zylon", "spoiler", "chinSpoiler", "topVent"]).toContain(feature);
+    });
+    expect(figure.helmetGlb.eraParts.hansPosts).toBe("hans");
+  });
+});
+
+/** The manifest's `base` as the pipeline copies it from helmet-base.json `source` (agreed shape). */
+const baseEntryOf = (source) => ({
+  id: "helmet-base",
+  title: source.title,
+  author: source.author,
+  authorUrl: source.authorUrl,
+  licence: source.license,
+  licenceUrl: source.licenseUrl,
+  sourceUrl: source.url,
+  modified: source.modified,
+  modifications: source.modifications,
+  attribution: source.attribution,
+  riskRipped: source.riskRipped,
+});
+
+describe("helmet manifest: base model credit (RF-3D-06, SRS §3.3 / §7.3)", () => {
+  // A minimal manifest with the base entry: the schema takes the agreed shape (the real one until rebuilt has none).
+  const minimal = {
+    $comment: "fixture",
+    version: 1,
+    pipelineVersion: 2,
+    baseUrl: "/manager-assets/",
+    license: { author: "OverCut", license: "own", riskRipped: false, note: "fixture" },
+    budgetBytes: 307200,
+    shells: [{
+      id: shells.shells[0].id,
+      from: shells.shells[0].from,
+      to: shells.shells[0].to,
+      label: "fixture",
+      features: { hans: false, zylon: false, spoiler: false, chinSpoiler: false, topVent: false, apertureTopDeg: 57, apertureBottomDeg: 96 },
+      sources: shells.shells[0].sources.map(({ url, what }) => ({ url, what })),
+      confidence: "V",
+    }],
+    bodies: [],
+    designs: [],
+    helmets: [],
+    hash: "0123456789abcdef",
+  };
+  const withBase = { ...minimal, base: baseEntryOf(helmetBase.source) };
+
+  it("accepts the base entry in the manifest schema", () => {
+    expect(errorsOf(manifestSchema, withBase)).toEqual([]);
+  });
+
+  it("rejects a base without author, or under a licence that forbids modifying it (BY-ND)", () => {
+    const { author, ...noAuthor } = withBase.base;
+    expect(errorsOf(manifestSchema, { ...withBase, base: noAuthor }).length).toBeGreaterThan(0);
+    expect(errorsOf(manifestSchema, { ...withBase, base: { ...withBase.base, licence: "CC-BY-ND-4.0" } }).length).toBeGreaterThan(0);
+    expect(errorsOf(manifestSchema, { ...withBase, base: { ...withBase.base, riskRipped: true } }).length).toBeGreaterThan(0);
+  });
+
+  const rebuilt = Boolean(manifest && manifest.base);
+  (rebuilt ? it : it.skip)("the real manifest credits the base exactly as helmet-base.json gives it", () => {
+    const { base } = manifest;
+    expect(base).toBeDefined();
+    expect(base).toMatchObject({
+      title: helmetBase.source.title,
+      author: helmetBase.source.author,
+      authorUrl: helmetBase.source.authorUrl,
+      licence: helmetBase.source.license,
+      sourceUrl: helmetBase.source.url,
+      modified: true,
+    });
+    expect(base.licence).toMatch(/^CC-BY-/);
+    expect(base.attribution).toContain(base.author);
+    // Every helmet GLB is a modified copy of the base: it names it and carries its licence.
+    manifest.helmets.forEach((helmet) => {
+      expect(helmet.base).toBe(base.id);
+      expect(helmet.license).toBe(base.licence);
     });
   });
 });
@@ -131,6 +308,8 @@ describe("livery defaults (helmet-livery.json)", () => {
       // Every year of the design has exactly one helmet GLB, in the shell of that year.
       expect(own.reduce((n, helmet) => n + helmet.to - helmet.from + 1, 0)).toBe(entry.to - entry.from + 1);
     });
+    // RNF-03: 300 KB per helmet GLB file, whatever the pipeline writes.
+    expect(manifest.budgetBytes).toBeLessThanOrEqual(307200);
     manifest.helmets.forEach((helmet) => {
       const shell = manifest.shells.find((s) => s.id === helmet.shell);
       const design = manifest.designs.find((d) => d.designId === helmet.designId);

@@ -3,7 +3,9 @@
  * SRS §6, SRS §7.3): design picked per driver and year, nearest earlier design, team-colour fallback,
  * helmet GLB per shell of the year, cache keys, era coherence of the shells, seating on the measured
  * wheel, own head hidden for the driver's-eye onboard, and a render smoke test in jsdom (no WebGL: the
- * loader is replaced by a fake that resolves a small scene).
+ * loader is replaced by a fake that resolves a small scene), the GLBs of the CC BY base fitted to the year
+ * (prepareHelmetScene: era parts, visor strip, wrap, see-through parts) and the base model's credit in the
+ * showroom (RF-3D-06, criterion 7.2).
  */
 
 import fs from "fs";
@@ -18,6 +20,10 @@ import shellEras from "../../data/helmet-shells.json";
 import carManifest from "../../data/manager-assets.json";
 import steeringData from "../../data/car-steering.json";
 import cameraData from "../../data/balance/cameras.json";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import helmetBase from "../../data/helmet-base.json";
+import { HelmetCredits } from "../HelmetCredits";
 import { buildCar } from "../carModel";
 import { carSpec } from "../carBody";
 import { namedCache } from "./cacheStore";
@@ -30,6 +36,8 @@ import {
   helmetAssetFor,
   helmetCacheFamily,
   helmetCredits,
+  helmetBaseCredit,
+  helmetBaseOf,
   helmetFor,
   helmetUrl,
   hidesOwnHead,
@@ -38,7 +46,7 @@ import {
   pickDesign,
   shellFor,
 } from "./helmetPick";
-import { armsFor, dressDriver, hideGlbDriver, paintDesign, painterFrame, seatFor, setOwnHeadHidden } from "./helmets";
+import { armsFor, dressDriver, hideGlbDriver, paintDesign, painterFrame, prepareHelmetScene, seatFor, setOwnHeadHidden } from "./helmets";
 
 const index = designIndexOf([sample]);
 const calendarOf = (year) => JSON.parse(fs.readFileSync(path.join(__dirname, `../../data/seasons/${year}.json`), "utf8")).calendar.map((race) => race.grandPrixId);
@@ -47,6 +55,17 @@ const calendarOf = (year) => JSON.parse(fs.readFileSync(path.join(__dirname, `..
 const fixture = normaliseManifest({
   hash: "abc123",
   baseUrl: "/manager-assets/",
+  // The base model as the pipeline copies it from data/helmet-base.json source (RF-3D-06).
+  base: {
+    id: "helmet-base",
+    title: helmetBase.source.title,
+    author: helmetBase.source.author,
+    authorUrl: helmetBase.source.authorUrl,
+    licence: helmetBase.source.license,
+    licenceUrl: helmetBase.source.licenseUrl,
+    sourceUrl: helmetBase.source.url,
+    modified: true,
+  },
   shells: [
     { id: "shell-1980", from: 1980, to: 1989, features: { hans: false, zylon: false } },
     { id: "shell-1990", from: 1990, to: 2002, features: { hans: false, zylon: false } },
@@ -164,6 +183,115 @@ describe("helmet files and cache keys (RF-3D-01, RNF-04, SRS §7.3)", () => {
     expect(rows[0].sources.length).toBeGreaterThan(0);
     rows[0].sources.forEach((source) => expect(source.url).toMatch(/^https:\/\//));
     expect(rows[1]).toMatchObject({ match: "fallback", confidence: "NV", fallback: true, sources: [], model: "painted" });
+  });
+});
+
+describe("credit of the helmets' base model (RF-3D-06, SRS §3.3 / §7.3, criterion 7.2)", () => {
+  const drivers = [{ driverId: "lewis-hamilton", name: "Lewis Hamilton" }, { driverId: "nobody", name: "Nobody", team: { color: "#112233" } }];
+
+  it("reads the base from the manifest, under either spelling", () => {
+    expect(fixture.base).toMatchObject({ author: helmetBase.source.author, licence: "CC-BY-4.0", modified: true, sourceUrl: helmetBase.source.url });
+    expect(helmetBaseOf({ base: { title: "T", author: "A", license: "CC-BY-4.0", url: "https://example.org/m", modified: true } })).toMatchObject({ licence: "CC-BY-4.0", sourceUrl: "https://example.org/m" });
+    expect(helmetBaseOf({})).toBeNull();
+    expect(normaliseManifest({}).base).toBeNull();
+  });
+
+  it("credits the base only when a helmet GLB is shown (the painted primitive is ours)", () => {
+    const glb = helmetCredits(drivers, 2008, { index, manifest: fixture, isPublic: false });
+    expect(helmetBaseCredit(glb, fixture)).toBe(fixture.base);
+    const painted = helmetCredits([drivers[1]], 2008, { index, manifest: fixture, isPublic: false });
+    expect(helmetBaseCredit(painted, fixture)).toBeNull();
+    expect(helmetBaseCredit(glb, { ...fixture, base: null })).toBeNull();
+  });
+
+  it("shows title, author, licence, source and 'modified' in the showroom credits", () => {
+    const options = { index, manifest: fixture, isPublic: false };
+    const markupOf = (list) => renderToStaticMarkup(<HelmetCredits year={2008} drivers={list} options={options} />);
+    const view = markupOf(drivers);
+    expect(view).toContain(helmetBase.source.author);
+    expect(view).toContain(helmetBase.source.title);
+    expect(view).toContain("CC-BY-4.0");
+    expect(view).toContain(helmetBase.source.url);
+    expect(view).toContain(helmetBase.source.authorUrl);
+    expect(view).toMatch(/modificado|modified/);
+    expect(markupOf([drivers[1]])).not.toContain(helmetBase.source.author);
+  });
+});
+
+describe("helmet GLBs on the base fitted to the year (RF-3D-02, RF-3D-05, SRS §6)", () => {
+  const G = figure.helmetGlb;
+  /** A scene with the base's nodes and material slots, as the pipeline exports it. */
+  const baseScene = () => {
+    const scene = new THREE.Group();
+    const material = (slot, extra = {}) => new THREE.MeshStandardMaterial({ name: `${G.materials[slot]}.001`, ...extra });
+    const liveryMap = new THREE.Texture();
+    liveryMap.wrapS = THREE.ClampToEdgeWrapping;
+    const nodes = {
+      shell: material("livery", { map: liveryMap }),
+      spoiler: material("livery", { map: liveryMap }),
+      topVent: material("livery", { map: liveryMap }),
+      chinSpoiler: material("livery", { map: liveryMap }),
+      hansPosts: material("trim"),
+      visor: material("visor", { transparent: true }),
+      visorStrip: material("visorStrip", { transparent: true }),
+      tearOff: material("tearOff", { transparent: true }),
+      interior: material("interior"),
+    };
+    Object.entries(nodes).forEach(([role, mat]) => {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.01, 0.01), mat);
+      mesh.name = G.nodes[role];
+      scene.add(mesh);
+    });
+    return { scene, liveryMap, byRole: (role) => scene.getObjectByName(G.nodes[role]) };
+  };
+  const shellOf = (year) => shellFor(year, normaliseManifest({}, shellEras));
+
+  it("hides HANS posts, spoiler and top intake outside their era, and the strip without colour or Zylon", () => {
+    const { scene, byRole } = baseScene();
+    const { hidden } = prepareHelmetScene(scene, { design: { visorStrip: null }, shell: shellOf(1985) });
+    expect(byRole("hansPosts").visible).toBe(false);
+    expect(byRole("spoiler").visible).toBe(false);
+    expect(byRole("topVent").visible).toBe(false);
+    expect(byRole("visorStrip").visible).toBe(false);
+    expect(byRole("shell").visible).toBe(true);
+    expect(hidden).toContain(G.nodes.hansPosts);
+  });
+
+  it("keeps every part of a 2015 helmet, the Zylon strip included", () => {
+    const { scene, byRole } = baseScene();
+    expect(prepareHelmetScene(scene, { design: { visorStrip: null }, shell: shellOf(2015) }).hidden).toEqual([]);
+    ["hansPosts", "spoiler", "topVent", "chinSpoiler", "visorStrip", "visor"].forEach((role) => expect(byRole(role).visible).toBe(true));
+  });
+
+  it("shows the strip of a design that has one after the Zylon era, and draws see-through parts last", () => {
+    const { scene, byRole, liveryMap } = baseScene();
+    prepareHelmetScene(scene, { design: { visorStrip: "#FFD700" }, shell: shellOf(2022) });
+    expect(byRole("visorStrip").visible).toBe(true);
+    expect(byRole("hansPosts").visible).toBe(true);
+    expect(liveryMap.wrapS).toBe(THREE.RepeatWrapping);
+    ["visor", "visorStrip", "tearOff"].forEach((role) => {
+      expect(byRole(role).renderOrder).toBe(G.transparentRenderOrder);
+      expect(byRole(role).castShadow).toBe(false);
+    });
+    expect(byRole("shell").castShadow).toBe(true);
+    expect(byRole("shell").renderOrder).toBe(0);
+  });
+
+  it("goes through dressDriver: the loaded GLB comes out fitted to the year", async () => {
+    // eslint-disable-next-line no-use-before-define
+    const spy = jest.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(() => recorder());
+    try {
+      const car = buildCar({ year: 1991, color: "#E10600", color2: "#FFFFFF", name: "McLaren" });
+      const load = jest.fn(() => Promise.resolve({ scene: baseScene().scene }));
+      dressDriver(car, { driverId: "ayrton-senna", year: 1991, team: { id: "mclaren", color: "#E10600" } }, { index, manifest: fixture, load, isPublic: false });
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      const glb = car.getObjectByName("helmet-glb");
+      expect(glb.visible).toBe(true);
+      expect(glb.getObjectByName(G.nodes.hansPosts).visible).toBe(false);
+      expect(glb.getObjectByName(G.nodes.shell).visible).toBe(true);
+    } finally {
+      spy.mockRestore();
+    }
   });
 });
 

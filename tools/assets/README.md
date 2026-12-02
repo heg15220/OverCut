@@ -152,8 +152,10 @@ python tools/assets/build_assets.py helmets --jobs 4                     # todos
 python tools/assets/build_assets.py helmets --only ayrton-senna,lewis-hamilton-8 --review .cache/helmets/review
 ```
 
-Geometría y librea **propias** (RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-07, SRS §6, SRS §3.3 / §7.3): ningún modelo,
-foto ni logo de terceros. Los diseños son hechos con fuente (`data/helmets/designs-*.json`, contrato en
+Librea **propia** sobre una base de malla **CC BY 4.0 modificada** (RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-07,
+SRS §6, SRS §3.3 / §7.3): de terceros solo la forma del casco «F1 Helmet ZhouGuanyu 24» (Miopass, ver «Base de malla»
+abajo y `docs/manager/helmets/SOURCES.md` §6), con su atribución en el manifiesto (`base`) y en cada GLB (extras
+`overcutBase`); ninguna foto, textura ni logo de terceros. Los diseños son hechos con fuente (`data/helmets/designs-*.json`, contrato en
 `docs/manager/helmets/DESIGN-SCHEMA.md`); la forma por época y el cuerpo están en `data/helmet-shells.json` y los
 valores del render en `data/helmet-livery.json` (los dos con esquema en `engine/packs/schema/`).
 
@@ -162,15 +164,22 @@ valores del render en `data/helmet-livery.json` (los dos con esquema en `engine/
    llamas, paneles lisos, banderas simplificadas por ISO (franjas y figuras, sin escudos), dorsal y nombre del piloto
    con la fuente de Pillow. Por encima de `metric.polarFrom` las formas se dibujan en proyección cenital para que no
    se estiren cerca del cénit. Sobremuestreo ×2.
-2. **Carcasa** (`blender/helmet_geometry.py` + `build_helmet.py`): superficie paramétrica con la abertura alineada
-   con filas y columnas y esquinas redondeadas; piezas `shell`, `chin`, `visor`, `visor_strip`, `visor_seal` (junta
-   y canto), `visor_pivots` (pivotes y lengüeta tear-off), `interior`, `spoiler`, `chin_spoiler`, `top_vent`
-   (+ `top_vent_mouth`) y `hans_posts`. Normales analíticas (sin costuras entre carcasa y mentonera). Las UV de cada
-   época llevan la abertura siempre a |u| ≤ 0,12 y v 0,35–0,60, así la misma textura vale para todas las carcasas.
-   Un GLB por (diseño, época, LOD): un diseño de 1991–2000 sale en las carcasas 1980, 1993 y 1997, nunca fuera de su
-   era. Materiales: `helmet_livery` (acabado gloss/matte/metallic/chrome/fluo con clearcoat), `helmet_visor`
+2. **Carcasa** (`build_helmet.py` sobre la base de `blender/prepare_helmet_base.py`): la etapa comprueba primero que
+   `.cache/helmet-base/<época>.<lod>.blend` está al día (clave en `.cache/helmet-base/base-key.txt`: `helmet-base.json`
+   con el sha256 del origen, `helmet-shells.json`, `helmet-livery.json`, `prepare_helmet_base.py`, `helmet_geometry.py`
+   y `common.py`); si no, valida el GLB de origen (`helmet-base.json source.cachePath` y `sha256`; si falta, la build se
+   para diciendo dónde copiarlo) y relanza `prepare_helmet_base.py` (~1 min). Luego `build_helmet.py` carga la base de
+   cada época y LOD (colección `helmet`: `shell`, `spoiler`, `top_vent`, `chin_spoiler`, `nape_gurney`, `visor`,
+   `visor_strip`, `visor_frame`, `visor_seal`, `visor_pivots`, `tear_off`, `chin_vents`, `hans_posts`, `neck_trim`,
+   `interior` según la época) y por diseño cambia la imagen de la librea, el acabado, el tinte y la franja. La UV
+   nominal de la base lleva la abertura real a |u| ≤ 0,12 y v 0,35–0,60, así la misma textura vale para todas las
+   épocas y para la carcasa primitiva de `helmet_geometry.py`, que queda solo para comparar (`"geometry": "primitive"`
+   en el trabajo, lo usa `helmet_base_review.py`), para el ajuste de la UV y para el piloto. Un GLB por (diseño,
+   época, LOD): un diseño de 1991–2000 sale en las épocas 1980, 1993 y 1997, nunca fuera de su era. Blender corre con
+   `--python-exit-code 1` en toda la etapa (base, cascos y piloto): un fallo de script para la build. Materiales: `helmet_livery` (acabado gloss/matte/metallic/chrome/fluo con clearcoat), `helmet_visor`
    (transparente, tinte clear/smoke/iridium/gold), `helmet_visor_strip` (franja de la visera del diseño; en
-   2011–2018 la de Zylon, negra si el diseño no da color), `helmet_trim`, `helmet_interior`.
+   2011–2018 la de Zylon, negra si el diseño no da color; oculta si no hay color), `helmet_trim`, `helmet_interior`,
+   `helmet_tearoff`.
 3. **Piloto** (`blender/build_driver.py`): esqueleto de puntos con radios → modificador Skin + Subdivision, brazos
    con IK de dos huesos hasta el volante (`wheelCentre` por época), guantes, botas, verdugo y collarín HANS con
    correas a los postes del casco desde 2003. Origen en el punto H, morro a -Z, vacío `head_socket` donde va el origen
@@ -178,7 +187,9 @@ valores del render en `data/helmet-livery.json` (los dos con esquema en `engine/
    `suit_secondary` (mangas y costados), `suit_accent` (cuello, cinturón y puños), `gloves`, `boots`; fijos
    `balaclava` y `hans`. ≤ 8.000 triángulos (`driver.maxTriangles`).
 4. gltf-transform (Meshopt + KTX2; la textura de lod1 baja a 512) y manifiesto versionado
-   `data/manager-helmets.json` (esquema `manager-helmets.schema.json`): por diseño, piloto, años, `race`/`fromRace`,
+   `data/manager-helmets.json` (esquema `manager-helmets.schema.json`): `base` con la atribución del modelo de origen
+   (`id`, `title`, `author`, `authorUrl`, `licence`, `licenceUrl`, `sourceUrl`, `modified`, `modifications`,
+   `attribution`) para el showroom; cada casco con `license` (la de la base) y `base` (su id); por diseño, piloto, años, `race`/`fromRace`,
    fuentes y confianza copiadas, miniatura y una variante por época con ficheros, bytes, sha256, triángulos y
    tamaño de textura; por época, las banderas de forma (`features`), el cuerpo, el `headSocket` y el volante. Solo
    entran los `designs-<desde>-<hasta>.json`; la antigua muestra es un fixture de tests
@@ -202,6 +213,40 @@ que no cambió). Medido en la muestra (24 diseños, 30 variantes): casco lod0 75
 variantes × 2 LOD = 1.198 GLB de casco, 77,8 MB en total, el mayor 150 KB; 487 miniaturas (35 MB); ~6 min con 8 lotes.
 `engine/packs/helmetAssets.test.js` comprueba esquemas, épocas contiguas, HANS/Zylon/8860 en sus años, banderas de
 todas las nacionalidades y que ninguna variante del manifiesto cae fuera de su época.
+
+### Base de malla desde un modelo CC BY (2026-12-02, fase 1)
+
+```bash
+"$BLENDER_BIN" -b --python-exit-code 1 --python tools/assets/blender/prepare_helmet_base.py -- [--out <carpeta>] [--debug <carpeta>]
+python tools/assets/helmet_base_review.py [--prepare] [--designs <designId>@<época>,...] [--detail <designId>@<época>,...]
+```
+
+`prepare_helmet_base.py` convierte el casco «F1 Helmet ZhouGuanyu 24» (Miopass, CC BY 4.0, copia sin versionar en
+`.cache/sources/helmet-base/`; datos de origen, licencia y hash en `data/helmet-base.json` `source`) en la base de todas
+las carcasas: tamaño real y marco de `helmet_geometry.Shell` (2019), piezas sueltas clasificadas por reglas de datos,
+agujeros de tornillos tapados, LOD con Decimate simétrico (~16.000 y ~5.000 triángulos), UV nominal de la librea con
+el borde real de la abertura en `apertureNominal` (rayos desde el centro de la cabeza; `OVERCUT_HELMET_MASK=<txt>`
+vuelca la máscara de rayos) y **ninguna** textura del origen. Deja `.cache/helmet-base/<época>.<lod>.blend` (colección
+`helmet`, una por época de `helmet-shells.json` con sus piezas según `shells[].base`) y `report.json` (ajuste, abertura
+medida, comparación con la carcasa primitiva, piezas y triángulos). Determinista (mismo GLB exportado byte a byte).
+Medido: lod0 2019 con la librea de Zhou 183 KB tras Meshopt + KTX2 (lod1 91 KB). `helmet_base_review.py` monta los
+diseños de muestra en la carcasa primitiva (`build_helmet.py`) y en la base nueva, más una rejilla de calibración UV,
+y deja hojas de contacto en `.cache/helmet-base/review/` (`sheet-*.png`, `overview.png`, `eras.png`, y `detail-*.png`:
+costados, nuca, cénit y bajos sin visera de diseños con números o iniciales laterales).
+
+Solo la abertura queda clavada en la UV: a partir de su borde (`uv.outside.falloffDeg`) los meridianos son rectos (u
+según el arco de la sección horizontal) y la banda vBottom..vTop va a la altura de la primitiva (`bandScale`); hacia el
+cénit las líneas de v pasan a círculos (`uv.crown`). `report.json` `fit.uvCheck` mide en los meridianos de
+`uv.check` la deriva de u (0 medido), el alto de la banda (0,90-0,92 de la primitiva) y la proporción de un glifo
+(0,90-0,97); si sale de los márgenes, el script se detiene. Con `--python-exit-code 1` un fallo del script de Blender
+devuelve código distinto de 0 (sin él Blender sale con 0). `--out`/`--debug` relativos se toman desde la raíz del repo.
+Materiales opacos (librea, remates, interior) con una sola cara (glTF `doubleSided: false`); visera, franja y lengüeta,
+a dos caras.
+
+Desde la fase 2a (2026-12-02) la etapa `helmets` construye todos los diseños sobre esta base (ver el paso 2 arriba).
+Medido en la prueba de humo (7 diseños, 9 variantes, una por época como mínimo) tras Meshopt + KTX2: lod0 114 KB
+(1980) a 198 KB (2019), lod1 56–95 KB, todos bajo los 300 KB de `helmets.budgetBytes`; base preparada en ~8 s y
+9 variantes en ~17 s con 3 lotes. Dos pasadas dan los mismos bytes (GLB sin comprimir, GLB final y manifiesto).
 
 ## Motores grabados (`engine_sounds.py`)
 

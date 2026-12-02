@@ -3,7 +3,7 @@
   "$comment": "Esquema de data/balance/driver-figure.json (RF-3D-02, RF-3D-04, RF-3D-05, RF-3D-06, RNF-07): presentación del piloto y del casco en la vista 3D. Lo comprueba three/assets/helmets.test.js.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["$comment", "version", "status", "source", "helmetLodDistances", "upgradeMargin", "seat", "procedural", "glbFrame", "suit", "fallbackDesign", "painter", "hideOwnHeadOnboards", "glbDriverMeshes"],
+  "required": ["$comment", "version", "status", "source", "helmetLodDistances", "upgradeMargin", "seat", "procedural", "glbFrame", "helmetGlb", "suit", "fallbackDesign", "painter", "hideOwnHeadOnboards", "glbDriverMeshes"],
   "definitions": {
     "color": { "type": "string", "pattern": "^#[0-9A-F]{6}$" },
     "share": { "type": "number", "minimum": 0, "maximum": 1 },
@@ -70,6 +70,19 @@
             "tiltDeg": { "type": "number", "minimum": -90, "maximum": 90 }
           }
         }
+      }
+    },
+    "helmetGlb": {
+      "$comment": "Contrato de nodos y materiales de los GLB de casco sobre la base CC BY (RF-3D-02, RF-3D-05, SRS §6); lo usa three/assets/helmets.js prepareHelmetScene.",
+      "type": "object", "additionalProperties": false,
+      "required": ["nodes", "materials", "eraParts", "transparentMaterials", "transparentRenderOrder"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "nodes": { "type": "object", "additionalProperties": false, "required": ["shell", "visor", "visorStrip", "hansPosts", "spoiler", "topVent", "chinSpoiler", "napeGurney", "tearOff", "interior"], "properties": { "shell": { "type": "string", "minLength": 1 }, "visor": { "type": "string", "minLength": 1 }, "visorStrip": { "type": "string", "minLength": 1 }, "hansPosts": { "type": "string", "minLength": 1 }, "spoiler": { "type": "string", "minLength": 1 }, "topVent": { "type": "string", "minLength": 1 }, "chinSpoiler": { "type": "string", "minLength": 1 }, "napeGurney": { "type": "string", "minLength": 1 }, "tearOff": { "type": "string", "minLength": 1 }, "interior": { "type": "string", "minLength": 1 } } },
+        "materials": { "type": "object", "additionalProperties": false, "required": ["livery", "visor", "visorStrip", "trim", "interior", "tearOff"], "properties": { "livery": { "type": "string", "minLength": 1 }, "visor": { "type": "string", "minLength": 1 }, "visorStrip": { "type": "string", "minLength": 1 }, "trim": { "type": "string", "minLength": 1 }, "interior": { "type": "string", "minLength": 1 }, "tearOff": { "type": "string", "minLength": 1 } } },
+        "eraParts": { "type": "object", "propertyNames": { "enum": ["shell", "visor", "visorStrip", "hansPosts", "spoiler", "topVent", "chinSpoiler", "napeGurney", "tearOff", "interior"] }, "additionalProperties": { "enum": ["hans", "zylon", "spoiler", "chinSpoiler", "topVent"] } },
+        "transparentMaterials": { "type": "array", "uniqueItems": true, "items": { "enum": ["livery", "visor", "visorStrip", "trim", "interior", "tearOff"] } },
+        "transparentRenderOrder": { "type": "integer", "minimum": 0, "maximum": 10 }
       }
     },
     "glbFrame": {

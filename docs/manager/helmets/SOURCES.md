@@ -15,10 +15,12 @@ marcas, `riskRipped`).
   de patrocinadores. **No se descarga, calca ni incrusta ninguna imagen.** Guardamos *hechos* (colores, disposición de
   bandas y formas, años) escritos con nuestras palabras en `data/helmets/designs-*.json`, cada uno con la URL de la que
   se leyó, y los dibujamos con un render procedural propio (contrato en [DESIGN-SCHEMA.md](DESIGN-SCHEMA.md)).
-- **Geometría propia.** No hay ningún casco de carreras CC0. Los CC BY de Sketchfab que reproducen cascos reales
+- **Geometría.** No hay ningún casco de carreras CC0. Los CC BY de Sketchfab que reproducen cascos reales
   (Schumacher 2002, Villeneuve, Verstappen) llevan pintura y logos de terceros: el autor del modelo no puede licenciar esa
-  obra, así que no sirven como asset. La carcasa genérica (y sus variantes por época) se modela en Blender en el pipeline
-  (ADR-001). El cuerpo del piloto sale de un modelo base CC0.
+  obra, así que **su pintura** no sirve como asset. Desde el 2026-12-02, a petición del usuario, la carcasa sale de la
+  **forma** de un casco CC BY 4.0 de Sketchfab («F1 Helmet ZhouGuanyu 24», de Miopass) con **toda su pintura, texto y
+  relieve quitados** y la librea procedural de OverCut encima (sección 6); la carcasa primitiva propia
+  (`helmet_geometry.py`) queda como respaldo. El cuerpo del piloto sale de un modelo base CC0.
 
 Leyenda de uso: **H** = solo como referencia de hechos (leer y describir con nuestras palabras, citar la URL);
 **A** = utilizable como asset con atribución; **No** = no usar.
@@ -69,7 +71,8 @@ Comprobado con la API de Sketchfab (`license`, `isDownloadable`) el 2026-11-30.
 | [Car Racing Helmet](https://sketchfab.com/3d-models/20916a1ac84441978b75b98603e7b8df) | urheilumuseo (Museo del Deporte de Finlandia) | CC BY | Escaneo de un casco antiguo (carreras de Eläintarha) | H, no es de F1 |
 | [Race Car Driver – Low Poly](https://sketchfab.com/3d-models/0fedfae53537473ba2ee3d9b722e0c66) (tomkart), [car racer driver, T pose](https://sketchfab.com/3d-models/938a6ebaa28e46f380240b43a8c2a008) (Chenzoss), [race driver](https://sketchfab.com/3d-models/e4e97df9865d466c8359fbb23e757308) (asset_for_games) | varios | CC BY | Pilotos con mono | A posible; preferimos el cuerpo CC0 |
 | [racing helmet](https://sketchfab.com/3d-models/2bf7808f05a44890ba3c1d6886d309ef) | Rumdidum | CC BY | Generado con IA (Rodin) | No (procedencia dudosa) |
-| [Michael Schumacher 2002 Helmet](https://sketchfab.com/3d-models/516fd8f9a9e14aa8aeb675c6f2d9bdd4) (Flamestroke), [F1 Helmet – Gilles Villeneuve](https://sketchfab.com/3d-models/387af5ee918d4130bbd5c8936dffe394) (nielsvalckenaere), [Helmet Redbull – Max Verstappen](https://sketchfab.com/3d-models/87eee96938ae415281a8aa8233eefba8), [F1 Helmet Zhou Guanyu](https://sketchfab.com/3d-models/1124fa1f754645d7b9d54de84009d463) | varios | CC BY (del modelo) | Réplicas de cascos reales con logos | **No** como asset (pintura y marcas de terceros); H para disposición |
+| [F1 Helmet ZhouGuanyu 24](https://sketchfab.com/3d-models/f1-helmet-zhouguanyu-24-1124fa1f754645d7b9d54de84009d463) | [Miopass](https://sketchfab.com/miopass) | CC BY 4.0 | Casco FIA 8860 moderno (carcasa, alerón trasero, tomas superiores, mentonera, postes HANS, visera, interior), ~99 k triángulos, 60 MB, con la librea de Zhou 2024 en textura | **A solo la forma** (sección 6): modificado, sin ninguna de sus texturas; la pintura de Zhou es de terceros y no se usa |
+| [Michael Schumacher 2002 Helmet](https://sketchfab.com/3d-models/516fd8f9a9e14aa8aeb675c6f2d9bdd4) (Flamestroke), [F1 Helmet – Gilles Villeneuve](https://sketchfab.com/3d-models/387af5ee918d4130bbd5c8936dffe394) (nielsvalckenaere), [Helmet Redbull – Max Verstappen](https://sketchfab.com/3d-models/87eee96938ae415281a8aa8233eefba8) | varios | CC BY (del modelo) | Réplicas de cascos reales con logos | **No** como asset (pintura y marcas de terceros); H para disposición |
 | CGTrader, TurboSquid, RenderHub, Fab (p. ej. «Bell XFM-1», «Vettel helmet 2016», «F1 Nico Hulkenberg Helmet 2025») | varios | Royalty-free / editorial | Réplicas | No (licencia incompatible, uso editorial) |
 | Sketchfab, búsqueda CC0 de «racing helmet» / «f1 helmet» | — | CC0 | Ningún resultado de casco de carreras | — |
 
@@ -102,3 +105,36 @@ La forma del casco depende del año, no del piloto (SRS §6): carcasa redonda co
 alerones aerodinámicos traseros desde finales de los 90, postes HANS obligatorios desde 2003 y casco FIA 8860-2018
 (abertura de visera más baja) desde 2019. Esas variantes y sus años viven en un JSON de presentación con su propio
 esquema (RNF-07), nunca en `designs-*.json`.
+
+## 6. Base de malla desde «F1 Helmet ZhouGuanyu 24» (2026-12-02)
+
+- **Origen.** [«F1 Helmet ZhouGuanyu 24»](https://sketchfab.com/3d-models/f1-helmet-zhouguanyu-24-1124fa1f754645d7b9d54de84009d463),
+  de [Miopass](https://sketchfab.com/miopass), licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
+  permite modificarlo con atribución. Copia local sin versionar en
+  `tools/assets/.cache/sources/helmet-base/f1_helmet_zhouguanyu_24.glb` (sha256 `6b2c7798…a5c2`, 60.024.940 bytes);
+  todos sus datos (autor, URL, licencia, «modificado», atribución, hash) están en `data/helmet-base.json` `source`, de
+  donde los toman el manifiesto de cascos y el showroom (RF-3D-06, SRS §7.3).
+- **Qué se usa.** Solo la geometría. `tools/assets/blender/prepare_helmet_base.py` la escala a tamaño real (ancho,
+  cénit y nuca de la carcasa de 2019 de `helmet-shells.json`), separa sus 84 piezas sueltas y las clasifica con reglas
+  de datos (carcasa, alerón, tomas superiores, mentonera, rejillas, postes HANS, pivotes, visera, marco, junta, borde
+  inferior, interior), tapa los agujeros de tornillos, la reduce (unos 16.000 triángulos en lod0 y 5.000 en lod1) y le
+  da una UV propia con el borde real de la abertura en el rectángulo nominal de la librea.
+- **Qué se tira.** Las doce texturas de 4096 px del origen (librea de Zhou con su nombre, el 24, el skyline de Shanghái
+  y la franja de la visera con texto; rugosidad, metalizado y mapas normales, que llevan sus rótulos en relieve), la
+  segunda capa de la visera y todas las capas UV y de color. Cada pieza recibe un material liso propio y la carcasa la
+  textura de `helmet_livery.py`. Ningún logo de patrocinador aparece en el origen.
+- **Épocas.** El origen es un casco 8860 (2019-2026). Las anteriores se derivan quitando o aplanando piezas y subiendo
+  el borde superior de la abertura según `helmet-shells.json` `shells[].base` (fuentes de cada época en ese mismo
+  fichero): sin alerón, tomas, mentonera ni HANS en 1980-1992; labio en la nuca y mentonera baja en 1993-1996; alerón y
+  tomas más bajos desde 1997; postes HANS desde 2003; franja de Zylon de 50 mm en 2011-2018.
+- **Dónde llega el crédito (RF-3D-06, criterio 7.2).** El pipeline copia `source` al bloque `base` de
+  `data/manager-helmets.json` (`id`, `title`, `author`, `authorUrl`, `licence`, `licenceUrl`, `sourceUrl`,
+  `modified`, `modifications`, `attribution`); cada GLB de casco del manifiesto lleva `license` CC-BY-4.0 y `base` con
+  la id de la base, y su nodo raíz el texto de atribución (`extras.overcutBase`). En el juego,
+  `three/assets/helmetPick.js` (`helmetBaseOf`, `helmetBaseCredit`) lo lee y `three/HelmetCredits.js` añade, bajo la
+  lista de cascos del showroom y de la pantalla del coche, la línea «Modelo base de los cascos: "F1 Helmet ZhouGuanyu
+  24" de Miopass · CC-BY-4.0 · modificado» con enlaces al modelo, al autor y a la licencia, siempre que algún casco
+  mostrado sea un GLB (la carcasa pintada en el navegador es nuestra y no lo necesita). Lo comprueban
+  `engine/packs/helmetAssets.test.js` y `three/assets/helmets.test.js`.
+- **Riesgo.** La forma es la de un casco comercial actual (sin marcas visibles). Si se publica fuera del uso no comercial
+  hay que revisarlo como el resto de assets con nombres reales (SRS §7.3); la carcasa primitiva sigue disponible.

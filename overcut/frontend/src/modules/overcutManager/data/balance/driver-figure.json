@@ -35,6 +35,14 @@
     "suitAccentMaterials": ["suit_secondary", "suit_accent"],
     "armsFrom": "glb"
   },
+  "helmetGlb": {
+    "$comment": "Contrato de los GLB de casco hechos sobre la base CC BY (data/helmet-base.json, tools/assets/blender/prepare_helmet_base.py y build_helmet.py; RF-3D-02, RF-3D-05, SRS §6). Nodos por papel (nodes) y ranuras de material (materials, sin el sufijo .NNN de Blender). eraParts: nodo que se oculta cuando la carcasa del año no tiene ese rasgo (features del manifiesto), como salvaguarda por si un GLB lo trajera fuera de su época. La franja de la visera se oculta si el diseño no tiene color de franja y la época no es Zylon. La librea usa UV que salen de [0,1] en la nuca: su textura debe envolver (REPEAT). Lo transparente (visera, franja, tear-off) se dibuja después de la carcasa (transparentRenderOrder) y no proyecta sombra.",
+    "nodes": { "shell": "shell", "visor": "visor", "visorStrip": "visor_strip", "hansPosts": "hans_posts", "spoiler": "spoiler", "topVent": "top_vent", "chinSpoiler": "chin_spoiler", "napeGurney": "nape_gurney", "tearOff": "tear_off", "interior": "interior" },
+    "materials": { "livery": "helmet_livery", "visor": "helmet_visor", "visorStrip": "helmet_visor_strip", "trim": "helmet_trim", "interior": "helmet_interior", "tearOff": "helmet_tearoff" },
+    "eraParts": { "hansPosts": "hans", "spoiler": "spoiler", "topVent": "topVent", "chinSpoiler": "chinSpoiler" },
+    "transparentMaterials": ["visor", "visorStrip", "tearOff"],
+    "transparentRenderOrder": 1
+  },
   "suit": {
     "$comment": "Mono del color 1 del equipo de esa temporada (los mismos colores que el coche, Race3D cars[].color/color2); antes de 1975 sin color de equipo (eraNeutralTo) beis.",
     "neutralColor": "#C9C4B4",

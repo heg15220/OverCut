@@ -9,7 +9,9 @@
  *     while the helmet GLB loads, or for good when the pipeline has not built it.
  *   - The helmet GLB loads through the asset loader and its own Cache Storage family, by levels of detail
  *     like the cars: the lightest first, the heavier ones when a camera comes near (driver-figure.json
- *     helmetLodDistances).
+ *     helmetLodDistances). Every GLB is the CC BY base model (data/helmet-base.json, credited in the
+ *     manifest's `base` and the showroom) painted with the design; `prepareHelmetScene` fits its parts to
+ *     the year (driver-figure.json helmetGlb).
  *   - GLB cars: the driver sits by the measured wheel (data/car-steering.json): the head at the measured
  *     eye (+ seat.headFromEye), the hands on the rim. A GLB's own driver (driver-figure.json
  *     glbDriverMeshes) is hidden only when the data says so. The body is the era's GLB from the helmet
@@ -437,13 +439,58 @@ const torso = () => {
 
 // ------------------------------------------------------------------ GLB levels
 
-const glbLevel = (gltf) => {
+const materialsOf = (node) => (Array.isArray(node.material) ? node.material : node.material ? [node.material] : []);
+
+/**
+ * Make a helmet GLB of the pipeline (shell and parts of the CC BY base, data/helmet-base.json, painted
+ * with the design's livery) right for the design and year it is shown in (driver-figure.json helmetGlb;
+ * RF-3D-02, RF-3D-05, SRS §6):
+ *   - era parts the year's shell has not got are hidden (no HANS posts before 2003, no spoiler or top
+ *     intake before their era), a guard should a GLB ever carry them;
+ *   - the visor strip shows only with the design's strip colour or in the Zylon era;
+ *   - the livery texture wraps (its UVs leave [0,1] at the nape);
+ *   - the see-through parts (visor, strip, tear-off) draw after the shell and cast no shadow.
+ * Older GLBs with other node names are left as they are. Returns what it changed, for the tests.
+ */
+export const prepareHelmetScene = (scene, { design = null, shell = null } = {}, config = FIGURE.helmetGlb) => {
+  const features = shell?.features || {};
+  const slotOf = Object.fromEntries(Object.entries(config.materials).map(([slot, name]) => [name, slot]));
+  const see = new Set(config.transparentMaterials);
+  const hidden = [];
+  const hide = new Set(
+    Object.entries(config.eraParts)
+      .filter(([, feature]) => features[feature] === false)
+      .map(([role]) => config.nodes[role]),
+  );
+  if (!design?.visorStrip && !features.zylon) hide.add(config.nodes.visorStrip);
+  scene.traverse((node) => {
+    if (hide.has(node.name) && node.visible) {
+      node.visible = false;
+      hidden.push(node.name);
+    }
+    if (!node.isMesh) return;
+    const slots = materialsOf(node).map((material) => slotOf[baseMaterialName(material.name)]);
+    const clear = slots.some((slot) => see.has(slot));
+    node.castShadow = !clear;
+    if (clear) node.renderOrder = config.transparentRenderOrder;
+    materialsOf(node).forEach((material, k) => {
+      if (slots[k] === "livery" && material.map && material.map.wrapS !== THREE.RepeatWrapping) {
+        material.map.wrapS = THREE.RepeatWrapping;
+        material.map.needsUpdate = true;
+      }
+    });
+  });
+  return { hidden };
+};
+
+const glbLevel = (gltf, prepare = null) => {
   const wrapper = new THREE.Group();
   const scene = gltf.scene.clone(true);
   scene.rotation.y = -Math.PI / 2; // -Z forward -> +X forward, as the cars (assetCar.levelFrom)
   scene.traverse((node) => {
     if (node.isMesh) node.castShadow = true;
   });
+  if (prepare) prepareHelmetScene(scene, prepare);
   wrapper.add(scene);
   return wrapper;
 };
@@ -453,7 +500,7 @@ const glbLevel = (gltf) => {
  * camera comes within their distance (helmetLodDistances x upgradeMargin). `onShow` runs once the first
  * level is in.
  */
-export const createHelmetLod = ({ asset, manifest = HELMET_MANIFEST, renderer = null, closeUp = false, onShow = () => {}, load = loadGltfUrl }) => {
+export const createHelmetLod = ({ asset, design = null, shell = null, manifest = HELMET_MANIFEST, renderer = null, closeUp = false, onShow = () => {}, load = loadGltfUrl }) => {
   const lod = new THREE.LOD();
   lod.name = "helmet-glb";
   lod.visible = false;
@@ -466,7 +513,7 @@ export const createHelmetLod = ({ asset, manifest = HELMET_MANIFEST, renderer = 
     load(helmetUrl(entry.file, manifest), renderer, { family, label: entry.file })
       .then((gltf) => {
         if (lod.userData.disposed) return;
-        lod.addLevel(glbLevel(gltf), closeUp ? 0 : distanceOf(level));
+        lod.addLevel(glbLevel(gltf, { design, shell }), closeUp ? 0 : distanceOf(level));
         if (!lod.visible) {
           lod.visible = true;
           onShow();
@@ -566,7 +613,7 @@ const dressHead = (slot, pick, { at, renderer, closeUp, manifest, load }) => {
   paintPrimitive(slot.helmet, pick.design);
   showPrimitive(slot.helmet, true);
   if (!pick.asset) return;
-  const lod = createHelmetLod({ asset: pick.asset, manifest, renderer, closeUp, load, onShow: () => showPrimitive(slot.helmet, false) });
+  const lod = createHelmetLod({ asset: pick.asset, design: pick.design, shell: pick.shell, manifest, renderer, closeUp, load, onShow: () => showPrimitive(slot.helmet, false) });
   lod.position.set(...at);
   slot.group.add(lod);
   slot.lod = lod;

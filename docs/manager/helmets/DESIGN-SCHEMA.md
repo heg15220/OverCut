@@ -62,6 +62,13 @@ están en `drivers-1980.json`. La muestra de los tests usa `range: [1980, 2026]`
 - `u` alrededor: 0 = centro del frontal (visera), 0,25 = costado izquierdo del piloto, 0,5 = nuca, 0,75 = costado derecho.
 - Las capas se pintan **en orden** sobre `base`; después `chin` sobre la mentonera y `visorStrip` en la parte alta de la
   visera. Sin `chin`, la mentonera es `base`.
+- Estas coordenadas no cambian con la malla. Desde el 2026-12-02 los GLB se pintan sobre la base de malla CC BY
+  (`data/helmet-base.json`, SOURCES.md §6): su UV propia lleva el borde **real** de la abertura de cada época al
+  rectángulo nominal |u| ≤ 0,12 × v 0,35–0,6 (`helmet-shells.json` `geometry.apertureNominal`); fuera de la abertura
+  los meridianos son rectos (u solo depende del ángulo alrededor de la cabeza), la banda de la abertura conserva la
+  proporción de la carcasa primitiva y hacia el cénit las líneas de v son círculos. Alerón, tomas superiores,
+  mentonera y labio de la nuca llevan la misma librea; las piezas de trim, visera e interior no. En la nuca u sale de
+  [0, 1] y la textura envuelve (REPEAT). Un diseño se dibuja igual en la carcasa primitiva y en la base.
 
 ### Zonas (`zone`)
 
