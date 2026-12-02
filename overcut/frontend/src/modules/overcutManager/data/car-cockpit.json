@@ -1,0 +1,2069 @@
+{
+ "$comment": "GENERADO por tools/assets/cockpit_rims.mjs (python tools/assets/build_assets.py cockpit): no editar a mano; las correcciones van en tools/assets/assets.config.json cockpit.review. RF-3D-05, RF-3D-06, RNF-07. rimM: altura (metros sobre el suelo, la Y del GLB normalizado y del coche de three/assets/assetCar.js) del borde de la cabina junto a la cabeza del piloto, medido a la x atXM del coche (+X adelante desde la mitad de la batalla; la x de la cabeza en three/assets/helmets.js seatFor) y a sampleDxM delante y detrás, a ambos lados (samplesM; mediana). three/assets/helmets.js seatFor pone el centro de la cabeza a driver-figure.json seat.headAboveRimM de la época por encima. status fallback: sin medida (reason); la cabeza sigue al volante medido o a la cabeza procedural de la era. Esquema: engine/packs/schema/car-cockpit.schema.json.",
+ "version": 1,
+ "method": {
+  "lod": 1,
+  "stepM": 0.004,
+  "sideM": [
+   0.12,
+   0.6
+  ],
+  "minRunM": 0.08,
+  "bridgeSteps": 3,
+  "sampleDxM": [
+   -0.06,
+   0,
+   0.06
+  ]
+ },
+ "cars": {
+  "1976-ferrari": {
+   "status": "measured",
+   "rimM": 0.738,
+   "atXM": -0.159,
+   "samplesM": [
+    0.754,
+    0.754,
+    0.738,
+    0.738,
+    0.726,
+    0.726
+   ]
+  },
+  "1986-benetton": {
+   "status": "measured",
+   "rimM": 0.654,
+   "atXM": 0.37,
+   "samplesM": [
+    0.694,
+    0.694,
+    0.654,
+    0.654,
+    0.654,
+    0.654
+   ],
+   "headDxM": 0.12,
+   "reviewed": true,
+   "measuredM": 0.654,
+   "note": "2026-12-02: el ojo del volante medido deja la cabeza sobre el borde de la tapa del motor (0,82 m a esa x; el borde trasero de la cabina está unos 5 cm por delante) y el piloto entero quedaba a la vista; adelantada 0,12 m, donde el costado mide 0,65 m. Revisado en las vistas lateral y de tres cuartos."
+  },
+  "1986-lotus": {
+   "status": "measured",
+   "rimM": 0.738,
+   "atXM": 0.296,
+   "samplesM": [
+    0.798,
+    0.798,
+    0.738,
+    0.738,
+    0.67,
+    0.67
+   ]
+  },
+  "1986-tyrrell": {
+   "status": "measured",
+   "rimM": 0.598,
+   "atXM": 0.273,
+   "samplesM": [
+    0.798,
+    0.798,
+    0.598,
+    0.598,
+    0.598,
+    0.598
+   ]
+  },
+  "1988-mclaren": {
+   "status": "measured",
+   "rimM": 0.506,
+   "atXM": 0.119,
+   "samplesM": [
+    0.53,
+    0.53,
+    0.506,
+    0.506,
+    0.506,
+    0.506
+   ]
+  },
+  "1990-benetton": {
+   "status": "measured",
+   "rimM": 0.746,
+   "atXM": 0.162,
+   "samplesM": [
+    0.746,
+    0.746,
+    0.746,
+    0.746,
+    0.646,
+    0.646
+   ]
+  },
+  "1991-jordan": {
+   "status": "measured",
+   "rimM": 0.602,
+   "atXM": 0.228,
+   "samplesM": [
+    0.698,
+    0.698,
+    0.602,
+    0.602,
+    0.586,
+    0.586
+   ]
+  },
+  "1991-mclaren": {
+   "status": "measured",
+   "rimM": 0.67,
+   "atXM": 0.127,
+   "samplesM": [
+    0.826,
+    0.834,
+    0.67,
+    0.67,
+    0.626,
+    0.626
+   ]
+  },
+  "1992-williams": {
+   "status": "measured",
+   "rimM": 0.662,
+   "atXM": 0.076,
+   "samplesM": [
+    0.662,
+    0.662,
+    0.662,
+    0.662,
+    0.55,
+    0.55
+   ]
+  },
+  "1993-mclaren": {
+   "status": "measured",
+   "rimM": 0.63,
+   "atXM": 0.066,
+   "samplesM": [
+    0.786,
+    0.786,
+    0.63,
+    0.63,
+    0.574,
+    0.574
+   ]
+  },
+  "1994-benetton": {
+   "status": "measured",
+   "rimM": 0.798,
+   "atXM": 0.122,
+   "samplesM": [
+    0.798,
+    0.902,
+    0.782,
+    0.89,
+    0.67,
+    0.67
+   ]
+  },
+  "1994-ferrari": {
+   "status": "measured",
+   "rimM": 0.67,
+   "atXM": 0.14,
+   "samplesM": [
+    0.742,
+    0.878,
+    0.67,
+    0.67,
+    0.658,
+    0.658
+   ]
+  },
+  "1997-benetton": {
+   "status": "measured",
+   "rimM": 0.694,
+   "atXM": 0.107,
+   "samplesM": [
+    0.706,
+    0.706,
+    0.694,
+    0.69,
+    0.678,
+    0.678
+   ]
+  },
+  "1997-ferrari": {
+   "status": "measured",
+   "rimM": 0.698,
+   "atXM": 0.016,
+   "samplesM": [
+    0.706,
+    0.706,
+    0.698,
+    0.698,
+    0.69,
+    0.69
+   ]
+  },
+  "1997-mclaren": {
+   "status": "measured",
+   "rimM": 0.722,
+   "atXM": -0.022,
+   "samplesM": [
+    0.802,
+    0.782,
+    0.722,
+    0.722,
+    0.71,
+    0.706
+   ]
+  },
+  "1997-williams": {
+   "status": "measured",
+   "rimM": 0.698,
+   "atXM": 0.059,
+   "samplesM": [
+    0.714,
+    0.714,
+    0.698,
+    0.698,
+    0.686,
+    0.686
+   ]
+  },
+  "1998-mclaren": {
+   "status": "measured",
+   "rimM": 0.666,
+   "atXM": 0.15,
+   "samplesM": [
+    0.682,
+    0.682,
+    0.666,
+    0.666,
+    0.654,
+    0.654
+   ]
+  },
+  "1999-arrows": {
+   "status": "measured",
+   "rimM": 0.562,
+   "atXM": -0.124,
+   "samplesM": [
+    0.818,
+    0.47,
+    0.766,
+    0.466,
+    0.562,
+    0.462
+   ]
+  },
+  "2000-ferrari": {
+   "status": "measured",
+   "rimM": 0.678,
+   "atXM": -0.037,
+   "samplesM": [
+    0.718,
+    0.718,
+    0.678,
+    0.678,
+    0.666,
+    0.666
+   ]
+  },
+  "2001-ferrari": {
+   "status": "measured",
+   "rimM": 0.658,
+   "atXM": -0.01,
+   "samplesM": [
+    0.682,
+    0.686,
+    0.658,
+    0.658,
+    0.642,
+    0.642
+   ]
+  },
+  "2002-bar": {
+   "status": "measured",
+   "rimM": 0.658,
+   "atXM": -0.001,
+   "samplesM": [
+    0.658,
+    0.662,
+    0.658,
+    0.658,
+    0.642,
+    0.642
+   ]
+  },
+  "2002-ferrari": {
+   "status": "measured",
+   "rimM": 0.646,
+   "atXM": -0.067,
+   "samplesM": [
+    0.658,
+    0.658,
+    0.646,
+    0.646,
+    0.646,
+    0.646
+   ]
+  },
+  "2002-jaguar": {
+   "status": "measured",
+   "rimM": 0.666,
+   "atXM": -0.017,
+   "samplesM": [
+    0.674,
+    0.674,
+    0.666,
+    0.666,
+    0.662,
+    0.662
+   ]
+  },
+  "2002-jordan": {
+   "status": "measured",
+   "rimM": 0.642,
+   "atXM": -0.007,
+   "samplesM": [
+    0.65,
+    0.65,
+    0.642,
+    0.642,
+    0.63,
+    0.63
+   ]
+  },
+  "2002-mclaren": {
+   "status": "measured",
+   "rimM": 0.642,
+   "atXM": 0.007,
+   "samplesM": [
+    0.658,
+    0.658,
+    0.642,
+    0.642,
+    0.63,
+    0.63
+   ]
+  },
+  "2002-minardi": {
+   "status": "measured",
+   "rimM": 0.674,
+   "atXM": -0.137,
+   "samplesM": [
+    0.67,
+    0.67,
+    0.674,
+    0.674,
+    0.678,
+    0.678
+   ]
+  },
+  "2002-renault": {
+   "status": "measured",
+   "rimM": 0.65,
+   "atXM": -0.095,
+   "samplesM": [
+    0.646,
+    0.65,
+    0.646,
+    0.65,
+    0.658,
+    0.658
+   ]
+  },
+  "2002-sauber": {
+   "status": "measured",
+   "rimM": 0.642,
+   "atXM": -0.045,
+   "samplesM": [
+    0.646,
+    0.646,
+    0.642,
+    0.642,
+    0.634,
+    0.634
+   ]
+  },
+  "2002-toyota": {
+   "status": "measured",
+   "rimM": 0.646,
+   "atXM": -0.071,
+   "samplesM": [
+    0.63,
+    0.63,
+    0.646,
+    0.646,
+    0.658,
+    0.658
+   ]
+  },
+  "2002-williams": {
+   "status": "measured",
+   "rimM": 0.67,
+   "atXM": 0.001,
+   "samplesM": [
+    0.67,
+    0.67,
+    0.682,
+    0.682,
+    0.646,
+    0.646
+   ]
+  },
+  "2003-renault": {
+   "status": "measured",
+   "rimM": 0.69,
+   "atXM": -0.059,
+   "samplesM": [
+    0.706,
+    0.686,
+    0.69,
+    0.69,
+    0.678,
+    0.678
+   ]
+  },
+  "2004-ferrari": {
+   "status": "measured",
+   "rimM": 0.67,
+   "atXM": -0.093,
+   "samplesM": [
+    0.666,
+    0.67,
+    0.67,
+    0.67,
+    0.662,
+    0.666
+   ]
+  },
+  "2004-mclaren": {
+   "status": "measured",
+   "rimM": 0.666,
+   "atXM": 0.055,
+   "samplesM": [
+    0.69,
+    0.69,
+    0.666,
+    0.666,
+    0.65,
+    0.65
+   ]
+  },
+  "2004-renault": {
+   "status": "measured",
+   "rimM": 0.658,
+   "atXM": -0.09,
+   "samplesM": [
+    0.67,
+    0.742,
+    0.658,
+    0.658,
+    0.646,
+    0.646
+   ]
+  },
+  "2005-bar": {
+   "status": "measured",
+   "rimM": 0.706,
+   "atXM": -0.033,
+   "samplesM": [
+    0.714,
+    0.714,
+    0.706,
+    0.706,
+    0.706,
+    0.706
+   ]
+  },
+  "2005-ferrari": {
+   "status": "measured",
+   "rimM": 0.714,
+   "atXM": -0.106,
+   "samplesM": [
+    0.73,
+    0.726,
+    0.714,
+    0.714,
+    0.678,
+    0.678
+   ]
+  },
+  "2005-jordan": {
+   "status": "measured",
+   "rimM": 0.678,
+   "atXM": -0.071,
+   "samplesM": [
+    0.678,
+    0.678,
+    0.678,
+    0.678,
+    0.67,
+    0.67
+   ]
+  },
+  "2005-mclaren": {
+   "status": "measured",
+   "rimM": 0.654,
+   "atXM": 0.017,
+   "samplesM": [
+    0.662,
+    0.662,
+    0.654,
+    0.654,
+    0.646,
+    0.646
+   ]
+  },
+  "2005-minardi": {
+   "status": "measured",
+   "rimM": 0.69,
+   "atXM": 0.002,
+   "samplesM": [
+    0.706,
+    0.706,
+    0.69,
+    0.69,
+    0.686,
+    0.686
+   ]
+  },
+  "2005-renault": {
+   "status": "measured",
+   "rimM": 0.662,
+   "atXM": 0.001,
+   "samplesM": [
+    0.674,
+    0.674,
+    0.662,
+    0.662,
+    0.658,
+    0.658
+   ]
+  },
+  "2005-sauber": {
+   "status": "measured",
+   "rimM": 0.67,
+   "atXM": -0.034,
+   "samplesM": [
+    0.674,
+    0.674,
+    0.67,
+    0.67,
+    0.67,
+    0.67
+   ]
+  },
+  "2005-toyota": {
+   "status": "measured",
+   "rimM": 0.686,
+   "atXM": -0.069,
+   "samplesM": [
+    0.69,
+    0.69,
+    0.686,
+    0.686,
+    0.682,
+    0.682
+   ]
+  },
+  "2005-williams": {
+   "status": "measured",
+   "rimM": 0.662,
+   "atXM": -0.013,
+   "samplesM": [
+    0.698,
+    0.698,
+    0.662,
+    0.662,
+    0.654,
+    0.654
+   ]
+  },
+  "2006-ferrari": {
+   "status": "measured",
+   "rimM": 0.718,
+   "atXM": -0.136,
+   "samplesM": [
+    0.718,
+    0.722,
+    0.718,
+    0.718,
+    0.678,
+    0.678
+   ]
+  },
+  "2006-honda": {
+   "status": "measured",
+   "rimM": 0.678,
+   "atXM": -0.06,
+   "samplesM": [
+    0.694,
+    0.694,
+    0.678,
+    0.678,
+    0.67,
+    0.674
+   ]
+  },
+  "2006-mclaren": {
+   "status": "measured",
+   "rimM": 0.698,
+   "atXM": -0.083,
+   "samplesM": [
+    0.702,
+    0.702,
+    0.698,
+    0.698,
+    0.67,
+    0.67
+   ]
+  },
+  "2006-midland": {
+   "status": "measured",
+   "rimM": 0.702,
+   "atXM": -0.062,
+   "samplesM": [
+    0.706,
+    0.706,
+    0.702,
+    0.702,
+    0.694,
+    0.694
+   ]
+  },
+  "2006-red-bull": {
+   "status": "measured",
+   "rimM": 0.666,
+   "atXM": -0.091,
+   "samplesM": [
+    0.666,
+    0.666,
+    0.654,
+    0.658,
+    0.674,
+    0.678
+   ]
+  },
+  "2006-renault": {
+   "status": "measured",
+   "rimM": 0.674,
+   "atXM": -0.098,
+   "samplesM": [
+    0.694,
+    0.694,
+    0.674,
+    0.674,
+    0.662,
+    0.662
+   ]
+  },
+  "2006-super-aguri": {
+   "status": "measured",
+   "rimM": 0.666,
+   "atXM": -0.056,
+   "samplesM": [
+    0.678,
+    0.678,
+    0.666,
+    0.666,
+    0.654,
+    0.65
+   ]
+  },
+  "2006-toro-rosso": {
+   "status": "measured",
+   "rimM": 0.714,
+   "atXM": -0.039,
+   "samplesM": [
+    0.726,
+    0.726,
+    0.714,
+    0.714,
+    0.714,
+    0.714
+   ]
+  },
+  "2006-toyota": {
+   "status": "measured",
+   "rimM": 0.674,
+   "atXM": -0.12,
+   "samplesM": [
+    0.69,
+    0.69,
+    0.674,
+    0.674,
+    0.666,
+    0.666
+   ]
+  },
+  "2006-williams": {
+   "status": "measured",
+   "rimM": 0.666,
+   "atXM": -0.037,
+   "samplesM": [
+    0.714,
+    0.71,
+    0.666,
+    0.666,
+    0.65,
+    0.65
+   ]
+  },
+  "2007-ferrari": {
+   "status": "measured",
+   "rimM": 0.718,
+   "atXM": -0.126,
+   "samplesM": [
+    0.726,
+    0.726,
+    0.718,
+    0.714,
+    0.678,
+    0.678
+   ]
+  },
+  "2008-bmw-sauber": {
+   "status": "measured",
+   "rimM": 0.69,
+   "atXM": -0.085,
+   "samplesM": [
+    0.686,
+    0.686,
+    0.69,
+    0.69,
+    0.69,
+    0.69
+   ]
+  },
+  "2008-ferrari": {
+   "status": "measured",
+   "rimM": 0.702,
+   "atXM": -0.123,
+   "samplesM": [
+    0.702,
+    0.702,
+    0.702,
+    0.702,
+    0.694,
+    0.694
+   ]
+  },
+  "2008-force-india": {
+   "status": "measured",
+   "rimM": 0.686,
+   "atXM": -0.051,
+   "samplesM": [
+    0.686,
+    0.686,
+    0.686,
+    0.686,
+    0.686,
+    0.686
+   ]
+  },
+  "2008-honda": {
+   "status": "measured",
+   "rimM": 0.722,
+   "atXM": -0.095,
+   "samplesM": [
+    0.714,
+    0.714,
+    0.722,
+    0.722,
+    0.726,
+    0.726
+   ]
+  },
+  "2008-mclaren": {
+   "status": "measured",
+   "rimM": 0.714,
+   "atXM": -0.05,
+   "samplesM": [
+    0.706,
+    0.706,
+    0.714,
+    0.714,
+    0.714,
+    0.714
+   ]
+  },
+  "2008-red-bull": {
+   "status": "measured",
+   "rimM": 0.698,
+   "atXM": -0.05,
+   "samplesM": [
+    0.702,
+    0.702,
+    0.698,
+    0.698,
+    0.698,
+    0.698
+   ]
+  },
+  "2008-renault": {
+   "status": "measured",
+   "rimM": 0.702,
+   "atXM": -0.057,
+   "samplesM": [
+    0.698,
+    0.698,
+    0.702,
+    0.702,
+    0.706,
+    0.706
+   ]
+  },
+  "2008-super-aguri": {
+   "status": "measured",
+   "rimM": 0.734,
+   "atXM": -0.028,
+   "samplesM": [
+    0.742,
+    0.742,
+    0.734,
+    0.734,
+    0.73,
+    0.73
+   ]
+  },
+  "2008-toro-rosso": {
+   "status": "measured",
+   "rimM": 0.698,
+   "atXM": -0.082,
+   "samplesM": [
+    0.702,
+    0.702,
+    0.698,
+    0.698,
+    0.698,
+    0.698
+   ]
+  },
+  "2008-williams": {
+   "status": "measured",
+   "rimM": 0.69,
+   "atXM": -0.101,
+   "samplesM": [
+    0.686,
+    0.686,
+    0.69,
+    0.69,
+    0.698,
+    0.698
+   ]
+  },
+  "2009-bmw-sauber": {
+   "status": "measured",
+   "rimM": 0.698,
+   "atXM": 0.05,
+   "samplesM": [
+    0.69,
+    0.69,
+    0.698,
+    0.698,
+    0.702,
+    0.702
+   ]
+  },
+  "2009-brawn": {
+   "status": "measured",
+   "rimM": 0.726,
+   "atXM": -0.073,
+   "samplesM": [
+    0.754,
+    0.754,
+    0.726,
+    0.722,
+    0.726,
+    0.726
+   ]
+  },
+  "2009-ferrari": {
+   "status": "measured",
+   "rimM": 0.678,
+   "atXM": 0.001,
+   "samplesM": [
+    0.67,
+    0.67,
+    0.678,
+    0.678,
+    0.678,
+    0.678
+   ]
+  },
+  "2009-renault": {
+   "status": "measured",
+   "rimM": 0.726,
+   "atXM": 0.035,
+   "samplesM": [
+    0.718,
+    0.718,
+    0.726,
+    0.726,
+    0.73,
+    0.73
+   ]
+  },
+  "2009-toro-rosso": {
+   "status": "measured",
+   "rimM": 0.71,
+   "atXM": 0.051,
+   "samplesM": [
+    0.706,
+    0.706,
+    0.71,
+    0.71,
+    0.714,
+    0.714
+   ]
+  },
+  "2010-ferrari": {
+   "status": "measured",
+   "rimM": 0.694,
+   "atXM": 0.133,
+   "samplesM": [
+    0.69,
+    0.698,
+    0.694,
+    0.694,
+    0.694,
+    0.694
+   ]
+  },
+  "2010-force-india": {
+   "status": "measured",
+   "rimM": 0.654,
+   "atXM": 0.132,
+   "samplesM": [
+    0.658,
+    0.662,
+    0.654,
+    0.654,
+    0.654,
+    0.654
+   ]
+  },
+  "2010-hrt": {
+   "status": "measured",
+   "rimM": 0.69,
+   "atXM": 0.05,
+   "samplesM": [
+    0.69,
+    0.686,
+    0.69,
+    0.69,
+    0.69,
+    0.686
+   ]
+  },
+  "2010-lotus-racing": {
+   "status": "measured",
+   "rimM": 0.73,
+   "atXM": 0.133,
+   "samplesM": [
+    0.73,
+    0.73,
+    0.73,
+    0.734,
+    0.702,
+    0.702
+   ]
+  },
+  "2010-mclaren": {
+   "status": "measured",
+   "rimM": 0.722,
+   "atXM": 0.137,
+   "samplesM": [
+    0.722,
+    0.722,
+    0.722,
+    0.722,
+    0.722,
+    0.722
+   ]
+  },
+  "2010-mercedes": {
+   "status": "measured",
+   "rimM": 0.68,
+   "atXM": 0.05,
+   "samplesM": [
+    0.578,
+    0.578,
+    0.574,
+    0.574,
+    0.574,
+    0.574
+   ],
+   "reviewed": true,
+   "measuredM": 0.574,
+   "note": "2026-12-02: el modelo no trae el panel lateral de la cabina (se ve el piloto entero por el costado) y la medida cae a 0,574 m en todo el largo; 0,68 m es la mediana de los demás coches de 2010 (0,654-0,73)."
+  },
+  "2010-red-bull": {
+   "status": "measured",
+   "rimM": 0.678,
+   "atXM": 0.132,
+   "samplesM": [
+    0.674,
+    0.678,
+    0.674,
+    0.678,
+    0.674,
+    0.682
+   ]
+  },
+  "2010-renault": {
+   "status": "measured",
+   "rimM": 0.69,
+   "atXM": 0.132,
+   "samplesM": [
+    0.69,
+    0.69,
+    0.694,
+    0.69,
+    0.682,
+    0.682
+   ]
+  },
+  "2010-sauber": {
+   "status": "measured",
+   "rimM": 0.682,
+   "atXM": 0.132,
+   "samplesM": [
+    0.682,
+    0.69,
+    0.682,
+    0.682,
+    0.682,
+    0.682
+   ]
+  },
+  "2010-toro-rosso": {
+   "status": "measured",
+   "rimM": 0.654,
+   "atXM": 0.132,
+   "samplesM": [
+    0.658,
+    0.65,
+    0.654,
+    0.646,
+    0.654,
+    0.654
+   ]
+  },
+  "2010-virgin": {
+   "status": "measured",
+   "rimM": 0.666,
+   "atXM": 0.049,
+   "samplesM": [
+    0.666,
+    0.666,
+    0.666,
+    0.666,
+    0.666,
+    0.666
+   ]
+  },
+  "2010-williams": {
+   "status": "measured",
+   "rimM": 0.686,
+   "atXM": 0.133,
+   "samplesM": [
+    0.682,
+    0.682,
+    0.686,
+    0.686,
+    0.682,
+    0.686
+   ]
+  },
+  "2011-ferrari": {
+   "status": "measured",
+   "rimM": 0.754,
+   "atXM": 0.128,
+   "samplesM": [
+    0.758,
+    0.758,
+    0.754,
+    0.754,
+    0.754,
+    0.754
+   ]
+  },
+  "2011-force-india": {
+   "status": "measured",
+   "rimM": 0.718,
+   "atXM": 0.12,
+   "samplesM": [
+    0.722,
+    0.718,
+    0.718,
+    0.718,
+    0.718,
+    0.718
+   ]
+  },
+  "2011-hrt": {
+   "status": "measured",
+   "rimM": 0.714,
+   "atXM": -0.002,
+   "samplesM": [
+    0.718,
+    0.718,
+    0.714,
+    0.714,
+    0.714,
+    0.714
+   ]
+  },
+  "2011-lotus-racing": {
+   "status": "measured",
+   "rimM": 0.746,
+   "atXM": 0.069,
+   "samplesM": [
+    0.746,
+    0.746,
+    0.746,
+    0.746,
+    0.742,
+    0.742
+   ]
+  },
+  "2011-mclaren": {
+   "status": "measured",
+   "rimM": 0.734,
+   "atXM": 0.071,
+   "samplesM": [
+    0.734,
+    0.734,
+    0.734,
+    0.734,
+    0.734,
+    0.73
+   ]
+  },
+  "2011-mercedes": {
+   "status": "measured",
+   "rimM": 0.694,
+   "atXM": -0.035,
+   "samplesM": [
+    0.71,
+    0.71,
+    0.69,
+    0.69,
+    0.694,
+    0.694
+   ]
+  },
+  "2011-red-bull": {
+   "status": "measured",
+   "rimM": 0.734,
+   "atXM": 0.116,
+   "samplesM": [
+    0.734,
+    0.734,
+    0.734,
+    0.734,
+    0.734,
+    0.734
+   ]
+  },
+  "2011-renault": {
+   "status": "measured",
+   "rimM": 0.698,
+   "atXM": 0.094,
+   "samplesM": [
+    0.698,
+    0.698,
+    0.698,
+    0.698,
+    0.698,
+    0.698
+   ]
+  },
+  "2011-sauber": {
+   "status": "measured",
+   "rimM": 0.718,
+   "atXM": 0.072,
+   "samplesM": [
+    0.714,
+    0.714,
+    0.718,
+    0.718,
+    0.718,
+    0.718
+   ]
+  },
+  "2011-toro-rosso": {
+   "status": "measured",
+   "rimM": 0.726,
+   "atXM": 0.122,
+   "samplesM": [
+    0.722,
+    0.722,
+    0.726,
+    0.726,
+    0.726,
+    0.726
+   ]
+  },
+  "2012-caterham": {
+   "status": "measured",
+   "rimM": 0.698,
+   "atXM": 0.1,
+   "samplesM": [
+    0.698,
+    0.698,
+    0.698,
+    0.698,
+    0.698,
+    0.698
+   ]
+  },
+  "2012-ferrari": {
+   "status": "measured",
+   "rimM": 0.702,
+   "atXM": 0.073,
+   "samplesM": [
+    0.742,
+    0.746,
+    0.702,
+    0.702,
+    0.702,
+    0.702
+   ]
+  },
+  "2012-force-india": {
+   "status": "measured",
+   "rimM": 0.702,
+   "atXM": 0.116,
+   "samplesM": [
+    0.702,
+    0.702,
+    0.702,
+    0.702,
+    0.698,
+    0.698
+   ]
+  },
+  "2012-hrt": {
+   "status": "measured",
+   "rimM": 0.726,
+   "atXM": 0.084,
+   "samplesM": [
+    0.722,
+    0.722,
+    0.726,
+    0.726,
+    0.726,
+    0.726
+   ]
+  },
+  "2012-lotus-f1": {
+   "status": "measured",
+   "rimM": 0.686,
+   "atXM": 0.083,
+   "samplesM": [
+    0.686,
+    0.686,
+    0.686,
+    0.686,
+    0.686,
+    0.686
+   ]
+  },
+  "2012-marussia": {
+   "status": "measured",
+   "rimM": 0.69,
+   "atXM": 0.11,
+   "samplesM": [
+    0.69,
+    0.69,
+    0.686,
+    0.686,
+    0.69,
+    0.69
+   ]
+  },
+  "2012-mclaren": {
+   "status": "measured",
+   "rimM": 0.722,
+   "atXM": 0.106,
+   "samplesM": [
+    0.726,
+    0.726,
+    0.722,
+    0.722,
+    0.722,
+    0.722
+   ]
+  },
+  "2012-mercedes": {
+   "status": "measured",
+   "rimM": 0.694,
+   "atXM": 0.072,
+   "samplesM": [
+    0.706,
+    0.706,
+    0.69,
+    0.69,
+    0.694,
+    0.694
+   ]
+  },
+  "2012-red-bull": {
+   "status": "measured",
+   "rimM": 0.69,
+   "atXM": 0.11,
+   "samplesM": [
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69
+   ]
+  },
+  "2012-sauber": {
+   "status": "measured",
+   "rimM": 0.694,
+   "atXM": 0.072,
+   "samplesM": [
+    0.69,
+    0.69,
+    0.694,
+    0.694,
+    0.698,
+    0.698
+   ]
+  },
+  "2012-toro-rosso": {
+   "status": "measured",
+   "rimM": 0.698,
+   "atXM": 0.118,
+   "samplesM": [
+    0.698,
+    0.698,
+    0.698,
+    0.698,
+    0.698,
+    0.698
+   ]
+  },
+  "2012-williams": {
+   "status": "measured",
+   "rimM": 0.69,
+   "atXM": 0.083,
+   "samplesM": [
+    0.686,
+    0.686,
+    0.69,
+    0.69,
+    0.69,
+    0.69
+   ]
+  },
+  "2013-caterham": {
+   "status": "measured",
+   "rimM": 0.658,
+   "atXM": 0.054,
+   "samplesM": [
+    0.666,
+    0.662,
+    0.658,
+    0.658,
+    0.658,
+    0.658
+   ]
+  },
+  "2013-ferrari": {
+   "status": "measured",
+   "rimM": 0.75,
+   "atXM": -0.119,
+   "samplesM": [
+    0.75,
+    0.75,
+    0.75,
+    0.746,
+    0.706,
+    0.706
+   ]
+  },
+  "2013-force-india": {
+   "status": "measured",
+   "rimM": 0.67,
+   "atXM": 0.036,
+   "samplesM": [
+    0.678,
+    0.67,
+    0.674,
+    0.666,
+    0.666,
+    0.666
+   ]
+  },
+  "2013-lotus-f1": {
+   "status": "measured",
+   "rimM": 0.666,
+   "atXM": 0.034,
+   "samplesM": [
+    0.666,
+    0.666,
+    0.666,
+    0.666,
+    0.67,
+    0.67
+   ]
+  },
+  "2013-marussia": {
+   "status": "measured",
+   "rimM": 0.654,
+   "atXM": 0.076,
+   "samplesM": [
+    0.662,
+    0.654,
+    0.662,
+    0.654,
+    0.654,
+    0.654
+   ]
+  },
+  "2013-mclaren": {
+   "status": "measured",
+   "rimM": 0.702,
+   "atXM": -0.139,
+   "samplesM": [
+    0.71,
+    0.71,
+    0.702,
+    0.702,
+    0.698,
+    0.698
+   ]
+  },
+  "2013-mercedes": {
+   "status": "measured",
+   "rimM": 0.674,
+   "atXM": -0.026,
+   "samplesM": [
+    0.706,
+    0.662,
+    0.706,
+    0.662,
+    0.674,
+    0.666
+   ]
+  },
+  "2013-red-bull": {
+   "status": "measured",
+   "rimM": 0.69,
+   "atXM": -0.017,
+   "samplesM": [
+    0.694,
+    0.69,
+    0.69,
+    0.69,
+    0.69,
+    0.69
+   ]
+  },
+  "2013-sauber": {
+   "status": "measured",
+   "rimM": 0.65,
+   "atXM": 0.082,
+   "samplesM": [
+    0.614,
+    0.614,
+    0.654,
+    0.65,
+    0.65,
+    0.65
+   ]
+  },
+  "2013-toro-rosso": {
+   "status": "measured",
+   "rimM": 0.658,
+   "atXM": 0.031,
+   "samplesM": [
+    0.666,
+    0.658,
+    0.662,
+    0.658,
+    0.654,
+    0.654
+   ]
+  },
+  "2013-williams": {
+   "status": "measured",
+   "rimM": 0.654,
+   "atXM": 0.034,
+   "samplesM": [
+    0.65,
+    0.65,
+    0.654,
+    0.654,
+    0.654,
+    0.654
+   ]
+  },
+  "2014-caterham": {
+   "status": "measured",
+   "rimM": 0.694,
+   "atXM": 0.178,
+   "samplesM": [
+    0.694,
+    0.694,
+    0.694,
+    0.694,
+    0.69,
+    0.69
+   ]
+  },
+  "2014-ferrari": {
+   "status": "measured",
+   "rimM": 0.71,
+   "atXM": 0.056,
+   "samplesM": [
+    0.714,
+    0.714,
+    0.71,
+    0.71,
+    0.71,
+    0.71
+   ]
+  },
+  "2014-force-india": {
+   "status": "measured",
+   "rimM": 0.726,
+   "atXM": 0.131,
+   "samplesM": [
+    0.726,
+    0.726,
+    0.726,
+    0.726,
+    0.722,
+    0.722
+   ]
+  },
+  "2014-lotus-f1": {
+   "status": "measured",
+   "rimM": 0.722,
+   "atXM": 0.204,
+   "samplesM": [
+    0.722,
+    0.722,
+    0.726,
+    0.726,
+    0.722,
+    0.722
+   ]
+  },
+  "2014-marussia": {
+   "status": "measured",
+   "rimM": 0.702,
+   "atXM": 0.173,
+   "samplesM": [
+    0.706,
+    0.706,
+    0.702,
+    0.702,
+    0.702,
+    0.702
+   ]
+  },
+  "2014-mclaren": {
+   "status": "measured",
+   "rimM": 0.806,
+   "atXM": 0.085,
+   "samplesM": [
+    0.806,
+    0.806,
+    0.806,
+    0.806,
+    0.802,
+    0.802
+   ]
+  },
+  "2014-mercedes": {
+   "status": "measured",
+   "rimM": 0.806,
+   "atXM": 0,
+   "samplesM": [
+    0.826,
+    0.826,
+    0.806,
+    0.806,
+    0.806,
+    0.806
+   ]
+  },
+  "2014-red-bull": {
+   "status": "measured",
+   "rimM": 0.786,
+   "atXM": 0.046,
+   "samplesM": [
+    0.79,
+    0.79,
+    0.786,
+    0.786,
+    0.786,
+    0.786
+   ]
+  },
+  "2014-sauber": {
+   "status": "measured",
+   "rimM": 0.818,
+   "atXM": 0.076,
+   "samplesM": [
+    0.818,
+    0.822,
+    0.818,
+    0.818,
+    0.814,
+    0.814
+   ]
+  },
+  "2014-toro-rosso": {
+   "status": "measured",
+   "rimM": 0.702,
+   "atXM": 0.136,
+   "samplesM": [
+    0.706,
+    0.706,
+    0.702,
+    0.702,
+    0.702,
+    0.702
+   ]
+  },
+  "2014-williams": {
+   "status": "measured",
+   "rimM": 0.71,
+   "atXM": 0.149,
+   "samplesM": [
+    0.71,
+    0.71,
+    0.71,
+    0.71,
+    0.71,
+    0.71
+   ]
+  },
+  "2016-mclaren": {
+   "status": "measured",
+   "rimM": 0.718,
+   "atXM": 0.174,
+   "samplesM": [
+    0.718,
+    0.718,
+    0.718,
+    0.718,
+    0.718,
+    0.718
+   ]
+  },
+  "2016-red-bull": {
+   "status": "measured",
+   "rimM": 0.726,
+   "atXM": 0.217,
+   "samplesM": [
+    0.726,
+    0.726,
+    0.726,
+    0.726,
+    0.726,
+    0.726
+   ]
+  },
+  "2018-ferrari": {
+   "status": "measured",
+   "rimM": 0.794,
+   "atXM": 0.159,
+   "samplesM": [
+    0.778,
+    0.778,
+    0.794,
+    0.794,
+    0.806,
+    0.81
+   ]
+  },
+  "2018-red-bull": {
+   "status": "measured",
+   "rimM": 0.814,
+   "atXM": 0.031,
+   "samplesM": [
+    0.798,
+    0.798,
+    0.814,
+    0.814,
+    0.83,
+    0.83
+   ]
+  },
+  "2018-renault": {
+   "status": "measured",
+   "rimM": 0.802,
+   "atXM": 0.116,
+   "samplesM": [
+    0.79,
+    0.79,
+    0.802,
+    0.802,
+    0.81,
+    0.81
+   ]
+  },
+  "2019-ferrari": {
+   "status": "measured",
+   "rimM": 0.778,
+   "atXM": 0.144,
+   "samplesM": [
+    0.766,
+    0.766,
+    0.778,
+    0.778,
+    0.786,
+    0.786
+   ]
+  },
+  "2019-red-bull": {
+   "status": "measured",
+   "rimM": 0.814,
+   "atXM": 0.185,
+   "samplesM": [
+    0.802,
+    0.802,
+    0.814,
+    0.814,
+    0.826,
+    0.826
+   ]
+  },
+  "2020-mercedes": {
+   "status": "measured",
+   "rimM": 0.818,
+   "atXM": 0.094,
+   "samplesM": [
+    0.806,
+    0.806,
+    0.818,
+    0.818,
+    0.83,
+    0.83
+   ]
+  },
+  "2021-alpine": {
+   "status": "measured",
+   "rimM": 0.902,
+   "atXM": 0.115,
+   "samplesM": [
+    0.886,
+    0.886,
+    0.902,
+    0.902,
+    0.918,
+    0.918
+   ]
+  },
+  "2021-mclaren": {
+   "status": "measured",
+   "rimM": 0.822,
+   "atXM": 0.141,
+   "samplesM": [
+    0.81,
+    0.81,
+    0.822,
+    0.822,
+    0.83,
+    0.83
+   ]
+  },
+  "2021-red-bull": {
+   "status": "measured",
+   "rimM": 0.858,
+   "atXM": 0.206,
+   "samplesM": [
+    0.85,
+    0.85,
+    0.858,
+    0.858,
+    0.87,
+    0.87
+   ]
+  },
+  "2022-ferrari": {
+   "status": "measured",
+   "rimM": 0.862,
+   "atXM": 0.118,
+   "samplesM": [
+    0.862,
+    0.862,
+    0.862,
+    0.862,
+    0.854,
+    0.854
+   ]
+  },
+  "2023-alphatauri": {
+   "status": "measured",
+   "rimM": 0.866,
+   "atXM": 0.179,
+   "samplesM": [
+    0.882,
+    0.882,
+    0.866,
+    0.866,
+    0.782,
+    0.782
+   ]
+  },
+  "2023-alpine": {
+   "status": "measured",
+   "rimM": 0.942,
+   "atXM": 0.156,
+   "samplesM": [
+    0.942,
+    0.942,
+    0.942,
+    0.942,
+    0.942,
+    0.942
+   ]
+  },
+  "2023-aston-martin": {
+   "status": "measured",
+   "rimM": 0.93,
+   "atXM": 0.168,
+   "samplesM": [
+    0.922,
+    0.922,
+    0.93,
+    0.93,
+    0.93,
+    0.93
+   ]
+  },
+  "2023-ferrari": {
+   "status": "measured",
+   "rimM": 0.786,
+   "atXM": 0.18,
+   "samplesM": [
+    0.806,
+    0.806,
+    0.786,
+    0.786,
+    0.774,
+    0.774
+   ]
+  },
+  "2023-mclaren": {
+   "status": "measured",
+   "rimM": 0.85,
+   "atXM": 0.089,
+   "samplesM": [
+    0.842,
+    0.842,
+    0.85,
+    0.85,
+    0.858,
+    0.858
+   ]
+  },
+  "2023-mercedes": {
+   "status": "measured",
+   "rimM": 0.834,
+   "atXM": 0.167,
+   "samplesM": [
+    0.83,
+    0.83,
+    0.834,
+    0.834,
+    0.842,
+    0.838
+   ]
+  },
+  "2023-red-bull": {
+   "status": "measured",
+   "rimM": 0.862,
+   "atXM": 0.179,
+   "samplesM": [
+    0.862,
+    0.862,
+    0.866,
+    0.866,
+    0.782,
+    0.782
+   ]
+  },
+  "2024-rb": {
+   "status": "measured",
+   "rimM": 0.814,
+   "atXM": 0.1,
+   "samplesM": [
+    0.806,
+    0.806,
+    0.814,
+    0.814,
+    0.814,
+    0.814
+   ]
+  },
+  "2024-red-bull": {
+   "status": "measured",
+   "rimM": 0.846,
+   "atXM": 0.011,
+   "samplesM": [
+    0.842,
+    0.842,
+    0.846,
+    0.846,
+    0.85,
+    0.85
+   ]
+  },
+  "2025-alpine": {
+   "status": "measured",
+   "rimM": 0.702,
+   "atXM": 0.016,
+   "samplesM": [
+    0.91,
+    0.67,
+    0.702,
+    0.702,
+    0.702,
+    0.702
+   ]
+  },
+  "2025-aston-martin": {
+   "status": "measured",
+   "rimM": 0.806,
+   "atXM": 0.023,
+   "samplesM": [
+    0.794,
+    0.794,
+    0.806,
+    0.806,
+    0.81,
+    0.81
+   ]
+  },
+  "2025-ferrari": {
+   "status": "measured",
+   "rimM": 0.85,
+   "atXM": 0.047,
+   "samplesM": [
+    0.838,
+    0.838,
+    0.85,
+    0.85,
+    0.858,
+    0.858
+   ]
+  },
+  "2025-mclaren": {
+   "status": "measured",
+   "rimM": 0.83,
+   "atXM": 0.18,
+   "samplesM": [
+    0.83,
+    0.83,
+    0.838,
+    0.838,
+    0.726,
+    0.726
+   ]
+  },
+  "2025-red-bull": {
+   "status": "measured",
+   "rimM": 0.842,
+   "atXM": 0.009,
+   "samplesM": [
+    0.83,
+    0.83,
+    0.842,
+    0.842,
+    0.85,
+    0.85
+   ]
+  },
+  "2025-williams": {
+   "status": "measured",
+   "rimM": 0.762,
+   "atXM": 0.1,
+   "samplesM": [
+    0.762,
+    0.762,
+    0.762,
+    0.762,
+    0.766,
+    0.766
+   ]
+  },
+  "2026-audi": {
+   "status": "measured",
+   "rimM": 0.846,
+   "atXM": 0.003,
+   "samplesM": [
+    0.834,
+    0.834,
+    0.846,
+    0.846,
+    0.858,
+    0.858
+   ]
+  },
+  "2026-cadillac": {
+   "status": "measured",
+   "rimM": 0.85,
+   "atXM": 0.034,
+   "samplesM": [
+    0.838,
+    0.838,
+    0.85,
+    0.85,
+    0.862,
+    0.862
+   ]
+  },
+  "2026-ferrari": {
+   "status": "measured",
+   "rimM": 0.866,
+   "atXM": 0.088,
+   "samplesM": [
+    0.854,
+    0.854,
+    0.866,
+    0.866,
+    0.882,
+    0.882
+   ]
+  },
+  "2026-mercedes": {
+   "status": "measured",
+   "rimM": 0.862,
+   "atXM": 0.063,
+   "samplesM": [
+    0.846,
+    0.846,
+    0.862,
+    0.862,
+    0.874,
+    0.874
+   ]
+  },
+  "2026-red-bull": {
+   "status": "measured",
+   "rimM": 0.834,
+   "atXM": 0.085,
+   "samplesM": [
+    0.822,
+    0.822,
+    0.834,
+    0.834,
+    0.846,
+    0.846
+   ]
+  }
+ }
+}

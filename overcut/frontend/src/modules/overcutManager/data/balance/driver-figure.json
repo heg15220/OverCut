@@ -9,7 +9,18 @@
     "$comment": "Coches GLB con volante medido (data/car-steering.json, three/assets/steering.js driverEyeOf): el centro de la cabeza va a headFromEye del ojo medido ([adelante, arriba] en metros, marco del coche +X adelante); las manos en el aro a gripShare de medio ancho del aro (rimM[0]/2) a cada lado, gripDrop por debajo del centro en el plano del volante. Coches sin medida (o procedurales): la cabeza de la era (carSpec(year).head) y el volante a procedural.wheelFromHead.",
     "headFromEye": [-0.08, 0.02],
     "gripShare": 0.9,
-    "gripDrop": 0.02
+    "gripDrop": 0.02,
+    "headAboveRimM": {
+      "$comment": "2026-12-02 (RF-3D-05, RF-3D-06, SRS §6): altura del centro de la cabeza sobre el borde de la cabina junto a ella (data/car-cockpit.json rimM, medido en cada GLB por tools/assets/cockpit_rims.mjs), por época. Manda sobre la altura que sale del volante (headFromEye), que dejaba la cabeza 3-22 cm alta (barbilla, cuello y hombros a la vista). Con la carcasa de los cascos (helmet-shells.json: borde inferior ~0,12 m bajo el centro, abertura de la visera de ~+0,04 a -0,01 m): hasta 1981 el casco entero y algo de hombros por encima de los costados bajos; 1982-1995 el casco entero con su borde inferior a ras del costado; desde 1996 (costados de cabina elevados) la visera entera y la mentonera tapada; desde 2018 (halo y reposacabezas más alto) solo la parte de arriba del casco, con el borde inferior de la visera a ras. Los coches procedurales (three/carBody.js carSpec head) ya cumplen esto y no lo usan. Los coches sin medida (status fallback) siguen al volante medido o a la cabeza procedural.",
+      "status": "pending",
+      "source": "Diseño propio a partir de fotos laterales de época (MP4/4 1988, MP4/13 1998, R25 2005, F138 2013, RB15 2019, RB20 2024); NV, pendiente de medir sobre fotos a escala.",
+      "eras": [
+        { "from": 1950, "to": 1981, "m": 0.13 },
+        { "from": 1982, "to": 1995, "m": 0.1 },
+        { "from": 1996, "to": 2017, "m": 0.03 },
+        { "from": 2018, "to": 2100, "m": 0 }
+      ]
+    }
   },
   "procedural": {
     "$comment": "Cuerpo genérico propio (sin modelo de terceros): la cabeza y el torso los dibuja el coche (three/carModel.js belt, en el color del mono); aquí brazos y casco. Medidas en metros, marco del coche (+X adelante, +Y arriba, +Z a la derecha del coche).",

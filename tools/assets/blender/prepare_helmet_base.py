@@ -341,6 +341,7 @@ class NominalUV:
         self.h_const = {1: self.side(t_mid, 1), -1: self.side(t_mid, -1)}
         self.h_edge = {1: self.h_left, -1: self.h_right}
         self.primitive = primitive
+        self.z_aperture = self.aperture_heights()
         band = [self.band_target(i, phi, grid) for i, phi in enumerate(self.phis)]
         self.band_lo, self.band_hi = [b[0] for b in band], [b[1] for b in band]
         # Meridianos rectos con la métrica de la primitiva: fuera de la abertura, u proporcional a la longitud de
@@ -361,13 +362,33 @@ class NominalUV:
                 table.append(total)
             self.arc[sg] = table
 
+    def aperture_heights(self):
+        """Altura z de los bordes inferior y superior de la abertura, media de los dos lados a
+        outside.aperturePhiFraction de su medio ancho (tramo recto, lejos de las esquinas)."""
+        frac, eps = self.cfg["outside"]["aperturePhiFraction"], self.cfg["outside"]["edgeProbeDeg"] * D2R
+        lo, hi = [], []
+        for phi in (frac * self.h_left, -frac * self.h_right):
+            t_lo, t_hi = self.aperture_t(phi)
+            p_lo, _n = surface_point(self.tree, phi, t_lo - eps)
+            p_hi, _n = surface_point(self.tree, phi, t_hi + eps)
+            lo.append(p_lo.z)
+            hi.append(p_hi.z)
+        return sum(lo) / len(lo), sum(hi) / len(hi)
+
     def band_target(self, i, phi, grid):
-        """Elevaciones de la carcasa en este phi con la altura z de v = vBottom y v = vTop en la primitiva."""
-        prim = self.primitive
-        z_lo = prim.point(phi, prim.theta_of(phi, prim.s_bot)).z
-        z_hi = prim.point(phi, prim.theta_of(phi, prim.s_top)).z
-        # bandScale: alto de la banda respecto a la primitiva, centrado (la abertura de la base es más ancha y
-        # deja menos arco a los costados: así un glifo nominal conserva su proporción).
+        """Elevaciones de la carcasa en este phi con la altura z de v = vBottom y v = vTop fuera de la abertura.
+
+        outside.bandFrom = "aperture": planos horizontales a la altura de los bordes inferior y superior de la
+        abertura (lo que se ve en una foto de perfil: una franja a la altura de la visera sigue a esa altura hasta
+        la nuca); "primitive": la altura de la carcasa primitiva de ajuste (helmet_geometry.Shell), que dejaba la
+        banda de costados y nuca unos 30 mm por encima de la abertura (todo lo de los costados salía alto).
+        bandScale escala el alto de la banda alrededor de su centro."""
+        if self.cfg["outside"]["bandFrom"] == "aperture":
+            z_lo, z_hi = self.z_aperture
+        else:
+            prim = self.primitive
+            z_lo = prim.point(phi, prim.theta_of(phi, prim.s_bot)).z
+            z_hi = prim.point(phi, prim.theta_of(phi, prim.s_top)).z
         z_mid, k = (z_lo + z_hi) / 2, self.cfg["outside"]["bandScale"]
         z_lo, z_hi = z_mid + (z_lo - z_mid) * k, z_mid + (z_hi - z_mid) * k
         samples = []
@@ -493,6 +514,7 @@ class NominalUV:
 
     def report(self):
         return {"halfWidthDeg": [round(self.h_right / D2R, 2), round(self.h_left / D2R, 2)],
+                "apertureZM": [round(z, 4) for z in self.z_aperture],
                 "centreDeg": [round(self.t_bot0 / D2R, 2), round(self.t_top0 / D2R, 2)],
                 "sideSpanDeg": [round(self.side_lo / D2R, 2), round(self.side_hi / D2R, 2)],
                 "bottomDeg": {"front": round(self.bottom(0) / D2R, 2), "side": round(self.bottom(math.pi / 2) / D2R, 2),
@@ -723,10 +745,18 @@ def build_lip(mapper, spec, shape, segments):
     return bm
 
 
-def visor_strip(visor, height, cfg):
-    """Franja de la visera: de su borde superior hacia abajo `height` metros, dentro de |phi| <= halfSpanDeg."""
+def visor_strip(visor, mapper, shift_deg, visible, cfg):
+    """Franja de la visera: de su borde superior hasta `visible` metros por debajo del borde superior de la abertura
+    (la parte que se ve delante del hueco; en un casco real el resto de la franja, hasta su alto total
+    visor.stripHeightM, queda sobre la carcasa que la visera solapa), dentro de |phi| <= halfSpanDeg.
+    shift_deg: lo que la época sube el borde superior de la abertura (base.apertureTopShiftDeg)."""
     half_span, offset, samples = cfg["halfSpanDeg"] * D2R, cfg["offsetM"], cfg["edgeSamples"]
     bm = visor.copy()
+    shift = shift_deg * D2R
+
+    def aperture_top(phi):
+        pc = min(max(phi, -mapper.hc_right), mapper.hc_left)
+        return mapper.aperture_t(pc)[1] + shift
     # Borde superior por phi a partir de las aristas de contorno (densas aunque la malla esté reducida).
     step = cfg["edgeBinDeg"] * D2R
     bins = {}
@@ -753,10 +783,12 @@ def visor_strip(visor, height, cfg):
     shape = bm.verts.layers.shape.new("real")
     for v in bm.verts:
         phi, t = angles(v.co)
-        depth = (top(phi) - t) * v.co.length
+        # Profundidad bajo el borde superior de la abertura (o de la visera, si queda por debajo); negativa en la
+        # parte de la visera que solapa la carcasa, que también lleva franja.
+        depth = (min(top(phi), aperture_top(phi)) - t) * v.co.length
         v[shape] = v.co.copy()
         v.co = Vector((phi, depth, 0.0))
-    for co, no in (((0, height, 0), (0, 1, 0)), ((half_span, 0, 0), (1, 0, 0)), ((-half_span, 0, 0), (-1, 0, 0))):
+    for co, no in (((0, visible, 0), (0, 1, 0)), ((half_span, 0, 0), (1, 0, 0)), ((-half_span, 0, 0), (-1, 0, 0))):
         geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
         bmesh.ops.bisect_plane(bm, geom=geom, plane_co=co, plane_no=no, clear_outer=True)
     for v in bm.verts:
@@ -836,11 +868,19 @@ def compare_with_primitive(parts, shells, shell_id):
     }
 
 
-def check_uv(mapper, cfg):
+def check_uv(mapper, cfg, metric):
     """Comprobación numérica de la UV fuera de la abertura (uv.check): a lo largo de un meridiano (phi fijo) la u no
-    se desvía entre v = vBottom y v = vTop (trazos verticales rectos) y la banda vBottom..vTop mide en metros lo mismo
-    que en la primitiva, igual que el ancho por unidad de u (un glifo nominal conserva su proporción)."""
+    se desvía entre v = vBottom y v = vTop (trazos verticales rectos); la banda vBottom..vTop se compara con la de la
+    primitiva (bandRatio; solo cuenta con bandFrom = primitive) y la proporción de un glifo con la que supone
+    helmet_livery.py (metric de helmet-livery.json: metros por unidad de u / metros por unidad de v = uToV · circ(v)),
+    dentro de aspectRatio: así letras, números y estrellas no salen estirados."""
     nom, prim, chk = mapper.nominal, mapper.primitive, cfg["check"]
+    table = metric["circumference"]
+
+    def circ(v):
+        f = v * (len(table) - 1)
+        i = min(int(f), len(table) - 2)
+        return table[i] + (table[i + 1] - table[i]) * (f - i)
     step = chk["stepDeg"] * D2R
     rows = []
     for deg in chk["meridiansDeg"]:
@@ -879,11 +919,15 @@ def check_uv(mapper, cfg):
             glb_u = (pb - pa).length / abs(mapper.uv(pb)[0] - mapper.uv(pa)[0])
             th_mid = (th_lo + th_hi) / 2
             prim_u = (prim.point(phi + d, th_mid) - prim.point(phi - d, th_mid)).length / abs(prim.u_nominal(phi + d) - prim.u_nominal(phi - d))
+            v_mid = (nom["vBottom"] + nom["vTop"]) / 2
+            per_v = glb_v / (nom["vTop"] - nom["vBottom"])
             row = {"phiDeg": sign * deg, "uDrift": round(max(us) - min(us), 5), "bandM": round(glb_v, 4),
                    "primitiveBandM": round(prim_v, 4), "bandRatio": round(glb_v / prim_v, 3),
                    "widthRatio": round(glb_u / prim_u, 3),
-                   "aspectRatio": round((glb_u / glb_v) / (prim_u / prim_v), 3)}
-            row["ok"] = (row["uDrift"] <= chk["maxUDrift"] and chk["bandRatio"][0] <= row["bandRatio"] <= chk["bandRatio"][1]
+                   "primitiveAspectRatio": round((glb_u / glb_v) / (prim_u / prim_v), 3),
+                   "aspectRatio": round((glb_u / per_v) / (metric["uToV"] * circ(v_mid)), 3)}
+            band_ok = cfg["outside"]["bandFrom"] == "aperture" or chk["bandRatio"][0] <= row["bandRatio"] <= chk["bandRatio"][1]
+            row["ok"] = (row["uDrift"] <= chk["maxUDrift"] and band_ok
                          and chk["aspectRatio"][0] <= row["aspectRatio"] <= chk["aspectRatio"][1])
             rows.append(row)
     return rows
@@ -911,7 +955,8 @@ def era_parts(bms, spec, lod, mapper, base, smooth):
         bms["nape_gurney"] = finish_bm(build_lip(mapper, spec["spoiler"], base["generated"]["napeLip"], lod["partSegments"]), smooth)
     if era["apertureTopShiftDeg"]:
         shift_aperture(bms.values(), mapper, era["apertureTopShiftDeg"], base["apertureShift"])
-    bms["visor_strip"] = finish_bm(visor_strip(bms["visor"], spec["visor"]["stripHeightM"], base["visorStrip"]), smooth)
+    bms["visor_strip"] = finish_bm(visor_strip(bms["visor"], mapper, era["apertureTopShiftDeg"], spec["visor"]["stripVisibleM"],
+                                               base["visorStrip"]), smooth)
     if spec["visor"]["tearOffTab"]:
         tab = tear_off(bms["visor"], mapper, base["tearOff"])
         if tab is not None:
@@ -945,7 +990,7 @@ def main():
     fit_spec = next(s for s in shells["shells"] if s["id"] == base["fit"]["fitShell"])
     mapper = NominalUV(parts["shell"], geometry["apertureNominal"], base["uv"], Shell(fit_spec, geometry))
     fitted["aperture"] = mapper.report()
-    fitted["uvCheck"] = check_uv(mapper, base["uv"])
+    fitted["uvCheck"] = check_uv(mapper, base["uv"], livery["metric"])
     log("uv", fitted["uvCheck"])
     if not all(row["ok"] for row in fitted["uvCheck"]):
         raise SystemExit(f"la UV no pasa uv.check: {fitted['uvCheck']}")

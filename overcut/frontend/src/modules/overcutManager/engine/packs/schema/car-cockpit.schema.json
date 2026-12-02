@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Esquema de data/car-cockpit.json (RF-3D-05, RF-3D-06, RNF-07): el borde de la cabina junto a la cabeza del piloto de cada coche GLB, medido por tools/assets/cockpit_rims.mjs (build_assets.py cockpit). Alturas en metros sobre el suelo (Y del GLB normalizado); atXM en el marco del coche de three/assets/assetCar.js (+X adelante desde la mitad de la batalla). Lo comprueba three/assets/helmets.test.js.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$comment", "version", "method", "cars"],
+  "definitions": {
+    "height": { "type": "number", "minimum": 0.2, "maximum": 1.4 },
+    "measured": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "rimM", "atXM", "samplesM"],
+      "properties": {
+        "status": { "const": "measured" },
+        "rimM": { "$ref": "#/definitions/height" },
+        "atXM": { "type": "number", "minimum": -2.5, "maximum": 2.5 },
+        "samplesM": { "type": "array", "minItems": 1, "items": { "anyOf": [{ "$ref": "#/definitions/height" }, { "type": "null" }] } },
+        "headDxM": { "type": "number", "minimum": -0.5, "maximum": 0.5 },
+        "reviewed": { "type": "boolean" },
+        "measuredM": { "anyOf": [{ "$ref": "#/definitions/height" }, { "type": "null" }] },
+        "note": { "type": "string" }
+      }
+    },
+    "fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reason"],
+      "properties": {
+        "status": { "const": "fallback" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "properties": {
+    "$comment": { "type": "string" },
+    "version": { "const": 1 },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lod", "stepM", "sideM", "minRunM", "bridgeSteps", "sampleDxM"],
+      "properties": {
+        "lod": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "stepM": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.05 },
+        "sideM": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1.5 }, "minItems": 2, "maxItems": 2 },
+        "minRunM": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.5 },
+        "bridgeSteps": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "sampleDxM": { "type": "array", "items": { "type": "number", "minimum": -0.5, "maximum": 0.5 }, "minItems": 1 }
+      }
+    },
+    "cars": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[0-9]{4}-[a-z0-9-]+$" },
+      "additionalProperties": { "oneOf": [{ "$ref": "#/definitions/measured" }, { "$ref": "#/definitions/fallback" }] }
+    }
+  }
+}

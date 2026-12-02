@@ -558,7 +558,10 @@
      "required": [
       "falloffDeg",
       "minBottomMarginDeg",
-      "bandScale"
+      "bandScale",
+      "bandFrom",
+      "aperturePhiFraction",
+      "edgeProbeDeg"
      ],
      "properties": {
       "falloffDeg": {
@@ -575,6 +578,22 @@
        "type": "number",
        "minimum": 0.7,
        "maximum": 1.3
+      },
+      "bandFrom": {
+       "enum": [
+        "aperture",
+        "primitive"
+       ]
+      },
+      "aperturePhiFraction": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 0.9
+      },
+      "edgeProbeDeg": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 5
       }
      }
     },

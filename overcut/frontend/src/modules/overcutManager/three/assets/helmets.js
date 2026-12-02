@@ -26,6 +26,7 @@ import { merge, rod } from "../geometry";
 import { loadGltfUrl } from "./loader";
 import { driverEyeOf, glbDirToCar, glbPointToCar, steeringOf } from "./steering";
 import { FIGURE, baseMaterialName, bodyFor, glbDriverOf, helmetCacheFamily, helmetFor, helmetUrl, HELMET_MANIFEST } from "./helmetPick";
+import cockpitData from "../../data/car-cockpit.json";
 
 const P = FIGURE.painter;
 const PROC = FIGURE.procedural;
@@ -344,28 +345,48 @@ const unit = (v) => {
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
 
+/** The measured cockpit rim beside a GLB car's head (data/car-cockpit.json, tools/assets/cockpit_rims.mjs), or null. */
+export const cockpitOf = (asset, data = cockpitData) => {
+  const row = asset ? data?.cars?.[`${asset.season}-${asset.teamRef}`] : null;
+  return row && row.status === "measured" ? row : null;
+};
+
+/** How far the head centre sits above the cockpit rim in `year` (driver-figure.json seat.headAboveRimM), or null. */
+export const headAboveRimFor = (year) => {
+  const row = (FIGURE.seat.headAboveRimM?.eras || []).find((era) => era.from <= year && year <= era.to);
+  return row ? row.m : null;
+};
+
 /**
  * Head centre and the two grips (left, right) in the car object's frame (+X ahead, +Z right). A GLB car
- * with a measured rim: the measured eye and wheel; otherwise the era's procedural head and wheel.
+ * with a measured rim: the measured eye and wheel; otherwise the era's procedural head and wheel. A GLB car
+ * with a measured cockpit rim (data/car-cockpit.json) has its head at the era's height above that rim
+ * (seat.headAboveRimM): the wheel alone put it 3-22 cm too high, chin, neck and shoulders above the rim.
  */
-export const seatFor = ({ year, asset = null, spec = carSpec(year) } = {}) => {
+export const seatFor = ({ year, asset = null, spec = carSpec(year), cockpit = cockpitData } = {}) => {
   const steering = asset ? steeringOf(asset) : null;
   const wheelbase = asset?.metrics?.wheelbaseM || 3.2;
   const eye = steering ? driverEyeOf(steering, wheelbase) : null;
+  const rim = cockpitOf(asset, cockpit);
+  const aboveRim = rim ? headAboveRimFor(year) : null;
+  const seatedY = (y) => (aboveRim === null ? y : rim.rimM + aboveRim);
+  // A reviewed car whose measured wheel left the head over the engine cover moves it along the car (headDxM).
+  const dx = (aboveRim !== null && rim.headDxM) || 0;
   if (eye) {
-    const head = [eye[0] + FIGURE.seat.headFromEye[0], eye[1] + FIGURE.seat.headFromEye[1], eye[2]];
+    const head = [eye[0] + FIGURE.seat.headFromEye[0] + dx, seatedY(eye[1] + FIGURE.seat.headFromEye[1]), eye[2]];
     const centre = glbPointToCar(steering.centre, wheelbase);
     const normal = unit(glbDirToCar(steering.normal));
     const up = unit(glbDirToCar(steering.up));
     const right = unit(cross(up, normal));
     const half = (steering.rimM[0] / 2) * FIGURE.seat.gripShare;
     const grips = [-1, 1].map((side) => add(add(centre, right, side * half), up, -FIGURE.seat.gripDrop));
-    return { head, grips, measured: true };
+    return { head, grips, measured: true, onRim: aboveRim !== null };
   }
-  const [hx, hy] = spec.head;
+  const hx = spec.head[0] + dx;
+  const hy = seatedY(spec.head[1]);
   const w = PROC.wheelFromHead;
   const grips = [-1, 1].map((side) => [hx + w.ahead, hy + w.up, side * w.halfWidth]);
-  return { head: [hx, hy, 0], grips, measured: false };
+  return { head: [hx, hy, 0], grips, measured: false, onRim: aboveRim !== null };
 };
 
 /** Shoulder, elbow and hand of each arm: a two-bone arm, the elbow dropped down and out. */

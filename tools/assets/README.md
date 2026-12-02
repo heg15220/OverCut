@@ -86,6 +86,20 @@ por su volante `COULTWHL` (antes por la placa `WHEELBACK` de detrás del salpica
 ojo del Minardi de 2002 avanza a 0,51 m; en 13 coches el borde del aro o del marco de la pantalla del modelo tapa
 desde el ojo hasta un tercio de la rejilla (`screenOccluded` ≤ 0,33), con la pantalla a la vista en el volante.
 
+**Borde de la cabina y altura del piloto (`cockpit_rims.mjs`, RF-3D-05, RF-3D-06, RNF-07; 2026-12-02).**
+`build_assets.py cockpit` (o `node tools/assets/cockpit_rims.mjs [--only <regex>]`, sin Blender) mide en cada
+coche procesado (LOD1 de `public/manager-assets`, Meshopt) la altura del borde de la cabina junto a la cabeza del
+piloto: rectas horizontales de lado a lado a la x de la cabeza y a ±6 cm, cada 4 mm; el borde es la cima del tramo
+de carrocería más alto de al menos 8 cm (el halo y los retrovisores no cuentan), mediana de 6 muestras. Escribe
+`data/car-cockpit.json` (esquema `engine/packs/schema/car-cockpit.schema.json`); `three/assets/helmets.js seatFor`
+pone el centro de la cabeza a `driver-figure.json seat.headAboveRimM` de la época sobre ese borde (antes salía del
+volante medido y quedaba 3-22 cm alta, con barbilla, cuello y hombros a la vista). Parámetros y revisión a mano en
+`assets.config.json` `cockpit` (`review`: `rimM`, `headDxM` o `reject`, con `note`). Repetir tras `steering` o si
+cambian `cameras.json driverEye` o `seat.headFromEye` (cambian la x medida). Revisión del 2026-12-02: vistas lateral,
+de tres cuartos y de persecución de 25 coches de 1976 a 2026 con el runtime del juego; el Mercedes de 2010 no trae
+el costado de la cabina (`rimM` a mano, 0,68 m) y en el Benetton de 1986 el volante dejaba la cabeza sobre la tapa
+del motor (`headDxM` 0,12 m).
+
 **Coches al revés (`cars.overrides.<id>.noseFlip`).** `normalize_car.py` pone el morro a −Z suponiendo que el
 punto más alto del modelo es el alerón trasero. En el Benetton de 1986 y el McLaren de 1997 lo más alto es la toma
 de aire y el arco, y salían con el morro a +Z; `noseFlip: true` invierte esa decisión solo para ellos
@@ -235,10 +249,35 @@ y deja hojas de contacto en `.cache/helmet-base/review/` (`sheet-*.png`, `overvi
 costados, nuca, cénit y bajos sin visera de diseños con números o iniciales laterales).
 
 Solo la abertura queda clavada en la UV: a partir de su borde (`uv.outside.falloffDeg`) los meridianos son rectos (u
-según el arco de la sección horizontal) y la banda vBottom..vTop va a la altura de la primitiva (`bandScale`); hacia el
-cénit las líneas de v pasan a círculos (`uv.crown`). `report.json` `fit.uvCheck` mide en los meridianos de
-`uv.check` la deriva de u (0 medido), el alto de la banda (0,90-0,92 de la primitiva) y la proporción de un glifo
-(0,90-0,97); si sale de los márgenes, el script se detiene. Con `--python-exit-code 1` un fallo del script de Blender
+según el arco de la sección horizontal) y la banda vBottom..vTop va a planos horizontales a la altura de los bordes
+inferior y superior de la abertura (`uv.outside.bandFrom: "aperture"`, medidos a media anchura; z −20 y +47 mm en la
+base de 2019); hacia el cénit las líneas de v pasan a círculos (`uv.crown`). Hasta el 2026-12-02 la banda iba a la
+altura de la carcasa primitiva (`bandFrom: "primitive"`), unos 30 mm por encima de la abertura en costados y nuca:
+todo lo que un diseño pone a la altura de la visera salía alto (Senna, Prost, Alonso frente a fotos de réplicas).
+`report.json` `fit.uvCheck` mide en los meridianos de `uv.check` la deriva de u (0 medido) y la proporción de un glifo
+frente a la métrica de `helmet-livery.json` (`uToV · circ(v)`; 1,12-1,13 medido); si sale de los márgenes, el script
+se detiene. La franja de la visera (`visor_strip`) va del borde superior de la visera hasta `visor.stripVisibleM` por
+debajo del borde superior de la abertura (20-24 mm según la época; antes se dibujaban los `stripHeightM` enteros, 50 mm
+en 2011-2018, dentro del hueco y tapaba un tercio de la visera).
+
+### Vista previa aislada de un diseño (`helmet_preview.py`)
+
+```bash
+python tools/assets/helmet_preview.py --drivers-file <json> --out <carpeta> [--designs id1,id2] [--first-shell | --shell <época>]
+                                      [--compare <foto o carpeta>] [--size 512] [--keep-work]
+```
+
+Para revisar o corregir diseños sin tocar nada compartido: pinta la librea (`helmet_livery.py`), la monta en la base
+`lod0` de cada época que tocan sus años (o solo la primera, o la forzada) y renderiza seis vistas en el mismo estudio
+(`side-left`, `side-right`, `front`, `rear`, `top`, `front34`; `tools/assets/helmet-preview.json`). Deja en `--out`
+`<designId>.<época>.<vista>.png`, `<designId>.livery.png` (textura con las líneas de v 0,35 / 0,6 / 0,85 y la abertura)
+y `<designId>.sheet.png` (título con años, confianza y franja; fila `real` con las fotos de `--compare`, la carpeta o su
+subcarpeta `<designId>`; una fila `ours` por época). `--drivers-file` acepta un piloto, una lista o un
+`designs-*.json` entero, así que sirve un fichero de trabajo con el diseño modificado. Trabaja en una carpeta temporal
+dentro de `--out`, abre las bases solo para leer y lanza su propio Blender (`--factory-startup`): varias ejecuciones a la
+vez con `--out` distintos no se pisan; no escribe en `public/`, en el manifiesto ni en `.cache/helmets/`. Avisa si las
+bases no están al día (`base-key.txt`). Medido: ~1,5 s de Blender por diseño y época, ~3-4 s por diseño en total. Las
+fotos de referencia solo se miran: van en `.cache/helmet-fidelity/refs/` (ignorada por git) y nunca entran en el repo. Con `--python-exit-code 1` un fallo del script de Blender
 devuelve código distinto de 0 (sin él Blender sale con 0). `--out`/`--debug` relativos se toman desde la raíz del repo.
 Materiales opacos (librea, remates, interior) con una sola cara (glTF `doubleSided: false`); visera, franja y lengüeta,
 a dos caras.

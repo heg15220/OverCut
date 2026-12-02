@@ -14,6 +14,24 @@
     "budgetBytes": 307200
   },
   "engineSplines": "overcut/frontend/src/modules/overcutManager/data/splines.json",
+  "cockpit": {
+    "$comment": "Borde de la cabina junto a la cabeza del piloto de cada coche GLB (tools/assets/cockpit_rims.mjs, build_assets.py cockpit; RF-3D-05, RF-3D-06, RNF-07): escribe data/car-cockpit.json, de donde three/assets/helmets.js seatFor sienta la cabeza a driver-figure.json seat.headAboveRimM de la época. lod: LOD procesado que se mide; rectas horizontales cada stepM desde fromM hasta aboveHeadM sobre la cabeza previa; una altura está tapada si la recta corta la carrocería entre sideM del eje; tramos tapados con huecos de hasta bridgeSteps pasos; cuenta el tramo más alto de al menos minRunM; x de la cabeza más sampleDxM; fuera los materiales excludeMaterials (expresión regular) y los BLEND con opacidad < minOpacity. review: por id <temporada>-<teamRef>, rimM (corrección a mano con note) o reject (motivo).",
+    "data": "overcut/frontend/src/modules/overcutManager/data/car-cockpit.json",
+    "lod": 1,
+    "stepM": 0.004,
+    "fromM": 0.25,
+    "aboveHeadM": 0.25,
+    "sideM": [0.12, 0.6],
+    "bridgeSteps": 3,
+    "minRunM": 0.08,
+    "sampleDxM": [-0.06, 0, 0.06],
+    "excludeMaterials": "glass|windscreen|visor|lens",
+    "minOpacity": 0.6,
+    "review": {
+      "1986-benetton": { "headDxM": 0.12, "note": "2026-12-02: el ojo del volante medido deja la cabeza sobre el borde de la tapa del motor (0,82 m a esa x; el borde trasero de la cabina está unos 5 cm por delante) y el piloto entero quedaba a la vista; adelantada 0,12 m, donde el costado mide 0,65 m. Revisado en las vistas lateral y de tres cuartos." },
+      "2010-mercedes": { "rimM": 0.68, "note": "2026-12-02: el modelo no trae el panel lateral de la cabina (se ve el piloto entero por el costado) y la medida cae a 0,574 m en todo el largo; 0,68 m es la mediana de los demás coches de 2010 (0,654-0,73)." }
+    }
+  },
   "steering": {
     "$comment": "Volante de cada coche GLB (build_assets.py steering, blender/find_steering.py; RF-3D-05, CAM-C4 VIEW-15). review: por id <temporada>-<teamRef>, reject (motivo: queda sin medida y assetCar.js usa wheelDisplay.assetOffset), confidence (sustituye la calculada) o note.",
     "data": "overcut/frontend/src/modules/overcutManager/data/car-steering.json",

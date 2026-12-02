@@ -19,6 +19,8 @@ import realManifest from "../../data/manager-helmets.json";
 import shellEras from "../../data/helmet-shells.json";
 import carManifest from "../../data/manager-assets.json";
 import steeringData from "../../data/car-steering.json";
+import cockpitData from "../../data/car-cockpit.json";
+import cockpitSchema from "../../engine/packs/schema/car-cockpit.schema.json";
 import cameraData from "../../data/balance/cameras.json";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -46,7 +48,7 @@ import {
   pickDesign,
   shellFor,
 } from "./helmetPick";
-import { armsFor, dressDriver, hideGlbDriver, paintDesign, painterFrame, prepareHelmetScene, seatFor, setOwnHeadHidden } from "./helmets";
+import { armsFor, cockpitOf, dressDriver, headAboveRimFor, hideGlbDriver, paintDesign, painterFrame, prepareHelmetScene, seatFor, setOwnHeadHidden } from "./helmets";
 
 const index = designIndexOf([sample]);
 const calendarOf = (year) => JSON.parse(fs.readFileSync(path.join(__dirname, `../../data/seasons/${year}.json`), "utf8")).calendar.map((race) => race.grandPrixId);
@@ -338,6 +340,64 @@ describe("seating (RF-3D-05)", () => {
     expect(left[2]).toBeLessThan(right[2]);
     expect(seat.head[0]).toBeLessThan((left[0] + right[0]) / 2);
     expect(seat.head[1]).toBeGreaterThan((left[1] + right[1]) / 2);
+  });
+
+  // The driver sat too high (2026-12-02): the head followed the measured wheel and showed chin, neck and
+  // shoulders above the cockpit rim. Now it sits at the era's height above the rim measured beside it.
+  it("measures the cockpit rim of every GLB car (data/car-cockpit.json passes its schema)", () => {
+    const validate = new Ajv({ allErrors: true, strict: true }).compile(cockpitSchema);
+    expect(validate(cockpitData) || validate.errors).toBe(true);
+    carManifest.cars.forEach((car) => {
+      const row = cockpitData.cars[`${car.season}-${car.teamRef}`];
+      expect(row).toBeDefined();
+      if (row.status === "measured") {
+        expect(row.rimM).toBeGreaterThan(0.45);
+        expect(row.rimM).toBeLessThan(1.0);
+      }
+    });
+  });
+
+  it("covers every year from 1950 with one head-over-rim height, lower from the raised cockpit sides of 1996 and the halo", () => {
+    const eras = figure.seat.headAboveRimM.eras;
+    eras.forEach((era, k) => {
+      expect(era.from).toBeLessThanOrEqual(era.to);
+      if (k > 0) expect(era.from).toBe(eras[k - 1].to + 1);
+    });
+    expect(eras[0].from).toBeLessThanOrEqual(1950);
+    expect(eras[eras.length - 1].to).toBeGreaterThanOrEqual(2026);
+    expect(headAboveRimFor(1988)).toBeGreaterThan(headAboveRimFor(1998));
+    expect(headAboveRimFor(2013)).toBeGreaterThan(headAboveRimFor(2024));
+  });
+
+  it("seats the head at the era's height above the measured rim, so only the helmet shows", () => {
+    // Helmet bottom edge under its centre (the CC BY base: about 0.12 m), from the shells of the year.
+    const lower = (year) => (shellEras.shells.find((shell) => shell.from <= year && year <= shell.to) || shellEras.shells[0]).size.lowerM;
+    carManifest.cars.forEach((asset) => {
+      const rim = cockpitOf(asset);
+      if (!rim) return;
+      const seat = seatFor({ year: asset.season, asset });
+      expect(seat.onRim).toBe(true);
+      expect(seat.head[1]).toBeCloseTo(rim.rimM + headAboveRimFor(asset.season), 6);
+      // No chin, neck or shoulders above the rim: the helmet's lower edge at most 3 cm above it.
+      expect(seat.head[1] - lower(asset.season) - rim.rimM).toBeLessThanOrEqual(0.03);
+    });
+    // Without the measurement the head stays where the wheel puts it.
+    const key = Object.keys(steeringData.cars).find((id) => id.startsWith("2013-") && steeringData.cars[id].status === "measured" && steeringData.cars[id].rimM);
+    const [season, ...team] = key.split("-");
+    const asset = { season: Number(season), teamRef: team.join("-"), metrics: { wheelbaseM: 3.4 } };
+    const free = seatFor({ year: 2013, asset, cockpit: { cars: {} } });
+    expect(free.onRim).toBe(false);
+    const seated = seatFor({ year: 2013, asset });
+    expect(seated.head[1]).toBeLessThan(free.head[1]);
+    expect(seated.grips).toEqual(free.grips);
+  });
+
+  it("moves a reviewed head along the car (headDxM)", () => {
+    const asset = { season: 2000, teamRef: "x", metrics: { wheelbaseM: 3.2 } };
+    const cockpit = { cars: { "2000-x": { status: "measured", rimM: 0.66, atXM: 0.27, samplesM: [0.66], headDxM: 0.12 } } };
+    const seat = seatFor({ year: 2000, asset, cockpit });
+    expect(seat.head[0]).toBeCloseTo(carSpec(2000).head[0] + 0.12, 6);
+    expect(seat.head[1]).toBeCloseTo(0.66 + headAboveRimFor(2000), 6);
   });
 
   it("uses the era's head and wheel without a measurement, and arms keep their lengths", () => {

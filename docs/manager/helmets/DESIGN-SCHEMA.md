@@ -57,18 +57,25 @@ están en `drivers-1980.json`. La muestra de los tests usa `range: [1980, 2026]`
 
 ## Coordenadas de la carcasa
 
-- `v` vertical: 0 = borde inferior de la carcasa, 1 = cénit. La abertura de la visera ocupa más o menos v 0,35–0,6
-  (depende de la época de la carcasa; el render la adapta, los datos no cambian).
+- `v` vertical: 0 = borde inferior de la carcasa, 1 = cénit. La abertura de la visera ocupa v 0,35–0,6 (el render
+  la adapta a cada época, los datos no cambian). En costados y nuca, v 0,35 y 0,6 están a la **misma altura** que los
+  bordes inferior y superior de la abertura (planos horizontales): lo que en una foto de perfil va a la altura de la
+  visera, del pivote o de su borde inferior se escribe con la v de ese punto de la abertura (pivote de la visera ≈ 0,5, u ≈ 0,16). Por
+  debajo, v baja hasta el borde inferior de la carcasa; por encima, sube hasta el cénit.
 - `u` alrededor: 0 = centro del frontal (visera), 0,25 = costado izquierdo del piloto, 0,5 = nuca, 0,75 = costado derecho.
 - Las capas se pintan **en orden** sobre `base`; después `chin` sobre la mentonera y `visorStrip` en la parte alta de la
   visera. Sin `chin`, la mentonera es `base`.
 - Estas coordenadas no cambian con la malla. Desde el 2026-12-02 los GLB se pintan sobre la base de malla CC BY
   (`data/helmet-base.json`, SOURCES.md §6): su UV propia lleva el borde **real** de la abertura de cada época al
   rectángulo nominal |u| ≤ 0,12 × v 0,35–0,6 (`helmet-shells.json` `geometry.apertureNominal`); fuera de la abertura
-  los meridianos son rectos (u solo depende del ángulo alrededor de la cabeza), la banda de la abertura conserva la
-  proporción de la carcasa primitiva y hacia el cénit las líneas de v son círculos. Alerón, tomas superiores,
+  los meridianos son rectos (u solo depende del ángulo alrededor de la cabeza), la banda v 0,35–0,6 sigue a la altura
+  de la abertura (`helmet-base.json` `uv.outside.bandFrom`; hasta el 2026-12-02 iba unos 30 mm más alta) y hacia el
+  cénit las líneas de v son círculos. Alerón, tomas superiores,
   mentonera y labio de la nuca llevan la misma librea; las piezas de trim, visera e interior no. En la nuca u sale de
-  [0, 1] y la textura envuelve (REPEAT). Un diseño se dibuja igual en la carcasa primitiva y en la base.
+  [0, 1] y la textura envuelve (REPEAT). La carcasa primitiva (`helmet_geometry.py`, solo revisión) conserva la banda
+  alta de antes. La franja de la visera (`visorStrip`) se ve de su borde superior hasta `visor.stripVisibleM` por
+  debajo del borde superior de la abertura (`helmet-shells.json`, 20-24 mm), como en las fotos.
+- Para comprobar un diseño contra fotos: `python tools/assets/helmet_preview.py` (tools/assets/README.md).
 
 ### Zonas (`zone`)
 

@@ -1,7 +1,7 @@
 """Pipeline offline de assets de OverCut Manager (ADR-001, SRS 4.3, fase 2).
 
 Uso (desde la raíz del repo OverCut o desde tools/assets):
-  python tools/assets/build_assets.py [cars] [heroes] [circuits] [splines] [manifest] [steering] [helmets] [--only <id>] [--jobs 3] [--force] [--renders <carpeta>] [--review <carpeta>]
+  python tools/assets/build_assets.py [cars] [heroes] [circuits] [splines] [manifest] [steering] [cockpit] [helmets] [--only <id>] [--jobs 3] [--force] [--renders <carpeta>] [--review <carpeta>]
 
 Sin etapas, ejecuta las tres. Cada paso se salta si su salida ya existe y es más nueva que su entrada
 (--force lo repite). Necesita: gh (GitHub CLI), Blender 5.2 (BLENDER_BIN), Node con las dependencias de
@@ -24,6 +24,10 @@ Etapas:
             la pantalla del volante (RF-3D-05, CAM-C4 VIEW-15). Solo con esta etapa explícita; --renders <carpeta>
             deja imágenes de revisión por coche (vista del piloto con la pantalla en verde, corte lateral, cámara
             Visor con la pantalla antigua en amarillo). Revisión a mano en assets.config.json steering.review.
+  cockpit   mide el borde de la cabina junto a la cabeza del piloto de cada coche procesado (cockpit_rims.mjs,
+            sin Blender) y escribe data/car-cockpit.json, de donde three/assets/helmets.js seatFor sienta la cabeza a
+            la altura de su época (driver-figure.json seat.headAboveRimM; RF-3D-05, RF-3D-06). Solo con esta etapa
+            explícita y después de steering; --only <regex de id>. Revisión a mano en assets.config.json cockpit.review.
 
   helmets   cascos con librea propia sobre la base de malla CC BY 4.0 modificada (data/helmet-base.json; la prepara
             blender/prepare_helmet_base.py cuando cambian sus entradas): textura por diseño (helmet_livery.py), un
@@ -734,6 +738,13 @@ def write_steering(raw):
     log(f"volantes: {measured} medidos, {len(cars) - measured} sin medida -> {target.relative_to(ROOT)}")
 
 
+def stage_cockpit(only):
+    """Borde de la cabina junto a la cabeza de cada coche GLB (cockpit_rims.mjs): escribe data/car-cockpit.json."""
+    cmd = ["node", str(HERE / "cockpit_rims.mjs")] + (["--only", only] if only else [])
+    result = subprocess.run(cmd, cwd=HERE)
+    return [] if result.returncode == 0 else [("cockpit", f"cockpit_rims.mjs salió con {result.returncode}")]
+
+
 def stage_manifest(only=None):
     """manager-assets.json. With --only (a car id, team or season) only those cars' entries are rebuilt from this
     checkout's .cache/out and public dir; every other car, the circuits and the engine splines stay as they are
@@ -1149,7 +1160,7 @@ def write_helmet_manifest(entries, shells_data, state):
 
 def main():
     args = sys.argv[1:]
-    stages = [a for a in args if a in ("cars", "heroes", "circuits", "splines", "manifest", "steering", "helmets")] or ["cars", "circuits", "manifest"]
+    stages = [a for a in args if a in ("cars", "heroes", "circuits", "splines", "manifest", "steering", "cockpit", "helmets")] or ["cars", "circuits", "manifest"]
     review = args[args.index("--review") + 1] if "--review" in args else None
     only = args[args.index("--only") + 1] if "--only" in args else None
     renders = args[args.index("--renders") + 1] if "--renders" in args else None
@@ -1164,6 +1175,8 @@ def main():
         failures += stage_heroes(only, jobs_n, force)
     if "steering" in stages:
         failures += stage_steering(only, renders)
+    if "cockpit" in stages:
+        failures += stage_cockpit(only)
     if "helmets" in stages:
         failures += stage_helmets(only, jobs_n, force, review)
     if "manifest" in stages:

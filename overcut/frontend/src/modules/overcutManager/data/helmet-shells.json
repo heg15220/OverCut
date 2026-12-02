@@ -1,5 +1,5 @@
 {
- "$comment": "Carcasas de casco por época y cuerpo del piloto genérico (RF-3D-02, RF-3D-05, RNF-03, RNF-07, SRS §6). Datos de presentación que lee tools/assets/blender/build_helmet.py y build_driver.py; la forma va por año, nunca en data/helmets/designs-*.json. Metros y grados; marco de Blender (Y adelante, Z arriba) con origen en el centro de la cabeza; el GLB sale con -Z adelante e Y arriba. Geometría propia: ninguna malla de terceros. Esquema: engine/packs/schema/helmet-shells.schema.json. shells[].base: cómo sale la época de la base de malla (data/helmet-base.json, tools/assets/blender/prepare_helmet_base.py): spoiler, topVent y chinSpoiler = null (sin pieza), {mode: source, heightScale} (la pieza del modelo de origen con su altura sobre la carcasa escalada por heightM de la época / heightM de 2019) o {mode: lip} (labio generado con los parámetros de spoiler); hansPosts = postes del origen sí o no; apertureTopShiftDeg = aperture.topDeg de 2019 menos el de la época (el borde superior de la abertura sube); la franja de la visera sale de visor.stripHeightM y la lengüeta de visor.tearOffTab.",
+ "$comment": "Carcasas de casco por época y cuerpo del piloto genérico (RF-3D-02, RF-3D-05, RNF-03, RNF-07, SRS §6). Datos de presentación que lee tools/assets/blender/build_helmet.py y build_driver.py; la forma va por año, nunca en data/helmets/designs-*.json. Metros y grados; marco de Blender (Y adelante, Z arriba) con origen en el centro de la cabeza; el GLB sale con -Z adelante e Y arriba. Geometría propia: ninguna malla de terceros. Esquema: engine/packs/schema/helmet-shells.schema.json. shells[].base: cómo sale la época de la base de malla (data/helmet-base.json, tools/assets/blender/prepare_helmet_base.py): spoiler, topVent y chinSpoiler = null (sin pieza), {mode: source, heightScale} (la pieza del modelo de origen con su altura sobre la carcasa escalada por heightM de la época / heightM de 2019) o {mode: lip} (labio generado con los parámetros de spoiler); hansPosts = postes del origen sí o no; apertureTopShiftDeg = aperture.topDeg de 2019 menos el de la época (el borde superior de la abertura sube); la franja de la visera sale de visor.stripVisibleM (alto que se ve delante de la abertura, bajo su borde superior: en un casco real la visera solapa la carcasa y el resto del alto total stripHeightM, el dato del reglamento o de las fotos, queda encima de ella; antes la base dibujaba los stripHeightM enteros dentro del hueco y la franja tapaba un tercio de la visera) y la lengüeta de visor.tearOffTab.",
  "version": 1,
  "geometry": {
   "$comment": "Superficie paramétrica: phi = ángulo alrededor (0 = frente, +90 = costado izquierdo del piloto), theta = ángulo desde el cénit hasta el borde inferior thetaBottom(phi); s = 1 - theta/thetaBottom (0 = borde inferior, 1 = cénit). Las UV de la librea son las coordenadas nominales de DESIGN-SCHEMA.md: la abertura de cada época cae siempre en u ±apertureNominal.uHalf y v apertureNominal.vBottom..vTop, así una textura sirve para todas las carcasas. Por debajo del ecuador la carcasa baja lowerM por cada 40 grados de theta y se estrecha lowerTaper (cuadrático), como la parte baja casi cilíndrica de un integral.",
@@ -67,6 +67,7 @@
     "offsetM": 0.004,
     "pivotDeg": 62,
     "stripHeightM": 0.03,
+    "stripVisibleM": 0.02,
     "zylonStrip": false,
     "tearOffTab": true
    },
@@ -126,6 +127,7 @@
     "offsetM": 0.004,
     "pivotDeg": 60,
     "stripHeightM": 0.03,
+    "stripVisibleM": 0.02,
     "zylonStrip": false,
     "tearOffTab": true
    },
@@ -195,6 +197,7 @@
     "offsetM": 0.004,
     "pivotDeg": 58,
     "stripHeightM": 0.028,
+    "stripVisibleM": 0.02,
     "zylonStrip": false,
     "tearOffTab": true
    },
@@ -281,6 +284,7 @@
     "offsetM": 0.004,
     "pivotDeg": 58,
     "stripHeightM": 0.028,
+    "stripVisibleM": 0.02,
     "zylonStrip": false,
     "tearOffTab": true
    },
@@ -368,6 +372,7 @@
     "offsetM": 0.004,
     "pivotDeg": 58,
     "stripHeightM": 0.05,
+    "stripVisibleM": 0.024,
     "zylonStrip": true,
     "tearOffTab": true
    },
@@ -459,6 +464,7 @@
     "offsetM": 0.004,
     "pivotDeg": 58,
     "stripHeightM": 0.03,
+    "stripVisibleM": 0.022,
     "zylonStrip": false,
     "tearOffTab": true
    },

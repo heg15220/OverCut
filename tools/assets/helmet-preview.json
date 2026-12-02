@@ -1,0 +1,30 @@
+{
+ "$comment": "Configuración de tools/assets/helmet_preview.py (solo revisión; nada va al juego). Marco de la base (Blender): Y adelante, Z arriba, +X = costado derecho del piloto, origen en el centro de la cabeza. views: [dirección desde el objetivo hacia la cámara, distancia en metros, objetivo]. top se mira desde un poco detrás para que el frente quede arriba en la imagen. studio: fondo gris neutro y tres luces de área (las de review_helmet_base.py). sheet: tamaño de celda y máximo de fotos reales por hoja.",
+ "size": 512,
+ "views": {
+  "side-left": [[-1.0, 0.0, 0.05], 0.95, [0.0, 0.0, -0.01]],
+  "side-right": [[1.0, 0.0, 0.05], 0.95, [0.0, 0.0, -0.01]],
+  "front": [[0.0, 1.0, 0.08], 0.95, [0.0, 0.0, -0.01]],
+  "rear": [[0.0, -1.0, 0.15], 0.95, [0.0, 0.0, -0.01]],
+  "top": [[0.0, -0.12, 1.0], 0.95, [0.0, 0.0, 0.0]],
+  "front34": [[-0.5, 0.84, 0.2], 0.95, [0.0, 0.0, -0.01]]
+ },
+ "studio": {
+  "background": [0.42, 0.44, 0.48],
+  "backgroundStrength": 0.6,
+  "lensMm": 85,
+  "samples": 16,
+  "lights": [
+   {"name": "key", "energy": 60, "size": 2.5, "at": [-0.9, 1.0, 1.1]},
+   {"name": "rim", "energy": 40, "size": 2.5, "at": [0.9, -1.0, 0.8]},
+   {"name": "fill", "energy": 20, "size": 2.5, "at": [1.2, 0.8, 0.2]},
+   {"name": "back", "energy": 25, "size": 2.5, "at": [-1.0, -1.0, 0.4]},
+   {"name": "fill-left", "energy": 20, "size": 2.5, "at": [-1.2, -0.2, 0.2]}
+  ]
+ },
+ "sheet": {
+  "cell": 300,
+  "maxReal": 6,
+  "lod": "lod0"
+ }
+}

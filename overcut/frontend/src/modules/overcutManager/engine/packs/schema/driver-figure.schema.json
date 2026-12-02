@@ -32,7 +32,27 @@
         "$comment": { "type": "string" },
         "headFromEye": { "type": "array", "items": { "$ref": "#/definitions/metres" }, "minItems": 2, "maxItems": 2 },
         "gripShare": { "$ref": "#/definitions/share" },
-        "gripDrop": { "$ref": "#/definitions/metres" }
+        "gripDrop": { "$ref": "#/definitions/metres" },
+        "headAboveRimM": {
+          "$comment": "Centro de la cabeza sobre el borde de la cabina (data/car-cockpit.json rimM) por época; tramos sin solapes y ordenados.",
+          "type": "object", "additionalProperties": false, "required": ["status", "source", "eras"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "enum": ["pending", "verified"] },
+            "source": { "type": "string", "minLength": 1 },
+            "eras": {
+              "type": "array", "minItems": 1,
+              "items": {
+                "type": "object", "additionalProperties": false, "required": ["from", "to", "m"],
+                "properties": {
+                  "from": { "type": "integer", "minimum": 1950, "maximum": 2100 },
+                  "to": { "type": "integer", "minimum": 1950, "maximum": 2100 },
+                  "m": { "type": "number", "minimum": -0.1, "maximum": 0.3 }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "procedural": {

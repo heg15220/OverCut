@@ -70,7 +70,7 @@
         "visor": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["overlapDeg", "aboveDeg", "belowDeg", "offsetM", "pivotDeg", "stripHeightM", "zylonStrip", "tearOffTab"],
+          "required": ["overlapDeg", "aboveDeg", "belowDeg", "offsetM", "pivotDeg", "stripHeightM", "stripVisibleM", "zylonStrip", "tearOffTab"],
           "properties": {
             "overlapDeg": {"$ref": "#/definitions/deg"},
             "aboveDeg": {"$ref": "#/definitions/deg"},
@@ -78,6 +78,7 @@
             "offsetM": {"type": "number", "minimum": 0, "maximum": 0.02},
             "pivotDeg": {"$ref": "#/definitions/deg"},
             "stripHeightM": {"type": "number", "minimum": 0, "maximum": 0.08},
+            "stripVisibleM": {"type": "number", "minimum": 0.005, "maximum": 0.05},
             "zylonStrip": {"type": "boolean"},
             "tearOffTab": {"type": "boolean"}
           }
