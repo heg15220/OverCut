@@ -106,25 +106,57 @@
       }
     },
     "glbFrame": {
-      "type": "object", "additionalProperties": false, "required": ["forwardAxis", "headSocketNode", "shoulderNodes", "suitMaterials", "suitAccentMaterials", "armsFrom"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "forwardAxis",
+        "headSocketNode",
+        "shoulderNodes",
+        "gripNodes",
+        "wheelNode",
+        "rootBone",
+        "armBones",
+        "suitMaterials",
+        "suitAccentMaterials",
+        "glovesMaterials",
+        "bootsMaterials",
+        "armsFrom"
+      ],
       "properties": {
-        "$comment": { "type": "string" },
-        "forwardAxis": { "const": "-Z" },
-        "headSocketNode": { "type": "string", "minLength": 1 },
-        "shoulderNodes": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2 },
-        "suitMaterials": { "$ref": "#/definitions/names" },
-        "suitAccentMaterials": { "$ref": "#/definitions/names" },
-        "armsFrom": { "enum": ["procedural", "glb"] }
+        "$comment": {"type": "string"},
+        "forwardAxis": {"const": "-Z"},
+        "headSocketNode": {"type": "string", "minLength": 1},
+        "shoulderNodes": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2},
+        "gripNodes": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 2, "maxItems": 2},
+        "wheelNode": {"type": "string", "minLength": 1},
+        "rootBone": {"type": "string", "minLength": 1},
+        "armBones": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["l", "r"],
+          "properties": {
+            "l": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 4, "maxItems": 4},
+            "r": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 4, "maxItems": 4}
+          }
+        },
+        "suitMaterials": {"$ref": "#/definitions/names"},
+        "suitAccentMaterials": {"$ref": "#/definitions/names"},
+        "glovesMaterials": {"$ref": "#/definitions/names"},
+        "bootsMaterials": {"$ref": "#/definitions/names"},
+        "armsFrom": {"enum": ["procedural", "glb"]}
       }
     },
     "suit": {
-      "type": "object", "additionalProperties": false, "required": ["neutralColor", "eraNeutralTo", "glovesColor", "roughness"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["neutralColor", "eraNeutralTo", "glovesColor", "bootsColor", "roughness"],
       "properties": {
-        "$comment": { "type": "string" },
-        "neutralColor": { "$ref": "#/definitions/color" },
-        "eraNeutralTo": { "type": "integer", "minimum": 1950, "maximum": 2100 },
-        "glovesColor": { "$ref": "#/definitions/color" },
-        "roughness": { "$ref": "#/definitions/share" }
+        "$comment": {"type": "string"},
+        "neutralColor": {"$ref": "#/definitions/color"},
+        "eraNeutralTo": {"type": "integer", "minimum": 1950, "maximum": 2100},
+        "glovesColor": {"$ref": "#/definitions/color"},
+        "bootsColor": {"$ref": "#/definitions/color"},
+        "roughness": {"$ref": "#/definitions/share"}
       }
     },
     "fallbackDesign": {

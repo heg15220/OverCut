@@ -138,3 +138,28 @@ esquema (RNF-07), nunca en `designs-*.json`.
   `engine/packs/helmetAssets.test.js` y `three/assets/helmets.test.js`.
 - **Riesgo.** La forma es la de un casco comercial actual (sin marcas visibles). Si se publica fuera del uso no comercial
   hay que revisarlo como el resto de assets con nombres reales (SRS §7.3); la carcasa primitiva sigue disponible.
+
+## 7. Cuerpo del piloto desde MakeHuman con MPFB (2026-12-04)
+
+A petición del usuario, el piloto genérico deja de ser geometría propia de puntos y radios y pasa a ser un **humano de
+MakeHuman** (elegido frente a las Human Base Meshes de Blender Studio de la sección 3), sentado con mono, guantes, botas
+y verdugo propios (RF-3D-02, RF-3D-04, RF-3D-05, RF-3D-06, RNF-03, RNF-07, SRS §3.3 / §6 / §7.3).
+
+| Pieza | Fuente | Versión | Licencia | Qué llega al juego |
+| --- | --- | --- | --- | --- |
+| Generador MPFB 2 (MakeHuman plugin for Blender) | [extensions.blender.org/add-ons/mpfb](https://extensions.blender.org/add-ons/mpfb/), código en [github.com/makehumancommunity/mpfb2](https://github.com/makehumancommunity/mpfb2) | 2.0.18 (zip `add-on-mpfb-v2.0.18.zip`, sha256 `c075b3e9…2dad`, fijado en `helmet-shells.json driver.generator`) | GPL-3.0-or-later | **Nada**: corre solo en el pipeline (`tools/assets/setup_mpfb.py` lo instala en `tools/assets/.cache/mpfb/`, ignorado por git) |
+| Malla base hm08 (`data/3dobjs/base.obj`) | MakeHuman Community (Data Collection AB, Joel Palmius, Jonas Hauquier) | la de MPFB 2.0.18 | CC0 1.0 (su cabecera: «explicitly released as CC0 in september 2020») | Sí, deformada, sentada y vestida |
+| Targets de macros, cuello y torso (`data/targets/...`) | ídem | ídem | CC0 1.0 | Sí, aplicados a la malla |
+| Rig `game_engine` y sus pesos (`data/rigs/standard/`) | ídem | ídem | CC0 1.0 | Sí, reducidos a root + brazos |
+
+La licencia de MPFB ([LICENSE.md](https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md)) separa el
+código (GPLv3) de los assets (malla base, targets, rigs, pesos y JSON de malla: CC0, `LICENSE.ASSETS.md`) y declara que
+la salida (exportaciones y datos generados por script) no contiene lógica del programa. **No se usa ninguna ropa, piel
+ni textura de los paquetes de assets de MakeHuman** (ni siquiera las CC0): el mono, los guantes, las botas, el verdugo,
+el cuello, las hombreras y el HANS se hacen sobre la piel con nuestro script (`tools/assets/blender/build_driver_human.py`).
+El crédito va en `data/manager-helmets.json driverBase` (con `generator.shipped: false`) para el showroom y los
+créditos; cada `bodies[]` lleva `license: CC0-1.0` y `base: makehuman-hm08`.
+
+Coherencia de época (SRS §6): HANS solo desde 2003 (con postes en el casco), cinturón del mono solo en las carcasas de
+1980–2002, hombreras de rescate y cuello en todas; nada de guantes biométricos ni otros detalles modernos fuera de su
+año (no se modelan).

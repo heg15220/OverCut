@@ -21,6 +21,12 @@
  *     pipeline rebuilds the real manifest (required from pipelineVersion 2).
  *   - The runtime's node and material names (driver-figure.json helmetGlb) are the ones the
  *     base writes (RF-3D-05), and its see-through slots are the double-sided ones.
+ *   - The generic driver body (helmet-shells.json driver, tools/assets/blender/build_driver_human.py) is a
+ *     MakeHuman human generated with MPFB only in the pipeline: the generator is pinned (version + sha256),
+ *     its GPL code never ships and only CC0 assets reach the GLB; the manifest credits it (`driverBase`) and
+ *     every body carries the runtime contract of driver-figure.json glbFrame (grip_l/grip_r, wheel_ref,
+ *     arm bones, tint slots) and stays under driver.budgetBytes (RF-3D-04, RF-3D-05, RF-3D-06, RNF-03,
+ *     SRS §3.3 / §7.3). Era details only in their years: HANS from 2003, the waist belt only before 2003.
  */
 
 import fs from "fs";
@@ -85,6 +91,53 @@ describe("helmet shells (helmet-shells.json)", () => {
       const shell = shells.shells.find((s) => s.id === era.shell);
       expect(era.hans).toBe(Boolean(shell.hansPosts));
     });
+  });
+});
+
+describe("generic driver body (helmet-shells.json driver; RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, SRS §3.3 / §6 / §7.3)", () => {
+  const { driver } = shells;
+
+  it("pins MPFB by version and sha256, GPL code only in the pipeline and CC0 assets in the GLB", () => {
+    expect(driver.generator.id).toBe("mpfb");
+    expect(driver.generator.archiveUrl).toContain(driver.generator.sha256);
+    expect(driver.generator.archiveUrl).toContain(`v${driver.generator.version}`);
+    expect(driver.generator.codeLicence).toBe("GPL-3.0-or-later");
+    expect(driver.generator.assetsLicence).toBe("CC0-1.0");
+    expect(driver.sources.every((s) => s.url.startsWith("https://"))).toBe(true);
+  });
+
+  it("has budgets and triangle limits for every LOD, lighter as the level goes up (RNF-02, RNF-03)", () => {
+    const names = driver.lods.map((lod) => lod.name);
+    expect(Object.keys(driver.budgetBytes).sort()).toEqual([...names].sort());
+    expect(Object.keys(driver.maxTriangles).sort()).toEqual([...names].sort());
+    for (let i = 1; i < names.length; i += 1) {
+      expect(driver.budgetBytes[names[i]]).toBeLessThan(driver.budgetBytes[names[i - 1]]);
+      expect(driver.maxTriangles[names[i]]).toBeLessThan(driver.maxTriangles[names[i - 1]]);
+    }
+    // RNF-03 as agreed for the human body: 1.2 MB for the close-up level, 250 KB for the race level.
+    expect(driver.budgetBytes.lod0).toBeLessThanOrEqual(1258291);
+    expect(driver.budgetBytes[names[names.length - 1]]).toBeLessThanOrEqual(256000);
+  });
+
+  it("puts each era detail in its real years (SRS §6)", () => {
+    driver.eras.forEach((era) => {
+      const shell = shells.shells.find((s) => s.id === era.shell);
+      expect(era.hans).toBe(shell.from >= 2003);
+      // Waist belt of the 1980s-1990s suits; none on the modern one-piece suits.
+      if (shell.from >= 2003) expect(era.suit.belt).toBe(false);
+    });
+  });
+
+  it("names in driver-figure.json glbFrame the nodes, bones and slots the pipeline writes (RF-3D-05)", () => {
+    const frame = figure.glbFrame;
+    expect(frame.gripNodes).toEqual(["grip_l", "grip_r"]);
+    expect(frame.wheelNode).toBe("wheel_ref");
+    expect(frame.rootBone).toBe("root");
+    expect(frame.armBones.l).toEqual(["clavicle_l", "upper_arm_l", "forearm_l", "hand_l"]);
+    expect(frame.armBones.r).toEqual(["clavicle_r", "upper_arm_r", "forearm_r", "hand_r"]);
+    expect([...frame.suitMaterials, ...frame.suitAccentMaterials, ...frame.glovesMaterials, ...frame.bootsMaterials]).toEqual(
+      expect.arrayContaining(["suit_primary", "suit_secondary", "suit_accent", "gloves", "boots"]),
+    );
   });
 });
 
@@ -181,6 +234,23 @@ describe("runtime contract of the helmet GLBs (driver-figure.json helmetGlb, RF-
 });
 
 /** The manifest's `base` as the pipeline copies it from helmet-base.json `source` (agreed shape). */
+// The driver base entry exactly as build_assets.py write_helmet_manifest writes it from driver.generator.
+const driverBaseOf = (gen) => ({
+  id: "makehuman-hm08",
+  title: `MakeHuman base mesh hm08, targets y rig game_engine (vía MPFB ${gen.version})`,
+  author: gen.author,
+  authorUrl: gen.authorUrl,
+  licence: gen.assetsLicence,
+  licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+  sourceUrl: gen.sourceUrl,
+  generator: { name: gen.name, version: gen.version, licence: gen.codeLicence, url: gen.pageUrl, sha256: gen.sha256, shipped: false },
+  assetsUsed: gen.assetsUsed,
+  modified: true,
+  modifications: "fixture",
+  attribution: `Cuerpo del piloto basado en MakeHuman (malla base hm08, CC0, MakeHuman Community), generado con MPFB ${gen.version}.`,
+  riskRipped: false,
+});
+
 const baseEntryOf = (source) => ({
   id: "helmet-base",
   title: source.title,
@@ -218,7 +288,7 @@ describe("helmet manifest: base model credit (RF-3D-06, SRS §3.3 / §7.3)", () 
     helmets: [],
     hash: "0123456789abcdef",
   };
-  const withBase = { ...minimal, base: baseEntryOf(helmetBase.source) };
+  const withBase = { ...minimal, base: baseEntryOf(helmetBase.source), driverBase: driverBaseOf(shells.driver.generator) };
 
   it("accepts the base entry in the manifest schema", () => {
     expect(errorsOf(manifestSchema, withBase)).toEqual([]);
@@ -290,6 +360,24 @@ describe("livery defaults (helmet-livery.json)", () => {
       expect(body).toBeDefined();
       expect([body.from, body.to]).toEqual([shell.from, shell.to]);
       expect(body.lods.map((lod) => lod.level)).toEqual(shells.driver.lods.map((lod) => lod.name));
+    });
+  });
+
+  const withDriverBase = Boolean(manifest && manifest.driverBase);
+  (withDriverBase ? it : it.skip)("credits the MakeHuman base of every driver body and gives the runtime contract (RF-3D-05, RF-3D-06, RNF-03)", () => {
+    const { driverBase } = manifest;
+    expect(driverBase.licence).toBe("CC0-1.0");
+    expect(driverBase.generator).toMatchObject({ version: shells.driver.generator.version, sha256: shells.driver.generator.sha256, shipped: false });
+    manifest.bodies.forEach((body) => {
+      expect(body.base).toBe(driverBase.id);
+      expect(body.license).toBe(driverBase.licence);
+      expect(body.gripNodes).toEqual({ l: figure.glbFrame.gripNodes[0], r: figure.glbFrame.gripNodes[1] });
+      expect(body.wheelNode).toBe(figure.glbFrame.wheelNode);
+      expect(body.skeleton.arms.l.hand).toBe(figure.glbFrame.armBones.l[3]);
+      // Hands at the 9:15 grips, left at -X and right at +X, symmetric about the car's centre line.
+      expect(body.gripsM.l[0]).toBeLessThan(0);
+      expect(body.gripsM.r[0]).toBeCloseTo(-body.gripsM.l[0], 4);
+      body.lods.forEach((lod) => expect(lod.bytes).toBeLessThanOrEqual(shells.driver.budgetBytes[lod.level]));
     });
   });
 

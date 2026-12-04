@@ -18,7 +18,7 @@ ninguna de sus texturas; data/helmet-base.json) y, por diseño, cambia la imagen
 de la visera y la franja, y exporta. geometry = "primitive": la carcasa primitiva de blender/helmet_geometry.py
 (solo para comparar en tools/assets/helmet_base_review.py).
 Sin compresión: la aplica gltf-transform después (Meshopt + KTX2). El GLB sale con -Z adelante e Y arriba y origen
-en el centro de la cabeza, que es donde va el `head_socket` del cuerpo (build_driver.py).
+en el centro de la cabeza, que es donde va el `head_socket` del cuerpo (build_driver_human.py).
 """
 
 import json

@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$comment": "Esquema de data/helmet-shells.json (RF-3D-02, RF-3D-05, RNF-07, SRS §6): carcasa de casco por época y piloto genérico, leídos por tools/assets/blender/build_helmet.py, build_driver.py y prepare_helmet_base.py (shells[].base). Lo comprueba engine/packs/helmetAssets.test.js.",
+  "$comment": "Esquema de data/helmet-shells.json (RF-3D-02, RF-3D-05, RNF-07, SRS §6): carcasa de casco por época y piloto genérico, leídos por tools/assets/blender/build_helmet.py, build_driver_human.py (piloto humano de MakeHuman generado con MPFB en el pipeline) y prepare_helmet_base.py (shells[].base). Lo comprueba engine/packs/helmetAssets.test.js.",
   "type": "object",
   "additionalProperties": false,
   "required": ["$comment", "version", "geometry", "shells", "driver"],
@@ -207,57 +207,332 @@
     "driver": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["$comment", "segments", "radii", "wheel", "maxTriangles", "lods", "zones", "eras", "hansCollar", "sources"],
+      "required": [
+        "$comment",
+        "generator",
+        "macros",
+        "rig",
+        "pose",
+        "wheel",
+        "suit",
+        "head",
+        "skin",
+        "maxTriangles",
+        "budgetBytes",
+        "lods",
+        "eras",
+        "hansCollar",
+        "sources"
+      ],
       "properties": {
         "$comment": {"type": "string"},
-        "segments": {"type": "object", "additionalProperties": {"$ref": "#/definitions/metres"}},
-        "radii": {"type": "object", "additionalProperties": {"$ref": "#/definitions/metres"}},
+        "generator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "name",
+            "version",
+            "archiveUrl",
+            "sha256",
+            "pageUrl",
+            "sourceUrl",
+            "codeLicence",
+            "assetsLicence",
+            "assetsUsed",
+            "author",
+            "authorUrl"
+          ],
+          "properties": {
+            "id": {"const": "mpfb"},
+            "name": {"type": "string", "minLength": 1},
+            "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+            "archiveUrl": {"type": "string", "pattern": "^https://extensions\\.blender\\.org/"},
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "pageUrl": {"type": "string", "pattern": "^https://"},
+            "sourceUrl": {"type": "string", "pattern": "^https://"},
+            "codeLicence": {"const": "GPL-3.0-or-later"},
+            "assetsLicence": {"const": "CC0-1.0"},
+            "assetsUsed": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+            "author": {"type": "string", "minLength": 1},
+            "authorUrl": {"type": "string", "pattern": "^https://"}
+          }
+        },
+        "macros": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["gender", "age", "muscle", "weight", "proportions", "height", "cupsize", "firmness", "race"],
+          "properties": {
+            "gender": {"type": "number", "minimum": 0, "maximum": 1},
+            "age": {"type": "number", "minimum": 0, "maximum": 1},
+            "muscle": {"type": "number", "minimum": 0, "maximum": 1},
+            "weight": {"type": "number", "minimum": 0, "maximum": 1},
+            "proportions": {"type": "number", "minimum": 0, "maximum": 1},
+            "height": {"type": "number", "minimum": 0, "maximum": 1},
+            "cupsize": {"type": "number", "minimum": 0, "maximum": 1},
+            "firmness": {"type": "number", "minimum": 0, "maximum": 1},
+            "race": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["caucasian", "asian", "african"],
+              "properties": {
+                "caucasian": {"type": "number", "minimum": 0, "maximum": 1},
+                "asian": {"type": "number", "minimum": 0, "maximum": 1},
+                "african": {"type": "number", "minimum": 0, "maximum": 1}
+              }
+            }
+          }
+        },
+        "rig": {"const": "game_engine"},
+        "pose": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "spineBendDeg",
+            "neckShare",
+            "kneeHalfM",
+            "ankleHalfM",
+            "footPitchDeg",
+            "elbowPole",
+            "hand",
+            "fingerMaxCurlDeg",
+            "fingerRadiusM",
+            "clavicleForwardDeg",
+            "thumb"
+          ],
+          "properties": {
+            "spineBendDeg": {
+              "type": "object",
+              "additionalProperties": {"type": "number", "minimum": -45, "maximum": 45},
+              "propertyNames": {"enum": ["spine_01", "spine_02", "spine_03"]}
+            },
+            "neckShare": {"type": "number", "minimum": 0, "maximum": 1},
+            "kneeHalfM": {"$ref": "#/definitions/metres"},
+            "ankleHalfM": {"$ref": "#/definitions/metres"},
+            "footPitchDeg": {"type": "number", "minimum": -30, "maximum": 90},
+            "elbowPole": {"$ref": "#/definitions/vec3"},
+            "hand": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["pitchDeg", "yawDeg", "rollDeg", "gripAlongShare", "gripPalmM", "forearmTwistShare"],
+              "properties": {
+                "pitchDeg": {"type": "number", "minimum": -90, "maximum": 90},
+                "yawDeg": {"type": "number", "minimum": -90, "maximum": 90},
+                "rollDeg": {"type": "number", "minimum": -90, "maximum": 90},
+                "gripAlongShare": {"type": "number", "minimum": 0, "maximum": 1},
+                "gripPalmM": {"$ref": "#/definitions/metres"},
+                "forearmTwistShare": {"type": "number", "minimum": 0, "maximum": 1}
+              }
+            },
+            "fingerMaxCurlDeg": {"type": "number", "minimum": 0, "maximum": 140},
+            "fingerRadiusM": {"$ref": "#/definitions/metres"},
+            "clavicleForwardDeg": {"type": "number", "minimum": -30, "maximum": 30},
+            "thumb": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["faceShare", "inwardM", "upM"],
+              "properties": {
+                "faceShare": {"type": "number", "minimum": 0, "maximum": 2},
+                "inwardM": {"type": "number", "minimum": -0.2, "maximum": 0.2},
+                "upM": {"type": "number", "minimum": -0.2, "maximum": 0.2}
+              }
+            }
+          }
+        },
         "wheel": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["gripHalfM", "gripTiltDeg"],
-          "properties": {"gripHalfM": {"$ref": "#/definitions/metres"}, "gripTiltDeg": {"$ref": "#/definitions/deg"}}
+          "required": ["$comment", "rimHalfWidthM", "rimHalfHeightM", "rimSectionRadiusM", "gripInsetM", "gripDropM", "faceTiltDeg"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "rimHalfWidthM": {"$ref": "#/definitions/metres"},
+            "rimHalfHeightM": {"$ref": "#/definitions/metres"},
+            "rimSectionRadiusM": {"$ref": "#/definitions/metres"},
+            "gripInsetM": {"$ref": "#/definitions/metres"},
+            "gripDropM": {"type": "number", "minimum": -0.1, "maximum": 0.1},
+            "faceTiltDeg": {"type": "number", "minimum": -45, "maximum": 45}
+          }
         },
-        "maxTriangles": {"type": "integer", "minimum": 500, "maximum": 20000},
+        "suit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "offsetM",
+            "folds",
+            "gauntlet",
+            "cuffM",
+            "collarM",
+            "collarBelowM",
+            "collarSegments",
+            "collarProbeM",
+            "beltHalfM",
+            "zipHalfM",
+            "epauletteHalfM",
+            "epauletteStart",
+            "armStripeShare",
+            "legStripeShare",
+            "smooth",
+            "sideFrontDeg",
+            "sideBackDeg",
+            "sideBottomM",
+            "bootM",
+            "pieceLiftM",
+            "pieceThicknessM"
+          ],
+          "properties": {
+            "offsetM": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["suit_primary", "suit_secondary", "suit_accent", "gloves", "boots", "balaclava", "skin", "eyes"],
+              "properties": {
+                "suit_primary": {"type": "number", "minimum": 0, "maximum": 0.02},
+                "suit_secondary": {"type": "number", "minimum": 0, "maximum": 0.02},
+                "suit_accent": {"type": "number", "minimum": 0, "maximum": 0.02},
+                "gloves": {"type": "number", "minimum": 0, "maximum": 0.02},
+                "boots": {"type": "number", "minimum": 0, "maximum": 0.02},
+                "balaclava": {"type": "number", "minimum": 0, "maximum": 0.02},
+                "skin": {"type": "number", "minimum": 0, "maximum": 0.02},
+                "eyes": {"type": "number", "minimum": 0, "maximum": 0.02}
+              }
+            },
+            "folds": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["amplitudeM", "wavelengthM", "reachM", "joints"],
+              "properties": {
+                "amplitudeM": {"type": "number", "minimum": 0, "maximum": 0.01},
+                "wavelengthM": {"$ref": "#/definitions/metres"},
+                "reachM": {"$ref": "#/definitions/metres"},
+                "joints": {"type": "array", "items": {"enum": ["upperarm", "lowerarm", "thigh", "calf"]}}
+              }
+            },
+            "gauntlet": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["lengthM", "flareM"],
+              "properties": {"lengthM": {"$ref": "#/definitions/metres"}, "flareM": {"type": "number", "minimum": 0, "maximum": 0.03}}
+            },
+            "cuffM": {"$ref": "#/definitions/metres"},
+            "collarM": {"$ref": "#/definitions/metres"},
+            "collarBelowM": {"type": "number", "minimum": 0, "maximum": 0.05},
+            "collarSegments": {"type": "integer", "minimum": 8, "maximum": 64},
+            "collarProbeM": {"$ref": "#/definitions/metres"},
+            "beltHalfM": {"$ref": "#/definitions/metres"},
+            "zipHalfM": {"$ref": "#/definitions/metres"},
+            "epauletteHalfM": {"$ref": "#/definitions/metres"},
+            "epauletteStart": {"type": "number", "minimum": 0, "maximum": 1},
+            "armStripeShare": {"type": "number", "minimum": 0, "maximum": 1},
+            "legStripeShare": {"type": "number", "minimum": 0, "maximum": 1},
+            "smooth": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["factor", "suitIterations", "bootsIterations", "toeIterations"],
+              "properties": {
+                "factor": {"type": "number", "minimum": 0, "maximum": 1},
+                "suitIterations": {"type": "integer", "minimum": 0, "maximum": 200},
+                "bootsIterations": {"type": "integer", "minimum": 0, "maximum": 200},
+                "toeIterations": {"type": "integer", "minimum": 0, "maximum": 200}
+              }
+            },
+            "sideFrontDeg": {"type": "number", "minimum": 0, "maximum": 180},
+            "sideBackDeg": {"type": "number", "minimum": 0, "maximum": 180},
+            "sideBottomM": {"type": "number", "minimum": 0, "maximum": 0.5},
+            "bootM": {"$ref": "#/definitions/metres"},
+            "pieceLiftM": {"type": "number", "minimum": 0, "maximum": 0.01},
+            "pieceThicknessM": {"type": "number", "minimum": 0, "maximum": 0.01}
+          }
+        },
+        "head": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["socketAlong", "socketForwardM", "cullBehindM", "cullAboveM", "eyeSlot"],
+          "properties": {
+            "socketAlong": {"type": "number", "minimum": 0, "maximum": 1},
+            "socketForwardM": {"type": "number", "minimum": -0.1, "maximum": 0.1},
+            "cullBehindM": {"type": "number", "minimum": -0.2, "maximum": 0.2},
+            "cullAboveM": {"type": "number", "minimum": -0.2, "maximum": 0.2},
+            "eyeSlot": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["halfWidthM", "halfHeightM"],
+              "properties": {"halfWidthM": {"$ref": "#/definitions/metres"}, "halfHeightM": {"$ref": "#/definitions/metres"}}
+            }
+          }
+        },
+        "skin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["maxInfluences", "minWeight"],
+          "properties": {"maxInfluences": {"type": "integer", "minimum": 1, "maximum": 4}, "minWeight": {"type": "number", "minimum": 0, "maximum": 1}}
+        },
+        "maxTriangles": {
+          "type": "object",
+          "propertyNames": {"pattern": "^lod[0-9]$"},
+          "additionalProperties": {"type": "integer", "minimum": 500, "maximum": 60000}
+        },
+        "budgetBytes": {
+          "type": "object",
+          "propertyNames": {"pattern": "^lod[0-9]$"},
+          "additionalProperties": {"type": "integer", "minimum": 10000, "maximum": 2097152}
+        },
         "lods": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["name", "subdivisions", "decimate"],
+            "required": ["name", "decimate", "textureSize"],
             "properties": {
               "name": {"type": "string", "pattern": "^lod[0-9]$"},
-              "subdivisions": {"type": "integer", "minimum": 0, "maximum": 2},
-              "decimate": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+              "decimate": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+              "textureSize": {"enum": [64, 128, 256, 512, 1024]}
             }
           }
         },
-        "zones": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}},
         "eras": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["shell", "seatBackDeg", "headPitchDeg", "wheelCentre", "kneeLift", "hans"],
+            "required": ["shell", "seatBackDeg", "headPitchDeg", "wheelCentre", "kneeLiftM", "hans", "neckTargets", "suit"],
             "properties": {
               "shell": {"type": "string", "pattern": "^[0-9]{4}$"},
               "seatBackDeg": {"type": "number", "minimum": 0, "maximum": 60},
               "headPitchDeg": {"type": "number", "minimum": 0, "maximum": 45},
               "wheelCentre": {"$ref": "#/definitions/vec3"},
-              "kneeLift": {"type": "number", "minimum": 0, "maximum": 0.4},
-              "hans": {"type": "boolean"}
+              "kneeLiftM": {"type": "number", "minimum": 0, "maximum": 0.4},
+              "hans": {"type": "boolean"},
+              "neckTargets": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["target", "weight"],
+                  "properties": {"target": {"type": "string", "pattern": "^neck/[a-z0-9-]+$"}, "weight": {"type": "number", "minimum": 0, "maximum": 1}}
+                }
+              },
+              "suit": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["belt", "epaulettes", "armStripe"],
+                "properties": {"belt": {"type": "boolean"}, "epaulettes": {"type": "boolean"}, "armStripe": {"type": "boolean"}}
+              }
             }
           }
         },
         "hansCollar": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["backHeightM", "yokeHalfM", "thicknessM"],
-          "properties": {"backHeightM": {"$ref": "#/definitions/metres"}, "yokeHalfM": {"$ref": "#/definitions/metres"}, "thicknessM": {"$ref": "#/definitions/metres"}}
+          "required": ["backHeightM", "yokeHalfM", "thicknessM", "chestDropM"],
+          "properties": {
+            "backHeightM": {"$ref": "#/definitions/metres"},
+            "yokeHalfM": {"$ref": "#/definitions/metres"},
+            "thicknessM": {"$ref": "#/definitions/metres"},
+            "chestDropM": {"$ref": "#/definitions/metres"}
+          }
         },
-        "sources": {"type": "array", "items": {"$ref": "#/definitions/source"}}
+        "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/source"}}
       }
     }
   }

@@ -1,6 +1,6 @@
 {
- "$comment": "GENERADO por tools/assets/build_assets.py steering (blender/find_steering.py): no editar a mano; las correcciones van en tools/assets/assets.config.json steering.review. RF-3D-05, CAM-C4 VIEW-15. Marco del GLB normalizado (metros, Y arriba, morro a -Z, origen en el eje trasero a nivel del suelo, como metrics.wheelHubs de manager-assets.json). centre: centro del aro; normal: hacia el piloto; up: arriba en el plano del volante; rimM: [ancho, alto] del aro (no está con method lcd: solo se encontró la pantalla del modelo, lcdM, no el aro); screen: punto de la superficie del volante, arriba en el centro (o la pantalla del propio modelo, lcdM), donde three/assets/assetCar.js pone la pantalla. status fallback: sin medida (reason); assetCar.js usa entonces cameras.json wheelDisplay.assetOffset.",
- "version": 1,
+ "$comment": "GENERADO por tools/assets/build_assets.py steering (blender/find_steering.py): no editar a mano; las correcciones van en tools/assets/assets.config.json steering.review. RF-3D-05, CAM-C4 VIEW-15. Marco del GLB normalizado (metros, Y arriba, morro a -Z, origen en el eje trasero a nivel del suelo, como metrics.wheelHubs de manager-assets.json). centre: centro del aro; normal: hacia el piloto; up: arriba en el plano del volante; rimM: [ancho, alto] del aro (no está con method lcd: solo se encontró la pantalla del modelo, lcdM, no el aro); screen: punto de la superficie del volante, arriba en el centro (o la pantalla del propio modelo, lcdM), donde three/assets/assetCar.js pone la pantalla. status fallback: sin medida (reason); assetCar.js usa entonces cameras.json wheelDisplay.assetOffset. node: el volante como nodo propio en todos los LOD del GLB (blender/split_steering.py): status split con name (steering_wheel), pivot (su origen: centre desplazado de lado pivotShiftM metros, al medio del aro), axis (= normal: su Z local, la columna hacia el piloto; un ángulo positivo sobre ella gira el volante en sentido antihorario visto por el piloto, curva a la izquierda), up (su Y local), extentM (lo que mide el nodo en su marco: side, up, normal) y triangles (del nodo por LOD); o status fallback con reason (none: sin volante medido; lcd: solo la pantalla del modelo; review: descartado a mano; pending: sin LOD separados): el visor pone entonces su propio aro procedural en la pose medida o supuesta.",
+ "version": 2,
  "reviewedOn": "2026-11-30",
  "reviewNote": "Revisados a ojo los 157 coches con tres imágenes por coche (build_assets.py steering --renders): vista desde detrás del volante con la pantalla en verde, corte lateral |x| < 0,2 m con el centro del aro, la pantalla y la cámara Visor, y la propia cámara Visor del juego con la pantalla antigua (assetOffset) en amarillo. 2026-11-29 (segunda revisión): inclinación por las caras del volante que miran adelante o atrás (las de arriba y abajo de aro, empuñaduras y levas la torcían hasta -37°), pantalla del modelo sola (1994 Ferrari) como method lcd sin rimM, el ojo del piloto detrás del volante (cameras.json driverEye) con la cámara Visor desde él y corte del volante por su centro (.wheel.png); comprobado en todos que el ojo ve la pantalla (eyeSeesScreen). 2026-11-30 (tercera revisión: medidas de los 157 regeneradas; imágenes revisadas de los coches que cambian y de una muestra, Benetton 1986, Ferrari 1994, McLaren 1993 y 1997, Ferrari 1997, Benetton 1997, Minardi y BAR 2002, Renault 2005 y 2011, Red Bull 2010, Mercedes 2014): el McLaren de 1997 se mide por su volante COULTWHL (\"whl\" en los nombres) y no por la placa WHEELBACK de detrás del salpicadero, que la tapaba entera; el ojo del Minardi de 2002 caía dentro del respaldo y avanza a 0,51 m (eyeBehindM); en 13 coches el borde de arriba del aro o del marco de la pantalla del modelo tapa visto desde el ojo hasta un tercio de la rejilla de la pantalla (screenOccluded ≤ 0,33), con la pantalla sobre el volante a la vista.",
  "cars": {
@@ -31,7 +31,50 @@
    "rimM": [
     0.296,
     0.295
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0231,
+     0.5488,
+     -1.7654
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.1419,
+     0.9899
+    ],
+    "up": [
+     0.0,
+     0.9899,
+     -0.1419
+    ],
+    "rimM": [
+     0.296,
+     0.295
+    ],
+    "extentM": {
+     "side": [
+      -0.148,
+      0.148
+     ],
+     "up": [
+      -0.149,
+      0.146
+     ],
+     "normal": [
+      -0.045,
+      0.047
+     ]
+    },
+    "triangles": [
+     2780,
+     1112,
+     333
+    ]
+   }
   },
   "1986-benetton": {
    "status": "measured",
@@ -61,7 +104,50 @@
     0.277,
     0.277
    ],
-   "note": "2026-11-29: el GLB salía con el morro a +Z; normalize_car.py le da la vuelta (cars.overrides noseFlip) y el volante B186_SWHEEL queda delante del piloto."
+   "note": "2026-11-29: el GLB salía con el morro a +Z; normalize_car.py le da la vuelta (cars.overrides noseFlip) y el volante B186_SWHEEL queda delante del piloto.",
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0018,
+     0.5681,
+     -2.2212
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.1572,
+     0.9876
+    ],
+    "up": [
+     0.0,
+     0.9876,
+     -0.1572
+    ],
+    "rimM": [
+     0.277,
+     0.277
+    ],
+    "extentM": {
+     "side": [
+      -0.139,
+      0.139
+     ],
+     "up": [
+      -0.139,
+      0.138
+     ],
+     "normal": [
+      -0.023,
+      0.027
+     ]
+    },
+    "triangles": [
+     2816,
+     1126,
+     336
+    ]
+   }
   },
   "1986-lotus": {
    "status": "measured",
@@ -90,7 +176,50 @@
    "rimM": [
     0.277,
     0.276
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5611,
+     -2.3032
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.2527,
+     0.9675
+    ],
+    "up": [
+     0.0,
+     0.9675,
+     -0.2527
+    ],
+    "rimM": [
+     0.277,
+     0.276
+    ],
+    "extentM": {
+     "side": [
+      -0.138,
+      0.138
+     ],
+     "up": [
+      -0.136,
+      0.139
+     ],
+     "normal": [
+      -0.045,
+      0.022
+     ]
+    },
+    "triangles": [
+     8990,
+     3596,
+     1078
+    ]
+   }
   },
   "1986-tyrrell": {
    "status": "measured",
@@ -120,7 +249,50 @@
     0.319,
     0.276
    ],
-   "note": "Volante clásico abierto: la pantalla queda en el salpicadero visible por encima del cubo, dentro del aro."
+   "note": "Volante clásico abierto: la pantalla queda en el salpicadero visible por encima del cubo, dentro del aro.",
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0003,
+     0.5546,
+     -2.2779
+    ],
+    "pivotShiftM": 0.0173,
+    "axis": [
+     0.0,
+     0.1589,
+     0.9873
+    ],
+    "up": [
+     0.0,
+     0.9873,
+     -0.1589
+    ],
+    "rimM": [
+     0.319,
+     0.276
+    ],
+    "extentM": {
+     "side": [
+      -0.138,
+      0.138
+     ],
+     "up": [
+      -0.144,
+      0.132
+     ],
+     "normal": [
+      0.011,
+      0.06
+     ]
+    },
+    "triangles": [
+     7930,
+     3171,
+     951
+    ]
+   }
   },
   "1988-mclaren": {
    "status": "measured",
@@ -149,7 +321,50 @@
    "rimM": [
     0.327,
     0.318
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0101,
+     0.4691,
+     -2.188
+    ],
+    "pivotShiftM": 0.0259,
+    "axis": [
+     0.0,
+     0.0754,
+     0.9971
+    ],
+    "up": [
+     0.0,
+     0.9971,
+     -0.0754
+    ],
+    "rimM": [
+     0.327,
+     0.318
+    ],
+    "extentM": {
+     "side": [
+      -0.147,
+      0.147
+     ],
+     "up": [
+      -0.126,
+      0.162
+     ],
+     "normal": [
+      -0.046,
+      0.056
+     ]
+    },
+    "triangles": [
+     9042,
+     3616,
+     1204
+    ]
+   }
   },
   "1990-benetton": {
    "status": "measured",
@@ -178,7 +393,50 @@
    "rimM": [
     0.272,
     0.196
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0023,
+     0.5583,
+     -2.2633
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0214,
+     0.9998
+    ],
+    "up": [
+     0.0,
+     0.9998,
+     -0.0214
+    ],
+    "rimM": [
+     0.272,
+     0.196
+    ],
+    "extentM": {
+     "side": [
+      -0.136,
+      0.136
+     ],
+     "up": [
+      -0.099,
+      0.097
+     ],
+     "normal": [
+      -0.013,
+      0.013
+     ]
+    },
+    "triangles": [
+     1311,
+     523,
+     156
+    ]
+   }
   },
   "1991-jordan": {
    "status": "measured",
@@ -207,7 +465,50 @@
    "rimM": [
     0.311,
     0.263
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5243,
+     -2.308
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.1628,
+     0.9867
+    ],
+    "up": [
+     0.0,
+     0.9867,
+     -0.1628
+    ],
+    "rimM": [
+     0.311,
+     0.263
+    ],
+    "extentM": {
+     "side": [
+      -0.156,
+      0.156
+     ],
+     "up": [
+      -0.135,
+      0.128
+     ],
+     "normal": [
+      -0.035,
+      0.065
+     ]
+    },
+    "triangles": [
+     4402,
+     1759,
+     527
+    ]
+   }
   },
   "1991-mclaren": {
    "status": "measured",
@@ -236,7 +537,50 @@
    "rimM": [
     0.262,
     0.261
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0011,
+     0.5946,
+     -2.227
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.049,
+     0.9988
+    ],
+    "up": [
+     0.0,
+     0.9988,
+     -0.049
+    ],
+    "rimM": [
+     0.262,
+     0.261
+    ],
+    "extentM": {
+     "side": [
+      -0.131,
+      0.131
+     ],
+     "up": [
+      -0.131,
+      0.131
+     ],
+     "normal": [
+      -0.022,
+      0.022
+     ]
+    },
+    "triangles": [
+     3876,
+     1549,
+     464
+    ]
+   }
   },
   "1992-williams": {
    "status": "measured",
@@ -265,7 +609,50 @@
    "rimM": [
     0.268,
     0.268
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.501,
+     -2.182
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.03,
+     0.9995
+    ],
+    "up": [
+     0.0,
+     0.9995,
+     -0.03
+    ],
+    "rimM": [
+     0.268,
+     0.268
+    ],
+    "extentM": {
+     "side": [
+      -0.134,
+      0.134
+     ],
+     "up": [
+      -0.134,
+      0.134
+     ],
+     "normal": [
+      -0.068,
+      0.024
+     ]
+    },
+    "triangles": [
+     2172,
+     867,
+     260
+    ]
+   }
   },
   "1993-mclaren": {
    "status": "measured",
@@ -294,7 +681,50 @@
    "rimM": [
     0.318,
     0.262
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5999,
+     -2.1107
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0361,
+     0.9993
+    ],
+    "up": [
+     0.0,
+     0.9993,
+     -0.0361
+    ],
+    "rimM": [
+     0.318,
+     0.262
+    ],
+    "extentM": {
+     "side": [
+      -0.123,
+      0.123
+     ],
+     "up": [
+      -0.123,
+      0.108
+     ],
+     "normal": [
+      -0.014,
+      0.06
+     ]
+    },
+    "triangles": [
+     1643,
+     657,
+     197
+    ]
+   }
   },
   "1994-benetton": {
    "status": "measured",
@@ -323,7 +753,50 @@
    "rimM": [
     0.329,
     0.304
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0309,
+     0.6164,
+     -2.233
+    ],
+    "pivotShiftM": 0.0003,
+    "axis": [
+     0.0,
+     0.0505,
+     0.9987
+    ],
+    "up": [
+     0.0,
+     0.9987,
+     -0.0505
+    ],
+    "rimM": [
+     0.329,
+     0.304
+    ],
+    "extentM": {
+     "side": [
+      -0.164,
+      0.164
+     ],
+     "up": [
+      -0.141,
+      0.153
+     ],
+     "normal": [
+      -0.038,
+      0.039
+     ]
+    },
+    "triangles": [
+     1685,
+     702,
+     224
+    ]
+   }
   },
   "1994-ferrari": {
    "status": "measured",
@@ -353,36 +826,123 @@
     0.133,
     0.067
    ],
-   "note": "La pantalla va sobre el LCD del salpicadero del modelo (INT_LCD), por encima del aro."
+   "note": "La pantalla va sobre el LCD del salpicadero del modelo (INT_LCD), por encima del aro.",
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0272,
+     0.5893,
+     -2.1938
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.1046,
+     0.9945
+    ],
+    "up": [
+     0.0,
+     0.9945,
+     -0.1046
+    ],
+    "rimM": [
+     0.342,
+     0.337
+    ],
+    "extentM": {
+     "side": [
+      -0.171,
+      0.171
+     ],
+     "up": [
+      -0.169,
+      0.169
+     ],
+     "normal": [
+      -0.04,
+      0.017
+     ]
+    },
+    "triangles": [
+     7314,
+     2924,
+     877
+    ],
+    "measuredApart": true
+   }
   },
   "1997-benetton": {
    "status": "measured",
-   "method": "names+geometry",
+   "method": "names",
    "confidence": "high",
    "centre": [
-    -0.0132,
-    0.606,
-    -2.2739
+    0.0,
+    0.5653,
+    -2.1585
    ],
    "normal": [
     0.0,
-    0.049,
-    0.9988
+    0.0148,
+    0.9999
    ],
    "up": [
     0.0,
-    0.9988,
-    -0.049
+    0.9999,
+    -0.0148
    ],
    "screen": [
     0.0,
-    0.5846,
-    -2.1473
+    0.6218,
+    -2.1496
    ],
    "rimM": [
-    0.378,
-    0.272
-   ]
+    0.256,
+    0.256
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5653,
+     -2.1585
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0148,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     -0.0148
+    ],
+    "rimM": [
+     0.256,
+     0.256
+    ],
+    "extentM": {
+     "side": [
+      -0.128,
+      0.128
+     ],
+     "up": [
+      -0.128,
+      0.128
+     ],
+     "normal": [
+      -0.039,
+      0.02
+     ]
+    },
+    "triangles": [
+     24380,
+     9752,
+     2925
+    ]
+   }
   },
   "1997-ferrari": {
    "status": "measured",
@@ -415,7 +975,50 @@
    "lcdM": [
     0.072,
     0.062
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0035,
+     0.5639,
+     -2.1822
+    ],
+    "pivotShiftM": -0.0015,
+    "axis": [
+     0.0,
+     0.0048,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0048
+    ],
+    "rimM": [
+     0.372,
+     0.247
+    ],
+    "extentM": {
+     "side": [
+      -0.142,
+      0.142
+     ],
+     "up": [
+      -0.124,
+      0.079
+     ],
+     "normal": [
+      0.003,
+      0.047
+     ]
+    },
+    "triangles": [
+     5263,
+     2105,
+     631
+    ]
+   }
   },
   "1997-mclaren": {
    "status": "measured",
@@ -445,36 +1048,122 @@
     0.35,
     0.239
    ],
-   "note": "2026-11-29: el GLB salía con el morro a +Z (cars.overrides noseFlip); girado, el volante está en la cabina. 2026-11-30: el volante es COULTWHL; la placa WHEELBACK queda 0,2 m más adelante, detrás del salpicadero, y no cuenta."
+   "note": "2026-11-29: el GLB salía con el morro a +Z (cars.overrides noseFlip); girado, el volante está en la cabina. 2026-11-30: el volante es COULTWHL; la placa WHEELBACK queda 0,2 m más adelante, detrás del salpicadero, y no cuenta.",
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5463,
+     -2.1444
+    ],
+    "pivotShiftM": -0.0001,
+    "axis": [
+     0.0,
+     -0.004,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.004
+    ],
+    "rimM": [
+     0.35,
+     0.239
+    ],
+    "extentM": {
+     "side": [
+      -0.15,
+      0.15
+     ],
+     "up": [
+      -0.121,
+      0.118
+     ],
+     "normal": [
+      -0.017,
+      0.017
+     ]
+    },
+    "triangles": [
+     5892,
+     2356,
+     706
+    ]
+   }
   },
   "1997-williams": {
    "status": "measured",
    "method": "names+geometry",
    "confidence": "high",
    "centre": [
-    -0.0045,
-    0.5947,
-    -2.225
+    0.0,
+    0.5415,
+    -2.1616
    ],
    "normal": [
     0.0,
-    -0.0097,
+    0.0001,
     1.0
    ],
    "up": [
     0.0,
     1.0,
-    0.0097
+    -0.0001
    ],
    "screen": [
     0.0024,
-    0.5657,
+    0.5658,
     -2.144
    ],
    "rimM": [
-    0.355,
-    0.221
-   ]
+    0.271,
+    0.223
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5415,
+     -2.1616
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0001,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0001
+    ],
+    "rimM": [
+     0.271,
+     0.223
+    ],
+    "extentM": {
+     "side": [
+      -0.136,
+      0.136
+     ],
+     "up": [
+      -0.115,
+      0.109
+     ],
+     "normal": [
+      -0.02,
+      0.02
+     ]
+    },
+    "triangles": [
+     3131,
+     1252,
+     372
+    ]
+   }
   },
   "1998-mclaren": {
    "status": "measured",
@@ -503,7 +1192,11 @@
    "lcdM": [
     0.086,
     0.035
-   ]
+   ],
+   "node": {
+    "status": "fallback",
+    "reason": "lcd: solo se encontró la pantalla del modelo, sin aro que separar; aro procedural en la pose medida"
+   }
   },
   "1999-arrows": {
    "status": "measured",
@@ -533,7 +1226,50 @@
     0.237,
     0.159
    ],
-   "note": "El volante del modelo está desplazado 12 cm a la derecha del eje del coche; la pantalla va sobre él."
+   "note": "El volante del modelo está desplazado 12 cm a la derecha del eje del coche; la pantalla va sobre él.",
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.1247,
+     0.376,
+     -1.7373
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0014,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0014
+    ],
+    "rimM": [
+     0.237,
+     0.159
+    ],
+    "extentM": {
+     "side": [
+      -0.118,
+      0.118
+     ],
+     "up": [
+      -0.082,
+      0.076
+     ],
+     "normal": [
+      -0.053,
+      0.021
+     ]
+    },
+    "triangles": [
+     27534,
+     11013,
+     3303
+    ]
+   }
   },
   "2000-ferrari": {
    "status": "measured",
@@ -562,7 +1298,50 @@
    "rimM": [
     0.278,
     0.232
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0001,
+     0.5048,
+     -2.1307
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0042,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0042
+    ],
+    "rimM": [
+     0.278,
+     0.232
+    ],
+    "extentM": {
+     "side": [
+      -0.139,
+      0.139
+     ],
+     "up": [
+      -0.118,
+      0.114
+     ],
+     "normal": [
+      -0.062,
+      0.03
+     ]
+    },
+    "triangles": [
+     22208,
+     8883,
+     2664
+    ]
+   }
   },
   "2001-ferrari": {
    "status": "measured",
@@ -595,7 +1374,50 @@
    "lcdM": [
     0.079,
     0.069
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0001,
+     0.5195,
+     -2.115
+    ],
+    "pivotShiftM": 0.0353,
+    "axis": [
+     0.0,
+     0.0107,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     -0.0107
+    ],
+    "rimM": [
+     0.403,
+     0.245
+    ],
+    "extentM": {
+     "side": [
+      -0.139,
+      0.139
+     ],
+     "up": [
+      -0.124,
+      0.109
+     ],
+     "normal": [
+      -0.044,
+      0.062
+     ]
+    },
+    "triangles": [
+     43997,
+     17597,
+     5279
+    ]
+   }
   },
   "2002-bar": {
    "status": "measured",
@@ -624,7 +1446,50 @@
    "rimM": [
     0.247,
     0.223
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.001,
+     0.4993,
+     -2.1045
+    ],
+    "pivotShiftM": -0.0004,
+    "axis": [
+     0.0,
+     0.008,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.008
+    ],
+    "rimM": [
+     0.247,
+     0.223
+    ],
+    "extentM": {
+     "side": [
+      -0.148,
+      0.148
+     ],
+     "up": [
+      -0.112,
+      0.111
+     ],
+     "normal": [
+      -0.071,
+      0.024
+     ]
+    },
+    "triangles": [
+     7285,
+     2914,
+     868
+    ]
+   }
   },
   "2002-ferrari": {
    "status": "measured",
@@ -657,7 +1522,50 @@
    "lcdM": [
     0.087,
     0.042
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0001,
+     0.4639,
+     -2.0585
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0034,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0034
+    ],
+    "rimM": [
+     0.298,
+     0.255
+    ],
+    "extentM": {
+     "side": [
+      -0.149,
+      0.149
+     ],
+     "up": [
+      -0.109,
+      0.146
+     ],
+     "normal": [
+      -0.054,
+      0.024
+     ]
+    },
+    "triangles": [
+     10131,
+     4052,
+     1215
+    ]
+   }
   },
   "2002-jaguar": {
    "status": "measured",
@@ -690,7 +1598,50 @@
    "lcdM": [
     0.11,
     0.053
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0009,
+     0.5207,
+     -2.1336
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0103,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     0.0103
+    ],
+    "rimM": [
+     0.264,
+     0.164
+    ],
+    "extentM": {
+     "side": [
+      -0.132,
+      0.132
+     ],
+     "up": [
+      -0.082,
+      0.082
+     ],
+     "normal": [
+      -0.057,
+      0.017
+     ]
+    },
+    "triangles": [
+     4380,
+     1752,
+     525
+    ]
+   }
   },
   "2002-jordan": {
    "status": "measured",
@@ -719,7 +1670,50 @@
    "rimM": [
     0.27,
     0.195
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0022,
+     0.526,
+     -2.0787
+    ],
+    "pivotShiftM": -0.0002,
+    "axis": [
+     0.0,
+     -0.016,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     0.016
+    ],
+    "rimM": [
+     0.27,
+     0.195
+    ],
+    "extentM": {
+     "side": [
+      -0.135,
+      0.135
+     ],
+     "up": [
+      -0.09,
+      0.105
+     ],
+     "normal": [
+      -0.061,
+      0.018
+     ]
+    },
+    "triangles": [
+     9902,
+     3960,
+     1185
+    ]
+   }
   },
   "2002-mclaren": {
    "status": "measured",
@@ -752,7 +1746,50 @@
    "lcdM": [
     0.114,
     0.023
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0019,
+     0.5223,
+     -2.1052
+    ],
+    "pivotShiftM": -0.0019,
+    "axis": [
+     0.0,
+     0.0002,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0002
+    ],
+    "rimM": [
+     0.311,
+     0.21
+    ],
+    "extentM": {
+     "side": [
+      -0.138,
+      0.138
+     ],
+     "up": [
+      -0.109,
+      0.068
+     ],
+     "normal": [
+      -0.021,
+      0.06
+     ]
+    },
+    "triangles": [
+     8288,
+     3315,
+     994
+    ]
+   }
   },
   "2002-minardi": {
    "status": "measured",
@@ -782,7 +1819,50 @@
     0.3,
     0.191
    ],
-   "eyeBehindM": 0.51
+   "eyeBehindM": 0.51,
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0001,
+     0.4899,
+     -1.8925
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0019,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0019
+    ],
+    "rimM": [
+     0.3,
+     0.191
+    ],
+    "extentM": {
+     "side": [
+      -0.15,
+      0.15
+     ],
+     "up": [
+      -0.095,
+      0.096
+     ],
+     "normal": [
+      -0.052,
+      0.018
+     ]
+    },
+    "triangles": [
+     6595,
+     2638,
+     791
+    ]
+   }
   },
   "2002-renault": {
    "status": "measured",
@@ -815,7 +1895,50 @@
    "lcdM": [
     0.063,
     0.019
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0001,
+     0.5224,
+     -1.9366
+    ],
+    "pivotShiftM": -0.0054,
+    "axis": [
+     0.0,
+     -0.006,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.006
+    ],
+    "rimM": [
+     0.364,
+     0.276
+    ],
+    "extentM": {
+     "side": [
+      -0.139,
+      0.139
+     ],
+     "up": [
+      -0.112,
+      0.088
+     ],
+     "normal": [
+      -0.046,
+      0.041
+     ]
+    },
+    "triangles": [
+     9430,
+     3772,
+     1131
+    ]
+   }
   },
   "2002-sauber": {
    "status": "measured",
@@ -844,7 +1967,50 @@
    "rimM": [
     0.298,
     0.243
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0001,
+     0.4653,
+     -2.1049
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0014,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0014
+    ],
+    "rimM": [
+     0.298,
+     0.243
+    ],
+    "extentM": {
+     "side": [
+      -0.149,
+      0.149
+     ],
+     "up": [
+      -0.108,
+      0.136
+     ],
+     "normal": [
+      -0.063,
+      0.016
+     ]
+    },
+    "triangles": [
+     8356,
+     3342,
+     1001
+    ]
+   }
   },
   "2002-toyota": {
    "status": "measured",
@@ -873,7 +2039,50 @@
    "rimM": [
     0.298,
     0.22
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.4727,
+     -2.0557
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0008,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0008
+    ],
+    "rimM": [
+     0.298,
+     0.22
+    ],
+    "extentM": {
+     "side": [
+      -0.149,
+      0.149
+     ],
+     "up": [
+      -0.111,
+      0.109
+     ],
+     "normal": [
+      -0.039,
+      0.03
+     ]
+    },
+    "triangles": [
+     4072,
+     1628,
+     488
+    ]
+   }
   },
   "2002-williams": {
    "status": "measured",
@@ -906,7 +2115,50 @@
    "lcdM": [
     0.07,
     0.042
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0003,
+     0.5373,
+     -2.0817
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0001,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0001
+    ],
+    "rimM": [
+     0.218,
+     0.174
+    ],
+    "extentM": {
+     "side": [
+      -0.138,
+      0.138
+     ],
+     "up": [
+      -0.108,
+      0.09
+     ],
+     "normal": [
+      -0.043,
+      0.016
+     ]
+    },
+    "triangles": [
+     30477,
+     12190,
+     3657
+    ]
+   }
   },
   "2003-renault": {
    "status": "measured",
@@ -935,7 +2187,50 @@
    "rimM": [
     0.366,
     0.22
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0097,
+     0.556,
+     -2.1608
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0008,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0008
+    ],
+    "rimM": [
+     0.366,
+     0.22
+    ],
+    "extentM": {
+     "side": [
+      -0.133,
+      0.133
+     ],
+     "up": [
+      -0.102,
+      0.094
+     ],
+     "normal": [
+      -0.037,
+      0.041
+     ]
+    },
+    "triangles": [
+     17042,
+     6815,
+     2044
+    ]
+   }
   },
   "2004-ferrari": {
    "status": "measured",
@@ -964,7 +2259,50 @@
    "rimM": [
     0.39,
     0.272
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0004,
+     0.4731,
+     -2.1048
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0123,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     -0.0123
+    ],
+    "rimM": [
+     0.39,
+     0.272
+    ],
+    "extentM": {
+     "side": [
+      -0.165,
+      0.165
+     ],
+     "up": [
+      -0.148,
+      0.124
+     ],
+     "normal": [
+      -0.059,
+      0.05
+     ]
+    },
+    "triangles": [
+     39272,
+     15708,
+     4712
+    ]
+   }
   },
   "2004-mclaren": {
    "status": "measured",
@@ -993,7 +2331,50 @@
    "rimM": [
     0.28,
     0.167
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0013,
+     0.5289,
+     -2.2166
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0
+    ],
+    "rimM": [
+     0.28,
+     0.167
+    ],
+    "extentM": {
+     "side": [
+      -0.14,
+      0.14
+     ],
+     "up": [
+      -0.08,
+      0.087
+     ],
+     "normal": [
+      -0.036,
+      0.031
+     ]
+    },
+    "triangles": [
+     17193,
+     6877,
+     2063
+    ]
+   }
   },
   "2004-renault": {
    "status": "measured",
@@ -1022,7 +2403,50 @@
    "rimM": [
     0.294,
     0.197
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0265,
+     0.5005,
+     -2.0889
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0025,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0025
+    ],
+    "rimM": [
+     0.294,
+     0.197
+    ],
+    "extentM": {
+     "side": [
+      -0.147,
+      0.147
+     ],
+     "up": [
+      -0.089,
+      0.108
+     ],
+     "normal": [
+      -0.068,
+      0.028
+     ]
+    },
+    "triangles": [
+     29561,
+     11824,
+     3547
+    ]
+   }
   },
   "2005-bar": {
    "status": "measured",
@@ -1051,7 +2475,50 @@
    "rimM": [
     0.299,
     0.225
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5413,
+     -2.1177
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.0002,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0002
+    ],
+    "rimM": [
+     0.299,
+     0.225
+    ],
+    "extentM": {
+     "side": [
+      -0.15,
+      0.15
+     ],
+     "up": [
+      -0.105,
+      0.12
+     ],
+     "normal": [
+      -0.054,
+      0.019
+     ]
+    },
+    "triangles": [
+     8864,
+     3545,
+     1062
+    ]
+   }
   },
   "2005-ferrari": {
    "status": "measured",
@@ -1080,7 +2547,50 @@
    "rimM": [
     0.277,
     0.187
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5346,
+     -2.0729
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0007,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0007
+    ],
+    "rimM": [
+     0.277,
+     0.187
+    ],
+    "extentM": {
+     "side": [
+      -0.139,
+      0.139
+     ],
+     "up": [
+      -0.123,
+      0.106
+     ],
+     "normal": [
+      -0.057,
+      0.017
+     ]
+    },
+    "triangles": [
+     38975,
+     15590,
+     4677
+    ]
+   }
   },
   "2005-jordan": {
    "status": "measured",
@@ -1113,7 +2623,50 @@
    "lcdM": [
     0.131,
     0.063
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0002,
+     0.5283,
+     -2.0881
+    ],
+    "pivotShiftM": 0.0001,
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0
+    ],
+    "rimM": [
+     0.258,
+     0.191
+    ],
+    "extentM": {
+     "side": [
+      -0.145,
+      0.145
+     ],
+     "up": [
+      -0.123,
+      0.086
+     ],
+     "normal": [
+      -0.048,
+      0.01
+     ]
+    },
+    "triangles": [
+     3888,
+     1554,
+     466
+    ]
+   }
   },
   "2005-mclaren": {
    "status": "measured",
@@ -1142,7 +2695,50 @@
    "rimM": [
     0.28,
     0.162
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0002,
+     0.5251,
+     -2.1327
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0015,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0015
+    ],
+    "rimM": [
+     0.28,
+     0.162
+    ],
+    "extentM": {
+     "side": [
+      -0.14,
+      0.14
+     ],
+     "up": [
+      -0.078,
+      0.083
+     ],
+     "normal": [
+      -0.041,
+      0.037
+     ]
+    },
+    "triangles": [
+     17972,
+     7188,
+     2156
+    ]
+   }
   },
   "2005-minardi": {
    "status": "measured",
@@ -1175,7 +2771,50 @@
    "lcdM": [
     0.103,
     0.05
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0002,
+     0.5419,
+     -2.1669
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0006,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0006
+    ],
+    "rimM": [
+     0.285,
+     0.183
+    ],
+    "extentM": {
+     "side": [
+      -0.143,
+      0.143
+     ],
+     "up": [
+      -0.097,
+      0.086
+     ],
+     "normal": [
+      -0.042,
+      0.042
+     ]
+    },
+    "triangles": [
+     9256,
+     3701,
+     1110
+    ]
+   }
   },
   "2005-renault": {
    "status": "measured",
@@ -1204,7 +2843,50 @@
    "rimM": [
     0.236,
     0.194
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0002,
+     0.5608,
+     -2.1688
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0057,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0057
+    ],
+    "rimM": [
+     0.236,
+     0.194
+    ],
+    "extentM": {
+     "side": [
+      -0.133,
+      0.133
+     ],
+     "up": [
+      -0.1,
+      0.096
+     ],
+     "normal": [
+      -0.063,
+      0.021
+     ]
+    },
+    "triangles": [
+     16466,
+     6586,
+     1975
+    ]
+   }
   },
   "2005-sauber": {
    "status": "measured",
@@ -1233,7 +2915,50 @@
    "rimM": [
     0.249,
     0.173
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0002,
+     0.5363,
+     -2.1193
+    ],
+    "pivotShiftM": -0.0007,
+    "axis": [
+     0.0,
+     -0.0186,
+     0.9998
+    ],
+    "up": [
+     0.0,
+     0.9998,
+     0.0186
+    ],
+    "rimM": [
+     0.249,
+     0.173
+    ],
+    "extentM": {
+     "side": [
+      -0.155,
+      0.155
+     ],
+     "up": [
+      -0.109,
+      0.082
+     ],
+     "normal": [
+      -0.062,
+      0.028
+     ]
+    },
+    "triangles": [
+     4402,
+     1760,
+     527
+    ]
+   }
   },
   "2005-toyota": {
    "status": "measured",
@@ -1266,7 +2991,50 @@
    "lcdM": [
     0.058,
     0.039
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0003,
+     0.5407,
+     -2.0814
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0052,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0052
+    ],
+    "rimM": [
+     0.251,
+     0.21
+    ],
+    "extentM": {
+     "side": [
+      -0.148,
+      0.148
+     ],
+     "up": [
+      -0.118,
+      0.097
+     ],
+     "normal": [
+      -0.052,
+      0.024
+     ]
+    },
+    "triangles": [
+     11720,
+     4688,
+     1406
+    ]
+   }
   },
   "2005-williams": {
    "status": "measured",
@@ -1295,7 +3063,50 @@
    "rimM": [
     0.222,
     0.211
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5227,
+     -2.1401
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0041,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0041
+    ],
+    "rimM": [
+     0.222,
+     0.211
+    ],
+    "extentM": {
+     "side": [
+      -0.155,
+      0.155
+     ],
+     "up": [
+      -0.106,
+      0.111
+     ],
+     "normal": [
+      -0.095,
+      0.031
+     ]
+    },
+    "triangles": [
+     4779,
+     1911,
+     572
+    ]
+   }
   },
   "2006-ferrari": {
    "status": "measured",
@@ -1324,7 +3135,50 @@
    "rimM": [
     0.279,
     0.226
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5337,
+     -2.0191
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0175,
+     0.9998
+    ],
+    "up": [
+     0.0,
+     0.9998,
+     -0.0175
+    ],
+    "rimM": [
+     0.279,
+     0.226
+    ],
+    "extentM": {
+     "side": [
+      -0.139,
+      0.139
+     ],
+     "up": [
+      -0.124,
+      0.102
+     ],
+     "normal": [
+      -0.062,
+      0.027
+     ]
+    },
+    "triangles": [
+     5797,
+     2318,
+     695
+    ]
+   }
   },
   "2006-honda": {
    "status": "measured",
@@ -1353,7 +3207,50 @@
    "rimM": [
     0.294,
     0.222
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0012,
+     0.5412,
+     -2.1398
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0023,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0023
+    ],
+    "rimM": [
+     0.294,
+     0.222
+    ],
+    "extentM": {
+     "side": [
+      -0.147,
+      0.147
+     ],
+     "up": [
+      -0.119,
+      0.103
+     ],
+     "normal": [
+      -0.058,
+      0.023
+     ]
+    },
+    "triangles": [
+     5944,
+     2377,
+     713
+    ]
+   }
   },
   "2006-mclaren": {
    "status": "measured",
@@ -1382,7 +3279,50 @@
    "rimM": [
     0.285,
     0.17
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0011,
+     0.566,
+     -2.0722
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0004,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0004
+    ],
+    "rimM": [
+     0.285,
+     0.17
+    ],
+    "extentM": {
+     "side": [
+      -0.142,
+      0.142
+     ],
+     "up": [
+      -0.09,
+      0.08
+     ],
+     "normal": [
+      -0.061,
+      0.02
+     ]
+    },
+    "triangles": [
+     6164,
+     2465,
+     738
+    ]
+   }
   },
   "2006-midland": {
    "status": "measured",
@@ -1411,7 +3351,50 @@
    "rimM": [
     0.313,
     0.173
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0009,
+     0.5543,
+     -2.1162
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.0019,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0019
+    ],
+    "rimM": [
+     0.313,
+     0.173
+    ],
+    "extentM": {
+     "side": [
+      -0.157,
+      0.156
+     ],
+     "up": [
+      -0.088,
+      0.085
+     ],
+     "normal": [
+      -0.053,
+      0.02
+     ]
+    },
+    "triangles": [
+     3728,
+     1491,
+     447
+    ]
+   }
   },
   "2006-red-bull": {
    "status": "measured",
@@ -1440,7 +3423,50 @@
    "rimM": [
     0.273,
     0.175
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0008,
+     0.5442,
+     -2.1069
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0082,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0082
+    ],
+    "rimM": [
+     0.273,
+     0.175
+    ],
+    "extentM": {
+     "side": [
+      -0.137,
+      0.137
+     ],
+     "up": [
+      -0.089,
+      0.086
+     ],
+     "normal": [
+      -0.051,
+      0.023
+     ]
+    },
+    "triangles": [
+     5943,
+     2377,
+     713
+    ]
+   }
   },
   "2006-renault": {
    "status": "measured",
@@ -1469,7 +3495,50 @@
    "rimM": [
     0.277,
     0.204
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0011,
+     0.5384,
+     -2.0806
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.007,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.007
+    ],
+    "rimM": [
+     0.277,
+     0.204
+    ],
+    "extentM": {
+     "side": [
+      -0.139,
+      0.139
+     ],
+     "up": [
+      -0.102,
+      0.102
+     ],
+     "normal": [
+      -0.055,
+      0.02
+     ]
+    },
+    "triangles": [
+     5194,
+     2077,
+     623
+    ]
+   }
   },
   "2006-super-aguri": {
    "status": "measured",
@@ -1498,7 +3567,50 @@
    "rimM": [
     0.264,
     0.186
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0007,
+     0.5158,
+     -2.1236
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0066,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0066
+    ],
+    "rimM": [
+     0.264,
+     0.186
+    ],
+    "extentM": {
+     "side": [
+      -0.132,
+      0.132
+     ],
+     "up": [
+      -0.098,
+      0.089
+     ],
+     "normal": [
+      -0.056,
+      0.02
+     ]
+    },
+    "triangles": [
+     4525,
+     1810,
+     543
+    ]
+   }
   },
   "2006-toro-rosso": {
    "status": "measured",
@@ -1527,7 +3639,50 @@
    "rimM": [
     0.288,
     0.196
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0016,
+     0.5801,
+     -2.1089
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0015,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0015
+    ],
+    "rimM": [
+     0.288,
+     0.196
+    ],
+    "extentM": {
+     "side": [
+      -0.144,
+      0.144
+     ],
+     "up": [
+      -0.101,
+      0.095
+     ],
+     "normal": [
+      -0.045,
+      0.019
+     ]
+    },
+    "triangles": [
+     5645,
+     2258,
+     677
+    ]
+   }
   },
   "2006-toyota": {
    "status": "measured",
@@ -1556,7 +3711,50 @@
    "rimM": [
     0.313,
     0.217
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.001,
+     0.5199,
+     -2.0542
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0064,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0064
+    ],
+    "rimM": [
+     0.313,
+     0.217
+    ],
+    "extentM": {
+     "side": [
+      -0.156,
+      0.156
+     ],
+     "up": [
+      -0.115,
+      0.102
+     ],
+     "normal": [
+      -0.024,
+      0.021
+     ]
+    },
+    "triangles": [
+     4178,
+     1671,
+     501
+    ]
+   }
   },
   "2006-williams": {
    "status": "measured",
@@ -1585,7 +3783,50 @@
    "rimM": [
     0.266,
     0.212
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0025,
+     0.544,
+     -2.1426
+    ],
+    "pivotShiftM": 0.0006,
+    "axis": [
+     0.0,
+     0.0224,
+     0.9998
+    ],
+    "up": [
+     0.0,
+     0.9998,
+     -0.0224
+    ],
+    "rimM": [
+     0.266,
+     0.212
+    ],
+    "extentM": {
+     "side": [
+      -0.157,
+      0.156
+     ],
+     "up": [
+      -0.11,
+      0.102
+     ],
+     "normal": [
+      -0.059,
+      0.018
+     ]
+    },
+    "triangles": [
+     5262,
+     2104,
+     631
+    ]
+   }
   },
   "2007-ferrari": {
    "status": "measured",
@@ -1614,7 +3855,50 @@
    "rimM": [
     0.348,
     0.248
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0006,
+     0.5381,
+     -2.0555
+    ],
+    "pivotShiftM": -0.0003,
+    "axis": [
+     0.0,
+     0.0141,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     -0.0141
+    ],
+    "rimM": [
+     0.348,
+     0.248
+    ],
+    "extentM": {
+     "side": [
+      -0.139,
+      0.139
+     ],
+     "up": [
+      -0.126,
+      0.103
+     ],
+     "normal": [
+      -0.034,
+      0.035
+     ]
+    },
+    "triangles": [
+     3065,
+     1226,
+     367
+    ]
+   }
   },
   "2008-bmw-sauber": {
    "status": "measured",
@@ -1643,7 +3927,50 @@
    "rimM": [
     0.317,
     0.183
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0012,
+     0.5125,
+     -2.097
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0031,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0031
+    ],
+    "rimM": [
+     0.317,
+     0.183
+    ],
+    "extentM": {
+     "side": [
+      -0.159,
+      0.159
+     ],
+     "up": [
+      -0.098,
+      0.086
+     ],
+     "normal": [
+      -0.038,
+      0.023
+     ]
+    },
+    "triangles": [
+     5856,
+     2342,
+     702
+    ]
+   }
   },
   "2008-ferrari": {
    "status": "measured",
@@ -1672,7 +3999,50 @@
    "rimM": [
     0.288,
     0.2
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5211,
+     -2.0917
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0012,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0012
+    ],
+    "rimM": [
+     0.288,
+     0.2
+    ],
+    "extentM": {
+     "side": [
+      -0.144,
+      0.144
+     ],
+     "up": [
+      -0.101,
+      0.098
+     ],
+     "normal": [
+      -0.028,
+      0.023
+     ]
+    },
+    "triangles": [
+     3044,
+     1217,
+     365
+    ]
+   }
   },
   "2008-force-india": {
    "status": "measured",
@@ -1701,7 +4071,50 @@
    "rimM": [
     0.274,
     0.151
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5583,
+     -2.1981
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0066,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0066
+    ],
+    "rimM": [
+     0.274,
+     0.151
+    ],
+    "extentM": {
+     "side": [
+      -0.137,
+      0.137
+     ],
+     "up": [
+      -0.077,
+      0.074
+     ],
+     "normal": [
+      -0.017,
+      0.014
+     ]
+    },
+    "triangles": [
+     2868,
+     1146,
+     343
+    ]
+   }
   },
   "2008-honda": {
    "status": "measured",
@@ -1730,7 +4143,50 @@
    "rimM": [
     0.276,
     0.175
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5635,
+     -2.1416
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.0123,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     0.0123
+    ],
+    "rimM": [
+     0.276,
+     0.175
+    ],
+    "extentM": {
+     "side": [
+      -0.138,
+      0.138
+     ],
+     "up": [
+      -0.085,
+      0.09
+     ],
+     "normal": [
+      -0.025,
+      0.022
+     ]
+    },
+    "triangles": [
+     4617,
+     1846,
+     553
+    ]
+   }
   },
   "2008-mclaren": {
    "status": "measured",
@@ -1759,7 +4215,50 @@
    "rimM": [
     0.262,
     0.145
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0002,
+     0.5777,
+     -2.1121
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0215,
+     0.9998
+    ],
+    "up": [
+     0.0,
+     0.9998,
+     0.0215
+    ],
+    "rimM": [
+     0.262,
+     0.145
+    ],
+    "extentM": {
+     "side": [
+      -0.131,
+      0.131
+     ],
+     "up": [
+      -0.071,
+      0.074
+     ],
+     "normal": [
+      0.031,
+      0.069
+     ]
+    },
+    "triangles": [
+     2990,
+     1196,
+     358
+    ]
+   }
   },
   "2008-red-bull": {
    "status": "measured",
@@ -1788,7 +4287,50 @@
    "rimM": [
     0.303,
     0.176
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5538,
+     -2.1278
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0029,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0029
+    ],
+    "rimM": [
+     0.303,
+     0.176
+    ],
+    "extentM": {
+     "side": [
+      -0.152,
+      0.152
+     ],
+     "up": [
+      -0.091,
+      0.085
+     ],
+     "normal": [
+      0.016,
+      0.053
+     ]
+    },
+    "triangles": [
+     1908,
+     763,
+     227
+    ]
+   }
   },
   "2008-renault": {
    "status": "measured",
@@ -1817,7 +4359,50 @@
    "rimM": [
     0.293,
     0.221
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5656,
+     -2.1958
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0315,
+     0.9995
+    ],
+    "up": [
+     0.0,
+     0.9995,
+     -0.0315
+    ],
+    "rimM": [
+     0.293,
+     0.221
+    ],
+    "extentM": {
+     "side": [
+      -0.146,
+      0.146
+     ],
+     "up": [
+      -0.111,
+      0.109
+     ],
+     "normal": [
+      -0.025,
+      0.021
+     ]
+    },
+    "triangles": [
+     3842,
+     1536,
+     460
+    ]
+   }
   },
   "2008-super-aguri": {
    "status": "measured",
@@ -1846,7 +4431,50 @@
    "rimM": [
     0.273,
     0.175
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5761,
+     -2.1674
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0013,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0013
+    ],
+    "rimM": [
+     0.273,
+     0.175
+    ],
+    "extentM": {
+     "side": [
+      -0.137,
+      0.137
+     ],
+     "up": [
+      -0.088,
+      0.087
+     ],
+     "normal": [
+      -0.043,
+      0.024
+     ]
+    },
+    "triangles": [
+     2236,
+     894,
+     268
+    ]
+   }
   },
   "2008-toro-rosso": {
    "status": "measured",
@@ -1875,7 +4503,50 @@
    "rimM": [
     0.314,
     0.203
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5453,
+     -2.0961
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0158,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     -0.0158
+    ],
+    "rimM": [
+     0.314,
+     0.203
+    ],
+    "extentM": {
+     "side": [
+      -0.157,
+      0.157
+     ],
+     "up": [
+      -0.102,
+      0.101
+     ],
+     "normal": [
+      -0.03,
+      0.023
+     ]
+    },
+    "triangles": [
+     4772,
+     1907,
+     572
+    ]
+   }
   },
   "2008-williams": {
    "status": "measured",
@@ -1904,7 +4575,50 @@
    "rimM": [
     0.274,
     0.165
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.555,
+     -2.0789
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.0024,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0024
+    ],
+    "rimM": [
+     0.274,
+     0.165
+    ],
+    "extentM": {
+     "side": [
+      -0.137,
+      0.137
+     ],
+     "up": [
+      -0.086,
+      0.079
+     ],
+     "normal": [
+      -0.017,
+      0.017
+     ]
+    },
+    "triangles": [
+     2515,
+     1006,
+     301
+    ]
+   }
   },
   "2009-bmw-sauber": {
    "status": "measured",
@@ -1937,7 +4651,50 @@
    "lcdM": [
     0.098,
     0.019
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5318,
+     -2.2335
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0012,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0012
+    ],
+    "rimM": [
+     0.284,
+     0.173
+    ],
+    "extentM": {
+     "side": [
+      -0.142,
+      0.142
+     ],
+     "up": [
+      -0.087,
+      0.086
+     ],
+     "normal": [
+      -0.043,
+      0.032
+     ]
+    },
+    "triangles": [
+     25510,
+     9276,
+     2782
+    ]
+   }
   },
   "2009-brawn": {
    "status": "measured",
@@ -1966,7 +4723,50 @@
    "rimM": [
     0.31,
     0.204
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5469,
+     -2.0811
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0013,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0013
+    ],
+    "rimM": [
+     0.31,
+     0.204
+    ],
+    "extentM": {
+     "side": [
+      -0.155,
+      0.155
+     ],
+     "up": [
+      -0.102,
+      0.102
+     ],
+     "normal": [
+      -0.05,
+      0.032
+     ]
+    },
+    "triangles": [
+     4842,
+     1936,
+     580
+    ]
+   }
   },
   "2009-ferrari": {
    "status": "measured",
@@ -1999,7 +4799,50 @@
    "lcdM": [
     0.132,
     0.031
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5001,
+     -2.1477
+    ],
+    "pivotShiftM": -0.0004,
+    "axis": [
+     0.0,
+     -0.0055,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0055
+    ],
+    "rimM": [
+     0.281,
+     0.198
+    ],
+    "extentM": {
+     "side": [
+      -0.14,
+      0.14
+     ],
+     "up": [
+      -0.095,
+      0.102
+     ],
+     "normal": [
+      -0.062,
+      0.043
+     ]
+    },
+    "triangles": [
+     31087,
+     12434,
+     3730
+    ]
+   }
   },
   "2009-renault": {
    "status": "measured",
@@ -2032,7 +4875,50 @@
    "lcdM": [
     0.106,
     0.022
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5349,
+     -2.2355
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.001,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.001
+    ],
+    "rimM": [
+     0.285,
+     0.203
+    ],
+    "extentM": {
+     "side": [
+      -0.142,
+      0.142
+     ],
+     "up": [
+      -0.105,
+      0.098
+     ],
+     "normal": [
+      -0.063,
+      0.037
+     ]
+    },
+    "triangles": [
+     48065,
+     19225,
+     5766
+    ]
+   }
   },
   "2009-toro-rosso": {
    "status": "measured",
@@ -2065,7 +4951,50 @@
    "lcdM": [
     0.106,
     0.02
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5391,
+     -2.2527
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0029,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0029
+    ],
+    "rimM": [
+     0.295,
+     0.196
+    ],
+    "extentM": {
+     "side": [
+      -0.148,
+      0.148
+     ],
+     "up": [
+      -0.099,
+      0.097
+     ],
+     "normal": [
+      -0.044,
+      0.034
+     ]
+    },
+    "triangles": [
+     31103,
+     12441,
+     3732
+    ]
+   }
   },
   "2010-ferrari": {
    "status": "measured",
@@ -2094,7 +5023,50 @@
    "rimM": [
     0.267,
     0.164
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.008,
+     0.5534,
+     -2.4006
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0014,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0014
+    ],
+    "rimM": [
+     0.267,
+     0.164
+    ],
+    "extentM": {
+     "side": [
+      -0.134,
+      0.134
+     ],
+     "up": [
+      -0.084,
+      0.08
+     ],
+     "normal": [
+      -0.057,
+      0.03
+     ]
+    },
+    "triangles": [
+     4846,
+     1938,
+     581
+    ]
+   }
   },
   "2010-force-india": {
    "status": "measured",
@@ -2123,7 +5095,50 @@
    "rimM": [
     0.267,
     0.164
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0128,
+     0.5293,
+     -2.4001
+    ],
+    "pivotShiftM": -0.0001,
+    "axis": [
+     0.0,
+     -0.0002,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0002
+    ],
+    "rimM": [
+     0.267,
+     0.164
+    ],
+    "extentM": {
+     "side": [
+      -0.134,
+      0.134
+     ],
+     "up": [
+      -0.084,
+      0.08
+     ],
+     "normal": [
+      -0.073,
+      0.028
+     ]
+    },
+    "triangles": [
+     4710,
+     1884,
+     565
+    ]
+   }
   },
   "2010-hrt": {
    "status": "measured",
@@ -2152,7 +5167,50 @@
    "rimM": [
     0.267,
     0.164
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0022,
+     0.5683,
+     -2.2366
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0067,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0067
+    ],
+    "rimM": [
+     0.267,
+     0.164
+    ],
+    "extentM": {
+     "side": [
+      -0.134,
+      0.134
+     ],
+     "up": [
+      -0.084,
+      0.08
+     ],
+     "normal": [
+      -0.06,
+      0.027
+     ]
+    },
+    "triangles": [
+     4695,
+     1878,
+     563
+    ]
+   }
   },
   "2010-lotus-racing": {
    "status": "measured",
@@ -2181,7 +5239,50 @@
    "rimM": [
     0.267,
     0.164
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0154,
+     0.5194,
+     -2.4006
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0021,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0021
+    ],
+    "rimM": [
+     0.267,
+     0.164
+    ],
+    "extentM": {
+     "side": [
+      -0.134,
+      0.134
+     ],
+     "up": [
+      -0.084,
+      0.08
+     ],
+     "normal": [
+      -0.073,
+      0.031
+     ]
+    },
+    "triangles": [
+     4782,
+     1912,
+     573
+    ]
+   }
   },
   "2010-mclaren": {
    "status": "measured",
@@ -2210,7 +5311,50 @@
    "rimM": [
     0.312,
     0.184
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0207,
+     0.5463,
+     -2.4051
+    ],
+    "pivotShiftM": -0.0007,
+    "axis": [
+     0.0,
+     0.002,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.002
+    ],
+    "rimM": [
+     0.312,
+     0.184
+    ],
+    "extentM": {
+     "side": [
+      -0.134,
+      0.134
+     ],
+     "up": [
+      -0.091,
+      0.072
+     ],
+     "normal": [
+      -0.068,
+      0.033
+     ]
+    },
+    "triangles": [
+     4735,
+     1894,
+     568
+    ]
+   }
   },
   "2010-mercedes": {
    "status": "measured",
@@ -2239,7 +5383,50 @@
    "rimM": [
     0.267,
     0.164
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0023,
+     0.5383,
+     -2.2366
+    ],
+    "pivotShiftM": -0.0054,
+    "axis": [
+     0.0,
+     0.0066,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0066
+    ],
+    "rimM": [
+     0.267,
+     0.164
+    ],
+    "extentM": {
+     "side": [
+      -0.128,
+      0.139
+     ],
+     "up": [
+      -0.084,
+      0.08
+     ],
+     "normal": [
+      -0.06,
+      0.027
+     ]
+    },
+    "triangles": [
+     4695,
+     1877,
+     563
+    ]
+   }
   },
   "2010-red-bull": {
    "status": "measured",
@@ -2268,7 +5455,50 @@
    "rimM": [
     0.267,
     0.164
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0147,
+     0.5233,
+     -2.4001
+    ],
+    "pivotShiftM": -0.0001,
+    "axis": [
+     0.0,
+     0.0017,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0017
+    ],
+    "rimM": [
+     0.267,
+     0.164
+    ],
+    "extentM": {
+     "side": [
+      -0.134,
+      0.134
+     ],
+     "up": [
+      -0.084,
+      0.08
+     ],
+     "normal": [
+      -0.073,
+      0.028
+     ]
+    },
+    "triangles": [
+     4736,
+     1894,
+     568
+    ]
+   }
   },
   "2010-renault": {
    "status": "measured",
@@ -2297,7 +5527,50 @@
    "rimM": [
     0.267,
     0.164
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0208,
+     0.5305,
+     -2.4001
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0018,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0018
+    ],
+    "rimM": [
+     0.267,
+     0.164
+    ],
+    "extentM": {
+     "side": [
+      -0.134,
+      0.134
+     ],
+     "up": [
+      -0.084,
+      0.08
+     ],
+     "normal": [
+      -0.073,
+      0.028
+     ]
+    },
+    "triangles": [
+     4736,
+     1893,
+     567
+    ]
+   }
   },
   "2010-sauber": {
    "status": "measured",
@@ -2326,7 +5599,50 @@
    "rimM": [
     0.267,
     0.164
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0127,
+     0.5885,
+     -2.4001
+    ],
+    "pivotShiftM": 0.0001,
+    "axis": [
+     0.0,
+     0.0014,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0014
+    ],
+    "rimM": [
+     0.267,
+     0.164
+    ],
+    "extentM": {
+     "side": [
+      -0.134,
+      0.134
+     ],
+     "up": [
+      -0.084,
+      0.08
+     ],
+     "normal": [
+      -0.073,
+      0.028
+     ]
+    },
+    "triangles": [
+     4736,
+     1893,
+     567
+    ]
+   }
   },
   "2010-toro-rosso": {
    "status": "measured",
@@ -2355,7 +5671,50 @@
    "rimM": [
     0.267,
     0.164
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.015,
+     0.5716,
+     -2.4001
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0017,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0017
+    ],
+    "rimM": [
+     0.267,
+     0.164
+    ],
+    "extentM": {
+     "side": [
+      -0.134,
+      0.134
+     ],
+     "up": [
+      -0.084,
+      0.08
+     ],
+     "normal": [
+      -0.073,
+      0.028
+     ]
+    },
+    "triangles": [
+     4736,
+     1894,
+     567
+    ]
+   }
   },
   "2010-virgin": {
    "status": "measured",
@@ -2384,7 +5743,50 @@
    "rimM": [
     0.267,
     0.164
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0016,
+     0.5195,
+     -2.2356
+    ],
+    "pivotShiftM": -0.0054,
+    "axis": [
+     0.0,
+     0.0074,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0074
+    ],
+    "rimM": [
+     0.267,
+     0.164
+    ],
+    "extentM": {
+     "side": [
+      -0.128,
+      0.139
+     ],
+     "up": [
+      -0.084,
+      0.08
+     ],
+     "normal": [
+      -0.06,
+      0.028
+     ]
+    },
+    "triangles": [
+     4686,
+     1874,
+     561
+    ]
+   }
   },
   "2010-williams": {
    "status": "measured",
@@ -2413,7 +5815,50 @@
    "rimM": [
     0.267,
     0.164
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0202,
+     0.568,
+     -2.4007
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0001,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0001
+    ],
+    "rimM": [
+     0.267,
+     0.164
+    ],
+    "extentM": {
+     "side": [
+      -0.134,
+      0.134
+     ],
+     "up": [
+      -0.084,
+      0.08
+     ],
+     "normal": [
+      -0.073,
+      0.03
+     ]
+    },
+    "triangles": [
+     4783,
+     1913,
+     573
+    ]
+   }
   },
   "2011-ferrari": {
    "status": "measured",
@@ -2442,7 +5887,50 @@
    "rimM": [
     0.278,
     0.18
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.6286,
+     -2.4272
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0082,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0082
+    ],
+    "rimM": [
+     0.278,
+     0.18
+    ],
+    "extentM": {
+     "side": [
+      -0.139,
+      0.139
+     ],
+     "up": [
+      -0.09,
+      0.09
+     ],
+     "normal": [
+      -0.068,
+      0.026
+     ]
+    },
+    "triangles": [
+     5092,
+     2036,
+     610
+    ]
+   }
   },
   "2011-force-india": {
    "status": "measured",
@@ -2471,7 +5959,50 @@
    "rimM": [
     0.313,
     0.208
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0003,
+     0.5994,
+     -2.4538
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0106,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     0.0106
+    ],
+    "rimM": [
+     0.313,
+     0.208
+    ],
+    "extentM": {
+     "side": [
+      -0.156,
+      0.156
+     ],
+     "up": [
+      -0.108,
+      0.1
+     ],
+     "normal": [
+      -0.047,
+      0.037
+     ]
+    },
+    "triangles": [
+     5044,
+     2017,
+     605
+    ]
+   }
   },
   "2011-hrt": {
    "status": "measured",
@@ -2500,7 +6031,50 @@
    "rimM": [
     0.288,
     0.176
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5547,
+     -2.2314
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.002,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.002
+    ],
+    "rimM": [
+     0.288,
+     0.176
+    ],
+    "extentM": {
+     "side": [
+      -0.144,
+      0.144
+     ],
+     "up": [
+      -0.094,
+      0.082
+     ],
+     "normal": [
+      -0.021,
+      0.022
+     ]
+    },
+    "triangles": [
+     5073,
+     2028,
+     608
+    ]
+   }
   },
   "2011-lotus-racing": {
    "status": "measured",
@@ -2529,7 +6103,50 @@
    "rimM": [
     0.276,
     0.171
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0001,
+     0.6213,
+     -2.4071
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0011,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0011
+    ],
+    "rimM": [
+     0.276,
+     0.171
+    ],
+    "extentM": {
+     "side": [
+      -0.138,
+      0.138
+     ],
+     "up": [
+      -0.089,
+      0.083
+     ],
+     "normal": [
+      -0.064,
+      0.025
+     ]
+    },
+    "triangles": [
+     5211,
+     2084,
+     625
+    ]
+   }
   },
   "2011-mclaren": {
    "status": "measured",
@@ -2558,7 +6175,50 @@
    "rimM": [
     0.304,
     0.18
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5752,
+     -2.4569
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.0011,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0011
+    ],
+    "rimM": [
+     0.304,
+     0.18
+    ],
+    "extentM": {
+     "side": [
+      -0.152,
+      0.152
+     ],
+     "up": [
+      -0.093,
+      0.087
+     ],
+     "normal": [
+      -0.059,
+      0.04
+     ]
+    },
+    "triangles": [
+     5012,
+     2004,
+     601
+    ]
+   }
   },
   "2011-mercedes": {
    "status": "measured",
@@ -2587,7 +6247,50 @@
    "rimM": [
     0.274,
     0.181
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0009,
+     0.5387,
+     -2.1997
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0075,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0075
+    ],
+    "rimM": [
+     0.274,
+     0.181
+    ],
+    "extentM": {
+     "side": [
+      -0.137,
+      0.137
+     ],
+     "up": [
+      -0.09,
+      0.091
+     ],
+     "normal": [
+      -0.029,
+      0.03
+     ]
+    },
+    "triangles": [
+     5051,
+     2020,
+     606
+    ]
+   }
   },
   "2011-red-bull": {
    "status": "measured",
@@ -2616,7 +6319,50 @@
    "rimM": [
     0.281,
     0.175
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0021,
+     0.6022,
+     -2.4581
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.007,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.007
+    ],
+    "rimM": [
+     0.281,
+     0.175
+    ],
+    "extentM": {
+     "side": [
+      -0.141,
+      0.141
+     ],
+     "up": [
+      -0.087,
+      0.083
+     ],
+     "normal": [
+      -0.015,
+      0.053
+     ]
+    },
+    "triangles": [
+     12976,
+     5189,
+     1556
+    ]
+   }
   },
   "2011-renault": {
    "status": "measured",
@@ -2645,7 +6391,50 @@
    "rimM": [
     0.265,
     0.165
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5614,
+     -2.3692
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.0032,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0032
+    ],
+    "rimM": [
+     0.265,
+     0.165
+    ],
+    "extentM": {
+     "side": [
+      -0.133,
+      0.133
+     ],
+     "up": [
+      -0.084,
+      0.081
+     ],
+     "normal": [
+      -0.065,
+      0.024
+     ]
+    },
+    "triangles": [
+     5005,
+     2002,
+     600
+    ]
+   }
   },
   "2011-sauber": {
    "status": "measured",
@@ -2674,7 +6463,50 @@
    "rimM": [
     0.286,
     0.184
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0002,
+     0.5758,
+     -2.3434
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0198,
+     0.9998
+    ],
+    "up": [
+     0.0,
+     0.9998,
+     -0.0198
+    ],
+    "rimM": [
+     0.286,
+     0.184
+    ],
+    "extentM": {
+     "side": [
+      -0.143,
+      0.143
+     ],
+     "up": [
+      -0.097,
+      0.087
+     ],
+     "normal": [
+      -0.036,
+      0.038
+     ]
+    },
+    "triangles": [
+     5174,
+     2069,
+     620
+    ]
+   }
   },
   "2011-toro-rosso": {
    "status": "measured",
@@ -2703,7 +6535,50 @@
    "rimM": [
     0.253,
     0.157
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.6105,
+     -2.4126
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0156,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     -0.0156
+    ],
+    "rimM": [
+     0.253,
+     0.157
+    ],
+    "extentM": {
+     "side": [
+      -0.126,
+      0.126
+     ],
+     "up": [
+      -0.087,
+      0.07
+     ],
+     "normal": [
+      -0.044,
+      0.024
+     ]
+    },
+    "triangles": [
+     4540,
+     1816,
+     544
+    ]
+   }
   },
   "2012-caterham": {
    "status": "measured",
@@ -2736,7 +6611,50 @@
    "lcdM": [
     0.097,
     0.026
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0001,
+     0.5899,
+     -2.4788
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0007,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0007
+    ],
+    "rimM": [
+     0.276,
+     0.171
+    ],
+    "extentM": {
+     "side": [
+      -0.138,
+      0.138
+     ],
+     "up": [
+      -0.09,
+      0.082
+     ],
+     "normal": [
+      -0.064,
+      0.026
+     ]
+    },
+    "triangles": [
+     6656,
+     2662,
+     798
+    ]
+   }
   },
   "2012-ferrari": {
    "status": "measured",
@@ -2769,7 +6687,50 @@
    "lcdM": [
     0.097,
     0.026
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0001,
+     0.5949,
+     -2.4187
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0087,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0087
+    ],
+    "rimM": [
+     0.278,
+     0.18
+    ],
+    "extentM": {
+     "side": [
+      -0.139,
+      0.139
+     ],
+     "up": [
+      -0.09,
+      0.09
+     ],
+     "normal": [
+      -0.067,
+      0.025
+     ]
+    },
+    "triangles": [
+     6453,
+     2581,
+     774
+    ]
+   }
   },
   "2012-force-india": {
    "status": "measured",
@@ -2802,7 +6763,50 @@
    "lcdM": [
     0.104,
     0.028
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0003,
+     0.5758,
+     -2.4507
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0104,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     0.0104
+    ],
+    "rimM": [
+     0.313,
+     0.208
+    ],
+    "extentM": {
+     "side": [
+      -0.156,
+      0.156
+     ],
+     "up": [
+      -0.108,
+      0.1
+     ],
+     "normal": [
+      -0.065,
+      0.036
+     ]
+    },
+    "triangles": [
+     7231,
+     2892,
+     867
+    ]
+   }
   },
   "2012-hrt": {
    "status": "measured",
@@ -2835,7 +6839,50 @@
    "lcdM": [
     0.097,
     0.026
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5515,
+     -2.4329
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.0017,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0017
+    ],
+    "rimM": [
+     0.288,
+     0.176
+    ],
+    "extentM": {
+     "side": [
+      -0.144,
+      0.144
+     ],
+     "up": [
+      -0.094,
+      0.082
+     ],
+     "normal": [
+      -0.063,
+      0.021
+     ]
+    },
+    "triangles": [
+     6462,
+     2584,
+     775
+    ]
+   }
   },
   "2012-lotus-f1": {
    "status": "measured",
@@ -2868,7 +6915,50 @@
    "lcdM": [
     0.097,
     0.026
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0024,
+     0.5685,
+     -2.3371
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.003,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.003
+    ],
+    "rimM": [
+     0.265,
+     0.165
+    ],
+    "extentM": {
+     "side": [
+      -0.133,
+      0.133
+     ],
+     "up": [
+      -0.085,
+      0.08
+     ],
+     "normal": [
+      -0.065,
+      0.022
+     ]
+    },
+    "triangles": [
+     6403,
+     2561,
+     768
+    ]
+   }
   },
   "2012-marussia": {
    "status": "measured",
@@ -2901,7 +6991,50 @@
    "lcdM": [
     0.097,
     0.026
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5564,
+     -2.4236
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0201,
+     0.9998
+    ],
+    "up": [
+     0.0,
+     0.9998,
+     -0.0201
+    ],
+    "rimM": [
+     0.268,
+     0.161
+    ],
+    "extentM": {
+     "side": [
+      -0.134,
+      0.134
+     ],
+     "up": [
+      -0.082,
+      0.079
+     ],
+     "normal": [
+      -0.011,
+      0.049
+     ]
+    },
+    "triangles": [
+     5156,
+     2062,
+     618
+    ]
+   }
   },
   "2012-mclaren": {
    "status": "measured",
@@ -2934,7 +7067,50 @@
    "lcdM": [
     0.097,
     0.026
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5887,
+     -2.5034
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0026,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0026
+    ],
+    "rimM": [
+     0.304,
+     0.179
+    ],
+    "extentM": {
+     "side": [
+      -0.152,
+      0.152
+     ],
+     "up": [
+      -0.093,
+      0.087
+     ],
+     "normal": [
+      -0.074,
+      0.027
+     ]
+    },
+    "triangles": [
+     6349,
+     2539,
+     761
+    ]
+   }
   },
   "2012-mercedes": {
    "status": "measured",
@@ -2967,7 +7143,50 @@
    "lcdM": [
     0.098,
     0.026
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5341,
+     -2.4213
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.0073,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0073
+    ],
+    "rimM": [
+     0.274,
+     0.181
+    ],
+    "extentM": {
+     "side": [
+      -0.137,
+      0.137
+     ],
+     "up": [
+      -0.09,
+      0.091
+     ],
+     "normal": [
+      -0.061,
+      0.026
+     ]
+    },
+    "triangles": [
+     7860,
+     3144,
+     943
+    ]
+   }
   },
   "2012-red-bull": {
    "status": "measured",
@@ -2996,7 +7215,50 @@
    "rimM": [
     0.267,
     0.174
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5661,
+     -2.4546
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0172,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     -0.0172
+    ],
+    "rimM": [
+     0.267,
+     0.174
+    ],
+    "extentM": {
+     "side": [
+      -0.133,
+      0.133
+     ],
+     "up": [
+      -0.093,
+      0.073
+     ],
+     "normal": [
+      -0.05,
+      0.02
+     ]
+    },
+    "triangles": [
+     5903,
+     2361,
+     708
+    ]
+   }
   },
   "2012-sauber": {
    "status": "measured",
@@ -3029,7 +7291,50 @@
    "lcdM": [
     0.097,
     0.026
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5675,
+     -2.3479
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0204,
+     0.9998
+    ],
+    "up": [
+     0.0,
+     0.9998,
+     -0.0204
+    ],
+    "rimM": [
+     0.286,
+     0.184
+    ],
+    "extentM": {
+     "side": [
+      -0.143,
+      0.143
+     ],
+     "up": [
+      -0.096,
+      0.087
+     ],
+     "normal": [
+      -0.061,
+      0.031
+     ]
+    },
+    "triangles": [
+     6538,
+     2615,
+     784
+    ]
+   }
   },
   "2012-toro-rosso": {
    "status": "measured",
@@ -3058,7 +7363,50 @@
    "rimM": [
     0.253,
     0.157
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.577,
+     -2.4427
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0177,
+     0.9998
+    ],
+    "up": [
+     0.0,
+     0.9998,
+     -0.0177
+    ],
+    "rimM": [
+     0.253,
+     0.157
+    ],
+    "extentM": {
+     "side": [
+      -0.126,
+      0.126
+     ],
+     "up": [
+      -0.087,
+      0.07
+     ],
+     "normal": [
+      -0.047,
+      0.02
+     ]
+    },
+    "triangles": [
+     5812,
+     2324,
+     697
+    ]
+   }
   },
   "2012-williams": {
    "status": "measured",
@@ -3091,7 +7439,50 @@
    "lcdM": [
     0.098,
     0.026
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5687,
+     -2.4309
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.0101,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     0.0101
+    ],
+    "rimM": [
+     0.294,
+     0.163
+    ],
+    "extentM": {
+     "side": [
+      -0.147,
+      0.147
+     ],
+     "up": [
+      -0.083,
+      0.08
+     ],
+     "normal": [
+      -0.075,
+      0.024
+     ]
+    },
+    "triangles": [
+     6325,
+     2530,
+     759
+    ]
+   }
   },
   "2013-caterham": {
    "status": "measured",
@@ -3120,7 +7511,50 @@
    "rimM": [
     0.32,
     0.176
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0234,
+     0.5288,
+     -2.3299
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0023,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0023
+    ],
+    "rimM": [
+     0.32,
+     0.176
+    ],
+    "extentM": {
+     "side": [
+      -0.16,
+      0.16
+     ],
+     "up": [
+      -0.088,
+      0.089
+     ],
+     "normal": [
+      -0.015,
+      0.048
+     ]
+    },
+    "triangles": [
+     2494,
+     997,
+     299
+    ]
+   }
   },
   "2013-ferrari": {
    "status": "measured",
@@ -3149,7 +7583,50 @@
    "rimM": [
     0.318,
     0.176
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5542,
+     -2.1562
+    ],
+    "pivotShiftM": 0.0001,
+    "axis": [
+     0.0,
+     0.0027,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0027
+    ],
+    "rimM": [
+     0.318,
+     0.176
+    ],
+    "extentM": {
+     "side": [
+      -0.159,
+      0.159
+     ],
+     "up": [
+      -0.088,
+      0.088
+     ],
+     "normal": [
+      -0.015,
+      0.048
+     ]
+    },
+    "triangles": [
+     2490,
+     996,
+     298
+    ]
+   }
   },
   "2013-force-india": {
    "status": "measured",
@@ -3178,7 +7655,50 @@
    "rimM": [
     0.32,
     0.176
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0222,
+     0.5069,
+     -2.3119
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0024,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0024
+    ],
+    "rimM": [
+     0.32,
+     0.176
+    ],
+    "extentM": {
+     "side": [
+      -0.16,
+      0.16
+     ],
+     "up": [
+      -0.088,
+      0.089
+     ],
+     "normal": [
+      -0.015,
+      0.048
+     ]
+    },
+    "triangles": [
+     2493,
+     997,
+     299
+    ]
+   }
   },
   "2013-lotus-f1": {
    "status": "measured",
@@ -3207,7 +7727,50 @@
    "rimM": [
     0.318,
     0.176
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0048,
+     0.5057,
+     -2.3093
+    ],
+    "pivotShiftM": -0.0001,
+    "axis": [
+     0.0,
+     0.0032,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0032
+    ],
+    "rimM": [
+     0.318,
+     0.176
+    ],
+    "extentM": {
+     "side": [
+      -0.159,
+      0.159
+     ],
+     "up": [
+      -0.088,
+      0.088
+     ],
+     "normal": [
+      -0.015,
+      0.048
+     ]
+    },
+    "triangles": [
+     2490,
+     996,
+     298
+    ]
+   }
   },
   "2013-marussia": {
    "status": "measured",
@@ -3236,7 +7799,50 @@
    "rimM": [
     0.318,
     0.176
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0151,
+     0.5212,
+     -2.3518
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.003,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.003
+    ],
+    "rimM": [
+     0.318,
+     0.176
+    ],
+    "extentM": {
+     "side": [
+      -0.159,
+      0.159
+     ],
+     "up": [
+      -0.088,
+      0.088
+     ],
+     "normal": [
+      -0.015,
+      0.048
+     ]
+    },
+    "triangles": [
+     2490,
+     995,
+     298
+    ]
+   }
   },
   "2013-mclaren": {
    "status": "measured",
@@ -3265,7 +7871,50 @@
    "rimM": [
     0.318,
     0.176
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0048,
+     0.5432,
+     -2.1362
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0027,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0027
+    ],
+    "rimM": [
+     0.318,
+     0.176
+    ],
+    "extentM": {
+     "side": [
+      -0.159,
+      0.159
+     ],
+     "up": [
+      -0.088,
+      0.088
+     ],
+     "normal": [
+      -0.015,
+      0.048
+     ]
+    },
+    "triangles": [
+     2486,
+     994,
+     298
+    ]
+   }
   },
   "2013-mercedes": {
    "status": "measured",
@@ -3294,7 +7943,50 @@
    "rimM": [
     0.313,
     0.174
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0304,
+     0.4795,
+     -2.25
+    ],
+    "pivotShiftM": 0.0001,
+    "axis": [
+     0.0,
+     0.0023,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0023
+    ],
+    "rimM": [
+     0.313,
+     0.174
+    ],
+    "extentM": {
+     "side": [
+      -0.157,
+      0.157
+     ],
+     "up": [
+      -0.087,
+      0.087
+     ],
+     "normal": [
+      -0.015,
+      0.047
+     ]
+    },
+    "triangles": [
+     2486,
+     994,
+     298
+    ]
+   }
   },
   "2013-red-bull": {
    "status": "measured",
@@ -3323,7 +8015,50 @@
    "rimM": [
     0.313,
     0.173
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0106,
+     0.5345,
+     -2.2586
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0029,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0029
+    ],
+    "rimM": [
+     0.313,
+     0.173
+    ],
+    "extentM": {
+     "side": [
+      -0.157,
+      0.157
+     ],
+     "up": [
+      -0.086,
+      0.087
+     ],
+     "normal": [
+      -0.015,
+      0.047
+     ]
+    },
+    "triangles": [
+     2487,
+     994,
+     298
+    ]
+   }
   },
   "2013-sauber": {
    "status": "measured",
@@ -3352,7 +8087,50 @@
    "rimM": [
     0.316,
     0.175
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0257,
+     0.4958,
+     -2.3573
+    ],
+    "pivotShiftM": -0.0001,
+    "axis": [
+     0.0,
+     0.0034,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0034
+    ],
+    "rimM": [
+     0.316,
+     0.175
+    ],
+    "extentM": {
+     "side": [
+      -0.158,
+      0.158
+     ],
+     "up": [
+      -0.087,
+      0.088
+     ],
+     "normal": [
+      -0.015,
+      0.047
+     ]
+    },
+    "triangles": [
+     2489,
+     995,
+     298
+    ]
+   }
   },
   "2013-toro-rosso": {
    "status": "measured",
@@ -3381,7 +8159,50 @@
    "rimM": [
     0.318,
     0.176
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0234,
+     0.5168,
+     -2.3061
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0035,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0035
+    ],
+    "rimM": [
+     0.318,
+     0.176
+    ],
+    "extentM": {
+     "side": [
+      -0.159,
+      0.159
+     ],
+     "up": [
+      -0.088,
+      0.088
+     ],
+     "normal": [
+      -0.015,
+      0.048
+     ]
+    },
+    "triangles": [
+     2488,
+     995,
+     298
+    ]
+   }
   },
   "2013-williams": {
    "status": "measured",
@@ -3410,7 +8231,50 @@
    "rimM": [
     0.318,
     0.176
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0211,
+     0.5233,
+     -2.3091
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0034,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0034
+    ],
+    "rimM": [
+     0.318,
+     0.176
+    ],
+    "extentM": {
+     "side": [
+      -0.159,
+      0.159
+     ],
+     "up": [
+      -0.088,
+      0.088
+     ],
+     "normal": [
+      -0.015,
+      0.048
+     ]
+    },
+    "triangles": [
+     2489,
+     995,
+     298
+    ]
+   }
   },
   "2014-caterham": {
    "status": "measured",
@@ -3439,7 +8303,50 @@
    "rimM": [
     0.276,
     0.172
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0016,
+     0.5646,
+     -2.5596
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0007,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0007
+    ],
+    "rimM": [
+     0.276,
+     0.172
+    ],
+    "extentM": {
+     "side": [
+      -0.138,
+      0.138
+     ],
+     "up": [
+      -0.091,
+      0.081
+     ],
+     "normal": [
+      -0.065,
+      0.026
+     ]
+    },
+    "triangles": [
+     5713,
+     2285,
+     684
+    ]
+   }
   },
   "2014-ferrari": {
    "status": "measured",
@@ -3468,7 +8375,50 @@
    "rimM": [
     0.277,
     0.178
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0009,
+     0.5752,
+     -2.4103
+    ],
+    "pivotShiftM": 0.0009,
+    "axis": [
+     0.0,
+     0.0004,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0004
+    ],
+    "rimM": [
+     0.277,
+     0.178
+    ],
+    "extentM": {
+     "side": [
+      -0.139,
+      0.137
+     ],
+     "up": [
+      -0.092,
+      0.085
+     ],
+     "normal": [
+      -0.068,
+      0.023
+     ]
+    },
+    "triangles": [
+     8516,
+     3406,
+     1021
+    ]
+   }
   },
   "2014-force-india": {
    "status": "measured",
@@ -3497,7 +8447,50 @@
    "rimM": [
     0.285,
     0.19
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0135,
+     0.5955,
+     -2.467
+    ],
+    "pivotShiftM": 0.0118,
+    "axis": [
+     0.0,
+     -0.0097,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0097
+    ],
+    "rimM": [
+     0.285,
+     0.19
+    ],
+    "extentM": {
+     "side": [
+      -0.154,
+      0.13
+     ],
+     "up": [
+      -0.1,
+      0.09
+     ],
+     "normal": [
+      -0.043,
+      0.034
+     ]
+    },
+    "triangles": [
+     5388,
+     2155,
+     646
+    ]
+   }
   },
   "2014-lotus-f1": {
    "status": "measured",
@@ -3526,7 +8519,50 @@
    "rimM": [
     0.265,
     0.165
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5707,
+     -2.5643
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0025,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0025
+    ],
+    "rimM": [
+     0.265,
+     0.165
+    ],
+    "extentM": {
+     "side": [
+      -0.133,
+      0.133
+     ],
+     "up": [
+      -0.086,
+      0.079
+     ],
+     "normal": [
+      -0.068,
+      0.021
+     ]
+    },
+    "triangles": [
+     5439,
+     2175,
+     652
+    ]
+   }
   },
   "2014-marussia": {
    "status": "measured",
@@ -3555,7 +8591,50 @@
    "rimM": [
     0.272,
     0.175
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.004,
+     0.5762,
+     -2.6448
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0262,
+     0.9997
+    ],
+    "up": [
+     0.0,
+     0.9997,
+     -0.0262
+    ],
+    "rimM": [
+     0.272,
+     0.175
+    ],
+    "extentM": {
+     "side": [
+      -0.136,
+      0.136
+     ],
+     "up": [
+      -0.093,
+      0.082
+     ],
+     "normal": [
+      -0.033,
+      0.023
+     ]
+    },
+    "triangles": [
+     5140,
+     2056,
+     616
+    ]
+   }
   },
   "2014-mclaren": {
    "status": "measured",
@@ -3584,7 +8663,50 @@
    "rimM": [
     0.284,
     0.157
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0005,
+     0.6439,
+     -2.4355
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0041,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0041
+    ],
+    "rimM": [
+     0.284,
+     0.157
+    ],
+    "extentM": {
+     "side": [
+      -0.142,
+      0.142
+     ],
+     "up": [
+      -0.078,
+      0.079
+     ],
+     "normal": [
+      -0.038,
+      0.037
+     ]
+    },
+    "triangles": [
+     2578,
+     1031,
+     309
+    ]
+   }
   },
   "2014-mercedes": {
    "status": "measured",
@@ -3613,7 +8735,50 @@
    "rimM": [
     0.271,
     0.159
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.6354,
+     -2.386
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0078,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0078
+    ],
+    "rimM": [
+     0.271,
+     0.159
+    ],
+    "extentM": {
+     "side": [
+      -0.136,
+      0.136
+     ],
+     "up": [
+      -0.081,
+      0.078
+     ],
+     "normal": [
+      -0.037,
+      0.017
+     ]
+    },
+    "triangles": [
+     8498,
+     3399,
+     1019
+    ]
+   }
   },
   "2014-red-bull": {
    "status": "measured",
@@ -3642,7 +8807,50 @@
    "rimM": [
     0.267,
     0.166
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0006,
+     0.6572,
+     -2.311
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0098,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0098
+    ],
+    "rimM": [
+     0.267,
+     0.166
+    ],
+    "extentM": {
+     "side": [
+      -0.133,
+      0.133
+     ],
+     "up": [
+      -0.093,
+      0.073
+     ],
+     "normal": [
+      -0.07,
+      0.03
+     ]
+    },
+    "triangles": [
+     4996,
+     1998,
+     599
+    ]
+   }
   },
   "2014-sauber": {
    "status": "measured",
@@ -3671,7 +8879,50 @@
    "rimM": [
     0.276,
     0.172
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0001,
+     0.6581,
+     -2.4674
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0002,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0002
+    ],
+    "rimM": [
+     0.276,
+     0.172
+    ],
+    "extentM": {
+     "side": [
+      -0.138,
+      0.138
+     ],
+     "up": [
+      -0.091,
+      0.081
+     ],
+     "normal": [
+      -0.065,
+      0.024
+     ]
+    },
+    "triangles": [
+     5285,
+     2114,
+     634
+    ]
+   }
   },
   "2014-toro-rosso": {
    "status": "measured",
@@ -3700,7 +8951,50 @@
    "rimM": [
     0.27,
     0.165
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.559,
+     -2.5213
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0006,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0006
+    ],
+    "rimM": [
+     0.27,
+     0.165
+    ],
+    "extentM": {
+     "side": [
+      -0.135,
+      0.135
+     ],
+     "up": [
+      -0.085,
+      0.08
+     ],
+     "normal": [
+      -0.06,
+      0.028
+     ]
+    },
+    "triangles": [
+     4777,
+     1910,
+     572
+    ]
+   }
   },
   "2014-williams": {
    "status": "measured",
@@ -3729,7 +9023,50 @@
    "rimM": [
     0.253,
     0.157
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.5758,
+     -2.5283
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0114,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     -0.0114
+    ],
+    "rimM": [
+     0.253,
+     0.157
+    ],
+    "extentM": {
+     "side": [
+      -0.126,
+      0.126
+     ],
+     "up": [
+      -0.083,
+      0.074
+     ],
+     "normal": [
+      -0.055,
+      0.023
+     ]
+    },
+    "triangles": [
+     3801,
+     1520,
+     456
+    ]
+   }
   },
   "2016-mclaren": {
    "status": "measured",
@@ -3758,7 +9095,50 @@
    "rimM": [
     0.264,
     0.154
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.56,
+     -2.5715
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0041,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0041
+    ],
+    "rimM": [
+     0.264,
+     0.154
+    ],
+    "extentM": {
+     "side": [
+      -0.132,
+      0.132
+     ],
+     "up": [
+      -0.077,
+      0.077
+     ],
+     "normal": [
+      -0.025,
+      0.025
+     ]
+    },
+    "triangles": [
+     329,
+     131,
+     39
+    ]
+   }
   },
   "2016-red-bull": {
    "status": "measured",
@@ -3787,7 +9167,50 @@
    "rimM": [
     0.282,
     0.182
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5533,
+     -2.5979
+    ],
+    "pivotShiftM": 0.0001,
+    "axis": [
+     0.0,
+     -0.006,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.006
+    ],
+    "rimM": [
+     0.282,
+     0.182
+    ],
+    "extentM": {
+     "side": [
+      -0.141,
+      0.141
+     ],
+     "up": [
+      -0.098,
+      0.086
+     ],
+     "normal": [
+      -0.009,
+      0.071
+     ]
+    },
+    "triangles": [
+     20107,
+     8042,
+     2412
+    ]
+   }
   },
   "2018-ferrari": {
    "status": "measured",
@@ -3816,7 +9239,50 @@
    "rimM": [
     0.279,
     0.175
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.6034,
+     -2.6464
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.0417,
+     0.9991
+    ],
+    "up": [
+     0.0,
+     0.9991,
+     0.0417
+    ],
+    "rimM": [
+     0.279,
+     0.175
+    ],
+    "extentM": {
+     "side": [
+      -0.14,
+      0.14
+     ],
+     "up": [
+      -0.09,
+      0.091
+     ],
+     "normal": [
+      -0.02,
+      0.082
+     ]
+    },
+    "triangles": [
+     34973,
+     13988,
+     4196
+    ]
+   }
   },
   "2018-red-bull": {
    "status": "measured",
@@ -3845,26 +9311,69 @@
    "rimM": [
     0.281,
     0.205
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0007,
+     0.5911,
+     -2.4388
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0032,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0032
+    ],
+    "rimM": [
+     0.281,
+     0.205
+    ],
+    "extentM": {
+     "side": [
+      -0.141,
+      0.14
+     ],
+     "up": [
+      -0.106,
+      0.099
+     ],
+     "normal": [
+      -0.024,
+      0.066
+     ]
+    },
+    "triangles": [
+     14095,
+     5638,
+     1691
+    ]
+   }
   },
   "2018-renault": {
    "status": "measured",
    "method": "names",
    "confidence": "high",
    "centre": [
-    -0.0001,
-    0.6157,
-    -2.5725
+    -0.0,
+    0.6171,
+    -2.5721
    ],
    "normal": [
     0.0,
-    0.0325,
-    0.9995
+    0.0342,
+    0.9994
    ],
    "up": [
     0.0,
-    0.9995,
-    -0.0325
+    0.9994,
+    -0.0342
    ],
    "screen": [
     0.0004,
@@ -3878,7 +9387,50 @@
    "lcdM": [
     0.096,
     0.055
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.6171,
+     -2.5721
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0342,
+     0.9994
+    ],
+    "up": [
+     0.0,
+     0.9994,
+     -0.0342
+    ],
+    "rimM": [
+     0.282,
+     0.181
+    ],
+    "extentM": {
+     "side": [
+      -0.141,
+      0.141
+     ],
+     "up": [
+      -0.095,
+      0.093
+     ],
+     "normal": [
+      -0.031,
+      0.055
+     ]
+    },
+    "triangles": [
+     25947,
+     10378,
+     3113
+    ]
+   }
   },
   "2019-ferrari": {
    "status": "measured",
@@ -3907,7 +9459,50 @@
    "rimM": [
     0.181,
     0.115
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.6248,
+     -2.5622
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0059,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0059
+    ],
+    "rimM": [
+     0.181,
+     0.115
+    ],
+    "extentM": {
+     "side": [
+      -0.09,
+      0.09
+     ],
+     "up": [
+      -0.065,
+      0.05
+     ],
+     "normal": [
+      -0.105,
+      0.072
+     ]
+    },
+    "triangles": [
+     29096,
+     11638,
+     3491
+    ]
+   }
   },
   "2019-red-bull": {
    "status": "measured",
@@ -3936,7 +9531,50 @@
    "rimM": [
     0.209,
     0.142
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0069,
+     0.6248,
+     -2.5201
+    ],
+    "pivotShiftM": 0.001,
+    "axis": [
+     0.0,
+     -0.0274,
+     0.9996
+    ],
+    "up": [
+     0.0,
+     0.9996,
+     0.0274
+    ],
+    "rimM": [
+     0.209,
+     0.142
+    ],
+    "extentM": {
+     "side": [
+      -0.104,
+      0.104
+     ],
+     "up": [
+      -0.07,
+      0.073
+     ],
+     "normal": [
+      -0.046,
+      0.026
+     ]
+    },
+    "triangles": [
+     1493,
+     597,
+     178
+    ]
+   }
   },
   "2020-mercedes": {
    "status": "measured",
@@ -3969,7 +9607,50 @@
    "lcdM": [
     0.099,
     0.058
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.6188,
+     -2.5441
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.0059,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0059
+    ],
+    "rimM": [
+     0.286,
+     0.16
+    ],
+    "extentM": {
+     "side": [
+      -0.143,
+      0.143
+     ],
+     "up": [
+      -0.081,
+      0.083
+     ],
+     "normal": [
+      -0.04,
+      0.059
+     ]
+    },
+    "triangles": [
+     19366,
+     7746,
+     2323
+    ]
+   }
   },
   "2021-alpine": {
    "status": "measured",
@@ -4002,7 +9683,50 @@
    "lcdM": [
     0.092,
     0.051
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0059,
+     0.6876,
+     -2.4828
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0224,
+     0.9997
+    ],
+    "up": [
+     0.0,
+     0.9997,
+     0.0224
+    ],
+    "rimM": [
+     0.284,
+     0.192
+    ],
+    "extentM": {
+     "side": [
+      -0.142,
+      0.142
+     ],
+     "up": [
+      -0.099,
+      0.093
+     ],
+     "normal": [
+      -0.026,
+      0.053
+     ]
+    },
+    "triangles": [
+     20785,
+     8313,
+     2487
+    ]
+   }
   },
   "2021-mclaren": {
    "status": "measured",
@@ -4031,7 +9755,50 @@
    "rimM": [
     0.292,
     0.169
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5911,
+     -2.6185
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0007,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0007
+    ],
+    "rimM": [
+     0.292,
+     0.169
+    ],
+    "extentM": {
+     "side": [
+      -0.146,
+      0.146
+     ],
+     "up": [
+      -0.094,
+      0.075
+     ],
+     "normal": [
+      -0.043,
+      0.043
+     ]
+    },
+    "triangles": [
+     24904,
+     9961,
+     2988
+    ]
+   }
   },
   "2021-red-bull": {
    "status": "measured",
@@ -4060,7 +9827,50 @@
    "rimM": [
     0.281,
     0.205
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.002,
+     0.6144,
+     -2.6614
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0168,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     -0.0168
+    ],
+    "rimM": [
+     0.281,
+     0.205
+    ],
+    "extentM": {
+     "side": [
+      -0.14,
+      0.141
+     ],
+     "up": [
+      -0.103,
+      0.101
+     ],
+     "normal": [
+      -0.012,
+      0.077
+     ]
+    },
+    "triangles": [
+     14029,
+     5611,
+     1683
+    ]
+   }
   },
   "2022-ferrari": {
    "status": "measured",
@@ -4089,7 +9899,50 @@
    "rimM": [
     0.279,
     0.174
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.002,
+     0.6476,
+     -2.536
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.0413,
+     0.9991
+    ],
+    "up": [
+     0.0,
+     0.9991,
+     0.0413
+    ],
+    "rimM": [
+     0.279,
+     0.174
+    ],
+    "extentM": {
+     "side": [
+      -0.139,
+      0.139
+     ],
+     "up": [
+      -0.088,
+      0.087
+     ],
+     "normal": [
+      -0.019,
+      0.081
+     ]
+    },
+    "triangles": [
+     29773,
+     11909,
+     3572
+    ]
+   }
   },
   "2023-alphatauri": {
    "status": "measured",
@@ -4118,7 +9971,50 @@
    "rimM": [
     0.217,
     0.124
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.651,
+     -2.6008
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0011,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0011
+    ],
+    "rimM": [
+     0.217,
+     0.124
+    ],
+    "extentM": {
+     "side": [
+      -0.109,
+      0.109
+     ],
+     "up": [
+      -0.061,
+      0.063
+     ],
+     "normal": [
+      -0.012,
+      0.012
+     ]
+    },
+    "triangles": [
+     9728,
+     3891,
+     1167
+    ]
+   }
   },
   "2023-alpine": {
    "status": "measured",
@@ -4147,7 +10043,50 @@
    "rimM": [
     0.217,
     0.124
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.6854,
+     -2.5518
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0011,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0011
+    ],
+    "rimM": [
+     0.217,
+     0.124
+    ],
+    "extentM": {
+     "side": [
+      -0.109,
+      0.109
+     ],
+     "up": [
+      -0.061,
+      0.063
+     ],
+     "normal": [
+      -0.012,
+      0.012
+     ]
+    },
+    "triangles": [
+     9728,
+     3891,
+     1166
+    ]
+   }
   },
   "2023-aston-martin": {
    "status": "measured",
@@ -4176,11 +10115,58 @@
    "rimM": [
     0.22,
     0.125
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0048,
+     0.6954,
+     -2.5886
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0011,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0011
+    ],
+    "rimM": [
+     0.22,
+     0.125
+    ],
+    "extentM": {
+     "side": [
+      -0.11,
+      0.11
+     ],
+     "up": [
+      -0.062,
+      0.064
+     ],
+     "normal": [
+      -0.012,
+      0.012
+     ]
+    },
+    "triangles": [
+     9728,
+     3890,
+     1167
+    ]
+   }
   },
   "2023-ferrari": {
    "status": "fallback",
-   "reason": "El modelo no tiene volante ni interior de cabina (cubeta vacía bajo el halo)."
+   "reason": "El modelo no tiene volante ni interior de cabina (cubeta vacía bajo el halo).",
+   "node": {
+    "status": "fallback",
+    "reason": "none: sin volante medido; aro procedural en la pose supuesta (cameras.json wheelDisplay.assetOffset)"
+   }
   },
   "2023-mclaren": {
    "status": "measured",
@@ -4209,7 +10195,50 @@
    "rimM": [
     0.214,
     0.122
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.6412,
+     -2.5256
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0011,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0011
+    ],
+    "rimM": [
+     0.214,
+     0.122
+    ],
+    "extentM": {
+     "side": [
+      -0.107,
+      0.107
+     ],
+     "up": [
+      -0.06,
+      0.062
+     ],
+     "normal": [
+      -0.012,
+      0.012
+     ]
+    },
+    "triangles": [
+     9728,
+     3890,
+     1166
+    ]
+   }
   },
   "2023-mercedes": {
    "status": "measured",
@@ -4238,7 +10267,50 @@
    "rimM": [
     0.282,
     0.165
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.612,
+     -2.5983
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0111,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     -0.0111
+    ],
+    "rimM": [
+     0.282,
+     0.165
+    ],
+    "extentM": {
+     "side": [
+      -0.141,
+      0.141
+     ],
+     "up": [
+      -0.089,
+      0.076
+     ],
+     "normal": [
+      -0.025,
+      0.073
+     ]
+    },
+    "triangles": [
+     62372,
+     24947,
+     7483
+    ]
+   }
   },
   "2023-red-bull": {
    "status": "measured",
@@ -4267,7 +10339,50 @@
    "rimM": [
     0.217,
     0.124
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.651,
+     -2.6008
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0011,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0011
+    ],
+    "rimM": [
+     0.217,
+     0.124
+    ],
+    "extentM": {
+     "side": [
+      -0.109,
+      0.109
+     ],
+     "up": [
+      -0.061,
+      0.063
+     ],
+     "normal": [
+      -0.012,
+      0.012
+     ]
+    },
+    "triangles": [
+     9728,
+     3891,
+     1167
+    ]
+   }
   },
   "2024-rb": {
    "status": "measured",
@@ -4296,7 +10411,50 @@
    "rimM": [
     0.266,
     0.175
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0021,
+     0.5775,
+     -2.5125
+    ],
+    "pivotShiftM": -0.0022,
+    "axis": [
+     0.0,
+     -0.0036,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0036
+    ],
+    "rimM": [
+     0.266,
+     0.175
+    ],
+    "extentM": {
+     "side": [
+      -0.13,
+      0.135
+     ],
+     "up": [
+      -0.094,
+      0.081
+     ],
+     "normal": [
+      -0.05,
+      0.032
+     ]
+    },
+    "triangles": [
+     68884,
+     25831,
+     6888
+    ]
+   }
   },
   "2024-red-bull": {
    "status": "measured",
@@ -4325,7 +10483,50 @@
    "rimM": [
     0.28,
     0.204
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.617,
+     -2.4319
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0032,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0032
+    ],
+    "rimM": [
+     0.28,
+     0.204
+    ],
+    "extentM": {
+     "side": [
+      -0.14,
+      0.14
+     ],
+     "up": [
+      -0.105,
+      0.098
+     ],
+     "normal": [
+      -0.023,
+      0.066
+     ]
+    },
+    "triangles": [
+     14643,
+     5857,
+     1756
+    ]
+   }
   },
   "2025-alpine": {
    "status": "measured",
@@ -4359,7 +10560,50 @@
     0.078,
     0.046
    ],
-   "note": "El volante del modelo está desplazado 11 cm a la derecha del eje del coche; la pantalla va sobre él."
+   "note": "El volante del modelo está desplazado 11 cm a la derecha del eje del coche; la pantalla va sobre él.",
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.11,
+     0.5246,
+     -2.2113
+    ],
+    "pivotShiftM": -0.0001,
+    "axis": [
+     0.0,
+     -0.0029,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0029
+    ],
+    "rimM": [
+     0.237,
+     0.156
+    ],
+    "extentM": {
+     "side": [
+      -0.118,
+      0.118
+     ],
+     "up": [
+      -0.082,
+      0.075
+     ],
+     "normal": [
+      -0.049,
+      0.029
+     ]
+    },
+    "triangles": [
+     19334,
+     7733,
+     2309
+    ]
+   }
   },
   "2025-aston-martin": {
    "status": "measured",
@@ -4392,7 +10636,50 @@
    "lcdM": [
     0.098,
     0.06
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.6042,
+     -2.3599
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.0032,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0032
+    ],
+    "rimM": [
+     0.274,
+     0.163
+    ],
+    "extentM": {
+     "side": [
+      -0.137,
+      0.137
+     ],
+     "up": [
+      -0.085,
+      0.078
+     ],
+     "normal": [
+      -0.028,
+      0.055
+     ]
+    },
+    "triangles": [
+     20038,
+     8014,
+     2404
+    ]
+   }
   },
   "2025-ferrari": {
    "status": "measured",
@@ -4425,11 +10712,58 @@
    "lcdM": [
     0.096,
     0.067
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0,
+     0.6497,
+     -2.4662
+    ],
+    "pivotShiftM": -0.0003,
+    "axis": [
+     0.0,
+     -0.0035,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0035
+    ],
+    "rimM": [
+     0.283,
+     0.171
+    ],
+    "extentM": {
+     "side": [
+      -0.141,
+      0.141
+     ],
+     "up": [
+      -0.092,
+      0.085
+     ],
+     "normal": [
+      -0.033,
+      0.053
+     ]
+    },
+    "triangles": [
+     43165,
+     17265,
+     5179
+    ]
+   }
   },
   "2025-mclaren": {
    "status": "fallback",
-   "reason": "Concepto del autor sin volante (solo halo y reposacabezas en la cabina)."
+   "reason": "Concepto del autor sin volante (solo halo y reposacabezas en la cabina).",
+   "node": {
+    "status": "fallback",
+    "reason": "none: sin volante medido; aro procedural en la pose supuesta (cameras.json wheelDisplay.assetOffset)"
+   }
   },
   "2025-red-bull": {
    "status": "measured",
@@ -4462,7 +10796,50 @@
    "lcdM": [
     0.092,
     0.054
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0007,
+     0.6181,
+     -2.43
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0011,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0011
+    ],
+    "rimM": [
+     0.267,
+     0.175
+    ],
+    "extentM": {
+     "side": [
+      -0.134,
+      0.133
+     ],
+     "up": [
+      -0.091,
+      0.084
+     ],
+     "normal": [
+      -0.022,
+      0.065
+     ]
+    },
+    "triangles": [
+     20383,
+     8153,
+     2445
+    ]
+   }
   },
   "2025-williams": {
    "status": "measured",
@@ -4491,7 +10868,50 @@
    "rimM": [
     0.286,
     0.168
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.5612,
+     -2.52
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     0.0012,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     -0.0012
+    ],
+    "rimM": [
+     0.286,
+     0.168
+    ],
+    "extentM": {
+     "side": [
+      -0.143,
+      0.143
+     ],
+     "up": [
+      -0.084,
+      0.084
+     ],
+     "normal": [
+      -0.059,
+      0.035
+     ]
+    },
+    "triangles": [
+     12095,
+     4838,
+     1451
+    ]
+   }
   },
   "2026-audi": {
    "status": "measured",
@@ -4524,7 +10944,50 @@
    "lcdM": [
     0.096,
     0.055
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0001,
+     0.6454,
+     -2.3172
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.0077,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.0077
+    ],
+    "rimM": [
+     0.282,
+     0.16
+    ],
+    "extentM": {
+     "side": [
+      -0.141,
+      0.141
+     ],
+     "up": [
+      -0.082,
+      0.085
+     ],
+     "normal": [
+      -0.064,
+      0.057
+     ]
+    },
+    "triangles": [
+     28308,
+     11323,
+     3396
+    ]
+   }
   },
   "2026-cadillac": {
    "status": "measured",
@@ -4557,7 +11020,50 @@
    "lcdM": [
     0.096,
     0.055
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0001,
+     0.6584,
+     -2.3643
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     0.0414,
+     0.9991
+    ],
+    "up": [
+     0.0,
+     0.9991,
+     -0.0414
+    ],
+    "rimM": [
+     0.289,
+     0.166
+    ],
+    "extentM": {
+     "side": [
+      -0.144,
+      0.144
+     ],
+     "up": [
+      -0.082,
+      0.089
+     ],
+     "normal": [
+      -0.058,
+      0.073
+     ]
+    },
+    "triangles": [
+     25942,
+     10375,
+     3112
+    ]
+   }
   },
   "2026-ferrari": {
    "status": "measured",
@@ -4590,7 +11096,50 @@
    "lcdM": [
     0.097,
     0.056
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     -0.0001,
+     0.6883,
+     -2.485
+    ],
+    "pivotShiftM": -0.0,
+    "axis": [
+     0.0,
+     -0.0126,
+     0.9999
+    ],
+    "up": [
+     0.0,
+     0.9999,
+     0.0126
+    ],
+    "rimM": [
+     0.283,
+     0.178
+    ],
+    "extentM": {
+     "side": [
+      -0.141,
+      0.141
+     ],
+     "up": [
+      -0.096,
+      0.082
+     ],
+     "normal": [
+      -0.051,
+      0.052
+     ]
+    },
+    "triangles": [
+     27792,
+     11116,
+     3334
+    ]
+   }
   },
   "2026-mercedes": {
    "status": "measured",
@@ -4623,7 +11172,50 @@
    "lcdM": [
     0.097,
     0.057
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.6054,
+     -2.3932
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.0472,
+     0.9989
+    ],
+    "up": [
+     0.0,
+     0.9989,
+     0.0472
+    ],
+    "rimM": [
+     0.288,
+     0.162
+    ],
+    "extentM": {
+     "side": [
+      -0.144,
+      0.144
+     ],
+     "up": [
+      -0.09,
+      0.073
+     ],
+     "normal": [
+      -0.054,
+      0.059
+     ]
+    },
+    "triangles": [
+     22221,
+     8888,
+     2666
+    ]
+   }
   },
   "2026-red-bull": {
    "status": "measured",
@@ -4656,7 +11248,50 @@
    "lcdM": [
     0.093,
     0.054
-   ]
+   ],
+   "node": {
+    "name": "steering_wheel",
+    "status": "split",
+    "pivot": [
+     0.0,
+     0.6177,
+     -2.4168
+    ],
+    "pivotShiftM": 0.0,
+    "axis": [
+     0.0,
+     -0.006,
+     1.0
+    ],
+    "up": [
+     0.0,
+     1.0,
+     0.006
+    ],
+    "rimM": [
+     0.268,
+     0.176
+    ],
+    "extentM": {
+     "side": [
+      -0.134,
+      0.134
+     ],
+     "up": [
+      -0.094,
+      0.082
+     ],
+     "normal": [
+      -0.015,
+      0.065
+     ]
+    },
+    "triangles": [
+     22340,
+     8936,
+     2680
+    ]
+   }
   }
  }
 }

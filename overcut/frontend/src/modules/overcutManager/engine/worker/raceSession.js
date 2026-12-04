@@ -100,6 +100,10 @@ export const createRaceSession = () => {
       // VIEW-19 (RF-SIM-05; three/lighting/carLights.js harvestingOf): 1 while the energy store harvests now
       // (snapshot energy.harvestKw > 0), for the hybrid-era rain light; 0 without an energy system.
       hv: cars.map((car) => (car.energy && car.energy.harvestKw > 0 ? 1 : 0)),
+      // RF-SIM-01 / RF-3D-05 (engine/sim/steering.js): road-wheel and steering-wheel angle (mrad, + = right), null
+      // where the engine gives none (pit lane, retired), read by raceClock.js steerAt.
+      sr: cars.map((car) => (Number.isFinite(car.steerRoad) ? Math.round(car.steerRoad * 1000) : null)),
+      sw: cars.map((car) => (Number.isFinite(car.steerWheel) ? Math.round(car.steerWheel * 1000) : null)),
     };
   };
 

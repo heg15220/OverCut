@@ -351,6 +351,19 @@ export const wingsAt = (a, b, f, index) => {
 };
 
 /**
+ * RF-SIM-01 / RF-3D-05 (engine/sim/steering.js): the road-wheel and steering-wheel angles the engine sends per step
+ * (trail `sr` / `sw`, mrad, + = right), eased between the two snapshots, as `steerRoad` / `steerWheel` (rad). Empty
+ * when either snapshot has none for the car (older trails, pit lane): the view keeps its yaw-rate fallback.
+ */
+export const steerAt = (a, b, f, index) => {
+  const out = {};
+  const ok = (key) => a[key] && b[key] && Number.isFinite(a[key][index]) && Number.isFinite(b[key][index]);
+  if (ok("sr")) out.steerRoad = (a.sr[index] + (b.sr[index] - a.sr[index]) * f) / 1000;
+  if (ok("sw")) out.steerWheel = (a.sw[index] + (b.sw[index] - a.sw[index]) * f) / 1000;
+  return out;
+};
+
+/**
  * Lap progress between two snapshots, eased with the engine's speeds at both ends (cubic Hermite)
  * instead of a straight line: the position and its speed stay continuous across snapshots. With a
  * straight line the speed was constant inside each 0,25 s step and jumped at every snapshot (~40
@@ -417,7 +430,7 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
   // WP9: the engine's own speed (m/s), pit-lane phase and stop stage, error being paid (older trails lack them).
   const v = a.v && b.v ? a.v[index] + (b.v[index] - a.v[index]) * f : undefined;
   const near = f < 0.5 ? a : b;
-  const sim = { v, pitPhase: near.ph ? near.ph[index] : null, pitStage: near.st ? near.st[index] : null, incident: near.inc ? near.inc[index] : null, ...driveAt(a, b, f, index, near), ...wingsAt(a, b, f, index) };
+  const sim = { v, pitPhase: near.ph ? near.ph[index] : null, pitStage: near.st ? near.st[index] : null, incident: near.inc ? near.inc[index] : null, ...driveAt(a, b, f, index, near), ...wingsAt(a, b, f, index), ...steerAt(a, b, f, index) };
   // VIEW-19: the engine's instantaneous harvest (trail `hv`, raceSession.js) for the rain light; absent in older trails.
   if (near.hv) sim.harvesting = near.hv[index] === 1;
   if (inPit) {

@@ -1,7 +1,7 @@
 """Pipeline offline de assets de OverCut Manager (ADR-001, SRS 4.3, fase 2).
 
 Uso (desde la raíz del repo OverCut o desde tools/assets):
-  python tools/assets/build_assets.py [cars] [heroes] [circuits] [splines] [manifest] [steering] [cockpit] [helmets] [--only <id>] [--jobs 3] [--force] [--renders <carpeta>] [--review <carpeta>]
+  python tools/assets/build_assets.py [cars] [heroes] [circuits] [splines] [manifest] [steering] [cockpit] [helmets] [--only <id>] [--jobs 3] [--force] [--renders <carpeta>] [--review <carpeta>] [--keep-circuits] [--split-renders <carpeta>]
 
 Sin etapas, ejecuta las tres. Cada paso se salta si su salida ya existe y es más nueva que su entrada
 (--force lo repite). Necesita: gh (GitHub CLI), Blender 5.2 (BLENDER_BIN), Node con las dependencias de
@@ -18,12 +18,20 @@ Etapas:
   splines   solo data/splines.json (motor): bucle, calle de boxes y datos de pista (anchura, trazada, curvatura,
             marcas del pit lane; docs/manager/SIM-FISICA.md WP1), sin tocar el manifiesto.
   manifest  escribe manager-assets.json (SRS 4.3) con licencia y autor sacados de cada GLB, el fichero
-            compacto de splines que lee el motor y copia las splines completas junto a los GLB.
+            compacto de splines que lee el motor y copia las splines completas junto a los GLB. Con
+            --keep-circuits rehace solo las entradas de los coches y deja los circuitos y las splines del motor
+            como estaban (tras `steering`, sin la caché de circuitos).
   steering  busca el volante de cada coche ya procesado (blender/find_steering.py: por nombre de material u
             objeto y, si no, por geometría) y escribe data/car-steering.json, donde three/assets/assetCar.js pone
             la pantalla del volante (RF-3D-05, CAM-C4 VIEW-15). Solo con esta etapa explícita; --renders <carpeta>
             deja imágenes de revisión por coche (vista del piloto con la pantalla en verde, corte lateral, cámara
             Visor con la pantalla antigua en amarillo). Revisión a mano en assets.config.json steering.review.
+            Después separa el volante medido de cada coche en su propio nodo `steering_wheel` (blender/
+            split_steering.py: origen en el centro del aro, Z local = la columna hacia el piloto) en todos sus LOD,
+            <id>.lod<k>.steer.glb, que la etapa cars comprime en lugar de los LOD sin separar (lo hace esta misma
+            etapa al final); con --split-renders <carpeta>, <id>.split.png (el nodo a 0°, +90° y -90° y un corte lateral). Los márgenes del
+            corte en assets.config.json steering.split y, por coche, steering.review.<id>.split (RF-3D-05, RF-3D-04).
+            El estado de cada coche (split o fallback con su motivo) va a data/car-steering.json `node`.
   cockpit   mide el borde de la cabina junto a la cabeza del piloto de cada coche procesado (cockpit_rims.mjs,
             sin Blender) y escribe data/car-cockpit.json, de donde three/assets/helmets.js seatFor sienta la cabeza a
             la altura de su época (driver-figure.json seat.headAboveRimM; RF-3D-05, RF-3D-06). Solo con esta etapa
@@ -32,9 +40,12 @@ Etapas:
   helmets   cascos con librea propia sobre la base de malla CC BY 4.0 modificada (data/helmet-base.json; la prepara
             blender/prepare_helmet_base.py cuando cambian sus entradas): textura por diseño (helmet_livery.py), un
             GLB por diseño, época y LOD (blender/build_helmet.py) en public/manager-assets/helmets/, miniatura por diseño en
-            helmets/thumbs/, piloto genérico por época (blender/build_driver.py) en driver/ y el manifiesto
-            data/manager-helmets.json. Solo con la etapa explícita; --only <designId|driverId>[,...]; --review
-            <carpeta> deja vistas de frente, tres cuartos, lateral y trasera de cada diseño y el piloto con casco.
+            helmets/thumbs/, piloto genérico humano por época (blender/build_driver_human.py con MPFB, que instala
+            setup_mpfb.py en .cache/mpfb/) en driver/ y el manifiesto data/manager-helmets.json. Solo con la etapa
+            explícita; --only <designId|driverId>[,...]; --only-driver rehace solo el piloto y el manifiesto (sin
+            tocar los cascos); --review <carpeta> deja vistas de frente, tres cuartos, lateral y trasera de cada
+            diseño y el piloto con casco (con --only-driver, solo el piloto: frente, lado, 3/4, cenital, T-cam,
+            cabeza y agarre del volante).
 
 Los binarios generados van a overcut/frontend/public/manager-assets/ (ignorado por git; se sirven con nginx).
 El manifiesto y las splines del motor sí se versionan.
@@ -80,8 +91,9 @@ def newer(target, *sources):
     return target.exists() and all(target.stat().st_mtime >= Path(s).stat().st_mtime for s in sources if Path(s).exists())
 
 
-def run(cmd, logfile=None):
+def run(cmd, logfile=None, extra_env=None):
     env = dict(os.environ)
+    env.update(extra_env or {})
     env["PATH"] = KTX_BIN + os.pathsep + env.get("PATH", "")
     with open(logfile, "w", encoding="utf-8", errors="replace") if logfile else open(os.devnull, "w") as handle:
         result = subprocess.run(cmd, stdout=handle, stderr=subprocess.STDOUT, env=env, cwd=HERE)
@@ -89,11 +101,11 @@ def run(cmd, logfile=None):
         raise RuntimeError(f"falló ({result.returncode}): {' '.join(map(str, cmd))}" + (f" — ver {logfile}" if logfile else ""))
 
 
-def blender(script, *args, logfile=None, strict=False):
+def blender(script, *args, logfile=None, strict=False, extra_env=None):
     # strict: --python-exit-code 1, para que una excepción del script pare la build (cascos y su base; los coches y
-    # circuitos siguen como estaban hasta probarlo con ellos).
+    # circuitos siguen como estaban hasta probarlo con ellos). extra_env: p. ej. BLENDER_USER_RESOURCES de MPFB.
     flags = ["--python-exit-code", "1"] if strict else []
-    run([BLENDER, "-b", *flags, "--python", str(HERE / "blender" / script), "--", *map(str, args)], logfile)
+    run([BLENDER, "-b", *flags, "--python", str(HERE / "blender" / script), "--", *map(str, args)], logfile, extra_env)
 
 
 def download(release, file):
@@ -240,7 +252,7 @@ def compress_hero(src, dst, lod0_size):
 def build_hero(job, force):
     """Hero de un coche ya normalizado (sin Blender). Deja <id>.hero.json con lo que se hizo."""
     work = OUT / "cars"
-    src = work / f"{job['id']}.lod0.glb"
+    src = lod_source(job["id"], 0)
     if not src.exists():
         raise RuntimeError(f"falta {src}: ejecutar antes la etapa cars")
     dst = PUBLIC / "cars" / str(job["season"]) / f"{job['id']}.hero.glb"
@@ -305,6 +317,38 @@ def car_jobs(only):
     return jobs
 
 
+def steer_split(ident):
+    """The steering-wheel split of a car (.cache/out/cars/<id>.steer.json, blender/split_steering.py) when it is
+    current: status split, the inputs' digest unchanged and every <id>.lod<k>.steer.glb newer than the plain LOD it
+    came from. None otherwise (the plain LODs are used and car-steering.json says fallback)."""
+    path = OUT / "cars" / f"{ident}.steer.json"
+    if not path.exists():
+        return None
+    row = json.loads(path.read_text(encoding="utf-8"))
+    if row.get("status") != "split" or CONFIG["steering"].get("review", {}).get(ident, {}).get("split", {}).get("reject"):
+        return None
+    if row.get("digest") != _STEER_DIGESTS.get(ident, row.get("digest")):
+        return None
+    for lod in row["triangles"]:
+        split = OUT / "cars" / lod["file"]
+        plain = OUT / "cars" / f"{ident}.lod{lod['level']}.glb"
+        if not split.exists() or not newer(split, plain):
+            return None
+    return row
+
+
+# Digest of each car's split inputs, filled by stage_steering (empty outside it: the stored digest is trusted).
+_STEER_DIGESTS = {}
+
+
+def lod_source(ident, level):
+    """The LOD the cars stage compresses: <id>.lod<k>.steer.glb (the wheel as its own node) when the split is
+    current (steer_split), else the plain normalised LOD."""
+    if steer_split(ident):
+        return OUT / "cars" / f"{ident}.lod{level}.steer.glb"
+    return OUT / "cars" / f"{ident}.lod{level}.glb"
+
+
 import threading
 
 _split_locks = {}
@@ -349,7 +393,8 @@ def build_car(job, force):
     info = json.loads(info_path.read_text(encoding="utf-8"))
     dest = PUBLIC / "cars" / str(job["season"])
     for lod, size in zip(info["lods"], override.get("textureSize", CONFIG["cars"]["textureSize"])):
-        src = work / lod["file"]
+        # The steering wheel as its own node when the steering stage split it (RF-3D-05).
+        src = lod_source(job["id"], lod["level"])
         dst = dest / lod["file"]
         if force or not newer(dst, src):
             log("comprime", lod["file"])
@@ -654,12 +699,15 @@ def screen_rig(season):
     return size, f"{display['onRim']['liftM']},{display['onRim']['widthShare']}"
 
 
-def stage_steering(only, renders=None):
+def stage_steering(only, renders=None, jobs_n=3, split_renders=None):
     """Volante de cada coche procesado (RF-3D-05, CAM-C4 VIEW-15): blender/find_steering.py sobre los LOD0 de
     .cache/out/cars y, con --renders, imágenes de revisión (vista del piloto, corte lateral, cámara Visor).
-    Deja .cache/steering/steering.raw.json y escribe data/car-steering.json (write_steering)."""
+    Deja .cache/steering/steering.raw.json. Después separa el volante en su nodo `steering_wheel`
+    (blender/split_steering.py, en paralelo con la medida), escribe data/car-steering.json (write_steering) y
+    comprime los LOD separados (stage_cars: solo lo que cambia)."""
     heads = json.loads(subprocess.check_output(["node", str(HERE / "car_heads.mjs")], cwd=HERE, text=True))
     args = []
+    split_cars = []
     for job in car_jobs(only):
         info_path = CARS_IN / f"{job['id']}.json"
         lod0 = CARS_IN / f"{job['id']}.lod0.glb"
@@ -670,6 +718,7 @@ def stage_steering(only, renders=None):
         size, on_rim = screen_rig(job["season"])
         args += [lod0, "--wheelbase", f"{job['id']}={info['wheelbaseM']}", "--head", f"{job['id']}={head[0]},{head[1]}",
                  "--plate", f"{job['id']}={size[0]},{size[1]}", "--on-rim", on_rim]
+        split_cars.append((job, info, head))
     if not args:
         return []
     STEERING.mkdir(parents=True, exist_ok=True)
@@ -679,13 +728,73 @@ def stage_steering(only, renders=None):
     # The arguments go in a file: 157 cars with their wheelbase, head and screen pass Windows' 32k command line.
     arg_file = STEERING / "steering.args.txt"
     arg_file.write_text("\n".join(map(str, [*args, "--visor", visor_rig(), "--eye", eye_rig(), *extra])) + "\n", encoding="utf-8")
-    blender("find_steering.py", part, f"@{arg_file}", logfile=STEERING / "steering.blender.log")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+        measuring = pool.submit(blender, "find_steering.py", part, f"@{arg_file}", logfile=STEERING / "steering.blender.log")
+        failures = stage_split(split_cars, split_renders, jobs_n)
+        measuring.result()
     raw = json.loads(raw_path.read_text(encoding="utf-8")) if raw_path.exists() and only else {}
     raw.update(json.loads(part.read_text(encoding="utf-8")))
     raw_path.write_text(json.dumps(raw, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     part.unlink()
     write_steering(raw)
-    return []
+    # The split LODs replace the plain ones in public/ (Meshopt + KTX2 as always, and the hero on the split LOD0).
+    failures += stage_cars(only, jobs_n, False)
+    return failures
+
+
+SPLIT_SCRIPTS = [HERE / "blender" / "split_steering.py", HERE / "blender" / "find_steering.py", HERE / "blender" / "common.py"]
+
+
+def split_options(ident):
+    """Margins of the cut for one car: assets.config.json steering.split, with steering.review.<id>.split on top."""
+    base = {k: v for k, v in CONFIG["steering"]["split"].items() if not k.startswith("$")}
+    # Per car: the same margins, or wheelMaterials (a regex of the model's wheel materials, where the measurement
+    # found something else; the node then has its own frame, measuredApart).
+    own = {k: v for k, v in CONFIG["steering"].get("review", {}).get(ident, {}).get("split", {}).items()
+           if k in base or k == "wheelMaterials"}
+    return {**base, **own}
+
+
+def stage_split(cars, renders, jobs_n):
+    """blender/split_steering.py over every measured car whose split is not current, in jobs_n Blender processes."""
+    todo = []
+    for job, info, head in cars:
+        ident = job["id"]
+        override = CONFIG["cars"].get("overrides", {}).get(ident, {})
+        lods = override.get("lods", CONFIG["cars"]["lods"])
+        opts = split_options(ident)
+        _STEER_DIGESTS[ident] = _digest(*SPLIT_SCRIPTS, opts, lods, info["wheelbaseM"], head)
+        if CONFIG["steering"].get("review", {}).get(ident, {}).get("split", {}).get("reject"):
+            continue
+        stamp = OUT / "cars" / f"{ident}.steer.json"
+        if stamp.exists() and newer(stamp, OUT / "cars" / f"{ident}.lod0.glb") and \
+                json.loads(stamp.read_text(encoding="utf-8")).get("digest") == _STEER_DIGESTS[ident]:
+            # Already split with these inputs (--split-renders only draws the cars split in this run: rerunning
+            # every split would make every LOD recompress).
+            continue
+        todo.append([OUT / "cars" / f"{ident}.lod0.glb", "--id", ident, "--wheelbase", info["wheelbaseM"],
+                     "--head", f"{head[0]},{head[1]}", "--lods", ",".join(map(str, lods)), "--out", OUT / "cars",
+                     "--opts", json.dumps(opts, separators=(",", ":")), "--digest", _STEER_DIGESTS[ident]])
+    log(f"volantes a separar: {len(todo)}")
+    if not todo:
+        return []
+    batches = [todo[k::jobs_n] for k in range(jobs_n) if todo[k::jobs_n]]
+    extra = ["--renders", renders] if renders else []
+
+    def run_batch(k):
+        arg_file = STEERING / f"split.args.{k}.txt"
+        flat = [str(v) for car in batches[k] for v in car] + extra
+        arg_file.write_text("\n".join(flat) + "\n", encoding="utf-8")
+        blender("split_steering.py", STEERING / f"split.part.{k}.json", f"@{arg_file}", logfile=STEERING / f"split.blender.{k}.log")
+
+    failures = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(batches)) as pool:
+        for k, future in enumerate([pool.submit(run_batch, k) for k in range(len(batches))]):
+            try:
+                future.result()
+            except Exception as error:  # noqa: BLE001
+                failures.append((f"split {k}", str(error)))
+    return failures
 
 
 def steering_confidence(row):
@@ -707,7 +816,8 @@ def write_steering(raw):
         row = raw[ident]
         note = review.get(ident, {})
         if row.get("method") == "none" or note.get("reject"):
-            cars[ident] = {"status": "fallback", "reason": note.get("reject") or row.get("reason") or "sin medida"}
+            cars[ident] = {"status": "fallback", "reason": note.get("reject") or row.get("reason") or "sin medida",
+                           "node": {"status": "fallback", "reason": "none: sin volante medido; aro procedural en la pose supuesta (cameras.json wheelDisplay.assetOffset)"}}
             continue
         entry = {
             "status": "measured", "method": row["method"], "confidence": note.get("confidence") or steering_confidence(row),
@@ -724,10 +834,11 @@ def write_steering(raw):
             entry["eyeBehindM"] = row["eyeBehindM"]
         if note.get("note"):
             entry["note"] = note["note"]
+        entry["node"] = steering_node(ident, row, note)
         cars[ident] = entry
     data = {
-        "$comment": "GENERADO por tools/assets/build_assets.py steering (blender/find_steering.py): no editar a mano; las correcciones van en tools/assets/assets.config.json steering.review. RF-3D-05, CAM-C4 VIEW-15. Marco del GLB normalizado (metros, Y arriba, morro a -Z, origen en el eje trasero a nivel del suelo, como metrics.wheelHubs de manager-assets.json). centre: centro del aro; normal: hacia el piloto; up: arriba en el plano del volante; rimM: [ancho, alto] del aro (no está con method lcd: solo se encontró la pantalla del modelo, lcdM, no el aro); screen: punto de la superficie del volante, arriba en el centro (o la pantalla del propio modelo, lcdM), donde three/assets/assetCar.js pone la pantalla. status fallback: sin medida (reason); assetCar.js usa entonces cameras.json wheelDisplay.assetOffset.",
-        "version": 1,
+        "$comment": "GENERADO por tools/assets/build_assets.py steering (blender/find_steering.py): no editar a mano; las correcciones van en tools/assets/assets.config.json steering.review. RF-3D-05, CAM-C4 VIEW-15. Marco del GLB normalizado (metros, Y arriba, morro a -Z, origen en el eje trasero a nivel del suelo, como metrics.wheelHubs de manager-assets.json). centre: centro del aro; normal: hacia el piloto; up: arriba en el plano del volante; rimM: [ancho, alto] del aro (no está con method lcd: solo se encontró la pantalla del modelo, lcdM, no el aro); screen: punto de la superficie del volante, arriba en el centro (o la pantalla del propio modelo, lcdM), donde three/assets/assetCar.js pone la pantalla. status fallback: sin medida (reason); assetCar.js usa entonces cameras.json wheelDisplay.assetOffset. node: el volante como nodo propio en todos los LOD del GLB (blender/split_steering.py): status split con name (steering_wheel), pivot (su origen: centre desplazado de lado pivotShiftM metros, al medio del aro), axis (= normal: su Z local, la columna hacia el piloto; un ángulo positivo sobre ella gira el volante en sentido antihorario visto por el piloto, curva a la izquierda), up (su Y local), extentM (lo que mide el nodo en su marco: side, up, normal) y triangles (del nodo por LOD); o status fallback con reason (none: sin volante medido; lcd: solo la pantalla del modelo; review: descartado a mano; pending: sin LOD separados): el visor pone entonces su propio aro procedural en la pose medida o supuesta.",
+        "version": 2,
         "reviewedOn": cfg.get("reviewedOn"),
         "reviewNote": cfg.get("reviewNote"),
         "cars": cars,
@@ -735,7 +846,30 @@ def write_steering(raw):
     target = ROOT / cfg["data"]
     target.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     measured = sum(1 for c in cars.values() if c["status"] == "measured")
-    log(f"volantes: {measured} medidos, {len(cars) - measured} sin medida -> {target.relative_to(ROOT)}")
+    split = sum(1 for c in cars.values() if c["node"]["status"] == "split")
+    log(f"volantes: {measured} medidos, {len(cars) - measured} sin medida, {split} separados en su nodo -> {target.relative_to(ROOT)}")
+
+
+def steering_node(ident, row, note):
+    """car-steering.json `node` of a measured car: the split steering_wheel node (blender/split_steering.py) or a
+    fallback with its reason (the runtime puts its own procedural rim at the measured pose)."""
+    split = steer_split(ident)
+    if note.get("split", {}).get("reject"):
+        return {"status": "fallback", "reason": "review: " + note["split"]["reject"]}
+    if row.get("method") == "lcd" and not (split and split.get("measuredApart")):
+        return {"status": "fallback", "reason": "lcd: solo se encontró la pantalla del modelo, sin aro que separar; aro procedural en la pose medida"}
+    if not split:
+        return {"status": "fallback", "reason": "pending: sin LOD separados al día (ejecutar build_assets.py steering)"}
+    node = {
+        "name": split["node"], "status": "split",
+        "pivot": split["pivot"], "pivotShiftM": split["pivotShiftM"], "axis": split["axis"], "up": split["up"],
+        "rimM": split["rimM"], "extentM": split["extentM"],
+        "triangles": [t["wheel"] for t in split["triangles"]],
+    }
+    if split.get("measuredApart"):
+        # steering.review.<id>.split.wheelMaterials: the node's frame is its own, not the measured centre/normal/up.
+        node["measuredApart"] = True
+    return node
 
 
 def stage_cockpit(only):
@@ -745,7 +879,7 @@ def stage_cockpit(only):
     return [] if result.returncode == 0 else [("cockpit", f"cockpit_rims.mjs salió con {result.returncode}")]
 
 
-def stage_manifest(only=None):
+def stage_manifest(only=None, keep_circuits=False):
     """manager-assets.json. With --only (a car id, team or season) only those cars' entries are rebuilt from this
     checkout's .cache/out and public dir; every other car, the circuits and the engine splines stay as they are
     (a single re-normalised car, e.g. cars.overrides noseFlip, without the 6 GB of every processed GLB)."""
@@ -760,6 +894,10 @@ def stage_manifest(only=None):
         if not info_path.exists() or not all(p.exists() for p in lods):
             continue
         info = json.loads(info_path.read_text(encoding="utf-8"))
+        # The split LODs (steering_wheel node) have their own triangle counts (re-decimated like normalize_car.py).
+        split = steer_split(job["id"])
+        if split:
+            info["lods"] = [{**lod, "triangles": t["total"]} for lod, t in zip(info["lods"], split["triangles"])]
         prov = provenance(RAW / job["release"] / job["file"])
         allow = prov["license"] in ("CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "CC-BY-3.0")
         entry = curated[str(job["season"])][job["teamRef"]]
@@ -779,12 +917,12 @@ def stage_manifest(only=None):
             "riskRipped": None,
             **car_risk.get((job["season"], job["teamRef"]), {}),
         })
-    if only:
+    if only or keep_circuits:
         previous = json.loads((ROOT / CONFIG["manifest"]).read_text(encoding="utf-8"))
         rebuilt = {(c["season"], c["teamRef"]) for c in cars}
         cars += [c for c in previous["cars"] if (c["season"], c["teamRef"]) not in rebuilt]
         circuits = previous["circuits"]
-    for item in ([] if only else CONFIG["circuits"]):
+    for item in ([] if (only or keep_circuits) else CONFIG["circuits"]):
         sid = item["splineId"]
         aligned = CACHE / "splines" / f"{sid}.json"
         glb = PUBLIC / "circuits" / f"{sid}.glb"
@@ -827,7 +965,7 @@ def stage_manifest(only=None):
         "circuits": sorted(circuits, key=lambda c: (c["circuitRef"], c["validFrom"])),
     }
     (ROOT / CONFIG["manifest"]).write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    if not only:
+    if not (only or keep_circuits):
         write_engine_splines(engine)
     log(f"manifiesto: {len(cars)} coches, {len(circuits)} circuitos, hash {digest}")
 
@@ -837,9 +975,9 @@ def stage_manifest(only=None):
 # Cascos (RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-04, RNF-07, SRS §6, SRS §3.3/§7.3). Librea propia sobre una
 # base de malla CC BY 4.0 modificada: helmet_livery.py pinta la textura de cada diseño (data/helmets/designs-*.json),
 # blender/prepare_helmet_base.py deja la base de cada época y LOD (data/helmet-base.json, helmet-shells.json
-# shells[].base) y blender/build_helmet.py la viste con cada diseño en las épocas que toca; blender/build_driver.py
+# shells[].base) y blender/build_helmet.py la viste con cada diseño en las épocas que toca; blender/build_driver_human.py
 # hace el piloto genérico de cada época. De terceros solo la forma de la base, con su atribución en el manifiesto
-# (`base`); ni imágenes, ni texturas, ni logos.
+# (`base`), y el cuerpo del piloto de MakeHuman (CC0, `driverBase`); ni imágenes, ni texturas, ni logos.
 HELMETS = CONFIG["helmets"]
 HELMET_CACHE = CACHE / "helmets"
 HELMET_SCRIPTS = [HERE / "helmet_livery.py", HERE / "blender" / "build_helmet.py"]
@@ -848,7 +986,10 @@ HELMET_SCRIPTS = [HERE / "helmet_livery.py", HERE / "blender" / "build_helmet.py
 HELMET_BASE_DIR = CACHE / "helmet-base"
 HELMET_BASE_SCRIPTS = [HERE / "blender" / "prepare_helmet_base.py", HERE / "blender" / "helmet_geometry.py",
                        HERE / "blender" / "common.py"]
-DRIVER_SCRIPTS = [HERE / "blender" / "helmet_geometry.py", HERE / "blender" / "build_driver.py"]
+# Piloto: humano de MakeHuman generado con MPFB (instalado solo en el pipeline por setup_mpfb.py; su código GPL no sale
+# de aquí; al GLB solo llegan la malla base, los targets y los pesos, CC0).
+DRIVER_SCRIPTS = [HERE / "blender" / "helmet_geometry.py", HERE / "blender" / "common.py", HERE / "blender" / "build_driver_human.py",
+                  HERE / "setup_mpfb.py"]
 
 
 def _digest(*parts):
@@ -932,8 +1073,17 @@ def ensure_helmet_base(shells_data, force=False):
     return key
 
 
-def stage_helmets(only, jobs_n, force, review=None):
+def stage_helmets(only, jobs_n, force, review=None, only_driver=False):
     shells_data = json.loads((ROOT / HELMETS["shells"]).read_text(encoding="utf-8"))
+    if only_driver:
+        # --only-driver: solo el piloto genérico y el manifiesto; los cascos ya hechos se quedan como están.
+        if review:
+            review = str(Path(review).resolve())
+            Path(review).mkdir(parents=True, exist_ok=True)
+        state_path = HELMET_CACHE / "state.json"
+        state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
+        failures = build_driver_bodies(shells_data, state, state_path, True, review, sample_helmets(shells_data))
+        return failures + write_helmet_manifest(helmet_designs(), shells_data, state)
     base_key = ensure_helmet_base(shells_data, force)
     livery = json.loads((ROOT / HELMETS["livery"]).read_text(encoding="utf-8"))
     shells = shells_data["shells"]
@@ -1038,35 +1188,68 @@ def stage_helmets(only, jobs_n, force, review=None):
         state_path.write_text(json.dumps(state, indent=1, sort_keys=True), encoding="utf-8")
 
     # 4. Piloto genérico por época (con casco de muestra en la vista de revisión).
+    sample = {}
+    if review:
+        for e in entries:
+            for var in e.get("variants", []):
+                if "raw" in var and var["raw"]["lod0"].exists():
+                    sample[var["shell"]] = str(var["raw"]["lod0"])   # sin KTX2: Blender no lo importa
+    failures += build_driver_bodies(shells_data, state, state_path, force, review, sample)
+
+    failures += write_helmet_manifest(helmet_designs(), shells_data, state)
+    return failures
+
+
+def sample_helmets(shells_data):
+    """Un casco sin comprimir por época para las vistas de revisión del piloto (de .cache/helmets/raw)."""
+    sample = {}
+    raw = HELMET_CACHE / "raw"
+    for shell in shells_data["shells"]:
+        found = sorted(raw.glob(f"*.{shell['id']}.lod0.glb")) if raw.exists() else []
+        if found:
+            sample[shell["id"]] = str(found[0])
+    return sample
+
+
+def build_driver_bodies(shells_data, state, state_path, force, review, sample):
+    """Piloto genérico humano por época (blender/build_driver_human.py con MPFB; RF-3D-02, RF-3D-04, RF-3D-05, RNF-02,
+    RNF-03, RNF-07, SRS §3.3/§6/§7.3). Se rehace si cambia helmet-shells.json (driver, shells, geometry), un script o
+    la versión de MPFB; comprueba el presupuesto de bytes por LOD (driver.budgetBytes)."""
+    sys.path.insert(0, str(HERE))
+    import setup_mpfb
+    driver = shells_data["driver"]
     driver_dir = PUBLIC / "driver"
     driver_raw = HELMET_CACHE / "driver-raw"
     driver_report = HELMET_CACHE / "driver-report.json"
-    driver_key = _digest(shells_data["driver"], shells_data["shells"], shells_data["geometry"], *DRIVER_SCRIPTS)
+    driver_key = _digest(driver, shells_data["shells"], shells_data["geometry"], *DRIVER_SCRIPTS)
     complete = driver_report.exists() and all((driver_dir / f"driver-{era['shell']}.{lod['name']}.glb").exists()
-                                              for era in shells_data["driver"]["eras"] for lod in shells_data["driver"]["lods"])
+                                              for era in driver["eras"] for lod in driver["lods"])
+    failures = []
     if force or review or state.get("driver") != driver_key or not complete:
-        log("cascos: piloto genérico")
+        log("cascos: piloto genérico (MPFB)")
+        mpfb_env = setup_mpfb.ensure()
         args = [ROOT / HELMETS["shells"], driver_raw, driver_report]
         if review:
             helmet_map = HELMET_CACHE / "review-helmets.json"
-            sample = {}
-            for e in entries:
-                for var in e.get("variants", []):
-                    if "raw" in var and var["raw"]["lod0"].exists():
-                        sample[var["shell"]] = str(var["raw"]["lod0"])   # sin KTX2: Blender no lo importa
             helmet_map.write_text(json.dumps(sample), encoding="utf-8")
             args += ["--thumbs", review, "--helmets", helmet_map]
-        blender("build_driver.py", *args, logfile=str(HELMET_CACHE / "driver.log"), strict=True)
-        for era in shells_data["driver"]["eras"]:
-            for lod in shells_data["driver"]["lods"]:
+        blender("build_driver_human.py", *args, logfile=str(HELMET_CACHE / "driver.log"), strict=True,
+                extra_env={"BLENDER_USER_RESOURCES": mpfb_env["BLENDER_USER_RESOURCES"]})
+        (HELMET_CACHE / "logs").mkdir(parents=True, exist_ok=True)
+        for era in driver["eras"]:
+            for lod in driver["lods"]:
                 name = f"driver-{era['shell']}.{lod['name']}.glb"
-                # Sin prune: los vacíos head_socket y shoulder_l/r tienen que llegar al juego.
-                compress(driver_raw / name, driver_dir / name, 64, keep_nodes=True, extra=["--prune", "false"],
+                # Sin prune: los vacíos head_socket, shoulder_l/r, grip_l/r y wheel_ref tienen que llegar al juego.
+                compress(driver_raw / name, driver_dir / name, lod["textureSize"], keep_nodes=True, extra=["--prune", "false"],
                          logfile=HELMET_CACHE / "logs" / (name + ".log"))
         state["driver"] = driver_key
         state_path.write_text(json.dumps(state, indent=1, sort_keys=True), encoding="utf-8")
-
-    failures += write_helmet_manifest(helmet_designs(), shells_data, state)
+    for era in driver["eras"]:
+        for lod in driver["lods"]:
+            path = driver_dir / f"driver-{era['shell']}.{lod['name']}.glb"
+            budget = driver["budgetBytes"][lod["name"]]
+            if path.exists() and path.stat().st_size > budget:
+                failures.append((path.name, f"{path.stat().st_size} bytes > {budget} (RNF-03)"))
     return failures
 
 
@@ -1083,6 +1266,20 @@ def write_helmet_manifest(entries, shells_data, state):
     lods = [lod["name"] for lod in shells_data["geometry"]["lods"]]
     texture_size = {lod["name"]: lod["textureSize"] for lod in shells_data["geometry"]["lods"]}
     driver_report = {r["shell"]: r for r in json.loads((HELMET_CACHE / "driver-report.json").read_text(encoding="utf-8"))}
+    # Base del piloto (MakeHuman hm08, CC0, generada con MPFB solo en el pipeline): procedencia en el manifiesto y en
+    # los créditos (RF-3D-06, SRS §3.3/§7.3).
+    gen = shells_data["driver"]["generator"]
+    driver_base = {"id": "makehuman-hm08", "title": "MakeHuman base mesh hm08, targets y rig game_engine (vía MPFB " + gen["version"] + ")",
+                   "author": gen["author"], "authorUrl": gen["authorUrl"], "licence": gen["assetsLicence"],
+                   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "sourceUrl": gen["sourceUrl"],
+                   "generator": {"name": gen["name"], "version": gen["version"], "licence": gen["codeLicence"], "url": gen["pageUrl"],
+                                 "sha256": gen["sha256"], "shipped": False},
+                   "assetsUsed": gen["assetsUsed"], "modified": True,
+                   "modifications": "Cuerpo generado con macros propias, sentado en la postura de cada época, mono, guantes, botas y verdugo propios sobre la piel, cráneo bajo el casco quitado y esqueleto reducido a los brazos.",
+                   "attribution": "Cuerpo del piloto basado en MakeHuman (malla base hm08, CC0, MakeHuman Community), generado con MPFB " + gen["version"] + " (GPL-3.0-or-later, solo en el pipeline).",
+                   "riskRipped": False}
+    if driver_base["licence"] != "CC0-1.0":
+        raise SystemExit(f"piloto: la base debe ser CC0 (SRS §3.3/§7.3), no {driver_base['licence']}")
     shells, bodies = [], []
     for spec in shells_data["shells"]:
         shells.append({
@@ -1098,9 +1295,15 @@ def write_helmet_manifest(entries, shells_data, state):
             info = rep["lods"][name]
             path = driver_dir / info["file"]
             files.append({"level": name, "file": f"driver/{info['file']}", "bytes": path.stat().st_size, "sha256": sha256(path), "triangles": info["triangles"]})
+        # Contrato del cuerpo para el runtime (driver-figure.json glbFrame): nodos, huesos de los brazos con piel, agarres
+        # y el aro que supone la postura de reposo (marco glTF: metros, Y arriba, -Z adelante, origen en el punto H).
         bodies.append({"id": f"driver-{spec['id']}", "shell": spec["id"], "from": spec["from"], "to": spec["to"], "lods": files,
                        "headSocketNode": "head_socket", "headSocketM": rep["headSocket"], "headSocketRotation": [0, 0, 0, 1],
-                       "wheelCentreM": rep["wheelCentre"], "license": "own", "riskRipped": False})
+                       "wheelCentreM": rep["wheelCentre"], "wheelNormal": rep["wheelNormal"], "wheelUp": rep["wheelUp"],
+                       "rim": rep["rim"], "wheelNode": "wheel_ref", "gripNodes": {"l": "grip_l", "r": "grip_r"},
+                       "gripsM": rep["grips"], "shoulderNodes": ["shoulder_l", "shoulder_r"], "shouldersM": rep["shoulders"],
+                       "skeleton": rep["skeleton"], "materials": rep["materials"], "massKg": rep["massKg"], "heightM": rep["heightM"],
+                       "license": driver_base["licence"], "base": driver_base["id"], "riskRipped": False})
     # Base de malla de todos los cascos (CC BY 4.0, modificada): la atribución llega al juego y al showroom
     # (RF-3D-06, SRS §3.3/§7.3). Cada GLB de casco es obra derivada: lleva la licencia de la base.
     src = json.loads((ROOT / HELMETS["base"]).read_text(encoding="utf-8"))["source"]
@@ -1144,8 +1347,9 @@ def write_helmet_manifest(entries, shells_data, state):
         "pipelineVersion": PIPELINE_VERSION,
         "baseUrl": "/manager-assets/",
         "license": {"author": "OverCut (librea, texturas y render propios, tools/assets)", "license": "own", "riskRipped": False,
-                    "note": "Librea propia: hechos de cada diseño (colores y disposición) con su fuente, dibujados por nuestro render; ninguna imagen ni logo de terceros. La malla de los cascos deriva de `base` (ver su licencia y atribución); los cuerpos del piloto son geometría propia."},
+                    "note": "Librea propia: hechos de cada diseño (colores y disposición) con su fuente, dibujados por nuestro render; ninguna imagen ni logo de terceros. La malla de los cascos deriva de `base` (ver su licencia y atribución); los cuerpos del piloto derivan de `driverBase` (MakeHuman, CC0)."},
         "base": base,
+        "driverBase": driver_base,
         "budgetBytes": budget,
         "shells": shells,
         "bodies": bodies,
@@ -1174,13 +1378,15 @@ def main():
     elif "heroes" in stages:
         failures += stage_heroes(only, jobs_n, force)
     if "steering" in stages:
-        failures += stage_steering(only, renders)
+        # Absolute: Blender runs from tools/assets, the path is the caller's.
+        split_renders = str(Path(args[args.index("--split-renders") + 1]).resolve()) if "--split-renders" in args else None
+        failures += stage_steering(only, renders, jobs_n, split_renders)
     if "cockpit" in stages:
         failures += stage_cockpit(only)
     if "helmets" in stages:
-        failures += stage_helmets(only, jobs_n, force, review)
+        failures += stage_helmets(only, jobs_n, force, review, only_driver="--only-driver" in args)
     if "manifest" in stages:
-        stage_manifest(only)
+        stage_manifest(only, keep_circuits="--keep-circuits" in args)
     elif "splines" in stages:
         stage_splines()
     if failures:

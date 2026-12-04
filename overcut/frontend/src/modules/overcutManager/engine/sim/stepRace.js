@@ -85,6 +85,7 @@ import { PHASE, PHASE_NAMES, PIT_LANE_BALANCE, boxPosition, buildProfile, create
 import { stageAt, stageInfoAt } from "./pitStop";
 import { WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot } from "../weather";
 import { POWERTRAIN, coastDecel, coastPlan, createDrive, curvatureBins, driveSnapshot, launchAccel, powertrainFor, updateDrive } from "./powertrain";
+import { NO_STEER, steerSnapshotAt, steeringSetup } from "./steering";
 import { aeroSetup, wingsOf } from "./aero";
 import { ENERGY, cellsFor, energyPlanOf, ersSpecOf, fuelEraOf, fuelFlowOf, lapDeployOf, referenceDeployOf, storeKwAt, traceDriveOf } from "../energy";
 import { SC_BALANCE, neutralAfter, neutralLeader, neutralLine, neutralStep, pitClosedFor, scLimit, scRateCap, scSnapshot, unlapExempt, vscDeltaStep, vscRate, vscSnapshot, weaveOf } from "./safetyCar";
@@ -397,6 +398,10 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
   Object.assign(sim, energySetup(state, rules, tables, sim.pt, n));
   // RF-SIM-08 / RF-SIM-05 (aero.js): the DRS flap and 2026's straight mode as drag, per time bin of this circuit.
   sim.aero = aeroSetup(tables, sim.pt, rules, sim.fullBin);
+  // RF-SIM-01 / RF-SIM-02 / RF-3D-05 (steering.js, race-steering.json): the era's steering ratio and lock (Monaco's
+  // own high-lock rack) with the era's wheelbase, for the snapshot's steerRoad / steerWheel. View only: nothing the
+  // race reads (RNF-05).
+  sim.steer = steeringSetup(rules.year ?? state.year, track.ref || null, sim.pt.wheelbase);
   // ERS-4 (RF-SIM-05, SRS 6.2 2026): the overtake mode's extra deployment goes where the car is on the power
   // (fullBin), so its share of the lap's time there sets how much faster it is there - the same time a lap.
   if (sim.overtake) {
@@ -2801,6 +2806,9 @@ export const snapshot = (state) => {
     // RF-SIM-08 / RF-SIM-05 (aero.js; contract with three/): rear flap `wingOpen` (DRS open or 2026 straight mode) and
     // front flap `frontWingOpen` (2026 straight mode only), 0 or 1; 0 in every season without either (SRS §6.2).
     ...wingsOf(sim, i, Math.min(sim.tables.M - 1, (frac(sim.tau[i]) * sim.tables.M) | 0), Boolean(state.safetyCar) || Boolean(sim.red)),
+    // RF-SIM-01 / RF-SIM-02 / RF-3D-05 (steering.js; contract with three/): road-wheel and steering-wheel angle (rad,
+    // + = right) from the path the car drives where it is, the era's ratio and lock; null in the pit lane.
+    ...steerOf(sim, i),
   }));
   // SIM-3 / F1M24-GAMEPLAY §1.7 `snapshot.start` (on the array, so `snapshot(state)[i]` stays per car).
   cars.start = startOf(state);
@@ -2813,6 +2821,19 @@ export const snapshot = (state) => {
   cars.weather = weatherOf(state);
   cars.spray = state.cars.map((car, i) => sprayOf(state, i));
   return cars;
+};
+
+/**
+ * RF-SIM-01 / RF-SIM-02 (steering.js): `steerRoad` and `steerWheel` of car `i` - on the road (the cooldown lap's own
+ * place and speed past the flag) from the curvature of its path at its share and lateral offset, the speed and the
+ * error being paid; NO_STEER (both null) in the pit lane, out of the race once it started, or without the racing line's geometry.
+ */
+const steerOf = (sim, i) => {
+  if (!sim.steer || sim.inPit[i] !== 0 || !sim.side || !sim.side.track) return NO_STEER;
+  const cool = sim.cool[i] === 1;
+  // Before the lights every car is on the grid or on the formation lap (not yet `active`): steered like on the road.
+  if (!cool && !sim.active[i] && sim.started) return NO_STEER;
+  return steerSnapshotAt(sim.steer, sim.side.track, cool ? sim.coolP[i] : sim.P[i], cool ? sim.coolLat[i] : sim.lat[i], cool ? sim.coolV[i] : sim.v[i], sim.incident[i]);
 };
 
 /** SIM-C4 (AUD-C9): car `i`'s weave offset now (m, 3 decimals), 0 when nobody weaves. */

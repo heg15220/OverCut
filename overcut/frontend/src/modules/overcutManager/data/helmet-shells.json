@@ -1,5 +1,5 @@
 {
- "$comment": "Carcasas de casco por época y cuerpo del piloto genérico (RF-3D-02, RF-3D-05, RNF-03, RNF-07, SRS §6). Datos de presentación que lee tools/assets/blender/build_helmet.py y build_driver.py; la forma va por año, nunca en data/helmets/designs-*.json. Metros y grados; marco de Blender (Y adelante, Z arriba) con origen en el centro de la cabeza; el GLB sale con -Z adelante e Y arriba. Geometría propia: ninguna malla de terceros. Esquema: engine/packs/schema/helmet-shells.schema.json. shells[].base: cómo sale la época de la base de malla (data/helmet-base.json, tools/assets/blender/prepare_helmet_base.py): spoiler, topVent y chinSpoiler = null (sin pieza), {mode: source, heightScale} (la pieza del modelo de origen con su altura sobre la carcasa escalada por heightM de la época / heightM de 2019) o {mode: lip} (labio generado con los parámetros de spoiler); hansPosts = postes del origen sí o no; apertureTopShiftDeg = aperture.topDeg de 2019 menos el de la época (el borde superior de la abertura sube); la franja de la visera sale de visor.stripVisibleM (alto que se ve delante de la abertura, bajo su borde superior: en un casco real la visera solapa la carcasa y el resto del alto total stripHeightM, el dato del reglamento o de las fotos, queda encima de ella; antes la base dibujaba los stripHeightM enteros dentro del hueco y la franja tapaba un tercio de la visera) y la lengüeta de visor.tearOffTab.",
+ "$comment": "Carcasas de casco por época y cuerpo del piloto genérico (RF-3D-02, RF-3D-05, RNF-03, RNF-07, SRS §6). Datos de presentación que lee tools/assets/blender/build_helmet.py y build_driver_human.py; la forma va por año, nunca en data/helmets/designs-*.json. Metros y grados; marco de Blender (Y adelante, Z arriba) con origen en el centro de la cabeza; el GLB sale con -Z adelante e Y arriba. Cascos: forma de la base de malla CC BY de data/helmet-base.json (sin su pintura). Piloto (driver): humano de MakeHuman (malla base hm08, CC0) generado con MPFB solo en el pipeline (ver driver.generator). Esquema: engine/packs/schema/helmet-shells.schema.json. shells[].base: cómo sale la época de la base de malla (data/helmet-base.json, tools/assets/blender/prepare_helmet_base.py): spoiler, topVent y chinSpoiler = null (sin pieza), {mode: source, heightScale} (la pieza del modelo de origen con su altura sobre la carcasa escalada por heightM de la época / heightM de 2019) o {mode: lip} (labio generado con los parámetros de spoiler); hansPosts = postes del origen sí o no; apertureTopShiftDeg = aperture.topDeg de 2019 menos el de la época (el borde superior de la abertura sube); la franja de la visera sale de visor.stripVisibleM (alto que se ve delante de la abertura, bajo su borde superior: en un casco real la visera solapa la carcasa y el resto del alto total stripHeightM, el dato del reglamento o de las fotos, queda encima de ella; antes la base dibujaba los stripHeightM enteros dentro del hueco y la franja tapaba un tercio de la visera) y la lengüeta de visor.tearOffTab.",
  "version": 1,
  "geometry": {
   "$comment": "Superficie paramétrica: phi = ángulo alrededor (0 = frente, +90 = costado izquierdo del piloto), theta = ángulo desde el cénit hasta el borde inferior thetaBottom(phi); s = 1 - theta/thetaBottom (0 = borde inferior, 1 = cénit). Las UV de la librea son las coordenadas nominales de DESIGN-SCHEMA.md: la abertura de cada época cae siempre en u ±apertureNominal.uHalf y v apertureNominal.vBottom..vTop, así una textura sirve para todas las carcasas. Por debajo del ecuador la carcasa baja lowerM por cada 40 grados de theta y se estrecha lowerTaper (cuadrático), como la parte baja casi cilíndrica de un integral.",
@@ -526,56 +526,165 @@
   }
  ],
  "driver": {
-  "$comment": "Piloto genérico sentado (build_driver.py). subdivisions: niveles de Subdivision de brazos, piernas y guantes; tronco y cabeza llevan uno más. Origen en el punto H (cadera), Y adelante, Z arriba. Un cuerpo por carcasa (el HANS y la postura cambian por época). Las ranuras de material suit_primary, suit_secondary y suit_accent salen en blanco para que three.js las tiña con los colores del equipo.",
-  "segments": {
-   "spineM": 0.47,
-   "neckM": 0.1,
-   "shoulderHalfM": 0.2,
-   "upperArmM": 0.3,
-   "forearmM": 0.27,
-   "handM": 0.08,
-   "thighM": 0.44,
-   "shinM": 0.44
+  "$comment": "Piloto genérico sentado (tools/assets/blender/build_driver_human.py; RF-3D-02, RF-3D-04, RF-3D-05, RNF-02, RNF-03, RNF-07, SRS §6). Humano de MakeHuman generado con MPFB solo en el pipeline (generator: el código de MPFB es GPL y nunca se distribuye; al GLB solo llegan la malla base hm08, los targets y los pesos del rig game_engine, todos CC0). Marco de Blender (Y adelante, Z arriba, X a la derecha del piloto) con origen en el punto H (centro de las cabezas de los fémures); el GLB sale con -Z adelante e Y arriba. Un cuerpo por carcasa (postura, volante, HANS y detalles del mono cambian por época). El mono es la propia piel del humano inflada unos milímetros (suit), con pliegues, cuello, cremallera, hombreras, cinturón y puños; guantes con los dedos cerrados sobre el aro del volante medio (wheel) y botas. Solo los brazos llevan piel (skin): huesos root (estático), clavicle, upper_arm, forearm y hand por lado, para que three.js mueva las manos con el volante (IK de dos huesos); vacíos grip_l/grip_r en el centro de la sección del aro que agarra cada mano y wheel_ref en el centro del aro (extras: radio y plano supuestos). Ranuras de material blancas para teñirlas en three.js: suit_primary, suit_secondary, suit_accent, gloves y boots; balaclava, skin, eyes y hans fijos.",
+  "generator": {
+   "id": "mpfb",
+   "name": "MPFB 2 (MakeHuman plugin for Blender)",
+   "version": "2.0.18",
+   "archiveUrl": "https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip",
+   "sha256": "c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad",
+   "pageUrl": "https://extensions.blender.org/add-ons/mpfb/",
+   "sourceUrl": "https://github.com/makehumancommunity/mpfb2",
+   "codeLicence": "GPL-3.0-or-later",
+   "assetsLicence": "CC0-1.0",
+   "assetsUsed": [
+    "data/3dobjs/base.obj (malla base hm08, CC0 desde 2020 según su cabecera)",
+    "data/targets/macrodetails/* (macros de sexo, edad, músculo, peso, proporciones y altura) y data/targets/neck/measure-neck-circ-incr",
+    "data/rigs/standard/rig.game_engine.json y weights.game_engine.json"
+   ],
+   "author": "MakeHuman Community (Data Collection AB, Joel Palmius, Jonas Hauquier)",
+   "authorUrl": "https://www.makehumancommunity.org"
   },
-  "radii": {
-   "pelvisM": 0.15,
-   "waistM": 0.13,
-   "chestM": 0.16,
-   "shoulderM": 0.06,
-   "upperArmM": 0.05,
-   "elbowM": 0.042,
-   "wristM": 0.032,
-   "handM": 0.04,
-   "neckM": 0.055,
-   "headM": 0.085,
-   "thighM": 0.075,
-   "kneeM": 0.05,
-   "ankleM": 0.04,
-   "footM": 0.045
+  "macros": {
+   "gender": 1.0,
+   "age": 0.5,
+   "muscle": 0.75,
+   "weight": 0.56,
+   "proportions": 0.8,
+   "height": 0.5,
+   "cupsize": 0.5,
+   "firmness": 0.5,
+   "race": {
+    "caucasian": 0.8,
+    "asian": 0.1,
+    "african": 0.1
+   }
+  },
+  "rig": "game_engine",
+  "pose": {
+   "spineBendDeg": {
+    "spine_01": 0,
+    "spine_02": -6,
+    "spine_03": -12
+   },
+   "neckShare": 0.5,
+   "kneeHalfM": 0.12,
+   "ankleHalfM": 0.1,
+   "footPitchDeg": 40,
+   "elbowPole": [
+    0.5,
+    0,
+    -0.85
+   ],
+   "hand": {
+    "pitchDeg": 25,
+    "yawDeg": 15,
+    "rollDeg": 0,
+    "gripAlongShare": 0.75,
+    "gripPalmM": 0.03,
+    "forearmTwistShare": 0.7
+   },
+   "fingerMaxCurlDeg": 100,
+   "fingerRadiusM": 0.011,
+   "clavicleForwardDeg": 14,
+   "thumb": {
+    "faceShare": 1.0,
+    "inwardM": 0.06,
+    "upM": 0.015
+   }
   },
   "wheel": {
-   "gripHalfM": 0.135,
-   "gripTiltDeg": 20
+   "$comment": "Aro supuesto en la postura de reposo: medio ancho y medio alto del aro medio de los 153 volantes medidos (data/car-steering.json rimM, media 0,284 x 0,189 m), sección gruesa de las empuñaduras e inclinación de la cara (normal hacia el piloto y algo arriba, como car-steering.json normal). grip = centro de la sección agarrada: a gripInsetM hacia dentro del borde lateral y gripDropM por debajo del centro (9:15).",
+   "rimHalfWidthM": 0.142,
+   "rimHalfHeightM": 0.095,
+   "rimSectionRadiusM": 0.016,
+   "gripInsetM": 0.016,
+   "gripDropM": 0.02,
+   "faceTiltDeg": 8
   },
-  "maxTriangles": 8000,
+  "suit": {
+   "offsetM": {
+    "suit_primary": 0.006,
+    "suit_secondary": 0.006,
+    "suit_accent": 0.007,
+    "gloves": 0.002,
+    "boots": 0.005,
+    "balaclava": 0.002,
+    "skin": 0,
+    "eyes": 0
+   },
+   "folds": {
+    "amplitudeM": 0.003,
+    "wavelengthM": 0.035,
+    "reachM": 0.07,
+    "joints": [
+     "lowerarm",
+     "calf",
+     "thigh"
+    ]
+   },
+   "gauntlet": {
+    "lengthM": 0.07,
+    "flareM": 0.01
+   },
+   "cuffM": 0.025,
+   "collarM": 0.035,
+   "beltHalfM": 0.025,
+   "zipHalfM": 0.008,
+   "epauletteHalfM": 0.017,
+   "armStripeShare": 0.25,
+   "legStripeShare": 0,
+   "smooth": {
+    "factor": 0.5,
+    "suitIterations": 3,
+    "bootsIterations": 25,
+    "toeIterations": 0
+   },
+   "sideFrontDeg": 62,
+   "sideBackDeg": 55,
+   "bootM": 0.06,
+   "epauletteStart": 0.35,
+   "sideBottomM": 0.1,
+   "collarBelowM": 0.005,
+   "collarSegments": 28,
+   "collarProbeM": 0.06,
+   "pieceLiftM": 0.0015,
+   "pieceThicknessM": 0.003
+  },
+  "head": {
+   "socketAlong": 0.42,
+   "socketForwardM": 0.015,
+   "cullBehindM": 0.0,
+   "cullAboveM": 0.05,
+   "eyeSlot": {
+    "halfWidthM": 0.05,
+    "halfHeightM": 0.017
+   }
+  },
+  "skin": {
+   "maxInfluences": 4,
+   "minWeight": 0.01
+  },
+  "maxTriangles": {
+   "lod0": 30000,
+   "lod1": 7000
+  },
+  "budgetBytes": {
+   "lod0": 1258291,
+   "lod1": 256000
+  },
   "lods": [
    {
     "name": "lod0",
-    "subdivisions": 1,
-    "decimate": 1.0
+    "decimate": 1.0,
+    "textureSize": 64
    },
    {
     "name": "lod1",
-    "subdivisions": 0,
-    "decimate": 1.0
+    "decimate": 0.22,
+    "textureSize": 64
    }
   ],
-  "zones": {
-   "accentCollarM": 0.05,
-   "accentCuffM": 0.04,
-   "accentBeltM": 0.04,
-   "secondarySideShare": 0.72
-  },
   "eras": [
    {
     "shell": "1980",
@@ -583,11 +692,22 @@
     "headPitchDeg": 10,
     "wheelCentre": [
      0,
-     0.34,
+     0.26,
      0.4
     ],
-    "kneeLift": 0.2,
-    "hans": false
+    "hans": false,
+    "kneeLiftM": 0.2,
+    "neckTargets": [
+     {
+      "target": "neck/measure-neck-circ-incr",
+      "weight": 0.25
+     }
+    ],
+    "suit": {
+     "belt": true,
+     "epaulettes": true,
+     "armStripe": false
+    }
    },
    {
     "shell": "1993",
@@ -595,11 +715,22 @@
     "headPitchDeg": 14,
     "wheelCentre": [
      0,
-     0.32,
+     0.24,
      0.38
     ],
-    "kneeLift": 0.17,
-    "hans": false
+    "hans": false,
+    "kneeLiftM": 0.17,
+    "neckTargets": [
+     {
+      "target": "neck/measure-neck-circ-incr",
+      "weight": 0.7
+     }
+    ],
+    "suit": {
+     "belt": true,
+     "epaulettes": true,
+     "armStripe": false
+    }
    },
    {
     "shell": "1997",
@@ -607,11 +738,22 @@
     "headPitchDeg": 18,
     "wheelCentre": [
      0,
-     0.3,
+     0.22,
      0.37
     ],
-    "kneeLift": 0.16,
-    "hans": false
+    "hans": false,
+    "kneeLiftM": 0.16,
+    "neckTargets": [
+     {
+      "target": "neck/measure-neck-circ-incr",
+      "weight": 0.7
+     }
+    ],
+    "suit": {
+     "belt": true,
+     "epaulettes": true,
+     "armStripe": false
+    }
    },
    {
     "shell": "2003",
@@ -619,11 +761,22 @@
     "headPitchDeg": 20,
     "wheelCentre": [
      0,
-     0.3,
+     0.22,
      0.36
     ],
-    "kneeLift": 0.15,
-    "hans": true
+    "hans": true,
+    "kneeLiftM": 0.15,
+    "neckTargets": [
+     {
+      "target": "neck/measure-neck-circ-incr",
+      "weight": 0.7
+     }
+    ],
+    "suit": {
+     "belt": false,
+     "epaulettes": true,
+     "armStripe": false
+    }
    },
    {
     "shell": "2011",
@@ -631,11 +784,22 @@
     "headPitchDeg": 22,
     "wheelCentre": [
      0,
-     0.3,
+     0.22,
      0.35
     ],
-    "kneeLift": 0.15,
-    "hans": true
+    "hans": true,
+    "kneeLiftM": 0.15,
+    "neckTargets": [
+     {
+      "target": "neck/measure-neck-circ-incr",
+      "weight": 0.7
+     }
+    ],
+    "suit": {
+     "belt": false,
+     "epaulettes": true,
+     "armStripe": false
+    }
    },
    {
     "shell": "2019",
@@ -643,22 +807,46 @@
     "headPitchDeg": 24,
     "wheelCentre": [
      0,
-     0.3,
+     0.22,
      0.35
     ],
-    "kneeLift": 0.15,
-    "hans": true
+    "hans": true,
+    "kneeLiftM": 0.15,
+    "neckTargets": [
+     {
+      "target": "neck/measure-neck-circ-incr",
+      "weight": 0.7
+     }
+    ],
+    "suit": {
+     "belt": false,
+     "epaulettes": true,
+     "armStripe": false
+    }
    }
   ],
   "hansCollar": {
-   "backHeightM": 0.09,
-   "yokeHalfM": 0.11,
-   "thicknessM": 0.022
+   "backHeightM": 0.08,
+   "yokeHalfM": 0.085,
+   "thicknessM": 0.013,
+   "chestDropM": 0.12
   },
   "sources": [
    {
-    "url": "https://www.blender.org/download/demo-files/",
-    "what": "Proporciones de referencia de las Human Base Meshes (CC0); la malla se genera con nuestro propio esqueleto y el modificador Skin, sin copiar ninguna."
+    "url": "https://extensions.blender.org/add-ons/mpfb/",
+    "what": "MPFB 2.0.18 (GPL-3.0-or-later): genera el humano de MakeHuman en el pipeline; su código no se distribuye."
+   },
+   {
+    "url": "https://github.com/makehumancommunity/mpfb2",
+    "what": "Código fuente de MPFB y sus datos: la malla base hm08 (cabecera de data/3dobjs/base.obj: «explicitly released as CC0 in september 2020»), los targets de macros y los pesos del rig game_engine, CC0."
+   },
+   {
+    "url": "https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md",
+    "what": "Licencia de MPFB: código GPLv3; assets (malla base, targets, rigs, pesos, JSON de malla) CC0 1.0 (LICENSE.ASSETS.md); la salida (exportaciones, datos generados por script) no lleva lógica del programa y no tiene restricciones."
+   },
+   {
+    "url": "https://www.fia.com/regulation/category/123",
+    "what": "Equipamiento del piloto por época (FIA 8856 monos, HANS obligatorio desde 2003): HANS solo desde 2003 (helmet-shells.json shells[].hansPosts)."
    }
   ]
  }

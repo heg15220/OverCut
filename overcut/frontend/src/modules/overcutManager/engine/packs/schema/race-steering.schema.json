@@ -1,0 +1,259 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "RNF-07: esquema de data/balance/race-steering.json (dirección por era: relación volante/rueda, bloqueo, subviraje por g, bloqueo propio de un circuito, correcciones por error y suavizado de la vista; RF-SIM-01, RF-SIM-02, RF-3D-05). Lo comprueba engine/sim/steering.test.js.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "geometry",
+    "eras",
+    "circuitLock",
+    "incident",
+    "view"
+  ],
+  "definitions": {
+    "positive": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 1950,
+      "maximum": 2030
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "secondary",
+        "pending"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lockDeg": {
+      "type": "number",
+      "minimum": 5,
+      "maximum": 35
+    }
+  },
+  "properties": {
+    "$comment": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "halfWindowM",
+        "stepM",
+        "previewSec",
+        "maxHalfWindowM",
+        "straightRadiusM"
+      ],
+      "properties": {
+        "$comment": {
+          "type": "string"
+        },
+        "halfWindowM": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "stepM": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 10
+        },
+        "previewSec": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "maxHalfWindowM": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "straightRadiusM": {
+          "type": "number",
+          "minimum": 50,
+          "maximum": 5000
+        }
+      }
+    },
+    "eras": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to",
+          "ratio",
+          "roadLockDeg",
+          "understeerDegPerG",
+          "powerSteering",
+          "status",
+          "source"
+        ],
+        "properties": {
+          "from": {
+            "$ref": "#/definitions/year"
+          },
+          "to": {
+            "$ref": "#/definitions/year"
+          },
+          "ratio": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 25
+          },
+          "roadLockDeg": {
+            "$ref": "#/definitions/lockDeg"
+          },
+          "understeerDegPerG": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "powerSteering": {
+            "type": "boolean"
+          },
+          "status": {
+            "$ref": "#/definitions/status"
+          },
+          "source": {
+            "$ref": "#/definitions/text"
+          }
+        }
+      }
+    },
+    "circuitLock": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "layoutRef",
+          "from",
+          "to",
+          "roadLockDeg",
+          "status",
+          "source"
+        ],
+        "properties": {
+          "layoutRef": {
+            "$ref": "#/definitions/text"
+          },
+          "from": {
+            "$ref": "#/definitions/year"
+          },
+          "to": {
+            "$ref": "#/definitions/year"
+          },
+          "roadLockDeg": {
+            "$ref": "#/definitions/lockDeg"
+          },
+          "status": {
+            "$ref": "#/definitions/status"
+          },
+          "source": {
+            "$ref": "#/definitions/text"
+          }
+        }
+      }
+    },
+    "incident": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wide",
+        "spin"
+      ],
+      "properties": {
+        "$comment": {
+          "type": "string"
+        },
+        "wide": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "extraRoadDeg"
+          ],
+          "properties": {
+            "extraRoadDeg": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            }
+          }
+        },
+        "spin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "counterLockShare"
+          ],
+          "properties": {
+            "counterLockShare": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "smoothingRate",
+        "yawFallback"
+      ],
+      "properties": {
+        "$comment": {
+          "type": "string"
+        },
+        "smoothingRate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "engine",
+            "fallback"
+          ],
+          "properties": {
+            "engine": {
+              "$ref": "#/definitions/positive"
+            },
+            "fallback": {
+              "$ref": "#/definitions/positive"
+            }
+          }
+        },
+        "yawFallback": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "gain",
+            "maxRoadDeg"
+          ],
+          "properties": {
+            "gain": {
+              "$ref": "#/definitions/positive"
+            },
+            "maxRoadDeg": {
+              "$ref": "#/definitions/lockDeg"
+            }
+          }
+        }
+      }
+    }
+  }
+}

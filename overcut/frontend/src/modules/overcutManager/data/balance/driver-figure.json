@@ -38,12 +38,18 @@
     "torso": { "$comment": "Solo en los coches GLB sin cuerpo del pipeline: torso propio (cápsula) bajo la cabeza; en los procedurales el torso es el del coche (carModel.js belt).", "radiusM": 0.15, "lengthM": 0.3, "fromHead": { "ahead": -0.1, "up": -0.36 }, "tiltDeg": 30 }
   },
   "glbFrame": {
-    "$comment": "Marco de los GLB de casco y cuerpo del pipeline (tools/assets, data/helmet-shells.json): metros, Y arriba, frente a -Z, como los coches. Casco: origen en el centro de la cabeza. Cuerpo (origen en el punto H): el centro de la cabeza es el nodo headSocketNode o, sin él, headSocketM de su entrada del manifiesto; con armsFrom glb los brazos del cuerpo (posados en su volante) sustituyen a los propios cuando el GLB llega. Ranuras de material del mono: suit_primary (color 1 del equipo), suit_secondary y suit_accent (color 2).",
+    "$comment": "Marco de los GLB de casco y cuerpo del pipeline (tools/assets, data/helmet-shells.json): metros, Y arriba, frente a -Z, como los coches. Casco: origen en el centro de la cabeza. Cuerpo (origen en el punto H; humano de MakeHuman CC0 desde el 2026-12-04, tools/assets/blender/build_driver_human.py): el centro de la cabeza es el nodo headSocketNode o, sin él, headSocketM de su entrada del manifiesto; con armsFrom glb los brazos del cuerpo (posados en su volante) sustituyen a los propios cuando el GLB llega. Piel solo en los brazos (RF-3D-04, RF-SIM-01/02): esqueleto rootBone (estático) + armBones por lado [clavícula, brazo, antebrazo, mano]; en reposo cada palma abraza el aro supuesto (manifiesto bodies[].rim, extras overcutRim de wheelNode) en el vacío gripNodes de su lado, con ejes locales X = derecha del piloto, Y = arriba en el plano del aro y Z = normal del aro hacia el piloto (los mismos que wheelNode, en el centro del aro). Para girar el volante un ángulo, el runtime gira cada agarre alrededor de la normal del aro, lleva la mano con él (mano rígida respecto a su agarre) y resuelve brazo y antebrazo con IK de dos huesos; para otro volante (data/car-steering.json), agarre destino = mismo marco relativo sobre el aro medido. El GLB tiene piel: clonar con SkeletonUtils.clone, no Object3D.clone. Ranuras de material del mono: suit_primary (color 1 del equipo), suit_secondary y suit_accent (color 2); gloves y boots en blanco para teñir (suit.glovesColor, suit.bootsColor); balaclava, skin, eyes y hans fijos.",
     "forwardAxis": "-Z",
     "headSocketNode": "head_socket",
     "shoulderNodes": ["shoulder_l", "shoulder_r"],
+    "gripNodes": ["grip_l", "grip_r"],
+    "wheelNode": "wheel_ref",
+    "rootBone": "root",
+    "armBones": {"l": ["clavicle_l", "upper_arm_l", "forearm_l", "hand_l"], "r": ["clavicle_r", "upper_arm_r", "forearm_r", "hand_r"]},
     "suitMaterials": ["suit_primary", "suit"],
     "suitAccentMaterials": ["suit_secondary", "suit_accent"],
+    "glovesMaterials": ["gloves"],
+    "bootsMaterials": ["boots"],
     "armsFrom": "glb"
   },
   "helmetGlb": {
@@ -55,10 +61,11 @@
     "transparentRenderOrder": 1
   },
   "suit": {
-    "$comment": "Mono del color 1 del equipo de esa temporada (los mismos colores que el coche, Race3D cars[].color/color2); antes de 1975 sin color de equipo (eraNeutralTo) beis.",
+    "$comment": "Mono del color 1 del equipo de esa temporada (los mismos colores que el coche, Race3D cars[].color/color2); antes de 1975 sin color de equipo (eraNeutralTo) beis. Guantes y botas del cuerpo GLB (glbFrame glovesMaterials/bootsMaterials): glovesColor y bootsColor.",
     "neutralColor": "#C9C4B4",
     "eraNeutralTo": 1974,
     "glovesColor": "#1A1C20",
+    "bootsColor": "#1A1C20",
     "roughness": 0.85
   },
   "fallbackDesign": {

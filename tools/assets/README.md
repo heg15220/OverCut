@@ -86,6 +86,31 @@ por su volante `COULTWHL` (antes por la placa `WHEELBACK` de detrás del salpica
 ojo del Minardi de 2002 avanza a 0,51 m; en 13 coches el borde del aro o del marco de la pantalla del modelo tapa
 desde el ojo hasta un tercio de la rejilla (`screenOccluded` ≤ 0,33), con la pantalla a la vista en el volante.
 
+**El volante como nodo propio (`blender/split_steering.py`, RF-3D-05, RF-3D-04, RF-SIM-01; 2026-12-04).** La
+misma etapa `steering` separa después el volante medido de cada coche en un nodo `steering_wheel` en todos sus LOD
+(`.cache/out/cars/<id>.lod<k>.steer.glb`, con el mismo Decimate encadenado que `normalize_car.py`), y la etapa
+`cars` comprime esos LOD en lugar de los sin separar mientras estén al día (`<id>.steer.json`: estado, huella de
+las entradas y triángulos; `steering` llama a `cars` al final y solo recomprime lo que cambia, también el hero).
+El nodo tiene su origen en el medio del aro (el centro medido desplazado de lado `pivotShiftM`, porque una palanca
+o una pieza de la cabina en la semilla lo apartaba hasta 3,5 cm) y su marco local glTF X = arriba × normal,
+Y = arriba del volante, Z = normal (la columna, hacia el piloto): girarlo sobre su Z local gira el volante, con
+ángulo positivo en sentido antihorario visto por el piloto (curva a la izquierda). El corte: la pieza principal
+(la de más área del aro nombrado o del aro geométrico) da el fondo del volante; entran enteras, nunca cortadas, las
+piezas de la semilla que tocan la silueta del volante en su plano (huecos rellenos), las que tienen forma de aro
+alrededor de una placa nombrada (centradas en la columna o pares de empuñaduras) y las pequeñas que caen dentro de
+la silueta, todas dentro del fondo con márgenes; la columna, el salpicadero, sus relojes y el borde de la cabina se
+quedan en el coche. Márgenes en `assets.config.json` `steering.split` y por coche en `steering.review.<id>.split`
+(los mismos márgenes, `wheelMaterials` para elegir el volante por material con su propio marco, `measuredApart`, o
+`reject`). Sin aro que separar (`method` `none` o `lcd`) el coche queda `node.status: "fallback"` con el motivo y el
+visor pone su propio aro procedural. Todo va a `data/car-steering.json` `node`. Orden:
+`python tools/assets/build_assets.py steering manifest --keep-circuits --jobs 4 [--split-renders <carpeta>]`
+(con `--split-renders`, `<id>.split.png`: el nodo en rojo a 0°, +90° y −90° desde detrás del volante y un corte
+lateral). Revisión del 2026-12-04 de los 154 coches separados con esas imágenes: arreglados el Benetton de 1997
+(`FA15_STW` se nombra ahora con `stw`; antes el aro era un panel del salpicadero 12 cm por delante), el Williams de
+1997 (el aro se busca alrededor de lo nombrado, no junto a la posición esperada), el Ferrari de 1994 (aro de cuero
+por `wheelMaterials`), el Williams de 2005 y los Audi y Cadillac de 2026 (`backM` propio: aro, barra de luces y levas
+más atrás de la placa).
+
 **Borde de la cabina y altura del piloto (`cockpit_rims.mjs`, RF-3D-05, RF-3D-06, RNF-07; 2026-12-02).**
 `build_assets.py cockpit` (o `node tools/assets/cockpit_rims.mjs [--only <regex>]`, sin Blender) mide en cada
 coche procesado (LOD1 de `public/manager-assets`, Meshopt) la altura del borde de la cabina junto a la cabeza del
@@ -164,6 +189,8 @@ vuelta) o si tiene `approved: true`. El manifiesto guarda `meetsCriterion` y `re
 ```bash
 python tools/assets/build_assets.py helmets --jobs 4                     # todos los data/helmets/designs-*.json
 python tools/assets/build_assets.py helmets --only ayrton-senna,lewis-hamilton-8 --review .cache/helmets/review
+python tools/assets/setup_mpfb.py                                         # MPFB para el piloto (lo hace la etapa si falta)
+python tools/assets/build_assets.py helmets --only-driver --review .cache/driver-body/renders   # solo el piloto
 ```
 
 Librea **propia** sobre una base de malla **CC BY 4.0 modificada** (RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-07,
@@ -194,12 +221,30 @@ valores del render en `data/helmet-livery.json` (los dos con esquema en `engine/
    (transparente, tinte clear/smoke/iridium/gold), `helmet_visor_strip` (franja de la visera del diseño; en
    2011–2018 la de Zylon, negra si el diseño no da color; oculta si no hay color), `helmet_trim`, `helmet_interior`,
    `helmet_tearoff`.
-3. **Piloto** (`blender/build_driver.py`): esqueleto de puntos con radios → modificador Skin + Subdivision, brazos
-   con IK de dos huesos hasta el volante (`wheelCentre` por época), guantes, botas, verdugo y collarín HANS con
-   correas a los postes del casco desde 2003. Origen en el punto H, morro a -Z, vacío `head_socket` donde va el origen
-   del casco (centro de la cabeza, sin giro). Materiales blancos para teñir en three.js: `suit_primary`,
-   `suit_secondary` (mangas y costados), `suit_accent` (cuello, cinturón y puños), `gloves`, `boots`; fijos
-   `balaclava` y `hans`. ≤ 8.000 triángulos (`driver.maxTriangles`).
+3. **Piloto** (`blender/build_driver_human.py`, desde el 2026-12-04; RF-3D-02, RF-3D-04, RF-3D-05, RNF-02, RNF-03,
+   RNF-07, SRS §3.3/§6/§7.3): humano de **MakeHuman** generado con **MPFB 2** (versión y sha256 fijados en
+   `helmet-shells.json driver.generator`). `python tools/assets/setup_mpfb.py` descarga el zip de
+   extensions.blender.org, comprueba el sha256 y lo instala con `blender --command extension install-file` en un perfil
+   de Blender propio del repo (`.cache/mpfb/blender-user`, variable `BLENDER_USER_RESOURCES`); la etapa lo llama sola
+   si falta. El código de MPFB (GPL-3.0-or-later) corre solo aquí y nunca se copia; al GLB llegan solo la malla base
+   hm08, los targets de macros/cuello y los pesos del rig `game_engine`, que son CC0 (`LICENSE.md` de MPFB, sección C;
+   crédito en `manager-helmets.json driverBase`). Por época: macros de un piloto adulto (~1,74 m, ~68 kg, atlético) y
+   cuello más grueso desde 1993 (`eras[].neckTargets`); postura con el respaldo `seatBackDeg`, cabeza casi horizontal,
+   piernas hacia los pedales y manos en el aro medio a las 9:15 (`driver.wheel`: media de `car-steering.json rimM`) con
+   los dedos cerrados sobre la sección del aro y el pulgar en la cara del volante. La postura se hornea y pasa a ser la
+   de reposo; el esqueleto exportado queda en `root` (estático) y `clavicle/upper_arm/forearm/hand_l|r` (dedos dentro
+   de la mano), con piel solo en los brazos. El mono es la propia piel inflada por material (`suit.offsetM`), con la
+   anatomía alisada, pliegues en codos, rodillas y caderas, bordes limpios cortados con planos (paneles laterales,
+   cinturón solo hasta 2002, cremallera, puño del guante con vuelo sobre la manga, puños, caña de la bota), cuello y
+   hombreras como piezas propias, verdugo con la ranura de los ojos y cráneo bajo el casco quitado; HANS desde 2003
+   pegado al mono con correas a los postes del casco. Nodos: `head_socket`, `shoulder_l/r`, `grip_l/r` (centro de la
+   sección del aro que agarra cada mano) y `wheel_ref` (centro del aro; extras `overcutRim`), los tres con ejes X =
+   derecha, Y = arriba en el plano del aro, Z = normal hacia el piloto. Materiales blancos para teñir: `suit_primary`,
+   `suit_secondary`, `suit_accent`, `gloves`, `boots`; fijos `balaclava`, `skin`, `eyes`, `hans`. Presupuestos en
+   `driver.maxTriangles` / `driver.budgetBytes` (lod0 ≤ 30.000 triángulos y 1,2 MB; lod1 ≤ 7.000 y 250 KB; hoy
+   ~28.000 / ~6.100 triángulos y ~207 / ~74 KB con Meshopt, sin texturas). `--only-driver` rehace solo el piloto y el
+   manifiesto; con `--review` deja frente, lado, 3/4, cenital, T-cam, cabeza y agarre de cada época, con un casco de
+   `.cache/helmets/raw` en el `head_socket` y el aro supuesto.
 4. gltf-transform (Meshopt + KTX2; la textura de lod1 baja a 512) y manifiesto versionado
    `data/manager-helmets.json` (esquema `manager-helmets.schema.json`): `base` con la atribución del modelo de origen
    (`id`, `title`, `author`, `authorUrl`, `licence`, `licenceUrl`, `sourceUrl`, `modified`, `modifications`,

@@ -66,7 +66,9 @@ from common import import_glb, log, write_json, script_args  # noqa: E402
 # "wheel" alone also names steering wheels (RB06WHEEL, Wheel1Mtl, FERRARIWHEEL...), and so does "whl" (BARWHL,
 # JORWHL, and the 1997 McLaren's COULTWHL, whose only "wheel" is a WHEELBACK plate 0.2 m ahead, behind the
 # dashboard): the road wheels never reach the cockpit box, so a material of theirs cannot be picked there.
-NAME = re.compile(r"steer|wheel|whl|volante|(^|[^a-z])sw($|[^a-z])|sw_|_sw|lcd|display", re.I)
+# "stw" too (the 1997 Benetton's FA15_STW: the whole wheel, 22.500 triangles, that nothing else named; without it
+# the rim was a flat BENCPIT97 dashboard panel 12 cm ahead of it, and split_steering.py had nothing to turn).
+NAME = re.compile(r"steer|wheel|whl|volante|(^|[^a-z])sw($|[^a-z])|sw_|_sw|(^|[^a-z])stw($|[^a-z])|lcd|display", re.I)
 NOT_NAME = re.compile(r"hub|blur|nut|(^|_)rim|cover|windlet|screw|tyre|tire|laptop", re.I)
 SCREEN = re.compile(r"lcd|display", re.I)
 
@@ -110,8 +112,9 @@ def parse():
     return out, files, renders, wheelbase, head
 
 
-def triangles(meshes):
-    """Every triangle in the glTF frame: corners (n,3,3), material/object name per triangle."""
+def triangles(meshes, owners=None):
+    """Every triangle in the glTF frame: corners (n,3,3), material/object name per triangle. With `owners` (a list)
+    it also gets, per mesh, (object, polygon index of each triangle) for blender/split_steering.py."""
     depsgraph = bpy.context.evaluated_depsgraph_get()
     corners, names = [], []
     for ob in meshes:
@@ -136,6 +139,10 @@ def triangles(meshes):
         slots = [(s.material.name if s.material else "") for s in ob.material_slots] or [""]
         corners.append(co[tri.reshape(-1, 3)])
         names.extend(f"{slots[min(k, len(slots) - 1)]}|{ob.name}" for k in mat)
+        if owners is not None:
+            poly = np.empty(n, dtype=np.int64)
+            mesh.loop_triangles.foreach_get("polygon_index", poly)
+            owners.append((ob, poly))
         evaluated.to_mesh_clear()
     return np.concatenate(corners), np.array(names)
 
@@ -251,9 +258,13 @@ LCD_HEIGHT = (0.012, 0.09)
 PRIOR_AHEAD, PRIOR_BELOW = 0.55, 0.12
 
 
-def geometry_wheel(c, inbox, head_z, head_y, area, normal):
+def geometry_wheel(c, inbox, head_z, head_y, area, normal, rim_out=None, target=None):
     """The loose pieces that make a steering wheel: a centred rim-shaped piece in the cockpit and the small
-    pieces inside its box (buttons, grips, screen). None when no piece looks like a rim."""
+    pieces inside its box (buttons, grips, screen). None when no piece looks like a rim. With `rim_out` (a list)
+    it also gets the rim piece alone (blender/split_steering.py takes the wheel's depth from it). With `target` (the
+    centre of what the model names as its wheel) the rim is the candidate nearest to it, not to the prior: the
+    1997 Williams names only its hub (WILWCENTER, WHEELBACKSIDE) and its rim WILLHANDLES sits around it, 7 cm
+    nearer the driver than the FW16_DASH panel that the prior picked."""
     idx = np.where(inbox)[0]
     if len(idx) == 0:
         return None
@@ -281,13 +292,20 @@ def geometry_wheel(c, inbox, head_z, head_y, area, normal):
             continue
         if not (head_z - 1.05 < mid[2] < head_z - 0.15 and head_y - 0.45 < mid[1] < head_y + 0.05):
             continue
-        score = abs(mid[2] - (head_z - PRIOR_AHEAD)) + abs(mid[1] - (head_y - PRIOR_BELOW))
+        if target is not None:
+            score = float(np.linalg.norm(mid - target))
+        else:
+            score = abs(mid[2] - (head_z - PRIOR_AHEAD)) + abs(mid[1] - (head_y - PRIOR_BELOW))
         if score < best_score:
             best, best_score = k, score
     if best is None:
         return None
     lo, hi = boxes[best]
     pad = 0.03
+    if rim_out is not None:
+        rim_only = np.zeros(len(c), dtype=bool)
+        rim_only[idx[groups[best]]] = True
+        rim_out.append(rim_only)
     keep = np.zeros(len(c), dtype=bool)
     for (blo, bhi), g in zip(boxes, groups):
         mid = (blo + bhi) / 2
@@ -297,8 +315,17 @@ def geometry_wheel(c, inbox, head_z, head_y, area, normal):
 
 
 def measure(path, wheelbase, head):
+    result, near, c, _ = measure_mask(path, wheelbase, head)
+    return result, near, c
+
+
+def measure_mask(path, wheelbase, head, owners=None, rim_out=None):
+    """measure() plus the wheel's triangles (a boolean mask over `c`, None without a wheel): what
+    blender/split_steering.py separates into the steering_wheel node. `owners` as in triangles(). With `rim_out`
+    (a list) it also gets the rim alone: the rim piece of a geometric search, or the named cluster."""
+    rims = []
     meshes = import_glb(path)
-    c, names = triangles(meshes)
+    c, names = triangles(meshes, owners)
     centre, area, normal = frame_of(c)
     wb = wheelbase
     inbox = (np.abs(centre[:, 0]) < COCKPIT_HALF_X) & (centre[:, 1] > 0.2) & (centre[:, 1] < 1.1) & (centre[:, 2] > -wb + 0.2) & (centre[:, 2] < -0.3)
@@ -323,9 +350,12 @@ def measure(path, wheelbase, head):
             named_width = float(np.percentile(pts[:, 0], 98) - np.percentile(pts[:, 0], 2))
             if named_width < NAMED_MIN_WIDTH:
                 # Only part of the wheel by name: the rim the geometry finds around it, if near enough.
-                rim = geometry_wheel(c, inbox, head_z, head_y, area, normal)
+                named_mid = pts.mean(axis=0)
+                # Only the model's screen by name (1994 Ferrari, INT_LCD): the rim nearest to a dashboard screen is
+                # a dashboard panel, so the prior ranks the candidates as before.
+                screen_only = all(SCREEN.search(n.split("|")[0]) for n in names[keep])
+                rim = geometry_wheel(c, inbox, head_z, head_y, area, normal, rims, target=None if screen_only else named_mid)
                 if rim is not None:
-                    named_mid = pts.mean(axis=0)
                     rim_mid = c[rim].reshape(-1, 3).mean(axis=0)
                     if np.linalg.norm(rim_mid - named_mid) < 0.2:
                         lo, hi = np.percentile(pts, 2, axis=0), np.percentile(pts, 98, axis=0)
@@ -339,7 +369,7 @@ def measure(path, wheelbase, head):
                     # not the rim, so its size is never reported as rimM.
                     method = "lcd"
     if method is None:
-        keep = geometry_wheel(c, inbox, head_z, head_y, area, normal)
+        keep = geometry_wheel(c, inbox, head_z, head_y, area, normal, rims)
         if keep is not None:
             method = "geometry"
             result["materials"] = sorted(set(s.split("|")[0] for s in names[keep]))[:12]
@@ -350,7 +380,7 @@ def measure(path, wheelbase, head):
         else:
             reason = "sin volante reconocible en la cabina (ni por nombre ni por geometría)"
         result.update({"method": "none", "reason": reason})
-        return result, None, c
+        return result, None, c, None
     ctr, facing, up, width, height, depth = plane_of(c, area, normal, keep)
     along = (c[keep].reshape(-1, 3) - ctr) @ facing
     result.update({
@@ -389,7 +419,10 @@ def measure(path, wheelbase, head):
         else:
             result["lcdOffWheel"] = lcd
     near = np.all(np.abs(centre - ctr) < 0.45, axis=1)
-    return result, c[near], c
+    if rim_out is not None:
+        # The rim alone: the geometric rim piece when the method used one (the last search run), else the names.
+        rim_out.append(rims[-1] if method in ("geometry", "names+geometry") and rims else keep)
+    return result, c[near], c, keep
 
 
 # ------------------------------------------------------------------ renders

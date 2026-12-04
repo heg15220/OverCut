@@ -117,6 +117,7 @@ import { hideStrays, own, roadTopOf } from "./fx/strays";
 import { carSprayOf, createSprayLayer, enableWorldWet, frameWeatherFor, isRaining, lensDrops, rainFogDensity, seedFor, sprayAheadOf, sprayIntensityOf, spraySeedOf, streakCountFor, streakPositions, wettableMaterialsOf, worldMaskFor } from "./rain";
 import { racingLine } from "./racingLine";
 import { poseAt } from "../engine/trackGeometry";
+import { VIEW_STEER_RATE, viewSteerFallback } from "../engine/sim/steering";
 
 const MASK_LAYER = LOOK.blur.maskLayer;
 const SUN_DISTANCE = LOOK.sky.shadow.lightDistanceM;
@@ -751,8 +752,12 @@ function step(state, props, dt) {
       object.rotation.z = entry.pitch;
       entry.spin += travelled;
       const curvature = speed > 1 ? yawRate / speed : 0;
-      const steer = THREE.MathUtils.clamp(Math.atan(wheelbase * curvature) * 1.15, -0.5, 0.5);
-      entry.steer += (steer - entry.steer) * Math.min(1, smooth(10));
+      // RF-SIM-01 / RF-3D-05 (engine/sim/steering.js, race-steering.json; RNF-07): the road wheels at the engine's
+      // steerRoad (rad, + right) where the pose carries it (live step race, replays); else, as before, from the view's
+      // own turn (quick mode, older trails, pit lane) with the data's gain inside the era's lock.
+      const fromEngine = Number.isFinite(pose.steerRoad);
+      const steer = fromEngine ? pose.steerRoad : viewSteerFallback(wheelbase, curvature, spec?.year);
+      entry.steer += (steer - entry.steer) * Math.min(1, smooth(fromEngine ? VIEW_STEER_RATE.engine : VIEW_STEER_RATE.fallback));
       object.userData.wheels.forEach((wheel) => {
         wheel.spin.rotation.z = -entry.spin / wheel.radius;
         if (wheel.steer) wheel.pivot.rotation.y = -entry.steer;

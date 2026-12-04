@@ -1,0 +1,94 @@
+{
+  "$comment": "RNF-07: dirección del coche por era (RF-SIM-01, RF-SIM-02, RF-SIM-15, RF-3D-04, RF-3D-05). Lo lee engine/sim/steering.js (contrato steerRoad / steerWheel de la instantánea, rad, + = derecha) y three/Race3D.js (solo `view`); lo comprueba engine/sim/steering.test.js con el esquema engine/packs/schema/race-steering.schema.json. Estado por fila: verified = cifra leída en la fuente citada; secondary = fuente secundaria o de foro; pending = inferido u orden de magnitud, por verificar contra telemetría (OpenF1 no publica el ángulo de volante) o documentación técnica del equipo. La distancia entre ejes es la de race-powertrain.json eras[].chassis.wheelbaseM (no se duplica aquí).",
+  "version": 1,
+  "geometry": {
+    "$comment": "Curvatura de la trayectoria que conduce el coche donde está: el giro de la trazada (con su desplazamiento lateral, engine/trackData.js positionAt) entre puntos separados stepM, desde halfWindowM por detrás hasta halfWindowM por delante, con peso triangular centrado en el coche (la curvatura media que el piloto sigue a lo largo de uno o dos coches). Con ±2 m (una muestra de la spline) una recta calibrada da radios de ~50-90 m por el ruido de la malla; con ±6 m baja a >190 m en las rectas limpias de Mónaco y la horquilla de Loews queda en ~14 m de radio (frente a 13 m con ±4 m): engine/sim/steering.test.js. NV.",
+    "halfWindowM": 6,
+    "stepM": 2,
+    "previewSec": 0.12,
+    "maxHalfWindowM": 15,
+    "straightRadiusM": 400
+  },
+  "eras": [
+    {
+      "from": 1950,
+      "to": 1987,
+      "ratio": 12,
+      "roadLockDeg": 19,
+      "understeerDegPerG": 0.9,
+      "powerSteering": false,
+      "status": "pending",
+      "source": "Pendiente. Sin asistencia (la dirección asistida hidráulica se extiende en los 90; primer uso atribuido a Ligier en 1988: https://flowracers.com/blog/do-f1-cars-have-power-steering, https://rtrsports.com/en/do-f1s-have-power-steering/): relación más lenta (más grados de volante por grado de rueda) para bajar el esfuerzo con volantes grandes, y más ángulo de rueda (neumáticos delanteros estrechos). Subviraje por g mayor con poca carga aerodinámica. Orden de magnitud de onboards de la época (Mónaco 1984-1988: manos cruzándose en la horquilla), sin cifra publicada."
+    },
+    {
+      "from": 1988,
+      "to": 1993,
+      "ratio": 11,
+      "roadLockDeg": 17,
+      "understeerDegPerG": 0.6,
+      "powerSteering": true,
+      "status": "pending",
+      "source": "Pendiente. Transición: asistencia hidráulica desde 1988 (Ligier, según https://flowracers.com/blog/do-f1-cars-have-power-steering; sin fuente primaria) y generalizada a comienzos de los 90 (https://www.autosport.com/f1/news/150125/banned-f1-novel-steering-solutions). Relación y ángulo interpolados entre la era sin asistencia y la moderna."
+    },
+    {
+      "from": 1994,
+      "to": 2016,
+      "ratio": 9,
+      "roadLockDeg": 14,
+      "understeerDegPerG": 0.35,
+      "powerSteering": true,
+      "status": "secondary",
+      "source": "roadLockDeg 14: formula1.com, Ferrari SF15-T (2015) 'modify the steering angle from the norm of around 14 degrees to somewhere nearer 20' para Mónaco (https://www.formula1.com/en/latest/technical/2015/5/ferrari-sf15-t---monaco-steering-modifications.html), verificado para 2015 y extendido al resto de la era (NV). ratio 9: pendiente, ajustado para que el bloqueo de Mónaco (~21,5°) dé ~190° de volante, dentro de las estimaciones de 180-200° hacia un lado de https://www.gtplanet.net/forum/threads/debate-about-real-f1-steering-rotation-angle.305406 (foro, no dato de equipo). Asistencia hidráulica obligatoria desde 2002 al prohibirse la eléctrica (https://flowracers.com/blog/do-f1-cars-have-power-steering). understeerDegPerG: NV, para que una curva rápida a ~4 g (Copse) pida ~1,4° de rueda más que la geometría."
+    },
+    {
+      "from": 2017,
+      "to": 2021,
+      "ratio": 9,
+      "roadLockDeg": 15,
+      "understeerDegPerG": 0.3,
+      "powerSteering": true,
+      "status": "pending",
+      "source": "Pendiente. Coches más anchos y largos de 2017 (más batalla, ver race-powertrain.json): un grado más de bloqueo que en 2015 (NV) entre los 14° de formula1.com 2015 y los 17° de motorsport.com (https://www.motorsport.com/f1/news/monacos-craziest-ever-tech-ideas-1041223/3101909/, fuente secundaria, año no fijado)."
+    },
+    {
+      "from": 2022,
+      "to": 2030,
+      "ratio": 9,
+      "roadLockDeg": 17,
+      "understeerDegPerG": 0.3,
+      "powerSteering": true,
+      "status": "secondary",
+      "source": "roadLockDeg 17: 'standard F1 steering lock of 17 degrees' de motorsport.com (https://www.motorsport.com/f1/news/monacos-craziest-ever-tech-ideas-1041223/3101909/), fuente secundaria; coches de 3,6 m de batalla (2022-2025) y 3,4 m (2026). ratio 9 y understeerDegPerG como la era anterior (pendiente)."
+    }
+  ],
+  "circuitLock": [
+    {
+      "layoutRef": "monaco",
+      "from": 1994,
+      "to": 2030,
+      "roadLockDeg": 21.5,
+      "status": "verified",
+      "source": "formula1.com: hacen falta 'around 21-22 degrees of steer' para la horquilla de Loews/Fairmont y los equipos montan cremallera y brazos de dirección específicos (https://www.formula1.com/en/latest/technical/2015/5/ferrari-sf15-t---monaco-steering-modifications.html; https://the-race.com/formula-1/the-monaco-specific-updates-f1-teams-have-made/). Antes de 1994 basta el bloqueo de la era (19° y 17°)."
+    }
+  ],
+  "incident": {
+    "$comment": "Correcciones con los errores que el motor ya modela (race-physics.json mistake.kinds, snapshot `incident`): 'wide' = subviraje, más ángulo hacia dentro; 'spin' = contravolante contra la curva, fracción del bloqueo total del volante. 'lockup' no cambia la dirección. NV, de onboards.",
+    "wide": {
+      "extraRoadDeg": 2
+    },
+    "spin": {
+      "counterLockShare": 0.6
+    }
+  },
+  "view": {
+    "$comment": "Solo presentación (three/Race3D.js). smoothingRate (1/s): suavizado hacia el ángulo del motor (engine) o hacia el de la vista (fallback). yawFallback: sin campos de dirección (modo rápido, rastros antiguos, pit lane) la rueda sale de la curvatura de la propia vista: atan(L·κ) × gain, dentro del bloqueo de la era y nunca más de maxRoadDeg; gain 1,15 y 28,65° (0,5 rad) son los valores que antes estaban escritos en Race3D.js.",
+    "smoothingRate": {
+      "engine": 14,
+      "fallback": 10
+    },
+    "yawFallback": {
+      "gain": 1.15,
+      "maxRoadDeg": 28.65
+    }
+  }
+}

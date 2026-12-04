@@ -36,17 +36,37 @@
   "steering": {
     "$comment": "Volante de cada coche GLB (build_assets.py steering, blender/find_steering.py; RF-3D-05, CAM-C4 VIEW-15). review: por id <temporada>-<teamRef>, reject (motivo: queda sin medida y assetCar.js usa wheelDisplay.assetOffset), confidence (sustituye la calculada) o note.",
     "data": "overcut/frontend/src/modules/overcutManager/data/car-steering.json",
+    "split": {
+      "$comment": "Corte del volante en su nodo steering_wheel (blender/split_steering.py; RF-3D-05, RF-3D-04). Metros en el marco del volante medido (lado, arriba, normal), con el fondo de la pieza principal (la de más área del aro: la pieza de aro de la búsqueda geométrica o la mayor de las nombradas) como losa. marginM: holgura del contorno del aro; backM/faceM: detrás y delante de la losa; nearM: alrededor donde se buscan piezas sueltas; seedReachM: hasta dónde fuera del volumen se quedan triángulos de la semilla en una pieza cortada; wholePartShare: parte del área de una pieza con semilla dentro del volumen para llevarla entera; smallPartPadM: lo que una pieza puede pasar del tamaño del aro; footprintPadM: holgura de la silueta del volante en su plano (lo ya tomado, rasterizado en celdas de silhouetteCellM, cerrado con silhouetteCloseM y con los huecos rellenos): una pieza de la semilla puede solo tocarla, cualquier otra tiene que caer dentro; las demás piezas van enteras o no van, nunca se cortan, y ninguna puede ser mayor que la principal + smallPartPadM; una pieza con forma de aro (centrada de lado en la columna a menos de rimLikeCentreM, a ambos lados más allá de rimLikeSpanM y por encima y por debajo de ella más allá de rimLikeSpanUpM, o una de un par de empuñaduras simétricas) puede solo tocar la silueta, dentro del mayor volante que acepta la medida (volantes de los que solo se nombra la placa). Por coche, steering.review.<id>.split con las mismas claves o reject (motivo: queda fallback y el visor usa su aro procedural).",
+      "marginM": 0.03,
+      "backM": 0.05,
+      "faceM": 0.03,
+      "nearM": 0.12,
+      "seedReachM": 0.08,
+      "wholePartShare": 0.9,
+      "smallPartPadM": 0.02,
+      "footprintPadM": 0.01,
+      "silhouetteCellM": 0.004,
+      "silhouetteCloseM": 0.012,
+      "rimLikeCentreM": 0.015,
+      "rimLikeSpanUpM": 0.03,
+      "rimLikeSpanM": 0.05
+    },
     "reviewedOn": "2026-11-30",
     "reviewNote": "Revisados a ojo los 157 coches con tres imágenes por coche (build_assets.py steering --renders): vista desde detrás del volante con la pantalla en verde, corte lateral |x| < 0,2 m con el centro del aro, la pantalla y la cámara Visor, y la propia cámara Visor del juego con la pantalla antigua (assetOffset) en amarillo. 2026-11-29 (segunda revisión): inclinación por las caras del volante que miran adelante o atrás (las de arriba y abajo de aro, empuñaduras y levas la torcían hasta -37°), pantalla del modelo sola (1994 Ferrari) como method lcd sin rimM, el ojo del piloto detrás del volante (cameras.json driverEye) con la cámara Visor desde él y corte del volante por su centro (.wheel.png); comprobado en todos que el ojo ve la pantalla (eyeSeesScreen). 2026-11-30 (tercera revisión: medidas de los 157 regeneradas; imágenes revisadas de los coches que cambian y de una muestra, Benetton 1986, Ferrari 1994, McLaren 1993 y 1997, Ferrari 1997, Benetton 1997, Minardi y BAR 2002, Renault 2005 y 2011, Red Bull 2010, Mercedes 2014): el McLaren de 1997 se mide por su volante COULTWHL (\"whl\" en los nombres) y no por la placa WHEELBACK de detrás del salpicadero, que la tapaba entera; el ojo del Minardi de 2002 caía dentro del respaldo y avanza a 0,51 m (eyeBehindM); en 13 coches el borde de arriba del aro o del marco de la pantalla del modelo tapa visto desde el ojo hasta un tercio de la rejilla de la pantalla (screenOccluded ≤ 0,33), con la pantalla sobre el volante a la vista.",
     "review": {
-      "1986-benetton": {"note": "2026-11-29: el GLB salía con el morro a +Z; normalize_car.py le da la vuelta (cars.overrides noseFlip) y el volante B186_SWHEEL queda delante del piloto."},
+      "1986-benetton": {"note": "2026-11-29: el GLB salía con el morro a +Z; normalize_car.py le da la vuelta (cars.overrides noseFlip) y el volante B186_SWHEEL queda delante del piloto.", "split": {"backM": 0.03, "note": "2026-12-04: los relojes del salpicadero (pares simétricos) van 5-7 cm detrás del aro y giraban con él con el margen general (0,05 m)."}},
       "1997-mclaren": {"note": "2026-11-29: el GLB salía con el morro a +Z (cars.overrides noseFlip); girado, el volante está en la cabina. 2026-11-30: el volante es COULTWHL; la placa WHEELBACK queda 0,2 m más adelante, detrás del salpicadero, y no cuenta."},
       "2023-ferrari": {"reject": "El modelo no tiene volante ni interior de cabina (cubeta vacía bajo el halo)."},
       "2025-mclaren": {"reject": "Concepto del autor sin volante (solo halo y reposacabezas en la cabina)."},
       "1999-arrows": {"note": "El volante del modelo está desplazado 12 cm a la derecha del eje del coche; la pantalla va sobre él."},
       "2025-alpine": {"note": "El volante del modelo está desplazado 11 cm a la derecha del eje del coche; la pantalla va sobre él."},
       "1986-tyrrell": {"note": "Volante clásico abierto: la pantalla queda en el salpicadero visible por encima del cubo, dentro del aro."},
-      "1994-ferrari": {"confidence": "low", "note":"La pantalla va sobre el LCD del salpicadero del modelo (INT_LCD), por encima del aro."}
+      "1986-lotus": {"split": {"backM": 0.03, "note": "2026-12-04: piezas pequeñas de los relojes del salpicadero 6 cm detrás del aro (pares simétricos que pasaban por empuñaduras): margen de fondo menor para que se queden en el coche."}},
+      "2005-williams": {"split": {"backM": 0.1, "note": "2026-12-04: el aro (la U azul con la barra de arriba) va 2-9 cm detrás de la placa nombrada; con el margen general (0,05 m) se quedaba fijo en el coche al girar el volante."}},
+      "2026-audi": {"split": {"backM": 0.08, "note": "2026-12-04: la barra de luces y las levas van 6-7 cm detrás de la placa del volante; con el margen general (0,05 m) se quedaban fijas en el coche al girarlo."}},
+      "2026-cadillac": {"split": {"backM": 0.08, "note": "2026-12-04: la barra de luces (gm_cadillac_detail) va 6,9 cm detrás de la placa del volante; con el margen general (0,05 m) se quedaba fija al girarlo."}},
+      "1994-ferrari": {"confidence": "low", "note":"La pantalla va sobre el LCD del salpicadero del modelo (INT_LCD), por encima del aro.", "split": {"wheelMaterials": "^INT_Leather_Seat_Mult30", "note": "2026-12-04: la medida solo encuentra el LCD del salpicadero (method lcd); el volante del modelo es el aro de cuero INT_Leather_Seat_Mult30 con radios INT_Metal, 19 cm más cerca del piloto: el nodo steering_wheel sale de él con su propio marco (measuredApart)."}}
     }
   },
   "cars": {

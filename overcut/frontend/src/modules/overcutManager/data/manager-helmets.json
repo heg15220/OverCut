@@ -7,7 +7,7 @@
   "author": "OverCut (librea, texturas y render propios, tools/assets)",
   "license": "own",
   "riskRipped": false,
-  "note": "Librea propia: hechos de cada diseño (colores y disposición) con su fuente, dibujados por nuestro render; ninguna imagen ni logo de terceros. La malla de los cascos deriva de `base` (ver su licencia y atribución); los cuerpos del piloto son geometría propia."
+  "note": "Librea propia: hechos de cada diseño (colores y disposición) con su fuente, dibujados por nuestro render; ninguna imagen ni logo de terceros. La malla de los cascos deriva de `base` (ver su licencia y atribución); los cuerpos del piloto derivan de `driverBase` (MakeHuman, CC0)."
  },
  "base": {
   "id": "f1-helmet-zhouguanyu-24",
@@ -20,6 +20,32 @@
   "modified": true,
   "modifications": "Solo se usa la forma: se escala a tamaño real, se separa en piezas, se reduce de 99.000 a unos 15.000 triángulos (lod0), se le da una UV propia y se sustituyen todas sus texturas (librea, rótulos, número 24, skyline, franja de la visera con texto y mapas de relieve) por la librea procedural de OverCut y materiales lisos; las épocas anteriores a 2019 quitan, escalan o añaden piezas.",
   "attribution": "\"F1 Helmet ZhouGuanyu 24\" by Miopass (https://sketchfab.com/miopass), CC BY 4.0, modified: geometry only, livery and textures replaced.",
+  "riskRipped": false
+ },
+ "driverBase": {
+  "id": "makehuman-hm08",
+  "title": "MakeHuman base mesh hm08, targets y rig game_engine (vía MPFB 2.0.18)",
+  "author": "MakeHuman Community (Data Collection AB, Joel Palmius, Jonas Hauquier)",
+  "authorUrl": "https://www.makehumancommunity.org",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sourceUrl": "https://github.com/makehumancommunity/mpfb2",
+  "generator": {
+   "name": "MPFB 2 (MakeHuman plugin for Blender)",
+   "version": "2.0.18",
+   "licence": "GPL-3.0-or-later",
+   "url": "https://extensions.blender.org/add-ons/mpfb/",
+   "sha256": "c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad",
+   "shipped": false
+  },
+  "assetsUsed": [
+   "data/3dobjs/base.obj (malla base hm08, CC0 desde 2020 según su cabecera)",
+   "data/targets/macrodetails/* (macros de sexo, edad, músculo, peso, proporciones y altura) y data/targets/neck/measure-neck-circ-incr",
+   "data/rigs/standard/rig.game_engine.json y weights.game_engine.json"
+  ],
+  "modified": true,
+  "modifications": "Cuerpo generado con macros propias, sentado en la postura de cada época, mono, guantes, botas y verdugo propios sobre la piel, cráneo bajo el casco quitado y esqueleto reducido a los brazos.",
+  "attribution": "Cuerpo del piloto basado en MakeHuman (malla base hm08, CC0, MakeHuman Community), generado con MPFB 2.0.18 (GPL-3.0-or-later, solo en el pipeline).",
   "riskRipped": false
  },
  "budgetBytes": 307200,
@@ -199,23 +225,23 @@
     {
      "level": "lod0",
      "file": "driver/driver-1980.lod0.glb",
-     "bytes": 22504,
-     "sha256": "e33d64c9da4ff57d98ac15f9c388c048b803d56daae1d85e1921e0a544dc4683",
-     "triangles": 3024
+     "bytes": 205776,
+     "sha256": "381b0be19b9eff7a58112822d7f1a45253d465683d5ba70779925b5940292520",
+     "triangles": 27528
     },
     {
      "level": "lod1",
      "file": "driver/driver-1980.lod1.glb",
-     "bytes": 11960,
-     "sha256": "7dfd65fa1a6b8020d0c093b62b6cc9f52de4bb17c49aa087c47f5b8283b717c9",
-     "triangles": 756
+     "bytes": 73080,
+     "sha256": "e023b8d3226f618fc1905337c6e11c57ca582c20b395bd72afef9030bd269850",
+     "triangles": 6056
     }
    ],
    "headSocketNode": "head_socket",
    "headSocketM": [
     0.0,
-    0.5923,
-    0.2093
+    0.6328,
+    0.3475
    ],
    "headSocketRotation": [
     0,
@@ -224,11 +250,119 @@
     1
    ],
    "wheelCentreM": [
-    0,
+    0.0,
     0.4,
-    -0.34
+    -0.26
    ],
-   "license": "own",
+   "wheelNormal": [
+    0.0,
+    0.1392,
+    0.9903
+   ],
+   "wheelUp": [
+    0.0,
+    0.9903,
+    -0.1392
+   ],
+   "rim": {
+    "halfWidthM": 0.142,
+    "halfHeightM": 0.095,
+    "sectionRadiusM": 0.016,
+    "gripInsetM": 0.016,
+    "gripDropM": 0.02,
+    "faceTiltDeg": 8
+   },
+   "wheelNode": "wheel_ref",
+   "gripNodes": {
+    "l": "grip_l",
+    "r": "grip_r"
+   },
+   "gripsM": {
+    "l": [
+     -0.126,
+     0.3802,
+     -0.2572
+    ],
+    "r": [
+     0.126,
+     0.3802,
+     -0.2572
+    ]
+   },
+   "shoulderNodes": [
+    "shoulder_l",
+    "shoulder_r"
+   ],
+   "shouldersM": {
+    "l": [
+     -0.2006,
+     0.4364,
+     0.1963
+    ],
+    "r": [
+     0.2006,
+     0.4364,
+     0.1963
+    ]
+   },
+   "skeleton": {
+    "root": "root",
+    "bones": [
+     "root",
+     "clavicle_l",
+     "upper_arm_l",
+     "forearm_l",
+     "hand_l",
+     "clavicle_r",
+     "upper_arm_r",
+     "forearm_r",
+     "hand_r"
+    ],
+    "parents": {
+     "root": null,
+     "clavicle_l": "root",
+     "clavicle_r": "root",
+     "upper_arm_l": "clavicle_l",
+     "upper_arm_r": "clavicle_r",
+     "forearm_l": "upper_arm_l",
+     "forearm_r": "upper_arm_r",
+     "hand_l": "forearm_l",
+     "hand_r": "forearm_r"
+    },
+    "arms": {
+     "l": {
+      "clavicle": "clavicle_l",
+      "upperArm": "upper_arm_l",
+      "forearm": "forearm_l",
+      "hand": "hand_l"
+     },
+     "r": {
+      "clavicle": "clavicle_r",
+      "upperArm": "upper_arm_r",
+      "forearm": "forearm_r",
+      "hand": "hand_r"
+     }
+    }
+   },
+   "materials": {
+    "tint": [
+     "suit_primary",
+     "suit_secondary",
+     "suit_accent",
+     "gloves",
+     "boots"
+    ],
+    "fixed": [
+     "balaclava",
+     "skin",
+     "eyes",
+     "hans"
+    ]
+   },
+   "massKg": 67.6,
+   "heightM": 1.742,
+   "license": "CC0-1.0",
+   "base": "makehuman-hm08",
    "riskRipped": false
   },
   {
@@ -240,23 +374,23 @@
     {
      "level": "lod0",
      "file": "driver/driver-1993.lod0.glb",
-     "bytes": 24244,
-     "sha256": "0ef5df9787905745632e0c490b26b9de595f1cf03c51c791818fee8dc39d72dd",
-     "triangles": 3232
+     "bytes": 206236,
+     "sha256": "457b8246db8b74495aa7961a6cccff9d4e1a5f74aaa738b1defe064359757ce5",
+     "triangles": 27614
     },
     {
      "level": "lod1",
      "file": "driver/driver-1993.lod1.glb",
-     "bytes": 12456,
-     "sha256": "a47f0c65da7a4ed9bc73f31569ecae22c81ea18152f3245f590033c010fa5313",
-     "triangles": 808
+     "bytes": 73336,
+     "sha256": "4c139e8c52febab87fafe2e69f5179063d42a4f75c38115c80a3e4d1985e227c",
+     "triangles": 6074
     }
    ],
    "headSocketNode": "head_socket",
    "headSocketM": [
     0.0,
-    0.5702,
-    0.2594
+    0.5953,
+    0.4042
    ],
    "headSocketRotation": [
     0,
@@ -265,11 +399,119 @@
     1
    ],
    "wheelCentreM": [
-    0,
+    0.0,
     0.38,
-    -0.32
+    -0.24
    ],
-   "license": "own",
+   "wheelNormal": [
+    0.0,
+    0.1392,
+    0.9903
+   ],
+   "wheelUp": [
+    0.0,
+    0.9903,
+    -0.1392
+   ],
+   "rim": {
+    "halfWidthM": 0.142,
+    "halfHeightM": 0.095,
+    "sectionRadiusM": 0.016,
+    "gripInsetM": 0.016,
+    "gripDropM": 0.02,
+    "faceTiltDeg": 8
+   },
+   "wheelNode": "wheel_ref",
+   "gripNodes": {
+    "l": "grip_l",
+    "r": "grip_r"
+   },
+   "gripsM": {
+    "l": [
+     -0.126,
+     0.3602,
+     -0.2372
+    ],
+    "r": [
+     0.126,
+     0.3602,
+     -0.2372
+    ]
+   },
+   "shoulderNodes": [
+    "shoulder_l",
+    "shoulder_r"
+   ],
+   "shouldersM": {
+    "l": [
+     -0.2006,
+     0.4135,
+     0.2408
+    ],
+    "r": [
+     0.2006,
+     0.4135,
+     0.2408
+    ]
+   },
+   "skeleton": {
+    "root": "root",
+    "bones": [
+     "root",
+     "clavicle_l",
+     "upper_arm_l",
+     "forearm_l",
+     "hand_l",
+     "clavicle_r",
+     "upper_arm_r",
+     "forearm_r",
+     "hand_r"
+    ],
+    "parents": {
+     "root": null,
+     "clavicle_l": "root",
+     "clavicle_r": "root",
+     "upper_arm_l": "clavicle_l",
+     "upper_arm_r": "clavicle_r",
+     "forearm_l": "upper_arm_l",
+     "forearm_r": "upper_arm_r",
+     "hand_l": "forearm_l",
+     "hand_r": "forearm_r"
+    },
+    "arms": {
+     "l": {
+      "clavicle": "clavicle_l",
+      "upperArm": "upper_arm_l",
+      "forearm": "forearm_l",
+      "hand": "hand_l"
+     },
+     "r": {
+      "clavicle": "clavicle_r",
+      "upperArm": "upper_arm_r",
+      "forearm": "forearm_r",
+      "hand": "hand_r"
+     }
+    }
+   },
+   "materials": {
+    "tint": [
+     "suit_primary",
+     "suit_secondary",
+     "suit_accent",
+     "gloves",
+     "boots"
+    ],
+    "fixed": [
+     "balaclava",
+     "skin",
+     "eyes",
+     "hans"
+    ]
+   },
+   "massKg": 67.7,
+   "heightM": 1.742,
+   "license": "CC0-1.0",
+   "base": "makehuman-hm08",
    "riskRipped": false
   },
   {
@@ -281,23 +523,23 @@
     {
      "level": "lod0",
      "file": "driver/driver-1997.lod0.glb",
-     "bytes": 24676,
-     "sha256": "9dadbcc96ca6130a5f09c550049de90d4ef1ee46ca818f5acf48c675aa386b0d",
-     "triangles": 3296
+     "bytes": 205808,
+     "sha256": "f0a4eab7d59e9916013d45bbc42dd1f016385c0414b9d22b9ffaf6ca909a488b",
+     "triangles": 27578
     },
     {
      "level": "lod1",
      "file": "driver/driver-1997.lod1.glb",
-     "bytes": 12536,
-     "sha256": "56c94cae91825794dd01806cb9fc2af10640a183f0aae2135c74923600121864",
-     "triangles": 824
+     "bytes": 72852,
+     "sha256": "479e9abe2d69d14b59b4ae0e63534100b64c7c11e6aaa1cd26f782b88db84807",
+     "triangles": 6064
     }
    ],
    "headSocketNode": "head_socket",
    "headSocketM": [
     0.0,
-    0.5538,
-    0.2878
+    0.568,
+    0.4373
    ],
    "headSocketRotation": [
     0,
@@ -306,11 +548,119 @@
     1
    ],
    "wheelCentreM": [
-    0,
+    0.0,
     0.37,
-    -0.3
+    -0.22
    ],
-   "license": "own",
+   "wheelNormal": [
+    0.0,
+    0.1392,
+    0.9903
+   ],
+   "wheelUp": [
+    0.0,
+    0.9903,
+    -0.1392
+   ],
+   "rim": {
+    "halfWidthM": 0.142,
+    "halfHeightM": 0.095,
+    "sectionRadiusM": 0.016,
+    "gripInsetM": 0.016,
+    "gripDropM": 0.02,
+    "faceTiltDeg": 8
+   },
+   "wheelNode": "wheel_ref",
+   "gripNodes": {
+    "l": "grip_l",
+    "r": "grip_r"
+   },
+   "gripsM": {
+    "l": [
+     -0.126,
+     0.3502,
+     -0.2172
+    ],
+    "r": [
+     0.126,
+     0.3502,
+     -0.2172
+    ]
+   },
+   "shoulderNodes": [
+    "shoulder_l",
+    "shoulder_r"
+   ],
+   "shouldersM": {
+    "l": [
+     -0.2006,
+     0.3957,
+     0.2691
+    ],
+    "r": [
+     0.2006,
+     0.3957,
+     0.2691
+    ]
+   },
+   "skeleton": {
+    "root": "root",
+    "bones": [
+     "root",
+     "clavicle_l",
+     "upper_arm_l",
+     "forearm_l",
+     "hand_l",
+     "clavicle_r",
+     "upper_arm_r",
+     "forearm_r",
+     "hand_r"
+    ],
+    "parents": {
+     "root": null,
+     "clavicle_l": "root",
+     "clavicle_r": "root",
+     "upper_arm_l": "clavicle_l",
+     "upper_arm_r": "clavicle_r",
+     "forearm_l": "upper_arm_l",
+     "forearm_r": "upper_arm_r",
+     "hand_l": "forearm_l",
+     "hand_r": "forearm_r"
+    },
+    "arms": {
+     "l": {
+      "clavicle": "clavicle_l",
+      "upperArm": "upper_arm_l",
+      "forearm": "forearm_l",
+      "hand": "hand_l"
+     },
+     "r": {
+      "clavicle": "clavicle_r",
+      "upperArm": "upper_arm_r",
+      "forearm": "forearm_r",
+      "hand": "hand_r"
+     }
+    }
+   },
+   "materials": {
+    "tint": [
+     "suit_primary",
+     "suit_secondary",
+     "suit_accent",
+     "gloves",
+     "boots"
+    ],
+    "fixed": [
+     "balaclava",
+     "skin",
+     "eyes",
+     "hans"
+    ]
+   },
+   "massKg": 67.7,
+   "heightM": 1.742,
+   "license": "CC0-1.0",
+   "base": "makehuman-hm08",
    "riskRipped": false
   },
   {
@@ -322,23 +672,23 @@
     {
      "level": "lod0",
      "file": "driver/driver-2003.lod0.glb",
-     "bytes": 33632,
-     "sha256": "e016277750add06f59221f8f9408ac1ab57083f8a947b8a85ffdb7d530c43c98",
-     "triangles": 5108
+     "bytes": 207144,
+     "sha256": "8b578485039c1f9b72abd49ee589ebb137024f3143a50d4e0775b1db8176fcfb",
+     "triangles": 27882
     },
     {
      "level": "lod1",
      "file": "driver/driver-2003.lod1.glb",
-     "bytes": 15792,
-     "sha256": "c34f8d0e9321ed72a5c84cc1aaaacd4eaf3e01df0c741d34a37ec3b7e38705c9",
-     "triangles": 1272
+     "bytes": 74568,
+     "sha256": "3e0b7103c294e60a0800360549519cd2e0c8455efc31b325d77a7e3cae3a93f2",
+     "triangles": 6134
     }
    ],
    "headSocketNode": "head_socket",
    "headSocketM": [
     0.0,
-    0.5449,
-    0.3015
+    0.5536,
+    0.4531
    ],
    "headSocketRotation": [
     0,
@@ -347,11 +697,119 @@
     1
    ],
    "wheelCentreM": [
-    0,
+    0.0,
     0.36,
-    -0.3
+    -0.22
    ],
-   "license": "own",
+   "wheelNormal": [
+    0.0,
+    0.1392,
+    0.9903
+   ],
+   "wheelUp": [
+    0.0,
+    0.9903,
+    -0.1392
+   ],
+   "rim": {
+    "halfWidthM": 0.142,
+    "halfHeightM": 0.095,
+    "sectionRadiusM": 0.016,
+    "gripInsetM": 0.016,
+    "gripDropM": 0.02,
+    "faceTiltDeg": 8
+   },
+   "wheelNode": "wheel_ref",
+   "gripNodes": {
+    "l": "grip_l",
+    "r": "grip_r"
+   },
+   "gripsM": {
+    "l": [
+     -0.126,
+     0.3402,
+     -0.2172
+    ],
+    "r": [
+     0.126,
+     0.3402,
+     -0.2172
+    ]
+   },
+   "shoulderNodes": [
+    "shoulder_l",
+    "shoulder_r"
+   ],
+   "shouldersM": {
+    "l": [
+     -0.2006,
+     0.3861,
+     0.2827
+    ],
+    "r": [
+     0.2006,
+     0.3861,
+     0.2827
+    ]
+   },
+   "skeleton": {
+    "root": "root",
+    "bones": [
+     "root",
+     "clavicle_l",
+     "upper_arm_l",
+     "forearm_l",
+     "hand_l",
+     "clavicle_r",
+     "upper_arm_r",
+     "forearm_r",
+     "hand_r"
+    ],
+    "parents": {
+     "root": null,
+     "clavicle_l": "root",
+     "clavicle_r": "root",
+     "upper_arm_l": "clavicle_l",
+     "upper_arm_r": "clavicle_r",
+     "forearm_l": "upper_arm_l",
+     "forearm_r": "upper_arm_r",
+     "hand_l": "forearm_l",
+     "hand_r": "forearm_r"
+    },
+    "arms": {
+     "l": {
+      "clavicle": "clavicle_l",
+      "upperArm": "upper_arm_l",
+      "forearm": "forearm_l",
+      "hand": "hand_l"
+     },
+     "r": {
+      "clavicle": "clavicle_r",
+      "upperArm": "upper_arm_r",
+      "forearm": "forearm_r",
+      "hand": "hand_r"
+     }
+    }
+   },
+   "materials": {
+    "tint": [
+     "suit_primary",
+     "suit_secondary",
+     "suit_accent",
+     "gloves",
+     "boots"
+    ],
+    "fixed": [
+     "balaclava",
+     "skin",
+     "eyes",
+     "hans"
+    ]
+   },
+   "massKg": 67.7,
+   "heightM": 1.742,
+   "license": "CC0-1.0",
+   "base": "makehuman-hm08",
    "riskRipped": false
   },
   {
@@ -363,23 +821,23 @@
     {
      "level": "lod0",
      "file": "driver/driver-2011.lod0.glb",
-     "bytes": 33560,
-     "sha256": "d4697a4953beb0354dfb114e181738d873ec4a78db5d4693c90ea4835621e815",
-     "triangles": 5108
+     "bytes": 207352,
+     "sha256": "7310c3a6c9a8115ff898e9f5a4c857a6feafa5a8305a1525386b54a77be8af86",
+     "triangles": 27904
     },
     {
      "level": "lod1",
      "file": "driver/driver-2011.lod1.glb",
-     "bytes": 15748,
-     "sha256": "03d9e11dffd8f967d7d6672d7c63126d887162b01bf39b7faa33454de51b2fd1",
-     "triangles": 1272
+     "bytes": 74420,
+     "sha256": "29490f331fe25d2fba3fee819497063d5fef22a065ad164765094ef5eab533be",
+     "triangles": 6136
     }
    ],
    "headSocketNode": "head_socket",
    "headSocketM": [
     0.0,
-    0.5355,
-    0.315
+    0.5387,
+    0.4685
    ],
    "headSocketRotation": [
     0,
@@ -388,11 +846,119 @@
     1
    ],
    "wheelCentreM": [
-    0,
+    0.0,
     0.35,
-    -0.3
+    -0.22
    ],
-   "license": "own",
+   "wheelNormal": [
+    0.0,
+    0.1392,
+    0.9903
+   ],
+   "wheelUp": [
+    0.0,
+    0.9903,
+    -0.1392
+   ],
+   "rim": {
+    "halfWidthM": 0.142,
+    "halfHeightM": 0.095,
+    "sectionRadiusM": 0.016,
+    "gripInsetM": 0.016,
+    "gripDropM": 0.02,
+    "faceTiltDeg": 8
+   },
+   "wheelNode": "wheel_ref",
+   "gripNodes": {
+    "l": "grip_l",
+    "r": "grip_r"
+   },
+   "gripsM": {
+    "l": [
+     -0.126,
+     0.3302,
+     -0.2172
+    ],
+    "r": [
+     0.126,
+     0.3302,
+     -0.2172
+    ]
+   },
+   "shoulderNodes": [
+    "shoulder_l",
+    "shoulder_r"
+   ],
+   "shouldersM": {
+    "l": [
+     -0.2006,
+     0.376,
+     0.296
+    ],
+    "r": [
+     0.2006,
+     0.376,
+     0.296
+    ]
+   },
+   "skeleton": {
+    "root": "root",
+    "bones": [
+     "root",
+     "clavicle_l",
+     "upper_arm_l",
+     "forearm_l",
+     "hand_l",
+     "clavicle_r",
+     "upper_arm_r",
+     "forearm_r",
+     "hand_r"
+    ],
+    "parents": {
+     "root": null,
+     "clavicle_l": "root",
+     "clavicle_r": "root",
+     "upper_arm_l": "clavicle_l",
+     "upper_arm_r": "clavicle_r",
+     "forearm_l": "upper_arm_l",
+     "forearm_r": "upper_arm_r",
+     "hand_l": "forearm_l",
+     "hand_r": "forearm_r"
+    },
+    "arms": {
+     "l": {
+      "clavicle": "clavicle_l",
+      "upperArm": "upper_arm_l",
+      "forearm": "forearm_l",
+      "hand": "hand_l"
+     },
+     "r": {
+      "clavicle": "clavicle_r",
+      "upperArm": "upper_arm_r",
+      "forearm": "forearm_r",
+      "hand": "hand_r"
+     }
+    }
+   },
+   "materials": {
+    "tint": [
+     "suit_primary",
+     "suit_secondary",
+     "suit_accent",
+     "gloves",
+     "boots"
+    ],
+    "fixed": [
+     "balaclava",
+     "skin",
+     "eyes",
+     "hans"
+    ]
+   },
+   "massKg": 67.7,
+   "heightM": 1.742,
+   "license": "CC0-1.0",
+   "base": "makehuman-hm08",
    "riskRipped": false
   },
   {
@@ -404,23 +970,23 @@
     {
      "level": "lod0",
      "file": "driver/driver-2019.lod0.glb",
-     "bytes": 34036,
-     "sha256": "53444d9a16db9bbf24844f7f808adaf597054367220512446bd640383edef456",
-     "triangles": 5188
+     "bytes": 207532,
+     "sha256": "ba417392d21086a14a1dac5ebe6cd4a2240621146cb1a5591b70528e37ddd69d",
+     "triangles": 27904
     },
     {
      "level": "lod1",
      "file": "driver/driver-2019.lod1.glb",
-     "bytes": 16004,
-     "sha256": "15d6b2e5f119a001e610f497bf84c0fdbc1a77caaef8aa9ba9034e814fc20b7f",
-     "triangles": 1292
+     "bytes": 74468,
+     "sha256": "8a81e2e0852ea1a27437915592f966818bb5633e1f38be020ee4c58c60dc1650",
+     "triangles": 6136
     }
    ],
    "headSocketNode": "head_socket",
    "headSocketM": [
     0.0,
-    0.5256,
-    0.3281
+    0.5232,
+    0.4833
    ],
    "headSocketRotation": [
     0,
@@ -429,11 +995,119 @@
     1
    ],
    "wheelCentreM": [
-    0,
+    0.0,
     0.35,
-    -0.3
+    -0.22
    ],
-   "license": "own",
+   "wheelNormal": [
+    0.0,
+    0.1392,
+    0.9903
+   ],
+   "wheelUp": [
+    0.0,
+    0.9903,
+    -0.1392
+   ],
+   "rim": {
+    "halfWidthM": 0.142,
+    "halfHeightM": 0.095,
+    "sectionRadiusM": 0.016,
+    "gripInsetM": 0.016,
+    "gripDropM": 0.02,
+    "faceTiltDeg": 8
+   },
+   "wheelNode": "wheel_ref",
+   "gripNodes": {
+    "l": "grip_l",
+    "r": "grip_r"
+   },
+   "gripsM": {
+    "l": [
+     -0.126,
+     0.3302,
+     -0.2172
+    ],
+    "r": [
+     0.126,
+     0.3302,
+     -0.2172
+    ]
+   },
+   "shoulderNodes": [
+    "shoulder_l",
+    "shoulder_r"
+   ],
+   "shouldersM": {
+    "l": [
+     -0.2006,
+     0.3654,
+     0.3089
+    ],
+    "r": [
+     0.2006,
+     0.3654,
+     0.3089
+    ]
+   },
+   "skeleton": {
+    "root": "root",
+    "bones": [
+     "root",
+     "clavicle_l",
+     "upper_arm_l",
+     "forearm_l",
+     "hand_l",
+     "clavicle_r",
+     "upper_arm_r",
+     "forearm_r",
+     "hand_r"
+    ],
+    "parents": {
+     "root": null,
+     "clavicle_l": "root",
+     "clavicle_r": "root",
+     "upper_arm_l": "clavicle_l",
+     "upper_arm_r": "clavicle_r",
+     "forearm_l": "upper_arm_l",
+     "forearm_r": "upper_arm_r",
+     "hand_l": "forearm_l",
+     "hand_r": "forearm_r"
+    },
+    "arms": {
+     "l": {
+      "clavicle": "clavicle_l",
+      "upperArm": "upper_arm_l",
+      "forearm": "forearm_l",
+      "hand": "hand_l"
+     },
+     "r": {
+      "clavicle": "clavicle_r",
+      "upperArm": "upper_arm_r",
+      "forearm": "forearm_r",
+      "hand": "hand_r"
+     }
+    }
+   },
+   "materials": {
+    "tint": [
+     "suit_primary",
+     "suit_secondary",
+     "suit_accent",
+     "gloves",
+     "boots"
+    ],
+    "fixed": [
+     "balaclava",
+     "skin",
+     "eyes",
+     "hans"
+    ]
+   },
+   "massKg": 67.7,
+   "heightM": 1.742,
+   "license": "CC0-1.0",
+   "base": "makehuman-hm08",
    "riskRipped": false
   }
  ],
@@ -48348,5 +49022,5 @@
    "riskRipped": false
   }
  ],
- "hash": "8ae0b42882a0b6bd"
+ "hash": "f6971062227feced"
 }

@@ -3,7 +3,7 @@
   "$comment": "Esquema de data/manager-helmets.json, generado por tools/assets/build_assets.py helmets (RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-04, SRS §6) y leído por three/assets/helmetPick.js: épocas de carcasa con sus rasgos, piloto genérico por época con su head_socket, diseños con fuentes y confianza, y un GLB de casco por (diseño, época) con LOD de más pesado a más ligero. Rutas relativas a baseUrl. base: modelo de origen de la malla de todos los cascos (CC BY 4.0, modificado: solo su forma) con su atribución para el showroom (RF-3D-06, SRS §3.3/§7.3); cada GLB de casco lleva la licencia y la id de la base. Lo comprueba engine/packs/helmetAssets.test.js.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["$comment", "version", "pipelineVersion", "baseUrl", "license", "base", "budgetBytes", "shells", "bodies", "designs", "helmets", "hash"],
+  "required": ["$comment", "version", "pipelineVersion", "baseUrl", "license", "base", "driverBase", "budgetBytes", "shells", "bodies", "designs", "helmets", "hash"],
   "definitions": {
     "year": {"type": "integer", "minimum": 1950, "maximum": 2100},
     "shellId": {"type": "string", "pattern": "^[0-9]{4}$"},
@@ -90,12 +90,83 @@
         }
       }
     },
+    "driverBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "author",
+        "authorUrl",
+        "licence",
+        "licenceUrl",
+        "sourceUrl",
+        "generator",
+        "assetsUsed",
+        "modified",
+        "modifications",
+        "attribution",
+        "riskRipped"
+      ],
+      "properties": {
+        "id": {"const": "makehuman-hm08"},
+        "title": {"type": "string", "minLength": 1},
+        "author": {"type": "string", "minLength": 1},
+        "authorUrl": {"type": "string", "pattern": "^https://"},
+        "licence": {"const": "CC0-1.0"},
+        "licenceUrl": {"type": "string", "pattern": "^https://"},
+        "sourceUrl": {"type": "string", "pattern": "^https://"},
+        "generator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version", "licence", "url", "sha256", "shipped"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "version": {"type": "string"},
+            "licence": {"const": "GPL-3.0-or-later"},
+            "url": {"type": "string", "pattern": "^https://"},
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "shipped": {"const": false}
+          }
+        },
+        "assetsUsed": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "modified": {"const": true},
+        "modifications": {"type": "string", "minLength": 1},
+        "attribution": {"type": "string", "minLength": 1},
+        "riskRipped": {"const": false}
+      }
+    },
     "bodies": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "shell", "from", "to", "lods", "headSocketNode", "headSocketM", "headSocketRotation", "wheelCentreM", "license", "riskRipped"],
+        "required": [
+          "id",
+          "shell",
+          "from",
+          "to",
+          "lods",
+          "headSocketNode",
+          "headSocketM",
+          "headSocketRotation",
+          "wheelCentreM",
+          "wheelNormal",
+          "wheelUp",
+          "rim",
+          "wheelNode",
+          "gripNodes",
+          "gripsM",
+          "shoulderNodes",
+          "shouldersM",
+          "skeleton",
+          "materials",
+          "massKg",
+          "heightM",
+          "license",
+          "base",
+          "riskRipped"
+        ],
         "properties": {
           "id": {"type": "string", "pattern": "^driver-[0-9]{4}$"},
           "shell": {"$ref": "#/definitions/shellId"},
@@ -106,7 +177,90 @@
           "headSocketM": {"$ref": "#/definitions/vec3"},
           "headSocketRotation": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
           "wheelCentreM": {"$ref": "#/definitions/vec3"},
-          "license": {"const": "own"},
+          "wheelNormal": {"$ref": "#/definitions/vec3"},
+          "wheelUp": {"$ref": "#/definitions/vec3"},
+          "rim": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["halfWidthM", "halfHeightM", "sectionRadiusM", "gripInsetM", "gripDropM", "faceTiltDeg"],
+            "properties": {
+              "halfWidthM": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.3},
+              "halfHeightM": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.3},
+              "sectionRadiusM": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.05},
+              "gripInsetM": {"type": "number", "minimum": 0, "maximum": 0.1},
+              "gripDropM": {"type": "number", "minimum": -0.1, "maximum": 0.1},
+              "faceTiltDeg": {"type": "number", "minimum": -45, "maximum": 45}
+            }
+          },
+          "wheelNode": {"const": "wheel_ref"},
+          "gripNodes": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["l", "r"],
+            "properties": {"l": {"const": "grip_l"}, "r": {"const": "grip_r"}}
+          },
+          "gripsM": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["l", "r"],
+            "properties": {"l": {"$ref": "#/definitions/vec3"}, "r": {"$ref": "#/definitions/vec3"}}
+          },
+          "shoulderNodes": {"type": "array", "items": {"enum": ["shoulder_l", "shoulder_r"]}, "minItems": 2, "maxItems": 2},
+          "shouldersM": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["l", "r"],
+            "properties": {"l": {"$ref": "#/definitions/vec3"}, "r": {"$ref": "#/definitions/vec3"}}
+          },
+          "skeleton": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["root", "bones", "parents", "arms"],
+            "properties": {
+              "root": {"const": "root"},
+              "bones": {"type": "array", "items": {"type": "string", "pattern": "^[a-z_]+$"}, "minItems": 7},
+              "parents": {"type": "object", "additionalProperties": {"type": ["string", "null"]}},
+              "arms": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["l", "r"],
+                "properties": {
+                  "l": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["clavicle", "upperArm", "forearm", "hand"],
+                    "properties": {
+                      "clavicle": {"type": "string", "pattern": "^[a-z_]+_[lr]$"},
+                      "upperArm": {"type": "string", "pattern": "^[a-z_]+_[lr]$"},
+                      "forearm": {"type": "string", "pattern": "^[a-z_]+_[lr]$"},
+                      "hand": {"type": "string", "pattern": "^[a-z_]+_[lr]$"}
+                    }
+                  },
+                  "r": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["clavicle", "upperArm", "forearm", "hand"],
+                    "properties": {
+                      "clavicle": {"type": "string", "pattern": "^[a-z_]+_[lr]$"},
+                      "upperArm": {"type": "string", "pattern": "^[a-z_]+_[lr]$"},
+                      "forearm": {"type": "string", "pattern": "^[a-z_]+_[lr]$"},
+                      "hand": {"type": "string", "pattern": "^[a-z_]+_[lr]$"}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "materials": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["tint", "fixed"],
+            "properties": {"tint": {"type": "array", "items": {"type": "string"}}, "fixed": {"type": "array", "items": {"type": "string"}}}
+          },
+          "massKg": {"type": "number", "minimum": 40, "maximum": 110},
+          "heightM": {"type": "number", "minimum": 1.4, "maximum": 2.1},
+          "license": {"const": "CC0-1.0"},
+          "base": {"const": "makehuman-hm08"},
           "riskRipped": {"const": false}
         }
       }

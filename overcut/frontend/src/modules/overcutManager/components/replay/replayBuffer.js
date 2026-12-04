@@ -92,7 +92,8 @@ const unwrapAngle = (from, to) => {
   while (target - from < -Math.PI) target += Math.PI * 2;
   return target;
 };
-const EASED = ["x", "y", "progress", "lateral", "v", "rpm", "throttle"];
+// RF-SIM-01 / RF-3D-05: the engine's steering angles (rad) ease too, so a replayed wheel turns as smoothly as the live one.
+const EASED = ["x", "y", "progress", "lateral", "v", "rpm", "throttle", "steerRoad", "steerWheel"];
 
 /** Car `id` at race time `t` from the buffer: linear between the two frames around it (heading the short way), the rest from the nearer. */
 export const replayPoseAt = (buffer, id, t) => {
