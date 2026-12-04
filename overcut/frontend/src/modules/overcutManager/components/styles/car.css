@@ -151,12 +151,13 @@
   left: var(--mn-s-6);
 }
 
-/* Helmets of the drivers (RF-3D-06): under the stage, small print like the car's credit. */
+/* Helmets of the drivers (RF-3D-06): small print at the foot of the stage, level with the car's credit on the
+   right; at the top it drew over the title block (chassis name and character line). */
 .mn-carx-stage__floor .mn-helmet-credits {
   position: absolute;
   left: var(--mn-s-6);
-  top: var(--mn-s-4);
-  max-width: min(60%, 520px);
+  bottom: var(--mn-s-4);
+  max-width: min(55%, 520px);
 }
 
 .mn-helmet-credits {

@@ -29,6 +29,7 @@
     "minOpacity": 0.6,
     "review": {
       "1986-benetton": { "headDxM": 0.12, "note": "2026-12-02: el ojo del volante medido deja la cabeza sobre el borde de la tapa del motor (0,82 m a esa x; el borde trasero de la cabina está unos 5 cm por delante) y el piloto entero quedaba a la vista; adelantada 0,12 m, donde el costado mide 0,65 m. Revisado en las vistas lateral y de tres cuartos." },
+      "1999-arrows": { "rimM": 0.47, "note": "2026-12-04: las seis muestras van de 0,462 a 0,818 m (0,36 m de dispersión): las de un lado (0,56-0,82) cortan la toma de aire y el reposacabezas, que suben por detrás de la cabeza, y las del otro (0,462-0,47, estables a lo largo) son el costado de la cabina junto a la cabeza, con la cabeza 12 cm fuera del eje, como el volante del modelo (steering.review). La mediana (0,562) dejaba la cabeza 9 cm alta, con la mentonera entera sobre el costado (revisión del cockpit 1, vistas lateral y de tres cuartos), contra la regla de 1996-2017 (seat.headAboveRimM). 0,47 m coincide además con el volante del modelo (empuñaduras a 0,356 m: unos 0,15 m bajo la cabeza, como en los demás coches)." },
       "2010-mercedes": { "rimM": 0.68, "note": "2026-12-02: el modelo no trae el panel lateral de la cabina (se ve el piloto entero por el costado) y la medida cae a 0,574 m en todo el largo; 0,68 m es la mediana de los demás coches de 2010 (0,654-0,73)." }
     }
   },

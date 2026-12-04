@@ -71,7 +71,9 @@ export const eraOf = (year) =>
  *   tub             the survival cell, nose to gearbox
  *   cover, airbox   engine cover and the intake above the driver's head
  *   pods, podZ      a sidepod's sections and where its centre sits
- *   cockpit, head   the opening and the driver's helmet
+ *   cockpit, head   the opening and the driver's helmet (centre [ahead, up]; from 2018 the bottom of the visor
+ *                   sits level with the cockpit collar, cockpit.y + 0.13, as on the halo cars of the GLB grid,
+ *                   driver-figure.json seat.headAboveRimM; RF-3D-05)
  *   fw, rw          front and rear wings (see the builders)
  *   flags           the era's furniture
  */
@@ -271,7 +273,7 @@ export const carSpec = (year = 2024) => {
           H(-1.9, 0.1, 0.2, 0.42, { n: 2.4 }), H(-2.3, 0.06, 0.25, 0.37, { n: 2.2 }),
         ],
         pods: [H(0.74, 0.08, 0.26, 0.5, { n: 3 }), H(0.64, 0.2, 0.18, 0.55, { n: 3.4, tw: 0.9, bw: 0.32, wy: 0.72 }), H(0.1, 0.24, 0.12, 0.52, { n: 3.4, tw: 0.86, bw: 0.35, wy: 0.7 }), H(-0.6, 0.16, 0.1, 0.4, { n: 3, bw: 0.4, wy: 0.62 }), H(-1.1, 0.06, 0.12, 0.29, { n: 2.6 }), H(-1.28, 0.025, 0.14, 0.25, { n: 2.4 })], podZ: 0.45,
-        cockpit: { x0: -0.02, x1: 0.9, w: 0.21, y: 0.62 }, head: [0.17, 0.71],
+        cockpit: { x0: -0.02, x1: 0.9, w: 0.21, y: 0.62 }, head: [0.17, year >= 2018 ? 0.755 : 0.71],
         airbox: [H(-0.9, 0.07, 0.52, 0.6, { n: 2.2 }), H(-0.4, 0.14, 0.52, 0.95, { n: 2.6, tw: 0.7 }), H(-0.16, 0.14, 0.52, 0.98, { n: 2.6, tw: 0.7 }), H(-0.07, 0.13, 0.54, 0.95, { n: 2.4 })],
         fw: year >= 2019
           ? { x: 2.98, y: 0.075, span: 2.0, chord: 0.52, elements: 5, plate: [0.42, 0.3], pylons: true, neutral: 0.25 }
@@ -296,7 +298,7 @@ export const carSpec = (year = 2024) => {
           H(0.66, 0.07, 0.3, 0.52, { n: 3 }), H(0.56, 0.2, 0.22, 0.6, { n: 3.6, tw: 0.92, bw: 0.3, wy: 0.75 }), H(0.15, 0.27, 0.16, 0.6, { n: 3.6, tw: 0.9, bw: 0.32, wy: 0.72 }),
           H(-0.45, 0.25, 0.12, 0.48, { n: 3.2, tw: 0.92, bw: 0.4, wy: 0.66 }), H(-0.95, 0.15, 0.12, 0.33, { n: 2.8, bw: 0.55 }), H(-1.3, 0.05, 0.13, 0.25, { n: 2.4 }),
         ], podZ: 0.43,
-        cockpit: { x0: 0.0, x1: 0.92, w: 0.21, y: 0.64 }, head: [0.18, 0.72],
+        cockpit: { x0: 0.0, x1: 0.92, w: 0.21, y: 0.64 }, head: [0.18, 0.765],
         airbox: [H(-0.95, 0.07, 0.54, 0.62, { n: 2.2 }), H(-0.42, 0.15, 0.54, 0.96, { n: 2.6, tw: 0.66 }), H(-0.16, 0.15, 0.54, 0.99, { n: 2.6, tw: 0.66 }), H(-0.06, 0.14, 0.56, 0.96, { n: 2.4 })],
         fw: next
           ? { x: 2.6, y: 0.1, span: 1.8, chord: 0.46, elements: 3, plate: [0.3, 0.26], onNose: true, curl: 0.12 }

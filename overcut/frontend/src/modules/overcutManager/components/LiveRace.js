@@ -471,8 +471,11 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   useEffect(() => {
     if (ffShown.settle) setViewPick(ffShown.settle);
   }, [ffShown.settle]);
+  // A view or camera the player picks ends the replay on air: the replay drives the 3D camera (Race3D `replay`)
+  // and its clock runs only while playing, so paused it kept drawing the same frame while the label changed.
   const setView = (value) => {
     pickViewDuringFastForward(fastForward.current);
+    if (replayRef.current) endReplay();
     setViewPick(value);
   };
   // VIEW-14: the rear-view camera while its key is held (live-view.json views.mirror); released, the same frame back.
@@ -944,7 +947,10 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   // user-camera-lock: the camera arrows pick the camera view first, then step through its cameras.
   const onCamera = (step) => {
     if (view !== "camera") setView("camera");
-    else setCameraPick((value) => cycle(cameraList, value, step));
+    else {
+      if (replayRef.current) endReplay();
+      setCameraPick((value) => cycle(cameraList, value, step));
+    }
   };
   // VIEW-14 (HUD-C2): the label names the ring's segment (exterior or onboard), and the mirror while it is held.
   const shownCamera = mirrorHeld && mirrorCamera ? mirrorCamera : ffShown.camera;
