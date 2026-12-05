@@ -22,7 +22,7 @@
       "$comment": "SIM-4 (F1M24-GAMEPLAY §1.7 battle[i]): huecos de los estados de batalla (engine/sim/duel.js battleStep).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["followGapSec", "attackGapSec", "attackMinPaceSec", "hysteresisSec", "trainMinCars"],
+      "required": ["followGapSec", "attackGapSec", "attackMinPaceSec", "hysteresisSec", "trainMinCars", "tactics"],
       "properties": {
         "$comment": {"type": "string"},
         "followGapSec": {"$ref": "#/definitions/positive"},
@@ -84,6 +84,80 @@
                 "claim": {"$ref": "#/definitions/text"},
                 "squeeze": {"$ref": "#/definitions/text"}
               }
+            }
+          }
+        },
+        "tactics": {
+          "$comment": "OVERTAKE-AI §6.1 / §8 OVT-0 (RF-SIM-07, RNF-07): bloque táctico del modo por pasos (engine/sim/tactics.js); banderas por función, esqueleto por era y tope del retraso de lectura del defensor.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "features", "eras", "defence"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "status": {"enum": ["pending", "measured"]},
+            "features": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["wakeBySide", "twoStage", "sideBySide", "maneuverLateral", "contactShape", "defender", "energyDefend", "repass", "attackPlanner", "wetLine", "wakeThermal", "opportunist", "riskChoice"],
+              "properties": {
+                "wakeBySide": {"type": "boolean"},
+                "twoStage": {"type": "boolean"},
+                "sideBySide": {"type": "boolean"},
+                "maneuverLateral": {"type": "boolean"},
+                "contactShape": {"type": "boolean"},
+                "defender": {"type": "boolean"},
+                "energyDefend": {"type": "boolean"},
+                "repass": {"type": "boolean"},
+                "attackPlanner": {"type": "boolean"},
+                "wetLine": {"type": "boolean"},
+                "wakeThermal": {"type": "boolean"},
+                "opportunist": {"type": "boolean"},
+                "riskChoice": {"type": "boolean"}
+              }
+            },
+            "eras": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["from", "to", "allowed", "oneMoveRule", "returnWidthFrom", "brakeMoveFrom", "preRuleWeave", "preRuleSlack", "teamSwapAllowed", "pullOut", "stepScaleFactor", "source", "status"],
+                "properties": {
+                  "from": {"type": "integer", "minimum": 1950, "maximum": 2100},
+                  "to": {"type": "integer", "minimum": 1950, "maximum": 2100},
+                  "allowed": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                      "enum": ["TOW", "DIVE", "LUNGE", "OUTSIDE", "CROSSOVER", "DUMMY", "PRESSURE", "POUNCE", "CHAIN", "OPPORTUNIST", "TRAFFIC", "WET_LINE", "CUTBACK", "ABORT", "ENERGY_PLAN"]
+                    }
+                  },
+                  "oneMoveRule": {"type": "boolean"},
+                  "returnWidthFrom": {"type": "integer", "minimum": 1950, "maximum": 2100},
+                  "brakeMoveFrom": {"type": "integer", "minimum": 1950, "maximum": 2100},
+                  "preRuleWeave": {"$ref": "#/definitions/share"},
+                  "preRuleSlack": {"type": "number", "minimum": 0, "maximum": 2},
+                  "teamSwapAllowed": {"type": "boolean"},
+                  "pullOut": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["minSec", "maxSec"],
+                    "properties": {
+                      "minSec": {"type": "number", "minimum": 0, "maximum": 10},
+                      "maxSec": {"type": "number", "minimum": 0, "maximum": 10}
+                    }
+                  },
+                  "stepScaleFactor": {"type": "number", "exclusiveMinimum": 0, "maximum": 5},
+                  "source": {"$ref": "#/definitions/text"},
+                  "status": {"enum": ["pending", "measured"]}
+                }
+              }
+            },
+            "defence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["reactSecMax"],
+              "properties": {"reactSecMax": {"type": "number", "exclusiveMinimum": 0, "maximum": 3}}
             }
           }
         }

@@ -329,7 +329,6 @@
         "overtaking",
         "pace",
         "paceThreshold",
-        "racecraft",
         "wet",
         "wetFrom",
         "coldTyre",
@@ -373,9 +372,6 @@
           "$ref": "#/definitions/share"
         },
         "paceThreshold": {
-          "$ref": "#/definitions/nonNegative"
-        },
-        "racecraft": {
           "$ref": "#/definitions/nonNegative"
         },
         "wet": {
@@ -586,7 +582,6 @@
             "gapMetres",
             "base",
             "pace",
-            "racecraft",
             "max"
           ],
           "properties": {
@@ -600,9 +595,6 @@
               "$ref": "#/definitions/nonNegative"
             },
             "pace": {
-              "$ref": "#/definitions/nonNegative"
-            },
-            "racecraft": {
               "$ref": "#/definitions/nonNegative"
             },
             "max": {

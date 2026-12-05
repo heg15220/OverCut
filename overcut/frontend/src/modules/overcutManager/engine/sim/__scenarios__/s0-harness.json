@@ -1,0 +1,18 @@
+{
+  "$comment": "OVERTAKE-AI §7.1 S0 (OVT-0; RF-SIM-07, RF-SIM-15, RNF-05): arnés. Dos coches en Baréin 2024, el segundo a 0,6 s del primero y 0,4 s/vuelta más rápido; con todas las banderas de duel.tactics.features a false el escenario es determinista y el campo intacto (field keep) reproduce la carrera completa en el mismo tramo.",
+  "id": "S0",
+  "catalogue": null,
+  "package": "OVT-0",
+  "setup": {
+    "year": 2024,
+    "circuit": "bahrain",
+    "seed": "s0",
+    "lap": 3,
+    "at": 0.1,
+    "laps": 2,
+    "cars": [
+      {},
+      {"gapSec": 0.6, "expectedDelta": -0.4}
+    ]
+  }
+}

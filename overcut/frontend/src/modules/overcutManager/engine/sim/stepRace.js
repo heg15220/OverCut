@@ -87,6 +87,7 @@ import { WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot 
 import { POWERTRAIN, coastDecel, coastPlan, createDrive, curvatureBins, driveSnapshot, launchAccel, powertrainFor, updateDrive } from "./powertrain";
 import { NO_STEER, steerSnapshotAt, steeringSetup } from "./steering";
 import { aeroSetup, wingsOf } from "./aero";
+import { anyFeatureOn, latRingPush, tacticsSetup } from "./tactics";
 import { ENERGY, cellsFor, energyPlanOf, ersSpecOf, fuelEraOf, fuelFlowOf, lapDeployOf, referenceDeployOf, storeKwAt, traceDriveOf } from "../energy";
 import { SC_BALANCE, neutralAfter, neutralLeader, neutralLine, neutralStep, pitClosedFor, scLimit, scRateCap, scSnapshot, unlapExempt, vscDeltaStep, vscRate, vscSnapshot, weaveOf } from "./safetyCar";
 import { TYRE_THERMAL, heatStep, legacyIndexOf, loadOf, windowFor } from "../tyres/thermal";
@@ -215,6 +216,9 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
       // SIM-7 (RF-SIM-09/10, RF-DEV-08): track limits and damage (floor, debris), each its own stream (RNF-05).
       limits: createStream(`${seed}::step::limits`),
       damage: createStream(`${seed}::step::damage`),
+      // OVERTAKE-AI §4.2 (RF-SIM-15, RNF-05): the tactics' own stream, last (a stream is seeded by its name: creating
+      // it draws nothing from the others). Never `::step::duels` nor `::step::start` (startPlanOf's holdSec).
+      tactics: createStream(`${seed}::step::tactics`),
     },
     rules,
     // RF-SIM-06: the era's dirty air is the quick mode's (rules.js), the tow is step-only data.
@@ -385,6 +389,9 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     ...battleSetup(n, [tables.tauAt(sectorStarts[1]), tables.tauAt(sectorStarts[2])].filter((tau) => tau > 0 && tau < 1).sort((a, b) => a - b)),
     // SIM-8 (SIM-FISICA §3.5): the fights per pair - tries, cool-downs, switchbacks, the claim's exit and the squeeze.
     ...duelGeometrySetup(n),
+    // OVT-0 (OVERTAKE-AI §5.2-5.3, RF-SIM-07): the tactics memory (tactics.js), reserved once; read by nothing while
+    // every duel.tactics.features flag is off.
+    tac: tacticsSetup(n, balance.step.dt, physicsData.duel.tactics),
     // SIM-C2 (F1M24-CHINA §2.2 GS-04): the pass with DRS on the straight (race-sim.json duel.straightPass).
     ...straightPassSetup(n, tables, balance),
     // SIM-C2 (GS-06): side by side by corner band (race-physics.json lateral.alongsideByBand).
@@ -2504,6 +2511,9 @@ export const stepOnce = (state) => {
   recordPlaces(sim);
   // SIM-C2 (GS-06): who gives way side by side at the turn-in of a slow corner, from where the cars are now.
   alongsideStep(sim, ROLE);
+  // OVT-0 (OVERTAKE-AI §5.3): the ring of lateral offsets the defender reads with a delay, only with a tactics flag on
+  // (none yet: nothing written, no cost, RNF-01).
+  if (anyFeatureOn()) latRingPush(sim);
   // Front to back around the loop, starting behind the biggest gap, so each car sees
   // the car ahead where it already is this step.
   for (let k = 0; k < sim.ringSize; k += 1) {
