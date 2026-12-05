@@ -77,7 +77,7 @@ import { circuitFor } from "../venue";
 import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimMult, claimTouchStep, defenceExitStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, lineRadio, openDuel, passTellStep, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, trySwitchback } from "./duel";
 import { alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, stepLateral } from "./lateral";
 import { gridSlotOf, positionAt } from "../trackData";
-import { cornerNoiseSigmaOf, profileFactorsOf } from "../drivers/skills";
+import { cornerNoiseSigmaOf, coverChanceOf, profileFactorsOf, skillZ, triggerFactorOf } from "../drivers/skills";
 import { beginLeaderLap, finishRace, pitDecision, planLap, pushEvent, radioFor, retire, rivalCalls, rollFailure, wetnessAt } from "./lapModel";
 import physicsData from "../../data/balance/race-physics.json";
 import { buildTrackTables, dAt, dirtyAt, inCorner, isStreetCircuit, shapeAt, shapeAtTau, tauAtD } from "./trackTables";
@@ -87,7 +87,7 @@ import { WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot 
 import { POWERTRAIN, coastDecel, coastPlan, createDrive, curvatureBins, driveSnapshot, launchAccel, powertrainFor, updateDrive } from "./powertrain";
 import { NO_STEER, steerSnapshotAt, steeringSetup } from "./steering";
 import { aeroSetup, wingsOf } from "./aero";
-import { anyFeatureOn, circuitClassOf, featureOn, latRingPush, tacticsBlockOf, tacticsSetup } from "./tactics";
+import { anyFeatureOn, circuitClassOf, defenceStep, featureOn, latRingPush, tacticsBlockOf, tacticsSetup } from "./tactics";
 import { ENERGY, cellsFor, energyPlanOf, ersSpecOf, fuelEraOf, fuelFlowOf, lapDeployOf, referenceDeployOf, storeKwAt, traceDriveOf } from "../energy";
 import { SC_BALANCE, neutralAfter, neutralLeader, neutralLine, neutralStep, pitClosedFor, scLimit, scRateCap, scSnapshot, unlapExempt, vscDeltaStep, vscRate, vscSnapshot, weaveOf } from "./safetyCar";
 import { TYRE_THERMAL, heatStep, legacyIndexOf, loadOf, windowFor } from "../tyres/thermal";
@@ -459,8 +459,12 @@ const ovtSetup = (state, sim, track) => {
     sideBySide: featureOn("sideBySide") && featureOn("twoStage"),
     maneuverLateral: featureOn("maneuverLateral"),
     contactShape: featureOn("contactShape"),
+    // OVT-2 (OVERTAKE-AI §5.3, §5.8, §5.11): the defender, the re-pass on the straight and the energy defence.
+    defender: featureOn("defender"),
+    repass: featureOn("repass") && featureOn("twoStage"),
+    energyDefend: featureOn("energyDefend") && featureOn("defender"),
   };
-  if (!flags.wakeBySide && !flags.twoStage && !flags.maneuverLateral && !flags.contactShape) return null;
+  if (!flags.wakeBySide && !flags.twoStage && !flags.maneuverLateral && !flags.contactShape && !flags.defender && !flags.repass) return null;
   const year = sim.rules.year ?? state.year;
   const block = tacticsBlockOf(year);
   const W = physicsData.wake;
@@ -2561,6 +2565,55 @@ const mirrorNeutral = (state) => {
 };
 
 /** One fixed step of `dt` seconds for the whole field. */
+/**
+ * OVT-2 (OVERTAKE-AI §5.3, §5.10, §5.11): what tactics.js defenceStep needs of the race - the drivers' helpers
+ * (skills.js, read only), the track and the energy model (engine/energy.js, race-energy.json; no constant of its own).
+ */
+const DEFENCE_OPS = {
+  skillZ,
+  coverChanceOf,
+  triggerOf: null,
+  dAt: null,
+  approachMetres: balanceData.duel.approachMetres,
+  sprayOf: null,
+  energyDefend: null,
+};
+
+/**
+ * OVT-2 (D11, RF-SIM-05): defender `a` deploys on the straight attacker `i` threatens, `tLeft` s before the attacker's
+ * attack point: only with the era's system (sim.ers; none before 2009 nor in 2010) and the battery above
+ * defence.energy.minShare. It spends what the deployment curve gives at its speed until the braking point (storeKwAt),
+ * within the lap's deployment allowance and its store, out of en.soc and car.battery (as the 2026 overtake mode drains,
+ * advance). Returns whether it does.
+ */
+const energyDefendOf = (state, a, i, zone, tLeft) => {
+  const sim = state._sim;
+  const car = state.cars[a];
+  if (!sim.ers || !sim.en || car.battery === null || car.battery === undefined || !(sim.rules.energy && sim.rules.energy.balance)) return false;
+  const spec = sim.ers.spec;
+  if (car.battery / 100 < physicsData.duel.tactics.defence.energy.minShare) return false;
+  const v = Math.max(10, sim.v[a] || 0);
+  const sec = tLeft + sim.balance.duel.approachMetres / v;
+  const want = (storeKwAt(spec, v * 3.6) * sec) / 1000;
+  const allowance = spec.deployPerLapMJ === null || spec.deployPerLapMJ === undefined ? Infinity : spec.deployPerLapMJ - sim.en.lapDep[a];
+  const mj = Math.max(0, Math.min(want, allowance, sim.en.soc[a]));
+  if (!(mj > 0)) return false;
+  sim.en.soc[a] -= mj;
+  sim.en.lapDep[a] += mj;
+  car.battery = Math.max(0, car.battery - (mj / spec.storeMJ) * 100);
+  return true;
+};
+
+const defenceOpsFor = (state) => {
+  const sim = state._sim;
+  DEFENCE_OPS.triggerOf = (i) => sim.balance.duel.triggerSec * triggerFactorOf(state.cars[i]);
+  DEFENCE_OPS.dAt = (tau) => dAt(sim.tables, tau);
+  DEFENCE_OPS.approachMetres = sim.balance.duel.approachMetres;
+  DEFENCE_OPS.sprayOf = (a) => (sim.sprayH[a] > 0 ? sprayLevelOf(sim.sprayH[a], sim.rules.year ?? state.year) : 0);
+  DEFENCE_OPS.energyDefend = sim.ovt.energyDefend ? energyDefendOf : null;
+  return DEFENCE_OPS;
+};
+
 export const stepOnce = (state) => {
   const sim = state._sim;
   if (state.finished) return;
@@ -2592,6 +2645,8 @@ export const stepOnce = (state) => {
   // OVT-0 (OVERTAKE-AI §5.3): the ring of lateral offsets the defender reads with a delay, only with a tactics flag on
   // (none yet: nothing written, no cost, RNF-01).
   if (anyFeatureOn()) latRingPush(sim);
+  // OVT-2 (OVERTAKE-AI §5.3, §5.4 order): the defenders read the attackers and decide, before the cars move.
+  if (sim.ovt && sim.ovt.defender) defenceStep(state, defenceOpsFor(state));
   // Front to back around the loop, starting behind the biggest gap, so each car sees
   // the car ahead where it already is this step.
   for (let k = 0; k < sim.ringSize; k += 1) {

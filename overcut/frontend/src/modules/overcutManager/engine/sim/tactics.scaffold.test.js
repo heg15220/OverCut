@@ -73,14 +73,14 @@ describe("OVT-0 (a) datos duel.tactics con esquema; claves racecraft muertas fue
     expect(raceSimSchema.properties.duel.properties).not.toHaveProperty("racecraft");
   });
 
-  it("ships OVT-1's flags on and the rest off (OVERTAKE-AI §4.5: each package turns its own on at the end)", () => {
+  it("ships OVT-1's and OVT-2's flags on and the rest off (OVERTAKE-AI §4.5: each package turns its own on at the end)", () => {
     expect(Object.keys(spec.features).sort()).toEqual(
       ["attackPlanner", "contactShape", "defender", "energyDefend", "maneuverLateral", "opportunist", "repass", "riskChoice", "sideBySide", "twoStage", "wakeBySide", "wakeThermal", "wetLine"].sort(),
     );
-    const OVT1 = ["wakeBySide", "twoStage", "sideBySide", "maneuverLateral", "contactShape"];
-    Object.entries(spec.features).forEach(([key, on]) => expect([key, on]).toEqual([key, OVT1.includes(key)]));
+    const ON = ["wakeBySide", "twoStage", "sideBySide", "maneuverLateral", "contactShape", "defender", "repass", "energyDefend"];
+    Object.entries(spec.features).forEach(([key, on]) => expect([key, on]).toEqual([key, ON.includes(key)]));
     expect(anyFeatureOn()).toBe(true);
-    expect(featureOn("defender")).toBe(false);
+    expect(featureOn("attackPlanner")).toBe(false);
     expect(featureOn("unknown")).toBe(false);
   });
 

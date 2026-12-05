@@ -117,6 +117,7 @@ export const tacticsSetup = (n, dt, spec = tacticsSpec()) => {
     ckZone: new Int32Array(n),
     ckAch: new Float64Array(n),
     ckLock: new Uint8Array(n),
+    ckLateM: new Float64Array(n),
     ckEntry: new Array(n).fill(null),
     contactH: new Float64Array(n).fill(1),
     // OVT-1 (§5.6): SIDE_BY_SIDE, on the attacker's index: the other car, apexes so far, the last corner, the exit to
@@ -130,6 +131,26 @@ export const tacticsSetup = (n, dt, spec = tacticsSpec()) => {
     sbsSince: new Float64Array(n),
     // OVT-1 (§5.7): the time a manoeuvre costs each car, paid as a lift (costs.liftFactor) in stepRace advance.
     tcDelay: new Float64Array(n),
+    // OVT-2 (§5.3): the defender's decision for one braking zone - the zone (-1 none), the attacker's lap it is for, the
+    // attacker it reads, the probability it had of covering (p of openDuel's renormalisation), whether the early window
+    // has been looked at, the moves made in this braking (direction changes, "una maniobra"), the side it covered to and
+    // the zone's exit (its lane until then), the time share where its braking starts, and a move begun in the braking.
+    defZone: new Int16Array(n).fill(-1),
+    defLap: new Int32Array(n).fill(-1),
+    defFor: new Int16Array(n).fill(-1),
+    defP: new Float64Array(n),
+    defEarly: new Uint8Array(n),
+    defMoves: new Uint8Array(n),
+    coverSide: new Int8Array(n),
+    coverExitTau: new Float64Array(n).fill(-1),
+    brakeMove: new Uint8Array(n),
+    weave: new Uint8Array(n),
+    // D9 / D8b (§5.8): until when the winner of a corner protects its exit, and per pair (b·n + a) until when `b` may
+    // re-pass `a` on the straight after a dive whatever rePassHeld says.
+    protectUntil: new Float64Array(n),
+    repassUntil: new Float64Array(n * n),
+    // "Una maniobra" (§7.2): brakings with a decision, of them with two direction changes, weaves, and decisions by state.
+    moveStats: { brakings: 0, double: 0, weaves: 0, brakeMoves: 0, states: new Uint32Array(DEF_STATE_NAMES.length) },
   };
 };
 
@@ -254,7 +275,7 @@ export const claimOwner = (sim, a, b, sign, claimOverlap, spec = tacticsSpec()) 
  * long corner, in a lane narrower than shape.narrowWidths; low with a clear owner, between team-mates, or more than
  * half alongside with a car's width to spare. `phase` "entry" | "exit". Pure; stepCollision is not touched (§4.6).
  */
-export const contactShape = ({ phase = "entry", overlap = 0, inside = true, laneWidths = 2, kind = "medium", owner = 0, teammates = false }, spec = tacticsSpec()) => {
+export const contactShape = ({ phase = "entry", overlap = 0, inside = true, laneWidths = 2, kind = "medium", owner = 0, teammates = false, conceded = false }, spec = tacticsSpec()) => {
   const s = spec.contact.shape;
   let h = 1;
   if (inside && overlap >= s.lowOverlap && overlap < s.highOverlap) h *= s.partOverlap;
@@ -263,6 +284,8 @@ export const contactShape = ({ phase = "entry", overlap = 0, inside = true, lane
   if (owner !== 0) h *= s.clearOwner;
   if (teammates) h *= s.teammates;
   if (overlap > s.wideOverlap && laneWidths >= s.roomWidths) h *= s.wideRoom;
+  // OVT-2 (D5): a defender that concedes leaves the room.
+  if (conceded) h *= s.conceded;
   return h;
 };
 
@@ -327,4 +350,222 @@ export const sideBySideStep = (state, ops, spec = tacticsSpec()) => {
     }
     if (resolve) ops.resolveSbs(state, a, b, front);
   }
+};
+
+// ------------------------------------------------------------ OVT-2: the defender (OVERTAKE-AI §3.2, §5.3, §5.8, §5.10-5.11)
+
+/**
+ * OVT-2 (§5.3; RF-STF-02): the share of a defender's cover decided early (COVER_EARLY) - by the style it runs
+ * (car.defence, set by race.js aiDefenceStyleOf or the pit wall: read, never written) and less with more defending (a
+ * good defender waits to see the side). Pure.
+ */
+export const earlyShareOf = (style, defendingZ, spec = tacticsSpec()) => {
+  const e = spec.defence.earlyShare;
+  const base = style === "block" ? e.block : style === "holdRacingLine" ? e.holdRacingLine : e.holdCarBehind;
+  return Math.min(1, Math.max(0, base - (Number.isFinite(defendingZ) ? defendingZ : 0) * e.defending));
+};
+
+/**
+ * OVT-2 (§5.3 step 1, §5.10): the defender's reaction time - defence.reactSec base less its defending z, with `noise`
+ * (a draw of the tactics stream, standard uniform), at least min, never past reactSecMax (the ring holds no more), and
+ * lengthened by the spray it throws when the attacker sits in its plume (half of it out of the plume). Pure.
+ */
+export const reactSecOf = ({ defendingZ = 0, noise = 0.5, spray = 0, dLat = 0 }, spec = tacticsSpec()) => {
+  const D = spec.defence;
+  const r = D.reactSec;
+  const plume = Math.abs(dLat) < D.mirror.inPlumeWidth ? 1 : 0.5;
+  const base = Math.max(r.min, r.base - defendingZ * r.defending + (noise - 0.5) * 2 * r.noise);
+  return Math.min(D.reactSecMax, base * (1 + D.mirror.spray * spray * plume));
+};
+
+/**
+ * OVT-2 (§5.3 step 1): the side the attacker shows - sign(lat_att(t − reactSec) − lat_def) when that is more than
+ * showMetres - read from the ring (latAgo); 0 when it shows none. Pure.
+ */
+export const shownSideOf = (sim, att, def, reactSec, spec = tacticsSpec()) => {
+  const back = Math.round(reactSec / sim.dt);
+  const past = latAgo(sim.tac, att, back);
+  if (!Number.isFinite(past)) return 0;
+  const d = past - sim.lat[def];
+  return Math.abs(d) > spec.defence.showMetres ? Math.sign(d) : 0;
+};
+
+const setDef = (tac, a, state) => {
+  tac.defState[a] = state;
+  tac.moveStats.states[state] += 1;
+};
+
+/** OVT-2 (§5.3 step 4): the defender `a` moves to `side` (one move; a second only as a 1976-93 weave). */
+const coverTo = (sim, a, side, zone, early, spec) => {
+  const tac = sim.tac;
+  if (tac.coverSide[a] !== 0 && tac.coverSide[a] !== side) tac.defMoves[a] += 1;
+  else if (tac.coverSide[a] === 0) tac.defMoves[a] += 1;
+  tac.coverSide[a] = side;
+  tac.coverExitTau[a] = zone.exitTau;
+  tac.defSide[a] = side;
+  tac.defMovedAt[a] = sim.clock;
+  setDef(tac, a, DEF_STATE.COVERED);
+  // D2/D3 (§5.7): what covering costs on the way into the corner (a tighter entry, the throttle later), as a lift.
+  tac.tcDelay[a] += early ? spec.costs.coverEarly.sec : spec.costs.coverLate.sec;
+};
+
+/**
+ * OVT-2 (OVERTAKE-AI §5.3; RF-SIM-07, RF-STF-02, RF-SIM-05, RF-SIM-15): the defenders' decisions this step, between
+ * alongsideStep and advance (stepRace.js stepOnce), only for the pairs where the car behind is within its attack gap
+ * (× defence.gateFactor). For each pair, once per braking zone of the attacker:
+ *   early window (the defender earlyCoverM from its braking point): COVER_EARLY with the early share of
+ *     coverChanceOf, to the inside;
+ *   late window (the attacker lateLeadSec from its attack point): CONCEDE (an attacker concedePace s a lap faster, with
+ *     concedeShare), COVER_LATE with the rest of coverChanceOf to the side read from the ring with the defender's
+ *     reaction (the inside if none shows), ENERGY (D11) with the battery for it, or HOLD.
+ * The probability of covering stays coverChanceOf's, so openDuel's renormalisation keeps the passes per attempt. The
+ * draws are the tactics stream's, one per window looked at (RNF-05). A covering defender keeps its lane (LANE.COVER)
+ * to the zone's exit. `ops` (stepRace.js): coverChanceOf, triggerOf, dAt, sprayOf, energyDefend. Nothing of the
+ * narration is read.
+ */
+export const defenceStep = (state, ops, spec = tacticsSpec()) => {
+  const sim = state._sim;
+  const tac = sim.tac;
+  const D = spec.defence;
+  const attacks = sim.tables.attacks;
+  const len = sim.tables.length;
+  const stream = sim.streams.tactics;
+  const year = sim.rules.year ?? state.year;
+  const era = tacticsEraOf(year, spec);
+  // The cover lanes end at their zone's exit.
+  for (let a = 0; a < sim.n; a += 1) {
+    if (tac.coverSide[a] === 0) continue;
+    const from = fracOf(sim.tau0[a]);
+    const to = fracOf(sim.tau[a]);
+    const at = tac.coverExitTau[a];
+    if (!sim.active[a] || sim.inPit[a] !== 0 || (to >= from ? at > from && at <= to : at > from || at <= to)) tac.coverSide[a] = 0;
+  }
+  if (state.safetyCar || sim.red) return;
+  for (let i = 0; i < sim.n; i += 1) {
+    const a = sim.ahead[i];
+    if (a < 0 || !sim.active[i] || !sim.active[a] || sim.inPit[i] !== 0 || sim.inPit[a] !== 0 || sim.lapDiff[i] !== 0) continue;
+    if (!(sim.gapS[i] <= ops.triggerOf(i) * D.gateFactor)) continue;
+    const ti = fracOf(sim.tau[i]);
+    let z = -1;
+    let best = 2;
+    for (let k = 0; k < attacks.length; k += 1) {
+      const f = fracOf(attacks[k].tau - ti);
+      if (f < best) {
+        best = f;
+        z = k;
+      }
+    }
+    if (z < 0) continue;
+    const zone = attacks[z];
+    const lapKey = sim.laps[i] + (zone.tau < ti ? 1 : 0);
+    if (tac.defZone[a] !== z || tac.defLap[a] !== lapKey || tac.defFor[a] !== i) {
+      // A new braking for this defender: its last one is counted for "una maniobra" and forgotten.
+      if (tac.defZone[a] >= 0 && tac.defMoves[a] > 0) {
+        tac.moveStats.brakings += 1;
+        if (tac.defMoves[a] >= 2) tac.moveStats.double += 1;
+      }
+      tac.defZone[a] = z;
+      tac.defLap[a] = lapKey;
+      tac.defFor[a] = i;
+      tac.defEarly[a] = 0;
+      tac.defMoves[a] = 0;
+      tac.defP[a] = 0;
+      tac.brakeMove[a] = 0;
+      tac.weave[a] = 0;
+      tac.defState[a] = DEF_STATE.NONE;
+    }
+    const st = tac.defState[a];
+    if (st === DEF_STATE.CONCEDE || st === DEF_STATE.ENERGY || st === DEF_STATE.HOLD) continue;
+    tac.calls += 1;
+    const defender = state.cars[a];
+    const attacker = state.cars[i];
+    const defZ = ops.skillZ(defender, "defending");
+    const style = defender.defence;
+    const pCover = ops.coverChanceOf(defender, style);
+    const pEarly = pCover * earlyShareOf(style, defZ, spec);
+    const pace = (defender.expected ?? 0) - (attacker.expected ?? 0);
+    const concedeP = pace >= D.concedePace ? D.concedeShare : 0;
+    // The probability of covering this attempt under the whole policy (early cover, else a late one unless it concedes):
+    // openDuel's p, so p·coveredFactor + (1 − p)·open = 1 holds attempt by attempt.
+    const pTotalOf = (early) => {
+      const e = early ? pEarly : 0;
+      const late = early ? (pEarly < 1 ? (pCover - pEarly) / (1 - pEarly) : 0) : pCover;
+      return e + (1 - e) * (1 - concedeP) * late;
+    };
+    // Metres from the defender to its braking point (the attack point is approachMetres before it).
+    const toAttackM = fracOf(ops.dAt(zone.tau) - sim.P[a]) * len;
+    const toBrakeM = toAttackM > len / 2 ? toAttackM - len + ops.approachMetres : toAttackM + ops.approachMetres;
+    if (st === DEF_STATE.COVERED) {
+      // 1976-1993 (§2, eras[].preRuleWeave): a second move after the attacker switches side, with its own touch.
+      if (era && era.preRuleWeave > 0 && !tac.weave[a] && best * sim.budget[i] <= D.lateLeadSec) {
+        tac.weave[a] = 1;
+        const shown = shownSideOf(sim, i, a, D.reactSec.base, spec);
+        if (shown !== 0 && shown !== tac.coverSide[a] && stream.next() < era.preRuleWeave) {
+          coverTo(sim, a, shown, zone, false, spec);
+          tac.moveStats.weaves += 1;
+        }
+      }
+      continue;
+    }
+    if (!tac.defEarly[a] && toBrakeM <= D.earlyCoverM && best * sim.budget[i] > D.lateLeadSec) {
+      tac.defEarly[a] = 1;
+      tac.defP[a] = pTotalOf(true);
+      if (stream.next() < pEarly) coverTo(sim, a, zone.sign || 1, zone, true, spec);
+      continue;
+    }
+    if (best * sim.budget[i] > D.lateLeadSec) continue;
+    // The late window: the defender reads the attacker and makes its one decision.
+    const pLate = tac.defEarly[a] ? (pEarly < 1 ? (pCover - pEarly) / (1 - pEarly) : 0) : pCover;
+    tac.defP[a] = pTotalOf(tac.defEarly[a] === 1);
+    if (concedeP > 0 && stream.next() < concedeP) {
+      setDef(tac, a, DEF_STATE.CONCEDE);
+      continue;
+    }
+    const dLat = sim.lat[i] - sim.lat[a];
+    const react = reactSecOf({ defendingZ: defZ, noise: stream.next(), spray: ops.sprayOf(a), dLat }, spec);
+    const shown = shownSideOf(sim, i, a, react, spec);
+    if (stream.next() < pLate) {
+      // §5.3 step 5: a move begun with the defender already in its braking - from brakeMoveFrom only an aggressive one.
+      const inBraking = toBrakeM <= 0;
+      if (inBraking && era && year >= era.brakeMoveFrom && ops.skillZ(defender, "aggression") < D.brakeMove.aggressionMin) {
+        setDef(tac, a, DEF_STATE.HOLD);
+        continue;
+      }
+      if (inBraking) {
+        tac.brakeMove[a] = 1;
+        tac.moveStats.brakeMoves += 1;
+      }
+      coverTo(sim, a, shown || zone.sign || 1, zone, false, spec);
+      continue;
+    }
+    // D11 (§5.11): no cover - with the era's energy and the battery for it, the threatened straight on extra deployment.
+    if (ops.energyDefend && ops.energyDefend(state, a, i, zone, best * sim.budget[i])) {
+      setDef(tac, a, DEF_STATE.ENERGY);
+      continue;
+    }
+    setDef(tac, a, DEF_STATE.HOLD);
+  }
+};
+
+/**
+ * OVT-2 (§5.3 step 3): the cover of defender `ahead` against attacker `i` at zone `z`, if its decision was for this
+ * attempt: { covered, p, side, state } (side: the side it covered to, 0 none); null if it decided nothing for it (the
+ * duel stream's `covered` draw stands then, as before OVT-2).
+ */
+export const coverFor = (sim, i, ahead, z) => {
+  const tac = sim.tac;
+  if (tac.defFor[ahead] !== i || tac.defZone[ahead] !== z || tac.defState[ahead] === DEF_STATE.NONE) return null;
+  const state = tac.defState[ahead];
+  return { covered: state === DEF_STATE.COVERED, p: tac.defP[ahead], side: state === DEF_STATE.COVERED ? tac.defSide[ahead] : 0, state };
+};
+
+/**
+ * OVT-2 (§3.2 D8, §5.8): the switchback's chance factor from the corner after the one lost - towardFactor when N+1
+ * turns towards the passed car's side (it was on the outside of N: N+1 of the other sign) within nearMetres, else
+ * awayFactor - and cut by the winner's PROTECT_EXIT. Pure.
+ */
+export const switchbackFactorOf = ({ zoneSign = 1, next = null, protect = false }, spec = tacticsSpec()) => {
+  const S = spec.defence.switchback;
+  const toward = next && next.sign === -zoneSign && next.metres <= S.nearMetres;
+  return (toward ? S.towardFactor : S.awayFactor) * (protect ? 1 - spec.defence.protect.switchbackCut : 1);
 };

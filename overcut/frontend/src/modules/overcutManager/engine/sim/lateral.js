@@ -566,6 +566,10 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
       sim.latState[i] = LANE.ATTACK_OUT;
     } else if (sim.duelRole[i] !== roleNone) {
       target = sim.latTarget[i];
+    } else if (sim.tac && sim.tac.coverSide && sim.tac.coverSide[i] !== 0) {
+      // OVT-2 (OVERTAKE-AI §3.2 D2/D3, §5.3): the defender's one move - to the side it covers, until the zone's exit.
+      target = sim.tac.coverSide[i] * G.data.blockMetres;
+      sim.latState[i] = LANE.COVER;
     } else if (G.exitAt[i] >= 0) {
       // SIM-FISICA §3.1 lane PIT_EXIT: on the pit side until the exit is behind.
       target = exitLatAt(G, d);

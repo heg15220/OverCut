@@ -109,7 +109,8 @@ import { dAt } from "./trackTables";
 import physicsData from "../../data/balance/race-physics.json";
 import { DRIVER_BALANCE, contactFactorOf, coverChanceOf, lateBrakeMetresOf, passSkillTerm, skillZ, switchbackSkillTerm, triggerFactorOf } from "../drivers/skills";
 import {
-  claimOwner, contactNormOf, contactShape, executionOverlap, lateMetresFor, lockMetresOf, sideBySideStep, tacticsBlockOf, tacticsEraOf, tacticsSpec,
+  DEF_STATE, DEF_STATE_NAMES, claimOwner, contactNormOf, contactShape, coverFor, executionOverlap, lateMetresFor, lockMetresOf, sideBySideStep, switchbackFactorOf,
+  tacticsBlockOf, tacticsEraOf, tacticsSpec,
 } from "./tactics";
 
 /**
@@ -906,7 +907,7 @@ const coldDefender = (state, car, atLine = false) => {
 };
 
 /** The attacker's chance of making it through this corner. */
-export const duelChance = (state, attacker, defender, zone, { drs = false, lap, atLine = false, defenderExpected }) => {
+export const duelChance = (state, attacker, defender, zone, { drs = false, lap, atLine = false, defenderExpected, energyDefend = false }) => {
   const { balance } = state._sim;
   const d = balance.duel;
   // SIM-C2: on a straight that crosses the line the defender may have planned its next lap already; its pace is
@@ -915,7 +916,11 @@ export const duelChance = (state, attacker, defender, zone, { drs = false, lap, 
   const wet = wetnessAt(state, lap) > d.wetFrom;
   // RF-SIM-05 / RF-SIM-07: the battery to attack or defend with, as the quick mode reads it (KERS, ERS, 2026 overtake mode).
   const attack = energyPush(state._sim.rules, attacker).attack;
-  const defend = energyPush(state._sim.rules, defender).defend;
+  let defend = energyPush(state._sim.rules, defender).defend;
+  // OVT-2 (OVERTAKE-AI §3.2 D11, §5.11; RF-SIM-05): a defender deploying on the threatened straight defends as the era's
+  // deploy mode does (race-energy.json defendBonus via the rules; no constant of its own).
+  const eb = state._sim.rules.energy && state._sim.rules.energy.balance;
+  if (energyDefend && eb && Number.isFinite(eb.defendBonus)) defend = Math.max(defend, eb.defendBonus);
   const raw =
     d.base +
     (state.race.profile.overtaking ?? 0.55) * d.overtaking +
@@ -1194,7 +1199,9 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   // OVT-1 (OVERTAKE-AI §5.5): nor a new corner while the last claim waits for its apex, or side by side (§5.6).
   if (sim.ovt && sim.ovt.twoStage && (sim.tac.ckStage[i] === 1 || sim.tac.sbsOther[i] >= 0 || sim.duelRole[ahead] === ROLE.SIDE_BY_SIDE)) return false;
   // SIM-C3 (GS-05): no attempt on the car that has just passed it, unless it is faster by rePassPaceSec a lap.
-  if (rePassHeld(state, i, ahead)) return false;
+  // OVT-2 (OVERTAKE-AI §3.2 D8b, §5.8): or unless it dived past it into a corner with a straight after (repassUntil).
+  const repass = Boolean(sim.ovt && sim.ovt.repass && sim.tac.repassUntil[i * sim.n + ahead] > sim.clock);
+  if (!repass && rePassHeld(state, i, ahead)) return false;
   // SIM-C3 (GS-05, SRS 4.2): the third car of a claim made on this straight by the car ahead joins that claim at the
   // attack point, at thirdCarFactor, as it would there; it makes no full attempt of its own on the straight.
   if (straight && sim.spPlan) {
@@ -1210,10 +1217,13 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   const stream = sim.streams.duel;
 
   // Team-mates: a hold order keeps them in station; a swap order is obeyed here.
-  if (attacker.teamId === defender.teamId) {
+  const mates = attacker.teamId === defender.teamId;
+  if (mates) {
     const order = state.teamOrders[attacker.teamId];
     if (order === "hold") return false;
-    if (order === "swap" && gapSec <= balance.teamOrders.swapGapSec) {
+    // OVT-2 (OVERTAKE-AI §3.2 D10, SRS 6.2): no explicit swap where the era forbids team orders (2002-2010).
+    const swapAllowed = !(sim.ovt && sim.ovt.defender) || (tacticsEraOf(sim.rules.year ?? state.year) || { teamSwapAllowed: true }).teamSwapAllowed;
+    if (order === "swap" && swapAllowed && gapSec <= balance.teamOrders.swapGapSec) {
       // A team order is obeyed at the corner, as it always was (not on the straight).
       if (straight) return false;
       startPass(state, i, ahead, zone.sign, { type: "swap", corner: zone.corner });
@@ -1224,7 +1234,9 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
 
   const drs = sim.drsOpen[i] > 0 && sim.drsOpen[i] - 1 === zone.drs && drsAllowed(state, lap);
   const defenderExpected = straight && sim.expLap && sim.expLap[ahead] > sim.expLap[i] ? sim.expPrev[ahead] : undefined;
-  const chance = duelChance(state, attacker, defender, zone, { drs, lap, atLine: straight, defenderExpected });
+  // OVT-2 (OVERTAKE-AI §3.2 D11, §5.3): the defender's decision for this attempt, if it made one (tactics.js defenceStep).
+  const decision = sim.ovt && sim.ovt.defender ? coverFor(sim, i, ahead, z) : null;
+  const chance = duelChance(state, attacker, defender, zone, { drs, lap, atLine: straight, defenderExpected, energyDefend: Boolean(decision && decision.state === DEF_STATE.ENERGY) });
   // SIM-8 (SIM-FISICA §3.5 claim): a third car only if three of the era's boxes fit across the asphalt here
   // (SIM-C2: on the straight, at the braking point the claim is for).
   const claimAt = straight ? sim.spBrakeD[z] : sim.P[ahead];
@@ -1238,19 +1250,30 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   // SIM-C3 (GS-05): the crowd in the braking zone - the pair, the third car and any other right there
   // (incidents.js crowdFactor, race-reliability.json contact.crowd): touches gather where three arrive together.
   const crowd = crowdOf(sim, i, ahead, third);
-  const incidentChance =
+  let incidentChance =
     d.incident.base * sim.collisionScale * (1 + wetnessAt(state, lap) * d.incident.wet) * riskOf(balance, attacker).incident * style.incident * contactFactorOf(attacker, defender) * crowdFactor(crowd);
+  // OVT-2 (OVERTAKE-AI §5.3 steps 4-5): a move begun in the braking (tolerated before eras[].brakeMoveFrom) and a 1976-93
+  // weave touch more.
+  if (decision && sim.tac.brakeMove[ahead]) incidentChance *= tacticsSpec().defence.brakeMove.contact;
+  if (decision && sim.tac.weave[ahead] && sim.tac.defMoves[ahead] >= 2) incidentChance *= 1 + tacticsSpec().defence.weaveContact;
   // WP4: the defender's one move - cover the inside or not - and the attacker's line.
   const geo = DRIVER_BALANCE.effects.step;
-  const cover = coverChanceOf(defender, defender.defence);
-  const covered = stream.next() < cover;
+  let cover = coverChanceOf(defender, defender.defence);
+  // OVERTAKE-AI §4.1: the draw is still made (the stream's order), but with OVT-2 the defender's decision is the one
+  // source of the cover, and `open` is renormalised with the probability it had of covering (p·coveredFactor + (1 − p)·open = 1).
+  let covered = stream.next() < cover;
+  if (decision) {
+    covered = decision.covered;
+    cover = decision.p;
+  }
   const open = cover < 1 ? (1 - cover * geo.cover.coveredFactor) / (1 - cover) : 1;
   // SRS 4.2: `stepScale` calibrates the step mode's passes per race on the quick mode's (equivalence.test.js).
   // SIM-C3 (GS-05, SRS 4.2): an attempt made on a DRS straight keeps the attack point's chance as it is. Decided on the
   // attack point's lap (straightPassSetup) and with the claim's third car joining at the attack point (above), it adds
   // no attempts, so the scale SIM-C2 needed for them (straightPass.chanceScale) is gone.
   const lineChance = clamp(chance * d.stepScale * (covered ? geo.cover.coveredFactor : open), 0, d.max);
-  const side = covered ? -zone.sign : zone.sign;
+  // OVT-2: the attacker takes the side the defender left (it covered the inside, or the side it read).
+  const side = covered ? -(decision && decision.side ? decision.side : zone.sign) : zone.sign;
   // §3.3: how much later the attacker brakes; side by side if it reaches the turn-in alongside.
   // SIM-2: the era's car (race-physics.json lateral.eras, FIA technical regulations).
   const L = sim.side.spec.carLength;
@@ -1266,6 +1289,9 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   const entry = {
     t: round(sim.clock), lap, corner: zone.corner, attacker: attacker.id, defender: defender.id, chance: round(lineChance), drs, claim: third >= 0 ? 3 : 2,
     line: side === zone.sign ? "inside" : "outside", covered, overlap: round(overlap), alongside, crowd,
+    // OVT-2: the defender's state at the attack point, and an attempt the D8b re-pass let through.
+    ...(decision ? { defState: DEF_STATE_NAMES[decision.state], ...(sim.tac.brakeMove[ahead] ? { brakeMove: true } : {}) } : {}),
+    ...(repass ? { repass: true } : {}),
     // SIM-C3: where the attempt was decided (on a DRS straight, or at the attack point); not `at`, which the race
     // worker stamps on every streamed row (engine/worker).
     ...(straight ? { decided: "straight" } : {}),
@@ -1286,7 +1312,9 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   const winner = success ? i : ahead;
   const loser = success ? ahead : i;
   // The squeeze is rolled here and happens at the exit only if the two are still side by side there (resolveClaim).
-  const squeezeChance = winnerInside && sim.claimTau ? DUEL_GEOMETRY.squeeze.chance * contactFactorOf(state.cars[winner], state.cars[loser]) : 0;
+  // OVT-2 (D10, D5): never between team-mates, nor by a defender that concedes.
+  const noSqueeze = Boolean(sim.ovt && sim.ovt.defender && (mates || (decision && decision.state === DEF_STATE.CONCEDE)));
+  const squeezeChance = winnerInside && sim.claimTau && !noSqueeze ? DUEL_GEOMETRY.squeeze.chance * contactFactorOf(state.cars[winner], state.cars[loser]) : 0;
   // OVT-1 (§4.5, §4.6): the two stages win more executions than they make passes (the road holds some at the apex) and
   // the recalibration raised p by `scale`: the touch of a won execution is scaled back by it, so the touches per attempt
   // stay the calibrated ones (stepCollision untouched).
@@ -1482,6 +1510,8 @@ const attemptShape = (state, i, ahead, zone, side, two, overlap) => {
     kind: zone.kind,
     owner,
     teammates: state.cars[i].teamId === state.cars[ahead].teamId,
+    // OVT-2 (D5): a defender that concedes gives the room.
+    conceded: Boolean(sim.ovt.defender && sim.tac.defFor[ahead] === i && sim.tac.defState[ahead] === DEF_STATE.CONCEDE),
   });
   sim.tac.contactH[i] = h;
   return h;
@@ -1529,6 +1559,7 @@ const registerClaim = (sim, a, b, z, side, two, logged) => {
   tac.ckZone[a] = z;
   tac.ckAch[a] = two.ovAch;
   tac.ckLock[a] = two.lock ? 1 : 0;
+  tac.ckLateM[a] = two.lateM;
   tac.ckEntry[a] = logged;
 };
 
@@ -1700,6 +1731,41 @@ const resolveSbs = (state, a, b, front) => {
 
 const SBS_OPS = { ROLE_SBS: ROLE.SIDE_BY_SIDE, endSbs, resolveSbs };
 
+/**
+ * OVT-2 (OVERTAKE-AI §3.2 D8b, D9, §5.7-5.8; RF-SIM-07): the corner is attacker `a`'s at the apex. With a straight of
+ * repass.minStraightM after it, a dive repass.minLateM or more past the defender's braking point costs `a` its late apex
+ * (costs.dive.perLateM a metre) and lets `b` re-pass on that straight (repassUntil; the attempt is an ordinary one at
+ * the next zone, rePassHeld set aside). With N+1 a pair or that straight, `a` may protect its exit (D9: a draw of the
+ * tactics stream, base + z(defending)·defending), paying costs.protect and cutting the switchback and the re-pass.
+ * Returns the log row's marks. Nothing with the defender's flags off.
+ */
+const exitTactics = (state, a, b, inside) => {
+  const sim = state._sim;
+  const out = {};
+  if (!sim.ovt || (!sim.ovt.defender && !sim.ovt.repass)) return out;
+  const tac = sim.tac;
+  const T = tacticsSpec();
+  const zone = sim.tables.attacks[tac.ckZone[a]];
+  if (!zone) return out;
+  const straightAfter = zone.straightAfterM || 0;
+  let protect = false;
+  if (sim.ovt.defender && ((zone.next && zone.next.pair) || straightAfter >= T.repass.minStraightM)) {
+    const P = T.defence.protect;
+    if (sim.streams.tactics.next() < clamp(P.base + skillZ(state.cars[a], "defending") * P.defending, 0, 1)) {
+      protect = true;
+      tac.protectUntil[a] = sim.clock + P.holdSec;
+      tac.tcDelay[a] += T.costs.protect.sec;
+      out.protect = true;
+    }
+  }
+  if (sim.ovt.repass && inside && straightAfter >= T.repass.minStraightM && tac.ckLateM[a] >= T.repass.minLateM) {
+    tac.tcDelay[a] += T.costs.dive.perLateM * tac.ckLateM[a] * (protect ? 1 - T.defence.protect.repassCut : 1);
+    tac.repassUntil[b * sim.n + a] = sim.clock + T.repass.holdSec;
+    out.repassOpen = true;
+  }
+  return out;
+};
+
 /** OVT-1 (§5.5 step 3): claim `a` reaches its corner's apex - who owns it on the road decides. */
 const apexCheck = (state, a, b) => {
   const sim = state._sim;
@@ -1721,7 +1787,8 @@ const apexCheck = (state, a, b) => {
       sim.duelMult[a] = d.passBoost;
       sim.duelMult[b] = -(d.passDefenderLoss + styleOf(sim.balance, state.cars[b]).defenderLoss);
       const entry = tac.ckEntry[a];
-      if (entry) logDuel(state, { ...entry, ...extra, outcome: "pass" });
+      const after = exitTactics(state, a, b, geo.inside);
+      if (entry) logDuel(state, { ...entry, ...extra, ...after, outcome: "pass" });
       tac.ckEntry[a] = null;
       tac.ckStage[a] = 2;
       return;
@@ -1821,7 +1888,12 @@ export const trySwitchback = (state, i, target, gapMetres) => {
   const them = state.cars[target];
   const delta = (them.expected ?? 0) - (me.expected ?? 0);
   // RF-STF-02: overtaking against defending (drivers/skills.js switchbackSkillTerm).
-  const chance = clamp(sb.base + delta * sb.pace + switchbackSkillTerm(me, them) + riskOf(sim.balance, me).chance, 0, sb.max);
+  let chance = clamp(sb.base + delta * sb.pace + switchbackSkillTerm(me, them) + riskOf(sim.balance, me).chance, 0, sb.max);
+  // OVT-2 (OVERTAKE-AI §3.2 D8, D9): the corner after the one lost and the winner's protected exit (same draw).
+  if (sim.ovt && sim.ovt.defender) {
+    const zone = sim.tables.attacks.find((row) => row.corner === corner);
+    chance = clamp(chance * switchbackFactorOf({ zoneSign: zone ? zone.sign : 1, next: zone ? zone.next : null, protect: sim.tac.protectUntil[target] > sim.clock }), 0, sb.max);
+  }
   const made = sim.streams.duel.next() < chance;
   logDuel(state, { t: round(sim.clock), lap: sim.laps[i] + 1, corner, attacker: me.id, defender: them.id, chance: round(chance), drs: false, claim: 2, outcome: made ? "switchback" : "switchback-failed" });
   if (made) {

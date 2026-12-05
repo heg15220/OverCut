@@ -608,7 +608,7 @@ en §10 y commit que cite los requisitos.
 |---|---|---|
 | OVT-0 | Hecho (05/12/2026) | `engine/sim/tactics.js` (`TACTIC`, `DEF_STATE`, `tacticsSetup`, `latRingPush`, `latAgo`, `featureOn`, `tacticsEraOf`), flujo `${seed}::step::tactics` en `stepRace.js` (último de `sim.streams`; `sim.tac`; `latRingPush` solo con alguna bandera), `race-physics.json duel.tactics` (`features` 13 banderas a `false`, `eras` 1976-1993 / 1994-2001 / 2002-2008 / 2009 / 2010 / 2011 / 2012-2016 / 2017-2021 / 2022-2025 / 2026, `defence.reactSecMax` 0,6) con esquema; borradas `race-sim.json duel.racecraft` y `duel.switchback.racecraft`; `engine/sim/scenarioKit.js` + `__scenarios__/s0-harness.json`; `tactics.scaffold.test.js` (hash de 5 carreras completas escrito en `44dfb34c` antes de tocar nada, `__fixtures__/stepRace.tactics-off.hash.json`; narración on/off con banderas apagadas y encendidas; 64 semillas de S0 en ≈ 8 s); `scripts/measureOvertakeBaseline.js`. Golden sin regenerar. Catálogo de maniobras: la salida de los agentes no está disponible como texto (solo fotogramas), así que no se versiona `overtake-catalogue.md` |
 | OVT-1 | Hecho (05/12/2026) | `engine/sim/trackTables.js` (por zona: `kind`, `apexKmh`, `apexTau`, `brakeDrop`, `brakeM`, `passable`, `straightAfterM`, `next{corner, sign, metres, apexBand, lengthM, lengthSec, pair}`; `apexes` por vuelta; `kappaBin`), `engine/sim/tactics.js` (`executionOverlap`, `claimOwner`, `lateMetresFor`, `lockMetresOf`, `contactShape`, `sideBySideStep`, `circuitClassOf`, `tacticsBlockOf`), `engine/sim/duel.js` (`twoStageOf`, `claimMult`, `defenceExitStep` con el juicio en el vértice y la salida, `SIDE_BY_SIDE` con `ROLE.SIDE_BY_SIDE`, severidad del toque en el flujo tactics), `engine/sim/lateral.js` (`LANE` FEINT/COVER/CUTBACK/SIDE_BY_SIDE, `maneuverSetup` con el agarre que queda en curva, prioridad del de dentro en curva lenta), `engine/sim/stepRace.js` (`airEffect(…, dLat)`, `wakeSideShare`, forma de la era del aire sucio, `tcDelay` como levantada, `ovtSetup`), datos y esquema (§6.1), `scripts/measureOverlap.js`, `tactics.geometry.test.js`, `__scenarios__/s2-shanghai-hairpin.json`. Las cinco banderas a `true`. Cifras en §10.2 |
-| OVT-2 | Pendiente | |
+| OVT-2 | Hecho (05/12/2026) | `engine/sim/tactics.js` (`defenceStep`, `coverFor`, `earlyShareOf`, `reactSecOf`, `shownSideOf`, `switchbackFactorOf`; memoria `def*`, `coverSide`, `protectUntil`, `repassUntil`, `moveStats`), `engine/sim/duel.js` (cobertura desde la decisión con la renormalización por intento, `duelChance` con `energyDefend`, `swap` filtrado por era, sin apretón entre compañeros ni con un defensor que cede, `exitTactics` con D9 y D8b, contraataque por la curva siguiente, toque de una maniobra en la frenada y del zigzag), `engine/sim/stepRace.js` (`DEFENCE_OPS`, `energyDefendOf`), `engine/sim/lateral.js` (carril `COVER`), datos `duel.tactics.defence`, `duel.tactics.repass`, `costs.{coverLate, coverEarly, protect, dive.perLateM}`, `contact.shape.conceded`, `eras[1976-1993].preRuleWeave` 0,05, con esquema; `tactics.defence.test.js`. Banderas `defender`, `repass`, `energyDefend` a `true`. Cifras en §10.3 |
 | OVT-3 | Pendiente | |
 | OVT-4 | Aplazado | Fuera de la v1 |
 
@@ -681,6 +681,49 @@ Decisiones de esta tanda (desviaciones de la letra de §5, ninguna contra el SRS
   antes del vértice (`void`: parada, neutralización o abandono), que nunca se juzgaron en una curva.
 - **Constantes literales**: no se ha tocado ninguna línea con literales del duelo (`holdCorner` `carWidth * 0,5` y
   `passMaxSeconds * 0,5`, `startPass` `attackMetres * 0,4`), así que siguen donde estaban.
+
+### 10.3 OVT-2 medido (05/12/2026)
+
+Fuente: `node scripts/measureOverlap.js --races 128 --compare --write --residual` (dos iteraciones; "con" = banderas de
+OVT-1 y OVT-2, "sin" = todas apagadas) y `tactics.defence.test.js`.
+
+| Medida | Valor |
+|---|---|
+| Pases por vuelta OVT-1+OVT-2 / OVT-1 (Baréin 2024, 16 carreras) | 1,049 |
+| Pases con / sin banderas antes de recalibrar (128 carreras por celda) | 1,02-1,37 (2026 urbano 1,371, 2026 equilibrado 1,284, 2009-16 urbano 1,201, 2017-21 potencia 1,199) |
+| Tras la 1.ª iteración (con / sin, 128 carreras por celda) | 1,013-1,197 (máx. urbano 2026 1,197, equilibrado 2026 1,190, potencia 2017-21 1,124): todas en [0,8, 1,25] |
+| `classes.cellFactor` escrito (2.ª iteración, amortiguada 0,9) | 0,599 (urbano 2026) a 1,08 (urbano 2017-21); antes de OVT-2, 0,875-1,142 |
+| "Una maniobra" (4 carreras × 2005, 2012, 2019, 2024) | 0 frenadas con dos cambios; 1988 solo con `preRuleWeave` |
+| Cobertura | `entry.covered` = estado `COVERED` del defensor en todos los intentos con decisión; cuota de cubiertos 0,2-0,6 |
+
+Decisiones de esta tanda (desviaciones de la letra de §5.3, ninguna contra el SRS):
+
+- **Ventanas de decisión**: el atacante elige lado en el punto de ataque (`openDuel`, 160 m antes de la frenada), así que
+  el defensor decide antes: `COVER_EARLY` cuando le quedan `earlyCoverM` hasta su frenada y `COVER_LATE` a
+  `lateLeadSec` del punto de ataque del atacante. Una "maniobra en la frenada" es la que empieza con el defensor ya
+  pasado su punto de frenada (rara con estas ventanas; desde 2017 solo con agresividad ≥ `brakeMove.aggressionMin`).
+- **Misma masa**: la probabilidad total de cubrir es `coverChanceOf` (que sigue llamándose), repartida entre la
+  ventana temprana (`earlyShare` por estilo, menos con más `defending`) y la tardía, con `CONCEDE` restado
+  (`concedeShare` si el atacante es `concedePace` s/vuelta más rápido). Esa probabilidad es la `p` de la renormalización
+  de `openDuel`, intento a intento.
+- **Sin decisión**: un intento sin decisión para él (el atacante entra en el hueco de ataque tarde, o un intento en una
+  recta con DRS antes de la ventana tardía) usa la tirada `covered` del flujo duel como antes de OVT-2.
+- **Lado**: hasta OVT-3 el atacante no muestra lado a propósito; el defensor cubre el lado que lee (si lo hay) o el
+  interior, y el atacante toma el contrario.
+- **D8b**: no es una tirada nueva: el ganador de una tirada por dentro con recta detrás paga su vértice tardío
+  (`costs.dive.perLateM` × metros de más) y el pasado puede atacarle en la zona siguiente durante `repass.holdSec`
+  aunque `rePassHeld` lo impidiera; el intento es uno normal de esa zona.
+- **D11**: la energía en el modo por pasos es contabilidad por vuelta (el ritmo sale del presupuesto de la vuelta), así
+  que la defensa con energía entra en `duelChance` con el `defendBonus` de la era (el mismo que el modo rápido da al modo
+  *deploy*) y gasta lo que la curva de despliegue da hasta la frenada (`storeKwAt`) de `en.soc` y `car.battery`.
+- **D10**: la orden `swap` no se obedece en 2002-2010; la interfaz no la filtra todavía (pendiente: mensaje
+  `react-intl`).
+- **Recalibración parada a propósito**: los pases responden a la mitad de un cambio de `cellFactor` (bajar p un 10 %
+  quita ≈ 5 % de pases), porque parte de lo que OVT-2 añade no pasa por p (lo que cuesta cubrir, `CONCEDE`, los intentos
+  del re-pase D8b). Con todas las celdas ya en la banda tras la primera iteración, no se sigue bajando la probabilidad
+  en curva para compensar pases que salen de mecánicas reales.
+- **Carril**: el defensor que cubre va a `blockMetres` del lado cubierto con los límites de maniobra `cover` hasta la
+  salida de la zona.
 
 ## 11. Respuesta a las revisiones (05/12)
 
