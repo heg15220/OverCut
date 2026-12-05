@@ -21,9 +21,10 @@
  */
 
 import * as THREE from "three";
-import { carSpec } from "../carBody";
-import { merge, rod } from "../geometry";
+import { carSpec, proceduralWheelFrame } from "../carBody";
+import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils";
 import { loadGltfUrl } from "./loader";
+import { createBodyIk, gripMatrices, gripsTurned, wheelFrameOf } from "../steeringRig";
 import { driverEyeOf, glbDirToCar, glbPointToCar, steeringOf } from "./steering";
 import { FIGURE, baseMaterialName, bodyFor, glbDriverOf, helmetCacheFamily, helmetFor, helmetUrl, HELMET_MANIFEST } from "./helmetPick";
 import cockpitData from "../../data/car-cockpit.json";
@@ -335,6 +336,7 @@ const suitMaterial = (color) => {
   return suitCache.get(color);
 };
 const gloves = () => suitMaterial(FIGURE.suit.glovesColor);
+const ARM_AXIS = new THREE.Vector3(0, 1, 0);
 
 // ------------------------------------------------------------------ where the driver sits
 
@@ -380,13 +382,16 @@ export const seatFor = ({ year, asset = null, spec = carSpec(year), cockpit = co
     const right = unit(cross(up, normal));
     const half = (steering.rimM[0] / 2) * FIGURE.seat.gripShare;
     const grips = [-1, 1].map((side) => add(add(centre, right, side * half), up, -FIGURE.seat.gripDrop));
-    return { head, grips, measured: true, onRim: aboveRim !== null };
+    return { head, grips, wheel: { centre, axis: normal, up }, measured: true, onRim: aboveRim !== null };
   }
   const hx = spec.head[0] + dx;
   const hy = seatedY(spec.head[1]);
   const w = PROC.wheelFromHead;
   const grips = [-1, 1].map((side) => [hx + w.ahead, hy + w.up, side * w.halfWidth]);
-  return { head: [hx, hy, 0], grips, measured: false, onRim: aboveRim !== null };
+  // The rim the grips sit on: the procedural wheel's tilt, centred between the grips.
+  const own = proceduralWheelFrame(spec);
+  const wheel = { centre: [hx + w.ahead, hy + w.up, 0], axis: own.axis, up: own.up };
+  return { head: [hx, hy, 0], grips, wheel, measured: false, onRim: aboveRim !== null };
 };
 
 /** Shoulder, elbow and hand of each arm: a two-bone arm, the elbow dropped down and out. */
@@ -414,24 +419,56 @@ export const armsFor = (seat) => {
   });
 };
 
-const armGeometryCache = new Map();
-const armsGeometry = (seat) => {
-  const key = [...seat.head, ...seat.grips.flat()].map((v) => v.toFixed(3)).join(",");
-  if (!armGeometryCache.has(key)) {
-    const arms = armsFor(seat);
-    const sleeves = merge(arms.flatMap(({ shoulder, elbow, hand }) => [rod(shoulder, elbow, PROC.armRadiusM, PROC.segments), rod(elbow, hand, PROC.armRadiusM * 0.85, PROC.segments)]));
-    const hands = merge(arms.map(({ hand }) => new THREE.SphereGeometry(PROC.handRadiusM, PROC.segments, Math.max(4, PROC.segments / 2)).translate(...hand)));
-    armGeometryCache.set(key, { sleeves, hands });
+let armParts = null;
+/** A unit sleeve (length 1 along +Y from the origin) and a glove, shared by every primitive arm. */
+const armGeometry = () => {
+  if (!armParts) {
+    armParts = {
+      sleeve: new THREE.CylinderGeometry(PROC.armRadiusM, PROC.armRadiusM, 1, PROC.segments, 1, false).translate(0, 0.5, 0),
+      hand: new THREE.SphereGeometry(PROC.handRadiusM, PROC.segments, Math.max(4, PROC.segments / 2)),
+    };
   }
-  return armGeometryCache.get(key);
+  return armParts;
 };
 
-/** The arms of a seated driver in the suit's colour, gloves on the grips. */
+/** Lay a unit sleeve from `a` to `b` (radius scaled by `k`). */
+const laySleeve = (mesh, a, b, k = 1) => {
+  const from = new THREE.Vector3(...a);
+  const along = new THREE.Vector3(...b).sub(from);
+  const length = along.length() || 1e-6;
+  mesh.position.copy(from);
+  mesh.quaternion.setFromUnitVectors(ARM_AXIS, along.divideScalar(length));
+  mesh.scale.set(k, length, k);
+};
+
+/**
+ * The arms of a seated driver in the suit's colour, gloves on the grips: upper arm, forearm and glove per side as
+ * their own meshes, so `userData.setGrips(grips)` can move the hands with a turning wheel (three/steeringRig.js;
+ * RF-3D-04, RF-3D-05) without building geometry.
+ */
 export const buildArms = (seat, suitColor) => {
   const group = new THREE.Group();
   group.name = "driver-arms";
-  const { sleeves, hands } = armsGeometry(seat);
-  group.add(new THREE.Mesh(sleeves, suitMaterial(suitColor)), new THREE.Mesh(hands, gloves()));
+  const parts = armGeometry();
+  const sleeve = suitMaterial(suitColor);
+  const sides = seat.grips.map(() => {
+    const upper = new THREE.Mesh(parts.sleeve, sleeve);
+    const fore = new THREE.Mesh(parts.sleeve, sleeve);
+    const hand = new THREE.Mesh(parts.hand, gloves());
+    [upper, fore, hand].forEach((mesh) => {
+      mesh.castShadow = true;
+      group.add(mesh);
+    });
+    return { upper, fore, hand };
+  });
+  group.userData.setGrips = (grips) => {
+    armsFor({ ...seat, grips }).forEach(({ shoulder, elbow, hand }, index) => {
+      laySleeve(sides[index].upper, shoulder, elbow);
+      laySleeve(sides[index].fore, elbow, hand, 0.85);
+      sides[index].hand.position.set(...hand);
+    });
+  };
+  group.userData.setGrips(seat.grips);
   return group;
 };
 
@@ -504,9 +541,10 @@ export const prepareHelmetScene = (scene, { design = null, shell = null } = {}, 
   return { hidden };
 };
 
-const glbLevel = (gltf, prepare = null) => {
+const glbLevel = (gltf, prepare = null, skinned = false) => {
   const wrapper = new THREE.Group();
-  const scene = gltf.scene.clone(true);
+  // A skinned body (the era's driver) needs its own bones: Object3D.clone would share the original skeleton.
+  const scene = skinned ? cloneSkinned(gltf.scene) : gltf.scene.clone(true);
   scene.rotation.y = -Math.PI / 2; // -Z forward -> +X forward, as the cars (assetCar.levelFrom)
   scene.traverse((node) => {
     if (node.isMesh) node.castShadow = true;
@@ -568,16 +606,21 @@ export const createHelmetLod = ({ asset, design = null, shell = null, manifest =
   return lod;
 };
 
-/** Tint a body GLB's suit materials with the team's colours (driver-figure.json glbFrame). */
+/**
+ * Tint a body GLB's suit materials with the team's colours, and its gloves and boots with suit.glovesColor /
+ * suit.bootsColor (driver-figure.json glbFrame).
+ */
 export const tintSuit = (root, color, color2 = null) => {
   const suit = new Set(FIGURE.glbFrame.suitMaterials);
   const accent = new Set(FIGURE.glbFrame.suitAccentMaterials);
+  const glove = new Set(FIGURE.glbFrame.glovesMaterials || []);
+  const boot = new Set(FIGURE.glbFrame.bootsMaterials || []);
   root.traverse((node) => {
     if (!node.isMesh) return;
     const list = Array.isArray(node.material) ? node.material : [node.material];
     const next = list.map((material) => {
       const name = baseMaterialName(material?.name);
-      const tint = suit.has(name) ? color : accent.has(name) && color2 ? color2 : null;
+      const tint = suit.has(name) ? color : accent.has(name) && color2 ? color2 : glove.has(name) ? FIGURE.suit.glovesColor : boot.has(name) ? FIGURE.suit.bootsColor : null;
       if (!tint) return material;
       const copy = material.clone();
       copy.color?.set(tint);
@@ -640,8 +683,12 @@ const dressHead = (slot, pick, { at, renderer, closeUp, manifest, load }) => {
   slot.lod = lod;
 };
 
-/** The figure of a GLB car: head (primitive + GLB), body (era GLB or our torso), arms on the measured rim. */
-const buildGlbFigure = ({ year, asset, team, renderer, closeUp, manifest, load }) => {
+/**
+ * The figure of a GLB car: head (primitive + GLB), body (era GLB or our torso), arms on the measured rim. `rig`
+ * (three/steeringRig.js) carries what turns the hands with the wheel: the primitive arms, the seat's grips and rim,
+ * and, once the body GLB is in, its arm IK (`rig.ik`, retargeted from the body's own rim to this car's).
+ */
+const buildGlbFigure = ({ year, asset, team, renderer, closeUp, manifest, load, rig: given = {} }) => {
   const seat = seatFor({ year, asset });
   const figure = new THREE.Group();
   figure.name = "driver-figure";
@@ -658,6 +705,7 @@ const buildGlbFigure = ({ year, asset, team, renderer, closeUp, manifest, load }
   const suit = suitColorOf(year, team);
   const arms = buildArms(seat, suit);
   figure.add(arms);
+  const rig = { ...given, arms, seat, ik: null, body: null };
   const body = bodyFor(year, manifest);
   const placeTorso = () => {
     const t = PROC.torso;
@@ -668,11 +716,12 @@ const buildGlbFigure = ({ year, asset, team, renderer, closeUp, manifest, load }
     return mesh;
   };
   if (body && Array.isArray(body.lods) && body.lods.length) {
-    const entry = body.lods[body.lods.length - 1];
+    // A close-up (showroom) wears the detailed level; the race the light one.
+    const entry = body.lods[closeUp ? 0 : body.lods.length - 1];
     const fallback = placeTorso();
     load(helmetUrl(entry.file, manifest), renderer, { family: helmetCacheFamily(manifest), label: entry.file })
       .then((gltf) => {
-        const level = glbLevel(gltf);
+        const level = glbLevel(gltf, null, true);
         tintSuit(level, suit, team.color2 || null);
         level.updateMatrixWorld(true);
         const socket = level.getObjectByName(FIGURE.glbFrame.headSocketNode);
@@ -683,11 +732,34 @@ const buildGlbFigure = ({ year, asset, team, renderer, closeUp, manifest, load }
         level.name = "driver-body";
         figure.add(level);
         fallback.visible = false;
-        if (FIGURE.glbFrame.armsFrom === "glb") arms.visible = false;
+        // The body's own arms, by IK on this car's wheel (three/steeringRig.js): with them, our primitive arms go.
+        rig.ik = createBodyIk(level, FIGURE.glbFrame.armBones, FIGURE.glbFrame.gripNodes);
+        rig.body = level;
+        if (FIGURE.glbFrame.armsFrom === "glb" && rig.ik) arms.visible = false;
+        rig.angle = null;
+        rig.pose?.(rig.lastAngle || 0, true);
       })
       .catch(() => {});
   } else placeTorso();
-  return { figure, slot: { group: head, helmet, lod: null }, seat };
+  return { figure, slot: { group: head, helmet, lod: null }, seat, rig };
+};
+
+/**
+ * Turn a rig's hands to the wheel at `angle` (rad, + clockwise from the driver): the grips turn about the column of
+ * `rig.frame` (the wheel that turns; none: the hands stay at rest on `rig.seat.wheel`), the primitive arms follow,
+ * the body GLB by IK in the world frame of `rig.owner` (the car). Skipped when the angle has not moved.
+ */
+const poseRig = (rig, angle) => {
+  const turning = rig.frame ? angle : 0;
+  if (rig.angle !== null && rig.angle !== undefined && Math.abs(turning - rig.angle) < (FIGURE.steer?.minDeltaRad ?? 0.002)) return;
+  rig.angle = turning;
+  const frame = rig.frame || rig.restFrame;
+  if (!frame) return;
+  if (rig.arms?.visible) rig.arms.userData.setGrips(gripsTurned(frame, rig.seat.grips, turning));
+  if (rig.ik && rig.owner) {
+    rig.owner.updateWorldMatrix(true, false);
+    rig.ik.solve(gripMatrices(frame, rig.seat.grips, turning, rig.owner.matrixWorld));
+  }
 };
 
 /**
@@ -705,21 +777,35 @@ export const dressDriver = (car, context, { index, manifest = HELMET_MANIFEST, l
   const options = { manifest, renderer: ctx.renderer || null, closeUp: Boolean(ctx.closeUp), load };
   const slots = [];
   const heads = [];
+  const rigs = [];
 
   if (placeholder?.userData.helmet) {
     const [hx, hy] = (placeholder.userData.spec || carSpec(year)).head;
     slots.push({ slot: { group: placeholder.userData.head, helmet: placeholder.userData.helmet, lod: null }, at: [hx, hy, 0] });
     if (placeholder.userData.head) heads.push(placeholder.userData.head);
-    // Arms on the procedural wheel; the torso is the car's own (carModel.js belt, in the suit colour).
-    const arms = buildArms(seatFor({ year, spec: placeholder.userData.spec || carSpec(year) }), suitColorOf(year, ctx.team));
+    // Arms on the procedural wheel; the torso is the car's own (carModel.js belt, in the suit colour). They turn with
+    // the procedural wheel (carModel.js userData.steering).
+    const seat = seatFor({ year, spec: placeholder.userData.spec || carSpec(year) });
+    const arms = buildArms(seat, suitColorOf(year, ctx.team));
     placeholder.add(arms);
+    const frame = placeholder.userData.steering?.frame || null;
+    rigs.push({ arms, seat, frame, restFrame: frame, owner: placeholder, ik: null, visible: () => placeholder.visible !== false });
   }
 
   let figure = null;
   const own = glbDriverOf(asset);
   if (asset && (!own || own.seatOwn)) {
-    const built = buildGlbFigure({ year, asset, team: ctx.team, ...options });
+    const rig = { frame: car.userData.steeringFrame || null, owner: car };
+    const built = buildGlbFigure({ year, asset, team: ctx.team, ...options, rig });
     figure = built.figure;
+    const own = built.rig;
+    own.restFrame = wheelFrameOf(built.seat.wheel);
+    own.visible = () => figure.visible;
+    own.pose = (angle, force) => {
+      if (force) own.angle = null;
+      poseRig(own, angle);
+    };
+    rigs.push(own);
     // Shown with the GLB car (assetCar.js onShow): until then the placeholder's own driver is on screen.
     figure.visible = Boolean(car.userData.shown);
     (car.userData.onShow = car.userData.onShow || []).push(() => {
@@ -730,11 +816,25 @@ export const dressDriver = (car, context, { index, manifest = HELMET_MANIFEST, l
     heads.push(built.slot.group);
   }
 
+  rigs.forEach((rig) => {
+    if (!rig.restFrame) rig.restFrame = rig.frame || wheelFrameOf(rig.seat.wheel);
+  });
   const controller = {
     pick: null,
     key: null,
     heads,
     figure,
+    rigs,
+    /**
+     * RF-3D-04 / RF-3D-05: the hands with the steering wheel at `angle` (rad, + clockwise from the driver). Only for a
+     * car the camera is `near` (driver-figure.json steer.ikMaxDistanceM, Race3D): far ones keep their last pose.
+     */
+    steer(angle, near = true) {
+      rigs.forEach((rig) => {
+        rig.lastAngle = angle;
+        if (near && rig.visible()) poseRig(rig, angle);
+      });
+    },
     update(patch = {}) {
       Object.assign(ctx, patch);
       const pick = helmetFor(ctx, { ...(index ? { index } : {}), manifest, ...(isPublic === undefined ? {} : { isPublic }) });
@@ -747,6 +847,12 @@ export const dressDriver = (car, context, { index, manifest = HELMET_MANIFEST, l
   };
   controller.update();
   car.userData.driver = controller;
+  // The car's own setSteer (carModel.js / assetCar.js: the rim and its screen) now also moves the hands.
+  const turnWheel = car.userData.setSteer;
+  car.userData.setSteer = (angle, near = true) => {
+    turnWheel?.(angle);
+    controller.steer(angle, near);
+  };
   return controller;
 };
 

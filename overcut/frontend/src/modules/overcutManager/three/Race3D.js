@@ -118,8 +118,11 @@ import { carSprayOf, createSprayLayer, enableWorldWet, frameWeatherFor, isRainin
 import { racingLine } from "./racingLine";
 import { poseAt } from "../engine/trackGeometry";
 import { VIEW_STEER_RATE, viewSteerFallback } from "../engine/sim/steering";
+import { viewWheelAngle } from "./steeringRig";
+import driverFigure from "../data/balance/driver-figure.json";
 
 const MASK_LAYER = LOOK.blur.maskLayer;
+const IK_MAX_DISTANCE = driverFigure.steer.ikMaxDistanceM;
 const SUN_DISTANCE = LOOK.sky.shadow.lightDistanceM;
 // VIEW-19: the steps the light's rain and ahead-dim are rounded to before a relight (lighting.quantise, RNF-07).
 const QUANT = LOOK.lighting.quantise;
@@ -758,6 +761,10 @@ function step(state, props, dt) {
       const fromEngine = Number.isFinite(pose.steerRoad);
       const steer = fromEngine ? pose.steerRoad : viewSteerFallback(wheelbase, curvature, spec?.year);
       entry.steer += (steer - entry.steer) * Math.min(1, smooth(fromEngine ? VIEW_STEER_RATE.engine : VIEW_STEER_RATE.fallback));
+      // The steering wheel (RF-3D-05, three/steeringRig.js): the engine's steerWheel, or the road wheels' angle × the
+      // era's ratio inside its lock where the pose has none, eased like the road wheels.
+      const wheelWanted = Number.isFinite(pose.steerWheel) ? pose.steerWheel : viewWheelAngle(entry.steer, spec?.year ?? year);
+      entry.steerWheel = (entry.steerWheel ?? 0) + (wheelWanted - (entry.steerWheel ?? 0)) * Math.min(1, smooth(Number.isFinite(pose.steerWheel) ? VIEW_STEER_RATE.engine : VIEW_STEER_RATE.fallback));
       object.userData.wheels.forEach((wheel) => {
         wheel.spin.rotation.z = -entry.spin / wheel.radius;
         if (wheel.steer) wheel.pivot.rotation.y = -entry.steer;
@@ -778,6 +785,11 @@ function step(state, props, dt) {
     if (state.heightAt && Number.isFinite(pose.progress) && !pose.inPit) {
       const slope = (state.heightAt(pose.progress + 3 / length) - state.heightAt(pose.progress - 3 / length)) / 6;
       object.rotation.z = (entry.pitch || 0) + Math.atan(slope);
+    }
+    // RF-3D-04 / RF-3D-05 (three/steeringRig.js): the rim, its screen and the driver's hands turn with the wheel angle;
+    // the arms' IK only for the cars near the camera (driver-figure.json steer.ikMaxDistanceM, RNF-02).
+    if (object.userData.setSteer && Number.isFinite(entry.steerWheel)) {
+      object.userData.setSteer(entry.steerWheel, camera.position.distanceTo(object.position) < IK_MAX_DISTANCE);
     }
     // RF-3D-05 / RF-SIM-08 (three/aeroFlaps.js): the DRS / active-aero flaps follow the engine's opening
     // in this frame's pose (live or replayed), eased over race time so they travel as the real ones do

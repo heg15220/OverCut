@@ -3,7 +3,7 @@
   "$comment": "Esquema de data/balance/driver-figure.json (RF-3D-02, RF-3D-04, RF-3D-05, RF-3D-06, RNF-07): presentación del piloto y del casco en la vista 3D. Lo comprueba three/assets/helmets.test.js.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["$comment", "version", "status", "source", "helmetLodDistances", "upgradeMargin", "seat", "procedural", "glbFrame", "helmetGlb", "suit", "fallbackDesign", "painter", "hideOwnHeadOnboards", "glbDriverMeshes"],
+  "required": ["$comment", "version", "status", "source", "helmetLodDistances", "upgradeMargin", "steer", "seat", "procedural", "glbFrame", "helmetGlb", "suit", "fallbackDesign", "painter", "hideOwnHeadOnboards", "glbDriverMeshes"],
   "definitions": {
     "color": { "type": "string", "pattern": "^#[0-9A-F]{6}$" },
     "share": { "type": "number", "minimum": 0, "maximum": 1 },
@@ -26,6 +26,10 @@
     "source": { "type": "string", "minLength": 10 },
     "helmetLodDistances": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 1, "maxItems": 3 },
     "upgradeMargin": { "type": "number", "minimum": 1, "maximum": 2 },
+    "steer": {
+      "type": "object", "additionalProperties": false, "required": ["$comment", "ikMaxDistanceM", "minDeltaRad"],
+      "properties": { "$comment": { "type": "string" }, "ikMaxDistanceM": { "type": "number", "exclusiveMinimum": 0 }, "minDeltaRad": { "type": "number", "minimum": 0 } }
+    },
     "seat": {
       "type": "object", "additionalProperties": false, "required": ["headFromEye", "gripShare", "gripDrop"],
       "properties": {

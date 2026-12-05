@@ -201,7 +201,17 @@ describe("RF-3D-05 · VIEW-15: where the screen goes", () => {
       .finally(() => getContext.mockRestore());
   };
   const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
-  const ownDisplay = (car) => car.children.find((child) => child.name === "wheel-display");
+  // The screen is the car's own child, or rides on the steering wheel's pivot (three/steeringRig.js) when the GLB's
+  // wheel is split into its node: then its geometry is in the pivot's rest frame.
+  const ownDisplay = (car) => car.children.find((child) => child.name === "wheel-display") || car.children.find((child) => child.name === "steering-pivot")?.getObjectByName("wheel-display");
+  const inCarFrame = (mesh, car) => {
+    const geometry = mesh.geometry.clone();
+    if (mesh.parent !== car) {
+      mesh.parent.updateMatrix();
+      geometry.applyMatrix4(mesh.parent.matrix);
+    }
+    return geometry;
+  };
 
   it("draws the screen on the pose once the GLB shows: the mesh's box and face are the pose's", () =>
     withCanvas(async () => {
@@ -215,7 +225,7 @@ describe("RF-3D-05 · VIEW-15: where the screen goes", () => {
       car.userData.setGear(4);
       const mesh = ownDisplay(car);
       expect(mesh).toBeInstanceOf(THREE.Mesh);
-      const { geometry } = mesh;
+      const geometry = inCarFrame(mesh, car);
       geometry.computeBoundingBox();
       const centre = geometry.boundingBox.getCenter(new THREE.Vector3());
       pose.position.forEach((value, k) => expect(centre.getComponent(k)).toBeCloseTo(value, 6));

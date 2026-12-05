@@ -37,7 +37,8 @@ import { loadGltf } from "./loader";
 import { anisotropyFor } from "../studio";
 import { attachWheelDisplay } from "../carModel";
 import { WHEEL_DISPLAY, wheelLayoutFor } from "../wheelDisplay";
-import { driverEyeOf, steeringOf, wheelScreenPose } from "./steering";
+import { driverEyeOf, glbDirToCar, glbPointToCar, steeringOf, wheelScreenPose } from "./steering";
+import { createWheelPivot, wheelFrameOf } from "../steeringRig";
 import { hideGlbDriver } from "./helmets";
 
 /** A heavier level is requested a little before it is needed, so it is usually there when it shows. */
@@ -75,6 +76,11 @@ const wheelProxies = (asset) =>
 
 /** One LOD level: the GLB scene turned to face +X and centred on the middle of the wheelbase. */
 export const levelFrom = (gltf, asset, renderer = null) => {
+  // The steering node's name when data/car-steering.json says the pipeline split it.
+  if (asset && asset.steeringNode === undefined) {
+    const row = steeringOf(asset);
+    asset = { ...asset, steeringNode: row?.node?.status === "split" ? row.node.name : null };
+  }
   const holder = new THREE.Group();
   sharpen(gltf.scene, anisotropyFor(renderer));
   const scene = gltf.scene.clone(true);
@@ -99,6 +105,10 @@ export const levelFrom = (gltf, asset, renderer = null) => {
     }
   });
   holder.userData.wheelNodes = wheels;
+  // RF-3D-05 / RF-SIM-01: the steering wheel split into its own node by the pipeline (data/car-steering.json node,
+  // tools/assets/blender/split_steering.py): turned about its local Z (the column) from its rest rotation.
+  const steer = asset?.steeringNode && scene.getObjectByName(asset.steeringNode);
+  holder.userData.steeringNode = steer ? { node: steer, rest: steer.quaternion.clone() } : null;
   holder.userData.flapNodes = flapNodesOf(scene, asset);
   return holder;
 };
@@ -151,8 +161,15 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
   // the GLB never arrives) the screen is the placeholder's own, on the procedural wheel it goes with (RF-3D-05).
   const layout = wheelLayoutFor(year);
   const steering = steeringOf(asset);
+  // RF-3D-05 / RF-SIM-01 (three/steeringRig.js): a car whose wheel the pipeline split into its own node turns it with
+  // the engine's steerWheel; the screen rides on a pivot with the node's own frame. Without the node (fallback: no
+  // wheel measured, only the model's screen, or rejected in review) nothing of the GLB's cockpit turns.
+  const node = steering?.node?.status === "split" ? steering.node : null;
+  const steerFrame = node ? wheelFrameOf({ centre: glbPointToCar(node.pivot, half * 2), axis: glbDirToCar(node.axis), up: glbDirToCar(node.up) }) : null;
+  const steerPivot = steerFrame ? createWheelPivot(steerFrame) : null;
+  if (steerPivot) car.add(steerPivot);
   const screenPose = layout ? wheelScreenPose(steering, half * 2, layout.size || WHEEL_DISPLAY.size) : null;
-  attachWheelDisplay(car, { ...spec, ...car.userData.spec, year }, WHEEL_DISPLAY.assetOffset || WHEEL_DISPLAY.offset, screenPose);
+  attachWheelDisplay(car, { ...spec, ...car.userData.spec, year }, WHEEL_DISPLAY.assetOffset || WHEEL_DISPLAY.offset, screenPose, screenPose ? steerPivot : null);
   const glbDisplay = car.userData.setDisplay;
   if (glbDisplay) car.userData.setDisplay = (frame) => (lod.visible ? glbDisplay(frame) : placeholder.userData.setDisplay?.(frame));
   // The driver's eye on the measured wheel (RF-3D-04; cameras.json driverEye): the driver-eye onboards ride
@@ -180,6 +197,25 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
         node.rotation.y = proxy.steer ? proxy.pivot.rotation.y : 0;
       });
     });
+  };
+
+  /**
+   * RF-3D-05 / RF-SIM-01: the steering wheel by `angle` (rad, + = clockwise from the driver; engine/sim/steering.js
+   * steerWheel): the GLB node of every loaded level (a turn of -angle about its column, local Z) and the screen's
+   * pivot; the placeholder's procedural wheel too, for as long as it shows.
+   */
+  car.userData.steeringFrame = steerFrame;
+  const spinQ = new THREE.Quaternion();
+  const columnZ = new THREE.Vector3(0, 0, 1);
+  car.userData.setSteer = (angle) => {
+    placeholder.userData.setSteer?.(angle);
+    if (!steerFrame) return;
+    steerPivot.userData.turn(angle);
+    spinQ.setFromAxisAngle(columnZ, -angle);
+    for (let k = 0; k < levels.length; k += 1) {
+      const split = levels[k].userData.steeringNode;
+      if (split) split.node.quaternion.copy(split.rest).multiply(spinQ);
+    }
   };
 
   /** RF-3D-05: the flaps' opening (0..1), on the placeholder and on every loaded level's named nodes. */

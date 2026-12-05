@@ -5,6 +5,11 @@
   "source": "Diseño propio (2026-11-30), revisado a ojo en el coche procedural y en los GLB con volante medido; pendiente de comparar con onboards de TV por era.",
   "helmetLodDistances": [0, 6, 24],
   "upgradeMargin": 1.15,
+  "steer": {
+    "$comment": "RF-3D-04 / RF-3D-05 (three/steeringRig.js, helmets.js dressDriver steer): las manos siguen al volante que gira con steerWheel del motor (engine/sim/steering.js). ikMaxDistanceM: solo se recalcula el IK de los brazos de los coches a menos de esa distancia de la cámara (RNF-02; los lejanos guardan su última pose); minDeltaRad: cambio mínimo del ángulo del volante para volver a calcularlo.",
+    "ikMaxDistanceM": 30,
+    "minDeltaRad": 0.002
+  },
   "seat": {
     "$comment": "Coches GLB con volante medido (data/car-steering.json, three/assets/steering.js driverEyeOf): el centro de la cabeza va a headFromEye del ojo medido ([adelante, arriba] en metros, marco del coche +X adelante); las manos en el aro a gripShare de medio ancho del aro (rimM[0]/2) a cada lado, gripDrop por debajo del centro en el plano del volante. Coches sin medida (o procedurales): la cabeza de la era (carSpec(year).head) y el volante a procedural.wheelFromHead.",
     "headFromEye": [-0.08, 0.02],

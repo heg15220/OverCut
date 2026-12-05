@@ -478,6 +478,25 @@ describe("render smoke test (jsdom)", () => {
       socket.name = figure.glbFrame.headSocketNode;
       socket.position.set(0, 0.8, 0);
       scene.add(socket);
+      // The body contract's arm chain and grip empties (driver-figure.json glbFrame armBones / gripNodes).
+      ["l", "r"].forEach((side, k) => {
+        const [clavicle, upper, fore, hand] = figure.glbFrame.armBones[side].map((name) => {
+          const bone = new THREE.Bone();
+          bone.name = name;
+          return bone;
+        });
+        upper.position.set(k ? 0.2 : -0.2, 0.4, 0.3);
+        fore.position.set(0, -0.15, -0.2);
+        hand.position.set(0, 0.12, -0.2);
+        clavicle.add(upper);
+        upper.add(fore);
+        fore.add(hand);
+        scene.add(clavicle);
+        const grip = new THREE.Object3D();
+        grip.name = figure.glbFrame.gripNodes[k];
+        grip.position.set(k ? 0.2 : -0.2, 0.37, -0.1);
+        scene.add(grip);
+      });
       return Promise.resolve({ scene });
     });
 
@@ -535,6 +554,15 @@ describe("render smoke test (jsdom)", () => {
     expect(`#${suit.color.getHexString()}`).toBe("#1e41ff");
     // The body's own arms replace ours once it is in (driver-figure.json glbFrame.armsFrom).
     expect(seated.getObjectByName("driver-arms").visible).toBe(figure.glbFrame.armsFrom !== "glb");
+    // RF-3D-04 (three/steeringRig.js): the hands follow the wheel: the body's hand bones turn with it.
+    const handBone = body.getObjectByName(figure.glbFrame.armBones.r[3]);
+    const rest = handBone.quaternion.clone();
+    car.userData.setSteer(0.6, true);
+    // Without a split wheel (this car has no steeringFrame) the hands stay on the rim at rest.
+    expect(handBone.quaternion.angleTo(rest)).toBeLessThan(1e-6);
+    driver.rigs[driver.rigs.length - 1].frame = driver.rigs[driver.rigs.length - 1].restFrame;
+    car.userData.setSteer(0.61, true);
+    expect(handBone.quaternion.angleTo(rest)).toBeGreaterThan(0.3);
     setOwnHeadHidden(car, true);
     driver.heads.forEach((head) => expect(head.visible).toBe(false));
   });

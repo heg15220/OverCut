@@ -502,6 +502,18 @@ const rearWing = (spec, p) => {
 
 // ------------------------------------------------------------------ the rest
 
+const WHEEL_TILT = -0.35;
+/**
+ * The procedural steering wheel's frame in the car's frame (RF-3D-05; three/steeringRig.js): its centre ahead of and
+ * below the era's head, its column towards the driver (`axis`) and `up` in its plane, tilted WHEEL_TILT rad with the
+ * top towards the nose.
+ */
+export const proceduralWheelFrame = (spec) => ({
+  centre: [spec.head[0] + 0.32, spec.head[1] - 0.17, 0],
+  axis: [-Math.cos(WHEEL_TILT), -Math.sin(WHEEL_TILT), 0],
+  up: [-Math.sin(WHEEL_TILT), Math.cos(WHEEL_TILT), 0],
+});
+
 /** Everything but the wheels, grouped by material. */
 export const bodyGeometry = (spec) => {
   const p = { paint: [], trim: [], carbon: [], black: [], metal: [], glass: [], halo: [], light: [], belt: [] };
@@ -555,13 +567,12 @@ export const bodyGeometry = (spec) => {
   }
   // Shoulders and the steering wheel.
   p.belt.push(loft([H(head[0] - 0.12, 0.17, head[1] - 0.32, head[1] - 0.12, { n: 2.4 }), H(head[0] + 0.08, 0.18, head[1] - 0.32, head[1] - 0.14, { n: 2.4 }), H(head[0] + 0.18, 0.12, head[1] - 0.3, head[1] - 0.18, { n: 2.2 })], 16));
-  const wheelX = head[0] + 0.32;
   const steering = spec.era === "front" || spec.era === "cigar" || spec.era === "highwing" ? new THREE.TorusGeometry(0.17, 0.012, 6, 24) : new THREE.TorusGeometry(0.12, 0.016, 6, 18);
   steering.scale(1, spec.year >= 1990 ? 0.7 : 1, 1);
-  steering.rotateY(Math.PI / 2);
-  steering.rotateZ(-0.35);
-  steering.translate(wheelX, head[1] - 0.17, 0);
-  p.black.push(steering);
+  // RF-3D-05 / RF-SIM-01: the wheel on its own pivot (out.steering, three/steeringRig.js), kept out of the merged
+  // materials so the view turns it by the engine's steerWheel: the rim in its own frame (X right, Y up, Z the column
+  // towards the driver), tilted 0.35 rad with its top towards the nose, at `centre` in the car's frame.
+  Object.defineProperty(p, "steering", { value: { geometry: steering, ...proceduralWheelFrame(spec) }, enumerable: false });
   if (spec.screen) {
     const screen = new THREE.CylinderGeometry(spec.screen.w, spec.screen.w, spec.screen.h, 20, 1, true, -Math.PI / 2.2, Math.PI / 1.1);
     screen.rotateZ(-0.38);
@@ -822,6 +833,7 @@ export const bodyGeometry = (spec) => {
   });
   // [{ part: "rear" | "front", material, geometry (about its hinge), hinge: [x, y], maxAngle (rad) }]
   out.flaps = flaps;
+  out.steering = p.steering;
   return out;
 };
 

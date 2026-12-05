@@ -35,6 +35,7 @@ import { merge, rod, tyre } from "./geometry";
 import { bodyGeometry, carSpec, eraOf, markings } from "./carBody";
 import { flapEase } from "./aeroFlaps";
 import cameraData from "../data/balance/cameras.json";
+import { createWheelPivot, wheelFrameOf } from "./steeringRig";
 import { CANVAS as WHEEL_CANVAS, drawWheelDisplay, gearText, wheelLayoutFor } from "./wheelDisplay";
 
 export { carSpec, eraOf };
@@ -72,7 +73,7 @@ export const wheelScreenMatrix = (pose) => {
  * the screen on a GLB car's measured wheel; without it the screen goes at `offset` from the spec's head,
  * tilted by wheelDisplay.tiltRad, as on the procedural wheel.
  */
-export const attachWheelDisplay = (car, spec, offset = WHEEL_DISPLAY.offset, pose = null) => {
+export const attachWheelDisplay = (car, spec, offset = WHEEL_DISPLAY.offset, pose = null, pivot = null) => {
   let shown = null;
   let display = null;
   const layout = wheelLayoutFor(spec.year);
@@ -102,7 +103,12 @@ export const attachWheelDisplay = (car, spec, offset = WHEEL_DISPLAY.offset, pos
       }
       const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }));
       mesh.name = "wheel-display";
-      car.add(mesh);
+      // On the steering wheel's pivot (three/steeringRig.js createWheelPivot, a child of the car): the screen turns
+      // with the rim. Its geometry is in the car's frame, so it goes into the pivot's rest frame.
+      if (pivot) {
+        geometry.applyMatrix4(new THREE.Matrix4().compose(pivot.position, pivot.userData.restQuaternion, new THREE.Vector3(1, 1, 1)).invert());
+        pivot.add(mesh);
+      } else car.add(mesh);
       display = { g, texture, mesh };
     }
     shown = frame.key;
@@ -624,7 +630,20 @@ export const buildCar = ({ year = 2024, color = "#c8102e", color2, name = "", nu
       flap.pivot.rotation.z = flap.maxAngle * flapEase(flap.part === "rear" ? rear : front);
     }
   };
-  if (hasWheelDisplay(year)) attachWheelDisplay(car, spec);
+  // RF-3D-05 / RF-SIM-01 (three/steeringRig.js): the steering wheel on its own pivot, turned by `setSteer(angle)` (rad,
+  // + = clockwise from the driver: engine/sim/steering.js steerWheel); the screen rides on it.
+  if (body.steering) {
+    const frame = wheelFrameOf(body.steering);
+    const pivot = createWheelPivot(frame);
+    const rim = new THREE.Mesh(body.steering.geometry, m.black);
+    rim.name = "steering-wheel";
+    rim.castShadow = shadows;
+    pivot.add(rim);
+    car.add(pivot);
+    car.userData.steering = { frame, pivot };
+    car.userData.setSteer = (angle) => pivot.userData.turn(angle);
+  }
+  if (hasWheelDisplay(year)) attachWheelDisplay(car, spec, WHEEL_DISPLAY.offset, null, car.userData.steering?.pivot || null);
   car.userData.setCompound = (next) => {
     bands.forEach((band) => {
       band.material = bandMaterial(next, year);
