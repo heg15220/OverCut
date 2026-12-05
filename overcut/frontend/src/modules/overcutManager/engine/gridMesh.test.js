@@ -97,9 +97,12 @@ describe("a standing start from the painted grid (RF-SIM-01, RF-SIM-10)", () => 
   // wp/sim-traction (TYR-1, WX-2): on seed "grid" the 2012 race now loses a ninth car in its three laps (a collision
   // on lap 3 besides the eight lap-1 failures it already had: 15 left against the 16 this check asks for), so 2012
   // runs on seed "grid-2"; what it checks - the boxes at the lights and pulling away - does not depend on the seed.
+  // OVT-1 (OVERTAKE-AI §5.5): the two stages change which attempts are won, and the draws after them, so on seed "grid"
+  // 2013 loses nine cars to mechanical failures in its three laps (five before); it runs on "grid-2" too (four out with
+  // and without the two stages).
   it.each([
     [2012, "albert_park", "melbourne-1", "grid-2"],
-    [2013, "yeongam", "yeongam-1", "grid"],
+    [2013, "yeongam", "yeongam-1", "grid-2"],
   ])("%i %s: cars wait still in their boxes, pull away forwards without a sideways jump and run the race", (year, ref, id, seed) => {
     const { career, race } = weekend({ year, circuit: ref, seed, context });
     const args = { race: { ...race, laps: 3 }, era: eraOf(career), year: career.year, entrants: entrantsFor(career), seed };

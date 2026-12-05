@@ -632,7 +632,10 @@ const steer = (sim, i, dt) => {
   // slower than the ordinary movement).
   if (G.maneuver) {
     // A pass driven on a DRS straight keeps SIM-C2's lane change (VIEW-09: a car's width in 0.8-1.8 s) until OVT-3's A1.
-    const lim = sim.spPhase && sim.spPhase[i] !== 0 ? null : maneuverOf(sim, i);
+    // Both cars of it: the defender's room is part of that lane change too.
+    const other = sim.duelOther ? sim.duelOther[i] : -1;
+    const straight = sim.spPhase && (sim.spPhase[i] !== 0 || (other >= 0 && sim.spPhase[other] !== 0));
+    const lim = straight ? null : maneuverOf(sim, i);
     if (lim) {
       const grip = G.maneuver.gripBin[Math.min(G.maneuver.M - 1, (frac(sim.tau[i]) * G.maneuver.M) | 0)];
       maxAccel = Math.max(maxAccel, Math.min(lim.maxAccel, grip));

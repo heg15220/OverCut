@@ -1749,8 +1749,11 @@ const apexCheck = (state, a, b) => {
     finishClaim(state, a, { ...extra, outcome: "side-by-side" });
     return;
   }
-  // Settled before the apex (a pass already made, an error, the duel broken off): the row says what the road did.
-  finishClaim(state, a, entry && entry.outcome === "pass" && owner !== 1 ? { ...extra, outcome: "unfinished" } : extra);
+  // Settled before the apex (a pass already made, an error, the duel broken off): the row says what the road did. An
+  // execution won but not owned on the road leaves no squeeze for the exit either (it belonged to the corner's winner).
+  const unfinished = Boolean(entry && entry.outcome === "pass" && owner !== 1);
+  if (unfinished) dropSqueeze(sim, a);
+  finishClaim(state, a, unfinished ? { ...extra, outcome: "unfinished" } : extra);
 };
 
 /** OVT-1 (§5.5 step 3): a pass is only made if, at the corner's exit, the attacker is still ≥ claimOverlap alongside. */
