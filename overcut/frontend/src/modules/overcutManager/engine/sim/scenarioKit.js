@@ -227,7 +227,10 @@ export const runScenario = (spec, context) => {
         contacts: events.filter((event) => event.type === "contact").length,
         // OVERTAKE-AI §5.5.4 / §7.3: attempts won with the attacker not alongside at the turn-in (no geometric right).
         // OVT-1 (§5.5): with the two stages the road judges the claim at the apex (`owner`); before them, `alongside`.
-        passWithoutRight: attempts.filter((entry) => entry.outcome === "pass" && (entry.owner !== undefined ? entry.owner !== 1 : entry.alongside === false)).length,
+        // A pass driven on a DRS straight (SIM-C2, `decided: "straight"`) is made ahead before the braking point, with its own
+        // phases (OVERTAKE-AI §10.2), and a claim voided before its apex (a stop, a neutralisation, a retirement) was never
+        // judged: neither is a corner won without the right.
+        passWithoutRight: attempts.filter((entry) => entry.outcome === "pass" && entry.decided !== "straight" && !entry.void && (entry.owner !== undefined ? entry.owner !== 1 : entry.alongside === false)).length,
       },
       snapshots: snapshots ? shots : null,
     };

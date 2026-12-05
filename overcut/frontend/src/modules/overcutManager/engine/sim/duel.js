@@ -1444,7 +1444,9 @@ const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPred) => {
   const block = tacticsBlockOf(year, T);
   const era = tacticsEraOf(year, T);
   const cls = sim.ovt.cls;
-  const p = clamp(lineChance * (era ? era.stepScaleFactor : 1) * (T.classes.stepScaleFactor[cls] ?? 1), 0, sim.balance.duel.max);
+  // The cell's residual (classes.cellFactor[class][block]) on top of the era × class fit (scripts/measureOverlap.js --residual).
+  const cell = (T.classes.cellFactor && T.classes.cellFactor[cls] && T.classes.cellFactor[cls][block.key]) || 1;
+  const p = clamp(lineChance * (era ? era.stepScaleFactor : 1) * (T.classes.stepScaleFactor[cls] ?? 1) * cell, 0, sim.balance.duel.max);
   const claimOverlap = claimOverlapOf();
   const offset = (T.overlapOffset[cls] && T.overlapOffset[cls][block.key]) || 0;
   const { pPrime, ovAch } = executionOverlap({ p, u, ovPred, claimOverlap, sigma: T.claim.sigma[block.key], offset });

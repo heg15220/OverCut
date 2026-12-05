@@ -671,6 +671,14 @@ Decisiones de esta tanda (desviaciones de la letra de §5, ninguna contra el SRS
 - **Vista**: revisado `three/Race3D.js` y `components/raceClock.js`: el lateral del modo por pasos se interpola en línea
   entre instantáneas de cada paso (0,25 s) y el suavizado de 1,6/s solo afecta al rebufo inventado de la repetición del
   modo rápido; un movimiento de 0,5 s no se recorta y no hace falta cambiar nada.
+- **Residuo por celda** (cierre de OVT-1, 05/12): los factores de era × clase son un ajuste de rango 1 y dejaban celdas
+  con pases con / sin banderas entre 0,86 y 1,16 (Singapur 2012 1,161, que en 12 carreras sacaba la proporción pasos/rápido
+  de 1,19 a 1,44). `duel.tactics.classes.cellFactor[clase][bloque]` (`status: "measured"`, `scripts/measureOverlap.js
+  --compare --write --residual`, 128 carreras por celda, amortiguado 0,9) lo corrige celda a celda: 0,875 (urbano 2009-16)
+  a 1,142 (urbano 2017-21); las celdas sin circuito de su clase quedan en 1.
+- **Pases sin derecho en el arnés**: `scenarioKit` `counts.passWithoutRight` ya no cuenta los pases hechos en una recta
+  con DRS (SIM-C2, `decided: "straight"`, delante antes de la frenada con sus propias fases) ni los reclamos anulados
+  antes del vértice (`void`: parada, neutralización o abandono), que nunca se juzgaron en una curva.
 - **Constantes literales**: no se ha tocado ninguna línea con literales del duelo (`holdCorner` `carWidth * 0,5` y
   `passMaxSeconds * 0,5`, `startPass` `attackMetres * 0,4`), así que siguen donde estaban.
 

@@ -20,6 +20,9 @@
  * each era row's factor is multiplied by the geometric mean of off/on over its cells (ERA_ROW_BLOCKS) - one step of
  * the recalibration (repeat until on/off settles near 1).
  *
+ * --compare --write --residual writes only duel.tactics.classes.cellFactor: each cell's residual moved by its own
+ * off/on (damped), on top of the era × class factors (repeat until every cell's on/off settles near 1).
+ *
  * --write puts overlapOffset, shareNorm and contact.norm (with the date) into race-physics.json, preserving the rest of
  * the file. The cells run in parallel child processes; each is deterministic (seeds ov1..ovN), so the result is the
  * same with any --jobs.
@@ -45,6 +48,7 @@ for (let index = 0; index < argv.length; index += 1) {
   else if (flag === "--child") args.child = next();
   else if (flag === "--compare") args.compare = true;
   else if (flag === "--calibrate") args.calibrate = true;
+  else if (flag === "--residual") args.residual = true;
   else throw new Error(`unknown flag ${flag}`);
 }
 
@@ -222,6 +226,27 @@ if (args.child) {
     let text = fs.readFileSync(PHYSICS, "utf8");
     const data = JSON.parse(text);
     const T = data.duel.tactics;
+    if (args.residual) {
+      // --compare --write --residual: only classes.cellFactor moves, each measured cell by its own on/off (damped), the
+      // era and class factors and the measured offsets, shares and norms as they are.
+      const DAMP_CELL = 0.9;
+      const cf = JSON.parse(JSON.stringify(T.classes.cellFactor));
+      results.filter((r) => !r.skipped && r.passesPerRace && r.passesPerRace.onOff > 0).forEach((r) => {
+        const [cls, block] = r.cell.split(":");
+        const before = cf[cls][block];
+        cf[cls][block] = Math.round(Math.min(2, Math.max(0.5, before * Math.pow(1 / r.passesPerRace.onOff, DAMP_CELL))) * 1000) / 1000;
+        process.stderr.write(`cellFactor ${r.cell}: ${before} -> ${cf[cls][block]} (on/off ${r.passesPerRace.onOff.toFixed(3)})
+`);
+      });
+      const row = (obj) => `{${Object.entries(obj).map(([k, v]) => `"${k}": ${v}`).join(", ")}}`;
+      text = text.replace(/("cellFactor": \{"\$comment": "[^"]*", )"power": \{[^}]*\}, "street": \{[^}]*\}, "balanced": \{[^}]*\}, "status": "measured", "date": "[^"]*", "races": \d+\}/,
+        `$1"power": ${row(cf.power)}, "street": ${row(cf.street)}, "balanced": ${row(cf.balanced)}, "status": "measured", "date": "${summary.date}", "races": ${args.races}}`);
+      JSON.parse(text);
+      fs.writeFileSync(PHYSICS, text);
+      process.stderr.write(`written: classes.cellFactor (${summary.date})
+`);
+      return;
+    }
     const blocks = T.blocks.map((b) => b.key);
     const measured = results.filter((r) => !r.skipped);
     const offsetOf = (cls, block) => {
