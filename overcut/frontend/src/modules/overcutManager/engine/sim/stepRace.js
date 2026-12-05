@@ -88,6 +88,7 @@ import { POWERTRAIN, coastDecel, coastPlan, createDrive, curvatureBins, driveSna
 import { NO_STEER, steerSnapshotAt, steeringSetup } from "./steering";
 import { aeroSetup, wingsOf } from "./aero";
 import { anyFeatureOn, circuitClassOf, defenceStep, featureOn, latRingPush, tacticsBlockOf, tacticsSetup } from "./tactics";
+import { cornerRatioOf, downforceCutOf, dragCutOf, towStep, wakePhysicsSetup } from "./wakePhysics";
 import { ENERGY, cellsFor, energyPlanOf, ersSpecOf, fuelEraOf, fuelFlowOf, lapDeployOf, referenceDeployOf, storeKwAt, traceDriveOf } from "../energy";
 import { SC_BALANCE, neutralAfter, neutralLeader, neutralLine, neutralStep, pitClosedFor, scLimit, scRateCap, scSnapshot, unlapExempt, vscDeltaStep, vscRate, vscSnapshot, weaveOf } from "./safetyCar";
 import { TYRE_THERMAL, heatStep, legacyIndexOf, loadOf, windowFor } from "../tyres/thermal";
@@ -463,8 +464,10 @@ const ovtSetup = (state, sim, track) => {
     defender: featureOn("defender"),
     repass: featureOn("repass") && featureOn("twoStage"),
     energyDefend: featureOn("energyDefend") && featureOn("defender"),
+    // OVERTAKE-AI §5.4.1: the wake as aerodynamics (wakePhysics.js) instead of seconds a lap.
+    physicalWake: featureOn("physicalWake"),
   };
-  if (!flags.wakeBySide && !flags.twoStage && !flags.maneuverLateral && !flags.contactShape && !flags.defender && !flags.repass) return null;
+  if (!flags.wakeBySide && !flags.twoStage && !flags.maneuverLateral && !flags.contactShape && !flags.defender && !flags.repass && !flags.physicalWake) return null;
   const year = sim.rules.year ?? state.year;
   const block = tacticsBlockOf(year);
   const W = physicsData.wake;
@@ -474,6 +477,11 @@ const ovtSetup = (state, sim, track) => {
     if (row) sim.dirtyW = dirtyWeightsOf(sim.tables, row.shape);
   }
   if (flags.maneuverLateral) sim.side.maneuver = maneuverSetup(sim.side, sim.tables, year, track.ref || null, sim.n);
+  // The wake by side needs its widths even when only the physical wake is on.
+  if (flags.physicalWake) {
+    if (!sim.wakeSide) sim.wakeSide = { halfWidth: W.halfWidth, fade: W.fade, norm: 1 };
+    sim.wakePhys = wakePhysicsSetup(sim.tables, sim.pt, year, track.ref || null, sim.n);
+  }
   return { ...flags, contactShape: flags.contactShape, cls: circuitClassOf(isStreetCircuit(track), state.race && state.race.profile), block };
 };
 
@@ -1311,6 +1319,11 @@ const advance = (state, i) => {
   let mult = 1;
 
   const N = sim.neutral && sim.neutral.ref === sc ? sim.neutral : null;
+  // §5.4.1: no tow carried through a neutralisation; out of anyone's wake the excess fades with the car's own drag.
+  if (sim.wakePhys) {
+    if (sc || sim.inPit[i] !== 0) sim.wakePhys.dv[i] = 0;
+    else if (!(a >= 0)) mult += towStep(sim.wakePhys, i, 0, dt, tables.vRef ? tables.vRef[cell] : 0, sim.fullBin[cell] === 1);
+  }
   if (sc && sim.inPit[i] === 0 && N) {
     // SIM-5: the VSC delta, or the train behind the safety car on the ring (safetyCar.js).
     rate = N.virtual ? Math.min(rate, vscRate(sim, N, i, baseLap)) : scRateCap(state, i, rate);
@@ -1325,7 +1338,15 @@ const advance = (state, i) => {
     const inTurn = inCorner(tables, d0);
     // WP5: in a corner, the era's loss spread by speed band (fast corners lose most).
     // OVT-1 (§5.4): with the wake by side, the offset to the car ahead and the era's band shape of the dirty air.
-    if (sim.wakeSide) mult += airEffect(sim, sim.budget[i], gapS, inTurn, sim.dev[i], sim.tyreQ[i], sim.lat[i] - sim.lat[a]) * (inTurn ? sim.dirtyW ? sim.dirtyW[Math.min(tables.M - 1, (frac(sim.tau[i]) * tables.M) | 0)] : dirtyAt(tables, sim.tau[i]) : 1);
+    // OVERTAKE-AI §5.4.1: with the physical wake, the tow is the follower's force balance with less drag and the dirty
+    // air the corner speed its lost downforce allows (wakePhysics.js), by the gap in metres and the side.
+    if (sim.wakePhys) {
+      const W = sim.wakePhys;
+      const d = gapM - sim.side.spec.carLength;
+      const side = wakeSideShare(sim.wakeSide, sim.lat[i] - sim.lat[a]);
+      mult += towStep(W, i, dragCutOf(W.row, d, side), dt, tables.vRef ? tables.vRef[cell] : 0, sim.fullBin[cell] === 1);
+      if (inTurn) mult *= cornerRatioOf(W.kappa[cell], W.muq[cell], W.mug[cell], W.vRef ? W.vRef[cell] : 0, downforceCutOf(W.row, d, side));
+    } else if (sim.wakeSide) mult += airEffect(sim, sim.budget[i], gapS, inTurn, sim.dev[i], sim.tyreQ[i], sim.lat[i] - sim.lat[a]) * (inTurn ? sim.dirtyW ? sim.dirtyW[Math.min(tables.M - 1, (frac(sim.tau[i]) * tables.M) | 0)] : dirtyAt(tables, sim.tau[i]) : 1);
     else mult += airEffect(sim, sim.budget[i], gapS, inTurn, sim.dev[i], sim.tyreQ[i]) * (inTurn ? dirtyAt(tables, sim.tau[i]) : 1);
     if (gapS < balance.traffic.followWindowSec) sim.lapFlags[i] |= 8;
     // RF-SIM-11: the spray of the car ahead, all round the lap (the quick mode adds it to the wake).

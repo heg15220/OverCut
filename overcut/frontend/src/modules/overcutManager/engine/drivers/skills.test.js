@@ -260,7 +260,8 @@ describe("WP4 / WP8 · the step mode's duel and the driver's lap", () => {
     const duels = state.duels.filter((duel) => duel.line);
     expect(duels.some((duel) => duel.covered && duel.line === "outside")).toBe(true);
     expect(duels.some((duel) => !duel.covered && duel.line === "inside")).toBe(true);
-    expect(duels.every((duel) => (duel.covered ? duel.line === "outside" : duel.line === "inside"))).toBe(true);
+    // OVT-2 (OVERTAKE-AI §5.3): the defender may cover the side it reads (defSide); the attacker takes the other one.
+    expect(duels.every((duel) => (duel.covered ? duel.line === (duel.defSide === "outside" ? "inside" : "outside") : duel.line === "inside"))).toBe(true);
     ["racing", "defend"].forEach((lane) => expect(lanes.has(lane)).toBe(true));
     expect(lanes.has("attack-inside") || lanes.has("attack-outside")).toBe(true);
   });

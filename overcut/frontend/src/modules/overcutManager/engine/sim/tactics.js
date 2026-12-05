@@ -143,6 +143,8 @@ export const tacticsSetup = (n, dt, spec = tacticsSpec()) => {
     defMoves: new Uint8Array(n),
     coverSide: new Int8Array(n),
     coverExitTau: new Float64Array(n).fill(-1),
+    // Where each car was at the last defenceStep (it runs before the cars move, when tau0 is still tau).
+    coverSeenTau: new Float64Array(n).fill(-1),
     brakeMove: new Uint8Array(n),
     weave: new Uint8Array(n),
     // D9 / D8b (§5.8): until when the winner of a corner protects its exit, and per pair (b·n + a) until when `b` may
@@ -432,11 +434,13 @@ export const defenceStep = (state, ops, spec = tacticsSpec()) => {
   const stream = sim.streams.tactics;
   const year = sim.rules.year ?? state.year;
   const era = tacticsEraOf(year, spec);
-  // The cover lanes end at their zone's exit.
+  // The cover lanes end at their zone's exit, crossed between the last step and this one (defenceStep runs before the
+  // cars move, so the crossing is read against where the car was last time).
   for (let a = 0; a < sim.n; a += 1) {
-    if (tac.coverSide[a] === 0) continue;
-    const from = fracOf(sim.tau0[a]);
     const to = fracOf(sim.tau[a]);
+    const from = tac.coverSeenTau[a] >= 0 ? tac.coverSeenTau[a] : to;
+    tac.coverSeenTau[a] = to;
+    if (tac.coverSide[a] === 0) continue;
     const at = tac.coverExitTau[a];
     if (!sim.active[a] || sim.inPit[a] !== 0 || (to >= from ? at > from && at <= to : at > from || at <= to)) tac.coverSide[a] = 0;
   }
@@ -445,6 +449,10 @@ export const defenceStep = (state, ops, spec = tacticsSpec()) => {
     const a = sim.ahead[i];
     if (a < 0 || !sim.active[i] || !sim.active[a] || sim.inPit[i] !== 0 || sim.inPit[a] !== 0 || sim.lapDiff[i] !== 0) continue;
     if (!(sim.gapS[i] <= ops.triggerOf(i) * D.gateFactor)) continue;
+    // A cover is made at speed into a braking zone (never off the grid or pulling away: defence.minKmh).
+    if (!(sim.v[a] * 3.6 >= D.minKmh)) continue;
+    // Already fighting (a claim, a pass, side by side, or the attacker pulling out on a DRS straight): no new move.
+    if (sim.duelRole[a] !== 0 || sim.duelRole[i] !== 0 || (sim.spPhase && sim.spPhase[i] !== 0)) continue;
     const ti = fracOf(sim.tau[i]);
     let z = -1;
     let best = 2;

@@ -1284,19 +1284,19 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   const u = stream.next();
   let success = u < lineChance;
   // OVT-1 (§5.5): the two stages at a corner (a DRS straight keeps SIM-C2's own phases, a geometry of its own).
-  const two = sim.ovt && sim.ovt.twoStage && !straight ? twoStageOf(state, i, ahead, zone, lineChance, u, overlap) : null;
+  const two = sim.ovt && sim.ovt.twoStage && !straight ? twoStageOf(state, i, ahead, zone, lineChance, u, overlap, side) : null;
   if (two) success = two.success;
   const entry = {
     t: round(sim.clock), lap, corner: zone.corner, attacker: attacker.id, defender: defender.id, chance: round(lineChance), drs, claim: third >= 0 ? 3 : 2,
     line: side === zone.sign ? "inside" : "outside", covered, overlap: round(overlap), alongside, crowd,
     // OVT-2: the defender's state at the attack point, and an attempt the D8b re-pass let through.
-    ...(decision ? { defState: DEF_STATE_NAMES[decision.state], ...(sim.tac.brakeMove[ahead] ? { brakeMove: true } : {}) } : {}),
+    ...(decision ? { defState: DEF_STATE_NAMES[decision.state], ...(decision.side ? { defSide: decision.side === zone.sign ? "inside" : "outside" } : {}), ...(sim.tac.brakeMove[ahead] ? { brakeMove: true } : {}) } : {}),
     ...(repass ? { repass: true } : {}),
     // SIM-C3: where the attempt was decided (on a DRS straight, or at the attack point); not `at`, which the race
     // worker stamps on every streamed row (engine/worker).
     ...(straight ? { decided: "straight" } : {}),
     // OVT-1: the execution (p', the overlap achieved, the late braking it takes, a lock), raw for scripts/measureOverlap.js.
-    ...(two ? { p: two.p, pPrime: r3(two.pPrime), ovAch: r3(two.ovAch), lateM: round(two.lateM), lock: two.lock, cls: two.cls } : {}),
+    ...(two ? { p: two.p, pPrime: r3(two.pPrime), ovAch: r3(two.ovAch), lateM: round(two.lateM), lock: two.lock, cls: two.cls, ...(two.outsideLengths ? { outsideLengths: r3(two.outsideLengths) } : {}) } : {}),
   };
 
   // SIM-4: the attempt starts here (its outcome is already drawn; the events tell it as the road plays it out).
@@ -1465,7 +1465,7 @@ const claimOverlapOf = () => DRIVER_BALANCE.effects.step.lateBrake.claimOverlap;
  * overlap predicted at the attack point. Gives p', the overlap achieved (tactics.js executionOverlap), the late braking
  * it takes and whether that is beyond what the attacker can do without locking (lockMetresOf). No draw.
  */
-const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPred) => {
+const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPredRaw, side = zone.sign) => {
   const sim = state._sim;
   const T = tacticsSpec();
   const year = sim.rules.year ?? state.year;
@@ -1476,6 +1476,11 @@ const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPred) => {
   const cell = (T.classes.cellFactor && T.classes.cellFactor[cls] && T.classes.cellFactor[cls][block.key]) || 1;
   const p = clamp(lineChance * (era ? era.stepScaleFactor : 1) * (T.classes.stepScaleFactor[cls] ?? 1) * cell, 0, sim.balance.duel.max);
   const claimOverlap = claimOverlapOf();
+  // The outside line (§5.5, A4): round the outside the attacker covers turnRad × the lateral gap more metres than the
+  // car on the inside, less what the wider radius gives back in speed (claim.outsideShare) - over a car length at a
+  // hairpin, next to nothing at a kink. It comes off the overlap the attacker can reach.
+  const outsideLengths = side !== (zone.sign || 1) ? (T.claim.outsideShare * (zone.turnRad || 0) * sim.side.spec.separation) / sim.side.spec.carLength : 0;
+  const ovPred = ovPredRaw - outsideLengths;
   const offset = (T.overlapOffset[cls] && T.overlapOffset[cls][block.key]) || 0;
   const { pPrime, ovAch } = executionOverlap({ p, u, ovPred, claimOverlap, sigma: T.claim.sigma[block.key], offset });
   const L = sim.side.spec.carLength;
@@ -1483,7 +1488,7 @@ const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPred) => {
   const success = u < pPrime;
   // A lock only where the move was going to be made: a held attempt brakes where it always did.
   const lock = success && lateM > lockMetresOf(skillZ(state.cars[i], "braking"), block, zone.brakeM || 0, zone.brakeDrop ?? Infinity, T);
-  return { p, pPrime, ovAch, lateM, lock, success, cls, block, scale: lineChance > 0 ? Math.max(1, p / lineChance) : 1 };
+  return { p, pPrime, ovAch, lateM, lock, success, cls, block, outsideLengths, scale: lineChance > 0 ? Math.max(1, p / lineChance) : 1 };
 };
 
 /**
@@ -1787,7 +1792,8 @@ const apexCheck = (state, a, b) => {
       sim.duelMult[a] = d.passBoost;
       sim.duelMult[b] = -(d.passDefenderLoss + styleOf(sim.balance, state.cars[b]).defenderLoss);
       const entry = tac.ckEntry[a];
-      const after = exitTactics(state, a, b, geo.inside);
+      // D8b is about a dive up the inside: the side the attacker claimed on (a length ahead at the apex is "abreast" no more).
+      const after = exitTactics(state, a, b, tac.ckSide[a] === tac.ckSign[a]);
       if (entry) logDuel(state, { ...entry, ...extra, ...after, outcome: "pass" });
       tac.ckEntry[a] = null;
       tac.ckStage[a] = 2;

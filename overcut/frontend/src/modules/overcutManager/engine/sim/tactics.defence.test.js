@@ -159,8 +159,10 @@ describe("OVT-2 banderas y determinismo (OVERTAKE-AI §4.5, §4.9; RF-SIM-15, RN
     return passes / laps;
   });
 
-  it("passes per lap with the OVT-2 flags within ±10 % of OVT-1 alone (Bahrain 2024, 16 races)", () => {
-    const ratio = perLap(OVT2) / perLap(OVT1);
+  // The recalibration (classes.cellFactor) is made with every shipped flag on against all off (§4.5, §10.3), so that is
+  // the pair compared: against OVT-1 alone with OVT-2's factors the ratio says nothing calibrated.
+  it("passes per lap with the OVT-1 and OVT-2 flags within ±10 % of every flag off (Bahrain 2024, 16 races)", () => {
+    const ratio = perLap(OVT2) / perLap([]);
     // eslint-disable-next-line no-console
     console.log(`OVT-2: passes per lap on/off ${ratio.toFixed(3)}`);
     expect(ratio).toBeGreaterThan(0.9);

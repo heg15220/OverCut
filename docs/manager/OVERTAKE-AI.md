@@ -307,6 +307,37 @@ a `dirtyBand`). Para conservar la pérdida por vuelta de `rules.dirtyAir` (premi
 cuota de estela medida sobre la distribución lateral de los seguidores (`wake.shareNorm`, generada por script, por
 era). Test: pérdida por vuelta de un seguidor a hueco fijo igual a la de hoy ±3 %.
 
+### 5.4.1 Estela física (bandera `physicalWake`, petición del usuario del 05/12/2026)
+
+El rebufo y el aire sucio del modo por pasos dejan de ser "segundos por vuelta" lineales con el hueco en segundos
+(`race-sim.json slipstream`, `race-eras.json dirtyAir`, que sigue usando el modo rápido: golden intacto) y pasan a ser
+aerodinámica (`engine/sim/wakePhysics.js`, datos `race-physics.json wake.physics` con fuente y estado por fila):
+
+- **Qué pierde el de detrás**: resistencia `dragCut(d) = k0·e^(−d/λ)` y carga
+  `downforceCut(d) = min(max, k0·e^(−d/λ))`, `d` el hueco morro-cola en metros, por la parte de la estela en que va de
+  lado (`wakeSideShare`, OVT-1).
+- **Rebufo**: el exceso de velocidad sobre la traza de referencia, `Δ = w − u`, sigue el balance de fuerzas del coche de
+  la era (el de `aero.js` para el DRS): `dΔ/dt = P/m·(1/w − 1/u) + k·(u² − (1 − cut)·w²)`, `k = ½ρ·CdA/m`. Crece por la
+  recta, más cuanto más rápido es el tramo; al salir de la estela se pierde con la inercia (la resistencia lo devuelve);
+  fuera de gas a fondo (frenada, curva al límite) se gasta.
+- **Aire sucio**: la velocidad de agarre de cada tramo con la carga que queda,
+  `v_c² = μg/(κ − μq·(1 − cut))`; solo se pierde donde `v_c` baja de la velocidad que lleva el coche:
+  `v'/u = min(1, v_c / min(u, v_g))`. Mucho en curva rápida al límite, casi nada en lenta, nada donde el coche va por
+  debajo de su agarre. (La primera versión suponía todas las curvas al límite y daba 8-16 s por vuelta: corregido.)
+- **Valores**: resistencia ≈ −20 % a un largo (Energies 2020; estudio de estelas de F1, −20 % a un largo; coche de
+  principios de los 90 hasta −23 %); carga de 2017-21 con las cifras de la F1 (−47 % a 10 m, −35 % a 20 m) y del estudio
+  de 2020 (−62 % a 0,25 largos); 2022 con las de diseño de la F1 (−18 % / −4 %); **2023-26 ajustado** al coste neto de
+  seguir medido en 2025 (0,61 s/vuelta a < 0,5 s, 0,49 s a < 1 s, ≈ 1,3 s en Hungaroring, ≈ 0 en Monza): k0 0,6,
+  λ 40 m, tope 0,40, que da en 6 circuitos de 2024 a hueco de tiempo constante 0,53 / 0,30 s, Hungaroring 1,55 / 0,85,
+  Monza 0,00 / 0,11. El resto de filas, `pending`.
+- **Medido**: dos coches iguales en Monza 2010 (sin DRS), el de detrás a 0,15 / 0,3 / 0,6 s a la salida de la
+  Parabólica: +6,9 / +8,4 / +4,8 km/h de punta respecto a ir a 3 s (el modelo anterior: ≈ 0, solo daba tiempo por
+  vuelta). La F1 cuenta 10-15 km/h en una recta larga: queda en la parte baja con valores de fuente.
+- **Línea exterior** (corrección de OVT-2 que va con esto): por fuera el atacante recorre `turnRad × separación` metros
+  más (lo que gira la curva, `trackTables` `turnRad`, de la curvatura de la traza); la parte `claim.outsideShare` (0,6,
+  NV) que no devuelve la mayor velocidad del radio exterior se resta al solape que puede conseguir: ≈ 0,8 largos en la
+  horquilla de Shanghái (184°), casi nada en una curva rápida.
+
 ### 5.5 Resolución en dos etapas
 
 1. **Probabilidad base** (como hoy): `p = clamp(chance · stepScale · f_cover · f_tactic, 0, d.max)`.
@@ -609,6 +640,7 @@ en §10 y commit que cite los requisitos.
 | OVT-0 | Hecho (05/12/2026) | `engine/sim/tactics.js` (`TACTIC`, `DEF_STATE`, `tacticsSetup`, `latRingPush`, `latAgo`, `featureOn`, `tacticsEraOf`), flujo `${seed}::step::tactics` en `stepRace.js` (último de `sim.streams`; `sim.tac`; `latRingPush` solo con alguna bandera), `race-physics.json duel.tactics` (`features` 13 banderas a `false`, `eras` 1976-1993 / 1994-2001 / 2002-2008 / 2009 / 2010 / 2011 / 2012-2016 / 2017-2021 / 2022-2025 / 2026, `defence.reactSecMax` 0,6) con esquema; borradas `race-sim.json duel.racecraft` y `duel.switchback.racecraft`; `engine/sim/scenarioKit.js` + `__scenarios__/s0-harness.json`; `tactics.scaffold.test.js` (hash de 5 carreras completas escrito en `44dfb34c` antes de tocar nada, `__fixtures__/stepRace.tactics-off.hash.json`; narración on/off con banderas apagadas y encendidas; 64 semillas de S0 en ≈ 8 s); `scripts/measureOvertakeBaseline.js`. Golden sin regenerar. Catálogo de maniobras: la salida de los agentes no está disponible como texto (solo fotogramas), así que no se versiona `overtake-catalogue.md` |
 | OVT-1 | Hecho (05/12/2026) | `engine/sim/trackTables.js` (por zona: `kind`, `apexKmh`, `apexTau`, `brakeDrop`, `brakeM`, `passable`, `straightAfterM`, `next{corner, sign, metres, apexBand, lengthM, lengthSec, pair}`; `apexes` por vuelta; `kappaBin`), `engine/sim/tactics.js` (`executionOverlap`, `claimOwner`, `lateMetresFor`, `lockMetresOf`, `contactShape`, `sideBySideStep`, `circuitClassOf`, `tacticsBlockOf`), `engine/sim/duel.js` (`twoStageOf`, `claimMult`, `defenceExitStep` con el juicio en el vértice y la salida, `SIDE_BY_SIDE` con `ROLE.SIDE_BY_SIDE`, severidad del toque en el flujo tactics), `engine/sim/lateral.js` (`LANE` FEINT/COVER/CUTBACK/SIDE_BY_SIDE, `maneuverSetup` con el agarre que queda en curva, prioridad del de dentro en curva lenta), `engine/sim/stepRace.js` (`airEffect(…, dLat)`, `wakeSideShare`, forma de la era del aire sucio, `tcDelay` como levantada, `ovtSetup`), datos y esquema (§6.1), `scripts/measureOverlap.js`, `tactics.geometry.test.js`, `__scenarios__/s2-shanghai-hairpin.json`. Las cinco banderas a `true`. Cifras en §10.2 |
 | OVT-2 | Hecho (05/12/2026) | `engine/sim/tactics.js` (`defenceStep`, `coverFor`, `earlyShareOf`, `reactSecOf`, `shownSideOf`, `switchbackFactorOf`; memoria `def*`, `coverSide`, `protectUntil`, `repassUntil`, `moveStats`), `engine/sim/duel.js` (cobertura desde la decisión con la renormalización por intento, `duelChance` con `energyDefend`, `swap` filtrado por era, sin apretón entre compañeros ni con un defensor que cede, `exitTactics` con D9 y D8b, contraataque por la curva siguiente, toque de una maniobra en la frenada y del zigzag), `engine/sim/stepRace.js` (`DEFENCE_OPS`, `energyDefendOf`), `engine/sim/lateral.js` (carril `COVER`), datos `duel.tactics.defence`, `duel.tactics.repass`, `costs.{coverLate, coverEarly, protect, dive.perLateM}`, `contact.shape.conceded`, `eras[1976-1993].preRuleWeave` 0,05, con esquema; `tactics.defence.test.js`. Banderas `defender`, `repass`, `energyDefend` a `true`. Cifras en §10.3 |
+| Estela física | Encendida, calibración a medias (05/12/2026) | §5.4.1: `engine/sim/wakePhysics.js`, `wake.physics` con esquema, bandera `physicalWake` a `true`, `wakePhysics.test.js`; línea exterior (`trackTables` `turnRad`, `claim.outsideShare`). Cifras y pendientes en §10.4 |
 | OVT-3 | Pendiente | |
 | OVT-4 | Aplazado | Fuera de la v1 |
 
@@ -691,8 +723,8 @@ OVT-1 y OVT-2, "sin" = todas apagadas) y `tactics.defence.test.js`.
 |---|---|
 | Pases por vuelta OVT-1+OVT-2 / OVT-1 (Baréin 2024, 16 carreras) | 1,049 |
 | Pases con / sin banderas antes de recalibrar (128 carreras por celda) | 1,02-1,37 (2026 urbano 1,371, 2026 equilibrado 1,284, 2009-16 urbano 1,201, 2017-21 potencia 1,199) |
-| Tras la 1.ª iteración (con / sin, 128 carreras por celda) | 1,013-1,197 (máx. urbano 2026 1,197, equilibrado 2026 1,190, potencia 2017-21 1,124): todas en [0,8, 1,25] |
-| `classes.cellFactor` escrito (2.ª iteración, amortiguada 0,9) | 0,599 (urbano 2026) a 1,08 (urbano 2017-21); antes de OVT-2, 0,875-1,142 |
+| Tras corregir el carril de cobertura (ver abajo) y recalibrar (con / sin, 128 carreras por celda, antes del último paso) | 0,958-1,081: todas dentro de ±10 % |
+| `classes.cellFactor` escrito | 0,559 (urbano 2026) a 1,059 (urbano 2017-21); antes de OVT-2, 0,875-1,142 |
 | "Una maniobra" (4 carreras × 2005, 2012, 2019, 2024) | 0 frenadas con dos cambios; 1988 solo con `preRuleWeave` |
 | Cobertura | `entry.covered` = estado `COVERED` del defensor en todos los intentos con decisión; cuota de cubiertos 0,2-0,6 |
 
@@ -718,12 +750,39 @@ Decisiones de esta tanda (desviaciones de la letra de §5.3, ninguna contra el S
   *deploy*) y gasta lo que la curva de despliegue da hasta la frenada (`storeKwAt`) de `en.soc` y `car.battery`.
 - **D10**: la orden `swap` no se obedece en 2002-2010; la interfaz no la filtra todavía (pendiente: mensaje
   `react-intl`).
+- **Carril de cobertura que no se cerraba** (corregido antes de cerrar el paquete): `defenceStep` corre antes de que los
+  coches avancen, cuando `tau0` aún es `tau`, así que nunca veía al defensor cruzar la salida de su zona y el carril
+  `COVER` seguía media vuelta después. En Shanghái 2024 bajaban los pases DRS en recta de 235 a 134 y el cambio de carril
+  salía corto. Ahora se compara con dónde estaba el coche en el paso anterior (`coverSeenTau`); la recalibración de esta
+  tabla es la de después del arreglo. Además el defensor no decide por debajo de `defence.minKmh` (parrilla, arranque)
+  ni si ya está en un duelo o el atacante va saliendo en una recta con DRS.
 - **Recalibración parada a propósito**: los pases responden a la mitad de un cambio de `cellFactor` (bajar p un 10 %
   quita ≈ 5 % de pases), porque parte de lo que OVT-2 añade no pasa por p (lo que cuesta cubrir, `CONCEDE`, los intentos
   del re-pase D8b). Con todas las celdas ya en la banda tras la primera iteración, no se sigue bajando la probabilidad
   en curva para compensar pases que salen de mecánicas reales.
 - **Carril**: el defensor que cubre va a `blockMetres` del lado cubierto con los límites de maniobra `cover` hasta la
   salida de la zona.
+
+### 10.4 Estela física: calibración y pendientes (05/12/2026, al cortar la tanda)
+
+| Medida | Valor |
+|---|---|
+| Rebufo, Monza 2010 sin DRS, dos coches iguales | +6,9 / +8,4 / +4,8 km/h de punta a 0,15 / 0,3 / 0,6 s (antes ≈ 0) |
+| Coste neto de seguir, 2023-26 (ajustado, 6 circuitos de 2024) | 0,53 s/vuelta a 0,5 s, 0,30 a 1 s; Hungaroring 1,55 / 0,85; Monza 0,00 / 0,11 |
+| Coste neto, 2017-21 (con el tope 0,62, antes de bajarlo a 0,47) | 1,2-3,3 s a 0,5 s según circuito (Hungaroring 3,30, Monza 0,87) |
+| Pases pasos / rápido, Baréin 2024 (32 carreras), justo tras encenderla | 0,64 (antes de recalibrar) |
+| `classes.cellFactor` tras dos iteraciones (con / sin del último paso medido) | 21 de 23 celdas en ±15 %; fuera: potencia 2017-21 0,686 y urbano 1998-2008 0,748, las dos en el tope 2 del factor |
+
+Pendiente (no hecho al cortar):
+- Los topes de carga de 2017-21 (0,62 → 0,47, el «hasta 47 %» de la F1) y 1998-2008 (0,55 → 0,45) se bajaron **después**
+  de la última iteración: falta otra pasada de `measureOverlap.js --compare --write --residual --gain 1.1` y revisar las
+  dos celdas que estaban en el tope.
+- Suite completa del Manager sin pasar con la estela física; la última batería parcial dejó en rojo las bandas de pases
+  pasos/rápido (`equivalence`, `orderWatch` SIM-C3: 0,60-0,64 antes de recalibrar) y el banco de curvas PT-2/PT-C1 (se
+  desplaza con cualquier cambio de carrera).
+- Las pruebas de bandera ±10 % con 16 carreras (Baréin 2024, semillas `eq*`) quedan por encima de 1,1 por la dispersión
+  de la semilla (§10.2): pasarlas a más carreras o a la banda por año.
+- OVT-3 sin empezar.
 
 ## 11. Respuesta a las revisiones (05/12)
 

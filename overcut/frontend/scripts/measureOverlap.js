@@ -49,6 +49,7 @@ for (let index = 0; index < argv.length; index += 1) {
   else if (flag === "--compare") args.compare = true;
   else if (flag === "--calibrate") args.calibrate = true;
   else if (flag === "--residual") args.residual = true;
+  else if (flag === "--gain") args.gain = Number(next());
   else throw new Error(`unknown flag ${flag}`);
 }
 
@@ -261,7 +262,8 @@ if (args.child) {
     if (args.residual) {
       // --compare --write --residual: only classes.cellFactor (and contact.norm) move, each measured cell by its own on/off (damped), the
       // era and class factors and the measured offsets, shares and norms as they are.
-      const DAMP_CELL = 0.9;
+      // The passes answer about half a change of the factor (OVERTAKE-AI §10.3): --gain above 1 makes the step bigger.
+      const DAMP_CELL = Number.isFinite(args.gain) ? args.gain : 0.9;
       const cf = JSON.parse(JSON.stringify(T.classes.cellFactor));
       results.filter((r) => !r.skipped && r.passesPerRace && r.passesPerRace.onOff > 0).forEach((r) => {
         const [cls, block] = r.cell.split(":");

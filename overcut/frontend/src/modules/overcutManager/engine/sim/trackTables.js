@@ -116,6 +116,7 @@ const zoneGeometryOf = (circuit, zone, attack, { tauAt, vRef, M, traceLap, lengt
     kind: long ? "long" : band,
     apexKmh,
     apexTau: tauAt(turn.apex),
+    entryTau: tauAt(turn.from),
     lengthM,
     lengthSec,
     brakeDrop,
@@ -352,6 +353,19 @@ export const buildTrackTables = (circuit, { size = 2048, approachMetres = 160 } 
       kappaBin[j] = smooth[p];
     }
   }
+  // OVERTAKE-AI §5.5 (outside line): how far each attack zone's corner turns (rad), the curvature summed over its bins
+  // from turn-in to exit - the outside car of a pair covers turnRad × the lateral gap more metres than the inside one.
+  attacks.forEach((attack) => {
+    if (!Number.isFinite(attack.entryTau)) {
+      attack.turnRad = 0;
+      return;
+    }
+    const from = Math.min(M - 1, Math.floor(frac(attack.entryTau) * M));
+    const to = Math.min(M - 1, Math.floor(frac(attack.exitTau) * M));
+    let sum = 0;
+    for (let j = from, k = 0; k < M && j !== to; k += 1, j = (j + 1) % M) sum += kappaBin[j] * (dOfTau[j + 1] - dOfTau[j]) * length;
+    attack.turnRad = sum;
+  });
 
   const pit = circuit.pit || { entry: 0.96, exit: 0.04 };
   const tables = {
