@@ -566,6 +566,10 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
       sim.latState[i] = LANE.ATTACK_OUT;
     } else if (sim.duelRole[i] !== roleNone) {
       target = sim.latTarget[i];
+    } else if (sim.tac && sim.tac.towSide && sim.tac.towSide[i] !== 0) {
+      // OVERTAKE-AI §3.1 A1: out of the tow on a straight, to the side it chose (pullOut limits, maneuverOf).
+      target = sim.tac.towSide[i] * G.data.attackMetres;
+      sim.latState[i] = sim.tac.towSide[i] === nextTurnSign(sim, sim.tau[i]) ? LANE.ATTACK_IN : LANE.ATTACK_OUT;
     } else if (sim.tac && sim.tac.coverSide && sim.tac.coverSide[i] !== 0) {
       // OVT-2 (OVERTAKE-AI §3.2 D2/D3, §5.3): the defender's one move - to the side it covers, until the zone's exit.
       target = sim.tac.coverSide[i] * G.data.blockMetres;

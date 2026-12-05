@@ -784,6 +784,41 @@ Pendiente (no hecho al cortar):
   de la semilla (§10.2): pasarlas a más carreras o a la banda por año.
 - OVT-3 sin empezar.
 
+### 10.5 "Imposible adelantar o ponerse en paralelo" (prueba manual del usuario, 06/12/2026) — a medio cerrar
+
+Síntoma: en carrera en vivo, con su coche en ataque, mezcla rica, batería a tope y energía en la lucha, no conseguía ni
+ponerse en paralelo. Reproducido (coche P10, 8 carreras, 6 vueltas): ≈ 410 s por carrera a < 0,6 s del de delante, ≈ 8 %
+de intentos acabados en pase, ≈ 12 s en paralelo en total.
+
+Causas encontradas y arregladas (sin commit de calibración final):
+1. **Seguimiento "asentado" (GS-03, `stepRace.js advance`)**: el coche que seguía unos segundos al mismo coche sin duelo
+   ni DRS guardaba un hueco en tiempo fijo y no ganaba nada, fuera cual fuera su lateral. Sin DRS (vueltas 1-2, toda
+   temporada antes de 2011) un coche más rápido nunca podía acercarse. Ahora, con la bandera `towPullOut`, el que va a un
+   ancho de coche al lado (o salido de la estela) no está "asentado".
+2. **"Nadie atraviesa al de delante"**: el de detrás no podía acercarse a menos de `traffic.minGapMetres` (7,5 m, 1,53
+   largos) ni yendo al lado. Ahora, al lado, puede llegar hasta la altura del otro (no pasarle sin duelo: lo decide el
+   punto de ataque con el solape conseguido; `orderWatch` sigue con 0 cambios sin causa) y sin tope si tiene un pase
+   pendiente sobre él.
+3. **Nadie salía de la estela sin DRS**: nuevo A1 `towPullOutStep` (`tactics.js`, datos `duel.tactics.attack.tow`): en
+   recta a fondo, en la estela a ≤ 1,5 largos y con el rebufo dándole ≥ 3 km/h (el `dv` de la estela física, porque las
+   cajas le hacen levantar a la velocidad del de delante), sale al interior de la curva siguiente (o al otro lado).
+   Excluido solo si ese coche lleva el DRS abierto para esa zona (lo hace SIM-C2). Falta: el lado debería ser relativo al
+   lateral del de delante (en un tren los dos salen al mismo sitio).
+4. **Ir más rápido apenas importaba**: factor `exp(claim.pace.beta·Δritmo)` en la ejecución, normalizado por era
+   (`claim.pace.norm`, medido: 1,6-3,4).
+5. **Los intentos fallados no se veían**: un intento defendido con solape ≥ `claim.lookMinOverlap` es un "intento visible"
+   (`ckLook`): llega a su solape y solo se retira en el vértice.
+
+Medido tras 1-3: en paralelo 674 → 8 415 pasos-par en 4 carreras de 2012 (6 vueltas); `orderWatch` 0 cambios sin causa;
+pases pasos/rápido 0,92 en Baréin 2024 (antes 0,64 con la estela física sola). Rojos vistos: VIEW-09 (pase anunciado
+con el atacante a la par: arreglado con el pase pendiente, sin volver a pasar la prueba) y abandonos por choque 0,64 de
+f1db (< 0,75).
+
+**Calibración a medias**: la iteración que escribió `claim.pace.norm` bajó a la vez `classes.cellFactor` (0,27-0,4 casi
+todas las celdas), así que el estado guardado **corrige de más** (habrá pocos pases). Hace falta seguir con
+`node scripts/measureOverlap.js --races 128 --jobs 15 --compare --write --residual --gain 1.0` hasta que con / sin quede
+en ±10 % por celda (rango del factor ahora [0,2, 3]); potencia 2017-21 y urbano 1998-2008 estaban en el tope.
+
 ## 11. Respuesta a las revisiones (05/12)
 
 | Hallazgo | Dónde se resuelve |

@@ -1296,7 +1296,7 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
     // worker stamps on every streamed row (engine/worker).
     ...(straight ? { decided: "straight" } : {}),
     // OVT-1: the execution (p', the overlap achieved, the late braking it takes, a lock), raw for scripts/measureOverlap.js.
-    ...(two ? { p: two.p, pPrime: r3(two.pPrime), ovAch: r3(two.ovAch), lateM: round(two.lateM), lock: two.lock, cls: two.cls, ...(two.outsideLengths ? { outsideLengths: r3(two.outsideLengths) } : {}) } : {}),
+    ...(two ? { p: two.p, pPrime: r3(two.pPrime), ovAch: r3(two.ovAch), lateM: round(two.lateM), lock: two.lock, cls: two.cls, dPace: r3(two.dPace), ...(two.outsideLengths ? { outsideLengths: r3(two.outsideLengths) } : {}) } : {}),
   };
 
   // SIM-4: the attempt starts here (its outcome is already drawn; the events tell it as the road plays it out).
@@ -1418,8 +1418,16 @@ const settleDuel = (state, i, plan, straight) => {
     if (sim.duelLive) sim.duelLive[i] = 1;
     const logged = { ...entry, outcome: "defended", ...(squeeze ? { squeeze: true } : {}) };
     // OVT-1 (§5.5): held by the execution, but still judged on the road at the apex (side by side if it got there).
-    if (plan.two) registerClaim(sim, i, ahead, z, side, plan.two, logged);
-    else logDuel(state, logged);
+    if (plan.two) {
+      registerClaim(sim, i, ahead, z, side, plan.two, logged);
+      // OVERTAKE-AI §5.5 (05/12): a held attempt that got some overlap is a look - the attacker goes for its side and
+      // reaches the overlap its execution gave it (claimMult), and only drops back once the apex says the corner is the
+      // defender's (apexCheck). Without overlap it lifts at once, as before.
+      if (plan.two.ovAch >= tacticsSpec().claim.lookMinOverlap) {
+        sim.tac.ckLook[i] = 1;
+        sim.duelMult[i] = 0;
+      }
+    } else logDuel(state, logged);
   }
 
   // Three into one corner: the third car goes for whoever is now in front of it.
@@ -1474,7 +1482,13 @@ const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPredRaw, side = zone
   const cls = sim.ovt.cls;
   // The cell's residual (classes.cellFactor[class][block]) on top of the era × class fit (scripts/measureOverlap.js --residual).
   const cell = (T.classes.cellFactor && T.classes.cellFactor[cls] && T.classes.cellFactor[cls][block.key]) || 1;
-  const p = clamp(lineChance * (era ? era.stepScaleFactor : 1) * (T.classes.stepScaleFactor[cls] ?? 1) * cell, 0, sim.balance.duel.max);
+  // OVERTAKE-AI §5.5 (05/12): how much faster the attacker is (s a lap, its pace orders included in `expected`) weighs
+  // its execution by exp(β·Δ), normalised over the era's attempts (claim.pace.norm, measured) so the passes per race
+  // stay the calibrated ones: a clearly faster car gets by, a slower one rarely.
+  const P = T.claim.pace;
+  const dPace = (state.cars[ahead].expected ?? 0) - (state.cars[i].expected ?? 0);
+  const paceF = Math.exp(P.beta * clamp(dPace, -P.clampSec, P.clampSec)) / (P.norm[block.key] || 1);
+  const p = clamp(lineChance * (era ? era.stepScaleFactor : 1) * (T.classes.stepScaleFactor[cls] ?? 1) * cell * paceF, 0, sim.balance.duel.max);
   const claimOverlap = claimOverlapOf();
   // The outside line (§5.5, A4): round the outside the attacker covers turnRad × the lateral gap more metres than the
   // car on the inside, less what the wider radius gives back in speed (claim.outsideShare) - over a car length at a
@@ -1488,7 +1502,7 @@ const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPredRaw, side = zone
   const success = u < pPrime;
   // A lock only where the move was going to be made: a held attempt brakes where it always did.
   const lock = success && lateM > lockMetresOf(skillZ(state.cars[i], "braking"), block, zone.brakeM || 0, zone.brakeDrop ?? Infinity, T);
-  return { p, pPrime, ovAch, lateM, lock, success, cls, block, outsideLengths, scale: lineChance > 0 ? Math.max(1, p / lineChance) : 1 };
+  return { p, pPrime, ovAch, lateM, lock, success, cls, block, outsideLengths, dPace, scale: lineChance > 0 ? Math.max(1, p / lineChance) : 1 };
 };
 
 /**
@@ -1565,6 +1579,7 @@ const registerClaim = (sim, a, b, z, side, two, logged) => {
   tac.ckAch[a] = two.ovAch;
   tac.ckLock[a] = two.lock ? 1 : 0;
   tac.ckLateM[a] = two.lateM;
+  tac.ckLook[a] = 0;
   tac.ckEntry[a] = logged;
 };
 
@@ -1807,6 +1822,14 @@ const apexCheck = (state, a, b) => {
     loseClaim(state, a, b);
     finishClaim(state, a, { ...extra, outcome: "defended", claimLost: true });
     return;
+  }
+  // A look (a held attempt driven to its overlap) ends at the apex: the attacker drops back now, paying the corner.
+  if (tac.ckLook[a]) {
+    tac.ckLook[a] = 0;
+    if (sim.duelRole[a] === ROLE.LOST && sim.duelOther[a] === b) {
+      sim.duelMult[a] = -styleOf(sim.balance, state.cars[b]).attackerLoss;
+      sim.duelUntil[a] = Math.max(sim.duelUntil[a], sim.clock + sim.balance.duel.passMaxSeconds * 0.5);
+    }
   }
   // Held by the execution but alongside all the same at the apex with nobody owning the corner: side by side.
   const entry = tac.ckEntry[a];

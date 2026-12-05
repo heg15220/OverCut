@@ -117,6 +117,8 @@ export const tacticsSetup = (n, dt, spec = tacticsSpec()) => {
     ckZone: new Int32Array(n),
     ckAch: new Float64Array(n),
     ckLock: new Uint8Array(n),
+    // A held attempt with overlap driven to it until the apex (a "look", OVERTAKE-AI §5.5).
+    ckLook: new Uint8Array(n),
     ckLateM: new Float64Array(n),
     ckEntry: new Array(n).fill(null),
     contactH: new Float64Array(n).fill(1),
@@ -145,6 +147,8 @@ export const tacticsSetup = (n, dt, spec = tacticsSpec()) => {
     coverExitTau: new Float64Array(n).fill(-1),
     // Where each car was at the last defenceStep (it runs before the cars move, when tau0 is still tau).
     coverSeenTau: new Float64Array(n).fill(-1),
+    // A1 (§3.1): the side a follower has pulled out of the tow to on a straight (0 in line).
+    towSide: new Int8Array(n),
     brakeMove: new Uint8Array(n),
     weave: new Uint8Array(n),
     // D9 / D8b (§5.8): until when the winner of a corner protects its exit, and per pair (b·n + a) until when `b` may
@@ -576,4 +580,68 @@ export const switchbackFactorOf = ({ zoneSign = 1, next = null, protect = false 
   const S = spec.defence.switchback;
   const toward = next && next.sign === -zoneSign && next.metres <= S.nearMetres;
   return (toward ? S.towardFactor : S.awayFactor) * (protect ? 1 - spec.defence.protect.switchbackCut : 1);
+};
+
+// ------------------------------------------------------------ A1: out of the tow on a straight (OVERTAKE-AI §3.1, §5.2.1)
+
+/**
+ * OVERTAKE-AI §3.1 A1 (RF-SIM-06, RF-SIM-07; flag towPullOut): every step before the cars move, the followers on a
+ * full-throttle straight decide whether to pull out of the tow. In the wake ≤ attack.tow.pullOutLengths (nose to tail),
+ * closing - or with the tow giving it - ≥ minCloseKmh and with ≥ minSec to its attack point, a follower moves to the inside of the next attack
+ * zone's corner (the other side if there is no room there); it comes back in line if it drops > dropLengths back,
+ * reaches a corner, or a duel takes over. Only the side is decided here: whether it gets alongside before braking is
+ * the physical wake's (the extra speed fades with inertia out of the wake, wakePhysics.js) and the boxes' (lateral.js).
+ * On a DRS straight SIM-C2's pass is the one that pulls out. `ops` (stepRace.js): mayAttack, fullAt, cornerAt, roomAt,
+ * dAt, approachMetres. Draws nothing.
+ */
+export const towPullOutStep = (state, ops, spec = tacticsSpec()) => {
+  const sim = state._sim;
+  const tac = sim.tac;
+  const C = spec.attack.tow;
+  const L = sim.side.spec.carLength;
+  const len = sim.tables.length;
+  const attacks = sim.tables.attacks;
+  const neutral = Boolean(state.safetyCar) || Boolean(sim.red);
+  for (let i = 0; i < sim.n; i += 1) {
+    const a = sim.ahead[i];
+    const straight = ops.fullAt(i) && !ops.cornerAt(i);
+    const fighting = sim.duelRole[i] !== 0 || (sim.spPhase && sim.spPhase[i] !== 0);
+    const ok = !neutral && a >= 0 && sim.active[i] && sim.active[a] && sim.inPit[i] === 0 && sim.inPit[a] === 0 && sim.lapDiff[i] === 0 && straight && !fighting && ops.mayAttack(i);
+    const d = a >= 0 ? sim.gapM[i] - L : Infinity;
+    if (tac.towSide[i] !== 0) {
+      if (!ok || d > C.dropLengths * L) {
+        tac.towSide[i] = 0;
+        if (tac.tacSide[i] !== 0 && sim.duelRole[i] === 0) tac.tacSide[i] = 0;
+      }
+      continue;
+    }
+    // The closing it would have: right behind, the boxes make it lift to the car ahead's speed (lateral.js), so the
+    // speed the tow is giving it (the physical wake's excess, wakePhysics.js) counts as well as what it really closes.
+    const towExcess = sim.wakePhys ? sim.wakePhys.dv[i] : 0;
+    const closing = Math.max(sim.v[i] - sim.v[a], towExcess) * 3.6;
+    if (!ok || !(d <= C.pullOutLengths * L) || !(closing >= C.minCloseKmh)) continue;
+    tac.calls += 1;
+    // The next attack zone and the time to its attack point at the car's speed.
+    const at = sim.P[i] - Math.floor(sim.P[i]);
+    let z = -1;
+    let best = 2;
+    for (let k = 0; k < attacks.length; k += 1) {
+      const f = ops.dAt(attacks[k].tau) - at;
+      const ahead = f - Math.floor(f);
+      if (ahead < best) {
+        best = ahead;
+        z = k;
+      }
+    }
+    // With the flap open for this zone SIM-C2's pass pulls out; without it (laps 1-2, no 1 s at detection, no DRS era)
+    // the tow is the follower's only way alongside.
+    if (z < 0 || (attacks[z].drs >= 0 && sim.drsOpen[i] - 1 === attacks[z].drs)) continue;
+    if ((best * len) / Math.max(10, sim.v[i]) < C.minSec) continue;
+    const inside = attacks[z].sign || 1;
+    const room = (s) => s * ops.roomAt(sim.P[i], s) - (s * sim.lat[a] + sim.side.spec.separation);
+    const side = room(inside) >= 0 ? inside : room(-inside) >= 0 ? -inside : 0;
+    if (side === 0) continue;
+    tac.towSide[i] = side;
+    tac.tacSide[i] = side;
+  }
 };

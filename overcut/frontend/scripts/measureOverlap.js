@@ -162,7 +162,7 @@ const runCell = async (cell) => {
     }
     passesStep += state.events.filter((e) => e.type === "pass" && !e.switchback).length;
     laps += state.cars.reduce((sum, car) => sum + car.history.filter((h) => !h.retired).length, 0);
-    state.duels.forEach((d) => { if (d.pPrime !== undefined || d.h !== undefined) rows.push({ p: d.p, ov: d.overlap, h: d.h, cc: d.cc, touch: d.outcome === "claim-contact" }); });
+    state.duels.forEach((d) => { if (d.pPrime !== undefined || d.h !== undefined) rows.push({ p: d.p, ov: d.overlap, h: d.h, cc: d.cc, dPace: d.dPace, touch: d.outcome === "claim-contact" }); });
   }
   const attempts = rows.filter((r) => Number.isFinite(r.p));
   const meanP = attempts.reduce((sum, r) => sum + r.p, 0) / Math.max(1, attempts.length);
@@ -174,6 +174,10 @@ const runCell = async (cell) => {
     if (meanPrime(mid) < meanP) lo = mid;
     else hi = mid;
   }
+  // claim.pace.norm: the mean of the pace factor exp(β·Δ) over the era's attempts (raw, before the norm divides it).
+  const P = physics.duel.tactics.claim.pace;
+  const paced = attempts.filter((r) => Number.isFinite(r.dPace));
+  const paceNorm = paced.length ? paced.reduce((sum, r) => sum + Math.exp(P.beta * Math.max(-P.clampSec, Math.min(P.clampSec, r.dPace))), 0) / paced.length : 1;
   const shaped = rows.filter((r) => Number.isFinite(r.h) && Number.isFinite(r.cc));
   const ccSum = shaped.reduce((sum, r) => sum + r.cc, 0);
   const touches = shaped.filter((r) => r.touch);
@@ -186,6 +190,7 @@ const runCell = async (cell) => {
     meanP,
     offset: Math.round(((lo + hi) / 2) * 1000) / 1000,
     shareNorm: wakeW > 0 ? wakeS / wakeW : 1,
+    paceNorm,
     contactChance: ccSum > 0 ? shaped.reduce((sum, r) => sum + r.cc * r.h, 0) / ccSum : 1,
     contactSeverity: touches.length ? touches.reduce((sum, r) => sum + r.h, 0) / touches.length : 1,
     touches: touches.length,
@@ -268,7 +273,7 @@ if (args.child) {
       results.filter((r) => !r.skipped && r.passesPerRace && r.passesPerRace.onOff > 0).forEach((r) => {
         const [cls, block] = r.cell.split(":");
         const before = cf[cls][block];
-        cf[cls][block] = Math.round(Math.min(2, Math.max(0.5, before * Math.pow(1 / r.passesPerRace.onOff, DAMP_CELL))) * 1000) / 1000;
+        cf[cls][block] = Math.round(Math.min(3, Math.max(0.2, before * Math.pow(1 / r.passesPerRace.onOff, DAMP_CELL))) * 1000) / 1000;
         process.stderr.write(`cellFactor ${r.cell}: ${before} -> ${cf[cls][block]} (on/off ${r.passesPerRace.onOff.toFixed(3)})
 `);
       });
@@ -277,6 +282,14 @@ if (args.child) {
         `$1"power": ${row(cf.power)}, "street": ${row(cf.street)}, "balanced": ${row(cf.balanced)}, "status": "measured", "date": "${summary.date}", "races": ${args.races}}`);
       // The touches' shape moves with the defender's decisions (OVT-2 D5): its normalisation is measured again with it.
       replaceKey("\"contact\": {\"$comment\": \"OVT-1", "norm", flat(norm));
+      // claim.pace.norm per era block: the mean pace factor of its measured cells, weighted by attempts.
+      const paceNorm = Object.fromEntries(blocks.map((block) => {
+        const same = measured.filter((r) => r.cell.endsWith(`:${block}`) && Number.isFinite(r.paceNorm));
+        return [block, same.length ? r4(wSum(same, "paceNorm", "attempts")) : 1];
+      }));
+      text = text.replace(/("pace": \{"beta": [0-9.]+, "clampSec": [0-9.]+, "norm": )\{[^}]*\}, "normStatus": "[a-z]+"(, "date": "[^"]*")?/, `$1${flat(paceNorm)}, "normStatus": "measured", "date": "${summary.date}"`);
+      process.stderr.write(`claim.pace.norm: ${JSON.stringify(paceNorm)}
+`);
       JSON.parse(text);
       fs.writeFileSync(PHYSICS, text);
       process.stderr.write(`written: classes.cellFactor, contact.norm (${summary.date})

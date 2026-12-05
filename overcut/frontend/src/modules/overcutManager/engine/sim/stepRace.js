@@ -87,7 +87,7 @@ import { WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot 
 import { POWERTRAIN, coastDecel, coastPlan, createDrive, curvatureBins, driveSnapshot, launchAccel, powertrainFor, updateDrive } from "./powertrain";
 import { NO_STEER, steerSnapshotAt, steeringSetup } from "./steering";
 import { aeroSetup, wingsOf } from "./aero";
-import { anyFeatureOn, circuitClassOf, defenceStep, featureOn, latRingPush, tacticsBlockOf, tacticsSetup } from "./tactics";
+import { anyFeatureOn, circuitClassOf, defenceStep, featureOn, latRingPush, tacticsBlockOf, tacticsSetup, towPullOutStep } from "./tactics";
 import { cornerRatioOf, downforceCutOf, dragCutOf, towStep, wakePhysicsSetup } from "./wakePhysics";
 import { ENERGY, cellsFor, energyPlanOf, ersSpecOf, fuelEraOf, fuelFlowOf, lapDeployOf, referenceDeployOf, storeKwAt, traceDriveOf } from "../energy";
 import { SC_BALANCE, neutralAfter, neutralLeader, neutralLine, neutralStep, pitClosedFor, scLimit, scRateCap, scSnapshot, unlapExempt, vscDeltaStep, vscRate, vscSnapshot, weaveOf } from "./safetyCar";
@@ -466,8 +466,10 @@ const ovtSetup = (state, sim, track) => {
     energyDefend: featureOn("energyDefend") && featureOn("defender"),
     // OVERTAKE-AI §5.4.1: the wake as aerodynamics (wakePhysics.js) instead of seconds a lap.
     physicalWake: featureOn("physicalWake"),
+    // OVERTAKE-AI §3.1 A1: out of the tow on a straight.
+    towPullOut: featureOn("towPullOut"),
   };
-  if (!flags.wakeBySide && !flags.twoStage && !flags.maneuverLateral && !flags.contactShape && !flags.defender && !flags.repass && !flags.physicalWake) return null;
+  if (!flags.wakeBySide && !flags.twoStage && !flags.maneuverLateral && !flags.contactShape && !flags.defender && !flags.repass && !flags.physicalWake && !flags.towPullOut) return null;
   const year = sim.rules.year ?? state.year;
   const block = tacticsBlockOf(year);
   const W = physicsData.wake;
@@ -1461,7 +1463,8 @@ const advance = (state, i) => {
   // SIM-C2 (GS-04): a pass won on a DRS straight is driven there at the closing speed of its phase (duel.js).
   if (!sc && (sim.spPhase[i] === SP.PULL_OUT || sim.spPhase[i] === SP.ALONGSIDE)) mult = straightMult(sim, i, sim.tau[i], rate, mult);
   // OVT-1 (OVERTAKE-AI §5.5): a claim on its way to the apex is driven to the overlap its execution achieves (duel.js).
-  else if (!sc && sim.ovt && sim.tac.ckStage[i] === 1 && sim.duelRole[i] === ROLE.PASSING) mult = claimMult(sim, i, sim.tau[i], rate, mult);
+  // OVERTAKE-AI §5.5 (05/12): a look - a held attempt with some overlap - is driven to its overlap too, until the apex.
+  else if (!sc && sim.ovt && sim.tac.ckStage[i] === 1 && (sim.duelRole[i] === ROLE.PASSING || (sim.tac.ckLook[i] === 1 && sim.duelRole[i] === ROLE.LOST))) mult = claimMult(sim, i, sim.tau[i], rate, mult);
   const tau0 = sim.tau[i];
   let tau1 = tau0 + rate * mult * dt;
   const laps = sim.laps[i];
@@ -1479,6 +1482,20 @@ const advance = (state, i) => {
       (sim.lapDiff[i] > 0 && !sc && gapM < balance.traffic.minGapMetres) ||
       // SIM-5 (art. 55.13): a lapped car let through passes the cars on the lead lap.
       unlapExempt(sim, i);
+    // OVERTAKE-AI §3.1 A1 (05/12): a car a whole width to the side of the car ahead is not behind it: it may come up
+    // alongside, to level, but not by - getting ahead is a duel's (the attack point opens it with the overlap reached,
+    // the geometry of OVT-1 decides). Before, a car out of the tow was held minGapMetres (1.5 lengths) behind even
+    // beside the other one and could never get alongside.
+    const pending = Boolean(sim.passPending && sim.passPending[i] && sim.passPending[i].b === a);
+    const beside = !exempt && !pending && Boolean(sim.ovt && sim.ovt.towPullOut) && Math.abs(sim.lat[i] - sim.lat[a]) >= sim.side.spec.carWidth;
+    if (beside) {
+      const level = sim.P0[i] + frac(sim.P[a] - sim.P0[i]);
+      if (P1 > level) {
+        P1 = Math.max(sim.P0[i], level);
+        tau1 = tauAtD(tables, P1 - laps);
+        if (tau1 < tau0) tau1 = tau0;
+      }
+    }
     // SIM-C3 (GS-05, orderWatch.js): passing the car ahead lets it through that car only - not, in the same step,
     // through the next one too (a second place gained with no duel of its own). The same for lapping it: a car let
     // through a lapped car (or a lapped car let by the one lapping it) is not let through a car on its own lap
@@ -1507,7 +1524,7 @@ const advance = (state, i) => {
         sim.lapFlags[i] |= 8;
       }
     }
-    if (!exempt) {
+    if (!exempt && !beside) {
       const limit = sim.P0[i] + frac(sim.P[a] - sim.P0[i]) - balance.traffic.minGapMetres / tables.length;
       if (P1 > limit) {
         P1 = Math.max(sim.P0[i], limit);
@@ -1526,7 +1543,11 @@ const advance = (state, i) => {
   // a new car ahead, or with the DRS open (an attack: the tow and the flap take it to the braking zone, where
   // the duel is decided, RF-SIM-08), runs free; so does everybody behind the safety car or the VSC, under a red
   // flag and between cars on different laps.
-  if (a >= 0 && sim.inPit[i] === 0 && (sim.followOf[i] !== a || sim.duelOther[i] === a || sim.duelOther[a] === i || sim.drsOpen[i] !== 0)) {
+  // OVERTAKE-AI §3.1 A1 (05/12): out of the tow (pulled out, or a whole width to the side) it is not settled behind
+  // either - before, a faster car without DRS (laps 1-2, every season before 2011) settled into a time gap it could
+  // never close.
+  const besideAhead = Boolean(sim.ovt && sim.ovt.towPullOut) && a >= 0 && (sim.tac.towSide[i] !== 0 || Math.abs(sim.lat[i] - sim.lat[a]) >= sim.side.spec.carWidth);
+  if (a >= 0 && sim.inPit[i] === 0 && (sim.followOf[i] !== a || sim.duelOther[i] === a || sim.duelOther[a] === i || sim.drsOpen[i] !== 0 || besideAhead)) {
     sim.followOf[i] = a;
     sim.followSince[i] = sim.clock;
   }
@@ -2635,6 +2656,19 @@ const defenceOpsFor = (state) => {
   return DEFENCE_OPS;
 };
 
+/** OVERTAKE-AI §3.1 A1: what tactics.js towPullOutStep needs of the race (no draw). */
+const TOW_OPS = { mayAttack: null, fullAt: null, cornerAt: null, roomAt: null, dAt: null };
+const towOpsFor = (state) => {
+  const sim = state._sim;
+  const cellOf = (i) => Math.min(sim.tables.M - 1, (frac(sim.tau[i]) * sim.tables.M) | 0);
+  TOW_OPS.mayAttack = (i) => mayAttack(state, i);
+  TOW_OPS.fullAt = (i) => sim.fullBin[cellOf(i)] === 1;
+  TOW_OPS.cornerAt = (i) => inCorner(sim.tables, frac(sim.P[i]));
+  TOW_OPS.roomAt = (P, s) => roomAt(sim.side, P, s);
+  TOW_OPS.dAt = (tau) => dAt(sim.tables, tau);
+  return TOW_OPS;
+};
+
 export const stepOnce = (state) => {
   const sim = state._sim;
   if (state.finished) return;
@@ -2668,6 +2702,8 @@ export const stepOnce = (state) => {
   if (anyFeatureOn()) latRingPush(sim);
   // OVT-2 (OVERTAKE-AI §5.3, §5.4 order): the defenders read the attackers and decide, before the cars move.
   if (sim.ovt && sim.ovt.defender) defenceStep(state, defenceOpsFor(state));
+  // OVERTAKE-AI §3.1 A1: the followers in the tow on a straight pull out (or come back in line).
+  if (sim.ovt && sim.ovt.towPullOut) towPullOutStep(state, towOpsFor(state));
   // Front to back around the loop, starting behind the biggest gap, so each car sees
   // the car ahead where it already is this step.
   for (let k = 0; k < sim.ringSize; k += 1) {
