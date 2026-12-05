@@ -226,7 +226,8 @@ export const runScenario = (spec, context) => {
         passes: events.filter((event) => event.type === "pass").length,
         contacts: events.filter((event) => event.type === "contact").length,
         // OVERTAKE-AI §5.5.4 / §7.3: attempts won with the attacker not alongside at the turn-in (no geometric right).
-        passWithoutRight: attempts.filter((entry) => entry.outcome === "pass" && entry.alongside === false).length,
+        // OVT-1 (§5.5): with the two stages the road judges the claim at the apex (`owner`); before them, `alongside`.
+        passWithoutRight: attempts.filter((entry) => entry.outcome === "pass" && (entry.owner !== undefined ? entry.owner !== 1 : entry.alongside === false)).length,
       },
       snapshots: snapshots ? shots : null,
     };

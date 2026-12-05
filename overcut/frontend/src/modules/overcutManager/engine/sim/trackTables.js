@@ -24,6 +24,108 @@ const frac = (value) => value - Math.floor(value);
 /** Circular "x is in (a, b]" on the unit loop. */
 export const crossed = (from, to, x) => (to >= from ? x > from && x <= to : x > from || x <= to);
 
+/** OVT-1 (OVERTAKE-AI §5.1): the circuit's reference as the tactics data name it (`ref`, else the spline id's stem). */
+export const circuitRefOf = (circuit) => String(circuit.ref || circuit.id || "").replace(/^spline:/, "").replace(/-\d+$/, "");
+
+/** OVT-1 (§5.1, §5.5): is `circuit` a street circuit (race-physics.json duel.tactics.classes.streetRefs)? */
+export const isStreetCircuit = (circuit, spec = physicsData.duel.tactics) => (spec.classes.streetRefs || []).includes(circuitRefOf(circuit));
+
+/** OVT-1 (§5.6): metres of straight from the exit of corner k to the turn-in of the next one (wrapping the lap). */
+const straightAfterOf = (corners, k, length) => {
+  if (!corners || corners.length < 2) return length;
+  const here = corners[k];
+  const next = corners[(k + 1) % corners.length];
+  return frac(next.from - here.to) * length;
+};
+
+/**
+ * OVT-1 (docs/manager/OVERTAKE-AI.md §5.1; RF-SIM-07): the geometry of one attack zone, at build time.
+ *   kind          hairpin / slow / medium / fast / long, by the trace's speed at the apex and the corner's length
+ *                 (race-physics.json duel.tactics.kinds; `long` for a corner that is not slow and lasts longer than
+ *                 longMinM or longMinSec);
+ *   apexKmh       the trace's speed at the corner's apex (the circuit's own kmh without a trace);
+ *   brakeDrop     km/h shed from the fastest point between the attack point and the apex to the apex, and `brakeM` the
+ *                 metres from that point to the apex;
+ *   passable      on a street circuit only braking zones with brakeDrop ≥ streetMinDrop are places to pass;
+ *   straightAfterM metres of straight after the corner's exit (D8b of OVT-2);
+ *   next          the corner after it: sign, metres from this apex to its turn-in, band of its apex, its length (m and s)
+ *                 and `pair` (opposite sign and closer than duel.tactics.pairMetres: fuera en N, dentro en N+1).
+ */
+const zoneGeometryOf = (circuit, zone, attack, { tauAt, vRef, M, traceLap, length, dOfTauAt }) => {
+  const T = physicsData.duel.tactics;
+  const { slowMaxKmh, fastMinKmh } = physicsData.bands;
+  const corners = circuit.corners || [];
+  const k = corners.findIndex((c) => c.number === zone.corner);
+  const turn = k >= 0 ? corners[k] : null;
+  const binOf = (tau) => Math.min(M - 1, (frac(tau) * M) | 0);
+  const kmhAt = (c) => {
+    if (traceLap) {
+      const v = vRef[binOf(tauAt(c.apex))];
+      if (v > 0) return v * 3.6;
+    }
+    return c.kmh || 0;
+  };
+  const secOf = (c) => (traceLap ? frac(tauAt(c.to) - tauAt(c.from)) * traceLap : 0);
+  const bandOf = (kmh) => (kmh < T.kinds.hairpinMaxKmh ? "hairpin" : kmh < slowMaxKmh ? "slow" : kmh > fastMinKmh ? "fast" : "medium");
+  if (!turn) {
+    return { kind: "medium", apexKmh: 0, brakeDrop: 0, passable: true, straightAfterM: 0, next: null };
+  }
+  const apexKmh = kmhAt(turn);
+  const lengthM = frac(turn.to - turn.from) * length;
+  const lengthSec = secOf(turn);
+  const band = bandOf(apexKmh);
+  const long = band !== "hairpin" && band !== "slow" && (lengthM > T.kinds.longMinM || lengthSec > T.kinds.longMinSec);
+  // The fastest the trace runs between the attack point and the apex, against the apex.
+  let top = apexKmh;
+  // ...and how many metres the trace takes from that point to the apex (the braking and the turn-in: the room there is
+  // to brake later than the car ahead, duel.tactics.claim.lockMetres).
+  let brakeM = 0;
+  if (traceLap) {
+    const from = binOf(attack.tau);
+    const to = binOf(tauAt(turn.apex));
+    const span = (to - from + M) % M;
+    let topAt = span;
+    for (let s = 0; s <= span; s += 1) {
+      const v = vRef[(from + s) % M] * 3.6;
+      if (v > top) {
+        top = v;
+        topAt = s;
+      }
+    }
+    // From the fastest bin to the apex bin, never wrapping the lap (a flat corner has none).
+    const topTau = (from + topAt) / M;
+    brakeM = topAt < span ? Math.max(0, dOfTauAt(tauAt(turn.apex)) - dOfTauAt(topTau) + (dOfTauAt(tauAt(turn.apex)) < dOfTauAt(topTau) ? 1 : 0)) * length : 0;
+  }
+  const brakeDrop = Math.max(0, top - apexKmh);
+  const nextTurn = corners.length > 1 ? corners[(k + 1) % corners.length] : null;
+  let next = null;
+  if (nextTurn) {
+    const metres = frac(nextTurn.from - turn.apex) * length;
+    const nextKmh = kmhAt(nextTurn);
+    next = {
+      corner: nextTurn.number,
+      sign: nextTurn.sign || 1,
+      metres,
+      apexBand: bandOf(nextKmh),
+      lengthM: frac(nextTurn.to - nextTurn.from) * length,
+      lengthSec: secOf(nextTurn),
+      pair: (nextTurn.sign || 1) === -(turn.sign || 1) && metres < T.pairMetres,
+    };
+  }
+  return {
+    kind: long ? "long" : band,
+    apexKmh,
+    apexTau: tauAt(turn.apex),
+    lengthM,
+    lengthSec,
+    brakeDrop,
+    brakeM,
+    passable: !isStreetCircuit(circuit, T) || brakeDrop >= T.streetMinDrop,
+    straightAfterM: straightAfterOf(corners, k, length),
+    next,
+  };
+};
+
 export const buildTrackTables = (circuit, { size = 2048, approachMetres = 160 } = {}) => {
   const key = `${size}:${approachMetres}`;
   const known = cache.get(circuit);
@@ -163,6 +265,18 @@ export const buildTrackTables = (circuit, { size = 2048, approachMetres = 160 } 
   // Corners for mistakes and accidents, by apex time share.
   const apexTau = new Map();
   (circuit.corners || []).forEach((c) => apexTau.set(c.number, tauAt(c.apex)));
+  // OVT-1 (docs/manager/OVERTAKE-AI.md §5.1; RF-SIM-07): what each attack zone's corner is and what follows it - pure,
+  // at build time, nothing per step; `weight` above is untouched.
+  const dOfTauAt = (tau) => {
+    const x = frac(tau) * M;
+    const i = Math.min(M - 1, Math.floor(x));
+    return dOfTau[i] + (dOfTau[i + 1] - dOfTau[i]) * (x - i);
+  };
+  attacks.forEach((attack, z) => Object.assign(attack, zoneGeometryOf(circuit, zones[z], attack, { tauAt, vRef, M, traceLap, length, dOfTauAt })));
+  // OVT-1 (§5.6): every corner's apex in lap order, with its sign and the straight after its exit (SIDE_BY_SIDE).
+  const apexes = (circuit.corners || [])
+    .map((c, k) => ({ corner: c.number, tau: tauAt(c.apex), exitTau: tauAt(c.to), sign: c.sign || 1, straightAfterM: straightAfterOf(circuit.corners, k, length) }))
+    .sort((a, b) => a.tau - b.tau);
 
   // RF-SIM-11: the circuit's three sectors (distance shares where each starts) per time-share bin,
   // with each sector's time share and ∫ sens, so a wet sector can take more of the lap's budget
@@ -210,8 +324,38 @@ export const buildTrackTables = (circuit, { size = 2048, approachMetres = 160 } 
     }
   }
 
+  // OVT-1 (OVERTAKE-AI §5.4; RF-SIM-07): the curvature of the line per time-share bin (|dheading/ds|, 1/m, smoothed over
+  // ±3 samples), for the grip a sideways manoeuvre has left in a corner (lateral.js maneuverGripOf). 0 without headings.
+  const kappaBin = new Float64Array(M);
+  const H = circuit.heading;
+  const DIST = circuit.dist;
+  if (Array.isArray(H) && Array.isArray(DIST) && H.length > 3 && DIST.length >= H.length) {
+    const n = H.length;
+    const raw = new Float64Array(n);
+    for (let p = 0; p < n; p += 1) {
+      const q = (p + 1) % n;
+      let dh = H[q] - H[p];
+      dh -= Math.round(dh / (2 * Math.PI)) * 2 * Math.PI;
+      const ds = q > p ? DIST[q] - DIST[p] : DIST[1] - DIST[0];
+      raw[p] = ds > 1e-6 ? Math.abs(dh) / ds : 0;
+    }
+    const smooth = new Float64Array(n);
+    for (let p = 0; p < n; p += 1) {
+      let sum = 0;
+      for (let s = -3; s <= 3; s += 1) sum += raw[(p + s + n) % n];
+      smooth[p] = sum / 7;
+    }
+    let p = 0;
+    for (let j = 0; j < M; j += 1) {
+      const d = ((dOfTau[j] + dOfTau[j + 1]) / 2) * length;
+      while (p < n - 1 && DIST[p + 1] <= d) p += 1;
+      kappaBin[j] = smooth[p];
+    }
+  }
+
   const pit = circuit.pit || { entry: 0.96, exit: 0.04 };
   const tables = {
+    kappaBin,
     sectorOf,
     sectorTime,
     sectorSens,
@@ -234,6 +378,7 @@ export const buildTrackTables = (circuit, { size = 2048, approachMetres = 160 } 
     attacks,
     drsZones,
     apexTau,
+    apexes,
     cls,
     cornerIx,
     cornerTimeK,

@@ -100,16 +100,23 @@
 
 import { clamp } from "../../../overcutTrayectoria/engine/rng";
 import { applyContact, collisionInvestigation, energyPush } from "../race";
-import { contactConfirmMetres, contactOutcome, crowdFactor, crowdWindowMetres } from "../incidents";
+import { contactConfirmMetres, contactOutcome, contactRetireShare, crowdFactor, crowdWindowMetres } from "../incidents";
 import { coldForPass, gripC, windowFor } from "../tyres/thermal";
 import { drsOpen } from "../rules";
 import { pushEvent, wetnessAt } from "./lapModel";
 import { LANE, LANE_NAMES, LATERAL, fitsAbreast, roomAt } from "./lateral";
 import { dAt } from "./trackTables";
 import physicsData from "../../data/balance/race-physics.json";
-import { DRIVER_BALANCE, contactFactorOf, coverChanceOf, lateBrakeMetresOf, passSkillTerm, switchbackSkillTerm, triggerFactorOf } from "../drivers/skills";
+import { DRIVER_BALANCE, contactFactorOf, coverChanceOf, lateBrakeMetresOf, passSkillTerm, skillZ, switchbackSkillTerm, triggerFactorOf } from "../drivers/skills";
+import {
+  claimOwner, contactNormOf, contactShape, executionOverlap, lateMetresFor, lockMetresOf, sideBySideStep, tacticsBlockOf, tacticsEraOf, tacticsSpec,
+} from "./tactics";
 
-export const ROLE = { NONE: 0, PASSING: 1, YIELDING: 2, LOST: 3, HELD: 4 };
+/**
+ * The duel role of each car. OVT-1 (OVERTAKE-AI §5.6): SIDE_BY_SIDE - the two cars of a fight with no owner of the corner,
+ * side by side from corner to corner until tactics.js sideBySideStep settles it.
+ */
+export const ROLE = { NONE: 0, PASSING: 1, YIELDING: 2, LOST: 3, HELD: 4, SIDE_BY_SIDE: 5 };
 
 // ------------------------------------------------------------ SIM-4: battles
 
@@ -378,6 +385,8 @@ export const fightOf = (sim, i) => {
   // SIM-C2: a pass being driven on a DRS straight (its phase is snapshot.straightPass).
   if (sim.spPhase && sim.spPhase[i] !== SP.NONE && sim.spPhase[i] !== SP.AHEAD) return "STRAIGHT_PASS";
   if (sim.switchTarget[i] >= 0) return "SWITCHBACK";
+  // OVT-1 (OVERTAKE-AI §5.6): a fight from corner to corner with no owner.
+  if (sim.duelRole[i] === ROLE.SIDE_BY_SIDE) return "SIDE_BY_SIDE";
   if (sim.duelRole[i] !== ROLE.NONE) return "CLAIM";
   return null;
 };
@@ -945,6 +954,12 @@ export const startPass = (state, a, b, sign, extra = {}) => {
   sim.duelMult[b] = -(duel.passDefenderLoss + style.defenderLoss);
   sim.duelUntil[a] = sim.clock + duel.passMaxSeconds;
   sim.duelUntil[b] = sim.clock + duel.passMaxSeconds;
+  // OVT-1 (OVERTAKE-AI §5.5): a claim is driven to the overlap its execution achieves (claimMult) and nobody gives way
+  // before the apex says who owns the corner (defenceExitStep restores the pass's edges then).
+  if (extra.claim) {
+    sim.duelMult[a] = 0;
+    sim.duelMult[b] = 0;
+  }
   sim.latTarget[a] = sign * lateral.attackMetres;
   sim.latTarget[b] = -sign * lateral.attackMetres * 0.4;
   sim.switchTarget[a] = -1;
@@ -1091,7 +1106,9 @@ const contact = (state, a, b, corner, stream, lap, kind = "entryInside") => {
   if (sim.duelLive) duelEvent(state, a, b, "resolved", { result: "contact", victimId: state.cars[victim].id, kind });
   // A touch at the exit ends whatever the two were still doing in the corner.
   if (sim.duelOther[a] === b) endDuel(sim, a);
-  const outcome = contactOutcome(stream);
+  let outcome = contactOutcome(stream);
+  // OVT-1 (OVERTAKE-AI §5.12): which touches end the race - the shape of this claim's touch, normalised by era.
+  if (sim.ovt && sim.ovt.contactShape) outcome = shapedOutcome(state, a, outcome);
   // SIM-C3 (AUD-C11, motor): the events of the touch say whether the two boxes were really together then.
   const from = state.events.length;
   if (outcome.kind === "retire") {
@@ -1174,6 +1191,8 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   if (sim.cooldownUntil[i] > sim.clock || !pairOpen(sim, i, ahead) || sim.duelRole[i] !== ROLE.NONE || sim.duelRole[ahead] === ROLE.PASSING || sim.duelRole[ahead] === ROLE.YIELDING) return false;
   // SIM-8: a corner whose exit still owes the last claim's incident is not claimed again by the same car.
   if (sim.claimTau && sim.claimTau[i] >= 0) return false;
+  // OVT-1 (OVERTAKE-AI §5.5): nor a new corner while the last claim waits for its apex, or side by side (§5.6).
+  if (sim.ovt && sim.ovt.twoStage && (sim.tac.ckStage[i] === 1 || sim.tac.sbsOther[i] >= 0 || sim.duelRole[ahead] === ROLE.SIDE_BY_SIDE)) return false;
   // SIM-C3 (GS-05): no attempt on the car that has just passed it, unless it is faster by rePassPaceSec a lap.
   if (rePassHeld(state, i, ahead)) return false;
   // SIM-C3 (GS-05, SRS 4.2): the third car of a claim made on this straight by the car ahead joins that claim at the
@@ -1238,13 +1257,20 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   const late = lateBrakeMetresOf(attacker, defender, attacker.overtakeRisk === "high" ? 1 : 0);
   const overlap = (late - Math.max(0, sim.gapM[i] - L)) / L;
   const alongside = overlap >= geo.lateBrake.claimOverlap;
-  const success = stream.next() < lineChance;
+  // OVT-1 (OVERTAKE-AI §4.1, §5.5): the same draw; with the two stages it is the attacker's execution quantile `u`.
+  const u = stream.next();
+  let success = u < lineChance;
+  // OVT-1 (§5.5): the two stages at a corner (a DRS straight keeps SIM-C2's own phases, a geometry of its own).
+  const two = sim.ovt && sim.ovt.twoStage && !straight ? twoStageOf(state, i, ahead, zone, lineChance, u, overlap) : null;
+  if (two) success = two.success;
   const entry = {
     t: round(sim.clock), lap, corner: zone.corner, attacker: attacker.id, defender: defender.id, chance: round(lineChance), drs, claim: third >= 0 ? 3 : 2,
     line: side === zone.sign ? "inside" : "outside", covered, overlap: round(overlap), alongside, crowd,
     // SIM-C3: where the attempt was decided (on a DRS straight, or at the attack point); not `at`, which the race
     // worker stamps on every streamed row (engine/worker).
     ...(straight ? { decided: "straight" } : {}),
+    // OVT-1: the execution (p', the overlap achieved, the late braking it takes, a lock), raw for scripts/measureOverlap.js.
+    ...(two ? { p: two.p, pPrime: r3(two.pPrime), ovAch: r3(two.ovAch), lateM: round(two.lateM), lock: two.lock, cls: two.cls } : {}),
   };
 
   // SIM-4: the attempt starts here (its outcome is already drawn; the events tell it as the road plays it out).
@@ -1261,9 +1287,20 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   const loser = success ? ahead : i;
   // The squeeze is rolled here and happens at the exit only if the two are still side by side there (resolveClaim).
   const squeezeChance = winnerInside && sim.claimTau ? DUEL_GEOMETRY.squeeze.chance * contactFactorOf(state.cars[winner], state.cars[loser]) : 0;
-  const contactChance = incidentChance * (success ? 1 : d.incident.onDefended);
+  // OVT-1 (§4.5, §4.6): the two stages win more executions than they make passes (the road holds some at the apex) and
+  // the recalibration raised p by `scale`: the touch of a won execution is scaled back by it, so the touches per attempt
+  // stay the calibrated ones (stepCollision untouched).
+  let contactChance = incidentChance * (success ? (two ? 1 / two.scale : 1) : d.incident.onDefended);
+  // OVT-1 (OVERTAKE-AI §5.12): where the touches happen - the same mean over the era's attempts (contact.norm).
+  if (sim.ovt && sim.ovt.contactShape) {
+    const h = attemptShape(state, i, ahead, zone, side, two, overlap);
+    // The shape and the chance before it, raw, for contact.norm (scripts/measureOverlap.js).
+    entry.h = h;
+    entry.cc = contactChance;
+    contactChance *= h / contactNormOf(tacticsBlockOf(sim.rules.year ?? state.year)).chance;
+  }
   const roll = stream.next();
-  const plan = { z, ahead, side, covered, alongside, success, roll, contactChance, squeezeChance, third, drs, entry };
+  const plan = { z, ahead, side, covered, alongside, success, roll, contactChance, squeezeChance, third, drs, entry, two };
   if (straight) {
     // SIM-C2: won on the straight - driven there now; anything else is settled at the corner, where it always was.
     if (success && roll >= contactChance) settleDuel(state, i, plan, true);
@@ -1323,11 +1360,13 @@ const settleDuel = (state, i, plan, straight) => {
   }
   const squeeze = roll < contactChance + squeezeChance;
   if (success) {
-    startPass(state, i, ahead, side, { corner: zone.corner, drs, alongside, inside: zone.sign, duel: true, exitTau: zone.exitTau, ...(straight ? { straight: z } : {}) });
+    startPass(state, i, ahead, side, { corner: zone.corner, drs, alongside, inside: zone.sign, duel: true, exitTau: zone.exitTau, ...(straight ? { straight: z } : {}), ...(plan.two ? { claim: true } : {}) });
     const logged = { ...entry, outcome: "pass", ...(squeeze ? { squeeze: true } : {}), ...(straight ? { straight: true } : {}) };
     // SIM-C2: a straight pass is logged when it is told, with how it went (finishStraight): rows already logged are
     // never changed afterwards (the race worker streams the log, engine/worker).
     if (straight && sim.spEntry) sim.spEntry[i] = logged;
+    // OVT-1 (§5.5): a claim's row waits for the apex, where the road says who owns the corner.
+    else if (plan.two) registerClaim(sim, i, ahead, z, side, plan.two, logged);
     else logDuel(state, logged);
     // The one who lost the corner may come back at its exit (SIM-8: SWITCHBACK, while it has some left).
     if (switchbackLeft(sim, ahead, i)) {
@@ -1349,7 +1388,10 @@ const settleDuel = (state, i, plan, straight) => {
     if (squeeze) leaveClaim(sim, i, ahead, CLAIM.SQUEEZE, loser, zone);
     // SIM-4: a live duel until the defence has held through the corner (settleDuels ends it).
     if (sim.duelLive) sim.duelLive[i] = 1;
-    logDuel(state, { ...entry, outcome: "defended", ...(squeeze ? { squeeze: true } : {}) });
+    const logged = { ...entry, outcome: "defended", ...(squeeze ? { squeeze: true } : {}) };
+    // OVT-1 (§5.5): held by the execution, but still judged on the road at the apex (side by side if it got there).
+    if (plan.two) registerClaim(sim, i, ahead, z, side, plan.two, logged);
+    else logDuel(state, logged);
   }
 
   // Three into one corner: the third car goes for whoever is now in front of it.
@@ -1382,6 +1424,380 @@ const settleDuel = (state, i, plan, straight) => {
   }
 };
 
+// ------------------------------------------------------------ OVT-1: geometry that decides
+
+const claimOverlapOf = () => DRIVER_BALANCE.effects.step.lateBrake.claimOverlap;
+
+/**
+ * OVT-1 (OVERTAKE-AI §4.1, §4.3, §5.5 steps 1-2; RF-SIM-07, RF-SIM-15): the execution of attacker `i`'s attempt on `ahead`
+ * at `zone`. p = clamp(chance·stepScale·f_cover·f_tactic, 0, max) is the attempt's `lineChance` times the era's
+ * duel.tactics.eras[].stepScaleFactor and the circuit class's classes.stepScaleFactor (the recalibration of §4.5;
+ * f_tactic = 1 until OVT-3, f_cover still from the `covered` draw until OVT-2); `u` is the duel stream's `success` draw
+ * read as the execution quantile; `ovPred` the
+ * overlap predicted at the attack point. Gives p', the overlap achieved (tactics.js executionOverlap), the late braking
+ * it takes and whether that is beyond what the attacker can do without locking (lockMetresOf). No draw.
+ */
+const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPred) => {
+  const sim = state._sim;
+  const T = tacticsSpec();
+  const year = sim.rules.year ?? state.year;
+  const block = tacticsBlockOf(year, T);
+  const era = tacticsEraOf(year, T);
+  const cls = sim.ovt.cls;
+  const p = clamp(lineChance * (era ? era.stepScaleFactor : 1) * (T.classes.stepScaleFactor[cls] ?? 1), 0, sim.balance.duel.max);
+  const claimOverlap = claimOverlapOf();
+  const offset = (T.overlapOffset[cls] && T.overlapOffset[cls][block.key]) || 0;
+  const { pPrime, ovAch } = executionOverlap({ p, u, ovPred, claimOverlap, sigma: T.claim.sigma[block.key], offset });
+  const L = sim.side.spec.carLength;
+  const lateM = lateMetresFor(ovAch, sim.gapM[i], L, T);
+  const success = u < pPrime;
+  // A lock only where the move was going to be made: a held attempt brakes where it always did.
+  const lock = success && lateM > lockMetresOf(skillZ(state.cars[i], "braking"), block, zone.brakeM || 0, zone.brakeDrop ?? Infinity, T);
+  return { p, pPrime, ovAch, lateM, lock, success, cls, block, scale: lineChance > 0 ? Math.max(1, p / lineChance) : 1 };
+};
+
+/**
+ * OVT-1 (§5.12): the shape of the touch an attempt may end in (tactics.js contactShape), from what the attack point
+ * knows - the overlap the attacker will have (achieved with the two stages, else predicted), its side, the lane left
+ * beside the defender at the braking point (lateral.js roomAt), the corner's kind, a clear owner and team-mates - kept
+ * on the attacker for the severity of that touch (shapedOutcome). No draw.
+ */
+const attemptShape = (state, i, ahead, zone, side, two, overlap) => {
+  const sim = state._sim;
+  const G = sim.side;
+  const W = G.spec.carWidth;
+  const ov = two ? two.ovAch : overlap;
+  const at = sim.P[ahead];
+  const spare = side * roomAt(G, at, side) - (side * sim.lat[ahead] + G.spec.separation);
+  const laneWidths = (spare + W) / W;
+  const mirror = tacticsSpec().claim.mirrorShare;
+  const owner = ov >= 1 - mirror ? 1 : ov < 0 ? -1 : 0;
+  const h = contactShape({
+    phase: side === zone.sign ? "entry" : "exit",
+    overlap: ov,
+    inside: side === zone.sign,
+    laneWidths,
+    kind: zone.kind,
+    owner,
+    teammates: state.cars[i].teamId === state.cars[ahead].teamId,
+  });
+  sim.tac.contactH[i] = h;
+  return h;
+};
+
+/**
+ * OVT-1 (§5.12): the touch's outcome with its share of retirements moved by the shape of the claim it came from:
+ * r' = clamp(r·h/norm.severity), the duel stream's outcome kept and moved up or down only by draws of the tactics
+ * stream (RNF-05): a retirement becomes damage with probability 1 − r'/r, damage a retirement with (r' − r)/(1 − r).
+ */
+const shapedOutcome = (state, a, outcome) => {
+  const sim = state._sim;
+  const r = contactRetireShare();
+  const norm = contactNormOf(tacticsBlockOf(sim.rules.year ?? state.year)).severity;
+  const target = clamp((r * sim.tac.contactH[a]) / (norm || 1), 0, 0.95);
+  sim.tac.contactH[a] = 1;
+  const tactics = sim.streams.tactics;
+  if (outcome.kind === "retire" && target < r) {
+    if (tactics.next() < 1 - target / r) {
+      for (let k = 0; k < 8; k += 1) {
+        const other = contactOutcome(tactics);
+        if (other.kind !== "retire") return other;
+      }
+      return { kind: "loss", loss: REL_LOSS_FALLBACK };
+    }
+  } else if (outcome.kind !== "retire" && target > r && r < 1) {
+    if (tactics.next() < (target - r) / (1 - r)) return { kind: "retire" };
+  }
+  return outcome;
+};
+// The time lost when eight draws in a row gave a retirement (never in practice): the middle of contact.lossSeconds.
+const REL_LOSS_FALLBACK = 2;
+
+/** OVT-1 (§5.5): keep the claim of attacker `a` on `b` until the apex of zone `z` (defenceExitStep), with its log row. */
+const registerClaim = (sim, a, b, z, side, two, logged) => {
+  const tac = sim.tac;
+  const zone = sim.tables.attacks[z];
+  tac.ckOther[a] = b;
+  tac.ckStage[a] = 1;
+  tac.ckApexTau[a] = Number.isFinite(zone.apexTau) ? zone.apexTau : zone.exitTau;
+  tac.ckExitTau[a] = zone.exitTau;
+  tac.ckSign[a] = zone.sign || 1;
+  tac.ckSide[a] = side;
+  tac.ckCorner[a] = zone.corner || 0;
+  tac.ckZone[a] = z;
+  tac.ckAch[a] = two.ovAch;
+  tac.ckLock[a] = two.lock ? 1 : 0;
+  tac.ckEntry[a] = logged;
+};
+
+/**
+ * OVT-1 (OVERTAKE-AI §5.5 step 2; RF-SIM-01, RF-SIM-07): the speed of attacker `i` this step while its claim runs to the
+ * apex - the defender's speed plus what closes the centre gap to (ovAch − 1) car lengths by the apex, never slower than
+ * its own speed, at most claim.maxEdge faster under braking and in the corner (the late braking) and race-sim.json
+ * duel.straight.attackerBoost on the straight. Returns the step's new multiplier (no draw). The real geometry at the
+ * apex, not this target, decides the corner: the boxes (lateral.js gateBoxes), the defender's own speed and a third
+ * car may leave the attacker short.
+ */
+export const claimMult = (sim, i, tau0, rate, mult) => {
+  const tac = sim.tac;
+  const b = tac.ckOther[i];
+  if (b < 0 || !sim.active[b] || sim.inPit[b] !== 0) return mult;
+  const { tables, dt } = sim;
+  const len = tables.length;
+  const vNat = ((dAt(tables, tau0 + rate * mult * dt) - dAt(tables, tau0)) * len) / dt;
+  if (!(vNat > 0)) return mult;
+  const L = sim.side.spec.carLength;
+  const vb = sim.v[b] > 0 ? sim.v[b] : vNat;
+  const d = wrapHalf(sim.P0[i] - sim.P[b]) * len;
+  const target = (Math.min(tac.ckAch[i], tacticsSpec().claim.maxOverlap) - 1) * L;
+  const tLeft = fracOf(tac.ckApexTau[i] - fracOf(tau0)) * sim.budget[i];
+  if (tLeft > sim.budget[i] / 2) return mult;
+  const want = vb + (target - d) / Math.max(dt, tLeft);
+  const cell = Math.min(tables.M - 1, (fracOf(tau0) * tables.M) | 0);
+  const braking = tables.cls[cell] === 1;
+  const late = braking || tables.corner[Math.min(tables.M - 1, (fracOf(sim.P0[i]) * tables.M) | 0)] === 1;
+  let most = vNat * (1 + (late ? tacticsSpec().claim.maxEdge : sim.balance.duel.straight.attackerBoost));
+  // Braking later is holding the speed longer, never gaining any: under braking at most the last step's speed.
+  if (braking && sim.v[i] > 0) most = Math.min(most, Math.max(vNat, sim.v[i]));
+  const v = Math.min(most, Math.max(vNat, want));
+  return mult * (v / vNat);
+};
+
+/** OVT-1: log claim `a`'s row with how the road settled it, and forget the claim. */
+const finishClaim = (state, a, extra) => {
+  const tac = state._sim.tac;
+  const entry = tac.ckEntry[a];
+  if (entry) logDuel(state, { ...entry, ...extra });
+  tac.ckEntry[a] = null;
+  tac.ckStage[a] = 0;
+  tac.ckOther[a] = -1;
+};
+
+/**
+ * OVT-1 (§5.5, §5.6): a squeeze left for the exit by the attempt's roll belonged to the corner's winner the execution
+ * predicted; judged otherwise on the road (lost, or side by side) it is dropped, and so is the mark on the log row.
+ */
+const dropSqueeze = (sim, a) => {
+  if (sim.claimKind && sim.claimKind[a] === CLAIM.SQUEEZE) {
+    sim.claimTau[a] = -1;
+    sim.claimKind[a] = CLAIM.NONE;
+    sim.claimOther[a] = -1;
+    sim.claimVictim[a] = -1;
+  }
+  const entry = sim.tac.ckEntry[a];
+  if (entry && entry.squeeze) {
+    const { squeeze, ...rest } = entry; // eslint-disable-line no-unused-vars
+    sim.tac.ckEntry[a] = rest;
+  }
+};
+
+/** OVT-1 (§5.5): the attacker `a` lost the corner on the road - its pass is not made, the defender keeps the corner. */
+const loseClaim = (state, a, b) => {
+  const sim = state._sim;
+  const tac = sim.tac;
+  dropSqueeze(sim, a);
+  const zone = sim.tables.attacks[tac.ckZone[a]];
+  const costs = tacticsSpec().costs;
+  if (sim.passPending) sim.passPending[a] = null;
+  if (sim.rePassUntil) sim.rePassUntil[b * sim.n + a] = 0;
+  if (sim.switchTarget[b] === a) sim.switchTarget[b] = -1;
+  holdCorner(state, a, b, zone, tac.ckSide[a], false, true, styleOf(sim.balance, state.cars[b]));
+  heldAttempt(state, a, b);
+  if (switchbackLeft(sim, a, b)) {
+    sim.switchTarget[a] = b;
+    sim.switchTau[a] = zone.exitTau;
+    sim.switchCorner[a] = zone.corner;
+  }
+  // A14 after the braking point, and the lock of a dive past its limit (costs.dive).
+  tac.tcDelay[a] += costs.abort.afterBrakeSec + (tac.ckLock[a] ? costs.dive.lockSec : 0);
+};
+
+/**
+ * OVT-1 (§5.6): `a` and `b` go on side by side from the corner `corner` they have just reached the apex of, each on
+ * its side; that corner is the fight's first (its costs paid now, settled at its exit or a later one).
+ */
+const enterSbs = (state, a, b, apex) => {
+  const sim = state._sim;
+  const tac = sim.tac;
+  const T = tacticsSpec();
+  dropSqueeze(sim, a);
+  if (sim.passPending) sim.passPending[a] = null;
+  if (sim.rePassUntil) sim.rePassUntil[b * sim.n + a] = 0;
+  if (sim.switchTarget[a] === b) sim.switchTarget[a] = -1;
+  if (sim.switchTarget[b] === a) sim.switchTarget[b] = -1;
+  if (sim.duelLive && sim.duelLive[b]) closeLive(sim, b);
+  sim.duelRole[a] = ROLE.SIDE_BY_SIDE;
+  sim.duelRole[b] = ROLE.SIDE_BY_SIDE;
+  sim.duelOther[a] = b;
+  sim.duelOther[b] = a;
+  sim.duelMult[a] = 0;
+  sim.duelMult[b] = 0;
+  sim.duelUntil[a] = sim.clock + T.sbs.maxSec;
+  sim.duelUntil[b] = sim.duelUntil[a];
+  if (sim.duelLive) sim.duelLive[a] = 1;
+  const s = Math.sign(sim.lat[a] - sim.lat[b]) || tac.ckSide[a] || 1;
+  const half = sim.side.spec.separation / 2;
+  sim.latTarget[a] = s * half;
+  sim.latTarget[b] = -s * half;
+  sim.latState[a] = LANE.SIDE_BY_SIDE;
+  sim.latState[b] = LANE.SIDE_BY_SIDE;
+  tac.sbsOther[a] = b;
+  tac.sbsCorners[a] = 1;
+  // The claimed corner names the fight in the log and the pass; the last apex settles it (sbsLast).
+  tac.sbsCorner[a] = tac.ckStage[a] ? tac.ckCorner[a] : apex.corner;
+  tac.sbsLast[a] = apex.corner;
+  tac.sbsExitTau[a] = apex.exitTau;
+  tac.sbsStraight[a] = apex.straightAfterM;
+  tac.sbsSince[a] = sim.clock;
+  // This corner's costs (§5.7): the inside one's exit, the outside one's distance and the inside one's apex.
+  const C = T.costs.sideBySide;
+  const inner = s === apex.sign ? a : b;
+  const outer = inner === a ? b : a;
+  const L = sim.side.spec.carLength;
+  const behind = (wrapHalf(sim.P[inner] - sim.P[outer]) * sim.tables.length) / L > T.sbs.pushedBehindLengths;
+  tac.tcDelay[inner] += C.insideSec;
+  tac.tcDelay[outer] += (behind ? C.pushedSec : C.outsideSec) + (T.sbs.apexGainLengths * L) / Math.max(10, sim.v[inner] || 0);
+};
+
+/** OVT-1 (§5.6): SIDE_BY_SIDE ends without a change of place (a pit stop, an error, a neutralisation). */
+const endSbs = (state, a, b) => {
+  const sim = state._sim;
+  sim.tac.sbsOther[a] = -1;
+  if (sim.duelOther[a] === b && sim.duelRole[a] === ROLE.SIDE_BY_SIDE) endDuel(sim, a);
+  if (b >= 0 && sim.duelOther[b] === a && sim.duelRole[b] === ROLE.SIDE_BY_SIDE) endDuel(sim, b);
+  if (b >= 0) logDuel(state, { t: round(sim.clock), lap: sim.laps[a] + 1, corner: sim.tac.sbsCorner[a] || null, attacker: state.cars[a].id, defender: state.cars[b].id, outcome: "side-by-side-off", sbsCorners: sim.tac.sbsCorners[a] });
+};
+
+/**
+ * OVT-1 (§5.6): SIDE_BY_SIDE settled with `front` ahead. The attacker `a` in front: a pass, told when it is made on the
+ * road (passTellStep) with its confirmedAt at the next timing line; the defender in front: it keeps the place and the
+ * attacker drops in behind (a held attempt). Draws nothing.
+ */
+const resolveSbs = (state, a, b, front) => {
+  const sim = state._sim;
+  const tac = sim.tac;
+  const corner = tac.sbsCorner[a] || null;
+  const corners = tac.sbsCorners[a];
+  tac.sbsOther[a] = -1;
+  const apex = (sim.tables.apexes || []).find((row) => row.corner === tac.sbsLast[a]) || { sign: 1, exitTau: fracOf(sim.tau[a]) };
+  const side = Math.sign(sim.lat[a] - sim.lat[b]) || 1;
+  const row = { t: round(sim.clock), lap: sim.laps[a] + 1, corner, attacker: state.cars[a].id, defender: state.cars[b].id, sbsCorners: corners };
+  if (front === a) {
+    sim.duelRole[a] = ROLE.NONE;
+    sim.duelRole[b] = ROLE.NONE;
+    if (sim.duelLive) sim.duelLive[a] = 0;
+    startPass(state, a, b, side, { corner, duel: true, alongside: true, inside: apex.sign, exitTau: fracOf(sim.tau[a]) });
+    logDuel(state, { ...row, outcome: "pass", sbs: true });
+  } else {
+    holdCorner(state, a, b, { sign: apex.sign, corner }, side, false, true, styleOf(sim.balance, state.cars[b]));
+    heldAttempt(state, a, b);
+    if (sim.duelLive) sim.duelLive[a] = 1;
+    logDuel(state, { ...row, outcome: "defended", sbs: true });
+  }
+};
+
+const SBS_OPS = { ROLE_SBS: ROLE.SIDE_BY_SIDE, endSbs, resolveSbs };
+
+/** OVT-1 (§5.5 step 3): claim `a` reaches its corner's apex - who owns it on the road decides. */
+const apexCheck = (state, a, b) => {
+  const sim = state._sim;
+  const tac = sim.tac;
+  const claimOverlap = claimOverlapOf();
+  const geo = claimOwner(sim, a, b, tac.ckSign[a], claimOverlap);
+  const lock = tac.ckLock[a] === 1;
+  // A lock: the attacker runs past the apex wide - the defender keeps the corner.
+  const owner = lock ? -1 : geo.owner;
+  const role = sim.duelRole[a];
+  const pair = sim.duelOther[a] === b && sim.duelOther[b] === a;
+  const sbsOn = sim.ovt.sideBySide;
+  const apex = (sim.tables.apexes || []).find((row) => row.corner === tac.ckCorner[a]) || { corner: tac.ckCorner[a], sign: tac.ckSign[a], exitTau: tac.ckExitTau[a], straightAfterM: 0 };
+  const extra = { owner, ovApex: r3(geo.ov), inside: geo.inside, tApex: r3(sim.clock) };
+  if (role === ROLE.PASSING && pair) {
+    if (owner === 1 || (owner === 0 && !sbsOn)) {
+      // The corner is the attacker's: the pass goes on with its edges (startPass).
+      const d = sim.balance.duel;
+      sim.duelMult[a] = d.passBoost;
+      sim.duelMult[b] = -(d.passDefenderLoss + styleOf(sim.balance, state.cars[b]).defenderLoss);
+      const entry = tac.ckEntry[a];
+      if (entry) logDuel(state, { ...entry, ...extra, outcome: "pass" });
+      tac.ckEntry[a] = null;
+      tac.ckStage[a] = 2;
+      return;
+    }
+    if (owner === 0) {
+      enterSbs(state, a, b, apex);
+      finishClaim(state, a, { ...extra, outcome: "side-by-side" });
+      return;
+    }
+    loseClaim(state, a, b);
+    finishClaim(state, a, { ...extra, outcome: "defended", claimLost: true });
+    return;
+  }
+  // Held by the execution but alongside all the same at the apex with nobody owning the corner: side by side.
+  const entry = tac.ckEntry[a];
+  const held = entry && entry.outcome === "defended";
+  const free = (role === ROLE.LOST && pair) || role === ROLE.NONE;
+  const freeB = sim.duelRole[b] === ROLE.NONE || (sim.duelRole[b] === ROLE.HELD && sim.duelOther[b] === a);
+  if (sbsOn && held && free && freeB && owner === 0 && tac.sbsOther[b] < 0) {
+    if (role === ROLE.NONE) {
+      sim.duelOther[a] = b;
+      sim.duelOther[b] = a;
+    }
+    enterSbs(state, a, b, apex);
+    finishClaim(state, a, { ...extra, outcome: "side-by-side" });
+    return;
+  }
+  // Settled before the apex (a pass already made, an error, the duel broken off): the row says what the road did.
+  finishClaim(state, a, entry && entry.outcome === "pass" && owner !== 1 ? { ...extra, outcome: "unfinished" } : extra);
+};
+
+/** OVT-1 (§5.5 step 3): a pass is only made if, at the corner's exit, the attacker is still ≥ claimOverlap alongside. */
+const exitCheck = (state, a, b) => {
+  const sim = state._sim;
+  const tac = sim.tac;
+  tac.ckStage[a] = 0;
+  tac.ckOther[a] = -1;
+  const ov = 1 + (wrapHalf(sim.P[a] - sim.P[b]) * sim.tables.length) / sim.side.spec.carLength;
+  if (ov >= claimOverlapOf() || !(sim.passPending && sim.passPending[a]) || sim.passPending[a].b !== b) return;
+  // Dropped back on the exit (a lift, an error): the pass is not made; the defender kept the corner after all.
+  sim.passPending[a] = null;
+  if (sim.duelOther[a] === b) endDuel(sim, a);
+  if (sim.rePassUntil) sim.rePassUntil[b * sim.n + a] = 0;
+  logDuel(state, { t: round(sim.clock), lap: sim.laps[a] + 1, corner: tac.ckCorner[a] || null, attacker: state.cars[a].id, defender: state.cars[b].id, outcome: "unfinished", exitOverlap: r3(ov) });
+};
+
+/**
+ * OVT-1 (OVERTAKE-AI §5.4 order, §5.5, §5.6; RF-SIM-07, RF-SIM-15), every step after settleDuels and before the passes
+ * are told: the claims that reach their apex or exit this step are judged on the road (claimOwner), and the
+ * SIDE_BY_SIDE fights go on (tactics.js sideBySideStep). Draws nothing; reads nothing the narration alone writes.
+ */
+export const defenceExitStep = (state) => {
+  const sim = state._sim;
+  if (!sim.ovt || !sim.ovt.twoStage) return;
+  const tac = sim.tac;
+  for (let a = 0; a < sim.n; a += 1) {
+    const stage = tac.ckStage[a];
+    if (!stage) continue;
+    tac.calls += 1;
+    const b = tac.ckOther[a];
+    if (b < 0 || !sim.active[a] || !sim.active[b] || sim.inPit[a] !== 0 || sim.inPit[b] !== 0 || state.safetyCar || sim.red) {
+      if (stage === 1) finishClaim(state, a, { void: true });
+      else {
+        tac.ckStage[a] = 0;
+        tac.ckOther[a] = -1;
+      }
+      continue;
+    }
+    const at = stage === 1 ? tac.ckApexTau[a] : tac.ckExitTau[a];
+    const from = fracOf(sim.tau0[a]);
+    const to = fracOf(sim.tau[a]);
+    if (!(to >= from ? at > from && at <= to : at > from || at <= to)) continue;
+    if (stage === 1) apexCheck(state, a, b);
+    else exitCheck(state, a, b);
+  }
+  if (sim.ovt.sideBySide) sideBySideStep(state, SBS_OPS);
+};
+
 /**
  * Car `i` has reached the exit of a corner it lost: a switchback on `target` if it is
  * still close enough.
@@ -1393,7 +1809,7 @@ export const trySwitchback = (state, i, target, gapMetres) => {
   sim.switchTarget[i] = -1;
   // RF-SIM-10: no switchback under a local yellow either.
   if (sim.yellows.length && sim.yellows.some((flag) => flag.corner === corner)) return;
-  if (target < 0 || gapMetres > sb.gapMetres || sim.duelRole[target] === ROLE.PASSING || sim.duelRole[target] === ROLE.YIELDING) return;
+  if (target < 0 || gapMetres > sb.gapMetres || sim.duelRole[target] === ROLE.PASSING || sim.duelRole[target] === ROLE.YIELDING || sim.duelRole[target] === ROLE.SIDE_BY_SIDE) return;
   // SIM-8: one of the fight's switchbacks used (race-physics.json duel.geometry.switchback.attemptsPerFight).
   if (sim.pairSwitch) sim.pairSwitch[i * sim.n + target] += 1;
   const me = state.cars[i];

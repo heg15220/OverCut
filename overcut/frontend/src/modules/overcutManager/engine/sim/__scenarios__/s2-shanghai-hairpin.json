@@ -1,0 +1,18 @@
+{
+  "$comment": "OVERTAKE-AI §7.1 S2 (OVT-1, parte geométrica; RF-SIM-07, RF-SIM-15): horquilla al final de la recta larga de Shanghái 2018 (v2-16: Ricciardo con gomas nuevas). El atacante sale 0,35 s detrás del líder antes de la frenada, 0,8 s/vuelta más rápido con neumático nuevo. Criterio: de los intentos juzgados en el vértice de la horquilla, los que llegan con menos de claimOverlap de solape nunca son pase (el defensor conserva la curva); de los pases, la mayoría por dentro. Los lunges desde más de 1,5 largos con tyreΔ ≥ 0,8 son de OVT-3.",
+  "id": "S2",
+  "catalogue": "v2-16",
+  "package": "OVT-1",
+  "setup": {
+    "year": 2018,
+    "circuit": "shanghai",
+    "seed": "s2",
+    "lap": 3,
+    "at": 0.62,
+    "laps": 2,
+    "cars": [
+      {},
+      {"gapSec": 0.35, "expectedDelta": -0.8, "tyreAge": 0}
+    ]
+  }
+}

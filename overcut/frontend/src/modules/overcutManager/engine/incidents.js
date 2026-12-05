@@ -150,6 +150,9 @@ const OUTCOME_TOTAL = OUTCOMES.reduce((sum, [, weight]) => sum + weight, 0);
  * retire | suspension | puncture | wing | loss; loss in seconds now, wing in s/lap until
  * changed, limp the share of a lap a puncture costs.
  */
+/** OVT-1 (OVERTAKE-AI §5.12; RF-SIM-09): the share of touches that end the race (race-reliability.json contact.outcomes). */
+export const contactRetireShare = () => (REL.contact.outcomes.retire || 0) / OUTCOME_TOTAL;
+
 export const contactOutcome = (stream) => {
   const c = REL.contact;
   let roll = stream.next() * OUTCOME_TOTAL;

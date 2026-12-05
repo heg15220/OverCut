@@ -36,12 +36,17 @@
 
 import physicsData from "../../data/balance/race-physics.json";
 import { lineAt, positionAt, trackDataFor } from "../trackData";
+import { carFor, muAt } from "./physics";
 
 export const LATERAL = physicsData.lateral;
 
 /** WP4 (SIM-FISICA §3.1): what each car is doing sideways, for the view (snapshot.lane). */
-export const LANE = { RACING: 0, ATTACK_IN: 1, ATTACK_OUT: 2, DEFEND: 3, ALONGSIDE: 4, YIELD: 5, WIDE: 6, PIT: 7, PIT_EXIT: 8 };
-export const LANE_NAMES = ["racing", "attack-inside", "attack-outside", "defend", "alongside", "yield", "wide", "pit", "pit-exit"];
+/**
+ * OVT-1 (OVERTAKE-AI §5.4, §5.6): the manoeuvre lanes FEINT, COVER and CUTBACK (filled by OVT-2/3) and SIDE_BY_SIDE (a fight
+ * from corner to corner), appended so the older codes keep their numbers (snapshot.lane, the view).
+ */
+export const LANE = { RACING: 0, ATTACK_IN: 1, ATTACK_OUT: 2, DEFEND: 3, ALONGSIDE: 4, YIELD: 5, WIDE: 6, PIT: 7, PIT_EXIT: 8, FEINT: 9, COVER: 10, CUTBACK: 11, SIDE_BY_SIDE: 12 };
+export const LANE_NAMES = ["racing", "attack-inside", "attack-outside", "defend", "alongside", "yield", "wide", "pit", "pit-exit", "feint", "cover", "cutback", "side-by-side"];
 
 const frac = (value) => value - Math.floor(value);
 
@@ -453,7 +458,11 @@ export const alongsideStep = (sim, ROLE) => {
     const roleI = sim.duelRole[i];
     const roleJ = sim.duelRole[j];
     let loser;
-    if (roleI === ROLE.YIELDING || roleI === ROLE.LOST) loser = i;
+    // OVT-1 (OVERTAKE-AI §5.5, §5.6; FIA Driving Standards Guidelines): side by side with nobody owning the corner yet (a
+    // claim before its apex, SIDE_BY_SIDE), the car on the inside has the priority at the apex: the outside one gives way.
+    const open = sim.duelOther[i] === j && (roleI === ROLE.SIDE_BY_SIDE || (sim.tac && sim.tac.ckStage && ((sim.tac.ckStage[i] === 1 && sim.tac.ckOther[i] === j) || (sim.tac.ckStage[j] === 1 && sim.tac.ckOther[j] === i))));
+    if (open && ROLE.SIDE_BY_SIDE !== undefined) loser = Math.sign(sim.lat[i] - sim.lat[j]) === (sim.signBin[Math.min(sim.tables.M - 1, (frac(at) * sim.tables.M) | 0)] || 1) ? j : i;
+    else if (roleI === ROLE.YIELDING || roleI === ROLE.LOST) loser = i;
     else if (roleJ === ROLE.YIELDING || roleJ === ROLE.LOST || (roleI === ROLE.PASSING && sim.duelOther[i] === j)) loser = j;
     // Out of a duel nobody can take the place (a pass is only ever a duel's): the car behind falls in behind,
     // whichever side it is on - if it is on the outside this is the outside car giving way at the turn-in.
@@ -569,10 +578,68 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
   }
 };
 
+/**
+ * OVT-1 (OVERTAKE-AI §5.4; RF-SIM-07, RF-3D-04): the sideways limits of the manoeuvres (race-physics.json lateral.tactics)
+ * for a race of `year` at `layoutRef` on `tables`: per time-share bin, the lateral acceleration the era's car has left in
+ * a corner, aGrip·√(1 − (aCorner/aGrip)²) with aGrip = μ(v)·(g + ½ρ·ClA·v²/m) (physics.js, the era's car) and
+ * aCorner = v²·κ on the trace (tables.vRef, tables.kappaBin); Infinity without a trace. Per car, the rate it may move at
+ * this step (`rate`, for the solver's room). Built once per race (RNF-01).
+ */
+export const maneuverSetup = (G, tables, year, layoutRef, n, data = LATERAL) => {
+  const car = carFor({ year, layoutRef });
+  const q = (0.5 * car.rho * car.ClA) / car.mass;
+  const M = tables.M;
+  const gripBin = new Float64Array(M);
+  for (let j = 0; j < M; j += 1) {
+    const v = tables.vRef ? tables.vRef[j] : 0;
+    if (!(v > 0)) {
+      gripBin[j] = Infinity;
+      continue;
+    }
+    const aGrip = muAt(car, v) * (car.g + q * v * v);
+    const used = (v * v * (tables.kappaBin ? tables.kappaBin[j] : 0)) / aGrip;
+    gripBin[j] = used >= 1 ? 0 : aGrip * Math.sqrt(1 - used * used);
+  }
+  return { ...data.tactics, gripBin, M, rate: new Float64Array(n).fill(data.maxRate) };
+};
+
+/** OVT-1 (§5.4): the manoeuvre limits of car `i`'s lane (lateral.tactics), or null for the ordinary movement. */
+const maneuverOf = (sim, i) => {
+  const lim = sim.side.maneuver;
+  switch (sim.latState[i]) {
+    case LANE.ATTACK_IN:
+    case LANE.ATTACK_OUT:
+    case LANE.ALONGSIDE:
+      return lim.pullOut;
+    case LANE.DEFEND:
+    case LANE.COVER:
+    case LANE.SIDE_BY_SIDE:
+      return lim.cover;
+    case LANE.FEINT:
+      return lim.feint;
+    case LANE.CUTBACK:
+      return lim.cutback;
+    default:
+      return null;
+  }
+};
+
 /** Rate- and acceleration-limited move toward the target (SIM-FISICA §3.1 `nV`). */
 const steer = (sim, i, dt) => {
   const G = sim.side;
-  const { maxRate, maxAccel } = G.data;
+  let { maxRate, maxAccel } = G.data;
+  // OVT-1 (§5.4): a car in a manoeuvre lane moves at its manoeuvre's limits, in a corner within the grip left (never
+  // slower than the ordinary movement).
+  if (G.maneuver) {
+    // A pass driven on a DRS straight keeps SIM-C2's lane change (VIEW-09: a car's width in 0.8-1.8 s) until OVT-3's A1.
+    const lim = sim.spPhase && sim.spPhase[i] !== 0 ? null : maneuverOf(sim, i);
+    if (lim) {
+      const grip = G.maneuver.gripBin[Math.min(G.maneuver.M - 1, (frac(sim.tau[i]) * G.maneuver.M) | 0)];
+      maxAccel = Math.max(maxAccel, Math.min(lim.maxAccel, grip));
+      maxRate = Math.max(maxRate, lim.maxRate);
+    }
+    G.maneuver.rate[i] = maxRate;
+  }
   const diff = G.target[i] - sim.lat[i];
   const dist = Math.abs(diff);
   const want = dist < 1e-9 ? 0 : Math.sign(diff) * Math.min(maxRate, Math.sqrt(2 * maxAccel * dist));
@@ -671,7 +738,9 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
   let extra = 0;
   const room = (i, delta) => {
     const k = cellOf(G, sim.P[i]);
-    const most = prev[i] + (delta > 0 ? budget + extra : -budget - extra);
+    // OVT-1 (§5.4): a car in a manoeuvre moves apart at its own rate.
+    const own = G.maneuver ? G.maneuver.rate[i] * dt : budget;
+    const most = prev[i] + (delta > 0 ? own + extra : -own - extra);
     const bound = delta > 0 ? Math.min(G.hi[k], most) : Math.max(G.lo[k], most);
     return delta > 0 ? Math.max(0, bound - lat[i]) : Math.min(0, bound - lat[i]);
   };

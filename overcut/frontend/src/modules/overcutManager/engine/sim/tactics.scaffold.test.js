@@ -73,12 +73,13 @@ describe("OVT-0 (a) datos duel.tactics con esquema; claves racecraft muertas fue
     expect(raceSimSchema.properties.duel.properties).not.toHaveProperty("racecraft");
   });
 
-  it("ships every feature flag off, so no tactic runs yet", () => {
+  it("ships OVT-1's flags on and the rest off (OVERTAKE-AI §4.5: each package turns its own on at the end)", () => {
     expect(Object.keys(spec.features).sort()).toEqual(
       ["attackPlanner", "contactShape", "defender", "energyDefend", "maneuverLateral", "opportunist", "repass", "riskChoice", "sideBySide", "twoStage", "wakeBySide", "wakeThermal", "wetLine"].sort(),
     );
-    Object.values(spec.features).forEach((on) => expect(on).toBe(false));
-    expect(anyFeatureOn()).toBe(false);
+    const OVT1 = ["wakeBySide", "twoStage", "sideBySide", "maneuverLateral", "contactShape"];
+    Object.entries(spec.features).forEach(([key, on]) => expect([key, on]).toEqual([key, OVT1.includes(key)]));
+    expect(anyFeatureOn()).toBe(true);
     expect(featureOn("defender")).toBe(false);
     expect(featureOn("unknown")).toBe(false);
   });
@@ -193,18 +194,20 @@ describe("OVT-0 (b) S0 arnés de escenarios: determinista y fiel a la carrera co
   });
 
   it("restores the flags it overrides for a scenario", () => {
-    runScenario({ ...s0.setup, features: { defender: true, wakeBySide: true } }, context);
-    expect(anyFeatureOn()).toBe(false);
+    const before = JSON.stringify(spec.features);
+    runScenario({ ...s0.setup, features: { defender: true, wakeBySide: false } }, context);
+    expect(JSON.stringify(spec.features)).toBe(before);
   });
 });
 
 describe("OVT-0 (c) banderas apagadas: carreras por pasos idénticas byte a byte a las de antes del paquete (RF-SIM-15, RNF-05, SRS 4.2)", () => {
   RACES.forEach(({ key, year, circuit, seed }) => {
-    it(`${key}`, () => {
+    // OVT-1 ships its flags on: the races are built with every flag off, as the hashes were written.
+    it(`${key}`, () => withFlags(false, () => {
       const state = stepRaceOf({ year, circuit, seed });
       runStepToFinish(state);
       expect(sha(JSON.stringify(toRaceState(state)))).toBe(hashes[key]);
-    });
+    }));
   });
 });
 
@@ -226,7 +229,7 @@ describe("OVT-0 (d) narración on/off idéntica, también con las banderas encen
     expect(raceOnly(quiet)).toBe(raceOnly(told));
   };
 
-  it("flags off", () => both("ovt0-tell"));
+  it("flags off", () => withFlags(false, () => both("ovt0-tell")));
   it("flags on (the lateral ring written every step)", () => withFlags(true, () => both("ovt0-tell-on")));
 });
 

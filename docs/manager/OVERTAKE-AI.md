@@ -607,7 +607,7 @@ en §10 y commit que cite los requisitos.
 | Paquete | Estado | Notas |
 |---|---|---|
 | OVT-0 | Hecho (05/12/2026) | `engine/sim/tactics.js` (`TACTIC`, `DEF_STATE`, `tacticsSetup`, `latRingPush`, `latAgo`, `featureOn`, `tacticsEraOf`), flujo `${seed}::step::tactics` en `stepRace.js` (último de `sim.streams`; `sim.tac`; `latRingPush` solo con alguna bandera), `race-physics.json duel.tactics` (`features` 13 banderas a `false`, `eras` 1976-1993 / 1994-2001 / 2002-2008 / 2009 / 2010 / 2011 / 2012-2016 / 2017-2021 / 2022-2025 / 2026, `defence.reactSecMax` 0,6) con esquema; borradas `race-sim.json duel.racecraft` y `duel.switchback.racecraft`; `engine/sim/scenarioKit.js` + `__scenarios__/s0-harness.json`; `tactics.scaffold.test.js` (hash de 5 carreras completas escrito en `44dfb34c` antes de tocar nada, `__fixtures__/stepRace.tactics-off.hash.json`; narración on/off con banderas apagadas y encendidas; 64 semillas de S0 en ≈ 8 s); `scripts/measureOvertakeBaseline.js`. Golden sin regenerar. Catálogo de maniobras: la salida de los agentes no está disponible como texto (solo fotogramas), así que no se versiona `overtake-catalogue.md` |
-| OVT-1 | Pendiente | |
+| OVT-1 | Hecho (05/12/2026) | `engine/sim/trackTables.js` (por zona: `kind`, `apexKmh`, `apexTau`, `brakeDrop`, `brakeM`, `passable`, `straightAfterM`, `next{corner, sign, metres, apexBand, lengthM, lengthSec, pair}`; `apexes` por vuelta; `kappaBin`), `engine/sim/tactics.js` (`executionOverlap`, `claimOwner`, `lateMetresFor`, `lockMetresOf`, `contactShape`, `sideBySideStep`, `circuitClassOf`, `tacticsBlockOf`), `engine/sim/duel.js` (`twoStageOf`, `claimMult`, `defenceExitStep` con el juicio en el vértice y la salida, `SIDE_BY_SIDE` con `ROLE.SIDE_BY_SIDE`, severidad del toque en el flujo tactics), `engine/sim/lateral.js` (`LANE` FEINT/COVER/CUTBACK/SIDE_BY_SIDE, `maneuverSetup` con el agarre que queda en curva, prioridad del de dentro en curva lenta), `engine/sim/stepRace.js` (`airEffect(…, dLat)`, `wakeSideShare`, forma de la era del aire sucio, `tcDelay` como levantada, `ovtSetup`), datos y esquema (§6.1), `scripts/measureOverlap.js`, `tactics.geometry.test.js`, `__scenarios__/s2-shanghai-hairpin.json`. Las cinco banderas a `true`. Cifras en §10.2 |
 | OVT-2 | Pendiente | |
 | OVT-3 | Pendiente | |
 | OVT-4 | Aplazado | Fuera de la v1 |
@@ -632,6 +632,47 @@ Fuente: `node scripts/measureOvertakeBaseline.js` (Baréin 2024, semillas `eq1..
 
 Lectura: el 99,7 % de los pases en curva se conceden hoy sin que el atacante llegue al giro solapado ≥ `claimOverlap`;
 OVT-1 (§5.5) tiene que recalibrar `stepScale` contra esa divergencia.
+
+### 10.2 OVT-1 medido (05/12/2026)
+
+Fuente: `node scripts/measureOverlap.js --races 128 --compare --write` (3 clases × 8 bloques, semillas `ov1..ov128`, en
+Monza, Singapur (Mónaco antes de 2008) y Baréin cuando la temporada los tiene; la clase "power" no tiene circuito en 2026 y
+toma la media del bloque) y las pruebas citadas.
+
+| Medida | Antes (línea base §10.1 / banderas apagadas) | Después (OVT-1) |
+|---|---|---|
+| `success` sin derecho geométrico | 99,7 % de los pases en curva con `alongside = false` | 0 pases con `owner ≠ 1` en el vértice (S2 escenario, 32 semillas; S2 en carrera, 6 carreras de Shanghái 2018) |
+| Pases por carrera con / sin banderas (128 carreras por celda) | 1 | 0,873-1,148 en las 23 celdas (Monza 2005 1,063, 2012 1,069, 2024 1,077; Singapur 2012 1,148, 2024 1,053; Mónaco 2005 1,064; Baréin 2005 0,973, 2012 1,130, 2024 1,042) |
+| Recalibración | `race-sim.json duel.stepScale` 1,55; `eras[].stepScaleFactor` 1 | `stepScale` 1,55 sin tocar; `eras[].stepScaleFactor` 1,158 (1976-93) · 1,536 (1994-2001) · 1,481 (2002-08) · 1,512 (2009-16) · 2,264 (2017-21) · 1,568 (2022-25) · 1,674 (2026); `classes.stepScaleFactor` (nuevo) power 0,932 · street 1,213 · balanced 0,885 |
+| `overlapOffset` (σ = 3 largos) | — | power 0,74-1,37 · street 0,84-1,74 · balanced 0,71-1,52 (logit) |
+| `wake.shareNorm` | — | 0,906-0,931 por bloque |
+| `contact.norm` (chance / severity) | — | 0,55-0,64 / 0,63-0,75 por bloque |
+
+Decisiones de esta tanda (desviaciones de la letra de §5, ninguna contra el SRS):
+
+- **Recta con DRS**: los intentos de STRAIGHT_PASS (SIM-C2) siguen con su tirada y sus fases propias (pullOut, alongside,
+  ahead), que ya son una resolución geométrica en la recta; las dos etapas se aplican a los intentos en curva.
+- **Juicio en el vértice**: `claimOwner` se evalúa sobre las cajas reales cuando el atacante cruza el vértice de la curva
+  reclamada (`zone.apexTau`); a la salida, si ya no conserva `claimOverlap`, el pase no se cuenta (`unfinished`). La
+  fila del registro de duelos del intento se escribe en el vértice con `owner`, `ovApex`, `inside`, `p`, `pPrime`,
+  `ovAch`, `lateM`, `lock` y `cls`.
+- **Factor por clase**: además del factor de era que pide §4.5 hace falta uno por clase de circuito (`classes.stepScaleFactor`):
+  en un urbano la carretera no deja ponerse al lado y la geometría convierte más ejecuciones en defendidas que en un
+  circuito equilibrado. Media geométrica 1 entre las tres clases. Como las ejecuciones ganadas pasan a ser más que los
+  pases, el toque de una ejecución ganada se divide por el factor aplicado (`scale` de `twoStageOf`): los toques por
+  intento siguen siendo los calibrados contra f1db sin tocar `stepCollision`.
+- **Bloqueo**: `lockMetres` es una parte (`share` 0,3) de los metros de frenada de la zona (`brakeM`) más la frenada del
+  piloto, por era; en zonas sin frenada (`brakeDrop` < 40 km/h, curvas rápidas como las de Yeda) no hay bloqueo.
+- **SIDE_BY_SIDE**: los cambios de orden dentro del estado no se cuentan como pases sueltos (el cronometraje no los vería,
+  igual que el `jitter` de `orderWatch.js`); al resolverse, si el atacante va delante es un pase con su evento y su
+  `confirmedAt` en la siguiente línea de tiempo (passTellStep), y si no, un intento defendido.
+- **Forma de la estela por era**: `wake.eras[].shape` solo reparte el aire sucio entre curvas lentas, medias y rápidas
+  (renormalizado por curva); la distancia a la que se apaga queda para otra tanda.
+- **Vista**: revisado `three/Race3D.js` y `components/raceClock.js`: el lateral del modo por pasos se interpola en línea
+  entre instantáneas de cada paso (0,25 s) y el suavizado de 1,6/s solo afecta al rebufo inventado de la repetición del
+  modo rápido; un movimiento de 0,5 s no se recorta y no hace falta cambiar nada.
+- **Constantes literales**: no se ha tocado ninguna línea con literales del duelo (`holdCorner` `carWidth * 0,5` y
+  `passMaxSeconds * 0,5`, `startPass` `attackMetres * 0,4`), así que siguen donde estaban.
 
 ## 11. Respuesta a las revisiones (05/12)
 

@@ -74,20 +74,20 @@ import {
 import { byYear, raceBalance } from "../rules";
 import { calibrationFor, damageOf } from "../incidents";
 import { circuitFor } from "../venue";
-import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimTouchStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, lineRadio, openDuel, passTellStep, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, trySwitchback } from "./duel";
-import { alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, gateBoxes, lateralSetup, rejoin, roomAt, stepLateral } from "./lateral";
+import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimMult, claimTouchStep, defenceExitStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, lineRadio, openDuel, passTellStep, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, trySwitchback } from "./duel";
+import { alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, stepLateral } from "./lateral";
 import { gridSlotOf, positionAt } from "../trackData";
 import { cornerNoiseSigmaOf, profileFactorsOf } from "../drivers/skills";
 import { beginLeaderLap, finishRace, pitDecision, planLap, pushEvent, radioFor, retire, rivalCalls, rollFailure, wetnessAt } from "./lapModel";
 import physicsData from "../../data/balance/race-physics.json";
-import { buildTrackTables, dAt, dirtyAt, inCorner, shapeAt, shapeAtTau, tauAtD } from "./trackTables";
+import { buildTrackTables, dAt, dirtyAt, inCorner, isStreetCircuit, shapeAt, shapeAtTau, tauAtD } from "./trackTables";
 import { PHASE, PHASE_NAMES, PIT_LANE_BALANCE, boxPosition, buildProfile, createLaneState, laneGeometry, limitSpeed, pitExitLineEvents, pitLinesFor, sampleProfile, timeAtS } from "./pitLane";
 import { stageAt, stageInfoAt } from "./pitStop";
 import { WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot } from "../weather";
 import { POWERTRAIN, coastDecel, coastPlan, createDrive, curvatureBins, driveSnapshot, launchAccel, powertrainFor, updateDrive } from "./powertrain";
 import { NO_STEER, steerSnapshotAt, steeringSetup } from "./steering";
 import { aeroSetup, wingsOf } from "./aero";
-import { anyFeatureOn, latRingPush, tacticsSetup } from "./tactics";
+import { anyFeatureOn, circuitClassOf, featureOn, latRingPush, tacticsBlockOf, tacticsSetup } from "./tactics";
 import { ENERGY, cellsFor, energyPlanOf, ersSpecOf, fuelEraOf, fuelFlowOf, lapDeployOf, referenceDeployOf, storeKwAt, traceDriveOf } from "../energy";
 import { SC_BALANCE, neutralAfter, neutralLeader, neutralLine, neutralStep, pitClosedFor, scLimit, scRateCap, scSnapshot, unlapExempt, vscDeltaStep, vscRate, vscSnapshot, weaveOf } from "./safetyCar";
 import { TYRE_THERMAL, heatStep, legacyIndexOf, loadOf, windowFor } from "../tyres/thermal";
@@ -439,8 +439,62 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     // SIM-6: the view's heat starts at the grid's (race.js createRace gridSet).
     syncHeat(state, i);
   });
+  // OVT-1 (OVERTAKE-AI §4.5; RF-SIM-06, RF-SIM-07): the geometry flags of race-physics.json duel.tactics.features, read
+  // once for the race; with all of them off nothing below is set and the race is the one before OVT-1 (RNF-05).
+  sim.ovt = ovtSetup(state, sim, track);
   if (preStart) sim.pre = preStartOf(state, preStart);
   return state;
+};
+
+/**
+ * OVT-1 (OVERTAKE-AI §4.5, §5.4-5.6): the race's OVT-1 switches (null when all are off) and what they need built once:
+ * the circuit class of the overlap offset (`cls`), the wake by side (`sim.wakeSide`: halfWidth, fade, the era block's
+ * shareNorm; `sim.dirtyW`: the dirty-air weights with the era's band shape of wake.eras, renormalised over the
+ * corners so the lap loses the same, RF-SIM-06) and the manoeuvre limits of lateral.js (`sim.side.maneuver`).
+ */
+const ovtSetup = (state, sim, track) => {
+  const flags = {
+    wakeBySide: featureOn("wakeBySide"),
+    twoStage: featureOn("twoStage"),
+    sideBySide: featureOn("sideBySide") && featureOn("twoStage"),
+    maneuverLateral: featureOn("maneuverLateral"),
+    contactShape: featureOn("contactShape"),
+  };
+  if (!flags.wakeBySide && !flags.twoStage && !flags.maneuverLateral && !flags.contactShape) return null;
+  const year = sim.rules.year ?? state.year;
+  const block = tacticsBlockOf(year);
+  const W = physicsData.wake;
+  if (flags.wakeBySide) {
+    sim.wakeSide = { halfWidth: W.halfWidth, fade: W.fade, norm: W.shareNorm[block.key] || 1 };
+    const row = W.eras.find((era) => year >= era.from && year <= era.to) || null;
+    if (row) sim.dirtyW = dirtyWeightsOf(sim.tables, row.shape);
+  }
+  if (flags.maneuverLateral) sim.side.maneuver = maneuverSetup(sim.side, sim.tables, year, track.ref || null, sim.n);
+  return { ...flags, contactShape: flags.contactShape, cls: circuitClassOf(isStreetCircuit(track), state.race && state.race.profile), block };
+};
+
+/**
+ * OVT-1 (OVERTAKE-AI §2, §5.4; RF-SIM-06): the dirty-air weight per time-share bin with an era's band shape (wake.eras
+ * shape × wake.dirtyBand), normalised to mean 1 over the corners' bins as trackTables' dirtyW is: the era moves the loss
+ * between slow and fast corners, never the loss of the lap (race-eras.json dirtyAir, the quick mode's).
+ */
+const dirtyWeightsOf = (tables, shape) => {
+  const M = tables.M;
+  const out = new Float64Array(M);
+  const band = physicsData.wake.dirtyBand;
+  const { slowMaxKmh, fastMinKmh } = physicsData.bands;
+  let sum = 0;
+  let bins = 0;
+  for (let j = 0; j < M; j += 1) {
+    if (!(tables.dirtyW[j] > 0)) continue;
+    const kmh = tables.vRef[j] * 3.6;
+    const key = !tables.traceLap ? "medium" : kmh < slowMaxKmh ? "slow" : kmh > fastMinKmh ? "fast" : "medium";
+    out[j] = band[key] * shape[key];
+    sum += out[j];
+    bins += 1;
+  }
+  for (let j = 0; j < M; j += 1) out[j] = sum > 0 ? (out[j] * bins) / sum : tables.dirtyW[j];
+  return out;
 };
 
 // ------------------------------------------------------------- the start
@@ -1192,14 +1246,27 @@ const measureGaps = (sim) => {
  * corner (dirty air: the era's loss per lap, spent in the corners) or on a straight (the
  * tow: the era's gain per lap, spent on the straights). Zero outside the windows.
  */
-export const airEffect = (sim, budget, gapSec, corner, dev = 0, q = 0) => {
+export const airEffect = (sim, budget, gapSec, corner, dev = 0, q = 0, dLat = undefined) => {
   const { dirtyAir, slipstream } = sim.balance;
   // The share of this car's lap time spent in corners, with its budget spent by band (WP3) and the tyre's share
   // by tyreSens (TYR-1).
   const banded = (1 - dev) * sim.tables.cornerTime + dev * (sim.tables.cornerSens ?? sim.tables.cornerTime);
   const cornerShare = q === 0 ? banded : (1 - q) * banded + q * (sim.tables.cornerTyre ?? banded);
-  if (corner) return gapSec < dirtyAir.windowSec ? -(sim.dirtyLoss * (1 - gapSec / dirtyAir.windowSec)) / budget / cornerShare : 0;
-  return gapSec < slipstream.windowSec ? (sim.slipGain * (1 - gapSec / slipstream.windowSec)) / budget / (1 - cornerShare) : 0;
+  const effect = corner
+    ? gapSec < dirtyAir.windowSec ? -(sim.dirtyLoss * (1 - gapSec / dirtyAir.windowSec)) / budget / cornerShare : 0
+    : gapSec < slipstream.windowSec ? (sim.slipGain * (1 - gapSec / slipstream.windowSec)) / budget / (1 - cornerShare) : 0;
+  // OVT-1 (OVERTAKE-AI §5.4; RF-SIM-06, RF-SIM-08): by side - the tow and the dirty air fade out between wake.halfWidth and
+  // wake.halfWidth + wake.fade of sideways offset to the car ahead, over the era's shareNorm so a follower still loses
+  // rules.dirtyAir a lap (WP5). Without `dLat` (or the flag) the wake is the one before OVT-1.
+  if (dLat === undefined || !sim.wakeSide || effect === 0) return effect;
+  return (effect * wakeSideShare(sim.wakeSide, dLat)) / sim.wakeSide.norm;
+};
+
+/** OVT-1 (§5.4): the share of the wake a car `dLat` metres sideways of the car ahead is in (1 inside halfWidth, 0 past the fade). */
+export const wakeSideShare = (side, dLat) => {
+  const off = (dLat < 0 ? -dLat : dLat) - side.halfWidth;
+  if (off <= 0) return 1;
+  return off >= side.fade ? 0 : 1 - off / side.fade;
 };
 
 /** Advance car `i` one step. */
@@ -1253,7 +1320,9 @@ const advance = (state, i) => {
   } else if (a >= 0 && sim.inPit[i] === 0) {
     const inTurn = inCorner(tables, d0);
     // WP5: in a corner, the era's loss spread by speed band (fast corners lose most).
-    mult += airEffect(sim, sim.budget[i], gapS, inTurn, sim.dev[i], sim.tyreQ[i]) * (inTurn ? dirtyAt(tables, sim.tau[i]) : 1);
+    // OVT-1 (§5.4): with the wake by side, the offset to the car ahead and the era's band shape of the dirty air.
+    if (sim.wakeSide) mult += airEffect(sim, sim.budget[i], gapS, inTurn, sim.dev[i], sim.tyreQ[i], sim.lat[i] - sim.lat[a]) * (inTurn ? sim.dirtyW ? sim.dirtyW[Math.min(tables.M - 1, (frac(sim.tau[i]) * tables.M) | 0)] : dirtyAt(tables, sim.tau[i]) : 1);
+    else mult += airEffect(sim, sim.budget[i], gapS, inTurn, sim.dev[i], sim.tyreQ[i]) * (inTurn ? dirtyAt(tables, sim.tau[i]) : 1);
     if (gapS < balance.traffic.followWindowSec) sim.lapFlags[i] |= 8;
     // RF-SIM-11: the spray of the car ahead, all round the lap (the quick mode adds it to the wake).
     if (sim.sprayH[i] > 0) mult -= sprayLossOf(sim.sprayH[i], gapS) / sim.budget[i];
@@ -1318,6 +1387,13 @@ const advance = (state, i) => {
     mult *= slow;
     sim.squeezeDelay[i] = Math.max(0, sim.squeezeDelay[i] - dt * (1 - slow));
     sim.lapFlags[i] |= 16;
+  } else if (sim.ovt && sim.tac.tcDelay[i] > 0) {
+    // OVT-1 (OVERTAKE-AI §5.7): what a manoeuvre costs (a lock, a claim lost after braking, a corner side by side), paid
+    // as a lift (duel.tactics.costs.liftFactor), never as a draw.
+    const slow = physicsData.duel.tactics.costs.liftFactor;
+    mult *= slow;
+    sim.tac.tcDelay[i] = Math.max(0, sim.tac.tcDelay[i] - dt * (1 - slow));
+    sim.lapFlags[i] |= 16;
   }
   // RF-SIM-05: 2026's overtake mode, by distance - within the era's gap of the car ahead
   // on the same lap, more deployment (the era's overtake row against deploy), more drain.
@@ -1359,6 +1435,8 @@ const advance = (state, i) => {
   mult = shapeDrive(state, i, cell, rate, Math.max(0, mult), sc);
   // SIM-C2 (GS-04): a pass won on a DRS straight is driven there at the closing speed of its phase (duel.js).
   if (!sc && (sim.spPhase[i] === SP.PULL_OUT || sim.spPhase[i] === SP.ALONGSIDE)) mult = straightMult(sim, i, sim.tau[i], rate, mult);
+  // OVT-1 (OVERTAKE-AI §5.5): a claim on its way to the apex is driven to the overlap its execution achieves (duel.js).
+  else if (!sc && sim.ovt && sim.tac.ckStage[i] === 1 && sim.duelRole[i] === ROLE.PASSING) mult = claimMult(sim, i, sim.tau[i], rate, mult);
   const tau0 = sim.tau[i];
   let tau1 = tau0 + rate * mult * dt;
   const laps = sim.laps[i];
@@ -1371,7 +1449,7 @@ const advance = (state, i) => {
   // Nobody drives through the car in front (unless passing it or lapping it).
   if (a >= 0 && sim.inPit[i] === 0) {
     const exempt =
-      (sim.duelOther[i] === a && (sim.duelRole[i] === ROLE.PASSING || sim.duelRole[i] === ROLE.YIELDING)) ||
+      (sim.duelOther[i] === a && (sim.duelRole[i] === ROLE.PASSING || sim.duelRole[i] === ROLE.YIELDING || sim.duelRole[i] === ROLE.SIDE_BY_SIDE)) ||
       (sim.lapDiff[i] < 0 && !sc) ||
       (sim.lapDiff[i] > 0 && !sc && gapM < balance.traffic.minGapMetres) ||
       // SIM-5 (art. 55.13): a lapped car let through passes the cars on the lead lap.
@@ -2535,6 +2613,9 @@ export const stepOnce = (state) => {
   // SIM-C3 (AUD-C11): a touch on the inside is paid where the two meet.
   claimTouchStep(state);
   settleDuels(state);
+  // OVT-1 (OVERTAKE-AI §5.4, §5.5, §5.6): the claims at their apex or exit are judged on the road, SIDE_BY_SIDE goes on -
+  // before the passes are told, so a claim lost there is never told (nothing with every flag off).
+  if (sim.ovt) defenceExitStep(state);
   // SIM-C3 (VIEW-09): the passes made on the road this step are told.
   passTellStep(state);
   raceControl(state);
