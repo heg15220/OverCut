@@ -1,0 +1,1018 @@
+# HUD-PIT — HUD onboard con batería, panel de decisiones, alerones móviles, entrada al pit y parada animada
+
+Fecha: 07/12/2026. Rama de partida: `wp/overtake-ai` (sobre `3d883210`). Fuente: petición del usuario del 07/12/2026
+(texto literal en §0), análisis multiagente del vídeo de F1 Manager 24 en Shanghái ya usado en `F1M24-CHINA.md` (seis
+tramos leídos fotograma a fotograma, §1) y exploración del código en cinco frentes (§2-§6). Complementa a `SRS.md`,
+`SIM-FISICA.md`, `F1M24-GAMEPLAY.md`, `F1M24-CHINA.md` y `OVERTAKE-AI.md`; no los sustituye.
+
+**Rutas.** Relativas a `overcut/frontend/src/modules/overcutManager/` salvo las que empiezan por `overcut/frontend/`,
+`tools/` o `docs/`. Los ficheros marcados con `*` no existen todavía.
+
+**Notación.** V = visto en el vídeo o medido en el código; S = fuente secundaria; NV = valor de diseño sin medir o escrito
+de memoria (entra en datos con `status: "pending"`); M = medido (`status: "measured"`, con `source`). Tiempos de vídeo en
+mm:ss. «Referencia» = F1 Manager 24, solo como fuente de **ideas de información y comportamiento**.
+
+**Regla dura (CLAUDE.md, SRS §7.3).** De F1 Manager 24 se toman solo ideas, comportamiento y estructura de datos: qué
+información se muestra, con qué jerarquía, cuándo aparece y cómo reacciona. **Nunca** sus assets, texturas, iconos,
+fuentes, textos o rótulos exactos, maquetas copiadas al píxel ni código. Todo lo que aquí se describe se dibuja con la
+marca de OverCut: oro/navy/hueso, Archivo y Chivo Mono, esquina `--mn-cut`. Los rótulos de este documento son nuestros.
+
+---
+
+## 0. Petición y alcance
+
+Petición literal del usuario (07/12/2026): *"Mejora drásticamente el HUD y los gráficos de los datos de la cámara
+onboard (y pon una batería que se llena o vacía para el kers y el ERS y el boost y overtake mode). También, haz que en
+época DRS el alerón trasero tenga la animación de abrirse, y en el reglamento 2026 en el modo recta el alerón delantero y
+trasero. El HUD de las tomas de decisiones debes mejorar, hacerlo más claro y conciso y agradable a la vista para el
+usuario, tomando de referencia el comportamiento en el video de la carrera del f1 manager24 para tipo de conducción del
+piloto en cada momento, uso del combustible y la batería, estrategia etc. Finalmente, mira cómo los coches entran por el
+carril de entrada al pit lane correctamente en el circuito y los modelos 3d y animaciones para cambiar de neumáticos en
+una parada en boxes, ESO debe estar en nuestro juego."*
+
+Cinco frentes, cada uno un paquete, más un paquete de contrato común que va primero:
+
+| Paquete | Frente | Requisitos principales |
+|---|---|---|
+| HP-0 | Contrato motor → vista (campos del rastro, modelo de energía compartido) | RF-SIM-01, RF-SIM-05, RF-SIM-12, RF-SIM-15, RNF-02, RNF-05, RNF-07 |
+| HP-1 | Banda onboard rediseñada con batería por era | RF-3D-04, RF-SIM-05, RF-SIM-08, RNF-02, RNF-07, RNF-08, RNF-09, SRS 6.2, criterio 7.2 |
+| HP-2 | Panel de decisiones (tarjeta de piloto) | RF-CMD-01, RF-CMD-02, RF-CMD-03, RF-CMD-04, RF-SIM-13, RNF-07, RNF-08, RNF-09, criterio 7.2 |
+| HP-3 | Alerones móviles (DRS 2011-2025, aero activa 2026) en coches GLB y en sesiones | RF-3D-01, RF-3D-05, RF-3D-06, RF-SIM-08, SRS 6.2 (aero activa 2026), RNF-02, RNF-03, RNF-04, ADR-001 |
+| HP-4 | Entrada al pit por el carril real | RF-SIM-01, RF-SIM-12, RF-SIM-10, RF-3D-03, RF-SIM-15, RNF-05, criterio 7.2 |
+| HP-5 | Mecánicos y cambio de neumáticos sincronizados con las etapas del motor | RF-SIM-12, RF-STF-07, RF-3D-02, RF-3D-04, RF-3D-06, RNF-02, RNF-03, RNF-04, RNF-05, RNF-07, ADR-001 |
+
+Estos mismos IDs van en las cabeceras de los tests y en los mensajes de commit de cada paquete (CLAUDE.md). HP-2 no cita
+RF-WKD-07: la tarjeta es un panel en carrera, no una pantalla post-sesión. HP-4 no cita RF-3D-04 porque no toca
+`pitCameras.js`; si llegara a tocarlo, lo añade. La aero activa de 2026 no tiene RF propio (solo la tabla 6.2): ver la
+enmienda a RF-SIM-08 en §9.3.
+
+Fuera de alcance: cinemáticas de garaje, repeticiones nuevas, pantalla de estrategia a pantalla completa (planes A-F
+editables, RF-SIM-13 completo) y el editor de librea de los mecánicos.
+
+---
+
+## 1. Observaciones de la referencia (solo ideas)
+
+Vídeo: F1 Manager 24, GP de China 2024, 1280×720, un fotograma leído cada 4 s (los tiempos tienen ±4 s). Se describen
+información, jerarquía y comportamiento; ningún rótulo ni aspecto se transcribe.
+
+| Tiempo | Frente | Idea que se toma |
+|---|---|---|
+| 01:16-01:20 | Decisiones | Una tarjeta por piloto en las esquinas inferiores con un **título de estado** de la fase del coche (en garaje, saliendo, vuelta de salida, vuelta lanzada, vuelta de entrada) y una fila de cabecera con posición, color, nombre, cámara y chip DRS |
+| 02:08 | Decisiones | En garaje el cuerpo de la tarjeta se sustituye por dos acciones grandes; una acción no disponible se ve apagada y lo pendiente lleva un punto |
+| 03:44 | Decisiones | Los detalles se abren **hacia arriba** desde la tarjeta, que nunca cambia de sitio |
+| 06:32, 08:40, 10:12 | Onboard | La referencia **no dibuja** velocidad, marcha, pedales ni batería sobre la imagen onboard: solo la pantalla del volante 3D y, en la tarjeta, el chip DRS. La banda de OverCut va más allá (no hay nada que copiar) |
+| 06:32, 08:40 | Onboard | Al pasar a onboard la interfaz adelgaza: las tarjetas se pliegan a su cabecera |
+| 14:08 | Decisiones | Carrera: la tarjeta tiene **tres columnas** (neumático y ritmo · combustible · energía), cada una con un dato clave, un dato de salud y la orden vigente |
+| 14:32 | Batería | La batería pasa de lleno a 80 % en unos 16 s tras la salida y la barra se mueve con el número |
+| 15:04-15:56 | Batería | Dentro de una vuelta la carga oscila ±25 % (baja en rectas, sube en frenadas) |
+| 15:56-16:04 | Decisiones | Pasar el ratón por una columna enseña un gráfico pasivo (desgaste por tandas con la ventana de parada); pulsar abre la lista de órdenes con **dos efectos por opción** (tiempo por vuelta y desgaste) como flechas, y la orden se aplica en el acto |
+| 16:04-16:08 | Decisiones | Cada orden se confirma con una tarjeta de radio sobre la tarjeta del piloto; unos 4 s después responde el piloto |
+| 27:16-27:20 | Decisiones | La ventana de parada aparece como un chip de estado en la cabecera (cerrada / abierta / óptima) con rango de vueltas y compuesto siguiente |
+| 28:16 | Decisiones | Lista de combustible con tres modos y sus efectos en tiempo y consumo por vuelta, con la curva de combustible hasta el final |
+| 32:08-32:40 | Pit (entrada) | El coche frena en la horquilla, se aparta de la trazada **de forma gradual** hacia el lado del pit al final de la última curva y entra en una calle con muros a ambos lados que corre paralela a la pista hasta la recta de meta |
+| 32:08-32:56 | Pit (tiempos) | Desde la línea de entrada: ~2 s en la calle de acceso, ~10 s ya en el pit con limitador, ~17,5 s parado en el box, ~2 s parado, ~22 s sale del box, ~31 s en la línea de salida |
+| 32:08-32:40 | Decisiones | Durante el pit la tarjeta se convierte en un **cronómetro**: tiempo en el pit → tiempo de parada resaltado → al salir, las dos cifras → total, y vuelve la tarjeta normal |
+| 32:24, 37:20 | Parada | Vistos solo desde la cámara delantera: gato delantero ante el morro, un pistolero arrodillado en cada rueda delantera, mecánicos de quitar y poner al lado y uno o dos en cada extremo del alerón delantero; el volante marca N |
+| 35:36 | Parada | La pantalla de opciones de parada desglosa la parada en **ocho pasos** (elevar, aflojar, quitar, poner, apretar, alerón opcional, bajar, soltar) con tiempo y riesgo por paso, y una barra de fatiga del equipo. Nuestro motor ya tiene sus propias etapas (`pitStop.js STAGES`, siete: marks, jackUp, wheels, wing, refuel, jackDown, release) y el tiempo de cada rueda por separado; **no se adopta el desglose de la referencia**, y HP-2/HP-5 usan solo las etapas del motor |
+| 37:04 | Pit (entrada) | Desde la cámara del rival: el coche que entra se desplaza a la derecha al empezar la recta y desaparece tras el muro; no hay salto |
+| 38:48 | Batería | Detalle de energía: energía desplegada en la vuelta frente a su límite, recuperada frente a su límite y almacén en el centro |
+| 41:04-41:36 | Pit | Doble parada: el segundo coche entra ~4 s detrás y su cronómetro arranca al cruzar la línea |
+| 42:24 | Batería | Lista de modos de energía con el cambio neto de energía por vuelta de cada modo y una casilla de ayuda automática en la pelea |
+| 45:36 | Alerones | Hay cámara sobre la toma de aire que mira al alerón trasero, pero en ningún fotograma se ve abrirse el flap (la referencia no da evidencia de la animación) |
+| 47:44 | Decisiones | El chip DRS se enciende solo en el coche que persigue y salta de uno a otro al cambiar el orden |
+| 58:16 | Batería | Con la batería a 0 el modo pasa solo a recuperar y una radio avisa |
+
+Lo que la referencia hace y **no** se toma: la pantalla del volante como único dato onboard (la banda propia sustituye esa
+carencia), los iconos de pestañas sin texto (RNF-09 exige palabra junto a cada color) y el bloqueo del juego en pausa para
+las opciones de parada (ya existe `PitDialog` con `pitDialog.pauseOnOpen`).
+
+---
+
+## 2. HP-1 — Banda onboard con batería por era
+
+### 2.1 Estado actual (V)
+
+- `components/BroadcastHud.js:86-232` (`TelemetryBand`): una placa SVG de tamaño fijo en código (`W=440`, `H=148`,
+  `GEO`, `PEDAL` en las líneas 67-70, contra RNF-07) con arco de revoluciones (`rpmScaleOf`, `race-powertrain.json`),
+  km/h y mph, marcha, rpm, pedales de 8 px y una fila de chips HTML.
+- Repinta por `useTelemetryBus`/`useFrame` con escrituras directas al DOM cuando cambia `frame.key` (RNF-02, test
+  `broadcastHud.test.js:227`).
+- Chips por era en `broadcastModel.js:103-114` (`chipsOf`): `aero` + `overtake` en 2026, `drs` en 2011-2025, `energy`
+  (KERS/ERS) como barra de 40×4 px (`broadcast.css:201-216`).
+- **Error V:** en 2026 `LiveRace.js:908` pasa `energyEra()` = `"ers2026"` y `chipsOf` solo acepta `"kers"` o `"ers"`:
+  el coche de 2026 **no muestra energía** en la app. El test no lo ve porque usa su propio `eraEnergy`.
+- El chip de adelantamiento se enciende con `ersMode === "overtake"` (orden del muro), no con
+  `car.overtakeArmed`/`overtakeActive` (`stepRace.js:1440-1441`, estado real).
+- `deployKw` incluye `mguhDirectKw` (40 kW, 2014-2025, `stepRace.js:2589`): "desplegando" se enciende en cada momento a
+  fondo aunque el almacén no despliegue.
+- KERS: el almacén se rellena entero en cada línea (`stepRace.js:907`): es la **asignación por vuelta** (0,4 MJ), no una
+  carga.
+- La batería solo llega por tick del worker (`energyLive`); el rastro por paso solo lleva `hv` (0/1): una barra fluida
+  necesita campos nuevos (HP-0).
+- El alerón delantero (`pose.frontWingOpen`) llega a la vista y la banda no lo usa.
+- El turbo *boost* 1977-1988 (`engine/turboBoost.js`) solo se ve como lámpara del volante (`cameras.json:206`).
+
+### 2.2 Diseño (propio)
+
+La banda pasa de una placa a **tres módulos** que se leen de izquierda a derecha y comparten una base navy con la esquina
+`--mn-cut`:
+
+| Módulo | Contenido | Notas |
+|---|---|---|
+| Pedales y fuerzas | Freno y acelerador como columnas altas (no 8 px) con su %; punto de fuerzas g (lateral × longitudinal) con estela corta | Fuerzas desde `pose.lonG/latG` (ya en el rastro) |
+| Núcleo | Arco de revoluciones con zona de cambio por era, velocidad grande (km/h; mph secundaria si `units` la pide), marcha, y en la base el chip de alerón: DRS (2011-2025) o recta/curva (2026) con **delantero y trasero** por separado | El chip tiene tres estados: no disponible · disponible · abierto, cada uno con su palabra. **La vista no calcula la disponibilidad**: lee la bandera `drsEligible` (2011-2025) o `aeroAvailable` (2026) que publica HP-0 desde `rules.js drsOpen` / `aero.js wingsOf` (incluye lluvia, vueltas 1-2, reinicio tras SC, amarilla en la zona y SC/VSC/roja en 2026) |
+| Energía | Indicador de batería vertical o en arco (forma en datos) que **se llena y se vacía** cada fotograma, con flecha de sentido (recuperando / desplegando / neutro), marca de recorte (*clipping*) y dos barras finas: desplegado en la vuelta / límite y recuperado en la vuelta / límite | Ver tabla 2.3 por era |
+
+La banda se ensancha solo si las zonas lo permiten (`hudLayout.js` y tests de zonas 265-300); tamaños y geometría
+pasan a `hud.json broadcast.telemetry` (fin de las constantes de `BroadcastHud.js:67-70`).
+
+El combustible entra como una línea secundaria del módulo de energía (kg a bordo y consumo de la vuelta,
+`fuelLive.kg`/`lapKg`) solo en las eras sin repostaje con modo de mezcla; en eras de repostaje muestra kg a bordo.
+
+### 2.3 Batería por era (SRS 6.2; nada fuera de su era)
+
+Dos ejes independientes. **Eje 1, sistema de energía** (`rules.energy.system`, ordenado por valor; los años son
+orientativos, manda la regla del pack o de `era-defaults.json`):
+
+| `rules.energy.system` | Años orientativos | Qué muestra el indicador | Fuente del valor | Rótulo (ES/EN, propio) |
+|---|---|---|---|---|
+| `none` | hasta 2008, 2010 | Nada de batería | — | — |
+| `kers` (con `optOut` en 2009) | 2009, 2011-2013 | Asignación de la vuelta (0,4 MJ) que se vacía al desplegar y **se rellena en la línea**; sin KERS (`battery` nulo) no hay indicador | `energyLive.soc / storeMJ` | "KERS · vuelta" |
+| `ers` | 2014-2025 | Carga del almacén (4 MJ) + desplegado/4 MJ y recuperado/2 MJ en la vuelta; recorte | `energyLive.{soc, share, lapDeploy, lapHarvest, clipping}`, límites de `ersSpecOf(rules)` | "ERS" |
+| `ers2026` | 2026 | Carga del almacén + recuperado en la vuelta/8,5 MJ (+0,5 con modo adelantamiento); segmento de **modo adelantamiento** con estado *disponible* (`overtakeArmed`) y *activo* (`overtakeActive`). **Sin barra de desplegado**: el reglamento no fija límite de despliegue por vuelta, así que `lap.deployLimit` es `null` y la barra se oculta | idem + flags de HP-0 | "Batería" y "Adelantamiento" |
+
+**Eje 2, boost del turbo** (capa por coche, no es un valor de `energy.system`, que es `none` en esos años): visible solo
+si `commandsFor(rules, car).boost` no está vacío **y** el coche es turbo (`boostOfCar`, `rules.js:420`; `car.boost`
+definido). Niveles de `race-powertrain.json turboBoost.eras[].levels`, ya recortados por `popOffBar` en 1987-88. Muestra
+el nivel de boost (no batería), rótulo "Boost". Un atmosférico de cualquier año (Tyrrell 1985, 3.5 l de 1988) no lo
+tiene.
+
+Regla de `energyGaugeOf` (HP-0): `kind: "boost"` cuando hay niveles de boost y el coche es turbo; si no, según el
+sistema (`kers` → `allowance`, `ers`/`ers2026` → `charge`, `none` → `null`). Nunca un `switch` sobre años.
+
+El *boost* del piloto en 2026 (despliegue extra distinto del modo adelantamiento) **no existe en el motor** (§9.1,
+pregunta abierta).
+
+Los tamaños de almacén y límites por vuelta salen siempre de `race-energy.json` vía `ersSpecOf`, nunca de la vista.
+
+### 2.4 Ficheros
+
+| Fichero | Propiedad |
+|---|---|
+| `components/BroadcastHud.js`, `components/broadcastModel.js`, `components/styles/broadcast.css`, `components/broadcastTexts.js`* (rótulos nuevos ES/EN, no inline) | HP-1 (exclusivos) |
+| `components/hudLayout.js`: solo `zones()` y la rama `centre` | HP-1 (`cardOpenOf` es de HP-2) |
+| `components/energyGauge.js` (esqueleto con firma fijada en HP-0) | HP-1 rellena el cuerpo; HP-2 solo lo importa |
+| `three/wheelDisplay.js` (lámpara de adelantamiento disponible/activo) | HP-1 |
+| `data/balance/hud.json` claves `broadcast.*` y `layout.blocks.centre`; `engine/packs/schema/hud.schema.json` ramas `properties.broadcast` (línea ~732) y `properties.layout.properties.blocks.properties.centre` | HP-1 (propiedad por clave, §8.2) |
+| `components/LiveRace.js` | No lo toca: el arreglo de `ers2026` va en `broadcastModel.js` (acepta el sistema crudo vía el modelo de HP-0) |
+
+Tests de HP-1 (solo los edita HP-1): `broadcastHud.test.js`, `energyGauge.test.js`, `energyModel` (casos de vista),
+`hud4.test.js`, `hudC2.test.js` (casos de banda y zona `centre`). Si uno de estos mezcla casos de tarjeta, se parte en la
+ola 0 (§7). Patrón: `"broadcastHud|energyGauge|energyModel|hud4|hudC2"`.
+
+### 2.5 Claves de datos (RNF-07)
+
+| Clave | Valor inicial | Estado |
+|---|---|---|
+| `hud.json broadcast.telemetry.layout.{widthPx, heightPx, modules[]}` | 560, 180, `["pedals","core","energy"]` | pending |
+| `broadcast.telemetry.core.{cx, cy, r, arcDeg, speedPx, gearPx}` | desde las constantes actuales (220, 168, 150, 150…) | measured (código actual) |
+| `broadcast.telemetry.pedals.{heightPx, widthPx, gTrailFrames, gMax}` | 60, 14, 12, 5 | pending |
+| `broadcast.telemetry.energy.{shape: "bar"\|"arc", heightPx, lapBarsPx, clipMarker, lowShare, emptyShare}` | `"bar"`, 96, 4, true, 0,15, 0,02 | pending |
+| `broadcast.telemetry.energy.dirDeadbandKw` | 5 | pending |
+| `broadcast.telemetry.aeroChip.states` | `["off","available","open"]` | measured (contrato) |
+| `broadcast.telemetry.fuel.{eras, show}` | sin repostaje: `lapKg`; con repostaje: `kg` | pending |
+| `broadcast.telemetry.boost.{levelsFrom}` | `"race-powertrain.turboBoost"` | measured |
+
+Cada clave nueva se añade a `hud.schema.json` (`broadcast` es `additionalProperties:false`, línea 732).
+
+### 2.6 Tests y aceptación
+
+Tests (`broadcastHud.test.js`, `energyGauge.test.js`*):
+
+1. Tabla de eras ampliada: 1976, 1985 turbo (boost, sin batería), 1985 atmosférico (nada), 1988 turbo (niveles
+   recortados por `popOffBar`), 1988 atmosférico (nada), 1990 (nada), 1995, 2008, 2009 con y sin KERS, 2010, 2012,
+   2016, 2025, 2026 — **pasando por `energyEra()`** para cubrir el error de `"ers2026"`, y con el boost sacado de
+   `commandsFor(rules, car)`/`boostOfCar`, nunca de un rango de años.
+2. El indicador repinta desde el bus sin render de React (atributos/estilo), con `soc` interpolado del rastro.
+3. Sentido: `storeDeployKw > dirDeadbandKw` → desplegando; `harvestKw > dirDeadbandKw` → recuperando; el MGU-H directo
+   no enciende "desplegando".
+4. 2026: el segmento de adelantamiento sigue `overtakeArmed`/`overtakeActive`, no `ersMode`; `lap.deployLimit` es
+   `null` y la barra de desplegado no se pinta.
+5. Chip de alerón: 2011-2025 solo trasero; 2026 delantero y trasero; nunca antes de 2011. El estado "disponible" sale
+   solo de `drsEligible`/`aeroAvailable`: casos vuelta 1-2 (no disponible), pista mojada (no), reinicio tras SC (no) y
+   2026 con SC (alerones cerrados, no disponible).
+6. Esquema de `hud.json` válido; zonas sin solape en las resoluciones probadas con la banda nueva.
+7. Accesibilidad: `aria-label` con valores en palabras; ningún estado solo por color.
+8. Cada rótulo nuevo de `broadcastTexts.js` tiene ES y EN (RNF-08).
+9. Continuidad de la batería: con un rastro sintético a 60 fps, `|Δsoc|` entre fotogramas consecutivos ≤
+   `(storeDeployKw + harvestKw)·dt / storeMJ + 0,5 %`.
+
+Aceptación: en Shanghái 2024 a bordo, la batería baja en la recta trasera y sube en la horquilla cumpliendo el test 9;
+en 2026 se ven batería y adelantamiento; en 2012 la asignación KERS se vacía y se rellena en la línea con el rótulo de
+asignación; en 1985 un coche turbo enseña boost y uno atmosférico nada; captura con el script Playwright de §8.3.
+
+Dependencias: HP-0.
+
+---
+
+## 3. HP-2 — Panel de decisiones
+
+### 3.1 Estado actual (V)
+
+`DriverCard` (`components/LiveRace.js:1418-1818`, con `DamageRow` en la l. 1438, que usa la tarjeta) es todo el panel: cuatro pestañas (estado, tácticas, telemetría, pit)
+con hasta ocho filas de texto cada una, más la caja de parada. Lo que la referencia enseña de un vistazo (ritmo,
+combustible, batería, neumático, ventana) está repartido en pestañas distintas. Problemas medidos:
+
+- Batería y plan se excluyen (`hasBattery ? battery : plan`, línea 1601).
+- `Dots` (`Broadcast.js:462`) enciende todos los puntos hasta la selección: correcto para el ritmo (escala), engañoso
+  para categorías (defensa, modo de energía, mezcla).
+- Sin ventana de parada (`car.plan.window` no lo rellena ningún código; `hud.json driverPanel.stopWindow` pending).
+- Sin huecos delante/detrás ni estado de pelea, aunque `car.gapAhead/gapBehind` y `snapshot.battle` existen.
+- El 2026 tiene un chip "Aero" estático y el modo adelantamiento es solo un cuarto punto.
+- El turbo boost no se puede ordenar: `setBoost` falta en `COMMANDS` del worker (`raceSession.js:40`) y en
+  `QUICK_COMMANDS` (`LiveRace.js:196`).
+- Botones largos de texto ("Box esta vuelta · Medio · 12 v · cancelar").
+
+### 3.2 Diseño (ideas de §1, aspecto propio)
+
+**Tarjeta compacta, siempre visible** (una por coche del jugador, esquinas inferiores):
+
+1. **Título de estado** de la fase: en pista · atacando · defendiendo · en tren · vuelta de entrada · en el pit · saliendo
+   del pit · safety car (de `snapshot.battle`, `pit.phase`, `lane`, `vsc`/`sc`).
+   Cada título tiene un predicado sobre el snapshot (`driverCardModel.stateTitleOf`), evaluado en el orden de
+   `driverPanel.stateTitle.order`; los umbrales en segundos van en `driverPanel.stateTitle.gapSec` (1,0):
+   - `pit`: `pit.phase` en carril o box (desde la línea de entrada hasta la de salida, sin `pitExit`);
+   - `pitExit`: `pit.phase === "exit"` o `lane` de salida hasta la línea de salida;
+   - `sc`: `snapshot.sc` o `snapshot.vsc` activos;
+   - `attacking`: `battle.role === "attacker"` y `gapAhead < gapSec`;
+   - `defending`: `battle.role === "defender"` y `gapBehind < gapSec`;
+   - `train`: `gapAhead < gapSec` y `gapBehind < gapSec` sin duelo abierto;
+   - `inLap`: parada pedida para esta vuelta (`pit.requested` en la vuelta actual);
+   - `running`: en otro caso.
+2. **Cabecera:** posición, franja de color, nombre, botón de cámara, chip de **ventana de parada** (cerrada / abierta /
+   óptima), chip de alerón (DRS u Aero 2026 con tres estados; "disponible" leído de `drsEligible`/`aeroAvailable` de
+   HP-0, nunca calculado en la vista), aviso de daño y plegar.
+3. **Cuerpo: tres columnas**, cada una con dato clave, dato de salud y orden vigente:
+
+| Columna | Dato clave | Dato de salud | Orden vigente |
+|---|---|---|---|
+| Neumático y ritmo | Compuesto y vida % | Temperatura con tendencia (frío / ventana / caliente, `tyreTempHud.js`) | Ritmo: escala de 5 (la única que sigue como escala), con palabra |
+| Combustible | Delta frente al objetivo en kg (signo y palabra) o margen en vueltas | Consumo de la vuelta (`fuelLive.lapKg`) | Mezcla (3 categorías, una sola marcada) o kg a cargar en eras de repostaje |
+| Energía (solo si la era la tiene) | `energyGauge` compartido con HP-1 en tamaño mini | Desplegado/recuperado en la vuelta | Modo (categoría, una sola marcada; adelantamiento 2026 con disponible/activo) |
+| Boost (en lugar de energía, solo si `commandsFor(rules, car).boost` no está vacío y el coche es turbo; nunca por rango de años) | Nivel de boost | — | Nivel (escala con los niveles que da `commandsFor`, ya recortados por `popOffBar` en 1987-88) |
+
+4. **Fila de pelea** (una línea): hueco al de delante y al de detrás con su tendencia de 3 vueltas.
+
+**Ventanas emergentes hacia arriba** (la tarjeta no se mueve):
+
+- *Pasar por encima* de una columna: gráfico pasivo (vida del neumático por tandas con líneas de parada y marca de vuelta
+  actual; curva de combustible; carga de batería de la vuelta).
+- *Pulsar*: lista de órdenes de esa columna. Cada opción con **dos efectos** como barras de 0-2 segmentos con palabra
+  (p. ej. "más rápido · más desgaste"; RNF-09) (ritmo: tiempo y desgaste;
+  mezcla: tiempo y consumo; energía: tiempo y MJ netos por vuelta) leídos del motor (`race-eras.json modes`,
+  `fuel.mixes`, `energy.*.modes`, `race-energy.json`), nunca escritos en la vista. La orden se aplica al elegir y la
+  ventana se cierra.
+- Tácticas secundarias (defensa, riesgo, aire limpio, evitar pianos, ayuda en la pelea, órdenes de equipo) en una
+  ventana "Más órdenes" con controles de categoría (selector de una opción), no escalas.
+
+**Pit dentro de la tarjeta:** al cruzar la línea de entrada, el cuerpo pasa a cronómetro (tiempo en el pit → tiempo de
+parada resaltado en oro → saliendo: dos cifras → total apagado unos segundos → tarjeta normal), leyendo `pitPhase`,
+`pitStage` y el reloj de parada de HP-0. Si se enseña un desglose, son las etapas del motor (`STAGES`), no los ocho pasos
+de la referencia. La tarjeta convive con los controles de velocidad y salto (RF-CMD-04): no los tapa y el cronómetro
+sigue el reloj de la simulación a cualquier velocidad. Sustituye la parte de `PitTimer` que hoy se superpone a la imagen solo para el
+coche enfocado (el widget queda para coches rivales).
+
+**Radio:** cada orden genera una tarjeta de radio sobre la tarjeta del piloto (orden del ingeniero; respuesta del piloto
+a los `radio.replyDelaySec`), y los avisos del ingeniero (ventana abierta, batería vacía, temperaturas) usan el mismo
+canal (RF-CMD-03, `radioNowOf`).
+
+**Plegado:** en cámaras onboard y en repeticiones las tarjetas se pliegan a título + cabecera (`layout.cards.foldIn`,
+aplicado en `hudLayout.js cardOpenOf`, que pasa a ser de HP-2).
+
+**Diferencias de forma con la referencia** (decisiones propias y comprobables; cada idea de §1 por separado está
+permitida, pero el conjunto no puede ser la maqueta de la referencia):
+
+1. Columnas en orden y proporción distintos: neumático y ritmo ocupa el 40 %, combustible y energía el 30 % cada una;
+   el dato clave va arriba a la izquierda con la orden a su derecha (no en tres filas apiladas).
+2. Efectos como barras de segmentos con palabra (RNF-09), no flechas.
+3. Cabecera con el corte `--mn-cut` en la esquina superior derecha y la franja de color como barra vertical a la
+   izquierda del bloque completo.
+4. Todas las cifras en Chivo Mono; rótulos en Archivo; paleta oro/navy/hueso.
+5. La fila de pelea (huecos con tendencia) es propia y no existe en la referencia.
+6. El cronómetro de parada usa la tipografía y el oro de `BroadcastHud`, no un panel aparte.
+
+La revisión con Playwright (§8.3) incluye una casilla "sin parecido al píxel" frente a los fotogramas de §1, revisada
+por una persona. **No se guardan fotogramas del vídeo en el repo**; solo las capturas de nuestra app.
+
+### 3.3 Ventana de parada
+
+Hoy no hay ventana del estratega (RF-SIM-13 parcial). Propuesta en dos niveles:
+
+1. **HP-2 (vista):** ventana derivada del plan, `[stop − halfLaps, stop + halfLaps]`, rotulada como "plan", con estados
+   cerrada / abierta / óptima (`optimalLaps`). Pura, sin tocar el motor.
+2. **Pregunta abierta (§9.2):** que el estratega del motor publique `car.plan.window {open, optimal, close}` (afecta a
+   `race.js strategyCall` y al golden; queda fuera de este documento).
+
+### 3.4 Ficheros
+
+| Fichero | Propiedad |
+|---|---|
+| `components/DriverCard.js`* (extraído de `LiveRace.js:1418-1818`, `DamageRow` incluido; los `data-testid` migran en el mismo commit), `components/driverCardModel.js`* (puro: título de estado, columnas, ventana, efectos), `components/OrderPopover.js`*, `components/styles/driverCard.css`* | HP-2 (exclusivos) |
+| `components/LiveRace.js` | HP-2: solo sustituir el cuerpo de `DriverCard` por el import y añadir `setBoost` a `QUICK_COMMANDS` (opciones desde `commandsFor(rules, car)`). HP-1 y HP-5 no lo tocan |
+| `components/texts.js` | HP-2 (los rótulos nuevos de HP-1 van en `broadcastTexts.js`, no inline; §9.9) |
+| `components/hudLayout.js`: función `cardOpenOf` (regla `foldIn`) | HP-2 (`zones()` y `centre` son de HP-1) |
+| `components/Broadcast.js` (`Dots` gana modo categoría) | HP-2 |
+| `components/tacticsHud.js`, `components/tyreTempHud.js` | HP-2 |
+| `components/energyGauge.js` | Solo lo importa (esqueleto de HP-0, cuerpo de HP-1) |
+| `data/balance/hud.json` claves `driverPanel.*`, `layout.cards.*`, `layout.blocks.cards`, `radio` (si cambia); `hud.schema.json` ramas `properties.driverPanel`, `properties.layout.properties.cards` y `properties.layout.properties.blocks.properties.cards` | HP-2 (propiedad por clave, §8.2) |
+| `engine/worker/raceSession.js` `COMMANDS` += `setBoost` | Lo hace HP-0 |
+
+Tests de HP-2 (solo los edita HP-2): `driverCard*.test.js`, `hud3`, `hud6`, `hud7`, `hudC1`, `hudC3` y `raceView.test.js`.
+Patrón: `"driverCard|hud3|hud6|hud7|hudC1|hudC3|raceView"`.
+
+### 3.5 Claves de datos
+
+| Clave | Valor inicial | Estado |
+|---|---|---|
+| `hud.json driverPanel.compact.columns` | `["tyrePace","fuel","energy"]` (energía → `boost` en turbo, se oculta sin sistema) | measured (contrato) |
+| `driverPanel.stateTitle.order` | `["pit","pitExit","sc","attacking","defending","train","inLap","running"]` (predicados en §3.2) | pending |
+| `driverPanel.stateTitle.gapSec` | 1,0 | pending |
+| `driverPanel.stopWindow.{source:"plan", halfLaps, optimalLaps, enabled}` | `"plan"`, 3, 1, true | pending |
+| `driverPanel.effects.levels` | 2 | measured (contrato) |
+| `driverPanel.effects.thresholds.{lapSec, wearPerLap, fuelKgLap, mjLap}` (cada uno `[umbral 1 segmento, umbral 2 segmentos]` sobre el valor absoluto de la diferencia frente a la opción neutra) | `[0,1, 0,3]` s, `[0,2, 0,5]` %, `[0,05, 0,15]` kg, `[0,3, 1,0]` MJ | pending |
+| `driverPanel.fuel.targetSource` | `"fuelSpec.kgPerLap"` (delta = a bordo − objetivo × vueltas que faltan) | pending |
+| `driverPanel.gaps.{trendLaps, show}` | 3, true | pending |
+| `driverPanel.pitCard.{holdTotalSec, stopAccent}` | 4, `"--mn-gold"` | pending |
+| `driverPanel.hoverDelayMs` | 250 | pending |
+| `layout.cards.foldIn` | `["onboard","replay"]` | pending |
+| `layout.blocks.cards.{widthPct, maxWidthPx, foldedHeightPx, openMaxHeightPct}` | 30, 460, 40, 40 (sin cambio salvo medida) | measured |
+
+### 3.6 Tests y aceptación
+
+Tests (`driverCard.test.js`*, actualizar `hud3/hud6/hud7/hudC1/hudC3/raceView.test.js`; `hud4` y `hudC2` son de HP-1):
+
+1. `driverCardModel` por era: energía solo con KERS/ERS/ers2026 (2009 sin KERS → sin columna), boost solo si
+   `commandsFor(rules, car).boost` no está vacío y el coche es turbo, mezcla solo sin repostaje, carga de combustible
+   solo con repostaje, órdenes de equipo ocultas si `teamOrdersBanned`, VSC desde 2015, chip DRS 2011-2025 y Aero 2026
+   (criterio 7.2: recorrido de todas las temporadas sin nada fuera de su era).
+2. Ventana de parada desde el plan: cerrada/abierta/óptima en las vueltas correctas; batería y plan **conviven**.
+3. Efectos: con los umbrales iniciales de §3.5 y la escala de ritmo de `race-eras.json modes`, las dos opciones
+   extremas dan 2 segmentos en tiempo y la neutra 0; lo mismo para mezcla (`fuel.mixes`) y energía; ningún número de
+   balance en la vista. Títulos de estado: un caso por predicado de §3.2.
+4. `Dots` en modo categoría marca una sola opción.
+5. Pit en la tarjeta: secuencia de estados con `pitPhase`/`pitStage` y el reloj de HP-0; desglose solo con `STAGES`.
+6. Las órdenes salen solo por `command` (worker o setters rápidos); la columna y las opciones de `setBoost` salen de
+   `commandsFor(rules, car)`/`boostOfCar`: 1985 turbo (sí), 1985 atmosférico (no), 1988 turbo (niveles recortados por
+   `popOffBar`), 1988 atmosférico (no), 1990 (no).
+7. Textos ES/EN (RNF-08); cada color con palabra o `aria-label` (RNF-09); zonas con `freeOneCard 0,5`.
+8. Los `data-testid` que usan los tests actuales (`damage-row`, `damage-tag`, `damage-advice`, `vsc-delta`, `pit-*`) se
+   conservan o se migran en el mismo commit.
+
+Aceptación: con la tarjeta plegada se lee ritmo, combustible, batería, neumático y ventana sin abrir pestañas; cambiar
+de ritmo son dos clics con el efecto visible antes de elegir; en una parada la tarjeta enseña el cronómetro de principio
+a fin; revisión visual con el script Playwright de §8.3 en 1080p y 1366×768, con la casilla "sin parecido al píxel".
+
+Dependencias: HP-0 (reloj de parada, modelo de energía, `setBoost`, esqueleto de `energyGauge.js` con firma fijada).
+HP-2 importa `energyGauge.js` y no crea ningún sustituto: si HP-1 no ha llegado, se ve el esqueleto de HP-0.
+
+---
+
+## 4. HP-3 — Alerones móviles
+
+### 4.1 Estado actual (V)
+
+La animación existe de punta a punta pero **solo mueve el coche procedural**:
+
+- Motor: `engine/sim/aero.js wingsOf` da `{wingOpen, frontWingOpen}` (DRS 2011-2025 solo trasero; 2026 delantero y
+  trasero en rectas a fondo ≥ 400 m, cerrados con SC/VSC/roja y en el pit); rastro `wo`/`fwo`; `raceClock.js:343-349`.
+- Vista: `Race3D.js:794-805` suaviza con `flapStep` y llama `setAero` solo si cambia; `three/aeroFlaps.js`;
+  `cameras.json aeroFlaps` (huecos 50/85 mm y ángulo delantero 0,14 rad, todo `pending`).
+- Coche GLB: `assetCar.js flapNodesOf` lee `asset.flapNodes`, pero **0 de 157** entradas de `manager-assets.json` lo
+  tienen y nada lo rellena desde un fichero lateral (a diferencia de `car-steering.json`). Al cargar el GLB el
+  procedural se oculta y el alerón se queda quieto.
+- `normalize_car.py` une todo lo que no es rueda en un `body`: los nombres se pierden; solo ~3 coches tienen materiales
+  con nombre de alerón. La detección tiene que ser **geométrica**.
+- `engine/sessionSim` no emite `wingOpen`: en libres y clasificación los alerones no se abren nunca.
+
+### 4.2 Pipeline sin conexión (ADR-001)
+
+`tools/assets/blender/split_flaps.py`* sobre el modelo de `split_steering.py` (y las utilidades de `find_steering.py`):
+
+1. **Entrada:** el LOD0 con volante separado (`<id>.lod0.steer.glb` si está al día, si no `<id>.lod0.glb`). La salida
+   `<id>.lod<k>.aero.glb` encadena las dos separaciones; el sello `<id>.aero.json` guarda estado, *digest* de la entrada
+   (incluido el del volante) y triángulos. `lod_source` (`build_assets.py:344`) elige `.aero.glb` > `.steer.glb` >
+   plano; **`lod_source` es propiedad exclusiva de HP-3**.
+2. **Trasero (2011-2026):** triángulos del `body` detrás del eje trasero (`z > rearHub`), por encima de ~0,7 m y entre
+   las placas laterales; agrupar en elementos (`loose_parts`, `plane_of`); el flap es el elemento superior y más
+   retrasado con cuerda a lo largo de z. **Se corta por volumen** (regla de `split_steering` "triángulos dentro de V",
+   con V = el espacio entre placas) para no arrastrar placas, cuello de cisne ni actuador. Bisagra en el borde de salida
+   en el eje del coche; nodo vacío con el origen en la bisagra y marco local explícito; se guarda `chordM` real.
+3. **Delantero (solo 2026):** elementos tras el plano principal, por delante del eje delantero, fuera del morro; un nodo
+   por lado (o por elemento); bisagra en el borde de ataque.
+4. **Materiales `TAG_DRS_ON`** (2016 Red Bull, 2020 Mercedes, 2021 Alpine, 2021 Red Bull, 2023 Mercedes, 2025 Alpine):
+   inspeccionar antes; si hay geometría duplicada abierta/cerrada, la copia abierta se oculta en la posición cerrada o el
+   coche queda como `fallback` razonado.
+5. LOD1/2 con `decimate` encadenado; `compress(..., keep_nodes=True)`.
+6. **Aceptación automática por coche** (sin revisión humana en el agente; umbrales en `assets.config.json
+   flaps.split`): `chordM` entre 0,15 y 0,45 m; bisagra detrás del eje trasero y a más de 0,7 m del suelo; número de
+   triángulos separados entre `minTriangles` y `maxTriangles`; flap entero dentro del volumen entre placas; ningún
+   triángulo de placa (normal dominante ±X) en el nodo. Si cumple todo → `split`; si no → `fallback` automático con la
+   razón del primer criterio que falla (`chord`, `hinge`, `triangles`, `volume`, `endplate`). Se generan **renders de
+   revisión** por coche (sección lateral con el flap cerrado y abierto, flap en rojo, y vista 3/4 trasera) para una
+   revisión visual humana **posterior** (fila en §10); sus correcciones van a `assets.config.json flaps.review.<id>`
+   (`reject`, `hinge`, `axis`, `volume`) y se aplican en la siguiente ejecución.
+7. `write_flaps` escribe `data/car-flaps.json`* (generado, no se edita a mano): `cars.<id>.{status: split|fallback,
+   reason, modified, rear{node, axis, sign, chordM, hingeM}, front[{node, axis, sign}], triangles}`. `stage_manifest`
+   toma los triángulos de los LOD nuevos.
+
+**Invocación.** `build_assets.py` llama al script con `blender(..., strict=True)`, es decir `blender -b
+--python-exit-code 1 --python split_flaps.py -- <args>`, como los cascos, para que un fallo pare la build. Banderas:
+`--dry` solo mide y escribe `car-flaps.json` (estado, razones, `chordM`, bisagra) sin exportar GLB ni renders;
+`--only <regex>` limita los coches por id; `--renders` genera los renders de revisión.
+
+**Licencias (RF-3D-06, criterio 7.2).** `split_flaps.py`/`write_flaps` leen `license` y `allowRecolor` de cada entrada
+del manifiesto: cualquier licencia `ND` (o `allowRecolor=false`) da `status: "fallback", reason: "licence-ND"` sin
+tocar el GLB; es una regla del pipeline, no una cifra puntual. Los coches separados son una modificación de un GLB
+CC-BY: se marcan `modified: true` en `car-flaps.json` y en su entrada de `manager-assets.json`, y el showroom enseña
+"modificado" junto al autor y la licencia (como el casco de Miopass).
+
+Reconstruir cambia el sha256 de los LOD y el hash del manifiesto (RNF-04: los clientes vuelven a descargar). **Subir de
+nuevo las releases requiere el permiso del usuario.**
+
+### 4.3 Runtime
+
+- `assetCar.js levelFrom` rellena `asset.flapNodes` desde `car-flaps.json` cuando `status === "split"` (igual que
+  `steeringNode`); `fallback` → sin nodos (el GLB se ve con el alerón fijo, como hoy).
+- `aeroFlaps.js rearFlapAngle` usa el `chordM` del modelo; el procedural deja de usar `rw.chord*0.4` y usa la cuerda del
+  elemento superior.
+- Sesiones: `engine/sessionSim` (`stepSession`) publica `wingOpen`/`frontWingOpen` **por paso** con la misma función
+  `wingsOf`; el `sample` que `SessionLive.js` arma por paso (y pasa a `Race3D`, `SessionLive.js:610`) los copia a la
+  pose. La regla de DRS en sesiones (libre en libres y clasificación 2011-2012 y en zonas desde 2013 — NV; 2026 recta en
+  todas las sesiones) **no** va en `sessions.json`: va en `data/seasons/curated/era-defaults.json` como tramos
+  `{from, to, value}` con `status: "pending"` y una entrada en `_amendments` (enmienda §9.3), y se lee con `rulesFor`
+  (p. ej. `rules.drs.sessions.{practice, quali}`).
+- Showroom (RF-3D-06): enseña `modified` junto al autor y la licencia de cada coche.
+
+### 4.4 Ficheros
+
+| Fichero | Propiedad |
+|---|---|
+| `tools/assets/blender/split_flaps.py`*, `data/car-flaps.json`*, `engine/packs/schema/car-flaps.schema.json`*, `three/aeroFlaps.js`, `three/aeroFlaps.test.js`, `three/carBody.js` (cuerda trasera), `three/assets/assetCar.js` | HP-3 (exclusivos) |
+| `engine/sessionSim/*` (emisión de alas en `stepSession`), `components/SessionLive.js` (copia al `sample`) | HP-3 |
+| `data/seasons/curated/era-defaults.json` (tramos de DRS en sesiones y su `_amendments`), `engine/rules.js` (lectura en `rulesFor`) | HP-3 (solo esas claves) |
+| `components/Showroom.js` (columna "modificado") | HP-3 (HP-5 añade la sección de mecánicos en la ola 2) |
+| `data/balance/cameras.json` bloque `aeroFlaps`, `cameras.schema.json` | HP-3 (HP-1 toca `cameras.json` solo si cambia filas del volante: propiedad por clave) |
+| `tools/assets/build_assets.py`: entrada `flaps` del diccionario `STAGES` (hueco de HP-3) y `lod_source` | HP-3 |
+| `tools/assets/assets.config.json` (`flaps.*`), `tools/assets/README.md` (sección HP-3) | HP-3 (sección propia, §8.2) |
+| `data/manager-assets.json` | **generado**: HP-3 lo regenera en la ola 2 solo para los coches (§8.1) |
+
+Patrón de tests: `"aeroFlaps|carFlaps|assetCar|stepSession|session"`.
+
+### 4.5 Claves de datos
+
+| Clave | Valor inicial | Estado |
+|---|---|---|
+| `cameras.json aeroFlaps.{openSec, closeSec}` | 0,35, 0,25 | pending (verificar con imágenes de TV) |
+| `aeroFlaps.byEra[2011-2018].rear.gapMm` | 50 | pending (FIA Reglamento técnico art. 3.18, verificar) |
+| `aeroFlaps.byEra[2019-2025].rear.gapMm` | 85 | pending |
+| `aeroFlaps.byEra[2026-2100].{rear.gapMm, front.angleRad}` | 85, 0,14 | pending (NV) |
+| `assets.config.json flaps.split.{rearMinHeightM, endplateMarginM, minChordM, maxChordM, frontAheadOfAxleM, minTriangles, maxTriangles}` | 0,7, 0,02, 0,15, 0,45, 0,1, 50, 20000 | pending |
+| `assets.config.json flaps.review.<id>` | por coche | measured (revisión) |
+| `era-defaults.json drs.sessions.{practice, quali}` (tramos `{from, to, value}`: `free` 2011-2012, `zones` 2013-2025, `straight` 2026) | — | pending (verificar contra el reglamento deportivo FIA; `_amendments` §9.3) |
+
+### 4.6 Tests y aceptación
+
+1. `aeroFlaps.test.js`: fila `split` de `car-flaps.json` rellena `flapNodes` en `levelFrom`; `fallback` no; 2026 da
+   trasero + delantero, 2011-2025 solo trasero; ninguna temporada < 2011 tiene nodos.
+2. `carFlaps.test.js`*: cada coche 2011-2026 del manifiesto es `split` o `fallback` con razón; `chordM` en 0,15-0,45 m;
+   ángulo máximo < 25°; bisagra detrás del eje trasero y por encima de las ruedas; todo coche con licencia `ND` o
+   `allowRecolor=false` es `fallback` con `reason: "licence-ND"` (caso sintético en el test); todo `split` lleva
+   `modified: true`. `car-flaps.json` valida contra `car-flaps.schema.json`.
+3. `setAero` gira el nodo sobre su eje local `rest + sign·maxAngle·flapEase(share)` sin reservar memoria por fotograma.
+4. Sesiones: `stepSession` emite `wingOpen`/`frontWingOpen` por paso y el `sample` de `SessionLive` los copia; alerones
+   solo en sus años según `rulesFor` (`era-defaults.json drs.sessions`) y nunca antes de 2011 (recorrido de todas las
+   temporadas, criterio 7.2 "ninguna regla fuera de su era").
+5. Las huellas de §7 sin cambios (la emisión en sesiones es nueva salida, no nuevas tiradas).
+6. Pipeline: `split_flaps.py --dry` sobre todos los coches deja `car-flaps.json` con estados y razones; Playwright
+   (§8.3): un 2012 GLB abre el DRS en la recta de Shanghái y un 2026 abre delantero y trasero en la recta trasera y los
+   cierra con SC.
+7. Showroom: cada coche separado enseña autor, licencia y "modificado" (RF-3D-06).
+
+Aceptación: ≥ 80 % de los 71 coches DRS y los 5 de 2026 en `split` **según los criterios automáticos del paso 6**; el
+resto `fallback` con razón; LOD ≤ 8 MB (RNF-03). La revisión visual humana de los renders queda como paso posterior
+(§10) y puede pasar coches a `fallback` con `flaps.review.<id>.reject`.
+
+Dependencias: de HP-0 solo el pre-commit de `build_assets.py` (diccionario `STAGES`) y el entorno de §8.3; los campos
+`wo`/`fwo` ya existen. El script Blender puede empezar en la ola 0 sobre ese pre-commit.
+
+---
+
+## 5. HP-4 — Entrada al pit por el carril real
+
+### 5.1 Estado actual (V)
+
+- **Sin aproximación:** el coche sigue su trazada hasta `pitEntryTau` y en un paso entra en el carril (`stepRace.js:1787`
+  `enterPit` → `intoLane`). `LANE.PIT` (`lateral.js:49`) está definido y nunca se asigna.
+- **El carril empieza en el eje:** `meshPitLane` (`trackGeometry.js:658-725`) ancla el primer punto en el eje de la pista;
+  `buildPitLane` (procedural) mezcla en 8 muestras; `extract_pitlane.py` añade 20 m de transición al eje.
+- **Salto en la vista:** al pasar a `inPit`, `raceClock.js laneAt` devuelve el punto del eje, `onRacingLine` deja de
+  sumar el desplazamiento de trazada y `Race3D.js:727` lleva `entry.lateral` a 0 a 1,6/s: el coche salta
+  `|lineOffset + lat|` y luego cruza en diagonal. El guardián de continuidad GS-01 solo lo convierte en "catchUp".
+- La línea pintada de entrada (`splines.json pit.entryLine`) es solo una marca; `pitLineOffence("pitEntryLine")` no se
+  llama.
+- **Motor y vista no coinciden en el carril:** el motor usa metros `s`; la vista reparte la distancia por índice de punto
+  (`pitPoseAt`); `pitCameras.js` por longitud de arco. Box, limitador y línea pueden dibujarse desplazados (sin medir).
+- **Shanghái no tiene bloque `pit`** en `splines.json` (el extractor falló, `tools/assets/README.md:383-384`): usa el
+  carril procedural, que entra en la cuota 0,91 (salida de la T14) en lugar de ~0,953 (T16, `F1M24-CHINA.md:272`), y con
+  el GLB cargado la cinta procedural se oculta (`Race3D.js:478-483`): el coche conduce por una calle invisible. Lo mismo
+  en Spa-4, Silverstone-7, Yas Marina-1 e Imola-3.
+- **Licencia del GLB de Shanghái:** su entrada de `manager-assets.json` tiene `riskRipped: true` (SidewalkNZ, sacado de
+  F1 2010 de Codemasters). SRS §3.3/§7.3 exige excluirlo de las builds públicas; allí se usa el carril procedural, así
+  que el arreglo **no puede depender del GLB**.
+
+### 5.2 Diseño
+
+Tres capas, en este orden:
+
+1. **Geometría (sin conexión, ADR-001).** Bloque `pit` de Shanghái extraído de nuevo o revisado a mano en
+   `assets.config.json review.pit.shanghai-1` (puntos de la calle de acceso entre muros, `entryShare` ≈ 0,953 a medir en
+   la malla, `side`, `entryLine`). El primer punto del carril pasa a ser el **borde de la pista del lado del pit** en el
+   punto de separación (no el eje). Después, los demás circuitos sin bloque.
+   La geometría medida de la entrada (`entryShare`, `side`, `entryLine`) se guarda en `splines.json` (bloque `pit`) y en
+   `assets.config.json review.pit`, **no** solo en el GLB: `buildPitLane` (carril procedural) la lee también, de modo
+   que una build pública sin el GLB `riskRipped` entra igualmente en la T16 (≈ 0,953) y no en la 0,91.
+   **Cómo se ejecuta:** HP-4 añade una etapa `pitlane` nueva al diccionario `STAGES` de `build_assets.py` (hueco de
+   HP-4) que llama a `extract_pitlane.py` sobre el GLB de circuito **ya preparado** en la `.cache` principal, sin rehacer
+   la etapa `circuits`; `stage_circuits` (líneas 473-477) no se modifica. Después, `build_assets.py splines` reescribe
+   `data/splines.json`.
+2. **Aproximación en el motor (con bandera).** Un coche con parada pedida esta vuelta entra en el carril lateral `PIT`
+   `approachMetres` antes de la separación: objetivo lateral en el borde del lado del pit, sin cruzar la línea pintada,
+   con prioridad de paso; frena en pista según `race-pit.json pitLane.entryApproach`. El paso a `inPit` ocurre cuando el
+   coche **ya está** en el borde. El rastro lleva `laneS` (HP-0, sacado de `lane.cars.s`) y la vista coloca al coche en
+   el carril por **longitud de arco** con los metros del motor (la misma parametrización que `pitCameras.js`, que no se
+   toca).
+3. **Vista.** `raceClock.js laneAt` usa `laneS` y la longitud de arco; el suavizado lateral del pit sale de `Race3D` al
+   gancho `pitLanePose(entry, pose)` que HP-0 extrae (§7) y HP-4 rellena en `three/pitLanePose.js`* (una sola
+   corrección). Test de continuidad: ningún salto mayor que el desplazamiento físico del
+   fotograma.
+
+La capa 2 cambia geometría de duelos y orden de tiradas: va detrás de `race-pit.json pitLane.entryApproach.enabled`
+(`false` deja las huellas de §7 idénticas byte a byte). Encenderla exige regenerar el golden, repetir `equivalence.test.js` y la
+validación 7.2, y coordinarse con OVT-3 (que toca `stepRace.js`, `lateral.js` y `duel.js`).
+
+### 5.3 Ficheros
+
+| Fichero | Propiedad |
+|---|---|
+| `engine/sim/lateral.js` (carril `PIT` de aproximación), `engine/sim/pitLane.js` (entrada, `pitLineOffence` de entrada cuando sus años se fijen), `engine/trackGeometry.js` (`meshPitLane`, `buildPitLane`, `pitPoseAt` por arco), `engine/trackData.js` | HP-4 (exclusivos en esta tanda; **conflicto con OVT-3** en `lateral.js`) |
+| `engine/sim/stepRace.js` (`enterPit`, condición de entrada) | **compartido** con HP-0 (sección snapshot) y OVT-3 |
+| `components/raceClock.js` (`laneAt`) | **compartido** con HP-0 (HP-0 añade campos; HP-4 cambia `laneAt`) |
+| `three/pitLanePose.js`* (cuerpo del gancho `pitLanePose`) | HP-4 (exclusivo). `three/Race3D.js` no se toca en la ola 1 |
+| `tools/assets/blender/extract_pitlane.py`, `assets.config.json review.pit.*` (sección HP-4), entrada `pitlane` del diccionario `STAGES` de `build_assets.py` | HP-4 |
+| `data/splines.json` (generado con `build_assets.py splines`) | HP-4 lo commitea en su rama (ola 1) |
+| `data/balance/race-pit.json` bloque `pitLane.entryApproach` y `data/balance/race-pit.schema.json` (este esquema vive en `data/balance/`, no en `engine/packs/schema/`) | HP-4 (exclusivos; HP-5 usa `pit-crew.json` propio) |
+
+Patrón de tests: `"pitEntry|pitLane|calibratedCircuit|raceClock|trackGeometry"`.
+
+### 5.4 Claves de datos
+
+| Clave | Valor inicial | Estado |
+|---|---|---|
+| `race-pit.json pitLane.entryApproach.enabled` | false | measured (contrato) |
+| `pitLane.entryApproach.{approachMetres, edgeMarginM, maxLatRate, liftKmh, holdLineM}` | 300, 0,8, 1,5, 0, 80 | pending |
+| `splines.json splines["shanghai-1"].pit.{points, entryShare, exitShare, side, entryLine, limitFrom, limitTo, boxFrom, boxTo, exitBlend, marksSource, confidence}` | extracción + revisión | pending → measured tras revisión |
+| `assets.config.json review.pit.<circuito>.{entryShare, startAtEdge, straighten}` | Shanghái primero | measured (revisión) |
+| `race-eras.json penalties.offences.pitEntryLine.years` | sin fijar | pending (sin tirada hasta fijarlo, `pitLane.test.js:625`) |
+
+### 5.5 Tests y aceptación
+
+1. `pitEntry.test.js`*: con la bandera encendida, en los últimos `approachMetres` el coche que para está en el lado del
+   pit (`lateral` con el signo de `pit.side`, a ≤ `edgeMarginM` del borde); el que no para no se desvía.
+2. Continuidad: salto dibujado ≤ desplazamiento físico del fotograma + 5 cm en la transición pista → carril, en vistas a
+   30 y 60 fps.
+3. `laneS` del motor frente a la posición dibujada: ≤ 0,5 m en todo el carril (box, limitador, línea).
+4. Shanghái: `entryShare` en 0,953 ± 0,005; el carril sigue la calle de acceso de la malla (≤ 2 m, criterio 7.2 con la
+   revisión manual de la enmienda de CLAUDE.md).
+5. `calibratedCircuit.test.js:288-289` se cambia en el mismo commit: el extremo del carril queda a ≤ 0,5 m del **borde
+   del lado del pit**, no del eje (§9).
+6. `previewPit` sigue igual al cronómetro (PIT-C1: ≤ 0,5 s en verde, ≤ 1,5 s con SC) con el carril nuevo.
+7. Bandera apagada: huellas de §7 idénticas; encendida: golden regenerado en commit aparte con la recalibración escrita
+   en el `$comment` y la validación 7.2 repetida.
+8. GLB excluido (`riskRipped`, build pública): con el carril procedural de Shanghái, la entrada está en la T16
+   (`entryShare` 0,953 ± 0,005, desde `splines.json`/`review.pit`) y la transición pista → carril pasa el test 2 sin
+   salto.
+
+Aceptación: Playwright (§8.3) en Shanghái con el GLB y sin él (procedural): el coche se abre a la derecha al final de la
+T16, entra en la calle y llega al pit sin saltar ni cruzar hierba; tiempo línea a línea dentro de ±1 s de la pérdida de
+pit lane medida para Shanghái (`race-pit.json`/f1db), no del valor del vídeo.
+
+Dependencias: HP-0 (`laneS`). Capa 1 (geometría) y 3 (vista) pueden empezar ya; la capa 2 después de OVT-3 o en
+acuerdo con quien lo lleve.
+
+---
+
+## 6. HP-5 — Mecánicos y cambio de neumáticos
+
+### 6.1 Estado actual (V)
+
+- **Motor completo:** `engine/sim/pitStop.js` (`STAGES` marks, jackUp, wheels, wing, refuel, jackDown, release; `ROLES`;
+  `planStop` con tiempos sembrados por era, tiempo propio de cada rueda `stages[].wheels`, ala y repostaje en paralelo,
+  parada solo de combustible sin gatos, un error por parada como máximo; `stageInfoAt`, `stopEvents`). Datos en
+  `race-pit.json pitStop.eras` (1950-81 … 2019-26). El sonido ya sigue `stopEvents` (`three/audio/ambience.js:157-243`).
+- **Contrato parcial:** el snapshot ya publica `pitStage: {name, t}` (`stepRace.js:2971`; `pitStageOf` calcula `inStop`,
+  el tiempo desde que el coche paró), `laneStateOf` expone `s` del carril y `ambience.js:195` ya lee
+  `pitStage.events`/`pose.pitEvents`. Falta el plan completo: las ventanas de cada rueda, el error y si se cambian
+  ruedas o se reposta (HP-0, §7).
+- **Vista estática:** `Race3D.js:239-254 buildCrew` crea 12 cápsulas con geometría nueva por coche, posiciones literales en
+  código (contra RNF-07), sin roles, herramientas ni movimiento; el coche nunca se eleva y las ruedas no salen.
+- Las ruedas ya son nodos separados (`wheel_fl…rr` en GLB, `userData.wheels` en el procedural).
+- Hay pipeline de figura humana reutilizable: `tools/assets/blender/build_driver_human.py` (malla MPFB CC0, código GPL
+  solo sin conexión, ranuras de tinte, LOD, *sockets*) y el patrón de poses sin `AnimationMixer` de `three/steeringRig.js`.
+
+### 6.2 Diseño
+
+**Modelos propios (sin conexión, ADR-001).** `tools/assets/blender/build_pit_crew.py`* sobre `build_driver_human.py`:
+una figura de mecánico de pie con mono de ranuras de tinte (color del equipo), casco con visera y guantes, y
+**herramientas** como GLB aparte: gato delantero, gato trasero, pistola, rueda de recambio con manta, piruleta, pórtico
+de semáforo, manguera y boquilla de repostaje, extintor. Nada de terceros sin licencia. Origen de cada pieza (fijo):
+
+| Pieza | Origen | Licencia |
+|---|---|---|
+| Cuerpo | Malla base MakeHuman hm08 vía MPFB (el código GPL de MPFB solo corre sin conexión) | CC0 |
+| Mono y guantes | Modelados en el propio pipeline (`build_pit_crew.py`) sobre la malla; no se usa ropa de la comunidad MakeHuman | Propia del proyecto |
+| Casco con visera | Propio, modelado en el pipeline. Si se decide reutilizar la base "F1 Helmet ZhouGuanyu 24" de Miopass, va con su atribución CC-BY 4.0 y `modified: true`, igual que en `manager-helmets.json base` | Propia, o CC-BY 4.0 (Miopass) con atribución |
+| Herramientas | Modeladas en el pipeline | Propia del proyecto |
+
+**Un solo manifiesto:** `data/pit-crew-assets.json`* (generado) con esquema
+`engine/packs/schema/pit-crew-assets.schema.json`*: por pieza `{id, file, lod[], sha256, license, author, source,
+modified}`, versionado por hash (RNF-04). No se toca `manager-assets.json`. El showroom (o la página de créditos) enseña
+autor, licencia y "modificado" de cada pieza (RF-3D-06).
+
+**Entorno de MPFB.** Antes de `build_pit_crew.py` hay que tener MPFB instalado: `python tools/assets/setup_mpfb.py`, que
+deja la instalación bajo `tools/assets/.cache/` y fija `BLENDER_USER_RESOURCES` (lo usa `build_assets.py`, líneas 106 y
+989). En un worktree se reutiliza la del checkout principal apuntando `BLENDER_USER_RESOURCES` y
+`OVERCUT_ASSETS_CACHE` a ella (§8.3); no se reinstala.
+
+**Formato de figura y poses.** Un GLB de figura con un esqueleto de 15 huesos con nombre (`root`, `pelvis`, `spine`,
+`chest`, `head`, `upperArm.L/R`, `foreArm.L/R`, `hand.L/R`, `thigh.L/R`, `shin.L/R`) y una tabla JSON de poses
+(`pit-crew.json poses.<rol>.<pose> = {hueso: [x, y, z, w]}`, cuaternios locales por hueso). Poses por rol:
+
+| Rol | Poses clave |
+|---|---|
+| Pistolero | espera, afloja, aprieta, brazo arriba |
+| Quitar rueda | espera, agarra, tira, aparta |
+| Poner rueda | espera con rueda, encaja, suelta |
+| Gato delantero / trasero | espera, mete gato, eleva, saca |
+| Estabilizador | espera, sujeta |
+| Alerón delantero | espera, ajusta |
+| Piruleta / semáforo | abajo, arriba |
+| Repostaje (boquilla, manguera, extintor) | espera, engancha, suelta |
+
+Presupuesto por fichero: figura ≤ 300 KB en LOD0; cada herramienta ≤ 60 KB.
+
+**Respaldo procedural (ADR-001, RF-3D-02).** Los GLB viven en `public/manager-assets/` (ignorado por git) y pueden
+faltar. Si falta el GLB de la figura o de una herramienta (o `pit-crew-assets.json` está vacío), `pitCrewRig.js` usa las
+cápsulas actuales de `buildCrew` (geometría compartida) con los roles y posiciones de `pit-crew.json` y la misma
+`crewPoseAt` (raíz y altura por pose; los huesos se ignoran). Con coche procedural, la animación de ruedas usa
+`userData.wheels` y eleva la carrocería procedural igual que el GLB.
+
+**Plantilla por era (datos).** Roles y posiciones relativas al coche (marco del coche, metros) en
+`data/balance/pit-crew.json`*. Las filas de era **no codifican el repostaje ni la parada sin ruedas**:
+
+- El equipo de repostaje (boquilla, ayudante de manguera, extintor) se monta solo cuando `rules.refuelling` es verdadero
+  para ese año según `rulesFor` (contrato `refuelRig.requires`), lo que sigue al pack o a `era-defaults.json` (incluida
+  la enmienda de 1982-83, si se acepta).
+- La parada sin ruedas (solo combustible, p. ej. 2005) sale del plan de `planStop` (`tyres === false`): sin pistolas ni
+  ruedas, y sin gatos si el plan no los usa.
+
+| Era (NV, verificar) | Roles de ruedas y salida | Notas |
+|---|---|---|
+| 1977-2009 | gato delantero y trasero, 4 × (pistola + rueda), piruleta | Tamaño de equipo pending; repostaje según `rules.refuelling` |
+| 2010-2026 | gatos, 4 × (pistola, quitar, poner), 2 estabilizadores, alerón delantero ×2, piruleta o semáforo | Semáforo frente a piruleta por equipo y año: pending |
+
+**Animación pura** `three/pitCrew.js`* (`crewPoseAt(stopPlan, stopT, era) → transformaciones por rol`): función del reloj
+de parada del motor (HP-0), sin estado propio, igual en repeticiones y saltos, sin `Math.random`:
+
+| Fase / etapa del motor | Qué se ve |
+|---|---|
+| `BOX_APPROACH` (desde `crewLeadSec`) | El equipo sale del garaje a sus marcas; ruedas nuevas en el suelo con su compuesto |
+| `marks` | Coche entra en las marcas; gato delantero listo |
+| `jackUp` | Gatos bajo morro y trasera; la carrocería sube `liftHeightM` |
+| `wheels` (por rueda, su `start`/`duration`) | Pistola afloja → rueda vieja sale `wheelPullM` → rueda nueva entra → pistola aprieta → brazo arriba; en el instante de `gunOn` el neumático visible cambia al compuesto nuevo |
+| `wing` | Ajuste (giro del flap delantero) o cambio (alerón sale y entra) |
+| `refuel` | Boquilla enganchada durante su duración (solo eras de repostaje) |
+| `jackDown` | Gatos fuera, coche baja |
+| `release` | Piruleta arriba o semáforo verde; el coche sale |
+| Error del motor (`mistake`) | La rueda/etapa errónea se alarga: pistolero que repite, brazo sin levantar, gato que tarda; retención por salida insegura con piruleta abajo |
+
+Las ruedas: se mueve el nodo de rueda o, si en ese GLB el nodo arrastra disco y mangueta, una **copia** del neumático
+(lista por coche en `pit-crew.json wheelSwap.useProxy`). Modo rápido: sin plan por etapas, se usa un plan genérico de la
+era con la duración total (`stopTotal` de HP-0).
+
+**Rendimiento (RNF-02).** Geometrías y materiales compartidos entre todos los equipos; un `InstancedMesh` por pieza y por
+pose o figuras con huesos posados a mano como `steeringRig.js`, sin `AnimationMixer` por coche; cero reservas de memoria
+en el bucle; equipo completo solo para coches a menos de `fullCrewM` de la cámara, siluetas o nada más lejos.
+
+### 6.3 Ficheros
+
+| Fichero | Propiedad |
+|---|---|
+| `tools/assets/blender/build_pit_crew.py`*, `data/pit-crew-assets.json`* (generado), `engine/packs/schema/pit-crew-assets.schema.json`*, `data/balance/pit-crew.json`*, `engine/packs/schema/pit-crew.schema.json`*, `three/pitCrew.js`*, `three/pitCrewRig.js`* (cuerpo del gancho `pitCrewRig.update` de HP-0, con el respaldo de cápsulas), `three/pitCrew.test.js`* | HP-5 (exclusivos) |
+| `three/Race3D.js` | No se toca en la ola 1: HP-0 deja el gancho `pitCrewRig.update(entry, pose, stopPlan)` en el lugar de `buildCrew` y su uso (l. 239-256, 826-840) y del movimiento de ruedas |
+| `three/audio/ambience.js` (leer `stopPlan.events` de HP-0) | HP-5 |
+| `data/balance/broadcast.json sequences.pitStop` (tiros a los mecánicos) | HP-5 |
+| Entrada `crew` del diccionario `STAGES` de `build_assets.py`, sección `crew` de `assets.config.json` y de `tools/assets/README.md` | HP-5 |
+| `components/Showroom.js` (sección de mecánicos con autor/licencia/modificado) | HP-5, en la ola 2 tras HP-3 |
+| `data/manager-assets.json` | No lo toca (manifiesto propio `pit-crew-assets.json`) |
+
+Patrón de tests: `"pitCrew|ambience"`.
+
+### 6.4 Claves de datos
+
+| Clave | Valor inicial | Estado |
+|---|---|---|
+| `pit-crew.json eras[].{from, to, roles[], positions.<rol>.{x, z, yaw}, crewSize}` | tabla §6.2 | pending (S: reglamento deportivo y fuentes con marca S/V/NV) |
+| `pit-crew.json release.{byTeamYear[], default: "lollipop"}` | piruleta por defecto | pending |
+| `pit-crew.json lift.{liftHeightM}` | 0,08 | pending |
+| `pit-crew.json wheelSwap.{wheelPullM, useProxy[]}` | 0,6, [] | pending |
+| `pit-crew.json poses.<rol>.<pose>` (cuaternios locales por hueso, 15 huesos de §6.2) | generado por `build_pit_crew.py` | measured (pipeline) |
+| `pit-crew.json keyframes.<rol>[] = {stage, at, pose}` (`at` = fracción 0-1 de la etapa o de la ventana de la rueda, nunca segundos; `pose` = nombre de la tabla de poses) | por rol, poses de §6.2 | pending |
+| `pit-crew.json lod.{fullCrewM, silhouetteM}` | 60, 150 | pending |
+| `pit-crew.json refuelRig.{requires: "rules.refuelling"}` | — | measured (contrato) |
+| `broadcast.json sequences.pitStop.crewLeadSec` | 1,5 (existente) | measured |
+
+Las duraciones de las etapas salen **solo** de `planStop` (`race-pit.json pitStop.eras`), nunca de la vista.
+
+### 6.5 Tests y aceptación
+
+1. `pitCrew.test.js`*: coche elevado solo entre el fin de `jackUp` y el de `jackDown`; cada rueda fuera y dentro dentro de
+   su propia ventana; compuesto nuevo visible desde `gunOn`; la rueda del error tarda más; misma pose al saltar a un
+   instante que al llegar reproduciendo. Repostaje: recorrer las temporadas con `rulesFor` y comprobar que el equipo de
+   repostaje aparece exactamente cuando `rules.refuelling` es verdadero, con casos explícitos 1981, 1982 y 1983 (siguen
+   la regla del pack o de `era-defaults.json`), 1984, 1993, 1994, 2005, 2009 y 2010. Parada sin ruedas: con un plan de
+   `planStop` con `tyres === false` (p. ej. 2005) no hay pistolas ni ruedas.
+2. Esquemas de `pit-crew.json` y `pit-crew-assets.json`; cobertura de eras (piruleta/semáforo por año, ningún rol fuera
+   de su era).
+3. Los eventos que ve la vista coinciden con `stopEvents` del sonido (mismos instantes).
+4. Las huellas de §7 sin cambios (HP-0 solo añade salida).
+5. Respaldo: parada con `pit-crew-assets.json` vacío (sin errores; poses aplicadas a las cápsulas) y parada con coche
+   procedural (la carrocería sube y las ruedas de `userData.wheels` salen y entran).
+6. Rendimiento: 22 coches con un pit masivo bajo SC a ≥ 50 fps en 1080p con LOD medio (RNF-02), medido con el script
+   Playwright de §8.3 y el contador de la vista.
+7. Playwright (§8.3): parada en Shanghái, cámara de box: gatos, ruedas, piruleta y salida en orden.
+
+Aceptación: en una parada de 2024 se ven los roles de §6.2 moverse con las etapas del motor y la parada dura lo que dice el
+cronómetro de la tarjeta; en 2008 aparece la boquilla y en 2010 no.
+
+Dependencias: HP-0 (reloj y plan de parada, gancho `pitCrewRig.update`, `STAGES` de `build_assets.py`). El pipeline
+Blender puede empezar en la ola 0 sobre el pre-commit de `build_assets.py`.
+
+---
+
+## 7. HP-0 — Contrato motor → vista (primero, corto)
+
+**Salida nueva más una orden nueva expuesta** (`setBoost` por el worker). Sin órdenes, ningún cambio en tiradas ni
+estado del motor: las huellas de la lista de abajo quedan idénticas byte a byte. `setBoost` sí cambia la simulación
+cuando se usa (`stepRace.js setBoost` → retimed), por eso lleva su propio test de determinismo.
+
+| Campo | Dónde | Formato | Para |
+|---|---|---|---|
+| `soc` (cuota del almacén ×1000), `dk` (kW de despliegue **del almacén**, sin `mguhDirectKw`), `hk` (kW recuperados) | rastro por paso (`raceSession.js shot`), interpolado en `raceClock.js` | enteros compactos como `wo`/`fwo` | HP-1, HP-2 |
+| `energy.{storeDeployKw, overtakeArmed, overtakeActive, storeMJ, deployLimitMJ, harvestLimitMJ}` (`deployLimitMJ = null` en `ers2026`: el reglamento no fija límite de despliegue por vuelta) | `snapshot` (`energySnapshot`, `stepRace.js:2936`) | objeto | HP-1, HP-2 |
+| `drsEligible` (2011-2025) / `aeroAvailable` (2026) | rastro por paso y snapshot, calculados con `rules.js drsOpen` / `aero.js wingsOf` (lluvia, vueltas 1-2, reinicio tras SC, amarilla en zona, SC/VSC/roja, pit) | 0/1 | HP-1, HP-2 (la vista solo la lee) |
+| `laneS` (metros en el carril ×10) | rastro por paso en el pit, **sacado de `lane.cars.s`** (`laneStateOf`, ya existe) | entero | HP-4 |
+| `stopT` (s desde que el coche paró) y `stopTotal` | rastro por paso en `STATIONARY`; `stopT` **sacado de `inStop`** (`pitStageOf`, que ya alimenta `pitStage: {name, t}`, `stepRace.js:2971`) | entero ms | HP-2, HP-5 |
+| `stopPlan` (`stages[]` con `start/duration`, `wheels[]`, `mistake{stage, role, wheel, delay}`, `tyres`, `refuelSec`, `wing`, `compound`, `events` = `stopEvents(plan)`) | **una vez por parada** en el parche de coche, no por paso. `stopPlan.events` **unifica** `pitStage.events`/`pose.pitEvents` (que `ambience.js:195` ya lee): misma fuente para sonido y vista | objeto | HP-5, sonido |
+| `setBoost` en `COMMANDS` | `raceSession.js:40`; se rechaza si `commandsFor(rules, car).boost` está vacío (coche atmosférico o año sin boost) | — | HP-2 |
+| `components/energyModel.js`* (puro: `energyGaugeOf(rules, car, pose)` → `{system, kind: allowance\|charge\|boost\|null, share, dir, clipping, lap{deploy, deployLimit, harvest, harvestLimit}, overtake{armed, active}, aero{eligible, open}}`; regla de `kind` en §2.3) | nuevo | — | HP-1 y HP-2 (una sola fuente, no pueden discrepar) |
+
+**Pre-commits de estructura en la ola 0** (para que la ola 1 no edite las mismas líneas):
+
+1. `tools/assets/build_assets.py`: `main()` pasa de la tupla literal de etapas y la cadena de `if` a un diccionario
+   `STAGES = {name: fn}` con un hueco comentado por paquete (`# HP-3: flaps`, `# HP-4: pitlane`, `# HP-5: crew`) en
+   líneas distintas, y el docstring "Etapas:" dividido en un párrafo por etapa. Sin cambio de comportamiento. Además
+   generaliza `OVERCUT_ASSETS_OUT`/`OVERCUT_ASSETS_CACHE` a todas las etapas (§8.3).
+2. `three/Race3D.js`: dos ganchos vacíos que delegan en módulos propios: `pitLanePose(entry, pose)` alrededor de la
+   l. 727 (`three/pitLanePose.js`*, comportamiento actual) y `pitCrewRig.update(entry, pose, stopPlan)` en el lugar de
+   `buildCrew` y su uso (l. 239-256, 826-840) y del movimiento de ruedas cerca de `setAero` (l. 797-805)
+   (`three/pitCrewRig.js`*, con las cápsulas actuales). HP-4 y HP-5 rellenan solo su módulo; `Race3D.js` no se toca en
+   la ola 1.
+3. `components/energyGauge.js`: esqueleto con la firma fijada `<EnergyGauge model={energyGaugeOf(...)} size="band" |
+   "mini" busKey={...} />` y `paint(el, model)` para escritura directa al DOM desde el bus (RNF-02), más un test de
+   contrato (`energyGauge.contract.test.js`). HP-1 rellena el cuerpo; HP-2 solo lo importa.
+4. Partir los tests que mezclan banda y tarjeta (si `hud4`/`hudC2` tienen casos de tarjeta, o `hud3`/`hud6`/`hud7`/
+   `hudC1`/`hudC3` casos de banda) para que cada fichero sea de un solo paquete (§2.4, §3.4).
+5. Script Playwright y entorno del worktree (§8.3).
+
+Ficheros (exclusivos de HP-0 durante su ventana corta): `engine/worker/raceSession.js`, `components/raceClock.js`,
+`engine/sim/stepRace.js` (solo `energySnapshot`, `snapshot`, banderas de alerón y publicación del plan),
+`components/energyModel.js`*, `components/energyGauge.js` (esqueleto), `three/Race3D.js` (ganchos),
+`three/pitLanePose.js`*/`three/pitCrewRig.js`* (esqueletos), `tools/assets/build_assets.py` (estructura),
+`engine/worker/raceWorker.test.js`, `raceClock.test.js`, `overcut/frontend/scripts/playwright/hudPit.mjs`*.
+
+Tests:
+
+1. Huellas sin cambios byte a byte: `raceGolden.test.js` (modo rápido), `equivalence.test.js`, `commands.test.js`,
+   `tactics.scaffold.test.js`, `tacticsDamage.test.js` y `raceWorker.test.js` (modo por pasos). "Golden idéntico" solo
+   no basta: `raceGolden` no cubre `stepRace`.
+2. Nuevo: hash del estado del motor (sin los campos nuevos del rastro) en una carrera por pasos con semilla fija, igual
+   antes y después de HP-0.
+3. RNF-05/RF-SIM-15: misma semilla y misma secuencia con `setBoost` por el worker da la misma salida byte a byte;
+   `setBoost` se rechaza cuando `commandsFor` no la ofrece (coche atmosférico de 1985; 1990).
+4. Los campos existen en `STATIONARY`/pit y son nulos fuera; `soc` interpolado sin saltos entre pasos; `storeDeployKw` = 0
+   a fondo sin despliegue en 2014-2025; `drsEligible` = 0 en vueltas 1-2, en mojado y tras reinicio con SC;
+   `aeroAvailable` = 0 con SC en 2026; `deployLimitMJ` = `null` en 2026.
+5. `build_assets.py` refactorizado: mismas etapas aceptadas y mismo orden de ejecución (test de humo con `--help`/lista
+   de etapas).
+6. Tamaño del mensaje por paso medido antes y después (≤ +10 %); RNF-01 sin empeorar.
+
+Patrón: `"raceWorker|raceClock|raceGolden|equivalence|commands|tactics|energyModel|energyGauge.contract"`.
+
+---
+
+## 8. Orden de trabajo, propiedad de ficheros y fusiones
+
+### 8.1 Olas
+
+| Ola | Paquetes en paralelo (un agente y un *worktree* cada uno) | Condición de cierre |
+|---|---|---|
+| 0 | HP-0 (contrato, pre-commits de estructura, Playwright y entorno de §8.3) | Huellas de §7 idénticas, suite verde, fusionado |
+| 1 | HP-1 · HP-2 · HP-3 (pipeline + runtime + sesiones) · HP-4 capas 1 y 3 · HP-5 (pipeline + `pitCrew.js` + rig) | Cada uno con su patrón de tests, build y captura Playwright |
+| 2 | Fusión en orden **HP-4 → HP-3 → HP-5** (más HP-1 y HP-2, que no generan datos), desde el checkout principal; cada paso regenera solo su parte (abajo) | Suite completa, build, esquema de `hud.json` con `--testPathPattern "hud\|broadcastHud"` |
+| 3 | HP-4 capa 2 (aproximación en el motor, bandera encendida) tras OVT-3 | Golden regenerado aparte, 7.2 repetida |
+| — | Subida de releases de GLB (coches con alerones, mecánicos, circuitos) | **Con permiso del usuario** |
+
+Regeneración en la ola 2 (comandos exactos, desde el checkout principal ya fusionado):
+
+1. HP-4: `python tools/assets/build_assets.py pitlane splines` → `data/splines.json` (HP-4 ya lo commiteó en su rama en
+   la ola 1; aquí solo se repite si la fusión lo pide).
+2. HP-3: `python tools/assets/build_assets.py cars manifest --keep-circuits` → LOD con alerones y
+   `data/manager-assets.json` solo para coches (no reescribe las splines del motor).
+3. HP-5: `python tools/assets/build_assets.py crew` → GLB de mecánicos y `data/pit-crew-assets.json`; no toca
+   `manager-assets.json`.
+
+HP-3 y HP-5 pueden arrancar su parte de Blender en la ola 0, sobre el pre-commit de `build_assets.py` de HP-0.
+
+### 8.2 Ficheros compartidos y cómo se fusionan
+
+| Fichero | Paquetes | Regla |
+|---|---|---|
+| `data/balance/hud.json`, `engine/packs/schema/hud.schema.json` | HP-1: `broadcast.*` y `layout.blocks.centre` (esquema: `properties.broadcast`, línea ~732, y `properties.layout.properties.blocks.properties.centre`); HP-2: `driverPanel.*`, `layout.cards.*` y `layout.blocks.cards` (esquema: `properties.driverPanel`, `properties.layout.properties.cards`, `properties.layout.properties.blocks.properties.cards`) | **Propiedad por clave**, no por bloque de primer nivel; validar esquema en la ola 2 con `--testPathPattern "hud\|broadcastHud"` |
+| `components/hudLayout.js` | HP-1: `zones()` y la rama `centre`; HP-2: `cardOpenOf` (regla `foldIn`) | Funciones distintas, tests separados |
+| `components/LiveRace.js` | HP-2 (extracción de `DriverCard` l. 1418-1818, `QUICK_COMMANDS`) | Solo HP-2 lo edita |
+| `components/energyGauge.js` | HP-0 (esqueleto y firma), HP-1 (cuerpo), HP-2 (solo import) | Nadie más lo crea: sin conflicto add/add |
+| `components/raceClock.js` | HP-0 (campos), HP-4 (`laneAt`) | HP-0 primero; HP-4 rebasa |
+| `engine/sim/stepRace.js` | HP-0 (snapshot), HP-4 capa 2 (`enterPit`), OVT-3 | HP-0 en ola 0; HP-4 capa 2 en ola 3 |
+| `engine/sim/lateral.js` | HP-4 capa 2, OVT-3 | Secuencial, nunca a la vez |
+| `three/Race3D.js` | HP-0 (ganchos `pitLanePose` y `pitCrewRig.update`) | Solo HP-0 en la ola 0; en la ola 1 HP-4 rellena `pitLanePose.js` y HP-5 `pitCrewRig.js`, y nadie toca `Race3D.js` |
+| `data/balance/race-pit.json`, `data/balance/race-pit.schema.json` | HP-4 (`pitLane.entryApproach`) | Exclusivos de HP-4; HP-5 usa `pit-crew.json` propio |
+| `data/seasons/curated/era-defaults.json` | HP-3 (`drs.sessions` y su `_amendments`) | Solo esas claves |
+| `data/balance/cameras.json` | HP-3 (`aeroFlaps`), HP-1 (filas del volante, si hace falta) | Por clave |
+| `components/Showroom.js` | HP-3 (coches: "modificado"), HP-5 (sección de mecánicos) | HP-5 rebasa sobre HP-3 en la ola 2 |
+| `tools/assets/build_assets.py` | HP-0 (diccionario `STAGES`), HP-3 (entrada `flaps` y `lod_source`), HP-4 (entrada `pitlane`), HP-5 (entrada `crew`) | Cada paquete añade una línea en su hueco del diccionario y su función; `lod_source` es solo de HP-3; `stage_circuits` no se toca |
+| `tools/assets/assets.config.json`, `tools/assets/README.md` | HP-3, HP-4, HP-5 | Una sección por paquete; el README dice además en qué subcarpeta de la `.cache` principal escribe cada uno (§8.3) |
+| `data/splines.json` | HP-4 | Generado con `build_assets.py splines`, commiteado en la rama de HP-4; nunca a mano |
+| `data/manager-assets.json` | HP-3 | Generado con `manifest --keep-circuits` en la ola 2; nunca a mano |
+| `data/pit-crew-assets.json` | HP-5 | Generado con `crew`; nunca a mano |
+| `CLAUDE.md` | todos | Una línea al cerrar la tanda, en la fusión |
+
+**Esquemas.** Un test (`dataSchemas.hudPit.test.js`*, de HP-0 con un caso por paquete que cada uno rellena) valida contra
+su esquema cada fichero nuevo (`car-flaps.json`, `pit-crew.json`, `pit-crew-assets.json`) y los bloques nuevos de
+`hud.json`, `cameras.json` y `race-pit.json`.
+
+**Tests por paquete.** Para iterar, cada paquete ejecuta solo su patrón:
+
+| Paquete | `--testPathPattern` |
+|---|---|
+| HP-0 | `"raceWorker\|raceClock\|raceGolden\|equivalence\|commands\|tactics\|energyModel\|energyGauge.contract"` |
+| HP-1 | `"broadcastHud\|energyGauge\|energyModel\|hud4\|hudC2"` |
+| HP-2 | `"driverCard\|hud3\|hud6\|hud7\|hudC1\|hudC3\|raceView"` |
+| HP-3 | `"aeroFlaps\|carFlaps\|assetCar\|stepSession\|session"` |
+| HP-4 | `"pitEntry\|pitLane\|calibratedCircuit\|raceClock\|trackGeometry"` |
+| HP-5 | `"pitCrew\|ambience"` |
+
+En Git Bash: `CI=true npx react-scripts test --watchAll=false --testPathPattern "<patrón>"`. En PowerShell:
+`$env:CI='true'; npx react-scripts test --watchAll=false --testPathPattern "<patrón>"`. La suite completa
+(`--testPathPattern overcutManager`) queda solo para el cierre de cada paquete y la ola 2.
+
+Cada paquete se cierra con: suite del Manager en verde, `npm run build`, huellas de §7 sin regenerar (salvo HP-4 capa 2,
+en commit aparte), capturas con el script Playwright de §8.3, fila en §10 y commit que cite los requisitos de §0.
+
+### 8.3 Entorno del worktree
+
+`build_assets.py` resuelve `CACHE = tools/assets/.cache` (RAW, OUT, `ktx/bin`, `geo/f1-circuits.geojson`) relativo al
+propio checkout, y `.gitignore` excluye `tools/assets/.cache/`, `tools/assets/node_modules/` y
+`overcut/frontend/public/manager-assets/`. Un worktree nuevo no tiene LOD de origen (`<id>.lod0.steer.glb`), GLB de
+circuito preparados, `toktx` ni `gltf-transform`. Hoy solo la etapa steering admite `OVERCUT_ASSETS_OUT` (`CARS_IN`,
+línea 73), y solo para lectura. Reglas:
+
+1. **Caché principal en solo lectura.** HP-0 generaliza `OVERCUT_ASSETS_OUT` y `OVERCUT_ASSETS_CACHE` a todas las
+   etapas (RAW, OUT, KTX_BIN, GEO). Cada worktree los apunta a `C:/Users/hugoe/Documents/Proyectos/OverCut/tools/assets/.cache`
+   y no escribe en sus carpetas existentes.
+2. **Salidas en subcarpeta propia de la caché principal:** HP-3 en `.cache/flaps/`, HP-4 en `.cache/pitlane/`, HP-5 en
+   `.cache/crew/` (y MPFB reutilizado desde la instalación de `setup_mpfb.py` del principal vía
+   `BLENDER_USER_RESOURCES`). Cada paquete lo deja escrito en su sección del README. Así las salidas no se pierden al
+   fusionar.
+3. **Dependencias de Node:** `npm install --legacy-peer-deps` en `tools/assets` y `overcut/frontend` del worktree, o una
+   unión de directorio (`mklink /J`) a los `node_modules` del principal.
+4. **Generación final desde el principal:** la ola 2 ejecuta los comandos de §8.1 (`build_assets.py pitlane splines`,
+   `cars manifest --keep-circuits`, `crew`) desde el checkout principal ya fusionado, leyendo las subcarpetas de la regla
+   2.
+5. **Playwright.** HP-0 añade `overcut/frontend/scripts/playwright/hudPit.mjs`* con `playwright-core` como
+   devDependency de `tools/assets`. Argumentos: ruta (por defecto `http://localhost:<PORT>/#/careerMode/manager`), año,
+   equipo, cámara y escenario (onboard, parada, entrada al pit, sesión); guarda capturas en
+   `docs/manager/validation/hud-pit/<paquete>/`. Arranque: `npm start` en el `overcut/frontend` del worktree con un
+   `PORT` distinto por agente (HP-1 3001, HP-2 3002, HP-3 3003, HP-4 3004, HP-5 3005). `public/manager-assets/` del
+   worktree es una unión de directorio al del checkout principal (los GLB no están en git). Nunca se guardan fotogramas
+   del vídeo de referencia.
+
+---
+
+## 9. Contradicciones con el SRS y enmiendas propuestas
+
+1. **RF-SIM-05 y tabla 6.2 (2026).** El SRS dice "modo de adelantamiento manual" y el motor solo tiene `harvest /
+   balanced / deploy / overtake`. El usuario pide batería para "boost" además de "overtake mode". Si se refiere al botón
+   de despliegue extra del reglamento 2026 distinto del modo adelantamiento, **no existe en el motor** y añadirlo exige
+   enmendar la 6.2 (columna Energía 2026: *"modo adelantamiento a < 1 s y despliegue extra a voluntad del piloto"*),
+   datos en `rules.js ENERGY_MODES`, `race-energy.json` y `era-defaults.json`, y regenerar el golden. Fuente ya en el
+   repo: `race-energy.json` cita el reglamento técnico FIA 2026, Section C, Issue 18 (art. C5.2.8: recarga por vuelta de
+   8,5 MJ + 0,5 MJ con modo adelantamiento, sin límite de despliegue por vuelta), por eso `deployLimit` es `null` en
+   `ers2026`. Falta verificar el reglamento deportivo FIA 2026, Section B, art. B7.2 (uso de la energía a voluntad del
+   piloto), que es donde estaría el "boost". Mientras no se decida, "boost" se muestra solo como el turbo de los coches
+   turbo (`boostOfCar`).
+2. **RF-SIM-05 (KERS).** El motor modela KERS como asignación por vuelta rellenada en la línea (`stepRace.js:907`), no
+   como carga. Enmienda: *"KERS: energía por vuelta limitada (400 kJ) que se repone cada vuelta"*; el indicador lo rotula
+   como asignación. Cambiar a carga física toca la calibración y el golden.
+3. **RF-SIM-08.** El SRS dice "desactivado en las dos primeras vueltas", no habla de sesiones ni nombra la aero activa
+   de 2026 (que ningún RF cubre; solo la tabla 6.2, "Aero activa en lugar de DRS"). Enmienda: *"DRS de 2011 a 2025 con
+   zonas por circuito y regla de 1 s; desactivado con lluvia, en las dos primeras vueltas, tras un reinicio con SC y con
+   amarilla en la zona. En 2026, aero activa (alerón delantero y trasero) en las rectas designadas, cerrada con SC, VSC y
+   bandera roja. En libres y clasificación, DRS libre en 2011-2012 y en zonas desde 2013; aero activa 2026 en todas las
+   sesiones"* (NV). La parte de sesiones entra en `era-defaults.json drs.sessions` con `status: "pending"` y una entrada
+   en `_amendments`, no en `sessions.json`.
+4. **RF-SIM-13.** El SRS pide ventana A-F del estratega y el motor no publica `plan.window`. HP-2 usa una ventana
+   derivada del plan rotulada como tal; enmienda o paquete de motor aparte (pregunta abierta).
+5. **Criterio 7.2 y `calibratedCircuit.test.js`.** El contrato "extremos del carril sobre el eje" choca con una entrada
+   realista. Enmienda: *"los extremos del carril de boxes coinciden (≤ 0,5 m) con el borde de la pista del lado del pit en
+   el punto de separación, medido contra la línea pintada o el trazado real con revisión manual"* (amplía la enmienda de
+   CLAUDE.md sobre escapatorias).
+6. **RF-STF-07** es prioridad C (*pit crew* con entrenamiento y fatiga). HP-5 solo da modelos y animación; la fatiga ya
+   está en `planStop` (`crewFactor`). Sin cambio de prioridad.
+7. **SRS §4.3 (GLB desde GitHub Releases).** Los GLB procesados se sirven desde nginx y se respaldan en el repo privado
+   de releases; ya está escrito en CLAUDE.md, se mantiene.
+8. **RNF-09.** Los alerones y los mecánicos son 3D: su equivalente 2D es el chip de alerón (tres estados con palabra) y
+   el cronómetro de parada de la tarjeta, presentes también sin 3D.
+9. **RNF-08.** El SRS pide "todo texto por `react-intl`"; el módulo usa `t(es, en)` de `texts.js` (ningún componente usa
+   react-intl). Se mantiene esa convención en esta tanda (HP-2 en `texts.js`, HP-1 en `broadcastTexts.js`, ninguno
+   inline, con test de ES y EN por rótulo) y se propone enmendar RNF-08 ("todo texto con versión ES y EN en un fichero de
+   textos del módulo") o migrar a react-intl más adelante.
+10. **Repostaje 1982-83 y plantilla del pit crew.** `era-defaults.json _amendments` y CLAUDE.md recogen que repostar era
+    legal en 1982-83 (enmienda propuesta `refuelling=true`). HP-5 no codifica el repostaje por años: lo lee de
+    `rules.refuelling`, así que sigue a la enmienda cuando se acepte.
+11. **SRS §3.3/§7.3 (`riskRipped`).** El GLB de Shanghái es `riskRipped`; HP-4 guarda la geometría de la entrada en
+    `splines.json`/`review.pit` para que el carril procedural la use en builds públicas.
+
+---
+
+## 10. Estado
+
+| Paquete | Estado | Notas |
+|---|---|---|
+| HP-0 | Pendiente | Primero; contrato + pre-commits (`STAGES`, ganchos de `Race3D`, esqueleto de `energyGauge`, tests partidos, Playwright, entorno §8.3); huellas idénticas |
+| HP-1 | Pendiente | Incluye el arreglo del chip de energía en 2026 (`"ers2026"`) |
+| HP-2 | Pendiente | Ventana de parada derivada del plan hasta decidir §9.4 |
+| HP-3 | Pendiente | Pipeline sobre el pre-commit de HP-0; reconstruye 76 LOD → subida de releases con permiso |
+| HP-4 | Pendiente | Capas 1 y 3 en la ola 1; capa 2 (motor) tras OVT-3 |
+| HP-5 | Pendiente | Pipeline Blender sobre el pre-commit de HP-0; runtime tras HP-0 |
+| Revisión humana de renders de alerones | Pendiente | Tras HP-3; correcciones en `flaps.review.<id>` |
+| Revisión humana "sin parecido al píxel" | Pendiente | Tras HP-2, sobre las capturas de `docs/manager/validation/hud-pit/` |
+
+Abierto antes de empezar: OVT-3 pendiente en la misma rama (toca `stepRace.js`, `lateral.js`, `duel.js`); todas las cifras
+de era (huecos del flap, tamaños de equipo, piruleta/semáforo, DRS en sesiones) están `pending` hasta verificarlas con la
+FIA o fuentes con marca S/V/NV.
+
+### 10.1 Preguntas para el usuario
+
+1. "Boost" en el HUD: ¿el turbo de los coches turbo (existe; `boostOfCar`), o un modo de despliegue extra de 2026 distinto del modo
+   adelantamiento (no existe; exige enmienda §9.1)?
+2. KERS: ¿basta con rotularlo como asignación por vuelta, o se quiere carga física (cambia calibración y golden)?
+3. Ventana de parada: ¿vale la derivada del plan en esta tanda, o se abre un paquete de motor para el estratega (A-F)?
+4. ¿Permiso para reconstruir y volver a subir las releases de coches (alerones), mecánicos y circuitos (Shanghái)?
+5. HP-4 capa 2 mueve el golden y la validación 7.2: ¿se hace después de OVT-3 o se pausa OVT-3?
+6. Casco de los mecánicos: ¿modelo propio, o reutilizar la base CC-BY de Miopass con su atribución?
+7. ¿Se aceptan las enmiendas de §9.3 (RF-SIM-08 con aero activa 2026 y DRS en sesiones) y §9.9 (RNF-08 con `t(es, en)`)?
+
+### 10.2 Respuestas del usuario (07/12/2026)
+
+1. **Boost**: el turbo de los coches turbo (1977-88, `boostOfCar`) y, en 2026, el modo adelantamiento (armado / activo).
+   No se crea ningún botón de despliegue extra de 2026: la enmienda §9.1 queda descartada.
+2. **KERS** (2009, 2011-2013): batería como **asignación por vuelta** (se vacía al desplegar y se rellena en la línea).
+   Sin carga física: ni calibración ni golden cambian.
+3. **Entrada al pit (HP-4)**: capas 1 (geometría) y 3 (vista) en esta tanda; la capa 2 (motor) **después de OVT-3**.
+4. **Releases de GLB** (coches con alerones, mecánicos, Shanghái): **de momento no se suben**; se generan y verifican
+   solo en local (`public/manager-assets/`). Volver a preguntar antes de subir nada.
+
+Siguen abiertas: 3 de §10.1 (ventana de parada: por defecto, la derivada del plan), 6 (casco de los mecánicos) y 7
+(enmiendas §9.3 y §9.9). Preguntarlas al retomar antes de lanzar las olas.
+
