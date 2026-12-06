@@ -75,9 +75,9 @@ describe("OVT-0 (a) datos duel.tactics con esquema; claves racecraft muertas fue
 
   it("ships OVT-1's and OVT-2's flags on and the rest off (OVERTAKE-AI §4.5: each package turns its own on at the end)", () => {
     expect(Object.keys(spec.features).sort()).toEqual(
-      ["attackPlanner", "contactShape", "defender", "energyDefend", "maneuverLateral", "opportunist", "physicalWake", "repass", "riskChoice", "sideBySide", "towPullOut", "twoStage", "wakeBySide", "wakeThermal", "wetLine"].sort(),
+      ["attackPlanner", "contactShape", "defender", "energyDefend", "maneuverLateral", "opportunist", "physicalWake", "repass", "riskChoice", "sideBySide", "towPullOut", "twoStage", "wakeBySide", "wakeThermal", "wetLine", "kerbsInFight"].sort(),
     );
-    const ON = ["wakeBySide", "twoStage", "sideBySide", "maneuverLateral", "contactShape", "defender", "repass", "energyDefend", "physicalWake", "towPullOut"];
+    const ON = ["wakeBySide", "twoStage", "sideBySide", "maneuverLateral", "contactShape", "defender", "repass", "energyDefend", "physicalWake", "towPullOut", "kerbsInFight"];
     Object.entries(spec.features).forEach(([key, on]) => expect([key, on]).toEqual([key, ON.includes(key)]));
     expect(anyFeatureOn()).toBe(true);
     expect(featureOn("attackPlanner")).toBe(false);

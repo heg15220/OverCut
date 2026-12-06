@@ -11,63 +11,9 @@
  */
 
 import { lineAt } from "../../engine/trackData";
-import bahrain1 from "../../data/circuits/bahrain-1/kerbs.json";
-import hungaroring3 from "../../data/circuits/hungaroring-3/kerbs.json";
-import interlagos2 from "../../data/circuits/interlagos-2/kerbs.json";
-import monaco6 from "../../data/circuits/monaco-6/kerbs.json";
-import montreal6 from "../../data/circuits/montreal-6/kerbs.json";
-import monza7 from "../../data/circuits/monza-7/kerbs.json";
-import nurburgring4 from "../../data/circuits/nurburgring-4/kerbs.json";
-import shanghai1 from "../../data/circuits/shanghai-1/kerbs.json";
-import silverstone7 from "../../data/circuits/silverstone-7/kerbs.json";
-import spaFrancorchamps4 from "../../data/circuits/spa-francorchamps-4/kerbs.json";
-import suzuka2 from "../../data/circuits/suzuka-2/kerbs.json";
-import austin1 from "../../data/circuits/austin-1/kerbs.json";
-import hockenheimring4 from "../../data/circuits/hockenheimring-4/kerbs.json";
-import imola3 from "../../data/circuits/imola-3/kerbs.json";
-import istanbul1 from "../../data/circuits/istanbul-1/kerbs.json";
-import melbourne1 from "../../data/circuits/melbourne-1/kerbs.json";
-import nurburgring3 from "../../data/circuits/nurburgring-3/kerbs.json";
-import sepang1 from "../../data/circuits/sepang-1/kerbs.json";
-import spaFrancorchamps2 from "../../data/circuits/spa-francorchamps-2/kerbs.json";
-import yasMarina1 from "../../data/circuits/yas-marina-1/kerbs.json";
-import yeongam1 from "../../data/circuits/yeongam-1/kerbs.json";
+import { KERB_FILES, kerbZonesFor, splineIdOf } from "../../engine/trackKerbs";
 
-/** splineId → kerbs.json. */
-export const KERB_FILES = Object.fromEntries(
-  [bahrain1, hungaroring3, interlagos2, monaco6, montreal6, monza7, nurburgring4, shanghai1, silverstone7, spaFrancorchamps4, suzuka2, austin1, hockenheimring4, imola3, istanbul1, melbourne1, nurburgring3, sepang1, spaFrancorchamps2, yasMarina1, yeongam1].map((data) => [data.splineId, data]),
-);
-
-const splineIdOf = (circuit) => {
-  if (!circuit) return null;
-  if (circuit.splineId) return circuit.splineId;
-  return typeof circuit.id === "string" && circuit.id.startsWith("spline:") ? circuit.id.slice(7) : null;
-};
-
-const cache = new Map();
-
-/**
- * The kerbs of a circuit as lap shares: [{ from, to, side: +1 right / -1 left, edgeM }],
- * `to` < `from` for a kerb across the line. Empty without data.
- */
-export const kerbZonesFor = (circuit, files = KERB_FILES) => {
-  const id = splineIdOf(circuit);
-  const data = id ? files[id] : null;
-  if (!data || !(data.lengthM > 0)) return [];
-  if (files === KERB_FILES && cache.has(id)) return cache.get(id);
-  // AUD-C8: the pitch of each kerb's bumps measured on the mesh (extract_kerbs.py v2), else the
-  // circuit's measured median, else null (the reader falls back on audio.json ambience.kerb).
-  const circuitStripe = Number.isFinite(data.stripeM) && data.stripeM > 0 ? data.stripeM : null;
-  const zones = data.kerbs.map((kerb) => ({
-    from: (kerb.fromM / data.lengthM) % 1,
-    to: (kerb.toM / data.lengthM) % 1,
-    side: kerb.side === "right" ? 1 : -1,
-    edgeM: kerb.edgeM,
-    stripeM: Number.isFinite(kerb.stripeM) && kerb.stripeM > 0 ? kerb.stripeM : circuitStripe,
-  }));
-  if (files === KERB_FILES) cache.set(id, zones);
-  return zones;
-};
+export { KERB_FILES, kerbZonesFor };
 
 /** The measured bump pitch of a circuit's kerbs (kerbs.json stripeM, status measured), or null. */
 export const stripeOf = (circuit, files = KERB_FILES) => {

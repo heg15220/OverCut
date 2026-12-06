@@ -338,6 +338,42 @@ aerodinámica (`engine/sim/wakePhysics.js`, datos `race-physics.json wake.physic
   NV) que no devuelve la mayor velocidad del radio exterior se resta al solape que puede conseguir: ≈ 0,8 largos en la
   horquilla de Shanghái (184°), casi nada en una curva rápida.
 
+### 5.4.2 Pianos en la pelea, con una rueda dentro (petición del usuario del 06/12/2026)
+
+*"Si en algún adelantamiento el piloto necesita tocar el piano del circuito para ello, o para defenderse y mantener un
+paralelo, entonces permítelo SIEMPRE que haya al menos 1 rueda dentro de la pista."*
+
+- **Bandera**: `duel.tactics.features.kerbsInFight` (encendida). Apagada, el espacio de siempre para todos (las
+  carreras con todas las banderas apagadas siguen idénticas byte a byte, OVT-0).
+- **Quién**: un coche en pelea (`lateral.js inFight`): en un duelo (`duelRole` distinto de `NONE`) o en un carril de
+  pelea (`ATTACK_IN/OUT`, `DEFEND`, `ALONGSIDE`, `FEINT`, `COVER`, `CUTBACK`, `SIDE_BY_SIDE`). El resto, el espacio de
+  siempre (borde pintado − medio coche − `edgeClearanceMetres`).
+- **Dónde**: solo en las muestras con piano medido en ese lado (`data/circuits/<splineId>/kerbs.json`, que pasa al
+  motor en `engine/trackKerbs.js`; el sonido lo reexporta). Sin piano, más allá de la línea hay hierba, grava o muro.
+  Los circuitos procedurales y los no extraídos no tienen pianos: nada cambia allí.
+- **Cuánto**: el centro del coche llega a `borde + carWidth/2 − rearTyreM` (`kerbReachOf`): la rueda trasera del lado
+  de la pista (la más ancha) entera dentro de la línea. Anchos de rueda en `race-physics.json lateral.trackLimits.eras`
+  (`pending`, de memoria; verificar contra el reglamento técnico de cada año). Ese espacio lo usan el recorte del
+  objetivo, el paso lateral y el solucionador de parejas, el sitio de la salida en la recta DRS (`duel.js`), el carril
+  libre junto al defensor (`attemptShape`) y la salida del rebufo (A1).
+- **Anticipación**: el piano de una muestra solo cuenta si sigue `trackLimits.lookaheadMetres` (8 m, NV; la mediana de
+  los pianos medidos es 10 m) por delante, con el límite más estrecho de esas muestras, para no dejar a nadie sobre un
+  piano que se acaba antes del paso siguiente.
+- **Siempre**: al final de cada paso lateral, ningún coche pasa del límite de pista (`wheelLo/wheelHi`, el mismo
+  `borde + carWidth/2 − rearTyreM` en todas las muestras), ni siquiera el sitio que la regla 3 del solucionador mantiene
+  del paso anterior cuando el piano se acaba. Es la última palabra sobre el lateral.
+- **Vista**: `trackData.js lineAt` no recorta hacia dentro a un coche sobre el piano (límite = borde + el mayor
+  `kerbReachOf` de las eras donde hay piano).
+- **Enmienda de GS-06** (F1M24-CHINA, decisión del usuario del 07/12/2026): en curva lenta, el paralelo puede seguir
+  hasta el vértice apoyado en el piano: Shanghái 2024 da el 15,7 % de las parejas a la par en el vértice (antes ≤ 10 %);
+  el umbral de `lateral.test.js` pasa a ≤ 20 % con la bandera encendida.
+- **Sin cambio**: `fitsAbreast` (tres coches de frente en un reclamo) sigue con el espacio de siempre; los pianos no
+  cuestan agarre ni tiempo en el modo por pasos; las sanciones por límites de pista siguen siendo las del modo rápido.
+- **Medido** (`scripts/overtake/kerbs.js`): Baréin 2024, 4 carreras: coches más allá del espacio de siempre en el 0,25 %
+  de los pasos de coche, 0 pasos con la rueda fuera (antes del tope final, 5 de 1,66 millones por la regla 3); Mónaco
+  2005, 2 carreras: 0,25 % y 0. Con la anticipación de 8 m: Baréin 2024, 0,16 % de los pasos y el tope final actúa 3
+  veces en 4 carreras. `engine/sim/trackLimits.test.js`.
+
 ### 5.5 Resolución en dos etapas
 
 1. **Probabilidad base** (como hoy): `p = clamp(chance · stepScale · f_cover · f_tactic, 0, d.max)`.

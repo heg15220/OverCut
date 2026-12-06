@@ -219,7 +219,11 @@ describe("SIM-C2 GS-06 side by side by corner band (race-physics.json lateral.al
     // eslint-disable-next-line no-console
     console.log(`SIM-C2 GS-06 Shanghai 2024: ${total.slowTurnInPairs} pairs side by side at a slow turn-in, ${total.slowApexPairs} still at the apex; ${total.fastPairs} pair-steps alongside in fast corners, ${total.fastClear} with ≥ 0.3 m`);
     expect(total.slowTurnInPairs).toBeGreaterThan(10);
-    expect(total.slowApexPairs / total.slowTurnInPairs).toBeLessThanOrEqual(0.1);
+    // Enmienda de GS-06 (OVERTAKE-AI §5.4.2, decisión del usuario del 07/12/2026): with the kerbs open to a fight
+    // (duel.tactics.features.kerbsInFight), a pair may keep alongside through a slow corner on the kerb - up to 20 %
+    // still alongside at the apex (15.7 % measured); without them, the old 10 %.
+    const slowLimit = physicsData.duel.tactics.features.kerbsInFight ? 0.2 : 0.1;
+    expect(total.slowApexPairs / total.slowTurnInPairs).toBeLessThanOrEqual(slowLimit);
     expect(total.fastPairs).toBeGreaterThan(10);
     expect(total.fastClear).toBe(total.fastPairs);
   }, 600000);

@@ -36,6 +36,7 @@
 
 import physicsData from "../../data/balance/race-physics.json";
 import { lineAt, positionAt, trackDataFor } from "../trackData";
+import { kerbReachOf, kerbSidesFor } from "../trackKerbs";
 import { carFor, muAt } from "./physics";
 
 export const LATERAL = physicsData.lateral;
@@ -89,11 +90,63 @@ export const lateralSetup = (track, year, n, data = LATERAL) => {
     lo[k] = a;
     hi[k] = b;
   }
+  // OVERTAKE-AI §5.4.2 (petición del usuario del 06/12/2026): the room of a car in a fight (inFight). Where a kerb runs
+  // on a side (engine/trackKerbs.js), it may go beyond the painted edge as far as its track-side wheel stays whole on
+  // the track: centre ≤ edge + carWidth/2 − rearTyreM (kerbReachOf). Elsewhere, and with trackLimits off, the room
+  // of everybody.
+  const loK = Float64Array.from(lo);
+  const hiK = Float64Array.from(hi);
+  const kerbReach = kerbReachOf(year, data);
+  // The track limit itself (every cell, kerb or not): the furthest a car's centre may ever be with its track-side
+  // wheel whole on the track. The last word of each lateral step (stepLateral), over rule 3's held places too.
+  const wheelLo = new Float64Array(m).fill(-Infinity);
+  const wheelHi = new Float64Array(m).fill(Infinity);
+  if (kerbReach !== null) {
+    const kerbs = kerbSidesFor(track, m);
+    // trackLimits.lookaheadMetres: a sample's kerb counts only if the kerb runs on that far ahead (about a step's
+    // travel), so no car is left on a kerb that ends before its next step - where the solver's rule 3 would hold it.
+    const ahead = Math.max(0, Math.ceil((data.trackLimits.lookaheadMetres || 0) / Math.max(1e-6, (track.length || 0) / m)));
+    const runs = (mark, k) => {
+      for (let s = 0; s <= ahead; s += 1) if (!mark[(k + s) % m]) return false;
+      return true;
+    };
+    for (let k = 0; k < m; k += 1) {
+      wheelHi[k] = Math.max(hi[k], td.wr[k] + kerbReach - td.line[k]);
+      wheelLo[k] = Math.min(lo[k], -(td.wl[k] + kerbReach) - td.line[k]);
+      // The lateral is measured from the racing line, which moves: the bound of sample k is the narrowest of the
+      // samples ahead (each never below everybody's room there), so a car on the kerb is still inside it a step on.
+      if (runs(kerbs.right, k)) {
+        let b = Infinity;
+        for (let s = 0; s <= ahead; s += 1) {
+          const q = (k + s) % m;
+          b = Math.min(b, Math.max(hi[q], td.wr[q] + kerbReach - td.line[q]));
+        }
+        hiK[k] = Math.max(hi[k], b);
+      }
+      if (runs(kerbs.left, k)) {
+        let b = -Infinity;
+        for (let s = 0; s <= ahead; s += 1) {
+          const q = (k + s) % m;
+          b = Math.max(b, Math.min(lo[q], -(td.wl[q] + kerbReach) - td.line[q]));
+        }
+        loK[k] = Math.min(lo[k], b);
+      }
+    }
+  }
   return {
     spec,
     data,
     lo,
     hi,
+    loK,
+    hiK,
+    wheelLo,
+    wheelHi,
+    // How many times the track limit had the last word (diagnostics, scripts/overtake/kerbs.js; nothing reads it).
+    wheelClamps: 0,
+    wheelMoved: new Uint8Array(n),
+    wheelGave: 0,
+    kerbReach,
     m,
     source: td.source,
     // Same sense as the lateral offset (components/raceClock.js garages, engine/trackGeometry.js).
@@ -109,8 +162,8 @@ export const lateralSetup = (track, year, n, data = LATERAL) => {
     // touch (their diagonal over the least stretch of an offset line), and each car's drawn pose,
     // remembered for the (P, lat) it was computed at.
     track,
-    reach: drawnReachOf(track, td, lo, hi, spec),
-    ...roughFrameOf(track, spec, lo, hi),
+    reach: drawnReachOf(track, td, loK, hiK, spec),
+    ...roughFrameOf(track, spec, loK, hiK),
     memoP: new Float64Array(n).fill(NaN),
     memoLat: new Float64Array(n).fill(NaN),
     memoX: new Float64Array(n),
@@ -201,10 +254,10 @@ const roughFrameOf = (track, spec, lo, hi) => {
   return { roughX, roughY, roughNx, roughNy, roughErr, roughDiag: diag };
 };
 
-/** A lateral `l` outside the room at distance share `d` (by more than rounding). */
+/** A lateral `l` outside the room at distance share `d` (by more than rounding) - the widest room, a fight's (§5.4.2). */
 const outsideRoom = (G, d, l) => {
   const k = Math.min(G.m - 1, (frac(d) * G.m) | 0);
-  return l > G.hi[k] + 1e-9 || l < G.lo[k] - 1e-9;
+  return l > G.hiK[k] + 1e-9 || l < G.loK[k] - 1e-9;
 };
 
 /** GS-07: are cars at (Pa, la) and (Pb, lb) certainly too far apart for their drawn boxes to touch? */
@@ -307,6 +360,29 @@ export const fitsAbreast = (G, d, cars) => {
 const clampAt = (G, d, value) => {
   const k = cellOf(G, d);
   return value < G.lo[k] ? G.lo[k] : value > G.hi[k] ? G.hi[k] : value;
+};
+
+/** OVERTAKE-AI §5.4.2: the lanes of a fight - attacking, defending, covering, alongside, a feint or a cut-back. */
+const FIGHT_LANE = new Uint8Array(LANE_NAMES.length);
+[LANE.ATTACK_IN, LANE.ATTACK_OUT, LANE.DEFEND, LANE.ALONGSIDE, LANE.FEINT, LANE.COVER, LANE.CUTBACK, LANE.SIDE_BY_SIDE].forEach((lane) => { FIGHT_LANE[lane] = 1; });
+
+/**
+ * OVERTAKE-AI §5.4.2 (RF-SIM-07): is car `i` overtaking, defending or keeping a car alongside - in a duel (duel.js
+ * ROLE other than NONE, 0) or in a fight's lane? Such a car may use a kerb (fightRoomAt).
+ */
+export const inFight = (sim, i) => sim.duelRole[i] !== 0 || FIGHT_LANE[sim.latState[i]] === 1;
+
+/** OVERTAKE-AI §5.4.2: roomAt for a car in a fight - beyond the painted edge onto a kerb, one wheel on the track. */
+export const fightRoomAt = (G, d, sign) => {
+  const k = cellOf(G, d);
+  return sign > 0 ? G.hiK[k] : G.loK[k];
+};
+
+/** clampAt with the room of car `i`: a fight's (onto the kerbs) or everybody's. */
+const clampFor = (G, sim, i, d, value) => {
+  if (!inFight(sim, i)) return clampAt(G, d, value);
+  const k = cellOf(G, d);
+  return value < G.loK[k] ? G.loK[k] : value > G.hiK[k] ? G.hiK[k] : value;
 };
 
 /**
@@ -592,7 +668,7 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
       target = 0;
       sim.latState[i] = LANE.RACING;
     }
-    G.target[i] = clampAt(G, d, target);
+    G.target[i] = clampFor(G, sim, i, d, target);
   }
 };
 
@@ -747,7 +823,7 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
     if (!sim.active[i] || sim.inPit[i] !== 0) continue;
     prev[i] = lat[i];
     const free = steer(sim, i, dt);
-    lat[i] = clampAt(G, sim.P[i], free);
+    lat[i] = clampFor(G, sim, i, sim.P[i], free);
     // How far the edge of the road moved this car (the line running close to the edge).
     G.shift[i] = Math.abs(lat[i] - free);
   }
@@ -762,7 +838,8 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
     // OVT-1 (§5.4): a car in a manoeuvre moves apart at its own rate.
     const own = G.maneuver ? G.maneuver.rate[i] * dt : budget;
     const most = prev[i] + (delta > 0 ? own + extra : -own - extra);
-    const bound = delta > 0 ? Math.min(G.hi[k], most) : Math.max(G.lo[k], most);
+    const fight = inFight(sim, i);
+    const bound = delta > 0 ? Math.min(fight ? G.hiK[k] : G.hi[k], most) : Math.max(fight ? G.loK[k] : G.lo[k], most);
     return delta > 0 ? Math.max(0, bound - lat[i]) : Math.min(0, bound - lat[i]);
   };
   // `need` (GS-07): how much further apart the pair must go where drawn; by default the Frenet gap's deficit.
@@ -832,6 +909,47 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
       return true;
     });
     if (!reverted) break;
+  }
+  // OVERTAKE-AI §5.4.2 (petición del usuario: «siempre que haya al menos una rueda dentro de la pista»): no place kept
+  // by rule 3 (last step's, in a cell where the kerb has ended) leaves a car with no wheel on the track. A car brought
+  // back in moves a car beside it on the inside over by as much (within that car's own track limit), and so on
+  // through a group abreast, so the boxes still never overlap.
+  if (G.kerbReach !== null) {
+    const moved = G.wheelMoved;
+    let any = false;
+    for (let k = 0; k < size; k += 1) {
+      const i = G.order[k];
+      moved[i] = 0;
+      const c = cellOf(G, sim.P[i]);
+      if (lat[i] > G.wheelHi[c]) {
+        lat[i] = G.wheelHi[c];
+        moved[i] = 1;
+      } else if (lat[i] < G.wheelLo[c]) {
+        lat[i] = G.wheelLo[c];
+        moved[i] = 1;
+      }
+      if (moved[i]) {
+        G.wheelClamps += 1;
+        any = true;
+      }
+    }
+    const giveWay = (i, j) => {
+      if (Math.abs(lat[j] - lat[i]) >= W - 1e-9 || (!moved[i] && !moved[j])) return true;
+      // The one not brought in gives way, away from the other, to the gap kept side by side.
+      const [stay, go] = moved[i] && !moved[j] ? [i, j] : moved[j] && !moved[i] ? [j, i] : Math.abs(lat[i]) > Math.abs(lat[j]) ? [i, j] : [j, i];
+      const away = lat[go] >= lat[stay] ? 1 : -1;
+      const c = cellOf(G, sim.P[go]);
+      const want = lat[stay] + away * S;
+      lat[go] = away > 0 ? Math.min(G.wheelHi[c], Math.max(lat[go], want)) : Math.max(G.wheelLo[c], Math.min(lat[go], want));
+      moved[go] = 1;
+      G.wheelGave += 1;
+      return true;
+    };
+    for (let guard = 0; any && guard < size; guard += 1) {
+      const before = G.wheelGave;
+      forOverlapping(sim, size, giveWay);
+      any = G.wheelGave !== before;
+    }
   }
   for (let k = 0; k < size; k += 1) {
     const i = G.order[k];

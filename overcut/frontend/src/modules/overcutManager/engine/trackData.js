@@ -30,6 +30,7 @@ import calibrated from "../data/splines.json";
 import raceSim from "../data/balance/race-sim.json";
 import { lineCurvature, minCurvatureLine } from "./racingLineSolver";
 import { poseAt } from "./trackGeometry";
+import { kerbSidesFor, kerbsInFightOn, maxKerbReach } from "./trackKerbs";
 
 export { lineCurvature, minCurvatureLine, normalsOf } from "./racingLineSolver";
 
@@ -147,7 +148,12 @@ export const lineGeometryFor = (circuit) => {
     const step = Math.max(1, (circuit.dist[i + 1] ?? circuit.length) - circuit.dist[i]);
     angles[i] = Math.atan((offsets[(i + 1) % n] - offsets[(i - 1 + n) % n]) / (2 * step));
   }
-  const geometry = { offsets, angles, wl: data.wl, wr: data.wr, marginM: data.marginM };
+  // OVERTAKE-AI §5.4.2: where a kerb runs, a car in a fight may be drawn beyond the painted edge with one wheel on
+  // the track (lateral.js keeps it to its era's reach; the widest reach is the view's bound here). Kept whatever the
+  // flag: lineAt reads duel.tactics.features.kerbsInFight at every call (this cache outlives a flag change).
+  const reach = maxKerbReach(undefined, true);
+  const kerbs = kerbSidesFor(circuit, n);
+  const geometry = { offsets, angles, wl: data.wl, wr: data.wr, marginM: data.marginM, kerbs, kerbReach: reach };
   lineCache.set(circuit, geometry);
   return geometry;
 };
@@ -155,12 +161,13 @@ export const lineGeometryFor = (circuit) => {
 /**
  * The racing line's offset from the centreline (metres, + to the right of travel) and its angle at
  * distance share `P` for a car `lat` metres off the line: Catmull-Rom across the samples, and line
- * plus lateral kept on the asphalt (the measured half widths less the margin), as the view does.
+ * plus lateral kept on the asphalt (the measured half widths less the margin; where a kerb runs, up to the widest
+ * kerb reach beyond the painted edge, OVERTAKE-AI §5.4.2), as the view does.
  * Returns { offset, angle } with `offset` the line's part once clamped (offset + lat is the car's
  * distance from the centreline).
  */
 export const lineAt = (circuit, P, lat = 0) => {
-  const { offsets, angles, wl, wr, marginM } = lineGeometryFor(circuit);
+  const { offsets, angles, wl, wr, marginM, kerbs, kerbReach } = lineGeometryFor(circuit);
   const n = offsets.length;
   const f = fracOf(P) * n;
   const i = Math.floor(f) % n;
@@ -172,8 +179,11 @@ export const lineAt = (circuit, P, lat = 0) => {
   let offset = h(offsets[before], offsets[i], offsets[j], offsets[after]);
   const angle = h(angles[before], angles[i], angles[j], angles[after]);
   if (wl && wr) {
-    const left = -(wl[i] + (wl[j] - wl[i]) * k - marginM);
-    const right = wr[i] + (wr[j] - wr[i]) * k - marginM;
+    const kerbed = kerbs && kerbsInFightOn();
+    const wli = wl[i] + (wl[j] - wl[i]) * k;
+    const wri = wr[i] + (wr[j] - wr[i]) * k;
+    const left = -(kerbed && (kerbs.left[i] || kerbs.left[j]) ? wli + kerbReach : wli - marginM);
+    const right = kerbed && (kerbs.right[i] || kerbs.right[j]) ? wri + kerbReach : wri - marginM;
     const total = Math.max(Math.min(left, right), Math.min(Math.max(left, right), offset + lat));
     offset = total - lat;
   }

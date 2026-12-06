@@ -2,7 +2,7 @@
  * WP9 of docs/manager/SIM-FISICA.md (§3.1, §3.7, §3.8; RF-3D-03, RF-3D-04, RNF-09): the live view
  * draws what the step race says, read from the worker's snapshots - the engine's speed (not a
  * difference of positions), its sideways place on top of the engine's racing line, always on the
- * asphalt, and in the pit lane the phase and stage of the stop, with the car standing still in
+ * asphalt - or, in a fight, on a kerb with the track-side wheel on the track (OVERTAKE-AI §5.4.2) - and in the pit lane the phase and stage of the stop, with the car standing still in
  * its box.
  */
 
@@ -14,6 +14,7 @@ import { applyTick, mirrorOf } from "../engine/worker/raceClient";
 import { liveCarAt } from "./raceClock";
 import { onRacingLine, racingLine } from "../three/racingLine";
 import { trackDataFor } from "../engine/trackData";
+import { kerbReachOf, kerbSidesFor } from "../engine/trackKerbs";
 
 describe("WP9 · the live view reads the step race (SIM-FISICA §3.7)", () => {
   const w = weekend({ seed: "view" });
@@ -22,9 +23,11 @@ describe("WP9 · the live view reads the step race (SIM-FISICA §3.7)", () => {
   const mirror = mirrorOf(session.handle({ type: "create", args }));
   const circuit = circuitFor(mirror.race, mirror.year);
   const lapRef = mirror.race.baseLap;
-  const seen = { poses: 0, offRoad: 0, maxV: 0, stationary: 0, stationaryMoving: 0, stages: new Set(), phases: new Set() };
+  const seen = { poses: 0, offRoad: 0, onKerb: 0, maxV: 0, stationary: 0, stationaryMoving: 0, stages: new Set(), phases: new Set() };
   const { wl, wr, marginM } = racingLine(circuit);
   const n = circuit.points.length;
+  const kerbs = kerbSidesFor(circuit, n);
+  const reach = kerbReachOf(mirror.year);
 
   beforeAll(() => {
     // 45 minutes of race in 4 s steps: the first stops happen in it.
@@ -49,11 +52,15 @@ describe("WP9 · the live view reads the step race (SIM-FISICA §3.7)", () => {
         const drawn = onRacingLine(circuit, pose);
         const i = Math.floor((((pose.progress % 1) + 1) % 1) * n) % n;
         const total = (drawn.lineOffset ?? 0) + (pose.lateral ?? 0);
-        // Within the half widths of the samples either side of the car, less its half width and clearance.
+        // Within the half widths of the samples either side of the car, less its half width and clearance; where a
+        // kerb runs, up to the track-side wheel on the painted edge (OVERTAKE-AI §5.4.2: a car in a fight on the kerb).
         const j = (i + 1) % n;
-        const left = Math.max(wl[i], wl[j]) - marginM;
-        const right = Math.max(wr[i], wr[j]) - marginM;
+        const kerbL = reach !== null && (kerbs.left[i] || kerbs.left[j]);
+        const kerbR = reach !== null && (kerbs.right[i] || kerbs.right[j]);
+        const left = Math.max(wl[i], wl[j]) + (kerbL ? reach : -marginM);
+        const right = Math.max(wr[i], wr[j]) + (kerbR ? reach : -marginM);
         if (total < -left - 1e-6 || total > right + 1e-6) seen.offRoad += 1;
+        else if (total < -(Math.max(wl[i], wl[j]) - marginM) - 1e-6 || total > Math.max(wr[i], wr[j]) - marginM + 1e-6) seen.onKerb += 1;
       });
     }
   });
@@ -62,9 +69,10 @@ describe("WP9 · the live view reads the step race (SIM-FISICA §3.7)", () => {
     expect(Array.from(racingLine(circuit).offsets)).toEqual(Array.from(Float32Array.from(trackDataFor(circuit).line)));
   });
 
-  it("every car drawn on track is on the asphalt: line plus the engine's lateral within the half widths", () => {
+  it("every car drawn on track is on the asphalt: line plus the engine's lateral within the half widths (or on a kerb, one wheel in)", () => {
     expect(seen.poses).toBeGreaterThan(1000);
     expect(seen.offRoad).toBe(0);
+    expect(seen.onKerb).toBeLessThan(seen.poses * 0.02);
   });
 
   it("speed comes from the engine, in a racing car's range", () => {

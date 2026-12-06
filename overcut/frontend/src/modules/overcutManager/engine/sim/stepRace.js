@@ -75,7 +75,7 @@ import { byYear, raceBalance } from "../rules";
 import { calibrationFor, damageOf } from "../incidents";
 import { circuitFor } from "../venue";
 import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimMult, claimTouchStep, defenceExitStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, lineRadio, openDuel, passTellStep, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, trySwitchback } from "./duel";
-import { alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, stepLateral } from "./lateral";
+import { alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, fightRoomAt, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, stepLateral } from "./lateral";
 import { gridSlotOf, positionAt } from "../trackData";
 import { cornerNoiseSigmaOf, coverChanceOf, profileFactorsOf, skillZ, triggerFactorOf } from "../drivers/skills";
 import { beginLeaderLap, finishRace, pitDecision, planLap, pushEvent, radioFor, retire, rivalCalls, rollFailure, wetnessAt } from "./lapModel";
@@ -2664,7 +2664,7 @@ const towOpsFor = (state) => {
   TOW_OPS.mayAttack = (i) => mayAttack(state, i);
   TOW_OPS.fullAt = (i) => sim.fullBin[cellOf(i)] === 1;
   TOW_OPS.cornerAt = (i) => inCorner(sim.tables, frac(sim.P[i]));
-  TOW_OPS.roomAt = (P, s) => roomAt(sim.side, P, s);
+  TOW_OPS.roomAt = (P, s) => fightRoomAt(sim.side, P, s);
   TOW_OPS.dAt = (tau) => dAt(sim.tables, tau);
   return TOW_OPS;
 };

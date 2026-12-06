@@ -104,7 +104,7 @@ import { contactConfirmMetres, contactOutcome, contactRetireShare, crowdFactor, 
 import { coldForPass, gripC, windowFor } from "../tyres/thermal";
 import { drsOpen } from "../rules";
 import { pushEvent, wetnessAt } from "./lapModel";
-import { LANE, LANE_NAMES, LATERAL, fitsAbreast, roomAt } from "./lateral";
+import { LANE, LANE_NAMES, LATERAL, fightRoomAt, fitsAbreast } from "./lateral";
 import { dAt } from "./trackTables";
 import physicsData from "../../data/balance/race-physics.json";
 import { DRIVER_BALANCE, contactFactorOf, coverChanceOf, lateBrakeMetresOf, passSkillTerm, skillZ, switchbackSkillTerm, triggerFactorOf } from "../drivers/skills";
@@ -489,7 +489,8 @@ const beginStraight = (state, a, b, z, event) => {
   // On a straight the attacker pulls out to the side with more asphalt left to the end of the move (the corner's
   // inside or outside is decided in the braking zone, which a pass made here never reaches).
   const G = sim.side;
-  const roomOf = (dd, s) => Math.max(0, s > 0 ? roomAt(G, dd, 1) : -roomAt(G, dd, -1));
+  // OVERTAKE-AI §5.4.2: a pass is a fight - the kerbs are room too, with a wheel on the track (fightRoomAt).
+  const roomOf = (dd, s) => Math.max(0, s > 0 ? fightRoomAt(G, dd, 1) : -fightRoomAt(G, dd, -1));
   const reachOf = (s) => Math.min(LATERAL.attackMetres, roomOf(sim.P[a], s), roomOf(sim.spEndD[z], s));
   // Of the sides where the two fit across (the attacker's reach plus the room the defender has on the other side), the
   // one it gets to with the shorter move from where it is; with neither, the one with more room.
@@ -1520,7 +1521,7 @@ const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPredRaw, side = zone
 /**
  * OVT-1 (§5.12): the shape of the touch an attempt may end in (tactics.js contactShape), from what the attack point
  * knows - the overlap the attacker will have (achieved with the two stages, else predicted), its side, the lane left
- * beside the defender at the braking point (lateral.js roomAt), the corner's kind, a clear owner and team-mates - kept
+ * beside the defender at the braking point (lateral.js fightRoomAt, the kerbs included), the corner's kind, a clear owner and team-mates - kept
  * on the attacker for the severity of that touch (shapedOutcome). No draw.
  */
 const attemptShape = (state, i, ahead, zone, side, two, overlap) => {
@@ -1529,7 +1530,7 @@ const attemptShape = (state, i, ahead, zone, side, two, overlap) => {
   const W = G.spec.carWidth;
   const ov = two ? two.ovAch : overlap;
   const at = sim.P[ahead];
-  const spare = side * roomAt(G, at, side) - (side * sim.lat[ahead] + G.spec.separation);
+  const spare = side * fightRoomAt(G, at, side) - (side * sim.lat[ahead] + G.spec.separation);
   const laneWidths = (spare + W) / W;
   const mirror = tacticsSpec().claim.mirrorShare;
   const owner = ov >= 1 - mirror ? 1 : ov < 0 ? -1 : 0;
