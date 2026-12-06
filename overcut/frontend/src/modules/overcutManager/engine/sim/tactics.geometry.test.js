@@ -26,7 +26,7 @@ import { circuitFor } from "../venue";
 import { fromQuickRace, runStepToFinish, stepOnce, toRaceState } from "./index";
 import { airEffect, wakeSideShare } from "./stepRace";
 import { ROLE } from "./duel";
-import { LANE, stepLateral } from "./lateral";
+import { LANE, stepLateral, towTargetOf } from "./lateral";
 import { buildTrackTables, inCorner } from "./trackTables";
 import { claimOwner, executionOverlap, logit, sigmoid } from "./tactics";
 import { totalOf, watchRace } from "./lateralWatch";
@@ -453,4 +453,24 @@ describe("OVT-1 banderas, bandas de pases y determinismo (OVERTAKE-AI §4.5, §7
     const raceOnly = (state) => JSON.stringify({ ...toRaceState(state), events: state.events.filter((event) => event.type !== "duel"), radio: state.radio.filter((message) => !String(message.kind).startsWith("battle-")) });
     expect(raceOnly(quiet)).toBe(raceOnly(one));
   }), 120000);
+});
+
+describe("OVERTAKE-AI §3.1 A1: pulling out of the tow in a train (RF-SIM-06, RF-SIM-07)", () => {
+  const { attackMetres } = physicsData.lateral;
+  const separation = 2.2;
+
+  it("aims at the attack lane when the car ahead is on the centre line or on the other side", () => {
+    expect(towTargetOf(1, 0, attackMetres, separation)).toBeCloseTo(Math.max(attackMetres, separation), 9);
+    expect(towTargetOf(-1, 0.5, attackMetres, separation)).toBeCloseTo(-attackMetres, 9);
+  });
+
+  it("aims a separation clear of the car ahead when that car has pulled out to the same side", () => {
+    // The car ahead already out to +2.6 m (its own pull-out): the follower goes to 4.8 m, not into its wake at 2.6 m.
+    expect(towTargetOf(1, attackMetres, attackMetres, separation)).toBeCloseTo(attackMetres + separation, 9);
+    expect(towTargetOf(-1, -1.5, attackMetres, separation)).toBeCloseTo(-(1.5 + separation), 9);
+    [-3, -1, 0, 1, 3].forEach((latAhead) => [1, -1].forEach((side) => {
+      const target = towTargetOf(side, latAhead, attackMetres, separation);
+      expect(side * (target - latAhead)).toBeGreaterThanOrEqual(separation - 1e-9);
+    }));
+  });
 });

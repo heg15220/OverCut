@@ -273,7 +273,7 @@ if (args.child) {
       results.filter((r) => !r.skipped && r.passesPerRace && r.passesPerRace.onOff > 0).forEach((r) => {
         const [cls, block] = r.cell.split(":");
         const before = cf[cls][block];
-        cf[cls][block] = Math.round(Math.min(3, Math.max(0.2, before * Math.pow(1 / r.passesPerRace.onOff, DAMP_CELL))) * 1000) / 1000;
+        cf[cls][block] = Math.round(Math.min(3, Math.max(0.05, before * Math.pow(1 / r.passesPerRace.onOff, DAMP_CELL))) * 1000) / 1000;
         process.stderr.write(`cellFactor ${r.cell}: ${before} -> ${cf[cls][block]} (on/off ${r.passesPerRace.onOff.toFixed(3)})
 `);
       });

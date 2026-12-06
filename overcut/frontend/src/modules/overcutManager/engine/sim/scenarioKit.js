@@ -192,6 +192,7 @@ export const runScenario = (spec, context) => {
         shots.push({
           step: sim.steps,
           clock: r4(sim.clock),
+          neutral: Boolean(state.safetyCar) || Boolean(sim.red),
           cars: watched.map((i) => ({
             id: state.cars[i].id,
             P: r4(sim.P[i]),
@@ -200,6 +201,7 @@ export const runScenario = (spec, context) => {
             tactic: TACTIC_NAMES[sim.tac.tactic[i * sim.n + Math.max(0, sim.ahead[i])]] || "NONE",
             defState: DEF_STATE_NAMES[sim.tac.defState[i]],
             tacSide: sim.tac.tacSide[i],
+            towSide: sim.tac.towSide ? sim.tac.towSide[i] : 0,
           })),
         });
       }

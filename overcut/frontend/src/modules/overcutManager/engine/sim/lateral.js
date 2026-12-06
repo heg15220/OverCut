@@ -531,6 +531,15 @@ const nextTurnSign = (sim, tau) => {
   return best ? best.sign : 1;
 };
 
+/**
+ * OVERTAKE-AI §3.1 A1 (RF-SIM-06, RF-SIM-07): the lateral a car pulling out of the tow to side `side` (±1) aims at -
+ * the attack lane (attackMetres from the centre line), or further out when the car ahead is itself off the centre line
+ * on that side, so it ends a separation (centre to centre: a width and the clearance) clear of that car's line. In a
+ * train where the car ahead has pulled out too, the attack lane would leave the follower in its wake. The road edge
+ * clamps it later (clampAt). Pure.
+ */
+export const towTargetOf = (side, latAhead, attackMetres, separation) => side * Math.max(attackMetres, side * latAhead + separation);
+
 /** Each car's target across the road and its lateral state (`roles` are duel.js ROLE.NONE). */
 const targets = (sim, roleNone, mistake, yieldShare) => {
   const G = sim.side;
@@ -567,8 +576,9 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
     } else if (sim.duelRole[i] !== roleNone) {
       target = sim.latTarget[i];
     } else if (sim.tac && sim.tac.towSide && sim.tac.towSide[i] !== 0) {
-      // OVERTAKE-AI §3.1 A1: out of the tow on a straight, to the side it chose (pullOut limits, maneuverOf).
-      target = sim.tac.towSide[i] * G.data.attackMetres;
+      // OVERTAKE-AI §3.1 A1: out of the tow on a straight, to the side it chose (pullOut limits, maneuverOf), clear of
+      // the car ahead's own line (towTargetOf).
+      target = towTargetOf(sim.tac.towSide[i], sim.ahead[i] >= 0 ? sim.lat[sim.ahead[i]] : 0, G.data.attackMetres, G.spec.separation);
       sim.latState[i] = sim.tac.towSide[i] === nextTurnSign(sim, sim.tau[i]) ? LANE.ATTACK_IN : LANE.ATTACK_OUT;
     } else if (sim.tac && sim.tac.coverSide && sim.tac.coverSide[i] !== 0) {
       // OVT-2 (OVERTAKE-AI §3.2 D2/D3, §5.3): the defender's one move - to the side it covers, until the zone's exit.

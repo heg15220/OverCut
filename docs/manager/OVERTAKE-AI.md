@@ -819,6 +819,30 @@ todas las celdas), así que el estado guardado **corrige de más** (habrá pocos
 `node scripts/measureOverlap.js --races 128 --jobs 15 --compare --write --residual --gain 1.0` hasta que con / sin quede
 en ±10 % por celda (rango del factor ahora [0,2, 3]); potencia 2017-21 y urbano 1998-2008 estaban en el tope.
 
+### 10.6 Calibración tras el arreglo de 10.5 y salida del rebufo en tren (06/12/2026)
+
+Fuente: `node scripts/measureOverlap.js --races 128 --jobs 15 --compare --write` (una vez) y `… --residual --gain 2.0`
+(cuatro veces), más `scripts/overtake/sources.js` y `pdist.js`.
+
+- **El estado guardado no corregía de más, sino de menos**: con `claim.pace.norm` y los `cellFactor` de 34bf8fd6, 13 de 23
+  celdas en ±10 % y casi todas las demás con demasiados pases (hasta 1,27 con / sin).
+- **`overlapOffset` no se había vuelto a medir desde OVT-1** (el modo `--residual` no lo hace): se devolvieron los
+  `cellFactor` de c712bcf6 y se midió otra vez (0,48-1,53 logit; antes 0,71-1,74).
+- **Tercer coche**: con los coches más a menudo al lado los intentos casi se duplican (Baréin 2022: 323 → 569 por carrera) y
+  los pases del tercer coche (`claim: 3`, una tirada sin geometría) suben de 9,6 a 16,1 por carrera, fuera del alcance del
+  factor de la celda. Con `twoStage`, la tirada del tercer coche se multiplica también por `classes.cellFactor` (misma
+  tirada, mismo orden; `duel.js cellFactorOf`).
+- **Respuesta de los pases al factor ≈ 0,3** (parte de los pases no pasa por `p`): ganancia 2 y suelo del factor 0,05.
+- **Resultado** (128 carreras por celda): 22 de 23 celdas en ±10 % con / sin. Fuera: **potencia 2017-21** (Monza 2019) en
+  0,71 con el factor en el tope 3: el 22 % de sus intentos en curva ya está en `duel.max` (0,9, del modo rápido, intocable)
+  y la estela física de 2017-21 recorta los intentos. Pasos / rápido en esa celda 0,89, dentro de la banda §7.2. Las
+  proporciones pasos / rápido bajas de algunas celdas (0,67-0,77: equilibrado 2022, 2023-25 y 2026, urbano 1983-97 y 2026,
+  potencia 1998-2008) ya lo eran con todas las banderas apagadas (el objetivo de la recalibración es con / sin, §4.5).
+- **A1 en tren** (pendiente 3 de 10.5): `lateral.js towTargetOf`: quien sale del rebufo apunta a una `separation` (ancho
+  más holgura, de centro a centro) de la línea del coche de delante, no al carril de ataque fijo, así que en un tren el
+  tercero no se queda en la estela del segundo ya salido. Con el de delante en el centro, el carril es el de antes.
+  `scripts/overtake/train.js` (tren de tres en Monza 2010): 111 pasos fuera del rebufo frente a 98 antes.
+
 ## 11. Respuesta a las revisiones (05/12)
 
 | Hallazgo | Dónde se resuelve |

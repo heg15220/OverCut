@@ -1441,7 +1441,11 @@ const settleDuel = (state, i, plan, straight) => {
     if (!pairOpen(sim, third, target)) return;
     // SIM-C3 (GS-05): nor on a car that has just passed it.
     if (rePassHeld(state, third, target)) return;
-    const thirdChance = duelChance(state, state.cars[third], state.cars[target], zone, { drs: false, lap }) * d.thirdCarFactor;
+    // OVERTAKE-AI §10.5 (06/12): with the two stages, the third car's roll answers the cell's residual too - with the cars
+    // alongside more often, the claims (and so the three-into-one corners) roughly doubled, and this roll, which no
+    // geometry decides, grew with them out of reach of the recalibration. Same draw, same order.
+    const thirdScale = sim.ovt && sim.ovt.twoStage ? cellFactorOf(sim, tacticsBlockOf(sim.rules.year ?? state.year, tacticsSpec())) : 1;
+    const thirdChance = duelChance(state, state.cars[third], state.cars[target], zone, { drs: false, lap }) * d.thirdCarFactor * thirdScale;
     const made = stream.next() < thirdChance;
     logDuel(state, { t: round(sim.clock), lap, corner: zone.corner, attacker: state.cars[third].id, defender: state.cars[target].id, chance: round(thirdChance), drs: false, claim: 3, outcome: made ? "pass" : "defended" });
     // SIM-4: the third car's attempt, round the other side; a failed one is settled at once (it never gets alongside).
@@ -1465,6 +1469,15 @@ const settleDuel = (state, i, plan, straight) => {
 const claimOverlapOf = () => DRIVER_BALANCE.effects.step.lateBrake.claimOverlap;
 
 /**
+ * The cell's residual of the recalibration (OVERTAKE-AI §10.2; duel.tactics.classes.cellFactor[class][block], written by
+ * scripts/measureOverlap.js --residual), on top of the era × class fit. 1 without it. Pure.
+ */
+const cellFactorOf = (sim, block, T = tacticsSpec()) => {
+  const cls = sim.ovt && sim.ovt.cls;
+  return (T.classes.cellFactor && T.classes.cellFactor[cls] && T.classes.cellFactor[cls][block.key]) || 1;
+};
+
+/**
  * OVT-1 (OVERTAKE-AI §4.1, §4.3, §5.5 steps 1-2; RF-SIM-07, RF-SIM-15): the execution of attacker `i`'s attempt on `ahead`
  * at `zone`. p = clamp(chance·stepScale·f_cover·f_tactic, 0, max) is the attempt's `lineChance` times the era's
  * duel.tactics.eras[].stepScaleFactor and the circuit class's classes.stepScaleFactor (the recalibration of §4.5;
@@ -1480,8 +1493,7 @@ const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPredRaw, side = zone
   const block = tacticsBlockOf(year, T);
   const era = tacticsEraOf(year, T);
   const cls = sim.ovt.cls;
-  // The cell's residual (classes.cellFactor[class][block]) on top of the era × class fit (scripts/measureOverlap.js --residual).
-  const cell = (T.classes.cellFactor && T.classes.cellFactor[cls] && T.classes.cellFactor[cls][block.key]) || 1;
+  const cell = cellFactorOf(sim, block, T);
   // OVERTAKE-AI §5.5 (05/12): how much faster the attacker is (s a lap, its pace orders included in `expected`) weighs
   // its execution by exp(β·Δ), normalised over the era's attempts (claim.pace.norm, measured) so the passes per race
   // stay the calibrated ones: a clearly faster car gets by, a slower one rarely.

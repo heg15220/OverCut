@@ -12,3 +12,9 @@ Scripts de Node (sucrase) usados para diagnosticar el adelantamiento y la estela
 - `band.js`, `lane.js`: bandas de pases con / sin banderas y cambio de carril de los pases DRS.
 
 Contexto: docs/manager/OVERTAKE-AI.md §5.4.1, §10.3-10.5.
+- `train.js <año> <circuito> <at> <semillas>`: tren de tres coches sin DRS; pasos que el último pasa fuera del rebufo y a cuánto
+  del de en medio (A1 en tren, `lateral.js towTargetOf`). Ignora los pasos con coche de seguridad.
+- `sources.js <año> <circuito> <carreras>`: de dónde salen los pases (curva juzgada en el vértice, recta DRS, tercer coche,
+  lado a lado), con las banderas de serie frente a todas apagadas, e intentos por carrera.
+- `pdist.js <año> <circuito> <carreras>`: reparto de `p` de los intentos en curva y cuántos tocan `duel.max` (por qué una
+  celda no responde a `classes.cellFactor`).
