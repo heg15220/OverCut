@@ -946,8 +946,14 @@ describe("PIT-C1 · GS-15 the estimate is the stopwatch (RF-SIM-12, RF-CMD-02, R
     // The quick mode still charges state.pitLane (SRS 4.2); its stopwatch is that charge + the stretch.
     expect(preview.lossGreen).toBeCloseTo(state.pitLane.stop + preview.stopMedian, 12);
     expect(preview.lineToLine).toBeCloseTo(preview.lossGreen + lane.track, 9);
-    expect(preview.lineToLine).toBeCloseTo(lane.lane + preview.extraLoss + preview.stopMedian, 2);
-    expect(preview.lineToLineSc).toBeCloseTo(preview.lineToLine, 2);
+    // HUD-PIT HP-4 capa 2: the quick mode's charge also holds the rejoin on the traction limit (pitLane.js rejoinTailLoss).
+    // (state.pitLane was charged at createRace's base lap; the rejoin's share depends on the pace, up to `lane.rejoin`.)
+    expect(lane.rejoin).toBeGreaterThanOrEqual(0);
+    expect(Math.abs(preview.lineToLine - (lane.lane + preview.extraLoss + preview.stopMedian))).toBeLessThanOrEqual(lane.rejoin + 0.01);
+    // Under the SC the rejoin costs nothing (the field is slower than the car's launch): the green stopwatch is longer by
+    // the quick mode's rejoin only (pitLane.js rejoinTailLoss, at most a couple of seconds).
+    expect(preview.lineToLine - preview.lineToLineSc).toBeGreaterThanOrEqual(-0.01);
+    expect(preview.lineToLine - preview.lineToLineSc).toBeLessThanOrEqual(2);
     expect(preview.laneDrive).toBe(lane.lane);
     // Line to line is the loss plus the stretch, as in the real numbers (OpenF1 lane duration > net loss).
     expect(preview.lineToLine).toBeGreaterThan(preview.lossGreen);

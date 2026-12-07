@@ -5,10 +5,11 @@
  * pit lane.
  *
  * The race clock places a car on the track at its engine lateral and, in the lane, on the lane's own path at the
- * engine's metres (raceClock.laneAt with `laneS`). Where one ends and the other begins the two poses are apart: the
- * engine's car is on its racing line when it reaches the lane's entry (the approach to the pit side, layer 2, is off:
- * race-pit.json pitLane.entryApproach.enabled), and a lane extracted before HP-4 starts on the track's axis. Before
- * HP-4 the drawn car jumped that gap and then crossed it diagonally at 1.6/s (§5.1). Now, on the frame the pose
+ * engine's metres (raceClock.laneAt with `laneS`). Since layer 2 (07/12/2026) the engine itself brings a car called in
+ * to the pit side of the road over the approach (lateral.js lane PIT) and every reviewed lane starts on that edge, so
+ * the two poses meet within the car's own margin to the edge (about a metre and a half); an unreviewed lane (Sepang)
+ * still starts on the track's axis. Before HP-4 the drawn car jumped that gap and then crossed it diagonally at 1.6/s
+ * (§5.1). Now, on the frame the pose
  * switches between the road and the lane, the offset is set so that the drawn car stays exactly where it was (the
  * gap becomes a sideways offset from the new pose), and then it is closed at a physical lateral speed,
  * max(minLatRateMps, latPerSpeed × v) (pitLane.entryApproach.view): the car changes lane like a car, never faster
@@ -17,10 +18,10 @@
  * transition. Away from a switch the behaviour is HP-0's: towards the racing target on the road, towards 0 parked or
  * in the lane, by `blend` this frame.
  *
- * The entry fix (07/12/2026) adds the lane the view draws (pitViewLaneOf / pitViewPoseAt) and the approach
- * (approachOffsetOf: a car that stops this lap opens to the pit side before the lane leaves the track).
+ * The entry fix (07/12/2026) adds the lane the view draws (pitViewLaneOf / pitViewPoseAt). Its own approach (the
+ * drawn car opening to the pit side while the engine's stayed on its line) went with layer 2: the engine does it.
  *
- * Pure apart from writing `entry.lateral` and its own fields (`pitLaneMode`, `pitLaneCarry`, `pitApproachHold`); reads
+ * Pure apart from writing `entry.lateral` and its own fields (`pitLaneMode`, `pitLaneCarry`); reads
  * `entry.last` (the previous drawn position) and no clock of its own, so the same frames give the same picture
  * (RNF-05). No allocation per frame (RNF-02).
  */
@@ -48,7 +49,9 @@ const fracOf = (v) => v - Math.floor(v);
  *    Bahrain ±3 m sideways with a ~60 m period, turns of up to ±18° between the garages - which a car following the
  *    polyline shows as a wiggle and a car stopping on it as a car standing across its box. The view draws them
  *    through a Gaussian smoothing along the arc (`smoothSigmaM`), each point moved at most `smoothMaxDevM`; a lane
- *    reviewed by hand (Shanghai) is drawn as it is;
+ *    reviewed by hand (HP-4 layer 1: every mesh lane but Sepang's) keeps the snap to the ribbon's centre, whose
+ *    wiggle of a few decimetres would still stand a stopped car up to 4° across its box: it gets the same smoothing,
+ *    each point moved at most `reviewedMaxDevM` (well inside the 2 m of criterion 7.2);
  *  - its first `leadInM` metres blend from the track's pit-side edge (`edgeIn`: the engine's half width there less
  *    `edgeInsetM`, along the track from the entry) into the lane, so the car leaves the track from its edge and turns
  *    off it gradually, never at the angle of an extracted lane that starts on the track's axis (Bahrain: ~30° within
@@ -81,10 +84,11 @@ export const pitViewLaneOf = (circuit, config = LANE_VIEW) => {
   }
   const X = Float64Array.from(ex);
   const Y = Float64Array.from(ey);
-  // Noise of an automatic extraction: smoothed, each point moved at most smoothMaxDevM.
+  // Noise of an automatic extraction: smoothed, each point moved at most smoothMaxDevM (a reviewed lane: reviewedMaxDevM).
   const reviewed = Boolean(pit.startAtEdge || pit.endAtEdge) || pit.source !== "mesh";
   const sigma = config.smoothSigmaM;
-  if (!reviewed && sigma > 0) {
+  const maxDev = pit.source !== "mesh" ? 0 : reviewed ? config.reviewedMaxDevM : config.smoothMaxDevM;
+  if (maxDev > 0 && sigma > 0) {
     const reach = Math.ceil(sigma * 3);
     const w = new Float64Array(reach + 1);
     for (let j = 0; j <= reach; j += 1) w[j] = Math.exp(-(j * j) / (2 * sigma * sigma));
@@ -103,9 +107,9 @@ export const pitViewLaneOf = (circuit, config = LANE_VIEW) => {
       let dx = sx / sw - ex[m];
       let dy = sy / sw - ey[m];
       const d = Math.hypot(dx, dy);
-      if (d > config.smoothMaxDevM) {
-        dx *= config.smoothMaxDevM / d;
-        dy *= config.smoothMaxDevM / d;
+      if (d > maxDev) {
+        dx *= maxDev / d;
+        dy *= maxDev / d;
       }
       X[m] = ex[m] + dx;
       Y[m] = ey[m] + dy;
@@ -158,7 +162,7 @@ export const pitViewLaneOf = (circuit, config = LANE_VIEW) => {
     X[m] = r.x + (X[m] - r.x) * w;
     Y[m] = r.y + (Y[m] - r.y) * w;
   }
-  const lane = { X, Y, total, N, side, edgeIn, edgeOut, leadInM, leadOutM, smoothed: !reviewed && sigma > 0 };
+  const lane = { X, Y, total, N, side, edgeIn, edgeOut, leadInM, leadOutM, smoothed: maxDev > 0 && sigma > 0, maxDev };
   viewLaneCache.set(path, { config, lane });
   return lane;
 };
@@ -179,21 +183,6 @@ export const pitViewPoseAt = (circuit, metres, lane = pitViewLaneOf(circuit)) =>
   const b = Math.min(lane.N, i + 3);
   const heading = Math.atan2(lane.Y[b] - lane.Y[a], lane.X[b] - lane.X[a]);
   return { x, y, heading, leadIn: m < lane.leadInM, leadOut: m > lane.total - lane.leadOutM };
-};
-
-/**
- * The approach (07/12/2026): a car the view knows stops this lap (raceClock.liveCarAt `pitApproach`) opens to the pit
- * side over the last `approachM` metres before the lane leaves the track, smoothstep in metres, to the edge the drawn
- * lane starts on (pitViewLaneOf `edgeIn`, from the track's axis). The pose already holds the engine's lateral and the
- * racing line (`lateral` + `lineOffset` = its distance from the axis), so the offset that puts it there is
- * edge − that; blended with the racing target by the same weight. Null when the pose is not approaching.
- */
-export const approachOffsetOf = (pose, target = 0) => {
-  const a = pose && pose.pitApproach;
-  if (!a || !Number.isFinite(a.toEntryM) || !Number.isFinite(a.edge) || !(a.approachM > 0)) return null;
-  const w = smoothstep(1 - a.toEntryM / a.approachM);
-  const axis = (Number.isFinite(pose.lateral) ? pose.lateral : 0) + (Number.isFinite(pose.lineOffset) ? pose.lineOffset : 0);
-  return w * (a.edge - axis) + (1 - w) * target;
 };
 
 /** The frame's seconds from Race3D's blend `1 − e^(−blendRate·dt)` (null when the blend is total). */
@@ -237,7 +226,6 @@ export const pitLanePose = (entry, pose, { target = 0, blend = 1, dt = undefined
       entry.pitLaneCarry = true;
     } else entry.pitLaneCarry = false;
   } else if (mode !== "road" && mode !== "lane") entry.pitLaneCarry = false;
-  if (mode !== "road") entry.pitApproachHold = false;
 
   if (entry.pitLaneCarry) {
     const seconds = Number.isFinite(dt) ? dt : frameDtOf(blend, view.blendRate);
@@ -254,22 +242,6 @@ export const pitLanePose = (entry, pose, { target = 0, blend = 1, dt = undefined
     }
     return entry.lateral;
   }
-  // The approach to the lane (and, if the car did not pit after all, the way back to its line): followed at the
-  // physical lateral speed, never jumped (the smoothstep in metres keeps it well under that speed).
-  const approach = mode === "road" ? approachOffsetOf(pose, target) : null;
-  if (approach !== null || (entry.pitApproachHold && mode === "road")) {
-    const goal = approach !== null ? approach : want;
-    const seconds = Number.isFinite(dt) ? dt : frameDtOf(blend, view.blendRate);
-    const speed = Number.isFinite(pose.v) ? pose.v : entry.speed;
-    if (seconds === null) entry.lateral = goal;
-    else {
-      const step = latRateOf(speed, view) * seconds;
-      entry.lateral += Math.max(-step, Math.min(step, goal - entry.lateral));
-    }
-    entry.pitApproachHold = approach !== null || Math.abs(goal - entry.lateral) >= 1e-3;
-    return entry.lateral;
-  }
-  entry.pitApproachHold = false;
   entry.lateral += (want - entry.lateral) * blend;
   return entry.lateral;
 };

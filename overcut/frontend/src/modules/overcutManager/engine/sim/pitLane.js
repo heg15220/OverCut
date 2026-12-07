@@ -187,10 +187,11 @@ export const laneGeometry = (circuit) => {
     ? marks.limitTo * total
     : clamp(Math.max(boxToS, lineS) + LANE.limitMarginMetres, lineS + 1, total - Math.min(LANE.exitRoadMinMetres, total * 0.2));
   const exitBlendS = marks.exitBlend !== null && marks.exitBlend !== undefined ? marks.exitBlend * total : total;
-  // Garages for the stops: before the line, so a stop lap ends as it does in the quick mode
-  // (the stationary time belongs to the in-lap).
+  // Garages for the stops: the whole row of garages (boxFrom..boxTo, measured on the mesh and reviewed by hand, HUD-PIT
+  // HP-4), inside the limited zone. A box past the line (Melbourne, Hockenheim, Bahrain's second half) ends the in-lap
+  // as the car passes the line on its way to the box; the stop then belongs to the out-lap (stepRace.js advanceInLane).
   const slotFrom = Math.max(limitFromS + LANE.boxSlotMarginMetres, boxFromS);
-  const slotTo = Math.max(slotFrom, Math.min(boxToS, lineS - LANE.boxSlotMarginMetres));
+  const slotTo = Math.max(slotFrom, Math.min(boxToS, limitToS - LANE.boxSlotMarginMetres));
 
   const geo = {
     total,
@@ -256,6 +257,9 @@ const accelAt = (v) => {
   const r = v / top;
   return Math.max(0.5, LANE.accel.max * (1 - r * r));
 };
+
+/** HUD-PIT HP-4 capa 2: the traction-limited acceleration (m/s²) at `v` m/s, the lane's own law, for the rejoin. */
+export const rejoinAccel = accelAt;
 
 /**
  * Speed and time along the lane for one pass. `vLimit` m/s; `stopAt` metres (null = drive
@@ -369,13 +373,18 @@ export const pitLaneFor = (circuit, { kmh = null, baseLap, circuitId = null } = 
   const track = trackSpanTime(circuit, baseLap);
   const extra = (circuitId && LANE.extraLoss.circuits[circuitId]) ?? LANE.extraLoss.default;
   const sc = simBalance.safetyCar;
+  // HUD-PIT HP-4 capa 2: back on the track from the lane's end speed, the car accelerates on the traction limit up
+  // to the track's speed (stepRace.js advance, rejoinV) - the time that costs is part of the stop in both modes.
+  const tail = rejoinTailLoss(circuit, stopProfile.v[stopProfile.N], baseLap);
+  const tailThrough = rejoinTailLoss(circuit, throughProfile.v[throughProfile.N], baseLap);
   const out = {
-    stop: stopProfile.T - track + extra,
-    through: throughProfile.T - track + extra,
+    stop: stopProfile.T - track + extra + tail,
+    through: throughProfile.T - track + extra + tailThrough,
     sc: Math.max(0, stopProfile.T - track * sc.lapFactor + extra),
     vsc: Math.max(0, stopProfile.T - track * sc.virtualLapFactor + extra),
     lane: stopProfile.T,
     laneThrough: throughProfile.T,
+    rejoin: tail,
     track,
     vLimit,
     vLimitKmh: kmh,
@@ -383,6 +392,29 @@ export const pitLaneFor = (circuit, { kmh = null, baseLap, circuitId = null } = 
   };
   byKey.set(key, out);
   return out;
+};
+
+/**
+ * HUD-PIT HP-4 capa 2 (RF-SIM-12, SRS 4.2): seconds lost after the lane's end by a car that rejoins at `vEnd` m/s and
+ * accelerates on the traction limit (accelAt, the lane's law) until it reaches the track's speed (the trace at
+ * `baseLap` pace), against the same metres at that speed. 1 m cells, at most `rejoinMaxMetres`; 0 when the lane
+ * already ends at the track's speed. Under a SC/VSC the field is slow enough to need none (the sc/vsc losses omit it).
+ */
+export const rejoinTailLoss = (circuit, vEnd, baseLap) => {
+  const lap = lapMetresOf(circuit);
+  if (!(lap > 0) || !Number.isFinite(vEnd)) return 0;
+  const scale = trackScale(circuit, baseLap);
+  const exit = frac(circuit.pit.exit);
+  let v = vEnd;
+  let lost = 0;
+  for (let k = 0; k < LANE.rejoinMaxMetres; k += 1) {
+    const vTrack = traceSpeedAt(circuit, exit + (k + 0.5) / lap) * scale;
+    if (v >= vTrack) break;
+    const v1 = Math.min(vTrack, Math.sqrt(v * v + 2 * accelAt(v)));
+    lost += 2 / (v + v1) - 1 / vTrack;
+    v = v1;
+  }
+  return lost;
 };
 
 /** The pit loss in seconds for a circuit (stationary excluded): green, or under `sc` ({ virtual }). */

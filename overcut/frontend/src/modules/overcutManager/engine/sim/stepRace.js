@@ -81,7 +81,7 @@ import { cornerNoiseSigmaOf, coverChanceOf, profileFactorsOf, skillZ, triggerFac
 import { beginLeaderLap, finishRace, pitDecision, planLap, pushEvent, radioFor, retire, rivalCalls, rollFailure, wetnessAt } from "./lapModel";
 import physicsData from "../../data/balance/race-physics.json";
 import { buildTrackTables, dAt, dirtyAt, inCorner, isStreetCircuit, shapeAt, shapeAtTau, tauAtD } from "./trackTables";
-import { PHASE, PHASE_NAMES, PIT_LANE_BALANCE, boxPosition, buildProfile, createLaneState, laneGeometry, limitSpeed, pitExitLineEvents, pitLinesFor, sampleProfile, timeAtS } from "./pitLane";
+import { PHASE, PHASE_NAMES, PIT_LANE_BALANCE, boxPosition, buildProfile, createLaneState, laneGeometry, limitSpeed, pitExitLineEvents, pitLinesFor, rejoinAccel, sampleProfile, timeAtS } from "./pitLane";
 import { stageAt, stageInfoAt, stopEvents } from "./pitStop";
 import { WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot } from "../weather";
 import { POWERTRAIN, coastDecel, coastPlan, createDrive, curvatureBins, driveSnapshot, launchAccel, powertrainFor, updateDrive } from "./powertrain";
@@ -361,7 +361,13 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     lastCrossCar: new Int32Array(laps + 2).fill(-1),
     boxFree: {},
     // RF-SIM-12 (WP6): the physical pit lane - geometry, limit, garages and per-car state.
-    lane: laneSetup(state, track, n),
+    lane: laneSetup(state, track, n, tables),
+    // HUD-PIT HP-4 capa 2 (RF-SIM-12, RF-SIM-01): the pit wall's call at the approach point (1 = the car pits at this
+    // entry: a stop or a penalty to serve; `pitCallOf` what and on which lap) and, back on the track, the speed the car
+    // still accelerates from on the traction limit (m/s; 0 = at its race pace).
+    pitCall: new Int8Array(n),
+    pitCallOf: new Array(n).fill(null),
+    rejoinV: new Float64Array(n),
     retireAt: null,
     scOpen: null,
     // SIM-5 (F1M24-GAMEPLAY §2.11, RF-SIM-10): the safety car on the ring or the VSC delta (safetyCar.js), the SC's
@@ -1478,6 +1484,19 @@ const advance = (state, i) => {
   // where the gate put it (lateral.js gateBoxes), not where its time share maps back.
   let P1 = laps + dAt(tables, tau1);
   if (P1 < sim.P0[i]) P1 = sim.P0[i];
+  // HUD-PIT HP-4 capa 2 (RF-SIM-12): just out of the pit lane, the car accelerates from the lane's end speed on the
+  // traction limit (pitLane.js rejoinAccel, the lane's own law) until its race pace is the slower; pitLane.js
+  // rejoinTailLoss charges the quick mode the same time (SRS 4.2).
+  if (sim.rejoinV[i] > 0) {
+    const v0 = sim.rejoinV[i];
+    const v1 = v0 + rejoinAccel(v0) * dt;
+    const most = sim.P0[i] + (0.5 * (v0 + v1) * dt) / tables.length;
+    if (P1 > most) {
+      P1 = most;
+      tau1 = Math.max(tau0, tauAtD(tables, P1 - laps));
+      sim.rejoinV[i] = v1;
+    } else sim.rejoinV[i] = 0;
+  }
   const Pfree = P1;
 
   // Nobody drives through the car in front (unless passing it or lapping it).
@@ -1721,7 +1740,9 @@ const mayAttack = (state, i) => {
   const car = state.cars[i];
   const recovering = sim.incident[i] !== null || sim.recoverUntil[i] > sim.clock || sim.offM[i] > 0;
   const holding = car.tactics && car.tactics.cleanAir && sim.gapS[i] < cleanAirOf(sprayLevelOf(sim.sprayH[i], sim.rules.year ?? state.year)).targetGapSec;
-  return !recovering && !holding;
+  // HUD-PIT HP-4 capa 2: a car called in is on its way to the pit side of the road, not attacking.
+  const boxing = sim.pitCall[i] === 1;
+  return !recovering && !holding && !boxing;
 };
 
 /** Everything that happens between time shares `from` and `to` of car `i`'s lap. */
@@ -1790,6 +1811,10 @@ const checkpoints = (state, i, from, to) => {
       sim.delay[i] += applyDebrisPuncture(state, car, { corner: sim.debrisCorner[i] >= 0 ? sim.debrisCorner[i] : null, limp: sim.debrisLimp[i] }, lap);
     }
   }
+  // HUD-PIT HP-4 capa 2: the call is made `approachMetres` before the lane leaves the track, so a car that pits is on
+  // the pit side of the road (lateral.js, lane PIT) when it gets there.
+  const approach = sim.lane.approach;
+  if (!session && approach && sim.inPit[i] === 0 && (approach.tau > from && approach.tau <= to)) callPit(state, i, lap);
   if (!session && sim.inPit[i] === 0 && (tables.pitEntryTau > from && tables.pitEntryTau <= to)) enterPit(state, i, lap);
   if (sim.inPit[i] === 2 && (tables.pitExitTau > from && tables.pitExitTau <= to)) {
     sim.inPit[i] = 0;
@@ -1847,10 +1872,38 @@ const checkpoints = (state, i, from, to) => {
   if (sim.claimTau[i] >= 0 && (sim.claimTau[i] > from && sim.claimTau[i] <= to)) resolveClaim(state, i);
 };
 
+/**
+ * HUD-PIT HP-4 capa 2 (RF-SIM-12, RF-SIM-13, RF-SIM-10): the pit wall's call for car `i`, `approachMetres` before the
+ * lane leaves the track on lap `lap` - a penalty to serve, a stop (race.js pitDecision, on the `pits` stream: the
+ * call the old code made at the entry itself, made a few seconds earlier) or neither. Stored for enterPit; while
+ * `pitCall` is 1 the car heads for the pit side of the road (lateral.js targets, lane PIT) and makes no attack.
+ */
+const callPit = (state, i, lap) => {
+  const sim = state._sim;
+  const car = state.cars[i];
+  sim.pitCall[i] = 0;
+  sim.pitCallOf[i] = { lap, penalty: null, decision: null };
+  if (sim.red) return;
+  const penalty = duePitPenalty(state, car, state.safetyCar, lap);
+  if (penalty) {
+    sim.pitCall[i] = 1;
+    sim.pitCallOf[i].penalty = penalty;
+    return;
+  }
+  if (pitClosedFor(state, car, sim.rules, lap)) return;
+  const decision = pitDecision(state, car, lap, runningCars(state), sim.streams.pits);
+  if (!decision) return;
+  sim.pitCall[i] = 1;
+  sim.pitCallOf[i].decision = decision;
+};
+
 /** Car `i` reaches pit entry on lap `lap`: a penalty to serve, a stop, or neither? */
 const enterPit = (state, i, lap) => {
   const sim = state._sim;
   const car = state.cars[i];
+  const called = sim.pitCallOf[i] && sim.pitCallOf[i].lap === lap ? sim.pitCallOf[i] : null;
+  sim.pitCall[i] = 0;
+  sim.pitCallOf[i] = null;
   // Under the red flag the field comes round to line up; nobody stops on the way.
   if (sim.red) return;
   const stream = sim.streams.pits;
@@ -1859,8 +1912,10 @@ const enterPit = (state, i, lap) => {
   const tau1 = sim.tau[i];
   const entered = sim.clock - sim.dt + (tau1 > tau0 ? (sim.dt * (sim.tables.pitEntryTau - tau0)) / (tau1 - tau0) : 0);
 
-  // RF-SIM-10: a drive-through or stop-go is driven through the pit lane (race.js duePitPenalty).
-  const penalty = duePitPenalty(state, car, state.safetyCar, lap);
+  // RF-SIM-10: a drive-through or stop-go is driven through the pit lane (race.js duePitPenalty). HP-4 capa 2: the
+  // call made at the approach (callPit); a penalty given since, or the player's call after it (pitRequest, no draw:
+  // race.js pitDecision answers it first), is still taken here - without the approach.
+  const penalty = (called && called.penalty) || duePitPenalty(state, car, state.safetyCar, lap);
   if (penalty) {
     const stopGo = penalty.type === "stopGo";
     const lane = pitLaneLoss(state, null, { through: !stopGo });
@@ -1874,7 +1929,7 @@ const enterPit = (state, i, lap) => {
 
   // SIM-5 (era-defaults.json scPitClosed): the pit lane closed until the train has formed.
   if (pitClosedFor(state, car, sim.rules, lap)) return;
-  const decision = pitDecision(state, car, lap, runningCars(state), stream);
+  const decision = called ? called.decision || (car.pitRequest ? pitDecision(state, car, lap, runningCars(state), stream) : null) : pitDecision(state, car, lap, runningCars(state), stream);
   if (!decision) return;
   const L = sim.lane;
   const box = L.boxOf[car.teamId] ?? (L.geo.slotFrom + L.geo.slotTo) / 2;
@@ -1897,18 +1952,29 @@ const enterPit = (state, i, lap) => {
  * geometry (pitLane.laneGeometry), the era's limit for this circuit and date (state.pitLane,
  * set by createRace), and one garage per team between the first and last box, in entry order.
  */
-const laneSetup = (state, circuit, n) => {
+const laneSetup = (state, circuit, n, tables) => {
   const geo = laneGeometry(circuit);
   const kmh = state.pitLane ? state.pitLane.kmh : null;
   const vLimit = limitSpeed(circuit, kmh, state.race.baseLap);
   const teams = [];
+  const slotOf = {};
   state.cars.forEach((car) => {
     if (!teams.includes(car.teamId)) teams.push(car.teamId);
+    if (Number.isFinite(car.boxSlot)) slotOf[car.teamId] = car.boxSlot;
   });
+  // HP-4: each team stops in front of its own garage - its place in the row (race.js boxSlot, the share the sessions'
+  // garage uses too: components/raceClock.js carAt), spread over the measured garages (laneGeometry slotFrom..slotTo).
   const boxOf = {};
   teams.forEach((teamId, slot) => {
-    boxOf[teamId] = boxPosition(geo, slot, teams.length);
+    const share = slotOf[teamId];
+    boxOf[teamId] = Number.isFinite(share) ? geo.slotFrom + (geo.slotTo - geo.slotFrom) * Math.min(1, Math.max(0, share)) : boxPosition(geo, slot, teams.length);
   });
+  // HP-4 capa 2 (race-pit.json pitLane.entryApproach): where the approach begins, as a time share of the lap.
+  const app = PIT_LANE_BALANCE.entryApproach;
+  const lapMetres = circuit.length || (tables && tables.length) || 0;
+  const approach = app.enabled && tables && lapMetres > 0
+    ? { metres: app.approachMetres, entry: geo.entry, tau: tauAtD(tables, frac(geo.entry - app.approachMetres / lapMetres)) }
+    : null;
   // A limit only counts where the era had one and the stewards judged it (race-eras.json offences).
   const offences = raceBalance.penalties.offences;
   const year = stateRules(state).year;
@@ -1919,6 +1985,7 @@ const laneSetup = (state, circuit, n) => {
     vLimit,
     baseLap: state.race.baseLap,
     boxOf,
+    approach,
     judgesSpeeding: kmh !== null && year >= offences.pitSpeeding.from,
     judgesRelease: year >= offences.unsafeRelease.from,
     cars: createLaneState(n),
@@ -1947,8 +2014,11 @@ const intoLane = (state, i, entered, { stop, stationary, queue, plan }) => {
   cars.enteredAt[i] = entered;
   cars.stopFor[i] = stop ? stationary : 0;
   cars.queue[i] = queue;
-  cars.s[i] = 0;
-  cars.v[i] = cars.prof[i].v[0];
+  // HP-4 capa 2: the car has been in the lane since `entered`, inside this step - where it is at the step's end (before,
+  // the first snapshot said 0 m and the car stood still for a step; the view guessed the rest).
+  const first = sampleProfile(cars.prof[i], Math.max(0, sim.clock - entered));
+  cars.s[i] = first.s;
+  cars.v[i] = first.v;
   cars.maxInZone[i] = 0;
   cars.stage[i] = null;
   cars.phase[i] = PHASE.ENTRY_ROAD;
@@ -2068,11 +2138,16 @@ const advanceInLane = (state, i) => {
 
   const fromTau = sim.tau[i];
   if (s1 >= L.geo.total - 1e-9) {
-    // Out of the lane: back on the track at the exit, with the rest of the step at race pace.
+    // Out of the lane: back on the track at the exit. HP-4 capa 2: the rest of the step from the lane's end speed (from
+    // rest if it was held there), on the traction limit - not at race pace at once (it went 21 → 80 m/s in a step).
     const side = sim.side;
     const tEnd = cars.enteredAt[i] + prof.T + (tStop >= 0 ? cars.stopFor[i] : 0) + side.exitWait[i];
-    const tau = sim.tables.pitExitTau + Math.max(0, t1 - tEnd) / sim.budget[i];
-    const P = sim.laps[i] + dAt(sim.tables, tau);
+    const rest = Math.max(0, t1 - tEnd);
+    const vEnd = side.exitWait[i] > 0 ? 0 : prof.v[prof.N];
+    const aEnd = rejoinAccel(vEnd);
+    const exitD = dAt(sim.tables, sim.tables.pitExitTau);
+    const P = sim.laps[i] + exitD + (vEnd * rest + 0.5 * aEnd * rest * rest) / sim.tables.length;
+    const tau = Math.max(sim.tables.pitExitTau, tauAtD(sim.tables, P - sim.laps[i]));
     // SIM-2: the car coming out gives way - it waits at the end of the lane while its spot on the
     // pit side of the road is taken by a car on the track (lateral.js exitBlocked).
     if (exitBlocked(sim, i, P)) {
@@ -2090,6 +2165,9 @@ const advanceInLane = (state, i) => {
     sim.P[i] = P;
     checkpoints(state, i, fromTau, tau);
     rejoin(sim, i);
+    // HP-4 capa 2: on the traction limit up to the race pace (advance, rejoinV); never 0, which means "at race pace".
+    sim.rejoinV[i] = Math.max(1e-3, vEnd + aEnd * rest);
+    sim.v[i] = vEnd + aEnd * rest;
     // SIM-C3 (PIT-C2 handover, AUD-C7): from the end of the lane, watch for the end of the painted exit line.
     const lines = pitLinesFor(L.circuit);
     if (lines) {

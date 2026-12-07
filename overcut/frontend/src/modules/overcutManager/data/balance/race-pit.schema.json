@@ -8,7 +8,7 @@
     "version": {"type": "integer", "minimum": 1},
     "pitLane": {
       "type": "object",
-      "required": ["gridMetres", "curvatureSpanMetres", "lateralAccel", "roadMaxKmh", "brakeDecel", "boxDecel", "accel", "limitMarginMetres", "entryRoadMinMetres", "exitRoadMinMetres", "noLimitMarginKmh", "queueOffsetMetres", "queue", "boxSlotMarginMetres", "speeding", "unsafeRelease", "exitLine", "circuitAliases", "extraLoss", "calibration"],
+      "required": ["gridMetres", "curvatureSpanMetres", "lateralAccel", "roadMaxKmh", "brakeDecel", "boxDecel", "accel", "limitMarginMetres", "entryRoadMinMetres", "exitRoadMinMetres", "noLimitMarginKmh", "queueOffsetMetres", "queue", "boxSlotMarginMetres", "rejoinMaxMetres", "speeding", "unsafeRelease", "exitLine", "circuitAliases", "extraLoss", "calibration"],
       "properties": {
         "gridMetres": {"type": "number", "exclusiveMinimum": 0, "maximum": 5},
         "curvatureSpanMetres": {"type": "number", "exclusiveMinimum": 0},
@@ -38,6 +38,8 @@
           }
         },
         "boxSlotMarginMetres": {"type": "number", "minimum": 0},
+        "rejoinMaxMetres": {"type": "number", "exclusiveMinimum": 0, "maximum": 3000},
+        "rejoinSource": {"type": "string"},
         "speeding": {
           "type": "object",
           "required": ["chancePerPass", "overKmh", "metres"],
@@ -57,20 +59,16 @@
           }
         },
         "entryApproach": {
-          "$comment": "HUD-PIT HP-4 §5.4: la aproximación a la entrada del pit (capa 2 del motor, apagada: enabled false) y el paso de la pista a la calle en la vista (capa 3, three/pitLanePose.js).",
+          "$comment": "HUD-PIT HP-4 §5.4: la aproximación a la entrada del pit (capa 2 del motor, encendida el 07/12/2026) y el paso de la pista a la calle en la vista (capa 3, three/pitLanePose.js).",
           "type": "object",
           "additionalProperties": false,
-          "required": ["enabled", "enabledStatus", "approachMetres", "edgeMarginM", "maxLatRate", "liftKmh", "holdLineM", "status", "view"],
+          "required": ["enabled", "enabledStatus", "approachMetres", "status", "view"],
           "properties": {
             "$comment": { "type": "string" },
             "enabled": { "type": "boolean" },
             "enabledStatus": { "enum": ["measured"] },
             "enabledSource": { "type": "string" },
             "approachMetres": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 },
-            "edgeMarginM": { "type": "number", "minimum": 0, "maximum": 5 },
-            "maxLatRate": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 },
-            "liftKmh": { "type": "number", "minimum": 0, "maximum": 100 },
-            "holdLineM": { "type": "number", "minimum": 0, "maximum": 500 },
             "status": { "enum": ["pending", "measured"] },
             "source": { "type": "string" },
             "view": {
@@ -87,10 +85,9 @@
                 "lane": {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["approachM", "edgeInsetM", "clearM", "leadInExtraM", "leadInMinM", "leadInMaxM", "boxClearM", "smoothSigmaM", "smoothMaxDevM", "status"],
+                  "required": ["edgeInsetM", "clearM", "leadInExtraM", "leadInMinM", "leadInMaxM", "boxClearM", "smoothSigmaM", "smoothMaxDevM", "reviewedMaxDevM", "status"],
                   "properties": {
                     "$comment": { "type": "string" },
-                    "approachM": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 },
                     "edgeInsetM": { "type": "number", "minimum": 0, "maximum": 5 },
                     "clearM": { "type": "number", "minimum": 0, "maximum": 10 },
                     "leadInExtraM": { "type": "number", "minimum": 0, "maximum": 200 },
@@ -99,6 +96,7 @@
                     "boxClearM": { "type": "number", "minimum": 0, "maximum": 100 },
                     "smoothSigmaM": { "type": "number", "minimum": 0, "maximum": 60 },
                     "smoothMaxDevM": { "type": "number", "minimum": 0, "maximum": 10 },
+                    "reviewedMaxDevM": { "type": "number", "minimum": 0, "maximum": 2 },
                     "status": { "enum": ["pending", "measured"] },
                     "source": { "type": "string" }
                   }

@@ -28,6 +28,8 @@
  * undoes a sideways move that would sink two drawn boxes deeper into each other. Both frames
  * hold at once: the Frenet one the tests of SIM-2 measure and the drawn one the view shows (CAM-3).
  *
+ * A car called into the pits (HUD-PIT HP-4 capa 2) heads for the pit side of the road over the approach (lane PIT) and
+ * enters the lane from its edge.
  * A car leaving the pit lane rejoins on the pit side of the road and stays there for
  * `pitExit.holdMetres` (PIT_EXIT); it waits at the end of the lane while that spot is taken
  * (`exitBlocked`). Deterministic (RF-SIM-15): no draws, fixed processing order, typed arrays
@@ -155,6 +157,8 @@ export const lateralSetup = (track, year, n, data = LATERAL) => {
     prev: new Float64Array(n),
     target: new Float64Array(n),
     exitAt: new Float64Array(n).fill(-1),
+    // HUD-PIT HP-4 capa 2: last step's target of a car on its way to the pit side (lane PIT), NaN otherwise (steer).
+    pitTarget: new Float64Array(n).fill(NaN),
     exitWait: new Float64Array(n),
     shift: new Float64Array(n),
     order: new Int32Array(n),
@@ -640,6 +644,12 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
         target = sim.lat[i];
         sim.latState[i] = LANE.YIELD;
       }
+    } else if (sim.pitCall && sim.pitCall[i] === 1) {
+      // HUD-PIT HP-4 capa 2 (RF-SIM-12, RF-SIM-01): called in at the approach point (stepRace.js callPit), the car heads
+      // for the pit side of the road - the edge of the room, its flank `edgeClearanceMetres` inside the painted line,
+      // never across it - at the solver's lateral speed, and enters the lane from there (the lane starts on that edge).
+      target = roomAt(G, d, G.pitSide);
+      sim.latState[i] = LANE.PIT;
     } else if (sim.blueDelay[i] > 0) {
       // WP4 (SIM-FISICA §3.1): a car being lapped moves over to the outside of the next corner.
       target = roomAt(G, d, -nextTurnSign(sim, sim.tau[i])) * yieldShare;
@@ -737,7 +747,13 @@ const steer = (sim, i, dt) => {
     }
     G.maneuver.rate[i] = maxRate;
   }
-  const diff = G.target[i] - sim.lat[i];
+  // HUD-PIT HP-4 capa 2: a car making for the pit side measures its lateral from the racing line, which moves under it
+  // (into the last corner it sweeps across the road): the room's edge moving with it is the line's movement, not the
+  // car's - the car is carried by it and steers the rest at its own lateral speed.
+  const boxing = sim.latState[i] === LANE.PIT;
+  const carried = boxing && G.pitTarget[i] === G.pitTarget[i] ? G.target[i] - G.pitTarget[i] : 0;
+  G.pitTarget[i] = boxing ? G.target[i] : NaN;
+  const diff = G.target[i] - sim.lat[i] - carried;
   const dist = Math.abs(diff);
   const want = dist < 1e-9 ? 0 : Math.sign(diff) * Math.min(maxRate, Math.sqrt(2 * maxAccel * dist));
   const dv = want - G.nV[i];
@@ -749,7 +765,7 @@ const steer = (sim, i, dt) => {
     v = 0;
   }
   G.nV[i] = v;
-  return sim.lat[i] + move;
+  return sim.lat[i] + carried + move;
 };
 
 /** Neighbours in road order (insertion sort on the distance share, nearly sorted already). */

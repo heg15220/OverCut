@@ -74,12 +74,12 @@ describe("HUD-PIT data schemas (§8.2)", () => {
     });
     expect(CAMERAS.aeroFlaps.maxRearAngleStatus).toBe("pending");
   });
-  it("HP-4: race-pit.json pitLane.entryApproach against data/balance/race-pit.schema.json (off until OVT-3, §5.4)", () => {
+  it("HP-4: race-pit.json pitLane.entryApproach against data/balance/race-pit.schema.json (layer 2 on since 07/12/2026, §5.4)", () => {
     const { ok, errors } = validate(racePitSchema, RACE_PIT);
     expect(errors).toBeNull();
     expect(ok).toBe(true);
     const block = RACE_PIT.pitLane.entryApproach;
-    expect(block.enabled).toBe(false);
+    expect(block.enabled).toBe(true);
     expect(block.status).toBe("pending");
     // The schema closes the block: a key outside §5.4 (or a missing one) fails it.
     expect(validate(racePitSchema, { ...RACE_PIT, pitLane: { ...RACE_PIT.pitLane, entryApproach: { ...block, extra: 1 } } }).ok).toBe(false);

@@ -24,6 +24,8 @@
       "status": "S"
     },
     "boxSlotMarginMetres": 8,
+    "rejoinMaxMetres": 600,
+    "rejoinSource": "HUD-PIT HP-4 capa 2: al salir de la calle el coche acelera desde la velocidad del final de la calle con la ley accel de la propia calle hasta la de pista (engine/sim/stepRace.js advance rejoinV; pitLane.js rejoinTailLoss carga el mismo tiempo al modo rápido, SRS 4.2). rejoinMaxMetres solo acota la integración (NV: de 80 a 300 km/h con accel hacen falta ~450 m)",
     "speeding": {
       "$comment": "RF-SIM-10 con causa física: con chancePerPass por paso por el pit lane el piloto conecta tarde el limitador y cruza la línea de límite a vLimit + overKmh durante los primeros metres. Mismo número que la tirada a ciegas del modo rápido (race-eras.json penalties.offences.pitSpeeding.chancePerStop) para que los dos modos sancionen igual. Solo en eras con límite y con la infracción (pitSpeeding.from).",
       "chancePerPass": 0.005,
@@ -49,17 +51,13 @@
       "brakeDropKmh": 3
     },
     "entryApproach": {
-      "$comment": "HUD-PIT HP-4 (docs/manager/HUD-PIT.md §5.2, §5.4; RF-SIM-01, RF-SIM-12, RF-SIM-10, RF-3D-03, RF-SIM-15, RNF-05, RNF-07). Capa 2 (motor): un coche con parada pedida esta vuelta pasa al carril lateral PIT approachMetres antes de que la calle deje la pista, con objetivo en el borde del lado del pit a edgeMarginM de él, sin cruzar la línea pintada, a no más de maxLatRate m/s de lado, levantando liftKmh y sin moverse de la línea los holdLineM antes de la frenada; el paso a inPit ocurre cuando ya está en el borde. **enabled = false**: ningún código del motor lo lee todavía (va tras OVT-3, §8.1 ola 3); encenderlo exige regenerar el golden en commit aparte, repetir equivalence.test.js y la validación 7.2. `view` es la capa 3 (three/pitLanePose.js): el coche dibujado pasa de la pista a la calle (y de vuelta) sin salto, moviéndose de lado a max(minLatRateMps, latPerSpeed × v) m/s; con latPerSpeed 0,15 el desplazamiento dibujado por fotograma es como mucho √(1 + 0,15²) = 1,011 veces el físico (pitEntry.test.js: ≤ físico + 5 cm a 30 y 60 fps hasta 90 m/s). blendRate es el 1,6/s con el que three/Race3D.js calcula el `blend` que pasa al gancho (para recuperar el paso de tiempo del fotograma); carryMaxM: si el coche dibujado está más lejos que esto de su pose nueva (un salto de reloj, una repetición), se coloca sin transición.",
-      "enabled": false,
+      "$comment": "HUD-PIT HP-4 (docs/manager/HUD-PIT.md §5.2, §5.4; RF-SIM-01, RF-SIM-12, RF-SIM-10, RF-3D-03, RF-SIM-15, RNF-05, RNF-07). Capa 2 (motor, encendida el 07/12/2026 con la aprobación del usuario): approachMetres antes de que la calle deje la pista el muro decide (engine/sim/stepRace.js callPit: penalización, parada de race.js pitDecision en el flujo `pits` - la misma llamada que antes se hacía en la propia entrada - o nada). Un coche llamado pasa al carril lateral PIT (engine/sim/lateral.js targets): objetivo en el borde de la pista del lado del pit (el borde del espacio lateral, con su flanco a race-physics.json lateral.edgeClearanceMetres de la línea pintada, sin cruzarla), a la velocidad lateral del resolvedor (lateral.maxRate), y no ataca a nadie; entra en la calle en la entrada, que con la revisión de la capa 1 empieza en ese borde (assets.config.json review.pit startAtEdge). La llamada del jugador después del punto de aproximación (pitRequest) y una penalización dada después se siguen atendiendo en la entrada, sin aproximación. `view` es la capa 3 (three/pitLanePose.js): el coche dibujado pasa de la pista a la calle (y de vuelta) sin salto, moviéndose de lado a max(minLatRateMps, latPerSpeed × v) m/s; con latPerSpeed 0,15 el desplazamiento dibujado por fotograma es como mucho √(1 + 0,15²) = 1,011 veces el físico (pitEntry.test.js: ≤ físico + 5 cm a 30 y 60 fps hasta 90 m/s). blendRate es el 1,6/s con el que three/Race3D.js calcula el `blend` que pasa al gancho (para recuperar el paso de tiempo del fotograma); carryMaxM: si el coche dibujado está más lejos que esto de su pose nueva (un salto de reloj, una repetición), se coloca sin transición.",
+      "enabled": true,
       "enabledStatus": "measured",
-      "enabledSource": "contrato de HUD-PIT §5.4: apagado hasta la ola 3 (las huellas de §7 quedan idénticas byte a byte)",
-      "approachMetres": 300,
-      "edgeMarginM": 0.8,
-      "maxLatRate": 1.5,
-      "liftKmh": 0,
-      "holdLineM": 80,
+      "enabledSource": "petición del usuario del 07/12/2026 («que entre por el carril del pit lane y conduzca hasta la caja delante del garaje»): capa 2 aprobada; golden y huellas regenerados en commit aparte",
+      "approachMetres": 450,
       "status": "pending",
-      "source": "NV: valores de diseño de HUD-PIT §5.4, sin medir; pendientes de OpenF1 location (entradas al pit 2023-24) cuando la capa 2 se encienda",
+      "source": "NV: 300 m en el diseño de HUD-PIT §5.4; 450 m tras medirlo en el motor (07/12/2026): con lateral.maxRate 2 m/s, 450 m a 85 m/s son 5,3 s y unos 10 m de lado, lo que necesita el coche que viene por el lado contrario de una recta ancha (Baréin); con 300 m llegaba a 0,85-4,6 m del borde. Pendiente de OpenF1 location (entradas al pit 2023-24)",
       "view": {
         "latPerSpeed": 0.15,
         "minLatRateMps": 1.5,
@@ -68,8 +66,7 @@
         "status": "pending",
         "source": "NV: un cambio de carril de 3,5 m a 50 m/s en ~0,5 s (≈ 7 m/s de lado, 0,15 × v) se ve como una maniobra y no como un salto; minLatRateMps = maxLatRate de la capa 2; blendRate copia Race3D.js smooth(1.6) (HUD-PIT HP-0, gancho pitLanePose)",
         "lane": {
-          "$comment": "HUD-PIT HP-4 capa 3, arreglo de la entrada (07/12/2026; RF-SIM-12, RF-3D-03, RNF-07): la calle que DIBUJA la vista (three/pitLanePose.js pitViewLaneOf), a los mismos metros laneS del motor. approachM: metros antes de que la calle deje la pista en los que el coche que para esta vuelta se abre al lado del pit (raceClock.liveCarAt pitApproach → three/pitLanePose.js), con la forma smoothstep en metros. edgeInsetM: el centro del coche queda a esto del borde del lado del pit (las ruedas dentro de la línea blanca). leadIn*/leadOut*: el tramo del principio (y del final) de la calle en el que el coche dibujado pasa del borde de la pista a la calle sin giro brusco - acaba clearM fuera del borde más leadInExtraM, entre leadInMinM y leadInMaxM y nunca a menos de boxClearM del primer box (la salida, del último). smoothSigmaM/smoothMaxDevM: solo en calles automáticas (sin revisión a mano, sin startAtEdge/endAtEdge), suavizado gaussiano por longitud de arco del ruido de extracción (Baréin: ±3 m de lado con periodo de ~60 m, giros de hasta ±18° en los boxes) con el desplazamiento acotado; las calles revisadas (Shanghái) se dibujan tal cual. Valores de diseño, sin medir.",
-          "approachM": 260,
+          "$comment": "HUD-PIT HP-4 capa 3, arreglo de la entrada (07/12/2026; RF-SIM-12, RF-3D-03, RNF-07): la calle que DIBUJA la vista (three/pitLanePose.js pitViewLaneOf), a los mismos metros laneS del motor. (La aproximación propia de la vista, approachM, se quitó con la capa 2: el motor lleva al coche al lado del pit.) edgeInsetM: el centro del coche queda a esto del borde del lado del pit (las ruedas dentro de la línea blanca). leadIn*/leadOut*: el tramo del principio (y del final) de la calle en el que el coche dibujado pasa del borde de la pista a la calle sin giro brusco - acaba clearM fuera del borde más leadInExtraM, entre leadInMinM y leadInMaxM y nunca a menos de boxClearM del primer box (la salida, del último). smoothSigmaM/smoothMaxDevM: solo en calles automáticas (sin revisión a mano, sin startAtEdge/endAtEdge), suavizado gaussiano por longitud de arco del ruido de extracción (Baréin: ±3 m de lado con periodo de ~60 m, giros de hasta ±18° en los boxes) con el desplazamiento acotado; las calles revisadas (capa 1, 07/12/2026) llevan el mismo suavizado con desplazamiento ≤ reviewedMaxDevM (la ondulación del ajuste al centro de la cinta giraba el coche parado hasta 4° en Baréin). Valores de diseño, sin medir.",
           "edgeInsetM": 1.4,
           "clearM": 2,
           "leadInExtraM": 25,
@@ -78,6 +75,7 @@
           "boxClearM": 10,
           "smoothSigmaM": 24,
           "smoothMaxDevM": 4,
+          "reviewedMaxDevM": 1,
           "status": "pending",
           "source": "NV: valores de diseño de la vista (capturas de F1M24 solo como idea: el coche se abre poco a poco desde la última curva y se mete recto en su box); medir contra OpenF1 location de entradas reales cuando se encienda la capa 2"
         }
@@ -100,9 +98,9 @@
       "vegas": "las-vegas"
     },
     "extraLoss": {
-      "$comment": "Corrección por circuito (s) cuando la geometría no basta (SIM-FISICA §3.8: se corrige la geometría o esto, nunca el código). Provisional (2026-11-22): residuos de la calibración contra `calibration` con las marcas limitFrom/limitTo/exitBlend de WP1 (`marksSource: geometry`, aún sin revisión manual) y la traza de velocidad de WP2 de ese día. Monza: sin corrección desde el 23/11 (antes +4,8 s, que compensaba la «curva» falsa de la recta de meta; la spline se enderezó a mano, assets.config.json review.track.straighten); Baréin −3,3: la malla pone garajes después de la línea y la zona limitada (683 de 801 m) sale larga; Hungaroring −1,8: zona limitada de 503 m de 640. Suzuka cuadra sin corrección (−0,35 s). Si cambian las marcas o la traza hay que recalibrar: engine/sim/pitLane.test.js lo detecta.",
+      "$comment": "Corrección por circuito (s) cuando la geometría no basta (SIM-FISICA §3.8: se corrige la geometría o esto, nunca el código). Provisional (2026-11-22): residuos de la calibración contra `calibration` con las marcas limitFrom/limitTo/exitBlend de WP1 (`marksSource: geometry`, aún sin revisión manual) y la traza de velocidad de WP2 de ese día. Monza: sin corrección desde el 23/11 (antes +4,8 s, que compensaba la «curva» falsa de la recta de meta; la spline se enderezó a mano, assets.config.json review.track.straighten); Baréin −3,3: la malla pone garajes después de la línea y la zona limitada (683 de 801 m) sale larga; Hungaroring −1,8: zona limitada de 503 m de 640. Suzuka cuadra sin corrección (−0,35 s). Si cambian las marcas o la traza hay que recalibrar: engine/sim/pitLane.test.js lo detecta. Recalibrado el 07/12/2026 (HUD-PIT HP-4 capas 1 y 2) contra los mismos `calibration` (pérdida real − (stop + mediana de la parada), en el modo rápido): calles revisadas a mano con los extremos en el borde, boxes en toda la fila de garajes, marcas de racing_line.mjs de la calle nueva y la cola de reincorporación (rejoinTailLoss). Residuos antes de corregir: Monza +1,22 s, Baréin +0,88 (sobre −3,3), Hungaroring +1,20 (sobre −1,8), Suzuka +1,66 s; los nuevos valores son el anterior + el residuo, redondeados a 0,1 s. Sin dato real en `calibration` para Shanghái ni Mónaco (sin corrección).",
       "default": 0,
-      "circuits": { "bahrain": -3.3, "hungaroring": -1.8 }
+      "circuits": { "bahrain": -2.4, "hungaroring": -0.6, "monza": 1.2, "suzuka": 1.7 }
     },
     "calibration": [
       { "circuit": "monza", "layoutId": "monza-7", "year": 2025, "winnerAvgLap": 83.100, "winnerAvgLapSource": "f1db v2026.20.0 (tiempo del ganador / vueltas)", "realLoss": 25.1, "method": "A: vuelta de entrada + salida − 2 × mediana (FastF1), parada incluida", "source": "https://www.formuladream.app/blog/f1-pit-stop-cost-measured", "ver": "V" },
