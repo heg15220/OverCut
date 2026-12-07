@@ -1,7 +1,7 @@
 {
  "$comment": "GENERADO por tools/assets/build_assets.py: no editar a mano (SRS 4.3, RF-3D-01). Las rutas son relativas a /manager-assets/.",
  "version": 1,
- "hash": "6c7af84440cb69f3",
+ "hash": "822239d9b7fb86c0",
  "baseUrl": "/manager-assets/",
  "cars": [
   {
@@ -16422,6 +16422,60 @@
     "Sketchfab https://sketchfab.com/3d-models/silverstone-circuit-1999-layout-cad872e65ded4292a2061a7cc3b48d78: title 'Silverstone Circuit 1999 layout', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-07; self-applied tags: Ripped, asseto-corsa, asseto-corsa-3d-model, ripped-model",
     "Description is Wikipedia text about the circuit; no authorship or origin claim.",
     "GLB materials BUILDF, BUILDF_n; node silverstone_1999: a 1999 layout, as in the ISI F1 Challenge 99-02 / rFactor track mods."
+   ]
+  },
+  {
+   "circuitRef": "silverstone",
+   "layoutId": "silverstone-8",
+   "layoutRef": "silverstone",
+   "validFrom": 2010,
+   "validTo": 2026,
+   "release": "circuitos-silverstone",
+   "sourceFile": "silverstone.glb",
+   "file": "circuits/silverstone-8.glb",
+   "bytes": 23974756,
+   "sha256": "ca5fb0259f7ae820",
+   "splineId": "silverstone-8",
+   "spline": "splines/silverstone-8.json",
+   "lengthM": 5896.3,
+   "realKm": 5.891,
+   "lengthError": 0.0009,
+   "deviation": {
+    "maxM": 0.6,
+    "p95M": 0.05,
+    "meanM": 0.013,
+    "measuredShare": 0.989,
+    "rawMaxM": 1.55,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (líneas pintadas), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": true,
+   "reviewApproved": true,
+   "edgeReference": "líneas pintadas",
+   "geoFit": null,
+   "start": {
+    "source": "pit-complex+manual",
+    "shiftM": -640,
+    "confidence": "reviewed"
+   },
+   "geoCheck": {
+    "id": "gb-1948",
+    "rmsAsIs": 6,
+    "rmsMirrored": 169,
+    "mirrored": false,
+    "orderAsGeo": true
+   },
+   "author": "SidewalkNZ",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/silverstone-02421dddc0574649a8d2e6546747a172",
+   "title": "Silverstone",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/silverstone-02421dddc0574649a8d2e6546747a172: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+    "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
    ]
   },
   {

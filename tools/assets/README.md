@@ -486,6 +486,13 @@ de frente y de lado. Sin estos GLB la vista usa las cápsulas (RF-3D-02). No se 
   - Los tejados y gradas quedan fuera de la máscara de asfalto.
   - Las alturas siguen la superficie de la carretera por continuidad.
   - Ninguno está reflejado (ICP recortado contra el trazado real).
+- 2026-12-07 (circuitos reales que el juego no cargaba): `node tools/assets/circuit_coverage.mjs [--gp] [--json f]`
+  recorre los 697 GP de los 38 packs con `venue.splineFor` y dice qué trazado pide cada uno, si tiene GLB y por qué no
+  se usa (informe en `docs/manager/validation/circuits/coverage.md`). Entran Cataluña 2007-2020 y Valencia 2008-2012
+  (aprobadas; su carga en `race-physics.json`) y Silverstone 2010-2026 con el GLB de SidewalkNZ (cumple 7.2). Nuevo
+  `circuits[].scale` (prepare_circuit.py `--scale`, antes de extraer: Jeddah ×1,536 y Hockenheim 1988 ×1,358, procesados
+  sin aprobar) y `manifest --keep-cars` (rehace solo circuitos y splines del motor). Montreal 2002-2026 sí carga; los
+  GP de 1986-2001 piden otras versiones del trazado (montreal-2..5) sin GLB.
 - Calle de boxes: `blender/extract_pitlane.py` la saca de la malla (garajes y carril paralelo) y el motor la usa en 9
   circuitos. Silverstone 1999 no tiene garajes en el modelo; Spa y Shanghái vuelven a la calle procedural.
 

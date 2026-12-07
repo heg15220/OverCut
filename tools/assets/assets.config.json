@@ -602,14 +602,15 @@
       "km": 5.891,
       "direction": "CLOCKWISE",
       "geoId": "gb-1948",
-      "release": "circuitos-silverstone-circuit-2024-layout",
-      "file": "silverstone_circuit_2024_layout.glb",
+      "release": "circuitos-silverstone",
+      "file": "silverstone.glb",
       "method": "cycle-geo",
+      "group": "material",
       "review": {
-        "approved": false,
-        "startNear": [22.0, -843.5],
+        "approved": true,
+        "startShiftM": -640,
         "startReviewed": true,
-        "note": "Revisado el 28/11 en silverstone-8.track.png: trazado Arena 2010-2026 correcto (Abbey, Village-Loop, Wellington, Brooklands-Luffield, Copse, Maggotts-Becketts, Hangar, Stowe, Club), sentido horario, sin reflejar (ICP 7 m frente a 168 m), meta en la recta de The Wing. SIN APROBAR: la malla de pista del modelo es solo la banda de goma ('groove', 7 m de ancho; la pista real tiene unos 15 m), así que la anchura y la trazada salen mal (calibratedCircuit.test.js pide una mediana de 8-18 m). Extraída por material cumplía el criterio 7.2 (máx 0,06 m), pero con esa anchura; por mallas, tampoco cumple (máx 3,8 m en el 73 %). El motor sigue con el trazado procedural para 2010-2026."
+        "note": "07/12, revisado en silverstone-8.png: trazado Arena correcto (Abbey, Farm, Village, The Loop, Aintree, Wellington, Brooklands, Luffield, Woodcote, Copse, Maggotts-Becketts-Chapel, Hangar, Stowe, Vale, Club), horario, sin reflejar (ICP 6 m frente a 169 m). Cumple el criterio 7.2 por medición: máx 0,60 m (p95 0,05 m) en el 99 %; 5.896 m (+0,1 %). Meta movida -640 m (estaba tras Copse) a la recta antigua de boxes Woodcote-Copse, junto a los garajes del modelo (F1 2010: boxes de 2010; desde 2011 la salida y los boxes reales están en The Wing, entre Club y Abbey, que el modelo no tiene). 07/12: cambiado al GLB 'Silverstone' de SidewalkNZ (F1 2010, trazado Arena de 2010, CC BY; pista con su anchura entera). Antes, con el GLB 'Silverstone Circuit 2024 layout' (Tyler_Dave): revisado el 28/11 en silverstone-8.track.png: trazado Arena 2010-2026 correcto (Abbey, Village-Loop, Wellington, Brooklands-Luffield, Copse, Maggotts-Becketts, Hangar, Stowe, Club), sentido horario, sin reflejar (ICP 7 m frente a 168 m), meta en la recta de The Wing. SIN APROBAR: la malla de pista del modelo es solo la banda de goma ('groove', 7 m de ancho; la pista real tiene unos 15 m), así que la anchura y la trazada salen mal (calibratedCircuit.test.js pide una mediana de 8-18 m). Extraída por material cumplía el criterio 7.2 (máx 0,06 m), pero con esa anchura; por mallas, tampoco cumple (máx 3,8 m en el 73 %). El motor sigue con el trazado procedural para 2010-2026."
       }
     },
     {
