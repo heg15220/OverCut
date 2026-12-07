@@ -309,9 +309,57 @@
       "rpmFromShare": 0.4,
       "tickRpm": 1000,
       "labelEveryRpm": 2000,
-      "arcDeg": 150,
-      "widthPx": 440,
-      "heightPx": 180
+      "$hudPit": "HUD-PIT HP-1 (docs/manager/HUD-PIT.md §2.2, §2.5; RF-3D-04, RF-SIM-05, RF-SIM-08, RNF-02, RNF-07, RNF-09): la banda onboard en tres módulos de izquierda a derecha (layout.modules) sobre una base navy con la esquina --mn-cut. layout: tamaño de la banda en la zona centre de hudLayout.js, ancho de cada módulo (moduleWidthPx, suma = widthPx) y alto de la fila de chips bajo la base (chipRowPx: quién está en pantalla y el chip de alerón). core: arco de vueltas (centro cx/cy en el SVG de pedales + núcleo, radio r, apertura arcDeg) y tamaños de velocidad y marcha (las constantes de antes, measured; cx recentrado en el módulo nuevo). pedals: columnas de freno y gas (heightPx × widthPx) y el punto de fuerzas g (lateral × longitudinal, pose.latG/lonG) con estela de gTrailFrames fotogramas en un círculo de gMax g. energy: indicador de batería (shape bar|arc, heightPx), barras de la vuelta (lapBarsPx: desplegado/límite y recuperado/límite), marca de recorte (clipMarker), avisos de carga baja y vacía (lowShare, emptyShare, en cuota del almacén) y zona muerta de la flecha de sentido (dirDeadbandKw: por debajo de esa potencia del almacén o de recuperación se lee neutro; lo usa components/energyModel.js). aeroChip.states: los tres estados del chip de alerón (contrato con energyModel: no disponible, disponible según la bandera del motor drsEligible/aeroAvailable, abierto según wingOpen/frontWingOpen). fuel: línea de combustible del módulo de energía, por regla de repostaje (rules.refuelling), nunca por años: con repostaje los kg a bordo; sin repostaje (modo de mezcla) kg a bordo y consumo de la vuelta (car.fuelLive). boost.levelsFrom: de dónde salen los niveles del turbo (race-powertrain.json turboBoost vía rules.js commandsFor, ya recortados por popOffBar). Tamaños pending hasta la revisión con capturas; los contratos measured.",
+      "layout": {
+        "status": "pending",
+        "widthPx": 600,
+        "heightPx": 180,
+        "modules": ["pedals", "core", "energy"],
+        "moduleWidthPx": { "pedals": 110, "core": 330, "energy": 160 },
+        "chipRowPx": 28
+      },
+      "core": {
+        "status": "measured",
+        "source": "constantes de components/BroadcastHud.js antes de HP-1 (W=440, GEO, fuentes de broadcast.css); cx recentrado en el módulo core (110 + 330/2)",
+        "cx": 275,
+        "cy": 168,
+        "r": 150,
+        "arcDeg": 150,
+        "speedPx": 40,
+        "gearPx": 26
+      },
+      "pedals": {
+        "status": "pending",
+        "heightPx": 60,
+        "widthPx": 14,
+        "gTrailFrames": 12,
+        "gMax": 5
+      },
+      "energy": {
+        "status": "pending",
+        "shape": "bar",
+        "heightPx": 64,
+        "lapBarsPx": 4,
+        "clipMarker": true,
+        "lowShare": 0.15,
+        "emptyShare": 0.02,
+        "dirDeadbandKw": 5
+      },
+      "aeroChip": {
+        "status": "measured",
+        "source": "contrato HUD-PIT §2.2 / §7 (energyModel aero.eligible, aero.open)",
+        "states": ["off", "available", "open"]
+      },
+      "fuel": {
+        "status": "pending",
+        "show": true,
+        "eras": { "refuel": ["kg"], "noRefuel": ["kg", "lapKg"] }
+      },
+      "boost": {
+        "status": "measured",
+        "source": "engine/turboBoost.js boostLevelsFor vía rules.js commandsFor(rules, car)",
+        "levelsFrom": "race-powertrain.turboBoost"
+      }
     },
     "plate": {
       "enabled": true,

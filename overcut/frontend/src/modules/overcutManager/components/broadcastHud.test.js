@@ -1,16 +1,18 @@
 /**
  * The broadcast plates over the live picture (components/broadcastModel.js, BroadcastHud.js; RF-3D-04,
- * RF-WKD-07, RNF-02, RNF-05, RNF-07, RNF-09, SRS §6):
+ * RF-WKD-07, RNF-02, RNF-05, RNF-07, RNF-09, SRS §6), and the onboard band of HUD-PIT HP-1
+ * (docs/manager/HUD-PIT.md §2.6; RF-3D-04, RF-SIM-05, RF-SIM-08, RNF-02, RNF-07, RNF-08, RNF-09, SRS 6.2, criterio 7.2):
  *   - hud.json broadcast passes the schema and holds every size and switch (RNF-07)
- *   - nothing out of era: DRS chip only 2011-2025, active aero and the overtake mode only in 2026, KERS /
- *     ERS only with a charge in the years that had them, the rev arc of each era from race-powertrain.json
- *   - the onboard band reads the engine's pose (speed in km/h and mph, gear, revs, pedals) and repaints
- *     its own nodes from the per-frame bus, without a React render
- *   - the lower third: the running lap, the lap just done with its delta and its tone in words, out and
- *     in laps named, the reference (the race's fastest lap / the session's P1)
- *   - the radio plate: the newest message within its seconds, a deterministic waveform
- *   - the zones: the band, the lower third and the radio never cover another block, and the picture stays
- *     ≥ 50 % free with one card open and the band up, at 1280×720 and 1920×1080 (VIEW-01)
+ *   - test 1: the table of eras through race.js energyEra() (the 2026 "ers2026" error of §2.1) and the boost from
+ *     commandsFor(rules, car) - never a range of years: 1976, 1985 turbo / atmospheric, 1988 turbo (levels cut by
+ *     popOffBar) / atmospheric, 1990, 1995, 2008, 2009 with and without KERS, 2010, 2012, 2016, 2025, 2026
+ *   - test 2: the gauge repaints from the bus without a React render, with soc interpolated from the trail
+ *   - test 3: direction from the store's own power above the deadband; the MGU-H's direct feed never "deploying"
+ *   - test 4: 2026: the overtake segment follows overtakeArmed / overtakeActive, not ersMode; no deploy bar
+ *   - test 5: the wing's chip: rear only 2011-2025, front and rear 2026, never before 2011; "available" only from
+ *     the engine's drsEligible / aeroAvailable
+ *   - test 6: schema and the zones with the new band; test 7: words with every state; test 9: continuity of soc
+ *   - the lower third, the radio plate and the zones (VIEW-01) as before
  */
 
 import React from "react";
@@ -19,11 +21,15 @@ import { act, render, screen } from "@testing-library/react";
 import hudSchema from "../engine/packs/schema/hud.schema.json";
 import HUD from "../data/balance/hud.json";
 import POWERTRAIN from "../data/balance/race-powertrain.json";
+import { commandsFor, rulesFor } from "../engine/rules";
+import { energyEra } from "../engine/race";
+import { contractAt } from "./raceClock";
 import {
-  arcPath, arcPoint, broadcastViewOf, chipsOf, deltaText, lapClockOf, lapToneOf, radioNowOf, rpmScaleOf, rpmShareOf, rpmTicksOf, runningText, showsIn, telemetryFrameOf, waveOf,
+  aeroChipsOf, arcPath, arcPoint, bandRulesOf, broadcastViewOf, deltaText, fuelLineOf, gDotOf, lapClockOf, lapToneOf, radioNowOf, rpmScaleOf, rpmShareOf, rpmTicksOf, runningText, showsIn, telemetryFrameOf, waveOf,
 } from "./broadcastModel";
-import { LowerThird, RadioPlate, TelemetryBand, lapText, useTelemetryBus } from "./BroadcastHud";
+import { LowerThird, RadioPlate, TelemetryBand, bandGeometryOf, lapText, useTelemetryBus } from "./BroadcastHud";
 import { freeShareOf, hudZonesOf, rectsOf } from "./hudLayout";
+import { indicatorsOf, wheelFrameOf } from "../three/wheelDisplay";
 
 jest.mock("../../../helpers/sourceTictactoeImages", () => {
   const resolve = () => "logo.png";
@@ -31,9 +37,14 @@ jest.mock("../../../helpers/sourceTictactoeImages", () => {
   return { sourceTictactoeImages: resolve };
 });
 
-const words = { straight: "STRAIGHT", corner: "CORNER", overtake: "OVT" };
-const eraRules = (year) => ({ drs: year >= 2011 && year <= 2025, activeAero: year >= 2026 });
-const eraEnergy = (year) => (year === 2009 || (year >= 2011 && year <= 2013) ? "kers" : year >= 2014 ? "ers" : null);
+/** What LiveRace passes (components/LiveRace.js: airEra from commandsFor, energy from energyEra). */
+const liveArgs = (year, car = {}) => {
+  const rules = rulesFor(year);
+  const commands = commandsFor(rules);
+  return { year, car, rules: { drs: Boolean(commands.drs), activeAero: Boolean(commands.activeAero) }, energy: energyEra(rules) };
+};
+const live = (over = {}) => ({ soc: 2, share: 0.5, deployKw: 0, storeDeployKw: 0, harvestKw: 0, clipping: false, lapDeploy: 1, lapHarvest: 0.5, overtakeArmed: false, overtakeActive: false, storeMJ: 4, deployLimitMJ: 4, harvestLimitMJ: 2, ...over });
+const T = HUD.broadcast.telemetry;
 
 describe("hud.json broadcast (RNF-07)", () => {
   it("validates against the schema", () => {
@@ -82,42 +93,129 @@ describe("the era's rev arc (race-powertrain.json, read only)", () => {
   });
 });
 
-describe("nothing out of era (SRS §6)", () => {
-  const chipIds = (year, car = { battery: 80 }) => chipsOf({ rules: eraRules(year), energy: eraEnergy(year), wingOpen: 1, battery: car.battery, ersMode: "deploy", words }).map((chip) => chip.id);
-
+describe("HUD-PIT HP-1 · test 1: the table of eras through energyEra() and commandsFor (SRS 6.2)", () => {
+  const kers = () => ({ battery: 100, energyLive: live({ soc: 0.2, share: 0.5, storeMJ: 0.4, deployLimitMJ: 0.4, harvestLimitMJ: null }) });
+  const ers = () => ({ battery: 80, energyLive: live() });
   it.each([
-    [1976, []],
-    [1995, []],
-    [2008, []],
-    [2009, ["energy"]],
-    [2010, []],
-    [2012, ["drs", "energy"]],
-    [2016, ["drs", "energy"]],
-    [2025, ["drs", "energy"]],
-    [2026, ["aero", "overtake", "energy"]],
-  ])("%i: %j", (year, ids) => {
-    expect(chipIds(year)).toEqual(ids);
+    ["1976", 1976, {}, null, []],
+    ["1985 turbo", 1985, { turbo: true, boost: "race", battery: null }, "boost", []],
+    ["1985 atmospheric", 1985, { turbo: false, battery: null }, null, []],
+    ["1988 turbo", 1988, { turbo: true, boost: "race", battery: null }, "boost", []],
+    ["1988 atmospheric", 1988, { turbo: false, battery: null }, null, []],
+    ["1990", 1990, { battery: null }, null, []],
+    ["1995", 1995, { battery: null }, null, []],
+    ["2008", 2008, { battery: null }, null, []],
+    ["2009 with KERS", 2009, kers(), "allowance", []],
+    ["2009 without KERS", 2009, { battery: null, energyLive: null }, null, []],
+    ["2010", 2010, { battery: null }, null, []],
+    ["2012", 2012, kers(), "allowance", ["drs"]],
+    ["2016", 2016, ers(), "charge", ["drs"]],
+    ["2025", 2025, ers(), "charge", ["drs"]],
+    ["2026", 2026, ers(), "charge", ["aeroFront", "aeroRear"]],
+  ])("%s: gauge %s and the wing's chips", (label, year, car, kind, chips) => {
+    const frame = telemetryFrameOf({ ...liveArgs(year, car), pose: { v: 70, gear: 6, rpm: 10000 } });
+    expect(frame.energy ? frame.energy.kind : null).toBe(kind);
+    expect(frame.aero.map((chip) => chip.id)).toEqual(chips);
   });
 
-  it("shows no energy chip without a charge (a car that runs without KERS)", () => {
-    expect(chipIds(2012, { battery: null })).toEqual(["drs"]);
+  it("2026 shows its battery although LiveRace passes the raw 'ers2026' and a reduced rules object (§2.1 error V)", () => {
+    const args = liveArgs(2026, { battery: 80, energyLive: live({ share: 0.64 }) });
+    expect(args.energy).toBe("ers2026");
+    const frame = telemetryFrameOf({ ...args, pose: {} });
+    expect(frame.system).toBe("ers2026");
+    expect(frame.energy.kind).toBe("charge");
+    expect(frame.energy.share).toBeCloseTo(0.64, 6);
+    expect(frame.energy.overtake).toEqual({ armed: false, active: false });
   });
 
-  it("lights DRS with the flap open and the 2026 aero by mode, the overtake mode when armed", () => {
-    expect(chipsOf({ rules: eraRules(2012), wingOpen: 0.9 })[0]).toMatchObject({ id: "drs", on: true });
-    expect(chipsOf({ rules: eraRules(2012), wingOpen: 0.1 })[0]).toMatchObject({ id: "drs", on: false });
-    const straight = chipsOf({ rules: eraRules(2026), wingOpen: 1, ersMode: "overtake", words });
-    expect(straight[0]).toMatchObject({ id: "aero", label: "STRAIGHT", on: true });
-    expect(straight[1]).toMatchObject({ id: "overtake", on: true });
-    expect(chipsOf({ rules: eraRules(2026), wingOpen: 0, ersMode: "balanced", words })[0]).toMatchObject({ label: "CORNER", on: false });
+  it("the boost's levels come from commandsFor(rules, car): 1985 low/race/high, 1988 cut by popOffBar, none for an atmospheric car", () => {
+    const at = (year, car) => telemetryFrameOf({ ...liveArgs(year, car), pose: {} }).energy;
+    expect(at(1985, { turbo: true, boost: "high" }).boost).toEqual({ level: "high", levels: commandsFor(rulesFor(1985), { turbo: true }).boost });
+    const y88 = at(1988, { turbo: true, boost: "race" });
+    expect(y88.boost.levels).toEqual(commandsFor(rulesFor(1988), { turbo: true }).boost);
+    expect(y88.boost.levels).not.toContain("high");
+    expect(commandsFor(rulesFor(1988), { turbo: false }).boost).toEqual([]);
+    expect(at(1988, { turbo: false })).toBeNull();
+  });
+
+  it("the band's rules: a resolved rules object passes through, a raw system that differs is taken", () => {
+    const r = rulesFor(2016);
+    expect(bandRulesOf(r, 2016, "ers")).toBe(r);
+    expect(bandRulesOf({ drs: true }, 2016, "ers")).toBe(r);
+    expect(bandRulesOf({ drs: true }, 2016, null).energy.system).toBe("none");
+    expect(bandRulesOf({ drs: true }, 2016, null)).toBe(bandRulesOf({}, 2016, null));
+  });
+});
+
+describe("HUD-PIT HP-1 · test 3: direction from the store's own power (never the MGU-H's direct feed)", () => {
+  it("deploying above dirDeadbandKw, recovering with harvest, neutral flat out with only the MGU-H feeding (2014-2025)", () => {
+    const at = (pose, energyLive = live()) => telemetryFrameOf({ ...liveArgs(2016, { battery: 80, energyLive }), pose }).energy.dir;
+    expect(at({ storeDeployKw: T.energy.dirDeadbandKw + 1, harvestKw: 0 })).toBe("deploying");
+    expect(at({ storeDeployKw: T.energy.dirDeadbandKw - 1, harvestKw: 0 })).toBe("neutral");
+    expect(at({ storeDeployKw: 0, harvestKw: 90 })).toBe("recovering");
+    expect(at({ storeDeployKw: 0, harvestKw: 0, throttle: 1 }, live({ deployKw: 40, storeDeployKw: 0 }))).toBe("neutral");
+  });
+});
+
+describe("HUD-PIT HP-1 · test 5: the moving wing's chip (SRS 6.2, criterio 7.2)", () => {
+  it("rear only 2011-2025, front and rear in 2026, never before 2011, in every season from 1976 to 2026", () => {
+    for (let year = 1976; year <= 2026; year += 1) {
+      const rules = rulesFor(year);
+      const ids = telemetryFrameOf({ ...liveArgs(year, {}), pose: {} }).aero.map((chip) => chip.id);
+      if (rules.activeAero) expect(ids).toEqual(["aeroFront", "aeroRear"]);
+      else if (rules.drs.enabled) expect(ids).toEqual(["drs"]);
+      else expect(ids).toEqual([]);
+      if (year < 2011) expect(ids).toEqual([]);
+    }
+  });
+
+  it("'available' comes only from the engine's flag: laps 1-2, a wet track, a restart after the SC (drsEligible 0) stay 'off'", () => {
+    const chip = (pose) => telemetryFrameOf({ ...liveArgs(2016, { battery: 80, energyLive: live() }), pose }).aero[0];
+    // The engine closes DRS in each of these situations by publishing drsEligible = 0; the view never reopens it.
+    ["lap 1", "lap 2", "wet", "restart after SC"].forEach(() => expect(chip({ drsEligible: 0, wingOpen: 0, gapAhead: 0.3 }).state).toBe("off"));
+    expect(chip({ drsEligible: 1, wingOpen: 0 }).state).toBe("available");
+    expect(chip({ drsEligible: 1, wingOpen: 1 }).state).toBe("open");
+    expect(chip({ drsEligible: 1, wingOpen: 1 }).word.length).toBeGreaterThan(0);
+  });
+
+  it("2026: both flaps from aeroAvailable; with the SC (aeroAvailable 0, flaps shut) neither is available", () => {
+    const chips = (pose) => telemetryFrameOf({ ...liveArgs(2026, { battery: 80, energyLive: live() }), pose }).aero.map((c) => c.state);
+    expect(chips({ aeroAvailable: 1, wingOpen: 1, frontWingOpen: 1 })).toEqual(["open", "open"]);
+    expect(chips({ aeroAvailable: 1, wingOpen: 0, frontWingOpen: 0 })).toEqual(["available", "available"]);
+    expect(chips({ aeroAvailable: 0, wingOpen: 0, frontWingOpen: 0 })).toEqual(["off", "off"]);
+  });
+
+  it("the states are hud.json aeroChip.states, each with its own word (RNF-09)", () => {
+    expect(T.aeroChip.states).toEqual(["off", "available", "open"]);
+    const words = new Set(T.aeroChip.states.map((state, k) => aeroChipsOf({ kind: "drs", eligible: k > 0, open: k === 2, frontOpen: false })[0].word));
+    expect(words.size).toBe(3);
+    expect(aeroChipsOf(null)).toEqual([]);
+  });
+});
+
+describe("HUD-PIT HP-1 · the fuel line and the g dot", () => {
+  it("fuel by the refuelling rule (never by years): kg on board with refuelling, kg and the lap's burn without", () => {
+    const fuelLive = { kg: 61.234, lapKg: 1.8234 };
+    expect(fuelLineOf(rulesFor(2005), { fuelLive })).toEqual({ fields: T.fuel.eras.refuel, kg: 61.2 });
+    expect(fuelLineOf(rulesFor(2016), { fuelLive })).toEqual({ fields: T.fuel.eras.noRefuel, kg: 61.2, lapKg: 1.82 });
+    expect(fuelLineOf(rulesFor(2016), {})).toBeNull();
+    expect(rulesFor(2005).refuelling).toBe(true);
+    expect(rulesFor(2016).refuelling).toBe(false);
+  });
+
+  it("the g dot is clamped to gMax and stepped, and absent without the pose's forces", () => {
+    expect(gDotOf({ latG: 1.234, lonG: -0.51 })).toEqual({ lat: 1.25, lon: -0.5 });
+    const far = gDotOf({ latG: 30, lonG: 0 });
+    expect(far.lat).toBeCloseTo(T.pedals.gMax, 6);
+    expect(gDotOf({})).toBeNull();
   });
 });
 
 describe("the onboard band's frame (RF-SIM-01 pose, read only)", () => {
-  const pose = { v: 80, gear: 7, rpm: 17320, throttle: 1, brake: 0, wingOpen: 1 };
+  const pose = { v: 80, gear: 7, rpm: 17320, throttle: 1, brake: 0, wingOpen: 1, drsEligible: 1 };
 
   it("reads the pose in both units, the gear, the revs and the pedals", () => {
-    const frame = telemetryFrameOf({ pose, car: { battery: 55, ersMode: "deploy" }, year: 2012, rules: eraRules(2012), energy: "kers", words });
+    const frame = telemetryFrameOf({ ...liveArgs(2012, { battery: 55, energyLive: live({ share: 0.55, storeMJ: 0.4 }) }), pose });
     expect(frame.speeds).toEqual([
       { unit: "kmh", value: 288 },
       { unit: "mph", value: 179 },
@@ -127,28 +225,87 @@ describe("the onboard band's frame (RF-SIM-01 pose, read only)", () => {
     expect(frame.throttle).toBe(1);
     expect(frame.brake).toBe(0);
     expect(frame.shifting).toBe(frame.rpm >= rpmScaleOf(2012).shift);
-    expect(frame.chips.map((chip) => chip.id)).toEqual(["drs", "energy"]);
+    expect(frame.aero.map((chip) => chip.id)).toEqual(["drs"]);
+    expect(frame.energy.kind).toBe("allowance");
   });
 
-  it("prefers the live store's share over the ledger's %, and lights the chip while it deploys", () => {
-    const frame = telemetryFrameOf({ pose, car: { battery: 100, ersMode: "balanced", energyLive: { share: 0.3, deployKw: 60 } }, year: 2012, rules: eraRules(2012), energy: "kers", words });
-    expect(frame.chips[1]).toMatchObject({ value: "30%", on: true });
+  it("prefers the trail's soc over the tick's share (the gauge moves every frame)", () => {
+    const frame = telemetryFrameOf({ ...liveArgs(2012, { battery: 100, energyLive: live({ share: 0.3, storeMJ: 0.4 }) }), pose: { ...pose, soc: 0.71 } });
+    expect(frame.energy.share).toBeCloseTo(0.71, 6);
   });
 
   it("has a key that changes only when something drawn changes", () => {
-    const a = telemetryFrameOf({ pose, year: 2012, rules: eraRules(2012) });
-    const b = telemetryFrameOf({ pose: { ...pose, rpm: 17310 }, year: 2012, rules: eraRules(2012) });
-    const c = telemetryFrameOf({ pose: { ...pose, v: 81 }, year: 2012, rules: eraRules(2012) });
+    const a = telemetryFrameOf({ ...liveArgs(2012, {}), pose });
+    const b = telemetryFrameOf({ ...liveArgs(2012, {}), pose: { ...pose, rpm: 17310 } });
+    const c = telemetryFrameOf({ ...liveArgs(2012, {}), pose: { ...pose, v: 81 } });
+    const d = telemetryFrameOf({ ...liveArgs(2012, {}), pose: { ...pose, wingOpen: 0 } });
     expect(b.key).toBe(a.key);
     expect(c.key).not.toBe(a.key);
+    expect(d.key).not.toBe(a.key);
   });
 
   it("shows nothing it does not have (no pose: dashes, not zeros)", () => {
-    const frame = telemetryFrameOf({ pose: {}, year: 1976 });
+    const frame = telemetryFrameOf({ ...liveArgs(1976, {}), pose: {} });
     expect(frame.speeds[0].value).toBeNull();
     expect(frame.gear).toBe("");
     expect(frame.rpm).toBeNull();
-    expect(frame.chips).toEqual([]);
+    expect(frame.aero).toEqual([]);
+    expect(frame.energy).toBeNull();
+    expect(frame.g).toBeNull();
+  });
+});
+
+describe("HUD-PIT HP-1 · test 9: the battery is continuous at 60 fps (soc interpolated from the trail)", () => {
+  it("|Δsoc| between frames ≤ (storeDeployKw + harvestKw)·dt / storeMJ + 0,5 %", () => {
+    // A synthetic step trail (0,25 s) of a 2016 car: deploying down the straight, harvesting into the hairpin.
+    const storeMJ = 4;
+    const step = 0.25;
+    const shots = [];
+    let soc = 0.8;
+    for (let k = 0; k <= 160; k += 1) {
+      const deploying = k % 40 < 24;
+      const dk = deploying ? 120 : 0;
+      const hk = deploying ? 0 : 110;
+      shots.push({ clock: k * step, soc: [Math.round(soc * 1000)], dk: [dk], hk: [hk] });
+      soc = Math.max(0, Math.min(1, soc + ((hk - dk) * step) / 1000 / storeMJ));
+    }
+    const dt = 1 / 60;
+    let previous = null;
+    let worst = 0;
+    for (let tau = 0; tau < shots[shots.length - 1].clock; tau += dt) {
+      const index = Math.min(shots.length - 2, Math.floor(tau / step));
+      const a = shots[index];
+      const b = shots[index + 1];
+      const f = (tau - a.clock) / step;
+      const pose = contractAt(a, b, f, 0, f < 0.5 ? a : b);
+      const frame = telemetryFrameOf({ ...liveArgs(2016, { battery: 80, energyLive: live({ storeMJ }) }), pose });
+      if (previous) {
+        const bound = ((Math.max(pose.storeDeployKw, previous.dk) + Math.max(pose.harvestKw, previous.hk)) * dt) / 1000 / storeMJ + 0.005;
+        const jump = Math.abs(frame.energy.share - previous.share);
+        worst = Math.max(worst, jump - bound);
+        expect(jump).toBeLessThanOrEqual(bound + 1e-9);
+      }
+      previous = { share: frame.energy.share, dk: pose.storeDeployKw, hk: pose.harvestKw };
+    }
+    expect(worst).toBeLessThanOrEqual(0);
+  });
+});
+
+describe("HUD-PIT HP-1 · the steering wheel's lamps (three/wheelDisplay.js)", () => {
+  it("OVT follows the engine's armed / active (outlined / filled), the pit wall's order only without it", () => {
+    const ovt = (args) => indicatorsOf(["ovt"], args)[0];
+    expect(ovt({ ersMode: "balanced", overtake: { armed: true, active: false } })).toMatchObject({ on: true, state: "armed" });
+    expect(ovt({ ersMode: "balanced", overtake: { armed: true, active: true } })).toMatchObject({ on: true, state: "active" });
+    expect(ovt({ ersMode: "overtake", overtake: { armed: false, active: false } })).toMatchObject({ on: false, state: "off" });
+    expect(ovt({ ersMode: "overtake" })).toMatchObject({ on: true, state: "armed" });
+  });
+
+  it("ERS lights from the store's own power when the trail carries it (not the MGU-H's direct feed), and the bar reads the trail's soc", () => {
+    const at = (pose, ersMode) => wheelFrameOf({ year: 2016, pose: { gear: 7, rpm: 11000, ...pose }, battery: 50, ersMode });
+    expect(at({ storeDeployKw: 0 }, "deploy").lamps.find((lamp) => lamp.id === "ers").on).toBe(false);
+    expect(at({ storeDeployKw: 120 }, "harvest").lamps.find((lamp) => lamp.id === "ers").on).toBe(true);
+    expect(at({ soc: 0.9 }, "balanced").energy.share).toBeCloseTo(0.9, 6);
+    expect(at({}, "balanced").energy.share).toBeCloseTo(0.5, 6);
   });
 });
 
@@ -224,26 +381,116 @@ describe("the radio plate", () => {
 });
 
 describe("the components", () => {
-  it("the band repaints from the bus without a React render (RNF-02)", () => {
+  const Host = ({ year, car, onBus, onRender }) => {
+    const bus = useTelemetryBus();
+    onBus(bus);
+    onRender();
+    return <TelemetryBand bus={bus} scale={rpmScaleOf(year)} who={{ position: 3, code: "BUT", color: "#ff8000" }} />;
+  };
+  const mount = (year, car) => {
     let bus = null;
     let renders = 0;
-    const Host = () => {
-      bus = useTelemetryBus();
-      renders += 1;
-      return <TelemetryBand bus={bus} scale={rpmScaleOf(2012)} who={{ position: 3, code: "BUT", color: "#ff8000" }} />;
-    };
-    render(<Host />);
-    const before = renders;
+    const utils = render(<Host year={year} car={car} onBus={(b) => (bus = b)} onRender={() => (renders += 1)} />);
+    return { ...utils, bus: () => bus, renders: () => renders };
+  };
+  const publish = (bus, year, car, pose) =>
     act(() => {
-      bus.publish(telemetryFrameOf({ pose: { v: 70, gear: 6, rpm: 16000, throttle: 0.5, brake: 0 }, car: { battery: 40 }, year: 2012, rules: eraRules(2012), energy: "kers", words }));
+      bus.publish(telemetryFrameOf({ ...liveArgs(year, car), pose }));
     });
-    expect(renders).toBe(before);
+
+  it("the band repaints from the bus without a React render (RNF-02) - test 2: the gauge too, from the trail's soc", () => {
+    const car = { battery: 80, energyLive: live() };
+    const host = mount(2016, car);
+    const bus = host.bus();
+    publish(bus, 2016, car, { v: 70, gear: 6, rpm: 10000, throttle: 0.5, brake: 0, soc: 0.4, latG: 1, lonG: 0.5, drsEligible: 1, wingOpen: 0 });
+    const before = host.renders();
+    publish(bus, 2016, car, { v: 70.5, gear: 6, rpm: 10100, throttle: 0.6, brake: 0, soc: 0.38, storeDeployKw: 120, latG: 1.2, lonG: 0.4, drsEligible: 1, wingOpen: 1 });
+    publish(bus, 2016, car, { v: 71, gear: 6, rpm: 10200, throttle: 0.7, brake: 0, soc: 0.36, storeDeployKw: 120, latG: 1.3, lonG: 0.3, drsEligible: 1, wingOpen: 1 });
+    expect(host.renders()).toBe(before);
     const band = screen.getByTestId("telemetry-band");
-    expect(band.textContent).toContain("252");
-    expect(band.textContent).toContain("157 mph");
-    expect(band.querySelector("svg").getAttribute("aria-label")).toMatch(/252 km\/h/);
-    expect(band.querySelectorAll(".bc-chip[data-chip]")).toHaveLength(2);
-    expect(band.querySelector('.bc-chip[data-chip="energy"]').textContent).toContain("40%");
+    expect(band.textContent).toContain("256");
+    expect(band.textContent).toContain("159 mph");
+    expect(band.querySelector("svg").getAttribute("aria-label")).toMatch(/256 km\/h/);
+    const gauge = screen.getByTestId("energy-gauge");
+    expect(gauge.getAttribute("aria-valuenow")).toBe("36");
+    expect(gauge.getAttribute("data-dir")).toBe("deploying");
+    expect(band.querySelector('[data-chip="drs"]').dataset.state).toBe("open");
+    expect(band.querySelector(".bc-band__g-trail").getAttribute("points").split(" ").length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("test 4: 2026 - the overtake segment follows overtakeArmed / overtakeActive (not ersMode), and no deploy bar", () => {
+    const car = { battery: 80, ersMode: "overtake", energyLive: live({ deployLimitMJ: null, harvestLimitMJ: 8.5, overtakeArmed: false, overtakeActive: false }) };
+    const host = mount(2026, car);
+    publish(host.bus(), 2026, car, { v: 80, gear: 7, rpm: 11000, soc: 0.5, aeroAvailable: 1, wingOpen: 1, frontWingOpen: 1 });
+    const gauge = screen.getByTestId("energy-gauge");
+    expect(gauge.getAttribute("data-overtake")).toBe("off");
+    expect(gauge.querySelector('[data-lap="deploy"]')).toBeNull();
+    expect(gauge.querySelector('[data-lap="harvest"]')).not.toBeNull();
+    const armed = { ...car, ersMode: "balanced", energyLive: { ...car.energyLive, overtakeArmed: true } };
+    publish(host.bus(), 2026, armed, { v: 80.5, gear: 7, rpm: 11000, soc: 0.5 });
+    expect(gauge.getAttribute("data-overtake")).toBe("armed");
+    const active = { ...armed, energyLive: { ...armed.energyLive, overtakeActive: true } };
+    publish(host.bus(), 2026, active, { v: 81, gear: 7, rpm: 11000, soc: 0.49 });
+    expect(gauge.getAttribute("data-overtake")).toBe("active");
+    expect(gauge.getAttribute("aria-label")).toMatch(/(Adelantamiento|Overtake) (activo|active)/);
+    const band = screen.getByTestId("telemetry-band");
+    expect([...band.querySelectorAll(".bc-chip--wing")].map((chip) => chip.dataset.chip)).toEqual(["aeroFront", "aeroRear"]);
+  });
+
+  it("2012: the KERS allowance is named as the lap's; 1988: a turbo shows its boost on its ladder, an atmospheric car nothing", () => {
+    const kersCar = { battery: 100, energyLive: live({ storeMJ: 0.4, deployLimitMJ: 0.4, harvestLimitMJ: null }) };
+    const host = mount(2012, kersCar);
+    publish(host.bus(), 2012, kersCar, { v: 60, gear: 5, rpm: 15000, soc: 0.25 });
+    expect(screen.getByTestId("energy-gauge").textContent).toMatch(/KERS · (vuelta|lap)/);
+    host.unmount();
+    const turbo = { turbo: true, boost: "race", battery: null };
+    const t88 = mount(1988, turbo);
+    publish(t88.bus(), 1988, turbo, { v: 60, gear: 5, rpm: 11000 });
+    const gauge = screen.getByTestId("energy-gauge");
+    expect(gauge.getAttribute("data-kind")).toBe("boost");
+    expect([...gauge.querySelectorAll("[data-level-id]")].map((node) => node.getAttribute("data-level-id")).sort()).toEqual([...commandsFor(rulesFor(1988), { turbo: true }).boost].sort());
+    expect(gauge.querySelector('[data-level-id="race"]').getAttribute("data-on")).toBe("on");
+    t88.unmount();
+    const atmo = { turbo: false, battery: null };
+    const a88 = mount(1988, atmo);
+    publish(a88.bus(), 1988, atmo, { v: 60, gear: 5, rpm: 11000 });
+    expect(screen.queryByTestId("energy-gauge")).toBeNull();
+  });
+
+  it("test 7: every state carries its word - the wing's chips and the gauge's aria-label (RNF-09)", () => {
+    const car = { battery: 80, energyLive: live({ clipping: true }) };
+    const host = mount(2016, car);
+    publish(host.bus(), 2016, car, { v: 80, gear: 7, rpm: 11000, soc: 0.1, harvestKw: 100, drsEligible: 1, wingOpen: 0 });
+    const chip = screen.getByTestId("telemetry-band").querySelector('[data-chip="drs"]');
+    expect(chip.getAttribute("aria-label")).toMatch(/DRS: (disponible|available)/);
+    expect(chip.textContent).toMatch(/disponible|available/);
+    const label = screen.getByTestId("energy-gauge").getAttribute("aria-label");
+    expect(label).toMatch(/ERS: 10 %/);
+    expect(label).toMatch(/recupera|recovering/);
+    expect(label).toMatch(/recorte|clipping/);
+    expect(label).toMatch(/carga baja|low charge/);
+  });
+
+  it("the fuel line: kg on board and the lap's burn without refuelling", () => {
+    const car = { battery: 80, energyLive: live(), fuelLive: { kg: 61.2, lapKg: 1.82 } };
+    const host = mount(2016, car);
+    publish(host.bus(), 2016, car, { v: 80, gear: 7, rpm: 11000, soc: 0.6 });
+    expect(screen.getByTestId("band-fuel").textContent).toMatch(/61\.2 kg/);
+    expect(screen.getByTestId("band-fuel").textContent).toMatch(/1\.82 kg/);
+    host.unmount();
+  });
+
+  it("the band's geometry is hud.json's (RNF-07): modules in order, widths adding up, the arc inside the core module", () => {
+    const geo = bandGeometryOf();
+    expect(T.layout.modules).toEqual(["pedals", "core", "energy"]);
+    const w = T.layout.moduleWidthPx;
+    expect(w.pedals + w.core + w.energy).toBe(T.layout.widthPx);
+    expect(geo.svgW).toBe(w.pedals + w.core);
+    const left = arcPoint(0, { ...geo.arc, r: geo.arc.r + 14 });
+    const right = arcPoint(1, { ...geo.arc, r: geo.arc.r + 14 });
+    expect(left.x).toBeGreaterThanOrEqual(w.pedals);
+    expect(right.x).toBeLessThanOrEqual(geo.svgW);
+    expect(geo.g.cx - geo.g.r).toBeGreaterThan(geo.pedals.throttleX + geo.pedals.width);
   });
 
   it("the lower third says the lap just done, its delta and its tone in words (RNF-09)", () => {

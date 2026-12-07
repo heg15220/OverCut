@@ -12,6 +12,7 @@
  */
 
 import cameraData from "../data/balance/cameras.json";
+import hudData from "../data/balance/hud.json";
 import { eraOf, manufacturerOf } from "../engine/sim/powertrain";
 
 export const WHEEL_DISPLAY = cameraData.wheelDisplay;
@@ -58,20 +59,35 @@ const MS_TO_KMH = 3.6;
 /** Labels of the indicator lamps: technical names, the same in Spanish and English (RNF-08). */
 export const INDICATOR_LABELS = { drs: "DRS", aero: "AERO", kers: "KERS", ers: "ERS", ovt: "OVT", boost: "BOOST" };
 
+/** HUD-PIT HP-1: the deadband of "deploying" (kW), the band's own (hud.json broadcast.telemetry.energy, RNF-07). */
+const DEPLOY_DEADBAND_KW = hudData.broadcast.telemetry.energy.dirDeadbandKw;
+
+/** The overtake mode's lamp state (HUD-PIT HP-1 §2.6 test 4): the engine's armed / active, else the pit wall's order. */
+export const overtakeLampOf = (overtake = null, ersMode = null) => {
+  if (overtake && typeof overtake === "object") return overtake.active ? "active" : overtake.armed ? "armed" : "off";
+  return ersMode === "overtake" ? "armed" : "off";
+};
+
 /**
  * Which lamps of `indicators` are lit this frame (SRS §6: a row only lists its era's): drs / aero with the
- * rear flap open (pose.wingOpen, the engine's DRS or active aero), kers / ers while deploying
- * (car.ersMode deploy or overtake), ovt in the overtake mode, boost with a turbo pressure above the
- * race one (`boostShare` > 1, engine/turboBoost.js boostEffectOf). [{ id, label, on }].
+ * rear flap open (pose.wingOpen, the engine's DRS or active aero), kers / ers while the store deploys (HUD-PIT
+ * HP-1: the store's own power `storeDeployKw` above the band's deadband when the trail carries it - never the
+ * MGU-H's direct feed; else car.ersMode deploy or overtake), ovt in the overtake mode with its state (HUD-PIT HP-1:
+ * `overtake` { armed, active } from the engine - car.energyLive overtakeArmed / overtakeActive - "armed" drawn as an
+ * outline, "active" filled; without it, the pit wall's order reads as armed), boost with a turbo pressure above the
+ * race one (`boostShare` > 1, engine/turboBoost.js boostEffectOf). [{ id, label, on, state? }].
  */
-export const indicatorsOf = (indicators = [], { wingOpen = null, ersMode = null, boostShare = null } = {}) =>
+export const indicatorsOf = (indicators = [], { wingOpen = null, ersMode = null, boostShare = null, overtake = null, storeDeployKw = null } = {}) =>
   indicators.map((id) => {
     let on = false;
+    let state;
     if (id === "drs" || id === "aero") on = Number.isFinite(wingOpen) && wingOpen > 0.5;
-    else if (id === "kers" || id === "ers") on = ersMode === "deploy" || ersMode === "overtake";
-    else if (id === "ovt") on = ersMode === "overtake";
-    else if (id === "boost") on = Number.isFinite(boostShare) && boostShare > 1;
-    return { id, label: INDICATOR_LABELS[id] || id.toUpperCase(), on };
+    else if (id === "kers" || id === "ers") on = Number.isFinite(storeDeployKw) ? storeDeployKw > DEPLOY_DEADBAND_KW : ersMode === "deploy" || ersMode === "overtake";
+    else if (id === "ovt") {
+      state = overtakeLampOf(overtake, ersMode);
+      on = state !== "off";
+    } else if (id === "boost") on = Number.isFinite(boostShare) && boostShare > 1;
+    return state === undefined ? { id, label: INDICATOR_LABELS[id] || id.toUpperCase(), on } : { id, label: INDICATOR_LABELS[id] || id.toUpperCase(), on, state };
   });
 
 /**
@@ -81,18 +97,20 @@ export const indicatorsOf = (indicators = [], { wingOpen = null, ersMode = null,
  * one); `ersMode` and `boostShare` light the lamps. `key` changes only when something drawn changes
  * (the revs in steps of 100), so the canvas repaints only then. null without a display.
  */
-export const wheelFrameOf = ({ year, pose = {}, battery = null, shiftRpm = null, ersMode = null, boostShare = null, layout = wheelLayoutFor(year) } = {}) => {
+export const wheelFrameOf = ({ year, pose = {}, battery = null, shiftRpm = null, ersMode = null, boostShare = null, overtake = null, layout = wheelLayoutFor(year) } = {}) => {
   if (!layout) return null;
   const fields = layout.fields || [];
   const gear = fields.includes("gear") ? gearText(pose.gear) : "";
   const speed = fields.includes("speed") && Number.isFinite(pose.v) ? Math.round(pose.v * MS_TO_KMH) : null;
   const rpm = fields.includes("rpm") && Number.isFinite(pose.rpm) ? Math.max(0, Math.round(pose.rpm / 100) * 100) : null;
   const energyField = fields.find((field) => field === "kers" || field === "ers") || null;
-  const energy = energyField && Number.isFinite(battery) ? { label: energyField.toUpperCase(), share: Math.min(1, Math.max(0, battery / 100)) } : null;
+  // HUD-PIT HP-1: the store's share from the trail (pose.soc, every frame) when there is one, else the tick's %.
+  const charge = Number.isFinite(battery) ? (Number.isFinite(pose.soc) ? pose.soc * 100 : battery) : null;
+  const energy = energyField && Number.isFinite(charge) ? { label: energyField.toUpperCase(), share: Math.min(1, Math.max(0, charge / 100)) } : null;
   const lights = shiftLightsOf(pose.rpm, shiftRpm ?? shiftRpmFor(year), layout.leds);
-  const lamps = indicatorsOf(layout.indicators, { wingOpen: pose.wingOpen, ersMode, boostShare });
+  const lamps = indicatorsOf(layout.indicators, { wingOpen: pose.wingOpen, ersMode, boostShare, overtake, storeDeployKw: pose.storeDeployKw });
   const style = layout.style || "classic";
-  const key = `${style}|${gear}|${speed ?? ""}|${rpm ?? ""}|${energy ? `${energy.label}${Math.round(energy.share * 20)}` : ""}|${lights.lit}|${lamps.map((lamp) => (lamp.on ? 1 : 0)).join("")}`;
+  const key = `${style}|${gear}|${speed ?? ""}|${rpm ?? ""}|${energy ? `${energy.label}${Math.round(energy.share * 20)}` : ""}|${lights.lit}|${lamps.map((lamp) => (lamp.state ? lamp.state.charAt(0) : lamp.on ? 1 : 0)).join("")}`;
   return { style, gear, speed, rpm, energy, lights, lamps, leds: layout.leds, key };
 };
 
@@ -144,9 +162,17 @@ export const drawWheelDisplay = (g, frame, colors = WHEEL_DISPLAY.colors) => {
     const w = width / lamps.length;
     g.font = "800 14px Arial, sans-serif";
     lamps.forEach((lamp, i) => {
-      g.fillStyle = lamp.on ? LAMP_COLOURS[lamp.id] || "#ffffff" : "#1b1f26";
+      // HUD-PIT HP-1: the overtake mode armed (available) is an outlined lamp, active a filled one.
+      const outlined = lamp.state === "armed";
+      const colour = LAMP_COLOURS[lamp.id] || "#ffffff";
+      g.fillStyle = lamp.on && !outlined ? colour : "#1b1f26";
       g.fillRect(i * w + 4, 104, w - 8, 20);
-      g.fillStyle = lamp.on ? "#0c0e12" : "#5b6270";
+      if (outlined && typeof g.strokeRect === "function") {
+        g.strokeStyle = colour;
+        g.lineWidth = 2;
+        g.strokeRect(i * w + 5, 105, w - 10, 18);
+      }
+      g.fillStyle = outlined ? colour : lamp.on ? "#0c0e12" : "#5b6270";
       g.fillText(lamp.label, i * w + w / 2, 115);
     });
   }

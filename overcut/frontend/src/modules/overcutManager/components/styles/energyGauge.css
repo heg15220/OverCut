@@ -1,0 +1,330 @@
+/*
+ * The battery / boost gauge (components/energyGauge.js; HUD-PIT HP-1 §2.2, RF-SIM-05, RNF-09): shared by the onboard
+ * band ("band", vertical) and the driver card ("mini", horizontal). OverCut's look: navy cell, bone fill, gold for
+ * recovering and the overtake mode, the warning tones only with their word next to them. Every figure in Chivo Mono.
+ */
+
+.mn-energy-gauge {
+  --eg-fill: var(--mn-brand-bone);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mn-s-1);
+  min-width: 0;
+  font-family: var(--mn-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--mn-text-2);
+}
+
+.mn-energy-gauge[data-dir="recovering"] {
+  --eg-fill: var(--mn-gold);
+}
+
+.mn-energy-gauge[data-level="low"] {
+  --eg-fill: var(--mn-warn);
+}
+
+.mn-energy-gauge[data-level="empty"] {
+  --eg-fill: var(--mn-neg);
+}
+
+.mn-eg__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--mn-s-2);
+  min-width: 0;
+}
+
+.mn-eg__label {
+  overflow: hidden;
+  font-size: var(--mn-fs-11);
+  font-weight: 500;
+  color: var(--mn-text-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mn-eg__value {
+  font-family: var(--mn-mono);
+  font-size: var(--mn-fs-16);
+  font-weight: 500;
+  color: var(--mn-text);
+  white-space: nowrap;
+}
+
+.mn-eg__body {
+  display: flex;
+  gap: var(--mn-s-2);
+  min-width: 0;
+}
+
+/* The cell: the share fills it from the bottom (band) or from the left (mini). */
+.mn-eg__cell {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: rgba(226, 232, 242, 0.08);
+  box-shadow: inset 0 0 0 1px var(--mn-hairline-strong);
+}
+
+.mn-energy-gauge--band .mn-eg__cell {
+  width: 18px;
+  height: var(--eg-height, 96px);
+}
+
+.mn-energy-gauge__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--eg-fill);
+  transform-origin: bottom center;
+  transition: background-color var(--mn-dur-1) var(--mn-ease);
+}
+
+.mn-energy-gauge--mini .mn-energy-gauge__fill {
+  transform-origin: left center;
+}
+
+/* The low-charge mark, at hud.json energy.lowShare of the cell. */
+.mn-eg__low {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--eg-low, 0.15) * 100%);
+  height: 1px;
+  background: var(--mn-text-3);
+}
+
+.mn-energy-gauge--mini .mn-eg__low {
+  top: 0;
+  bottom: 0;
+  left: calc(var(--eg-low, 0.15) * 100%);
+  right: auto;
+  width: 1px;
+  height: auto;
+}
+
+/* Clipping: the word inside the cell's top, only while the engine says so. */
+.mn-eg__clip {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  display: none;
+  transform: translateX(-50%) rotate(-90deg) translateX(-50%);
+  transform-origin: top center;
+  font-size: 9px;
+  font-style: normal;
+  color: var(--mn-navy-deep);
+  white-space: nowrap;
+}
+
+.mn-energy-gauge[data-clipping="1"] .mn-eg__clip {
+  display: block;
+}
+
+.mn-energy-gauge[data-clipping="1"] .mn-eg__cell {
+  box-shadow: inset 0 0 0 1px var(--mn-warn);
+}
+
+/* The arc variant (hud.json energy.shape "arc"). */
+.mn-energy-gauge[data-shape="arc"].mn-energy-gauge--band .mn-eg__cell {
+  width: 48px;
+  height: 40px;
+  background: none;
+  box-shadow: none;
+}
+
+.mn-eg__arc {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mn-eg__arc-track,
+.mn-eg__arc-fill {
+  fill: none;
+  stroke-width: 6;
+}
+
+.mn-eg__arc-track {
+  stroke: rgba(226, 232, 242, 0.1);
+}
+
+.mn-eg__arc-fill {
+  stroke: var(--eg-fill);
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--share, 0));
+}
+
+/* The side column: direction with its word, the lap's bars, the overtake mode. */
+.mn-eg__side {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  min-width: 0;
+  font-size: var(--mn-fs-11);
+}
+
+.mn-eg__dir {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--mn-text-2);
+}
+
+.mn-eg__dir i {
+  font-family: var(--mn-mono);
+  font-style: normal;
+  color: var(--mn-text-3);
+}
+
+.mn-energy-gauge[data-dir="deploying"] .mn-eg__dir {
+  color: var(--mn-text);
+}
+
+.mn-energy-gauge[data-dir="recovering"] .mn-eg__dir,
+.mn-energy-gauge[data-dir="recovering"] .mn-eg__dir i {
+  color: var(--mn-gold);
+}
+
+.mn-eg__lap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  min-width: 0;
+}
+
+.mn-eg__lap small {
+  font-size: 10px;
+  color: var(--mn-text-3);
+}
+
+.mn-eg__lap > span {
+  overflow: hidden;
+  font-family: var(--mn-mono);
+  font-size: 10px;
+  color: var(--mn-text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mn-eg__lapbar {
+  position: relative;
+  display: block;
+  height: var(--eg-lap, 4px);
+  background: rgba(226, 232, 242, 0.1);
+}
+
+.mn-eg__lapbar > i {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: var(--mn-brand-bone);
+}
+
+.mn-eg__lap[data-lap="deploy"] .mn-eg__lapbar > i {
+  transform: scaleX(var(--lap-deploy, 0));
+}
+
+.mn-eg__lap[data-lap="harvest"] .mn-eg__lapbar > i {
+  transform: scaleX(var(--lap-harvest, 0));
+  background: var(--mn-gold);
+}
+
+.mn-eg__overtake {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 4px;
+  padding: 2px 4px;
+  box-shadow: inset 0 0 0 1px var(--mn-hairline);
+  clip-path: var(--mn-cut);
+}
+
+.mn-eg__overtake small {
+  font-size: 10px;
+  color: var(--mn-text-3);
+}
+
+.mn-eg__overtake b {
+  font-weight: 500;
+}
+
+.mn-energy-gauge[data-overtake="armed"] .mn-eg__overtake {
+  box-shadow: inset 0 0 0 1px var(--mn-gold);
+  color: var(--mn-text);
+}
+
+.mn-energy-gauge[data-overtake="active"] .mn-eg__overtake {
+  background: var(--mn-gold);
+  box-shadow: none;
+  color: var(--mn-navy-deep);
+}
+
+.mn-energy-gauge[data-overtake="active"] .mn-eg__overtake small {
+  color: var(--mn-navy-deep);
+}
+
+/* The turbo's boost: the ladder of the era's levels, the one in use marked (in words, never colour alone). */
+.mn-eg__ladder {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mn-eg__ladder li {
+  padding: 1px 4px;
+  font-size: var(--mn-fs-11);
+  color: var(--mn-text-3);
+  box-shadow: inset 2px 0 0 var(--mn-hairline-strong);
+}
+
+.mn-eg__ladder li[data-on="on"] {
+  color: var(--mn-navy-deep);
+  background: var(--mn-brand-bone);
+  box-shadow: inset 2px 0 0 var(--mn-gold);
+}
+
+/* Mini (driver card): one line - name and value over a horizontal cell, the direction to its right. */
+.mn-energy-gauge--mini {
+  gap: 2px;
+}
+
+.mn-energy-gauge--mini .mn-eg__value {
+  font-size: var(--mn-fs-13);
+}
+
+.mn-energy-gauge--mini .mn-eg__body {
+  align-items: center;
+}
+
+.mn-energy-gauge--mini .mn-eg__cell {
+  flex: 1 1 auto;
+  height: 6px;
+}
+
+.mn-energy-gauge--mini .mn-eg__clip {
+  display: none !important;
+}
+
+.mn-energy-gauge--mini .mn-eg__side {
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--mn-s-2);
+}
+
+.mn-energy-gauge--mini .mn-eg__ladder {
+  flex-direction: row;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-energy-gauge__fill {
+    transition: none;
+  }
+}
