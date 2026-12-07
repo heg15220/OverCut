@@ -170,8 +170,98 @@ export const airGunsOn = (stage) => {
 // ------------------------------------------------------------ AUD-C7: the pit stop, by stages
 
 const WHEELS = ["fl", "fr", "rl", "rr"];
-/** The one-shots of a stop (engine/sim/pitStop.js stopEvents kinds). */
-export const PIT_EVENT_KINDS = ["jackUp", "gunOff", "gunOn", "jackDown", "release"];
+/** The one-shots of a stop: engine/sim/pitStop.js stopEvents kinds. */
+export const STOP_EVENT_KINDS = ["jackUp", "gunOff", "gunOn", "jackDown", "release"];
+/**
+ * Every one-shot the box can sound: stopEvents' kinds and what stopSoundEvents adds from the same plan
+ * (gunRetry, refuelOn/refuelOff, carDrop). Ties sound in this order.
+ */
+export const PIT_EVENT_KINDS = ["jackUp", "gunOff", "refuelOn", "gunRetry", "gunOn", "refuelOff", "jackDown", "carDrop", "release"];
+const KIND_ORDER = Object.fromEntries(PIT_EVENT_KINDS.map((kind, k) => [kind, k]));
+
+/**
+ * wp/pit-sound-fix (RF-SIM-12, RF-3D-04, RNF-07): the stop's one-shots for the sound, from the engine's plan
+ * (engine/sim/stepRace.js stopPlanOf: `events` = stopEvents(plan), `stages`, `mistake`) and nothing else:
+ *  - every event of `plan.events` (jacks, two gun hits per wheel at that wheel's own start and end, release);
+ *  - `gunRetry` on the wheel that erred (mistake.stage "wheels"): the tighten that fails at the time the wheel
+ *    would have been done without the delay (its gunOn − delay); the real gunOn still sounds at the end;
+ *  - `refuelOn` (with the stage's `duration`, the flow) and `refuelOff` on the refuel stage, which planStop only
+ *    draws when rules.refuelling (so never outside its era);
+ *  - `carDrop` at the end of jackDown (the car lands on its wheels; jackDown is the jacks letting go).
+ * A stop without a wheels stage (plan.tyres false: fuel only) has no guns and no jacks. Times are seconds after
+ * the car stopped (the stop clock `stopT`). Sorted by time, ties in PIT_EVENT_KINDS order. Pure.
+ */
+export const stopSoundEvents = (plan) => {
+  if (!plan) return [];
+  const valid = (event) => event && STOP_EVENT_KINDS.includes(event.kind) && Number.isFinite(event.t);
+  const out = Array.isArray(plan.events) ? plan.events.filter(valid).map((event) => ({ ...event })) : [];
+  const stages = Array.isArray(plan.stages) ? plan.stages : [];
+  const wheelStage = stages.find((stage) => stage && stage.stage === "wheels");
+  const mistake = plan.mistake;
+  if (wheelStage && mistake && mistake.stage === "wheels" && mistake.delay > 0) {
+    const corners = Array.isArray(wheelStage.wheels) ? wheelStage.wheels : Array.isArray(plan.wheels) ? plan.wheels : [];
+    const longest = corners.reduce((best, corner) => (!best || corner.duration > best.duration ? corner : best), null);
+    const wheel = mistake.wheel || (longest ? longest.wheel : null);
+    const on = out.find((event) => event.kind === "gunOn" && event.wheel === wheel);
+    const off = out.find((event) => event.kind === "gunOff" && event.wheel === wheel);
+    const t = on ? on.t - mistake.delay : NaN;
+    if (on && Number.isFinite(t) && (!off || t > off.t)) out.push({ kind: "gunRetry", t, wheel });
+  }
+  stages.forEach((stage) => {
+    if (!stage || !Number.isFinite(stage.start) || !(stage.duration > 0)) return;
+    if (stage.stage === "refuel") {
+      out.push({ kind: "refuelOn", t: stage.start, duration: stage.duration });
+      out.push({ kind: "refuelOff", t: stage.start + stage.duration });
+    } else if (stage.stage === "jackDown") out.push({ kind: "carDrop", t: stage.start + stage.duration });
+  });
+  return out
+    .map((event, k) => ({ event, k }))
+    .sort((a, b) => a.event.t - b.event.t || KIND_ORDER[a.event.kind] - KIND_ORDER[b.event.kind] || a.k - b.k)
+    .map(({ event }) => event);
+};
+
+/**
+ * Where a one-shot of a car's stop sits for the ear (wp/pit-sound-fix, RF-3D-04): the wheel's corner of the car
+ * (pit.events.wheels.corners: forwardM ahead, leftM to the car's left; the car's centre without a wheel) and its
+ * pan, the share of the direction to the listener's right in the mixer's frame (mixer.setListener: scene right =
+ * (−sin h, cos h)), times panWidth. Returns { pan, metres }. Pure.
+ */
+export const pitShotPlace = (car, wheel, listener, heading = 0, wheels = AMB.pit.events.wheels) => {
+  const corner = wheel && wheels && wheels.corners ? wheels.corners[wheel] : null;
+  const h = Number.isFinite(car.heading) ? car.heading : 0;
+  const fwd = corner ? corner.forwardM : 0;
+  const left = corner ? corner.leftM : 0;
+  // The car's left is minus its right, (sin h, −cos h).
+  const x = car.x + Math.cos(h) * fwd + Math.sin(h) * left;
+  const y = car.y + Math.sin(h) * fwd - Math.cos(h) * left;
+  const dx = x - listener.x;
+  const dy = y - listener.y;
+  const metres = Math.hypot(dx, dy, listener.z || 0);
+  if (!(metres > 1e-6)) return { pan: 0, metres: 0 };
+  const right = (-Math.sin(heading) * dx + Math.cos(heading) * dy) / metres;
+  return { pan: clamp(right * (wheels ? wheels.panWidth : 1), -1, 1), metres };
+};
+
+/**
+ * wp/pit-sound-fix (RF-SIM-12): the revs of a car standing in its box once it drops off the jacks - the driver
+ * brings the engine up for the release: from the plan's `releaseRevs.from` event (carDrop; without jacks,
+ * riseSec before the release) up to launchShare of its launchRpm over riseSec (smoothstep). Reads only the
+ * engine's stop clock `pose.stopT` and plan. Returns { rpm, load, share } or null (idle). Pure.
+ */
+export const releaseRevsOf = (spec, pose, revs = AMB.pit.releaseRevs) => {
+  if (!revs || !spec || !pose || pose.pitPhase !== "STATIONARY" || !Number.isFinite(pose.stopT) || !pose.stopPlan) return null;
+  const events = stopSoundEvents(pose.stopPlan);
+  const from = events.find((event) => event.kind === revs.from);
+  const release = events.find((event) => event.kind === "release");
+  const t0 = from ? from.t : release ? release.t - revs.riseSec : null;
+  if (!Number.isFinite(t0)) return null;
+  const since = pose.stopT - t0;
+  if (!(since >= 0)) return null;
+  const x = clamp(since / revs.riseSec, 0, 1);
+  const share = x * x * (3 - 2 * x);
+  const target = Math.min(spec.revLimit, Math.max(spec.idleRpm, spec.launchRpm * revs.launchShare));
+  return { rpm: spec.idleRpm + (target - spec.idleRpm) * share, load: revs.load * share, share };
+};
 
 /**
  * AUD-C7 (F1M24-CHINA §2.7; RF-SIM-12, RF-3D-04): the one-shots a stop's stage implies, each with
@@ -194,7 +284,9 @@ export const pitStageEvents = (stage, tau, pose = {}) => {
   const began = tau - since;
   // HUD-PIT HP-5 (§6.3, §7): the stop's one-shots come from the engine's plan, `pose.stopPlan.events` (the one list the
   // pit-crew view also reads, three/pitCrew.js crewEventsOf); `pitStage.events` / `pose.pitEvents` as before.
-  const planEvents = pose && pose.stopPlan && Array.isArray(pose.stopPlan.events) ? pose.stopPlan.events : null;
+  // wp/pit-sound-fix: with the plan, its sound events (stopSoundEvents: the retry of a wheel that erred, the
+  // refuel hose, the car dropping off the jacks) on top of stopEvents.
+  const planEvents = pose && pose.stopPlan && Array.isArray(pose.stopPlan.events) ? stopSoundEvents(pose.stopPlan) : null;
   const list = info && Array.isArray(info.events) ? info.events : planEvents || (pose && Array.isArray(pose.pitEvents) ? pose.pitEvents : null);
   // The stop began `stopT` seconds ago (the engine's stop clock, HP-0) or, without it, at the stage's start.
   const clockBegan = pose && Number.isFinite(pose.stopT) ? tau - pose.stopT : null;
@@ -202,7 +294,11 @@ export const pitStageEvents = (stage, tau, pose = {}) => {
     const stopBegan = clockBegan !== null ? clockBegan : began - info.start;
     return list
       .filter((event) => event && PIT_EVENT_KINDS.includes(event.kind) && Number.isFinite(event.t))
-      .map((event) => ({ kind: event.kind, wheel: event.wheel || null, at: stopBegan + event.t }));
+      .map((event) => {
+        const out = { kind: event.kind, wheel: event.wheel || null, at: stopBegan + event.t };
+        if (Number.isFinite(event.duration)) out.duration = event.duration;
+        return out;
+      });
   }
   const duration = info && Number.isFinite(info.duration) ? Math.max(0, info.duration) : null;
   if (name === "jackUp") return [{ kind: "jackUp", wheel: null, at: began }];
@@ -232,30 +328,53 @@ export const createPitSoundState = () => new Map();
  * it on the audio clock to the millisecond) and dropped when it is more than `stale` race seconds
  * old (a skip, a seek). With the string stage of before, the guns tighten when the wheels stage
  * ends. Returns [{ kind, wheel, at }] sorted by time; mutates `memo`.
+ *
+ * wp/pit-sound-fix: the frame that sees the car gone (RELEASE) still hands out what of the stop was due by then
+ * and not yet heard - before, a release (at the plan's end, the instant the car leaves) was lost whenever no frame
+ * fell inside `lookahead` of it while the car still stood (a slow frame, ×2 with a long frame). The caller does
+ * not step a paused clock (nothing is consumed unheard) and, after a skip, clears the memory and steps with
+ * `stale` 0, so what lies behind the new time is marked heard and never sounds late.
  */
 export const pitSoundStep = (memo, carId, pose, tau, { lookahead = AMB.pit.events.lookaheadSec, stale = AMB.pit.events.staleSec } = {}) => {
   const stage = pose ? pose.pitStage : null;
   const name = pitStageName(stage);
   let m = memo.get(carId);
+  const hand = (events) => {
+    const out = [];
+    events.forEach((event) => {
+      const key = `${event.kind}:${event.wheel || ""}`;
+      if (m.heard.has(key) || event.at > tau + lookahead) return;
+      m.heard.add(key);
+      if (tau - event.at <= stale) out.push(event);
+    });
+    return out.sort((a, b) => a.at - b.at);
+  };
   if (!name && !(pose && pose.pitPhase === "STATIONARY")) {
-    if (m) m.open = false;
-    return [];
+    if (!m || !m.open) return [];
+    m.open = false;
+    // The rest of the stop as last seen (its times are race times: they do not move with the car gone).
+    return hand(m.pending || []);
   }
   if (!m || !m.open) {
-    m = { open: true, heard: new Set(), last: null };
+    m = { open: true, heard: new Set(), last: null, pending: [] };
     memo.set(carId, m);
   }
   const implied = pitStageEvents(stage, tau, pose);
-  if (m.last === "wheels" && name !== "wheels") WHEELS.forEach((wheel) => implied.push({ kind: "gunOn", wheel, at: tau }));
+  // The string stage of before, without any event list: the guns tighten when the wheels stage ends.
+  if (m.last === "wheels" && name !== "wheels" && !implied.some((event) => event.kind === "gunOn")) WHEELS.forEach((wheel) => implied.push({ kind: "gunOn", wheel, at: tau }));
   m.last = name;
-  const out = [];
-  implied.forEach((event) => {
-    const key = `${event.kind}:${event.wheel || ""}`;
-    if (m.heard.has(key) || event.at > tau + lookahead) return;
-    m.heard.add(key);
-    if (tau - event.at <= stale) out.push(event);
-  });
-  return out.sort((a, b) => a.at - b.at);
+  m.pending = implied;
+  return hand(implied);
+};
+
+/**
+ * wp/pit-sound-fix: forget that a one-shot of car `carId`'s stop was handed out (a shot cut by cancelPit before it
+ * sounded, on a pause), so the next step hands it out again when the clock gets there. `tag` { carId, kind, wheel }.
+ */
+export const pitUnhear = (memo, tag) => {
+  if (!tag) return false;
+  const m = memo.get(tag.carId);
+  return Boolean(m && m.heard.delete(`${tag.kind}:${tag.wheel || ""}`));
 };
 
 /**
@@ -279,8 +398,15 @@ export const limiterPhaseOf = (pose, exitAt, tau, window = AMB.pit.events.exitWi
   return phase;
 };
 
-/** The engine's level standing in the box (pit.idleDb): the stationary and queueing phases. */
-export const idleGainOf = (pose, pit = AMB.pit) => (pose && (pose.pitPhase === "STATIONARY" || pose.pitPhase === "QUEUE") && Number.isFinite(pit.idleDb) ? 10 ** (pit.idleDb / 20) : 1);
+/**
+ * The engine's level standing in the box (pit.idleDb): the stationary and queueing phases. `revving` (0..1, the
+ * share of releaseRevsOf) brings it back to the track's level as the driver revs up for the release.
+ */
+export const idleGainOf = (pose, pit = AMB.pit, revving = 0) => {
+  if (!(pose && (pose.pitPhase === "STATIONARY" || pose.pitPhase === "QUEUE") && Number.isFinite(pit.idleDb))) return 1;
+  const idle = 10 ** (pit.idleDb / 20);
+  return idle + (1 - idle) * clamp(Number.isFinite(revving) ? revving : 0, 0, 1);
+};
 
 // ------------------------------------------------------------ AUD-C5: rain, drops and spray
 
@@ -769,42 +895,117 @@ export const createAmbience = (ctx, bus, noise, engineBus = bus) => {
    * (undo, then the higher, shorter tighten), the jacks and the release as a low thump.
    */
   const PIT_SHOTS = AMB.pit.events;
-  const pitShot = (kind, at, gain = 1) => {
+  const WHEEL_SEAT = { fl: 0, fr: 1, rl: 2, rr: 3 };
+  // wp/pit-sound-fix: the shots still to sound or sounding ({ at, end, nodes }), so a pause, a skip or the
+  // fast-forward can cut what was scheduled ahead (cancelPit) and a mass stop stays under maxActive (RNF-02).
+  let pitLive = [];
+  /**
+   * AUD-C7: one pit one-shot (pit.events.shots). `opts` (wp/pit-sound-fix): `wheel` (its corner's detune and its
+   * own read of the noise: the four guns let go at the same instant and used to read the same noise in phase,
+   * one doubled gun), `pan` (-1..1, pitShotPlace; a StereoPanner when the browser has one) and `duration` (a
+   * `flow` shot lasts the stage it covers, the refuel). Types: `gun` band-passed noise hammered at rattleHz with
+   * the nut-runner's whine sweeping whineHz → whineEndHz (spin-up on the undo, stall on the tighten); `thump` a
+   * sine falling hz → endHz (jacks, the car dropping, the hose); `chirp` a burst of band-passed noise (the tyres
+   * biting at the release); `flow` band-passed noise held for `duration` (the fuel). Returns the voices started.
+   */
+  const pitShot = (kind, at, gain = 1, opts = {}) => {
     const shot = PIT_SHOTS.shots[kind];
     if (!shot || !(gain > 0)) return 0;
-    const end = at + shot.durationSec;
+    pitLive = pitLive.filter((live) => live.end > ctx.currentTime);
+    if (Number.isFinite(PIT_SHOTS.maxActive) && pitLive.length >= PIT_SHOTS.maxActive) return 0;
+    const corner = opts.wheel && PIT_SHOTS.wheels ? PIT_SHOTS.wheels.corners[opts.wheel] : null;
+    const detune = corner && Number.isFinite(corner.detune) ? corner.detune : 1;
+    const hold = shot.type === "flow" && Number.isFinite(opts.duration) && opts.duration > 0 ? opts.duration : 0;
+    const end = at + shot.durationSec + hold;
     const env = ctx.createGain();
     env.gain.setValueAtTime(0, at);
     env.gain.linearRampToValueAtTime(shot.gain * gain, at + shot.attackSec);
+    if (hold > 0) env.gain.setValueAtTime(shot.gain * gain, at + shot.attackSec + hold);
     env.gain.exponentialRampToValueAtTime(0.0001, end);
-    env.connect(bus);
-    if (shot.type === "gun") {
+    let out = bus;
+    const nodes = [];
+    if (Number.isFinite(opts.pan) && opts.pan !== 0 && typeof ctx.createStereoPanner === "function") {
+      const panner = ctx.createStereoPanner();
+      panner.pan.value = clamp(opts.pan, -1, 1);
+      panner.connect(bus);
+      out = panner;
+    }
+    env.connect(out);
+    const seat = opts.wheel in WHEEL_SEAT ? WHEEL_SEAT[opts.wheel] : 4;
+    const noiseAt = (at * 7.3 + seat * 0.211) % duration;
+    if (shot.type === "gun" || shot.type === "chirp" || shot.type === "flow") {
       const src = ctx.createBufferSource();
       src.buffer = noise;
-      const band = biquad("bandpass", shot.hz, shot.q);
-      const hammer = ctx.createGain();
-      hammer.gain.value = 0.5;
-      const lfo = ctx.createOscillator();
-      lfo.type = "square";
-      lfo.frequency.value = shot.rattleHz;
-      const depth = ctx.createGain();
-      depth.gain.value = 0.5;
-      lfo.connect(depth).connect(hammer.gain);
-      src.connect(band).connect(hammer).connect(env);
-      src.start(at, (at * 7.3) % duration);
-      lfo.start(at);
+      if (shot.type === "flow") src.loop = true;
+      const band = biquad("bandpass", shot.hz * detune, shot.q || 1);
+      if (shot.type === "gun") {
+        const hammer = ctx.createGain();
+        hammer.gain.value = 0.5;
+        const lfo = ctx.createOscillator();
+        lfo.type = "square";
+        lfo.frequency.value = shot.rattleHz * detune;
+        const depth = ctx.createGain();
+        depth.gain.value = 0.5;
+        lfo.connect(depth).connect(hammer.gain);
+        src.connect(band).connect(hammer).connect(env);
+        lfo.start(at);
+        lfo.stop(end + 0.05);
+        nodes.push(lfo);
+        if (shot.whineHz && shot.whineGain > 0) {
+          const whine = ctx.createOscillator();
+          whine.type = "sawtooth";
+          whine.frequency.setValueAtTime(shot.whineHz * detune, at);
+          if (shot.whineEndHz && shot.whineEndHz !== shot.whineHz) whine.frequency.exponentialRampToValueAtTime(shot.whineEndHz * detune, end);
+          const whineGain = ctx.createGain();
+          whineGain.gain.value = shot.whineGain;
+          whine.connect(whineGain).connect(env);
+          whine.start(at);
+          whine.stop(end + 0.05);
+          nodes.push(whine);
+        }
+      } else src.connect(band).connect(env);
+      src.start(at, noiseAt);
       src.stop(end + 0.05);
-      lfo.stop(end + 0.05);
-      return 1;
+      nodes.push(src);
+    } else {
+      const osc = ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(shot.hz, at);
+      if (shot.endHz && shot.endHz !== shot.hz) osc.frequency.exponentialRampToValueAtTime(shot.endHz, end);
+      osc.connect(env);
+      osc.start(at);
+      osc.stop(end + 0.05);
+      nodes.push(osc);
     }
-    const osc = ctx.createOscillator();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(shot.hz, at);
-    if (shot.endHz && shot.endHz !== shot.hz) osc.frequency.exponentialRampToValueAtTime(shot.endHz, end);
-    osc.connect(env);
-    osc.start(at);
-    osc.stop(end + 0.05);
-    return 1;
+    pitLive.push({ at, end, nodes, env, tag: opts.tag === undefined ? null : opts.tag });
+    return nodes.length;
+  };
+
+  /**
+   * wp/pit-sound-fix (RNF-05, RF-CMD-04): cut the pit shots scheduled to start after `time` (a pause, a skip, the
+   * fast-forward: what the clock has not reached must not sound). Those already sounding finish. Returns the cut
+   * shots' tags (pitShot opts.tag), so the caller can hand them out again (pitUnhear) when the clock reaches them.
+   */
+  const cancelPit = (time) => {
+    const cut = [];
+    pitLive = pitLive.filter((live) => {
+      if (live.at <= time) return live.end > time;
+      live.nodes.forEach((node) => {
+        try {
+          node.stop(time);
+        } catch (error) {
+          /* not started or already stopped */
+        }
+      });
+      try {
+        live.env.disconnect();
+      } catch (error) {
+        /* already disconnected */
+      }
+      cut.push(live.tag);
+      return false;
+    });
+    return cut;
   };
 
   return {
@@ -840,6 +1041,11 @@ export const createAmbience = (ctx, bus, noise, engineBus = bus) => {
     impact,
     startLight,
     pitShot,
+    cancelPit,
+    /** Pit shots scheduled or sounding at `time` (tests, the debug record). */
+    pitActive(time) {
+      return pitLive.filter((live) => live.end > time).length;
+    },
     stop() {
       [...crowd.sources, ...(trackBed ? trackBed.sources : []), wind.src, rain.src, guns.src, lfo, rattle, bedSrc, kerbOsc].forEach((node) => {
         try {
