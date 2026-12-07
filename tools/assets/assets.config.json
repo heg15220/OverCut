@@ -401,7 +401,20 @@
           8.7,
           341.1
         ],
-        "note": "Reextraída el 22/11 por material con ciclo guiado por el trazado real: cumple el criterio 7.2 (máx 0,45 m en el 96 %); 5.450 m (0,0 %); sobre asfalto el 93 %. Forma correcta (caracola T1-T2, contrarrecta, horquilla T14); meta en la recta de boxes."
+        "note": "Reextraída el 22/11 por material con ciclo guiado por el trazado real: cumple el criterio 7.2 (máx 0,45 m en el 96 %); 5.450 m (0,0 %); sobre asfalto el 93 %. Forma correcta (caracola T1-T2, contrarrecta, horquilla T14); meta en la recta de boxes.",
+        "pit": {
+          "side": "right",
+          "startAtEdge": true,
+          "endAtEdge": true,
+          "snapM": 8.0,
+          "keepEndsM": 14.0,
+          "darkMax": 0.6,
+          "snapToM": 244,
+          "boxFromM": -76,
+          "boxToM": 238,
+          "lane": [[-364, null], [-359, -10], [-355, -19], [-351.5, -33], [-347, -44], [-342.5, -52], [-337, -62], [-332, -70], [-326, -74.5], [-318, -73.5], [-312, -72], [-306, -70.8], [-300, -69.6], [-294, -68.5], [-288, -67.2], [-282, -66], [-276, -64.5], [-270, -62.5], [-264, -61], [-258, -59.2], [-252, -57.2], [-246, -55.8], [-240, -53.8], [-222, -48.5], [-210, -45], [-198, -41.5], [-186, -38], [-174, -34.5], [-162, -30.5], [-150, -27.5], [-138, -23.8], [-126, -20.2], [-114, -17.5], [-100, -18.5], [-80, -19], [0, -19], [100, -19], [200, -19], [240, -18.5], [262, -16], [282, -13.5], [300, -12.5], [324, -10.5], [348, null]],
+          "note": "HUD-PIT HP-4 (07/12/2026), revisada a mano: el extractor automático solo veía la calle tras la meta (68-344 m, sin cruzar la línea) y el motor caía al carril procedural (entrada en la cuota 0,91). Puntos de control (s, d) de la rejilla de clases (extract_pitlane.py --dump-grid) y de vistas cenitales con rejilla (s, d): la calle de acceso deja el borde exterior de la última curva en s = -364 m (cuota 0,933), sube hasta d = -74 m, gira a la izquierda (horquilla con piano) y converge con la recta: asfalto oscuro de 5-6 m entre muros (d = -69,6 m en s = -300, -45 en -210, -27,5 en -150, -20,2 en -126); la acera clara de 5 m que lo acompaña por el lado de la pista queda fuera con darkMax (brillo máximo del color 0,6; el asfalto da 0,36-0,51 y la acera 0,77). Pasa bajo el primer puente (-108..-84 m), sigue la cinta de boxes (muro del pit en d = -9,5..-12,5 m, garajes desde d = -26,5 m; centro de la cinta -19 m) hasta el segundo puente (246-276 m); boxes de -76 a 238 m (el bloque ALTO de los garajes entre los dos puentes; la detección automática junto a la calle revisada tomaba los edificios de la carretera de acceso) y se funde con la pista en s = 348 m (la cinta pavimentada pasa de 17,5 m a 9 m entre 282 y 348 m). La cuota 0,953 de F1M24-CHINA.md:272 es la de un plano de cámara del vídeo, no la separación medida en la malla."
+        }
       },
       "method": "cycle-geo",
       "group": "material"

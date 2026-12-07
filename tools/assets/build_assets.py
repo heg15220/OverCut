@@ -1,7 +1,7 @@
 """Pipeline offline de assets de OverCut Manager (ADR-001, SRS 4.3, fase 2).
 
 Uso (desde la raíz del repo OverCut o desde tools/assets):
-  python tools/assets/build_assets.py [cars] [heroes] [circuits] [splines] [manifest] [steering] [cockpit] [helmets] [--only <id>] [--jobs 3] [--force] [--renders <carpeta>] [--review <carpeta>] [--keep-circuits] [--split-renders <carpeta>]
+  python tools/assets/build_assets.py [cars] [heroes] [circuits] [pitlane] [splines] [manifest] [steering] [cockpit] [helmets] [--only <id>] [--jobs 3] [--force] [--renders <carpeta>] [--review <carpeta>] [--keep-circuits] [--split-renders <carpeta>]
   python tools/assets/build_assets.py --list-stages [etapas...]   lista las etapas que se ejecutarían, en orden, sin ejecutarlas
   python tools/assets/build_assets.py --help                      este texto
 
@@ -20,6 +20,12 @@ Etapas (orden de ejecución):
   circuits  extrae la spline del asfalto, la alinea (sentido f1db, meta, reflexión), prepara el GLB del
             circuito y lo comprime, saca la calle de boxes, mide la anchura y calcula la trazada (racing_line.mjs);
             deja vistas cenitales de revisión en .cache/preview/.
+
+  pitlane   (HUD-PIT HP-4) calle de boxes revisada a mano de los circuitos con assets.config.json review.pit:
+            blender/extract_pitlane.py --review sobre el GLB ya preparado por circuits (que no se rehace), con los
+            extremos en el borde de la pista del lado del pit si la revisión lo pide (startAtEdge/endAtEdge), y sus
+            marcas (racing_line.mjs). Escribe solo en <caché>/pitlane/; manifest y splines la prefieren a la
+            automática. Solo con la etapa explícita; después, `splines` reescribe data/splines.json.
 
   cars      descarga los GLB de las temporadas configuradas, normaliza y genera LOD con Blender, comprime con
             gltf-transform (Meshopt + KTX2) y renderiza la miniatura del showroom.
@@ -546,6 +552,69 @@ def stage_circuits(only, force):
     return failures
 
 
+# ------------------------------------------------------------------ pitlane (HUD-PIT HP-4)
+
+# HUD-PIT §8.3 regla 2: HP-4 escribe solo en su subcarpeta de la caché (la principal desde un worktree).
+PITLANE = CACHE / "pitlane"
+
+
+def pit_review(item):
+    """La revisión a mano de la calle de boxes de un circuito (assets.config.json review.pit), o None."""
+    return (item.get("review") or {}).get("pit")
+
+
+def build_pitlane(item, force):
+    """Calle de boxes revisada (HUD-PIT HP-4 §5.2 capa 1): extract_pitlane.py --review sobre el GLB de circuito ya
+    preparado por la etapa circuits (no la rehace) y sus marcas (racing_line.mjs pitMarks), en .cache/pitlane/."""
+    sid = item["splineId"]
+    prepared = OUT / "circuits" / f"{sid}.glb"
+    aligned = CACHE / "splines" / f"{sid}.json"
+    track = CACHE / "splines" / f"{sid}.track.json"
+    widths = CACHE / "splines" / f"{sid}.widths.json"
+    for needed in (prepared, aligned, track, widths):
+        if not needed.exists():
+            raise RuntimeError(f"falta {needed}: hay que pasar antes la etapa circuits")
+    PITLANE.mkdir(parents=True, exist_ok=True)
+    review_path = PITLANE / f"{sid}.review.json"
+    text = json.dumps(pit_review(item), ensure_ascii=False, indent=1) + "\n"
+    if not review_path.exists() or review_path.read_text(encoding="utf-8") != text:
+        review_path.write_text(text, encoding="utf-8")
+    lane = PITLANE / f"{sid}.pitlane.json"
+    if force or not newer(lane, prepared, aligned, track, review_path, HERE / "blender" / "extract_pitlane.py"):
+        log("boxes (revisión)", sid)
+        blender("extract_pitlane.py", prepared, aligned, lane, "--review", review_path, "--track", track,
+                "--preview", PITLANE / f"{sid}.pit.png", logfile=PITLANE / f"{sid}.pitlane.log", strict=True)
+    # Marcas del pit lane de la calle revisada (entryLine, limitFrom, limitTo, exitBlend): de racing_line.mjs, del
+    # que solo se usa el bloque `pit` (la anchura y la trazada del motor siguen saliendo de la etapa circuits).
+    marks = PITLANE / f"{sid}.track.json"
+    if force or not newer(marks, lane, aligned, widths, HERE / "racing_line.mjs"):
+        run(["node", str(HERE / "racing_line.mjs"), sid, "--spline", str(aligned), "--widths", str(widths),
+             "--pit", str(lane), "--out", str(marks), "--preview", str(PITLANE)], logfile=PITLANE / f"{sid}.track.log")
+    return sid
+
+
+def stage_pitlane(only, force):
+    failures = []
+    for item in CONFIG["circuits"]:
+        if (only and only != item["splineId"]) or not pit_review(item):
+            continue
+        try:
+            log("listo", build_pitlane(item, force))
+        except Exception as error:
+            failures.append((item["splineId"], str(error)))
+            log("ERROR", item["splineId"], error)
+    return failures
+
+
+def reviewed_pit(item):
+    """(calle, marcas) revisadas de .cache/pitlane/ si el circuito tiene review.pit y ya pasó la etapa pitlane."""
+    sid = item["splineId"]
+    lane, marks = PITLANE / f"{sid}.pitlane.json", PITLANE / f"{sid}.track.json"
+    if pit_review(item) and lane.exists():
+        return lane, (marks if marks.exists() else None)
+    return None, None
+
+
 # ------------------------------------------------------------------ manifest
 
 def compact_spline(data, step=6.0):
@@ -614,6 +683,10 @@ def compact_pit(pitlane_path, step=6.0):
         "points": flat, "entryShare": pit["entry"]["share"], "exitShare": pit["exit"]["share"],
         "lineShare": pit["lineShare"], "boxFrom": pit["box"]["fromShare"], "boxTo": pit["box"]["toShare"],
         "side": pit["side"], "confidence": pit["quality"]["confidence"], "source": pit.get("generator"),
+        # HUD-PIT HP-4 (§5.2 capa 1, enmienda §9.5): calle revisada cuyos extremos están en el borde de la pista del
+        # lado del pit, no en el eje (engine/trackGeometry.js meshPitLane no los lleva al eje). Solo en las revisadas.
+        **({"review": True, "startAtEdge": bool(pit.get("startAtEdge")), "endAtEdge": bool(pit.get("endAtEdge")),
+            "entryEdgeM": pit.get("entryEdgeM"), "exitEdgeM": pit.get("exitEdgeM")} if pit.get("review") else {}),
     }
 
 
@@ -627,7 +700,9 @@ def engine_spline(item, data):
         "startConfidence": (data.get("start") or {}).get("confidence"),
         "points": compact_spline(data),
     }
-    pit = compact_pit(CACHE / "splines" / f"{sid}.pitlane.json")
+    # HUD-PIT HP-4: la calle revisada a mano (etapa pitlane, .cache/pitlane/) manda sobre la automática.
+    reviewed_lane, reviewed_marks = reviewed_pit(item)
+    pit = compact_pit(reviewed_lane or CACHE / "splines" / f"{sid}.pitlane.json")
     # Datos de pista de racing_line.mjs (docs/manager/SIM-FISICA.md §3.1 y §3.8): campos nuevos; los de antes no
     # cambian (engine/trackGeometry.js, venue.circuitFor y three/racingLine.js no leen los nuevos).
     track_path = CACHE / "splines" / f"{sid}.track.json"
@@ -643,6 +718,8 @@ def engine_spline(item, data):
                 raise RuntimeError(f"{sid}: los puntos enderezados de {sid}.track.json no son de esta spline")
             entry["points"] = track["points"]
         marks = track.get("pit")
+        if reviewed_lane:
+            marks = json.loads(reviewed_marks.read_text(encoding="utf-8")).get("pit") if reviewed_marks else None
         if pit and marks:
             pit.update({k: marks[k] for k in ("entryLine", "limitFrom", "limitTo", "exitBlend", "marksSource")})
     if pit:
@@ -1384,6 +1461,10 @@ def _stage_circuits(o):
     return stage_circuits(o["only"], o["force"])
 
 
+def _stage_pitlane(o):
+    return stage_pitlane(o["only"], o["force"])
+
+
 def _stage_cars(o):
     return stage_cars(o["only"], o["jobs"], o["force"])
 
@@ -1420,6 +1501,7 @@ def _stage_splines(o):
 STAGES = {
     "circuits": _stage_circuits,
     # HP-4: pitlane
+    "pitlane": _stage_pitlane,
     "cars": _stage_cars,
     "heroes": _stage_heroes,
     "steering": _stage_steering,

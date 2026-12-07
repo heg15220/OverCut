@@ -56,6 +56,38 @@
             "holdSeconds": {"type": "number", "exclusiveMinimum": 0}
           }
         },
+        "entryApproach": {
+          "$comment": "HUD-PIT HP-4 §5.4: la aproximación a la entrada del pit (capa 2 del motor, apagada: enabled false) y el paso de la pista a la calle en la vista (capa 3, three/pitLanePose.js).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "enabledStatus", "approachMetres", "edgeMarginM", "maxLatRate", "liftKmh", "holdLineM", "status", "view"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "enabled": { "type": "boolean" },
+            "enabledStatus": { "enum": ["measured"] },
+            "enabledSource": { "type": "string" },
+            "approachMetres": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 },
+            "edgeMarginM": { "type": "number", "minimum": 0, "maximum": 5 },
+            "maxLatRate": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 },
+            "liftKmh": { "type": "number", "minimum": 0, "maximum": 100 },
+            "holdLineM": { "type": "number", "minimum": 0, "maximum": 500 },
+            "status": { "enum": ["pending", "measured"] },
+            "source": { "type": "string" },
+            "view": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["latPerSpeed", "minLatRateMps", "blendRate", "carryMaxM", "status"],
+              "properties": {
+                "latPerSpeed": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.3 },
+                "minLatRateMps": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 },
+                "blendRate": { "type": "number", "exclusiveMinimum": 0 },
+                "carryMaxM": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
+                "status": { "enum": ["pending", "measured"] },
+                "source": { "type": "string" }
+              }
+            }
+          }
+        },
         "exitLine": {
           "type": "object",
           "additionalProperties": false,

@@ -179,6 +179,28 @@ amarillo. Lo revisado se anota en `assets.config.json`, en el campo `review` del
 "review": { "approved": true, "mirror": true, "startShiftM": -180, "startReviewed": true, "note": "…" }
 ```
 
+### Calle de boxes revisada a mano (HUD-PIT HP-4, `review.pit`; RF-3D-03, criterio 7.2)
+
+Cuando `extract_pitlane.py` no encuentra la calle entera (Shanghái: solo veía el tramo tras la meta y el motor caía al
+carril procedural), se revisa a mano en `assets.config.json` → circuito → `review.pit`:
+
+- `side` (`left`/`right` del sentido de carrera) y `lane`: puntos de control `[s, d]` (s metros desde la meta en el
+  sentido de carrera, d lateral con + a la izquierda, como la rejilla del extractor). `null` en el primer/último `d`
+  con `startAtEdge`/`endAtEdge`: ese extremo va al **borde de la pista del lado del pit** (media anchura `wl`/`wr` de
+  `<id>.track.json`, la del motor) y no al eje (enmienda §9.5 del criterio 7.2).
+- `snapM` (ajuste máximo de cada punto al centro de la cinta pavimentada, medido en perpendicular a la propia calle),
+  `snapFromM`/`snapToM` (solo en ese tramo), `darkMax` (solo asfalto oscuro: deja fuera aceras claras), `keepEndsM`
+  (los extremos no se ajustan), `boxFromM`/`boxToM` (boxes en metros de pista; si faltan, los garajes junto a la calle).
+
+`python tools/assets/build_assets.py pitlane [--only <id>]` corre `extract_pitlane.py --review` sobre el GLB **ya
+preparado** por la etapa `circuits` (no la rehace) y `racing_line.mjs` para sus marcas, y escribe solo en
+`<caché>/pitlane/` (`<id>.review.json`, `<id>.pitlane.json`, `<id>.track.json` —del que solo se usa `pit`—, `<id>.pit.png`
+y los registros). `splines` y `manifest` prefieren esa calle a la automática; después,
+`python tools/assets/build_assets.py splines` reescribe `data/splines.json` (en `pit`: `review`, `startAtEdge`,
+`endAtEdge`, `entryEdgeM`, `exitEdgeM`). Para medir los puntos: `extract_pitlane.py ... --dump-grid <rejilla.npz>`
+guarda la rejilla de clases (s, d) con el brillo de cada celda. Las calles automáticas anteriores a HP-4 siguen con los
+extremos en el eje (moverlas cambiaría la calle del motor y el golden); cada una pasa al borde cuando se revisa.
+
 ### Datos de pista (WP1 de `docs/manager/SIM-FISICA.md`, RF-3D-03)
 
 Tras la calle de boxes, la etapa `circuits` sigue con:
@@ -414,6 +436,7 @@ Se revisaron las páginas de Sketchfab de cada asset (API pública) y los nombre
 
 ## Pendiente
 
-- Calle de boxes en Silverstone, Spa y Shanghái (sin garajes detectables o con la calle fuera de la meta).
+- Calle de boxes en Silverstone, Spa, Yas Marina e Imola (sin garajes detectables, sin calle extraída o con la
+  spline fuera del asfalto junto a la meta). Shanghái, revisada a mano el 07/12/2026 (HUD-PIT HP-4, `review.pit`).
 - Sustituir los assets extraídos de juegos antes de cualquier publicación (SRS 7.3).
 - Mercedes 2010: al modelo del pack le falta la carrocería (`status: review`).

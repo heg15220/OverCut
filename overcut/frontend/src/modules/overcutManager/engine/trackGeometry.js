@@ -583,7 +583,7 @@ const finishCircuit = ({ layout, points, s, total, speed, time, lapTime, heading
   // Pit lane: the real one from the mesh when there is one that crosses the line; otherwise
   // offset to the inside of the loop along the last and first straights.
   const inside = clockwise ? 1 : -1;
-  const pit = (realPit && meshPitLane(realPit, { P, H, dist, length, n })) || buildPitLane({ P, H, dist, length, n, inside });
+  const pit = (realPit && meshPitLane(realPit, { P, H, dist, length, n })) || buildPitLane({ P, H, dist, length, n, inside, measured: measuredEntry(realPit) });
 
   // Normalised time -> distance table so a car can be placed by lap fraction.
   const timeShare = T.map((t) => t / lap);
@@ -614,11 +614,42 @@ const finishCircuit = ({ layout, points, s, total, speed, time, lapTime, heading
   };
 };
 
-/** The pit lane: a parallel road on the inside of the main straight. */
-const buildPitLane = ({ P, H, dist, length, n, inside }) => {
+/**
+ * `side` of splines.json ("left"/"right" of the race direction, in the extractor's Blender plane) as the lanes'
+ * lateral sign in the sim plane (glTF x, z: the mirror image, so "right" is +1). pitEntry.test.js checks it against
+ * the side meshPitLane measures on every mesh lane.
+ */
+export const sideSign = (side) => (side === "right" ? 1 : side === "left" ? -1 : null);
+
+/**
+ * HUD-PIT HP-4 (§5.2 layer 1, SRS §3.3/§7.3): the entry and exit measured on the mesh and reviewed by hand, for a
+ * circuit whose pit block carries no lane the race can use (`points` absent): `{ entryShare, exitShare, side,
+ * startAtEdge, entryEdgeM, endAtEdge, exitEdgeM }` from splines.json (assets.config.json review.pit). The procedural
+ * lane then leaves and rejoins where the real one does, on the real side and from the track's edge, with no GLB at
+ * all (a public build leaves the `riskRipped` meshes out). Null otherwise: every other procedural lane is unchanged.
+ */
+const measuredEntry = (pit) => {
+  if (!pit || (Array.isArray(pit.points) && pit.points.length) || !Number.isFinite(pit.entryShare) || !Number.isFinite(pit.exitShare)) return null;
+  return {
+    entryShare: pit.entryShare,
+    exitShare: pit.exitShare,
+    side: sideSign(pit.side),
+    entryEdgeM: pit.startAtEdge && Number.isFinite(pit.entryEdgeM) ? pit.entryEdgeM : 0,
+    exitEdgeM: pit.endAtEdge && Number.isFinite(pit.exitEdgeM) ? pit.exitEdgeM : 0,
+  };
+};
+
+/**
+ * The pit lane: a parallel road on the inside of the main straight - or, with `measured` (measuredEntry), on the
+ * measured side between the measured entry and exit, its ends on the track's edge on that side (HP-4).
+ */
+const buildPitLane = ({ P, H, dist, length, n, inside: loopInside, measured = null }) => {
   const offset = 22;
-  const entryShare = 1 - Math.min(0.09, 520 / length);
-  const exitShare = Math.min(0.07, 420 / length);
+  const inside = (measured && measured.side) || loopInside;
+  const entryShare = measured ? measured.entryShare : 1 - Math.min(0.09, 520 / length);
+  const exitShare = measured ? measured.exitShare : Math.min(0.07, 420 / length);
+  const edgeIn = measured ? measured.entryEdgeM : 0;
+  const edgeOut = measured ? measured.exitEdgeM : 0;
   const shift = (i, amount) => {
     const h = H[i];
     return { x: P[i].x + -Math.sin(h) * amount * inside, y: P[i].y + Math.cos(h) * amount * inside };
@@ -634,12 +665,14 @@ const buildPitLane = ({ P, H, dist, length, n, inside }) => {
   const path = [];
   const blend = (k, count) => (count <= 0 ? 1 : Math.min(1, k / count));
   const before = n - entry;
-  for (let k = 0; k < before; k += 1) path.push(shift(entry + k, offset * blend(k, 8)));
-  for (let k = 0; k <= exit; k += 1) path.push(shift(k, offset * blend(exit - k, 8)));
+  for (let k = 0; k < before; k += 1) path.push(shift(entry + k, edgeIn + (offset - edgeIn) * blend(k, 8)));
+  for (let k = 0; k <= exit; k += 1) path.push(shift(k, edgeOut + (offset - edgeOut) * blend(exit - k, 8)));
   // Shares of the pit path: where it passes the line, and where the boxes are -
   // just before the line, so a stop lap ends as the car leaves its box.
   const lineAt = before / Math.max(1, path.length - 1);
-  return { entry: entryShare, exit: exitShare, path, lineAt, boxAt: lineAt * 0.8, side: inside, source: "procedural" };
+  const lane = { entry: entryShare, exit: exitShare, path, lineAt, boxAt: lineAt * 0.8, side: inside, source: "procedural" };
+  if (measured) Object.assign(lane, { measured: true, startAtEdge: edgeIn > 0, endAtEdge: edgeOut > 0, entryEdgeM: edgeIn, exitEdgeM: edgeOut });
+  return lane;
 };
 
 /**
@@ -651,7 +684,9 @@ const buildPitLane = ({ P, H, dist, length, n, inside }) => {
  *
  * Entry and exit are re-measured on this circuit (the nearest point of the lap to each end of
  * the lane), and the lane's ends are moved onto the line so a car leaves and rejoins without a
- * jump. Returns null (and the caller falls back to the procedural lane) when the data cannot
+ * jump - unless the block says its ends are on the track's edge on the pit side (`startAtEdge` /
+ * `endAtEdge`: a lane reviewed by hand, HUD-PIT HP-4 and the §9.5 amendment of criterion 7.2); then
+ * they stay where the mesh puts them and `entryEdgeM` / `exitEdgeM` say how far from the line they are. Returns null (and the caller falls back to the procedural lane) when the data cannot
  * honour the contract the race clock relies on: entry before the line, exit after it, and the
  * line crossed on the way.
  */
@@ -688,8 +723,22 @@ const meshPitLane = (pit, { P, H, dist, length, n }) => {
   // Entry late in the lap, exit early in the next: the lane crosses the line.
   if (!(entry > 0.5 && exit < 0.5)) return null;
   const path = lane.map((p) => ({ ...p }));
-  path[0] = { x: first.x, y: first.y };
-  path[path.length - 1] = { x: last.x, y: last.y };
+  // A reviewed end sits on the engine's own edge: the measured half width (`entryEdgeM`/`exitEdgeM`, the wl/wr the
+  // engine uses) off this circuit's centre line - the extractor measured it on the 2 m spline, which the engine
+  // smooths and thins to 6 m (up to ~1 m apart at a bend).
+  const sign = sideSign(pit.side);
+  const onEdge = (p, metres) => {
+    const h0 = H[p.i];
+    let h1 = H[(p.i + 1) % n];
+    while (h1 - h0 > Math.PI) h1 -= TAU;
+    while (h1 - h0 < -Math.PI) h1 += TAU;
+    const h = h0 + (h1 - h0) * p.t;
+    return { x: p.x - Math.sin(h) * sign * metres, y: p.y + Math.cos(h) * sign * metres };
+  };
+  if (!pit.startAtEdge) path[0] = { x: first.x, y: first.y };
+  else if (sign && Number.isFinite(pit.entryEdgeM)) path[0] = onEdge(first, pit.entryEdgeM);
+  if (!pit.endAtEdge) path[path.length - 1] = { x: last.x, y: last.y };
+  else if (sign && Number.isFinite(pit.exitEdgeM)) path[path.length - 1] = onEdge(last, pit.exitEdgeM);
   const along = [0];
   for (let k = 1; k < path.length; k += 1) along.push(along[k - 1] + Math.hypot(path[k].x - path[k - 1].x, path[k].y - path[k - 1].y));
   const total = along[along.length - 1];
@@ -716,7 +765,17 @@ const meshPitLane = (pit, { P, H, dist, length, n }) => {
   const at = project(middle);
   const h = H[at.i];
   const side = (middle.x - at.x) * -Math.sin(h) + (middle.y - at.y) * Math.cos(h) >= 0 ? 1 : -1;
-  return { entry, exit, path, lineAt, boxAt, boxFrom, boxTo, side, source: "mesh" };
+  const out = { entry, exit, path, lineAt, boxAt, boxFrom, boxTo, side, source: "mesh" };
+  // HP-4: a reviewed lane says where its ends are (on the pit side's edge): the view and the tests read it.
+  if (pit.startAtEdge || pit.endAtEdge) {
+    Object.assign(out, {
+      startAtEdge: Boolean(pit.startAtEdge),
+      endAtEdge: Boolean(pit.endAtEdge),
+      entryEdgeM: pit.startAtEdge ? (Number.isFinite(pit.entryEdgeM) ? pit.entryEdgeM : first.d) : 0,
+      exitEdgeM: pit.endAtEdge ? (Number.isFinite(pit.exitEdgeM) ? pit.exitEdgeM : last.d) : 0,
+    });
+  }
+  return out;
 };
 
 /**
@@ -828,7 +887,11 @@ export const poseAt = (circuit, share) => {
   return { x: catmull(z.x, a.x, b.x, c.x, k), y: catmull(z.y, a.y, b.y, c.y, k), heading: h0 + (h1 - h0) * k, speed };
 };
 
-/** Pose along the pit lane path, 0 = entry, 1 = exit. */
+/**
+ * Pose along the pit lane path, 0 = entry, 1 = exit, as a share of the path's points (not of its length: on a
+ * lane whose points are not evenly spaced the two differ). The race clock places a car by the engine's metres with
+ * `pitPoseAtMetres`; three/pitCameras.js converts its metres to this share itself.
+ */
 export const pitPoseAt = (circuit, share) => {
   const path = circuit.pit.path;
   const last = path.length - 1;
@@ -843,6 +906,40 @@ export const pitPoseAt = (circuit, share) => {
   const dx = catmull(z.x, a.x, b.x, c.x, Math.min(1, k + 0.02)) - catmull(z.x, a.x, b.x, c.x, Math.max(0, k - 0.02));
   const dy = catmull(z.y, a.y, b.y, c.y, Math.min(1, k + 0.02)) - catmull(z.y, a.y, b.y, c.y, Math.max(0, k - 0.02));
   return { x: catmull(z.x, a.x, b.x, c.x, k), y: catmull(z.y, a.y, b.y, c.y, k), heading: Math.atan2(dy, dx) || Math.atan2(b.y - a.y, b.x - a.x) };
+};
+
+const laneAlongCache = new WeakMap();
+/** Cumulative metres along the pit lane's path points: the polyline the engine's laneGeometry measures. */
+export const pitLaneAlong = (circuit) => {
+  const path = circuit.pit.path;
+  const known = laneAlongCache.get(path);
+  if (known) return known;
+  const along = [0];
+  for (let k = 1; k < path.length; k += 1) along.push(along[k - 1] + Math.hypot(path[k].x - path[k - 1].x, path[k].y - path[k - 1].y));
+  laneAlongCache.set(path, along);
+  return along;
+};
+
+/**
+ * HUD-PIT HP-4 (§5.2 layer 3; RF-SIM-12, RF-3D-03): the pose `metres` along the pit lane from its entry, by arc
+ * length - the parametrisation of the engine (engine/sim/pitLane.js laneGeometry: metres `s` on the same polyline)
+ * and of three/pitCameras.js lanePoseAt, so a car drawn at the engine's `laneS` sits where the engine has it (its
+ * box, the limiter line, the white line). Clamped to the lane.
+ */
+export const pitPoseAtMetres = (circuit, metres) => {
+  const along = pitLaneAlong(circuit);
+  const last = along.length - 1;
+  const total = along[last] || 1;
+  const m = Math.max(0, Math.min(total, Number.isFinite(metres) ? metres : 0));
+  let lo = 0;
+  let hi = last;
+  while (lo < hi - 1) {
+    const mid = (lo + hi) >> 1;
+    if (along[mid] <= m) lo = mid;
+    else hi = mid;
+  }
+  const span = along[hi] - along[lo] || 1;
+  return pitPoseAt(circuit, (lo + Math.min(1, (m - along[lo]) / span)) / Math.max(1, last));
 };
 
 /** SVG path data for a closed polyline. */

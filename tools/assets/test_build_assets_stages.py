@@ -17,6 +17,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 OLD_NAMES = ("cars", "heroes", "circuits", "splines", "manifest", "steering", "cockpit", "helmets")
+# Stages the HUD-PIT packages add in their holes (wave 1): never run by default, only when asked.
+PACKAGE_STAGES = {"pitlane": "HP-4"}
 
 
 def old_order(args):
@@ -46,7 +48,15 @@ class StagesTest(unittest.TestCase):
         self.mod = importlib.reload(build_assets)
 
     def test_same_stage_names(self):
-        self.assertEqual(sorted(self.mod.STAGES), sorted(OLD_NAMES))
+        self.assertEqual(sorted(set(self.mod.STAGES) - set(PACKAGE_STAGES)), sorted(OLD_NAMES))
+
+    def test_hp4_pitlane_stage(self):
+        # HUD-PIT HP-4 (§5.2 layer 1, §8.1): pitlane right after circuits (it reads its prepared GLBs) and before
+        # manifest/splines (which write data/splines.json from it); never in the default run.
+        self.assertEqual(self.mod.stages_to_run(["splines", "pitlane"]), ["pitlane", "splines"])
+        self.assertEqual(self.mod.stages_to_run(["manifest", "pitlane", "circuits"]), ["circuits", "pitlane", "manifest"])
+        self.assertNotIn("pitlane", self.mod.stages_to_run([]))
+        self.assertEqual(self.mod.PITLANE.name, "pitlane")
 
     def test_same_order_for_every_subset(self):
         for k in range(len(OLD_NAMES) + 1):
