@@ -161,14 +161,27 @@
       "additionalProperties": false,
       "required": ["type", "hz", "attackSec", "durationSec", "gain"],
       "properties": {
-        "type": {"enum": ["gun", "thump"]},
+        "type": {"enum": ["gun", "thump", "chirp", "flow"]},
         "hz": {"$ref": "#/definitions/positive"},
         "endHz": {"$ref": "#/definitions/positive"},
         "q": {"$ref": "#/definitions/positive"},
         "rattleHz": {"$ref": "#/definitions/positive"},
+        "whineHz": {"$ref": "#/definitions/positive"},
+        "whineEndHz": {"$ref": "#/definitions/positive"},
+        "whineGain": {"$ref": "#/definitions/share"},
         "attackSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.05},
         "durationSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
         "gain": {"$ref": "#/definitions/share"}
+      }
+    },
+    "pitCorner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["forwardM", "leftM", "detune"],
+      "properties": {
+        "forwardM": {"type": "number", "minimum": -4, "maximum": 4},
+        "leftM": {"type": "number", "minimum": -2, "maximum": 2},
+        "detune": {"type": "number", "minimum": 0.8, "maximum": 1.25}
       }
     },
     "sprayTone": {
@@ -318,6 +331,8 @@
             "$comment": {"type": "string"},
             "flutterHz": {"$ref": "#/definitions/positive"},
             "flutterDepth": {"type": "number", "minimum": 0, "maximum": 0.05},
+            "crackleRatePerSec": {"type": "number", "minimum": 0, "maximum": 40},
+            "crackleNote": {"type": "string"},
             "holdTolerance": {"type": "number", "minimum": 0, "maximum": 0.5},
             "source": {"$ref": "#/definitions/text"}
           }
@@ -856,12 +871,41 @@
                 "lookaheadSec": {"type": "number", "minimum": 0, "maximum": 2},
                 "staleSec": {"type": "number", "minimum": 0, "maximum": 5},
                 "exitWindowSec": {"$ref": "#/definitions/positive"},
+                "$commentSoundfix": {"type": "string"},
+                "mutedViews": {"type": "array", "items": {"$ref": "#/definitions/text"}},
+                "maxActive": {"type": "integer", "minimum": 1, "maximum": 128},
+                "wheels": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["panWidth", "corners"],
+                  "properties": {
+                    "panWidth": {"type": "number", "minimum": 0, "maximum": 1},
+                    "corners": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["fl", "fr", "rl", "rr"],
+                      "properties": {"fl": {"$ref": "#/definitions/pitCorner"}, "fr": {"$ref": "#/definitions/pitCorner"}, "rl": {"$ref": "#/definitions/pitCorner"}, "rr": {"$ref": "#/definitions/pitCorner"}}
+                    }
+                  }
+                },
                 "shots": {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["gunOff", "gunOn", "jackUp", "jackDown", "release"],
-                  "properties": {"gunOff": {"$ref": "#/definitions/pitShot"}, "gunOn": {"$ref": "#/definitions/pitShot"}, "jackUp": {"$ref": "#/definitions/pitShot"}, "jackDown": {"$ref": "#/definitions/pitShot"}, "release": {"$ref": "#/definitions/pitShot"}}
+                  "required": ["gunOff", "gunOn", "gunRetry", "jackUp", "jackDown", "carDrop", "release", "refuelOn", "refuelOff", "refuelFlow"],
+                  "properties": {"gunOff": {"$ref": "#/definitions/pitShot"}, "gunOn": {"$ref": "#/definitions/pitShot"}, "gunRetry": {"$ref": "#/definitions/pitShot"}, "jackUp": {"$ref": "#/definitions/pitShot"}, "jackDown": {"$ref": "#/definitions/pitShot"}, "carDrop": {"$ref": "#/definitions/pitShot"}, "release": {"$ref": "#/definitions/pitShot"}, "refuelOn": {"$ref": "#/definitions/pitShot"}, "refuelOff": {"$ref": "#/definitions/pitShot"}, "refuelFlow": {"$ref": "#/definitions/pitShot"}}
                 }
+              }
+            },
+            "releaseRevs": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["from", "riseSec", "launchShare", "load"],
+              "properties": {
+                "$comment": {"type": "string"},
+                "from": {"enum": ["carDrop", "jackDown", "release"]},
+                "riseSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 3},
+                "launchShare": {"$ref": "#/definitions/share"},
+                "load": {"$ref": "#/definitions/share"}
               }
             }
           }

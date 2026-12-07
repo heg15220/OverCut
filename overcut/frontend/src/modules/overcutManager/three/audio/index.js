@@ -83,7 +83,7 @@ import { loadSeasonPack } from "../../engine/packs/seasonPacks";
 import audioData from "../../data/balance/audio.json";
 import { createEngineVoice, driveStep, engineSpecFor, safetyCarSpecFor } from "./engineSynth";
 import { assignVoices, blendMix, busGains, cameraListener, cameraUsable, createMixer, distanceGain, dopplerFactor, listenerFor, loadSettings, resolveView, saveSettings, selectVoices, transitionAt, viewMix, viewTransition } from "./mixer";
-import { airGunsOn, createAmbience, createPitSoundState, createSprayVoice, crowdLevel, dropGrains, dropsOf, fieldBedOf, idleGainOf, limiterPhaseOf, pitEventTime, pitSoundStep, rainShareOf, sprayLevelFor, sprayVoiceOf, trackBedOf, gridRevsOf, kerbRumble, makeNoiseBuffer, squeals, startLightsStep, swellFor, windOf } from "./ambience";
+import { airGunsOn, createAmbience, createPitSoundState, createSprayVoice, crowdLevel, dropGrains, dropsOf, fieldBedOf, idleGainOf, limiterPhaseOf, pitEventTime, pitShotPlace, pitSoundStep, pitUnhear, rainShareOf, releaseRevsOf, sprayLevelFor, sprayVoiceOf, trackBedOf, gridRevsOf, kerbRumble, makeNoiseBuffer, squeals, startLightsStep, swellFor, windOf } from "./ambience";
 import { firingFrequency } from "./engineSynth";
 import { axisOffsetOf, kerbAt, kerbZonesFor } from "./kerbs";
 import { clickCueFor, createUiCueState, gateCue, isUiCue, playCue, uiCuesStep } from "./uiSounds";
@@ -167,6 +167,9 @@ export const createRaceAudio = ({ seed = "race", year = 2012, engines = {}, circ
   // AUD-C7: the stop one-shots heard per car, and the race time each car crosses the end of the limiter.
   const pitMemo = createPitSoundState();
   const exitAt = new Map();
+  // Development only: the pit shots scheduled, for browser checks of their sync (window.__ocAudioDebug.pit).
+  const pitLog = process.env.NODE_ENV === "development" ? [] : null;
+  let pitSpeed = null;
   let lineSeen = 0;
   // AUD-C5: the drop grains on their own seeded stream (RF-SIM-15), so they never move the shared one.
   const rainRandom = createStream(`${seed}::audio::rain`).next;
@@ -399,10 +402,17 @@ export const createRaceAudio = ({ seed = "race", year = 2012, engines = {}, circ
             state.limiter = false;
           }
         }
+        // wp/pit-sound-fix (RF-SIM-12): in the box, idle until the car drops off the jacks, then the revs for the release.
+        const revs = releaseRevsOf(spec, pose);
+        if (revs) {
+          state.rpm = Math.max(state.rpm, revs.rpm);
+          state.load = Math.max(state.load, revs.load);
+          state.limiter = false;
+        }
         const heading = pose.heading || 0;
         const sprayLevel = sprayLevelFor({ car: entry, index: carIndex, spray, weather, year });
         const compound = entry.compound || pose.compound || null;
-        placed.push({ id, spec, state, pose, sprayLevel, compound, x: pose.x, y: pose.y, vx: Math.cos(heading) * state.v, vy: Math.sin(heading) * state.v, gone: engineOff(pose, state) });
+        placed.push({ id, spec, state, pose, sprayLevel, compound, revving: revs ? revs.share : 0, x: pose.x, y: pose.y, vx: Math.cos(heading) * state.v, vy: Math.sin(heading) * state.v, gone: engineOff(pose, state) });
       });
       // The safety car on the road (AUD-5): one more car for the pool, after the field.
       const scCar = scCarOf(scSpec, sc, { pose: scPose, circuit: kerbCircuit });
@@ -460,14 +470,18 @@ export const createRaceAudio = ({ seed = "race", year = 2012, engines = {}, circ
         mixer.setPosition(panners[index], sx, sy, atEar ? listener.z : 0.6, now);
         const doppler = atEar ? 1 : dopplerFactor({ x: car.x, y: car.y, z: 0.6, vx: car.vx, vy: car.vy }, listener);
         // AUD-C7: standing in the box the engine idles lower (pit.idleDb).
-        const share = (car.id === focus?.id ? mix.focus : mix.field) * (car.spec.safetyCar ? audioData.safetyCar.voiceGain : 1) * idleGainOf(car.pose);
+        const share = (car.id === focus?.id ? mix.focus : mix.field) * (car.spec.safetyCar ? audioData.safetyCar.voiceGain : 1) * idleGainOf(car.pose, undefined, car.revving);
         // AUD-C5: its spray, on its own panner with its Doppler, at the camera's spray share.
         if (sprayVoice) {
           const hiss = car.gone ? { gain: 0 } : sprayVoiceOf(car.sprayLevel, car.state.v * KMH, car.compound);
           sprayVoice.update({ ...hiss, gain: hiss.gain * (car.id === focus?.id ? 1 : mix.field) * rainShare.spray, doppler, time: now });
         }
         const overrun = car.state.load < 0.2 && car.state.rpm > car.spec.revLimit * 0.5;
-        const crackle = overrun && random() < VOICING.crackleRatePerSec * car.spec.crackle * Math.max(dt, 0.016) ? 1 : 0;
+        // wp/pit-sound-fix: the pit limiter cutting the ignition pops too (voicing.pitLimiter.crackleRatePerSec),
+        // on the same seeded stream; a car that is neither on the overrun nor on the limiter draws nothing, as before.
+        const limiterPops = car.state.pitLimiter && Number.isFinite(VOICING.pitLimiter.crackleRatePerSec) ? VOICING.pitLimiter.crackleRatePerSec : 0;
+        const crackleRate = overrun ? VOICING.crackleRatePerSec : limiterPops;
+        const crackle = crackleRate > 0 && random() < crackleRate * car.spec.crackle * Math.max(dt, 0.016) ? 1 : 0;
         const voiceMix = { gain: share, doppler, interior: atEar ? mix.interior : 0, lowpassHz: mix.lowpassHz, time: now, crackle };
         if (bank) {
           // Recorded: the synth voice of this slot goes quiet (its crackle draw stays, so the seeded stream does not move).
@@ -502,6 +516,18 @@ export const createRaceAudio = ({ seed = "race", year = 2012, engines = {}, circ
       // release) on the engine's stage times; the rattle loop only without them.
       const PIT = audioData.ambience.pit;
       let guns = 0;
+      // wp/pit-sound-fix (RF-CMD-04, RNF-05): the box follows the race clock. Paused, nothing is stepped (no event is
+      // used up unheard) and what was scheduled ahead is cut; a skip cuts it too and starts the memory afresh,
+      // marking what lies behind the new time as heard (stale 0) so nothing sounds late; in the muted views (the
+      // fast-forward) the events are used up silently, or a whole stop would pile up in a tenth of a second.
+      const pitMuted = Boolean(PIT.events) && (PIT.events.mutedViews || []).includes(viewName);
+      // A shot cut before it sounded is handed out again when the clock reaches it (pitUnhear).
+      // A change of speed re-times them the same way (they were placed on the audio clock at the old rate).
+      const speedChanged = pitSpeed !== null && pitSpeed !== speed;
+      pitSpeed = speed;
+      if (PIT.events && (!playing || skipped || pitMuted || speedChanged)) ambience.cancelPit(now).forEach((tag) => pitUnhear(pitMemo, tag));
+      if (skipped) pitMemo.clear();
+      const playRate = Number.isFinite(speed) && speed > 0 ? speed : 1;
       placed.forEach((car) => {
         const metres = Math.hypot(car.x - listener.x, car.y - listener.y, listener.z || 0);
         const was = incidents.get(car.id) || null;
@@ -509,11 +535,28 @@ export const createRaceAudio = ({ seed = "race", year = 2012, engines = {}, circ
         if (is !== was && squeals(is) && metres < audioData.ambience.impact.audibleMetres && playing) ambience.squeal(now, distanceGain(metres));
         incidents.set(car.id, is);
         if (PIT.events) {
-          const rate = Math.max(1, Number.isFinite(speed) ? speed : 1);
-          const shots = pitSoundStep(pitMemo, car.id, car.pose, tau, { lookahead: PIT.events.lookaheadSec * rate, stale: PIT.events.staleSec * rate });
-          if (playing && !skipped && metres < PIT.audibleMetres) shots.forEach((shot) => ambience.pitShot(shot.kind, pitEventTime(now, tau, shot.at, speed), distanceGain(metres)));
+          if (!playing) return;
+          const rate = Math.max(1, playRate);
+          const shots = pitSoundStep(pitMemo, car.id, car.pose, tau, { lookahead: PIT.events.lookaheadSec * rate, stale: skipped ? 0 : PIT.events.staleSec * rate });
+          if (pitMuted) return;
+          shots.forEach((shot) => {
+            // Each wheel's gun from its own corner of the car: its distance and its side for the ear (TV and
+            // helicopter far and quiet, on board and the box camera close and wide).
+            const place = pitShotPlace({ x: car.x, y: car.y, heading: car.pose.heading }, shot.wheel, listener, heading);
+            if (place.metres >= PIT.audibleMetres) return;
+            const at = pitEventTime(now, tau, shot.at, speed);
+            const started = ambience.pitShot(shot.kind, at, distanceGain(place.metres), { wheel: shot.wheel, pan: place.pan, duration: Number.isFinite(shot.duration) ? shot.duration / playRate : undefined, tag: { carId: car.id, kind: shot.kind, wheel: shot.wheel } });
+            if (pitLog && started) {
+              pitLog.push({ carId: car.id, kind: shot.kind, wheel: shot.wheel, raceAt: shot.at, tau, audioAt: at, now, speed: playRate, pan: place.pan, metres: place.metres });
+              if (pitLog.length > 200) pitLog.splice(0, pitLog.length - 200);
+            }
+          });
         } else if (airGunsOn(car.pose.pitStage) && metres < PIT.audibleMetres) guns = Math.max(guns, distanceGain(metres));
       });
+      if (pitLog && typeof window !== "undefined" && window.__ocAudioDebug) {
+        window.__ocAudioDebug.pit = pitLog;
+        window.__ocAudioDebug.pitActive = ambience.pitActive(now);
+      }
 
       const focusKmh = focus ? focus.state.v * KMH : 0;
       // The field bed: the cars near the ear without a voice, at their mean firing frequency.

@@ -111,7 +111,7 @@ describe("AUD-C-3 data (RNF-07)", () => {
   test("audio.json passes its schema with the pit events, the rain layers and the camera rain shares", () => {
     const validate = new Ajv({ allErrors: true, strict: true }).compile(schema);
     expect(validate(audioData) ? null : validate.errors).toBeNull();
-    expect(Object.keys(AMB.pit.events.shots).sort()).toEqual(["gunOff", "gunOn", "jackDown", "jackUp", "release"]);
+    expect(Object.keys(AMB.pit.events.shots).sort()).toEqual(["carDrop", "gunOff", "gunOn", "gunRetry", "jackDown", "jackUp", "refuelFlow", "refuelOff", "refuelOn", "release"]);
     Object.values(audioData.mixer.cameras.mix).forEach((mix) => expect(mix.rain).toEqual(expect.objectContaining({ drops: expect.any(Number), spray: expect.any(Number), lowpassHz: expect.any(Number) })));
     // The heaviest state's rate is the reference of the drops, read from race-weather.json.
     expect(AMB.rain.drops.fullMmPerHour).toBe(12);
@@ -278,8 +278,14 @@ describe("AUD-C7 pit stop by stages (RF-SIM-12, RF-3D-04)", () => {
       ctx.currentTime = k * FRAME;
       audio.frame({ tau, mode: "tcam", focusId: "c0", cars: cars(tau), events: [{ type: "pitExitLine", carId: "c0", line: "limit", t: T0 + 30 }] });
     }
-    // gunOff ×4, gunOn ×4, jackUp, jackDown, release: one oscillator each (gun hammer or thump).
-    expect(ctx.oscillators - before).toBe(truth.length);
+    // gunOff ×4, gunOn ×4, jackUp, jackDown, release, each once: a gun's hammer and its whine (wp/pit-sound-fix), a
+    // thump's sine, no oscillator for the release's tyre chirp (noise only).
+    const oscillatorsOf = (kind) => {
+      const shot = AMB.pit.events.shots[kind];
+      if (shot.type === "gun") return 1 + (shot.whineHz && shot.whineGain > 0 ? 1 : 0);
+      return shot.type === "thump" ? 1 : 0;
+    };
+    expect(ctx.oscillators - before).toBe(truth.reduce((sum, event) => sum + oscillatorsOf(event.kind), 0));
     audio.dispose();
   });
 });

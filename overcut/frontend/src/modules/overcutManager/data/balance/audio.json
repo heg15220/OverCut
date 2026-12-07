@@ -356,6 +356,8 @@
       "$comment": "Limitador del pit lane: tono plano (marcha fija a la velocidad límite de rules.js pitLaneSpeedFor), separado del limitador de régimen (limiterHz/limiterDepth). La marcha no vive aquí: es del motor (pose.gear o race-powertrain.json eras[].pitLimiter, PT-1). flutterHz y flutterDepth NV, diseño propio: profundidad casi nula para que no se oiga rebote. holdTolerance NV: si el coche va a más de esa fracción del límite general, corre una excepción del circuito y se toma su propia velocidad.",
       "flutterHz": 8,
       "flutterDepth": 0.01,
+      "crackleRatePerSec": 6,
+      "crackleNote": "wp/pit-sound-fix (07/12/2026): el tono sigue casi plano en rpm y en nivel (la medida de abajo; sin rebote), pero el limitador corta encendido y eso es lo que lo hace reconocible: petardeos sueltos a crackleRatePerSec × la crackle de la era (sembrados, el flujo de audio, la misma ráfaga de escape que en retención). Antes sin petardeo: un tono limpio que no sonaba a limitador. NV, diseño propio.",
       "holdTolerance": 0.1,
       "source": "openf1PitLane: con el limitador a 80 km/h en Baréin 2024 (session_key 9472) VER, LEC y NOR van en 2.ª a 6.800-7.170 rpm (mediana ~6.900-7.000, ±2 %): tono casi plano (S). Dato para race-powertrain.json pitLimiter de PT-1"
     },
@@ -562,13 +564,37 @@
         "lookaheadSec": 0.25,
         "staleSec": 0.5,
         "exitWindowSec": 3,
+        "$commentSoundfix": "wp/pit-sound-fix (07/12/2026; RF-SIM-12, RF-3D-04, RNF-02, RNF-05, RNF-07). Además de los golpes de stopEvents, ambience.js stopSoundEvents saca del mismo plan (stopPlan.stages, mistake): gunRetry, el apriete que falla en la rueda del error de ruedas (en gunOn − delay; luego suena el gunOn real al final); refuelOn/refuelFlow/refuelOff, enganche, caudal y desenganche de la manguera en la etapa refuel (solo existe si rules.refuelling: el plan no la crea fuera de su era); carDrop, el coche que cae sobre sus ruedas al final de jackDown (jackDown queda como el chasquido de los gatos al soltar). Una parada sin ruedas (tyres false) no tiene etapa wheels: sin pistolas ni gatos. wheels.corners: dónde está cada rueda respecto al coche (forwardM hacia delante, leftM hacia su izquierda) para el panorama de cada pistola, y detune, un timbre algo distinto por rueda (las cuatro sueltan casi a la vez y antes sumaban la misma lectura del ruido en fase); panWidth limita el panorama. mutedViews: vistas en que los golpes no se programan (en avance rápido, ×4 o más, la parada entera duraría ~0,15 s de audio y se apilaría); se consumen sin sonar. maxActive: golpes de box vivos a la vez como mucho (pit masivo bajo SC, RNF-02). Todo NV, diseño propio sintetizado; ningún audio de F1 Manager 24.",
+        "mutedViews": ["fastForward"],
+        "maxActive": 24,
+        "wheels": {
+          "panWidth": 0.9,
+          "corners": {
+            "fl": {"forwardM": 1.6, "leftM": 0.8, "detune": 1.0},
+            "fr": {"forwardM": 1.6, "leftM": -0.8, "detune": 1.045},
+            "rl": {"forwardM": -1.6, "leftM": 0.8, "detune": 0.96},
+            "rr": {"forwardM": -1.6, "leftM": -0.8, "detune": 1.02}
+          }
+        },
         "shots": {
-          "gunOff": {"type": "gun", "hz": 3400, "q": 2.5, "rattleHz": 38, "attackSec": 0.003, "durationSec": 0.3, "gain": 0.6},
-          "gunOn": {"type": "gun", "hz": 2700, "q": 2.5, "rattleHz": 46, "attackSec": 0.003, "durationSec": 0.22, "gain": 0.7},
+          "gunOff": {"type": "gun", "hz": 3400, "q": 2.5, "rattleHz": 38, "whineHz": 900, "whineEndHz": 1700, "whineGain": 0.25, "attackSec": 0.003, "durationSec": 0.3, "gain": 0.6},
+          "gunOn": {"type": "gun", "hz": 2700, "q": 2.5, "rattleHz": 46, "whineHz": 1600, "whineEndHz": 700, "whineGain": 0.3, "attackSec": 0.003, "durationSec": 0.22, "gain": 0.7},
+          "gunRetry": {"type": "gun", "hz": 2900, "q": 2.5, "rattleHz": 42, "whineHz": 1500, "whineEndHz": 1100, "whineGain": 0.25, "attackSec": 0.003, "durationSec": 0.14, "gain": 0.6},
           "jackUp": {"type": "thump", "hz": 90, "endHz": 55, "attackSec": 0.004, "durationSec": 0.16, "gain": 0.5},
-          "jackDown": {"type": "thump", "hz": 75, "endHz": 40, "attackSec": 0.003, "durationSec": 0.2, "gain": 0.8},
-          "release": {"type": "thump", "hz": 110, "endHz": 70, "attackSec": 0.005, "durationSec": 0.12, "gain": 0.3}
+          "jackDown": {"type": "thump", "hz": 190, "endHz": 120, "attackSec": 0.002, "durationSec": 0.08, "gain": 0.35},
+          "carDrop": {"type": "thump", "hz": 70, "endHz": 36, "attackSec": 0.003, "durationSec": 0.24, "gain": 0.85},
+          "release": {"type": "chirp", "hz": 1900, "q": 1.4, "attackSec": 0.01, "durationSec": 0.2, "gain": 0.3},
+          "refuelOn": {"type": "thump", "hz": 160, "endHz": 110, "attackSec": 0.002, "durationSec": 0.1, "gain": 0.45},
+          "refuelOff": {"type": "thump", "hz": 140, "endHz": 95, "attackSec": 0.002, "durationSec": 0.1, "gain": 0.4},
+          "refuelFlow": {"type": "flow", "hz": 520, "q": 0.8, "attackSec": 0.04, "durationSec": 0.15, "gain": 0.3}
         }
+      },
+      "releaseRevs": {
+        "$comment": "wp/pit-sound-fix (RF-SIM-12, RNF-07): parado en el box el motor sigue al ralentí (en todas las eras los coches paran con el motor en marcha; idleDb lo baja) y, cuando el coche cae de los gatos (evento 'from' del plan: carDrop; en una parada sin gatos, riseSec antes de release), el piloto sube vueltas hacia launchShare de su launchRpm en riseSec con carga load, y el nivel vuelve al de pista: así suena el arranque al soltar. NV, diseño propio.",
+        "from": "carDrop",
+        "riseSec": 0.35,
+        "launchShare": 0.7,
+        "load": 0.35
       }
     },
     "squeal": {"gain": 0.35, "hz": 1800, "vibratoHz": 7, "durationSec": 0.9, "kinds": ["lockup", "spin"]},
