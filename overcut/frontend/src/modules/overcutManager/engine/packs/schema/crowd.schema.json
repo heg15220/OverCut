@@ -1,0 +1,214 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "data/balance/crowd.json (crowds; RF-3D-01, RF-3D-02, RF-3D-04, RNF-02, RNF-07, SRS §6): el público de las gradas. Lo leen three/crowd/* y, para el sonido, three/crowd/crowdSound.js con audio.json ambience.crowd.stands.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["seating", "figure", "lod", "density", "palette", "flags", "animation", "excitement", "afterFlag", "procedural"],
+  "definitions": {
+    "share": {"type": "number", "minimum": 0, "maximum": 1},
+    "positive": {"type": "number", "exclusiveMinimum": 0},
+    "status": {"enum": ["V", "NV", "pending"]},
+    "hex": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+    "range": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}},
+    "fillRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "fill", "basis"],
+      "properties": {
+        "from": {"type": "integer", "minimum": 1950, "maximum": 2100},
+        "to": {"type": "integer", "minimum": 1950, "maximum": 2100},
+        "fill": {"$ref": "#/definitions/share"},
+        "basis": {"type": "string", "minLength": 3}
+      }
+    }
+  },
+  "properties": {
+    "$comment": {"type": "string"},
+    "seating": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "seatPitchM", "rowPitchM", "firstRowM", "maxFigures", "chunkM"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "status": {"$ref": "#/definitions/status"},
+        "seatPitchM": {"type": "number", "minimum": 0.35, "maximum": 1},
+        "rowPitchM": {"type": "number", "minimum": 0.5, "maximum": 1.5},
+        "firstRowM": {"type": "number", "minimum": 0, "maximum": 2},
+        "maxFigures": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["low", "medium", "high"],
+          "properties": {"low": {"type": "integer", "minimum": 0}, "medium": {"type": "integer", "minimum": 0}, "high": {"type": "integer", "minimum": 0}}
+        },
+        "chunkM": {"type": "number", "minimum": 8, "maximum": 400}
+      }
+    },
+    "figure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "cardM", "tiltDeg"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "status": {"$ref": "#/definitions/status"},
+        "cardM": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0.3, "maximum": 3}},
+        "tiltDeg": {"type": "number", "minimum": 0, "maximum": 45}
+      }
+    },
+    "lod": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "figuresM", "stripM", "stripLiftM"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "status": {"$ref": "#/definitions/status"},
+        "figuresM": {"$ref": "#/definitions/positive"},
+        "stripM": {"$ref": "#/definitions/positive"},
+        "stripLiftM": {"type": "number", "minimum": 0, "maximum": 2}
+      }
+    },
+    "density": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "default", "sessionShare", "circuits", "years"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "status": {"$ref": "#/definitions/status"},
+        "default": {"$ref": "#/definitions/share"},
+        "sessionShare": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["practice", "qualifying", "sprint", "race"],
+          "properties": {"practice": {"$ref": "#/definitions/share"}, "qualifying": {"$ref": "#/definitions/share"}, "sprint": {"$ref": "#/definitions/share"}, "race": {"$ref": "#/definitions/share"}}
+        },
+        "circuits": {
+          "type": "object",
+          "propertyNames": {"pattern": "^[a-z0-9-]+$"},
+          "additionalProperties": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/fillRow"}}
+        },
+        "years": {
+          "type": "object",
+          "propertyNames": {"pattern": "^[0-9]{4}$"},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "$comment": {"type": "string"},
+              "default": {"$ref": "#/definitions/share"},
+              "circuits": {"type": "object", "additionalProperties": {"$ref": "#/definitions/share"}}
+            }
+          }
+        }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "neutralShare", "neutral", "teamFanWeight", "homeTeams", "homeTeamBoost", "homeDriverBoost", "flagShare", "homeFlagShare", "skin", "hair", "trousers"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "status": {"$ref": "#/definitions/status"},
+        "neutralShare": {"type": "number", "minimum": 0, "exclusiveMaximum": 1},
+        "neutral": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/hex"}},
+        "teamFanWeight": {"type": "object", "additionalProperties": {"$ref": "#/definitions/positive"}},
+        "homeTeams": {"type": "object", "propertyNames": {"pattern": "^[a-z]{2}$"}, "additionalProperties": {"type": "array", "items": {"type": "string"}}},
+        "homeTeamBoost": {"type": "number", "minimum": 1},
+        "homeDriverBoost": {"type": "number", "minimum": 1},
+        "flagShare": {"$ref": "#/definitions/share"},
+        "homeFlagShare": {"$ref": "#/definitions/share"},
+        "skin": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/hex"}},
+        "hair": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/hex"}},
+        "trousers": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/hex"}}
+      }
+    },
+    "flags": {
+      "type": "object",
+      "properties": {"$comment": {"type": "string"}},
+      "propertyNames": {"pattern": "^([a-z]{2}|\\$comment)$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dir", "colours"],
+        "properties": {"dir": {"enum": ["h", "v"]}, "colours": {"type": "array", "minItems": 2, "maxItems": 8, "items": {"$ref": "#/definitions/hex"}}}
+      }
+    },
+    "animation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "swayHz", "swayM", "standAt", "armsAt", "bounceHz", "bounceM", "flagWaveHz"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "status": {"$ref": "#/definitions/status"},
+        "swayHz": {"$ref": "#/definitions/range"},
+        "swayM": {"type": "number", "minimum": 0, "maximum": 0.3},
+        "standAt": {"$ref": "#/definitions/range"},
+        "armsAt": {"$ref": "#/definitions/range"},
+        "bounceHz": {"$ref": "#/definitions/positive"},
+        "bounceM": {"type": "number", "minimum": 0, "maximum": 0.3},
+        "flagWaveHz": {"$ref": "#/definitions/positive"}
+      }
+    },
+    "excitement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "base", "swell", "global", "nearM", "farShare", "homeBoost", "attackSec", "decaySec", "holdSec", "maxSwells", "skipSec"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "status": {"$ref": "#/definitions/status"},
+        "base": {"$ref": "#/definitions/share"},
+        "swell": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pass", "contact", "lead", "start", "finish", "lastLap"],
+          "properties": {"pass": {"$ref": "#/definitions/share"}, "contact": {"$ref": "#/definitions/share"}, "lead": {"$ref": "#/definitions/share"}, "start": {"$ref": "#/definitions/share"}, "finish": {"$ref": "#/definitions/share"}, "lastLap": {"$ref": "#/definitions/share"}}
+        },
+        "global": {"type": "array", "items": {"enum": ["pass", "contact", "lead", "start", "finish", "lastLap"]}},
+        "nearM": {"$ref": "#/definitions/positive"},
+        "farShare": {"$ref": "#/definitions/share"},
+        "homeBoost": {"type": "number", "minimum": 1, "maximum": 4},
+        "attackSec": {"$ref": "#/definitions/positive"},
+        "decaySec": {"$ref": "#/definitions/positive"},
+        "holdSec": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}},
+        "maxSwells": {"type": "integer", "minimum": 1, "maximum": 256},
+        "skipSec": {"$ref": "#/definitions/positive"}
+      }
+    },
+    "afterFlag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "cheerSec", "leaveFromSec", "leaveFullSec", "maxLeaveShare"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "status": {"$ref": "#/definitions/status"},
+        "cheerSec": {"type": "number", "minimum": 0},
+        "leaveFromSec": {"type": "number", "minimum": 0},
+        "leaveFullSec": {"$ref": "#/definitions/positive"},
+        "maxLeaveShare": {"$ref": "#/definitions/share"}
+      }
+    },
+    "procedural": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "main", "corner", "slowCorners", "rowPitchM", "riserM", "seatColours"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "status": {"$ref": "#/definitions/status"},
+        "main": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fromShare", "toShare", "setbackM", "rows", "roof"],
+          "properties": {"fromShare": {"$ref": "#/definitions/share"}, "toShare": {"$ref": "#/definitions/share"}, "setbackM": {"$ref": "#/definitions/positive"}, "rows": {"type": "integer", "minimum": 1, "maximum": 80}, "roof": {"type": "boolean"}}
+        },
+        "corner": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["spanShare", "setbackM", "rows", "roof"],
+          "properties": {"spanShare": {"$ref": "#/definitions/share"}, "setbackM": {"$ref": "#/definitions/positive"}, "rows": {"type": "integer", "minimum": 1, "maximum": 80}, "roof": {"type": "boolean"}}
+        },
+        "slowCorners": {"type": "integer", "minimum": 0, "maximum": 12},
+        "rowPitchM": {"$ref": "#/definitions/positive"},
+        "riserM": {"$ref": "#/definitions/positive"},
+        "seatColours": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/hex"}}
+      }
+    }
+  }
+}

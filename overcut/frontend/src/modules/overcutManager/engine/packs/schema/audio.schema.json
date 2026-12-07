@@ -734,7 +734,34 @@
             "attackSec": {"$ref": "#/definitions/positive"},
             "decaySec": {"$ref": "#/definitions/positive"},
             "nearbyMetres": {"$ref": "#/definitions/positive"},
-            "decorrelateSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 2}
+            "decorrelateSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 2},
+            "stands": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "voices", "bedShare", "refDistanceM", "rolloff", "maxDistanceM", "refSeats", "seatsExponent", "gain", "murmur", "cheer", "homeLouder", "duck", "smoothingSec", "clap", "whistle", "airHorn", "burst", "maxShotsPerFrame"],
+              "properties": {
+                "$comment": {"type": "string"},
+                "status": {"enum": ["V", "NV", "pending"]},
+                "voices": {"type": "integer", "minimum": 1, "maximum": 8},
+                "bedShare": {"$ref": "#/definitions/share"},
+                "refDistanceM": {"$ref": "#/definitions/positive"},
+                "rolloff": {"$ref": "#/definitions/positive"},
+                "maxDistanceM": {"$ref": "#/definitions/positive"},
+                "refSeats": {"$ref": "#/definitions/positive"},
+                "seatsExponent": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+                "gain": {"$ref": "#/definitions/share"},
+                "murmur": {"type": "object", "additionalProperties": false, "required": ["bandHz", "q", "level"], "properties": {"bandHz": {"$ref": "#/definitions/positive"}, "q": {"$ref": "#/definitions/positive"}, "level": {"$ref": "#/definitions/share"}}},
+                "cheer": {"type": "object", "additionalProperties": false, "required": ["bandHz", "q", "level", "roarHz", "roarDepth"], "properties": {"bandHz": {"$ref": "#/definitions/positive"}, "q": {"$ref": "#/definitions/positive"}, "level": {"$ref": "#/definitions/share"}, "roarHz": {"$ref": "#/definitions/positive"}, "roarDepth": {"$ref": "#/definitions/share"}}},
+                "homeLouder": {"type": "number", "minimum": 1, "maximum": 3},
+                "duck": {"type": "object", "additionalProperties": false, "required": ["depth", "fullGain"], "properties": {"depth": {"$ref": "#/definitions/share"}, "fullGain": {"$ref": "#/definitions/positive"}}},
+                "smoothingSec": {"$ref": "#/definitions/positive"},
+                "clap": {"type": "object", "additionalProperties": false, "required": ["from", "ratePerSec", "durationSec", "highpassHz", "gain"], "properties": {"from": {"$ref": "#/definitions/share"}, "ratePerSec": {"$ref": "#/definitions/positive"}, "durationSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.1}, "highpassHz": {"$ref": "#/definitions/positive"}, "gain": {"$ref": "#/definitions/share"}}},
+                "whistle": {"type": "object", "additionalProperties": false, "required": ["from", "ratePerSec", "hz", "glide", "durationSec", "gain"], "properties": {"from": {"$ref": "#/definitions/share"}, "ratePerSec": {"$ref": "#/definitions/positive"}, "hz": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/definitions/positive"}}, "glide": {"$ref": "#/definitions/share"}, "durationSec": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/definitions/positive"}}, "gain": {"$ref": "#/definitions/share"}}},
+                "airHorn": {"type": "object", "additionalProperties": false, "required": ["fromYear", "from", "ratePerSec", "hz", "durationSec", "gain", "lowpassHz"], "properties": {"fromYear": {"type": "integer", "minimum": 1950, "maximum": 2100}, "from": {"$ref": "#/definitions/share"}, "ratePerSec": {"$ref": "#/definitions/positive"}, "hz": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/definitions/positive"}}, "durationSec": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/definitions/positive"}}, "gain": {"$ref": "#/definitions/share"}, "lowpassHz": {"$ref": "#/definitions/positive"}}},
+                "burst": {"type": "object", "additionalProperties": false, "required": ["rise"], "properties": {"rise": {"$ref": "#/definitions/share"}}},
+                "maxShotsPerFrame": {"type": "integer", "minimum": 0, "maximum": 32}
+              }
+            }
           }
         },
         "trackBed": {

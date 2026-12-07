@@ -1234,6 +1234,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
               weatherAhead={weatherAhead}
               spray={sprayById ? stageCars.map((item) => sprayById[item.car.id] ?? null) : null}
               cameraBus={audio.cameraBus}
+              // crowds (RF-3D-04): the GP's country (local drivers), the race log, the lights out and the last lap.
+              crowd={{ country: current.race?.country ?? null, session: "race", events: visibleEvents, lightsOut: Boolean(introDone.current) || startNow.phase === "out", lastLap: displayLap >= current.laps }}
             />
           </React.Suspense>
         ) : (

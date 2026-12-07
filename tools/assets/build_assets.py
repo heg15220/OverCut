@@ -1,7 +1,7 @@
 """Pipeline offline de assets de OverCut Manager (ADR-001, SRS 4.3, fase 2).
 
 Uso (desde la raíz del repo OverCut o desde tools/assets):
-  python tools/assets/build_assets.py [cars] [heroes] [circuits] [pitlane] [splines] [manifest] [steering] [cockpit] [helmets] [--only <id>] [--jobs 3] [--force] [--renders <carpeta>] [--review <carpeta>] [--keep-circuits] [--keep-cars] [--split-renders <carpeta>] [flaps [--dry] [--renders [carpeta]]]
+  python tools/assets/build_assets.py [cars] [heroes] [circuits] [pitlane] [splines] [manifest] [steering] [cockpit] [helmets] [crowd] [--only <id>] [--jobs 3] [--force] [--renders <carpeta>] [--review <carpeta>] [--keep-circuits] [--keep-cars] [--split-renders <carpeta>] [flaps [--dry] [--renders [carpeta]]]
   python tools/assets/build_assets.py --list-stages [etapas...]   lista las etapas que se ejecutarían, en orden, sin ejecutarlas
   python tools/assets/build_assets.py --help                      este texto
 
@@ -79,6 +79,13 @@ Etapas (orden de ejecución):
             Salidas de Blender en <caché>/crew/, GLB en public/manager-assets/crew/, data/pit-crew-assets.json y
             las poses medidas en data/balance/pit-crew.json. Solo con la etapa explícita; --force la repite;
             --review <carpeta> deja la figura de frente y de lado.
+
+  crowd     gradas de cada circuito GLB ya preparado por circuits (blender/extract_stands.py: superficies que suben
+            hacia fuera desde la pista, escalonadas, bajo techo o con detalle de color que no es hierba) ->
+            data/crowd-stands.json, de donde three/crowd pone el público (RF-3D-01, RF-3D-04, RNF-02). Solo con la
+            etapa explícita; --only <regex de splineId>; --force la repite. Salidas y cenitales de revisión en
+            <caché>/crowd/<id>.stands.{json,png,log}. Circuito nuevo: `python tools/assets/build_assets.py circuits
+            crowd --only <id>` (o solo `crowd --only <id>` si circuits ya lo preparó).
 
   manifest  escribe manager-assets.json (SRS 4.3) con licencia y autor sacados de cada GLB, el fichero
             compacto de splines que lee el motor y copia las splines completas junto a los GLB. Con
@@ -1934,6 +1941,81 @@ def _stage_crew(o):
     return stage_crew(o["force"], o["review"])
 
 
+# ------------------------------------------------------------------ crowd (público en las gradas)
+
+# Salidas de Blender en su subcarpeta de la caché (la principal desde un worktree, HUD-PIT §8.3 regla 2).
+CROWD = CACHE / "crowd"
+CROWD_DATA = ROOT / "overcut/frontend/src/modules/overcutManager/data/crowd-stands.json"
+CROWD_SLICE_M = 8.0   # m entre cortes en el fichero del visor (el extractor mide cada 4 m)
+
+
+def compact_stands(sid, data):
+    """Entrada de data/crowd-stands.json de un circuito: gradas con cortes cada CROWD_SLICE_M m en decímetros enteros
+    ([fx, fy, fz, bx, by, bz] glTF: frente = primera fila, fondo = última) y el perfil de alturas en decímetros."""
+    stands = []
+    for st in data.get("stands", []):
+        sl = st["slices"]
+        stride = max(1, int(round(CROWD_SLICE_M / max(1.0, (sl[1][0] - sl[0][0]) if len(sl) > 1 else CROWD_SLICE_M))))
+        picked = sl[::stride]
+        if picked[-1] is not sl[-1]:
+            picked.append(sl[-1])
+        flat = []
+        for row in picked:
+            flat += [int(round(v * 10)) for v in row[1:7]]
+        stands.append({"id": st["id"], "side": st["side"], "fromM": st["fromM"], "toM": st["toM"],
+                       "profileStepM": st["profileStepM"], "profile": [int(round(v * 10)) for v in st["profile"]],
+                       "slices": flat, "seats": st["seats"]})
+    return {"status": "detected" if stands else "none", "source": "extract_stands.py v%s" % data.get("version"),
+            "seats": sum(s["seats"] for s in stands), "stands": stands}
+
+
+def stage_crowd(only=None, force=False):
+    """Gradas de cada circuito GLB preparado (blender/extract_stands.py) -> data/crowd-stands.json (RF-3D-01,
+    RF-3D-04). Recorre los circuitos de assets.config.json que ya pasaron por la etapa circuits (GLB preparado,
+    spline alineada y anchos en la caché) y deja un cenital de revisión por circuito en <caché>/crowd/<id>.stands.png.
+    Un circuito sin gradas detectables queda con status "none": el visor pone gradas procedurales en su recta y sus
+    curvas lentas (three/crowd/proceduralStands.js)."""
+    CROWD.mkdir(parents=True, exist_ok=True)
+    failures = []
+    entries = {}
+    if CROWD_DATA.exists():
+        entries = json.loads(CROWD_DATA.read_text(encoding="utf-8")).get("circuits", {})
+    script = HERE / "blender" / "extract_stands.py"
+    for item in CONFIG["circuits"]:
+        sid = item["splineId"]
+        if only and not re.fullmatch(only, sid):
+            continue
+        prepared = OUT / "circuits" / f"{sid}.glb"
+        spline = CACHE / "splines" / f"{sid}.json"
+        widths = CACHE / "splines" / f"{sid}.widths.json"
+        if not (prepared.exists() and spline.exists() and widths.exists()):
+            log("gradas: sin GLB preparado o spline (etapa circuits)", sid)
+            continue
+        target = CROWD / f"{sid}.stands.json"
+        try:
+            if force or not newer(target, prepared, spline, widths, script):
+                log("gradas", sid)
+                blender("extract_stands.py", prepared, spline, widths, target, "--preview", CROWD / f"{sid}.stands.png",
+                        logfile=CROWD / f"{sid}.stands.log", strict=True)
+            entries[sid] = compact_stands(sid, json.loads(target.read_text(encoding="utf-8")))
+            log("gradas listo", sid, entries[sid]["status"], len(entries[sid]["stands"]), "gradas", entries[sid]["seats"], "asientos")
+        except Exception as error:
+            failures.append((sid, str(error)))
+            log("ERROR", sid, error)
+    out = {
+        "$comment": "GENERADO por tools/assets/build_assets.py crowd (blender/extract_stands.py) desde los GLB de circuito preparados: gradas detectadas por geometría (superficies que suben hacia fuera, escalonadas, bajo techo o con detalle de color que no es hierba). Por grada: side del sentido de carrera, fromM/toM metros de spline, slices = cortes cada 8 m [fx, fy, fz, bx, by, bz] en decímetros glTF (frente = primera fila, fondo = última), profile = altura de cada muestra de fondo (profileStepM m) sobre el frente, en decímetros. status none: sin gradas detectables; el visor usa gradas procedurales (three/crowd/proceduralStands.js). Revisión: <caché>/crowd/<splineId>.stands.png.",
+        "schemaVersion": 1,
+        "circuits": dict(sorted(entries.items())),
+    }
+    CROWD_DATA.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    log(f"gradas: {sum(1 for e in entries.values() if e['status'] == 'detected')}/{len(entries)} circuitos con gradas")
+    return failures
+
+
+def _stage_crowd(o):
+    return stage_crowd(o["only"], o["force"])
+
+
 def _stage_manifest(o):
     stage_manifest(o["only"], keep_circuits=o["keep_circuits"], keep_cars=o["keep_cars"])
     return []
@@ -1960,6 +2042,8 @@ STAGES = {
     "helmets": _stage_helmets,
     # HP-5: crew
     "crew": _stage_crew,
+    # crowds: público en las gradas
+    "crowd": _stage_crowd,
     "manifest": _stage_manifest,
     "splines": _stage_splines,
 }

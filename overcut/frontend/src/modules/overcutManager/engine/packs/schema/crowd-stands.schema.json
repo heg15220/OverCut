@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "data/crowd-stands.json (crowds; RF-3D-01, RF-3D-04): GENERADO por tools/assets/build_assets.py crowd (blender/extract_stands.py) desde los GLB de circuito preparados. Lo lee three/crowd/stands.js (standsFromEntry).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "circuits"],
+  "properties": {
+    "$comment": {"type": "string"},
+    "schemaVersion": {"const": 1},
+    "circuits": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z0-9-]+-[0-9]+$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "source", "seats", "stands"],
+        "properties": {
+          "status": {"enum": ["detected", "none"]},
+          "source": {"type": "string", "pattern": "^extract_stands\\.py v[0-9]+$"},
+          "seats": {"type": "integer", "minimum": 0},
+          "stands": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "side", "fromM", "toM", "profileStepM", "profile", "slices", "seats"],
+              "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "side": {"enum": ["left", "right"]},
+                "fromM": {"type": "number", "minimum": 0},
+                "toM": {"type": "number", "minimum": 0},
+                "profileStepM": {"type": "number", "exclusiveMinimum": 0, "maximum": 2},
+                "profile": {"type": "array", "minItems": 2, "items": {"type": "integer"}},
+                "slices": {"type": "array", "minItems": 12, "items": {"type": "integer"}},
+                "seats": {"type": "integer", "minimum": 0}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

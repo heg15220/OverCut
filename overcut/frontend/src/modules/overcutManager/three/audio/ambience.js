@@ -11,7 +11,10 @@
  * all through the wheels stage. AUD-C5 (§2.9): the rain split into `drops` (what falls: pink-tilted noise
  * of 1-8 kHz with seeded grains, low-passed on board under the halo) and `spray` (the water each car
  * throws, in its own voice). Synthesised from one shared noise
- * buffer, no recordings. Numbers in data/balance/audio.json `ambience` (RNF-07); the
+ * buffer, no recordings. crowds (RF-3D-04): with the 3D view's stands (three/crowd/registry.js) the crowd also
+ * sounds from the nearest stands, each on its own panner with claps, whistles and air horns
+ * (three/crowd/crowdSound.js, ambience.crowd.stands), the stereo bed staying under them as the far crowd.
+ * Numbers in data/balance/audio.json `ambience` (RNF-07); the
  * envelopes and curves are pure and tested (audio.test.js).
  */
 
@@ -19,6 +22,7 @@ import audioData from "../../data/balance/audio.json";
 import weatherData from "../../data/balance/race-weather.json";
 import { sprayLevelOf } from "../../engine/weather";
 import { distanceGain } from "./mixer";
+import { createStandVoices } from "../crowd/crowdSound";
 
 const AMB = audioData.ambience;
 const clamp = (value, lo, hi) => Math.min(hi, Math.max(lo, value));
@@ -719,6 +723,8 @@ export const createAmbience = (ctx, bus, noise, engineBus = bus) => {
         return [high, low || biquad("lowpass", TRACK.lowpassHz, 0.5)];
       }, TRACK.decorrelateSec)
     : null;
+  // crowds: the voices of the nearest stands, on their own panners (crowdSound.js).
+  const standVoices = AMB.crowd.stands ? createStandVoices(ctx, bus, noise) : null;
   // A slow LFO keeps the crowd breathing.
   const lfo = ctx.createOscillator();
   lfo.frequency.value = AMB.crowd.lfoHz;
@@ -1010,7 +1016,8 @@ export const createAmbience = (ctx, bus, noise, engineBus = bus) => {
 
   return {
     /**
-     * `frame`: { time, crowd (0..1), crowdShare, wind {gain, hz}, rain, guns (0..1) } and,
+     * `frame`: { time, crowd (0..1), crowdShare, wind {gain, hz}, rain, guns (0..1) } and, crowds, stands
+     * { voices: [{ x, y, z, murmur, cheer }], shots } (three/crowd/crowdSound.js; absent, the stands are silent), and,
      * optional, bed { level, hz } (the field bed), kerb { gain, hz } (the rumble) and
      * trackBed (the stereo track bed's level, trackBedOf; absent, silent). AUD-C5: `drops`
      * { gain, lowpassHz, grains[] } in place of `rain` (a bare `rain` is the drops' gain).
@@ -1025,6 +1032,12 @@ export const createAmbience = (ctx, bus, noise, engineBus = bus) => {
       set(kerbOsc.frequency, kerb.hz, at, 0.05);
       const level = frame.crowd * frame.crowdShare;
       set(crowd.gain.gain, level, at, 0.15);
+      // crowds: the stands' voices (levels already at the camera's crowd share) and this frame's one-shots.
+      if (standVoices) {
+        const stands = frame.stands || null;
+        standVoices.update({ time: at, voices: stands ? stands.voices : [] });
+        if (stands && stands.shots) stands.shots.forEach((shot) => standVoices.shot(shot, at));
+      }
       set(lfoDepth.gain, level * AMB.crowd.lfoDepth, at, 0.3);
       if (trackBed) set(trackBed.gain.gain, Number.isFinite(frame.trackBed) ? frame.trackBed : 0, at, 0.3);
       set(wind.gain.gain, frame.wind.gain, at);
@@ -1047,6 +1060,7 @@ export const createAmbience = (ctx, bus, noise, engineBus = bus) => {
       return pitLive.filter((live) => live.end > time).length;
     },
     stop() {
+      if (standVoices) standVoices.stop();
       [...crowd.sources, ...(trackBed ? trackBed.sources : []), wind.src, rain.src, guns.src, lfo, rattle, bedSrc, kerbOsc].forEach((node) => {
         try {
           node.stop();

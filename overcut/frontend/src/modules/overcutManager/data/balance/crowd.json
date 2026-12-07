@@ -1,0 +1,235 @@
+{
+  "$comment": "Público en las gradas (RF-3D-01, RF-3D-02, RF-3D-04, RNF-02, RNF-07, SRS §6). Lo leen three/crowd/* (figuras, animación, densidad) y three/audio (sonido por grada, con audio.json ambience.crowd). Las gradas de los circuitos GLB salen de data/crowd-stands.json (tools/assets/build_assets.py crowd); las de los procedurales y los GLB sin gradas detectables, de `procedural`. Esquema: engine/packs/schema/crowd.schema.json. Diseño propio; ninguna figura, textura ni sonido de terceros.",
+  "seating": {
+    "$comment": "Paso de asiento y de fila de una grada de circuito (asiento de grada ~0,45-0,5 m de ancho, fila de 0,75-0,85 m: normas de recintos deportivos; conf. V). firstRowM: fondo de la primera fila desde el frente. maxFigures: techo de figuras por calidad (memoria: ~50 bytes por figura; solo se dibujan los trozos a menos de lod.figuresM, RNF-02: 22 coches a >= 50 fps en LOD medio); si las gradas tienen más asientos ocupados, se aclaran por igual (cada figura cuenta por varias). chunkM: largo de los trozos de grada que se encienden o apagan por distancia.",
+    "status": "V",
+    "seatPitchM": 0.5,
+    "rowPitchM": 0.8,
+    "firstRowM": 0.4,
+    "maxFigures": { "low": 16000, "medium": 50000, "high": 100000 },
+    "chunkM": 48
+  },
+  "figure": {
+    "$comment": "Tarjeta de cada figura (ancho, alto en metros; el atlas de three/crowd/atlas.js dibuja en ella un adulto con proporciones reales: sentado ~1,3 m del peldaño a la coronilla, de pie ~1,75 m; conf. V). Las tarjetas miran a la pista (no a la cámara); tiltDeg las echa atrás para que se vean desde el helicóptero.",
+    "status": "V",
+    "cardM": [1, 2],
+    "tiltDeg": 12
+  },
+  "lod": {
+    "$comment": "Por trozo de grada, según la distancia de la cámara a su centro: figuras más cerca de figuresM, tira de textura (el público de lejos) más allá de stripM; entre las dos, solapadas. Cero reservas por fotograma: solo se encienden o apagan mallas ya hechas. NV, diseño propio (medido a ojo para que una figura de 1,3 m no baje de ~3 px a 1080p con 50° de campo).",
+    "status": "NV",
+    "figuresM": 340,
+    "stripM": 300,
+    "stripLiftM": 0.55
+  },
+  "density": {
+    "$comment": "Ocupación del día de carrera (asistencia / aforo de gradas, 0-1) por circuito y época. Cifras aproximadas de asistencia publicadas por los promotores y la prensa (fin de semana y día de carrera), sin verificar contra una fuente primaria: status NV; basis dice de dónde sale cada una. default para circuitos sin fila. sessionShare: libres y clasificación llenan menos que la carrera. years: años con público restringido o sin público (2020-2021, pandemia; SRS §6: nada fuera de su era).",
+    "status": "NV",
+    "default": 0.75,
+    "sessionShare": { "practice": 0.35, "qualifying": 0.7, "sprint": 0.8, "race": 1 },
+    "circuits": {
+      "silverstone": [{ "from": 1950, "to": 2026, "fill": 0.95, "basis": "agotado casi todos los años; 2019 351.000 y 2023 480.000 de fin de semana" }],
+      "monza": [{ "from": 1950, "to": 2026, "fill": 0.95, "basis": "tifosi; 2019 ~200.000, 2023 ~300.000 de fin de semana" }],
+      "interlagos": [{ "from": 1973, "to": 2026, "fill": 0.92, "basis": "2023 267.000 de fin de semana" }],
+      "spa-francorchamps": [
+        { "from": 1950, "to": 2004, "fill": 0.8, "basis": "~90.000 el día de carrera en los 90" },
+        { "from": 2005, "to": 2016, "fill": 0.65, "basis": "~70.000 el día de carrera en los años de crisis del circuito" },
+        { "from": 2017, "to": 2026, "fill": 0.9, "basis": "efecto Verstappen; 2023 ~380.000 de fin de semana" }
+      ],
+      "melbourne": [{ "from": 1996, "to": 2026, "fill": 0.9, "basis": "2023 444.000 de fin de semana" }],
+      "austin": [{ "from": 2012, "to": 2026, "fill": 0.9, "basis": "2022 440.000 de fin de semana" }],
+      "montreal": [{ "from": 1978, "to": 2026, "fill": 0.9, "basis": "~300.000-340.000 de fin de semana" }],
+      "mexico-city": [{ "from": 1963, "to": 2026, "fill": 0.95, "basis": "2019 345.000 de fin de semana" }],
+      "suzuka": [
+        { "from": 1987, "to": 2006, "fill": 0.95, "basis": "agotado en la era Senna-Schumacher (~150.000 el domingo)" },
+        { "from": 2009, "to": 2019, "fill": 0.75, "basis": "2019 ~122.000 el domingo" },
+        { "from": 2022, "to": 2026, "fill": 0.9, "basis": "2023 222.000 de fin de semana" }
+      ],
+      "fuji": [
+        { "from": 1976, "to": 1977, "fill": 0.7, "basis": "~70.000 en 1976" },
+        { "from": 2007, "to": 2008, "fill": 0.85, "basis": "~140.000 el domingo de 2007" }
+      ],
+      "hungaroring": [{ "from": 1986, "to": 2026, "fill": 0.8, "basis": "~200.000 en 1986; 2023 290.000 de fin de semana" }],
+      "catalunya": [
+        { "from": 1991, "to": 2006, "fill": 0.85, "basis": "efecto Alonso desde 2005" },
+        { "from": 2007, "to": 2013, "fill": 0.8, "basis": "~95.000 el domingo de 2007-2012" },
+        { "from": 2014, "to": 2026, "fill": 0.7, "basis": "~100.000 de domingo en 2023, menos en 2015-2019" }
+      ],
+      "zandvoort": [
+        { "from": 1952, "to": 1985, "fill": 0.8, "basis": "~70.000-80.000 en los 70 y 80" },
+        { "from": 2021, "to": 2026, "fill": 0.98, "basis": "agotado (2023 305.000 de fin de semana)" }
+      ],
+      "spielberg": [
+        { "from": 1970, "to": 2003, "fill": 0.75, "basis": "A1-Ring ~70.000 el domingo" },
+        { "from": 2014, "to": 2026, "fill": 0.9, "basis": "2023 304.000 de fin de semana" }
+      ],
+      "imola": [
+        { "from": 1980, "to": 2006, "fill": 0.9, "basis": "tifosi; ~100.000 el domingo" },
+        { "from": 2020, "to": 2026, "fill": 0.85, "basis": "2022 ~130.000 de fin de semana" }
+      ],
+      "hockenheimring": [
+        { "from": 1970, "to": 1999, "fill": 0.85, "basis": "~80.000-100.000 en el estadio y el bosque" },
+        { "from": 2000, "to": 2006, "fill": 0.95, "basis": "era Schumacher: agotado" },
+        { "from": 2008, "to": 2019, "fill": 0.6, "basis": "2019 ~61.000 el domingo" }
+      ],
+      "nurburgring": [
+        { "from": 1984, "to": 1985, "fill": 0.6, "basis": "~50.000-60.000" },
+        { "from": 1995, "to": 2006, "fill": 0.92, "basis": "era Schumacher: ~140.000 el domingo" },
+        { "from": 2007, "to": 2013, "fill": 0.6, "basis": "2013 ~55.000 el domingo" },
+        { "from": 2020, "to": 2020, "fill": 0.15, "basis": "GP de Eifel 2020: 20.000 por día con restricciones" }
+      ],
+      "monaco": [{ "from": 1950, "to": 2026, "fill": 0.92, "basis": "gradas (~37.000 plazas) agotadas" }],
+      "bahrain": [{ "from": 2004, "to": 2026, "fill": 0.6, "basis": "~30.000-40.000 el domingo de los primeros años; 2023 ~100.000 de fin de semana" }],
+      "yas-marina": [{ "from": 2009, "to": 2026, "fill": 0.75, "basis": "2023 ~170.000 de fin de semana" }],
+      "sepang": [
+        { "from": 1999, "to": 2010, "fill": 0.7, "basis": "~110.000-120.000 de fin de semana" },
+        { "from": 2011, "to": 2017, "fill": 0.45, "basis": "caída hasta ~45.000 el domingo de 2017" }
+      ],
+      "shanghai": [
+        { "from": 2004, "to": 2006, "fill": 0.75, "basis": "~150.000 de fin de semana en 2004" },
+        { "from": 2007, "to": 2019, "fill": 0.55, "basis": "gradas a medias en la recta de atrás" },
+        { "from": 2024, "to": 2026, "fill": 0.85, "basis": "2024 ~200.000 de fin de semana (efecto Zhou)" }
+      ],
+      "istanbul": [
+        { "from": 2005, "to": 2011, "fill": 0.35, "basis": "~35.000-60.000 el domingo para ~130.000 plazas" }
+      ],
+      "yeongam": [{ "from": 2010, "to": 2013, "fill": 0.35, "basis": "~80.000 de fin de semana declarados; gradas a medias" }],
+      "valencia": [{ "from": 2008, "to": 2012, "fill": 0.6, "basis": "~100.000 de fin de semana en 2008, menos después" }],
+      "marina-bay": [{ "from": 2008, "to": 2026, "fill": 0.85, "basis": "2023 ~264.000 de fin de semana" }],
+      "jeddah": [{ "from": 2021, "to": 2026, "fill": 0.6, "basis": "~140.000 de fin de semana" }],
+      "indianapolis": [{ "from": 2000, "to": 2007, "fill": 0.5, "basis": "~225.000 el domingo de 2000 en un óvalo de ~250.000 plazas, después ~100.000" }],
+      "zolder": [{ "from": 1973, "to": 1984, "fill": 0.7, "basis": "~60.000-70.000" }],
+      "magny-cours": [{ "from": 1991, "to": 2008, "fill": 0.6, "basis": "~70.000 el domingo" }],
+      "paul-ricard": [
+        { "from": 1971, "to": 1990, "fill": 0.6, "basis": "~50.000-60.000" },
+        { "from": 2018, "to": 2022, "fill": 0.7, "basis": "~150.000 de fin de semana" }
+      ],
+      "jerez": [{ "from": 1986, "to": 1997, "fill": 0.5, "basis": "~30.000-50.000; 1997 más (final del campeonato)" }],
+      "brands-hatch": [{ "from": 1964, "to": 1986, "fill": 0.85, "basis": "~100.000 en los 80" }],
+      "baku": [{ "from": 2016, "to": 2026, "fill": 0.6, "basis": "~70.000-90.000 de fin de semana" }],
+      "miami": [{ "from": 2022, "to": 2026, "fill": 0.85, "basis": "~240.000-270.000 de fin de semana" }],
+      "las-vegas": [{ "from": 2023, "to": 2026, "fill": 0.75, "basis": "~315.000 de fin de semana en 2023" }],
+      "lusail": [{ "from": 2021, "to": 2026, "fill": 0.6, "basis": "~140.000 de fin de semana en 2023" }],
+      "sirius": [{ "from": 2014, "to": 2021, "fill": 0.5, "basis": "~55.000-65.000 el domingo" }],
+      "adelaide": [{ "from": 1985, "to": 1995, "fill": 0.95, "basis": "~200.000 el domingo de 1995" }],
+      "estoril": [{ "from": 1984, "to": 1996, "fill": 0.75, "basis": "~70.000-80.000" }],
+      "kyalami": [{ "from": 1967, "to": 1993, "fill": 0.75, "basis": "~70.000-90.000" }],
+      "jacarepagua": [{ "from": 1978, "to": 1989, "fill": 0.8, "basis": "~70.000-90.000" }],
+      "buenos-aires": [{ "from": 1953, "to": 1998, "fill": 0.85, "basis": "~80.000-100.000" }]
+    },
+    "years": {
+      "2020": {
+        "$comment": "Pandemia: la mayoría de los GP a puerta cerrada; Mugello 2.880, Sochi ~30.000, Portimão ~27.500 y Nürburgring 20.000 por día.",
+        "default": 0,
+        "circuits": { "mugello": 0.03, "sirius": 0.3, "portimao": 0.25, "nurburgring": 0.15 }
+      },
+      "2021": {
+        "$comment": "Aforos restringidos al principio del año (Baréin, Imola, Portimão y Bakú sin público o casi); desde el verano casi llenos.",
+        "circuits": { "bahrain": 0.05, "imola": 0, "portimao": 0.05, "catalunya": 0.1, "monaco": 0.4, "baku": 0, "paul-ricard": 0.3, "sirius": 0.4 }
+      }
+    }
+  },
+  "palette": {
+    "$comment": "Ropa del público (NV, diseño propio). neutralShare: cuota que viste ropa de calle (los colores de neutral); el resto, colores de equipo con peso 1 cada uno, por teamFanWeight (aficiones mayores fuera de su país) y por homeTeamBoost / homeDriverBoost en el GP de su país (país del GP = nacionalidad del piloto, o el país del equipo en homeTeams). flagShare: figuras con bandera (la del país del GP; con piloto local, también la de su país). skin, hair, trousers: tonos por figura.",
+    "status": "NV",
+    "neutralShare": 0.55,
+    "neutral": ["#f2f2ee", "#1c1d22", "#3a4150", "#7b8794", "#2b4a7a", "#b33a3a", "#e8d9b8", "#4f6b3a", "#d97a2b", "#6b4a8a"],
+    "teamFanWeight": { "ferrari": 2.2, "mclaren": 1.3, "red-bull": 1.2, "mercedes": 1.2, "williams": 1.1 },
+    "homeTeams": { "it": ["ferrari"], "gb": ["mclaren", "williams"], "fr": ["ligier", "renault", "alpine"], "de": ["mercedes"], "ch": ["sauber"], "at": ["red-bull"] },
+    "homeTeamBoost": 4,
+    "homeDriverBoost": 5,
+    "flagShare": 0.035,
+    "homeFlagShare": 0.08,
+    "skin": ["#f1c9a5", "#e0ac83", "#c68b62", "#a86e47", "#7a4b2f", "#5a3824"],
+    "hair": ["#1c1410", "#3b2a1c", "#6b4a2e", "#a07a4a", "#d8c08a", "#8c8c8c"],
+    "trousers": ["#1d2330", "#2e3a52", "#3b3b3b", "#5a5248", "#2a2a2e", "#c9c2b0"]
+  },
+  "flags": {
+    "$comment": "Banderas nacionales como franjas (colores oficiales aproximados; vertical o horizontal). Solo los países de los GP y de los pilotos con más afición; un país sin fila no lleva bandera.",
+    "it": { "dir": "v", "colours": ["#009246", "#f1f2f1", "#ce2b37"] },
+    "fr": { "dir": "v", "colours": ["#002395", "#f1f2f1", "#ed2939"] },
+    "be": { "dir": "v", "colours": ["#1b1b1b", "#fdda24", "#ef3340"] },
+    "ie": { "dir": "v", "colours": ["#169b62", "#f1f2f1", "#ff883e"] },
+    "mx": { "dir": "v", "colours": ["#006847", "#f1f2f1", "#ce1126"] },
+    "de": { "dir": "h", "colours": ["#1b1b1b", "#dd0000", "#ffce00"] },
+    "nl": { "dir": "h", "colours": ["#ae1c28", "#f1f2f1", "#21468b"] },
+    "at": { "dir": "h", "colours": ["#ed2939", "#f1f2f1", "#ed2939"] },
+    "hu": { "dir": "h", "colours": ["#ce2939", "#f1f2f1", "#477050"] },
+    "es": { "dir": "h", "colours": ["#aa151b", "#f1bf00", "#f1bf00", "#aa151b"] },
+    "ru": { "dir": "h", "colours": ["#f1f2f1", "#0039a6", "#d52b1e"] },
+    "mc": { "dir": "h", "colours": ["#ce1126", "#f1f2f1"] },
+    "pl": { "dir": "h", "colours": ["#f1f2f1", "#dc143c"] },
+    "fi": { "dir": "h", "colours": ["#f1f2f1", "#003580", "#f1f2f1"] },
+    "gb": { "dir": "h", "colours": ["#012169", "#c8102e", "#f1f2f1", "#c8102e", "#012169"] },
+    "br": { "dir": "h", "colours": ["#009c3b", "#ffdf00", "#002776", "#ffdf00", "#009c3b"] },
+    "jp": { "dir": "h", "colours": ["#f1f2f1", "#bc002d", "#f1f2f1"] },
+    "au": { "dir": "h", "colours": ["#012169", "#012169", "#f1f2f1"] },
+    "ca": { "dir": "v", "colours": ["#d80621", "#f1f2f1", "#d80621"] },
+    "us": { "dir": "h", "colours": ["#b22234", "#f1f2f1", "#3c3b6e", "#f1f2f1", "#b22234"] },
+    "ar": { "dir": "h", "colours": ["#74acdf", "#f1f2f1", "#74acdf"] },
+    "pt": { "dir": "v", "colours": ["#006600", "#ff0000", "#ff0000"] },
+    "ch": { "dir": "h", "colours": ["#d52b1e", "#f1f2f1", "#d52b1e"] },
+    "se": { "dir": "h", "colours": ["#006aa7", "#fecc00", "#006aa7"] },
+    "dk": { "dir": "h", "colours": ["#c8102e", "#f1f2f1", "#c8102e"] },
+    "cn": { "dir": "h", "colours": ["#ee1c25", "#ee1c25", "#ffff00"] },
+    "my": { "dir": "h", "colours": ["#cc0001", "#f1f2f1", "#010066"] },
+    "sg": { "dir": "h", "colours": ["#ef3340", "#f1f2f1"] },
+    "ae": { "dir": "h", "colours": ["#00732f", "#f1f2f1", "#1b1b1b"] },
+    "bh": { "dir": "v", "colours": ["#f1f2f1", "#ce1126", "#ce1126"] },
+    "sa": { "dir": "h", "colours": ["#006c35", "#006c35", "#f1f2f1"] },
+    "tr": { "dir": "h", "colours": ["#e30a17", "#f1f2f1", "#e30a17"] },
+    "kr": { "dir": "h", "colours": ["#f1f2f1", "#cd2e3a", "#0047a0"] },
+    "in": { "dir": "h", "colours": ["#ff9933", "#f1f2f1", "#138808"] },
+    "az": { "dir": "h", "colours": ["#0092bc", "#e4002b", "#00af66"] },
+    "qa": { "dir": "v", "colours": ["#f1f2f1", "#8a1538", "#8a1538"] },
+    "nz": { "dir": "h", "colours": ["#012169", "#c8102e", "#012169"] },
+    "za": { "dir": "h", "colours": ["#de3831", "#007a4d", "#002395"] },
+    "co": { "dir": "h", "colours": ["#fcd116", "#003893", "#ce1126"] },
+    "ve": { "dir": "h", "colours": ["#ffcc00", "#00247d", "#cf142b"] },
+    "th": { "dir": "h", "colours": ["#a51931", "#f4f5f8", "#2d2a4a", "#f4f5f8", "#a51931"] }
+  },
+  "animation": {
+    "$comment": "Animación en el sombreador (cero trabajo por figura en la CPU): balanceo suave, ponerse de pie y levantar los brazos según la emoción de su grada, cada figura con sus propios umbrales (standAt / armsAt entre los dos valores) para que no se levanten todas a la vez; saltito al vitorear. NV, diseño propio.",
+    "status": "NV",
+    "swayHz": [0.18, 0.5],
+    "swayM": 0.035,
+    "standAt": [0.3, 0.85],
+    "armsAt": [0.55, 1],
+    "bounceHz": 2.1,
+    "bounceM": 0.05,
+    "flagWaveHz": 1.3
+  },
+  "excitement": {
+    "$comment": "Emoción por grada (0-1) en tiempo de carrera (se para en pausa; un salto la reinicia; a x16 dura 1/16 en tiempo real y nunca se acumula: cada aumento satura en 1 y como mucho maxSwells a la vez). base: el murmullo de siempre; swell: cuánto sube cada evento del registro de carrera (pass, lead, contact, flag = bandera a cuadros) o del reloj (start = apagado de semáforos, lastLap); los locales (pass, contact) solo a pleno en las gradas a menos de nearM del coche (farShare más lejos); homeBoost multiplica lo que hace el piloto local. NV, diseño propio.",
+    "status": "NV",
+    "base": 0.08,
+    "swell": { "pass": 0.6, "contact": 0.7, "lead": 0.75, "start": 1, "finish": 1, "lastLap": 0.45 },
+    "global": ["lead", "start", "finish", "lastLap"],
+    "nearM": 260,
+    "farShare": 0.15,
+    "homeBoost": 1.5,
+    "attackSec": 0.5,
+    "decaySec": 7,
+    "holdSec": { "start": 4, "finish": 25 },
+    "maxSwells": 24,
+    "skipSec": 3
+  },
+  "afterFlag": {
+    "$comment": "Tras la bandera: la ovación dura cheerSec y después la grada se vacía poco a poco hasta maxLeaveShare a los leaveFullSec (tiempo de carrera). NV.",
+    "status": "NV",
+    "cheerSec": 90,
+    "leaveFromSec": 60,
+    "leaveFullSec": 900,
+    "maxLeaveShare": 0.4
+  },
+  "procedural": {
+    "$comment": "Gradas de los circuitos sin malla (trazado procedural) y de los GLB sin gradas detectables: la tribuna principal en la recta de meta (shares de vuelta antes de la línea, al otro lado del pit) y una grada por fuera de las slowCorners curvas más lentas. Peldaños de rowPitchM x riserM. NV, diseño propio.",
+    "status": "NV",
+    "main": { "fromShare": 0.93, "toShare": 0.995, "setbackM": 20.5, "rows": 14, "roof": true },
+    "corner": { "spanShare": 0.012, "setbackM": 34, "rows": 9, "roof": false },
+    "slowCorners": 3,
+    "rowPitchM": 0.8,
+    "riserM": 0.42,
+    "seatColours": ["#2f5fa8", "#b8bcc2", "#c43c3c"]
+  }
+}

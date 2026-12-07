@@ -485,6 +485,38 @@ en `public/manager-assets/crew/`. Presupuestos (`crew.figure.budgetBytes`, `crew
 ≤ 300 KB en lod0 (medido 07/12/2026: 72 KB lod0, 39 KB lod1), herramientas ≤ 60 KB (3-11 KB). `--review` deja la figura
 de frente y de lado. Sin estos GLB la vista usa las cápsulas (RF-3D-02). No se suben releases sin permiso del usuario.
 
+## Público en las gradas (etapa `crowd`, `blender/extract_stands.py`)
+
+RF-3D-01, RF-3D-04, RNF-02, RNF-03. Saca de cada GLB de circuito ya preparado por `circuits` las gradas donde
+`three/crowd` sienta al público, y las escribe en `overcut/frontend/src/modules/overcutManager/data/crowd-stands.json`
+(versionado, esquema `engine/packs/schema/crowd-stands.schema.json`; el visor lo carga bajo demanda).
+
+```
+python tools/assets/build_assets.py crowd                       # todos los circuitos preparados
+python tools/assets/build_assets.py crowd --only "monza-7|spa.*" # solo esos (regex de splineId); --force los repite
+python tools/assets/build_assets.py circuits crowd --only <id>   # un circuito nuevo: prepararlo y sacar sus gradas
+```
+
+Desde un worktree, `OVERCUT_ASSETS_CACHE` apunta a la caché del checkout principal (lee `out/circuits/<id>.glb` y
+`splines/<id>.json|.widths.json`) y las salidas van a su subcarpeta `crowd/`: `<id>.stands.json` (detalle con
+métricas por grada), `<id>.stands.png` (cenital de revisión: spline en rojo, cada grada en magenta con su primera fila
+en amarillo) y `<id>.stands.log`.
+
+Cómo se detecta una grada (por geometría; los materiales casi nunca dicen nada):
+
+1. Columnas verticales a los dos lados de la pista cada 4 m de spline y cada 0,5 m desde el borde pintado hasta 150 m;
+   cada columna atraviesa la malla (BVH) y guarda todas sus superficies.
+2. Asiento = la superficie más baja por encima de la pista que mira arriba y tiene sitio encima (bajo un techo, el
+   techo no cuenta); si hay varias, el suelo de la columna (aunque suba en un talud) no.
+3. Por corte, un tramo es grada si sube hacia fuera (fondo >= 3 m, subida >= 1,8 m, 11-52°, casi monótono) y es una
+   estructura: escalonado (huellas horizontales), bajo techo, con nombre de grada, o, si no, visto desde arriba no es
+   hierba y tiene detalle (asientos o público pintado; un render cenital sin luz, como `extract_kerbs.py`).
+4. Los cortes se unen a lo largo de la pista; una grada de menos de 4 cortes se descarta.
+
+Un circuito sin gradas detectables queda con `status: "none"` y el visor pone gradas procedurales en su recta y sus
+curvas lentas (`data/balance/crowd.json procedural`). Estado (2026-12-07, extract_stands.py v3): 38 de 39 circuitos preparados con gradas (paul-ricard-3 y brands-hatch-2 aún sin GLB preparado);
+Jeddah (`jeddah-1`, GLB de 2,7 MB sin gradas modeladas) usa las procedurales.
+
 ## Estado (2026-11-22)
 
 - Coches: 157 de 455 equipos en las 38 temporadas (completas 2010, 2012, 2013, 2014; sin modelos en 1995 y 1996; ver carCoverage.test.js). Casi todos tienen ruedas giratorias: para mallas

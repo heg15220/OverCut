@@ -97,6 +97,8 @@ import { hidesOwnHead } from "./assets/helmetPick";
 import { hasSeasonPack, loadSeasonPack } from "../engine/packs/seasonPacks";
 import { flapStep, targetOf } from "./aeroFlaps";
 import { buildHeightField, loadCircuitAsset } from "./assets/assetCircuit";
+import { createCrowd, proceduralStands, standSources } from "./crowd";
+import { clearCrowd, publishCrowd } from "./crowd/registry";
 import { pruneOldCaches } from "./assets/loader";
 import LOOK from "../data/balance/view-look.json";
 import { applySkyDome, circuitIdFor, createSkyDome, lookAt, lookContextFor, lookIsStale } from "./sky";
@@ -241,10 +243,10 @@ const buildSafetyCar = () => {
 
 const SC_VIEW = broadcast.scView;
 
-export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights, sc, safetyCar, teams, onPick, labels, clock, sample, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, grandPrixId = null, round = null }) {
+export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights, sc, safetyCar, teams, onPick, labels, clock, sample, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, grandPrixId = null, round = null, crowd = null }) {
   const mount = useRef(null);
   const props = useRef({});
-  props.current = { cars, focusId, mode, wet, lights, sc, safetyCar, onPick, clock, sample, year, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy };
+  props.current = { cars, focusId, mode, wet, lights, sc, safetyCar, onPick, clock, sample, year, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, crowd };
   const world = useRef(null);
 
   // Renderer, sky, sun and camera: once.
@@ -454,6 +456,29 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     state.pitRig = buildPitRig(circuit);
     state.pitSeq = null;
     state.pitBox = null;
+    // crowds (RF-3D-02, RF-3D-04): the public on the procedural stands now, on the GLB's own stands when it arrives.
+    const crowdContext = props.current.crowd || {};
+    const crowdNow = createCrowd({
+      circuit,
+      circuitId: state.circuitId,
+      year,
+      session: crowdContext.session ?? "race",
+      teams: teams || [],
+      cars: (props.current.cars || []).map((item) => item.car).filter(Boolean),
+      country: crowdContext.country ?? null,
+      quality: state.quality,
+      seed: props.current.seed ?? "crowd",
+    });
+    own(crowdNow.group, "crowd");
+    state.scene.add(crowdNow.group);
+    state.crowd = crowdNow;
+    const publish = () => {
+      const sources = standSources(crowdNow.stands);
+      state.crowdShared = { owner: state, sources, fill: crowdNow.stats.fill, levels: new Float32Array(sources.length), leave: 0, cheer: 0, homeCarIds: crowdNow.homeCarIds };
+      publishCrowd(state.crowdShared);
+    };
+    crowdNow.setStands(track.crowdStands || []);
+    publish();
     // The real circuit, when the pipeline calibrated one for this layout (RF-3D-01, RF-3D-03); the
     // procedural track stays on screen until it arrives, and if it never does (RF-3D-02).
     let disposed = false;
@@ -461,11 +486,16 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     const asset = circuit.splineId ? circuitAssetFor({ splineId: circuit.splineId }) : null;
     if (asset) {
       loadCircuitAsset(asset, state.renderer)
-        .then(({ scene, heightAt, spline }) => {
+        .then(({ scene, heightAt, spline, stands }) => {
           if (disposed) return null;
           assetScene = own(scene, "circuit");
           state.scene.add(scene);
           track.group.visible = false;
+          // crowds: the stands measured on this mesh (data/crowd-stands.json); none detected, the procedural ones
+          // on its road, drawn with their own steps (RF-3D-02).
+          const measured = stands && stands.length ? stands : null;
+          crowdNow.setStands(measured || proceduralStands(circuit, { heightAt }), { geometry: !measured });
+          publish();
           // CAM-C4 (VIEW-10): the procedural gantry stays for the start on the real circuit
           // (broadcast.json scriptRig.gantry.showOnAsset), standing on the mesh's road.
           if (track.gantry && START_GANTRY.showOnAsset !== "never") {
@@ -511,6 +541,11 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     }
     return () => {
       disposed = true;
+      state.scene.remove(crowdNow.group);
+      crowdNow.dispose();
+      clearCrowd(state);
+      state.crowd = null;
+      state.crowdShared = null;
       if (assetScene) state.scene.remove(assetScene);
       if (state.assetGantry) {
         state.scene.remove(state.assetGantry);
@@ -1183,6 +1218,42 @@ function step(state, props, dt) {
     state.sun.target.position.set(focus.x, base, focus.z);
     if (state.dome) state.dome.position.copy(camera.position);
     state.nightDome.mesh.position.copy(camera.position);
+    // crowds (RF-3D-04, RNF-02): each stand's excitement from the race log on the race clock, the figures' LOD by the
+    // camera, and the levels shared with the sound (three/crowd/registry.js).
+    // Development only (browser checks of the crowd, Playwright): a fixed camera and the crowd's numbers.
+    if (process.env.NODE_ENV === "development" && typeof window !== "undefined") {
+      const fixed = window.__ocCamOverride;
+      if (fixed && fixed.pos && fixed.look) {
+        camera.position.set(fixed.pos.x, fixed.pos.y, fixed.pos.z);
+        camera.lookAt(fixed.look.x, fixed.look.y, fixed.look.z);
+        if (Number.isFinite(fixed.fov) && camera.fov !== fixed.fov) {
+          camera.fov = fixed.fov;
+          camera.updateProjectionMatrix();
+        }
+        camera.updateMatrixWorld();
+      }
+      if (state.crowd) {
+        window.__ocCrowd = { stats: state.crowd.stats, stands: state.crowd.stands, levels: state.crowdShared ? state.crowdShared.levels : null };
+        state.crowd.group.visible = !window.__ocCrowdOff;
+      }
+    }
+    if (state.crowd) {
+      const crowdProps = props.crowd || {};
+      state.crowdItems = items;
+      if (!state.crowdPositionOf) {
+        state.crowdPositionOf = (id) => {
+          const found = (state.crowdItems || []).find((item) => item.car.id === id);
+          return found && found.pose && !found.pose.gone ? { x: found.pose.x, z: found.pose.y } : null;
+        };
+      }
+      const crowdStep = state.crowd.update({ camera, dt, simDt: tau !== null ? simDt : dt, tau: replayed ? null : tau, events: crowdProps.events || [], positionOf: state.crowdPositionOf, lightsOut: Boolean(crowdProps.lightsOut), lastLap: Boolean(crowdProps.lastLap) });
+      const shared = state.crowdShared;
+      if (crowdStep && shared && shared.levels.length === crowdStep.levels.length) {
+        shared.levels.set(crowdStep.levels);
+        shared.leave = crowdStep.leave;
+        shared.cheer = crowdStep.cheer;
+      }
+    }
     // The floodlights' point lights on the towers nearest the car on air.
     state.flood?.focus({ x: focus.x, z: focus.z });
     // VIEW-05 / VIEW-06: grade, onboard blur with the car on air masked, auto exposure on the race clock.
