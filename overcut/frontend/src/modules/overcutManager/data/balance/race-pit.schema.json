@@ -104,7 +104,7 @@
                 "workingLane": {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["laneWidthM", "minLaneWidthM", "maxLaneWidthM", "fastShare", "workShare", "fastRampM", "minRampM", "shiftInM", "shiftOutM", "status", "byCircuit"],
+                  "required": ["laneWidthM", "minLaneWidthM", "maxLaneWidthM", "fastShare", "workShare", "fastRampM", "minRampM", "carHalfM", "wallMarginM", "minSeparationM", "queueReachM", "shiftInM", "shiftOutM", "status", "byCircuit"],
                   "properties": {
                     "$comment": { "type": "string" },
                     "laneWidthM": { "type": "number", "minimum": 4, "maximum": 30 },
@@ -114,6 +114,10 @@
                     "workShare": { "type": "number", "minimum": 0, "maximum": 0.5 },
                     "fastRampM": { "type": "number", "minimum": 0, "maximum": 200 },
                     "minRampM": { "type": "number", "minimum": 1, "maximum": 100 },
+                    "carHalfM": { "type": "number", "minimum": 0.5, "maximum": 1.5 },
+                    "wallMarginM": { "type": "number", "minimum": 0, "maximum": 2 },
+                    "minSeparationM": { "type": "number", "minimum": 0, "maximum": 10 },
+                    "queueReachM": { "type": "number", "minimum": 0, "maximum": 20 },
                     "shiftInM": { "type": "number", "minimum": 0, "maximum": 100 },
                     "shiftOutM": { "type": "number", "minimum": 0, "maximum": 100 },
                     "status": { "enum": ["pending", "measured"] },
@@ -126,6 +130,8 @@
                         "required": ["widthM", "status"],
                         "properties": {
                           "widthM": { "type": "number", "minimum": 4, "maximum": 40 },
+                          "trackRoomM": { "type": "number", "minimum": 0, "maximum": 20 },
+                          "garageRoomM": { "type": "number", "minimum": 0, "maximum": 20 },
                           "status": { "enum": ["pending", "measured"] },
                           "source": { "type": "string" }
                         }

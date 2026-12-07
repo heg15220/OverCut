@@ -196,9 +196,12 @@ const STOP_PHASES = new Set(["BOX_APPROACH", "QUEUE", "STATIONARY", "RELEASE"]);
  * wait in their boxes. The engine has one line (its metres along circuit.pit.path, the centre of the lane's asphalt on
  * every reviewed mesh lane); the view draws a car on the fast lane, `fast` metres from that line towards the track,
  * and only the car stopping at its box moves over to the working lane, `work` metres towards the garages, in the
- * last `shiftInM` before it and back over `shiftOutM` after it. Widths: race-pit.json
- * pitLane.entryApproach.view.workingLane (the lane's measured asphalt width per circuit, extract_pitlane.py widthM,
- * capped at maxLaneWidthM: the wider measures take in the garage apron). Signs: + = the garage side (circuit.pit.side).
+ * last `shiftInM` before it and back over `shiftOutM` after it. The two lanes exist only along the garages: off them
+ * (the access road, the exit road) the car is drawn on the lane's own line. Widths: race-pit.json
+ * pitLane.entryApproach.view.workingLane - the lane's measured asphalt width per circuit (extract_pitlane.py widthM,
+ * capped at maxLaneWidthM: the wider measures take in the garage apron) and, where the mesh was measured, the room
+ * from the lane's line to the first wall, fence or post on each side along the garages (trackRoomM, garageRoomM):
+ * neither lane comes closer to them than carHalfM + wallMarginM. Signs: + = the garage side (circuit.pit.side).
  * Returns { fast, work, side, width }. Pure.
  */
 export const workingLaneOf = (circuit, config = WORKING) => {
@@ -208,7 +211,15 @@ export const workingLaneOf = (circuit, config = WORKING) => {
   const own = config.byCircuit && id ? config.byCircuit[id] : null;
   const measured = own && Number.isFinite(own.widthM) ? own.widthM : config.laneWidthM;
   const width = Math.max(config.minLaneWidthM, Math.min(config.maxLaneWidthM, measured));
-  return { fast: config.fastShare * width, work: config.workShare * width, side, width };
+  const keep = config.carHalfM + config.wallMarginM;
+  const trackRoom = own && Number.isFinite(own.trackRoomM) ? own.trackRoomM : Infinity;
+  const garageRoom = own && Number.isFinite(own.garageRoomM) ? own.garageRoomM : Infinity;
+  // The fast lane keeps off the pit wall: negative (towards the garages) where the lane's line itself runs closer to
+  // it than a car's half width and the margin (Spa, Monaco). The working lane is at least minSeparationM from the
+  // fast lane (a stop's crew reaches about 2 m out from its car), never closer to the garages than `keep`.
+  const fast = Math.min(config.fastShare * width, trackRoom - keep);
+  const work = Math.max(0, Math.min(Math.max(config.workShare * width, config.minSeparationM - fast), garageRoom - keep));
+  return { fast, work, side, width };
 };
 
 /**
@@ -225,25 +236,28 @@ export const pitBoxMetresOf = (circuit, car) => {
 
 /**
  * The sideways offset (m, + right of travel) of a car `metres` along the lane: towards the track on the fast lane
- * (eased in over `fastRampM` from the lane's start and out before its end, so the car leaves and rejoins the road
- * where the lane does), over to the working lane for the car `stopping` at its box `boxM` - reached `queueOffsetM`
- * short of the box, where a team's second car waits, and kept while it stands there - and back after it.
- * `total` = the lane's length. Pure (RNF-05: the same metres give the same picture).
+ * along the garages (in full from `shiftInM + shiftOutM` short of the first box to as far past the last one, eased
+ * over `fastRampM` outside that and never past the lane's ends, so the car leaves and rejoins the road where the lane
+ * does and drives the access and exit roads on the lane's line), over to the working lane for the car `stopping` at
+ * its box `boxM` - reached `queueReachM` short of the box (0: a car queueing behind its team-mate, pitLane.queueOffsetMetres
+ * short of the box, waits half way over; with more, the car entering the next box swung across the crew of the box
+ * before it where the garages are 18 m apart, Spa) and kept while it stands
+ * there - and back after it. `total` = the lane's length. Pure (RNF-05: the same metres give the same picture).
  */
-export const pitLaneSideOffset = ({ circuit, metres, total, boxM = null, stopping = false, config = WORKING, queueOffsetM = pitBalance.pitLane.queueOffsetMetres }) => {
+export const pitLaneSideOffset = ({ circuit, metres, total, boxM = null, stopping = false, config = WORKING, queueOffsetM = config.queueReachM }) => {
   if (!Number.isFinite(metres)) return 0;
   const lanes = workingLaneOf(circuit, config);
   const end = Number.isFinite(total) ? total : Infinity;
-  // The ramps onto and off the fast lane never reach the garages (a car passing the first or last box would drift
-  // towards its crew): they end shiftOutM short of the first box and start shiftOutM after the last one.
-  let rampIn = config.fastRampM;
-  let rampOut = config.fastRampM;
   const geo = circuit && Array.isArray(circuit.points) && circuit.pit && Array.isArray(circuit.pit.path) && circuit.pit.path.length > 1 ? laneGeometry(circuit) : null;
-  if (geo && Number.isFinite(geo.slotFrom)) {
-    rampIn = Math.max(config.minRampM, Math.min(rampIn, geo.slotFrom - config.shiftOutM));
-    if (Number.isFinite(end)) rampOut = Math.max(config.minRampM, Math.min(rampOut, end - geo.slotTo - config.shiftOutM));
+  let ramp = 1;
+  if (config.fastRampM > 0) {
+    const pad = config.shiftInM + config.shiftOutM;
+    const from = geo && Number.isFinite(geo.slotFrom) ? geo.slotFrom - pad : 0;
+    const to = geo && Number.isFinite(geo.slotTo) ? geo.slotTo + pad : end;
+    ramp = smoothstep((metres - (from - config.fastRampM)) / config.fastRampM) * smoothstep((to + config.fastRampM - metres) / config.fastRampM);
+    // Both ends of the lane on its own line, whatever the garages' place.
+    ramp *= smoothstep(metres / config.minRampM) * (Number.isFinite(end) ? smoothstep((end - metres) / config.minRampM) : 1);
   }
-  const ramp = config.fastRampM > 0 ? smoothstep(metres / rampIn) * smoothstep((end - metres) / rampOut) : 1;
   let toWork = 0;
   if (stopping && Number.isFinite(boxM)) {
     const reach = boxM - queueOffsetM;

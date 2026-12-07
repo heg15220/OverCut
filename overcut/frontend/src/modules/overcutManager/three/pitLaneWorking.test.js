@@ -24,7 +24,7 @@ import { boxSpecFor } from "./viewOverlap";
 import { buildCar } from "./carModel";
 
 const WORKING = pitBalance.pitLane.entryApproach.view.workingLane;
-const QUEUE = pitBalance.pitLane.queueOffsetMetres;
+const QUEUE = WORKING.queueReachM;
 const melbourne = () => circuitFor({ name: "Australian Grand Prix", layoutId: "melbourne-1" }, 2012);
 
 const planFor = (year) => {
@@ -95,7 +95,7 @@ describe("a mass pit stop: no moving car goes through a mechanic (07/12/2026)", 
   afterEach(() => getContext.mockRestore());
 
   const C = CREW.clearance;
-  const cases = [["melbourne-1", 2012], ["melbourne-1", 1995], ["melbourne-1", 2024], ["interlagos-2", 2005], ["interlagos-2", 2024], ["monaco-6", 2012]];
+  const cases = [["melbourne-1", 2012], ["melbourne-1", 1995], ["melbourne-1", 2024], ["interlagos-2", 2005], ["interlagos-2", 2024], ["monaco-6", 2012], ["spa-francorchamps-2", 2012], ["hungaroring-3", 2024], ["montreal-6", 2008], ["bahrain-1", 2024]];
   it.each(cases)("%s %i", (id, year) => {
     const circuit = circuitFor({ layoutId: id }, year);
     const total = pitLaneAlong(circuit)[pitLaneAlong(circuit).length - 1];
