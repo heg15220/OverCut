@@ -11,6 +11,7 @@
 import * as THREE from "three";
 import { assetUrl } from "./manifest";
 import { fetchCached, loadGltf } from "./loader";
+import { assetStandsFor } from "../crowd/stands";
 
 /**
  * The spline's heights with the spikes taken out: where the pipeline's ray
@@ -80,16 +81,21 @@ export const heightSampler = (spline) => {
   };
 };
 
-/** Resolves to { scene, heightAt, spline, asset }; rejects if either file is missing. */
+/**
+ * Resolves to { scene, heightAt, spline, asset, stands }; rejects if either file is missing. `stands` (crowds,
+ * RF-3D-04): the grandstands measured on this very mesh by tools/assets/blender/extract_stands.py
+ * (data/crowd-stands.json, three/crowd/stands.js descriptors in the same glTF coordinates), [] when none were
+ * detected - the view then puts procedural stands on its road (three/crowd proceduralStands).
+ */
 export const loadCircuitAsset = async (asset, renderer) => {
-  const [gltf, buffer] = await Promise.all([loadGltf(asset.file, renderer), fetchCached(assetUrl(asset.spline))]);
+  const [gltf, buffer, stands] = await Promise.all([loadGltf(asset.file, renderer), fetchCached(assetUrl(asset.spline)), assetStandsFor(asset.splineId).catch(() => [])]);
   const spline = JSON.parse(new TextDecoder().decode(buffer));
   const scene = gltf.scene.clone(true);
   scene.traverse((node) => {
     if (node.isMesh) node.receiveShadow = true;
   });
   scene.name = "asset-circuit";
-  return { scene, heightAt: heightSampler(spline), spline, asset };
+  return { scene, heightAt: heightSampler(spline), spline, asset, stands: stands || [] };
 };
 
 const EMPTY = -1e9;

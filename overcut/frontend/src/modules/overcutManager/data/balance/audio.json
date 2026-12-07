@@ -484,7 +484,31 @@
   },
   "ambience": {
     "$comment": "NV, diseño propio: lecho de público, viento, lluvia, boxes, neumáticos e impactos.",
-    "crowd": {"base": 0.12, "lfoHz": 0.07, "lfoDepth": 0.25, "bandHz": 900, "q": 0.5, "swell": {"pass": 0.25, "lead": 0.55, "start": 0.8, "finish": 0.9, "contact": 0.35}, "attackSec": 0.4, "decaySec": 3.5, "nearbyMetres": 400, "decorrelateSec": 0.37},
+    "crowd": {
+      "base": 0.12, "lfoHz": 0.07, "lfoDepth": 0.25, "bandHz": 900, "q": 0.5, "swell": {"pass": 0.25, "lead": 0.55, "start": 0.8, "finish": 0.9, "contact": 0.35}, "attackSec": 0.4, "decaySec": 3.5, "nearbyMetres": 400, "decorrelateSec": 0.37,
+      "stands": {
+        "$comment": "Público por grada (crowds, RF-3D-04, RNF-07, SRS §6; three/crowd/crowdSound.js): con la vista 3D, las `voices` gradas más fuertes en el oído (asientos ocupados^seatsExponent / refSeats x ley inversa desde refDistanceM, nada más allá de maxDistanceM) suenan cada una en su sitio: murmullo (murmur) y rugido (cheer, sube con la emoción de su grada de data/balance/crowd.json excitement y respira a roarHz) de ruido filtrado del búfer con semilla, x homeLouder con un piloto local en carrera, y tapados por los motores cercanos (duck: hasta depth cuando el coche más cercano llega a fullGain de la ley del mezclador). Encima, disparos en esa grada: aplausos (clap: granos de ruido de durationSec con paso alto) desde from de emoción, silbidos (whistle: seno con glide) y bocinas de aire (airHorn: dos sierras desafinadas con paso bajo; nunca antes de fromYear, SRS §6), más una ráfaga si la emoción salta burst.rise de un fotograma a otro. Por segundo real y como mucho maxShotsPerFrame, sin acumular a x16 ni en pausa. El lecho estéreo de arriba queda como público lejano a bedShare cuando suenan las gradas. Sin la vista 3D (mapa 2D), solo el lecho, como antes. Todo NV, diseño propio; fromYear de las bocinas de aire NV (las bocinas de gas a presión se popularizan en los 80).",
+        "status": "NV",
+        "voices": 4,
+        "bedShare": 0.4,
+        "refDistanceM": 30,
+        "rolloff": 1.2,
+        "maxDistanceM": 1200,
+        "refSeats": 5000,
+        "seatsExponent": 0.5,
+        "gain": 0.5,
+        "murmur": {"bandHz": 480, "q": 0.7, "level": 0.55},
+        "cheer": {"bandHz": 1150, "q": 0.55, "level": 1, "roarHz": 0.55, "roarDepth": 0.25},
+        "homeLouder": 1.25,
+        "duck": {"depth": 0.6, "fullGain": 0.5},
+        "smoothingSec": 0.25,
+        "clap": {"from": 0.3, "ratePerSec": 45, "durationSec": 0.012, "highpassHz": 1400, "gain": 0.3},
+        "whistle": {"from": 0.5, "ratePerSec": 0.9, "hz": [2100, 3400], "glide": 0.22, "durationSec": [0.25, 0.7], "gain": 0.07},
+        "airHorn": {"fromYear": 1980, "from": 0.6, "ratePerSec": 0.45, "hz": [360, 480], "durationSec": [0.6, 1.4], "gain": 0.1, "lowpassHz": 2600},
+        "burst": {"rise": 0.25},
+        "maxShotsPerFrame": 6
+      }
+    },
     "trackBed": {
       "$comment": "AUD-C4 (F1M24-CHINA §2.7; RF-3D-04, RNF-07, RNF-09): lecho de pista continuo y estéreo para que la TV nunca quede en silencio entre pasadas (captura propia: 3,4 % del tiempo de TV por debajo de −60 dBFS; objetivo < 0,5 %) y suene ancha (correlación L/R de la TV 0,88 en la captura; objetivo ≤ 0,8). El mismo búfer de ruido con semilla leído en dos desfases (decorrelateSec) hacia el canal izquierdo y el derecho, con un paso alto en highpassHz y un paso bajo de primer orden en lowpassHz (pendiente de −6 dB/octava por encima, la que muestra la referencia, conf. A; con un IIRFilterNode; sin él, un biquad). Nivel = gain × cuota 'bed' de la cámara (mixer.cameras.mix.*.bed), en el bus de ambiente (pausa y menús lo bajan con su propia cuota bed y con bedDb, para quedar por debajo del mapa). gain, frecuencias y desfase NV, diseño propio: gain se eligió para que el modelo offline (levels.js) deje a bordo − TV en 8-12 dB y la correlación de la TV ≤ 0,8.",
       "status": "NV",

@@ -25,6 +25,7 @@ import { rainHazeOf } from "./rain/hookup";
 import { hazeColourFor } from "./sky";
 import { START_GANTRY, gantryLightOffsets, gantryShareOf } from "./cameras";
 import { applyRigAir, applyRigLights } from "./lighting/applyLights";
+import { proceduralStandGeometry, proceduralStands } from "./crowd/stands";
 
 const STREET = new Set(["monaco", "marina_bay", "baku", "detroit", "dallas", "phoenix", "adelaide", "long_beach", "valencia", "jeddah", "vegas", "las_vegas", "pedralbes", "monsanto", "boavista", "pescara", "montjuic", "miami"]);
 
@@ -109,20 +110,6 @@ const materials = () => {
       g.fillText(text, x + w / brands.length / 2, h / 2 + 2);
     });
   });
-  const crowd = canvasTexture(512, 128, (g, w, h) => {
-    g.fillStyle = "#2a2f38";
-    g.fillRect(0, 0, w, h);
-    const random = rng(77);
-    const colours = ["#c8102e", "#f2b705", "#f4f1ea", "#10294f", "#ff8000", "#2f8fdd", "#3fbf7f", "#e0e0e0"];
-    for (let i = 0; i < 2600; i += 1) {
-      g.fillStyle = colours[Math.floor(random() * colours.length)];
-      g.fillRect(random() * w, random() * h, 3, 4);
-    }
-    for (let row = 0; row < 8; row += 1) {
-      g.fillStyle = "rgba(0,0,0,0.35)";
-      g.fillRect(0, (row * h) / 8, w, 2);
-    }
-  });
   const fence = canvasTexture(64, 64, (g) => {
     g.strokeStyle = "rgba(200,205,212,0.7)";
     g.lineWidth = 1;
@@ -150,7 +137,8 @@ const materials = () => {
     tyres: new THREE.MeshStandardMaterial({ color: "#1b1c1f", roughness: 0.95 }),
     building: new THREE.MeshStandardMaterial({ color: "#e9e7e1", roughness: 0.6, metalness: 0.1 }),
     glass: new THREE.MeshStandardMaterial({ color: "#5d7d9a", roughness: 0.1, metalness: 0.6 }),
-    crowd: new THREE.MeshStandardMaterial({ map: crowd, roughness: 1 }),
+    // crowds: the stands' steps in their seat colours (vertex colours); the people are three/crowd's.
+    stands: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, side: THREE.DoubleSide }),
     steel: new THREE.MeshStandardMaterial({ color: "#3a3f47", roughness: 0.5, metalness: 0.7 }),
     pitLane: new THREE.MeshStandardMaterial({ map: asphalt, color: "#c9ccd2", roughness: 0.8 }),
     trunk: new THREE.MeshStandardMaterial({ color: "#5a4632", roughness: 1 }),
@@ -397,30 +385,13 @@ export const buildTrack = (circuit, { teams = [], street = null, year = 2020 } =
     }
   }
 
-  // Main grandstand opposite the pits, along the straight before the line.
-  const stands = [];
-  const roofs = [];
-  const outside = circuit.clockwise ? -1 : 1;
-  for (let share = 0.93; share < 0.995; share += 0.006) {
-    const pose = poseAt(circuit, share);
-    const base = HALF + 14;
-    for (let tier = 0; tier < 6; tier += 1) {
-      const step = new THREE.BoxGeometry(14, 1.2, 2.2);
-      step.rotateY(-pose.heading);
-      const d = base + tier * 2.1;
-      step.translate(pose.x - Math.sin(pose.heading) * outside * d, 0.6 + tier * 1.2, pose.y + Math.cos(pose.heading) * outside * d);
-      stands.push(step);
-    }
-    const roof = new THREE.BoxGeometry(14, 0.3, 14);
-    roof.rotateY(-pose.heading);
-    const d = base + 6;
-    roof.translate(pose.x - Math.sin(pose.heading) * outside * d, 9.5, pose.y + Math.cos(pose.heading) * outside * d);
-    roofs.push(roof);
-  }
-  if (stands.length) {
-    m.crowd.map.repeat.set(1, 1);
-    group.add(meshOf(merge(stands), m.crowd, { shadow: true }));
-    group.add(meshOf(merge(roofs), m.steel, { shadow: true }));
+  // crowds (RF-3D-02, RF-3D-04): the main grandstand opposite the pits along the straight before the line and a stand
+  // outside the slowest corners (crowd.json procedural), stepped, its seats empty: three/crowd fills them.
+  const crowdStands = proceduralStands(circuit);
+  if (crowdStands.length) {
+    const built = proceduralStandGeometry(crowdStands);
+    group.add(meshOf(built.stands, m.stands, { shadow: true }));
+    group.add(meshOf(built.roof, m.steel, { shadow: true }));
   }
 
   // Start gantry with its five lights.
@@ -549,6 +520,8 @@ export const buildTrack = (circuit, { teams = [], street = null, year = 2020 } =
     group,
     gantry,
     lights,
+    // crowds (RF-3D-04): the procedural stands, for three/crowd to seat the public on.
+    crowdStands,
     biome,
     applyWeather,
     applyDaylight,

@@ -72,6 +72,13 @@
  * (stingIn / stingOut) or, without it, on entering and leaving the replay; and the menus carry
  * our own generative music (music.js) on the `music` bus, silent in every live view.
  *
+ * The crowd on the stands (crowds, RF-3D-04, SRS §6): when the 3D view has published its stands and their excitement
+ * (three/crowd/registry.js), the nearest `ambience.crowd.stands.voices` stands sound from where they are - murmur and
+ * roar at their size, fill and excitement, ducked under the cars passing close, louder with a local driver racing -
+ * with claps, whistles and (from airHorn.fromYear) air horns on their own seeded stream, never scheduled while paused
+ * and capped per frame (no backlog at x16 or after a skip); the old stereo bed stays under them at bedShare as the far
+ * crowd. Without published stands (the 2D map) the bed sounds alone, as before.
+ *
  * Recorded engines: on by default (mixer.defaults.recorded true, 2026-11-28, author's decision
  * replacing AUD-C10). Every bank is riskRipped; a public build ships the ones audio.json
  * samples.publicBanks declares public (today all) and the licensed ones (engineSamples.bankAllowed).
@@ -91,6 +98,8 @@ import { SAFETY_CAR_ID, createScCueState, scCarOf, scCuesStep } from "./safetyCa
 import { createSampledVoice, loadEngineBank, recordedAvailable, sampleBankFor } from "./engineSamples";
 import { createFastForwardBed } from "./fastForwardBed";
 import { createMenuMusic } from "./music";
+import { currentCrowd } from "../crowd/registry";
+import { crowdShots, pickStandVoices, standVoiceLevels } from "../crowd/crowdSound";
 
 export { engineSpecFor, eraFor, firingFrequency, nextGear, parseFormula } from "./engineSynth";
 export { gridRevsOf, startLightsStep } from "./ambience";
@@ -197,6 +206,9 @@ export const createRaceAudio = ({ seed = "race", year = 2012, engines = {}, circ
   let riseAt = null;
   const gridPicks = new Map();
   const random = createStream(`${seed}::audio`).next;
+  // crowds: the stands' one-shots on their own seeded stream (RF-SIM-15), and each stand's last level (a jump fires a burst).
+  const crowdRandom = createStream(`${seed}::audio::crowd`).next;
+  const crowdSeen = new Map();
   // Where each car sits inside the measured grid ranges: its own seeded stream (RF-SIM-15), so
   // it never moves the shared audio stream and is the same whichever frame first sees the car.
   const gridPickOf = (id) => {
@@ -570,11 +582,37 @@ export const createRaceAudio = ({ seed = "race", year = 2012, engines = {}, circ
       const kerb = focus && playing && !focus.pose.inPit ? kerbAt(kerbZones, focus.pose.progress, axisOffsetOf(focus.pose, kerbCircuit), audioData.ambience.kerb.reachM) : null;
       const rumble = kerbRumble(focusKmh, Boolean(kerb), audioData.ambience.kerb, kerb ? kerb.stripeM : null);
       const kerbNear = mix.listener === "car" || !focus ? 1 : distanceGain(Math.hypot(focus.x - listener.x, focus.y - listener.y, listener.z || 0));
+      // crowds: the nearest stands' voices and one-shots, ducked under the cars passing close to the ear.
+      const crowdNow = currentCrowd();
+      let standsFrame = null;
+      let bedShare = 1;
+      if (crowdNow && crowdNow.sources && crowdNow.sources.length && crowdNow.fill > 0) {
+        const CS = audioData.ambience.crowd.stands;
+        let duck = 0;
+        let home = false;
+        placed.forEach((car) => {
+          if (car.gone) return;
+          duck = Math.max(duck, distanceGain(Math.hypot(car.x - listener.x, car.y - listener.y, listener.z || 0)));
+          if (crowdNow.homeCarIds && crowdNow.homeCarIds.has(car.id)) home = true;
+        });
+        const leave = Number.isFinite(crowdNow.leave) ? crowdNow.leave : 0;
+        const voices = pickStandVoices(crowdNow.sources, listener, crowdNow.fill).map((pick) => {
+          const source = crowdNow.sources[pick.index];
+          const excite = crowdNow.levels[pick.index] ?? audioData.ambience.crowd.base;
+          const before = crowdSeen.has(pick.index) && !skipped ? crowdSeen.get(pick.index) : excite;
+          crowdSeen.set(pick.index, excite);
+          const levels = standVoiceLevels({ loud: pick.loud, excite, duck, home });
+          return { x: source.x, y: source.z, z: source.y, murmur: levels.murmur * mix.crowd * (1 - leave), cheer: levels.cheer * mix.crowd, loud: pick.loud, excite, jump: excite - before };
+        });
+        standsFrame = { voices, shots: crowdShots(crowdRandom, voices, { dt, year, playing: playing && !skipped }) };
+        bedShare = CS.bedShare;
+      }
       ambience.update({
+        stands: standsFrame,
         bed: { level: bed.level * mix.field, hz: bed.hz },
         kerb: { gain: rumble.gain * mix.focus * kerbNear, hz: rumble.hz },
         time: now,
-        crowd: crowdLevel(swells, now),
+        crowd: crowdLevel(swells, now) * bedShare,
         crowdShare: mix.crowd,
         trackBed: trackBedOf(mix),
         wind: windOf(playing ? focusKmh : 0, mix.wind),
