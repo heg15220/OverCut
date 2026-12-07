@@ -48,6 +48,27 @@
       "lengthSource": "NV: longitud de la línea pintada por circuito sin medir; la regla de la primera frenada sale de la traza del motor. Pendiente: medir la pintura en las mallas o en fotos aéreas y fijar pit.exitLineTo en data/splines.json",
       "brakeDropKmh": 3
     },
+    "entryApproach": {
+      "$comment": "HUD-PIT HP-4 (docs/manager/HUD-PIT.md §5.2, §5.4; RF-SIM-01, RF-SIM-12, RF-SIM-10, RF-3D-03, RF-SIM-15, RNF-05, RNF-07). Capa 2 (motor): un coche con parada pedida esta vuelta pasa al carril lateral PIT approachMetres antes de que la calle deje la pista, con objetivo en el borde del lado del pit a edgeMarginM de él, sin cruzar la línea pintada, a no más de maxLatRate m/s de lado, levantando liftKmh y sin moverse de la línea los holdLineM antes de la frenada; el paso a inPit ocurre cuando ya está en el borde. **enabled = false**: ningún código del motor lo lee todavía (va tras OVT-3, §8.1 ola 3); encenderlo exige regenerar el golden en commit aparte, repetir equivalence.test.js y la validación 7.2. `view` es la capa 3 (three/pitLanePose.js): el coche dibujado pasa de la pista a la calle (y de vuelta) sin salto, moviéndose de lado a max(minLatRateMps, latPerSpeed × v) m/s; con latPerSpeed 0,15 el desplazamiento dibujado por fotograma es como mucho √(1 + 0,15²) = 1,011 veces el físico (pitEntry.test.js: ≤ físico + 5 cm a 30 y 60 fps hasta 90 m/s). blendRate es el 1,6/s con el que three/Race3D.js calcula el `blend` que pasa al gancho (para recuperar el paso de tiempo del fotograma); carryMaxM: si el coche dibujado está más lejos que esto de su pose nueva (un salto de reloj, una repetición), se coloca sin transición.",
+      "enabled": false,
+      "enabledStatus": "measured",
+      "enabledSource": "contrato de HUD-PIT §5.4: apagado hasta la ola 3 (las huellas de §7 quedan idénticas byte a byte)",
+      "approachMetres": 300,
+      "edgeMarginM": 0.8,
+      "maxLatRate": 1.5,
+      "liftKmh": 0,
+      "holdLineM": 80,
+      "status": "pending",
+      "source": "NV: valores de diseño de HUD-PIT §5.4, sin medir; pendientes de OpenF1 location (entradas al pit 2023-24) cuando la capa 2 se encienda",
+      "view": {
+        "latPerSpeed": 0.15,
+        "minLatRateMps": 1.5,
+        "blendRate": 1.6,
+        "carryMaxM": 25,
+        "status": "pending",
+        "source": "NV: un cambio de carril de 3,5 m a 50 m/s en ~0,5 s (≈ 7 m/s de lado, 0,15 × v) se ve como una maniobra y no como un salto; minLatRateMps = maxLatRate de la capa 2; blendRate copia Race3D.js smooth(1.6) (HUD-PIT HP-0, gancho pitLanePose)"
+      }
+    },
     "circuitAliases": {
       "$comment": "Referencias de los bocetos (layouts.js, estilo Ergast) → id de circuito de f1db, para las excepciones de límite por circuito.",
       "albert_park": "melbourne",

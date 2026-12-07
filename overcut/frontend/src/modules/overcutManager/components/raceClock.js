@@ -18,7 +18,7 @@
  * Pure functions only; the view calls them every frame.
  */
 
-import { distanceAtTimeShare, pitPoseAt, poseAt, timeShareAtDistance } from "../engine/trackGeometry";
+import { distanceAtTimeShare, pitLaneAlong, pitPoseAt, pitPoseAtMetres, poseAt, timeShareAtDistance } from "../engine/trackGeometry";
 import { gridSlotOf, positionAt } from "../engine/trackData";
 
 /**
@@ -307,11 +307,20 @@ const bracket = (snapshots, tau) => {
   return { a: snapshots[0], b: snapshots[0], f: 0 };
 };
 
-/** Pit-lane pose for a car whose road position is `d` (lap share) while it is in the lane. */
-const laneAt = (circuit, d) => {
+/**
+ * Pit-lane pose for a car while it is in the lane (HUD-PIT HP-4 §5.2 layer 3; RF-SIM-12, RF-3D-03): at the engine's
+ * own metres along the lane (`laneS`, the step race's trail, HP-0) by arc length - the engine's laneGeometry and
+ * three/pitCameras.js measure the lane the same way, so the car is drawn at its box, the limiter and the white line
+ * where the engine has it. Without `laneS` (older trails), from its road position `d` (lap share) mapped onto the
+ * lane's metres as the engine maps them (`lineAt` × length before the line, the rest after it). Null off the lane.
+ */
+export const laneAt = (circuit, d, laneS = null) => {
   const pit = circuit.pit;
-  if (d >= pit.entry) return pitPoseAt(circuit, ((d - pit.entry) / Math.max(1e-6, 1 - pit.entry)) * pit.lineAt);
-  if (d <= pit.exit) return pitPoseAt(circuit, pit.lineAt + (d / Math.max(1e-6, pit.exit)) * (1 - pit.lineAt));
+  if (Number.isFinite(laneS)) return pitPoseAtMetres(circuit, laneS);
+  const along = pitLaneAlong(circuit);
+  const total = along[along.length - 1];
+  if (d >= pit.entry) return pitPoseAtMetres(circuit, ((d - pit.entry) / Math.max(1e-6, 1 - pit.entry)) * pit.lineAt * total);
+  if (d <= pit.exit) return pitPoseAtMetres(circuit, (pit.lineAt + (d / Math.max(1e-6, pit.exit)) * (1 - pit.lineAt)) * total);
   return null;
 };
 
@@ -474,7 +483,7 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
     // same list for the sound (three/audio/ambience.js reads `pose.pitEvents`) and the pit-crew view.
     sim.stopPlan = car.stopPlan || null;
     sim.pitEvents = car.stopPlan ? car.stopPlan.events : null;
-    const lane = laneAt(circuit, d);
+    const lane = laneAt(circuit, d, sim.laneS);
     if (lane) return { ...lane, progress, laps: done, inPit: true, lateral: 0, ...sim };
   }
   return { ...lateral(poseAt(circuit, d), lat), progress, laps: done, lateral: lat, duel: b.duel[index], ...sim };

@@ -3,6 +3,7 @@
 Uso:
   blender -b --python extract_pitlane.py -- <circuito preparado.glb> <spline alineada.json> <salida.pitlane.json>
           [--preview <vista.png>] [--debug <mapa.png>] [--reach 1300] [--max-offset 90]
+          [--review <revisión.json> --track <id>.track.json] [--dump-grid <rejilla.npz>]
 
 Entradas: el GLB preparado (`.cache/out/circuits/<id>.glb`) y la spline alineada (`.cache/splines/<id>.json`),
 en las mismas coordenadas glTF: puntos [x, y (altura), z] cada 2 m desde la meta en el sentido de carrera.
@@ -28,6 +29,19 @@ Cómo se encuentra (los materiales de los GLB no tienen nombres útiles, así qu
    cadena hasta que la cinta se funde con la pista y se estrecha (entrada y salida), se acaba, pasa de 450 m o
    sigue fundida sin estrecharse 60 m (escapatoria: se corta). Se suaviza en el plano y se añaden 20 m de
    transición hasta el eje de la pista, así que el primer y el último punto de la calle están sobre la spline.
+
+Revisión a mano (HUD-PIT HP-4, §5.2 capa 1; RF-3D-03, criterio 7.2 con la enmienda de CLAUDE.md): con
+`--review` (un JSON con lo que `build_assets.py pitlane` saca de `assets.config.json review.pit.<id>`) la calle no
+se busca: se dibuja por los puntos de control revisados, en metros de la pista `[[s, d], ...]` (s desde la meta en
+el sentido de carrera, d lateral, + = izquierda, como la rejilla), unidos en el plano y remuestreados cada 2 m. Cada
+punto se ajusta después al centro de la cinta pavimentada que lo contiene, medida en perpendicular a la propia
+calle (`snapM` como máximo, solo entre `snapFromM` y `snapToM`; con `darkMax`, solo asfalto oscuro; los `keepEndsM`
+de cada extremo no se mueven). Con `startAtEdge`/`endAtEdge` el primer y
+el último punto se ponen en el **borde de la pista del lado del pit** (media anchura `wl`/`wr` de `--track`, la que
+usa el motor, medida contra las líneas pintadas) y no en el eje: el coche deja la pista por su borde. Los boxes
+salen de los garajes medidos junto a la calle revisada (o de `boxFromM`/`boxToM`, metros de pista desde la meta).
+Salida igual que la automática, con `review: true`, `startAtEdge`, `endAtEdge`, `entryEdgeM`, `exitEdgeM` y
+`quality.snappedShare`/`quality.maxSnapM`. `--dump-grid` guarda la rejilla de clases (s, d) para revisar a mano.
 
 Salida (coordenadas glTF, metros): `points` [[x, y, z], ...] cada 2 m de la entrada a la salida; `entry` y
 `exit` con el índice de la spline de 2 m y su fracción de vuelta; `lineShare` (fracción de la calle donde cruza
@@ -72,16 +86,17 @@ def parse():
     if len(args) < 3:
         raise SystemExit(__doc__)
     source, spline_path, target = args[0], args[1], args[2]
-    options = {"preview": None, "debug": None, "reach": 1300.0, "max_offset": 90.0}
+    options = {"preview": None, "debug": None, "reach": 1300.0, "max_offset": 90.0, "review": None, "track": None, "dump_grid": None}
+    paths = ("preview", "debug", "review", "track", "dump_grid")
     i = 3
     while i < len(args):
         key = args[i].lstrip("-").replace("-", "_")
         if key not in options:
             raise SystemExit(f"argumento desconocido {args[i]}")
         value = args[i + 1]
-        options[key] = value if key in ("preview", "debug") else float(value)
+        options[key] = value if key in paths else float(value)
         i += 2
-    for key in ("preview", "debug"):
+    for key in paths:
         if options[key]:
             options[key] = os.path.abspath(options[key]).replace("\\", "/")
     return os.path.abspath(source), os.path.abspath(spline_path), os.path.abspath(target), options
@@ -408,6 +423,249 @@ def trim_chain(chain, zone):
     return begin, end, begin_how, end_how
 
 
+# ----------------------------------------------------------- manual review
+
+GARAGE_REACH = 12.0  # m más allá del borde exterior de la cinta donde algo ALTO cuenta como garaje (como row_runs)
+REVIEW_MAX_WIDTH = 24.0  # m: una cinta más ancha está fundida con la pista o con una explanada; el punto no se ajusta
+
+
+def track_half_width(track, key_m, sign):
+    """Media anchura del lado `sign` (+1 izquierda) de la pista del motor a key_m metros de la meta (track.json
+    wl/wr, dm cada stepM m): el borde que usa engine/trackData.js, medido contra las líneas pintadas."""
+    arr = track["wl"] if sign > 0 else track["wr"]
+    step = float(track.get("stepM", 6))
+    return arr[int(round(key_m / step)) % len(arr)] / 10.0
+
+
+def frame_point(pts, normal, n, s_m, d_m):
+    """Punto del plano de Blender a s_m m de la meta y d_m de lado (+ izquierda), interpolado entre filas."""
+    f = s_m / STEP
+    k0 = math.floor(f)
+    t = f - k0
+    a, b = int(k0) % n, int(k0 + 1) % n
+    base = pts[a] * (1 - t) + pts[b] * t
+    nrm = normal[a] * (1 - t) + normal[b] * t
+    return base + nrm / max(float(np.linalg.norm(nrm)), 1e-9) * d_m
+
+
+def resample_polyline(poly, step):
+    seg = np.linalg.norm(np.diff(poly, axis=0), axis=1)
+    along = np.concatenate([[0.0], np.cumsum(seg)])
+    t = np.linspace(0, along[-1], max(2, int(round(along[-1] / step)) + 1))
+    return np.stack([np.interp(t, along, poly[:, 0]), np.interp(t, along, poly[:, 1])], axis=1)
+
+
+def lane_normals(lane, half=3):
+    m = len(lane)
+    ahead = np.array([lane[min(m - 1, i + half)] - lane[max(0, i - half)] for i in range(m)])
+    tangent = ahead / np.maximum(np.linalg.norm(ahead, axis=1, keepdims=True), 1e-9)
+    return np.stack([-tangent[:, 1], tangent[:, 0]], axis=1)
+
+
+def nearest_keys(lane, pts, n):
+    """Metros desde la meta /2 (fila de la spline, con signo y continua) del punto más cercano de la spline a cada
+    punto de la calle: búsqueda global para el primero y en ±160 m alrededor del anterior para los demás (la calle
+    no salta a otra recta que pase cerca)."""
+    keys = []
+    prev = None
+    for p in lane:
+        if prev is None:
+            idx = int(np.argmin(((pts - p) ** 2).sum(axis=1)))
+            key = idx if idx <= n // 2 else idx - n
+        else:
+            window = np.arange(prev - 80, prev + 81)
+            d2 = ((pts[window % n] - p) ** 2).sum(axis=1)
+            key = int(window[int(np.argmin(d2))])
+        keys.append(key)
+        prev = key
+    return np.array(keys)
+
+
+def review_lane(options, source, spline_path, target, data, pts, height, normal, bvh, top, on_near, tall_near, scratch):
+    """La calle de boxes por los puntos de control revisados (HUD-PIT HP-4 §5.2 capa 1); ver el docstring."""
+    review = json.load(open(options["review"], encoding="utf-8"))
+    track = json.load(open(options["track"], encoding="utf-8")) if options["track"] else None
+    n = len(pts)
+    sign = 1 if review["side"] == "left" else -1
+    snap = float(review.get("snapM", 4.0))
+    keep_ends = float(review.get("keepEndsM", 16.0))
+    ctrl = [[None if v is None else float(v) for v in c] for c in review["lane"]]
+    if len(ctrl) < 3:
+        raise SystemExit("review.lane necesita al menos 3 puntos de control")
+    edge_in = edge_out = None
+    if review.get("startAtEdge"):
+        if not track:
+            raise SystemExit("startAtEdge necesita --track <id>.track.json (wl/wr del motor)")
+        edge_in = track_half_width(track, ctrl[0][0], sign)
+        ctrl[0][1] = sign * edge_in
+    if review.get("endAtEdge"):
+        if not track:
+            raise SystemExit("endAtEdge necesita --track <id>.track.json (wl/wr del motor)")
+        edge_out = track_half_width(track, ctrl[-1][0], sign)
+        ctrl[-1][1] = sign * edge_out
+    if any(c[1] is None for c in ctrl):
+        raise SystemExit("review.lane: d nulo solo vale en un extremo con startAtEdge/endAtEdge")
+    world_ctrl = np.array([frame_point(pts, normal, n, s_m, d_m) for s_m, d_m in ctrl])
+    lane = resample_polyline(world_ctrl, STEP)
+    m = len(lane)
+    nrm = lane_normals(lane)
+    near_idx = np.array([int(np.argmin(((pts - p) ** 2).sum(axis=1))) for p in lane])
+    h_lane = height[near_idx]
+
+    # Rejilla en el marco de la propia calle: perpendicular a ella, ±(snap + 15) m.
+    reach = snap + 15.0
+    offs = np.arange(-reach, reach + CELL / 2, CELL)
+    cc = int(np.argmin(np.abs(offs)))
+    z = cast_grid(bvh, lane, h_lane, nrm, range(m), offs, top)
+    xy = (lane[:, None, :] + nrm[:, None, :] * offs[None, :, None]).reshape(-1, 2)
+    scratch_lane = os.path.splitext(target)[0] + ".lane.colour.png"
+    rgb = render_colours(xy, scratch_lane).reshape(m, len(offs), 3)
+    lcls = classify(z, h_lane, rgb)
+    paved = np.isin(lcls, PAVED)
+    # darkMax: solo asfalto (gris oscuro) y no aceras u hormigón claro junto a la calle (Shanghái: la carretera de
+    # acceso tiene una acera clara de 5 m al lado que la clasificación por color no separa del asfalto).
+    if review.get("darkMax") is not None:
+        paved &= np.max(rgb, axis=-1) <= float(review["darkMax"])
+    paved = paved | (~paved & np.roll(paved, 1, axis=1) & np.roll(paved, -1, axis=1))
+    shift = np.full(m, np.nan)
+    width = np.full(m, np.nan)
+    garage = np.zeros(m, dtype=bool)
+    greach = int(GARAGE_REACH / CELL)
+    # snapM solo entre snapFromM y snapToM (metros de pista desde la meta): fuera, los puntos de control mandan (una
+    # calle de salida de hormigón claro junto a la pista negra se iría a la pista con darkMax).
+    lane_keys = nearest_keys(lane, pts, n) * STEP
+    snap_lo = float(review.get("snapFromM", -1e9))
+    snap_hi = float(review.get("snapToM", 1e9))
+    for r in range(m):
+        if not (snap_lo <= lane_keys[r] <= snap_hi):
+            continue
+        best = None
+        for a, b in runs(paved[r]):
+            dist = 0 if a <= cc <= b else min(abs(a - cc), abs(b - cc))
+            if dist * CELL <= snap and (best is None or dist < best[0]):
+                best = (dist, a, b)
+        if best is None:
+            continue
+        _, a, b = best
+        w = (b - a + 1) * CELL
+        if w < 4.0 or w > REVIEW_MAX_WIDTH:
+            continue
+        shift[r] = ((a + b) / 2 - cc) * CELL
+        width[r] = w
+        # Garajes al lado de fuera (lejos de la pista: el lado del pit también en el marco de la calle).
+        outside = lcls[r, b + 1:b + 1 + greach] if sign > 0 else lcls[r, max(0, a - greach):a]
+        garage[r] = bool(np.any(outside == TALL))
+    found = ~np.isnan(shift)
+    snapped_share = float(found.mean())
+    if found.any():
+        shift = np.interp(np.arange(m), np.flatnonzero(found), shift[found])
+    else:
+        shift = np.zeros(m)
+    win = 9
+    padded = np.concatenate([np.repeat(shift[:1], win // 2), shift, np.repeat(shift[-1:], win // 2)])
+    shift = np.clip(np.convolve(padded, np.ones(win) / win, mode="valid"), -snap, snap)
+    along = np.arange(m) * STEP
+    total0 = float(along[-1])
+    ramp = np.clip(np.minimum(along, total0 - along) / max(keep_ends, 1e-6) - 1.0, 0.0, 1.0)
+    shift = shift * (ramp * ramp * (3 - 2 * ramp))
+    world = lane + nrm * shift[:, None]
+    # Suavizado en el plano como el automático (±12 m, más corto en los extremos, que no se mueven).
+    smooth_xy = world.copy()
+    for k in range(1, m - 1):
+        h = min(6, k, m - 1 - k)
+        smooth_xy[k] = world[k - h:k + h + 1].mean(axis=0)
+    world = resample_polyline(smooth_xy, STEP)
+    keys = nearest_keys(world, pts, n)
+    zs = []
+    for (x, y), key in zip(world, keys):
+        i = int(key) % n
+        hit = bvh.ray_cast(Vector((x, y, height[i] + 2.5)), Vector((0, 0, -1)), 10)
+        zs.append(hit[0].z if hit[0] is not None else height[i])
+    t = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(world, axis=0), axis=1))])
+    total = float(t[-1])
+    points = [[round(v, 2) for v in gltf_from_blender(float(x), float(y), float(h))] for (x, y), h in zip(world, zs)]
+    line_share = None
+    for k in range(1, len(keys)):
+        if keys[k - 1] < 0 <= keys[k]:
+            u = (0 - keys[k - 1]) / max(1e-9, keys[k] - keys[k - 1])
+            line_share = float((t[k - 1] + (t[k] - t[k - 1]) * u) / total)
+            break
+    # Boxes: el tramo más largo con garajes junto a la calle revisada (huecos de hasta 30 m), o la revisión.
+    lane_share = along / max(total0, 1e-9)
+
+    def share_of_key(key_m):
+        k = int(np.argmin(np.abs(keys * STEP - key_m)))
+        return float(t[k] / total)
+
+    if review.get("boxFromM") is not None and review.get("boxToM") is not None:
+        box_from, box_to, box_source = share_of_key(review["boxFromM"]), share_of_key(review["boxToM"]), "review"
+    else:
+        segs = []
+        for a, b in runs(garage):
+            if segs and a - segs[-1][1] <= 15:
+                segs[-1] = (segs[-1][0], b)
+            else:
+                segs.append((a, b))
+        segs = [sg for sg in segs if (sg[1] - sg[0]) * STEP >= 40]
+        if not segs:
+            raise SystemExit("revisión: ningún tramo de garajes junto a la calle; dé boxFromM/boxToM")
+        a, b = max(segs, key=lambda sg: sg[1] - sg[0])
+        box_from, box_to, box_source = float(lane_share[a]), float(lane_share[b]), "garages"
+    # Distancia a la pista donde están los boxes, en el marco de la pista.
+    idx = keys % n
+    d_track = np.einsum("ij,ij->i", world - pts[idx], normal[idx])
+    in_box = (t / total >= box_from) & (t / total <= box_to)
+    entry_key, exit_key = int(keys[0]), int(keys[-1])
+    confidence = "high" if line_share is not None and snapped_share >= 0.5 else ("medium" if line_share is not None else "low")
+    box_rows = [r for r in range(m) if box_from <= lane_share[r] <= box_to and not np.isnan(width[r])]
+    finite = width[np.isfinite(width)]
+    result = {
+        "generator": f"extract_pitlane.py v{VERSION}",
+        "source": os.path.basename(source),
+        "spline": os.path.basename(spline_path),
+        "frame": "gltf",
+        "found": True,
+        "review": True,
+        "stepM": STEP,
+        "side": "left" if sign > 0 else "right",
+        "startAtEdge": bool(review.get("startAtEdge")),
+        "endAtEdge": bool(review.get("endAtEdge")),
+        "entryEdgeM": None if edge_in is None else round(edge_in, 2),
+        "exitEdgeM": None if edge_out is None else round(edge_out, 2),
+        "entry": {"index": int(entry_key % n), "share": round((entry_key % n) / n, 5), "metresFromLine": round(entry_key * STEP, 1),
+                  "how": "review-edge" if edge_in is not None else "review"},
+        "exit": {"index": int(exit_key % n), "share": round((exit_key % n) / n, 5), "metresFromLine": round(exit_key * STEP, 1),
+                 "how": "review-edge" if edge_out is not None else "review"},
+        "lineShare": None if line_share is None else round(line_share, 4),
+        "box": {"fromShare": round(box_from, 4), "toShare": round(box_to, 4), "midShare": round((box_from + box_to) / 2, 4),
+                "lengthM": round((box_to - box_from) * total), "source": box_source},
+        "lengthM": round(total, 1),
+        "offsetM": round(float(np.median(np.abs(d_track[in_box] if in_box.any() else d_track))), 1),
+        "widthM": round(float(np.median(width[box_rows])) if box_rows else (float(np.median(finite)) if len(finite) else 0.0), 1),
+        "trackHalfWidthM": None if edge_in is None else round(edge_in, 1),
+        "splineOnAsphaltShare": round(on_near, 3), "splineUnderRoofShare": round(tall_near, 3),
+        "quality": {
+            "confidence": confidence,
+            "snappedShare": round(snapped_share, 3),
+            "maxSnapM": round(float(np.max(np.abs(shift))), 2),
+            "garageShare": round(float(garage.mean()), 3),
+            "controlPoints": len(ctrl),
+        },
+        "points": points,
+    }
+    write_json(target, result)
+    log("calle de boxes (revisión)", result["side"], f"{total:.0f} m;", f"entrada {entry_key * STEP:.0f} m, salida {exit_key * STEP:.0f} m de la meta;",
+        "meta en", result["lineShare"], "; boxes", box_source, result["box"]["lengthM"], "m; ajustada", f"{snapped_share * 100:.0f} %;",
+        "confianza", confidence)
+    if options["preview"]:
+        preview(options["preview"], data, world[:, 0], world[:, 1], np.array(zs), result["box"], line_share)
+    for path in (scratch, scratch_lane):
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+
+
 # --------------------------------------------------------------------- main
 
 def main():
@@ -432,6 +690,9 @@ def main():
     cls = classify(z, height[rows], rgb)
     if options["debug"]:
         save_debug(options["debug"], cls, None, centre_col)
+    if options["dump_grid"]:
+        np.savez_compressed(options["dump_grid"], cls=cls, offsets=offsets, keys=np.arange(-half_rows, half_rows + 1) * STEP,
+                            vmax=np.max(rgb, axis=-1).astype(np.float32))
 
     profiles = {sign: side_profiles(cls, centre_col, sign) for sign in (1, -1)}
     paved = {sign: paved_mask(profiles[sign]) for sign in (1, -1)}
@@ -472,6 +733,10 @@ def main():
         log(f"  candidata {'izq' if c['sign'] > 0 else 'der'}: {(c['first'] - half_rows) * STEP:.0f}..{(c['last'] - half_rows) * STEP:.0f} m, "
             f"centro {c['offset']:.1f} m, ancho {c['width']:.1f} m, garajes {c['G']:.0f} m, separada {c['S']:.0f} m, "
             f"fundida {c['M']:.0f} m, puntuación {c['score']:.0f}")
+
+    if options["review"]:
+        review_lane(options, source, spline_path, target, data, pts, height, normal, bvh, top, on_near, tall_near, scratch)
+        return
 
     best = next((c for c in candidates if c["G"] >= MIN_GARAGES and garage_zone(c["chain"], len(rows))), None)
     reason = None

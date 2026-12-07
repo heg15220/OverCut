@@ -38,6 +38,18 @@ describe("HUD-PIT data schemas (§8.2)", () => {
   it.todo("HP-1: hud.json broadcast.telemetry.{layout, core, pedals, energy, aeroChip, fuel, boost} against hud.schema.json");
   it.todo("HP-2: hud.json driverPanel.{compact, stateTitle, stopWindow, effects, fuel, gaps, pitCard, hoverDelayMs} and layout.cards.foldIn against hud.schema.json");
   it.todo("HP-3: data/car-flaps.json against car-flaps.schema.json and cameras.json aeroFlaps against cameras.schema.json");
-  it.todo("HP-4: race-pit.json pitLane.entryApproach against data/balance/race-pit.schema.json");
+  it("HP-4: race-pit.json pitLane.entryApproach against data/balance/race-pit.schema.json (off until OVT-3, §5.4)", () => {
+    const { ok, errors } = validate(racePitSchema, RACE_PIT);
+    expect(errors).toBeNull();
+    expect(ok).toBe(true);
+    const block = RACE_PIT.pitLane.entryApproach;
+    expect(block.enabled).toBe(false);
+    expect(block.status).toBe("pending");
+    // The schema closes the block: a key outside §5.4 (or a missing one) fails it.
+    expect(validate(racePitSchema, { ...RACE_PIT, pitLane: { ...RACE_PIT.pitLane, entryApproach: { ...block, extra: 1 } } }).ok).toBe(false);
+    const { view, ...withoutView } = block;
+    expect(view).toBeTruthy();
+    expect(validate(racePitSchema, { ...RACE_PIT, pitLane: { ...RACE_PIT.pitLane, entryApproach: withoutView } }).ok).toBe(false);
+  });
   it.todo("HP-5: data/balance/pit-crew.json against pit-crew.schema.json and data/pit-crew-assets.json against pit-crew-assets.schema.json");
 });

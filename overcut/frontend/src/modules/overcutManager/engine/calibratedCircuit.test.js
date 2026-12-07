@@ -282,13 +282,35 @@ describe("RF-3D-03 · real pit lane on a calibrated circuit (extract_pitlane.py)
     expect(Math.abs(atLine.heading)).toBeLessThan(0.05);
   });
 
-  it("leaves and rejoins the track without a jump", () => {
+  it("leaves and rejoins the track at its edge on the pit side, not at its axis (HUD-PIT HP-4, amendment §9.5 of criterion 7.2)", () => {
+    // A reviewed lane (extract_pitlane.py --review, startAtEdge/endAtEdge): its ends are on the track's edge on the pit
+    // side, 6 m to the right of this rectangle's axis, and meshPitLane keeps them there (≤ 0.5 m), no longer on the axis.
+    const edge = 6;
+    const lane = laneBeside(-400, 520).map(([x, y]) => [x, Math.min(-edge, y)]);
+    const circuit = build({ points: decimetres(lane), startAtEdge: true, endAtEdge: true, entryEdgeM: edge, exitEdgeM: edge });
+    const near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+    const side = circuit.pit.side;
+    const edgeAt = (share) => {
+      const p = poseAt(circuit, share);
+      return { x: p.x - Math.sin(p.heading) * side * edge, y: p.y + Math.cos(p.heading) * side * edge };
+    };
+    expect(near(pitPoseAt(circuit, 0), edgeAt(circuit.pit.entry))).toBeLessThan(0.5);
+    expect(near(pitPoseAt(circuit, 1), edgeAt(circuit.pit.exit))).toBeLessThan(0.5);
+    expect(near(pitPoseAt(circuit, 0), poseAt(circuit, circuit.pit.entry))).toBeGreaterThan(edge - 0.5);
+    expect(circuit.pit.startAtEdge).toBe(true);
+    expect(circuit.pit.entryEdgeM).toBeCloseTo(edge, 1);
+    const path = circuit.pit.path;
+    for (let k = 1; k < path.length; k += 1) expect(near(path[k], path[k - 1])).toBeLessThan(8);
+  });
+
+  it("keeps the ends of a lane extracted before HP-4 (no startAtEdge) on the axis until it is re-extracted", () => {
+    // The nine mesh lanes of splines.json from before HP-4 still end on the axis; moving them would change the engine's
+    // lane (and the golden, §7) - each moves to the edge when its review.pit is written and the pitlane stage runs.
     const circuit = build({ points: decimetres(laneBeside(-400, 520)) });
     const near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
     expect(near(pitPoseAt(circuit, 0), poseAt(circuit, circuit.pit.entry))).toBeLessThan(0.5);
     expect(near(pitPoseAt(circuit, 1), poseAt(circuit, circuit.pit.exit))).toBeLessThan(0.5);
-    const path = circuit.pit.path;
-    for (let k = 1; k < path.length; k += 1) expect(near(path[k], path[k - 1])).toBeLessThan(8);
+    expect(circuit.pit.startAtEdge).toBeUndefined();
   });
 
   it("keeps where the garages are, and stops the cars at a box before the line", () => {
