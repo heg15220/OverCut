@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 OLD_NAMES = ("cars", "heroes", "circuits", "splines", "manifest", "steering", "cockpit", "helmets")
+PACKAGE_STAGES = ("flaps", "pitlane", "crew")
 
 
 def old_order(args):
@@ -46,7 +47,13 @@ class StagesTest(unittest.TestCase):
         self.mod = importlib.reload(build_assets)
 
     def test_same_stage_names(self):
-        self.assertEqual(sorted(self.mod.STAGES), sorted(OLD_NAMES))
+        # The packages of wave 1 add their own stage in their hole (HP-3 flaps, HP-4 pitlane, HP-5 crew).
+        self.assertEqual(sorted(n for n in self.mod.STAGES if n not in PACKAGE_STAGES), sorted(OLD_NAMES))
+
+    def test_crew_runs_only_when_asked_after_helmets(self):
+        # HUD-PIT HP-5 (§6.3): `crew` only on its own request, after helmets (it reuses the helmet base) and before manifest.
+        self.assertNotIn("crew", self.mod.stages_to_run([]))
+        self.assertEqual(self.mod.stages_to_run(["manifest", "crew", "helmets"]), ["helmets", "crew", "manifest"])
 
     def test_same_order_for_every_subset(self):
         for k in range(len(OLD_NAMES) + 1):

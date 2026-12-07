@@ -30,7 +30,9 @@ describe("pitCrewRig.update (HP-0: the capsule crew of before)", () => {
     expect(crew).toBeTruthy();
     expect(scene.children).toContain(crew);
     expect(crew.userData.owner).toBe("crew");
-    expect(crew.children).toHaveLength(24);
+    // HUD-PIT HP-5 filled the module: one post per crew role of the era (three/pitCrew.js; capsules without the crew
+    // GLB), no longer HP-0's dozen fixed capsules (24 meshes).
+    expect(crew.children.filter((child) => child.name.startsWith("crew-")).length).toBeGreaterThan(0);
     expect([crew.position.x, crew.position.y, crew.position.z]).toEqual([5, 0.2, 7]);
     expect(crew.rotation.y).toBeCloseTo(-1, 12);
     rig.update({}, { stopped: false, inPit: false, heading: 0 }, null, { car, focusId: null, x: 0, z: 0, ground: 0 });

@@ -192,9 +192,14 @@ export const pitStageEvents = (stage, tau, pose = {}) => {
   const info = typeof stage === "object" ? stage : null;
   const since = info && Number.isFinite(info.t) ? Math.max(0, info.t) : 0;
   const began = tau - since;
-  const list = info && Array.isArray(info.events) ? info.events : pose && Array.isArray(pose.pitEvents) ? pose.pitEvents : null;
-  if (list && info && Number.isFinite(info.start)) {
-    const stopBegan = began - info.start;
+  // HUD-PIT HP-5 (§6.3, §7): the stop's one-shots come from the engine's plan, `pose.stopPlan.events` (the one list the
+  // pit-crew view also reads, three/pitCrew.js crewEventsOf); `pitStage.events` / `pose.pitEvents` as before.
+  const planEvents = pose && pose.stopPlan && Array.isArray(pose.stopPlan.events) ? pose.stopPlan.events : null;
+  const list = info && Array.isArray(info.events) ? info.events : planEvents || (pose && Array.isArray(pose.pitEvents) ? pose.pitEvents : null);
+  // The stop began `stopT` seconds ago (the engine's stop clock, HP-0) or, without it, at the stage's start.
+  const clockBegan = pose && Number.isFinite(pose.stopT) ? tau - pose.stopT : null;
+  if (list && (clockBegan !== null || (info && Number.isFinite(info.start)))) {
+    const stopBegan = clockBegan !== null ? clockBegan : began - info.start;
     return list
       .filter((event) => event && PIT_EVENT_KINDS.includes(event.kind) && Number.isFinite(event.t))
       .map((event) => ({ kind: event.kind, wheel: event.wheel || null, at: stopBegan + event.t }));
