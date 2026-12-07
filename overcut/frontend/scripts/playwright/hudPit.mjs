@@ -17,7 +17,7 @@
  *     --camera <n>         presses "next camera" n times once live (default 0: the director's)
  *     --scenario <id>      onboard | pit-stop | pit-entry | session | setup (default onboard)
  *     --viewport <WxH>     default 1920x1080 (repeatable: --viewport 1366x768)
- *     --steps <json>       extra steps after the scenario's: [{"click": "regex"} | {"eval": "js expression"} | {"fill": "regex", "value": "text"}
+ *     --steps <json>       extra steps after the scenario's: [{"click": "regex"} | {"eval": "js expression"} | {"waitText": "regex", "timeout": ms} | {"fill": "regex", "value": "text"}
  *                          | {"wait": ms} | {"key": "Escape"} | {"shot": "name"}]
  *     --browser <path>     Chromium executable
  *     --headed             show the window
@@ -156,6 +156,15 @@ const run = async () => {
       for (const step of [...PLAN[SCENARIO], ...EXTRA]) {
         if (step.wait) {
           await page.waitForTimeout(step.wait);
+          continue;
+        }
+        if (step.waitText) {
+          // Wait until a text shows (e.g. the card's "Vuelta de entrada"), up to step.timeout ms.
+          try {
+            await page.getByText(re(step.waitText)).first().waitFor({ timeout: step.timeout || TIMEOUT * 6 });
+          } catch (error) {
+            console.log("waitText timed out:", step.waitText);
+          }
           continue;
         }
         if (step.eval) {

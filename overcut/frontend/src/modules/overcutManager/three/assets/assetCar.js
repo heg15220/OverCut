@@ -38,6 +38,7 @@ import { LOD_DISTANCES } from "./manifest";
 import { loadGltf } from "./loader";
 import { anisotropyFor } from "../studio";
 import { attachWheelDisplay, compoundBandMaterial, groovePaintMaterial, tyreMarkingEraOf, tyreMarkingOf } from "../carModel";
+import TYRE_MARKINGS from "../../data/balance/tyre-markings.json";
 import { WHEEL_DISPLAY, wheelLayoutFor } from "../wheelDisplay";
 import { driverEyeOf, glbDirToCar, glbPointToCar, steeringOf, wheelScreenPose } from "./steering";
 import { createWheelPivot, wheelFrameOf } from "../steeringRig";
@@ -66,6 +67,7 @@ const sharpen = (root, anisotropy) => {
   });
 };
 
+const TYRE_MARKINGS_RUBBER = TYRE_MARKINGS.rubber;
 const WHEEL_NODES = ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"];
 
 /**
@@ -77,6 +79,26 @@ const WHEEL_NODES = ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"];
  * rim's share of the radius is the season's (carBody.js carSpec tf.rim / tf.r). Returns the meshes, hidden until a
  * compound is fitted (none for a node without geometry).
  */
+/** One shared plain-rubber material per colour (tyre-markings.json rubber), for the GLB tyres' own sidewalls. */
+const plainRubber = new Map();
+const TYRE_MATERIAL = /tyre|tire|pirelli|bridgestone|goodyear|michelin|sidewall/i;
+const TREAD_MATERIAL = /tread/i;
+export const plainTyreSidewalls = (node) => {
+  node.traverse((child) => {
+    if (!child.isMesh || !child.material || Array.isArray(child.material)) return;
+    const name = child.material.name || "";
+    if (!TYRE_MATERIAL.test(name) || TREAD_MATERIAL.test(name)) return;
+    const colour = TYRE_MARKINGS_RUBBER;
+    if (!plainRubber.has(colour)) {
+      const material = new THREE.MeshStandardMaterial({ color: colour, roughness: 0.9, metalness: 0 });
+      material.name = "plain_tyre_sidewall";
+      material.userData.shared = true;
+      plainRubber.set(colour, material);
+    }
+    child.material = plainRubber.get(colour);
+  });
+};
+
 const ringGeometries = new Map();
 export const compoundBandsOf = (node, year = 2024) => {
   node.updateMatrixWorld(true);
@@ -203,6 +225,10 @@ export const levelFrom = (gltf, asset, renderer = null) => {
     }
   });
   holder.userData.wheelNodes = wheels;
+  // RF-SIM-03: the sidewall the model brings painted with ITS compound (a "tyre"/"tire" material: generic_tyre_sof on
+  // the 2012 cars) is drawn as plain rubber, so only our compound marking shows (it left a yellow medium band by the
+  // rim under our red soft ring).
+  Object.values(wheels).forEach((node) => plainTyreSidewalls(node));
   holder.userData.compoundBands = Object.values(wheels).flatMap((node) => compoundBandsOf(node, asset?.season ?? 2024));
   // RF-3D-05 / RF-SIM-01: the steering wheel split into its own node by the pipeline (data/car-steering.json node,
   // tools/assets/blender/split_steering.py): turned about its local Z (the column) from its rest rotation.
