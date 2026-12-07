@@ -751,7 +751,7 @@ const steer = (sim, i, dt) => {
   // (into the last corner it sweeps across the road): the room's edge moving with it is the line's movement, not the
   // car's - the car is carried by it and steers the rest at its own lateral speed.
   const boxing = sim.latState[i] === LANE.PIT;
-  const carried = boxing && G.pitTarget[i] === G.pitTarget[i] ? G.target[i] - G.pitTarget[i] : 0;
+  const carried = boxing && Number.isFinite(G.pitTarget[i]) ? G.target[i] - G.pitTarget[i] : 0;
   G.pitTarget[i] = boxing ? G.target[i] : NaN;
   const diff = G.target[i] - sim.lat[i] - carried;
   const dist = Math.abs(diff);
