@@ -3118,19 +3118,19 @@
     {
       "kind": "circuit",
       "splineId": "silverstone-8",
-      "release": "circuitos-silverstone-circuit-2024-layout",
-      "repoFolder": "Silverstone Circuit 2024 layout",
-      "source": "https://sketchfab.com/3d-models/silverstone-circuit-2024-layout-bbaf4b12d5244c76998fd44f771fc0b3",
+      "release": "circuitos-silverstone",
+      "repoFolder": "Silverstone",
+      "source": "https://sketchfab.com/3d-models/silverstone-02421dddc0574649a8d2e6546747a172",
       "riskRipped": true,
       "confidence": "high",
       "evidence": [
-        "Sketchfab https://sketchfab.com/3d-models/silverstone-circuit-2024-layout-bbaf4b12d5244c76998fd44f771fc0b3: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
-        "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+        "Sketchfab https://sketchfab.com/3d-models/silverstone-02421dddc0574649a8d2e6546747a172: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+        "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
       ],
-      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3).",
+      "note": "Ripped from a commercial game or sim: exclude from public builds (SRS 3.3, 7.3). 2026-12-07: replaces the Tyler_Dave 'Silverstone Circuit 2024 layout' (groove-only track mesh).",
       "licenseOnSketchfab": "CC Attribution",
       "licenseMatchesAttribution": true,
-      "checked": "2026-11-28"
+      "checked": "2026-12-07"
     },
     {
       "kind": "circuit",

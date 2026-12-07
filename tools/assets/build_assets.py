@@ -1,7 +1,7 @@
 """Pipeline offline de assets de OverCut Manager (ADR-001, SRS 4.3, fase 2).
 
 Uso (desde la raíz del repo OverCut o desde tools/assets):
-  python tools/assets/build_assets.py [cars] [heroes] [circuits] [pitlane] [splines] [manifest] [steering] [cockpit] [helmets] [--only <id>] [--jobs 3] [--force] [--renders <carpeta>] [--review <carpeta>] [--keep-circuits] [--split-renders <carpeta>] [flaps [--dry] [--renders [carpeta]]]
+  python tools/assets/build_assets.py [cars] [heroes] [circuits] [pitlane] [splines] [manifest] [steering] [cockpit] [helmets] [--only <id>] [--jobs 3] [--force] [--renders <carpeta>] [--review <carpeta>] [--keep-circuits] [--keep-cars] [--split-renders <carpeta>] [flaps [--dry] [--renders [carpeta]]]
   python tools/assets/build_assets.py --list-stages [etapas...]   lista las etapas que se ejecutarían, en orden, sin ejecutarlas
   python tools/assets/build_assets.py --help                      este texto
 
@@ -83,7 +83,8 @@ Etapas (orden de ejecución):
   manifest  escribe manager-assets.json (SRS 4.3) con licencia y autor sacados de cada GLB, el fichero
             compacto de splines que lee el motor y copia las splines completas junto a los GLB. Con
             --keep-circuits rehace solo las entradas de los coches y deja los circuitos y las splines del motor
-            como estaban (tras `steering`, sin la caché de circuitos).
+            como estaban (tras `steering`, sin la caché de circuitos). Con --keep-cars, lo contrario: rehace solo los
+            circuitos (y data/splines.json) y deja los coches como estaban.
 
   splines   solo data/splines.json (motor): bucle, calle de boxes y datos de pista (anchura, trazada, curvatura,
             marcas del pit lane; docs/manager/SIM-FISICA.md WP1), sin tocar el manifiesto. No se ejecuta si también
@@ -695,17 +696,49 @@ def stage_cars(only, jobs_n, force):
 
 # ------------------------------------------------------------------ circuits
 
+def scaled_source(item, source, force):
+    """GLB fuera de escala (assets.config.json `scale`, RF-3D-05, RNF-03): una copia escalada a metros reales en
+    <out>/circuits/<id>.scaled-<k>.glb, que hace de origen para la spline, la anchura y el GLB del juego."""
+    sid = item["splineId"]
+    scale = float(item["scale"])
+    target = OUT / "circuits" / f"{sid}.scaled-{scale:g}.glb"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if force or not newer(target, source):
+        log("escala", sid, scale)
+        for old in (OUT / "circuits").glob(f"{sid}.scaled-*.glb"):
+            old.unlink()
+        blender("prepare_circuit.py", source, target, "--scale", scale, logfile=OUT / "circuits" / f"{sid}.scaled.log")
+    return target
+
+
 def build_circuit(item, force):
     sid = item["splineId"]
     source = download(item["release"], item["file"])
+    if item.get("scale"):
+        source = scaled_source(item, source, force)
     work = CACHE / "splines"
     work.mkdir(parents=True, exist_ok=True)
     raw = work / f"{sid}.raw.json"
-    if force or not newer(raw, source):
+    # Guía manual de la vuelta (review.guide: puntos de control [x, z] glTF en el sentido de carrera, en línea o en
+    # tools/assets/guides/<id>.json), para mallas
+    # donde la extracción automática no saca el ciclo del GP (README, «Guía manual»).
+    guide_points = (item.get("review") or {}).get("guide")
+    if isinstance(guide_points, str):
+        # Ruta (relativa a tools/assets) de un fichero versionado con {"points": [[x, z], ...]}.
+        guide_points = json.loads((HERE / guide_points).read_text(encoding="utf-8"))["points"]
+    guide_file = work / f"{sid}.guide.json"
+    if guide_points:
+        text = json.dumps({"points": guide_points}) + "\n"
+        if not guide_file.exists() or guide_file.read_text(encoding="utf-8") != text:
+            guide_file.write_text(text, encoding="utf-8")
+    if force or not newer(raw, source, *([guide_file] if guide_points else [])):
         log("spline", sid)
         geo = ["--geo", GEO, "--geo-id", item["geoId"]] if item.get("geoId") and GEO.exists() else []
         method = ["--method", item["method"]] if item.get("method") else []
         method += ["--group", item["group"]] if item.get("group") else []
+        method += ["--guide", guide_file] if guide_points else []
+        method += ["--guide-reach", item["guideReachM"]] if item.get("guideReachM") else []
+        method += ["--no-snap"] if (item.get("review") or {}).get("guideNoSnap") else []
         blender("extract_spline.py", source, raw, "--km", item["km"], *geo, *method, logfile=work / f"{sid}.log")
     review = item.get("review", {})
     aligned = work / f"{sid}.json"
@@ -955,6 +988,10 @@ def engine_spline(item, data):
     # HUD-PIT HP-4: la calle revisada a mano (etapa pitlane, .cache/pitlane/) manda sobre la automática.
     reviewed_lane, reviewed_marks = reviewed_pit(item)
     pit = compact_pit(reviewed_lane or CACHE / "splines" / f"{sid}.pitlane.json")
+    # review.pitProcedural: la calle automática es falsa (un vial, no los boxes) y no hay revisión review.pit: el motor
+    # usa la calle procedural (engine/trackGeometry.js) hasta que se revise a mano.
+    if (item.get("review") or {}).get("pitProcedural") and not reviewed_lane:
+        pit = None
     # Datos de pista de racing_line.mjs (docs/manager/SIM-FISICA.md §3.1 y §3.8): campos nuevos; los de antes no
     # cambian (engine/trackGeometry.js, venue.circuitFor y three/racingLine.js no leen los nuevos).
     track_path = CACHE / "splines" / f"{sid}.track.json"
@@ -1055,7 +1092,7 @@ def stage_steering(only, renders=None, jobs_n=3, split_renders=None):
     heads = json.loads(subprocess.check_output(["node", str(HERE / "car_heads.mjs")], cwd=HERE, text=True))
     args = []
     split_cars = []
-    for job in car_jobs(only):
+    for job in ([] if keep_cars else car_jobs(only)):
         info_path = CARS_IN / f"{job['id']}.json"
         lod0 = CARS_IN / f"{job['id']}.lod0.glb"
         if not info_path.exists() or not lod0.exists():
@@ -1226,16 +1263,17 @@ def stage_cockpit(only):
     return [] if result.returncode == 0 else [("cockpit", f"cockpit_rims.mjs salió con {result.returncode}")]
 
 
-def stage_manifest(only=None, keep_circuits=False):
+def stage_manifest(only=None, keep_circuits=False, keep_cars=False):
     """manager-assets.json. With --only (a car id, team or season) only those cars' entries are rebuilt from this
     checkout's .cache/out and public dir; every other car, the circuits and the engine splines stay as they are
-    (a single re-normalised car, e.g. cars.overrides noseFlip, without the 6 GB of every processed GLB)."""
+    (a single re-normalised car, e.g. cars.overrides noseFlip, without the 6 GB of every processed GLB).
+    With --keep-cars only the circuits (and data/splines.json) are rebuilt and the cars stay as they are."""
     copy_transcoder()
     car_risk, circuit_risk = load_provenance()
     chassis = chassis_names()
     curated = json.loads(CURATED.read_text(encoding="utf-8"))
     cars, circuits, engine = [], [], {}
-    for job in car_jobs(only):
+    for job in ([] if keep_cars else car_jobs(only)):
         info_path = OUT / "cars" / f"{job['id']}.json"
         lods = [PUBLIC / "cars" / str(job["season"]) / f"{job['id']}.lod{k}.glb" for k in range(len(CONFIG["cars"]["lods"]))]
         if not info_path.exists() or not all(p.exists() for p in lods):
@@ -1275,6 +1313,8 @@ def stage_manifest(only=None, keep_circuits=False):
         rebuilt = {(c["season"], c["teamRef"]) for c in cars}
         cars += [c for c in previous["cars"] if (c["season"], c["teamRef"]) not in rebuilt]
         circuits = previous["circuits"]
+    if keep_cars and not (only or keep_circuits):
+        cars = json.loads((ROOT / CONFIG["manifest"]).read_text(encoding="utf-8"))["cars"]
     for item in ([] if (only or keep_circuits) else CONFIG["circuits"]):
         sid = item["splineId"]
         aligned = CACHE / "splines" / f"{sid}.json"
@@ -1895,7 +1935,7 @@ def _stage_crew(o):
 
 
 def _stage_manifest(o):
-    stage_manifest(o["only"], keep_circuits=o["keep_circuits"])
+    stage_manifest(o["only"], keep_circuits=o["keep_circuits"], keep_cars=o["keep_cars"])
     return []
 
 
@@ -1953,6 +1993,7 @@ def main():
         # Absolute: Blender runs from tools/assets, the path is the caller's.
         "split_renders": str(Path(args[args.index("--split-renders") + 1]).resolve()) if "--split-renders" in args else None,
         "keep_circuits": "--keep-circuits" in args,
+        "keep_cars": "--keep-cars" in args,
         "only_driver": "--only-driver" in args,
         # HUD-PIT HP-3: split_flaps.py measures only (no GLB, no renders), and draws the review renders.
         "dry": "--dry" in args,

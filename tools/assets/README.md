@@ -179,6 +179,23 @@ amarillo. Lo revisado se anota en `assets.config.json`, en el campo `review` del
 "review": { "approved": true, "mirror": true, "startShiftM": -180, "startReviewed": true, "note": "…" }
 ```
 
+### Guía manual, escala y calle procedural (2026-12-07; RF-3D-03, RF-3D-05, criterio 7.2)
+
+Cuando la extracción automática no saca la vuelta del GP (asfalto troceado, óvalo o circuito de club pegados, trazado
+real de otra época), se guía a mano:
+
+- `review.guide`: puntos de control `[x, z]` glTF de la vuelta, en línea o como ruta a `tools/assets/guides/<id>.json`
+  (`{"$comment", "points"}`). Con `"method": "guide"`, `extract_spline.py --guide` los toma como trazado colocado (sin
+  ICP) y los ciñe al asfalto (30/15/8 m) como el método `auto`; con `cycle-geo` sustituyen al trazado real como guía de
+  las aristas. `review.guideNoSnap` (`--no-snap`) no los ciñe (guía ya centrada entre bordes). Para dibujarlos,
+  `OVERCUT_DEBUG_CLOUD=<json>` vuelca los esqueletos de cada malla candidata; las guías de 2026-12-07 salen del trazado
+  real de bacinger colocado por Procrustes e ICP sobre esos esqueletos, o de la extracción automática con tramos
+  redibujados.
+- `scale`: el GLB se escala en `prepare_circuit.py --scale` antes de extraer (la escala sale de `extract_spline.py
+  --method auto --geo-scale`, que la imprime).
+- `review.pitProcedural`: la calle de boxes detectada es falsa (vial, vía de servicio, muro del óvalo) y el motor usa
+  la procedural hasta que se revise con `review.pit`.
+
 ### Calle de boxes revisada a mano (HUD-PIT HP-4, `review.pit`; RF-3D-03, criterio 7.2)
 
 Cuando `extract_pitlane.py` no encuentra la calle entera (Shanghái: solo veía el tramo tras la meta y el motor caía al
@@ -486,6 +503,15 @@ de frente y de lado. Sin estos GLB la vista usa las cápsulas (RF-3D-02). No se 
   - Los tejados y gradas quedan fuera de la máscara de asfalto.
   - Las alturas siguen la superficie de la carretera por continuidad.
   - Ninguno está reflejado (ICP recortado contra el trazado real).
+- 2026-12-07 (circuitos reales que el juego no cargaba): `node tools/assets/circuit_coverage.mjs [--gp] [--json f]`
+  recorre los 697 GP de los 38 packs con `venue.splineFor` y dice qué trazado pide cada uno, si tiene GLB y por qué no
+  se usa (informe en `docs/manager/validation/circuits/coverage.md`): de 330 GP con GLB real a 450 (35 trazados). Entran
+  Cataluña 2007-2020 y 2023-2026, Valencia, Silverstone 2010-2026 (GLB de SidewalkNZ), Red Bull Ring, Monza 1976-1999,
+  Suzuka 1987-2002, Indianápolis, Magny-Cours, Yas Marina 2021-2026, Jeddah, Hockenheim 1982-1991, Marina Bay 2008-2012 y
+  Jerez, con guía manual (`review.guide`), `scale` o revisión aprobada (ver «Guía manual, escala y calle procedural»);
+  `manifest --keep-cars` rehace solo circuitos y splines del motor. Montreal 2002-2026 ya cargaba; los GP de 1986-2001
+  piden otras versiones del trazado (montreal-2..5) sin GLB. Fuera: Zandvoort (peraltes), Fuji, Baréin 2010, Paul Ricard,
+  Zolder y Brands Hatch.
 - Calle de boxes: `blender/extract_pitlane.py` la saca de la malla (garajes y carril paralelo) y el motor la usa en 9
   circuitos. Silverstone 1999 no tiene garajes en el modelo; Spa y Shanghái vuelven a la calle procedural.
 

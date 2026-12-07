@@ -1,13 +1,17 @@
 """Prepara un circuito GLB para el juego (RF-3D-01, RF-3D-03, ADR-001).
 
 Uso:
-  blender -b --python prepare_circuit.py -- <circuito.glb> <salida.glb> [--mirror]
+  blender -b --python prepare_circuit.py -- <circuito.glb> <salida.glb> [--mirror] [--scale <k>]
 
 Aplana la jerarquía de Sketchfab y aplica transformaciones, de modo que las coordenadas glTF de salida sean
 las mismas en que se extrajo la spline. Con `--mirror` refleja el modelo en X (y da la vuelta a las caras):
 los circuitos extraídos de juegos con ejes de mano izquierda vienen reflejados respecto al trazado real, y
 `align_spline.mjs` lo detecta comparando con el trazado georreferenciado. La spline se refleja igual
 (x -> -x), así que siguen alineadas. CC BY permite la adaptación; un GLB CC BY-ND nunca se refleja.
+
+Con `--scale <k>` (assets.config.json `circuits[].scale`) escala el modelo entero por k desde el origen: algunos GLB
+vienen fuera de escala (Jeddah, Paul Ricard, Jerez, Hockenheim 1988) y los coches van a escala real. build_assets.py
+lo aplica antes de extraer la spline, así que la spline, la anchura y el GLB del juego salen ya en metros reales.
 """
 
 import os
@@ -25,6 +29,7 @@ def main():
     args = script_args()
     source, target = args[0], args[1]
     mirror = "--mirror" in args
+    scale = float(args[args.index("--scale") + 1]) if "--scale" in args else 1.0
     meshes = import_glb(source)
     for ob in meshes:
         world = ob.matrix_world.copy()
@@ -41,6 +46,11 @@ def main():
         ob.select_set(True)
     bpy.context.view_layer.objects.active = meshes[0]
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    if scale != 1.0:
+        grow = Matrix.Scale(scale, 4)
+        for ob in meshes:
+            ob.data.transform(grow)
+            ob.data.update()
     if mirror:
         flip = Matrix.Scale(-1, 4, (1, 0, 0))
         for ob in meshes:
@@ -52,7 +62,7 @@ def main():
             bm.free()
             ob.data.update()
     bpy.ops.export_scene.gltf(filepath=target, export_format="GLB", export_yup=True, export_apply=True, export_extras=True, use_selection=False)
-    log("circuito", os.path.basename(target), "reflejado" if mirror else "sin reflejar", len(meshes), "mallas")
+    log("circuito", os.path.basename(target), "reflejado" if mirror else "sin reflejar", f"escala {scale}" if scale != 1.0 else "", len(meshes), "mallas")
 
 
 if __name__ == "__main__":

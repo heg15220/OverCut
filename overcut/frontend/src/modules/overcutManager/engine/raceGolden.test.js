@@ -42,6 +42,9 @@
  * Monaco's real lane instead of the procedural one), the rejoin on the traction limit charged with the stop
  * (pitLane.js rejoinTailLoss) and race-pit.json extraLoss recalibrated against its `calibration`: state.pitLane moves
  * on those circuits, and with it the strategies and every race run there.
+ * 2026-12-07 (wp/circuits-real, RF-3D-03, criterio 7.2): race-physics.json downforce gains calibrated levels for
+ * jeddah, indianapolis, red_bull_ring and marina_bay (new mesh splines); only the 2015 race moves, by microseconds.
+ * Both regenerated together after merging the two branches (main checkout, 07/12/2026).
  */
 
 import crypto from "crypto";
