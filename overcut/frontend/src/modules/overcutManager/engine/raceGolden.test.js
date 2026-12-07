@@ -37,6 +37,11 @@
  * 2026-12-07 (71ef6f01, RF-CMD-01): the player's cars bring an automatic engineer (driver-attributes.json
  * effects.engineer): pace, mix and energy run by rivalCalls' rules until the pit wall orders; every race with a
  * player's car moves.
+ * 2026-12-07 (wp/pit-lane-real, HUD-PIT HP-4 capas 1 y 2; RF-SIM-12, RF-3D-03): the pit lanes of 16 mesh circuits
+ * reviewed by hand (data/splines.json: ends on the pit-side edge, boxes along the row of garages - also past the line -,
+ * Monaco's real lane instead of the procedural one), the rejoin on the traction limit charged with the stop
+ * (pitLane.js rejoinTailLoss) and race-pit.json extraLoss recalibrated against its `calibration`: state.pitLane moves
+ * on those circuits, and with it the strategies and every race run there.
  */
 
 import crypto from "crypto";

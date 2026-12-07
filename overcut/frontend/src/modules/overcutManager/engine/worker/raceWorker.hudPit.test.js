@@ -83,11 +83,11 @@ describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and
   // drsEligible, aeroAvailable, laneS, stopT, stopPlan). Never regenerate them for HP-0: a change means the
   // contract wrote into the engine.
   // Re-recorded on 07/12/2026 after 2beedc43 (the KERS/energy deployment fix: deployment carried within the lap,
-  // the KERS store as the lap's allowance), and again after 71ef6f01 (the player's automatic engineer), deliberate engine changes; HP-0 itself still writes nothing into the engine.
+  // the KERS store as the lap's allowance), and again after 71ef6f01 (the player's automatic engineer), and again after HUD-PIT HP-4 capa 2 (07/12/2026, wp/pit-lane-real: the call at the pit approach and the car on the pit side, the reviewed lanes, every team's box in front of its garage, the rejoin on the traction limit), deliberate engine changes; HP-0 itself still writes nothing into the engine.
   const RECORDED = {
-    2024: "af7379cc0a1e3ebb953aa4573c69ce0456aa8bce8d8c461b78fa2c56b0409488",
-    2012: "82f6094003f98ec34dac517aaca2dc5c5745be424cfb382da230328d04605b24",
-    2026: "9e16fa35d78b44cb7953ee94becc0415347ff1b40bebf09d6ed7cec25af78c9e",
+    2024: "86236404492429e09a51db7c2871b8bec37ea829c6cc69063861ccc983c06345",
+    2012: "a360abc210189cbf39ecb97199156d9b86713c06d24f24c246014f6506820c2f",
+    2026: "c621102e9f1973251b62325fbe26bdb9501dff719798e97077593170a566b499",
   };
   // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).
   [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {
