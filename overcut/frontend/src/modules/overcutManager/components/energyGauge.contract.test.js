@@ -80,4 +80,10 @@ describe("energyGauge.js contract (HUD-PIT HP-0 §7)", () => {
     expect(el.getAttribute("aria-valuenow")).toBe("80");
     expect(el.getAttribute("data-dir")).toBe("recovering");
   });
+
+  it("RNF-09: the meter carries aria-valuenow in its rendered markup, before any paint", () => {
+    const { renderToStaticMarkup } = require("react-dom/server");
+    expect(renderToStaticMarkup(<EnergyGauge model={model({ share: 0.42 })} size="band" />)).toMatch(/aria-valuenow="42"/);
+    expect(renderToStaticMarkup(<EnergyGauge model={model({ share: null })} size="band" />)).not.toMatch(/aria-valuenow/);
+  });
 });

@@ -29,9 +29,18 @@ const setAttr = (el, name, value) => {
   } else if (el.getAttribute(name) !== text) el.setAttribute(name, text);
 };
 
+/** The model's share clamped to 0..1, or null without one. */
+const shareOf = (model) => (model && Number.isFinite(model.share) ? Math.max(0, Math.min(1, model.share)) : null);
+
+/** aria-valuenow (0..100) of the model, undefined without a share (RNF-09: a meter carries its value from the first render). */
+const valueNowOf = (model) => {
+  const share = shareOf(model);
+  return share === null ? undefined : Math.round(share * 100);
+};
+
 export const paint = (el, model) => {
   if (!el) return el;
-  const share = model && Number.isFinite(model.share) ? Math.max(0, Math.min(1, model.share)) : null;
+  const share = shareOf(model);
   setAttr(el, "data-kind", model ? model.kind ?? "none" : "none");
   setAttr(el, "data-dir", model ? model.dir ?? "neutral" : "neutral");
   setAttr(el, "data-clipping", model && model.clipping ? "1" : "0");
@@ -50,7 +59,7 @@ export const EnergyGauge = ({ model = null, size = "band", busKey = null, bus = 
   useEffect(() => (bus && busKey ? bus.subscribe((frame) => paint(root.current, frame ? frame[busKey] : null)) : undefined), [bus, busKey]);
   if (!model || !model.kind) return null;
   return (
-    <div ref={root} className={`mn-energy-gauge mn-energy-gauge--${GAUGE_SIZES.includes(size) ? size : "band"}`} data-testid="energy-gauge" data-size={size} role="meter" aria-valuemin={0} aria-valuemax={100}>
+    <div ref={root} className={`mn-energy-gauge mn-energy-gauge--${GAUGE_SIZES.includes(size) ? size : "band"}`} data-testid="energy-gauge" data-size={size} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={valueNowOf(model)}>
       <div className="mn-energy-gauge__fill" style={{ transform: "scaleY(var(--share, 0))" }} />
     </div>
   );
