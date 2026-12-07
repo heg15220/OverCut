@@ -84,14 +84,17 @@ export function DamageRow({ damage, verdict, advice, onPitDialog }) {
 }
 
 /** A scale shown, not picked (the pace in its column): every step up to the current one lit, with its word. */
-const ScaleMark = ({ index, count, word, category = false }) => (
-  <span className="dc-scale" data-mode={category ? "category" : "scale"}>
+const ScaleMark = ({ index, count, word, category = false, auto = false }) => (
+  <span className="dc-scale" data-mode={category ? "category" : "scale"} data-auto={auto ? "1" : undefined}>
     <span className="dc-scale__steps" aria-hidden="true">
       {Array.from({ length: count }, (_, step) => (
         <i key={step} className={(category ? step === index : step <= index) ? "is-on" : ""} />
       ))}
     </span>
-    <span className="dc-scale__word">{word}</span>
+    <span className="dc-scale__word">
+      {word}
+      {auto && <small className="dc-auto" title={cardWord("auto.title")}> · {cardWord("auto.tag")}</small>}
+    </span>
   </span>
 );
 
@@ -237,6 +240,13 @@ export default function DriverCard({
   // ---- the engineer's calls on the card's radio channel (RF-CMD-03), once per change
   if (radioMemo && running) watchCalls(radioMemo, car.id, { windowState: stopWin?.state ?? null, share: hasBattery ? gauge.share : null, tyreState: tyreVerdict?.state ?? (tyreC ? null : temp.state) }, realNow);
 
+  // ---- RF-CMD-01: the automatic engineer (race.js setAuto, driver-attributes.json effects.engineer): a part on auto is
+  // the driver's own call each lap; an order takes it to manual until "Auto" is picked again.
+  const canAuto = Boolean(car.auto) && (!supports || supports("setAuto"));
+  const isAuto = (part) => canAuto && car.auto[part] !== false;
+  const withAuto = (part, options) => (canAuto ? [{ value: "auto", label: cardWord("auto.option"), effects: [] }, ...options] : options);
+  const valueOf = (part, current) => (isAuto(part) ? "auto" : current);
+
   // ---- orders, with the radio line
   const order = (kind, label, name, ...args) => {
     command(name, car.id, ...args);
@@ -301,7 +311,7 @@ export default function DriverCard({
             <small>{cardWord("life")}</small>
           </span>
           <span className="dc-col__order">
-            <ScaleMark index={paceIndex} count={paceKeys.length} word={MODE[car.mode] ? MODE[car.mode]() : ""} />
+            <ScaleMark index={paceIndex} count={paceKeys.length} word={MODE[car.mode] ? MODE[car.mode]() : ""} auto={isAuto("pace")} />
           </span>
           <span className="dc-col__health" title={tyreC ? undefined : temp.label}>
             {tyreC ? (
@@ -341,7 +351,7 @@ export default function DriverCard({
           </span>
           <span className="dc-col__order">
             {fuel.kind === "delta" && mixKeys.length > 0 ? (
-              <ScaleMark index={mixIndex} count={mixKeys.length} word={MIX[car.fuelMode] ? MIX[car.fuelMode]() : ""} category />
+              <ScaleMark index={mixIndex} count={mixKeys.length} word={MIX[car.fuelMode] ? MIX[car.fuelMode]() : ""} category auto={isAuto("mix")} />
             ) : refuel ? (
               <small>
                 {cardWord("fuel.load")} {cardWord("fuel.laps", { laps: car.pitRequest && Number.isFinite(car.pitRequest.fuel) ? car.pitRequest.fuel : fuelLoad ?? defaultFuel })}
@@ -378,7 +388,7 @@ export default function DriverCard({
           <small>{cardWord(gauge.kind === "allowance" ? "energy.allowance" : "energy.charge")}</small>
         </span>
         <span className="dc-col__order">
-          <ScaleMark index={modeIndex} count={energyModes.length} word={ERS[car.ersMode] ? ERS[car.ersMode]() : ""} category />
+          <ScaleMark index={modeIndex} count={energyModes.length} word={ERS[car.ersMode] ? ERS[car.ersMode]() : ""} category auto={isAuto("energy")} />
         </span>
         <span className="dc-col__health">
           <small data-dir={gauge.dir}>{cardWord(`dir.${gauge.dir}`)}</small>
@@ -401,7 +411,7 @@ export default function DriverCard({
       const options = paceOptions(paceKeys, { lifeLaps, wearFactor: car.wearFactor ?? 1 }).map((option) => ({ ...option, label: MODE[option.value]() }));
       return (
         <OrderPopover title={cardWord("pace")} onClose={close}>
-          <OrderList label={cardWord("pace")} options={options} value={car.mode} onPick={(mode) => order("pace", MODE[mode](), "setMode", mode)} />
+          <OrderList label={cardWord("pace")} options={withAuto("pace", options)} value={valueOf("pace", car.mode)} onPick={(mode) => (mode === "auto" ? order("pace", cardWord("auto.option"), "setAuto", "pace", true) : order("pace", MODE[mode](), "setMode", mode))} />
         </OrderPopover>
       );
     }
@@ -410,7 +420,7 @@ export default function DriverCard({
         const options = mixOptions(mixKeys, { kgPerLap }).map((option) => ({ ...option, label: MIX[option.value]() }));
         return (
           <OrderPopover title={cardWord("mix")} onClose={close}>
-            <OrderList label={cardWord("mix")} options={options} value={car.fuelMode} onPick={(mix) => order("mix", MIX[mix](), "setMix", mix)} />
+            <OrderList label={cardWord("mix")} options={withAuto("mix", options)} value={valueOf("mix", car.fuelMode)} onPick={(mix) => (mix === "auto" ? order("mix", cardWord("auto.option"), "setAuto", "mix", true) : order("mix", MIX[mix](), "setMix", mix))} />
           </OrderPopover>
         );
       }
@@ -432,7 +442,7 @@ export default function DriverCard({
       const options = energyOptions(rules, energyModes).map((option) => ({ ...option, label: ERS[option.value]() }));
       return (
         <OrderPopover title={cardWord("col.energy")} onClose={close}>
-          <OrderList label={cardWord("col.energy")} options={options} value={car.ersMode} onPick={(mode) => order("energy", ERS[mode](), "setErs", mode)} />
+          <OrderList label={cardWord("col.energy")} options={withAuto("energy", options)} value={valueOf("energy", car.ersMode)} onPick={(mode) => (mode === "auto" ? order("energy", cardWord("auto.option"), "setAuto", "energy", true) : order("energy", ERS[mode](), "setErs", mode))} />
         </OrderPopover>
       );
     }

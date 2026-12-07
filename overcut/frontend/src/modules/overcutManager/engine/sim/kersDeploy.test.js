@@ -32,7 +32,7 @@ const race = (mode, seed, circuit) => {
   let rises = 0;
   let laps = car.history.length;
   let before = soc[i];
-  for (let k = 0; k < 3600 && car.status === "running"; k += 1) {
+  for (let k = 0; k < 7200 && car.status === "running"; k += 1) {
     stepFor(state, 0.25);
     if (car.history.length === laps && soc[i] > before + 1e-9) rises += 1;
     laps = car.history.length;

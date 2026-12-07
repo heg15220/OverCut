@@ -200,6 +200,8 @@ const QUICK_COMMANDS = {
   // HUD-PIT HP-2 (§3.1, §3.4): the turbo boost of 1977-1988 (race.js setBoost: a turbo car and a level of the year only);
   // the card offers it from commandsFor(rules, car).boost, never by years.
   setBoost,
+  // RF-CMD-01: a part of a player's car back to its automatic engineer (race.js setAuto).
+  setAuto: RACE.setAuto,
   requestPit,
   cancelPit,
   delayStop,

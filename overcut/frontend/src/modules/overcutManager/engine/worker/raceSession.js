@@ -35,14 +35,14 @@ import {
   cancelPit, createStepRace, delayStop, requestPit, skipStop, runStepToFinish, setBoost, setDefence, setErs, setMix, setMode, setOvertakeRisk, setTactics, setTeamOrder, snapshot, stepFor, stepOnce,
   stepToNextEvent, toRaceState, weatherNow,
 } from "../sim";
-import { pitClockOf, stopPlanOf } from "../sim/stepRace";
+import { pitClockOf, setAuto, stopPlanOf } from "../sim/stepRace";
 import { commandsFor, rulesOf } from "../race";
 
 /**
  * RF-CMD-01/02: the orders the view may send, by name (the sim setters). HUD-PIT HP-0 (§7): `setBoost` (RF-CMD-01,
  * engine/turboBoost.js), checked by `ORDER_GUARDS` before it reaches the sim.
  */
-export const COMMANDS = { setMode, setMix, setErs, setBoost, requestPit, cancelPit, delayStop, skipStop, setTeamOrder, setDefence, setOvertakeRisk, setTactics };
+export const COMMANDS = { setMode, setMix, setErs, setBoost, setAuto, requestPit, cancelPit, delayStop, skipStop, setTeamOrder, setDefence, setOvertakeRisk, setTactics };
 
 /**
  * HUD-PIT HP-0 (§7): orders refused before they reach the sim (no log entry, no step: the race is untouched) - the

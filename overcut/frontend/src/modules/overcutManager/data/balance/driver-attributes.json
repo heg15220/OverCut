@@ -508,6 +508,12 @@
         }
       }
     },
+    "engineer": {
+      "$comment": "RF-CMD-01, RF-SIM-13: el ingeniero automático de los coches del jugador (race.js rivalCalls, los dos modos). Con una parte en auto, el piloto gestiona esa parte con las mismas reglas que la IA (ai: ritmo y cuidado de neumáticos, mezcla de combustible hasta la bandera, modo de energía); una orden del muro en esa parte la pasa a manual hasta que el jugador vuelve a elegir Auto (setAuto). Las paradas siguen siendo del jugador. default: lo que trae cada coche del jugador al empezar la carrera. Decisión de diseño (07/12/2026), no una medida.",
+      "status": "NV",
+      "parts": ["pace", "mix", "energy"],
+      "default": {"pace": true, "mix": true, "energy": true}
+    },
     "teamOrders": {
       "$comment": "RF-SIM-13, órdenes de equipo de la IA (race.js beginLapWorld, los dos modos), solo donde el reglamento las permite (rules.teamOrdersBanned): pasada fromRaceShare de la carrera, si los dos coches van juntos (menos de windowSec) y el de detrás tiene swapPaceSec s/vuelta de ritmo de más, se cambian (una vez cada cooldownLaps); si un rival de otro equipo va a menos de holdThreatSec del segundo, se mantienen las posiciones (hold) para no perder tiempo peleando.",
       "windowSec": 1.5,

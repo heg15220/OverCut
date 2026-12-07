@@ -977,6 +977,10 @@ export const CARD_WORDS = {
   "more.title": ["Más órdenes de {name}", "More orders for {name}"],
   close: ["Cerrar", "Close"],
   now: ["vigente", "current"],
+  // RF-CMD-01: the automatic engineer of the player's cars (race.js setAuto).
+  "auto.option": ["Auto (ingeniero)", "Auto (engineer)"],
+  "auto.tag": ["auto", "auto"],
+  "auto.title": ["Lo decide el ingeniero cada vuelta hasta que des una orden", "The engineer decides it every lap until you give an order"],
   "pit.title": ["Parada", "Pit stop"],
   "pit.open": ["Plan de paradas de {name}", "{name} stop plan"],
   "pit.planned": ["Parada prevista V{lap}", "Planned stop L{lap}"],

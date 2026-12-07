@@ -66,7 +66,7 @@ import balanceData from "../../data/balance/race-sim.json";
 import { clamp, createStream } from "../../../overcutTrayectoria/engine/rng";
 import {
   applyContact, applyPitStop, cancelPit as quickCancelPit, createRace, decideInvestigations, investigate, pitStopTime, delayStop as quickDelayStop, skipStop as quickSkipStop, duePitPenalty, energyStep, jumpStartChecks, markPenaltyServed, mixEffect, modeEffect, pitLaneLoss,
-  rainRedFlagCheck, redFlagRestart, redFlagTyres, requestPit as quickRequestPit, restartProcedureOf, setErs as quickSetErs, setMix as quickSetMix, setBoost as quickSetBoost, boostOfCar,
+  rainRedFlagCheck, redFlagRestart, redFlagTyres, requestPit as quickRequestPit, restartProcedureOf, setErs as quickSetErs, setMix as quickSetMix, setAuto as quickSetAuto, setBoost as quickSetBoost, boostOfCar,
   setMode as quickSetMode, setTeamOrder as quickSetTeamOrder, showRedFlag, spotOn, stateRules, waveYellow,
   activeDebris, applyDebrisPuncture, debrisPass, judgeTrackLimits, rollFloorDamage, rollTrackLimits, setTactics as quickSetTactics, tacticTime,
   cleanAirOf, launchLapOf,
@@ -3269,6 +3269,8 @@ export const setErs = (state, carId, mode) => {
   }
   return state;
 };
+/** RF-CMD-01 (race.js setAuto): a part of a player's car back to its automatic engineer, from the car's next line. */
+export const setAuto = (state, carId, part, on) => quickSetAuto(state, carId, part, on);
 export const requestPit = (state, carId, compound, options) => quickRequestPit(state, carId, compound, options);
 /** RF-CMD-02: the next planned stop a lap later, or not at all (read at pit entry, so it holds until the car gets there). */
 export const delayStop = (state, carId) => quickDelayStop(state, carId);

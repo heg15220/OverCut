@@ -381,6 +381,24 @@ describe("HP-2 · the card in a real race (2013, KERS)", () => {
     expect(within(card).queryByRole("dialog")).toBeNull();
   });
 
+  it("RF-CMD-01: the pace list offers the automatic engineer, marked while on auto, and picking it sends setAuto", () => {
+    const race = setup();
+    race.car.auto = { pace: true, mix: true, energy: true };
+    const { command } = mount(race);
+    const card = screen.getByRole("region", { name: race.car.name });
+    expect(card.querySelector('[data-col="tyrePace"] .dc-scale')).toHaveAttribute("data-auto", "1");
+    fireEvent.click(within(card).getByRole("button", { name: /tyre and pace orders/i }));
+    const pop = within(card).getByRole("dialog", { name: "Pace" });
+    const auto = within(pop).getByRole("radio", { name: /auto \(engineer\)/i });
+    expect(auto).toHaveAttribute("aria-checked", "true");
+    fireEvent.click(within(pop).getByRole("radio", { name: "Push" }));
+    expect(command).toHaveBeenCalledWith("setMode", race.car.id, "push");
+    race.car.auto = { pace: false, mix: true, energy: true };
+    fireEvent.click(within(card).getByRole("button", { name: /tyre and pace orders/i }));
+    fireEvent.click(within(within(card).getByRole("dialog", { name: "Pace" })).getByRole("radio", { name: /auto \(engineer\)/i }));
+    expect(command).toHaveBeenCalledWith("setAuto", race.car.id, "pace", true);
+  });
+
   it("the energy column lists the era's modes with their effects (KERS), one marked as current", () => {
     const race = setup();
     const { command } = mount(race);

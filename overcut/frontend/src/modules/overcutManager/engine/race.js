@@ -768,6 +768,9 @@ export const createRace = ({
         color: entrant.color,
         color2: entrant.color2 || null,
         isUser: Boolean(entrant.isUser),
+        // RF-CMD-01: the player's cars bring their engineer (driver-attributes.json effects.engineer): the parts on auto
+        // are run by rivalCalls' rules until the pit wall gives an order in them.
+        auto: entrant.isUser ? { ...ENGINEER.default } : null,
         grid: index + 1,
         pace: paceFor(entrant),
         // A driver happy with the car drives it more cleanly: setup confidence feeds consistency.
@@ -1095,19 +1098,47 @@ export const spotOn = (state, stream, kind = "pass") => {
 
 // ----------------------------------------------------------- player calls
 
+/** RF-CMD-01: the player's automatic engineer (driver-attributes.json effects.engineer). */
+const ENGINEER = DRIVER_BALANCE.effects.engineer;
+
 export const stateRules = (state) => rulesOf(state.era, state.year);
+
+/** RF-CMD-01: an order of the pit wall in `part` takes that part off the engineer (setAuto gives it back). */
+const manual = (car, part) => {
+  if (car.isUser && car.auto) car.auto = { ...car.auto, [part]: false };
+};
 
 export const setMode = (state, carId, mode) => {
   const car = state.cars.find((entry) => entry.id === carId);
-  if (car && MODES[mode]) car.mode = mode;
+  if (car && MODES[mode]) {
+    car.mode = mode;
+    manual(car, "pace");
+  }
   return state;
 };
 
 export const setMix = (state, carId, mix) => {
   const car = state.cars.find((entry) => entry.id === carId);
-  if (car && MIXES[mix]) car.fuelMode = mix;
+  if (car && MIXES[mix]) {
+    car.fuelMode = mix;
+    manual(car, "mix");
+  }
   return state;
 };
+
+/**
+ * RF-CMD-01 (driver-attributes.json effects.engineer): give one part of a player's car - "pace", "mix" or "energy" - back
+ * to the automatic engineer (`on` true) or keep it on the order in force (`on` false). The engineer decides at the
+ * car's next line (rivalCalls). Only the player's cars and the parts the data lists; anything else is ignored.
+ */
+export const setAuto = (state, carId, part, on = true) => {
+  const car = state.cars.find((entry) => entry.id === carId);
+  if (car && car.isUser && ENGINEER.parts.includes(part)) car.auto = { ...(car.auto || ENGINEER.default), [part]: Boolean(on) };
+  return state;
+};
+
+/** Whether `part` of this car is decided by its pit wall's rules: always for a rival, on auto for the player's. */
+export const engineerOn = (car, part) => !car.isUser || Boolean((car.auto || ENGINEER.default)[part]);
 
 /**
  * RF-CMD-01 (engine/turboBoost.js): the turbo boost of a turbo car in 1977-1988 - a level of
@@ -1127,7 +1158,10 @@ export const boostOfCar = (state, car, rules = stateRules(state)) => boostEffect
 export const setErs = (state, carId, mode) => {
   const car = state.cars.find((entry) => entry.id === carId);
   const modes = rulesOf(state.era, state.year).energy.modes;
-  if (car && car.battery !== null && car.battery !== undefined && modes.includes(mode)) car.ersMode = mode;
+  if (car && car.battery !== null && car.battery !== undefined && modes.includes(mode)) {
+    car.ersMode = mode;
+    manual(car, "energy");
+  }
   return state;
 };
 
@@ -1300,7 +1334,11 @@ export const rivalCalls = (state, car, lap = state.lap) => {
   const nextStop = car.plan.stops.find((stop) => stop >= lap);
   const stintLeft = (nextStop ?? state.laps) - lap + 1;
   const spare = 1 - life - (stintLeft * stintWearOf(state, car)) / Math.max(1, tyreSpec(car.compound, rules).life);
-  if (hotForSave(gripC(tyreThermalOf(state, car, rules)), tyreWindowOf(car, rules)) || life > 0.92) car.mode = "save";
+  // RF-CMD-01: a player's car only on the parts its engineer runs (engineerOn; a rival always).
+  const pace = engineerOn(car, "pace");
+  if (!pace) {
+    // the pit wall's pace order stays
+  } else if (hotForSave(gripC(tyreThermalOf(state, car, rules)), tyreWindowOf(car, rules)) || life > 0.92) car.mode = "save";
   else if (car.outLap) car.mode = "push";
   else if (stuck && remaining > 3) car.mode = ai.cleanAirMode;
   else if (defending && !attacking && life > ai.defendTyreLife && remaining > 3) car.mode = "normal";
@@ -1322,13 +1360,13 @@ export const rivalCalls = (state, car, lap = state.lap) => {
     // window the pace it runs is the one to the flag.
     const projected = remaining <= TACTICS_ENERGY.fuelSpendToTarget.laps ? paceBurn : Math.min(paceBurn, 1);
     const spend = fuelSpendMixOf({ fuel: car.fuel, remaining, reserve, lapBurn, paceBurn: projected, lapsRun: lap - 1, mixes: MIXES });
-    car.fuelMode = spend.mix;
+    if (engineerOn(car, "mix")) car.fuelMode = spend.mix;
     car.fuelDelta = Math.round(spend.delta * fuelSpec.kgPerLap * 100) / 100;
     // RF-SIM-04: started short of the race (the era's limit, engine/energy.js) by more than the lean
     // mix saves - the conserve pace on top (its burn, race-eras.json modes), as the fuel-saving laps.
-    if (car.fuel < (remaining + reserve) * MIXES.lean.burn && MODES.conserve?.burn) car.mode = "conserve";
+    if (pace && car.fuel < (remaining + reserve) * MIXES.lean.burn && MODES.conserve?.burn) car.mode = "conserve";
   }
-  if (car.battery !== null && car.battery !== undefined) {
+  if (car.battery !== null && car.battery !== undefined && engineerOn(car, "energy")) {
     const fight = (car.gapAhead !== null && car.gapAhead < 1) || (car.gapBehind !== null && car.gapBehind < 0.8);
     if (rules.energy.kers) {
       // KERS: the budget comes back every lap, so it is spent every lap; all of it on the straight when fighting.
@@ -1954,7 +1992,8 @@ export const stepLap = (state) => {
   before.forEach((car) => restoreKers(rules, car));
 
   before.forEach((car) => {
-    if (!car.isUser) rivalCalls(state, car);
+    // RF-CMD-01: the player's cars too, on the parts their engineer runs (engineerOn).
+    rivalCalls(state, car);
   });
 
   // ---- lap times

@@ -33,7 +33,8 @@ export const beginLeaderLap = (state, lap) => beginLapWorld(state, lap);
 /** The rival pit wall's calls at the start of the car's lap `lap` (race.js rivalCalls), after the KERS budget comes back. */
 export const rivalCalls = (state, car, lap) => {
   restoreKers(stateRules(state), car);
-  if (!car.isUser) quickRivalCalls(state, car, lap);
+  // RF-CMD-01: the player's cars too, on the parts their automatic engineer runs (race.js engineerOn).
+  quickRivalCalls(state, car, lap);
 };
 
 /**
