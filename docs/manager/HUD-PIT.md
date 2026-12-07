@@ -1013,6 +1013,14 @@ FIA o fuentes con marca S/V/NV.
 4. **Releases de GLB** (coches con alerones, mecánicos, Shanghái): **de momento no se suben**; se generan y verifican
    solo en local (`public/manager-assets/`). Volver a preguntar antes de subir nada.
 
-Siguen abiertas: 3 de §10.1 (ventana de parada: por defecto, la derivada del plan), 6 (casco de los mecánicos) y 7
-(enmiendas §9.3 y §9.9). Preguntarlas al retomar antes de lanzar las olas.
+Respuestas del 07/12/2026 (segunda tanda):
+
+5. **Ventana de parada (HP-2)**: la derivada del plan, rotulada «plan» (§3.3 nivel 1). Sin paquete de motor A-F en esta
+   tanda; golden y 7.2 intactos.
+6. **Casco de los mecánicos (HP-5)**: la base "F1 Helmet ZhouGuanyu 24" de Miopass (CC-BY 4.0) ya preparada para los
+   pilotos, con su atribución en `pit-crew-assets.json` y en el showroom, y `modified: true`.
+7. **Enmiendas §9.3 y §9.9 aceptadas** como propuestas: RF-SIM-08 ampliado (aero activa 2026, DRS en sesiones) en
+   `era-defaults.json _amendments` con `status: "pending"`; RNF-08 con `t(es, en)` de los ficheros de textos del módulo.
+
+No queda ninguna pregunta abierta: se lanzan las olas de §8.1.
 
