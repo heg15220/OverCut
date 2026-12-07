@@ -43,7 +43,7 @@ describe("HUD-6 · data (RNF-07)", () => {
   });
 
   it("LiveRace.js converts no 0..1 heat into °C and holds no window in °C of its own (§1.5, §1.6)", () => {
-    const code = source("LiveRace.js");
+    const code = source("LiveRace.js") + source("DriverCard.js");
     expect(code).not.toMatch(/tyreTemp[^\n]*\*\s*\d{2,3}\s*\+/);
     expect(code).not.toMatch(/1[12]\d\s*°C/);
     expect(code).toMatch(/tyreWindowOf\(/);

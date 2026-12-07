@@ -69,7 +69,7 @@ describe("HUD-7 · data (RNF-07)", () => {
 
   it("the repair advice uses the engine's own threshold, not a literal in the view", () => {
     expect(REPAIR_ABOVE).toBe(RELIABILITY.contact.repairAbove);
-    const code = source("LiveRace.js") + source("tacticsHud.js");
+    const code = source("LiveRace.js") + source("DriverCard.js") + source("tacticsHud.js");
     expect(code).not.toMatch(/repairAbove\s*[:=]\s*\d/);
     expect(code).not.toMatch(/lossSec\w*\s*>=?\s*\d/);
   });
@@ -210,7 +210,8 @@ describe("HUD-7 · the panel in a real race", () => {
     mockTacticsCalls.length = 0;
   });
 
-  const openTactics = (card) => fireEvent.click(within(card).getByRole("tab", { name: "Tactics" }));
+  // HUD-PIT HP-2 (§3.2): the tactics moved from a tab to the card's "More orders" popover (category pickers).
+  const openTactics = (card) => fireEvent.click(within(card).getByRole("button", { name: "More orders" }));
 
   it("2013 (KERS): the tab has the three tactics; one click sends the whole set to the engine", () => {
     const { career, args } = raceFor(2013);
@@ -261,7 +262,8 @@ describe("HUD-7 · the panel in a real race", () => {
     expect(row).toHaveAttribute("data-tone", "bad");
     expect(row).toHaveTextContent(`Front wing · +${loss.toFixed(1)} s/lap`);
     expect(row).toHaveTextContent("Change the nose at the stop");
-    fireEvent.click(within(card).getByRole("tab", { name: "Pit" }));
+    // HUD-PIT HP-2: the stop plan (window, damage advice, compounds) opens above the card from its "Pit stop" button.
+    fireEvent.click(within(card).getByRole("button", { name: "Pit stop" }));
     expect(within(card).getByTestId("damage-advice")).toHaveTextContent("Change the nose at the stop");
     while (twin.lap < state.lap && !twin.finished) stepLap(twin);
     const strip = (s) => s.cars.map((car) => [car.id, car.position, car.totalTime, car.lap, car.compound, car.damage]);

@@ -1,0 +1,662 @@
+/*
+ * HUD-PIT HP-2 (docs/manager/HUD-PIT.md §3.2): the driver card (components/DriverCard.js, OrderPopover.js).
+ * OverCut's own look, not the reference's (the six differences of form of §3.2):
+ *   1  columns 40 / 30 / 30 (data: hud.json driverPanel.compact.widthPct), the key figure top left with the order
+ *      at its right, the health under them
+ *   2  effects as segment bars with a word, never arrows
+ *   3  the head carries the brand's cut on its TOP RIGHT corner and the team colour runs as one vertical bar down the
+ *      left of the whole card
+ *   4  every figure in Chivo Mono (--mn-mono), words in Archivo (--mn-font), the gold / navy / bone ramp
+ *   5  the fight row (gaps with their trend) is ours
+ *   6  the stop's clock uses the broadcast plates' type and gold (broadcast.css), not a panel of its own
+ */
+
+.lv-card.dc,
+.lv-cards .lv-card.dc {
+  --dc-surface: rgba(14, 21, 32, 0.9);
+  --dc-raised: rgba(26, 36, 54, 0.94);
+  --dc-cut: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  /* No `position` here: relative in the stacked layout (weekend.css), absolute in its zone (hudZones.css). */
+  display: flex;
+  flex-direction: column;
+  /* What opens above the card (orders, chart, radio) must not be clipped by a scrolling card. */
+  overflow: visible;
+  gap: 6px;
+  padding: 8px 10px 8px 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--dc-surface);
+  box-shadow: inset 0 0 0 1px var(--mn-hairline);
+  font-family: var(--mn-font);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The body scrolls inside the card's zone (hudLayout openMaxHeightPct) when a small window cannot hold it; the head
+   stays, and what opens above the card hangs from the card itself, never clipped. */
+.dc-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.dc-title > b {
+  white-space: nowrap;
+}
+
+.dc-col__key b {
+  font-size: var(--mn-fs-13);
+}
+
+/* Difference 3: the team colour as a bar down the left of the whole block. */
+.lv-card.dc::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: var(--stripe, var(--mn-data));
+}
+
+.lv-card.dc.is-focus {
+  box-shadow: inset 0 0 0 1px var(--mn-accent-line);
+}
+
+/* ---- head: state title over the identity row, cut top right */
+.lv-card.dc > .dc-head,
+.lv-cards .lv-card.dc > .dc-head {
+  position: relative;
+  top: auto;
+  min-height: 0;
+  border-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: -8px -10px 0 -14px;
+  padding: 6px 10px 6px 14px;
+  background: var(--dc-raised);
+  clip-path: var(--dc-cut);
+  cursor: default;
+}
+
+.lv.is-zoned .lv-card.dc > .dc-head {
+  padding-right: 44px;
+}
+
+/* The old card's gold cut on the head's left gives way to the team bar (difference 3). */
+.lv-cards .lv-card.dc > .dc-head::before {
+  display: none;
+}
+
+.lv-cards .lv-card.dc .lv-ctl {
+  grid-template-columns: 76px minmax(0, 1fr);
+}
+
+.dc-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 18px;
+}
+
+.dc-title > b {
+  font-size: var(--mn-fs-11);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--mn-accent);
+}
+
+.lv-card.dc[data-state="pit"] .dc-title > b,
+.lv-card.dc[data-state="pitExit"] .dc-title > b,
+.lv-card.dc[data-state="inLap"] .dc-title > b {
+  color: var(--mn-text);
+}
+
+.lv-card.dc[data-state="sc"] .dc-title > b {
+  color: var(--mn-flag-sc);
+}
+
+.dc-ident {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.dc-ident .lv-card__pos {
+  font-family: var(--mn-mono);
+}
+
+.dc-camera {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+}
+
+.dc-camera[aria-pressed="true"] {
+  color: var(--mn-accent);
+}
+
+/* ---- chips (window of the plan, wing) */
+.dc-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 1px 6px;
+  border: 1px solid var(--mn-hairline-strong);
+  font-size: var(--mn-fs-11);
+  color: var(--mn-text-2);
+  white-space: nowrap;
+}
+
+.dc-chip b {
+  font-weight: 600;
+}
+
+.dc-chip span,
+.dc-chip small {
+  font-family: var(--mn-mono);
+}
+
+.dc-window[data-state="open"] {
+  border-color: var(--mn-accent-line);
+  color: var(--mn-text);
+}
+
+.dc-window[data-state="optimal"] {
+  border-color: var(--mn-accent);
+  background: var(--mn-accent-soft);
+  color: var(--mn-accent);
+}
+
+.dc-window small {
+  color: var(--mn-text-3);
+}
+
+.dc-aero__el[data-state="available"] {
+  color: var(--mn-text);
+}
+
+.dc-aero__el[data-state="open"] {
+  color: var(--mn-pos);
+}
+
+.dc-aero__el[data-state="off"] {
+  color: var(--mn-text-3);
+}
+
+/* ---- columns (difference 1) */
+.dc-cols {
+  display: flex;
+  gap: 1px;
+  background: var(--mn-hairline);
+}
+
+.dc-col {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "name name"
+    "key order"
+    "health health";
+  gap: 2px 6px;
+  min-width: 0;
+  padding: 5px 6px;
+  background: var(--dc-surface);
+}
+
+.dc-col:hover,
+.dc-col.is-open {
+  background: var(--dc-raised);
+}
+
+.dc-col.is-open {
+  box-shadow: inset 0 2px 0 var(--mn-accent);
+}
+
+.dc-col__name {
+  grid-area: name;
+  font-size: var(--mn-fs-11);
+  color: var(--mn-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dc-col__key {
+  grid-area: key;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dc-col__key b {
+  font-family: var(--mn-mono);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dc-col__key small,
+.dc-col__health small {
+  font-size: var(--mn-fs-11);
+  color: var(--mn-text-3);
+  white-space: nowrap;
+}
+
+.dc-col__order {
+  grid-area: order;
+  align-self: center;
+  justify-self: end;
+}
+
+.dc-col__health {
+  grid-area: health;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  min-width: 0;
+}
+
+.dc-col__health small,
+.dc-col__health .mn-meter2 {
+  font-family: var(--mn-mono);
+}
+
+.dc-col__health .mn-meter2 {
+  flex: 1;
+  min-width: 32px;
+}
+
+.dc-col__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dc-col__hit:focus-visible {
+  outline: 2px solid var(--mn-accent);
+  outline-offset: -2px;
+}
+
+.dc-col__hit:disabled {
+  cursor: default;
+}
+
+.dc-col .mn-energy-gauge--mini {
+  width: 6px;
+  height: 18px;
+}
+
+.dc-overtake[data-state="armed"] {
+  color: var(--mn-text);
+}
+
+.dc-overtake[data-state="active"] {
+  color: var(--mn-accent);
+}
+
+.wk .dc .is-good,
+.dc .is-good { color: var(--mn-pos); }
+.dc .is-warn { color: var(--mn-warn); }
+.dc .is-bad { color: var(--mn-neg); }
+
+/* A scale shown in a column (pace: steps lit up to the order; categories: only the one in force). */
+.dc-scale {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.dc-scale__steps {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.dc-scale__steps i {
+  display: block;
+  width: 7px;
+  height: 4px;
+  background: var(--mn-surface-3);
+}
+
+.dc-scale__steps i.is-on {
+  background: var(--mn-brand-bone);
+}
+
+.dc-scale[data-mode="category"] .dc-scale__steps i.is-on {
+  background: var(--mn-accent);
+}
+
+.dc-scale__word {
+  font-size: var(--mn-fs-11);
+  color: var(--mn-text-2);
+  white-space: nowrap;
+}
+
+/* ---- the fight row (difference 5) */
+.dc-gaps {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--mn-fs-11);
+}
+
+.dc-gap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.dc-gap small {
+  color: var(--mn-text-3);
+}
+
+.dc-gap b {
+  font-family: var(--mn-mono);
+  font-weight: 500;
+}
+
+.dc-gap[data-side="ahead"][data-trend="closing"] .dc-gap__trend,
+.dc-gap[data-side="behind"][data-trend="opening"] .dc-gap__trend {
+  color: var(--mn-pos);
+}
+
+.dc-gap[data-side="ahead"][data-trend="opening"] .dc-gap__trend,
+.dc-gap[data-side="behind"][data-trend="closing"] .dc-gap__trend {
+  color: var(--mn-warn);
+}
+
+/* ---- the pit row */
+.lv-box.dc-pit {
+  padding-top: 6px;
+}
+
+.lv-box.dc-pit > span:first-child {
+  width: auto;
+}
+
+.dc-pit__more {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.dc-pit__more .mn-btn {
+  white-space: nowrap;
+}
+
+/* Narrow columns: the key's word goes under its figure, the health lines wrap, nothing spills into the next column. */
+.dc-col__key {
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+
+.dc-col__health small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ---- the stop's clock (difference 6: the broadcast's type and gold) */
+.dc-pitclock {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: baseline;
+  gap: 2px 10px;
+  padding: 6px 8px;
+  background: var(--dc-raised);
+}
+
+.dc-pitclock__state {
+  font-size: var(--mn-fs-11);
+  font-weight: 700;
+  color: var(--mn-text-2);
+}
+
+.dc-pitclock b {
+  font-family: var(--mn-mono);
+  font-size: var(--mn-fs-20);
+  font-weight: 500;
+  color: var(--mn-text);
+}
+
+.dc-pitclock__stop.is-live,
+.dc-pitclock[data-phase="leaving"] .dc-pitclock__stop {
+  color: var(--mn-gold);
+}
+
+.dc-pitclock[data-dim] b {
+  color: var(--mn-text-3);
+}
+
+.dc-pitclock small {
+  grid-column: 1 / -1;
+  font-size: var(--mn-fs-11);
+  color: var(--mn-text-3);
+}
+
+/* ---- what opens above the card: orders, the passive chart, the radio */
+.dc-pop,
+.dc-peek,
+.dc-radio {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 5;
+  box-sizing: border-box;
+  background: var(--dc-raised);
+  box-shadow: inset 0 0 0 1px var(--mn-hairline-strong);
+  clip-path: var(--dc-cut);
+}
+
+.dc-pop {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 60vh;
+  padding: 8px 10px;
+  overflow: auto;
+}
+
+.dc-pop__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--mn-fs-12);
+}
+
+.dc-orders {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dc-order {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border: 0;
+  background: none;
+  color: var(--mn-text);
+  font: inherit;
+  font-size: var(--mn-fs-12);
+  text-align: left;
+  cursor: pointer;
+}
+
+.dc-order:hover,
+.dc-order:focus-visible {
+  background: rgba(226, 232, 242, 0.06);
+  outline: none;
+}
+
+.dc-order.is-current {
+  box-shadow: inset 3px 0 0 var(--mn-accent);
+}
+
+.dc-order__name small {
+  color: var(--mn-text-3);
+}
+
+.dc-order__effects {
+  display: inline-flex;
+  gap: 10px;
+}
+
+.dc-effect {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 96px;
+  font-size: var(--mn-fs-11);
+  color: var(--mn-text-2);
+}
+
+.dc-effect__bars {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.dc-effect__bars i {
+  display: block;
+  width: 10px;
+  height: 6px;
+  background: var(--mn-surface-3);
+}
+
+.dc-effect[data-sense="less"][data-kind="time"] .dc-effect__bars i.is-on,
+.dc-effect[data-sense="less"][data-kind="wear"] .dc-effect__bars i.is-on,
+.dc-effect[data-sense="less"][data-kind="fuel"] .dc-effect__bars i.is-on,
+.dc-effect[data-sense="more"][data-kind="mj"] .dc-effect__bars i.is-on {
+  background: var(--mn-brand-bone);
+}
+
+.dc-effect[data-sense="more"][data-kind="time"] .dc-effect__bars i.is-on,
+.dc-effect[data-sense="more"][data-kind="wear"] .dc-effect__bars i.is-on,
+.dc-effect[data-sense="more"][data-kind="fuel"] .dc-effect__bars i.is-on,
+.dc-effect[data-sense="less"][data-kind="mj"] .dc-effect__bars i.is-on {
+  background: var(--mn-accent);
+}
+
+.dc-peek {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  pointer-events: none;
+}
+
+.dc-peek svg {
+  width: 100%;
+  height: auto;
+}
+
+.dc-peek small {
+  font-size: var(--mn-fs-11);
+  color: var(--mn-text-3);
+}
+
+.dc-peek__axis {
+  stroke: var(--mn-hairline-strong);
+}
+
+.dc-peek__mark {
+  stroke: var(--mn-text-3);
+  stroke-dasharray: 2 3;
+}
+
+.dc-peek__mark.is-now {
+  stroke: var(--mn-accent);
+  stroke-dasharray: none;
+}
+
+.dc-peek__line {
+  fill: none;
+  stroke: var(--mn-brand-bone);
+  stroke-width: 1.5;
+}
+
+.dc-peek__line.is-accent {
+  stroke: var(--mn-accent);
+}
+
+.dc-peek__line.is-muted {
+  stroke: var(--mn-text-3);
+  stroke-dasharray: 4 3;
+}
+
+.dc-radio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  padding: 6px 10px;
+  font-size: var(--mn-fs-12);
+  pointer-events: none;
+}
+
+.dc-radio > b {
+  font-size: var(--mn-fs-11);
+  color: var(--mn-accent);
+}
+
+.dc-radio__reply {
+  flex-basis: 100%;
+  color: var(--mn-text-2);
+}
+
+.dc-radio__reply b {
+  color: var(--mn-text);
+}
+
+/* A popover or the radio take the place of the chart; folded, the card keeps its title and head only. */
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-collapsed {
+  overflow: visible;
+}
+
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-collapsed > :not(.lv-card__head):not(.lv-fold):not(.dc-radio) {
+  display: none;
+}
+
+/* Folded: the title and the identity on one band (layout.blocks.cards.foldedHeightPx). */
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-collapsed > .dc-head {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-collapsed .dc-title {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-collapsed .dc-ident {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-col,
+  .dc-order {
+    transition: none;
+  }
+}

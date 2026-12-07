@@ -157,12 +157,24 @@ export const zoneStyleOf = (zones) => {
 };
 
 /**
+ * HUD-PIT HP-2: the key of the viewer's fold of card `id` - its id, or `<context>|<id>` while a layout.cards.foldIn
+ * context (an onboard camera, a replay on air) holds the cards folded.
+ */
+export const foldKeyOf = (id, foldContext = null, layout = LAYOUT) => (foldContext && (layout.cards.foldIn || []).includes(foldContext) ? `${foldContext}|${id}` : id);
+
+/**
  * Whether driver card `id` is open: the viewer's own fold if there is one, else layout.cards.defaultOpen
  * (focus = the car you follow, if it is yours; none; all). In a session, a car in its garage has its card
  * open (layout.cards.openInGarage: the run is prepared there). Not zoned (the stacked layout), every card is open.
  */
-export const cardOpenOf = ({ id, zoned, folds = {}, focusId = null, userIds = [], inGarage = false, layout = LAYOUT }) => {
+export const cardOpenOf = ({ id, zoned, folds = {}, focusId = null, userIds = [], inGarage = false, foldContext = null, layout = LAYOUT }) => {
   if (!zoned || !layout.cards.foldable) return true;
+  // HUD-PIT HP-2 (§3.2 «Plegado», layout.cards.foldIn): on an onboard camera and while a replay is on air the cards
+  // fold to their title and head; the viewer's own fold there is kept apart (foldKeyOf), so leaving gives the old back.
+  if (foldContext && (layout.cards.foldIn || []).includes(foldContext)) {
+    const own = folds[foldKeyOf(id, foldContext, layout)];
+    return own === undefined ? false : !own;
+  }
   if (folds[id] === undefined && inGarage && layout.cards.openInGarage) return true;
   if (folds[id] !== undefined) return !folds[id];
   if (layout.cards.defaultOpen === "all") return true;

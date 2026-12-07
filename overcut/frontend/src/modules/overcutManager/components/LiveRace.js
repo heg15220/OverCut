@@ -95,23 +95,23 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  cancelPit, commandsFor, delayStop, drsOpen, energyEra, mixEffect, requestPit, rulesOf, runToFinish, setErs, setMix, setMode, setTeamOrder, skipStop,
+  cancelPit, commandsFor, delayStop, energyEra, requestPit, rulesOf, runToFinish, setBoost, setErs, setMix, setMode, setTeamOrder, skipStop,
   stepLap, tyreLifeUsed,
 } from "../engine/race";
 import * as RACE from "../engine/race";
-import { DEFENCE_KEYS, RISK_KEYS } from "../engine/sim";
 import { COMMANDS as STEP_COMMANDS } from "../engine/worker/raceSession";
 import { applyTick, createRaceClient, mirrorOf } from "../engine/worker/raceClient";
 import { circuitFor } from "../engine/venue";
 import { useManager } from "./context";
-import { Meter, Segmented, Tabs, Tyre, readableOn } from "./atoms";
-import { Dots, EventBanner, Feed, HudMiniMap, PitTimer, PlaybackBar, SectorBars, SpeedCallout, StatusStrip, TimingTower, TyreTemp } from "./Broadcast";
-import { TYRE_TEMP, createTempTrend, loadRaceTyres, mirrorTyreC, pushTempSample, tempTrendOf, tyreCOf, tyreTempVerdict, tyreWindowOf } from "./tyreTempHud";
+import { Segmented, Tyre } from "./atoms";
+import { EventBanner, Feed, HudMiniMap, PitTimer, PlaybackBar, SectorBars, SpeedCallout, StatusStrip, TimingTower } from "./Broadcast";
+import { mirrorTyreC } from "./tyreTempHud";
 import { createBannerQueue, currentBanner, drsBanners, drsCalls, eventBanners, lapCallouts, offerBanners } from "./hudBanners";
 import { createPitClock, setPitEstimate, stepPitClock } from "./pitTimer";
 import PitDialog, { pitEstimateOf } from "./PitDialog";
-import { TACTIC_HINT, TACTIC_LABEL, adviceText, damageLines, damageOf, damageVerdict, engineSupports, lossText, mirrorDamage, tacticValue, tacticsFor, tacticsPatch } from "./tacticsHud";
-import RACE_ERAS from "../data/balance/race-eras.json";
+import { engineSupports, mirrorDamage } from "./tacticsHud";
+import DriverCard, { pitFuelDefault } from "./DriverCard";
+import { createCardRadio, mirrorBattle, pitCardOf, radioOf, sayOrder } from "./driverCardModel";
 import { tvShotOf } from "./tvDirector";
 import { countdownReplacesBanners, createSectorClock, hasSectorTimes, incidentOf, lapCountdownOf, lapSectorsOf, lastLapOf, raceInLap, raceOutLap, sectorClockBest, sectorClockSectors, stepSectorClock, stopsOf, towerModeName, towerModesFor, yellowFlag } from "./tower";
 import { HUD, LIVE_VIEW, cameraModeOf, cameraName, cameraOnFocus, cameraRingOf, cameraSegmentOf, createFastForward, cycle, defaultCameraOf, defaultSpeedOf, defaultViewOf, engineChunk, fastForwardStep, isMirrorKey, mirrorCameraOf, pickViewDuringFastForward, radioForAudio, raceTriggers, reasonText, segmentName, speedsOf, stepCar, viewName, viewsOf } from "./playback";
@@ -119,7 +119,7 @@ import useAutoSpeed from "./useAutoSpeed";
 import { IconFastForward, IconFlag } from "./icons";
 import { IconLap, IconNextEvent } from "./icons";
 import "./styles/weekend.css";
-import { COMPOUND, DEFENCE, ERS, MIX, MODE, RISK, STATUS, commentary, duelEvent, lapTime, radioText, t } from "./texts";
+import { STATUS, commentary, duelEvent, lapTime, radioText, t } from "./texts";
 import RaceStage from "./RaceStage";
 import { canRender3D } from "../three/support";
 import { useRaceAudio } from "../three/audio";
@@ -127,8 +127,8 @@ import SoundControl from "../three/audio/SoundControl";
 
 import { battlesIn, carAt, clockModeOf, computedUntil, createContinuity, eventTime, leaderLap, liveCarAt, liveSafetyCarAt, liveSafetyCarWindows, liveVscAt, liveYellowsAt, nextLiveTau, raceEndTime, safetyCarWindows, standingsAt } from "./raceClock";
 import { FoldToggle, ImmersiveHost, ImmersiveToggle, useHudShell } from "./HudZones";
-import { cardOpenOf, hudZonesOf, towerRowsShown, zoneStyleOf } from "./hudLayout";
-import { SC_HUD, scBannerOf, scInThisLap, scMapPose, scPhaseLabel, scPhaseOf, vscDeltaOf, vscDeltaText, vscEnding } from "./hudSafetyCar";
+import { cardOpenOf, foldKeyOf, hudZonesOf, towerRowsShown, zoneStyleOf } from "./hudLayout";
+import { SC_HUD, scBannerOf, scInThisLap, scMapPose, scPhaseLabel, scPhaseOf, vscDeltaOf, vscEnding } from "./hudSafetyCar";
 import { lightsOutOf, procedureLimit, replayTimelineOf, startProcedureOf, startStateAt, startTimelineOf } from "./startLights";
 import { clockLabel, frameWeatherOf, raceConditionsOf, raceStartOf } from "./hudConditions";
 import { controlBanners, engineHasDrsControl, raceControlLabel, raceControlState } from "./hudRaceControl";
@@ -197,6 +197,9 @@ const QUICK_COMMANDS = {
   setMode,
   setMix,
   setErs,
+  // HUD-PIT HP-2 (§3.1, §3.4): the turbo boost of 1977-1988 (race.js setBoost: a turbo car and a level of the year only);
+  // the card offers it from commandsFor(rules, car).boost, never by years.
+  setBoost,
   requestPit,
   cancelPit,
   delayStop,
@@ -432,6 +435,8 @@ function LiveStepRace({ args, onFinished, title }) {
           mirrorTyreC(mirror, view);
           // HUD-7 (§1.7 damage[i], SIM-7): each car's damage when the engine sends it; absent = as before.
           mirrorDamage(mirror, view);
+          // HUD-PIT HP-2 (§3.2 point 1): each car's battle state (snapshot battle, SIM-4) for the card's state title.
+          mirrorBattle(mirror, view);
         }
         current.replied(reply);
       },
@@ -1084,6 +1089,17 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       return clockState ? { id: car.id, code: code(car.name), position: row.position, clock: clockState } : null;
     })
     .filter(Boolean);
+  // HUD-PIT HP-2 (§3.2 «Pit dentro de la tarjeta»): the stop's clock goes into the card of each of your cars that is
+  // running; the widget over the picture stays only for a car without a running card.
+  const realNow = now() / 1000;
+  const cardClockOf = Object.fromEntries(
+    pitEntries.map((entry) => [entry.id, pitCardOf({ clock: entry.clock, pose: rowOf[entry.id]?.pose, realNow, exitReal: pitClocks.current.get(entry.id)?.exitReal ?? null })]),
+  );
+  const widgetEntries = pitEntries.filter((entry) => byId[entry.id]?.status !== "running" || flagged(byId[entry.id]));
+  // HUD-PIT HP-2 (§3.2 «Radio», RF-CMD-03): the card's radio channel - the orders given from the cards and the engineer's calls.
+  const cardRadio = useRef(null);
+  if (!cardRadio.current) cardRadio.current = createCardRadio();
+  const onSaid = (said) => sayOrder(cardRadio.current, { ...said, at: now() / 1000 });
   const pitCar = pitDialogId ? byId[pitDialogId] : null;
   const pitRow = pitCar ? rowOf[pitCar.id] : null;
   const closePitDialog = () => setPitDialogId(null);
@@ -1146,8 +1162,11 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
 
   // ---- VIEW-01: the HUD by zones over the picture (hudLayout.js, hud.json layout)
   const userIds = userCars.map((car) => car.id);
+  // HUD-PIT HP-2 (§3.2 «Plegado», hud.json layout.cards.foldIn): on an onboard camera (3D) and while a replay is on air
+  // the cards fold to their title and head.
+  const foldContext = replay ? "replay" : in3D && view === "camera" && cameraSegmentOf(shownCamera) === "onboard" ? "onboard" : null;
   const zoneState = {
-    cards: userCars.slice(0, 2).map((car) => ({ open: cardOpenOf({ id: car.id, zoned: shell.canZone, folds: cardFolds, focusId, userIds }) })),
+    cards: userCars.slice(0, 2).map((car) => ({ open: cardOpenOf({ id: car.id, zoned: shell.canZone, folds: cardFolds, focusId, userIds, foldContext }) })),
     mid: userCars.length > 1 && !current.finished && !commands.teamOrdersBanned,
     towerRows: towerRowsShown({ rows: towerRows, open: towerOpen }),
     towerFlag: true,
@@ -1254,7 +1273,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
           )}
           {!replay && <EventBanner banner={banner} names={names} onReplay={onBannerReplay} />}
         </div>
-        {hudLive && !replay && <PitTimer entries={pitEntries} />}
+        {hudLive && !replay && <PitTimer entries={widgetEntries} />}
         <SpeedCallout callout={auto.callout} reasonText={reasonText} />
         {replay && <ReplayOverlay plan={replay.plan} elapsed={replayClock.current} names={names} onSkip={endReplay} />}
         {hudLive && !replay && !leaderFinished && battles[0] && cameraMode !== "tv" && (
@@ -1320,7 +1339,6 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
               row={rowOf[car.id]}
               state={current}
               commands={commands}
-              energy={energy}
               command={command}
               steps={source.steps}
               supports={source.supports}
@@ -1332,7 +1350,13 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
               vscDelta={vscNow ? vscDeltaOf(vscNow, carIndex[car.id], raceRules) : null}
               clock={tau.current}
               zone={index < 2 ? `card${index}` : undefined}
-              fold={zoned && HUD.layout.cards.foldable ? { open: zoneState.cards[index]?.open ?? true, onToggle: (open) => setCardFolds((folds) => ({ ...folds, [car.id]: !open })) } : null}
+              fold={zoned && HUD.layout.cards.foldable ? { open: zoneState.cards[index]?.open ?? true, onToggle: (open) => setCardFolds((folds) => ({ ...folds, [foldKeyOf(car.id, foldContext)]: !open })) } : null}
+              neutral={scWindow && !scWindow.red ? { sc: !scWindow.virtual, vsc: Boolean(scWindow.virtual) } : null}
+              pitClock={cardClockOf[car.id] ?? null}
+              radio={radioOf(cardRadio.current, car.id, realNow)}
+              radioMemo={cardRadio.current}
+              realNow={realNow}
+              onSaid={onSaid}
             />
           </React.Fragment>
         ))}
@@ -1411,408 +1435,5 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       </PlaybackBar>
     </div>
     </ImmersiveHost>
-  );
-}
-
-
-/** The tyre's heat against the engine's own window (race-eras.json tyres.thermal, 0..1 scale; RNF-07). */
-const THERMAL = RACE_ERAS.tyres.thermal;
-/** HUD-6: race-tyres.json (SIM-6) for the compound's window in °C; null until that file exists. */
-const RACE_TYRES = loadRaceTyres();
-const TEMP_LABEL = (temp) => (temp < THERMAL.coldBelow ? { label: t("Fríos", "Cold"), tone: "info" } : temp > THERMAL.overheatAbove ? { label: t("Sobrecalentados", "Overheating"), tone: "neg" } : { label: t("En ventana", "In window"), tone: "pos" });
-
-/** RF-CMD-02: the next planned stop of a car (one already made is not "next"). */
-const nextStopOf = (state, car) => car.plan.stops.find((lap) => lap >= state.lap && !(car.lastPitLap >= lap));
-
-/** A stop called now replaces the next planned one: fuel (laps) to the stop after it, or to the flag. */
-const pitFuelDefault = (state, car) => {
-  const remaining = Math.max(0, state.laps - state.lap);
-  const after = car.plan.stops.find((lap) => lap > (nextStopOf(state, car) ?? state.lap));
-  return Math.max(1, Math.min(remaining + 1, (after ?? state.laps) - state.lap));
-};
-
-/**
- * HUD-7 danos-visibles: the car's damage on the status tab - every damaged part in words with its state and loss a
- * lap, the puncture, the total, and the advice (change the nose, box for the puncture) with the pit options.
- */
-function DamageRow({ damage, verdict, advice, onPitDialog }) {
-  const lines = damageLines(damage);
-  return (
-    <div className="lv-ctl lv-damage" data-testid="damage-row" data-tone={verdict.tone}>
-      <span>{t("Daños", "Damage")}</span>
-      <div className="lv-ctl__value">
-        <b className={verdict.tone === "bad" ? "is-bad" : "is-warn"}>{Number.isFinite(damage.lossSecPerLap) ? lossText(damage.lossSecPerLap) : damage.puncture ? t("Pinchazo", "Puncture") : t("Con daños", "Damaged")}</b>
-        <small>{lines.map((line) => line.text).join(" · ")}</small>
-        {advice && <small className="lv-damage__advice">{advice}</small>}
-        {onPitDialog && (
-          <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" onClick={onPitDialog}>
-            {t("Opciones de parada", "Pit options")}
-          </button>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/** The panel's tab names (HUD-3 driver-panel-units, hud.json driverPanel.tabs). */
-const PANEL_TAB = {
-  status: () => t("Estado", "Status"),
-  tactics: () => t("Tácticas", "Tactics"),
-  telemetry: () => t("Telemetría", "Telemetry"),
-  pit: () => t("Boxes", "Pit"),
-};
-
-/**
- * One of the player's cars on the pit wall: position and name, then the panel in tabs
- * (HUD-3 driver-panel-units, hud.json driverPanel.tabs):
- *   status     tyre life in % and its heat against the engine's window (°C only when the
- *              engine gives car.tyreC, SIM-6), fuel margin in laps and kg (no margin in a
- *              refuelling era), the battery in % (only when the era has KERS or ERS)
- *   tactics    every order the era allows (RF-CMD-01, commandsFor): pace, mixture, energy
- *              mode, and defence and overtaking risk in a step race
- *   telemetry  speed, gear, rpm, throttle and brake from the step engine's pose (RF-SIM-01/02)
- *   pit        the plan (delay or drop the next stop), the stop window when the strategist
- *              publishes one (RF-SIM-13), the two-compound rule's count
- * Under the tabs the stop call is always there (RF-CMD-02: compounds, or fuel only when tyres
- * may not be changed) and "Pit options" opens the pit dialog (PitDialog, which pauses the
- * session). Every order goes through `command` (the race worker for a step race).
- */
-function DriverCard({ car, row, state, commands, energy, command, steps, supports = null, pitThisLap, focused, onFocus, onPitDialog, flag = null, vscDelta = null, clock = 0, zone, fold = null }) {
-  const PANEL = HUD.driverPanel;
-  const tabs = PANEL.tabs.filter((tab) => tab !== "telemetry" || steps);
-  const [tabPick, setTab] = useState(PANEL.defaultTab);
-  const tab = tabs.includes(tabPick) ? tabPick : tabs[0];
-  const [fuelLoad, setFuelLoad] = useState(null);
-  // HUD-4: past its own chequered flag (on the view's clock, not the engine's) the panel folds to the result.
-  const running = car.status === "running" && !flag;
-  const rules = rulesOf(state.era, state.year);
-  const refuel = commands.pit.fuel;
-  const life = Math.max(0, 1 - tyreLifeUsed(car, rules));
-  const temp = TEMP_LABEL(car.tyreTemp ?? 0.5);
-  // HUD-6: the engine's °C (§1.7 tyreC, SIM-6), its trend on the race clock and the compound's window
-  // (race-tyres.json windowC, or the one the engine sends with tyreC). Without tyreC: the 0..1 meter as before.
-  const tyreC = tyreCOf(car);
-  const trendRef = useRef(null);
-  if (!trendRef.current) trendRef.current = createTempTrend();
-  if (tyreC) pushTempSample(trendRef.current, clock, tyreC.surface);
-  const tyreTrend = tyreC ? tempTrendOf(trendRef.current, clock) : null;
-  const suppliers = rules.tyres?.suppliers || [];
-  const tyreWindow = tyreC ? tyreWindowOf(RACE_TYRES, { compound: car.compound, supplier: car.tyreSupplier ?? (suppliers.length === 1 ? suppliers[0] : null), year: state.year, engine: tyreC.window }) : null;
-  const tyreVerdict = tyreTempVerdict(tyreC, tyreWindow);
-  const remaining = Math.max(0, state.laps - state.lap);
-  const burn = mixEffect(car.fuelMode).burn;
-  const fuelMargin = refuel ? null : car.fuel / burn - remaining;
-  // RF-SIM-04: kg on board - live from the step sim, or the ledger (laps of fuel x kg a lap).
-  const kgPerLap = state.fuelSpec?.kgPerLap ?? null;
-  const fuelKg = car.fuelLive ? car.fuelLive.kg : kgPerLap ? car.fuel * kgPerLap : null;
-  const marginKg = fuelMargin !== null && kgPerLap ? fuelMargin * burn * kgPerLap : null;
-  // RF-SIM-05: the store in MJ and whether the deployment is clipping now (step race only).
-  const store = car.energyLive;
-  const position = row && !row.out ? row.position : car.position;
-  const pose = row?.pose || {};
-  const drs = running && drsOpen(rules, { lap: state.lap, wetness: state.weather.wetness[Math.min(state.lap, state.laps)] ?? 0, zones: state.track?.drs ?? 0, restartLap: state.restartLap || 0, gapAhead: car.gapAhead });
-  const paceKeys = commands.pace.filter((key) => MODE[key]);
-  const mixKeys = commands.fuelMix.filter((key) => MIX[key]);
-  const energyModes = commands.energy.filter((key) => ERS[key]);
-  const hasBattery = car.battery !== null && car.battery !== undefined && energyModes.length > 0;
-  // HUD-7 tacticas: the era's tactics the engine takes (setDefence / setOvertakeRisk / setTactics).
-  const tactics = tacticsFor({ commands, supports: supports || ((name) => steps && (name === "setDefence" || name === "setOvertakeRisk")), energyModes: hasBattery ? energyModes : [], defenceKeys: DEFENCE_KEYS, riskKeys: RISK_KEYS });
-  // HUD-7 danos-visibles: the car's damage and what to do about it (the era's stop changes the nose: commands.pit.frontWing).
-  const damage = damageOf(car);
-  const damageCall = damageVerdict(damage, { canChangeWing: Boolean(commands.pit.frontWing), pitCalled: Boolean(car.pitRequest) && car.pitRequest.frontWing !== false });
-  const damageAdvice = adviceText(damageCall);
-  const nextStop = nextStopOf(state, car);
-  const nextCompound = car.plan.compounds[Math.min(car.plan.compounds.length - 1, (car.stint ?? 0) + 1)];
-  const defaultFuel = pitFuelDefault(state, car);
-  const stopWindow = car.plan.window && Number.isFinite(car.plan.window.open) ? car.plan.window : null;
-  const mandatory = rules.tyres?.mandatoryDryCompounds ?? 0;
-  const dryUsed = new Set((car.compoundsUsed || []).concat(car.compound ? [car.compound] : []).filter((value) => value && value !== "inter" && value !== "wet")).size;
-  const lifeClass = life < PANEL.tyreLife.badBelow ? "is-bad" : life < PANEL.tyreLife.warnBelow ? "is-warn" : "";
-  const percent = (value) => (Number.isFinite(value) ? `${Math.round(value * 100)}%` : "—");
-  // HUD-5: the car's VSC delta while the VSC is out (snapshot.vsc.deltaSec, hudSafetyCar.vscDeltaOf).
-  const vscText = vscDeltaText(vscDelta);
-  return (
-    <section className={`lv-card${running ? "" : " is-out"}${flag ? " is-folded" : ""}${focused ? " is-focus" : ""}${fold && !fold.open ? " is-collapsed" : ""}`} aria-label={car.name} data-zone={zone}>
-      {fold && <FoldToggle open={fold.open} onToggle={fold.onToggle} what={car.name} />}
-      <button type="button" className="lv-card__head" onClick={onFocus}>
-        <span className="lv-card__pos">{position}</span>
-        <i className="lv-card__stripe" style={{ "--stripe": readableOn(car.color) }} aria-hidden="true" />
-        <span className="lv-card__name">
-          {car.name}
-          {running && damage && (
-            <span className={`lv-flagword lv-damage-tag is-${damageCall.tone}`} data-testid="damage-tag" title={damageLines(damage).map((line) => line.text).join(" · ")}>
-              {damage.puncture ? t("Pinchazo", "Puncture") : t("Daños", "Damage")}
-            </span>
-          )}
-        </span>
-        {commands.drs ? <span className={`lv-flagword${drs ? " is-on" : ""}`}>DRS</span> : commands.activeAero ? <span className="lv-flagword">{t("Aero", "Aero")}</span> : <span />}
-        <span className="lv-card__lap">{car.lastLap ? lapTime(car.lastLap) : ""}</span>
-      </button>
-      {running ? (
-        <>
-          {vscText && (
-            <div className="lv-ctl" data-testid="vsc-delta" data-state={vscDelta.state}>
-              <span>{t("Delta VSC", "VSC delta")}</span>
-              <div className="lv-ctl__value">
-                <b className={vscText.tone}>{vscText.value}</b>
-                <small>{vscText.word}</small>
-              </div>
-            </div>
-          )}
-          <div className="lv-card__tabs">
-            <Tabs label={t(`Panel de ${car.name}`, `${car.name} panel`)} value={tab} onChange={setTab} options={tabs.map((value) => ({ value, label: PANEL_TAB[value]() }))} />
-          </div>
-          {tab === "status" && (
-            <>
-              <div className="lv-ctl">
-                <span>{t("Neumático", "Tyre")}</span>
-                <div className="lv-ctl__value" title={tyreC ? undefined : temp.label}>
-                  <Tyre compound={car.compound} age={car.tyreAge} size={20} />
-                  <b className={lifeClass}>{Math.round(life * 100)}%</b>
-                  {tyreC ? (
-                    <TyreTemp tyreC={tyreC} window={tyreWindow} verdict={tyreVerdict} trend={tyreTrend} showCarcass={TYRE_TEMP.showCarcass} />
-                  ) : (
-                    <Meter value={Math.round((car.tyreTemp ?? 0.5) * 100)} tone={temp.tone} label={t("Temperatura", "Temperature")} />
-                  )}
-                  {/* Without a window in °C the verdict stays the engine's own 0..1 window (race-eras.json tyres.thermal). */}
-                  {!tyreVerdict && <small>{temp.label}</small>}
-                </div>
-              </div>
-              {damage && <DamageRow damage={damage} verdict={damageCall} advice={damageAdvice} onPitDialog={!car.pitRequest && damageCall.advice ? onPitDialog : null} />}
-              <div className="lv-ctl">
-                <span>{t("Combustible", "Fuel")}</span>
-                <div className="lv-ctl__value">
-                  {fuelMargin !== null ? (
-                    <b className={fuelMargin < 0 ? "is-bad" : fuelMargin < PANEL.fuel.warnLaps ? "is-warn" : "is-good"}>
-                      {fuelMargin >= 0 ? "+" : ""}
-                      {fuelMargin.toFixed(2)} {t("v", "laps")}
-                      {marginKg !== null ? ` · ${marginKg >= 0 ? "+" : ""}${marginKg.toFixed(1)} kg` : ""}
-                    </b>
-                  ) : (
-                    <b>
-                      {Math.max(0, Math.round(car.fuel))} {t("v", "laps")}
-                    </b>
-                  )}
-                  <Meter value={Math.round(Math.min(1, car.fuel / Math.max(1, refuel ? 30 : state.fuelStart)) * 100)} tone="accent" label={t("Combustible", "Fuel")} />
-                  {fuelKg !== null && <small>{fuelKg.toFixed(1)} kg</small>}
-                  {refuel && <small>{t("Repostaje en cada parada", "Refuel at every stop")}</small>}
-                </div>
-              </div>
-              {hasBattery ? (
-                <div className="lv-ctl">
-                  <span>{energy === "kers" ? "KERS" : "ERS"}</span>
-                  <div className="lv-ctl__value">
-                    <b>{Math.round(store ? store.share * 100 : car.battery)}%</b>
-                    <small>
-                      {ERS[car.ersMode] ? ERS[car.ersMode]() : ""}
-                      {store ? ` · ${store.soc.toFixed(2)} MJ${store.clipping ? ` · ${t("recorte", "clipping")}` : store.harvestKw > 0 ? ` · ${t("recarga", "harvest")}` : store.deployKw > 0 ? ` · ${t("despliegue", "deploy")}` : ""}` : ""}
-                    </small>
-                  </div>
-                </div>
-              ) : (
-                <div className="lv-ctl">
-                  <span>{t("Plan", "Plan")}</span>
-                  <div className="lv-ctl__value">
-                    <b>
-                      {car.stops} {t("paradas", "stops")}
-                    </b>
-                    <small>{car.plan.stops.filter((lap) => lap > state.lap).map((lap) => `${t("V", "L")}${lap}`).join(" · ") || "—"}</small>
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-          {tab === "tactics" && (
-            <>
-              <div className="lv-ctl">
-                <span>{t("Ritmo", "Pace")}</span>
-                <Dots label={t("Ritmo", "Pace")} value={car.mode} onChange={(mode) => command("setMode", car.id, mode)} options={paceKeys.map((mode) => ({ value: mode, label: MODE[mode]() }))} />
-              </div>
-              {mixKeys.length > 0 && (
-                <div className="lv-ctl">
-                  <span>{t("Mezcla", "Fuel mix")}</span>
-                  <Dots label={t("Mezcla", "Fuel mix")} value={car.fuelMode} onChange={(mix) => command("setMix", car.id, mix)} options={mixKeys.map((mix) => ({ value: mix, label: MIX[mix]() }))} />
-                </div>
-              )}
-              {hasBattery && (
-                <div className="lv-ctl">
-                  <span>{energy === "kers" ? "KERS" : "ERS"}</span>
-                  <Dots label={energy === "kers" ? "KERS" : "ERS"} value={car.ersMode} onChange={(mode) => command("setErs", car.id, mode)} options={energyModes.map((mode) => ({ value: mode, label: ERS[mode]() }))} />
-                </div>
-              )}
-              {tactics.defence.some((style) => DEFENCE[style]) && (
-                <div className="lv-ctl">
-                  <span>{t("Defensa", "Defence")}</span>
-                  <Dots label={t("Defensa", "Defence")} value={car.defence} onChange={(style) => command("setDefence", car.id, style)} options={tactics.defence.filter((style) => DEFENCE[style]).map((style) => ({ value: style, label: DEFENCE[style]() }))} />
-                </div>
-              )}
-              {tactics.overtakeRisk.some((level) => RISK[level]) && (
-                <div className="lv-ctl">
-                  <span>{t("Ataque", "Attack")}</span>
-                  <Dots label={t("Riesgo al adelantar", "Overtaking risk")} value={car.overtakeRisk} onChange={(level) => command("setOvertakeRisk", car.id, level)} options={tactics.overtakeRisk.filter((level) => RISK[level]).map((level) => ({ value: level, label: RISK[level]() }))} />
-                </div>
-              )}
-              {tactics.toggles.map((key) => (
-                <div className="lv-ctl" key={key} title={TACTIC_HINT[key]()} data-tactic={key}>
-                  <span>{TACTIC_LABEL[key]()}</span>
-                  <Segmented
-                    label={TACTIC_LABEL[key]()}
-                    value={tacticValue(car, key) ? "on" : "off"}
-                    onChange={(value) => command("setTactics", car.id, tacticsPatch(car, tactics.toggles, key, value === "on"))}
-                    options={[
-                      { value: "off", label: t("No", "Off") },
-                      { value: "on", label: t("Sí", "On") },
-                    ]}
-                  />
-                </div>
-              ))}
-            </>
-          )}
-          {tab === "telemetry" && (
-            <dl className="lv-tele" aria-label={t("Telemetría", "Telemetry")}>
-              <div>
-                <dt>{t("Velocidad", "Speed")}</dt>
-                <dd>{Number.isFinite(pose.v) ? `${Math.round(pose.v * 3.6)} km/h` : "—"}</dd>
-              </div>
-              <div>
-                <dt>{t("Marcha", "Gear")}</dt>
-                <dd>{Number.isFinite(pose.gear) && pose.gear > 0 ? pose.gear : "—"}</dd>
-              </div>
-              <div>
-                <dt>rpm</dt>
-                <dd>{Number.isFinite(pose.rpm) && pose.rpm > 0 ? pose.rpm.toLocaleString() : "—"}</dd>
-              </div>
-              <div>
-                <dt>{t("Acelerador", "Throttle")}</dt>
-                <dd>{percent(pose.throttle)}</dd>
-              </div>
-              <div>
-                <dt>{t("Freno", "Brake")}</dt>
-                <dd>{percent(pose.brake)}</dd>
-              </div>
-              {commands.drs && (
-                <div>
-                  <dt>DRS</dt>
-                  <dd>{drs ? t("En rango", "In range") : t("No", "No")}</dd>
-                </div>
-              )}
-            </dl>
-          )}
-          {tab === "pit" && (
-            <>
-              {nextStop !== undefined && !car.pitRequest ? (
-                <div className="lv-box lv-box--plan">
-                  <span>{t("Plan", "Plan")}</span>
-                  <small>
-                    {t(`Parada prevista V${nextStop}`, `Planned stop L${nextStop}`)}
-                    {nextCompound && commands.pit.tyres ? ` · ${COMPOUND[nextCompound]()}` : ""}
-                  </small>
-                  <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" onClick={() => command("delayStop", car.id)} disabled={nextStop + 1 >= state.laps}>
-                    {t("Retrasar 1 v", "Delay 1 lap")}
-                  </button>
-                  <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" onClick={() => command("skipStop", car.id)}>
-                    {t("Quitar", "Drop")}
-                  </button>
-                </div>
-              ) : (
-                <div className="lv-box lv-box--plan">
-                  <span>{t("Plan", "Plan")}</span>
-                  <small>{car.pitRequest ? t("Parada pedida", "Stop called") : t("Sin más paradas previstas", "No more planned stops")}</small>
-                </div>
-              )}
-              {stopWindow && (
-                <div className="lv-ctl">
-                  <span>{t("Ventana", "Window")}</span>
-                  <div className="lv-ctl__value">
-                    <b>
-                      {t("V", "L")}
-                      {stopWindow.open}–{stopWindow.close}
-                    </b>
-                    {Number.isFinite(stopWindow.optimal) && <small>{t(`óptima V${stopWindow.optimal}`, `optimal L${stopWindow.optimal}`)}</small>}
-                  </div>
-                </div>
-              )}
-              {damageAdvice && (
-                <div className="lv-ctl" data-testid="damage-advice">
-                  <span>{t("Daños", "Damage")}</span>
-                  <div className="lv-ctl__value">
-                    <b className={damageCall.tone === "bad" ? "is-bad" : "is-warn"}>{damageAdvice}</b>
-                    {Number.isFinite(damage.lossSecPerLap) && <small>{lossText(damage.lossSecPerLap)}</small>}
-                  </div>
-                </div>
-              )}
-              {mandatory >= 2 && commands.pit.tyres && (
-                <div className="lv-ctl">
-                  <span>{t("Compuestos", "Compounds")}</span>
-                  <div className="lv-ctl__value">
-                    <b className={dryUsed < mandatory ? "is-warn" : "is-good"}>
-                      {Math.min(dryUsed, mandatory)}/{mandatory}
-                    </b>
-                    <small>{t("en seco", "in the dry")}</small>
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-          <div className="lv-box">
-            {car.pitRequest ? (
-              <button type="button" className="mn-btn mn-btn--sm lv-box__called" onClick={() => command("cancelPit", car.id)}>
-                {`${pitThisLap ? t("Box esta vuelta", "Box this lap") : t("Box la próxima vuelta", "Box next lap")} · ${commands.pit.tyres ? COMPOUND[car.pitRequest.compound || car.compound]() : t("combustible", "fuel")}${Number.isFinite(car.pitRequest.fuel) ? ` · ${car.pitRequest.fuel} v` : ""} · ${t("cancelar", "cancel")}`}
-              </button>
-            ) : HUD.pitDialog.quickCall && commands.pit.tyres ? (
-              <>
-                <span>{pitThisLap ? t("Box esta vuelta", "Box this lap") : t("Box la próxima", "Box next lap")}</span>
-                {commands.pit.compounds.map((compound) => (
-                  <button type="button" key={compound} className="lv-box__tyre" onClick={() => command("requestPit", car.id, compound, refuel ? { fuel: fuelLoad ?? defaultFuel, replace: true } : { replace: true })} aria-label={t(`Parar y montar ${COMPOUND[compound]().toLowerCase()}`, `Box for ${COMPOUND[compound]()}`)} title={t(`Box: ${COMPOUND[compound]()}`, `Box: ${COMPOUND[compound]()}`)}>
-                    <Tyre compound={compound} size={22} />
-                  </button>
-                ))}
-              </>
-            ) : HUD.pitDialog.quickCall ? (
-              <>
-                <span>{t("Parada", "Pit stop")}</span>
-                <button type="button" className="mn-btn mn-btn--sm" onClick={() => command("requestPit", car.id, car.compound, refuel ? { fuel: fuelLoad ?? defaultFuel, replace: true } : { replace: true })}>
-                  {pitThisLap ? t("Box esta vuelta: combustible", "Box this lap: fuel") : t("Box la próxima: combustible", "Box next lap: fuel")}
-                </button>
-              </>
-            ) : null}
-            {refuel && !car.pitRequest && HUD.pitDialog.quickCall && (
-              <div className="lv-step" role="group" aria-label={t("Combustible a cargar", "Fuel to load")}>
-                <button type="button" className="mn-icon-btn" onClick={() => setFuelLoad(Math.max(1, (fuelLoad ?? defaultFuel) - 1))} aria-label={t("Menos combustible", "Less fuel")}>
-                  −
-                </button>
-                <b>
-                  {fuelLoad ?? defaultFuel}
-                  <small> v</small>
-                </b>
-                <button type="button" className="mn-icon-btn" onClick={() => setFuelLoad(Math.min(remaining + 1, (fuelLoad ?? defaultFuel) + 1))} aria-label={t("Más combustible", "More fuel")}>
-                  +
-                </button>
-              </div>
-            )}
-            {onPitDialog && (
-              <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" onClick={onPitDialog}>
-                {t("Opciones de parada", "Pit options")}
-              </button>
-            )}
-            {car.issue ? <em className="lv-box__issue">{t("Problema", "Issue")} +{car.issue.toFixed(1)} s</em> : null}
-          </div>
-        </>
-      ) : (
-        <p className="lv-card__status" data-folded={flag ? "" : undefined}>
-          {flag ? (
-            <>
-              <IconFlag size={14} /> {t(`Bandera a cuadros · P${flag.pos}`, `Chequered flag · P${flag.pos}`)}
-            </>
-          ) : car.status === "finished" ? (
-            t("Terminado", "Finished")
-          ) : STATUS[car.retireReason] ? (
-            STATUS[car.retireReason]()
-          ) : (
-            ""
-          )}
-        </p>
-      )}
-    </section>
   );
 }

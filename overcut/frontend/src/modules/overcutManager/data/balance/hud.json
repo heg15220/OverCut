@@ -120,25 +120,74 @@
     }
   },
   "driverPanel": {
-    "$comment": "HUD-3 (driver-panel-units, §2.12.1): panel de cada coche propio con pestañas. tabs en orden: status (neumático con % de vida y temperatura, combustible con margen en vueltas y en kg, batería en %), tactics (ritmo, mezcla, energía, defensa, ataque), telemetry (velocidad, marcha, rpm, acelerador y freno del motor por pasos: pose.v/gear/rpm/throttle/brake; el modo rápido no los tiene) y pit (plan, ventana si el estratega la da, regla de compuestos). tyreLife.warnBelow/badBelow y fuel.warnLaps: umbrales de color que antes eran literales de LiveRace.js (mismos valores, decisión de diseño). La temperatura del neumático usa la ventana del propio motor (race-eras.json tyres.thermal coldBelow/overheatAbove, escala 0..1); en °C solo cuando el motor dé car.tyreC {surface, carcass} (SIM-6), sin inventar conversión (§1.5). engineTemp: pending, el motor no la modela. stopWindow: se muestra si el estratega publica car.plan.window {open, optimal, close} (RF-SIM-13); pending hasta entonces.",
+    "$comment": "HUD-PIT HP-2 (docs/manager/HUD-PIT.md §3; RF-CMD-01..04, RF-SIM-13, RNF-07, RNF-08, RNF-09): la tarjeta de cada coche propio deja las pestañas: título de estado, cabecera con ventana del plan y chip de alerón, tres columnas (neumático y ritmo, combustible, energía o boost) con su dato clave, su salud y la orden vigente, fila de pelea, listas de órdenes con dos efectos que se abren hacia arriba, «Más órdenes» para las tácticas, cronómetro de parada dentro de la tarjeta y radio sobre ella (compact, stateTitle, stopWindow, effects, gaps, pitCard, radio, hoverDelayMs). Lo que sigue describe el panel anterior de HUD-3, del que se conservan los umbrales: HUD-3 (driver-panel-units, §2.12.1): panel de cada coche propio con pestañas. tabs en orden: status (neumático con % de vida y temperatura, combustible con margen en vueltas y en kg, batería en %), tactics (ritmo, mezcla, energía, defensa, ataque), telemetry (velocidad, marcha, rpm, acelerador y freno del motor por pasos: pose.v/gear/rpm/throttle/brake; el modo rápido no los tiene) y pit (plan, ventana si el estratega la da, regla de compuestos). tyreLife.warnBelow/badBelow y fuel.warnLaps: umbrales de color que antes eran literales de LiveRace.js (mismos valores, decisión de diseño). La temperatura del neumático usa la ventana del propio motor (race-eras.json tyres.thermal coldBelow/overheatAbove, escala 0..1); en °C solo cuando el motor dé car.tyreC {surface, carcass} (SIM-6), sin inventar conversión (§1.5). engineTemp: pending, el motor no la modela. stopWindow: se muestra si el estratega publica car.plan.window {open, optimal, close} (RF-SIM-13); pending hasta entonces.",
     "status": "behaviour",
-    "tabs": ["status", "tactics", "telemetry", "pit"],
-    "defaultTab": "status",
+    "compact": {
+      "$comment": "HUD-PIT HP-2 (§3.2, §3.5; RF-CMD-01, RNF-09): la tarjeta compacta, siempre visible, sin pestañas. columns: las tres columnas en este orden (tyrePace 40 %, fuel y energy 30 % cada una: widthPct, diferencia de forma 1 de §3.2); energy pasa a boost en un coche turbo con niveles (commandsFor(rules, car).boost, nunca por años) y se oculta sin sistema (energyModel.kindOf null). Contrato de la vista, status measured.",
+      "status": "measured",
+      "columns": ["tyrePace", "fuel", "energy"],
+      "widthPct": { "tyrePace": 40, "fuel": 30, "energy": 30 }
+    },
+    "stateTitle": {
+      "$comment": "HUD-PIT HP-2 (§3.2 punto 1): título de estado de la fase del coche, el primero de order cuyo predicado se cumple (driverCardModel.stateTitleOf): pit = en el carril o en el box (fase del motor que no es RELEASE ni EXIT_ROAD); pitExit = RELEASE o EXIT_ROAD; sc = SC o VSC fuera; attacking = estado de pelea ATTACKING (snapshot battle, SIM-4) y hueco delante < gapSec; defending = DEFENDING y hueco detrás < gapSec; train = los dos huecos < gapSec sin pelea abierta; inLap = parada pedida para esta vuelta; running = en otro caso. gapSec: valor de diseño sin medir.",
+      "status": "pending",
+      "order": ["pit", "pitExit", "sc", "attacking", "defending", "train", "inLap", "running"],
+      "gapSec": 1.0
+    },
     "tyreLife": {
       "warnBelow": 0.4,
       "badBelow": 0.2
     },
     "fuel": {
-      "warnLaps": 0.6
+      "warnLaps": 0.6,
+      "$targetSource": "HUD-PIT HP-2 (§3.5): delta de combustible = kg a bordo − objetivo × vueltas que faltan, con el objetivo fuelSpec.kgPerLap del motor (state.fuelSpec); evenKg: |delta| por debajo del cual se dice «justo» (diseño). pending.",
+      "targetSource": "fuelSpec.kgPerLap",
+      "evenKg": 0.2
     },
     "engineTemp": {
       "status": "pending",
       "enabled": false
     },
     "stopWindow": {
+      "$comment": "HUD-PIT HP-2 (§3.3 nivel 1, respuesta 5 de §10.2; RF-SIM-13 parcial): ventana derivada del plan, rotulada «plan»: [parada − halfLaps, parada + halfLaps] alrededor de la próxima parada del plan (car.plan.stops), óptima a ≤ optimalLaps de ella. Sin tocar el motor ni el golden; el estratega del motor no publica car.plan.window (§9.4). Valores de diseño.",
       "status": "pending",
-      "source": "car.plan.window"
+      "source": "plan",
+      "halfLaps": 3,
+      "optimalLaps": 1,
+      "enabled": true
     },
+    "effects": {
+      "$comment": "HUD-PIT HP-2 (§3.2 «Pulsar», §3.5; RNF-07, RNF-09): cada opción de una lista de órdenes lleva dos efectos como barras de 0..levels segmentos con palabra, frente a la opción neutra (normal, standard, balanced, race). thresholds.<efecto> = [umbral de 1 segmento, umbral de 2] sobre el valor absoluto de la diferencia: lapSec s/vuelta (race-eras.json modes / fuel.mixes / energy.*.modes y turboBoost), wearPerLap % de vida por vuelta ((modes.wear − 1) × 100 / vida del compuesto, race.js tyreSpec), fuelKgLap kg/vuelta ((burn − 1) × fuelSpec.kgPerLap), mjLap MJ netos por vuelta (energy.*.modes.charge % × almacén de race-energy.json, o la asignación KERS gastada). levels: contrato. Umbrales de diseño sin medir.",
+      "levels": 2,
+      "thresholds": {
+        "status": "pending",
+        "lapSec": [0.1, 0.3],
+        "wearPerLap": [0.2, 0.5],
+        "fuelKgLap": [0.05, 0.15],
+        "mjLap": [0.3, 1.0]
+      }
+    },
+    "gaps": {
+      "$comment": "HUD-PIT HP-2 (§3.2 punto 4, diferencia de forma 5): fila de pelea con el hueco al de delante y al de detrás (car.gapAhead / gapBehind del motor) y su tendencia en trendLaps vueltas (una muestra por vuelta; deadbandSec: cambio por debajo del cual es estable). Diseño, pending.",
+      "status": "pending",
+      "show": true,
+      "trendLaps": 3,
+      "deadbandSec": 0.1
+    },
+    "pitCard": {
+      "$comment": "HUD-PIT HP-2 (§3.2 «Pit dentro de la tarjeta», diferencia de forma 6): al cruzar la línea de entrada el cuerpo pasa a cronómetro (en el pit → parado, resaltado con stopAccent → saliendo con las dos cifras → total apagado holdTotalSec segundos reales → tarjeta normal), con la fase y la etapa del motor (pose.pitPhase, pose.pitStage, pose.stopT / stopTotal de HP-0; etapas de pitStop.js STAGES). Diseño, pending.",
+      "status": "pending",
+      "holdTotalSec": 4,
+      "stopAccent": "--mn-gold"
+    },
+    "radio": {
+      "$comment": "HUD-PIT HP-2 (§3.2 «Radio»; RF-CMD-03): cada orden de la tarjeta sale como tarjeta de radio sobre ella (el ingeniero) y el piloto responde a los replyDelaySec segundos reales; la tarjeta se ve showSec segundos reales. Avisos del ingeniero por el mismo canal: ventana del plan abierta, batería vacía (cuota ≤ emptyShare) y neumático fuera de ventana (tyreTempHud). Diseño, pending.",
+      "status": "pending",
+      "replyDelaySec": 4,
+      "showSec": 8,
+      "emptyShare": 0.02
+    },
+    "hoverDelayMs": 250,
     "tyreTemp": {
       "$comment": "HUD-6 (driver-panel-units en °C, §2.8, §1.5, §1.7 tyreC[i]; RF-SIM-03, RNF-07, RNF-09): temperatura del neumático en el panel del coche propio. Solo cuando el motor publica tyreC {surface, carcass} en °C (SIM-6); sin él, el medidor 0..1 de race-eras.json tyres.thermal como antes (no se inventa conversión). La ventana sale de race-tyres.json windowC (SIM-6, fuente Pirelli/FIA por era, proveedor y compuesto) o de la que el motor mande con tyreC; nunca de los °C del juego (§1.6). Sin ventana se ve °C y tendencia, sin veredicto. judgeNode: nodo que se compara con la ventana (grip = superficie y carcasa mezcladas con race-tyres.json model.gripCarcassShare, el mismo valor con el que el motor mide la ventana; si no hay reparto, superficie). nearEdgeC: margen de aviso dentro de la ventana (decisión de diseño, no calibración). trend: tendencia en el reloj de carrera; spanSec = separación mínima entre la muestra nueva y la de referencia, deadbandC = cambio por debajo del cual es estable, minStepC = cambio mínimo para guardar muestra, refreshSec = se guarda aunque no cambie (modo rápido: un valor por vuelta), staleSec = sin muestras nuevas se oculta, keepSec = historia guardada. Valores de presentación, status behaviour.",
       "status": "behaviour",
@@ -255,7 +304,7 @@
       "side": { "anchor": "bottom-right", "widthPx": 220, "mapHeightPx": 132, "feedHeightPct": 30, "feedOpen": false },
       "cards": { "anchor": "bottom", "widthPct": 30, "maxWidthPx": 460, "foldedHeightPx": 40, "openMaxHeightPct": 40, "midWidthPx": 280, "midHeightPx": 76 }
     },
-    "cards": { "foldable": true, "defaultOpen": "focus", "openInGarage": true },
+    "cards": { "foldable": true, "defaultOpen": "focus", "openInGarage": true, "foldIn": ["onboard", "replay"], "$foldIn": "HUD-PIT HP-2 (§3.2 «Plegado»): en estas vistas (cámara a bordo, repetición en el aire) las tarjetas se pliegan a título y cabecera (hudLayout.cardOpenOf); el pliegue que el espectador haga en ellas se guarda aparte. pending." },
     "target": { "freeFolded": 0.65, "freeOneCard": 0.5, "grid": [32, 18], "viewports": [[1280, 720], [1920, 1080]] }
   },
   "tags": {

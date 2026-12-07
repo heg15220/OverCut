@@ -49,7 +49,8 @@ describe("HUD-3 · hud.json", () => {
     expect(HUD.banners.kinds.length).toBeGreaterThan(0);
     expect(HUD.banners.lapsToGoCallouts).toEqual([15, 10, 3, 1]);
     HUD.banners.kinds.forEach((kind) => expect(bannerDuration(kind)).toBeGreaterThan(0));
-    expect(HUD.driverPanel.tabs).toContain(HUD.driverPanel.defaultTab);
+    // HUD-PIT HP-2 (§3.5): the card has no tabs any more; its three columns are a contract.
+    expect(HUD.driverPanel.compact.columns).toEqual(["tyrePace", "fuel", "energy"]);
   });
 });
 
