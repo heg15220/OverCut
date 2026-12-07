@@ -45,6 +45,10 @@
  * 2026-12-07 (wp/circuits-real, RF-3D-03, criterio 7.2): race-physics.json downforce gains calibrated levels for
  * jeddah, indianapolis, red_bull_ring and marina_bay (new mesh splines); only the 2015 race moves, by microseconds.
  * Both regenerated together after merging the two branches (main checkout, 07/12/2026).
+ * 2026-12-07 (wp/pit-working-lane, RF-3D-03, RF-SIM-12, criterio 7.2): Albert Park's reviewed pit lane follows the
+ * mesh's access road from the inside of T16 (entry at -400 m instead of -99 m across the pit wall) and keeps off the
+ * exit wall and the bridge posts (data/splines.json melbourne-1.pit; 566 → 845 m, green stop loss 13.66 → 12.91 s):
+ * the races run at Melbourne move.
  */
 
 import crypto from "crypto";
