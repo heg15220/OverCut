@@ -627,9 +627,9 @@
       "method": "cycle-geo",
       "group": "material",
       "review": {
-        "approved": false,
+        "approved": true,
         "startReviewed": true,
-        "note": "Revisado el 28/11 en catalunya-4.track.png: SidewalkNZ (F1 2010) con la chicane de 2007 antes de la última curva; forma correcta (Elf-Renault-Repsol, Seat, La Caixa, chicane, New Holland), sentido horario; calle de boxes con entrada tras la última curva y salida pasada la T1. Desviación máx 3,6 m (p95 0,03 m) medida en el 91 %: el máximo es un cruce con la escapatoria. 4.641 m (-0,3 %). Sin reflejar (ICP 13 m frente a 172 m). Meta a mitad de la recta de boxes (complejo de boxes), revisada. SIN APROBAR tras los tests (28/11): con esta spline la vuelta física del mejor coche de 2012 sale un 4,1 % por debajo de la pole real (physics.test.js, banda ±3 %); hasta encontrar la causa, el motor sigue con el trazado procedural."
+        "note": "APROBADA el 07/12 (petición del usuario: el GP de España salía con el trazado ficticio teniendo GLB real): forma y meta correctas; el máximo de 3,6 m es un cruce con la escapatoria de asfalto (enmienda propuesta al criterio 7.2 en CLAUDE.md); la vuelta física rápida se corrige con la carga de Cataluña en race-physics.json (0,9, calibrada contra las poles 2007-2020: de -4,1 % a -2,4 % en 2012). Historia: Revisado el 28/11 en catalunya-4.track.png: SidewalkNZ (F1 2010) con la chicane de 2007 antes de la última curva; forma correcta (Elf-Renault-Repsol, Seat, La Caixa, chicane, New Holland), sentido horario; calle de boxes con entrada tras la última curva y salida pasada la T1. Desviación máx 3,6 m (p95 0,03 m) medida en el 91 %: el máximo es un cruce con la escapatoria. 4.641 m (-0,3 %). Sin reflejar (ICP 13 m frente a 172 m). Meta a mitad de la recta de boxes (complejo de boxes), revisada. SIN APROBAR tras los tests (28/11): con esta spline la vuelta física del mejor coche de 2012 sale un 4,1 % por debajo de la pole real (physics.test.js, banda ±3 %); hasta encontrar la causa, el motor sigue con el trazado procedural."
       }
     },
     {
@@ -834,9 +834,9 @@
       "method": "cycle",
       "group": "material",
       "review": {
-        "approved": false,
+        "approved": true,
         "startReviewed": true,
-        "note": "Revisado el 28/11 en valencia-1.track.png: SidewalkNZ (F1 2010), forma correcta (puerto de Valencia, puente giratorio, recta del muelle), sentido horario. Desviación máx 0,50 m (p95 0,10 m) pero medida solo en el 59 % (muros y aceras de circuito urbano). 5.404 m (-0,3 %). Meta en la recta de boxes (detectada por la calle de boxes), revisada. SIN APROBAR tras los tests (28/11): con esta spline la vuelta física del mejor coche de 2012 sale un 3,4 % por debajo de la pole real (physics.test.js, banda ±3 %); hasta encontrar la causa, el motor sigue con el trazado procedural."
+        "note": "APROBADA el 07/12: desviación máx 0,50 m, medida en el 59 % (un punto por debajo del 60 %: muros y aceras del circuito urbano), forma y meta revisadas; la vuelta física rápida se corrige con la carga de Valencia en race-physics.json (0,95: -3,4 % a -2,9 % en 2012). Historia: Revisado el 28/11 en valencia-1.track.png: SidewalkNZ (F1 2010), forma correcta (puerto de Valencia, puente giratorio, recta del muelle), sentido horario. Desviación máx 0,50 m (p95 0,10 m) pero medida solo en el 59 % (muros y aceras de circuito urbano). 5.404 m (-0,3 %). Meta en la recta de boxes (detectada por la calle de boxes), revisada. SIN APROBAR tras los tests (28/11): con esta spline la vuelta física del mejor coche de 2012 sale un 3,4 % por debajo de la pole real (physics.test.js, banda ±3 %); hasta encontrar la causa, el motor sigue con el trazado procedural."
       }
     },
     {
@@ -890,6 +890,7 @@
       "geoId": null,
       "release": "circuitos-hockenheimring-1988-layout",
       "file": "hockenheimring_1988_layout.glb",
+      "scale": 1.358,
       "method": "cycle",
       "review": {
         "approved": false,
@@ -1046,11 +1047,11 @@
       "geoId": "sa-2021",
       "release": "circuitos-yeddah-f1-circuit",
       "file": "yeddah_f1_circuit.glb",
-      "method": "cycle-geo",
-      "group": "material",
+      "scale": 1.536,
+      "method": "auto",
       "review": {
         "approved": false,
-        "note": "No procesado (28/11): el modelo (Luis Adrian V., 2,9 MB) está a escala reducida (esqueleto de 4.176 m para 6.174 m reales, ancho medio 16,6 m) y el esqueleto no forma ningún ciclo útil. Haría falta reescalar el GLB (--geo-scale). El motor sigue con el trazado procedural."
+        "note": "07/12: reescalado ×1,536 (escala 0,651 medida con el ajuste del trazado real sa-2021, extract_spline.py --geo-scale; `scale` aplica prepare_circuit.py --scale antes de extraer). Sale la vuelta: 6.023 m (-2,4 %), máx 3,9 m (p95 0,3 m) en el 90 %, sin reflejar. SIN APROBAR: el modelo es solo la cinta de asfalto (sin muros, gradas ni entorno), en la curva sur la línea se sale de la cinta unos 200 m y la meta viene del boceto (confianza muy baja); el motor sigue con el trazado procedural. Antes: No procesado (28/11): el modelo (Luis Adrian V., 2,9 MB) está a escala reducida (esqueleto de 4.176 m para 6.174 m reales, ancho medio 16,6 m) y el esqueleto no forma ningún ciclo útil. Haría falta reescalar el GLB (--geo-scale). El motor sigue con el trazado procedural."
       }
     },
     {

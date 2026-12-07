@@ -1,7 +1,7 @@
 {
  "$comment": "GENERADO por tools/assets/build_assets.py: no editar a mano (SRS 4.3, RF-3D-01). Las rutas son relativas a /manager-assets/.",
  "version": 1,
- "hash": "270f1cf1d6ea5570",
+ "hash": "6c7af84440cb69f3",
  "baseUrl": "/manager-assets/",
  "cars": [
   {
@@ -15627,6 +15627,60 @@
    ]
   },
   {
+   "circuitRef": "catalunya",
+   "layoutId": "catalunya-4",
+   "layoutRef": "catalunya",
+   "validFrom": 2007,
+   "validTo": 2020,
+   "release": "circuitos-circuit-de-catalunya-sidewalknz",
+   "sourceFile": "circuit_de_catalunya.glb",
+   "file": "circuits/catalunya-4.glb",
+   "bytes": 22661484,
+   "sha256": "b78a85e0741a25b9",
+   "splineId": "catalunya-4",
+   "spline": "splines/catalunya-4.json",
+   "lengthM": 4641,
+   "realKm": 4.655,
+   "lengthError": -0.003,
+   "deviation": {
+    "maxM": 3.609,
+    "p95M": 0.031,
+    "meanM": 0.015,
+    "measuredShare": 0.908,
+    "rawMaxM": 5.359,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (asfalto), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": false,
+   "reviewApproved": true,
+   "edgeReference": "asfalto",
+   "geoFit": null,
+   "start": {
+    "source": "pit-complex",
+    "shiftM": 0,
+    "confidence": "reviewed"
+   },
+   "geoCheck": {
+    "id": "es-1991",
+    "rmsAsIs": 13,
+    "rmsMirrored": 172,
+    "mirrored": false,
+    "orderAsGeo": true
+   },
+   "author": "SidewalkNZ",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/circuit-de-catalunya-9a5ac309b3104a329704ccda2117bd28",
+   "title": "Circuit de Catalunya",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/circuit-de-catalunya-9a5ac309b3104a329704ccda2117bd28: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+    "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
+   ]
+  },
+  {
    "circuitRef": "hockenheimring",
    "layoutId": "hockenheimring-4",
    "layoutRef": "hockenheimring",
@@ -16525,6 +16579,54 @@
    "provenanceEvidence": [
     "Sketchfab https://sketchfab.com/3d-models/suzuka-3fb86f8c589748a9af81341db4ae8822: title 'Suzuka', licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ), published 2026-10-30",
     "Description: \"F1 2010\""
+   ]
+  },
+  {
+   "circuitRef": "valencia",
+   "layoutId": "valencia-1",
+   "layoutRef": "valencia",
+   "validFrom": 2008,
+   "validTo": 2012,
+   "release": "circuitos-valencia-street-circuit",
+   "sourceFile": "valencia_street_circuit.glb",
+   "file": "circuits/valencia-1.glb",
+   "bytes": 26748020,
+   "sha256": "674b895607746e97",
+   "splineId": "valencia-1",
+   "spline": "splines/valencia-1.json",
+   "lengthM": 5404.4,
+   "realKm": 5.419,
+   "lengthError": -0.0027,
+   "deviation": {
+    "maxM": 0.5,
+    "p95M": 0.1,
+    "meanM": 0.023,
+    "measuredShare": 0.591,
+    "rawMaxM": 1.3,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (líneas pintadas), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": false,
+   "reviewApproved": true,
+   "edgeReference": "líneas pintadas",
+   "geoFit": null,
+   "start": {
+    "source": "pit-lane",
+    "shiftM": 0,
+    "confidence": "reviewed"
+   },
+   "geoCheck": null,
+   "author": "SidewalkNZ",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/valencia-street-circuit-0ec22fbcf127449a95242cce3d55fdca",
+   "title": "Valencia Street Circuit",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/valencia-street-circuit-0ec22fbcf127449a95242cce3d55fdca: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+    "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
    ]
   },
   {
