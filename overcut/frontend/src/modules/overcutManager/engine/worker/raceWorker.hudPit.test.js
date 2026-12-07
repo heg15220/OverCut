@@ -1,0 +1,388 @@
+/**
+ * HUD-PIT HP-0 (docs/manager/HUD-PIT.md §7): the engine → view contract adds output only.
+ * RF-SIM-01, RF-SIM-05, RF-SIM-12, RF-SIM-15, RNF-02, RNF-05, RNF-07.
+ *
+ *   §7 test 2  the engine's state after a step race driven through the worker (with orders) hashes the same
+ *              before and after HP-0: the new trail and snapshot fields are read, never written.
+ *   §7 test 3  setBoost through the worker: same seed and orders → same race byte for byte; rejected where
+ *              commandsFor(rules, car) offers no boost (an atmospheric car of 1988 - there is no 1985 season pack,
+ *              SRS §3.1 plays 1976, 1986 and 1988 of the 80s; 1990).
+ *   §7 test 4  the new fields exist where they apply and are null elsewhere.
+ *   §7 test 6  the message per step grows ≤ 10 % with the new fields.
+ */
+
+import { createHash } from "crypto";
+import { weekendRaceArgs } from "../career";
+import { classificationOf } from "../race";
+import { commandsFor, rulesFor } from "../rules";
+import { toRaceState } from "../sim";
+import { aeroFlagsOf } from "../sim/stepRace";
+import { stopEvents } from "../sim/pitStop";
+import { ersSpecOf } from "../energy";
+import { contractAt } from "../../components/raceClock";
+import { packContext, weekend } from "../sim/simTestKit";
+import { HP0_TRAIL_KEYS, createRaceSession } from "./raceSession";
+
+jest.setTimeout(240000);
+
+let packs = null;
+const sunday = (year, seed, teamId = undefined, context = null) => {
+  const w = weekend({ year, seed, ...(teamId ? { teamId } : {}), ...(context ? { context } : {}) });
+  return { ...w, args: weekendRaceArgs(w.career) };
+};
+
+/** A stable walk of plain data and typed arrays (functions and the RNG closures left out; repeats marked). */
+const stable = (value, seen = new WeakSet()) => {
+  if (value === null || value === undefined) return value === null ? null : "~u";
+  if (typeof value === "function") return "~f";
+  if (typeof value === "number") return Number.isFinite(value) ? value : String(value);
+  if (typeof value !== "object") return value;
+  if (ArrayBuffer.isView(value)) return Array.from(value, (x) => (Number.isFinite(x) ? x : String(x)));
+  if (seen.has(value)) return "~ref";
+  seen.add(value);
+  if (value instanceof Map) return ["~map", ...[...value.entries()].map(([k, v]) => [stable(k, seen), stable(v, seen)])];
+  if (value instanceof Set) return ["~set", ...[...value].map((v) => stable(v, seen))];
+  if (Array.isArray(value)) {
+    const out = value.map((v) => stable(v, seen));
+    const extra = Object.keys(value).filter((key) => !/^\d+$/.test(key)).sort();
+    return extra.length ? { "~arr": out, ...Object.fromEntries(extra.map((key) => [key, stable(value[key], seen)])) } : out;
+  }
+  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stable(value[key], seen)]));
+};
+
+/**
+ * The engine's whole state (sim arrays and tables, cars, events): HP-0 adds one engine-internal array, the store's
+ * own deploy power (`en.storeKw`, read only by the snapshot), left out here as a "new field of the trail" (§7 test 2).
+ */
+const engineHash = (state) => {
+  const { _sim: sim, ...rest } = state;
+  const { en, ...simRest } = sim;
+  const { storeKw, ...enRest } = en || {};
+  const text = JSON.stringify(stable({ rest, sim: { ...simRest, en: enRest }, race: toRaceState(state) }));
+  return createHash("sha256").update(text).digest("hex");
+};
+
+/** The same scripted race through the worker: steps of every size, orders, a stop, "next", finish. */
+const drive = (args, { boost = null } = {}) => {
+  const userId = args.entrants.find((entrant) => entrant.isUser).id;
+  const session = createRaceSession();
+  session.handle({ type: "create", args });
+  session.handle({ type: "step", seconds: 0.6 });
+  for (let k = 0; k < 200; k += 1) session.handle({ type: "step", seconds: (1 / 60) * 8 });
+  session.handle({ type: "command", name: "setMode", args: [userId, "push"] });
+  if (boost) session.handle({ type: "command", name: "setBoost", args: [userId, boost] });
+  session.handle({ type: "step", seconds: 240 });
+  session.handle({ type: "command", name: "requestPit", args: [userId, "hard"] });
+  session.handle({ type: "next" });
+  for (let k = 0; k < 60; k += 1) session.handle({ type: "step", seconds: 2 });
+  return session;
+};
+
+describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and after the contract (RNF-05)", () => {
+  // Recorded on 07/12/2026 on wp/overtake-ai at a51686be, BEFORE any HP-0 change (the trail had no soc/dk/hk,
+  // drsEligible, aeroAvailable, laneS, stopT, stopPlan). Never regenerate them for HP-0: a change means the
+  // contract wrote into the engine.
+  const RECORDED = {
+    2024: "21b051b6210b31133dd440dfb04c86ce1f23916b1c599dec02f099dc902055e2",
+    2012: "95eadf877f3fc46385250734c4f20b9b8b7ffe3aa83271f52a1535c2dc40f907",
+    2026: "ff7eaed8eedeae9b9f60d0ee2042f52ec75ab2d09c3188963e78660a03d5f379",
+  };
+  // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).
+  [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {
+    it(`${year}: the state after the scripted race is the recorded one`, async () => {
+      if (teamId && !packs) packs = await packContext();
+      const { args } = sunday(year, `hp0-${year}`, teamId, teamId ? packs : null);
+      const session = drive(args);
+      expect(engineHash(session.peek())).toBe(RECORDED[year]);
+    });
+  });
+});
+
+const fingerprint = (state) => JSON.stringify({ rows: classificationOf(state), events: state.events, duels: state.duels, radio: state.radio, fastest: state.fastestLap, history: state.cars.map((car) => car.history) });
+
+describe("HUD-PIT HP-0 §7 test 3: setBoost through the worker (RF-CMD-01, RF-SIM-15, RNF-05)", () => {
+  it("1988: same seed and the same orders with setBoost give the same race byte for byte; refused for an atmospheric car", async () => {
+    if (!packs) packs = await packContext();
+    const { args } = sunday(1988, "hp0-boost", "mclaren", packs);
+    const probe = createRaceSession();
+    const created = probe.handle({ type: "create", args });
+    const turbo = created.state.cars.find((car) => car.turbo);
+    const atmo = created.state.cars.find((car) => !car.turbo);
+    expect(turbo).toBeTruthy();
+    expect(atmo).toBeTruthy();
+    const levels = commandsFor(rulesFor(1988), turbo).boost;
+    expect(levels.length).toBeGreaterThan(1);
+    expect(commandsFor(rulesFor(1988), atmo).boost).toEqual([]);
+    const level = levels.find((name) => name !== "race");
+
+    const run = () => {
+      const session = createRaceSession();
+      session.handle({ type: "create", args });
+      session.handle({ type: "step", seconds: 30 });
+      const ok = session.handle({ type: "command", name: "setBoost", args: [turbo.id, level] });
+      expect(ok.type).toBe("tick");
+      const refused = session.handle({ type: "command", name: "setBoost", args: [atmo.id, level] });
+      expect(refused.type).toBe("error");
+      expect(refused.message).toMatch(/refused race command setBoost/);
+      const wrong = session.handle({ type: "command", name: "setBoost", args: [turbo.id, "nonsense"] });
+      expect(wrong.type).toBe("error");
+      session.handle({ type: "step", seconds: 200 });
+      return session.handle({ type: "finish" });
+    };
+    const one = run();
+    const two = run();
+    expect(one.type).toBe("finished");
+    expect(fingerprint(one.state)).toBe(fingerprint(two.state));
+    // Only the accepted order is in the log (a refused one never reached the race).
+    expect(one.commands.map((entry) => entry.name)).toEqual(["setBoost"]);
+    expect(one.state.cars.find((car) => car.id === turbo.id).boost).toBe(level);
+    expect(one.state.cars.find((car) => car.id === atmo.id).boost || "race").toBe("race");
+  });
+
+  it("1990: no boost for anyone, refused", async () => {
+    if (!packs) packs = await packContext();
+    const { args } = sunday(1990, "hp0-boost-90", "ferrari", packs);
+    const session = createRaceSession();
+    const created = session.handle({ type: "create", args });
+    created.state.cars.forEach((car) => expect(commandsFor(rulesFor(1990), car).boost).toEqual([]));
+    const reply = session.handle({ type: "command", name: "setBoost", args: [created.state.cars[0].id, "race"] });
+    expect(reply.type).toBe("error");
+  });
+});
+
+/** Steps a race through the worker, one step per tick, and gives every reply to `each`. */
+const stepThrough = (session, steps, each, commands = {}) => {
+  for (let k = 0; k < steps; k += 1) {
+    if (commands[k]) commands[k].forEach((message) => session.handle(message));
+    each(session.handle({ type: "step", seconds: 0.25 }), k);
+  }
+};
+
+describe("HUD-PIT HP-0 §7 test 4: the new fields where they apply, null elsewhere", () => {
+  it("2016: soc/dk/hk on the trail without jumps; storeDeployKw 0 flat out with nothing out of the store; limits", async () => {
+    if (!packs) packs = await packContext();
+    const { args } = sunday(2016, "hp0-ers", "ferrari", packs);
+    const session = createRaceSession();
+    session.handle({ type: "create", args });
+    const spec = ersSpecOf(rulesFor(2016));
+    let prev = null;
+    let flatOutNoStore = 0;
+    let deploying = 0;
+    let checked = 0;
+    // Two real steps of the model are left out (the gauge shows them as steps; noted for HP-1's test 9 in §10):
+    //  - the engine sets the ERS store to the lap ledger's charge at every line ("ERS: the store holds what the
+    //    ledger says"): lap 1's start and every line crossing;
+    //  - OVT-2's defence deployment (stepRace.js energyDefendOf) takes the straight's energy in one go: a step whose
+    //    lap deployment grew by more than its own store power.
+    const laps = args.entrants.map(() => 0);
+    let prevSnap = null;
+    let lumps = 0;
+    stepThrough(session, 1200, (reply) => {
+      const shot = reply.trail[reply.trail.length - 1];
+      expect(shot.soc).toHaveLength(args.entrants.length);
+      const crossed = reply.cars.map((car, i) => {
+        const was = laps[i];
+        laps[i] += car.newHistory.length;
+        return car.newHistory.length > 0 || was === 0;
+      });
+      if (prev && shot.clock > prev.clock) {
+        const dt = shot.clock - prev.clock;
+        shot.soc.forEach((soc, i) => {
+          if (!Number.isFinite(soc) || !Number.isFinite(prev.soc[i]) || shot.pit[i] || prev.pit[i] || crossed[i]) return;
+          const now = reply.snapshot[i].energy;
+          const was = prevSnap[i].energy;
+          if (now && was && now.lapDeploy - was.lapDeploy > (now.storeDeployKw * dt) / 1000 + 1e-6) {
+            lumps += 1;
+            return;
+          }
+          checked += 1;
+          const most = ((shot.dk[i] + shot.hk[i] + 1) * dt) / 1000 / spec.storeMJ;
+          expect(Math.abs(soc - prev.soc[i]) / 1000).toBeLessThanOrEqual(most + 0.0015);
+        });
+      }
+      prev = shot;
+      prevSnap = reply.snapshot;
+      reply.snapshot.forEach((car) => {
+        if (!car.energy) return;
+        expect(car.energy.storeMJ).toBe(spec.storeMJ);
+        expect(car.energy.deployLimitMJ).toBe(spec.deployPerLapMJ);
+        expect(car.energy.storeDeployKw).toBeLessThanOrEqual(car.energy.deployKw + 1e-9);
+        if (car.throttle >= 0.999 && Math.abs(car.energy.deployKw - spec.mguhDirectKw) < 1e-9) {
+          expect(car.energy.storeDeployKw).toBe(0);
+          flatOutNoStore += 1;
+        }
+        if (car.energy.storeDeployKw > 0) deploying += 1;
+      });
+    });
+    expect(checked).toBeGreaterThan(1000);
+    expect(lumps).toBeLessThan(checked / 20);
+    expect(flatOutNoStore).toBeGreaterThan(0);
+    expect(deploying).toBeGreaterThan(0);
+  });
+
+  it("2024: a stop - laneS in the lane, stopT/stopTotal only standing, stopPlan once per stop with stopEvents", () => {
+    const { args } = sunday(2024, "hp0-pit");
+    const userIndex = args.entrants.findIndex((entrant) => entrant.isUser);
+    const userId = args.entrants[userIndex].id;
+    const session = createRaceSession();
+    session.handle({ type: "create", args });
+    let plans = 0;
+    let cleared = 0;
+    let standing = 0;
+    let lastStopT = -1;
+    let plan = null;
+    stepThrough(session, 2400, (reply) => {
+      const patch = reply.cars[userIndex];
+      if (Object.prototype.hasOwnProperty.call(patch, "stopPlan")) {
+        if (patch.stopPlan) {
+          plans += 1;
+          plan = patch.stopPlan;
+          expect(plan.events).toEqual(stopEvents(plan));
+          expect(plan.stages.map((s) => s.stage)).toEqual(expect.arrayContaining(["marks", "release"]));
+          expect(typeof plan.tyres).toBe("boolean");
+          expect(plan.compound).toBe("hard");
+        } else cleared += 1;
+      }
+      reply.trail.forEach((shot) => {
+        shot.pit.forEach((inPit, i) => {
+          if (!inPit) {
+            if (shot.laneS) expect(shot.laneS[i]).toBeNull();
+            if (shot.stopT) expect(shot.stopT[i]).toBeNull();
+            return;
+          }
+          expect(Number.isFinite(shot.laneS[i])).toBe(true);
+          if (shot.ph[i] === "STATIONARY") {
+            expect(Number.isFinite(shot.stopT[i])).toBe(true);
+            expect(shot.stopTotal[i]).toBeGreaterThan(0);
+            if (i === userIndex) {
+              standing += 1;
+              expect(shot.stopT[i]).toBeGreaterThanOrEqual(lastStopT);
+              lastStopT = shot.stopT[i];
+            }
+          } else expect(shot.stopT[i]).toBeNull();
+        });
+      });
+    }, { 240: [{ type: "command", name: "requestPit", args: [userId, "hard"] }] });
+    expect(plans).toBeGreaterThanOrEqual(1);
+    expect(cleared).toBeGreaterThanOrEqual(1);
+    expect(standing).toBeGreaterThan(0);
+    // stopTotal covers the plan's stationary time (penalties served and holds only add to it).
+    expect(lastStopT / 1000).toBeLessThanOrEqual(plan.stationary + 1);
+  });
+
+  it("2024: drsEligible 0 before DRS opens; 1 for some car once racing; 0 on a wet track and after a restart", () => {
+    const { args } = sunday(2024, "hp0-drs");
+    const rules = rulesFor(2024);
+    const session = createRaceSession();
+    session.handle({ type: "create", args });
+    let eligible = 0;
+    let early = 0;
+    let probed = 0;
+    stepThrough(session, 1600, (reply) => {
+      const shot = reply.trail[reply.trail.length - 1];
+      expect(shot.drsEligible).toHaveLength(args.entrants.length);
+      expect(shot.aeroAvailable).toBeUndefined();
+      const state = session.peek();
+      reply.snapshot.forEach((car, i) => {
+        expect(car.drsEligible).toBe(shot.drsEligible[i]);
+        if (car.lap < rules.drs.fromLap && shot.drsEligible[i] === 1) early += 1;
+        if (shot.drsEligible[i] !== 1) return;
+        eligible += 1;
+        // Not yet armed for a zone: what the next detection would give. The same rule as the engine (drsAllowed):
+        // a wet lap, or a lap inside the restart's laps, says no. (Pure probe: the state is put back at once.)
+        if (state._sim.drsOpen[i] !== 0) return;
+        probed += 1;
+        const lap = state._sim.laps[i] + 1;
+        const wet = state.weather.wetness[Math.min(lap, state.laps)];
+        state.weather.wetness[Math.min(lap, state.laps)] = 1;
+        expect(aeroFlagsOf(state, i).drsEligible).toBe(0);
+        state.weather.wetness[Math.min(lap, state.laps)] = wet;
+        const restart = state.restartLap;
+        state.restartLap = lap;
+        expect(aeroFlagsOf(state, i).drsEligible).toBe(0);
+        state.restartLap = restart;
+        expect(aeroFlagsOf(state, i).drsEligible).toBe(1);
+      });
+    });
+    expect(early).toBe(0);
+    expect(eligible).toBeGreaterThan(0);
+    expect(probed).toBeGreaterThan(0);
+  });
+
+  it("2026: aeroAvailable on the trail, 0 under the safety car and in the pit lane; deployLimitMJ null", async () => {
+    if (!packs) packs = await packContext();
+    const { args } = sunday(2026, "hp0-aero", "ferrari", packs);
+    const session = createRaceSession();
+    session.handle({ type: "create", args });
+    let available = 0;
+    stepThrough(session, 400, (reply) => {
+      const shot = reply.trail[reply.trail.length - 1];
+      expect(shot.drsEligible).toBeUndefined();
+      expect(shot.aeroAvailable).toHaveLength(args.entrants.length);
+      shot.aeroAvailable.forEach((value, i) => {
+        if (shot.pit[i]) expect(value).toBe(0);
+        if (value === 1) available += 1;
+      });
+      reply.snapshot.forEach((car) => {
+        if (car.energy) expect(car.energy.deployLimitMJ).toBeNull();
+      });
+    });
+    expect(available).toBeGreaterThan(0);
+    const state = session.peek();
+    const before = state.safetyCar;
+    state.safetyCar = { virtual: false, fake: true };
+    state.cars.forEach((car, i) => expect(aeroFlagsOf(state, i).aeroAvailable).toBe(0));
+    state.safetyCar = before;
+  });
+
+  it("raceClock: the pose eases soc and the stop clock between snapshots and nulls them when absent", () => {
+    const a = { clock: 1, soc: [500], dk: [100], hk: [0], laneS: [100], stopT: [1000], stopTotal: [2400], drsEligible: [1] };
+    const b = { clock: 1.25, soc: [480], dk: [80], hk: [0], laneS: [110], stopT: [1250], stopTotal: [2400], drsEligible: [0] };
+    const mid = contractAt(a, b, 0.5, 0, b);
+    expect(mid.soc).toBeCloseTo(0.49, 9);
+    expect(mid.storeDeployKw).toBeCloseTo(90, 9);
+    expect(mid.laneS).toBeCloseTo(10.5, 9);
+    expect(mid.stopT).toBeCloseTo(1.125, 9);
+    expect(mid.stopTotal).toBeCloseTo(2.4, 9);
+    expect(mid.drsEligible).toBe(0);
+    const none = contractAt({ clock: 0 }, { clock: 0.25 }, 0.5, 0, { clock: 0.25 });
+    Object.values(none).forEach((value) => expect(value).toBeNull());
+  });
+});
+
+describe("HUD-PIT HP-0 §7 test 6: the message per step grows ≤ 10 %", () => {
+  /** The same reply without what HP-0 added (the size before the contract). */
+  const strip = (reply) => {
+    const copy = JSON.parse(JSON.stringify(reply));
+    (copy.trail || []).forEach((shot) => HP0_TRAIL_KEYS.forEach((key) => delete shot[key]));
+    const energyKeys = ["storeDeployKw", "overtakeArmed", "overtakeActive", "storeMJ", "deployLimitMJ", "harvestLimitMJ"];
+    (copy.snapshot || []).forEach((car) => {
+      delete car.drsEligible;
+      delete car.aeroAvailable;
+      if (car.energy) energyKeys.forEach((key) => delete car.energy[key]);
+    });
+    (copy.cars || []).forEach((car) => {
+      delete car.stopPlan;
+      if (car.energyLive) energyKeys.forEach((key) => delete car.energyLive[key]);
+    });
+    return copy;
+  };
+  [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {
+    it(`${year}: bytes per step after / before ≤ 1.10 (with a stop)`, async () => {
+      if (teamId && !packs) packs = await packContext();
+      const { args } = sunday(year, `hp0-size-${year}`, teamId, teamId ? packs : null);
+      const userId = args.entrants.find((entrant) => entrant.isUser).id;
+      const session = createRaceSession();
+      session.handle({ type: "create", args });
+      let after = 0;
+      let before = 0;
+      stepThrough(session, 1500, (reply) => {
+        after += JSON.stringify(reply).length;
+        before += JSON.stringify(strip(reply)).length;
+      }, { 300: [{ type: "command", name: "requestPit", args: [userId, "hard"] }] });
+      // eslint-disable-next-line no-console
+      console.log(`HP0-SIZE ${year} before ${(before / 1500).toFixed(0)} B/step, after ${(after / 1500).toFixed(0)} B/step, ratio ${(after / before).toFixed(4)}`);
+      expect(after / before).toBeLessThanOrEqual(1.1);
+    });
+  });
+});

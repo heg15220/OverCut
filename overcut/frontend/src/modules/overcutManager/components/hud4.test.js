@@ -10,15 +10,16 @@
  *   - the quick replay shows the same seeded wait as the step engine for the same seed
  *   - the era's procedure: five reds since 1996, one red and the green before (SRS §6)
  *   - the conditions strip reads the engine and the season's data, "—" when there is nothing
- *   - live: the lights then the race clock, the local time from the circuit's start hour; at the flag
- *     the tower's chequered tags and your panels folded to their result
+ *   - live: the lights then the race clock, the local time from the circuit's start hour (the flag - the tower's
+ *     chequered tags and your panels folded to their result - moved to driverCard.flag.test.js, HUD-PIT HP-0 §7:
+ *     a card case, HP-2's)
  */
 
 import React from "react";
 import fs from "fs";
 import path from "path";
 import Ajv from "ajv";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import hudSchema from "../engine/packs/schema/hud.schema.json";
 import liveViewSchema from "../engine/packs/schema/live-view.schema.json";
 import weatherSchema from "../engine/packs/schema/race-weather.schema.json";
@@ -27,7 +28,7 @@ import LIVE_VIEW from "../data/balance/live-view.json";
 import WEATHER from "../data/balance/race-weather.json";
 import RACE_SIM from "../data/balance/race-sim.json";
 import { weekendRaceArgs } from "../engine/career";
-import { createRace, rulesOf } from "../engine/race";
+import { rulesOf } from "../engine/race";
 import { rulesFor } from "../engine/rules";
 import { climateFor, depthOfWetness } from "../engine/weather";
 import { weekend } from "../engine/sim/simTestKit";
@@ -203,7 +204,7 @@ describe("HUD-4 · conditions from the engine (status-strip-data, RF-SIM-11)", (
   });
 });
 
-describe("HUD-4 · live: lights, clock and the flag", () => {
+describe("HUD-4 · live: lights and clock", () => {
   afterEach(() => jest.useRealTimers());
 
   it("the lights come on from the engine, then the race clock runs from the circuit's start hour", () => {
@@ -232,23 +233,5 @@ describe("HUD-4 · live: lights, clock and the flag", () => {
     expect(lit).toBe(5);
     expect(root().getAttribute("data-start")).toBe("out");
     expect(screen.getByText(/lights out/i)).toBeInTheDocument();
-  });
-
-  it("at the flag the tower tags every finisher and your panels fold to their result", () => {
-    jest.useFakeTimers();
-    const { career } = weekend({ seed: "hud4-flag" });
-    const state = createRace(weekendRaceArgs(career));
-    render(
-      <ManagerContext.Provider value={{ career }}>
-        <LiveRace state={state} onFinished={() => {}} title="Race" />
-      </ManagerContext.Provider>,
-    );
-    fireEvent.click(screen.getByRole("button", { name: /to the flag/i }));
-    act(() => {
-      jest.advanceTimersByTime(200);
-    });
-    const running = state.cars.filter((car) => car.isUser && car.status === "finished");
-    expect(screen.getAllByText(/chequered flag · P\d+/i)).toHaveLength(running.length);
-    expect(screen.getAllByTitle(/^finished$/i).length).toBeGreaterThan(0);
   });
 });

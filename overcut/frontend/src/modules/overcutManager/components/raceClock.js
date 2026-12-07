@@ -364,6 +364,40 @@ export const steerAt = (a, b, f, index) => {
 };
 
 /**
+ * HUD-PIT HP-0 (docs/manager/HUD-PIT.md §7; RF-SIM-05, RF-SIM-08, RF-SIM-12): the contract fields of the worker trail
+ * (engine/worker/raceSession.js shot) between two snapshots, as pose fields:
+ *   soc            the store's charge, share of its window 0..1 (trail `soc` ×1000), eased - the battery gauge
+ *                  fills and empties every frame without jumps; null without an energy system for the car;
+ *   storeDeployKw  the store's own deploy power (kW; trail `dk`, without the MGU-H's direct feed), eased;
+ *   harvestKw      the harvest (kW; trail `hk`), eased;
+ *   drsEligible    0/1 (2011-2025) and `aeroAvailable` 0/1 (2026): may the wing open now - the engine's call, from
+ *                  the nearer snapshot; null in the seasons without them;
+ *   laneS          metres along the pit lane (trail ×10), eased; null on the track;
+ *   stopT          seconds since the stop began (trail ms), eased, and `stopTotal` its length (s); null unless the
+ *                  car stands in its box.
+ * Missing keys (older trails, a season or moment without them) read as null. Pure.
+ */
+export const contractAt = (a, b, f, index, near) => {
+  const both = (key) => a[key] && b[key] && Number.isFinite(a[key][index]) && Number.isFinite(b[key][index]);
+  const at = (key, scale) => {
+    if (both(key)) return (a[key][index] + (b[key][index] - a[key][index]) * f) / scale;
+    const v = near[key] ? near[key][index] : null;
+    return Number.isFinite(v) ? v / scale : null;
+  };
+  const flag = (key) => (near[key] && Number.isFinite(near[key][index]) ? near[key][index] : null);
+  return {
+    soc: at("soc", 1000),
+    storeDeployKw: at("dk", 1),
+    harvestKw: at("hk", 1),
+    drsEligible: flag("drsEligible"),
+    aeroAvailable: flag("aeroAvailable"),
+    laneS: at("laneS", 10),
+    stopT: at("stopT", 1000),
+    stopTotal: near.stopTotal && Number.isFinite(near.stopTotal[index]) ? near.stopTotal[index] / 1000 : null,
+  };
+};
+
+/**
  * Lap progress between two snapshots, eased with the engine's speeds at both ends (cubic Hermite)
  * instead of a straight line: the position and its speed stay continuous across snapshots. With a
  * straight line the speed was constant inside each 0,25 s step and jumped at every snapshot (~40
@@ -433,7 +467,13 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
   const sim = { v, pitPhase: near.ph ? near.ph[index] : null, pitStage: near.st ? near.st[index] : null, incident: near.inc ? near.inc[index] : null, ...driveAt(a, b, f, index, near), ...wingsAt(a, b, f, index), ...steerAt(a, b, f, index) };
   // VIEW-19: the engine's instantaneous harvest (trail `hv`, raceSession.js) for the rain light; absent in older trails.
   if (near.hv) sim.harvesting = near.hv[index] === 1;
+  // HUD-PIT HP-0 (§7): battery, wing flags, pit-lane metres and the stop's clock (contractAt).
+  Object.assign(sim, contractAt(a, b, f, index, near));
   if (inPit) {
+    // HUD-PIT HP-0 (§7): the stop's plan (raceSession car patch `stopPlan`, once per stop) and its one-shots - the
+    // same list for the sound (three/audio/ambience.js reads `pose.pitEvents`) and the pit-crew view.
+    sim.stopPlan = car.stopPlan || null;
+    sim.pitEvents = car.stopPlan ? car.stopPlan.events : null;
     const lane = laneAt(circuit, d);
     if (lane) return { ...lane, progress, laps: done, inPit: true, lateral: 0, ...sim };
   }

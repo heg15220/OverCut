@@ -408,8 +408,12 @@ export const gridPenaltyFor = (rules, { component, over = 1 }) => {
  * this to hide what does not exist (no battery before 2009, no fuel-mix calls
  * when the stint's fuel is set at the stop, no fuel in the stop outside the
  * refuelling years, no overtake button before 2026).
+ *
+ * HUD-PIT HP-0 (§7, §2.3): with a `car`, the orders of that car - the boost levels only for a turbo (`car.turbo`, the
+ * flag race.js setBoost / boostOfCar read): an atmospheric car of a turbo year (Tyrrell 1985, the 3.5 l of 1988) has
+ * none. Without a car, the era's (as before).
  */
-export const commandsFor = (eraOrYear) => {
+export const commandsFor = (eraOrYear, car = null) => {
   const rules = rulesFor(eraOrYear);
   return {
     pace: Object.keys(balance.modes),
@@ -418,7 +422,7 @@ export const commandsFor = (eraOrYear) => {
     fuelMix: rules.refuelling ? [] : Object.keys(balance.fuel.mixes),
     liftAndCoast: !rules.refuelling,
     // RF-CMD-01 (engine/turboBoost.js): the race boost levels of 1977-1988, for the turbo cars only (race.js setBoost).
-    boost: boostLevelsFor(rules.year),
+    boost: car && !car.turbo ? [] : boostLevelsFor(rules.year),
     pit: {
       compounds: [...rules.tyres.compounds, "inter", "wet"],
       tyres: rules.tyres.changesInRace,

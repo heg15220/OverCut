@@ -22,7 +22,25 @@ python tools/assets/build_assets.py cars --jobs 3   # solo coches
 python tools/assets/build_assets.py heroes --jobs 5 # solo el nivel hero del showroom (sin Blender)
 python tools/assets/build_assets.py circuits --only monza-7
 python tools/assets/build_assets.py manifest        # reescribe el manifiesto con lo que haya
+python tools/assets/build_assets.py --list-stages cars manifest  # qué etapas correrían y en qué orden, sin correrlas
 ```
+
+Las etapas se ejecutan siempre en el orden del diccionario `STAGES` de `build_assets.py` (HUD-PIT HP-0): circuits,
+cars, heroes, steering, cockpit, helmets, manifest, splines, con un hueco por paquete de HUD-PIT (`# HP-3: flaps`,
+`# HP-4: pitlane`, `# HP-5: crew`) donde cada uno añade su línea. `heroes` no corre si se pide `cars`, ni `splines`
+si se pide `manifest`. Prueba: `python -m unittest tools/assets/test_build_assets_stages.py`.
+
+**Caché desde un worktree (HUD-PIT §8.3).** `OVERCUT_ASSETS_CACHE` apunta toda la caché (`raw`, `out`, `ktx/bin`,
+`geo`, `splines`, `helmets`, `mpfb`…) a la de otro checkout, y `OVERCUT_ASSETS_OUT` solo la carpeta de salida
+procesada (`out`). Un worktree las apunta a `C:/Users/hugoe/Documents/Proyectos/OverCut/tools/assets/.cache` en solo
+lectura y escribe sus salidas nuevas en su subcarpeta de esa caché: HP-3 en `.cache/flaps/`, HP-4 en
+`.cache/pitlane/`, HP-5 en `.cache/crew/` (cada paquete lo detalla en su sección). La etapa `steering` sigue
+escribiendo en la `.cache/steering` del checkout que la ejecuta.
+
+**Capturas de la app (HUD-PIT §8.3 regla 5).** `node overcut/frontend/scripts/playwright/hudPit.mjs --package HP-1
+--scenario onboard --year 2024 --team Ferrari --viewport 1920x1080` con la app arrancada (`npm start`, `PORT` por
+agente); usa `playwright-core` de estas `devDependencies` y el Chromium de la caché de Playwright o el Chrome/Edge del
+sistema. Las capturas van a `docs/manager/validation/hud-pit/<paquete>/`.
 
 Qué se procesa lo dice `assets.config.json`: temporadas de coches (los GLB por equipo salen de
 `data/seasons/curated/car-assets.json`) y circuitos asignados por `layoutId` de f1db.
@@ -76,8 +94,8 @@ el tamaño de la pantalla de la era y `wheelDisplay.onRim`). Con `--renders <car
 coche para revisarlas a ojo (vista desde detrás del volante con la pantalla en verde, corte lateral, corte del
 volante por su centro, la cámara Visor desde el ojo medido y la de antes desde la cabeza procedural con la
 pantalla antigua en amarillo). Los argumentos van a Blender en un fichero (`@steering.args.txt`): 157 coches no
-caben en la línea de órdenes de Windows. `OVERCUT_ASSETS_OUT` permite leer los coches procesados de otra copia del
-repo. Correcciones a mano en `assets.config.json` `steering.review` (`reject`, `confidence`, `note`). Revisión
+caben en la línea de órdenes de Windows. `OVERCUT_ASSETS_OUT` (y, desde HUD-PIT HP-0, `OVERCUT_ASSETS_CACHE`) permite leer los coches
+procesados de otra copia del repo. Correcciones a mano en `assets.config.json` `steering.review` (`reject`, `confidence`, `note`). Revisión
 del 2026-11-29: 155 de 157 coches medidos (el Benetton de 1986 y el McLaren de 1997 salían con el morro a +Z y
 ahora se giran con `cars.overrides.<id>.noseFlip`, ver abajo); sin medida el Ferrari de 2023 y el McLaren de 2025
 (sin volante en el modelo). Tercera revisión (2026-11-30: medidas de los 157 regeneradas, imágenes revisadas de los coches que cambian y de una

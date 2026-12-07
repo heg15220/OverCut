@@ -24,20 +24,49 @@
  *   { type: "step", seconds }                 RF-CMD-04: the view asks dt × speed of race time
  *   { type: "next", types? }                  RF-CMD-04: run to the next relevant event
  *   { type: "lap" }                           run until the leader starts a new lap
- *   { type: "command", name, args }           RF-CMD-01/02: one of COMMANDS
+ *   { type: "command", name, args }           RF-CMD-01/02: one of COMMANDS (setBoost only where commandsFor(rules, car)
+ *                                             offers the car a boost level: HUD-PIT HP-0, refused otherwise)
  *   { type: "finish" }                        run to the flag (headless, RNF-01)
  *   { type: "state" }                         the full toRaceState now
  *   { type: "dispose" }
  */
 
 import {
-  cancelPit, createStepRace, delayStop, requestPit, skipStop, runStepToFinish, setDefence, setErs, setMix, setMode, setOvertakeRisk, setTactics, setTeamOrder, snapshot, stepFor, stepOnce,
+  cancelPit, createStepRace, delayStop, requestPit, skipStop, runStepToFinish, setBoost, setDefence, setErs, setMix, setMode, setOvertakeRisk, setTactics, setTeamOrder, snapshot, stepFor, stepOnce,
   stepToNextEvent, toRaceState, weatherNow,
 } from "../sim";
+import { pitClockOf, stopPlanOf } from "../sim/stepRace";
 import { commandsFor, rulesOf } from "../race";
 
-/** RF-CMD-01/02: the orders the view may send, by name (the sim setters). */
-export const COMMANDS = { setMode, setMix, setErs, requestPit, cancelPit, delayStop, skipStop, setTeamOrder, setDefence, setOvertakeRisk, setTactics };
+/**
+ * RF-CMD-01/02: the orders the view may send, by name (the sim setters). HUD-PIT HP-0 (§7): `setBoost` (RF-CMD-01,
+ * engine/turboBoost.js), checked by `ORDER_GUARDS` before it reaches the sim.
+ */
+export const COMMANDS = { setMode, setMix, setErs, setBoost, requestPit, cancelPit, delayStop, skipStop, setTeamOrder, setDefence, setOvertakeRisk, setTactics };
+
+/**
+ * HUD-PIT HP-0 (§7): orders refused before they reach the sim (no log entry, no step: the race is untouched) - the
+ * reason, or null to let it through. `setBoost` only for a car commandsFor(rules, car) gives boost levels to (a turbo
+ * in 1977-1988), and only one of those levels.
+ */
+const ORDER_GUARDS = {
+  setBoost: (state, [carId, level]) => {
+    const car = state.cars.find((entry) => entry.id === carId);
+    if (!car) return `no car ${carId}`;
+    const levels = commandsFor(rulesOf(state.era, state.year), car).boost || [];
+    if (!levels.length) return `no boost for ${carId} in ${state.year}`;
+    if (!levels.includes(level)) return `boost level ${level} not offered`;
+    return null;
+  },
+};
+
+/**
+ * HUD-PIT HP-0 (§7): the trail keys the contract adds (soc, dk, hk, drsEligible, aeroAvailable, laneS, stopT,
+ * stopTotal). Each goes only where it can have a value - the energy keys in a season with an energy system, the
+ * wing flags in their seasons, the pit keys while a car is in the lane - so the message per step grows ≤ 10 %
+ * (§7 test 6). Missing reads as null (raceClock.js).
+ */
+export const HP0_TRAIL_KEYS = ["soc", "dk", "hk", "drsEligible", "aeroAvailable", "laneS", "stopT", "stopTotal"];
 
 /** Events "saltar al siguiente evento" stops at (RF-CMD-04): passes, stops, incidents, flags. */
 export const NEXT_EVENT_TYPES = ["pass", "pit", "dnf", "sc", "vsc", "sc-in", "rain", "lead", "contact", "mistake", "flag", "yellow", "red", "restart", "penalty", "swap"];
@@ -72,7 +101,7 @@ export const createRaceSession = () => {
   /** Where every car is now, compactly: one entry of the view's interpolation trail. */
   const shot = () => {
     const cars = snapshot(state);
-    return {
+    const out = {
       clock: state.clock,
       p: cars.map((car) => car.progress),
       // SIM-C4 (F1M24-CHINA AUD-C9, §1.6): the weave behind the safety car is the view's only (snapshot[i].weave, m):
@@ -105,6 +134,26 @@ export const createRaceSession = () => {
       sr: cars.map((car) => (Number.isFinite(car.steerRoad) ? Math.round(car.steerRoad * 1000) : null)),
       sw: cars.map((car) => (Number.isFinite(car.steerWheel) ? Math.round(car.steerWheel * 1000) : null)),
     };
+    // HUD-PIT HP-0 (§7; RF-SIM-05): the store's charge (share ×1000), its own deploy power and the harvest (kW,
+    // rounded): what the battery gauge fills and empties with between ticks. Null for a car without the system.
+    const energy = state._sim.ers ? cars.map((car) => car.energy) : null;
+    if (energy && energy.some(Boolean)) {
+      out.soc = energy.map((e) => (e ? Math.round(e.share * 1000) : null));
+      out.dk = energy.map((e) => (e ? Math.round(e.storeDeployKw) : null));
+      out.hk = energy.map((e) => (e ? Math.round(e.harvestKw) : null));
+    }
+    // HUD-PIT HP-0 (§7; RF-SIM-08, SRS §6.2): may the wing open now (snapshot drsEligible / aeroAvailable, 0/1).
+    const aero = state._sim.aero;
+    if (aero && aero.active) out.aeroAvailable = cars.map((car) => car.aeroAvailable);
+    else if (aero && aero.drs) out.drsEligible = cars.map((car) => car.drsEligible);
+    // HUD-PIT HP-0 (§7; RF-SIM-12): metres along the pit lane (×10) and the stop's clock (ms) while it stands.
+    if (cars.some((car) => car.inPit)) {
+      const clocks = cars.map((car, i) => pitClockOf(state, i));
+      out.laneS = clocks.map((c) => (c.laneS === null ? null : Math.round(c.laneS * 10)));
+      out.stopT = clocks.map((c) => (c.stopT === null ? null : Math.round(c.stopT * 1000)));
+      out.stopTotal = clocks.map((c) => (c.stopTotal === null ? null : Math.round(c.stopTotal * 1000)));
+    }
+    return out;
   };
 
   const tick = (trail = []) => {
@@ -121,7 +170,15 @@ export const createRaceSession = () => {
       const history = car.history.slice(sent.history[index]);
       sent.history[index] = car.history.length;
       // RF-SIM-04 / RF-SIM-05: the fuel on board and the energy store right now, for the pit wall.
-      return { ...patch, fuelLive: now[index].fuel || null, energyLive: now[index].energy || null, newHistory: history };
+      const out = { ...patch, fuelLive: now[index].fuel || null, energyLive: now[index].energy || null, newHistory: history };
+      // HUD-PIT HP-0 (§7; RF-SIM-12): the stop's plan once per stop (stopPlanOf: stages, wheels, mistake, events), and
+      // null once when the car is out of the lane again; the mirror keeps the last one sent (raceClient applyTick).
+      const plan = state._sim.lane && state._sim.inPit[index] !== 0 ? state._sim.lane.cars.plan[index] : null;
+      if (plan !== sent.plans[index]) {
+        out.stopPlan = plan ? stopPlanOf(state, index) : null;
+        sent.plans[index] = plan;
+      }
+      return out;
     });
     const message = plain({
       type: "tick",
@@ -154,7 +211,7 @@ export const createRaceSession = () => {
       state = createStepRace(args);
       log = [];
       const race = plain(toRaceState(state));
-      sent = { duels: 0, events: state.events.length, radio: state.radio.length, history: state.cars.map((car) => car.history.length) };
+      sent = { duels: 0, events: state.events.length, radio: state.radio.length, history: state.cars.map((car) => car.history.length), plans: state.cars.map(() => null) };
       const rules = rulesOf(state.era, state.year);
       return { type: "created", state: race, commands: commandsFor(rules), dt: state._sim.dt, view: tick() };
     },
@@ -187,6 +244,8 @@ export const createRaceSession = () => {
     command: ({ name, args = [] }) => {
       const fn = COMMANDS[name];
       if (!fn) throw new Error(`unknown race command: ${name}`);
+      const refused = ORDER_GUARDS[name] ? ORDER_GUARDS[name](state, args) : null;
+      if (refused) throw new Error(`refused race command ${name}: ${refused}`);
       fn(state, ...args);
       log.push({ clock: state.clock, name, args });
       return tick();

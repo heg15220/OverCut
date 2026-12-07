@@ -82,7 +82,7 @@ import { beginLeaderLap, finishRace, pitDecision, planLap, pushEvent, radioFor, 
 import physicsData from "../../data/balance/race-physics.json";
 import { buildTrackTables, dAt, dirtyAt, inCorner, isStreetCircuit, shapeAt, shapeAtTau, tauAtD } from "./trackTables";
 import { PHASE, PHASE_NAMES, PIT_LANE_BALANCE, boxPosition, buildProfile, createLaneState, laneGeometry, limitSpeed, pitExitLineEvents, pitLinesFor, sampleProfile, timeAtS } from "./pitLane";
-import { stageAt, stageInfoAt } from "./pitStop";
+import { stageAt, stageInfoAt, stopEvents } from "./pitStop";
 import { WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot } from "../weather";
 import { POWERTRAIN, coastDecel, coastPlan, createDrive, curvatureBins, driveSnapshot, launchAccel, powertrainFor, updateDrive } from "./powertrain";
 import { NO_STEER, steerSnapshotAt, steeringSetup } from "./steering";
@@ -711,6 +711,8 @@ const energySetup = (state, rules, tables, pt, n) => {
       eTime: new Float64Array(n),
       eRate: new Float64Array(n),
       deployKw: new Float64Array(n),
+      // HUD-PIT HP-0 (§7): the store's own deploy power (kW, without the MGU-H's direct feed), for the snapshot only.
+      storeKw: new Float64Array(n),
       harvestKw: new Float64Array(n),
       clip: new Uint8Array(n),
       lapFuel: new Float64Array(n),
@@ -2554,6 +2556,7 @@ const energyStepOf = (state, i, v, cell, inLane) => {
   en.flow[i] = flow;
   en.lapFuel[i] += flow * dt;
   en.deployKw[i] = 0;
+  en.storeKw[i] = 0;
   en.harvestKw[i] = 0;
   en.clip[i] = 0;
   if (!ers || car.battery === null || car.battery === undefined || inLane) return;
@@ -2587,6 +2590,7 @@ const energyStepOf = (state, i, v, cell, inLane) => {
   en.lapDep[i] += dep;
   en.lapHarv[i] += harv;
   en.deployKw[i] = (dep * 1000) / dt + (drive.throttle[i] >= 0.999 && !neutral ? spec.mguhDirectKw : 0);
+  en.storeKw[i] = (dep * 1000) / dt;
   en.harvestKw[i] = (harv * 1000) / dt;
 };
 
@@ -2932,19 +2936,112 @@ const fuelSnapshot = (sim, car, i) => {
   return { kg: Math.max(0, car.fuel * sim.kgPerLap + (left > 0 ? left : 0)), flowKgH: en.flow[i] * 3600, lapKg: en.lapFuel[i] };
 };
 
-/** The store now (MJ and share of its window), deploy and harvest power (kW), clipping; null without a system. */
+/**
+ * The store now (MJ and share of its window), deploy and harvest power (kW), clipping; null without a system.
+ * HUD-PIT HP-0 (§7, contract with components/energyModel.js): `storeDeployKw` the store's own deploy power (`deployKw`
+ * less the MGU-H's direct feed of 2014-2025, so full throttle with nothing out of the store reads 0), the 2026
+ * overtake mode (`overtakeArmed` live, `overtakeActive` deploying), the store's size and the era's per-lap limits
+ * (race-energy.json via ersSpecOf: `deployLimitMJ` null in 2026 - no per-lap deploy limit, FIA 2026 C5.2.8 - and
+ * `harvestLimitMJ` with the overtake mode's extra while it is armed, as energyStepOf caps it). Read only.
+ */
 const energySnapshot = (sim, car, i) => {
   if (!sim.ers || car.battery === null || car.battery === undefined) return null;
   const { en, ers } = sim;
+  const { spec } = ers;
+  const armed = Boolean(car.overtakeArmed ?? car.overtakeActive);
   return {
     soc: en.soc[i],
-    share: en.soc[i] / ers.spec.storeMJ,
+    share: en.soc[i] / spec.storeMJ,
     deployKw: en.deployKw[i],
+    storeDeployKw: en.storeKw[i],
     harvestKw: en.harvestKw[i],
     clipping: en.clip[i] === 1,
     lapDeploy: en.lapDep[i],
     lapHarvest: en.lapHarv[i],
     planned: en.planned[i],
+    overtakeArmed: Boolean(car.overtakeArmed),
+    overtakeActive: Boolean(car.overtakeActive),
+    storeMJ: spec.storeMJ,
+    deployLimitMJ: spec.deployPerLapMJ ?? null,
+    harvestLimitMJ: spec.harvestPerLapMJ === null || spec.harvestPerLapMJ === undefined ? null : spec.harvestPerLapMJ + (armed ? spec.overtakeExtraHarvestMJ || 0 : 0),
+  };
+};
+
+/**
+ * HUD-PIT HP-0 (§7; RF-SIM-08, SRS §6.2): may car `i` use its moving wing now? `drsEligible` (2011-2025) is 1 when the
+ * car is armed for the zone it is in (detected within the gap) or would be armed at the next detection point -
+ * the engine's own rule (duel.js drsAllowed → rules.js drsOpen: laps before `fromLap`, a restart, a wet track,
+ * the safety car, within `detectionGap` of a car ahead) - and never in the pit lane. `aeroAvailable` (2026) is 1
+ * while straight mode may open (aero.js wingsOf: closed under SC/VSC/red flag when `neutralisedClosed`, and in the
+ * pit lane). 0 in every season without them; the view only reads them. Read only.
+ */
+export const aeroFlagsOf = (state, i) => {
+  const sim = state._sim;
+  const aero = sim.aero;
+  if (!aero || sim.active[i] === 0 || sim.cool[i]) return { drsEligible: 0, aeroAvailable: 0 };
+  if (aero.active) {
+    const neutral = Boolean(state.safetyCar) || Boolean(sim.red);
+    const closed = (neutral && balanceData.activeAero.neutralisedClosed) || sim.inPit[i] !== 0;
+    return { drsEligible: 0, aeroAvailable: closed ? 0 : 1 };
+  }
+  if (!aero.drs || sim.inPit[i] !== 0) return { drsEligible: 0, aeroAvailable: 0 };
+  const armed = sim.drsOpen[i] > 0 || (sim.ahead[i] >= 0 && drsAllowed(state, sim.laps[i] + 1, sim.gapS[i]));
+  return { drsEligible: armed ? 1 : 0, aeroAvailable: 0 };
+};
+
+/**
+ * HUD-PIT HP-0 (§7; RF-SIM-12): car `i` in the pit lane - `laneS` its metres along the lane (lane.cars.s, as
+ * laneStateOf), and while it stands in its box (phase STATIONARY) `stopT` the seconds since the stop began (pitStageOf's
+ * `inStop`: after any double-stack queue) and `stopTotal` the stop's length (the box time less the queue: the crew's
+ * work, a penalty served first and any hold for a car coming down the lane). Nulls elsewhere. Read only.
+ */
+export const pitClockOf = (state, i) => {
+  const sim = state._sim;
+  if (sim.inPit[i] === 0 || !sim.lane || !sim.lane.cars.prof[i]) return { laneS: null, stopT: null, stopTotal: null };
+  const cars = sim.lane.cars;
+  const laneS = cars.s[i];
+  if (cars.phase[i] !== PHASE.STATIONARY) return { laneS, stopT: null, stopTotal: null };
+  const tStop = cars.prof[i].tStop;
+  const inStop = sim.clock - cars.enteredAt[i] - tStop - cars.queue[i];
+  return { laneS, stopT: Math.max(0, inStop), stopTotal: Math.max(0, cars.stopFor[i] - cars.queue[i]) };
+};
+
+/**
+ * HUD-PIT HP-0 (§7; RF-SIM-12, RF-SIM-15): the plan of car `i`'s stop while it is in the pit lane with one - what
+ * pitStop.js planStop drew at the pit entry (pitStopTime): `stages[]` with `start`/`duration` (the wheels' own
+ * `wheels[]`), `mistake {stage, role, wheel, delay}` (the wheel the slowest corner when the wheels erred), `tyres`,
+ * `refuelSec`, `wing` ("change" with a wing stage, else null), `compound` (fitted at this stop), `stationary` and
+ * `events` = stopEvents(plan), the one source of the stop's one-shots for the sound and the pit-crew view. A
+ * drive-through or stop-go has no crew work: null. Plain data, a fresh copy (the engine's plan is not exposed).
+ */
+export const stopPlanOf = (state, i) => {
+  const sim = state._sim;
+  if (sim.inPit[i] === 0 || !sim.lane || !sim.lane.cars.prof[i]) return null;
+  const plan = sim.lane.cars.plan[i];
+  if (!plan || !Array.isArray(plan.stages)) return null;
+  const car = state.cars[i];
+  const stages = plan.stages.map((stage) => ({ ...stage, ...(stage.wheels ? { wheels: stage.wheels.map((wheel) => ({ ...wheel })) } : {}) }));
+  const wheelStage = stages.find((stage) => stage.stage === "wheels");
+  const refuel = stages.find((stage) => stage.stage === "refuel");
+  let mistake = null;
+  if (plan.mistake) {
+    let wheel = null;
+    if (plan.mistake.stage === "wheels" && wheelStage && wheelStage.wheels) {
+      const longest = wheelStage.wheels.reduce((best, corner) => (!best || corner.duration > best.duration ? corner : best), null);
+      wheel = longest ? longest.wheel : null;
+    }
+    mistake = { stage: plan.mistake.stage, role: plan.mistake.role, wheel, delay: plan.mistake.delay };
+  }
+  return {
+    stages,
+    wheels: wheelStage && wheelStage.wheels ? wheelStage.wheels.map((wheel) => ({ ...wheel })) : [],
+    mistake,
+    tyres: Boolean(plan.tyresChanged),
+    refuelSec: refuel ? refuel.duration : 0,
+    wing: stages.some((stage) => stage.stage === "wing") ? "change" : null,
+    compound: car.compound,
+    stationary: plan.stationary,
+    events: stopEvents(plan),
   };
 };
 
@@ -3009,6 +3106,8 @@ export const snapshot = (state) => {
     // RF-SIM-08 / RF-SIM-05 (aero.js; contract with three/): rear flap `wingOpen` (DRS open or 2026 straight mode) and
     // front flap `frontWingOpen` (2026 straight mode only), 0 or 1; 0 in every season without either (SRS §6.2).
     ...wingsOf(sim, i, Math.min(sim.tables.M - 1, (frac(sim.tau[i]) * sim.tables.M) | 0), Boolean(state.safetyCar) || Boolean(sim.red)),
+    // HUD-PIT HP-0 (§7): may the wing open now - `drsEligible` (2011-2025) / `aeroAvailable` (2026), 0 or 1 (aeroFlagsOf).
+    ...aeroFlagsOf(state, i),
     // RF-SIM-01 / RF-SIM-02 / RF-3D-05 (steering.js; contract with three/): road-wheel and steering-wheel angle (rad,
     // + = right) from the path the car drives where it is, the era's ratio and lock; null in the pit lane.
     ...steerOf(sim, i),

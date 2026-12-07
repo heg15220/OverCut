@@ -120,6 +120,9 @@ import { poseAt } from "../engine/trackGeometry";
 import { VIEW_STEER_RATE, viewSteerFallback } from "../engine/sim/steering";
 import { viewWheelAngle } from "./steeringRig";
 import driverFigure from "../data/balance/driver-figure.json";
+// HUD-PIT HP-0 (§7 pre-commit 2): the pit-lane offset and the pit crew behind one hook each (HP-4 and HP-5 fill them).
+import { pitLanePose } from "./pitLanePose";
+import { createPitCrewRig } from "./pitCrewRig";
 
 const MASK_LAYER = LOOK.blur.maskLayer;
 const IK_MAX_DISTANCE = driverFigure.steer.ikMaxDistanceM;
@@ -236,24 +239,6 @@ const buildSafetyCar = () => {
   return group;
 };
 
-/** A pit crew: a dozen figures in team colours around a stopped car. */
-const buildCrew = (color) => {
-  const group = own(new THREE.Group(), "crew");
-  const suit = new THREE.MeshStandardMaterial({ color, roughness: 0.7 });
-  const helmet = new THREE.MeshStandardMaterial({ color: "#f3f1e9", roughness: 0.4 });
-  const spots = [[1.9, 1.2], [1.9, -1.2], [-1.6, 1.25], [-1.6, -1.25], [2.4, 1.6], [2.4, -1.6], [-2.1, 1.65], [-2.1, -1.65], [3.4, 0], [-3.1, 0], [0.6, 1.5], [0.6, -1.5]];
-  spots.forEach(([x, z]) => {
-    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.62, 4, 8), suit);
-    body.position.set(x, 0.52, z);
-    body.rotation.z = (x > 0 ? -1 : 1) * 0.35;
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), helmet);
-    head.position.set(x * 0.94, 1.0, z);
-    group.add(body, head);
-  });
-  return group;
-};
-
-const CREW_LEAD_SEC = broadcast.sequences.pitStop.crewLeadSec;
 const SC_VIEW = broadcast.scView;
 
 export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights, sc, safetyCar, teams, onPick, labels, clock, sample, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, grandPrixId = null, round = null }) {
@@ -332,7 +317,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       wetPaint: createWetPaint(), sunLit: null, pitLimitKmh: null,
       raining: false, assetScene: null, assetWet: null,
       quality: level, qualityLevel: LOOK.quality.levels[level], sparks, exposure: createExposure(), post: null, dome: null, look: null, lookCtx: null,
-      track: null, carObjects: new Map(), tags: new Map(), crews: new Map(), safetyCar: null, rig: [], camState: {},
+      track: null, carObjects: new Map(), tags: new Map(), pitCrew: null, safetyCar: null, rig: [], camState: {},
       cam: { pos: new THREE.Vector3(0, 50, 0), look: new THREE.Vector3(), heading: 0 }, last: performance.now(),
     };
     world.current = state;
@@ -724,7 +709,8 @@ function step(state, props, dt) {
     const object = entry.object;
     object.visible = !pose.gone;
     if (pose.gone) return;
-    entry.lateral += ((pose.parked || pose.inPit ? 0 : lateralTarget.get(car.id) ?? 0) - entry.lateral) * Math.min(1, smooth(1.6));
+    // HUD-PIT HP-0: the sideways offset, into and out of the pit lane too (three/pitLanePose.js; HP-4 fills it).
+    pitLanePose(entry, pose, { target: lateralTarget.get(car.id) ?? 0, blend: Math.min(1, smooth(1.6)) });
     const x = pose.x - Math.sin(pose.heading) * entry.lateral;
     const z = pose.y + Math.cos(pose.heading) * entry.lateral;
     const spec = object.userData.spec;
@@ -823,21 +809,11 @@ function step(state, props, dt) {
       } else if (onboard && Number.isFinite(pose.gear)) object.userData.setGear?.(pose.gear);
     }
 
-    // The pit crew around a car stopped in its box during the race - and, for the car on air,
-    // already waiting in the box crewLeadSec before it arrives (CAM-3, broadcast.json pitStop).
-    let crew = state.crews.get(car.id);
-    const waiting = !pose.stopped && car.id === focusId && etaToBox(pose) <= CREW_LEAD_SEC ? boxPointOf(pose) : null;
-    if ((pose.stopped && !pose.garage) || waiting) {
-      if (!crew) {
-        crew = buildCrew(car.color);
-        state.crews.set(car.id, crew);
-        state.scene.add(crew);
-      }
-      crew.visible = true;
-      if (waiting) crew.position.set(waiting.x, ground, waiting.y);
-      else crew.position.set(x, ground, z);
-      crew.rotation.y = -(waiting ? waiting.heading : pose.heading);
-    } else if (crew) crew.visible = false;
+    // The pit crew around a car stopped in its box during the race - and, for the car on air, already waiting in the
+    // box crewLeadSec before it arrives (CAM-3) - behind the HUD-PIT HP-0 hook (three/pitCrewRig.js; HP-5 fills it
+    // with the engine's stop plan and clock, and the wheels and jacks with it).
+    if (!state.pitCrew) state.pitCrew = createPitCrewRig(state.scene);
+    state.pitCrew.update(entry, pose, pose.stopPlan ?? car.stopPlan ?? null, { car, focusId, x, z, ground });
   });
 
   // The safety pass (CAM-3 no-overlap-view): no two silhouettes inside one another, each correction counted.

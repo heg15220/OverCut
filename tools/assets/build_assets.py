@@ -2,25 +2,31 @@
 
 Uso (desde la raíz del repo OverCut o desde tools/assets):
   python tools/assets/build_assets.py [cars] [heroes] [circuits] [splines] [manifest] [steering] [cockpit] [helmets] [--only <id>] [--jobs 3] [--force] [--renders <carpeta>] [--review <carpeta>] [--keep-circuits] [--split-renders <carpeta>]
+  python tools/assets/build_assets.py --list-stages [etapas...]   lista las etapas que se ejecutarían, en orden, sin ejecutarlas
+  python tools/assets/build_assets.py --help                      este texto
 
-Sin etapas, ejecuta las tres. Cada paso se salta si su salida ya existe y es más nueva que su entrada
-(--force lo repite). Necesita: gh (GitHub CLI), Blender 5.2 (BLENDER_BIN), Node con las dependencias de
-tools/assets (npm install) y toktx de KTX-Software (KTX_BIN o tools/assets/.cache/ktx/bin).
+Sin etapas, ejecuta cars, circuits y manifest. Las etapas pedidas se ejecutan siempre en el orden del diccionario
+STAGES (abajo), no en el de la línea de órdenes. Cada paso se salta si su salida ya existe y es más nueva que su
+entrada (--force lo repite). Necesita: gh (GitHub CLI), Blender 5.2 (BLENDER_BIN), Node con las dependencias de
+tools/assets (npm install) y toktx de KTX-Software (KTX_BIN o <caché>/ktx/bin).
 
-Etapas:
-  cars      descarga los GLB de las temporadas configuradas, normaliza y genera LOD con Blender, comprime con
-            gltf-transform (Meshopt + KTX2) y renderiza la miniatura del showroom.
+Caché (HUD-PIT §8.3): OVERCUT_ASSETS_CACHE apunta la caché (raw, out, ktx/bin, geo, splines, helmets, mpfb...) a la
+de otro checkout, p. ej. el principal desde un worktree; OVERCUT_ASSETS_OUT apunta solo la carpeta de salida
+procesada (out). Sin ellas, tools/assets/.cache de este checkout. Un worktree las apunta al principal en solo lectura
+y escribe sus salidas nuevas en su subcarpeta (flaps/, pitlane/, crew/).
+
+Etapas (orden de ejecución):
+
   circuits  extrae la spline del asfalto, la alinea (sentido f1db, meta, reflexión), prepara el GLB del
             circuito y lo comprime, saca la calle de boxes, mide la anchura y calcula la trazada (racing_line.mjs);
             deja vistas cenitales de revisión en .cache/preview/.
+
+  cars      descarga los GLB de las temporadas configuradas, normaliza y genera LOD con Blender, comprime con
+            gltf-transform (Meshopt + KTX2) y renderiza la miniatura del showroom.
+
   heroes    solo el nivel hero del showroom (texturas de hasta 2048 px sobre la geometría del LOD0), sin Blender;
-            la etapa cars ya lo incluye.
-  splines   solo data/splines.json (motor): bucle, calle de boxes y datos de pista (anchura, trazada, curvatura,
-            marcas del pit lane; docs/manager/SIM-FISICA.md WP1), sin tocar el manifiesto.
-  manifest  escribe manager-assets.json (SRS 4.3) con licencia y autor sacados de cada GLB, el fichero
-            compacto de splines que lee el motor y copia las splines completas junto a los GLB. Con
-            --keep-circuits rehace solo las entradas de los coches y deja los circuitos y las splines del motor
-            como estaban (tras `steering`, sin la caché de circuitos).
+            la etapa cars ya lo incluye. No se ejecuta si también se pide cars.
+
   steering  busca el volante de cada coche ya procesado (blender/find_steering.py: por nombre de material u
             objeto y, si no, por geometría) y escribe data/car-steering.json, donde three/assets/assetCar.js pone
             la pantalla del volante (RF-3D-05, CAM-C4 VIEW-15). Solo con esta etapa explícita; --renders <carpeta>
@@ -32,6 +38,7 @@ Etapas:
             etapa al final); con --split-renders <carpeta>, <id>.split.png (el nodo a 0°, +90° y -90° y un corte lateral). Los márgenes del
             corte en assets.config.json steering.split y, por coche, steering.review.<id>.split (RF-3D-05, RF-3D-04).
             El estado de cada coche (split o fallback con su motivo) va a data/car-steering.json `node`.
+
   cockpit   mide el borde de la cabina junto a la cabeza del piloto de cada coche procesado (cockpit_rims.mjs,
             sin Blender) y escribe data/car-cockpit.json, de donde three/assets/helmets.js seatFor sienta la cabeza a
             la altura de su época (driver-figure.json seat.headAboveRimM; RF-3D-05, RF-3D-06). Solo con esta etapa
@@ -46,6 +53,15 @@ Etapas:
             tocar los cascos); --review <carpeta> deja vistas de frente, tres cuartos, lateral y trasera de cada
             diseño y el piloto con casco (con --only-driver, solo el piloto: frente, lado, 3/4, cenital, T-cam,
             cabeza y agarre del volante).
+
+  manifest  escribe manager-assets.json (SRS 4.3) con licencia y autor sacados de cada GLB, el fichero
+            compacto de splines que lee el motor y copia las splines completas junto a los GLB. Con
+            --keep-circuits rehace solo las entradas de los coches y deja los circuitos y las splines del motor
+            como estaban (tras `steering`, sin la caché de circuitos).
+
+  splines   solo data/splines.json (motor): bucle, calle de boxes y datos de pista (anchura, trazada, curvatura,
+            marcas del pit lane; docs/manager/SIM-FISICA.md WP1), sin tocar el manifiesto. No se ejecuta si también
+            se pide manifest (que ya lo escribe).
 
 Los binarios generados van a overcut/frontend/public/manager-assets/ (ignorado por git; se sirven con nginx).
 El manifiesto y las splines del motor sí se versionan.
@@ -65,13 +81,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-CACHE = HERE / ".cache"
+# HUD-PIT §8.3 (HP-0): every stage reads its cache from OVERCUT_ASSETS_CACHE (the main checkout's from a worktree) and
+# its processed output from OVERCUT_ASSETS_OUT; both default to this checkout's tools/assets/.cache.
+CACHE = Path(os.environ["OVERCUT_ASSETS_CACHE"]).resolve() if os.environ.get("OVERCUT_ASSETS_CACHE") else HERE / ".cache"
 RAW = CACHE / "raw"
-OUT = CACHE / "out"
-# The steering stage only reads the processed cars: OVERCUT_ASSETS_OUT can point it at another checkout's
-# .cache/out (read-only) while it writes its own results under this checkout's .cache/steering.
-CARS_IN = Path(os.environ["OVERCUT_ASSETS_OUT"]) / "cars" if os.environ.get("OVERCUT_ASSETS_OUT") else OUT / "cars"
-STEERING = CACHE / "steering"
+OUT = Path(os.environ["OVERCUT_ASSETS_OUT"]).resolve() if os.environ.get("OVERCUT_ASSETS_OUT") else CACHE / "out"
+# The steering stage only reads the processed cars (OUT/cars, read-only from another checkout) and writes its own
+# results under this checkout's .cache/steering.
+CARS_IN = OUT / "cars"
+STEERING = HERE / ".cache" / "steering"
 CONFIG = json.loads((HERE / "assets.config.json").read_text(encoding="utf-8"))
 CURATED = ROOT / "overcut/frontend/src/modules/overcutManager/data/seasons/curated/car-assets.json"
 PUBLIC = ROOT / CONFIG["publicDir"]
@@ -1362,33 +1380,91 @@ def write_helmet_manifest(entries, shells_data, state):
     return failures
 
 
+def _stage_circuits(o):
+    return stage_circuits(o["only"], o["force"])
+
+
+def _stage_cars(o):
+    return stage_cars(o["only"], o["jobs"], o["force"])
+
+
+def _stage_heroes(o):
+    return stage_heroes(o["only"], o["jobs"], o["force"])
+
+
+def _stage_steering(o):
+    return stage_steering(o["only"], o["renders"], o["jobs"], o["split_renders"])
+
+
+def _stage_cockpit(o):
+    return stage_cockpit(o["only"])
+
+
+def _stage_helmets(o):
+    return stage_helmets(o["only"], o["jobs"], o["force"], o["review"], only_driver=o["only_driver"])
+
+
+def _stage_manifest(o):
+    stage_manifest(o["only"], keep_circuits=o["keep_circuits"])
+    return []
+
+
+def _stage_splines(o):
+    stage_splines()
+    return []
+
+
+# HUD-PIT HP-0 (§7 pre-commit 1): the stages by name, in execution order (a dict keeps its order). Each takes the
+# options dict and returns its failures [(id, error)]. One line per package's hole, on separate lines, so the
+# packages of wave 1 never edit the same line: each adds its entry on its own comment line and its function.
+STAGES = {
+    "circuits": _stage_circuits,
+    # HP-4: pitlane
+    "cars": _stage_cars,
+    "heroes": _stage_heroes,
+    "steering": _stage_steering,
+    # HP-3: flaps
+    "cockpit": _stage_cockpit,
+    "helmets": _stage_helmets,
+    # HP-5: crew
+    "manifest": _stage_manifest,
+    "splines": _stage_splines,
+}
+
+# Run when nothing is asked; and a stage skipped when another asked with it already does its work.
+DEFAULT_STAGES = ("cars", "circuits", "manifest")
+SKIP_WHEN = {"heroes": "cars", "splines": "manifest"}
+
+
+def stages_to_run(args):
+    """The stages `args` asks for, in STAGES order (DEFAULT_STAGES with none; SKIP_WHEN applied)."""
+    asked = [a for a in args if a in STAGES] or list(DEFAULT_STAGES)
+    return [name for name in STAGES if name in asked and SKIP_WHEN.get(name) not in asked]
+
+
 def main():
     args = sys.argv[1:]
-    stages = [a for a in args if a in ("cars", "heroes", "circuits", "splines", "manifest", "steering", "cockpit", "helmets")] or ["cars", "circuits", "manifest"]
-    review = args[args.index("--review") + 1] if "--review" in args else None
-    only = args[args.index("--only") + 1] if "--only" in args else None
-    renders = args[args.index("--renders") + 1] if "--renders" in args else None
-    jobs_n = int(args[args.index("--jobs") + 1]) if "--jobs" in args else 3
-    force = "--force" in args
-    failures = []
-    if "circuits" in stages:
-        failures += stage_circuits(only, force)
-    if "cars" in stages:
-        failures += stage_cars(only, jobs_n, force)
-    elif "heroes" in stages:
-        failures += stage_heroes(only, jobs_n, force)
-    if "steering" in stages:
+    if "--help" in args or "-h" in args:
+        print(__doc__)
+        return
+    stages = stages_to_run(args)
+    if "--list-stages" in args:
+        print(" ".join(stages))
+        return
+    options = {
+        "review": args[args.index("--review") + 1] if "--review" in args else None,
+        "only": args[args.index("--only") + 1] if "--only" in args else None,
+        "renders": args[args.index("--renders") + 1] if "--renders" in args else None,
+        "jobs": int(args[args.index("--jobs") + 1]) if "--jobs" in args else 3,
+        "force": "--force" in args,
         # Absolute: Blender runs from tools/assets, the path is the caller's.
-        split_renders = str(Path(args[args.index("--split-renders") + 1]).resolve()) if "--split-renders" in args else None
-        failures += stage_steering(only, renders, jobs_n, split_renders)
-    if "cockpit" in stages:
-        failures += stage_cockpit(only)
-    if "helmets" in stages:
-        failures += stage_helmets(only, jobs_n, force, review, only_driver="--only-driver" in args)
-    if "manifest" in stages:
-        stage_manifest(only, keep_circuits="--keep-circuits" in args)
-    elif "splines" in stages:
-        stage_splines()
+        "split_renders": str(Path(args[args.index("--split-renders") + 1]).resolve()) if "--split-renders" in args else None,
+        "keep_circuits": "--keep-circuits" in args,
+        "only_driver": "--only-driver" in args,
+    }
+    failures = []
+    for name in stages:
+        failures += STAGES[name](options) or []
     if failures:
         log("FALLOS:")
         for ident, error in failures:
