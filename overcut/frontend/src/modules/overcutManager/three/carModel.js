@@ -316,6 +316,9 @@ const bandMaterial = (compound, year = 2024) => {
   return material;
 };
 
+/** The sidewall marking of `compound` in `year` (shared material), for the GLB cars' own wheels too (assetCar.js). */
+export const compoundBandMaterial = (compound, year) => bandMaterial(compound, year);
+
 /** A flat decal: text on a transparent canvas, cached by content. */
 const decalMaterials = new Map();
 const decalMaterial = (text, { fg = "#ffffff", bg = null, width = 512, height = 96, font = "900 64px Arial, sans-serif" } = {}) => {

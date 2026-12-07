@@ -37,7 +37,7 @@ import { aeroFlapsFor, flapEase, frontFlapAngle, rearFlapAngle } from "../aeroFl
 import { LOD_DISTANCES } from "./manifest";
 import { loadGltf } from "./loader";
 import { anisotropyFor } from "../studio";
-import { attachWheelDisplay } from "../carModel";
+import { attachWheelDisplay, compoundBandMaterial } from "../carModel";
 import { WHEEL_DISPLAY, wheelLayoutFor } from "../wheelDisplay";
 import { driverEyeOf, glbDirToCar, glbPointToCar, steeringOf, wheelScreenPose } from "./steering";
 import { createWheelPivot, wheelFrameOf } from "../steeringRig";
@@ -67,6 +67,51 @@ const sharpen = (root, anisotropy) => {
 };
 
 const WHEEL_NODES = ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"];
+
+/**
+ * RF-3D-02 / RF-SIM-03: the compound's sidewall marking on a GLB wheel - the procedural car's band (carModel.js
+ * compoundBandMaterial) as a ring on both faces of the tyre, a child of the wheel node so it spins, steers and leaves
+ * the car with the wheel at a stop. The tyre's axle is the shortest side of the node's own box (its width), the ring's
+ * outer edge its radius. Returns the ring meshes (none for a node without geometry).
+ */
+const ringGeometries = new Map();
+export const compoundBandsOf = (node) => {
+  node.updateMatrixWorld(true);
+  const inverse = new THREE.Matrix4().copy(node.matrixWorld).invert();
+  const box = new THREE.Box3();
+  const part = new THREE.Box3();
+  const local = new THREE.Matrix4();
+  node.traverse((child) => {
+    if (!child.isMesh || !child.geometry) return;
+    if (!child.geometry.boundingBox) child.geometry.computeBoundingBox();
+    local.multiplyMatrices(inverse, child.matrixWorld);
+    box.union(part.copy(child.geometry.boundingBox).applyMatrix4(local));
+  });
+  if (box.isEmpty()) return [];
+  const size = box.getSize(new THREE.Vector3());
+  const centre = box.getCenter(new THREE.Vector3());
+  const axis = size.x <= size.y && size.x <= size.z ? "x" : size.y <= size.z ? "y" : "z";
+  const radius = Math.max(...["x", "y", "z"].filter((key) => key !== axis).map((key) => size[key] / 2));
+  if (!(radius > 0.05)) return [];
+  const key = Math.round(radius * 1000);
+  if (!ringGeometries.has(key)) ringGeometries.set(key, new THREE.RingGeometry(radius * 0.6, radius * 0.995, 48, 1));
+  const geometry = ringGeometries.get(key);
+  return [-1, 1].map((side) => {
+    const ring = new THREE.Mesh(geometry);
+    ring.name = "compound-band";
+    ring.position.copy(centre);
+    ring.position[axis] += side * (size[axis] / 2 + 0.002);
+    // RingGeometry faces +Z: turned so it faces out along the axle on each side.
+    if (axis === "x") ring.rotation.y = side * (Math.PI / 2);
+    else if (axis === "y") ring.rotation.x = -side * (Math.PI / 2);
+    else if (side < 0) ring.rotation.y = Math.PI;
+    ring.renderOrder = 1;
+    // Hidden until a compound is fitted (createAssetCar paints it).
+    ring.visible = false;
+    node.add(ring);
+    return ring;
+  });
+};
 
 /** Wheel proxies with the procedural car's interface; `sync` copies them onto every LOD level. */
 const wheelProxies = (asset) =>
@@ -113,6 +158,7 @@ export const levelFrom = (gltf, asset, renderer = null) => {
     }
   });
   holder.userData.wheelNodes = wheels;
+  holder.userData.compoundBands = Object.values(wheels).flatMap((node) => compoundBandsOf(node));
   // RF-3D-05 / RF-SIM-01: the steering wheel split into its own node by the pipeline (data/car-steering.json node,
   // tools/assets/blender/split_steering.py): turned about its local Z (the column) from its rest rotation.
   const steer = asset?.steeringNode && scene.getObjectByName(asset.steeringNode);
@@ -161,7 +207,23 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
   const half = (asset.metrics?.wheelbaseM || 3.2) / 2;
   car.userData.spec = { ...placeholder.userData.spec, era: spec.era, front: half, rear: -half };
   car.userData.wheels = placeholder.userData.wheels;
-  car.userData.setCompound = placeholder.userData.setCompound;
+  // RF-SIM-03: the compound shows on whichever car is drawn - the placeholder's bands and every loaded GLB level's
+  // rings (compoundBandsOf) - and a level that arrives later paints the compound already fitted.
+  let fitted = null;
+  const paintPlaceholder = placeholder.userData.setCompound || (() => {});
+  const paintLevel = (level) => {
+    if (fitted === null) return;
+    const material = compoundBandMaterial(fitted, year);
+    (level.userData.compoundBands || []).forEach((ring) => {
+      ring.material = material;
+      ring.visible = true;
+    });
+  };
+  car.userData.setCompound = (next) => {
+    fitted = next;
+    paintPlaceholder(next);
+    levels.forEach(paintLevel);
+  };
   // The steering-wheel screen on the real car too (CAM-C4 VIEW-15, three/carModel.js): on the model's own
   // wheel as the asset pipeline measured it (data/car-steering.json, three/assets/steering.js); a car without
   // a measurement keeps the single global offset from the era's head (wheelDisplay.assetOffset).
@@ -244,7 +306,6 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
     placeholder.visible = false;
     if (driverEye) car.userData.spec.driverEye = driverEye;
     car.userData.wheels = proxies;
-    car.userData.setCompound = () => {};
     car.userData.shown = true;
     (car.userData.onShow || []).forEach((listener) => listener());
   };
@@ -253,6 +314,7 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
     loadGltf(entry.file, renderer)
       .then((gltf) => {
         const object = levelFrom(gltf, asset, renderer);
+        paintLevel(object);
         levels.push(object);
         lod.addLevel(object, distance);
         car.userData.loaded += 1;
