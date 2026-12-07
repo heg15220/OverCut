@@ -316,7 +316,8 @@ const bracket = (snapshots, tau) => {
     if (a.clock <= tau) {
       const b = snapshots[k + 1] || a;
       const span = b.clock - a.clock;
-      return { a, b, f: span > 0 ? Math.min(1, (tau - a.clock) / span) : 0 };
+      // The snapshots either side of the pair (OVERTAKE-AI §5.4.3: the lateral's tangents), or the pair's own ends.
+      return { a, b, f: span > 0 ? Math.min(1, (tau - a.clock) / span) : 0, pa: snapshots[k - 1] || a, nb: snapshots[k + 2] || b };
     }
   }
   return { a: snapshots[0], b: snapshots[0], f: 0 };
@@ -467,6 +468,32 @@ export const easedProgress = (a, b, f, index) => {
 };
 
 /**
+ * OVERTAKE-AI §5.4.3 (petición del usuario del 08/12/2026: movimientos que se entrecortan; RF-3D-04): the lateral offset
+ * between two snapshots as a monotone cubic (Fritsch-Carlson tangents from the snapshots either side) instead of a
+ * straight line - the sideways speed no longer jumps at every 0,25 s snapshot (a kink four times a second in every
+ * lane change), and the curve never leaves the two snapshots' values (no overshoot into a car alongside). A pair with
+ * no neighbours, a pit snapshot or a missing value eases linearly as before. Pure.
+ */
+export const easedLateral = ({ a, b, f, pa = a, nb = b }, index) => {
+  const l0 = a.l[index];
+  const l1 = b.l[index];
+  const d = l1 - l0;
+  const lin = l0 + d * f;
+  const lp = pa.l ? pa.l[index] : l0;
+  const ln = nb.l ? nb.l[index] : l1;
+  if (!Number.isFinite(lp) || !Number.isFinite(ln) || !Number.isFinite(d) || (a.pit && a.pit[index]) || (b.pit && b.pit[index])) return lin;
+  if (Math.abs(d) < 1e-9) return l0;
+  const tangent = (left, right) => (left * right <= 0 ? 0 : (2 * left * right) / (left + right));
+  // Slopes per step on each side (monotone: a tangent is 0 where the motion turns, harmonic mean otherwise).
+  const m0 = tangent(l0 - lp, d);
+  const m1 = tangent(d, ln - l1);
+  const f2 = f * f;
+  const f3 = f2 * f;
+  const v = (2 * f3 - 3 * f2 + 1) * l0 + (f3 - 2 * f2 + f) * m0 + (3 * f2 - 2 * f3) * l1 + (f3 - f2) * m1;
+  return Math.min(Math.max(l0, l1), Math.max(Math.min(l0, l1), v));
+};
+
+/**
  * Where a car of a live step race is at race time `tau`: between the two worker
  * snapshots around it (progress and lateral offset eased linearly), on the pit lane
  * while it is in it, parked where it stopped, rolling on after the flag. `mirror` is
@@ -501,7 +528,7 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
   // Never ahead of a line crossing the view has not reached yet.
   if (progress > done + 1) progress = done + 0.9999;
   const gridLat = slot.lat;
-  let lat = fromGrid ? gridLat + (b.l[index] - gridLat) * f : a.l[index] + (b.l[index] - a.l[index]) * f;
+  let lat = fromGrid ? gridLat + (b.l[index] - gridLat) * f : easedLateral(around, index);
   let d = frac(progress);
   let inPit = (f < 0.5 ? a.pit[index] : b.pit[index]) === 1;
   // The entry fix (07/12/2026): across the step in which the car leaves the track for the lane (or comes back), one

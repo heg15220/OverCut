@@ -678,7 +678,8 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
       target = 0;
       sim.latState[i] = LANE.RACING;
     }
-    G.target[i] = clampFor(G, sim, i, d, target);
+    // §5.4.3: the decision itself (unclamped) is what is committed to; the room clamps what comes out of it.
+    G.target[i] = G.smooth && sim.latState[i] !== LANE.PIT && sim.latState[i] !== LANE.PIT_EXIT ? smoothTarget(G, sim, i, target) : clampFor(G, sim, i, d, target);
   }
 };
 
@@ -705,6 +706,151 @@ export const maneuverSetup = (G, tables, year, layoutRef, n, data = LATERAL) => 
     gripBin[j] = used >= 1 ? 0 : aGrip * Math.sqrt(1 - used * used);
   }
   return { ...data.tactics, gripBin, M, rate: new Float64Array(n).fill(data.maxRate) };
+};
+
+/**
+ * OVERTAKE-AI §5.4.3 (petición del usuario del 08/12/2026; RF-SIM-07, RF-3D-04, RNF-07): what makes the movement of a car
+ * in a fight smooth (race-physics.json lateral.smooth). Per sample, the room of a fight (loK/hiK) narrowed to its
+ * narrowest over the next lookaheadMetres - a fight's target is clamped by it, so a car anticipates the road narrowing
+ * and does not open out again until the road stays wide - and per car the lateral acceleration it had (jerk limit) and
+ * the target it is committed to (hysteresis). Built once per race (RNF-01).
+ */
+export const smoothSetup = (G, track, n, data = LATERAL) => {
+  const cfg = data.smooth;
+  const m = G.m;
+  const ahead = Math.max(0, Math.ceil((cfg.lookaheadMetres || 0) / Math.max(1e-6, (track.length || 0) / m)));
+  const loA = new Float64Array(m);
+  const hiA = new Float64Array(m);
+  // In the road's frame (the lateral is measured from the racing line, which moves across the road: the rooms of two
+  // samples only compare once the line's offset is added back).
+  const line = trackDataFor(track).line;
+  for (let k = 0; k < m; k += 1) {
+    let lo = G.loK[k];
+    let hi = G.hiK[k];
+    for (let s = 1; s <= ahead; s += 1) {
+      const q = (k + s) % m;
+      const shift = line[q] - line[k];
+      if (G.loK[q] + shift > lo) lo = G.loK[q] + shift;
+      if (G.hiK[q] + shift < hi) hi = G.hiK[q] + shift;
+    }
+    // Never narrower than where the car is (a fold of the room ahead would leave no target at all).
+    if (lo > hi) {
+      lo = G.loK[k];
+      hi = G.hiK[k];
+    }
+    loA[k] = lo;
+    hiA[k] = hi;
+  }
+  return {
+    ...cfg,
+    loA,
+    hiA,
+    line: trackDataFor(track).line,
+    aL: new Float64Array(n),
+    vOld: new Float64Array(n),
+    tRaw: new Float64Array(n).fill(NaN),
+    tRoad: new Float64Array(n).fill(NaN),
+    tOut: new Float64Array(n).fill(NaN),
+    lineOut: new Float64Array(n),
+    carry: new Float64Array(n),
+    tHoldAt: new Float64Array(n).fill(-Infinity),
+    tLane: new Int8Array(n).fill(-1),
+  };
+};
+
+/**
+ * OVERTAKE-AI §5.4.3: the target of car `i` (as decided, before its room clamps it) smoothed - in a fight, clamped by the narrowest
+ * room ahead, a change under deadbandMetres not followed, and, in the same lane, a move back the other way held until
+ * holdSec after the last change of target (histéresis: no zigzag from a target that comes and goes).
+ */
+const smoothTarget = (G, sim, i, target) => {
+  const S = G.smooth;
+  const lane = sim.latState[i];
+  if (!inFight(sim, i)) {
+    target = clampFor(G, sim, i, sim.P[i], target);
+    S.tRaw[i] = NaN;
+    S.tOut[i] = NaN;
+    S.carry[i] = 0;
+    S.tLane[i] = lane;
+    return target;
+  }
+  const line = lineOffsetAt(S, sim.P[i]);
+  // A new decision (another lane, or the target moved by more than the dead band): the place across the road it asks
+  // for is committed to - held in the road's frame, so a car fighting keeps its lane across the road while the racing
+  // line sweeps from edge to edge under it (a constant offset from that line zigzagged with every corner).
+  const fresh = S.tLane[i] !== lane || !(Math.abs(target - S.tRaw[i]) < S.deadbandMetres);
+  if (fresh) {
+    const road = line + target;
+    // Histéresis: a fresh target back the other way within holdSec of the last one waits (no zigzag from a target that
+    // comes and goes), unless the lane itself changed to one that must be obeyed now.
+    const back = Number.isFinite(S.tRoad[i]) && sim.clock - S.tHoldAt[i] < S.holdSec && Math.sign(road - (line + sim.lat[i])) !== Math.sign(S.tRoad[i] - (line + sim.lat[i])) && Math.abs(S.tRoad[i] - (line + sim.lat[i])) > S.deadbandMetres;
+    if (!back) {
+      S.tRoad[i] = road;
+      S.tHoldAt[i] = sim.clock;
+    }
+    S.tRaw[i] = target;
+    S.tLane[i] = lane;
+  }
+  let t = S.tRoad[i] - line;
+  const k = cellOf(G, sim.P[i]);
+  t = t < S.loA[k] ? S.loA[k] : t > S.hiA[k] ? S.hiA[k] : t;
+  // What the room ahead does to the committed place (kerbs that come and go, the road widening and narrowing) moves the
+  // target at most targetRate a second; a fresh decision moves it at once.
+  let road = t + line;
+  if (!fresh && Number.isFinite(S.tOut[i])) {
+    const most = S.targetRate * sim.dt;
+    road = road > S.tOut[i] + most ? S.tOut[i] + most : road < S.tOut[i] - most ? S.tOut[i] - most : road;
+  }
+  // The racing line sweeping across the road under a car that holds its place there is the frame moving, not the car
+  // steering: like the pit side (HUD-PIT HP-4), that part of the target's change is carried, outside the lateral speed
+  // limit - before, the car chased a target running away at the line's speed and overshot it on the far side (zigzag).
+  S.carry[i] = !fresh && Number.isFinite(S.tOut[i]) ? S.lineOut[i] - line : 0;
+  S.tOut[i] = road;
+  S.lineOut[i] = line;
+  t = road - line;
+  // The room where the car is has the last word.
+  return clampFor(G, sim, i, sim.P[i], t);
+};
+
+/** §5.4.3: the racing line's offset from the centreline at distance share `d` (trackData line, interpolated). */
+const lineOffsetAt = (S, d) => {
+  const line = S.line;
+  const m = line.length;
+  const x = frac(d) * m;
+  const k = Math.floor(x) % m;
+  const k1 = (k + 1) % m;
+  return line[k] + (line[k1] - line[k]) * (x - Math.floor(x));
+};
+
+/**
+ * OVERTAKE-AI §5.4.3: nobody aims at the place a car beside it is in - within neighbourAlongLengths car lengths along the
+ * road, a car's target stays carWidth + clearanceMetres from that car's lateral on its side (the solver never swaps
+ * sides, so a target past it only made the two push each other and steer back, step after step). Read on the laterals
+ * as they are (order-free); the room still has the last word.
+ */
+const neighbourTargets = (sim, size) => {
+  const G = sim.side;
+  const order = G.order;
+  const len = sim.tables.length;
+  const reach = G.smooth.neighbourAlongLengths * G.spec.carLength;
+  const S = G.spec.separation;
+  const lat = sim.lat;
+  for (let a = 0; a < size; a += 1) {
+    const i = order[a];
+    for (let s = 1; s < size; s += 1) {
+      const j = order[(a + s) % size];
+      if (frac(sim.P[j] - sim.P[i]) * len >= reach) break;
+      const d = lat[j] - lat[i];
+      if (Math.abs(d) < 1e-6 || sim.latState[i] === LANE.PIT || sim.latState[j] === LANE.PIT) continue;
+      if (d > 0) {
+        if (G.target[i] > lat[j] - S) G.target[i] = clampFor(G, sim, i, sim.P[i], lat[j] - S);
+        if (G.target[j] < lat[i] + S) G.target[j] = clampFor(G, sim, j, sim.P[j], lat[i] + S);
+      } else {
+        if (G.target[i] < lat[j] + S) G.target[i] = clampFor(G, sim, i, sim.P[i], lat[j] + S);
+        if (G.target[j] > lat[i] - S) G.target[j] = clampFor(G, sim, j, sim.P[j], lat[i] - S);
+      }
+    }
+  }
 };
 
 /** OVT-1 (§5.4): the manoeuvre limits of car `i`'s lane (lateral.tactics), or null for the ordinary movement. */
@@ -751,18 +897,34 @@ const steer = (sim, i, dt) => {
   // (into the last corner it sweeps across the road): the room's edge moving with it is the line's movement, not the
   // car's - the car is carried by it and steers the rest at its own lateral speed.
   const boxing = sim.latState[i] === LANE.PIT;
-  const carried = boxing && Number.isFinite(G.pitTarget[i]) ? G.target[i] - G.pitTarget[i] : 0;
+  const carried = boxing && Number.isFinite(G.pitTarget[i]) ? G.target[i] - G.pitTarget[i] : G.smooth && inFight(sim, i) ? G.smooth.carry[i] : 0;
   G.pitTarget[i] = boxing ? G.target[i] : NaN;
   const diff = G.target[i] - sim.lat[i] - carried;
   const dist = Math.abs(diff);
-  const want = dist < 1e-9 ? 0 : Math.sign(diff) * Math.min(maxRate, Math.sqrt(2 * maxAccel * dist));
+  // OVERTAKE-AI §5.4.3: with the smooth movement the acceleration changes at most maxJerk a second (an S-curve), and
+  // the move is braked with brakeShare of the acceleration so that it still arrives without overshooting.
+  const S = G.smooth && !boxing ? G.smooth : null;
+  const brakeA = S ? maxAccel * S.brakeShare : maxAccel;
+  const want = dist < 1e-9 ? 0 : Math.sign(diff) * Math.min(maxRate, Math.sqrt(2 * brakeA * dist));
   const dv = want - G.nV[i];
   const step = maxAccel * dt;
-  let v = G.nV[i] + (dv > step ? step : dv < -step ? -step : dv);
+  let dvStep = dv > step ? step : dv < -step ? -step : dv;
+  if (S) {
+    const aPrev = S.aL[i];
+    const jStep = S.maxJerk * dt;
+    const a = dvStep / dt;
+    const aj = a > aPrev + jStep ? aPrev + jStep : a < aPrev - jStep ? aPrev - jStep : a;
+    // Never past the speed wanted (the jerk limit only softens how it is reached).
+    dvStep = aj * dt;
+    if ((dv >= 0 && dvStep > dv) || (dv <= 0 && dvStep < dv)) dvStep = dv;
+    S.aL[i] = dvStep / dt;
+  }
+  let v = G.nV[i] + dvStep;
   let move = v * dt;
   if ((diff >= 0 && move > diff) || (diff <= 0 && move < diff)) {
     move = diff;
     v = 0;
+    if (S) S.aL[i] = 0;
   }
   G.nV[i] = v;
   return sim.lat[i] + carried + move;
@@ -834,6 +996,12 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
   const lat = sim.lat;
   const prev = G.prev;
   targets(sim, roleNone, mistake, yieldShare);
+  const smooth = G.smooth;
+  if (smooth) {
+    // §5.4.3: the targets that would run into a car beside are pulled back to it.
+    neighbourTargets(sim, roadOrder(sim));
+    smooth.vOld.set(G.nV);
+  }
   for (let k = 0; k < sim.ringSize; k += 1) {
     const i = sim.ring[k];
     if (!sim.active[i] || sim.inPit[i] !== 0) continue;
@@ -970,5 +1138,11 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
   for (let k = 0; k < size; k += 1) {
     const i = G.order[k];
     G.nV[i] = (lat[i] - prev[i]) / dt;
+    // §5.4.3: the acceleration the car really had this step (pushed, held or clamped), within the manoeuvres' limit.
+    if (smooth) {
+      const a = (G.nV[i] - smooth.vOld[i]) / dt;
+      const most = G.maneuver ? G.maneuver.pullOut.maxAccel : G.data.maxAccel;
+      smooth.aL[i] = a > most ? most : a < -most ? -most : a;
+    }
   }
 };

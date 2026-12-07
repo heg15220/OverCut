@@ -1,0 +1,76 @@
+/**
+ * OVERTAKE-AI §3.1 A2 on the road (petición del usuario del 08/12/2026; RF-SIM-07, RF-CMD-01, RF-SIM-15, RNF-05,
+ * RNF-07): a follower whose nose reaches the rear wheel of the car ahead with the inside of the next corner throws
+ * itself into the corner (flag attackPlanner), or says why not (tac.diveStats, tac.diveLog).
+ */
+import physicsData from "../../data/balance/race-physics.json";
+import { runScenario, scenarioContext } from "./scenarioKit";
+import { DIVE_REASONS, diveChanceOf } from "./tactics";
+
+const D = physicsData.duel.tactics.attack.dive;
+
+describe("A2 on the road: the dive (OVERTAKE-AI §3.1, §10.7)", () => {
+  it("weighs pace, risk, aggression, tyres, overlap and the defender's cover, within its bounds (data, RNF-07)", () => {
+    const base = diveChanceOf({});
+    expect(diveChanceOf({ dPace: 0.5 })).toBeGreaterThan(base);
+    expect(diveChanceOf({ dPace: -0.5 })).toBeLessThan(base);
+    expect(diveChanceOf({ risk: "high" })).toBeGreaterThan(diveChanceOf({ risk: "low" }));
+    expect(diveChanceOf({ aggressionZ: 1 })).toBeGreaterThan(base);
+    expect(diveChanceOf({ tyreGain: 0.3 })).toBeGreaterThan(base);
+    expect(diveChanceOf({ overlap: 0.6 })).toBeGreaterThan(diveChanceOf({ overlap: D.minOverlap }));
+    expect(diveChanceOf({ covered: true })).toBeLessThan(base);
+    expect(diveChanceOf({ dPace: 10, risk: "high", aggressionZ: 5 })).toBe(D.max);
+    expect(diveChanceOf({ dPace: -10, risk: "low", covered: true })).toBe(D.min);
+  });
+
+  // Bahrain 2024, the braking for T4 (a right-hander, no DRS): the follower 0,05 s behind with its nose at the leader's
+  // rear wheel, a car's width to the right (the inside), 0,3 s a lap faster.
+  const setup = (seed, attackPlanner) => ({
+    year: 2024,
+    seed,
+    lap: 6,
+    at: 0.175,
+    laps: 1,
+    features: { attackPlanner },
+    cars: [{}, { gapSec: 0.05, lat: 2.6, expectedDelta: -0.3 }],
+  });
+  const T4 = 4;
+  const SEEDS = 16;
+
+  it("with the nose at the rear wheel and the inside it goes for the corner, or the log says why not; the corner is won more often than without the planner", async () => {
+    const context = await scenarioContext();
+    const runs = { on: { tried: 0, won: 0, explained: 0 }, off: { tried: 0, won: 0 } };
+    for (let k = 1; k <= SEEDS; k += 1) {
+      for (const flag of [true, false]) {
+        const r = runScenario(setup(`dive-${k}`, flag), context);
+        const sim = r.state._sim;
+        const att = r.cars[1];
+        const id = r.state.cars[att].id;
+        const rows = r.duels.filter((d) => d.attacker === id && d.corner === T4 && d.chance !== undefined);
+        const won = r.passes.some((p) => p.carId === id && p.corner === T4);
+        const out = flag ? runs.on : runs.off;
+        if (rows.length) out.tried += 1;
+        if (won) out.won += 1;
+        if (flag && !rows.length) {
+          const z = sim.tables.attacks.findIndex((zone) => zone.corner === T4);
+          const decision = sim.tac.diveLog.find((row) => row.car === att && row.zone === z);
+          // No attempt at T4: a reason was measured for that braking (never silence).
+          expect(decision && DIVE_REASONS.includes(decision.why)).toBe(true);
+          runs.on.explained += 1;
+        }
+      }
+    }
+    expect(runs.on.tried + runs.on.explained).toBe(SEEDS);
+    expect(runs.on.tried).toBeGreaterThanOrEqual(Math.ceil(SEEDS * 0.6));
+    expect(runs.on.tried).toBeGreaterThan(runs.off.tried);
+    expect(runs.on.won).toBeGreaterThan(runs.off.won);
+  });
+
+  it("is deterministic: the same seed gives the same race with the planner on (RF-SIM-15, RNF-05)", async () => {
+    const context = await scenarioContext();
+    const a = runScenario(setup("dive-det", true), context);
+    const b = runScenario(setup("dive-det", true), context);
+    expect(a.signature).toBe(b.signature);
+    expect(a.state._sim.tac.diveLog).toEqual(b.state._sim.tac.diveLog);
+  });
+});

@@ -108,7 +108,7 @@
             "features": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["wakeBySide", "twoStage", "sideBySide", "maneuverLateral", "contactShape", "defender", "energyDefend", "repass", "attackPlanner", "wetLine", "wakeThermal", "opportunist", "riskChoice", "physicalWake", "towPullOut", "kerbsInFight"],
+              "required": ["wakeBySide", "twoStage", "sideBySide", "maneuverLateral", "contactShape", "defender", "energyDefend", "repass", "attackPlanner", "wetLine", "wakeThermal", "opportunist", "riskChoice", "physicalWake", "towPullOut", "kerbsInFight", "smoothLateral"],
               "properties": {
                 "wakeBySide": {"type": "boolean"},
                 "twoStage": {"type": "boolean"},
@@ -125,7 +125,8 @@
                 "riskChoice": {"type": "boolean"},
                 "physicalWake": {"type": "boolean"},
                 "towPullOut": {"type": "boolean"},
-                "kerbsInFight": {"type": "boolean"}
+                "kerbsInFight": {"type": "boolean"},
+                "smoothLateral": {"type": "boolean"}
               }
             },
             "eras": {
@@ -192,7 +193,7 @@
                 "source": {"type": "string"}
               }
             },
-            "attack": {"type": "object", "additionalProperties": false, "required": ["tow", "status", "source"], "properties": {"$comment": {"type": "string"}, "tow": {"type": "object", "additionalProperties": false, "required": ["pullOutLengths", "dropLengths", "minCloseKmh", "minSec"], "properties": {"pullOutLengths": {"type": "number", "minimum": 0}, "dropLengths": {"type": "number", "minimum": 0}, "minCloseKmh": {"type": "number", "minimum": 0}, "minSec": {"type": "number", "minimum": 0}}}, "status": {"enum": ["pending", "measured"]}, "source": {"type": "string"}}},
+            "attack": {"type": "object", "additionalProperties": false, "required": ["tow", "dive", "status", "source"], "properties": {"$comment": {"type": "string"}, "tow": {"type": "object", "additionalProperties": false, "required": ["pullOutLengths", "dropLengths", "minCloseKmh", "minSec", "minKmh"], "properties": {"pullOutLengths": {"type": "number", "minimum": 0}, "dropLengths": {"type": "number", "minimum": 0}, "minCloseKmh": {"type": "number", "minimum": 0}, "minSec": {"type": "number", "minimum": 0}, "minKmh": {"type": "number", "minimum": 0}}}, "dive": {"type": "object", "additionalProperties": false, "required": ["minOverlap", "windowAfterBrakeM", "alongsideOverlap", "straightWindowM", "minDropKmh", "base", "pace", "aggression", "overtaking", "tyre", "risk", "overlap", "covered", "min", "max", "roomMetres"], "properties": {"$comment": {"type": "string"}, "minOverlap": {"type": "number"}, "windowAfterBrakeM": {"type": "number", "minimum": 0}, "alongsideOverlap": {"type": "number"}, "straightWindowM": {"type": "number", "minimum": 0}, "minDropKmh": {"type": "number", "minimum": 0}, "base": {"type": "number"}, "pace": {"type": "number"}, "aggression": {"type": "number"}, "overtaking": {"type": "number"}, "tyre": {"type": "number"}, "risk": {"type": "object", "additionalProperties": false, "required": ["low", "normal", "high"], "properties": {"low": {"type": "number"}, "normal": {"type": "number"}, "high": {"type": "number"}}}, "overlap": {"type": "number"}, "covered": {"type": "number"}, "min": {"$ref": "#/definitions/share"}, "max": {"$ref": "#/definitions/share"}, "roomMetres": {"type": "number"}}}, "status": {"enum": ["pending", "measured"]}, "source": {"type": "string"}}},
             "repass": {"type": "object", "additionalProperties": false, "required": ["minStraightM", "minLateM", "holdSec", "status", "source"], "properties": {"$comment": {"type": "string"}, "minStraightM": {"type": "number", "minimum": 0}, "minLateM": {"type": "number", "minimum": 0}, "holdSec": {"type": "number", "minimum": 0}, "status": {"enum": ["pending", "measured"]}, "source": {"type": "string"}}}
           }
         }
@@ -409,7 +410,7 @@
       "$comment": "SIM-2 (no-solape, F1M24-GAMEPLAY §2.9): caja del coche por era, holgura lateral y límites del movimiento lateral (engine/sim/lateral.js). Sustituye a race-sim.json lateral.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["clearanceMetres", "edgeClearanceMetres", "trackLimits", "maxRate", "maxAccel", "tactics", "solverPasses", "attackMetres", "blockMetres", "pitExit", "source", "eras"],
+      "required": ["clearanceMetres", "edgeClearanceMetres", "trackLimits", "maxRate", "maxAccel", "tactics", "smooth", "solverPasses", "attackMetres", "blockMetres", "pitExit", "source", "eras"],
       "properties": {
         "$comment": {"type": "string"},
         "tactics": {"type": "object", "additionalProperties": false, "required": ["pullOut", "feint", "cover", "cutback", "status", "source"], "properties": {"$comment": {"type": "string"}, "pullOut": {"type": "object", "additionalProperties": false, "required": ["maxRate", "maxAccel"], "properties": {"maxRate": {"$ref": "#/definitions/positive"}, "maxAccel": {"$ref": "#/definitions/positive"}}}, "feint": {"type": "object", "additionalProperties": false, "required": ["maxRate", "maxAccel"], "properties": {"maxRate": {"$ref": "#/definitions/positive"}, "maxAccel": {"$ref": "#/definitions/positive"}}}, "cover": {"type": "object", "additionalProperties": false, "required": ["maxRate", "maxAccel"], "properties": {"maxRate": {"$ref": "#/definitions/positive"}, "maxAccel": {"$ref": "#/definitions/positive"}}}, "cutback": {"type": "object", "additionalProperties": false, "required": ["maxRate", "maxAccel"], "properties": {"maxRate": {"$ref": "#/definitions/positive"}, "maxAccel": {"$ref": "#/definitions/positive"}}}, "status": {"const": "pending"}, "source": {"type": "string"}}},
@@ -421,6 +422,7 @@
           "status": {"enum": ["pending", "measured"]}, "source": {"type": "string"}}},
         "maxRate": {"$ref": "#/definitions/positive"},
         "maxAccel": {"$ref": "#/definitions/positive"},
+        "smooth": {"type": "object", "additionalProperties": false, "required": ["lookaheadMetres", "neighbourAlongLengths", "maxJerk", "brakeShare", "deadbandMetres", "holdSec", "targetRate", "limits", "status", "source"], "properties": {"$comment": {"type": "string"}, "lookaheadMetres": {"type": "number", "minimum": 0}, "neighbourAlongLengths": {"$ref": "#/definitions/positive"}, "maxJerk": {"$ref": "#/definitions/positive"}, "brakeShare": {"$ref": "#/definitions/share"}, "deadbandMetres": {"type": "number", "minimum": 0}, "holdSec": {"type": "number", "minimum": 0}, "targetRate": {"$ref": "#/definitions/positive"}, "limits": {"type": "object", "additionalProperties": false, "required": ["reversalsPerSec", "jerkP95", "flipsPerMin", "alongsideReversalsPerSec"], "properties": {"reversalsPerSec": {"$ref": "#/definitions/positive"}, "jerkP95": {"$ref": "#/definitions/positive"}, "flipsPerMin": {"$ref": "#/definitions/positive"}, "alongsideReversalsPerSec": {"$ref": "#/definitions/positive"}}}, "status": {"enum": ["pending", "measured"]}, "source": {"type": "string"}}},
         "solverPasses": {"type": "integer", "minimum": 1, "maximum": 20},
         "attackMetres": {"type": "number", "minimum": 0, "maximum": 8},
         "blockMetres": {"type": "number", "minimum": 0, "maximum": 8},

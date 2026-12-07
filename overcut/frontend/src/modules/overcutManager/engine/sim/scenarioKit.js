@@ -5,7 +5,7 @@
  * two or three chosen cars set up where a tactic is wanted, so OVT-1..3 can test a manoeuvre without a 70-lap race:
  *
  *   scenario({ year, circuit, seed, lap, at, cars: [{ teamId | id, gapSec, expectedDelta, compound, tyreAge, tyreWear,
- *              tyreC, soc, risk, defence }], wetness, laps, features, snapshots, field })
+ *              tyreC, soc, risk, defence, lat }], wetness, laps, features, snapshots, field })
  *
  * How it is built: the weekend of `year` at `circuit` (simTestKit.weekend on the cached pack context), its quick race
  * wrapped as a step race (fromQuickRace) and run step by step, exactly as the game, until the first car of `cars` (the
@@ -126,6 +126,12 @@ const override = (state, i, lead, spec) => {
   }
   if (spec.risk) setOvertakeRisk(state, car.id, spec.risk);
   if (spec.defence) setDefence(state, car.id, spec.defence);
+  // `lat` (08/12/2026): metres from the racing line (+ right), at rest sideways - e.g. a follower already beside.
+  if (Number.isFinite(spec.lat)) {
+    sim.lat[i] = spec.lat;
+    sim.side.prev[i] = spec.lat;
+    sim.side.nV[i] = 0;
+  }
 };
 
 /** The window's laps hold `wetness` (index 0-1) with its water depth on and off the line (engine/weather). */
