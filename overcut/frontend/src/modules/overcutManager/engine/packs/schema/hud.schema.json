@@ -739,7 +739,7 @@
         "telemetry": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["enabled", "views", "units", "rpmFromShare", "tickRpm", "labelEveryRpm", "arcDeg", "widthPx", "heightPx"],
+          "required": ["enabled", "views", "units", "rpmFromShare", "tickRpm", "labelEveryRpm", "layout", "core", "pedals", "energy", "aeroChip", "fuel", "boost"],
           "properties": {
             "enabled": { "type": "boolean" },
             "views": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["tv", "exterior", "onboard"] } },
@@ -747,9 +747,105 @@
             "rpmFromShare": { "type": "number", "minimum": 0, "maximum": 0.9 },
             "tickRpm": { "type": "number", "minimum": 250, "maximum": 5000 },
             "labelEveryRpm": { "type": "number", "minimum": 500, "maximum": 10000 },
-            "arcDeg": { "type": "number", "minimum": 60, "maximum": 240 },
-            "widthPx": { "$ref": "#/definitions/px" },
-            "heightPx": { "$ref": "#/definitions/px" }
+            "$hudPit": { "type": "string" },
+            "layout": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "widthPx", "heightPx", "modules", "moduleWidthPx", "chipRowPx"],
+              "properties": {
+                "status": { "$ref": "#/definitions/status" },
+                "widthPx": { "$ref": "#/definitions/px" },
+                "heightPx": { "$ref": "#/definitions/px" },
+                "modules": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["pedals", "core", "energy"] } },
+                "moduleWidthPx": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["pedals", "core", "energy"],
+                  "properties": { "pedals": { "$ref": "#/definitions/px" }, "core": { "$ref": "#/definitions/px" }, "energy": { "$ref": "#/definitions/px" } }
+                },
+                "chipRowPx": { "type": "number", "minimum": 0, "maximum": 80 }
+              }
+            },
+            "core": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "cx", "cy", "r", "arcDeg", "speedPx", "gearPx"],
+              "properties": {
+                "status": { "$ref": "#/definitions/status" },
+                "source": { "type": "string" },
+                "cx": { "$ref": "#/definitions/px" },
+                "cy": { "$ref": "#/definitions/px" },
+                "r": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 },
+                "arcDeg": { "type": "number", "minimum": 60, "maximum": 240 },
+                "speedPx": { "type": "number", "minimum": 8, "maximum": 120 },
+                "gearPx": { "type": "number", "minimum": 8, "maximum": 120 }
+              }
+            },
+            "pedals": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "heightPx", "widthPx", "gTrailFrames", "gMax"],
+              "properties": {
+                "status": { "$ref": "#/definitions/status" },
+                "heightPx": { "type": "number", "minimum": 8, "maximum": 400 },
+                "widthPx": { "type": "number", "minimum": 2, "maximum": 80 },
+                "gTrailFrames": { "type": "integer", "minimum": 0, "maximum": 120 },
+                "gMax": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 }
+              }
+            },
+            "energy": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "shape", "heightPx", "lapBarsPx", "clipMarker", "lowShare", "emptyShare", "dirDeadbandKw"],
+              "properties": {
+                "status": { "$ref": "#/definitions/status" },
+                "shape": { "enum": ["bar", "arc"] },
+                "heightPx": { "type": "number", "minimum": 8, "maximum": 400 },
+                "lapBarsPx": { "type": "number", "minimum": 1, "maximum": 20 },
+                "clipMarker": { "type": "boolean" },
+                "lowShare": { "type": "number", "minimum": 0, "maximum": 1 },
+                "emptyShare": { "type": "number", "minimum": 0, "maximum": 1 },
+                "dirDeadbandKw": { "type": "number", "minimum": 0, "maximum": 200 }
+              }
+            },
+            "aeroChip": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "states"],
+              "properties": {
+                "status": { "$ref": "#/definitions/status" },
+                "source": { "type": "string" },
+                "states": { "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true, "items": { "enum": ["off", "available", "open"] } }
+              }
+            },
+            "fuel": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "show", "eras"],
+              "properties": {
+                "status": { "$ref": "#/definitions/status" },
+                "show": { "type": "boolean" },
+                "eras": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["refuel", "noRefuel"],
+                  "properties": {
+                    "refuel": { "type": "array", "uniqueItems": true, "items": { "enum": ["kg", "lapKg"] } },
+                    "noRefuel": { "type": "array", "uniqueItems": true, "items": { "enum": ["kg", "lapKg"] } }
+                  }
+                }
+              }
+            },
+            "boost": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "levelsFrom"],
+              "properties": {
+                "status": { "$ref": "#/definitions/status" },
+                "source": { "type": "string" },
+                "levelsFrom": { "const": "race-powertrain.turboBoost" }
+              }
+            }
           }
         },
         "plate": {

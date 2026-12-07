@@ -81,7 +81,8 @@ export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT, broadcast = HU
   const firstHit = (rect) => solid.find((other) => rect.x < other.x + other.w && rect.x + rect.w > other.x && rect.y < other.y + other.h && rect.y + rect.h > other.y) || null;
   const hits = (rect) => Boolean(firstHit(rect));
   let centre = null;
-  const centreSpec = state.centre === "telemetry" ? broadcast.telemetry : state.centre === "plate" ? broadcast.plate : null;
+  // HUD-PIT HP-1 (§2.2): the onboard band's size is hud.json broadcast.telemetry.layout (three modules, 560 px).
+  const centreSpec = state.centre === "telemetry" ? broadcast.telemetry.layout : state.centre === "plate" ? broadcast.plate : null;
   if (centreSpec) {
     const cw = Math.min(centreSpec.widthPx, w - 2 * g);
     const floor = Math.min(midRect ? midRect.y : h - g, ...cardRects.map((rect) => rect.y + rect.h - B.cards.foldedHeightPx)) - g;
@@ -89,11 +90,15 @@ export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT, broadcast = HU
     if (hits(centre)) {
       const open = cardRects.filter((rect) => rect.h > B.cards.foldedHeightPx);
       const left = Math.max(g, ...open.filter((rect) => rect.x + rect.w / 2 < w / 2).map((rect) => rect.x + rect.w + g));
-      const right = Math.min(w - g, ...open.filter((rect) => rect.x + rect.w / 2 >= w / 2).map((rect) => rect.x - g));
+      // HUD-PIT HP-1: moving sideways, the (wider) onboard band stops short of the radio's column.
+      const radioLeft = state.radio ? w - g - broadcast.radio.widthPx - g : w - g;
+      const right = Math.min(w - g, radioLeft, ...open.filter((rect) => rect.x + rect.w / 2 >= w / 2).map((rect) => rect.x - g));
       centre.w = Math.max(0, Math.min(cw, right - left));
       centre.x = Math.min(Math.max(centre.x, left), right - centre.w);
     }
   }
+  // HUD-PIT HP-1: the wider onboard band can reach under the radio's column at 1280 px - the radio climbs over it.
+  if (centre && centre.w > 0) solid.push(centre);
   let radio = null;
   if (state.radio) {
     const spec = broadcast.radio;

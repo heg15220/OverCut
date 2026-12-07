@@ -8,9 +8,12 @@
  *   rpmScaleOf(year)                       the era's rev range (race-powertrain.json, read only)
  *   arcPoint / arcPath                     the geometry of the onboard band's rev arc
  *   telemetryFrameOf(...)                  what the onboard band reads this frame: speed in the
- *                                          configured units, gear, revs on the arc, pedals and the
- *                                          era's chips (DRS 2011-2025, active aero and the overtake
- *                                          mode 2026, KERS / ERS with the charge) - nothing out of era
+ *                                          configured units, gear, revs on the arc, pedals, the g-force
+ *                                          dot, the moving wing's chips (DRS 2011-2025, front and rear
+ *                                          active aero 2026), the shared battery / boost model
+ *                                          (energyModel.js: KERS allowance, ERS and 2026 charge with the
+ *                                          overtake mode, turbo boost) and the fuel line - nothing out of era
+ *   bandRulesOf / aeroChipsOf / fuelLineOf / gDotOf   its parts (HUD-PIT HP-1, §2.2-§2.3)
  *   lapClockOf(history, tau, holdSec)      the running lap of a car at the clock, or the lap it has
  *                                          just finished for holdSec
  *   lapToneOf(time, reference, ownBest)    best (purple), pb (green) or slower, always with its word
@@ -21,8 +24,11 @@
  */
 
 import HUD from "../data/balance/hud.json";
+import { rulesFor } from "../engine/rules";
 import { eraOf } from "../engine/sim/powertrain";
 import { gearText } from "../three/wheelDisplay";
+import { bt } from "./broadcastTexts";
+import { energyGaugeOf, systemOf } from "./energyModel";
 
 export const BROADCAST = HUD.broadcast;
 
@@ -92,48 +98,110 @@ export const arcPath = (from, to, geometry) => {
 const speedIn = (unit, mps) => Math.round(mps * (unit === "mph" ? MPH_PER_MS : KMH_PER_MS));
 
 /**
- * The era's chips for the onboard band, each { id, label, on, value?, share? } (SRS §6: a chip only
- * in the years that had the system).
- *   drs      rules.drs (2011-2025): lit with the flap open (pose.wingOpen)
- *   aero     rules.activeAero (2026): straight mode with the flaps open, corner mode shut
- *   overtake 2026 (rules.activeAero, RF-SIM-05): the manual overtake mode armed (car.ersMode overtake)
- *   energy   KERS / ERS with the car's charge (the live store's share, else car.battery %), lit while it
- *            deploys (the store's deployKw, else the mode); absent without a charge
+ * HUD-PIT HP-1 (§2.1 "error V", §2.3): the full rules of the car on air. The view may pass a reduced object
+ * ({ drs, activeAero }, LiveRace's airEra) and the raw energy system ("ers2026" from race.js energyEra, null for
+ * none): the band resolves the season's rules with rulesFor and, if the raw system differs (a pack's own
+ * regulation), takes it - so 2026 shows its battery and nothing is decided on years here.
  */
-export const chipsOf = ({ rules = {}, energy = null, wingOpen = null, battery = null, ersMode = null, deploying = null, words = {} } = {}) => {
-  const chips = [];
-  const open = Number.isFinite(wingOpen) && wingOpen > 0.5;
-  if (rules.activeAero) {
-    chips.push({ id: "aero", label: open ? words.straight || "X" : words.corner || "Z", on: open });
-    chips.push({ id: "overtake", label: words.overtake || "OVT", on: ersMode === "overtake" });
-  } else if (rules.drs) chips.push({ id: "drs", label: "DRS", on: open });
-  if ((energy === "kers" || energy === "ers") && Number.isFinite(battery)) {
-    chips.push({ id: "energy", label: energy.toUpperCase(), on: deploying ?? (ersMode === "deploy" || ersMode === "overtake"), share: clamp01(battery / 100), value: `${Math.round(clamp01(battery / 100) * 100)}%`, mode: ersMode || null });
-  }
-  return chips;
+const overridden = new Map();
+export const bandRulesOf = (rules, year, energy = undefined) => {
+  const fallbackYear = Number.isFinite(rules && rules.year) ? rules.year : 2020;
+  const base = rules && rules.resolvedRules === true ? rules : rulesFor(Number.isFinite(year) ? year : fallbackYear);
+  if (energy === undefined) return base;
+  const system = systemOf(energy === null ? "none" : energy);
+  if (system === systemOf(base)) return base;
+  const key = `${base.year}|${system}`;
+  if (!overridden.has(key)) overridden.set(key, { ...base, energy: { ...base.energy, system } });
+  return overridden.get(key);
 };
 
 /**
- * What the onboard band reads this frame from the engine's pose (v m/s, gear, rpm, throttle, brake,
- * wingOpen) and the car (battery, ersMode). `key` changes only when something drawn changes, so the
- * view touches the DOM only then.
+ * HUD-PIT HP-1 (§2.2 "chip de alerón", §2.6 test 5): the moving wing's chips from the energy model's `aero` (the
+ * engine's drsEligible / aeroAvailable flags and wingOpen / frontWingOpen, never computed here). DRS (2011-2025): one
+ * chip, the rear flap; active aero (2026): the front and the rear flap apart. Each { id, state, label, word } with
+ * state off | available | open (hud.json broadcast.telemetry.aeroChip.states) and its word (RNF-09). [] before 2011.
  */
-export const telemetryFrameOf = ({ pose = {}, car = {}, year, rules = {}, energy = null, words = {}, scale = rpmScaleOf(year), config = BROADCAST.telemetry } = {}) => {
-  const v = Number.isFinite(pose.v) ? Math.max(0, pose.v) : null;
+export const aeroChipsOf = (aero, config = BROADCAST.telemetry) => {
+  if (!aero) return [];
+  const [off, available, open] = config.aeroChip.states;
+  const stateOf = (isOpen) => (isOpen ? open : aero.eligible ? available : off);
+  const wordOf = (state, straight) => (state === open ? bt(straight ? "wingStraight" : "wingOpen") : state === available ? bt("wingAvailable") : bt("wingOff"));
+  if (aero.kind === "active") {
+    const front = stateOf(aero.frontOpen);
+    const rear = stateOf(aero.open);
+    return [
+      { id: "aeroFront", state: front, label: bt("aeroFront"), word: wordOf(front, true) },
+      { id: "aeroRear", state: rear, label: bt("aeroRear"), word: wordOf(rear, true) },
+    ];
+  }
+  const rear = stateOf(aero.open);
+  return [{ id: "drs", state: rear, label: bt("drs"), word: wordOf(rear, false) }];
+};
+
+/**
+ * HUD-PIT HP-1 (§2.2): the fuel line of the energy module, by the refuelling rule (never by years): with refuelling
+ * the kg on board, without it the kg on board and the lap's burn (car.fuelLive, the step engine's tick). Null when the
+ * engine sends none or hud.json hides it.
+ */
+export const fuelLineOf = (rules, car = {}, config = BROADCAST.telemetry) => {
+  const live = car && car.fuelLive;
+  if (!config.fuel.show || !live || !Number.isFinite(live.kg)) return null;
+  const fields = rules && rules.refuelling ? config.fuel.eras.refuel : config.fuel.eras.noRefuel;
+  const out = { fields: [...fields] };
+  if (fields.includes("kg")) out.kg = Math.round(live.kg * 10) / 10;
+  if (fields.includes("lapKg")) out.lapKg = Number.isFinite(live.lapKg) ? Math.round(live.lapKg * 100) / 100 : null;
+  return out;
+};
+
+const G_STEP = 0.05;
+const roundTo = (value, step) => Math.round(value / step) * step;
+
+/** The g-force dot (lateral × longitudinal, pose.latG / lonG) clamped to the circle of gMax, in steps of 0,05 g. */
+export const gDotOf = (pose = {}, config = BROADCAST.telemetry) => {
+  const max = config.pedals.gMax;
+  const lat = pose && Number.isFinite(pose.latG) ? pose.latG : null;
+  const lon = pose && Number.isFinite(pose.lonG) ? pose.lonG : null;
+  if (lat === null || lon === null) return null;
+  const size = Math.hypot(lat, lon);
+  const k = size > max ? max / size : 1;
+  return { lat: Number(roundTo(lat * k, G_STEP).toFixed(2)), lon: Number(roundTo(lon * k, G_STEP).toFixed(2)) };
+};
+
+/** The share the key watches: 0,2 % steps, under the 0,5 % the continuity test allows (§2.6 test 9). */
+export const SHARE_STEP = 0.002;
+
+/**
+ * What the onboard band reads this frame from the engine's pose (v m/s, gear, rpm, throttle, brake, latG / lonG,
+ * wingOpen / frontWingOpen, soc / storeDeployKw / harvestKw, drsEligible / aeroAvailable) and the car (energyLive,
+ * fuelLive, turbo, boost). `energy` is the shared gauge model (components/energyModel.js energyGaugeOf, one source
+ * with the driver card; null when the car has nothing to show), `aero` the moving wing's chips, `fuel` the fuel line,
+ * `g` the g-force dot. `key` changes only when something drawn changes, so the view touches the DOM only then.
+ * (`words` is still accepted from LiveRace and ignored: the words are in broadcastTexts.js.)
+ */
+export const telemetryFrameOf = ({ pose = {}, car = {}, year, rules = {}, energy = undefined, scale = rpmScaleOf(year), config = BROADCAST.telemetry } = {}) => {
+  const safePose = pose || {};
+  const safeCar = car || {};
+  const full = bandRulesOf(rules, year, energy);
+  const v = Number.isFinite(safePose.v) ? Math.max(0, safePose.v) : null;
   const speeds = (config.units || ["kmh"]).map((unit) => ({ unit, value: v === null ? null : speedIn(unit, v) }));
-  const rpm = Number.isFinite(pose.rpm) ? Math.max(0, Math.round(pose.rpm / 50) * 50) : null;
+  const rpm = Number.isFinite(safePose.rpm) ? Math.max(0, Math.round(safePose.rpm / 50) * 50) : null;
   const share = rpmShareOf(rpm, scale);
   const shiftShare = rpmShareOf(scale.shift, scale);
-  const throttle = Math.round(clamp01(pose.throttle) * 100) / 100;
-  const brake = Math.round(clamp01(pose.brake) * 100) / 100;
-  const gear = gearText(pose.gear);
-  // The store as the driver card reads it: the step engine's live store (energyLive.share), else the ledger's %.
-  const store = car.energyLive && Number.isFinite(car.energyLive.share) ? car.energyLive : null;
-  const battery = store ? store.share * 100 : Number.isFinite(car.battery) ? car.battery : null;
-  const chips = chipsOf({ rules, energy, wingOpen: pose.wingOpen, battery, ersMode: car.ersLap || car.ersMode || null, deploying: store ? store.deployKw > 0 : null, words });
+  const throttle = Math.round(clamp01(safePose.throttle) * 100) / 100;
+  const brake = Math.round(clamp01(safePose.brake) * 100) / 100;
+  const gear = gearText(safePose.gear);
+  const gauge = energyGaugeOf(full, safeCar, safePose, { deadband: config.energy.dirDeadbandKw });
+  const model = gauge.kind ? { ...gauge, share: Number.isFinite(gauge.share) ? Number(roundTo(gauge.share, SHARE_STEP).toFixed(4)) : gauge.share } : null;
+  const aero = aeroChipsOf(gauge.aero, config);
+  const fuel = fuelLineOf(full, safeCar, config);
+  const g = gDotOf(safePose, config);
   const shifting = rpm !== null && rpm >= scale.shift;
-  const key = [speeds.map((s) => s.value).join("/"), gear, rpm ?? "", throttle, brake, chips.map((c) => `${c.id}${c.on ? 1 : 0}${c.value || ""}${c.label}`).join(",")].join("|");
-  return { speeds, gear, rpm, share, shiftShare, shifting, throttle, brake, chips, key };
+  const lap = model && model.lap ? model.lap : {};
+  const energyKey = model
+    ? [model.kind, model.share, model.dir, model.clipping ? 1 : 0, model.overtake ? `${model.overtake.armed ? 1 : 0}${model.overtake.active ? 1 : 0}` : "", lap.deploy, lap.harvest, model.boost ? model.boost.level : ""].join(":")
+    : "";
+  const key = [speeds.map((s) => s.value).join("/"), gear, rpm ?? "", throttle, brake, g ? `${g.lat},${g.lon}` : "", aero.map((chip) => chip.state).join(","), energyKey, fuel ? `${fuel.kg ?? ""}:${fuel.lapKg ?? ""}` : ""].join("|");
+  return { speeds, gear, rpm, share, shiftShare, shifting, throttle, brake, g, aero, energy: model, fuel, system: gauge.system, key };
 };
 
 /**
