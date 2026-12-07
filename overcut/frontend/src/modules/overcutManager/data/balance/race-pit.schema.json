@@ -83,7 +83,26 @@
                 "blendRate": { "type": "number", "exclusiveMinimum": 0 },
                 "carryMaxM": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
                 "status": { "enum": ["pending", "measured"] },
-                "source": { "type": "string" }
+                "source": { "type": "string" },
+                "lane": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["approachM", "edgeInsetM", "clearM", "leadInExtraM", "leadInMinM", "leadInMaxM", "boxClearM", "smoothSigmaM", "smoothMaxDevM", "status"],
+                  "properties": {
+                    "$comment": { "type": "string" },
+                    "approachM": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 },
+                    "edgeInsetM": { "type": "number", "minimum": 0, "maximum": 5 },
+                    "clearM": { "type": "number", "minimum": 0, "maximum": 10 },
+                    "leadInExtraM": { "type": "number", "minimum": 0, "maximum": 200 },
+                    "leadInMinM": { "type": "number", "minimum": 0, "maximum": 200 },
+                    "leadInMaxM": { "type": "number", "exclusiveMinimum": 0, "maximum": 300 },
+                    "boxClearM": { "type": "number", "minimum": 0, "maximum": 100 },
+                    "smoothSigmaM": { "type": "number", "minimum": 0, "maximum": 60 },
+                    "smoothMaxDevM": { "type": "number", "minimum": 0, "maximum": 10 },
+                    "status": { "enum": ["pending", "measured"] },
+                    "source": { "type": "string" }
+                  }
+                }
               }
             }
           }

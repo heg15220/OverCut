@@ -224,8 +224,10 @@ export default function DriverCard({
   const dryUsed = new Set((car.compoundsUsed || []).concat(car.compound ? [car.compound] : []).filter((value) => value && value !== "inter" && value !== "wet")).size;
 
   // ---- the state title (§3.2 point 1)
+  // The entry fix (07/12/2026): "in the pit" once the drawn car has left the track's edge (raceClock.laneAt
+  // `pitLeadIn`: the first metres of the drawn lane run alongside it); until then it is still the in-lap.
   const title = stateTitleOf({
-    inPit: Boolean(pose.inPit),
+    inPit: Boolean(pose.inPit) && !pose.pitLeadIn,
     pitPhase: pose.pitPhase ?? null,
     lane: pose.lane ?? null,
     sc: Boolean(neutral && neutral.sc),
@@ -233,7 +235,7 @@ export default function DriverCard({
     battle: car.battle ?? null,
     gapAhead: car.gapAhead,
     gapBehind: car.gapBehind,
-    inLap: Boolean(car.pitRequest) && pitThisLap,
+    inLap: (Boolean(car.pitRequest) && pitThisLap) || Boolean(pose.inPit && pose.pitLeadIn),
   });
   const titleWord = cardWord(title.virtual ? "title.vsc" : `title.${title.key}`);
 

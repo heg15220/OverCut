@@ -20,6 +20,10 @@
 
 import { distanceAtTimeShare, pitLaneAlong, pitPoseAt, pitPoseAtMetres, poseAt, timeShareAtDistance } from "../engine/trackGeometry";
 import { gridSlotOf, positionAt } from "../engine/trackData";
+import pitBalance from "../data/balance/race-pit.json";
+import { pitViewPoseAt } from "../three/pitLanePose";
+
+const LANE_VIEW = pitBalance.pitLane.entryApproach.view.lane;
 
 /**
  * A car's grid slot (RF-SIM-10, RF-3D-03): the engine's (engine/trackData.js gridSlotOf - the boxes painted
@@ -309,19 +313,71 @@ const bracket = (snapshots, tau) => {
 
 /**
  * Pit-lane pose for a car while it is in the lane (HUD-PIT HP-4 §5.2 layer 3; RF-SIM-12, RF-3D-03): at the engine's
- * own metres along the lane (`laneS`, the step race's trail, HP-0) by arc length - the engine's laneGeometry and
+ * own metres along the lane (`laneS`, the step race's trail, HP-0) - the engine's laneGeometry and
  * three/pitCameras.js measure the lane the same way, so the car is drawn at its box, the limiter and the white line
  * where the engine has it. Without `laneS` (older trails), from its road position `d` (lap share) mapped onto the
  * lane's metres as the engine maps them (`lineAt` × length before the line, the rest after it). Null off the lane.
+ *
+ * The entry fix (07/12/2026): the point is on the lane the view draws (three/pitLanePose.js pitViewLaneOf) - the
+ * engine's metres, the extraction's sideways noise smoothed on automatic lanes, and the first and last metres blended
+ * from and onto the track's pit-side edge - so the car turns off the track gradually and stands straight in its box.
+ * `pitLeadIn` is true while the drawn car is still in that first blend, alongside the track's edge (the driver card's
+ * title waits for it, components/DriverCard.js).
  */
 export const laneAt = (circuit, d, laneS = null) => {
   const pit = circuit.pit;
-  if (Number.isFinite(laneS)) return pitPoseAtMetres(circuit, laneS);
-  const along = pitLaneAlong(circuit);
-  const total = along[along.length - 1];
-  if (d >= pit.entry) return pitPoseAtMetres(circuit, ((d - pit.entry) / Math.max(1e-6, 1 - pit.entry)) * pit.lineAt * total);
-  if (d <= pit.exit) return pitPoseAtMetres(circuit, (pit.lineAt + (d / Math.max(1e-6, pit.exit)) * (1 - pit.lineAt)) * total);
-  return null;
+  let metres = Number.isFinite(laneS) ? laneS : null;
+  if (metres === null) {
+    const along = pitLaneAlong(circuit);
+    const total = along[along.length - 1];
+    if (d >= pit.entry) metres = ((d - pit.entry) / Math.max(1e-6, 1 - pit.entry)) * pit.lineAt * total;
+    else if (d <= pit.exit) metres = (pit.lineAt + (d / Math.max(1e-6, pit.exit)) * (1 - pit.lineAt)) * total;
+    else return null;
+  }
+  const view = pitViewPoseAt(circuit, metres);
+  if (!view) return pitPoseAtMetres(circuit, metres);
+  const { leadIn, leadOut, ...pose } = view;
+  return { ...pose, pitLeadIn: leadIn };
+};
+
+/**
+ * Does the view know this car stops at the end of this lap (the entry fix, 07/12/2026)? The player's call
+ * (`pitRequest`: the engine takes it at the next entry, race.js pitDecision), a puncture, or a stop the plan has for
+ * this lap (`plan.stops` holds the lap whose end the car stops at; `lapsDone` + 1 is the lap under way). Only the
+ * picture uses it - a car that does not stop after all goes back to its line after the entry.
+ */
+export const pitBoundOf = (car, lapsDone) => {
+  if (!car) return false;
+  if (car.pitRequest || car.puncture) return true;
+  const stops = car.plan && Array.isArray(car.plan.stops) ? car.plan.stops : null;
+  return Boolean(stops && stops.includes(lapsDone + 1));
+};
+
+/**
+ * The approach (07/12/2026; three/pitLanePose.js approachOffsetOf): for a car that stops this lap, within the last
+ * `approachM` metres before the lane leaves the track, how far it still has to go and the edge the drawn lane starts
+ * on (from the axis). Null otherwise.
+ */
+export const pitApproachOf = (circuit, d, car, lapsDone, config = LANE_VIEW) => {
+  const pit = circuit.pit;
+  if (!pit || !pitBoundOf(car, lapsDone)) return null;
+  const toEntryM = frac(pit.entry - d) * circuit.length;
+  if (!(toEntryM > 0) || toEntryM > config.approachM) return null;
+  const edge = laneEdgeOf(circuit);
+  if (edge === null) return null;
+  return { toEntryM, approachM: config.approachM, edge };
+};
+
+const laneEdgeCache = new WeakMap();
+/** The drawn lane's starting edge (signed metres from the axis: three/pitLanePose.js pitViewLaneOf `edgeIn`). */
+const laneEdgeOf = (circuit) => {
+  if (laneEdgeCache.has(circuit)) return laneEdgeCache.get(circuit);
+  const start = pitViewPoseAt(circuit, 0);
+  // Measured against the axis at the entry as the road pose is built (poseAt; the racing line adds its own offset).
+  const at = poseAt(circuit, circuit.pit.entry);
+  const edge = start ? (start.x - at.x) * -Math.sin(at.heading) + (start.y - at.y) * Math.cos(at.heading) : null;
+  laneEdgeCache.set(circuit, edge);
+  return edge;
 };
 
 /**
@@ -467,9 +523,27 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
   // Never ahead of a line crossing the view has not reached yet.
   if (progress > done + 1) progress = done + 0.9999;
   const gridLat = slot.lat;
-  const lat = fromGrid ? gridLat + (b.l[index] - gridLat) * f : a.l[index] + (b.l[index] - a.l[index]) * f;
-  const d = frac(progress);
-  const inPit = (f < 0.5 ? a.pit[index] : b.pit[index]) === 1;
+  let lat = fromGrid ? gridLat + (b.l[index] - gridLat) * f : a.l[index] + (b.l[index] - a.l[index]) * f;
+  let d = frac(progress);
+  let inPit = (f < 0.5 ? a.pit[index] : b.pit[index]) === 1;
+  // The entry fix (07/12/2026): across the step in which the car leaves the track for the lane (or comes back), one
+  // coordinate in metres from the lane's start - negative on the road before it, beyond the lane's length on the road
+  // after it - eased between the two snapshots, so the drawn car crosses the lane's end where and when it really does
+  // (and `inPit` turns on there, not at the nearer snapshot: the card's title follows the picture).
+  const across = laneCrossingAt(circuit, a, b, f, index);
+  let laneMetres = null;
+  if (across) {
+    if (across.inLane) {
+      inPit = true;
+      laneMetres = across.metres;
+    } else {
+      inPit = false;
+      progress = across.progress;
+      d = frac(progress);
+      // The road snapshot's own lateral (the lane snapshot's is not a place on the road).
+      lat = a.pit[index] === 1 ? b.l[index] : a.l[index];
+    }
+  }
   // WP9: the engine's own speed (m/s), pit-lane phase and stop stage, error being paid (older trails lack them).
   const v = a.v && b.v ? a.v[index] + (b.v[index] - a.v[index]) * f : undefined;
   const near = f < 0.5 ? a : b;
@@ -483,10 +557,85 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
     // same list for the sound (three/audio/ambience.js reads `pose.pitEvents`) and the pit-crew view.
     sim.stopPlan = car.stopPlan || null;
     sim.pitEvents = car.stopPlan ? car.stopPlan.events : null;
+    if (laneMetres !== null) sim.laneS = laneMetres;
+    else if (a !== b && a.laneS && a.laneS[index] === 0 && b.laneS && Number.isFinite(b.laneS[index]) && a.pit[index] === 1) {
+      // The step after the engine's first snapshot in the lane: from the view's estimate of where it really was.
+      const before = snapshotBefore(mirror.snapshots, a);
+      if (before && before.pit && before.pit[index] === 0) {
+        const toEntry = frac(circuit.pit.entry - frac(before.p[index])) * circuit.length;
+        const from = toEntry <= circuit.length / 2 ? firstLaneMetres(before, a, index, toEntry) : 0;
+        sim.laneS = from + (b.laneS[index] / 10 - from) * f;
+      }
+    }
     const lane = laneAt(circuit, d, sim.laneS);
     if (lane) return { ...lane, progress, laps: done, inPit: true, lateral: 0, ...sim };
   }
+  // The entry fix (07/12/2026): a car that stops this lap opens to the pit side before the lane leaves the track.
+  const approach = pitApproachOf(circuit, d, car, done);
+  if (approach) sim.pitApproach = approach;
+  if (across) sim.laneS = null;
   return { ...lateral(poseAt(circuit, d), lat), progress, laps: done, lateral: lat, duel: b.duel[index], ...sim };
+};
+
+/**
+ * The engine's first snapshot in the lane says `laneS` 0 (pitLane.js: the car is put at the lane's start in the step it
+ * crosses the entry and only driven from the next one, its clock counted from the crossing), though by then it has
+ * been in the lane since the crossing. Drawn at 0 the car stood still and then caught up at half again its speed. The
+ * view's estimate instead: the crossing when the road snapshot `before` would reach the entry at its speed, then the
+ * lane snapshot's speed since. Picture only (the stopwatch and the engine are untouched).
+ */
+const firstLaneMetres = (before, first, index, toEntry) => {
+  const vRoad = before.v ? Math.max(1, before.v[index]) : null;
+  const vLane = first.v ? Math.max(0, first.v[index]) : null;
+  if (vRoad === null || vLane === null) return 0;
+  const entered = Math.min(first.clock, before.clock + toEntry / vRoad);
+  return Math.max(0, (first.clock - entered) * vLane);
+};
+
+/** The snapshot before `shot` in the trail (by clock), or null. */
+const snapshotBefore = (snapshots, shot) => {
+  let lo = 0;
+  let hi = snapshots.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (snapshots[mid].clock < shot.clock) lo = mid;
+    else hi = mid - 1;
+  }
+  return snapshots[lo] && snapshots[lo].clock < shot.clock ? snapshots[lo] : null;
+};
+
+/**
+ * The step across a lane's end (the entry fix, 07/12/2026): one of the two snapshots on the road, the other in the
+ * lane with its `laneS`. Metres from the lane's start for both - the road snapshot's distance to the entry along the
+ * lap (negative), or past the exit (beyond the lane's length) - interpolated at `f`. Returns { inLane, metres } in the
+ * lane, { inLane: false, progress } on the road (laps, fractional), null when the step does not cross an end or the
+ * trail lacks `laneS` (older trails keep the nearer snapshot).
+ */
+const laneCrossingAt = (circuit, a, b, f, index) => {
+  const pit = circuit.pit;
+  if (!pit || !a.pit || !b.pit || a === b) return null;
+  const pa = a.pit[index] === 1;
+  const pb = b.pit[index] === 1;
+  if (pa === pb) return null;
+  const inner = pb ? b : a;
+  const metresIn = inner.laneS && Number.isFinite(inner.laneS[index]) ? inner.laneS[index] / 10 : null;
+  if (metresIn === null) return null;
+  const length = circuit.length;
+  const along = pitLaneAlong(circuit);
+  const total = along[along.length - 1];
+  if (pb) {
+    // Into the lane: the road snapshot `toEntry` metres before the entry.
+    const toEntry = frac(pit.entry - frac(a.p[index])) * length;
+    if (toEntry > length / 2) return null;
+    const into = metresIn === 0 ? firstLaneMetres(a, b, index, toEntry) : metresIn;
+    const m = -toEntry + (into + toEntry) * f;
+    return m >= 0 ? { inLane: true, metres: m } : { inLane: false, progress: a.p[index] + (m + toEntry) / length };
+  }
+  // Out of it: the road snapshot `past` metres beyond the exit.
+  const past = frac(frac(b.p[index]) - pit.exit) * length;
+  if (past > length / 2) return null;
+  const m = metresIn + (total + past - metresIn) * f;
+  return m <= total ? { inLane: true, metres: m } : { inLane: false, progress: b.p[index] - (total + past - m) / length };
 };
 
 /** Safety-car spells of a live step race, as race-clock windows (`red` for a red-flag neutralisation). */
