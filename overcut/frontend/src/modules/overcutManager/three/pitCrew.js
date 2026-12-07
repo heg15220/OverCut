@@ -68,7 +68,7 @@ const stageNamed = (plan, name) => {
  * jacks only when it lifts the car, the lollipop only in lollipop years) plus the refuelling crew when
  * rules.refuelling. `side` is -1 / +1 for a mirrored post (left / right), 0 for one on the centre line.
  */
-export const crewRolesFor = ({ year, rules = null, plan = null, team = null }) => {
+export const crewRolesFor = ({ year, rules = null, plan = null, team = null, garageSide = 1 }) => {
   const era = crewEraFor(year);
   const regs = rules || rulesFor(year);
   const tyres = !plan || plan.tyres !== false;
@@ -88,7 +88,9 @@ export const crewRolesFor = ({ year, rules = null, plan = null, team = null }) =
   // HP-5 §6.2: the refuelling crew follows the rules of the year (refuelRig.requires = "rules.refuelling"), never a
   // range of years written here.
   if (regs.refuelling) {
-    const side = CREW.refuelRig.side === "l" ? -1 : 1;
+    // HP-5 (07/12/2026): side "garage" = the garage side of the lane (the rig and its hose come from the garage, never
+    // out into the fast lane), or a fixed "l" / "r".
+    const side = CREW.refuelRig.side === "garage" ? (garageSide < 0 ? -1 : 1) : CREW.refuelRig.side === "l" ? -1 : 1;
     CREW.refuelRig.roles.forEach((role) => add(role, CREW.refuelRig.positions, side));
   }
   return posts;
@@ -188,7 +190,7 @@ export const crewLayoutFor = (plan, ctx = {}) => {
   const rules = ctx.rules || rulesFor(year);
   const geometry = { ...CREW.defaultGeometry, ...(ctx.geometry || {}) };
   const corners = cornersOf(plan);
-  const posts = crewRolesFor({ year, rules, plan, team: ctx.team || null });
+  const posts = crewRolesFor({ year, rules, plan, team: ctx.team || null, garageSide: ctx.garageSide ?? 1 });
   const members = posts.map((post) => {
     const spot = placeOf(post.place, post, geometry);
     const tool = CREW.tools[post.kind] || null;

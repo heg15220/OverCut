@@ -185,6 +185,93 @@ export const pitViewPoseAt = (circuit, metres, lane = pitViewLaneOf(circuit)) =>
   return { x, y, heading, leadIn: m < lane.leadInM, leadOut: m > lane.total - lane.leadOutM };
 };
 
+// ------------------------------------------------------------------ fast lane and working lane
+
+const WORKING = VIEW.workingLane;
+const STOP_PHASES = new Set(["BOX_APPROACH", "QUEUE", "STATIONARY", "RELEASE"]);
+
+/**
+ * HUD-PIT HP-4/HP-5, the working lane (07/12/2026; RF-SIM-12, RF-3D-03, RF-3D-04, RNF-07): a real pit lane has two
+ * lanes - the FAST lane, where cars drive at the limiter, and the WORKING lane next to the garages, where the crews
+ * wait in their boxes. The engine has one line (its metres along circuit.pit.path, the centre of the lane's asphalt on
+ * every reviewed mesh lane); the view draws a car on the fast lane, `fast` metres from that line towards the track,
+ * and only the car stopping at its box moves over to the working lane, `work` metres towards the garages, in the
+ * last `shiftInM` before it and back over `shiftOutM` after it. Widths: race-pit.json
+ * pitLane.entryApproach.view.workingLane (the lane's measured asphalt width per circuit, extract_pitlane.py widthM,
+ * capped at maxLaneWidthM: the wider measures take in the garage apron). Signs: + = the garage side (circuit.pit.side).
+ * Returns { fast, work, side, width }. Pure.
+ */
+export const workingLaneOf = (circuit, config = WORKING) => {
+  const pit = circuit && circuit.pit;
+  const side = pit && pit.side < 0 ? -1 : 1;
+  const id = circuit && (circuit.splineId || circuit.layoutId);
+  const own = config.byCircuit && id ? config.byCircuit[id] : null;
+  const measured = own && Number.isFinite(own.widthM) ? own.widthM : config.laneWidthM;
+  const width = Math.max(config.minLaneWidthM, Math.min(config.maxLaneWidthM, measured));
+  return { fast: config.fastShare * width, work: config.workShare * width, side, width };
+};
+
+/**
+ * The engine's box of `car` in metres along the lane: race.js boxSlot spread over laneGeometry's measured garages
+ * (stepRace.js laneSetup: slotFrom + (slotTo − slotFrom) × boxSlot), the middle garage without one. Null off a lane.
+ */
+export const pitBoxMetresOf = (circuit, car) => {
+  if (!circuit || !Array.isArray(circuit.points) || !circuit.pit || !Array.isArray(circuit.pit.path) || circuit.pit.path.length < 2) return null;
+  const geo = laneGeometry(circuit);
+  if (!geo || !Number.isFinite(geo.slotFrom)) return null;
+  const share = car && Number.isFinite(car.boxSlot) ? Math.min(1, Math.max(0, car.boxSlot)) : 0.5;
+  return geo.slotFrom + (geo.slotTo - geo.slotFrom) * share;
+};
+
+/**
+ * The sideways offset (m, + right of travel) of a car `metres` along the lane: towards the track on the fast lane
+ * (eased in over `fastRampM` from the lane's start and out before its end, so the car leaves and rejoins the road
+ * where the lane does), over to the working lane for the car `stopping` at its box `boxM` - reached `queueOffsetM`
+ * short of the box, where a team's second car waits, and kept while it stands there - and back after it.
+ * `total` = the lane's length. Pure (RNF-05: the same metres give the same picture).
+ */
+export const pitLaneSideOffset = ({ circuit, metres, total, boxM = null, stopping = false, config = WORKING, queueOffsetM = pitBalance.pitLane.queueOffsetMetres }) => {
+  if (!Number.isFinite(metres)) return 0;
+  const lanes = workingLaneOf(circuit, config);
+  const end = Number.isFinite(total) ? total : Infinity;
+  // The ramps onto and off the fast lane never reach the garages (a car passing the first or last box would drift
+  // towards its crew): they end shiftOutM short of the first box and start shiftOutM after the last one.
+  let rampIn = config.fastRampM;
+  let rampOut = config.fastRampM;
+  const geo = circuit && Array.isArray(circuit.points) && circuit.pit && Array.isArray(circuit.pit.path) && circuit.pit.path.length > 1 ? laneGeometry(circuit) : null;
+  if (geo && Number.isFinite(geo.slotFrom)) {
+    rampIn = Math.max(config.minRampM, Math.min(rampIn, geo.slotFrom - config.shiftOutM));
+    if (Number.isFinite(end)) rampOut = Math.max(config.minRampM, Math.min(rampOut, end - geo.slotTo - config.shiftOutM));
+  }
+  const ramp = config.fastRampM > 0 ? smoothstep(metres / rampIn) * smoothstep((end - metres) / rampOut) : 1;
+  let toWork = 0;
+  if (stopping && Number.isFinite(boxM)) {
+    const reach = boxM - queueOffsetM;
+    if (metres <= reach) toWork = config.shiftInM > 0 ? smoothstep((metres - (reach - config.shiftInM)) / config.shiftInM) : 1;
+    else if (metres <= boxM) toWork = 1;
+    else toWork = config.shiftOutM > 0 ? 1 - smoothstep((metres - boxM) / config.shiftOutM) : 0;
+  }
+  const fast = -lanes.side * lanes.fast * ramp;
+  return fast + (lanes.side * lanes.work - fast) * toWork;
+};
+
+/** Whether a pose in the lane is a car that stops at its box this pass (its plan, or a stopping phase of the engine). */
+export const stopsThisPass = (pose) => Boolean(pose && (pose.stopPlan || pose.stopped || STOP_PHASES.has(pose.pitPhase)));
+
+/**
+ * Where `car`'s crew waits and its car stops: the box on the working lane - the drawn lane at the engine's box metres,
+ * moved `work` towards the garages - with the lane's heading. { x, y, heading, metres } or null without a lane.
+ */
+export const pitBoxPoseOf = (circuit, car) => {
+  const metres = pitBoxMetresOf(circuit, car);
+  if (metres === null) return null;
+  const at = pitViewPoseAt(circuit, metres);
+  if (!at) return null;
+  const lanes = workingLaneOf(circuit);
+  const off = lanes.side * lanes.work;
+  return { x: at.x - Math.sin(at.heading) * off, y: at.y + Math.cos(at.heading) * off, heading: at.heading, metres };
+};
+
 /** The frame's seconds from Race3D's blend `1 − e^(−blendRate·dt)` (null when the blend is total). */
 export const frameDtOf = (blend, rate = VIEW.blendRate) => {
   if (!(blend < 1)) return null;

@@ -31,6 +31,7 @@ import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js
 import { own } from "./fx/strays";
 import { boxPointOf, etaToBox } from "../components/director/pitSequence";
 import { pitPoseAtMetres } from "../engine/trackGeometry";
+import { pitBoxPoseOf } from "./pitLanePose";
 import broadcast from "../data/balance/broadcast.json";
 import pitBalance from "../data/balance/race-pit.json";
 import CREW_ASSETS from "../data/pit-crew-assets.json";
@@ -128,13 +129,35 @@ const loadCrewAssets = (manifest, renderer, load) => {
 
 // ------------------------------------------------------------------ the car: lift, wheels, compound
 
-/** The car's geometry for the crew posts (car frame): axles, half track and wheel radius from its wheels. */
+/**
+ * The car's geometry for the crew posts (car frame): axles, half track and wheel radius.
+ *
+ * A GLB car (three/assets/assetCar.js) measures them in its manifest (`userData.asset.metrics`: wheelbase, front and
+ * rear track, wheel radii; the GLB is centred on the middle of the wheelbase) - its `userData.wheels` are angle
+ * proxies at the origin, not wheels: before 07/12/2026 the crew of every GLB car was laid out round a car with no
+ * wheelbase and no track, so the wheel men stood beside the cockpit, inside the car and in the onboard camera
+ * (Albert Park 2012, Ferrari). The procedural car's wheel pivots are its wheels. A geometry with no wheelbase or no
+ * track falls back to the spec's axles and pit-crew.json defaultGeometry.
+ */
 const carGeometryOf = (object) => {
-  const wheels = object?.userData?.wheels;
-  if (!Array.isArray(wheels) || wheels.length < 4) {
-    const spec = object?.userData?.spec;
-    return spec && Number.isFinite(spec.front) && Number.isFinite(spec.rear) ? { frontX: spec.front, rearX: spec.rear } : {};
+  const metrics = object?.userData?.asset?.metrics;
+  if (metrics && Number.isFinite(metrics.wheelbaseM) && metrics.wheelbaseM > 1) {
+    const half = metrics.wheelbaseM / 2;
+    const tracks = [metrics.trackFrontM, metrics.trackRearM].filter(Number.isFinite);
+    const radii = Object.values(metrics.wheelRadiusM || {}).filter(Number.isFinite);
+    return {
+      frontX: half,
+      rearX: -half,
+      trackHalf: tracks.length ? Math.max(...tracks) / 2 : PIT_CREW.defaultGeometry.trackHalf,
+      wheelRadius: radii.length ? Math.max(...radii) : PIT_CREW.defaultGeometry.wheelRadius,
+    };
   }
+  const wheels = object?.userData?.wheels;
+  const fromSpec = () => {
+    const spec = object?.userData?.spec;
+    return spec && Number.isFinite(spec.front) && Number.isFinite(spec.rear) && spec.front - spec.rear > 1 ? { frontX: spec.front, rearX: spec.rear } : {};
+  };
+  if (!Array.isArray(wheels) || wheels.length < 4) return fromSpec();
   let front = -Infinity;
   let rear = Infinity;
   let half = 0;
@@ -146,8 +169,10 @@ const carGeometryOf = (object) => {
     half = Math.max(half, Math.abs(p.z));
     radius = Math.max(radius, w.radius || 0);
   });
+  if (!(front - rear > 1) || !(half > 0.3)) return fromSpec();
   return { frontX: front, rearX: rear, trackHalf: half, wheelRadius: radius || PIT_CREW.defaultGeometry.wheelRadius };
 };
+export { carGeometryOf };
 
 /** The wheels the view can move, by corner: [{ wheel, node, axis, sign, rest }] (procedural pivots or GLB nodes). */
 const movableWheelsOf = (object) => {
@@ -177,6 +202,25 @@ const movableWheelsOf = (object) => {
     out.push({ wheel, node: w.pivot, axis: "z", sign: Math.sign(p.z) || 1, rest: p.z, unit: 1 });
   });
   return out;
+};
+
+/** The garage side of the lane in the car frame (+1 = +z, the right of travel): circuit.pit.side, right without one. */
+const garageSideOf = (circuit) => (circuit && circuit.pit && circuit.pit.side < 0 ? -1 : 1);
+
+/**
+ * The crew walking back to the garage after the release (`k` = 0..1 of the way, from the car's distance from its
+ * box): every man moved towards the garage side by retreat.walkM × ease(k), the old wheels in their hands with them.
+ */
+export const retreatInto = (state, k, garageSide) => {
+  const t = Math.max(0, Math.min(1, k));
+  const shift = PIT_CREW.retreat.walkM * t * t * (3 - 2 * t) * garageSide;
+  if (!shift) return state;
+  for (let i = 0; i < state.members.length; i += 1) state.members[i].z += shift;
+  for (let w = 0; w < WHEELS.length; w += 1) {
+    const slot = state.wheels[WHEELS[w]];
+    if (slot && slot.old.visible) slot.old.out += (WHEELS[w][1] === "l" ? -1 : 1) * shift;
+  }
+  return state;
 };
 
 const createRecord = (scene) => {
@@ -461,7 +505,11 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
    * same rule the director uses (pitSequence boxPointOf) - with the lane's heading there. Without the circuit or the
    * lane metres (older trails), pitSequence's straight-line estimate. Once per stop (RNF-02).
    */
-  const waitingPointOf = (pose, circuit) => {
+  const waitingPointOf = (pose, circuit, car) => {
+    // HP-4/HP-5 (07/12/2026): the team's box on the working lane by the garages (the engine's box metres, moved off
+    // the fast lane: three/pitLanePose.js pitBoxPoseOf), where its car will stop - never on the line cars drive along.
+    const own = circuit && car ? pitBoxPoseOf(circuit, car) : null;
+    if (own) return own;
     if (circuit && circuit.pit && Array.isArray(circuit.pit.path) && circuit.pit.path.length > 1 && Number.isFinite(pose.laneS) && Number.isFinite(pose.v) && BOX_DECEL > 0) {
       return pitPoseAtMetres(circuit, pose.laneS + (Math.max(0, pose.v) * Math.max(0, pose.v)) / (2 * BOX_DECEL));
     }
@@ -499,7 +547,7 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
     }
     // Where the box is: the waiting point on the lane, then the car's own spot once it stopped, held until the crew goes.
     if (!record.active) {
-      const at = early ? null : waiting ? waitingPointOf(pose, circuit) : null;
+      const at = early ? null : waiting ? waitingPointOf(pose, circuit, car) : null;
       record.anchor.x = early ? box.x : at ? at.x : x;
       record.anchor.z = early ? box.z : at ? at.y : z;
       record.anchor.heading = early ? box.heading : at ? at.heading : pose.heading;
@@ -551,7 +599,7 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
     // A new stop (or the first frame): resolve it once (RNF-02) with this car's geometry.
     if (plan !== record.plan) {
       record.plan = plan;
-      record.layout = crewLayoutFor(plan, { year, team: car.teamRef || car.teamId || null, geometry: carGeometryOf(object) });
+      record.layout = crewLayoutFor(plan, { year, team: car.teamRef || car.teamId || null, geometry: carGeometryOf(object), garageSide: garageSideOf(circuit) });
       record.state = crewStateFor(record.layout);
       record.built = null;
     }
@@ -562,6 +610,10 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
     }
     if (record.built !== record.tier) build(record, car);
     crewPoseInto(record.state, record.layout, stopT);
+    // HP-5 (07/12/2026): once the car is released the crew goes back to the garage - walking towards it
+    // (pit-crew.json retreat.walkM) as the car pulls away, gone when it is lod.lingerM off - instead of standing in
+    // the lane with the old wheels. A function of the car's drawn distance from its box (RNF-05).
+    if (lingering) retreatInto(record.state, Math.hypot(x - record.anchor.x, z - record.anchor.z) / Math.max(1e-6, LOD.lingerM), garageSideOf(circuit));
     paint(record, record.state);
     applyCar(record, object, record.state, stopped && Number.isFinite(stopT));
     syncCompound(entry, object, car, pose, record);

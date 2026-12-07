@@ -46,20 +46,20 @@
         },
         "jackRear": {
           "anchor": "rear",
-          "dx": -1.35,
+          "dx": -1.5,
           "dz": 0,
           "yawDeg": 0
         },
         "gunner": {
           "anchor": "wheel",
           "dx": 0,
-          "dz": 0.5,
+          "dz": 0.85,
           "yawDeg": -90
         },
         "wheelChanger": {
           "anchor": "wheel",
           "dx": 0.55,
-          "dz": 0.75,
+          "dz": 0.9,
           "yawDeg": -110
         },
         "release": {
@@ -123,31 +123,31 @@
         "gunner": {
           "anchor": "wheel",
           "dx": 0,
-          "dz": 0.5,
+          "dz": 0.85,
           "yawDeg": -90
         },
         "wheelOff": {
           "anchor": "wheel",
           "dx": -0.7,
-          "dz": 0.5,
+          "dz": 0.8,
           "yawDeg": -60
         },
         "wheelOn": {
           "anchor": "wheel",
           "dx": 0.7,
-          "dz": 0.6,
+          "dz": 0.85,
           "yawDeg": -120
         },
         "stabiliser": {
           "anchor": "side",
-          "dx": -0.35,
-          "dz": 0.45,
+          "dx": 0.0,
+          "dz": 0.95,
           "yawDeg": -90
         },
         "frontWing": {
           "anchor": "front",
           "dx": 1.2,
-          "dz": 0.8,
+          "dz": 1.5,
           "yawDeg": 180
         },
         "release": {
@@ -162,8 +162,8 @@
   "refuelRig": {
     "requires": "rules.refuelling",
     "status": "measured",
-    "note": "Contrato (§6.4): el equipo de repostaje aparece exactamente cuando rules.refuelling es verdadero para el año (rulesFor). Lado de la boca de llenado y puestos: pending (NV, cambiaba por coche).",
-    "side": "l",
+    "note": "Contrato (§6.4): el equipo de repostaje aparece exactamente cuando rules.refuelling es verdadero para el año (rulesFor). side \"garage\" (07/12/2026): el equipo de repostaje (boquilla, manguera y extintor) va del lado de los garajes (el surtidor está en el garaje y la manguera no cruza al carril rápido; con \"l\" el extintor quedaba 2,9 m hacia el carril rápido). refuelNozzle se movió hacia atrás (dx -0,15) y fuera (dz 0,75): con dx 0,15 y dz 0,45 sus manos entraban en el monocasco junto a la cámara a bordo. Lado real de la boca de llenado por coche: pending (NV).",
+    "side": "garage",
     "roles": [
       {
         "kind": "refuelNozzle"
@@ -178,8 +178,8 @@
     "positions": {
       "refuelNozzle": {
         "anchor": "side",
-        "dx": 0.15,
-        "dz": 0.45,
+        "dx": -0.15,
+        "dz": 0.75,
         "yawDeg": -90
       },
       "refuelHose": {
@@ -247,8 +247,24 @@
     "spare": [0.55, 0.6],
     "jackClear": [0.3, 1.4],
     "wingClear": [0.2, 0.9],
-    "stow": [-1.1, 1.5],
-    "note": "Desplazamientos [dx, dz] (marco del coche; con espejo en los puestos con lado) que nombran los keyframes. `pull` no está aquí: es [0, wheelSwap.wheelPullM]."
+    "stow": [-0.4, 0.5],
+    "jackWait": [-0.2, 1.4],
+    "note": "Desplazamientos [dx, dz] (marco del coche; con espejo en los puestos con lado) que nombran los keyframes. `pull` no está aquí: es [0, wheelSwap.wheelPullM]. jackWait (07/12/2026): el gato trasero espera a un lado de su puesto (detrás del coche, en el eje) hasta que el coche para: si no, el coche que llega por el carril de trabajo le pasaba por encima. stow pasa de [-1,1, 1,5] a [-0,4, 0,5]: con 1,5 m hacia fuera el que se lleva la rueda vieja del lado del carril rápido se metía en él (Interlagos, calle de 9 m, curva)."
+  },
+  "retreat": {
+    "walkM": 4.0,
+    "status": "pending",
+    "note": "HUD-PIT HP-5 (07/12/2026; queja del usuario: tras la parada el equipo se quedaba con las ruedas en medio del carril): tras la suelta el equipo vuelve hacia el garaje (three/pitCrewRig.js retreatInto): cada mecánico se mueve walkM hacia el lado de los garajes a medida que el coche se aleja de su box y desaparece cuando está a lod.lingerM. Función de la distancia dibujada del coche a su box (RNF-05)."
+  },
+  "clearance": {
+    "bodyRadiusM": 0.12,
+    "handRadiusM": 0.05,
+    "coreInsetM": 0.2,
+    "cameraClearM": 0.6,
+    "figureRadiusM": 0.3,
+    "laneMarginM": 0.5,
+    "status": "pending",
+    "note": "HUD-PIT HP-5 (07/12/2026; queja del usuario: mecánicos dentro del coche y de la cámara a bordo). Lo comprueba pitCrew.test.js con la cinemática directa de cada pose sobre el esqueleto nominal de tools/assets/pit_crew_poses.py, por era (1976-2026) y con la huella del coche procedural de esa era: ningún punto del cuerpo (tronco, cabeza, piernas; radio bodyRadiusM) dentro de la caja del coche (alas y ruedas incluidas), ninguna mano o antebrazo (radio handRadiusM) dentro del monocasco (entre ejes, a menos de vía/2 − coreInsetM del eje del coche) y nada a menos de cameraClearM de una cámara a bordo anclada a la cabeza (cameras.json). laneMarginM: hueco mínimo entre un coche que pasa por el carril rápido (caja de su era) y la figura más cercana de una parada en el carril de trabajo (figura = círculo de figureRadiusM; race-pit.json pitLane.entryApproach.view.workingLane)."
   },
   "transitionSec": 0.22,
   "keyframes": {
@@ -389,7 +405,8 @@
       {
         "stage": "stop",
         "at": 0,
-        "pose": "wait"
+        "pose": "wait",
+        "offset": "jackWait"
       },
       {
         "stage": "jackUp",

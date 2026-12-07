@@ -14,7 +14,8 @@ import { rulesFor } from "../engine/rules";
 import { planStop, stopEvents, WHEELS } from "../engine/sim/pitStop";
 import { createStream } from "../../overcutTrayectoria/engine/rng";
 import { crewEraFor, crewEventsOf, crewLayoutFor, crewPoseAt, crewPoseInto, crewRolesFor, crewStateFor, genericStopPlan, releaseModeFor } from "./pitCrew";
-import { createPitCrewRig } from "./pitCrewRig";
+import { carGeometryOf, createPitCrewRig, retreatInto } from "./pitCrewRig";
+import CAMERAS from "../data/balance/cameras.json";
 import { buildCar } from "./carModel";
 import { stopPlanOf } from "../engine/sim/stepRace";
 
@@ -468,5 +469,130 @@ describe("pitCrewRig: capsule fallback, procedural car (§6.5 test 5)", () => {
       maxLift = Math.max(maxLift, object.position.y - restY);
     }
     expect(maxLift).toBeGreaterThan(0);
+  });
+});
+
+/**
+ * HUD-PIT HP-5, the user's complaint of 07/12/2026 (Albert Park 2012, Ferrari, onboard "Cabina alta": the screen went
+ * red with mechanics inside the car and in the camera). RF-SIM-12, RF-STF-07, RF-3D-04, RNF-07; SRS §6 (by era).
+ * Every pose of every post, by forward kinematics on the nominal skeleton of tools/assets/pit_crew_poses.py
+ * (NOMINAL_JOINTS: the figure the build measures is the same 1,78 m adult), against the car of each era.
+ */
+describe("no mechanic inside the car or the onboard camera (07/12/2026)", () => {
+  const JOINTS = {
+    root: [0, 0, 0], pelvis: [0, 0.98, 0], spine: [0, 1.08, 0], chest: [0, 1.3, 0], head: [0, 1.5, 0],
+    "upperArm.L": [-0.19, 1.43, 0], "upperArm.R": [0.19, 1.43, 0], "foreArm.L": [-0.22, 1.13, 0], "foreArm.R": [0.22, 1.13, 0],
+    "hand.L": [-0.24, 0.86, 0], "hand.R": [0.24, 0.86, 0], "thigh.L": [-0.1, 0.93, 0], "thigh.R": [0.1, 0.93, 0], "shin.L": [-0.1, 0.5, 0], "shin.R": [0.1, 0.5, 0],
+  };
+  const TAILS = { head: [0, 1.78, 0], "hand.L": [-0.25, 0.68, 0], "hand.R": [0.25, 0.68, 0], "shin.L": [-0.1, 0.08, 0], "shin.R": [0.1, 0.08, 0] };
+  const PARENT = { root: null, pelvis: "root", spine: "pelvis", chest: "spine", head: "chest", "upperArm.L": "chest", "upperArm.R": "chest", "foreArm.L": "upperArm.L", "foreArm.R": "upperArm.R", "hand.L": "foreArm.L", "hand.R": "foreArm.R", "thigh.L": "pelvis", "thigh.R": "pelvis", "shin.L": "thigh.L", "shin.R": "thigh.R" };
+  const C = CREW.clearance;
+  const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
+  /** Bone heads and tails of `pose` (figure frame: X right, Y up, Z back), root at the origin. */
+  const pointsOf = (pose) => {
+    const world = {};
+    const head = {};
+    const out = [];
+    BONES.forEach((bone) => {
+      const q = new THREE.Quaternion().fromArray((pose && pose.bones[bone]) || [0, 0, 0, 1]);
+      const parent = PARENT[bone];
+      if (!parent) {
+        world[bone] = q;
+        head[bone] = v3(JOINTS[bone]);
+      } else {
+        head[bone] = head[parent].clone().add(v3(JOINTS[bone]).sub(v3(JOINTS[parent])).applyQuaternion(world[parent]));
+        world[bone] = world[parent].clone().multiply(q);
+      }
+      out.push({ bone, p: head[bone] });
+      if (TAILS[bone]) out.push({ bone, p: head[bone].clone().add(v3(TAILS[bone]).sub(v3(JOINTS[bone])).applyQuaternion(world[bone])) });
+    });
+    return out;
+  };
+  /** Signed distance (xz) from a point to an axis-aligned box [x0, x1] × [-half, half] (negative inside). */
+  const outside = (x, z, x0, x1, half) => {
+    const dx = Math.max(x0 - x, x - x1);
+    const dz = Math.abs(z) - half;
+    return dx > 0 || dz > 0 ? Math.hypot(Math.max(dx, 0), Math.max(dz, 0)) : Math.max(dx, dz);
+  };
+  let getContext;
+  beforeEach(() => {
+    getContext = jest.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(() =>
+      new Proxy({}, { get: (target, key) => (key in target ? target[key] : () => ({ addColorStop: () => {} })), set: (target, key, value) => { target[key] = value; return true; } }),
+    );
+  });
+  afterEach(() => getContext.mockRestore());
+
+  it("keeps every body, hand and the onboard cameras clear at every instant of the stop, 1976-2026 (era footprint)", () => {
+    const cameraList = CAMERAS.onboard.filter((c) => c.mount.anchor === "head");
+    [1976, 1988, 1995, 2005, 2009, 2012, 2017, 2024, 2026].forEach((year) => {
+      const object = buildCar({ year, shadows: false });
+      const ws = object.userData.wheels.map((w) => w.pivot.position);
+      const geometry = { frontX: Math.max(...ws.map((p) => p.x)), rearX: Math.min(...ws.map((p) => p.x)), trackHalf: Math.max(...ws.map((p) => Math.abs(p.z))), wheelRadius: Math.max(...object.userData.wheels.map((w) => w.radius)) };
+      const body = new THREE.Box3().setFromObject(object);
+      const head = object.userData.spec.head || [0.1, 0.72];
+      const cams = cameraList.map((c) => ({ id: c.id, x: head[0] + c.mount.ahead, y: head[1] + c.mount.up }));
+      const p = planFor(year, { refuelLaps: rulesFor(year).refuelling ? 10 : 0, wing: year >= 2010 ? "change" : null });
+      [1, -1].forEach((garageSide) => {
+        const layout = crewLayoutFor(p, { year, geometry, garageSide });
+        const state = crewStateFor(layout);
+        const instants = [null];
+        for (let t = 0; t <= p.stationary + 0.5; t += 0.05) instants.push(t);
+        instants.forEach((t) => {
+          crewPoseInto(state, layout, t);
+          state.members.forEach((m) => {
+            const table = CREW.poses[m.kind] || {};
+            const pose = table[m.w > 0.5 ? m.poseB : m.poseA] || null;
+            const turn = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -Math.PI / 2 - m.yaw);
+            pointsOf(pose).forEach(({ bone, p: local }) => {
+              const w = local.clone().applyQuaternion(turn).add(new THREE.Vector3(m.x, m.rootY, m.z));
+              const where = `${year} t=${t} ${m.id} ${bone}`;
+              cams.forEach((cam) => {
+                const d = Math.hypot(w.x - cam.x, w.y - cam.y, w.z);
+                if (d < C.cameraClearM) throw new Error(`${where}: ${d.toFixed(2)} m from the onboard camera ${cam.id}`);
+              });
+              if (bone.startsWith("hand") || bone.startsWith("foreArm")) {
+                const gap = outside(w.x, w.z, geometry.rearX, geometry.frontX, geometry.trackHalf - C.coreInsetM) - C.handRadiusM;
+                if (gap < 0) throw new Error(`${where}: hand ${gap.toFixed(2)} m inside the monocoque`);
+              } else {
+                const gap = outside(w.x, w.z, body.min.x, body.max.x, body.max.z) - C.bodyRadiusM;
+                if (gap < 0 && w.y < body.max.y + C.bodyRadiusM) throw new Error(`${where}: ${gap.toFixed(2)} m inside the car`);
+              }
+            });
+          });
+        });
+      });
+    });
+  });
+
+  it("lays the crew of a GLB car out on its measured wheelbase and track, not on its wheel proxies at the origin", () => {
+    const proxies = ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"].map((name) => ({ name, pivot: new THREE.Object3D(), spin: new THREE.Object3D(), radius: 0.33 }));
+    const asset = { id: "2012-ferrari", metrics: { wheelbaseM: 3.42, trackFrontM: 1.46, trackRearM: 1.41, wheelRadiusM: { wheel_fl: 0.33, wheel_fr: 0.33, wheel_rl: 0.34, wheel_rr: 0.34 } } };
+    const object = { userData: { asset, wheels: proxies, spec: { front: 1.71, rear: -1.71 } } };
+    expect(carGeometryOf(object)).toEqual({ frontX: 1.71, rearX: -1.71, trackHalf: 0.73, wheelRadius: 0.34 });
+    // Without metrics, proxies with no wheelbase fall back to the spec's axles (and the defaults for the rest).
+    expect(carGeometryOf({ userData: { wheels: proxies, spec: { front: 1.6, rear: -1.6 } } })).toEqual({ frontX: 1.6, rearX: -1.6 });
+    const layout = crewLayoutFor(planFor(2012), { year: 2012, geometry: carGeometryOf(object) });
+    layout.members.filter((m) => m.wheel).forEach((m) => expect(Math.abs(m.z)).toBeGreaterThan(0.73 + 0.5));
+  });
+
+  it("walks the crew back to the garage after the release and leaves no wheel in the lane", () => {
+    const plan = planFor(2024);
+    const layout = crewLayoutFor(plan, { year: 2024, garageSide: 1 });
+    const state = crewStateFor(layout);
+    crewPoseInto(state, layout, Infinity);
+    const before = state.members.map((m) => m.z);
+    const oldOut = WHEELS.map((w) => state.wheels[w].old.out);
+    retreatInto(state, 1, 1);
+    state.members.forEach((m, k) => expect(m.z - before[k]).toBeCloseTo(CREW.retreat.walkM, 6));
+    // Each old wheel goes with the man carrying it (towards the garage: out on the right, in on the left).
+    WHEELS.forEach((w, k) => expect(state.wheels[w].old.out - oldOut[k]).toBeCloseTo((w[1] === "l" ? -1 : 1) * CREW.retreat.walkM, 6));
+  });
+
+  it("mounts the refuelling crew on the garage side of the lane, whichever side that is", () => {
+    const plan = planFor(2005, { refuelLaps: 10 });
+    [1, -1].forEach((garageSide) => {
+      const layout = crewLayoutFor(plan, { year: 2005, garageSide });
+      ["refuelNozzle", "refuelHose", "extinguisher"].forEach((kind) => expect(Math.sign(layout.members.find((m) => m.kind === kind).z)).toBe(garageSide));
+    });
   });
 });

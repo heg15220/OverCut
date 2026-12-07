@@ -74,7 +74,7 @@
             "view": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["latPerSpeed", "minLatRateMps", "blendRate", "carryMaxM", "status"],
+              "required": ["latPerSpeed", "minLatRateMps", "blendRate", "carryMaxM", "status", "workingLane"],
               "properties": {
                 "latPerSpeed": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.3 },
                 "minLatRateMps": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 },
@@ -99,6 +99,38 @@
                     "reviewedMaxDevM": { "type": "number", "minimum": 0, "maximum": 2 },
                     "status": { "enum": ["pending", "measured"] },
                     "source": { "type": "string" }
+                  }
+                },
+                "workingLane": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["laneWidthM", "minLaneWidthM", "maxLaneWidthM", "fastShare", "workShare", "fastRampM", "minRampM", "shiftInM", "shiftOutM", "status", "byCircuit"],
+                  "properties": {
+                    "$comment": { "type": "string" },
+                    "laneWidthM": { "type": "number", "minimum": 4, "maximum": 30 },
+                    "minLaneWidthM": { "type": "number", "minimum": 4, "maximum": 30 },
+                    "maxLaneWidthM": { "type": "number", "minimum": 4, "maximum": 30 },
+                    "fastShare": { "type": "number", "minimum": 0, "maximum": 0.5 },
+                    "workShare": { "type": "number", "minimum": 0, "maximum": 0.5 },
+                    "fastRampM": { "type": "number", "minimum": 0, "maximum": 200 },
+                    "minRampM": { "type": "number", "minimum": 1, "maximum": 100 },
+                    "shiftInM": { "type": "number", "minimum": 0, "maximum": 100 },
+                    "shiftOutM": { "type": "number", "minimum": 0, "maximum": 100 },
+                    "status": { "enum": ["pending", "measured"] },
+                    "source": { "type": "string" },
+                    "byCircuit": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["widthM", "status"],
+                        "properties": {
+                          "widthM": { "type": "number", "minimum": 4, "maximum": 40 },
+                          "status": { "enum": ["pending", "measured"] },
+                          "source": { "type": "string" }
+                        }
+                      }
+                    }
                   }
                 }
               }

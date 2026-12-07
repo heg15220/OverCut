@@ -78,6 +78,38 @@
           "reviewedMaxDevM": 1,
           "status": "pending",
           "source": "NV: valores de diseño de la vista (capturas de F1M24 solo como idea: el coche se abre poco a poco desde la última curva y se mete recto en su box); medir contra OpenF1 location de entradas reales cuando se encienda la capa 2"
+        },
+        "workingLane": {
+          "$comment": "HUD-PIT HP-4/HP-5, carril rápido y carril de trabajo (07/12/2026; RF-SIM-12, RF-3D-03, RF-3D-04, RNF-07; queja del usuario del 07/12/2026 en Albert Park: el coche circulaba por la misma línea que las cajas y atravesaba a los mecánicos de otros equipos). Solo vista (three/pitLanePose.js workingLaneOf, pitLaneSideOffset, pitBoxPoseOf; components/raceClock.js): el motor sigue con su única línea de calle (circuit.pit.path, el centro del asfalto de la calle en las calles revisadas) y sus metros laneS, que no cambian. El coche dibujado va por el carril rápido, a fastShare × anchura de la línea hacia la pista (entrando en fastRampM desde el principio de la calle y saliendo antes del final, para dejar y volver a la pista donde lo hace la calle); el que para en su box pasa al carril de trabajo, a workShare × anchura hacia los garajes, en los últimos shiftInM antes de su box (llega queueOffsetMetres antes, donde espera el segundo coche del equipo) y vuelve al rápido en shiftOutM después. Los equipos esperan en el carril de trabajo (three/pitCrewRig.js con pitBoxPoseOf). Anchura: la del asfalto de la calle medida por extract_pitlane.py (widthM de .cache/pitlane/<id>.pitlane.json) en byCircuit, entre minLaneWidthM y maxLaneWidthM (las medidas de más de 12 m incluyen la explanada de los garajes); laneWidthM sin medida. Con 11 m (Albert Park) los centros de los dos carriles quedan a 6,05 m (workShare 0,3 > fastShare: en las calles estrechas, Interlagos 9 m en curva, con 0,25 el que pasaba quedaba a 0,43 m de un mecánico); shiftInM/shiftOutM 14 m, menos que la distancia entre boxes (unos 25 m con 11-12 equipos) menos lo que ocupa por delante el equipo de al lado (hasta 3,3 m con el semáforo): con 32 m el coche que entraba en su caja cruzaba al de la piruleta del box anterior. Un coche que pasa por el rápido queda a más de pit-crew.json clearance.laneMarginM de cualquier mecánico de una parada (pitCrew.test.js).",
+          "laneWidthM": 11,
+          "minLaneWidthM": 8,
+          "maxLaneWidthM": 12,
+          "fastShare": 0.25,
+          "workShare": 0.3,
+          "fastRampM": 40,
+          "minRampM": 12,
+          "shiftInM": 14,
+          "shiftOutM": 14,
+          "status": "pending",
+          "source": "NV: reparto a partes iguales de la calle entre carril rápido y de trabajo (reglamento deportivo FIA: carril rápido y carril interior junto a los garajes; anchuras de cada circuito sin fuente propia); maniobra de entrada y salida de la caja de diseño (vídeo de referencia de F1M24 solo como idea: el coche gira del carril rápido a su caja en sus últimos metros y para recto); medir con OpenF1 location.",
+          "byCircuit": {
+            "austin-1": { "widthM": 20.5, "status": "measured" },
+            "bahrain-1": { "widthM": 16.5, "status": "measured" },
+            "hockenheimring-4": { "widthM": 13.0, "status": "measured" },
+            "hungaroring-3": { "widthM": 20.8, "status": "measured" },
+            "interlagos-2": { "widthM": 9.0, "status": "measured" },
+            "istanbul-1": { "widthM": 19.0, "status": "measured" },
+            "melbourne-1": { "widthM": 11.0, "status": "measured" },
+            "monaco-6": { "widthM": 9.5, "status": "measured" },
+            "montreal-6": { "widthM": 15.5, "status": "measured" },
+            "monza-7": { "widthM": 13.0, "status": "measured" },
+            "nurburgring-3": { "widthM": 15.5, "status": "measured" },
+            "nurburgring-4": { "widthM": 11.5, "status": "measured" },
+            "shanghai-1": { "widthM": 13.5, "status": "measured" },
+            "spa-francorchamps-2": { "widthM": 23.5, "status": "measured" },
+            "suzuka-2": { "widthM": 16.5, "status": "measured" },
+            "yeongam-1": { "widthM": 11.0, "status": "measured" }
+          }
         }
       }
     },
