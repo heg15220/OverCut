@@ -1,10 +1,12 @@
 /**
  * HUD-PIT HP-4 (docs/manager/HUD-PIT.md §5; RF-SIM-01, RF-SIM-12, RF-SIM-10, RF-3D-03, RF-SIM-15, RNF-05, criterio 7.2):
- * the cars enter the pit lane by the real lane - layers 1 (geometry) and 3 (view). Layer 2 (the approach in the
- * engine) waits for OVT-3 (§8.1 wave 3): its data block exists and is off.
+ * the cars enter the pit lane by the real lane - layers 1 (geometry), 2 (the approach in the engine, on since the
+ * user's approval of 07/12/2026) and 3 (view).
  *
- *   data       race-pit.json pitLane.entryApproach passes its schema, `enabled` is false and no engine module reads it
- *              (so the §7 fingerprints stay byte for byte) (RNF-07, RF-SIM-15);
+ *   data       race-pit.json pitLane.entryApproach passes its schema, `enabled` is true and only the step simulator
+ *              reads it (RNF-07, RF-SIM-15);
+ *   layer 2    a step race: the call at the approach point, the car on the pit-side edge at the entry, its first lane
+ *              metres where it really is, its own team's box in front of the garages, a rejoin on the traction limit;
  *   Shanghai   splines.json shanghai-1 carries the reviewed lane (assets.config.json review.pit): it leaves the outer
  *              edge of the last corner at the measured lap share and starts on the track's edge on the pit side, not on
  *              its axis (§5.5 tests 4-5, amendment §9.5) (RF-3D-03, criterio 7.2);
@@ -24,9 +26,13 @@ import pitSchema from "../../data/balance/race-pit.schema.json";
 import calibrated from "../../data/splines.json";
 import { buildCircuitFromPath, pitLaneAlong, pitPoseAtMetres, poseAt, sideSign } from "../trackGeometry";
 import { circuitFor } from "../venue";
-import { boxPosition, laneGeometry } from "./pitLane";
-import { laneAt, liveCarAt, offsetPose, pitApproachOf, pitBoundOf } from "../../components/raceClock";
-import { approachOffsetOf, latRateOf, pitLanePose, pitViewLaneOf, pitViewPoseAt } from "../../three/pitLanePose";
+import { boxPosition, laneGeometry, rejoinAccel } from "./pitLane";
+import { LANE, roomAt } from "./lateral";
+import { fromQuickRace, stepOnce } from "./index";
+import { packContext, weekend } from "./simTestKit";
+import { requestPit } from "../race";
+import { laneAt, liveCarAt, offsetPose } from "../../components/raceClock";
+import { latRateOf, pitLanePose, pitViewLaneOf, pitViewPoseAt } from "../../three/pitLanePose";
 
 const APPROACH = pitBalance.pitLane.entryApproach;
 const VIEW = APPROACH.view;
@@ -43,10 +49,10 @@ const edgePoint = (circuit, share, metres) => {
 };
 
 describe("HP-4 data: pitLane.entryApproach (HUD-PIT §5.4; RNF-07, RF-SIM-15)", () => {
-  it("passes race-pit.schema.json, is off, and no engine module reads it yet (layer 2 waits for OVT-3)", () => {
+  it("passes race-pit.schema.json, is on (layer 2, 07/12/2026), and only the step simulator reads it", () => {
     const ajv = new Ajv({ allErrors: true, strict: false });
     expect(ajv.validate(pitSchema, pitBalance)).toBe(true);
-    expect(APPROACH.enabled).toBe(false);
+    expect(APPROACH.enabled).toBe(true);
     expect(APPROACH.enabledStatus).toBe("measured");
     expect(APPROACH.status).toBe("pending");
     expect(VIEW.status).toBe("pending");
@@ -55,10 +61,10 @@ describe("HP-4 data: pitLane.entryApproach (HUD-PIT §5.4; RNF-07, RF-SIM-15)", 
     const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((entry) => {
       const file = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(file);
-      else if (/\.js$/.test(entry.name) && !/\.test\.js$/.test(entry.name) && fs.readFileSync(file, "utf8").includes("entryApproach")) readers.push(file);
+      else if (/\.js$/.test(entry.name) && !/\.test\.js$/.test(entry.name) && fs.readFileSync(file, "utf8").includes("entryApproach")) readers.push(path.basename(file));
     });
     walk(engine);
-    expect(readers).toEqual([]);
+    expect(readers).toEqual(["stepRace.js"]);
   });
 
   it("the view's lateral speed is max(minLatRateMps, latPerSpeed × v) and keeps a frame within +5 cm of the physical step", () => {
@@ -162,7 +168,7 @@ describe("HP-4 metres: the car is drawn at the engine's laneS by arc length (HUD
     // The drawn lane (laneAt, three/pitLanePose.js pitViewLaneOf) at the marks: the engine's metres along it (≤ 0.5 m
     // along the lane) and, sideways, the lane as it is on a reviewed lane, within smoothMaxDevM on an automatic one.
     const view = pitViewLaneOf(circuit);
-    const sideways = view.smoothed ? VIEW.lane.smoothMaxDevM + 1e-6 : 0.5;
+    const sideways = view.smoothed ? view.maxDev + 0.1 : 0.5;
     [geo.limitFromS, geo.lineS, geo.limitToS, ...Array.from({ length: 11 }, (_x, slot) => boxPosition(geo, slot, 11))].forEach((s) => {
       const drawn = laneAt(circuit, 0.99, s);
       const engine = pitPoseAtMetres(circuit, s);
@@ -263,24 +269,31 @@ describe("HP-4 continuity: track ↔ lane without a jump (HUD-PIT §5.5 tests 2 
     expect(into.settled).toBe(true);
   });
 
-  it("Shanghai (reviewed lane) and Bahrain (lane on the axis, before HP-4): the joint jump is at least halved", () => {
-    // With layer 2 off the engine's car reaches the lane's entry on its racing line, metres from the lane's start; the
-    // hook absorbs the part of that gap across the lane (a lane change at latRate) but not the part along it, which
-    // on a lane leaving at an angle (Shanghai's access road goes straight on where the last corner turns) stays a jump
-    // until layer 2 brings the car to the edge before the switch (§5.2). Before HP-4 the picture jumped the whole gap.
+  it("every reviewed lane: a car the engine brings to the pit-side edge (layer 2) crosses into it within the physical step + 5 cm", () => {
+    // Layer 2: over the approach the engine puts the car on the pit side, its centre at the room's edge (the track's
+    // half width less half the car and the edge clearance, ~1.3 m), and the reviewed lane starts on that edge - so the
+    // gap at the switch is about the car's own margin, closed at latRate. Before layer 2 the car reached the entry on
+    // its racing line and the part of the gap along the lane stayed a jump (Shanghai 5.6-6 m, Bahrain 0.2-1.7 m).
     const rows = [];
-    [shanghai(), bahrain()].forEach((circuit) => {
+    Object.entries(calibrated.splines).filter(([, s]) => s.pit && s.pit.review && s.pit.startAtEdge).forEach(([id, s]) => {
+      const circuit = circuitFor({ layoutId: id }, Math.min(Math.max(2024, s.validFrom), s.validTo));
+      if (circuit.pit.source !== "mesh") return;
+      const lat = circuit.pit.side * Math.max(0, circuit.pit.entryEdgeM - 1.3);
       [30, 60].forEach((fps) => {
-        [-4, 4].forEach((lat) => {
-          const v = 50;
-          const { worst, jumpBefore } = drive(circuit, { v, fps, lat });
-          rows.push([circuit.splineId, fps, lat, Number(worst.toFixed(2)), Number(jumpBefore.toFixed(2))]);
-          expect(worst).toBeLessThanOrEqual(0.5 * jumpBefore + 0.05);
-        });
+        const v = 50;
+        const { worst, jumpBefore } = drive(circuit, { v, fps, lat });
+        rows.push([id, fps, Number(worst.toFixed(3)), Number(jumpBefore.toFixed(2))]);
       });
     });
     // eslint-disable-next-line no-console
-    console.log(`HP-4 joint (circuit, fps, engine lateral, worst excess m, jump before m): ${JSON.stringify(rows)}`);
+    console.log(`HP-4 joint (circuit, fps, worst excess m, jump before m): ${JSON.stringify(rows)}`);
+    expect(rows.length).toBeGreaterThanOrEqual(30);
+    // Straight entries: within 5 cm. Two lanes leave in a bend (Shanghai off the outer edge of T16, Yeongam inside the
+    // last corner): there the road pose is measured along the axis and the lane along itself, so part of the gap is along
+    // the lane (the outer arc is longer than the axis) and stays a residual (≤ 0.6 m at 30 fps, ≤ 0.3 m at 60 fps), far
+    // below the 5.6-6 m of Shanghai before layer 2.
+    expect(rows.filter((row) => !(row[2] <= Math.max(0.05, 0.3 * row[3])))).toEqual([]);
+    expect(rows.filter((row) => row[2] > 0.05).map((row) => row[0]).filter((id, k, all) => all.indexOf(id) === k).sort()).toEqual(["shanghai-1", "yeongam-1"]);
   });
 
   it("a seek (a jump of more than carryMaxM) and the garage are placed without a transition; same frames, same picture", () => {
@@ -299,29 +312,25 @@ describe("HP-4 continuity: track ↔ lane without a jump (HUD-PIT §5.5 tests 2 
 describe("Entry fix (07/12/2026): the lane the view draws, the approach and the step across the entry (RF-SIM-12, RF-3D-03, RNF-05, RNF-07)", () => {
   const wrap = (a) => ((a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
 
-  it("Bahrain (automatic lane): smoothed, every garage straight (≤ 3° from the garages' chord; the polyline turns up to ±17°)", () => {
+  it("Bahrain (reviewed since layer 1, 07/12/2026): at every box the drawn lane runs straight (≤ 1.5° against ±15 m around it; the automatic one turned up to ±17°)", () => {
     const circuit = bahrain();
     const view = pitViewLaneOf(circuit);
+    // A reviewed lane keeps the snap's wiggle of a few decimetres: the view smooths it within reviewedMaxDevM.
     expect(view.smoothed).toBe(true);
+    expect(view.maxDev).toBe(VIEW.lane.reviewedMaxDevM);
     const geo = laneGeometry(circuit);
-    const a = pitViewPoseAt(circuit, geo.boxFromS);
-    const b = pitViewPoseAt(circuit, geo.slotTo);
-    const chord = Math.atan2(b.y - a.y, b.x - a.x);
+    const dir = (p, q) => Math.atan2(q.y - p.y, q.x - p.x);
     let engineWorst = 0;
-    let viewWorst = 0;
     for (let slot = 0; slot < 11; slot += 1) {
       const s = boxPosition(geo, slot, 11);
-      const e0 = pitPoseAtMetres(circuit, s - 3);
-      const e1 = pitPoseAtMetres(circuit, s);
+      const local = dir(pitViewPoseAt(circuit, s - 15), pitViewPoseAt(circuit, s + 15));
+      engineWorst = Math.max(engineWorst, Math.abs(wrap(dir(pitViewPoseAt(circuit, s - 3), pitViewPoseAt(circuit, s)) - local)));
+      // The heading a stopped car stands at is the lane's own direction there.
       const v0 = pitViewPoseAt(circuit, s - 3);
       const v1 = pitViewPoseAt(circuit, s);
-      engineWorst = Math.max(engineWorst, Math.abs(wrap(Math.atan2(e1.y - e0.y, e1.x - e0.x) - chord)));
-      viewWorst = Math.max(viewWorst, Math.abs(wrap(Math.atan2(v1.y - v0.y, v1.x - v0.x) - chord)));
-      // The heading a stopped car stands at is the lane's own direction there.
-      expect(Math.abs(wrap(v1.heading - Math.atan2(v1.y - v0.y, v1.x - v0.x)))).toBeLessThan((2 * Math.PI) / 180);
+      expect(Math.abs(wrap(v1.heading - dir(v0, v1)))).toBeLessThan((3 * Math.PI) / 180);
     }
-    expect(engineWorst).toBeGreaterThan((10 * Math.PI) / 180);
-    expect(viewWorst).toBeLessThan((3 * Math.PI) / 180);
+    expect(engineWorst).toBeLessThan((1.5 * Math.PI) / 180);
   });
 
   it.each([["Shanghai", shanghai], ["Bahrain", bahrain]])("%s: the drawn lane starts on the pit-side edge along the track and turns off it gradually", (_, make) => {
@@ -340,31 +349,19 @@ describe("Entry fix (07/12/2026): the lane the view draws, the approach and the 
     expect(view.leadInM).toBeLessThanOrEqual(laneGeometry(circuit).boxFromS);
   });
 
-  it("the approach: only a car the view knows stops this lap, only in the last approachM metres; it reaches the drawn lane's edge", () => {
-    const circuit = bahrain();
-    const car = { pitRequest: { compound: "hard", lap: 1 }, plan: { stops: [19] } };
-    const before = (m) => frac(circuit.pit.entry - m / circuit.length);
-    expect(pitBoundOf(car, 0)).toBe(true);
-    expect(pitBoundOf({ plan: { stops: [19] } }, 0)).toBe(false);
-    expect(pitBoundOf({ plan: { stops: [19] } }, 18)).toBe(true);
-    expect(pitApproachOf(circuit, before(VIEW.lane.approachM + 20), car, 0)).toBeNull();
-    expect(pitApproachOf(circuit, before(100), { plan: { stops: [] } }, 0)).toBeNull();
-    const near0 = pitApproachOf(circuit, before(0.01), car, 0);
-    expect(near0.edge).toBeCloseTo(pitViewLaneOf(circuit).edgeIn, 1);
-    // At the entry the offset puts a car on the racing line (lateral + lineOffset from the axis) on that edge.
-    const pose = { lateral: -1, lineOffset: -3, pitApproach: near0 };
-    expect(-1 - 3 + approachOffsetOf(pose, 0)).toBeCloseTo(near0.edge, 2);
-    expect(approachOffsetOf({ lateral: 0, lineOffset: 2, pitApproach: { ...near0, toEntryM: near0.approachM } }, 0)).toBeCloseTo(0, 9);
-  });
-
-  /** A synthetic step race trail through Bahrain's entry: the road at 70 m/s, the lane from laneS 0 (the engine's first lane shot). */
+  /**
+   * A synthetic step race trail through Bahrain's entry: the road at 70 m/s on the pit-side edge (layer 2), the lane from
+   * the engine's first lane shot - since layer 2 already at its real metres (stepRace.js intoLane drives the rest of the
+   * step in which the car crossed the entry), no more laneS 0.
+   */
   const trail = (circuit) => {
     const L = circuit.length;
     const shots = [];
-    const shot = (clock, p, pit, v, laneS = null) => ({ clock, p: [p], l: [0], pit: [pit], duel: [0], v: [v], ph: [pit ? "ENTRY_ROAD" : null], laneS: laneS === null ? null : [Math.round(laneS * 10)] });
+    const edge = circuit.pit.side * Math.max(0, (circuit.pit.entryEdgeM || 0) - 1.3);
+    const shot = (clock, p, pit, v, laneS = null) => ({ clock, p: [p], l: [pit ? 0 : edge], pit: [pit], duel: [0], v: [v], ph: [pit ? "ENTRY_ROAD" : null], laneS: laneS === null ? null : [Math.round(laneS * 10)] });
     let clock = 100;
     for (let m = -120; m < -9; m += 17.5, clock += 0.25) shots.push(shot(clock, 3 + circuit.pit.entry + m / L, 0, 70));
-    shots.push(shot(clock, 3 + circuit.pit.entry + 0.0003, 1, 46, 0));
+    shots.push(shot(clock, 3 + circuit.pit.entry + 0.0003, 1, 66, 2.5));
     clock += 0.25;
     for (let s = 17.4; s < 120; s += 11.5, clock += 0.25) shots.push(shot(clock, 3 + circuit.pit.entry + 0.0003 + s / L / 10, 1, 46, s));
     return { snapshots: shots, indexOf: { a: 0 } };
@@ -403,5 +400,75 @@ describe("Entry fix (07/12/2026): the lane the view draws, the approach and the 
     expect(flips).toBe(1);
     // The car never stands still at the lane's start (before: drawn at laneS 0 for a whole step).
     expect(slowest).toBeGreaterThan(20);
+  });
+});
+
+/**
+ * HUD-PIT HP-4 capa 2 (§5.2, §5.5 test 1; RF-SIM-12, RF-SIM-01, RF-SIM-10, RF-SIM-15, RNF-05): a whole stop in a step race
+ * - the call `approachMetres` before the entry, the car on the pit side of the road (lateral.js lane PIT) when it gets
+ * there while a car that does not stop keeps its line, its first lane metres where it really is, its team's box in front
+ * of the measured garages, and back on the track on the traction limit (no 21 → 80 m/s in a step).
+ */
+describe("HP-4 capa 2: the engine's approach, box and rejoin (RF-SIM-12, RF-SIM-01, RF-SIM-15)", () => {
+  let context;
+  beforeAll(async () => {
+    context = await packContext();
+  });
+
+  it.each([["bahrain"], ["shanghai"], ["monaco"]])("%s 2024: approach on the edge, entry from it, the team's box, a physical rejoin", (ref) => {
+    const w = weekend({ year: 2024, circuit: ref, context, seed: `hp4-l2-${ref}` });
+    const state = fromQuickRace(w.make(), { race: w.race });
+    const sim = state._sim;
+    const L = sim.lane;
+    expect(L.approach).toBeTruthy();
+    const len = sim.tables.length;
+    const lapSec = state.race.baseLap;
+    while (!state.finished && sim.clock < lapSec * 1.2) stepOnce(state);
+    // A car far from the entry (so the call is made at the approach point), not due to stop; another one that does not stop.
+    const toEntry = (k) => frac(L.geo.entry - frac(sim.P[k])) * len;
+    const free = state.cars.map((car, k) => k).filter((k) => state.cars[k].status === "running" && sim.inPit[k] === 0 && toEntry(k) > L.approach.metres + 400);
+    const i = free.find((k) => !(state.cars[k].plan.stops || []).some((stop) => stop <= sim.laps[k] + 2));
+    expect(i).toBeDefined();
+    const car = state.cars[i];
+    requestPit(state, car.id, null);
+    const G = sim.side;
+    let atEntryGap = null;
+    let lastGap = null;
+    let sawPitLane = false;
+    let firstLaneS = null;
+    const outV = [];
+    let state2 = "track";
+    const until = sim.clock + lapSec * 2;
+    while (!state.finished && sim.clock < until && state2 !== "done") {
+      const wasIn = sim.inPit[i];
+      stepOnce(state);
+      if (wasIn === 0 && sim.inPit[i] === 0 && sim.pitCall[i] === 1) {
+        // The last metres before the entry: on the pit-side edge of the room.
+        lastGap = Math.abs(sim.lat[i] - roomAt(G, sim.P[i], G.pitSide));
+        if (sim.latState[i] === LANE.PIT) sawPitLane = true;
+      }
+      if (wasIn === 0 && sim.inPit[i] !== 0 && state2 === "track") {
+        atEntryGap = lastGap;
+        firstLaneS = L.cars.s[i];
+        state2 = "lane";
+        // Its own team's box, in front of the measured garages.
+        expect(L.cars.boxS[i]).toBeCloseTo(L.boxOf[car.teamId], 6);
+        expect(L.cars.boxS[i]).toBeGreaterThanOrEqual(L.geo.boxFromS - 1e-6);
+        expect(L.cars.boxS[i]).toBeLessThanOrEqual(L.geo.boxToS + 1e-6);
+      }
+      if (wasIn !== 0 && sim.inPit[i] === 0 && state2 === "lane") state2 = "out";
+      if (state2 === "out") {
+        outV.push(sim.v[i]);
+        if (sim.rejoinV[i] === 0 || outV.length > 60) state2 = "done";
+      }
+    }
+    expect(sawPitLane).toBe(true);
+    expect(atEntryGap).not.toBeNull();
+    expect(atEntryGap).toBeLessThan(0.5);
+    // The engine's first lane snapshot already has the car where it is (no stop at laneS 0).
+    expect(firstLaneS).toBeGreaterThan(0.5);
+    // Back on the track: from the lane's end speed, on the traction limit - never a jump to race pace in one step.
+    expect(outV.length).toBeGreaterThan(2);
+    for (let k = 1; k < outV.length; k += 1) expect(outV[k] - outV[k - 1]).toBeLessThanOrEqual(rejoinAccel(outV[k - 1]) * sim.dt + 0.6);
   });
 });

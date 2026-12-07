@@ -24,8 +24,10 @@ Etapas (orden de ejecución):
   pitlane   (HUD-PIT HP-4) calle de boxes revisada a mano de los circuitos con assets.config.json review.pit:
             blender/extract_pitlane.py --review sobre el GLB ya preparado por circuits (que no se rehace), con los
             extremos en el borde de la pista del lado del pit si la revisión lo pide (startAtEdge/endAtEdge), y sus
-            marcas (racing_line.mjs). Escribe solo en <caché>/pitlane/; manifest y splines la prefieren a la
-            automática. Solo con la etapa explícita; después, `splines` reescribe data/splines.json.
+            marcas (racing_line.mjs) y la vista de revisión <id>.review.png (blender/review_pitlane.py: calle,
+            entrada, salida, boxes, marcas y rejilla (s, d) sobre la malla). Escribe solo en <caché>/pitlane/;
+            manifest y splines la prefieren a la automática. Solo con la etapa explícita; después, `splines`
+            reescribe data/splines.json.
 
   cars      descarga los GLB de las temporadas configuradas, normaliza y genera LOD con Blender, comprime con
             gltf-transform (Meshopt + KTX2) y renderiza la miniatura del showroom.
@@ -834,6 +836,12 @@ def build_pitlane(item, force):
     if force or not newer(marks, lane, aligned, widths, HERE / "racing_line.mjs"):
         run(["node", str(HERE / "racing_line.mjs"), sid, "--spline", str(aligned), "--widths", str(widths),
              "--pit", str(lane), "--out", str(marks), "--preview", str(PITLANE)], logfile=PITLANE / f"{sid}.track.log")
+    # Vista cenital de revisión (criterio 7.2 con la revisión manual de la enmienda de CLAUDE.md): toda la calle, la
+    # entrada, los boxes y la salida, con la rejilla (s, d) con la que se leen los puntos de control.
+    review_png = PITLANE / f"{sid}.review.png"
+    if force or not newer(review_png, lane, marks, HERE / "blender" / "review_pitlane.py"):
+        blender("review_pitlane.py", prepared, aligned, track, lane, review_png, "--marks", marks,
+                logfile=PITLANE / f"{sid}.review.log")
     return sid
 
 
