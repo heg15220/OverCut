@@ -198,6 +198,10 @@ export const crewLayoutFor = (plan, ctx = {}) => {
   const jackDown = stageNamed(plan, "jackDown");
   const refuel = stageNamed(plan, "refuel");
   const releaseMode = releaseModeFor(year, ctx.team || null);
+  // Who carries each corner's wheels (wheelSwap.carry): the new one in the hands of a `spare` post until it goes on,
+  // the old one in the hands of an `old` post once it is off; -1 where the era has no such post (the spare waits on
+  // the ground beside the corner and the old one is set down there instead).
+  const carrierOf = (kinds) => Object.fromEntries(WHEELS.map((wheel) => [wheel, members.findIndex((m) => m.wheel === wheel && kinds.includes(m.kind))]));
   return {
     plan,
     year,
@@ -208,6 +212,7 @@ export const crewLayoutFor = (plan, ctx = {}) => {
     lift: jackUp && jackDown ? { up: jackUp.start + jackUp.duration, downStart: jackDown.start, downEnd: jackDown.start + jackDown.duration } : null,
     refuel: refuel && rules.refuelling ? { start: refuel.start, end: refuel.start + refuel.duration } : null,
     refuelCrew: Boolean(rules.refuelling),
+    carriers: { spare: carrierOf(CREW.wheelSwap.carry.spare), old: carrierOf(CREW.wheelSwap.carry.old) },
     release: { mode: releaseMode, at: plan ? plan.stationary : 0, place: releaseMode === "lights" ? placeOf(CREW.release.lights, { side: 0 }, geometry) : null, heightM: CREW.release.lights.heightM },
   };
 };
@@ -216,7 +221,7 @@ export const crewLayoutFor = (plan, ctx = {}) => {
 export const crewStateFor = (layout) => ({
   t: 0,
   lift: 0,
-  wheels: Object.fromEntries(WHEELS.map((wheel) => [wheel, { out: 0, fresh: false, spare: { visible: false, dx: 0, out: 0 }, old: { visible: false, dx: 0, out: 0 } }])),
+  wheels: Object.fromEntries(WHEELS.map((wheel) => [wheel, { out: 0, fresh: false, spare: { visible: false, dx: 0, out: 0, y: 0 }, old: { visible: false, dx: 0, out: 0, y: 0 } }])),
   members: layout.members.map((m) => ({ id: m.id, kind: m.kind, wheel: m.wheel, side: m.side, x: m.x, z: m.z, yaw: m.yaw, poseA: null, poseB: null, w: 0, rootY: 0, tool: m.tool })),
   refuel: { present: layout.refuelCrew, engaged: false },
   release: { mode: layout.release.mode, up: false },
@@ -251,18 +256,55 @@ const blendFrames = (frames, t, member, base) => {
   member.z = base.z + a.offset[1] + (b.offset[1] - a.offset[1]) * w;
 };
 
-const wheelInto = (state, corner, t, side) => {
+/** Where a carrier holds a wheel (scratch, filled by handsOf: no allocation per frame, RNF-02). */
+const HANDS = { dx: 0, out: 0, y: 0 };
+
+/**
+ * A wheel in `member`'s hands, as a corner slot (car frame, from the corner): `holdM` in front of the post towards the
+ * car, its centre `carryLiftM` above the wheel's own radius (wheelSwap).
+ */
+const handsOf = (member, axle, side, geometry) => {
   const swap = CREW.wheelSwap;
+  HANDS.dx = member.x - axle;
+  HANDS.out = side * member.z - geometry.trackHalf - swap.holdM;
+  HANDS.y = geometry.wheelRadius + swap.carryLiftM;
+  return HANDS;
+};
+
+const setSlot = (slot, dx, out, y) => {
+  slot.dx = dx;
+  slot.out = out;
+  slot.y = y;
+};
+
+const mixSlot = (slot, dx, out, y, k) => {
+  slot.dx += (dx - slot.dx) * k;
+  slot.out += (out - slot.out) * k;
+  slot.y += (y - slot.y) * k;
+};
+
+/**
+ * One corner at `t`: how far the car's wheel is out (`out`, metres outward), whether the new tyre is on (`fresh`, from
+ * the corner's gunOn) and where the spare and the old wheel are (`dx` along the car from the axle, `out` outward of the
+ * tyre's rest face, `y` the wheel centre's height). The spare waits in its carrier's hands (wheelSwap.carry) and is
+ * brought to the hub while the old one comes off; the old one goes from the hub into its carrier's hands and away with
+ * him. Once the car is released no loose wheel is left by the box (the old ones go back to the garage).
+ */
+const wheelInto = (state, corner, t, side, layout, members, wheel) => {
+  const swap = CREW.wheelSwap;
+  const g = layout.geometry;
   const pull = swap.wheelPullM;
-  const aside = offsetNamed("aside") || [0, pull];
+  const axle = wheel[0] === "f" ? g.frontX : g.rearX;
+  const spareBy = layout.carriers.spare[wheel];
+  const oldBy = layout.carriers.old[wheel];
   state.out = 0;
   state.fresh = t >= corner.start + corner.duration;
   state.spare.visible = true;
-  state.spare.dx = swap.spareDx;
-  state.spare.out = pull;
   state.old.visible = false;
-  state.old.dx = 0;
-  state.old.out = pull;
+  if (spareBy >= 0) {
+    const h = handsOf(members[spareBy], axle, side, g);
+    setSlot(state.spare, h.dx, h.out, h.y);
+  } else setSlot(state.spare, swap.spareDx, pull, g.wheelRadius);
   const s = t - corner.start;
   if (!(s >= 0)) return;
   const D = corner.base;
@@ -273,22 +315,30 @@ const wheelInto = (state, corner, t, side) => {
   if (s < b) {
     const k = ease((s - a) / (b - a));
     state.out = pull * k;
-    state.spare.dx = swap.spareDx * (1 - k);
+    mixSlot(state.spare, 0, pull, g.wheelRadius, k);
     return;
   }
   state.spare.visible = false;
+  // The old wheel stays in its carrier's hands until the crew goes back in (the rig hides the crew once the car is
+  // lod.lingerM away): never left lying by the box.
   state.old.visible = true;
   const k = s < c ? ease((s - b) / (c - b)) : 1;
   state.out = pull * (1 - k);
-  state.old.dx = aside[0] * k;
-  state.old.out = pull + (aside[1] - pull) * k;
-  // `side` is only for callers that want signed values; the state keeps outward metres.
-  return side;
+  setSlot(state.old, 0, pull, g.wheelRadius);
+  if (oldBy >= 0) {
+    const h = handsOf(members[oldBy], axle, side, g);
+    mixSlot(state.old, h.dx, h.out, h.y, k);
+  } else {
+    const aside = offsetNamed("aside") || [0, pull];
+    mixSlot(state.old, aside[0], aside[1], g.wheelRadius, k);
+  }
 };
 
 /** Fill `out` (crewStateFor(layout)) for `t` seconds since the car stopped (null / negative: the crew waits). */
 export const crewPoseInto = (out, layout, stopT) => {
-  const t = Number.isFinite(stopT) ? stopT : -Infinity;
+  // +Infinity is "long after the release" (the rig's crew lingering while its car drives off): the last poses. Before
+  // 07/12/2026 it fell to -Infinity, so a lingering crew snapped back to its waiting poses with the spares in hand.
+  const t = Number.isFinite(stopT) || stopT === Infinity ? stopT : -Infinity;
   out.t = t;
   // The lift (pit-crew.json lift): up over riseSec once jackUp ends, down over jackDown - off the ground only between
   // the end of jackUp and the end of jackDown.
@@ -300,7 +350,10 @@ export const crewPoseInto = (out, layout, stopT) => {
     lift = t > L.up && t < L.downEnd ? CREW.lift.liftHeightM * up * (1 - down) : 0;
   }
   out.lift = lift;
-  WHEELS.forEach((wheel) => {
+  // The posts first: the wheels follow the hands of the ones carrying them.
+  for (let k = 0; k < layout.members.length; k += 1) blendFrames(layout.members[k].frames, t, out.members[k], layout.members[k]);
+  for (let w = 0; w < WHEELS.length; w += 1) {
+    const wheel = WHEELS[w];
     const state = out.wheels[wheel];
     const corner = layout.tyres ? layout.corners[wheel] : null;
     if (!corner) {
@@ -308,11 +361,8 @@ export const crewPoseInto = (out, layout, stopT) => {
       state.fresh = false;
       state.spare.visible = false;
       state.old.visible = false;
-      return;
-    }
-    wheelInto(state, corner, t, wheelSide(wheel));
-  });
-  for (let k = 0; k < layout.members.length; k += 1) blendFrames(layout.members[k].frames, t, out.members[k], layout.members[k]);
+    } else wheelInto(state, corner, t, wheelSide(wheel), layout, out.members, wheel);
+  }
   out.refuel.engaged = Boolean(layout.refuel) && t >= layout.refuel.start && t < layout.refuel.end;
   out.release.up = t >= layout.release.at;
   return out;

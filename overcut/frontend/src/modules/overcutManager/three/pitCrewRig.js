@@ -12,15 +12,17 @@
  *    the pose's height (RF-3D-02);
  *  - the car lifted by the jacks and each wheel coming off and going back on inside its own window (the procedural
  *    car's `userData.wheels` pivots or the GLB's wheel nodes; a generic tyre for the cars listed in
- *    wheelSwap.useProxy), the tyre shown in the new compound from that wheel's gunOn (car-wide on the procedural
- *    car: the change shows once the last gun is on), the spare wheels waiting and the old ones put aside;
+ *    wheelSwap.useProxy), the old compound held from the moment the live race fits the new one until the last gun is
+ *    on (syncCompound; car-wide on the procedural car and on the GLB's compound rings), the spare wheels in the hands
+ *    of the men who fit them and the old ones carried away by the men who take them off (wheelSwap.carry);
  *  - the lollipop raised, or the lights gantry turning green, on release.
- * The crew waits in the box `crewLeadSec` before the car on air arrives (CAM-3, broadcast.json sequences.pitStop)
- * and stays there after the release until the car is `lod.lingerM` away.
+ * Every team's crew waits at its box on the lane's path `crewLeadSec` before its car arrives (CAM-3, broadcast.json
+ * sequences.pitStop) and stays there after the release until the car is `lod.lingerM` away.
  *
  * Performance (RNF-02): geometries, materials and parsed GLB shared by every team (materials cached by colour); the
  * figures and tools of a car are built once per stop layout and LOD tier; nothing is allocated in the per-frame path;
- * full crew only within `lod.fullCrewM` of the camera, capsules up to `lod.silhouetteM`, nothing beyond. The camera
+ * figures (LOD0 within `lod.fullCrewM`/2 of the camera, LOD1 beyond) up to `lod.silhouetteM`, nothing further; the
+ * capsules only when the crew files are missing. The camera
  * comes from a probe mesh that draws nothing (onBeforeRender), because the hook does not receive it.
  */
 
@@ -28,7 +30,9 @@ import * as THREE from "three";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { own } from "./fx/strays";
 import { boxPointOf, etaToBox } from "../components/director/pitSequence";
+import { pitPoseAtMetres } from "../engine/trackGeometry";
 import broadcast from "../data/balance/broadcast.json";
+import pitBalance from "../data/balance/race-pit.json";
 import CREW_ASSETS from "../data/pit-crew-assets.json";
 import { COMPOUND_COLORS } from "./carModel";
 import { crewLayoutFor, crewPoseInto, crewStateFor, genericStopPlan, PIT_CREW } from "./pitCrew";
@@ -36,6 +40,7 @@ import { WHEELS } from "../engine/sim/pitStop";
 import { loadGltfUrl } from "./assets/loader";
 
 const CREW_LEAD_SEC = broadcast.sequences.pitStop.crewLeadSec;
+const BOX_DECEL = pitBalance.pitLane.boxDecel;
 const CAPSULE = PIT_CREW.capsule;
 const LOD = PIT_CREW.lod;
 const BONES = ["root", "pelvis", "spine", "chest", "head", "upperArm.L", "upperArm.R", "foreArm.L", "foreArm.R", "hand.L", "hand.R", "thigh.L", "thigh.R", "shin.L", "shin.R"];
@@ -112,7 +117,7 @@ const tintFigure = (root, color, color2) => {
  */
 const loadCrewAssets = (manifest, renderer, load) => {
   const family = crewCacheFamily(manifest);
-  const fetchOne = (file) => (file ? load(crewAssetUrl(file, manifest), renderer, { family, label: file }).then((gltf) => gltf.scene).catch(() => null) : Promise.resolve(null));
+  const fetchOne = (file) => (file ? Promise.resolve().then(() => load(crewAssetUrl(file, manifest), renderer, { family, label: file })).then((gltf) => gltf.scene).catch(() => null) : Promise.resolve(null));
   const figureLods = manifest.figure && Array.isArray(manifest.figure.lod) ? manifest.figure.lod : [];
   const tools = Array.isArray(manifest.tools) ? manifest.tools : [];
   return Promise.all([
@@ -178,15 +183,16 @@ const createRecord = (scene) => {
   const group = own(new THREE.Group(), "crew");
   group.visible = false;
   if (scene) scene.add(group);
-  return { group, members: [], layout: null, state: null, plan: null, tier: null, built: null, active: false, anchor: { x: 0, z: 0, heading: 0, ground: 0 }, lastCompound: null, shownCompound: null, wheels: null, wheelsOf: null, quick: { total: 0 }, spares: null, gantry: null };
+  return { group, members: [], layout: null, state: null, plan: null, tier: null, built: null, active: false, anchor: { x: 0, z: 0, heading: 0, ground: 0 }, wheels: null, wheelsOf: null, quick: { total: 0 }, spares: null, gantry: null };
 };
 
 /**
  * The race's pit-crew rig on `scene`: one crew per car, built the first time the car needs it.
  *
- *   update(entry, pose, stopPlan, ctx)  ctx = { car, focusId, x, z, ground }: Race3D's per-car record (its `object`
- *                                       is the car), the pose this frame, the engine's stop plan (or null), and where
- *                                       the car is drawn. Returns the crew group, or null.
+ *   update(entry, pose, stopPlan, ctx)  ctx = { car, x, z, ground, circuit? }: Race3D's per-car record (its `object`
+ *                                       is the car), the pose this frame, the engine's stop plan (or null), where the
+ *                                       car is drawn and the circuit (its pit lane path places the waiting crew).
+ *                                       Returns the crew group, or null.
  *   crews                               the Map car id → crew group (for tests and the director).
  *   ready                               resolves when the crew files were looked for (loaded or not).
  *
@@ -195,8 +201,10 @@ const createRecord = (scene) => {
 export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = null, load = loadGltfUrl } = {}) => {
   const crews = new Map();
   const records = new Map();
-  // The race's compound of each car before its stop (the old wheels, and the tyre shown until gunOn).
-  const crewsLastCompound = new Map();
+  // Per car: the compound fitted before its stop and the one painted on it (syncCompound).
+  const tyres = new Map();
+  // Per team: where its box is (seen at a stop of one of its cars) and which car its crew is serving.
+  const boxes = new Map();
   const wheelTool = manifest && Array.isArray(manifest.tools) ? manifest.tools.find((tool) => tool.id === "wheel") : null;
   const wheelToolRadius = (wheelTool && wheelTool.nominalRadiusM) || PIT_CREW.defaultGeometry.wheelRadius;
   const camera = new THREE.Vector3();
@@ -225,12 +233,17 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
     cameraSeen = true;
   };
   if (scene) scene.add(probe);
+  // The crew files are fetched with the race, not when the first crew is needed: the first crew waiting for its car
+  // was drawn as capsules while its figures loaded.
+  if (hasFiles) ensureAssets();
 
+  // The figures at every distance they are drawn at (LOD0 near, LOD1 further); the capsules only stand in for missing
+  // crew files (build), never for distance: a crew waiting far from the camera used to be capsules that turned into
+  // figures as the camera came closer.
   const tierFor = (record) => {
-    if (!cameraSeen) return "capsule";
+    if (!cameraSeen) return "full1";
     const d = camera.distanceTo(record.group.position);
     if (d > LOD.silhouetteM) return "none";
-    if (d > LOD.fullCrewM) return "capsule";
     return d > LOD.fullCrewM / 2 ? "full1" : "full0";
   };
 
@@ -303,7 +316,8 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
           return new THREE.Mesh(geo.tyre, tyreMaterial(compound));
         };
         const spare = make(record.plan.compound || car.compound || null);
-        const old = make(record.lastCompound || null);
+        const before = tyres.get(car.id);
+        const old = make((before && before.before) || null);
         // The tyre blanket only on the new wheel (the old one comes off bare).
         old.traverse((node) => {
           if (node.name === "blanket") node.visible = false;
@@ -334,8 +348,8 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
     record.built = tier;
   };
 
-  /** Put the car's wheels back where they were (end of a stop, a jump out of it) and its compound to the race's. */
-  const restoreCar = (record, object, car) => {
+  /** Put the car's wheels back where they were (end of a stop, a jump out of it). */
+  const restoreCar = (record) => {
     if (record.wheels) {
       record.wheels.forEach((w) => {
         w.node.position[w.axis] = w.rest;
@@ -343,11 +357,9 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
       });
       record.wheels = null;
     }
-    if (record.shownCompound !== null && object?.userData?.setCompound && record.shownCompound !== car.compound) object.userData.setCompound(car.compound);
-    record.shownCompound = null;
   };
 
-  const applyCar = (record, object, car, state, stopping) => {
+  const applyCar = (record, object, state, stopping) => {
     if (!object || !stopping) return;
     object.position.y += state.lift;
     if (!record.wheels) record.wheels = movableWheelsOf(object);
@@ -360,15 +372,45 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
         w.proxyHidden = true;
       } else w.node.position[w.axis] = w.rest + w.sign * out * w.unit;
     }
-    // The compound shown (RF-SIM-12, §6.2): the new one from gunOn - car-wide on the procedural car, once every gun is on.
-    if (record.layout.tyres && object.userData?.setCompound) {
-      let fresh = true;
-      for (let k = 0; k < WHEELS.length; k += 1) if (!state.wheels[WHEELS[k]].fresh) fresh = false;
-      const wanted = fresh ? record.plan.compound || car.compound : record.lastCompound || car.compound;
-      if (wanted && wanted !== record.shownCompound) {
-        object.userData.setCompound(wanted);
-        record.shownCompound = wanted;
-      }
+  };
+
+  /**
+   * The compound the car shows (RF-SIM-12, HUD-PIT §6.2), every frame and for every car, crew drawn or not. The live
+   * race decides a stop and fits its compound (race.js applyPitStop: car.compound) when the car enters the pit lane in
+   * the engine - ahead of the race clock the view draws - and Race3D repaints the car as soon as car.compound changes.
+   * So the compound fitted before the stop (`before`, taken while the car is out of the lane with no stop planned) is
+   * held from that moment until the new tyres are on: once every gun is on (car-wide, the procedural car and the GLB's
+   * compound rings paint the whole car), or the car is past its box (RELEASE / EXIT_ROAD, the crew lingering).
+   * Before 07/12/2026 the rig took `before` from car.compound whenever the pose was out of the lane, so it was already
+   * the new compound when the stop began and the colour never changed in the box.
+   */
+  const syncCompound = (entry, object, car, pose, record) => {
+    if (!object || !object.userData || !object.userData.setCompound) return;
+    let tyre = tyres.get(car.id);
+    if (!tyre) {
+      tyre = { before: null, shown: undefined, seen: undefined, done: false };
+      tyres.set(car.id, tyre);
+    }
+    // What Race3D painted this frame (it repaints on its own when car.compound changes).
+    if (entry && entry.compound !== tyre.seen) {
+      tyre.seen = entry.compound;
+      tyre.shown = entry.compound;
+    }
+    const pending = Boolean(car.stopPlan) || Boolean(pose.inPit);
+    if (!pending) {
+      tyre.before = car.compound || null;
+      tyre.done = false;
+    }
+    if (pending && (pose.pitPhase === "RELEASE" || pose.pitPhase === "EXIT_ROAD")) tyre.done = true;
+    if (record && record.active && record.layout && record.layout.tyres && record.state && Number.isFinite(record.state.t)) {
+      let fresh = record.state.t > -Infinity;
+      for (let k = 0; k < WHEELS.length; k += 1) if (!record.state.wheels[WHEELS[k]].fresh) fresh = false;
+      if (fresh) tyre.done = true;
+    }
+    const want = pending && !tyre.done && tyre.before && tyre.before !== car.compound ? tyre.before : car.compound;
+    if (want && want !== tyre.shown) {
+      object.userData.setCompound(want);
+      tyre.shown = want;
     }
   };
 
@@ -395,8 +437,8 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
         const side = wheel[1] === "l" ? -1 : 1;
         const axle = wheel[0] === "f" ? g.frontX : g.rearX;
         const place = (obj, slot) => {
-          obj.visible = slot.visible && Number.isFinite(state.t);
-          obj.position.set(axle + slot.dx, g.wheelRadius, side * (g.trackHalf + slot.out));
+          obj.visible = slot.visible;
+          obj.position.set(axle + slot.dx, slot.y, side * (g.trackHalf + slot.out));
           obj.scale.setScalar(obj.isMesh && obj.geometry === tyreGeometry ? scale : scale / wheelToolRadius);
         };
         place(pair.spare, ws.spare);
@@ -413,47 +455,74 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
     }
   };
 
-  const update = (entry, pose, stopPlan, { car, focusId, x, z, ground }) => {
+  /**
+   * Where the crew waits for a car braking into its box (BOX_APPROACH, crewLeadSec before it stops): its box on the
+   * lane's own path - the engine's metres along the lane (pose.laneS) plus the braking distance v²/(2·boxDecel), the
+   * same rule the director uses (pitSequence boxPointOf) - with the lane's heading there. Without the circuit or the
+   * lane metres (older trails), pitSequence's straight-line estimate. Once per stop (RNF-02).
+   */
+  const waitingPointOf = (pose, circuit) => {
+    if (circuit && circuit.pit && Array.isArray(circuit.pit.path) && circuit.pit.path.length > 1 && Number.isFinite(pose.laneS) && Number.isFinite(pose.v) && BOX_DECEL > 0) {
+      return pitPoseAtMetres(circuit, pose.laneS + (Math.max(0, pose.v) * Math.max(0, pose.v)) / (2 * BOX_DECEL));
+    }
+    return boxPointOf(pose);
+  };
+
+  const update = (entry, pose, stopPlan, { car, x, z, ground, circuit = null }) => {
     let record = records.get(car.id);
     const object = entry ? entry.object : null;
     const stopped = Boolean(pose.stopped || pose.pitPhase === "STATIONARY") && !pose.garage;
-    const waiting = !stopped && car.id === focusId && etaToBox(pose) <= CREW_LEAD_SEC ? boxPointOf(pose) : null;
+    // Every team's crew is in its box before its car arrives (not only the car on air's): crewLeadSec before it stops
+    // while it brakes for the box, and - once the view knows where the team's box is (a stop of either of its cars) -
+    // from the moment the car is in the lane with a stop planned, still short of the box (the engine's lane metres).
+    const teamKey = car.teamId || car.teamRef || car.id;
+    const box = boxes.get(teamKey) || null;
+    const early = Boolean(box && !stopped && pose.inPit && !pose.garage && (stopPlan || car.stopPlan) && Number.isFinite(pose.laneS) && pose.laneS < box.laneS && pose.pitPhase !== "RELEASE" && pose.pitPhase !== "EXIT_ROAD" && (!box.busy || box.busy === car.id));
+    const waiting = !stopped && (early || etaToBox(pose) <= CREW_LEAD_SEC);
     const lingering = Boolean(record && record.active && pose.inPit && !pose.garage && !stopped && Math.hypot(x - record.anchor.x, z - record.anchor.z) < LOD.lingerM);
     if (!stopped && !waiting && !lingering) {
+      if (box && box.busy === car.id) box.busy = null;
       if (record) {
-        if (record.active) restoreCar(record, object, car);
+        if (record.active) restoreCar(record);
         record.active = false;
         record.group.visible = false;
         record.quick.total = 0;
       }
-      if (!pose.inPit && car.compound) {
-        if (record) record.lastCompound = car.compound;
-        else crewsLastCompound.set(car.id, car.compound);
-      }
+      syncCompound(entry, object, car, pose, null);
       return record ? record.group : null;
     }
     if (!record) {
       record = createRecord(scene);
-      record.lastCompound = crewsLastCompound.get(car.id) || null;
       records.set(car.id, record);
       crews.set(car.id, record.group);
       ensureAssets();
     }
-    // Where the box is: the car's spot once it stopped (or the waiting point), held until the crew goes.
+    // Where the box is: the waiting point on the lane, then the car's own spot once it stopped, held until the crew goes.
     if (!record.active) {
-      const at = waiting || { x, y: z, heading: pose.heading };
-      record.anchor.x = at.x;
-      record.anchor.z = at.y;
-      record.anchor.heading = at.heading;
-      record.anchor.ground = ground;
+      const at = early ? null : waiting ? waitingPointOf(pose, circuit) : null;
+      record.anchor.x = early ? box.x : at ? at.x : x;
+      record.anchor.z = early ? box.z : at ? at.y : z;
+      record.anchor.heading = early ? box.heading : at ? at.heading : pose.heading;
+      record.anchor.ground = early ? box.ground : ground;
       record.quick.total = 0;
     }
-    if (stopped && !waiting) {
+    if (stopped) {
       record.anchor.x = x;
       record.anchor.z = z;
       record.anchor.heading = pose.heading;
       record.anchor.ground = ground;
+      // The team's box, for its crews to wait at from the lane entry on the next stops (once per stop, RNF-02).
+      if (Number.isFinite(pose.laneS) && (!box || box.busy !== car.id)) {
+        const own = box || { x: 0, z: 0, heading: 0, ground: 0, laneS: 0, busy: null };
+        own.x = x;
+        own.z = z;
+        own.heading = pose.heading;
+        own.ground = ground;
+        own.laneS = pose.laneS;
+        boxes.set(teamKey, own);
+      }
     }
+    if (box || boxes.has(teamKey)) boxes.get(teamKey).busy = car.id;
     record.active = true;
     const group = record.group;
     group.visible = true;
@@ -494,7 +563,8 @@ export const createPitCrewRig = (scene, { manifest = CREW_ASSETS, renderer = nul
     if (record.built !== record.tier) build(record, car);
     crewPoseInto(record.state, record.layout, stopT);
     paint(record, record.state);
-    applyCar(record, object, car, record.state, stopped && Number.isFinite(stopT));
+    applyCar(record, object, record.state, stopped && Number.isFinite(stopT));
+    syncCompound(entry, object, car, pose, record);
     return group;
   };
   return { update, crews, get ready() { return ensureAssets(); } };
