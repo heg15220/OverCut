@@ -295,9 +295,18 @@
   cursor: default;
 }
 
+/* The card draws its own figure and words beside the gauge: only the cell (a short bar) is shown here, so the
+ * gauge's own head and side (HP-1, for the band) do not overlap the column's text. */
 .dc-col .mn-energy-gauge--mini {
-  width: 6px;
-  height: 18px;
+  flex: 0 0 34px;
+  width: 34px;
+  height: auto;
+}
+
+.dc-col .mn-energy-gauge--mini .mn-eg__head,
+.dc-col .mn-energy-gauge--mini .mn-eg__side,
+.dc-col .mn-energy-gauge--mini .mn-eg__ladder {
+  display: none;
 }
 
 .dc-overtake[data-state="armed"] {

@@ -100,15 +100,17 @@ const AeroChip = ({ chip }) => {
   if (!chip) return null;
   const name = cardWord(chip.kind === "active" ? "aero.active" : "aero.drs");
   const words = chip.elements.map((element) => `${chip.elements.length > 1 ? `${cardWord(`aero.${element.id}`)} ` : ""}${cardWord(`aero.${element.state}`)}`);
+  // Front and rear in the same state (the usual case in 2026) read as one word; split only when they differ.
+  const together = chip.elements.length > 1 && chip.elements.every((element) => element.state === chip.elements[0].state);
   return (
     <span className="dc-chip dc-aero" data-testid="card-aero" data-kind={chip.kind} aria-label={`${name}: ${words.join(", ")}`} title={`${name}: ${words.join(", ")}`}>
       <b>{name}</b>
-      {chip.elements.map((element) => (
-        <span key={element.id} className="dc-aero__el" data-el={element.id} data-state={element.state}>
-          {chip.elements.length > 1 ? `${cardWord(`aero.${element.id}`)} ` : ""}
+      {chip.elements.map((element, index) => (together && index > 0 ? null : (
+        <span key={element.id} className="dc-aero__el" data-el={together ? "all" : element.id} data-state={element.state}>
+          {chip.elements.length > 1 && !together ? `${cardWord(`aero.${element.id}`)} ` : ""}
           {cardWord(`aero.${element.state}`)}
         </span>
-      ))}
+      )))}
     </span>
   );
 };
