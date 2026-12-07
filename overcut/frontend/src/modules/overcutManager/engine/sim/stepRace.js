@@ -704,6 +704,9 @@ const energySetup = (state, rules, tables, pt, n) => {
       soc: new Float64Array(n),
       planned: new Float64Array(n),
       lapDep: new Float64Array(n),
+      // RF-SIM-05: what the lap's plan meant to deploy in a cell the car crossed off full throttle (traffic, a
+      // traction-limited exit), carried to the next full-throttle cells of the same lap.
+      missed: new Float64Array(n),
       lapHarv: new Float64Array(n),
       kCar: new Int32Array(n),
       kLo: new Int32Array(n),
@@ -902,6 +905,7 @@ const beginLap = (state, i, lap, t) => {
   const en = sim.en;
   en.lapFuel[i] = 0;
   en.lapDep[i] = 0;
+  en.missed[i] = 0;
   en.lapHarv[i] = 0;
   // The fuel this lap burns by the quick mode's model (laps of fuel x kg a lap).
   en.ledgerKg[i] = Math.max(0, (fuelBefore - car.fuel) * sim.kgPerLap);
@@ -2564,18 +2568,24 @@ const energyStepOf = (state, i, v, cell, inLane) => {
   const kmh = v * 3.6;
   const neutral = Boolean(state.safetyCar) || Boolean(sim.red);
   let dep = 0;
+  const r = ers.plan.rank[cell];
+  const planned = r >= 0 && r < en.kCar[i];
   if (!neutral && drive.throttle[i] >= 0.999 && sim.fullBin[cell] === 1 && !(drive.launching[i] && kmh < spec.startMinKmh)) {
-    const r = ers.plan.rank[cell];
-    if (r >= 0 && r < en.kCar[i]) {
+    // A planned cell, or (RF-SIM-05) any full-throttle cell of the plan while the lap still owes what a planned cell
+    // crossed off the throttle could not deploy: the mode's energy is spent in the lap, not lost to traffic.
+    const owed = !planned && r >= 0 && en.missed[i] > 0;
+    if (planned || owed) {
       dep = (storeKwAt(spec, kmh, car.overtakeActive) * dt) / 1000;
+      if (owed && dep > en.missed[i]) dep = en.missed[i];
       const limit = spec.deployPerLapMJ === null ? Infinity : spec.deployPerLapMJ - en.lapDep[i];
       const room = en.soc[i] < limit ? en.soc[i] : limit;
       if (dep > room) {
         dep = room > 0 ? room : 0;
         if (!ers.kers) en.clip[i] = 1;
       }
+      if (owed) en.missed[i] -= dep;
     } else if (!ers.kers) en.clip[i] = 1;
-  }
+  } else if (!neutral && planned) en.missed[i] += (storeKwAt(spec, kmh, car.overtakeActive) * dt) / 1000;
   let harv = 0;
   if (drive.throttle[i] === 0 && v > 5 && drive.lonA[i] < 0) {
     const braking = (pt.mass * -drive.lonA[i] * v) / 1000;
@@ -2586,7 +2596,9 @@ const energyStepOf = (state, i, v, cell, inLane) => {
     const room = cap < window ? cap : window;
     if (harv > room) harv = room > 0 ? room : 0;
   }
-  en.soc[i] += harv - dep;
+  // KERS (HUD-PIT §10.2 answer 2, §9.2): the store is the lap's 400 kJ allowance - it drains as it deploys and comes
+  // back whole at the line (beginLap); what the braking recovers is counted (lapHarv) but does not refill it mid-lap.
+  en.soc[i] += (ers.kers ? 0 : harv) - dep;
   en.lapDep[i] += dep;
   en.lapHarv[i] += harv;
   en.deployKw[i] = (dep * 1000) / dt + (drive.throttle[i] >= 0.999 && !neutral ? spec.mguhDirectKw : 0);
@@ -2802,6 +2814,7 @@ export const beginSessionLap = (state, i, lap, t, budget, tyreTime = 0) => {
   const en = sim.en;
   en.lapFuel[i] = 0;
   en.lapDep[i] = 0;
+  en.missed[i] = 0;
   en.lapHarv[i] = 0;
   en.ledgerKg[i] = 0;
   const drive = sim.drive;
