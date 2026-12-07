@@ -445,9 +445,10 @@ const rearWing = (spec, p) => {
       const lip = at(0);
       const hinge = [lip.x - chord * Math.cos(lip.angle), lip.y + chord * Math.sin(lip.angle)];
       span.translate(-hinge[0], -hinge[1], 0);
-      // The angle from the chord of all the flaps behind the mainplane (rw.chord × 0.4): on a three-element
-      // wing (2026) the top element alone is too short a lever and the gap would turn it past 60°.
-      p.flaps.push({ part: "rear", material: "carbon", geometry: span, hinge, maxAngle: rearFlapAngle(p.flapRow, rw.chord * 0.4) });
+      // HUD-PIT HP-3: the angle from the chord of the element that moves (this top flap), like a GLB's
+      // measured chordM; rearFlapAngle caps it (cameras.json aeroFlaps.maxRearAngleRad), so the short top
+      // element of the three-element 2026 wing does not turn past it.
+      p.flaps.push({ part: "rear", material: "carbon", geometry: span, hinge, chordM: chord, maxAngle: rearFlapAngle(p.flapRow, chord) });
     } else (i === 0 ? p.trim : p.carbon).push(span);
     lead -= chord * 0.72;
   }

@@ -372,6 +372,44 @@ Medido en la prueba de humo (7 diseños, 9 variantes, una por época como mínim
 (1980) a 198 KB (2019), lod1 56–95 KB, todos bajo los 300 KB de `helmets.budgetBytes`; base preparada en ~8 s y
 9 variantes en ~17 s con 3 lotes. Dos pasadas dan los mismos bytes (GLB sin comprimir, GLB final y manifiesto).
 
+## Alerones móviles (etapa `flaps`, HUD-PIT HP-3)
+
+`blender/split_flaps.py` separa el flap trasero (DRS 2011-2025) y, con aero activa (2026), las aletas delanteras de cada
+coche GLB en nodos propios, para que la vista los gire con lo que dice el motor (`wingOpen` / `frontWingOpen`; RF-3D-01,
+RF-3D-05, RF-3D-06, RF-SIM-08, SRS 6.2). Qué temporadas y si se mueven las delanteras lo dicen las filas de
+`data/balance/cameras.json aeroFlaps` (nunca un año en el pipeline).
+
+```bash
+export OVERCUT_ASSETS_CACHE=C:/Users/hugoe/Documents/Proyectos/OverCut/tools/assets/.cache   # desde un worktree
+python tools/assets/build_assets.py flaps --dry --jobs 4        # solo mide: data/car-flaps.json con estado y motivo
+python tools/assets/build_assets.py flaps --renders --jobs 4    # separa, renders de revisión y LOD en public/
+python tools/assets/build_assets.py flaps --only "^2026-" --renders
+```
+
+- **Detección geométrica** (normalize_car.py une todo en `body` y los nombres se pierden): placas laterales por el plano
+  dominante con la normal en ±X detrás del eje trasero; volumen entre placas por encima de `rearMinHeightM`; piezas
+  sueltas de lo cortado agrupadas por su caja en el perfil lateral (calcas, capas y tornillos van con su elemento); el
+  plano principal es el elemento más adelantado y el resto se mueve junto (en el alerón de tres elementos de 2026, los
+  dos de arriba). Una pieza casi toda dentro del volumen va entera (flaps de pocos triángulos que entran en la placa);
+  una soldada a las placas se corta por volumen. Bisagra en el borde de salida (trasero) o de ataque (delanteras),
+  medida en cortes del perfil (no en los vértices: un flap de pocos polígonos solo tiene vértices en las puntas).
+- **Aceptación automática** con los umbrales de `assets.config.json flaps.split` (`status: pending`): cuerda, bisagra,
+  triángulos, volumen, placa; lo primero que falla da el motivo (`chord`, `hinge`, `triangles`, `volume`, `endplate`,
+  `elements`; `front-*` para las delanteras). Licencia ND o `allowRecolor=false`: `licence-ND` sin tocar el GLB.
+- **Salidas** en la subcarpeta propia de la caché, **`.cache/flaps/`** (también desde un worktree): `<id>.lod<k>.aero.glb`
+  (partiendo del LOD0 con el volante separado si está al día) y `<id>.aero.json` (sello con *digest* de las entradas),
+  `renders/<id>.flaps.png` (corte lateral con el flap cerrado y abierto en rojo, 3/4 trasera y, con aero activa, 3/4
+  delantera) y `public/<temporada>/` (los LOD comprimidos con Meshopt + KTX2 antes de copiarlos a
+  `public/manager-assets/cars/`; solo los que caben en `maxLodBytes`, RNF-03). Escribe `data/car-flaps.json`
+  (versionado, generado: no se edita a mano).
+- **`lod_source`** (propiedad de HP-3): la etapa `cars` comprime `.aero.glb` > `.steer.glb` > plano, así que
+  `build_assets.py cars manifest --keep-circuits` (ola 2 de HUD-PIT, desde el checkout principal) rehace los LOD, el hero
+  y las entradas de coche del manifiesto con `modified: true` y los triángulos nuevos. `flaps` no toca
+  `manager-assets.json`.
+- **Revisión humana** de los renders (posterior): correcciones en `assets.config.json flaps.review.<id>` (`reject`,
+  `hinge` [y, z], `axis`, `volume` {xInner, yMin, zMin}, `frontVolume` {noseHalf, xInner}); se aplican en la siguiente
+  ejecución. Subir de nuevo las releases de coches necesita el permiso del usuario.
+
 ## Motores grabados (`engine_sounds.py`)
 
 ```bash

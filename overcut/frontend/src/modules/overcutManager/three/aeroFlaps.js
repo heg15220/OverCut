@@ -4,7 +4,8 @@
  * (RNF-07).
  *
  *   aeroFlapsFor(year)                → the era row ({ kind, rear, front }) or null (no moving flap that year)
- *   rearFlapAngle(row, flapChord)     → radians the top rear flap turns when fully open (from the slot gap)
+ *   rearFlapAngle(row, flapChord)     → radians the top rear flap turns when fully open (from the slot gap
+ *                                       and the model's flap chord, capped at maxRearAngleRad)
  *   frontFlapAngle(row)               → radians the 2026 front flaps turn when fully open, 0 without
  *   flapStep(current, target, dt)     → the opening share after `dt` real seconds (linear at the era's
  *                                       open / close rate, so a flap never jumps)
@@ -29,12 +30,17 @@ export const aeroFlapsFor = (year, data = AERO_FLAPS) => {
 
 /**
  * Turn of the top rear flap, fully open: it pivots on its trailing edge (where it is held to the
- * endplates) and its leading edge rises by the regulation slot gap, so sin(angle) = gap / chord.
+ * endplates) and its leading edge rises by the regulation slot gap, so sin(angle) = gap / chord, with
+ * `flapChord` the chord of the model's own moving flap (HUD-PIT HP-3: data/car-flaps.json chordM for a
+ * GLB, the top element for the procedural car). Never past aeroFlaps.maxRearAngleRad (HUD-PIT §4.6:
+ * < 25°): a short model flap would otherwise turn up to 67°.
  */
-export const rearFlapAngle = (row, flapChord) => {
+export const rearFlapAngle = (row, flapChord, data = AERO_FLAPS) => {
   if (!row || !row.rear || !(flapChord > 0)) return 0;
   const gap = row.rear.gapMm / 1000;
-  return Math.asin(Math.min(0.95, gap / flapChord));
+  const angle = Math.asin(Math.min(0.95, gap / flapChord));
+  const cap = data && data.maxRearAngleRad > 0 ? data.maxRearAngleRad : angle;
+  return Math.min(angle, cap);
 };
 
 /** Turn of the front flaps fully open (2026 active aero), 0 in a year without them. */

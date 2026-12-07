@@ -39,7 +39,7 @@
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { SESSION_BALANCE, advanceTo, carStatus, command, createSession, defaultCompound, nextSegment, runSegmentToEnd, sessionBestSectors, sessionRadioAt, sessionResult } from "../engine/sessionSim";
+import { SESSION_BALANCE, advanceTo, carStatus, command, createSession, defaultCompound, nextSegment, runSegmentToEnd, sessionBestSectors, sessionRadioAt, sessionResult, sessionWingsAt } from "../engine/sessionSim";
 import { Segmented, Tyre, readableOn } from "./atoms";
 import { Feed, HudMiniMap, PlaybackBar, SectorBars, SpeedCallout, StatusStrip, TimingTower } from "./Broadcast";
 import { boxDistanceOf, distanceText, isInPhase, isOutPhase, lapSectorsOf, runPhaseOf, runPhaseText, sessionYellowsAt, towerModeName, towerModesFor, yellowFlag } from "./tower";
@@ -464,7 +464,12 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
       };
     });
 
-  const sample = useCallback((car, at) => continuity.pose(car, at, carAt(car, at, circuit, baseLap)), [circuit, baseLap, continuity]);
+  // HUD-PIT HP-3 (RF-SIM-08, SRS 6.2): the engine's moving wings of each car at that instant (sessionWingsAt: DRS
+  // free or in its zones, 2026 straight mode) copied onto the pose, as the race's trail does; Race3D eases them.
+  const sample = useCallback(
+    (car, at) => ({ ...continuity.pose(car, at, carAt(car, at, circuit, baseLap)), ...sessionWingsAt(engineRef.current, car.id, at) }),
+    [circuit, baseLap, continuity],
+  );
 
   // RF-3D-04: the same engines and ambience as the race, one frame per repaint.
   const audio = useRaceAudio({ seed: `${options?.seed ?? year}::${kind}`, year });

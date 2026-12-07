@@ -25,8 +25,11 @@
  */
 
 import balance from "../../data/balance/sessions.json";
+import physicsData from "../../data/balance/race-physics.json";
 import { byYear, rulesFor } from "../rules";
 import { SIM_BALANCE, airEffect } from "../sim/stepRace";
+import { activeAeroTableOf, drsTableOf, wingsOf } from "../sim/aero";
+import { powertrainFor } from "../sim/powertrain";
 import { buildTrackTables, dAt, dirtyAt, inCorner } from "../sim/trackTables";
 
 export const TRAFFIC = balance.traffic;
@@ -143,4 +146,92 @@ export const trafficStep = (state, ctx, cars, dt) => {
     out.push({ kind: "air", entry, deltaSec, aheadId: ahead.car.id, gapSec: round3(gapSec), effect: deltaSec < 0 ? "tow" : deltaSec > 0 ? "dirty" : null });
   });
   return out;
+};
+
+// ------------------------------------------------------------------ moving wings (HUD-PIT HP-3)
+
+/**
+ * Where the reference trace is on the power, per time-share bin (1): the same rule as engine/sim/stepRace.js
+ * `fullBinsOf` (private there, and stepRace.js is outside HP-3's files; sessionWings.test.js checks both give the
+ * same bins): where it accelerates, and on the top-speed plateau of each straight within
+ * race-physics.json trace.fullThrottleTopShare of the peak its run reaches before the braking zone.
+ */
+export const fullBinsOf = (vRef, topShare = physicsData.trace.fullThrottleTopShare) => {
+  const M = vRef.length;
+  const peak = new Float64Array(M);
+  let start = 0;
+  for (let j = 0; j < M; j += 1) {
+    if (vRef[(j + 1) % M] < vRef[j]) {
+      start = (j + 1) % M;
+      break;
+    }
+  }
+  let run = 0;
+  for (let k = 0; k < M; k += 1) {
+    const j = (start - 1 - k + 2 * M) % M;
+    const next = vRef[(j + 1) % M];
+    run = next < vRef[j] ? vRef[j] : Math.max(run, vRef[j]);
+    peak[j] = run;
+  }
+  return Uint8Array.from(vRef, (v, j) => {
+    const next = vRef[(j + 1) % M];
+    return next > v * 1.0005 || (next >= v && v >= peak[j] * topShare) ? 1 : 0;
+  });
+};
+
+const aeroCache = new WeakMap();
+
+/**
+ * RF-SIM-08 / SRS 6.2 (HUD-PIT §4.3, enmienda §9.3): the wings of a session on this circuit, built once per circuit
+ * and year on the step race's own tables (trafficContextOf) and flap tables (engine/sim/aero.js): `zones` the DRS
+ * flap on the circuit's zones (drsTableOf), `free` open on every full-throttle straight of at least
+ * race-sim.json activeAero.minStraightM (DRS wherever the driver likes, 2011-2012: where a driver opens it),
+ * `straight` 2026's straight mode (activeAeroTableOf). The era's rule per session kind is rules.drs.sessions
+ * (era-defaults.json drsSessions). Null without a circuit, a trace or a rule (before 2011).
+ */
+export const sessionAeroOf = (circuit, era) => {
+  const ctx = trafficContextOf(circuit, era);
+  const rules = rulesFor(era);
+  const modes = rules.drs.sessions;
+  if (!ctx || !modes || !ctx.tables.traceLap) return null;
+  if (!aeroCache.has(circuit)) aeroCache.set(circuit, new Map());
+  const memo = aeroCache.get(circuit);
+  if (!memo.has(rules.year)) {
+    const { tables } = ctx;
+    let top = 0;
+    for (let j = 0; j < tables.M; j += 1) if (tables.vRef[j] > top) top = tables.vRef[j];
+    const pt = powertrainFor({ year: rules.year, layoutRef: circuit.ref || null, circuitTop: top > 0 ? top : null });
+    const fullBin = fullBinsOf(tables.vRef);
+    const used = new Set([modes.practice, modes.quali]);
+    memo.set(rules.year, {
+      M: tables.M,
+      modes,
+      wetLimit: rules.drs.disableVisibility !== false ? rules.drs.wetLimit : Infinity,
+      zones: used.has("zones") ? drsTableOf(tables, pt, { drs: { enabled: true }, activeAero: false }) : null,
+      free: used.has("free") ? activeAeroTableOf(tables, pt, { activeAero: true }, fullBin) : null,
+      straight: used.has("straight") ? activeAeroTableOf(tables, pt, { activeAero: true }, fullBin) : null,
+    });
+  }
+  return memo.get(rules.year);
+};
+
+const CLOSED = Object.freeze({ wingOpen: 0, frontWingOpen: 0 });
+
+/**
+ * The wings of one car in a session at time share `share` of the trace (HUD-PIT §4.3): the session kind's rule
+ * ("practice" or "quali") through the step race's own wingsOf (engine/sim/aero.js) on a one-car view of the
+ * session - DRS (free or in its zones) shut in the pit lane and in the wet (rules.drs.wetLimit), straight mode
+ * shut in the pit lane and when neutralised. {wingOpen, frontWingOpen}, plain 0 or 1 (the view eases them).
+ */
+export const sessionWingsOf = (aero, kind, share, { inPit = false, wetness = 0, neutral = false } = {}) => {
+  if (!aero || !Number.isFinite(share)) return CLOSED;
+  const mode = kind === "practice" ? aero.modes.practice : aero.modes.quali;
+  const table = mode ? aero[mode] : null;
+  if (!table) return CLOSED;
+  const cell = Math.min(aero.M - 1, Math.max(0, (frac(share) * aero.M) | 0));
+  const shut = inPit || wetness >= aero.wetLimit || neutral;
+  const view = mode === "straight"
+    ? { aero: { drs: null, active: table }, inPit: [inPit ? 1 : 0], drsOpen: [0] }
+    : { aero: { drs: table, active: null }, inPit: [inPit ? 1 : 0], drsOpen: [shut ? 0 : 1] };
+  return wingsOf(view, 0, cell, neutral);
 };

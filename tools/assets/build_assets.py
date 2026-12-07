@@ -1,7 +1,7 @@
 """Pipeline offline de assets de OverCut Manager (ADR-001, SRS 4.3, fase 2).
 
 Uso (desde la raíz del repo OverCut o desde tools/assets):
-  python tools/assets/build_assets.py [cars] [heroes] [circuits] [pitlane] [splines] [manifest] [steering] [cockpit] [helmets] [--only <id>] [--jobs 3] [--force] [--renders <carpeta>] [--review <carpeta>] [--keep-circuits] [--split-renders <carpeta>]
+  python tools/assets/build_assets.py [cars] [heroes] [circuits] [pitlane] [splines] [manifest] [steering] [cockpit] [helmets] [--only <id>] [--jobs 3] [--force] [--renders <carpeta>] [--review <carpeta>] [--keep-circuits] [--split-renders <carpeta>] [flaps [--dry] [--renders [carpeta]]]
   python tools/assets/build_assets.py --list-stages [etapas...]   lista las etapas que se ejecutarían, en orden, sin ejecutarlas
   python tools/assets/build_assets.py --help                      este texto
 
@@ -44,6 +44,17 @@ Etapas (orden de ejecución):
             etapa al final); con --split-renders <carpeta>, <id>.split.png (el nodo a 0°, +90° y -90° y un corte lateral). Los márgenes del
             corte en assets.config.json steering.split y, por coche, steering.review.<id>.split (RF-3D-05, RF-3D-04).
             El estado de cada coche (split o fallback con su motivo) va a data/car-steering.json `node`.
+
+  flaps     (HUD-PIT HP-3) separa los alerones móviles de cada coche de una temporada con fila en cameras.json
+            aeroFlaps (DRS 2011-2025: el flap trasero; aero activa 2026: también las aletas delanteras) en nodos propios
+            aero_flap_rear / aero_flap_front_l / _r (blender/split_flaps.py: detección geométrica entre las placas,
+            bisagra medida, aceptación automática con los umbrales de assets.config.json flaps.split y por coche
+            flaps.review.<id>). Parte del LOD0 con el volante separado si está al día; deja <caché>/flaps/
+            <id>.lod<k>.aero.glb y <id>.aero.json, escribe data/car-flaps.json y comprime en public/ los LOD de los
+            coches aceptados (solo si caben en 8 MB, RNF-03); la etapa cars los usa después (lod_source: aero > steer >
+            plano). Solo con la etapa explícita; --only <regex de id>; --dry solo mide (sin GLB ni renders);
+            --renders [carpeta] deja <caché>/flaps/renders/<id>.flaps.png (corte lateral cerrado y abierto, 3/4 trasera
+            y, con aero activa, 3/4 delantera) para la revisión humana. No toca manager-assets.json.
 
   cockpit   mide el borde de la cabina junto a la cabeza del piloto de cada coche procesado (cockpit_rims.mjs,
             sin Blender) y escribe data/car-cockpit.json, de donde three/assets/helmets.js seatFor sienta la cabeza a
@@ -366,11 +377,237 @@ _STEER_DIGESTS = {}
 
 
 def lod_source(ident, level):
-    """The LOD the cars stage compresses: <id>.lod<k>.steer.glb (the wheel as its own node) when the split is
-    current (steer_split), else the plain normalised LOD."""
+    """The LOD the cars stage compresses (HUD-PIT HP-3, the only package that edits this function):
+    <id>.lod<k>.aero.glb (the moving flaps as their own nodes, built on the steering split) when the flaps split is
+    current (flap_split), else <id>.lod<k>.steer.glb (the wheel as its own node) when that split is current
+    (steer_split), else the plain normalised LOD."""
+    if flap_split(ident):
+        return FLAPS / f"{ident}.lod{level}.aero.glb"
     if steer_split(ident):
         return OUT / "cars" / f"{ident}.lod{level}.steer.glb"
     return OUT / "cars" / f"{ident}.lod{level}.glb"
+
+
+# ------------------------------------------------------------------ flaps (HUD-PIT HP-3)
+
+# The moving flaps of every GLB car of a season with moving flaps (RF-3D-01, RF-3D-05, RF-3D-06, RF-SIM-08, SRS 6.2;
+# blender/split_flaps.py). Which seasons, and whether the front flaps move too, comes from the era rows of
+# data/balance/cameras.json aeroFlaps (the same rows the view reads), never from a year written here. Outputs go to
+# their own folder of the cache (HUD-PIT §8.3: a worktree points OVERCUT_ASSETS_CACHE at the main checkout's and only
+# writes under flaps/).
+FLAPS = CACHE / "flaps"
+FLAP_SCRIPTS = [HERE / "blender" / "split_flaps.py", HERE / "blender" / "find_steering.py", HERE / "blender" / "common.py"]
+CAMERAS = ROOT / "overcut/frontend/src/modules/overcutManager/data/balance/cameras.json"
+# Digest of each car's flaps inputs, filled by stage_flaps (empty outside it: the stored digest is trusted).
+_FLAP_DIGESTS = {}
+
+
+def flap_row(season):
+    """The era row of cameras.json aeroFlaps for a season, or None (no moving flap that year)."""
+    rows = json.loads(CAMERAS.read_text(encoding="utf-8"))["aeroFlaps"]["byEra"]
+    return next((r for r in rows if r["from"] <= season <= r["to"]), None)
+
+
+def flap_input(ident):
+    """The LOD0 split_flaps.py starts from: the steering split when it is current, else the plain LOD0."""
+    if steer_split(ident):
+        return OUT / "cars" / f"{ident}.lod0.steer.glb"
+    return OUT / "cars" / f"{ident}.lod0.glb"
+
+
+def flap_split(ident):
+    """The flaps split of a car (<cache>/flaps/<id>.aero.json) when it is current: status split (not a dry run), not
+    rejected in review, the inputs' digest unchanged and every <id>.lod<k>.aero.glb newer than the LOD0 it came
+    from. None otherwise (lod_source falls back to the steering split or the plain LOD)."""
+    path = FLAPS / f"{ident}.aero.json"
+    if not path.exists():
+        return None
+    row = json.loads(path.read_text(encoding="utf-8"))
+    if row.get("status") != "split" or row.get("dry") or not row.get("triangles"):
+        return None
+    if CONFIG.get("flaps", {}).get("review", {}).get(ident, {}).get("reject"):
+        return None
+    if row.get("digest") != _FLAP_DIGESTS.get(ident, row.get("digest")):
+        return None
+    source = OUT / "cars" / row.get("input", f"{ident}.lod0.glb")
+    for lod in row["triangles"]:
+        split = FLAPS / lod["file"]
+        if not split.exists() or (source.exists() and not newer(split, source)):
+            return None
+    return row
+
+
+def flap_options(ident):
+    """Thresholds for one car: assets.config.json flaps.split, with flaps.review.<id> (reject, hinge, axis, volume)
+    on top."""
+    cfg = CONFIG["flaps"]
+    base = {k: v for k, v in cfg["split"].items() if not k.startswith("$") and k not in ("status", "source")}
+    own = {k: v for k, v in cfg.get("review", {}).get(ident, {}).items() if k in ("reject", "hinge", "axis", "volume", "frontVolume")}
+    return {**base, **own}
+
+
+def manifest_cars():
+    """(season, teamRef) -> the car's entry of the versioned manifest (licence, allowRecolor), read only."""
+    data = json.loads((ROOT / CONFIG["manifest"]).read_text(encoding="utf-8"))
+    return {(c["season"], c["teamRef"]): c for c in data["cars"]}
+
+
+def stage_flaps(only=None, renders=None, jobs_n=3, dry=False, force=False):
+    """Alerones móviles (HUD-PIT HP-3, §4.2): blender/split_flaps.py sobre el LOD0 (con el volante separado si está al
+    día) de cada coche de una temporada con fila en cameras.json aeroFlaps; escribe <caché>/flaps/<id>.lod<k>.aero.glb
+    y <id>.aero.json, data/car-flaps.json (write_flaps) y, sin --dry, comprime los LOD separados en public/ (solo los
+    que pasan la aceptación y caben en RNF-03). --only <regex de id>; --renders: <caché>/flaps/renders/<id>.flaps.png.
+    No toca manager-assets.json (lo regenera `cars manifest --keep-circuits` en la ola 2)."""
+    pattern = re.compile(only) if only else None
+    entries = manifest_cars()
+    todo, rows = [], {}
+    FLAPS.mkdir(parents=True, exist_ok=True)
+    for job in car_jobs(None):
+        ident = job["id"]
+        row = flap_row(job["season"])
+        if row is None or (pattern and not pattern.search(ident)):
+            continue
+        info_path = OUT / "cars" / f"{ident}.json"
+        source = flap_input(ident)
+        if not info_path.exists() or not source.exists():
+            continue
+        info = json.loads(info_path.read_text(encoding="utf-8"))
+        override = CONFIG["cars"].get("overrides", {}).get(ident, {})
+        lods = override.get("lods", CONFIG["cars"]["lods"])
+        opts = flap_options(ident)
+        entry = entries.get((job["season"], job["teamRef"]), {})
+        steer = OUT / "cars" / f"{ident}.steer.json"
+        steer_digest = json.loads(steer.read_text(encoding="utf-8")).get("digest") if steer.exists() and source.name.endswith(".steer.glb") else None
+        front = bool(row.get("front"))
+        stat = source.stat()
+        _FLAP_DIGESTS[ident] = _digest(*FLAP_SCRIPTS, opts, lods, front, source.name, stat.st_size, int(stat.st_mtime),
+                                       steer_digest, entry.get("license"), entry.get("allowRecolor"), dry)
+        stamp = FLAPS / f"{ident}.aero.json"
+        if not force and stamp.exists() and json.loads(stamp.read_text(encoding="utf-8")).get("digest") == _FLAP_DIGESTS[ident] \
+                and (dry or flap_split(ident) or json.loads(stamp.read_text(encoding="utf-8")).get("status") != "split"):
+            rows[ident] = json.loads(stamp.read_text(encoding="utf-8"))
+            continue
+        gap = (row.get("rear") or {}).get("gapMm", 0)
+        cams = json.loads(CAMERAS.read_text(encoding="utf-8"))["aeroFlaps"]
+        todo.append([source, "--id", ident, "--wheelbase", info["wheelbaseM"], "--lods", ",".join(map(str, lods)), "--out", FLAPS,
+                     "--front", "1" if front else "0", "--licence", entry.get("license") or "", "--allow-recolor", "0" if entry.get("allowRecolor") is False else "1",
+                     "--gap-mm", gap, "--max-angle", cams.get("maxRearAngleRad", 0.43), "--front-angle", (row.get("front") or {}).get("angleRad", 0),
+                     "--opts", json.dumps(opts, separators=(",", ":")), "--digest", _FLAP_DIGESTS[ident]])
+    log(f"alerones a separar: {len(todo)} ({len(rows)} al día)")
+    failures = []
+    if todo:
+        batches = [todo[k::jobs_n] for k in range(jobs_n) if todo[k::jobs_n]]
+        extra = (["--dry"] if dry else []) + (["--renders", renders] if renders and not dry else [])
+
+        def run_batch(k):
+            arg_file = FLAPS / f"flaps.args.{k}.txt"
+            arg_file.write_text("\n".join([str(v) for car in batches[k] for v in car] + extra) + "\n", encoding="utf-8")
+            blender("split_flaps.py", FLAPS / f"flaps.part.{k}.json", f"@{arg_file}", logfile=FLAPS / f"flaps.blender.{k}.log", strict=True)
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=len(batches)) as pool:
+            for k, future in enumerate([pool.submit(run_batch, k) for k in range(len(batches))]):
+                try:
+                    future.result()
+                except Exception as error:  # noqa: BLE001
+                    failures.append((f"flaps {k}", str(error)))
+        for car in todo:
+            ident = car[2]
+            stamp = FLAPS / f"{ident}.aero.json"
+            if stamp.exists():
+                rows[ident] = json.loads(stamp.read_text(encoding="utf-8"))
+    if not dry:
+        rows = publish_flaps(rows, jobs_n, failures)
+    write_flaps(rows, partial=bool(pattern))
+    return failures
+
+
+def publish_flaps(rows, jobs_n, failures):
+    """The accepted cars' LODs (Meshopt + KTX2, like stage_cars) into public/: only when each fits RNF-03 (8 MiB);
+    a car whose compressed LOD does not fit stays as it was in public/ and goes to fallback (reason size)."""
+    limit = CONFIG["flaps"]["split"].get("maxLodBytes", 8 * 1024 * 1024)
+
+    def one(ident):
+        row = rows[ident]
+        season = int(ident.split("-")[0])
+        override = CONFIG["cars"].get("overrides", {}).get(ident, {})
+        sizes = override.get("textureSize", CONFIG["cars"]["textureSize"])
+        staged = []
+        for lod, size in zip(row["triangles"], sizes):
+            src = FLAPS / lod["file"]
+            tmp = FLAPS / "public" / str(season) / f"{ident}.lod{lod['level']}.glb"
+            if not newer(tmp, src):
+                compress(src, tmp, size, keep_nodes=True, logfile=FLAPS / "public" / f"{ident}.lod{lod['level']}.log")
+            staged.append(tmp)
+        too_big = [p.name for p in staged if p.stat().st_size > limit]
+        row["lodBytes"] = [p.stat().st_size for p in staged]
+        if too_big:
+            return ident, f"{', '.join(too_big)} > {limit} B"
+        for p in staged:
+            dst = PUBLIC / "cars" / str(season) / p.name
+            if not dst.exists() or dst.read_bytes() != p.read_bytes():
+                shutil.copy2(p, dst)
+        return ident, None
+
+    split = [i for i, r in rows.items() if r.get("status") == "split" and not r.get("dry") and flap_split(i)]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, jobs_n)) as pool:
+        for future in concurrent.futures.as_completed([pool.submit(one, i) for i in split]):
+            try:
+                ident, problem = future.result()
+            except Exception as error:  # noqa: BLE001
+                failures.append(("flaps publish", str(error)))
+                continue
+            if problem:
+                rows[ident].update({"status": "fallback", "reason": "size", "detail": problem, "modified": False})
+                log("alerón sin publicar (RNF-03)", ident, problem)
+    return rows
+
+
+def write_flaps(rows, partial=False):
+    """data/car-flaps.json (generated, never edited by hand; HUD-PIT §4.2 step 7): per car status split|fallback with
+    its reason, modified, rear {node, axis, sign, chordM, hingeM}, front [{node, axis, sign, chordM, hingeM}] and the
+    flap triangles per LOD. With --only, the other cars keep their rows."""
+    cfg = CONFIG["flaps"]
+    target = ROOT / cfg["data"]
+    cars = {}
+    if partial and target.exists():
+        cars = json.loads(target.read_text(encoding="utf-8")).get("cars", {})
+    review = cfg.get("review", {})
+    for ident in sorted(rows):
+        row = rows[ident]
+        note = review.get(ident, {})
+        status = row.get("status")
+        if note.get("reject"):
+            status, row = "fallback", {**row, "reason": "review", "detail": note["reject"]}
+        if row.get("dry") and status == "split":
+            status = "split" if flap_split(ident) else "pending"
+        entry = {"status": status, "reason": row.get("reason") if status != "split" else None, "modified": status == "split"}
+        if row.get("detail") and status != "split":
+            entry["detail"] = row["detail"]
+        rear = row.get("rear") or {}
+        if rear.get("chordM") is not None:
+            entry["measured"] = {"chordM": rear["chordM"], "hingeM": rear.get("hingeM"), "xInnerM": rear.get("xInnerM"),
+                                 "elements": len(rear.get("elements") or [])}
+        if status == "split":
+            entry["rear"] = {"node": "aero_flap_rear", "axis": note.get("axis", "x"), "sign": 1,
+                             "chordM": rear["chordM"], "hingeM": rear["hingeM"]}
+            entry["front"] = [{"node": f["node"], "axis": "x", "sign": 1, "chordM": f["chordM"], "hingeM": f["hingeM"]}
+                              for f in (row.get("front") or [])]
+            entry["triangles"] = [sum(t["flaps"].values()) for t in row.get("triangles", [])]
+            if row.get("lodBytes"):
+                entry["lodBytes"] = row["lodBytes"]
+        cars[ident] = entry
+    counted = [c for c in cars.values()]
+    data = {
+        "$comment": "GENERADO por tools/assets/build_assets.py flaps (blender/split_flaps.py; HUD-PIT HP-3 §4.2): no editar a mano; las correcciones van en tools/assets/assets.config.json flaps.review.<id> (reject, hinge, axis, volume). RF-3D-01, RF-3D-05, RF-3D-06, RF-SIM-08, SRS 6.2. Marco del GLB normalizado (metros, Y arriba, morro a -Z, origen en el eje trasero a nivel del suelo). status split: el GLB lleva el flap trasero como nodo propio aero_flap_rear (origen en la bisagra, el borde de salida en el eje del coche; ejes del GLB: girar sobre su X local con signo +1 levanta el borde de ataque) y, con aero activa, aero_flap_front_l/_r (bisagra en el borde de ataque; signo +1 baja el borde de salida); chordM es la cuerda medida del flap (o de los flaps que se mueven juntos) para three/aeroFlaps.js rearFlapAngle; three/assets/assetCar.js levelFrom rellena asset.flapNodes con estas filas. status fallback: el GLB queda con el alerón fijo, con reason (chord, hinge, triangles, volume, endplate, elements, front-*, licence-ND, review, size, error) y detail; pending: medido en seco, sin LOD separados todavía. modified: el GLB CC-BY se ha modificado (separado en nodos), el showroom lo dice junto al autor y la licencia.",
+        "version": 1,
+        "thresholds": {k: v for k, v in cfg["split"].items() if not k.startswith("$")},
+        "summary": {"cars": len(counted), "split": sum(1 for c in counted if c["status"] == "split"),
+                    "fallback": sum(1 for c in counted if c["status"] == "fallback"),
+                    "pending": sum(1 for c in counted if c["status"] == "pending")},
+        "cars": cars,
+    }
+    target.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    log(f"alerones: {data['summary']} -> {target.relative_to(ROOT)}")
 
 
 import threading
@@ -993,6 +1230,10 @@ def stage_manifest(only=None, keep_circuits=False):
         split = steer_split(job["id"])
         if split:
             info["lods"] = [{**lod, "triangles": t["total"]} for lod, t in zip(info["lods"], split["triangles"])]
+        # HUD-PIT HP-3: the flaps' LODs (aero_flap_* nodes) have their own counts too, and the GLB is modified.
+        flaps = flap_split(job["id"])
+        if flaps:
+            info["lods"] = [{**lod, "triangles": t["total"]} for lod, t in zip(info["lods"], flaps["triangles"])]
         prov = provenance(RAW / job["release"] / job["file"])
         allow = prov["license"] in ("CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "CC-BY-3.0")
         entry = curated[str(job["season"])][job["teamRef"]]
@@ -1008,6 +1249,8 @@ def stage_manifest(only=None, keep_circuits=False):
             "thumb": f"thumbs/{job['id']}.png" if (PUBLIC / "thumbs" / f"{job['id']}.png").exists() else None,
             "metrics": {k: info[k] for k in ("lengthM", "widthM", "heightM", "wheelbaseM", "trackFrontM", "trackRearM", "wheelRadiusM", "wheelHubs", "noseZ", "tailZ", "scaleApplied", "wheels") if k in info},
             **prov, "allowRecolor": allow and "ND" not in (prov["license"] or ""),
+            # HUD-PIT HP-3 (RF-3D-06): separated into flap nodes, a modification of the CC-BY model.
+            **({"modified": True} if flaps else {}),
             # Sin verificación en provenance.json queda null y las builds públicas lo excluyen.
             "riskRipped": None,
             **car_risk.get((job["season"], job["teamRef"]), {}),
@@ -1477,6 +1720,13 @@ def _stage_steering(o):
     return stage_steering(o["only"], o["renders"], o["jobs"], o["split_renders"])
 
 
+def _stage_flaps(o):
+    # --renders without a folder (or with one): the flaps' review renders, by default <cache>/flaps/renders.
+    folder = o["renders"] if o["renders"] and not o["renders"].startswith("--") and o["renders"] not in STAGES else None
+    renders = (str(Path(folder).resolve()) if folder else str(FLAPS / "renders")) if o["flap_renders"] else None
+    return stage_flaps(o["only"], renders, o["jobs"], o["dry"], o["force"])
+
+
 def _stage_cockpit(o):
     return stage_cockpit(o["only"])
 
@@ -1506,6 +1756,7 @@ STAGES = {
     "heroes": _stage_heroes,
     "steering": _stage_steering,
     # HP-3: flaps
+    "flaps": _stage_flaps,
     "cockpit": _stage_cockpit,
     "helmets": _stage_helmets,
     # HP-5: crew
@@ -1536,13 +1787,16 @@ def main():
     options = {
         "review": args[args.index("--review") + 1] if "--review" in args else None,
         "only": args[args.index("--only") + 1] if "--only" in args else None,
-        "renders": args[args.index("--renders") + 1] if "--renders" in args else None,
+        "renders": args[args.index("--renders") + 1] if "--renders" in args and args.index("--renders") + 1 < len(args) else None,
         "jobs": int(args[args.index("--jobs") + 1]) if "--jobs" in args else 3,
         "force": "--force" in args,
         # Absolute: Blender runs from tools/assets, the path is the caller's.
         "split_renders": str(Path(args[args.index("--split-renders") + 1]).resolve()) if "--split-renders" in args else None,
         "keep_circuits": "--keep-circuits" in args,
         "only_driver": "--only-driver" in args,
+        # HUD-PIT HP-3: split_flaps.py measures only (no GLB, no renders), and draws the review renders.
+        "dry": "--dry" in args,
+        "flap_renders": "--renders" in args,
     }
     failures = []
     for name in stages:

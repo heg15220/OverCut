@@ -5,7 +5,8 @@
     "1982-1983: el repostaje era legal (Brabham lo usó); SRS 6.2 dice 'prohibido desde 1984'. El modelo lo deja desactivado, como hacía race.js; enmienda propuesta: refuelling=true opcional en 1982-1983 cuando haya pack.",
     "2010-2013: los diez primeros salen con el neumático de Q3 (no Q2), ya propuesto en CLAUDE.md.",
     "Fase 5 (packs de todas las temporadas): teamOrdersBanned pasa a 2003-2010 (la prohibición se anunció tras la temporada 2002) y los proveedores de 1976 son los de f1db (Bridgestone y Dunlop corrieron en Japón); techo de gasto 2021-2023, 2025 y 2026 verificado.",
-    "SIM-C0 (F1M24-CHINA GS-08): drsProcedure por años, leído en los reglamentos FIA 2011 (técnico, art. 3.18.2), 2018 (art. 21.5) y 2024 (art. 22.1); el resto pending. El agua sigue cerrando el DRS con drs.wetLimit de race-eras.json (la FIA lo deja a criterio del director de carrera por visibilidad). Tras un VSC el motor espera como tras un SC, aunque el texto FIA solo dice 'safety car period': pending hasta leer la redacción de cada año."
+    "SIM-C0 (F1M24-CHINA GS-08): drsProcedure por años, leído en los reglamentos FIA 2011 (técnico, art. 3.18.2), 2018 (art. 21.5) y 2024 (art. 22.1); el resto pending. El agua sigue cerrando el DRS con drs.wetLimit de race-eras.json (la FIA lo deja a criterio del director de carrera por visibilidad). Tras un VSC el motor espera como tras un SC, aunque el texto FIA solo dice 'safety car period': pending hasta leer la redacción de cada año.",
+    "HUD-PIT §9.3 (enmienda a RF-SIM-08, aceptada como propuesta por el usuario el 07/12/2026, status pending): 'DRS de 2011 a 2025 con zonas por circuito y regla de 1 s; desactivado con lluvia, en las dos primeras vueltas, tras un reinicio con SC y con amarilla en la zona. En 2026, aero activa (alerón delantero y trasero) en las rectas designadas, cerrada con SC, VSC y bandera roja. En libres y clasificación, DRS libre en 2011-2012 y en zonas desde 2013; aero activa 2026 en todas las sesiones'. La parte de sesiones va en el campo drsSessions (NV, por verificar contra el reglamento deportivo FIA de cada año)."
   ],
   "fields": {
     "pitLaneSpeed": [
@@ -52,6 +53,12 @@
     "activeAero": [
       { "from": 1950, "to": 2025, "value": false },
       { "from": 2026, "to": 2026, "value": true }
+    ],
+    "drsSessions": [
+      { "from": 1950, "to": 2010, "value": null, "status": "source", "note": "HUD-PIT HP-3 (RF-SIM-08, enmienda §9.3): sin DRS ni aero activa antes de 2011 (campos drs y activeAero): ningún alerón se mueve en libres ni en clasificación. Valor: {practice, quali} con 'free' (DRS donde el piloto quiera: el motor lo abre en cada recta a fondo), 'zones' (solo en las zonas de DRS del circuito, sin la regla de 1 s) o 'straight' (aero activa: modo recta en las rectas a fondo); engine/rules.js lo da como rules.drs.sessions y engine/sessionSim/stepSession.js sessionWingsOf lo aplica." },
+      { "from": 2011, "to": 2012, "value": { "practice": "free", "quali": "free" }, "status": "pending", "note": "De memoria (NV): en 2011 y 2012 el DRS se podía usar en cualquier punto en libres y clasificación (salvo con lluvia). Por verificar en el reglamento deportivo FIA de cada año." },
+      { "from": 2013, "to": 2025, "value": { "practice": "zones", "quali": "zones" }, "status": "pending", "note": "De memoria (NV): desde 2013 el DRS en libres y clasificación solo en las zonas designadas, sin la regla del segundo. Por verificar en el reglamento deportivo FIA (2013) y sus revisiones." },
+      { "from": 2026, "to": 2026, "value": { "practice": "straight", "quali": "straight" }, "status": "pending", "note": "De memoria (NV): la aero activa de 2026 (modo recta, alerones delantero y trasero) se usa en las rectas designadas en todas las sesiones. Por verificar en el reglamento deportivo FIA 2026." }
     ],
     "safetyCar": [
       { "from": 1950, "to": 1992, "value": false },

@@ -48,7 +48,9 @@ class StagesTest(unittest.TestCase):
         self.mod = importlib.reload(build_assets)
 
     def test_same_stage_names(self):
-        self.assertEqual(sorted(set(self.mod.STAGES) - set(PACKAGE_STAGES)), sorted(OLD_NAMES))
+        # The old stages, plus only the wave-1 packages' own stages in their holes (HP-3 flaps, HP-4 pitlane, HP-5 crew).
+        self.assertTrue(set(OLD_NAMES) <= set(self.mod.STAGES))
+        self.assertTrue(set(self.mod.STAGES) - set(OLD_NAMES) <= {"flaps", "pitlane", "crew"})
 
     def test_hp4_pitlane_stage(self):
         # HUD-PIT HP-4 (§5.2 layer 1, §8.1): pitlane right after circuits (it reads its prepared GLBs) and before

@@ -176,6 +176,9 @@
     "closeSec": 0.25,
     "timingStatus": "pending",
     "timingSource": "NV, diseño propio: el DRS hidráulico se ve abrir en unas décimas y cerrar algo más rápido al frenar; sin cifra medida",
+    "maxRearAngleRad": 0.43,
+    "maxRearAngleStatus": "pending",
+    "maxRearAngleSource": "HUD-PIT HP-3 (§4.6 test 2: ángulo máximo < 25°), NV: tope del giro del flap trasero. Las cuerdas medidas en los GLB (data/car-flaps.json, 0,08-0,44 m) y la del elemento superior del procedural de 2026 son más cortas que la real en muchos modelos y asin(hueco/cuerda) pasaría de 25° (hasta 67°); con el tope el borde de ataque sube cuerda·sin(0,43) en vez del hueco reglamentario. Por verificar con imágenes de TV del giro real del flap.",
     "byEra": [
       { "from": 2011, "to": 2018, "kind": "drs", "rear": { "gapMm": 50 }, "front": null, "status": "pending", "source": "FIA Formula One Technical Regulations 2011, art. 3.18 (hueco máximo de 50 mm entre los elementos del alerón trasero con el DRS abierto); pending citar el apartado exacto" },
       { "from": 2019, "to": 2025, "kind": "drs", "rear": { "gapMm": 85 }, "front": null, "status": "pending", "source": "FIA Formula One Technical Regulations 2019 (el hueco del DRS sube a 85 mm con el alerón trasero más ancho); pending citar el artículo exacto" },

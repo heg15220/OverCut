@@ -13,6 +13,8 @@ import racePitSchema from "../../data/balance/race-pit.schema.json";
 import HUD from "../../data/balance/hud.json";
 import CAMERAS from "../../data/balance/cameras.json";
 import RACE_PIT from "../../data/balance/race-pit.json";
+import carFlapsSchema from "./schema/car-flaps.schema.json";
+import CAR_FLAPS from "../../data/car-flaps.json";
 import { dirDeadbandKw } from "../../components/energyModel";
 
 const validate = (schema, data) => {
@@ -37,7 +39,14 @@ describe("HUD-PIT data schemas (§8.2)", () => {
 
   it.todo("HP-1: hud.json broadcast.telemetry.{layout, core, pedals, energy, aeroChip, fuel, boost} against hud.schema.json");
   it.todo("HP-2: hud.json driverPanel.{compact, stateTitle, stopWindow, effects, fuel, gaps, pitCard, hoverDelayMs} and layout.cards.foldIn against hud.schema.json");
-  it.todo("HP-3: data/car-flaps.json against car-flaps.schema.json and cameras.json aeroFlaps against cameras.schema.json");
+  it("HP-3: data/car-flaps.json against car-flaps.schema.json and cameras.json aeroFlaps against cameras.schema.json", () => {
+    [[carFlapsSchema, CAR_FLAPS], [camerasSchema, CAMERAS]].forEach(([schema, data]) => {
+      const { ok, errors } = validate(schema, data);
+      expect(errors).toBeNull();
+      expect(ok).toBe(true);
+    });
+    expect(CAMERAS.aeroFlaps.maxRearAngleStatus).toBe("pending");
+  });
   it("HP-4: race-pit.json pitLane.entryApproach against data/balance/race-pit.schema.json (off until OVT-3, §5.4)", () => {
     const { ok, errors } = validate(racePitSchema, RACE_PIT);
     expect(errors).toBeNull();

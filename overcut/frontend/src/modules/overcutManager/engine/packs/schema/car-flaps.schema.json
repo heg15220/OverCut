@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "HUD-PIT HP-3 (RF-3D-01, RF-3D-05, RF-3D-06, RF-SIM-08, SRS 6.2; RNF-07): data/car-flaps.json, generado por tools/assets/build_assets.py flaps (blender/split_flaps.py). Marco del GLB normalizado (metros, Y arriba, morro a -Z, origen en el eje trasero a nivel del suelo).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$comment", "version", "thresholds", "summary", "cars"],
+  "definitions": {
+    "vec3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node", "axis", "sign", "chordM", "hingeM"],
+      "properties": {
+        "node": {"type": "string", "pattern": "^aero_flap_(rear|front_l|front_r)$"},
+        "axis": {"enum": ["x", "y", "z"]},
+        "sign": {"enum": [1, -1]},
+        "chordM": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "hingeM": {"$ref": "#/definitions/vec3"}
+      }
+    },
+    "reason": {
+      "enum": ["chord", "hinge", "triangles", "volume", "endplate", "elements", "front-chord", "front-hinge", "front-triangles",
+               "front-volume", "front-endplate", "front-elements", "licence-ND", "review", "size", "error"]
+    }
+  },
+  "properties": {
+    "$comment": {"type": "string"},
+    "version": {"const": 1},
+    "thresholds": {
+      "type": "object",
+      "required": ["rearMinHeightM", "endplateMarginM", "minChordM", "maxChordM", "frontAheadOfAxleM", "minTriangles", "maxTriangles", "status"],
+      "properties": {
+        "rearMinHeightM": {"type": "number", "exclusiveMinimum": 0},
+        "endplateMarginM": {"type": "number", "minimum": 0},
+        "minChordM": {"type": "number", "exclusiveMinimum": 0},
+        "maxChordM": {"type": "number", "exclusiveMinimum": 0},
+        "frontAheadOfAxleM": {"type": "number", "minimum": 0},
+        "minTriangles": {"type": "integer", "minimum": 1},
+        "maxTriangles": {"type": "integer", "minimum": 1},
+        "status": {"enum": ["pending", "measured"]},
+        "source": {"type": "string"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cars", "split", "fallback", "pending"],
+      "properties": {
+        "cars": {"type": "integer", "minimum": 0},
+        "split": {"type": "integer", "minimum": 0},
+        "fallback": {"type": "integer", "minimum": 0},
+        "pending": {"type": "integer", "minimum": 0}
+      }
+    },
+    "cars": {
+      "type": "object",
+      "propertyNames": {"pattern": "^(19|20)[0-9]{2}-[a-z0-9-]+$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "reason", "modified"],
+        "properties": {
+          "status": {"enum": ["split", "fallback", "pending"]},
+          "reason": {"oneOf": [{"type": "null"}, {"$ref": "#/definitions/reason"}]},
+          "detail": {"type": "string"},
+          "modified": {"type": "boolean"},
+          "measured": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "chordM": {"type": "number", "minimum": 0},
+              "hingeM": {"$ref": "#/definitions/vec3"},
+              "xInnerM": {"type": "number", "minimum": 0},
+              "elements": {"type": "integer", "minimum": 0}
+            }
+          },
+          "rear": {"$ref": "#/definitions/node"},
+          "front": {"type": "array", "items": {"$ref": "#/definitions/node"}, "maxItems": 2},
+          "triangles": {"type": "array", "items": {"type": "integer", "minimum": 0}, "maxItems": 3},
+          "lodBytes": {"type": "array", "items": {"type": "integer", "minimum": 0}, "maxItems": 3}
+        },
+        "allOf": [
+          {"if": {"properties": {"status": {"const": "split"}}}, "then": {"required": ["rear", "front", "triangles"], "properties": {"modified": {"const": true}, "reason": {"type": "null"}}}},
+          {"if": {"properties": {"status": {"const": "fallback"}}}, "then": {"properties": {"modified": {"const": false}, "reason": {"$ref": "#/definitions/reason"}}}}
+        ]
+      }
+    }
+  }
+}

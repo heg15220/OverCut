@@ -1,0 +1,2872 @@
+{
+ "$comment": "GENERADO por tools/assets/build_assets.py flaps (blender/split_flaps.py; HUD-PIT HP-3 §4.2): no editar a mano; las correcciones van en tools/assets/assets.config.json flaps.review.<id> (reject, hinge, axis, volume). RF-3D-01, RF-3D-05, RF-3D-06, RF-SIM-08, SRS 6.2. Marco del GLB normalizado (metros, Y arriba, morro a -Z, origen en el eje trasero a nivel del suelo). status split: el GLB lleva el flap trasero como nodo propio aero_flap_rear (origen en la bisagra, el borde de salida en el eje del coche; ejes del GLB: girar sobre su X local con signo +1 levanta el borde de ataque) y, con aero activa, aero_flap_front_l/_r (bisagra en el borde de ataque; signo +1 baja el borde de salida); chordM es la cuerda medida del flap (o de los flaps que se mueven juntos) para three/aeroFlaps.js rearFlapAngle; three/assets/assetCar.js levelFrom rellena asset.flapNodes con estas filas. status fallback: el GLB queda con el alerón fijo, con reason (chord, hinge, triangles, volume, endplate, elements, front-*, licence-ND, review, size, error) y detail; pending: medido en seco, sin LOD separados todavía. modified: el GLB CC-BY se ha modificado (separado en nodos), el showroom lo dice junto al autor y la licencia.",
+ "version": 1,
+ "thresholds": {
+  "rearMinHeightM": 0.7,
+  "endplateMarginM": 0.02,
+  "minChordM": 0.07,
+  "maxChordM": 0.45,
+  "frontAheadOfAxleM": 0.3,
+  "minTriangles": 24,
+  "maxTriangles": 20000,
+  "endplateNormal": 0.85,
+  "endplateShareMax": 0.12,
+  "elementSpanShare": 0.6,
+  "pieceSpanShare": 0.25,
+  "overlayPadM": 0.006,
+  "overlayShare": 0.85,
+  "frontMaxHeightM": 0.5,
+  "frontMinChordM": 0.06,
+  "noseSearchM": 0.3,
+  "plateSearchM": 0.45,
+  "twinChordShare": 0.12,
+  "twinSpanShare": 0.1,
+  "wholePieceShare": 0.85,
+  "volumeToleranceM": 0.03,
+  "mainProfileShare": 0.6,
+  "maxLodBytes": 8388608,
+  "status": "pending",
+  "source": "HUD-PIT §4.5: valores iniciales de diseño (NV); los de detección (endplateNormal en adelante) son propios de split_flaps.py, revisados a ojo en los renders de .cache/flaps/renders/"
+ },
+ "summary": {
+  "cars": 76,
+  "split": 72,
+  "fallback": 4,
+  "pending": 0
+ },
+ "cars": {
+  "2011-ferrari": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1081,
+    "hingeM": [
+     0.0,
+     1.0215,
+     0.348
+    ],
+    "xInnerM": 0.3574,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1081,
+    "hingeM": [
+     0.0,
+     1.0215,
+     0.348
+    ]
+   },
+   "front": [],
+   "triangles": [
+    50,
+    19,
+    5
+   ],
+   "lodBytes": [
+    1898576,
+    1019072,
+    432008
+   ]
+  },
+  "2011-force-india": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1406,
+    "hingeM": [
+     0.0,
+     0.9985,
+     0.3447
+    ],
+    "xInnerM": 0.3554,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1406,
+    "hingeM": [
+     0.0,
+     0.9985,
+     0.3447
+    ]
+   },
+   "front": [],
+   "triangles": [
+    212,
+    84,
+    25
+   ],
+   "lodBytes": [
+    1022468,
+    563068,
+    249152
+   ]
+  },
+  "2011-hrt": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.2065,
+    "hingeM": [
+     0.0,
+     1.0074,
+     0.3208
+    ],
+    "xInnerM": 0.3599,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.2065,
+    "hingeM": [
+     0.0,
+     1.0074,
+     0.3208
+    ]
+   },
+   "front": [],
+   "triangles": [
+    30,
+    12,
+    3
+   ],
+   "lodBytes": [
+    2411608,
+    1072700,
+    429660
+   ]
+  },
+  "2011-lotus-racing": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1524,
+    "hingeM": [
+     0.0,
+     1.0371,
+     0.3546
+    ],
+    "xInnerM": 0.3673,
+    "elements": 3
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1524,
+    "hingeM": [
+     0.0,
+     1.0371,
+     0.3546
+    ]
+   },
+   "front": [],
+   "triangles": [
+    128,
+    51,
+    15
+   ],
+   "lodBytes": [
+    2490276,
+    1174768,
+    467108
+   ]
+  },
+  "2011-mclaren": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.2,
+    "hingeM": [
+     0.0,
+     1.0125,
+     0.3488
+    ],
+    "xInnerM": 0.3549,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.2,
+    "hingeM": [
+     0.0,
+     1.0125,
+     0.3488
+    ]
+   },
+   "front": [],
+   "triangles": [
+    240,
+    95,
+    28
+   ],
+   "lodBytes": [
+    2894956,
+    1279608,
+    509636
+   ]
+  },
+  "2011-mercedes": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.105,
+    "hingeM": [
+     0.0,
+     0.9579,
+     0.3715
+    ],
+    "xInnerM": 0.3485,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.105,
+    "hingeM": [
+     0.0,
+     0.9579,
+     0.3715
+    ]
+   },
+   "front": [],
+   "triangles": [
+    32,
+    12,
+    3
+   ],
+   "lodBytes": [
+    2503632,
+    1166932,
+    471776
+   ]
+  },
+  "2011-red-bull": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1469,
+    "hingeM": [
+     0.0,
+     1.0392,
+     0.3652
+    ],
+    "xInnerM": 0.3685,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1469,
+    "hingeM": [
+     0.0,
+     1.0392,
+     0.3652
+    ]
+   },
+   "front": [],
+   "triangles": [
+    144,
+    57,
+    17
+   ],
+   "lodBytes": [
+    1172516,
+    643792,
+    296248
+   ]
+  },
+  "2011-renault": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1268,
+    "hingeM": [
+     0.0,
+     0.9725,
+     0.3491
+    ],
+    "xInnerM": 0.3615,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1268,
+    "hingeM": [
+     0.0,
+     0.9725,
+     0.3491
+    ]
+   },
+   "front": [],
+   "triangles": [
+    44,
+    17,
+    5
+   ],
+   "lodBytes": [
+    3090864,
+    1233136,
+    475212
+   ]
+  },
+  "2011-sauber": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.0923,
+    "hingeM": [
+     0.0,
+     0.9796,
+     0.3441
+    ],
+    "xInnerM": 0.3495,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.0923,
+    "hingeM": [
+     0.0,
+     0.9796,
+     0.3441
+    ]
+   },
+   "front": [],
+   "triangles": [
+    44,
+    17,
+    5
+   ],
+   "lodBytes": [
+    2372668,
+    1028836,
+    382952
+   ]
+  },
+  "2011-toro-rosso": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1415,
+    "hingeM": [
+     0.0,
+     1.0167,
+     0.3485
+    ],
+    "xInnerM": 0.3572,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1415,
+    "hingeM": [
+     0.0,
+     1.0167,
+     0.3485
+    ]
+   },
+   "front": [],
+   "triangles": [
+    84,
+    33,
+    8
+   ],
+   "lodBytes": [
+    2482124,
+    1133544,
+    408652
+   ]
+  },
+  "2012-caterham": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1157,
+    "hingeM": [
+     0.0,
+     0.9875,
+     0.3367
+    ],
+    "xInnerM": 0.3487,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1157,
+    "hingeM": [
+     0.0,
+     0.9875,
+     0.3367
+    ]
+   },
+   "front": [],
+   "triangles": [
+    118,
+    47,
+    14
+   ],
+   "lodBytes": [
+    3418232,
+    1682660,
+    607480
+   ]
+  },
+  "2012-ferrari": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1045,
+    "hingeM": [
+     0.0,
+     1.0183,
+     0.3525
+    ],
+    "xInnerM": 0.3573,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1045,
+    "hingeM": [
+     0.0,
+     1.0183,
+     0.3525
+    ]
+   },
+   "front": [],
+   "triangles": [
+    110,
+    44,
+    13
+   ],
+   "lodBytes": [
+    4295448,
+    2034876,
+    741072
+   ]
+  },
+  "2012-force-india": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.0938,
+    "hingeM": [
+     0.0,
+     0.9787,
+     0.3426
+    ],
+    "xInnerM": 0.3547,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.0938,
+    "hingeM": [
+     0.0,
+     0.9787,
+     0.3426
+    ]
+   },
+   "front": [],
+   "triangles": [
+    112,
+    43,
+    12
+   ],
+   "lodBytes": [
+    4280784,
+    2035364,
+    732224
+   ]
+  },
+  "2012-hrt": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1426,
+    "hingeM": [
+     0.0,
+     0.9962,
+     0.3416
+    ],
+    "xInnerM": 0.3605,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1426,
+    "hingeM": [
+     0.0,
+     0.9962,
+     0.3416
+    ]
+   },
+   "front": [],
+   "triangles": [
+    34,
+    13,
+    3
+   ],
+   "lodBytes": [
+    4147792,
+    1929792,
+    699592
+   ]
+  },
+  "2012-lotus-f1": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1146,
+    "hingeM": [
+     0.0,
+     0.9607,
+     0.3618
+    ],
+    "xInnerM": 0.3543,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1146,
+    "hingeM": [
+     0.0,
+     0.9607,
+     0.3618
+    ]
+   },
+   "front": [],
+   "triangles": [
+    80,
+    32,
+    9
+   ],
+   "lodBytes": [
+    4189152,
+    1993008,
+    738452
+   ]
+  },
+  "2012-marussia": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1207,
+    "hingeM": [
+     0.0,
+     0.9785,
+     0.3493
+    ],
+    "xInnerM": 0.3571,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1207,
+    "hingeM": [
+     0.0,
+     0.9785,
+     0.3493
+    ]
+   },
+   "front": [],
+   "triangles": [
+    60,
+    24,
+    7
+   ],
+   "lodBytes": [
+    4214476,
+    1983288,
+    718584
+   ]
+  },
+  "2012-mclaren": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1025,
+    "hingeM": [
+     0.0,
+     0.9994,
+     0.3616
+    ],
+    "xInnerM": 0.3472,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1025,
+    "hingeM": [
+     0.0,
+     0.9994,
+     0.3616
+    ]
+   },
+   "front": [],
+   "triangles": [
+    140,
+    56,
+    16
+   ],
+   "lodBytes": [
+    4396328,
+    2121296,
+    791516
+   ]
+  },
+  "2012-mercedes": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.094,
+    "hingeM": [
+     0.0,
+     0.965,
+     0.3466
+    ],
+    "xInnerM": 0.3547,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.094,
+    "hingeM": [
+     0.0,
+     0.965,
+     0.3466
+    ]
+   },
+   "front": [],
+   "triangles": [
+    108,
+    43,
+    12
+   ],
+   "lodBytes": [
+    3969108,
+    1946096,
+    722620
+   ]
+  },
+  "2012-red-bull": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1148,
+    "hingeM": [
+     0.0,
+     0.9697,
+     0.3467
+    ],
+    "xInnerM": 0.3615,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1148,
+    "hingeM": [
+     0.0,
+     0.9697,
+     0.3467
+    ]
+   },
+   "front": [],
+   "triangles": [
+    188,
+    75,
+    22
+   ],
+   "lodBytes": [
+    3520132,
+    1604032,
+    562184
+   ]
+  },
+  "2012-sauber": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.0843,
+    "hingeM": [
+     0.0,
+     0.9721,
+     0.341
+    ],
+    "xInnerM": 0.3474,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.0843,
+    "hingeM": [
+     0.0,
+     0.9721,
+     0.341
+    ]
+   },
+   "front": [],
+   "triangles": [
+    92,
+    36,
+    10
+   ],
+   "lodBytes": [
+    4203120,
+    1947856,
+    708136
+   ]
+  },
+  "2012-toro-rosso": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.0852,
+    "hingeM": [
+     0.0,
+     0.9808,
+     0.345
+    ],
+    "xInnerM": 0.3568,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.0852,
+    "hingeM": [
+     0.0,
+     0.9808,
+     0.345
+    ]
+   },
+   "front": [],
+   "triangles": [
+    92,
+    36,
+    10
+   ],
+   "lodBytes": [
+    4058672,
+    1988184,
+    713048
+   ]
+  },
+  "2012-williams": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1243,
+    "hingeM": [
+     0.0,
+     0.978,
+     0.3416
+    ],
+    "xInnerM": 0.3539,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1243,
+    "hingeM": [
+     0.0,
+     0.978,
+     0.3416
+    ]
+   },
+   "front": [],
+   "triangles": [
+    46,
+    18,
+    5
+   ],
+   "lodBytes": [
+    4135216,
+    2027736,
+    757100
+   ]
+  },
+  "2013-caterham": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1095,
+    "hingeM": [
+     0.0,
+     0.9674,
+     0.3614
+    ],
+    "xInnerM": 0.3589,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1095,
+    "hingeM": [
+     0.0,
+     0.9674,
+     0.3614
+    ]
+   },
+   "front": [],
+   "triangles": [
+    192,
+    76,
+    22
+   ],
+   "lodBytes": [
+    969756,
+    499912,
+    192672
+   ]
+  },
+  "2013-ferrari": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1031,
+    "hingeM": [
+     0.0,
+     1.0355,
+     0.5882
+    ],
+    "xInnerM": 0.3655,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1031,
+    "hingeM": [
+     0.0,
+     1.0355,
+     0.5882
+    ]
+   },
+   "front": [],
+   "triangles": [
+    212,
+    84,
+    25
+   ],
+   "lodBytes": [
+    943252,
+    483632,
+    192516
+   ]
+  },
+  "2013-force-india": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.0894,
+    "hingeM": [
+     0.0,
+     0.9505,
+     0.3567
+    ],
+    "xInnerM": 0.3203,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.0894,
+    "hingeM": [
+     0.0,
+     0.9505,
+     0.3567
+    ]
+   },
+   "front": [],
+   "triangles": [
+    138,
+    55,
+    16
+   ],
+   "lodBytes": [
+    965944,
+    494492,
+    193796
+   ]
+  },
+  "2013-lotus-f1": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1064,
+    "hingeM": [
+     0.0,
+     0.9855,
+     0.5059
+    ],
+    "xInnerM": 0.36,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1064,
+    "hingeM": [
+     0.0,
+     0.9855,
+     0.5059
+    ]
+   },
+   "front": [],
+   "triangles": [
+    132,
+    52,
+    15
+   ],
+   "lodBytes": [
+    1034352,
+    514380,
+    198796
+   ]
+  },
+  "2013-marussia": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.0804,
+    "hingeM": [
+     0.0,
+     0.9316,
+     0.4092
+    ],
+    "xInnerM": 0.334,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.0804,
+    "hingeM": [
+     0.0,
+     0.9316,
+     0.4092
+    ]
+   },
+   "front": [],
+   "triangles": [
+    274,
+    109,
+    32
+   ],
+   "lodBytes": [
+    978084,
+    490032,
+    190592
+   ]
+  },
+  "2013-mclaren": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.089,
+    "hingeM": [
+     0.0,
+     0.9942,
+     0.5954
+    ],
+    "xInnerM": 0.3553,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.089,
+    "hingeM": [
+     0.0,
+     0.9942,
+     0.5954
+    ]
+   },
+   "front": [],
+   "triangles": [
+    67,
+    26,
+    7
+   ],
+   "lodBytes": [
+    973904,
+    485628,
+    190224
+   ]
+  },
+  "2013-mercedes": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.0904,
+    "hingeM": [
+     0.0,
+     0.9509,
+     0.3597
+    ],
+    "xInnerM": 0.3717,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.0904,
+    "hingeM": [
+     0.0,
+     0.9509,
+     0.3597
+    ]
+   },
+   "front": [],
+   "triangles": [
+    94,
+    37,
+    10
+   ],
+   "lodBytes": [
+    996092,
+    496772,
+    193808
+   ]
+  },
+  "2013-red-bull": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1154,
+    "hingeM": [
+     0.0,
+     0.98,
+     0.4493
+    ],
+    "xInnerM": 0.3541,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1154,
+    "hingeM": [
+     0.0,
+     0.98,
+     0.4493
+    ]
+   },
+   "front": [],
+   "triangles": [
+    176,
+    70,
+    21
+   ],
+   "lodBytes": [
+    1002504,
+    497000,
+    192640
+   ]
+  },
+  "2013-sauber": {
+   "status": "fallback",
+   "reason": "volume",
+   "modified": false,
+   "detail": "el nodo sale del volumen entre placas",
+   "measured": {
+    "chordM": 0.0837,
+    "hingeM": [
+     0.0,
+     0.9273,
+     0.2759
+    ],
+    "xInnerM": 0.3074,
+    "elements": 2
+   }
+  },
+  "2013-toro-rosso": {
+   "status": "fallback",
+   "reason": "volume",
+   "modified": false,
+   "detail": "el nodo sale del volumen entre placas",
+   "measured": {
+    "chordM": 0.0819,
+    "hingeM": [
+     0.0,
+     0.949,
+     0.3535
+    ],
+    "xInnerM": 0.3179,
+    "elements": 2
+   }
+  },
+  "2013-williams": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1188,
+    "hingeM": [
+     0.0,
+     0.9551,
+     0.3351
+    ],
+    "xInnerM": 0.3647,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1188,
+    "hingeM": [
+     0.0,
+     0.9551,
+     0.3351
+    ]
+   },
+   "front": [],
+   "triangles": [
+    30,
+    12,
+    3
+   ],
+   "lodBytes": [
+    984312,
+    488332,
+    188384
+   ]
+  },
+  "2014-caterham": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1202,
+    "hingeM": [
+     0.0,
+     1.0156,
+     0.3134
+    ],
+    "xInnerM": 0.3519,
+    "elements": 3
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1202,
+    "hingeM": [
+     0.0,
+     1.0156,
+     0.3134
+    ]
+   },
+   "front": [],
+   "triangles": [
+    110,
+    44,
+    13
+   ],
+   "lodBytes": [
+    2384972,
+    1149072,
+    432496
+   ]
+  },
+  "2014-ferrari": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1411,
+    "hingeM": [
+     0.0,
+     1.0328,
+     0.3308
+    ],
+    "xInnerM": 0.3579,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1411,
+    "hingeM": [
+     0.0,
+     1.0328,
+     0.3308
+    ]
+   },
+   "front": [],
+   "triangles": [
+    366,
+    146,
+    43
+   ],
+   "lodBytes": [
+    2186036,
+    1133960,
+    440268
+   ]
+  },
+  "2014-force-india": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1393,
+    "hingeM": [
+     0.0,
+     1.0345,
+     0.334
+    ],
+    "xInnerM": 0.3556,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1393,
+    "hingeM": [
+     0.0,
+     1.0345,
+     0.334
+    ]
+   },
+   "front": [],
+   "triangles": [
+    202,
+    79,
+    23
+   ],
+   "lodBytes": [
+    1997568,
+    1024504,
+    410804
+   ]
+  },
+  "2014-lotus-f1": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1106,
+    "hingeM": [
+     0.0,
+     1.0585,
+     0.367
+    ],
+    "xInnerM": 0.3594,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1106,
+    "hingeM": [
+     0.0,
+     1.0585,
+     0.367
+    ]
+   },
+   "front": [],
+   "triangles": [
+    204,
+    81,
+    24
+   ],
+   "lodBytes": [
+    1879240,
+    953056,
+    403132
+   ]
+  },
+  "2014-marussia": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1247,
+    "hingeM": [
+     0.0,
+     1.024,
+     0.38
+    ],
+    "xInnerM": 0.3476,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1247,
+    "hingeM": [
+     0.0,
+     1.024,
+     0.38
+    ]
+   },
+   "front": [],
+   "triangles": [
+    130,
+    52,
+    15
+   ],
+   "lodBytes": [
+    1761808,
+    958964,
+    387348
+   ]
+  },
+  "2014-mclaren": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1137,
+    "hingeM": [
+     0.0,
+     1.0916,
+     0.4134
+    ],
+    "xInnerM": 0.3556,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1137,
+    "hingeM": [
+     0.0,
+     1.0916,
+     0.4134
+    ]
+   },
+   "front": [],
+   "triangles": [
+    110,
+    44,
+    13
+   ],
+   "lodBytes": [
+    2161212,
+    1077832,
+    415676
+   ]
+  },
+  "2014-mercedes": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1268,
+    "hingeM": [
+     0.0,
+     1.1308,
+     0.3973
+    ],
+    "xInnerM": 0.3577,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1268,
+    "hingeM": [
+     0.0,
+     1.1308,
+     0.3973
+    ]
+   },
+   "front": [],
+   "triangles": [
+    142,
+    56,
+    16
+   ],
+   "lodBytes": [
+    2051056,
+    1054512,
+    423616
+   ]
+  },
+  "2014-red-bull": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1205,
+    "hingeM": [
+     0.0,
+     1.1118,
+     0.3787
+    ],
+    "xInnerM": 0.3548,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1205,
+    "hingeM": [
+     0.0,
+     1.1118,
+     0.3787
+    ]
+   },
+   "front": [],
+   "triangles": [
+    104,
+    41,
+    12
+   ],
+   "lodBytes": [
+    1934468,
+    990976,
+    386084
+   ]
+  },
+  "2014-sauber": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.0898,
+    "hingeM": [
+     0.0,
+     1.1154,
+     0.39
+    ],
+    "xInnerM": 0.3556,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.0898,
+    "hingeM": [
+     0.0,
+     1.1154,
+     0.39
+    ]
+   },
+   "front": [],
+   "triangles": [
+    108,
+    43,
+    12
+   ],
+   "lodBytes": [
+    2096848,
+    1067888,
+    415424
+   ]
+  },
+  "2014-toro-rosso": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.0974,
+    "hingeM": [
+     0.0,
+     1.0195,
+     0.3334
+    ],
+    "xInnerM": 0.357,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.0974,
+    "hingeM": [
+     0.0,
+     1.0195,
+     0.3334
+    ]
+   },
+   "front": [],
+   "triangles": [
+    132,
+    52,
+    15
+   ],
+   "lodBytes": [
+    1785488,
+    1004720,
+    401732
+   ]
+  },
+  "2014-williams": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1326,
+    "hingeM": [
+     0.0,
+     1.0345,
+     0.3292
+    ],
+    "xInnerM": 0.356,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1326,
+    "hingeM": [
+     0.0,
+     1.0345,
+     0.3292
+    ]
+   },
+   "front": [],
+   "triangles": [
+    106,
+    42,
+    12
+   ],
+   "lodBytes": [
+    1825356,
+    927704,
+    368852
+   ]
+  },
+  "2016-mclaren": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1225,
+    "hingeM": [
+     0.0,
+     0.9858,
+     0.3462
+    ],
+    "xInnerM": 0.3543,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1225,
+    "hingeM": [
+     0.0,
+     0.9858,
+     0.3462
+    ]
+   },
+   "front": [],
+   "triangles": [
+    120,
+    48,
+    14
+   ],
+   "lodBytes": [
+    991492,
+    569336,
+    224252
+   ]
+  },
+  "2016-red-bull": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1218,
+    "hingeM": [
+     0.0,
+     1.0137,
+     0.2732
+    ],
+    "xInnerM": 0.3555,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1218,
+    "hingeM": [
+     0.0,
+     1.0137,
+     0.2732
+    ]
+   },
+   "front": [],
+   "triangles": [
+    286,
+    113,
+    33
+   ],
+   "lodBytes": [
+    4010056,
+    1910232,
+    760728
+   ]
+  },
+  "2018-ferrari": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1614,
+    "hingeM": [
+     0.0,
+     0.9435,
+     0.5702
+    ],
+    "xInnerM": 0.4792,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1614,
+    "hingeM": [
+     0.0,
+     0.9435,
+     0.5702
+    ]
+   },
+   "front": [],
+   "triangles": [
+    634,
+    252,
+    75
+   ],
+   "lodBytes": [
+    6277204,
+    3483944,
+    1437364
+   ]
+  },
+  "2018-red-bull": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1391,
+    "hingeM": [
+     0.0,
+     0.9655,
+     0.4773
+    ],
+    "xInnerM": 0.453,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1391,
+    "hingeM": [
+     0.0,
+     0.9655,
+     0.4773
+    ]
+   },
+   "front": [],
+   "triangles": [
+    396,
+    158,
+    47
+   ],
+   "lodBytes": [
+    3330960,
+    1692788,
+    698164
+   ]
+  },
+  "2018-renault": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1265,
+    "hingeM": [
+     0.0,
+     0.9726,
+     0.4768
+    ],
+    "xInnerM": 0.453,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1265,
+    "hingeM": [
+     0.0,
+     0.9726,
+     0.4768
+    ]
+   },
+   "front": [],
+   "triangles": [
+    480,
+    192,
+    57
+   ],
+   "lodBytes": [
+    4441564,
+    2336540,
+    891804
+   ]
+  },
+  "2019-ferrari": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1858,
+    "hingeM": [
+     0.0,
+     0.9389,
+     0.5112
+    ],
+    "xInnerM": 0.5031,
+    "elements": 3
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1858,
+    "hingeM": [
+     0.0,
+     0.9389,
+     0.5112
+    ]
+   },
+   "front": [],
+   "triangles": [
+    1456,
+    581,
+    174
+   ],
+   "lodBytes": [
+    4385104,
+    2268896,
+    930632
+   ]
+  },
+  "2019-red-bull": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1371,
+    "hingeM": [
+     0.0,
+     0.917,
+     0.5488
+    ],
+    "xInnerM": 0.4966,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1371,
+    "hingeM": [
+     0.0,
+     0.917,
+     0.5488
+    ]
+   },
+   "front": [],
+   "triangles": [
+    154,
+    61,
+    17
+   ],
+   "lodBytes": [
+    996032,
+    523156,
+    201916
+   ]
+  },
+  "2020-mercedes": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1353,
+    "hingeM": [
+     0.0,
+     0.9892,
+     0.5713
+    ],
+    "xInnerM": 0.505,
+    "elements": 3
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1353,
+    "hingeM": [
+     0.0,
+     0.9892,
+     0.5713
+    ]
+   },
+   "front": [],
+   "triangles": [
+    818,
+    327,
+    98
+   ],
+   "lodBytes": [
+    4734636,
+    2491412,
+    1007196
+   ]
+  },
+  "2021-alpine": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1402,
+    "hingeM": [
+     0.0,
+     1.1116,
+     0.5742
+    ],
+    "xInnerM": 0.4993,
+    "elements": 3
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1402,
+    "hingeM": [
+     0.0,
+     1.1116,
+     0.5742
+    ]
+   },
+   "front": [],
+   "triangles": [
+    946,
+    378,
+    113
+   ],
+   "lodBytes": [
+    3645852,
+    1974696,
+    811012
+   ]
+  },
+  "2021-mclaren": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1315,
+    "hingeM": [
+     0.0,
+     1.0188,
+     0.4803
+    ],
+    "xInnerM": 0.5036,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1315,
+    "hingeM": [
+     0.0,
+     1.0188,
+     0.4803
+    ]
+   },
+   "front": [],
+   "triangles": [
+    248,
+    99,
+    29
+   ],
+   "lodBytes": [
+    1612608,
+    669040,
+    271216
+   ]
+  },
+  "2021-red-bull": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1392,
+    "hingeM": [
+     0.0,
+     1.108,
+     0.3121
+    ],
+    "xInnerM": 0.5044,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1392,
+    "hingeM": [
+     0.0,
+     1.108,
+     0.3121
+    ]
+   },
+   "front": [],
+   "triangles": [
+    2228,
+    891,
+    267
+   ],
+   "lodBytes": [
+    3069872,
+    1753088,
+    759416
+   ]
+  },
+  "2022-ferrari": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1488,
+    "hingeM": [
+     0.0,
+     0.9926,
+     0.5552
+    ],
+    "xInnerM": 0.5456,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1488,
+    "hingeM": [
+     0.0,
+     0.9926,
+     0.5552
+    ]
+   },
+   "front": [],
+   "triangles": [
+    1352,
+    540,
+    162
+   ],
+   "lodBytes": [
+    3356060,
+    1969044,
+    880372
+   ]
+  },
+  "2023-alphatauri": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.139,
+    "hingeM": [
+     0.0,
+     1.0321,
+     0.5537
+    ],
+    "xInnerM": 0.5906,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.139,
+    "hingeM": [
+     0.0,
+     1.0321,
+     0.5537
+    ]
+   },
+   "front": [],
+   "triangles": [
+    3124,
+    1249,
+    374
+   ],
+   "lodBytes": [
+    5003252,
+    2377604,
+    908020
+   ]
+  },
+  "2023-alpine": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1459,
+    "hingeM": [
+     0.0,
+     1.0184,
+     0.6001
+    ],
+    "xInnerM": 0.5712,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1459,
+    "hingeM": [
+     0.0,
+     1.0184,
+     0.6001
+    ]
+   },
+   "front": [],
+   "triangles": [
+    2304,
+    921,
+    275
+   ],
+   "lodBytes": [
+    4582672,
+    2057468,
+    797264
+   ]
+  },
+  "2023-aston-martin": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1459,
+    "hingeM": [
+     0.0,
+     1.0526,
+     0.5606
+    ],
+    "xInnerM": 0.5957,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1459,
+    "hingeM": [
+     0.0,
+     1.0526,
+     0.5606
+    ]
+   },
+   "front": [],
+   "triangles": [
+    2576,
+    1030,
+    308
+   ],
+   "lodBytes": [
+    5168196,
+    2333836,
+    912416
+   ]
+  },
+  "2023-ferrari": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1412,
+    "hingeM": [
+     0.0,
+     0.8918,
+     0.6168
+    ],
+    "xInnerM": 0.6302,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1412,
+    "hingeM": [
+     0.0,
+     0.8918,
+     0.6168
+    ]
+   },
+   "front": [],
+   "triangles": [
+    2636,
+    1054,
+    316
+   ],
+   "lodBytes": [
+    5419792,
+    2800884,
+    1093540
+   ]
+  },
+  "2023-mclaren": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1439,
+    "hingeM": [
+     0.0,
+     1.0194,
+     0.6468
+    ],
+    "xInnerM": 0.5821,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1439,
+    "hingeM": [
+     0.0,
+     1.0194,
+     0.6468
+    ]
+   },
+   "front": [],
+   "triangles": [
+    2652,
+    1059,
+    316
+   ],
+   "lodBytes": [
+    5420544,
+    2610604,
+    1029576
+   ]
+  },
+  "2023-mercedes": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1442,
+    "hingeM": [
+     0.0,
+     1.002,
+     0.5702
+    ],
+    "xInnerM": 0.557,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1442,
+    "hingeM": [
+     0.0,
+     1.002,
+     0.5702
+    ]
+   },
+   "front": [],
+   "triangles": [
+    1682,
+    672,
+    201
+   ],
+   "lodBytes": [
+    3893040,
+    2108988,
+    935148
+   ]
+  },
+  "2023-red-bull": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1436,
+    "hingeM": [
+     0.0,
+     1.0375,
+     0.5521
+    ],
+    "xInnerM": 0.5902,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1436,
+    "hingeM": [
+     0.0,
+     1.0375,
+     0.5521
+    ]
+   },
+   "front": [],
+   "triangles": [
+    3138,
+    1254,
+    376
+   ],
+   "lodBytes": [
+    4837292,
+    2339100,
+    896352
+   ]
+  },
+  "2024-rb": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1646,
+    "hingeM": [
+     0.0,
+     0.9505,
+     0.5527
+    ],
+    "xInnerM": 0.5309,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1646,
+    "hingeM": [
+     0.0,
+     0.9505,
+     0.5527
+    ]
+   },
+   "front": [],
+   "triangles": [
+    2155,
+    808,
+    215
+   ],
+   "lodBytes": [
+    6722580,
+    2760848,
+    866640
+   ]
+  },
+  "2024-red-bull": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.134,
+    "hingeM": [
+     0.0,
+     0.9856,
+     0.544
+    ],
+    "xInnerM": 0.5548,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.134,
+    "hingeM": [
+     0.0,
+     0.9856,
+     0.544
+    ]
+   },
+   "front": [],
+   "triangles": [
+    2230,
+    892,
+    267
+   ],
+   "lodBytes": [
+    3078608,
+    1683680,
+    736996
+   ]
+  },
+  "2025-alpine": {
+   "status": "fallback",
+   "reason": "volume",
+   "modified": false,
+   "detail": "el nodo sale del volumen entre placas",
+   "measured": {
+    "chordM": 0.1313,
+    "hingeM": [
+     0.0,
+     0.8381,
+     0.4863
+    ],
+    "xInnerM": 0.3759,
+    "elements": 2
+   }
+  },
+  "2025-aston-martin": {
+   "status": "fallback",
+   "reason": "elements",
+   "modified": false,
+   "detail": "1 elemento(s) entre placas: sin flap que separar"
+  },
+  "2025-ferrari": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1424,
+    "hingeM": [
+     0.0,
+     0.9973,
+     0.5485
+    ],
+    "xInnerM": 0.5368,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1424,
+    "hingeM": [
+     0.0,
+     0.9973,
+     0.5485
+    ]
+   },
+   "front": [],
+   "triangles": [
+    3614,
+    1445,
+    433
+   ],
+   "lodBytes": [
+    8145584,
+    3604940,
+    1431404
+   ]
+  },
+  "2025-mclaren": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1563,
+    "hingeM": [
+     0.0,
+     0.9466,
+     0.548
+    ],
+    "xInnerM": 0.5452,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1563,
+    "hingeM": [
+     0.0,
+     0.9466,
+     0.548
+    ]
+   },
+   "front": [],
+   "triangles": [
+    1303,
+    558,
+    185
+   ],
+   "lodBytes": [
+    4969396,
+    2070152,
+    843884
+   ]
+  },
+  "2025-red-bull": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1354,
+    "hingeM": [
+     0.0,
+     0.9856,
+     0.5442
+    ],
+    "xInnerM": 0.5669,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1354,
+    "hingeM": [
+     0.0,
+     0.9856,
+     0.5442
+    ]
+   },
+   "front": [],
+   "triangles": [
+    4581,
+    1832,
+    548
+   ],
+   "lodBytes": [
+    4907828,
+    2452600,
+    973616
+   ]
+  },
+  "2025-williams": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1459,
+    "hingeM": [
+     0.0,
+     0.9228,
+     0.5234
+    ],
+    "xInnerM": 0.5746,
+    "elements": 2
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1459,
+    "hingeM": [
+     0.0,
+     0.9228,
+     0.5234
+    ]
+   },
+   "front": [],
+   "triangles": [
+    1178,
+    471,
+    141
+   ],
+   "lodBytes": [
+    1904856,
+    914848,
+    359052
+   ]
+  },
+  "2026-audi": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.285,
+    "hingeM": [
+     0.0,
+     0.9774,
+     0.6301
+    ],
+    "xInnerM": 0.5476,
+    "elements": 3
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.285,
+    "hingeM": [
+     0.0,
+     0.9774,
+     0.6301
+    ]
+   },
+   "front": [
+    {
+     "node": "aero_flap_front_l",
+     "axis": "x",
+     "sign": 1,
+     "chordM": 0.2317,
+     "hingeM": [
+      -0.3637,
+      0.2282,
+      -4.2363
+     ]
+    },
+    {
+     "node": "aero_flap_front_r",
+     "axis": "x",
+     "sign": 1,
+     "chordM": 0.2317,
+     "hingeM": [
+      0.3637,
+      0.2282,
+      -4.2364
+     ]
+    }
+   ],
+   "triangles": [
+    10155,
+    4059,
+    1216
+   ],
+   "lodBytes": [
+    5516688,
+    2569784,
+    1022224
+   ]
+  },
+  "2026-cadillac": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.3063,
+    "hingeM": [
+     0.0,
+     0.9817,
+     0.6289
+    ],
+    "xInnerM": 0.5513,
+    "elements": 3
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.3063,
+    "hingeM": [
+     0.0,
+     0.9817,
+     0.6289
+    ]
+   },
+   "front": [
+    {
+     "node": "aero_flap_front_l",
+     "axis": "x",
+     "sign": 1,
+     "chordM": 0.3195,
+     "hingeM": [
+      -0.3505,
+      0.2485,
+      -4.3298
+     ]
+    },
+    {
+     "node": "aero_flap_front_r",
+     "axis": "x",
+     "sign": 1,
+     "chordM": 0.3194,
+     "hingeM": [
+      0.3505,
+      0.2485,
+      -4.3298
+     ]
+    }
+   ],
+   "triangles": [
+    5291,
+    2114,
+    631
+   ],
+   "lodBytes": [
+    4457528,
+    2331908,
+    962280
+   ]
+  },
+  "2026-ferrari": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.2183,
+    "hingeM": [
+     0.0,
+     1.0212,
+     0.6176
+    ],
+    "xInnerM": 0.5903,
+    "elements": 3
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.2183,
+    "hingeM": [
+     0.0,
+     1.0212,
+     0.6176
+    ]
+   },
+   "front": [
+    {
+     "node": "aero_flap_front_l",
+     "axis": "x",
+     "sign": 1,
+     "chordM": 0.3415,
+     "hingeM": [
+      -0.3739,
+      0.2513,
+      -4.4348
+     ]
+    },
+    {
+     "node": "aero_flap_front_r",
+     "axis": "x",
+     "sign": 1,
+     "chordM": 0.3415,
+     "hingeM": [
+      0.3739,
+      0.2513,
+      -4.4347
+     ]
+    }
+   ],
+   "triangles": [
+    7590,
+    3035,
+    909
+   ],
+   "lodBytes": [
+    4895388,
+    2395896,
+    969884
+   ]
+  },
+  "2026-mercedes": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1564,
+    "hingeM": [
+     0.0,
+     0.9753,
+     0.63
+    ],
+    "xInnerM": 0.5477,
+    "elements": 3
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1564,
+    "hingeM": [
+     0.0,
+     0.9753,
+     0.63
+    ]
+   },
+   "front": [
+    {
+     "node": "aero_flap_front_l",
+     "axis": "x",
+     "sign": 1,
+     "chordM": 0.2991,
+     "hingeM": [
+      -0.365,
+      0.2294,
+      -4.3816
+     ]
+    },
+    {
+     "node": "aero_flap_front_r",
+     "axis": "x",
+     "sign": 1,
+     "chordM": 0.2991,
+     "hingeM": [
+      0.365,
+      0.2293,
+      -4.3818
+     ]
+    }
+   ],
+   "triangles": [
+    7620,
+    3044,
+    912
+   ],
+   "lodBytes": [
+    4890660,
+    2433944,
+    989928
+   ]
+  },
+  "2026-red-bull": {
+   "status": "split",
+   "reason": null,
+   "modified": true,
+   "measured": {
+    "chordM": 0.1858,
+    "hingeM": [
+     0.0,
+     0.9701,
+     0.6248
+    ],
+    "xInnerM": 0.5521,
+    "elements": 3
+   },
+   "rear": {
+    "node": "aero_flap_rear",
+    "axis": "x",
+    "sign": 1,
+    "chordM": 0.1858,
+    "hingeM": [
+     0.0,
+     0.9701,
+     0.6248
+    ]
+   },
+   "front": [
+    {
+     "node": "aero_flap_front_l",
+     "axis": "x",
+     "sign": 1,
+     "chordM": 0.3528,
+     "hingeM": [
+      -0.3643,
+      0.2045,
+      -4.294
+     ]
+    },
+    {
+     "node": "aero_flap_front_r",
+     "axis": "x",
+     "sign": 1,
+     "chordM": 0.3527,
+     "hingeM": [
+      0.3643,
+      0.2045,
+      -4.294
+     ]
+    }
+   ],
+   "triangles": [
+    9966,
+    3986,
+    1195
+   ],
+   "lodBytes": [
+    4785392,
+    2404960,
+    990828
+   ]
+  }
+ }
+}
