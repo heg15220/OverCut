@@ -240,7 +240,7 @@ export default function DriverCard({
   const titleWord = cardWord(title.virtual ? "title.vsc" : `title.${title.key}`);
 
   // ---- the engineer's calls on the card's radio channel (RF-CMD-03), once per change
-  if (radioMemo && running) watchCalls(radioMemo, car.id, { windowState: stopWin?.state ?? null, share: hasBattery ? gauge.share : null, tyreState: tyreVerdict?.state ?? (tyreC ? null : temp.state) }, realNow);
+  if (radioMemo && running) watchCalls(radioMemo, car.id, { windowState: stopWin?.state ?? null, share: hasBattery && gauge.kind !== "allowance" ? gauge.share : null, tyreState: tyreVerdict?.state ?? (tyreC ? null : temp.state) }, realNow);
 
   // ---- RF-CMD-01: the automatic engineer (race.js setAuto, driver-attributes.json effects.engineer): a part on auto is
   // the driver's own call each lap; an order takes it to manual until "Auto" is picked again.

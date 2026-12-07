@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "tyre-markings.json (RF-SIM-03, RF-3D-02, RNF-07)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$comment", "status", "rubber", "plainLetters", "eras"],
+  "definitions": {
+    "colour": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "compound": { "enum": ["dry", "soft", "medium", "hard", "inter", "wet"] }
+  },
+  "properties": {
+    "$comment": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["V", "S", "NV"] },
+    "rubber": { "$ref": "#/definitions/colour" },
+    "plainLetters": { "$ref": "#/definitions/colour" },
+    "eras": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "style", "status", "note"],
+        "properties": {
+          "from": { "type": "integer", "minimum": 1950 },
+          "to": { "type": "integer", "maximum": 2100 },
+          "style": { "enum": ["plain", "groove", "stripe", "letters"] },
+          "marked": { "type": "array", "items": { "$ref": "#/definitions/compound" }, "uniqueItems": true },
+          "grooveColor": { "$ref": "#/definitions/colour" },
+          "grooveIndex": { "type": "integer", "minimum": 1 },
+          "grooveCount": { "type": "integer", "minimum": 1 },
+          "stripeColor": { "$ref": "#/definitions/colour" },
+          "colors": { "type": "object", "additionalProperties": false, "properties": { "soft": { "$ref": "#/definitions/colour" }, "medium": { "$ref": "#/definitions/colour" }, "hard": { "$ref": "#/definitions/colour" }, "dry": { "$ref": "#/definitions/colour" } } },
+          "wetColors": { "type": "object", "additionalProperties": false, "properties": { "inter": { "$ref": "#/definitions/colour" }, "wet": { "$ref": "#/definitions/colour" } } },
+          "status": { "enum": ["V", "S", "NV"] },
+          "note": { "type": "string", "minLength": 1 }
+        },
+        "allOf": [
+          { "if": { "properties": { "style": { "const": "groove" } } }, "then": { "required": ["marked", "grooveColor", "grooveIndex", "grooveCount"] } },
+          { "if": { "properties": { "style": { "const": "stripe" } } }, "then": { "required": ["marked", "stripeColor"] } },
+          { "if": { "properties": { "style": { "const": "letters" } } }, "then": { "required": ["colors"] } }
+        ]
+      }
+    }
+  }
+}

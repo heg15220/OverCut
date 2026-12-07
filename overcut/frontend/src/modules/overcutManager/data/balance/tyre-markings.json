@@ -1,0 +1,12 @@
+{
+  "$comment": "RF-SIM-03, RF-3D-02, SRS §6: cómo se distingue el compuesto montado en el neumático, por época (three/carModel.js tyreMarkingOf / compoundBandMaterial, y los anillos de los coches GLB, three/assets/assetCar.js). style: plain = sin marca de compuesto visible (solo el nombre del proveedor en blanco); groove = la goma más blanda lleva pintada de grooveColor la ranura grooveIndex de las grooveCount (neumáticos rayados); stripe = la más blanda lleva una banda stripeColor en el flanco; letters = las letras y la banda del flanco en el color de cada compuesto (colors). marked: los compuestos del motor (engine/rules.js tyres.compounds: soft/medium/hard desde 2007) que llevan la marca en groove/stripe. wetColors: el color de las letras y la banda de intermedio y lluvia cuando el proveedor los marca. rubber: el color de la goma, para el anillo opaco que tapa las marcas dibujadas en los GLB. Valores escritos de memoria (status S/NV con su nota): verificar con fotos de cada temporada antes de fijarlos.",
+  "status": "NV",
+  "rubber": "#141416",
+  "plainLetters": "#f1f1ee",
+  "eras": [
+    { "from": 1950, "to": 2006, "style": "plain", "status": "S", "note": "Sin marca de compuesto visible para el público (Goodyear, Bridgestone y Michelin hasta 2006)." },
+    { "from": 2007, "to": 2008, "style": "groove", "marked": ["soft"], "grooveColor": "#f1f1ee", "grooveIndex": 2, "grooveCount": 4, "status": "S", "note": "Bridgestone único: el compuesto más blando de los dos del fin de semana con una ranura pintada de blanco. El motor tiene tres compuestos; solo soft lleva la marca. La ranura exacta (grooveIndex) está sin verificar." },
+    { "from": 2009, "to": 2010, "style": "stripe", "marked": ["soft"], "stripeColor": "#3fae49", "status": "S", "note": "Slicks Bridgestone: banda verde en el flanco del compuesto más blando (opción)." },
+    { "from": 2011, "to": 2026, "style": "letters", "colors": { "soft": "#e10600", "medium": "#ffd400", "hard": "#f3f1e9" }, "wetColors": { "inter": "#43b02a", "wet": "#2f8fdd" }, "status": "NV", "note": "Pirelli: letras y banda del color del compuesto. Se usa el código de 2019 en adelante (blando rojo, medio amarillo, duro blanco) para los tres compuestos abstractos del motor; en 2011-2018 los colores dependían del compuesto concreto de cada GP (superblando, ultrablando, hiperblando...), y en 2011 el intermedio era azul claro y el de lluvia naranja." }
+  ]
+}

@@ -35,6 +35,7 @@ import { merge, rod, tyre } from "./geometry";
 import { bodyGeometry, carSpec, eraOf, markings } from "./carBody";
 import { flapEase } from "./aeroFlaps";
 import cameraData from "../data/balance/cameras.json";
+import TYRE_MARKINGS from "../data/balance/tyre-markings.json";
 import { createWheelPivot, wheelFrameOf } from "./steeringRig";
 import { CANVAS as WHEEL_CANVAS, drawWheelDisplay, gearText, wheelLayoutFor } from "./wheelDisplay";
 
@@ -264,38 +265,68 @@ export const tyreSupplier = (year) =>
 
 const bandMaterials = new Map();
 
+/** RF-SIM-03 (data/balance/tyre-markings.json): how a season marks its compounds on the tyre. */
+export const tyreMarkingEraOf = (year) => TYRE_MARKINGS.eras.find((row) => year >= row.from && year <= row.to) || TYRE_MARKINGS.eras[0];
+
 /**
- * The sidewall: the supplier's name round the tyre twice, in the compound's
- * colour in the Pirelli years (as the real ones are marked), white before, with
- * a coloured stripe from 2007 when compounds became visible to the public.
+ * What `compound` shows in `year`: the letters' colour, the sidewall band (null for none) and the painted groove
+ * (null for none) - the style of its era (plain before 2007, the white groove of the softer grooved tyre in 2007-08,
+ * the green band of the softer slick in 2009-10, Pirelli's coloured letters from 2011) and the wet tyres' colours.
  */
-const bandMaterial = (compound, year = 2024) => {
-  const color = COMPOUND_COLORS[compound] || "#e8e4d8";
+export const tyreMarkingOf = (compound, year = 2024) => {
+  const era = tyreMarkingEraOf(year);
+  const plain = TYRE_MARKINGS.plainLetters;
+  const marked = (era.marked || []).includes(compound);
+  const wet = era.wetColors && era.wetColors[compound];
+  if (era.style === "letters") {
+    const colour = wet || (era.colors && era.colors[compound]) || plain;
+    return { letters: colour, band: colour, groove: null };
+  }
+  if (era.style === "stripe") return { letters: plain, band: marked ? era.stripeColor : null, groove: null };
+  if (era.style === "groove") return { letters: plain, band: null, groove: marked ? era.grooveColor : null };
+  return { letters: plain, band: null, groove: null };
+};
+
+/**
+ * The sidewall: the supplier's name round the tyre twice and the compound's marking of its era (tyreMarkingOf).
+ * `opaque` paints the tyre's rubber under it, for the GLB cars' rings that must hide the marking the model brings
+ * drawn in (whatever compound its author gave it).
+ */
+const bandMaterial = (compound, year = 2024, opaque = false) => {
+  const marking = tyreMarkingOf(compound, year);
   const supplier = tyreSupplier(year);
-  const coloured = year >= 2007;
-  const key = `${supplier}|${coloured ? color : "plain"}`;
+  const label = supplier === "PIRELLI" && year >= 2011 ? "P ZERO · PIRELLI" : supplier;
+  const key = `${label}|${marking.letters}|${marking.band || "-"}|${opaque ? "opaque" : "clear"}`;
   if (bandMaterials.has(key)) return bandMaterials.get(key);
   let material;
-  if (typeof document === "undefined") material = new THREE.MeshStandardMaterial({ color, roughness: 0.6 });
+  const canvas = typeof document === "undefined" ? null : document.createElement("canvas");
+  let g = null;
+  try {
+    g = canvas && canvas.getContext("2d");
+  } catch (error) {
+    g = null;
+  }
+  if (!g) material = new THREE.MeshStandardMaterial({ color: marking.band || marking.letters, roughness: 0.6 });
   else {
-    const canvas = document.createElement("canvas");
     canvas.width = 512;
     canvas.height = 512;
-    const g = canvas.getContext("2d");
+    if (opaque) {
+      g.fillStyle = TYRE_MARKINGS.rubber;
+      g.fillRect(0, 0, 512, 512);
+    }
     g.translate(256, 256);
     // Ring geometry maps planar uvs over its outer square: radius 256 is the tyre's outer edge.
-    if (coloured) {
-      g.strokeStyle = color;
+    if (marking.band) {
+      g.strokeStyle = marking.band;
       g.lineWidth = 9;
       g.beginPath();
       g.arc(0, 0, 228, 0, Math.PI * 2);
       g.stroke();
     }
-    g.fillStyle = coloured && supplier === "PIRELLI" ? color : "#f1f1ee";
+    g.fillStyle = marking.letters;
     g.font = "900 34px Arial, sans-serif";
     g.textAlign = "center";
     g.textBaseline = "middle";
-    const label = supplier === "PIRELLI" && year >= 2011 ? "P ZERO · PIRELLI" : supplier;
     [0, Math.PI].forEach((offset) => {
       const letters = label.split("");
       const spread = Math.min(Math.PI * 0.85, letters.length * 0.105);
@@ -309,15 +340,28 @@ const bandMaterial = (compound, year = 2024) => {
     });
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
-    material = new THREE.MeshStandardMaterial({ map: texture, transparent: true, roughness: 0.7, depthWrite: false });
+    material = opaque
+      ? new THREE.MeshStandardMaterial({ map: texture, roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -1 })
+      : new THREE.MeshStandardMaterial({ map: texture, transparent: true, roughness: 0.7, depthWrite: false });
   }
   material.userData.shared = true;
   bandMaterials.set(key, material);
   return material;
 };
 
-/** The sidewall marking of `compound` in `year` (shared material), for the GLB cars' own wheels too (assetCar.js). */
-export const compoundBandMaterial = (compound, year) => bandMaterial(compound, year);
+/** The sidewall marking of `compound` in `year` (shared material); `opaque` for the GLB cars' own wheels (assetCar.js). */
+export const compoundBandMaterial = (compound, year, opaque = false) => bandMaterial(compound, year, opaque);
+
+/** The paint of a marked groove (2007-08), one shared material per colour. */
+const grooveMaterials = new Map();
+export const groovePaintMaterial = (colour) => {
+  if (!grooveMaterials.has(colour)) {
+    const material = new THREE.MeshStandardMaterial({ color: colour, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -1 });
+    material.userData.shared = true;
+    grooveMaterials.set(colour, material);
+  }
+  return grooveMaterials.get(colour);
+};
 
 /** A flat decal: text on a transparent canvas, cached by content. */
 const decalMaterials = new Map();
@@ -445,7 +489,17 @@ const wheelGeometry = (t, spec) => {
     ring.translate(0, 0, side * (t.w / 2 + 0.001));
     return ring;
   });
-  return { tyre: merge(parts.tyre), rim: merge(parts.rim), carbon: merge(parts.carbon), dark: merge(parts.dark), band: merge(bands) };
+  // RF-SIM-03 (tyre-markings.json groove): the painted groove of the softer grooved tyre, shown only when marked.
+  let groove = null;
+  if (t.grooves) {
+    const era = TYRE_MARKINGS.eras.find((row) => row.style === "groove");
+    const index = Math.min(t.grooves, era ? era.grooveIndex : 2);
+    const z = -t.w / 2 + (t.w * index) / (t.grooves + 1);
+    groove = new THREE.CylinderGeometry(t.r + 0.0015, t.r + 0.0015, 0.012, 48, 1, true);
+    groove.rotateX(Math.PI / 2);
+    groove.translate(0, 0, z);
+  }
+  return { tyre: merge(parts.tyre), rim: merge(parts.rim), carbon: merge(parts.carbon), dark: merge(parts.dark), band: merge(bands), groove };
 };
 
 /**
@@ -595,6 +649,7 @@ export const buildCar = ({ year = 2024, color = "#c8102e", color2, name = "", nu
 
   const wheels = [];
   const bands = [];
+  const grooves = [];
   [
     [spec.front, spec.ft, spec.tf, front, true],
     [spec.rear, spec.rt, spec.tr, rear, false],
@@ -613,6 +668,14 @@ export const buildCar = ({ year = 2024, color = "#c8102e", color2, name = "", nu
       const band = new THREE.Mesh(geometry.band, bandMaterial(compound, year));
       spin.add(band);
       bands.push(band);
+      if (geometry.groove) {
+        const paint = tyreMarkingOf(compound, year).groove;
+        const groove = new THREE.Mesh(geometry.groove, groovePaintMaterial(paint || TYRE_MARKINGS.plainLetters));
+        groove.name = "groove-paint";
+        groove.visible = Boolean(paint);
+        spin.add(groove);
+        grooves.push(groove);
+      }
       car.add(pivot);
       wheels.push({ pivot, spin, steer, radius: t.r });
     });
@@ -647,9 +710,17 @@ export const buildCar = ({ year = 2024, color = "#c8102e", color2, name = "", nu
     car.userData.setSteer = (angle) => pivot.userData.turn(angle);
   }
   if (hasWheelDisplay(year)) attachWheelDisplay(car, spec, WHEEL_DISPLAY.offset, null, car.userData.steering?.pivot || null);
+  // The compound it was built with (an asset car that replaces it starts painted with it, assetCar.js).
+  car.userData.compound = compound;
   car.userData.setCompound = (next) => {
+    car.userData.compound = next;
     bands.forEach((band) => {
       band.material = bandMaterial(next, year);
+    });
+    const paint = tyreMarkingOf(next, year).groove;
+    grooves.forEach((groove) => {
+      groove.visible = Boolean(paint);
+      if (paint) groove.material = groovePaintMaterial(paint);
     });
   };
   return car;
