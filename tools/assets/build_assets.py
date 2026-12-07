@@ -1018,6 +1018,13 @@ def engine_spline(item, data):
             marks = json.loads(reviewed_marks.read_text(encoding="utf-8")).get("pit") if reviewed_marks else None
         if pit and marks:
             pit.update({k: marks[k] for k in ("entryLine", "limitFrom", "limitTo", "exitBlend", "marksSource")})
+            # review.pit.limitLeadM (HUD-PIT HP-4/HP-5, 07/12/2026): la línea del limitador a estos metros de calle
+            # antes del primer box. racing_line.mjs la lleva hasta donde la calle deja de ir paralela a los garajes,
+            # y en una carretera de acceso larga y paralela (Albert Park: desde la T16) eso la adelantaría cientos de
+            # metros y pondría al coche a 60 km/h en toda la carretera.
+            lead = ((item.get("review") or {}).get("pit") or {}).get("limitLeadM")
+            if reviewed_lane and isinstance(lead, (int, float)) and marks.get("lengthM"):
+                pit["limitFrom"] = round(max(pit.get("entryLine") or 0, pit["boxFrom"] - lead / marks["lengthM"]), 4)
     if pit:
         entry["pit"] = pit
     # Parrilla pintada en la malla (RF-SIM-10, RF-3D-03): medida con extract_grid.py y revisada a ojo en
