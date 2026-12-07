@@ -3,7 +3,7 @@
   "$comment": "Esquema de data/balance/pit-crew.json (HUD-PIT HP-5 §6.4; RF-SIM-12, RF-STF-07, RF-3D-02, RNF-07): plantilla de mecánicos por era, puestos en el marco del coche, keyframes por rol sobre las etapas de planStop, herramientas, LOD de la vista y la tabla de poses que genera tools/assets/blender/build_pit_crew.py (15 huesos, cuaterniones locales [x, y, z, w]). Lo comprueban three/pitCrew.test.js y engine/packs/dataSchemas.hudPit.test.js.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["$comment", "version", "status", "frame", "defaultGeometry", "eras", "refuelRig", "release", "lift", "wheelSwap", "offsets", "transitionSec", "keyframes", "mistake", "tools", "tint", "lod", "capsule", "poses"],
+  "required": ["$comment", "version", "status", "frame", "defaultGeometry", "eras", "refuelRig", "release", "lift", "wheelSwap", "offsets", "transitionSec", "keyframes", "mistake", "tools", "tint", "lod", "retreat", "clearance", "capsule", "poses"],
   "definitions": {
     "status": {"enum": ["pending", "measured", "source"]},
     "kind": {"enum": ["jackFront", "jackRear", "gunner", "wheelOff", "wheelOn", "wheelChanger", "stabiliser", "frontWing", "release", "refuelNozzle", "refuelHose", "extinguisher"]},
@@ -102,7 +102,7 @@
         "requires": {"const": "rules.refuelling"},
         "status": {"$ref": "#/definitions/status"},
         "note": {"type": "string"},
-        "side": {"enum": ["l", "r"]},
+        "side": {"enum": ["l", "r", "garage"]},
         "roles": {"type": "array", "items": {"$ref": "#/definitions/role"}, "minItems": 1},
         "positions": {"$ref": "#/definitions/positions"}
       }
@@ -199,6 +199,27 @@
         "fullCrewM": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000},
         "silhouetteM": {"type": "number", "exclusiveMinimum": 0, "maximum": 2000},
         "lingerM": {"type": "number", "minimum": 0, "maximum": 100},
+        "status": {"$ref": "#/definitions/status"},
+        "note": {"type": "string"}
+      }
+    },
+    "retreat": {
+      "type": "object", "additionalProperties": false, "required": ["walkM", "status"],
+      "properties": {
+        "walkM": {"type": "number", "minimum": 0, "maximum": 20},
+        "status": {"$ref": "#/definitions/status"},
+        "note": {"type": "string"}
+      }
+    },
+    "clearance": {
+      "type": "object", "additionalProperties": false, "required": ["bodyRadiusM", "handRadiusM", "coreInsetM", "cameraClearM", "figureRadiusM", "laneMarginM", "status"],
+      "properties": {
+        "bodyRadiusM": {"type": "number", "minimum": 0, "maximum": 0.5},
+        "handRadiusM": {"type": "number", "minimum": 0, "maximum": 0.3},
+        "coreInsetM": {"type": "number", "minimum": 0, "maximum": 0.6},
+        "cameraClearM": {"type": "number", "minimum": 0, "maximum": 2},
+        "figureRadiusM": {"type": "number", "minimum": 0, "maximum": 1},
+        "laneMarginM": {"type": "number", "minimum": 0, "maximum": 3},
         "status": {"$ref": "#/definitions/status"},
         "note": {"type": "string"}
       }

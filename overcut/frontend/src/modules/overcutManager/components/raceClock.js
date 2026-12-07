@@ -20,7 +20,7 @@
 
 import { distanceAtTimeShare, pitLaneAlong, pitPoseAt, pitPoseAtMetres, poseAt, timeShareAtDistance } from "../engine/trackGeometry";
 import { gridSlotOf, positionAt } from "../engine/trackData";
-import { pitViewPoseAt } from "../three/pitLanePose";
+import { pitBoxMetresOf, pitLaneSideOffset, pitViewPoseAt, stopsThisPass } from "../three/pitLanePose";
 
 /**
  * A car's grid slot (RF-SIM-10, RF-3D-03): the engine's (engine/trackData.js gridSlotOf - the boxes painted
@@ -68,6 +68,20 @@ const lapShareAt = (entry, tau) => {
  */
 /** Distance between the two bays of a team's garage (a car is ~5 m long). */
 const GARAGE_BAY_METRES = 6.5;
+
+/**
+ * HUD-PIT HP-4/HP-5 (07/12/2026): the quick replay's pit-lane pose at lane `share` (pitPoseAt's parametrisation) on
+ * the fast lane, and over on the working lane round the team's box (`boxShare`) for a car that stops there - the same
+ * offsets as the live race (three/pitLanePose.js pitLaneSideOffset), measured in the lane's shares × its length.
+ */
+const quickLanePose = (circuit, share, boxShare, stopping) => {
+  const pose = pitPoseAt(circuit, share);
+  if (!circuit.pit || !Array.isArray(circuit.pit.path) || circuit.pit.path.length < 2) return pose;
+  const along = pitLaneAlong(circuit);
+  const total = along[along.length - 1];
+  const off = pitLaneSideOffset({ circuit, metres: share * total, total, boxM: boxShare * total, stopping });
+  return off ? lateral(pose, off) : pose;
+};
 
 export const carAt = (car, tau, circuit, lapRef = 90) => {
   const history = car.history || [];
@@ -145,7 +159,7 @@ export const carAt = (car, tau, circuit, lapRef = 90) => {
       share = pitBox;
       stopped = true;
     } else share = pitBox + ((inLane - toBox - stationary) / Math.max(0.5, laneTime - toBox)) * (pit.lineAt - pitBox);
-    const pose = pitPoseAt(circuit, Math.min(pit.lineAt, share));
+    const pose = quickLanePose(circuit, Math.min(pit.lineAt, share), pitBox, stationary > 0 || Boolean(entry.box));
     const d = pit.entry + (share / pit.lineAt) * (1 - pit.entry);
     return { ...pose, progress: laps + d, laps, inPit: true, stopped, stopLeft: stopped ? toBox + stationary - inLane : 0 };
   }
@@ -158,7 +172,7 @@ export const carAt = (car, tau, circuit, lapRef = 90) => {
     // Out of a session garage the car starts from its own box, not from the line.
     const from = car.garage && (index === 0 || previous?.box) ? pitBox : pit.lineAt;
     const share = from + (d / pit.exit) * (1 - from);
-    return { ...pitPoseAt(circuit, share), progress: laps + d, laps, inPit: true };
+    return { ...quickLanePose(circuit, share, pitBox, (previous?.pit?.stationary ?? 1) > 0), progress: laps + d, laps, inPit: true };
   }
   return { ...poseAt(circuit, d), progress: laps + d, laps };
 };
@@ -321,12 +335,12 @@ const bracket = (snapshots, tau) => {
  * `pitLeadIn` is true while the drawn car is still in that first blend, alongside the track's edge (the driver card's
  * title waits for it, components/DriverCard.js).
  */
-export const laneAt = (circuit, d, laneS = null) => {
+export const laneAt = (circuit, d, laneS = null, working = null) => {
   const pit = circuit.pit;
   let metres = Number.isFinite(laneS) ? laneS : null;
+  const along = pitLaneAlong(circuit);
+  const total = along[along.length - 1];
   if (metres === null) {
-    const along = pitLaneAlong(circuit);
-    const total = along[along.length - 1];
     if (d >= pit.entry) metres = ((d - pit.entry) / Math.max(1e-6, 1 - pit.entry)) * pit.lineAt * total;
     else if (d <= pit.exit) metres = (pit.lineAt + (d / Math.max(1e-6, pit.exit)) * (1 - pit.lineAt)) * total;
     else return null;
@@ -334,6 +348,13 @@ export const laneAt = (circuit, d, laneS = null) => {
   const view = pitViewPoseAt(circuit, metres);
   if (!view) return pitPoseAtMetres(circuit, metres);
   const { leadIn, leadOut, ...pose } = view;
+  // HUD-PIT HP-4/HP-5 (07/12/2026): with `working` = { car, stopping } the car is drawn on the fast lane and, the one
+  // stopping at its box, on the working lane by the garages (three/pitLanePose.js pitLaneSideOffset); the engine's
+  // metres along the lane do not change. Without it, the lane's own line (the engine's).
+  if (working) {
+    const off = pitLaneSideOffset({ circuit, metres, total, boxM: working.stopping ? pitBoxMetresOf(circuit, working.car) : null, stopping: Boolean(working.stopping) });
+    if (off) return { ...lateral(pose, off), pitLeadIn: leadIn, laneOffset: off };
+  }
   return { ...pose, pitLeadIn: leadIn };
 };
 
@@ -515,7 +536,7 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
     sim.stopPlan = car.stopPlan || null;
     sim.pitEvents = car.stopPlan ? car.stopPlan.events : null;
     if (laneMetres !== null) sim.laneS = laneMetres;
-    const lane = laneAt(circuit, d, sim.laneS);
+    const lane = laneAt(circuit, d, sim.laneS, { car, stopping: stopsThisPass(sim) });
     if (lane) return { ...lane, progress, laps: done, inPit: true, lateral: 0, ...sim };
   }
   // HP-4 capa 2: a car called in is already on the pit side of the road in the engine (lateral.js lane PIT, its `l`

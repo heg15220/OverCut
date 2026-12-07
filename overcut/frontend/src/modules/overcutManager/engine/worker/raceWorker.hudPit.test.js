@@ -85,9 +85,11 @@ describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and
   // Re-recorded on 07/12/2026 after 2beedc43 (the KERS/energy deployment fix: deployment carried within the lap,
   // the KERS store as the lap's allowance), and again after 71ef6f01 (the player's automatic engineer), and again after HUD-PIT HP-4 capa 2 (07/12/2026, wp/pit-lane-real: the call at the pit approach and the car on the pit side, the reviewed lanes, every team's box in front of its garage, the rejoin on the traction limit), deliberate engine changes; HP-0 itself still writes nothing into the engine.
   // Re-recorded again on 07/12/2026 after merging wp/pit-lane-real (pit lane in the engine) with wp/circuits-real (downforce per circuit).
+  // 2012 re-recorded on 07/12/2026 (wp/pit-working-lane): Albert Park's reviewed pit lane follows the mesh's access road
+  // from the inside of T16 and keeps off the exit wall (data/splines.json melbourne-1.pit, a deliberate engine change).
   const RECORDED = {
     2024: "17cbe661527bce7306d5ac948dfd4ef07451af3b75d2a3ac3c926cceeb32ee09",
-    2012: "a360abc210189cbf39ecb97199156d9b86713c06d24f24c246014f6506820c2f",
+    2012: "f0ca7a2f040f37fbfab83c8f2b65ced27baebb2d4f132d511439e83fa97d86f3",
     2026: "6a01825e945065729e4bfca70559084d88ee91c7caf96898dd7362333cdabb7a",
   };
   // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).

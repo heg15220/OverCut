@@ -185,7 +185,19 @@ describe("HP-4 metres: the car is drawn at the engine's laneS by arc length (HUD
     const pose = liveCarAt(mirror, { id: "a", history: [{ start: 0, end: 30 }, { start: 30, end: 60 }, { start: 60, end: 90 }] }, 100.125, circuit, 90);
     expect(pose.inPit).toBe(true);
     expect(pose.laneS).toBeCloseTo(202, 6);
-    expect(near(pose, laneAt(circuit, null, 202))).toBeLessThan(1e-9);
+    // HP-4/HP-5 (07/12/2026): liveCarAt draws a car that does not stop on the fast lane (laneAt with `working`): on the
+    // access road, as here, that is the lane's own line; along the garages it is the lane's point at the same metres
+    // moved sideways towards the track (race-pit.json view.workingLane), never along it.
+    const car = { id: "a" };
+    expect(near(pose, laneAt(circuit, null, 202, { car, stopping: false }))).toBeLessThan(1e-9);
+    const geo = laneGeometry(circuit);
+    const mid = (geo.slotFrom + geo.slotTo) / 2;
+    const fast = laneAt(circuit, null, mid, { car, stopping: false });
+    const centre = laneAt(circuit, null, mid);
+    const along = (fast.x - centre.x) * Math.cos(centre.heading) + (fast.y - centre.y) * Math.sin(centre.heading);
+    expect(Math.abs(along)).toBeLessThan(1e-9);
+    expect(Math.abs(fast.laneOffset)).toBeGreaterThan(1);
+    expect(Math.sign(fast.laneOffset)).toBe(-(circuit.pit.side < 0 ? -1 : 1));
   });
 });
 
