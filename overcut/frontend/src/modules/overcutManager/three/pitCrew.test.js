@@ -260,9 +260,9 @@ describe("pitCrewRig: capsule fallback, procedural car (§6.5 test 5)", () => {
     const rig = createPitCrewRig(scene, { manifest: emptyManifest });
     const car = { id: "a", color: "#cc0000", compound: "medium" };
     const ctx = { car, focusId: null, x: 3, z: 4, ground: 0 };
-    const frame = (pose) => {
+    const frame = (pose, entry = { object }) => {
       object.position.set(3, 0, 4);
-      return rig.update({ object }, pose, pose.stopPlan || null, ctx);
+      return rig.update(entry, pose, pose.stopPlan || null, ctx);
     };
     return { scene, object, rig, car, frame };
   };
@@ -329,6 +329,134 @@ describe("pitCrewRig: capsule fallback, procedural car (§6.5 test 5)", () => {
     const names = rig.crews.get("a").children.map((c) => c.name);
     expect(names.some((n) => n.startsWith("crew-gunner"))).toBe(false);
     expect(names.some((n) => n.startsWith("crew-jack"))).toBe(false);
+  });
+
+  it("holds the old compound from the moment the live race fits the new one (before the pit entry) until the last gun is on (07/12/2026)", () => {
+    // The order of the live race: race.js applyPitStop sets car.compound and the worker sends car.stopPlan in the same
+    // tick, at the engine's pit entry - while the race clock still draws the car on the track; Race3D repaints the car
+    // as soon as car.compound changes (entry.compound).
+    const { object, car, frame } = setup();
+    const shown = [];
+    const original = object.userData.setCompound;
+    object.userData.setCompound = (c) => {
+      shown.push(c);
+      original(c);
+    };
+    const entry = { object, compound: "medium" };
+    const race3d = (pose) => {
+      if (entry.compound !== car.compound) {
+        object.userData.setCompound(car.compound);
+        entry.compound = car.compound;
+      }
+      return frame(pose, entry);
+    };
+    race3d({ inPit: false, heading: 0 });
+    car.compound = "hard";
+    car.stopPlan = plan;
+    race3d({ inPit: false, heading: 0 });
+    expect(shown[shown.length - 1]).toBe("medium");
+    race3d({ inPit: true, pitPhase: "ENTRY_ROAD", heading: 0, stopPlan: plan });
+    expect(shown[shown.length - 1]).toBe("medium");
+    const lastGunOn = Math.max(...wheels.wheels.map((c) => c.start + c.duration));
+    race3d({ inPit: true, stopped: true, pitPhase: "STATIONARY", heading: 0, stopT: lastGunOn - 0.01, stopPlan: plan });
+    expect(shown[shown.length - 1]).toBe("medium");
+    race3d({ inPit: true, stopped: true, pitPhase: "STATIONARY", heading: 0, stopT: lastGunOn + 0.01, stopPlan: plan });
+    expect(shown[shown.length - 1]).toBe("hard");
+    // The live car leaves the lane before the drawn one: still the new tyres, and after the exit too.
+    car.stopPlan = null;
+    race3d({ inPit: true, pitPhase: "EXIT_ROAD", heading: 0 });
+    race3d({ inPit: false, heading: 0 });
+    expect(shown[shown.length - 1]).toBe("hard");
+  });
+
+  it("a view that jumps past the box (RELEASE / EXIT_ROAD) shows the new compound without seeing the stop (RNF-05)", () => {
+    const { object, car, frame } = setup();
+    const entry = { object, compound: "medium" };
+    frame({ inPit: false, heading: 0 }, entry);
+    car.compound = "hard";
+    car.stopPlan = plan;
+    frame({ inPit: true, pitPhase: "BOX_APPROACH", heading: 0, v: 30 }, entry);
+    const shown = [];
+    object.userData.setCompound = (c) => shown.push(c);
+    frame({ inPit: true, pitPhase: "EXIT_ROAD", heading: 0 }, entry);
+    expect(shown[shown.length - 1]).toBe("hard");
+  });
+
+  it("waits at the box on the pit lane's path (laneS + braking distance), not on a straight line from the car", () => {
+    const { rig, car } = setup();
+    // A lane bending left: the straight-line estimate along the car's heading would land off the lane.
+    const path = Array.from({ length: 41 }, (_, k) => ({ x: k * 5, y: k < 20 ? 0 : (k - 20) * 1.5 }));
+    const circuit = { pit: { path } };
+    const v = 15;
+    const laneS = 60;
+    const crew = rig.update({}, { inPit: true, pitPhase: "BOX_APPROACH", heading: 0, x: laneS, y: 0, v, laneS, stopPlan: plan }, plan, { car, x: laneS, z: 0, ground: 0, circuit });
+    expect(crew.visible).toBe(true);
+    const box = laneS + (v * v) / (2 * 12);
+    const along = [0];
+    for (let k = 1; k < path.length; k += 1) along.push(along[k - 1] + Math.hypot(path[k].x - path[k - 1].x, path[k].y - path[k - 1].y));
+    const k = along.findIndex((a) => a > box) - 1;
+    const f = (box - along[k]) / (along[k + 1] - along[k]);
+    const want = { x: path[k].x + (path[k + 1].x - path[k].x) * f, y: path[k].y + (path[k + 1].y - path[k].y) * f };
+    expect(Math.hypot(crew.position.x - want.x, crew.position.z - want.y)).toBeLessThan(0.5);
+  });
+
+  it("the new wheel waits in its fitter's hands and the old one leaves in its remover's, never lying by the box", () => {
+    const layout = crewLayoutFor(plan, { year: 2024 });
+    const state = crewStateFor(layout);
+    const g = layout.geometry;
+    const memberOf = (kind, wheel) => state.members.find((m) => m.kind === kind && m.wheel === wheel);
+    const at = (slot, wheel) => ({ x: (wheel[0] === "f" ? g.frontX : g.rearX) + slot.dx, z: (wheel[1] === "l" ? -1 : 1) * (g.trackHalf + slot.out), y: slot.y });
+    crewPoseInto(state, layout, null);
+    WHEELS.forEach((wheel) => {
+      const ws = state.wheels[wheel];
+      expect(ws.spare.visible).toBe(true);
+      expect(ws.old.visible).toBe(false);
+      const fitter = memberOf("wheelOn", wheel);
+      const p = at(ws.spare, wheel);
+      expect(Math.hypot(p.x - fitter.x, p.z - fitter.z)).toBeLessThan(CREW.wheelSwap.holdM + 0.05);
+      expect(p.y).toBeGreaterThan(g.wheelRadius);
+    });
+    // After the release (and while the crew lingers, stopT = Infinity) each old wheel is with the man who took it off.
+    [plan.stationary + 0.01, Infinity].forEach((t) => {
+      crewPoseInto(state, layout, t);
+      WHEELS.forEach((wheel) => {
+        const ws = state.wheels[wheel];
+        expect(ws.spare.visible).toBe(false);
+        expect(ws.old.visible).toBe(true);
+        const remover = memberOf("wheelOff", wheel);
+        const p = at(ws.old, wheel);
+        expect(Math.hypot(p.x - remover.x, p.z - remover.z)).toBeLessThan(CREW.wheelSwap.holdM + 0.05);
+      });
+    });
+  });
+
+  it("keeps every post apart and clear of the car at every instant of the stop (no pile of figures), 1976-2026", () => {
+    const MIN_APART = 0.5;
+    [1976, 1995, 2005, 2012, 2024, 2026].forEach((year) => {
+      const object = buildCar({ year, shadows: false });
+      const ws = object.userData.wheels.map((w) => w.pivot.position);
+      const geometry = { frontX: Math.max(...ws.map((p) => p.x)), rearX: Math.min(...ws.map((p) => p.x)), trackHalf: Math.max(...ws.map((p) => Math.abs(p.z))), wheelRadius: Math.max(...object.userData.wheels.map((w) => w.radius)) };
+      const body = new THREE.Box3().setFromObject(object);
+      const p = planFor(year, { refuelLaps: rulesFor(year).refuelling ? 10 : 0 });
+      const layout = crewLayoutFor(p, { year, geometry });
+      const state = crewStateFor(layout);
+      const instants = [null];
+      for (let t = 0; t <= p.stationary + 0.5; t += 0.05) instants.push(t);
+      instants.push(Infinity);
+      instants.forEach((t) => {
+        crewPoseInto(state, layout, t);
+        const m = state.members;
+        for (let i = 0; i < m.length; i += 1) {
+          for (let j = i + 1; j < m.length; j += 1) {
+            const d = Math.hypot(m[i].x - m[j].x, m[i].z - m[j].z);
+            if (d < MIN_APART) throw new Error(`${year} t=${t}: ${m[i].id} and ${m[j].id} ${d.toFixed(2)} m apart`);
+          }
+          // Nobody stands inside the car's footprint (between its wheels' outer faces and its nose and tail).
+          const inside = m[i].x > body.min.x && m[i].x < body.max.x && Math.abs(m[i].z) < geometry.trackHalf;
+          if (inside) throw new Error(`${year} t=${t}: ${m[i].id} inside the car at ${m[i].x.toFixed(2)}, ${m[i].z.toFixed(2)}`);
+        }
+      });
+    });
   });
 
   it("the quick replay (no plan, only stopLeft) gets the generic plan of the era stretched to the stop", () => {

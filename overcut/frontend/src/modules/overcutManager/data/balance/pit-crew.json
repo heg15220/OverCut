@@ -128,27 +128,27 @@
         },
         "wheelOff": {
           "anchor": "wheel",
-          "dx": -0.55,
-          "dz": 0.55,
-          "yawDeg": -70
+          "dx": -0.7,
+          "dz": 0.5,
+          "yawDeg": -60
         },
         "wheelOn": {
           "anchor": "wheel",
-          "dx": 0.6,
-          "dz": 0.7,
-          "yawDeg": -110
+          "dx": 0.7,
+          "dz": 0.6,
+          "yawDeg": -120
         },
         "stabiliser": {
           "anchor": "side",
           "dx": -0.35,
-          "dz": 0.2,
+          "dz": 0.45,
           "yawDeg": -90
         },
         "frontWing": {
           "anchor": "front",
-          "dx": 0.95,
-          "dz": 1.1,
-          "yawDeg": -90
+          "dx": 1.2,
+          "dz": 0.8,
+          "yawDeg": 180
         },
         "release": {
           "anchor": "front",
@@ -190,9 +190,9 @@
       },
       "extinguisher": {
         "anchor": "side",
-        "dx": 1.7,
-        "dz": 1.35,
-        "yawDeg": -130
+        "dx": -0.2,
+        "dz": 2.1,
+        "yawDeg": -80
       }
     }
   },
@@ -233,13 +233,21 @@
       "fit": 0.72
     },
     "spareDx": 0.55,
+    "carry": {
+      "spare": ["wheelOn"],
+      "old": ["wheelOff"]
+    },
+    "holdM": 0.4,
+    "carryLiftM": 0.45,
     "useProxy": [],
-    "note": "Ventana propia de cada rueda (planStop stages[].wheels): afloja hasta loosen, la rueda vieja sale wheelPullM hasta pull, la nueva entra hasta fit, aprieta hasta el final (gunOn). Fracciones de la ventana sin el retraso del error; el retraso alarga el apriete de la rueda que falla. El neumático visible cambia al compuesto nuevo en gunOn. useProxy: ids de coche GLB cuyo nodo de rueda arrastra disco y mangueta: se oculta el nodo mientras está fuera y se mueve una rueda genérica."
+    "note": "Ventana propia de cada rueda (planStop stages[].wheels): afloja hasta loosen, la rueda vieja sale wheelPullM hasta pull, la nueva entra hasta fit, aprieta hasta el final (gunOn). Fracciones de la ventana sin el retraso del error; el retraso alarga el apriete de la rueda que falla. El neumático visible cambia al compuesto nuevo en gunOn. carry: qué puesto lleva en las manos la rueda nueva (spare, hasta que entra) y la vieja (old, desde que sale hasta que el equipo vuelve al garaje); holdM = metros por delante del puesto hacia el coche y carryLiftM = altura del centro de la rueda sobre su radio mientras se lleva. Sin ese puesto en la era (1950-2009, un cambiador por rueda), la nueva espera en el suelo a spareDx del eje y la vieja se deja en el suelo en `aside`. useProxy: ids de coche GLB cuyo nodo de rueda arrastra disco y mangueta: se oculta el nodo mientras está fuera y se mueve una rueda genérica."
   },
   "offsets": {
     "aside": [-0.7, 0.9],
     "spare": [0.55, 0.6],
     "jackClear": [0.3, 1.4],
+    "wingClear": [0.2, 0.9],
+    "stow": [-1.1, 1.5],
     "note": "Desplazamientos [dx, dz] (marco del coche; con espejo en los puestos con lado) que nombran los keyframes. `pull` no está aquí: es [0, wheelSwap.wheelPullM]."
   },
   "transitionSec": 0.22,
@@ -289,6 +297,12 @@
         "at": 0.72,
         "pose": "aside",
         "offset": "aside"
+      },
+      {
+        "stage": "release",
+        "at": 1,
+        "pose": "aside",
+        "offset": "stow"
       }
     ],
     "wheelOn": [
@@ -425,6 +439,12 @@
         "stage": "wing",
         "at": 1,
         "pose": "wait"
+      },
+      {
+        "stage": "release",
+        "at": 0.5,
+        "pose": "wait",
+        "offset": "wingClear"
       }
     ],
     "release": [
@@ -553,21 +573,21 @@
     "status": "pending"
   },
   "lod": {
-    "fullCrewM": 60,
-    "silhouetteM": 150,
-    "lingerM": 14,
+    "fullCrewM": 90,
+    "silhouetteM": 260,
+    "lingerM": 60,
     "status": "pending",
-    "note": "Equipo completo (figuras con huesos) a menos de fullCrewM de la cámara; cápsulas hasta silhouetteM; nada más lejos. Tras la salida el equipo sigue en el box hasta que el coche se aleja lingerM."
+    "note": "Figuras (con huesos) LOD0 a menos de fullCrewM/2 de la cámara, LOD1 hasta silhouetteM; nada más lejos. Las cápsulas solo si faltan los GLB del equipo (RF-3D-02), nunca por distancia: un equipo esperando lejos de la cámara se veía como cápsulas y cambiaba a figuras al acercarse (07/12/2026). Tras la salida el equipo sigue en el box (con las ruedas viejas en las manos) hasta que el coche se aleja lingerM: con 14 m desaparecía de golpe con el coche aún en el plano."
   },
   "capsule": {
-    "radiusM": 0.17,
-    "lengthM": 0.62,
-    "headM": 0.12,
-    "centreM": 0.52,
-    "headHeightM": 1.0,
+    "radiusM": 0.2,
+    "lengthM": 1.05,
+    "headM": 0.13,
+    "centreM": 0.75,
+    "headHeightM": 1.62,
     "helmetColor": "#f3f1e9",
-    "status": "measured",
-    "source": "Las cápsulas de Race3D.js buildCrew antes de HP-5 (medidas del código)."
+    "status": "pending",
+    "source": "Respaldo a escala de persona (1,75 m con el casco, como la figura crew-figure de 1,81 m); las cápsulas de Race3D.js buildCrew de antes de HP-5 medían 1,1 m."
   },
   "poses": {
     "extinguisher": {

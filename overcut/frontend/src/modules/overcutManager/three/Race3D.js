@@ -813,7 +813,7 @@ function step(state, props, dt) {
     // box crewLeadSec before it arrives (CAM-3) - behind the HUD-PIT HP-0 hook (three/pitCrewRig.js; HP-5 fills it
     // with the engine's stop plan and clock, and the wheels and jacks with it).
     if (!state.pitCrew) state.pitCrew = createPitCrewRig(state.scene);
-    state.pitCrew.update(entry, pose, pose.stopPlan ?? car.stopPlan ?? null, { car, focusId, x, z, ground });
+    state.pitCrew.update(entry, pose, pose.stopPlan ?? car.stopPlan ?? null, { car, focusId, x, z, ground, circuit: state.circuit });
   });
 
   // The safety pass (CAM-3 no-overlap-view): no two silhouettes inside one another, each correction counted.

@@ -128,7 +128,7 @@
       }
     },
     "wheelSwap": {
-      "type": "object", "additionalProperties": false, "required": ["status", "wheelPullM", "phases", "spareDx", "useProxy"],
+      "type": "object", "additionalProperties": false, "required": ["status", "wheelPullM", "phases", "spareDx", "carry", "holdM", "carryLiftM", "useProxy"],
       "properties": {
         "status": {"$ref": "#/definitions/status"},
         "wheelPullM": {"type": "number", "minimum": 0, "maximum": 2},
@@ -141,6 +141,15 @@
           }
         },
         "spareDx": {"type": "number", "minimum": -2, "maximum": 2},
+        "carry": {
+          "type": "object", "additionalProperties": false, "required": ["spare", "old"],
+          "properties": {
+            "spare": {"type": "array", "items": {"$ref": "#/definitions/kind"}, "uniqueItems": true},
+            "old": {"type": "array", "items": {"$ref": "#/definitions/kind"}, "uniqueItems": true}
+          }
+        },
+        "holdM": {"type": "number", "minimum": 0, "maximum": 1},
+        "carryLiftM": {"type": "number", "minimum": 0, "maximum": 1},
         "useProxy": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
         "note": {"type": "string"}
       }
