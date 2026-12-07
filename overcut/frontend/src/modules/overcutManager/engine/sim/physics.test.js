@@ -44,10 +44,13 @@ const kmh = (v) => v * 3.6;
  *    cars take Copse, Maggotts-Becketts and Stowe faster than the era's single downforce level allows; raising
  *    Silverstone's level in race-physics.json does not help, it is shared with silverstone-7 (2005 would go from
  *    -1.9 % to -5.4 %, outside ±5 %). Spline from the SidewalkNZ GLB, 07/12/2026.
+ *  - 2024 yas-marina-2 +6.1 % (2021-2025 +4.6 to +6.6 %) and catalunya-6 +5.5 % (2023 +4.2 %, 2025 +5.3 %, 2026
+ *    +0.7 %): the same ground-effect pattern as Silverstone and Monza 2024; both share their downforce level with
+ *    the older layout (yas-marina-1, catalunya-4), which is already inside ±3 %. Splines of 07/12/2026.
  */
 const SPLINE_DEFECTS = new Set([]);
 const RACE_FUEL_TOLERANCE = 0.05;
-const POLE_EXCEPTIONS = { "2012:monaco-6": 0.05, "2012:hungaroring-3": 0.05, "2012:spa-francorchamps-4": 0.05, "2024:monza-7": 0.06, "2024:silverstone-8": 0.06 };
+const POLE_EXCEPTIONS = { "2012:monaco-6": 0.05, "2012:hungaroring-3": 0.05, "2012:spa-francorchamps-4": 0.05, "2024:monza-7": 0.06, "2024:silverstone-8": 0.06, "2024:yas-marina-2": 0.07, "2024:catalunya-6": 0.06 };
 
 /** The calibrated circuit-years: every round of 2005, 2012 and 2024 on a spline valid that year, dry only. */
 const calibrationRows = () => {

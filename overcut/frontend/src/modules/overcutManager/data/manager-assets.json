@@ -1,7 +1,7 @@
 {
  "$comment": "GENERADO por tools/assets/build_assets.py: no editar a mano (SRS 4.3, RF-3D-01). Las rutas son relativas a /manager-assets/.",
  "version": 1,
- "hash": "822239d9b7fb86c0",
+ "hash": "604653595b5beaf5",
  "baseUrl": "/manager-assets/",
  "cars": [
   {
@@ -15681,6 +15681,108 @@
    ]
   },
   {
+   "circuitRef": "catalunya",
+   "layoutId": "catalunya-6",
+   "layoutRef": "catalunya",
+   "validFrom": 2023,
+   "validTo": 2026,
+   "release": "circuitos-barcelona-catalunya-grand-prix-2023-layout",
+   "sourceFile": "barcelona_catalunya_grand_prix_2023_layout.glb",
+   "file": "circuits/catalunya-6.glb",
+   "bytes": 24387784,
+   "sha256": "53f39d6d98ab4002",
+   "splineId": "catalunya-6",
+   "spline": "splines/catalunya-6.json",
+   "lengthM": 4601,
+   "realKm": 4.657,
+   "lengthError": -0.012,
+   "deviation": {
+    "maxM": 3.925,
+    "p95M": 0.4,
+    "meanM": 0.127,
+    "measuredShare": 0.907,
+    "rawMaxM": 4.95,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (líneas pintadas), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": false,
+   "reviewApproved": true,
+   "edgeReference": "líneas pintadas",
+   "geoFit": {
+    "meanM": 6.1,
+    "reflected": false
+   },
+   "start": {
+    "source": "manual",
+    "shiftM": 0,
+    "confidence": "reviewed"
+   },
+   "geoCheck": null,
+   "author": "Dave Love SketchFab",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/barcelona-catalunya-grand-prix-2023-layout-60075d2b2d124fb18da7bfaa3b02fab1",
+   "title": "Barcelona-Catalunya Grand Prix 2023 layout",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/barcelona-catalunya-grand-prix-2023-layout-60075d2b2d124fb18da7bfaa3b02fab1: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+    "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+   ]
+  },
+  {
+   "circuitRef": "hockenheimring",
+   "layoutId": "hockenheimring-2",
+   "layoutRef": "hockenheimring",
+   "validFrom": 1982,
+   "validTo": 1991,
+   "release": "circuitos-hockenheimring-1988-layout",
+   "sourceFile": "hockenheimring_1988_layout.glb",
+   "file": "circuits/hockenheimring-2.glb",
+   "bytes": 9753892,
+   "sha256": "8c27a6f444b22d10",
+   "splineId": "hockenheimring-2",
+   "spline": "splines/hockenheimring-2.json",
+   "lengthM": 6697.8,
+   "realKm": 6.802,
+   "lengthError": -0.0153,
+   "deviation": {
+    "maxM": 5.225,
+    "p95M": 0.295,
+    "meanM": 0.077,
+    "measuredShare": 0.814,
+    "rawMaxM": 5.35,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (líneas pintadas), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": false,
+   "reviewApproved": true,
+   "edgeReference": "líneas pintadas",
+   "geoFit": {
+    "meanM": 1.5,
+    "reflected": false
+   },
+   "start": {
+    "source": "sketch",
+    "shiftM": 0,
+    "confidence": "reviewed"
+   },
+   "geoCheck": null,
+   "author": "Dave Love SketchFab",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/hockenheimring-1988-layout-ef748b4a0c774a0d9027276650936a38",
+   "title": "Hockenheimring 1988 layout",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/hockenheimring-1988-layout-ef748b4a0c774a0d9027276650936a38: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+    "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+   ]
+  },
+  {
    "circuitRef": "hockenheimring",
    "layoutId": "hockenheimring-4",
    "layoutRef": "hockenheimring",
@@ -15844,6 +15946,63 @@
    ]
   },
   {
+   "circuitRef": "indianapolis",
+   "layoutId": "indianapolis-2",
+   "layoutRef": "indianapolis",
+   "validFrom": 2000,
+   "validTo": 2007,
+   "release": "circuitos-indianapolis-motor-speedway",
+   "sourceFile": "indianapolis_motor_speedway.glb",
+   "file": "circuits/indianapolis-2.glb",
+   "bytes": 20677444,
+   "sha256": "32c844bde0616ee5",
+   "splineId": "indianapolis-2",
+   "spline": "splines/indianapolis-2.json",
+   "lengthM": 4006.1,
+   "realKm": 4.192,
+   "lengthError": -0.0444,
+   "deviation": {
+    "maxM": 17.672,
+    "p95M": 9.629,
+    "meanM": 1.504,
+    "measuredShare": 0.415,
+    "rawMaxM": 18.516,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (asfalto), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": false,
+   "reviewApproved": true,
+   "edgeReference": "asfalto",
+   "geoFit": {
+    "meanM": 14.3,
+    "reflected": false
+   },
+   "start": {
+    "source": "sketch+manual",
+    "shiftM": 556,
+    "confidence": "reviewed"
+   },
+   "geoCheck": {
+    "id": "us-1909",
+    "rmsAsIs": 17,
+    "rmsMirrored": 149,
+    "mirrored": false,
+    "orderAsGeo": true
+   },
+   "author": "Dave Love SketchFab",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/indianapolis-motor-speedway-63935d209ac14ff495b913669619855a",
+   "title": "Indianapolis Motor Speedway",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/indianapolis-motor-speedway-63935d209ac14ff495b913669619855a: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+    "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+   ]
+  },
+  {
    "circuitRef": "interlagos",
    "layoutId": "interlagos-2",
    "layoutRef": "interlagos",
@@ -15949,6 +16108,216 @@
    "provenanceConfidence": "high",
    "provenanceEvidence": [
     "Sketchfab https://sketchfab.com/3d-models/istanbul-park-ce0d64f6f3bd4d9491abb0de9ff1700f: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
+    "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
+   ]
+  },
+  {
+   "circuitRef": "jeddah",
+   "layoutId": "jeddah-1",
+   "layoutRef": "jeddah",
+   "validFrom": 2021,
+   "validTo": 2025,
+   "release": "circuitos-yeddah-f1-circuit",
+   "sourceFile": "yeddah_f1_circuit.glb",
+   "file": "circuits/jeddah-1.glb",
+   "bytes": 314604,
+   "sha256": "141fd35846dee045",
+   "splineId": "jeddah-1",
+   "spline": "splines/jeddah-1.json",
+   "lengthM": 6175.3,
+   "realKm": 6.174,
+   "lengthError": 0.0002,
+   "deviation": {
+    "maxM": 1.109,
+    "p95M": 0.266,
+    "meanM": 0.078,
+    "measuredShare": 1,
+    "rawMaxM": 1.141,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (asfalto), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": true,
+   "reviewApproved": true,
+   "edgeReference": "asfalto",
+   "geoFit": {
+    "meanM": 0.8,
+    "reflected": false
+   },
+   "start": {
+    "source": "sketch+manual",
+    "shiftM": -2468,
+    "confidence": "reviewed"
+   },
+   "geoCheck": {
+    "id": "sa-2021",
+    "rmsAsIs": 31,
+    "rmsMirrored": 93,
+    "mirrored": false,
+    "orderAsGeo": true
+   },
+   "author": "luis.adrian.villagrana",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/yeddah-f1-circuit-da6e69cc76de41579a07979de6b8cf69",
+   "title": "Yeddah F1 Circuit",
+   "allowRecolor": false,
+   "riskRipped": false,
+   "provenanceConfidence": "medium",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/yeddah-f1-circuit-da6e69cc76de41579a07979de6b8cf69: licence 'CC Attribution', uploader Luis Adrian V. (luis.adrian.designs3D)",
+    "Sketchfab API (2026-11-28): description 'Welcome to my new design, this is the yeddah track of the formula 1 2021 calendar'; tags designer3d, architecture. Presented as own design, no game naming."
+   ]
+  },
+  {
+   "circuitRef": "jerez",
+   "layoutId": "jerez-2",
+   "layoutRef": "jerez",
+   "validFrom": 1994,
+   "validTo": 1997,
+   "release": "circuitos-motogp-jerez-track",
+   "sourceFile": "motogp_jerez_track.glb",
+   "file": "circuits/jerez-2.glb",
+   "bytes": 5944368,
+   "sha256": "b2a51fe013e1caec",
+   "splineId": "jerez-2",
+   "spline": "splines/jerez-2.json",
+   "lengthM": 4320.9,
+   "realKm": 4.428,
+   "lengthError": -0.0242,
+   "deviation": {
+    "maxM": 6.594,
+    "p95M": 0.141,
+    "meanM": 0.095,
+    "measuredShare": 0.829,
+    "rawMaxM": 8.703,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (asfalto), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": false,
+   "reviewApproved": true,
+   "edgeReference": "asfalto",
+   "geoFit": null,
+   "start": {
+    "source": "pit-lane+manual",
+    "shiftM": 1236,
+    "confidence": "reviewed"
+   },
+   "geoCheck": null,
+   "author": "antoniopepe",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/motogp-jerez-track-adeb424254414c718b3ea81af955eb2c",
+   "title": "MotoGp Jerez Track",
+   "allowRecolor": false,
+   "riskRipped": false,
+   "provenanceConfidence": "medium",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/motogp-jerez-track-adeb424254414c718b3ea81af955eb2c: licence 'CC Attribution', uploader antoniopepe (antoniopepe)",
+    "Sketchfab API (2026-11-28): description 'I made 18 Track of the MotoGP to use live studio VIZRT ... Modelling, Texturing, Lighting & Texture Baking' (2015). Presented as own work for a broadcast studio."
+   ]
+  },
+  {
+   "circuitRef": "magny-cours",
+   "layoutId": "magny-cours-3",
+   "layoutRef": "magny_cours",
+   "validFrom": 2003,
+   "validTo": 2008,
+   "release": "circuitos-circuit-de-nevers-magny-cours-2019-layout",
+   "sourceFile": "circuit_de_nevers_magny_cours_2019_layout.glb",
+   "file": "circuits/magny-cours-3.glb",
+   "bytes": 16666148,
+   "sha256": "e915d9d9f4432fae",
+   "splineId": "magny-cours-3",
+   "spline": "splines/magny-cours-3.json",
+   "lengthM": 4477.7,
+   "realKm": 4.411,
+   "lengthError": 0.0151,
+   "deviation": {
+    "maxM": 13.156,
+    "p95M": 7.016,
+    "meanM": 1.647,
+    "measuredShare": 0.448,
+    "rawMaxM": 15.828,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (asfalto), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": false,
+   "reviewApproved": true,
+   "edgeReference": "asfalto",
+   "geoFit": {
+    "meanM": 12.5,
+    "reflected": false
+   },
+   "start": {
+    "source": "sketch",
+    "shiftM": 0,
+    "confidence": "reviewed"
+   },
+   "geoCheck": {
+    "id": "fr-1960",
+    "rmsAsIs": 22,
+    "rmsMirrored": 167,
+    "mirrored": false,
+    "orderAsGeo": true
+   },
+   "author": "Dave Love SketchFab",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/circuit-de-nevers-magny-cours-2019-layout-d3328a7386494aeebf503e9781ed56f8",
+   "title": "Circuit de Nevers Magny-Cours 2019 layout",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/circuit-de-nevers-magny-cours-2019-layout-d3328a7386494aeebf503e9781ed56f8: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+    "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+   ]
+  },
+  {
+   "circuitRef": "marina-bay",
+   "layoutId": "marina-bay-1",
+   "layoutRef": "marina_bay",
+   "validFrom": 2008,
+   "validTo": 2012,
+   "release": "circuitos-marina-bay-street-circuit-sidewalknz",
+   "sourceFile": "marina_bay_street_circuit.glb",
+   "file": "circuits/marina-bay-1.glb",
+   "bytes": 22865252,
+   "sha256": "8762abc14ad5173a",
+   "splineId": "marina-bay-1",
+   "spline": "splines/marina-bay-1.json",
+   "lengthM": 5087.9,
+   "realKm": 5.073,
+   "lengthError": 0.0029,
+   "deviation": {
+    "maxM": 3.7,
+    "p95M": 1.8,
+    "meanM": 0.442,
+    "measuredShare": 0.299,
+    "rawMaxM": 4.2,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (líneas pintadas), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": false,
+   "reviewApproved": true,
+   "edgeReference": "líneas pintadas",
+   "geoFit": null,
+   "start": {
+    "source": "pit-complex+manual",
+    "shiftM": -1376,
+    "confidence": "reviewed"
+   },
+   "geoCheck": null,
+   "author": "SidewalkNZ",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/marina-bay-street-circuit-6965f79a73dc42faa57c108af93b6a0b",
+   "title": "Marina Bay Street Circuit",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/marina-bay-street-circuit-6965f79a73dc42faa57c108af93b6a0b: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
     "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
    ]
   },
@@ -16107,6 +16476,57 @@
     "Sketchfab https://sketchfab.com/3d-models/circuit-gilles-villeneuve-montreal-2019-layout-5875d33d5ddb44f4a6c1188ed6776fa8: title 'Circuit Gilles Villeneuve Montreal 2019 layout', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-13; self-applied tags: Ripped, asseto-corsa, asseto-corsa-3d-model, ripped-model",
     "Description is Wikipedia text about the circuit; no authorship or origin claim.",
     "GLB materials GitterMat, ZinkMat, KerbMat, GuardrailMat, GravelMat, groove_01, grass_straws_01: a sim-track material set (German names), not a scratch model by the uploader."
+   ]
+  },
+  {
+   "circuitRef": "monza",
+   "layoutId": "monza-6",
+   "layoutRef": "monza",
+   "validFrom": 1976,
+   "validTo": 1999,
+   "release": "circuitos-monza-circuit-1998-layout",
+   "sourceFile": "monza_circuit_1998_layout.glb",
+   "file": "circuits/monza-6.glb",
+   "bytes": 8497092,
+   "sha256": "981d29abf1388cb8",
+   "splineId": "monza-6",
+   "spline": "splines/monza-6.json",
+   "lengthM": 5846.9,
+   "realKm": 5.8,
+   "lengthError": 0.0081,
+   "deviation": {
+    "maxM": 4.875,
+    "p95M": 1.312,
+    "meanM": 0.215,
+    "measuredShare": 0.791,
+    "rawMaxM": 6.078,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (asfalto), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": false,
+   "reviewApproved": true,
+   "edgeReference": "asfalto",
+   "geoFit": {
+    "meanM": 5.6,
+    "reflected": false
+   },
+   "start": {
+    "source": "sketch+manual",
+    "shiftM": 2034,
+    "confidence": "reviewed"
+   },
+   "geoCheck": null,
+   "author": "Dave Bored SketchFab",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/monza-circuit-1998-layout-01ee75b53e6d4e2895b6f69ea9cb4f5c",
+   "title": "Monza Circuit 1998 layout",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/monza-circuit-1998-layout-01ee75b53e6d4e2895b6f69ea9cb4f5c: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+    "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
    ]
   },
   {
@@ -16582,6 +17002,120 @@
    ]
   },
   {
+   "circuitRef": "spielberg",
+   "layoutId": "spielberg-3",
+   "layoutRef": "red_bull_ring",
+   "validFrom": 1997,
+   "validTo": 2026,
+   "release": "circuitos-redbull-ring-2025-layout",
+   "sourceFile": "redbull_ring_2025_layout.glb",
+   "file": "circuits/spielberg-3.glb",
+   "bytes": 16827844,
+   "sha256": "4064bf29d0ed45cd",
+   "splineId": "spielberg-3",
+   "spline": "splines/spielberg-3.json",
+   "lengthM": 4036.9,
+   "realKm": 4.318,
+   "lengthError": -0.0651,
+   "deviation": {
+    "maxM": 4.9,
+    "p95M": 0.45,
+    "meanM": 0.117,
+    "measuredShare": 0.94,
+    "rawMaxM": 5.75,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (líneas pintadas), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": false,
+   "reviewApproved": true,
+   "edgeReference": "líneas pintadas",
+   "geoFit": {
+    "meanM": 3.7,
+    "reflected": false
+   },
+   "start": {
+    "source": "sketch+manual",
+    "shiftM": -1058,
+    "confidence": "reviewed"
+   },
+   "geoCheck": {
+    "id": "at-1969",
+    "rmsAsIs": 24,
+    "rmsMirrored": 201,
+    "mirrored": false,
+    "orderAsGeo": true
+   },
+   "author": "Dave Bored SketchFab",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/redbull-ring-2025-layout-f73494f1cdad41678cb85c59057baeb9",
+   "title": "Redbull Ring 2025 Layout",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/redbull-ring-2025-layout-f73494f1cdad41678cb85c59057baeb9: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+    "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+   ]
+  },
+  {
+   "circuitRef": "suzuka",
+   "layoutId": "suzuka-1",
+   "layoutRef": "suzuka",
+   "validFrom": 1987,
+   "validTo": 2002,
+   "release": "circuitos-suzuka-circuit-2001-layout",
+   "sourceFile": "suzuka_circuit_2001_layout.glb",
+   "file": "circuits/suzuka-1.glb",
+   "bytes": 12563744,
+   "sha256": "5564909207fb5bcf",
+   "splineId": "suzuka-1",
+   "spline": "splines/suzuka-1.json",
+   "lengthM": 5836.7,
+   "realKm": 5.86,
+   "lengthError": -0.004,
+   "deviation": {
+    "maxM": 2.734,
+    "p95M": 0.45,
+    "meanM": 0.122,
+    "measuredShare": 0.858,
+    "rawMaxM": 3.5,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (asfalto), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": false,
+   "reviewApproved": true,
+   "edgeReference": "asfalto",
+   "geoFit": {
+    "meanM": 10.7,
+    "reflected": false
+   },
+   "start": {
+    "source": "sketch+manual",
+    "shiftM": -1252,
+    "confidence": "reviewed"
+   },
+   "geoCheck": {
+    "id": "jp-1962",
+    "rmsAsIs": 14,
+    "rmsMirrored": 219,
+    "mirrored": false,
+    "orderAsGeo": true
+   },
+   "author": "Dave Bored SketchFab",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/suzuka-circuit-2001-layout-0b1085d93dfa4e81aab2c83c26bf185b",
+   "title": "Suzuka Circuit 2001 layout",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/suzuka-circuit-2001-layout-0b1085d93dfa4e81aab2c83c26bf185b: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+    "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
+   ]
+  },
+  {
    "circuitRef": "suzuka",
    "layoutId": "suzuka-2",
    "layoutRef": "suzuka",
@@ -16729,6 +17263,63 @@
    "provenanceEvidence": [
     "Sketchfab https://sketchfab.com/3d-models/yas-marina-circuit-4e4f5c4f902b4fe2b28314400fa59521: licence 'CC Attribution', uploader SidewalkNZ (SidewalkNZ) (repo ATTRIBUTION.txt)",
     "Uploader SidewalkNZ is a mass game-ripper; its F1 circuits are from Codemasters' F1 2010 (authors.SidewalkNZ)."
+   ]
+  },
+  {
+   "circuitRef": "yas-marina",
+   "layoutId": "yas-marina-2",
+   "layoutRef": "yas_marina",
+   "validFrom": 2021,
+   "validTo": 2026,
+   "release": "circuitos-yas-marina-circuit-abu-dhabi-2021-layout",
+   "sourceFile": "yas_marina_circuit_abu_dhabi_2021_layout.glb",
+   "file": "circuits/yas-marina-2.glb",
+   "bytes": 14341568,
+   "sha256": "6541bab2dc4181cd",
+   "splineId": "yas-marina-2",
+   "spline": "splines/yas-marina-2.json",
+   "lengthM": 5261.2,
+   "realKm": 5.281,
+   "lengthError": -0.0038,
+   "deviation": {
+    "maxM": 4,
+    "p95M": 0.62,
+    "meanM": 0.151,
+    "measuredShare": 0.868,
+    "rawMaxM": 4.6,
+    "method": "mediana de 5 muestras de |d_izq - d_der| / 2 respecto a los bordes (líneas pintadas), donde el ancho está entre 0,8 y 1,2 veces su mediana local"
+   },
+   "mirroredFromSource": false,
+   "meetsCriterion": false,
+   "reviewApproved": true,
+   "edgeReference": "líneas pintadas",
+   "geoFit": {
+    "meanM": 4.4,
+    "reflected": false
+   },
+   "start": {
+    "source": "sketch",
+    "shiftM": 0,
+    "confidence": "reviewed"
+   },
+   "geoCheck": {
+    "id": "ae-2009",
+    "rmsAsIs": 14,
+    "rmsMirrored": 188,
+    "mirrored": false,
+    "orderAsGeo": true
+   },
+   "author": "Dave Love SketchFab",
+   "license": "CC-BY-4.0",
+   "licenseText": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/yas-marina-circuit-abu-dhabi-2021-layout-c41b4e19912b4d79886bcd8d7d2536af",
+   "title": "Yas Marina Circuit Abu Dhabi 2021 layout",
+   "allowRecolor": false,
+   "riskRipped": true,
+   "provenanceConfidence": "high",
+   "provenanceEvidence": [
+    "Sketchfab https://sketchfab.com/3d-models/yas-marina-circuit-abu-dhabi-2021-layout-c41b4e19912b4d79886bcd8d7d2536af: licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave) (repo ATTRIBUTION.txt)",
+    "Uploader Tyler_Dave self-tags his circuits 'Ripped' / 'asseto-corsa' (authors['Dave Love SketchFab']): a ripped Assetto Corsa track."
    ]
   },
   {

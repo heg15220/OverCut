@@ -548,7 +548,7 @@
     }
   ],
   "downforce": {
-    "$comment": "Nivel de carga por circuito (layoutRef de layouts.js / splines.json): factor sobre ClA del coche de la era; CdA cambia en dragPerLevel de lo que cambia ClA (el ala que da la carga también frena). Monza y Spa con alas de baja carga, Mónaco, Hungaroring y Singapur con máxima (práctica habitual documentada en la prensa técnica; valores absolutos sin fuente pública, calibrados contra pole y punta reales, SIM-FISICA §4.6 'NV'). Cataluña (0,9) y Valencia (0,95), 07/12/2026: calibrados solo contra las poles de f1db en sus splines nuevas (catalunya-4 2007-2020: de −4,1/−0,4 % a −2,4/+1,3 %; valencia-1 2008-2012: de −3,4/−2,1 % a −2,9/−1,6 %); no dicen que allí se corriera con menos ala, sino que el nivel único por circuito del bloque de coche de la era sale rápido en sus curvas medias.",
+    "$comment": "Nivel de carga por circuito (layoutRef de layouts.js / splines.json): factor sobre ClA del coche de la era; CdA cambia en dragPerLevel de lo que cambia ClA (el ala que da la carga también frena). Monza y Spa con alas de baja carga, Mónaco, Hungaroring y Singapur con máxima (práctica habitual documentada en la prensa técnica; valores absolutos sin fuente pública, calibrados contra pole y punta reales, SIM-FISICA §4.6 'NV'). Cataluña (0,9) y Valencia (0,95), 07/12/2026: calibrados solo contra las poles de f1db en sus splines nuevas (catalunya-4 2007-2020: de −4,1/−0,4 % a −2,4/+1,3 %; valencia-1 2008-2012: de −3,4/−2,1 % a −2,9/−1,6 %); no dicen que allí se corriera con menos ala, sino que el nivel único por circuito del bloque de coche de la era sale rápido en sus curvas medias. Jeddah (0,65), Indianápolis (0,7), Red Bull Ring (0,85) y Marina Bay (0,85), 07/12/2026, igual: calibrados solo contra las poles de f1db en las splines nuevas (jeddah-1 2024 de -7,2 a -2,2 %, indianapolis-2 2005 de -7,8 a -2,4 %, spielberg-3 2024 de -3,3 a -1,8 %, marina-bay-1 2012 de -4,4 a -2,3 %); en Jeddah e Indianápolis se corría con poca carga, en Marina Bay no (la carga real era la máxima): allí compensa una vuelta de la malla urbana más rápida que la real.",
     "default": 1,
     "dragPerLevel": 0.6,
     "byLayoutRef": {
@@ -558,7 +558,11 @@
       "hungaroring": 1.232,
       "villeneuve": 0.8,
       "catalunya": 0.9,
-      "valencia": 0.95
+      "valencia": 0.95,
+      "jeddah": 0.65,
+      "indianapolis": 0.7,
+      "red_bull_ring": 0.85,
+      "marina_bay": 0.85
     }
   },
   "carStats": {
