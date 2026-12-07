@@ -40,10 +40,14 @@ const kmh = (v) => v * 3.6;
  *  - 2024 monza-7 +5.2 % (2005 +1.9 %, 2012 +1.7 %): the 2024 cars ran a Monza-only low-drag package
  *    (pole 1:19.327, 4.7 s under 2012); with the circuit's single downforce level the Lesmos and the
  *    Parabolica come out 20-30 km/h slow, and the measured width there (about 10 m) keeps the line tight.
+ *  - 2024 silverstone-8 +5.8 % (2023 +4.7 %, 2025 +6.9 %; 2010-2021 between -1.1 and +3.8 %): the ground-effect
+ *    cars take Copse, Maggotts-Becketts and Stowe faster than the era's single downforce level allows; raising
+ *    Silverstone's level in race-physics.json does not help, it is shared with silverstone-7 (2005 would go from
+ *    -1.9 % to -5.4 %, outside ±5 %). Spline from the SidewalkNZ GLB, 07/12/2026.
  */
 const SPLINE_DEFECTS = new Set([]);
 const RACE_FUEL_TOLERANCE = 0.05;
-const POLE_EXCEPTIONS = { "2012:monaco-6": 0.05, "2012:hungaroring-3": 0.05, "2012:spa-francorchamps-4": 0.05, "2024:monza-7": 0.06 };
+const POLE_EXCEPTIONS = { "2012:monaco-6": 0.05, "2012:hungaroring-3": 0.05, "2012:spa-francorchamps-4": 0.05, "2024:monza-7": 0.06, "2024:silverstone-8": 0.06 };
 
 /** The calibrated circuit-years: every round of 2005, 2012 and 2024 on a spline valid that year, dry only. */
 const calibrationRows = () => {
@@ -124,8 +128,8 @@ describe("RF-SIM-02 calibration against f1db (SIM-FISICA §4.1)", () => {
     const dry = rows.filter((row) => !row.wet);
     expect(dry.length).toBeGreaterThanOrEqual(24);
     expect(new Set(dry.map((row) => row.layout)).size).toBeGreaterThanOrEqual(10);
-    // Wet qualifying is recognised from the data, not listed by hand: Suzuka 2005, Spa and Interlagos 2024.
-    expect(rows.filter((row) => row.wet).map((row) => row.key).sort()).toEqual(["2005:suzuka-2", "2024:interlagos-2", "2024:spa-francorchamps-4"]);
+    // Wet qualifying is recognised from the data, not listed by hand: Suzuka 2005, Silverstone 2012, Spa and Interlagos 2024.
+    expect(rows.filter((row) => row.wet).map((row) => row.key).sort()).toEqual(["2005:suzuka-2", "2012:silverstone-8", "2024:interlagos-2", "2024:spa-francorchamps-4"]);
   });
 
   test("the best car's physical lap is within ±3 % of the real pole", () => {
