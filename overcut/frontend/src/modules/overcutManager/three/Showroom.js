@@ -19,6 +19,8 @@ import { createAssetCar } from "./assets/assetCar";
 import { frameTurntable } from "./showroomFraming";
 import { dressDriver } from "./assets/helmets";
 import { HelmetCredits } from "./HelmetCredits";
+import { modifiedOf } from "./assets/carFlaps";
+import { t } from "../components/texts";
 
 // Mounted turntables, oldest first. Only the newest one on screen draws (RNF-02): a moment's showroom over
 // Central's car card, or a card scrolled out of view, keeps its last frame and costs no GPU time.
@@ -253,6 +255,8 @@ export default function Showroom({ year = 2024, color = "#c8102e", color2, name 
           )}
           {" · "}
           {asset.license || "?"}
+          {/* HUD-PIT HP-3 (RF-3D-06): the pipeline split the CC-BY model into flap nodes. */}
+          {modifiedOf(asset) && <span data-testid="showroom-modified">{` · ${t("modificado (alerones móviles separados)", "modified (moving flaps split out)")}`}</span>}
           {asset.status === "review" ? " · por revisar" : ""}
         </figcaption>
       )}

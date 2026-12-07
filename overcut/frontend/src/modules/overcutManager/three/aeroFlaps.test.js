@@ -41,11 +41,20 @@ describe("aeroFlaps data (RNF-07, SRS §6.2)", () => {
 
 describe("pure easing (RNF-02)", () => {
   test("the rear flap's angle lifts its leading edge by the slot gap", () => {
-    const chord = 0.184;
+    const chord = 0.26;
     const angle = rearFlapAngle(aeroFlapsFor(2019), chord);
     expect(chord * Math.sin(angle)).toBeCloseTo(0.085, 6);
     expect(rearFlapAngle(null, chord)).toBe(0);
     expect(rearFlapAngle(aeroFlapsFor(2019), 0)).toBe(0);
+  });
+
+  test("HUD-PIT HP-3: never past maxRearAngleRad (< 25°), however short the model's flap", () => {
+    const cap = AERO_FLAPS.maxRearAngleRad;
+    expect(cap).toBeLessThan((25 * Math.PI) / 180);
+    expect(rearFlapAngle(aeroFlapsFor(2019), 0.1)).toBeCloseTo(cap, 9);
+    expect(rearFlapAngle(aeroFlapsFor(2012), 0.08)).toBeCloseTo(cap, 9);
+    expect(rearFlapAngle(aeroFlapsFor(2012), 0.3)).toBeCloseTo(Math.asin(0.05 / 0.3), 9);
+    expect(rearFlapAngle(aeroFlapsFor(2019), 0.1, { maxRearAngleRad: 0 })).toBeCloseTo(Math.asin(0.85), 9);
   });
 
   test("opens at openSec and closes at closeSec, clamped, still with dt 0", () => {
@@ -146,6 +155,65 @@ describe("GLB hook (RF-3D-05)", () => {
     const nodes = flapNodesOf(scene, { season: 2026, flapNodes: { rear: { node: "drs_flap" }, front: [{ node: "fw_flap_l", sign: -1 }, { node: "missing" }] } });
     expect(nodes.map((node) => node.part)).toEqual(["rear", "front"]);
     expect(nodes[1].sign).toBe(-1);
+  });
+});
+
+describe("HUD-PIT HP-3 §4.6 test 1 and 3: car-flaps.json into levelFrom, setAero on the nodes (RF-3D-01, RF-3D-05, RF-SIM-08)", () => {
+  const ROW = { status: "split", modified: true, rear: { node: "aero_flap_rear", axis: "x", sign: 1, chordM: 0.21, hingeM: [0, 0.95, 0.4] }, front: [{ node: "aero_flap_front_l", axis: "x", sign: 1, chordM: 0.3, hingeM: [-0.36, 0.23, -4.2] }, { node: "aero_flap_front_r", axis: "x", sign: 1, chordM: 0.3, hingeM: [0.36, 0.23, -4.2] }] };
+  const gltfWith = (...names) => {
+    const scene = new THREE.Group();
+    names.forEach((name) => {
+      const node = new THREE.Object3D();
+      node.name = name;
+      scene.add(node);
+    });
+    return { scene };
+  };
+  const nodesOf = (holder) => holder.userData.flapNodes.map((flap) => [flap.part, flap.node.name]);
+
+  test("a split row fills flapNodes in levelFrom (rear with the measured chord); fallback or no row, none", () => {
+    // eslint-disable-next-line global-require
+    const { levelFrom } = require("./assets/assetCar");
+    // eslint-disable-next-line global-require
+    const carFlaps = require("./assets/carFlaps");
+    const gltf = gltfWith("aero_flap_rear", "aero_flap_front_l", "aero_flap_front_r");
+    const spy = jest.spyOn(carFlaps, "carFlapsOf");
+    try {
+      spy.mockReturnValue(ROW);
+      const held = levelFrom(gltf, { season: 2012, teamRef: "red-bull", metrics: { wheelbaseM: 3.4 } });
+      expect(nodesOf(held)).toEqual([["rear", "aero_flap_rear"]]);
+      expect(held.userData.flapNodes[0].maxAngle).toBeCloseTo(rearFlapAngle(aeroFlapsFor(2012), 0.21), 9);
+      const next = levelFrom(gltf, { season: 2026, teamRef: "ferrari", metrics: { wheelbaseM: 3.5 } });
+      expect(nodesOf(next)).toEqual([["rear", "aero_flap_rear"], ["front", "aero_flap_front_l"], ["front", "aero_flap_front_r"]]);
+      spy.mockReturnValue(null);
+      expect(levelFrom(gltf, { season: 2012, teamRef: "hrt", metrics: { wheelbaseM: 3.4 } }).userData.flapNodes).toEqual([]);
+    } finally {
+      spy.mockRestore();
+    }
+    // An explicit flapNodes on the entry wins over the file; none before 2011 whatever the entry says.
+    expect(nodesOf(levelFrom(gltf, { season: 2008, flapNodes: { rear: { node: "aero_flap_rear" } }, metrics: {} }))).toEqual([]);
+  });
+
+  test("every season walks: no GLB node moves before 2011, only the rear in 2011-2025, rear and front from 2026 (criterio 7.2)", () => {
+    // eslint-disable-next-line global-require
+    const { flapNodesFrom } = require("./assets/carFlaps");
+    for (let year = 1976; year <= 2026; year += 1) {
+      const nodes = flapNodesFrom(ROW, year);
+      if (year < 2011) expect([year, nodes]).toEqual([year, null]);
+      else if (year <= 2025) expect([year, nodes.front.length, nodes.rear.node]).toEqual([year, 0, "aero_flap_rear"]);
+      else expect([year, nodes.front.length]).toEqual([year, 2]);
+    }
+  });
+
+  test("setAero turns each node about its local axis from rest by sign·maxAngle·flapEase, without allocating per frame", () => {
+    // eslint-disable-next-line global-require
+    const { createAssetCar } = require("./assets/assetCar");
+    const source = fs.readFileSync(path.join(__dirname, "assets", "assetCar.js"), "utf8");
+    const whole = source.slice(source.indexOf("car.userData.setAero ="), source.indexOf("const swapIn"));
+    const body = whole.slice(whole.indexOf("{") + 1);
+    expect(body).toMatch(/flap\.node\.rotation\[flap\.axis\] = flap\.rest \+ flap\.sign \* flap\.maxAngle \* flapEase/);
+    expect(body).not.toMatch(/new THREE|\[\.\.\.|\.map\(|\.filter\(|=> \{/);
+    expect(typeof createAssetCar).toBe("function");
   });
 });
 

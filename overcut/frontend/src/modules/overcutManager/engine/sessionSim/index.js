@@ -6,7 +6,7 @@
 export { SESSION_BALANCE, qualifyingFormatOf, sessionFormat, sprintLaps, tyreAllocation } from "./formats";
 export {
   COMMANDS, RUN_PHASES, advanceTo, carStatus, command, createSession, defaultCompound, nextSegment, rankOf, replaySession, runSegmentToEnd, runSessionToEnd, sanitisePlan, sessionBestSectors,
-  sessionResult, sessionYellows, stepOnce, yellowEraOf, exitTrafficOf,
+  sessionResult, sessionYellows, stepOnce, yellowEraOf, exitTrafficOf, sessionWingsAt,
 } from "./session";
 export { TRAFFIC, impedingPenaltyOf } from "./stepSession";
 export { SESSION_RADIO_KINDS, sessionRadioAt } from "./sessionRadio";

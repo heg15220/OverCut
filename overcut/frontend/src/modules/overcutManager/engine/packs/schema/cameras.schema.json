@@ -204,6 +204,9 @@
         "closeSec": {"$ref": "#/definitions/positive"},
         "timingStatus": {"$ref": "#/definitions/status"},
         "timingSource": {"$ref": "#/definitions/text"},
+        "maxRearAngleRad": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.4363},
+        "maxRearAngleStatus": {"$ref": "#/definitions/status"},
+        "maxRearAngleSource": {"$ref": "#/definitions/text"},
         "byEra": {
           "type": "array",
           "minItems": 1,

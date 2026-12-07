@@ -69,6 +69,22 @@
       "1994-ferrari": {"confidence": "low", "note":"La pantalla va sobre el LCD del salpicadero del modelo (INT_LCD), por encima del aro.", "split": {"wheelMaterials": "^INT_Leather_Seat_Mult30", "note": "2026-12-04: la medida solo encuentra el LCD del salpicadero (method lcd); el volante del modelo es el aro de cuero INT_Leather_Seat_Mult30 con radios INT_Metal, 19 cm más cerca del piloto: el nodo steering_wheel sale de él con su propio marco (measuredApart)."}}
     }
   },
+  "flaps": {
+    "$comment": "HUD-PIT HP-3 (RF-3D-01, RF-3D-05, RF-3D-06, RF-SIM-08, SRS 6.2; blender/split_flaps.py, build_assets.py flaps): alerones móviles separados en nodos propios. Qué temporadas y si se mueven también las aletas delanteras lo dicen las filas de data/balance/cameras.json aeroFlaps (nunca un año aquí). data: el fichero generado que lee el juego. split: umbrales de la detección y de la aceptación automática (metros en el marco del GLB normalizado: Y arriba, morro a -Z, origen en el eje trasero a nivel del suelo). rearMinHeightM: el volumen entre placas empieza a esta altura (la bisagra tiene que estar por encima); endplateMarginM: holgura del volumen con la cara interior de las placas (y con el morro delante); minChordM/maxChordM: cuerda del flap trasero aceptada (frontMinChordM la de las delanteras); frontAheadOfAxleM: las aletas delanteras van por delante del eje delantero esta distancia; frontMaxHeightM: y por debajo de esta altura; minTriangles/maxTriangles: triángulos del nodo en el LOD0; endplateNormal: |n_x| de una cara de placa; endplateShareMax: parte máxima del área del nodo con la normal en ±X; elementSpanShare: parte del ancho del volumen que cubre un elemento del alerón; pieceSpanShare: ancho mínimo de una pieza para empezar un elemento; overlayPadM/overlayShare: una pieza que cae (overlayShare de su caja en el perfil YZ, con overlayPadM de holgura) dentro de otra va con ella (calcas, capas, tornillos); noseSearchM: |x| donde se buscan los costados del morro; plateSearchM: |x| desde donde se buscan las placas delanteras; mainProfileShare: el plano principal es el elemento más adelantado de los que tienen al menos esta parte del perfil (diagonal YZ) del mayor; twinChordShare/twinSpanShare: dos flaps iguales (copia abierta y cerrada); maxLodBytes: un LOD comprimido que pase de esto no se publica (RNF-03). review.<id>: reject (motivo: queda fallback), hinge [y, z] (bisagra a mano), axis, volume {xInner, yMin, zMin}, frontVolume {noseHalf, xInner}; se aplican en la siguiente ejecución.",
+    "data": "overcut/frontend/src/modules/overcutManager/data/car-flaps.json",
+    "split": {
+      "rearMinHeightM": 0.7, "endplateMarginM": 0.02, "minChordM": 0.07, "maxChordM": 0.45, "frontAheadOfAxleM": 0.3,
+      "minTriangles": 24, "maxTriangles": 20000,
+      "endplateNormal": 0.85, "endplateShareMax": 0.12, "elementSpanShare": 0.6, "pieceSpanShare": 0.25,
+      "overlayPadM": 0.006, "overlayShare": 0.85, "frontMaxHeightM": 0.5, "frontMinChordM": 0.06,
+      "noseSearchM": 0.3, "plateSearchM": 0.45, "twinChordShare": 0.12, "twinSpanShare": 0.1,
+      "wholePieceShare": 0.85, "volumeToleranceM": 0.03, "mainProfileShare": 0.6,
+      "maxLodBytes": 8388608,
+      "status": "pending",
+      "source": "HUD-PIT §4.5: valores iniciales de diseño (NV); los de detección (endplateNormal en adelante) son propios de split_flaps.py, revisados a ojo en los renders de .cache/flaps/renders/"
+    },
+    "review": {}
+  },
   "cars": {
     "seasons": [
       1976,

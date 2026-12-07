@@ -26,7 +26,9 @@
  *   flapNodes: { rear: { node, axis?: "x", sign?: 1, chordM? }, front: [{ node, axis?, sign? }] }
  * (node origin on the hinge, axis in the GLB frame); `userData.setAero(rear, front)` then turns them
  * by the era's angle in a year with moving flaps (cameras.json aeroFlaps). Without the key, or before
- * the GLB arrives, it drives the placeholder's flaps only. No manifest entry names flap nodes today.
+ * the GLB arrives, it drives the placeholder's flaps only. HUD-PIT HP-3: levelFrom fills the key from
+ * data/car-flaps.json (three/assets/carFlaps.js) when the pipeline split the car (status split); the rear
+ * angle uses the measured chordM.
  */
 
 import * as THREE from "three";
@@ -40,6 +42,7 @@ import { WHEEL_DISPLAY, wheelLayoutFor } from "../wheelDisplay";
 import { driverEyeOf, glbDirToCar, glbPointToCar, steeringOf, wheelScreenPose } from "./steering";
 import { createWheelPivot, wheelFrameOf } from "../steeringRig";
 import { hideGlbDriver } from "./helmets";
+import { carFlapsOf, flapNodesFrom } from "./carFlaps";
 
 /** A heavier level is requested a little before it is needed, so it is usually there when it shows. */
 export const UPGRADE_MARGIN = 1.15;
@@ -80,6 +83,11 @@ export const levelFrom = (gltf, asset, renderer = null) => {
   if (asset && asset.steeringNode === undefined) {
     const row = steeringOf(asset);
     asset = { ...asset, steeringNode: row?.node?.status === "split" ? row.node.name : null };
+  }
+  // HUD-PIT HP-3: the flap nodes when data/car-flaps.json says the pipeline split them (status split); a fallback
+  // row (or none) leaves the GLB with its fixed wing, as before.
+  if (asset && asset.flapNodes === undefined) {
+    asset = { ...asset, flapNodes: flapNodesFrom(carFlapsOf(asset), asset.season) };
   }
   const holder = new THREE.Group();
   sharpen(gltf.scene, anisotropyFor(renderer));

@@ -54,9 +54,16 @@ export const byYear = (table, year) => {
 /** The value of one era-defaults field for a year. */
 const defaultField = (field, year) => byYear(eraDefaults.fields[field], year)?.value;
 
+/**
+ * HUD-PIT HP-3: era-defaults fields only the sessions read (drsSessions). They stay out of the race's regulations
+ * (the race state carries its rules, and the engine-state fingerprints of HUD-PIT §7 must not move): a pack may
+ * still carry them and wins, as with every field. Read with rules.drs.sessions.
+ */
+const SESSION_ONLY_FIELDS = new Set(["drsSessions"]);
+
 /** Every era-defaults field for a year, in the pack's closed-key shape (plus the extra keys). */
 export const defaultRegulationsFor = (year) =>
-  Object.fromEntries(Object.keys(eraDefaults.fields).map((field) => [field, clone(defaultField(field, year))]));
+  Object.fromEntries(Object.keys(eraDefaults.fields).filter((field) => !SESSION_ONLY_FIELDS.has(field)).map((field) => [field, clone(defaultField(field, year))]));
 
 const clone = (value) => (value && typeof value === "object" ? JSON.parse(JSON.stringify(value)) : value);
 
@@ -113,6 +120,15 @@ const drsProcedureOf = (value) => {
   return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined));
 };
 
+/** HUD-PIT HP-3: the sessions' wing rule in a closed shape ({practice, quali}: "free" | "zones" | "straight" | null), or null. */
+const SESSION_WING_MODES = new Set(["free", "zones", "straight"]);
+const sessionWingsOf = (value) => {
+  if (!value || typeof value !== "object") return null;
+  const mode = (m) => (SESSION_WING_MODES.has(m) ? m : null);
+  const out = { practice: mode(value.practice), quali: mode(value.quali) };
+  return out.practice || out.quali ? out : null;
+};
+
 /** SIM-C4 (GS-12): the era's wet-start procedure in a closed shape, or null (no safety car, or no procedure). */
 const wetStartOf = (regs) => {
   const value = regs.safetyCar ? regs.wetStart : null;
@@ -148,7 +164,7 @@ const resolve = (eraOrYear) => {
   const penaltyTypes = regs.penaltyTypes || [];
   const scBalance = byYear(balance.raceControl.safetyCar, year);
 
-  return {
+  const resolved = {
     resolvedRules: true,
     year,
     source: pack ? "pack" : "era-defaults",
@@ -239,6 +255,14 @@ const resolve = (eraOrYear) => {
     // exceptions (pack regulations.pitLaneSpeed or era-defaults); read with pitLaneSpeedFor.
     pitLaneSpeed: regs.pitLaneSpeed || [{ fromDate: null, race: null, circuits: {} }],
   };
+  // HUD-PIT HP-3 (RF-SIM-08, enmienda §9.3): the moving wings in practice and qualifying, {practice, quali} each
+  // "free" | "zones" | "straight" | null (the pack's drsSessions, else era-defaults.json drsSessions), null before
+  // 2011. Not enumerable: the race never reads it and its state (which carries its rules) stays byte for byte.
+  Object.defineProperty(resolved.drs, "sessions", {
+    value: sessionWingsOf(pack && pack.drsSessions !== undefined ? pack.drsSessions : defaultField("drsSessions", year)),
+    enumerable: false,
+  });
+  return resolved;
 };
 
 /**

@@ -101,7 +101,7 @@ import { distanceAtTimeShare, timeShareAtDistance } from "../trackGeometry";
 import { circuitFor } from "../venue";
 import { climateFor, hourlyConditions } from "../weather";
 import { SESSION_BALANCE as B, sessionFormat, tyreAllocation } from "./formats";
-import { impedingPenaltyOf, trafficContextOf, trafficStep } from "./stepSession";
+import { impedingPenaltyOf, sessionAeroOf, sessionWingsOf, trafficContextOf, trafficStep } from "./stepSession";
 import { pushSessionRadio } from "./sessionRadio";
 
 const EPS = 1e-9;
@@ -1536,6 +1536,31 @@ const runPhaseOf = (state, car, live, tau) => {
   const next = car.record === live && car.run ? nextLapKind(state, car, live) : null;
   const prep = prepFrom !== null && share !== null && (next === "push" || next === "timed") && distanceAtTimeShare(circuitOfState(state), Math.min(share, 1 - EPS)) >= prepFrom;
   return { runPhase: prep ? "PUSH_PREP" : "OUT_LAP", garageExit: null, boxRequest };
+};
+
+const WINGS_CLOSED = Object.freeze({ wingOpen: 0, frontWingOpen: 0 });
+
+/**
+ * HUD-PIT HP-3 (RF-SIM-08, SRS 6.2, enmienda §9.3): the moving wings of car `carId` at session time `tau`, for the
+ * view's sample (SessionLive.js copies them onto the pose, as the race's trail does with wo / fwo): the era's rule
+ * for practice or qualifying (rules.drs.sessions, era-defaults.json drsSessions) through stepSession.js
+ * sessionWingsOf on the step race's own flap tables, at the car's time share of the trace on its lap record. Closed
+ * in the garage, on the way out of it and in the pit lane, in the wet, and in every year without a rule (before 2011).
+ * Read-only: nothing here draws a number or touches the state (RNF-05).
+ */
+export const sessionWingsAt = (state, carId, tau = state.clock) => {
+  const car = carOf(state, carId);
+  // Newest record first, without copying the history (the view samples every car on every frame, RNF-02).
+  let record = null;
+  for (let i = (car ? car.history.length : 0) - 1; i >= 0; i -= 1) {
+    if (car.history[i].start <= tau) { record = car.history[i]; break; }
+  }
+  if (!record || tau >= record.end) return WINGS_CLOSED;
+  const inPit = Boolean(record.in && record.pit && tau >= record.pit.entryAt);
+  const share = inPit ? null : trackShareOf(record, tau);
+  if (share === null) return WINGS_CLOSED;
+  const aero = sessionAeroOf(circuitOfState(state), state.era);
+  return sessionWingsOf(aero, state.kind === "practice" ? "practice" : "quali", share, { inPit, wetness: state.wetness || 0 });
 };
 
 /** Where a car is at session time `tau`, for the view: state, current lap clock, sector times so far. */
