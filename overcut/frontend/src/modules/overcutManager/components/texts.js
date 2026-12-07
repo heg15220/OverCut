@@ -890,3 +890,147 @@ export const DRIVER_ATTRIBUTE = {
 export const TYRE_SUPPLIER = {
   goodyear: "Goodyear", pirelli: "Pirelli", michelin: "Michelin", bridgestone: "Bridgestone", avon: "Avon", firestone: "Firestone", dunlop: "Dunlop",
 };
+
+/**
+ * HUD-PIT HP-2 (docs/manager/HUD-PIT.md §3; RNF-08, enmienda §9.9 aceptada): every word of the driver card, as
+ * [es, en] pairs so a test can check both exist. `{name}` slots are filled by cardWord's `vars`. Our own words: none
+ * is taken from F1 Manager 24 (§1 regla dura).
+ */
+export const CARD_WORDS = {
+  // state titles (driverCardModel.stateTitleOf, hud.json driverPanel.stateTitle.order)
+  "title.running": ["En pista", "On track"],
+  "title.attacking": ["Atacando", "Attacking"],
+  "title.defending": ["Defendiendo", "Defending"],
+  "title.train": ["En tren", "In a train"],
+  "title.inLap": ["Vuelta de entrada", "In lap"],
+  "title.pit": ["En el pit", "In the pit"],
+  "title.pitExit": ["Saliendo del pit", "Leaving the pit"],
+  "title.sc": ["Coche de seguridad", "Safety car"],
+  "title.vsc": ["Coche de seguridad virtual", "Virtual safety car"],
+  // columns
+  "col.tyrePace": ["Neumático y ritmo", "Tyre and pace"],
+  "col.fuel": ["Combustible", "Fuel"],
+  "col.energy": ["Energía", "Energy"],
+  "col.boost": ["Boost", "Boost"],
+  "col.open": ["Órdenes de {what}", "{what} orders"],
+  life: ["vida", "life"],
+  pace: ["Ritmo", "Pace"],
+  mix: ["Mezcla", "Mixture"],
+  mode: ["Modo", "Mode"],
+  "boost.level": ["Nivel de boost", "Boost level"],
+  "fuel.over": ["de más", "over"],
+  "fuel.short": ["de menos", "short"],
+  "fuel.even": ["justo", "on target"],
+  "fuel.lapKg": ["{kg} kg/v", "{kg} kg/lap"],
+  "fuel.load": ["Cargar", "Load"],
+  "fuel.onboard": ["{kg} kg a bordo", "{kg} kg on board"],
+  "fuel.laps": ["{laps} v", "{laps} laps"],
+  "energy.lap": ["vuelta: −{deploy} / +{harvest} MJ", "lap: −{deploy} / +{harvest} MJ"],
+  "energy.allowance": ["asignación de la vuelta", "lap allowance"],
+  "energy.charge": ["carga", "charge"],
+  "dir.deploying": ["desplegando", "deploying"],
+  "dir.recovering": ["recuperando", "recovering"],
+  "dir.neutral": ["estable", "steady"],
+  "overtake.armed": ["Adelantamiento disponible", "Overtake ready"],
+  "overtake.active": ["Adelantamiento activo", "Overtake on"],
+  "overtake.off": ["Adelantamiento no disponible", "Overtake not available"],
+  // header chips
+  "window.plan": ["plan", "plan"],
+  "window.closed": ["Ventana cerrada", "Window closed"],
+  "window.open": ["Ventana abierta", "Window open"],
+  "window.optimal": ["Ventana óptima", "Window optimal"],
+  "window.range": ["V{from}–{to}", "L{from}–{to}"],
+  "aero.drs": ["DRS", "DRS"],
+  "aero.active": ["Aero", "Aero"],
+  "aero.front": ["del.", "front"],
+  "aero.rear": ["tras.", "rear"],
+  "aero.off": ["no disponible", "not available"],
+  "aero.available": ["disponible", "available"],
+  "aero.open": ["abierto", "open"],
+  camera: ["Seguir a {name}", "Follow {name}"],
+  // the fight row
+  "gap.ahead": ["Delante", "Ahead"],
+  "gap.behind": ["Detrás", "Behind"],
+  "gap.none": ["libre", "clear"],
+  "trend.closing": ["acercándose", "closing"],
+  "trend.opening": ["alejándose", "pulling away"],
+  "trend.steady": ["estable", "steady"],
+  "trend.closingBehind": ["se acerca", "closing in"],
+  "trend.openingBehind": ["se aleja", "dropping back"],
+  // effects (driverCardModel effects; two bars with words, never arrows)
+  "effect.time.more": ["más lento", "slower"],
+  "effect.time.less": ["más rápido", "faster"],
+  "effect.wear.more": ["más desgaste", "more wear"],
+  "effect.wear.less": ["menos desgaste", "less wear"],
+  "effect.fuel.more": ["más consumo", "more fuel"],
+  "effect.fuel.less": ["menos consumo", "less fuel"],
+  "effect.mj.more": ["recarga", "charges"],
+  "effect.mj.less": ["gasta batería", "drains"],
+  "effect.same": ["igual", "same"],
+  "effect.label": ["{what}: {word}, {n} de {of}", "{what}: {word}, {n} of {of}"],
+  "effect.kind.time": ["Tiempo", "Time"],
+  "effect.kind.wear": ["Desgaste", "Wear"],
+  "effect.kind.fuel": ["Consumo", "Fuel use"],
+  "effect.kind.mj": ["Batería", "Battery"],
+  // orders and popovers
+  more: ["Más órdenes", "More orders"],
+  "more.title": ["Más órdenes de {name}", "More orders for {name}"],
+  close: ["Cerrar", "Close"],
+  now: ["vigente", "current"],
+  "pit.title": ["Parada", "Pit stop"],
+  "pit.open": ["Plan de paradas de {name}", "{name} stop plan"],
+  "pit.planned": ["Parada prevista V{lap}", "Planned stop L{lap}"],
+  "pit.noPlan": ["Sin más paradas previstas", "No more planned stops"],
+  "pit.called": ["Parada pedida", "Stop called"],
+  "pit.delay": ["Retrasar 1 v", "Delay 1 lap"],
+  "pit.drop": ["Quitar", "Drop"],
+  "pit.boxThis": ["Box esta vuelta", "Box this lap"],
+  "pit.boxNext": ["Box la próxima", "Box next lap"],
+  "pit.cancel": ["Cancelar", "Cancel"],
+  "pit.cancelLabel": ["Cancelar la parada pedida", "Cancel the stop called"],
+  "pit.fuelOnly": ["Combustible", "Fuel"],
+  "pit.boxFor": ["Parar y montar {tyre}", "Box for {tyre}"],
+  "pit.compounds": ["Compuestos en seco", "Dry compounds"],
+  // the stop's clock inside the card
+  "clock.lane": ["En el pit", "In the pit lane"],
+  "clock.stationary": ["Parado", "Stationary"],
+  "clock.leaving": ["Saliendo", "Leaving"],
+  "clock.done": ["Total", "Total"],
+  "clock.laneTime": ["Tiempo en el pit lane", "Time in the pit lane"],
+  "clock.stopTime": ["Tiempo parado", "Stationary time"],
+  "clock.estimate": ["estimado {sec}", "estimate {sec}"],
+  "clock.stage": ["Etapa: {stage}", "Stage: {stage}"],
+  // the hover charts
+  "chart.tyre": ["Vida del neumático por tandas, con las paradas", "Tyre life by stint, with the stops"],
+  "chart.fuel": ["Combustible hasta la bandera", "Fuel to the flag"],
+  "chart.energy": ["Carga de la batería en la vuelta", "Battery charge this lap"],
+  // radio (RF-CMD-03)
+  "radio.engineer": ["Ingeniero", "Engineer"],
+  "radio.order.pace": ["Ritmo: {value}", "Pace: {value}"],
+  "radio.order.mix": ["Mezcla: {value}", "Mixture: {value}"],
+  "radio.order.energy": ["Batería: {value}", "Battery: {value}"],
+  "radio.order.boost": ["Boost: {value}", "Boost: {value}"],
+  "radio.order.pit": ["Box, box: {value}", "Box, box: {value}"],
+  "radio.order.cancel": ["Cancelamos la parada", "Stop cancelled"],
+  "radio.order.tactic": ["{value}", "{value}"],
+  "radio.reply": ["Recibido", "Copy"],
+  "radio.call.window": ["Se abre la ventana del plan", "The plan's window is open"],
+  "radio.call.battery": ["Batería vacía, recargamos", "Battery empty, harvesting"],
+  "radio.call.tyreHot": ["Neumáticos calientes, cuídalos", "Tyres hot, look after them"],
+  "radio.call.tyreCold": ["Neumáticos fríos, mételes temperatura", "Tyres cold, get heat in them"],
+};
+
+/** HUD-PIT HP-2: a driver-card word in the reader's language, with its `{slots}` filled. */
+export const cardWord = (key, vars = {}) => {
+  const pair = CARD_WORDS[key];
+  const text = pair ? t(pair[0], pair[1]) : key;
+  return text.replace(/\{(\w+)\}/g, (match, name) => (vars[name] !== undefined && vars[name] !== null ? String(vars[name]) : match));
+};
+
+/** RF-CMD-01 (engine/turboBoost.js): the race boost levels of the turbo cars, 1977-1988. */
+export const BOOST = {
+  low: () => t("Bajo", "Low"),
+  race: () => t("Carrera", "Race"),
+  high: () => t("Alto", "High"),
+  qualifying: () => t("Clasificación", "Qualifying"),
+};

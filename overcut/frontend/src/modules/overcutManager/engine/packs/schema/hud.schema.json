@@ -26,6 +26,12 @@
       "enum": ["status", "tactics", "telemetry", "pit"]
     },
     "pct": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
+    "effectThresholds": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number", "minimum": 0 }
+    },
     "px": { "type": "number", "minimum": 0, "maximum": 2000 },
     "pendingSwitch": {
       "type": "object",
@@ -248,17 +254,108 @@
     "driverPanel": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["$comment", "status", "tabs", "defaultTab", "tyreLife", "fuel", "engineTemp", "stopWindow", "tyreTemp", "tactics", "damage"],
+      "required": ["$comment", "status", "compact", "stateTitle", "tyreLife", "fuel", "engineTemp", "stopWindow", "effects", "gaps", "pitCard", "radio", "hoverDelayMs", "tyreTemp", "tactics", "damage"],
       "properties": {
         "$comment": { "type": "string" },
         "status": { "$ref": "#/definitions/status" },
-        "tabs": {
-          "type": "array",
-          "minItems": 1,
-          "uniqueItems": true,
-          "items": { "$ref": "#/definitions/panelTab" }
+        "compact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "columns", "widthPct"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "columns": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "enum": ["tyrePace", "fuel", "energy"] }
+            },
+            "widthPct": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["tyrePace", "fuel", "energy"],
+              "properties": {
+                "tyrePace": { "$ref": "#/definitions/pct" },
+                "fuel": { "$ref": "#/definitions/pct" },
+                "energy": { "$ref": "#/definitions/pct" }
+              }
+            }
+          }
         },
-        "defaultTab": { "$ref": "#/definitions/panelTab" },
+        "stateTitle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "order", "gapSec"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "order": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "enum": ["pit", "pitExit", "sc", "attacking", "defending", "train", "inLap", "running"] }
+            },
+            "gapSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 }
+          }
+        },
+        "effects": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "levels", "thresholds"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "levels": { "const": 2 },
+            "thresholds": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "lapSec", "wearPerLap", "fuelKgLap", "mjLap"],
+              "properties": {
+                "status": { "$ref": "#/definitions/status" },
+                "lapSec": { "$ref": "#/definitions/effectThresholds" },
+                "wearPerLap": { "$ref": "#/definitions/effectThresholds" },
+                "fuelKgLap": { "$ref": "#/definitions/effectThresholds" },
+                "mjLap": { "$ref": "#/definitions/effectThresholds" }
+              }
+            }
+          }
+        },
+        "gaps": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "show", "trendLaps", "deadbandSec"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "show": { "type": "boolean" },
+            "trendLaps": { "type": "integer", "minimum": 1, "maximum": 10 },
+            "deadbandSec": { "type": "number", "minimum": 0, "maximum": 5 }
+          }
+        },
+        "pitCard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "holdTotalSec", "stopAccent"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "holdTotalSec": { "type": "number", "minimum": 0, "maximum": 30 },
+            "stopAccent": { "type": "string", "pattern": "^--mn-[a-z-]+$" }
+          }
+        },
+        "radio": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "replyDelaySec", "showSec", "emptyShare"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "replyDelaySec": { "type": "number", "minimum": 0, "maximum": 30 },
+            "showSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 },
+            "emptyShare": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "hoverDelayMs": { "type": "integer", "minimum": 0, "maximum": 3000 },
         "tyreLife": {
           "type": "object",
           "additionalProperties": false,
@@ -279,13 +376,16 @@
         "fuel": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["warnLaps"],
+          "required": ["warnLaps", "targetSource", "evenKg"],
           "properties": {
             "warnLaps": {
               "type": "number",
               "minimum": 0,
               "maximum": 10
-            }
+            },
+            "$targetSource": { "type": "string" },
+            "targetSource": { "const": "fuelSpec.kgPerLap" },
+            "evenKg": { "type": "number", "minimum": 0, "maximum": 5 }
           }
         },
         "engineTemp": {
@@ -300,10 +400,14 @@
         "stopWindow": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["status", "source"],
+          "required": ["$comment", "status", "source", "halfLaps", "optimalLaps", "enabled"],
           "properties": {
+            "$comment": { "type": "string" },
             "status": { "$ref": "#/definitions/status" },
-            "source": { "type": "string" }
+            "source": { "const": "plan" },
+            "halfLaps": { "type": "integer", "minimum": 0, "maximum": 20 },
+            "optimalLaps": { "type": "integer", "minimum": 0, "maximum": 20 },
+            "enabled": { "type": "boolean" }
           }
         },
         "tyreTemp": {
@@ -667,8 +771,14 @@
         "cards": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["foldable", "defaultOpen", "openInGarage"],
-          "properties": { "foldable": { "type": "boolean" }, "defaultOpen": { "enum": ["focus", "none", "all"] }, "openInGarage": { "type": "boolean" } }
+          "required": ["foldable", "defaultOpen", "openInGarage", "foldIn"],
+          "properties": {
+            "foldable": { "type": "boolean" },
+            "defaultOpen": { "enum": ["focus", "none", "all"] },
+            "openInGarage": { "type": "boolean" },
+            "foldIn": { "type": "array", "uniqueItems": true, "items": { "enum": ["onboard", "replay"] } },
+            "$foldIn": { "type": "string" }
+          }
         },
         "target": {
           "type": "object",

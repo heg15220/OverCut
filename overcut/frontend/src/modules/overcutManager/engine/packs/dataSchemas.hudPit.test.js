@@ -53,7 +53,19 @@ describe("HUD-PIT data schemas (§8.2)", () => {
     bad.broadcast.telemetry.energy.shape = "dial";
     expect(validate(hudSchema, bad).ok).toBe(false);
   });
-  it.todo("HP-2: hud.json driverPanel.{compact, stateTitle, stopWindow, effects, fuel, gaps, pitCard, hoverDelayMs} and layout.cards.foldIn against hud.schema.json");
+  it("HP-2: hud.json driverPanel.{compact, stateTitle, stopWindow, effects, fuel, gaps, pitCard, radio, hoverDelayMs} and layout.cards.foldIn against hud.schema.json", () => {
+    const { ok, errors } = validate(hudSchema, HUD);
+    expect(errors).toBeNull();
+    expect(ok).toBe(true);
+    const panel = HUD.driverPanel;
+    ["compact", "stateTitle", "stopWindow", "effects", "fuel", "gaps", "pitCard", "radio", "hoverDelayMs"].forEach((key) => expect(panel[key]).toBeDefined());
+    expect(HUD.layout.cards.foldIn).toEqual(["onboard", "replay"]);
+    // The schema holds the keys closed: an unknown one under the card is refused, a missing one too.
+    expect(validate(hudSchema, { ...HUD, driverPanel: { ...panel, stopWindow: { ...panel.stopWindow, extra: 1 } } }).ok).toBe(false);
+    const { gaps, ...withoutGaps } = panel;
+    expect(gaps).toBeDefined();
+    expect(validate(hudSchema, { ...HUD, driverPanel: withoutGaps }).ok).toBe(false);
+  });
   it("HP-3: data/car-flaps.json against car-flaps.schema.json and cameras.json aeroFlaps against cameras.schema.json", () => {
     [[carFlapsSchema, CAR_FLAPS], [camerasSchema, CAMERAS]].forEach(([schema, data]) => {
       const { ok, errors } = validate(schema, data);

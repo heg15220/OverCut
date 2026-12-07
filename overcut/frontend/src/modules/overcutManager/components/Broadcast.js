@@ -458,11 +458,16 @@ export const Feed = ({ entries, title = t("Radio y carrera", "Radio and race") }
   );
 };
 
-/** A level picked from a row of steps: `options` are { value, label }. */
-export const Dots = ({ value, options, onChange, label }) => {
+/**
+ * A level picked from a row of steps: `options` are { value, label }. `mode` "scale" (the pace: every step up to the
+ * pick is lit) or, HUD-PIT HP-2 (§3.2, §3.6 test 4), "category" (defence, energy mode, mixture: only the pick is lit -
+ * lighting the ones "below" it would say there is an order between them that there is not).
+ */
+export const Dots = ({ value, options, onChange, label, mode = "scale" }) => {
   const index = Math.max(0, options.findIndex((option) => option.value === value));
+  const lit = (position) => (mode === "category" ? position === index : position <= index);
   return (
-    <div className="lv-dots" role="radiogroup" aria-label={label}>
+    <div className="lv-dots" role="radiogroup" aria-label={label} data-mode={mode}>
       {options.map((option, position) => (
         <button
           type="button"
@@ -471,7 +476,7 @@ export const Dots = ({ value, options, onChange, label }) => {
           aria-checked={option.value === value}
           aria-label={option.label}
           title={option.label}
-          className={position <= index ? "is-on" : ""}
+          className={lit(position) ? "is-on" : ""}
           onClick={() => onChange(option.value)}
         />
       ))}
@@ -570,7 +575,8 @@ export const pitStepWord = (id) =>
     exit: () => t("Salida", "Exit"),
   })[id]?.() ?? id;
 const pitStepStateWord = (state) => ({ done: () => t("hecho", "done"), now: () => t("ahora", "now"), next: () => t("por venir", "to come") })[state]?.() ?? "";
-const stageWord = (stage) =>
+/** The engine's stop stages (engine/sim/pitStop.js STAGES) in words; the driver card's clock uses them too (HP-2). */
+export const stageWord = (stage) =>
   ({
     marks: () => t("en sus marcas", "on the marks"),
     jackUp: () => t("elevar", "jack up"),
