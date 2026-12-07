@@ -82,10 +82,12 @@ describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and
   // Recorded on 07/12/2026 on wp/overtake-ai at a51686be, BEFORE any HP-0 change (the trail had no soc/dk/hk,
   // drsEligible, aeroAvailable, laneS, stopT, stopPlan). Never regenerate them for HP-0: a change means the
   // contract wrote into the engine.
+  // Re-recorded on 07/12/2026 after 2beedc43 (the KERS/energy deployment fix: deployment carried within the lap,
+  // the KERS store as the lap's allowance), a deliberate engine change; HP-0 itself still writes nothing into the engine.
   const RECORDED = {
-    2024: "21b051b6210b31133dd440dfb04c86ce1f23916b1c599dec02f099dc902055e2",
-    2012: "95eadf877f3fc46385250734c4f20b9b8b7ffe3aa83271f52a1535c2dc40f907",
-    2026: "ff7eaed8eedeae9b9f60d0ee2042f52ec75ab2d09c3188963e78660a03d5f379",
+    2024: "3f881bae2933ad0d2e3c1b98a9d493fc32a147935e5715b8706f36e46e3f8e58",
+    2012: "58bf486c6c661e2f9b458adcf5951f997f0a9e29ff1838a853dfab7978cee186",
+    2026: "16a22caf7dca4c5385402f1f08eb01951b70c97a472161c88f31a5e885871ebe",
   };
   // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).
   [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {

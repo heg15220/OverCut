@@ -6,7 +6,7 @@
  *   (b) S0: the scenario harness (scenarioKit.js) is deterministic, and with the field kept it reproduces the whole
  *       race over the same steps (RF-SIM-15, RNF-05, RNF-11);
  *   (c) with every duel.tactics.features flag off, whole step races are byte-identical to the ones before OVT-0: the
- *       SHA-256 of toRaceState was written from HEAD 44dfb34c before any change (__fixtures__/stepRace.tactics-off.hash.json)
+ *       SHA-256 of toRaceState was written from HEAD 44dfb34c before any change (__fixtures__/stepRace.tactics-off.hash.json) - the energy rows (2012, 2024, 2026) re-recorded on 07/12/2026 after 2beedc43 (KERS/energy deployment fix); 1988 unchanged
  *       and is never regenerated to make a change pass (RF-SIM-15, RNF-05, SRS 4.2);
  *   (d) the telling (sim.duelLive: duel events, battle radio) changes nothing, also with the flags on (OVERTAKE-AI §4.9);
  *   (e) budget: 64 seeds of S0 under 60 s in all (OVERTAKE-AI §7.1). Measured 2026-12-05 on the development machine:
