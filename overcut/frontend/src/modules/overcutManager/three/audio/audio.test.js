@@ -22,6 +22,7 @@ import { createRaceAudio, engineOff, impactHeard, teamEnginesOf } from "./index"
 import { heldGear, loadOf } from "./engineSynth";
 import { mixLevels } from "./levels";
 import { KERB_FILES, kerbZonesFor, onKerb } from "./kerbs";
+import { KERBLESS } from "../../engine/trackKerbs";
 import kerbsSchema from "../../engine/packs/schema/kerbs.schema.json";
 import splinesData from "../../data/splines.json";
 
@@ -832,7 +833,8 @@ describe("kerbs and wind (kerbs-wind, RF-3D-03, RF-3D-04, RNF-07)", () => {
   test("every kerbs.json passes its schema and matches its calibrated spline", () => {
     const validate = new Ajv({ allErrors: true, strict: true }).compile(kerbsSchema);
     const files = Object.values(KERB_FILES);
-    expect(files.length).toBe(Object.keys(splinesData.splines).length);
+    // Every spline has its kerbs, but the mesh circuits whose kerbs the pipeline cannot read (trackKerbs.js KERBLESS).
+    expect(files.length).toBe(Object.keys(splinesData.splines).filter((id) => !KERBLESS[id]).length);
     files.forEach((data) => {
       expect(validate(data) ? null : validate.errors).toBeNull();
       const spline = splinesData.splines[data.splineId];

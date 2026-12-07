@@ -48,7 +48,7 @@ describe("pitCrewRig.update (HP-0: the capsule crew of before)", () => {
   it("Race3D.js calls both hooks and no longer builds a crew of its own", () => {
     const source = fs.readFileSync(path.join(__dirname, "Race3D.js"), "utf8");
     expect(source).toMatch(/pitLanePose\(entry, pose, \{ target: lateralTarget\.get\(car\.id\) \?\? 0, blend: Math\.min\(1, smooth\(1\.6\)\) \}\)/);
-    expect(source).toMatch(/state\.pitCrew\.update\(entry, pose, pose\.stopPlan \?\? car\.stopPlan \?\? null, \{ car, focusId, x, z, ground \}\)/);
+    expect(source).toMatch(/state\.pitCrew\.update\(entry, pose, pose\.stopPlan \?\? car\.stopPlan \?\? null, \{ car, focusId, x, z, ground, circuit: state\.circuit \}\)/);
     expect(source).not.toMatch(/const buildCrew/);
     expect(source).not.toMatch(/entry\.lateral \+=/);
   });

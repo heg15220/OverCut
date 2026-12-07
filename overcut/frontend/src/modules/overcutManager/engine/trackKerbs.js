@@ -30,10 +30,28 @@ import sepang1 from "../data/circuits/sepang-1/kerbs.json";
 import spaFrancorchamps2 from "../data/circuits/spa-francorchamps-2/kerbs.json";
 import yasMarina1 from "../data/circuits/yas-marina-1/kerbs.json";
 import yeongam1 from "../data/circuits/yeongam-1/kerbs.json";
+import silverstone8 from "../data/circuits/silverstone-8/kerbs.json";
+import catalunya4 from "../data/circuits/catalunya-4/kerbs.json";
+import catalunya6 from "../data/circuits/catalunya-6/kerbs.json";
+import yasMarina2 from "../data/circuits/yas-marina-2/kerbs.json";
+import marinaBay1 from "../data/circuits/marina-bay-1/kerbs.json";
+import valencia1 from "../data/circuits/valencia-1/kerbs.json";
+import spielberg3 from "../data/circuits/spielberg-3/kerbs.json";
+import suzuka1 from "../data/circuits/suzuka-1/kerbs.json";
+import magnyCours3 from "../data/circuits/magny-cours-3/kerbs.json";
+import indianapolis2 from "../data/circuits/indianapolis-2/kerbs.json";
+import jerez2 from "../data/circuits/jerez-2/kerbs.json";
+
+/**
+ * Mesh circuits whose kerbs the pipeline cannot read (tools/assets/blender/extract_kerbs.py finds 5 or fewer painted
+ * kerbs): they keep the generic kerbs, as before they had a GLB. jeddah-1 is only the asphalt ribbon (0 found);
+ * hockenheimring-2 (1982-91) and monza-6 (1976-99) are low-detail models whose kerbs are not painted (2 and 3 found).
+ */
+export const KERBLESS = { "jeddah-1": "asphalt ribbon only", "hockenheimring-2": "kerbs not painted in the model", "monza-6": "kerbs not painted in the model" };
 
 /** splineId → kerbs.json. */
 export const KERB_FILES = Object.fromEntries(
-  [bahrain1, hungaroring3, interlagos2, monaco6, montreal6, monza7, nurburgring4, shanghai1, silverstone7, spaFrancorchamps4, suzuka2, austin1, hockenheimring4, imola3, istanbul1, melbourne1, nurburgring3, sepang1, spaFrancorchamps2, yasMarina1, yeongam1].map((data) => [data.splineId, data]),
+  [bahrain1, hungaroring3, interlagos2, monaco6, montreal6, monza7, nurburgring4, shanghai1, silverstone7, spaFrancorchamps4, suzuka2, austin1, hockenheimring4, imola3, istanbul1, melbourne1, nurburgring3, sepang1, spaFrancorchamps2, yasMarina1, yeongam1, silverstone8, catalunya4, catalunya6, yasMarina2, marinaBay1, valencia1, spielberg3, suzuka1, magnyCours3, indianapolis2, jerez2].map((data) => [data.splineId, data]),
 );
 
 export const splineIdOf = (circuit) => {

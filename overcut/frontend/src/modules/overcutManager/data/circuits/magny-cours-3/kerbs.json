@@ -1,0 +1,113 @@
+{
+ "$comment": "GENERADO por tools/assets/blender/extract_kerbs.py desde la malla GLB (pintura saturada junto al borde pintado). No editar a mano: volver a generar.",
+ "generator": "extract_kerbs.py v2",
+ "splineId": "magny-cours-3",
+ "source": "magny-cours-3.glb",
+ "frame": "spline: metros desde la meta en el sentido de carrera; side left/right del sentido de carrera",
+ "lengthM": 4477.7,
+ "stripeM": 1.68,
+ "stripeStatus": "measured",
+ "stripe": {
+  "basis": "paint",
+  "kerbsMeasured": 5,
+  "kerbs": 12,
+  "p25": 1.55,
+  "p75": 1.78,
+  "meanPeak": 0.544,
+  "finePx": 0.04
+ },
+ "kerbs": [
+  {
+   "fromM": 581.0,
+   "toM": 586.0,
+   "side": "left",
+   "edgeM": 16.45,
+   "stripeM": null
+  },
+  {
+   "fromM": 860.0,
+   "toM": 878.0,
+   "side": "left",
+   "edgeM": 16.45,
+   "stripeM": null
+  },
+  {
+   "fromM": 1665.0,
+   "toM": 1679.0,
+   "side": "left",
+   "edgeM": 14.46,
+   "stripeM": null
+  },
+  {
+   "fromM": 1699.0,
+   "toM": 1705.0,
+   "side": "left",
+   "edgeM": 2.59,
+   "stripeM": null
+  },
+  {
+   "fromM": 2168.0,
+   "toM": 2183.0,
+   "side": "left",
+   "edgeM": 15.16,
+   "stripeM": 2.25
+  },
+  {
+   "fromM": 2194.0,
+   "toM": 2231.0,
+   "side": "left",
+   "edgeM": 17.34,
+   "stripeM": 1.53
+  },
+  {
+   "fromM": 2578.0,
+   "toM": 2585.0,
+   "side": "right",
+   "edgeM": 19.89,
+   "stripeM": null
+  },
+  {
+   "fromM": 2592.0,
+   "toM": 2597.0,
+   "side": "right",
+   "edgeM": 17.7,
+   "stripeM": null
+  },
+  {
+   "fromM": 3205.0,
+   "toM": 3225.0,
+   "side": "left",
+   "edgeM": 27.04,
+   "stripeM": 1.55
+  },
+  {
+   "fromM": 3491.0,
+   "toM": 3500.0,
+   "side": "left",
+   "edgeM": 16.45,
+   "stripeM": null
+  },
+  {
+   "fromM": 3506.0,
+   "toM": 3529.0,
+   "side": "left",
+   "edgeM": 16.05,
+   "stripeM": 1.78
+  },
+  {
+   "fromM": 4209.0,
+   "toM": 4245.0,
+   "side": "right",
+   "edgeM": 10.26,
+   "stripeM": 1.68
+  }
+ ],
+ "quality": {
+  "rows": 4478,
+  "kerbRows": {
+   "left": 97,
+   "right": 30
+  },
+  "kerbMetres": 195.0
+ }
+}
