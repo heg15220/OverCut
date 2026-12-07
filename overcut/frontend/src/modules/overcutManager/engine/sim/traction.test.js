@@ -41,6 +41,7 @@ const loneRace = (year, circuit, mut = () => {}, seed = "traction") => {
   const car = q.cars.find((entry) => entry.position === 1) || q.cars[0];
   q.cars = [car];
   car.isUser = true;
+  car.auto = null; // the test sets the modes (no automatic engineer, race.js engineerOn)
   car.plan = { ...car.plan, stops: [] };
   mut(q, car);
   return fromQuickRace(q, { race: w.race });
@@ -369,6 +370,8 @@ describe("ERS-4 · 2026 overtake mode only on the power (the 2026 season's first
     q.cars = [...q.cars].sort((a, b) => a.position - b.position).slice(0, 2);
     q.cars.forEach((car) => {
       car.isUser = true;
+      // The modes are the test's own: no automatic engineer (race.js engineerOn, RF-CMD-01) on these two cars.
+      car.auto = null;
       car.plan = { ...car.plan, stops: [] };
     });
     q.cars[1].ersMode = "overtake";

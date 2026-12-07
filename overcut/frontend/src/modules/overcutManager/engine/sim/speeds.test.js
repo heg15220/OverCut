@@ -52,7 +52,7 @@ beforeAll(async () => {
  */
 const raceTop = (year, circuit, laps = 6, seed = "speeds") => {
   const w = weekend({ year, circuit, context, seed });
-  const state = fromQuickRace(w.make(), { race: w.race });
+  const state = fromQuickRace(neutralPace(w.make()), { race: w.race });
   let top = 0;
   let min = Infinity;
   const until = state.race.baseLap * (laps + 2);
@@ -301,6 +301,18 @@ const greenLapTrace = (state, lap) => {
   return trace;
 };
 
+/**
+ * The benches measure the model at the race's neutral pace: the player's cars with their automatic engineer off
+ * (race.js engineerOn, RF-CMD-01), as the rivals' laps of the bench are read in clean air - the engineer's push
+ * and save laps are a strategy, not the car's speed.
+ */
+function neutralPace(race) {
+  race.cars.forEach((car) => {
+    if (car.auto) car.auto = { pace: false, mix: false, energy: false };
+  });
+  return race;
+}
+
 const benchCache = {};
 /** The real laps a circuit's bench reads: the 2024 pole lap and the pole sitter's race laps (realLapOf rows). */
 const defaultSource = (circuit) => ({
@@ -318,7 +330,7 @@ const benchOf = (circuit, { year = BENCH.year, source = null, seed = BENCH.seed 
   if (benchCache[key]) return benchCache[key];
   const given = source || defaultSource(circuit);
   const w = weekend({ year, circuit, context, seed });
-  const state = fromQuickRace(w.make(), { race: w.race });
+  const state = fromQuickRace(neutralPace(w.make()), { race: w.race });
   const track = circuitFor(w.race, year);
   const trace = greenLapTrace(state, BENCH.lap);
   const sim = trace.filter((car) => car.status === "running" && !car.inPit).sort((x, y) => x.share - y.share);

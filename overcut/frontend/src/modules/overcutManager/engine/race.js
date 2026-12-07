@@ -1137,8 +1137,12 @@ export const setAuto = (state, carId, part, on = true) => {
   return state;
 };
 
-/** Whether `part` of this car is decided by its pit wall's rules: always for a rival, on auto for the player's. */
-export const engineerOn = (car, part) => !car.isUser || Boolean((car.auto || ENGINEER.default)[part]);
+/**
+ * Whether `part` of this car is decided by its pit wall's rules: always for a rival; for a player's car only with its
+ * engineer (car.auto, set by createRace) and that part on auto - a car made the player's later, or a race saved before
+ * the engineer, keeps the old behaviour (nothing but the orders).
+ */
+export const engineerOn = (car, part) => !car.isUser || Boolean(car.auto && car.auto[part]);
 
 /**
  * RF-CMD-01 (engine/turboBoost.js): the turbo boost of a turbo car in 1977-1988 - a level of
