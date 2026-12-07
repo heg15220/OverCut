@@ -805,7 +805,7 @@ function step(state, props, dt) {
         // Lamps (DRS / AERO with the flap open in this pose, KERS / ERS / OVT with the car's energy mode,
         // BOOST with the turbo pressure above the race one): engine/turboBoost.js, read only.
         const boostShare = car.turbo && car.boost ? boostEffectOf({ year, level: car.boost, turbo: true }).share : null;
-        object.userData.setDisplay(wheelFrameOf({ year, pose, battery: Number.isFinite(car.battery) ? car.battery : null, shiftRpm: entry.shiftRpm, ersMode: car.ersLap || car.ersMode || null, boostShare, layout: object.userData.wheelLayout }));
+        object.userData.setDisplay(wheelFrameOf({ year, pose, battery: Number.isFinite(car.battery) ? car.battery : null, shiftRpm: entry.shiftRpm, ersMode: car.ersLap || car.ersMode || null, boostShare, overtake: car.energyLive && car.energyLive.overtakeArmed != null ? { armed: !!car.energyLive.overtakeArmed, active: !!car.energyLive.overtakeActive } : null, layout: object.userData.wheelLayout }));
       } else if (onboard && Number.isFinite(pose.gear)) object.userData.setGear?.(pose.gear);
     }
 

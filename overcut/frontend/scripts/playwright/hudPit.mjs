@@ -101,7 +101,7 @@ const CAREER = [
 const TO_WEEKEND = [
   { click: "A trabajar|Get to work", label: "welcome" },
   { wait: 2000 },
-  { click: "^Ir al GP|^Go to the GP", label: "weekend" },
+  { click: "^Ir al |^Go to the ", label: "weekend" },
   { wait: 2500 },
   { shot: "weekend" },
 ];
