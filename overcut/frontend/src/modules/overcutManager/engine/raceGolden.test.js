@@ -37,6 +37,8 @@
  * 2026-12-07 (71ef6f01, RF-CMD-01): the player's cars bring an automatic engineer (driver-attributes.json
  * effects.engineer): pace, mix and energy run by rivalCalls' rules until the pit wall orders; every race with a
  * player's car moves.
+ * 2026-12-07 (wp/circuits-real, RF-3D-03, criterio 7.2): race-physics.json downforce gains calibrated levels for
+ * jeddah, indianapolis, red_bull_ring and marina_bay (new mesh splines); only the 2015 race moves, by microseconds.
  */
 
 import crypto from "crypto";
