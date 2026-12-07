@@ -34,6 +34,9 @@
  * charges (suggestPlan trackWear: planWear on the day, strategyTrackWearOf for the real-stops scale), the rivals'
  * save call reads the same stint wear (stintWearOf), the graining reads the weekend's rubber at the start
  * (rubberStart) and the abrasion its seasons; every dry race moves (stops and stints), the wet ones by their dry laps.
+ * 2026-12-07 (71ef6f01, RF-CMD-01): the player's cars bring an automatic engineer (driver-attributes.json
+ * effects.engineer): pace, mix and energy run by rivalCalls' rules until the pit wall orders; every race with a
+ * player's car moves.
  */
 
 import crypto from "crypto";
