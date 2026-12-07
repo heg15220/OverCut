@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE))
 
 OLD_NAMES = ("cars", "heroes", "circuits", "splines", "manifest", "steering", "cockpit", "helmets")
 # Stages the HUD-PIT packages add in their holes (wave 1): never run by default, only when asked.
-PACKAGE_STAGES = {"pitlane": "HP-4"}
+PACKAGE_STAGES = ("flaps", "pitlane", "crew")
 
 
 def old_order(args):
@@ -48,9 +48,13 @@ class StagesTest(unittest.TestCase):
         self.mod = importlib.reload(build_assets)
 
     def test_same_stage_names(self):
-        # The old stages, plus only the wave-1 packages' own stages in their holes (HP-3 flaps, HP-4 pitlane, HP-5 crew).
-        self.assertTrue(set(OLD_NAMES) <= set(self.mod.STAGES))
-        self.assertTrue(set(self.mod.STAGES) - set(OLD_NAMES) <= {"flaps", "pitlane", "crew"})
+        # The packages of wave 1 add their own stage in their hole (HP-3 flaps, HP-4 pitlane, HP-5 crew).
+        self.assertEqual(sorted(n for n in self.mod.STAGES if n not in PACKAGE_STAGES), sorted(OLD_NAMES))
+
+    def test_crew_runs_only_when_asked_after_helmets(self):
+        # HUD-PIT HP-5 (§6.3): `crew` only on its own request, after helmets (it reuses the helmet base) and before manifest.
+        self.assertNotIn("crew", self.mod.stages_to_run([]))
+        self.assertEqual(self.mod.stages_to_run(["manifest", "crew", "helmets"]), ["helmets", "crew", "manifest"])
 
     def test_hp4_pitlane_stage(self):
         # HUD-PIT HP-4 (§5.2 layer 1, §8.1): pitlane right after circuits (it reads its prepared GLBs) and before

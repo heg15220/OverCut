@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Esquema de data/pit-crew-assets.json (HUD-PIT HP-5 §6.2; RF-3D-01, RF-3D-02, RF-3D-06, RNF-03, RNF-04, SRS §3.3/§7.3): manifiesto generado por tools/assets/build_assets.py crew con la figura del mecánico y sus herramientas. Por pieza {id, file, lod[], sha256, license, author, source, modified}; la figura lleva además el origen de cada parte (cuerpo MakeHuman CC0, casco Miopass CC-BY 4.0 modificado, mono y guantes propios). Versionado por `hash` (los clientes vuelven a descargar cuando cambia, RNF-04). Vacío (figure null, tools []) mientras no se ejecute la etapa: la vista usa las cápsulas (RF-3D-02).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$comment", "version", "generatedBy", "status", "hash", "baseUrl", "figure", "tools"],
+  "definitions": {
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "file": {"type": "string", "pattern": "^[a-zA-Z0-9._-]+\\.glb$"},
+    "lod": {
+      "type": "object", "additionalProperties": false, "required": ["name", "file", "bytes", "sha256", "triangles"],
+      "properties": {
+        "name": {"enum": ["lod0", "lod1"]},
+        "file": {"$ref": "#/definitions/file"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "sha256": {"$ref": "#/definitions/sha"},
+        "triangles": {"type": "integer", "minimum": 1}
+      }
+    },
+    "licence": {"enum": ["CC0-1.0", "CC-BY-4.0", "LicenseRef-OverCut"]},
+    "component": {
+      "type": "object", "additionalProperties": false, "required": ["part", "license", "author", "source", "modified"],
+      "properties": {
+        "part": {"enum": ["body", "helmet", "suit"]},
+        "title": {"type": "string"},
+        "license": {"$ref": "#/definitions/licence"},
+        "licenseUrl": {"type": "string"},
+        "author": {"type": "string"},
+        "authorUrl": {"type": "string"},
+        "source": {"type": "string"},
+        "modified": {"type": "boolean"},
+        "modifications": {"type": "string"},
+        "attribution": {"type": "string"}
+      }
+    },
+    "piece": {
+      "type": "object", "additionalProperties": false, "required": ["id", "file", "lod", "sha256", "license", "author", "source", "modified"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]*$"},
+        "file": {"$ref": "#/definitions/file"},
+        "lod": {"type": "array", "items": {"$ref": "#/definitions/lod"}, "minItems": 1},
+        "sha256": {"$ref": "#/definitions/sha"},
+        "license": {"$ref": "#/definitions/licence"},
+        "author": {"type": "string"},
+        "source": {"type": "string"},
+        "modified": {"type": "boolean"},
+        "attribution": {"type": "string"},
+        "components": {"type": "array", "items": {"$ref": "#/definitions/component"}},
+        "bones": {"type": "array", "items": {"type": "string"}, "minItems": 15, "maxItems": 15},
+        "nominalRadiusM": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "riskRipped": {"const": false}
+      }
+    }
+  },
+  "properties": {
+    "$comment": {"type": "string"},
+    "version": {"type": "integer", "minimum": 1},
+    "generatedBy": {"type": "string"},
+    "status": {"enum": ["empty", "pending", "measured"]},
+    "hash": {"type": "string", "pattern": "^[0-9a-f]+$"},
+    "baseUrl": {"type": "string", "pattern": "^/.*/$"},
+    "figure": {"oneOf": [{"type": "null"}, {"allOf": [{"$ref": "#/definitions/piece"}, {"required": ["components", "bones", "attribution"]}]}]},
+    "tools": {"type": "array", "items": {"$ref": "#/definitions/piece"}}
+  }
+}

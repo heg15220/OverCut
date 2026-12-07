@@ -16,6 +16,10 @@ import RACE_PIT from "../../data/balance/race-pit.json";
 import carFlapsSchema from "./schema/car-flaps.schema.json";
 import CAR_FLAPS from "../../data/car-flaps.json";
 import { dirDeadbandKw } from "../../components/energyModel";
+import pitCrewSchema from "./schema/pit-crew.schema.json";
+import pitCrewAssetsSchema from "./schema/pit-crew-assets.schema.json";
+import PIT_CREW from "../../data/balance/pit-crew.json";
+import PIT_CREW_ASSETS from "../../data/pit-crew-assets.json";
 
 const validate = (schema, data) => {
   const ajv = new Ajv({ allErrors: true, strict: false });
@@ -60,5 +64,14 @@ describe("HUD-PIT data schemas (§8.2)", () => {
     expect(view).toBeTruthy();
     expect(validate(racePitSchema, { ...RACE_PIT, pitLane: { ...RACE_PIT.pitLane, entryApproach: withoutView } }).ok).toBe(false);
   });
-  it.todo("HP-5: data/balance/pit-crew.json against pit-crew.schema.json and data/pit-crew-assets.json against pit-crew-assets.schema.json");
+  it("HP-5: data/balance/pit-crew.json against pit-crew.schema.json and data/pit-crew-assets.json against pit-crew-assets.schema.json", () => {
+    [[pitCrewSchema, PIT_CREW], [pitCrewAssetsSchema, PIT_CREW_ASSETS]].forEach(([schema, data]) => {
+      const { ok, errors } = validate(schema, data);
+      expect(errors).toBeNull();
+      expect(ok).toBe(true);
+    });
+    // The refuelling crew follows the rules (contract), and a built figure credits the CC-BY helmet as modified.
+    expect(PIT_CREW.refuelRig.requires).toBe("rules.refuelling");
+    if (PIT_CREW_ASSETS.figure) expect(PIT_CREW_ASSETS.figure.components.find((c) => c.part === "helmet")).toMatchObject({ license: "CC-BY-4.0", modified: true });
+  });
 });

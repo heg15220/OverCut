@@ -440,6 +440,34 @@ cruzada. Error de tono mediano de los bucles < 1 %.
 Qué motor usa cada banco lo dicen las reglas de `data/balance/audio.json` `samples` (lista de preferencia: F1 2020
 primero, GTA V después); el coche de seguridad de 1996 sigue sintetizado.
 
+## Mecánicos de boxes (etapa `crew`, HUD-PIT HP-5)
+
+`python tools/assets/build_assets.py crew [--force] [--review <carpeta>]` (solo con la etapa explícita) ejecuta
+`blender/build_pit_crew.py` (con `--python-exit-code 1`) y deja:
+
+- **Figura** `crew-figure.lod0.glb` / `lod1.glb`: humano MakeHuman hm08 (CC0) generado con MPFB (la instalación de
+  `setup_mpfb.py`; desde un worktree se reutiliza la de la caché principal vía `BLENDER_USER_RESOURCES`, sin
+  reinstalar), de pie con los brazos caídos, mono propio (piel inflada por material: `suit_primary`, `suit_secondary`
+  de la rodilla abajo, `gloves`, `boots`), sin cráneo ni ojos bajo el casco, y el casco de la base "F1 Helmet
+  ZhouGuanyu 24" de Miopass (CC-BY 4.0, modificada; la que `prepare_helmet_base.py` ya preparó para los pilotos,
+  `<caché>/helmet-base/<shell>.<lod>.blend`) en ranuras `crew_helmet` y `visor`. Esqueleto de 15 huesos
+  (`pit_crew_poses.BONES`); tras exportar, `identity_rest` reescribe nodos y matrices inversas de enlace para que cada
+  hueso tenga rotación de reposo identidad (las poses son cuaterniones locales en el marco de la figura).
+- **Herramientas** `crew-tool-<id>.glb` modeladas en el script: pistola, gato delantero y trasero, rueda (nodo
+  `blanket` aparte), piruleta, pórtico de semáforo (nodos `lamp_red` / `lamp_green`), boquilla y manguera de
+  repostaje, extintor.
+- `data/pit-crew-assets.json` (generado; por pieza id, file, lod[], sha256, licencia, autor, fuente y `modified`, con
+  el origen de cada parte de la figura y la atribución CC-BY del casco) y `poses` de `data/balance/pit-crew.json`
+  recalculadas con las articulaciones medidas (`pit_crew_poses.py`, definiciones en grados en
+  `assets.config.json crew.poses`). `python tools/assets/pit_crew_poses.py` las rehace sin Blender con articulaciones
+  nominales.
+
+Salidas de Blender en `<caché>/crew/` (raw, report.json, state.json, logs): con `OVERCUT_ASSETS_CACHE` apuntando a la
+caché del checkout principal, un worktree solo escribe en esa subcarpeta. GLB comprimidos (Meshopt, sin prune ni join)
+en `public/manager-assets/crew/`. Presupuestos (`crew.figure.budgetBytes`, `crew.tools.budgetBytes`; RNF-03): figura
+≤ 300 KB en lod0 (medido 07/12/2026: 72 KB lod0, 39 KB lod1), herramientas ≤ 60 KB (3-11 KB). `--review` deja la figura
+de frente y de lado. Sin estos GLB la vista usa las cápsulas (RF-3D-02). No se suben releases sin permiso del usuario.
+
 ## Estado (2026-11-22)
 
 - Coches: 157 de 455 equipos en las 38 temporadas (completas 2010, 2012, 2013, 2014; sin modelos en 1995 y 1996; ver carCoverage.test.js). Casi todos tienen ruedas giratorias: para mallas

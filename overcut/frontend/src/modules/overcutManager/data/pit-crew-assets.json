@@ -1,0 +1,259 @@
+{
+ "$comment": "Generado por tools/assets/build_assets.py crew (HUD-PIT HP-5): no se edita a mano. Figura del mecánico (cuerpo MakeHuman CC0, casco de la base de Miopass CC-BY 4.0 modificada, mono propio) y herramientas propias; los GLB en public/manager-assets/crew/ (no versionados). Esquema: engine/packs/schema/pit-crew-assets.schema.json.",
+ "version": 1,
+ "generatedBy": "tools/assets/build_assets.py crew",
+ "status": "pending",
+ "hash": "24a7be9f590dbd21",
+ "baseUrl": "/manager-assets/crew/",
+ "figure": {
+  "id": "figure",
+  "file": "crew-figure.lod0.glb",
+  "lod": [
+   {
+    "name": "lod0",
+    "file": "crew-figure.lod0.glb",
+    "bytes": 71812,
+    "sha256": "0edcc39767cf734a3352aaf3ac376a9a9f87de7f4f90c79eae96611d8196e9e4",
+    "triangles": 6597
+   },
+   {
+    "name": "lod1",
+    "file": "crew-figure.lod1.glb",
+    "bytes": 39244,
+    "sha256": "9d74809a7e3a52340087d819e5239c85f9c21650ea109bdf776276b15b76c331",
+    "triangles": 2200
+   }
+  ],
+  "sha256": "0edcc39767cf734a3352aaf3ac376a9a9f87de7f4f90c79eae96611d8196e9e4",
+  "license": "CC-BY-4.0",
+  "author": "OverCut; Miopass (casco); MakeHuman Community (cuerpo)",
+  "source": "tools/assets/blender/build_pit_crew.py",
+  "modified": true,
+  "attribution": "Mecánico de OverCut: cuerpo basado en MakeHuman (malla base hm08, CC0, MakeHuman Community; generado con MPFB 2.0.18, GPL-3.0-or-later, solo en el pipeline); casco basado en \"F1 Helmet ZhouGuanyu 24\" de Miopass (https://sketchfab.com/3d-models/f1-helmet-zhouguanyu-24-1124fa1f754645d7b9d54de84009d463), CC-BY 4.0, modificado; mono, guantes y herramientas propios.",
+  "riskRipped": false,
+  "bones": [
+   "root",
+   "pelvis",
+   "spine",
+   "chest",
+   "head",
+   "upperArm.L",
+   "upperArm.R",
+   "foreArm.L",
+   "foreArm.R",
+   "hand.L",
+   "hand.R",
+   "thigh.L",
+   "thigh.R",
+   "shin.L",
+   "shin.R"
+  ],
+  "components": [
+   {
+    "part": "body",
+    "title": "MakeHuman base mesh hm08 (vía MPFB 2.0.18)",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "MakeHuman Community (Data Collection AB, Joel Palmius, Jonas Hauquier)",
+    "authorUrl": "https://www.makehumancommunity.org",
+    "source": "https://github.com/makehumancommunity/mpfb2",
+    "modified": true,
+    "modifications": "De pie con los brazos caídos, sin cráneo bajo el casco ni ojos, mono inflado por material y esqueleto reducido a 15 huesos."
+   },
+   {
+    "part": "helmet",
+    "title": "F1 Helmet ZhouGuanyu 24",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "author": "Miopass",
+    "authorUrl": "https://sketchfab.com/miopass",
+    "source": "https://sketchfab.com/3d-models/f1-helmet-zhouguanyu-24-1124fa1f754645d7b9d54de84009d463",
+    "modified": true,
+    "modifications": "La base ya preparada para los cascos de los pilotos (solo la forma, sin ninguna textura del original), reducida y teñida con el color del equipo.",
+    "attribution": "\"F1 Helmet ZhouGuanyu 24\" de Miopass (https://sketchfab.com/3d-models/f1-helmet-zhouguanyu-24-1124fa1f754645d7b9d54de84009d463), CC-BY 4.0, modificado."
+   },
+   {
+    "part": "suit",
+    "title": "Mono, guantes y botas de OverCut",
+    "license": "LicenseRef-OverCut",
+    "author": "OverCut",
+    "source": "tools/assets/blender/build_pit_crew.py",
+    "modified": false
+   }
+  ]
+ },
+ "tools": [
+  {
+   "id": "gun",
+   "file": "crew-tool-gun.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-gun.glb",
+     "bytes": 5740,
+     "sha256": "27e2c8aa2b96037df4ff9abf6037a8d4b6ae1353ced0d8f7dd206a7e6a9193f8",
+     "triangles": 136
+    }
+   ],
+   "sha256": "27e2c8aa2b96037df4ff9abf6037a8d4b6ae1353ced0d8f7dd206a7e6a9193f8",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_pit_crew.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "jackFront",
+   "file": "crew-tool-jackFront.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-jackFront.glb",
+     "bytes": 6060,
+     "sha256": "158c4ae7d53cad10e3af78c7bdab01566b23bc896f8c6134bce77c7c01e46f6e",
+     "triangles": 160
+    }
+   ],
+   "sha256": "158c4ae7d53cad10e3af78c7bdab01566b23bc896f8c6134bce77c7c01e46f6e",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_pit_crew.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "jackRear",
+   "file": "crew-tool-jackRear.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-jackRear.glb",
+     "bytes": 6080,
+     "sha256": "963d9613177f6b8d9c790fd9ec07a9dab85a212993c8b76af823fc3996056b7b",
+     "triangles": 160
+    }
+   ],
+   "sha256": "963d9613177f6b8d9c790fd9ec07a9dab85a212993c8b76af823fc3996056b7b",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_pit_crew.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "wheel",
+   "file": "crew-tool-wheel.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-wheel.glb",
+     "bytes": 11248,
+     "sha256": "e678a19d52dbb37e03c3c338480412c57cca570fcab336a239992da5d15aa42b",
+     "triangles": 676
+    }
+   ],
+   "sha256": "e678a19d52dbb37e03c3c338480412c57cca570fcab336a239992da5d15aa42b",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_pit_crew.py",
+   "modified": false,
+   "riskRipped": false,
+   "nominalRadiusM": 0.33
+  },
+  {
+   "id": "lollipop",
+   "file": "crew-tool-lollipop.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-lollipop.glb",
+     "bytes": 7096,
+     "sha256": "1fe4015c215c42cdac6d8bd0ff0227eb40578cd4af728ee9903dd8195a515f26",
+     "triangles": 312
+    }
+   ],
+   "sha256": "1fe4015c215c42cdac6d8bd0ff0227eb40578cd4af728ee9903dd8195a515f26",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_pit_crew.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "lightsGantry",
+   "file": "crew-tool-lightsGantry.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-lightsGantry.glb",
+     "bytes": 5308,
+     "sha256": "0194befe0b8e155cfcf61db76c99263f7cf9be50539bb6a210d4f03e3165e09d",
+     "triangles": 172
+    }
+   ],
+   "sha256": "0194befe0b8e155cfcf61db76c99263f7cf9be50539bb6a210d4f03e3165e09d",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_pit_crew.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "refuelNozzle",
+   "file": "crew-tool-refuelNozzle.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-refuelNozzle.glb",
+     "bytes": 7120,
+     "sha256": "c73b2c86c06dce9805bd5aa2a7df0adf3d292d7a0f36b40d950878e03f7d2739",
+     "triangles": 152
+    }
+   ],
+   "sha256": "c73b2c86c06dce9805bd5aa2a7df0adf3d292d7a0f36b40d950878e03f7d2739",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_pit_crew.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "refuelHose",
+   "file": "crew-tool-refuelHose.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-refuelHose.glb",
+     "bytes": 3564,
+     "sha256": "ce1d8f4a0885750e1c93e8258f5be721ea0c05bbc3f42541ddeb59fe0f3029f4",
+     "triangles": 144
+    }
+   ],
+   "sha256": "ce1d8f4a0885750e1c93e8258f5be721ea0c05bbc3f42541ddeb59fe0f3029f4",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_pit_crew.py",
+   "modified": false,
+   "riskRipped": false
+  },
+  {
+   "id": "extinguisher",
+   "file": "crew-tool-extinguisher.glb",
+   "lod": [
+    {
+     "name": "lod0",
+     "file": "crew-tool-extinguisher.glb",
+     "bytes": 5612,
+     "sha256": "f132920223e881048e81be007794f6d487b686a15a63d5a1f72d42f06ae16978",
+     "triangles": 124
+    }
+   ],
+   "sha256": "f132920223e881048e81be007794f6d487b686a15a63d5a1f72d42f06ae16978",
+   "license": "LicenseRef-OverCut",
+   "author": "OverCut",
+   "source": "tools/assets/blender/build_pit_crew.py",
+   "modified": false,
+   "riskRipped": false
+  }
+ ]
+}

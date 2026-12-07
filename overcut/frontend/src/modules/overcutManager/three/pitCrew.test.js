@@ -1,0 +1,344 @@
+/**
+ * HUD-PIT HP-5 (docs/manager/HUD-PIT.md §6.5): the pit crew on the engine's stop clock - three/pitCrew.js (pure) and
+ * three/pitCrewRig.js (the view, with its capsule fallback). RF-SIM-12, RF-STF-07, RF-3D-02, RF-3D-04, RF-3D-06,
+ * RNF-02, RNF-03, RNF-04, RNF-05, RNF-07, ADR-001; SRS §6 (nothing outside its era).
+ */
+
+import Ajv from "ajv";
+import * as THREE from "three";
+import CREW from "../data/balance/pit-crew.json";
+import CREW_ASSETS from "../data/pit-crew-assets.json";
+import crewSchema from "../engine/packs/schema/pit-crew.schema.json";
+import assetsSchema from "../engine/packs/schema/pit-crew-assets.schema.json";
+import { rulesFor } from "../engine/rules";
+import { planStop, stopEvents, WHEELS } from "../engine/sim/pitStop";
+import { createStream } from "../../overcutTrayectoria/engine/rng";
+import { crewEraFor, crewEventsOf, crewLayoutFor, crewPoseAt, crewPoseInto, crewRolesFor, crewStateFor, genericStopPlan, releaseModeFor } from "./pitCrew";
+import { createPitCrewRig } from "./pitCrewRig";
+import { buildCar } from "./carModel";
+import { stopPlanOf } from "../engine/sim/stepRace";
+
+const BONES = ["root", "pelvis", "spine", "chest", "head", "upperArm.L", "upperArm.R", "foreArm.L", "foreArm.R", "hand.L", "hand.R", "thigh.L", "thigh.R", "shin.L", "shin.R"];
+
+/** A stop plan as the engine publishes it (stopPlanOf's shape) from a planStop draw. */
+const planFor = (year, { seed = "crew", tyres = true, refuelLaps = 0, crew = 60, wing = null, compound = "medium" } = {}) => {
+  const rules = rulesFor(year);
+  const plan = planStop({ rules, crew, tyres, refuelLaps, wing, stream: createStream(`${seed}-${year}`) });
+  const wheelStage = plan.stages.find((s) => s.stage === "wheels");
+  return {
+    ...plan,
+    wheels: wheelStage && wheelStage.wheels ? wheelStage.wheels : [],
+    mistake: plan.mistake ? { ...plan.mistake, wheel: null } : null,
+    tyres,
+    refuelSec: (plan.stages.find((s) => s.stage === "refuel") || { duration: 0 }).duration,
+    wing: plan.stages.some((s) => s.stage === "wing") ? "change" : null,
+    compound,
+    events: stopEvents(plan),
+  };
+};
+
+/** A plan whose first wheel erred (a forced mistake on the slowest corner, as planStop places it). */
+const erringPlan = (year) => {
+  for (let k = 0; k < 4000; k += 1) {
+    const plan = planFor(year, { seed: `err${k}`, crew: 0 });
+    if (plan.mistake && plan.mistake.stage === "wheels") return plan;
+  }
+  throw new Error("no wheel mistake drawn");
+};
+
+const stage = (plan, name) => plan.stages.find((s) => s.stage === name);
+const kindsOf = (year, extra = {}) => new Set(crewRolesFor({ year, ...extra }).map((p) => p.kind));
+
+describe("pitCrew data (§6.4) and schemas", () => {
+  it("pit-crew.json and pit-crew-assets.json pass their schemas", () => {
+    const ajv = new Ajv({ allErrors: true, strict: false });
+    expect(ajv.validate(crewSchema, CREW) ? null : ajv.errors).toBeNull();
+    expect(ajv.validate(assetsSchema, CREW_ASSETS) ? null : ajv.errors).toBeNull();
+  });
+
+  it("every keyframe names a pose of its role with all 15 bones as unit quaternions, and every named offset exists", () => {
+    Object.entries(CREW.keyframes).forEach(([kind, frames]) => {
+      if (kind === "$comment") return;
+      frames.forEach((key) => {
+        const pose = CREW.poses[kind] && CREW.poses[kind][key.pose];
+        expect(pose).toBeTruthy();
+        expect(Object.keys(pose.bones).sort()).toEqual([...BONES].sort());
+        Object.values(pose.bones).forEach((q) => expect(Math.hypot(...q)).toBeCloseTo(1, 3));
+        if (key.offset && key.offset !== "pull") expect(Array.isArray(CREW.offsets[key.offset])).toBe(true);
+      });
+    });
+    expect(CREW.poses.gunner[CREW.mistake.gunner.pose]).toBeTruthy();
+    // Every role of every era and of the refuelling rig has its keyframes and a post.
+    [...CREW.eras, CREW.refuelRig].forEach((era) => era.roles.forEach((role) => {
+      expect(CREW.keyframes[role.kind]).toBeTruthy();
+      expect(era.positions[role.kind]).toBeTruthy();
+    }));
+    // crewSize is the count of the era's posts with tyres and lollipop.
+    CREW.eras.forEach((era) => {
+      const count = era.roles.reduce((n, r) => n + (r.per === "wheel" ? 4 : r.per === "side" ? 2 : 1), 0);
+      expect(era.crewSize).toBe(count);
+    });
+  });
+
+  it("covers every playable season with one era and keeps each role inside its era (SRS §6, criterio 7.2)", () => {
+    for (let year = 1950; year <= 2026; year += 1) {
+      const hits = CREW.eras.filter((e) => year >= e.from && year <= e.to);
+      expect(hits).toHaveLength(1);
+      const kinds = kindsOf(year, { rules: { ...rulesFor(year), refuelling: false } });
+      // The three-per-wheel crew, stabilisers and wing men only from 2010; the single wheel changer only before.
+      ["wheelOff", "wheelOn", "stabiliser", "frontWing"].forEach((k) => expect(kinds.has(k)).toBe(year >= 2010));
+      expect(kinds.has("wheelChanger")).toBe(year < 2010);
+      expect(kinds.has("gunner") && kinds.has("jackFront") && kinds.has("jackRear")).toBe(true);
+      // Lollipop or lights per year: the lollipop man exists exactly in lollipop years.
+      const mode = releaseModeFor(year);
+      expect(["lollipop", "lights"]).toContain(mode);
+      expect(kinds.has("release")).toBe(mode === "lollipop");
+    }
+    expect(crewEraFor(1976).from).toBe(1950);
+    expect(releaseModeFor(2008)).toBe("lollipop");
+  });
+});
+
+describe("crewPoseAt on the engine's stop plan (§6.5 test 1)", () => {
+  const plan = planFor(2024);
+  const layout = crewLayoutFor(plan, { year: 2024 });
+  const jackUp = stage(plan, "jackUp");
+  const jackDown = stage(plan, "jackDown");
+  const samples = [];
+  for (let t = -1; t <= plan.stationary + 0.5; t += 0.005) samples.push(t);
+
+  it("lifts the car only between the end of jackUp and the end of jackDown", () => {
+    samples.forEach((t) => {
+      const { lift } = crewPoseAt(plan, t, { year: 2024 });
+      if (lift > 0) {
+        expect(t).toBeGreaterThan(jackUp.start + jackUp.duration);
+        expect(t).toBeLessThan(jackDown.start + jackDown.duration);
+      }
+    });
+    const mid = stage(plan, "wheels");
+    expect(crewPoseAt(plan, mid.start + mid.duration / 2, { year: 2024 }).lift).toBeCloseTo(CREW.lift.liftHeightM, 6);
+  });
+
+  it("takes each wheel off and puts it back inside its own window, and shows the new compound from its gunOn", () => {
+    const corners = stage(plan, "wheels").wheels;
+    corners.forEach((corner) => {
+      let wentOut = false;
+      samples.forEach((t) => {
+        const w = crewPoseAt(plan, t, { year: 2024 }).wheels[corner.wheel];
+        if (w.out > 0) {
+          wentOut = true;
+          expect(t).toBeGreaterThan(corner.start);
+          expect(t).toBeLessThan(corner.start + corner.duration);
+        }
+        expect(w.fresh).toBe(t >= corner.start + corner.duration);
+      });
+      expect(wentOut).toBe(true);
+      expect(crewPoseAt(plan, corner.start + corner.duration * CREW.wheelSwap.phases.pull, { year: 2024 }).wheels[corner.wheel].out).toBeCloseTo(CREW.wheelSwap.wheelPullM, 6);
+    });
+  });
+
+  it("gives the wheel that erred a longer window, and its gunner loosens again inside the delay", () => {
+    const bad = erringPlan(2024);
+    const corners = stage(bad, "wheels").wheels;
+    const longest = corners.reduce((a, b) => (b.duration > a.duration ? b : a));
+    const others = corners.filter((c) => c !== longest);
+    expect(longest.duration).toBeGreaterThan(Math.max(...others.map((c) => c.duration)));
+    const badLayout = crewLayoutFor(bad, { year: 2024 });
+    expect(badLayout.corners[longest.wheel].delay).toBeCloseTo(bad.mistake.delay, 9);
+    const gunner = badLayout.members.find((m) => m.id === `gunner.${longest.wheel}`);
+    const base = longest.start + badLayout.corners[longest.wheel].base;
+    const inDelay = gunner.frames.filter((f) => f.t > base && f.t < longest.start + longest.duration);
+    expect(inDelay.map((f) => f.pose)).toContain(CREW.mistake.gunner.pose);
+    // The wheel is back on (out 0) only at the end of its own longer window's fit phase; fresh only at its gunOn.
+    expect(crewPoseAt(bad, longest.start + longest.duration - 1e-6, { year: 2024 }).wheels[longest.wheel].fresh).toBe(false);
+    expect(crewPoseAt(bad, longest.start + longest.duration, { year: 2024 }).wheels[longest.wheel].fresh).toBe(true);
+  });
+
+  it("is the same pose when jumping to an instant as when playing up to it (RNF-05)", () => {
+    const state = crewStateFor(layout);
+    const t1 = stage(plan, "wheels").start + 0.37;
+    samples.filter((t) => t < t1).forEach((t) => crewPoseInto(state, layout, t));
+    crewPoseInto(state, layout, t1);
+    const jumped = crewPoseAt(plan, t1, { year: 2024 });
+    expect(JSON.parse(JSON.stringify(state))).toEqual(JSON.parse(JSON.stringify(jumped)));
+  });
+
+  it("waits in the first pose before the car stops and holds the last one after the release", () => {
+    const before = crewPoseAt(plan, null, { year: 2024 });
+    before.members.forEach((m) => {
+      const first = layout.members.find((x) => x.id === m.id).frames[0];
+      expect(m.poseA).toBe(first.pose);
+      expect(m.w).toBe(0);
+    });
+    expect(before.lift).toBe(0);
+    const after = crewPoseAt(plan, plan.stationary + 5, { year: 2024 });
+    expect(after.release.up).toBe(true);
+    WHEELS.forEach((w) => expect(after.wheels[w].out).toBe(0));
+  });
+});
+
+describe("refuelling crew and fuel-only stops (§6.5 test 1, SRS §6)", () => {
+  it("mounts the refuelling crew exactly when rules.refuelling is true, season by season", () => {
+    for (let year = 1950; year <= 2026; year += 1) {
+      const rules = rulesFor(year);
+      const kinds = kindsOf(year, { rules });
+      ["refuelNozzle", "refuelHose", "extinguisher"].forEach((k) => expect(kinds.has(k)).toBe(Boolean(rules.refuelling)));
+    }
+    // Explicit seasons: they follow the pack / era-defaults.json rule (1982-83 too, whatever the amendment decides).
+    [1981, 1982, 1983, 1984, 1993, 1994, 2005, 2009, 2010].forEach((year) => {
+      expect(kindsOf(year).has("refuelNozzle")).toBe(Boolean(rulesFor(year).refuelling));
+    });
+    expect(kindsOf(1993).has("refuelNozzle")).toBe(false);
+    expect(kindsOf(1994).has("refuelNozzle")).toBe(true);
+    expect(kindsOf(2008).has("refuelNozzle")).toBe(true);
+    expect(kindsOf(2009).has("refuelNozzle")).toBe(true);
+    expect(kindsOf(2010).has("refuelNozzle")).toBe(false);
+  });
+
+  it("engages the nozzle during the plan's refuel stage only", () => {
+    const plan = planFor(2008, { refuelLaps: 20 });
+    const refuel = stage(plan, "refuel");
+    expect(refuel).toBeTruthy();
+    expect(crewPoseAt(plan, refuel.start + refuel.duration / 2, { year: 2008 }).refuel.engaged).toBe(true);
+    expect(crewPoseAt(plan, refuel.start + refuel.duration + 0.01, { year: 2008 }).refuel.engaged).toBe(false);
+    expect(crewPoseAt(plan, refuel.start - 0.01, { year: 2008 }).refuel.present).toBe(true);
+  });
+
+  it("a stop without tyre changes (2005, plan.tyres false) has no wheel guns, no wheels and no jacks", () => {
+    const plan = planFor(2005, { tyres: false, refuelLaps: 20 });
+    expect(plan.stages.some((s) => s.stage === "jackUp")).toBe(false);
+    const layout = crewLayoutFor(plan, { year: 2005 });
+    const kinds = new Set(layout.members.map((m) => m.kind));
+    ["gunner", "wheelChanger", "jackFront", "jackRear"].forEach((k) => expect(kinds.has(k)).toBe(false));
+    expect(kinds.has("refuelNozzle")).toBe(true);
+    const mid = crewPoseAt(plan, plan.stationary / 2, { year: 2005 });
+    WHEELS.forEach((w) => {
+      expect(mid.wheels[w].out).toBe(0);
+      expect(mid.wheels[w].spare.visible).toBe(false);
+    });
+    expect(mid.lift).toBe(0);
+  });
+});
+
+describe("the view's events are the sound's (§6.5 test 3)", () => {
+  it("crewEventsOf gives stopEvents' instants for normal, erring, refuelling and fuel-only stops", () => {
+    const plans = [planFor(2024), planFor(1990), planFor(2008, { refuelLaps: 15 }), planFor(2005, { tyres: false, refuelLaps: 10 }), erringPlan(2016)];
+    const years = [2024, 1990, 2008, 2005, 2016];
+    plans.forEach((plan, k) => {
+      const view = crewEventsOf(crewLayoutFor(plan, { year: years[k] }));
+      expect(view).toEqual(stopEvents(plan));
+    });
+  });
+
+  it("the engine's own stop plan (stopPlanOf shape) and the generic plan of the quick replay give the same events as stopEvents", () => {
+    expect(typeof stopPlanOf).toBe("function");
+    const generic = genericStopPlan({ year: 2012, stopTotal: 3.1 });
+    expect(generic.stationary).toBeCloseTo(3.1, 9);
+    expect(crewEventsOf(crewLayoutFor(generic, { year: 2012 }))).toEqual(generic.events);
+    const refuelGeneric = genericStopPlan({ year: 2006, stopTotal: 8 });
+    expect(refuelGeneric.stages.some((s) => s.stage === "refuel")).toBe(true);
+  });
+});
+
+describe("pitCrewRig: capsule fallback, procedural car (§6.5 test 5)", () => {
+  const emptyManifest = { ...CREW_ASSETS, figure: null, tools: [] };
+  const plan = planFor(2024, { compound: "hard" });
+  const wheels = stage(plan, "wheels");
+  // The procedural car paints its livery on a canvas: jsdom has none (the same stub as aeroFlaps.test.js).
+  let getContext;
+  beforeEach(() => {
+    getContext = jest.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(() =>
+      new Proxy({}, { get: (target, key) => (key in target ? target[key] : () => ({ addColorStop: () => {} })), set: (target, key, value) => { target[key] = value; return true; } }),
+    );
+  });
+  afterEach(() => getContext.mockRestore());
+
+  const setup = () => {
+    const scene = new THREE.Scene();
+    const object = buildCar({ year: 2024, color: "#cc0000", compound: "medium", shadows: false });
+    scene.add(object);
+    const rig = createPitCrewRig(scene, { manifest: emptyManifest });
+    const car = { id: "a", color: "#cc0000", compound: "medium" };
+    const ctx = { car, focusId: null, x: 3, z: 4, ground: 0 };
+    const frame = (pose) => {
+      object.position.set(3, 0, 4);
+      return rig.update({ object }, pose, pose.stopPlan || null, ctx);
+    };
+    return { scene, object, rig, car, frame };
+  };
+
+  it("runs a stop with an empty crew manifest: capsules at the posts, the car lifted, wheels out and back, no errors", () => {
+    const { object, rig, car, frame } = setup();
+    frame({ inPit: false, heading: 0 });
+    car.compound = "hard";
+    const restZ = object.userData.wheels.map((w) => w.pivot.position.z);
+    const lifted = [];
+    const wheelOut = [];
+    for (let t = 0; t <= plan.stationary; t += 0.02) {
+      const crew = frame({ inPit: true, stopped: true, pitPhase: "STATIONARY", heading: 0, stopT: t, stopPlan: plan });
+      expect(crew).toBeTruthy();
+      lifted.push(object.position.y);
+      wheelOut.push(Math.max(...object.userData.wheels.map((w, k) => Math.abs(w.pivot.position.z) - Math.abs(restZ[k]))));
+    }
+    const crew = rig.crews.get("a");
+    const layout = crewLayoutFor(plan, { year: 2024 });
+    // One capsule pair (body + head) per post, plus the spare and old wheel of each corner.
+    const posts = crew.children.filter((c) => c.name.startsWith("crew-"));
+    expect(posts).toHaveLength(layout.members.length);
+    posts.forEach((p) => expect(p.children.some((c) => c.geometry && c.geometry.type === "CapsuleGeometry")).toBe(true));
+    expect(Math.max(...lifted)).toBeCloseTo(CREW.lift.liftHeightM, 3);
+    expect(Math.max(...wheelOut)).toBeGreaterThan(CREW.wheelSwap.wheelPullM * 0.9);
+    // Back at rest after the stop: wheels in place.
+    frame({ inPit: true, stopped: true, pitPhase: "STATIONARY", heading: 0, stopT: plan.stationary + 0.1, stopPlan: plan });
+    object.userData.wheels.forEach((w, k) => expect(w.pivot.position.z).toBeCloseTo(restZ[k], 9));
+    frame({ inPit: false, heading: 0 });
+    expect(crew.visible).toBe(false);
+  });
+
+  it("shares the capsule geometry between every post and every team (RNF-02)", () => {
+    const { frame } = setup();
+    frame({ inPit: true, stopped: true, pitPhase: "STATIONARY", heading: 0, stopT: wheels.start, stopPlan: plan });
+    const scene2 = new THREE.Scene();
+    const rig2 = createPitCrewRig(scene2, { manifest: emptyManifest });
+    const crew2 = rig2.update({}, { inPit: true, stopped: true, heading: 0, stopT: 0.1, stopPlan: plan }, plan, { car: { id: "b", color: "#0000cc" }, focusId: null, x: 0, z: 0, ground: 0 });
+    const geomsOf = (group) => new Set(group.children.flatMap((c) => c.children).filter((m) => m.geometry && m.geometry.type === "CapsuleGeometry").map((m) => m.geometry));
+    expect(geomsOf(crew2).size).toBe(1);
+  });
+
+  it("shows the old compound until the last gun is on and the new one after (procedural car)", () => {
+    const { object, car, frame } = setup();
+    const shown = [];
+    const original = object.userData.setCompound;
+    object.userData.setCompound = (c) => {
+      shown.push(c);
+      original(c);
+    };
+    frame({ inPit: false, heading: 0 });
+    car.compound = "hard";
+    const lastGunOn = Math.max(...wheels.wheels.map((c) => c.start + c.duration));
+    frame({ inPit: true, stopped: true, pitPhase: "STATIONARY", heading: 0, stopT: lastGunOn - 0.01, stopPlan: plan });
+    expect(shown[shown.length - 1]).toBe("medium");
+    frame({ inPit: true, stopped: true, pitPhase: "STATIONARY", heading: 0, stopT: lastGunOn + 0.001, stopPlan: plan });
+    expect(shown[shown.length - 1]).toBe("hard");
+  });
+
+  it("a stop-go of the step race (pitPhase, no plan) gets no crew work: no guns, no jacks, the car stays down", () => {
+    const { object, rig, frame } = setup();
+    for (let t = 0; t <= 5; t += 0.25) frame({ inPit: true, stopped: true, pitPhase: "STATIONARY", heading: 0, stopT: t, stopTotal: 5 });
+    expect(object.position.y).toBe(0);
+    const names = rig.crews.get("a").children.map((c) => c.name);
+    expect(names.some((n) => n.startsWith("crew-gunner"))).toBe(false);
+    expect(names.some((n) => n.startsWith("crew-jack"))).toBe(false);
+  });
+
+  it("the quick replay (no plan, only stopLeft) gets the generic plan of the era stretched to the stop", () => {
+    const { object, frame } = setup();
+    const restY = 0;
+    let maxLift = 0;
+    for (let left = 2.4; left >= 0; left -= 0.02) {
+      frame({ inPit: true, stopped: true, heading: 0, stopLeft: left });
+      maxLift = Math.max(maxLift, object.position.y - restY);
+    }
+    expect(maxLift).toBeGreaterThan(0);
+  });
+});

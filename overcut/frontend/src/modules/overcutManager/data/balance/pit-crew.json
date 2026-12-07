@@ -1,0 +1,1384 @@
+{
+  "$comment": "HUD-PIT HP-5 (docs/manager/HUD-PIT.md §6; RF-SIM-12, RF-STF-07, RF-3D-02, RF-3D-04, RNF-02, RNF-05, RNF-07). Mecánicos de una parada en boxes: quién está (por era), dónde (marco del coche), qué pose tiene en cada momento de la parada (sobre las etapas que sorteó engine/sim/pitStop.js planStop; las duraciones salen SOLO del plan, nunca de aquí) y qué herramienta lleva. Lo leen three/pitCrew.js (crewPoseAt, puro) y three/pitCrewRig.js (vista). El repostaje NO va por años: el equipo de repostaje (refuelRig) se monta cuando rules.refuelling es verdadero (rulesFor: pack o era-defaults.json, incluida la enmienda de 1982-83 si se acepta). La parada sin ruedas (planStop tyres === false) no tiene pistolas ni ruedas. `poses` lo genera tools/assets/blender/build_pit_crew.py (build_assets.py crew, pit_crew_poses.py) con las articulaciones medidas en la figura: no se edita a mano. Esquema: engine/packs/schema/pit-crew.schema.json.",
+  "version": 1,
+  "status": "pending",
+  "frame": "Marco del coche (el de three/carModel.js y assetCar.js): x adelante, z a la derecha, metros; yawDeg 0 = mirando adelante (+x), positivo girando hacia +z. Anclas: front / rear = eje delantero / trasero en el centro; mid = entre ejes; wheel = la rueda del puesto (x del eje, z = lado × (vía/2 + dz)); side = mid con z = lado × (vía/2 + dz). Los puestos con lado (per wheel o side) se escriben para el lado derecho y el izquierdo sale en espejo (z y yaw cambian de signo). La geometría real del coche (ejes, vía, radio de rueda) la pone la vista; defaultGeometry solo cuando no la hay.",
+  "defaultGeometry": {
+    "frontX": 1.6,
+    "rearX": -1.6,
+    "trackHalf": 0.8,
+    "wheelRadius": 0.33,
+    "status": "pending",
+    "note": "Coche moderno nominal (batalla ~3,2 m, vía ~1,6 m): solo para pruebas y si la vista no da la del coche."
+  },
+  "eras": [
+    {
+      "from": 1950,
+      "to": 2009,
+      "status": "pending",
+      "source": "NV: tabla §6.2 de HUD-PIT (1977-2009: gatos delantero y trasero, 4 × (pistola + rueda), piruleta). Antes de 1977 se usa la misma plantilla (los primeros años jugables, 1976, sin fuente propia). Tamaño del equipo por verificar con fuentes con marca S/V.",
+      "crewSize": 11,
+      "roles": [
+        {
+          "kind": "jackFront"
+        },
+        {
+          "kind": "jackRear"
+        },
+        {
+          "kind": "gunner",
+          "per": "wheel"
+        },
+        {
+          "kind": "wheelChanger",
+          "per": "wheel"
+        },
+        {
+          "kind": "release"
+        }
+      ],
+      "positions": {
+        "jackFront": {
+          "anchor": "front",
+          "dx": 1.9,
+          "dz": 0,
+          "yawDeg": 180
+        },
+        "jackRear": {
+          "anchor": "rear",
+          "dx": -1.35,
+          "dz": 0,
+          "yawDeg": 0
+        },
+        "gunner": {
+          "anchor": "wheel",
+          "dx": 0,
+          "dz": 0.5,
+          "yawDeg": -90
+        },
+        "wheelChanger": {
+          "anchor": "wheel",
+          "dx": 0.55,
+          "dz": 0.75,
+          "yawDeg": -110
+        },
+        "release": {
+          "anchor": "front",
+          "dx": 2.5,
+          "dz": -0.9,
+          "yawDeg": 160
+        }
+      }
+    },
+    {
+      "from": 2010,
+      "to": 2100,
+      "status": "pending",
+      "source": "NV: tabla §6.2 de HUD-PIT (2010-2026: gatos, 4 × (pistola, quitar, poner), 2 estabilizadores, alerón delantero ×2, piruleta o semáforo). Tamaño del equipo por verificar con el reglamento deportivo FIA de cada año.",
+      "crewSize": 19,
+      "roles": [
+        {
+          "kind": "jackFront"
+        },
+        {
+          "kind": "jackRear"
+        },
+        {
+          "kind": "gunner",
+          "per": "wheel"
+        },
+        {
+          "kind": "wheelOff",
+          "per": "wheel"
+        },
+        {
+          "kind": "wheelOn",
+          "per": "wheel"
+        },
+        {
+          "kind": "stabiliser",
+          "per": "side"
+        },
+        {
+          "kind": "frontWing",
+          "per": "side"
+        },
+        {
+          "kind": "release"
+        }
+      ],
+      "positions": {
+        "jackFront": {
+          "anchor": "front",
+          "dx": 2.1,
+          "dz": 0,
+          "yawDeg": 180
+        },
+        "jackRear": {
+          "anchor": "rear",
+          "dx": -1.5,
+          "dz": 0,
+          "yawDeg": 0
+        },
+        "gunner": {
+          "anchor": "wheel",
+          "dx": 0,
+          "dz": 0.5,
+          "yawDeg": -90
+        },
+        "wheelOff": {
+          "anchor": "wheel",
+          "dx": -0.55,
+          "dz": 0.55,
+          "yawDeg": -70
+        },
+        "wheelOn": {
+          "anchor": "wheel",
+          "dx": 0.6,
+          "dz": 0.7,
+          "yawDeg": -110
+        },
+        "stabiliser": {
+          "anchor": "side",
+          "dx": -0.35,
+          "dz": 0.2,
+          "yawDeg": -90
+        },
+        "frontWing": {
+          "anchor": "front",
+          "dx": 0.95,
+          "dz": 1.1,
+          "yawDeg": -90
+        },
+        "release": {
+          "anchor": "front",
+          "dx": 2.7,
+          "dz": -0.9,
+          "yawDeg": 160
+        }
+      }
+    }
+  ],
+  "refuelRig": {
+    "requires": "rules.refuelling",
+    "status": "measured",
+    "note": "Contrato (§6.4): el equipo de repostaje aparece exactamente cuando rules.refuelling es verdadero para el año (rulesFor). Lado de la boca de llenado y puestos: pending (NV, cambiaba por coche).",
+    "side": "l",
+    "roles": [
+      {
+        "kind": "refuelNozzle"
+      },
+      {
+        "kind": "refuelHose"
+      },
+      {
+        "kind": "extinguisher"
+      }
+    ],
+    "positions": {
+      "refuelNozzle": {
+        "anchor": "side",
+        "dx": 0.15,
+        "dz": 0.45,
+        "yawDeg": -90
+      },
+      "refuelHose": {
+        "anchor": "side",
+        "dx": 0.95,
+        "dz": 1.1,
+        "yawDeg": -120
+      },
+      "extinguisher": {
+        "anchor": "side",
+        "dx": 1.7,
+        "dz": 1.35,
+        "yawDeg": -130
+      }
+    }
+  },
+  "release": {
+    "status": "pending",
+    "note": "Piruleta por defecto; semáforo automático por año (NV: generalizado hacia 2019) y por equipo y año cuando se verifique (byTeamYear, vacío hasta tener fuente). En modo semáforo no hay persona de la piruleta: el pórtico va sobre el morro.",
+    "default": "lollipop",
+    "byYear": [
+      {
+        "from": 2019,
+        "to": 2100,
+        "value": "lights",
+        "status": "pending",
+        "note": "NV: semáforo automático generalizado en la parrilla hacia 2019; por verificar por equipo."
+      }
+    ],
+    "byTeamYear": [],
+    "lights": {
+      "anchor": "front",
+      "dx": 3.3,
+      "dz": 0,
+      "yawDeg": 180,
+      "heightM": 2.1
+    }
+  },
+  "lift": {
+    "liftHeightM": 0.08,
+    "riseSec": 0.12,
+    "status": "pending",
+    "note": "El coche sube al acabar jackUp (riseSec) y baja durante jackDown: elevado solo entre el fin de jackUp y el de jackDown."
+  },
+  "wheelSwap": {
+    "status": "pending",
+    "wheelPullM": 0.6,
+    "phases": {
+      "loosen": 0.18,
+      "pull": 0.42,
+      "fit": 0.72
+    },
+    "spareDx": 0.55,
+    "useProxy": [],
+    "note": "Ventana propia de cada rueda (planStop stages[].wheels): afloja hasta loosen, la rueda vieja sale wheelPullM hasta pull, la nueva entra hasta fit, aprieta hasta el final (gunOn). Fracciones de la ventana sin el retraso del error; el retraso alarga el apriete de la rueda que falla. El neumático visible cambia al compuesto nuevo en gunOn. useProxy: ids de coche GLB cuyo nodo de rueda arrastra disco y mangueta: se oculta el nodo mientras está fuera y se mueve una rueda genérica."
+  },
+  "offsets": {
+    "aside": [-0.7, 0.9],
+    "spare": [0.55, 0.6],
+    "jackClear": [0.3, 1.4],
+    "note": "Desplazamientos [dx, dz] (marco del coche; con espejo en los puestos con lado) que nombran los keyframes. `pull` no está aquí: es [0, wheelSwap.wheelPullM]."
+  },
+  "transitionSec": 0.22,
+  "keyframes": {
+    "$comment": "Por rol: {stage, at, pose, offset?}. stage = una etapa de planStop (jackUp, wheels, wing, refuel, jackDown, release), `corner` (la ventana de la rueda del puesto) o `stop` (toda la parada); at = fracción 0-1 de esa etapa o ventana, nunca segundos; pose = nombre de `poses.<rol>`. La pose se alcanza en el instante del keyframe tras una transición de transitionSec. Un keyframe de una etapa que el plan no tiene (sin alerón, sin repostaje) no cuenta. Antes de la parada (el equipo esperando, crewLeadSec) vale la primera pose.",
+    "gunner": [
+      {
+        "stage": "stop",
+        "at": 0,
+        "pose": "wait"
+      },
+      {
+        "stage": "corner",
+        "at": 0,
+        "pose": "loosen"
+      },
+      {
+        "stage": "corner",
+        "at": 0.72,
+        "pose": "tighten"
+      },
+      {
+        "stage": "corner",
+        "at": 1,
+        "pose": "armUp"
+      }
+    ],
+    "wheelOff": [
+      {
+        "stage": "stop",
+        "at": 0,
+        "pose": "wait"
+      },
+      {
+        "stage": "corner",
+        "at": 0.18,
+        "pose": "grab"
+      },
+      {
+        "stage": "corner",
+        "at": 0.42,
+        "pose": "pull",
+        "offset": "pull"
+      },
+      {
+        "stage": "corner",
+        "at": 0.72,
+        "pose": "aside",
+        "offset": "aside"
+      }
+    ],
+    "wheelOn": [
+      {
+        "stage": "stop",
+        "at": 0,
+        "pose": "waitWheel",
+        "offset": "spare"
+      },
+      {
+        "stage": "corner",
+        "at": 0.42,
+        "pose": "fit",
+        "offset": "pull"
+      },
+      {
+        "stage": "corner",
+        "at": 0.72,
+        "pose": "fit"
+      },
+      {
+        "stage": "corner",
+        "at": 1,
+        "pose": "letGo"
+      }
+    ],
+    "wheelChanger": [
+      {
+        "stage": "stop",
+        "at": 0,
+        "pose": "wait"
+      },
+      {
+        "stage": "corner",
+        "at": 0.18,
+        "pose": "grab"
+      },
+      {
+        "stage": "corner",
+        "at": 0.42,
+        "pose": "pull",
+        "offset": "pull"
+      },
+      {
+        "stage": "corner",
+        "at": 0.72,
+        "pose": "fit"
+      },
+      {
+        "stage": "corner",
+        "at": 1,
+        "pose": "letGo"
+      }
+    ],
+    "jackFront": [
+      {
+        "stage": "stop",
+        "at": 0,
+        "pose": "wait"
+      },
+      {
+        "stage": "jackUp",
+        "at": 0.6,
+        "pose": "insert"
+      },
+      {
+        "stage": "jackUp",
+        "at": 1,
+        "pose": "lift"
+      },
+      {
+        "stage": "jackDown",
+        "at": 1,
+        "pose": "insert"
+      },
+      {
+        "stage": "release",
+        "at": 0.6,
+        "pose": "withdraw",
+        "offset": "jackClear"
+      }
+    ],
+    "jackRear": [
+      {
+        "stage": "stop",
+        "at": 0,
+        "pose": "wait"
+      },
+      {
+        "stage": "jackUp",
+        "at": 0.6,
+        "pose": "insert"
+      },
+      {
+        "stage": "jackUp",
+        "at": 1,
+        "pose": "lift"
+      },
+      {
+        "stage": "jackDown",
+        "at": 1,
+        "pose": "withdraw"
+      }
+    ],
+    "stabiliser": [
+      {
+        "stage": "stop",
+        "at": 0,
+        "pose": "wait"
+      },
+      {
+        "stage": "jackUp",
+        "at": 1,
+        "pose": "hold"
+      },
+      {
+        "stage": "jackDown",
+        "at": 1,
+        "pose": "wait"
+      }
+    ],
+    "frontWing": [
+      {
+        "stage": "stop",
+        "at": 0,
+        "pose": "wait"
+      },
+      {
+        "stage": "wing",
+        "at": 0.25,
+        "pose": "adjust"
+      },
+      {
+        "stage": "wing",
+        "at": 1,
+        "pose": "wait"
+      }
+    ],
+    "release": [
+      {
+        "stage": "stop",
+        "at": 0,
+        "pose": "down"
+      },
+      {
+        "stage": "release",
+        "at": 1,
+        "pose": "up"
+      }
+    ],
+    "refuelNozzle": [
+      {
+        "stage": "stop",
+        "at": 0,
+        "pose": "wait"
+      },
+      {
+        "stage": "refuel",
+        "at": 0,
+        "pose": "engage"
+      },
+      {
+        "stage": "refuel",
+        "at": 1,
+        "pose": "letGo"
+      }
+    ],
+    "refuelHose": [
+      {
+        "stage": "stop",
+        "at": 0,
+        "pose": "wait"
+      },
+      {
+        "stage": "refuel",
+        "at": 0,
+        "pose": "engage"
+      },
+      {
+        "stage": "refuel",
+        "at": 1,
+        "pose": "letGo"
+      }
+    ],
+    "extinguisher": [
+      {
+        "stage": "stop",
+        "at": 0,
+        "pose": "wait"
+      },
+      {
+        "stage": "refuel",
+        "at": 0,
+        "pose": "engage"
+      },
+      {
+        "stage": "refuel",
+        "at": 1,
+        "pose": "letGo"
+      }
+    ]
+  },
+  "mistake": {
+    "status": "pending",
+    "note": "Error del motor (plan.mistake): la etapa o rueda que falla ya dura más en el plan; aquí solo qué se ve en ese retraso. gunner: el pistolero de la rueda del error vuelve a aflojar a mitad del retraso y aprieta otra vez (brazo sin levantar hasta el final). release: la piruleta sigue abajo (la etapa es más larga).",
+    "gunner": {
+      "pose": "loosen",
+      "at": 0.5
+    }
+  },
+  "tools": {
+    "$comment": "Herramienta de cada rol: id de data/pit-crew-assets.json tools, enganchada a un hueso de la figura (hand.L / hand.R, marco del hueso) o al propio mecánico (`member`, marco de la figura: X derecha, Y arriba, Z atrás). Sin GLB de la figura, lo que va a la mano se pone en handFallback (marco de la figura). Las ruedas (de recambio y la vieja) no van aquí: las coloca la animación de cada rueda.",
+    "gunner": {
+      "tool": "gun",
+      "attach": "hand.R",
+      "offset": [0, -0.09, -0.05],
+      "rotDeg": [0, 0, 0]
+    },
+    "jackFront": {
+      "tool": "jackFront",
+      "attach": "member",
+      "offset": [0, 0, -0.95],
+      "rotDeg": [0, 0, 0]
+    },
+    "jackRear": {
+      "tool": "jackRear",
+      "attach": "member",
+      "offset": [0, 0, -0.75],
+      "rotDeg": [0, 0, 0]
+    },
+    "release": {
+      "tool": "lollipop",
+      "attach": "hand.R",
+      "offset": [0, -0.06, 0],
+      "rotDeg": [0, 0, 0]
+    },
+    "refuelNozzle": {
+      "tool": "refuelNozzle",
+      "attach": "hand.R",
+      "offset": [0, -0.1, -0.08],
+      "rotDeg": [0, 0, 0]
+    },
+    "refuelHose": {
+      "tool": "refuelHose",
+      "attach": "hand.L",
+      "offset": [0, -0.08, 0],
+      "rotDeg": [0, 0, 0]
+    },
+    "extinguisher": {
+      "tool": "extinguisher",
+      "attach": "hand.R",
+      "offset": [0, -0.22, 0],
+      "rotDeg": [0, 0, 0]
+    },
+    "handFallback": [0.24, 0.95, -0.32]
+  },
+  "tint": {
+    "gloves": "#1b1b1d",
+    "boots": "#1b1b1d",
+    "visor": "#15181c",
+    "secondaryFromColor2": true,
+    "status": "pending"
+  },
+  "lod": {
+    "fullCrewM": 60,
+    "silhouetteM": 150,
+    "lingerM": 14,
+    "status": "pending",
+    "note": "Equipo completo (figuras con huesos) a menos de fullCrewM de la cámara; cápsulas hasta silhouetteM; nada más lejos. Tras la salida el equipo sigue en el box hasta que el coche se aleja lingerM."
+  },
+  "capsule": {
+    "radiusM": 0.17,
+    "lengthM": 0.62,
+    "headM": 0.12,
+    "centreM": 0.52,
+    "headHeightM": 1.0,
+    "helmetColor": "#f3f1e9",
+    "status": "measured",
+    "source": "Las cápsulas de Race3D.js buildCrew antes de HP-5 (medidas del código)."
+  },
+  "poses": {
+    "extinguisher": {
+      "engage": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.05234, 0.0, 0.0, 0.99863],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.49931, 0.02617, -0.04532, 0.86484],
+          "upperArm.R": [0.49931, -0.02617, 0.04532, 0.86484],
+          "foreArm.L": [0.25882, 0.0, 0.0, 0.96593],
+          "foreArm.R": [0.25882, 0.0, 0.0, 0.96593],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.0, 0.0, 0.0, 1.0],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [0.0, 0.0, 0.0, 1.0],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      },
+      "letGo": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [0.0, 0.0, 0.0, 1.0],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.25783, 0.02256, -0.08419, 0.96225],
+          "upperArm.R": [0.25783, -0.02256, 0.08419, 0.96225],
+          "foreArm.L": [0.57358, 0.0, 0.0, 0.81915],
+          "foreArm.R": [0.57358, 0.0, 0.0, 0.81915],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.0, 0.0, 0.0, 1.0],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [0.0, 0.0, 0.0, 1.0],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      },
+      "wait": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [0.0, 0.0, 0.0, 1.0],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.25783, 0.02256, -0.08419, 0.96225],
+          "upperArm.R": [0.25783, -0.02256, 0.08419, 0.96225],
+          "foreArm.L": [0.57358, 0.0, 0.0, 0.81915],
+          "foreArm.R": [0.57358, 0.0, 0.0, 0.81915],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.0, 0.0, 0.0, 1.0],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [0.0, 0.0, 0.0, 1.0],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      }
+    },
+    "frontWing": {
+      "adjust": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.27564, 0.0, 0.0, 0.96126],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [-0.19081, 0.0, 0.0, 0.98163],
+          "upperArm.L": [0.57218, 0.04001, -0.05714, 0.81716],
+          "upperArm.R": [0.57218, -0.04001, 0.05714, 0.81716],
+          "foreArm.L": [0.5, 0.0, 0.0, 0.86603],
+          "foreArm.R": [0.5, 0.0, 0.0, 0.86603],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.64279, 0.0, 0.0, 0.76604],
+          "thigh.R": [0.64279, 0.0, 0.0, 0.76604],
+          "shin.L": [-0.81915, 0.0, 0.0, 0.57358],
+          "shin.R": [-0.81915, 0.0, 0.0, 0.57358]
+        },
+        "rootY": -0.45
+      },
+      "wait": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.24192, 0.0, 0.0, 0.9703],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [-0.08716, 0.0, 0.0, 0.99619],
+          "upperArm.L": [0.38123, 0.03335, -0.08052, 0.92036],
+          "upperArm.R": [0.38123, -0.03335, 0.08052, 0.92036],
+          "foreArm.L": [0.34202, 0.0, 0.0, 0.93969],
+          "foreArm.R": [0.34202, 0.0, 0.0, 0.93969],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.64279, 0.0, 0.0, 0.76604],
+          "thigh.R": [0.64279, 0.0, 0.0, 0.76604],
+          "shin.L": [-0.81915, 0.0, 0.0, 0.57358],
+          "shin.R": [-0.81915, 0.0, 0.0, 0.57358]
+        },
+        "rootY": -0.45
+      }
+    },
+    "gunner": {
+      "armUp": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.08716, 0.0, 0.0, 0.99619],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.49931, 0.02617, -0.04532, 0.86484],
+          "upperArm.R": [0.98601, -0.10363, 0.01364, 0.12981],
+          "foreArm.L": [0.21644, 0.0, 0.0, 0.9763],
+          "foreArm.R": [0.04362, 0.0, 0.0, 0.99905],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.67559, 0.0, 0.0, 0.73728],
+          "thigh.R": [0.04362, 0.0, 0.0, 0.99905],
+          "shin.L": [-0.67559, 0.0, 0.0, 0.73728],
+          "shin.R": [-0.73728, 0.0, 0.0, 0.67559]
+        },
+        "rootY": -0.4222
+      },
+      "loosen": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.24192, 0.0, 0.0, 0.9703],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [-0.13053, 0.0, 0.0, 0.99144],
+          "upperArm.L": [0.58698, 0.03076, -0.04234, 0.80791],
+          "upperArm.R": [0.58698, -0.03076, 0.04234, 0.80791],
+          "foreArm.L": [0.21644, 0.0, 0.0, 0.9763],
+          "foreArm.R": [0.21644, 0.0, 0.0, 0.9763],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.67559, 0.0, 0.0, 0.73728],
+          "thigh.R": [0.04362, 0.0, 0.0, 0.99905],
+          "shin.L": [-0.67559, 0.0, 0.0, 0.73728],
+          "shin.R": [-0.73728, 0.0, 0.0, 0.67559]
+        },
+        "rootY": -0.4222
+      },
+      "tighten": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.27564, 0.0, 0.0, 0.96126],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [-0.15643, 0.0, 0.0, 0.98769],
+          "upperArm.L": [0.61529, 0.02149, -0.0275, 0.78753],
+          "upperArm.R": [0.61529, -0.02149, 0.0275, 0.78753],
+          "foreArm.L": [0.19081, 0.0, 0.0, 0.98163],
+          "foreArm.R": [0.19081, 0.0, 0.0, 0.98163],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.67559, 0.0, 0.0, 0.73728],
+          "thigh.R": [0.04362, 0.0, 0.0, 0.99905],
+          "shin.L": [-0.67559, 0.0, 0.0, 0.73728],
+          "shin.R": [-0.73728, 0.0, 0.0, 0.67559]
+        },
+        "rootY": -0.4222
+      },
+      "wait": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.13053, 0.0, 0.0, 0.99144],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [-0.08716, 0.0, 0.0, 0.99619],
+          "upperArm.L": [0.46062, 0.03221, -0.06187, 0.88485],
+          "upperArm.R": [0.46062, -0.03221, 0.06187, 0.88485],
+          "foreArm.L": [0.30071, 0.0, 0.0, 0.95372],
+          "foreArm.R": [0.30071, 0.0, 0.0, 0.95372],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.67559, 0.0, 0.0, 0.73728],
+          "thigh.R": [0.04362, 0.0, 0.0, 0.99905],
+          "shin.L": [-0.67559, 0.0, 0.0, 0.73728],
+          "shin.R": [-0.73728, 0.0, 0.0, 0.67559]
+        },
+        "rootY": -0.4222
+      }
+    },
+    "jackFront": {
+      "insert": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.15643, 0.0, 0.0, 0.98769],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.46147, 0.01611, -0.03096, 0.88647],
+          "upperArm.R": [0.46147, -0.01611, 0.03096, 0.88647],
+          "foreArm.L": [0.08716, 0.0, 0.0, 0.99619],
+          "foreArm.R": [0.08716, 0.0, 0.0, 0.99619],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.27564, 0.0, 0.0, 0.96126],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [-0.20791, 0.0, 0.0, 0.97815],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      },
+      "lift": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [0.0349, 0.0, 0.0, 0.99939],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.57323, 0.02002, -0.02859, 0.81865],
+          "upperArm.R": [0.57323, -0.02002, 0.02859, 0.81865],
+          "foreArm.L": [0.0, 0.0, 0.0, 1.0],
+          "foreArm.R": [0.0, 0.0, 0.0, 1.0],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.21644, 0.0, 0.0, 0.9763],
+          "thigh.R": [-0.17365, 0.0, 0.0, 0.98481],
+          "shin.L": [-0.17365, 0.0, 0.0, 0.98481],
+          "shin.R": [-0.10453, 0.0, 0.0, 0.99452]
+        },
+        "rootY": -0.055
+      },
+      "wait": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.04362, 0.0, 0.0, 0.99905],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.30042, 0.01312, -0.0416, 0.95281],
+          "upperArm.R": [0.30042, -0.01312, 0.0416, 0.95281],
+          "foreArm.L": [0.25882, 0.0, 0.0, 0.96593],
+          "foreArm.R": [0.25882, 0.0, 0.0, 0.96593],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.0, 0.0, 0.0, 1.0],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [0.0, 0.0, 0.0, 1.0],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      },
+      "withdraw": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.02618, 0.0, 0.0, 0.99966],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.25846, 0.01355, -0.05055, 0.9646],
+          "upperArm.R": [0.25846, -0.01355, 0.05055, 0.9646],
+          "foreArm.L": [0.30071, 0.0, 0.0, 0.95372],
+          "foreArm.R": [0.30071, 0.0, 0.0, 0.95372],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.0, 0.0, 0.0, 1.0],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [0.0, 0.0, 0.0, 1.0],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      }
+    },
+    "jackRear": {
+      "insert": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.15643, 0.0, 0.0, 0.98769],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.46147, 0.01611, -0.03096, 0.88647],
+          "upperArm.R": [0.46147, -0.01611, 0.03096, 0.88647],
+          "foreArm.L": [0.08716, 0.0, 0.0, 0.99619],
+          "foreArm.R": [0.08716, 0.0, 0.0, 0.99619],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.27564, 0.0, 0.0, 0.96126],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [-0.20791, 0.0, 0.0, 0.97815],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      },
+      "lift": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [0.0349, 0.0, 0.0, 0.99939],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.57323, 0.02002, -0.02859, 0.81865],
+          "upperArm.R": [0.57323, -0.02002, 0.02859, 0.81865],
+          "foreArm.L": [0.0, 0.0, 0.0, 1.0],
+          "foreArm.R": [0.0, 0.0, 0.0, 1.0],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.21644, 0.0, 0.0, 0.9763],
+          "thigh.R": [-0.17365, 0.0, 0.0, 0.98481],
+          "shin.L": [-0.17365, 0.0, 0.0, 0.98481],
+          "shin.R": [-0.10453, 0.0, 0.0, 0.99452]
+        },
+        "rootY": -0.055
+      },
+      "wait": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.04362, 0.0, 0.0, 0.99905],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.30042, 0.01312, -0.0416, 0.95281],
+          "upperArm.R": [0.30042, -0.01312, 0.0416, 0.95281],
+          "foreArm.L": [0.25882, 0.0, 0.0, 0.96593],
+          "foreArm.R": [0.25882, 0.0, 0.0, 0.96593],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.0, 0.0, 0.0, 1.0],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [0.0, 0.0, 0.0, 1.0],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      },
+      "withdraw": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.02618, 0.0, 0.0, 0.99966],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.25846, 0.01355, -0.05055, 0.9646],
+          "upperArm.R": [0.25846, -0.01355, 0.05055, 0.9646],
+          "foreArm.L": [0.30071, 0.0, 0.0, 0.95372],
+          "foreArm.R": [0.30071, 0.0, 0.0, 0.95372],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.0, 0.0, 0.0, 1.0],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [0.0, 0.0, 0.0, 1.0],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      }
+    },
+    "refuelHose": {
+      "engage": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.10453, 0.0, 0.0, 0.99452],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.42159, 0.02948, -0.06322, 0.9041],
+          "upperArm.R": [0.42159, -0.02948, 0.06322, 0.9041],
+          "foreArm.L": [0.34202, 0.0, 0.0, 0.93969],
+          "foreArm.R": [0.34202, 0.0, 0.0, 0.93969],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.21644, 0.0, 0.0, 0.9763],
+          "thigh.R": [0.21644, 0.0, 0.0, 0.9763],
+          "shin.L": [-0.25882, 0.0, 0.0, 0.96593],
+          "shin.R": [-0.25882, 0.0, 0.0, 0.96593]
+        },
+        "rootY": -0.0571
+      },
+      "letGo": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [0.0, 0.0, 0.0, 1.0],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.34072, 0.02981, -0.0819, 0.93612],
+          "upperArm.R": [0.34072, -0.02981, 0.0819, 0.93612],
+          "foreArm.L": [0.5, 0.0, 0.0, 0.86603],
+          "foreArm.R": [0.5, 0.0, 0.0, 0.86603],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.0, 0.0, 0.0, 1.0],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [0.0, 0.0, 0.0, 1.0],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      },
+      "wait": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [0.0, 0.0, 0.0, 1.0],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.34072, 0.02981, -0.0819, 0.93612],
+          "upperArm.R": [0.34072, -0.02981, 0.0819, 0.93612],
+          "foreArm.L": [0.5, 0.0, 0.0, 0.86603],
+          "foreArm.R": [0.5, 0.0, 0.0, 0.86603],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.0, 0.0, 0.0, 1.0],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [0.0, 0.0, 0.0, 1.0],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      }
+    },
+    "refuelNozzle": {
+      "engage": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.17365, 0.0, 0.0, 0.98481],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.64191, 0.03364, -0.04009, 0.76499],
+          "upperArm.R": [0.64191, -0.03364, 0.04009, 0.76499],
+          "foreArm.L": [0.19081, 0.0, 0.0, 0.98163],
+          "foreArm.R": [0.19081, 0.0, 0.0, 0.98163],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.30071, 0.0, 0.0, 0.95372],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [-0.21644, 0.0, 0.0, 0.9763],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      },
+      "letGo": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.0349, 0.0, 0.0, 0.99939],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.48296, 0.04225, -0.07623, 0.87129],
+          "upperArm.R": [0.48296, -0.04225, 0.07623, 0.87129],
+          "foreArm.L": [0.62932, 0.0, 0.0, 0.77715],
+          "foreArm.R": [0.62932, 0.0, 0.0, 0.77715],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.0, 0.0, 0.0, 1.0],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [0.0, 0.0, 0.0, 1.0],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      },
+      "wait": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.0349, 0.0, 0.0, 0.99939],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.48296, 0.04225, -0.07623, 0.87129],
+          "upperArm.R": [0.48296, -0.04225, 0.07623, 0.87129],
+          "foreArm.L": [0.62932, 0.0, 0.0, 0.77715],
+          "foreArm.R": [0.62932, 0.0, 0.0, 0.77715],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.0, 0.0, 0.0, 1.0],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [0.0, 0.0, 0.0, 1.0],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      }
+    },
+    "release": {
+      "down": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [0.0, 0.0, 0.0, 1.0],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.08694, 0.00608, -0.06949, 0.99377],
+          "upperArm.R": [0.65566, -0.0229, 0.02634, 0.75425],
+          "foreArm.L": [0.17365, 0.0, 0.0, 0.98481],
+          "foreArm.R": [0.06976, 0.0, 0.0, 0.99756],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.0, 0.0, 0.0, 1.0],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [0.0, 0.0, 0.0, 1.0],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      },
+      "up": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [0.0, 0.0, 0.0, 1.0],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.08694, 0.00608, -0.06949, 0.99377],
+          "upperArm.R": [0.98106, -0.08583, 0.01513, 0.17299],
+          "foreArm.L": [0.17365, 0.0, 0.0, 0.98481],
+          "foreArm.R": [0.0349, 0.0, 0.0, 0.99939],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.0, 0.0, 0.0, 1.0],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [0.0, 0.0, 0.0, 1.0],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      }
+    },
+    "stabiliser": {
+      "hold": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.30071, 0.0, 0.0, 0.95372],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [-0.04362, 0.0, 0.0, 0.99905],
+          "upperArm.L": [0.64191, 0.03364, -0.04009, 0.76499],
+          "upperArm.R": [0.64191, -0.03364, 0.04009, 0.76499],
+          "foreArm.L": [0.08716, 0.0, 0.0, 0.99619],
+          "foreArm.R": [0.08716, 0.0, 0.0, 0.99619],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.19081, 0.0, 0.0, 0.98163],
+          "thigh.R": [0.19081, 0.0, 0.0, 0.98163],
+          "shin.L": [-0.19081, 0.0, 0.0, 0.98163],
+          "shin.R": [-0.19081, 0.0, 0.0, 0.98163]
+        },
+        "rootY": -0.0438
+      },
+      "wait": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [0.0, 0.0, 0.0, 1.0],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.17323, 0.01211, -0.0687, 0.98241],
+          "upperArm.R": [0.17323, -0.01211, 0.0687, 0.98241],
+          "foreArm.L": [0.21644, 0.0, 0.0, 0.9763],
+          "foreArm.R": [0.21644, 0.0, 0.0, 0.9763],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.0, 0.0, 0.0, 1.0],
+          "thigh.R": [0.0, 0.0, 0.0, 1.0],
+          "shin.L": [0.0, 0.0, 0.0, 1.0],
+          "shin.R": [0.0, 0.0, 0.0, 1.0]
+        },
+        "rootY": 0.0
+      }
+    },
+    "wheelChanger": {
+      "fit": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.25882, 0.0, 0.0, 0.96593],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [-0.10453, 0.0, 0.0, 0.99452],
+          "upperArm.L": [0.59952, 0.05245, -0.06961, 0.7956],
+          "upperArm.R": [0.59952, -0.05245, 0.06961, 0.7956],
+          "foreArm.L": [0.13917, 0.0, 0.0, 0.99027],
+          "foreArm.R": [0.13917, 0.0, 0.0, 0.99027],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.5373, 0.0, 0.0, 0.84339],
+          "thigh.R": [0.5373, 0.0, 0.0, 0.84339],
+          "shin.L": [-0.65606, 0.0, 0.0, 0.75471],
+          "shin.R": [-0.65606, 0.0, 0.0, 0.75471]
+        },
+        "rootY": -0.2993
+      },
+      "grab": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.30071, 0.0, 0.0, 0.95372],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [-0.13053, 0.0, 0.0, 0.99144],
+          "upperArm.L": [0.58555, 0.05123, -0.07051, 0.80594],
+          "upperArm.R": [0.58555, -0.05123, 0.07051, 0.80594],
+          "foreArm.L": [0.15643, 0.0, 0.0, 0.98769],
+          "foreArm.R": [0.15643, 0.0, 0.0, 0.98769],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.57358, 0.0, 0.0, 0.81915],
+          "thigh.R": [0.57358, 0.0, 0.0, 0.81915],
+          "shin.L": [-0.67559, 0.0, 0.0, 0.73728],
+          "shin.R": [-0.67559, 0.0, 0.0, 0.73728]
+        },
+        "rootY": -0.3301
+      },
+      "letGo": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.0349, 0.0, 0.0, 0.99939],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.19008, 0.01663, -0.08555, 0.97789],
+          "upperArm.R": [0.19008, -0.01663, 0.08555, 0.97789],
+          "foreArm.L": [0.25882, 0.0, 0.0, 0.96593],
+          "foreArm.R": [0.25882, 0.0, 0.0, 0.96593],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.08716, 0.0, 0.0, 0.99619],
+          "thigh.R": [0.08716, 0.0, 0.0, 0.99619],
+          "shin.L": [-0.10453, 0.0, 0.0, 0.99452],
+          "shin.R": [-0.10453, 0.0, 0.0, 0.99452]
+        },
+        "rootY": -0.0131
+      },
+      "pull": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.06976, 0.0, 0.0, 0.99756],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.40451, 0.04252, -0.09549, 0.90854],
+          "upperArm.R": [0.40451, -0.04252, 0.09549, 0.90854],
+          "foreArm.L": [0.10453, 0.0, 0.0, 0.99452],
+          "foreArm.R": [0.10453, 0.0, 0.0, 0.99452],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.32557, 0.0, 0.0, 0.94552],
+          "thigh.R": [0.32557, 0.0, 0.0, 0.94552],
+          "shin.L": [-0.42262, 0.0, 0.0, 0.90631],
+          "shin.R": [-0.42262, 0.0, 0.0, 0.90631]
+        },
+        "rootY": -0.1234
+      },
+      "wait": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.08716, 0.0, 0.0, 0.99619],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.27295, 0.03836, -0.13378, 0.95191],
+          "upperArm.R": [0.27295, -0.03836, 0.13378, 0.95191],
+          "foreArm.L": [0.57358, 0.0, 0.0, 0.81915],
+          "foreArm.R": [0.57358, 0.0, 0.0, 0.81915],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.15643, 0.0, 0.0, 0.98769],
+          "thigh.R": [0.15643, 0.0, 0.0, 0.98769],
+          "shin.L": [-0.20791, 0.0, 0.0, 0.97815],
+          "shin.R": [-0.20791, 0.0, 0.0, 0.97815]
+        },
+        "rootY": -0.0351
+      }
+    },
+    "wheelOff": {
+      "aside": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.04362, 0.0, 0.0, 0.99905],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.3224, 0.04531, -0.13159, 0.93632],
+          "upperArm.R": [0.3224, -0.04531, 0.13159, 0.93632],
+          "foreArm.L": [0.51504, 0.0, 0.0, 0.85717],
+          "foreArm.R": [0.51504, 0.0, 0.0, 0.85717],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.06976, 0.0, 0.0, 0.99756],
+          "thigh.R": [0.06976, 0.0, 0.0, 0.99756],
+          "shin.L": [-0.08716, 0.0, 0.0, 0.99619],
+          "shin.R": [-0.08716, 0.0, 0.0, 0.99619]
+        },
+        "rootY": -0.0096
+      },
+      "grab": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.30071, 0.0, 0.0, 0.95372],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [-0.13053, 0.0, 0.0, 0.99144],
+          "upperArm.L": [0.58555, 0.05123, -0.07051, 0.80594],
+          "upperArm.R": [0.58555, -0.05123, 0.07051, 0.80594],
+          "foreArm.L": [0.15643, 0.0, 0.0, 0.98769],
+          "foreArm.R": [0.15643, 0.0, 0.0, 0.98769],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.57358, 0.0, 0.0, 0.81915],
+          "thigh.R": [0.57358, 0.0, 0.0, 0.81915],
+          "shin.L": [-0.67559, 0.0, 0.0, 0.73728],
+          "shin.R": [-0.67559, 0.0, 0.0, 0.73728]
+        },
+        "rootY": -0.3301
+      },
+      "pull": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.06976, 0.0, 0.0, 0.99756],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.40451, 0.04252, -0.09549, 0.90854],
+          "upperArm.R": [0.40451, -0.04252, 0.09549, 0.90854],
+          "foreArm.L": [0.10453, 0.0, 0.0, 0.99452],
+          "foreArm.R": [0.10453, 0.0, 0.0, 0.99452],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.32557, 0.0, 0.0, 0.94552],
+          "thigh.R": [0.32557, 0.0, 0.0, 0.94552],
+          "shin.L": [-0.42262, 0.0, 0.0, 0.90631],
+          "shin.R": [-0.42262, 0.0, 0.0, 0.90631]
+        },
+        "rootY": -0.1234
+      },
+      "wait": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.21644, 0.0, 0.0, 0.9763],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [-0.08716, 0.0, 0.0, 0.99619],
+          "upperArm.L": [0.4203, 0.04418, -0.09473, 0.90134],
+          "upperArm.R": [0.4203, -0.04418, 0.09473, 0.90134],
+          "foreArm.L": [0.25882, 0.0, 0.0, 0.96593],
+          "foreArm.R": [0.25882, 0.0, 0.0, 0.96593],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.38268, 0.0, 0.0, 0.92388],
+          "thigh.R": [0.38268, 0.0, 0.0, 0.92388],
+          "shin.L": [-0.5, 0.0, 0.0, 0.86603],
+          "shin.R": [-0.5, 0.0, 0.0, 0.86603]
+        },
+        "rootY": -0.1669
+      }
+    },
+    "wheelOn": {
+      "fit": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.25882, 0.0, 0.0, 0.96593],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [-0.10453, 0.0, 0.0, 0.99452],
+          "upperArm.L": [0.59952, 0.05245, -0.06961, 0.7956],
+          "upperArm.R": [0.59952, -0.05245, 0.06961, 0.7956],
+          "foreArm.L": [0.13917, 0.0, 0.0, 0.99027],
+          "foreArm.R": [0.13917, 0.0, 0.0, 0.99027],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.5373, 0.0, 0.0, 0.84339],
+          "thigh.R": [0.5373, 0.0, 0.0, 0.84339],
+          "shin.L": [-0.65606, 0.0, 0.0, 0.75471],
+          "shin.R": [-0.65606, 0.0, 0.0, 0.75471]
+        },
+        "rootY": -0.2993
+      },
+      "letGo": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.0349, 0.0, 0.0, 0.99939],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.19008, 0.01663, -0.08555, 0.97789],
+          "upperArm.R": [0.19008, -0.01663, 0.08555, 0.97789],
+          "foreArm.L": [0.25882, 0.0, 0.0, 0.96593],
+          "foreArm.R": [0.25882, 0.0, 0.0, 0.96593],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.08716, 0.0, 0.0, 0.99619],
+          "thigh.R": [0.08716, 0.0, 0.0, 0.99619],
+          "shin.L": [-0.10453, 0.0, 0.0, 0.99452],
+          "shin.R": [-0.10453, 0.0, 0.0, 0.99452]
+        },
+        "rootY": -0.0131
+      },
+      "waitWheel": {
+        "bones": {
+          "root": [0.0, 0.0, 0.0, 1.0],
+          "pelvis": [0.0, 0.0, 0.0, 1.0],
+          "spine": [-0.08716, 0.0, 0.0, 0.99619],
+          "chest": [0.0, 0.0, 0.0, 1.0],
+          "head": [0.0, 0.0, 0.0, 1.0],
+          "upperArm.L": [0.27295, 0.03836, -0.13378, 0.95191],
+          "upperArm.R": [0.27295, -0.03836, 0.13378, 0.95191],
+          "foreArm.L": [0.57358, 0.0, 0.0, 0.81915],
+          "foreArm.R": [0.57358, 0.0, 0.0, 0.81915],
+          "hand.L": [0.0, 0.0, 0.0, 1.0],
+          "hand.R": [0.0, 0.0, 0.0, 1.0],
+          "thigh.L": [0.15643, 0.0, 0.0, 0.98769],
+          "thigh.R": [0.15643, 0.0, 0.0, 0.98769],
+          "shin.L": [-0.20791, 0.0, 0.0, 0.97815],
+          "shin.R": [-0.20791, 0.0, 0.0, 0.97815]
+        },
+        "rootY": -0.0351
+      }
+    }
+  },
+  "posesSource": {
+    "joints": "measured",
+    "status": "pending",
+    "figure": "crew-figure.lod0.glb",
+    "note": "Articulaciones medidas en la figura (build_pit_crew.py, MPFB 2.0.18); poses de diseño propio en assets.config.json crew.poses, pendientes de revisar en el juego."
+  }
+}
