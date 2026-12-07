@@ -66,7 +66,21 @@
         "blendRate": 1.6,
         "carryMaxM": 25,
         "status": "pending",
-        "source": "NV: un cambio de carril de 3,5 m a 50 m/s en ~0,5 s (≈ 7 m/s de lado, 0,15 × v) se ve como una maniobra y no como un salto; minLatRateMps = maxLatRate de la capa 2; blendRate copia Race3D.js smooth(1.6) (HUD-PIT HP-0, gancho pitLanePose)"
+        "source": "NV: un cambio de carril de 3,5 m a 50 m/s en ~0,5 s (≈ 7 m/s de lado, 0,15 × v) se ve como una maniobra y no como un salto; minLatRateMps = maxLatRate de la capa 2; blendRate copia Race3D.js smooth(1.6) (HUD-PIT HP-0, gancho pitLanePose)",
+        "lane": {
+          "$comment": "HUD-PIT HP-4 capa 3, arreglo de la entrada (07/12/2026; RF-SIM-12, RF-3D-03, RNF-07): la calle que DIBUJA la vista (three/pitLanePose.js pitViewLaneOf), a los mismos metros laneS del motor. approachM: metros antes de que la calle deje la pista en los que el coche que para esta vuelta se abre al lado del pit (raceClock.liveCarAt pitApproach → three/pitLanePose.js), con la forma smoothstep en metros. edgeInsetM: el centro del coche queda a esto del borde del lado del pit (las ruedas dentro de la línea blanca). leadIn*/leadOut*: el tramo del principio (y del final) de la calle en el que el coche dibujado pasa del borde de la pista a la calle sin giro brusco - acaba clearM fuera del borde más leadInExtraM, entre leadInMinM y leadInMaxM y nunca a menos de boxClearM del primer box (la salida, del último). smoothSigmaM/smoothMaxDevM: solo en calles automáticas (sin revisión a mano, sin startAtEdge/endAtEdge), suavizado gaussiano por longitud de arco del ruido de extracción (Baréin: ±3 m de lado con periodo de ~60 m, giros de hasta ±18° en los boxes) con el desplazamiento acotado; las calles revisadas (Shanghái) se dibujan tal cual. Valores de diseño, sin medir.",
+          "approachM": 260,
+          "edgeInsetM": 1.4,
+          "clearM": 2,
+          "leadInExtraM": 25,
+          "leadInMinM": 30,
+          "leadInMaxM": 90,
+          "boxClearM": 10,
+          "smoothSigmaM": 24,
+          "smoothMaxDevM": 4,
+          "status": "pending",
+          "source": "NV: valores de diseño de la vista (capturas de F1M24 solo como idea: el coche se abre poco a poco desde la última curva y se mete recto en su box); medir contra OpenF1 location de entradas reales cuando se encienda la capa 2"
+        }
       }
     },
     "circuitAliases": {
