@@ -717,11 +717,26 @@ def build_circuit(item, force):
     work = CACHE / "splines"
     work.mkdir(parents=True, exist_ok=True)
     raw = work / f"{sid}.raw.json"
-    if force or not newer(raw, source):
+    # Guía manual de la vuelta (review.guide: puntos de control [x, z] glTF en el sentido de carrera, en línea o en
+    # tools/assets/guides/<id>.json), para mallas
+    # donde la extracción automática no saca el ciclo del GP (README, «Guía manual»).
+    guide_points = (item.get("review") or {}).get("guide")
+    if isinstance(guide_points, str):
+        # Ruta (relativa a tools/assets) de un fichero versionado con {"points": [[x, z], ...]}.
+        guide_points = json.loads((HERE / guide_points).read_text(encoding="utf-8"))["points"]
+    guide_file = work / f"{sid}.guide.json"
+    if guide_points:
+        text = json.dumps({"points": guide_points}) + "\n"
+        if not guide_file.exists() or guide_file.read_text(encoding="utf-8") != text:
+            guide_file.write_text(text, encoding="utf-8")
+    if force or not newer(raw, source, *([guide_file] if guide_points else [])):
         log("spline", sid)
         geo = ["--geo", GEO, "--geo-id", item["geoId"]] if item.get("geoId") and GEO.exists() else []
         method = ["--method", item["method"]] if item.get("method") else []
         method += ["--group", item["group"]] if item.get("group") else []
+        method += ["--guide", guide_file] if guide_points else []
+        method += ["--guide-reach", item["guideReachM"]] if item.get("guideReachM") else []
+        method += ["--no-snap"] if (item.get("review") or {}).get("guideNoSnap") else []
         blender("extract_spline.py", source, raw, "--km", item["km"], *geo, *method, logfile=work / f"{sid}.log")
     review = item.get("review", {})
     aligned = work / f"{sid}.json"
@@ -965,6 +980,10 @@ def engine_spline(item, data):
     # HUD-PIT HP-4: la calle revisada a mano (etapa pitlane, .cache/pitlane/) manda sobre la automática.
     reviewed_lane, reviewed_marks = reviewed_pit(item)
     pit = compact_pit(reviewed_lane or CACHE / "splines" / f"{sid}.pitlane.json")
+    # review.pitProcedural: la calle automática es falsa (un vial, no los boxes) y no hay revisión review.pit: el motor
+    # usa la calle procedural (engine/trackGeometry.js) hasta que se revise a mano.
+    if (item.get("review") or {}).get("pitProcedural") and not reviewed_lane:
+        pit = None
     # Datos de pista de racing_line.mjs (docs/manager/SIM-FISICA.md §3.1 y §3.8): campos nuevos; los de antes no
     # cambian (engine/trackGeometry.js, venue.circuitFor y three/racingLine.js no leen los nuevos).
     track_path = CACHE / "splines" / f"{sid}.track.json"

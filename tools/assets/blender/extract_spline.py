@@ -3,7 +3,7 @@
 Uso:
   blender -b --python extract_spline.py -- <circuito.glb> <salida.json> --km <longitud real> [--res 1.0]
       [--geo <f1-circuits.geojson> --geo-id <id>] [--method auto|cycle|cycle-geo|cycle-geo-2pass]
-      [--group object|material] [--road <malla,...>] [--geo-scale] [--guide-reach <m>]
+      [--group object|material] [--road <malla,...>] [--geo-scale] [--guide-reach <m>] [--guide <guía.json>]
   blender -b --python extract_spline.py -- <circuito preparado.glb> <salida.widths.json> --widths <spline alineada.json>
       [--group object|material] [--painted <malla,...>] [--preview-bg <fondo.png> [--bg-size 6144]]
 
@@ -17,6 +17,11 @@ Uso:
              (a menos de --guide-reach m, 30 por defecto) y elegidos por forma.
            cycle-geo-2pass: como cycle-geo, pero la guía se ajusta sobre el ciclo más parecido por forma
              (redes de calles como Mónaco, donde el ajuste directo cae en un mínimo local).
+  --guide <guía.json> (revisión manual, assets.config.json review.guide): puntos de control [x, z] glTF de la vuelta
+           del GP en el sentido de carrera, dibujados a mano sobre el asfalto (OVERCUT_DEBUG_CLOUD=<json> vuelca los
+           esqueletos para dibujarlos). Con cycle-geo sustituye al trazado real como guía de las aristas; con
+           --method guide hace de trazado colocado (sin ICP) y se ciñe al asfalto como en auto: para mallas troceadas
+           donde el grafo no cierra la vuelta (Monza 1998, Suzuka 2001) o trazados sin geojson de su época.
   --group material: une por material las caras de todas las mallas (modelos troceados en teselas; el material
            del asfalto recorre toda la vuelta). Activa además: ancho <= 1,6 x mediana para medir y desplazamiento
            interpolado a través de huecos cortos sin medir.
@@ -70,7 +75,7 @@ WIDTH_RANGE = (6.0, 30.0)
 def parse():
     args = script_args()
     source, target = args[0], args[1]
-    options = {"km": None, "res": 1.0, "min_share": 0.6, "geo": None, "geo_id": None, "method": "auto", "group": "object", "geo_scale": False, "road": None, "guide_reach": 30.0,
+    options = {"km": None, "res": 1.0, "min_share": 0.6, "geo": None, "geo_id": None, "method": "auto", "group": "object", "geo_scale": False, "road": None, "guide_reach": 30.0, "guide": None, "no_snap": False,
                "widths": None, "painted": None, "preview_bg": None, "bg_size": 6144}
     i = 2
     while i < len(args):
@@ -101,6 +106,10 @@ def parse():
         elif args[i] == "--guide-reach":
             # cycle-geo: distancia (m) a la guía para que una arista cuente; 0 = sin guía, solo forma.
             options["guide_reach"] = float(args[i + 1]); i += 2
+        elif args[i] == "--guide":
+            options["guide"] = args[i + 1]; i += 2
+        elif args[i] == "--no-snap":
+            options["no_snap"] = True; i += 1
         elif args[i] == "--geo-scale":
             options["geo_scale"] = True; i += 1
         elif args[i] == "--res":
@@ -1228,7 +1237,16 @@ def main():
     target_m = options["km"] * 1000.0
     rng = np.random.default_rng(7)
     # method=cycle: solo el grafo del esqueleto (sin trazado real); auto: el trazado real si lo hay.
-    geo = None if options["method"] == "cycle" else load_geo(options["geo"], options["geo_id"])
+    geo = None if options["method"] in ("cycle", "guide") or not options["geo"] else load_geo(options["geo"], options["geo_id"])
+    manual = None
+    if options["guide"]:
+        with open(options["guide"], encoding="utf-8") as handle:
+            # glTF (x, z) -> plano de Blender (x, y) = (x, -z).
+            manual = np.array([[float(x), -float(z)] for x, z in json.load(handle)["points"]], dtype=np.float64)
+        manual, _ = resample_closed(manual, 4.0)
+        log(f"guía manual: {len(manual)} puntos")
+    if options["method"] == "guide" and manual is None:
+        raise SystemExit("--method guide necesita --guide")
     meshes = import_glb(source)
     log("mallas", len(meshes))
     if options["group"] == "material":
@@ -1395,8 +1413,17 @@ def main():
 
     # method=cycle-geo: el trazado real solo guía la elección del ciclo (redes de calles como Mónaco, donde
     # muchos ciclos miden lo mismo): se ajusta sobre el esqueleto y solo cuentan las aristas que lo siguen.
+    if os.environ.get("OVERCUT_DEBUG_CLOUD"):
+        dump = {"res": res, "primary": primary["ob"].name, "items": []}
+        for item in scored:
+            sk = lo + (np.argwhere(thin(item["crop"])).astype(np.float64) + 0.5) * res + np.array(item["at"]) * res
+            dump["items"].append({"name": item["ob"].name, "width": item["width"], "xz": [[round(float(x), 1), round(-float(y), 1)] for x, y in sk[::2]]})
+        write_json(os.environ["OVERCUT_DEBUG_CLOUD"], dump)
     guide = None
-    if options["method"] == "cycle-geo" and geo is not None and options["guide_reach"] > 0:
+    if options["method"] == "cycle-geo" and manual is not None:
+        guide = manual
+        log("guía manual en lugar del trazado real")
+    elif options["method"] == "cycle-geo" and geo is not None and options["guide_reach"] > 0:
         if options["group"] == "material":
             base = place(primary)
         else:
@@ -1425,7 +1452,7 @@ def main():
                 write_json(os.environ["OVERCUT_DEBUG_GUIDE"], {"points": [[float(x), 0.0, -float(y)] for x, y in guide]})
 
     geo_fit = None
-    if geo is not None and scored and options["method"] == "auto":
+    if scored and ((geo is not None and options["method"] == "auto") or options["method"] == "guide"):
         # Con trazado real: se ajusta sobre el esqueleto de todo el asfalto con forma de cinta y se ciñe a él.
         union = np.zeros(shape, dtype=bool)
         for item in scored:
@@ -1433,9 +1460,14 @@ def main():
         union = fill_holes(erode(dilate(union, 2), 2), int(600 / (res * res)))
         skel_all = thin(union)
         cloud = lo + (np.argwhere(skel_all).astype(np.float64) + 0.5) * res
-        placed, mean_d, reflected = fit_geo(geo, cloud, options["geo_scale"])
-        geo_scale = float(np.linalg.norm(np.diff(np.vstack([placed, placed[:1]]), axis=0), axis=1).sum()
-                          / np.linalg.norm(np.diff(np.vstack([resample_n(geo, 400), resample_n(geo, 400)[:1]]), axis=0), axis=1).sum())
+        if options["method"] == "guide":
+            placed, reflected = manual, False
+            mean_d = float(np.mean(nearest(placed, cloud)[1]))
+            geo_scale = 1.0
+        else:
+            placed, mean_d, reflected = fit_geo(geo, cloud, options["geo_scale"])
+            geo_scale = float(np.linalg.norm(np.diff(np.vstack([placed, placed[:1]]), axis=0), axis=1).sum()
+                              / np.linalg.norm(np.diff(np.vstack([resample_n(geo, 400), resample_n(geo, 400)[:1]]), axis=0), axis=1).sum())
         log(f"trazado real ajustado: distancia media {mean_d:.1f} m{' (modelo reflejado)' if reflected else ''}"
             f"{f', escala {geo_scale:.3f}' if options['geo_scale'] else ''}")
         if options["group"] == "material" and primary is not None:
@@ -1449,9 +1481,14 @@ def main():
             line, _ = resample_closed(placed, 2.0)
             # El trazado real es fiable en la forma y el esqueleto en la posición fina: se ciñe poco a poco
             # y con suavizado fuerte (50 m), para no seguir las escapatorias de asfalto.
-            for reach in (30.0, 15.0, 8.0):
+            share = 1.0
+            # --no-snap (guía manual ya centrada entre los bordes, p. ej. Fuji: el esqueleto del asfalto es un borde)
+            for reach in (() if options["no_snap"] else (30.0, 15.0, 8.0)):
                 snapped, share = snap_to(line, cloud, reach)
                 line = smooth_closed(snapped, 25)
+                line, _ = resample_closed(line, 2.0)
+            if options["no_snap"]:
+                line = smooth_closed(line, 5)
                 line, _ = resample_closed(line, 2.0)
             log(f"ceñido al asfalto en el {share * 100:.0f} % de la vuelta")
             # Los bordes se miden contra la malla principal del asfalto, no contra todas las cintas.
