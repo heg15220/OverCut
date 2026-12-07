@@ -473,7 +473,10 @@ def nearest_keys(lane, pts, n):
             idx = int(np.argmin(((pts - p) ** 2).sum(axis=1)))
             key = idx if idx <= n // 2 else idx - n
         else:
-            window = np.arange(prev - 80, prev + 81)
+            # Solo hacia delante (la calle se recorre en el sentido de la carrera) y poco hacia atrás: en Mónaco la
+            # calle queda a 45 m de la recta y a 15 m del tramo de la piscina, que corre al revés; con ±160 m la
+            # búsqueda saltaba a ese tramo y retrocedía por él.
+            window = np.arange(prev - 15, prev + 81)
             d2 = ((pts[window % n] - p) ** 2).sum(axis=1)
             key = int(window[int(np.argmin(d2))])
         keys.append(key)
@@ -481,10 +484,30 @@ def nearest_keys(lane, pts, n):
     return np.array(keys)
 
 
+def engine_frame(track, n):
+    """El eje del motor (track.json points: (x, z) glTF en dm cada 6 m, con los tramos enderezados) remuestreado a los
+    n puntos de 2 m de la spline alineada, en el plano de Blender, y su normal izquierda suavizada como spline_frame."""
+    raw = track["points"]
+    six = np.array([[raw[i] / 10.0, -raw[i + 1] / 10.0] for i in range(0, len(raw), 2)], dtype=np.float64)
+    m = len(six)
+    pts = np.empty((n, 2))
+    for k in range(n):
+        j, r = divmod(k, 3)
+        pts[k] = six[j % m] + (six[(j + 1) % m] - six[j % m]) * (r / 3.0)
+    ahead = np.roll(pts, -5, axis=0) - np.roll(pts, 5, axis=0)
+    tangent = ahead / np.maximum(np.linalg.norm(ahead, axis=1, keepdims=True), 1e-9)
+    return pts, np.stack([-tangent[:, 1], tangent[:, 0]], axis=1)
+
+
 def review_lane(options, source, spline_path, target, data, pts, height, normal, bvh, top, on_near, tall_near, scratch):
     """La calle de boxes por los puntos de control revisados (HUD-PIT HP-4 §5.2 capa 1); ver el docstring."""
     review = json.load(open(options["review"], encoding="utf-8"))
     track = json.load(open(options["track"], encoding="utf-8")) if options["track"] else None
+    if track and track.get("points") and len(track["points"]) * 3 == 2 * len(pts):
+        # Tramos enderezados a mano (assets.config.json review.track.straighten, Monza): el marco (s, d) de la revisión
+        # es el eje del motor, no la spline alineada que serpentea donde el asfalto se une con la calle de boxes; si no,
+        # los extremos en el borde quedarían a 15 m de la pista del motor.
+        pts, normal = engine_frame(track, len(pts))
     n = len(pts)
     sign = 1 if review["side"] == "left" else -1
     snap = float(review.get("snapM", 4.0))
