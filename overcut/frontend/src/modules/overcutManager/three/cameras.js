@@ -355,16 +355,34 @@ export const recedeOf = (cam, car, dx, dz) => {
  *   "end"      out of its zone and the hold is over: cut to the zone the car is in.
  * No shot is cut by these rules before its type's minSec; a lost car (occlusion) still is.
  */
-export const shotVerdict = ({ rule, shotSec, inZone, distanceM, share, recede, moving = false }) => {
-  const runningAway = Boolean(rule.recedeCut) && recede >= rule.recedeCos;
-  if (inZone) {
-    if (shotSec < rule.minSec) return "keep";
-    const spent = runningAway || share < rule.minScreenShare || (Number.isFinite(rule.maxSec) && shotSec >= rule.maxSec);
-    return spent ? "release" : "keep";
+export const shotVerdict = ({ rule, shotSec, inZone, distanceM, share, recede, moving = false }, pacing = ZONES.pacing) => {
+  // TV pacing (2026-12-08, zonesPolicy.pacing; docs/manager/TV-DIRECTOR.md): every shot lasts at least
+  // pacing.minShotSec of wall clock (the type's minSec when longer); a fixed tower then holds the car
+  // until it has LEFT the shot (hasLeftShot) - past its zone too - and only a ceiling of maxShotSec
+  // hands a shot with the car still in it to another camera. A moving camera has its type's maxSec.
+  const floor = Math.max(rule.minSec, pacing.minShotSec);
+  if (shotSec < floor) return "keep";
+  if (moving) {
+    if (!inZone) return "end";
+    const cap = Math.max(floor, Number.isFinite(rule.maxSec) ? rule.maxSec : pacing.maxShotSec);
+    return shotSec >= cap ? "release" : "keep";
   }
-  if (moving) return "end";
-  const hold = shotSec < rule.minSec && distanceM < ZONES.holdMaxM && share >= rule.minScreenShare && !runningAway;
-  return hold ? "keep" : "end";
+  if (hasLeftShot({ rule, distanceM, share, recede }, pacing) || shotSec >= pacing.maxShotSec) return inZone ? "release" : "end";
+  return "keep";
+};
+
+/**
+ * Has the car left a fixed tower's shot? (zonesPolicy.pacing, RF-3D-04.) It runs away from the camera
+ * (the cosine of recedeOf at or over the type's recedeCos with recedeCut - teles and head-ons - or
+ * pacing.leaveRecedeCos) and is past leaveM (teles) or wideLeaveM (wide shots), or smaller than the
+ * type's minScreenShare while running away, or further than holdMaxM. A car coming at the camera has
+ * not left it, however small: it is arriving.
+ */
+export const hasLeftShot = ({ rule, distanceM, share, recede }, pacing = ZONES.pacing) => {
+  if (distanceM > ZONES.holdMaxM) return true;
+  const away = recede >= (rule.recedeCut ? rule.recedeCos : pacing.leaveRecedeCos);
+  if (!away) return false;
+  return distanceM > (rule.recedeCut ? pacing.leaveM : pacing.wideLeaveM) || share < rule.minScreenShare;
 };
 
 /**
@@ -679,6 +697,9 @@ export const garageShot = (focus) => {
  * sightAheadM down the road, else the tower near by that holds the car longest,
  * towerAhead), and only with none to the helicopter.
  *
+ * TV pacing (2026-12-08, zonesPolicy.pacing, docs/manager/TV-DIRECTOR.md): no shot under pacing.minShotSec
+ * of wall clock; a fixed tower holds the car from its arrival until it has left the shot (hasLeftShot), past
+ * its zone too, and the next camera is one the car comes at. Before that rework:
  * Shot length (RF-3D-04; broadcast.json zonesPolicy.shotByType): `dt` is wall-clock. Each camera
  * type keeps its shot at least its minSec - past its zone too, while the car is within holdMaxM, big
  * enough in the frame and not running away from a tele or a head-on - and hands it over early once
@@ -784,10 +805,11 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
   // (state.seed, set by Race3D; RNF-05); on the priority rig the highest priority covers it.
   const share = wrap(focus.share);
   const lap = Number.isFinite(focus.lap) ? focus.lap : Math.max(0, Math.floor(focus.share || 0));
-  const choose = (covering) => {
-    const zoned = zoneChoice(covering, share, lap, state.seed ?? 0);
+  const chooseAt = (covering, at, onLap) => {
+    const zoned = zoneChoice(covering, at, onLap, state.seed ?? 0);
     return zoned || covering.slice().sort((a, b) => b.priority - a.priority);
   };
+  const choose = (covering) => chooseAt(covering, share, lap);
   const target = v3(focus.x, y0 + 0.8, focus.z);
   const camPos = (cam) => {
     if (cam.type === "cable") {
@@ -816,6 +838,46 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
     const at = camPos(cam);
     const distanceM = Math.hypot(at.x - focus.x, at.z - focus.z);
     return shotVerdict({ rule: shotRuleFor(cam.type), shotSec: state.shotSec, inZone, distanceM, share: carScreenShare(distanceM, aspect), recede: recedeOf(at, focus, dir.x, dir.z), moving: isMoving(cam) });
+  };
+  // TV pacing (zonesPolicy.pacing.hiddenHoldSec): one line-of-sight check of the tower on air (made every
+  // SIGHT_EVERY frames). The car counts as lost after two misses in a row - but before the shot has had
+  // its minShotSec only once it has stayed hidden hiddenHoldSec of wall clock: a car behind a tree for a
+  // moment at x4 was a cut every second.
+  const sightLost = (cam, floor) => {
+    if (clear(cam)) {
+      state.hidden = 0;
+      state.hiddenFrom = null;
+      return false;
+    }
+    if (state.hiddenCam !== cam) {
+      state.hiddenCam = cam;
+      state.hidden = 0;
+      state.hiddenFrom = null;
+    }
+    state.hidden = (state.hidden || 0) + 1;
+    if (state.hiddenFrom === null || state.hiddenFrom === undefined || state.hiddenFrom > state.shotSec) state.hiddenFrom = state.shotSec;
+    return state.hidden >= 2 && (state.shotSec >= floor || state.shotSec - state.hiddenFrom >= ZONES.pacing.hiddenHoldSec);
+  };
+  // TV pacing (zonesPolicy.pacing): a tower the car has already left behind is no shot to cut to.
+  const leftOf = (cam) => {
+    if (isMoving(cam)) return false;
+    const at = camPos(cam);
+    const distanceM = Math.hypot(at.x - focus.x, at.z - focus.z);
+    return hasLeftShot({ rule: shotRuleFor(cam.type), distanceM, share: carScreenShare(distanceM, aspect), recede: recedeOf(at, focus, dir.x, dir.z) });
+  };
+  // The cameras to cut to, in order: those of the car's zone it has not left behind (the zone's draw
+  // order), else those of the next zone, which the car is about to enter (it arrives into their shot).
+  const comingCams = (skip = null, exclude = null) => {
+    const usable = (cam) => cam !== exclude && !(skip && skip.has(cam));
+    const here = choose(rig.filter((cam) => inSpan(share, cam.from, cam.to))).filter(usable);
+    if (!here.length) return [];
+    const nextShare = wrap(here[0].to + 0.5 / L);
+    const nextLap = lap + (nextShare < share ? 1 : 0);
+    const next = chooseAt(rig.filter((cam) => inSpan(nextShare, cam.from, cam.to)), nextShare, nextLap).filter((cam) => usable(cam) && !here.includes(cam));
+    // The car comes at the camera (or a moving one runs with it): it will arrive into the shot.
+    const arriving = (cam) => isMoving(cam) || recedeOf(camPos(cam), focus, dir.x, dir.z) < ZONES.pacing.arriveRecedeCos;
+    const notLeft = (cam) => !leftOf(cam);
+    return [...here.filter(arriving), ...next.filter(arriving), ...here.filter((cam) => notLeft(cam) && !arriving(cam)), ...next.filter((cam) => notLeft(cam) && !arriving(cam))];
   };
   // Fast-forward (zonesPolicy.fastForward, RF-3D-04, RF-CMD-04): from enterX race seconds per wall
   // second the zones go by in fractions of a second, so the director stops cutting by zone and takes
@@ -855,28 +917,36 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
     if (kept) {
       const at = camPos(kept);
       const d = Math.hypot(at.x - focus.x, at.z - focus.z);
-      if (field && state.tick % SIGHT_EVERY === 0) state.hidden = clear(kept) ? 0 : (state.hidden || 0) + 1;
+      // Out of reach counts only once the shot has had its pacing.minShotSec (up to holdReachX x reachM):
+      // at x4 the car crosses a tower's reach in 2-3 s of wall clock, and the next tower was a cut too soon.
+      const floor = Math.max(ff.minSec, ZONES.pacing.minShotSec);
+      if (field && state.tick % SIGHT_EVERY === 0) state.sightGone = sightLost(kept, floor);
       // A blind run of the tower's mask counts as lost only past hideToleranceM scaled by the rate (the
       // same blink in wall-clock time as at 1x).
       const blind = hiddenAheadM(kept, share, L) > ZONES.hideToleranceM * Math.max(1, state.ffRate);
-      const lost = covered || (state.hidden || 0) >= 2 || d > ff.reachM || blind;
-      spent = state.shotSec >= ff.minSec && recedeOf(at, focus, dir.x, dir.z) >= ff.recedeCos && d > ff.releaseM;
+      const far = d > ff.reachM * (state.shotSec < floor ? ZONES.pacing.holdReachX : 1);
+      const lost = covered || Boolean(state.sightGone) || far || blind;
+      spent = state.shotSec >= floor && recedeOf(at, focus, dir.x, dir.z) >= ff.recedeCos && d > ff.releaseM;
       if (lost) {
         dropped = kept;
         kept = null;
-      }
+        state.cutWhy = covered ? "ff:covered" : state.sightGone ? "ff:hidden" : far ? "ff:far" : "ff:mask";
+      } else if (spent) state.cutWhy = "ff:left";
     }
     // A new tower when the one on air has lost the car or the car runs away from it (looked for a few
     // frames apart while the helicopter holds: every look is a few ray marches per tower in reach).
-    if ((!kept || spent) && !covered && (!state.fallback || state.tick % SIGHT_EVERY === 0)) {
+    // Back from the fallback shot only once it has been on air minFallbackSec (as at 1x).
+    if ((!kept || spent) && !covered && (!state.fallback || (state.tick % SIGHT_EVERY === 0 && state.shotSec >= ZONES.minFallbackSec))) {
       const aheadM = Math.max(ff.aheadMinM, Math.max(0, focus.speed || 0) * state.ffRate * ff.aheadSec);
-      const best = towerAhead({ rig, posOf: camPos, points: aheadOf(aheadM), reachM: ff.reachM, sight: sightOf, heading: dir, typeBias: ff.typeBias, approachBonus: ff.approachBonus, exclude: kept || dropped ? new Set([kept || dropped]) : null, visible: (cam) => visibleOn(cam, share) });
+      const best = towerAhead({ rig, posOf: camPos, points: aheadOf(aheadM), reachM: ff.reachM, sight: sightOf, heading: dir, typeBias: ff.typeBias, approachBonus: ff.approachBonus, exclude: kept || dropped ? new Set([kept || dropped]) : null, visible: (cam) => visibleOn(cam, share) && hiddenAheadM(cam, share, L) <= ZONES.hideToleranceM * Math.max(1, state.ffRate) });
       if (best) {
         state.cut = best.cam !== state.tvCam || Boolean(state.fallback);
         if (state.cut) state.shotSec = 0;
         kept = best.cam;
         state.tvCam = kept;
         state.hidden = 0;
+        state.hiddenFrom = null;
+        state.sightGone = false;
       }
     }
     if (!kept) return fallbackShot("tv");
@@ -900,14 +970,16 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
     if (kept && !state.skip.has(kept)) {
       const inZone = inSpan(share, kept.from, kept.to) || (state.tvLoose && Math.hypot(kept.x - focus.x, kept.z - focus.z) < ZONES.looseRadiusM);
       const verdict = verdictOf(kept, inZone);
+      if (verdict === "end") state.cutWhy = "left";
       if (verdict === "keep") current = kept;
       else if (verdict === "release") {
         // A spent shot hands over only to another camera that covers the car and sees it (checked
         // a few frames apart, like the occlusion); with none, it stays on air.
         current = kept;
         if (state.tick % SIGHT_EVERY === 0) {
-          const other = choose(rig.filter((cam) => cam !== kept && inSpan(share, cam.from, cam.to))).filter((cam) => !state.skip.has(cam)).find(clear);
+          const other = comingCams(state.skip, kept).find(clear);
           if (other) {
+            state.cutWhy = "release";
             current = other;
             state.cut = true;
             state.shotSec = 0;
@@ -921,13 +993,14 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
     // The occlusion check: every frame against the tower's mask (the car entering a stretch it does
     // not see is cut at once), and one ray march over the height grid a few frames apart.
     if (current && field && !isMoving(current) && !covered && hiddenAheadM(current, share, L) > ZONES.hideToleranceM) {
+      state.cutWhy = "mask";
       state.skip.add(current);
       state.hidden = 0;
       current = null;
     }
     if (current && field && (!isMoving(current) || covered) && state.tick % SIGHT_EVERY === 0) {
-      state.hidden = clear(current) ? 0 : (state.hidden || 0) + 1;
-      if (state.hidden >= 2) {
+      if (sightLost(current, Math.max(shotRuleFor(current.type).minSec, ZONES.pacing.minShotSec))) {
+        state.cutWhy = covered ? "covered" : "sight";
         state.skip.add(current);
         state.hidden = 0;
         current = null;
@@ -936,7 +1009,9 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
     // Back from the helicopter only once it has been on air minFallbackSec: a tower seen and lost
     // every few frames swapped tower and helicopter several times a second.
     if (!current && (!state.fallback || (state.tick % SIGHT_EVERY === 0 && state.shotSec >= ZONES.minFallbackSec))) {
-      const covering = choose(rig.filter((cam) => inSpan(share, cam.from, cam.to))).filter((cam) => !state.skip.has(cam));
+      const zoneCams = choose(rig.filter((cam) => inSpan(share, cam.from, cam.to))).filter((cam) => !state.skip.has(cam));
+      const coming = comingCams(state.skip);
+      const covering = [...coming, ...zoneCams.filter((cam) => !coming.includes(cam))];
       // The zone's cameras in draw order, the first that sees the car now and a little down the road
       // (zonesPolicy.sightAheadM: a tower about to lose the car behind a tree is not cut to); else
       // the first that sees it now.

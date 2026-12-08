@@ -86,6 +86,7 @@ import cameraData from "../data/balance/cameras.json";
 import { onRacingLine } from "./racingLine";
 import { QUICK_REPLAY, boxSpecFor, countOverlap, overlapPass } from "./viewOverlap";
 import { boxPointOf, etaToBox, stepSequence } from "../components/director/pitSequence";
+import { isTopCut, paceCut } from "./cutPacing";
 import { recordReplay, replayFrameAt, replayPoseAt, tracksideFor } from "../components/replay/replayBuffer";
 import broadcast from "../data/balance/broadcast.json";
 import { isScSnapshot, scLightLevels, scLightsOn, scPoseOf } from "./safetyCarView";
@@ -1029,52 +1030,107 @@ function step(state, props, dt) {
     const scripted = mode === "tv" && !replayed && !lockCam && director && (director.shotKind === "script" || director.shotKind === "insert") && director.cameraId ? director : null;
     let scriptShotOn = null;
     let scriptBus = null;
+    let scriptRigCam = null;
+    // A script shot drawn from its camera (also to keep one on air a little longer: TV pacing below).
+    const drawScript = (id, kind, rigCam = null) => {
+      if (kind === "script") return scriptShot(id, focus, circuit, { gridCount: cars.length, world });
+      if (kind === "onboard" || kind === "chase" || kind === "heli") return frame(id, focus, circuit, state.rig, state.camState, dt, world);
+      if (kind === "rig" && rigCam) {
+        state.camState.lockCam = rigCam;
+        const drawn = frame("tv", focus, circuit, state.rig, state.camState, dt, world);
+        state.camState.lockCam = lockCam;
+        return drawn;
+      }
+      return null;
+    };
     if (scripted && !inGarage) {
       const id = scripted.cameraId;
       const kind = scripted.camType;
-      if (kind === "script") scriptShotOn = scriptShot(id, focus, circuit, { gridCount: cars.length, world });
-      else if (kind === "onboard" || kind === "chase" || kind === "heli") scriptShotOn = frame(id, focus, circuit, state.rig, state.camState, dt, world);
-      else if (kind === "rig") {
-        const rigCam = rigCamOfType(state.rig, String(id).slice(4), focus);
-        if (rigCam) {
-          state.camState.lockCam = rigCam;
-          scriptShotOn = frame("tv", focus, circuit, state.rig, state.camState, dt, world);
-          state.camState.lockCam = lockCam;
-          scriptBus = { id: rigCam.id, kind: rigCam.type };
-        }
-      }
+      scriptRigCam = kind === "rig" ? rigCamOfType(state.rig, String(id).slice(4), focus) : null;
+      scriptShotOn = drawScript(id, kind, scriptRigCam);
+      if (scriptShotOn && scriptRigCam) scriptBus = { id: scriptRigCam.id, kind: scriptRigCam.type };
       if (scriptShotOn && !scriptBus) scriptBus = { id, kind: kind === "script" ? "script" : kind === "onboard" ? "onboard" : kind };
     }
     // CAM-5 sc-pose-from-sim: the safety car sent out (directorState shotKind "sc", broadcast.json
     // sequences.scDeploy) is filmed from its pit camera - by the chase camera when it is too far from
     // it (scView.pitCamMaxM) - then chased and flown over; the shot frames the safety car, not a car.
     let scBus = null;
-    if (!scriptShotOn && mode === "tv" && !replayed && !lockCam && !inGarage && director?.shotKind === "sc" && director.scShot && state.scFocus) {
+    // A safety-car shot from its camera (CAM-5), or null when the safety car is not to be seen.
+    const drawSc = (cam, camType) => {
       const scFocus = state.scFocus;
-      const id = director.scShot.cam;
+      if (!scFocus) return null;
       let shotSc = null;
       let used = null;
-      if (director.camType === "pit") {
-        shotSc = pitShot(id, scFocus, circuit, state.pitRig || [], null, world);
+      if (camType === "pit") {
+        shotSc = pitShot(cam, scFocus, circuit, state.pitRig || [], null, world);
         if (shotSc && Math.hypot(shotSc.pos.x - scFocus.x, shotSc.pos.z - scFocus.z) > SC_VIEW.pitCamMaxM) shotSc = null;
-        if (shotSc) used = { id, kind: "pit" };
-      } else if (id === "heli" || id === "chase") {
-        shotSc = frame(id, scFocus, circuit, state.rig, state.camState, dt, world);
-        used = { id, kind: id };
+        if (shotSc) used = { id: cam, kind: "pit" };
+      } else if (cam === "heli" || cam === "chase") {
+        shotSc = frame(cam, scFocus, circuit, state.rig, state.camState, dt, world);
+        used = { id: cam, kind: cam };
       }
       if (!shotSc) {
         shotSc = frame("chase", scFocus, circuit, state.rig, state.camState, dt, world);
         used = { id: "chase", kind: "chase" };
       }
-      scriptShotOn = shotSc;
-      scBus = { ...used, subject: "safetyCar" };
+      return { shot: shotSc, bus: { ...used, subject: "safetyCar" } };
+    };
+    if (!scriptShotOn && mode === "tv" && !replayed && !lockCam && !inGarage && director?.shotKind === "sc" && director.scShot && state.scFocus) {
+      const sc = drawSc(director.scShot.cam, director.camType);
+      scriptShotOn = sc.shot;
+      scBus = sc.bus;
       scriptBus = scBus;
     }
-    const scriptKey = scriptShotOn ? `${scBus ? `sc:${scBus.id}` : scripted.cameraId}|${scBus ? "safetyCar" : focus.item?.car?.id ?? ""}` : null;
+    let scriptKey = scriptShotOn ? `${scBus ? `sc:${scBus.id}` : scripted.cameraId}|${scBus ? "safetyCar" : focus.item?.car?.id ?? ""}` : null;
     if (scriptShotOn && state.lastScriptKey !== scriptKey) scriptShotOn.snap = true;
     // Out of a script the trackside director chooses afresh (and cuts).
     if (!scriptShotOn && state.lastScriptKey) state.camState.tvCam = null;
     state.lastScriptKey = scriptKey;
+    // TV pacing (broadcast.json zonesPolicy.pacing.events, three/cutPacing.js; RF-3D-04, RF-CMD-04): the
+    // pit sequence and the scripts run on the race clock (RNF-05), so at x4 their 1.5 s shots lasted
+    // 0.4 s on screen. The switches between the trackside TV, the pit sequence and the scripts are paced
+    // in wall-clock seconds: the shot on air stays until it has had events.minShotSec (the trackside TV:
+    // its own shot clock) and is drawn again meanwhile; the start, the flag and the safety car (events.top)
+    // cut at once, one per cooldownSec. A shot that cannot be drawn any more is left at once.
+    let pacedSnap = false;
+    if (mode === "tv" && !replayed && !lockCam) {
+      const scriptClass = scBus ? "sc" : scripted?.script?.name === "start" ? "start" : scripted?.script?.name === "finish" ? "finish" : "script";
+      const want = inGarage
+        ? { key: "garage", kind: "garage", holdable: false, draw: { type: "garage" } }
+        : scriptShotOn
+          ? { key: `script:${scriptKey}`, kind: scriptClass, draw: scBus ? { type: "sc", cam: scBus.id, camType: scBus.kind, key: scriptKey } : { type: "script", id: scripted.cameraId, kind: scripted.camType, rigCam: scriptRigCam, bus: scriptBus, key: scriptKey } }
+          : seqCam
+            ? { key: `pit:${seqCam}`, kind: "pit", draw: { type: "pit", cam: seqCam } }
+            : { key: "tv", kind: "tv", draw: { type: "tv" } };
+      state.wallSec = (state.wallSec || 0) + dt;
+      const was = state.onAir || null;
+      // The garage (a car parked in it) is no switch to wait for: it is taken at once.
+      let paced = want.kind === "garage" ? { key: want.key, kind: want.kind, since: state.wallSec, lastTopAt: was?.lastTopAt ?? -Infinity, held: false, holdable: false } : paceCut(was, { key: want.key, kind: want.kind, now: state.wallSec, top: isTopCut(want.kind) && was?.kind !== want.kind, holdable: want.holdable !== false, age: was?.key === "tv" ? state.camState.shotSec : null });
+      let draw = want.draw;
+      if (paced.held) {
+        const d = was.draw;
+        let kept = null;
+        if (d.type === "tv") kept = { shot: null, bus: null, sc: null, seq: null, key: null };
+        else if (d.type === "pit") kept = { shot: null, bus: null, sc: null, seq: d.cam, key: null };
+        else if (d.type === "script") {
+          const drawn = drawScript(d.id, d.kind, d.rigCam);
+          kept = drawn ? { shot: drawn, bus: d.bus, sc: null, seq: null, key: d.key } : null;
+        } else if (d.type === "sc") {
+          const drawn = drawSc(d.cam, d.camType);
+          kept = drawn ? { shot: drawn.shot, bus: drawn.bus, sc: drawn.bus, seq: null, key: d.key } : null;
+        }
+        if (kept) {
+          scriptShotOn = kept.shot;
+          scriptBus = kept.bus;
+          scBus = kept.sc;
+          seqCam = kept.seq;
+          scriptKey = kept.key;
+          draw = d;
+        } else paced = { ...paced, key: want.key, kind: want.kind, since: state.wallSec, held: false, holdable: want.holdable !== false };
+      }
+      if (!paced.held && was && was.key !== paced.key && paced.key !== "tv") pacedSnap = true;
+      state.onAir = { ...paced, draw };
+    } else state.onAir = null;
     let shot = null;
     if (inGarage) shot = garageShot(focus);
     else if (scriptShotOn) shot = scriptShotOn;
@@ -1083,6 +1139,7 @@ function step(state, props, dt) {
     if (shot && seqCam && state.lastSeqCam !== seqCam) shot.snap = true;
     state.lastSeqCam = seqCam;
     if (!shot) shot = frame(mode, focus, circuit, state.rig, state.camState, dt, world);
+    if (pacedSnap) shot.snap = true;
     if (replayed && state.lastReplayKey !== `${plan.at}|${replayed.angle.from}`) {
       shot.snap = true;
       state.lastReplayKey = `${plan.at}|${replayed.angle.from}`;
@@ -1101,12 +1158,17 @@ function step(state, props, dt) {
       const tvCam = cs.tvCam;
       const fallback = `${mode}:fallback:${cs.fallbackKey ?? "-"}${cs.fallbackCovered ? ":covered" : ""}${cs.fastForward ? ":ff" : ""}`;
       const label = scriptKey ? `script:${scriptKey.split("|")[0]}` : seqCam ? `pit:${seqCam}` : tvCam && mode === "tv" ? `tv:${tvCam.type}${cs.fastForward ? ":ff" : ""}` : cs.fallback && mode === "tv" ? fallback : mode;
-      const key = `${label}|${scriptKey ? "" : tvCam?.id ?? ""}`;
+      // The same camera with only the fast-forward tag changed (the speed crossed fastForward.enterX) is
+      // no cut on screen: the key leaves the tag out.
+      const key = `${label.replace(/:ff$/, "")}|${scriptKey ? "" : tvCam?.id ?? ""}`;
       if (key !== state.cutKey) {
         state.cutKey = key;
         state.cuts = (state.cuts || 0) + 1;
         state.host.dataset.cuts = String(state.cuts);
         state.host.dataset.shot = label;
+        // Why the trackside director left its last tower (cameras.js frame state.cutWhy), for QA.
+        state.host.dataset.cutWhy = cs.cutWhy ?? "";
+        cs.cutWhy = null;
       }
     }
     // A shot that comes already smoothed (`held`: the helicopter's damped bearing, CAM-C1) is taken as it is.
