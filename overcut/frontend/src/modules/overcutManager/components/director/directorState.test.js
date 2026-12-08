@@ -375,7 +375,7 @@ describe("the restart behind the safety car (CAM-C3, VIEW-13: sequences.scRestar
   });
 });
 
-describe("the start script: startEnd → startHigh (CAM-C3, VIEW-10)", () => {
+describe("the start script: startEnd → rig:highWide (CAM-C3, VIEW-10; no rear shot since 2026-12-08)", () => {
   const bahrain = circuitFor({ name: "Bahrain Grand Prix", circuit: "bahrain" }, 2024);
   const zones = zonesFor(bahrain);
   const OUT = 15.3;
@@ -397,28 +397,25 @@ describe("the start script: startEnd → startHigh (CAM-C3, VIEW-10)", () => {
     return cuts;
   };
 
-  test("the low lights shot from the first light to lights out plus holdShotSec, then the high shot until the leader brakes for T1", () => {
+  test("the head-on from the first light to lights out plus holdShotSec, then a high wide trackside shot of a drawn length, then the TV", () => {
     const cuts = run(5);
     const low = cuts.find((cut) => cut.key === "start:startEnd");
     expect(low.t).toBeCloseTo(10, 6);
-    const high = cuts.find((cut) => cut.key === "start:startHigh");
+    const high = cuts.find((cut) => cut.key === "start:rig:highWide");
     expect(high.t).toBeCloseTo(OUT + broadcast.sequences.start.holdShotSec, 6);
     const after = cuts[cuts.indexOf(high) + 1];
-    const braking = zones.zones.find((zone) => zone.kind === "braking" && zone.fromM > 0);
-    const reach = OUT + (braking.fromM + 1) / speed;
     const shot = broadcast.sequences.start.shots[1];
-    const expected = Math.min(Math.max(reach, high.t + shot.minSec), high.t + shot.maxSec);
-    expect(Math.abs(after.t - expected)).toBeLessThanOrEqual(0.11);
-    expect(after.key).toBe("start:rig:corner");
+    expect(after.t - high.t).toBeGreaterThanOrEqual(shot.minSec - 0.11);
+    expect(after.t - high.t).toBeLessThanOrEqual(shot.maxSec + 0.11);
+    expect(after.key).toBe("tv");
+    expect(cuts.some((cut) => cut.key === "start:startHigh")).toBe(false);
   });
 
-  test("deterministic by seed: the same seed films the same start, another seed other lengths; without zones maxSec ends the high shot", () => {
+  test("deterministic by seed: the same seed films the same start, another seed other lengths", () => {
     expect(run(5)).toEqual(run(5));
     expect(run(5).map((cut) => cut.t)).not.toEqual(run(6).map((cut) => cut.t));
-    const blind = run(5, { withZones: false });
-    const high = blind.find((cut) => cut.key === "start:startHigh");
-    const after = blind[blind.indexOf(high) + 1];
-    expect(after.t - high.t).toBeCloseTo(broadcast.sequences.start.shots[1].maxSec, 6);
+    // Without zones the same cuts (no shot waits for a braking zone any more).
+    expect(run(5, { withZones: false })).toEqual(run(5));
   });
 
   test("untilFires: the hold after lights out and the braking zone", () => {

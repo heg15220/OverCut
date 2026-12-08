@@ -17,7 +17,7 @@ import {
   CAMERA_LABELS, CAMERA_MODES, ONBOARDS, SIGHT_EVERY, buildCameraZones, buildPitRig, buildRig, buildZoneRig, critDampStep, fitRig, frame, frameWidth, framingFor,
   laneBoxOf, lanePoseAt, modeForYear, onboardsFor, pickVariant, pitShot, seedOf, shakeOffset, tvRival, zonesFor,
   heliGeometry, hfovOf, onboardFor, vfovOf, REF_ASPECT, angularShake, carBodyFrame, onboardWobble, roadRoughness,
-  carScreenShare, hasLeftShot, recedeOf, roadAhead, shotRuleFor, shotVerdict, towerAhead, visibleOn,
+  carScreenShare, hasLeftShot, lensBlocked, recedeOf, roadAhead, shotRuleFor, shotVerdict, towerAhead, visibleOn,
 } from "./cameras";
 import { onRacingLine } from "./racingLine";
 import { positionAt, trackDataFor } from "../engine/trackData";
@@ -158,8 +158,26 @@ describe("cameras on a real circuit (RF-3D-03, RF-3D-04)", () => {
       expect(cam.abs).toBe(true);
       expect(cam.y).toBeGreaterThan(125);
     });
+    // 2026-12-08 (fit.minSeenMoving): moving cameras are tried over their stretch too, so none is left.
     const blind = fitRig(rig, circuit, { topNear: () => 98, sight: () => false }, heightAt);
-    expect(blind.map((cam) => cam.type)).toEqual(["cable"]);
+    expect(blind).toEqual([]);
+  });
+
+  it("never puts a lens behind a wall or a fence taller than it (fit.lensClear, 2026-12-08 Albert Park)", () => {
+    const { checkM, marginM } = broadcastData.zonesPolicy.fit.lensClear;
+    // A 3 m catch fence 6 m in front of a 2 m camera, between it and the road 20 m away.
+    const fence = { size: 1, topNear: (x) => (x > 5.5 && x < 6.5 ? 3 : 0) };
+    expect(lensBlocked({ x: 0, y: 2, z: 0 }, { x: 20, y: 0 }, fence)).toBe(true);
+    // Raised above it (by marginM), or the fence beyond checkM: clear.
+    expect(lensBlocked({ x: 0, y: 3 + marginM + 0.01, z: 0 }, { x: 20, y: 0 }, fence)).toBe(false);
+    const far = { size: 1, topNear: (x) => (x > checkM + 1 && x < checkM + 2 ? 3 : 0) };
+    expect(lensBlocked({ x: 0, y: 2, z: 0 }, { x: 40, y: 0 }, far)).toBe(false);
+    // fitRig: a wall 120 m high everywhere but under the cameras' own feet is in front of every lens: none kept.
+    const rig = buildRig(circuit).filter((cam) => !cam.moving && cam.type !== "cable");
+    const open = { topNear: () => 98, floorNear: () => null, sight: () => true, size: 2 };
+    expect(fitRig(rig, circuit, open, heightAt).length).toBeGreaterThan(0);
+    const walled = { ...open, topNear: (x, z, radius = 0) => (radius > 0 ? 98 : 300) };
+    expect(fitRig(rig, circuit, walled, heightAt)).toEqual([]);
   });
 
   it("cut away from a tower that loses the car, to the low chase shot (never the helicopter) if none sees it", () => {
@@ -201,14 +219,14 @@ describe("cameras on a real circuit (RF-3D-03, RF-3D-04)", () => {
     const cam0 = fitRig(buildRig(circuit), circuit, open, heightAt).find((c) => !c.moving && c.type !== "cable" && ((c.to - c.from + 1) % 1) > 0.004);
     const span = (cam0.to - cam0.from + 1) % 1;
     const at = (k) => (cam0.from + span * k) % 1;
-    // A grandstand hides the last 30 % of its stretch from where it stands; nothing else sees.
-    const hidden = Array.from({ length: 31 }, (_, i) => positionAt(circuit, at(0.7 + (0.3 * i) / 30), 0));
+    // A grandstand hides the last 15 % of its stretch from where it stands (fit.minSeen 0.8); nothing else sees.
+    const hidden = Array.from({ length: 31 }, (_, i) => positionAt(circuit, at(0.85 + (0.15 * i) / 30), 0));
     const behind = (b) => hidden.some((p) => Math.hypot(p.x - b.x, p.y - b.z) < 6);
     const field = { topNear: () => 98, floorNear: () => null, sight: (a, b) => Math.hypot(a.x - cam0.x, a.z - cam0.z) < 0.5 && !behind(b) };
     const cam = fitRig(buildRig(circuit), circuit, field, heightAt).find((c) => c.from === cam0.from && c.to === cam0.to && c.type === cam0.type);
     expect(cam.mask).toHaveLength(broadcastData.zonesPolicy.sightMask.samples);
     expect(visibleOn(cam, at(0.2))).toBe(true);
-    expect(visibleOn(cam, at(0.85))).toBe(false);
+    expect(visibleOn(cam, at(0.93))).toBe(false);
     expect(visibleOn(cam, (cam.to + 0.2) % 1)).toBe(true);
     expect(visibleOn({ from: 0, to: 0.1 }, 0.05)).toBe(true);
     const rig = [cam];
@@ -217,7 +235,7 @@ describe("cameras on a real circuit (RF-3D-03, RF-3D-04)", () => {
     frame("tv", focusAt(at(0.2), heightAt(at(0.2))), circuit, rig, state, 0.016, world);
     expect(state.tvCam).toBe(cam);
     // One frame into the hidden part: off air at once, not after two checks SIGHT_EVERY frames apart.
-    frame("tv", focusAt(at(0.85), heightAt(at(0.85))), circuit, rig, state, 0.016, world);
+    frame("tv", focusAt(at(0.93), heightAt(at(0.93))), circuit, rig, state, 0.016, world);
     expect(state.tvCam).not.toBe(cam);
     expect(state.fallback).toBe(true);
   });
@@ -391,6 +409,13 @@ describe("cameras on a real circuit (RF-3D-03, RF-3D-04)", () => {
     // Hidden from the car now (a tree in the way): never picked.
     const blind = pick({ sight: (from) => from.id !== "ahead", approachBonus: 0.25 });
     expect(blind.cam.id).not.toBe("ahead");
+    // minCover (2026-12-08): a wide shot with a big bias but trees half way down the road loses to a tower
+    // that sees the whole road; with no tower over minCover, the best there is.
+    const treed = (from, to) => !(from.id === "high" && to.x > 100);
+    expect(pick({ sight: treed, typeBias: { highWide: 0.6 }, approachBonus: 0 }).cam.id).toBe("high");
+    expect(pick({ sight: treed, typeBias: { highWide: 0.6 }, approachBonus: 0, minCover: 0.75 }).cam.id).not.toBe("high");
+    expect(pick({ sight: () => false, minCover: 0.75 })).toBeNull();
+    expect(pick({ sight: (from, to) => to.x < 100, minCover: 0.75 })).not.toBeNull();
     // Cameras that move with the car and excluded ones are never candidates; nothing in reach: null.
     expect(towerAhead({ rig: [cable], posOf, points, reachM: 300, heading: { x: 1, z: 0 } })).toBeNull();
     expect(towerAhead({ rig: [ahead], posOf, points, reachM: 300, heading: { x: 1, z: 0 }, exclude: new Set([ahead]) })).toBeNull();
@@ -697,7 +722,7 @@ describe("camera zones (F1M24-GAMEPLAY §2.5 camera-zones, CAM-2; RF-3D-03, RF-3
     expect(cameraFor(rig, share, null, { seed: 77 }).id).toBe(shot.cameraId);
   });
 
-  it("places the new camera types: tracking beside the car, the cable and the tracker never fitted to the mesh", () => {
+  it("places the new camera types: tracking beside the car; the cable and the tracker tried over their stretch, raised or dropped (2026-12-08)", () => {
     const rig = buildZoneRig(bahrain);
     const types = new Set(rig.map((cam) => cam.type));
     ["braking", "corner", "straight", "headOn", "passPan", "lateralTrack", "highWide", "grandstand", "cable"].forEach((type) => expect(types.has(type)).toBe(true));
@@ -709,8 +734,13 @@ describe("camera zones (F1M24-GAMEPLAY §2.5 camera-zones, CAM-2; RF-3D-03, RF-3
     const t = broadcastData.rigTemplate.types.find((entry) => entry.type === "lateralTrack");
     expect(shot.pos.y).toBeCloseTo(t.height, 6);
     expect(Math.hypot(shot.pos.x - focus.x, shot.pos.z - focus.z)).toBeCloseTo(Math.hypot(t.dist, t.lagM), 0);
-    const fitted = fitRig(rig, bahrain, { topNear: () => 98, sight: () => false }, () => 100);
-    expect(new Set(fitted.map((cam) => cam.type))).toEqual(new Set(["cable", "lateralTrack"]));
+    // 2026-12-08: blind everywhere, nothing is kept - the moving ones are tried over their stretch now too.
+    expect(fitRig(rig, bahrain, { topNear: () => 98, sight: () => false }, () => 100)).toEqual([]);
+    // Seeing, the tracker is fitted at its template height; hidden below 2 m of rise, raised to the first that sees.
+    const seeing = fitRig(rig, bahrain, { topNear: () => 98, sight: () => true }, () => 100);
+    expect(seeing.find((cam) => cam.id === tracker.id).y).toBeCloseTo(t.height, 6);
+    const low = fitRig(rig, bahrain, { topNear: () => 98, sight: (a) => a.y >= 100 + t.height + 2 }, () => 100);
+    expect(low.find((cam) => cam.id === tracker.id).y).toBeCloseTo(t.height + broadcastData.zonesPolicy.fit.rise.moving.find((r) => r >= 2), 6);
   });
 });
 

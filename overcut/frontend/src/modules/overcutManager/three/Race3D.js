@@ -1319,6 +1319,33 @@ function step(state, props, dt) {
       if (mount?.shake) camera.position.y += shakeOffset(mount.shake, focus.speed || 0, tau ?? state.viewTime, shakeSeed);
       camera.lookAt(cam.look);
     }
+    // Development only (RF-3D-04 QA, docs/manager/TV-DIRECTOR.md §7): with window.__ocTvProbe set, every
+    // probe.every frames on TV the followed car is measured on screen (its length in px) and a ray from the
+    // lens to it is cast against the circuit's mesh; the counts let a browser check say how often the TV
+    // shows a speck or a fence instead of the car.
+    if (typeof window !== "undefined" && window.__ocTvProbe && mode === "tv" && !replayed && state.assetScene) {
+      const probe = window.__ocTvProbe;
+      probe.tick = (probe.tick || 0) + 1;
+      if (probe.tick % (probe.every || 20) === 0) {
+        const target = new THREE.Vector3(focus.x, (focus.y || 0) + 0.6, focus.z);
+        const d = camera.position.distanceTo(target);
+        const hfov = 2 * Math.atan(Math.tan((camera.fov * Math.PI) / 360) * camera.aspect);
+        const px = (5.6 / (2 * Math.max(1, d) * Math.tan(hfov / 2))) * (state.renderer.domElement.clientWidth || 1);
+        const ray = new THREE.Raycaster(camera.position.clone(), target.clone().sub(camera.position).normalize(), 0.5, Math.max(0.5, d - 3));
+        const blocked = ray.intersectObject(state.assetScene, true).length > 0;
+        const shotKey = `${state.host?.dataset.shot || ""}|${state.camState?.tvCam?.id ?? ""}`;
+        probe.frames = (probe.frames || 0) + 1;
+        if (blocked) probe.occluded = (probe.occluded || 0) + 1;
+        // How often the height field (what the director decides with) disagrees with the mesh.
+        if (blocked && state.field && state.field.sight({ x: camera.position.x, y: camera.position.y, z: camera.position.z }, { x: target.x, y: target.y, z: target.z })) probe.fieldMissed = (probe.fieldMissed || 0) + 1;
+        if (state.camState?.fastForward) probe.ffFrames = (probe.ffFrames || 0) + 1;
+        if (px < (probe.minPx || 24)) probe.small = (probe.small || 0) + 1;
+        if (blocked || px < (probe.minPx || 24)) {
+          probe.bad = probe.bad || {};
+          probe.bad[shotKey] = (probe.bad[shotKey] || 0) + 1;
+        }
+      }
+    }
     // The camera on air, for whoever listens (the TV sound, AUD-2).
     if (cameraBus) {
       // A TV shot no tower can take is flown by the helicopter (cameras.js frame).

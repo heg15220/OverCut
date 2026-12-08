@@ -101,3 +101,36 @@ Por debajo del mínimo solo quedan, en la app, las pérdidas de visión (la torr
   pierde al coche tras un obstáculo a los 2–3 s. Mirar la máscara de la torre en todo el tramo que cubrirá.
 - Las repeticiones mantienen sus ángulos de 3 s (`replay.angles`), pensados en tiempo de contenido.
 - Valores `pending`: diseño propio a partir de la petición del usuario; revisar viéndolo en la app.
+
+## 7. Ángulos tapados y la salida (2026-12-08, segunda petición)
+
+Petición: en Albert Park 2013 la TV eligió una cámara a ras de suelo en la hierba, detrás del muro de hormigón y la
+valla, con el coche como un punto al fondo («evita este tipo de ángulo»); y tras el apagado de los semáforos la
+salida cortaba a un plano trasero («ese ángulo es MUY MALO»).
+
+Causas:
+
+1. Las cámaras móviles (seguimiento lateral a 2 m de altura y 16 m de la pista, cable) no se comprobaban nunca:
+   `fitRig` las dejaba pasar y `clear()` las daba por visibles. El seguimiento lateral corre detrás del muro y la
+   valla: era la mitad de los fotogramas tapados a ×1.
+2. `field.sight()` salta los primeros 2 m de la cámara: una valla pegada a una cámara baja no contaba.
+3. `fitRig` aceptaba una torre que viera el coche en el 60 % de su tramo, con 9 muestras.
+4. En avance rápido `towerAhead` muestreaba el camino por delante cada ~250 m (6 puntos), y el coche oculto se
+   toleraba 1 s.
+5. La salida: tras el frontal (`startEnd`) venía `startHigh`, alto desde la línea mirando al pelotón de
+   espaldas mientras se aleja, hasta 12 s, y un corte de 0,8-2 s a `rig:corner`.
+
+Cambios (`broadcast.json zonesPolicy.fit`, `pacing.hiddenHoldSec`, `fastForward.samples`, `sequences.start`):
+
+- Las cámaras móviles se prueban sobre todo su tramo desde donde estarán de verdad (`movingCamAt`), a las alturas
+  `fit.rise.moving` (0, 3, 6 m), y se quedan con la más baja que ve `minSeenMoving` (80 %); si ninguna, fuera del
+  rig. En el aire se comprueban como las fijas.
+- `lensBlocked` (`fit.lensClear`): en los primeros 14 m hacia la pista nada de la malla puede pasar de la altura del
+  objetivo menos 0,4 m; si no, se prueba más alta (`rise.low` hasta 6 m) u otra posición, o se descarta.
+- `minSeen` 0,6 → 0,8 con 17 muestras; `fastForward.samples` 6 → 12; `hiddenHoldSec` 1,0 → 0,5 s.
+- Salida: `startEnd` aguanta la arrancada (hasta el apagado + `holdShotSec`) y después `rig:highWide`: la torre
+  alta y abierta a la que el pelotón se acerca (`rigCamOfType` ya no elige la más cercana aunque quede detrás).
+  `startHigh` y `rig:corner` salen del guion.
+
+Medición: sonda de desarrollo `window.__ocTvProbe` en `Race3D` (cada 20 fotogramas de TV, longitud del coche en
+píxeles y un rayo de la cámara al coche contra la malla del circuito, valla incluida). Ver §8.

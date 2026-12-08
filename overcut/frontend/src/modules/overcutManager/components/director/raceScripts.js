@@ -19,9 +19,10 @@
  * - CAM-C3 (F1M24-CHINA §2.5 VIEW-10, the script): the start is `startFront` (past the line, looking
  *   back down the grid with the gantry in a top corner, as in F1 Manager 24) from the first light until
  *   lights out plus sequences.start.holdShotSec,
- *   then `startHigh` (high and wide from the line) until the leader brakes for the first corner
- *   (`until: "zone:braking"` on three/cameraZones `zones`; its maxSec when the view gives no zones),
- *   then the trackside burst. A held shot (`until`) also ends at its maxSec, if it has one.
+ *   then (since 2026-12-08, user request: no shot of the field from behind after lights out) a high wide
+ *   trackside camera the field drives towards (`rig:highWide`) into the first corner, then the TV.
+ *   `until: "zone:braking"` (three/cameraZones `zones`) is still understood for a script that names it.
+ *   A held shot (`until`) also ends at its maxSec, if it has one.
  * - `start` is the engine's snapshot.start (§1.7, SIM-3: { phase, lights, t }); without it there is
  *   no pre-race and no lights script (the view invents nothing), only the finish.
  * - `events` the race events seen so far (the `finished` events of §1.7: { carId, t, pos }).
