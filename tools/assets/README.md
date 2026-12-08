@@ -37,6 +37,13 @@ lectura y escribe sus salidas nuevas en su subcarpeta de esa caché: HP-3 en `.c
 `.cache/pitlane/`, HP-5 en `.cache/crew/` (cada paquete lo detalla en su sección). La etapa `steering` sigue
 escribiendo en la `.cache/steering` del checkout que la ejecuta.
 
+**Coches sobre el asfalto (RF-3D-03, RF-3D-05).** `node tools/assets/road_profile.mjs` mide en cada GLB de circuito el
+perfil transversal de la calzada (peralte, bombeo) en los puntos del circuito del motor y escribe
+`data/circuits/<splineId>/road-profile.json` + `data/circuits/roadProfiles.js` (carga diferida, solo vista; parámetros en
+`assets.config.json roadProfile`). `node tools/assets/grid_height.mjs [--mode before|remap|after] [--md f]` mide cuánto se
+hunden las ruedas en la malla y dónde queda la parrilla (informe en `docs/manager/validation/circuits/grid-height.md`).
+Ambos leen las mallas de `public/manager-assets` con `road_surface.mjs` (gltf-transform + Meshopt).
+
 **Capturas de la app (HUD-PIT §8.3 regla 5).** `node overcut/frontend/scripts/playwright/hudPit.mjs --package HP-1
 --scenario onboard --year 2024 --team Ferrari --viewport 1920x1080` con la app arrancada (`npm start`, `PORT` por
 agente); usa `playwright-core` de estas `devDependencies` y el Chromium de la caché de Playwright o el Chrome/Edge del

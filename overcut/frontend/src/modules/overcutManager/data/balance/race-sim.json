@@ -13,6 +13,8 @@
     "staggerMetres": 2.6,
     "carToFrontLineM": 2.9,
     "startLineAheadM": 2,
+    "fitSlots": 26,
+    "fitNote": "RF-SIM-10 / RF-3D-03 (docs/manager/validation/circuits/grid-height.md): una parrilla medida en la malla con fit: true (assets.config.json review.grid) cuyas casillas caen fuera del asfalto que conoce el motor (wl/wr menos trackMarginM: la spline va por un lado de la recta de salida) conserva su posición a lo largo (pole, paso, línea de salida) y el escalonado de sus dos columnas, desplazadas a lo ancho lo justo para que las fitSlots primeras casillas queden dentro; si no caben, se reparten entre los dos bordes. fitSlots: la parrilla más larga de las temporadas jugables (26 salidas en los 80 y 90). Medición, no balance.",
     "meshNote": "RF-SIM-10 / RF-3D-03: en un circuito calibrado la parrilla es la pintada en su malla (data/splines.json grid, medida por tools/assets/extract_grid.py: raya delantera de la casilla de la pole, paso entre casillas, lado de la pole y centro de cada columna desde el eje) y gapMetres/poleBackMetres/staggerMetres solo valen para los trazados sin malla. carToFrontLineM: del centro del coche (origen del modelo, entre ejes) a la raya delantera de su casilla: media longitud de un F1 (~5 m) más unos 0,4 m de margen; NV, diseño propio. startLineAheadM: la línea de salida por delante de la raya de la pole cuando la malla no deja medirla; NV. El paso de 8 m entre posiciones consecutivas coincide con lo medido en las mallas (7,7-8,2 m) y con la parrilla escalonada 1-1 del reglamento deportivo de la FIA (de memoria: verificar el artículo)."
   },
   "lapOne": {

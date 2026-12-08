@@ -97,6 +97,8 @@ import { hidesOwnHead } from "./assets/helmetPick";
 import { hasSeasonPack, loadSeasonPack } from "../engine/packs/seasonPacks";
 import { flapStep, targetOf } from "./aeroFlaps";
 import { buildHeightField, loadCircuitAsset } from "./assets/assetCircuit";
+import { axisOffsetOf, carOnRoad, roadSurfaceSampler } from "./assets/roadHeight";
+import { roadProfileLoader } from "../data/circuits/roadProfiles";
 import { createCrowd, proceduralStands, standSources } from "./crowd";
 import { clearCrowd, publishCrowd } from "./crowd/registry";
 import { pruneOldCaches } from "./assets/loader";
@@ -313,6 +315,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     pruneOldCaches();
     const state = {
       heightAt: null,
+      surfaceAt: null,
       field: null,
       renderer, scene, camera, sun, fill, hemi, sky, rain, drops, streakCapacity, sprayLayer, overlay, host, nightDome,
       lightRig: null, envKey: null, envTarget: null, envPending: false, envBaker: createEnvironmentBaker(renderer), flood: null, floodlit: false, shadowSetup,
@@ -485,7 +488,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     let assetScene = null;
     const asset = circuit.splineId ? circuitAssetFor({ splineId: circuit.splineId }) : null;
     if (asset) {
-      loadCircuitAsset(asset, state.renderer)
+      loadCircuitAsset(asset, state.renderer, circuit)
         .then(({ scene, heightAt, spline, stands }) => {
           if (disposed) return null;
           assetScene = own(scene, "circuit");
@@ -506,6 +509,14 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
           // LOOK-C4: its materials get the engine's water through a mask of the road, on the first wet frame.
           state.assetScene = scene;
           state.heightAt = heightAt;
+          // RF-3D-03 / RF-3D-05: the road's cross profile measured on this mesh (tools/assets/road_profile.mjs, one
+          // lazy chunk per circuit): the cars stand on the camber and the crown where they are drawn, not on the
+          // centreline's height. Until it arrives (or without one) they stand on heightAt.
+          roadProfileLoader(circuit.splineId)?.()
+            .then((module) => {
+              if (!disposed) state.surfaceAt = roadSurfaceSampler(module.default || module, circuit);
+            })
+            .catch(() => {});
           state.roadTop = roadTopOf(heightAt);
           state.strayAt = null;
           // VIEW-19: the towers on the mesh's road; in high quality its big standing meshes (stands, bridges,
@@ -555,6 +566,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       state.assetWet = null;
       state.assetScene = null;
       state.heightAt = null;
+      state.surfaceAt = null;
       state.roadTop = 0;
       state.field = null;
       if (state.flood) {
@@ -767,12 +779,12 @@ function step(state, props, dt) {
       entry.lonAcc += (accel - entry.lonAcc) * Math.min(1, smooth(4));
       // Old cars on soft springs lean far more than modern ones.
       const soft = (spec?.era === "front" || spec?.era === "cigar" || spec?.era === "highwing") ? 2.6 : spec?.era === "wedge" ? 1.6 : 1;
-      object.rotation.x = THREE.MathUtils.clamp(-entry.latAcc * 0.0028 * soft, -0.075, 0.075);
+      entry.roll = THREE.MathUtils.clamp(-entry.latAcc * 0.0028 * soft, -0.075, 0.075);
       entry.pitch = THREE.MathUtils.clamp(entry.lonAcc * 0.0016 * soft, -0.045, 0.03);
       // RF-SIM-01 / RF-SIM-02: the step race gives the body motion itself (engine/sim/powertrain.js: weight
       // transfer by era, degrees; + nose down, roll to the outside), the side from the view's own turn.
       if (Number.isFinite(pose.pitch)) entry.pitch = THREE.MathUtils.clamp((-pose.pitch * Math.PI) / 180, -0.06, 0.04);
-      if (Number.isFinite(pose.roll)) object.rotation.x = -Math.sign(entry.latAcc) * Math.min(0.09, (Math.abs(pose.roll) * Math.PI) / 180);
+      if (Number.isFinite(pose.roll)) entry.roll = -Math.sign(entry.latAcc) * Math.min(0.09, (Math.abs(pose.roll) * Math.PI) / 180);
       object.rotation.z = entry.pitch;
       entry.spin += travelled;
       const curvature = speed > 1 ? yawRate / speed : 0;
@@ -794,7 +806,18 @@ function step(state, props, dt) {
       entry.turn = yawRate;
     } else if (!entry.last) entry.yaw = pose.heading;
     entry.last = { x, z };
-    let ground = state.heightAt && Number.isFinite(pose.progress) ? state.heightAt(pose.progress) : 0;
+    // RF-3D-03 / RF-3D-05: on the road, the asphalt under the car where it is drawn (three/assets/roadHeight.js
+    // carOnRoad): its distance from the centreline read off the engine's own centreline, the measured cross profile
+    // there (or the centreline's height without one) and the pitch and roll that put its four wheels on it.
+    let ground = 0;
+    let road = null;
+    if (state.heightAt && Number.isFinite(pose.progress)) {
+      if (pose.inPit) ground = state.heightAt(pose.progress);
+      else {
+        road = carOnRoad(state.surfaceAt || state.heightAt, pose.progress, axisOffsetOf(poseAt(circuit, pose.progress), x, z), length, { acrossM: (spec?.ft ?? 1.6) / 2 });
+        ground = road.y;
+      }
+    }
     // In the pit lane, off the racing line the heights were sampled on, the grid says where the road is.
     if (pose.inPit && state.field) ground = state.field.floorNear(x, z, ground) ?? ground;
     object.position.set(x, ground, z);
@@ -802,11 +825,12 @@ function step(state, props, dt) {
     if (!pose.inPit && !pose.parked && !pose.garage && !pose.onGrid && Number.isFinite(pose.progress)) drawn.push({ id: car.id, x, z, heading: pose.heading, along: (((pose.progress % 1) + 1) % 1) * length, object });
     object.rotation.order = "YXZ";
     object.rotation.y = -entry.yaw;
-    // Up and down the hills of a real circuit the car pitches with the road.
-    if (state.heightAt && Number.isFinite(pose.progress) && !pose.inPit) {
-      const slope = (state.heightAt(pose.progress + 3 / length) - state.heightAt(pose.progress - 3 / length)) / 6;
-      object.rotation.z = (entry.pitch || 0) + Math.atan(slope);
-    }
+    // Up and down the hills of a real circuit the car pitches with the road, and leans with its camber (local +Z is
+    // the right of travel: a road rising to the right turns it by -roll about +X).
+    object.rotation.x = (entry.roll || 0) - (road ? road.roll : 0);
+    if (road) object.rotation.z = (entry.pitch || 0) + road.pitch;
+    // The body's own pitch and roll lean it over its wheels; the tyres keep to the asphalt (three/suspension.js).
+    object.userData.setSuspension?.(entry.pitch || 0, entry.roll || 0);
     // RF-3D-04 / RF-3D-05 (three/steeringRig.js): the rim, its screen and the driver's hands turn with the wheel angle;
     // the arms' IK only for the cars near the camera (driver-figure.json steer.ikMaxDistanceM, RNF-02).
     if (object.userData.setSteer && Number.isFinite(entry.steerWheel)) {
@@ -890,7 +914,8 @@ function step(state, props, dt) {
     }
     const object = state.safetyCar;
     const scShare = Number.isFinite(sc.progress) ? sc.progress : null;
-    const ground = state.heightAt && scShare !== null ? state.heightAt(scShare) : 0;
+    // On the road's cross profile where it is drawn, as the cars (RF-3D-05).
+    const ground = state.heightAt && scShare !== null ? (state.surfaceAt ? state.surfaceAt(scShare, axisOffsetOf(poseAt(circuit, scShare), sc.x, sc.y)) : state.heightAt(scShare)) : 0;
     if (object.visible && state.scLast) object.userData.roll(Math.hypot(sc.x - state.scLast.x, sc.y - state.scLast.y));
     state.scLast = { x: sc.x, y: sc.y };
     object.visible = true;

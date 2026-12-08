@@ -148,6 +148,13 @@
         "startLineAheadM": {
           "$ref": "#/definitions/nonNegative"
         },
+        "fitSlots": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "fitNote": {
+          "type": "string"
+        },
         "meshNote": {
           "type": "string"
         }

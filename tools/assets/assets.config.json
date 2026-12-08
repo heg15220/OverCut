@@ -323,6 +323,13 @@
       }
     }
   },
+  "roadProfile": {
+    "$comment": "Perfil transversal de la calzada medido en la malla GLB (RF-3D-03, RF-3D-05; tools/assets/road_profile.mjs → data/circuits/<splineId>/road-profile.json, solo vista). acrossM: desplazamientos desde el eje (m, + = derecha del sentido de carrera) donde se mide; la trazada con su lateral se queda dentro de wl/wr + el alcance del piano (≤ 10 m). centreWindowM: en el eje, impacto más cercano a la altura de la spline en ± esta ventana. stepWindowM: hacia fuera, impacto más cercano a la altura extrapolada del paso anterior en ± esta ventana (0,8 m en 2 m: hasta un 40 % de pendiente lateral; un muro o un puente quedan fuera). smoothPoints: mediana a lo largo (puntos del motor, ~3 m) que quita picos sueltos. Medición, no balance.",
+    "acrossM": [-10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10],
+    "centreWindowM": 1.5,
+    "stepWindowM": 0.8,
+    "smoothPoints": 5
+  },
   "trackData": {
     "$comment": "Datos de pista de las splines calibradas (docs/manager/SIM-FISICA.md §3.1 y §3.8, WP1; RF-3D-03): racing_line.mjs los usa para la anchura wl/wr, la trazada de curvatura mínima, la curvatura y las marcas del pit lane, y build_assets.py copia 'procedural' a splines.json 'defaults' para los circuitos sin malla. Se pueden ajustar por circuito en circuits[].review.track. Son parámetros geométricos del pipeline, no de balance (RNF-07).",
     "engineStepM": 6,
@@ -354,7 +361,7 @@
       "file": "autodromo_nazionale_monza_circuit_2020_layout.glb",
       "review": {
         "pit": {"side": "right", "startAtEdge": true, "endAtEdge": true, "snapM": 3.0, "keepEndsM": 14.0, "boxFromM": -283, "boxToM": -54, "lane": [[-575, null], [-515.1, -17.8], [-506.1, -18.4], [-495.5, -19.1], [-484.4, -19.5], [-475.9, -19.6], [-464.5, -19.4], [-456.1, -19.1], [-445.2, -18.7], [-434.6, -18.2], [-425.9, -17.7], [-415.6, -16.9], [-404.9, -15.6], [-394.8, -14.7], [-385.1, -15.2], [-375.2, -19.7], [-364.9, -28.5], [-354.8, -35.3], [-344.6, -38.9], [-334.5, -38.7], [-325.4, -35.9], [-314.8, -29.9], [-305.2, -23.9], [-294.5, -19.8], [-285.2, -17.6], [-275.0, -16.2], [-265.2, -15.6], [-255.2, -15.6], [-245.1, -15.6], [-235.1, -15.4], [-225.0, -15.2], [-215.2, -14.8], [-205.3, -14.5], [-195.3, -14.2], [-185.5, -14.0], [-175.7, -13.8], [-165.7, -13.8], [-156.2, -13.8], [-145.6, -14.0], [-135.8, -13.9], [-126.1, -13.9], [-116.0, -14.0], [-106.1, -14.0], [-95.3, -14.0], [-85.9, -13.9], [-75.6, -13.9], [-65.6, -13.9], [-55.9, -13.8], [-46.1, -13.5], [-35.7, -13.0], [-26.2, -12.3], [-16.0, -12.0], [-6.2, -11.9], [4.0, -11.9], [13.8, -11.9], [25.6, -12.2], [35.7, -13.3], [43.7, -14.6], [55.4, -17.3], [65.1, -19.5], [75.4, -20.5], [85.6, -20.5], [95.4, -19.9], [112.6, -17.9], [163, null]], "note": "HUD-PIT HP-4 capa 1 (07/12/2026), revisada a mano: puntos de control (s, d) sacados de la calle automática suavizada en el plano (sigma 12 m, cada 10 m) y ajustados al centro de la cinta (snapM); extremos en el borde de la pista del lado del pit (startAtEdge/endAtEdge) 50 m antes/después de donde la cinta se separa; revisada en .cache/pitlane/real/monza-7.review.png (vista cenital con carril, entrada, salida, boxes y rejilla (s, d)). Entrada a la salida de la Parabolica; boxes delante del edificio de garajes; salida al borde antes de la Variante del Rettifilo. Marco (s, d) del eje del motor con los tramos enderezados (track.json points; la spline alineada serpentea 11-26 m en la recta de meta): con el de la alineada la entrada quedaba a 15 m de la pista del motor y meshPitLane caía al carril procedural."},
-        "grid": {"poleM": 13.4, "slotPitchM": 8.0, "poleColumnM": -14.25, "otherColumnM": -6.25, "startLineM": 16.5, "use": false, "note": "Revisado el 29/11: medido a ojo en el desenrollado a 0,1 m/px (extract_grid.py no lo saca solo). Línea de salida: raya a cuadros, leída a ojo. No se usa: la recta de meta del motor va por el muro de boxes (asfalto unido, wl/wr topados a 6,5 m): las casillas están a -6/-14 m del eje, hasta 11 m fuera; antes hay que medir el ancho real de la recta."},
+        "grid": {"poleM": 13.4, "slotPitchM": 8.0, "poleColumnM": -14.25, "otherColumnM": -6.25, "startLineM": 16.5, "fit": true, "note": "08/12 (grid-height.md): se usa con fit (engine/trackData.js fitColumns): pole, paso y línea de salida de la malla y las dos columnas desplazadas a lo ancho dentro de wl/wr; hasta medir el ancho real de la recta, los coches quedan a un lado de sus casillas pintadas. Revisado el 29/11: medido a ojo en el desenrollado a 0,1 m/px (extract_grid.py no lo saca solo). Línea de salida: raya a cuadros, leída a ojo. No se usa: la recta de meta del motor va por el muro de boxes (asfalto unido, wl/wr topados a 6,5 m): las casillas están a -6/-14 m del eje, hasta 11 m fuera; antes hay que medir el ancho real de la recta."},
         "approved": true,
         "startNear": [
           -142.8,
@@ -513,7 +520,7 @@
       "file": "circuit_gilles_villeneuve_montreal_2019_layout.glb",
       "review": {
         "pit": {"side": "left", "startAtEdge": true, "endAtEdge": true, "snapM": 3.0, "keepEndsM": 14.0, "boxFromM": -447, "boxToM": 108, "lane": [[-520, null], [-459.6, 13.6], [-451.1, 12.3], [-441.2, 11.8], [-431.1, 11.1], [-421.2, 10.9], [-409.5, 10.9], [-401.1, 11.0], [-391.1, 10.9], [-381.0, 10.8], [-369.3, 10.8], [-361.1, 11.0], [-351.1, 11.0], [-341.0, 10.9], [-331.0, 10.8], [-321.1, 10.8], [-311.0, 11.0], [-301.0, 11.5], [-291.2, 12.2], [-279.4, 13.2], [-271.1, 13.8], [-260.7, 13.7], [-251.1, 13.6], [-241.0, 13.6], [-231.0, 13.5], [-221.1, 13.5], [-211.1, 13.5], [-201.1, 13.6], [-191.1, 13.8], [-181.1, 14.0], [-169.3, 14.1], [-159.6, 14.0], [-150.9, 13.2], [-143.7, 15.6], [-128.8, 15.6], [-124.0, 15.6], [-110.8, 14.0], [-100.6, 13.8], [-91.0, 14.7], [-80.0, 16.5], [-74.1, 16.5], [-59.6, 16.1], [-49.9, 14.7], [-40.6, 15.6], [-30.7, 15.4], [-19.5, 14.2], [-9.9, 12.9], [0.1, 12.2], [10.2, 11.9], [20.2, 11.8], [30.2, 11.7], [40.2, 11.7], [50.2, 11.9], [60.3, 12.3], [70.2, 12.4], [80.0, 12.3], [89.8, 12.4], [99.0, 14.1], [110.4, 19.3], [118.2, 22.8], [129.9, 24.2], [140.7, 24.7], [150.1, 25.0], [160.1, 25.4], [170.0, 24.4], [180.1, 21.8], [190.7, 19.1], [200.1, 17.0], [209.7, 16.8], [221.3, 16.3], [271, null]], "note": "HUD-PIT HP-4 capa 1 (07/12/2026), revisada a mano: puntos de control (s, d) sacados de la calle automática suavizada en el plano (sigma 12 m, cada 10 m) y ajustados al centro de la cinta (snapM); extremos en el borde de la pista del lado del pit (startAtEdge/endAtEdge) 50 m antes/después de donde la cinta se separa; revisada en .cache/pitlane/real/montreal-6.review.png (vista cenital con carril, entrada, salida, boxes y rejilla (s, d)). Entrada a la izquierda antes de la chicane final; boxes a lo largo de la recta; salida por dentro de la T1-T2."},
-        "grid": {"poleM": -191.2, "slotPitchM": 8.01, "poleColumnM": 4.55, "otherColumnM": 9.97, "startLineM": -176.2, "use": false, "note": "Revisado el 29/11: extract_grid.py (peine) revisado a ojo en el desenrollado. No se usa: la columna exterior cae hasta 5,8 m fuera del asfalto del motor (wl/wr) en 11 casillas; antes hay que medir el ancho real de la recta."},
+        "grid": {"poleM": -191.2, "slotPitchM": 8.01, "poleColumnM": 4.55, "otherColumnM": 9.97, "startLineM": -176.2, "fit": true, "note": "08/12 (grid-height.md): se usa con fit (engine/trackData.js fitColumns): pole, paso y línea de salida de la malla y las dos columnas desplazadas a lo ancho dentro de wl/wr; hasta medir el ancho real de la recta, los coches quedan a un lado de sus casillas pintadas. Revisado el 29/11: extract_grid.py (peine) revisado a ojo en el desenrollado. No se usa: la columna exterior cae hasta 5,8 m fuera del asfalto del motor (wl/wr) en 11 casillas; antes hay que medir el ancho real de la recta."},
         "startReviewed": true,
         "note": "Método de ciclos (cumple el criterio 7.2). Forma correcta (isla Notre-Dame, horquilla); meta en la recta de boxes tras la chicane final."
       },
@@ -555,7 +562,7 @@
       "file": "circuit_de_monaco.glb",
       "review": {
         "pit": {"side": "right", "startAtEdge": true, "endAtEdge": true, "snapM": 0.5, "keepEndsM": 14.0, "boxFromM": -260, "boxToM": 100, "lane": [[-346, null], [-330, -11], [-310, -12], [-290, -12], [-200, -12], [-100, -12], [0, -12], [100, -12], [140, -12], [175, -11], [195, -9.5], [215, null]], "note": "HUD-PIT HP-4 capa 1 (07/12/2026), revisada a mano: puntos de control (s, d) sacados de la calle automática suavizada en el plano (sigma 12 m, cada 10 m) y ajustados al centro de la cinta (snapM); extremos en el borde de la pista del lado del pit (startAtEdge/endAtEdge) 50 m antes/después de donde la cinta se separa; revisada en .cache/pitlane/real/monaco-6.review.png (vista cenital con carril, entrada, salida, boxes y rejilla (s, d)). Revisada a mano sin la automática (que seguía la carretera de servicio detrás de los garajes, a 45 m de la recta y pegada al tramo de la piscina): calle a 12 m del eje, bajo la cubierta de los garajes (clase ALTO en la rejilla de 0,5 m: sin ajuste, snapM 0,5), de la salida de la Rascasse (-346 m) a la salida de Sainte Dévote (216 m); boxes -260..100 m. Rejilla leída con extract_pitlane.py --dump-grid."},
-        "grid": {"poleM": -23.3, "slotPitchM": 8.09, "poleColumnM": 6.1, "otherColumnM": 0.6, "startLineM": -19.2, "use": false, "note": "Revisado el 29/11: medido a ojo en el desenrollado a 0,1 m/px (extract_grid.py no lo saca solo). Línea de salida: raya gruesa, leída a ojo. Paso ajustado por mínimos cuadrados a 14 casillas irregulares (error ≤ 2 m). No se usa: hasta 2,6 m fuera en 9 casillas (calle estrecha, spline desplazada); antes hay que medir el ancho real de la recta."},
+        "grid": {"poleM": -23.3, "slotPitchM": 8.09, "poleColumnM": 6.1, "otherColumnM": 0.6, "startLineM": -19.2, "fit": true, "note": "08/12 (grid-height.md): se usa con fit (engine/trackData.js fitColumns): pole, paso y línea de salida de la malla y las dos columnas desplazadas a lo ancho dentro de wl/wr; hasta medir el ancho real de la recta, los coches quedan a un lado de sus casillas pintadas. Revisado el 29/11: medido a ojo en el desenrollado a 0,1 m/px (extract_grid.py no lo saca solo). Línea de salida: raya gruesa, leída a ojo. Paso ajustado por mínimos cuadrados a 14 casillas irregulares (error ≤ 2 m). No se usa: hasta 2,6 m fuera en 9 casillas (calle estrecha, spline desplazada); antes hay que medir el ancho real de la recta."},
         "startNear": [
           -345.1,
           192.0
@@ -631,6 +638,7 @@
       "method": "cycle-geo",
       "group": "material",
       "review": {
+        "grid": {"poleM": 0.8, "slotPitchM": 7.97, "poleColumnM": -3.2, "otherColumnM": 3.47, "startLineM": 4.5, "fit": true, "note": "Revisado el 08/12 (grid-height.md): extract_grid.py (peine) y el recorte del desenrollado (grid_crop.py) mirados a ojo; fit por si alguna casilla cae fuera de wl/wr. Línea de salida: raya fina a +4,5 m, leída a ojo."},
         "approved": true,
         "startShiftM": -640,
         "startReviewed": true,
@@ -672,6 +680,7 @@
       "method": "guide",
       "group": "material",
       "review": {
+        "grid": {"poleM": -6.9, "slotPitchM": 8.0, "poleColumnM": -3.15, "otherColumnM": 3.2, "startLineM": -4.3, "fit": true, "note": "Revisado el 08/12 (grid-height.md): extract_grid.py (peine) y el recorte del desenrollado (grid_crop.py) mirados a ojo; fit por si alguna casilla cae fuera de wl/wr. Línea de salida: raya gruesa."},
         "pitProcedural": true,
         "guide": "guides/catalunya-6.json",
         "approved": true,
@@ -786,6 +795,7 @@
       "scale": 1.976,
       "group": "material",
       "review": {
+        "grid": {"poleM": -121.4, "slotPitchM": 7.92, "poleColumnM": 0.35, "otherColumnM": -7.55, "fit": true, "note": "Revisado el 08/12 (grid-height.md): extract_grid.py (peine) y el recorte del desenrollado (grid_crop.py) mirados a ojo; fit por si alguna casilla cae fuera de wl/wr. Sin línea de salida legible: startLineAheadM."},
         "startReviewed": true,
         "approved": true,
         "note": "APROBADA el 07/12, revisada en yas-marina-2.track.png: el modelo venía a escala 0,506 (ajuste del trazado real ae-2009 con --geo-scale); reescalado ×1,976 (`scale`) y con el método auto sale el trazado de 2021-2026 (horquilla de la T5 abierta, sin la chicane de la T11-T14), 5.261 m (-0,4 %), máx 4,0 m (p95 0,6 m) en el 87 %. Meta del boceto en la recta de boxes junto al edificio de garajes, revisada; calle de boxes detectada junto a los garajes (confianza baja). Antes (28/11): no salía la vuelta (malla de 4,2 km a escala reducida)."
@@ -872,6 +882,7 @@
       "method": "cycle",
       "group": "material",
       "review": {
+        "grid": {"poleM": -28.7, "slotPitchM": 8.01, "poleColumnM": -3.85, "otherColumnM": 3.85, "startLineM": -23.6, "fit": true, "note": "Revisado el 08/12 (grid-height.md): extract_grid.py (peine) y el recorte del desenrollado (grid_crop.py) mirados a ojo; fit por si alguna casilla cae fuera de wl/wr. Línea de salida: raya a cuadros."},
         "approved": true,
         "startReviewed": true,
         "note": "APROBADA el 07/12: desviación máx 0,50 m, medida en el 59 % (un punto por debajo del 60 %: muros y aceras del circuito urbano), forma y meta revisadas; la vuelta física rápida se corrige con la carga de Valencia en race-physics.json (0,95: -3,4 % a -2,9 % en 2012). Historia: Revisado el 28/11 en valencia-1.track.png: SidewalkNZ (F1 2010), forma correcta (puerto de Valencia, puente giratorio, recta del muelle), sentido horario. Desviación máx 0,50 m (p95 0,10 m) pero medida solo en el 59 % (muros y aceras de circuito urbano). 5.404 m (-0,3 %). Meta en la recta de boxes (detectada por la calle de boxes), revisada. SIN APROBAR tras los tests (28/11): con esta spline la vuelta física del mejor coche de 2012 sale un 3,4 % por debajo de la pole real (physics.test.js, banda ±3 %); hasta encontrar la causa, el motor sigue con el trazado procedural."
@@ -892,6 +903,7 @@
       "method": "guide",
       "group": "material",
       "review": {
+        "grid": {"poleM": 37.5, "slotPitchM": 7.6, "poleColumnM": -2.3, "otherColumnM": 2.3, "fit": true, "note": "Revisado el 08/12 (grid-height.md): extract_grid.py (peine) y el recorte del desenrollado (grid_crop.py) mirados a ojo; fit por si alguna casilla cae fuera de wl/wr. Sin línea de salida confirmada: startLineAheadM."},
         "startReviewed": true,
         "startShiftM": -1058,
         "guide": "guides/spielberg-3.json",
@@ -1026,7 +1038,7 @@
       "group": "material",
       "review": {
         "pitPending": "HUD-PIT HP-4 capa 1 (07/12/2026): sin revisar, carril procedural. La spline va fuera del asfalto junto a la meta (70 % sobre asfalto): primero revisar la spline.",
-        "grid": {"poleM": -131.2, "slotPitchM": 7.93, "poleColumnM": 4.0, "otherColumnM": 9.2, "startLineM": -130.6, "use": false, "note": "Revisado el 29/11: medido a ojo en el desenrollado a 0,1 m/px (extract_grid.py no lo saca solo). Línea de salida: raya continua, leída a ojo. No se usa: la spline va por el borde izquierdo de la recta (asfalto de 0 a +13 m): hasta 6,8 m fuera en 12 casillas; antes hay que medir el ancho real de la recta."},
+        "grid": {"poleM": -131.2, "slotPitchM": 7.93, "poleColumnM": 4.0, "otherColumnM": 9.2, "startLineM": -130.6, "fit": true, "note": "08/12 (grid-height.md): se usa con fit (engine/trackData.js fitColumns): pole, paso y línea de salida de la malla y las dos columnas desplazadas a lo ancho dentro de wl/wr; hasta medir el ancho real de la recta, los coches quedan a un lado de sus casillas pintadas. Revisado el 29/11: medido a ojo en el desenrollado a 0,1 m/px (extract_grid.py no lo saca solo). Línea de salida: raya continua, leída a ojo. No se usa: la spline va por el borde izquierdo de la recta (asfalto de 0 a +13 m): hasta 6,8 m fuera en 12 casillas; antes hay que medir el ancho real de la recta."},
         "approved": true,
         "startReviewed": true,
         "note": "Revisado el 28/11 en imola-3.track.png: trazado 2020-2025 correcto (Tamburello, Villeneuve, Tosa, Piratella, Acque Minerali, Variante Alta, Rivazza), antihorario. Desviación máx 3,7 m (p95 0,25 m) medida en el 71 % (líneas pintadas; las escapatorias de asfalto de Tamburello y Rivazza desplazan el borde): aprobada a ojo. 4.858 m (-1,0 %). Sin reflejar (ICP 15 m frente a 108 m). Meta en la recta de boxes junto a los garajes (complejo de boxes), revisada. extract_pitlane no encuentra la calle: calle procedural en el motor."

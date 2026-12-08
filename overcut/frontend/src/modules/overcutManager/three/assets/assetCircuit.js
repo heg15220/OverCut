@@ -12,82 +12,19 @@ import * as THREE from "three";
 import { assetUrl } from "./manifest";
 import { fetchCached, loadGltf } from "./loader";
 import { assetStandsFor } from "../crowd/stands";
+import { heightSampler } from "./roadHeight";
 
-/**
- * The spline's heights with the spikes taken out: where the pipeline's ray
- * from above met a gantry, a banner or a roof over the road instead of the
- * asphalt (Bahrain's main straight has 4.5 m bumps every 52 m), a car would
- * jump onto it (Monaco's tunnel roof is 17 samples long). Samples more than
- * 3 m from the running median of the 82 m around them are replaced by that
- * median; then a 30 m running median removes what is left of any short bump
- * and a 14 m running mean softens the joins. A median keeps a real climb as it
- * is, and the vertical curves of a circuit (radius above ~100 m) move by well
- * under the 3 m threshold.
- */
-const runningMedian = (values, window) => {
-  const n = values.length;
-  const half = Math.floor(window / 2);
-  const out = new Float64Array(n);
-  const buffer = new Array(2 * half + 1);
-  for (let i = 0; i < n; i += 1) {
-    for (let k = -half; k <= half; k += 1) buffer[k + half] = values[(i + k + n) % n];
-    buffer.sort((a, b) => a - b);
-    out[i] = buffer[half];
-  }
-  return out;
-};
-
-export const roadHeights = (pts) => {
-  const n = pts.length;
-  const raw = pts.map((p) => p[1]);
-  if (n < 41) return raw;
-  const base = runningMedian(raw, 41);
-  const clean = raw.map((h, i) => (Math.abs(h - base[i]) > 3 ? base[i] : h));
-  const median = runningMedian(clean, 15);
-  const out = new Float64Array(n);
-  for (let i = 0; i < n; i += 1) {
-    let sum = 0;
-    for (let k = -3; k <= 3; k += 1) sum += median[(i + k + n) % n];
-    out[i] = sum / 7;
-  }
-  return out;
-};
-
-/** Height of the road at a distance share of the lap, from the spline's 2 m samples (spikes removed). */
-export const heightSampler = (spline) => {
-  const raw = spline?.points || [];
-  const n = raw.length;
-  if (!n) return () => 0;
-  const heights = roadHeights(raw);
-  const pts = raw.map((p, i) => [p[0], heights[i], p[2]]);
-  const s = new Float64Array(n + 1);
-  for (let i = 1; i <= n; i += 1) {
-    const a = pts[i - 1];
-    const b = pts[i % n];
-    s[i] = s[i - 1] + Math.hypot(b[0] - a[0], b[2] - a[2]);
-  }
-  const total = s[n];
-  return (share) => {
-    const target = ((((share % 1) + 1) % 1) * total);
-    let lo = 0;
-    let hi = n;
-    while (lo < hi - 1) {
-      const mid = (lo + hi) >> 1;
-      if (s[mid] <= target) lo = mid;
-      else hi = mid;
-    }
-    const k = (target - s[lo]) / (s[lo + 1] - s[lo] || 1);
-    return pts[lo][1] + (pts[(lo + 1) % n][1] - pts[lo][1]) * k;
-  };
-};
+export { heightSampler, roadHeights } from "./roadHeight";
 
 /**
  * Resolves to { scene, heightAt, spline, asset, stands }; rejects if either file is missing. `stands` (crowds,
  * RF-3D-04): the grandstands measured on this very mesh by tools/assets/blender/extract_stands.py
  * (data/crowd-stands.json, three/crowd/stands.js descriptors in the same glTF coordinates), [] when none were
- * detected - the view then puts procedural stands on its road (three/crowd proceduralStands).
+ * detected - the view then puts procedural stands on its road (three/crowd proceduralStands). `circuit` (the
+ * engine's lap the cars run on, RF-3D-03): heightAt then takes the engine's shares of the lap (roadHeight.js
+ * heightSampler), as every caller of the race view passes them.
  */
-export const loadCircuitAsset = async (asset, renderer) => {
+export const loadCircuitAsset = async (asset, renderer, circuit = null) => {
   const [gltf, buffer, stands] = await Promise.all([loadGltf(asset.file, renderer), fetchCached(assetUrl(asset.spline)), assetStandsFor(asset.splineId).catch(() => [])]);
   const spline = JSON.parse(new TextDecoder().decode(buffer));
   const scene = gltf.scene.clone(true);
@@ -95,7 +32,7 @@ export const loadCircuitAsset = async (asset, renderer) => {
     if (node.isMesh) node.receiveShadow = true;
   });
   scene.name = "asset-circuit";
-  return { scene, heightAt: heightSampler(spline), spline, asset, stands: stands || [] };
+  return { scene, heightAt: heightSampler(spline, circuit), spline, asset, stands: stands || [] };
 };
 
 const EMPTY = -1e9;
