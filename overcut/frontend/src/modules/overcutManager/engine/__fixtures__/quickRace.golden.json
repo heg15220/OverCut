@@ -692,14 +692,14 @@
   ]
  },
  "1988:g1": {
-  "sha256": "c60196f8cbe86ce3067c40f172ed999013a2e31d47742c5c43abca514921c009",
+  "sha256": "9dba630e765a741cfa42316cf73e6332b6cca6eb6366065e732fd00f3f0b77a2",
   "types": [
    "call",
    "contact",
    "dnf",
    "flag",
    "investigation",
-   "lead",
+   "issue",
    "mistake",
    "no-action",
    "pass",
@@ -709,176 +709,148 @@
   ],
   "rows": [
    [
-    "gerhard-berger",
+    "ayrton-senna",
     "finished",
     0,
     1,
     0
    ],
    [
-    "michele-alboreto",
+    "nelson-piquet",
     "finished",
-    4.555666035924332,
+    72.52693876892499,
     1,
     0
    ],
    [
     "ivan-capelli",
     "finished",
-    56.836353189125475,
-    2,
-    0
-   ],
-   [
-    "alessandro-nannini",
-    "finished",
-    58.10593717134361,
+    133.60259066832168,
     1,
     0
    ],
    [
     "alain-prost",
     "finished",
-    67.6061968331478,
-    1,
-    0
-   ],
-   [
-    "thierry-boutsen",
-    "finished",
-    75.65694799195444,
+    142.0428191658657,
     1,
     0
    ],
    [
     "satoru-nakajima",
     "finished",
-    77.50675223458347,
+    172.71654910372217,
+    1,
+    0
+   ],
+   [
+    "alessandro-nannini",
+    "finished",
+    178.3377754492658,
+    1,
+    0
+   ],
+   [
+    "jonathan-palmer",
+    "finished",
+    194.06558279716592,
+    1,
+    0
+   ],
+   [
+    "thierry-boutsen",
+    "finished",
+    195.2588729289837,
     1,
     0
    ],
    [
     "alex-caffi",
     "finished",
-    109.9054580994889,
-    1,
-    0
-   ],
-   [
-    "riccardo-patrese",
-    "finished",
-    112.0318175009952,
-    1,
-    0
-   ],
-   [
-    "rene-arnoux",
-    "finished",
-    122.48372483536241,
+    229.441685760803,
     1,
     0
    ],
    [
     "andrea-de-cesaris",
     "finished",
-    122.98825543837211,
+    240.94270614749803,
     1,
     0
    ],
    [
-    "eddie-cheever",
+    "philippe-alliot",
     "finished",
-    132.55723462931837,
+    247.08857070890645,
     1,
     0
    ],
    [
-    "piercarlo-ghinzani",
+    "rene-arnoux",
     "finished",
-    133.37743589123056,
+    250.79958790798446,
     1,
     0
    ],
    [
-    "luis-perez-sala",
+    "nigel-mansell",
     "finished",
-    180.4387903346551,
+    258.16133060054926,
     1,
     0
    ],
    [
     "philippe-streiff",
     "finished",
-    187.06492646102106,
+    276.7120037224131,
     1,
     0
    ],
    [
     "mauricio-gugelmin",
     "finished",
-    209.747132216482,
+    279.9263588647018,
+    1,
+    0
+   ],
+   [
+    "riccardo-patrese",
+    "finished",
+    294.3808796007843,
+    1,
+    0
+   ],
+   [
+    "oscar-larrauri",
+    "finished",
+    299.46490656713286,
     1,
     0
    ],
    [
     "nicola-larini",
     "finished",
-    264.0548812233301,
+    355.15262103654277,
     1,
     0
    ],
    [
-    "ayrton-senna",
+    "eddie-cheever",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "derek-warwick",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "gerhard-berger",
     "accident",
-    null,
-    1,
-    0
-   ],
-   [
-    "philippe-alliot",
-    "accident",
-    null,
-    1,
-    0
-   ],
-   [
-    "nelson-piquet",
-    "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "stefan-johansson",
-    "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "adrian-campos",
-    "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "nigel-mansell",
-    "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "stefano-modena",
-    "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "oscar-larrauri",
-    "mechanical",
     null,
     1,
     0
@@ -887,18 +859,39 @@
     "julian-bailey",
     "mechanical",
     null,
-    0,
+    2,
     0
    ],
    [
-    "derek-warwick",
+    "luis-perez-sala",
     "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "michele-alboreto",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "adrian-campos",
+    "accident",
+    null,
+    1,
+    0
+   ],
+   [
+    "stefan-johansson",
+    "collision",
     null,
     0,
     0
    ],
    [
-    "jonathan-palmer",
+    "piercarlo-ghinzani",
     "mechanical",
     null,
     0,
@@ -906,6 +899,13 @@
    ],
    [
     "gabriele-tarquini",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "stefano-modena",
     "mechanical",
     null,
     0,
@@ -928,18 +928,16 @@
   ]
  },
  "1988:g2": {
-  "sha256": "f09edbdfbc962791e3068a66d301de231b8ecc96592668e24d8c13744e58fc5f",
+  "sha256": "effa3253912e52e9ed965128f312f913e7ddbfda4165beebdd6e9964f16a5930",
   "types": [
    "contact",
    "control",
    "dnf",
    "fastest",
    "flag",
-   "investigation",
    "issue",
    "lead",
    "mistake",
-   "no-action",
    "pass",
    "pit",
    "swap",
@@ -954,162 +952,155 @@
     0
    ],
    [
-    "nelson-piquet",
-    "finished",
-    25.668821738760016,
-    0,
-    0
-   ],
-   [
     "alain-prost",
     "finished",
-    33.17244808774376,
+    34.33458153953052,
     0,
     0
    ],
    [
     "michele-alboreto",
     "finished",
-    50.91718061393203,
+    60.00313631648987,
     0,
     0
    ],
    [
     "alessandro-nannini",
     "finished",
-    51.92619045774245,
-    0,
-    0
-   ],
-   [
-    "jonathan-palmer",
-    "finished",
-    54.23646773755354,
+    62.66464536322928,
     0,
     0
    ],
    [
     "stefano-modena",
     "finished",
-    56.52739711358754,
-    0,
-    0
-   ],
-   [
-    "luis-perez-sala",
-    "finished",
-    65.39392117356874,
-    0,
-    0
-   ],
-   [
-    "yannick-dalmas",
-    "finished",
-    77.87904092433382,
-    0,
-    0
-   ],
-   [
-    "thierry-boutsen",
-    "finished",
-    83.33625702857626,
-    0,
-    0
-   ],
-   [
-    "ivan-capelli",
-    "finished",
-    106.44006035548045,
-    0,
-    0
-   ],
-   [
-    "nigel-mansell",
-    "finished",
-    107.9012381855382,
-    0,
-    0
-   ],
-   [
-    "piercarlo-ghinzani",
-    "finished",
-    108.98121195477142,
-    0,
-    0
-   ],
-   [
-    "mauricio-gugelmin",
-    "finished",
-    118.65862256904529,
-    0,
-    0
-   ],
-   [
-    "rene-arnoux",
-    "finished",
-    129.08677387655734,
+    77.49843220696948,
     0,
     0
    ],
    [
     "gerhard-berger",
     "finished",
-    144.92977844562756,
+    77.68410914810556,
     0,
     0
    ],
    [
-    "stefan-johansson",
+    "jonathan-palmer",
     "finished",
-    146.65989982564042,
+    78.48008373497305,
     0,
     0
    ],
    [
-    "nicola-larini",
+    "yannick-dalmas",
     "finished",
-    151.81594377279725,
+    78.79349587275283,
+    0,
+    0
+   ],
+   [
+    "luis-perez-sala",
+    "finished",
+    79.06405584748154,
+    0,
+    0
+   ],
+   [
+    "alex-caffi",
+    "finished",
+    80.41409526711232,
+    0,
+    0
+   ],
+   [
+    "nigel-mansell",
+    "finished",
+    106.8810490286287,
+    0,
+    0
+   ],
+   [
+    "ivan-capelli",
+    "finished",
+    109.14125941508883,
+    0,
+    0
+   ],
+   [
+    "piercarlo-ghinzani",
+    "finished",
+    109.67102517546664,
+    0,
+    0
+   ],
+   [
+    "mauricio-gugelmin",
+    "finished",
+    121.18589467885249,
+    0,
+    0
+   ],
+   [
+    "thierry-boutsen",
+    "finished",
+    130.02470167128558,
+    0,
+    0
+   ],
+   [
+    "rene-arnoux",
+    "finished",
+    132.7253848201317,
     0,
     0
    ],
    [
     "eddie-cheever",
     "finished",
-    155.16771838924706,
+    157.8515948143131,
+    0,
+    0
+   ],
+   [
+    "nicola-larini",
+    "finished",
+    158.4213812927992,
     0,
     0
    ],
    [
     "oscar-larrauri",
     "finished",
-    160.6109807457915,
+    158.46931136029707,
     0,
     0
    ],
    [
     "adrian-campos",
     "finished",
-    208.5868285915676,
+    209.0880116011731,
     0,
     0
    ],
    [
     "gabriele-tarquini",
     "finished",
-    220.7594444124352,
+    218.12201441440175,
     0,
     0
    ],
    [
     "bernd-schneider",
     "finished",
-    250.41868022884137,
+    257.6093129024948,
     1,
     0
    ],
    [
-    "alex-caffi",
-    "accident",
+    "andrea-de-cesaris",
+    "mechanical",
     null,
     0,
     0
@@ -1122,15 +1113,22 @@
     0
    ],
    [
-    "andrea-de-cesaris",
+    "stefan-johansson",
     "mechanical",
     null,
     0,
     0
    ],
    [
+    "nelson-piquet",
+    "accident",
+    null,
+    0,
+    0
+   ],
+   [
     "derek-warwick",
-    "mechanical",
+    "accident",
     null,
     0,
     0
@@ -1166,12 +1164,13 @@
   ]
  },
  "1988:orders": {
-  "sha256": "8867001efcc6c56c3b6ff96753791f67eaf3edf52aff9e6989493cb6a5a0551f",
+  "sha256": "cec8b3f86fcf580c9f13dc69771a87bb16f8a566fee14e2b4497e228f0d598ca",
   "types": [
    "call",
    "contact",
    "control",
    "dnf",
+   "fastest",
    "flag",
    "issue",
    "lead",
@@ -1179,173 +1178,123 @@
    "pass",
    "pit",
    "puncture",
-   "swap",
    "yellow"
   ],
   "rows": [
    [
-    "gerhard-berger",
+    "mauricio-gugelmin",
     "finished",
     0,
     1,
     0
    ],
    [
-    "thierry-boutsen",
+    "stefano-modena",
     "finished",
-    18.307762646998526,
+    14.504979091065252,
     1,
     0
    ],
    [
     "luis-perez-sala",
     "finished",
-    99.16019465716363,
-    1,
-    0
-   ],
-   [
-    "michele-alboreto",
-    "finished",
-    117.27863894494021,
-    2,
-    0
-   ],
-   [
-    "stefano-modena",
-    "finished",
-    152.81859122869628,
-    1,
-    0
-   ],
-   [
-    "jonathan-palmer",
-    "finished",
-    163.99014089569027,
+    20.475053939204372,
     1,
     0
    ],
    [
     "alex-caffi",
     "finished",
-    205.84990991886298,
-    1,
-    0
-   ],
-   [
-    "ivan-capelli",
-    "finished",
-    210.04206011576935,
-    1,
-    0
-   ],
-   [
-    "derek-warwick",
-    "finished",
-    236.05655148184542,
-    1,
-    0
-   ],
-   [
-    "andrea-de-cesaris",
-    "finished",
-    236.5448711814979,
-    1,
-    0
-   ],
-   [
-    "gabriele-tarquini",
-    "finished",
-    259.5004818957841,
-    1,
-    0
-   ],
-   [
-    "riccardo-patrese",
-    "finished",
-    279.94891688079315,
+    56.89846342669898,
     1,
     0
    ],
    [
     "julian-bailey",
     "finished",
-    280.5135062636873,
+    125.48310758325351,
     1,
     0
    ],
    [
-    "oscar-larrauri",
+    "satoru-nakajima",
     "finished",
-    282.6553008677274,
+    132.52489209654777,
     1,
     0
    ],
    [
-    "rene-arnoux",
+    "riccardo-patrese",
     "finished",
-    283.54699346609686,
-    1,
-    0
-   ],
-   [
-    "bernd-schneider",
-    "finished",
-    306.15105121905253,
+    152.51194971734458,
     1,
     0
    ],
    [
     "philippe-streiff",
     "finished",
-    326.40462014103196,
+    191.34363439707977,
+    1,
+    0
+   ],
+   [
+    "nicola-larini",
+    "finished",
+    205.7306993066195,
+    1,
+    0
+   ],
+   [
+    "oscar-larrauri",
+    "finished",
+    208.6463621990306,
+    1,
+    0
+   ],
+   [
+    "piercarlo-ghinzani",
+    "finished",
+    218.0720571618931,
     1,
     0
    ],
    [
     "stefan-johansson",
     "finished",
-    358.23088976277813,
-    1,
-    0
-   ],
-   [
-    "mauricio-gugelmin",
-    "accident",
-    null,
-    1,
-    0
-   ],
-   [
-    "yannick-dalmas",
-    "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "alain-prost",
-    "fuel",
-    null,
+    246.13311973489363,
     1,
     0
    ],
    [
     "ayrton-senna",
-    "mechanical",
+    "fuel",
     null,
     2,
     0
    ],
    [
-    "satoru-nakajima",
+    "derek-warwick",
     "mechanical",
     null,
     1,
     0
    ],
    [
-    "piercarlo-ghinzani",
+    "gabriele-tarquini",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "andrea-de-cesaris",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "bernd-schneider",
     "mechanical",
     null,
     1,
@@ -1355,12 +1304,68 @@
     "nigel-mansell",
     "mechanical",
     null,
+    1,
+    0
+   ],
+   [
+    "ivan-capelli",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "eddie-cheever",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "gerhard-berger",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "rene-arnoux",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "philippe-alliot",
+    "mechanical",
+    null,
     0,
     0
    ],
    [
-    "nicola-larini",
+    "michele-alboreto",
     "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "yannick-dalmas",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "thierry-boutsen",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "alain-prost",
+    "collision",
     null,
     0,
     0
@@ -1373,14 +1378,7 @@
     0
    ],
    [
-    "philippe-alliot",
-    "mechanical",
-    null,
-    0,
-    0
-   ],
-   [
-    "eddie-cheever",
+    "jonathan-palmer",
     "mechanical",
     null,
     0,
@@ -1403,7 +1401,7 @@
   ]
  },
  "1988:hot": {
-  "sha256": "36cabde8652afce7a8cd363d470a922bd06c3c3fd4fae42051d0ec234208c3df",
+  "sha256": "14ada79817743b1a1e0fd6a3e4d4991a7f1215939aef4cd0af39602cac1bc9f2",
   "types": [
    "contact",
    "control",
@@ -1412,6 +1410,7 @@
    "fastest",
    "flag",
    "investigation",
+   "issue",
    "lead",
    "mistake",
    "no-action",
@@ -1425,169 +1424,169 @@
   ],
   "rows": [
    [
-    "nigel-mansell",
-    "finished",
-    0,
-    1,
-    0
-   ],
-   [
-    "nelson-piquet",
-    "finished",
-    12.765725366344668,
-    1,
-    0
-   ],
-   [
     "stefano-modena",
     "finished",
-    13.116186260284849,
+    0,
     1,
     0
    ],
    [
     "michele-alboreto",
     "finished",
-    15.21280912113616,
+    18.233219681173978,
+    1,
+    0
+   ],
+   [
+    "nelson-piquet",
+    "finished",
+    40.71746268939296,
     1,
     0
    ],
    [
     "gerhard-berger",
     "finished",
-    48.85918461887104,
+    49.06467252908533,
     1,
+    0
+   ],
+   [
+    "mauricio-gugelmin",
+    "finished",
+    94.80334991696782,
+    1,
+    0
+   ],
+   [
+    "philippe-streiff",
+    "finished",
+    101.47902881268965,
+    1,
+    0
+   ],
+   [
+    "alessandro-nannini",
+    "finished",
+    108.54752709702097,
+    1,
+    60
+   ],
+   [
+    "ivan-capelli",
+    "finished",
+    108.59994972989716,
+    2,
     0
    ],
    [
     "andrea-de-cesaris",
     "finished",
-    75.96133915457267,
+    109.32392186672132,
     1,
     60
    ],
    [
-    "philippe-streiff",
+    "luis-perez-sala",
     "finished",
-    92.5939800092774,
+    133.42569530675792,
     1,
     0
    ],
    [
-    "gabriele-tarquini",
+    "yannick-dalmas",
     "finished",
-    148.2685722710603,
+    166.52285326754645,
     1,
     0
    ],
    [
     "oscar-larrauri",
     "finished",
-    155.69458510494405,
+    166.96765863910696,
     1,
     0
-   ],
-   [
-    "piercarlo-ghinzani",
-    "finished",
-    171.17370476006,
-    1,
-    0
-   ],
-   [
-    "eddie-cheever",
-    "finished",
-    175.45167530443905,
-    1,
-    0
-   ],
-   [
-    "riccardo-patrese",
-    "finished",
-    197.78568839386116,
-    1,
-    60
    ],
    [
     "rene-arnoux",
     "finished",
-    206.98423421306325,
+    198.25578014332223,
     1,
     60
    ],
    [
     "satoru-nakajima",
     "finished",
-    218.25777376215137,
+    261.55356941946593,
     2,
     0
    ],
    [
-    "ayrton-senna",
-    "finished",
-    256.9036776338871,
-    0,
-    60
-   ],
-   [
     "philippe-alliot",
     "finished",
-    314.2705131368657,
+    284.45193667714375,
     1,
     60
    ],
    [
-    "alain-prost",
-    "finished",
-    355.54151276673474,
-    0,
-    0
-   ],
-   [
-    "alessandro-nannini",
+    "bernd-schneider",
     "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "yannick-dalmas",
-    "accident",
     null,
     1,
     0
    ],
    [
     "stefan-johansson",
-    "collision",
+    "mechanical",
     null,
     1,
     0
    ],
    [
-    "mauricio-gugelmin",
+    "piercarlo-ghinzani",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "gabriele-tarquini",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "alain-prost",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "riccardo-patrese",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "nigel-mansell",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "ayrton-senna",
     "accident",
     null,
-    1,
-    0
-   ],
-   [
-    "ivan-capelli",
-    "mechanical",
-    null,
     0,
     0
    ],
    [
-    "bernd-schneider",
-    "mechanical",
-    null,
-    0,
-    0
-   ],
-   [
-    "luis-perez-sala",
-    "mechanical",
+    "eddie-cheever",
+    "accident",
     null,
     0,
     0
@@ -1816,10 +1815,11 @@
   ]
  },
  "1994:g2": {
-  "sha256": "e6c04ad3dd693d43b9456167b151ecdad19648bb9239829a6a21765b6501c1a2",
+  "sha256": "db096b9d9617502f2a2b061e39b7b7391ba206bf762924c8961f86d08e0fa488",
   "types": [
    "contact",
    "dnf",
+   "fastest",
    "flag",
    "investigation",
    "issue",
@@ -1829,14 +1829,12 @@
    "penalty",
    "penalty-served",
    "pit",
-   "sc",
-   "sc-in",
    "swap",
    "yellow"
   ],
   "rows": [
    [
-    "michael-schumacher",
+    "david-coulthard",
     "finished",
     0,
     1,
@@ -1845,138 +1843,138 @@
    [
     "jacques-villeneuve",
     "finished",
-    0.2850775516462818,
+    20.935926915210075,
     1,
     0
    ],
    [
     "eddie-irvine",
     "finished",
-    10.571026666024409,
+    31.393104663505255,
+    1,
+    0
+   ],
+   [
+    "mika-hakkinen",
+    "finished",
+    40.03185336547722,
     1,
     0
    ],
    [
     "heinz-harald-frentzen",
     "finished",
-    22.292799604256288,
+    46.461505397547626,
     1,
     0
    ],
    [
     "ralf-schumacher",
     "finished",
-    30.262544073299978,
-    1,
-    0
-   ],
-   [
-    "johnny-herbert",
-    "finished",
-    123.97617360705681,
+    55.499940994329336,
     1,
     0
    ],
    [
     "jean-alesi",
     "finished",
-    125.20082305686537,
+    108.44498481194478,
     1,
     0
    ],
    [
     "giancarlo-fisichella",
     "finished",
-    125.37607311367992,
+    111.97864772240882,
     1,
     0
    ],
    [
-    "alexander-wurz",
+    "pedro-diniz",
     "finished",
-    127.09095026159684,
-    2,
+    117.92988762916957,
+    1,
+    0
+   ],
+   [
+    "johnny-herbert",
+    "finished",
+    131.73112515133926,
+    1,
     0
    ],
    [
     "rubens-barrichello",
     "finished",
-    129.34435365038826,
+    147.9639750775259,
+    1,
+    0
+   ],
+   [
+    "jarno-trulli",
+    "finished",
+    160.41381678301332,
     1,
     0
    ],
    [
     "toranosuke-takagi",
     "finished",
-    134.15677302387758,
+    167.3236818619789,
+    1,
+    0
+   ],
+   [
+    "jan-magnussen",
+    "finished",
+    186.05979549453878,
     1,
     0
    ],
    [
     "olivier-panis",
     "finished",
-    201.52047387583934,
+    216.79390281009364,
     1,
     0
    ],
    [
     "esteban-tuero",
     "finished",
-    216.21159498174438,
+    250.63745501033372,
     1,
     0
    ],
    [
-    "david-coulthard",
-    "accident",
-    null,
-    1,
-    0
-   ],
-   [
-    "mika-hakkinen",
-    "collision",
-    null,
-    1,
-    0
-   ],
-   [
-    "jarno-trulli",
+    "michael-schumacher",
     "mechanical",
     null,
     1,
     0
    ],
    [
-    "shinji-nakano",
+    "alexander-wurz",
     "accident",
     null,
-    1,
-    0
-   ],
-   [
-    "pedro-diniz",
-    "accident",
-    null,
-    1,
-    0
-   ],
-   [
-    "jan-magnussen",
-    "mechanical",
-    null,
-    0,
+    2,
     0
    ],
    [
     "mika-salo",
     "mechanical",
     null,
-    0,
+    1,
     0
    ],
    [
     "damon-hill",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "shinji-nakano",
     "mechanical",
     null,
     0,
@@ -2978,7 +2976,7 @@
   ]
  },
  "2008:g1": {
-  "sha256": "5e559d281c35e6a1cdcede8b05d8c4a870f142e2592e4a7761d7d88bc1610285",
+  "sha256": "6eb7d8d316319b12b751e610c1dc69692a5fbfeffeb7c05dcf1f32dc1f449522",
   "types": [
    "contact",
    "dnf",
@@ -2999,141 +2997,141 @@
     0
    ],
    [
-    "lewis-hamilton",
+    "sebastian-vettel",
     "finished",
-    39.771355179996135,
+    15.982995725661567,
     2,
     0
    ],
    [
-    "sebastian-vettel",
+    "lewis-hamilton",
     "finished",
-    55.056678648769775,
+    42.43548869531696,
     2,
     0
    ],
    [
     "mark-webber",
     "finished",
-    64.96649712937324,
-    2,
-    0
-   ],
-   [
-    "fernando-alonso",
-    "finished",
-    92.25116832066942,
+    45.72601653694073,
     2,
     0
    ],
    [
     "nico-rosberg",
     "finished",
-    93.97759812021923,
-    2,
-    0
-   ],
-   [
-    "jarno-trulli",
-    "finished",
-    99.29240647059851,
-    2,
-    0
-   ],
-   [
-    "kimi-raikkonen",
-    "finished",
-    101.78710434347886,
+    67.12023902641522,
     2,
     0
    ],
    [
     "robert-kubica",
     "finished",
-    105.09689489573793,
+    99.92704985532782,
     2,
     0
    ],
    [
-    "timo-glock",
+    "kimi-raikkonen",
     "finished",
-    111.43323013855752,
+    111.97915087214824,
     2,
     0
    ],
    [
     "nick-heidfeld",
     "finished",
-    130.2922061985555,
+    121.96612511360036,
     2,
     0
    ],
    [
-    "sebastien-bourdais",
+    "timo-glock",
     "finished",
-    134.43576770312484,
+    151.58822383936513,
     2,
     0
    ],
    [
-    "david-coulthard",
+    "fernando-alonso",
     "finished",
-    141.8206164856265,
-    2,
-    0
-   ],
-   [
-    "rubens-barrichello",
-    "finished",
-    166.28846543026157,
-    2,
-    0
-   ],
-   [
-    "jenson-button",
-    "finished",
-    167.04242953228277,
+    153.76436432638002,
     2,
     0
    ],
    [
     "nelson-piquet-jr",
     "finished",
-    168.27189678973446,
+    154.1100642823685,
+    2,
+    0
+   ],
+   [
+    "david-coulthard",
+    "finished",
+    157.96038942907944,
+    2,
+    0
+   ],
+   [
+    "rubens-barrichello",
+    "finished",
+    185.2497877799542,
+    2,
+    0
+   ],
+   [
+    "jenson-button",
+    "finished",
+    188.1500037022979,
     2,
     0
    ],
    [
     "kazuki-nakajima",
     "finished",
-    168.72009949349376,
+    189.08564268494138,
     2,
+    0
+   ],
+   [
+    "giancarlo-fisichella",
+    "finished",
+    236.57712691588767,
+    3,
     0
    ],
    [
     "adrian-sutil",
     "finished",
-    206.78916350620784,
+    237.09090418698725,
     2,
     0
    ],
    [
     "takuma-sato",
     "finished",
-    236.304554224228,
+    259.7341409811488,
     2,
     0
    ],
    [
     "anthony-davidson",
     "finished",
-    250.21910178212147,
+    277.1743047191994,
     2,
     0
    ],
    [
-    "giancarlo-fisichella",
-    "mechanical",
+    "sebastien-bourdais",
+    "accident",
+    null,
+    2,
+    0
+   ],
+   [
+    "jarno-trulli",
+    "accident",
     null,
     2,
     0
@@ -3148,145 +3146,160 @@
   ]
  },
  "2008:g2": {
-  "sha256": "54b89bfcd360914fe8a842e52690d435e7ada4dddf91bcc07db2188f55d21318",
+  "sha256": "05b2be18979900d0210cd0619b61551afcb73ab851f78a03a4ed01ce03eee859",
   "types": [
    "contact",
    "dnf",
+   "fastest",
    "flag",
+   "investigation",
+   "issue",
+   "lead",
    "mistake",
    "pass",
+   "penalty",
+   "penalty-applied",
    "pit",
+   "sc",
+   "sc-in",
    "yellow"
   ],
   "rows": [
    [
-    "kimi-raikkonen",
+    "felipe-massa",
     "finished",
     0,
     2,
     0
    ],
    [
-    "felipe-massa",
+    "rubens-barrichello",
     "finished",
-    5.20680552586964,
+    16.065264295395536,
     2,
     0
    ],
    [
-    "lewis-hamilton",
+    "fernando-alonso",
     "finished",
-    5.704606126305407,
+    17.658124780878097,
     2,
-    0
-   ],
-   [
-    "timo-glock",
-    "finished",
-    36.06529429089369,
-    2,
-    0
+    20
    ],
    [
     "robert-kubica",
     "finished",
-    39.49513418972856,
-    2,
-    0
-   ],
-   [
-    "heikki-kovalainen",
-    "finished",
-    58.091933097615765,
+    70.82685505955487,
     2,
     0
    ],
    [
     "sebastian-vettel",
     "finished",
-    64.86934890430075,
-    2,
-    0
-   ],
-   [
-    "sebastien-bourdais",
-    "finished",
-    75.03232710829525,
-    2,
-    0
-   ],
-   [
-    "nick-heidfeld",
-    "finished",
-    85.2430432040801,
-    2,
-    0
-   ],
-   [
-    "kazuki-nakajima",
-    "finished",
-    106.10074744492795,
+    75.6520098752726,
     2,
     0
    ],
    [
     "nelson-piquet-jr",
     "finished",
-    108.59495730203707,
+    84.5156069852028,
+    2,
+    0
+   ],
+   [
+    "mark-webber",
+    "finished",
+    86.67546283727461,
+    2,
+    0
+   ],
+   [
+    "kazuki-nakajima",
+    "finished",
+    148.4062910253615,
     2,
     0
    ],
    [
     "jarno-trulli",
     "finished",
-    113.99800851694454,
+    153.5356386703388,
     2,
     0
    ],
    [
-    "rubens-barrichello",
+    "jenson-button",
     "finished",
-    132.13036187886064,
+    155.05201987116288,
     2,
     0
    ],
    [
     "adrian-sutil",
     "finished",
-    158.67612573537826,
+    157.96000953072416,
+    2,
+    0
+   ],
+   [
+    "takuma-sato",
+    "finished",
+    181.03093040156182,
     2,
     0
    ],
    [
     "anthony-davidson",
     "finished",
-    196.06552321892286,
+    192.91339270986373,
     2,
     0
    ],
    [
-    "mark-webber",
+    "heikki-kovalainen",
+    "collision",
+    null,
+    2,
+    0
+   ],
+   [
+    "nick-heidfeld",
+    "collision",
+    null,
+    2,
+    0
+   ],
+   [
+    "lewis-hamilton",
+    "accident",
+    null,
+    1,
+    0
+   ],
+   [
+    "timo-glock",
     "mechanical",
     null,
     1,
     0
    ],
    [
-    "takuma-sato",
+    "sebastien-bourdais",
     "mechanical",
     null,
     1,
     0
    ],
    [
-    "jenson-button",
+    "giancarlo-fisichella",
     "mechanical",
     null,
-    1,
+    0,
     0
    ],
    [
-    "fernando-alonso",
+    "kimi-raikkonen",
     "mechanical",
     null,
     0,
@@ -3301,13 +3314,6 @@
    ],
    [
     "david-coulthard",
-    "collision",
-    null,
-    0,
-    0
-   ],
-   [
-    "giancarlo-fisichella",
     "collision",
     null,
     0,
@@ -3316,173 +3322,170 @@
   ]
  },
  "2008:orders": {
-  "sha256": "8c586e28ddd4e6db240d2f2a1e0c0cee85eb742ce47681158b8cda9dfc6d167f",
+  "sha256": "c7198b87c00bae5f547a075f36a6a604f00b94123ed918d92dae3732910b3702",
   "types": [
-   "contact",
    "dnf",
    "fastest",
    "flag",
-   "investigation",
    "issue",
    "lead",
    "mistake",
    "pass",
-   "penalty",
-   "penalty-served",
    "pit",
-   "swap",
+   "sc",
+   "sc-in",
    "yellow"
   ],
   "rows": [
    [
-    "kimi-raikkonen",
-    "finished",
-    0,
-    3,
-    0
-   ],
-   [
     "lewis-hamilton",
     "finished",
-    4.554555754557441,
-    2,
-    0
-   ],
-   [
-    "robert-kubica",
-    "finished",
-    43.812544072248784,
+    0,
     2,
     0
    ],
    [
     "felipe-massa",
     "finished",
-    65.24346141409023,
+    15.528211200295118,
     2,
     0
    ],
    [
-    "mark-webber",
+    "kimi-raikkonen",
     "finished",
-    77.25170931349385,
+    20.229687235062556,
     2,
     0
    ],
    [
-    "timo-glock",
+    "fernando-alonso",
     "finished",
-    97.66853293019085,
-    2,
-    0
-   ],
-   [
-    "heikki-kovalainen",
-    "finished",
-    114.70678132266949,
+    30.59113154275019,
     2,
     0
    ],
    [
     "jarno-trulli",
     "finished",
-    121.53157525755796,
+    58.51086522555761,
     2,
     0
    ],
    [
-    "kazuki-nakajima",
+    "mark-webber",
     "finished",
-    123.43011282474072,
+    80.75404760343099,
+    2,
+    0
+   ],
+   [
+    "timo-glock",
+    "finished",
+    97.16333895825574,
+    2,
+    0
+   ],
+   [
+    "nico-rosberg",
+    "finished",
+    98.66955602220787,
     2,
     0
    ],
    [
     "sebastian-vettel",
     "finished",
-    136.6820766538449,
+    113.92179678062894,
+    2,
+    0
+   ],
+   [
+    "nick-heidfeld",
+    "finished",
+    116.56944216262673,
+    2,
+    0
+   ],
+   [
+    "kazuki-nakajima",
+    "finished",
+    127.85248648592642,
+    2,
+    0
+   ],
+   [
+    "heikki-kovalainen",
+    "finished",
+    150.19263214327657,
     2,
     0
    ],
    [
     "rubens-barrichello",
     "finished",
-    137.45588155874248,
+    156.40473702470535,
     2,
     0
    ],
    [
-    "nelson-piquet-jr",
+    "jenson-button",
     "finished",
-    137.71023836689346,
+    180.54882220293075,
     2,
     0
    ],
    [
-    "sebastien-bourdais",
+    "david-coulthard",
     "finished",
-    152.09953818885606,
-    2,
-    0
-   ],
-   [
-    "anthony-davidson",
-    "finished",
-    212.14040747134186,
+    209.05732224898202,
     2,
     0
    ],
    [
     "adrian-sutil",
-    "finished",
-    233.29561711153565,
-    3,
-    0
-   ],
-   [
-    "nick-heidfeld",
     "mechanical",
     null,
-    1,
+    2,
     0
    ],
    [
-    "nico-rosberg",
+    "sebastien-bourdais",
     "mechanical",
     null,
-    1,
+    2,
     0
    ],
    [
-    "takuma-sato",
-    "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "david-coulthard",
+    "robert-kubica",
     "accident",
     null,
-    0,
+    1,
     0
    ],
    [
-    "fernando-alonso",
-    "mechanical",
-    null,
-    0,
-    0
-   ],
-   [
-    "jenson-button",
+    "nelson-piquet-jr",
     "collision",
     null,
-    0,
+    1,
     0
    ],
    [
     "giancarlo-fisichella",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "anthony-davidson",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "takuma-sato",
     "mechanical",
     null,
     0,
@@ -3491,20 +3494,191 @@
   ]
  },
  "2008:hot": {
-  "sha256": "a993e2347f43ba056d5aba10c268dae33ec1d901f33e1ca5e260b32333734bfb",
+  "sha256": "219f86dcd83eebd84ba95f6f78b4192425e127b14a85c4f3ed9740378b4750ac",
   "types": [
    "contact",
    "dnf",
-   "fastest",
    "flag",
    "investigation",
-   "issue",
+   "lead",
    "mistake",
    "pass",
    "penalty",
    "penalty-served",
    "pit",
    "puncture",
+   "yellow"
+  ],
+  "rows": [
+   [
+    "mark-webber",
+    "finished",
+    0,
+    2,
+    0
+   ],
+   [
+    "lewis-hamilton",
+    "finished",
+    33.55282038110272,
+    2,
+    0
+   ],
+   [
+    "kimi-raikkonen",
+    "finished",
+    36.74500447774699,
+    2,
+    0
+   ],
+   [
+    "felipe-massa",
+    "finished",
+    58.477741218383926,
+    2,
+    0
+   ],
+   [
+    "heikki-kovalainen",
+    "finished",
+    99.1643058815016,
+    2,
+    0
+   ],
+   [
+    "robert-kubica",
+    "finished",
+    108.77841740111398,
+    3,
+    0
+   ],
+   [
+    "nelson-piquet-jr",
+    "finished",
+    109.05350176496904,
+    2,
+    0
+   ],
+   [
+    "sebastian-vettel",
+    "finished",
+    136.61551997325205,
+    2,
+    0
+   ],
+   [
+    "nick-heidfeld",
+    "finished",
+    144.57181165762722,
+    2,
+    0
+   ],
+   [
+    "timo-glock",
+    "finished",
+    185.9453634198171,
+    2,
+    0
+   ],
+   [
+    "sebastien-bourdais",
+    "finished",
+    204.45384254142573,
+    2,
+    0
+   ],
+   [
+    "david-coulthard",
+    "finished",
+    206.12381769400326,
+    2,
+    0
+   ],
+   [
+    "jarno-trulli",
+    "finished",
+    209.03572039620303,
+    3,
+    0
+   ],
+   [
+    "nico-rosberg",
+    "finished",
+    219.22342906197264,
+    2,
+    0
+   ],
+   [
+    "jenson-button",
+    "finished",
+    236.36537073789623,
+    2,
+    0
+   ],
+   [
+    "rubens-barrichello",
+    "finished",
+    256.45293651526754,
+    2,
+    0
+   ],
+   [
+    "kazuki-nakajima",
+    "finished",
+    267.71260066142895,
+    2,
+    0
+   ],
+   [
+    "anthony-davidson",
+    "finished",
+    292.0769943285113,
+    2,
+    0
+   ],
+   [
+    "takuma-sato",
+    "finished",
+    334.3623253402693,
+    2,
+    0
+   ],
+   [
+    "fernando-alonso",
+    "collision",
+    null,
+    2,
+    0
+   ],
+   [
+    "adrian-sutil",
+    "mechanical",
+    null,
+    2,
+    0
+   ],
+   [
+    "giancarlo-fisichella",
+    "mechanical",
+    null,
+    0,
+    0
+   ]
+  ]
+ },
+ "2009:g1": {
+  "sha256": "89629aaab0538b193f2a1d53690c86cbfce95f9798b69e491744b02ab8da62f1",
+  "types": [
+   "contact",
+   "dnf",
+   "flag",
+   "investigation",
+   "lead",
+   "mistake",
+   "pass",
+   "penalty",
+   "penalty-served",
+   "pit",
    "red",
    "restart",
    "sc",
@@ -3513,331 +3687,155 @@
   ],
   "rows": [
    [
-    "felipe-massa",
+    "robert-kubica",
     "finished",
     0,
     2,
     0
    ],
    [
+    "felipe-massa",
+    "finished",
+    0.4499999999998181,
+    2,
+    0
+   ],
+   [
     "kimi-raikkonen",
     "finished",
-    8.385461379676599,
-    2,
-    0
-   ],
-   [
-    "david-coulthard",
-    "finished",
-    52.53117129749444,
-    2,
-    0
-   ],
-   [
-    "lewis-hamilton",
-    "finished",
-    57.44335792534275,
-    2,
-    0
-   ],
-   [
-    "mark-webber",
-    "finished",
-    75.23002765018373,
-    2,
-    0
-   ],
-   [
-    "heikki-kovalainen",
-    "finished",
-    85.41870963331803,
+    0.8999999999996362,
     2,
     0
    ],
    [
     "fernando-alonso",
     "finished",
-    115.6933020331171,
+    1.3499999999994543,
     2,
     0
    ],
    [
-    "nelson-piquet-jr",
+    "lewis-hamilton",
     "finished",
-    119.73164292013007,
-    2,
-    0
-   ],
-   [
-    "robert-kubica",
-    "finished",
-    140.94559804618893,
-    3,
-    0
-   ],
-   [
-    "sebastian-vettel",
-    "finished",
-    141.62530827992487,
-    2,
-    0
-   ],
-   [
-    "nick-heidfeld",
-    "finished",
-    173.88902959790175,
-    2,
-    0
-   ],
-   [
-    "jarno-trulli",
-    "finished",
-    200.08455107784903,
+    1.7999999999992724,
     2,
     0
    ],
    [
     "timo-glock",
     "finished",
-    211.79008893408627,
-    2,
-    0
-   ],
-   [
-    "jenson-button",
-    "finished",
-    222.13244046531054,
-    2,
-    0
-   ],
-   [
-    "kazuki-nakajima",
-    "finished",
-    241.55686458910714,
+    2.2863796874999025,
     2,
     0
    ],
    [
     "sebastien-bourdais",
     "finished",
-    255.26975055497223,
-    3,
+    2.94066859375107,
+    2,
     0
    ],
    [
-    "adrian-sutil",
+    "nelson-piquet-jr",
     "finished",
-    312.37052251649493,
-    3,
+    3.720498753908032,
+    2,
     0
    ],
    [
-    "anthony-davidson",
+    "nick-heidfeld",
     "finished",
-    314.4215397813123,
+    4.59259089922125,
+    2,
+    0
+   ],
+   [
+    "sebastian-vettel",
+    "finished",
+    5.531582445461936,
+    2,
+    0
+   ],
+   [
+    "jarno-trulli",
+    "finished",
+    6.518562524180197,
+    2,
+    0
+   ],
+   [
+    "kazuki-nakajima",
+    "finished",
+    7.539662698227403,
+    2,
+    0
+   ],
+   [
+    "rubens-barrichello",
+    "finished",
+    8.584843841230395,
     2,
     0
    ],
    [
     "giancarlo-fisichella",
     "finished",
-    314.8561950259609,
-    3,
+    9.646914503598964,
+    2,
     0
    ],
    [
-    "nico-rosberg",
+    "takuma-sato",
+    "finished",
+    71.58357621231153,
+    2,
+    0
+   ],
+   [
+    "adrian-sutil",
+    "finished",
+    72.03357621231135,
+    2,
+    0
+   ],
+   [
+    "david-coulthard",
     "accident",
     null,
     2,
     0
    ],
    [
-    "takuma-sato",
+    "jenson-button",
+    "mechanical",
+    null,
+    2,
+    0
+   ],
+   [
+    "heikki-kovalainen",
     "mechanical",
     null,
     1,
     0
    ],
    [
-    "rubens-barrichello",
-    "accident",
-    null,
-    0,
-    0
-   ]
-  ]
- },
- "2009:g1": {
-  "sha256": "ff90b55dffc0427e18f2a04ad7b30663d72259722403a9914ba332fd5e16e141",
-  "types": [
-   "contact",
-   "dnf",
-   "fastest",
-   "flag",
-   "investigation",
-   "issue",
-   "lead",
-   "mistake",
-   "pass",
-   "penalty",
-   "penalty-served",
-   "pit",
-   "sc",
-   "sc-in",
-   "yellow"
-  ],
-  "rows": [
-   [
-    "heikki-kovalainen",
-    "finished",
-    0,
-    2,
-    0
-   ],
-   [
-    "robert-kubica",
-    "finished",
-    14.262148128541412,
-    2,
-    0
-   ],
-   [
-    "felipe-massa",
-    "finished",
-    23.03597193272344,
-    2,
-    0
-   ],
-   [
-    "lewis-hamilton",
-    "finished",
-    52.142104005900364,
-    2,
-    0
-   ],
-   [
-    "kimi-raikkonen",
-    "finished",
-    53.325162894892856,
-    2,
-    0
-   ],
-   [
-    "mark-webber",
-    "finished",
-    53.94130705414318,
-    2,
-    0
-   ],
-   [
-    "fernando-alonso",
-    "finished",
-    55.493983905475034,
-    2,
-    0
-   ],
-   [
     "nico-rosberg",
-    "finished",
-    56.306660757508325,
-    2,
-    0
-   ],
-   [
-    "nelson-piquet-jr",
-    "finished",
-    75.02667513999677,
-    2,
-    0
-   ],
-   [
-    "sebastien-bourdais",
-    "finished",
-    127.59538054906261,
-    2,
-    0
-   ],
-   [
-    "sebastian-vettel",
-    "finished",
-    128.75308554570438,
-    2,
-    0
-   ],
-   [
-    "nick-heidfeld",
-    "finished",
-    136.98324082172712,
-    2,
-    0
-   ],
-   [
-    "takuma-sato",
-    "finished",
-    149.34853468013262,
-    2,
-    0
-   ],
-   [
-    "kazuki-nakajima",
-    "finished",
-    152.91816463376745,
-    2,
-    0
-   ],
-   [
-    "jenson-button",
-    "finished",
-    154.52916524178727,
-    2,
-    0
-   ],
-   [
-    "david-coulthard",
-    "finished",
-    159.96869710923147,
-    2,
-    0
-   ],
-   [
-    "jarno-trulli",
-    "finished",
-    170.49110901986114,
-    2,
-    0
-   ],
-   [
-    "giancarlo-fisichella",
-    "finished",
-    179.988504264762,
-    2,
+    "collision",
+    null,
+    1,
     0
    ],
    [
     "anthony-davidson",
-    "finished",
-    210.0013824222142,
-    2,
-    0
-   ],
-   [
-    "adrian-sutil",
-    "finished",
-    227.27410087263524,
-    2,
-    0
-   ],
-   [
-    "timo-glock",
-    "collision",
+    "mechanical",
     null,
-    2,
+    0,
     0
    ],
    [
-    "rubens-barrichello",
-    "collision",
+    "mark-webber",
+    "mechanical",
     null,
     0,
     0
@@ -3845,7 +3843,7 @@
   ]
  },
  "2009:g2": {
-  "sha256": "8c2d2c491d5ae60e3019d38b5d11852a33125ab37a34ae37b7a2b2979f84e02a",
+  "sha256": "5d941b736bc02b1e94bfc99c4d66f180e68981ccc3a7660752b008acc5477f20",
   "types": [
    "contact",
    "dnf",
@@ -3873,131 +3871,131 @@
    [
     "lewis-hamilton",
     "finished",
-    12.140867894636358,
+    10.45594064404122,
     2,
     0
    ],
    [
     "robert-kubica",
     "finished",
-    16.70416444415332,
-    2,
-    0
-   ],
-   [
-    "kimi-raikkonen",
-    "finished",
-    26.152257334659225,
+    18.352471292986593,
     2,
     0
    ],
    [
     "fernando-alonso",
     "finished",
-    27.14992311739752,
+    22.03946463641205,
     2,
     0
    ],
    [
     "heikki-kovalainen",
     "finished",
-    44.67815561814041,
+    44.20983761143634,
     2,
     0
    ],
    [
     "jarno-trulli",
     "finished",
-    48.60387695654299,
+    51.717296344470924,
     2,
     0
    ],
    [
     "sebastian-vettel",
     "finished",
-    49.004300491102185,
+    56.35149479710071,
     2,
     0
    ],
    [
     "mark-webber",
     "finished",
-    55.42648976681994,
+    57.38136093693083,
     2,
     0
    ],
    [
     "nick-heidfeld",
     "finished",
-    69.98084240012304,
+    65.36156157027926,
     2,
     0
    ],
    [
     "nelson-piquet-jr",
     "finished",
-    86.39703039057258,
+    86.75753869975506,
     2,
     0
    ],
    [
     "jenson-button",
     "finished",
-    90.7701854511588,
+    87.39206770194323,
     2,
     0
    ],
    [
     "nico-rosberg",
     "finished",
-    95.72327916733138,
+    92.79228337622135,
     2,
     0
    ],
    [
     "sebastien-bourdais",
     "finished",
-    99.69103885023469,
+    101.01874009201947,
     2,
     0
    ],
    [
     "david-coulthard",
     "finished",
-    107.78552175908499,
-    2,
-    0
-   ],
-   [
-    "kazuki-nakajima",
-    "finished",
-    134.29809804898196,
-    2,
-    0
-   ],
-   [
-    "anthony-davidson",
-    "mechanical",
-    null,
+    110.62555579289074,
     2,
     0
    ],
    [
     "rubens-barrichello",
+    "finished",
+    129.29309273819126,
+    2,
+    0
+   ],
+   [
+    "timo-glock",
+    "finished",
+    192.3665072362628,
+    2,
+    0
+   ],
+   [
+    "takuma-sato",
+    "mechanical",
+    null,
+    2,
+    0
+   ],
+   [
+    "kazuki-nakajima",
+    "collision",
+    null,
+    2,
+    0
+   ],
+   [
+    "kimi-raikkonen",
     "mechanical",
     null,
     1,
     0
    ],
    [
-    "timo-glock",
-    "accident",
-    null,
-    1,
-    0
-   ],
-   [
-    "takuma-sato",
+    "anthony-davidson",
     "mechanical",
     null,
     0,
@@ -4020,7 +4018,7 @@
   ]
  },
  "2009:orders": {
-  "sha256": "f18602524980a467c1c5dde1369db0e088c03351929dabb546b1843252fc8b01",
+  "sha256": "3e46caa71c2c1316acd5740bebb0223dddf2cae08a246d6735af996955f66d24",
   "types": [
    "contact",
    "control",
@@ -4028,11 +4026,12 @@
    "fastest",
    "flag",
    "investigation",
-   "issue",
    "mistake",
    "no-action",
    "pass",
    "pit",
+   "red",
+   "restart",
    "sc",
    "sc-in",
    "yellow"
@@ -4048,103 +4047,103 @@
    [
     "lewis-hamilton",
     "finished",
-    18.329461614511274,
+    0.4499999999998181,
     2,
     0
    ],
    [
     "fernando-alonso",
     "finished",
-    21.565254335141617,
-    2,
-    0
-   ],
-   [
-    "robert-kubica",
-    "finished",
-    23.138417794177258,
+    0.8999999999996362,
     2,
     0
    ],
    [
     "jarno-trulli",
     "finished",
-    28.604785931712286,
+    1.3499999999994543,
     2,
     0
    ],
    [
     "sebastian-vettel",
     "finished",
-    32.72770300022148,
-    2,
-    0
-   ],
-   [
-    "rubens-barrichello",
-    "finished",
-    33.08963532983398,
+    1.8363796875000844,
     2,
     0
    ],
    [
     "timo-glock",
     "finished",
-    54.96783648015207,
-    2,
-    0
-   ],
-   [
-    "kazuki-nakajima",
-    "finished",
-    67.65431155060742,
+    2.4906685937503426,
     2,
     0
    ],
    [
     "mark-webber",
     "finished",
-    68.23496334824085,
+    3.2704987539073045,
     2,
     0
    ],
    [
-    "sebastien-bourdais",
+    "kazuki-nakajima",
     "finished",
-    68.90413162084224,
+    4.142590899220522,
     2,
     0
    ],
    [
     "david-coulthard",
     "finished",
-    75.13511735269549,
+    5.081582445461208,
     2,
     0
    ],
    [
     "nico-rosberg",
     "finished",
-    89.05881427439272,
+    69.22526506529539,
+    2,
+    0
+   ],
+   [
+    "adrian-sutil",
+    "finished",
+    69.6752650652952,
     2,
     0
    ],
    [
     "takuma-sato",
     "finished",
-    150.2981340198503,
+    139.23514468489702,
+    2,
+    0
+   ],
+   [
+    "robert-kubica",
+    "accident",
+    null,
+    2,
+    0
+   ],
+   [
+    "rubens-barrichello",
+    "mechanical",
+    null,
+    2,
+    0
+   ],
+   [
+    "sebastien-bourdais",
+    "mechanical",
+    null,
     2,
     0
    ],
    [
     "anthony-davidson",
-    "finished",
-    184.4005517298683,
-    3,
-    0
-   ],
-   [
-    "adrian-sutil",
     "mechanical",
     null,
     1,
@@ -4195,22 +4194,17 @@
   ]
  },
  "2009:hot": {
-  "sha256": "1bcfc28baf7946be14f0e4cefd349f3e5c249c2af18adfe4ba6224fb151a742a",
+  "sha256": "1497d764bfd452bd2fb261c0fbf3e90723f232a6cb1fab720702559b4cd0fb4d",
   "types": [
    "dnf",
    "flag",
    "investigation",
-   "issue",
    "lead",
    "mistake",
    "pass",
    "penalty",
    "penalty-served",
    "pit",
-   "red",
-   "restart",
-   "sc",
-   "sc-in",
    "yellow"
   ],
   "rows": [
@@ -4224,145 +4218,145 @@
    [
     "felipe-massa",
     "finished",
-    10.44968724123828,
-    2,
-    0
-   ],
-   [
-    "lewis-hamilton",
-    "finished",
-    78.32810370740935,
-    2,
-    0
-   ],
-   [
-    "fernando-alonso",
-    "finished",
-    85.75744138305981,
-    2,
-    0
-   ],
-   [
-    "sebastian-vettel",
-    "finished",
-    90.13025738052511,
-    2,
-    0
-   ],
-   [
-    "mark-webber",
-    "finished",
-    91.76582375914586,
+    47.18555051885414,
     2,
     0
    ],
    [
     "robert-kubica",
     "finished",
-    92.07522780890122,
-    2,
-    0
-   ],
-   [
-    "heikki-kovalainen",
-    "finished",
-    93.04766912700416,
-    2,
-    0
-   ],
-   [
-    "nick-heidfeld",
-    "finished",
-    93.39580252969427,
+    59.2872142977285,
     2,
     0
    ],
    [
     "nelson-piquet-jr",
     "finished",
-    95.41071674294108,
+    104.99068012002408,
+    2,
+    0
+   ],
+   [
+    "lewis-hamilton",
+    "finished",
+    108.50797812472501,
+    2,
+    0
+   ],
+   [
+    "jarno-trulli",
+    "finished",
+    109.61273806832196,
+    2,
+    0
+   ],
+   [
+    "fernando-alonso",
+    "finished",
+    113.38278053695649,
+    2,
+    0
+   ],
+   [
+    "timo-glock",
+    "finished",
+    118.68084805859417,
+    2,
+    0
+   ],
+   [
+    "nick-heidfeld",
+    "finished",
+    121.68147306176252,
     2,
     0
    ],
    [
     "david-coulthard",
     "finished",
-    100.14313027801654,
-    2,
-    0
-   ],
-   [
-    "sebastien-bourdais",
-    "finished",
-    105.67546143567233,
-    2,
-    0
-   ],
-   [
-    "jenson-button",
-    "finished",
-    108.91147597056988,
-    2,
-    0
-   ],
-   [
-    "giancarlo-fisichella",
-    "finished",
-    114.19856782292936,
-    2,
-    0
-   ],
-   [
-    "kazuki-nakajima",
-    "finished",
-    114.56802806209726,
+    148.32251379407808,
     2,
     0
    ],
    [
     "nico-rosberg",
     "finished",
-    115.18794383134627,
+    151.40367582417184,
+    2,
+    0
+   ],
+   [
+    "jenson-button",
+    "finished",
+    152.83821970773897,
+    2,
+    0
+   ],
+   [
+    "kazuki-nakajima",
+    "finished",
+    153.21006785905138,
+    2,
+    0
+   ],
+   [
+    "sebastien-bourdais",
+    "finished",
+    154.07218237726465,
     2,
     0
    ],
    [
     "rubens-barrichello",
     "finished",
-    172.89459926666404,
+    168.88727535650833,
+    2,
+    0
+   ],
+   [
+    "giancarlo-fisichella",
+    "finished",
+    191.10555125658993,
     2,
     0
    ],
    [
     "anthony-davidson",
     "finished",
-    184.14699170211497,
+    209.5771717605412,
     2,
     0
    ],
    [
     "adrian-sutil",
     "finished",
-    189.87616904000333,
+    210.83236391988157,
     2,
     0
    ],
    [
-    "takuma-sato",
-    "finished",
-    191.86775209839288,
-    2,
-    0
-   ],
-   [
-    "jarno-trulli",
-    "accident",
+    "sebastian-vettel",
+    "mechanical",
     null,
     2,
     0
    ],
    [
-    "timo-glock",
+    "takuma-sato",
+    "mechanical",
+    null,
+    2,
+    0
+   ],
+   [
+    "heikki-kovalainen",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "mark-webber",
     "mechanical",
     null,
     0,
@@ -4371,184 +4365,10 @@
   ]
  },
  "2010:g1": {
-  "sha256": "fc2bbf927865eb61fb10ae72fbd26e98ac70534b1f4dadcc031e76226afc21e8",
+  "sha256": "cb4a2090f19398facc2eae9835b8f8fb38e1dccf54b285f5e1d7613163ae1b52",
   "types": [
    "call",
-   "contact",
    "control",
-   "dnf",
-   "fastest",
-   "flag",
-   "investigation",
-   "mistake",
-   "no-action",
-   "pass",
-   "pit",
-   "sc",
-   "sc-in",
-   "yellow"
-  ],
-  "rows": [
-   [
-    "felipe-massa",
-    "finished",
-    0,
-    3,
-    0
-   ],
-   [
-    "sebastian-vettel",
-    "finished",
-    0.9713804375996915,
-    3,
-    0
-   ],
-   [
-    "heikki-kovalainen",
-    "finished",
-    1.5168943510379904,
-    3,
-    0
-   ],
-   [
-    "kimi-raikkonen",
-    "finished",
-    26.30734699860568,
-    3,
-    0
-   ],
-   [
-    "robert-kubica",
-    "finished",
-    27.520004817064546,
-    3,
-    0
-   ],
-   [
-    "jarno-trulli",
-    "finished",
-    36.092565891618506,
-    3,
-    0
-   ],
-   [
-    "fernando-alonso",
-    "finished",
-    36.57391960327095,
-    2,
-    0
-   ],
-   [
-    "timo-glock",
-    "finished",
-    38.59402431772742,
-    3,
-    0
-   ],
-   [
-    "sebastien-bourdais",
-    "finished",
-    76.69734359008362,
-    2,
-    0
-   ],
-   [
-    "nick-heidfeld",
-    "finished",
-    77.86377004953101,
-    3,
-    0
-   ],
-   [
-    "giancarlo-fisichella",
-    "finished",
-    85.81907688588944,
-    2,
-    0
-   ],
-   [
-    "jenson-button",
-    "finished",
-    86.75242972595697,
-    2,
-    0
-   ],
-   [
-    "nelson-piquet-jr",
-    "finished",
-    91.88634029333116,
-    2,
-    0
-   ],
-   [
-    "rubens-barrichello",
-    "finished",
-    92.24916636342732,
-    2,
-    0
-   ],
-   [
-    "mark-webber",
-    "finished",
-    97.69423650700537,
-    2,
-    0
-   ],
-   [
-    "lewis-hamilton",
-    "finished",
-    102.19557264161995,
-    3,
-    0
-   ],
-   [
-    "kazuki-nakajima",
-    "finished",
-    118.28061001008518,
-    2,
-    0
-   ],
-   [
-    "anthony-davidson",
-    "finished",
-    144.56368688116436,
-    2,
-    0
-   ],
-   [
-    "takuma-sato",
-    "finished",
-    150.9837075925061,
-    2,
-    0
-   ],
-   [
-    "david-coulthard",
-    "collision",
-    null,
-    2,
-    0
-   ],
-   [
-    "adrian-sutil",
-    "accident",
-    null,
-    1,
-    0
-   ],
-   [
-    "nico-rosberg",
-    "collision",
-    null,
-    0,
-    0
-   ]
-  ]
- },
- "2010:g2": {
-  "sha256": "0a23c5455c997e337070e6650f2d246350fe836f488e472f9dfb3e0bbff68c90",
-  "types": [
-   "call",
    "dnf",
    "fastest",
    "flag",
@@ -4561,154 +4381,329 @@
   ],
   "rows": [
    [
-    "lewis-hamilton",
+    "timo-glock",
     "finished",
     0,
-    3,
-    0
-   ],
-   [
-    "mark-webber",
-    "finished",
-    20.979665636590653,
-    3,
-    0
-   ],
-   [
-    "fernando-alonso",
-    "finished",
-    28.483626102773087,
-    3,
-    0
-   ],
-   [
-    "robert-kubica",
-    "finished",
-    62.47614222154425,
-    3,
-    0
-   ],
-   [
-    "kimi-raikkonen",
-    "finished",
-    72.16429375454572,
-    3,
-    0
-   ],
-   [
-    "heikki-kovalainen",
-    "finished",
-    83.7527186317393,
-    3,
-    0
-   ],
-   [
-    "nico-rosberg",
-    "finished",
-    84.284135336904,
-    3,
+    2,
     0
    ],
    [
     "felipe-massa",
     "finished",
-    84.83364349371732,
-    3,
+    13.421228692235672,
+    2,
+    0
+   ],
+   [
+    "sebastian-vettel",
+    "finished",
+    14.66520832794231,
+    2,
     0
    ],
    [
     "sebastien-bourdais",
     "finished",
-    86.09950728693093,
+    68.09080588244797,
     2,
     0
    ],
    [
-    "timo-glock",
+    "kimi-raikkonen",
     "finished",
-    103.73736003015529,
+    78.57101470764792,
+    2,
+    0
+   ],
+   [
+    "robert-kubica",
+    "finished",
+    79.82701383703079,
+    2,
+    0
+   ],
+   [
+    "heikki-kovalainen",
+    "finished",
+    82.76605901646053,
     3,
     0
    ],
    [
     "nick-heidfeld",
     "finished",
-    117.82912393676725,
+    87.69556174444551,
     2,
     0
    ],
    [
-    "rubens-barrichello",
+    "mark-webber",
     "finished",
-    122.41751109153938,
+    98.06255212898486,
     2,
     0
    ],
    [
-    "giancarlo-fisichella",
+    "lewis-hamilton",
     "finished",
-    135.18866351141332,
+    107.73447266482071,
+    2,
+    0
+   ],
+   [
+    "fernando-alonso",
+    "finished",
+    117.49507031020948,
     2,
     0
    ],
    [
     "kazuki-nakajima",
     "finished",
-    136.44829163366376,
-    2,
-    0
-   ],
-   [
-    "david-coulthard",
-    "finished",
-    137.04651744096918,
-    2,
-    0
-   ],
-   [
-    "nelson-piquet-jr",
-    "finished",
-    138.55033030995037,
+    141.34799125595146,
     2,
     0
    ],
    [
     "jenson-button",
     "finished",
-    140.97702626067803,
+    147.1783371718584,
+    2,
+    0
+   ],
+   [
+    "jarno-trulli",
+    "finished",
+    149.2451786304964,
+    2,
+    0
+   ],
+   [
+    "nico-rosberg",
+    "finished",
+    160.15004870153462,
+    2,
+    0
+   ],
+   [
+    "giancarlo-fisichella",
+    "finished",
+    180.61001096244308,
+    2,
+    0
+   ],
+   [
+    "nelson-piquet-jr",
+    "finished",
+    200.0882369897363,
     2,
     0
    ],
    [
     "adrian-sutil",
     "finished",
-    178.2342110450909,
+    233.16101530003016,
+    2,
+    0
+   ],
+   [
+    "anthony-davidson",
+    "finished",
+    233.76411772325082,
     2,
     0
    ],
    [
     "takuma-sato",
     "finished",
-    272.01384225064976,
+    237.80726034045983,
+    2,
+    0
+   ],
+   [
+    "rubens-barrichello",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "david-coulthard",
+    "mechanical",
+    null,
+    0,
+    0
+   ]
+  ]
+ },
+ "2010:g2": {
+  "sha256": "0be9c3c5168da9ad67b6821ccc03a962e6a39e7748959c10efbed1065a1646ec",
+  "types": [
+   "call",
+   "contact",
+   "dnf",
+   "fastest",
+   "flag",
+   "investigation",
+   "issue",
+   "mistake",
+   "pass",
+   "penalty",
+   "penalty-served",
+   "pit",
+   "puncture",
+   "yellow"
+  ],
+  "rows": [
+   [
+    "kimi-raikkonen",
+    "finished",
+    0,
+    2,
+    0
+   ],
+   [
+    "felipe-massa",
+    "finished",
+    70.52146374951644,
+    2,
+    0
+   ],
+   [
+    "robert-kubica",
+    "finished",
+    77.77759842525029,
+    2,
+    0
+   ],
+   [
+    "mark-webber",
+    "finished",
+    78.23176120987682,
+    2,
+    0
+   ],
+   [
+    "fernando-alonso",
+    "finished",
+    78.5696076948625,
+    2,
+    0
+   ],
+   [
+    "timo-glock",
+    "finished",
+    80.62951791074465,
+    2,
+    0
+   ],
+   [
+    "giancarlo-fisichella",
+    "finished",
+    83.96095195057842,
+    2,
+    0
+   ],
+   [
+    "nico-rosberg",
+    "finished",
+    84.21090506810742,
+    2,
+    0
+   ],
+   [
+    "jarno-trulli",
+    "finished",
+    103.37759770338653,
+    2,
+    0
+   ],
+   [
+    "heikki-kovalainen",
+    "finished",
+    128.87165797524904,
+    2,
+    0
+   ],
+   [
+    "sebastien-bourdais",
+    "finished",
+    133.81905327444383,
+    2,
+    0
+   ],
+   [
+    "kazuki-nakajima",
+    "finished",
+    152.16597105444907,
     2,
     0
    ],
    [
     "sebastian-vettel",
+    "finished",
+    176.0339769339389,
+    3,
+    0
+   ],
+   [
+    "jenson-button",
+    "finished",
+    185.33246862321357,
+    2,
+    0
+   ],
+   [
+    "nelson-piquet-jr",
+    "finished",
+    212.34986855361785,
+    2,
+    0
+   ],
+   [
+    "takuma-sato",
+    "finished",
+    278.4563662080727,
+    2,
+    0
+   ],
+   [
+    "adrian-sutil",
     "mechanical",
+    null,
+    2,
+    0
+   ],
+   [
+    "lewis-hamilton",
+    "accident",
     null,
     3,
     0
    ],
    [
-    "jarno-trulli",
+    "rubens-barrichello",
     "mechanical",
+    null,
+    2,
+    0
+   ],
+   [
+    "nick-heidfeld",
+    "accident",
     null,
     2,
     0
    ],
    [
     "anthony-davidson",
+    "accident",
+    null,
+    1,
+    0
+   ],
+   [
+    "david-coulthard",
     "mechanical",
     null,
     0,
@@ -4717,10 +4712,9 @@
   ]
  },
  "2010:orders": {
-  "sha256": "85a9cfc0eec7494ac5197f8280013d6a9ba258643bce2014b77fa181bc3dd613",
+  "sha256": "121d776b22cbc4010b72724c78af62f630e340568c379adfc51b6de34b3abff0",
   "types": [
    "call",
-   "contact",
    "dnf",
    "fastest",
    "flag",
@@ -4729,9 +4723,6 @@
    "mistake",
    "pass",
    "pit",
-   "puncture",
-   "sc",
-   "sc-in",
    "yellow"
   ],
   "rows": [
@@ -4739,90 +4730,104 @@
     "robert-kubica",
     "finished",
     0,
-    3,
+    2,
+    0
+   ],
+   [
+    "timo-glock",
+    "finished",
+    58.536223412043,
+    2,
     0
    ],
    [
     "rubens-barrichello",
     "finished",
-    29.49510761365491,
+    60.833659801312024,
     2,
     0
    ],
    [
     "lewis-hamilton",
     "finished",
-    32.69571069693575,
-    3,
+    60.98365980131166,
+    2,
     0
    ],
    [
-    "timo-glock",
+    "nick-heidfeld",
     "finished",
-    33.33437567103647,
-    3,
+    61.76608482728716,
+    2,
     0
    ],
    [
     "sebastian-vettel",
     "finished",
-    39.94144459977724,
-    3,
+    96.85463787192566,
+    2,
+    0
+   ],
+   [
+    "nelson-piquet-jr",
+    "finished",
+    99.79319463726188,
+    2,
     0
    ],
    [
     "heikki-kovalainen",
     "finished",
-    63.92447054353397,
-    3,
-    0
-   ],
-   [
-    "jarno-trulli",
-    "finished",
-    65.45839849622007,
+    123.98000438002146,
     2,
     0
    ],
    [
     "mark-webber",
     "finished",
-    79.84418212110086,
-    3,
+    129.12428579102288,
+    2,
     0
    ],
    [
     "kazuki-nakajima",
     "finished",
-    84.56735924674012,
-    2,
-    0
-   ],
-   [
-    "david-coulthard",
-    "finished",
-    116.12732758878792,
+    140.0737639780382,
     2,
     0
    ],
    [
     "jenson-button",
     "finished",
-    143.21065507185267,
+    144.1532022798301,
     2,
     0
    ],
    [
-    "takuma-sato",
+    "sebastien-bourdais",
     "finished",
-    201.28143227694727,
+    154.1959577462194,
+    2,
+    0
+   ],
+   [
+    "david-coulthard",
+    "finished",
+    169.41054111023277,
+    2,
+    0
+   ],
+   [
+    "adrian-sutil",
+    "finished",
+    206.7654855648916,
     2,
     0
    ],
    [
     "anthony-davidson",
     "finished",
-    219.51358938990597,
+    249.3775318490998,
     2,
     0
    ],
@@ -4837,12 +4842,12 @@
     "felipe-massa",
     "fuel",
     null,
-    3,
+    2,
     0
    ],
    [
-    "nick-heidfeld",
-    "collision",
+    "jarno-trulli",
+    "mechanical",
     null,
     2,
     0
@@ -4851,33 +4856,19 @@
     "giancarlo-fisichella",
     "mechanical",
     null,
-    2,
+    3,
     0
    ],
    [
-    "sebastien-bourdais",
+    "takuma-sato",
     "mechanical",
     null,
-    2,
-    0
-   ],
-   [
-    "adrian-sutil",
-    "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "nelson-piquet-jr",
-    "collision",
-    null,
-    1,
+    0,
     0
    ],
    [
     "fernando-alonso",
-    "mechanical",
+    "accident",
     null,
     0,
     0
@@ -4892,7 +4883,7 @@
   ]
  },
  "2010:hot": {
-  "sha256": "5cb11118dc1c4f17afa352c8bba93dc648d2e4cf581781a16a238d0163eb864c",
+  "sha256": "2b598a5ad65f4c54ee02bebaceca94534e580c39fbbf69ee98ee49efba2543fd",
   "types": [
    "call",
    "contact",
@@ -4916,125 +4907,111 @@
     "kimi-raikkonen",
     "finished",
     0,
-    3,
-    0
-   ],
-   [
-    "nico-rosberg",
-    "finished",
-    33.671757061584685,
-    3,
+    2,
     0
    ],
    [
     "robert-kubica",
     "finished",
-    37.11036666320706,
-    3,
+    14.8718252151466,
+    2,
     0
    ],
    [
-    "sebastien-bourdais",
+    "lewis-hamilton",
     "finished",
-    55.78337736851336,
+    17.021380764681453,
     2,
     0
    ],
    [
     "heikki-kovalainen",
     "finished",
-    75.06412214370903,
-    3,
+    61.46505993133724,
+    2,
     0
    ],
    [
-    "lewis-hamilton",
+    "nico-rosberg",
     "finished",
-    84.01308890644668,
-    3,
+    67.2556948028514,
+    2,
     0
    ],
    [
-    "fernando-alonso",
+    "sebastien-bourdais",
     "finished",
-    92.27460041316408,
-    3,
-    0
-   ],
-   [
-    "sebastian-vettel",
-    "finished",
-    108.79994647190779,
-    4,
-    0
-   ],
-   [
-    "felipe-massa",
-    "finished",
-    109.06561322291236,
+    97.64926945568641,
     2,
     0
    ],
    [
     "timo-glock",
     "finished",
-    119.8448382188999,
+    116.62509165340998,
+    2,
+    0
+   ],
+   [
+    "sebastian-vettel",
+    "finished",
+    116.94321582950579,
     2,
     0
    ],
    [
     "mark-webber",
     "finished",
-    127.66367301714308,
-    3,
+    134.94808692642619,
+    2,
+    0
+   ],
+   [
+    "jenson-button",
+    "finished",
+    151.5977800748924,
+    2,
     0
    ],
    [
     "nick-heidfeld",
     "finished",
-    128.21301431210395,
-    3,
+    151.72396024418686,
+    2,
     0
    ],
    [
     "rubens-barrichello",
     "finished",
-    140.00036081289727,
+    159.19896051241358,
     2,
     0
    ],
    [
     "nelson-piquet-jr",
     "finished",
-    142.07171181570084,
-    2,
-    0
-   ],
-   [
-    "giancarlo-fisichella",
-    "finished",
-    161.24819685601778,
+    167.33693084147853,
     2,
     0
    ],
    [
     "kazuki-nakajima",
     "finished",
-    162.72048927361902,
+    184.2664604488864,
     2,
     0
    ],
    [
-    "adrian-sutil",
+    "giancarlo-fisichella",
     "finished",
-    183.3099152880868,
+    185.48732349821785,
     2,
     0
    ],
    [
-    "anthony-davidson",
+    "takuma-sato",
     "finished",
-    210.9219729629449,
+    235.59759882213984,
     2,
     0
    ],
@@ -5046,14 +5023,28 @@
     0
    ],
    [
-    "jenson-button",
+    "felipe-massa",
+    "mechanical",
+    null,
+    2,
+    0
+   ],
+   [
+    "fernando-alonso",
+    "collision",
+    null,
+    1,
+    0
+   ],
+   [
+    "adrian-sutil",
     "mechanical",
     null,
     1,
     0
    ],
    [
-    "takuma-sato",
+    "anthony-davidson",
     "accident",
     null,
     0,
@@ -5069,7 +5060,7 @@
   ]
  },
  "2012:g1": {
-  "sha256": "770f37bbafe07c2f7b775918f1158a5413e817e1a9ffdefe976f4398b32f11f6",
+  "sha256": "1eff2960343dca951219f151dc2bde6412ddf8038ba8b789ba92b326abe4781b",
   "types": [
    "call",
    "contact",
@@ -5077,394 +5068,9 @@
    "dnf",
    "fastest",
    "flag",
-   "investigation",
-   "issue",
    "mistake",
-   "no-action",
    "pass",
    "pit",
-   "swap",
-   "yellow"
-  ],
-  "rows": [
-   [
-    "sebastian-vettel",
-    "finished",
-    0,
-    3,
-    0
-   ],
-   [
-    "nico-rosberg",
-    "finished",
-    18.977907450284874,
-    3,
-    0
-   ],
-   [
-    "pastor-maldonado",
-    "finished",
-    52.54983990763958,
-    3,
-    0
-   ],
-   [
-    "fernando-alonso",
-    "finished",
-    56.45176138166971,
-    3,
-    0
-   ],
-   [
-    "kimi-raikkonen",
-    "finished",
-    70.1974695911913,
-    3,
-    0
-   ],
-   [
-    "romain-grosjean",
-    "finished",
-    74.54897507681198,
-    3,
-    0
-   ],
-   [
-    "felipe-massa",
-    "finished",
-    90.722289813325,
-    2,
-    0
-   ],
-   [
-    "lewis-hamilton",
-    "finished",
-    91.46313840720813,
-    2,
-    0
-   ],
-   [
-    "nico-hulkenberg",
-    "finished",
-    104.77292460324952,
-    2,
-    0
-   ],
-   [
-    "mark-webber",
-    "finished",
-    130.14681165386264,
-    2,
-    0
-   ],
-   [
-    "kamui-kobayashi",
-    "finished",
-    132.29144937940146,
-    3,
-    0
-   ],
-   [
-    "paul-di-resta",
-    "finished",
-    158.1034848291838,
-    2,
-    0
-   ],
-   [
-    "michael-schumacher",
-    "finished",
-    183.89919970550545,
-    2,
-    0
-   ],
-   [
-    "jean-eric-vergne",
-    "finished",
-    198.64754801727395,
-    2,
-    0
-   ],
-   [
-    "bruno-senna",
-    "finished",
-    199.14639725656707,
-    2,
-    0
-   ],
-   [
-    "vitaly-petrov",
-    "finished",
-    201.465651144842,
-    2,
-    0
-   ],
-   [
-    "sergio-perez",
-    "finished",
-    214.0144328796141,
-    3,
-    0
-   ],
-   [
-    "pedro-de-la-rosa",
-    "finished",
-    216.11444530957579,
-    2,
-    0
-   ],
-   [
-    "heikki-kovalainen",
-    "finished",
-    228.974306557815,
-    2,
-    0
-   ],
-   [
-    "timo-glock",
-    "finished",
-    236.11572663225252,
-    2,
-    0
-   ],
-   [
-    "charles-pic",
-    "finished",
-    239.3600931988667,
-    2,
-    0
-   ],
-   [
-    "daniel-ricciardo",
-    "mechanical",
-    null,
-    2,
-    0
-   ],
-   [
-    "narain-karthikeyan",
-    "mechanical",
-    null,
-    2,
-    0
-   ],
-   [
-    "jenson-button",
-    "mechanical",
-    null,
-    0,
-    0
-   ]
-  ]
- },
- "2012:g2": {
-  "sha256": "a86528f664cd4117d0e462453c9c9075849acacdbe4108d109f43aabd682849c",
-  "types": [
-   "call",
-   "contact",
-   "control",
-   "dnf",
-   "fastest",
-   "flag",
-   "investigation",
-   "issue",
-   "lead",
-   "mistake",
-   "no-action",
-   "pass",
-   "pit",
-   "yellow"
-  ],
-  "rows": [
-   [
-    "lewis-hamilton",
-    "finished",
-    0,
-    2,
-    0
-   ],
-   [
-    "sebastian-vettel",
-    "finished",
-    32.512545578055324,
-    3,
-    0
-   ],
-   [
-    "fernando-alonso",
-    "finished",
-    34.75920748438875,
-    3,
-    0
-   ],
-   [
-    "pastor-maldonado",
-    "finished",
-    63.684754876251645,
-    3,
-    0
-   ],
-   [
-    "mark-webber",
-    "finished",
-    65.18888708574377,
-    4,
-    0
-   ],
-   [
-    "paul-di-resta",
-    "finished",
-    67.90778509681513,
-    2,
-    0
-   ],
-   [
-    "sergio-perez",
-    "finished",
-    69.51923495085248,
-    2,
-    0
-   ],
-   [
-    "bruno-senna",
-    "finished",
-    76.86423326198747,
-    2,
-    0
-   ],
-   [
-    "jenson-button",
-    "finished",
-    77.9249913286958,
-    2,
-    0
-   ],
-   [
-    "felipe-massa",
-    "finished",
-    105.2893378294566,
-    3,
-    0
-   ],
-   [
-    "kimi-raikkonen",
-    "finished",
-    108.58201662319334,
-    3,
-    0
-   ],
-   [
-    "kamui-kobayashi",
-    "finished",
-    123.0824916411866,
-    3,
-    0
-   ],
-   [
-    "nico-hulkenberg",
-    "finished",
-    134.43524342159526,
-    3,
-    0
-   ],
-   [
-    "daniel-ricciardo",
-    "finished",
-    136.0303231291673,
-    2,
-    0
-   ],
-   [
-    "romain-grosjean",
-    "finished",
-    138.66203207671333,
-    2,
-    0
-   ],
-   [
-    "nico-rosberg",
-    "finished",
-    144.88286424303624,
-    2,
-    0
-   ],
-   [
-    "jean-eric-vergne",
-    "finished",
-    207.99632387909878,
-    2,
-    0
-   ],
-   [
-    "vitaly-petrov",
-    "finished",
-    208.66178146984203,
-    2,
-    0
-   ],
-   [
-    "timo-glock",
-    "finished",
-    228.58298745779393,
-    2,
-    0
-   ],
-   [
-    "narain-karthikeyan",
-    "finished",
-    261.13565823035697,
-    2,
-    0
-   ],
-   [
-    "heikki-kovalainen",
-    "finished",
-    269.00654498077256,
-    2,
-    0
-   ],
-   [
-    "pedro-de-la-rosa",
-    "finished",
-    293.6135494793043,
-    2,
-    0
-   ],
-   [
-    "charles-pic",
-    "mechanical",
-    null,
-    1,
-    0
-   ],
-   [
-    "michael-schumacher",
-    "mechanical",
-    null,
-    1,
-    0
-   ]
-  ]
- },
- "2012:orders": {
-  "sha256": "cc13768faec0a4298c066e58ddbfc3c195c0e15d89ab51cb8bb92f099647d41a",
-  "types": [
-   "call",
-   "contact",
-   "control",
-   "dnf",
-   "fastest",
-   "flag",
-   "investigation",
-   "issue",
-   "lead",
-   "mistake",
-   "no-action",
-   "pass",
-   "penalty",
-   "penalty-served",
-   "pit",
-   "puncture",
    "sc",
    "sc-in",
    "swap",
@@ -5475,125 +5081,496 @@
     "sebastian-vettel",
     "finished",
     0,
-    3,
-    0
-   ],
-   [
-    "kimi-raikkonen",
-    "finished",
-    5.239212132671128,
-    3,
-    0
-   ],
-   [
-    "romain-grosjean",
-    "finished",
-    26.517607290118576,
     2,
     0
    ],
    [
-    "bruno-senna",
+    "jenson-button",
     "finished",
-    40.21669868292429,
-    3,
-    0
-   ],
-   [
-    "fernando-alonso",
-    "finished",
-    43.74554907808306,
-    3,
-    0
-   ],
-   [
-    "felipe-massa",
-    "finished",
-    52.118132939302996,
-    3,
-    0
-   ],
-   [
-    "kamui-kobayashi",
-    "finished",
-    68.79135087135364,
-    3,
-    0
-   ],
-   [
-    "jean-eric-vergne",
-    "finished",
-    70.60621825753606,
-    3,
-    0
-   ],
-   [
-    "pastor-maldonado",
-    "finished",
-    75.67245657080912,
-    3,
-    0
-   ],
-   [
-    "sergio-perez",
-    "finished",
-    93.90047218311884,
-    3,
-    0
-   ],
-   [
-    "nico-hulkenberg",
-    "finished",
-    105.03334771185746,
-    3,
+    0.558880281076199,
+    2,
     0
    ],
    [
     "nico-rosberg",
     "finished",
-    112.16236782550186,
+    2.9924536341695784,
     2,
     0
    ],
    [
-    "paul-di-resta",
+    "fernando-alonso",
     "finished",
-    140.61490963251708,
+    6.7715279884541815,
+    2,
+    0
+   ],
+   [
+    "lewis-hamilton",
+    "finished",
+    14.037876625467106,
+    2,
+    0
+   ],
+   [
+    "kimi-raikkonen",
+    "finished",
+    21.039139337482993,
+    2,
+    0
+   ],
+   [
+    "pastor-maldonado",
+    "finished",
+    21.49769967926568,
+    2,
+    0
+   ],
+   [
+    "romain-grosjean",
+    "finished",
+    25.908482502818515,
+    2,
+    0
+   ],
+   [
+    "kamui-kobayashi",
+    "finished",
+    28.613506451547437,
     2,
     0
    ],
    [
     "daniel-ricciardo",
     "finished",
-    145.3635791994884,
-    3,
+    75.66964533601458,
+    2,
     0
    ],
    [
-    "heikki-kovalainen",
+    "nico-hulkenberg",
     "finished",
-    195.32264103989382,
+    78.18624582904431,
+    2,
+    0
+   ],
+   [
+    "paul-di-resta",
+    "finished",
+    83.51639285561123,
+    2,
+    0
+   ],
+   [
+    "mark-webber",
+    "finished",
+    84.92630011653728,
+    2,
+    0
+   ],
+   [
+    "michael-schumacher",
+    "finished",
+    92.04527232404962,
+    2,
+    0
+   ],
+   [
+    "felipe-massa",
+    "finished",
+    93.28759108582926,
+    2,
+    0
+   ],
+   [
+    "sergio-perez",
+    "finished",
+    103.23417459956454,
+    2,
+    0
+   ],
+   [
+    "jean-eric-vergne",
+    "finished",
+    105.08751827479864,
+    2,
+    0
+   ],
+   [
+    "bruno-senna",
+    "finished",
+    121.81289286595347,
     2,
     0
    ],
    [
     "timo-glock",
     "finished",
-    211.5902516629394,
-    3,
-    0
-   ],
-   [
-    "charles-pic",
-    "finished",
-    229.7179425874656,
+    157.4241158379582,
     2,
     0
    ],
    [
     "vitaly-petrov",
     "finished",
-    235.01255634953304,
+    195.61412536921762,
+    3,
+    0
+   ],
+   [
+    "charles-pic",
+    "finished",
+    212.70411024094392,
+    2,
+    0
+   ],
+   [
+    "pedro-de-la-rosa",
+    "finished",
+    218.5941761295835,
+    2,
+    0
+   ],
+   [
+    "narain-karthikeyan",
+    "finished",
+    226.06147428254826,
+    2,
+    0
+   ],
+   [
+    "heikki-kovalainen",
+    "accident",
+    null,
+    1,
+    0
+   ]
+  ]
+ },
+ "2012:g2": {
+  "sha256": "3fc16655b0295d26eb0a5f6046595c1e7f382064aa58eaf383013cc5489a1a12",
+  "types": [
+   "call",
+   "contact",
+   "control",
+   "dnf",
+   "fastest",
+   "flag",
+   "investigation",
+   "mistake",
+   "no-action",
+   "pass",
+   "pit",
+   "swap",
+   "yellow"
+  ],
+  "rows": [
+   [
+    "lewis-hamilton",
+    "finished",
+    0,
+    2,
+    0
+   ],
+   [
+    "mark-webber",
+    "finished",
+    26.217621944138955,
+    2,
+    0
+   ],
+   [
+    "sebastian-vettel",
+    "finished",
+    45.459785832345005,
+    2,
+    0
+   ],
+   [
+    "jenson-button",
+    "finished",
+    58.04670613300459,
+    2,
+    0
+   ],
+   [
+    "michael-schumacher",
+    "finished",
+    71.98657988223295,
+    2,
+    0
+   ],
+   [
+    "sergio-perez",
+    "finished",
+    94.01643984898965,
+    2,
+    0
+   ],
+   [
+    "pastor-maldonado",
+    "finished",
+    94.8141918521751,
+    2,
+    0
+   ],
+   [
+    "kimi-raikkonen",
+    "finished",
+    98.39473400527368,
+    2,
+    0
+   ],
+   [
+    "kamui-kobayashi",
+    "finished",
+    101.01209904207462,
+    2,
+    0
+   ],
+   [
+    "nico-rosberg",
+    "finished",
+    108.44559404993106,
+    2,
+    0
+   ],
+   [
+    "felipe-massa",
+    "finished",
+    146.8632976437557,
+    2,
+    0
+   ],
+   [
+    "bruno-senna",
+    "finished",
+    152.2183886463754,
+    2,
+    0
+   ],
+   [
+    "daniel-ricciardo",
+    "finished",
+    163.43299544148158,
+    3,
+    0
+   ],
+   [
+    "paul-di-resta",
+    "finished",
+    164.18058631494114,
+    2,
+    0
+   ],
+   [
+    "nico-hulkenberg",
+    "finished",
+    177.20738507391707,
+    2,
+    0
+   ],
+   [
+    "jean-eric-vergne",
+    "finished",
+    180.4455726420765,
+    2,
+    0
+   ],
+   [
+    "vitaly-petrov",
+    "finished",
+    202.62848466081596,
+    2,
+    0
+   ],
+   [
+    "heikki-kovalainen",
+    "finished",
+    232.16289033334306,
+    2,
+    0
+   ],
+   [
+    "timo-glock",
+    "finished",
+    247.4731700480179,
+    2,
+    0
+   ],
+   [
+    "charles-pic",
+    "finished",
+    249.776307659954,
+    2,
+    0
+   ],
+   [
+    "pedro-de-la-rosa",
+    "finished",
+    270.23207847037156,
+    2,
+    0
+   ],
+   [
+    "fernando-alonso",
+    "mechanical",
+    null,
+    0,
+    0
+   ],
+   [
+    "romain-grosjean",
+    "collision",
+    null,
+    0,
+    0
+   ],
+   [
+    "narain-karthikeyan",
+    "mechanical",
+    null,
+    0,
+    0
+   ]
+  ]
+ },
+ "2012:orders": {
+  "sha256": "51830781f42b5961bd3c35add44a9a55ce0b71a6f5d6b053977bcbd3aefcc75c",
+  "types": [
+   "call",
+   "contact",
+   "control",
+   "dnf",
+   "fastest",
+   "flag",
+   "investigation",
+   "lead",
+   "mistake",
+   "no-action",
+   "pass",
+   "pit",
+   "sc",
+   "sc-in",
+   "yellow"
+  ],
+  "rows": [
+   [
+    "kimi-raikkonen",
+    "finished",
+    0,
+    2,
+    0
+   ],
+   [
+    "fernando-alonso",
+    "finished",
+    3.0336273167094987,
+    2,
+    0
+   ],
+   [
+    "romain-grosjean",
+    "finished",
+    54.74486701924252,
+    3,
+    0
+   ],
+   [
+    "nico-hulkenberg",
+    "finished",
+    67.2362045109021,
+    3,
+    0
+   ],
+   [
+    "kamui-kobayashi",
+    "finished",
+    76.25381810723047,
+    2,
+    0
+   ],
+   [
+    "daniel-ricciardo",
+    "finished",
+    77.93384858485388,
+    2,
+    0
+   ],
+   [
+    "michael-schumacher",
+    "finished",
+    90.33356057608671,
+    2,
+    0
+   ],
+   [
+    "felipe-massa",
+    "finished",
+    103.8810115440383,
+    2,
+    0
+   ],
+   [
+    "mark-webber",
+    "finished",
+    108.16677996023918,
+    2,
+    0
+   ],
+   [
+    "vitaly-petrov",
+    "finished",
+    120.22472498791012,
+    2,
+    0
+   ],
+   [
+    "paul-di-resta",
+    "finished",
+    121.34544620879478,
+    2,
+    0
+   ],
+   [
+    "bruno-senna",
+    "finished",
+    122.96544613302649,
+    2,
+    0
+   ],
+   [
+    "jean-eric-vergne",
+    "finished",
+    152.7439106207521,
+    2,
+    0
+   ],
+   [
+    "charles-pic",
+    "finished",
+    163.48631535401546,
+    2,
+    0
+   ],
+   [
+    "pedro-de-la-rosa",
+    "finished",
+    190.67161607867274,
+    2,
+    0
+   ],
+   [
+    "timo-glock",
+    "finished",
+    204.01103068018074,
+    3,
+    0
+   ],
+   [
+    "heikki-kovalainen",
+    "finished",
+    206.51541154392908,
     2,
     0
    ],
@@ -5606,28 +5583,35 @@
    ],
    [
     "lewis-hamilton",
-    "fuel",
-    null,
-    2,
-    0
-   ],
-   [
-    "mark-webber",
     "mechanical",
     null,
     2,
     0
    ],
    [
-    "michael-schumacher",
+    "sergio-perez",
     "collision",
     null,
     1,
     0
    ],
    [
-    "pedro-de-la-rosa",
+    "nico-rosberg",
     "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "pastor-maldonado",
+    "collision",
+    null,
+    1,
+    0
+   ],
+   [
+    "sebastian-vettel",
+    "collision",
     null,
     0,
     0
@@ -5642,7 +5626,7 @@
   ]
  },
  "2012:hot": {
-  "sha256": "168e97b9052ef888fab9bd83f9bd0ce87f902a4c11c48803c0c8a098b0356e56",
+  "sha256": "62e35f79c1a6b3aae87941ccd0d602c7b19deca8cc7273825b64878c2b5be7ff",
   "types": [
    "call",
    "contact",
@@ -5661,140 +5645,132 @@
    "restart",
    "sc",
    "sc-in",
-   "swap",
    "yellow"
   ],
   "rows": [
    [
-    "felipe-massa",
+    "mark-webber",
     "finished",
     0,
     2,
     0
    ],
    [
-    "mark-webber",
+    "sebastian-vettel",
     "finished",
-    14.862343721226352,
-    3,
+    21.276017816844615,
+    2,
+    0
+   ],
+   [
+    "fernando-alonso",
+    "finished",
+    67.90040614328063,
+    2,
     0
    ],
    [
     "pastor-maldonado",
     "finished",
-    30.114540221607967,
-    3,
-    0
-   ],
-   [
-    "kimi-raikkonen",
-    "finished",
-    35.95574334073626,
-    3,
-    0
-   ],
-   [
-    "nico-rosberg",
-    "finished",
-    43.233078414375086,
-    3,
-    0
-   ],
-   [
-    "sergio-perez",
-    "finished",
-    67.52324536097694,
+    69.45936788633571,
     2,
     0
    ],
    [
     "daniel-ricciardo",
     "finished",
-    68.8925658626722,
-    2,
-    0
-   ],
-   [
-    "paul-di-resta",
-    "finished",
-    83.17592964694086,
+    88.66548529224474,
     2,
     0
    ],
    [
     "kamui-kobayashi",
     "finished",
-    88.59628158780106,
-    3,
-    0
-   ],
-   [
-    "michael-schumacher",
-    "finished",
-    110.21853573239059,
-    3,
-    0
-   ],
-   [
-    "lewis-hamilton",
-    "finished",
-    121.77798555847949,
+    95.28422255891655,
     2,
     0
    ],
    [
-    "nico-hulkenberg",
+    "felipe-massa",
     "finished",
-    130.67940938080574,
-    3,
-    0
-   ],
-   [
-    "jean-eric-vergne",
-    "finished",
-    137.57377858803557,
-    2,
-    0
-   ],
-   [
-    "romain-grosjean",
-    "finished",
-    153.90895998793167,
-    2,
-    0
-   ],
-   [
-    "bruno-senna",
-    "finished",
-    162.12499510175803,
-    2,
-    0
-   ],
-   [
-    "pedro-de-la-rosa",
-    "finished",
-    191.88757750537752,
+    142.0736029307409,
     2,
     0
    ],
    [
     "timo-glock",
     "finished",
-    245.6931071732106,
-    3,
-    0
-   ],
-   [
-    "narain-karthikeyan",
-    "finished",
-    318.35303811612084,
+    142.1293527909129,
     2,
     0
    ],
    [
-    "fernando-alonso",
-    "collision",
-    null,
+    "romain-grosjean",
+    "finished",
+    142.63314177647317,
+    2,
+    0
+   ],
+   [
+    "lewis-hamilton",
+    "finished",
+    143.0275228260798,
+    2,
+    0
+   ],
+   [
+    "michael-schumacher",
+    "finished",
+    152.98044358468542,
+    2,
+    0
+   ],
+   [
+    "nico-hulkenberg",
+    "finished",
+    164.4974286026527,
+    2,
+    0
+   ],
+   [
+    "jean-eric-vergne",
+    "finished",
+    171.91057616457783,
+    2,
+    0
+   ],
+   [
+    "sergio-perez",
+    "finished",
+    177.56012107616516,
+    2,
+    0
+   ],
+   [
+    "paul-di-resta",
+    "finished",
+    192.59187209378433,
+    2,
+    0
+   ],
+   [
+    "bruno-senna",
+    "finished",
+    221.5972114158185,
+    3,
+    0
+   ],
+   [
+    "heikki-kovalainen",
+    "finished",
+    247.5380264810483,
+    2,
+    0
+   ],
+   [
+    "pedro-de-la-rosa",
+    "finished",
+    268.0680544470333,
     2,
     0
    ],
@@ -5802,21 +5778,28 @@
     "jenson-button",
     "mechanical",
     null,
-    1,
+    2,
     0
    ],
    [
-    "heikki-kovalainen",
+    "narain-karthikeyan",
     "mechanical",
     null,
-    1,
+    2,
     0
    ],
    [
-    "sebastian-vettel",
+    "nico-rosberg",
     "mechanical",
     null,
-    1,
+    2,
+    0
+   ],
+   [
+    "kimi-raikkonen",
+    "accident",
+    null,
+    0,
     0
    ],
    [
@@ -5836,7 +5819,7 @@
   ]
  },
  "2015:g1": {
-  "sha256": "e314a4afca0b8dc34184023210fce8871430e9dcdb26162628cab8d922135d6f",
+  "sha256": "680024ed4c90d997cf33959ca2b412d056486407ac6b3d694e34bec94dc31df7",
   "types": [
    "call",
    "contact",
@@ -5844,12 +5827,8 @@
    "dnf",
    "fastest",
    "flag",
-   "investigation",
    "mistake",
-   "no-action",
    "pass",
-   "penalty",
-   "penalty-served",
    "pit",
    "sc-in",
    "swap",
@@ -5861,137 +5840,137 @@
     "lewis-hamilton",
     "finished",
     0,
-    3,
-    0
-   ],
-   [
-    "daniil-kvyat",
-    "finished",
-    39.23193982097291,
-    3,
-    0
-   ],
-   [
-    "felipe-massa",
-    "finished",
-    66.94716792245617,
-    3,
-    0
-   ],
-   [
-    "nico-hulkenberg",
-    "finished",
-    76.65539075658035,
-    3,
-    0
-   ],
-   [
-    "kimi-raikkonen",
-    "finished",
-    84.54156442339081,
-    3,
+    2,
     0
    ],
    [
     "sebastian-vettel",
     "finished",
-    92.99090292784967,
-    3,
+    31.994058520609542,
+    2,
+    0
+   ],
+   [
+    "daniil-kvyat",
+    "finished",
+    35.79547824020574,
+    2,
     0
    ],
    [
     "daniel-ricciardo",
     "finished",
-    93.9798735034583,
-    3,
+    46.17787108790617,
+    2,
+    0
+   ],
+   [
+    "kimi-raikkonen",
+    "finished",
+    48.38936327828196,
+    2,
     0
    ],
    [
     "nico-rosberg",
     "finished",
-    120.13672647011845,
-    3,
+    68.58648606719544,
+    2,
+    0
+   ],
+   [
+    "nico-hulkenberg",
+    "finished",
+    95.98461079012941,
+    2,
     0
    ],
    [
     "max-verstappen",
     "finished",
-    126.46169460452529,
+    97.95656338386107,
+    2,
+    0
+   ],
+   [
+    "sergio-perez",
+    "finished",
+    104.01859018704363,
+    2,
+    0
+   ],
+   [
+    "jenson-button",
+    "finished",
+    133.737550016991,
     3,
     0
    ],
    [
-    "esteban-gutierrez",
+    "romain-grosjean",
     "finished",
-    130.9598855993745,
-    3,
-    0
-   ],
-   [
-    "fernando-alonso",
-    "finished",
-    134.0474134283195,
+    138.02876931209175,
     2,
     0
    ],
    [
     "carlos-sainz-jr",
     "finished",
-    140.93356459550614,
+    140.6759381875554,
+    2,
+    0
+   ],
+   [
+    "fernando-alonso",
+    "finished",
+    141.00827805988047,
     2,
     0
    ],
    [
     "pascal-wehrlein",
     "finished",
-    160.93919936014208,
+    157.28783093549282,
     3,
     0
    ],
    [
     "jolyon-palmer",
     "finished",
-    165.24259756420997,
-    2,
-    0
-   ],
-   [
-    "kevin-magnussen",
-    "finished",
-    167.00850373784033,
+    165.02681806654618,
     2,
     0
    ],
    [
     "marcus-ericsson",
     "finished",
-    217.79322140346449,
-    3,
+    191.10760977782138,
+    2,
+    0
+   ],
+   [
+    "kevin-magnussen",
+    "finished",
+    195.9003825580703,
+    2,
     0
    ],
    [
     "rio-haryanto",
     "finished",
-    241.3825421166939,
+    215.99746253432386,
     2,
     0
    ],
    [
-    "romain-grosjean",
+    "esteban-gutierrez",
     "mechanical",
     null,
-    2,
+    1,
     0
    ],
    [
-    "jenson-button",
-    "collision",
-    null,
-    2,
-    0
-   ],
-   [
-    "sergio-perez",
+    "felipe-massa",
     "mechanical",
     null,
     0,
@@ -6014,9 +5993,186 @@
   ]
  },
  "2015:g2": {
-  "sha256": "7f8c6cecbc61d4c25946599e8c3d0579d4c9b5cf294fa96eeb5b4710b6d9ef73",
+  "sha256": "2adb36c7bd77e052c3c55bca05c3d3b8c8d7b1ad78855ad7856ef31d40d42121",
   "types": [
    "call",
+   "control",
+   "dnf",
+   "fastest",
+   "flag",
+   "investigation",
+   "mistake",
+   "pass",
+   "penalty",
+   "penalty-served",
+   "pit",
+   "sc",
+   "sc-in",
+   "swap",
+   "yellow"
+  ],
+  "rows": [
+   [
+    "nico-rosberg",
+    "finished",
+    0,
+    2,
+    0
+   ],
+   [
+    "sebastian-vettel",
+    "finished",
+    0.9686002444050246,
+    2,
+    0
+   ],
+   [
+    "daniel-ricciardo",
+    "finished",
+    3.2956577246477536,
+    2,
+    0
+   ],
+   [
+    "felipe-massa",
+    "finished",
+    4.4500146225400385,
+    2,
+    0
+   ],
+   [
+    "valtteri-bottas",
+    "finished",
+    6.010632633151545,
+    2,
+    0
+   ],
+   [
+    "kimi-raikkonen",
+    "finished",
+    10.414408888812432,
+    2,
+    0
+   ],
+   [
+    "carlos-sainz-jr",
+    "finished",
+    68.87543127476965,
+    2,
+    0
+   ],
+   [
+    "max-verstappen",
+    "finished",
+    71.98167372535045,
+    2,
+    0
+   ],
+   [
+    "sergio-perez",
+    "finished",
+    72.28999969186316,
+    2,
+    0
+   ],
+   [
+    "daniil-kvyat",
+    "finished",
+    139.06190178478573,
+    3,
+    0
+   ],
+   [
+    "esteban-gutierrez",
+    "finished",
+    150.3395799582304,
+    2,
+    0
+   ],
+   [
+    "fernando-alonso",
+    "finished",
+    154.54894063147003,
+    2,
+    0
+   ],
+   [
+    "jolyon-palmer",
+    "finished",
+    157.75144791437015,
+    3,
+    0
+   ],
+   [
+    "felipe-nasr",
+    "finished",
+    163.95587070467354,
+    3,
+    0
+   ],
+   [
+    "romain-grosjean",
+    "finished",
+    165.21048113395136,
+    2,
+    0
+   ],
+   [
+    "rio-haryanto",
+    "finished",
+    167.363656985116,
+    2,
+    0
+   ],
+   [
+    "marcus-ericsson",
+    "finished",
+    167.75140634084346,
+    2,
+    0
+   ],
+   [
+    "kevin-magnussen",
+    "finished",
+    168.39442427892482,
+    2,
+    0
+   ],
+   [
+    "nico-hulkenberg",
+    "mechanical",
+    null,
+    2,
+    0
+   ],
+   [
+    "lewis-hamilton",
+    "accident",
+    null,
+    2,
+    0
+   ],
+   [
+    "pascal-wehrlein",
+    "mechanical",
+    null,
+    2,
+    0
+   ],
+   [
+    "jenson-button",
+    "mechanical",
+    null,
+    1,
+    0
+   ]
+  ]
+ },
+ "2015:orders": {
+  "sha256": "3d0432f48426fb5cca6a905b830c43f462f790a1c1c1cef9100b4826f94d9374",
+  "types": [
+   "call",
+   "contact",
    "control",
    "dnf",
    "fastest",
@@ -6027,14 +6183,15 @@
    "pass",
    "penalty",
    "penalty-applied",
-   "penalty-carried",
    "pit",
+   "sc",
+   "sc-in",
    "swap",
    "yellow"
   ],
   "rows": [
    [
-    "lewis-hamilton",
+    "daniel-ricciardo",
     "finished",
     0,
     2,
@@ -6043,318 +6200,141 @@
    [
     "sebastian-vettel",
     "finished",
-    6.541291956755231,
-    3,
+    9.756027010153048,
+    2,
     0
    ],
    [
     "nico-rosberg",
     "finished",
-    7.803404453028634,
-    3,
-    0
-   ],
-   [
-    "daniel-ricciardo",
-    "finished",
-    24.9414300307144,
-    3,
-    0
-   ],
-   [
-    "felipe-massa",
-    "finished",
-    43.659391037452224,
+    10.621896553879196,
     2,
-    0
-   ],
-   [
-    "valtteri-bottas",
-    "finished",
-    61.73617248246319,
-    3,
-    0
-   ],
-   [
-    "sergio-perez",
-    "finished",
-    68.83630647213795,
-    3,
-    0
-   ],
-   [
-    "kimi-raikkonen",
-    "finished",
-    82.14158595452955,
-    3,
-    0
-   ],
-   [
-    "daniil-kvyat",
-    "finished",
-    87.30618893108567,
-    2,
-    0
-   ],
-   [
-    "carlos-sainz-jr",
-    "finished",
-    88.9717112394892,
-    3,
-    0
-   ],
-   [
-    "esteban-gutierrez",
-    "finished",
-    110.80903524259429,
-    3,
-    0
-   ],
-   [
-    "max-verstappen",
-    "finished",
-    113.74966747325288,
-    3,
-    0
-   ],
-   [
-    "nico-hulkenberg",
-    "finished",
-    117.40704969990747,
-    3,
     5
    ],
    [
-    "fernando-alonso",
+    "lewis-hamilton",
     "finished",
-    134.06985165688457,
-    2,
-    0
-   ],
-   [
-    "jenson-button",
-    "finished",
-    135.40748541812718,
-    2,
-    0
-   ],
-   [
-    "felipe-nasr",
-    "finished",
-    155.62713535799412,
-    2,
-    0
-   ],
-   [
-    "romain-grosjean",
-    "finished",
-    171.81231905817094,
-    2,
-    0
-   ],
-   [
-    "pascal-wehrlein",
-    "finished",
-    185.47444507772707,
-    2,
-    0
-   ],
-   [
-    "jolyon-palmer",
-    "finished",
-    196.21821860365526,
-    2,
-    0
-   ],
-   [
-    "kevin-magnussen",
-    "finished",
-    214.14068671503082,
-    2,
-    0
-   ],
-   [
-    "rio-haryanto",
-    "finished",
-    233.6340616315456,
-    2,
-    0
-   ],
-   [
-    "marcus-ericsson",
-    "mechanical",
-    null,
-    1,
-    0
-   ]
-  ]
- },
- "2015:orders": {
-  "sha256": "e583448cc57f0822bdfdc89d79d811669991c58ed4122838bba1bac21c6b79fb",
-  "types": [
-   "call",
-   "contact",
-   "control",
-   "dnf",
-   "fastest",
-   "flag",
-   "investigation",
-   "issue",
-   "lead",
-   "mistake",
-   "no-action",
-   "pass",
-   "pit",
-   "sc",
-   "sc-in",
-   "yellow"
-  ],
-  "rows": [
-   [
-    "daniel-ricciardo",
-    "finished",
-    0,
-    3,
-    0
-   ],
-   [
-    "valtteri-bottas",
-    "finished",
-    4.188446100948568,
-    3,
-    0
-   ],
-   [
-    "sebastian-vettel",
-    "finished",
-    13.659493169992857,
+    11.881499779773549,
     3,
     0
    ],
    [
     "kimi-raikkonen",
     "finished",
-    41.55005569998684,
-    3,
-    0
-   ],
-   [
-    "nico-hulkenberg",
-    "finished",
-    52.719954932549626,
-    3,
-    0
-   ],
-   [
-    "esteban-gutierrez",
-    "finished",
-    81.45222820279923,
-    3,
-    0
-   ],
-   [
-    "fernando-alonso",
-    "finished",
-    82.4298526988814,
-    3,
+    12.888104103920341,
+    2,
     0
    ],
    [
     "sergio-perez",
     "finished",
-    92.32548581505489,
+    20.378599319470595,
     2,
     0
    ],
    [
-    "felipe-massa",
+    "nico-hulkenberg",
     "finished",
-    97.61795834061377,
+    26.677999726432972,
     2,
     0
    ],
    [
     "romain-grosjean",
     "finished",
-    98.39531465772416,
+    121.11860452808742,
     2,
     0
    ],
    [
-    "max-verstappen",
+    "fernando-alonso",
     "finished",
-    105.0566820569893,
+    127.46221313346632,
     2,
     0
    ],
    [
-    "felipe-nasr",
+    "carlos-sainz-jr",
     "finished",
-    115.32198646910638,
+    128.87289583446454,
     2,
     0
    ],
    [
-    "pascal-wehrlein",
+    "esteban-gutierrez",
     "finished",
-    121.34778501786695,
-    2,
-    0
-   ],
-   [
-    "jenson-button",
-    "finished",
-    129.23344114264273,
+    129.2227802215557,
     2,
     0
    ],
    [
     "jolyon-palmer",
     "finished",
-    138.24356746064586,
+    134.75602571152103,
     3,
+    0
+   ],
+   [
+    "felipe-massa",
+    "finished",
+    135.25441029327885,
+    2,
     0
    ],
    [
     "rio-haryanto",
     "finished",
-    165.1864020703324,
+    135.4044102932785,
+    2,
+    0
+   ],
+   [
+    "jenson-button",
+    "finished",
+    136.42791189312356,
+    2,
+    0
+   ],
+   [
+    "felipe-nasr",
+    "finished",
+    137.28484033784844,
+    2,
+    0
+   ],
+   [
+    "pascal-wehrlein",
+    "finished",
+    138.38155909368288,
     2,
     0
    ],
    [
     "marcus-ericsson",
     "finished",
-    171.00908950588564,
+    139.71201538274272,
     2,
     0
    ],
    [
     "kevin-magnussen",
     "finished",
-    178.7796931404191,
+    221.72290236486424,
     2,
     0
    ],
    [
-    "lewis-hamilton",
-    "fuel",
-    null,
-    4,
-    0
-   ],
-   [
-    "nico-rosberg",
-    "fuel",
-    null,
-    3,
-    0
-   ],
-   [
-    "carlos-sainz-jr",
+    "max-verstappen",
     "accident",
     null,
-    2,
+    1,
+    0
+   ],
+   [
+    "valtteri-bottas",
+    "mechanical",
+    null,
+    1,
     0
    ],
    [
@@ -6367,13 +6347,12 @@
   ]
  },
  "2015:hot": {
-  "sha256": "50fa2e524b94df2f3f061c97ed6627e8b391516156d2d87377ba0f64f1e4ee49",
+  "sha256": "1e5ae58630abcafb9d0dfcc9b974057e2ae5bf50abac089b45965b361ac3b857",
   "types": [
    "call",
    "contact",
    "control",
    "dnf",
-   "fastest",
    "flag",
    "investigation",
    "lead",
@@ -6384,8 +6363,10 @@
    "penalty-carried",
    "penalty-served",
    "pit",
-   "puncture",
-   "swap",
+   "red",
+   "restart",
+   "sc",
+   "sc-in",
    "yellow"
   ],
   "rows": [
@@ -6393,152 +6374,152 @@
     "lewis-hamilton",
     "finished",
     0,
-    3,
-    5
+    2,
+    0
    ],
    [
     "kimi-raikkonen",
     "finished",
-    11.51250949066798,
-    3,
+    3.8342372781189624,
+    2,
     0
-   ],
-   [
-    "nico-rosberg",
-    "finished",
-    39.504701201260104,
-    3,
-    5
    ],
    [
     "daniel-ricciardo",
     "finished",
-    48.50079175206156,
-    3,
-    0
+    12.09999672932554,
+    2,
+    5
    ],
    [
-    "max-verstappen",
+    "fernando-alonso",
     "finished",
-    64.7337266539389,
-    3,
-    5
+    71.40269207432993,
+    2,
+    0
    ],
    [
     "esteban-gutierrez",
     "finished",
-    71.32340336710695,
-    3,
-    0
-   ],
-   [
-    "sebastian-vettel",
-    "finished",
-    71.66270208368769,
+    74.004013521655,
     2,
     0
    ],
    [
     "daniil-kvyat",
     "finished",
-    72.77316534650072,
-    3,
-    0
-   ],
-   [
-    "nico-hulkenberg",
-    "finished",
-    72.90203484979611,
-    3,
+    74.91892643956817,
+    2,
     5
    ],
    [
-    "valtteri-bottas",
+    "max-verstappen",
     "finished",
-    107.07808938752896,
+    75.34142905811404,
     2,
-    0
+    5
    ],
    [
-    "fernando-alonso",
+    "jenson-button",
     "finished",
-    112.5361629028539,
+    76.98010607255583,
     2,
     0
    ],
    [
     "sergio-perez",
     "finished",
-    145.23232403598195,
-    3,
-    5
-   ],
-   [
-    "romain-grosjean",
-    "finished",
-    147.73738031953235,
-    2,
-    0
-   ],
-   [
-    "jenson-button",
-    "finished",
-    163.29046745062624,
-    2,
-    5
-   ],
-   [
-    "jolyon-palmer",
-    "finished",
-    168.5426700755861,
-    2,
-    0
-   ],
-   [
-    "felipe-massa",
-    "finished",
-    180.26613674047985,
-    2,
-    0
-   ],
-   [
-    "pascal-wehrlein",
-    "finished",
-    202.39950913065059,
-    2,
-    5
-   ],
-   [
-    "marcus-ericsson",
-    "finished",
-    204.59691542997643,
+    78.63840844954939,
     2,
     0
    ],
    [
     "rio-haryanto",
     "finished",
-    220.05790318863365,
+    79.9787010430955,
+    2,
+    0
+   ],
+   [
+    "sebastian-vettel",
+    "finished",
+    83.82440593861338,
     2,
     5
    ],
    [
-    "kevin-magnussen",
+    "felipe-massa",
     "finished",
-    239.5933497631695,
+    84.23123276118349,
+    2,
+    5
+   ],
+   [
+    "valtteri-bottas",
+    "finished",
+    170.709597886158,
+    2,
+    0
+   ],
+   [
+    "jolyon-palmer",
+    "finished",
+    174.002032339793,
     2,
     0
    ],
    [
     "carlos-sainz-jr",
-    "mechanical",
+    "finished",
+    175.2900336462908,
+    2,
+    0
+   ],
+   [
+    "romain-grosjean",
+    "finished",
+    177.18423576958958,
+    2,
+    5
+   ],
+   [
+    "pascal-wehrlein",
+    "finished",
+    178.67643720501655,
+    2,
+    5
+   ],
+   [
+    "felipe-nasr",
+    "finished",
+    179.01407593751446,
+    2,
+    0
+   ],
+   [
+    "kevin-magnussen",
+    "finished",
+    232.31249701098477,
+    2,
+    0
+   ],
+   [
+    "marcus-ericsson",
+    "finished",
+    233.51173840211413,
+    2,
+    0
+   ],
+   [
+    "nico-rosberg",
+    "accident",
     null,
     2,
     0
    ],
    [
-    "felipe-nasr",
-    "collision",
+    "nico-hulkenberg",
+    "mechanical",
     null,
     1,
     0
@@ -6546,7 +6527,7 @@
   ]
  },
  "2021:g1": {
-  "sha256": "3706c6cc9bdde922a154835b6663f7e757259bb9add9ed7b18a30526eb59b068",
+  "sha256": "e40d7b21368fda9790d76b2a1a0fdf12b656ebffa3b6c712208135c4f865cff4",
   "types": [
    "call",
    "contact",
@@ -6556,14 +6537,9 @@
    "flag",
    "investigation",
    "mistake",
+   "no-action",
    "pass",
-   "penalty",
-   "penalty-applied",
-   "penalty-served",
    "pit",
-   "sc",
-   "sc-in",
-   "swap",
    "yellow"
   ],
   "rows": [
@@ -6571,164 +6547,158 @@
     "max-verstappen",
     "finished",
     0,
-    3,
-    0
-   ],
-   [
-    "george-russell",
-    "finished",
-    12.71580132399231,
-    3,
-    0
-   ],
-   [
-    "lando-norris",
-    "finished",
-    15.714773487360617,
-    3,
+    2,
     0
    ],
    [
     "sergio-perez",
     "finished",
-    21.109990199379354,
-    3,
-    5
+    6.282460106453982,
+    2,
+    0
    ],
    [
-    "charles-leclerc",
+    "lando-norris",
     "finished",
-    26.360538263667877,
-    3,
+    26.4950716875519,
+    2,
+    0
+   ],
+   [
+    "george-russell",
+    "finished",
+    32.13846074589492,
+    2,
     0
    ],
    [
     "carlos-sainz-jr",
     "finished",
-    47.68258041109675,
-    4,
+    35.48647081211675,
+    2,
     0
    ],
    [
     "oscar-piastri",
     "finished",
-    50.22360708516135,
-    4,
+    58.4235866341387,
+    3,
     0
    ],
    [
-    "fernando-alonso",
+    "lewis-hamilton",
     "finished",
-    56.0320508939576,
-    4,
+    66.34500696481791,
+    2,
     0
    ],
    [
-    "esteban-ocon",
+    "charles-leclerc",
     "finished",
-    93.7906434818251,
+    85.17622941563513,
+    3,
+    0
+   ],
+   [
+    "nico-hulkenberg",
+    "finished",
+    100.69609773622778,
     2,
     0
    ],
    [
     "alexander-albon",
     "finished",
-    97.62168861119699,
+    110.87717951699688,
     2,
     0
-   ],
-   [
-    "valtteri-bottas",
-    "finished",
-    99.73464787680405,
-    2,
-    0
-   ],
-   [
-    "daniel-ricciardo",
-    "finished",
-    105.21906252102326,
-    2,
-    0
-   ],
-   [
-    "nico-hulkenberg",
-    "finished",
-    113.92804960344347,
-    2,
-    10
    ],
    [
     "lance-stroll",
     "finished",
-    121.08999090252019,
+    111.44916868714881,
+    2,
+    0
+   ],
+   [
+    "fernando-alonso",
+    "finished",
+    127.80573699083743,
+    2,
+    0
+   ],
+   [
+    "logan-sargeant",
+    "finished",
+    146.81469187646053,
+    2,
+    0
+   ],
+   [
+    "yuki-tsunoda",
+    "finished",
+    148.00949302263234,
     2,
     0
    ],
    [
     "pierre-gasly",
     "finished",
-    130.26386544388515,
+    177.06699796580415,
     2,
     0
    ],
    [
     "kevin-magnussen",
     "finished",
-    134.95623290814,
+    179.694951993607,
     2,
     0
    ],
    [
     "guanyu-zhou",
     "finished",
-    146.7961004057479,
+    217.05871678018502,
     2,
     0
    ],
    [
-    "logan-sargeant",
+    "esteban-ocon",
     "mechanical",
     null,
     2,
     0
    ],
    [
-    "lewis-hamilton",
+    "daniel-ricciardo",
     "mechanical",
     null,
-    3,
+    2,
     0
    ],
    [
-    "yuki-tsunoda",
-    "collision",
+    "valtteri-bottas",
+    "mechanical",
     null,
-    2,
+    1,
     0
    ]
   ]
  },
  "2021:g2": {
-  "sha256": "2f72aa7ac45114ac99c897fde6dd719b31f7bb08d42a84a81bbcedcc63a4b255",
+  "sha256": "fe0d8f6bab6bb4625b00cf3453d31d7a1054b8d2d9fa340de2092d7560d9222e",
   "types": [
    "call",
-   "contact",
    "control",
    "dnf",
    "fastest",
    "flag",
-   "investigation",
    "issue",
    "mistake",
-   "no-action",
    "pass",
-   "penalty",
-   "penalty-served",
    "pit",
-   "sc",
    "sc-in",
-   "swap",
+   "vsc",
    "yellow"
   ],
   "rows": [
@@ -6736,137 +6706,137 @@
     "max-verstappen",
     "finished",
     0,
-    3,
-    0
-   ],
-   [
-    "charles-leclerc",
-    "finished",
-    5.74463030370498,
-    3,
-    0
-   ],
-   [
-    "oscar-piastri",
-    "finished",
-    6.083999075596694,
-    3,
-    0
-   ],
-   [
-    "lewis-hamilton",
-    "finished",
-    8.636895313901732,
-    3,
+    2,
     0
    ],
    [
     "sergio-perez",
     "finished",
-    9.196036724789337,
-    3,
+    34.108211538931755,
+    2,
+    0
+   ],
+   [
+    "oscar-piastri",
+    "finished",
+    37.26919974959765,
+    2,
+    0
+   ],
+   [
+    "george-russell",
+    "finished",
+    59.81475283528289,
+    2,
     0
    ],
    [
     "lando-norris",
     "finished",
-    29.23183326608705,
-    4,
+    68.80694964152099,
+    2,
     0
    ],
    [
     "carlos-sainz-jr",
     "finished",
-    91.27895641564191,
-    3,
+    82.96852999071962,
+    2,
     0
    ],
    [
     "daniel-ricciardo",
     "finished",
-    95.11781533231442,
+    92.23961937031163,
     2,
     0
    ],
    [
     "alexander-albon",
     "finished",
-    98.35579276223234,
+    104.57287087253826,
     2,
     0
    ],
    [
-    "fernando-alonso",
+    "pierre-gasly",
     "finished",
-    101.54636777024098,
+    154.58194000250114,
     3,
     0
    ],
    [
     "nico-hulkenberg",
     "finished",
-    101.60282088303029,
-    2,
-    0
-   ],
-   [
-    "lance-stroll",
-    "finished",
-    103.63248612765346,
-    2,
-    0
-   ],
-   [
-    "esteban-ocon",
-    "finished",
-    106.40258864534553,
-    2,
-    0
-   ],
-   [
-    "kevin-magnussen",
-    "finished",
-    107.84319123189562,
+    161.49746383498677,
     2,
     0
    ],
    [
     "yuki-tsunoda",
     "finished",
-    177.46763431264935,
-    3,
+    164.28621617964563,
+    2,
+    0
+   ],
+   [
+    "kevin-magnussen",
+    "finished",
+    171.38664235901433,
+    2,
     0
    ],
    [
     "valtteri-bottas",
     "finished",
-    177.73295839478214,
+    176.83456724150528,
     2,
     0
    ],
    [
-    "logan-sargeant",
+    "esteban-ocon",
     "finished",
-    178.1282375817782,
+    232.18028108800627,
     2,
     0
    ],
    [
-    "george-russell",
-    "accident",
-    null,
+    "guanyu-zhou",
+    "finished",
+    268.7228128583247,
     3,
     0
    ],
    [
-    "pierre-gasly",
+    "lance-stroll",
+    "mechanical",
+    null,
+    2,
+    0
+   ],
+   [
+    "fernando-alonso",
+    "accident",
+    null,
+    2,
+    0
+   ],
+   [
+    "charles-leclerc",
+    "accident",
+    null,
+    1,
+    0
+   ],
+   [
+    "logan-sargeant",
     "mechanical",
     null,
     1,
     0
    ],
    [
-    "guanyu-zhou",
+    "lewis-hamilton",
     "mechanical",
     null,
     1,
@@ -6875,7 +6845,7 @@
   ]
  },
  "2021:orders": {
-  "sha256": "1f2ad20757a43418ddaccce07aac5974e0f7c9c8689d05b69120099b095eb70b",
+  "sha256": "8be6aeaf0940868579c8e10dc2b863c318b2c5be4dd7c2950342bb04221d6ed8",
   "types": [
    "call",
    "contact",
@@ -6889,140 +6859,141 @@
    "pit",
    "red",
    "restart",
+   "swap",
    "yellow"
   ],
   "rows": [
    [
-    "carlos-sainz-jr",
+    "lando-norris",
     "finished",
     0,
-    3,
+    2,
     0
    ],
    [
     "oscar-piastri",
     "finished",
-    26.744781184950625,
-    4,
+    1.7324243922575988,
+    2,
     0
    ],
    [
     "charles-leclerc",
     "finished",
-    42.431588306921185,
-    4,
+    12.411543727784192,
+    2,
+    0
+   ],
+   [
+    "george-russell",
+    "finished",
+    17.745865024352497,
+    2,
     0
    ],
    [
     "lewis-hamilton",
     "finished",
-    73.01782383358568,
+    67.63571600678097,
     3,
-    0
-   ],
-   [
-    "alexander-albon",
-    "finished",
-    94.81928303909899,
-    2,
     0
    ],
    [
     "yuki-tsunoda",
     "finished",
-    95.46023448451797,
-    3,
-    0
-   ],
-   [
-    "lance-stroll",
-    "finished",
-    109.96988946955025,
-    2,
-    0
-   ],
-   [
-    "kevin-magnussen",
-    "finished",
-    110.39187939573458,
-    2,
-    0
-   ],
-   [
-    "pierre-gasly",
-    "finished",
-    112.33651883630955,
-    2,
-    0
-   ],
-   [
-    "logan-sargeant",
-    "finished",
-    114.3005141234853,
-    2,
-    0
-   ],
-   [
-    "guanyu-zhou",
-    "finished",
-    121.77834664115926,
+    81.7623410094975,
     2,
     0
    ],
    [
     "nico-hulkenberg",
     "finished",
-    148.35214096559775,
+    94.47837747615631,
+    2,
+    0
+   ],
+   [
+    "fernando-alonso",
+    "finished",
+    97.28339515348307,
+    2,
+    0
+   ],
+   [
+    "lance-stroll",
+    "finished",
+    104.42006777744882,
+    2,
+    0
+   ],
+   [
+    "kevin-magnussen",
+    "finished",
+    122.76406270092866,
+    2,
+    0
+   ],
+   [
+    "valtteri-bottas",
+    "finished",
+    135.9187209690299,
+    2,
+    0
+   ],
+   [
+    "logan-sargeant",
+    "finished",
+    136.84535362257338,
+    2,
+    0
+   ],
+   [
+    "pierre-gasly",
+    "finished",
+    144.6421692992035,
     2,
     0
    ],
    [
     "esteban-ocon",
     "finished",
-    152.54810697005996,
+    154.5391633338877,
     2,
+    0
+   ],
+   [
+    "guanyu-zhou",
+    "finished",
+    168.65814724906613,
+    2,
+    0
+   ],
+   [
+    "carlos-sainz-jr",
+    "mechanical",
+    null,
+    3,
     0
    ],
    [
     "max-verstappen",
     "fuel",
     null,
-    4,
+    3,
     0
    ],
    [
     "sergio-perez",
     "fuel",
     null,
-    3,
-    0
-   ],
-   [
-    "valtteri-bottas",
-    "mechanical",
-    null,
     2,
     0
    ],
    [
-    "george-russell",
-    "accident",
+    "alexander-albon",
+    "collision",
     null,
     1,
-    0
-   ],
-   [
-    "lando-norris",
-    "accident",
-    null,
-    1,
-    0
-   ],
-   [
-    "fernando-alonso",
-    "mechanical",
-    null,
-    0,
     0
    ],
    [
@@ -7035,7 +7006,7 @@
   ]
  },
  "2021:hot": {
-  "sha256": "6864ac61833d3111555e6ebe4307597b4261cd872c9240963ee997c7e1c12f33",
+  "sha256": "9442b545b22a20a1d15d0ba093245ea147aa7ec2418c018c2f73081c154d6a7c",
   "types": [
    "call",
    "control",
@@ -7043,139 +7014,140 @@
    "fastest",
    "flag",
    "investigation",
+   "issue",
    "mistake",
    "pass",
    "penalty",
    "penalty-applied",
-   "penalty-carried",
    "penalty-served",
    "pit",
-   "swap"
+   "swap",
+   "yellow"
   ],
   "rows": [
    [
     "max-verstappen",
     "finished",
     0,
-    3,
+    2,
     0
    ],
    [
     "charles-leclerc",
     "finished",
-    20.817242038869153,
-    3,
-    0
+    27.400388071649104,
+    2,
+    5
    ],
    [
-    "carlos-sainz-jr",
+    "george-russell",
     "finished",
-    28.303791137313965,
-    3,
-    0
+    33.942194266142906,
+    2,
+    5
    ],
    [
     "oscar-piastri",
     "finished",
-    28.61501530510759,
-    3,
+    34.53052922179086,
+    2,
+    5
+   ],
+   [
+    "carlos-sainz-jr",
+    "finished",
+    39.14700842320508,
+    2,
+    0
+   ],
+   [
+    "lewis-hamilton",
+    "finished",
+    60.06746301167914,
+    2,
+    0
+   ],
+   [
+    "lando-norris",
+    "finished",
+    71.30090816986103,
+    2,
+    5
+   ],
+   [
+    "sergio-perez",
+    "finished",
+    79.64838481316292,
+    2,
     0
    ],
    [
     "fernando-alonso",
     "finished",
-    34.11537660706654,
-    3,
+    87.7552201295257,
+    2,
     5
    ],
    [
-    "lewis-hamilton",
+    "lance-stroll",
     "finished",
-    48.28019356153527,
-    3,
-    5
-   ],
-   [
-    "lando-norris",
-    "finished",
-    48.598654679480205,
-    3,
+    103.5701686063394,
+    2,
     0
-   ],
-   [
-    "george-russell",
-    "finished",
-    53.041347813415996,
-    3,
-    0
-   ],
-   [
-    "sergio-perez",
-    "finished",
-    64.93343360557083,
-    3,
-    5
    ],
    [
     "yuki-tsunoda",
     "finished",
-    86.07515243585112,
-    4,
-    0
+    103.85187230378597,
+    2,
+    5
    ],
    [
     "alexander-albon",
     "finished",
-    117.17340523985149,
+    111.07529069874363,
+    2,
+    5
+   ],
+   [
+    "esteban-ocon",
+    "finished",
+    138.25150057169958,
     2,
     0
    ],
    [
     "nico-hulkenberg",
     "finished",
-    120.34547111347729,
-    2,
-    0
-   ],
-   [
-    "kevin-magnussen",
-    "finished",
-    125.19547111347765,
+    161.75251748111168,
     2,
     5
    ],
    [
     "daniel-ricciardo",
     "finished",
-    126.37879554085885,
+    161.81366999971215,
     2,
     0
    ],
    [
-    "esteban-ocon",
+    "kevin-magnussen",
     "finished",
-    141.09033515659212,
+    178.7250297104356,
     2,
     0
    ],
    [
     "logan-sargeant",
     "finished",
-    145.33926689299187,
-    2,
-    5
-   ],
-   [
-    "valtteri-bottas",
-    "finished",
-    180.21306209534032,
-    2,
-    5
+    235.1098632906387,
+    3,
+    0
    ],
    [
     "guanyu-zhou",
     "finished",
-    189.9139921047008,
+    242.0091458127372,
     2,
     5
    ],
@@ -7187,7 +7159,7 @@
     0
    ],
    [
-    "lance-stroll",
+    "valtteri-bottas",
     "mechanical",
     null,
     1,
@@ -7196,12 +7168,11 @@
   ]
  },
  "2024:g1": {
-  "sha256": "b42d72eadd82a7153961411573648e2fa09d63387cf485a645bdee840dbeb0c8",
+  "sha256": "6a8398c4bfadd4cd4e876add581c52d9b37aea19b9dd993970dc611226f67ac9",
   "types": [
    "call",
    "contact",
    "control",
-   "damage",
    "dnf",
    "fastest",
    "flag",
@@ -7228,108 +7199,108 @@
     0
    ],
    [
-    "george-russell",
+    "oscar-piastri",
     "finished",
-    11.770839711441113,
-    2,
-    5
-   ],
-   [
-    "lando-norris",
-    "finished",
-    19.831073264210318,
+    21.088533221310172,
     2,
     0
    ],
    [
     "charles-leclerc",
     "finished",
-    26.20686673577893,
+    25.948050766205597,
     3,
     0
    ],
    [
-    "oscar-piastri",
+    "george-russell",
     "finished",
-    44.84259198306154,
-    3,
-    0
-   ],
-   [
-    "alexander-albon",
-    "finished",
-    83.68458260112402,
+    35.304576821514274,
     2,
     0
    ],
    [
+    "lando-norris",
+    "finished",
+    48.93197867804429,
+    2,
+    5
+   ],
+   [
     "lewis-hamilton",
     "finished",
-    89.14667705729335,
+    55.83750705453622,
     2,
     0
    ],
    [
     "fernando-alonso",
     "finished",
-    89.41667705729287,
+    61.50589568452415,
     2,
     0
    ],
    [
-    "carlos-sainz-jr",
+    "yuki-tsunoda",
     "finished",
-    90.21250104296541,
+    77.197469276206,
+    2,
+    0
+   ],
+   [
+    "esteban-ocon",
+    "finished",
+    99.69400243414293,
     2,
     0
    ],
    [
     "nico-hulkenberg",
     "finished",
-    99.1703881663716,
+    119.81960492621965,
+    3,
+    0
+   ],
+   [
+    "alexander-albon",
+    "finished",
+    130.37854394435908,
     2,
     0
    ],
    [
     "kevin-magnussen",
     "finished",
-    112.1192231144305,
+    130.8497462150981,
     2,
     0
    ],
    [
     "valtteri-bottas",
     "finished",
-    120.34974343010526,
+    153.96091228005844,
+    3,
+    0
+   ],
+   [
+    "guanyu-zhou",
+    "finished",
+    167.95335371441615,
     2,
     0
    ],
    [
     "logan-sargeant",
     "finished",
-    161.7467959159103,
+    181.24559882390076,
     2,
     0
    ],
    [
-    "guanyu-zhou",
-    "finished",
-    185.04786827788666,
-    2,
-    0
-   ],
-   [
-    "esteban-ocon",
-    "mechanical",
+    "carlos-sainz-jr",
+    "accident",
     null,
     2,
-    0
-   ],
-   [
-    "yuki-tsunoda",
-    "mechanical",
-    null,
-    1,
     0
    ],
    [
@@ -7363,293 +7334,286 @@
   ]
  },
  "2024:g2": {
-  "sha256": "0640b70d4337cf6d0c05f571c41daeaac98a2741e75fe179751bf30a87d5aafe",
+  "sha256": "330b81a672902b656c99a4da02e130d90a0fdedae9a7413fbd87cc3f9de1e470",
   "types": [
    "black-white",
    "call",
+   "contact",
    "control",
    "dnf",
    "fastest",
    "flag",
-   "lead",
+   "investigation",
    "mistake",
    "pass",
+   "penalty",
+   "penalty-applied",
    "pit",
-   "sc-in",
-   "swap",
    "track-limits",
-   "vsc",
    "yellow"
   ],
   "rows": [
    [
-    "max-verstappen",
+    "sergio-perez",
     "finished",
     0,
     2,
     0
    ],
    [
-    "sergio-perez",
+    "max-verstappen",
     "finished",
-    47.973647028448795,
-    2,
-    0
-   ],
-   [
-    "lando-norris",
-    "finished",
-    71.4144774889428,
-    3,
-    0
-   ],
-   [
-    "carlos-sainz-jr",
-    "finished",
-    74.88797892873208,
-    3,
-    0
-   ],
-   [
-    "george-russell",
-    "finished",
-    84.75991584372423,
-    3,
-    0
-   ],
-   [
-    "lewis-hamilton",
-    "finished",
-    96.37365024681003,
-    2,
-    0
-   ],
-   [
-    "alexander-albon",
-    "finished",
-    101.2062032953936,
-    2,
-    0
-   ],
-   [
-    "charles-leclerc",
-    "finished",
-    101.54638249030177,
+    10.904012530253567,
     2,
     0
    ],
    [
     "oscar-piastri",
     "finished",
-    102.88710396275292,
+    39.696398421703634,
+    3,
+    0
+   ],
+   [
+    "lando-norris",
+    "finished",
+    46.37175074550487,
+    2,
+    0
+   ],
+   [
+    "carlos-sainz-jr",
+    "finished",
+    51.50626671943428,
+    2,
+    0
+   ],
+   [
+    "george-russell",
+    "finished",
+    63.46637024962365,
+    2,
+    0
+   ],
+   [
+    "alexander-albon",
+    "finished",
+    88.50542974868313,
     2,
     0
    ],
    [
     "fernando-alonso",
     "finished",
-    110.87424022105915,
+    92.5434149007142,
+    2,
+    0
+   ],
+   [
+    "lewis-hamilton",
+    "finished",
+    107.21931088316433,
+    3,
+    0
+   ],
+   [
+    "charles-leclerc",
+    "finished",
+    119.94547308039455,
+    3,
+    0
+   ],
+   [
+    "daniel-ricciardo",
+    "finished",
+    126.11920053842186,
+    3,
+    0
+   ],
+   [
+    "lance-stroll",
+    "finished",
+    137.90107534962135,
     2,
     0
    ],
    [
     "yuki-tsunoda",
     "finished",
-    134.5508956191943,
-    2,
-    0
-   ],
-   [
-    "daniel-ricciardo",
-    "finished",
-    137.62780831229884,
+    138.3904628594364,
     2,
     0
    ],
    [
     "logan-sargeant",
     "finished",
-    150.7527724221518,
-    2,
-    0
-   ],
-   [
-    "kevin-magnussen",
-    "finished",
-    177.20410421126417,
+    143.97057718679662,
     2,
     0
    ],
    [
     "valtteri-bottas",
     "finished",
-    179.22142467817503,
+    160.42801966160823,
     2,
     0
    ],
    [
+    "nico-hulkenberg",
+    "finished",
+    168.87172296287918,
+    2,
+    5
+   ],
+   [
     "esteban-ocon",
     "finished",
-    205.01831751357713,
+    174.18516546542287,
+    2,
+    10
+   ],
+   [
+    "guanyu-zhou",
+    "finished",
+    178.5066573794411,
     2,
     0
    ],
    [
     "pierre-gasly",
     "finished",
-    213.09597457779455,
+    178.9563160712314,
     2,
     0
    ],
    [
-    "lance-stroll",
-    "collision",
-    null,
-    2,
-    0
-   ],
-   [
-    "guanyu-zhou",
+    "kevin-magnussen",
     "mechanical",
     null,
     1,
-    0
-   ],
-   [
-    "nico-hulkenberg",
-    "mechanical",
-    null,
-    0,
     0
    ]
   ]
  },
  "2024:orders": {
-  "sha256": "512243f23883eb09a47b09187c102eadd9b3cd7d232a6c785a1e23dde0987ace",
+  "sha256": "6e37dffee7b909cec3ab9aff5a15248c9d2d6c7ec6a9d6ef84f168ef5466aa10",
   "types": [
+   "black-white",
    "call",
    "contact",
    "control",
-   "damage",
    "dnf",
    "fastest",
    "flag",
    "investigation",
-   "issue",
    "lead",
    "mistake",
    "no-action",
    "pass",
+   "penalty",
+   "penalty-applied",
    "pit",
+   "sc",
    "sc-in",
-   "swap",
    "track-limits",
-   "vsc",
    "yellow"
   ],
   "rows": [
    [
-    "charles-leclerc",
+    "oscar-piastri",
     "finished",
     0,
     2,
     0
    ],
    [
-    "lewis-hamilton",
-    "finished",
-    2.9669481124701633,
-    2,
-    0
-   ],
-   [
     "george-russell",
     "finished",
-    18.854249991401957,
+    8.520523133536699,
     2,
     0
    ],
    [
-    "oscar-piastri",
+    "charles-leclerc",
     "finished",
-    44.96941230417269,
-    2,
-    0
-   ],
-   [
-    "lando-norris",
-    "finished",
-    63.34327101075178,
+    30.050937313977556,
     3,
+    0
+   ],
+   [
+    "lewis-hamilton",
+    "finished",
+    58.342705759146156,
+    2,
     0
    ],
    [
     "carlos-sainz-jr",
     "finished",
-    89.34408911196715,
-    4,
-    0
+    88.98151784665333,
+    3,
+    5
    ],
    [
-    "yuki-tsunoda",
+    "lance-stroll",
     "finished",
-    104.8629126429878,
+    95.53083253892783,
     2,
     0
    ],
    [
     "fernando-alonso",
     "finished",
-    119.21091667302608,
+    103.21100076579751,
     2,
     0
    ],
    [
-    "pierre-gasly",
+    "yuki-tsunoda",
     "finished",
-    134.26725399547013,
+    118.12244657650626,
     2,
     0
    ],
    [
-    "lance-stroll",
+    "nico-hulkenberg",
     "finished",
-    143.59841220766066,
-    2,
-    0
-   ],
-   [
-    "alexander-albon",
-    "finished",
-    166.73226515318493,
-    2,
-    0
-   ],
-   [
-    "guanyu-zhou",
-    "finished",
-    169.84957722051786,
+    129.34604585766647,
     2,
     0
    ],
    [
     "valtteri-bottas",
     "finished",
-    170.77308742064088,
+    132.65667817899703,
+    2,
+    0
+   ],
+   [
+    "pierre-gasly",
+    "finished",
+    135.55217894071302,
     2,
     0
    ],
    [
     "daniel-ricciardo",
     "finished",
-    171.35197068876641,
+    161.03488220563486,
     2,
     0
    ],
    [
-    "logan-sargeant",
+    "esteban-ocon",
     "finished",
-    188.31165537837023,
+    192.1484605339374,
+    2,
+    0
+   ],
+   [
+    "guanyu-zhou",
+    "finished",
+    220.04675511064215,
     2,
     0
    ],
@@ -7661,28 +7625,35 @@
     0
    ],
    [
-    "sergio-perez",
-    "fuel",
+    "logan-sargeant",
+    "mechanical",
     null,
     2,
     0
    ],
    [
-    "kevin-magnussen",
-    "accident",
+    "alexander-albon",
+    "mechanical",
     null,
     1,
     0
    ],
    [
-    "esteban-ocon",
+    "sergio-perez",
     "mechanical",
     null,
     0,
     0
    ],
    [
-    "nico-hulkenberg",
+    "lando-norris",
+    "mechanical",
+    null,
+    1,
+    0
+   ],
+   [
+    "kevin-magnussen",
     "collision",
     null,
     0,
@@ -7691,7 +7662,7 @@
   ]
  },
  "2024:hot": {
-  "sha256": "22ab057cbbd866078feee389964e2cc2d1830805b6fa54f8cc7ff85e53bd45c4",
+  "sha256": "5cdea1aa3f320a6e2aff8459c3edb53c56873537cbeb7558b94bc6f2b8a9d0a5",
   "types": [
    "black-white",
    "call",
@@ -7718,136 +7689,136 @@
     "finished",
     0,
     2,
-    5
+    0
    ],
    [
     "sergio-perez",
     "finished",
-    36.12381247511348,
+    21.389421801253775,
     2,
-    5
+    0
    ],
    [
     "carlos-sainz-jr",
     "finished",
-    41.2803407538795,
-    2,
+    60.31075924110701,
+    3,
     0
    ],
    [
-    "oscar-piastri",
+    "george-russell",
     "finished",
-    63.353158811110916,
+    71.47380772001452,
     2,
-    0
+    5
    ],
    [
-    "lando-norris",
+    "fernando-alonso",
     "finished",
-    107.36755700320919,
+    73.03152850390234,
     3,
     0
    ],
    [
     "lewis-hamilton",
     "finished",
-    114.04027581121682,
-    3,
-    0
-   ],
-   [
-    "fernando-alonso",
-    "finished",
-    136.25544570968486,
-    3,
-    0
-   ],
-   [
-    "yuki-tsunoda",
-    "finished",
-    155.2412845564313,
+    104.981750348883,
     2,
     5
    ],
    [
-    "lance-stroll",
+    "charles-leclerc",
     "finished",
-    155.6793860414673,
+    106.84831960459906,
+    2,
+    5
+   ],
+   [
+    "oscar-piastri",
+    "finished",
+    109.8251008458301,
+    2,
+    5
+   ],
+   [
+    "lando-norris",
+    "finished",
+    127.26491815446389,
+    3,
+    5
+   ],
+   [
+    "alexander-albon",
+    "finished",
+    139.80787685064388,
     2,
     0
    ],
    [
-    "logan-sargeant",
+    "daniel-ricciardo",
     "finished",
-    162.9893744654828,
-    2,
-    0
-   ],
-   [
-    "pierre-gasly",
-    "finished",
-    164.9461614546035,
+    154.59526475635175,
     2,
     0
    ],
    [
     "kevin-magnussen",
     "finished",
-    168.77695363790463,
+    164.6481884886498,
+    2,
+    0
+   ],
+   [
+    "pierre-gasly",
+    "finished",
+    168.14038620465453,
     2,
     5
    ],
    [
     "esteban-ocon",
     "finished",
-    170.3545419427137,
+    185.8354886465131,
     2,
     5
    ],
    [
-    "daniel-ricciardo",
+    "lance-stroll",
     "finished",
-    170.7912676097294,
-    2,
-    5
+    189.22276749140383,
+    3,
+    0
    ],
    [
-    "guanyu-zhou",
+    "yuki-tsunoda",
     "finished",
-    182.4010661644952,
+    196.34874415207196,
     2,
     0
    ],
    [
     "nico-hulkenberg",
     "finished",
-    199.61667743626367,
+    205.45254263544393,
     2,
-    0
+    5
    ],
    [
-    "george-russell",
-    "accident",
-    null,
-    2,
-    0
-   ],
-   [
-    "alexander-albon",
+    "guanyu-zhou",
     "mechanical",
     null,
     2,
     0
    ],
    [
-    "charles-leclerc",
+    "valtteri-bottas",
     "collision",
     null,
     0,
     0
    ],
    [
-    "valtteri-bottas",
+    "logan-sargeant",
     "mechanical",
     null,
     0,
@@ -7856,173 +7827,7 @@
   ]
  },
  "2026:g1": {
-  "sha256": "d056a7ed748650f56f1ee8ee3164a637f438e2b29ccf75b64468dc5519131412",
-  "types": [
-   "black-white",
-   "call",
-   "dnf",
-   "fastest",
-   "flag",
-   "investigation",
-   "issue",
-   "lead",
-   "mistake",
-   "pass",
-   "penalty",
-   "penalty-applied",
-   "penalty-served",
-   "pit",
-   "sc",
-   "sc-in",
-   "swap",
-   "track-limits",
-   "yellow"
-  ],
-  "rows": [
-   [
-    "oscar-piastri",
-    "finished",
-    0,
-    2,
-    0
-   ],
-   [
-    "max-verstappen",
-    "finished",
-    2.9195521082556297,
-    2,
-    5
-   ],
-   [
-    "sergio-perez",
-    "finished",
-    9.952058103075615,
-    2,
-    0
-   ],
-   [
-    "george-russell",
-    "finished",
-    26.792304027623686,
-    2,
-    0
-   ],
-   [
-    "lewis-hamilton",
-    "finished",
-    35.4287846125153,
-    2,
-    0
-   ],
-   [
-    "carlos-sainz-jr",
-    "finished",
-    49.51529646704239,
-    2,
-    0
-   ],
-   [
-    "pierre-gasly",
-    "finished",
-    53.40072591669377,
-    2,
-    0
-   ],
-   [
-    "fernando-alonso",
-    "finished",
-    56.53316544760946,
-    2,
-    0
-   ],
-   [
-    "charles-leclerc",
-    "finished",
-    57.52895058024933,
-    2,
-    0
-   ],
-   [
-    "logan-sargeant",
-    "finished",
-    61.729077756932384,
-    2,
-    0
-   ],
-   [
-    "yuki-tsunoda",
-    "finished",
-    66.57396319947111,
-    2,
-    0
-   ],
-   [
-    "lando-norris",
-    "finished",
-    67.03883159925135,
-    2,
-    0
-   ],
-   [
-    "kevin-magnussen",
-    "finished",
-    72.39035458749095,
-    2,
-    0
-   ],
-   [
-    "nico-hulkenberg",
-    "finished",
-    84.17220486403767,
-    2,
-    0
-   ],
-   [
-    "guanyu-zhou",
-    "finished",
-    97.7165990495796,
-    2,
-    0
-   ],
-   [
-    "lance-stroll",
-    "finished",
-    103.15670020986818,
-    2,
-    0
-   ],
-   [
-    "daniel-ricciardo",
-    "finished",
-    105.51621181867358,
-    2,
-    0
-   ],
-   [
-    "alexander-albon",
-    "finished",
-    106.4647961979681,
-    2,
-    0
-   ],
-   [
-    "valtteri-bottas",
-    "finished",
-    133.8812210451424,
-    2,
-    0
-   ],
-   [
-    "esteban-ocon",
-    "collision",
-    null,
-    0,
-    0
-   ]
-  ]
- },
- "2026:g2": {
-  "sha256": "941dbede42b2f16d7a69bad38d1223dc65e6f062ccf90485131636b7f3a1be89",
+  "sha256": "f3fe121a0b751f11c858b37d8068dec67208a068a9b1b9b5e150f3a2af199ae7",
   "types": [
    "black-white",
    "call",
@@ -8031,18 +7836,14 @@
    "fastest",
    "flag",
    "investigation",
-   "issue",
-   "lead",
    "mistake",
+   "no-action",
    "pass",
-   "penalty",
-   "penalty-applied",
-   "penalty-served",
    "pit",
-   "sc",
    "sc-in",
    "swap",
    "track-limits",
+   "vsc",
    "yellow"
   ],
   "rows": [
@@ -8054,122 +7855,285 @@
     0
    ],
    [
-    "charles-leclerc",
+    "sergio-perez",
     "finished",
-    8.114244918619988,
-    2,
-    5
-   ],
-   [
-    "lewis-hamilton",
-    "finished",
-    11.41936455517407,
+    23.251715997826068,
     2,
     0
    ],
    [
     "george-russell",
     "finished",
-    31.560814463684437,
+    43.21243874121319,
     2,
     0
    ],
    [
     "oscar-piastri",
     "finished",
-    34.54898263985524,
+    45.90998426476108,
     2,
     0
    ],
    [
     "fernando-alonso",
     "finished",
-    46.7661474894976,
+    58.181327220133426,
     2,
     0
    ],
    [
-    "yuki-tsunoda",
+    "charles-leclerc",
     "finished",
-    56.42937267689467,
+    58.59282235781393,
     2,
     0
    ],
    [
-    "carlos-sainz-jr",
+    "lewis-hamilton",
     "finished",
-    67.79966645505829,
-    2,
-    0
-   ],
-   [
-    "valtteri-bottas",
-    "finished",
-    89.72515013537304,
-    2,
-    0
-   ],
-   [
-    "pierre-gasly",
-    "finished",
-    93.10437060425375,
-    2,
-    0
-   ],
-   [
-    "nico-hulkenberg",
-    "finished",
-    116.34538230546968,
+    75.4233773054566,
     2,
     0
    ],
    [
     "daniel-ricciardo",
     "finished",
-    131.03536578014973,
-    3,
-    0
-   ],
-   [
-    "esteban-ocon",
-    "finished",
-    136.87071603744607,
+    86.48317420101739,
     2,
     0
    ],
    [
-    "kevin-magnussen",
+    "valtteri-bottas",
     "finished",
-    138.73430299877964,
+    124.84189743741808,
+    2,
+    0
+   ],
+   [
+    "lance-stroll",
+    "finished",
+    141.1032872713704,
+    2,
+    0
+   ],
+   [
+    "lando-norris",
+    "finished",
+    148.1146481400865,
+    2,
+    0
+   ],
+   [
+    "yuki-tsunoda",
+    "finished",
+    155.10643257207357,
+    2,
+    0
+   ],
+   [
+    "pierre-gasly",
+    "finished",
+    164.33252845758852,
+    2,
+    0
+   ],
+   [
+    "nico-hulkenberg",
+    "finished",
+    172.529321227149,
     2,
     0
    ],
    [
     "logan-sargeant",
     "finished",
-    144.10503038669776,
-    3,
+    173.34603267734474,
+    2,
+    0
+   ],
+   [
+    "kevin-magnussen",
+    "finished",
+    180.93857309726354,
+    2,
+    0
+   ],
+   [
+    "alexander-albon",
+    "finished",
+    181.08857309726318,
+    2,
+    0
+   ],
+   [
+    "esteban-ocon",
+    "finished",
+    192.34459322131806,
+    2,
+    0
+   ],
+   [
+    "carlos-sainz-jr",
+    "accident",
+    null,
+    2,
     0
    ],
    [
     "guanyu-zhou",
+    "accident",
+    null,
+    0,
+    0
+   ]
+  ]
+ },
+ "2026:g2": {
+  "sha256": "7a86581b116af4055153e920ad8270c7360ba2beddd017f8b87c9e97f78d414d",
+  "types": [
+   "call",
+   "damage",
+   "dnf",
+   "fastest",
+   "flag",
+   "investigation",
+   "mistake",
+   "pass",
+   "penalty",
+   "penalty-served",
+   "pit",
+   "sc",
+   "sc-in",
+   "track-limits",
+   "vsc",
+   "yellow"
+  ],
+  "rows": [
+   [
+    "max-verstappen",
     "finished",
-    202.83026916090057,
+    0,
+    2,
+    0
+   ],
+   [
+    "oscar-piastri",
+    "finished",
+    2.6315316847294525,
+    2,
+    0
+   ],
+   [
+    "george-russell",
+    "finished",
+    14.703032245438408,
+    2,
+    0
+   ],
+   [
+    "lewis-hamilton",
+    "finished",
+    28.913163211150277,
+    2,
+    0
+   ],
+   [
+    "carlos-sainz-jr",
+    "finished",
+    46.66648861890371,
+    2,
+    0
+   ],
+   [
+    "nico-hulkenberg",
+    "finished",
+    52.70147278863806,
+    2,
+    0
+   ],
+   [
+    "fernando-alonso",
+    "finished",
+    55.13145709505261,
     2,
     0
    ],
    [
     "lance-stroll",
-    "collision",
-    null,
+    "finished",
+    74.84173492633181,
     2,
     0
    ],
    [
     "lando-norris",
+    "finished",
+    86.26799420301995,
+    2,
+    0
+   ],
+   [
+    "yuki-tsunoda",
+    "finished",
+    88.5232999467471,
+    2,
+    0
+   ],
+   [
+    "daniel-ricciardo",
+    "finished",
+    110.17763199407727,
+    2,
+    0
+   ],
+   [
+    "pierre-gasly",
+    "finished",
+    113.12793222920845,
+    2,
+    0
+   ],
+   [
+    "esteban-ocon",
+    "finished",
+    150.97860916430636,
+    2,
+    0
+   ],
+   [
+    "logan-sargeant",
+    "finished",
+    151.79782409505788,
+    2,
+    0
+   ],
+   [
+    "valtteri-bottas",
+    "finished",
+    153.9217679693238,
+    2,
+    0
+   ],
+   [
+    "guanyu-zhou",
+    "finished",
+    180.98814271855554,
+    2,
+    0
+   ],
+   [
+    "kevin-magnussen",
+    "mechanical",
+    null,
+    2,
+    0
+   ],
+   [
+    "charles-leclerc",
     "collision",
     null,
-    1,
+    2,
     0
    ],
    [
@@ -8189,19 +8153,18 @@
   ]
  },
  "2026:orders": {
-  "sha256": "82d6c8080e8839493dfd608c2e31799eb8baa6431436fe73c9a6f4259ad80838",
+  "sha256": "222949821e3654249691bedb0e046d23f4433769342596dd660c2859660b587c",
   "types": [
    "black-white",
    "call",
-   "contact",
    "damage",
    "dnf",
+   "fastest",
    "flag",
    "investigation",
    "issue",
    "lead",
    "mistake",
-   "no-action",
    "pass",
    "penalty",
    "penalty-applied",
@@ -8214,123 +8177,130 @@
   ],
   "rows": [
    [
-    "oscar-piastri",
+    "lando-norris",
     "finished",
     0,
     2,
     0
    ],
    [
+    "oscar-piastri",
+    "finished",
+    22.777780164841715,
+    2,
+    0
+   ],
+   [
     "george-russell",
     "finished",
-    0.3736850686136677,
+    32.10882254152875,
     2,
     0
    ],
    [
     "charles-leclerc",
     "finished",
-    38.867244905326515,
-    2,
+    55.765899726637144,
+    3,
     0
    ],
    [
-    "lando-norris",
+    "lewis-hamilton",
     "finished",
-    42.00618510014647,
-    2,
-    0
-   ],
-   [
-    "carlos-sainz-jr",
-    "finished",
-    70.22618968025563,
-    2,
-    0
-   ],
-   [
-    "fernando-alonso",
-    "finished",
-    78.45552700396092,
+    59.744257250917144,
     2,
     0
    ],
    [
     "alexander-albon",
     "finished",
-    85.61537163880257,
-    2,
-    5
-   ],
-   [
-    "esteban-ocon",
-    "finished",
-    86.65058195949041,
-    2,
-    0
-   ],
-   [
-    "kevin-magnussen",
-    "finished",
-    102.4836814467717,
+    66.86177760137434,
     2,
     0
    ],
    [
     "yuki-tsunoda",
     "finished",
-    110.97318235891544,
-    2,
-    5
-   ],
-   [
-    "valtteri-bottas",
-    "finished",
-    113.68352710674571,
+    79.28602396682072,
     2,
     0
    ],
    [
     "daniel-ricciardo",
     "finished",
-    114.2664611106693,
+    88.28143677337903,
+    2,
+    0
+   ],
+   [
+    "fernando-alonso",
+    "finished",
+    92.71203896960105,
+    2,
+    0
+   ],
+   [
+    "carlos-sainz-jr",
+    "finished",
+    102.50396999604527,
+    2,
+    0
+   ],
+   [
+    "esteban-ocon",
+    "finished",
+    107.75903459345136,
     2,
     0
    ],
    [
     "lance-stroll",
     "finished",
-    115.3178812746919,
+    124.56820385820265,
     2,
     0
    ],
    [
-    "pierre-gasly",
+    "kevin-magnussen",
     "finished",
-    117.34860293338443,
+    155.81658866776615,
+    3,
+    0
+   ],
+   [
+    "logan-sargeant",
+    "finished",
+    166.7234699009441,
+    3,
+    0
+   ],
+   [
+    "guanyu-zhou",
+    "finished",
+    170.92034253341808,
     2,
     0
    ],
    [
     "nico-hulkenberg",
     "finished",
-    140.59560416403292,
+    171.3739726662552,
     2,
     0
    ],
    [
-    "logan-sargeant",
+    "pierre-gasly",
     "finished",
-    150.47521930083622,
+    178.32028901189824,
     2,
     0
    ],
    [
-    "guanyu-zhou",
+    "valtteri-bottas",
     "finished",
-    168.72521836568376,
+    189.9738107051353,
     2,
-    0
+    5
    ],
    [
     "max-verstappen",
@@ -8345,176 +8315,171 @@
     null,
     2,
     0
-   ],
-   [
-    "lewis-hamilton",
-    "accident",
-    null,
-    2,
-    0
    ]
   ]
  },
  "2026:hot": {
-  "sha256": "d167aac3b9a24e3a37315c6e4d6ed77cfb9fc2387b2620ee4072fa3a74106f3c",
+  "sha256": "6474bfa921a64a176777772140d5829c209a7e1abb54802275868416fdb6e972",
   "types": [
    "black-white",
    "call",
+   "contact",
    "damage",
    "dnf",
    "fastest",
    "flag",
    "investigation",
-   "lead",
    "mistake",
    "pass",
    "penalty",
    "penalty-applied",
-   "penalty-carried",
    "penalty-served",
    "pit",
+   "sc-in",
+   "swap",
    "track-limits",
+   "vsc",
    "yellow"
   ],
   "rows": [
    [
-    "lando-norris",
-    "finished",
-    0,
-    2,
-    0
-   ],
-   [
     "max-verstappen",
     "finished",
-    0.15870793497560953,
+    0,
     2,
     5
    ],
    [
     "carlos-sainz-jr",
     "finished",
-    6.479524981376926,
+    19.85822148524312,
     2,
-    0
+    5
    ],
    [
-    "oscar-piastri",
+    "sergio-perez",
     "finished",
-    11.51817680068234,
+    27.116314539385712,
+    2,
+    5
+   ],
+   [
+    "lewis-hamilton",
+    "finished",
+    39.437652669928866,
     2,
     0
    ],
    [
     "george-russell",
     "finished",
-    33.996628567654625,
+    42.67184775622627,
     2,
     0
    ],
    [
-    "sergio-perez",
+    "lando-norris",
     "finished",
-    46.23558095283079,
+    61.09074918038641,
+    2,
+    5
+   ],
+   [
+    "oscar-piastri",
+    "finished",
+    92.71875336942594,
     2,
     0
    ],
    [
-    "lewis-hamilton",
+    "fernando-alonso",
     "finished",
-    61.83100206841846,
+    118.15812888997243,
+    2,
+    0
+   ],
+   [
+    "yuki-tsunoda",
+    "finished",
+    118.57831305560649,
     2,
     0
    ],
    [
     "charles-leclerc",
     "finished",
-    62.59252846142317,
+    119.85016837181593,
     2,
     5
-   ],
-   [
-    "fernando-alonso",
-    "finished",
-    67.1419995496899,
-    2,
-    5
-   ],
-   [
-    "yuki-tsunoda",
-    "finished",
-    82.85247289582458,
-    2,
-    5
-   ],
-   [
-    "nico-hulkenberg",
-    "finished",
-    83.17634123447169,
-    2,
-    0
    ],
    [
     "lance-stroll",
     "finished",
-    92.35404098360414,
+    121.10673211584617,
     2,
     0
    ],
    [
-    "daniel-ricciardo",
+    "nico-hulkenberg",
     "finished",
-    97.0308015374394,
-    2,
-    5
-   ],
-   [
-    "alexander-albon",
-    "finished",
-    107.22555685202133,
-    2,
-    0
-   ],
-   [
-    "esteban-ocon",
-    "finished",
-    121.22754312402503,
-    2,
-    0
-   ],
-   [
-    "kevin-magnussen",
-    "finished",
-    125.60033914231371,
-    2,
-    5
-   ],
-   [
-    "pierre-gasly",
-    "finished",
-    126.06581136330624,
+    126.45314697531649,
     2,
     5
    ],
    [
     "valtteri-bottas",
     "finished",
-    131.38469334365254,
+    131.2521542748318,
+    2,
+    0
+   ],
+   [
+    "kevin-magnussen",
+    "finished",
+    165.2412100497968,
+    2,
+    0
+   ],
+   [
+    "esteban-ocon",
+    "finished",
+    171.76986933669286,
+    2,
+    0
+   ],
+   [
+    "guanyu-zhou",
+    "finished",
+    176.01230586375368,
+    2,
+    5
+   ],
+   [
+    "daniel-ricciardo",
+    "finished",
+    183.17967526573284,
+    2,
+    0
+   ],
+   [
+    "pierre-gasly",
+    "finished",
+    194.10606902598738,
     2,
     5
    ],
    [
     "logan-sargeant",
     "finished",
-    132.31060944808814,
+    200.03607647596982,
     2,
     0
    ],
    [
-    "guanyu-zhou",
-    "mechanical",
+    "alexander-albon",
+    "collision",
     null,
-    2,
+    1,
     0
    ]
   ]

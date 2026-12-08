@@ -3,7 +3,7 @@
   "$comment": "RNF-07: esquema de data/balance/race-strategy.json (estrategia bajo SC/VSC, SIM-C5 / GS-09; RF-SIM-13, RF-SIM-12). Lo comprueba engine/sim/energyFuel.test.js.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "scStop"],
+  "required": ["version", "pitCalls", "scStop"],
   "definitions": {
     "text": {"type": "string", "minLength": 1},
     "status": {"enum": ["V", "S", "M", "NV", "pending"]},
@@ -12,10 +12,28 @@
   "properties": {
     "$comment": {"type": "string"},
     "version": {"const": 1},
+    "pitCalls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outLapLossSec", "outLapStatus", "outLapSource", "undercutLookLaps", "undercutMarginSec", "undercutSeeChance", "overcutLaps", "overcutMarginSec", "overcutSeeChance", "status"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "outLapLossSec": {"type": "number", "minimum": 0, "maximum": 3},
+        "outLapStatus": {"$ref": "#/definitions/status"},
+        "outLapSource": {"$ref": "#/definitions/text"},
+        "undercutLookLaps": {"type": "integer", "minimum": 1, "maximum": 10},
+        "undercutMarginSec": {"type": "number", "minimum": 0, "maximum": 5},
+        "undercutSeeChance": {"$ref": "#/definitions/share"},
+        "overcutLaps": {"type": "integer", "minimum": 1, "maximum": 10},
+        "overcutMarginSec": {"type": "number", "minimum": 0, "maximum": 5},
+        "overcutSeeChance": {"$ref": "#/definitions/share"},
+        "status": {"$ref": "#/definitions/status"}
+      }
+    },
     "scStop": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["windowLaps", "windowSource", "takeChance", "takeStatus", "takeSource", "strategistSlope", "minChance", "maxChance", "chanceStatus", "chanceNote", "earlyLapCostSec", "earlyLapStatus", "earlyLapNote", "minTyreAge", "minTyreAgeStatus", "minTyreAgeNote", "virtual", "virtualStatus", "virtualNote"],
+      "required": ["windowLaps", "windowSource", "takeChance", "takeStatus", "takeSource", "strategistSlope", "minChance", "maxChance", "chanceStatus", "chanceNote", "minGainSec", "minGainStatus", "minGainNote", "minTyreAge", "minTyreAgeStatus", "minTyreAgeNote", "virtual", "virtualStatus", "virtualNote"],
       "properties": {
         "$comment": {"type": "string"},
         "windowLaps": {"type": "integer", "minimum": 1, "maximum": 40},
@@ -28,9 +46,9 @@
         "maxChance": {"$ref": "#/definitions/share"},
         "chanceStatus": {"$ref": "#/definitions/status"},
         "chanceNote": {"$ref": "#/definitions/text"},
-        "earlyLapCostSec": {"type": "number", "minimum": 0, "maximum": 5},
-        "earlyLapStatus": {"$ref": "#/definitions/status"},
-        "earlyLapNote": {"$ref": "#/definitions/text"},
+        "minGainSec": {"type": "number", "minimum": 0, "maximum": 20},
+        "minGainStatus": {"$ref": "#/definitions/status"},
+        "minGainNote": {"$ref": "#/definitions/text"},
         "minTyreAge": {"type": "integer", "minimum": 0, "maximum": 30},
         "minTyreAgeStatus": {"$ref": "#/definitions/status"},
         "minTyreAgeNote": {"$ref": "#/definitions/text"},

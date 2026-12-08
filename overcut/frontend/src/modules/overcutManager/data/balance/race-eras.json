@@ -105,6 +105,11 @@
     "twoCompoundPenalty": 30,
     "refuelNoStopCost": 200,
     "fastestLapStopWindow": 3,
+    "minStintLaps": 2,
+    "maxLifeShare": 0.92,
+    "overLifePenalty": 1000,
+    "maxLifeShareNote": "RF-SIM-13 (petición del usuario del 08/12/2026: la parada propuesta debe cuadrar con la vida simulada del neumático; nunca sin neumáticos antes de la vuelta del plan): ningún stint del plan termina con más de maxLifeShare de la vida del juego (tyres.dry life; 0,92 porque en carrera el desgaste por vuelta es de media un 6 % mayor que el del estratega por el ritmo, el calor y el aire sucio: Baréin 2024, mediana 0,98, media 1,06, p90 1,40); cada vuelta de vida pasada cuesta overLifePenalty s al plan (un castigo, no una prohibición, para que siempre haya plan). El escalado por GP (realStops) se recalcula con él, así que el número de paradas sigue siendo el real de f1db. Decisión de diseño, no una medida.",
+    "minStintLapsNote": "RF-SIM-13 (08/12/2026): el stint más corto que el estratega considera al colocar las paradas (race.js optimalStops); el mismo margen que normalisePlan deja en la primera y la última vuelta. Decisión de diseño, no una medida.",
     "realStops": {
       "$comment": "WP11 de SIM-FISICA.md (RF-SIM-13): cuánto castiga cada circuito a los neumáticos sale de las paradas reales de ese GP (pack calendar[].pitStops, mediana de f1db). En las eras sin repostaje y con cambio de ruedas, createRace busca la escala del desgaste del circuito (entre scaleMin y scaleMax, en `steps` pasos geométricos) con la que el mejor plan de un coche medio tiene esa mediana de paradas. Solo en carrera seca: si la vuelta rápida real es más de wetRaceRatio veces la pole, la carrera fue en mojado y no se usa. Antes de esto el desgaste salía del perfil del circuito con la tasa de accidentes (Mónaco 2012: 3 paradas planeadas y 70-102 en carrera, frente a 26 reales).",
       "wetRaceRatio": 1.1,
