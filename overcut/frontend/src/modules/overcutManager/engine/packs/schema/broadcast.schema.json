@@ -134,14 +134,15 @@
         "aimAlongM": {"type": "number", "minimum": -500, "maximum": 500},
         "placement": {"enum": ["straightEnd"]},
         "straight": {
-          "type": "object", "additionalProperties": false, "required": ["stepM", "maxDeviationDeg", "maxOffAxisM", "minM", "maxM", "backoffM"],
+          "type": "object", "additionalProperties": false, "required": ["stepM", "maxDeviationDeg", "maxOffAxisM", "minM", "maxM", "backoffM", "overheadM"],
           "properties": {
             "stepM": {"type": "number", "exclusiveMinimum": 0, "maximum": 50},
             "maxDeviationDeg": {"type": "number", "exclusiveMinimum": 0, "maximum": 45},
             "maxOffAxisM": {"type": "number", "exclusiveMinimum": 0, "maximum": 50},
             "minM": {"type": "number", "minimum": 0, "maximum": 2000},
             "maxM": {"type": "number", "exclusiveMinimum": 0, "maximum": 2000},
-            "backoffM": {"type": "number", "minimum": 0, "maximum": 500}
+            "backoffM": {"type": "number", "minimum": 0, "maximum": 500},
+            "overheadM": {"type": "number", "minimum": 0, "maximum": 50}
           }
         },
         "frame": {

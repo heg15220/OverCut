@@ -1205,8 +1205,8 @@ const startEndCache = new WeakMap();
  * "straightEnd"` (broadcast.json): walking the centreline ahead of the start line, the straight ends where the road
  * turns more than straight.maxDeviationDeg from the line's heading or drifts sideways off the axis by more than
  * straight.maxOffAxisM; the camera stands straight.backoffM short of that, between straight.minM and straight.maxM
- * of the line. On a real circuit (`world.field`) it steps back towards the grid (straight.stepM) until it sees the pole
- * car and the lights over the mesh. Returns { x, z, ground, along (m ahead of the start line), axis { x, z } (unit,
+ * of the line. On a real circuit (`world.field`) it steps back towards the grid (straight.stepM) until nothing stands
+ * over it (straight.overheadM above the lens) and it sees the pole car and the lights over the mesh. Returns { x, z, ground, along (m ahead of the start line), axis { x, z } (unit,
  * forward), row [pole, P2] ({ x, z }), lights ({ x, y, z } centre, y over `ground` 0), straightEndM }, cached per
  * circuit and world.
  */
@@ -1224,7 +1224,7 @@ export const startEndPlacement = (circuit, cfg, { world = null, gridCount = 20 }
   const row = [0, 1].map((slot) => {
     const g = gridSlotOf(circuit, slot, slot + 1);
     const at = positionAt(circuit, g.P, g.lat);
-    return { x: at.x, z: at.y };
+    return { x: at.x, z: at.y, share: wrap(g.P) };
   });
   const mid = { x: (row[0].x + row[1].x) / 2, z: (row[0].z + row[1].z) / 2 };
   // The end of the straight, measured on the centreline from the start line.
@@ -1249,15 +1249,23 @@ export const startEndPlacement = (circuit, cfg, { world = null, gridCount = 20 }
   let spot = at(D);
   let ground = 0;
   if (field) {
-    const level = (p) => field.floorNear(p.x, p.z, 0) ?? 0;
-    const lineGround = level({ x: line.x, z: line.y });
+    // The road's height there (world.heightAt, the engine's lap share) picks the mesh's surface: a reference of 0 put
+    // the lens under an elevated circuit (Interlagos).
+    const roadAt = (share) => (world.heightAt ? world.heightAt(share) : 0);
+    const level = (p, share) => field.floorNear(p.x, p.z, roadAt(share)) ?? roadAt(share);
+    const lineGround = level({ x: line.x, z: line.y }, lineShare);
+    const poleGround = level(row[0], row[0].share);
     for (let d = D; d >= st.minM - 1e-9; d -= st.stepM) {
       const p = at(d);
-      const g = level(p);
+      const g = level(p, wrap(lineShare + d / L));
       const eye = { x: p.x, y: g + cfg.height, z: p.z };
-      const pole = { x: row[0].x, y: level(row[0]) + 1, z: row[0].z };
+      const pole = { x: row[0].x, y: poleGround + 1, z: row[0].z };
       const light = { x: lights.x, y: lineGround + lights.y, z: lights.z };
-      if (field.sight(eye, pole) && field.sight(eye, light)) {
+      // Nothing overhead (under a bridge the shot is its dark underside: Interlagos), and the pole car and the lights
+      // in sight over the mesh.
+      const top = field.topNear(p.x, p.z, 1);
+      const roofed = top !== null && top > g + cfg.height + st.overheadM;
+      if (!roofed && field.sight(eye, pole) && field.sight(eye, light)) {
         D = d;
         spot = p;
         ground = g;
@@ -1285,8 +1293,9 @@ const startEndShot = (cam, focus, circuit, { gridCount, world, aspect }) => {
   const place = startEndPlacement(circuit, cam, { world, gridCount });
   const ground = real ? place.ground : 0;
   const pos = new THREE.Vector3(place.x, ground + cam.height, place.z);
-  const lineGround = real ? world.field.floorNear(place.lights.x, place.lights.z, level) ?? level : 0;
-  const rowGround = (p) => (real ? world.field.floorNear(p.x, p.z, level) ?? level : 0);
+  const roadAt = (share) => (real && world.heightAt ? world.heightAt(share) : level);
+  const lineGround = real ? world.field.floorNear(place.lights.x, place.lights.z, roadAt(gantryShareOf(circuit))) ?? roadAt(gantryShareOf(circuit)) : 0;
+  const rowGround = (p) => (real ? world.field.floorNear(p.x, p.z, roadAt(p.share)) ?? roadAt(p.share) : 0);
   const f = cam.frame;
   const flat = (p) => Math.hypot(p.x - pos.x, p.z - pos.z);
   const top = { d: flat(place.lights), y: lineGround + place.lights.y + f.topAboveLightsM };
