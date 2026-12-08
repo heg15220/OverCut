@@ -113,6 +113,7 @@ import { engineSupports, mirrorDamage } from "./tacticsHud";
 import DriverCard, { pitFuelDefault } from "./DriverCard";
 import { createCardRadio, mirrorBattle, pitCardOf, radioOf, sayOrder } from "./driverCardModel";
 import { tvShotOf } from "./tvDirector";
+import { PACING } from "../three/cutPacing";
 import { countdownReplacesBanners, createSectorClock, hasSectorTimes, incidentOf, lapCountdownOf, lapSectorsOf, lastLapOf, raceInLap, raceOutLap, sectorClockBest, sectorClockSectors, stepSectorClock, stopsOf, towerModeName, towerModesFor, yellowFlag } from "./tower";
 import { HUD, LIVE_VIEW, cameraModeOf, cameraName, cameraOnFocus, cameraRingOf, cameraSegmentOf, createFastForward, cycle, defaultCameraOf, defaultSpeedOf, defaultViewOf, engineChunk, fastForwardStep, isMirrorKey, mirrorCameraOf, pickViewDuringFastForward, radioForAudio, raceTriggers, reasonText, segmentName, speedsOf, stepCar, viewName, viewsOf } from "./playback";
 import useAutoSpeed from "./useAutoSpeed";
@@ -586,7 +587,13 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     replayClock.current = 0;
     setReplay({ plan, key: `${plan.trigger}:${plan.at}` });
   };
-  const endReplay = () => setReplay(null);
+  // TV pacing (broadcast.json zonesPolicy.pacing.replayGapSec): an automatic replay waits that many real
+  // seconds after the last one ended - at x4 the race-time cooldown (replay.cooldownSec) was 10 s of screen.
+  const replayEndedAt = useRef(-Infinity);
+  const endReplay = () => {
+    replayEndedAt.current = now() / 1000;
+    setReplay(null);
+  };
   // The loop reads the auto-speed machine itself (a drop lands on the very next frame).
   const playRef = useRef({ playing, auto, playingRaw: playing });
   // The audio is fed from the animation loop, every frame (below), not on React's repaints.
@@ -827,7 +834,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       return;
     }
     const pitOnAir = Boolean(director.current?.sequence?.active);
-    const next = nextReplay(replayQueue.current, { tau: tau.current, buffer: replayBuffer, blocked: pitOnAir });
+    const replayGap = now() / 1000 - replayEndedAt.current < PACING.replayGapSec;
+    const next = nextReplay(replayQueue.current, { tau: tau.current, buffer: replayBuffer, blocked: pitOnAir || replayGap });
     replayQueue.current = next.queue;
     if (next.item) startReplay(planReplay(next.item, replayBuffer, { year: current.year, seed: current.seed ?? 0 }));
   });

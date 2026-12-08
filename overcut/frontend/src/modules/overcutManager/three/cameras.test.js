@@ -17,7 +17,7 @@ import {
   CAMERA_LABELS, CAMERA_MODES, ONBOARDS, SIGHT_EVERY, buildCameraZones, buildPitRig, buildRig, buildZoneRig, critDampStep, fitRig, frame, frameWidth, framingFor,
   laneBoxOf, lanePoseAt, modeForYear, onboardsFor, pickVariant, pitShot, seedOf, shakeOffset, tvRival, zonesFor,
   heliGeometry, hfovOf, onboardFor, vfovOf, REF_ASPECT, angularShake, carBodyFrame, onboardWobble, roadRoughness,
-  carScreenShare, recedeOf, roadAhead, shotRuleFor, shotVerdict, towerAhead, visibleOn,
+  carScreenShare, hasLeftShot, recedeOf, roadAhead, shotRuleFor, shotVerdict, towerAhead, visibleOn,
 } from "./cameras";
 import { onRacingLine } from "./racingLine";
 import { positionAt, trackDataFor } from "../engine/trackData";
@@ -176,7 +176,11 @@ describe("cameras on a real circuit (RF-3D-03, RF-3D-04)", () => {
     expect(first.pos.y).toBeCloseTo(tower.y, 6);
     open = false;
     let shot = null;
+    // TV pacing: before its minShotSec a tower is left only once the car has stayed hidden hiddenHoldSec.
     for (let i = 0; i < SIGHT_EVERY * 3; i += 1) shot = frame("tv", focus, circuit, rig, state, 0.016, { heightAt, field: live });
+    expect(state.fallback).toBeFalsy();
+    const hiddenFrames = Math.ceil(broadcastData.zonesPolicy.pacing.hiddenHoldSec / 0.016);
+    for (let i = 0; i < hiddenFrames; i += 1) shot = frame("tv", focus, circuit, rig, state, 0.016, { heightAt, field: live });
     expect(state.fallback).toBe(true);
     // zonesPolicy.autoHeli false: the helicopter is the user's camera, not the director's fallback.
     expect(broadcastData.zonesPolicy.autoHeli).toBe(false);
@@ -234,40 +238,60 @@ describe("cameras on a real circuit (RF-3D-03, RF-3D-04)", () => {
     expect(recedeOf({ x: 0, z: 0 }, { x: 10, z: 0 }, 1, 0)).toBeCloseTo(1, 9);
     expect(recedeOf({ x: 0, z: 0 }, { x: 10, z: 0 }, -1, 0)).toBeCloseTo(-1, 9);
     expect(recedeOf({ x: 0, z: 0 }, { x: 10, z: 0 }, 0, 1)).toBeCloseTo(0, 9);
+    // TV pacing (2026-12-08, zonesPolicy.pacing; docs/manager/TV-DIRECTOR.md): the car arrives into the
+    // shot, passes and leaves it, and only then the shot ends - never before pacing.minShotSec.
+    const pacing = broadcastData.zonesPolicy.pacing;
+    const { holdMaxM } = broadcastData.zonesPolicy;
     const base = { distanceM: 60, share: 0.3, recede: -0.9 };
     const headOn = rule("headOn");
-    // Coming at the head-on camera: kept; once past it (running away) and past minSec: spent.
-    expect(shotVerdict({ rule: headOn, shotSec: headOn.minSec + 0.5, inZone: true, ...base })).toBe("keep");
-    expect(shotVerdict({ rule: headOn, shotSec: headOn.minSec + 0.5, inZone: true, ...base, recede: 0.9 })).toBe("release");
-    // Never before minSec, whatever the angle.
-    expect(shotVerdict({ rule: headOn, shotSec: headOn.minSec - 0.1, inZone: true, ...base, recede: 0.9 })).toBe("keep");
-    // A wide shot keeps a tail view; past its maxSec it is spent.
+    const floor = Math.max(headOn.minSec, pacing.minShotSec);
+    // Before the floor nothing ends a shot: not the zone, the distance, the size or the angle.
+    [true, false].forEach((inZone) => {
+      expect(shotVerdict({ rule: headOn, shotSec: floor - 0.1, inZone, ...base, recede: 0.99, distanceM: holdMaxM * 2, share: 0.001 })).toBe("keep");
+      expect(shotVerdict({ rule: rule("cable"), shotSec: floor - 0.1, inZone, ...base, moving: true })).toBe("keep");
+    });
+    // Coming at the head-on camera: kept, in its zone or out of it (arriving), however far within holdMaxM.
+    expect(shotVerdict({ rule: headOn, shotSec: floor + 1, inZone: true, ...base })).toBe("keep");
+    expect(shotVerdict({ rule: headOn, shotSec: floor + 1, inZone: false, ...base, distanceM: holdMaxM - 10, share: 0.01 })).toBe("keep");
+    // Past it and running away: still in the shot within leaveM, gone beyond (release in its zone, end out of it).
+    expect(shotVerdict({ rule: headOn, shotSec: floor + 1, inZone: false, ...base, recede: 0.9, distanceM: pacing.leaveM - 5 })).toBe("keep");
+    expect(shotVerdict({ rule: headOn, shotSec: floor + 1, inZone: true, ...base, recede: 0.9, distanceM: pacing.leaveM + 5 })).toBe("release");
+    expect(shotVerdict({ rule: headOn, shotSec: floor + 1, inZone: false, ...base, recede: 0.9, distanceM: pacing.leaveM + 5 })).toBe("end");
+    // A wide shot keeps a tail view out to wideLeaveM, past its zone too (no cut at the zone's edge any more).
     const wide = rule("highWide");
-    expect(shotVerdict({ rule: wide, shotSec: wide.minSec + 1, inZone: true, ...base, recede: 0.9 })).toBe("keep");
-    expect(shotVerdict({ rule: wide, shotSec: wide.maxSec, inZone: true, ...base })).toBe("release");
-    // Out of its zone: held until minSec while the car is near and big enough, then it ends.
-    expect(shotVerdict({ rule: wide, shotSec: 1, inZone: false, ...base })).toBe("keep");
-    expect(shotVerdict({ rule: wide, shotSec: wide.minSec, inZone: false, ...base })).toBe("end");
-    expect(shotVerdict({ rule: wide, shotSec: 1, inZone: false, ...base, distanceM: broadcastData.zonesPolicy.holdMaxM + 1 })).toBe("end");
-    expect(shotVerdict({ rule: wide, shotSec: 1, inZone: false, ...base, share: wide.minScreenShare / 2 })).toBe("end");
-    expect(shotVerdict({ rule: rule("cable"), shotSec: 1, inZone: false, ...base, moving: true })).toBe("end");
+    const wideFloor = Math.max(wide.minSec, pacing.minShotSec);
+    expect(shotVerdict({ rule: wide, shotSec: wideFloor + 1, inZone: false, ...base, recede: 0.9, distanceM: pacing.wideLeaveM - 10 })).toBe("keep");
+    expect(shotVerdict({ rule: wide, shotSec: wideFloor + 1, inZone: false, ...base, recede: 0.9, distanceM: pacing.wideLeaveM + 10 })).toBe("end");
+    // Running away and a dot: gone; beyond holdMaxM: gone whatever the angle.
+    expect(shotVerdict({ rule: wide, shotSec: wideFloor + 1, inZone: false, ...base, recede: 0.9, share: wide.minScreenShare / 2 })).toBe("end");
+    expect(shotVerdict({ rule: wide, shotSec: wideFloor + 1, inZone: false, ...base, distanceM: holdMaxM + 1 })).toBe("end");
+    // The ceiling: a shot with the car still in it hands over at maxShotSec.
+    expect(shotVerdict({ rule: wide, shotSec: pacing.maxShotSec, inZone: true, ...base })).toBe("release");
+    // A moving camera: out of its zone it ends (after the floor); in it, its type's maxSec is its ceiling.
+    const cable = rule("cable");
+    expect(shotVerdict({ rule: cable, shotSec: floor + 0.1, inZone: false, ...base, moving: true })).toBe("end");
+    expect(shotVerdict({ rule: cable, shotSec: Math.max(cable.maxSec, floor) - 0.1, inZone: true, ...base, moving: true })).toBe("keep");
+    expect(shotVerdict({ rule: cable, shotSec: Math.max(cable.maxSec, floor), inZone: true, ...base, moving: true })).toBe("release");
+    // hasLeftShot: arriving is never leaving.
+    expect(hasLeftShot({ rule: headOn, distanceM: 250, share: 0.01, recede: -0.5 })).toBe(false);
+    expect(hasLeftShot({ rule: headOn, distanceM: 250, share: 0.2, recede: 0.9 })).toBe(true);
+    expect(hasLeftShot({ rule: wide, distanceM: 120, share: 0.2, recede: 0.9 })).toBe(false);
   });
 
-  it("holds each tower its type's minSec past its zone, unless the car is far, tiny or running from a tele (RF-3D-04)", () => {
+  it("holds each tower at least pacing.minShotSec and until the car has left its shot, past its zone too (RF-3D-04)", () => {
     const { holdMaxM } = broadcastData.zonesPolicy;
     expect(holdMaxM).toBeGreaterThan(broadcastData.zonesPolicy.looseRadiusM);
     // Shanghai's plan: ~30 zones a lap. ×2 at 60 m/s: 120 m of road per wall second.
     const china = circuitFor({ name: "Chinese Grand Prix", circuit: "shanghai" }, 2013);
     const rig = buildZoneRig(china);
     const L = china.length;
-    const film = (hold) => {
+    const film = () => {
       const state = { seed: 7 };
       const shots = [];
       let share = 0.1;
       for (let i = 0; i < 60 * 60; i += 1) {
         const p = poseAt(china, share % 1);
         const before = state.tvCam;
-        if (!hold) state.shotSec = Infinity;
         frame("tv", { x: p.x, z: p.y, heading: p.heading, speed: 60, share }, china, rig, state, 1 / 60);
         if (state.tvCam !== before) {
           // Why the last shot ended: distance, the car's size in the frame and its angle to the camera.
@@ -284,21 +308,23 @@ describe("cameras on a real circuit (RF-3D-03, RF-3D-04)", () => {
       }
       return shots.filter((shot) => shot.to !== undefined).map((shot) => ({ ...shot, length: shot.to - shot.from }));
     };
-    const held = film(true);
-    const zoned = film(false);
+    const held = film();
     expect(held.length).toBeGreaterThan(5);
-    const short = (shot) => shot.length < shotRuleFor(shot.type).minSec - 1 / 60;
-    // Without the hold the zones give shots under their type's minimum.
-    expect(zoned.some(short)).toBe(true);
-    // With it, a fixed tower is cut before its type's minimum only for a reason the type names.
-    const unexplained = held.filter((shot) => short(shot) && !shot.moving).filter((shot) => {
+    // TV pacing (zonesPolicy.pacing): no shot under pacing.minShotSec (or its type's minSec when longer)...
+    const { pacing } = broadcastData.zonesPolicy;
+    const floorOf = (shot) => Math.max(shotRuleFor(shot.type).minSec, pacing.minShotSec);
+    held.forEach((shot) => expect(shot.length).toBeGreaterThanOrEqual(floorOf(shot) - 1 / 60));
+    // ...and a fixed tower ends only once the car has left its shot (or at the ceiling, still in it).
+    const unexplained = held.filter((shot) => !shot.moving).filter((shot) => {
       const rule = shotRuleFor(shot.type);
-      return shot.away < holdMaxM && shot.share >= rule.minScreenShare && !(rule.recedeCut && shot.recede >= rule.recedeCos);
+      return !hasLeftShot({ rule, distanceM: shot.away, share: shot.share, recede: shot.recede }) && shot.length < pacing.maxShotSec - 1 / 60;
     });
     expect(unexplained).toEqual([]);
+    // At most one cut per minShotSec of wall clock (60 s filmed).
+    expect(held.length).toBeLessThanOrEqual(Math.ceil(60 / pacing.minShotSec));
     // The cut rhythm varies with the camera: shots are not all one length.
     const lengths = new Set(held.map((shot) => Math.round(shot.length * 2)));
-    expect(lengths.size).toBeGreaterThan(3);
+    expect(lengths.size).toBeGreaterThan(2);
   });
 
   it("at ×4-×8 the TV stays on trackside towers, picked by how long they hold the car; the helicopter only from heliX (RF-3D-04, RF-CMD-04)", () => {
@@ -604,7 +630,7 @@ describe("camera zones (F1M24-GAMEPLAY §2.5 camera-zones, CAM-2; RF-3D-03, RF-3
     expect(zonesFor(circuitFor({ name: "Bahrain Grand Prix", circuit: "bahrain" }, 1990)).source).toBe("built");
   });
 
-  it("films Bahrain at 1x with 18-24 shots a lap, cut by position (cameras.md §2)", () => {
+  it("films Bahrain at 1x by position, a shot per car's passage: no shot under pacing.minShotSec (cameras.md §2, TV-DIRECTOR.md)", () => {
     const rig = buildZoneRig(bahrain);
     expect(rig.every((cam) => cam.zone !== undefined && cam.id)).toBe(true);
     const zones = zonesFor(bahrain).zones;
@@ -616,11 +642,12 @@ describe("camera zones (F1M24-GAMEPLAY §2.5 camera-zones, CAM-2; RF-3D-03, RF-3
       const shots = filmLap(bahrain, rig, lap, 1234, state);
       // A lap flown on from the last: the first entry is the shot still on air from the line.
       const cuts = shots.length - 1;
-      expect(cuts).toBeGreaterThanOrEqual(18);
-      expect(cuts).toBeLessThanOrEqual(24);
-      // The shot lasts what the car takes to cross its zone: ~4 s on average, as the reference.
-      expect(bahrain.simulatedLap / cuts).toBeGreaterThan(3);
-      expect(bahrain.simulatedLap / cuts).toBeLessThan(6);
+      // 2026-12-08 (user request, zonesPolicy.pacing): the 18-24 cuts a lap of the reference were too many
+      // to watch; a shot now runs from the car's arrival to its exit, at least minShotSec of wall clock.
+      const { minShotSec, maxShotSec } = broadcastData.zonesPolicy.pacing;
+      expect(cuts).toBeLessThanOrEqual(Math.floor(bahrain.simulatedLap / minShotSec) + 1);
+      expect(cuts).toBeGreaterThanOrEqual(Math.floor(bahrain.simulatedLap / maxShotSec));
+      shots.slice(1, -1).forEach((shot, k) => expect(shots[k + 2].from - shot.from).toBeGreaterThanOrEqual(minShotSec - 1 / 60));
     });
   });
 
@@ -898,20 +925,21 @@ describe("Shanghai's broadcast (CAM-C1 VIEW-02; RF-3D-04, RNF-05, RNF-07)", () =
     expect(indexOf(t14[1])).toBe(indexOf(t14[0]) + 1);
   });
 
-  it("films a lap at 1x in 22-32 shots with a median of 2-4 s, cut by position", () => {
+  it("films a lap at 1x cut by position with every shot at least pacing.minShotSec (TV-DIRECTOR.md; was 22-32 shots of 2-4 s)", () => {
     const rig = buildZoneRig(china);
     expect(rig.some((cam) => cam.type === "longLens")).toBe(true);
+    const { minShotSec, maxShotSec } = broadcastData.zonesPolicy.pacing;
     const state = { seed: 2013 };
     filmLap(china, rig, 0, state);
     [1, 2, 3].forEach((lap) => {
       const shots = filmLap(china, rig, lap, state);
       const cuts = shots.length - 1;
-      expect(cuts).toBeGreaterThanOrEqual(22);
-      expect(cuts).toBeLessThanOrEqual(32);
+      expect(cuts).toBeLessThanOrEqual(Math.floor(china.simulatedLap / minShotSec) + 1);
+      expect(cuts).toBeGreaterThanOrEqual(Math.floor(china.simulatedLap / maxShotSec));
       // Whole shots only (the first is still on air from the line, the last runs into the next lap).
       const lengths = shots.slice(1, -1).map((shot, k) => shots[k + 2].from - shot.from);
-      expect(median(lengths)).toBeGreaterThanOrEqual(2);
-      expect(median(lengths)).toBeLessThanOrEqual(4);
+      lengths.forEach((length) => expect(length).toBeGreaterThanOrEqual(minShotSec - 1 / 60));
+      expect(median(lengths)).toBeLessThanOrEqual(maxShotSec);
     });
   });
 

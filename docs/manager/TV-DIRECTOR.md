@@ -1,0 +1,103 @@
+# TV-DIRECTOR — ritmo de corte de la realización en directo
+
+- Fecha: 2026-12-08 · Requisitos: RF-3D-04 (cámaras TV), RF-CMD-04 (velocidades ×1–×16), RNF-02, RNF-05, RNF-07
+- Petición del usuario: «la retransmisión corta demasiado en muy poco tiempo. Debe seguir al coche: el coche
+  LLEGA al plano, PASA por la zona, se le ve SALIR y solo entonces se corta al siguiente plano».
+- Datos: `data/balance/broadcast.json zonesPolicy.pacing` (esquema en `engine/packs/schema/broadcast.schema.json`).
+
+## 1. Causas medidas
+
+Medido en la app (`hudPit.mjs`, carrera de 2024 con Ferrari, 70–90 s de reloj real por velocidad; la velocidad
+de carrera por defecto es ×4, `live-view.json defaultSpeed.race`):
+
+| | cortes/min | mediana del plano | plano más corto | planos < 2 s |
+| --- | --- | --- | --- | --- |
+| ×4, antes | 22,0 | 2,99 s | 0,65 s | 6 |
+| ×1, antes | 15,1 | 3,84 s | 1,26 s | 4 |
+
+1. **Gramática por zonas copiada de la referencia** (CAM-2, CAM-C1): la vuelta se parte en zonas de ~250 m y
+   el plano acababa en la frontera de su zona en cuanto pasaban los `minSec` del tipo (2–3,5 s), aunque el
+   coche siguiera dentro del plano. Los tests fijaban 18–24 planos por vuelta en Baréin y 22–32 en Shanghái.
+2. **Cesiones a mitad de zona**: `passPan` acababa a los 5 s, `lateralTrack` a los 3,5 s, teles y frontales en
+   cuanto el coche se alejaba, con el coche aún en su zona.
+3. **Avance rápido (×4, la velocidad por defecto)**: la torre se cedía a los 3 s; perderla por distancia (600 m,
+   que a ×4 el coche recorre en 2 s reales) o por un instante de oclusión (dos fallos de visión seguidos, 0,2 s)
+   era un corte inmediato y en cadena. Medido tras el primer arreglo: el 80 % de los cortes a ×4 eran
+   `ff:hidden`.
+4. **Secuencias en reloj de carrera**: boxes, salida, meta y coche de seguridad corren en tiempo de carrera
+   (RNF-05: una carrera repetida se filma igual), así que a ×4 un plano de 1,5 s duraba 0,4 s en pantalla.
+5. **Repeticiones automáticas**: su enfriamiento (`replay.cooldownSec` 40 s) es de carrera: 10 s reales a ×4.
+6. El contador de cortes de QA contaba como corte el cambio de la etiqueta `:ff` con la misma cámara.
+
+## 2. Decisión: tiempo real para el corte, tiempo de carrera para el paso del coche
+
+El espectador juzga el ritmo de corte en segundos de reloj: un plano de 6 s de carrera a ×8 dura 0,75 s en
+pantalla. Por eso todos los umbrales de `pacing` son **segundos reales**, mientras que lo que decide el final
+de un plano es **geométrico** (dónde está el coche respecto a la cámara), que no depende de la velocidad. Las
+secuencias siguen avanzando en reloj de carrera (RNF-05, nada cambia en el motor ni en la carrera); lo que se
+paga en tiempo real es la conmutación de la vista entre fuentes.
+
+## 3. Reglas
+
+Torre de pista (`three/cameras.js frame`, `shotVerdict`, `hasLeftShot`):
+
+- Ningún plano dura menos de `minShotSec` (4,5 s) reales, ni del `minSec` de su tipo si es mayor.
+- El plano de una torre fija acaba solo cuando el coche **ha salido** de él: se aleja de la cámara (coseno ≥
+  `recedeCos` del tipo con `recedeCut`, si no `leaveRecedeCos`) y está a más de `leaveM` (teles) o
+  `wideLeaveM` (generales), o es más pequeño que `minScreenShare` alejándose, o está a más de `holdMaxM`. Un
+  coche que se acerca no ha salido, por pequeño que sea: está llegando. Fuera de su zona el plano se mantiene.
+- Techo `maxShotSec` (16 s) con el coche aún en el plano: se cede a otra cámara de la zona.
+- Las cámaras móviles (cable, seguimiento lateral) conservan su `maxSec` de tipo como techo.
+- Siguiente cámara: primero las de la zona actual y después las de la siguiente a las que el coche **se acerca**
+  (coseno < `arriveRecedeCos`: entra en el plano), luego las que aún no ha dejado atrás.
+- Excepción al mínimo: el coche perdido tras un obstáculo, pero solo si sigue oculto `hiddenHoldSec` (1 s) de
+  reloj, o la máscara de visión de la torre (`fitRig`) dice que el tramo siguiente es ciego.
+- Avance rápido: `fastForward.reachM` 900 m, la torre conserva al coche hasta `holdReachX` × reachM antes del
+  mínimo, `aheadSec` = 4,5 s (la torre elegida ve al coche durante todo el plano), vuelta del plano de respaldo
+  solo tras `minFallbackSec` (4,5 s).
+
+Fuentes de la vista (`three/cutPacing.js paceCut`, llamado desde `three/Race3D.js`): TV de pista, secuencia de
+boxes, guiones (salida, meta, relanzamiento) y coche de seguridad.
+
+- El cambio de fuente espera a que el plano en el aire lleve `events.minShotSec` reales (la TV de pista: su
+  propio reloj de plano); mientras tanto el plano anterior se sigue dibujando. Los planos intermedios de una
+  secuencia que no caben se saltan.
+- Clase `top` (`start`, `finish`, `sc`): corta al instante al entrar, pero solo uno cada `cooldownSec` (12 s):
+  los cortes por evento no se encadenan. El garaje (coche parado en él) se toma siempre.
+- Repeticiones automáticas: ninguna hasta `replayGapSec` (30 s) reales después de acabar la anterior.
+
+Las peleas y los adelantamientos no cortan: abren el encuadre para dos (CAM-2) sin cambiar de cámara, así que
+respetan el mínimo por construcción.
+
+## 4. Resultado
+
+Ver §5. Tests: `three/tvPacing.test.js` (máquina de estados de la torre en
+Shanghái, Monza y Baréin a ×1 y ×4: ningún plano bajo el mínimo, cada plano acaba con el coche fuera y el
+siguiente lo ve llegar, oclusión), `three/cutPacing.test.js` (gobernador de fuentes), `three/cameras.test.js`
+(gramática actualizada).
+
+## 5. Medición final
+
+En la app (mismo recorrido que la §1; capturas `validation/tv-director/before-x4.png` y `after-x4.png`; el
+contador cuenta los cambios de `data-cuts` de `Race3D` y, desde este cambio, el motivo en `data-cut-why`):
+
+| | cortes/min | mediana del plano | plano más corto | planos < 2 s |
+| --- | --- | --- | --- | --- |
+| ×4, antes | 22,0 | 2,99 s | 0,65 s | 6 |
+| ×4, después | 14,7 | 4,50 s | 2,29 s | 0 |
+| ×1, antes | 15,1 | 3,84 s | 1,26 s | 4 |
+| ×1, después | 9,7 | 5,49 s | 2,19 s | 0 |
+
+Sin cámara (`three/tvPacing.test.js`, visión libre, 120 s): antes 14,5–23 cortes/min con mediana ~3 s y mínimo
+0,2 s; después 10–12,5 cortes/min, ningún plano bajo 4,5 s a ×1 ni a ×4 en Shanghái, Monza y Baréin.
+
+Por debajo del mínimo solo quedan, en la app, las pérdidas de visión (la torre deja de ver al coche más de
+`hiddenHoldSec`, o su máscara dice que el tramo siguiente es ciego) y los ángulos de las repeticiones
+(`replay.angles.minSec` 3 s, sin tocar).
+
+## 6. Abierto
+
+- La elección de la siguiente torre mira la visión 40 m por delante (`sightAheadM`): a veces elige una que
+  pierde al coche tras un obstáculo a los 2–3 s. Mirar la máscara de la torre en todo el tramo que cubrirá.
+- Las repeticiones mantienen sus ángulos de 3 s (`replay.angles`), pensados en tiempo de contenido.
+- Valores `pending`: diseño propio a partir de la petición del usuario; revisar viéndolo en la app.

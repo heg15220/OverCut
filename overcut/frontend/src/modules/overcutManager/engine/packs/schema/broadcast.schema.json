@@ -345,6 +345,31 @@
         "shotByType": {"type":"object","required":["default"],"propertyNames":{"anyOf":[{"const":"$comment"},{"const":"default"},{"$ref":"#/definitions/rigTypeName"}]},"properties":{"$comment":{"$ref":"#/definitions/text"},"default":{"allOf":[{"$ref":"#/definitions/shotRule"},{"type":"object","required":["minSec","maxSec","minScreenShare","recedeCut","recedeCos"]}]}},"additionalProperties":{"$ref":"#/definitions/shotRule"}},
         "holdMaxM": {"type": "number", "exclusiveMinimum": 0, "maximum": 2000},
         "minFallbackSec": {"type": "number", "minimum": 0, "maximum": 30},
+        "pacing": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "note", "minShotSec", "maxShotSec", "leaveRecedeCos", "arriveRecedeCos", "leaveM", "wideLeaveM", "holdReachX", "hiddenHoldSec", "events", "replayGapSec"],
+          "properties": {
+            "status": {"$ref": "#/definitions/status"},
+            "note": {"$ref": "#/definitions/text"},
+            "minShotSec": {"type": "number", "minimum": 1, "maximum": 30},
+            "maxShotSec": {"type": "number", "minimum": 2, "maximum": 120},
+            "leaveRecedeCos": {"type": "number", "minimum": -1, "maximum": 1},
+            "arriveRecedeCos": {"type": "number", "minimum": -1, "maximum": 1},
+            "leaveM": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000},
+            "wideLeaveM": {"type": "number", "exclusiveMinimum": 0, "maximum": 2000},
+            "holdReachX": {"type": "number", "minimum": 1, "maximum": 4},
+            "hiddenHoldSec": {"type": "number", "minimum": 0, "maximum": 5},
+            "events": {
+              "type": "object", "additionalProperties": false, "required": ["minShotSec", "cooldownSec", "top"],
+              "properties": {
+                "minShotSec": {"type": "number", "minimum": 0, "maximum": 30},
+                "cooldownSec": {"type": "number", "minimum": 0, "maximum": 300},
+                "top": {"type": "array", "uniqueItems": true, "items": {"enum": ["start", "finish", "sc", "red", "pit", "script", "tv", "garage"]}}
+              }
+            },
+            "replayGapSec": {"type": "number", "minimum": 0, "maximum": 600}
+          }
+        },
         "fastForward": {
           "type": "object",
           "additionalProperties": false,
