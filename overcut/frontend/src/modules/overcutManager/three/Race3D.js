@@ -77,7 +77,7 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { buildCar } from "./carModel";
 import { buildTrack } from "./trackScene";
-import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, critDampStep, fitRig, frame, garageShot, isOnboard, modeForYear, onboardFor, onboardWobble, pitShot, rigCamOfType, roadRoughness, gantryShareOf, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, tvRival } from "./cameras";
+import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, critDampStep, fitRig, frame, garageShot, isOnboard, modeForYear, onboardFor, onboardWobble, pitShot, rigCamOfType, roadRoughness, gantryDropFor, gantryShareOf, gantryLightPoints, gantryShiftFor, setGantryShift, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, tvRival } from "./cameras";
 import { layoutTags, tagPolicyOf } from "./nameTags";
 import { shiftRpmFor, wheelFrameOf } from "./wheelDisplay";
 import { boostEffectOf } from "../engine/turboBoost";
@@ -1119,6 +1119,51 @@ function step(state, props, dt) {
     }
     let scriptKey = scriptShotOn ? `${scBus ? `sc:${scBus.id}` : scripted.cameraId}|${scBus ? "safetyCar" : focus.item?.car?.id ?? ""}` : null;
     if (scriptShotOn && state.lastScriptKey !== scriptKey) scriptShotOn.snap = true;
+    // start-procedure.md §3: once per circuit, with the mesh and its height field loaded and the head-on start on air,
+    // the procedural gantry steps towards the camera until no piece of the mesh's own structure at the line (Albert
+    // Park's gantry) hides its lights (gantryShiftFor), and the shot is framed again on the moved lights.
+    if (scriptShotOn?.startEnd && state.assetScene && state.field && state.assetGantry && !state.gantryShiftDone) {
+      state.gantryShiftDone = true;
+      const eye = scriptShotOn.pos;
+      const ray = new THREE.Raycaster();
+      const lightsNow = gantryLightPoints(circuit, (state.heightAt ? state.heightAt(gantryShareOf(circuit)) : 0) || 0);
+      const line = poseAt(circuit, gantryShareOf(circuit));
+      const hits = lightsNow.map((p) => {
+        const to = new THREE.Vector3(p.x, p.y, p.z).sub(eye);
+        const light = to.length();
+        ray.set(eye, to.normalize());
+        ray.far = light;
+        const hit = ray.intersectObject(state.assetScene, true)[0];
+        return { light, hit: hit ? hit.distance : null };
+      });
+      const dir = new THREE.Vector3(lightsNow[0].x, lightsNow[0].y, lightsNow[0].z).sub(eye).normalize();
+      const shift = gantryShiftFor(hits, Math.abs(dir.x * Math.cos(line.heading) + dir.z * Math.sin(line.heading)));
+      // Still hidden by something further in front: hang the lights lower, where the camera sees all five under it.
+      const seenAt = (drop, ahead) =>
+        lightsNow.every((p) => {
+          const to = new THREE.Vector3(p.x + Math.cos(line.heading) * ahead, p.y - drop + START_GANTRY.lightClearM, p.z + Math.sin(line.heading) * ahead).sub(eye);
+          const far = to.length();
+          ray.set(eye, to.normalize());
+          ray.far = far - 0.2;
+          return ray.intersectObject(state.assetScene, true).length === 0;
+        });
+      const drop = gantryDropFor((d) => seenAt(d, shift)) ?? 0;
+      if (state.host) state.host.dataset.gantryHits = JSON.stringify(hits.map((h) => [Math.round(h.light * 10) / 10, h.hit === null ? null : Math.round(h.hit * 10) / 10]));
+      if (shift > 0 || drop > 0) {
+        setGantryShift(circuit, shift, drop);
+        state.assetGantry.position.x += Math.cos(line.heading) * shift;
+        state.assetGantry.position.z += Math.sin(line.heading) * shift;
+        state.assetGantry.position.y -= drop;
+        // Moved onto the mesh's own structure: its lights only, on the mesh's beam (no second beam and posts).
+        if (shift > 0) state.assetGantry.children.forEach((child) => {
+          if (child.userData.gantryFrame) child.visible = false;
+        });
+        scriptShotOn = drawScript(scripted.cameraId, "script") || scriptShotOn;
+        scriptShotOn.snap = true;
+      }
+    }
+    // QA (start-procedure.md §3): where the head-on start stands and whether it found a spot clear of the mesh.
+    if (state.host && scriptShotOn?.startEnd) state.host.dataset.startEnd = JSON.stringify({ ...scriptShotOn.startEnd, fov: Math.round(scriptShotOn.fov * 100) / 100, mesh: Boolean(world?.field) });
     // Out of a script the trackside director chooses afresh (and cuts).
     if (!scriptShotOn && state.lastScriptKey) state.camState.tvCam = null;
     state.lastScriptKey = scriptKey;

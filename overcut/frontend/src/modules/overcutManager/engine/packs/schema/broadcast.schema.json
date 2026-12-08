@@ -146,13 +146,13 @@
           }
         },
         "frame": {
-          "type": "object", "additionalProperties": false, "required": ["topAboveLightsM", "belowGroundM", "carHalfWidthM", "rowPadM", "padShare", "fovMinDeg"],
+          "type": "object", "additionalProperties": false, "required": ["topAboveLightsM", "lightsY", "rowY", "carHalfWidthM", "rowPadM", "fovMinDeg"],
           "properties": {
             "topAboveLightsM": {"type": "number", "minimum": 0, "maximum": 20},
-            "belowGroundM": {"type": "number", "minimum": 0, "maximum": 20},
+            "lightsY": {"type": "number", "minimum": -1, "maximum": 1},
+            "rowY": {"type": "number", "minimum": -1, "maximum": 1},
             "carHalfWidthM": {"type": "number", "exclusiveMinimum": 0, "maximum": 3},
             "rowPadM": {"type": "number", "minimum": 0, "maximum": 20},
-            "padShare": {"type": "number", "minimum": 0, "maximum": 2},
             "fovMinDeg": {"type": "number", "exclusiveMinimum": 0, "maximum": 30}
           }
         },
@@ -492,6 +492,12 @@
             "lightSpacingM": {"type": "number", "exclusiveMinimum": 0, "maximum": 5},
             "faceOffsetM": {"type": "number", "minimum": 0, "maximum": 2},
             "postClearanceM": {"type": "number", "minimum": 0, "maximum": 10},
+            "occluderSearchM": {"type": "number", "minimum": 0, "maximum": 50},
+            "occluderClearanceM": {"type": "number", "minimum": 0, "maximum": 5},
+            "maxShiftM": {"type": "number", "minimum": 0, "maximum": 30},
+            "minHeightM": {"type": "number", "exclusiveMinimum": 0, "maximum": 20},
+            "dropStepM": {"type": "number", "exclusiveMinimum": 0, "maximum": 2},
+            "lightClearM": {"type": "number", "minimum": 0, "maximum": 2},
             "count": {"type": "integer", "minimum": 1, "maximum": 10},
             "showOnAsset": {"enum": ["start", "always", "never"]},
             "status": {"$ref": "#/definitions/status"},

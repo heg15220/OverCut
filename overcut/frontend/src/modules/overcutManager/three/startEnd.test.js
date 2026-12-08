@@ -11,7 +11,7 @@ import broadcast from "../data/balance/broadcast.json";
 import { circuitFor } from "../engine/venue";
 import { gridSlotOf, positionAt, startLineShareOf } from "../engine/trackData";
 import { poseAt } from "../engine/trackGeometry";
-import { gantryLightPoints, scriptShot, startEndPlacement } from "./cameras";
+import { gantryDropFor, gantryLightPoints, gantryShiftFor, gantryShiftOf, scriptShot, setGantryShift, startEndPlacement } from "./cameras";
 import { lensZoomOf } from "./assets/assetCar";
 
 const CAM = broadcast.scriptRig.cams.find((cam) => cam.id === "startEnd");
@@ -93,6 +93,43 @@ describe("start-procedure §3: the head-on start shot from the end of the straig
         lights.forEach((light) => expect(v.y).toBeLessThan(light.y));
       });
     });
+  });
+
+  test("the lights sit in the upper part with room above (frame.lightsY) and the front row near the bottom (frame.rowY)", () => {
+    circuits.forEach(([, circuit]) => {
+      const shot = scriptShot("startEnd", focusOf(circuit), circuit, { gridCount: 20, aspect: 16 / 9 });
+      const camera = cameraFor(shot, 16 / 9);
+      const ys = gantryLightPoints(circuit).map((p) => new THREE.Vector3(p.x, p.y, p.z).project(camera).y);
+      const mean = ys.reduce((a, b) => a + b, 0) / ys.length;
+      // As framed (a wider lens for the front row keeps the lights where they are and raises the row).
+      expect(mean).toBeGreaterThan(CAM.frame.lightsY - 0.08);
+      expect(mean).toBeLessThan(CAM.frame.lightsY + 0.08);
+      ys.forEach((y) => expect(y).toBeLessThan(0.9));
+    });
+  });
+
+  test("a mesh structure right in front of the lights moves the gantry towards the camera, nothing else does", () => {
+    const g = broadcast.scriptRig.gantry;
+    expect(gantryShiftFor([{ light: 300, hit: null }])).toBe(0);
+    // A bridge half way: not the gantry's business (startEndPlacement picks the spot).
+    expect(gantryShiftFor([{ light: 300, hit: 150 }])).toBe(0);
+    // The mesh's own beam 1.2 m in front of the lights.
+    expect(gantryShiftFor([{ light: 300, hit: 298.8 }, { light: 300, hit: null }])).toBeCloseTo(1.2 + g.occluderClearanceM, 9);
+    expect(gantryShiftFor([{ light: 300, hit: 300 - g.occluderSearchM + 0.1 }])).toBeLessThanOrEqual(g.maxShiftM);
+    // Applied to a circuit: the lights follow.
+    const [, circuit] = circuits[0];
+    const before = gantryLightPoints(circuit)[0];
+    setGantryShift(circuit, 2);
+    const after = gantryLightPoints(circuit)[0];
+    expect(Math.hypot(after.x - before.x, after.z - before.z)).toBeCloseTo(2, 6);
+    expect(gantryShiftOf(circuit)).toBe(2);
+    // Hidden by something further in front: lower, step by step, never below minHeightM.
+    expect(gantryDropFor(() => true)).toBe(0);
+    expect(gantryDropFor((drop) => drop >= 1.1)).toBeCloseTo(Math.ceil(1.1 / g.dropStepM) * g.dropStepM, 9);
+    expect(gantryDropFor(() => false)).toBeNull();
+    setGantryShift(circuit, 0, 1.5);
+    expect(gantryLightPoints(circuit)[0].y).toBeCloseTo(g.heightM - 1.5, 9);
+    setGantryShift(circuit, 0);
   });
 
   test("the lens picks the car's detail by how near it looks (cameras.json lodRefVfovDeg), never less than before", () => {

@@ -1177,6 +1177,50 @@ export const gantryLayoutOf = (circuit, fallbackHalfM) => {
   return { centreM, halfSpanM, fromMesh: true };
 };
 
+const gantryShift = new WeakMap();
+
+/**
+ * Metres the gantry stands ahead of the start line along the road (start-procedure.md §3; RF-3D-04): 0, or what the
+ * view measured on the circuit's mesh (setGantryShift): where the GLB has its own gantry or bridge over the line
+ * (Albert Park), its beam stood between the head-on camera and the procedural lights, hidden inside it; the view
+ * moves the procedural gantry towards the camera until its lights clear it (three/Race3D.js, gantryShiftFor).
+ */
+export const gantryShiftOf = (circuit) => gantryShift.get(circuit)?.ahead ?? 0;
+/** Metres the gantry hangs lower than gantry.heightM (setGantryShift `drop`): under a structure further in front. */
+export const gantryDropOf = (circuit) => gantryShift.get(circuit)?.drop ?? 0;
+export const setGantryShift = (circuit, ahead, drop = 0) => {
+  gantryShift.set(circuit, { ahead, drop });
+  startEndCache.delete(circuit);
+};
+
+/**
+ * How much lower the lights must hang for the head-on camera to see them under a structure further in front of them
+ * (a bridge or the mesh's own gantry beyond gantry.occluderSearchM; Albert Park: a beam 19 m in front at the lights'
+ * height): `clearAt(drop)` says whether every light is in sight `drop` m lower; the first clear drop from 0 in
+ * gantry.dropStepM steps, never below gantry.minHeightM over the road; null when none is clear. Pure.
+ */
+export const gantryDropFor = (clearAt) => {
+  for (let drop = 0; GANTRY.heightM - drop >= GANTRY.minHeightM - 1e-9; drop += GANTRY.dropStepM) if (clearAt(drop)) return drop;
+  return null;
+};
+
+/**
+ * How far ahead along the road the gantry must stand for the head-on camera to see every light (start-procedure.md
+ * §3): `hits` per light, the distance from the camera to the light and to the nearest piece of the mesh on that ray
+ * (null when clear). A piece within gantry.occluderSearchM in front of the light is the mesh's own structure at the
+ * line: the gantry moves that much plus occluderClearanceM towards the camera (up to maxShiftM; the cosine of the ray
+ * to the road `cosAlong`). Anything further away is not the gantry's business (startEndPlacement chooses the spot). Pure.
+ */
+export const gantryShiftFor = (hits, cosAlong = 1) => {
+  let need = 0;
+  hits.forEach(({ light, hit }) => {
+    if (hit === null || hit === undefined || hit >= light) return;
+    const gap = light - hit;
+    if (gap <= GANTRY.occluderSearchM) need = Math.max(need, (gap + GANTRY.occluderClearanceM) / Math.max(0.5, cosAlong));
+  });
+  return Math.min(GANTRY.maxShiftM, need);
+};
+
 /**
  * The start lights in the world ([{ x, y, z, index }], one per light, at their centre between the
  * two faces), where three/trackScene.js hangs them: across the road at scriptRig.gantry.lineShare,
@@ -1185,11 +1229,12 @@ export const gantryLayoutOf = (circuit, fallbackHalfM) => {
 export const gantryLightPoints = (circuit, ground = 0) => {
   const line = poseAt(circuit, gantryShareOf(circuit));
   const { centreM } = gantryLayoutOf(circuit, 0);
+  const ahead = gantryShiftOf(circuit);
   // trackScene's gantry group is turned by -heading: its local z is the road's left-right axis.
   return gantryLightOffsets().map((across, index) => ({
-    x: line.x - Math.sin(line.heading) * (centreM + across),
-    y: ground + GANTRY.heightM,
-    z: line.y + Math.cos(line.heading) * (centreM + across),
+    x: line.x + Math.cos(line.heading) * ahead - Math.sin(line.heading) * (centreM + across),
+    y: ground + GANTRY.heightM - gantryDropOf(circuit),
+    z: line.y + Math.sin(line.heading) * ahead + Math.cos(line.heading) * (centreM + across),
     index,
   }));
 };
@@ -1213,7 +1258,7 @@ const startEndCache = new WeakMap();
 export const startEndPlacement = (circuit, cfg, { world = null, gridCount = 20 } = {}) => {
   const field = world?.field || null;
   const byWorld = startEndCache.get(circuit) || new Map();
-  const key = `${cfg.id}|${field ? "mesh" : "plane"}|${gridCount}`;
+  const key = `${cfg.id}|${field ? "mesh" : "plane"}|${gridCount}|${world?.heightAt ? "road" : "flat"}`;
   if (byWorld.has(key)) return byWorld.get(key);
   const L = circuit.length;
   const st = cfg.straight;
@@ -1248,6 +1293,7 @@ export const startEndPlacement = (circuit, cfg, { world = null, gridCount = 20 }
   let D = Math.max(st.minM, Math.min(st.maxM, end - st.backoffM));
   let spot = at(D);
   let ground = 0;
+  let clear = !field;
   if (field) {
     // The road's height there (world.heightAt, the engine's lap share) picks the mesh's surface: a reference of 0 put
     // the lens under an elevated circuit (Interlagos).
@@ -1278,6 +1324,7 @@ export const startEndPlacement = (circuit, cfg, { world = null, gridCount = 20 }
         spot = p;
         ground = g;
         best = null;
+        clear = true;
         break;
       }
       // No spot clear of everything: the one that sees most (the pole and the lights first).
@@ -1290,18 +1337,17 @@ export const startEndPlacement = (circuit, cfg, { world = null, gridCount = 20 }
       ground = best.g;
     }
   }
-  const placed = { x: spot.x, z: spot.z, ground, along: D, axis: ax, row, lights, straightEndM: end };
+  const placed = { x: spot.x, z: spot.z, ground, along: D, axis: ax, row, lights, straightEndM: end, clear };
   byWorld.set(key, placed);
   startEndCache.set(circuit, byWorld);
   return placed;
 };
 
 /**
- * The head-on start shot (start-procedure.md §3): from startEndPlacement, the lens framed so the start lights sit at
- * the top of the picture (the frame's top edge cfg.frame.topAboveLightsM over them) and the two front-row cars
- * below (the bottom edge cfg.frame.belowGroundM under their wheels), wide enough for the front row (carHalfWidthM and
- * rowPadM either side of both cars) at the view's aspect, plus padShare of the height: a long lens, the classic
- * picture of the lights over the front row.
+ * The head-on start shot (start-procedure.md §3): from startEndPlacement, the lens framed so the centre of the start
+ * lights sits at cfg.frame.lightsY and the front row's wheels at cfg.frame.rowY of the picture's height (normalised,
+ * -1 bottom .. 1 top), wide enough for the front row and the lights (carHalfWidthM and rowPadM) at the view's aspect: a
+ * long lens, the classic picture of the lights in the upper part over the front row.
  */
 const startEndShot = (cam, focus, circuit, { gridCount, world, aspect }) => {
   const real = Boolean(world?.field);
@@ -1314,11 +1360,9 @@ const startEndShot = (cam, focus, circuit, { gridCount, world, aspect }) => {
   const rowGround = (p) => (real ? world.field.floorNear(p.x, p.z, roadAt(p.share)) ?? roadAt(p.share) : 0);
   const f = cam.frame;
   const flat = (p) => Math.hypot(p.x - pos.x, p.z - pos.z);
-  const top = { d: flat(place.lights), y: lineGround + place.lights.y + f.topAboveLightsM };
-  const bottoms = place.row.map((p) => ({ d: flat(p), y: rowGround(p) - f.belowGroundM }));
-  const up = Math.atan2(top.y - pos.y, top.d);
-  const down = Math.min(...bottoms.map((b) => Math.atan2(b.y - pos.y, b.d)));
-  const vSpan = (up - down) / RAD;
+  // The lights' centre and the front row's wheels, as elevations from the lens.
+  const lightsUp = Math.atan2(lineGround + place.lights.y - pos.y, flat(place.lights));
+  const rowDown = Math.min(...place.row.map((p) => Math.atan2(rowGround(p) - pos.y, flat(p))));
   // Across: both front-row cars and their pad, seen from the camera.
   const mid = { x: (place.row[0].x + place.row[1].x) / 2, z: (place.row[0].z + place.row[1].z) / 2 };
   const toMid = { x: mid.x - pos.x, z: mid.z - pos.z };
@@ -1327,11 +1371,15 @@ const startEndShot = (cam, focus, circuit, { gridCount, world, aspect }) => {
   const lightsAcross = gantryLightPoints(circuit, 0).map(across);
   const halfAcross = Math.max(Math.max(...place.row.map(across)) + f.carHalfWidthM, Math.max(...lightsAcross)) + f.rowPadM;
   const hSpan = (2 * Math.atan(halfAcross / dMid)) / RAD;
-  const fov = THREE.MathUtils.clamp(Math.max(vSpan * (1 + f.padShare), vfovOf(hSpan, aspect)), f.fovMinDeg, SCRIPT_RIG.fovDeg.max);
-  // Aimed at the middle of the frame's height, towards the front row.
-  const tilt = (up + down) / 2;
+  // start-procedure.md §3: the lights' centre at frame.lightsY of the picture's half-height above its middle and the
+  // front row's wheels at frame.rowY (normalised screen height, -1 bottom .. 1 top), so the lights sit in the upper part
+  // with sky above them and both cars below; a wider lens when the front row needs it, the lights kept where they are.
+  // Before, the frame's top edge was topAboveLightsM over the lights: the gantry stuck to the top of the picture.
+  const halfV = Math.max((lightsUp - rowDown) / (f.lightsY - f.rowY), ((vfovOf(hSpan, aspect) / 2) * RAD));
+  const fov = THREE.MathUtils.clamp((2 * halfV) / RAD, f.fovMinDeg, SCRIPT_RIG.fovDeg.max);
+  const tilt = lightsUp - f.lightsY * ((fov / 2) * RAD);
   const look = new THREE.Vector3(mid.x, pos.y + Math.tan(tilt) * dMid, mid.z);
-  return { pos, look, fov, critDamp: SCRIPT_RIG.critDamp, lookLag: SCRIPT_RIG.critDamp, cameraId: cam.id, camType: "script", abs: real, startEnd: { alongM: place.along, straightEndM: place.straightEndM } };
+  return { pos, look, fov, critDamp: SCRIPT_RIG.critDamp, lookLag: SCRIPT_RIG.critDamp, cameraId: cam.id, camType: "script", abs: real, startEnd: { alongM: place.along, straightEndM: place.straightEndM, clear: place.clear, aheadM: Math.round(gantryShiftOf(circuit) * 100) / 100, dropM: gantryDropOf(circuit) } };
 };
 
 /**

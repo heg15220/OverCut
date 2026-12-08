@@ -406,10 +406,12 @@ export const buildTrack = (circuit, { teams = [], street = null, year = 2020 } =
   [-1, 1].forEach((side) => {
     const post = new THREE.Mesh(new THREE.BoxGeometry(0.5, top + 0.5, 0.5), m.steel);
     post.position.set(0, (top + 0.5) / 2, side * (span / 2));
+    post.userData.gantryFrame = true;
     gantry.add(post);
   });
   const beam = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.4, span), m.steel);
   beam.position.set(0, top, 0);
+  beam.userData.gantryFrame = true;
   gantry.add(beam);
   const lights = [];
   gantryLightOffsets().forEach((across, i) => {

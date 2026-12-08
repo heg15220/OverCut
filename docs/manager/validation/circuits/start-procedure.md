@@ -145,9 +145,19 @@ reglas de ritmo de corte de `three/cutPacing.js` (clase `start`, sin cambios).
   `maxOffAxisM` (3 m) del eje; la cámara queda `backoffM` (15 m) antes, entre `minM` (120 m) y `maxM` (420 m) de la
   línea, en el eje de la primera fila (por el centro de la pole y P2), a `height` (4 m) del suelo; en un circuito GLB
   retrocede hacia la parrilla hasta ver al poleman y las luces sobre la malla (`field.sight`).
-- **Objetivo** (`startEndShot`): campo vertical para que el borde de arriba quede `topAboveLightsM` (1,5 m) sobre las
-  luces y el de abajo `belowGroundM` (0,6 m) bajo las ruedas de la primera fila, y ancho para los dos coches y las luces
-  con `rowPadM`, al aspecto de la vista, más `padShare`; nunca bajo `fovMinDeg`. Sale un tele de 1-5° de campo.
+- **Objetivo** (`startEndShot`): el centro de las luces a `frame.lightsY` (0,5) y las ruedas de la primera fila a
+  `frame.rowY` (−0,72) de la altura de la imagen (normalizada, −1 abajo, 1 arriba), y ancho para los dos coches y las
+  luces con `rowPadM`, al aspecto de la vista; si la primera fila pide más campo, las luces se quedan en su sitio y la
+  fila sube. Nunca bajo `fovMinDeg`. Sale un tele de 1-5° de campo. (Primera versión: el borde de arriba a 1,5 m de las
+  luces: el pórtico quedaba pegado al borde superior.)
+- **Lo que hay entre la cámara y las luces** (2.ª pasada, 2026-12-08, con el GLB cargado): el sitio debe ver además el
+  borde de arriba del cuadro (`topAboveLightsM` sobre las luces: el puente de Rolex de Albert Park; ed6b4fb7) y, cuando
+  la cámara está en el aire, la vista lanza un rayo a cada luz contra la malla (`Race3D.js`, `gantryShiftFor`,
+  `gantryDropFor`): si una pieza de la malla está a menos de `gantry.occluderSearchM` (25 m) delante de las luces es el
+  pórtico propio del circuito (Albert Park: su viga y su panel de luces 19,3 m por delante de la línea pintada; Baréin:
+  el puente de Gulf Air, 12,4 m), y el pórtico procedural se adelanta hasta quedar `occluderClearanceM` delante de ella
+  y solo enseña sus luces, sobre la estructura de la malla; si algo más lejos las tapa, se bajan de 0,25 en 0,25 m (nunca
+  bajo `minHeightM`; Interlagos: 0,5 m). El encuadre se rehace sobre las luces movidas.
 - **Pórtico** (`gantryLayoutOf`): sobre una parrilla pintada cuelga sobre el centro de la primera fila y sus postes
   quedan `postClearanceM` (2 m) fuera del asfalto medido (antes, centrado en la spline: en Monza y Montreal las luces
   quedaban 7-10 m a un lado de la parrilla y un poste en la recta real).
@@ -159,23 +169,24 @@ reglas de ritmo de corte de `three/cutPacing.js` (clase `start`, sin cambios).
 
 ## 4. Capturas
 
-En `start-procedure/` (servidor propio en el puerto 3031, `scripts/playwright/hudPit.mjs --scenario setup`; la
-herramienta solo llega a la primera carrera de cada temporada, así que los circuitos son los de la primera carrera:
-Melbourne 2013, Interlagos 1995 y Baréin 2006; Baréin 2024 es de noche y la salida salía negra en la captura, por eso
-2006). `tNN` = segundos reales desde «Dirigir la carrera»:
+En `start-procedure/` (servidor propio en el puerto 3031, `scripts/playwright/hudPit.mjs --scenario setup`). La
+herramienta solo llega a la primera carrera de cada temporada: Melbourne 2013, Interlagos 1995 y Baréin 2006 (Baréin 2024
+es de noche y la salida sale negra). La carrera se pone en pausa al entrar (`.lv-play__toggle`), se esperan 40 s a que
+carguen el GLB y su campo de alturas (`loaded`) y se reanuda: `sNN` = segundos reales desde la reanudación. Las capturas
+de la primera pasada se hicieron con el trazado procedural (el GLB aún no había cargado) y no enseñaban el problema del
+GLB: se han sustituido.
 
-- `melbourne-2013/`: `t04` previa (coche de seguridad aparcado), `t08` **frontal de la salida** (pórtico con las luces
-  arriba, la pole y P2 debajo), `t15` arrancada, `t22` primera curva de la vuelta 1 (el atasco de T1 sin coches
-  metidos unos en otros ni en la hierba), `t30` salida de T2.
-- `first-race-1995/` (Interlagos, parrilla pintada): `t09` **frontal**: luces arriba y la parrilla entera, en sus dos
-  columnas, debajo; `t13`, `t21` vuelta 1.
-- `first-race-2006/` (Baréin, parrilla por defecto, atardecer): `t09` y `t13` **frontal**, `t21` vuelta 1.
+- `glb-melbourne-2013/`: `s05` y `s07` **frontal** (las cinco luces en la viga del pórtico de la malla, en la parte de
+  arriba, la primera fila abajo, nada entre medias; `data-start-end`: a 249 m, sitio libre, pórtico adelantado 19,96 m),
+  `s10`, `s18` vuelta 1.
+- `glb-interlagos-1995/`: `s05` **frontal** (luces bajo las de la malla, 0,5 m más bajas; la parrilla en sus dos
+  columnas), `s07`-`s18` vuelta 1.
+- `glb-bahrain-2006/`: `s05` **frontal** (luces en el puente de Gulf Air, adelantado 13,06 m), `s07` apagado.
 
-Dos fallos vistos en la app y corregidos antes de las capturas finales: en Interlagos la cámara salía bajo la malla (el
-suelo se buscaba con referencia 0 m y el circuito está elevado: ahora con la altura de la carretera del motor,
-`world.heightAt`) y debajo de un puente (se rechaza un sitio con algo a más de `straight.overheadM` sobre el objetivo).
-No se capturaron Mónaco, Montreal, Imola ni Monza: no son primera carrera de ninguna temporada y `hudPit.mjs` solo llega
-a la primera; sus parrillas están medidas en §2 y su plano en `three/startEnd.test.js`.
+En Interlagos la cámara salía además bajo la malla (el suelo buscado con referencia 0 m en un circuito elevado: ahora
+con la altura de la carretera del motor, `world.heightAt`) y debajo de un puente (`straight.overheadM`). No se capturaron
+Mónaco, Montreal, Imola ni Monza: no son primera carrera de ninguna temporada; sus parrillas están medidas en §2 y su
+plano en `three/startEnd.test.js` (sin malla: los rayos contra el GLB solo se comprueban en la app).
 
 ## 5. Tests
 
