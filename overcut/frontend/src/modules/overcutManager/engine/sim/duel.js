@@ -1745,7 +1745,15 @@ const enterSbs = (state, a, b, apex) => {
   sim.duelMult[b] = 0;
   sim.duelUntil[a] = sim.clock + T.sbs.maxSec;
   sim.duelUntil[b] = sim.duelUntil[a];
-  if (sim.duelLive) sim.duelLive[a] = 1;
+  if (sim.duelLive) {
+    // SIM-4: the fight goes on as one told duel. Its "resolved" still queued this step is taken back (the same duel
+    // carries on); one already told is followed by a "start" for the side-by-side fight - before, the alongside and
+    // resolved of the fight came with no start (stepRace.test.js SIM-4, 08/12/2026).
+    const q = sim.duelQueue.findIndex((row) => (row.a === a && row.b === b) || (row.a === b && row.b === a));
+    if (q >= 0) sim.duelQueue.splice(q, 1);
+    else if (!(sim.duelLive[a] && sim.duelOther[a] === b)) duelEvent(state, a, b, "start", { drs: false, claim: 1, sbs: true });
+    sim.duelLive[a] = 1;
+  }
   const s = Math.sign(sim.lat[a] - sim.lat[b]) || tac.ckSide[a] || 1;
   const half = sim.side.spec.separation / 2;
   sim.latTarget[a] = s * half;
@@ -1968,7 +1976,8 @@ export const defenceExitStep = (state) => {
  */
 /** A2 on the road: a claim of the corner before, its duel over, is closed unjudged (void) when a dive at the next braking supersedes it. */
 export const supersedeClaim = (state, i) => {
-  if (state._sim.tac.ckStage[i] === 1) finishClaim(state, i, { void: true, superseded: true });
+  // Neither defended nor passed: its row says so (SIM-8's cool-down counts the attempts that were judged).
+  if (state._sim.tac.ckStage[i] === 1) finishClaim(state, i, { void: true, superseded: true, outcome: "superseded" });
 };
 
 export const upgradeDive = (state, i, b, z, ovNow) => {
@@ -1991,10 +2000,17 @@ export const upgradeDive = (state, i, b, z, ovNow) => {
     sim.duelMult[i] = 0;
     return false;
   }
-  // The held attempt's leftovers: its switchback and live duel give way to the pass.
+  // The held attempt's leftovers: its switchback and live duel give way to the pass, and the squeeze its roll left for
+  // the exit belonged to the defender winning the corner (dropSqueeze; the row keeps no squeeze mark).
   if (sim.switchTarget[i] === b) sim.switchTarget[i] = -1;
+  dropSqueeze(sim, i);
+  delete entry.squeeze;
+  // SIM-4: a held attempt whose duel was already told as resolved starts a new one here (the dive), told as such;
+  // one still live carries on as the same duel.
+  const wasLive = Boolean(sim.duelLive && sim.duelLive[i] && sim.duelOther[i] === b);
   if (sim.duelLive) sim.duelLive[i] = 0;
   startPass(state, i, b, side, { corner: zone.corner, drs: false, alongside: ovNow >= claimOverlapOf(), inside: zone.sign, duel: true, exitTau: zone.exitTau, claim: true });
+  if (sim.duelLive && !wasLive) duelEvent(state, i, b, "start", { drs: false, claim: tac.ckEntry[i] ? tac.ckEntry[i].claim : 1, dive: true });
   registerClaim(sim, i, b, z, side, two, { ...entry, outcome: "pass" });
   if (switchbackLeft(sim, b, i)) {
     sim.switchTarget[b] = i;

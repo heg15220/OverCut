@@ -709,7 +709,9 @@ export const DIVE_WENT = 127;
 export const diveStep = (state, ops, spec = tacticsSpec()) => {
   const sim = state._sim;
   const tac = sim.tac;
-  if (state.safetyCar || sim.red) return;
+  // The start and lap 1 are OVT-4's (§5.13): the field packed at T1-T4 opened dives over the crowd's third-car claims
+  // and SIM-8's cool-down rows came out of order (duelGeometry.test.js, 08/12/2026).
+  if (state.safetyCar || sim.red || !(sim.leaderLap >= 2)) return;
   const D = spec.attack.dive;
   const L = sim.side.spec.carLength;
   const W = sim.side.spec.carWidth;
@@ -721,6 +723,10 @@ export const diveStep = (state, ops, spec = tacticsSpec()) => {
     if (a < 0 || !sim.active[i] || !sim.active[a] || sim.inPit[i] !== 0 || sim.inPit[a] !== 0 || sim.lapDiff[i] !== 0) continue;
     const ov = 1 - (fracOf(sim.P[a] - sim.P[i]) * len) / L;
     if (!(ov >= D.minOverlap) || ov >= 2) continue;
+    // A pass with DRS (or the 2026 overtake mode) on the straight is SIM-C2's, with its own phases (pull out,
+    // alongside, ahead before the board): the dive does not take it over at the braking (08/12/2026: with it, 12 % of
+    // the DRS passes in Shanghai were made before the board, the rule asks ≥ 50 %).
+    if (sim.spPhase && sim.spPhase[i] !== 0) continue;
     // The braking whose window the car is in: past its attack point, at most windowM on.
     const at = fracOf(sim.P[i]);
     let z = -1;
@@ -736,7 +742,7 @@ export const diveStep = (state, ops, spec = tacticsSpec()) => {
         into = m;
         break;
       }
-      if (len - m <= D.straightWindowM && ov >= D.alongsideOverlap) {
+      if (len - m <= D.straightWindowM && ov >= D.alongsideOverlap && !(sim.drsOpen[i] > 0)) {
         z = k;
         into = m - len;
         straight = true;

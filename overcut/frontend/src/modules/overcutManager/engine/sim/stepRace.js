@@ -1526,8 +1526,10 @@ const advance = (state, i) => {
       // it was, and the pair froze at 0 km/h for the rest of the race (scenario dive-3, Bahrain 2024 T4, 08/12/2026).
       const ahead = frac(sim.P[a] - sim.P0[i]);
       const level = sim.P0[i] + ahead - LEVEL_EPS / tables.length;
-      // A tie already there (ahead exactly 0) is no car ahead to be held behind.
-      if (ahead > 0 && P1 > level) {
+      // A tie already there (ahead exactly 0) holds the car where it is, unless each of the two is the other's car
+      // ahead (two cars alone on the ring): then neither would ever move again. Skipping every tie let a car through
+      // the one level with it with no duel (orderWatch, 08/12/2026).
+      if ((ahead > 0 || sim.ahead[a] !== i) && P1 > level) {
         P1 = Math.max(sim.P0[i], level);
         tau1 = tauAtD(tables, P1 - laps);
         if (tau1 < tau0) tau1 = tau0;
