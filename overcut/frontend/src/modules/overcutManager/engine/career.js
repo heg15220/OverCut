@@ -28,7 +28,7 @@ import { maybeEvent, settlePromises } from "./events";
 import { constructorStandings, driverStandings, emptySeason, recordRace, scoreRace } from "./standings";
 import { driversOf, fillEmptySeats, prepareReference, signForTeam, teamsByPace } from "./world";
 import { eraWithRegulations, roundLineup, worldForSeason } from "./packs/packWorld";
-import { classificationOf, createRace, evaluatePlan, runQualifying, runToFinish, strategyContextOf, suggestPlan, weatherTimeline } from "./race";
+import { classificationOf, createRace, evaluatePlan, plannedStopsFor, runQualifying, runToFinish, strategyContextOf, suggestPlan, weatherTimeline } from "./race";
 import { createStepRace, runStepToFinish } from "./sim";
 import { createSession, sessionFormat, sprintLaps } from "./sessionSim";
 import { circuitFor } from "./venue";
@@ -898,6 +898,17 @@ export const defaultPlan = (career) => {
   const context = strategyContextOf({ race, era: eraOf(career), year: career.year });
   const plan = suggestPlan({ year: career.year, era: eraOf(career), laps: race.laps, baseLap: race.baseLap, profile: race.profile, crew: career.staff.operations?.rating ?? 60, ...context });
   return { stops: plan.stops, compounds: plan.compounds };
+};
+
+/**
+ * RF-SIM-13 (petición del usuario del 08/12/2026): the stop laps the strategist would lay for these compounds and this
+ * many stops on this Grand Prix (race.js plannedStopsFor, the same costs and life cap as the race's own plans), for the
+ * Weekend screen when the player changes the count or a compound.
+ */
+export const plannedStopsForCareer = (career, compounds, count) => {
+  const race = currentRace(career);
+  const context = strategyContextOf({ race, era: eraOf(career), year: career.year });
+  return plannedStopsFor({ compounds, count, year: career.year, era: eraOf(career), laps: race.laps, baseLap: race.baseLap, profile: race.profile, wearScale: context.wearScale, fuel: context.fuel, trackWear: context.trackWear });
 };
 
 export const setPlan = (career, driverId, plan) => {

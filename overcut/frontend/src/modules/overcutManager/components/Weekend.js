@@ -8,7 +8,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   GATED_STAGES, PRACTICE_PROGRAMS, PRACTICE_RUNS, QUALI_STYLES, closeSessionReview, commitPracticeSession, commitQualifyingSession, commitShootout, completeRace, completeSprint, createSprintRace,
-  createWeekendRace, currentRace, defaultPlan, entrantsFor, eraOf, gateSessionOf, isSprintWeekend, openWeekendSession, parcFermeOf, planDelta, runPractice, runQualifyingSession, runSetupLap, runShootout,
+  createWeekendRace, currentRace, defaultPlan, entrantsFor, eraOf, gateSessionOf, isSprintWeekend, openWeekendSession, parcFermeOf, planDelta, plannedStopsForCareer, runPractice, runQualifyingSession, runSetupLap, runShootout,
   sessionOptions, sessionsBeforeRace, setPlan, setSetup, setupStateOf, simulateGateSession, simulateToRace, sprintHasShootout, sprintRaceArgs, weekendForecast, weekendRaceArgs, weekendSessionFormat, weekendStepOf,
 } from "../engine/career";
 import { sessionScheduleOf } from "../engine/sessionSim/session";
@@ -22,7 +22,7 @@ import SessionLive from "./SessionLive";
 import { circuitFor } from "../engine/venue";
 import { raceRainChance } from "../engine/weather";
 import LapChart from "./LapChart";
-import { rulesFor, runToFinish, spacedStops, stintLengths } from "../engine/race";
+import { rulesFor, runToFinish, stintLengths } from "../engine/race";
 import { constructorStandings, driverStandings } from "../engine/standings";
 import { driversOf } from "../engine/world";
 import { useManager } from "./context";
@@ -723,12 +723,16 @@ function PlanEditor({ driver, color }) {
   const locked = parcFermeOf(career, driver.id);
   const fuelLocked = Number.isFinite(locked.fuel) && rules.refuelling;
 
+  // RF-SIM-13 (08/12/2026): a new count or a new compound lays the stops where the strategist would (the same costs and
+  // tyre-life cap as the race's plans: never out of tyres before the planned lap); the player can still move each lap.
   const setStops = (count) => {
-    const stops = spacedStops(count, race.laps);
     const sequence = Array.from({ length: count + 1 }, (_, index) => plan.compounds[index] || plan.compounds[plan.compounds.length - 1] || compounds[0]);
-    update({ stops, compounds: sequence });
+    update({ stops: plannedStopsForCareer(career, sequence, count), compounds: sequence });
   };
-  const setCompound = (index, compound) => update({ ...plan, compounds: plan.compounds.map((value, position) => (position === index ? compound : value)) });
+  const setCompound = (index, compound) => {
+    const sequence = plan.compounds.map((value, position) => (position === index ? compound : value));
+    update({ stops: plannedStopsForCareer(career, sequence, plan.stops.length), compounds: sequence });
+  };
   const setStopLap = (index, lap) => {
     const stops = [...plan.stops];
     stops[index] = lap;
