@@ -418,6 +418,18 @@ export const gapToSc = (sim, N, i, P = sim.P[i]) => {
 };
 
 /**
+ * The lap factor (× the base lap) of a car still closing up on the train under the safety car, by era (race-sim.json
+ * safetyCar.sc.catchUp): the delta's minimum time where the era has one, a yellow-flag pace before. Never quicker than
+ * the green: before 08/12/2026 it was the SC's pace × catchUp (0,95 of the base lap), so cars raced at 318 km/h until
+ * they reached the train.
+ */
+export const catchUpLapFactorOf = (year) => {
+  const rows = SC_BALANCE.sc.catchUp.eras;
+  const row = rows.find((r) => year >= r.from && year <= r.to) || rows[rows.length - 1];
+  return row.lapFactor;
+};
+
+/**
  * Car `i`'s speed cap under the safety car (time share per second), the quick mode's pace for the train: SC pace close
  * up, catch-up pace further back (safetyCar.trainGapMetres, catchUp); a lapped car let through goes at its own pace
  * until it is past the SC; at the restart the leader goes at restartGoMetres from the line and the rest follow.
@@ -435,7 +447,7 @@ export const scRateCap = (state, i, rate) => {
     return toLine <= SC_BALANCE.sc.restartGoMetres ? rate : Math.min(rate, scRate);
   }
   const gap = i === leader ? gapToSc(sim, N, i) : sim.ahead[i] >= 0 ? sim.gapM[i] : Infinity;
-  if (gap > SC_BALANCE.trainGapMetres) return Math.min(rate, scRate * SC_BALANCE.catchUp);
+  if (gap > SC_BALANCE.trainGapMetres) return Math.min(rate, 1 / (baseLap * catchUpLapFactorOf(sim.rules.year ?? state.year)));
   return Math.min(rate, scRate);
 };
 
