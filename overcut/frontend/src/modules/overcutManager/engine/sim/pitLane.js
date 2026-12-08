@@ -68,7 +68,7 @@ import { pitLaneSpeedFor, rulesFor } from "../rules";
 import { pitMarksFor, trackDataFor } from "../trackData";
 import { distanceAtTimeShare, timeShareAtDistance } from "../trackGeometry";
 import { expectedStationary } from "./pitStop";
-import { SC_PHASE, gapToSc } from "./safetyCar";
+import { SC_PHASE, catchUpLapFactorOf, gapToSc } from "./safetyCar";
 
 const LANE = pitBalance.pitLane;
 const KMH = 1 / 3.6;
@@ -550,7 +550,8 @@ const scPaceOf = (state, index, own, baseLap) => {
     if (k === N.leader) break;
     k = sim.ahead[k];
   }
-  const closing = Math.max(own, train / sc.catchUp);
+  // Closing up at the era's catch-up pace (the delta's minimum time; safetyCar.js catchUpLapFactorOf).
+  const closing = Math.max(own, baseLap * catchUpLapFactorOf((sim.rules && sim.rules.year) ?? state.year));
   const trainLap = Math.max(own, train);
   // Metres this car covers before it has closed the slack (closing at closing pace on a train at the SC's).
   const joinMetres = slack > 0 ? (closing < trainLap ? (slack * trainLap) / (trainLap - closing) : Infinity) : 0;

@@ -862,6 +862,7 @@
           "additionalProperties": false,
           "required": [
             "trainMaxLengths",
+            "catchUp",
             "pickupPaceShare",
             "exitAccelMps2",
             "inThisLapMinShare",
@@ -880,6 +881,30 @@
             },
             "trainMaxLengthsSource": {
               "type": "string"
+            },
+            "catchUp": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["eras"],
+              "properties": {
+                "$comment": {"type": "string"},
+                "eras": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["from", "to", "lapFactor", "status", "source"],
+                    "properties": {
+                      "from": {"type": "integer"},
+                      "to": {"type": "integer"},
+                      "lapFactor": {"type": "number", "exclusiveMinimum": 1},
+                      "status": {"enum": ["pending", "measured"]},
+                      "source": {"type": "string"}
+                    }
+                  }
+                }
+              }
             },
             "pickupPaceShare": {
               "type": "number",
