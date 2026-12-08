@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "data/circuits/<splineId>/road-profile.json (RF-3D-03, RF-3D-05; docs/manager/validation/circuits/grid-height.md): perfil transversal de la calzada medido en la malla GLB por tools/assets/road_profile.mjs (parámetros en tools/assets/assets.config.json roadProfile). Un valor por punto del circuito del motor (engine/venue.js circuitFor: points, el mismo índice que wl/wr/line de data/splines.json): baseCm, la altura del asfalto en el eje (cm, coordenadas glTF); deltaCm, fila por punto, la altura en cada acrossM (m desde el eje, + = derecha del sentido de carrera) menos la del eje (cm). Solo vista: lo lee three/assets/roadHeight.js roadSurfaceSampler; el motor no.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["generator", "splineId", "points", "lengthM", "acrossM", "coverage", "baseCm", "deltaCm"],
+  "properties": {
+    "$comment": {"type": "string"},
+    "generator": {"type": "string", "pattern": "^road_profile\\.mjs v[0-9]+$"},
+    "splineId": {"type": "string", "minLength": 1},
+    "points": {"type": "integer", "minimum": 3},
+    "lengthM": {"type": "number", "exclusiveMinimum": 0},
+    "acrossM": {"type": "array", "minItems": 3, "items": {"type": "number", "minimum": -20, "maximum": 20}, "contains": {"const": 0}},
+    "coverage": {"type": "number", "minimum": 0, "maximum": 1},
+    "baseCm": {"type": "array", "items": {"type": "integer"}},
+    "deltaCm": {"type": "array", "items": {"type": "integer", "minimum": -1000, "maximum": 1000}}
+  }
+}

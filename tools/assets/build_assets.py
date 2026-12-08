@@ -1294,6 +1294,10 @@ def engine_spline(item, data):
     if grid.get("use", True) and all(isinstance(grid.get(k), (int, float)) for k in ("poleM", "slotPitchM", "poleColumnM", "otherColumnM")):
         entry["grid"] = {k: grid[k] for k in ("poleM", "slotPitchM", "poleColumnM", "otherColumnM", "startLineM")
                          if isinstance(grid.get(k), (int, float))}
+        # fit: true = las casillas caen fuera de wl/wr; el motor desplaza las dos columnas a lo ancho para que quepan
+        # (engine/trackData.js fitColumns) y conserva pole, paso y línea de salida.
+        if grid.get("fit") is True:
+            entry["grid"]["fit"] = True
     return entry
 
 

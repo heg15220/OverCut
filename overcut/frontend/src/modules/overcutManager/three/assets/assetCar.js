@@ -46,6 +46,7 @@ import { hideGlbDriver } from "./helmets";
 import { carFlapsOf, flapNodesFrom } from "./carFlaps";
 import { tyreProfileOf } from "./carTyres";
 import { measureProfile, profileSurface } from "../tyreSidewall";
+import { applySuspension } from "../suspension";
 
 /** A heavier level is requested a little before it is needed, so it is usually there when it shows. */
 export const UPGRADE_MARGIN = 1.15;
@@ -202,6 +203,18 @@ export const levelFrom = (gltf, asset, renderer = null) => {
     }
   });
   holder.userData.wheelNodes = wheels;
+  // RF-3D-05 (three/suspension.js): each wheel's hub in the car frame (+x forward, +z right; the pipeline's measured
+  // hub, else the node's origin) and the car's up in its parent's frame, so the body can pitch and roll over wheels
+  // that keep to the road.
+  holder.updateMatrixWorld(true);
+  const halfBase = (asset.metrics?.wheelbaseM || 3.2) / 2;
+  holder.userData.suspension = Object.entries(wheels).map(([name, node]) => {
+    const hub = asset.metrics?.wheelHubs?.[name];
+    const at = hub ? new THREE.Vector3(-hub[2] - halfBase, hub[1], hub[0]) : node.getWorldPosition(new THREE.Vector3());
+    const inverse = new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().copy(node.parent.matrixWorld).invert());
+    const up = new THREE.Vector3(0, 1, 0).applyMatrix3(inverse);
+    return { node, x: at.x, z: at.z, up: { x: up.x, y: up.y, z: up.z }, applied: 0 };
+  });
   // RF-SIM-03: the sidewall the model brings painted with ITS compound (a "tyre"/"tire" material: generic_tyre_sof on
   // the 2012 cars) is drawn as plain rubber, so only our compound marking shows (it left a yellow medium band by the
   // rim under our red soft ring).
@@ -323,6 +336,13 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
   // How many levels have arrived: a close-up re-bakes its contact shadow when this changes.
   car.userData.loaded = 0;
   const levels = [];
+
+  // RF-3D-05 (three/suspension.js): the body's own pitch and roll undone at the wheels, on the placeholder and on every
+  // loaded level (a level that arrives later catches up on the next frame).
+  car.userData.setSuspension = (pitch, roll) => {
+    placeholder.userData.setSuspension?.(pitch, roll);
+    levels.forEach((level) => applySuspension(level.userData.suspension, pitch, roll));
+  };
 
   /** Copy the proxy wheel angles onto the GLB wheel nodes of every loaded level. */
   car.userData.sync = () => {

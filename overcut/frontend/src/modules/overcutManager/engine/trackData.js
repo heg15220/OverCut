@@ -215,6 +215,33 @@ const gridCache = new WeakMap();
 const splineIdOf = (circuit) => circuit.splineId || (typeof circuit.id === "string" && circuit.id.startsWith("spline:") ? circuit.id.slice(7) : null);
 
 /**
+ * The two columns of a measured grid moved across the road (RF-SIM-10, RF-3D-03; race-sim.json grid fitNote) so
+ * the first `slots` boxes lie on the asphalt the engine knows (the half widths less the margin, at both samples
+ * around each box): the stagger kept and the columns shifted the least that fits, or spread edge to edge when
+ * the road is narrower than the stagger. A grid painted beside a spline that runs down one side of its straight
+ * (Montreal, Imola, Monza) keeps its place along the lap instead of falling back to the default grid.
+ */
+export const fitColumns = (circuit, columns, poleM, pitchM, slots = 2) => {
+  const { wl, wr, marginM } = trackDataFor(circuit);
+  const n = circuit.points.length;
+  let lo = -Infinity;
+  let hi = Infinity;
+  for (let slot = 0; slot < slots; slot += 1) {
+    const f = fracOf((poleM - slot * pitchM) / circuit.length) * n;
+    [Math.floor(f) % n, (Math.floor(f) + 1) % n].forEach((i) => {
+      lo = Math.max(lo, -(wl[i] - marginM));
+      hi = Math.min(hi, wr[i] - marginM);
+    });
+  }
+  const a = Math.min(...columns);
+  const b = Math.max(...columns);
+  if (!(hi > lo)) return columns;
+  if (b - a > hi - lo) return columns.map((c) => (c === a ? lo : hi));
+  const shift = a < lo ? lo - a : b > hi ? hi - b : 0;
+  return columns.map((c) => c + shift);
+};
+
+/**
  * The starting grid of a circuit (RF-SIM-10, RF-3D-03, criterio 7.2): on a calibrated circuit the boxes
  * painted on its mesh, measured offline by tools/assets/extract_grid.py into splines.json `grid` (the front
  * line of the pole box, metres from the finish line along the lap - positive when the start line is past
@@ -233,14 +260,18 @@ export const gridOf = (circuit, splines = calibrated.splines || {}) => {
   let grid;
   if (g && Number.isFinite(g.poleM) && g.slotPitchM > 0 && Number.isFinite(g.poleColumnM) && Number.isFinite(g.otherColumnM)) {
     const k = circuit.length / (spline.lengthM || circuit.length);
+    const poleM = g.poleM * k - GRID.carToFrontLineM;
+    const pitchM = g.slotPitchM * k;
+    const measured = [g.poleColumnM, g.otherColumnM];
     grid = {
       source: "mesh",
-      poleM: g.poleM * k - GRID.carToFrontLineM,
-      pitchM: g.slotPitchM * k,
-      columns: [g.poleColumnM, g.otherColumnM],
+      poleM,
+      pitchM,
+      columns: g.fit ? fitColumns(circuit, measured, poleM, pitchM, GRID.fitSlots) : measured,
       fromCentre: true,
       startLineM: (Number.isFinite(g.startLineM) ? g.startLineM : g.poleM + GRID.startLineAheadM) * k,
     };
+    if (g.fit) grid.measuredColumns = measured;
   } else {
     grid = { source: "default", poleM: -GRID.poleBackMetres, pitchM: GRID.gapMetres, columns: [-GRID.staggerMetres, GRID.staggerMetres], fromCentre: false, startLineM: 0 };
   }

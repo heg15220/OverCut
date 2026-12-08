@@ -24,10 +24,13 @@ const frac = (x) => ((x % 1) + 1) % 1;
 
 describe("the grid painted on the mesh (RF-SIM-10, RF-3D-03)", () => {
   it("is measured for the circuits whose boxes were reviewed, and never on the ones marked unusable", () => {
-    // assets.config.json review.grid: 7 in use; Monza, Montreal, Imola and Mónaco measured but off the
-    // engine's asphalt (use: false) until their start straights' widths are measured.
-    expect(withGrid.sort()).toEqual(["austin-1", "hockenheimring-4", "interlagos-2", "istanbul-1", "melbourne-1", "yas-marina-1", "yeongam-1"]);
-    ["monza-7", "montreal-6", "imola-3", "monaco-6"].forEach((id) => expect(splines[id].grid).toBeUndefined());
+    // assets.config.json review.grid: 7 in their boxes; Monza, Montreal, Imola and Mónaco (2026-12-08,
+    // grid-height.md) with fit: their boxes fall off the engine's asphalt until their start straights' widths are
+    // measured, so they keep the pole, pitch and start line and the columns move across (fitColumns).
+    // Same day: five more read off the meshes added since (Silverstone 2010, Barcelona 2023, Yas Marina 2021,
+    // Valencia, Spielberg), with fit in case a box falls off.
+    expect(withGrid.sort()).toEqual(["austin-1", "catalunya-6", "hockenheimring-4", "imola-3", "interlagos-2", "istanbul-1", "melbourne-1", "monaco-6", "montreal-6", "monza-7", "silverstone-8", "spielberg-3", "valencia-1", "yas-marina-1", "yas-marina-2", "yeongam-1"]);
+    expect(withGrid.filter((id) => splines[id].grid.fit).sort()).toEqual(["catalunya-6", "imola-3", "monaco-6", "montreal-6", "monza-7", "silverstone-8", "spielberg-3", "valencia-1", "yas-marina-2"]);
   });
 
   it.each(withGrid)("%s: staggered 1-1, pitch 7.5-8.5 m, columns 4-11 m apart, start line a little ahead of the pole", (id) => {
@@ -53,13 +56,27 @@ describe("the grid painted on the mesh (RF-SIM-10, RF-3D-03)", () => {
       const s = gridSlotOf(circuit, slot);
       // The car's centre carToFrontLineM behind its box's front line, one pitch per slot.
       expect(s.P * circuit.length).toBeCloseTo((splines[id].grid.poleM - slot * splines[id].grid.slotPitchM) * k - GRID.carToFrontLineM, 6);
-      // Odd grid numbers (the pole's) in the pole column.
-      expect(s.axis).toBe(slot % 2 ? splines[id].grid.otherColumnM : splines[id].grid.poleColumnM);
+      // Odd grid numbers (the pole's) in the pole column (the fitted one where the boxes fall off the asphalt).
+      expect(s.axis).toBe(g.columns[slot % 2 ? 1 : 0]);
+      if (!splines[id].grid.fit) expect(s.axis).toBe(slot % 2 ? splines[id].grid.otherColumnM : splines[id].grid.poleColumnM);
       // Where the engine and the view put it is that column: the asphalt's clamp does not move it.
       expect(positionAt(circuit, s.P, s.lat).axisOffset).toBeCloseTo(s.axis, 2);
       expect(lineAt(circuit, s.P, s.lat).offset + s.lat).toBeCloseTo(s.axis, 2);
       expect(td.source).toBe("mesh");
     }
+  });
+
+  it.each(withGrid.filter((id) => splines[id].grid.fit))("%s (fit): the stagger kept and moved the least that puts it on the asphalt", (id) => {
+    const circuit = circuitOf(id);
+    const g = gridOf(circuit);
+    const [pole, other] = g.measuredColumns;
+    const td = trackDataFor(circuit);
+    const i = Math.floor(frac(g.poleM / circuit.length) * circuit.points.length);
+    const width = td.wl[i] + td.wr[i] - 2 * td.marginM;
+    if (Math.abs(pole - other) < width - 0.5) expect(g.columns[0] - g.columns[1]).toBeCloseTo(pole - other, 9);
+    else expect(Math.abs(g.columns[0] - g.columns[1])).toBeLessThanOrEqual(Math.abs(pole - other) + 1e-9);
+    // The pole stays on the side of the other column it is painted on.
+    expect(Math.sign(g.columns[0] - g.columns[1])).toBe(Math.sign(pole - other));
   });
 
   it.each(withGrid)("%s: the gantry and the start shots stand on the painted start line", (id) => {

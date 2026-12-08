@@ -39,6 +39,7 @@ import TYRE_MARKINGS from "../data/balance/tyre-markings.json";
 import { sidewallUvs } from "./tyreSidewall";
 import { createWheelPivot, wheelFrameOf } from "./steeringRig";
 import { CANVAS as WHEEL_CANVAS, drawWheelDisplay, gearText, wheelLayoutFor } from "./wheelDisplay";
+import { applySuspension } from "./suspension";
 
 export { carSpec, eraOf };
 
@@ -734,6 +735,9 @@ export const buildCar = ({ year = 2024, color = "#c8102e", color2, name = "", nu
     });
   });
   car.userData.wheels = wheels;
+  // RF-3D-05 (three/suspension.js): the body pitches and rolls over wheels that keep to the road.
+  const suspension = wheels.map((w) => ({ node: w.pivot, x: w.pivot.position.x, z: w.pivot.position.z, up: { x: 0, y: 1, z: 0 }, applied: 0 }));
+  car.userData.setSuspension = (pitch, roll) => applySuspension(suspension, pitch, roll);
   car.userData.spec = spec;
   car.userData.flaps = flaps;
   car.userData.aero = { rear: 0, front: 0 };
