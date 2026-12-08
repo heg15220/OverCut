@@ -23,7 +23,7 @@ import LOOK from "../data/balance/view-look.json";
 import { enableWetSurface, fillRacingLine, wetAttributes, wetLookFor } from "./rain/wetSurface";
 import { rainHazeOf } from "./rain/hookup";
 import { hazeColourFor } from "./sky";
-import { START_GANTRY, gantryLightOffsets, gantryShareOf } from "./cameras";
+import { START_GANTRY, gantryLayoutOf, gantryLightOffsets, gantryShareOf } from "./cameras";
 import { applyRigAir, applyRigLights } from "./lighting/applyLights";
 import { proceduralStandGeometry, proceduralStands } from "./crowd/stands";
 
@@ -399,7 +399,9 @@ export const buildTrack = (circuit, { teams = [], street = null, year = 2020 } =
   const line = poseAt(circuit, gantryShareOf(circuit));
   const gantry = new THREE.Group();
   gantry.name = "start-gantry";
-  const span = HALF * 2 + 4;
+  // start-procedure.md §3: over the middle of the painted grid, posts clear of the measured asphalt (gantryLayoutOf).
+  const layout = gantryLayoutOf(circuit, HALF + 2);
+  const span = layout.halfSpanM * 2;
   const top = START_GANTRY.heightM;
   [-1, 1].forEach((side) => {
     const post = new THREE.Mesh(new THREE.BoxGeometry(0.5, top + 0.5, 0.5), m.steel);
@@ -419,7 +421,7 @@ export const buildTrack = (circuit, { teams = [], street = null, year = 2020 } =
       lights.push({ mesh: light, index: i });
     });
   });
-  gantry.position.set(line.x, 0, line.y);
+  gantry.position.set(line.x - Math.sin(line.heading) * layout.centreM, 0, line.y + Math.cos(line.heading) * layout.centreM);
   gantry.rotation.y = -line.heading;
   group.add(gantry);
 

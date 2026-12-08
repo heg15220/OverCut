@@ -10,7 +10,7 @@ import calibrated from "../data/splines.json";
 import raceSim from "../data/balance/race-sim.json";
 import racePhysics from "../data/balance/race-physics.json";
 import { circuitFor } from "./venue";
-import { gridOf, gridSlotOf, lineAt, positionAt, startLineShareOf, trackDataFor } from "./trackData";
+import { gridOf, gridSlotOf, lineAt, paintedOnEngine, positionAt, startLineShareOf, trackDataFor } from "./trackData";
 import { gantryShareOf, scriptAnchorM, START_GANTRY } from "../three/cameras";
 
 const GRID = raceSim.grid;
@@ -28,8 +28,10 @@ describe("the grid painted on the mesh (RF-SIM-10, RF-3D-03)", () => {
     // grid-height.md) with fit: their boxes fall off the engine's asphalt until their start straights' widths are
     // measured, so they keep the pole, pitch and start line and the columns move across (fitColumns).
     // Same day: five more read off the meshes added since (Silverstone 2010, Barcelona 2023, Yas Marina 2021,
-    // Valencia, Spielberg), with fit in case a box falls off.
-    expect(withGrid.sort()).toEqual(["austin-1", "catalunya-6", "hockenheimring-4", "imola-3", "interlagos-2", "istanbul-1", "melbourne-1", "monaco-6", "montreal-6", "monza-7", "silverstone-8", "spielberg-3", "valencia-1", "yas-marina-1", "yas-marina-2", "yeongam-1"]);
+    // Valencia, Spielberg), with fit in case a box falls off. start-procedure.md §2 (same day): Marina Bay read again
+    // in two stretches; the start straights widened to the painted boxes (build_assets.py grid_room), so fit moves
+    // nothing any more.
+    expect(withGrid.sort()).toEqual(["austin-1", "catalunya-6", "hockenheimring-4", "imola-3", "interlagos-2", "istanbul-1", "marina-bay-1", "melbourne-1", "monaco-6", "montreal-6", "monza-7", "silverstone-8", "spielberg-3", "valencia-1", "yas-marina-1", "yas-marina-2", "yeongam-1"]);
     expect(withGrid.filter((id) => splines[id].grid.fit).sort()).toEqual(["catalunya-6", "imola-3", "monaco-6", "montreal-6", "monza-7", "silverstone-8", "spielberg-3", "valencia-1", "yas-marina-2"]);
   });
 
@@ -50,15 +52,16 @@ describe("the grid painted on the mesh (RF-SIM-10, RF-3D-03)", () => {
     expect(circuit.splineId).toBe(id);
     const g = gridOf(circuit);
     expect(g.source).toBe("mesh");
-    const k = circuit.length / splines[id].lengthM;
     const td = trackDataFor(circuit);
     for (let slot = 0; slot < SLOTS; slot += 1) {
       const s = gridSlotOf(circuit, slot);
-      // The car's centre carToFrontLineM behind its box's front line, one pitch per slot.
-      expect(s.P * circuit.length).toBeCloseTo((splines[id].grid.poleM - slot * splines[id].grid.slotPitchM) * k - GRID.carToFrontLineM, 6);
-      // Odd grid numbers (the pole's) in the pole column (the fitted one where the boxes fall off the asphalt).
-      expect(s.axis).toBe(g.columns[slot % 2 ? 1 : 0]);
-      if (!splines[id].grid.fit) expect(s.axis).toBe(slot % 2 ? splines[id].grid.otherColumnM : splines[id].grid.poleColumnM);
+      // The car's centre carToFrontLineM behind its box's front line, one pitch per slot, taken onto the engine's lap
+      // where it is painted (start-procedure.md §2, paintedOnEngine; engine/gridPaint.test.js checks it on the paint).
+      const own = paintedOnEngine(circuit, splines[id], splines[id].grid.poleM - slot * splines[id].grid.slotPitchM - GRID.carToFrontLineM);
+      expect(s.P * circuit.length).toBeCloseTo(own.m, 6);
+      // Odd grid numbers (the pole's) in the pole column, plus the measured spline's offset from the engine's centreline.
+      expect(s.axis).toBeCloseTo(g.columns[slot % 2 ? 1 : 0] + own.shift, 9);
+      if (!splines[id].grid.fit) expect(s.axis).toBeCloseTo((slot % 2 ? splines[id].grid.otherColumnM : splines[id].grid.poleColumnM) + own.shift, 9);
       // Where the engine and the view put it is that column: the asphalt's clamp does not move it.
       expect(positionAt(circuit, s.P, s.lat).axisOffset).toBeCloseTo(s.axis, 2);
       expect(lineAt(circuit, s.P, s.lat).offset + s.lat).toBeCloseTo(s.axis, 2);

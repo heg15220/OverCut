@@ -66,8 +66,13 @@ export const boxPenetration = (a, b, width, length) => {
 };
 
 /**
- * One frame of the pass. `cars`: [{ id, x, z, heading, along? }] - the cars on the road only (not
- * in the pit lane, parked, in a garage or gone); `along`, metres along the lap, orders them.
+ * One frame of the pass. `cars`: [{ id, x, z, heading, along?, road? }] - the cars on the road only (not
+ * in the pit lane, parked, in a garage or gone); `along`, metres along the lap, orders them; `heading` the yaw the
+ * car is drawn with (Race3D entry.yaw, three/drawnYaw.js), so the boxes tested are the ones on screen.
+ * `road` (start-procedure.md §1): { nx, nz, axis, lo, hi } - the road's right-hand normal at the car, its distance
+ * from the centreline and the room it may be drawn in there (engine/trackData.js roadRoomAt): a sideways push never
+ * takes the car's centre beyond it (before, a push of up to maxPushMetres put cars on the grass at the first corner);
+ * what the road cannot give, the car makes up by dropping back along its heading.
  * Returns { fixes: Map(id → { dx, dz }), corrections, worst, after } - `corrections` the pairs that sank in, `worst` the deepest penetration before
  * the pass and `after` the deepest left after it (metres; negative when every pair is apart).
  */
@@ -81,7 +86,18 @@ export const overlapPass = (cars, box) => {
   if (!(width > 0) || !(length > 0) || cars.length < 2) return { fixes, corrections, worst, after };
   const reach = Math.hypot(length, width);
   // Leader first: by the order on the road (`along`, metres) when the view gives it, else as handed over.
-  const at = cars.map((car, index) => ({ id: car.id, x: car.x, z: car.z, heading: car.heading, along: Number.isFinite(car.along) ? car.along : -index, index }));
+  const at = cars.map((car, index) => ({ id: car.id, x: car.x, z: car.z, heading: car.heading, along: Number.isFinite(car.along) ? car.along : -index, index, road: car.road && Number.isFinite(car.road.axis) ? { ...car.road } : null }));
+  // A push (dx, dz) cut to the road's room across it (the part along the road is kept).
+  const onRoad = (me, dx, dz) => {
+    const road = me.road;
+    if (!road) return [dx, dz];
+    const across = dx * road.nx + dz * road.nz;
+    const want = road.axis + across;
+    const kept = Math.max(Math.min(road.lo, road.axis), Math.min(Math.max(road.hi, road.axis), want));
+    const cut = want - kept;
+    road.axis = kept;
+    return [dx - cut * road.nx, dz - cut * road.nz];
+  };
   at.sort((p, q) => q.along - p.along || p.index - q.index);
   const sunkInto = (me, k) => {
     for (let a = 0; a < k; a += 1) {
@@ -110,9 +126,10 @@ export const overlapPass = (cars, box) => {
         const sideways = Math.abs(axis.x * side.x + axis.z * side.z) > Math.abs(axis.x * fwd.x + axis.z * fwd.z);
         const sign = dx * axis.x + dz * axis.z >= 0 ? 1 : -1;
         const push = Math.min(maxPush, depth + (sideways ? clearance : 0)) * sign;
-        me.x += axis.x * push;
-        me.z += axis.z * push;
-        moved = true;
+        const [px, pz] = onRoad(me, axis.x * push, axis.z * push);
+        me.x += px;
+        me.z += pz;
+        if (Math.abs(px) + Math.abs(pz) > 1e-6) moved = true;
       }
       if (!moved) break;
     }
@@ -123,11 +140,25 @@ export const overlapPass = (cars, box) => {
       const ox = cars[me.index].x;
       const oz = cars[me.index].z;
       const step = Math.max(0.05, tolerance);
-      for (let back = step; back <= length + 1e-9; back += step) {
+      // A car dropped back itself may stand right behind: keep looking up to three lengths back, and if nothing is
+      // clear, take the place that sinks least (start-procedure.md §1: the first-corner jam three and four wide).
+      let best = { back: 0, depth: Infinity };
+      for (let back = step; back <= 3 * length + 1e-9; back += step) {
         me.x = ox - own.x * back;
         me.z = oz - own.z * back;
-        if (!sunkInto(me, k)) break;
+        if (!sunkInto(me, k)) {
+          best = null;
+          break;
+        }
+        let deepest = -Infinity;
+        for (let a = 0; a < k; a += 1) deepest = Math.max(deepest, boxPenetration(at[a], me, width, length).depth);
+        if (deepest < best.depth) best = { back, depth: deepest };
       }
+      if (best) {
+        me.x = ox - own.x * best.back;
+        me.z = oz - own.z * best.back;
+      }
+      if (me.road) me.road.axis = cars[me.index].road.axis - (own.x * me.road.nx + own.z * me.road.nz) * Math.hypot(me.x - ox, me.z - oz);
     }
   }
   at.sort((p, q) => p.index - q.index);

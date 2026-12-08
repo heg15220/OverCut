@@ -113,6 +113,7 @@ El manifiesto y las splines del motor sí se versionan.
 import concurrent.futures
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -1298,7 +1299,63 @@ def engine_spline(item, data):
         # (engine/trackData.js fitColumns) y conserva pole, paso y línea de salida.
         if grid.get("fit") is True:
             entry["grid"]["fit"] = True
+        grid_room(entry, CONFIG["trackData"])
     return entry
+
+
+def grid_room(entry, td):
+    """Ensancha wl/wr (dm) en el tramo de la parrilla pintada para que cada columna quepa en el sitio del motor
+    (start-procedure.md §2; assets.config.json trackData.gridRoom). Nunca estrecha; la trazada no cambia."""
+    grid, cfg = entry.get("grid"), td.get("gridRoom")
+    if not grid or not cfg or not entry.get("wl") or not entry.get("wr"):
+        return entry
+    n = len(entry["wl"])
+    step = entry["lengthM"] / n
+    margin = entry.get("trackMarginM", td["carHalfWidthM"] + td["clearanceM"])
+    cols = (grid["poleColumnM"], grid["otherColumnM"])
+    slack = cfg.get("shiftSlackM", 0.0)
+    need_r = max(0.0, max(cols)) + margin + slack
+    need_l = max(0.0, -min(cols)) + margin + slack
+    front = max(grid["poleM"], grid.get("startLineM", grid["poleM"])) + cfg["aheadM"]
+    back = grid["poleM"] - (cfg["slots"] - 1) * grid["slotPitchM"] - cfg["behindM"]
+    taper = cfg["taperM"]
+    for k in range(int(math.floor((back - taper) / step)), int(math.ceil((front + taper) / step)) + 1):
+        m = k * step
+        share = 1.0 if back <= m <= front else max(0.0, 1.0 - min(abs(m - back), abs(m - front)) / taper)
+        if share <= 0:
+            continue
+        i = k % n
+        for side, need in (("wr", need_r), ("wl", need_l)):
+            have = entry[side][i] / 10.0
+            want = have + (max(have, need) - have) * share
+            entry[side][i] = max(entry[side][i], int(math.ceil(want * 10 - 1e-9)))
+    return entry
+
+
+def stage_gridroom():
+    """Solo la parrilla de data/splines.json (start-procedure.md §2): vuelve a copiar review.grid y ensancha el tramo
+    de la parrilla (grid_room) sobre las splines versionadas, sin rehacer la anchura de racing_line.mjs."""
+    path = ROOT / CONFIG["engineSplines"]
+    data = json.loads(path.read_text(encoding="utf-8"))
+    changed = []
+    for item in CONFIG["circuits"]:
+        sid = item["splineId"]
+        entry = data["splines"].get(sid)
+        if not entry:
+            continue
+        grid = (item.get("review") or {}).get("grid") or {}
+        before = (list(entry.get("wl") or []), list(entry.get("wr") or []), entry.get("grid"))
+        entry.pop("grid", None)
+        if grid.get("use", True) and all(isinstance(grid.get(k), (int, float)) for k in ("poleM", "slotPitchM", "poleColumnM", "otherColumnM")):
+            entry["grid"] = {k: grid[k] for k in ("poleM", "slotPitchM", "poleColumnM", "otherColumnM", "startLineM")
+                             if isinstance(grid.get(k), (int, float))}
+            if grid.get("fit") is True:
+                entry["grid"]["fit"] = True
+            grid_room(entry, CONFIG["trackData"])
+        if (entry.get("wl"), entry.get("wr"), entry.get("grid")) != before:
+            changed.append(sid)
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
+    log(f"parrilla de splines.json: {len(changed)} cambiadas ({', '.join(changed)})")
 
 
 def write_engine_splines(engine):
@@ -2308,6 +2365,11 @@ def _stage_splines(o):
     return []
 
 
+def _stage_gridroom(o):
+    stage_gridroom()
+    return []
+
+
 # HUD-PIT HP-0 (§7 pre-commit 1): the stages by name, in execution order (a dict keeps its order). Each takes the
 # options dict and returns its failures [(id, error)]. One line per package's hole, on separate lines, so the
 # packages of wave 1 never edit the same line: each adds its entry on its own comment line and its function.
@@ -2330,6 +2392,8 @@ STAGES = {
     "crowd": _stage_crowd,
     "manifest": _stage_manifest,
     "splines": _stage_splines,
+    # start-procedure.md §2: solo la parrilla y su anchura sobre data/splines.json
+    "gridroom": _stage_gridroom,
 }
 
 # Run when nothing is asked; and a stage skipped when another asked with it already does its work.

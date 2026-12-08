@@ -163,11 +163,12 @@ export const lineGeometryFor = (circuit) => {
  * distance share `P` for a car `lat` metres off the line: Catmull-Rom across the samples, and line
  * plus lateral kept on the asphalt (the measured half widths less the margin; where a kerb runs, up to the widest
  * kerb reach beyond the painted edge, OVERTAKE-AI §5.4.2), as the view does.
- * Returns { offset, angle } with `offset` the line's part once clamped (offset + lat is the car's
- * distance from the centreline).
+ * Returns { offset, angle, line } with `offset` the line's part once clamped (offset + lat is the car's
+ * distance from the centreline) and `line` the racing line's own offset there, before the clamp.
  */
 export const lineAt = (circuit, P, lat = 0) => {
-  const { offsets, angles, wl, wr, marginM, kerbs, kerbReach } = lineGeometryFor(circuit);
+  const geometry = lineGeometryFor(circuit);
+  const { offsets, angles } = geometry;
   const n = offsets.length;
   const f = fracOf(P) * n;
   const i = Math.floor(f) % n;
@@ -176,18 +177,41 @@ export const lineAt = (circuit, P, lat = 0) => {
   const h = (q0, q1, q2, q3) => 0.5 * (2 * q1 + (q2 - q0) * k + (2 * q0 - 5 * q1 + 4 * q2 - q3) * k * k + (3 * q1 - q0 - 3 * q2 + q3) * k * k * k);
   const before = (i - 1 + n) % n;
   const after = (j + 1) % n;
-  let offset = h(offsets[before], offsets[i], offsets[j], offsets[after]);
+  const line = h(offsets[before], offsets[i], offsets[j], offsets[after]);
+  let offset = line;
   const angle = h(angles[before], angles[i], angles[j], angles[after]);
-  if (wl && wr) {
-    const kerbed = kerbs && kerbsInFightOn();
-    const wli = wl[i] + (wl[j] - wl[i]) * k;
-    const wri = wr[i] + (wr[j] - wr[i]) * k;
-    const left = -(kerbed && (kerbs.left[i] || kerbs.left[j]) ? wli + kerbReach : wli - marginM);
-    const right = kerbed && (kerbs.right[i] || kerbs.right[j]) ? wri + kerbReach : wri - marginM;
-    const total = Math.max(Math.min(left, right), Math.min(Math.max(left, right), offset + lat));
+  const room = roomBetween(geometry, i, j, k);
+  if (room) {
+    const total = Math.max(Math.min(room.left, room.right), Math.min(Math.max(room.left, room.right), offset + lat));
     offset = total - lat;
   }
-  return { offset, angle };
+  return { offset, angle, line };
+};
+
+/** The drawable room between samples i and j (k of the way): as lineAt clamps, null without measured widths. */
+const roomBetween = ({ wl, wr, marginM, kerbs, kerbReach }, i, j, k) => {
+  if (!wl || !wr) return null;
+  const kerbed = kerbs && kerbsInFightOn();
+  const wli = wl[i] + (wl[j] - wl[i]) * k;
+  const wri = wr[i] + (wr[j] - wr[i]) * k;
+  const left = -(kerbed && (kerbs.left[i] || kerbs.left[j]) ? wli + kerbReach : wli - marginM);
+  const right = kerbed && (kerbs.right[i] || kerbs.right[j]) ? wri + kerbReach : wri - marginM;
+  return { left, right };
+};
+
+/**
+ * Where a car's centre may be drawn across the road at distance share `P` (start-procedure.md §1; RF-3D-03, criterio
+ * 7.2): { lo, hi } metres from the centreline (+ right of travel) - the measured half widths less the margin, or, where
+ * a kerb runs, up to the widest kerb reach beyond the painted edge (one wheel always on the track, OVERTAKE-AI §5.4.2).
+ * The same bounds lineAt keeps the racing line plus the engine's lateral inside; the view's safety pass
+ * (three/viewOverlap.js) keeps its sideways pushes inside them too. null without measured widths.
+ */
+export const roadRoomAt = (circuit, P) => {
+  const n = circuit.points.length;
+  const f = fracOf(P) * n;
+  const i = Math.floor(f) % n;
+  const room = roomBetween(lineGeometryFor(circuit), i, (i + 1) % n, f - Math.floor(f));
+  return room ? { lo: Math.min(room.left, room.right), hi: Math.max(room.left, room.right) } : null;
 };
 
 /**
@@ -242,6 +266,75 @@ export const fitColumns = (circuit, columns, poleM, pitchM, slots = 2) => {
 };
 
 /**
+ * The measured spline's lap in its own metres, as extract_grid.py counts them (the 2 m points and the closing
+ * segment): stepM per kept point and the last point's gap back to the first. splines.json lengthM leaves out part of
+ * the closing segment (1,8 m at Austin, 2,1 m at Marina Bay): a grid behind the line was drawn that far off.
+ */
+const splineLapOf = (spline, n) => {
+  const p = spline.points;
+  return (n - 1) * spline.stepM + Math.hypot(p[0] - p[2 * n - 2], p[1] - p[2 * n - 1]) / 10;
+};
+
+/**
+ * Metres along the engine's lap (circuit.dist, negative behind the finish line) of metre `m` of a calibrated spline
+ * (start-procedure.md §2; RF-3D-03): engine point i is the spline's point at i·stepM metres (build_assets.py keeps
+ * every stepM-th point of the 2 m spline and venue.circuitFor smooths them in place), so the metre maps through the
+ * index. Falls back to the ratio of the two lengths when the counts do not match.
+ */
+export const engineMetresOf = (circuit, spline, m) => {
+  const n = circuit.points.length;
+  const step = spline.stepM;
+  const dist = circuit.dist;
+  if (!(step > 0) || !dist || dist.length < n + 1 || !spline.points || spline.points.length !== 2 * n) return (m * circuit.length) / (spline.lengthM || circuit.length);
+  const Ls = splineLapOf(spline, n);
+  const laps = Math.floor(m / Ls);
+  const u = m - laps * Ls;
+  const last = (n - 1) * step;
+  let at;
+  if (u >= last) at = dist[n - 1] + ((u - last) / Math.max(1e-9, Ls - last)) * (dist[n] - dist[n - 1]);
+  else {
+    const f = u / step;
+    const i = Math.floor(f);
+    at = dist[i] + (f - i) * (dist[i + 1] - dist[i]);
+  }
+  return at + laps * circuit.length;
+};
+
+/**
+ * Where metre `m` of the calibrated spline (the one a grid was measured on) lies on the engine's lap
+ * (start-procedure.md §2; RF-3D-03): { m (metres along circuit.dist, negative behind the line), shift (metres right of
+ * the engine's centreline) }. The spline's own point (splines.json points, unsmoothed, linear between them) is
+ * projected onto the engine's centreline from the index estimate (engineMetresOf): venue.circuitFor smooths the
+ * points in place, which moves the centreline up to ~1,4 m at the finish line (the short closing segment) and in
+ * tight places, and a column measured from the spline is that much off the engine's centreline. Without matching
+ * points, the index estimate and no shift.
+ */
+export const paintedOnEngine = (circuit, spline, m) => {
+  let em = engineMetresOf(circuit, spline, m);
+  const n = circuit.points.length;
+  const step = spline.stepM;
+  if (!(step > 0) || !spline.points || spline.points.length !== 2 * n) return { m: em, shift: 0 };
+  const Ls = splineLapOf(spline, n);
+  const u = ((m % Ls) + Ls) % Ls;
+  const last = (n - 1) * step;
+  const i = Math.min(n - 1, Math.floor(u / step));
+  const j = (i + 1) % n;
+  const k = i === n - 1 ? (u - last) / Math.max(1e-9, Ls - last) : u / step - i;
+  const p = spline.points;
+  const rx = (p[2 * i] + (p[2 * j] - p[2 * i]) * k) / 10;
+  const rz = (p[2 * i + 1] + (p[2 * j + 1] - p[2 * i + 1]) * k) / 10;
+  let shift = 0;
+  for (let pass = 0; pass < 3; pass += 1) {
+    const at = poseAt(circuit, fracOf(em / circuit.length));
+    const dx = rx - at.x;
+    const dz = rz - at.y;
+    em += dx * Math.cos(at.heading) + dz * Math.sin(at.heading);
+    shift = -dx * Math.sin(at.heading) + dz * Math.cos(at.heading);
+  }
+  return { m: em, shift };
+};
+
+/**
  * The starting grid of a circuit (RF-SIM-10, RF-3D-03, criterio 7.2): on a calibrated circuit the boxes
  * painted on its mesh, measured offline by tools/assets/extract_grid.py into splines.json `grid` (the front
  * line of the pole box, metres from the finish line along the lap - positive when the start line is past
@@ -259,9 +352,18 @@ export const gridOf = (circuit, splines = calibrated.splines || {}) => {
   const g = spline?.grid;
   let grid;
   if (g && Number.isFinite(g.poleM) && g.slotPitchM > 0 && Number.isFinite(g.poleColumnM) && Number.isFinite(g.otherColumnM)) {
-    const k = circuit.length / (spline.lengthM || circuit.length);
-    const poleM = g.poleM * k - GRID.carToFrontLineM;
-    const pitchM = g.slotPitchM * k;
+    // start-procedure.md §2: each box where it is painted (paintedOnEngine) - its own metre along the engine's lap
+    // and the sideways gap between the measured spline and the engine's smoothed centreline there - so the column
+    // measured from the spline lands on the paint. Before, the painted metres were scaled by the ratio of the two lap
+    // lengths (boxes up to 4,7 m off along, Monaco) and the columns read from the engine's centreline (1,4-1,7 m off
+    // across at Imola and Istanbul).
+    const slots = Array.from({ length: Math.max(GRID.maxSlots, GRID.fitSlots) }, (_, slot) => {
+      const at = paintedOnEngine(circuit, spline, g.poleM - slot * g.slotPitchM - GRID.carToFrontLineM);
+      return { m: at.m, shift: at.shift };
+    });
+    const span = Math.max(1, GRID.fitSlots - 1);
+    const poleM = slots[0].m;
+    const pitchM = (slots[0].m - slots[span].m) / span;
     const measured = [g.poleColumnM, g.otherColumnM];
     grid = {
       source: "mesh",
@@ -269,7 +371,8 @@ export const gridOf = (circuit, splines = calibrated.splines || {}) => {
       pitchM,
       columns: g.fit ? fitColumns(circuit, measured, poleM, pitchM, GRID.fitSlots) : measured,
       fromCentre: true,
-      startLineM: (Number.isFinite(g.startLineM) ? g.startLineM : g.poleM + GRID.startLineAheadM) * k,
+      startLineM: paintedOnEngine(circuit, spline, Number.isFinite(g.startLineM) ? g.startLineM : g.poleM + GRID.startLineAheadM).m,
+      slots,
     };
     if (g.fit) grid.measuredColumns = measured;
   } else {
@@ -298,8 +401,10 @@ export const startLineShareOf = (circuit, fallback = 0) => {
  */
 export const gridSlotOf = (circuit, slot, gridNumber = slot + 1) => {
   const g = gridOf(circuit);
-  const P = (g.poleM - slot * g.pitchM) / circuit.length;
-  const column = g.columns[gridNumber % 2 ? 0 : 1];
+  const own = g.slots && g.slots[slot];
+  const P = (own ? own.m : g.poleM - slot * g.pitchM) / circuit.length;
+  const column = g.columns[gridNumber % 2 ? 0 : 1] + (own ? own.shift : 0);
   if (!g.fromCentre) return { P, lat: column, axis: column };
-  return { P, lat: column - lineAt(circuit, P, 0).offset, axis: column };
+  // From the line's own offset (not clamped on its own: a line a few mm past the margin moved the car off its box).
+  return { P, lat: column - lineAt(circuit, P, 0).line, axis: column };
 };
