@@ -32,9 +32,10 @@ const pct = (value, of) => (value / 100) * of;
  * and yours when folded); `towerFlag` / `towerModes` - the tower shows its flag line / its mode picker;
  * `feedOpen` - the radio is open under the map; `map` - the map is drawn (not in the map view);
  * `centre` - "telemetry" (the onboard band) or "plate" (the lower third) along the bottom, or none;
- * `radio` - the team radio plate is up (hud.json broadcast).
+ * `radio` - the team radio plate is up (hud.json broadcast); `flag` - race control's flag graphic is up
+ * (FLAG-HUD, hud.json flagBanner.layout): top centre under the playback bar, between the tower and the conditions.
  */
-export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT, broadcast = HUD.broadcast) => {
+export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT, broadcast = HUD.broadcast, flagSpec = HUD.flagBanner?.layout) => {
   const min = layout.minViewportPx;
   if (!(w >= min.w && h >= min.h)) return { zoned: false, w, h, rects: null };
   const { cards = [], mid = false, towerRows = layout.blocks.tower.foldedRows, towerFlag = true, towerModes = true, feedOpen = layout.blocks.side.feedOpen, map = true } = state;
@@ -107,14 +108,24 @@ export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT, broadcast = HU
     if (radio.y < status.y + status.h + g) radio = null;
   }
 
-  return { zoned: true, w, h, rects: { tower, status, play, side: sideH > 0 ? side : null, cards: cardRects, mid: midRect, centre, radio } };
+  // FLAG-HUD: the flag graphic under the playback bar, in the span the tower and the conditions leave free; never
+  // at the bottom, where the onboard band and the driver cards live.
+  let flag = null;
+  if (state.flag && flagSpec) {
+    const from = tower.x + tower.w + g;
+    const to = status.x - g;
+    const fw = Math.max(0, Math.min(flagSpec.widthPx, to - from));
+    flag = fw > 0 ? { x: from + (to - from - fw) / 2, y: play.y + play.h + g, w: fw, h: flagSpec.heightPx } : null;
+  }
+
+  return { zoned: true, w, h, rects: { tower, status, play, side: sideH > 0 ? side : null, cards: cardRects, mid: midRect, centre, radio, flag } };
 };
 
 /** Every block's rectangle in a flat list (the empty ones left out). */
 export const rectsOf = (zones) => {
   if (!zones?.rects) return [];
-  const { tower, status, play, side, cards, mid, centre, radio } = zones.rects;
-  return [tower, status, play, side, mid, centre, radio, ...(cards || [])].filter((rect) => rect && rect.w > 0 && rect.h > 0);
+  const { tower, status, play, side, cards, mid, centre, radio, flag } = zones.rects;
+  return [tower, status, play, side, mid, centre, radio, flag, ...(cards || [])].filter((rect) => rect && rect.w > 0 && rect.h > 0);
 };
 
 /**
@@ -147,9 +158,10 @@ export const zoneStyleOf = (zones) => {
     style[`--z-${name}-w`] = px(rect.w);
     style[`--z-${name}-h`] = px(rect.h);
   };
-  const { tower, status, play, side, cards, mid, centre, radio } = zones.rects;
+  const { tower, status, play, side, cards, mid, centre, radio, flag } = zones.rects;
   put("centre", centre);
   put("radio", radio);
+  put("flag", flag);
   put("tower", tower);
   put("status", status);
   put("play", play);

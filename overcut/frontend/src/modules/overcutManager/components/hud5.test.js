@@ -233,13 +233,16 @@ describe("HUD-5 · a real quick race with a safety car", () => {
       expect(flagText()).toMatch(/Safety car/);
       let banner = null;
       for (let k = 0; k < 12 && !banner; k += 1) {
-        banner = screen.queryByText(/^safety car in this lap$/i);
+        // FLAG-HUD: the flag graphic (FlagBanner.js) says it, with its words.
+        banner = document.querySelector('.fb[data-kind="scInThisLap"]:not(.is-out)');
         if (!banner) {
           fireEvent.click(screen.getByRole("button", { name: /^one lap$/i }));
           tick();
         }
       }
       expect(banner).not.toBeNull();
+      expect(banner).toHaveTextContent(/Safety car/);
+      expect(banner).toHaveTextContent(/In at the end of this lap/);
       expect(flagText()).toMatch(/Safety car · in this lap/);
       // §1.5: no engine safety car in the quick mode, so none on the 2D map.
       expect(screen.queryByText("Safety car", { selector: ".lv-sc-tag" })).toBeNull();

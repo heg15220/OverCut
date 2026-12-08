@@ -128,7 +128,7 @@ import SoundControl from "../three/audio/SoundControl";
 import { battlesIn, carAt, clockModeOf, computedUntil, createContinuity, eventTime, leaderLap, liveCarAt, liveSafetyCarAt, liveSafetyCarWindows, liveVscAt, liveYellowsAt, nextLiveTau, raceEndTime, safetyCarWindows, standingsAt } from "./raceClock";
 import { FoldToggle, ImmersiveHost, ImmersiveToggle, useHudShell } from "./HudZones";
 import { cardOpenOf, foldKeyOf, hudZonesOf, towerRowsShown, zoneStyleOf } from "./hudLayout";
-import { SC_HUD, scBannerOf, scInThisLap, scMapPose, scPhaseLabel, scPhaseOf, vscDeltaOf, vscEnding } from "./hudSafetyCar";
+import { SC_HUD, scInThisLap, scMapPose, scPhaseLabel, scPhaseOf, vscDeltaOf, vscEnding } from "./hudSafetyCar";
 import { lightsOutOf, procedureLimit, replayTimelineOf, startProcedureOf, startStateAt, startTimelineOf } from "./startLights";
 import { clockLabel, frameWeatherOf, raceConditionsOf, raceStartOf } from "./hudConditions";
 import { controlBanners, engineHasDrsControl, raceControlLabel, raceControlState } from "./hudRaceControl";
@@ -137,6 +137,8 @@ import { REPLAY, createReplayBuffer, createReplayQueue, enqueueReplay, nextRepla
 import ReplayOverlay from "./replay/ReplayOverlay";
 import { weatherAheadOf } from "../three/lighting/transition";
 import { LowerThird, RadioPlate, TelemetryBand, chipWords, useTelemetryBus } from "./BroadcastHud";
+import FlagBanner from "./FlagBanner";
+import { flagBannerOf } from "./flagBannerModel";
 import { BROADCAST, broadcastViewOf, lapClockOf, radioNowOf, rpmScaleOf, showsIn, telemetryFrameOf } from "./broadcastModel";
 
 // three.js is only fetched when a race is watched in 3D, so the rest of OverCut stays light.
@@ -838,7 +840,44 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const scPhase = scWindow && !scWindow.virtual && !scWindow.red ? scPhaseOf(scNow) : null;
   const engineSc = source.engineSafetyCar();
   const scIn = Boolean(scWindow) && scInThisLap({ sc: scNow, window: scWindow, leaderHistory: leader?.car.history || [], tau: tau.current, tolerance: engineSc.tolerance, engineSc: engineSc.sc, engineLap: engineSc.lap, rules: raceRules });
-  const scBanner = scBannerOf({ inThisLap: scIn, ending: vscEnding({ vsc: vscNow, window: scWindow, rules: raceRules }) });
+  // FLAG-HUD (RF-SIM-10, RF-3D-04): race control's flag graphic - yellows by sector and corner, the safety car and
+  // its phase, "in this lap", the VSC and its end, the red flag and the green when a neutralisation ends - from what
+  // the engine said (flagBannerModel.js; hud.json flagBanner), only in the eras that have each (SRS §6.2).
+  const leaderLaps = (leader?.car.history || []).filter((entry) => !entry.retired);
+  const lapAtTime = (time) => {
+    const entry = leaderLaps.find((item) => item.start <= time && time < item.end);
+    if (entry) return entry.lap;
+    const last = leaderLaps[leaderLaps.length - 1];
+    if (!last) return 1;
+    return time >= last.end ? last.lap + 1 : null;
+  };
+  const lastRed = [...flags].reverse().find((event) => event.type === "red");
+  const lastRestart = flags.length > 0 && flags[flags.length - 1].type === "restart" ? flags[flags.length - 1] : null;
+  const eventAt = (event) => event.at ?? source.eventTime(event, leader?.car.id);
+  // Development only: window.__ocFlagPreview overrides the model's input for browser checks of the graphic
+  // (e.g. { window: { from: 0, to: Infinity }, phase: "TRAIN" }); the era's rules still apply. Never in a build.
+  const flagPreview = process.env.NODE_ENV !== "production" && typeof window !== "undefined" ? window.__ocFlagPreview || null : null;
+  const flagBanner = hudLive && !replay
+    ? flagBannerOf({
+        rules: raceRules,
+        tau: tau.current,
+        window: scWindow || null,
+        windows: source.scWindows(leader?.car.id),
+        phase: scPhase,
+        inThisLap: scIn,
+        vscEnding: vscEnding({ vsc: vscNow, window: scWindow, rules: raceRules }),
+        red: redFlag,
+        redSince: lastRed ? eventAt(lastRed) : null,
+        restartAt: lastRestart ? eventAt(lastRestart) : null,
+        yellows,
+        events: visibleEvents,
+        timeOf: eventAt,
+        circuit,
+        lapAt: lapAtTime,
+        finished: leaderFinished,
+        ...flagPreview,
+      })
+    : null;
   const carIndex = useMemo(() => Object.fromEntries(current.cars.map((car, index) => [car.id, index])), [current.cars]);
 
   const stageCars = rows.map((row) => ({ car: row.car, code: code(row.car.name), pose: row.pose, row: row.out ? null : row }));
@@ -1177,6 +1216,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     map: cameraMode !== "map",
     centre: showBand ? "telemetry" : showPlate ? "plate" : null,
     radio: Boolean(radioOn) && !feedOpen,
+    flag: Boolean(flagBanner),
   };
   const zones = shell.canZone ? hudZonesOf(shell.box, zoneState) : { zoned: false };
   const zoned = Boolean(zones.zoned);
@@ -1197,6 +1237,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       data-hud-fade={Math.round(hudFade * 1000) / 1000}
       data-hud-hidden={hudFade <= 0 ? "" : undefined}
       data-sc={scPhase || undefined}
+      data-flag-banner={zoned && flagBanner ? flagBanner.kind : undefined}
       data-clock-mode={clockMode}
       data-continuity={continuity.stats.corrected}
       data-testid="live-race"
@@ -1270,11 +1311,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
               {t("Bandera a cuadros", "Chequered flag")} · {leader?.car.name}
             </div>
           )}
-          {!replay && scBanner && (
-            <div className="lv-banner" role="status" aria-live="polite" data-kind={scBanner.kind}>
-              {scBanner.title}
-            </div>
-          )}
+          {!zoned && flagBanner && <FlagBanner banner={flagBanner} />}
           {!replay && <EventBanner banner={banner} names={names} onReplay={onBannerReplay} />}
         </div>
         {hudLive && !replay && <PitTimer entries={widgetEntries} />}
@@ -1301,6 +1338,11 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
               speed={showSpeed ? { bus: telemetryBus } : null}
             />
           )}
+        </div>
+      )}
+      {zones.rects?.flag && flagBanner && (
+        <div className="bc-zone" data-zone="flag">
+          <FlagBanner banner={flagBanner} />
         </div>
       )}
       {zones.rects?.radio && radioOn && (
