@@ -336,6 +336,7 @@
     "carHalfWidthM": 1.0,
     "carHalfWidthSource": "Anchura máxima del coche 2,0 m (reglamento técnico FIA desde 2017; 1,8 m de 1998 a 2016): se toma la mayor para todas las eras. NV",
     "clearanceM": 0.3,
+    "gridRoom": { "slots": 26, "behindM": 6, "aheadM": 6, "taperM": 60, "shiftSlackM": 1.0, "note": "start-procedure.md §2 (RF-SIM-10, RF-3D-03, criterio 7.2): donde la malla tiene la parrilla pintada (review.grid), las casillas están en el asfalto por definición. build_assets.py (grid_room) ensancha wl/wr en el tramo de las `slots` primeras casillas (de `behindM` tras la última a `aheadM` delante de la pole o de la línea de salida) lo justo para que el centro de cada columna quede dentro del sitio del motor (media anchura menos el margen del coche, más `shiftSlackM`: lo que la línea central suavizada del motor se separa de la spline medida, engine/trackData.js paintedOnEngine), con una rampa de `taperM` a cada lado; nunca estrecha. La trazada no cambia. En Montreal, Imola, Mónaco y Monza la spline va por un lado de la recta y la anchura medida no llegaba a las casillas: los coches salían a 2,6-11 m de su casilla (engine/trackData.js fitColumns). Parámetros geométricos, no de balance." },
     "widthFilter": { "windowM": 100, "lowRatio": 0.75, "highRatio": 1.3, "minHalfM": 2.0, "maxHalfM": null, "globalRatio": 1.6, "globalLowRatio": 0.6, "smoothM": 8, "pitLaneHalfM": 3.0 },
     "solver": { "centre": 1e-6, "passes": 8, "tolerance": 1e-4, "reweight": 4 },
     "curvatureSpan": 2,
@@ -660,6 +661,7 @@
       "method": "cycle-geo",
       "group": "material",
       "review": {
+        "grid": {"status": "none", "note": "start-procedure.md §2 (2026-12-08): renderizado de nuevo (blender/render_start_strip.py; antes fallaba) y desenrollado: recta de salida sin casillas pintadas (solo una raya transversal a ~+100 m). Parrilla por defecto."},
         "approved": true,
         "startReviewed": true,
         "note": "APROBADA el 07/12 (petición del usuario: el GP de España salía con el trazado ficticio teniendo GLB real): forma y meta correctas; el máximo de 3,6 m es un cruce con la escapatoria de asfalto (enmienda propuesta al criterio 7.2 en CLAUDE.md); la vuelta física rápida se corrige con la carga de Cataluña en race-physics.json (0,9, calibrada contra las poles 2007-2020: de -4,1 % a -2,4 % en 2012). Historia: Revisado el 28/11 en catalunya-4.track.png: SidewalkNZ (F1 2010) con la chicane de 2007 antes de la última curva; forma correcta (Elf-Renault-Repsol, Seat, La Caixa, chicane, New Holland), sentido horario; calle de boxes con entrada tras la última curva y salida pasada la T1. Desviación máx 3,6 m (p95 0,03 m) medida en el 91 %: el máximo es un cruce con la escapatoria. 4.641 m (-0,3 %). Sin reflejar (ICP 13 m frente a 172 m). Meta a mitad de la recta de boxes (complejo de boxes), revisada. SIN APROBAR tras los tests (28/11): con esta spline la vuelta física del mejor coche de 2012 sale un 4,1 % por debajo de la pole real (physics.test.js, banda ±3 %); hasta encontrar la causa, el motor sigue con el trazado procedural."
@@ -816,6 +818,7 @@
       "method": "cycle",
       "group": "material",
       "review": {
+        "grid": {"poleM": 99.3, "slotPitchM": 8.07, "poleColumnM": 7.5, "otherColumnM": 1.2, "note": "start-procedure.md §2 (2026-12-08): extract_grid.py en dos tramos (la spline tuerce ~1 m hacia +17 m): de -102 a +11 m columnas 0,7 / 7,05 m (--search -150 130 -4 10); de +15 a +130 m pole a la derecha en +99,3 m, columnas 1,75 / 8,0 m (--search 15 130 -4 11). Revisado en el recorte (grid_crop.py marina-bay-1 -30 120): 26 casillas en corchete, la más adelantada a la derecha. Columnas a medio camino de los dos tramos (error ≤ 0,5 m a lo ancho). Sin línea de salida pintada delante de la pole: la del motor por defecto. Antes 'dudosa' (dos filas a distinta altura lateral): es el escalonado normal de las dos columnas."},
         "startReviewed": true,
         "startShiftM": -1376,
         "approved": true,
@@ -948,6 +951,7 @@
       "scale": 1.358,
       "method": "guide",
       "review": {
+        "grid": {"status": "none", "note": "start-procedure.md §2 (2026-12-08): la cadena de confianza media de -403 a -327 m es una carretera de servicio de 7 m con un rectángulo pintado (grid_crop.py hockenheimring-2 -420 -300); la malla no tiene casillas. Parrilla por defecto."},
         "guideNoSnap": true,
         "guide": "guides/hockenheimring-2.json",
         "track": {"widthFilter": {"minHalfM": 5.0}, "note": "07/12: en el bosque la malla de 1988 deja tramos de menos de 1 m a un lado (bordes de hierba sin asfalto): media anchura mínima 5 m (pista de unos 10 m en los años 80, NV)."},
@@ -971,6 +975,7 @@
       "file": "monza_circuit_1998_layout.glb",
       "method": "guide",
       "review": {
+        "grid": {"status": "none", "note": "start-procedure.md §2 (2026-12-08): extract_grid.py sin cadena de casillas (confianza none) en el render del 29/11: la malla no las tiene. Parrilla por defecto."},
         "startReviewed": true,
         "startShiftM": 2034,
         "guide": "guides/monza-6.json",
@@ -1016,6 +1021,7 @@
       "method": "auto",
       "group": "material",
       "review": {
+        "grid": {"status": "none", "note": "start-procedure.md §2 (2026-12-08): la banda a +3-4 m en +332 m es un objeto blanco sobre la recta (grid_crop.py suzuka-1 170 350); sin casillas en la malla. Parrilla por defecto."},
         "startReviewed": true,
         "startShiftM": -1252,
         "approved": true,
@@ -1121,6 +1127,7 @@
       "scale": 1.604,
       "method": "guide",
       "review": {
+        "grid": {"status": "none", "note": "start-procedure.md §2 (2026-12-08): extract_grid.py sin marcas transversales en la recta de salida: la malla no tiene casillas. Parrilla por defecto."},
         "startReviewed": true,
         "startShiftM": -2468,
         "track": {"widthFilter": {"maxHalfM": 7.0}, "note": "07/12: la cinta del modelo mide 27-28 m de ancho (incluye arcenes y escapatorias pintadas igual): media anchura topada a 7 m (pista de unos 14 m, NV); sin el tope la vuelta física salía un 11 % por debajo de la pole."},
@@ -1145,6 +1152,7 @@
       "method": "guide",
       "group": "material",
       "review": {
+        "grid": {"status": "none", "note": "start-procedure.md §2 (2026-12-08): extract_grid.py sin cadena de casillas (confianza none): la malla no las tiene. Parrilla por defecto."},
         "track": {"widthFilter": {"maxHalfM": 7.5}, "note": "07/12: las cintas del óvalo y del infield miden 22-30 m (arcenes de asfalto): media anchura topada a 7,5 m (NV); sin el tope la vuelta física salía un 10-14 % por debajo de la pole."},
         "pitProcedural": true,
         "startReviewed": true,
@@ -1192,6 +1200,7 @@
       "scale": 0.37,
       "method": "cycle",
       "review": {
+        "grid": {"status": "none", "note": "start-procedure.md §2 (2026-12-08): lo que extract_grid.py daba como columnas a -14/-9 m son los cheurones pintados de la escapatoria (grid_crop.py jerez-2 140 310); no hay casillas en la recta de salida de la malla. Parrilla por defecto (race-sim.json grid)."},
         "track": {"widthFilter": {"maxHalfM": 6.5}, "note": "07/12: la medida junta pista y escapatorias de asfalto (16-27 m): media anchura topada a 6,5 m (pista de unos 12 m, NV)."},
         "startReviewed": true,
         "startShiftM": 1236,

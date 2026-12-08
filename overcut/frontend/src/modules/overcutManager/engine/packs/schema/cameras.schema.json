@@ -111,6 +111,8 @@
     "$comment": {"type": "string"},
     "version": {"type": "integer", "minimum": 1},
     "refAspect": {"type": "number", "minimum": 0.5, "maximum": 4},
+    "lodRefVfovDeg": {"type": "number", "exclusiveMinimum": 0, "maximum": 120},
+    "lodRefVfovNote": {"type": "string"},
     "refAspectNote": {"type": "string"},
     "horizonReachM": {"type": "number", "exclusiveMinimum": 0, "maximum": 500},
     "horizonReachNote": {"type": "string"},

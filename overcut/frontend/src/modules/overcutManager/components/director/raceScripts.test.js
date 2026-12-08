@@ -88,7 +88,7 @@ describe("pre-race and start scripts", () => {
     expect(before.length).toBeGreaterThan(1);
     before.forEach((cut) => expect(cut.key.startsWith("preRace:")).toBe(true));
     const lights = cuts.find((cut) => cut.t >= 10);
-    expect(lights).toMatchObject({ key: "start:startFront", t: 10 });
+    expect(lights).toMatchObject({ key: "start:startEnd", t: 10 });
     const out = cuts.find((cut) => cut.t > 15.3);
     expect(out).toMatchObject({ key: "start:startHigh" });
     expect(out.t).toBeCloseTo(15.3 + SEQ.start.holdShotSec, 6);
@@ -113,7 +113,7 @@ describe("pre-race and start scripts", () => {
     formation.filter((cut) => cut.t < 6).forEach((cut) => expect(["preRace:heli", "preRace:chase"]).toContain(cut.key));
     const skipped = runStart({ skipAt: 2 });
     expect(skipped.filter((cut) => cut.t >= 2 && cut.t < 10).every((cut) => cut.key === "tv")).toBe(true);
-    expect(skipped.find((cut) => cut.t >= 10).key).toBe("start:startFront");
+    expect(skipped.find((cut) => cut.t >= 10).key).toBe("start:startEnd");
   });
 
   test("without PRE_START the start script still opens at lights out, and nothing happens without snapshot.start", () => {
@@ -232,7 +232,7 @@ describe("the director with scripts and inserts (CAM-4)", () => {
   test("snapshot.start gives the script the shot; without it the director films as before", () => {
     const rows = rowsOf(20);
     const shot = directorState("c3", rows, [], [], { start: startAt(12), tau: 0, seed: 1, year: 2024 });
-    expect(shot).toMatchObject({ shotKind: "script", cameraId: "startFront", camType: "script", subjectIds: ["c3"], scParked: true });
+    expect(shot).toMatchObject({ shotKind: "script", cameraId: "startEnd", camType: "script", subjectIds: ["c3"], scParked: true });
     const plain = directorState("c3", rows, [], [], {});
     expect(plain.shotKind).toBe("zone");
     expect(plain.scParked).toBe(false);
@@ -269,14 +269,16 @@ describe("script cameras on the track (three/cameras.js)", () => {
       const shot = scriptShot(cam.id, focus, monza, { gridCount: 20 });
       expect(shot).not.toBeNull();
       [shot.pos.x, shot.pos.y, shot.pos.z, shot.look.x, shot.look.z, shot.fov].forEach((value) => expect(Number.isFinite(value)).toBe(true));
-      expect(shot.fov).toBeGreaterThanOrEqual(broadcast.scriptRig.fovDeg.min);
+      // The head-on start (placement straightEnd) has its own long-lens floor (start-procedure.md §3).
+      expect(shot.fov).toBeGreaterThanOrEqual(cam.frame?.fovMinDeg ?? broadcast.scriptRig.fovDeg.min);
       expect(shot.fov).toBeLessThanOrEqual(broadcast.scriptRig.fovDeg.max);
     });
     expect(scriptShot("nope", focus, monza)).toBeNull();
     expect(scriptAnchorM("scParked", 20)).toBeLessThan(scriptAnchorM("gridBack", 20));
     expect(scriptAnchorM("gridBack", 20)).toBeLessThan(scriptAnchorM("pole", 20));
     const sc = scParkedPose(monza, 20);
-    expect(sc.progress * monza.length).toBeCloseTo(monza.length + scriptAnchorM("scParked", 20), 3);
+    // Behind the circuit's own grid (painted on the mesh at Monza, grid-height.md / start-procedure.md §2).
+    expect(sc.progress * monza.length).toBeCloseTo(monza.length + scriptAnchorM("scParked", 20, monza), 3);
   });
 
   test("a rig:<type> shot takes the nearest trackside camera of that type", () => {

@@ -122,6 +122,8 @@ import { hideStrays, own, roadTopOf } from "./fx/strays";
 import { carSprayOf, createSprayLayer, enableWorldWet, frameWeatherFor, isRaining, lensDrops, rainFogDensity, seedFor, sprayAheadOf, sprayIntensityOf, spraySeedOf, streakCountFor, streakPositions, wettableMaterialsOf, worldMaskFor } from "./rain";
 import { racingLine } from "./racingLine";
 import { poseAt } from "../engine/trackGeometry";
+import { roadRoomAt } from "../engine/trackData";
+import { drawnYawTarget } from "./drawnYaw";
 import { VIEW_STEER_RATE, viewSteerFallback } from "../engine/sim/steering";
 import { viewWheelAngle } from "./steeringRig";
 import driverFigure from "../data/balance/driver-figure.json";
@@ -768,7 +770,9 @@ function step(state, props, dt) {
       const travelled = Math.hypot(x - entry.last.x, z - entry.last.z);
       // SIM-FISICA Â§3.7 (WP9): the step race's own speed; the quick replay's from how far it moved.
       const speed = Number.isFinite(pose.v) ? pose.v : travelled / simDt;
-      const yawWanted = pose.garage || pose.stopped ? pose.heading : Math.atan2(z - entry.last.z, x - entry.last.x);
+      // start-procedure.md §1: towards the motion, but on the road never further than viewSafety.yaw.maxSlipDeg from the
+      // road's heading (a car crawling sideways in the first-corner jam was drawn across the road, three/drawnYaw.js).
+      const yawWanted = drawnYawTarget(pose, Math.atan2(z - entry.last.z, x - entry.last.x));
       // Yaw follows the direction of travel, eased so sample joints never show.
       const target = travelled > 0.05 ? unwrap(entry.yaw, yawWanted) : entry.yaw;
       const previousYaw = entry.yaw;
@@ -823,7 +827,14 @@ function step(state, props, dt) {
     if (pose.inPit && state.field) ground = state.field.floorNear(x, z, ground) ?? ground;
     object.position.set(x, ground, z);
     // For the safety pass (CAM-3): the cars on the road, where they are drawn and which way the road takes them.
-    if (!pose.inPit && !pose.parked && !pose.garage && !pose.onGrid && Number.isFinite(pose.progress)) drawn.push({ id: car.id, x, z, heading: pose.heading, along: (((pose.progress % 1) + 1) % 1) * length, object });
+    // The boxes are the drawn ones (entry.yaw), and a sideways push keeps the car's centre inside the road's room
+    // (engine/trackData.js roadRoomAt: one wheel always on the track), start-procedure.md §1.
+    if (!pose.inPit && !pose.parked && !pose.garage && !pose.onGrid && Number.isFinite(pose.progress)) {
+      const centre = poseAt(circuit, pose.progress);
+      const room = roadRoomAt(circuit, pose.progress);
+      const lane = room ? { nx: -Math.sin(centre.heading), nz: Math.cos(centre.heading), axis: axisOffsetOf(centre, x, z), lo: room.lo, hi: room.hi } : null;
+      drawn.push({ id: car.id, x, z, heading: entry.yaw, along: (((pose.progress % 1) + 1) % 1) * length, road: lane, object });
+    }
     object.rotation.order = "YXZ";
     object.rotation.y = -entry.yaw;
     // Up and down the hills of a real circuit the car pitches with the road, and leans with its camber (local +Z is
@@ -1058,7 +1069,7 @@ function step(state, props, dt) {
     let scriptRigCam = null;
     // A script shot drawn from its camera (also to keep one on air a little longer: TV pacing below).
     const drawScript = (id, kind, rigCam = null) => {
-      if (kind === "script") return scriptShot(id, focus, circuit, { gridCount: cars.length, world });
+      if (kind === "script") return scriptShot(id, focus, circuit, { gridCount: cars.length, world, aspect: camera.aspect });
       if (kind === "onboard" || kind === "chase" || kind === "heli") return frame(id, focus, circuit, state.rig, state.camState, dt, world);
       if (kind === "rig" && rigCam) {
         state.camState.lockCam = rigCam;

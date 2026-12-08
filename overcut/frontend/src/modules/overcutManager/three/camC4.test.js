@@ -250,7 +250,8 @@ describe("CAM-C4 · VIEW-10: the low start-lights shot keeps the gantry in frame
     ["Hungaroring 2024", circuitFor({ circuit: "hungaroring" }, 2024)],
   ];
   const poleFocus = (circuit, gridCount) => {
-    const share = (((scriptAnchorM("pole", gridCount) / circuit.length) % 1) + 1) % 1;
+    // The circuit's own pole (its painted grid where the mesh has one, start-procedure.md §2).
+    const share = (((scriptAnchorM("pole", gridCount, circuit) / circuit.length) % 1) + 1) % 1;
     const pole = poseAt(circuit, share);
     return { pole, focus: { x: pole.x, y: 0, z: pole.y, heading: pole.heading, speed: 0, share, spec: {} } };
   };
@@ -271,7 +272,7 @@ describe("CAM-C4 · VIEW-10: the low start-lights shot keeps the gantry in frame
   it("broadcast.json validates with the gantry; the start shot (startFront) aims at it", () => {
     const ajv = new Ajv({ allErrors: true });
     expect(ajv.validate(broadcastSchema, broadcastData)).toBe(true);
-    expect(broadcastData.sequences.start.shots[0]).toMatchObject({ trigger: "start:lights", cam: "startFront" });
+    expect(broadcastData.sequences.start.shots[0]).toMatchObject({ trigger: "start:lights", cam: "startEnd" });
     expect(broadcastData.scriptRig.cams.find((cam) => cam.id === "startFront").aim).toBe("gantry");
     expect(START_GANTRY.count).toBe(5);
   });

@@ -47,6 +47,12 @@ import { carFlapsOf, flapNodesFrom } from "./carFlaps";
 import { tyreProfileOf } from "./carTyres";
 import { measureProfile, profileSurface } from "../tyreSidewall";
 import { applySuspension } from "../suspension";
+import cameraData from "../../data/balance/cameras.json";
+
+// start-procedure.md §3: a long lens shows a far car as large as a near one (cameras.json lodRefVfovDeg).
+const LOD_REF_TAN = Math.tan(((cameraData.lodRefVfovDeg ?? 50) * Math.PI) / 360);
+/** How much nearer than its distance a car looks through `camera` (≥ 1: a lens wider than the reference changes nothing). */
+export const lensZoomOf = (camera) => (camera && camera.isPerspectiveCamera && camera.fov > 0 ? Math.max(1, LOD_REF_TAN / Math.tan((camera.fov * Math.PI) / 360)) : 1);
 
 /** A heavier level is requested a little before it is needed, so it is usually there when it shows. */
 export const UPGRADE_MARGIN = 1.15;
@@ -449,13 +455,16 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
   };
   const update = lod.update.bind(lod);
   lod.update = (camera) => {
+    // The level by the distance the car looks at through this lens (lensZoomOf), not only by metres.
+    const lens = lensZoomOf(camera);
     if (next >= 0) {
       eye.setFromMatrixPosition(camera.matrixWorld);
       world.setFromMatrixPosition(lod.matrixWorld);
-      const distance = eye.distanceTo(world) / (camera.zoom || 1);
+      const distance = eye.distanceTo(world) / ((camera.zoom || 1) * lens);
       if (distance < distanceOf(next + 1) * UPGRADE_MARGIN && inView(camera)) car.userData.upgradeFor(distance);
     }
-    update(camera);
+    // THREE.LOD reads only matrixWorld and zoom of the camera.
+    update(lens > 1 ? { matrixWorld: camera.matrixWorld, zoom: (camera.zoom || 1) * lens } : camera);
   };
   return car;
 };

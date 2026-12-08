@@ -1,0 +1,34 @@
+/**
+ * The yaw the live view draws a car with (docs/manager/validation/circuits/start-procedure.md §1; RF-3D-04,
+ * RF-3D-03, RNF-07, criterio 7.2).
+ *
+ * Race3D turns each car towards its direction of travel, eased, so the joints between engine samples never show. On
+ * the road that direction is the road's (the racing line's) plus the slip of a lane change - but the step race moves a
+ * car sideways at its own lateral rate whatever its speed (lateral.js), and in the first-corner jam or pulling out of
+ * a grid slot a car crawling at 0-5 m/s moved sideways at 3-7 m/s: the drawn car turned 85-104° across the road and
+ * its box swept through its neighbours (the capture of Albert Park 2013). On the road the target is kept within
+ * broadcast.json viewSafety.yaw.maxSlipDeg of the pose's heading; in the pit lane, the garage or parked the view's
+ * own lanes are drawn as before. Pure.
+ */
+
+import broadcast from "../data/balance/broadcast.json";
+
+const MAX_SLIP = (broadcast.viewSafety.yaw.maxSlipDeg * Math.PI) / 180;
+
+/** Signed angle from `from` to `to` in (-π, π]. */
+export const angleBetween = (from, to) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
+
+/**
+ * The yaw to ease towards: the direction of travel `motionYaw` (rad, atan2 of the drawn motion), on the road kept
+ * within `maxSlip` of the pose's heading (road + racing line); a car in the pit lane, in its garage, stopped or
+ * parked keeps the view's own rule (the pose's heading when stopped, else its motion).
+ */
+export const drawnYawTarget = (pose, motionYaw, maxSlip = MAX_SLIP) => {
+  if (pose.garage || pose.stopped) return pose.heading;
+  if (pose.inPit || pose.parked || !Number.isFinite(pose.heading)) return motionYaw;
+  const slip = angleBetween(pose.heading, motionYaw);
+  return pose.heading + Math.max(-maxSlip, Math.min(maxSlip, slip));
+};
+
+/** The maximum slip in radians (data). */
+export const MAX_DRAWN_SLIP = MAX_SLIP;
