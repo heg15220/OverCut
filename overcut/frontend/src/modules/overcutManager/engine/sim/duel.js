@@ -1210,9 +1210,9 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   };
   if (ahead < 0 || gapSec > d.triggerSec * triggerFactorOf(state.cars[i])) return no("trigger");
   // SIM-8: the cool-down is per pair (a touch still stops the attacker for a while, contact below).
-  // OVERTAKE-AI §3.1 A2 on the road (08/12/2026): a dive opened in the braking with the nose already at the rear wheel
-  // waits for no pair cool-down (tactics.js diveStep keeps the rest after too many held attempts).
-  if (sim.cooldownUntil[i] > sim.clock || (!late && !pairOpen(sim, i, ahead))) return no("cooldown");
+  // OVERTAKE-AI §3.1 A2 on the road: a dive keeps the pair's cool-down too (SIM-8, duelGeometry.test.js): it waits,
+  // and the log says so (`cooldown`).
+  if (sim.cooldownUntil[i] > sim.clock || !pairOpen(sim, i, ahead)) return no("cooldown");
   if (sim.duelRole[i] !== ROLE.NONE) return no("busyDuel");
   if (sim.duelRole[ahead] === ROLE.PASSING || sim.duelRole[ahead] === ROLE.YIELDING) return no("aheadBusy");
   // SIM-8: a corner whose exit still owes the last claim's incident is not claimed again by the same car.
