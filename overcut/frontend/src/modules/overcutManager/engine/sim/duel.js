@@ -1537,10 +1537,16 @@ const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPredRaw, side = zone
   const outsideLengths = side !== (zone.sign || 1) ? (T.claim.outsideShare * (zone.turnRad || 0) * sim.side.spec.separation) / sim.side.spec.carLength : 0;
   const ovPred = ovPredRaw - outsideLengths;
   const offset = (T.overlapOffset[cls] && T.overlapOffset[cls][block.key]) || 0;
-  const exec = executionOverlap({ p, u, ovPred, claimOverlap, sigma: T.claim.sigma[block.key], offset });
+  // OVERTAKE-AI §3.1 A2 (decisión del usuario del 08/12/2026: "la geometría cuenta"): a dive made with the nose already
+  // at the rear wheel or beyond (`floor`, its overlap now) executes with a logit bonus that grows with the overlap it
+  // will have at the turn-in (attack.dive.geometry): the car that got alongside is the one that passes, the draw only
+  // decides how well. Recalibrated with classes.cellFactor (§4.5).
+  const G = Number.isFinite(floor) ? T.attack.dive.geometry : null;
+  const bonus = G ? G.logitBase + G.logitPerLength * Math.max(0, ovPred - claimOverlap) : 0;
+  const exec = executionOverlap({ p, u, ovPred, claimOverlap, sigma: T.claim.sigma[block.key], offset: offset + bonus });
   const { pPrime } = exec;
   // A dive made with the nose already alongside (`floor`, its overlap now) never ends with less: braking later cannot
-  // lose what it has, and with claimOverlap already reached the execution is made whatever the draw.
+  // lose what it has.
   const ovAch = Number.isFinite(floor) ? Math.max(exec.ovAch, floor) : exec.ovAch;
   const L = sim.side.spec.carLength;
   const lateM = lateMetresFor(ovAch, sim.gapM[i], L, T);

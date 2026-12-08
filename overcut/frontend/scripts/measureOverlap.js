@@ -49,6 +49,9 @@ for (let index = 0; index < argv.length; index += 1) {
   else if (flag === "--compare") args.compare = true;
   else if (flag === "--calibrate") args.calibrate = true;
   else if (flag === "--residual") args.residual = true;
+  // --step-quick lo,hi (decisión del usuario del 08/12/2026): with --residual, each cell's on/off target is 1 bounded so that
+  // its passes step / quick stay within [lo, hi] (SRS 4.2 wins over the with/without band where the two conflict).
+  else if (flag === "--step-quick") args.stepQuick = next().split(",").map(Number);
   else if (flag === "--gain") args.gain = Number(next());
   else throw new Error(`unknown flag ${flag}`);
 }
@@ -273,8 +276,14 @@ if (args.child) {
       results.filter((r) => !r.skipped && r.passesPerRace && r.passesPerRace.onOff > 0).forEach((r) => {
         const [cls, block] = r.cell.split(":");
         const before = cf[cls][block];
-        cf[cls][block] = Math.round(Math.min(3, Math.max(0.05, before * Math.pow(1 / r.passesPerRace.onOff, DAMP_CELL))) * 1000) / 1000;
-        process.stderr.write(`cellFactor ${r.cell}: ${before} -> ${cf[cls][block]} (on/off ${r.passesPerRace.onOff.toFixed(3)})
+        const ppr = r.passesPerRace;
+        let target = 1;
+        if (args.stepQuick && ppr.quick > 0 && ppr.off > 0) {
+          const [lo, hi] = args.stepQuick;
+          target = Math.min((hi * ppr.quick) / ppr.off, Math.max((lo * ppr.quick) / ppr.off, 1));
+        }
+        cf[cls][block] = Math.round(Math.min(3, Math.max(0.05, before * Math.pow(target / ppr.onOff, DAMP_CELL))) * 1000) / 1000;
+        process.stderr.write(`cellFactor ${r.cell}: ${before} -> ${cf[cls][block]} (on/off ${ppr.onOff.toFixed(3)}, target ${target.toFixed(3)}, step/quick ${ppr.ratio.toFixed(3)})
 `);
       });
       const row = (obj) => `{${Object.entries(obj).map(([k, v]) => `"${k}": ${v}`).join(", ")}}`;
