@@ -1203,31 +1203,39 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   const { balance } = sim;
   const d = balance.duel;
   // RF-STF-02: an aggressive driver goes for it from further back.
-  if (ahead < 0 || gapSec > d.triggerSec * triggerFactorOf(state.cars[i])) return false;
+  // A dive (`late`) says which of these refused it (tac.lateRefusal, tactics.js DIVE_REASONS): never a silent no.
+  const no = (why) => {
+    if (late) sim.tac.lateRefusal = why;
+    return false;
+  };
+  if (ahead < 0 || gapSec > d.triggerSec * triggerFactorOf(state.cars[i])) return no("trigger");
   // SIM-8: the cool-down is per pair (a touch still stops the attacker for a while, contact below).
   // OVERTAKE-AI §3.1 A2 on the road (08/12/2026): a dive opened in the braking with the nose already at the rear wheel
   // waits for no pair cool-down (tactics.js diveStep keeps the rest after too many held attempts).
-  if (sim.cooldownUntil[i] > sim.clock || (!late && !pairOpen(sim, i, ahead)) || sim.duelRole[i] !== ROLE.NONE || sim.duelRole[ahead] === ROLE.PASSING || sim.duelRole[ahead] === ROLE.YIELDING) return false;
+  if (sim.cooldownUntil[i] > sim.clock || (!late && !pairOpen(sim, i, ahead))) return no("cooldown");
+  if (sim.duelRole[i] !== ROLE.NONE) return no("busyDuel");
+  if (sim.duelRole[ahead] === ROLE.PASSING || sim.duelRole[ahead] === ROLE.YIELDING) return no("aheadBusy");
   // SIM-8: a corner whose exit still owes the last claim's incident is not claimed again by the same car.
-  if (sim.claimTau && sim.claimTau[i] >= 0) return false;
+  if (sim.claimTau && sim.claimTau[i] >= 0) return no("claimPending");
   // OVT-1 (OVERTAKE-AI §5.5): nor a new corner while the last claim waits for its apex, or side by side (§5.6).
-  if (sim.ovt && sim.ovt.twoStage && (sim.tac.ckStage[i] === 1 || sim.tac.sbsOther[i] >= 0 || sim.duelRole[ahead] === ROLE.SIDE_BY_SIDE)) return false;
+  if (sim.ovt && sim.ovt.twoStage && (sim.tac.ckStage[i] === 1 || sim.tac.sbsOther[i] >= 0 || sim.duelRole[ahead] === ROLE.SIDE_BY_SIDE)) return no("claimPending");
   // OVERTAKE-AI §5.4.3 (08/12/2026): a car covering its inside against the car behind is committed to that line for this
-  // braking - it does not swerve across to attack the car ahead in the same corner.
-  if (sim.ovt && sim.ovt.smoothLateral && sim.tac.coverSide[i] !== 0) return false;
+  // braking - it does not swerve across to attack the car ahead in the same corner. A dive on the side it already covers
+  // asks for no swerve: that one goes.
+  if (sim.ovt && sim.ovt.smoothLateral && sim.tac.coverSide[i] !== 0 && !(late && sim.tac.coverSide[i] === (lateSide || sim.tables.attacks[z].sign))) return no("covering");
   // SIM-C3 (GS-05): no attempt on the car that has just passed it, unless it is faster by rePassPaceSec a lap.
   // OVT-2 (OVERTAKE-AI §3.2 D8b, §5.8): or unless it dived past it into a corner with a straight after (repassUntil).
   const repass = Boolean(sim.ovt && sim.ovt.repass && sim.tac.repassUntil[i * sim.n + ahead] > sim.clock);
-  if (!repass && rePassHeld(state, i, ahead)) return false;
+  if (!repass && rePassHeld(state, i, ahead)) return no("rePassHeld");
   // SIM-C3 (GS-05, SRS 4.2): the third car of a claim made on this straight by the car ahead joins that claim at the
   // attack point, at thirdCarFactor, as it would there; it makes no full attempt of its own on the straight.
   if (straight && sim.spPlan) {
     const held = sim.spPlan[ahead];
-    if (held && held.deferred && held.third === i && held.z === z) return false;
+    if (held && held.deferred && held.third === i && held.z === z) return no("deferred");
   }
   const zone = sim.tables.attacks[z];
   // RF-SIM-10: no passing under a local yellow at this corner.
-  if (sim.yellows.length && sim.yellows.some((flag) => flag.corner === zone.corner)) return false;
+  if (sim.yellows.length && sim.yellows.some((flag) => flag.corner === zone.corner)) return no("yellow");
   const attacker = state.cars[i];
   const defender = state.cars[ahead];
   const lap = sim.laps[i] + 1;
@@ -1237,7 +1245,7 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   const mates = attacker.teamId === defender.teamId;
   if (mates) {
     const order = state.teamOrders[attacker.teamId];
-    if (order === "hold") return false;
+    if (order === "hold") return no("teamHold");
     // OVT-2 (OVERTAKE-AI §3.2 D10, SRS 6.2): no explicit swap where the era forbids team orders (2002-2010).
     const swapAllowed = !(sim.ovt && sim.ovt.defender) || (tacticsEraOf(sim.rules.year ?? state.year) || { teamSwapAllowed: true }).teamSwapAllowed;
     if (order === "swap" && swapAllowed && gapSec <= balance.teamOrders.swapGapSec) {

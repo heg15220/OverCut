@@ -99,6 +99,8 @@ export const SIM_BALANCE = balanceData;
 const RECOVERY = physicsData.mistake.recovery;
 
 const frac = (value) => value - Math.floor(value);
+// OVERTAKE-AI §3.1 A1: how far short of level (metres) a car beside the car ahead is held - numerical, not balance.
+const LEVEL_EPS = 0.0005;
 
 /** g in m/s² (race-physics.json constants), to read the drive's accelerations as g for the tyre's load (SIM-6). */
 const G_ACCEL = physicsData.constants.g;
@@ -1519,8 +1521,13 @@ const advance = (state, i) => {
     const pending = Boolean(sim.passPending && sim.passPending[i] && sim.passPending[i].b === a);
     const beside = !exempt && !pending && Boolean(sim.ovt && sim.ovt.towPullOut) && Math.abs(sim.lat[i] - sim.lat[a]) >= sim.side.spec.carWidth;
     if (beside) {
-      const level = sim.P0[i] + frac(sim.P[a] - sim.P0[i]);
-      if (P1 > level) {
+      // Up to level, never exactly on it (LEVEL_EPS, a fraction of a millimetre): two cars tied on P have no order -
+      // the one in front then measured the car beside it as "ahead" at frac(0) = 0 instead of a lap, held itself where
+      // it was, and the pair froze at 0 km/h for the rest of the race (scenario dive-3, Bahrain 2024 T4, 08/12/2026).
+      const ahead = frac(sim.P[a] - sim.P0[i]);
+      const level = sim.P0[i] + ahead - LEVEL_EPS / tables.length;
+      // A tie already there (ahead exactly 0) is no car ahead to be held behind.
+      if (ahead > 0 && P1 > level) {
         P1 = Math.max(sim.P0[i], level);
         tau1 = tauAtD(tables, P1 - laps);
         if (tau1 < tau0) tau1 = tau0;

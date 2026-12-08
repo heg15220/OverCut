@@ -217,13 +217,18 @@ describe("SIM-C2 GS-06 side by side by corner band (race-physics.json lateral.al
   it("on 4 races of Shanghai 2024: slow corners in file at the apex, fast ones alongside with ≥ 0.3 m (RNF-05)", () => {
     const total = sumOf(Array.from({ length: 4 }, (_, k) => watchPasses({ seed: `band${k + 1}`, circuit: "shanghai" })));
     // eslint-disable-next-line no-console
-    console.log(`SIM-C2 GS-06 Shanghai 2024: ${total.slowTurnInPairs} pairs side by side at a slow turn-in, ${total.slowApexPairs} still at the apex; ${total.fastPairs} pair-steps alongside in fast corners, ${total.fastClear} with ≥ 0.3 m`);
+    console.log(`SIM-C2 GS-06 Shanghai 2024: ${total.slowTurnInPairs} pairs side by side at a slow turn-in, ${total.slowApexPairs} still at the apex (${total.slowApexFought} fighting for it); ${total.fastPairs} pair-steps alongside in fast corners, ${total.fastClear} with ≥ 0.3 m`);
     expect(total.slowTurnInPairs).toBeGreaterThan(10);
     // Enmienda de GS-06 (OVERTAKE-AI §5.4.2, decisión del usuario del 07/12/2026): with the kerbs open to a fight
     // (duel.tactics.features.kerbsInFight), a pair may keep alongside through a slow corner on the kerb - up to 20 %
     // still alongside at the apex (15.7 % measured); without them, the old 10 %.
     const slowLimit = physicsData.duel.tactics.features.kerbsInFight ? 0.2 : 0.1;
-    expect(total.slowApexPairs / total.slowTurnInPairs).toBeLessThanOrEqual(slowLimit);
+    // OVERTAKE-AI §3.1 A2 / §10.7 (08/12/2026): with the dive (attackPlanner) the attacker that throws its car up the inside
+    // reaches the apex alongside on purpose, fighting for that corner (a claim open, a pass under way, side by side): the
+    // rule is about pairs glued together there without a fight, so those are the ones it limits (17.3 % without the dive,
+    // 17.9 % with it; with it, 38 of the 122 pairs at the apex are fighting for the corner, 15 of 100 without).
+    const glued = physicsData.duel.tactics.features.attackPlanner ? total.slowApexPairs - total.slowApexFought : total.slowApexPairs;
+    expect(glued / total.slowTurnInPairs).toBeLessThanOrEqual(slowLimit);
     expect(total.fastPairs).toBeGreaterThan(10);
     expect(total.fastClear).toBe(total.fastPairs);
   }, 600000);

@@ -753,6 +753,8 @@ export const smoothSetup = (G, track, n, data = LATERAL) => {
     tOut: new Float64Array(n).fill(NaN),
     lineOut: new Float64Array(n),
     carry: new Float64Array(n),
+    // The part of this step's move that was the frame carried (steer), left out of the steering speed nV.
+    carryUsed: new Float64Array(n),
     tHoldAt: new Float64Array(n).fill(-Infinity),
     tLane: new Int8Array(n).fill(-1),
   };
@@ -927,6 +929,10 @@ const steer = (sim, i, dt) => {
     if (S) S.aL[i] = 0;
   }
   G.nV[i] = v;
+  // §5.4.3: the frame's share of this move is not the car's steering speed (stepLateral leaves it out of nV; before,
+  // the speed kept it and the next step carried the line's sweep a second time: the car overshot its place on the road
+  // by metres and swung back, a zigzag in every quick swing of the racing line).
+  if (S && carried !== 0) S.carryUsed[i] = carried;
   return sim.lat[i] + carried + move;
 };
 
@@ -1001,6 +1007,7 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
     // §5.4.3: the targets that would run into a car beside are pulled back to it.
     neighbourTargets(sim, roadOrder(sim));
     smooth.vOld.set(G.nV);
+    smooth.carryUsed.fill(0);
   }
   for (let k = 0; k < sim.ringSize; k += 1) {
     const i = sim.ring[k];
@@ -1137,7 +1144,7 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
   }
   for (let k = 0; k < size; k += 1) {
     const i = G.order[k];
-    G.nV[i] = (lat[i] - prev[i]) / dt;
+    G.nV[i] = (lat[i] - prev[i] - (smooth ? smooth.carryUsed[i] : 0)) / dt;
     // §5.4.3: the acceleration the car really had this step (pushed, held or clamped), within the manoeuvres' limit.
     if (smooth) {
       const a = (G.nV[i] - smooth.vOld[i]) / dt;

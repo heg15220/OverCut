@@ -14,7 +14,7 @@
  */
 
 import { fromQuickRace, stepOnce } from "./index";
-import { SP } from "./duel";
+import { ROLE, SP } from "./duel";
 import { weekend } from "./simTestKit";
 
 const wrapHalf = (value) => value - Math.round(value);
@@ -43,11 +43,14 @@ export const watchPasses = ({ seed, year = 2024, teamId = "ferrari", circuit = "
     const back = Math.ceil((turnIn / len) * M);
     for (let k = 0; k <= back; k += 1) slowTurnIn[(f - k + M) % M] = c + 1;
   });
-  const seen = { confirmed: 0, inverted: 0, straightConfirmed: 0, straightInverted: 0, aheadSteps: 0, aheadWrong: 0, slowApexPairs: 0, slowTurnInPairs: 0, fastPairs: 0, fastClear: 0, example: null };
+  const seen = { confirmed: 0, inverted: 0, straightConfirmed: 0, straightInverted: 0, aheadSteps: 0, aheadWrong: 0, slowApexPairs: 0, slowApexFought: 0, slowTurnInPairs: 0, fastPairs: 0, fastClear: 0, example: null };
   const pending = [];
   // Pairs side by side at a slow corner's turn-in, by visit (pair, corner, lap), and those still side by side at its apex.
   const atTurnIn = new Set();
   const atApex = new Set();
+  // OVERTAKE-AI §3.1 A2 (08/12/2026): of those at the apex, the ones fighting for that corner - a claim of one on the other
+  // still open, a pass under way or the side-by-side state - as against a pair just glued together there.
+  const fought = new Set();
   let read = 0;
   while (!state.finished) {
     stepOnce(state);
@@ -92,6 +95,12 @@ export const watchPasses = ({ seed, year = 2024, teamId = "ferrari", circuit = "
       const bin = Math.min(M - 1, (frac(sim.P[j]) * M) | 0);
       if (slowTurnIn[bin]) atTurnIn.add(`${i}:${j}:${slowTurnIn[bin]}:${sim.laps[j]}`);
       if (slowApex[bin]) atApex.add(`${i}:${j}:${slowApex[bin]}:${sim.laps[j]}`);
+      if (slowApex[bin]) {
+        const tac = sim.tac;
+        const claim = (x, y) => Boolean(tac) && tac.ckStage[x] === 1 && tac.ckOther[x] === y;
+        const role = (x, y) => sim.duelOther[x] === y && (sim.duelRole[x] === ROLE.PASSING || sim.duelRole[x] === ROLE.SIDE_BY_SIDE);
+        if (claim(i, j) || claim(j, i) || role(i, j) || role(j, i)) fought.add(`${i}:${j}:${slowApex[bin]}:${sim.laps[j]}`);
+      }
       if (sim.bandBin[bin] === 3) {
         seen.fastPairs += 1;
         if (across - W >= minClear) seen.fastClear += 1;
@@ -100,7 +109,10 @@ export const watchPasses = ({ seed, year = 2024, teamId = "ferrari", circuit = "
   }
   seen.slowTurnInPairs = atTurnIn.size;
   atApex.forEach((key) => {
-    if (atTurnIn.has(key)) seen.slowApexPairs += 1;
+    if (atTurnIn.has(key)) {
+      seen.slowApexPairs += 1;
+      if (fought.has(key)) seen.slowApexFought += 1;
+    }
   });
   return { state, seen };
 };

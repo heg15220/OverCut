@@ -62,7 +62,11 @@ describe("A2 on the road: the dive (OVERTAKE-AI §3.1, §10.7)", () => {
     }
     expect(runs.on.tried + runs.on.explained).toBe(SEEDS);
     expect(runs.on.tried).toBeGreaterThanOrEqual(Math.ceil(SEEDS * 0.6));
-    expect(runs.on.tried).toBeGreaterThan(runs.off.tried);
+    // Without the planner the attack point still opens an attempt here in most seeds (all 16 since the tie fix of
+    // 08/12/2026): the dive's difference is the corner won, from the nose at the rear wheel.
+    // eslint-disable-next-line no-console
+    console.log(`dive T4: tried ${runs.on.tried}/${runs.off.tried}, won ${runs.on.won}/${runs.off.won} (planner on/off)`);
+    expect(runs.on.tried).toBeGreaterThanOrEqual(runs.off.tried);
     expect(runs.on.won).toBeGreaterThan(runs.off.won);
   });
 

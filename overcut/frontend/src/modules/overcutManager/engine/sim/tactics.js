@@ -167,7 +167,9 @@ export const tacticsSetup = (n, dt, spec = tacticsSpec()) => {
     diveWhy: new Int8Array(n).fill(-1),
     // Every decision (a few a lap): { car, other, zone, lap, why: "dive" | a reason, p } - for the tests and scripts.
     diveLog: [],
-    diveStats: { situations: 0, dived: 0, opened: 0, straight: 0, upgraded: 0, upgradedPass: 0, reasons: {}, waits: {} },
+    diveStats: { situations: 0, dived: 0, refused: 0, opened: 0, straight: 0, upgraded: 0, upgradedPass: 0, reasons: {}, waits: {} },
+    // The guard of duel.js openDuel that refused the last dive (one of DIVE_REASONS), or null.
+    lateRefusal: null,
   };
 };
 
@@ -663,7 +665,11 @@ export const towPullOutStep = (state, ops, spec = tacticsSpec()) => {
 // ------------------------------------------------------------ A2 on the road: the dive (OVERTAKE-AI §3.1, §5.2; 08/12/2026)
 
 /** The reasons a follower in a dive situation does not go for it (tac.diveStats.reasons). */
-export const DIVE_REASONS = Object.freeze(["noBraking", "room", "risk", "covered", "busyDefending", "busyClaim", "busySideBySide", "busySettled", "rePassHeld", "pairRest", "cooldown", "yellow"]);
+export const DIVE_REASONS = Object.freeze(["noBraking", "room", "risk", "covered", "busyDefending", "busyClaim", "busySideBySide", "busySettled", "rePassHeld", "pairRest", "cooldown", "yellow",
+  // Gone for, but the attempt refused by duel.js openDuel (its guard, tac.lateRefusal): out of trigger range, already in
+  // a duel, the car ahead busy passing or being passed, a claim pending, covering its own inside, held behind the car
+  // that just passed it, a deferred third car, a team hold order.
+  "trigger", "busyDuel", "aheadBusy", "claimPending", "covering", "deferred", "teamHold"]);
 
 /**
  * OVERTAKE-AI §3.1 A2 (petición del usuario del 08/12/2026; RF-SIM-07, RF-CMD-01, RF-STF-02, RF-SIM-15): the probability
@@ -822,9 +828,17 @@ export const diveStep = (state, ops, spec = tacticsSpec()) => {
     tac.diveLog.push({ car: i, other: a, zone: z, lap: lapKey, why: "dive", p: Math.round(p * 1000) / 1000 });
     tac.tactic[i * sim.n + a] = TACTIC.DIVE;
     if (fresh) {
+      tac.lateRefusal = null;
       if (ops.openLate(state, i, z, a, ov, sign)) {
         tac.diveStats.opened += 1;
         if (straight) tac.diveStats.straight += 1;
+      } else {
+        // Refused by a guard of the duel: the log says which, in place of a dive that was never made.
+        tac.diveLog.pop();
+        tac.diveStats.dived -= 1;
+        tac.diveStats.refused = (tac.diveStats.refused || 0) + 1;
+        tac.tactic[i * sim.n + a] = TACTIC.NONE;
+        countDive(tac, DIVE_REASONS.includes(tac.lateRefusal) ? tac.lateRefusal : "busySettled", i);
       }
     } else if (ops.upgrade(state, i, a, z, ov)) tac.diveStats.upgraded += 1;
   }

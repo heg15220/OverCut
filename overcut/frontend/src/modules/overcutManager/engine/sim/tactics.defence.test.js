@@ -27,6 +27,8 @@ import { scenarioContext } from "./scenarioKit";
 const T = physicsData.duel.tactics;
 const OVT1 = ["wakeBySide", "twoStage", "sideBySide", "maneuverLateral", "contactShape"];
 const OVT2 = [...OVT1, "defender", "repass", "energyDefend"];
+// Every flag the data ships on (read before any test toggles them): what classes.cellFactor is calibrated against (§4.5).
+const SHIPPED = Object.keys(T.features).filter((key) => T.features[key]);
 
 const withOvt = (on, fn) => {
   const saved = { ...T.features };
@@ -161,10 +163,12 @@ describe("OVT-2 banderas y determinismo (OVERTAKE-AI §4.5, §4.9; RF-SIM-15, RN
 
   // The recalibration (classes.cellFactor) is made with every shipped flag on against all off (§4.5, §10.3), so that is
   // the pair compared: against OVT-1 alone with OVT-2's factors the ratio says nothing calibrated.
-  it("passes per lap with the OVT-1 and OVT-2 flags within ±10 % of every flag off (Bahrain 2024, 16 races)", () => {
-    const ratio = perLap(OVT2) / perLap([]);
+  it("passes per lap with every shipped flag within ±10 % of every flag off (Bahrain 2024, 16 races)", () => {
+    // Before 08/12/2026 it compared OVT-1 + OVT-2 alone (1,51 with the factors fitted to every shipped flag, the physical
+    // wake and the tow among them): a pair nobody calibrates.
+    const ratio = perLap(SHIPPED) / perLap([]);
     // eslint-disable-next-line no-console
-    console.log(`OVT-2: passes per lap on/off ${ratio.toFixed(3)}`);
+    console.log(`OVT-2: passes per lap shipped/off ${ratio.toFixed(3)} (${SHIPPED.join(", ")})`);
     expect(ratio).toBeGreaterThan(0.9);
     expect(ratio).toBeLessThan(1.1);
   }, 1200000);
