@@ -1255,23 +1255,39 @@ export const startEndPlacement = (circuit, cfg, { world = null, gridCount = 20 }
     const level = (p, share) => field.floorNear(p.x, p.z, roadAt(share)) ?? roadAt(share);
     const lineGround = level({ x: line.x, z: line.y }, lineShare);
     const poleGround = level(row[0], row[0].share);
+    // The frame's top edge over the lights (cfg.frame.topAboveLightsM), at the middle and at both ends of the gantry: a
+    // bridge between the camera and the grid that the lines to the pole and to the lights pass under still fills the top
+    // of a long lens (Albert Park, the Rolex bridge: half the picture, 08/12/2026).
+    const lightPoints = gantryLightPoints(circuit, 0);
+    const topY = lineGround + lights.y + (cfg.frame?.topAboveLightsM ?? 0);
+    const tops = [lights, lightPoints[0], lightPoints[lightPoints.length - 1]].map((q) => ({ x: q.x, y: topY, z: q.z }));
+    let best = null;
     for (let d = D; d >= st.minM - 1e-9; d -= st.stepM) {
       const p = at(d);
       const g = level(p, wrap(lineShare + d / L));
       const eye = { x: p.x, y: g + cfg.height, z: p.z };
       const pole = { x: row[0].x, y: poleGround + 1, z: row[0].z };
       const light = { x: lights.x, y: lineGround + lights.y, z: lights.z };
-      // Nothing overhead (under a bridge the shot is its dark underside: Interlagos), and the pole car and the lights
-      // in sight over the mesh.
+      // Nothing overhead (under a bridge the shot is its dark underside: Interlagos), and the pole car, the lights and
+      // the top of the frame in sight over the mesh.
       const top = field.topNear(p.x, p.z, 1);
       const roofed = top !== null && top > g + cfg.height + st.overheadM;
-      if (!roofed && field.sight(eye, pole) && field.sight(eye, light)) {
+      const seen = (field.sight(eye, pole) ? 2 : 0) + (field.sight(eye, light) ? 2 : 0) + tops.filter((q) => field.sight(eye, q)).length;
+      if (!roofed && seen === 4 + tops.length) {
         D = d;
         spot = p;
         ground = g;
+        best = null;
         break;
       }
+      // No spot clear of everything: the one that sees most (the pole and the lights first).
+      if (!roofed && (!best || seen > best.seen)) best = { seen, d, p, g };
       if (d === D) ground = g;
+    }
+    if (best) {
+      D = best.d;
+      spot = best.p;
+      ground = best.g;
     }
   }
   const placed = { x: spot.x, z: spot.z, ground, along: D, axis: ax, row, lights, straightEndM: end };
