@@ -54,13 +54,20 @@ describe("A2 on the road: the dive (OVERTAKE-AI §3.1, §10.7)", () => {
         if (flag && !rows.length) {
           const z = sim.tables.attacks.findIndex((zone) => zone.corner === T4);
           const decision = sim.tac.diveLog.find((row) => row.car === att && row.zone === z);
+          // The scenario plays laps 1-5 before placing the cars: in a seed where the attacker never reaches the rear
+          // wheel on the inside at T4 (tac.diveZone never on it) there is no dive to decide (08/12/2026, braking duel).
+          if (!decision && sim.tac.diveZone[att] !== z) {
+            runs.on.noSituation = (runs.on.noSituation || 0) + 1;
+            continue;
+          }
           // No attempt at T4: a reason was measured for that braking (never silence).
           expect(decision && DIVE_REASONS.includes(decision.why)).toBe(true);
           runs.on.explained += 1;
         }
       }
     }
-    expect(runs.on.tried + runs.on.explained).toBe(SEEDS);
+    expect(runs.on.noSituation || 0).toBeLessThanOrEqual(2);
+    expect(runs.on.tried + runs.on.explained + (runs.on.noSituation || 0)).toBe(SEEDS);
     expect(runs.on.tried).toBeGreaterThanOrEqual(Math.ceil(SEEDS * 0.6));
     // Without the planner the attack point still opens an attempt here in most seeds (all 16 since the tie fix of
     // 08/12/2026): the dive's difference is the corner won, from the nose at the rear wheel.

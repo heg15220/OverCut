@@ -75,9 +75,9 @@ describe("OVT-0 (a) datos duel.tactics con esquema; claves racecraft muertas fue
 
   it("ships OVT-1's, OVT-2's and OVT-3's flags so far on and the rest off (OVERTAKE-AI §4.5: each package turns its own on at the end)", () => {
     expect(Object.keys(spec.features).sort()).toEqual(
-      ["attackPlanner", "contactShape", "defender", "energyDefend", "maneuverLateral", "opportunist", "physicalWake", "repass", "riskChoice", "sideBySide", "towPullOut", "twoStage", "wakeBySide", "wakeThermal", "wetLine", "kerbsInFight", "smoothLateral"].sort(),
+      ["attackPlanner", "contactShape", "defender", "energyDefend", "maneuverLateral", "opportunist", "physicalWake", "repass", "riskChoice", "sideBySide", "towPullOut", "twoStage", "wakeBySide", "wakeThermal", "wetLine", "kerbsInFight", "smoothLateral", "sbsBraking"].sort(),
     );
-    const ON = ["wakeBySide", "twoStage", "sideBySide", "maneuverLateral", "contactShape", "defender", "repass", "energyDefend", "physicalWake", "towPullOut", "kerbsInFight", "attackPlanner", "smoothLateral"];
+    const ON = ["wakeBySide", "twoStage", "sideBySide", "maneuverLateral", "contactShape", "defender", "repass", "energyDefend", "physicalWake", "towPullOut", "kerbsInFight", "attackPlanner", "smoothLateral", "sbsBraking"];
     Object.entries(spec.features).forEach(([key, on]) => expect([key, on]).toEqual([key, ON.includes(key)]));
     expect(anyFeatureOn()).toBe(true);
     // OVT-3 (08/12/2026): the dive on the road (A2) and the smooth lateral movement in a fight (§5.4.3).

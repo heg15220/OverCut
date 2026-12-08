@@ -659,6 +659,11 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
       // lead lap stay on it (safetyCar.js, race-sim.json safetyCar.sc.unlapLateralShare).
       target = roomAt(G, d, sim.unlapSide[i]) * sim.unlapShare;
       sim.latState[i] = LANE.ATTACK_OUT;
+    } else if (sim.tac && sim.tac.sbsSqTarget && Number.isFinite(sim.tac.sbsSqTarget[i])) {
+      // OVERTAKE-AI §5.6 (08/12/2026, duel.js sbsBrakingStep): side by side into a braking - the inside car squeezes the
+      // other one towards the edge, a car's width (+ clearance) left; both hold those places to the apex.
+      target = sim.tac.sbsSqTarget[i];
+      sim.latState[i] = LANE.SIDE_BY_SIDE;
     } else if (sim.duelRole[i] !== roleNone) {
       target = sim.latTarget[i];
     } else if (sim.tac && sim.tac.towSide && sim.tac.towSide[i] !== 0) {
