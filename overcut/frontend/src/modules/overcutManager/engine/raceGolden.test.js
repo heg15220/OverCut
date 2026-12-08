@@ -48,6 +48,7 @@
  * 2026-12-08 (wp/strategy, RF-SIM-13): the strategist lays each plan's stops at their cheapest laps (race.js optimalStops,
  * a dynamic programme on the stint cost) and never plans a set past strategy.maxLifeShare of its life: every rival's
  * stop laps move, and with them every race. Regenerated with WRITE_GOLDEN=1; criterio 7.2 re-run (OVERTAKE-AI §7.2).
+ * The same day, again: the in-race re-planning (race.js replanFrom: SC/VSC stops, undercut/overcut on the tyre pace model).
  * 2026-12-07 (wp/pit-working-lane, RF-3D-03, RF-SIM-12, criterio 7.2): Albert Park's reviewed pit lane follows the
  * mesh's access road from the inside of T16 (entry at -400 m instead of -99 m across the pit wall) and keeps off the
  * exit wall and the bridge posts (data/splines.json melbourne-1.pit; 566 → 845 m, green stop loss 13.66 → 12.91 s):
