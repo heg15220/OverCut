@@ -282,7 +282,7 @@ if (args.child) {
           const [lo, hi] = args.stepQuick;
           target = Math.min((hi * ppr.quick) / ppr.off, Math.max((lo * ppr.quick) / ppr.off, 1));
         }
-        cf[cls][block] = Math.round(Math.min(3, Math.max(0.05, before * Math.pow(target / ppr.onOff, DAMP_CELL))) * 1000) / 1000;
+        cf[cls][block] = Math.round(Math.min(3, Math.max(0.005, before * Math.pow(target / ppr.onOff, DAMP_CELL))) * 1000) / 1000;
         process.stderr.write(`cellFactor ${r.cell}: ${before} -> ${cf[cls][block]} (on/off ${ppr.onOff.toFixed(3)}, target ${target.toFixed(3)}, step/quick ${ppr.ratio.toFixed(3)})
 `);
       });
