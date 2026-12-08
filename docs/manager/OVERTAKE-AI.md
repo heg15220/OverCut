@@ -913,11 +913,17 @@ el éxito es solo `u < p'` y la curva la decide el vértice (`claimOwner`); sin 
 `openDuel` lo rechaza, `tac.diveLog` dice por qué (`DIVE_REASONS`: `risk`, `covered`, `yellow`, `rePassHeld`,
 `claimPending`, `covering`…); nunca silencio.
 
+**La geometría cuenta** (decisión del usuario del 08/12/2026): la ejecución del dive suma al logit de `p'`
+`attack.dive.geometry.logitBase + logitPerLength · max(0, solape previsto al giro − claimOverlap)` (NV 2,0 y 4,0): con
+`p` 0,05, morro en la rueda trasera ≈ 0,28, ya al lado ≈ 0,69, a la par ≈ 0,86. Ni en la vuelta 1 (OVT-4) ni sobre un
+pase en recta de SIM-C2 en curso; respeta el enfriamiento por pareja (SIM-8).
+
 | Medida | Valor |
 |---|---|
-| T4 de Baréin 2024, morro en la rueda trasera, 16 semillas (`tactics.dive.test.js`) | intento o razón en 16/16; curva ganada 5/16 con el planificador frente a 2/16 sin él |
-| Primera versión (WIP `c38c7dc5`): dive ganado siempre con el solape ya en `claimOverlap` y segunda tirada independiente | con / sin banderas hasta 2,43 (Monza 2022: 133 pases por carrera frente a 55) — retirado (§4.3, §4.8) |
-| Recalibración `classes.cellFactor` (128 carreras por celda, tres iteraciones) | con / sin en ±10 % en 21 de 23 celdas; fuera: equilibrado 2022 1,151 (factor en el suelo 0,05: los pases del dive que no pasan por `p`) y potencia 2017-21 0,857 (tope 3, ya fuera en §10.6) |
+| T4 de Baréin 2024, morro en la rueda trasera, 16 semillas (`tactics.dive.test.js`) | intento o razón en 16/16; curva ganada **11/16** con el planificador frente a 2/16 sin él |
+| Versiones descartadas | WIP `c38c7dc5`: éxito seguro con el solape en `claimOverlap` y segunda tirada independiente (con / sin hasta 2,43; Monza 2022 133 pases frente a 55). Misma tirada sin bonificación: 0/16 tras recalibrar |
+| Recalibración `classes.cellFactor` (decisión del usuario: manda la equivalencia del SRS 4.2) | `measureOverlap.js --step-quick 0.85,1.2` (objetivo con / sin = 1 acotado a pasos / rápido en [0,85, 1,2]), suelo del factor 0,005, 128 carreras por celda: pasos / rápido en [0,8, 1,25] en **22 de 23** celdas; fuera potencia 2009-16 1,44 (factor 0,06, bajando). Donde el dive pone los pases, los intentos de lejos casi desaparecen (factor 0,007 en Monza 2022) |
+| RNF-01 (22 × 70, Jest en solitario) | 4 097 ms frente a 3 716 ms en `4f8bf6f4` (+10 %, el límite de §6); el tope de 4 000 ms falla con la suite en paralelo |
 
 **Movimiento suave (`smoothLateral`, §5.4.3).** Por minuto de pelea, 12 vueltas × 4 carreras:
 
@@ -946,7 +952,15 @@ Pendiente:
 - El arrastre del pit (HP-4) tiene el mismo patrón de doble cuenta en la velocidad lateral; no se toca (verificado a
   bordo, cambiaría las huellas).
 - Rojos que ya estaban en `4f8bf6f4`: GS-07 (correcciones de la vista: 2024 ≈ 27, 1988 250-430 por 32 carreras), bandas
-  de una sola bandera de `tactics.geometry.test.js` (`twoStage` 1,24) y `wake.shareNorm` (1,12).
+  de una sola bandera de `tactics.geometry.test.js` (`twoStage` 1,24) y `wake.shareNorm` (1,12), SIM-C2 GS-04 (solo
+  ≈ 13 % de los pases con DRS hechos antes del tablero en Shanghái, también en la base) y VIEW-09. Arreglado de paso:
+  SIM-4 (alongside/resolved sin start en las peleas a la par).
+- Nuevos tras la recalibración, cerca de su tope: abandonos por choque 0,68 de f1db (≥ 0,75; menos intentos de lejos,
+  menos toques: la palanca es la gravedad `h`, §4.6) y SIM-C2 "solo mueve donde ocurre el pase" 0,86 (≥ 0,9).
+- `orderWatch`: un coche que cede a un tercero en un triple empate puede quedar detrás del que va a su lado sin duelo
+  propio (2 de 32 carreras antes del arreglo del empate; en las semillas medidas, 0).
+- Suite completa no ejecutada (el usuario la dispensó el 08/12/2026); pasados raceGolden, tactics.*, lateral.smooth,
+  stepRace, duelGeometry, orderWatch, skills, esquemas y las huellas re-grabadas de HP-0.
 - Resto de OVT-3 (amago, cruce, presión, mojado, energía, radio).
 
 ## 11. Respuesta a las revisiones (05/12)
