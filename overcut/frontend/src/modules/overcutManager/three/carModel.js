@@ -36,6 +36,7 @@ import { bodyGeometry, carSpec, eraOf, markings } from "./carBody";
 import { flapEase } from "./aeroFlaps";
 import cameraData from "../data/balance/cameras.json";
 import TYRE_MARKINGS from "../data/balance/tyre-markings.json";
+import { sidewallUvs } from "./tyreSidewall";
 import { createWheelPivot, wheelFrameOf } from "./steeringRig";
 import { CANVAS as WHEEL_CANVAS, drawWheelDisplay, gearText, wheelLayoutFor } from "./wheelDisplay";
 
@@ -288,15 +289,90 @@ export const tyreMarkingOf = (compound, year = 2024) => {
 };
 
 /**
- * The sidewall: the supplier's name round the tyre twice and the compound's marking of its era (tyreMarkingOf).
- * `opaque` paints the tyre's rubber under it, for the GLB cars' rings that must hide the marking the model brings
- * drawn in (whatever compound its author gave it).
+ * The texts round the sidewall in `year` (tyre-markings.json sidewall.labels: "P ZERO" and "PIRELLI" from 2011, in the
+ * style of the Pirelli P Zero sidewall); without a row, the supplier's name twice (tyreSupplier).
+ */
+export const sidewallLabelsOf = (year) => {
+  const row = (TYRE_MARKINGS.sidewall.labels || []).find((entry) => year >= entry.from && year <= entry.to);
+  if (row) return row.texts;
+  const supplier = tyreSupplier(year);
+  return [supplier, supplier];
+};
+
+/**
+ * Draw the sidewall on a square 2D context of side `size` (three/tyreSidewall.js: radius 1 = the tread's edge, the rim
+ * at sidewall.rimShare): the coloured band (none when the era marks none) and the texts round the tyre, letters and
+ * band both in the marking's colours. Exported for tests.
+ */
+export const drawSidewall = (g, size, marking, texts, opaque) => {
+  const look = TYRE_MARKINGS.sidewall;
+  const half = size / 2;
+  if (opaque) {
+    g.fillStyle = TYRE_MARKINGS.rubber;
+    g.fillRect(0, 0, size, size);
+  }
+  g.save();
+  g.translate(half, half);
+  const letterPx = look.letters.height * half;
+  g.font = look.letters.font.replace("{px}", String(Math.round(letterPx)));
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  const radiusPx = look.letters.radius * half;
+  const gap = letterPx * look.letters.spacing;
+  const measure = (text) => (typeof g.measureText === "function" ? g.measureText(text).width : letterPx * 0.7 * text.length);
+  // Each text centred on its own angle (texts spread evenly, the first at the top), letter by letter along the arc.
+  const spans = texts.map((text, index) => {
+    const widths = text.split("").map((letter) => measure(letter) + gap);
+    const arc = widths.reduce((sum, w) => sum + w, 0) / radiusPx;
+    return { text, widths, arc, centre: (index / texts.length) * Math.PI * 2 };
+  });
+  if (marking.band) {
+    const bandPx = look.band.radius * half;
+    g.strokeStyle = marking.band;
+    g.lineWidth = look.band.width * half;
+    const gapRad = (look.band.gapDeg * Math.PI) / 180;
+    if (gapRad <= 0) {
+      g.beginPath();
+      g.arc(0, 0, bandPx, 0, Math.PI * 2);
+      g.stroke();
+    } else {
+      spans.forEach((span, index) => {
+        const next = spans[(index + 1) % spans.length];
+        const from = span.centre + span.arc / 2 + gapRad;
+        let to = next.centre - next.arc / 2 - gapRad;
+        if (to <= from) to += Math.PI * 2;
+        g.beginPath();
+        g.arc(0, 0, bandPx, from - Math.PI / 2, to - Math.PI / 2);
+        g.stroke();
+      });
+    }
+  }
+  g.fillStyle = marking.letters;
+  spans.forEach((span) => {
+    let angle = span.centre - span.arc / 2;
+    span.text.split("").forEach((letter, index) => {
+      const step = span.widths[index] / radiusPx;
+      g.save();
+      g.rotate(angle + step / 2);
+      g.fillText(letter, 0, -radiusPx);
+      g.restore();
+      angle += step;
+    });
+  });
+  g.restore();
+};
+
+/**
+ * The sidewall: the era's texts round the tyre and the compound's marking of its era (tyreMarkingOf), drawn by
+ * drawSidewall in the sidewall's own coordinates (three/tyreSidewall.js sidewallUvs). In the "letters" seasons the whole
+ * marking - texts and band - takes the compound's colour. `opaque` paints the tyre's rubber under it, for the GLB
+ * cars' marking surface that also hides whatever the model brings drawn in; it is drawn on both sides (the surface's
+ * winding depends on the measured profile).
  */
 const bandMaterial = (compound, year = 2024, opaque = false) => {
   const marking = tyreMarkingOf(compound, year);
-  const supplier = tyreSupplier(year);
-  const label = supplier === "PIRELLI" && year >= 2011 ? "P ZERO · PIRELLI" : supplier;
-  const key = `${label}|${marking.letters}|${marking.band || "-"}|${opaque ? "opaque" : "clear"}`;
+  const texts = sidewallLabelsOf(year);
+  const key = `${texts.join("/")}|${marking.letters}|${marking.band || "-"}|${opaque ? "opaque" : "clear"}`;
   if (bandMaterials.has(key)) return bandMaterials.get(key);
   let material;
   const canvas = typeof document === "undefined" ? null : document.createElement("canvas");
@@ -306,45 +382,21 @@ const bandMaterial = (compound, year = 2024, opaque = false) => {
   } catch (error) {
     g = null;
   }
-  if (!g) material = new THREE.MeshStandardMaterial({ color: marking.band || marking.letters, roughness: 0.6 });
+  if (!g) material = new THREE.MeshStandardMaterial({ color: opaque ? TYRE_MARKINGS.rubber : marking.band || marking.letters, roughness: 0.6 });
   else {
-    canvas.width = 512;
-    canvas.height = 512;
-    if (opaque) {
-      g.fillStyle = TYRE_MARKINGS.rubber;
-      g.fillRect(0, 0, 512, 512);
-    }
-    g.translate(256, 256);
-    // Ring geometry maps planar uvs over its outer square: radius 256 is the tyre's outer edge.
-    if (marking.band) {
-      g.strokeStyle = marking.band;
-      g.lineWidth = 9;
-      g.beginPath();
-      g.arc(0, 0, 228, 0, Math.PI * 2);
-      g.stroke();
-    }
-    g.fillStyle = marking.letters;
-    g.font = "900 34px Arial, sans-serif";
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    [0, Math.PI].forEach((offset) => {
-      const letters = label.split("");
-      const spread = Math.min(Math.PI * 0.85, letters.length * 0.105);
-      letters.forEach((letter, index) => {
-        const angle = offset - spread / 2 + (spread * (index + 0.5)) / letters.length - Math.PI / 2;
-        g.save();
-        g.rotate(angle + Math.PI / 2);
-        g.fillText(letter, 0, -196);
-        g.restore();
-      });
-    });
+    const size = TYRE_MARKINGS.sidewall.canvasPx;
+    canvas.width = size;
+    canvas.height = size;
+    drawSidewall(g, size, marking, texts, opaque);
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 4;
     material = opaque
-      ? new THREE.MeshStandardMaterial({ map: texture, roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -1 })
+      ? new THREE.MeshStandardMaterial({ map: texture, roughness: 0.85, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })
       : new THREE.MeshStandardMaterial({ map: texture, transparent: true, roughness: 0.7, depthWrite: false });
   }
   material.userData.shared = true;
+  material.userData.marking = { letters: marking.letters, band: marking.band, texts };
   bandMaterials.set(key, material);
   return material;
 };
@@ -487,7 +539,8 @@ const wheelGeometry = (t, spec) => {
     const ring = new THREE.RingGeometry(t.rim * 1.05, t.r * 0.985, 64);
     if (side < 0) ring.rotateY(Math.PI);
     ring.translate(0, 0, side * (t.w / 2 + 0.001));
-    return ring;
+    // The sidewall's own texture coordinates (three/tyreSidewall.js): the same canvas as the GLB cars' surface.
+    return sidewallUvs(ring, { axis: "z", up: "y", side, rimR: t.rim * 1.05, outerR: t.r * 0.985 });
   });
   // RF-SIM-03 (tyre-markings.json groove): the painted groove of the softer grooved tyre, shown only when marked.
   let groove = null;

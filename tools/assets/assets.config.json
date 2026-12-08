@@ -85,6 +85,20 @@
     },
     "review": {}
   },
+  "tyres": {
+    "$comment": "RF-SIM-03, RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-07 (blender/split_tyres.py, build_assets.py tyres): los neumáticos de cada coche GLB como mallas propias tyre_fl/fr/rl/rr de goma lisa (sin la marca que dibuja el modelo) y el perfil medido de sus flancos, por donde three/assets/assetCar.js pasa la marca del compuesto. data: el fichero generado que lee el juego. split: umbrales (metros en el marco del nodo de rueda: origen en el buje, eje en X). treadMinShare: la banda de rodadura empieza en esta parte del radio; treadAxialNormalMax/treadRadialNormalMin: normal de una cara de banda; minWidthM/maxWidthM: ancho de banda aceptado; axialMarginM: holgura en X del volumen del neumático sobre la banda (el flanco abombado); ringSectors: una pieza entera dentro del volumen con caras en al menos estos de 36 sectores es un flanco; rimScanStepM/rimDropM: la llanta es donde, bajando desde la banda a estos pasos, la cara exterior cae rimDropM bajo el abombado (o se acaba la goma); decalGapM: una pieza local (letras en relieve, calcas) a esta distancia de las caras del flanco va con él; bodyGapM: las caras de la carrocería enteras dentro del volumen que barre la rueda (con esta holgura en X) también son neumático; wholePieceShare: parte del área de una pieza que tiene que caer dentro del volumen; minRimShare/maxRimShare: llanta/radio aceptados al medir; rimShareByEra: llanta/radio de la época cuando no se puede medir (neumático soldado a la llanta; 13 pulgadas hasta 2021, 18 desde 2022); profileSamples: radios del perfil del flanco; minCoverage: parte de los 36 sectores angulares con flanco en la cara mejor cubierta; minFaces/maxFaces: caras de neumático por rueda; roughness: la goma lisa (su color es data/balance/tyre-markings.json rubber); maxLodBytes: un LOD comprimido que pase de esto no se publica (RNF-03). review.<id>: reject (motivo: queda fallback) o wheels.<wheel_xx>.rimShare; se aplican en la siguiente ejecución.",
+    "data": "overcut/frontend/src/modules/overcutManager/data/car-tyres.json",
+    "split": {
+      "treadMinShare": 0.9, "treadAxialNormalMax": 0.85, "treadRadialNormalMin": 0.5, "minWidthM": 0.12, "maxWidthM": 0.8,
+      "axialMarginM": 0.07, "ringSectors": 22, "rimScanStepM": 0.004, "rimDropM": 0.02, "decalGapM": 0.006, "bodyGapM": 0.01, "wholePieceShare": 0.95, "minRimShare": 0.4, "maxRimShare": 0.82,
+      "rimShareByEra": [{"from": 1950, "to": 2021, "share": 0.56}, {"from": 2022, "to": 2026, "share": 0.66}],
+      "profileSamples": 12, "minCoverage": 0.9, "minFaces": 24, "maxFaces": 120000, "roughness": 0.88,
+      "maxLodBytes": 8388608,
+      "status": "pending",
+      "source": "Valores iniciales de diseño (NV), revisados a ojo en los renders de <caché>/tyres/renders/"
+    },
+    "review": {}
+  },
   "cars": {
     "seasons": [
       1976,

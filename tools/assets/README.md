@@ -427,6 +427,45 @@ python tools/assets/build_assets.py flaps --only "^2026-" --renders
   `hinge` [y, z], `axis`, `volume` {xInner, yMin, zMin}, `frontVolume` {noseHalf, xInner}); se aplican en la siguiente
   ejecución. Subir de nuevo las releases de coches necesita el permiso del usuario.
 
+## Neumáticos propios y marca del compuesto (etapa `tyres`)
+
+`blender/split_tyres.py` separa el neumático de cada rueda de cada coche GLB en su propia malla `tyre_fl|fr|rl|rr` (hija
+del nodo de rueda: gira y gira la dirección con él) con un solo material de goma lisa sin textura (`tyre_rubber`, color
+`rubber` de `data/balance/tyre-markings.json`), así que ninguna marca dibujada por el autor del modelo (el "P ZERO"
+amarillo del Ferrari de 2012) sobrevive; y mide el perfil de los flancos, por donde la vista pasa la marca del compuesto
+que cambia de color entera con el neumático montado (RF-SIM-03, RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-07).
+
+```bash
+export OVERCUT_ASSETS_CACHE=C:/Users/hugoe/Documents/Proyectos/OverCut/tools/assets/.cache    # desde un worktree
+export OVERCUT_ASSETS_PUBLIC=C:/Users/hugoe/Documents/Proyectos/OverCut/tools/assets/.cache/tyres/stage-public   # opcional
+python tools/assets/build_assets.py tyres --dry --jobs 4        # solo mide: data/car-tyres.json con estado y perfil
+python tools/assets/build_assets.py tyres --renders --jobs 4    # separa, renders de revisión, LOD y hero en public/
+python tools/assets/build_assets.py tyres --only "^2012-" --renders
+```
+
+- **Geométrico** (muchos modelos comparten material o atlas entre neumático, llanta y suspensión; los de 2023 llevan un
+  solo material): en el marco del nodo de rueda (eje X), la banda de rodadura (caras a radio cercano al del neumático
+  con la normal radial, de cualquier orientación) da el ancho y el centro; las piezas sueltas con banda (cortadas al
+  volumen del neumático) y las que tienen forma de anillo y caben en él son goma; la llanta es donde la cara exterior
+  de esas piezas cae `rimDropM` bajo el abombado (cara o tapacubos hundido) o se acaban (pieza solo de goma); las calcas
+  y letras en relieve sobre el flanco van con él. Las caras de goma que `normalize_car.py` dejó en la carrocería (la
+  banda del Renault de 2005, que no giraba) también pasan al neumático: todo lo que está dentro del volumen que barre
+  la rueda es neumático.
+- **Perfil**: en `profileSamples` radios de la llanta a la banda, el desplazamiento axial máximo de la goma en cada cara;
+  la vista lo recorre con una superficie de revolución (`three/tyreSidewall.js`) a `sidewall.offsetM` de la goma.
+- **Aceptación**: flanco en al menos `minCoverage` de los 36 sectores y caras en [`minFaces`, `maxFaces`]; motivos
+  `tread`, `width`, `coverage`, `faces`, `wheels` (ruedas fijas), `licence-ND` (no se toca el GLB), `review`, `size`.
+- **Salidas** en `.cache/tyres/`: `<id>.lod<k>.tyres.glb` (desde el LOD0 de `lod_source`: alerones y volante separados
+  si lo están; LOD1/2 diezmados como `normalize_car.py`), `<id>.tyres.json`, `renders/<id>.tyres.png` (la rueda
+  delantera izquierda con el resultado, la misma con el neumático en rojo y un corte cenital de la trasera izquierda con
+  el perfil en verde) y `public/<temporada>/` (LOD con Meshopt + KTX2 y hero, solo si caben en `maxLodBytes`, RNF-03),
+  que se copian a `<public>/cars/<temporada>/` (`OVERCUT_ASSETS_PUBLIC` para dejarlos aparte). Escribe
+  `data/car-tyres.json` y pone al día las entradas de esos coches en `manager-assets.json` (bytes, sha256, triángulos,
+  `modified` y el `hash` del manifiesto, que versiona la caché del navegador, RNF-04).
+- **`lod_source`**: `.tyres.glb` > `.aero.glb` > `.steer.glb` > plano. Tras rehacer `steering` o `flaps` hay que volver a
+  pasar `tyres` (su *digest* cambia y el coche se separa de nuevo).
+- **Revisión humana** de los renders: `assets.config.json tyres.review.<id>` (`reject`, `wheels.<wheel_xx>.rimShare`).
+
 ## Motores grabados (`engine_sounds.py`)
 
 ```bash
