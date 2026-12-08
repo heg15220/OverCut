@@ -87,10 +87,12 @@ describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and
   // Re-recorded again on 07/12/2026 after merging wp/pit-lane-real (pit lane in the engine) with wp/circuits-real (downforce per circuit).
   // 2012 re-recorded on 07/12/2026 (wp/pit-working-lane): Albert Park's reviewed pit lane follows the mesh's access road
   // from the inside of T16 and keeps off the exit wall (data/splines.json melbourne-1.pit, a deliberate engine change).
+  // All three re-recorded on 08/12/2026 after OVERTAKE-AI OVT-3 (wp/ovt3-fights: the dive on the road, the smooth lateral
+  // movement and their recalibration of classes.cellFactor), deliberate engine changes.
   const RECORDED = {
-    2024: "17cbe661527bce7306d5ac948dfd4ef07451af3b75d2a3ac3c926cceeb32ee09",
-    2012: "f0ca7a2f040f37fbfab83c8f2b65ced27baebb2d4f132d511439e83fa97d86f3",
-    2026: "6a01825e945065729e4bfca70559084d88ee91c7caf96898dd7362333cdabb7a",
+    2024: "3f5ec433f8ffb90fe533012d99adcecd96e4dfee1f7636641cb32e4fbacd5eb4",
+    2012: "eb5b3768fc9b102ff144e4844d0fe6ffe4e258ca4da6892ebe6f4c21cd09c92c",
+    2026: "b2b453d0c20aaee6815f2f67909a8cf69d46d81d0934903b5dfb133bdc46b602",
   };
   // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).
   [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {
