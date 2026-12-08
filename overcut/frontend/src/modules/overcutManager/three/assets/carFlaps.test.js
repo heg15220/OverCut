@@ -12,6 +12,7 @@
  */
 
 import fs from "fs";
+import CAR_TYRES from "../../data/car-tyres.json";
 import path from "path";
 import Ajv from "ajv";
 import schema from "../../engine/packs/schema/car-flaps.schema.json";
@@ -100,7 +101,9 @@ describe("HP-3 · data/car-flaps.json (RNF-07)", () => {
   it("marks every split car modified (RF-3D-06) and the showroom shows it next to author and licence", () => {
     rows().forEach(([id, row]) => {
       const car = manifest.cars.find((entry) => carFlapsIdOf(entry) === id) || { season: Number(id.slice(0, 4)), teamRef: id.slice(5) };
-      expect([id, modifiedOf(car)]).toEqual([id, row.status === "split"]);
+      // A GLB is also modified by the tyre split (data/car-tyres.json, stage `tyres`, 08/12/2026).
+      const tyres = CAR_TYRES.cars[id];
+      expect([id, modifiedOf(car)]).toEqual([id, row.status === "split" || Boolean(tyres && tyres.status === "split")]);
     });
     expect(modifiedOf({ season: 1988, teamRef: "mclaren" })).toBe(false);
     expect(modifiedOf({ season: 1988, teamRef: "mclaren", modified: true })).toBe(true);

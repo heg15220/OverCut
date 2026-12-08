@@ -12,7 +12,7 @@ import Ajv from "ajv";
 import data from "../../data/car-tyres.json";
 import schema from "../../engine/packs/schema/car-tyres.schema.json";
 import manifest from "../../data/manager-assets.json";
-import { carTyresOf, tyreProfileOf } from "./carTyres";
+import { carTyresOf, cleanProfile, tyreProfileOf } from "./carTyres";
 import { levelFrom } from "./assetCar";
 
 const WHEELS = ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"];
@@ -40,7 +40,8 @@ describe("car-tyres.json (RF-SIM-03, RNF-07)", () => {
       .forEach(([id, row]) => {
         WHEELS.forEach((name) => {
           const wheel = row.wheels[name];
-          const rows = wheel.profile;
+          // As the view uses it: the dips of a sparse radius band filled (cleanProfile).
+          const rows = cleanProfile(wheel.profile);
           expect(rows[0][0]).toBeCloseTo(wheel.rimM, 2);
           expect(rows[rows.length - 1][0]).toBeCloseTo(wheel.radiusM, 2);
           expect(wheel.rimM / wheel.radiusM).toBeGreaterThan(0.4);
@@ -75,5 +76,18 @@ describe("car-tyres.json (RF-SIM-03, RNF-07)", () => {
     const bands = level.userData.compoundBands.filter((band) => !band.userData.groove);
     expect(bands).toHaveLength(8);
     expect(bands.every((band) => band.userData.profileSource === "pipeline")).toBe(true);
+  });
+});
+
+describe("cleanProfile (08/12/2026)", () => {
+  it("fills a dip of one or two samples between higher bulges and leaves the fall-off to the tread alone", () => {
+    const rows = [[0.2, 0.2, 0.2], [0.21, 0.2, 0.05], [0.22, 0.007, 0.04], [0.23, 0.19, 0.19], [0.24, 0.15, 0.15], [0.25, 0.1, 0.1]];
+    const out = cleanProfile(rows);
+    expect(out[2][1]).toBeCloseTo(0.19, 6);
+    expect(out[1][2]).toBeCloseTo(0.19, 6);
+    expect(out[2][2]).toBeCloseTo(0.19, 6);
+    expect(out[4][1]).toBe(0.15);
+    expect(out[5][1]).toBe(0.1);
+    expect(rows[2][1]).toBe(0.007);
   });
 });
