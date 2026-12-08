@@ -178,7 +178,7 @@ describe("FLAG-HUD · zone and component", () => {
   });
 
   it("static with prefers-reduced-motion, and only transform and opacity animate (RNF-02)", () => {
-    const css = source("styles/flagBanner.css");
+    const css = source("styles/flagBanner.css").replace(/\r\n/g, "\n");
     expect(css).toMatch(/prefers-reduced-motion: reduce/);
     const frames = css.match(/@keyframes[\s\S]*?\n}\n/g) || [];
     expect(frames.length).toBeGreaterThan(0);
