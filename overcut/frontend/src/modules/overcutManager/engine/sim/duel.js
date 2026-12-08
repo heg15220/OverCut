@@ -1544,10 +1544,14 @@ const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPredRaw, side = zone
   const ovAch = Number.isFinite(floor) ? Math.max(exec.ovAch, floor) : exec.ovAch;
   const L = sim.side.spec.carLength;
   const lateM = lateMetresFor(ovAch, sim.gapM[i], L, T);
-  const success = u < pPrime || (Number.isFinite(floor) && floor >= claimOverlap);
+  // The execution is the draw's, whatever overlap the car already has (§4.3: a draw never imposes a pass, and the overlap
+  // never imposes the draw either: before 08/12/2026 a dive with the nose already at claimOverlap was won outright and
+  // at Monza 2022 every car out of the tow passed, 2,4 times the passes of the step race before OVT-1). What the car
+  // already has is kept (ovAch ≥ floor); who owns the corner is the apex's (claimOwner).
+  const success = u < pPrime;
   // A lock only where the move was going to be made: a held attempt brakes where it always did.
   const lock = success && lateM > lockMetresOf(skillZ(state.cars[i], "braking"), block, zone.brakeM || 0, zone.brakeDrop ?? Infinity, T);
-  return { p, pPrime, ovAch, lateM, lock, success, cls, block, outsideLengths, dPace, lineChance, scale: lineChance > 0 ? Math.max(1, p / lineChance) : 1 };
+  return { p, pPrime, ovAch, lateM, lock, success, cls, block, outsideLengths, dPace, lineChance, u, scale: lineChance > 0 ? Math.max(1, p / lineChance) : 1 };
 };
 
 /**
@@ -1625,6 +1629,8 @@ const registerClaim = (sim, a, b, z, side, two, logged) => {
   tac.ckLock[a] = two.lock ? 1 : 0;
   tac.ckLateM[a] = two.lateM;
   tac.ckChance[a] = two.lineChance;
+  // The attempt's execution quantile: a dive at the same braking executes it again with this same draw (upgradeDive).
+  tac.ckU[a] = two.u;
   tac.ckLook[a] = 0;
   tac.ckEntry[a] = logged;
 };
@@ -1967,7 +1973,9 @@ export const upgradeDive = (state, i, b, z, ovNow) => {
   const L = sim.side.spec.carLength;
   const lateM = lateBrakeMetresOf(attacker, state.cars[b], attacker.overtakeRisk === "high" ? 1 : 0);
   const side = tac.ckSide[i] || zone.sign || 1;
-  const u = sim.streams.tactics.next();
+  // The same execution as the held attempt (its draw, §4.8: move, do not add), judged again on the geometry it has now:
+  // a second independent draw was a second chance at every held attempt.
+  const u = tac.ckU[i];
   const two = twoStageOf(state, i, b, zone, tac.ckChance[i], u, ovNow + lateM / L, side, ovNow);
   const entry = { ...tac.ckEntry[i], dive: "upgrade", ovDive: r3(ovNow), pPrime: r3(two.pPrime), ovAch: r3(two.ovAch), lateM: round(two.lateM), lock: two.lock };
   if (!two.success) {

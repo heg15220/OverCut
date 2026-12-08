@@ -122,6 +122,8 @@ export const tacticsSetup = (n, dt, spec = tacticsSpec()) => {
     ckLateM: new Float64Array(n),
     // The attempt's base chance (lineChance), for a dive that executes a held attempt again (diveStep).
     ckChance: new Float64Array(n),
+    // Its execution quantile u (the duel stream's draw), for the same dive (diveStep → duel.js upgradeDive).
+    ckU: new Float64Array(n),
     ckEntry: new Array(n).fill(null),
     contactH: new Float64Array(n).fill(1),
     // OVT-1 (§5.6): SIDE_BY_SIDE, on the attacker's index: the other car, apexes so far, the last corner, the exit to
