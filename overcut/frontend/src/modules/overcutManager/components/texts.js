@@ -586,6 +586,12 @@ export const radioText = (career, message, names) => {
       return t(`${who}: «No me quedan neumáticos».`, `${who}: "I've got no tyres left."`);
     case "sc-window":
       return t(`Ingeniero: «Coche de seguridad. Si paramos ahora, la parada sale casi gratis».`, `Engineer: "Safety car. If we stop now it's almost a free stop."`);
+    case "sc-box":
+      return message.virtual
+        ? t(`Ingeniero a ${who}: «VSC. Box ahora, ${COMPOUND[message.compound]()}: ganamos ${message.gain.toFixed(1)} s en lo que queda».`, `Engineer to ${who}: "VSC. Box now, ${COMPOUND[message.compound]()}: we gain ${message.gain.toFixed(1)}s over the rest of the race."`)
+        : t(`Ingeniero a ${who}: «Coche de seguridad. Box ahora, ${COMPOUND[message.compound]()}: ganamos ${message.gain.toFixed(1)} s en lo que queda».`, `Engineer to ${who}: "Safety car. Box now, ${COMPOUND[message.compound]()}: we gain ${message.gain.toFixed(1)}s over the rest of the race."`);
+    case "sc-stay":
+      return t(`Ingeniero a ${who}: «${message.virtual ? "VSC" : "Coche de seguridad"}. Nos quedamos fuera: parar ahora costaría ${message.gain.toFixed(1)} s».`, `Engineer to ${who}: "${message.virtual ? "VSC" : "Safety car"}. We stay out: stopping now would cost ${message.gain.toFixed(1)}s."`);
     case "box-plan":
       return t(`Ingeniero a ${who}: «Box la próxima vuelta, ${COMPOUND[message.compound]()}».`, `Engineer to ${who}: "Box next lap, ${COMPOUND[message.compound]()}."`);
     case "hot":

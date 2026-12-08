@@ -235,7 +235,7 @@ describe("SIM-C5 / GS-09 · strategy under the safety car and at the flag (RF-SI
   it("race-strategy.json passes its schema and cites a status for every value it cannot source", () => {
     const validate = new Ajv({ allErrors: true, strict: true }).compile(strategySchema);
     expect(validate(SC_BALANCE)).toBe(true);
-    ["takeStatus", "chanceStatus", "earlyLapStatus", "virtualStatus"].forEach((key) => expect(SC_BALANCE.scStop[key]).toBeTruthy());
+    ["takeStatus", "chanceStatus", "minGainStatus", "virtualStatus"].forEach((key) => expect(SC_BALANCE.scStop[key]).toBeTruthy());
   });
 
   it("fuelSpendMixOf: lean when short, standard outside the window, the mix closest to the reserve inside it", () => {

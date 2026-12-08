@@ -2635,6 +2635,100 @@ const SC_STOP = strategyBalance.scStop;
  * the set fitted must reach the next stop or the flag. One draw per neutralisation and car (the
  * strategist's quality), on the race's stream. Returns the stop, or null. Both modes (SRS 4.2).
  */
+/**
+ * RF-SIM-13 (petición del usuario del 08/12/2026: re-planificar en carrera, p. ej. parada prevista en la vuelta 12 y SC
+ * en la 8: ¿compensa parar ya con la degradación propia?): the cheapest way to run the rest of the race from car `car`
+ * as it is now, with the strategist's own costs (stintCoster: the tyre's pace, wear, cliff and life cap) and
+ * `wearFactor` the car's (stintWearOf). Two answers: `stay` - the set on the car runs on (from its wear, car.tyreWear)
+ * and the later stops cost the green loss; `now` - a fresh set fitted now (the stop itself not counted: the caller adds
+ * the loss it pays now, lossSc/lossVsc) and the later stops at the green loss. Each `{ cost, stops (absolute laps, after
+ * this one), compounds (one per stint to the flag) }`; the two-compound rule still owed is kept. Pure; null on a wet tyre,
+ * in a refuelling era or where tyres are not changed.
+ */
+export const replanFrom = (state, car, { lap = state.lap, rules = stateRules(state) } = {}) => {
+  const remaining = state.laps - lap;
+  if (remaining < 2 || rules.refuelling || !rules.tyres.changesInRace || isWetTyre(car.compound)) return null;
+  const wf = stintWearOf(state, car);
+  const green = pitLaneLoss(state) + stationaryTime({ era: rules, crew: car.crew });
+  const options = rules.tyres.compounds;
+  const minLen = BALANCE.strategy.minStintLaps;
+  const maxLeft = Math.max(0, Math.min(3, rules.strategy.maxStops - (car.stint ?? 0)));
+  const used = new Set([...(car.compoundsUsed || []), car.compound]);
+  const owed = rules.tyres.mandatoryDryCompounds >= 2 && used.size < 2;
+  // The pace of a set run `len` laps from wear `age0` (life units), as stintCoster charges it.
+  const tyre = (compound, len, age0) => {
+    const spec = tyreSpec(compound, rules);
+    let cost = spec.offset * len + spec.wear * (age0 * len + (wf * len * (len - 1)) / 2);
+    for (let k = 0; k < len; k += 1) {
+      const age = age0 + k * wf;
+      if (age > spec.life) cost += (age - spec.life) * BALANCE.tyres.cliffPerLap;
+    }
+    const over = age0 + (len - 1) * wf - spec.life * BALANCE.strategy.maxLifeShare;
+    if (over > 0) cost += over * BALANCE.strategy.overLifePenalty;
+    return cost;
+  };
+  const best = (first, firstAge, firstMin) => {
+    let out = null;
+    for (let stops = 0; stops <= maxLeft; stops += 1) {
+      // Every sequence of compounds for the stints after the first.
+      let tails = [[]];
+      for (let k = 0; k < stops; k += 1) tails = tails.flatMap((tail) => options.map((c) => [...tail, c]));
+      tails.forEach((tail) => {
+        const seq = [first, ...tail];
+        if (owed && new Set([...used, ...seq]).size < 2) return;
+        // Stint lengths by dynamic programming (the first from its own minimum).
+        const n = seq.length;
+        const bestAt = Array.from({ length: n }, () => new Float64Array(remaining + 1).fill(Infinity));
+        const from = Array.from({ length: n }, () => new Int32Array(remaining + 1));
+        for (let L = firstMin; L <= remaining; L += 1) {
+          bestAt[0][L] = tyre(seq[0], L, firstAge);
+          from[0][L] = L;
+        }
+        for (let k = 1; k < n; k += 1) {
+          for (let L = firstMin + k * minLen; L <= remaining; L += 1) {
+            for (let l = minLen; l <= L - firstMin - (k - 1) * minLen; l += 1) {
+              const c = bestAt[k - 1][L - l] + tyre(seq[k], l, 0);
+              if (c < bestAt[k][L]) {
+                bestAt[k][L] = c;
+                from[k][L] = l;
+              }
+            }
+          }
+        }
+        const total = bestAt[n - 1][remaining] + stops * green;
+        if (!Number.isFinite(total) || (out && total >= out.cost)) return;
+        const lengths = [];
+        let L = remaining;
+        for (let k = n - 1; k >= 0; k -= 1) {
+          lengths.unshift(from[k][L]);
+          L -= from[k][L];
+        }
+        const at = [];
+        let lapAt = lap;
+        for (let k = 0; k < n - 1; k += 1) {
+          lapAt += lengths[k];
+          at.push(lapAt);
+        }
+        out = { cost: total, stops: at, compounds: seq };
+      });
+    }
+    return out;
+  };
+  const stay = best(car.compound, car.tyreWear ?? 0, 1);
+  let now = null;
+  options.forEach((c) => {
+    const option = best(c, 0, minLen);
+    if (option && (!now || option.cost < now.cost)) now = option;
+  });
+  return stay && now ? { stay, now, green } : null;
+};
+
+/**
+ * A cheap stop under the SC/VSC (SIM-C5 / GS-09), decided by re-planning the rest of the race (replanFrom, 08/12/2026):
+ * stop now if running the race from a fresh set, paying this stop at the neutralised loss (previewPit lossSc/lossVsc),
+ * beats running on by more than scStop.minGainSec - whatever lap the plan had the stop on. Before, only a planned stop
+ * within windowLaps was brought forward, at earlyLapCostSec a lap, and the rest of the race was not looked at.
+ */
 export const scStopCall = (state, car, stream, { lap = state.lap, remaining = state.laps - lap, rules = stateRules(state) } = {}) => {
   const sc = state.safetyCar;
   if (!sc || (sc.virtual && !SC_STOP.virtual)) return null;
@@ -2643,28 +2737,31 @@ export const scStopCall = (state, car, stream, { lap = state.lap, remaining = st
   memo.seen = lap;
   car.scSpell = memo;
   if (memo.decided) return null;
-  // A set fitted a few laps ago is not given up for the plan's next stop (race-strategy.json minTyreAge).
-  if ((car.tyreAge ?? Infinity) < SC_STOP.minTyreAge) return null;
-  const soon = car.plan.stops.find((stop) => stop > lap && stop - lap <= SC_STOP.windowLaps);
-  if (soon === undefined) return null;
-  const preview = previewPit(state, car.id, { lap, sc: true });
-  const now = preview ? (sc.virtual ? preview.lossVsc : preview.lossSc) : null;
-  const gain = preview && Number.isFinite(preview.lossGreen) && Number.isFinite(now) ? preview.lossGreen - now : pitLaneLoss(state) - pitLaneLoss(state, sc);
-  if (!(gain > (soon - lap) * SC_STOP.earlyLapCostSec)) return null;
-  // The set fitted runs to the stop after the one brought forward, or to the flag.
-  const later = car.plan.stops.find((stop) => stop > soon);
-  const stint = (later ?? state.laps) - lap;
-  const wear = stintWearOf(state, car);
-  let compound = nextPlannedCompound(car, rules);
-  if (tyreSpec(compound, rules).life < stint * 0.85 * wear) {
-    compound = dryCompoundFor(stint, rules, wear);
-    if (later === undefined && tyreSpec(compound, rules).life < stint * 0.9 * wear) return null;
-  }
+  // A set fitted a few laps ago is not given up (race-strategy.json minTyreAge).
+  if ((car.tyreAge ?? Infinity) < SC_STOP.minTyreAge || remaining < 2) return null;
+  const call = scStopGain(state, car, { lap, rules });
+  if (!call || !(call.gain > SC_STOP.minGainSec)) return null;
   memo.decided = true;
   const chance = clamp(SC_STOP.takeChance + (((car.strategist ?? 50) - 50) / 100) * SC_STOP.strategistSlope, SC_STOP.minChance, SC_STOP.maxChance);
   if (!stream.chance(chance)) return null;
-  car.plan = { ...car.plan, stops: car.plan.stops.filter((stop) => stop !== soon) };
-  return { compound, planned: true, fuel: 0 };
+  // The new plan from here: the stops already made, then the re-planned ones; the sets from the next stint on.
+  const done = car.plan.stops.filter((stop) => stop < lap);
+  const kept = car.plan.compounds.slice(0, (car.stint ?? 0) + 1);
+  car.plan = { ...car.plan, stops: [...done, ...call.plan.stops], compounds: [...kept, ...call.plan.compounds] };
+  return { compound: call.plan.compounds[0], planned: true, fuel: 0 };
+};
+
+/** What stopping now under the neutralisation gains over running on (s), and the plan it gives (replanFrom). Pure. */
+export const scStopGain = (state, car, { lap = state.lap, rules = stateRules(state) } = {}) => {
+  const sc = state.safetyCar;
+  if (!sc) return null;
+  const plans = replanFrom(state, car, { lap, rules });
+  if (!plans) return null;
+  const preview = previewPit(state, car.id, { lap, sc: true });
+  const loss = preview ? (sc.virtual ? preview.lossVsc : preview.lossSc) : null;
+  // previewPit's losses already hold the stationary time (its stopMedian); the fallback adds it.
+  const paid = Number.isFinite(loss) ? loss : pitLaneLoss(state, sc) + stationaryTime({ era: rules, crew: car.crew });
+  return { gain: plans.stay.cost - (plans.now.cost + paid), plan: plans.now, stay: plans.stay, paid };
 };
 
 export const pitDecision = (state, car, wetness, stream, { lap = state.lap, order } = {}) => {
@@ -2773,6 +2870,41 @@ export const pitDecision = (state, car, wetness, stream, { lap = state.lap, orde
  *
  * The better the strategist, the more often the call is seen and made.
  */
+const PIT_CALLS = strategyBalance.pitCalls;
+
+/** A set's pace (s over the race's base) at wear `age` in life units, as the strategist charges it (planCost). Pure. */
+export const setPaceOf = (compound, age, rules) => {
+  const spec = tyreSpec(compound, rules);
+  let t = spec.offset + spec.wear * age;
+  if (age > spec.life) t += (age - spec.life) * BALANCE.tyres.cliffPerLap;
+  return t;
+};
+
+/**
+ * RF-SIM-13 (08/12/2026): what stopping now gains on `rival` (the car ahead, still out for `laps` more laps): each lap
+ * the fresh set runs against its worn one, less the out-lap (pitCalls.outLapLossSec). Positive is time gained.
+ */
+export const undercutGainOf = (state, car, rival, { rules = stateRules(state), laps = PIT_CALLS.undercutLookLaps } = {}) => {
+  const fresh = nextPlannedCompound(car, rules);
+  const wf = stintWearOf(state, car);
+  const wfR = stintWearOf(state, rival);
+  let gain = -PIT_CALLS.outLapLossSec;
+  for (let k = 0; k < laps; k += 1) gain += setPaceOf(rival.compound, (rival.tyreWear ?? 0) + k * wfR, rules) - setPaceOf(fresh, k * wf, rules);
+  return gain;
+};
+
+/**
+ * RF-SIM-13 (08/12/2026): what staying out `laps` more gains on `rival`, which has just fitted a fresh set: its out-lap,
+ * plus what our set does against its new one over those laps (negative where theirs is quicker).
+ */
+export const overcutGainOf = (state, car, rival, { rules = stateRules(state), laps = PIT_CALLS.overcutLaps } = {}) => {
+  const wf = stintWearOf(state, car);
+  const wfR = stintWearOf(state, rival);
+  let gain = PIT_CALLS.outLapLossSec;
+  for (let k = 0; k < laps; k += 1) gain += setPaceOf(rival.compound, (rival.tyreWear ?? 0) + k * wfR, rules) - setPaceOf(car.compound, (car.tyreWear ?? 0) + k * wf, rules);
+  return gain;
+};
+
 export const strategyCall = (state, car, stream, { lap = state.lap, order: given } = {}) => {
   const remaining = state.laps - lap;
   const rules = stateRules(state);
@@ -2787,7 +2919,7 @@ export const strategyCall = (state, car, stream, { lap = state.lap, order: given
   const lane = pitLaneLoss(state) + stationaryTime({ era: rules, crew: car.crew });
 
   // Overcut: the car ahead has just stopped, we are in clean air on good tyres.
-  if (nextStop === lap && ahead && ahead.lastPitLap >= lap - 1 && life < 0.68 && remaining > 8 && sees(0.6)) {
+  if (nextStop === lap && ahead && ahead.lastPitLap >= lap - 1 && remaining > 8 && !isWetTyre(ahead.compound) && overcutGainOf(state, car, ahead, { rules }) > PIT_CALLS.overcutMarginSec && sees(PIT_CALLS.overcutSeeChance)) {
     car.plan = { ...car.plan, stops: car.plan.stops.map((stop) => (stop === lap ? lap + 2 : stop)) };
     pushEvent(state, { type: "call", carId: car.id, call: "overcut" }, lap);
     return null;
@@ -2809,7 +2941,11 @@ export const strategyCall = (state, car, stream, { lap = state.lap, order: given
     return { compound: nextPlannedCompound(car, rules), planned: true, fuel: 0, call: "cover" };
   }
   // Undercut: within reach of the car ahead and due anyway.
-  if (ahead && car.gapAhead !== null && car.gapAhead < 1.6 && due >= 1 && due <= 3 && life > 0.55 && ahead.lastPitLap < lap - 3 && ahead.plan?.stops.some((stop) => stop > lap) && sees(0.16)) {
+  // RF-SIM-13 (08/12/2026): the fresh set against the car ahead's worn one for the laps it stays out (its plan, at most
+  // undercutLookLaps), less the out-lap, must beat the gap - not a fixed gap and tyre life.
+  const aheadNext = ahead && ahead.plan ? ahead.plan.stops.find((stop) => stop > lap) : undefined;
+  if (ahead && car.gapAhead !== null && due >= 1 && due <= 3 && ahead.lastPitLap < lap - 3 && aheadNext !== undefined && !isWetTyre(ahead.compound)
+    && undercutGainOf(state, car, ahead, { rules, laps: Math.max(1, Math.min(PIT_CALLS.undercutLookLaps, aheadNext - lap)) }) > car.gapAhead + PIT_CALLS.undercutMarginSec && sees(PIT_CALLS.undercutSeeChance)) {
     car.plan = { ...car.plan, stops: car.plan.stops.filter((stop) => stop !== nextStop) };
     return { compound: nextPlannedCompound(car, rules), planned: true, fuel: 0, call: "undercut" };
   }
@@ -2996,8 +3132,12 @@ export const radioFor = (state, car, wetness, lap = state.lap) => {
   // A battery to run flat is a hybrid's (the KERS budget comes back every lap).
   if (rules.energy.ers && car.battery !== null && car.battery < 10 && (car.ersMode === "deploy" || car.ersMode === "overtake")) pushRadio(state, car, "battery", {}, lap);
   if (car.issue) pushRadio(state, car, "issue", { loss: car.issue }, lap);
-  if (state.safetyCar && !state.safetyCar.virtual && car.plan.stops.some((stop) => stop > lap && stop - lap <= 10)) {
-    pushRadio(state, car, "sc-window", {}, lap);
+  // RF-SIM-13 (08/12/2026): under the SC or the VSC the engineer re-plans the race from here (scStopGain) and says what
+  // a stop now is worth and on which set - the player's own call (the stops are the player's).
+  if (state.safetyCar && !isWetTyre(car.compound) && remaining > 2) {
+    const call = scStopGain(state, car, { lap, rules });
+    if (call && call.gain > SC_STOP.minGainSec) pushRadio(state, car, "sc-box", { gain: Math.round(call.gain * 10) / 10, compound: call.plan.compounds[0], virtual: Boolean(state.safetyCar.virtual) }, lap);
+    else if (call) pushRadio(state, car, "sc-stay", { gain: Math.round(-call.gain * 10) / 10, virtual: Boolean(state.safetyCar.virtual) }, lap);
   }
   const zones = state.track?.drs ?? 0;
   if (drsOpen(rules, { lap: lap + 1, wetness, zones, restartLap: state.restartLap || 0, gapAhead: car.gapAhead, wetTrack: wetDrsClosed(state, lap + 1) })) pushRadio(state, car, "drs", {}, lap);
