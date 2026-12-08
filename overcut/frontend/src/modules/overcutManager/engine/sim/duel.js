@@ -949,6 +949,7 @@ export const startPass = (state, a, b, sign, extra = {}) => {
   const { duel } = sim.balance;
   const lateral = LATERAL;
   const style = styleOf(sim.balance, state.cars[b]);
+  const keepB = busyAttacking(sim, b, a);
   // SIM-4: a car caught while it was itself attacking someone - that fight is over.
   closeLive(sim, a);
   closeLive(sim, b);
@@ -967,12 +968,12 @@ export const startPass = (state, a, b, sign, extra = {}) => {
     sim.duelMult[b] = 0;
   }
   sim.latTarget[a] = sign * lateral.attackMetres;
-  sim.latTarget[b] = -sign * lateral.attackMetres * 0.4;
+  if (!keepB) sim.latTarget[b] = -sign * lateral.attackMetres * 0.4;
   sim.switchTarget[a] = -1;
   // SIM-C3 (GS-05): the car passed holds off the one that passed it (duel.rePass).
   passedBy(state, b, a);
   sim.latState[a] = extra.alongside ? LANE.ALONGSIDE : sign === (extra.inside ?? sign) ? LANE.ATTACK_IN : LANE.ATTACK_OUT;
-  sim.latState[b] = extra.alongside ? LANE.ALONGSIDE : LANE.DEFEND;
+  if (!keepB) sim.latState[b] = extra.alongside ? LANE.ALONGSIDE : LANE.DEFEND;
   // SIM-4: a move fought for (not a team order) is a live duel until the road settles it.
   if (sim.duelLive) sim.duelLive[a] = extra.duel ? 1 : 0;
   // The corner the move is made at (also for a team order), for the log of a pass left unfinished.
@@ -1040,6 +1041,7 @@ export const passTellStep = (state) => {
 const holdCorner = (state, a, b, zone, side, covered, alongside, style) => {
   const sim = state._sim;
   const d = sim.balance.duel;
+  const keepB = busyAttacking(sim, b, a);
   sim.duelRole[a] = ROLE.LOST;
   sim.duelRole[b] = ROLE.HELD;
   sim.duelOther[a] = b;
@@ -1050,10 +1052,19 @@ const holdCorner = (state, a, b, zone, side, covered, alongside, style) => {
   sim.duelUntil[b] = sim.clock + d.passMaxSeconds * 0.5;
   sim.latTarget[a] = side * LATERAL.attackMetres;
   // The defender's single move: to the inside if it covered, else it holds its line (FIA ISC App. L ch. IV 2b).
-  sim.latTarget[b] = covered ? zone.sign * LATERAL.blockMetres : alongside ? -side * sim.side.spec.carWidth * 0.5 : 0;
   sim.latState[a] = alongside ? LANE.ALONGSIDE : side === zone.sign ? LANE.ATTACK_IN : LANE.ATTACK_OUT;
+  // OVERTAKE-AI §5.4.3: a defender already going for the car ahead keeps the line of that move (no swerve back the other
+  // way half a second later).
+  if (keepB) return;
+  sim.latTarget[b] = covered ? zone.sign * LATERAL.blockMetres : alongside ? -side * sim.side.spec.carWidth * 0.5 : 0;
   sim.latState[b] = alongside ? LANE.ALONGSIDE : LANE.DEFEND;
 };
+
+/**
+ * OVERTAKE-AI §5.4.3 (08/12/2026; flag smoothLateral): is `b` in a move of its own on another car than `a` (an attempt of
+ * its own still running: passing it, or a held attempt it is still driving to its overlap)? Its line is that move's.
+ */
+const busyAttacking = (sim, b, a) => Boolean(sim.side && sim.side.smooth) && sim.duelOther[b] >= 0 && sim.duelOther[b] !== a && (sim.duelRole[b] === ROLE.PASSING || sim.duelRole[b] === ROLE.LOST);
 
 /**
  * SIM-4: a live duel ends - queue its "resolved" event (told by duelWatch at the end of the step, where the
@@ -1187,31 +1198,44 @@ const crowdOf = (sim, i, ahead, third) => {
  * point of a DRS straight instead (stepRace checkpoints): the same guards, chance and draws; a pass won is driven on
  * the straight, any other outcome is left for the attack point (straightAtAttack). True if an attempt was made.
  */
-export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straight = false } = {}) => {
+export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straight = false, late = false, ovNow = NaN, lateSide = 0 } = {}) => {
   const sim = state._sim;
   const { balance } = sim;
   const d = balance.duel;
   // RF-STF-02: an aggressive driver goes for it from further back.
-  if (ahead < 0 || gapSec > d.triggerSec * triggerFactorOf(state.cars[i])) return false;
+  // A dive (`late`) says which of these refused it (tac.lateRefusal, tactics.js DIVE_REASONS): never a silent no.
+  const no = (why) => {
+    if (late) sim.tac.lateRefusal = why;
+    return false;
+  };
+  if (ahead < 0 || gapSec > d.triggerSec * triggerFactorOf(state.cars[i])) return no("trigger");
   // SIM-8: the cool-down is per pair (a touch still stops the attacker for a while, contact below).
-  if (sim.cooldownUntil[i] > sim.clock || !pairOpen(sim, i, ahead) || sim.duelRole[i] !== ROLE.NONE || sim.duelRole[ahead] === ROLE.PASSING || sim.duelRole[ahead] === ROLE.YIELDING) return false;
+  // OVERTAKE-AI §3.1 A2 on the road: a dive keeps the pair's cool-down too (SIM-8, duelGeometry.test.js): it waits,
+  // and the log says so (`cooldown`).
+  if (sim.cooldownUntil[i] > sim.clock || !pairOpen(sim, i, ahead)) return no("cooldown");
+  if (sim.duelRole[i] !== ROLE.NONE) return no("busyDuel");
+  if (sim.duelRole[ahead] === ROLE.PASSING || sim.duelRole[ahead] === ROLE.YIELDING) return no("aheadBusy");
   // SIM-8: a corner whose exit still owes the last claim's incident is not claimed again by the same car.
-  if (sim.claimTau && sim.claimTau[i] >= 0) return false;
+  if (sim.claimTau && sim.claimTau[i] >= 0) return no("claimPending");
   // OVT-1 (OVERTAKE-AI §5.5): nor a new corner while the last claim waits for its apex, or side by side (§5.6).
-  if (sim.ovt && sim.ovt.twoStage && (sim.tac.ckStage[i] === 1 || sim.tac.sbsOther[i] >= 0 || sim.duelRole[ahead] === ROLE.SIDE_BY_SIDE)) return false;
+  if (sim.ovt && sim.ovt.twoStage && (sim.tac.ckStage[i] === 1 || sim.tac.sbsOther[i] >= 0 || sim.duelRole[ahead] === ROLE.SIDE_BY_SIDE)) return no("claimPending");
+  // OVERTAKE-AI §5.4.3 (08/12/2026): a car covering its inside against the car behind is committed to that line for this
+  // braking - it does not swerve across to attack the car ahead in the same corner. A dive on the side it already covers
+  // asks for no swerve: that one goes.
+  if (sim.ovt && sim.ovt.smoothLateral && sim.tac.coverSide[i] !== 0 && !(late && sim.tac.coverSide[i] === (lateSide || sim.tables.attacks[z].sign))) return no("covering");
   // SIM-C3 (GS-05): no attempt on the car that has just passed it, unless it is faster by rePassPaceSec a lap.
   // OVT-2 (OVERTAKE-AI §3.2 D8b, §5.8): or unless it dived past it into a corner with a straight after (repassUntil).
   const repass = Boolean(sim.ovt && sim.ovt.repass && sim.tac.repassUntil[i * sim.n + ahead] > sim.clock);
-  if (!repass && rePassHeld(state, i, ahead)) return false;
+  if (!repass && rePassHeld(state, i, ahead)) return no("rePassHeld");
   // SIM-C3 (GS-05, SRS 4.2): the third car of a claim made on this straight by the car ahead joins that claim at the
   // attack point, at thirdCarFactor, as it would there; it makes no full attempt of its own on the straight.
   if (straight && sim.spPlan) {
     const held = sim.spPlan[ahead];
-    if (held && held.deferred && held.third === i && held.z === z) return false;
+    if (held && held.deferred && held.third === i && held.z === z) return no("deferred");
   }
   const zone = sim.tables.attacks[z];
   // RF-SIM-10: no passing under a local yellow at this corner.
-  if (sim.yellows.length && sim.yellows.some((flag) => flag.corner === zone.corner)) return false;
+  if (sim.yellows.length && sim.yellows.some((flag) => flag.corner === zone.corner)) return no("yellow");
   const attacker = state.cars[i];
   const defender = state.cars[ahead];
   const lap = sim.laps[i] + 1;
@@ -1221,7 +1245,7 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   const mates = attacker.teamId === defender.teamId;
   if (mates) {
     const order = state.teamOrders[attacker.teamId];
-    if (order === "hold") return false;
+    if (order === "hold") return no("teamHold");
     // OVT-2 (OVERTAKE-AI §3.2 D10, SRS 6.2): no explicit swap where the era forbids team orders (2002-2010).
     const swapAllowed = !(sim.ovt && sim.ovt.defender) || (tacticsEraOf(sim.rules.year ?? state.year) || { teamSwapAllowed: true }).teamSwapAllowed;
     if (order === "swap" && swapAllowed && gapSec <= balance.teamOrders.swapGapSec) {
@@ -1274,18 +1298,20 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
   // no attempts, so the scale SIM-C2 needed for them (straightPass.chanceScale) is gone.
   const lineChance = clamp(chance * d.stepScale * (covered ? geo.cover.coveredFactor : open), 0, d.max);
   // OVT-2: the attacker takes the side the defender left (it covered the inside, or the side it read).
-  const side = covered ? -(decision && decision.side ? decision.side : zone.sign) : zone.sign;
+  // A dive on the road is made from where the attacker already is: the inside.
+  const side = late ? lateSide || zone.sign : covered ? -(decision && decision.side ? decision.side : zone.sign) : zone.sign;
   // §3.3: how much later the attacker brakes; side by side if it reaches the turn-in alongside.
   // SIM-2: the era's car (race-physics.json lateral.eras, FIA technical regulations).
   const L = sim.side.spec.carLength;
-  const late = lateBrakeMetresOf(attacker, defender, attacker.overtakeRisk === "high" ? 1 : 0);
-  const overlap = (late - Math.max(0, sim.gapM[i] - L)) / L;
+  const lateM = lateBrakeMetresOf(attacker, defender, attacker.overtakeRisk === "high" ? 1 : 0);
+  // A dive on the road (late): the overlap it already has plus what braking later gives.
+  const overlap = late ? ovNow + lateM / L : (lateM - Math.max(0, sim.gapM[i] - L)) / L;
   const alongside = overlap >= geo.lateBrake.claimOverlap;
   // OVT-1 (OVERTAKE-AI §4.1, §5.5): the same draw; with the two stages it is the attacker's execution quantile `u`.
   const u = stream.next();
   let success = u < lineChance;
   // OVT-1 (§5.5): the two stages at a corner (a DRS straight keeps SIM-C2's own phases, a geometry of its own).
-  const two = sim.ovt && sim.ovt.twoStage && !straight ? twoStageOf(state, i, ahead, zone, lineChance, u, overlap, side) : null;
+  const two = sim.ovt && sim.ovt.twoStage && !straight ? twoStageOf(state, i, ahead, zone, lineChance, u, overlap, side, late ? ovNow : NaN) : null;
   if (two) success = two.success;
   const entry = {
     t: round(sim.clock), lap, corner: zone.corner, attacker: attacker.id, defender: defender.id, chance: round(lineChance), drs, claim: third >= 0 ? 3 : 2,
@@ -1296,6 +1322,8 @@ export const openDuel = (state, i, z, ahead, gapSec, behind, behindGap, { straig
     // SIM-C3: where the attempt was decided (on a DRS straight, or at the attack point); not `at`, which the race
     // worker stamps on every streamed row (engine/worker).
     ...(straight ? { decided: "straight" } : {}),
+    // A2 on the road: opened in the braking by a dive (tactics.js diveStep), with the overlap the nose had then.
+    ...(late ? { dive: "late", ovDive: r3(ovNow) } : {}),
     // OVT-1: the execution (p', the overlap achieved, the late braking it takes, a lock), raw for scripts/measureOverlap.js.
     ...(two ? { p: two.p, pPrime: r3(two.pPrime), ovAch: r3(two.ovAch), lateM: round(two.lateM), lock: two.lock, cls: two.cls, dPace: r3(two.dPace), ...(two.outsideLengths ? { outsideLengths: r3(two.outsideLengths) } : {}) } : {}),
   };
@@ -1487,7 +1515,7 @@ const cellFactorOf = (sim, block, T = tacticsSpec()) => {
  * overlap predicted at the attack point. Gives p', the overlap achieved (tactics.js executionOverlap), the late braking
  * it takes and whether that is beyond what the attacker can do without locking (lockMetresOf). No draw.
  */
-const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPredRaw, side = zone.sign) => {
+const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPredRaw, side = zone.sign, floor = NaN) => {
   const sim = state._sim;
   const T = tacticsSpec();
   const year = sim.rules.year ?? state.year;
@@ -1509,13 +1537,27 @@ const twoStageOf = (state, i, ahead, zone, lineChance, u, ovPredRaw, side = zone
   const outsideLengths = side !== (zone.sign || 1) ? (T.claim.outsideShare * (zone.turnRad || 0) * sim.side.spec.separation) / sim.side.spec.carLength : 0;
   const ovPred = ovPredRaw - outsideLengths;
   const offset = (T.overlapOffset[cls] && T.overlapOffset[cls][block.key]) || 0;
-  const { pPrime, ovAch } = executionOverlap({ p, u, ovPred, claimOverlap, sigma: T.claim.sigma[block.key], offset });
+  // OVERTAKE-AI §3.1 A2 (decisión del usuario del 08/12/2026: "la geometría cuenta"): a dive made with the nose already
+  // at the rear wheel or beyond (`floor`, its overlap now) executes with a logit bonus that grows with the overlap it
+  // will have at the turn-in (attack.dive.geometry): the car that got alongside is the one that passes, the draw only
+  // decides how well. Recalibrated with classes.cellFactor (§4.5).
+  const G = Number.isFinite(floor) ? T.attack.dive.geometry : null;
+  const bonus = G ? G.logitBase + G.logitPerLength * Math.max(0, ovPred - claimOverlap) : 0;
+  const exec = executionOverlap({ p, u, ovPred, claimOverlap, sigma: T.claim.sigma[block.key], offset: offset + bonus });
+  const { pPrime } = exec;
+  // A dive made with the nose already alongside (`floor`, its overlap now) never ends with less: braking later cannot
+  // lose what it has.
+  const ovAch = Number.isFinite(floor) ? Math.max(exec.ovAch, floor) : exec.ovAch;
   const L = sim.side.spec.carLength;
   const lateM = lateMetresFor(ovAch, sim.gapM[i], L, T);
+  // The execution is the draw's, whatever overlap the car already has (§4.3: a draw never imposes a pass, and the overlap
+  // never imposes the draw either: before 08/12/2026 a dive with the nose already at claimOverlap was won outright and
+  // at Monza 2022 every car out of the tow passed, 2,4 times the passes of the step race before OVT-1). What the car
+  // already has is kept (ovAch ≥ floor); who owns the corner is the apex's (claimOwner).
   const success = u < pPrime;
   // A lock only where the move was going to be made: a held attempt brakes where it always did.
   const lock = success && lateM > lockMetresOf(skillZ(state.cars[i], "braking"), block, zone.brakeM || 0, zone.brakeDrop ?? Infinity, T);
-  return { p, pPrime, ovAch, lateM, lock, success, cls, block, outsideLengths, dPace, scale: lineChance > 0 ? Math.max(1, p / lineChance) : 1 };
+  return { p, pPrime, ovAch, lateM, lock, success, cls, block, outsideLengths, dPace, lineChance, u, scale: lineChance > 0 ? Math.max(1, p / lineChance) : 1 };
 };
 
 /**
@@ -1592,6 +1634,9 @@ const registerClaim = (sim, a, b, z, side, two, logged) => {
   tac.ckAch[a] = two.ovAch;
   tac.ckLock[a] = two.lock ? 1 : 0;
   tac.ckLateM[a] = two.lateM;
+  tac.ckChance[a] = two.lineChance;
+  // The attempt's execution quantile: a dive at the same braking executes it again with this same draw (upgradeDive).
+  tac.ckU[a] = two.u;
   tac.ckLook[a] = 0;
   tac.ckEntry[a] = logged;
 };
@@ -1700,7 +1745,15 @@ const enterSbs = (state, a, b, apex) => {
   sim.duelMult[b] = 0;
   sim.duelUntil[a] = sim.clock + T.sbs.maxSec;
   sim.duelUntil[b] = sim.duelUntil[a];
-  if (sim.duelLive) sim.duelLive[a] = 1;
+  if (sim.duelLive) {
+    // SIM-4: the fight goes on as one told duel. Its "resolved" still queued this step is taken back (the same duel
+    // carries on); one already told is followed by a "start" for the side-by-side fight - before, the alongside and
+    // resolved of the fight came with no start (stepRace.test.js SIM-4, 08/12/2026).
+    const q = sim.duelQueue.findIndex((row) => (row.a === a && row.b === b) || (row.a === b && row.b === a));
+    if (q >= 0) sim.duelQueue.splice(q, 1);
+    else if (!(sim.duelLive[a] && sim.duelOther[a] === b)) duelEvent(state, a, b, "start", { drs: false, claim: 1, sbs: true });
+    sim.duelLive[a] = 1;
+  }
   const s = Math.sign(sim.lat[a] - sim.lat[b]) || tac.ckSide[a] || 1;
   const half = sim.side.spec.separation / 2;
   sim.latTarget[a] = s * half;
@@ -1910,6 +1963,62 @@ export const defenceExitStep = (state) => {
     else exitCheck(state, a, b);
   }
   if (sim.ovt.sideBySide) sideBySideStep(state, SBS_OPS);
+};
+
+/**
+ * OVERTAKE-AI §3.1 A2 on the road (petición del usuario del 08/12/2026; RF-SIM-07, RF-SIM-15): attacker `i`, whose attempt
+ * on `b` at zone `z` was held at its attack point, has its nose at `b`'s rear wheel on the inside (overlap `ovNow`) and
+ * goes for it (tactics.js diveStep). The attempt is executed again with the geometry it has now - its base chance, the
+ * overlap it has plus the late braking (lateBrakeMetresOf), a draw of the tactics stream as the execution quantile, never
+ * ending with less overlap than it has (twoStageOf `floor`) - and the apex judges it as any claim (claimOwner). Won,
+ * the claim becomes a pass driven to its overlap; still held, the attacker goes alongside to the overlap it reaches (a
+ * look) and drops back only once the apex says the corner is the defender's. True if the execution was won.
+ */
+/** A2 on the road: a claim of the corner before, its duel over, is closed unjudged (void) when a dive at the next braking supersedes it. */
+export const supersedeClaim = (state, i) => {
+  // Neither defended nor passed: its row says so (SIM-8's cool-down counts the attempts that were judged).
+  if (state._sim.tac.ckStage[i] === 1) finishClaim(state, i, { void: true, superseded: true, outcome: "superseded" });
+};
+
+export const upgradeDive = (state, i, b, z, ovNow) => {
+  const sim = state._sim;
+  const tac = sim.tac;
+  const zone = sim.tables.attacks[z];
+  const attacker = state.cars[i];
+  const L = sim.side.spec.carLength;
+  const lateM = lateBrakeMetresOf(attacker, state.cars[b], attacker.overtakeRisk === "high" ? 1 : 0);
+  const side = tac.ckSide[i] || zone.sign || 1;
+  // The same execution as the held attempt (its draw, §4.8: move, do not add), judged again on the geometry it has now:
+  // a second independent draw was a second chance at every held attempt.
+  const u = tac.ckU[i];
+  const two = twoStageOf(state, i, b, zone, tac.ckChance[i], u, ovNow + lateM / L, side, ovNow);
+  const entry = { ...tac.ckEntry[i], dive: "upgrade", ovDive: r3(ovNow), pPrime: r3(two.pPrime), ovAch: r3(two.ovAch), lateM: round(two.lateM), lock: two.lock };
+  if (!two.success) {
+    tac.ckEntry[i] = { ...entry, outcome: "defended" };
+    tac.ckAch[i] = Math.max(tac.ckAch[i], two.ovAch);
+    tac.ckLook[i] = 1;
+    sim.duelMult[i] = 0;
+    return false;
+  }
+  // The held attempt's leftovers: its switchback and live duel give way to the pass, and the squeeze its roll left for
+  // the exit belonged to the defender winning the corner (dropSqueeze; the row keeps no squeeze mark).
+  if (sim.switchTarget[i] === b) sim.switchTarget[i] = -1;
+  dropSqueeze(sim, i);
+  delete entry.squeeze;
+  // SIM-4: a held attempt whose duel was already told as resolved starts a new one here (the dive), told as such;
+  // one still live carries on as the same duel.
+  const wasLive = Boolean(sim.duelLive && sim.duelLive[i] && sim.duelOther[i] === b);
+  if (sim.duelLive) sim.duelLive[i] = 0;
+  startPass(state, i, b, side, { corner: zone.corner, drs: false, alongside: ovNow >= claimOverlapOf(), inside: zone.sign, duel: true, exitTau: zone.exitTau, claim: true });
+  if (sim.duelLive && !wasLive) duelEvent(state, i, b, "start", { drs: false, claim: tac.ckEntry[i] ? tac.ckEntry[i].claim : 1, dive: true });
+  registerClaim(sim, i, b, z, side, two, { ...entry, outcome: "pass" });
+  if (switchbackLeft(sim, b, i)) {
+    sim.switchTarget[b] = i;
+    sim.switchTau[b] = zone.exitTau;
+    sim.switchCorner[b] = zone.corner;
+  }
+  tac.diveStats.upgradedPass += 1;
+  return true;
 };
 
 /**

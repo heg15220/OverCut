@@ -73,14 +73,16 @@ describe("OVT-0 (a) datos duel.tactics con esquema; claves racecraft muertas fue
     expect(raceSimSchema.properties.duel.properties).not.toHaveProperty("racecraft");
   });
 
-  it("ships OVT-1's and OVT-2's flags on and the rest off (OVERTAKE-AI §4.5: each package turns its own on at the end)", () => {
+  it("ships OVT-1's, OVT-2's and OVT-3's flags so far on and the rest off (OVERTAKE-AI §4.5: each package turns its own on at the end)", () => {
     expect(Object.keys(spec.features).sort()).toEqual(
-      ["attackPlanner", "contactShape", "defender", "energyDefend", "maneuverLateral", "opportunist", "physicalWake", "repass", "riskChoice", "sideBySide", "towPullOut", "twoStage", "wakeBySide", "wakeThermal", "wetLine", "kerbsInFight"].sort(),
+      ["attackPlanner", "contactShape", "defender", "energyDefend", "maneuverLateral", "opportunist", "physicalWake", "repass", "riskChoice", "sideBySide", "towPullOut", "twoStage", "wakeBySide", "wakeThermal", "wetLine", "kerbsInFight", "smoothLateral"].sort(),
     );
-    const ON = ["wakeBySide", "twoStage", "sideBySide", "maneuverLateral", "contactShape", "defender", "repass", "energyDefend", "physicalWake", "towPullOut", "kerbsInFight"];
+    const ON = ["wakeBySide", "twoStage", "sideBySide", "maneuverLateral", "contactShape", "defender", "repass", "energyDefend", "physicalWake", "towPullOut", "kerbsInFight", "attackPlanner", "smoothLateral"];
     Object.entries(spec.features).forEach(([key, on]) => expect([key, on]).toEqual([key, ON.includes(key)]));
     expect(anyFeatureOn()).toBe(true);
-    expect(featureOn("attackPlanner")).toBe(false);
+    // OVT-3 (08/12/2026): the dive on the road (A2) and the smooth lateral movement in a fight (§5.4.3).
+    expect(featureOn("attackPlanner")).toBe(true);
+    expect(featureOn("wetLine")).toBe(false);
     expect(featureOn("unknown")).toBe(false);
   });
 
@@ -168,8 +170,8 @@ describe("OVT-0 (b) S0 arnés de escenarios: determinista y fiel a la carrera co
     expect(first.cars[1].P).toBeLessThan(first.cars[0].P);
     // No tactic yet (every flag off): the snapshot reads NONE.
     one.snapshots.forEach((shot) => shot.cars.forEach((car) => {
-      // OVT-3's planner is off: no attack tactic; OVT-2's defender may be in any of its states.
-      expect(car.tactic).toBe("NONE");
+      // OVT-3 so far: the only attack tactic chosen is the dive on the road (A2); OVT-2's defender may be in any state.
+      expect(["NONE", "DIVE"]).toContain(car.tactic);
       expect(DEF_STATE_NAMES).toContain(car.defState);
     }));
   });

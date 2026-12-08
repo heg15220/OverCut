@@ -374,6 +374,26 @@ paralelo, entonces permítelo SIEMPRE que haya al menos 1 rueda dentro de la pis
   2005, 2 carreras: 0,25 % y 0. Con la anticipación de 8 m: Baréin 2024, 0,16 % de los pasos y el tope final actúa 3
   veces en 4 carreras. `engine/sim/trackLimits.test.js`.
 
+### 5.4.3 Movimiento suave en la pelea (bandera `smoothLateral`, petición del usuario del 08/12/2026)
+
+*Movimientos forzados, paralelos que se entrecortan y zigzag.* Datos en `race-physics.json lateral.smooth` (NV):
+
+- **Objetivo comprometido en el marco de la carretera**: una decisión nueva de pelea (otro carril o un objetivo que se
+  mueve más de `deadbandMetres`) fija el sitio de la carretera que pide, no un desvío de la trazada; el barrido de la
+  trazada por debajo del coche es el marco que se mueve, no el coche que gira, y se arrastra fuera del límite de
+  velocidad lateral (como el lado del pit en HP-4). **La velocidad lateral guardada no incluye ese arrastre** (antes
+  lo contaba dos veces y el coche se pasaba metros de su sitio: era la causa del zigzag).
+- **Anticipación**: el objetivo se recorta con el hueco más estrecho de los `lookaheadMetres` siguientes.
+- **Histéresis**: un objetivo nuevo hacia atrás antes de `holdSec` espera; lo que el hueco hace al sitio comprometido
+  lo mueve como mucho `targetRate` m/s.
+- **Sin empujones**: ningún coche apunta al sitio de otro que va a su lado (`neighbourAlongLengths`).
+- **Curva en S**: la aceleración lateral cambia como mucho `maxJerk` m/s³ y el movimiento se frena con `brakeShare`.
+- **Banco** (`engine/sim/fightMetrics.js`, `lateral.smooth.test.js`, `scripts/overtake/smooth.js`): zigzags, giros del
+  sitio en la carretera y objetivos deshechos por minuto de pelea, sacudida p95 e inversiones de la velocidad relativa a
+  la par, con topes en `lateral.smooth.limits`.
+- **Vista**: `components/raceClock.js easedLateral` interpola el lateral entre instantáneas con una cúbica monótona
+  (tangentes de Fritsch-Carlson) en vez de una recta: sin quiebro cada 0,25 s y sin pasarse de los dos valores.
+
 ### 5.5 Resolución en dos etapas
 
 1. **Probabilidad base** (como hoy): `p = clamp(chance · stepScale · f_cover · f_tactic, 0, d.max)`.
@@ -677,7 +697,7 @@ en §10 y commit que cite los requisitos.
 | OVT-1 | Hecho (05/12/2026) | `engine/sim/trackTables.js` (por zona: `kind`, `apexKmh`, `apexTau`, `brakeDrop`, `brakeM`, `passable`, `straightAfterM`, `next{corner, sign, metres, apexBand, lengthM, lengthSec, pair}`; `apexes` por vuelta; `kappaBin`), `engine/sim/tactics.js` (`executionOverlap`, `claimOwner`, `lateMetresFor`, `lockMetresOf`, `contactShape`, `sideBySideStep`, `circuitClassOf`, `tacticsBlockOf`), `engine/sim/duel.js` (`twoStageOf`, `claimMult`, `defenceExitStep` con el juicio en el vértice y la salida, `SIDE_BY_SIDE` con `ROLE.SIDE_BY_SIDE`, severidad del toque en el flujo tactics), `engine/sim/lateral.js` (`LANE` FEINT/COVER/CUTBACK/SIDE_BY_SIDE, `maneuverSetup` con el agarre que queda en curva, prioridad del de dentro en curva lenta), `engine/sim/stepRace.js` (`airEffect(…, dLat)`, `wakeSideShare`, forma de la era del aire sucio, `tcDelay` como levantada, `ovtSetup`), datos y esquema (§6.1), `scripts/measureOverlap.js`, `tactics.geometry.test.js`, `__scenarios__/s2-shanghai-hairpin.json`. Las cinco banderas a `true`. Cifras en §10.2 |
 | OVT-2 | Hecho (05/12/2026) | `engine/sim/tactics.js` (`defenceStep`, `coverFor`, `earlyShareOf`, `reactSecOf`, `shownSideOf`, `switchbackFactorOf`; memoria `def*`, `coverSide`, `protectUntil`, `repassUntil`, `moveStats`), `engine/sim/duel.js` (cobertura desde la decisión con la renormalización por intento, `duelChance` con `energyDefend`, `swap` filtrado por era, sin apretón entre compañeros ni con un defensor que cede, `exitTactics` con D9 y D8b, contraataque por la curva siguiente, toque de una maniobra en la frenada y del zigzag), `engine/sim/stepRace.js` (`DEFENCE_OPS`, `energyDefendOf`), `engine/sim/lateral.js` (carril `COVER`), datos `duel.tactics.defence`, `duel.tactics.repass`, `costs.{coverLate, coverEarly, protect, dive.perLateM}`, `contact.shape.conceded`, `eras[1976-1993].preRuleWeave` 0,05, con esquema; `tactics.defence.test.js`. Banderas `defender`, `repass`, `energyDefend` a `true`. Cifras en §10.3 |
 | Estela física | Encendida, calibración a medias (05/12/2026) | §5.4.1: `engine/sim/wakePhysics.js`, `wake.physics` con esquema, bandera `physicalWake` a `true`, `wakePhysics.test.js`; línea exterior (`trackTables` `turnRad`, `claim.outsideShare`). Cifras y pendientes en §10.4 |
-| OVT-3 | Pendiente | |
+| OVT-3 | En curso (08/12/2026): A2 en la carretera y movimiento suave hechos | `tactics.js diveStep`/`diveChanceOf`/`DIVE_REASONS`, `duel.js upgradeDive`/`supersedeClaim`/`openDuel late`, `lateral.js smoothSetup`/`smoothTarget`/`neighbourTargets`, `fightMetrics.js`, `raceClock.js easedLateral`, datos `duel.tactics.attack.dive` y `lateral.smooth`, banderas `attackPlanner` y `smoothLateral` a `true`. Cifras en §10.7. Resto de A1-A15 pendiente |
 | OVT-4 | Aplazado | Fuera de la v1 |
 
 ### 10.1 Línea base (§7.3), medida el 05/12/2026 en `44dfb34c` + OVT-0 (idéntico byte a byte con las banderas apagadas)
@@ -878,6 +898,70 @@ Fuente: `node scripts/measureOverlap.js --races 128 --jobs 15 --compare --write`
   más holgura, de centro a centro) de la línea del coche de delante, no al carril de ataque fijo, así que en un tren el
   tercero no se queda en la estela del segundo ya salido. Con el de delante en el centro, el carril es el de antes.
   `scripts/overtake/train.js` (tren de tres en Monza 2010): 111 pasos fuera del rebufo frente a 98 antes.
+
+### 10.7 Peleas: dive en la carretera y movimiento suave (08/12/2026)
+
+Petición del usuario: un coche con el morro en la rueda trasera del rival y el interior **tiene que tirarse** a la curva
+(o dar una razón medible), y las peleas en paralelo deben ser fluidas, sin tirones ni zigzag. Rama `wp/ovt3-fights`.
+
+**A2 en la carretera (`attackPlanner`).** Desde su punto de ataque hasta `dive.windowAfterBrakeM` pasada la frenada (y en
+la recta previa si ya va a la par, `straightWindowM`), el seguidor con solape ≥ `dive.minOverlap` por el interior decide
+una vez por frenada con `diveChanceOf` (ritmo, agresividad, adelantamiento, neumático, orden de riesgo, solape, defensor
+que cubrió; tirada del flujo tactics). Si va: abre el intento ahí (`openDuel late`, sin el enfriamiento por pareja) o
+**vuelve a ejecutar el intento sostenido con la misma tirada** `u` (`upgradeDive`, `tac.ckU`) con la geometría que tiene;
+el éxito es solo `u < p'` y la curva la decide el vértice (`claimOwner`); sin dueño, `SIDE_BY_SIDE`. Si no va, o si
+`openDuel` lo rechaza, `tac.diveLog` dice por qué (`DIVE_REASONS`: `risk`, `covered`, `yellow`, `rePassHeld`,
+`claimPending`, `covering`…); nunca silencio.
+
+**La geometría cuenta** (decisión del usuario del 08/12/2026): la ejecución del dive suma al logit de `p'`
+`attack.dive.geometry.logitBase + logitPerLength · max(0, solape previsto al giro − claimOverlap)` (NV 2,0 y 4,0): con
+`p` 0,05, morro en la rueda trasera ≈ 0,28, ya al lado ≈ 0,69, a la par ≈ 0,86. Ni en la vuelta 1 (OVT-4) ni sobre un
+pase en recta de SIM-C2 en curso; respeta el enfriamiento por pareja (SIM-8).
+
+| Medida | Valor |
+|---|---|
+| T4 de Baréin 2024, morro en la rueda trasera, 16 semillas (`tactics.dive.test.js`) | intento o razón en 16/16; curva ganada **11/16** con el planificador frente a 2/16 sin él |
+| Versiones descartadas | WIP `c38c7dc5`: éxito seguro con el solape en `claimOverlap` y segunda tirada independiente (con / sin hasta 2,43; Monza 2022 133 pases frente a 55). Misma tirada sin bonificación: 0/16 tras recalibrar |
+| Recalibración `classes.cellFactor` (decisión del usuario: manda la equivalencia del SRS 4.2) | `measureOverlap.js --step-quick 0.85,1.2` (objetivo con / sin = 1 acotado a pasos / rápido en [0,85, 1,2]), suelo del factor 0,005, 128 carreras por celda: pasos / rápido en [0,8, 1,25] en **22 de 23** celdas; fuera potencia 2009-16 1,44 (factor 0,06, bajando). Donde el dive pone los pases, los intentos de lejos casi desaparecen (factor 0,007 en Monza 2022) |
+| RNF-01 (22 × 70, Jest en solitario) | 4 097 ms frente a 3 716 ms en `4f8bf6f4` (+10 %, el límite de §6); el tope de 4 000 ms falla con la suite en paralelo |
+
+**Movimiento suave (`smoothLateral`, §5.4.3).** Por minuto de pelea, 12 vueltas × 4 carreras:
+
+| | Baréin 2024 sin / con | 1988 sin / con | Monza 2022 sin / con |
+|---|---|---|---|
+| Zigzags | 11,6 / 1,4-1,5 | 1,1 / 1,0-1,1 | 17,0 / 5,9 |
+| Giros del sitio en la carretera | 30 / 8,5 | 12,2 / 5,5 | 34 / 15 |
+| Objetivos deshechos en < 1 s | 6,0 / 0,6-0,7 | 0,29 / 0,45 | 10,0 / 3,5 |
+| Sacudida lateral p95 (m/s³) | 115 / 87 | 86 / 84 | 117 / 141 |
+
+Arreglos de esta tanda sobre el WIP: la velocidad lateral contaba dos veces el arrastre del barrido de la trazada (en
+1988 el WIP triplicaba los zigzags: 1,1 → 3,2); el tope «al lado, hasta la par» dejaba a dos coches **exactamente
+empatados** y los dos se quedaban a 0 km/h el resto de la carrera (escenario `dive-3`; ahora `LEVEL_EPS` y un empate no
+frena a nadie; en carreras completas los coches lentos son los mismos que en `4f8bf6f4`: trompos y montoneras).
+
+Enmienda propuesta de GS-06 (`lateral.test.js`): el tope del 20 % de pares a la par en el vértice de una curva lenta
+cuenta solo los pares **sin pelea** por esa curva (sin reclamo abierto, pase en curso ni `SIDE_BY_SIDE`): con el dive
+el atacante llega al vértice a la par a propósito. Shanghái 2024, 4 carreras: pegados sin pelea 17,9 % (17,3 % sin el
+dive); con pelea, 38 de 122 pares en el vértice.
+
+Pendiente:
+- **Monza 2022 por encima de los topes de suavidad** (zigzags 5,9 > 3, sacudida 141 > 120): en las chicanes el hueco se
+  estrecha un instante y empuja al coche, que vuelve enseguida. Probado volver más despacio al sitio comprometido
+  (`relaxRate` 0,3 m/s): Monza 4,6 pero Baréin peor (1,4 → 2,4); retirado. Parte de la sacudida es de la medida: se
+  toma sobre el desvío de la trazada, que en una chicane barre de lado a lado. El test cubre Baréin 2024 y 1988.
+- El arrastre del pit (HP-4) tiene el mismo patrón de doble cuenta en la velocidad lateral; no se toca (verificado a
+  bordo, cambiaría las huellas).
+- Rojos que ya estaban en `4f8bf6f4`: GS-07 (correcciones de la vista: 2024 ≈ 27, 1988 250-430 por 32 carreras), bandas
+  de una sola bandera de `tactics.geometry.test.js` (`twoStage` 1,24) y `wake.shareNorm` (1,12), SIM-C2 GS-04 (solo
+  ≈ 13 % de los pases con DRS hechos antes del tablero en Shanghái, también en la base) y VIEW-09. Arreglado de paso:
+  SIM-4 (alongside/resolved sin start en las peleas a la par).
+- Nuevos tras la recalibración, cerca de su tope: abandonos por choque 0,68 de f1db (≥ 0,75; menos intentos de lejos,
+  menos toques: la palanca es la gravedad `h`, §4.6) y SIM-C2 "solo mueve donde ocurre el pase" 0,86 (≥ 0,9).
+- `orderWatch`: un coche que cede a un tercero en un triple empate puede quedar detrás del que va a su lado sin duelo
+  propio (2 de 32 carreras antes del arreglo del empate; en las semillas medidas, 0).
+- Suite completa no ejecutada (el usuario la dispensó el 08/12/2026); pasados raceGolden, tactics.*, lateral.smooth,
+  stepRace, duelGeometry, orderWatch, skills, esquemas y las huellas re-grabadas de HP-0.
+- Resto de OVT-3 (amago, cruce, presión, mojado, energía, radio).
 
 ## 11. Respuesta a las revisiones (05/12)
 

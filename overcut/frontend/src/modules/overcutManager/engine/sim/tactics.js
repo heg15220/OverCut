@@ -120,6 +120,10 @@ export const tacticsSetup = (n, dt, spec = tacticsSpec()) => {
     // A held attempt with overlap driven to it until the apex (a "look", OVERTAKE-AI §5.5).
     ckLook: new Uint8Array(n),
     ckLateM: new Float64Array(n),
+    // The attempt's base chance (lineChance), for a dive that executes a held attempt again (diveStep).
+    ckChance: new Float64Array(n),
+    // Its execution quantile u (the duel stream's draw), for the same dive (diveStep → duel.js upgradeDive).
+    ckU: new Float64Array(n),
     ckEntry: new Array(n).fill(null),
     contactH: new Float64Array(n).fill(1),
     // OVT-1 (§5.6): SIDE_BY_SIDE, on the attacker's index: the other car, apexes so far, the last corner, the exit to
@@ -157,6 +161,17 @@ export const tacticsSetup = (n, dt, spec = tacticsSpec()) => {
     repassUntil: new Float64Array(n * n),
     // "Una maniobra" (§7.2): brakings with a decision, of them with two direction changes, weaves, and decisions by state.
     moveStats: { brakings: 0, double: 0, weaves: 0, brakeMoves: 0, states: new Uint32Array(DEF_STATE_NAMES.length) },
+    // A2 on the road (08/12/2026): the braking a car decided its dive for (zone, lap, car ahead) and what came of it.
+    diveZone: new Int16Array(n).fill(-1),
+    diveLap: new Int32Array(n).fill(-1),
+    diveFor: new Int16Array(n).fill(-1),
+    diveDone: new Uint8Array(n),
+    diveWhy: new Int8Array(n).fill(-1),
+    // Every decision (a few a lap): { car, other, zone, lap, why: "dive" | a reason, p } - for the tests and scripts.
+    diveLog: [],
+    diveStats: { situations: 0, dived: 0, refused: 0, opened: 0, straight: 0, upgraded: 0, upgradedPass: 0, reasons: {}, waits: {} },
+    // The guard of duel.js openDuel that refused the last dive (one of DIVE_REASONS), or null.
+    lateRefusal: null,
   };
 };
 
@@ -620,6 +635,9 @@ export const towPullOutStep = (state, ops, spec = tacticsSpec()) => {
     const towExcess = sim.wakePhys ? sim.wakePhys.dv[i] : 0;
     const closing = Math.max(sim.v[i] - sim.v[a], towExcess) * 3.6;
     if (!ok || !(d <= C.pullOutLengths * L) || !(closing >= C.minCloseKmh)) continue;
+    // Not off the grid (08/12/2026): launching, or under tow.minKmh, the whole field fanned out car after car - each one a
+    // separation off the one ahead - and folded back in at the first braking (the start is OVT-4's, §5.13).
+    if (!(sim.v[i] * 3.6 >= (C.minKmh || 0)) || (sim.drive && sim.drive.launching && sim.drive.launching[i])) continue;
     tac.calls += 1;
     // The next attack zone and the time to its attack point at the car's speed.
     const at = sim.P[i] - Math.floor(sim.P[i]);
@@ -643,5 +661,193 @@ export const towPullOutStep = (state, ops, spec = tacticsSpec()) => {
     if (side === 0) continue;
     tac.towSide[i] = side;
     tac.tacSide[i] = side;
+  }
+};
+
+// ------------------------------------------------------------ A2 on the road: the dive (OVERTAKE-AI §3.1, §5.2; 08/12/2026)
+
+/** The reasons a follower in a dive situation does not go for it (tac.diveStats.reasons). */
+export const DIVE_REASONS = Object.freeze(["noBraking", "room", "risk", "covered", "busyDefending", "busyClaim", "busySideBySide", "busySettled", "rePassHeld", "pairRest", "cooldown", "yellow",
+  // Gone for, but the attempt refused by duel.js openDuel (its guard, tac.lateRefusal): out of trigger range, already in
+  // a duel, the car ahead busy passing or being passed, a claim pending, covering its own inside, held behind the car
+  // that just passed it, a deferred third car, a team hold order.
+  "trigger", "busyDuel", "aheadBusy", "claimPending", "covering", "deferred", "teamHold"]);
+
+/**
+ * OVERTAKE-AI §3.1 A2 (petición del usuario del 08/12/2026; RF-SIM-07, RF-CMD-01, RF-STF-02, RF-SIM-15): the probability
+ * that attacker throws its car up the inside of the defender - attack.dive: base, the pace it has on it (s a lap,
+ * + faster), its aggression and overtaking (z), its fresher tyres (tyre life used, 0-1), the risk ordered (RF-CMD-01),
+ * how far its nose is past the minimum overlap, and the defender having covered that side. Pure.
+ */
+export const diveChanceOf = ({ dPace = 0, aggressionZ = 0, overtakingZ = 0, tyreGain = 0, risk = "normal", overlap = 0, covered = false }, spec = tacticsSpec()) => {
+  const D = spec.attack.dive;
+  const r = D.risk[risk] ?? D.risk.normal;
+  const p = D.base + D.pace * dPace + D.aggression * aggressionZ + D.overtaking * overtakingZ + D.tyre * tyreGain + r + D.overlap * Math.max(0, overlap - D.minOverlap) + (covered ? D.covered : 0);
+  return Math.min(D.max, Math.max(D.min, p));
+};
+
+const countDive = (tac, key, i) => {
+  tac.diveStats.reasons[key] = (tac.diveStats.reasons[key] || 0) + 1;
+  tac.diveWhy[i] = DIVE_REASONS.indexOf(key);
+  tac.diveLog.push({ car: i, other: tac.diveFor[i], zone: tac.diveZone[i], lap: tac.diveLap[i], why: key });
+};
+
+/** tac.diveWhy of a car that went for it (the reasons are DIVE_REASONS indices; -1 nothing decided yet). */
+export const DIVE_WENT = 127;
+
+/**
+ * OVERTAKE-AI §3.1 A2 on the road (flag attackPlanner): every step before the cars move. From its attack point to
+ * attack.dive.windowAfterBrakeM past its braking point (the attack point is `approachMetres` before it), a follower whose
+ * nose reaches the car ahead's rear wheel (overlap ≥ dive.minOverlap) on the inside of that braking's corner decides once
+ * per braking whether it dives (diveChanceOf, one draw of the tactics stream). Gone for, the attempt is opened there if
+ * none was made at this braking (ops.openLate), or the one held at its attack point is executed again with the geometry
+ * it has now (ops.upgrade); the apex decides who owns the corner (claimOwner). Not gone for, the reason is counted
+ * (tac.diveStats: noBraking, yellow, room, risk, covered, rePassHeld, pairRest, cooldown; busy* in `waits`). `ops`: ROLE, yellowAt,
+ * mayAttack, dAt, approachMetres, skillZ, tyreLife, fitsAbreastAt, rePassHeld, pairRest, openLate, upgrade. Reads nothing
+ * of the narration.
+ */
+export const diveStep = (state, ops, spec = tacticsSpec()) => {
+  const sim = state._sim;
+  const tac = sim.tac;
+  // The start and lap 1 are OVT-4's (§5.13): the field packed at T1-T4 opened dives over the crowd's third-car claims
+  // and SIM-8's cool-down rows came out of order (duelGeometry.test.js, 08/12/2026).
+  if (state.safetyCar || sim.red || !(sim.leaderLap >= 2)) return;
+  const D = spec.attack.dive;
+  const L = sim.side.spec.carLength;
+  const W = sim.side.spec.carWidth;
+  const len = sim.tables.length;
+  const attacks = sim.tables.attacks;
+  const windowM = ops.approachMetres + D.windowAfterBrakeM;
+  for (let i = 0; i < sim.n; i += 1) {
+    const a = sim.ahead[i];
+    if (a < 0 || !sim.active[i] || !sim.active[a] || sim.inPit[i] !== 0 || sim.inPit[a] !== 0 || sim.lapDiff[i] !== 0) continue;
+    const ov = 1 - (fracOf(sim.P[a] - sim.P[i]) * len) / L;
+    if (!(ov >= D.minOverlap) || ov >= 2) continue;
+    // A pass with DRS (or the 2026 overtake mode) on the straight is SIM-C2's, with its own phases (pull out,
+    // alongside, ahead before the board): the dive does not take it over at the braking (08/12/2026: with it, 12 % of
+    // the DRS passes in Shanghai were made before the board, the rule asks ≥ 50 %).
+    if (sim.spPhase && sim.spPhase[i] !== 0) continue;
+    // The braking whose window the car is in: past its attack point, at most windowM on.
+    const at = fracOf(sim.P[i]);
+    let z = -1;
+    let into = 0;
+    // A1 completed (08/12/2026): alongside on the straight before the attack point (alongsideOverlap or more, either
+    // side), the attempt for the braking ahead is made there - before, the boxes held the car level with the other one
+    // for seconds, glued at the same speed, until the attack point said anything.
+    let straight = false;
+    for (let k = 0; k < attacks.length; k += 1) {
+      const m = fracOf(at - ops.dAt(attacks[k].tau)) * len;
+      if (m <= windowM) {
+        z = k;
+        into = m;
+        break;
+      }
+      if (len - m <= D.straightWindowM && ov >= D.alongsideOverlap && !(sim.drsOpen[i] > 0)) {
+        z = k;
+        into = m - len;
+        straight = true;
+        break;
+      }
+    }
+    if (z < 0) continue;
+    const zone = attacks[z];
+    const dLat = sim.lat[i] - sim.lat[a];
+    const sign = straight ? Math.sign(dLat) || 1 : zone.sign || 1;
+    if (!(Math.abs(dLat) >= W * spec.claim.abreastShare) || Math.sign(dLat) !== sign) continue;
+    // The lap of the attack point (the window may cross the line).
+    const lapKey = sim.laps[i] - (into > at * len ? 1 : 0) + (into < 0 && at * len - into >= len ? 1 : 0);
+    const same = tac.diveZone[i] === z && tac.diveLap[i] === lapKey && tac.diveFor[i] === a;
+    // Decided for this braking already (it went for it, or gave a reason that holds for the whole braking).
+    if (same && tac.diveDone[i]) continue;
+    // Already passing it, or side by side with it: nothing to decide.
+    const role = sim.duelRole[i];
+    if ((role === ops.ROLE.PASSING || role === ops.ROLE.SIDE_BY_SIDE) && sim.duelOther[i] === a) continue;
+    if (!same) {
+      tac.diveZone[i] = z;
+      tac.diveLap[i] = lapKey;
+      tac.diveFor[i] = a;
+      tac.diveDone[i] = 0;
+      tac.diveWhy[i] = -1;
+      tac.diveStats.situations += 1;
+    }
+    tac.calls += 1;
+    const held = role === ops.ROLE.LOST && sim.duelOther[i] === a && tac.ckStage[i] === 1 && tac.ckOther[i] === a && tac.ckZone[i] === z && Boolean(tac.ckEntry[i]) && tac.ckEntry[i].outcome === "defended";
+    // The lift after a corner already lost to this same car (LOST, its claim judged) is no reason to stay behind at the
+    // next braking: that old duel ends when the new one is opened (ops.openLate).
+    const lingering = role === ops.ROLE.LOST && sim.duelOther[i] === a && tac.ckStage[i] === 0;
+    // Nor a claim of the corner before whose duel is already over (no role) and only waits for an apex that lies past
+    // this braking's attack point (two corners close together): the new attempt supersedes it (ops.openLate).
+    const stale = role === ops.ROLE.NONE && tac.ckStage[i] === 1 && tac.ckZone[i] !== z;
+    const fresh = (role === ops.ROLE.NONE || lingering) && (tac.ckStage[i] === 0 || stale) && tac.sbsOther[i] < 0 && !(sim.claimTau && sim.claimTau[i] >= 0);
+    if (!held && !fresh) {
+      // Busy for now (looked at again while the window lasts; counted once in `waits`): defending against the car behind
+      // (HELD / YIELDING), a claim of its own still waiting for its apex (the corner before), side by side with another,
+      // or the attempt of this braking already settled otherwise.
+      const why = role === ops.ROLE.HELD || role === ops.ROLE.YIELDING ? "busyDefending" : tac.ckStage[i] === 1 && tac.ckZone[i] !== z ? "busyClaim" : tac.sbsOther[i] >= 0 ? "busySideBySide" : "busySettled";
+      if (!same) tac.diveStats.waits[why] = (tac.diveStats.waits[why] || 0) + 1;
+      continue;
+    }
+    // From here the decision holds for the whole braking.
+    tac.diveDone[i] = 1;
+    if (!(zone.brakeDrop >= D.minDropKmh) || zone.passable === false) {
+      countDive(tac, "noBraking", i);
+      continue;
+    }
+    // RF-SIM-10: no passing under a local yellow at that corner.
+    if (ops.yellowAt(zone)) {
+      countDive(tac, "yellow", i);
+      continue;
+    }
+    if (!ops.mayAttack(i) || sim.cooldownUntil[i] > sim.clock) {
+      countDive(tac, "cooldown", i);
+      continue;
+    }
+    if (fresh && ops.rePassHeld(i, a)) {
+      countDive(tac, "rePassHeld", i);
+      continue;
+    }
+    if (fresh && ops.pairRest(i, a)) {
+      countDive(tac, "pairRest", i);
+      continue;
+    }
+    // Two cars must fit abreast where the corner is taken (its apex), or there is no inside to dive into.
+    if (!ops.fitsAbreastAt(zone)) {
+      countDive(tac, "room", i);
+      continue;
+    }
+    const att = state.cars[i];
+    const def = state.cars[a];
+    const covered = tac.coverSide[a] === sign;
+    const p = diveChanceOf({
+      dPace: (def.expected ?? 0) - (att.expected ?? 0),
+      aggressionZ: ops.skillZ(att, "aggression"),
+      overtakingZ: ops.skillZ(att, "overtaking"),
+      tyreGain: ops.tyreLife(def) - ops.tyreLife(att),
+      risk: att.overtakeRisk,
+      overlap: ov,
+      covered,
+    }, spec);
+    if (!(sim.streams.tactics.next() < p)) {
+      countDive(tac, covered ? "covered" : "risk", i);
+      continue;
+    }
+    tac.diveStats.dived += 1;
+    tac.diveWhy[i] = DIVE_WENT;
+    tac.diveLog.push({ car: i, other: a, zone: z, lap: lapKey, why: "dive", p: Math.round(p * 1000) / 1000 });
+    tac.tactic[i * sim.n + a] = TACTIC.DIVE;
+    if (fresh) {
+      tac.lateRefusal = null;
+      if (ops.openLate(state, i, z, a, ov, sign)) {
+        tac.diveStats.opened += 1;
+        if (straight) tac.diveStats.straight += 1;
+      } else {
+        // Refused by a guard of the duel: the log says which, in place of a dive that was never made.
+        tac.diveLog.pop();
+        tac.diveStats.dived -= 1;
+        tac.diveStats.refused = (tac.diveStats.refused || 0) + 1;
+        tac.tactic[i * sim.n + a] = TACTIC.NONE;
+        countDive(tac, DIVE_REASONS.includes(tac.lateRefusal) ? tac.lateRefusal : "busySettled", i);
+      }
+    } else if (ops.upgrade(state, i, a, z, ov)) tac.diveStats.upgraded += 1;
   }
 };

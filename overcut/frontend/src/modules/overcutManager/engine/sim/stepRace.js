@@ -69,13 +69,13 @@ import {
   rainRedFlagCheck, redFlagRestart, redFlagTyres, requestPit as quickRequestPit, restartProcedureOf, setErs as quickSetErs, setMix as quickSetMix, setAuto as quickSetAuto, setBoost as quickSetBoost, boostOfCar,
   setMode as quickSetMode, setTeamOrder as quickSetTeamOrder, showRedFlag, spotOn, stateRules, waveYellow,
   activeDebris, applyDebrisPuncture, debrisPass, judgeTrackLimits, rollFloorDamage, rollTrackLimits, setTactics as quickSetTactics, tacticTime,
-  cleanAirOf, launchLapOf,
+  cleanAirOf, launchLapOf, tyreLifeUsed,
 } from "../race";
 import { byYear, raceBalance } from "../rules";
 import { calibrationFor, damageOf } from "../incidents";
 import { circuitFor } from "../venue";
-import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimMult, claimTouchStep, defenceExitStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, lineRadio, openDuel, passTellStep, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, trySwitchback } from "./duel";
-import { alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, fightRoomAt, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, stepLateral } from "./lateral";
+import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimMult, claimTouchStep, defenceExitStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, lineRadio, openDuel, passTellStep, rePassHeld, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, supersedeClaim, trySwitchback, upgradeDive } from "./duel";
+import { alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, fightRoomAt, fitsAbreast, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, smoothSetup, stepLateral } from "./lateral";
 import { gridSlotOf, positionAt } from "../trackData";
 import { cornerNoiseSigmaOf, coverChanceOf, profileFactorsOf, skillZ, triggerFactorOf } from "../drivers/skills";
 import { beginLeaderLap, finishRace, pitDecision, planLap, pushEvent, radioFor, retire, rivalCalls, rollFailure, wetnessAt } from "./lapModel";
@@ -87,7 +87,7 @@ import { WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot 
 import { POWERTRAIN, coastDecel, coastPlan, createDrive, curvatureBins, driveSnapshot, launchAccel, powertrainFor, updateDrive } from "./powertrain";
 import { NO_STEER, steerSnapshotAt, steeringSetup } from "./steering";
 import { aeroSetup, wingsOf } from "./aero";
-import { anyFeatureOn, circuitClassOf, defenceStep, featureOn, latRingPush, tacticsBlockOf, tacticsSetup, towPullOutStep } from "./tactics";
+import { anyFeatureOn, circuitClassOf, defenceStep, diveStep, featureOn, latRingPush, tacticsBlockOf, tacticsSetup, towPullOutStep } from "./tactics";
 import { cornerRatioOf, downforceCutOf, dragCutOf, towStep, wakePhysicsSetup } from "./wakePhysics";
 import { ENERGY, cellsFor, energyPlanOf, ersSpecOf, fuelEraOf, fuelFlowOf, lapDeployOf, referenceDeployOf, storeKwAt, traceDriveOf } from "../energy";
 import { SC_BALANCE, neutralAfter, neutralLeader, neutralLine, neutralStep, pitClosedFor, scLimit, scRateCap, scSnapshot, unlapExempt, vscDeltaStep, vscRate, vscSnapshot, weaveOf } from "./safetyCar";
@@ -99,6 +99,8 @@ export const SIM_BALANCE = balanceData;
 const RECOVERY = physicsData.mistake.recovery;
 
 const frac = (value) => value - Math.floor(value);
+// OVERTAKE-AI §3.1 A1: how far short of level (metres) a car beside the car ahead is held - numerical, not balance.
+const LEVEL_EPS = 0.0005;
 
 /** g in m/s² (race-physics.json constants), to read the drive's accelerations as g for the tyre's load (SIM-6). */
 const G_ACCEL = physicsData.constants.g;
@@ -474,8 +476,12 @@ const ovtSetup = (state, sim, track) => {
     physicalWake: featureOn("physicalWake"),
     // OVERTAKE-AI §3.1 A1: out of the tow on a straight.
     towPullOut: featureOn("towPullOut"),
+    // OVERTAKE-AI §3.1 A2 on the road (08/12/2026): the dive of a car whose nose reaches the rear wheel with the inside.
+    attackPlanner: featureOn("attackPlanner") && featureOn("twoStage"),
+    // OVERTAKE-AI §5.4.3 (08/12/2026): smooth, committed lateral movement in a fight.
+    smoothLateral: featureOn("smoothLateral"),
   };
-  if (!flags.wakeBySide && !flags.twoStage && !flags.maneuverLateral && !flags.contactShape && !flags.defender && !flags.repass && !flags.physicalWake && !flags.towPullOut) return null;
+  if (!flags.wakeBySide && !flags.twoStage && !flags.maneuverLateral && !flags.contactShape && !flags.defender && !flags.repass && !flags.physicalWake && !flags.towPullOut && !flags.smoothLateral) return null;
   const year = sim.rules.year ?? state.year;
   const block = tacticsBlockOf(year);
   const W = physicsData.wake;
@@ -485,6 +491,7 @@ const ovtSetup = (state, sim, track) => {
     if (row) sim.dirtyW = dirtyWeightsOf(sim.tables, row.shape);
   }
   if (flags.maneuverLateral) sim.side.maneuver = maneuverSetup(sim.side, sim.tables, year, track.ref || null, sim.n);
+  if (flags.smoothLateral) sim.side.smooth = smoothSetup(sim.side, track, sim.n);
   // The wake by side needs its widths even when only the physical wake is on.
   if (flags.physicalWake) {
     if (!sim.wakeSide) sim.wakeSide = { halfWidth: W.halfWidth, fade: W.fade, norm: 1 };
@@ -1514,8 +1521,15 @@ const advance = (state, i) => {
     const pending = Boolean(sim.passPending && sim.passPending[i] && sim.passPending[i].b === a);
     const beside = !exempt && !pending && Boolean(sim.ovt && sim.ovt.towPullOut) && Math.abs(sim.lat[i] - sim.lat[a]) >= sim.side.spec.carWidth;
     if (beside) {
-      const level = sim.P0[i] + frac(sim.P[a] - sim.P0[i]);
-      if (P1 > level) {
+      // Up to level, never exactly on it (LEVEL_EPS, a fraction of a millimetre): two cars tied on P have no order -
+      // the one in front then measured the car beside it as "ahead" at frac(0) = 0 instead of a lap, held itself where
+      // it was, and the pair froze at 0 km/h for the rest of the race (scenario dive-3, Bahrain 2024 T4, 08/12/2026).
+      const ahead = frac(sim.P[a] - sim.P0[i]);
+      const level = sim.P0[i] + ahead - LEVEL_EPS / tables.length;
+      // A tie already there (ahead exactly 0) holds the car where it is, unless each of the two is the other's car
+      // ahead (two cars alone on the ring): then neither would ever move again. Skipping every tie let a car through
+      // the one level with it with no duel (orderWatch, 08/12/2026).
+      if ((ahead > 0 || sim.ahead[a] !== i) && P1 > level) {
         P1 = Math.max(sim.P0[i], level);
         tau1 = tauAtD(tables, P1 - laps);
         if (tau1 < tau0) tau1 = tau0;
@@ -2750,6 +2764,35 @@ const defenceOpsFor = (state) => {
   return DEFENCE_OPS;
 };
 
+/**
+ * OVERTAKE-AI §3.1 A2 on the road (08/12/2026): what tactics.js diveStep needs of the race - the duel's rules (read only),
+ * the drivers' helpers and the two ways a dive is made (duel.js openDuel late, upgradeDive).
+ */
+const DIVE_OPS = { ROLE, skillZ, mayAttack: null, dAt: null, approachMetres: balanceData.duel.approachMetres, tyreLife: null, fitsAbreastAt: null, yellowAt: null, rePassHeld: null, pairRest: null, openLate: null, upgrade: upgradeDive };
+const diveOpsFor = (state) => {
+  const sim = state._sim;
+  DIVE_OPS.mayAttack = (i) => mayAttack(state, i);
+  DIVE_OPS.dAt = (tau) => dAt(sim.tables, tau);
+  DIVE_OPS.approachMetres = sim.balance.duel.approachMetres;
+  DIVE_OPS.tyreLife = (car) => tyreLifeUsed(car, sim.rules);
+  DIVE_OPS.fitsAbreastAt = (zone) => fitsAbreast(sim.side, dAt(sim.tables, Number.isFinite(zone.apexTau) ? zone.apexTau : zone.exitTau), 2);
+  DIVE_OPS.rePassHeld = (i, a) => rePassHeld(state, i, a);
+  DIVE_OPS.yellowAt = (zone) => sim.yellows.length > 0 && sim.yellows.some((flag) => flag.corner === zone.corner);
+  // After attemptsPerDefender.max held in a row the attacker sits back for restLaps (its tyres): a dive waits for that.
+  DIVE_OPS.pairRest = (i, a) => Boolean(sim.pairCool) && sim.pairCool[i * sim.n + a] - sim.clock > DUEL_GEOMETRY.attemptsPerDefender.pairCooldownSec;
+  DIVE_OPS.openLate = (s, i, z, a, ov, side) => {
+    const b0 = sim.behind[i];
+    const b = b0 >= 0 && mayAttack(s, b0) ? b0 : -1;
+    const behindGap = b >= 0 && sim.lapDiff[b] === 0 ? sim.gapS[b] : Infinity;
+    // The lift after the corner before, lost to this same car, ends here (tactics.js diveStep `lingering`).
+    if (sim.duelRole[i] === ROLE.LOST && sim.duelOther[i] === a) endDuel(sim, i);
+    // A claim of the corner before with its duel over, still waiting for an apex past this attack point, gives way.
+    if (sim.duelRole[i] === ROLE.NONE) supersedeClaim(s, i);
+    return openDuel(s, i, z, a, sim.gapS[i], b, behindGap, { late: true, ovNow: ov, lateSide: side });
+  };
+  return DIVE_OPS;
+};
+
 /** OVERTAKE-AI §3.1 A1: what tactics.js towPullOutStep needs of the race (no draw). */
 const TOW_OPS = { mayAttack: null, fullAt: null, cornerAt: null, roomAt: null, dAt: null };
 const towOpsFor = (state) => {
@@ -2798,6 +2841,8 @@ export const stepOnce = (state) => {
   if (sim.ovt && sim.ovt.defender) defenceStep(state, defenceOpsFor(state));
   // OVERTAKE-AI §3.1 A1: the followers in the tow on a straight pull out (or come back in line).
   if (sim.ovt && sim.ovt.towPullOut) towPullOutStep(state, towOpsFor(state));
+  // OVERTAKE-AI §3.1 A2 on the road (08/12/2026): a nose at the rear wheel with the inside dives (or says why not).
+  if (sim.ovt && sim.ovt.attackPlanner) diveStep(state, diveOpsFor(state));
   // Front to back around the loop, starting behind the biggest gap, so each car sees
   // the car ahead where it already is this step.
   for (let k = 0; k < sim.ringSize; k += 1) {
