@@ -176,6 +176,31 @@ export const overlapPass = (cars, box) => {
   return { fixes, corrections, worst, after };
 };
 
+/**
+ * The quick replay's pull-out of a wake (broadcast.json viewSafety.quickReplay): `ordered` the cars on screen, leader
+ * first, each { car: { id }, pose, metres } (metres along the race). A car with no lateral of its own (the quick replay;
+ * the step race places cars sideways itself, pose.lateral) less than wakeMetres behind the car ahead pulls
+ * pullOutMetres to the side with more road. Never a car standing in its grid slot, parked, in a garage or in the pit
+ * lane, nor behind one (start-procedure.md §2: before the lights every car of the step race is drawn from its grid
+ * slot without a lateral, 8 m behind the next, and the whole field but the pole stood 2,3 m to the right of its
+ * painted box). Returns Map(id → metres, + right of travel). Pure.
+ */
+export const wakePullOuts = (ordered, quick = QUICK_REPLAY) => {
+  const targets = new Map();
+  const still = (pose) => pose.onGrid || pose.parked || pose.garage || pose.inPit || pose.stopped;
+  ordered.forEach((item, index) => {
+    const ahead = ordered[index - 1];
+    let target = 0;
+    if (item.pose.lateral === undefined && ahead && !still(item.pose) && !still(ahead.pose) && ahead.metres - item.metres < quick.wakeMetres) {
+      // Pull to whichever side has more road.
+      const room = ahead.pose.lineOffset ?? 0;
+      target = room > 0 ? -quick.pullOutMetres : quick.pullOutMetres;
+    }
+    targets.set(item.car.id, target);
+  });
+  return targets;
+};
+
 const stats = { frames: 0, corrections: 0, worst: -Infinity };
 
 /** Count one frame's corrections (development counter, F1M24-GAMEPLAY §2.9). */

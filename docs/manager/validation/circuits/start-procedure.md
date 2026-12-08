@@ -120,6 +120,27 @@ Antes 3 de 16 parrillas con las 26 casillas dentro; después 17 de 17. La pole e
    cada posición (`gridOf().slots`, `race-sim.json grid.maxSlots`) y el desplazamiento de la trazada sin recortar.
 4. El golden del modo rápido no cambia (el modo rápido no usa la parrilla ni wl/wr).
 
+### 2.ª pasada: la vista movía 2,3 m a la derecha a todos menos a la pole (2026-12-08, 21:37)
+
+El usuario vio, con lo anterior ya en su app, los coches aún fuera de las casillas. `grid_slots.mjs` y
+`gridPaint.test.js` medían la posición del **motor** (`gridSlotOf` + `positionAt`), que sí estaba en la casilla. Mirado
+desde arriba en la app (cámara de depuración solo en desarrollo, `window.__ocDebugCam`, carrera en pausa con el GLB
+cargado: `grid-before-melbourne-2013/`), cada coche salvo la pole estaba ~2,3 m a la derecha de su casilla, las dos
+columnas por igual: la columna derecha contra el muro.
+
+Causa: `Race3D.js` aparta de la estela del coche de delante, en la repetición del modo rápido, a todo coche sin lateral
+propio (`pose.lateral` indefinido) que vaya a menos de `viewSafety.quickReplay.wakeMetres` (9 m), `pullOutMetres`
+(2,3 m) hacia el lado con más pista. Antes de las luces la carrera por pasos dibuja a todos desde su casilla
+(`raceClock.carAt` → `gridPose`), sin lateral y a 8 m del de delante: el apartado se aplicaba a toda la parrilla.
+Arreglo: `three/viewOverlap.js wakePullOuts` (puro, lo usa Race3D) no aparta nunca a un coche en su casilla, aparcado, en
+el garaje, en el pit lane o parado, ni a uno detrás de ellos. La comprobación nueva de `engine/gridPaint.test.js` sigue
+la cadena de la vista (carAt → onRacingLine → wakePullOuts → x − sin h · lateral) contra la casilla pintada y, con el
+código anterior, falla con «2,30 m across» en todas las parrillas.
+
+Capturas desde arriba (40 m, 26° de campo, arriba = sentido de la carrera): `grid-before-melbourne-2013/` (antes) y
+`grid-after-melbourne-2013/`, `grid-after-interlagos-1995/`, `grid-after-bahrain-2006/` (después; `top-front` las cuatro
+primeras posiciones, `top-mid` la 9-12, `top-back` la 17-20). Baréin 2006 no tiene parrilla pintada medida (por defecto).
+
 ### Parrillas que no estaban activadas
 
 - **Marina Bay**: activada. La «duda» (dos filas a distinta altura lateral) era el escalonado normal; `extract_grid.py`

@@ -84,7 +84,7 @@ import { boostEffectOf } from "../engine/turboBoost";
 import { kerbZonesFor, onKerb } from "./audio/kerbs";
 import cameraData from "../data/balance/cameras.json";
 import { onRacingLine } from "./racingLine";
-import { QUICK_REPLAY, boxSpecFor, countOverlap, overlapPass } from "./viewOverlap";
+import { boxSpecFor, countOverlap, overlapPass, wakePullOuts } from "./viewOverlap";
 import { boxPointOf, etaToBox, stepSequence } from "../components/director/pitSequence";
 import { isTopCut, paceCut } from "./cutPacing";
 import { recordReplay, replayFrameAt, replayPoseAt, tracksideFor } from "../components/replay/replayBuffer";
@@ -727,19 +727,9 @@ function step(state, props, dt) {
   // Side by side: a car right behind another pulls out of its wake.
   const length = circuit.length;
   const ordered = items.filter((item) => !item.pose.gone).map((item) => ({ ...item, metres: item.pose.progress * length })).sort((a, b) => b.metres - a.metres);
-  const lateralTarget = new Map();
-  ordered.forEach((item, index) => {
-    const ahead = ordered[index - 1];
-    let target = 0;
-    // The step race places cars sideways itself (pose.lateral, SIM-FISICA Â§3.1): the view only
-    // pulls a car out of a wake on the quick replay, which has no lateral of its own.
-    if (item.pose.lateral === undefined && ahead && !item.pose.inPit && !ahead.pose.inPit && ahead.metres - item.metres < QUICK_REPLAY.wakeMetres) {
-      // Pull to whichever side has more road (broadcast.json viewSafety.quickReplay).
-      const room = ahead.pose.lineOffset ?? 0;
-      target = room > 0 ? -QUICK_REPLAY.pullOutMetres : QUICK_REPLAY.pullOutMetres;
-    }
-    lateralTarget.set(item.car.id, target);
-  });
+  // Side by side: a car right behind another pulls out of its wake (quick replay only; never on the grid,
+  // start-procedure.md §2: three/viewOverlap.js wakePullOuts).
+  const lateralTarget = wakePullOuts(ordered);
 
   const present = new Set(items.map((item) => item.car.id));
   state.carObjects.forEach((entry, id) => {
@@ -1318,6 +1308,19 @@ function step(state, props, dt) {
       camera.up.set(0, 1, 0);
       if (mount?.shake) camera.position.y += shakeOffset(mount.shake, focus.speed || 0, tau ?? state.viewTime, shakeSeed);
       camera.lookAt(cam.look);
+    }
+    // Development QA (start-procedure.md §2): window.__ocDebugCam = { pos: [x, y, z], look: [x, y, z], fov, up: [x, y, z] }
+    // overrides the camera, and window.__ocView reads the drawn cars (never in a production build).
+    if (process.env.NODE_ENV !== "production" && typeof window !== "undefined") {
+      window.__ocView = { cars: state.carObjects, circuit, heightAt: state.heightAt };
+      const debug = window.__ocDebugCam;
+      if (debug) {
+        camera.position.set(...debug.pos);
+        camera.up.set(...(debug.up || [0, 1, 0]));
+        camera.lookAt(...debug.look);
+        if (debug.fov) camera.fov = debug.fov;
+        camera.updateProjectionMatrix();
+      }
     }
     // The camera on air, for whoever listens (the TV sound, AUD-2).
     if (cameraBus) {

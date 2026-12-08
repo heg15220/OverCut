@@ -13,6 +13,9 @@ import splinesData from "../data/splines.json";
 import raceSim from "../data/balance/race-sim.json";
 import { circuitFor } from "./venue";
 import { gridOf, gridSlotOf, positionAt, roadRoomAt } from "./trackData";
+import { carAt } from "../components/raceClock";
+import { onRacingLine } from "../three/racingLine";
+import { wakePullOuts } from "../three/viewOverlap";
 
 const GRID = raceSim.grid;
 const TOL = GRID.slotTolerance;
@@ -79,5 +82,39 @@ describe("the painted grid: every car of a full grid in its box", () => {
     const pole = positionAt(circuit, gridSlotOf(circuit, 0, 1).P, gridSlotOf(circuit, 0, 1).lat);
     const second = positionAt(circuit, gridSlotOf(circuit, 1, 2).P, gridSlotOf(circuit, 1, 2).lat);
     expect(Math.sign(pole.axisOffset - second.axisOffset)).toBe(Math.sign(g.poleColumnM - g.otherColumnM));
+  });
+});
+
+describe("the painted grid as the view draws it (start-procedure.md §2)", () => {
+  // The view's own chain before the lights: raceClock carAt (grid pose) → racingLine onRacingLine → Race3D's sideways
+  // target (viewOverlap wakePullOuts, eased into entry.lateral) → x - sin(h)·lateral. The quick replay's wake pull-out
+  // moved every car but the pole 2,3 m right of its box (Albert Park 2013, seen from above in the app).
+  test.each(painted.map(([id]) => id))("%s", (id) => {
+    const spline = splinesData.splines[id];
+    const circuit = circuitOf(id, spline);
+    const g = spline.grid;
+    const cars = Array.from({ length: SLOTS }, (_, k) => ({ id: `c${k}`, grid: k + 1, history: [] }));
+    const items = cars.map((car) => {
+      const pose = onRacingLine(circuit, carAt(car, -1, circuit, 90));
+      return { car, pose, metres: pose.progress * circuit.length };
+    });
+    const ordered = items.slice().sort((a, b) => b.metres - a.metres);
+    const targets = wakePullOuts(ordered);
+    const errors = [];
+    items.forEach(({ car, pose }, k) => {
+      const lateral = targets.get(car.id) ?? 0;
+      const x = pose.x - Math.sin(pose.heading) * lateral;
+      const z = pose.y + Math.cos(pose.heading) * lateral;
+      const box = paintedAt(spline, g.poleM - k * g.slotPitchM - GRID.carToFrontLineM);
+      const column = k % 2 === 0 ? g.poleColumnM : g.otherColumnM;
+      const nx = -Math.sin(box.h);
+      const nz = Math.cos(box.h);
+      const dx = x - (box.x + nx * column);
+      const dz = z - (box.z + nz * column);
+      const along = dx * Math.cos(box.h) + dz * Math.sin(box.h);
+      const across = dx * nx + dz * nz;
+      if (Math.abs(along) > TOL.alongM || Math.abs(across) > TOL.acrossM) errors.push(`slot ${k + 1}: ${along.toFixed(2)} m along, ${across.toFixed(2)} m across`);
+    });
+    expect(errors).toEqual([]);
   });
 });
