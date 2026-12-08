@@ -3,7 +3,7 @@
   "$comment": "RNF-07: esquema de data/balance/hud.json (presentación del HUD de sesión y de carrera; RF-3D-04, RF-CMD-04, RF-WKD-07, RNF-09). Esquema completo desde HUD-1, también para las claves de HUD-2..HUD-7 y WKD-1 (F1M24-GAMEPLAY §3.2). Lo comprueba components/playback.test.js.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["$comment", "version", "speedCallout", "carStep", "tower", "banners", "driverPanel", "pitDialog", "pitTimer", "start", "finish", "sc", "layout", "tags", "lapCountdown", "miniMap", "raceControl", "conditions", "broadcast", "transitionSec"],
+  "required": ["$comment", "version", "speedCallout", "carStep", "tower", "banners", "driverPanel", "pitDialog", "pitTimer", "start", "finish", "sc", "layout", "tags", "lapCountdown", "miniMap", "raceControl", "conditions", "broadcast", "flagBanner", "transitionSec"],
   "definitions": {
     "status": {
       "enum": ["behaviour", "pending", "measured", "NV"]
@@ -987,6 +987,63 @@
             "enabled": { "type": "boolean" },
             "showSec": { "type": "number", "minimum": 1, "maximum": 60 },
             "bars": { "type": "integer", "minimum": 4, "maximum": 48 },
+            "widthPx": { "$ref": "#/definitions/px" },
+            "heightPx": { "$ref": "#/definitions/px" }
+          }
+        }
+      }
+    },
+    "flagBanner": {
+      "$comment": "FLAG-HUD: gráfico de bandera de la dirección de carrera (components/flagBannerModel.js, FlagBanner.js).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "status", "enabled", "kinds", "priority", "colorVar", "greenAfter", "greenHoldSimSec", "sinceLap", "motion", "layout"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "status": { "$ref": "#/definitions/status" },
+        "enabled": { "type": "boolean" },
+        "kinds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["red", "scInThisLap", "sc", "vscEnding", "vsc", "doubleYellow", "yellow", "green"] }
+        },
+        "priority": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["red", "scInThisLap", "sc", "vscEnding", "vsc", "doubleYellow", "yellow", "green"],
+          "patternProperties": { "^(red|scInThisLap|sc|vscEnding|vsc|doubleYellow|yellow|green)$": { "type": "integer", "minimum": 0, "maximum": 1000 } }
+        },
+        "colorVar": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["red", "scInThisLap", "sc", "vscEnding", "vsc", "doubleYellow", "yellow", "green"],
+          "patternProperties": { "^(red|scInThisLap|sc|vscEnding|vsc|doubleYellow|yellow|green)$": { "type": "string", "pattern": "^--mn-[a-z0-9-]+$" } }
+        },
+        "greenAfter": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["sc", "vsc", "red"] }
+        },
+        "greenHoldSimSec": { "type": "number", "minimum": 0, "maximum": 120 },
+        "sinceLap": { "type": "boolean" },
+        "motion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enterMs", "exitMs", "minShowMs", "pulseMs", "sweepMs", "stripeMs"],
+          "properties": {
+            "enterMs": { "type": "number", "minimum": 0, "maximum": 3000 },
+            "exitMs": { "type": "number", "minimum": 0, "maximum": 3000 },
+            "minShowMs": { "type": "number", "minimum": 0, "maximum": 20000 },
+            "pulseMs": { "type": "number", "minimum": 100, "maximum": 10000 },
+            "sweepMs": { "type": "number", "minimum": 100, "maximum": 20000 },
+            "stripeMs": { "type": "number", "minimum": 100, "maximum": 20000 }
+          }
+        },
+        "layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["widthPx", "heightPx"],
+          "properties": {
             "widthPx": { "$ref": "#/definitions/px" },
             "heightPx": { "$ref": "#/definitions/px" }
           }

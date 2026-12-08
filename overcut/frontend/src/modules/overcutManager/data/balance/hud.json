@@ -429,6 +429,28 @@
       "heightPx": 76
     }
   },
+  "flagBanner": {
+    "$comment": "FLAG-HUD (2026-12-08; F1M24-GAMEPLAY §2.11-2.12 flag-header-sectors, event-banners, sc-pose-from-sim; RF-SIM-10, RF-3D-04, RNF-07, RNF-08, RNF-09, SRS §6.2): gráfico de retransmisión de la dirección de carrera en el directo (components/flagBannerModel.js y FlagBanner.js). Uno a la vez, el de mayor priority entre los que valen: amarilla local (por sector y curva) y doble amarilla de state.yellowZones, coche de seguridad con su fase (snapshot.sc), «entra esta vuelta», VSC y «VSC terminando» (snapshot.vsc.ending), bandera roja y la verde al acabar una neutralización (greenAfter: qué neutralizaciones la dan; greenHoldSimSec: segundos de carrera que dura en el aire tras el fin). Solo en su era (rules.raceControl: SC desde 1993, VSC desde 2015; roja y amarillas siempre). colorVar: variable CSS del tema por clase (referencia, nunca un color en código). motion: ms de entrada, salida, pulso del bloque de bandera, barrido de brillo y franjas; minShowMs: tiempo real mínimo en el aire antes de salir (que la verde se vea también a ×16). layout: tamaño de la zona flag de hudLayout.js, arriba en el centro bajo la barra de reproducción, lejos de la banda onboard y de las tarjetas. sinceLap: «desde la vuelta N» con la vuelta del líder. Con prefers-reduced-motion, placa fija sin animación. Diseño propio de OverCut (navy, oro, hueso; Archivo y Chivo Mono; esquina --mn-cut); de F1 Manager 24 y F1 TV ni assets, ni textos ni disposición. Lo comprueba components/flagBanner.test.js.",
+    "status": "behaviour",
+    "enabled": true,
+    "kinds": ["red", "scInThisLap", "sc", "vscEnding", "vsc", "doubleYellow", "yellow", "green"],
+    "priority": { "red": 100, "scInThisLap": 80, "sc": 70, "vscEnding": 60, "vsc": 50, "doubleYellow": 40, "yellow": 30, "green": 10 },
+    "colorVar": {
+      "red": "--mn-flag-red",
+      "scInThisLap": "--mn-flag-sc",
+      "sc": "--mn-flag-sc",
+      "vscEnding": "--mn-flag-sc",
+      "vsc": "--mn-flag-sc",
+      "doubleYellow": "--mn-flag-yellow",
+      "yellow": "--mn-flag-yellow",
+      "green": "--mn-flag-green"
+    },
+    "greenAfter": ["sc", "vsc", "red"],
+    "greenHoldSimSec": 12,
+    "sinceLap": true,
+    "motion": { "enterMs": 560, "exitMs": 380, "minShowMs": 2600, "pulseMs": 1200, "sweepMs": 2600, "stripeMs": 1400 },
+    "layout": { "widthPx": 480, "heightPx": 66 }
+  },
   "$transitionSec": "WKD-1 (session-options-transition, §2.12.2: hud.json transitionSec): segundos de la transición con el logotipo de OverCut entre pantallas del fin de semana; saltable y sin animación con prefers-reduced-motion. pending: null = la fija WKD-1; mientras, sin transición (hoy).",
   "transitionSec": null
 }
