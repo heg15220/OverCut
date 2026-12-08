@@ -1,7 +1,7 @@
 {
  "$comment": "GENERADO por tools/assets/build_assets.py: no editar a mano (SRS 4.3, RF-3D-01). Las rutas son relativas a /manager-assets/.",
  "version": 1,
- "hash": "d105d60194004a01",
+ "hash": "ca8f0d0e05ad5575",
  "baseUrl": "/manager-assets/",
  "cars": [
   {
@@ -219,21 +219,21 @@
    "lods": [
     {
      "file": "cars/1986/1986-lotus.lod0.glb",
-     "bytes": 5456956,
-     "sha256": "21499558160645b5",
+     "bytes": 4947080,
+     "sha256": "db784a36d1e073a9",
      "triangles": 207108
     },
     {
      "file": "cars/1986/1986-lotus.lod1.glb",
-     "bytes": 2353548,
-     "sha256": "0031d259d7163218",
-     "triangles": 82841
+     "bytes": 2129396,
+     "sha256": "703acef5b00666e6",
+     "triangles": 82836
     },
     {
      "file": "cars/1986/1986-lotus.lod2.glb",
-     "bytes": 840808,
-     "sha256": "087ac67cb54b08b4",
-     "triangles": 24848
+     "bytes": 764732,
+     "sha256": "a33a346bfe6b92fb",
+     "triangles": 24840
     }
    ],
    "thumb": "thumbs/1986-lotus.png",
@@ -289,7 +289,8 @@
     "Sketchfab https://sketchfab.com/3d-models/lotus-98t-f46eed62ec6f4027b358330ed8edb798: title 'Lotus 98T', licence 'CC Attribution', uploader Tiaan.Pretorius (Tiaan.Pretorius), published 2023-01-03",
     "GLB names: no game or mod signatures found (materials, nodes, images).",
     "Uploader Tiaan.Pretorius (3D artist, 7 models; bio \"started using blender in 2020\") presents it as one of \"the last few models that i have been working on the past few months\"; no game or mod names in the GLB. Own work."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 1986,
@@ -506,31 +507,31 @@
    "lods": [
     {
      "file": "cars/1990/1990-benetton.lod0.glb",
-     "bytes": 2657156,
-     "sha256": "db353a254ca0b2e0",
+     "bytes": 1849088,
+     "sha256": "c1ceddbbadd62abd",
      "triangles": 66087
     },
     {
      "file": "cars/1990/1990-benetton.lod1.glb",
-     "bytes": 1199496,
-     "sha256": "0915b76aec078b20",
-     "triangles": 26428
+     "bytes": 935044,
+     "sha256": "4ad39d621197ffad",
+     "triangles": 26425
     },
     {
      "file": "cars/1990/1990-benetton.lod2.glb",
-     "bytes": 555588,
-     "sha256": "c3a6109203b64973",
-     "triangles": 7923
+     "bytes": 466808,
+     "sha256": "e143561a00ae59fe",
+     "triangles": 7922
     }
    ],
    "hero": {
     "file": "cars/1990/1990-benetton.hero.glb",
-    "bytes": 2863152,
-    "sha256": "83bfa9125bcaa2be",
+    "bytes": 1967216,
+    "sha256": "cab4de2763860898",
     "triangles": 66087,
     "textureSize": [
      2048,
-     1024
+     512
     ]
    },
    "thumb": "thumbs/1990-benetton.png",
@@ -586,7 +587,8 @@
     "Sketchfab https://sketchfab.com/3d-models/1990-benetton-b190-058b376937df4eb88193f3024bf6455d: title '1990 Benetton B190', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-20",
     "GLB names: WCCARBODY.003 (ISI gMotor / rFactor livery slots); RIM_BLUR.003 (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 1991,
@@ -608,21 +610,21 @@
    "lods": [
     {
      "file": "cars/1991/1991-jordan.lod0.glb",
-     "bytes": 5656612,
-     "sha256": "04aaf8cf1174a5c4",
+     "bytes": 5648920,
+     "sha256": "d469c996ad7f9756",
      "triangles": 132351
     },
     {
      "file": "cars/1991/1991-jordan.lod1.glb",
-     "bytes": 2502720,
-     "sha256": "e9612e675e47c13c",
-     "triangles": 52934
+     "bytes": 2477872,
+     "sha256": "9d9ab43317e0705c",
+     "triangles": 52933
     },
     {
      "file": "cars/1991/1991-jordan.lod2.glb",
-     "bytes": 926520,
-     "sha256": "b812832d9caa3305",
-     "triangles": 15878
+     "bytes": 917328,
+     "sha256": "133cbfc585311c4c",
+     "triangles": 15871
     }
    ],
    "thumb": "thumbs/1991-jordan.png",
@@ -678,7 +680,8 @@
     "Sketchfab https://sketchfab.com/3d-models/1991-jordan-191-5202bca7872d403888c595a84dc0776f: title '1991 Jordan 191', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-20",
     "GLB names: RIM_BLUR_LF_56_78, RIM_BLUR_LF_mesh1_54_79, RIM_BLUR_LF_mesh2_55_81, RIM_BLUR_LR_16_20 (rFactor-style mod part names); COCKPIT_HR_244_241 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 1991,
@@ -700,21 +703,21 @@
    "lods": [
     {
      "file": "cars/1991/1991-mclaren.lod0.glb",
-     "bytes": 1201044,
-     "sha256": "79ded110386c21f6",
+     "bytes": 1195012,
+     "sha256": "176b4600df9a6bee",
      "triangles": 36923
     },
     {
      "file": "cars/1991/1991-mclaren.lod1.glb",
-     "bytes": 446512,
-     "sha256": "9fec5b8f8706534e",
-     "triangles": 14765
+     "bytes": 444412,
+     "sha256": "0437e4cd3e968ffb",
+     "triangles": 14763
     },
     {
      "file": "cars/1991/1991-mclaren.lod2.glb",
-     "bytes": 176640,
-     "sha256": "386a74133684a6d3",
-     "triangles": 4427
+     "bytes": 178868,
+     "sha256": "37e01c582d7a8d78",
+     "triangles": 4422
     }
    ],
    "thumb": "thumbs/1991-mclaren.png",
@@ -770,7 +773,8 @@
     "Sketchfab https://sketchfab.com/3d-models/1991-mclaren-mp46-f70ebfa6e11d41a595b3c82d8a0cdc55: title '1991 McLaren MP4/6', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-08",
     "GLB names: no game or mod signatures found (materials, nodes, images).",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 1992,
@@ -792,21 +796,21 @@
    "lods": [
     {
      "file": "cars/1992/1992-williams.lod0.glb",
-     "bytes": 3838328,
-     "sha256": "8481e3fd3dc5210e",
+     "bytes": 3396632,
+     "sha256": "99df8df7de180bac",
      "triangles": 56832
     },
     {
      "file": "cars/1992/1992-williams.lod1.glb",
-     "bytes": 1492556,
-     "sha256": "61ea8814594e037d",
-     "triangles": 22727
+     "bytes": 1338640,
+     "sha256": "65bfa495a6459062",
+     "triangles": 22724
     },
     {
      "file": "cars/1992/1992-williams.lod2.glb",
-     "bytes": 558744,
-     "sha256": "52d60d01d86b57ae",
-     "triangles": 6806
+     "bytes": 505140,
+     "sha256": "71101ddbfb5b6617",
+     "triangles": 6801
     }
    ],
    "thumb": "thumbs/1992-williams.png",
@@ -862,7 +866,8 @@
     "Sketchfab https://sketchfab.com/3d-models/1992-williams-fw14-3f5bce9286154ac38f2010ea931a9fb2: title '1992 Williams FW14', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-20",
     "GLB names: CARBFBD, WCCARBODY, WCCARBODY_IN (ISI gMotor / rFactor livery slots); FW14-TCAM (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 1993,
@@ -884,21 +889,21 @@
    "lods": [
     {
      "file": "cars/1993/1993-mclaren.lod0.glb",
-     "bytes": 838628,
-     "sha256": "0bcdc9fa670e0353",
+     "bytes": 831420,
+     "sha256": "32abf2354dbd0117",
      "triangles": 30564
     },
     {
      "file": "cars/1993/1993-mclaren.lod1.glb",
-     "bytes": 399368,
-     "sha256": "e7dbc0e99a4f3242",
-     "triangles": 12224
+     "bytes": 394212,
+     "sha256": "9047ef72c3444814",
+     "triangles": 12217
     },
     {
      "file": "cars/1993/1993-mclaren.lod2.glb",
-     "bytes": 158548,
-     "sha256": "514156be8ccafceb",
-     "triangles": 3665
+     "bytes": 157632,
+     "sha256": "993cdb02de34dd04",
+     "triangles": 3660
     }
    ],
    "thumb": "thumbs/1993-mclaren.png",
@@ -954,7 +959,8 @@
     "Sketchfab https://sketchfab.com/3d-models/1993-mclaren-mp48-bff5ac39599f4927b55d7a4b54b56938: title '1993 Mclaren MP4/8', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-03",
     "GLB names: no game or mod signatures found (materials, nodes, images).",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 1994,
@@ -976,27 +982,27 @@
    "lods": [
     {
      "file": "cars/1994/1994-benetton.lod0.glb",
-     "bytes": 6946956,
-     "sha256": "091450ff34bd2df7",
+     "bytes": 6926224,
+     "sha256": "e9e337276c0a0971",
      "triangles": 264659
     },
     {
      "file": "cars/1994/1994-benetton.lod1.glb",
-     "bytes": 3476036,
-     "sha256": "9e34e363541aa2fa",
-     "triangles": 110271
+     "bytes": 3463080,
+     "sha256": "dc0bebef41348341",
+     "triangles": 110264
     },
     {
      "file": "cars/1994/1994-benetton.lod2.glb",
-     "bytes": 1303960,
-     "sha256": "38607c73c0baefcf",
-     "triangles": 35279
+     "bytes": 1296288,
+     "sha256": "be75df5f8e5dc057",
+     "triangles": 35277
     }
    ],
    "hero": {
     "file": "cars/1994/1994-benetton.hero.glb",
-    "bytes": 7639820,
-    "sha256": "59d91cbecf46c087",
+    "bytes": 7619088,
+    "sha256": "22ea6abea8e24919",
     "triangles": 264659,
     "textureSize": [
      2048,
@@ -1056,7 +1062,8 @@
     "Sketchfab https://sketchfab.com/3d-models/1994-benetton-b194-55056ddc80ff4da7be35ff0c79953c34: title '1994 Benetton B194', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-12",
     "GLB names: EXT_Cerchioni.002, EXT_Decals.002, EXT_Decals_Opache.002, EXT_DiscoFreni.002 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 1994,
@@ -1078,27 +1085,27 @@
    "lods": [
     {
      "file": "cars/1994/1994-ferrari.lod0.glb",
-     "bytes": 3817844,
-     "sha256": "6fdc872da78f9883",
+     "bytes": 3797780,
+     "sha256": "0e0cd9311f73d2a5",
      "triangles": 205433
     },
     {
      "file": "cars/1994/1994-ferrari.lod1.glb",
-     "bytes": 2025872,
-     "sha256": "54990f9a6055e7b7",
-     "triangles": 82170
+     "bytes": 2013824,
+     "sha256": "4415b45a30e1674a",
+     "triangles": 82165
     },
     {
      "file": "cars/1994/1994-ferrari.lod2.glb",
-     "bytes": 910728,
-     "sha256": "2c8e0c7152017473",
-     "triangles": 24648
+     "bytes": 907760,
+     "sha256": "ed930800d4565c19",
+     "triangles": 24643
     }
    ],
    "hero": {
     "file": "cars/1994/1994-ferrari.hero.glb",
-    "bytes": 4958940,
-    "sha256": "5fe081d029d4d4cb",
+    "bytes": 4938876,
+    "sha256": "440fc7c6a29386e4",
     "triangles": 205433,
     "textureSize": [
      2048,
@@ -1158,7 +1165,8 @@
     "Sketchfab https://sketchfab.com/3d-models/1994-ferrari-412-t1-9f0e3609278143dd908e52305cca475f: title '1994 Ferrari 412 T1', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-08",
     "GLB names: EXT_Cerchioni, EXT_Cerchioni_Blur, EXT_Decals, EXT_Decals_Opache (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 1997,
@@ -1180,27 +1188,27 @@
    "lods": [
     {
      "file": "cars/1997/1997-benetton.lod0.glb",
-     "bytes": 2296296,
-     "sha256": "e5a0e54479c18caf",
+     "bytes": 1977420,
+     "sha256": "be6edd1eda159463",
      "triangles": 71098
     },
     {
      "file": "cars/1997/1997-benetton.lod1.glb",
-     "bytes": 1061840,
-     "sha256": "e692ff57922515a0",
-     "triangles": 28434
+     "bytes": 849080,
+     "sha256": "b1def59cd4fd1e0f",
+     "triangles": 28431
     },
     {
      "file": "cars/1997/1997-benetton.lod2.glb",
-     "bytes": 471652,
-     "sha256": "bf2f13b5bc9f2c3b",
-     "triangles": 8527
+     "bytes": 390524,
+     "sha256": "52f79211ff0362ff",
+     "triangles": 8525
     }
    ],
    "hero": {
     "file": "cars/1997/1997-benetton.hero.glb",
-    "bytes": 2689556,
-    "sha256": "3d8e591683750ac5",
+    "bytes": 2306880,
+    "sha256": "8fccf20f710a6552",
     "triangles": 71098,
     "textureSize": [
      2048,
@@ -1260,7 +1268,8 @@
     "Sketchfab https://sketchfab.com/3d-models/1997-benetton-b197-d4747f8373a6405aa8d5d187a05fee76: title '1997 Benetton B197', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-18",
     "GLB names: WCCARBODY (ISI gMotor / rFactor livery slots); RIM_BLUR, rim_blurred (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 1997,
@@ -1282,27 +1291,27 @@
    "lods": [
     {
      "file": "cars/1997/1997-ferrari.lod0.glb",
-     "bytes": 1333252,
-     "sha256": "eefb09dd88329f7e",
+     "bytes": 1240216,
+     "sha256": "3b53a8e7cff63718",
      "triangles": 53562
     },
     {
      "file": "cars/1997/1997-ferrari.lod1.glb",
-     "bytes": 762132,
-     "sha256": "e225c9fc1e1c0f91",
-     "triangles": 21419
+     "bytes": 670296,
+     "sha256": "de663ec997865e47",
+     "triangles": 21417
     },
     {
      "file": "cars/1997/1997-ferrari.lod2.glb",
-     "bytes": 395220,
-     "sha256": "78e893c77118287a",
-     "triangles": 6421
+     "bytes": 349248,
+     "sha256": "3b3b1083f177db8d",
+     "triangles": 6414
     }
    ],
    "hero": {
     "file": "cars/1997/1997-ferrari.hero.glb",
-    "bytes": 1827904,
-    "sha256": "ce94ffd8791b57df",
+    "bytes": 1662920,
+    "sha256": "5f28e4156f731d5c",
     "triangles": 53562,
     "textureSize": [
      2048,
@@ -1362,7 +1371,8 @@
     "Sketchfab https://sketchfab.com/3d-models/1997-ferrari-f310-b484d18bf1de40f5b664e30ac5e55efa: title '1997 Ferrari F310', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-20",
     "GLB names: CARBFBD, WCCARBODY (ISI gMotor / rFactor livery slots); RIM_BLUR, RIM_BLURRED (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 1997,
@@ -1384,27 +1394,27 @@
    "lods": [
     {
      "file": "cars/1997/1997-mclaren.lod0.glb",
-     "bytes": 2944352,
-     "sha256": "365f8165b72017af",
+     "bytes": 2634488,
+     "sha256": "cccbf5f3041e510e",
      "triangles": 59516
     },
     {
      "file": "cars/1997/1997-mclaren.lod1.glb",
-     "bytes": 1351072,
-     "sha256": "7c9ef9a67417d508",
-     "triangles": 23803
+     "bytes": 1132568,
+     "sha256": "9c4bcf0ff2988751",
+     "triangles": 23797
     },
     {
      "file": "cars/1997/1997-mclaren.lod2.glb",
-     "bytes": 582572,
-     "sha256": "0d1602db9c97d3db",
-     "triangles": 7135
+     "bytes": 508792,
+     "sha256": "a045c9dddf78230a",
+     "triangles": 7131
     }
    ],
    "hero": {
     "file": "cars/1997/1997-mclaren.hero.glb",
-    "bytes": 3316440,
-    "sha256": "e4309d602cb1d3bf",
+    "bytes": 2942776,
+    "sha256": "158e29dac7f697c0",
     "triangles": 59516,
     "textureSize": [
      2048,
@@ -1464,7 +1474,8 @@
     "Sketchfab https://sketchfab.com/3d-models/1997-mclaren-mp412-08f50f9c28624a63b772a7a1d1f49b60: title '1997 Mclaren MP4/12', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-21",
     "GLB names: CARBFBD, LAPSBK, PLACEBK, WCCARBODY (ISI gMotor / rFactor livery slots); RIM_BLUR, RIM_BLURRED (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 1997,
@@ -1486,27 +1497,27 @@
    "lods": [
     {
      "file": "cars/1997/1997-williams.lod0.glb",
-     "bytes": 1118564,
-     "sha256": "0222a4a49054f55d",
+     "bytes": 1020984,
+     "sha256": "7caf618ffdc8d08e",
      "triangles": 53516
     },
     {
      "file": "cars/1997/1997-williams.lod1.glb",
-     "bytes": 659792,
-     "sha256": "87eafc9b608ee10c",
-     "triangles": 21401
+     "bytes": 566412,
+     "sha256": "baab8c6df553eecf",
+     "triangles": 21398
     },
     {
      "file": "cars/1997/1997-williams.lod2.glb",
-     "bytes": 382464,
-     "sha256": "51ea6e669c46b0be",
-     "triangles": 6411
+     "bytes": 339532,
+     "sha256": "6c56fbe7465d1128",
+     "triangles": 6400
     }
    ],
    "hero": {
     "file": "cars/1997/1997-williams.hero.glb",
-    "bytes": 1399128,
-    "sha256": "6eba17caa1a97e7e",
+    "bytes": 1229432,
+    "sha256": "e2d445ee5bc0e2e0",
     "triangles": 53516,
     "textureSize": [
      2048,
@@ -1566,7 +1577,8 @@
     "Sketchfab https://sketchfab.com/3d-models/1997-williams-fw19-19831266941a4a7697fe29a3f9154e47: title '1997 Williams FW19', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-25",
     "GLB names: CARBFBD.001, WCCARBODY.009, WCCARBODY_IN.001, WCEXTRA1.001 (ISI gMotor / rFactor livery slots); RIM_BLUR.009, RIM_BLURRED.001 (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 1998,
@@ -1588,31 +1600,31 @@
    "lods": [
     {
      "file": "cars/1998/1998-mclaren.lod0.glb",
-     "bytes": 3744344,
-     "sha256": "ffa7bae6c1bed475",
+     "bytes": 2763732,
+     "sha256": "eb7f4db7bfb06e07",
      "triangles": 151222
     },
     {
      "file": "cars/1998/1998-mclaren.lod1.glb",
-     "bytes": 1719972,
-     "sha256": "b65629b60c5f1387",
-     "triangles": 60484
+     "bytes": 1426604,
+     "sha256": "cc5f0e0cba206b08",
+     "triangles": 60483
     },
     {
      "file": "cars/1998/1998-mclaren.lod2.glb",
-     "bytes": 713292,
-     "sha256": "a888a3816f2f8cab",
-     "triangles": 18140
+     "bytes": 632288,
+     "sha256": "e1cfb428108e7299",
+     "triangles": 18138
     }
    ],
    "hero": {
     "file": "cars/1998/1998-mclaren.hero.glb",
-    "bytes": 4850892,
-    "sha256": "ec92e372245a88f1",
+    "bytes": 3154088,
+    "sha256": "127ebe9898ebeac2",
     "triangles": 151222,
     "textureSize": [
      2048,
-     2048
+     1024
     ]
    },
    "thumb": "thumbs/1998-mclaren.png",
@@ -1668,7 +1680,8 @@
     "Sketchfab https://sketchfab.com/3d-models/1998-mclaren-mp413-9d5de03c27ee42f498245e810f87af9c: title '1998 Mclaren MP4/13', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-10-24",
     "GLB names: no game or mod signatures found (materials, nodes, images).",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 1999,
@@ -1690,21 +1703,21 @@
    "lods": [
     {
      "file": "cars/1999/1999-arrows.lod0.glb",
-     "bytes": 7986168,
-     "sha256": "d9df37ace59e6fd1",
+     "bytes": 7599536,
+     "sha256": "aa2eaee56c3a39e3",
      "triangles": 331695
     },
     {
      "file": "cars/1999/1999-arrows.lod1.glb",
-     "bytes": 4712992,
-     "sha256": "2860ed169e8cc80d",
-     "triangles": 132674
+     "bytes": 4537928,
+     "sha256": "b1c142d930836315",
+     "triangles": 132670
     },
     {
      "file": "cars/1999/1999-arrows.lod2.glb",
-     "bytes": 1874052,
-     "sha256": "8c24ca3e05fd4775",
-     "triangles": 39798
+     "bytes": 1799164,
+     "sha256": "1f0346871968fbe7",
+     "triangles": 39792
     }
    ],
    "thumb": "thumbs/1999-arrows.png",
@@ -1760,7 +1773,8 @@
     "Sketchfab https://sketchfab.com/3d-models/1999-arrows-a20-47fdc5f77e7b4f2591d4156f5181b08a: title '1999 Arrows A20', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-14",
     "GLB names: CALIPER_LF_SUB0_rtt_carbon_0_119, CALIPER_LF_SUB1_rtt_caliper_0_117, CALIPER_LR_SUB0_rtt_carbon_0_85, CALIPER_LR_SUB1_rtt_caliper_0_83 (rFactor-style mod part names); COCKPIT_HR_170, COCKPIT_LR_198 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2000,
@@ -1782,31 +1796,31 @@
    "lods": [
     {
      "file": "cars/2000/2000-ferrari.lod0.glb",
-     "bytes": 5986616,
-     "sha256": "25f6a8b548841166",
+     "bytes": 4915464,
+     "sha256": "7f7fc11aec384a0d",
      "triangles": 328009
     },
     {
      "file": "cars/2000/2000-ferrari.lod1.glb",
-     "bytes": 3058476,
-     "sha256": "1f59d5c984e52354",
+     "bytes": 2542864,
+     "sha256": "5338374f71bd94a0",
      "triangles": 131200
     },
     {
      "file": "cars/2000/2000-ferrari.lod2.glb",
-     "bytes": 1161012,
-     "sha256": "5d98b98d5aedaf08",
+     "bytes": 1005012,
+     "sha256": "f8a8e44e48a2fd0f",
      "triangles": 39356
     }
    ],
    "hero": {
     "file": "cars/2000/2000-ferrari.hero.glb",
-    "bytes": 7916892,
-    "sha256": "82218d56d4c74515",
+    "bytes": 6730820,
+    "sha256": "f857b85893fc274d",
     "triangles": 328009,
     "textureSize": [
      2048,
-     1024
+     0
     ]
    },
    "thumb": "thumbs/2000-ferrari.png",
@@ -1862,7 +1876,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2000-ferrari-f2000-bb2ef06bdc2f43a189547f42cf77a8a2: title '2000 Ferrari F2000', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-01",
     "GLB names: WCCARBODY.001 (ISI gMotor / rFactor livery slots); rim_blur.001, rim_blur_int.001, tcam.001 (rFactor-style mod part names); INT_DISC.001 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2001,
@@ -1884,27 +1899,27 @@
    "lods": [
     {
      "file": "cars/2001/2001-ferrari.lod0.glb",
-     "bytes": 6871860,
-     "sha256": "3aea68411afe97e3",
+     "bytes": 6783080,
+     "sha256": "283e70483a21d753",
      "triangles": 214317
     },
     {
      "file": "cars/2001/2001-ferrari.lod1.glb",
-     "bytes": 3938372,
-     "sha256": "a19135603c62c93b",
-     "triangles": 85721
+     "bytes": 3860384,
+     "sha256": "30fff43865e559e8",
+     "triangles": 85720
     },
     {
      "file": "cars/2001/2001-ferrari.lod2.glb",
-     "bytes": 1494644,
-     "sha256": "77a1b4628a535c01",
-     "triangles": 25714
+     "bytes": 1432536,
+     "sha256": "85e1acbcd38d9de9",
+     "triangles": 25711
     }
    ],
    "hero": {
     "file": "cars/2001/2001-ferrari.hero.glb",
-    "bytes": 7120320,
-    "sha256": "a618643145d7008a",
+    "bytes": 7031528,
+    "sha256": "edb615b8f1586bb6",
     "triangles": 214317,
     "textureSize": [
      2048,
@@ -1964,7 +1979,8 @@
     "Sketchfab https://sketchfab.com/3d-models/ferrari-f2001-dafd84748fa44e49bc2bbe9411b52ac6: title 'ferrari_f2001', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-09-19",
     "GLB names: CARBFBD_1.001 (ISI gMotor / rFactor livery slots); EXT_BODY_MAIN.001, EXT_BODY_NOSE_CONE.001, EXT_CF_CLEARCOAT.001, EXT_CF_RAW.001 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2002,
@@ -1986,27 +2002,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-bar.lod0.glb",
-     "bytes": 4467640,
-     "sha256": "239e10ed89e6a432",
+     "bytes": 4286684,
+     "sha256": "2b542a131cdc4a93",
      "triangles": 92032
     },
     {
      "file": "cars/2002/2002-bar.lod1.glb",
-     "bytes": 2258432,
-     "sha256": "03bc0358561a43be",
-     "triangles": 36807
+     "bytes": 2181168,
+     "sha256": "973569da429582f1",
+     "triangles": 36802
     },
     {
      "file": "cars/2002/2002-bar.lod2.glb",
-     "bytes": 973084,
-     "sha256": "d2240a3089b8bbfe",
-     "triangles": 13311
+     "bytes": 948156,
+     "sha256": "14adc37c6340c653",
+     "triangles": 13764
     }
    ],
    "hero": {
     "file": "cars/2002/2002-bar.hero.glb",
-    "bytes": 5061652,
-    "sha256": "21fae0bb03bc5dcb",
+    "bytes": 4880696,
+    "sha256": "fb35a761b4303ed9",
     "triangles": 92032,
     "textureSize": [
      2048,
@@ -2066,7 +2082,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2002-bar-004-dc15caec6e864c189749376186a3740f: title '2002 BAR 004', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-12",
     "GLB names: CARBFBDNOSPEC (ISI gMotor / rFactor livery slots); RIM_BLUR (rFactor-style mod part names); INT_Carbon2_Mult150, INT_Styrofoam (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2002,
@@ -2088,21 +2105,21 @@
    "lods": [
     {
      "file": "cars/2002/2002-ferrari.lod0.glb",
-     "bytes": 7980336,
-     "sha256": "2dd16e2c25386eae",
+     "bytes": 7146768,
+     "sha256": "775168a7c54189cf",
      "triangles": 117603
     },
     {
      "file": "cars/2002/2002-ferrari.lod1.glb",
-     "bytes": 3791472,
-     "sha256": "ee50787725cd3f26",
-     "triangles": 47036
+     "bytes": 3508916,
+     "sha256": "8b3cd3542ea5fb2f",
+     "triangles": 47034
     },
     {
      "file": "cars/2002/2002-ferrari.lod2.glb",
-     "bytes": 1485292,
-     "sha256": "38b49cf1b3c3e916",
-     "triangles": 14100
+     "bytes": 1406212,
+     "sha256": "2378942f654e4b0b",
+     "triangles": 14096
     }
    ],
    "thumb": "thumbs/2002-ferrari.png",
@@ -2158,7 +2175,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2002-ferrari-f2002-cf638e7ccd4d42a4bcfdbd4de7eaeddf: title '2002 Ferrari F2002', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-12",
     "GLB names: CARBFBDNOSPEC.002, WCEXTRA7 (ISI gMotor / rFactor livery slots); INT_Carbon2_Mult150.002, INT_Styrofoam.002 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2002,
@@ -2180,27 +2198,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-jaguar.lod0.glb",
-     "bytes": 3120508,
-     "sha256": "4cc7a85443407c98",
+     "bytes": 2932960,
+     "sha256": "164f4c22d7923788",
      "triangles": 85981
     },
     {
      "file": "cars/2002/2002-jaguar.lod1.glb",
-     "bytes": 1822928,
-     "sha256": "51a2799a45024ba2",
-     "triangles": 34388
+     "bytes": 1750136,
+     "sha256": "8e6f63cd6b0a3ec4",
+     "triangles": 34386
     },
     {
      "file": "cars/2002/2002-jaguar.lod2.glb",
-     "bytes": 840508,
-     "sha256": "c31d76a16eb98cc5",
-     "triangles": 12429
+     "bytes": 817432,
+     "sha256": "54446b3e49602f6e",
+     "triangles": 13001
     }
    ],
    "hero": {
     "file": "cars/2002/2002-jaguar.hero.glb",
-    "bytes": 3576696,
-    "sha256": "1f40de66b974bc81",
+    "bytes": 3389148,
+    "sha256": "4b569fd5bb3f62f4",
     "triangles": 85981,
     "textureSize": [
      2048,
@@ -2260,7 +2278,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2002-jaguar-r3-c092255c5031416e82b6f6c3ef79c2b1: title '2002 Jaguar R3', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-12",
     "GLB names: CARBFBDNOSPEC.003 (ISI gMotor / rFactor livery slots); RIM_BLUR.002 (rFactor-style mod part names); INT_Carbon2_Mult150.003, INT_Styrofoam.003 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2002,
@@ -2282,27 +2301,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-jordan.lod0.glb",
-     "bytes": 4220728,
-     "sha256": "7e7d18c3d9167880",
+     "bytes": 3376184,
+     "sha256": "4034658217f86460",
      "triangles": 94734
     },
     {
      "file": "cars/2002/2002-jordan.lod1.glb",
-     "bytes": 2345952,
-     "sha256": "4a2c5e5bb91ac7ab",
-     "triangles": 37891
+     "bytes": 2057760,
+     "sha256": "d57c1a351c2504dd",
+     "triangles": 37888
     },
     {
      "file": "cars/2002/2002-jordan.lod2.glb",
-     "bytes": 988872,
-     "sha256": "4a669bdbe43699c0",
-     "triangles": 13032
+     "bytes": 912760,
+     "sha256": "c027cbd4adbe07ef",
+     "triangles": 13600
     }
    ],
    "hero": {
     "file": "cars/2002/2002-jordan.hero.glb",
-    "bytes": 4762388,
-    "sha256": "a87eb0dd44d2f972",
+    "bytes": 3944660,
+    "sha256": "598a30ba3478dfda",
     "triangles": 94734,
     "textureSize": [
      2048,
@@ -2362,7 +2381,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2002-jordan-ej12-bce93554b3dd46ed9e80b79d299d10b6: title '2002 Jordan EJ12', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-12",
     "GLB names: CARBFBDNOSPEC.004 (ISI gMotor / rFactor livery slots); RIM_BLUR.003 (rFactor-style mod part names); INT_Carbon2_Mult150.004, INT_Styrofoam.004 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2002,
@@ -2384,27 +2404,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-mclaren.lod0.glb",
-     "bytes": 6613596,
-     "sha256": "c98bb7614f935ab6",
+     "bytes": 5892328,
+     "sha256": "cad5097111cac1e4",
      "triangles": 82934
     },
     {
      "file": "cars/2002/2002-mclaren.lod1.glb",
-     "bytes": 2924012,
-     "sha256": "2a1309cea7949976",
-     "triangles": 33168
+     "bytes": 2677180,
+     "sha256": "c3e76d27e1bd613f",
+     "triangles": 33164
     },
     {
      "file": "cars/2002/2002-mclaren.lod2.glb",
-     "bytes": 1165144,
-     "sha256": "a70fe9d525ac9a94",
-     "triangles": 9947
+     "bytes": 1091444,
+     "sha256": "8c92feadae35991f",
+     "triangles": 9941
     }
    ],
    "hero": {
     "file": "cars/2002/2002-mclaren.hero.glb",
-    "bytes": 7112956,
-    "sha256": "171ba7c94fe91800",
+    "bytes": 6418508,
+    "sha256": "cb764fba3e64794b",
     "triangles": 82934,
     "textureSize": [
      2048,
@@ -2464,7 +2484,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2002-mclaren-mp4-17-bf74904934284bbbb5e3c69f1650bdba: title '2002 McLaren MP4-17', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-12",
     "GLB names: CARBFBDNOSPEC.005 (ISI gMotor / rFactor livery slots); vehicle_revs_type1 (Codemasters F1 game shader names); RIM_BLUR.004, RIM_BLURRED (rFactor-style mod part names); INT_Carbon2_Mult150.005, INT_Styrofoam.005 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2002,
@@ -2486,27 +2507,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-minardi.lod0.glb",
-     "bytes": 4224732,
-     "sha256": "0d94edd8cf4d80f7",
+     "bytes": 3387068,
+     "sha256": "edfe3cb8560e7031",
      "triangles": 106615
     },
     {
      "file": "cars/2002/2002-minardi.lod1.glb",
-     "bytes": 2134124,
-     "sha256": "6b69fafc8ce93018",
+     "bytes": 1849592,
+     "sha256": "f2ea687396374395",
      "triangles": 42640
     },
     {
      "file": "cars/2002/2002-minardi.lod2.glb",
-     "bytes": 899520,
-     "sha256": "d2b0c05d6b3bf2ff",
-     "triangles": 12786
+     "bytes": 819200,
+     "sha256": "8e8cee0e79e38003",
+     "triangles": 12785
     }
    ],
    "hero": {
     "file": "cars/2002/2002-minardi.hero.glb",
-    "bytes": 4668760,
-    "sha256": "eab5cc9e59f8acd9",
+    "bytes": 3857908,
+    "sha256": "6afd667c87806e64",
     "triangles": 106615,
     "textureSize": [
      2048,
@@ -2566,7 +2587,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2002-minardi-ps02-05caa6f052f3475793c704ee12b924c8: title '2002 Minardi PS02', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-12",
     "GLB names: CARBFBDNOSPEC.006 (ISI gMotor / rFactor livery slots); INT_Carbon2_Mult150.006, INT_Styrofoam.006 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2002,
@@ -2588,27 +2610,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-renault.lod0.glb",
-     "bytes": 2324052,
-     "sha256": "d9b325aac050c0ce",
+     "bytes": 2145964,
+     "sha256": "fe894b03f39197ad",
      "triangles": 109864
     },
     {
      "file": "cars/2002/2002-renault.lod1.glb",
-     "bytes": 1275200,
-     "sha256": "c3ff608f4b66c811",
-     "triangles": 43942
+     "bytes": 1203852,
+     "sha256": "85072978df5347fd",
+     "triangles": 43938
     },
     {
      "file": "cars/2002/2002-renault.lod2.glb",
-     "bytes": 587200,
-     "sha256": "05459a9ca15251c3",
-     "triangles": 13172
+     "bytes": 558296,
+     "sha256": "9ac5f6f64455a6eb",
+     "triangles": 13173
     }
    ],
    "hero": {
     "file": "cars/2002/2002-renault.hero.glb",
-    "bytes": 3062304,
-    "sha256": "64b6cd9784ef2bc0",
+    "bytes": 2884216,
+    "sha256": "5a066d4025f9e3e2",
     "triangles": 109864,
     "textureSize": [
      2048,
@@ -2668,7 +2690,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2002-renault-r202-cbe7eb771ead4589adc2ff3264275a00: title '2002 Renault R202', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-12",
     "GLB names: CARBFBDNOSPEC.007 (ISI gMotor / rFactor livery slots); INT_Carbon2_Mult150.007, INT_Styrofoam.007 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2002,
@@ -2690,27 +2713,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-sauber.lod0.glb",
-     "bytes": 3949852,
-     "sha256": "d6f05ca9552020a4",
+     "bytes": 3117840,
+     "sha256": "f6e6696c21769d96",
      "triangles": 110302
     },
     {
      "file": "cars/2002/2002-sauber.lod1.glb",
-     "bytes": 2017676,
-     "sha256": "21b178399ea46da2",
-     "triangles": 44117
+     "bytes": 1740592,
+     "sha256": "983e1c9fef05b907",
+     "triangles": 44114
     },
     {
      "file": "cars/2002/2002-sauber.lod2.glb",
-     "bytes": 870476,
-     "sha256": "982a834928cd8c03",
-     "triangles": 13231
+     "bytes": 792736,
+     "sha256": "4d232f556852cba0",
+     "triangles": 13229
     }
    ],
    "hero": {
     "file": "cars/2002/2002-sauber.hero.glb",
-    "bytes": 4141048,
-    "sha256": "77475a816f129c7e",
+    "bytes": 3335852,
+    "sha256": "4fadd00ae637e0a1",
     "triangles": 110302,
     "textureSize": [
      2048,
@@ -2770,7 +2793,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2002-sauber-c21-1c441316437d43e3b9a4f1b65c0e1547: title '2002 Sauber C21', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-12",
     "GLB names: CARBFBDNOSPEC.008 (ISI gMotor / rFactor livery slots); INT_Carbon2_Mult150.008, INT_Styrofoam.008 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2002,
@@ -2792,27 +2816,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-toyota.lod0.glb",
-     "bytes": 4934468,
-     "sha256": "63b87c50e7f311b1",
+     "bytes": 4095624,
+     "sha256": "4936c187e17c8c9f",
      "triangles": 111102
     },
     {
      "file": "cars/2002/2002-toyota.lod1.glb",
-     "bytes": 2389384,
-     "sha256": "a5aecee89c9e3820",
-     "triangles": 44437
+     "bytes": 2105348,
+     "sha256": "7f197a8aa12955be",
+     "triangles": 44436
     },
     {
      "file": "cars/2002/2002-toyota.lod2.glb",
-     "bytes": 963148,
-     "sha256": "640a2c1a0dd0786f",
-     "triangles": 13325
+     "bytes": 877460,
+     "sha256": "12764ff4bb98d5fd",
+     "triangles": 13324
     }
    ],
    "hero": {
     "file": "cars/2002/2002-toyota.hero.glb",
-    "bytes": 5294116,
-    "sha256": "6644100c462039a4",
+    "bytes": 4482096,
+    "sha256": "0d8737a820803521",
     "triangles": 111102,
     "textureSize": [
      2048,
@@ -2872,7 +2896,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2002-toyota-tf102-bc7a8682038c46c8adc975f38d3da0d2: title '2002 Toyota TF102', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-12",
     "GLB names: CARBFBDNOSPEC.009 (ISI gMotor / rFactor livery slots); INT_Carbon2_Mult150.009, INT_Styrofoam.009 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2002,
@@ -2894,27 +2919,27 @@
    "lods": [
     {
      "file": "cars/2002/2002-williams.lod0.glb",
-     "bytes": 2459860,
-     "sha256": "29e5fc4fbf8e623b",
+     "bytes": 2269528,
+     "sha256": "654c71b106cfbff7",
      "triangles": 151034
     },
     {
      "file": "cars/2002/2002-williams.lod1.glb",
-     "bytes": 1460940,
-     "sha256": "093f8c1339b2bb49",
-     "triangles": 60411
+     "bytes": 1381008,
+     "sha256": "0ac4c524dc766131",
+     "triangles": 60409
     },
     {
      "file": "cars/2002/2002-williams.lod2.glb",
-     "bytes": 679076,
-     "sha256": "761f4a3692b2f39a",
-     "triangles": 20336
+     "bytes": 650856,
+     "sha256": "ad7235acff463f0f",
+     "triangles": 20799
     }
    ],
    "hero": {
     "file": "cars/2002/2002-williams.hero.glb",
-    "bytes": 2986560,
-    "sha256": "5fa5fd108f18df7c",
+    "bytes": 2796232,
+    "sha256": "94b9f7c8c95cc923",
     "triangles": 151034,
     "textureSize": [
      2048,
@@ -2974,7 +2999,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2002-williams-fw24-126f423e5bda4361b274bc9e974e5770: title '2002 Williams FW24', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-12",
     "GLB names: CARBFBDNOSPEC.010 (ISI gMotor / rFactor livery slots); RIM_BLUR.005 (rFactor-style mod part names); INT_Carbon2_Mult150.010, INT_Styrofoam.010 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2003,
@@ -2996,21 +3022,21 @@
    "lods": [
     {
      "file": "cars/2003/2003-renault.lod0.glb",
-     "bytes": 1655256,
-     "sha256": "9e0e7de32bf52e7e",
+     "bytes": 1605060,
+     "sha256": "ca4851b3fa0604d6",
      "triangles": 110721
     },
     {
      "file": "cars/2003/2003-renault.lod1.glb",
-     "bytes": 1026052,
-     "sha256": "6e9322d85b2d40a8",
-     "triangles": 44284
+     "bytes": 978840,
+     "sha256": "3ab156744f4e4659",
+     "triangles": 44280
     },
     {
      "file": "cars/2003/2003-renault.lod2.glb",
-     "bytes": 488280,
-     "sha256": "f3859b9bb0c55ef6",
-     "triangles": 13280
+     "bytes": 461708,
+     "sha256": "9a209acfacc286ad",
+     "triangles": 13279
     }
    ],
    "thumb": "thumbs/2003-renault.png",
@@ -3066,7 +3092,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2003-renault-r23-bfc4b8cb1422443b8ea76a9fb172bd49: title '2003 Renault R23', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-03",
     "GLB names: no game or mod signatures found (materials, nodes, images).",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2004,
@@ -3088,21 +3115,21 @@
    "lods": [
     {
      "file": "cars/2004/2004-ferrari.lod0.glb",
-     "bytes": 4959860,
-     "sha256": "c85659a8ec799552",
+     "bytes": 4279304,
+     "sha256": "9d079eba8aba0517",
      "triangles": 262449
     },
     {
      "file": "cars/2004/2004-ferrari.lod1.glb",
-     "bytes": 2970712,
-     "sha256": "412325d3409157c4",
-     "triangles": 104965
+     "bytes": 2521272,
+     "sha256": "2b83ce0bb4685c66",
+     "triangles": 104967
     },
     {
      "file": "cars/2004/2004-ferrari.lod2.glb",
-     "bytes": 1186568,
-     "sha256": "b60ad3922dd8ea41",
-     "triangles": 31477
+     "bytes": 985304,
+     "sha256": "dd55e9abe801333f",
+     "triangles": 31475
     }
    ],
    "thumb": "thumbs/2004-ferrari.png",
@@ -3158,7 +3185,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2004-ferrari-f2004-827e64acecba4f008759ae30a5bfeecc: title '2004 Ferrari F2004', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-04",
     "GLB names: Meshpart10Mtl.001, Meshpart11Mtl.001, Meshpart12Mtl.001, Meshpart13Mtl.001 (Roblox MeshPart export)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2004,
@@ -3180,27 +3208,27 @@
    "lods": [
     {
      "file": "cars/2004/2004-mclaren.lod0.glb",
-     "bytes": 5409060,
-     "sha256": "e837f587e43cc2c4",
+     "bytes": 4717736,
+     "sha256": "21a9d291270acbdd",
      "triangles": 293813
     },
     {
      "file": "cars/2004/2004-mclaren.lod1.glb",
-     "bytes": 2737496,
-     "sha256": "9beed0b9432b7508",
-     "triangles": 117522
+     "bytes": 2306628,
+     "sha256": "aa17e158bf680fc9",
+     "triangles": 117520
     },
     {
      "file": "cars/2004/2004-mclaren.lod2.glb",
-     "bytes": 1015064,
-     "sha256": "2744513c394f075d",
-     "triangles": 35166
+     "bytes": 880232,
+     "sha256": "a3d7f9e82da0b58c",
+     "triangles": 35162
     }
    ],
    "hero": {
     "file": "cars/2004/2004-mclaren.hero.glb",
-    "bytes": 6244168,
-    "sha256": "f86244fdef6c4310",
+    "bytes": 5379932,
+    "sha256": "488201edf4752c08",
     "triangles": 293813,
     "textureSize": [
      2048,
@@ -3260,7 +3288,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2004-mclaren-mp419-0bd6ab9a9e284de5b103a34be3fff371: title '2004 Mclaren MP4/19', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-10-24",
     "GLB names: WCCARBODY, WCEXTRA (ISI gMotor / rFactor livery slots)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2004,
@@ -3282,27 +3311,27 @@
    "lods": [
     {
      "file": "cars/2004/2004-renault.lod0.glb",
-     "bytes": 3148860,
-     "sha256": "6aea2e35deb74e51",
+     "bytes": 3098736,
+     "sha256": "ed53b958350f30f8",
      "triangles": 184874
     },
     {
      "file": "cars/2004/2004-renault.lod1.glb",
-     "bytes": 1760276,
-     "sha256": "e947128b491eb9ab",
-     "triangles": 73948
+     "bytes": 1723328,
+     "sha256": "766755ffbf909f1f",
+     "triangles": 73942
     },
     {
      "file": "cars/2004/2004-renault.lod2.glb",
-     "bytes": 813348,
-     "sha256": "ba528e725a3cab8e",
-     "triangles": 22181
+     "bytes": 791968,
+     "sha256": "4803f038f02bc034",
+     "triangles": 22175
     }
    ],
    "hero": {
     "file": "cars/2004/2004-renault.hero.glb",
-    "bytes": 3765396,
-    "sha256": "efef6c502c90d2b8",
+    "bytes": 3715272,
+    "sha256": "3bb5f4c4f23e1de0",
     "triangles": 184874,
     "textureSize": [
      2048,
@@ -3362,7 +3391,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2004-renault-r24-e2e0866d169f4a19bc0feea7d963f301: title '2004 Renault R24', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-14",
     "GLB names: no game or mod signatures found (materials, nodes, images).",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2005,
@@ -3384,27 +3414,27 @@
    "lods": [
     {
      "file": "cars/2005/2005-bar.lod0.glb",
-     "bytes": 4257304,
-     "sha256": "d22e757fe00c1f9f",
+     "bytes": 3384296,
+     "sha256": "86428515f5b2fb18",
      "triangles": 128062
     },
     {
      "file": "cars/2005/2005-bar.lod1.glb",
-     "bytes": 2540440,
-     "sha256": "4ff4d5d890f3b811",
-     "triangles": 51222
+     "bytes": 2244396,
+     "sha256": "2f5bba63ead36d04",
+     "triangles": 51213
     },
     {
      "file": "cars/2005/2005-bar.lod2.glb",
-     "bytes": 1078316,
-     "sha256": "f0b330c92768a964",
-     "triangles": 15362
+     "bytes": 977100,
+     "sha256": "c92afe5a2dc020c2",
+     "triangles": 15356
     }
    ],
    "hero": {
     "file": "cars/2005/2005-bar.hero.glb",
-    "bytes": 4521416,
-    "sha256": "21957d88542a78a6",
+    "bytes": 3675232,
+    "sha256": "ec156e8c5015456d",
     "triangles": 128062,
     "textureSize": [
      2048,
@@ -3463,7 +3493,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2005-bar-007-271096708f244c5eba56f7a3c53fe375: title '2005 BAR 007', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-06",
     "GLB materials WCCARBODY, WCEXTRA0, WCEXTRA1, CARBFBD, GEARSBK, SPEEDBK, PLACEBK, LAPSBK (ISI gMotor / rFactor car template) and CTDP_TECH (CTDP, the rFactor F1 mod team); nodes f1_2005_<team>. The 2005 McLaren and Minardi reuse c_mclaren_08_steeringwheel from a 2008 mod.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2005,
@@ -3485,21 +3516,21 @@
    "lods": [
     {
      "file": "cars/2005/2005-ferrari.lod0.glb",
-     "bytes": 4057748,
-     "sha256": "91ead600f4281c7b",
+     "bytes": 3197112,
+     "sha256": "9ad49b472f9a1016",
      "triangles": 156052
     },
     {
      "file": "cars/2005/2005-ferrari.lod1.glb",
-     "bytes": 2378376,
-     "sha256": "c36c5fc05d6157a2",
-     "triangles": 62419
+     "bytes": 2073072,
+     "sha256": "e57476ab06db4c33",
+     "triangles": 62415
     },
     {
      "file": "cars/2005/2005-ferrari.lod2.glb",
-     "bytes": 1087012,
-     "sha256": "d37ba78f9f9eb7ca",
-     "triangles": 18724
+     "bytes": 980868,
+     "sha256": "b44cbc37b8edf067",
+     "triangles": 18717
     }
    ],
    "thumb": "thumbs/2005-ferrari.png",
@@ -3554,7 +3585,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2005-ferrari-f2005-630908b3713e4dde818d5af3e43ebda4: title '2005 Ferrari F2005', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-06",
     "GLB materials WCCARBODY, WCEXTRA0, WCEXTRA1, CARBFBD, GEARSBK, SPEEDBK, PLACEBK, LAPSBK (ISI gMotor / rFactor car template) and CTDP_TECH (CTDP, the rFactor F1 mod team); nodes f1_2005_<team>. The 2005 McLaren and Minardi reuse c_mclaren_08_steeringwheel from a 2008 mod.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2005,
@@ -3576,21 +3608,21 @@
    "lods": [
     {
      "file": "cars/2005/2005-jordan.lod0.glb",
-     "bytes": 3754364,
-     "sha256": "94c314decef1166e",
+     "bytes": 2889220,
+     "sha256": "3fec77740a458548",
      "triangles": 112375
     },
     {
      "file": "cars/2005/2005-jordan.lod1.glb",
-     "bytes": 2224704,
-     "sha256": "c166bff0f1e83d5e",
-     "triangles": 44945
+     "bytes": 1919224,
+     "sha256": "f8625dd10a193aba",
+     "triangles": 44941
     },
     {
      "file": "cars/2005/2005-jordan.lod2.glb",
-     "bytes": 988204,
-     "sha256": "0c09eed5e222a09a",
-     "triangles": 13479
+     "bytes": 886832,
+     "sha256": "f4eb0c2e182c3fe7",
+     "triangles": 13476
     }
    ],
    "thumb": "thumbs/2005-jordan.png",
@@ -3645,7 +3677,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2005-jordan-ej15-42587147465547eeba3a80d0fd21d459: title '2005 Jordan EJ15', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-06",
     "GLB materials WCCARBODY, WCEXTRA0, WCEXTRA1, CARBFBD, GEARSBK, SPEEDBK, PLACEBK, LAPSBK (ISI gMotor / rFactor car template) and CTDP_TECH (CTDP, the rFactor F1 mod team); nodes f1_2005_<team>. The 2005 McLaren and Minardi reuse c_mclaren_08_steeringwheel from a 2008 mod.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2005,
@@ -3667,27 +3700,27 @@
    "lods": [
     {
      "file": "cars/2005/2005-mclaren.lod0.glb",
-     "bytes": 4322184,
-     "sha256": "199c5f0aa9bba829",
+     "bytes": 3434328,
+     "sha256": "3dc15641156674a1",
      "triangles": 104656
     },
     {
      "file": "cars/2005/2005-mclaren.lod1.glb",
-     "bytes": 2290976,
-     "sha256": "e6f31113cfe964bf",
-     "triangles": 41845
+     "bytes": 1984620,
+     "sha256": "9ac8245b47994e6d",
+     "triangles": 41839
     },
     {
      "file": "cars/2005/2005-mclaren.lod2.glb",
-     "bytes": 1006888,
-     "sha256": "3640f8fda986610d",
-     "triangles": 12547
+     "bytes": 909944,
+     "sha256": "413ddd94ac44df50",
+     "triangles": 12544
     }
    ],
    "hero": {
     "file": "cars/2005/2005-mclaren.hero.glb",
-    "bytes": 4689360,
-    "sha256": "3381ddcd6859559c",
+    "bytes": 3828320,
+    "sha256": "36a8e58180db3d20",
     "triangles": 104656,
     "textureSize": [
      2048,
@@ -3746,7 +3779,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2005-mclaren-mp4-20-95e5c4c4fc8542bcb98e6b33ecf6c2f2: title '2005 McLaren MP4-20', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-05",
     "GLB materials WCCARBODY, WCEXTRA0, WCEXTRA1, CARBFBD, GEARSBK, SPEEDBK, PLACEBK, LAPSBK (ISI gMotor / rFactor car template) and CTDP_TECH (CTDP, the rFactor F1 mod team); nodes f1_2005_<team>. The 2005 McLaren and Minardi reuse c_mclaren_08_steeringwheel from a 2008 mod.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2005,
@@ -3768,21 +3802,21 @@
    "lods": [
     {
      "file": "cars/2005/2005-minardi.lod0.glb",
-     "bytes": 3375696,
-     "sha256": "0bb8428e3921c01c",
+     "bytes": 2495460,
+     "sha256": "0ae5a85c8d917523",
      "triangles": 75812
     },
     {
      "file": "cars/2005/2005-minardi.lod1.glb",
-     "bytes": 1991592,
-     "sha256": "21d744831dc6cc64",
-     "triangles": 30321
+     "bytes": 1672876,
+     "sha256": "2f7b64fa01ebce22",
+     "triangles": 30318
     },
     {
      "file": "cars/2005/2005-minardi.lod2.glb",
-     "bytes": 926156,
-     "sha256": "0f3c544da591b94d",
-     "triangles": 9093
+     "bytes": 815228,
+     "sha256": "25ac776a2673e863",
+     "triangles": 9090
     }
    ],
    "thumb": "thumbs/2005-minardi.png",
@@ -3837,7 +3871,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2005-minardi-ps05-d3ff4f90affc49eb92ab0b456bf62c77: title '2005 Minardi PS05', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-05",
     "GLB materials WCCARBODY, WCEXTRA0, WCEXTRA1, CARBFBD, GEARSBK, SPEEDBK, PLACEBK, LAPSBK (ISI gMotor / rFactor car template) and CTDP_TECH (CTDP, the rFactor F1 mod team); nodes f1_2005_<team>. The 2005 McLaren and Minardi reuse c_mclaren_08_steeringwheel from a 2008 mod.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2005,
@@ -3951,21 +3986,21 @@
    "lods": [
     {
      "file": "cars/2005/2005-sauber.lod0.glb",
-     "bytes": 4366408,
-     "sha256": "68fc8796a8115cc7",
+     "bytes": 3477496,
+     "sha256": "09378bfbf690b36e",
      "triangles": 75439
     },
     {
      "file": "cars/2005/2005-sauber.lod1.glb",
-     "bytes": 2382320,
-     "sha256": "b1586d889cac4477",
-     "triangles": 30172
+     "bytes": 2064428,
+     "sha256": "cdd05ad90626d87b",
+     "triangles": 30170
     },
     {
      "file": "cars/2005/2005-sauber.lod2.glb",
-     "bytes": 1029224,
-     "sha256": "eb441c186111c80e",
-     "triangles": 9049
+     "bytes": 921768,
+     "sha256": "f82fcbd57ac846ca",
+     "triangles": 9045
     }
    ],
    "thumb": "thumbs/2005-sauber.png",
@@ -4020,7 +4055,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2005-sauber-c24-2422962ebf87496b8497ab19789a88e0: title '2005 Sauber C24', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-05",
     "GLB materials WCCARBODY, WCEXTRA0, WCEXTRA1, CARBFBD, GEARSBK, SPEEDBK, PLACEBK, LAPSBK (ISI gMotor / rFactor car template) and CTDP_TECH (CTDP, the rFactor F1 mod team); nodes f1_2005_<team>. The 2005 McLaren and Minardi reuse c_mclaren_08_steeringwheel from a 2008 mod.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2005,
@@ -4042,21 +4078,21 @@
    "lods": [
     {
      "file": "cars/2005/2005-toyota.lod0.glb",
-     "bytes": 5461024,
-     "sha256": "caecf23ad8ce41e7",
+     "bytes": 4585344,
+     "sha256": "f2dec337574e8e6b",
      "triangles": 135551
     },
     {
      "file": "cars/2005/2005-toyota.lod1.glb",
-     "bytes": 2742572,
-     "sha256": "419e9137f52ec580",
-     "triangles": 54217
+     "bytes": 2445812,
+     "sha256": "e55173965645e88d",
+     "triangles": 54215
     },
     {
      "file": "cars/2005/2005-toyota.lod2.glb",
-     "bytes": 1135216,
-     "sha256": "ee5958705ec2db7d",
-     "triangles": 16260
+     "bytes": 1034792,
+     "sha256": "d26ff9635ac6d9b0",
+     "triangles": 16259
     }
    ],
    "thumb": "thumbs/2005-toyota.png",
@@ -4111,7 +4147,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2005-toyota-tf105-ec338073ad854a639636f2e6b8b75698: title '2005  Toyota TF105', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-05",
     "GLB materials WCCARBODY, WCEXTRA0, WCEXTRA1, CARBFBD, GEARSBK, SPEEDBK, PLACEBK, LAPSBK (ISI gMotor / rFactor car template) and CTDP_TECH (CTDP, the rFactor F1 mod team); nodes f1_2005_<team>. The 2005 McLaren and Minardi reuse c_mclaren_08_steeringwheel from a 2008 mod.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2005,
@@ -4133,21 +4170,21 @@
    "lods": [
     {
      "file": "cars/2005/2005-williams.lod0.glb",
-     "bytes": 4300080,
-     "sha256": "4fb66aa5781cb662",
+     "bytes": 3411876,
+     "sha256": "01c4afd6043d8791",
      "triangles": 65232
     },
     {
      "file": "cars/2005/2005-williams.lod1.glb",
-     "bytes": 2324812,
-     "sha256": "0211013860653023",
-     "triangles": 26088
+     "bytes": 2004860,
+     "sha256": "7dd2d441e63f5d63",
+     "triangles": 26087
     },
     {
      "file": "cars/2005/2005-williams.lod2.glb",
-     "bytes": 975420,
-     "sha256": "1f1bdfb07f92e14b",
-     "triangles": 7821
+     "bytes": 850220,
+     "sha256": "a9f81eb608aefe62",
+     "triangles": 7822
     }
    ],
    "thumb": "thumbs/2005-williams.png",
@@ -4202,7 +4239,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2005-williams-fw27-4dae6d39b2854884b14b1cfcb2708fbf: title '2005 Williams FW27', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-05",
     "GLB materials WCCARBODY, WCEXTRA0, WCEXTRA1, CARBFBD, GEARSBK, SPEEDBK, PLACEBK, LAPSBK (ISI gMotor / rFactor car template) and CTDP_TECH (CTDP, the rFactor F1 mod team); nodes f1_2005_<team>. The 2005 McLaren and Minardi reuse c_mclaren_08_steeringwheel from a 2008 mod.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2006,
@@ -4224,27 +4262,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-ferrari.lod0.glb",
-     "bytes": 5725200,
-     "sha256": "8b2ace4781fab261",
+     "bytes": 4556172,
+     "sha256": "5cd1e4d954b530b1",
      "triangles": 204037
     },
     {
      "file": "cars/2006/2006-ferrari.lod1.glb",
-     "bytes": 2931828,
-     "sha256": "3461fcaac4f17c4d",
+     "bytes": 2246988,
+     "sha256": "26af54e25c27c907",
      "triangles": 81611
     },
     {
      "file": "cars/2006/2006-ferrari.lod2.glb",
-     "bytes": 1113956,
-     "sha256": "d54bcd2e44dadc03",
-     "triangles": 24479
+     "bytes": 886612,
+     "sha256": "33900ede28c019aa",
+     "triangles": 24478
     }
    ],
    "hero": {
     "file": "cars/2006/2006-ferrari.hero.glb",
-    "bytes": 7755952,
-    "sha256": "2675bd6661b426ba",
+    "bytes": 6527572,
+    "sha256": "a2618cb3dd905879",
     "triangles": 204037,
     "textureSize": [
      2048,
@@ -4304,7 +4342,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2006-ferrari-f2006-03caa91b72504f9c975b12c1944ebeb2: title '2006 Ferrari F2006', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-02",
     "GLB names: CARBFBD.023, CARBFBDNOSPEC.023, CTDPBLACK.005, CTDP_AMD.003 (ISI gMotor / rFactor livery slots); F248_RIM_BLUR.003, cim_2006_ferrari_0 (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2006,
@@ -4326,27 +4365,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-honda.lod0.glb",
-     "bytes": 4380884,
-     "sha256": "f349a839caa7fdcd",
+     "bytes": 3299704,
+     "sha256": "87da9f688291f505",
      "triangles": 171196
     },
     {
      "file": "cars/2006/2006-honda.lod1.glb",
-     "bytes": 2447596,
-     "sha256": "d24455c7c7cbdfc3",
-     "triangles": 68474
+     "bytes": 1793652,
+     "sha256": "85331fe528b16e32",
+     "triangles": 68473
     },
     {
      "file": "cars/2006/2006-honda.lod2.glb",
-     "bytes": 984276,
-     "sha256": "7158428fbfa8bc1f",
-     "triangles": 20540
+     "bytes": 751856,
+     "sha256": "ed6c97f1d72c303f",
+     "triangles": 20539
     }
    ],
    "hero": {
     "file": "cars/2006/2006-honda.hero.glb",
-    "bytes": 5570008,
-    "sha256": "78d83aa9dbb9789d",
+    "bytes": 4429472,
+    "sha256": "6409a92b40a77661",
     "triangles": 171196,
     "textureSize": [
      2048,
@@ -4406,7 +4445,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2008-honda-ra106-f6b9ce724c054b93af6e8acaede6aadf: title '2008 Honda RA106', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-02",
     "GLB names: CARBFBD.017, CARBFBDNOSPEC.017, CTDP_BLACK.005, WCCARBODY.017 (ISI gMotor / rFactor livery slots); cim_2006_honda_0 (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2006,
@@ -4428,27 +4468,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-mclaren.lod0.glb",
-     "bytes": 3747580,
-     "sha256": "bcac39820b0af9a2",
+     "bytes": 3457800,
+     "sha256": "bf76cbdc1614eb28",
      "triangles": 66653
     },
     {
      "file": "cars/2006/2006-mclaren.lod1.glb",
-     "bytes": 1802712,
-     "sha256": "19bc46f88f93fa28",
+     "bytes": 1506772,
+     "sha256": "22c90d1e62b7b690",
      "triangles": 26657
     },
     {
      "file": "cars/2006/2006-mclaren.lod2.glb",
-     "bytes": 688144,
-     "sha256": "71e8904dc260875d",
-     "triangles": 7988
+     "bytes": 595904,
+     "sha256": "65b10d3d29e4ca8d",
+     "triangles": 7986
     }
    ],
    "hero": {
     "file": "cars/2006/2006-mclaren.hero.glb",
-    "bytes": 4816596,
-    "sha256": "200c04aeaf140673",
+    "bytes": 4538000,
+    "sha256": "7b7a3b7352f4c84e",
     "triangles": 66653,
     "textureSize": [
      2048,
@@ -4508,7 +4548,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2006-mclaren-mp421-131a0c6ec09743aba9e5b2abf80c83ba: title '2006 Mclaren MP4/21', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-10-24",
     "GLB names: WCCARBODY.002, WCEXTRA0.001 (ISI gMotor / rFactor livery slots); MCLRIM_BLUR.001 (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2006,
@@ -4530,27 +4571,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-midland.lod0.glb",
-     "bytes": 4567096,
-     "sha256": "7a6e57b7f9d81fd4",
+     "bytes": 3495528,
+     "sha256": "9010fa03b5caecb1",
      "triangles": 169384
     },
     {
      "file": "cars/2006/2006-midland.lod1.glb",
-     "bytes": 2555832,
-     "sha256": "e6a011ef3e3045b6",
-     "triangles": 67751
+     "bytes": 1908788,
+     "sha256": "db844af078429c1c",
+     "triangles": 67750
     },
     {
      "file": "cars/2006/2006-midland.lod2.glb",
-     "bytes": 1016936,
-     "sha256": "10aab1b42dd6fa9f",
-     "triangles": 20321
+     "bytes": 787492,
+     "sha256": "b864b29baf729a24",
+     "triangles": 20319
     }
    ],
    "hero": {
     "file": "cars/2006/2006-midland.hero.glb",
-    "bytes": 5879860,
-    "sha256": "323f6f28535854fd",
+    "bytes": 4748940,
+    "sha256": "293498d3379fdce2",
     "triangles": 169384,
     "textureSize": [
      2048,
@@ -4610,7 +4651,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2006-midland-m16-ce46bed4535149febd5d7ebb042a4681: title '2006 Midland M16', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-02",
     "GLB names: CARBFBD.017, CARBFBDNOSPEC.017, WCCARBODY.015, WCEXTRA0.017 (ISI gMotor / rFactor livery slots); cim_2006_midland_0 (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2006,
@@ -4632,27 +4674,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-red-bull.lod0.glb",
-     "bytes": 4371608,
-     "sha256": "995cfe8a1ae0345a",
+     "bytes": 3302156,
+     "sha256": "84fdf59cfff71f3a",
      "triangles": 169829
     },
     {
      "file": "cars/2006/2006-red-bull.lod1.glb",
-     "bytes": 2436100,
-     "sha256": "d9240563a2bd738c",
+     "bytes": 1791240,
+     "sha256": "1f0fa59dd2ddb620",
      "triangles": 67929
     },
     {
      "file": "cars/2006/2006-red-bull.lod2.glb",
-     "bytes": 975808,
-     "sha256": "19617ecd23246605",
-     "triangles": 20376
+     "bytes": 749800,
+     "sha256": "aa47ab4a9ca77352",
+     "triangles": 20375
     }
    ],
    "hero": {
     "file": "cars/2006/2006-red-bull.hero.glb",
-    "bytes": 5454596,
-    "sha256": "fa8901fadbc0e0c5",
+    "bytes": 4325792,
+    "sha256": "5b473d53e325cdc5",
     "triangles": 169829,
     "textureSize": [
      2048,
@@ -4712,7 +4754,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2006-redbull-rb2-7832bf9ea39d44c296d5c14bbf85759c: title '2006 Redbull RB2', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-02",
     "GLB names: CARBFBD.011, CARBFBDNOSPEC.011, WCCARBODY.011, WCEXTRA0.011 (ISI gMotor / rFactor livery slots); cim_2006_redbull_0 (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2006,
@@ -4734,27 +4777,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-renault.lod0.glb",
-     "bytes": 4617200,
-     "sha256": "8c43f8a8f30bbed0",
+     "bytes": 3546584,
+     "sha256": "27370ed33478767e",
      "triangles": 173643
     },
     {
      "file": "cars/2006/2006-renault.lod1.glb",
-     "bytes": 2538596,
-     "sha256": "226ce2b0050b8507",
-     "triangles": 69454
+     "bytes": 1894456,
+     "sha256": "b9bcd3c8cb680f59",
+     "triangles": 69453
     },
     {
      "file": "cars/2006/2006-renault.lod2.glb",
-     "bytes": 1012408,
-     "sha256": "7e2288422653367b",
-     "triangles": 20833
+     "bytes": 783988,
+     "sha256": "7065332d369c7872",
+     "triangles": 20832
     }
    ],
    "hero": {
     "file": "cars/2006/2006-renault.hero.glb",
-    "bytes": 5782632,
-    "sha256": "2e2de5570c6c0c68",
+    "bytes": 4652664,
+    "sha256": "fd4a4a0be7d43b2e",
     "triangles": 173643,
     "textureSize": [
      2048,
@@ -4814,7 +4857,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2006-renault-r26-23a73ec3a9234017b393362fc58b6c10: title '2006 Renault R26', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-02",
     "GLB names: CARBFBD.017, CARBFBDNOSPEC.017, WCCARBODY.015, WCEXTRA0.017 (ISI gMotor / rFactor livery slots); cim_2006_renault_0 (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2006,
@@ -4836,27 +4880,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-super-aguri.lod0.glb",
-     "bytes": 4106896,
-     "sha256": "9e066c105b7004c5",
+     "bytes": 3036288,
+     "sha256": "dbe1cc6363e0f586",
      "triangles": 171516
     },
     {
      "file": "cars/2006/2006-super-aguri.lod1.glb",
-     "bytes": 2320812,
-     "sha256": "f460f511b913a590",
-     "triangles": 68604
+     "bytes": 1673048,
+     "sha256": "355da94aaecd2dd1",
+     "triangles": 68602
     },
     {
      "file": "cars/2006/2006-super-aguri.lod2.glb",
-     "bytes": 947448,
-     "sha256": "8c3301151095ca1b",
-     "triangles": 20578
+     "bytes": 718552,
+     "sha256": "e03d82d0f00c0f46",
+     "triangles": 20575
     }
    ],
    "hero": {
     "file": "cars/2006/2006-super-aguri.hero.glb",
-    "bytes": 5186356,
-    "sha256": "840fcd77a72eed4e",
+    "bytes": 4056400,
+    "sha256": "b3ffb25e4b27c75b",
     "triangles": 171516,
     "textureSize": [
      2048,
@@ -4916,7 +4960,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2006-super-aguri-sa06-c1de968c94ce4a8296c77874c6625725: title '2006 Super Aguri SA06', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-02",
     "GLB names: CARBFBD.011, CARBFBDNOSPEC.011, WCCARBODY.009, WCEXTRA0.011 (ISI gMotor / rFactor livery slots); cim_2006_superaguri_0 (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2006,
@@ -4938,27 +4983,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-toro-rosso.lod0.glb",
-     "bytes": 1995792,
-     "sha256": "72e759370c30ef79",
+     "bytes": 1965988,
+     "sha256": "d667d62a820a107a",
      "triangles": 59550
     },
     {
      "file": "cars/2006/2006-toro-rosso.lod1.glb",
-     "bytes": 977700,
-     "sha256": "8a9d89fef4cc625f",
-     "triangles": 23818
+     "bytes": 939316,
+     "sha256": "88df70b759fefa0f",
+     "triangles": 23816
     },
     {
      "file": "cars/2006/2006-toro-rosso.lod2.glb",
-     "bytes": 450672,
-     "sha256": "93a76d3c23785eb1",
-     "triangles": 7142
+     "bytes": 439464,
+     "sha256": "66bb7c75ce3d59f7",
+     "triangles": 7139
     }
    ],
    "hero": {
     "file": "cars/2006/2006-toro-rosso.hero.glb",
-    "bytes": 3338976,
-    "sha256": "8d50058b6125d3a1",
+    "bytes": 3309148,
+    "sha256": "72d731ecba37e3d1",
     "triangles": 59550,
     "textureSize": [
      2048,
@@ -5018,7 +5063,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2006-scuderia-toro-rosso-str1-4b244d24f9b447598917597a6178eb34: title '2006 Scuderia Toro Rosso STR1', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-16",
     "GLB names: CARBFBD, CARBFBDNOSPEC, WCCARBODY, WCEXTRA0 (ISI gMotor / rFactor livery slots); MCLRIM_BLUR, RIM_BLUR_LF_104, RIM_BLUR_LR_10, RIM_BLUR_RF_139 (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2006,
@@ -5040,27 +5086,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-toyota.lod0.glb",
-     "bytes": 4454860,
-     "sha256": "762c01c8f4ed98e5",
+     "bytes": 3523648,
+     "sha256": "1ab706a46c61465a",
      "triangles": 171038
     },
     {
      "file": "cars/2006/2006-toyota.lod1.glb",
-     "bytes": 2455892,
-     "sha256": "992b3cdbfaec3b28",
-     "triangles": 68411
+     "bytes": 1901968,
+     "sha256": "ec3a6c25ab63d7f2",
+     "triangles": 68407
     },
     {
      "file": "cars/2006/2006-toyota.lod2.glb",
-     "bytes": 977432,
-     "sha256": "187322e3e1e825d9",
-     "triangles": 20520
+     "bytes": 780036,
+     "sha256": "6a3c32c88ed3fc0a",
+     "triangles": 20518
     }
    ],
    "hero": {
     "file": "cars/2006/2006-toyota.hero.glb",
-    "bytes": 5433160,
-    "sha256": "7c67f917627a3da0",
+    "bytes": 4442600,
+    "sha256": "e8317cba424f3dfe",
     "triangles": 171038,
     "textureSize": [
      2048,
@@ -5120,7 +5166,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2006-toyota-tf106-f7364bc4c6a848ba8b3c56a8b1a0e30d: title '2006 Toyota TF106', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-02",
     "GLB names: CARBFBD.005, CARBFBDNOSPEC.005, WCCARBODY.005, WCEXTRA0.005 (ISI gMotor / rFactor livery slots); cim_2006_toyota_0 (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2006,
@@ -5142,27 +5189,27 @@
    "lods": [
     {
      "file": "cars/2006/2006-williams.lod0.glb",
-     "bytes": 4568020,
-     "sha256": "ce04ed3449d9fa52",
+     "bytes": 3493152,
+     "sha256": "cdef00cac5fcc8dc",
      "triangles": 168805
     },
     {
      "file": "cars/2006/2006-williams.lod1.glb",
-     "bytes": 2555172,
-     "sha256": "4ca18f71b1fb1b98",
-     "triangles": 67519
+     "bytes": 1902480,
+     "sha256": "8c366e3ed0aa5a40",
+     "triangles": 67518
     },
     {
      "file": "cars/2006/2006-williams.lod2.glb",
-     "bytes": 1002536,
-     "sha256": "8fc5be0db4dea2d0",
-     "triangles": 20253
+     "bytes": 770856,
+     "sha256": "7c519584a405fef8",
+     "triangles": 20251
     }
    ],
    "hero": {
     "file": "cars/2006/2006-williams.hero.glb",
-    "bytes": 5485988,
-    "sha256": "e0579aea199894ff",
+    "bytes": 4351768,
+    "sha256": "0fce76ee5146fe7d",
     "triangles": 168805,
     "textureSize": [
      2048,
@@ -5222,7 +5269,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2006-williams-fw28-9a92ae63616b41019b0059a428d8f6f5: title '2006 Williams FW28', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-02",
     "GLB names: CARBFBD.005, CARBFBDNOSPEC.005, WCCARBODY.005, WCEXTRA0.005 (ISI gMotor / rFactor livery slots); cim_2006_williams_0 (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2007,
@@ -5244,27 +5292,27 @@
    "lods": [
     {
      "file": "cars/2007/2007-ferrari.lod0.glb",
-     "bytes": 4386040,
-     "sha256": "83dd82c3c68b3182",
+     "bytes": 3644668,
+     "sha256": "1e7c1e937cd580db",
      "triangles": 166740
     },
     {
      "file": "cars/2007/2007-ferrari.lod1.glb",
-     "bytes": 2528552,
-     "sha256": "5a1e04add80fe29a",
-     "triangles": 66694
+     "bytes": 2069864,
+     "sha256": "fee553965b7adc6a",
+     "triangles": 66691
     },
     {
      "file": "cars/2007/2007-ferrari.lod2.glb",
-     "bytes": 956176,
-     "sha256": "e3725198db72ed97",
-     "triangles": 20004
+     "bytes": 798288,
+     "sha256": "ac653ff9b92919db",
+     "triangles": 20002
     }
    ],
    "hero": {
     "file": "cars/2007/2007-ferrari.hero.glb",
-    "bytes": 4843084,
-    "sha256": "ab23a14645e38225",
+    "bytes": 4101712,
+    "sha256": "b21d13855d547e8d",
     "triangles": 166740,
     "textureSize": [
      2048,
@@ -5324,7 +5372,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2007-e2e1ba3963f44ded852fe7cf146d7fba: title '2007', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-10-11",
     "Sketchfab page titled just '2007', no description, no tags.",
     "GLB materials WCCARBODY, WCEXTRA0/1/4, ferrari_f2007_cockpit, ferrari_248f1_gauges, F2007_SUSP; node cim_2007_ferrari (same 'cim_' mod prefix as the 2008 pack and Tyler_Dave's 'Cim_2006_tororosso' upload)."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2008,
@@ -5346,27 +5395,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-bmw-sauber.lod0.glb",
-     "bytes": 6589020,
-     "sha256": "37b523c7743c4d35",
+     "bytes": 5816392,
+     "sha256": "9caf1e93d122cc32",
      "triangles": 172812
     },
     {
      "file": "cars/2008/2008-bmw-sauber.lod1.glb",
-     "bytes": 2694732,
-     "sha256": "bf8d1f482ce087b3",
-     "triangles": 69122
+     "bytes": 2384760,
+     "sha256": "22473b4425a1a4ef",
+     "triangles": 69120
     },
     {
      "file": "cars/2008/2008-bmw-sauber.lod2.glb",
-     "bytes": 891828,
-     "sha256": "06f624e02b5f104b",
-     "triangles": 20734
+     "bytes": 877540,
+     "sha256": "d2f1cbd118e0fc1d",
+     "triangles": 20732
     }
    ],
    "hero": {
     "file": "cars/2008/2008-bmw-sauber.hero.glb",
-    "bytes": 7259792,
-    "sha256": "0d9442073d14074d",
+    "bytes": 6474044,
+    "sha256": "f993dda295adbb7c",
     "triangles": 172812,
     "textureSize": [
      2048,
@@ -5426,7 +5475,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2008-bmw-sauber-f108-5bf3feb19ea24856af8deae8789c088e: title '2008 BMW Sauber F1.08', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-16",
     "GLB nodes cim_2008_<team> (e.g. cim_2008_bmw_sauber, from 'BMW_2008.fbx'), parts MP423_BODY / MCL22_SWHEEL; materials Suspcar, susbody, tcam (T-camera), wood (plank), brakefluid, RIM_BLUR, side/tread: rFactor-style F1 mod car naming.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2008,
@@ -5448,27 +5498,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-ferrari.lod0.glb",
-     "bytes": 3530468,
-     "sha256": "8d0d126c3b1d89c0",
+     "bytes": 2634780,
+     "sha256": "a738f92c0b290dfb",
      "triangles": 174202
     },
     {
      "file": "cars/2008/2008-ferrari.lod1.glb",
-     "bytes": 1945176,
-     "sha256": "7708b8b965b1a5f3",
-     "triangles": 69675
+     "bytes": 1412512,
+     "sha256": "592ab038a5aae5c8",
+     "triangles": 69673
     },
     {
      "file": "cars/2008/2008-ferrari.lod2.glb",
-     "bytes": 722048,
-     "sha256": "5902a5a5d430b2b3",
-     "triangles": 20899
+     "bytes": 532168,
+     "sha256": "7a687305cbd60d1c",
+     "triangles": 20897
     }
    ],
    "hero": {
     "file": "cars/2008/2008-ferrari.hero.glb",
-    "bytes": 4626080,
-    "sha256": "3d67d74a8bb38d4f",
+    "bytes": 3711868,
+    "sha256": "152959facf557059",
     "triangles": 174202,
     "textureSize": [
      2048,
@@ -5527,7 +5577,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2008-ferrari-f2008-0476bd73b8d84e0e99d5197140bc22d6: title '2008 Ferrari F2008', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-15",
     "GLB nodes cim_2008_<team> (e.g. cim_2008_bmw_sauber, from 'BMW_2008.fbx'), parts MP423_BODY / MCL22_SWHEEL; materials Suspcar, susbody, tcam (T-camera), wood (plank), brakefluid, RIM_BLUR, side/tread: rFactor-style F1 mod car naming.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2008,
@@ -5549,27 +5600,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-force-india.lod0.glb",
-     "bytes": 6486440,
-     "sha256": "204df1284b662969",
+     "bytes": 5551708,
+     "sha256": "376927f1b5d82867",
      "triangles": 164943
     },
     {
      "file": "cars/2008/2008-force-india.lod1.glb",
-     "bytes": 2940620,
-     "sha256": "4b0b44f423d19590",
-     "triangles": 65973
+     "bytes": 2390988,
+     "sha256": "95aa10c6ac6380eb",
+     "triangles": 65972
     },
     {
      "file": "cars/2008/2008-force-india.lod2.glb",
-     "bytes": 1081556,
-     "sha256": "548ce184ed32b051",
-     "triangles": 19788
+     "bytes": 880512,
+     "sha256": "4ebfe00e55dba705",
+     "triangles": 19786
     }
    ],
    "hero": {
     "file": "cars/2008/2008-force-india.hero.glb",
-    "bytes": 7344136,
-    "sha256": "078bc1331bde9746",
+    "bytes": 6389260,
+    "sha256": "bbe7686e96375080",
     "triangles": 164943,
     "textureSize": [
      2048,
@@ -5628,7 +5679,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2008-force-india-vjm01-2827f7db24474ee9ae9a1c10286efc0a: title '2008 Force India VJM01', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-16",
     "GLB nodes cim_2008_<team> (e.g. cim_2008_bmw_sauber, from 'BMW_2008.fbx'), parts MP423_BODY / MCL22_SWHEEL; materials Suspcar, susbody, tcam (T-camera), wood (plank), brakefluid, RIM_BLUR, side/tread: rFactor-style F1 mod car naming.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2008,
@@ -5650,30 +5702,30 @@
    "lods": [
     {
      "file": "cars/2008/2008-honda.lod0.glb",
-     "bytes": 7035140,
-     "sha256": "78e41c6b9508e411",
+     "bytes": 6079424,
+     "sha256": "2c97fc5f35067f86",
      "triangles": 174392
     },
     {
      "file": "cars/2008/2008-honda.lod1.glb",
-     "bytes": 3193828,
-     "sha256": "cada1cf7e02d9ea8",
-     "triangles": 69754
+     "bytes": 2623612,
+     "sha256": "549166367ffac30b",
+     "triangles": 69752
     },
     {
      "file": "cars/2008/2008-honda.lod2.glb",
-     "bytes": 1191756,
-     "sha256": "68a0bf922ddf8d17",
-     "triangles": 20920
+     "bytes": 979096,
+     "sha256": "67955e39492b8abf",
+     "triangles": 20918
     }
    ],
    "hero": {
     "file": "cars/2008/2008-honda.hero.glb",
-    "bytes": 7513092,
-    "sha256": "44020b2eaabaa14f",
+    "bytes": 7367520,
+    "sha256": "dc16d00e33a44d48",
     "triangles": 174392,
     "textureSize": [
-     1536,
+     2048,
      1024
     ]
    },
@@ -5729,7 +5781,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2008-honda-ra108-4c33e6f7501041cc99f19c2447732403: title '2008 Honda RA108', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-15",
     "GLB nodes cim_2008_<team> (e.g. cim_2008_bmw_sauber, from 'BMW_2008.fbx'), parts MP423_BODY / MCL22_SWHEEL; materials Suspcar, susbody, tcam (T-camera), wood (plank), brakefluid, RIM_BLUR, side/tread: rFactor-style F1 mod car naming.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2008,
@@ -5751,27 +5804,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-mclaren.lod0.glb",
-     "bytes": 5184548,
-     "sha256": "dd861abeb32b9204",
+     "bytes": 4620616,
+     "sha256": "c882d5d1da64b79f",
      "triangles": 125327
     },
     {
      "file": "cars/2008/2008-mclaren.lod1.glb",
-     "bytes": 2568464,
-     "sha256": "6c4ed485431158ed",
-     "triangles": 50130
+     "bytes": 2240944,
+     "sha256": "c68cf926ce8541f4",
+     "triangles": 50125
     },
     {
      "file": "cars/2008/2008-mclaren.lod2.glb",
-     "bytes": 989564,
-     "sha256": "b6d602dbe233bd32",
-     "triangles": 15035
+     "bytes": 870188,
+     "sha256": "349b937bfa6261a4",
+     "triangles": 15032
     }
    ],
    "hero": {
     "file": "cars/2008/2008-mclaren.hero.glb",
-    "bytes": 6352536,
-    "sha256": "1f3f7642406d54bb",
+    "bytes": 5773868,
+    "sha256": "b0c5f5ca681eed4f",
     "triangles": 125327,
     "textureSize": [
      2048,
@@ -5831,7 +5884,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2008-mclaren-mp423-bf1096b47dab4cefaedb46006125670e: title '2008 Mclaren MP4/23', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-15",
     "GLB nodes cim_2008_<team> (e.g. cim_2008_bmw_sauber, from 'BMW_2008.fbx'), parts MP423_BODY / MCL22_SWHEEL; materials Suspcar, susbody, tcam (T-camera), wood (plank), brakefluid, RIM_BLUR, side/tread: rFactor-style F1 mod car naming.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2008,
@@ -5853,27 +5907,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-red-bull.lod0.glb",
-     "bytes": 6157300,
-     "sha256": "73899556d6ce5c12",
+     "bytes": 5231288,
+     "sha256": "313afef31701378b",
      "triangles": 170858
     },
     {
      "file": "cars/2008/2008-red-bull.lod1.glb",
-     "bytes": 2864608,
-     "sha256": "08edb8b07f4a62e0",
-     "triangles": 68340
+     "bytes": 2305468,
+     "sha256": "3361b621572432b3",
+     "triangles": 68337
     },
     {
      "file": "cars/2008/2008-red-bull.lod2.glb",
-     "bytes": 1076380,
-     "sha256": "7ade90bea3f23310",
-     "triangles": 20498
+     "bytes": 868116,
+     "sha256": "6ddb3fe5d3d91bf2",
+     "triangles": 20494
     }
    ],
    "hero": {
     "file": "cars/2008/2008-red-bull.hero.glb",
-    "bytes": 7538984,
-    "sha256": "fe1469febf9ddd8e",
+    "bytes": 6595648,
+    "sha256": "3a1d70c6efd9887e",
     "triangles": 170858,
     "textureSize": [
      2048,
@@ -5932,7 +5986,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2008-redbull-rb3-29d106867882476da70c3d9164f1bdb3: title '2008 Redbull RB3', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-15",
     "GLB nodes cim_2008_<team> (e.g. cim_2008_bmw_sauber, from 'BMW_2008.fbx'), parts MP423_BODY / MCL22_SWHEEL; materials Suspcar, susbody, tcam (T-camera), wood (plank), brakefluid, RIM_BLUR, side/tread: rFactor-style F1 mod car naming.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2008,
@@ -5954,27 +6009,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-renault.lod0.glb",
-     "bytes": 4583244,
-     "sha256": "cbb51d02e42020ea",
+     "bytes": 3741736,
+     "sha256": "fcb17c73127e854b",
      "triangles": 172476
     },
     {
      "file": "cars/2008/2008-renault.lod1.glb",
-     "bytes": 2344620,
-     "sha256": "2114e213cf7d0bed",
-     "triangles": 68987
+     "bytes": 1847332,
+     "sha256": "713ca001352fe44d",
+     "triangles": 68983
     },
     {
      "file": "cars/2008/2008-renault.lod2.glb",
-     "bytes": 926360,
-     "sha256": "46bbf845d1684877",
-     "triangles": 20694
+     "bytes": 751496,
+     "sha256": "25e73ffd87031bf4",
+     "triangles": 20688
     }
    ],
    "hero": {
     "file": "cars/2008/2008-renault.hero.glb",
-    "bytes": 5599872,
-    "sha256": "6fab4238b7a86734",
+    "bytes": 4758368,
+    "sha256": "bb203f92f6eac84d",
     "triangles": 172476,
     "textureSize": [
      2048,
@@ -6034,7 +6089,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2008-renault-r28-ce19a4094d7c4003ba7adeee79ea0900: title '2008 Renault R28', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-15",
     "GLB nodes cim_2008_<team> (e.g. cim_2008_bmw_sauber, from 'BMW_2008.fbx'), parts MP423_BODY / MCL22_SWHEEL; materials Suspcar, susbody, tcam (T-camera), wood (plank), brakefluid, RIM_BLUR, side/tread: rFactor-style F1 mod car naming.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2008,
@@ -6056,27 +6112,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-super-aguri.lod0.glb",
-     "bytes": 4381840,
-     "sha256": "b509c08255902c64",
+     "bytes": 3464724,
+     "sha256": "dcdbf711e3fe4bea",
      "triangles": 169615
     },
     {
      "file": "cars/2008/2008-super-aguri.lod1.glb",
-     "bytes": 2311660,
-     "sha256": "33f9eae8df7fb2a9",
-     "triangles": 67844
+     "bytes": 1771720,
+     "sha256": "bb9a8e00b78f66d8",
+     "triangles": 67840
     },
     {
      "file": "cars/2008/2008-super-aguri.lod2.glb",
-     "bytes": 914020,
-     "sha256": "967b05394b91e04c",
-     "triangles": 20351
+     "bytes": 714444,
+     "sha256": "307fd10f765a2191",
+     "triangles": 20346
     }
    ],
    "hero": {
     "file": "cars/2008/2008-super-aguri.hero.glb",
-    "bytes": 5462792,
-    "sha256": "ebad7eed54946cdf",
+    "bytes": 4528356,
+    "sha256": "de958e65c2db4c20",
     "triangles": 169615,
     "textureSize": [
      2048,
@@ -6136,7 +6192,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2008-super-aguri-sa08-6a2c798d6fc44b57893c04dc74922111: title '2008 Super Aguri SA08', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-15",
     "GLB nodes cim_2008_<team> (e.g. cim_2008_bmw_sauber, from 'BMW_2008.fbx'), parts MP423_BODY / MCL22_SWHEEL; materials Suspcar, susbody, tcam (T-camera), wood (plank), brakefluid, RIM_BLUR, side/tread: rFactor-style F1 mod car naming.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2008,
@@ -6158,27 +6215,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-toro-rosso.lod0.glb",
-     "bytes": 5374580,
-     "sha256": "ead7189ed43723ed",
+     "bytes": 4443940,
+     "sha256": "5ce605402873e997",
      "triangles": 173034
     },
     {
      "file": "cars/2008/2008-toro-rosso.lod1.glb",
-     "bytes": 2630408,
-     "sha256": "c0bc22c15dcda33c",
-     "triangles": 69208
+     "bytes": 2069536,
+     "sha256": "35197bf9ce88bb37",
+     "triangles": 69207
     },
     {
      "file": "cars/2008/2008-toro-rosso.lod2.glb",
-     "bytes": 1009712,
-     "sha256": "869e11ab768cd6f2",
-     "triangles": 20760
+     "bytes": 798432,
+     "sha256": "49d865bd2ed90298",
+     "triangles": 20758
     }
    ],
    "hero": {
     "file": "cars/2008/2008-toro-rosso.hero.glb",
-    "bytes": 6720816,
-    "sha256": "de279d2bda53e5fd",
+    "bytes": 5772856,
+    "sha256": "3f5e9e95203c8728",
     "triangles": 173034,
     "textureSize": [
      2048,
@@ -6238,7 +6295,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2008-toro-rosso-str3-35f64cdaf8cd48b78ae7e0beb41814af: title '2008 Toro Rosso STR3', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-15",
     "GLB nodes cim_2008_<team> (e.g. cim_2008_bmw_sauber, from 'BMW_2008.fbx'), parts MP423_BODY / MCL22_SWHEEL; materials Suspcar, susbody, tcam (T-camera), wood (plank), brakefluid, RIM_BLUR, side/tread: rFactor-style F1 mod car naming.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2008,
@@ -6260,27 +6318,27 @@
    "lods": [
     {
      "file": "cars/2008/2008-williams.lod0.glb",
-     "bytes": 3447188,
-     "sha256": "2d60f40b810a7c01",
+     "bytes": 2555100,
+     "sha256": "06761e27584c85d4",
      "triangles": 168264
     },
     {
      "file": "cars/2008/2008-williams.lod1.glb",
-     "bytes": 1967244,
-     "sha256": "89b9ac6178f21654",
-     "triangles": 67304
+     "bytes": 1441200,
+     "sha256": "d7469c9a0254094e",
+     "triangles": 67303
     },
     {
      "file": "cars/2008/2008-williams.lod2.glb",
-     "bytes": 776148,
-     "sha256": "4961dd9f2016e9f1",
-     "triangles": 20187
+     "bytes": 582776,
+     "sha256": "9131501e9632147a",
+     "triangles": 20186
     }
    ],
    "hero": {
     "file": "cars/2008/2008-williams.hero.glb",
-    "bytes": 4405544,
-    "sha256": "70974b992fe5433e",
+    "bytes": 3494928,
+    "sha256": "42f938489a8931a2",
     "triangles": 168264,
     "textureSize": [
      2048,
@@ -6340,7 +6398,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2008-williams-fw30-cc94e533747e4edbb4a5b698a9fc25e2: title '2008 Williams FW30', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-15",
     "GLB nodes cim_2008_<team> (e.g. cim_2008_bmw_sauber, from 'BMW_2008.fbx'), parts MP423_BODY / MCL22_SWHEEL; materials Suspcar, susbody, tcam (T-camera), wood (plank), brakefluid, RIM_BLUR, side/tread: rFactor-style F1 mod car naming.",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2009,
@@ -6362,21 +6421,21 @@
    "lods": [
     {
      "file": "cars/2009/2009-bmw-sauber.lod0.glb",
-     "bytes": 5882588,
-     "sha256": "f03927ae3a1b81da",
+     "bytes": 5438516,
+     "sha256": "203fa7e415f76941",
      "triangles": 260059
     },
     {
      "file": "cars/2009/2009-bmw-sauber.lod1.glb",
-     "bytes": 2594552,
-     "sha256": "1f80a4e42814e2f4",
-     "triangles": 94565
+     "bytes": 2459524,
+     "sha256": "73f4a859843abfd3",
+     "triangles": 94562
     },
     {
      "file": "cars/2009/2009-bmw-sauber.lod2.glb",
-     "bytes": 1071076,
-     "sha256": "325fbaa68b7f52ec",
-     "triangles": 28366
+     "bytes": 1023788,
+     "sha256": "83f5e70edf650d60",
+     "triangles": 28362
     }
    ],
    "thumb": "thumbs/2009-bmw-sauber.png",
@@ -6432,7 +6491,18 @@
     "Sketchfab https://sketchfab.com/3d-models/2009-bmw-sauber-f109-8a9b80a1a2544537b8917049dc1aa7f5: title '2009 BMW Sauber F1.09', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-15",
     "GLB names: RIM_BLUR, RIM_BLURRED, RIM_BLUR_LF_278, RIM_BLUR_LF_SUB0_285 (rFactor-style mod part names); COCKPIT_HR_148, COCKPIT_LR_191, EXT_disc (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "hero": {
+    "file": "cars/2009/2009-bmw-sauber.hero.glb",
+    "bytes": 7518920,
+    "sha256": "b9d5eab2fa578def",
+    "triangles": 260059,
+    "textureSize": [
+     2048,
+     1024
+    ]
+   },
+   "modified": true
   },
   {
    "season": 2009,
@@ -6454,27 +6524,27 @@
    "lods": [
     {
      "file": "cars/2009/2009-brawn.lod0.glb",
-     "bytes": 2207388,
-     "sha256": "a921bfe90e533d27",
+     "bytes": 1841116,
+     "sha256": "b0a8ef0d4b5a2ac4",
      "triangles": 34796
     },
     {
      "file": "cars/2009/2009-brawn.lod1.glb",
-     "bytes": 1202400,
-     "sha256": "179f118e3779c5b8",
-     "triangles": 13915
+     "bytes": 913848,
+     "sha256": "628a10114c4c9e39",
+     "triangles": 13914
     },
     {
      "file": "cars/2009/2009-brawn.lod2.glb",
-     "bytes": 493596,
-     "sha256": "d17a8acfa1a5682f",
-     "triangles": 4169
+     "bytes": 389188,
+     "sha256": "c14acf391d3f67e2",
+     "triangles": 4166
     }
    ],
    "hero": {
     "file": "cars/2009/2009-brawn.hero.glb",
-    "bytes": 2186660,
-    "sha256": "b6977b539289bf6a",
+    "bytes": 1833564,
+    "sha256": "40d20474f5412e49",
     "triangles": 34796,
     "textureSize": [
      2048,
@@ -6534,7 +6604,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2009-brawn-gp-4c02d48be0104a79b657e732890e6d54: title '2009 Brawn GP', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-06-16",
     "GLB names: WCCARBODY, WCEXTRA0, WCEXTRA1, WCEXTRA9 (ISI gMotor / rFactor livery slots); REDTCAM, RIM_BLUR_L, RIM_BLUR_R (rFactor-style mod part names)",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2009,
@@ -6556,21 +6627,21 @@
    "lods": [
     {
      "file": "cars/2009/2009-ferrari.lod0.glb",
-     "bytes": 5878680,
-     "sha256": "3214c6e060c31d8c",
+     "bytes": 5477240,
+     "sha256": "99bc628739541a1c",
      "triangles": 287473
     },
     {
      "file": "cars/2009/2009-ferrari.lod1.glb",
-     "bytes": 2669504,
-     "sha256": "954c25f5954f5f35",
-     "triangles": 114985
+     "bytes": 2556076,
+     "sha256": "96e155e19d7d786f",
+     "triangles": 114982
     },
     {
      "file": "cars/2009/2009-ferrari.lod2.glb",
-     "bytes": 1098556,
-     "sha256": "cb92ecbd0fa6c48b",
-     "triangles": 34493
+     "bytes": 1060160,
+     "sha256": "d788e791f10fe7ea",
+     "triangles": 34487
     }
    ],
    "thumb": "thumbs/2009-ferrari.png",
@@ -6626,7 +6697,18 @@
     "Sketchfab https://sketchfab.com/3d-models/2009-ferrari-f60-d16c0497b3f548cd89d1d5d8eb544c60: title '2009 Ferrari F60', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-14",
     "GLB names: RIM_BLUR, RIM_BLUR_LF_69, RIM_BLUR_LF_SUB0_74, RIM_BLUR_LF_SUB0_RIM_0_75 (rFactor-style mod part names); COCKPIT_HR_185, COCKPIT_LR_285 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "hero": {
+    "file": "cars/2009/2009-ferrari.hero.glb",
+    "bytes": 7731688,
+    "sha256": "a8234f5d652db0e3",
+    "triangles": 287473,
+    "textureSize": [
+     2048,
+     1024
+    ]
+   },
+   "modified": true
   },
   {
    "season": 2009,
@@ -6648,21 +6730,21 @@
    "lods": [
     {
      "file": "cars/2009/2009-renault.lod0.glb",
-     "bytes": 7890240,
-     "sha256": "ae31ffbc41992315",
+     "bytes": 6589724,
+     "sha256": "407cd81c0e9177e3",
      "triangles": 445066
     },
     {
      "file": "cars/2009/2009-renault.lod1.glb",
-     "bytes": 3995716,
-     "sha256": "ebe130709dbb2b54",
-     "triangles": 178009
+     "bytes": 3560648,
+     "sha256": "ea378394f7d19ac8",
+     "triangles": 178008
     },
     {
      "file": "cars/2009/2009-renault.lod2.glb",
-     "bytes": 1611528,
-     "sha256": "1860f7ac4a0afe83",
-     "triangles": 53396
+     "bytes": 1459144,
+     "sha256": "779c839dc492d81f",
+     "triangles": 53393
     }
    ],
    "thumb": "thumbs/2009-renault.png",
@@ -6718,7 +6800,18 @@
     "Sketchfab https://sketchfab.com/3d-models/2009-renault-r29-0986bda764f04e3b8c8597186b07cda9: title '2009 Renault R29', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-07-31",
     "GLB names: RIM_BLUR.003, RIM_BLURRED.003 (rFactor-style mod part names); EXT_disc.003 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "hero": {
+    "file": "cars/2009/2009-renault.hero.glb",
+    "bytes": 7866292,
+    "sha256": "f4a35aad8359868a",
+    "triangles": 445066,
+    "textureSize": [
+     2048,
+     1024
+    ]
+   },
+   "modified": true
   },
   {
    "season": 2009,
@@ -6740,21 +6833,21 @@
    "lods": [
     {
      "file": "cars/2009/2009-toro-rosso.lod0.glb",
-     "bytes": 6097796,
-     "sha256": "6d25ce442c160f79",
+     "bytes": 5651536,
+     "sha256": "1a17456fc7f8fe01",
      "triangles": 264330
     },
     {
      "file": "cars/2009/2009-toro-rosso.lod1.glb",
-     "bytes": 2753172,
-     "sha256": "eb342990bfc31a82",
+     "bytes": 2637780,
+     "sha256": "a9a12f5b94da4198",
      "triangles": 105728
     },
     {
      "file": "cars/2009/2009-toro-rosso.lod2.glb",
-     "bytes": 1112548,
-     "sha256": "d516f3fa9c341532",
-     "triangles": 31716
+     "bytes": 1072908,
+     "sha256": "2aada12393f9470b",
+     "triangles": 31709
     }
    ],
    "thumb": "thumbs/2009-toro-rosso.png",
@@ -6810,7 +6903,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2009-toro-rosso-str4-4f26608bbee54724ac05bd917c7a400f: title '2009 Toro Rosso STR4', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2026-08-14",
     "GLB names: RIM_BLUR, RIM_BLURRED, RIM_BLUR_LF_121, RIM_BLUR_LF_SUB0_124 (rFactor-style mod part names); COCKPIT_HR_245, COCKPIT_LR_300, EXT_disc (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Profile bio (API https://api.sketchfab.com/v3/users/d00fd6e7881e43d4821e30a82d10dbf7): \"i often upload a model that the whole Sketchfab doesnt have it, i usually use others models and repaint\""
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2010,
@@ -6832,21 +6926,21 @@
    "lods": [
     {
      "file": "cars/2010/2010-ferrari.lod0.glb",
-     "bytes": 1094180,
-     "sha256": "c507115c7fc44853",
+     "bytes": 1048908,
+     "sha256": "4059e18146d9e5b2",
      "triangles": 38903
     },
     {
      "file": "cars/2010/2010-ferrari.lod1.glb",
-     "bytes": 590308,
-     "sha256": "1cc4f8b263c701c1",
-     "triangles": 15559
+     "bytes": 537368,
+     "sha256": "509e6fe07bdc6cdd",
+     "triangles": 15555
     },
     {
      "file": "cars/2010/2010-ferrari.lod2.glb",
-     "bytes": 219228,
-     "sha256": "b1a87d32004004b8",
-     "triangles": 4666
+     "bytes": 193760,
+     "sha256": "ba4c69d11107985d",
+     "triangles": 4663
     }
    ],
    "thumb": "thumbs/2010-ferrari.png",
@@ -6902,7 +6996,8 @@
     "Sketchfab https://sketchfab.com/3d-models/free-f1-2010-pack-6f8e799915ce4a4b8617c7ee67411603: title '[FREE!] F1 2010 Pack', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2025-10-25",
     "Pack description ends: \"Credits: Model by Tk3cuasoc (Roblox) i hope ts useful\"; tags mattdoesblender, mattsactuallyusefulmodels.",
     "GLB materials Meshpart1Mtl, Body21Mtl, Chassis1Mtl, Floor1Mtl: the naming Roblox Studio's OBJ export produces."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2010,
@@ -6924,21 +7019,21 @@
    "lods": [
     {
      "file": "cars/2010/2010-force-india.lod0.glb",
-     "bytes": 1005904,
-     "sha256": "91199064a3cf75b4",
+     "bytes": 955828,
+     "sha256": "b2b7720b0054fe4a",
      "triangles": 37974
     },
     {
      "file": "cars/2010/2010-force-india.lod1.glb",
-     "bytes": 551660,
-     "sha256": "d7c8db648f29af67",
-     "triangles": 15186
+     "bytes": 498900,
+     "sha256": "91b730ef892b7bce",
+     "triangles": 15183
     },
     {
      "file": "cars/2010/2010-force-india.lod2.glb",
-     "bytes": 206720,
-     "sha256": "f59617cca4fda8bd",
-     "triangles": 4552
+     "bytes": 180364,
+     "sha256": "cc6cf11ffeea2b63",
+     "triangles": 4550
     }
    ],
    "thumb": "thumbs/2010-force-india.png",
@@ -6994,7 +7089,8 @@
     "Sketchfab https://sketchfab.com/3d-models/free-f1-2010-pack-6f8e799915ce4a4b8617c7ee67411603: title '[FREE!] F1 2010 Pack', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2025-10-25",
     "Pack description ends: \"Credits: Model by Tk3cuasoc (Roblox) i hope ts useful\"; tags mattdoesblender, mattsactuallyusefulmodels.",
     "GLB materials Meshpart1Mtl, Body21Mtl, Chassis1Mtl, Floor1Mtl: the naming Roblox Studio's OBJ export produces."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2010,
@@ -7016,21 +7112,21 @@
    "lods": [
     {
      "file": "cars/2010/2010-hrt.lod0.glb",
-     "bytes": 994692,
-     "sha256": "6ad644991458d4f4",
+     "bytes": 944252,
+     "sha256": "17eb4086971435ef",
      "triangles": 34968
     },
     {
      "file": "cars/2010/2010-hrt.lod1.glb",
-     "bytes": 543648,
-     "sha256": "56d25e0b773d1bb0",
-     "triangles": 13985
+     "bytes": 490832,
+     "sha256": "63da6cd68f692355",
+     "triangles": 13982
     },
     {
      "file": "cars/2010/2010-hrt.lod2.glb",
-     "bytes": 198588,
-     "sha256": "4e1bf1f6a80c369b",
-     "triangles": 4193
+     "bytes": 173472,
+     "sha256": "23226c731eb0c889",
+     "triangles": 4187
     }
    ],
    "thumb": "thumbs/2010-hrt.png",
@@ -7086,7 +7182,8 @@
     "Sketchfab https://sketchfab.com/3d-models/free-f1-2010-pack-6f8e799915ce4a4b8617c7ee67411603: title '[FREE!] F1 2010 Pack', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2025-10-25",
     "Pack description ends: \"Credits: Model by Tk3cuasoc (Roblox) i hope ts useful\"; tags mattdoesblender, mattsactuallyusefulmodels.",
     "GLB materials Meshpart1Mtl, Body21Mtl, Chassis1Mtl, Floor1Mtl: the naming Roblox Studio's OBJ export produces."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2010,
@@ -7108,21 +7205,21 @@
    "lods": [
     {
      "file": "cars/2010/2010-lotus-racing.lod0.glb",
-     "bytes": 961720,
-     "sha256": "2fe83518fdd7ecb8",
+     "bytes": 916232,
+     "sha256": "ef52dc1dfd282e5c",
      "triangles": 37948
     },
     {
      "file": "cars/2010/2010-lotus-racing.lod1.glb",
-     "bytes": 569340,
-     "sha256": "878427c90010fb81",
-     "triangles": 15172
+     "bytes": 516580,
+     "sha256": "488c0ebd2b3d4d76",
+     "triangles": 15173
     },
     {
      "file": "cars/2010/2010-lotus-racing.lod2.glb",
-     "bytes": 201916,
-     "sha256": "98d5dbf2d86fadce",
-     "triangles": 4549
+     "bytes": 177544,
+     "sha256": "555be43277eb7842",
+     "triangles": 4546
     }
    ],
    "thumb": "thumbs/2010-lotus-racing.png",
@@ -7178,7 +7275,8 @@
     "Sketchfab https://sketchfab.com/3d-models/free-f1-2010-pack-6f8e799915ce4a4b8617c7ee67411603: title '[FREE!] F1 2010 Pack', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2025-10-25",
     "Pack description ends: \"Credits: Model by Tk3cuasoc (Roblox) i hope ts useful\"; tags mattdoesblender, mattsactuallyusefulmodels.",
     "GLB materials Meshpart1Mtl, Body21Mtl, Chassis1Mtl, Floor1Mtl: the naming Roblox Studio's OBJ export produces."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2010,
@@ -7200,21 +7298,21 @@
    "lods": [
     {
      "file": "cars/2010/2010-mclaren.lod0.glb",
-     "bytes": 1039804,
-     "sha256": "beab4cb70337d2c7",
+     "bytes": 983964,
+     "sha256": "3aad82eb8a90d682",
      "triangles": 36609
     },
     {
      "file": "cars/2010/2010-mclaren.lod1.glb",
-     "bytes": 574140,
-     "sha256": "70e45bd0d25e36d8",
+     "bytes": 520776,
+     "sha256": "857c3306fc66457f",
      "triangles": 14638
     },
     {
      "file": "cars/2010/2010-mclaren.lod2.glb",
-     "bytes": 212000,
-     "sha256": "baa1a7fd6a87567c",
-     "triangles": 4389
+     "bytes": 186832,
+     "sha256": "d68a9e58a5885da7",
+     "triangles": 4387
     }
    ],
    "thumb": "thumbs/2010-mclaren.png",
@@ -7270,7 +7368,8 @@
     "Sketchfab https://sketchfab.com/3d-models/free-f1-2010-pack-6f8e799915ce4a4b8617c7ee67411603: title '[FREE!] F1 2010 Pack', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2025-10-25",
     "Pack description ends: \"Credits: Model by Tk3cuasoc (Roblox) i hope ts useful\"; tags mattdoesblender, mattsactuallyusefulmodels.",
     "GLB materials Meshpart1Mtl, Body21Mtl, Chassis1Mtl, Floor1Mtl: the naming Roblox Studio's OBJ export produces."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2010,
@@ -7385,21 +7484,21 @@
    "lods": [
     {
      "file": "cars/2010/2010-red-bull.lod0.glb",
-     "bytes": 1050644,
-     "sha256": "0beba768c39589ad",
+     "bytes": 1000168,
+     "sha256": "4993ffb63e06ff53",
      "triangles": 37611
     },
     {
      "file": "cars/2010/2010-red-bull.lod1.glb",
-     "bytes": 553832,
-     "sha256": "876ac5692e9618e6",
-     "triangles": 15041
+     "bytes": 499632,
+     "sha256": "c62bea6a6053f10d",
+     "triangles": 15036
     },
     {
      "file": "cars/2010/2010-red-bull.lod2.glb",
-     "bytes": 207004,
-     "sha256": "adad57898f2bbcbd",
-     "triangles": 4509
+     "bytes": 181832,
+     "sha256": "e6c8e61596cc3adc",
+     "triangles": 4504
     }
    ],
    "thumb": "thumbs/2010-red-bull.png",
@@ -7455,7 +7554,8 @@
     "Sketchfab https://sketchfab.com/3d-models/free-f1-2010-pack-6f8e799915ce4a4b8617c7ee67411603: title '[FREE!] F1 2010 Pack', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2025-10-25",
     "Pack description ends: \"Credits: Model by Tk3cuasoc (Roblox) i hope ts useful\"; tags mattdoesblender, mattsactuallyusefulmodels.",
     "GLB materials Meshpart1Mtl, Body21Mtl, Chassis1Mtl, Floor1Mtl: the naming Roblox Studio's OBJ export produces."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2010,
@@ -7477,21 +7577,21 @@
    "lods": [
     {
      "file": "cars/2010/2010-renault.lod0.glb",
-     "bytes": 1028592,
-     "sha256": "4efd34c93225708b",
+     "bytes": 977752,
+     "sha256": "9d6be10762d28241",
      "triangles": 38116
     },
     {
      "file": "cars/2010/2010-renault.lod1.glb",
-     "bytes": 542380,
-     "sha256": "b4d5bec2760214f0",
-     "triangles": 15243
+     "bytes": 489136,
+     "sha256": "8ecd48a00a78a9e1",
+     "triangles": 15237
     },
     {
      "file": "cars/2010/2010-renault.lod2.glb",
-     "bytes": 206180,
-     "sha256": "dd3114a081a3e5d6",
-     "triangles": 4568
+     "bytes": 180448,
+     "sha256": "cef4e0cdb77d656f",
+     "triangles": 4566
     }
    ],
    "thumb": "thumbs/2010-renault.png",
@@ -7547,7 +7647,8 @@
     "Sketchfab https://sketchfab.com/3d-models/free-f1-2010-pack-6f8e799915ce4a4b8617c7ee67411603: title '[FREE!] F1 2010 Pack', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2025-10-25",
     "Pack description ends: \"Credits: Model by Tk3cuasoc (Roblox) i hope ts useful\"; tags mattdoesblender, mattsactuallyusefulmodels.",
     "GLB materials Meshpart1Mtl, Body21Mtl, Chassis1Mtl, Floor1Mtl: the naming Roblox Studio's OBJ export produces."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2010,
@@ -7569,21 +7670,21 @@
    "lods": [
     {
      "file": "cars/2010/2010-sauber.lod0.glb",
-     "bytes": 1009180,
-     "sha256": "9b751f43c0d499cc",
+     "bytes": 953988,
+     "sha256": "ebd6e8e9dfa32090",
      "triangles": 37050
     },
     {
      "file": "cars/2010/2010-sauber.lod1.glb",
-     "bytes": 541312,
-     "sha256": "90b2410963ce995a",
-     "triangles": 14813
+     "bytes": 488644,
+     "sha256": "fdcc6030a8910b4f",
+     "triangles": 14812
     },
     {
      "file": "cars/2010/2010-sauber.lod2.glb",
-     "bytes": 204816,
-     "sha256": "e7e02ca9f8802701",
-     "triangles": 4439
+     "bytes": 178404,
+     "sha256": "e585224c626174f2",
+     "triangles": 4440
     }
    ],
    "thumb": "thumbs/2010-sauber.png",
@@ -7639,7 +7740,8 @@
     "Sketchfab https://sketchfab.com/3d-models/free-f1-2010-pack-6f8e799915ce4a4b8617c7ee67411603: title '[FREE!] F1 2010 Pack', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2025-10-25",
     "Pack description ends: \"Credits: Model by Tk3cuasoc (Roblox) i hope ts useful\"; tags mattdoesblender, mattsactuallyusefulmodels.",
     "GLB materials Meshpart1Mtl, Body21Mtl, Chassis1Mtl, Floor1Mtl: the naming Roblox Studio's OBJ export produces."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2010,
@@ -7661,21 +7763,21 @@
    "lods": [
     {
      "file": "cars/2010/2010-toro-rosso.lod0.glb",
-     "bytes": 1135012,
-     "sha256": "2076b88c73c1167a",
+     "bytes": 1084776,
+     "sha256": "d4293c43ca5b0d14",
      "triangles": 38190
     },
     {
      "file": "cars/2010/2010-toro-rosso.lod1.glb",
-     "bytes": 552936,
-     "sha256": "6b0d6b4a5688d922",
-     "triangles": 15273
+     "bytes": 500048,
+     "sha256": "003c813bfe6c35f9",
+     "triangles": 15270
     },
     {
      "file": "cars/2010/2010-toro-rosso.lod2.glb",
-     "bytes": 208224,
-     "sha256": "8374ec98114f2893",
-     "triangles": 4578
+     "bytes": 182640,
+     "sha256": "ec2d1cd7d387de1c",
+     "triangles": 4577
     }
    ],
    "thumb": "thumbs/2010-toro-rosso.png",
@@ -7731,7 +7833,8 @@
     "Sketchfab https://sketchfab.com/3d-models/free-f1-2010-pack-6f8e799915ce4a4b8617c7ee67411603: title '[FREE!] F1 2010 Pack', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2025-10-25",
     "Pack description ends: \"Credits: Model by Tk3cuasoc (Roblox) i hope ts useful\"; tags mattdoesblender, mattsactuallyusefulmodels.",
     "GLB materials Meshpart1Mtl, Body21Mtl, Chassis1Mtl, Floor1Mtl: the naming Roblox Studio's OBJ export produces."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2010,
@@ -7753,21 +7856,21 @@
    "lods": [
     {
      "file": "cars/2010/2010-virgin.lod0.glb",
-     "bytes": 986340,
-     "sha256": "603886cf3e755b85",
+     "bytes": 935956,
+     "sha256": "54101f2d2717209f",
      "triangles": 34473
     },
     {
      "file": "cars/2010/2010-virgin.lod1.glb",
-     "bytes": 533436,
-     "sha256": "4933a06f459a137f",
-     "triangles": 13786
+     "bytes": 480704,
+     "sha256": "40a21bbe8f8d5cd5",
+     "triangles": 13782
     },
     {
      "file": "cars/2010/2010-virgin.lod2.glb",
-     "bytes": 202832,
-     "sha256": "eee657db7333d171",
-     "triangles": 4133
+     "bytes": 176856,
+     "sha256": "c995a89c6fa951ac",
+     "triangles": 4128
     }
    ],
    "thumb": "thumbs/2010-virgin.png",
@@ -7823,7 +7926,8 @@
     "Sketchfab https://sketchfab.com/3d-models/free-f1-2010-pack-6f8e799915ce4a4b8617c7ee67411603: title '[FREE!] F1 2010 Pack', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2025-10-25",
     "Pack description ends: \"Credits: Model by Tk3cuasoc (Roblox) i hope ts useful\"; tags mattdoesblender, mattsactuallyusefulmodels.",
     "GLB materials Meshpart1Mtl, Body21Mtl, Chassis1Mtl, Floor1Mtl: the naming Roblox Studio's OBJ export produces."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2010,
@@ -7845,21 +7949,21 @@
    "lods": [
     {
      "file": "cars/2010/2010-williams.lod0.glb",
-     "bytes": 1069288,
-     "sha256": "a8b8cad25acc766a",
+     "bytes": 1019020,
+     "sha256": "f6c2545056f163cb",
      "triangles": 39180
     },
     {
      "file": "cars/2010/2010-williams.lod1.glb",
-     "bytes": 586896,
-     "sha256": "f2673a7d2bf0c2c4",
-     "triangles": 15669
+     "bytes": 534144,
+     "sha256": "71d4e6ee37d23d11",
+     "triangles": 15668
     },
     {
      "file": "cars/2010/2010-williams.lod2.glb",
-     "bytes": 219648,
-     "sha256": "68ff694db98d70bf",
-     "triangles": 4697
+     "bytes": 194340,
+     "sha256": "90ae0e79ee8ce5c6",
+     "triangles": 4696
     }
    ],
    "thumb": "thumbs/2010-williams.png",
@@ -7915,7 +8019,8 @@
     "Sketchfab https://sketchfab.com/3d-models/free-f1-2010-pack-6f8e799915ce4a4b8617c7ee67411603: title '[FREE!] F1 2010 Pack', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2025-10-25",
     "Pack description ends: \"Credits: Model by Tk3cuasoc (Roblox) i hope ts useful\"; tags mattdoesblender, mattsactuallyusefulmodels.",
     "GLB materials Meshpart1Mtl, Body21Mtl, Chassis1Mtl, Floor1Mtl: the naming Roblox Studio's OBJ export produces."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2011,
@@ -7937,31 +8042,31 @@
    "lods": [
     {
      "file": "cars/2011/2011-ferrari.lod0.glb",
-     "bytes": 1898576,
-     "sha256": "6aa2719c314fb338",
+     "bytes": 1192932,
+     "sha256": "a15b6ca5a37d20ff",
      "triangles": 44845
     },
     {
      "file": "cars/2011/2011-ferrari.lod1.glb",
-     "bytes": 1019072,
-     "sha256": "1f5eebb59e8dfb44",
-     "triangles": 17934
+     "bytes": 828120,
+     "sha256": "7172bc768644e886",
+     "triangles": 17933
     },
     {
      "file": "cars/2011/2011-ferrari.lod2.glb",
-     "bytes": 432008,
-     "sha256": "f325525d57bf8677",
-     "triangles": 5374
+     "bytes": 372248,
+     "sha256": "8737fcb13757baee",
+     "triangles": 5370
     }
    ],
    "hero": {
     "file": "cars/2011/2011-ferrari.hero.glb",
-    "bytes": 2152456,
-    "sha256": "a53a1eda44c76b80",
+    "bytes": 1465952,
+    "sha256": "bf91edea8e590e27",
     "triangles": 44845,
     "textureSize": [
      2048,
-     1024
+     512
     ]
    },
    "thumb": "thumbs/2011-ferrari.png",
@@ -8040,27 +8145,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-force-india.lod0.glb",
-     "bytes": 1022468,
-     "sha256": "a3c44737f78fd93f",
+     "bytes": 957768,
+     "sha256": "31096213e737fd84",
      "triangles": 45053
     },
     {
      "file": "cars/2011/2011-force-india.lod1.glb",
-     "bytes": 563068,
-     "sha256": "d60d0524e03fe514",
-     "triangles": 18018
+     "bytes": 515268,
+     "sha256": "edf30934eaae0e0c",
+     "triangles": 18014
     },
     {
      "file": "cars/2011/2011-force-india.lod2.glb",
-     "bytes": 249152,
-     "sha256": "da6a37998337a206",
-     "triangles": 5402
+     "bytes": 222480,
+     "sha256": "2082f8080bc3df93",
+     "triangles": 5397
     }
    ],
    "hero": {
     "file": "cars/2011/2011-force-india.hero.glb",
-    "bytes": 1321836,
-    "sha256": "028be49b561c4805",
+    "bytes": 1257124,
+    "sha256": "2de52ebe2de2c52a",
     "triangles": 45053,
     "textureSize": [
      2048,
@@ -8143,27 +8248,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-hrt.lod0.glb",
-     "bytes": 2411608,
-     "sha256": "5260f15a12228aa6",
+     "bytes": 1704356,
+     "sha256": "5a305a7d7311b213",
      "triangles": 44618
     },
     {
      "file": "cars/2011/2011-hrt.lod1.glb",
-     "bytes": 1072700,
-     "sha256": "8da0d4cd7c1a1ac8",
-     "triangles": 17845
+     "bytes": 884132,
+     "sha256": "feb77f7a1c2b3aff",
+     "triangles": 17840
     },
     {
      "file": "cars/2011/2011-hrt.lod2.glb",
-     "bytes": 429660,
-     "sha256": "937b15acca1942a1",
-     "triangles": 5349
+     "bytes": 371544,
+     "sha256": "eb7790763469d402",
+     "triangles": 5347
     }
    ],
    "hero": {
     "file": "cars/2011/2011-hrt.hero.glb",
-    "bytes": 2652296,
-    "sha256": "defbf2a2d8d74c7a",
+    "bytes": 1964132,
+    "sha256": "4fc67a217b3a316a",
     "triangles": 44618,
     "textureSize": [
      2048,
@@ -8246,27 +8351,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-lotus-racing.lod0.glb",
-     "bytes": 2490276,
-     "sha256": "3761237097b8a420",
+     "bytes": 1780028,
+     "sha256": "9024f12c3d25da47",
      "triangles": 45067
     },
     {
      "file": "cars/2011/2011-lotus-racing.lod1.glb",
-     "bytes": 1174768,
-     "sha256": "6b791faa966b88c8",
-     "triangles": 18022
+     "bytes": 982260,
+     "sha256": "69da9a68430aa561",
+     "triangles": 18021
     },
     {
      "file": "cars/2011/2011-lotus-racing.lod2.glb",
-     "bytes": 467108,
-     "sha256": "30f4e4356f033c77",
-     "triangles": 5404
+     "bytes": 404852,
+     "sha256": "d7e53329dd1802eb",
+     "triangles": 5398
     }
    ],
    "hero": {
     "file": "cars/2011/2011-lotus-racing.hero.glb",
-    "bytes": 2740312,
-    "sha256": "2cff372bfe3b6739",
+    "bytes": 2049152,
+    "sha256": "195eb87cb9ecece1",
     "triangles": 45067,
     "textureSize": [
      2048,
@@ -8349,27 +8454,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-mclaren.lod0.glb",
-     "bytes": 2894956,
-     "sha256": "a45ad87b64765e5a",
+     "bytes": 2188776,
+     "sha256": "d64b997fae5c7961",
      "triangles": 45231
     },
     {
      "file": "cars/2011/2011-mclaren.lod1.glb",
-     "bytes": 1279608,
-     "sha256": "8c88dbe00646540a",
-     "triangles": 18085
+     "bytes": 1086912,
+     "sha256": "7c082a0f1674bf84",
+     "triangles": 18087
     },
     {
      "file": "cars/2011/2011-mclaren.lod2.glb",
-     "bytes": 509636,
-     "sha256": "42f88c9629e18cb1",
-     "triangles": 5421
+     "bytes": 451676,
+     "sha256": "3903c6cb0120ee63",
+     "triangles": 5423
     }
    ],
    "hero": {
     "file": "cars/2011/2011-mclaren.hero.glb",
-    "bytes": 2928632,
-    "sha256": "0aa38f6518b043b7",
+    "bytes": 2241540,
+    "sha256": "913781993dec2d67",
     "triangles": 45231,
     "textureSize": [
      2048,
@@ -8452,27 +8557,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-mercedes.lod0.glb",
-     "bytes": 2503632,
-     "sha256": "30e009bdd825b333",
+     "bytes": 1795568,
+     "sha256": "fe40029def16179b",
      "triangles": 44598
     },
     {
      "file": "cars/2011/2011-mercedes.lod1.glb",
-     "bytes": 1166932,
-     "sha256": "d261301be0745ba5",
-     "triangles": 17835
+     "bytes": 979104,
+     "sha256": "3c00b554c89d948d",
+     "triangles": 17834
     },
     {
      "file": "cars/2011/2011-mercedes.lod2.glb",
-     "bytes": 471776,
-     "sha256": "19cdca356739c1ee",
-     "triangles": 5346
+     "bytes": 411320,
+     "sha256": "fe8dcdd570ec11d7",
+     "triangles": 5343
     }
    ],
    "hero": {
     "file": "cars/2011/2011-mercedes.hero.glb",
-    "bytes": 2775880,
-    "sha256": "95981d412f73b4ab",
+    "bytes": 2086904,
+    "sha256": "23f071b52787526c",
     "triangles": 44598,
     "textureSize": [
      2048,
@@ -8555,27 +8660,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-red-bull.lod0.glb",
-     "bytes": 1172516,
-     "sha256": "0dd9abcf3c8f87fd",
+     "bytes": 1145988,
+     "sha256": "76fa03cf6497f752",
      "triangles": 55579
     },
     {
      "file": "cars/2011/2011-red-bull.lod1.glb",
-     "bytes": 643792,
-     "sha256": "77b667e672f71954",
-     "triangles": 22227
+     "bytes": 615956,
+     "sha256": "269a016eb78c1d9c",
+     "triangles": 22220
     },
     {
      "file": "cars/2011/2011-red-bull.lod2.glb",
-     "bytes": 296248,
-     "sha256": "52dd44382047f7e3",
-     "triangles": 6665
+     "bytes": 281308,
+     "sha256": "29976080a75b642d",
+     "triangles": 6660
     }
    ],
    "hero": {
     "file": "cars/2011/2011-red-bull.hero.glb",
-    "bytes": 1866652,
-    "sha256": "65912ce82cc70c7e",
+    "bytes": 1840116,
+    "sha256": "41072468d6852b66",
     "triangles": 55579,
     "textureSize": [
      2048,
@@ -8658,27 +8763,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-renault.lod0.glb",
-     "bytes": 3090864,
-     "sha256": "9ac9140feb6d9da3",
+     "bytes": 2381940,
+     "sha256": "807bdaffc0b999ba",
      "triangles": 45505
     },
     {
      "file": "cars/2011/2011-renault.lod1.glb",
-     "bytes": 1233136,
-     "sha256": "78e14cace7be73ff",
-     "triangles": 18198
+     "bytes": 1041876,
+     "sha256": "36e881013201c04a",
+     "triangles": 18197
     },
     {
      "file": "cars/2011/2011-renault.lod2.glb",
-     "bytes": 475212,
-     "sha256": "1d5e71dcf82e2f31",
-     "triangles": 5456
+     "bytes": 416880,
+     "sha256": "01574ee11a51d7ce",
+     "triangles": 5450
     }
    ],
    "hero": {
     "file": "cars/2011/2011-renault.hero.glb",
-    "bytes": 3236524,
-    "sha256": "e0c848b10edbccd4",
+    "bytes": 2546688,
+    "sha256": "86cc4cf8283d8dab",
     "triangles": 45505,
     "textureSize": [
      2048,
@@ -8761,27 +8866,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-sauber.lod0.glb",
-     "bytes": 2372668,
-     "sha256": "56501de86e508624",
+     "bytes": 1668660,
+     "sha256": "ad19744caead3f6d",
      "triangles": 45462
     },
     {
      "file": "cars/2011/2011-sauber.lod1.glb",
-     "bytes": 1028836,
-     "sha256": "8e2a78e188c3efea",
-     "triangles": 18182
+     "bytes": 839504,
+     "sha256": "0abe7c69341c1647",
+     "triangles": 18177
     },
     {
      "file": "cars/2011/2011-sauber.lod2.glb",
-     "bytes": 382952,
-     "sha256": "93cea46bc7a3e779",
-     "triangles": 5451
+     "bytes": 326140,
+     "sha256": "253029c14f108d0d",
+     "triangles": 5446
     }
    ],
    "hero": {
     "file": "cars/2011/2011-sauber.hero.glb",
-    "bytes": 2607188,
-    "sha256": "a6cd1030539f50a8",
+    "bytes": 1922268,
+    "sha256": "29ffa310f2ee3a64",
     "triangles": 45462,
     "textureSize": [
      2048,
@@ -8864,27 +8969,27 @@
    "lods": [
     {
      "file": "cars/2011/2011-toro-rosso.lod0.glb",
-     "bytes": 2482124,
-     "sha256": "eb5dfabb382f5df9",
+     "bytes": 1776664,
+     "sha256": "fe1abc66ca316015",
      "triangles": 44783
     },
     {
      "file": "cars/2011/2011-toro-rosso.lod1.glb",
-     "bytes": 1133544,
-     "sha256": "463e482d7c786e4e",
-     "triangles": 17911
+     "bytes": 942876,
+     "sha256": "6924ab04a9a261a8",
+     "triangles": 17906
     },
     {
      "file": "cars/2011/2011-toro-rosso.lod2.glb",
-     "bytes": 408652,
-     "sha256": "a8af53c3a9ee35c5",
-     "triangles": 5366
+     "bytes": 348600,
+     "sha256": "d57a3ff2382c02e1",
+     "triangles": 5361
     }
    ],
    "hero": {
     "file": "cars/2011/2011-toro-rosso.hero.glb",
-    "bytes": 2764420,
-    "sha256": "d35f4aa6af182502",
+    "bytes": 2078048,
+    "sha256": "26647e708ef084b9",
     "triangles": 44783,
     "textureSize": [
      2048,
@@ -10203,21 +10308,21 @@
    "lods": [
     {
      "file": "cars/2013/2013-caterham.lod0.glb",
-     "bytes": 969756,
-     "sha256": "8be92d3c4edfdc7e",
+     "bytes": 817128,
+     "sha256": "5cd61902222a6f0c",
      "triangles": 37422
     },
     {
      "file": "cars/2013/2013-caterham.lod1.glb",
-     "bytes": 499912,
-     "sha256": "e6bfef81294796b0",
-     "triangles": 14966
+     "bytes": 443060,
+     "sha256": "3cecd1763b19bf71",
+     "triangles": 14963
     },
     {
      "file": "cars/2013/2013-caterham.lod2.glb",
-     "bytes": 192672,
-     "sha256": "2d112e0cb63471af",
-     "triangles": 4487
+     "bytes": 169320,
+     "sha256": "c8ac4a59afe4c968",
+     "triangles": 4483
     }
    ],
    "thumb": "thumbs/2013-caterham.png",
@@ -10296,21 +10401,21 @@
    "lods": [
     {
      "file": "cars/2013/2013-ferrari.lod0.glb",
-     "bytes": 943252,
-     "sha256": "f858c3aae8eb1560",
+     "bytes": 787484,
+     "sha256": "be03c63d920f39ce",
      "triangles": 35472
     },
     {
      "file": "cars/2013/2013-ferrari.lod1.glb",
-     "bytes": 483632,
-     "sha256": "0d54efb02ab7e644",
-     "triangles": 14186
+     "bytes": 424404,
+     "sha256": "06ca3e86af6204ba",
+     "triangles": 14183
     },
     {
      "file": "cars/2013/2013-ferrari.lod2.glb",
-     "bytes": 192516,
-     "sha256": "e5d9dedfe22cb74e",
-     "triangles": 4253
+     "bytes": 166784,
+     "sha256": "f2d6da0f1ca86473",
+     "triangles": 4250
     }
    ],
    "thumb": "thumbs/2013-ferrari.png",
@@ -10389,21 +10494,21 @@
    "lods": [
     {
      "file": "cars/2013/2013-force-india.lod0.glb",
-     "bytes": 965944,
-     "sha256": "5407bbb0286667fa",
+     "bytes": 812384,
+     "sha256": "c1c3d3a03f365e1d",
      "triangles": 37424
     },
     {
      "file": "cars/2013/2013-force-india.lod1.glb",
-     "bytes": 494492,
-     "sha256": "68f1ecb850233d94",
-     "triangles": 14965
+     "bytes": 438476,
+     "sha256": "b402578820de11ff",
+     "triangles": 14964
     },
     {
      "file": "cars/2013/2013-force-india.lod2.glb",
-     "bytes": 193796,
-     "sha256": "4522816cd404af27",
-     "triangles": 4486
+     "bytes": 170756,
+     "sha256": "093ea23f8690ecf1",
+     "triangles": 4484
     }
    ],
    "thumb": "thumbs/2013-force-india.png",
@@ -10482,21 +10587,21 @@
    "lods": [
     {
      "file": "cars/2013/2013-lotus-f1.lod0.glb",
-     "bytes": 1034352,
-     "sha256": "3d6ef4bc9f23f266",
+     "bytes": 880488,
+     "sha256": "6b23346697aae447",
      "triangles": 38014
     },
     {
      "file": "cars/2013/2013-lotus-f1.lod1.glb",
-     "bytes": 514380,
-     "sha256": "018949d4b78065fa",
-     "triangles": 15202
+     "bytes": 458928,
+     "sha256": "48743ec3172d8375",
+     "triangles": 15201
     },
     {
      "file": "cars/2013/2013-lotus-f1.lod2.glb",
-     "bytes": 198796,
-     "sha256": "ce6d3a9365264de9",
-     "triangles": 4557
+     "bytes": 176120,
+     "sha256": "384ec6abdb02eb65",
+     "triangles": 4552
     }
    ],
    "thumb": "thumbs/2013-lotus-f1.png",
@@ -10575,21 +10680,21 @@
    "lods": [
     {
      "file": "cars/2013/2013-marussia.lod0.glb",
-     "bytes": 978084,
-     "sha256": "5ae70d81381348d4",
+     "bytes": 826376,
+     "sha256": "b0a5de0cc14f41ad",
      "triangles": 35316
     },
     {
      "file": "cars/2013/2013-marussia.lod1.glb",
-     "bytes": 490032,
-     "sha256": "a34dd2050c061ffa",
-     "triangles": 14124
+     "bytes": 434224,
+     "sha256": "7209634fac16b6cc",
+     "triangles": 14117
     },
     {
      "file": "cars/2013/2013-marussia.lod2.glb",
-     "bytes": 190592,
-     "sha256": "84c550cf7444b9b1",
-     "triangles": 4232
+     "bytes": 167312,
+     "sha256": "066e8789d6585cce",
+     "triangles": 4229
     }
    ],
    "thumb": "thumbs/2013-marussia.png",
@@ -10668,21 +10773,21 @@
    "lods": [
     {
      "file": "cars/2013/2013-mclaren.lod0.glb",
-     "bytes": 973904,
-     "sha256": "96ce4beda86ad39a",
+     "bytes": 817940,
+     "sha256": "1f4bf60c9571a8bd",
      "triangles": 35805
     },
     {
      "file": "cars/2013/2013-mclaren.lod1.glb",
-     "bytes": 485628,
-     "sha256": "4d4b56eb5a2d7c5d",
-     "triangles": 14319
+     "bytes": 429756,
+     "sha256": "35e7653b65d09080",
+     "triangles": 14316
     },
     {
      "file": "cars/2013/2013-mclaren.lod2.glb",
-     "bytes": 190224,
-     "sha256": "38f7dc037e98b498",
-     "triangles": 4292
+     "bytes": 167208,
+     "sha256": "ffd2d13c165e1f5e",
+     "triangles": 4288
     }
    ],
    "thumb": "thumbs/2013-mclaren.png",
@@ -10761,21 +10866,21 @@
    "lods": [
     {
      "file": "cars/2013/2013-mercedes.lod0.glb",
-     "bytes": 996092,
-     "sha256": "a9ff6ac7ec172d89",
+     "bytes": 840960,
+     "sha256": "038e602f4fb39cd0",
      "triangles": 35595
     },
     {
      "file": "cars/2013/2013-mercedes.lod1.glb",
-     "bytes": 496772,
-     "sha256": "f158f42b3e8c6bb5",
-     "triangles": 14234
+     "bytes": 441316,
+     "sha256": "cded35f5360f1353",
+     "triangles": 14233
     },
     {
      "file": "cars/2013/2013-mercedes.lod2.glb",
-     "bytes": 193808,
-     "sha256": "dd47b4cc82d148fb",
-     "triangles": 4265
+     "bytes": 170716,
+     "sha256": "bf4077508da14752",
+     "triangles": 4263
     }
    ],
    "thumb": "thumbs/2013-mercedes.png",
@@ -10854,21 +10959,21 @@
    "lods": [
     {
      "file": "cars/2013/2013-red-bull.lod0.glb",
-     "bytes": 1002504,
-     "sha256": "12e1a9810044fdd3",
+     "bytes": 851192,
+     "sha256": "9eb71d4ffeb5e7e7",
      "triangles": 36137
     },
     {
      "file": "cars/2013/2013-red-bull.lod1.glb",
-     "bytes": 497000,
-     "sha256": "a0f30af5d4adf3b8",
-     "triangles": 14452
+     "bytes": 441552,
+     "sha256": "757800526b37a3b2",
+     "triangles": 14447
     },
     {
      "file": "cars/2013/2013-red-bull.lod2.glb",
-     "bytes": 192640,
-     "sha256": "5b05e9b3ffc622e6",
-     "triangles": 4334
+     "bytes": 169380,
+     "sha256": "b0ad2861c776d509",
+     "triangles": 4331
     }
    ],
    "thumb": "thumbs/2013-red-bull.png",
@@ -10947,21 +11052,21 @@
    "lods": [
     {
      "file": "cars/2013/2013-sauber.lod0.glb",
-     "bytes": 947484,
-     "sha256": "cf57b3e8ed882769",
+     "bytes": 793916,
+     "sha256": "fccfd699c75666de",
      "triangles": 36497
     },
     {
      "file": "cars/2013/2013-sauber.lod1.glb",
-     "bytes": 483788,
-     "sha256": "6778f81936c26e4d",
-     "triangles": 14596
+     "bytes": 427796,
+     "sha256": "08b7862d090cbfa2",
+     "triangles": 14592
     },
     {
      "file": "cars/2013/2013-sauber.lod2.glb",
-     "bytes": 186420,
-     "sha256": "e074635024e5ce55",
-     "triangles": 4375
+     "bytes": 163700,
+     "sha256": "b3fd7f1f0765cd83",
+     "triangles": 4373
     }
    ],
    "thumb": "thumbs/2013-sauber.png",
@@ -11017,7 +11122,8 @@
     "Sketchfab https://sketchfab.com/3d-models/free-2013-f1-pack-ff47341a98b648f9ac3915b00eb7a3a4: title '[FREE!] 2013 F1 Pack', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2025-10-26",
     "Pack tags vecarz, mattdoesblender, f12010, 2010f1 (credits to other creators); description is Wikipedia text.",
     "GLB materials Meshpart1Mtl ... Meshpart78Mtl, Wheel1Mtl: Roblox Studio OBJ export naming, like the 2010 pack credited to Tk3cuasoc (Roblox)."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2013,
@@ -11039,21 +11145,21 @@
    "lods": [
     {
      "file": "cars/2013/2013-toro-rosso.lod0.glb",
-     "bytes": 1010104,
-     "sha256": "01816edc24487cf1",
+     "bytes": 856864,
+     "sha256": "10ed99472e7e9673",
      "triangles": 37975
     },
     {
      "file": "cars/2013/2013-toro-rosso.lod1.glb",
-     "bytes": 505140,
-     "sha256": "7851fdce81a1ae2f",
-     "triangles": 15186
+     "bytes": 449488,
+     "sha256": "3aa0a81365fa17a3",
+     "triangles": 15184
     },
     {
      "file": "cars/2013/2013-toro-rosso.lod2.glb",
-     "bytes": 195396,
-     "sha256": "f96a71bd27ceba8a",
-     "triangles": 4553
+     "bytes": 172008,
+     "sha256": "6a2bcf023f1d7631",
+     "triangles": 4547
     }
    ],
    "thumb": "thumbs/2013-toro-rosso.png",
@@ -11109,7 +11215,8 @@
     "Sketchfab https://sketchfab.com/3d-models/free-2013-f1-pack-ff47341a98b648f9ac3915b00eb7a3a4: title '[FREE!] 2013 F1 Pack', licence 'CC Attribution', uploader Dave Love SketchFab (Tyler_Dave), published 2025-10-26",
     "Pack tags vecarz, mattdoesblender, f12010, 2010f1 (credits to other creators); description is Wikipedia text.",
     "GLB materials Meshpart1Mtl ... Meshpart78Mtl, Wheel1Mtl: Roblox Studio OBJ export naming, like the 2010 pack credited to Tk3cuasoc (Roblox)."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2013,
@@ -11131,21 +11238,21 @@
    "lods": [
     {
      "file": "cars/2013/2013-williams.lod0.glb",
-     "bytes": 984312,
-     "sha256": "c4e1641a99f478d6",
+     "bytes": 831104,
+     "sha256": "4666b4bda04a78d7",
      "triangles": 35477
     },
     {
      "file": "cars/2013/2013-williams.lod1.glb",
-     "bytes": 488332,
-     "sha256": "4f4f6e75134fc227",
-     "triangles": 14189
+     "bytes": 432268,
+     "sha256": "d7dcd14d22d2e9d6",
+     "triangles": 14185
     },
     {
      "file": "cars/2013/2013-williams.lod2.glb",
-     "bytes": 188384,
-     "sha256": "bab52260208bb5d8",
-     "triangles": 4253
+     "bytes": 165460,
+     "sha256": "bd31febc58096a53",
+     "triangles": 4247
     }
    ],
    "thumb": "thumbs/2013-williams.png",
@@ -11224,27 +11331,27 @@
    "lods": [
     {
      "file": "cars/2014/2014-caterham.lod0.glb",
-     "bytes": 2384972,
-     "sha256": "bf79f12f7a7cdbd2",
+     "bytes": 1871060,
+     "sha256": "a6b1058c30a48a85",
      "triangles": 49394
     },
     {
      "file": "cars/2014/2014-caterham.lod1.glb",
-     "bytes": 1149072,
-     "sha256": "014ee35f6a9e12d7",
+     "bytes": 950584,
+     "sha256": "44c35ec605f8ba84",
      "triangles": 19755
     },
     {
      "file": "cars/2014/2014-caterham.lod2.glb",
-     "bytes": 432496,
-     "sha256": "70f795ac4f231cd9",
-     "triangles": 5924
+     "bytes": 371616,
+     "sha256": "14c5e6b5a8099702",
+     "triangles": 5922
     }
    ],
    "hero": {
     "file": "cars/2014/2014-caterham.hero.glb",
-    "bytes": 2791540,
-    "sha256": "58670ac51fadaa5e",
+    "bytes": 2291412,
+    "sha256": "2dafb7c418c0ff29",
     "triangles": 49394,
     "textureSize": [
      2048,
@@ -11327,31 +11434,31 @@
    "lods": [
     {
      "file": "cars/2014/2014-ferrari.lod0.glb",
-     "bytes": 2186036,
-     "sha256": "411850998ae27eb4",
+     "bytes": 1678844,
+     "sha256": "487f369f9a09c6c4",
      "triangles": 48425
     },
     {
      "file": "cars/2014/2014-ferrari.lod1.glb",
-     "bytes": 1133960,
-     "sha256": "3c78d20e912e92bb",
-     "triangles": 19367
+     "bytes": 946332,
+     "sha256": "896102526b5ecffe",
+     "triangles": 19364
     },
     {
      "file": "cars/2014/2014-ferrari.lod2.glb",
-     "bytes": 440268,
-     "sha256": "7fa83c009a12922a",
-     "triangles": 5807
+     "bytes": 379552,
+     "sha256": "b9ef79629ef04483",
+     "triangles": 5803
     }
    ],
    "hero": {
     "file": "cars/2014/2014-ferrari.hero.glb",
-    "bytes": 2308576,
-    "sha256": "c20fe3b45cb30894",
+    "bytes": 1815168,
+    "sha256": "b0076f1e0887f548",
     "triangles": 48425,
     "textureSize": [
      2048,
-     1024
+     512
     ]
    },
    "thumb": "thumbs/2014-ferrari.png",
@@ -11430,31 +11537,31 @@
    "lods": [
     {
      "file": "cars/2014/2014-force-india.lod0.glb",
-     "bytes": 1997568,
-     "sha256": "e0f8663d8a8eec90",
+     "bytes": 1486724,
+     "sha256": "34a683603f34ad91",
      "triangles": 46687
     },
     {
      "file": "cars/2014/2014-force-india.lod1.glb",
-     "bytes": 1024504,
-     "sha256": "572ef0c4f9050fa1",
-     "triangles": 18669
+     "bytes": 835188,
+     "sha256": "c4f17d905660df29",
+     "triangles": 18668
     },
     {
      "file": "cars/2014/2014-force-india.lod2.glb",
-     "bytes": 410804,
-     "sha256": "1c9c4479bf390d4e",
-     "triangles": 5597
+     "bytes": 354268,
+     "sha256": "b93bdd439542512d",
+     "triangles": 5594
     }
    ],
    "hero": {
     "file": "cars/2014/2014-force-india.hero.glb",
-    "bytes": 2148232,
-    "sha256": "e8d9f40258204d36",
+    "bytes": 1651172,
+    "sha256": "406a0a4cd235d66e",
     "triangles": 46687,
     "textureSize": [
      2048,
-     1024
+     512
     ]
    },
    "thumb": "thumbs/2014-force-india.png",
@@ -11533,31 +11640,31 @@
    "lods": [
     {
      "file": "cars/2014/2014-lotus-f1.lod0.glb",
-     "bytes": 1879240,
-     "sha256": "23638e6a8b2f4d80",
+     "bytes": 1372192,
+     "sha256": "e0587c211f2e152f",
      "triangles": 40967
     },
     {
      "file": "cars/2014/2014-lotus-f1.lod1.glb",
-     "bytes": 953056,
-     "sha256": "53f5b4ae95903c17",
-     "triangles": 16382
+     "bytes": 769108,
+     "sha256": "a48bc8b04978b093",
+     "triangles": 16381
     },
     {
      "file": "cars/2014/2014-lotus-f1.lod2.glb",
-     "bytes": 403132,
-     "sha256": "6f347794806fc4d9",
-     "triangles": 4912
+     "bytes": 345764,
+     "sha256": "bd6be786d191a1a5",
+     "triangles": 4910
     }
    ],
    "hero": {
     "file": "cars/2014/2014-lotus-f1.hero.glb",
-    "bytes": 2064668,
-    "sha256": "837eae3652cab633",
+    "bytes": 1571416,
+    "sha256": "64d78733ae56431a",
     "triangles": 40967,
     "textureSize": [
      2048,
-     1024
+     512
     ]
    },
    "thumb": "thumbs/2014-lotus-f1.png",
@@ -11636,31 +11743,31 @@
    "lods": [
     {
      "file": "cars/2014/2014-marussia.lod0.glb",
-     "bytes": 1761808,
-     "sha256": "e18ead7684cb287a",
+     "bytes": 1258688,
+     "sha256": "ff1ca430a4d566f3",
      "triangles": 39049
     },
     {
      "file": "cars/2014/2014-marussia.lod1.glb",
-     "bytes": 958964,
-     "sha256": "54c48925cbf43dff",
-     "triangles": 15618
+     "bytes": 773688,
+     "sha256": "af14d7a375f0b11a",
+     "triangles": 15614
     },
     {
      "file": "cars/2014/2014-marussia.lod2.glb",
-     "bytes": 387348,
-     "sha256": "bd52bce1d4c8c108",
-     "triangles": 4682
+     "bytes": 329564,
+     "sha256": "13d1ce5552a410e2",
+     "triangles": 4679
     }
    ],
    "hero": {
     "file": "cars/2014/2014-marussia.hero.glb",
-    "bytes": 1914544,
-    "sha256": "684d0beaa07c9d21",
+    "bytes": 1425280,
+    "sha256": "d2b8401769469c99",
     "triangles": 39049,
     "textureSize": [
      2048,
-     1024
+     512
     ]
    },
    "thumb": "thumbs/2014-marussia.png",
@@ -11739,31 +11846,31 @@
    "lods": [
     {
      "file": "cars/2014/2014-mclaren.lod0.glb",
-     "bytes": 2161212,
-     "sha256": "7bfa65fdf9465d1a",
+     "bytes": 1654548,
+     "sha256": "4aabe3e4a1725738",
      "triangles": 48518
     },
     {
      "file": "cars/2014/2014-mclaren.lod1.glb",
-     "bytes": 1077832,
-     "sha256": "51dd58b46bf8651f",
-     "triangles": 19405
+     "bytes": 886364,
+     "sha256": "6273d5e49bbc4991",
+     "triangles": 19400
     },
     {
      "file": "cars/2014/2014-mclaren.lod2.glb",
-     "bytes": 415676,
-     "sha256": "b5cef8783695c848",
-     "triangles": 5819
+     "bytes": 358388,
+     "sha256": "167f6b721641aafd",
+     "triangles": 5815
     }
    ],
    "hero": {
     "file": "cars/2014/2014-mclaren.hero.glb",
-    "bytes": 2588088,
-    "sha256": "c0b3c0c0cb1b3781",
+    "bytes": 2095208,
+    "sha256": "1a43f3d922dedda2",
     "triangles": 48518,
     "textureSize": [
      2048,
-     1024
+     512
     ]
    },
    "thumb": "thumbs/2014-mclaren.png",
@@ -11842,31 +11949,31 @@
    "lods": [
     {
      "file": "cars/2014/2014-mercedes.lod0.glb",
-     "bytes": 2051056,
-     "sha256": "4b7dddfcc818a2ae",
+     "bytes": 1543176,
+     "sha256": "8cf1fd3096905a79",
      "triangles": 45109
     },
     {
      "file": "cars/2014/2014-mercedes.lod1.glb",
-     "bytes": 1054512,
-     "sha256": "5310a6809c921d9c",
-     "triangles": 18039
+     "bytes": 866180,
+     "sha256": "3fe8bf870a7c8405",
+     "triangles": 18037
     },
     {
      "file": "cars/2014/2014-mercedes.lod2.glb",
-     "bytes": 423616,
-     "sha256": "97bba24850136ebb",
-     "triangles": 5406
+     "bytes": 366272,
+     "sha256": "5c06665ca3663bee",
+     "triangles": 5404
     }
    ],
    "hero": {
     "file": "cars/2014/2014-mercedes.hero.glb",
-    "bytes": 2181128,
-    "sha256": "1fc7bd4969b10d27",
+    "bytes": 1687056,
+    "sha256": "5d0151d68243edfc",
     "triangles": 45109,
     "textureSize": [
      2048,
-     1024
+     512
     ]
    },
    "thumb": "thumbs/2014-mercedes.png",
@@ -11945,27 +12052,27 @@
    "lods": [
     {
      "file": "cars/2014/2014-red-bull.lod0.glb",
-     "bytes": 1934468,
-     "sha256": "84a4bb6dca793f37",
+     "bytes": 1425096,
+     "sha256": "54b2b8bed2805e77",
      "triangles": 41467
     },
     {
      "file": "cars/2014/2014-red-bull.lod1.glb",
-     "bytes": 990976,
-     "sha256": "532ff1548682ebb7",
-     "triangles": 16585
+     "bytes": 804948,
+     "sha256": "d162e2e5bc901c90",
+     "triangles": 16581
     },
     {
      "file": "cars/2014/2014-red-bull.lod2.glb",
-     "bytes": 386084,
-     "sha256": "53517d89536ee0cf",
-     "triangles": 4972
+     "bytes": 328228,
+     "sha256": "0e0a316af667d369",
+     "triangles": 4967
     }
    ],
    "hero": {
     "file": "cars/2014/2014-red-bull.hero.glb",
-    "bytes": 2090580,
-    "sha256": "e1cb38eb08e94dee",
+    "bytes": 1595000,
+    "sha256": "36eb9ed46b32022e",
     "triangles": 41467,
     "textureSize": [
      2048,
@@ -12048,31 +12155,31 @@
    "lods": [
     {
      "file": "cars/2014/2014-sauber.lod0.glb",
-     "bytes": 2096848,
-     "sha256": "1b3bc9e103c9e564",
+     "bytes": 1586376,
+     "sha256": "b4a2a7b7f437f0fe",
      "triangles": 39605
     },
     {
      "file": "cars/2014/2014-sauber.lod1.glb",
-     "bytes": 1067888,
-     "sha256": "5e651a2d27b88f99",
-     "triangles": 15840
+     "bytes": 882200,
+     "sha256": "05b4feebca125e8b",
+     "triangles": 15834
     },
     {
      "file": "cars/2014/2014-sauber.lod2.glb",
-     "bytes": 415424,
-     "sha256": "78fd32932bf6f263",
-     "triangles": 4748
+     "bytes": 355196,
+     "sha256": "39931258f8dcfba7",
+     "triangles": 4745
     }
    ],
    "hero": {
     "file": "cars/2014/2014-sauber.hero.glb",
-    "bytes": 2272148,
-    "sha256": "a5f4c757ea5d3bb7",
+    "bytes": 1775464,
+    "sha256": "8d79a027d75103b3",
     "triangles": 39605,
     "textureSize": [
      2048,
-     1024
+     512
     ]
    },
    "thumb": "thumbs/2014-sauber.png",
@@ -12151,31 +12258,31 @@
    "lods": [
     {
      "file": "cars/2014/2014-toro-rosso.lod0.glb",
-     "bytes": 1785488,
-     "sha256": "553dfe8494fb084d",
+     "bytes": 1270908,
+     "sha256": "0b08896e7de67f76",
      "triangles": 38889
     },
     {
      "file": "cars/2014/2014-toro-rosso.lod1.glb",
-     "bytes": 1004720,
-     "sha256": "79ddbc541d0216db",
-     "triangles": 15552
+     "bytes": 816008,
+     "sha256": "1355b18a5229fc3f",
+     "triangles": 15551
     },
     {
      "file": "cars/2014/2014-toro-rosso.lod2.glb",
-     "bytes": 401732,
-     "sha256": "17f175da65b7b1df",
+     "bytes": 341752,
+     "sha256": "a70ca5a6888cea69",
      "triangles": 4663
     }
    ],
    "hero": {
     "file": "cars/2014/2014-toro-rosso.hero.glb",
-    "bytes": 2013240,
-    "sha256": "6243732a396bcd83",
+    "bytes": 1512508,
+    "sha256": "ccd7e618c8d27d5f",
     "triangles": 38889,
     "textureSize": [
      2048,
-     1024
+     512
     ]
    },
    "thumb": "thumbs/2014-toro-rosso.png",
@@ -12254,27 +12361,27 @@
    "lods": [
     {
      "file": "cars/2014/2014-williams.lod0.glb",
-     "bytes": 1825356,
-     "sha256": "29424ca647c9afe1",
+     "bytes": 1314232,
+     "sha256": "f1e81d7c538f962c",
      "triangles": 38283
     },
     {
      "file": "cars/2014/2014-williams.lod1.glb",
-     "bytes": 927704,
-     "sha256": "e88077e8d6087a9d",
-     "triangles": 15310
+     "bytes": 739872,
+     "sha256": "74793919ebec62fb",
+     "triangles": 15308
     },
     {
      "file": "cars/2014/2014-williams.lod2.glb",
-     "bytes": 368852,
-     "sha256": "2802e0ef3d5737eb",
-     "triangles": 4591
+     "bytes": 312568,
+     "sha256": "31318d82a88d9a7c",
+     "triangles": 4588
     }
    ],
    "hero": {
     "file": "cars/2014/2014-williams.hero.glb",
-    "bytes": 2054708,
-    "sha256": "8b8d7ef3a0ced1c6",
+    "bytes": 1557396,
+    "sha256": "5cf46ef1b4dc763c",
     "triangles": 38283,
     "textureSize": [
      2048,
@@ -12553,27 +12660,27 @@
    "lods": [
     {
      "file": "cars/2018/2018-ferrari.lod0.glb",
-     "bytes": 6277204,
-     "sha256": "34cebcc2e47b8a49",
+     "bytes": 6191724,
+     "sha256": "d2d0f0a6ac4ff26d",
      "triangles": 301081
     },
     {
      "file": "cars/2018/2018-ferrari.lod1.glb",
-     "bytes": 3483944,
-     "sha256": "5a170350240723bb",
-     "triangles": 120427
+     "bytes": 3439168,
+     "sha256": "c2aab71afd15ee75",
+     "triangles": 120423
     },
     {
      "file": "cars/2018/2018-ferrari.lod2.glb",
-     "bytes": 1437364,
-     "sha256": "d1b0403bbc2f2f09",
-     "triangles": 36124
+     "bytes": 1415760,
+     "sha256": "633310f268a2cf96",
+     "triangles": 36120
     }
    ],
    "hero": {
     "file": "cars/2018/2018-ferrari.hero.glb",
-    "bytes": 6784788,
-    "sha256": "b8a4112c3f62e3fb",
+    "bytes": 6699308,
+    "sha256": "352d499b6211e94c",
     "triangles": 301081,
     "textureSize": [
      2048,
@@ -12656,31 +12763,31 @@
    "lods": [
     {
      "file": "cars/2018/2018-red-bull.lod0.glb",
-     "bytes": 3330960,
-     "sha256": "d0bc8af87464e522",
+     "bytes": 2556828,
+     "sha256": "ad96819afe495076",
      "triangles": 149606
     },
     {
      "file": "cars/2018/2018-red-bull.lod1.glb",
-     "bytes": 1692788,
-     "sha256": "a2b463b60812c0e0",
-     "triangles": 59840
+     "bytes": 1460596,
+     "sha256": "1ac9fbdc3fd2666f",
+     "triangles": 59835
     },
     {
      "file": "cars/2018/2018-red-bull.lod2.glb",
-     "bytes": 698164,
-     "sha256": "fcf0d179b167b112",
-     "triangles": 17949
+     "bytes": 622852,
+     "sha256": "e71801f4be2dd33e",
+     "triangles": 17943
     }
    ],
    "hero": {
     "file": "cars/2018/2018-red-bull.hero.glb",
-    "bytes": 3895596,
-    "sha256": "40317c7fd776a520",
+    "bytes": 3142680,
+    "sha256": "dbc7cdc8171d6172",
     "triangles": 149606,
     "textureSize": [
      2048,
-     1024
+     128
     ]
    },
    "thumb": "thumbs/2018-red-bull.png",
@@ -12759,27 +12866,27 @@
    "lods": [
     {
      "file": "cars/2018/2018-renault.lod0.glb",
-     "bytes": 4441564,
-     "sha256": "f1251d835ac9b5df",
+     "bytes": 4409656,
+     "sha256": "ecb81f8da3b8f526",
      "triangles": 168541
     },
     {
      "file": "cars/2018/2018-renault.lod1.glb",
-     "bytes": 2336540,
-     "sha256": "6c8f9fedbefced74",
-     "triangles": 67413
+     "bytes": 2290096,
+     "sha256": "25ff02d8cd857cf7",
+     "triangles": 67412
     },
     {
      "file": "cars/2018/2018-renault.lod2.glb",
-     "bytes": 891804,
-     "sha256": "80954f7735d4f75c",
-     "triangles": 20221
+     "bytes": 875568,
+     "sha256": "fa0fa625e97033a6",
+     "triangles": 20218
     }
    ],
    "hero": {
     "file": "cars/2018/2018-renault.hero.glb",
-    "bytes": 5578232,
-    "sha256": "963c6a80a7692ad2",
+    "bytes": 5546324,
+    "sha256": "14ac83937bae3bb2",
     "triangles": 168541,
     "textureSize": [
      2048,
@@ -12862,27 +12969,27 @@
    "lods": [
     {
      "file": "cars/2019/2019-ferrari.lod0.glb",
-     "bytes": 4385104,
-     "sha256": "fcc554f2460854b4",
+     "bytes": 4381912,
+     "sha256": "b1b5c1738a5d2cbd",
      "triangles": 654656
     },
     {
      "file": "cars/2019/2019-ferrari.lod1.glb",
-     "bytes": 2268896,
-     "sha256": "5b89ea4e455a1064",
-     "triangles": 261856
+     "bytes": 2278884,
+     "sha256": "cfdd2a2e4e35a16f",
+     "triangles": 261853
     },
     {
      "file": "cars/2019/2019-ferrari.lod2.glb",
-     "bytes": 930632,
-     "sha256": "4643150302aa3a85",
+     "bytes": 933444,
+     "sha256": "3f4d3d3a4181cb43",
      "triangles": 78551
     }
    ],
    "hero": {
     "file": "cars/2019/2019-ferrari.hero.glb",
-    "bytes": 4632668,
-    "sha256": "88e979c4c0563107",
+    "bytes": 4629476,
+    "sha256": "e4f697097106a1f2",
     "triangles": 654656,
     "textureSize": [
      2048,
@@ -13027,27 +13134,27 @@
    "lods": [
     {
      "file": "cars/2020/2020-mercedes.lod0.glb",
-     "bytes": 4734636,
-     "sha256": "16054900f824d51e",
+     "bytes": 4700804,
+     "sha256": "a8ec95686f19c81b",
      "triangles": 171860
     },
     {
      "file": "cars/2020/2020-mercedes.lod1.glb",
-     "bytes": 2491412,
-     "sha256": "ae15520bf555565c",
-     "triangles": 68740
+     "bytes": 2471416,
+     "sha256": "99fc6b0aefe6fc04",
+     "triangles": 68739
     },
     {
      "file": "cars/2020/2020-mercedes.lod2.glb",
-     "bytes": 1007196,
-     "sha256": "8987c64800d39ddd",
-     "triangles": 20619
+     "bytes": 993676,
+     "sha256": "28853977b0616213",
+     "triangles": 20614
     }
    ],
    "hero": {
     "file": "cars/2020/2020-mercedes.hero.glb",
-    "bytes": 5093552,
-    "sha256": "390903a00199273a",
+    "bytes": 5059720,
+    "sha256": "36d432abde536a6b",
     "triangles": 171860,
     "textureSize": [
      2048,
@@ -13202,27 +13309,27 @@
    "lods": [
     {
      "file": "cars/2021/2021-mclaren.lod0.glb",
-     "bytes": 1612608,
-     "sha256": "45f6a45b23d04c38",
+     "bytes": 1615656,
+     "sha256": "e8b1808429c02cbc",
      "triangles": 102079
     },
     {
      "file": "cars/2021/2021-mclaren.lod1.glb",
-     "bytes": 669040,
-     "sha256": "5eb02757e320d285",
-     "triangles": 40825
+     "bytes": 668244,
+     "sha256": "e07a29e64ae8a03d",
+     "triangles": 40823
     },
     {
      "file": "cars/2021/2021-mclaren.lod2.glb",
-     "bytes": 271216,
-     "sha256": "c92556b300bd3c6c",
-     "triangles": 12243
+     "bytes": 273004,
+     "sha256": "e1671f91bc2e81cb",
+     "triangles": 12241
     }
    ],
    "hero": {
     "file": "cars/2021/2021-mclaren.hero.glb",
-    "bytes": 3604044,
-    "sha256": "5ca4761cb1bb2561",
+    "bytes": 3607092,
+    "sha256": "d80506258f7897db",
     "triangles": 102079,
     "textureSize": [
      2048,
@@ -13305,27 +13412,27 @@
    "lods": [
     {
      "file": "cars/2021/2021-red-bull.lod0.glb",
-     "bytes": 3069872,
-     "sha256": "4c7ebf97930db6ba",
+     "bytes": 3044304,
+     "sha256": "cd2830a6d86f18e7",
      "triangles": 240779
     },
     {
      "file": "cars/2021/2021-red-bull.lod1.glb",
-     "bytes": 1753088,
-     "sha256": "c43a3297b3bd54ff",
-     "triangles": 96307
+     "bytes": 1730568,
+     "sha256": "3e992b78970e8e53",
+     "triangles": 96306
     },
     {
      "file": "cars/2021/2021-red-bull.lod2.glb",
-     "bytes": 759416,
-     "sha256": "9723becf63d6e429",
-     "triangles": 28891
+     "bytes": 746608,
+     "sha256": "7c25d80b257affae",
+     "triangles": 28886
     }
    ],
    "hero": {
     "file": "cars/2021/2021-red-bull.hero.glb",
-    "bytes": 3804860,
-    "sha256": "930b379a15753e6e",
+    "bytes": 3779292,
+    "sha256": "ebda016cd061baab",
     "triangles": 240779,
     "textureSize": [
      2048,
@@ -13408,27 +13515,27 @@
    "lods": [
     {
      "file": "cars/2022/2022-ferrari.lod0.glb",
-     "bytes": 3356060,
-     "sha256": "3bdeae5ca2366c76",
+     "bytes": 3298828,
+     "sha256": "32b6e8fca75b1fa1",
      "triangles": 270034
     },
     {
      "file": "cars/2022/2022-ferrari.lod1.glb",
-     "bytes": 1969044,
-     "sha256": "3ecf5af1ed2b0b0c",
-     "triangles": 108007
+     "bytes": 1933236,
+     "sha256": "bf09006d1d6c2752",
+     "triangles": 108006
     },
     {
      "file": "cars/2022/2022-ferrari.lod2.glb",
-     "bytes": 880372,
-     "sha256": "a570198b8e05aad0",
-     "triangles": 32398
+     "bytes": 860456,
+     "sha256": "7c4e7a1df2be4d13",
+     "triangles": 32397
     }
    ],
    "hero": {
     "file": "cars/2022/2022-ferrari.hero.glb",
-    "bytes": 3824884,
-    "sha256": "c63ece8333f28512",
+    "bytes": 3767652,
+    "sha256": "7e68e167f7a50f0a",
     "triangles": 270034,
     "textureSize": [
      2048,
@@ -13511,27 +13618,27 @@
    "lods": [
     {
      "file": "cars/2023/2023-alphatauri.lod0.glb",
-     "bytes": 5003252,
-     "sha256": "cf7eb744561eda90",
+     "bytes": 4966560,
+     "sha256": "8f8c65d12cbf7415",
      "triangles": 690928
     },
     {
      "file": "cars/2023/2023-alphatauri.lod1.glb",
-     "bytes": 2377604,
-     "sha256": "c31e9cb8bafe855f",
-     "triangles": 276365
+     "bytes": 2364272,
+     "sha256": "4148242cf9826add",
+     "triangles": 276364
     },
     {
      "file": "cars/2023/2023-alphatauri.lod2.glb",
-     "bytes": 908020,
-     "sha256": "718e2475bda0878b",
-     "triangles": 82905
+     "bytes": 915912,
+     "sha256": "fa465c252e3bc2dd",
+     "triangles": 82903
     }
    ],
    "hero": {
     "file": "cars/2023/2023-alphatauri.hero.glb",
-    "bytes": 5248304,
-    "sha256": "2f3dff1692dd9179",
+    "bytes": 5211608,
+    "sha256": "aba9003c566930ad",
     "triangles": 690928,
     "textureSize": [
      2048,
@@ -13614,27 +13721,27 @@
    "lods": [
     {
      "file": "cars/2023/2023-alpine.lod0.glb",
-     "bytes": 4582672,
-     "sha256": "a3573ff9bc433e56",
+     "bytes": 4544336,
+     "sha256": "d9f28416d8e9720e",
      "triangles": 647648
     },
     {
      "file": "cars/2023/2023-alpine.lod1.glb",
-     "bytes": 2057468,
-     "sha256": "75b18a14e0134abb",
-     "triangles": 259053
+     "bytes": 2041808,
+     "sha256": "3f2c94448bb60883",
+     "triangles": 259048
     },
     {
      "file": "cars/2023/2023-alpine.lod2.glb",
-     "bytes": 797264,
-     "sha256": "cfa458e4b44b24e9",
-     "triangles": 77711
+     "bytes": 792696,
+     "sha256": "5ea0cdae931d6c58",
+     "triangles": 77705
     }
    ],
    "hero": {
     "file": "cars/2023/2023-alpine.hero.glb",
-    "bytes": 4823360,
-    "sha256": "7b69f4a3be1b364d",
+    "bytes": 4785024,
+    "sha256": "4f33989254b15fe1",
     "triangles": 647648,
     "textureSize": [
      2048,
@@ -13717,27 +13824,27 @@
    "lods": [
     {
      "file": "cars/2023/2023-aston-martin.lod0.glb",
-     "bytes": 5168196,
-     "sha256": "7decf099d20fd6e6",
+     "bytes": 5140924,
+     "sha256": "3effc86988102672",
      "triangles": 644736
     },
     {
      "file": "cars/2023/2023-aston-martin.lod1.glb",
-     "bytes": 2333836,
-     "sha256": "d652448daa7348bc",
-     "triangles": 257889
+     "bytes": 2323680,
+     "sha256": "da870bf3a64931e6",
+     "triangles": 257884
     },
     {
      "file": "cars/2023/2023-aston-martin.lod2.glb",
-     "bytes": 912416,
-     "sha256": "d0d8380ba36c2e21",
-     "triangles": 77362
+     "bytes": 913188,
+     "sha256": "cced3cdffbf2972d",
+     "triangles": 77358
     }
    ],
    "hero": {
     "file": "cars/2023/2023-aston-martin.hero.glb",
-    "bytes": 5392740,
-    "sha256": "5eec6da052f2baa7",
+    "bytes": 5365460,
+    "sha256": "ef2be7671cf5d5fa",
     "triangles": 644736,
     "textureSize": [
      2048,
@@ -13923,27 +14030,27 @@
    "lods": [
     {
      "file": "cars/2023/2023-mclaren.lod0.glb",
-     "bytes": 5420544,
-     "sha256": "a6c5f8bde36bf156",
+     "bytes": 5321340,
+     "sha256": "3744d418eb295386",
      "triangles": 741712
     },
     {
      "file": "cars/2023/2023-mclaren.lod1.glb",
-     "bytes": 2610604,
-     "sha256": "e0edbe4ad5efe5dc",
-     "triangles": 296675
+     "bytes": 2549444,
+     "sha256": "881e3b9f29c7fd38",
+     "triangles": 296672
     },
     {
      "file": "cars/2023/2023-mclaren.lod2.glb",
-     "bytes": 1029576,
-     "sha256": "2e618ca02b7868ab",
-     "triangles": 88996
+     "bytes": 1008536,
+     "sha256": "8b39b95c3cbeeff9",
+     "triangles": 88990
     }
    ],
    "hero": {
     "file": "cars/2023/2023-mclaren.hero.glb",
-    "bytes": 5624880,
-    "sha256": "8cdad101ee73c3a1",
+    "bytes": 5525676,
+    "sha256": "5cd4e6e698c7ca22",
     "triangles": 741712,
     "textureSize": [
      2048,
@@ -14026,27 +14133,27 @@
    "lods": [
     {
      "file": "cars/2023/2023-mercedes.lod0.glb",
-     "bytes": 3893040,
-     "sha256": "1b1405bb263685e8",
+     "bytes": 3773220,
+     "sha256": "9a92caded9b22482",
      "triangles": 302212
     },
     {
      "file": "cars/2023/2023-mercedes.lod1.glb",
-     "bytes": 2108988,
-     "sha256": "3eca5f89f051b2eb",
-     "triangles": 120877
+     "bytes": 2029580,
+     "sha256": "b648cab98ea62df5",
+     "triangles": 120871
     },
     {
      "file": "cars/2023/2023-mercedes.lod2.glb",
-     "bytes": 935148,
-     "sha256": "517d0297a802ba69",
-     "triangles": 36256
+     "bytes": 890240,
+     "sha256": "0a5c9cf5f06a4348",
+     "triangles": 36254
     }
    ],
    "hero": {
     "file": "cars/2023/2023-mercedes.hero.glb",
-    "bytes": 5359388,
-    "sha256": "5da8ddcf3ade39da",
+    "bytes": 5239568,
+    "sha256": "61b91098573263d3",
     "triangles": 302212,
     "textureSize": [
      2048,
@@ -14129,27 +14236,27 @@
    "lods": [
     {
      "file": "cars/2023/2023-red-bull.lod0.glb",
-     "bytes": 4837292,
-     "sha256": "d0ac73359eefc45e",
+     "bytes": 4802020,
+     "sha256": "b6ce78e4f66c2f2d",
      "triangles": 674992
     },
     {
      "file": "cars/2023/2023-red-bull.lod1.glb",
-     "bytes": 2339100,
-     "sha256": "6ffa19b2978d0e0b",
-     "triangles": 269990
+     "bytes": 2330260,
+     "sha256": "1e91e1dd515313fd",
+     "triangles": 269985
     },
     {
      "file": "cars/2023/2023-red-bull.lod2.glb",
-     "bytes": 896352,
-     "sha256": "93528f5b04e5ed5d",
-     "triangles": 80993
+     "bytes": 898444,
+     "sha256": "acd339cc841f526d",
+     "triangles": 80988
     }
    ],
    "hero": {
     "file": "cars/2023/2023-red-bull.hero.glb",
-    "bytes": 4903236,
-    "sha256": "20a7394d99d04662",
+    "bytes": 4867948,
+    "sha256": "4cad8b03190a1f0d",
     "triangles": 674992,
     "textureSize": [
      2048,
@@ -14232,27 +14339,27 @@
    "lods": [
     {
      "file": "cars/2024/2024-rb.lod0.glb",
-     "bytes": 6722580,
-     "sha256": "1523b6c72928ed75",
+     "bytes": 6427480,
+     "sha256": "97d1fd31ace0d6b3",
      "triangles": 335684
     },
     {
      "file": "cars/2024/2024-rb.lod1.glb",
-     "bytes": 2760848,
-     "sha256": "1a86ffd7fcf407a8",
+     "bytes": 2647252,
+     "sha256": "60daac8b52dbfb72",
      "triangles": 125878
     },
     {
      "file": "cars/2024/2024-rb.lod2.glb",
-     "bytes": 866640,
-     "sha256": "2439289be5afd55b",
-     "triangles": 33564
+     "bytes": 826724,
+     "sha256": "9eb34891856b4874",
+     "triangles": 33561
     }
    ],
    "hero": {
     "file": "cars/2024/2024-rb.hero.glb",
-    "bytes": 7429688,
-    "sha256": "8c9b2c593e36c1a8",
+    "bytes": 7134588,
+    "sha256": "349d6b529bd954f4",
     "triangles": 335684,
     "textureSize": [
      2048,
@@ -14335,27 +14442,27 @@
    "lods": [
     {
      "file": "cars/2024/2024-red-bull.lod0.glb",
-     "bytes": 3078608,
-     "sha256": "50ab536e9bedd7c5",
+     "bytes": 2932324,
+     "sha256": "f1365ab75a83f2c2",
      "triangles": 251160
     },
     {
      "file": "cars/2024/2024-red-bull.lod1.glb",
-     "bytes": 1683680,
-     "sha256": "b9a373e3a95d37a7",
-     "triangles": 100461
+     "bytes": 1593588,
+     "sha256": "03644b26df2a523d",
+     "triangles": 100457
     },
     {
      "file": "cars/2024/2024-red-bull.lod2.glb",
-     "bytes": 736996,
-     "sha256": "f82eda9b190f9a93",
-     "triangles": 30137
+     "bytes": 686588,
+     "sha256": "b5ad075dc58e1823",
+     "triangles": 30132
     }
    ],
    "hero": {
     "file": "cars/2024/2024-red-bull.hero.glb",
-    "bytes": 4239580,
-    "sha256": "8562f37e2947478f",
+    "bytes": 4026788,
+    "sha256": "5a6af325d3a739ca",
     "triangles": 251160,
     "textureSize": [
      2048,
@@ -14438,21 +14545,21 @@
    "lods": [
     {
      "file": "cars/2025/2025-alpine.lod0.glb",
-     "bytes": 5598408,
-     "sha256": "84702cc8e12cc0e5",
+     "bytes": 5294140,
+     "sha256": "e560593d4b060b0b",
      "triangles": 227811
     },
     {
      "file": "cars/2025/2025-alpine.lod1.glb",
-     "bytes": 2435412,
-     "sha256": "eae37766f169306c",
-     "triangles": 91119
+     "bytes": 2328124,
+     "sha256": "80cb14f865b5397c",
+     "triangles": 91116
     },
     {
      "file": "cars/2025/2025-alpine.lod2.glb",
-     "bytes": 971620,
-     "sha256": "d5f9f38efb442c92",
-     "triangles": 27321
+     "bytes": 924880,
+     "sha256": "fc93d85fd5fd12aa",
+     "triangles": 27318
     }
    ],
    "thumb": "thumbs/2025-alpine.png",
@@ -14508,7 +14615,8 @@
     "Sketchfab https://sketchfab.com/3d-models/2025-alpine-a525-5f029644bc2d4eaebbec88712ea46dfa: title '2025 alpine A525', licence 'CC Attribution', uploader Abu Saif (abuhossain844), published 2026-03-30",
     "GLB names: RIM_BLURRED, RIM_BLUR_LF_393_453, RIM_BLUR_LF_SUB0_390_454, RIM_BLUR_LF_SUB2_391_456 (rFactor-style mod part names); COCKPIT_HR_001_379_411, COCKPIT_HR_366_408 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Uploader Abu Saif (abuhossain844, joined 2021-01-09, 67 models, no bio)."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2025,
@@ -14530,27 +14638,27 @@
    "lods": [
     {
      "file": "cars/2025/2025-aston-martin.lod0.glb",
-     "bytes": 3550908,
-     "sha256": "03c2eaa93ed1cdb0",
+     "bytes": 3415912,
+     "sha256": "b0137638fe94b949",
      "triangles": 267632
     },
     {
      "file": "cars/2025/2025-aston-martin.lod1.glb",
-     "bytes": 1795216,
-     "sha256": "683793fb4edef8bf",
-     "triangles": 107048
+     "bytes": 1721372,
+     "sha256": "8f796e82931e1e2a",
+     "triangles": 107045
     },
     {
      "file": "cars/2025/2025-aston-martin.lod2.glb",
-     "bytes": 765500,
-     "sha256": "871ec21c18544611",
-     "triangles": 32112
+     "bytes": 723576,
+     "sha256": "6cc0bfb50936ea9a",
+     "triangles": 32108
     }
    ],
    "hero": {
     "file": "cars/2025/2025-aston-martin.hero.glb",
-    "bytes": 5165224,
-    "sha256": "d49b4785ec1272db",
+    "bytes": 4916780,
+    "sha256": "b2ee1fc2d1f465d3",
     "triangles": 267632,
     "textureSize": [
      2048,
@@ -14610,7 +14718,8 @@
     "Sketchfab https://sketchfab.com/3d-models/aston-martin-aramco-amr25-be45a8647a8d4770a85acecfee77e781: title 'Aston Martin Aramco AMR25', licence 'CC Attribution', uploader Abu Saif (abuhossain844), published 2026-01-25",
     "GLB names: indicator_lights, indicator_lights_back, vehicle_revs_type1 (Codemasters F1 game shader names); tcam (rFactor-style mod part names); COCKPIT_HR_78 (Assetto Corsa mod naming (EXT_/INT_/GEO_/COCKPIT_HR))",
     "Uploader Abu Saif (abuhossain844, joined 2021-01-09, 67 models, no bio)."
-   ]
+   ],
+   "modified": true
   },
   {
    "season": 2025,
@@ -14632,20 +14741,20 @@
    "lods": [
     {
      "file": "cars/2025/2025-ferrari.lod0.glb",
-     "bytes": 8145584,
-     "sha256": "a7e23627878a5b8e",
+     "bytes": 7817808,
+     "sha256": "8abbeaa6fd1c0651",
      "triangles": 399415
     },
     {
      "file": "cars/2025/2025-ferrari.lod1.glb",
-     "bytes": 3604940,
-     "sha256": "66c596a2b1ea5bb4",
-     "triangles": 159759
+     "bytes": 3467708,
+     "sha256": "134ef4ea18ebcc26",
+     "triangles": 159758
     },
     {
      "file": "cars/2025/2025-ferrari.lod2.glb",
-     "bytes": 1431404,
-     "sha256": "1eff2a75d9d569aa",
+     "bytes": 1376204,
+     "sha256": "8bf56cdf6b280d59",
      "triangles": 47922
     }
    ],
@@ -14725,21 +14834,21 @@
    "lods": [
     {
      "file": "cars/2025/2025-mclaren.lod0.glb",
-     "bytes": 4969396,
-     "sha256": "021e4031ef9eb745",
+     "bytes": 4924736,
+     "sha256": "370161aa93e18db2",
      "triangles": 380997
     },
     {
      "file": "cars/2025/2025-mclaren.lod1.glb",
-     "bytes": 2070152,
-     "sha256": "435eaf15b7ee7ce5",
-     "triangles": 163281
+     "bytes": 2060108,
+     "sha256": "dc603930f5c7f201",
+     "triangles": 163276
     },
     {
      "file": "cars/2025/2025-mclaren.lod2.glb",
-     "bytes": 843884,
-     "sha256": "44df8704f0661f05",
-     "triangles": 54424
+     "bytes": 845748,
+     "sha256": "e563b2e005abaf67",
+     "triangles": 54417
     }
    ],
    "thumb": "thumbs/2025-mclaren.png",
@@ -14818,31 +14927,31 @@
    "lods": [
     {
      "file": "cars/2025/2025-red-bull.lod0.glb",
-     "bytes": 4907828,
-     "sha256": "19d2990269f3ce36",
+     "bytes": 3935376,
+     "sha256": "15d6f6be34b2c15a",
      "triangles": 272770
     },
     {
      "file": "cars/2025/2025-red-bull.lod1.glb",
-     "bytes": 2452600,
-     "sha256": "ddb6e294c3541c63",
-     "triangles": 109106
+     "bytes": 2141728,
+     "sha256": "14f4c996ea61f815",
+     "triangles": 109100
     },
     {
      "file": "cars/2025/2025-red-bull.lod2.glb",
-     "bytes": 973616,
-     "sha256": "cc0f709812cc0f9e",
-     "triangles": 32727
+     "bytes": 863360,
+     "sha256": "549ca6d3c74752c4",
+     "triangles": 32726
     }
    ],
    "hero": {
     "file": "cars/2025/2025-red-bull.hero.glb",
-    "bytes": 6473388,
-    "sha256": "7c32a97435d7fc45",
+    "bytes": 5263240,
+    "sha256": "884dd24c2032e92e",
     "triangles": 272770,
     "textureSize": [
      2048,
-     1024
+     512
     ]
    },
    "thumb": "thumbs/2025-red-bull.png",
@@ -14921,27 +15030,27 @@
    "lods": [
     {
      "file": "cars/2025/2025-williams.lod0.glb",
-     "bytes": 1904856,
-     "sha256": "ec3bddc699f90ed8",
+     "bytes": 1773268,
+     "sha256": "1039ae3bad2f12f4",
      "triangles": 106912
     },
     {
      "file": "cars/2025/2025-williams.lod1.glb",
-     "bytes": 914848,
-     "sha256": "69294e81c28ff304",
-     "triangles": 42762
+     "bytes": 827300,
+     "sha256": "33e6aecc7deff1fb",
+     "triangles": 42759
     },
     {
      "file": "cars/2025/2025-williams.lod2.glb",
-     "bytes": 359052,
-     "sha256": "ebee5bcf2f242070",
-     "triangles": 12826
+     "bytes": 318560,
+     "sha256": "ccc193ae4f175e38",
+     "triangles": 12821
     }
    ],
    "hero": {
     "file": "cars/2025/2025-williams.hero.glb",
-    "bytes": 3237148,
-    "sha256": "2b4760f5df7d0896",
+    "bytes": 2922452,
+    "sha256": "80c8d33604aafe5d",
     "triangles": 106912,
     "textureSize": [
      2048,
@@ -15127,27 +15236,27 @@
    "lods": [
     {
      "file": "cars/2026/2026-cadillac.lod0.glb",
-     "bytes": 4457528,
-     "sha256": "364f625f18cea819",
+     "bytes": 3661172,
+     "sha256": "4d3f7116c7a810d1",
      "triangles": 259715
     },
     {
      "file": "cars/2026/2026-cadillac.lod1.glb",
-     "bytes": 2331908,
-     "sha256": "5e7653cb1c13c300",
+     "bytes": 2094440,
+     "sha256": "d1eefe68fc99875f",
      "triangles": 103880
     },
     {
      "file": "cars/2026/2026-cadillac.lod2.glb",
-     "bytes": 962280,
-     "sha256": "4b22415a8011a698",
-     "triangles": 31156
+     "bytes": 886388,
+     "sha256": "2f6d33c96bb4c53a",
+     "triangles": 31154
     }
    ],
    "hero": {
     "file": "cars/2026/2026-cadillac.hero.glb",
-    "bytes": 5899728,
-    "sha256": "40aafb6f3bd86703",
+    "bytes": 5000724,
+    "sha256": "1de716ffdf3be50d",
     "triangles": 259715,
     "textureSize": [
      2048,
@@ -15230,31 +15339,31 @@
    "lods": [
     {
      "file": "cars/2026/2026-ferrari.lod0.glb",
-     "bytes": 4895388,
-     "sha256": "4834ce9997369a87",
+     "bytes": 4013660,
+     "sha256": "d469e890afab1ca2",
      "triangles": 272038
     },
     {
      "file": "cars/2026/2026-ferrari.lod1.glb",
-     "bytes": 2395896,
-     "sha256": "49a97b649b374196",
-     "triangles": 108811
+     "bytes": 2103340,
+     "sha256": "3e225f2d56a6dcd1",
+     "triangles": 108808
     },
     {
      "file": "cars/2026/2026-ferrari.lod2.glb",
-     "bytes": 969884,
-     "sha256": "f0630ccb943261ee",
-     "triangles": 32639
+     "bytes": 865868,
+     "sha256": "c7148d0f1f04a4bf",
+     "triangles": 32635
     }
    ],
    "hero": {
     "file": "cars/2026/2026-ferrari.hero.glb",
-    "bytes": 6241620,
-    "sha256": "cff0beaedd7f0c7b",
+    "bytes": 5297016,
+    "sha256": "b7ab3da701f5830c",
     "triangles": 272038,
     "textureSize": [
      2048,
-     1024
+     512
     ]
    },
    "thumb": "thumbs/2026-ferrari.png",
@@ -15333,27 +15442,27 @@
    "lods": [
     {
      "file": "cars/2026/2026-mercedes.lod0.glb",
-     "bytes": 4890660,
-     "sha256": "0591071e0612fc40",
+     "bytes": 4101516,
+     "sha256": "ffcbe62df139b711",
      "triangles": 267658
     },
     {
      "file": "cars/2026/2026-mercedes.lod1.glb",
-     "bytes": 2433944,
-     "sha256": "3a385f5efdae669b",
-     "triangles": 107055
+     "bytes": 2204860,
+     "sha256": "5a82e8475ca6e9cb",
+     "triangles": 107051
     },
     {
      "file": "cars/2026/2026-mercedes.lod2.glb",
-     "bytes": 989928,
-     "sha256": "fd84e83820f03786",
-     "triangles": 32113
+     "bytes": 915996,
+     "sha256": "f929cd1cc2a06b36",
+     "triangles": 32105
     }
    ],
    "hero": {
     "file": "cars/2026/2026-mercedes.hero.glb",
-    "bytes": 6373420,
-    "sha256": "11e5ab26d4b1d328",
+    "bytes": 5481628,
+    "sha256": "23d0708a6a398216",
     "triangles": 267658,
     "textureSize": [
      2048,
@@ -15436,31 +15545,31 @@
    "lods": [
     {
      "file": "cars/2026/2026-red-bull.lod0.glb",
-     "bytes": 4785392,
-     "sha256": "936bdcd3cafa4c50",
+     "bytes": 3970056,
+     "sha256": "21dde789ef15fafd",
      "triangles": 280931
     },
     {
      "file": "cars/2026/2026-red-bull.lod1.glb",
-     "bytes": 2404960,
-     "sha256": "19e31d2e728a8963",
-     "triangles": 112370
+     "bytes": 2154688,
+     "sha256": "e52d2f66bf1a6596",
+     "triangles": 112364
     },
     {
      "file": "cars/2026/2026-red-bull.lod2.glb",
-     "bytes": 990828,
-     "sha256": "27196018212876c7",
-     "triangles": 33707
+     "bytes": 911512,
+     "sha256": "88970621fe2f7daa",
+     "triangles": 33703
     }
    ],
    "hero": {
     "file": "cars/2026/2026-red-bull.hero.glb",
-    "bytes": 6158096,
-    "sha256": "b7446818197d875a",
+    "bytes": 5240112,
+    "sha256": "cad2e11e81432c16",
     "triangles": 280931,
     "textureSize": [
      2048,
-     1024
+     512
     ]
    },
    "thumb": "thumbs/2026-red-bull.png",
