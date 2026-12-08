@@ -58,6 +58,15 @@ Etapas (orden de ejecución):
             --renders [carpeta] deja <caché>/flaps/renders/<id>.flaps.png (corte lateral cerrado y abierto, 3/4 trasera
             y, con aero activa, 3/4 delantera) para la revisión humana. No toca manager-assets.json.
 
+  tyres     separa el neumático de cada rueda de cada coche GLB en su malla tyre_fl|fr|rl|rr de goma lisa sin textura y
+            mide el perfil de sus flancos (blender/split_tyres.py, geométrico; umbrales en assets.config.json
+            tyres.split, revisión en tyres.review.<id>). Parte del LOD0 de lod_source (alerones y volante separados si
+            lo están); deja <caché>/tyres/<id>.lod<k>.tyres.glb y <id>.tyres.json, escribe data/car-tyres.json,
+            comprime los LOD y el hero en <public>/cars/ (solo si caben en 8 MB, RNF-03; OVERCUT_ASSETS_PUBLIC para
+            dejarlos aparte) y pone al día esas entradas de manager-assets.json (bytes, sha256, triángulos, modified,
+            hash). Solo con la etapa explícita; --only <regex de id>; --dry solo mide; --renders [carpeta] deja
+            <caché>/tyres/renders/<id>.tyres.png. La vista pasa la marca del compuesto por ese perfil (RF-SIM-03).
+
   cockpit   mide el borde de la cabina junto a la cabeza del piloto de cada coche procesado (cockpit_rims.mjs,
             sin Blender) y escribe data/car-cockpit.json, de donde three/assets/helmets.js seatFor sienta la cabeza a
             la altura de su época (driver-figure.json seat.headAboveRimM; RF-3D-05, RF-3D-06). Solo con esta etapa
@@ -126,7 +135,9 @@ CARS_IN = OUT / "cars"
 STEERING = HERE / ".cache" / "steering"
 CONFIG = json.loads((HERE / "assets.config.json").read_text(encoding="utf-8"))
 CURATED = ROOT / "overcut/frontend/src/modules/overcutManager/data/seasons/curated/car-assets.json"
-PUBLIC = ROOT / CONFIG["publicDir"]
+# OVERCUT_ASSETS_PUBLIC stages the published GLBs elsewhere (e.g. a worktree that copies them to the main checkout at
+# the end, keeping backups); by default the checkout's public/manager-assets.
+PUBLIC = Path(os.environ["OVERCUT_ASSETS_PUBLIC"]).resolve() if os.environ.get("OVERCUT_ASSETS_PUBLIC") else ROOT / CONFIG["publicDir"]
 BLENDER = os.environ.get("BLENDER_BIN", r"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe")
 KTX_BIN = os.environ.get("KTX_BIN", str(CACHE / "ktx" / "bin"))
 GEO = CACHE / "geo" / "f1-circuits.geojson"
@@ -397,7 +408,15 @@ def lod_source(ident, level):
     """The LOD the cars stage compresses (HUD-PIT HP-3, the only package that edits this function):
     <id>.lod<k>.aero.glb (the moving flaps as their own nodes, built on the steering split) when the flaps split is
     current (flap_split), else <id>.lod<k>.steer.glb (the wheel as its own node) when that split is current
-    (steer_split), else the plain normalised LOD."""
+    (steer_split), else the plain normalised LOD. On top of all of them, <id>.lod<k>.tyres.glb (the tyres as their
+    own plain-rubber meshes, built on the previous chain) when the tyres split is current (tyre_split)."""
+    if tyre_split(ident):
+        return TYRES / f"{ident}.lod{level}.tyres.glb"
+    return pre_tyre_source(ident, level)
+
+
+def pre_tyre_source(ident, level):
+    """lod_source without the tyres split: aero > steer > plain (what split_tyres.py starts from)."""
     if flap_split(ident):
         return FLAPS / f"{ident}.lod{level}.aero.glb"
     if steer_split(ident):
@@ -625,6 +644,247 @@ def write_flaps(rows, partial=False):
     }
     target.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     log(f"alerones: {data['summary']} -> {target.relative_to(ROOT)}")
+
+
+# ------------------------------------------------------------------ tyres (marca del compuesto)
+
+# The tyres of every GLB car as their own plain-rubber meshes and their sidewall profile (RF-SIM-03, RF-3D-02, RF-3D-05,
+# RF-3D-06, RNF-03, RNF-07; blender/split_tyres.py). Outputs in their own folder of the cache (HUD-PIT §8.3); the
+# compressed LODs and the hero go to <public>/cars/<season>/ (OVERCUT_ASSETS_PUBLIC to stage them elsewhere).
+TYRES = CACHE / "tyres"
+TYRE_SCRIPTS = [HERE / "blender" / "split_tyres.py", HERE / "blender" / "find_steering.py", HERE / "blender" / "common.py"]
+TYRE_MARKINGS = ROOT / "overcut/frontend/src/modules/overcutManager/data/balance/tyre-markings.json"
+# Digest of each car's tyres inputs, filled by stage_tyres (empty outside it: the stored digest is trusted).
+_TYRE_DIGESTS = {}
+
+
+def tyre_split(ident):
+    """The tyres split of a car (<cache>/tyres/<id>.tyres.json) when it is current: status split (not a dry run), not
+    rejected in review, the inputs' digest unchanged and every <id>.lod<k>.tyres.glb newer than the LOD0 it came from."""
+    path = TYRES / f"{ident}.tyres.json"
+    if not path.exists():
+        return None
+    row = json.loads(path.read_text(encoding="utf-8"))
+    if row.get("status") != "split" or row.get("dry") or not row.get("triangles"):
+        return None
+    if CONFIG.get("tyres", {}).get("review", {}).get(ident, {}).get("reject"):
+        return None
+    if row.get("digest") != _TYRE_DIGESTS.get(ident, row.get("digest")):
+        return None
+    source = Path(row.get("source", ""))
+    for lod in row["triangles"]:
+        split = TYRES / lod["file"]
+        if not split.exists() or (source.exists() and not newer(split, source)):
+            return None
+    return row
+
+
+def tyre_options(ident, season):
+    """Thresholds for one car: assets.config.json tyres.split with tyres.review.<id> (reject, wheels) on top, the era's
+    rim share and the rubber colour of tyre-markings.json."""
+    cfg = CONFIG["tyres"]
+    base = {k: v for k, v in cfg["split"].items() if not k.startswith("$") and k not in ("status", "source", "rimShareByEra", "maxLodBytes")}
+    own = {k: v for k, v in cfg.get("review", {}).get(ident, {}).items() if k in ("reject", "wheels")}
+    rubber = json.loads(TYRE_MARKINGS.read_text(encoding="utf-8"))["rubber"]
+    share = next((r["share"] for r in cfg["split"]["rimShareByEra"] if r["from"] <= season <= r["to"]), 0.56)
+    return {**base, **own, "rubber": rubber}, share
+
+
+def stage_tyres(only=None, renders=None, jobs_n=3, dry=False, force=False):
+    """Neumáticos (RF-SIM-03, RF-3D-05): blender/split_tyres.py sobre el LOD0 de lod_source (alerones y volante
+    separados si lo están) de cada coche del manifiesto con nodos de rueda; deja <caché>/tyres/<id>.lod<k>.tyres.glb y
+    <id>.tyres.json, escribe data/car-tyres.json y, sin --dry, comprime los LOD y el hero en public/ (solo si caben en
+    RNF-03) y pone al día sus entradas de manager-assets.json (bytes, sha256, triángulos, modified, hash). --only <regex
+    de id>; --renders: <caché>/tyres/renders/<id>.tyres.png."""
+    pattern = re.compile(only) if only else None
+    entries = manifest_cars()
+    todo, rows = [], {}
+    TYRES.mkdir(parents=True, exist_ok=True)
+    for job in car_jobs(None):
+        ident = job["id"]
+        if pattern and not pattern.search(ident):
+            continue
+        info_path = OUT / "cars" / f"{ident}.json"
+        source = pre_tyre_source(ident, 0)
+        if not info_path.exists() or not source.exists():
+            continue
+        info = json.loads(info_path.read_text(encoding="utf-8"))
+        override = CONFIG["cars"].get("overrides", {}).get(ident, {})
+        lods = override.get("lods", CONFIG["cars"]["lods"])
+        opts, share = tyre_options(ident, job["season"])
+        entry = entries.get((job["season"], job["teamRef"]), {})
+        radius = ",".join(f"{k}={v}" for k, v in sorted((info.get("wheelRadiusM") or {}).items()))
+        stat = source.stat()
+        _TYRE_DIGESTS[ident] = _digest(*TYRE_SCRIPTS, opts, share, lods, radius, str(source), stat.st_size, int(stat.st_mtime),
+                                       entry.get("license"), entry.get("allowRecolor"), dry)
+        stamp = TYRES / f"{ident}.tyres.json"
+        if not force and stamp.exists():
+            old = json.loads(stamp.read_text(encoding="utf-8"))
+            if old.get("digest") == _TYRE_DIGESTS[ident] and (dry or tyre_split(ident) or old.get("status") != "split"):
+                rows[ident] = old
+                continue
+        todo.append([source, "--id", ident, "--lods", ",".join(map(str, lods)), "--out", TYRES, "--radius", radius or "none=0",
+                     "--rim-share", share, "--licence", entry.get("license") or "",
+                     "--allow-recolor", "0" if entry.get("allowRecolor") is False else "1",
+                     "--opts", json.dumps(opts, separators=(",", ":")), "--digest", _TYRE_DIGESTS[ident]])
+    log(f"neumáticos a separar: {len(todo)} ({len(rows)} al día)")
+    failures = []
+    if todo:
+        batches = [todo[k::jobs_n] for k in range(jobs_n) if todo[k::jobs_n]]
+        extra = (["--dry"] if dry else []) + (["--renders", renders] if renders and not dry else [])
+
+        def run_batch(k):
+            arg_file = TYRES / f"tyres.args.{k}.txt"
+            arg_file.write_text("\n".join([str(v) for car in batches[k] for v in car] + extra) + "\n", encoding="utf-8")
+            blender("split_tyres.py", TYRES / f"tyres.part.{k}.json", f"@{arg_file}", logfile=TYRES / f"tyres.blender.{k}.log", strict=True)
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=len(batches)) as pool:
+            for k, future in enumerate([pool.submit(run_batch, k) for k in range(len(batches))]):
+                try:
+                    future.result()
+                except Exception as error:  # noqa: BLE001
+                    failures.append((f"tyres {k}", str(error)))
+        for car in todo:
+            ident = car[2]
+            stamp = TYRES / f"{ident}.tyres.json"
+            if stamp.exists():
+                row = json.loads(stamp.read_text(encoding="utf-8"))
+                row["source"] = str(car[0])
+                stamp.write_text(json.dumps(row, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                rows[ident] = row
+    if not dry:
+        rows = publish_tyres(rows, jobs_n, failures)
+    write_tyres(rows, partial=bool(pattern))
+    return failures
+
+
+def publish_tyres(rows, jobs_n, failures):
+    """The split cars' LODs (Meshopt + KTX2, like stage_cars) and hero into public/, only when every LOD fits RNF-03
+    (a car that does not stays as it was and goes to fallback, reason size); then their manifest entries."""
+    limit = CONFIG["tyres"]["split"].get("maxLodBytes", 8 * 1024 * 1024)
+    published = {}
+
+    def one(ident):
+        row = rows[ident]
+        season = int(ident.split("-")[0])
+        override = CONFIG["cars"].get("overrides", {}).get(ident, {})
+        sizes = override.get("textureSize", CONFIG["cars"]["textureSize"])
+        staged = []
+        for lod, size in zip(row["triangles"], sizes):
+            src = TYRES / lod["file"]
+            tmp = TYRES / "public" / str(season) / f"{ident}.lod{lod['level']}.glb"
+            if not newer(tmp, src):
+                compress(src, tmp, size, keep_nodes=True, logfile=TYRES / "public" / f"{ident}.lod{lod['level']}.log")
+            staged.append(tmp)
+        too_big = [p.name for p in staged if p.stat().st_size > limit]
+        row["lodBytes"] = [p.stat().st_size for p in staged]
+        if too_big:
+            return ident, f"{', '.join(too_big)} > {limit} B", None
+        hero = TYRES / "public" / str(season) / f"{ident}.hero.glb"
+        hero_meta = TYRES / f"{ident}.hero.json"
+        if not newer(hero_meta, TYRES / row["triangles"][0]["file"]):
+            used = None
+            if staged[0].stat().st_size <= HERO_SKIP_LOD0:
+                used = compress_hero(TYRES / row["triangles"][0]["file"], hero, sizes[0])
+            hero_meta.write_text(json.dumps({"hero": bool(used), "textureSize": list(used) if used else None}) + "\n", encoding="utf-8")
+        dest = PUBLIC / "cars" / str(season)
+        dest.mkdir(parents=True, exist_ok=True)
+        for p in staged:
+            if not (dest / p.name).exists() or (dest / p.name).read_bytes() != p.read_bytes():
+                shutil.copy2(p, dest / p.name)
+        meta = json.loads(hero_meta.read_text(encoding="utf-8"))
+        if meta.get("hero") and hero.exists():
+            shutil.copy2(hero, dest / hero.name)
+        return ident, None, {"lods": staged, "hero": hero if meta.get("hero") and hero.exists() else None, "heroSize": meta.get("textureSize")}
+
+    split = [i for i, r in rows.items() if r.get("status") == "split" and not r.get("dry") and tyre_split(i)]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, jobs_n)) as pool:
+        for future in concurrent.futures.as_completed([pool.submit(one, i) for i in split]):
+            try:
+                ident, problem, files = future.result()
+            except Exception as error:  # noqa: BLE001
+                failures.append(("tyres publish", str(error)))
+                continue
+            if problem:
+                rows[ident].update({"status": "fallback", "reason": "size", "detail": problem, "modified": False})
+                log("neumáticos sin publicar (RNF-03)", ident, problem)
+            else:
+                published[ident] = files
+    if published:
+        refresh_manifest_cars(published, rows)
+    return rows
+
+
+def refresh_manifest_cars(published, rows):
+    """manager-assets.json: the published cars' LOD (and hero) bytes, sha256 and triangles, `modified` (RF-3D-06) and
+    the manifest hash (RNF-04: the browser's Cache Storage is keyed by it, so a new GLB is never read from a stale
+    cache). Every other entry stays as it is."""
+    path = ROOT / CONFIG["manifest"]
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for car in data["cars"]:
+        ident = f"{car['season']}-{car['teamRef']}"
+        files = published.get(ident)
+        if not files:
+            continue
+        tris = {t["level"]: t["total"] for t in rows[ident]["triangles"]}
+        car["lods"] = [{"file": f"cars/{car['season']}/{p.name}", "bytes": p.stat().st_size, "sha256": sha256(p)[:16],
+                        "triangles": tris.get(k, lod.get("triangles"))} for k, (p, lod) in enumerate(zip(files["lods"], car["lods"]))]
+        if files["hero"]:
+            car["hero"] = {"file": f"cars/{car['season']}/{files['hero'].name}", "bytes": files["hero"].stat().st_size,
+                           "sha256": sha256(files["hero"])[:16], "triangles": tris.get(0), "textureSize": files["heroSize"]}
+        else:
+            car.pop("hero", None)
+        car["modified"] = True
+    data["hash"] = hashlib.sha256(json.dumps([data["cars"], data["circuits"]], sort_keys=True).encode()).hexdigest()[:16]
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    log(f"manifiesto: {len(published)} coches con neumáticos separados, hash {data['hash']}")
+
+
+def write_tyres(rows, partial=False):
+    """data/car-tyres.json (generated, never edited by hand): per car status split|fallback|pending with its reason,
+    modified and, when split, per wheel node {radiusM, rimM, centreM, profile [[r, minus, plus]...]}. With --only, the
+    other cars keep their rows."""
+    cfg = CONFIG["tyres"]
+    target = ROOT / cfg["data"]
+    cars = {}
+    if partial and target.exists():
+        cars = json.loads(target.read_text(encoding="utf-8")).get("cars", {})
+    review = cfg.get("review", {})
+    for ident in sorted(rows):
+        row = rows[ident]
+        note = review.get(ident, {})
+        status = row.get("status")
+        if note.get("reject"):
+            status, row = "fallback", {**row, "reason": "review", "detail": note["reject"]}
+        if row.get("dry") and status == "split":
+            status = "split" if tyre_split(ident) else "pending"
+        entry = {"status": status, "reason": row.get("reason") if status != "split" else None, "modified": status == "split"}
+        if row.get("detail") and status != "split":
+            entry["detail"] = row["detail"]
+        if status in ("split", "pending") and row.get("wheels"):
+            entry["wheels"] = {name: {"radiusM": w["radiusM"], "rimM": w["rimM"], "centreM": w["centreM"],
+                                      "profile": [[round(v, 3) for v in p] for p in w["profile"]]}
+                               for name, w in sorted(row["wheels"].items())}
+        if status == "split":
+            entry["triangles"] = [t["tyres"] for t in row.get("triangles", [])]
+            if row.get("lodBytes"):
+                entry["lodBytes"] = row["lodBytes"]
+        cars[ident] = entry
+    counted = list(cars.values())
+    data = {
+        "$comment": "GENERADO por tools/assets/build_assets.py tyres (blender/split_tyres.py): no editar a mano; las correcciones van en tools/assets/assets.config.json tyres.review.<id> (reject, wheels.<wheel_xx>.rimShare). RF-SIM-03, RF-3D-02, RF-3D-05, RF-3D-06, RNF-07. status split: el GLB lleva cada neumático como malla propia tyre_fl/fr/rl/rr (hija de su nodo de rueda) de goma lisa sin la marca del modelo, y wheels.<wheel_xx> su medida en el marco del nodo de rueda (metros; origen en el buje, eje en X): radiusM del neumático, rimM de la llanta, centreM del neumático y profile = [radio, flanco en -X, flanco en +X] (desplazamiento axial máximo de la goma desde centreM a ese radio, de rimM a radiusM). three/assets/assetCar.js pasa por ese perfil la marca del compuesto (three/carModel.js, data/balance/tyre-markings.json). status fallback: el GLB queda como estaba, con reason (tread, width, coverage, faces, wheels, licence-ND, review, size, error) y detail, y la vista mide el flanco en el propio GLB; pending: medido en seco, sin LOD separados todavía. modified: el GLB CC-BY se ha modificado, el showroom lo dice junto al autor y la licencia.",
+        "version": 1,
+        "thresholds": {k: v for k, v in cfg["split"].items() if not k.startswith("$")},
+        "summary": {"cars": len(counted), "split": sum(1 for c in counted if c["status"] == "split"),
+                    "fallback": sum(1 for c in counted if c["status"] == "fallback"),
+                    "pending": sum(1 for c in counted if c["status"] == "pending")},
+        "cars": cars,
+    }
+    # One car per line: diffs stay readable and the file small (it goes into the bundle).
+    head = json.dumps({k: v for k, v in data.items() if k != "cars"}, ensure_ascii=False, indent=1)[:-2]
+    body = ",\n".join(f'  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(",", ":"))}' for k, v in sorted(cars.items()))
+    target.write_text(head + ',\n "cars": {\n' + body + "\n }\n}\n", encoding="utf-8")
+    log(f"neumáticos: {data['summary']} -> {target.relative_to(ROOT)}")
 
 
 import threading
@@ -1301,6 +1561,10 @@ def stage_manifest(only=None, keep_circuits=False, keep_cars=False):
         flaps = flap_split(job["id"])
         if flaps:
             info["lods"] = [{**lod, "triangles": t["total"]} for lod, t in zip(info["lods"], flaps["triangles"])]
+        # The tyres as their own plain-rubber meshes (stage tyres): own counts, and the GLB is modified.
+        tyres = tyre_split(job["id"])
+        if tyres:
+            info["lods"] = [{**lod, "triangles": t["total"]} for lod, t in zip(info["lods"], tyres["triangles"])]
         prov = provenance(RAW / job["release"] / job["file"])
         allow = prov["license"] in ("CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "CC-BY-3.0")
         entry = curated[str(job["season"])][job["teamRef"]]
@@ -1317,7 +1581,7 @@ def stage_manifest(only=None, keep_circuits=False, keep_cars=False):
             "metrics": {k: info[k] for k in ("lengthM", "widthM", "heightM", "wheelbaseM", "trackFrontM", "trackRearM", "wheelRadiusM", "wheelHubs", "noseZ", "tailZ", "scaleApplied", "wheels") if k in info},
             **prov, "allowRecolor": allow and "ND" not in (prov["license"] or ""),
             # HUD-PIT HP-3 (RF-3D-06): separated into flap nodes, a modification of the CC-BY model.
-            **({"modified": True} if flaps else {}),
+            **({"modified": True} if flaps or tyres else {}),
             # Sin verificación en provenance.json queda null y las builds públicas lo excluyen.
             "riskRipped": None,
             **car_risk.get((job["season"], job["teamRef"]), {}),
@@ -1796,6 +2060,13 @@ def _stage_flaps(o):
     return stage_flaps(o["only"], renders, o["jobs"], o["dry"], o["force"])
 
 
+def _stage_tyres(o):
+    # --renders without a folder (or with one): the tyres' review renders, by default <cache>/tyres/renders.
+    folder = o["renders"] if o["renders"] and not o["renders"].startswith("--") and o["renders"] not in STAGES else None
+    renders = (str(Path(folder).resolve()) if folder else str(TYRES / "renders")) if o["flap_renders"] else None
+    return stage_tyres(o["only"], renders, o["jobs"], o["dry"], o["force"])
+
+
 def _stage_cockpit(o):
     return stage_cockpit(o["only"])
 
@@ -2045,6 +2316,8 @@ STAGES = {
     "steering": _stage_steering,
     # HP-3: flaps
     "flaps": _stage_flaps,
+    # tyres: neumáticos separados y perfil del flanco (marca del compuesto)
+    "tyres": _stage_tyres,
     "cockpit": _stage_cockpit,
     "helmets": _stage_helmets,
     # HP-5: crew

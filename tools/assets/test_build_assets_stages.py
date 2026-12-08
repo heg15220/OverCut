@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE))
 
 OLD_NAMES = ("cars", "heroes", "circuits", "splines", "manifest", "steering", "cockpit", "helmets")
 # Stages the HUD-PIT packages add in their holes (wave 1): never run by default, only when asked.
-PACKAGE_STAGES = ("flaps", "pitlane", "crew", "crowd")
+PACKAGE_STAGES = ("flaps", "pitlane", "crew", "crowd", "tyres")
 
 
 def old_order(args):
@@ -50,6 +50,13 @@ class StagesTest(unittest.TestCase):
     def test_same_stage_names(self):
         # The packages of wave 1 add their own stage in their hole (HP-3 flaps, HP-4 pitlane, HP-5 crew).
         self.assertEqual(sorted(n for n in self.mod.STAGES if n not in PACKAGE_STAGES), sorted(OLD_NAMES))
+
+    def test_tyres_runs_only_when_asked_after_flaps(self):
+        # Neumáticos (RF-SIM-03): solo pedido, después de flaps (parte de su LOD0) y antes de manifest; lod_source lo
+        # prefiere a los alerones y al volante.
+        self.assertNotIn("tyres", self.mod.stages_to_run([]))
+        self.assertEqual(self.mod.stages_to_run(["manifest", "tyres", "flaps"]), ["flaps", "tyres", "manifest"])
+        self.assertEqual(self.mod.TYRES.name, "tyres")
 
     def test_crowd_runs_only_when_asked_before_manifest(self):
         # Público en las gradas: solo pedido, después de circuits (lee sus GLB preparados) y antes de manifest.

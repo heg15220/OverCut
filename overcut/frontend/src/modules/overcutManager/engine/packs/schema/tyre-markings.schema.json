@@ -3,7 +3,7 @@
   "title": "tyre-markings.json (RF-SIM-03, RF-3D-02, RNF-07)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["$comment", "status", "rubber", "plainLetters", "eras"],
+  "required": ["$comment", "status", "rubber", "plainLetters", "sidewall", "eras"],
   "definitions": {
     "colour": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
     "compound": { "enum": ["dry", "soft", "medium", "hard", "inter", "wet"] }
@@ -13,6 +13,61 @@
     "status": { "enum": ["V", "S", "NV"] },
     "rubber": { "$ref": "#/definitions/colour" },
     "plainLetters": { "$ref": "#/definitions/colour" },
+    "sidewall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "canvasPx", "rimShare", "labels", "letters", "band", "offsetM", "segments", "fallback"],
+      "properties": {
+        "$comment": { "type": "string", "minLength": 1 },
+        "canvasPx": { "type": "integer", "minimum": 128, "maximum": 4096 },
+        "rimShare": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "texts"],
+            "properties": {
+              "from": { "type": "integer", "minimum": 1950 },
+              "to": { "type": "integer", "maximum": 2100 },
+              "texts": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "type": "string", "minLength": 1 } }
+            }
+          }
+        },
+        "letters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["radius", "height", "font", "spacing"],
+          "properties": {
+            "radius": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.4 },
+            "font": { "type": "string", "pattern": "\\{px\\}" },
+            "spacing": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "band": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["radius", "width", "gapDeg"],
+          "properties": {
+            "radius": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.3 },
+            "gapDeg": { "type": "number", "minimum": 0, "maximum": 45 }
+          }
+        },
+        "offsetM": { "type": "number", "minimum": 0, "maximum": 0.02 },
+        "segments": { "type": "integer", "minimum": 12, "maximum": 256 },
+        "fallback": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["profileSamples", "maxBulgeM"],
+          "properties": {
+            "profileSamples": { "type": "integer", "minimum": 3, "maximum": 64 },
+            "maxBulgeM": { "type": "number", "minimum": 0, "maximum": 0.2 }
+          }
+        }
+      }
+    },
     "eras": {
       "type": "array",
       "minItems": 1,

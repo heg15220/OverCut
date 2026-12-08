@@ -3,6 +3,19 @@
   "status": "NV",
   "rubber": "#141416",
   "plainLetters": "#f1f1ee",
+  "sidewall": {
+    "$comment": "RF-SIM-03, RF-3D-02, RF-3D-05, RNF-07: el dibujo del flanco (three/carModel.js compoundBandMaterial) y la superficie que lo lleva (three/tyreSidewall.js). Coordenadas del lienzo en parte del radio exterior del flanco (1 = el borde de la banda de rodadura): la llanta queda en rimShare y todo el dibujo se reparte entre rimShare y 1 sea cual sea la llanta del coche (13 o 18 pulgadas). labels: los textos que se repiten alrededor del flanco por años (repartidos a partes iguales; sin fila, el nombre del proveedor dos veces, three/carModel.js tyreSupplier); letters: radio del centro de las letras, alto (parte del radio exterior), fuente del lienzo y espacio entre letras (parte del alto); band: radio del centro y ancho de la banda de color, y el hueco (grados) que deja a cada lado de cada texto (0 = anillo entero). offsetM: separación de la superficie de la marca sobre el flanco medido (data/car-tyres.json) en los coches GLB; segments: divisiones de la vuelta; fallback: un coche GLB sin perfil medido lo mide en su propio nodo de rueda en profileSamples radios, y cada cara no pasa de la mitad del ancho de banda más maxBulgeM (lo que sobresale hacia dentro es la mangueta o el conducto de freno). Diseño propio al estilo del flanco Pirelli P Zero (texto y banda del color del compuesto); ni logotipo ni tipografía de la marca.",
+    "canvasPx": 1024,
+    "rimShare": 0.6,
+    "labels": [
+      { "from": 2011, "to": 2026, "texts": ["P ZERO", "PIRELLI", "P ZERO", "PIRELLI"] }
+    ],
+    "letters": { "radius": 0.79, "height": 0.13, "font": "italic 900 {px}px 'Arial Black', Arial, sans-serif", "spacing": 0.06 },
+    "band": { "radius": 0.925, "width": 0.045, "gapDeg": 0 },
+    "offsetM": 0.0025,
+    "segments": 64,
+    "fallback": { "profileSamples": 10, "maxBulgeM": 0.03 }
+  },
   "eras": [
     { "from": 1950, "to": 2006, "style": "plain", "status": "S", "note": "Sin marca de compuesto visible para el público (Goodyear, Bridgestone y Michelin hasta 2006)." },
     { "from": 2007, "to": 2008, "style": "groove", "marked": ["soft"], "grooveColor": "#f1f1ee", "grooveIndex": 2, "grooveCount": 4, "status": "S", "note": "Bridgestone único: el compuesto más blando de los dos del fin de semana con una ranura pintada de blanco. El motor tiene tres compuestos; solo soft lleva la marca. La ranura exacta (grooveIndex) está sin verificar." },

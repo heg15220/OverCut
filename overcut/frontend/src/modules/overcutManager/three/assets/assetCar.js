@@ -44,6 +44,8 @@ import { driverEyeOf, glbDirToCar, glbPointToCar, steeringOf, wheelScreenPose } 
 import { createWheelPivot, wheelFrameOf } from "../steeringRig";
 import { hideGlbDriver } from "./helmets";
 import { carFlapsOf, flapNodesFrom } from "./carFlaps";
+import { tyreProfileOf } from "./carTyres";
+import { measureProfile, profileSurface } from "../tyreSidewall";
 
 /** A heavier level is requested a little before it is needed, so it is usually there when it shows. */
 export const UPGRADE_MARGIN = 1.15;
@@ -71,15 +73,10 @@ const TYRE_MARKINGS_RUBBER = TYRE_MARKINGS.rubber;
 const WHEEL_NODES = ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"];
 
 /**
- * RF-3D-02 / RF-SIM-03: the compound's sidewall marking on a GLB wheel - the procedural car's band (carModel.js
- * compoundBandMaterial, opaque) as a ring on both faces of the tyre from the rim's edge out, so the marking the model
- * brings drawn in never shows, and in the grooved-tyre seasons with a painted groove (tyre-markings.json) a thin band
- * round the tread on that groove. Children of the wheel node, so they spin, steer and leave the car with the wheel at a
- * stop. The tyre's axle is the shortest side of the node's own box (its width), the ring's outer edge its radius; the
- * rim's share of the radius is the season's (carBody.js carSpec tf.rim / tf.r). Returns the meshes, hidden until a
- * compound is fitted (none for a node without geometry).
+ * One shared plain-rubber material per colour (tyre-markings.json rubber), for the tyre sidewalls of a GLB the
+ * pipeline did not split (a "tyre"/"tire" material). A split GLB (data/car-tyres.json) already brings its tyres as
+ * plain-rubber meshes `tyre_fl|fr|rl|rr` with no texture, whatever material its author shared with them.
  */
-/** One shared plain-rubber material per colour (tyre-markings.json rubber), for the GLB tyres' own sidewalls. */
 const plainRubber = new Map();
 const TYRE_MATERIAL = /tyre|tire|pirelli|bridgestone|goodyear|michelin|sidewall/i;
 const TREAD_MATERIAL = /tread/i;
@@ -99,85 +96,65 @@ export const plainTyreSidewalls = (node) => {
   });
 };
 
-const ringGeometries = new Map();
-export const compoundBandsOf = (node, year = 2024) => {
-  node.updateMatrixWorld(true);
-  const inverse = new THREE.Matrix4().copy(node.matrixWorld).invert();
-  const box = new THREE.Box3();
-  const part = new THREE.Box3();
-  const local = new THREE.Matrix4();
-  node.traverse((child) => {
-    if (!child.isMesh || !child.geometry) return;
-    if (!child.geometry.boundingBox) child.geometry.computeBoundingBox();
-    local.multiplyMatrices(inverse, child.matrixWorld);
-    box.union(part.copy(child.geometry.boundingBox).applyMatrix4(local));
-  });
-  if (box.isEmpty()) return [];
-  const size = box.getSize(new THREE.Vector3());
-  const centre = box.getCenter(new THREE.Vector3());
-  const axis = size.x <= size.y && size.x <= size.z ? "x" : size.y <= size.z ? "y" : "z";
-  const radius = Math.max(...["x", "y", "z"].filter((key) => key !== axis).map((key) => size[key] / 2));
-  if (!(radius > 0.05)) return [];
-  const spec = carSpec(year);
-  const rimShare = spec.tf && spec.tf.rim && spec.tf.r ? (spec.tf.rim / spec.tf.r) * 1.04 : 0.62;
-  // The tyre's own faces: the node also holds the rim, the brake and the upright, which stand out of the tyre (up to
-  // 12 cm inboard on the 2012 Red Bull), so the faces are the axial extremes of the vertices between the rim's edge
-  // and the tread, about the wheel's centre (the box's, where the tread is round).
-  const radial = ["x", "y", "z"].filter((k) => k !== axis);
-  let lo = Infinity;
-  let hi = -Infinity;
-  const v = new THREE.Vector3();
-  node.traverse((child) => {
-    if (!child.isMesh || !child.geometry || !child.geometry.attributes.position || child.name === "compound-band" || child.name === "groove-paint") return;
-    const position = child.geometry.attributes.position;
-    local.multiplyMatrices(inverse, child.matrixWorld);
-    const step = Math.max(1, Math.floor(position.count / 6000));
-    for (let i = 0; i < position.count; i += step) {
-      v.fromBufferAttribute(position, i).applyMatrix4(local);
-      const r = Math.hypot(v[radial[0]] - centre[radial[0]], v[radial[1]] - centre[radial[1]]);
-      if (r < radius * rimShare * 1.02 || r > radius * 0.98) continue;
-      if (v[axis] < lo) lo = v[axis];
-      if (v[axis] > hi) hi = v[axis];
-    }
-  });
-  if (Number.isFinite(lo) && Number.isFinite(hi) && hi - lo > 0.05) {
-    size[axis] = hi - lo;
-    centre[axis] = (hi + lo) / 2;
+const OWN_MESHES = new Set(["compound-band", "groove-paint"]);
+const grooveGeometries = new Map();
+
+/**
+ * RF-SIM-03 / RF-3D-05: the compound's marking on a GLB wheel node - on both faces of the tyre, a surface that follows
+ * the sidewall's bulge (three/tyreSidewall.js profileSurface) from the rim's edge to the tread, a few millimetres out of
+ * the rubber, carrying the sidewall drawing (three/carModel.js compoundBandMaterial, opaque: it also hides whatever the
+ * model brings drawn in); and in the grooved-tyre seasons with a painted groove (tyre-markings.json) a thin band round
+ * the tread on that groove. The profile is the pipeline's (`profile`, data/car-tyres.json via carTyres.js
+ * tyreProfileOf); without it, measured on the node's own vertices (measureProfile, with the era's rim from
+ * carBody.js carSpec). Children of the wheel node, so they spin, steer and leave the car with the wheel at a stop.
+ * Returns the meshes, hidden until a compound is fitted (none for a node without geometry).
+ */
+export const compoundBandsOf = (node, year = 2024, profile = null) => {
+  let measured = null;
+  if (profile && Array.isArray(profile.rows) && profile.rows.length >= 2) {
+    measured = { axis: "x", centre: profile.centre || [0, 0, 0], rows: profile.rows, radius: profile.radius || profile.rows[profile.rows.length - 1][0], source: "pipeline" };
+  } else {
+    const spec = carSpec(year);
+    const rimShare = spec.tf && spec.tf.rim && spec.tf.r ? (spec.tf.rim / spec.tf.r) * 1.04 : 0.62;
+    measured = measureProfile(node, rimShare, { skip: (child) => OWN_MESHES.has(child.name) });
+    if (measured) measured.source = "measured";
   }
-  const key = `${Math.round(radius * 1000)}|${Math.round(rimShare * 1000)}`;
-  if (!ringGeometries.has(key)) ringGeometries.set(key, new THREE.RingGeometry(radius * rimShare, radius * 0.995, 48, 1));
-  const geometry = ringGeometries.get(key);
-  const rings = [-1, 1].map((side) => {
-    const ring = new THREE.Mesh(geometry);
-    ring.name = "compound-band";
-    ring.position.copy(centre);
-    ring.position[axis] += side * (size[axis] / 2 + 0.002);
-    // RingGeometry faces +Z: turned so it faces out along the axle on each side.
-    if (axis === "x") ring.rotation.y = side * (Math.PI / 2);
-    else if (axis === "y") ring.rotation.x = -side * (Math.PI / 2);
-    else if (side < 0) ring.rotation.y = Math.PI;
-    ring.renderOrder = 1;
+  if (!measured) return [];
+  const { axis, centre, rows, radius } = measured;
+  const bands = [-1, 1].map((side) => {
+    const band = new THREE.Mesh(profileSurface(rows, side, { centre, axis }));
+    band.name = "compound-band";
+    band.userData.side = side;
+    band.userData.profileSource = measured.source;
+    band.renderOrder = 1;
     // Hidden until a compound is fitted (createAssetCar paints it).
-    ring.visible = false;
-    node.add(ring);
-    return ring;
+    band.visible = false;
+    node.add(band);
+    return band;
   });
   const era = tyreMarkingEraOf(year);
   if (era.style === "groove" && era.grooveCount) {
-    const offset = -size[axis] / 2 + (size[axis] * Math.min(era.grooveIndex, era.grooveCount)) / (era.grooveCount + 1);
-    const band = new THREE.CylinderGeometry(radius * 1.002, radius * 1.002, Math.min(0.014, size[axis] * 0.05), 48, 1, true);
-    if (axis === "x") band.rotateZ(Math.PI / 2);
-    else if (axis === "z") band.rotateX(Math.PI / 2);
-    const groove = new THREE.Mesh(band);
+    // The tread's width: between the two faces' shoulders (the profile's outermost row).
+    const last = rows[rows.length - 1];
+    const width = last[1] + last[2];
+    const offset = -last[1] + (width * Math.min(era.grooveIndex, era.grooveCount)) / (era.grooveCount + 1);
+    const key = `${axis}|${radius.toFixed(4)}|${Math.min(0.014, width * 0.05).toFixed(4)}`;
+    if (!grooveGeometries.has(key)) {
+      const ring = new THREE.CylinderGeometry(radius * 1.002, radius * 1.002, Math.min(0.014, width * 0.05), 48, 1, true);
+      if (axis === "x") ring.rotateZ(Math.PI / 2);
+      else if (axis === "z") ring.rotateX(Math.PI / 2);
+      grooveGeometries.set(key, ring);
+    }
+    const groove = new THREE.Mesh(grooveGeometries.get(key));
     groove.name = "groove-paint";
-    groove.position.copy(centre);
+    groove.position.fromArray(centre);
     groove.position[axis] += offset;
     groove.visible = false;
     groove.userData.groove = true;
     node.add(groove);
-    rings.push(groove);
+    bands.push(groove);
   }
-  return rings;
+  return bands;
 };
 
 /** Wheel proxies with the procedural car's interface; `sync` copies them onto every LOD level. */
@@ -229,7 +206,8 @@ export const levelFrom = (gltf, asset, renderer = null) => {
   // the 2012 cars) is drawn as plain rubber, so only our compound marking shows (it left a yellow medium band by the
   // rim under our red soft ring).
   Object.values(wheels).forEach((node) => plainTyreSidewalls(node));
-  holder.userData.compoundBands = Object.values(wheels).flatMap((node) => compoundBandsOf(node, asset?.season ?? 2024));
+  // The marking follows the sidewall the pipeline measured (data/car-tyres.json), else one measured here.
+  holder.userData.compoundBands = Object.entries(wheels).flatMap(([name, node]) => compoundBandsOf(node, asset?.season ?? 2024, tyreProfileOf(asset, name)));
   // RF-3D-05 / RF-SIM-01: the steering wheel split into its own node by the pipeline (data/car-steering.json node,
   // tools/assets/blender/split_steering.py): turned about its local Z (the column) from its rest rotation.
   const steer = asset?.steeringNode && scene.getObjectByName(asset.steeringNode);
@@ -308,6 +286,13 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
     paintPlaceholder(next);
     levels.forEach(paintLevel);
   };
+  // Development only: fit a compound on every GLB car built so far from a browser check
+  // (window.__ocTyreCars.<id>.forEach((fit) => fit("soft"))).
+  if (process.env.NODE_ENV === "development" && typeof window !== "undefined") {
+    const id = asset.id || `${asset.season}-${asset.teamRef}`;
+    window.__ocTyreCars = window.__ocTyreCars || {};
+    window.__ocTyreCars[id] = [...(window.__ocTyreCars[id] || []), (next) => car.userData.setCompound(next)];
+  }
   // The steering-wheel screen on the real car too (CAM-C4 VIEW-15, three/carModel.js): on the model's own
   // wheel as the asset pipeline measured it (data/car-steering.json, three/assets/steering.js); a car without
   // a measurement keeps the single global offset from the era's head (wheelDisplay.assetOffset).
