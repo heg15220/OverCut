@@ -99,7 +99,7 @@
  */
 
 import { clamp } from "../../../overcutTrayectoria/engine/rng";
-import { applyContact, collisionInvestigation, energyPush } from "../race";
+import { applyContact, collisionInvestigation, energyPush, tyreLifeUsed } from "../race";
 import { contactConfirmMetres, contactOutcome, contactRetireShare, crowdFactor, crowdWindowMetres } from "../incidents";
 import { coldForPass, gripC, windowFor } from "../tyres/thermal";
 import { drsOpen } from "../rules";
@@ -1818,6 +1818,121 @@ const resolveSbs = (state, a, b, front) => {
 const SBS_OPS = { ROLE_SBS: ROLE.SIDE_BY_SIDE, endSbs, resolveSbs };
 
 /**
+ * OVERTAKE-AI §5.6 (petición del usuario del 08/12/2026; flag sbsBraking; RF-SIM-07, RF-SIM-15, RNF-07): the braking of a
+ * pair side by side. When the front car of the pair crosses the attack point of a braking zone (`approachMetres` before
+ * it), the braking is decided once:
+ *   - the car on the INSIDE of that corner brakes later (lateBrakeMetresOf × braking.lateShare, its risk order counted)
+ *     and squeezes the other towards the edge, leaving one car's width + braking.squeezeClearanceM (held to the apex);
+ *   - the car on the OUTSIDE brakes later too when it has the pace (braking.outer.minPaceSec a lap) or the fresher tyres
+ *     (braking.outer.minLifeGain), is ahead by minAheadLengths..maxAheadLengths, and the next corner turns the other way
+ *     within pairMetres: it goes for the inside of the next one (the pair's sides swap there by themselves, §5.6).
+ * Late metres past the driver's lock (lockMetresOf) are a lock: no gain, the lock's cost (costs.dive.lockSec). The net:
+ * the car that brakes later by more gains the difference over the other, paid by the other as a lift (tcDelay). No draw.
+ */
+const sbsBrakingStep = (state) => {
+  const sim = state._sim;
+  const tac = sim.tac;
+  const T = tacticsSpec();
+  const B = T.sbs.braking;
+  if (!tac || !B || state.safetyCar || sim.red) return;
+  const len = sim.tables.length;
+  const L = sim.side.spec.carLength;
+  const W = sim.side.spec.carWidth;
+  const attacks = sim.tables.attacks;
+  const block = tacticsBlockOf(sim.rules.year ?? state.year, T);
+  if (!tac.sbsBrakeZone) {
+    tac.sbsBrakeZone = new Int32Array(sim.n).fill(-1);
+    tac.sbsSqueeze = new Float64Array(sim.n).fill(-1);
+    tac.sbsSqueezeWith = new Int16Array(sim.n).fill(-1);
+    // The places held by a squeeze (lateral.js targets reads them first), NaN when none.
+    tac.sbsSqTarget = new Float64Array(sim.n).fill(NaN);
+    tac.sbsBrakeLog = [];
+    tac.sbsMarks = attacks.map((zone) => {
+      const at = dAt(sim.tables, zone.tau) + (sim.balance.duel.approachMetres - B.leadMetres) / len;
+      return zone.brakeDrop >= B.minDropKmh ? at - Math.floor(at) : -1;
+    });
+  }
+  for (let i = 0; i < sim.n; i += 1) {
+    const a = sim.ahead[i];
+    if (a < 0 || !sim.active[i] || !sim.active[a] || sim.inPit[i] !== 0 || sim.inPit[a] !== 0 || sim.lapDiff[i] !== 0) continue;
+    const along = (sim.P[a] - sim.P[i] - Math.floor(sim.P[a] - sim.P[i])) * len;
+    if (!(along < L) || Math.abs(sim.lat[a] - sim.lat[i]) < W * B.abreastShare) continue;
+    const p0 = sim.P0[a] - Math.floor(sim.P0[a]);
+    const p1 = sim.P[a] - Math.floor(sim.P[a]);
+    for (let z = 0; z < attacks.length; z += 1) {
+      const mark = tac.sbsMarks[z];
+      if (mark < 0 || !(p1 >= p0 ? mark > p0 && mark <= p1 : mark > p0 || mark <= p1)) continue;
+      const key = z * 100000 + (sim.laps[a] % 100000);
+      if (tac.sbsBrakeZone[i] === key) continue;
+      tac.sbsBrakeZone[i] = key;
+      const zone = attacks[z];
+      const sign = zone.sign || 1;
+      const inner = Math.sign(sim.lat[i] - sim.lat[a]) === sign ? i : a;
+      const outer = inner === i ? a : i;
+      const ci = state.cars[inner];
+      const co = state.cars[outer];
+      // A claim of one on the other already decides the late braking (its execution, twoStageOf): only the squeeze.
+      const claimed = (tac.ckStage[i] === 1 && tac.ckOther[i] === a) || (tac.ckStage[a] === 1 && tac.ckOther[a] === i);
+      const lateOf = (car, other) => lateBrakeMetresOf(car, other, car.overtakeRisk === "high" ? 1 : car.overtakeRisk === "low" ? -1 : 0) * B.lateShare;
+      const lockOf = (k) => lockMetresOf(skillZ(state.cars[k], "braking"), block, zone.brakeM || 0, zone.brakeDrop ?? Infinity, T);
+      let gi = claimed ? 0 : lateOf(ci, co);
+      // The outer car: pace or tyres, a little ahead, and the next corner the other way and close.
+      const ahead = ((sim.P[outer] - sim.P[inner] - Math.round(sim.P[outer] - sim.P[inner])) * len) / L;
+      const pace = (ci.expected ?? 0) - (co.expected ?? 0);
+      const lifeGain = tyreLifeUsed(ci, sim.rules) - tyreLifeUsed(co, sim.rules);
+      const next = zone.next || {};
+      const swap = Boolean(next.sign) && next.sign !== sign && next.metres <= B.outer.pairMetres;
+      const outerGoes = !claimed && swap && ahead >= B.outer.minAheadLengths && ahead <= B.outer.maxAheadLengths && (pace >= B.outer.minPaceSec || lifeGain >= B.outer.minLifeGain);
+      let go = outerGoes ? lateOf(co, ci) : 0;
+      const lockedI = gi > 0 && gi > lockOf(inner);
+      const lockedO = go > 0 && go > lockOf(outer);
+      if (lockedI) {
+        gi = 0;
+        tac.tcDelay[inner] += T.costs.dive.lockSec;
+      }
+      if (lockedO) {
+        go = 0;
+        tac.tcDelay[outer] += T.costs.dive.lockSec;
+      }
+      // The metres gained go to the car already in front only (it consolidates or stretches its lead): a car behind
+      // gets past only through a claim (its execution, twoStageOf) - never an order change without a duel (orderWatch).
+      const v = Math.max(10, Math.min(sim.v[inner] || 0, sim.v[outer] || 0));
+      const innerAhead = ahead < 0;
+      const net = gi - go;
+      if (net > 0 && innerAhead) tac.tcDelay[outer] += net / v;
+      else if (net < 0 && !innerAhead) tac.tcDelay[inner] += -net / v;
+      // The squeeze: the inside car takes the line leaving the other one car's width (+ clearance) at the edge, through
+      // the corner to its exit - with a claim (it consolidates the move) or in front; never after a lock.
+      if (!lockedI && (claimed || innerAhead) && sim.latState[inner] !== LANE.PIT && sim.latState[outer] !== LANE.PIT) {
+        const edge = fightRoomAt(sim.side, sim.P[outer], -sign);
+        tac.sbsSqTarget[outer] = edge;
+        tac.sbsSqTarget[inner] = edge + sign * (W + B.squeezeClearanceM);
+        tac.sbsSqueeze[inner] = Number.isFinite(zone.exitTau) ? zone.exitTau : zone.apexTau;
+        tac.sbsSqueezeWith[inner] = outer;
+      }
+      tac.sbsBrakeLog.push({ t: Math.round(sim.clock * 100) / 100, zone: z, inner: ci.id, outer: co.id, claimed, gi: Math.round(gi * 10) / 10, go: Math.round(go * 10) / 10, outerGoes, lockedI, lockedO });
+      if (tac.sbsBrakeLog.length > B.logMax) tac.sbsBrakeLog.shift();
+    }
+  }
+  // A squeeze holds the two places to the corner's exit (released at the apex they swung back within a second: a
+  // zigzag); then it ends.
+  for (let k = 0; k < sim.n; k += 1) {
+    const until = tac.sbsSqueeze[k];
+    if (until < 0) continue;
+    const o = tac.sbsSqueezeWith[k];
+    const t0 = sim.tau0[k] - Math.floor(sim.tau0[k]);
+    const t1 = sim.tau[k] - Math.floor(sim.tau[k]);
+    const past = t1 >= t0 ? until > t0 && until <= t1 : until > t0 || until <= t1;
+    if (past || o < 0 || !sim.active[k] || !sim.active[o] || sim.inPit[k] !== 0 || sim.inPit[o] !== 0) {
+      tac.sbsSqueeze[k] = -1;
+      tac.sbsSqTarget[k] = NaN;
+      if (o >= 0) tac.sbsSqTarget[o] = NaN;
+      tac.sbsSqueezeWith[k] = -1;
+    }
+  }
+};
+
+/**
  * OVT-2 (OVERTAKE-AI §3.2 D8b, D9, §5.7-5.8; RF-SIM-07): the corner is attacker `a`'s at the apex. With a straight of
  * repass.minStraightM after it, a dive repass.minLateM or more past the defender's braking point costs `a` its late apex
  * (costs.dive.perLateM a metre) and lets `b` re-pass on that straight (repassUntil; the attempt is an ordinary one at
@@ -1963,6 +2078,8 @@ export const defenceExitStep = (state) => {
     else exitCheck(state, a, b);
   }
   if (sim.ovt.sideBySide) sideBySideStep(state, SBS_OPS);
+  // §5.6 (08/12/2026): the braking of the pairs still side by side.
+  if (sim.ovt.sideBySide && sim.ovt.sbsBraking) sbsBrakingStep(state);
 };
 
 /**

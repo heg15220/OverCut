@@ -480,6 +480,8 @@ const ovtSetup = (state, sim, track) => {
     attackPlanner: featureOn("attackPlanner") && featureOn("twoStage"),
     // OVERTAKE-AI §5.4.3 (08/12/2026): smooth, committed lateral movement in a fight.
     smoothLateral: featureOn("smoothLateral"),
+    // OVERTAKE-AI §5.6 (08/12/2026): the braking of a pair side by side (late anchor, squeeze, the outside's go for the next inside).
+    sbsBraking: featureOn("sbsBraking") && featureOn("sideBySide"),
   };
   if (!flags.wakeBySide && !flags.twoStage && !flags.maneuverLateral && !flags.contactShape && !flags.defender && !flags.repass && !flags.physicalWake && !flags.towPullOut && !flags.smoothLateral) return null;
   const year = sim.rules.year ?? state.year;
