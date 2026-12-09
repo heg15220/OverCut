@@ -1,0 +1,240 @@
+# INCIDENTS — trompos, choques, daños, fiabilidad, forma del piloto y su presentación (2026-12-09)
+
+Requisitos: RF-SIM-01, RF-SIM-09, RF-SIM-10, RF-SIM-12, RF-SIM-14, RF-SIM-15, RF-DEV-08, RF-STF-05, RF-CMD-03,
+RF-3D-02, RF-3D-04, RF-3D-05, RNF-02, RNF-05, RNF-07, RNF-08, RNF-09, SRS §6, criterio 7.2.
+
+Petición del usuario (2026-12-09): analizar en los vídeos de F1 Manager 24 la física de accidentes, errores y trompos
+y su movimiento en el mundo; implementar un sistema robusto, natural y fluido; problemas de fiabilidad y humo de
+motor de mucha calidad; accidentes, colisiones y averías en función de las piezas usadas y su desarrollo durante la
+temporada, y de la racha, el ánimo y los resultados del piloto; daños de suspensión contra el muro, de alerón
+delantero, etc. Y mejorar RADICALMENTE las animaciones y el HUD (más iconos y símbolos, animación de calidad,
+personalidad propia) con la skill unslop.
+
+Rutas relativas a `overcut/frontend/src/modules/overcutManager/` salvo las que empiezan por `tools/`, `docs/` u
+`overcut/`. NV = valor de diseño sin medir (`status: "pending"` en datos); V = visto en vídeo o medido; S = fuente
+secundaria (reglamento, prensa técnica).
+
+## 1. Lo que muestran los vídeos (V)
+
+Banderas amarillas detectadas leyendo la cabecera de la torre segundo a segundo
+(`scratchpad/vid/scripts/yellow.py`): Baréin 58:08, 59:20, 59:42, 75:02, 75:19, 91:37, 104:29, 108:22; China 19:09,
+24:27, 27:38, 39:37 → SC 40:20–43:10, 47:42.
+
+| Caso | Observado (fotograma a fotograma) |
+|---|---|
+| Trompo de OCO, Baréin 104:29, repetición 104:38–104:47 | Sale ancho al piano de salida; la trasera se va y gira ≈ 180° en 0,8–1,0 s (≈ 200°/s), sigue girando mientras desliza hasta ≈ 360°. Humo blanco a bocanadas de las traseras ≈ 2 s, se disipa ≈ 1 s. Para casi del todo atravesado ≈ 1 s en la escapatoria de asfalto, gira hacia la pista, cruza el piano despacio (≈ 2 s) y acelera. Total ≈ 5 s. Panel de comisario amarillo parpadeando. Sin daños. |
+| Toque GAS–Sauber, Baréin 91:50 | Rueda con rueda en la frenada; en el contacto saltan fragmentos oscuros pequeños y polvo (91:50.6); 0,5 s después la trasera del Sauber se va: trompo con estela de humo ≈ 2 largos, ≈ 360° en 0,8–1 s, sale del vértice deslizando y sigue. GAS continúa; los daños solo se cuentan por radio. |
+| Choque múltiple, China 39:50–39:56 → SC | Toque por detrás en la recta (estela de restos); en la frenada de la horquilla, choque en cadena: nube de fragmentos claros y polvo, varios coches trompean y quedan parados mirando a sitios distintos, uno al revés en la escapatoria. Rótulo de dirección de carrera «SC desplegado», cabecera que alterna «incidente» / «SC», plano del garaje con la reacción. |
+| Toque de MAG, China 27:57 | Dos coches en paralelo en la horquilla; uno se va a la escapatoria y vuelve. |
+| Presentación | Banner del incidente con «ver repetición»; repetición con cortinilla de 1,8 s, 1–3 ángulos altos de 3–5 s, plano del garaje del equipo; radio del piloto («Had a wheel spin», «Argh»). |
+
+**No aparecen** (ni en Baréin ni en China): humo de motor, averías vistosas, piezas sueltas, alerones rotos, ruedas
+fuera, golpes contra el muro, fuego, comisarios en 3D. Para eso la referencia es la F1 real (S): avería de motor con
+humo blanco denso (agua/glicol) o azulado (aceite), a veces llama corta en el escape o en el pontón; el coche pierde
+potencia, se arrastra y aparca en una escapatoria; comisarios con bandera amarilla agitada y extintor; restos de
+alerón en la trazada que obligan a VSC/SC; suspensión rota tras un golpe: rueda caída en camber, coche que cojea o
+se para. Las frecuencias salen de f1db (`reliability_from_f1db.py`), nunca del juego.
+
+## 2. Estado de partida (inventario del 2026-12-09)
+
+- Error: se tira por vuelta (`race.js rollMistake`), se coloca en una curva (`stepRace.js mistakeTau`); trompo =
+  `v = 0` durante 0,3 × la pérdida (1–1,5 s) **en la trazada**, luego `slowFactor` 0,35. `offM` solo va a la
+  instantánea. No hay orientación del coche separada de la trazada; la vista la limita a ±6° (`drawnYaw.js`).
+- Choques: `failureOf` (`accident`, crash desde el error) y contacto de duelo (`contactOutcome`: retire / suspension
+  / puncture / wing / loss). El coche retirado se congela en `P`; la vista lo salta 10 m a un lado y lo esconde.
+- Daño en carrera: `car.damage` (alerón, s/vuelta), `car.floorDamage`, `car.puncture`. Suspensión = retirarse en la
+  línea. Tras la carrera, `development/damage.js` lo pasa a piezas (solo el jugador).
+- Fiabilidad: probabilidad por grupo (`race-reliability.json mechanical`) a partir de **un escalar** de fiabilidad
+  del coche (`car.js reliabilityOf`) × desgaste de unidades (`units.js`).
+- Forma: `driver.morale` solo mueve el ritmo; `practice.confidence` mueve el control. No hay racha.
+- Vista: `three/fx/sparks.js` (chispas y humo de bloqueo plano); nada de humo de motor, restos, fuego, comisarios ni
+  piezas separadas (el GLB es `body` + ruedas + alerón trasero).
+
+## 3. Contrato motor → vista (fijo; todos los paquetes lo respetan)
+
+Nada de esto cambia el modo rápido salvo INC-3/INC-4 (§6). Flujos nuevos del modo por pasos: `${seed}::step::crash`
+(física de incidentes) y `${seed}::step::failure` (síntomas de avería); nunca se reutiliza un flujo existente.
+
+### 3.1 Por coche, en la instantánea (`stepRace.js` snapshot) y en el rastro del worker (`raceSession.js`)
+
+| Campo (snapshot / rastro) | Tipo | Significado |
+|---|---|---|
+| `yaw` / `yw` | rad, centi-rad en el rastro | Ángulo del coche respecto a la tangente de la carretera en su punto (0 = recto; ± hacia la izquierda/derecha del sentido de carrera). Solo ≠ 0 en `motion` ≠ NORMAL |
+| `motion` / `mo` | entero | 0 NORMAL, 1 SLIDE (trompo o derrape en curso), 2 OFF (fuera de pista circulando, va o vuelve), 3 STOPPED (parado, va a seguir), 4 CRASHED (parado contra la barrera o en la grava, fuera), 5 LIMP (dañado o averiado, lento, va a boxes o a aparcar), 6 PARKED (retirado y apartado en un sitio seguro) |
+| `lateral` / `l` | m | Como hoy, pero puede salir de la carretera: hasta el muro o la grava (`edge` + escapatoria) |
+| `surface` / `sf` | entero | 0 asfalto de pista, 1 piano, 2 hierba, 3 grava, 4 escapatoria de asfalto |
+| `smoke` / `sk`, `sr` | `{kind, rate}`; kind entero, rate 0–100 | kind: 0 ninguno, 1 neumático (trompo, bloqueo, quemar rueda), 2 vapor (refrigeración: blanco), 3 aceite (azulado), 4 fuego (llama + humo negro), 5 polvo (hierba/grava), 6 frenos (humo fino de disco) |
+| `damage` / `dm` | objeto; entero empaquetado en el rastro | `{frontWing 0–3, rearWing 0–3, floor 0–2, susp [fl,fr,rl,rr] 0–2, puncture [fl,fr,rl,rr] bool, lossSecPerLap}`; 0 ok, 1 leve, 2 grave, 3 perdido (RF-DEV-08: perfecto/leve/grave/destruido) |
+| `limp` / `lp` | 0–1 | Fracción de potencia o agarre que queda (LIMP) |
+
+Empaquetado de `dm` en el rastro: bits `fw(2) rw(2) fl(2) sfl(2) sfr(2) srl(2) srr(2) pfl pfr prl prr` (20 bits).
+
+### 3.2 Eventos (lista `events` del paso, como hoy)
+
+| Evento | Campos | Uso |
+|---|---|---|
+| `impact` | `carId, other?, kind: "wall"\|"car"\|"gravel", speedKmh, s, lat, nx, nz, severity 0–1` | Ráfaga de restos y chispas, sonido, cámara, repetición |
+| `partLost` | `carId, part: "frontWing"\|"rearWing"\|"wheel_fl"…, s, lat, vx, vz` | La vista suelta la pieza (cae y se queda en pista) |
+| `failure` | `carId, component, mode: "sudden"\|"progressive", smoke kind, phase: "symptom"\|"stop"` | Humo, radio, banner |
+| `debris` | `id, s, lat, pieces, part, until` | Restos persistentes en la pista hasta que los recoge la dirección de carrera |
+| `marshals` | `post, s, side, flag: "yellow"\|"double"\|"blue"\|"none", carId?` | Comisarios en 3D con su bandera y el coche que retiran |
+
+Lo existente (`mistake`, `contact`, `dnf`, `yellowZones`, `cars.debris`) sigue; los nuevos lo completan.
+
+## 4. Diseño del motor (modo por pasos)
+
+### 4.1 Movimiento de un coche fuera de control (INC-1)
+
+Estado por coche nuevo en `engine/sim/crash.js`*: `yaw`, `yawRate`, `vx`, `vy` (marco de la carretera: a lo largo y
+de lado), `motion`, `surface`, `stopUntil`. Integración en subpasos fijos de `crash.subStepSec` (NV 0,05 s) dentro
+del paso de 0,25 s, solo para coches en `motion` ≠ NORMAL (coste nulo en carrera limpia, RNF-01).
+
+- **Inicio del trompo** (en `mistakeTau`, con `kind = spin`): el coche conserva su velocidad y su dirección (no sigue la
+  curva: la carretera gira por debajo, así que sale hacia el exterior por geometría). `yawRate` inicial de la tabla
+  `crash.spin.yawRateDegS` (NV 200 °/s, V) con signo hacia el exterior; decae con `yawDamping`.
+- **Fricción**: deceleración por superficie `crash.surfaces.<k>.mu × g` (asfalto deslizando ≈ 0,8–1,0; hierba ≈ 0,35;
+  grava ≈ 0,6 con hundimiento creciente; S: estudios de escapatorias FIA) mientras desliza; el giro se frena con
+  `yawFriction`.
+- **Escapatoria y muro**: ancho de escapatoria por lado y por zona de la vuelta en datos del circuito
+  (`data/circuits/<splineId>/runoff.json`* desde la malla: distancia del borde pintado a la primera barrera, y el tipo
+  de superficie; `tools/assets/runoff.mjs`*); sin medir: `crash.runoffDefault` por tipo de curva (NV).
+- **Parada**: v < `stopKmh` → STOPPED `crash.stopSec` (NV 0,8–1,5 s, V ≈ 1 s). En grava, probabilidad de quedar
+  varado (`beachedChance` por velocidad de entrada) → CRASHED.
+- **Reincorporación**: gira hacia el sentido de la pista a `rejoin.yawRateDegS` (NV 60 °/s), avanza a
+  `rejoin.speedKmh` (NV 25) hacia el borde, **espera hueco** (nadie a menos de `rejoin.gapSec` detrás en su carril),
+  entra en el borde y vuelve a NORMAL con `recoverySec` de ritmo reducido. Total V ≈ 5 s en asfalto, más en grava.
+- **Muro**: si la trayectoria llega a la barrera con velocidad normal `vn`: `severity = f(vn, ángulo)`; rebote con
+  `restitution` (NV 0,2) y giro; daños por §4.3 según la parte que toca (morro de frente → alerón delantero; lateral →
+  suspensión de ese lado; trasero → alerón trasero y suspensión trasera). `severity > crash.retireAbove` → CRASHED.
+- **La pérdida de tiempo es la del movimiento** (ya no `pendingMistake` fijo): el presupuesto por error del modo
+  rápido sigue siendo el objetivo medio; se calibra `crash.spin` para que la pérdida media por trompo del modo por
+  pasos quede dentro de ±15 % de la del rápido (test de equivalencia de errores existente, `mistakes.test.js`).
+- **Salida ancha** (`wide`): igual con `yawRate` pequeño y sin trompo; recorre la escapatoria y vuelve.
+
+### 4.2 Choques entre coches (INC-1)
+
+En el contacto de un duelo (`duel.js contact`) o en la cadena de la primera curva, el reparto de quién y qué deja de
+ser 50/50 a ciegas: sale de la geometría del par (solape, quién va delante, lado), con la misma tasa total de toques
+y de abandonos por choque (calibrados contra f1db, SIM-C3):
+- morro contra trasera → el de detrás pierde alerón delantero (`frontWing` 2–3), el de delante pinchazo o trompo (giro
+  inducido: `yawRate` por el impulso);
+- rueda con rueda → suspensión o pinchazo del lado tocado, posible trompo de uno de los dos;
+- apretón contra el muro → el apretado al muro (§4.1).
+El impulso se aplica a `vy`/`yawRate` de los dos y cada uno sigue con §4.1. Evento `impact` con su sitio.
+
+### 4.3 Daños por pieza en carrera (INC-2)
+
+`car.parts` en carrera: `frontWing, rearWing, floor, sidepod, susp[4], tyre[4]` con estado 0–3. Efectos (datos
+`race-damage.json`* con esquema; NV con fuente):
+- Alerón delantero leve: −carga delantera ⇒ subviraje (pérdida en curva lenta y media, `aero` de `physics.js`);
+  grave: más; perdido: pieza en pista (`partLost`), pérdida grande y obligación de parar (cambio de morro, etapa
+  `wing` de `pitStop.js`).
+- Suspensión doblada: pérdida por vuelta + riesgo de rotura por vuelta; rota: el coche cojea (LIMP, rueda caída en la
+  vista) a boxes si está cerca o aparca (PARKED); retirada.
+- Pinchazo: LIMP a boxes con chispas y goma; si está lejos, riesgo de dañar suelo y suspensión.
+- Suelo/pontón: pérdida por vuelta.
+Toda pieza dañada va al evento de carrera que `development/damage.js` ya lee para pasarla a las piezas del coche
+tras la carrera (RF-DEV-08), para todos los equipos (la IA paga sus repuestos en su presupuesto).
+
+### 4.4 Averías con síntomas (INC-3)
+
+`car.failure = {component, mode, smoke, symptomSec}`: el componente que falla elige el modo y el humo (tabla
+`race-reliability.json failures`*): motor (vapor si es refrigeración, aceite si es interno, fuego raro), turbo/MGU-H
+(humo negro y azul), caja (súbita o se queda en una marcha), hidráulica (pérdida de cambio o dirección), ERS (pérdida
+de potencia, `limp`), frenos (humo de disco), electrónica (súbita). Progresiva: `symptom` durante `symptomSec`
+(pierde potencia con `limp`, humo creciente), luego busca la escapatoria segura más próxima en datos (`runoff`) y
+aparca (PARKED), humo que se apaga; súbita: se para donde está (STOPPED → PARKED si puede rodar, si no CRASHED, lo que
+escala a VSC/SC como hoy). Tasas por grupo calibradas por era contra f1db (`measured.eras[].mechanicalByGroup`).
+
+### 4.5 Fiabilidad por pieza y desarrollo (INC-3, modo rápido también)
+
+La probabilidad por grupo deja de salir de un escalar: cada grupo lee su pieza (`development/parts.js`: estado,
+desgaste en carreras, versión) — motor y caja de `units.js`, el resto de las piezas de `development`:
+- **Madurez**: una pieza nueva o recién mejorada empieza con `immaturity` (NV) que baja con las vueltas (fallos de
+  juventud); un desarrollo «Intenso»/«Emergencia» (RF-DEV-02) deja más inmadurez.
+- **Desgaste**: `wear` sobre su vida (ya existe para unidades) sube el riesgo con la curva actual.
+- **Daño arrastrado**: una pieza en estado leve/grave tras un golpe falla más.
+- **Calor**: temperatura ambiente sobre la refrigeración del coche.
+- Los rivales evolucionan igual (sus piezas y su desarrollo), sin trampas. La media por era y grupo se renormaliza a la
+  de f1db (el 7.2 y `incidents.test.js` siguen siendo la puerta).
+
+### 4.6 Forma del piloto (INC-4, modo rápido también)
+
+`driver.form` en la carrera deportiva (guardado v6 con migración): `streak` (resultados frente a lo esperado en las 5
+últimas carreras, con decaimiento), `morale` (ya existe), `incidents` recientes, `pressure` (compañero, contrato,
+junta, carrera de casa). Efectos, normalizados para que la media del campo no cambie (calibración f1db intacta):
+- errores: ánimo bajo o racha mala → más errores; confianza alta → menos (con techo);
+- toques: piloto bajo presión o desesperado → más riesgo en el ataque y en la defensa;
+- un incidente reciente sube el riesgo de otro en la misma carrera (tilt), y baja con las vueltas.
+Datos en `driver-attributes.json effects.form`* con esquema. RF-STF-05 (moral por eventos con decaimiento).
+
+## 5. Vista (INC-5, INC-6)
+
+- **Pose**: `drawnYaw.js` deja pasar `yaw` del motor cuando `motion` ≠ NORMAL (fuera de pista, sin el tope de 6°);
+  `raceClock` interpola `yaw` con el giro más corto; el lateral puede salir de la carretera y la altura sale del
+  terreno fuera de ella (`roadSurfaceSampler` + `heightAt` de la malla).
+- **Humo** (`three/fx/smoke.js`*): partículas en billboard con textura procedural (ruido), crecen, se aclaran y se
+  desvían con el viento del clima; iluminadas por la luz de la escena (de noche, más oscuras); emisión por rueda en
+  trompos y bloqueos, estela de motor según `smoke.kind` (vapor blanco que se disipa rápido, aceite azulado denso,
+  fuego con llama aditiva corta y humo negro), polvo marrón y piedras en hierba/grava. Presupuesto por calidad
+  (`view-look.json fx.smoke`*), pool fijo, determinista por semilla y reloj de carrera (como `sparks.js`).
+- **Restos**: ráfaga en `impact` (fragmentos de fibra de carbono instanciados, con giro y rebote en el suelo),
+  restos persistentes de `debris` en la pista; chispas del suelo y de la caja contra el asfalto.
+- **Piezas**: el pipeline separa el **alerón delantero** como nodo `front_wing` (etapa `frontwing` de
+  `build_assets.py`, como `split_flaps.py`; nunca en modelos ND, `carFlaps.js noDerivatives`); daño leve = placa
+  lateral fuera, grave = ladeado, perdido = escondido y una copia cae como resto; suspensión rota = rueda con camber y
+  arrastrada; pinchazo = goma deshecha y chispas de la llanta. En el coche procedural, lo mismo con sus mallas.
+- **Coche retirado**: rueda hasta su sitio (PARKED) en vez de saltar; **comisarios** (figura del mecánico con mono
+  naranja, `pit-crew` figura) en el puesto más cercano con bandera amarilla agitada, extintor si hay fuego, y
+  empujando el coche detrás de la barrera; restos recogidos cuando la dirección de carrera lo decide.
+- **Realización** (INC-6): secuencia `incident` en `broadcast.json sequences` (corte en directo a la cámara que ve el
+  sitio, mantener mientras el coche se para, repetición con 2–3 ángulos y plano del garaje), con las reglas de ritmo de
+  corte de TV-DIRECTOR.md.
+
+## 6. Paquetes (en paralelo salvo donde se indica)
+
+| Paquete | Contenido | Toca | Puerta |
+|---|---|---|---|
+| **INC-1** Física de incidentes | §3 contrato en el motor, §4.1, §4.2, rastro del worker | `engine/sim/crash.js`*, `stepRace.js`, `duel.js`, `lateral.js`, `worker/raceSession.js`, `race-physics.json crash`* + esquema | golden del modo rápido intacto; `mistakes`, `tacticsDamage`, `equivalence`, `orderWatch`, `incidents.test` (abandonos por choque ±25 % de f1db) |
+| **INC-2** Daños por pieza | §4.3 en carrera, pit con cambio de morro, eventos a `development/damage.js` para todos | `stepRace.js` (después de INC-1), `race.js` solo lectura, `race-damage.json`* | ídem |
+| **INC-3** Averías y fiabilidad por pieza | §4.4, §4.5 | `incidents.js`, `race.js failureOf`, `car.js`, `development/*`, `units.js`, `race-reliability.json` | golden regenerado a propósito; `incidents.test` y `measureIncidents` por era y grupo dentro de su banda; 7.2 rápido (≥ 34/38, Spearman ≥ 0,9) |
+| **INC-4** Forma del piloto | §4.6 | `career.js`, `save.js` (v6), `skills.js`, `race.js mistakeChanceOf/incidentChanceOf`, `driver-attributes.json` | ídem INC-3; media del campo intacta |
+| **INC-5** Efectos y piezas en la vista | §5 humo, restos, piezas, pose, comisarios; pipeline `frontwing` | `three/fx/*`, `Race3D.js`, `drawnYaw.js`, `raceClock.js`, `three/marshals/*`*, `tools/assets/blender/split_frontwing.py`* | RNF-02 (fps con 20 coches y un incidente grande), capturas en la app |
+| **INC-6** Realización y HUD de incidentes | §5 secuencia, banners de daño y avería con iconos, radio | `components/director/*`, `broadcast.json`, `hudBanners.js`, `texts.js` | tests del director |
+| **HUD-R** HUD rediseñado (unslop) | §7 | `components/*Hud*`, `tower.js`, `DriverCard.js`, `FlagBanner.js`, `styles/*`, `icons.js`, `DESIGN.md` | tests del HUD, capturas en la app 1920 y 1366 |
+
+Orden: INC-1, INC-3+INC-4 (un carril), INC-5 (contra el contrato §3, con datos de prueba) y HUD-R en paralelo; INC-2
+tras INC-1; INC-6 tras INC-1 y HUD-R. Cada paquete: commit en español citando requisitos, fila en §8, tests citados.
+
+## 7. HUD rediseñado (HUD-R, skill unslop)
+
+Dirección (5 líneas, unslop):
+- **Producto**: un manager de F1 de todas las épocas que se juega viendo la carrera como en la tele y dando órdenes
+  desde el muro.
+- **Carácter**: exacto, nocturno, con nervio.
+- **Mundo**: el muro de boxes de noche: pantallas de telemetría, cinta de cronometraje, banderas de comisario, el
+  amarillo de las luces del SC.
+- **Momentos**: (1) la torre de tiempos, que se mueve de verdad al cambiar de posición (las filas se deslizan, el
+  hueco hace tween) y marca los incidentes con iconos de lo que pasó; (2) la tarjeta del piloto propio, con el coche en
+  planta y sus daños por pieza encendidos en su sitio (alerón, ruedas, suspensión, motor).
+- **Firma**: el corte a 45° del logo (`--mn-cut`), usado en los bordes de los elementos que entran, y nada más.
+
+Reglas: tokens de `DESIGN.md` (oro/marino/hueso, Archivo + Chivo Mono); iconos de una sola familia (`components/
+icons.js`, 24 de rejilla, trazo 1,6) ampliada con los del incidente (trompo, choque, alerón, suspensión, pinchazo,
+humo de motor, fuego, vapor, caja, frenos, comisario, bandera doble, restos); fuera los bucles infinitos sin vida
+(`flagBanner.css` pulso, rayas y barrido; `broadcast.css` onda de radio cuando no habla nadie); movimiento que explica
+(entrada con el corte, números que hacen tween, filas que se deslizan); una curva y tres duraciones
+(`--mn-ease`, `--mn-dur-1..3`); nada animado en width/height/top/left; `prefers-reduced-motion`; textos por
+`texts.js` (RNF-08); contraste RNF-09.
+
+## 8. Estado
+
+| Paquete | Estado | Notas |
+|---|---|---|
+| INC-1 | Pendiente | |
+| INC-2 | Pendiente | |
+| INC-3 | Pendiente | |
+| INC-4 | Pendiente | |
+| INC-5 | Pendiente | |
+| INC-6 | Pendiente | |
+| HUD-R | Pendiente | |
