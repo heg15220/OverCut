@@ -88,19 +88,30 @@ describe("chispas por era (VIEW-18)", () => {
     expect(Math.min(...heights)).toBeGreaterThanOrEqual(0.02 - 1e-9);
   });
 
-  it("humo solo con el bloqueo que paga el motor", () => {
+  it("el bloqueo que paga el motor (el humo lo dibuja three/fx/smoke.js)", () => {
     expect(lockupOf({ incident: "lockup" })).toBe(true);
     expect(lockupOf({ lon: "LOCKUP" })).toBe(true);
     expect(lockupOf({ incident: "wide" })).toBe(false);
     expect(lockupOf(null)).toBe(false);
+  });
+
+  it("INC-5: chispas de un impacto y de la llanta pinchada en cualquier era (también 2013), nada en calidad baja", () => {
     const system = createSparkSystem({ quality: "medium" });
-    const cruising = { speedMps: 50, brake: 0, lonG: 0, rough: 0 };
-    for (let t = 0; t < 1; t += 1 / 30) system.update({ year: 2013, tau: t, seed: 3, cars: [{ key: "c", x: 0, y: 0, z: 0, heading: 0, ...cruising, lockup: false }] });
-    expect(system.active.puffs).toBe(0);
-    for (let t = 1; t < 1.5; t += 1 / 30) system.update({ year: 2013, tau: t, seed: 3, cars: [{ key: "c", x: 0, y: 0, z: 0, heading: 0, ...cruising, lockup: true }] });
-    expect(system.active.puffs).toBeGreaterThan(0);
-    // A seek back starts afresh.
-    system.update({ year: 2013, tau: 0.2, seed: 3, cars: [] });
-    expect(system.active.puffs).toBe(0);
+    system.update({ year: 2013, tau: 1, seed: 3, cars: [] });
+    system.impact({ x: 0, y: 0, z: 0, heading: 0, speedMps: 40, seed: 9 });
+    expect(system.active.bursts).toBeGreaterThan(0);
+    for (let t = 1; t < 2; t += 1 / 30) system.update({ year: 2013, tau: t + 0.01, seed: 3, cars: [] });
+    expect(system.active.bursts).toBe(0);
+    const rim = { key: "c", x: 0, y: 0, z: 0, heading: 0, speedMps: 30, brake: 0, rough: 0, rim: [{ x: 1, y: 0, z: 0.7 }] };
+    let seen = 0;
+    for (let t = 2; t < 4; t += 1 / 30) {
+      system.update({ year: 2013, tau: t, seed: 3, cars: [rim] });
+      seen = Math.max(seen, system.active.bursts);
+    }
+    expect(system.stats.rims).toBeGreaterThan(0);
+    expect(seen).toBeGreaterThan(0);
+    const low = createSparkSystem({ quality: "low" });
+    low.impact({ x: 0, y: 0, z: 0 });
+    expect(low.active.bursts).toBe(0);
   });
 });

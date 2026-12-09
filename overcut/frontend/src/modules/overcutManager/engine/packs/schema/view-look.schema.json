@@ -533,14 +533,14 @@
     "fx": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["$comment", "status", "sparks", "lockupSmoke", "strays"],
+      "required": ["$comment", "status", "sparks", "strays", "smoke", "debris", "damage", "marshals", "retired"],
       "properties": {
         "$comment": { "type": "string" },
         "status": { "$ref": "#/definitions/status" },
         "sparks": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["eras", "minDecelG", "flashFrames", "status", "nominalFps", "minSpeedKmh", "minBrake", "bumpCurvature", "tickSec", "burstsPerSec", "particlesPerBurst", "carry", "spreadMps", "gravityMps2", "streakSec", "spawnAheadM", "maxBursts", "colour"],
+          "required": ["eras", "minDecelG", "flashFrames", "status", "nominalFps", "minSpeedKmh", "minBrake", "bumpCurvature", "tickSec", "burstsPerSec", "particlesPerBurst", "carry", "spreadMps", "gravityMps2", "streakSec", "spawnAheadM", "maxBursts", "colour", "impactBursts", "impactFrames"],
           "properties": {
             "eras": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/eraFlag" } },
             "minDecelG": { "$ref": "#/definitions/maybePositive" },
@@ -559,23 +559,543 @@
             "streakSec": { "$ref": "#/definitions/nonNegative" },
             "spawnAheadM": { "type": "number" },
             "maxBursts": { "$ref": "#/definitions/byQuality" },
-            "colour": { "$ref": "#/definitions/colour" }
+            "colour": { "$ref": "#/definitions/colour" },
+            "impactBursts": { "type": "integer", "minimum": 1, "maximum": 32 },
+            "impactFrames": { "type": "integer", "minimum": 1, "maximum": 30 }
           }
         },
-        "lockupSmoke": {
+        "smoke": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["enabled", "status", "lifeSec", "puffsPerSec", "riseMps", "sizeM", "opacity", "colour", "maxPuffs"],
+          "required": ["$comment", "status", "source", "tickSec", "maxTicksPerFrame", "maxPuffs", "flameShare", "emitScale", "drag", "texture", "wind", "light", "wheels", "engine", "impact", "kinds"],
           "properties": {
-            "enabled": { "type": "boolean" },
+            "$comment": { "type": "string" },
             "status": { "$ref": "#/definitions/status" },
-            "lifeSec": { "$ref": "#/definitions/maybePositive" },
-            "puffsPerSec": { "$ref": "#/definitions/nonNegative" },
-            "riseMps": { "$ref": "#/definitions/nonNegative" },
-            "sizeM": { "$ref": "#/definitions/positive" },
-            "opacity": { "$ref": "#/definitions/share" },
-            "colour": { "$ref": "#/definitions/colour" },
-            "maxPuffs": { "$ref": "#/definitions/byQuality" }
+            "source": { "type": "string" },
+            "tickSec": { "$ref": "#/definitions/positive" },
+            "maxTicksPerFrame": { "type": "integer", "minimum": 1 },
+            "maxPuffs": { "$ref": "#/definitions/byQuality" },
+            "flameShare": { "$ref": "#/definitions/share" },
+            "emitScale": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["low", "medium", "high"],
+              "properties": {
+                "low": { "$ref": "#/definitions/share" },
+                "medium": { "$ref": "#/definitions/share" },
+                "high": { "$ref": "#/definitions/share" }
+              }
+            },
+            "drag": { "$ref": "#/definitions/positive" },
+            "texture": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["size", "octaves", "scale", "seed"],
+              "properties": {
+                "size": { "type": "integer", "minimum": 8, "maximum": 256 },
+                "octaves": { "type": "integer", "minimum": 1, "maximum": 8 },
+                "scale": { "$ref": "#/definitions/positive" },
+                "seed": { "type": "string" }
+              }
+            },
+            "wind": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["speedMps"],
+              "properties": {
+                "speedMps": { "$ref": "#/definitions/nonNegative" }
+              }
+            },
+            "light": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["hemi", "key", "min", "max"],
+              "properties": {
+                "hemi": { "$ref": "#/definitions/nonNegative" },
+                "key": { "$ref": "#/definitions/nonNegative" },
+                "min": { "$ref": "#/definitions/nonNegative" },
+                "max": { "$ref": "#/definitions/positive" }
+              }
+            },
+            "wheels": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["defaultRate", "lockupRate", "slideRate", "dustMinKmh", "dustFullKmh", "dustRate", "pebbleRate"],
+              "properties": {
+                "defaultRate": { "$ref": "#/definitions/nonNegative" },
+                "lockupRate": { "$ref": "#/definitions/nonNegative" },
+                "slideRate": { "$ref": "#/definitions/nonNegative" },
+                "dustMinKmh": { "$ref": "#/definitions/nonNegative" },
+                "dustFullKmh": { "$ref": "#/definitions/positive" },
+                "dustRate": { "$ref": "#/definitions/nonNegative" },
+                "pebbleRate": { "$ref": "#/definitions/nonNegative" }
+              }
+            },
+            "engine": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["coverM", "exhaustM"],
+              "properties": {
+                "coverM": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": { "type": "number" }
+                },
+                "exhaustM": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": { "type": "number" }
+                }
+              }
+            },
+            "impact": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["dustPuffs", "tyrePuffs"],
+              "properties": {
+                "dustPuffs": { "$ref": "#/definitions/nonNegative" },
+                "tyrePuffs": { "$ref": "#/definitions/nonNegative" }
+              }
+            },
+            "kinds": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["tyre", "steam", "oil", "fireSmoke", "flame", "dust", "brakes", "pebble"],
+              "properties": {
+                "tyre": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["colour", "colour2", "alpha", "sizeM", "lifeSec", "riseMps", "upMps", "spreadMps", "carry", "perSec", "gravity", "additive", "fadeInSec", "spinRadS", "jitterM"],
+                  "properties": {
+                    "colour": { "$ref": "#/definitions/colour" },
+                    "colour2": { "$ref": "#/definitions/colour" },
+                    "alpha": { "$ref": "#/definitions/share" },
+                    "sizeM": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": { "$ref": "#/definitions/positive" }
+                    },
+                    "lifeSec": { "$ref": "#/definitions/positive" },
+                    "riseMps": { "$ref": "#/definitions/nonNegative" },
+                    "upMps": { "$ref": "#/definitions/nonNegative" },
+                    "spreadMps": { "$ref": "#/definitions/nonNegative" },
+                    "carry": { "$ref": "#/definitions/share" },
+                    "perSec": { "$ref": "#/definitions/nonNegative" },
+                    "gravity": { "$ref": "#/definitions/nonNegative" },
+                    "additive": { "type": "boolean" },
+                    "fadeInSec": { "$ref": "#/definitions/nonNegative" },
+                    "spinRadS": { "$ref": "#/definitions/nonNegative" },
+                    "jitterM": { "$ref": "#/definitions/nonNegative" },
+                    "drag": { "$ref": "#/definitions/positive" }
+                  }
+                },
+                "steam": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["colour", "colour2", "alpha", "sizeM", "lifeSec", "riseMps", "upMps", "spreadMps", "carry", "perSec", "gravity", "additive", "fadeInSec", "spinRadS", "jitterM"],
+                  "properties": {
+                    "colour": { "$ref": "#/definitions/colour" },
+                    "colour2": { "$ref": "#/definitions/colour" },
+                    "alpha": { "$ref": "#/definitions/share" },
+                    "sizeM": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": { "$ref": "#/definitions/positive" }
+                    },
+                    "lifeSec": { "$ref": "#/definitions/positive" },
+                    "riseMps": { "$ref": "#/definitions/nonNegative" },
+                    "upMps": { "$ref": "#/definitions/nonNegative" },
+                    "spreadMps": { "$ref": "#/definitions/nonNegative" },
+                    "carry": { "$ref": "#/definitions/share" },
+                    "perSec": { "$ref": "#/definitions/nonNegative" },
+                    "gravity": { "$ref": "#/definitions/nonNegative" },
+                    "additive": { "type": "boolean" },
+                    "fadeInSec": { "$ref": "#/definitions/nonNegative" },
+                    "spinRadS": { "$ref": "#/definitions/nonNegative" },
+                    "jitterM": { "$ref": "#/definitions/nonNegative" },
+                    "drag": { "$ref": "#/definitions/positive" }
+                  }
+                },
+                "oil": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["colour", "colour2", "alpha", "sizeM", "lifeSec", "riseMps", "upMps", "spreadMps", "carry", "perSec", "gravity", "additive", "fadeInSec", "spinRadS", "jitterM"],
+                  "properties": {
+                    "colour": { "$ref": "#/definitions/colour" },
+                    "colour2": { "$ref": "#/definitions/colour" },
+                    "alpha": { "$ref": "#/definitions/share" },
+                    "sizeM": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": { "$ref": "#/definitions/positive" }
+                    },
+                    "lifeSec": { "$ref": "#/definitions/positive" },
+                    "riseMps": { "$ref": "#/definitions/nonNegative" },
+                    "upMps": { "$ref": "#/definitions/nonNegative" },
+                    "spreadMps": { "$ref": "#/definitions/nonNegative" },
+                    "carry": { "$ref": "#/definitions/share" },
+                    "perSec": { "$ref": "#/definitions/nonNegative" },
+                    "gravity": { "$ref": "#/definitions/nonNegative" },
+                    "additive": { "type": "boolean" },
+                    "fadeInSec": { "$ref": "#/definitions/nonNegative" },
+                    "spinRadS": { "$ref": "#/definitions/nonNegative" },
+                    "jitterM": { "$ref": "#/definitions/nonNegative" },
+                    "drag": { "$ref": "#/definitions/positive" }
+                  }
+                },
+                "fireSmoke": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["colour", "colour2", "alpha", "sizeM", "lifeSec", "riseMps", "upMps", "spreadMps", "carry", "perSec", "gravity", "additive", "fadeInSec", "spinRadS", "jitterM"],
+                  "properties": {
+                    "colour": { "$ref": "#/definitions/colour" },
+                    "colour2": { "$ref": "#/definitions/colour" },
+                    "alpha": { "$ref": "#/definitions/share" },
+                    "sizeM": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": { "$ref": "#/definitions/positive" }
+                    },
+                    "lifeSec": { "$ref": "#/definitions/positive" },
+                    "riseMps": { "$ref": "#/definitions/nonNegative" },
+                    "upMps": { "$ref": "#/definitions/nonNegative" },
+                    "spreadMps": { "$ref": "#/definitions/nonNegative" },
+                    "carry": { "$ref": "#/definitions/share" },
+                    "perSec": { "$ref": "#/definitions/nonNegative" },
+                    "gravity": { "$ref": "#/definitions/nonNegative" },
+                    "additive": { "type": "boolean" },
+                    "fadeInSec": { "$ref": "#/definitions/nonNegative" },
+                    "spinRadS": { "$ref": "#/definitions/nonNegative" },
+                    "jitterM": { "$ref": "#/definitions/nonNegative" },
+                    "drag": { "$ref": "#/definitions/positive" }
+                  }
+                },
+                "flame": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["colour", "colour2", "alpha", "sizeM", "lifeSec", "riseMps", "upMps", "spreadMps", "carry", "perSec", "gravity", "additive", "fadeInSec", "spinRadS", "jitterM"],
+                  "properties": {
+                    "colour": { "$ref": "#/definitions/colour" },
+                    "colour2": { "$ref": "#/definitions/colour" },
+                    "alpha": { "$ref": "#/definitions/share" },
+                    "sizeM": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": { "$ref": "#/definitions/positive" }
+                    },
+                    "lifeSec": { "$ref": "#/definitions/positive" },
+                    "riseMps": { "$ref": "#/definitions/nonNegative" },
+                    "upMps": { "$ref": "#/definitions/nonNegative" },
+                    "spreadMps": { "$ref": "#/definitions/nonNegative" },
+                    "carry": { "$ref": "#/definitions/share" },
+                    "perSec": { "$ref": "#/definitions/nonNegative" },
+                    "gravity": { "$ref": "#/definitions/nonNegative" },
+                    "additive": { "type": "boolean" },
+                    "fadeInSec": { "$ref": "#/definitions/nonNegative" },
+                    "spinRadS": { "$ref": "#/definitions/nonNegative" },
+                    "jitterM": { "$ref": "#/definitions/nonNegative" },
+                    "drag": { "$ref": "#/definitions/positive" }
+                  }
+                },
+                "dust": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["colour", "colour2", "alpha", "sizeM", "lifeSec", "riseMps", "upMps", "spreadMps", "carry", "perSec", "gravity", "additive", "fadeInSec", "spinRadS", "jitterM"],
+                  "properties": {
+                    "colour": { "$ref": "#/definitions/colour" },
+                    "colour2": { "$ref": "#/definitions/colour" },
+                    "alpha": { "$ref": "#/definitions/share" },
+                    "sizeM": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": { "$ref": "#/definitions/positive" }
+                    },
+                    "lifeSec": { "$ref": "#/definitions/positive" },
+                    "riseMps": { "$ref": "#/definitions/nonNegative" },
+                    "upMps": { "$ref": "#/definitions/nonNegative" },
+                    "spreadMps": { "$ref": "#/definitions/nonNegative" },
+                    "carry": { "$ref": "#/definitions/share" },
+                    "perSec": { "$ref": "#/definitions/nonNegative" },
+                    "gravity": { "$ref": "#/definitions/nonNegative" },
+                    "additive": { "type": "boolean" },
+                    "fadeInSec": { "$ref": "#/definitions/nonNegative" },
+                    "spinRadS": { "$ref": "#/definitions/nonNegative" },
+                    "jitterM": { "$ref": "#/definitions/nonNegative" },
+                    "drag": { "$ref": "#/definitions/positive" }
+                  }
+                },
+                "brakes": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["colour", "colour2", "alpha", "sizeM", "lifeSec", "riseMps", "upMps", "spreadMps", "carry", "perSec", "gravity", "additive", "fadeInSec", "spinRadS", "jitterM"],
+                  "properties": {
+                    "colour": { "$ref": "#/definitions/colour" },
+                    "colour2": { "$ref": "#/definitions/colour" },
+                    "alpha": { "$ref": "#/definitions/share" },
+                    "sizeM": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": { "$ref": "#/definitions/positive" }
+                    },
+                    "lifeSec": { "$ref": "#/definitions/positive" },
+                    "riseMps": { "$ref": "#/definitions/nonNegative" },
+                    "upMps": { "$ref": "#/definitions/nonNegative" },
+                    "spreadMps": { "$ref": "#/definitions/nonNegative" },
+                    "carry": { "$ref": "#/definitions/share" },
+                    "perSec": { "$ref": "#/definitions/nonNegative" },
+                    "gravity": { "$ref": "#/definitions/nonNegative" },
+                    "additive": { "type": "boolean" },
+                    "fadeInSec": { "$ref": "#/definitions/nonNegative" },
+                    "spinRadS": { "$ref": "#/definitions/nonNegative" },
+                    "jitterM": { "$ref": "#/definitions/nonNegative" },
+                    "drag": { "$ref": "#/definitions/positive" }
+                  }
+                },
+                "pebble": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["colour", "colour2", "alpha", "sizeM", "lifeSec", "riseMps", "upMps", "spreadMps", "carry", "perSec", "gravity", "additive", "fadeInSec", "spinRadS", "jitterM"],
+                  "properties": {
+                    "colour": { "$ref": "#/definitions/colour" },
+                    "colour2": { "$ref": "#/definitions/colour" },
+                    "alpha": { "$ref": "#/definitions/share" },
+                    "sizeM": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": { "$ref": "#/definitions/positive" }
+                    },
+                    "lifeSec": { "$ref": "#/definitions/positive" },
+                    "riseMps": { "$ref": "#/definitions/nonNegative" },
+                    "upMps": { "$ref": "#/definitions/nonNegative" },
+                    "spreadMps": { "$ref": "#/definitions/nonNegative" },
+                    "carry": { "$ref": "#/definitions/share" },
+                    "perSec": { "$ref": "#/definitions/nonNegative" },
+                    "gravity": { "$ref": "#/definitions/nonNegative" },
+                    "additive": { "type": "boolean" },
+                    "fadeInSec": { "$ref": "#/definitions/nonNegative" },
+                    "spinRadS": { "$ref": "#/definitions/nonNegative" },
+                    "jitterM": { "$ref": "#/definitions/nonNegative" },
+                    "drag": { "$ref": "#/definitions/positive" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "debris": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "source", "maxPieces", "scale", "material", "burst", "lying", "part"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "source": { "type": "string" },
+            "maxPieces": { "$ref": "#/definitions/byQuality" },
+            "scale": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["low", "medium", "high"],
+              "properties": {
+                "low": { "$ref": "#/definitions/share" },
+                "medium": { "$ref": "#/definitions/share" },
+                "high": { "$ref": "#/definitions/share" }
+              }
+            },
+            "material": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["carbon", "roughness", "metalness"],
+              "properties": {
+                "carbon": { "$ref": "#/definitions/colour" },
+                "roughness": { "$ref": "#/definitions/share" },
+                "metalness": { "$ref": "#/definitions/share" }
+              }
+            },
+            "burst": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["piecesMin", "piecesMax", "speedMps", "upMps", "spinRadS", "restitution", "friction", "gravityMps2", "slideDecelMps2", "maxBounces", "carry", "sizeM", "teamShare", "lingerSec", "fadeSec", "defaultKmh"],
+              "properties": {
+                "piecesMin": { "$ref": "#/definitions/nonNegative" },
+                "piecesMax": { "$ref": "#/definitions/nonNegative" },
+                "speedMps": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "$ref": "#/definitions/nonNegative" }
+                },
+                "upMps": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "$ref": "#/definitions/nonNegative" }
+                },
+                "spinRadS": { "$ref": "#/definitions/nonNegative" },
+                "restitution": { "$ref": "#/definitions/share" },
+                "friction": { "$ref": "#/definitions/share" },
+                "gravityMps2": { "$ref": "#/definitions/positive" },
+                "slideDecelMps2": { "$ref": "#/definitions/positive" },
+                "maxBounces": { "type": "integer", "minimum": 0, "maximum": 10 },
+                "carry": { "$ref": "#/definitions/share" },
+                "sizeM": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "$ref": "#/definitions/positive" }
+                },
+                "teamShare": { "$ref": "#/definitions/share" },
+                "lingerSec": { "$ref": "#/definitions/positive" },
+                "fadeSec": { "$ref": "#/definitions/positive" },
+                "defaultKmh": { "$ref": "#/definitions/positive" }
+              }
+            },
+            "lying": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["defaultPieces", "scatterM", "sizeM"],
+              "properties": {
+                "defaultPieces": { "$ref": "#/definitions/nonNegative" },
+                "scatterM": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "$ref": "#/definitions/nonNegative" }
+                },
+                "sizeM": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "$ref": "#/definitions/positive" }
+                }
+              }
+            },
+            "part": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["carry", "upMps", "spinRadS", "lingerSec", "restLiftM"],
+              "properties": {
+                "carry": { "$ref": "#/definitions/share" },
+                "upMps": { "$ref": "#/definitions/nonNegative" },
+                "spinRadS": { "$ref": "#/definitions/nonNegative" },
+                "lingerSec": { "$ref": "#/definitions/positive" },
+                "restLiftM": { "$ref": "#/definitions/nonNegative" }
+              }
+            }
+          }
+        },
+        "damage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "source", "frontWing", "suspension", "puncture"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "source": { "type": "string" },
+            "frontWing": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["tiltRollDeg", "tiltPitchDeg", "dropM"],
+              "properties": {
+                "tiltRollDeg": { "$ref": "#/definitions/nonNegative" },
+                "tiltPitchDeg": { "$ref": "#/definitions/nonNegative" },
+                "dropM": { "$ref": "#/definitions/nonNegative" }
+              }
+            },
+            "suspension": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["camberDeg", "dropM", "bodyRollDeg", "bodyPitchDeg"],
+              "properties": {
+                "camberDeg": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "$ref": "#/definitions/nonNegative" }
+                },
+                "dropM": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "$ref": "#/definitions/nonNegative" }
+                },
+                "bodyRollDeg": { "$ref": "#/definitions/nonNegative" },
+                "bodyPitchDeg": { "$ref": "#/definitions/nonNegative" }
+              }
+            },
+            "puncture": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["dropM", "squash", "rimSparksPerSec", "minSpeedKmh"],
+              "properties": {
+                "dropM": { "$ref": "#/definitions/nonNegative" },
+                "squash": { "$ref": "#/definitions/share" },
+                "rimSparksPerSec": { "$ref": "#/definitions/nonNegative" },
+                "minSpeedKmh": { "$ref": "#/definitions/nonNegative" }
+              }
+            }
+          }
+        },
+        "marshals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "source", "suit", "helmet", "perPost", "postBehindEdgeM", "roomM", "waveHz", "waveDeg", "flagSizeM", "flagColours", "pushers", "extinguisherM", "carGapM", "lingerSec", "maxFigures", "lodM"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "source": { "type": "string" },
+            "suit": { "$ref": "#/definitions/colour" },
+            "helmet": { "$ref": "#/definitions/colour" },
+            "perPost": { "type": "integer", "minimum": 1, "maximum": 4 },
+            "postBehindEdgeM": { "$ref": "#/definitions/nonNegative" },
+            "roomM": { "$ref": "#/definitions/positive" },
+            "waveHz": { "$ref": "#/definitions/positive" },
+            "waveDeg": { "$ref": "#/definitions/nonNegative" },
+            "flagSizeM": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "$ref": "#/definitions/positive" }
+            },
+            "flagColours": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["yellow", "double", "blue", "white"],
+              "properties": {
+                "yellow": { "$ref": "#/definitions/colour" },
+                "double": { "$ref": "#/definitions/colour" },
+                "blue": { "$ref": "#/definitions/colour" },
+                "white": { "$ref": "#/definitions/colour" }
+              }
+            },
+            "pushers": { "type": "integer", "minimum": 0, "maximum": 4 },
+            "extinguisherM": { "$ref": "#/definitions/nonNegative" },
+            "carGapM": { "$ref": "#/definitions/nonNegative" },
+            "lingerSec": { "$ref": "#/definitions/positive" },
+            "maxFigures": { "$ref": "#/definitions/byQuality" },
+            "lodM": { "$ref": "#/definitions/positive" }
+          }
+        },
+        "retired": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "rollSec", "rollM", "parkM", "hideAfterSec"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "rollSec": { "$ref": "#/definitions/positive" },
+            "rollM": { "$ref": "#/definitions/nonNegative" },
+            "parkM": { "$ref": "#/definitions/nonNegative" },
+            "hideAfterSec": { "$ref": "#/definitions/positive" }
           }
         },
         "strays": {

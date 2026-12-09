@@ -1285,6 +1285,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
               cameraBus={audio.cameraBus}
               // crowds (RF-3D-04): the GP's country (local drivers), the race log, the lights out and the last lap.
               crowd={{ country: current.race?.country ?? null, session: "race", events: visibleEvents, lightsOut: Boolean(introDone.current) || startNow.phase === "out", lastLap: displayLap >= current.laps }}
+              // INCIDENTS INC-5 §3.2: the engine's impact, partLost, debris and marshals events for the debris and marshals.
+              incidents={visibleEvents}
             />
           </React.Suspense>
         ) : (

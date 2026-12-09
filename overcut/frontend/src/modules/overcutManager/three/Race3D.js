@@ -119,12 +119,18 @@ import { cutExposure, createExposure, exposureMultiplier, sceneLuminanceFrom, st
 import { gradeFor } from "./post/grade";
 import { blurParams } from "./post/motionBlur";
 import { createSparkSystem, lockupOf } from "./fx/sparks";
+import { createSmokeSystem, emittersOf, smokeLightOf, windOf, SMOKE } from "./fx/smoke";
+import { createDebrisSystem } from "./fx/debris";
+import { damageLookOf } from "./fx/carDamage";
+import { createMarshals } from "./marshals/marshals";
+import { applyInjected, installInjectHook } from "./fx/incidentInject";
+import { offRoadMotion } from "./racingLine";
 import { hideStrays, own, roadTopOf } from "./fx/strays";
 import { carSprayOf, createSprayLayer, enableWorldWet, frameWeatherFor, isRaining, lensDrops, rainFogDensity, seedFor, sprayAheadOf, sprayIntensityOf, spraySeedOf, streakCountFor, streakPositions, wettableMaterialsOf, worldMaskFor } from "./rain";
 import { racingLine } from "./racingLine";
 import { poseAt } from "../engine/trackGeometry";
 import { roadRoomAt } from "../engine/trackData";
-import { drawnYawTarget } from "./drawnYaw";
+import { drawnYawTarget, engineYawOf } from "./drawnYaw";
 import { VIEW_STEER_RATE, viewSteerFallback } from "../engine/sim/steering";
 import { viewWheelAngle } from "./steeringRig";
 import driverFigure from "../data/balance/driver-figure.json";
@@ -249,10 +255,42 @@ const buildSafetyCar = () => {
 
 const SC_VIEW = broadcast.scView;
 
-export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights, sc, safetyCar, teams, onPick, labels, clock, sample, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, grandPrixId = null, round = null, crowd = null }) {
+/**
+ * INCIDENTS INC-5: a car's axles and half tracks in its own frame (+x forward from the middle of the wheelbase), for the
+ * smoke's wheel emitters and the rim sparks: a GLB's measured metrics, else the procedural spec.
+ */
+const carGeomOf = (object) => {
+  const spec = object.userData.spec || {};
+  const metrics = object.userData.asset?.metrics;
+  const front = Number.isFinite(spec.front) ? spec.front : 1.6;
+  const rear = Number.isFinite(spec.rear) ? spec.rear : -1.6;
+  const frontHalf = (metrics?.trackFrontM ?? spec.ft ?? 1.5) / 2;
+  const rearHalf = (metrics?.trackRearM ?? spec.rt ?? 1.45) / 2;
+  return { front, rear, frontHalf, rearHalf };
+};
+
+/**
+ * INCIDENTS INC-5 (`partLost`): a copy of the part a car lost, placed where the part is drawn now - the GLB's
+ * `front_wing` node or the procedural wing group (shared geometry and materials) - for three/fx/debris.js to drop.
+ */
+const partCopyOf = (state, id, part) => {
+  if (part !== "frontWing") return null;
+  const entry = state.carObjects.get(id);
+  if (!entry) return null;
+  const getter = entry.object.userData.frontWingNode;
+  const node = typeof getter === "function" ? getter() : getter;
+  if (!node) return null;
+  node.updateWorldMatrix(true, true);
+  const copy = node.clone(true);
+  node.matrixWorld.decompose(copy.position, copy.quaternion, copy.scale);
+  copy.visible = true;
+  return copy;
+};
+
+export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights, sc, safetyCar, teams, onPick, labels, clock, sample, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, grandPrixId = null, round = null, crowd = null, incidents = null }) {
   const mount = useRef(null);
   const props = useRef({});
-  props.current = { cars, focusId, mode, wet, lights, sc, safetyCar, onPick, clock, sample, year, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, crowd };
+  props.current = { cars, focusId, mode, wet, lights, sc, safetyCar, onPick, clock, sample, year, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, crowd, incidents };
   const world = useRef(null);
 
   // Renderer, sky, sun and camera: once.
@@ -300,6 +338,17 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     own(hemi, "light");
     const sparks = createSparkSystem({ quality: level });
     scene.add(sparks.object);
+    // INCIDENTS INC-5 §5: smoke and flame, debris and the track marshals, each with a fixed pool for the quality level.
+    const smoke = createSmokeSystem({ quality: level });
+    own(smoke.object, "fx");
+    scene.add(smoke.object);
+    const debris = createDebrisSystem({ quality: level });
+    own(debris.object, "fx");
+    scene.add(debris.object);
+    const marshals = createMarshals({ quality: level, renderer });
+    own(marshals.object, "marshals");
+    scene.add(marshals.object);
+    if (process.env.NODE_ENV !== "production" && typeof window !== "undefined") installInjectHook(window);
     // LOOK-C4 (VIEW-07): rain streaks in a box around the camera, as many as the rain rate asks for at this
     // quality (three/rain/fog.js), placed from the race seed and clock each frame.
     const streakCapacity = Math.max(1, LOOK.rain.streaks.count[level] ?? LOOK.rain.streaks.count.medium);
@@ -325,7 +374,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       lightRig: null, envKey: null, envTarget: null, envPending: false, envBaker: createEnvironmentBaker(renderer), flood: null, floodlit: false, shadowSetup,
       wetPaint: createWetPaint(), sunLit: null, pitLimitKmh: null,
       raining: false, assetScene: null, assetWet: null,
-      quality: level, qualityLevel: LOOK.quality.levels[level], sparks, exposure: createExposure(), post: null, dome: null, look: null, lookCtx: null,
+      quality: level, qualityLevel: LOOK.quality.levels[level], sparks, smoke, debris, marshals, smokeLight: new THREE.Color(1, 1, 1), exposure: createExposure(), post: null, dome: null, look: null, lookCtx: null,
       track: null, carObjects: new Map(), tags: new Map(), pitCrew: null, safetyCar: null, rig: [], camState: {},
       cam: { pos: new THREE.Vector3(0, 50, 0), look: new THREE.Vector3(), heading: 0 }, last: performance.now(),
     };
@@ -402,6 +451,9 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       sprayLayer.dispose();
       state.assetWet?.dispose();
       sparks.dispose();
+      smoke.dispose();
+      debris.dispose();
+      marshals.dispose();
       nightDome.dispose();
       state.envTarget?.dispose();
       state.envBaker.dispose();
@@ -455,6 +507,8 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     state.envKey = null;
     state.strayAt = null;
     state.sparks?.reset();
+    state.smoke?.reset();
+    state.debris?.reset();
     // The TV rig by zones (CAM-2): the circuit's camera-zones.json, or zones built from its geometry.
     state.rig = buildZoneRig(circuit);
     state.camState = {};
@@ -720,10 +774,13 @@ function step(state, props, dt) {
   if (tau !== null) state.lastTau = tau;
 
   // Poses: live from the clock where the view gave us one, otherwise as handed over; in a replay, from the buffer.
-  const items = cars.map((item) => {
+  const rawItems = cars.map((item) => {
     const raw = replayed ? replayPoseAt(replayBuffer, item.car.id, tau) || { ...item.pose, gone: true } : sample && tau !== null ? sample(item.car, tau) : item.pose;
-    return { ...item, pose: onRacingLine(circuit, raw) };
+    return { ...item, pose: raw };
   });
+  // Development only (INCIDENTS INC-5 QA): synthetic §3 poses and events (three/fx/incidentInject.js).
+  const injectedEvents = process.env.NODE_ENV !== "production" && !replayed ? applyInjected(rawItems, tau, circuit) : [];
+  const items = rawItems.map((item) => ({ ...item, pose: onRacingLine(circuit, item.pose) }));
 
   // Side by side: a car right behind another pulls out of its wake.
   const length = circuit.length;
@@ -764,10 +821,13 @@ function step(state, props, dt) {
       // start-procedure.md §1: towards the motion, but on the road never further than viewSafety.yaw.maxSlipDeg from the
       // road's heading (a car crawling sideways in the first-corner jam was drawn across the road, three/drawnYaw.js).
       const yawWanted = drawnYawTarget(pose, Math.atan2(z - entry.last.z, x - entry.last.x));
-      // Yaw follows the direction of travel, eased so sample joints never show.
-      const target = travelled > 0.05 ? unwrap(entry.yaw, yawWanted) : entry.yaw;
+      // Yaw follows the direction of travel, eased so sample joints never show. INCIDENTS INC-5: the engine's own yaw
+      // (a spin, a car stopped across the road) is followed even standing still, and much faster (raceClock already
+      // eases it between snapshots by the shortest arc).
+      const engineYaw = engineYawOf(pose);
+      const target = travelled > 0.05 || engineYaw ? unwrap(entry.yaw, yawWanted) : entry.yaw;
       const previousYaw = entry.yaw;
-      entry.yaw += (target - entry.yaw) * Math.min(1, smooth(14));
+      entry.yaw += (target - entry.yaw) * Math.min(1, smooth(engineYaw ? 40 : 14));
       const yawRate = (entry.yaw - previousYaw) / simDt;
       const accel = (speed - (entry.speed ?? speed)) / simDt;
       entry.speed = speed;
@@ -781,6 +841,13 @@ function step(state, props, dt) {
       // transfer by era, degrees; + nose down, roll to the outside), the side from the view's own turn.
       if (Number.isFinite(pose.pitch)) entry.pitch = THREE.MathUtils.clamp((-pose.pitch * Math.PI) / 180, -0.06, 0.04);
       if (Number.isFinite(pose.roll)) entry.roll = -Math.sign(entry.latAcc) * Math.min(0.09, (Math.abs(pose.roll) * Math.PI) / 180);
+      // A spinning car's own yaw rate is no cornering: no roll from it.
+      if (engineYaw) entry.roll = 0;
+      // INCIDENTS INC-5: a broken corner sags (three/fx/carDamage.js bodyRoll / bodyPitch).
+      if (entry.damageLook) {
+        entry.roll += entry.damageLook.bodyRoll;
+        entry.pitch += entry.damageLook.bodyPitch;
+      }
       object.rotation.z = entry.pitch;
       entry.spin += travelled;
       const curvature = speed > 1 ? yawRate / speed : 0;
@@ -815,12 +882,22 @@ function step(state, props, dt) {
       }
     }
     // In the pit lane, off the racing line the heights were sampled on, the grid says where the road is.
-    if (pose.inPit && state.field) ground = state.field.floorNear(x, z, ground) ?? ground;
+    // INCIDENTS INC-5 §5: off the asphalt (grass, gravel, run-off, a wall) the mesh's own ground where the car is.
+    const offRoad = offRoadMotion(pose) || pose.surface >= 2;
+    if ((pose.inPit || offRoad) && state.field) ground = state.field.floorNear(x, z, ground, offRoad ? 3 : undefined) ?? ground;
     object.position.set(x, ground, z);
+    // INCIDENTS INC-5 (RF-DEV-08): the engine's damage on the car, repainted only when it changes.
+    const damageKey = pose.damage ? `${pose.damage.frontWing}${pose.damage.rearWing}${(pose.damage.susp || []).join("")}${(pose.damage.puncture || []).map(Number).join("")}` : "";
+    if (damageKey !== (entry.damageKey || "")) {
+      entry.damageKey = damageKey;
+      entry.damageLook = damageKey ? damageLookOf(pose.damage, car.id) : null;
+      object.userData.setDamage?.(entry.damageLook || damageLookOf(null));
+    }
     // For the safety pass (CAM-3): the cars on the road, where they are drawn and which way the road takes them.
     // The boxes are the drawn ones (entry.yaw), and a sideways push keeps the car's centre inside the road's room
-    // (engine/trackData.js roadRoomAt: one wheel always on the track), start-procedure.md §1.
-    if (!pose.inPit && !pose.parked && !pose.garage && !pose.onGrid && Number.isFinite(pose.progress)) {
+    // (engine/trackData.js roadRoomAt: one wheel always on the track), start-procedure.md §1. A car the engine has out
+    // of control or off the road (INCIDENTS §3.1) is drawn where the engine has it, never pushed back onto the road.
+    if (!pose.inPit && !pose.parked && !pose.garage && !pose.onGrid && !offRoad && Number.isFinite(pose.progress)) {
       const centre = poseAt(circuit, pose.progress);
       const room = roadRoomAt(circuit, pose.progress);
       const lane = room ? { nx: -Math.sin(centre.heading), nz: Math.cos(centre.heading), axis: axisOffsetOf(centre, x, z), lo: room.lo, hi: room.hi } : null;
@@ -1516,13 +1593,27 @@ function step(state, props, dt) {
     state.sprayLayer.update(sprayCars, { t: tau ?? state.viewTime ?? 0, camera });
   }
 
-  // VIEW-18: sparks and lock-up smoke on the race clock, seeded by the race (three/fx/sparks.js).
+  // VIEW-18: sparks on the race clock, seeded by the race (three/fx/sparks.js); INCIDENTS INC-5: the smoke, the
+  // debris and the marshals (three/fx/smoke.js, debris.js, three/marshals/marshals.js), all on the same clock.
   if (state.sparks && tau !== null) {
+    const seedNow = seed ?? state.camState.seed ?? 0;
     const sparkCars = [];
+    const smokeCars = [];
     items.forEach((item) => {
       const entry = state.carObjects.get(item.car.id);
       if (!entry || item.pose.gone || item.pose.inPit || !entry.object.visible) return;
       const pos = entry.object.position;
+      const geom = carGeomOf(entry.object);
+      const c = Math.cos(entry.yaw);
+      const s = Math.sin(entry.yaw);
+      // The punctured wheels' contact points (rim sparks).
+      const rim = entry.damageLook && entry.damageLook.rimSparks.length
+        ? entry.damageLook.rimSparks.map((w) => {
+            const lx = w[0] === "f" ? geom.front : geom.rear;
+            const lz = (w[1] === "r" ? 1 : -1) * (w[0] === "f" ? geom.frontHalf : geom.rearHalf);
+            return { x: pos.x + c * lx - s * lz, y: pos.y, z: pos.z + s * lx + c * lz };
+          })
+        : null;
       sparkCars.push({
         key: item.car.id,
         x: pos.x,
@@ -1534,9 +1625,56 @@ function step(state, props, dt) {
         lonG: item.pose.lonG,
         rough: roadRoughness(state.heightAt, item.pose.progress, length),
         lockup: lockupOf(item.pose),
+        rim,
       });
+      const emitters = emittersOf(item.pose, entry.speed || 0);
+      // The car's velocity over the ground (its drawn motion), for what the puffs inherit.
+      const vx = entry.fxLast && simDt > 0 ? (pos.x - entry.fxLast.x) / simDt : 0;
+      const vz = entry.fxLast && simDt > 0 ? (pos.z - entry.fxLast.z) / simDt : 0;
+      entry.fxLast = { x: pos.x, z: pos.z };
+      smokeCars.push({ key: item.car.id, x: pos.x, y: pos.y, z: pos.z, yaw: entry.yaw, speedMps: entry.speed || 0, vx: Math.abs(vx) < 120 ? vx : 0, vz: Math.abs(vz) < 120 ? vz : 0, geom, emitters });
     });
-    state.sparks.update({ year, tau, seed: seed ?? state.camState.seed ?? 0, cars: sparkCars });
+    state.sparks.update({ year, tau, seed: seedNow, cars: sparkCars });
+    if (state.smoke) {
+      smokeLightOf({ hemi: state.hemi, key: state.sun, fill: state.fill }, undefined, state.smokeLight);
+      state.smoke.update({ tau, seed: seedNow, cars: smokeCars, light: state.smokeLight, wind: windOf(props.weather, seedNow), camera });
+    }
+    const incidentEvents = injectedEvents.length ? [...(props.incidents || []), ...injectedEvents] : props.incidents || [];
+    const carAt = (id) => {
+      const entry = state.carObjects.get(id);
+      const item = items.find((it) => it.car.id === id);
+      if (!entry || !item || item.pose.gone) return null;
+      const p = entry.object.position;
+      return { x: p.x, y: p.y, z: p.z, yaw: entry.yaw, colour: item.car.color, motion: item.pose.motion, retired: Boolean(item.pose.retired || item.pose.parked), fire: Boolean(item.pose.smoke && item.pose.smoke.kind === 4) };
+    };
+    const groundAt = (share, lat, gx, gz) => {
+      const y = state.surfaceAt ? state.surfaceAt(share, lat) : state.heightAt ? state.heightAt(share) : 0;
+      return state.field && Number.isFinite(gx) ? state.field.floorNear(gx, gz, y, 3) ?? y : y;
+    };
+    if (state.debris) {
+      state.debris.update({
+        tau,
+        seed: seedNow,
+        events: incidentEvents,
+        circuit,
+        poseAt: (share) => poseAt(circuit, share),
+        groundAt: (share, lat, gx, gz) => groundAt(share, lat, gx, gz),
+        carAt,
+        partOf: (id, part) => partCopyOf(state, id, part),
+        onImpact: (event, at) => {
+          const speed = (Number.isFinite(event.speedKmh) ? event.speedKmh : 100) / 3.6;
+          state.sparks.impact({ x: at.x, y: at.y, z: at.z, heading: at.heading, speedMps: speed, seed: seedFor("impact", seedNow, event.carId ?? "", event.t ?? event.at ?? 0) });
+          state.smoke?.burst({ tau, seed: seedNow, key: `${event.carId}|${event.t ?? event.at}`, x: at.x, y: at.y, z: at.z, kind: "dust", count: SMOKE.impact.dustPuffs });
+          state.smoke?.burst({ tau, seed: seedNow, key: `${event.carId}|${event.t ?? event.at}|t`, x: at.x, y: at.y, z: at.z, kind: "tyre", count: SMOKE.impact.tyrePuffs });
+        },
+      });
+    }
+    if (state.marshals) {
+      state.marshals.update({ tau, events: incidentEvents, circuit, poseAt: (share) => poseAt(circuit, share), roomAt: (share) => roadRoomAt(circuit, share), groundAt, carAt, camera });
+    }
+    if (process.env.NODE_ENV !== "production" && typeof window !== "undefined") {
+      window.__ocFx = { smoke: state.smoke?.stats, debris: state.debris?.stats, marshals: state.marshals?.stats, sparks: state.sparks?.stats };
+    }
   }
 
   // VIEW-10: nothing on air without an owner, nothing small floating over the road (three/fx/strays.js).

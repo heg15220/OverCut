@@ -1,16 +1,19 @@
 /**
- * Sparks from under the floor and lock-up smoke (VIEW-18, LOOK-C3; RF-3D-04, SRS §6, RNF-02, RNF-05, RNF-07).
+ * Sparks from under the floor, at impacts and from a rim on the asphalt (VIEW-18, LOOK-C3, INCIDENTS INC-5; RF-3D-04,
+ * SRS §6, RNF-02, RNF-05, RNF-07).
  *
  * F1M24-CHINA §2.8: in the daylight broadcast the floor's skids strike sparks at the end of the
  * straights, when the nose dives under hard braking, and over bumps; flashes of one to three frames.
  * Only in the eras whose cars carry metal skids under the floor (view-look.json fx.sparks.eras, pending
- * until each year's FIA technical regulations are read; never in 2013). Smoke only when the engine says a
- * car is paying a lock-up (pose.incident = "lockup" or lon = "LOCKUP"): the view never invents one.
+ * until each year's FIA technical regulations are read; never in 2013). INCIDENTS INC-5, in every era: a shower
+ * at an engine `impact` (`impact(...)`, fx.sparks.impactBursts × impactFrames) and from the rim of a punctured wheel
+ * running on the asphalt (`cars[].rim`, fx.damage.puncture). The lock-up smoke is three/fx/smoke.js now (billboard
+ * puffs; it reads `lockupOf`): the view never invents one.
  *
  * Deterministic (F1M24-CHINA §1.4 rule 7, RNF-05): whether a burst is struck is decided per tick of the
  * race clock (fx.sparks.tickSec) with a seeded hash of the race seed, the car and the tick, never with
  * Math.random or the wall clock. A burst then flashes for `flashFrames` drawn frames (what a broadcast
- * frame shows), its particles' directions seeded by the burst. Smoke puffs live in race time.
+ * frame shows), its particles' directions seeded by the burst.
  *
  * Everything tunable is in data/balance/view-look.json fx (RNF-07).
  */
@@ -20,7 +23,7 @@ import LOOK from "../../data/balance/view-look.json";
 import { hash01x2, mix32, seedFor } from "../rain/seeded";
 
 const SPARKS = LOOK.fx.sparks;
-const SMOKE = LOOK.fx.lockupSmoke;
+const RIM = LOOK.fx.damage.puncture;
 const KMH = 3.6;
 
 /** Whether the cars of `year` strike sparks from under the floor (fx.sparks.eras; outside every era: no). */
@@ -94,7 +97,6 @@ const levelOf = (quality, table) => table[quality] ?? table.medium;
  */
 export const createSparkSystem = ({ quality = "medium" } = {}) => {
   const maxBursts = levelOf(quality, SPARKS.maxBursts);
-  const maxPuffs = SMOKE.enabled ? levelOf(quality, SMOKE.maxPuffs) : 0;
   const group = new THREE.Group();
   group.name = "fx";
   group.userData.owner = "fx";
@@ -108,25 +110,32 @@ export const createSparkSystem = ({ quality = "medium" } = {}) => {
   sparkLines.frustumCulled = false;
   sparkLines.renderOrder = 3;
   group.add(sparkLines);
-  const puffs = new Float32Array(Math.max(1, maxPuffs) * 3);
-  const smokeGeometry = new THREE.BufferGeometry();
-  smokeGeometry.setAttribute("position", new THREE.BufferAttribute(puffs, 3));
-  smokeGeometry.setDrawRange(0, 0);
-  const smokeMaterial = new THREE.PointsMaterial({ color: SMOKE.colour, size: SMOKE.sizeM * 3, sizeAttenuation: true, transparent: true, opacity: SMOKE.opacity, depthWrite: false });
-  const smoke = new THREE.Points(smokeGeometry, smokeMaterial);
-  smoke.frustumCulled = false;
-  smoke.renderOrder = 2;
-  group.add(smoke);
 
   let bursts = [];
-  let puffList = [];
   let lastTau = null;
-  const stats = { bursts: 0, puffs: 0 };
+  const stats = { bursts: 0, impacts: 0, rims: 0 };
 
   const reset = () => {
     bursts = [];
-    puffList = [];
     lastTau = null;
+  };
+
+  const push = (burst) => {
+    if (maxBursts <= 0) return;
+    if (bursts.length >= maxBursts) bursts.shift();
+    bursts.push(burst);
+  };
+
+  /**
+   * INCIDENTS INC-5: a shower at an impact (any era): `count` bursts at the car's speed round its heading, seeded by
+   * the event, lasting fx.sparks.impactFrames drawn frames.
+   */
+  const impact = ({ x, y, z, heading = 0, speedMps = 20, seed = 0, count = SPARKS.impactBursts }) => {
+    if (!Number.isFinite(x)) return;
+    for (let k = 0; k < count; k += 1) {
+      push({ x, y: y + 0.15, z, heading: heading + (k - count / 2) * 0.4, speed: speedMps, framesLeft: SPARKS.impactFrames, frames: SPARKS.impactFrames, here: true, particles: burstParticles(seed, k, speedMps) });
+    }
+    stats.impacts += 1;
   };
 
   const update = ({ year, tau, seed = 0, cars = [] } = {}) => {
@@ -140,34 +149,36 @@ export const createSparkSystem = ({ quality = "medium" } = {}) => {
       const carSeed = seedFor("sparks", seed, car.key);
       if (sparking && sparkTrigger(car)) {
         burstTicks({ seed: carSeed, fromTau: from, toTau: tau, limit: 2 }).forEach((tick) => {
-          if (bursts.length >= maxBursts) bursts.shift();
-          bursts.push({ x: car.x, y: car.y, z: car.z, heading: car.heading, speed: car.speedMps, framesLeft: SPARKS.flashFrames || 1, particles: burstParticles(carSeed, tick, car.speedMps) });
+          push({ x: car.x, y: car.y, z: car.z, heading: car.heading, speed: car.speedMps, framesLeft: SPARKS.flashFrames || 1, frames: SPARKS.flashFrames || 1, particles: burstParticles(carSeed, tick, car.speedMps) });
           stats.bursts += 1;
         });
       }
-      if (maxPuffs > 0 && car.lockup) {
-        burstTicks({ seed: seedFor("smoke", seed, car.key), fromTau: from, toTau: tau, rate: SMOKE.puffsPerSec, tickSec: 1 / Math.max(1, SMOKE.puffsPerSec), limit: 4 }).forEach((tick) => {
-          if (puffList.length >= maxPuffs) puffList.shift();
-          const jitter = hash01x2(seedFor("smoke", seed, car.key), tick, 1) - 0.5;
-          puffList.push({ x: car.x - Math.sin(car.heading) * jitter, y: car.y + 0.25, z: car.z + Math.cos(car.heading) * jitter, born: tick / Math.max(1, SMOKE.puffsPerSec) });
-          stats.puffs += 1;
+      // INCIDENTS INC-5: the rim of a punctured wheel on the asphalt, in any era (fx.damage.puncture).
+      if (car.rim && car.rim.length && Number.isFinite(car.speedMps) && car.speedMps * KMH >= RIM.minSpeedKmh) {
+        const rimSeed = seedFor("rim", seed, car.key);
+        burstTicks({ seed: rimSeed, fromTau: from, toTau: tau, rate: RIM.rimSparksPerSec, limit: 2 }).forEach((tick) => {
+          const at = car.rim[tick % car.rim.length];
+          push({ x: at.x, y: at.y - 0.05, z: at.z, heading: car.heading, speed: car.speedMps, framesLeft: SPARKS.flashFrames || 1, frames: SPARKS.flashFrames || 1, here: true, particles: burstParticles(rimSeed, tick, car.speedMps) });
+          stats.rims += 1;
         });
       }
     });
-    // Sparks: one flash of flashFrames drawn frames each.
+    // Sparks: one flash of `frames` drawn frames each.
     let n = 0;
     const dtFrame = 1 / SPARKS.nominalFps;
     bursts.forEach((burst) => {
-      const age = ((SPARKS.flashFrames || 1) - burst.framesLeft) * dtFrame;
+      const age = ((burst.frames || SPARKS.flashFrames || 1) - burst.framesLeft) * dtFrame;
       const fx = Math.cos(burst.heading);
       const fz = Math.sin(burst.heading);
+      // Floor sparks leave from the plank ahead of the rear axle; an impact's and a rim's from where they happen.
+      const ahead = burst.here ? 0 : SPARKS.spawnAheadM;
       burst.particles.forEach((p) => {
         // World velocity: the car's (× carry) plus the spread, relative to the ground.
         const vx = fx * (burst.speed - p.back) - fz * p.side;
         const vz = fz * (burst.speed - p.back) + fx * p.side;
         const vy = p.up;
-        const sx = burst.x + fx * SPARKS.spawnAheadM + vx * age;
-        const sz = burst.z + fz * SPARKS.spawnAheadM + vz * age;
+        const sx = burst.x + fx * ahead + vx * age;
+        const sz = burst.z + fz * ahead + vz * age;
         const sy = burst.y + 0.05 + vy * age - 0.5 * SPARKS.gravityMps2 * age * age;
         const o = n * 6;
         segments[o] = sx;
@@ -184,25 +195,12 @@ export const createSparkSystem = ({ quality = "medium" } = {}) => {
     sparkGeometry.setDrawRange(0, n * 2);
     sparkGeometry.attributes.position.needsUpdate = n > 0;
     sparkLines.visible = n > 0;
-    // Smoke: puffs that rise and fade in race time.
-    puffList = puffList.filter((puff) => tau - puff.born < SMOKE.lifeSec);
-    puffList.forEach((puff, k) => {
-      const age = Math.max(0, tau - puff.born);
-      puffs[k * 3] = puff.x;
-      puffs[k * 3 + 1] = puff.y + SMOKE.riseMps * age;
-      puffs[k * 3 + 2] = puff.z;
-    });
-    smokeGeometry.setDrawRange(0, puffList.length);
-    smokeGeometry.attributes.position.needsUpdate = puffList.length > 0;
-    smoke.visible = puffList.length > 0;
   };
 
   const dispose = () => {
     sparkGeometry.dispose();
     sparkMaterial.dispose();
-    smokeGeometry.dispose();
-    smokeMaterial.dispose();
   };
 
-  return { object: group, update, reset, dispose, stats, get active() { return { bursts: bursts.length, puffs: puffList.length }; } };
+  return { object: group, update, impact, reset, dispose, stats, get active() { return { bursts: bursts.length }; } };
 };

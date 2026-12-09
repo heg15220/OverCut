@@ -21,6 +21,23 @@
 import { distanceAtTimeShare, pitLaneAlong, pitPoseAt, pitPoseAtMetres, poseAt, timeShareAtDistance } from "../engine/trackGeometry";
 import { gridSlotOf, positionAt } from "../engine/trackData";
 import { pitBoxMetresOf, pitLaneSideOffset, pitViewPoseAt, stopsThisPass } from "../three/pitLanePose";
+import LOOK from "../data/balance/view-look.json";
+
+/** INCIDENTS INC-5 §5: how a retired car leaves the racing line when the engine does not place it (view-look.json fx.retired). */
+const RETIRED = LOOK.fx.retired;
+
+/**
+ * INCIDENTS INC-5 §5 (RF-3D-04): a retired car with no engine pose of its own (the quick replay, an older trail) rolls
+ * to the side of the road and stops instead of jumping there: `since` seconds after it stopped racing, the share
+ * 0..1 of the roll (ease-out), the metres it rolled on along the road and its offset towards the side (from `fromLat`
+ * to fx.retired.parkM on the side it was nearer, the right by default). Pure.
+ */
+export const retiredRollOf = (since, fromLat = 0, cfg = RETIRED) => {
+  const u = Math.max(0, Math.min(1, since / Math.max(0.1, cfg.rollSec)));
+  const ease = 1 - (1 - u) * (1 - u);
+  const side = fromLat < 0 ? -1 : 1;
+  return { share: u, alongM: cfg.rollM * ease, lateral: fromLat + (side * cfg.parkM - fromLat) * ease, gone: since > cfg.hideAfterSec };
+};
 
 /**
  * A car's grid slot (RF-SIM-10, RF-3D-03): the engine's (engine/trackData.js gridSlotOf - the boxes painted
@@ -115,9 +132,12 @@ export const carAt = (car, tau, circuit, lapRef = 90) => {
   if (tau >= entry.end) {
     if (car.garage) return inGarage();
     if (entry.retired) {
-      const d = fromGrid(distanceAtTimeShare(circuit, entry.share));
-      const parked = lateral(poseAt(circuit, d), 10);
-      return { ...parked, progress: laps + d, laps, parked: true, gone: tau - entry.end > lapRef * 1.2 };
+      // INCIDENTS INC-5: it rolls to the side and stops there (no jump), hidden fx.retired.hideAfterSec later.
+      const d0 = fromGrid(distanceAtTimeShare(circuit, entry.share));
+      const roll = retiredRollOf(tau - entry.end, 0);
+      const d = d0 + roll.alongM / circuit.length;
+      const parked = lateral(poseAt(circuit, frac(d)), roll.lateral);
+      return { ...parked, progress: laps + d, laps, parked: true, retiredRoll: roll.share, gone: roll.gone };
     }
     if (car.status === "finished" && index === history.length - 1) {
       // The slow-down lap after the flag.
@@ -508,9 +528,16 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
   if (!around || around.b.clock <= 0 || tau <= 0) return carAt({ ...car, history: [] }, -1, circuit, lapRef);
   const { a, b, f } = around;
   const done = history.filter((entry) => !entry.retired && entry.end <= tau).length;
-  if (last && last.retired && last.end <= tau) {
-    const parked = lateral(poseAt(circuit, frac(b.p[index])), 10);
-    return { ...parked, progress: b.p[index], laps: done, parked: true, gone: tau - last.end > lapRef * 1.2 };
+  const retiredNow = Boolean(last && last.retired && last.end <= tau);
+  // INCIDENTS §3: with the contract in the trail the engine places the retired car itself (LIMP, then PARKED where it
+  // can stand, or CRASHED where it stopped), so it is drawn from the snapshots like any other; without it, it rolls to
+  // the side and stops (retiredRollOf) instead of jumping 10 m (INC-5).
+  const contract = hasIncidentContract(a, b, index);
+  if (retiredNow && !contract) {
+    const roll = retiredRollOf(tau - last.end, b.l ? b.l[index] || 0 : 0);
+    const progressNow = b.p[index] + roll.alongM / circuit.length;
+    const parked = lateral(poseAt(circuit, frac(progressNow)), roll.lateral);
+    return { ...parked, progress: progressNow, laps: done, parked: true, retiredRoll: roll.share, gone: roll.gone };
   }
   if (car.status === "finished" && last && !last.retired && last.end <= tau && done >= history.length) {
     const d = Math.min(0.55, (tau - last.end) / (lapRef * 1.8));
@@ -569,7 +596,77 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
   // HP-4 capa 2: a car called in is already on the pit side of the road in the engine (lateral.js lane PIT, its `l`
   // in the trail), so the view draws it where the engine has it - no approach of its own any more.
   if (across) sim.laneS = null;
-  return { ...lateral(poseAt(circuit, d), lat), progress, laps: done, lateral: lat, duel: b.duel[index], ...sim };
+  // INCIDENTS §3.1 (INC-5): motion, yaw, surface, smoke, damage and limp from the trail; the road's own heading so the
+  // view adds the engine's yaw to it (three/drawnYaw.js); a retired car past fx.retired.hideAfterSec is gone.
+  Object.assign(sim, incidentAt(a, b, f, index, near));
+  const centre = poseAt(circuit, d);
+  if (retiredNow) {
+    sim.retired = true;
+    if (tau - last.end > RETIRED.hideAfterSec) sim.gone = true;
+  }
+  return { ...lateral(centre, lat), roadHeading: centre.heading, progress, laps: done, lateral: lat, duel: b.duel[index], ...sim };
+};
+
+/** The engine's motion states (INCIDENTS §3.1 `motion`). */
+export const MOTION = { NORMAL: 0, SLIDE: 1, OFF: 2, STOPPED: 3, CRASHED: 4, LIMP: 5, PARKED: 6 };
+
+/** Whether the two snapshots carry the INCIDENTS §3 contract for the car (the trail's `mo`). */
+export const hasIncidentContract = (a, b, index) => Boolean((a.mo && Number.isFinite(a.mo[index])) || (b.mo && Number.isFinite(b.mo[index])));
+
+/**
+ * The packed damage of the trail (INCIDENTS §3.1 `dm`), least significant bits first in the order of the contract:
+ * frontWing (2 bits), rearWing (2), floor (2), susp fl, fr, rl, rr (2 each), puncture fl, fr, rl, rr (1 each). An
+ * object (the snapshot's own `damage`) passes through; null for none. Pure.
+ */
+export const unpackDamage = (packed) => {
+  if (packed && typeof packed === "object") return packed;
+  if (!Number.isFinite(packed) || packed <= 0) return null;
+  const bits = (shift, width) => Math.floor(packed / 2 ** shift) % 2 ** width;
+  return {
+    frontWing: bits(0, 2),
+    rearWing: bits(2, 2),
+    floor: bits(4, 2),
+    susp: [bits(6, 2), bits(8, 2), bits(10, 2), bits(12, 2)],
+    puncture: [bits(14, 1), bits(15, 1), bits(16, 1), bits(17, 1)].map(Boolean),
+  };
+};
+
+/** The inverse of unpackDamage (tests, the development injection). */
+export const packDamage = (damage) => {
+  if (!damage) return 0;
+  const lv = (v, max) => Math.max(0, Math.min(max, Math.round(v || 0)));
+  const susp = damage.susp || [];
+  const punc = damage.puncture || [];
+  let out = lv(damage.frontWing, 3) + lv(damage.rearWing, 3) * 4 + lv(damage.floor, 2) * 16;
+  for (let k = 0; k < 4; k += 1) out += lv(susp[k], 2) * 2 ** (6 + 2 * k);
+  for (let k = 0; k < 4; k += 1) out += (punc[k] ? 1 : 0) * 2 ** (14 + k);
+  return out;
+};
+
+/**
+ * INCIDENTS §3.1 (INC-5; RF-3D-04, RF-SIM-09): the incident fields of the worker trail between two snapshots, as pose
+ * fields - `motion` (the nearer snapshot's), `yaw` (rad, trail centi-rad, eased by the shortest arc: a spin at 200 °/s
+ * turns 50° per 0,25 s snapshot), `surface`, `smoke` {kind, rate} (rate from `skr`: the contract's `sr` is already the
+ * trail's road-wheel steer, raceClock.js steerAt; a kind without a rate reads as null and the view uses its default),
+ * `damage` (unpackDamage of `dm`) and `limp` (0..1; a value over 1 is read as a percentage). Empty for trails without
+ * the contract. Pure.
+ */
+export const incidentAt = (a, b, f, index, near) => {
+  const mo = near.mo && Number.isFinite(near.mo[index]) ? near.mo[index] : a.mo && Number.isFinite(a.mo[index]) ? a.mo[index] : b.mo && Number.isFinite(b.mo[index]) ? b.mo[index] : null;
+  if (mo === null) return {};
+  const out = { motion: mo };
+  const ya = a.yw && Number.isFinite(a.yw[index]) ? a.yw[index] / 100 : null;
+  const yb = b.yw && Number.isFinite(b.yw[index]) ? b.yw[index] / 100 : null;
+  if (ya !== null && yb !== null) out.yaw = ya + Math.atan2(Math.sin(yb - ya), Math.cos(yb - ya)) * f;
+  else if (ya !== null || yb !== null) out.yaw = f < 0.5 ? ya ?? yb : yb ?? ya;
+  else out.yaw = 0;
+  if (near.sf && Number.isFinite(near.sf[index])) out.surface = near.sf[index];
+  const kind = near.sk && Number.isFinite(near.sk[index]) ? near.sk[index] : 0;
+  const rate = near.skr && Number.isFinite(near.skr[index]) ? near.skr[index] : null;
+  out.smoke = kind ? { kind, rate } : null;
+  out.damage = unpackDamage(near.dm ? near.dm[index] : null);
+  if (near.lp && Number.isFinite(near.lp[index])) out.limp = near.lp[index] > 1 ? near.lp[index] / 100 : near.lp[index];
+  return out;
 };
 
 /**

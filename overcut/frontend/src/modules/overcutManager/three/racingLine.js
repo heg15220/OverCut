@@ -19,6 +19,9 @@ import { lineAt, lineGeometryFor } from "../engine/trackData";
 /** Lateral offset (metres, positive to the right of travel) for every centreline sample, its angle, and the road's half widths (the engine's, engine/trackData.js lineGeometryFor). */
 export const racingLine = (circuit) => lineGeometryFor(circuit);
 
+/** Whether the engine's motion lets the car leave the asphalt (INCIDENTS §3.1: everything but NORMAL 0 and LIMP 5). */
+export const offRoadMotion = (pose) => Boolean(pose) && Number.isFinite(pose.motion) && pose.motion !== 0 && pose.motion !== 5;
+
 /**
  * Move a centreline pose onto the racing line. Poses in the pit lane, on the
  * grid, parked or in a garage are left where they are. `pose.lateral` (the step race's sideways
@@ -26,7 +29,10 @@ export const racingLine = (circuit) => lineGeometryFor(circuit);
  */
 export const onRacingLine = (circuit, pose) => {
   if (pose.inPit || pose.onGrid || pose.parked || pose.garage || pose.progress === undefined) return pose;
-  const { offset, angle } = lineAt(circuit, pose.progress, pose.lateral ?? 0);
+  const { offset: clamped, angle, line } = lineAt(circuit, pose.progress, pose.lateral ?? 0);
+  // INCIDENTS INC-5 §5: a car the engine has off the asphalt (sliding, off, stopped, crashed or parked; §3.1 motion
+  // 1-4, 6) is drawn where it is - the line without the clamp - so it reaches the grass, the gravel and the wall.
+  const offset = offRoadMotion(pose) ? line : clamped;
   return {
     ...pose,
     x: pose.x - Math.sin(pose.heading) * offset,

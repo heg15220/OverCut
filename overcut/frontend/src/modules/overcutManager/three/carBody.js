@@ -396,9 +396,12 @@ const frontWing = (spec, p) => {
     const outline = fw.curl
       ? [[x1, yb + 0.02], [x1 - 0.06, yb], [x0, yb], [x0 - 0.02, yb + height * 0.8], [x0 + 0.08, yb + height], [x1 - 0.12, yb + height * 0.6]]
       : [[x1, yb], [x0, yb], [x0, yb + height * 0.82], [x0 + 0.06, yb + height], [x1 - len * 0.35, yb + height], [x1, yb + height * 0.45]];
-    p.carbon.push(plate(outline, 0.012, side * half, fw.sweep ? side * 0.1 : 0));
+    // INCIDENTS INC-5: each endplate in its own bucket when the caller keeps them apart (a light front-wing damage
+    // takes one off), else with the wing's carbon.
+    const plates = p.plates ? p.plates[side] : p.carbon;
+    plates.push(plate(outline, 0.012, side * half, fw.sweep ? side * 0.1 : 0));
     // A footplate turning out under the endplate, and (2009-18) cascade winglets inboard of it.
-    p.carbon.push(box([len * 0.8, 0.008, 0.06], [x0 + len * 0.45, yb + 0.004, side * (half + 0.03)]));
+    plates.push(box([len * 0.8, 0.008, 0.06], [x0 + len * 0.45, yb + 0.004, side * (half + 0.03)]));
     if (fw.cascade) {
       const cascade = wingSpan({ z0: side * (half - 0.25), z1: side * (half - 0.05), steps: 4, thickness: 0.1, camber: 0.08, at: () => ({ x: x0 + len * 0.7, y: yb + height * 0.75, chord: 0.12, angle: 0.35 }) });
       p.carbon.push(cascade);
@@ -408,7 +411,9 @@ const frontWing = (spec, p) => {
   // Pylons to a raised nose.
   if (fw.pylons) {
     const nose = tubHalf(spec, fw.x - 0.25);
-    both((side) => p.carbon.push(plate([[fw.x - 0.08, fw.y + 0.02], [fw.x - 0.42, fw.y + 0.02], [fw.x - 0.36, nose.yb + 0.03], [fw.x - 0.16, nose.yb + 0.03]], 0.012, side * 0.075)));
+    // The pylons stay on the nose when the wing goes (the caller's body bucket, if it keeps the wing apart).
+    const body = p.body || p;
+    both((side) => body.carbon.push(plate([[fw.x - 0.08, fw.y + 0.02], [fw.x - 0.42, fw.y + 0.02], [fw.x - 0.36, nose.yb + 0.03], [fw.x - 0.16, nose.yb + 0.03]], 0.012, side * 0.075)));
   }
 };
 
@@ -641,7 +646,14 @@ export const bodyGeometry = (spec) => {
     both((side) => p.trim.push(wingSpan({ z0: side * 0.12, z1: side * (f.span / 2), steps: 4, at: () => ({ x: f.x + f.chord / 2, y: f.y, chord: f.chord, angle: 0.15 }) })));
   }
 
-  if (spec.fw) frontWing(spec, p);
+  // INCIDENTS INC-5 (RF-DEV-08, RF-3D-02): the front wing in its own buckets (mainplane and flaps, each endplate), so
+  // the procedural car shows the same damage as a GLB with its `front_wing` node (three/fx/carDamage.js).
+  const wing = { trim: [], carbon: [] };
+  Object.defineProperty(wing, "flaps", { value: flaps, enumerable: false });
+  Object.defineProperty(wing, "flapRow", { value: p.flapRow, enumerable: false });
+  Object.defineProperty(wing, "plates", { value: { [-1]: [], 1: [] }, enumerable: false });
+  Object.defineProperty(wing, "body", { value: p, enumerable: false });
+  if (spec.fw) frontWing(spec, wing);
   if (spec.rw) rearWing(spec, p);
 
   // Under the car: skirts of the wing cars, flat and stepped floors, the 2022 venturi floor.
@@ -835,6 +847,11 @@ export const bodyGeometry = (spec) => {
   // [{ part: "rear" | "front", material, geometry (about its hinge), hinge: [x, y], maxAngle (rad) }]
   out.flaps = flaps;
   out.steering = p.steering;
+  // INCIDENTS INC-5: { trim, carbon, plateL, plateR, pivot: [x, y] (the middle of its trailing edge, where it meets the
+  // nose) } or null for a car without a front wing.
+  out.frontWing = spec.fw
+    ? { trim: merge(wing.trim), carbon: merge(wing.carbon), plateL: merge(wing.plates[-1]), plateR: merge(wing.plates[1]), pivot: [spec.fw.x - spec.fw.chord, spec.fw.y] }
+    : null;
   return out;
 };
 

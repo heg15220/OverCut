@@ -19,6 +19,8 @@
  *     --viewport <WxH>     default 1920x1080 (repeatable: --viewport 1366x768)
  *     --steps <json>       extra steps after the scenario's: [{"click": "regex"} | {"eval": "js expression"} | {"waitText": "regex", "timeout": ms} | {"fill": "regex", "value": "text"}
  *                          | {"wait": ms} | {"key": "Escape"} | {"shot": "name"}]
+ *     --out <folder>       captures into this folder (relative to the repo) instead of validation/hud-pit/<package>
+ *     --jpg                JPEG captures (quality 82) instead of PNG
  *     --browser <path>     Chromium executable
  *     --headed             show the window
  *     --timeout <ms>       per step (default 20000)
@@ -53,9 +55,12 @@ const TEAM = opt("team", "Ferrari");
 const CAMERA = Number(opt("camera", "0")) || 0;
 const SCENARIO = opt("scenario", "onboard");
 const VIEWPORTS = (opts("viewport").length ? opts("viewport") : ["1920x1080"]).map((text) => text.split("x").map(Number));
-const EXTRA = opt("steps") ? JSON.parse(opt("steps")) : [];
+// --steps-file <path>: the extra steps from a JSON file (long eval expressions, INCIDENTS INC-5).
+const EXTRA = opt("steps-file") ? JSON.parse(fs.readFileSync(opt("steps-file"), "utf8")) : opt("steps") ? JSON.parse(opt("steps")) : [];
 const TIMEOUT = Number(opt("timeout", "20000"));
-const OUT = path.join(ROOT, "docs/manager/validation/hud-pit", PACKAGE);
+// INCIDENTS INC-5: --out <folder relative to the repo> (e.g. docs/manager/validation/incidents) and --jpg (JPEG captures).
+const OUT = opt("out") ? path.join(ROOT, opt("out")) : path.join(ROOT, "docs/manager/validation/hud-pit", PACKAGE);
+const JPG = flag("jpg");
 
 const SCENARIOS = ["onboard", "pit-stop", "pit-entry", "session", "setup"];
 if (!SCENARIOS.includes(SCENARIO)) {
@@ -147,8 +152,8 @@ const run = async () => {
       let n = 0;
       const shot = async (name) => {
         n += 1;
-        const file = path.join(OUT, `${tag}-${String(n).padStart(2, "0")}-${name}.png`);
-        await page.screenshot({ path: file });
+        const file = path.join(OUT, `${tag}-${String(n).padStart(2, "0")}-${name}.${JPG ? "jpg" : "png"}`);
+        await page.screenshot(JPG ? { path: file, type: "jpeg", quality: 82 } : { path: file });
         console.log("shot", path.relative(ROOT, file));
       };
       await page.goto(URL, { waitUntil: "domcontentloaded", timeout: TIMEOUT * 3 });
