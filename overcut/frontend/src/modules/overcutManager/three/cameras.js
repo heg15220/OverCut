@@ -1044,8 +1044,10 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
   } else if (real) {
     state.tick = (state.tick || 0) + 1;
     state.skip = state.skip || new Set();
+    // A lost camera stays out until the car has driven past its stretch (2026-12-08: one of the next
+    // zone, lost before the car reached its stretch, was dropped from the list at once and cut back to).
     state.skip.forEach((cam) => {
-      if (!inSpan(share, cam.from, cam.to)) state.skip.delete(cam);
+      if (!inSpan(share, cam.from, cam.to) && wrap(share - cam.to) < 0.5) state.skip.delete(cam);
     });
     const kept = state.tvCam;
     if (kept && !state.skip.has(kept)) {
