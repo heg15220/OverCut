@@ -134,3 +134,23 @@ Cambios (`broadcast.json zonesPolicy.fit`, `pacing.hiddenHoldSec`, `fastForward.
 
 Medición: sonda de desarrollo `window.__ocTvProbe` en `Race3D` (cada 20 fotogramas de TV, longitud del coche en
 píxeles y un rayo de la cámara al coche contra la malla del circuito, valla incluida). Ver §8.
+
+## 8. Medición (2026-12-09)
+
+En la app (`hudPit.mjs --scenario onboard --year 2013 --team "Red Bull"`, Albert Park 2013, 90 s reales desde que
+empieza la carrera en directo, velocidad por defecto ×4, sonda cada 20 fotogramas de TV; «antes» = cámaras, guion y
+`broadcast.json` de 41368a6f con la misma sonda; capturas en `validation/hud-pit/tv-measure-before/` y `-after/`):
+
+| | fotogramas medidos | tapados por la malla | coche < 24 px | plano trasero tras el apagado |
+| --- | --- | --- | --- | --- |
+| Antes | 222 | 86 (38,7 %) | 0 | sí (`startHigh`) |
+| Después | 152 | 42 (27,6 %) | 22 | no |
+
+En la pasada de «después» salió el coche de seguridad: 22 de los fotogramas malos son de su guion (`script:sc:chase`
+y `script:sc:heli`), que este cambio no toca. Casi todo lo demás que queda tapado es avance rápido (`:ff`, sobre todo
+`highWide`). Además, una cámara de la zona siguiente perdida antes de que el coche llegase a su tramo salía de la lista
+de descartadas al instante y se volvía a ella: ahora sigue descartada hasta que el coche pasa su tramo.
+
+Abierto: los planos generales en avance rápido siguen perdiendo al coche (≈ 1 de cada 4 fotogramas); el guion del
+coche de seguridad tiene encuadres tapados y diminutos; el «después» tiene planos más pequeños (las alturas
+extra de `fit.rise`).
