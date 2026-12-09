@@ -25,6 +25,7 @@
  *     --out <dir>          folder for the captures, relative to the repo (default docs/manager/validation/hud-pit/<package>)
  *     --prefix <text>      put before every file name (HUD-R: "before-" / "after-")
  *     --jpg                save JPEG (quality 82) instead of PNG
+ *     --steps-file <path>  the --steps JSON read from a file (long scripts, e.g. the HUD-R incident states)
  *
  * Every phase saves `<scenario>-<viewport>-<nn>-<phase>.png`; a step that cannot be done saves `…-failed.png` and the
  * script exits 1 with the step's label (the screenshots so far stay). The flow follows the app's own labels (ES or EN).
@@ -56,7 +57,7 @@ const TEAM = opt("team", "Ferrari");
 const CAMERA = Number(opt("camera", "0")) || 0;
 const SCENARIO = opt("scenario", "onboard");
 const VIEWPORTS = (opts("viewport").length ? opts("viewport") : ["1920x1080"]).map((text) => text.split("x").map(Number));
-const EXTRA = opt("steps") ? JSON.parse(opt("steps")) : [];
+const EXTRA = opt("steps-file") ? JSON.parse(fs.readFileSync(opt("steps-file"), "utf8")) : opt("steps") ? JSON.parse(opt("steps")) : [];
 const TIMEOUT = Number(opt("timeout", "20000"));
 const OUT = opt("out") ? path.resolve(ROOT, opt("out")) : path.join(ROOT, "docs/manager/validation/hud-pit", PACKAGE);
 const PREFIX = opt("prefix", "");

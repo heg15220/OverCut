@@ -751,7 +751,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       return { ...event, at: duel.t ?? duel.at ?? 0 };
     })
     .filter(Boolean);
-  const feed = [...visibleEvents, ...held].filter((event) => worthTelling(event, byId, positions));
+  // The commentary tells the engine's events only (an injected preview event has none of their figures).
+  const feed = [...visibleEvents.filter((event) => !event.preview), ...held].filter((event) => worthTelling(event, byId, positions));
   // A step race: in race-time order (events and duels come from two logs).
   if (source.steps) feed.sort((a, b) => (a.at ?? 0) - (b.at ?? 0));
   const recent = feed.slice(-16).reverse();

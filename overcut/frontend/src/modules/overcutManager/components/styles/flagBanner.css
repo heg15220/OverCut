@@ -264,6 +264,11 @@
   top: calc(var(--z-flag-y) + var(--z-flag-h) + var(--z-gap));
 }
 
+/* HUD-R: race control outranks the battle chip, which sat under the flag plate - it steps aside while the flag is up. */
+.lv.is-zoned[data-flag-banner] .lv-chip {
+  visibility: hidden;
+}
+
 .lv-overlay > .fb-host {
   width: min(480px, 100%);
   height: 66px;

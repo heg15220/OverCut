@@ -782,6 +782,29 @@
   justify-self: center;
 }
 
+/* The damage row keeps its height in a short card: the body scrolls instead of squeezing it over its neighbours. */
+.dc-body > * {
+  flex-shrink: 0;
+}
+
+/* Short windows (1366 × 768): a smaller car beside the words. */
+@media (max-height: 900px) {
+  .dc-damage .dc-carmap {
+    width: 28px;
+    height: 52px;
+  }
+}
+
+/* Every lit part in words, on as many lines as it takes (never cut off; hud.css keeps the other card values on one). */
+.lv-cards .lv-card .dc-damage .lv-ctl__value small,
+.dc-damage .lv-ctl__value small {
+  flex: 1 1 100%;
+  min-width: 0;
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+
 .lv-damage-tag {
   display: inline-flex;
   align-items: center;
