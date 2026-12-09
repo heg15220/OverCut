@@ -90,6 +90,7 @@ import { isTopCut, paceCut } from "./cutPacing";
 import { recordReplay, replayFrameAt, replayPoseAt, tracksideFor } from "../components/replay/replayBuffer";
 import broadcast from "../data/balance/broadcast.json";
 import { isScSnapshot, scLightLevels, scLightsOn, scPoseOf } from "./safetyCarView";
+import { createSafetyCarAsset, safetyCarAsset } from "./assets/safetyCarAsset";
 import { createRenderer, environmentFor } from "./studio";
 import { carAssetFor, circuitAssetFor } from "./assets/manifest";
 import { createAssetCar } from "./assets/assetCar";
@@ -911,7 +912,9 @@ function step(state, props, dt) {
   }
   if (sc) {
     if (!state.safetyCar) {
-      state.safetyCar = buildSafetyCar();
+      // The safety car's GLB (data/safety-car.json) over the procedural one while it loads or if it cannot (RF-3D-02).
+      const scAsset = safetyCarAsset();
+      state.safetyCar = scAsset ? own(createSafetyCarAsset({ asset: scAsset, placeholder: buildSafetyCar(), renderer: state.renderer }), "safetyCar") : buildSafetyCar();
       state.scene.add(state.safetyCar);
     }
     const object = state.safetyCar;
@@ -1312,7 +1315,7 @@ function step(state, props, dt) {
     // Development QA (start-procedure.md §2): window.__ocDebugCam = { pos: [x, y, z], look: [x, y, z], fov, up: [x, y, z] }
     // overrides the camera, and window.__ocView reads the drawn cars (never in a production build).
     if (process.env.NODE_ENV !== "production" && typeof window !== "undefined") {
-      window.__ocView = { cars: state.carObjects, circuit, heightAt: state.heightAt };
+      window.__ocView = { cars: state.carObjects, circuit, heightAt: state.heightAt, safetyCar: state.safetyCar };
       const debug = window.__ocDebugCam;
       if (debug) {
         camera.position.set(...debug.pos);

@@ -2355,6 +2355,81 @@ def _stage_crowd(o):
     return stage_crowd(o["only"], o["force"])
 
 
+# ------------------------------------------------------------------ safety car (coche de seguridad)
+
+SAFETY = CONFIG["safetyCar"]
+SAFETY_CACHE = OUT / "safety-car"
+SAFETY_MANIFEST = ROOT / "overcut/frontend/src/modules/overcutManager/data/safety-car.json"
+
+
+def stage_safety_car(force=False):
+    """El coche de seguridad (RF-3D-02, RF-3D-04, RF-3D-05, RNF-03, SRS §7.3): mapa de texeles de la pintura
+    (blender/safety_car_texels.py), librea de OverCut en 3D (safety_car_livery.py), modelo limpio y normalizado con
+    sus LOD (blender/prepare_safety_car.py), compresión, miniatura y data/safety-car.json. El original
+    (assets.config.json safetyCar.source) está en la caché, no en el repo: sin él no se hace nada."""
+    source = CACHE / SAFETY["source"]
+    if not source.exists():
+        return [("safety-car", f"falta el modelo original {source} (CC BY 4.0, ver safetyCar.credit)")]
+    font = CACHE / SAFETY["font"]
+    if not font.exists():
+        return [("safety-car", f"falta la tipografía {font} (Archivo, OFL: github.com/google/fonts ofl/archivo)")]
+    SAFETY_CACHE.mkdir(parents=True, exist_ok=True)
+    size = SAFETY["livery"]["textureSize"]
+    texels = SAFETY_CACHE / f"texels-{size}.npz"
+    livery = SAFETY_CACHE / "carpaint-overcut.png"
+    texels_script = HERE / "blender" / "safety_car_texels.py"
+    livery_script = HERE / "safety_car_livery.py"
+    prepare_script = HERE / "blender" / "prepare_safety_car.py"
+    if force or not newer(texels, source, texels_script):
+        log("coche de seguridad: texeles")
+        blender("safety_car_texels.py", source, texels, "--size", size, logfile=SAFETY_CACHE / "texels.log", strict=True)
+    if force or not newer(livery, texels, livery_script, HERE / "assets.config.json", ROOT / SAFETY["logo"], font):
+        log("coche de seguridad: librea")
+        run([sys.executable, str(livery_script), str(texels), str(livery), "--preview", str(SAFETY_CACHE / "carpaint-overcut.preview.png")],
+            logfile=SAFETY_CACHE / "livery.log", extra_env={"OVERCUT_ASSETS_CACHE": str(CACHE)})
+    info_path = SAFETY_CACHE / "safety-car.json"
+    if force or not newer(info_path, livery, source, prepare_script, HERE / "assets.config.json"):
+        log("coche de seguridad: modelo y LOD")
+        blender("prepare_safety_car.py", source, livery, SAFETY_CACHE, "--lods", ",".join(map(str, SAFETY["lods"])),
+                logfile=SAFETY_CACHE / "prepare.log", strict=True)
+    info = json.loads(info_path.read_text(encoding="utf-8"))
+    dest = PUBLIC / "safety-car"
+    lods = []
+    for lod, tex in zip(info["lods"], SAFETY["textureSize"]):
+        src = SAFETY_CACHE / lod["file"]
+        dst = dest / lod["file"]
+        if force or not newer(dst, src):
+            log("comprime", lod["file"])
+            compress(src, dst, tex, keep_nodes=True)
+        if dst.stat().st_size > 8 * 1024 * 1024:
+            return [("safety-car", f"{dst.name} pesa {dst.stat().st_size} B: más de 8 MB (RNF-03)")]
+        lods.append({"file": f"{lod['file']}", "bytes": dst.stat().st_size, "sha256": sha256(dst)[:16], "triangles": lod["triangles"]})
+    thumb = PUBLIC / "thumbs" / "safety-car.png"
+    if force or not newer(thumb, SAFETY_CACHE / info["lods"][0]["file"]):
+        thumb.parent.mkdir(parents=True, exist_ok=True)
+        blender("thumbnails.py", SAFETY_CACHE / info["lods"][0]["file"], thumb, "--size", "640x360", logfile=SAFETY_CACHE / "thumb.log")
+    credit = SAFETY["credit"]
+    manifest = {
+        "$comment": "GENERADO por tools/assets/build_assets.py safetycar: no se edita a mano. El coche de seguridad que dibuja la vista (three/assets/safetyCarAsset.js) en lugar del procedural cuando el GLB está y la build lo permite (riskRipped: fuera de las públicas). Convenio de los coches: metros, Y arriba, morro a -Z, origen en el eje trasero a ras de suelo; ruedas wheel_fl/fr/rl/rr; barra de luces en los materiales sc_light_l y sc_light_r.",
+        "version": 1, "generatedBy": "tools/assets/build_assets.py safetycar", "baseUrl": "/manager-assets/safety-car/",
+        "hash": hashlib.sha256("".join(l["sha256"] for l in lods).encode()).hexdigest()[:16],
+        "id": "safety-car", "title": credit["title"], "author": credit["author"], "license": credit["license"], "source": credit["source"],
+        "modified": True, "modifications": credit["changes"], "riskRipped": SAFETY["riskRipped"], "riskNote": SAFETY["riskNote"],
+        "attribution": f"\"{credit['title']}\" de {credit['author']} ({credit['source']}), {credit['license']}, modificado: {credit['changes']}.",
+        "forwardAxis": "-Z", "origin": "rear-axle-ground", "wheelNodes": ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"],
+        "lightMaterials": info["lights"], "lods": lods, "thumb": "thumbs/safety-car.png",
+        "metrics": {k: info[k] for k in ("lengthM", "widthM", "heightM", "wheelbaseM")},
+        "wheels": {k: {"centre": v["centre"], "radius": v["radius"]} for k, v in info["wheels"].items()},
+    }
+    SAFETY_MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    log("coche de seguridad listo:", ", ".join(f"{l['file']} {l['bytes'] // 1024} KB" for l in lods))
+    return []
+
+
+def _stage_safety_car(o):
+    return stage_safety_car(o["force"])
+
+
 def _stage_manifest(o):
     stage_manifest(o["only"], keep_circuits=o["keep_circuits"], keep_cars=o["keep_cars"])
     return []
@@ -2390,6 +2465,8 @@ STAGES = {
     "crew": _stage_crew,
     # crowds: público en las gradas
     "crowd": _stage_crowd,
+    # coche de seguridad con la librea de OverCut
+    "safetycar": _stage_safety_car,
     "manifest": _stage_manifest,
     "splines": _stage_splines,
     # start-procedure.md §2: solo la parrilla y su anchura sobre data/splines.json

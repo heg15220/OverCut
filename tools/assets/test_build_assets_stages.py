@@ -17,8 +17,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 OLD_NAMES = ("cars", "heroes", "circuits", "splines", "manifest", "steering", "cockpit", "helmets")
-# Stages the HUD-PIT packages add in their holes (wave 1): never run by default, only when asked.
-PACKAGE_STAGES = ("flaps", "pitlane", "crew", "crowd", "tyres")
+# Stages added after the first ones (HUD-PIT packages in their holes, gridroom, safetycar): never run by default, only when asked.
+PACKAGE_STAGES = ("flaps", "pitlane", "crew", "crowd", "tyres", "gridroom", "safetycar")
 
 
 def old_order(args):
