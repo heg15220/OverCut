@@ -28,7 +28,7 @@ import { mixEffect, rulesOf, tyreLifeUsed, tyreSpec } from "../engine/race";
 import { DEFENCE_KEYS, RISK_KEYS } from "../engine/sim";
 import RACE_ERAS from "../data/balance/race-eras.json";
 import HUD from "../data/balance/hud.json";
-import { Meter, Segmented, Tyre, readableOn } from "./atoms";
+import { Meter, Segmented, TYRE_COLORS, Tyre, readableOn } from "./atoms";
 import { Dots, TyreTemp, stageWord } from "./Broadcast";
 import { TYRE_TEMP, createTempTrend, loadRaceTyres, pushTempSample, tempTrendOf, tyreCOf, tyreTempVerdict, tyreWindowOf } from "./tyreTempHud";
 import { TACTIC_HINT, TACTIC_LABEL, adviceText, damageLines, damageOf, damageVerdict, lossText, tacticValue, tacticsFor, tacticsPatch } from "./tacticsHud";
@@ -41,11 +41,32 @@ import {
 import { OrderList, OrderPopover, PeekChart } from "./OrderPopover";
 import { vscDeltaText } from "./hudSafetyCar";
 import { IconCamera, IconFlag, IconFrontWing, IconPuncture } from "./icons";
-import { BOOST, COMPOUND, DEFENCE, ERS, INCIDENT, MIX, MODE, RISK, STATUS, cardWord, lapTime, t } from "./texts";
+import { BOOST, COMPOUND, COMPOUND_LETTER, DEFENCE, ERS, INCIDENT, MIX, MODE, RISK, STATUS, cardWord, lapTime, t } from "./texts";
 import CarDamageMap from "./CarDamageMap";
 import { damageMapOf, damageWords, hasPartDamage } from "./incidentModel";
 import { TweenNumber } from "./motion";
 import "./styles/driverCard.css";
+
+/**
+ * HUD-R2 (DESIGN.md §6.5; RF-SIM-03, RNF-09): the tyre as an instrument - the compound's ring with its letter and,
+ * round it, the life left as an arc in the compound's colour on a quiet track; the laps on the tyre under the ring.
+ * The figure beside it (life %) says it in numbers too.
+ */
+const TYRE_R = 15;
+const TYRE_C = 2 * Math.PI * TYRE_R;
+export const TyreGauge = ({ compound, age, life }) => {
+  const share = Number.isFinite(life) ? Math.max(0, Math.min(1, life)) : 1;
+  return (
+    <span className="dc-tyregauge" style={{ "--tyre": TYRE_COLORS[compound] || "#9aa0a6" }} title={`${COMPOUND[compound] ? COMPOUND[compound]() : compound} · ${t(`${age ?? 0} vueltas`, `${age ?? 0} laps`)}`}>
+      <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
+        <circle className="dc-tyregauge__track" cx="18" cy="18" r={TYRE_R} />
+        <circle className="dc-tyregauge__life" cx="18" cy="18" r={TYRE_R} strokeDasharray={`${(share * TYRE_C).toFixed(2)} ${TYRE_C.toFixed(2)}`} transform="rotate(-90 18 18)" />
+      </svg>
+      <b className="dc-tyregauge__letter">{COMPOUND_LETTER[compound] || "?"}</b>
+      {Number.isFinite(age) && <small className="dc-tyregauge__age">{age}</small>}
+    </span>
+  );
+};
 
 /** The silhouette of a car with nothing lit (the head's small map before anything happens). */
 const CLEAN_MAP = { frontWing: 0, rearWing: 0, floor: 0, susp: [0, 0, 0, 0], puncture: [false, false, false, false], smoke: { kind: 0, rate: 0 }, limp: null, motion: 0, lossSecPerLap: null };
@@ -332,7 +353,7 @@ export default function DriverCard({
       return (
         <>
           <span className="dc-col__key">
-            <Tyre compound={car.compound} age={car.tyreAge} size={20} />
+            <TyreGauge compound={car.compound} age={car.tyreAge} life={life} />
             <b className={lifeClass}>{Math.round(life * 100)}%</b>
             <small>{cardWord("life")}</small>
           </span>

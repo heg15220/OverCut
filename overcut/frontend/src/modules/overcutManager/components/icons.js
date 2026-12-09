@@ -564,3 +564,80 @@ export const ICONS_INCIDENT = {
   IconSpin, IconCrash, IconFrontWing, IconRearWing, IconSuspension, IconPuncture, IconEngineSmoke, IconSteam, IconFire,
   IconGearbox, IconBrakes, IconMarshal, IconFlagWave, IconDoubleYellow, IconDebris, IconPit, IconPenalty, IconRetired,
 };
+
+/* ---- The race broadcast (HUD-R2, DESIGN.md §2.5): tower states, the battle graphic, the lap board, the instruments ---- */
+/* Same family: grid 24, stroke 1.6, round caps; the car seen from above, nose up. */
+
+/** DRS: the rear wing seen from the side with its upper flap lifted open. */
+export const IconDrs = make("Drs", (
+  <>
+    <path d="M4 17.5h16" />
+    <path d="M6 17.5V13M18 17.5V13" />
+    <path d="M5 13h14" />
+    <path d="m7 9.5 10-3" />
+  </>
+));
+
+/** The battery and its bolt: KERS and ERS (charge, deploy). */
+export const IconBolt = make("Bolt", (
+  <>
+    <rect x="4.5" y="6.5" width="14" height="11" rx="1.5" />
+    <path d="M18.5 10.5h1.5v3h-1.5" />
+    <path d="M12.5 8.5 9.5 12.5h3l-1 3.5 3.5-4.5h-3z" />
+  </>
+));
+
+/** A battle: two cars nose to tail, the one behind pulling out of the slipstream. */
+export const IconBattle = make("Battle", (
+  <>
+    <rect x="13" y="3.5" width="4" height="7" rx="1.2" />
+    <rect x="7" y="12.5" width="4" height="7" rx="1.2" />
+    <path d="M11 12.5c0-2 1-3.5 2-4" />
+  </>
+));
+
+/** The gap closing: two marks running at each other. */
+export const IconGapClosing = make("GapClosing", (
+  <>
+    <path d="M3.5 12h6M7 9l3 3-3 3" />
+    <path d="M20.5 12h-6M17 9l-3 3 3 3" />
+  </>
+));
+
+/** The gap opening: two marks running apart. */
+export const IconGapOpening = make("GapOpening", (
+  <>
+    <path d="M10 12H3.5M6.5 9l-3 3 3 3" />
+    <path d="M14 12h6.5M17.5 9l3 3-3 3" />
+  </>
+));
+
+/** The pit board held over the wall: the slots for position, gap and laps. */
+export const IconPitBoard = make("PitBoard", (
+  <>
+    <rect x="5" y="3.5" width="14" height="12" rx="1" />
+    <path d="M8 7h8M8 10h5M8 13h6" />
+    <path d="M12 15.5v5" />
+  </>
+));
+
+/** The safety car from above, its light bar across the roof. */
+export const IconSafetyCar = make("SafetyCar", (
+  <>
+    <rect x="7.5" y="4" width="9" height="16" rx="3" />
+    <path d="M7.5 11h9" />
+    <path d="M9.5 8.5h5" />
+  </>
+));
+
+/** Race control: the tower with its window band. */
+export const IconRaceControl = make("RaceControl", (
+  <>
+    <path d="M8 20.5V9.5h8v11" />
+    <path d="M6 9.5h12l-1.5-4h-9z" />
+    <path d="M10.5 13h3M10.5 16h3M5 20.5h14" />
+  </>
+));
+
+/** Every broadcast icon, for the DESIGN.md inventory. */
+export const ICONS_BROADCAST = { IconDrs, IconBolt, IconBattle, IconGapClosing, IconGapOpening, IconPitBoard, IconSafetyCar, IconRaceControl };

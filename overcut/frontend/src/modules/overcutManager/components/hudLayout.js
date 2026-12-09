@@ -40,39 +40,42 @@ export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT, broadcast = HU
   if (!(w >= min.w && h >= min.h)) return { zoned: false, w, h, rects: null };
   const { cards = [], mid = false, towerRows = layout.blocks.tower.foldedRows, towerFlag = true, towerModes = true, feedOpen = layout.blocks.side.feedOpen, map = true } = state;
   const g = layout.gapPx;
+  // HUD-R2: the blocks sit flush on the window's edges (edgePx, 0: a broadcast frame, not floating boxes); gapPx is
+  // the room between two blocks.
+  const e = Number.isFinite(layout.edgePx) ? layout.edgePx : g;
   const B = layout.blocks;
 
-  const tower = { x: g, y: g, w: B.tower.widthPx, h: 0 };
+  const tower = { x: e, y: e, w: B.tower.widthPx, h: 0 };
   const towerFull = B.tower.headPx + (towerFlag ? B.tower.flagPx : 0) + (towerModes ? B.tower.modesPx : 0) + towerRows * B.tower.rowPx + B.tower.morePx;
   tower.h = Math.min(pct(B.tower.maxHeightPct, h), towerFull);
 
   const statusW = pct(B.status.maxWidthPct, w);
-  const status = { x: w - g - statusW, y: g, w: statusW, h: B.status.heightPx };
+  const status = { x: w - e - statusW, y: e, w: statusW, h: B.status.heightPx };
 
   // The playback bar on one row, centred in what the tower and the conditions leave at the top.
   const playFrom = tower.x + tower.w + g;
   const playTo = status.x - g;
   const playW = Math.max(0, Math.min(pct(B.play.maxWidthPct, w), playTo - playFrom));
-  const play = { x: playFrom + (playTo - playFrom - playW) / 2, y: g, w: playW, h: B.play.heightPx };
+  const play = { x: playFrom + (playTo - playFrom - playW) / 2, y: e, w: playW, h: B.play.heightPx };
 
   const sideH = (map ? B.side.mapHeightPx : 0) + (feedOpen ? pct(B.side.feedHeightPct, h) + (map ? g : 0) : 0);
-  const side = { x: w - g - B.side.widthPx, y: h - g - sideH, w: B.side.widthPx, h: sideH };
+  const side = { x: w - e - B.side.widthPx, y: h - e - sideH, w: B.side.widthPx, h: sideH };
 
   // Your cards along the bottom, between the left edge and the side column: the first on the left,
   // the second on the right, the team orders between them. An open card never climbs into the tower.
-  const rowFrom = g;
+  const rowFrom = e;
   const rowTo = side.x - g;
   const cardW = Math.min(B.cards.maxWidthPx, pct(B.cards.widthPct, w), (rowTo - rowFrom - (mid ? B.cards.midWidthPx + 2 * g : g)) / Math.max(1, Math.min(2, cards.length)));
   const cardRects = cards.slice(0, 2).map((card, index) => {
     const x = index === 0 ? rowFrom : rowTo - cardW;
     const underTower = x < tower.x + tower.w && x + cardW > tower.x;
-    const room = underTower ? h - g - (tower.y + tower.h + g) : h - 2 * g;
+    const room = underTower ? h - e - (tower.y + tower.h + g) : h - 2 * e;
     const tall = card.open ? Math.min(pct(B.cards.openMaxHeightPct, h), room) : B.cards.foldedHeightPx;
     const height = Math.max(B.cards.foldedHeightPx, tall);
-    return { x, y: h - g - height, w: cardW, h: height };
+    return { x, y: h - e - height, w: cardW, h: height };
   });
   const midRect = mid && cardRects.length > 1
-    ? { x: (cardRects[0].x + cardRects[0].w + cardRects[1].x - B.cards.midWidthPx) / 2, y: h - g - B.cards.midHeightPx, w: B.cards.midWidthPx, h: B.cards.midHeightPx }
+    ? { x: (cardRects[0].x + cardRects[0].w + cardRects[1].x - B.cards.midWidthPx) / 2, y: h - e - B.cards.midHeightPx, w: B.cards.midWidthPx, h: B.cards.midHeightPx }
     : null;
 
   // The broadcast plates (hud.json broadcast; components/BroadcastHud.js): the onboard band or the
@@ -86,13 +89,13 @@ export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT, broadcast = HU
   const centreSpec = state.centre === "telemetry" ? broadcast.telemetry.layout : state.centre === "plate" ? broadcast.plate : null;
   if (centreSpec) {
     const cw = Math.min(centreSpec.widthPx, w - 2 * g);
-    const floor = Math.min(midRect ? midRect.y : h - g, ...cardRects.map((rect) => rect.y + rect.h - B.cards.foldedHeightPx)) - g;
+    const floor = Math.min(midRect ? midRect.y : h - e, ...cardRects.map((rect) => rect.y + rect.h - B.cards.foldedHeightPx)) - g;
     centre = { x: (w - cw) / 2, y: floor - centreSpec.heightPx, w: cw, h: centreSpec.heightPx };
     if (hits(centre)) {
       const open = cardRects.filter((rect) => rect.h > B.cards.foldedHeightPx);
       const left = Math.max(g, ...open.filter((rect) => rect.x + rect.w / 2 < w / 2).map((rect) => rect.x + rect.w + g));
       // HUD-PIT HP-1: moving sideways, the (wider) onboard band stops short of the radio's column.
-      const radioLeft = state.radio ? w - g - broadcast.radio.widthPx - g : w - g;
+      const radioLeft = state.radio ? w - e - broadcast.radio.widthPx - g : w - e;
       const right = Math.min(w - g, radioLeft, ...open.filter((rect) => rect.x + rect.w / 2 >= w / 2).map((rect) => rect.x - g));
       centre.w = Math.max(0, Math.min(cw, right - left));
       centre.x = Math.min(Math.max(centre.x, left), right - centre.w);
@@ -103,7 +106,7 @@ export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT, broadcast = HU
   let radio = null;
   if (state.radio) {
     const spec = broadcast.radio;
-    radio = { x: w - g - spec.widthPx, y: (sideH > 0 ? side.y : h - g) - g - spec.heightPx, w: spec.widthPx, h: spec.heightPx };
+    radio = { x: w - e - spec.widthPx, y: (sideH > 0 ? side.y : h - e) - g - spec.heightPx, w: spec.widthPx, h: spec.heightPx };
     for (let guard = 0, blocker = firstHit(radio); guard < 4 && blocker; guard += 1, blocker = firstHit(radio)) radio.y = blocker.y - g - spec.heightPx;
     if (radio.y < status.y + status.h + g) radio = null;
   }

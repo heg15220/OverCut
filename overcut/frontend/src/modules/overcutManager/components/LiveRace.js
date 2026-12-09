@@ -137,12 +137,14 @@ import { hudOpacityOf } from "./hudStart";
 import { REPLAY, createReplayBuffer, createReplayQueue, enqueueReplay, nextReplay, planReplay, replayFrameAt, replayPoseAt, replaySpan } from "./replay/replayBuffer";
 import ReplayOverlay from "./replay/ReplayOverlay";
 import { weatherAheadOf } from "../three/lighting/transition";
-import { LowerThird, RadioPlate, TelemetryBand, chipWords, useTelemetryBus } from "./BroadcastHud";
+import { BattleGraphic, LowerThird, RadioPlate, TelemetryBand, chipWords, useTelemetryBus } from "./BroadcastHud";
 import FlagBanner from "./FlagBanner";
 import { flagBannerOf } from "./flagBannerModel";
 import { damageMapOf, mirrorIncident, rowMarkOf } from "./incidentModel";
-import { installHudPreview, previewCar, previewEvents, previewFrame } from "./hudPreview";
-import { BROADCAST, broadcastViewOf, lapClockOf, radioNowOf, rpmScaleOf, showsIn, telemetryFrameOf } from "./broadcastModel";
+import { installHudPreview, previewCar, previewCountdown, previewEvents, previewFrame } from "./hudPreview";
+import { BROADCAST, battleTrendOf, broadcastViewOf, lapClockOf, radioNowOf, rpmScaleOf, showsIn, telemetryFrameOf } from "./broadcastModel";
+// HUD-R2: the pit-board skin of the zoned HUD, last so it dresses what the blocks' own sheets lay out.
+import "./styles/hudR2.css";
 
 // three.js is only fetched when a race is watched in 3D, so the rest of OverCut stays light.
 const Race3D = React.lazy(() => import("../three/Race3D"));
@@ -1076,13 +1078,19 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       const gap = towerMode === "gap" ? row.gap : row.interval;
       value = gap !== undefined ? `+${Math.max(0, gap).toFixed(3)}` : "";
     }
+    // HUD-R2 (DESIGN.md §5.5): the interval ruler (only where the tower shows a gap), the tyre on every running row.
+    const gapSec = !out && !pose.inPit && index > 0 && !(row.lapsDown > 0) && (towerMode === "interval" || towerMode === "gap") ? (towerMode === "gap" ? row.gap : row.interval) : undefined;
     return {
       id: car.id,
       position: index + 1,
       code: code(car.name),
       color: car.color,
       value,
+      gapSec: Number.isFinite(gapSec) ? Math.max(0, gapSec) : null,
+      tyre: towerMode === "tyres" || towerMode === "tyresPct" || out ? null : { compound: car.compound, age: car.tyreAge },
       flags: {
+        // HUD-R2: DRS open on this car, only in the eras that have it (SRS §6: 2011-2025).
+        drs: Boolean(commands.drs) && !out && !pose.inPit && (pose.wingOpen ?? 0) > 0.5,
         user: car.isUser,
         out,
         pit: pose.inPit && !out,
@@ -1152,6 +1160,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
 
   // ---- HUD-3 pit widget: your cars' stops from the engine's pit phase (pitTimer.js)
   const pitClocks = useRef(new Map());
+  const battleMemo = useRef({});
   const pitEntries = userCars
     .map((car) => {
       const row = rowOf[car.id];
@@ -1203,7 +1212,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     : null;
   const chequeredUp = leaderFinished && winnerFlagAt !== null && tau.current < winnerFlagAt + HUD.finish.chequeredBannerSec;
   // VIEW-16 (HUD-C2): the lap countdown in the tower header (hud.json lapCountdown), from the leader's line crossings.
-  const countdown = hudLive && !replay ? lapCountdownOf({ laps: current.laps, completed: leader?.completed ?? 0, finished: leaderFinished }) : null;
+  const countdown = hudLive && !replay ? previewCountdown(lapCountdownOf({ laps: current.laps, completed: leader?.completed ?? 0, finished: leaderFinished })) : null;
 
   // ---- the broadcast plates (hud.json broadcast; BroadcastHud.js): the car on air (the director's subject
   // on TV, the followed car on a camera), the onboard band on the onboards, the lower third on TV and the
@@ -1230,6 +1239,11 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const radioOn = hudLive && !replay && BROADCAST.radio.enabled
     ? radioNowOf((current.radio || []).filter((message) => userCars.some((car) => car.id === message.carId) || !message.carId), source.radioTime, tau.current, BROADCAST.radio.showSec)
     : null;
+
+  // ---- HUD-R2: the battle graphic (hud.json broadcast.battle) - the first fight on track, its gap and the gap's trend.
+  const battleOn = Boolean(BROADCAST.battle?.enabled && hudLive && !replay && !leaderFinished && battles[0] && cameraMode !== "map");
+  const battleKey = battleOn ? `${battles[0].attacker.car.id}|${battles[0].defender.car.id}` : null;
+  const battleTrend = battleOn ? battleTrendOf(battleMemo.current, battleKey, tau.current, battles[0].gap) : null;
 
   // ---- VIEW-01: the HUD by zones over the picture (hudLayout.js, hud.json layout)
   const userIds = userCars.map((car) => car.id);
@@ -1347,10 +1361,15 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
         {hudLive && !replay && <PitTimer entries={widgetEntries} />}
         <SpeedCallout callout={auto.callout} reasonText={reasonText} />
         {replay && <ReplayOverlay plan={replay.plan} elapsed={replayClock.current} names={names} onSkip={endReplay} />}
-        {hudLive && !replay && !leaderFinished && battles[0] && cameraMode !== "tv" && (
-          <div className="lv-chip">
-            <i aria-hidden="true" />
-            {t(`Lucha por P${battles[0].position}`, `Battle for P${battles[0].position}`)} · <b>{code(battles[0].attacker.car.name)}</b> → <b>{code(battles[0].defender.car.name)}</b> · {battles[0].gap.toFixed(1)} s
+        {battleOn && (
+          <div className="lv-chip lv-chip--battle" key={battleKey}>
+            <BattleGraphic
+              position={battles[0].position}
+              attacker={{ position: battles[0].position + 1, code: code(battles[0].attacker.car.name), color: battles[0].attacker.car.color }}
+              defender={{ position: battles[0].position, code: code(battles[0].defender.car.name), color: battles[0].defender.car.color }}
+              gap={battles[0].gap}
+              trend={battleTrend}
+            />
           </div>
         )}
       </div>
@@ -1395,6 +1414,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
         flag={flag}
         fold={zoned ? { open: towerOpen, onToggle: setTowerOpen, rows: HUD.layout.blocks.tower.foldedRows } : null}
         countdown={countdown}
+        lap={{ now: displayLap, of: current.laps }}
       />
 
       <section className="lv-cards" aria-label={t("Órdenes", "Orders")}>
