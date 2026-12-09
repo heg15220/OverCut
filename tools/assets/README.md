@@ -473,6 +473,24 @@ python tools/assets/build_assets.py tyres --only "^2012-" --renders
   pasar `tyres` (su *digest* cambia y el coche se separa de nuevo).
 - **Revisión humana** de los renders: `assets.config.json tyres.review.<id>` (`reject`, `wheels.<wheel_xx>.rimShare`).
 
+## Alerón delantero separado (etapa `frontwing`, INCIDENTS INC-5)
+
+`python tools/assets/build_assets.py frontwing [--only <regex de id>] [--dry] [--jobs 4]` (desde un worktree, con
+`OVERCUT_ASSETS_CACHE` y `OVERCUT_ASSETS_PUBLIC` apuntando al checkout principal; salidas en `<caché>/frontwing/`).
+
+- `blender/split_frontwing.py` corta del LOD0 de `lod_source` (sin esta etapa) los triángulos de la carrocería por
+  delante del eje delantero más `aheadOfTyreShare` × radio y por debajo de `maxHeightM`: el morro bajo y el alerón que
+  se cambian juntos. Nodo `front_wing` con el origen en el centro de su borde trasero (donde se ladea) y, como hijos,
+  las placas `front_wing_ep_l/_r` (franja `endplateM` de cada extremo). Aceptación por envergadura, fondo y triángulos;
+  nunca con licencia ND (`licence-ND`). Umbrales en `assets.config.json frontwing.split`, correcciones en
+  `frontwing.review.<id>`.
+- Escribe `data/car-frontwing.json` (esquema `engine/packs/schema/car-frontwing.schema.json`), comprime los LOD y el
+  hero en `<public>/cars/` (RNF-03) y pone al día sus entradas de `manager-assets.json` (`modified`, hash).
+- **`lod_source`**: `.fw.glb` > `.tyres.glb` > `.aero.glb` > `.steer.glb` > plano.
+- Tiempos (2026-12-09, 157 coches, 4 trabajos): Blender ≈ 11 min; la compresión (Meshopt + KTX2 de 3 LOD y el hero por
+  coche) es lo lento, ≈ 1 coche por minuto.
+- La vista: `three/fx/carDamage.js` (placa fuera, ladeado, escondido y la copia que cae, `three/fx/debris.js`).
+
 ## Motores grabados (`engine_sounds.py`)
 
 ```bash

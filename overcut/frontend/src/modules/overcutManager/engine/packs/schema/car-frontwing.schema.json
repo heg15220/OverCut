@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "INCIDENTS INC-5 §5 (RF-DEV-08, RF-3D-05, RF-3D-06, RNF-07): esquema de data/car-frontwing.json, generado por tools/assets/build_assets.py frontwing (blender/split_frontwing.py).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$comment", "version", "thresholds", "summary", "cars"],
+  "properties": {
+    "$comment": { "type": "string" },
+    "version": { "type": "integer", "minimum": 1 },
+    "thresholds": { "type": "object" },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cars", "split", "fallback", "pending"],
+      "properties": {
+        "cars": { "type": "integer", "minimum": 0 },
+        "split": { "type": "integer", "minimum": 0 },
+        "fallback": { "type": "integer", "minimum": 0 },
+        "pending": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "cars": {
+      "type": "object",
+      "patternProperties": {
+        "^[0-9]{4}-[a-z0-9-]+$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reason", "modified"],
+          "properties": {
+            "status": { "enum": ["split", "fallback", "pending"] },
+            "reason": { "oneOf": [{ "type": "null" }, { "enum": ["triangles", "span", "depth", "wheels", "licence-ND", "review", "size", "error"] }] },
+            "detail": { "type": "string" },
+            "modified": { "type": "boolean" },
+            "wing": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "spanM": { "type": "number", "minimum": 0 },
+                "depthM": { "type": "number", "minimum": 0 },
+                "topM": { "type": "number" },
+                "pivotM": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } }
+              }
+            },
+            "endplates": { "type": "array", "items": { "enum": ["l", "r"] } },
+            "nodes": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["wing", "endplates"],
+              "properties": {
+                "wing": { "const": "front_wing" },
+                "endplates": { "type": "array", "items": { "enum": ["front_wing_ep_l", "front_wing_ep_r"] } }
+              }
+            },
+            "triangles": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+            "lodBytes": { "type": "array", "items": { "type": "integer", "minimum": 0 } }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

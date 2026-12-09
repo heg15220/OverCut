@@ -67,6 +67,15 @@ Etapas (orden de ejecución):
             hash). Solo con la etapa explícita; --only <regex de id>; --dry solo mide; --renders [carpeta] deja
             <caché>/tyres/renders/<id>.tyres.png. La vista pasa la marca del compuesto por ese perfil (RF-SIM-03).
 
+  frontwing (INCIDENTS INC-5) separa el alerón delantero de cada coche GLB (con el morro bajo que se cambia con él) en
+            el nodo front_wing con sus placas laterales front_wing_ep_l/_r (blender/split_frontwing.py, geométrico;
+            umbrales en assets.config.json frontwing.split, revisión en frontwing.review.<id>; nunca con licencia ND).
+            Parte del LOD0 de lod_source sin esta etapa (neumáticos, alerones y volante separados si lo están); deja
+            <caché>/frontwing/<id>.lod<k>.fw.glb y <id>.fw.json, escribe data/car-frontwing.json, comprime los LOD y el
+            hero en <public>/cars/ (solo si caben en 8 MB, RNF-03) y pone al día esas entradas de manager-assets.json.
+            Solo con la etapa explícita; --only <regex de id>; --dry solo mide. La vista dibuja con él los daños del
+            alerón (three/fx/carDamage.js).
+
   cockpit   mide el borde de la cabina junto a la cabeza del piloto de cada coche procesado (cockpit_rims.mjs,
             sin Blender) y escribe data/car-cockpit.json, de donde three/assets/helmets.js seatFor sienta la cabeza a
             la altura de su época (driver-figure.json seat.headAboveRimM; RF-3D-05, RF-3D-06). Solo con esta etapa
@@ -411,6 +420,14 @@ def lod_source(ident, level):
     current (flap_split), else <id>.lod<k>.steer.glb (the wheel as its own node) when that split is current
     (steer_split), else the plain normalised LOD. On top of all of them, <id>.lod<k>.tyres.glb (the tyres as their
     own plain-rubber meshes, built on the previous chain) when the tyres split is current (tyre_split)."""
+    if frontwing_split(ident):
+        return FRONTWING / f"{ident}.lod{level}.fw.glb"
+    return pre_frontwing_source(ident, level)
+
+
+def pre_frontwing_source(ident, level):
+    """lod_source without the front-wing split (INCIDENTS INC-5): tyres > aero > steer > plain (what
+    split_frontwing.py starts from)."""
     if tyre_split(ident):
         return TYRES / f"{ident}.lod{level}.tyres.glb"
     return pre_tyre_source(ident, level)
@@ -886,6 +903,216 @@ def write_tyres(rows, partial=False):
     body = ",\n".join(f'  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(",", ":"))}' for k, v in sorted(cars.items()))
     target.write_text(head + ',\n "cars": {\n' + body + "\n }\n}\n", encoding="utf-8")
     log(f"neumáticos: {data['summary']} -> {target.relative_to(ROOT)}")
+
+
+# ------------------------------------------------------------------ front wing (INCIDENTS INC-5)
+
+# The front wing of every GLB car as its own node `front_wing` with its endplates `front_wing_ep_l/_r` (INCIDENTS §5;
+# RF-DEV-08, RF-3D-02, RF-3D-05, RF-3D-06; blender/split_frontwing.py): the view draws the damage (endplate off,
+# tilted, lost and the copy that falls as debris). On top of the tyres split; outputs in their own cache folder
+# (HUD-PIT §8.3), never for a no-derivatives licence.
+FRONTWING = CACHE / "frontwing"
+FRONTWING_SCRIPTS = [HERE / "blender" / "split_frontwing.py", HERE / "blender" / "find_steering.py", HERE / "blender" / "common.py"]
+_FRONTWING_DIGESTS = {}
+
+
+def frontwing_split(ident):
+    """The front-wing split of a car (<cache>/frontwing/<id>.fw.json) when it is current: status split (not a dry run),
+    not rejected in review, the inputs' digest unchanged and every <id>.lod<k>.fw.glb newer than the LOD0 it came from."""
+    path = FRONTWING / f"{ident}.fw.json"
+    if not path.exists():
+        return None
+    row = json.loads(path.read_text(encoding="utf-8"))
+    if row.get("status") != "split" or row.get("dry") or not row.get("triangles"):
+        return None
+    if CONFIG.get("frontwing", {}).get("review", {}).get(ident, {}).get("reject"):
+        return None
+    if row.get("digest") != _FRONTWING_DIGESTS.get(ident, row.get("digest")):
+        return None
+    source = Path(row.get("source", ""))
+    for lod in row["triangles"]:
+        split = FRONTWING / lod["file"]
+        if not split.exists() or (source.exists() and not newer(split, source)):
+            return None
+    return row
+
+
+def frontwing_options(ident):
+    """Thresholds for one car: assets.config.json frontwing.split with frontwing.review.<id> on top."""
+    cfg = CONFIG["frontwing"]
+    base = {k: v for k, v in cfg["split"].items() if not k.startswith("$") and k not in ("status", "source", "maxLodBytes")}
+    own = {k: v for k, v in cfg.get("review", {}).get(ident, {}).items() if not k.startswith("$")}
+    return {**base, **own}
+
+
+def stage_frontwing(only=None, jobs_n=3, dry=False, force=False):
+    """Alerón delantero (INCIDENTS INC-5): blender/split_frontwing.py sobre el LOD0 de pre_frontwing_source de cada coche
+    del manifiesto con nodos de rueda; deja <caché>/frontwing/<id>.lod<k>.fw.glb y <id>.fw.json, escribe
+    data/car-frontwing.json y, sin --dry, comprime los LOD y el hero en public/ (solo si caben en RNF-03) y pone al día
+    sus entradas de manager-assets.json. --only <regex de id>."""
+    pattern = re.compile(only) if only else None
+    entries = manifest_cars()
+    todo, rows = [], {}
+    FRONTWING.mkdir(parents=True, exist_ok=True)
+    for job in car_jobs(None):
+        ident = job["id"]
+        if pattern and not pattern.search(ident):
+            continue
+        info_path = OUT / "cars" / f"{ident}.json"
+        source = pre_frontwing_source(ident, 0)
+        if not info_path.exists() or not source.exists():
+            continue
+        info = json.loads(info_path.read_text(encoding="utf-8"))
+        override = CONFIG["cars"].get("overrides", {}).get(ident, {})
+        lods = override.get("lods", CONFIG["cars"]["lods"])
+        opts = frontwing_options(ident)
+        entry = entries.get((job["season"], job["teamRef"]), {})
+        radii = info.get("wheelRadiusM") or {}
+        radius = max([radii.get("wheel_fl") or 0, radii.get("wheel_fr") or 0]) or 0.33
+        stat = source.stat()
+        _FRONTWING_DIGESTS[ident] = _digest(*FRONTWING_SCRIPTS, opts, lods, radius, str(source), stat.st_size, int(stat.st_mtime),
+                                            entry.get("license"), entry.get("allowRecolor"), dry)
+        stamp = FRONTWING / f"{ident}.fw.json"
+        if not force and stamp.exists():
+            old = json.loads(stamp.read_text(encoding="utf-8"))
+            if old.get("digest") == _FRONTWING_DIGESTS[ident] and (dry or frontwing_split(ident) or old.get("status") != "split"):
+                rows[ident] = old
+                continue
+        todo.append([source, "--id", ident, "--lods", ",".join(map(str, lods)), "--out", FRONTWING, "--radius", radius,
+                     "--licence", entry.get("license") or "", "--allow-recolor", "0" if entry.get("allowRecolor") is False else "1",
+                     "--opts", json.dumps(opts, separators=(",", ":")), "--digest", _FRONTWING_DIGESTS[ident]])
+    log(f"alerones delanteros a separar: {len(todo)} ({len(rows)} al día)")
+    failures = []
+    if todo:
+        batches = [todo[k::jobs_n] for k in range(jobs_n) if todo[k::jobs_n]]
+        extra = ["--dry"] if dry else []
+
+        def run_batch(k):
+            arg_file = FRONTWING / f"fw.args.{k}.txt"
+            arg_file.write_text("\n".join([str(v) for car in batches[k] for v in car] + extra) + "\n", encoding="utf-8")
+            blender("split_frontwing.py", FRONTWING / f"fw.part.{k}.json", f"@{arg_file}", logfile=FRONTWING / f"fw.blender.{k}.log", strict=True)
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=len(batches)) as pool:
+            for k, future in enumerate([pool.submit(run_batch, k) for k in range(len(batches))]):
+                try:
+                    future.result()
+                except Exception as error:  # noqa: BLE001
+                    failures.append((f"frontwing {k}", str(error)))
+        for car in todo:
+            ident = car[2]
+            stamp = FRONTWING / f"{ident}.fw.json"
+            if stamp.exists():
+                row = json.loads(stamp.read_text(encoding="utf-8"))
+                row["source"] = str(car[0])
+                stamp.write_text(json.dumps(row, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                rows[ident] = row
+    if not dry:
+        rows = publish_frontwing(rows, jobs_n, failures)
+    write_frontwing(rows, partial=bool(pattern))
+    return failures
+
+
+def publish_frontwing(rows, jobs_n, failures):
+    """The split cars' LODs (Meshopt + KTX2, like stage_cars) and hero into public/, only when every LOD fits RNF-03
+    (a car that does not stays as it was and goes to fallback, reason size); then their manifest entries."""
+    limit = CONFIG["frontwing"]["split"].get("maxLodBytes", 8 * 1024 * 1024)
+    published = {}
+
+    def one(ident):
+        row = rows[ident]
+        season = int(ident.split("-")[0])
+        override = CONFIG["cars"].get("overrides", {}).get(ident, {})
+        sizes = override.get("textureSize", CONFIG["cars"]["textureSize"])
+        staged = []
+        for lod, size in zip(row["triangles"], sizes):
+            src = FRONTWING / lod["file"]
+            tmp = FRONTWING / "public" / str(season) / f"{ident}.lod{lod['level']}.glb"
+            if not newer(tmp, src):
+                compress(src, tmp, size, keep_nodes=True, logfile=FRONTWING / "public" / f"{ident}.lod{lod['level']}.log")
+            staged.append(tmp)
+        too_big = [p.name for p in staged if p.stat().st_size > limit]
+        row["lodBytes"] = [p.stat().st_size for p in staged]
+        if too_big:
+            return ident, f"{', '.join(too_big)} > {limit} B", None
+        hero = FRONTWING / "public" / str(season) / f"{ident}.hero.glb"
+        hero_meta = FRONTWING / f"{ident}.hero.json"
+        if not newer(hero_meta, FRONTWING / row["triangles"][0]["file"]):
+            used = None
+            if staged[0].stat().st_size <= HERO_SKIP_LOD0:
+                used = compress_hero(FRONTWING / row["triangles"][0]["file"], hero, sizes[0])
+            hero_meta.write_text(json.dumps({"hero": bool(used), "textureSize": list(used) if used else None}) + "\n", encoding="utf-8")
+        dest = PUBLIC / "cars" / str(season)
+        dest.mkdir(parents=True, exist_ok=True)
+        for p in staged:
+            if not (dest / p.name).exists() or (dest / p.name).read_bytes() != p.read_bytes():
+                shutil.copy2(p, dest / p.name)
+        meta = json.loads(hero_meta.read_text(encoding="utf-8"))
+        if meta.get("hero") and hero.exists():
+            shutil.copy2(hero, dest / hero.name)
+        return ident, None, {"lods": staged, "hero": hero if meta.get("hero") and hero.exists() else None, "heroSize": meta.get("textureSize")}
+
+    split = [i for i, r in rows.items() if r.get("status") == "split" and not r.get("dry") and frontwing_split(i)]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, jobs_n)) as pool:
+        for future in concurrent.futures.as_completed([pool.submit(one, i) for i in split]):
+            try:
+                ident, problem, files = future.result()
+            except Exception as error:  # noqa: BLE001
+                failures.append(("frontwing publish", str(error)))
+                continue
+            if problem:
+                rows[ident].update({"status": "fallback", "reason": "size", "detail": problem, "modified": False})
+                log("alerón delantero sin publicar (RNF-03)", ident, problem)
+            else:
+                published[ident] = files
+    if published:
+        refresh_manifest_cars(published, rows)
+    return rows
+
+
+def write_frontwing(rows, partial=False):
+    """data/car-frontwing.json (generated, never edited by hand): per car status split|fallback|pending with its reason,
+    modified and, when split, the nodes and the wing's measures. With --only, the other cars keep their rows."""
+    cfg = CONFIG["frontwing"]
+    target = ROOT / cfg["data"]
+    cars = {}
+    if partial and target.exists():
+        cars = json.loads(target.read_text(encoding="utf-8")).get("cars", {})
+    review = cfg.get("review", {})
+    for ident in sorted(rows):
+        row = rows[ident]
+        note = review.get(ident, {})
+        status = row.get("status")
+        if note.get("reject"):
+            status, row = "fallback", {**row, "reason": "review", "detail": note["reject"]}
+        if row.get("dry") and status == "split":
+            status = "split" if frontwing_split(ident) else "pending"
+        entry = {"status": status, "reason": row.get("reason") if status != "split" else None, "modified": status == "split"}
+        if row.get("detail") and status != "split":
+            entry["detail"] = row["detail"]
+        wing = row.get("wing") or {}
+        if status in ("split", "pending") and wing:
+            entry["wing"] = {k: wing[k] for k in ("spanM", "depthM", "topM", "pivotM") if k in wing}
+            entry["endplates"] = wing.get("endplates", [])
+        if status == "split":
+            entry["nodes"] = row.get("nodes") or {"wing": "front_wing", "endplates": []}
+            entry["triangles"] = [t["wing"] for t in row.get("triangles", [])]
+            if row.get("lodBytes"):
+                entry["lodBytes"] = row["lodBytes"]
+        cars[ident] = entry
+    counted = list(cars.values())
+    data = {
+        "$comment": "GENERADO por tools/assets/build_assets.py frontwing (blender/split_frontwing.py): no editar a mano; las correcciones van en tools/assets/assets.config.json frontwing.review.<id>. INCIDENTS INC-5 §5, RF-DEV-08, RF-3D-02, RF-3D-05, RF-3D-06, RNF-07. status split: el GLB lleva el alerón delantero (con el morro bajo que se cambia con él) como nodo `front_wing` (origen en el centro de su borde trasero, donde se une al morro) y sus placas laterales como hijos front_wing_ep_l/_r (nodes.endplates); three/fx/carDamage.js los esconde, ladea o suelta según el daño del motor. status fallback: el GLB queda como estaba (reason: triangles, span, depth, wheels, licence-ND, review, size, error); pending: medido en seco. modified: el GLB CC-BY se ha modificado y el showroom lo dice.",
+        "version": 1,
+        "thresholds": {k: v for k, v in cfg["split"].items() if not k.startswith("$")},
+        "summary": {"cars": len(counted), "split": sum(1 for c in counted if c["status"] == "split"),
+                    "fallback": sum(1 for c in counted if c["status"] == "fallback"),
+                    "pending": sum(1 for c in counted if c["status"] == "pending")},
+        "cars": cars,
+    }
+    head = json.dumps({k: v for k, v in data.items() if k != "cars"}, ensure_ascii=False, indent=1)[:-2]
+    body = ",\n".join(f'  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(",", ":"))}' for k, v in sorted(cars.items()))
+    target.write_text(head + ',\n "cars": {\n' + body + "\n }\n}\n", encoding="utf-8")
+    log(f"alerones delanteros: {data['summary']} -> {target.relative_to(ROOT)}")
 
 
 import threading
@@ -2128,6 +2355,10 @@ def _stage_tyres(o):
     return stage_tyres(o["only"], renders, o["jobs"], o["dry"], o["force"])
 
 
+def _stage_frontwing(o):
+    return stage_frontwing(o["only"], o["jobs"], o["dry"], o["force"])
+
+
 def _stage_cockpit(o):
     return stage_cockpit(o["only"])
 
@@ -2459,6 +2690,8 @@ STAGES = {
     "flaps": _stage_flaps,
     # tyres: neumáticos separados y perfil del flanco (marca del compuesto)
     "tyres": _stage_tyres,
+    # INCIDENTS INC-5: the front wing as its own node, on top of the tyres split.
+    "frontwing": _stage_frontwing,
     "cockpit": _stage_cockpit,
     "helmets": _stage_helmets,
     # HP-5: crew
