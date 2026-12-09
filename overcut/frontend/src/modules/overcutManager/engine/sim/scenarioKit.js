@@ -181,6 +181,9 @@ export const runScenario = (spec, context) => {
     }
     const lapFrom = sim.laps[lead] + 1;
     if (wetness !== null) holdWetness(state, lapFrom, lapFrom + laps, wetness);
+    // INC-1 (INCIDENTS §4.1): `onStart(state, cars)` sets up what the window is about (an error planned at a corner, a
+    // narrower run-off) on the state as it is at the window's start. It must not draw from a race stream (RNF-05).
+    if (typeof spec.onStart === "function") spec.onStart(state, chosen);
     const from = { events: state.events.length, duels: state.duels.length, radio: state.radio.length };
     const window = { fromStep: sim.steps, fromClock: sim.clock, toStep: 0, toClock: 0 };
     const startP = sim.P[lead];
@@ -208,6 +211,9 @@ export const runScenario = (spec, context) => {
             defState: DEF_STATE_NAMES[sim.tac.defState[i]],
             tacSide: sim.tac.tacSide[i],
             towSide: sim.tac.towSide ? sim.tac.towSide[i] : 0,
+            // INC-1 (INCIDENTS §3.1): the incident's motion and yaw (crash.js), 0 without the crash physics.
+            motion: sim.crash ? sim.crash.motion[i] : 0,
+            yaw: sim.crash ? r4(sim.crash.yaw[i]) : 0,
           })),
         });
       }

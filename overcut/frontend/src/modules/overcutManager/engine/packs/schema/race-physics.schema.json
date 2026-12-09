@@ -3,7 +3,7 @@
   "$comment": "RNF-07: esquema de data/balance/race-physics.json (física de traza, WP2 de docs/manager/SIM-FISICA.md; RF-SIM-01, RF-SIM-02). Lo comprueba engine/sim/physics.test.js.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "constants", "bands", "trace", "eras", "downforce", "carStats", "calibration", "budget", "wake", "mistake", "lateral", "duel"],
+  "required": ["version", "constants", "bands", "trace", "eras", "downforce", "carStats", "calibration", "budget", "wake", "mistake", "crash", "lateral", "duel"],
   "definitions": {
     "positive": {"type": "number", "exclusiveMinimum": 0},
     "share": {"type": "number", "minimum": 0, "maximum": 1},
@@ -403,6 +403,169 @@
             "outRate": {"$ref": "#/definitions/positive"},
             "rejoinRate": {"$ref": "#/definitions/positive"},
             "status": {"type": "string"}
+          }
+        }
+      }
+    },
+    "crash": {
+      "$comment": "INC-1 (docs/manager/INCIDENTS.md §4.1, §4.2; RF-SIM-09, RF-SIM-10, RF-SIM-15, RNF-07): física de incidentes del modo por pasos (engine/sim/crash.js). Cada bloque con status y source.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "status", "subStepSec", "surfaces", "spin", "wide", "rejoin", "runoffDefault", "wall", "contact", "retired", "loss", "smoke", "events"],
+      "definitions": {
+        "surfaceName": {"enum": ["track", "kerb", "grass", "gravel", "runoff"]},
+        "mu": {"type": "object", "additionalProperties": false, "required": ["mu"], "properties": {"mu": {"type": "number", "exclusiveMinimum": 0, "maximum": 3}, "sinkPerSec": {"type": "number", "minimum": 0, "maximum": 5}, "muMax": {"type": "number", "exclusiveMinimum": 0, "maximum": 3}}},
+        "runoffRow": {"type": "object", "additionalProperties": false, "required": ["widthM", "surface"], "properties": {"widthM": {"type": "number", "minimum": 0, "maximum": 200}, "surface": {"$ref": "#/properties/crash/definitions/surfaceName"}}},
+        "status": {"enum": ["pending", "measured"]}
+      },
+      "properties": {
+        "$comment": {"type": "string"},
+        "enabled": {"type": "boolean"},
+        "status": {"$ref": "#/properties/crash/definitions/status"},
+        "subStepSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.25},
+        "surfaces": {
+          "type": "object", "additionalProperties": false, "required": ["track", "kerb", "grass", "gravel", "runoff", "aero", "status", "source"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "track": {"$ref": "#/properties/crash/definitions/mu"},
+            "kerb": {"$ref": "#/properties/crash/definitions/mu"},
+            "grass": {"$ref": "#/properties/crash/definitions/mu"},
+            "gravel": {"$ref": "#/properties/crash/definitions/mu"},
+            "runoff": {"$ref": "#/properties/crash/definitions/mu"},
+            "aero": {"type": "object", "additionalProperties": false, "required": ["downforcePerV2", "dragPerV2"], "properties": {"downforcePerV2": {"type": "number", "minimum": 0, "maximum": 0.02}, "dragPerV2": {"type": "number", "minimum": 0, "maximum": 0.02}}},
+            "status": {"$ref": "#/properties/crash/definitions/status"},
+            "source": {"type": "string", "minLength": 1}
+          }
+        },
+        "spin": {
+          "type": "object", "additionalProperties": false, "required": ["yawRateDegS", "totalYawDeg", "smokeSec", "stopKmh", "stopSec", "status", "source"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "yawRateDegS": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000},
+            "totalYawDeg": {"type": "number", "exclusiveMinimum": 0, "maximum": 1440},
+            "smokeSec": {"type": "number", "minimum": 0, "maximum": 20},
+            "stopKmh": {"type": "number", "exclusiveMinimum": 0, "maximum": 50},
+            "stopSec": {"type": "number", "minimum": 0, "maximum": 20},
+            "status": {"$ref": "#/properties/crash/definitions/status"},
+            "source": {"type": "string", "minLength": 1}
+          }
+        },
+        "wide": {
+          "type": "object", "additionalProperties": false, "required": ["followShare", "brakeG", "minShare", "yawDeg", "outM", "maxOutSec", "backRateMs", "status", "source"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "followShare": {"type": "number", "minimum": 0, "maximum": 1},
+            "brakeG": {"type": "number", "minimum": 0, "maximum": 5},
+            "minShare": {"type": "number", "minimum": 0, "maximum": 1},
+            "yawDeg": {"type": "number", "minimum": 0, "maximum": 45},
+            "outM": {"type": "number", "minimum": 0, "maximum": 50},
+            "maxOutSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 30},
+            "backRateMs": {"type": "number", "exclusiveMinimum": 0, "maximum": 20},
+            "status": {"$ref": "#/properties/crash/definitions/status"},
+            "source": {"type": "string", "minLength": 1}
+          }
+        },
+        "rejoin": {
+          "type": "object", "additionalProperties": false, "required": ["yawRateDegS", "angleDeg", "speedKmh", "minSpeedShare", "edgeM", "gapSec", "maxWaitSec", "maxEpisodeSec", "status", "source"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "yawRateDegS": {"type": "number", "exclusiveMinimum": 0, "maximum": 720},
+            "angleDeg": {"type": "number", "minimum": 0, "maximum": 90},
+            "speedKmh": {"type": "number", "exclusiveMinimum": 0, "maximum": 200},
+            "minSpeedShare": {"type": "number", "minimum": 0, "maximum": 1},
+            "edgeM": {"type": "number", "minimum": 0, "maximum": 20},
+            "gapSec": {"type": "number", "minimum": 0, "maximum": 10},
+            "maxWaitSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 120},
+            "maxEpisodeSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 300},
+            "status": {"$ref": "#/properties/crash/definitions/status"},
+            "source": {"type": "string", "minLength": 1}
+          }
+        },
+        "runoffDefault": {
+          "type": "object", "additionalProperties": false, "required": ["kerbM", "entryMetres", "exitMetres", "asphaltFrom", "byKind", "inside", "straight", "street", "status", "source"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "kerbM": {"type": "number", "minimum": 0, "maximum": 5},
+            "entryMetres": {"type": "number", "minimum": 0, "maximum": 500},
+            "exitMetres": {"type": "number", "minimum": 0, "maximum": 500},
+            "asphaltFrom": {"type": "integer", "minimum": 1950, "maximum": 2100},
+            "byKind": {"type": "object", "additionalProperties": false, "required": ["hairpin", "slow", "medium", "fast"], "properties": {"hairpin": {"$ref": "#/properties/crash/definitions/runoffRow"}, "slow": {"$ref": "#/properties/crash/definitions/runoffRow"}, "medium": {"$ref": "#/properties/crash/definitions/runoffRow"}, "fast": {"$ref": "#/properties/crash/definitions/runoffRow"}}},
+            "inside": {"$ref": "#/properties/crash/definitions/runoffRow"},
+            "straight": {"$ref": "#/properties/crash/definitions/runoffRow"},
+            "street": {"$ref": "#/properties/crash/definitions/runoffRow"},
+            "status": {"$ref": "#/properties/crash/definitions/status"},
+            "source": {"type": "string", "minLength": 1}
+          }
+        },
+        "wall": {
+          "type": "object", "additionalProperties": false, "required": ["restitution", "scrub", "severityKmh", "yawKickDegS", "retireAbove", "status", "source"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "restitution": {"type": "number", "minimum": 0, "maximum": 1},
+            "scrub": {"type": "number", "minimum": 0, "maximum": 1},
+            "severityKmh": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0, "maximum": 400}},
+            "yawKickDegS": {"type": "number", "minimum": 0, "maximum": 1000},
+            "retireAbove": {"type": "number", "minimum": 0, "maximum": 1},
+            "status": {"$ref": "#/properties/crash/definitions/status"},
+            "source": {"type": "string", "minLength": 1}
+          }
+        },
+        "contact": {
+          "type": "object", "additionalProperties": false, "required": ["geometry", "noseTailShare", "spinShare", "yawRateDegS", "lateralKickMs", "severity", "status", "source"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "geometry": {"type": "boolean"},
+            "noseTailShare": {"type": "number", "minimum": 0, "maximum": 2},
+            "spinShare": {"type": "number", "minimum": 0, "maximum": 1},
+            "yawRateDegS": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000},
+            "lateralKickMs": {"type": "number", "minimum": 0, "maximum": 20},
+            "severity": {"type": "object", "additionalProperties": false, "required": ["retire", "suspension", "wing", "puncture", "loss"], "properties": {"retire": {"type": "number", "minimum": 0, "maximum": 1}, "suspension": {"type": "number", "minimum": 0, "maximum": 1}, "wing": {"type": "number", "minimum": 0, "maximum": 1}, "puncture": {"type": "number", "minimum": 0, "maximum": 1}, "loss": {"type": "number", "minimum": 0, "maximum": 1}}},
+            "status": {"$ref": "#/properties/crash/definitions/status"},
+            "source": {"type": "string", "minLength": 1}
+          }
+        },
+        "retired": {
+          "type": "object", "additionalProperties": false, "required": ["yawRateDegS", "parkDecelG", "parkLateralMs", "parkOffEdgeM", "parkCrawlKmh", "limpShare", "status", "source"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "yawRateDegS": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000},
+            "parkDecelG": {"type": "number", "exclusiveMinimum": 0, "maximum": 5},
+            "parkLateralMs": {"type": "number", "exclusiveMinimum": 0, "maximum": 20},
+            "parkOffEdgeM": {"type": "number", "minimum": 0, "maximum": 50},
+            "parkCrawlKmh": {"type": "number", "exclusiveMinimum": 0, "maximum": 100},
+            "limpShare": {"type": "number", "minimum": 0, "maximum": 1},
+            "status": {"$ref": "#/properties/crash/definitions/status"},
+            "source": {"type": "string", "minLength": 1}
+          }
+        },
+        "loss": {
+          "type": "object", "additionalProperties": false, "required": ["giveBackShare", "status", "source"],
+          "properties": {"$comment": {"type": "string"}, "giveBackShare": {"type": "number", "minimum": 0, "maximum": 1}, "status": {"$ref": "#/properties/crash/definitions/status"}, "source": {"type": "string", "minLength": 1}}
+        },
+        "smoke": {
+          "type": "object", "additionalProperties": false, "required": ["slideRate", "lockupRate", "dustRate", "dustMinKmh", "failureRate", "status", "source"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "slideRate": {"type": "number", "minimum": 0, "maximum": 100},
+            "lockupRate": {"type": "number", "minimum": 0, "maximum": 100},
+            "dustRate": {"type": "number", "minimum": 0, "maximum": 100},
+            "dustMinKmh": {"type": "number", "minimum": 0, "maximum": 200},
+            "failureRate": {"type": "number", "minimum": 0, "maximum": 100},
+            "status": {"$ref": "#/properties/crash/definitions/status"},
+            "source": {"type": "string", "minLength": 1}
+          }
+        },
+        "events": {
+          "type": "object", "additionalProperties": false, "required": ["debrisMinSeverity", "debrisSec", "debrisPieces", "gravelImpactKmh", "gravelSeverityShare", "status", "source"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "debrisMinSeverity": {"type": "number", "minimum": 0, "maximum": 1},
+            "debrisSec": {"type": "number", "minimum": 0, "maximum": 3600},
+            "debrisPieces": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0, "maximum": 100}},
+            "gravelImpactKmh": {"type": "number", "minimum": 0, "maximum": 400},
+            "gravelSeverityShare": {"type": "number", "minimum": 0, "maximum": 1},
+            "status": {"$ref": "#/properties/crash/definitions/status"},
+            "source": {"type": "string", "minLength": 1}
           }
         }
       }

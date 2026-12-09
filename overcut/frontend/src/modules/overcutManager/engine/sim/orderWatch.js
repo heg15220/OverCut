@@ -33,7 +33,7 @@ const CAR_EVENTS = new Set(["mistake", "contact", "dnf", "issue", "puncture", "p
 
 /** Is car `i` paying something that slows it this step (an error, a touch, a squeeze)? */
 const hurt = (sim, i) =>
-  sim.delay[i] > 0 || sim.spinLeft[i] > 0 || sim.incident[i] !== null || sim.offM[i] > 0 || sim.recoverUntil[i] > sim.clock || (sim.squeezeDelay && sim.squeezeDelay[i] > 0) || (sim.squeezeUntil && sim.squeezeUntil[i] > sim.clock);
+  sim.delay[i] > 0 || sim.spinLeft[i] > 0 || (sim.crash && (sim.crash.off[i] === 1 || sim.crash.settle[i] === 1)) || sim.incident[i] !== null || sim.offM[i] > 0 || sim.recoverUntil[i] > sim.clock || (sim.squeezeDelay && sim.squeezeDelay[i] > 0) || (sim.squeezeUntil && sim.squeezeUntil[i] > sim.clock);
 
 /** The duel links of the step: `i·n + j` for every car `i` fighting `j` (its duel, its straight pass). */
 const linksOf = (sim, out) => {
@@ -120,6 +120,9 @@ export const watchOrder = ({ seed, year = 2024, teamId = "ferrari", circuit = nu
       if (sim.clock < c.at) continue;
       confirm.splice(k, 1);
       if (!sim.active[c.a] || !sim.active[c.b] || sim.inPit[c.a] !== 0 || sim.inPit[c.b] !== 0 || state.safetyCar || sim.red) continue;
+      // INC-1: a car spun or sent off by a touch since the pass (crash.js episode, or still getting back up to speed) is
+      // gone from the fight as one in the pit lane is.
+      if (sim.crash && (sim.crash.off[c.a] || sim.crash.settle[c.a] || sim.crash.off[c.b] || sim.crash.settle[c.b])) continue;
       seen.confirmed += 1;
       if (sim.P[c.a] <= sim.P[c.b]) {
         seen.inverted += 1;

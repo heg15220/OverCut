@@ -92,6 +92,7 @@ import { cornerRatioOf, downforceCutOf, dragCutOf, towStep, wakePhysicsSetup } f
 import { ENERGY, cellsFor, energyPlanOf, ersSpecOf, fuelEraOf, fuelFlowOf, lapDeployOf, referenceDeployOf, storeKwAt, traceDriveOf } from "../energy";
 import { SC_BALANCE, neutralAfter, neutralLeader, neutralLine, neutralStep, pitClosedFor, scLimit, scRateCap, scSnapshot, unlapExempt, vscDeltaStep, vscRate, vscSnapshot, weaveOf } from "./safetyCar";
 import { TYRE_THERMAL, heatStep, legacyIndexOf, loadOf, windowFor } from "../tyres/thermal";
+import { CAUSE, carImpact, contactSpins, contactVictim, cosmeticStep, crashOn, crashSetup, crashStep, crashView, kickOf, lineAt as crashLineAt, lossStep, packDamage, rejoinCar, startRetired, startSpin, startWide } from "./crash";
 
 export const SIM_BALANCE = balanceData;
 
@@ -452,7 +453,37 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
   // once for the race; with all of them off nothing below is set and the race is the one before OVT-1 (RNF-05).
   sim.ovt = ovtSetup(state, sim, track);
   if (preStart) sim.pre = preStartOf(state, preStart);
+  // INC-1 (INCIDENTS §4.1; RF-SIM-09, RF-SIM-15): the physics of a car out of control, on its own `${seed}::step::crash`
+  // stream (crash.js); null with race-physics.json crash.enabled off (the step race of before, byte for byte).
+  sim.crash = crashOn() ? crashSetup({ track, tables, side: sim.side, n, year: rules.year ?? state.year, seed }) : null;
+  if (sim.crash) {
+    // §4.2: who takes a touch's outcome by the pair's geometry, and the touch's impact and spin (duel.js contact).
+    sim.contactVictim = (a, b, drawn, kind) => contactVictim(sim, a, b, drawn, kind);
+    sim.contactSpin = (victim, other, outcome, lost, corner) => touchOf(state, victim, other, outcome, lost, corner);
+  }
   return state;
+};
+
+/** The sign of corner `corner` (+ right-hander), 0 when unknown. */
+const turnSignOf = (sim, corner) => {
+  if (corner === null || corner === undefined) return 0;
+  const apex = sim.tables.apexes ? sim.tables.apexes.find((item) => item.corner === corner) : null;
+  return apex ? apex.sign || 0 : 0;
+};
+
+/**
+ * INC-1 §4.2 (RF-SIM-09): a touch's outcome on car `victim` (from `other`), its seconds `lost` (race.js applyContact):
+ * the impact event for the view and, for an outcome of only time ("loss"), a spin on contact.spinShare of them whose
+ * loss is those seconds (crash.js). Returns the seconds still to be paid as a delay (0 when the spin pays them).
+ */
+const touchOf = (state, victim, other, outcome, lost, corner) => {
+  const sim = state._sim;
+  if (!sim.crash || !sim.active[victim] || sim.inPit[victim] !== 0) return lost;
+  if (other >= 0) carImpact(state, victim, other, outcome.kind, pushEvent);
+  if (outcome.kind !== "loss" || sim.crash.off[victim] || !contactSpins(sim)) return lost;
+  if (sim.duelOther[victim] >= 0) endDuel(sim, victim);
+  startSpin(state, victim, { target: lost, turn: turnSignOf(sim, corner), yawRateDegS: sim.crash.data.contact.yawRateDegS, kickMs: other >= 0 ? kickOf(sim, victim, other) : 0, cause: CAUSE.CONTACT });
+  return 0;
 };
 
 /**
@@ -1172,6 +1203,12 @@ const retireCar = (state, i, reason, corner) => {
   if (state.safetyCar && state.safetyCar.since === undefined) state.safetyCar.since = scSince(state);
   syncYellows(state);
   car.history.push({ lap, start: sim.lapStart[i], end: sim.clock, retired: true, share });
+  // INC-1 (§4.1, §5 "coche retirado"): already counted above; from now on the car moves for the view only - a crash slides
+  // on to the barrier or to a stop (CRASHED), anything else pulls over off the road (PARKED). Not in the pit lane.
+  if (sim.crash && sim.inPit[i] === 0) {
+    const crash = (reason === "accident" || reason === "collision") && !(car.retireAtLine && lap >= car.retireAtLine);
+    startRetired(state, i, { crash, turn: turnSignOf(sim, corner) });
+  }
   sim.active[i] = 0;
   sim.inPit[i] = 0;
   if (sim.duelOther[i] >= 0) endDuel(sim, i);
@@ -1224,16 +1261,18 @@ const buildRing = (sim) => {
   // Keep the previous ring order for the cars still in it, then add rejoining ones.
   const seen = sim.seen || (sim.seen = new Uint8Array(sim.n));
   seen.fill(0);
+  // INC-1: a car in an episode (crash.js) is off the ring of cars on the road until it rejoins.
+  const crashOff = sim.crash ? sim.crash.off : null;
   for (let k = 0; k < sim.ringSize; k += 1) {
     const i = sim.ring[k];
-    if (sim.active[i] && sim.inPit[i] === 0) {
+    if (sim.active[i] && sim.inPit[i] === 0 && !(crashOff && crashOff[i])) {
       sim.ring[size] = i;
       size += 1;
       seen[i] = 1;
     }
   }
   for (let i = 0; i < sim.n; i += 1) {
-    if (!seen[i] && sim.active[i] && sim.inPit[i] === 0) {
+    if (!seen[i] && sim.active[i] && sim.inPit[i] === 0 && !(crashOff && crashOff[i])) {
       sim.ring[size] = i;
       size += 1;
     }
@@ -1340,6 +1379,12 @@ const advance = (state, i) => {
   const floor = 0.5 * sim.budget[i] * base;
   let rate = 1 / (span > floor ? span : floor);
   let mult = 1;
+  // INC-1 (§4.1): a car out of control moves by its own physics (crash.js) until it is back on the road.
+  if (sim.crash && sim.crash.off[i]) {
+    advanceCrash(state, i, rate);
+    return;
+  }
+  const paceRate = rate;
 
   const N = sim.neutral && sim.neutral.ref === sc ? sim.neutral : null;
   // §5.4.1: no tow carried through a neutralisation; out of anyone's wake the excess fades with the car's own drag.
@@ -1632,6 +1677,8 @@ const advance = (state, i) => {
       sim.lapFlags[i] |= 8;
     }
   }
+  // INC-1 (§4.1, SRS 4.2): back on the road after an episode, the time lost is measured until the car is up to speed again.
+  if (sim.crash && sim.crash.settle[i]) settleCrash(state, i, tau1 - tau0, paceRate, sim.rejoinV[i] === 0 || Boolean(sc) || Boolean(sim.red));
   sim.heldStep[i] = P1 < Pfree ? 1 : 0;
   sim.v[i] = ((P1 - sim.P0[i]) * tables.length) / dt;
   sim.P[i] = P1;
@@ -1647,6 +1694,62 @@ const advance = (state, i) => {
     const going = sim.mode === SIM_MODE.SESSION && sim.onLine ? sim.onLine(state, i, laps + 1, tc) !== false : endLap(state, i, laps + 1, tc);
     if (going) checkpoints(state, i, 0, sim.tau[i]);
   }
+};
+
+/**
+ * INC-1 (INCIDENTS §4.1; RF-SIM-01, RF-SIM-09): one step of car `i` out of control - its episode's motion (crash.js
+ * crashStep: slide, stop, the way back, the gap at the edge), never backwards along the road; the time lost against its
+ * own pace there (`rate`, the time share a second it would cover) is measured for the settlement (SRS 4.2). The line
+ * and the checkpoints of the lap run as for any car; back on the road it rejoins the ring next step.
+ */
+const advanceCrash = (state, i, rate) => {
+  const sim = state._sim;
+  const C = sim.crash;
+  const { tables, dt } = sim;
+  const tau0 = sim.tau[i];
+  const laps = sim.laps[i];
+  const back = crashStep(state, i, pushEvent);
+  if (C.P[i] < sim.P0[i]) C.P[i] = sim.P0[i];
+  const P1 = C.P[i];
+  const dRel = P1 - laps;
+  let tau1 = dRel >= 1 ? 1 + tauAtD(tables, dRel - 1) : tauAtD(tables, dRel);
+  if (tau1 < tau0) tau1 = tau0;
+  sim.lat[i] = C.y[i] - crashLineAt(C, P1);
+  sim.v[i] = Math.hypot(C.vs[i], C.vy[i]);
+  sim.P[i] = P1;
+  sim.tau[i] = tau1;
+  sim.heldStep[i] = 0;
+  sim.lapFlags[i] |= 18;
+  lossStep(C, i, dt, tau1 - tau0, rate, false);
+  if (back) rejoinCar(state, i);
+  checkpoints(state, i, tau0, Math.min(tau1, 1));
+  if (sim.active[i] && tau1 >= 1) {
+    const tc = sim.clock - dt + (dt * (1 - tau0)) / Math.max(1e-12, tau1 - tau0);
+    sim.laps[i] = laps + 1;
+    sim.tau[i] = tau1 - 1;
+    if (endLap(state, i, laps + 1, tc)) checkpoints(state, i, 0, sim.tau[i]);
+  }
+};
+
+/**
+ * INC-1 (SRS 4.2): the settlement of an episode once car `i` is back up to speed (`done`) - what the motion cost less
+ * than the quick mode's seconds is paid as an error's delay (mistake.kinds slowFactor), what it cost more is given
+ * back over the lap as the launch is (powertrain debt, crash.loss.giveBackShare). Measured until then (lossStep).
+ */
+const settleCrash = (state, i, dTau, rate, done) => {
+  const sim = state._sim;
+  const residual = lossStep(sim.crash, i, sim.dt, dTau, rate, done, sim.clock);
+  if (residual === null) return;
+  if (residual > 0) {
+    sim.delay[i] += residual;
+    if (!sim.incident[i]) sim.recoverUntil[i] = Math.max(sim.recoverUntil[i], sim.clock + physicsData.mistake.recoverySec);
+    return;
+  }
+  sim.drive.debt[i] -= residual * sim.crash.data.loss.giveBackShare;
+  if (sim.incident[i]) {
+    sim.recoverUntil[i] = sim.clock + physicsData.mistake.recoverySec;
+    sim.incident[i] = null;
+  } else sim.recoverUntil[i] = Math.max(sim.recoverUntil[i], sim.clock + physicsData.mistake.recoverySec);
 };
 
 /**
@@ -1737,12 +1840,17 @@ const firstCorner = (state, i, lap) => {
   const outcome = plan.outcomes[car.id];
   const contact = plan.contacts.find((row) => row.ids.includes(car.id));
   const otherId = contact ? contact.ids.find((id) => id !== car.id) : null;
+  // INC-1 (§3.2): the other car of the touch, for the impact the view draws.
+  const other = otherId ? state.cars.findIndex((item) => item.id === otherId) : -1;
   if (outcome.kind === "retire") {
     pushEvent(state, lap, { type: "contact", carId: car.id, otherId, corner: plan.corner, outcome: "retire", turnOne: true });
+    if (sim.crash) touchOf(state, i, other, outcome, 0, plan.corner);
     retireCar(state, i, "collision", plan.corner);
     return true;
   }
-  sim.delay[i] += applyContact(state, car, outcome, { otherId, corner: plan.corner, stream: sim.streams.incidents, lap, raceLap: sim.leaderLap, turnOne: true });
+  const lost = applyContact(state, car, outcome, { otherId, corner: plan.corner, stream: sim.streams.incidents, lap, raceLap: sim.leaderLap, turnOne: true });
+  // INC-1 (§4.2): a first-corner touch of only time may spin the car (crash.js); the spin pays those seconds.
+  sim.delay[i] += sim.crash ? touchOf(state, i, other, outcome, lost, plan.corner) : lost;
   sim.afterIncident();
   return false;
 };
@@ -1788,28 +1896,47 @@ const checkpoints = (state, i, from, to) => {
   }
   if (sim.mistakeTau[i] >= 0 && (sim.mistakeTau[i] > from && sim.mistakeTau[i] <= to)) {
     sim.mistakeTau[i] = -1;
-    sim.delay[i] += car.pendingMistake;
-    // WP8: the kind decides how the time goes (race-physics.json mistake.kinds).
-    const how = physicsData.mistake.kinds[car.mistakeKind] || physicsData.mistake.kinds.lockup;
-    sim.incident[i] = car.mistakeKind || "lockup";
-    sim.mistakeSlow[i] = how.slowFactor;
-    sim.spinLeft[i] = car.pendingMistake * how.stopShare;
-    const turn = sim.tables.attacks.find((attack) => attack.corner === sim.mistakeCorner[i]);
-    // Wide on the exit: to the outside of the corner (sign + = right-hander, outside = left).
-    sim.wideSign[i] = how.wide ? -(turn?.sign ?? 1) : 0;
-    // SIM-7 errores-visibles (F1M24-GAMEPLAY §1.7 lon[i], §2.10): the lock-up at the start of the error, and the
-    // trip through the run-off on the outside for the kinds that leave the road (race-physics.json mistake.recovery).
-    sim.lonUntil[i] = sim.clock + (how.lockupSec || 0);
-    const recovery = physicsData.mistake.recovery;
-    sim.offSide[i] = recovery && recovery.path && recovery.kinds.includes(sim.incident[i]) ? sim.wideSign[i] || -(turn?.sign ?? 1) : 0;
-    if (sim.duelOther[i] >= 0) endDuel(sim, i);
-    sim.lapFlags[i] |= 2;
-    const corner = sim.mistakeCorner[i] || null;
-    pushEvent(state, lap, { type: "mistake", carId: car.id, kind: car.mistakeKind, corner, loss: Math.round(car.pendingMistake * 10) / 10 });
-    // A car stopped or off the road at a corner: yellow flags there, as in the quick mode (RF-SIM-10).
-    if (!state.safetyCar && raceBalance.raceControl.yellow.mistakeKinds.includes(car.mistakeKind)) {
-      waveYellow(state, corner, car.id, lap);
-      syncYellows(state);
+    // INC-1 (§4.1): with the crash physics a spin or a wide is driven (crash.js) and its loss is the motion's; the quick
+    // mode's seconds are its target (SRS 4.2). A lock-up stays a delay paid at its pace. An error during an episode adds
+    // its seconds to the episode's.
+    const driven = Boolean(sim.crash) && (car.mistakeKind === "spin" || car.mistakeKind === "wide");
+    const merged = driven && sim.crash.off[i] === 1;
+    if (merged) {
+      sim.crash.target[i] += car.pendingMistake;
+      pushEvent(state, lap, { type: "mistake", carId: car.id, kind: car.mistakeKind, corner: sim.mistakeCorner[i] || null, loss: Math.round(car.pendingMistake * 10) / 10 });
+    } else {
+      if (!driven) sim.delay[i] += car.pendingMistake;
+      // WP8: the kind decides how the time goes (race-physics.json mistake.kinds).
+      const how = physicsData.mistake.kinds[car.mistakeKind] || physicsData.mistake.kinds.lockup;
+      sim.incident[i] = car.mistakeKind || "lockup";
+      sim.mistakeSlow[i] = how.slowFactor;
+      sim.spinLeft[i] = car.pendingMistake * how.stopShare;
+      const turn = sim.tables.attacks.find((attack) => attack.corner === sim.mistakeCorner[i]);
+      // Wide on the exit: to the outside of the corner (sign + = right-hander, outside = left).
+      sim.wideSign[i] = how.wide ? -(turn?.sign ?? 1) : 0;
+      // SIM-7 errores-visibles (F1M24-GAMEPLAY §1.7 lon[i], §2.10): the lock-up at the start of the error, and the
+      // trip through the run-off on the outside for the kinds that leave the road (race-physics.json mistake.recovery).
+      sim.lonUntil[i] = sim.clock + (how.lockupSec || 0);
+      const recovery = physicsData.mistake.recovery;
+      sim.offSide[i] = recovery && recovery.path && recovery.kinds.includes(sim.incident[i]) ? sim.wideSign[i] || -(turn?.sign ?? 1) : 0;
+      if (sim.duelOther[i] >= 0) endDuel(sim, i);
+      if (driven) {
+        // The trip off the road is the physics' own (crash.js), not the old WIDE target and run-off offset.
+        sim.spinLeft[i] = 0;
+        sim.wideSign[i] = 0;
+        sim.offSide[i] = 0;
+        const sign = turn ? turn.sign || 0 : turnSignOf(sim, sim.mistakeCorner[i] || null);
+        if (car.mistakeKind === "spin") startSpin(state, i, { target: car.pendingMistake, turn: sign });
+        else startWide(state, i, { target: car.pendingMistake, turn: sign });
+      }
+      sim.lapFlags[i] |= 2;
+      const corner = sim.mistakeCorner[i] || null;
+      pushEvent(state, lap, { type: "mistake", carId: car.id, kind: car.mistakeKind, corner, loss: Math.round(car.pendingMistake * 10) / 10 });
+      // A car stopped or off the road at a corner: yellow flags there, as in the quick mode (RF-SIM-10).
+      if (!state.safetyCar && raceBalance.raceControl.yellow.mistakeKinds.includes(car.mistakeKind)) {
+        waveYellow(state, corner, car.id, lap);
+        syncYellows(state);
+      }
     }
   }
   // SIM-7: the track-limits offence rolled at the line, judged at its corner (the lap deleted, the era's ladder).
@@ -1830,8 +1957,10 @@ const checkpoints = (state, i, from, to) => {
   // HUD-PIT HP-4 capa 2: the call is made `approachMetres` before the lane leaves the track, so a car that pits is on
   // the pit side of the road (lateral.js, lane PIT) when it gets there.
   const approach = sim.lane.approach;
-  if (!session && approach && sim.inPit[i] === 0 && (approach.tau > from && approach.tau <= to)) callPit(state, i, lap);
-  if (!session && sim.inPit[i] === 0 && (tables.pitEntryTau > from && tables.pitEntryTau <= to)) enterPit(state, i, lap);
+  // INC-1: a car out of control does not take the pit lane until it is back on the road.
+  const loose = Boolean(sim.crash) && sim.crash.off[i] === 1;
+  if (!session && !loose && approach && sim.inPit[i] === 0 && (approach.tau > from && approach.tau <= to)) callPit(state, i, lap);
+  if (!session && !loose && sim.inPit[i] === 0 && (tables.pitEntryTau > from && tables.pitEntryTau <= to)) enterPit(state, i, lap);
   if (sim.inPit[i] === 2 && (tables.pitExitTau > from && tables.pitExitTau <= to)) {
     sim.inPit[i] = 0;
     rejoin(sim, i);
@@ -2858,6 +2987,12 @@ export const stepOnce = (state) => {
       advance(state, i);
     }
   }
+  // INC-1 (§4.1): the cars out of control move by their own physics (off the ring), then the retired ones for the view.
+  if (sim.crash) {
+    const C = sim.crash;
+    for (let i = 0; i < sim.n; i += 1) if (sim.active[i] && C.off[i] && sim.inPit[i] === 0) advance(state, i);
+    for (let i = 0; i < sim.n; i += 1) if (C.cos[i]) cosmeticStep(state, i, pushEvent);
+  }
   // SIM-C3 (PIT-C2 handover, AUD-C7): the end of the painted exit line for the cars just out of the lane.
   const exitWatch = sim.lane.exitShare0;
   for (let i = 0; i < sim.n; i += 1) if (Number.isFinite(exitWatch[i]) && sim.lane.exitT0[i] < sim.clock) exitLineStep(state, i);
@@ -3186,19 +3321,23 @@ export const stopPlanOf = (state, i) => {
 /** Where every car is right now, for a live view that reads the step sim directly. */
 export const snapshot = (state) => {
   const sim = state._sim;
-  const cars = state.cars.map((car, i) => ({
+  const cars = state.cars.map((car, i) => {
+    // INC-1 (INCIDENTS §3.1): the incident's pose and state; a retired car moving for the view has its own place.
+    const cv = sim.crash ? crashView(sim, i, car, lonOf(sim, i) === "LOCKUP") : null;
+    const pose = cv && cv.pose;
+    return {
     id: car.id,
     lap: sim.laps[i] + 1,
     // SIM-3: past the flag, the cooldown lap's pose (its own arrays).
-    progress: sim.cool[i] ? sim.coolP[i] : sim.P[i],
-    share: frac(sim.cool[i] ? sim.coolP[i] : sim.P[i]),
-    lateral: sim.cool[i] ? sim.coolLat[i] : sim.lat[i],
+    progress: pose ? pose.progress : sim.cool[i] ? sim.coolP[i] : sim.P[i],
+    share: frac(pose ? pose.progress : sim.cool[i] ? sim.coolP[i] : sim.P[i]),
+    lateral: pose ? pose.lateral : sim.cool[i] ? sim.coolLat[i] : sim.lat[i],
     // GS-07 / VIEW-08 (F1M24-CHINA §1.5): the racing line's offset from the centreline where the car is (metres, + right
     // of travel; engine/trackData.js positionAt, the view's own placement) and the car's distance from the centreline
     // (line + lateral), in every phase on the road - start, safety car and cooldown lap included; null in the pit lane.
     ...lineOf(sim, i),
     // SIM-FISICA §3.7: speed on the road (m/s), from the sim - the view no longer infers it.
-    v: sim.cool[i] ? sim.coolV[i] : sim.inPit[i] !== 0 && sim.lane.cars.prof[i] ? sim.lane.cars.v[i] : sim.v[i],
+    v: pose ? pose.v : sim.cool[i] ? sim.coolV[i] : sim.inPit[i] !== 0 && sim.lane.cars.prof[i] ? sim.lane.cars.v[i] : sim.v[i],
     inPit: sim.inPit[i] !== 0,
     // RF-SIM-12 (WP6/WP7): where in the pit lane, how fast, and the stage of the stop.
     pit: sim.inPit[i] !== 0 && sim.lane.cars.prof[i] ? { phase: PHASE_NAMES[sim.lane.cars.phase[i]], v: sim.lane.cars.v[i], stage: sim.lane.cars.stage[i] } : null,
@@ -3222,9 +3361,18 @@ export const snapshot = (state) => {
     // SIM-7 (F1M24-GAMEPLAY §1.7 `lon[i]`): "NORMAL" | "LOCKUP" | "SPIN" (race-physics.json mistake.kinds[].lon).
     lon: lonOf(sim, i),
     // SIM-7 (mistake.recovery.path): beyond the asphalt edge on `side` (+1 right, -1 left), going OUT or REJOINing.
-    offTrack: sim.offM[i] > 0 ? { metres: Math.round(sim.offM[i] * 100) / 100, side: sim.offSide[i], phase: sim.incident[i] ? "OUT" : "REJOIN" } : null,
+    // INC-1: with the crash physics, beyond the painted edge in the episode (crash.js; already inside `lateral`).
+    offTrack: cv && cv.offTrack !== undefined ? cv.offTrack : sim.offM[i] > 0 ? { metres: Math.round(sim.offM[i] * 100) / 100, side: sim.offSide[i], phase: sim.incident[i] ? "OUT" : "REJOIN" } : null,
     // SIM-7 (§1.7 `damage[i]`): front wing and floor as RF-DEV-08 states, a puncture, s a lap lost; null undamaged.
-    damage: damageOf(car),
+    // INC-1/INC-2 (INCIDENTS §3.1): `damage.states` the parts as integers 0-3 (dm in the trail).
+    damage: damageWithStates(car, sim, i),
+    // INC-1 (INCIDENTS §3.1): yaw against the road (rad, + nose right; 0 in NORMAL), motion (crash.js MOTION), surface,
+    // tyre smoke / dust ({kind, rate}) and the share of power or grip left (limp).
+    yaw: cv ? cv.yaw : 0,
+    motion: cv ? cv.motion : 0,
+    surface: cv ? cv.surface : 0,
+    smoke: cv ? cv.smoke : { kind: 0, rate: 0 },
+    limp: cv ? cv.limp : 1,
     // SIM-7: the driver's tactics and track-limits offences so far (HUD-7).
     tactics: car.tactics || null,
     trackLimits: car.trackLimits || 0,
@@ -3249,7 +3397,8 @@ export const snapshot = (state) => {
     // RF-SIM-01 / RF-SIM-02 / RF-3D-05 (steering.js; contract with three/): road-wheel and steering-wheel angle (rad,
     // + = right) from the path the car drives where it is, the era's ratio and lock; null in the pit lane.
     ...steerOf(sim, i),
-  }));
+    };
+  });
   // SIM-3 / F1M24-GAMEPLAY §1.7 `snapshot.start` (on the array, so `snapshot(state)[i]` stays per car).
   cars.start = startOf(state);
   // SIM-5 / F1M24-GAMEPLAY §1.7 `snapshot.sc` and `snapshot.vsc` (null without one).
@@ -3261,6 +3410,22 @@ export const snapshot = (state) => {
   cars.weather = weatherOf(state);
   cars.spray = state.cars.map((car, i) => sprayOf(state, i));
   return cars;
+};
+
+/**
+ * SIM-7 `damage` (damageOf: front wing and floor as RF-DEV-08 words, puncture, s a lap - what the HUD reads) plus, with
+ * the crash physics, INCIDENTS §3.1's integer states in `states` {frontWing, rearWing, floor, susp[4], puncture[4]}
+ * (packDamage packs them into the trail's `dm`); null on an undamaged car, as before.
+ */
+const STATE_INDEX = { perfect: 0, light: 1, heavy: 2, destroyed: 3 };
+const damageWithStates = (car, sim, i) => {
+  const base = damageOf(car);
+  if (!base || !sim.crash) return base;
+  const parts = car.parts || null;
+  const states = parts
+    ? { frontWing: parts.frontWing, rearWing: parts.rearWing, floor: parts.floor, susp: parts.susp.slice(), puncture: parts.tyre.map((t) => t >= 2) }
+    : { frontWing: STATE_INDEX[base.frontWing] || 0, rearWing: 0, floor: Math.min(2, STATE_INDEX[base.floor] || 0), susp: [0, 0, 0, 0], puncture: [false, false, Boolean(base.puncture), false] };
+  return { ...base, states };
 };
 
 /**

@@ -272,7 +272,11 @@ describe("SIM-7 errores-visibles · lon[i] and the trip through the run-off (F1M
     expect(seen.LOCKUP).toBeGreaterThan(0);
     expect(seen.SPIN + seen.offSpin).toBeGreaterThan(0);
     expect(seen.offMax).toBeGreaterThan(0);
-    expect(seen.offMax).toBeLessThanOrEqual(RECOVERY.runoffMetres + 1e-9);
+    // INC-1 (INCIDENTS §4.1): with the crash physics the trip is the motion's, up to the barrier of the run-off
+    // (race-physics.json crash.runoffDefault); without it, the old fixed run-off.
+    const crash = physicsData.crash;
+    const runoff = crash && crash.enabled ? Math.max(...Object.values(crash.runoffDefault.byKind).map((row) => row.widthM), crash.runoffDefault.straight.widthM, crash.runoffDefault.inside.widthM) : RECOVERY.runoffMetres;
+    expect(seen.offMax).toBeLessThanOrEqual(runoff + 1e-6);
     expect(seen.rejoined).toBeGreaterThan(0);
   });
 });

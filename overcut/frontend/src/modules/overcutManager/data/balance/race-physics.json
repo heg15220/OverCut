@@ -673,6 +673,134 @@
       "status": "NV"
     }
   },
+  "crash": {
+    "$comment": "INC-1 de docs/manager/INCIDENTS.md (§3, §4.1, §4.2; RF-SIM-01, RF-SIM-09, RF-SIM-10, RF-SIM-15, RNF-05, RNF-07): física de incidentes del modo por pasos (engine/sim/crash.js, flujo propio ${seed}::step::crash). Un coche fuera de control (trompo, salida ancha, toque con giro, abandono) deja la trazada: orientación (yaw) y velocidad en el marco de la carretera, integradas en subpasos de subStepSec solo para los coches que no van en NORMAL. El trompo conserva su velocidad y su dirección (la carretera gira por debajo y sale por fuera por geometría) y se frena con el agarre de la superficie; para (stop), gira hacia la pista, avanza al borde, espera hueco (rejoin) y vuelve. La pérdida de tiempo es la del movimiento; el presupuesto del error del modo rápido (race.js rollMistake) sigue siendo el objetivo medio: lo que el movimiento cuesta de menos se paga al volver a ritmo reducido (mistake.kinds) y lo que cuesta de más se devuelve en el resto de la vuelta como el arranque (shapeDrive), en la parte loss.giveBackShare (SRS 4.2, mistakes.test.js ±15 %). Los abandonos (accidente, choque, avería) no cambian de número ni de momento (race.js retire en el mismo paso): después, el coche se mueve solo para la vista hasta CRASHED (contra la barrera o parado fuera) o PARKED (apartado en la escapatoria). enabled=false: el modo por pasos de antes byte a byte. Todo NV salvo lo marcado V (vídeos de F1M24, INCIDENTS §1) o S.",
+    "enabled": true,
+    "status": "pending",
+    "subStepSec": 0.05,
+    "surfaces": {
+      "$comment": "Coeficiente de agarre deslizando (deceleración μ·g) por superficie (§3.1 sf: 0 pista, 1 piano, 2 hierba, 3 grava, 4 escapatoria de asfalto). En grava el coche se hunde: μ crece sinkPerSec por segundo sobre ella hasta muMax. aero: mientras desliza, la carga (downforcePerV2·v², m/s² por (m/s)²) sube la fuerza normal y la resistencia (dragPerV2·v²) frena aparte: deceleración = μ·(g + downforcePerV2·v²) + dragPerV2·v² (½ρ·ClA/m y ½ρ·CdA/m de un coche moderno reducidos a la mitad por ir de lado, NV).",
+      "track": {"mu": 1.2},
+      "kerb": {"mu": 1.0},
+      "grass": {"mu": 0.5},
+      "gravel": {"mu": 0.9, "sinkPerSec": 0.6, "muMax": 1.8},
+      "runoff": {"mu": 1.1},
+      "aero": {"downforcePerV2": 0.0015, "dragPerV2": 0.0009},
+      "status": "pending",
+      "source": "S, aproximado: neumático deslizando sobre asfalto seco 0,7-1,0; hierba seca 0,3-0,4; grava de escapatoria 0,5-1,0 según hundimiento (estudios de escapatorias de la FIA y del ISC, órdenes de magnitud, sin medir por circuito). NV."
+    },
+    "spin": {
+      "$comment": "Trompo (mistake kind spin y toque con giro): velocidad de giro inicial yawRateDegS con la trasera hacia el exterior, que se frena para sumar totalYawDeg de giro propio; humo de neumático (sk 1) mientras desliza, a lo sumo smokeSec. Por debajo de stopKmh el coche se para y espera stopSec antes de volver.",
+      "yawRateDegS": 200,
+      "totalYawDeg": 360,
+      "smokeSec": 2,
+      "stopKmh": 6,
+      "stopSec": 1,
+      "status": "pending",
+      "source": "V: trompo de OCO, Baréin 104:29 (repetición 104:38-104:47): ≈ 180° en 0,8-1,0 s (≈ 200°/s), ≈ 360° en total, humo ≈ 2 s, parado ≈ 1 s, ≈ 5 s hasta volver (INCIDENTS §1). stopKmh de diseño, NV."
+    },
+    "wide": {
+      "$comment": "Salida ancha (mistake kind wide): el coche gira solo followShare de lo que gira la carretera (subviraje) mientras frena a brakeG·g hasta minShare de su velocidad, con un giro yawDeg hacia dentro; recorre la escapatoria hasta outM más allá del borde (o maxOutSec) y vuelve hacia la pista a backRateMs de lado, cediendo a quien llegue (rejoin.gapSec) a lo largo del borde.",
+      "followShare": 0.85,
+      "brakeG": 0.6,
+      "minShare": 0.7,
+      "yawDeg": 6,
+      "outM": 3,
+      "maxOutSec": 2,
+      "backRateMs": 4,
+      "status": "pending",
+      "source": "NV: diseño propio; la salida ancha del juego de referencia (Baréin, China) vuelve en 2-4 s sin trompo."
+    },
+    "rejoin": {
+      "$comment": "Vuelta a la pista tras parar: gira hacia el sentido de la pista a yawRateDegS hasta quedar a angleDeg de él (hacia la pista si está fuera), avanza a speedKmh, y en el borde (edgeM) espera a que nadie le alcance en menos de gapSec por detrás (a la velocidad con que se le acerca: una salida ancha que corre junto al tráfico solo cede a los más rápidos; un coche que se ha quedado en el asfalto sale ya, esperar allí corta la pista); maxWaitSec y maxEpisodeSec son topes de seguridad. Ya en el asfalto acelera con la ley de tracción de la salida del pit lane (pitLane.js rejoinAccel). recoverySec: segundos sin atacar tras volver (como mistake.recoverySec).",
+      "yawRateDegS": 90,
+      "angleDeg": 45,
+      "speedKmh": 60,
+      "minSpeedShare": 0.3,
+      "edgeM": 2,
+      "gapSec": 1.5,
+      "maxWaitSec": 20,
+      "maxEpisodeSec": 40,
+      "status": "pending",
+      "source": "V: cruza el piano despacio (≈ 2 s) y acelera (Baréin 104:44-104:47). gapSec y los topes de diseño, NV."
+    },
+    "runoffDefault": {
+      "$comment": "Escapatoria por defecto mientras no haya un fichero por circuito (data/circuits/<splineId>/runoff.json, trabajo futuro con tools/assets/runoff.mjs): ancho del borde pintado a la barrera (widthM) y superficie, por tipo de curva (trackTables: hairpin/slow/medium/fast por la velocidad de la traza en el vértice) en el exterior, desde entryMetres antes de la curva hasta exitMetres después; el interior de las curvas (inside) y las rectas (straight). En un circuito urbano (duel.tactics.classes.streetRefs) todo es street. Antes de asphaltFrom las escapatorias de asfalto son grava. kerbM: piano junto al borde donde trackKerbs lo tiene.",
+      "kerbM": 1.2,
+      "entryMetres": 60,
+      "exitMetres": 120,
+      "asphaltFrom": 2000,
+      "byKind": {
+        "hairpin": {"widthM": 30, "surface": "runoff"},
+        "slow": {"widthM": 28, "surface": "runoff"},
+        "medium": {"widthM": 24, "surface": "runoff"},
+        "fast": {"widthM": 30, "surface": "gravel"}
+      },
+      "inside": {"widthM": 8, "surface": "grass"},
+      "straight": {"widthM": 10, "surface": "grass"},
+      "street": {"widthM": 2.5, "surface": "runoff"},
+      "status": "pending",
+      "source": "NV: órdenes de magnitud de circuitos de grado 1 (escapatorias de 20-40 m en curvas lentas y medias con asfalto desde los 2000, grava en las rápidas; muros a 1-3 m en urbanos). Sin medir por circuito."
+    },
+    "wall": {
+      "$comment": "Golpe contra la barrera: velocidad normal al muro vn (km/h) → severity = (vn - severityKmh[0]) / (severityKmh[1] - severityKmh[0]) en [0, 1]; rebote con restitution, frotamiento scrub de la velocidad a lo largo y giro yawKickDegS. Un error o un toque no se retira por el golpe (los abandonos son los de f1db, SIM-C3): el daño va a las piezas (INC-2). Un coche ya retirado (accidente, choque) se queda CRASHED.",
+      "restitution": 0.2,
+      "scrub": 0.5,
+      "severityKmh": [8, 110],
+      "yawKickDegS": 120,
+      "retireAbove": 0.6,
+      "status": "pending",
+      "source": "NV: diseño propio; restitución de barreras de neumáticos y TecPro baja (0,1-0,3, S aproximado)."
+    },
+    "contact": {
+      "$comment": "§4.2: el toque de un duelo (duel.js contact) o de la primera curva sigue siendo la tirada de siempre (cuántos y qué consecuencia, race-reliability.json contact); con geometry, quién se lleva qué sale de la pareja: morro contra trasera (desplazamiento lateral < noseTailShare del ancho) → el de detrás el alerón, el de delante el pinchazo o el giro; rueda con rueda → suspensión o pinchazo del lado tocado. Una consecuencia «loss» acaba en trompo con probabilidad spinShare (flujo crash), con giro yawRateDegS y empujón lateral lateralKickMs; su pérdida es la de la tirada. severity: severidad del evento impact por consecuencia.",
+      "geometry": true,
+      "noseTailShare": 0.6,
+      "spinShare": 0.5,
+      "yawRateDegS": 180,
+      "lateralKickMs": 3,
+      "severity": {"retire": 0.9, "suspension": 0.7, "wing": 0.45, "puncture": 0.35, "loss": 0.25},
+      "status": "pending",
+      "source": "V: toque GAS-Sauber, Baréin 91:50 (rueda con rueda, trompo del Sauber de ≈ 360° en 0,8-1 s); toque por detrás en China 39:50 (alerón y restos). Reparto de diseño, NV."
+    },
+    "retired": {
+      "$comment": "Abandonos, solo para la vista (el abandono ya está contado en race.js retire): accidente y choque → trompo hacia el exterior a la velocidad del coche con yawRateDegS hasta la barrera o hasta parar (CRASHED); avería, combustible y suspensión rota → frena a parkDecelG, se aparta hacia la escapatoria más ancha a parkLateralMs hasta parkOffEdgeM más allá del borde y se para (PARKED); por debajo de parkCrawlKmh sigue rodando a esa velocidad hasta salir de la pista.",
+      "yawRateDegS": 240,
+      "parkDecelG": 0.35,
+      "parkLateralMs": 2.5,
+      "parkOffEdgeM": 4,
+      "parkCrawlKmh": 15,
+      "limpShare": 0.3,
+      "status": "pending",
+      "source": "S: en la F1 real un coche averiado busca la escapatoria y aparca detrás de la línea blanca (INCIDENTS §1); valores de diseño, NV."
+    },
+    "loss": {
+      "$comment": "SRS 4.2: el movimiento fija la pérdida; si es menor que el presupuesto del modo rápido, el resto se paga al volver (mistake.kinds slowFactor); si es mayor, giveBackShare del exceso se devuelve en el resto de la vuelta (shapeDrive, como el arranque). 1 = media idéntica a la del modo rápido.",
+      "giveBackShare": 1,
+      "status": "pending",
+      "source": "SRS 4.2 (equivalencia de los dos modos); mistakes.test.js mide la pérdida por trompo y salida ancha frente al modo rápido."
+    },
+    "smoke": {
+      "$comment": "§3.1 sk/skr (rate 0-100): humo de neumático (1) en el trompo a slideRate y en el bloqueo a lockupRate; polvo (5) en hierba o grava a dustRate por encima de dustMinKmh. Los tipos 2-4 (avería) los da car.failure (INC-3).",
+      "slideRate": 90,
+      "lockupRate": 55,
+      "dustRate": 70,
+      "dustMinKmh": 15,
+      "failureRate": 60,
+      "status": "pending",
+      "source": "V: humo blanco a bocanadas de las traseras ≈ 2 s (Baréin 104:29); polvo en la escapatoria (China 39:50). Intensidades de diseño, NV."
+    },
+    "events": {
+      "$comment": "§3.2: un golpe (impact) por encima de debrisMinSeverity deja restos (debris) durante debrisSec; un coche parado o aparcado fuera de la pista llama a los comisarios (marshals) del puesto de la curva más cercana con la bandera de la zona amarilla (yellowZones). Entrar en grava por encima de gravelImpactKmh es un impact de tipo gravel.",
+      "debrisMinSeverity": 0.3,
+      "debrisSec": 90,
+      "debrisPieces": [4, 14],
+      "gravelImpactKmh": 60,
+      "gravelSeverityShare": 0.5,
+      "status": "pending",
+      "source": "NV: diseño propio."
+    }
+  },
   "lateral": {
     "$comment": "SIM-2 (no-solape, docs/manager/F1M24-GAMEPLAY.md §2.9; SIM-FISICA §3.1 y §3.10; RF-SIM-07, RF-SIM-01, RF-3D-03). Detección mutua y no solapamiento en el modo por pasos (engine/sim/lateral.js). Cada coche es una caja eras[].carWidth × eras[].carLength centrada en su sitio: P a lo largo del circuito y lat respecto a la trazada (+ a la derecha). Un coche solo se acerca a menos de un largo de otro si ya están a un ancho de distancia lateral; si no, levanta (nunca salta). En paralelo los centros guardan carWidth + clearanceMetres, con velocidad lateral limitada por maxRate y maxAccel, dentro del asfalto medido (splines.json wl/wr menos medio coche y edgeClearanceMetres; nunca menos que trackMarginM, el recorte de la vista). solverPasses: pasadas de la separación por paso. attackMetres/blockMetres: desplazamiento del atacante y de la defensa por el interior en un duelo (engine/sim/duel.js). pitExit.holdMetres: el coche que sale del pit va por el lado del pit lane esa distancia (estado PIT_EXIT) y espera al final de la calle si ese sitio está ocupado. Este bloque sustituye a race-sim.json lateral (migrado, SIM-FISICA §3.10); la pasada de seguridad de la vista (Race3D, CAM-3) lee clearanceMetres y eras[] de aquí (F1M24-GAMEPLAY §1.5).",
     "clearanceMetres": 0.4,

@@ -1115,7 +1115,13 @@ export const endDuel = (sim, i) => {
  */
 const contact = (state, a, b, corner, stream, lap, kind = "entryInside") => {
   const sim = state._sim;
-  const victim = stream.chance(0.5) ? b : a;
+  const drawn = stream.chance(0.5) ? b : a;
+  let outcome = contactOutcome(stream);
+  // OVT-1 (OVERTAKE-AI §5.12): which touches end the race - the shape of this claim's touch, normalised by era.
+  if (sim.ovt && sim.ovt.contactShape) outcome = shapedOutcome(state, a, outcome);
+  // INC-1 (INCIDENTS §4.2): with the crash physics, who takes the outcome comes from the pair's geometry (nose against
+  // tail: the car behind its wing, the car in front the puncture or the spin); the draws above are the same, in order.
+  const victim = sim.contactVictim ? sim.contactVictim(a, b, drawn, outcome.kind) : drawn;
   const other = victim === a ? b : a;
   // SIM-8: where in the corner the touch was (the claim's geometry: inside at the entry, outside at the exit).
   logDuel(state, { t: round(sim.clock), lap, corner, attacker: state.cars[a].id, defender: state.cars[b].id, outcome: "incident", kind, victim: state.cars[victim].id });
@@ -1123,19 +1129,20 @@ const contact = (state, a, b, corner, stream, lap, kind = "entryInside") => {
   if (sim.duelLive) duelEvent(state, a, b, "resolved", { result: "contact", victimId: state.cars[victim].id, kind });
   // A touch at the exit ends whatever the two were still doing in the corner.
   if (sim.duelOther[a] === b) endDuel(sim, a);
-  let outcome = contactOutcome(stream);
-  // OVT-1 (OVERTAKE-AI §5.12): which touches end the race - the shape of this claim's touch, normalised by era.
-  if (sim.ovt && sim.ovt.contactShape) outcome = shapedOutcome(state, a, outcome);
   // SIM-C3 (AUD-C11, motor): the events of the touch say whether the two boxes were really together then.
   const from = state.events.length;
   if (outcome.kind === "retire") {
+    // INC-1 (§3.2): the impact of the touch for the view, before the car goes out.
+    if (sim.contactSpin) sim.contactSpin(victim, other, outcome, 0, corner);
     sim.retireAt(victim, "collision", corner);
     confirmContact(state, a, b, from);
     stewards(state, a, b);
     return;
   }
   const car = state.cars[victim];
-  sim.delay[victim] += applyContact(state, car, outcome, { otherId: state.cars[other].id, corner, stream, lap: sim.laps[victim] + 1, raceLap: sim.leaderLap });
+  const lost = applyContact(state, car, outcome, { otherId: state.cars[other].id, corner, stream, lap: sim.laps[victim] + 1, raceLap: sim.leaderLap });
+  // INC-1 (§4.2): the impact for the view and, for a touch of only time, maybe a spin that pays those seconds (crash.js).
+  sim.delay[victim] += sim.contactSpin ? sim.contactSpin(victim, other, outcome, lost, corner) : lost;
   confirmContact(state, a, b, from);
   sim.afterIncident();
   stewards(state, a, b);

@@ -36,6 +36,7 @@ import {
   stepToNextEvent, toRaceState, weatherNow,
 } from "../sim";
 import { pitClockOf, setAuto, stopPlanOf } from "../sim/stepRace";
+import { packDamage } from "../sim/crash";
 import { commandsFor, rulesOf } from "../race";
 
 /**
@@ -67,6 +68,14 @@ const ORDER_GUARDS = {
  * (§7 test 6). Missing reads as null (raceClock.js).
  */
 export const HP0_TRAIL_KEYS = ["soc", "dk", "hk", "drsEligible", "aeroAvailable", "laneS", "stopT", "stopTotal"];
+
+/**
+ * INC-1 (INCIDENTS §3.1): the trail keys of the incidents - yaw (centi-rad), motion, surface, smoke kind and rate
+ * (`skr`: `sr` is already the steering's road-wheel angle, see INCIDENTS §8), damage packed (crash.js packDamage) and
+ * limp (×100). Sent only while some car has one of them away from its default (all NORMAL, no smoke, no damage), so a
+ * clean race's message does not grow.
+ */
+export const INC_TRAIL_KEYS = ["yw", "mo", "sf", "sk", "skr", "dm", "lp"];
 
 /** Events "saltar al siguiente evento" stops at (RF-CMD-04): passes, stops, incidents, flags. */
 export const NEXT_EVENT_TYPES = ["pass", "pit", "dnf", "sc", "vsc", "sc-in", "rain", "lead", "contact", "mistake", "flag", "yellow", "red", "restart", "penalty", "swap"];
@@ -146,6 +155,16 @@ export const createRaceSession = () => {
     const aero = state._sim.aero;
     if (aero && aero.active) out.aeroAvailable = cars.map((car) => car.aeroAvailable);
     else if (aero && aero.drs) out.drsEligible = cars.map((car) => car.drsEligible);
+    // INC-1 (INCIDENTS §3.1): the incident keys, only while some car has one (INC_TRAIL_KEYS).
+    if (state._sim.crash && cars.some((car) => car.motion || car.surface || (car.smoke && car.smoke.kind) || (car.damage && car.damage.states) || car.limp < 1)) {
+      out.yw = cars.map((car) => Math.round((car.yaw || 0) * 100));
+      out.mo = cars.map((car) => car.motion || 0);
+      out.sf = cars.map((car) => car.surface || 0);
+      out.sk = cars.map((car) => (car.smoke ? car.smoke.kind : 0));
+      out.skr = cars.map((car) => (car.smoke ? car.smoke.rate : 0));
+      out.dm = cars.map((car) => (car.damage && car.damage.states ? packDamage(car.damage.states) : 0));
+      out.lp = cars.map((car) => Math.round((car.limp ?? 1) * 100));
+    }
     // HUD-PIT HP-0 (§7; RF-SIM-12): metres along the pit lane (×10) and the stop's clock (ms) while it stands.
     if (cars.some((car) => car.inPit)) {
       const clocks = cars.map((car, i) => pitClockOf(state, i));

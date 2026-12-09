@@ -33,6 +33,8 @@ const KNOWN_EVENTS = new Set([
   "yellow", "investigation", "no-action", "penalty", "penalty-served", "penalty-applied", "red", "restart", "grid-penalty",
   // SIM-3 (F1M24-GAMEPLAY §1.7): the lights going out and each car's flag.
   "lightsOut", "finished",
+  // INC-1 / INC-2 (INCIDENTS §3.2, §4.3): impacts, debris and marshals of the crash physics; the parts damaged and lost.
+  "impact", "debris", "marshals", "partDamage", "partLost",
   // SIM-4 (F1M24-GAMEPLAY §1.7): the phases of every fight for a corner.
   "duel",
   // SIM-5 (F1M24-GAMEPLAY §2.11): the safety car's phases and the VSC ending.
