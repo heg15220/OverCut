@@ -1734,5 +1734,152 @@
       }
     }
   },
+  "safetyCar": {
+    "$comment": "Coche de seguridad (RF-3D-02, RF-3D-04, SRS §7.3: sin marcas de terceros). Modelo 'Mercedes SLS Safety Car' de Dave Love (Sketchfab, CC BY 4.0, modificado). Original en <caché>/sources/safety-car/ (no versionado). La librea se pinta en 3D sobre la carrocería (blender/safety_car_texels.py + safety_car_livery.py) en el marco del modelo importado en Blender: metros, X a la izquierda del coche, Y hacia atrás (morro en -Y), Z arriba. Colores del logo de OverCut; textos en Archivo (OFL, <caché>/fonts).",
+    "source": "sources/safety-car/mercedes_sls_safety_car.glb",
+    "credit": {
+      "title": "Mercedes SLS Safety Car",
+      "author": "Dave Love (https://sketchfab.com/Tyler_Dave)",
+      "source": "https://sketchfab.com/3d-models/mercedes-sls-safety-car-1c7ce092d4e4410dab3d7d02dc87a6a2",
+      "license": "CC-BY-4.0",
+      "changes": "Librea propia de OverCut, marcas de terceros eliminadas, sin cristales rotos ni interior de alto detalle, normalizado para three.js"
+    },
+    "logo": "overcut/frontend/public/LogoOverCut.png",
+    "font": "fonts/Archivo.ttf",
+    "lods": [1.0, 0.4, 0.12],
+    "textureSize": [2048, 1024, 512],
+    "riskRipped": true,
+    "riskNote": "Mismo autor que los coches de Dave Love marcados riskRipped (su perfil dice que reutiliza y repinta modelos de otros) y nombres internos de un mod (int_cuciture, griglia): fuera de las builds públicas, que usan el coche de seguridad procedural (SRS §3.3, §7.3).",
+    "badges": {"$comment": "Insignias de la marca que son geometría (SRS §7.3): se borra toda pieza suelta cuyo centro cae en la caja (centro ± half, marco del modelo importado) y lleva uno de esos materiales; con paint, en vez de borrarla (tapa un hueco) se pinta lisa de ese color de la librea.", "boxes": [{"name": "grille-star", "centre": [0.0, -2.46, 0.49], "half": [0.13, 0.07, 0.13], "materials": ["chrome", "chrome2", "plastic"]}, {"name": "bonnet-badge", "centre": [0.0, -2.404, 0.7], "half": [0.05, 0.05, 0.04], "materials": ["details"], "paint": "navy"}, {"name": "boot-star", "centre": [0.0, 2.056, 0.769], "half": [0.07, 0.05, 0.07], "materials": ["chrome"]}, {"name": "boot-lettering-right", "centre": [-0.4, 1.98, 0.785], "half": [0.11, 0.05, 0.03], "materials": ["chrome"]}, {"name": "boot-lettering-left", "centre": [0.435, 1.975, 0.777], "half": [0.07, 0.04, 0.03], "materials": ["chrome"]}, {"name": "wing-lettering-left", "centre": [0.94, -0.64, 0.552], "half": [0.03, 0.11, 0.02], "materials": ["chrome"]}, {"name": "wing-lettering-right", "centre": [-0.94, -0.64, 0.552], "half": [0.03, 0.11, 0.02], "materials": ["chrome"]}]},
+    "livery": {
+      "textureSize": 2048,
+      "colors": {
+        "navy": [
+          1,
+          37,
+          74
+        ],
+        "gold": [
+          240,
+          176,
+          28
+        ],
+        "bone": [
+          243,
+          241,
+          233
+        ],
+        "ink": [
+          14,
+          15,
+          18
+        ]
+      },
+      "split": {
+        "$comment": "Plano diagonal: dorado donde y - slope*(z - z0) > y0 (detrás y abajo), azul delante; filete hueso de pinM a cada lado.",
+        "y0": -0.55,
+        "z0": 0.2,
+        "slope": 1.0,
+        "pinM": 0.018
+      },
+      "lowerInkZ": 0.34,
+      "decals": [
+        {
+          "name": "hood-logo",
+          "kind": "logo",
+          "axis": "z",
+          "centre": [
+            0.0,
+            -1.45
+          ],
+          "sizeM": 0.85,
+          "up": "+y",
+          "right": "+x",
+          "minNormal": 0.45,
+          "box": {
+            "y": [
+              -2.4,
+              -0.5
+            ],
+            "z": [
+              0.55,
+              2.0
+            ]
+          }
+        },
+        {
+          "name": "trunk-logo",
+          "kind": "logo",
+          "axis": "z",
+          "centre": [
+            0.0,
+            1.62
+          ],
+          "sizeM": 0.34,
+          "up": "-y",
+          "right": "-x",
+          "minNormal": 0.5,
+          "box": {
+            "y": [
+              1.2,
+              2.2
+            ],
+            "z": [
+              0.7,
+              2.0
+            ]
+          }
+        },
+        {
+          "name": "door-right",
+          "kind": "text",
+          "text": "SAFETY CAR",
+          "axis": "x",
+          "side": -1,
+          "centre": [
+            0.05,
+            0.64
+          ],
+          "heightM": 0.15,
+          "up": "+z",
+          "right": "-y",
+          "minNormal": 0.5,
+          "box": {
+            "z": [
+              0.42,
+              0.95
+            ]
+          }
+        },
+        {
+          "name": "door-left",
+          "kind": "text",
+          "text": "SAFETY CAR",
+          "axis": "x",
+          "side": 1,
+          "centre": [
+            0.05,
+            0.64
+          ],
+          "heightM": 0.15,
+          "up": "+z",
+          "right": "+y",
+          "minNormal": 0.5,
+          "box": {
+            "z": [
+              0.42,
+              0.95
+            ]
+          }
+        }
+      ],
+      "text": {
+        "weight": 800,
+        "width": 100,
+        "trackingEm": 0.06
+      },
+      "gutterPx": 8
+    }
+  },
   "pending": []
 }

@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Esquema de data/safety-car.json (RF-3D-01, RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-04, SRS §3.3/§7.3): manifiesto generado por tools/assets/build_assets.py safetycar con el coche de seguridad de la vista (three/assets/safetyCarAsset.js). Convenio de los coches (metros, Y arriba, morro a -Z, origen en el eje trasero a ras de suelo), nodos de rueda, materiales de la barra de luces, LOD (<= 8 MB cada uno), autor, licencia, cambios y riesgo (riskRipped: fuera de las builds públicas). Versionado por `hash` (RNF-04).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$comment", "version", "generatedBy", "baseUrl", "hash", "id", "title", "author", "license", "source", "modified", "modifications", "riskRipped", "riskNote", "attribution", "forwardAxis", "origin", "wheelNodes", "lightMaterials", "lods", "thumb", "metrics", "wheels"],
+  "definitions": {
+    "wheel": {
+      "type": "object", "additionalProperties": false, "required": ["centre", "radius"],
+      "properties": {
+        "centre": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+        "radius": {"type": "number", "exclusiveMinimum": 0.2, "maximum": 0.5}
+      }
+    }
+  },
+  "properties": {
+    "$comment": {"type": "string"},
+    "version": {"const": 1},
+    "generatedBy": {"type": "string"},
+    "baseUrl": {"type": "string", "pattern": "^/manager-assets/.+/$"},
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+    "id": {"const": "safety-car"},
+    "title": {"type": "string", "minLength": 1},
+    "author": {"type": "string", "minLength": 1},
+    "license": {"enum": ["CC0-1.0", "CC-BY-4.0", "LicenseRef-OverCut"]},
+    "source": {"type": "string", "pattern": "^https://"},
+    "modified": {"type": "boolean"},
+    "modifications": {"type": "string", "minLength": 1},
+    "riskRipped": {"type": "boolean"},
+    "riskNote": {"type": "string"},
+    "attribution": {"type": "string", "minLength": 1},
+    "forwardAxis": {"const": "-Z"},
+    "origin": {"const": "rear-axle-ground"},
+    "wheelNodes": {"type": "array", "items": {"enum": ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"]}, "minItems": 4, "maxItems": 4, "uniqueItems": true},
+    "lightMaterials": {"type": "array", "items": {"enum": ["sc_light_l", "sc_light_r"]}, "minItems": 2, "maxItems": 2, "uniqueItems": true},
+    "lods": {
+      "type": "array", "minItems": 1, "maxItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["file", "bytes", "sha256", "triangles"],
+        "properties": {
+          "file": {"type": "string", "pattern": "^safety-car\\.lod[0-2]\\.glb$"},
+          "bytes": {"type": "integer", "minimum": 1, "maximum": 8388608},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+          "triangles": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "thumb": {"type": "string"},
+    "metrics": {
+      "type": "object", "additionalProperties": false, "required": ["lengthM", "widthM", "heightM", "wheelbaseM"],
+      "properties": {
+        "lengthM": {"type": "number", "minimum": 3.5, "maximum": 6},
+        "widthM": {"type": "number", "minimum": 1.6, "maximum": 2.4},
+        "heightM": {"type": "number", "minimum": 1, "maximum": 2},
+        "wheelbaseM": {"type": "number", "minimum": 2, "maximum": 3.5}
+      }
+    },
+    "wheels": {
+      "type": "object", "additionalProperties": false, "required": ["fl", "fr", "rl", "rr"],
+      "properties": {"fl": {"$ref": "#/definitions/wheel"}, "fr": {"$ref": "#/definitions/wheel"}, "rl": {"$ref": "#/definitions/wheel"}, "rr": {"$ref": "#/definitions/wheel"}}
+    }
+  }
+}

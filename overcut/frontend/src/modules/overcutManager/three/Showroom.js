@@ -21,6 +21,8 @@ import { dressDriver } from "./assets/helmets";
 import { HelmetCredits } from "./HelmetCredits";
 import { modifiedOf } from "./assets/carFlaps";
 import { t } from "../components/texts";
+import { safetyCarAsset } from "./assets/safetyCarAsset";
+import { scInEra } from "./safetyCarView";
 
 // Mounted turntables, oldest first. Only the newest one on screen draws (RNF-02): a moment's showroom over
 // Central's car card, or a card scrolled out of view, keeps its last frame and costs no GPU time.
@@ -261,7 +263,27 @@ export default function Showroom({ year = 2024, color = "#c8102e", color2, name 
         </figcaption>
       )}
       {Array.isArray(drivers) && drivers.length > 0 && <HelmetCredits year={year} drivers={drivers.map((driver) => ({ ...driver, team: { id: teamRef, color, color2 } }))} />}
+      <SafetyCarCredit year={year} />
     </figure>
   );
 }
 
+/**
+ * RF-3D-06 / criterio 7.2: the safety car's GLB is a model of someone else's (CC BY 4.0, modified), so every season
+ * that shows it (from 1993, SRS §6.2) credits it with its author, licence and what was changed.
+ */
+export function SafetyCarCredit({ year }) {
+  const asset = safetyCarAsset();
+  if (!asset || !scInEra(year)) return null;
+  return (
+    <p className="mn-showroom__credit" data-testid="safety-car-credit">
+      {t("Coche de seguridad", "Safety car")}
+      {": "}
+      <a href={asset.source} target="_blank" rel="noopener noreferrer">
+        {asset.title}
+      </a>
+      {` · ${asset.author} · ${asset.license} · `}
+      {t("modificado (librea de OverCut, sin marcas de terceros)", "modified (OverCut livery, no third-party marks)")}
+    </p>
+  );
+}

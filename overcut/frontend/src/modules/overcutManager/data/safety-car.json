@@ -1,0 +1,90 @@
+{
+ "$comment": "GENERADO por tools/assets/build_assets.py safetycar: no se edita a mano. El coche de seguridad que dibuja la vista (three/assets/safetyCarAsset.js) en lugar del procedural cuando el GLB está y la build lo permite (riskRipped: fuera de las públicas). Convenio de los coches: metros, Y arriba, morro a -Z, origen en el eje trasero a ras de suelo; ruedas wheel_fl/fr/rl/rr; barra de luces en los materiales sc_light_l y sc_light_r.",
+ "version": 1,
+ "generatedBy": "tools/assets/build_assets.py safetycar",
+ "baseUrl": "/manager-assets/safety-car/",
+ "hash": "77fac03b61d0c4f2",
+ "id": "safety-car",
+ "title": "Mercedes SLS Safety Car",
+ "author": "Dave Love (https://sketchfab.com/Tyler_Dave)",
+ "license": "CC-BY-4.0",
+ "source": "https://sketchfab.com/3d-models/mercedes-sls-safety-car-1c7ce092d4e4410dab3d7d02dc87a6a2",
+ "modified": true,
+ "modifications": "Librea propia de OverCut, marcas de terceros eliminadas, sin cristales rotos ni interior de alto detalle, normalizado para three.js",
+ "riskRipped": true,
+ "riskNote": "Mismo autor que los coches de Dave Love marcados riskRipped (su perfil dice que reutiliza y repinta modelos de otros) y nombres internos de un mod (int_cuciture, griglia): fuera de las builds públicas, que usan el coche de seguridad procedural (SRS §3.3, §7.3).",
+ "attribution": "\"Mercedes SLS Safety Car\" de Dave Love (https://sketchfab.com/Tyler_Dave) (https://sketchfab.com/3d-models/mercedes-sls-safety-car-1c7ce092d4e4410dab3d7d02dc87a6a2), CC-BY-4.0, modificado: Librea propia de OverCut, marcas de terceros eliminadas, sin cristales rotos ni interior de alto detalle, normalizado para three.js.",
+ "forwardAxis": "-Z",
+ "origin": "rear-axle-ground",
+ "wheelNodes": [
+  "wheel_fl",
+  "wheel_fr",
+  "wheel_rl",
+  "wheel_rr"
+ ],
+ "lightMaterials": [
+  "sc_light_l",
+  "sc_light_r"
+ ],
+ "lods": [
+  {
+   "file": "safety-car.lod0.glb",
+   "bytes": 1636608,
+   "sha256": "9a27d35ce74fa949",
+   "triangles": 83715
+  },
+  {
+   "file": "safety-car.lod1.glb",
+   "bytes": 1177624,
+   "sha256": "b088651711f71060",
+   "triangles": 33525
+  },
+  {
+   "file": "safety-car.lod2.glb",
+   "bytes": 677940,
+   "sha256": "202e7269f45f257f",
+   "triangles": 10104
+  }
+ ],
+ "thumb": "thumbs/safety-car.png",
+ "metrics": {
+  "lengthM": 4.665,
+  "widthM": 2.093,
+  "heightM": 1.493,
+  "wheelbaseM": 2.699
+ },
+ "wheels": {
+  "fl": {
+   "centre": [
+    -0.7878,
+    2.6989,
+    0.3456
+   ],
+   "radius": 0.3412
+  },
+  "fr": {
+   "centre": [
+    0.7875,
+    2.6989,
+    0.3456
+   ],
+   "radius": 0.3412
+  },
+  "rl": {
+   "centre": [
+    -0.7809,
+    0.0,
+    0.3501
+   ],
+   "radius": 0.3461
+  },
+  "rr": {
+   "centre": [
+    0.7809,
+    -0.0,
+    0.3461
+   ],
+   "radius": 0.3461
+  }
+ }
+}
