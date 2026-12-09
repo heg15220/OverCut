@@ -29,6 +29,7 @@ import { driverSalary } from "./economy";
 import { shortCode, teamIdentity } from "./identity";
 import { inventPerson } from "./names";
 import { DRIVER_BALANCE, normaliseSkills } from "./drivers/skills";
+import { defaultForm } from "./drivers/form";
 
 const EXCLUDED_RACES = new Set(["Indianapolis 500"]);
 const MAX_POOL = 14;
@@ -146,6 +147,8 @@ export const makeDriver = ({ name, rating, careerRating, age, nat = null, real =
     rating: overall,
     careerRating: careerRating ?? rating,
     morale: 70,
+    // INC-4 (INCIDENTS §4.6): streak, recent incidents and pressure (drivers/form.js).
+    form: defaultForm(),
     status,
     teamId,
     contract: teamId ? { teamId, until: until ?? year, salary, role: "equal" } : null,

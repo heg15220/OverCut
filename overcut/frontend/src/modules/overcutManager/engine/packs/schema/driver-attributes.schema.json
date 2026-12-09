@@ -103,9 +103,26 @@
         "lapOne": {"type": "object", "required": ["base", "starts"]},
         "form": {
           "type": "object",
-          "required": ["$comment", "adaptability", "range", "byEra", "byCircuitType"],
+          "required": ["$comment", "adaptability", "range", "byEra", "byCircuitType", "driverForm"],
           "properties": {
             "range": {"$ref": "#/definitions/range"},
+            "driverForm": {
+              "$comment": "INC-4 (INCIDENTS §4.6; RF-STF-05): forma del piloto en la carrera deportiva y sus efectos en errores y toques.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["$comment", "status", "streak", "incidents", "morale", "pressure", "mistake", "contact", "tilt"],
+              "properties": {
+                "$comment": {"$ref": "#/definitions/text"},
+                "status": {"$ref": "#/definitions/status"},
+                "streak": {"type": "object", "additionalProperties": false, "required": ["decay", "perPlace", "deltaMax", "dnfOwn", "clip"], "properties": {"decay": {"$ref": "#/definitions/share"}, "perPlace": {"$ref": "#/definitions/nonNegative"}, "deltaMax": {"$ref": "#/definitions/nonNegative"}, "dnfOwn": {"type": "number", "maximum": 0}, "clip": {"$ref": "#/definitions/range"}}},
+                "incidents": {"type": "object", "additionalProperties": false, "required": ["decay", "max"], "properties": {"decay": {"$ref": "#/definitions/share"}, "max": {"$ref": "#/definitions/nonNegative"}}},
+                "morale": {"type": "object", "additionalProperties": false, "required": ["baseline", "towardBaseline"], "properties": {"baseline": {"type": "number", "minimum": 0, "maximum": 100}, "towardBaseline": {"$ref": "#/definitions/share"}}},
+                "pressure": {"type": "object", "additionalProperties": false, "required": ["contractYear", "teamMate", "board", "home", "max"], "properties": {"contractYear": {"$ref": "#/definitions/nonNegative"}, "teamMate": {"$ref": "#/definitions/nonNegative"}, "board": {"type": "object", "additionalProperties": false, "required": ["below", "value"], "properties": {"below": {"type": "number", "minimum": 0, "maximum": 100}, "value": {"$ref": "#/definitions/nonNegative"}}}, "home": {"$ref": "#/definitions/nonNegative"}, "max": {"$ref": "#/definitions/nonNegative"}}},
+                "mistake": {"type": "object", "additionalProperties": false, "required": ["streak", "morale", "incidents", "range"], "properties": {"streak": {"$ref": "#/definitions/nonNegative"}, "morale": {"$ref": "#/definitions/nonNegative"}, "incidents": {"$ref": "#/definitions/nonNegative"}, "range": {"$ref": "#/definitions/range"}}},
+                "contact": {"type": "object", "additionalProperties": false, "required": ["pressure", "desperation", "range"], "properties": {"pressure": {"$ref": "#/definitions/nonNegative"}, "desperation": {"$ref": "#/definitions/nonNegative"}, "range": {"$ref": "#/definitions/range"}}},
+                "tilt": {"type": "object", "additionalProperties": false, "required": ["gain", "max", "decayPerLap", "norm"], "properties": {"gain": {"$ref": "#/definitions/nonNegative"}, "max": {"$ref": "#/definitions/nonNegative"}, "decayPerLap": {"$ref": "#/definitions/share"}, "norm": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}}}
+              }
+            },
             "byEra": {
               "type": "array",
               "minItems": 1,

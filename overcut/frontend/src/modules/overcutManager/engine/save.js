@@ -19,6 +19,7 @@ import { ensureDevelopment } from "./development";
 import { ensureFinance } from "./finance";
 import { ensureHq } from "./hq";
 import { ensureSkills } from "./drivers/skills";
+import { ensureForm } from "./drivers/form";
 
 const LOCAL_KEY = "overcutManagerSave.v1";
 const CLOUD_KEY = "overcutManagerCloudCode";
@@ -58,6 +59,13 @@ export const MIGRATIONS = {
   // their real (f1db) attributes from the next season's pack.
   4: (career) => {
     Object.values(career.world?.drivers || {}).forEach((driver) => ensureSkills(driver));
+    return career;
+  },
+  // v5 -> v6 (INC-4, INCIDENTS §4.6; RF-STF-05, RNF-06): driver form. Every driver starts neutral (no streak,
+  // no recent incidents, no pressure); morale stays as saved. Designs saved before INC-3 carry no immaturity
+  // (mature): nothing to add, the field's next upgrades bring it (engine/development/maturity.js).
+  5: (career) => {
+    Object.values(career.world?.drivers || {}).forEach((driver) => ensureForm(driver));
     return career;
   },
 };

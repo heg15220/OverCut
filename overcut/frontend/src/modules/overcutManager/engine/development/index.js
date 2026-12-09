@@ -40,6 +40,7 @@ import { engineSupplyFor } from "./supply";
 import { rollDamage, worsen } from "./damage";
 import { backfillUnits, forceNewUnit, freshUnits, partOfComponent, penaltiesForRound, unitsAfterRace } from "./units";
 import { moneyScale, roundMoney } from "../economy";
+import { addImmaturity, gainPointsOf, immaturityFromStep, immaturityOfUpgrade, matureAfterRace, seasonStartImmaturity, seatReliabilityOf, statsSnapshot } from "./maturity";
 
 export { raceIncidents } from "./damage";
 
@@ -57,6 +58,9 @@ const ensureTeamParts = (career, team, era, { expertise = null } = {}) => {
   if (team.parts && team.parts.season === career.year) return team.parts;
   const user = team.id === career.teamId;
   team.parts = seedParts({ team, year: career.year, era, supply: engineSupplyFor(team, career.year), withItems: user, expertise: user ? expertise : null, prestige: teamPrestige(career, team) });
+  // INC-3 (INCIDENTS §4.5): a season's new car starts immature, more in a year of new rules.
+  const fresh = seasonStartImmaturity(isRegulationReset(career.year));
+  Object.values(team.parts.designs).forEach((design) => addImmaturity(design, fresh));
   return team.parts;
 };
 
@@ -134,7 +138,7 @@ export const seatConditionOf = (career, team, driverId, index = 0) => {
     const hit = fitted(parts, seat, part);
     if (hit && hit.condition !== "perfect") body[part] = hit.condition;
   });
-  return { units, body: Object.keys(body).length ? body : null };
+  return { units, body: Object.keys(body).length ? body : null, ...(seatReliabilityOf(team, seat) || {}) };
 };
 
 export const gridPenaltiesFor = (career, entrants) => penaltiesForRound(career.units, career.round, entrants.map((entrant) => entrant.id));
@@ -382,6 +386,9 @@ const progressUserDesigns = (career, team) => {
     } else {
       const design = realiseDesign(team.parts, entry);
       entry.designId = design.id;
+      // INC-3 (RF-DEV-02): a fresh part is immature, more at the Intense and Emergency paces.
+      const gains = Object.fromEntries(Object.entries(entry.expected.stats).map(([stat, gain]) => [stat, gain * entry.factor]));
+      addImmaturity(design, immaturityOfUpgrade(gainPointsOf(design.part, gains), entry.pace));
       Object.entries(areas).forEach(([area, gain]) => {
         career.rd.seasonGain[area] = (career.rd.seasonGain[area] || 0) + Math.max(0, gain);
       });
@@ -479,6 +486,8 @@ export const developmentAfterRace = (career) => {
   ensureDevelopment(career);
   const team = userTeamOf(career);
   const summary = career.weekend?.result;
+  // INC-3 (INCIDENTS §4.5): every team's fitted parts mature with the race's laps.
+  if (summary?.laps) Object.values(career.world.teams).forEach((entry) => matureAfterRace(entry, summary.laps));
   progressBuilds(career, team);
   progressUserDesigns(career, team);
   if (summary) applyDamage(career, team);
@@ -525,7 +534,10 @@ export const rivalDevelopmentStep = (career, step) => {
       const factor = 1 + AERO_BALANCE.aiElasticity * (allocationFor(career.year, positions[team.id]) / mean - 1);
       next.aero = Math.round(clamp(team.car.aero + (next.aero - team.car.aero) * factor, 20, 100) * 10) / 10;
     }
+    // INC-3 (INCIDENTS §4.5): the rival's upgrades are as immature as the player's at the normal pace.
+    const before = statsSnapshot(team);
     followCar(team, next);
+    immaturityFromStep(team, before);
   });
 };
 

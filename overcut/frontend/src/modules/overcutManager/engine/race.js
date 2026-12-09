@@ -57,6 +57,7 @@
  */
 
 import { clamp, createStream } from "../../overcutTrayectoria/engine/rng";
+import { addTilt, fadeTilt, normaliseFormRisk } from "./drivers/form";
 import { fieldMomentsOf, paceOf } from "../../overcutTrayectoria/engine/race";
 import { WEATHER } from "../../overcutTrayectoria/engine/weather";
 import {
@@ -71,7 +72,7 @@ import { expectedStationary, planStop } from "./sim/pitStop";
 import { TACTICS_ENERGY, battleAssistModeOf, ersEndgameModeOf, fuelReserveKgOf, fuelSpecOf, fuelSpendMixOf } from "./energy";
 import strategyBalance from "../data/balance/race-strategy.json";
 import {
-  RELIABILITY as REL, calibrationFor, contactOutcome, debrisLapsOf, debrisPunctureChanceOf, floorDamageChancesOf, floorLossOf, leavesDebris, pickGroup, raceHazards, turnOnePlan,
+  RELIABILITY as REL, calibrationFor, contactOutcome, debrisLapsOf, failureDetailOf, debrisPunctureChanceOf, floorDamageChancesOf, floorLossOf, leavesDebris, pickGroup, raceHazards, turnOnePlan,
   wetRiskOf,
 } from "./incidents";
 import simBalance from "../data/balance/race-sim.json";
@@ -904,6 +905,13 @@ export const createRace = ({
         // RF-SIM-14 / RF-DEV-08: unit wear by failure group and damaged body parts (career.entrantsFor).
         ...(entrant.unitWear ? { unitWear: entrant.unitWear } : {}),
         ...(entrant.bodyDamage ? { bodyDamage: entrant.bodyDamage } : {}),
+        // INC-3 (INCIDENTS §4.5): the immaturity of the parts by failure group and the sidepods' cooling (career.entrantsFor).
+        ...(entrant.immaturity ? { immaturity: entrant.immaturity } : {}),
+        ...(Number.isFinite(entrant.cooling) ? { cooling: entrant.cooling } : {}),
+        failure: null,
+        // INC-4 (INCIDENTS §4.6): the driver's form risk from the career (normalised below) and the in-race tilt.
+        ...(entrant.formRisk ? { formRisk: entrant.formRisk } : {}),
+        tilt: 0,
         gapAhead: null,
         gapBehind: null,
         lastPitLap: 0,
@@ -927,8 +935,10 @@ export const createRace = ({
     car.floorDamage = 0;
     car.form = raceFormOf(car, rules.year ?? year, formStream, race.circuitType);
   });
+  // INC-4 (RF-STF-05, RF-SIM-09): form moves who makes the mistakes and the touches, not how many (field mean 1).
+  normaliseFormRisk(cars);
   // RF-SIM-14 / RF-SIM-09: each car's failure and crash hazards for this race (engine/incidents.js, f1db by era).
-  const hazards = raceHazards({ cars, year: rules.year ?? year, laps, attrition: race.profile?.attrition });
+  const hazards = raceHazards({ cars, year: rules.year ?? year, laps, attrition: race.profile?.attrition, trackTemp });
   cars.forEach((car) => {
     car.hazard = hazards[car.id];
   });
@@ -1789,12 +1799,15 @@ export const startTerm = (car, gridIndex, stream, scrumShare = 1) =>
 export const rollMistake = (car, { wetness, wing, cold, rubber = 0 }, stream) => {
   // SIM-7 tacticas: off the kerbs the driver makes fewer mistakes (race-sim.json tactics.avoidKerbs.mistakeFactor).
   const kerbs = kerbsOf(car);
+  // INC-4: last laps' incident fades before this lap's roll (drivers/form.js; the same in both modes).
+  fadeTilt(car);
   const base = mistakeChanceOf({ driver: mistakeFactorOf(car, wetness), mode: car.mode, compound: car.compound, wetness, wing, cold, rubber });
   const mistakeChance = kerbs ? base * kerbs.mistakeFactor : base;
   car.pendingMistake = stream.chance(mistakeChance) ? stream.range(MISTAKE.costSec[0], MISTAKE.costSec[1]) : 0;
   if (!car.pendingMistake) return null;
   const kind = car.pendingMistake > MISTAKE.spinAboveSec ? "spin" : car.pendingMistake > MISTAKE.wideAboveSec ? "wide" : "lockup";
   if (kind === "lockup") car.tyreWear += MISTAKE.lockupWearLaps;
+  else addTilt(car);
   return kind;
 };
 
@@ -1953,7 +1966,10 @@ export const failureOf = (state, car, { lap = state.lap, wetness, sc = state.saf
   if (roll < risk.mechanical) {
     // RF-SIM-14: which component broke, by the era's real split (and the car's worn units).
     car.failedComponent = pickGroup(car.hazard.groups, stream.next());
-    return { reason: "mechanical", component: car.failedComponent, fromMistake: false };
+    // INC-3 (INCIDENTS §3.1, §4.4): what broke and how it shows - on its own stream per car and lap, so the race's
+    // draws do not move (RNF-05). The step mode plays the symptoms; the quick mode only retires the car.
+    car.failure = { ...failureDetailOf({ group: car.failedComponent, car, year: rules.year ?? state.year, stream: createStream(`${state.seed}::failure::${car.id}::${lap}`) }), lap };
+    return { reason: "mechanical", component: car.failedComponent, failure: car.failure, fromMistake: false };
   }
   if (roll < risk.mechanical + risk.accident) return { reason: "accident", fromMistake: false };
   const crash = REL.accident.mistakeCrash;
@@ -1969,7 +1985,7 @@ export const failureOf = (state, car, { lap = state.lap, wetness, sc = state.saf
 
 /** Hazards for a race state that lost them (an old save, a postMessage copy): computed again from its cars. */
 export const ensureHazards = (state) => {
-  const hazards = raceHazards({ cars: state.cars, year: stateRules(state).year ?? state.year, laps: state.laps, attrition: state.race.profile?.attrition });
+  const hazards = raceHazards({ cars: state.cars, year: stateRules(state).year ?? state.year, laps: state.laps, attrition: state.race.profile?.attrition, trackTemp: state.trackTempBase ?? null });
   state.cars.forEach((car) => {
     car.hazard = hazards[car.id];
   });
@@ -2491,6 +2507,8 @@ export const passContactChance = (state, wetness) => REL.contact.passContact * c
  */
 export const applyContact = (state, car, outcome, { otherId = null, corner = null, stream, lap = state.lap, raceLap = lap, turnOne = false } = {}) => {
   pushEvent(state, { type: "contact", carId: car.id, otherId, corner, outcome: outcome.kind, ...(turnOne ? { turnOne: true } : {}) }, lap);
+  // INC-4: a touch rattles the driver (drivers/form.js tilt).
+  addTilt(car);
   let lost = outcome.loss || 0;
   if (outcome.kind === "suspension") {
     car.retireAtLine = lap;
@@ -2575,7 +2593,10 @@ export const retire = (state, car, reason, { lap = state.lap, raceLap = lap, str
   // Where on the lap it ended: first-lap contact happens early, a failure anywhere.
   car.retireShare = share !== undefined ? share : reason === "collision" && lap === 1 ? stream.range(0.02, 0.18) : stream.range(0.08, 0.95);
   const corner = reason === "mechanical" || reason === "fuel" ? null : at !== undefined ? at : spotOn(state, stream, "mistake");
-  pushEvent(state, { type: "dnf", carId: car.id, reason, corner, ...(reason === "mechanical" && car.failedComponent ? { component: car.failedComponent } : {}) }, lap);
+  // INC-3 (INCIDENTS §3.1): a mechanical retirement says what broke (car.failure: component, sudden or progressive, smoke).
+  const failed = reason === "mechanical" && car.failure ? { failure: car.failure.component, mode: car.failure.mode, smoke: car.failure.smoke } : {};
+  pushEvent(state, { type: "dnf", carId: car.id, reason, corner, ...(reason === "mechanical" && car.failedComponent ? { component: car.failedComponent } : {}), ...failed }, lap);
+  if (car.isUser && failed.failure) pushRadio(state, car, "failure", { component: failed.failure, smoke: failed.smoke }, lap);
   const crash = reason !== "mechanical" && reason !== "fuel";
   // A heavy crash that leaves the barriers to repair stops the race (RF-SIM-10). RF-HIS-00: never a fatal one.
   if (crash && !state.pendingRed && (state.redFlags || 0) < control.redFlag.maxPerRace && raceLap < state.laps - 1 && controlStream(state).chance(control.redFlag.crashChance)) {
