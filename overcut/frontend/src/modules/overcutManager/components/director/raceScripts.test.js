@@ -82,7 +82,7 @@ describe("pre-race and start scripts", () => {
     expect(a.map((cut) => cut.t)).not.toEqual(c.map((cut) => cut.t));
   });
 
-  test("grid shots before the lights, the low lights shot until lights out plus holdShotSec, the high shot to T1, then the TV (CAM-C3, VIEW-10)", () => {
+  test("grid shots before the lights, the head-on until lights out plus holdShotSec, a high wide trackside shot into T1, then the TV - never the rear shot (2026-12-08)", () => {
     const cuts = runStart({ seed: 3, until: 50 }); // the head-on holds holdShotSec past lights out
     const before = cuts.filter((cut) => cut.t < 10);
     expect(before.length).toBeGreaterThan(1);
@@ -90,10 +90,13 @@ describe("pre-race and start scripts", () => {
     const lights = cuts.find((cut) => cut.t >= 10);
     expect(lights).toMatchObject({ key: "start:startEnd", t: 10 });
     const out = cuts.find((cut) => cut.t > 15.3);
-    expect(out).toMatchObject({ key: "start:startHigh" });
+    expect(out).toMatchObject({ key: "start:rig:highWide" });
     expect(out.t).toBeCloseTo(15.3 + SEQ.start.holdShotSec, 6);
     const after = cuts.filter((cut) => cut.t > 15.3).map((cut) => cut.key);
-    expect(after).toEqual(["start:startHigh", "start:rig:corner", "start:rig:highWide", "tv"]);
+    expect(after).toEqual(["start:rig:highWide", "tv"]);
+    // User request 2026-12-08: no shot from behind the field after lights out (startHigh, chase).
+    expect(SEQ.start.shots.map((shot) => shot.cam)).not.toContain("startHigh");
+    expect(SEQ.start.shots.map((shot) => shot.cam)).not.toContain("chase");
   });
 
   test("the parked safety car only from 1993 (era-defaults.json safetyCar), the close-up only with its camera", () => {
@@ -118,7 +121,7 @@ describe("pre-race and start scripts", () => {
 
   test("without PRE_START the start script still opens at lights out, and nothing happens without snapshot.start", () => {
     const noPre = stepScript(null, { start: { phase: "out", lights: 0, t: 0 }, tau: 0, seed: 1, year: 2024, subjectId: "c0", rows: rowsOf(4) });
-    expect(noPre).toMatchObject({ name: "start", cam: "startHigh", subjectId: "c0" });
+    expect(noPre).toMatchObject({ name: "start", cam: "rig:highWide", subjectId: "c0" });
     const late = stepScript(null, { start: { phase: "out", lights: 0, t: 0 }, tau: 30, seed: 1, year: 2024, subjectId: "c0", rows: rowsOf(4) });
     expect(late.active).toBe(false);
     const none = stepScript(null, { tau: 30, seed: 1, year: 2024, subjectId: "c0", rows: rowsOf(4) });
