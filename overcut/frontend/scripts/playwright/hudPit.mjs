@@ -22,6 +22,9 @@
  *     --browser <path>     Chromium executable
  *     --headed             show the window
  *     --timeout <ms>       per step (default 20000)
+ *     --out <dir>          folder for the captures, relative to the repo (default docs/manager/validation/hud-pit/<package>)
+ *     --prefix <text>      put before every file name (HUD-R: "before-" / "after-")
+ *     --jpg                save JPEG (quality 82) instead of PNG
  *
  * Every phase saves `<scenario>-<viewport>-<nn>-<phase>.png`; a step that cannot be done saves `…-failed.png` and the
  * script exits 1 with the step's label (the screenshots so far stay). The flow follows the app's own labels (ES or EN).
@@ -55,7 +58,9 @@ const SCENARIO = opt("scenario", "onboard");
 const VIEWPORTS = (opts("viewport").length ? opts("viewport") : ["1920x1080"]).map((text) => text.split("x").map(Number));
 const EXTRA = opt("steps") ? JSON.parse(opt("steps")) : [];
 const TIMEOUT = Number(opt("timeout", "20000"));
-const OUT = path.join(ROOT, "docs/manager/validation/hud-pit", PACKAGE);
+const OUT = opt("out") ? path.resolve(ROOT, opt("out")) : path.join(ROOT, "docs/manager/validation/hud-pit", PACKAGE);
+const PREFIX = opt("prefix", "");
+const JPG = flag("jpg");
 
 const SCENARIOS = ["onboard", "pit-stop", "pit-entry", "session", "setup"];
 if (!SCENARIOS.includes(SCENARIO)) {
@@ -147,8 +152,8 @@ const run = async () => {
       let n = 0;
       const shot = async (name) => {
         n += 1;
-        const file = path.join(OUT, `${tag}-${String(n).padStart(2, "0")}-${name}.png`);
-        await page.screenshot({ path: file });
+        const file = path.join(OUT, `${PREFIX}${tag}-${String(n).padStart(2, "0")}-${name}.${JPG ? "jpg" : "png"}`);
+        await page.screenshot(JPG ? { path: file, type: "jpeg", quality: 82 } : { path: file });
         console.log("shot", path.relative(ROOT, file));
       };
       await page.goto(URL, { waitUntil: "domcontentloaded", timeout: TIMEOUT * 3 });

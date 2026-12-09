@@ -275,6 +275,18 @@ export const radioNowOf = (messages = [], timeOf = (message) => message.at, tau 
   return best ? { message: best, at: bestAt, age: tau - bestAt } : null;
 };
 
+/**
+ * HUD-R (INCIDENTS.md §7): race seconds the message is spoken for - its length × speakSecPerChar, between
+ * speakMinSec and speakMaxSec. The plate's waveform moves only while `age` is under it.
+ */
+export const speakSecOf = (text = "", radio = BROADCAST.radio) => {
+  const chars = String(text || "").length;
+  return Math.min(radio.speakMaxSec, Math.max(radio.speakMinSec, chars * radio.speakSecPerChar));
+};
+
+/** Is the message still being spoken at `age` race seconds after it came (the waveform is live only then)? */
+export const speakingOf = (age, text, radio = BROADCAST.radio) => Number.isFinite(age) && age >= 0 && age < speakSecOf(text, radio);
+
 /** A waveform of `bars` heights in 0.2..1, the same for the same message (RNF-05: no Math.random). */
 export const waveOf = (key, bars = BROADCAST.radio.bars) => {
   let seed = 2166136261;

@@ -5,69 +5,97 @@
  * animates.
  */
 
+/*
+ * HUD-R (INCIDENTS.md §7): the event banner is a broadcast plate - navy at 92 %, the cut corner (--mn-cut), the
+ * kind's icon in its tone, the title in bone and the line in text 2, a 2 px rule in the tone. It enters behind the
+ * signature wipe (the tone's colour with the logo's 45° cut on its leading edge) and then holds still.
+ */
 .lv-eventbanner {
+  --eb-tone: var(--mn-accent);
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--mn-s-3);
   max-width: min(560px, 100%);
-  padding: var(--mn-s-2) var(--mn-s-4);
+  min-height: 40px;
+  padding: var(--mn-s-2) var(--mn-s-6) var(--mn-s-2) var(--mn-s-3);
   overflow: hidden;
-  border: 1px solid var(--mn-hairline-strong);
-  border-radius: var(--mn-r-2);
-  background: var(--lv-glass);
+  box-sizing: border-box;
+  background: rgba(14, 21, 32, 0.92);
+  box-shadow: inset 0 0 0 1px var(--mn-hairline-strong);
+  clip-path: var(--mn-cut);
   font-size: var(--mn-fs-14);
-  animation: lv-eventbanner-in 200ms ease-out;
+  animation: lv-eventbanner-in var(--mn-dur-3) var(--mn-ease) both;
+}
+
+.lv-eventbanner[data-tone="neg"] { --eb-tone: var(--mn-neg); }
+.lv-eventbanner[data-tone="warn"] { --eb-tone: var(--mn-warn); }
+.lv-eventbanner[data-tone="best"] { --eb-tone: var(--mn-best); }
+.lv-eventbanner[data-tone="pos"] { --eb-tone: var(--mn-pos); }
+
+.lv-eventbanner__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--eb-tone);
 }
 
 .lv-eventbanner strong {
-  font-weight: 700;
+  font-weight: 600;
+  font-stretch: 108%;
   white-space: nowrap;
 }
 
-.lv-eventbanner span {
+.lv-eventbanner__line {
   overflow: hidden;
+  color: var(--mn-text-2);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+/* Your own car: the gold rail on the left edge, as your row in the tower. */
 .lv-eventbanner[data-own] {
-  border-color: var(--mn-gold, var(--mn-hairline-strong));
+  box-shadow: inset 2px 0 0 var(--mn-accent), inset 0 0 0 1px var(--mn-hairline-strong);
 }
 
-.lv-eventbanner[data-kind="fastest"] strong {
-  color: var(--mn-best);
-}
-
-.lv-eventbanner[data-kind="drs"] strong {
-  color: var(--mn-pos);
-}
-
-.lv-eventbanner[data-kind="contact"] strong,
-.lv-eventbanner[data-kind="penalty"] strong {
-  color: var(--mn-neg);
+.lv-eventbanner__wipe {
+  position: absolute;
+  inset: 0;
+  background: var(--eb-tone);
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%);
+  transform: translateX(101%);
+  animation: lv-eventbanner-wipe var(--mn-dur-3) var(--mn-ease) both;
+  pointer-events: none;
 }
 
 .lv-eventbanner__rule {
   position: absolute;
-  right: 0;
+  right: 10px;
   bottom: 0;
   left: 0;
   height: 2px;
-  background: currentColor;
-  opacity: 0.5;
+  background: var(--eb-tone);
   transform-origin: left;
-  animation: lv-eventbanner-rule 600ms ease-out;
+  animation: lv-eventbanner-rule var(--mn-dur-3) var(--mn-ease) both;
+  animation-delay: calc(var(--mn-dur-3) / 3);
 }
 
 @keyframes lv-eventbanner-in {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-8px);
   }
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes lv-eventbanner-wipe {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(101%);
   }
 }
 
@@ -110,7 +138,7 @@
 
 .lv-pittimer__stop.is-live {
   color: var(--mn-neg);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* HUD-C2 (VIEW-16, GS-15): the stop's steps by the engine's phase and the dialog's estimate. */
@@ -143,7 +171,7 @@
 
 .lv-pittimer__steps li.is-now {
   opacity: 1;
-  font-weight: 700;
+  font-weight: 600;
   border-bottom-color: var(--mn-accent, #f2b705);
 }
 
@@ -153,7 +181,7 @@
   padding: 0 var(--mn-s-2);
   border-radius: var(--mn-r-1, 4px);
   background: rgba(242, 183, 5, 0.18);
-  font-weight: 700;
+  font-weight: 600;
   font-size: var(--mn-fs-12, 12px);
   white-space: nowrap;
 }
@@ -165,13 +193,13 @@
 /* HUD-C2 (VIEW-16): DRS zones on the minimap, with the word (RNF-09). */
 .lv-minimap__drs path {
   fill: none;
-  stroke: #27c46b;
+  stroke: var(--mn-pos);
   stroke-linecap: round;
 }
 
 .lv-minimap__drs text {
-  fill: #b7f5cf;
-  font-weight: 700;
+  fill: var(--mn-pos);
+  font-weight: 600;
 }
 
 .lv-play__ffmap.is-on {
@@ -253,7 +281,7 @@
 .lv-pitdlg__facts dd {
   margin: 0;
   font-size: var(--mn-fs-16, 16px);
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -279,6 +307,9 @@
   .lv-eventbanner__rule {
     animation: none;
   }
+  .lv-eventbanner__wipe {
+    display: none;
+  }
 }
 
 /* HUD-6: the tyre in °C with its trend and its window's verdict (words beside the colour, RNF-09). */
@@ -289,7 +320,7 @@
   gap: 4px 8px;
 }
 .lv-tyretemp .is-info { color: var(--mn-info, inherit); }
-.lv-tyretemp__trend { font-variant-numeric: tabular-nums; }
+.lv-tyretemp__trend { display: inline-flex; vertical-align: -3px; margin-left: 2px; }
 
 /* HUD-7 (danos-visibles): the damage tag by the driver's name and the damage row; words always (RNF-09). */
 .lv-damage-tag {
@@ -336,7 +367,8 @@
 .lv-status__rubber[data-tone="high"] { color: var(--mn-pos); }
 .lv-status__mark {
   margin-right: 0.25em;
-  font-size: 0.8em;
+  display: inline-flex;
+  vertical-align: -3px;
 }
 .lv-status__rc {
   margin: 0;

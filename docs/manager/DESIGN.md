@@ -132,6 +132,13 @@ todo el módulo. Un formato por magnitud: dinero con `money()`, posiciones con `
 - Columna fija para iconos (18 px en el raíl) y separación fija de 12 px con la etiqueta.
 - Nada de emoji. Las pantallas que aún importan `react-icons/lu` deben pasar a `icons.js` al migrar; si falta un
   icono, se dibuja en `icons.js` con las mismas reglas.
+- Tampoco glifos de texto como icono (`◆`, `◉`, `↑`): el HUD en directo los ha cambiado por iconos de la familia
+  (HUD-R). Queda la flecha de sentido de la batería (`energyGauge.js`), que se pinta por DOM directo cada fotograma.
+- **Incidentes (HUD-R, `ICONS_INCIDENT`)**: trompo, choque, alerón delantero y trasero, suspensión, pinchazo, humo de
+  motor, vapor, fuego, caja, frenos, comisario, bandera, doble amarilla, restos, boxes, sanción y retirado. El coche se
+  dibuja siempre en planta y con el morro arriba, como el mapa de daños. Qué icono va con cada marca de la torre y cada
+  banner está en `incidentIcons.js`; el icono toma el tono de su marca (neg, warn, info, best) y siempre lleva sus
+  palabras en `title` o en el texto (RNF-09).
 
 ### 2.6 Movimiento
 
@@ -142,6 +149,18 @@ todo el módulo. Un formato por magnitud: dinero con `money()`, posiciones con `
 - Nada en bucle salvo lo que está vivo de verdad (crono en marcha en la sesión en vivo). El botón «Volver al fin de
   semana» es rojo y fijo, con icono de radio; no late.
 - `prefers-reduced-motion` anula duraciones (regla ya presente al final de la capa de respuesta).
+- **HUD en directo (HUD-R)**: lo que se mueve explica algo y luego se queda quieto.
+  - Entrada con la firma: banners, bandera y placa de radio entran tras un barrido del color de su tono cuyo borde de
+    ataque es el corte de 45° del logo (`translateX` de 0 a 101 % en `--mn-dur-3`); en ningún otro sitio.
+  - Bandera: entrada, **un** golpe de atención del bloque de bandera (`flagBanner.motion.beatMs`) y quieta. Fuera el
+    pulso, las franjas que corren y el barrido de brillo.
+  - Torre: las filas que cambian de puesto se deslizan a su sitio (FLIP con `transform`, `--mn-dur-3`; la que gana
+    pasa por encima); la marca nueva de un incidente cae 4 px una vez.
+  - Números que cambian (hueco en la torre, huecos de la tarjeta) hacen *tween* en `--mn-dur-3` con `--mn-ease`
+    (`motion.js TweenNumber`, escribe en el DOM sin render de React, RNF-02).
+  - Radio: la onda solo se mueve mientras se habla (`broadcast.radio.speakSecPerChar`, acotado); después queda plana.
+  - Nada anima `width`, `height`, `top` ni `left`. `motion.js` replica `--mn-dur-1..3` y `--mn-ease` para lo que hace
+    JavaScript; con `prefers-reduced-motion` no se mueve nada.
 
 ---
 
@@ -237,9 +256,12 @@ Aplican a torres de tiempos, clasificaciones, resultados, mercado, transacciones
    selección distinta de «propia») = superficie 3 + línea fuerte.
 4. **Tiempos y gaps:** Chivo Mono 12, `tabular-nums`; `+1.234`, vueltas como `+1 v`/`+1 L`. Mejor absoluto en
    `--mn-best`, mejor personal en `--mn-pos`; peor/retirado en texto 3.
-5. **Torre de tiempos (en vivo):** 32 px por fila, posición · franja · código de 3 letras · gap · neumático
-   (`Tyre` 18 px con vueltas) · estado (BOX, OUT, DNF como `Badge`). Los cambios de posición se marcan con
-   `IconArrowUp/Down` en pos/neg durante 3 s, sin animar la fila.
+5. **Torre de tiempos (en vivo):** 32 px por fila, posición · franja · código de 3 letras · gap · marca (16 px).
+   Los cambios de posición deslizan la fila a su sitio (HUD-R, §2.6) y se marcan además con `IconArrowUp/Down` en
+   pos/neg durante 3 s. La marca es **una** por coche (`incidentModel.rowMarkOf`, orden en `hud.json
+   incidents.marks.order`): retirado, accidente, avería, trompo, fuera de pista, renquea, contacto, daños, sanción,
+   investigación, en boxes, vuelta rápida; icono de `ICONS_INCIDENT` en su tono y palabras en `title`. El hueco hace
+   *tween*. Un coche en lucha pone su hueco en hueso (antes, un punto naranja en cada fila).
 6. **Clasificaciones:** fila propia siempre visible: si cae fuera del top N, se añade al final (ver `MiniStandings`).
 7. **Transacciones:** fecha (mono) · concepto · categoría (`Badge`) · importe a la derecha, positivo en
    `--mn-pos`, negativo en `--mn-neg`, con signo; total al pie en 600 con línea fuerte encima.
@@ -306,6 +328,20 @@ Invierno: el héroe pasa a «Preparando 20xx» con `StatTile` de balance, lista 
   blanco puro con cursivas: texto hueso sobre `--mn-surface-0` al 92 %, franja de equipo, cifras mono.
 - Móvil: la vista arriba (16:9), la torre como lista desplegable de 5 filas alrededor del piloto propio y las
   órdenes en hoja inferior.
+- **HUD-R (INCIDENTS.md §7, 2026-12-09).** Dirección: un manager de F1 de todas las épocas que se juega viendo la
+  carrera como en la tele y dando órdenes desde el muro; exacto, nocturno, con nervio; el muro de boxes de noche
+  (telemetría, cinta de cronometraje, banderas de comisario, el ámbar del SC). Dos momentos:
+  1. **La torre** se mueve de verdad (filas que se deslizan, huecos que hacen *tween*) y marca con un icono lo que le
+     pasó a cada coche.
+  2. **La tarjeta del piloto** lleva el coche en planta (`CarDamageMap.js`, SVG propio): mini en la cabecera, siempre;
+     grande en la fila de daños cuando hay algo encendido. Cada pieza del contrato §3 se enciende en su sitio (alerón
+     delantero y trasero 0-3, fondo 0-2, suspensión por esquina 0-2, neumático pinchado, motor con vapor, aceite o
+     fuego) y el contorno entero pasa a aviso cuando renquea; 1 = aviso, 2 = negativo, 3 = perdida (solo queda su
+     contorno discontinuo). Al lado, cada pieza encendida en palabras.
+  - Banners: placa de retransmisión con el corte, icono del tipo en su tono, título en hueso 600 y línea en texto 2;
+    tipos nuevos `damage`, `failure`, `dnf` y `crash` (eventos `partLost`, `failure`, `dnf`, `impact` del §3.2).
+  - Herramienta de desarrollo: `window.__ocHud` (`hudPreview.js`, solo con `NODE_ENV=development`) inyecta daños,
+    movimiento, humo, cojera y eventos del §3 para revisar los estados en la app antes de que el motor los mande.
 
 ---
 

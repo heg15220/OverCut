@@ -181,7 +181,9 @@ describe("HUD-C3 · GS-14: five rubber bands with word and tone (RNF-09)", () =>
     expect(cell().getAttribute("data-level")).toBe("veryHigh");
     expect(cell().getAttribute("data-tone")).toBe("high");
     rerender(<StatusStrip flag={{ kind: "green", label: "Green flag" }} clock="15:00:00" airTemp={20} rainChance={0} change="" trackTemp={30} rubber={0.05} />);
-    expect(cell()).toHaveTextContent("◆Very low");
+    // HUD-R: the low band's mark is the alert icon of components/icons.js (it was a "◆" glyph); the words stay.
+    expect(cell()).toHaveTextContent("Very low");
+    expect(cell().querySelector(".lv-status__mark svg.mn-ico")).not.toBeNull();
     expect(cell().getAttribute("data-tone")).toBe("low");
   });
 });

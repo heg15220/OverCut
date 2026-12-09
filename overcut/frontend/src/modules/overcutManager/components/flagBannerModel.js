@@ -219,8 +219,7 @@ export const flagStyleOf = (banner, hud = HUD) => {
     "--fb-flag": colour ? `var(${colour})` : "var(--mn-accent)",
     "--fb-enter": `${motion.enterMs}ms`,
     "--fb-exit": `${motion.exitMs}ms`,
-    "--fb-pulse": `${motion.pulseMs}ms`,
-    "--fb-sweep": `${motion.sweepMs}ms`,
-    "--fb-stripe": `${motion.stripeMs}ms`,
+    // HUD-R: one attention beat after the entrance, then the plate holds still (no loops).
+    "--fb-beat": `${motion.beatMs}ms`,
   };
 };

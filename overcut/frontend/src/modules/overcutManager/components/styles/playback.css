@@ -20,7 +20,7 @@
   color: var(--mn-text);
   transform: translate(-50%, -50%);
   pointer-events: none;
-  animation: lv-speedcall-in 180ms ease-out;
+  animation: lv-speedcall-in var(--mn-dur-2) var(--mn-ease);
 }
 
 .lv-speedcall strong {

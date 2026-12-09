@@ -391,3 +391,176 @@ export const IconLevelUp = make("LevelUp", (
     <path d="M7 17h10" />
   </>
 ));
+
+/* ---- Race incidents (HUD-R, docs/manager/INCIDENTS.md §7): the tower marks, the banners, the damage map ---- */
+/* Same family: grid 24, stroke 1.6, round caps; a car is always seen from above, nose up, like the damage map. */
+
+/** A spin: the car turned across a loop with its two arrows. */
+export const IconSpin = make("Spin", (
+  <>
+    <path d="M18.5 9a7 7 0 0 0-12.4-1.6" />
+    <path d="M5.5 4.5v3.2h3.2" />
+    <path d="M5.5 15a7 7 0 0 0 12.4 1.6" />
+    <path d="M18.5 19.5v-3.2h-3.2" />
+    <rect x="10" y="9" width="4" height="6" rx="1.2" transform="rotate(35 12 12)" />
+  </>
+));
+
+/** A crash: the nose into the barrier, with the hit's lines. */
+export const IconCrash = make("Crash", (
+  <>
+    <path d="M19.5 4v16" />
+    <path d="M3.5 9.5h7l3 2.5-3 2.5h-7z" />
+    <path d="m15 7 2 1.8M15.5 12h2M15 17l2-1.8" />
+  </>
+));
+
+/** The front wing from above: the plane, its end plates and the nose. */
+export const IconFrontWing = make("FrontWing", (
+  <>
+    <path d="M3.5 15.5h17" />
+    <path d="M3.5 12.5v5M20.5 12.5v5" />
+    <path d="M10.5 15.5 11 5.5h2l.5 10" />
+  </>
+));
+
+/** The rear wing from behind: the plane on its pylon between the end plates. */
+export const IconRearWing = make("RearWing", (
+  <>
+    <path d="M4.5 6.5h15v3.5h-15z" />
+    <path d="M4.5 5v10M19.5 5v10" />
+    <path d="M12 10v9.5M9 19.5h6" />
+  </>
+));
+
+/** A suspension corner: the wishbones from the chassis to the upright, and the wheel. */
+export const IconSuspension = make("Suspension", (
+  <>
+    <path d="M3.5 6.5v11" />
+    <path d="m3.5 8 9 2M3.5 16l9-2" />
+    <path d="M12.5 8.5v7" />
+    <rect x="14.5" y="5" width="5.5" height="14" rx="2" />
+  </>
+));
+
+/** A puncture: the tyre flat on the ground, the nail in it. */
+export const IconPuncture = make("Puncture", (
+  <>
+    <path d="M4.5 17.5a7.5 7.5 0 1 1 15 0" />
+    <path d="M3 19.5h18" />
+    <path d="M9.5 17.5a2.5 2.5 0 0 1 5 0" />
+    <path d="m15.5 6.5 2.5-2.5M16.5 9l-1.8-1.8" />
+  </>
+));
+
+/** Engine smoke: the block and the oil's dense puffs over it. */
+export const IconEngineSmoke = make("EngineSmoke", (
+  <>
+    <path d="M4.5 13.5h11v6h-11zM7.5 13.5v-2h5v2M15.5 15.5h3v2h-3" />
+    <path d="M9 9.5a2.2 2.2 0 1 1 3.4-2.6 2.4 2.4 0 1 1 3.6 2.6" />
+  </>
+));
+
+/** Steam: the cooling's white plumes rising. */
+export const IconSteam = make("Steam", (
+  <>
+    <path d="M8 19.5c-1.6-1.6 1.6-3.2 0-4.8s1.6-3.2 0-4.8" />
+    <path d="M12 17.5c-1.6-1.6 1.6-3.2 0-4.8s1.6-3.2 0-4.8S13.6 4.7 12 3.1" />
+    <path d="M16 19.5c-1.6-1.6 1.6-3.2 0-4.8s1.6-3.2 0-4.8" />
+  </>
+));
+
+/** Fire: one flame with its core. */
+export const IconFire = make("Fire", (
+  <>
+    <path d="M12 3.5c.6 3 5.5 5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.7 1.4-4.3 2.6-5.4.2 1.8 1 2.9 2.2 3.2-.4-3 .1-5.8.7-8.3z" />
+    <path d="M10.5 16.5a1.5 1.5 0 0 0 3 0c0-1.2-1.5-2.5-1.5-2.5s-1.5 1.3-1.5 2.5z" />
+  </>
+));
+
+/** The gearbox: the gate of the shift. */
+export const IconGearbox = make("Gearbox", (
+  <>
+    <path d="M6 7v10M12 7v10M18 7v5M6 12h12" />
+    <circle cx="6" cy="5.5" r="1.5" />
+    <circle cx="12" cy="5.5" r="1.5" />
+    <circle cx="18" cy="5.5" r="1.5" />
+  </>
+));
+
+/** The brakes: the disc, its bell and the caliper. */
+export const IconBrakes = make("Brakes", (
+  <>
+    <circle cx="11" cy="13" r="7" />
+    <circle cx="11" cy="13" r="2.2" />
+    <path d="M15.5 4.5a8.8 8.8 0 0 1 4 4.5" />
+  </>
+));
+
+/** A marshal at the post with the flag waved. */
+export const IconMarshal = make("Marshal", (
+  <>
+    <circle cx="8" cy="5.5" r="2" />
+    <path d="M8 9v6.5M8 15.5l-2.5 4.5M8 15.5l2.5 4.5M8 11 12.5 7" />
+    <path d="M12.5 7V3.5M12.5 3.5h7v5h-7" />
+  </>
+));
+
+/** One flag on its pole: a marshal's yellow, the red, the green. */
+export const IconFlagWave = make("FlagWave", (
+  <>
+    <path d="M6 20.5v-16" />
+    <path d="M6 4.5c3-1.5 5 1.5 8 0s4 0 4 0v8s-1-1.5-4 0-5-1.5-8 0" />
+  </>
+));
+
+/** The double yellow: two flags side by side. */
+export const IconDoubleYellow = make("DoubleYellow", (
+  <>
+    <path d="M4.5 20.5v-16M4.5 4.5h7v6h-7" />
+    <path d="M13 20.5v-12M13 8.5h7v6h-7" />
+  </>
+));
+
+/** Debris: carbon shards on the asphalt line. */
+export const IconDebris = make("Debris", (
+  <>
+    <path d="m4 15 3.5-3 1.5 3.5z" />
+    <path d="m11 9.5 4-1-1.5 3.5z" />
+    <path d="m15.5 15.5 4 1-3 2.5z" />
+    <path d="M10.5 15.5h2" />
+    <path d="M3 20.5h18" />
+  </>
+));
+
+/** The pit lane: the line turning off the track into the box. */
+export const IconPit = make("Pit", (
+  <>
+    <path d="M4.5 20V9.5a5 5 0 0 1 5-5h4" />
+    <path d="m11 2 2.5 2.5L11 7" />
+    <path d="M13.5 12.5h6v7.5h-6z" />
+  </>
+));
+
+/** A penalty: race control's board held up. */
+export const IconPenalty = make("Penalty", (
+  <>
+    <rect x="5.5" y="3.5" width="13" height="11" rx="1.5" />
+    <path d="M12 14.5v6M9 20.5h6" />
+    <path d="M9 9h6M12 6v6" />
+  </>
+));
+
+/** Retired: the car out, struck through. */
+export const IconRetired = make("Retired", (
+  <>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="m6 18 12-12" />
+  </>
+));
+
+/** Every incident icon, for the DESIGN.md inventory and the HUD's marks. */
+export const ICONS_INCIDENT = {
+  IconSpin, IconCrash, IconFrontWing, IconRearWing, IconSuspension, IconPuncture, IconEngineSmoke, IconSteam, IconFire,
+  IconGearbox, IconBrakes, IconMarshal, IconFlagWave, IconDoubleYellow, IconDebris, IconPit, IconPenalty, IconRetired,
+};

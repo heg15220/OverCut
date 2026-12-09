@@ -968,7 +968,7 @@
 
 .lv-row {
   display: grid;
-  grid-template-columns: 22px 3px minmax(0, 1fr) auto 14px;
+  grid-template-columns: 22px 3px minmax(0, 1fr) auto 16px;
   align-items: center;
   gap: var(--mn-s-2);
   height: 32px;
@@ -1051,12 +1051,10 @@
   background: rgba(242, 183, 5, 0.2);
 }
 
-.lv-row.is-battle .lv-row__mark:empty::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--mn-warn);
+/* HUD-R: a car in a fight reads by its gap in bone (the fight row of the card and the TV say who with whom); the
+   orange dot on every row of a bunched field was noise. */
+.lv-row.is-battle .lv-row__value {
+  color: var(--mn-text);
 }
 
 .lv-row.is-pit .lv-row__value {

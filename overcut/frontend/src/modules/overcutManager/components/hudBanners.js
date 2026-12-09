@@ -26,7 +26,7 @@
 import HUD from "../data/balance/hud.json";
 import { drsOpen } from "../engine/rules";
 import { controlText, drsReasonText } from "./hudRaceControl";
-import { lapTime, t } from "./texts";
+import { INCIDENT, lapTime, t } from "./texts";
 
 const kindSpec = (kind, hud) => hud.banners.byKind?.[kind] || {};
 
@@ -55,8 +55,11 @@ const inScope = (kind, { carId, otherId }, positions, isUser, hud) => {
   return true;
 };
 
-/** Engine event type → banner kind. */
-const EVENT_KINDS = { pass: "pass", mistake: "mistake", contact: "contact", investigation: "investigation", penalty: "penalty", fastest: "fastest" };
+/**
+ * Engine event type → banner kind. HUD-R (INCIDENTS.md §3.2): partLost → damage, failure → failure (its symptom; the
+ * stop is told by the retirement), dnf → dnf, impact → crash.
+ */
+const EVENT_KINDS = { pass: "pass", mistake: "mistake", contact: "contact", investigation: "investigation", penalty: "penalty", fastest: "fastest", partLost: "damage", failure: "failure", dnf: "dnf", impact: "crash" };
 
 /**
  * Banners from the engine's events. `events` are the visible ones; `timeOf(event)` the race time
@@ -84,6 +87,7 @@ export const eventBanners = ({ events = [], timeOf = (event) => event.at ?? 0, p
     if (kind === "pass" && undone(event)) return;
     const spec = kindSpec(kind, hud);
     if (kind === "mistake" && Array.isArray(spec.kinds) && !spec.kinds.includes(event.kind)) return;
+    if (kind === "failure" && event.phase && event.phase !== "symptom") return;
     if (!inScope(kind, event, positions, isUser, hud)) return;
     // §1.7: the pass banner waits for the timing point that confirms it, when the engine says which.
     const at = kind === "pass" && Number.isFinite(event.confirmedAt) ? event.confirmedAt : timeOf(event);
@@ -95,7 +99,21 @@ export const eventBanners = ({ events = [], timeOf = (event) => event.at ?? 0, p
       carId: event.carId,
       otherId: event.otherId,
       own: Boolean(isUser(event.carId) || isUser(event.otherId)),
-      detail: { mistake: event.kind, offence: event.offence, penalty: event.penalty, time: event.time, drs: Boolean(event.drs), corner: event.corner },
+      detail: {
+        mistake: event.kind,
+        offence: event.offence,
+        penalty: event.penalty,
+        time: event.time,
+        drs: Boolean(event.drs),
+        corner: event.corner,
+        // HUD-R: the incident's own words (INCIDENTS.md §3.2)
+        reason: event.reason,
+        component: event.component,
+        part: event.part,
+        impact: kind === "crash" ? event.kind : undefined,
+        smoke: event.smoke,
+        phase: event.phase,
+      },
     });
   });
   return out;
@@ -228,6 +246,25 @@ export const bannerText = (banner, names = {}) => {
     }
     case "raceControl":
       return controlText(d.control, d);
+    // HUD-R (INCIDENTS.md §3.2): damage, failure, retirement and crash, each with what happened in words.
+    case "damage": {
+      const part = d.part ? INCIDENT.part[d.part]?.() : null;
+      return { title: INCIDENT.banner.damage(), line: part ? `${a} · ${part}` : a };
+    }
+    case "failure": {
+      const what = d.component ? INCIDENT.component[d.component]?.() : null;
+      const smoke = Number.isFinite(d.smoke) && INCIDENT.smoke[d.smoke] ? INCIDENT.smoke[d.smoke]() : d.phase ? INCIDENT.failurePhase[d.phase]?.() : null;
+      return { title: INCIDENT.banner.failure(), line: [a, what, smoke].filter(Boolean).join(" · ") };
+    }
+    case "dnf": {
+      const why = d.reason === "mechanical" && d.component ? INCIDENT.component[d.component]?.() : d.reason ? INCIDENT.dnfReason[d.reason]?.() : null;
+      return { title: INCIDENT.banner.dnf(), line: why ? `${a} · ${why}` : a };
+    }
+    case "crash": {
+      const where = d.impact ? INCIDENT.impact[d.impact]?.() : null;
+      if (b) return { title: INCIDENT.banner.crash(), line: `${a} · ${b}` };
+      return { title: INCIDENT.banner.crash(), line: where ? `${a} · ${where}` : a };
+    }
     case "lapsToGo":
       return { title: t(`Quedan ${banner.left} vueltas`, `${banner.left} laps to go`), line: "" };
     case "lastLap":

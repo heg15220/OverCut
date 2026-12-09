@@ -474,12 +474,28 @@
   height: 32px;
 }
 
+/* HUD-R: the waveform lies flat and still; it moves only while the message is spoken (data-speaking). */
 .bc-radio__wave i {
   width: 2px;
   height: 100%;
+  background: var(--mn-text-3);
+  transform: scaleY(0.12);
+  transition: transform var(--mn-dur-3) var(--mn-ease), background-color var(--mn-dur-3) var(--mn-ease);
+}
+
+.bc-radio[data-speaking] .bc-radio__wave i {
   background: var(--mn-accent);
   transform: scaleY(var(--h, 0.5));
-  animation: bc-wave 840ms var(--mn-ease) var(--d, 0ms) infinite alternate;
+  animation: bc-wave var(--mn-dur-3) var(--mn-ease) var(--d, 0ms) infinite alternate;
+}
+
+.bc-radio__icon {
+  flex: none;
+  color: var(--mn-text-3);
+}
+
+.bc-radio[data-speaking] .bc-radio__icon {
+  color: var(--mn-accent);
 }
 
 @keyframes bc-wave {
@@ -511,7 +527,7 @@
 }
 
 .lv.is-zoned > .bc-zone > * {
-  animation: bc-enter 320ms var(--mn-ease) both;
+  animation: bc-enter var(--mn-dur-3) var(--mn-ease) both;
 }
 
 @keyframes bc-enter {
@@ -525,6 +541,35 @@
   }
 }
 
+/* HUD-R: the radio plate enters behind the signature wipe - the accent with the logo's 45° cut on its leading edge. */
+.lv.is-zoned > .bc-zone[data-zone="radio"] {
+  overflow: hidden;
+}
+
+.bc-radio {
+  position: relative;
+}
+
+.bc-radio::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--rail, var(--mn-accent));
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%);
+  transform: translateX(101%);
+  animation: bc-wipe var(--mn-dur-3) var(--mn-ease) both;
+  pointer-events: none;
+}
+
+@keyframes bc-wipe {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(101%);
+  }
+}
+
 /* Outside the zones (the stacked layout of narrow windows) the plates sit over the picture's foot. */
 .lv:not(.is-zoned) .bc-zone {
   display: none;
@@ -532,7 +577,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bc-radio__wave i,
+  .bc-radio[data-speaking] .bc-radio__wave i,
   .lv.is-zoned > .bc-zone > * {
     animation: none;
+  }
+  .bc-radio::after {
+    display: none;
   }
 }
