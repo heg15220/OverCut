@@ -42,7 +42,8 @@ import {
   applyAreaGain, developmentAfterRace, developmentCapLeft as developmentCapLeftOf, gridPenaltiesFor, initDevelopment, raceIncidents,
   rivalDevelopmentStep, seatCar, seatConditionOf,
 } from "./development";
-import { bodyDamageOf, unitWearOf } from "./incidents";
+import { bodyDamageOf, groupImmaturityOf, unitWearOf } from "./incidents";
+import { formAfterRace, formRiskOf, moraleDrift, ownIncidentsOf, pressureOf } from "./drivers/form";
 import { FEELINGS, SLIDERS, feelingsOf, idealSetup, neutralSetup, practiceRun, satisfactionOf, setupLapTime } from "./setup";
 import anchorBalance from "../data/balance/historical-anchors.json";
 import { raceSkillsOf } from "./drivers/skills";
@@ -50,9 +51,10 @@ import { raceSkillsOf } from "./drivers/skills";
 export const MANAGER_GAME = "overcut-manager";
 /**
  * Save schema version (RNF-06). v2: parts, designs, expertise and units (RF-DEV-01..08, RF-SIM-14);
- * v3: books, sponsors, HQ (RF-FIN, RF-HQ); v4: historical mode (RF-CAR-05). save.js migrates older saves.
+ * v3: books, sponsors, HQ (RF-FIN, RF-HQ); v4: historical mode (RF-CAR-05); v5: the twelve driver attributes
+ * (RF-STF-02); v6: driver form (INC-4, RF-STF-05). save.js migrates older saves.
  */
-export const MANAGER_VERSION = 5;
+export const MANAGER_VERSION = 6;
 
 /**
  * RF-CAR-05: Histórico estricto or Libre. Strict (the default, data/balance/historical-anchors.json):
@@ -323,6 +325,12 @@ export const entrantsFor = (career) => {
       const condition = seatConditionOf(career, team, driver.id, index);
       const unitWear = unitWearOf(condition.units);
       const bodyDamage = bodyDamageOf(condition.body);
+      // INC-3 (INCIDENTS §4.5): the immaturity of the fitted parts by failure group and the sidepods' cooling.
+      const immaturity = groupImmaturityOf(condition.immaturity);
+      // INC-4 (INCIDENTS §4.6): the driver's form and the pressure on him this Grand Prix.
+      const mate = lineup.find((other) => other.id !== driver.id) || null;
+      const pressure = pressureOf({ driver, mate, year: career.year, boardConfidence: isUser ? career.board?.confidence : null, country: race?.country });
+      const formRisk = formRiskOf(driver, pressure);
       entrants.push({
         id: driver.id,
         driverId: driver.id,
@@ -350,6 +358,9 @@ export const entrantsFor = (career) => {
         skills: raceSkillsOf(driver),
         ...(unitWear ? { unitWear } : {}),
         ...(bodyDamage ? { bodyDamage } : {}),
+        ...(immaturity ? { immaturity } : {}),
+        ...(Number.isFinite(condition.cooling) ? { cooling: condition.cooling } : {}),
+        formRisk,
         isUser,
       });
     });
@@ -1079,7 +1090,11 @@ export const completeRace = (career, state) => {
   weekend.result = { ...summary, chart: lapChartOf(state), incidents: raceIncidents(state) };
   weekend.stage = "result";
   reviewSession(weekend, "race");
+  // RF-STF-05: morale drifts back towards its baseline before this race's events move it.
+  Object.values(career.world.drivers || {}).forEach(moraleDrift);
   afterRaceMorale(career, summary, state);
+  // INC-4 (INCIDENTS §4.6): every driver's streak, recent incidents and pressure.
+  formsAfterRace(career, summary, state);
 
   const winner = rows[0];
   if (winner) addNews(career, { kind: "race", race: summary.name, driverId: winner.driverId, teamId: winner.teamId, mine: winner.teamId === career.teamId });
@@ -1101,6 +1116,30 @@ const lapChartOf = (state) => {
     laps,
     cars: state.cars.map((car) => ({ id: car.id, name: car.name, color: car.color, isUser: car.isUser, grid: car.grid, positions: positions[car.id], stops: (car.history || []).filter((entry) => entry.pit).map((entry) => entry.lap) })),
   };
+};
+
+/** INC-4 (INCIDENTS §4.6, RF-STF-05): the form of every driver who raced, from his result and his incidents. */
+const formsAfterRace = (career, summary, state) => {
+  const driverOfCar = Object.fromEntries(state.cars.map((car) => [car.id, car.driverId || car.id]));
+  const incidents = {};
+  Object.entries(ownIncidentsOf(state.events)).forEach(([carId, count]) => {
+    const id = driverOfCar[carId] || carId;
+    incidents[id] = (incidents[id] || 0) + count;
+  });
+  const race = currentRace(career);
+  const pressures = Object.fromEntries(
+    summary.rows.map((row) => {
+      const driver = career.world.drivers[row.driverId];
+      const mateRow = summary.rows.find((other) => other.teamId === row.teamId && other.driverId !== row.driverId);
+      const mate = mateRow ? career.world.drivers[mateRow.driverId] : null;
+      const boardConfidence = row.teamId === career.teamId && !career.spectator ? career.board?.confidence : null;
+      return [row.driverId, driver ? pressureOf({ driver, mate, year: career.year, boardConfidence, country: race?.country ?? state.race.country }) : 0];
+    }),
+  );
+  summary.rows.forEach((row) => {
+    const driver = career.world.drivers[row.driverId];
+    if (driver) formAfterRace(driver, { row, ownIncidents: incidents[row.driverId] || 0, pressure: pressures[row.driverId] });
+  });
 };
 
 /** Drivers judge a Sunday against their team-mate and against the car. */

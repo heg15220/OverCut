@@ -445,6 +445,17 @@
         "RACE": 1,
         "ROAD": 1,
         "STREET": 1.3
+      },
+      "driverForm": {
+        "$comment": "INC-4 (INCIDENTS §4.6; RF-STF-05, RF-SIM-09): la forma del piloto en la carrera deportiva (driver.form, guardado v6). streak: tras cada carrera streak = streak × decay + delta, delta = (parrilla − llegada) × perPlace acotado en ±deltaMax si acaba, dnfOwn si abandona por accidente o colisión, 0 si la avería no es suya; acotado en clip (las 5 últimas carreras pesan con decay 0,8). incidents: incidentes propios recientes (trompo, salida de pista, toque, abandono por accidente o colisión) = incidents × decay + los de la carrera. morale: el ánimo vuelve hacia baseline un towardBaseline por carrera (RF-STF-05: los eventos de ánimo ya existentes decaen). pressure: suma de contractYear (último año de contrato), teamMate × max(0, racha del compañero − la suya), board (solo los pilotos del jugador con la confianza de la junta por debajo de board.below) y home (carrera de su país), acotada en max. Efectos (career.entrantsFor → race.js, normalizados por carrera a media 1 en la parrilla, así la tasa media de errores y toques por era calibrada con f1db no se mueve): errores × (1 − mistake.streak × racha + mistake.morale × (baseline − ánimo) / 10 + mistake.incidents × incidentes), acotado en mistake.range (el suelo es el techo de la mejora por confianza); toques (ataque y defensa) × (1 + contact.pressure × presión + contact.desperation × max(0, −racha)), acotado en contact.range. tilt: en carrera, cada trompo, salida de pista o toque suma gain (hasta max) al riesgo de error del piloto, que se multiplica por (1 + tilt) × norm y baja × decayPerLap cada vuelta (mismo cálculo en los dos modos, sin sorteos). norm = errores por vuelta sin tilt / con tilt (0,003802 / 0,003846 = 0,988; 338.500 vueltas-coche en carreras rápidas de 1988, 1997, 2005, 2012, 2018 y 2024, 2026-12-09), así la media de errores por vuelta de la parrilla no cambia. status NV (formas del oficio y de F1M24 Staff_Mentality; números de diseño).",
+        "status": "NV",
+        "streak": { "decay": 0.8, "perPlace": 0.08, "deltaMax": 1, "dnfOwn": -0.6, "clip": [-2.5, 2.5] },
+        "incidents": { "decay": 0.6, "max": 4 },
+        "morale": { "baseline": 70, "towardBaseline": 0.08 },
+        "pressure": { "contractYear": 0.3, "teamMate": 0.25, "board": { "below": 30, "value": 0.35 }, "home": 0.25, "max": 1.5 },
+        "mistake": { "streak": 0.06, "morale": 0.03, "incidents": 0.06, "range": [0.85, 1.45] },
+        "contact": { "pressure": 0.15, "desperation": 0.08, "range": [0.9, 1.45] },
+        "tilt": { "gain": 0.5, "max": 1.2, "decayPerLap": 0.8, "norm": 0.988 }
       }
     },
     "step": {

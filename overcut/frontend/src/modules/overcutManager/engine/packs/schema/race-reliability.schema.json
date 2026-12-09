@@ -3,7 +3,7 @@
   "$comment": "RNF-07: esquema de data/balance/race-reliability.json (averías, incidentes, salida y primera curva; RF-SIM-09, RF-SIM-14, RF-SIM-10, RF-DEV-08). El bloque measured lo escribe overcut/src/main/resources/scripts/reliability_from_f1db.py. Lo comprueba engine/incidents.test.js.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["$comment", "version", "mechanical", "accident", "contact", "turnOne", "calibration", "measured"],
+  "required": ["$comment", "version", "mechanical", "failures", "accident", "contact", "turnOne", "calibration", "measured"],
   "definitions": {
     "share": {"type": "number", "minimum": 0, "maximum": 1},
     "positive": {"type": "number", "exclusiveMinimum": 0},
@@ -33,7 +33,7 @@
     "mechanical": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["$comment", "relative", "scFactor", "issueFactor", "issueShare", "unitGroups", "wear", "damage"],
+      "required": ["$comment", "relative", "scFactor", "issueFactor", "issueShare", "unitGroups", "wear", "damage", "byPart", "maturity", "heat"],
       "properties": {
         "$comment": {"type": "string"},
         "relative": {"$ref": "#/definitions/range"},
@@ -64,6 +64,92 @@
               "additionalProperties": false,
               "required": ["perfect", "light", "heavy", "destroyed"],
               "properties": {"perfect": {"const": 1}, "light": {"type": "number", "minimum": 1}, "heavy": {"type": "number", "minimum": 1}, "destroyed": {"type": "number", "minimum": 1}}
+            }
+          }
+        },
+        "byPart": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "groups", "renormalise"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "status": {"$ref": "#/definitions/status"},
+            "groups": {
+              "type": "object",
+              "propertyNames": {"pattern": "^(engine|fuel|gearbox|hydraulics|electrics|suspension|brakes|wheel|aero|other)$"},
+              "additionalProperties": {"type": "array", "minItems": 1, "items": {"enum": ["frontWing", "rearWing", "chassis", "sidepods", "floor", "suspension", "engine", "gearbox", "ers", "kers"]}}
+            },
+            "renormalise": {"type": "boolean"}
+          }
+        },
+        "maturity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "perPoint", "pace", "seasonStart", "resetFactor", "halfLifeLaps", "hazardPerUnit", "maxImmaturity", "max"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "status": {"$ref": "#/definitions/status"},
+            "perPoint": {"$ref": "#/definitions/nonNegative"},
+            "pace": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["normal", "accelerated", "intense", "emergency"],
+              "properties": {"normal": {"$ref": "#/definitions/positive"}, "accelerated": {"$ref": "#/definitions/positive"}, "intense": {"$ref": "#/definitions/positive"}, "emergency": {"$ref": "#/definitions/positive"}}
+            },
+            "seasonStart": {"$ref": "#/definitions/nonNegative"},
+            "resetFactor": {"$ref": "#/definitions/positive"},
+            "halfLifeLaps": {"$ref": "#/definitions/positive"},
+            "hazardPerUnit": {"$ref": "#/definitions/nonNegative"},
+            "maxImmaturity": {"$ref": "#/definitions/positive"},
+            "max": {"type": "number", "minimum": 1}
+          }
+        },
+        "heat": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "groups", "referenceC", "perDegC", "range"],
+          "properties": {
+            "$comment": {"type": "string"},
+            "status": {"$ref": "#/definitions/status"},
+            "groups": {"type": "array", "items": {"enum": ["engine", "fuel", "gearbox", "hydraulics", "electrics", "suspension", "brakes", "wheel", "aero", "other"]}},
+            "referenceC": {"type": "number"},
+            "perDegC": {"$ref": "#/definitions/nonNegative"},
+            "range": {"$ref": "#/definitions/range"}
+          }
+        }
+      }
+    },
+    "failures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "status", "byGroup"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "status": {"$ref": "#/definitions/status"},
+        "byGroup": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["engine", "fuel", "gearbox", "hydraulics", "electrics", "suspension", "brakes", "wheel", "aero", "other"],
+          "patternProperties": {
+            "^(engine|fuel|gearbox|hydraulics|electrics|suspension|brakes|wheel|aero|other)$": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["component", "weight", "mode", "smoke"],
+                "properties": {
+                  "component": {"type": "string", "minLength": 1},
+                  "weight": {"$ref": "#/definitions/positive"},
+                  "mode": {"enum": ["sudden", "progressive"]},
+                  "smoke": {"enum": [0, 2, 3, 4, 6]},
+                  "symptomSec": {"$ref": "#/definitions/range"},
+                  "limp": {"$ref": "#/definitions/range"},
+                  "when": {"enum": ["turbo", "mguh", "energy"]}
+                },
+                "if": {"properties": {"mode": {"const": "progressive"}}},
+                "then": {"required": ["symptomSec", "limp"]}
+              }
             }
           }
         }
