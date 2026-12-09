@@ -50,7 +50,8 @@
   "banners": {
     "$comment": "HUD-3 (event-banners, F1M24-GAMEPLAY §2.12.1): banners de uno en uno arriba en el centro, en orden de carrera. kinds: los que se muestran. durationSec: segundos reales por defecto de cada banner (byKind[kind].durationSec lo cambia); decisión de diseño de OverCut, no el tiempo del juego. lapsToGoCallouts: avisos de vueltas para el final al cruzar el líder la línea (1 = «última vuelta»), propuesta de §2.12.1. queueMax: banners como mucho en espera (si hay más, se va el de menor prioridad; el de un coche propio suma 1). staleSimSec: un banner que llega con más de esos segundos de carrera de retraso (un salto adelante) no se enseña. byKind.scope: all (cualquiera), own (solo tus coches) o top (tus coches y los top primeros). El pase se enseña en pass.confirmedAt cuando el motor lo manda (§1.7, SIM-4), si no a su hora; nunca con un retardo fijo de la vista. DRS: lo anuncia la dirección de carrera según la regla de la era (rules.drs: desde la vuelta fromLap, restartLaps tras un reinicio, apagado con lluvia; FIA Sporting Regulations 2011-2025, RF-SIM-08); en una era sin DRS no hay banner. Lo comprueba components/hud3.test.js.",
     "status": "behaviour",
-    "kinds": ["pass", "mistake", "contact", "investigation", "penalty", "fastest", "drs", "lapsToGo", "lastLap", "raceControl"],
+    "kinds": ["pass", "mistake", "contact", "investigation", "penalty", "fastest", "drs", "lapsToGo", "lastLap", "raceControl", "damage", "failure", "dnf", "crash"],
+    "$incidentKinds": "HUD-R (INCIDENTS.md §3.2, §7; RF-SIM-09, RF-SIM-10, RF-CMD-03, RNF-09): damage = evento partLost del motor (pieza perdida, para tus coches y el top 10); failure = evento failure en su fase symptom (pierde potencia, humo; la fase stop la cuenta el abandono); dnf = abandono (evento dnf con su causa); crash = evento impact (contra el muro, la grava u otro coche). Cada uno con su icono de components/icons.js y sus palabras (texts.js INCIDENT). Decisiones de presentación de OverCut.",
     "durationSec": 4,
     "lapsToGoCallouts": [15, 10, 3, 1],
     "queueMax": 4,
@@ -71,6 +72,26 @@
       "contact": {
         "scope": "all",
         "priority": 2
+      },
+      "damage": {
+        "scope": "top",
+        "top": 10,
+        "priority": 2
+      },
+      "failure": {
+        "scope": "all",
+        "priority": 2,
+        "durationSec": 4.5
+      },
+      "dnf": {
+        "scope": "all",
+        "priority": 2,
+        "durationSec": 4.5
+      },
+      "crash": {
+        "scope": "all",
+        "priority": 3,
+        "durationSec": 4.5
       },
       "investigation": {
         "scope": "all",
@@ -213,7 +234,7 @@
     "damage": {
       "$comment": "HUD-7 (danos-visibles, la parte de UI; §2.10, §1.7 damage[i]; RF-DEV-08, RF-SIM-09, RF-CMD-02, RNF-09): daño del coche propio en la tarjeta. Lee snapshot.damage {frontWing, floor, puncture, lossSecPerLap} de SIM-7 (cada pieza en s/vuelta, en estado o {lossSecPerLap, state}); antes de SIM-7, la pérdida del alerón que ya lleva el motor (car.damage, s/vuelta) y car.puncture. parts: piezas que se muestran, en orden. states: los cuatro estados de RF-DEV-08 (development.json damage.states); stateAlias: otros nombres que el motor pueda usar. severeStates: estados que piden cambiar la pieza. minShownSec: pérdida por debajo de la cual no se muestra (ruido de redondeo, decisión de diseño). El umbral para aconsejar cambiar el alerón es el del propio motor (race-reliability.json contact.repairAbove), para que el consejo coincida con lo que hacen los estrategas rivales. Siempre con palabras, nunca solo color (RNF-09).",
       "status": "behaviour",
-      "parts": ["frontWing", "floor"],
+      "parts": ["frontWing", "rearWing", "floor"],
       "states": ["perfect", "light", "heavy", "destroyed"],
       "stateAlias": { "none": "perfect", "ok": "perfect", "minor": "light", "severe": "heavy", "major": "heavy", "broken": "destroyed" },
       "severeStates": ["heavy", "destroyed"],
@@ -426,7 +447,11 @@
       "showSec": 8,
       "bars": 18,
       "widthPx": 300,
-      "heightPx": 76
+      "heightPx": 76,
+      "$speak": "HUD-R (INCIDENTS.md §7; RF-CMD-03, RNF-02): la onda de la placa de radio solo se mueve mientras se habla: speakSecPerChar segundos de carrera por carácter del mensaje, acotado entre speakMinSec y speakMaxSec; después la onda queda quieta y la placa sigue hasta showSec. Diseño, pending.",
+      "speakSecPerChar": 0.06,
+      "speakMinSec": 1.2,
+      "speakMaxSec": 5
     }
   },
   "flagBanner": {
@@ -448,8 +473,22 @@
     "greenAfter": ["sc", "vsc", "red"],
     "greenHoldSimSec": 12,
     "sinceLap": true,
-    "motion": { "enterMs": 560, "exitMs": 380, "minShowMs": 2600, "pulseMs": 1200, "sweepMs": 2600, "stripeMs": 1400 },
+    "$motion": "HUD-R (INCIDENTS.md §7, DESIGN.md §2.6): sin bucles. enterMs = --mn-dur-3 (entrada con el corte --mn-cut), exitMs = --mn-dur-2, beatMs: un único golpe de atención del bloque de bandera tras la entrada (se enciende y se apaga una vez); después la placa queda quieta.",
+    "motion": { "enterMs": 280, "exitMs": 200, "minShowMs": 2600, "beatMs": 560 },
     "layout": { "widthPx": 480, "heightPx": 66 }
+  },
+  "incidents": {
+    "$comment": "HUD-R (docs/manager/INCIDENTS.md §3, §7; RF-SIM-09, RF-SIM-10, RF-DEV-08, RF-3D-04, RNF-07, RNF-09): lo que el HUD en directo enseña de los incidentes de cada coche (components/incidentModel.js). marks.order: la marca de la torre por coche, la primera que vale (retirado, accidente, avería, trompo, fuera de pista, renquea, contacto, daños, sanción, investigación, en boxes, vuelta rápida), cada una con su icono y sus palabras; holdSec: segundos de carrera que dura la marca de un evento (el abandono queda para siempre). damagePacking: el entero dm del rastro del worker (§3.1), campos y anchos en bits desde el bit menos significativo. map.limpBelow: por debajo de esta fracción de potencia el mapa de daños dice «renquea». Decisiones de presentación de OverCut; de F1 Manager 24 ningún valor.",
+    "status": "behaviour",
+    "marks": {
+      "order": ["retired", "crash", "failure", "spin", "off", "limp", "contact", "damage", "penalty", "investigation", "pit", "fastest"],
+      "holdSec": 12
+    },
+    "damagePacking": {
+      "order": ["frontWing", "rearWing", "floor", "susp_fl", "susp_fr", "susp_rl", "susp_rr", "puncture_fl", "puncture_fr", "puncture_rl", "puncture_rr"],
+      "bits": [2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1]
+    },
+    "map": { "limpBelow": 0.98 }
   },
   "$transitionSec": "WKD-1 (session-options-transition, §2.12.2: hud.json transitionSec): segundos de la transición con el logotipo de OverCut entre pantallas del fin de semana; saltable y sin animación con prefers-reduced-motion. pending: null = la fija WKD-1; mientras, sin transición (hoy).",
   "transitionSec": null

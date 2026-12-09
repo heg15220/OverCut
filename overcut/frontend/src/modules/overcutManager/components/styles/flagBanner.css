@@ -1,10 +1,12 @@
 /*
- * Race control's flag graphic (components/FlagBanner.js; FLAG-HUD, RF-SIM-10, RF-3D-04, RNF-02, RNF-09).
+ * Race control's flag graphic (components/FlagBanner.js; FLAG-HUD, HUD-R; RF-SIM-10, RF-3D-04, RNF-02, RNF-09).
  * OverCut's own look, the family of the broadcast plates (broadcast.css): navy plate, bone words, gold tag,
  * Archivo for the title and Chivo Mono for codes and figures, the brand's cut corner (--mn-cut). The flag's
  * colour is a theme variable chosen in hud.json flagBanner.colorVar (--fb-flag); the timings are
- * flagBanner.motion (--fb-enter, --fb-exit, --fb-pulse, --fb-sweep, --fb-stripe). Only transform and opacity
- * move (RNF-02); with prefers-reduced-motion nothing does.
+ * flagBanner.motion (--fb-enter = --mn-dur-3, --fb-exit = --mn-dur-2, --fb-beat). HUD-R (INCIDENTS.md §7): no
+ * loops. The plate enters behind a wipe of the flag's colour whose leading edge is the logo's 45° cut, the flag
+ * block gives one attention beat, then nothing moves until the exit. Only transform and opacity move (RNF-02);
+ * with prefers-reduced-motion nothing does.
  */
 
 .fb-host {
@@ -27,23 +29,25 @@
   color: var(--mn-text);
   font-family: var(--mn-font);
   font-variant-numeric: tabular-nums;
-  transform-origin: 0 50%;
-  animation: fb-in var(--fb-enter, 560ms) var(--mn-ease) both;
+  animation: fb-in var(--fb-enter, 280ms) var(--mn-ease) both;
 }
 
 .fb.is-out {
-  animation: fb-out var(--fb-exit, 380ms) ease-in forwards;
+  animation: fb-out var(--fb-exit, 200ms) var(--mn-ease) forwards;
 }
 
-/* ---- the flag block: the flag's colour, its code, moving hazard stripes and a pulse while it holds */
+/* ---- the flag block: the flag's colour, its icon and code; one beat once it is in, then still */
 .fb__flag {
   position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   background: var(--fb-flag, var(--mn-accent));
-  transform-origin: 50% 0;
-  animation: fb-drop var(--fb-enter, 560ms) var(--mn-ease) both;
+  color: var(--mn-text-inverse);
+  transform-origin: 0 50%;
+  animation: fb-grow var(--fb-enter, 280ms) var(--mn-ease) both;
 }
 
 .fb__flag::after {
@@ -55,40 +59,24 @@
 }
 
 .fb[data-active] .fb__flag::after {
-  animation: fb-pulse var(--fb-pulse, 1200ms) ease-in-out var(--fb-enter, 560ms) infinite alternate;
+  animation: fb-beat var(--fb-beat, 560ms) var(--mn-ease) var(--fb-enter, 280ms) 1 both;
 }
 
-.fb__stripes {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -40px;
-  right: -40px;
-  background: repeating-linear-gradient(135deg, rgba(14, 15, 18, 0.26) 0 7px, transparent 7px 14px);
-  opacity: 0;
-}
-
-/* Stripes for the flags that slow the field; the double yellow's run twice as fast. */
-.fb[data-active]:not([data-kind="red"]) .fb__stripes {
-  opacity: 1;
-  animation: fb-stripes var(--fb-stripe, 1400ms) linear infinite;
-}
-
-.fb[data-kind="doubleYellow"] .fb__stripes {
-  animation-duration: calc(var(--fb-stripe, 1400ms) / 2);
+.fb__icon {
+  position: relative;
+  z-index: 1;
 }
 
 .fb__code {
   position: relative;
   z-index: 1;
   font-family: var(--mn-mono);
-  font-size: var(--mn-fs-20);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--mn-text-inverse);
+  font-size: var(--mn-fs-16);
+  font-weight: 600;
+  line-height: 1;
 }
 
-.fb[data-kind="red"] .fb__code {
+.fb[data-kind="red"] .fb__flag {
   color: var(--mn-brand-bone);
 }
 
@@ -97,11 +85,11 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 1px;
+  gap: 2px;
   min-width: 0;
-  padding: 4px 22px 6px 12px;
-  animation: fb-words var(--fb-enter, 560ms) var(--mn-ease) both;
-  animation-delay: calc(var(--fb-enter, 560ms) / 4);
+  padding: var(--mn-s-1) var(--mn-s-6) var(--mn-s-2) var(--mn-s-3);
+  animation: fb-words var(--fb-enter, 280ms) var(--mn-ease) both;
+  animation-delay: calc(var(--fb-enter, 280ms) / 3);
 }
 
 .fb__top {
@@ -139,17 +127,18 @@
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: var(--mn-fs-20);
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-stretch: 108%;
   line-height: 1.15;
 }
 
 .fb__chip {
   flex: none;
-  padding: 1px 7px 1px 6px;
+  padding: 0 var(--mn-s-2) 0 6px;
   font-family: var(--mn-mono);
   font-size: var(--mn-fs-11);
   font-weight: 600;
+  line-height: 16px;
   color: var(--mn-text-inverse);
   background: var(--fb-flag, var(--mn-accent));
   clip-path: var(--mn-cut);
@@ -163,20 +152,18 @@
   color: var(--mn-text-2);
 }
 
-/* ---- the light sweep and the rule */
-.fb__sweep {
+/* ---- the entrance wipe (the signature: its leading edge is the logo's 45° cut) and the rule */
+.fb__wipe {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 36%;
-  background: linear-gradient(100deg, transparent, rgba(243, 241, 233, 0.11), transparent);
-  transform: translateX(-110%);
-  animation: fb-sweep var(--fb-sweep, 2600ms) var(--mn-ease) var(--fb-enter, 560ms) infinite;
+  inset: 0;
+  background: var(--fb-flag, var(--mn-accent));
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%);
+  transform: translateX(101%);
+  animation: fb-wipe var(--fb-enter, 280ms) var(--mn-ease) both;
 }
 
-.fb:not([data-active]) .fb__sweep {
-  animation-iteration-count: 1;
+.fb.is-out .fb__wipe {
+  display: none;
 }
 
 .fb__rule {
@@ -184,20 +171,17 @@
   left: 0;
   right: 10px;
   bottom: 0;
-  height: 3px;
+  height: 2px;
   background: var(--fb-flag, var(--mn-accent));
   transform-origin: 0 50%;
-  animation: fb-rule var(--fb-enter, 560ms) var(--mn-ease) both;
-  animation-delay: calc(var(--fb-enter, 560ms) / 3);
+  animation: fb-rule var(--fb-enter, 280ms) var(--mn-ease) both;
+  animation-delay: calc(var(--fb-enter, 280ms) / 3);
 }
 
 @keyframes fb-in {
   from {
     opacity: 0;
-    transform: translateY(-12px) scaleX(0.86);
-  }
-  55% {
-    opacity: 1;
+    transform: translateY(-8px);
   }
   to {
     opacity: 1;
@@ -208,23 +192,32 @@
 @keyframes fb-out {
   to {
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-8px);
   }
 }
 
-@keyframes fb-drop {
+@keyframes fb-grow {
   from {
-    transform: scaleY(0);
+    transform: scaleX(0);
   }
   to {
     transform: none;
   }
 }
 
+@keyframes fb-wipe {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(101%);
+  }
+}
+
 @keyframes fb-words {
   from {
     opacity: 0;
-    transform: translateX(-10px);
+    transform: translateX(-8px);
   }
   to {
     opacity: 1;
@@ -241,32 +234,16 @@
   }
 }
 
-@keyframes fb-pulse {
-  from {
+/* One beat: the flag block lights up once and settles. */
+@keyframes fb-beat {
+  0% {
     opacity: 0;
   }
-  to {
-    opacity: 0.26;
+  35% {
+    opacity: 0.34;
   }
-}
-
-@keyframes fb-stripes {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    /* one stripe period along x: 14 px at 45 degrees */
-    transform: translateX(19.8px);
-  }
-}
-
-@keyframes fb-sweep {
-  0% {
-    transform: translateX(-110%);
-  }
-  45%,
   100% {
-    transform: translateX(300%);
+    opacity: 0;
   }
 }
 
@@ -287,6 +264,11 @@
   top: calc(var(--z-flag-y) + var(--z-flag-h) + var(--z-gap));
 }
 
+/* HUD-R: race control outranks the battle chip, which sat under the flag plate - it steps aside while the flag is up. */
+.lv.is-zoned[data-flag-banner] .lv-chip {
+  visibility: hidden;
+}
+
 .lv-overlay > .fb-host {
   width: min(480px, 100%);
   height: 66px;
@@ -297,12 +279,10 @@
   .fb__flag,
   .fb__body,
   .fb__rule,
-  .fb__sweep,
-  .fb[data-active] .fb__flag::after,
-  .fb[data-active]:not([data-kind="red"]) .fb__stripes {
+  .fb[data-active] .fb__flag::after {
     animation: none;
   }
-  .fb__sweep {
+  .fb__wipe {
     display: none;
   }
   .fb.is-out {

@@ -1,0 +1,286 @@
+/**
+ * HUD-R of docs/manager/INCIDENTS.md (§3 contract, §7 direction): the live race HUD's incident states and motion.
+ * RF-3D-04, RF-CMD-03, RF-WKD-07, RF-DEV-08, RNF-02, RNF-08, RNF-09.
+ *
+ *   - the §3.1 damage (object, packed `dm`, older SIM-7 shape) into the map of parts; the §3.1 trace fields mirrored
+ *   - one mark per tower row, in hud.json incidents.marks.order, from events, motion, damage, pit and fastest lap
+ *   - the new banner kinds (damage, failure, dnf, crash) with their words in ES and EN and their icons
+ *   - the car seen from above lights each part in place, and says it in words
+ *   - the incident icons are one family (grid 24, stroke 1.6, currentColor)
+ *   - motion: no infinite loops in the flag banner, the radio wave only while speaking, numbers that tween, nothing
+ *     animates width/height/top/left, reduced motion honoured
+ */
+
+import React from "react";
+import fs from "fs";
+import path from "path";
+import Ajv from "ajv";
+import { render, screen } from "@testing-library/react";
+import hudSchema from "../engine/packs/schema/hud.schema.json";
+import HUD from "../data/balance/hud.json";
+import { MOTION, SMOKE, damageMapOf, damageWords, hasPartDamage, markTone, markWords, mirrorIncident, rowMarkOf, unpackDamage } from "./incidentModel";
+import { bannerIconOf, MARK_ICON } from "./incidentIcons";
+import { bannerText, eventBanners } from "./hudBanners";
+import { damageOf } from "./tacticsHud";
+import CarDamageMap from "./CarDamageMap";
+import { ICONS_INCIDENT } from "./icons";
+import { splitNumber, ease, TweenNumber } from "./motion";
+import { speakSecOf, speakingOf } from "./broadcastModel";
+import { RadioPlate } from "./BroadcastHud";
+import { TimingTower } from "./Broadcast";
+import { INCIDENT } from "./texts";
+
+jest.mock("../../../helpers/sourceTictactoeImages", () => {
+  const resolve = () => "logo.png";
+  resolve.keys = () => [];
+  return { sourceTictactoeImages: resolve };
+});
+
+const source = (name) => fs.readFileSync(path.join(__dirname, name), "utf8").replace(/\r\n/g, "\n");
+
+const pack = (fields) => {
+  const { order, bits } = HUD.incidents.damagePacking;
+  let value = 0;
+  let shift = 0;
+  order.forEach((field, index) => {
+    value += (fields[field] || 0) * 2 ** shift;
+    shift += bits[index];
+  });
+  return value;
+};
+
+describe("HUD-R · data", () => {
+  it("hud.json passes its schema with the incidents block, the new banner kinds and the radio's speech", () => {
+    const ajv = new Ajv({ allErrors: true, strict: false });
+    const valid = ajv.validate(hudSchema, HUD);
+    expect(ajv.errors).toBeNull();
+    expect(valid).toBe(true);
+    ["damage", "failure", "dnf", "crash"].forEach((kind) => expect(HUD.banners.kinds).toContain(kind));
+    // INCIDENTS.md §3.1 lists fw(2) rw(2) fl(2) sfl sfr srl srr (2 each) and four puncture bits: 18 bits, not the "20"
+    // the text says (amendment proposed in §8).
+    expect(HUD.incidents.damagePacking.bits.reduce((sum, value) => sum + value, 0)).toBe(18);
+  });
+});
+
+describe("HUD-R · §3 damage into the map", () => {
+  it("unpacks the trace's 20-bit dm, least significant bit first", () => {
+    const packed = pack({ frontWing: 3, rearWing: 1, floor: 2, susp_fr: 2, puncture_rl: 1 });
+    const out = unpackDamage(packed);
+    expect(out.frontWing).toBe(3);
+    expect(out.rearWing).toBe(1);
+    expect(out.floor).toBe(2);
+    expect(out.susp).toEqual([0, 2, 0, 0]);
+    expect(out.puncture).toEqual([false, false, true, false]);
+    expect(unpackDamage(-1)).toBeNull();
+  });
+
+  it("reads the contract object, the packed integer and the older SIM-7 shape alike", () => {
+    const contract = damageMapOf({ damageLive: { frontWing: 2, rearWing: 0, floor: 1, susp: [0, 0, 1, 0], puncture: [true, false, false, false], lossSecPerLap: 1.2 } });
+    expect(contract.frontWing).toBe(2);
+    expect(contract.floor).toBe(1);
+    expect(contract.susp).toEqual([0, 0, 1, 0]);
+    expect(contract.puncture[0]).toBe(true);
+    const packed = damageMapOf({ damageLive: pack({ rearWing: 2 }) });
+    expect(packed.rearWing).toBe(2);
+    const legacy = damageMapOf({ damageLive: { frontWing: "heavy", floor: 0.05, puncture: "rr" } });
+    expect(legacy.frontWing).toBe(2);
+    expect(legacy.puncture).toEqual([false, false, false, true]);
+    expect(damageMapOf({ damage: 0, puncture: null })).toBeNull();
+  });
+
+  it("motion, smoke and limp come from the trace fields and light the map", () => {
+    const mirror = { cars: [{ id: "a" }, { id: "b" }] };
+    mirrorIncident(mirror, { snapshot: [{ id: "a", mo: MOTION.limp, sk: SMOKE.steam, sr: 70, lp: 0.5 }, { id: "b", dm: pack({ frontWing: 1 }) }] });
+    const a = damageMapOf(mirror.cars[0]);
+    expect(a.motion).toBe(MOTION.limp);
+    expect(a.smoke).toEqual({ kind: SMOKE.steam, rate: 70 });
+    expect(a.limp).toBe(0.5);
+    expect(hasPartDamage(a)).toBe(true);
+    expect(damageMapOf(mirror.cars[1]).frontWing).toBe(1);
+  });
+
+  it("every lit part has its words (RNF-09)", () => {
+    const map = damageMapOf({ damageLive: { frontWing: 3, rearWing: 1, floor: 0, susp: [0, 2, 0, 0], puncture: [false, false, false, true] }, incidentLive: { smoke: { kind: SMOKE.fire, rate: 90 }, limp: 0.4 } });
+    const keys = damageWords(map).map((line) => line.key);
+    expect(keys).toEqual(["frontWing", "rearWing", "susp_fr", "tyre_rr", "engine", "limp"]);
+    damageWords(map).forEach((line) => expect(line.text.length).toBeGreaterThan(3));
+  });
+
+  it("the card's damage reads the contract too: suspension levels make the verdict, the puncture its wheel", () => {
+    const damage = damageOf({ damageLive: { frontWing: 0, rearWing: 2, floor: 0, susp: [0, 0, 2, 0], puncture: [false, true, false, false] } });
+    expect(damage.parts.rearWing.state).toBe("heavy");
+    expect(damage.parts.susp_rl.state).toBe("heavy");
+    expect(damage.puncture.wheel).toBe("fr");
+  });
+});
+
+describe("HUD-R · the tower's one mark per car", () => {
+  const at = (type, extra = {}) => ({ type, carId: "a", at: 10, ...extra });
+
+  it("follows hud.json incidents.marks.order", () => {
+    expect(rowMarkOf({ carId: "a", events: [at("mistake", { kind: "spin" })], tau: 12 }).kind).toBe("spin");
+    expect(rowMarkOf({ carId: "a", events: [at("impact", { kind: "wall" }), at("mistake", { kind: "spin" })], tau: 12 }).kind).toBe("crash");
+    expect(rowMarkOf({ carId: "a", events: [at("dnf", { reason: "mechanical" })], tau: 500, out: true }).kind).toBe("failure");
+    expect(rowMarkOf({ carId: "a", events: [], tau: 0, out: true }).kind).toBe("retired");
+    expect(rowMarkOf({ carId: "a", events: [at("penalty")], tau: 12 }).kind).toBe("penalty");
+    expect(rowMarkOf({ carId: "a", events: [at("investigation")], tau: 100 }).kind).toBe("investigation");
+    expect(rowMarkOf({ carId: "a", pose: { inPit: true }, tau: 0 }).kind).toBe("pit");
+    expect(rowMarkOf({ carId: "a", fastest: true, tau: 0 }).kind).toBe("fastest");
+    expect(rowMarkOf({ carId: "a", tau: 0 })).toBeNull();
+  });
+
+  it("an event's mark lasts holdSec of race time; a retirement keeps its cause", () => {
+    const hold = HUD.incidents.marks.holdSec;
+    expect(rowMarkOf({ carId: "a", events: [at("mistake", { kind: "spin" })], tau: 10 + hold + 1 })).toBeNull();
+    expect(rowMarkOf({ carId: "a", events: [at("dnf", { reason: "accident" })], tau: 10 + hold * 10, out: true }).kind).toBe("crash");
+  });
+
+  it("the §3 motion and damage mark the car while they hold", () => {
+    expect(rowMarkOf({ carId: "a", map: damageMapOf({ incidentLive: { motion: MOTION.slide } }) }).kind).toBe("spin");
+    expect(rowMarkOf({ carId: "a", map: damageMapOf({ incidentLive: { motion: MOTION.crashed } }) }).kind).toBe("crash");
+    expect(rowMarkOf({ carId: "a", map: damageMapOf({ damageLive: { frontWing: 1, susp: [0, 0, 0, 0] } }) }).kind).toBe("damage");
+    expect(rowMarkOf({ carId: "a", map: damageMapOf({ incidentLive: { smoke: { kind: SMOKE.oil, rate: 50 } } }) }).kind).toBe("failure");
+  });
+
+  it("every mark has its icon, its tone and its words", () => {
+    HUD.incidents.marks.order.forEach((kind) => {
+      expect(MARK_ICON[kind]).toBeTruthy();
+      expect(markWords(kind).length).toBeGreaterThan(2);
+      expect(["neg", "warn", "info", "best", "quiet"]).toContain(markTone(kind));
+    });
+  });
+
+  it("the tower paints the mark with its words and keeps the incident fallback", () => {
+    const rows = [
+      { id: "a", position: 1, code: "LEC", color: "#dc0000", value: "Leader", flags: { mark: { kind: "crash", recent: true } } },
+      { id: "b", position: 2, code: "VER", color: "#1e41ff", value: "+0.200", flags: { mark: { kind: "fastest" } } },
+      { id: "c", position: 3, code: "NOR", color: "#ff8000", value: "+0.400", flags: { incident: true } },
+    ];
+    const { container } = render(<TimingTower label="Torre" title="Race" rows={rows} />);
+    expect(screen.getByTitle(INCIDENT.mark.crash())).toHaveAttribute("data-tone", "neg");
+    expect(screen.getByTitle(INCIDENT.mark.fastest())).toHaveAttribute("data-tone", "best");
+    expect(container.querySelector('[data-tag="incident"]')).not.toBeNull();
+    expect(container.querySelectorAll(".lv-row__mark svg.mn-ico")).toHaveLength(3);
+    expect(screen.getByText("+0.200")).toBeInTheDocument();
+  });
+});
+
+describe("HUD-R · incident banners", () => {
+  const names = { a: "Esteban Ocon", b: "Pierre Gasly" };
+  const events = [
+    { type: "partLost", carId: "a", part: "frontWing", at: 10 },
+    { type: "failure", carId: "a", component: "engine", smoke: SMOKE.steam, phase: "symptom", at: 20 },
+    { type: "failure", carId: "a", component: "engine", phase: "stop", at: 30 },
+    { type: "dnf", carId: "a", reason: "mechanical", component: "gearbox", at: 40 },
+    { type: "impact", carId: "b", kind: "wall", speedKmh: 180, at: 50 },
+  ];
+
+  it("partLost, failure (its symptom), dnf and impact earn damage, failure, dnf and crash banners", () => {
+    const banners = eventBanners({ events, isUser: () => true });
+    expect(banners.map((banner) => banner.kind)).toEqual(["damage", "failure", "dnf", "crash"]);
+  });
+
+  it("each says what happened, and has an icon", () => {
+    const banners = eventBanners({ events, isUser: () => true });
+    const words = banners.map((banner) => bannerText(banner, names));
+    expect(words[0].line).toContain(INCIDENT.part.frontWing());
+    expect(words[1].line).toContain(INCIDENT.component.engine());
+    expect(words[1].line).toContain(INCIDENT.smoke[SMOKE.steam]());
+    expect(words[2].line).toContain(INCIDENT.component.gearbox());
+    expect(words[3].line).toContain(INCIDENT.impact.wall());
+    banners.forEach((banner) => expect(bannerIconOf(banner)).toBeTruthy());
+  });
+
+  it("every new word exists in Spanish and English (RNF-08)", () => {
+    const text = source("texts.js");
+    const block = text.slice(text.indexOf("export const INCIDENT"), text.indexOf("export const TACTIC"));
+    const calls = block.match(/t\("[^"]*", "[^"]*"\)|t\(`[^`]*`, `[^`]*`\)/g) || [];
+    expect(calls.length).toBeGreaterThan(50);
+  });
+});
+
+describe("HUD-R · the car seen from above", () => {
+  it("lights each part in place with its level, the puncture and the engine's smoke, and labels it in words", () => {
+    const map = damageMapOf({ damageLive: { frontWing: 3, rearWing: 1, floor: 2, susp: [2, 0, 0, 0], puncture: [false, false, true, false] }, incidentLive: { smoke: { kind: SMOKE.oil, rate: 40 }, limp: 0.6 } });
+    const { container } = render(<CarDamageMap map={map} />);
+    const part = (name) => container.querySelector(`[data-part="${name}"]`);
+    expect(part("frontWing").getAttribute("data-level")).toBe("3");
+    expect(part("rearWing").getAttribute("data-level")).toBe("1");
+    expect(part("floor").getAttribute("data-level")).toBe("2");
+    expect(part("susp_fl").getAttribute("data-level")).toBe("2");
+    expect(part("tyre_rl").hasAttribute("data-puncture")).toBe(true);
+    expect(part("engine").getAttribute("data-smoke")).toBe(String(SMOKE.oil));
+    expect(screen.getByTestId("car-damage-map")).toHaveAttribute("data-limp");
+    expect(screen.getByRole("img").getAttribute("aria-label")).toContain(INCIDENT.part.frontWing());
+  });
+});
+
+describe("HUD-R · icons", () => {
+  it("the incident icons are one family: grid 24, stroke 1.6, currentColor, named for screen readers on demand", () => {
+    Object.entries(ICONS_INCIDENT).forEach(([name, Icon]) => {
+      const { container, unmount } = render(<Icon size={16} title={name} />);
+      const svg = container.querySelector("svg");
+      expect(svg.getAttribute("viewBox")).toBe("0 0 24 24");
+      expect(svg.getAttribute("stroke-width")).toBe("1.6");
+      expect(svg.getAttribute("stroke")).toBe("currentColor");
+      expect(svg.querySelector("title").textContent).toBe(name);
+      unmount();
+    });
+    expect(Object.keys(ICONS_INCIDENT)).toEqual(expect.arrayContaining(["IconSpin", "IconCrash", "IconFrontWing", "IconRearWing", "IconSuspension", "IconPuncture", "IconEngineSmoke", "IconSteam", "IconFire", "IconGearbox", "IconBrakes", "IconMarshal", "IconDoubleYellow", "IconDebris"]));
+  });
+});
+
+describe("HUD-R · motion (RNF-02)", () => {
+  it("no infinite loop in the flag banner, its keyframes move only transform and opacity, one beat", () => {
+    const css = source("styles/flagBanner.css");
+    expect(css).not.toMatch(/infinite/);
+    expect(css).not.toMatch(/repeating-linear-gradient|linear-gradient/);
+    expect(css).toMatch(/fb-beat var\(--fb-beat[^;]* 1 both/);
+  });
+
+  it("the radio's waveform loops only while the message is spoken", () => {
+    const css = source("styles/broadcast.css");
+    const loops = css.split("\n}").filter((block) => /infinite/.test(block));
+    expect(loops).toHaveLength(1);
+    expect(loops[0]).toMatch(/\.bc-radio\[data-speaking\] \.bc-radio__wave i/);
+    const message = { carId: "a", kind: "box" };
+    const text = "Box, box, box. Mediums.";
+    expect(speakSecOf(text)).toBeGreaterThanOrEqual(HUD.broadcast.radio.speakMinSec);
+    expect(speakingOf(0.5, text)).toBe(true);
+    expect(speakingOf(HUD.broadcast.radio.speakMaxSec + 1, text)).toBe(false);
+    const { rerender } = render(<RadioPlate radio={{ message, at: 10, age: 0.5 }} name="LEC" color="#dc0000" text={text} />);
+    expect(screen.getByTestId("radio-plate")).toHaveAttribute("data-speaking");
+    rerender(<RadioPlate radio={{ message, at: 10, age: 7 }} name="LEC" color="#dc0000" text={text} />);
+    expect(screen.getByTestId("radio-plate")).not.toHaveAttribute("data-speaking");
+  });
+
+  it("the HUD's styles never animate width, height, top or left, and use the theme's durations", () => {
+    ["styles/flagBanner.css", "styles/broadcast.css", "styles/hud.css", "styles/tower.css", "styles/driverCard.css"].forEach((name) => {
+      const css = source(name);
+      (css.match(/transition:[^;]*;/g) || []).forEach((rule) => expect(rule).not.toMatch(/\b(width|height|top|left|all)\b/));
+      (css.match(/@keyframes[\s\S]*?\n}\n/g) || []).forEach((block) => {
+        [...block.matchAll(/^\s+([a-z-]+):/gm)].forEach((match) => expect(["transform", "opacity"]).toContain(match[1]));
+      });
+      // Durations are the theme's tokens or hud.json's (a var() fallback may carry the token's value).
+      (css.match(/animation:[^;]*;/g) || []).forEach((rule) => expect(rule.replace(/var\([^()]*\)/g, "")).not.toMatch(/\d+ms/));
+      expect(css).toMatch(/prefers-reduced-motion: reduce/);
+    });
+  });
+
+  it("numbers split into sign, figure and unit, and the curve is --mn-ease", () => {
+    expect(splitNumber("+1.190")).toEqual({ sign: "+", value: 1.19, decimals: 3, comma: false, suffix: "" });
+    expect(splitNumber("2.4 s")).toMatchObject({ value: 2.4, decimals: 1, suffix: " s" });
+    expect(splitNumber("Leader")).toBeNull();
+    expect(splitNumber("1:30.000")).toBeNull();
+    expect(ease(0)).toBe(0);
+    expect(ease(1)).toBe(1);
+    expect(ease(0.5)).toBeGreaterThan(0.5);
+  });
+
+  it("a tweened number shows its value at once in tests and with reduced motion", () => {
+    const { rerender, container } = render(<TweenNumber value="+1.190" />);
+    expect(container.textContent).toBe("+1.190");
+    rerender(<TweenNumber value="+0.950" />);
+    expect(container.textContent).toBe("+0.950");
+  });
+});

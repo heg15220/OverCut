@@ -140,6 +140,8 @@ import { weatherAheadOf } from "../three/lighting/transition";
 import { LowerThird, RadioPlate, TelemetryBand, chipWords, useTelemetryBus } from "./BroadcastHud";
 import FlagBanner from "./FlagBanner";
 import { flagBannerOf } from "./flagBannerModel";
+import { damageMapOf, mirrorIncident, rowMarkOf } from "./incidentModel";
+import { installHudPreview, previewCar, previewEvents, previewFrame } from "./hudPreview";
 import { BROADCAST, broadcastViewOf, lapClockOf, radioNowOf, rpmScaleOf, showsIn, telemetryFrameOf } from "./broadcastModel";
 
 // three.js is only fetched when a race is watched in 3D, so the rest of OverCut stays light.
@@ -149,7 +151,7 @@ const Race3D = React.lazy(() => import("../three/Race3D"));
 const ZOOMS = [70, 130, 280];
 
 /** HUD-4: the replay a banner asks for, by banner kind (ReplayOverlay labels them; the rest say "Replay"). */
-const BANNER_REPLAY = { pass: "pass", mistake: "mistake", contact: "contact", investigation: "contact", penalty: "contact", fastest: "fastest" };
+const BANNER_REPLAY = { pass: "pass", mistake: "mistake", contact: "contact", investigation: "contact", penalty: "contact", fastest: "fastest", crash: "contact", damage: "contact" };
 
 /** Three-letter timing code from the surname ("Nelson Piquet Jr." is PIQ, not JR.). */
 const code = (name = "") => {
@@ -442,6 +444,8 @@ function LiveStepRace({ args, onFinished, title }) {
           mirrorDamage(mirror, view);
           // HUD-PIT HP-2 (§3.2 point 1): each car's battle state (snapshot battle, SIM-4) for the card's state title.
           mirrorBattle(mirror, view);
+          // HUD-R (INCIDENTS.md §3.1): motion, smoke, limp and the packed damage when the worker sends them (INC-1…3).
+          mirrorIncident(mirror, view);
         }
         current.replied(reply);
       },
@@ -458,6 +462,8 @@ function LiveStepRace({ args, onFinished, title }) {
 
 function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const { career } = useManager();
+  // HUD-R: window.__ocHud for the browser checks of the incident states (development only; hudPreview.js).
+  useEffect(() => installHudPreview(), []);
   const current = source.current;
   const { circuit, lapRef } = source;
   const userCars = current.cars.filter((car) => car.isUser);
@@ -728,7 +734,9 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   // start (its phase) and the race clock since lights out (hud.json start; hudStart.hudOpacityOf).
   const hudFade = hudOpacityOf({ phase: startNow.phase, sinceOut: tau.current });
 
-  const visibleEvents = current.events.filter((event) => source.eventTime(event, leader?.car.id) <= tau.current);
+  // HUD-R (development only, hudPreview.js): the incident events injected from the console join the engine's.
+  previewFrame(current.cars, positions, tau.current);
+  const visibleEvents = [...current.events.filter((event) => source.eventTime(event, leader?.car.id) <= tau.current), ...previewEvents(tau.current)];
   // Duels the defender won (step race): a line in the commentary when the player's car
   // is in it, once per pair and lap (a fight is retried at every corner).
   const told = new Set();
@@ -743,7 +751,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       return { ...event, at: duel.t ?? duel.at ?? 0 };
     })
     .filter(Boolean);
-  const feed = [...visibleEvents, ...held].filter((event) => worthTelling(event, byId, positions));
+  // The commentary tells the engine's events only (an injected preview event has none of their figures).
+  const feed = [...visibleEvents.filter((event) => !event.preview), ...held].filter((event) => worthTelling(event, byId, positions));
   // A step race: in race-time order (events and duels come from two logs).
   if (source.steps) feed.sort((a, b) => (a.at ?? 0) - (b.at ?? 0));
   const recent = feed.slice(-16).reverse();
@@ -1013,7 +1022,16 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
 
   // tower-modes (HUD-2): what each mode shows, read from the lap history up to the clock.
   const towerRules = rulesOf(current.era, current.year);
-  const timedEvents = visibleEvents.map((event) => ({ type: event.type, carId: event.carId, otherId: event.otherId, at: event.at ?? source.eventTime(event, leader?.car.id) }));
+  const timedEvents = visibleEvents.map((event) => ({
+    type: event.type,
+    carId: event.carId,
+    otherId: event.otherId,
+    at: event.at ?? source.eventTime(event, leader?.car.id),
+    // HUD-R: what the tower's mark needs to tell a spin from a crash or a failure (incidentModel.rowMarkOf).
+    kind: event.kind,
+    outcome: event.outcome,
+    reason: event.reason,
+  }));
   const ownBestSectors = (car) => {
     const best = [Infinity, Infinity, Infinity];
     (car.history || []).forEach((entry) => {
@@ -1029,7 +1047,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const sectorsOf = (car) => (liveSectors ? sectorClockSectors(sectorClocks.current.get(car.id)) : lapSectorsOf(car, tau.current));
   const raceBestSectors = towerMode === "sectors" ? current.cars.map(ownSectorBest).reduce((best, own) => best.map((value, index) => Math.min(value, own[index])), [Infinity, Infinity, Infinity]) : null;
   const towerRows = rows.map((row, index) => {
-    const { car, pose } = row;
+    const { pose } = row;
+    const car = previewCar(row.car);
     const out = row.out;
     let value;
     if (out) value = STATUS[car.retireReason] ? STATUS[car.retireReason]() : t("Ab", "Out");
@@ -1071,6 +1090,9 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
         battle: (pose.duel ?? 0) > 0 || battles.some((entry) => entry.attacker === row || entry.defender === row),
         fastest: fastest?.carId === car.id,
         incident: !out && incidentOf(car.id, timedEvents, tau.current, pose),
+        // HUD-R (INCIDENTS.md §7 moment 1): the row's one mark - retired, crash, failure, spin, damage, pit, penalty,
+        // fastest… - from the engine's events, the §3 motion and damage, the pit and the fastest lap.
+        mark: rowMarkOf({ carId: car.id, pose, out, fastest: fastest?.carId === car.id, events: timedEvents, tau: tau.current, map: damageMapOf(car) }),
         outLap: !out && raceOutLap(car, tau.current, pose),
         inLap: !out && raceInLap(car, pose),
         finished: HUD.tower.flags.finished && flagged(car),
@@ -1389,7 +1411,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
               </div>
             )}
             <DriverCard
-              car={car}
+              car={previewCar(car)}
               row={rowOf[car.id]}
               state={current}
               commands={commands}

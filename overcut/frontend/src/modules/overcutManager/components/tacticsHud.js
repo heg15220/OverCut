@@ -30,11 +30,13 @@
 import HUD from "../data/balance/hud.json";
 import RELIABILITY from "../data/balance/race-reliability.json";
 import { t } from "./texts";
+import { unpackDamage } from "./incidentModel";
 
 export const TACTICS = HUD.driverPanel.tactics;
 export const DAMAGE = HUD.driverPanel.damage;
 
 const finite = (value) => typeof value === "number" && Number.isFinite(value);
+const CORNERS = ["fl", "fr", "rl", "rr"];
 
 // ------------------------------------------------------------------ tactics
 
@@ -138,11 +140,27 @@ const punctureOf = (value) => {
  */
 export const damageOf = (car) => {
   if (!car) return null;
-  const raw = car.damageLive && typeof car.damageLive === "object" ? car.damageLive : car.damage && typeof car.damage === "object" ? car.damage : null;
+  // HUD-R (INCIDENTS.md §3.1): the worker's trace may send the damage packed (`dm`, 18 bits).
+  const live = finite(car.damageLive) ? unpackDamage(car.damageLive) : car.damageLive;
+  const raw = live && typeof live === "object" ? live : car.damage && typeof car.damage === "object" ? car.damage : null;
   const parts = {};
   let puncture = null;
   let total = null;
-  if (raw) {
+  if (raw && (Array.isArray(raw.susp) || Array.isArray(raw.puncture))) {
+    // The §3 contract: each part a level 0-3 (RF-DEV-08 perfect / light / heavy / destroyed), per-corner arrays.
+    const level = (value) => (finite(value) && value > 0 ? { lossSec: null, state: DAMAGE.states[Math.min(DAMAGE.states.length - 1, Math.round(value))] } : null);
+    DAMAGE.parts.forEach((part) => {
+      const value = level(raw[part]);
+      if (value) parts[part] = value;
+    });
+    (raw.susp || []).forEach((value, index) => {
+      const part = level(value);
+      if (part) parts[`susp_${CORNERS[index]}`] = part;
+    });
+    const flat = (raw.puncture || []).findIndex(Boolean);
+    puncture = flat >= 0 ? { wheel: CORNERS[flat] } : null;
+    if (finite(raw.lossSecPerLap)) total = raw.lossSecPerLap;
+  } else if (raw) {
     DAMAGE.parts.forEach((part) => {
       const value = partOf(raw[part]);
       if (value) parts[part] = value;
@@ -202,6 +220,7 @@ export const TACTIC_HINT = {
 
 export const DAMAGE_PART = {
   frontWing: () => t("Alerón delantero", "Front wing"),
+  rearWing: () => t("Alerón trasero", "Rear wing"),
   floor: () => t("Fondo", "Floor"),
 };
 

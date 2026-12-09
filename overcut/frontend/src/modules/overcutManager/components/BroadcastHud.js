@@ -22,7 +22,8 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "re
 import { readableOn } from "./atoms";
 import { t } from "./texts";
 import { bt } from "./broadcastTexts";
-import { BROADCAST, arcPath, arcPoint, deltaText, lapToneOf, rpmTicksOf, runningText, waveOf } from "./broadcastModel";
+import { BROADCAST, arcPath, arcPoint, deltaText, lapToneOf, rpmTicksOf, runningText, speakingOf, waveOf } from "./broadcastModel";
+import { IconRadio } from "./icons";
 import { EnergyGauge } from "./energyGauge";
 import "./styles/broadcast.css";
 
@@ -410,10 +411,13 @@ export const lapText = (seconds) => {
 export const RadioPlate = ({ radio, name, color, text, bars = BROADCAST.radio.bars }) => {
   const wave = useMemo(() => (radio ? waveOf(`${radio.at}-${radio.message?.carId ?? ""}-${radio.message?.kind ?? ""}`, bars) : []), [radio, bars]);
   if (!radio) return null;
+  // HUD-R: the waveform moves only while the message is being spoken, then holds still (no loop without life).
+  const speaking = speakingOf(radio.age, text);
   return (
-    <section className="bc-radio" data-testid="radio-plate" role="status" aria-live="polite" style={{ "--rail": readableOn(color || "#808080", "#0e1520") }}>
+    <section key={radio.at} className="bc-radio" data-testid="radio-plate" data-speaking={speaking ? "" : undefined} role="status" aria-live="polite" style={{ "--rail": readableOn(color || "#808080", "#0e1520") }}>
       <header className="bc-radio__head">
         <i aria-hidden="true" />
+        <IconRadio size={16} className="bc-radio__icon" />
         <span>{t("Radio", "Radio")}</span>
         <b>{name}</b>
       </header>
