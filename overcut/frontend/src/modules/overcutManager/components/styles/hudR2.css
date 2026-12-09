@@ -1,0 +1,1298 @@
+/*
+ * HUD-R2 (DESIGN.md §2.6, §5.5, §6.5; RF-3D-04, RF-CMD-01, RF-CMD-03, RF-WKD-07, RNF-02, RNF-09): the live HUD as
+ * OverCut's pit board. Loaded last by LiveRace and SessionLive, it re-dresses the zoned HUD (hudZones.css places the
+ * blocks; this file decides how they look and move).
+ *
+ *   Composition  every block sits flush on the window's edge (hud.json layout.edgePx 0) and faces the picture with
+ *                the logo's 45° cut: the tower down the left edge, the conditions and the playback hanging from the
+ *                top, the map in the bottom-right corner, your cards standing on the bottom edge. The 3D race is
+ *                the hero; the HUD is its frame.
+ *   Anatomy      one plate for everything: ink (not navy) at 92 %, a solid tile on its left in the colour that
+ *                means something (your gold, the team, the flag, the incident's tone) with ink figures or an ink
+ *                icon in it, words in bone, figures in Chivo Mono, codes and big figures in Archivo at its widest
+ *                (font-stretch 125 %), and the 45° cut on the edge that faces the picture.
+ *   Motion       one easing (--mn-ease) and the three durations; a plate comes in once behind the wipe whose
+ *                leading edge is the 45° cut, its parts staggered (tile, title, line); numbers tween (motion.js);
+ *                rows slide (FLIP); nothing animates width, height, top or left; nothing loops; with
+ *                prefers-reduced-motion nothing moves.
+ */
+
+.lv {
+  --r2-ink: rgba(7, 9, 13, 0.92);
+  --r2-ink-solid: #07090d;
+  --r2-slot: rgba(241, 239, 232, 0.06);
+  --r2-slot-2: rgba(241, 239, 232, 0.11);
+  --r2-line: rgba(241, 239, 232, 0.07);
+  --r2-cut: 16px;
+  --r2-wide: 125%;
+}
+
+/* ---------------------------------------------------------------- frame: flush plates cut toward the picture */
+
+.lv.is-zoned > .lv-tower,
+.lv.is-zoned > .lv-status,
+.lv.is-zoned > .lv-play,
+.lv.is-zoned > .lv-side {
+  border: 0;
+  border-radius: 0;
+  background: var(--r2-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* The tower down the left edge: the cut at its foot, toward the picture. */
+.lv.is-zoned > .lv-tower {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--r2-cut)), calc(100% - var(--r2-cut)) 100%, 0 100%);
+}
+
+/* The conditions hang from the top-right corner, cut at their foot on the picture's side. */
+.lv.is-zoned > .lv-status {
+  padding-left: calc(var(--r2-cut) + var(--mn-s-3));
+  border-top: 3px solid var(--flag, var(--mn-flag-green));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--r2-cut) 100%);
+}
+
+/* The playback hangs from the top edge as a tab, both feet cut. */
+.lv.is-zoned > .lv-play {
+  gap: var(--mn-s-2);
+  padding: 0 calc(var(--r2-cut) + var(--mn-s-2));
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--r2-cut)) 100%, var(--r2-cut) 100%);
+}
+
+/* The map in the bottom-right corner, its head cut toward the picture. */
+.lv.is-zoned > .lv-side {
+  clip-path: polygon(var(--r2-cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--r2-cut));
+}
+
+.lv.is-zoned > .lv-side .lv-minimap {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------------------- the tower: the pit board */
+
+.lv .lv-tower {
+  font-family: var(--mn-font);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The lap board: the lap in wide figures, the race's laps beside it. */
+.lv .lv-tower__head.lv-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--mn-s-3);
+  height: 64px;
+  padding: 0 var(--mn-s-4) 0 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--r2-line);
+  background: none;
+}
+
+.lv-board__lap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--mn-s-1);
+  height: 100%;
+  padding: 0 var(--mn-s-3) 0 var(--mn-s-4);
+  background: var(--r2-slot);
+  line-height: 64px;
+}
+
+.lv-board__lap b {
+  font-size: 40px;
+  font-weight: 600;
+  font-stretch: var(--r2-wide);
+  color: var(--mn-text);
+}
+
+.lv-board__lap span {
+  font-family: var(--mn-mono);
+  font-size: var(--mn-fs-13);
+  color: var(--mn-text-3);
+}
+
+.lv-board__words {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lv-board__words strong {
+  overflow: hidden;
+  font-size: var(--mn-fs-13);
+  font-weight: 600;
+  color: var(--mn-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lv-board__words .lv-tower__sub {
+  font-family: var(--mn-font);
+  font-size: var(--mn-fs-12);
+  line-height: 16px;
+  color: var(--mn-text-3);
+}
+
+/* The countdown (15, 10, 3 laps to go, the last lap) is the tower's moment: the board turns into the gold board the
+   wall holds out, the number of laps left in ink, once, behind the wipe. */
+.lv .lv-board .lv-tower__countdown {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--mn-fs-12);
+  font-weight: 600;
+  line-height: 16px;
+  color: inherit;
+}
+
+.lv .lv-tower[data-countdown] .lv-board {
+  background: var(--mn-accent);
+  color: var(--mn-accent-ink);
+}
+
+.lv .lv-tower[data-countdown] .lv-board__lap {
+  background: rgba(17, 19, 23, 0.12);
+}
+
+.lv .lv-tower[data-countdown] .lv-board__lap b,
+.lv .lv-tower[data-countdown] .lv-board__lap span,
+.lv .lv-tower[data-countdown] .lv-board__words strong {
+  color: var(--mn-accent-ink);
+}
+
+.lv .lv-tower[data-countdown="last"] .lv-board {
+  background: var(--mn-brand-bone);
+}
+
+.lv .lv-tower[data-countdown] .lv-board::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mn-text);
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+  transform: translateX(101%);
+  animation: r2-wipe var(--mn-dur-3) var(--mn-ease) both;
+  pointer-events: none;
+}
+
+.lv .lv-tower[data-countdown] .lv-board__lap,
+.lv .lv-tower[data-countdown] .lv-board__words {
+  animation: r2-rise var(--mn-dur-3) var(--mn-ease) both;
+  animation-delay: calc(var(--mn-dur-3) / 2);
+}
+
+/* The flag line: a tile in the flag's colour with its icon in ink, the words beside it. */
+.lv .lv-tower__flag {
+  --flag: var(--mn-flag-green);
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--mn-s-2);
+  height: 28px;
+  margin: 0;
+  padding: 0 var(--mn-s-3) 0 0;
+  border: 0;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--flag) 14%, transparent);
+  font-size: var(--mn-fs-12);
+  font-weight: 600;
+  color: var(--mn-text);
+  animation: r2-rise var(--mn-dur-3) var(--mn-ease) both;
+}
+
+.lv .lv-tower__flag i {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 0;
+  background: var(--flag);
+  color: var(--mn-text-inverse);
+}
+
+.lv .lv-tower__flag[data-flag="yellow"] { --flag: var(--mn-flag-yellow); }
+.lv .lv-tower__flag[data-flag="sc"],
+.lv .lv-tower__flag[data-flag="vsc"] { --flag: var(--mn-flag-sc); }
+.lv .lv-tower__flag[data-flag="red"] { --flag: var(--mn-flag-red); }
+.lv .lv-tower__flag[data-flag="chequered"] { --flag: var(--mn-brand-bone); }
+
+.lv .lv-tower[data-flag] .lv-tower__head {
+  box-shadow: none;
+}
+
+/* The data picker: a quiet line under the board. */
+.lv .lv-tower__modes {
+  padding: var(--mn-s-1) var(--mn-s-2);
+  border-bottom: 1px solid var(--r2-line);
+}
+
+.lv .lv-tower .lv-modestep {
+  height: 28px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.lv .lv-tower .lv-modestep__btn {
+  border-radius: 0;
+}
+
+/* The rows: a slot for the position, the team edge, the code in wide type, the gap over its ruler, the tyre, the mark. */
+.lv .lv-tower .lv-row {
+  position: relative;
+  grid-template-columns: 30px 4px minmax(0, 1fr) auto 36px 16px;
+  gap: 0 6px;
+  height: 26px;
+  padding: 0 var(--mn-s-2) 0 0;
+  border-bottom: 1px solid var(--r2-line);
+  background: none;
+  box-shadow: none;
+  font-size: var(--mn-fs-13);
+}
+
+.lv.is-zoned > .lv-tower .lv-row {
+  height: var(--z-tower-row);
+}
+
+.lv .lv-tower .lv-row:hover {
+  background: var(--r2-slot);
+}
+
+.lv .lv-tower .lv-row__pos {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  background: var(--r2-slot);
+  font-family: var(--mn-font);
+  font-size: var(--mn-fs-13);
+  font-weight: 600;
+  font-stretch: var(--r2-wide);
+  color: var(--mn-text);
+  text-align: center;
+  transition: background-color var(--mn-dur-3) var(--mn-ease), color var(--mn-dur-3) var(--mn-ease);
+}
+
+.lv .lv-tower .lv-row__stripe {
+  width: 4px;
+  height: 100%;
+  border-radius: 0;
+}
+
+.lv .lv-tower .lv-row__code {
+  gap: 4px;
+  font-weight: 600;
+  font-stretch: var(--r2-wide);
+  letter-spacing: 0;
+  color: var(--mn-text);
+}
+
+.lv .lv-tower .lv-row__value {
+  font-size: var(--mn-fs-12);
+  color: var(--mn-text-2);
+}
+
+.lv .lv-tower .lv-row[data-close] .lv-row__value {
+  color: var(--mn-text);
+}
+
+/* The gap's ruler: a line under the gap whose length is the gap (hud.json tower.ruler), growing toward the code. */
+.lv-row__ruler {
+  position: absolute;
+  right: calc(var(--mn-s-2) + 16px + 36px + 12px);
+  bottom: 3px;
+  width: 64px;
+  height: 2px;
+  background: var(--mn-text-3);
+  opacity: 0.7;
+  transform: scaleX(var(--ruler, 0));
+  transform-origin: right center;
+  transition: transform var(--mn-dur-3) var(--mn-ease), background-color var(--mn-dur-1) var(--mn-ease);
+}
+
+.lv-row[data-close] .lv-row__ruler {
+  background: var(--mn-text);
+  opacity: 1;
+}
+
+/* The tyre: the compound's ring with its letter and the laps on it. */
+.lv-row__tyre {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+}
+
+.lv-row__tyre .mn-tyre {
+  width: 18px !important;
+  height: 18px !important;
+  border-width: 2px;
+  font-size: 11px !important;
+}
+
+.lv-row__tyre small {
+  font-family: var(--mn-mono);
+  font-size: var(--mn-fs-11);
+  color: var(--mn-text-3);
+}
+
+/* Yours: the gold slot with the position in ink (gold means "yours" across the HUD). */
+.lv .lv-tower .lv-row.is-user {
+  background: rgba(242, 183, 5, 0.08);
+  box-shadow: none;
+}
+
+.lv .lv-tower .lv-row.is-user .lv-row__pos {
+  background: var(--mn-accent);
+  color: var(--mn-accent-ink);
+}
+
+.lv .lv-tower .lv-row.is-focus {
+  background: var(--r2-slot-2);
+  box-shadow: inset -2px 0 0 var(--mn-text);
+}
+
+/* A place gained or lost: the slot turns green or red for the arrow's three seconds, then back. */
+.lv .lv-tower .lv-row[data-move="up"] .lv-row__pos {
+  background: var(--mn-pos);
+  color: var(--mn-text-inverse);
+}
+
+.lv .lv-tower .lv-row[data-move="down"] .lv-row__pos {
+  background: var(--mn-neg);
+  color: var(--mn-text-inverse);
+}
+
+/* A fight: one bone bracket down the slots of the cars in it, the battle icon on its first row. */
+.lv .lv-tower .lv-row[data-battle]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: 3px;
+  background: var(--mn-text);
+}
+
+.lv .lv-tower .lv-row[data-battle="start"]::before { top: 5px; }
+.lv .lv-tower .lv-row[data-battle="end"]::before { bottom: 5px; }
+.lv .lv-tower .lv-row[data-battle="solo"]::before { top: 5px; bottom: 5px; }
+
+.lv-row__battle {
+  display: inline-flex;
+  color: var(--mn-text-2);
+}
+
+/* DRS open: the word in a green tag (only in the eras with DRS; the view sends it). */
+.lv .lv-row__tag[data-tag="drs"] {
+  background: var(--mn-pos);
+  color: var(--mn-text-inverse);
+  font-family: var(--mn-font);
+  font-stretch: var(--r2-wide);
+}
+
+.lv .lv-tower .lv-row.is-pit .lv-row__pos {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--mn-info);
+}
+
+/* The retired drop under a dashed divider with their reason; their slot goes empty. */
+.lv .lv-tower .lv-row.is-first-out {
+  border-top: 1px dashed rgba(239, 91, 82, 0.55);
+}
+
+.lv .lv-tower .lv-row.is-out .lv-row__pos {
+  background: none;
+  color: var(--mn-text-3);
+}
+
+.lv .lv-tower .lv-row.is-out .lv-row__code {
+  color: var(--mn-text-3);
+  text-decoration: line-through;
+  text-decoration-color: rgba(241, 239, 232, 0.35);
+}
+
+.lv .lv-tower .lv-row.is-cut {
+  border-top: 1px dashed rgba(239, 91, 82, 0.6);
+}
+
+.lv .lv-tower__more {
+  border-top: 1px solid var(--r2-line);
+}
+
+/* Sessions keep their tower without a tyre column. */
+.lv--session .lv-tower .lv-row {
+  grid-template-columns: 30px 4px minmax(0, 1fr) auto 0 16px;
+}
+
+/* ---------------------------------------------------------------- conditions: the flag on top, the weather under */
+
+.lv.is-zoned > .lv-status .lv-status__flag {
+  gap: var(--mn-s-2);
+  font-size: var(--mn-fs-13);
+  font-weight: 600;
+  font-stretch: 112%;
+}
+
+.lv.is-zoned > .lv-status .lv-status__flag i {
+  width: 16px;
+  height: 12px;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+}
+
+.lv.is-zoned > .lv-status .lv-status__clock {
+  font-size: var(--mn-fs-16);
+  color: var(--mn-text);
+}
+
+.lv.is-zoned > .lv-status .lv-status__grid dt {
+  color: var(--mn-text-3);
+}
+
+.lv.is-zoned > .lv-status .lv-status__grid dd {
+  font-family: var(--mn-mono);
+  color: var(--mn-text);
+}
+
+/* ---------------------------------------------------------------- playback: a quiet tab */
+
+.lv.is-zoned > .lv-play .mn-seg {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.lv.is-zoned > .lv-play .mn-seg button {
+  border-radius: 0;
+  background: none;
+  color: var(--mn-text-3);
+}
+
+.lv.is-zoned > .lv-play .mn-seg button[aria-checked="true"],
+.lv.is-zoned > .lv-play .mn-seg button.is-active,
+.lv.is-zoned > .lv-play .mn-seg button[aria-pressed="true"] {
+  background: var(--r2-slot-2);
+  box-shadow: inset 0 -2px 0 var(--mn-text);
+  color: var(--mn-text);
+}
+
+.lv.is-zoned > .lv-play .mn-btn,
+.lv.is-zoned > .lv-play .mn-icon-btn {
+  border-color: transparent;
+  border-radius: 0;
+  background: none;
+}
+
+.lv.is-zoned > .lv-play .mn-btn:hover,
+.lv.is-zoned > .lv-play .mn-icon-btn:hover {
+  background: var(--r2-slot);
+}
+
+.lv.is-zoned > .lv-play .lv-play__toggle {
+  background: var(--r2-slot-2);
+}
+
+.lv.is-zoned > .lv-play .lv-play__auto.is-on,
+.lv.is-zoned > .lv-play .lv-play__ffmap.is-on {
+  box-shadow: inset 0 -2px 0 var(--mn-accent);
+  color: var(--mn-text);
+}
+
+/* ---------------------------------------------------------------- your cards: the pit board you hold out */
+
+.lv.is-zoned > .lv-cards > .lv-card.dc {
+  --dc-surface: var(--r2-ink);
+  --dc-raised: rgba(20, 24, 32, 0.96);
+  isolation: isolate;
+  padding: 8px 12px 8px 16px;
+  background: none;
+  box-shadow: none;
+}
+
+/* The plate behind the card, cut toward the picture on its top corner (the card hangs popovers over its edge, so
+   the plate is a layer and the card itself is never clipped). */
+.lv.is-zoned > .lv-cards > .lv-card.dc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--r2-ink);
+  clip-path: polygon(0 0, calc(100% - var(--r2-cut)) 0, 100% var(--r2-cut), 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.lv.is-zoned > .lv-cards > .lv-card.dc[data-zone="card1"]::after {
+  clip-path: polygon(var(--r2-cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--r2-cut));
+}
+
+.lv.is-zoned > .lv-cards > .lv-card.dc::before {
+  width: 6px;
+}
+
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-focus {
+  box-shadow: none;
+}
+
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-focus::after {
+  box-shadow: inset 0 2px 0 var(--mn-text);
+}
+
+.lv.is-zoned > .lv-cards > .lv-card.dc > .dc-head {
+  margin: -8px -12px 0 -16px;
+  padding: 8px 44px 8px 16px;
+  background: none;
+  clip-path: none;
+}
+
+/* The identity: the gold position slot, the car from above, the name in wide type, the last lap. */
+.lv.is-zoned .lv-card.dc .dc-ident {
+  grid-template-columns: 40px auto minmax(0, 1fr) auto auto;
+  gap: 10px;
+}
+
+.lv.is-zoned .lv-card.dc .dc-ident .lv-card__pos {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  background: var(--mn-accent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  font-family: var(--mn-font);
+  font-size: var(--mn-fs-20);
+  font-weight: 600;
+  font-stretch: var(--r2-wide);
+  color: var(--mn-accent-ink);
+}
+
+.lv.is-zoned .lv-card.dc .lv-card__name {
+  font-size: var(--mn-fs-16);
+  font-weight: 600;
+  font-stretch: 118%;
+  color: var(--mn-text);
+}
+
+.lv.is-zoned .lv-card.dc .lv-card__lap {
+  font-family: var(--mn-mono);
+  font-size: var(--mn-fs-13);
+  color: var(--mn-text-2);
+}
+
+.lv.is-zoned .lv-card.dc .dc-title > b {
+  font-size: var(--mn-fs-12);
+  font-weight: 600;
+  font-stretch: 112%;
+}
+
+.lv.is-zoned .lv-card.dc .dc-chip {
+  border-radius: 0;
+  background: var(--r2-slot);
+  box-shadow: none;
+}
+
+/* The instruments: three slots, the label small, the figure big. */
+.lv.is-zoned .lv-card.dc .dc-cols {
+  gap: 2px;
+  background: none;
+}
+
+.lv.is-zoned .lv-card.dc .dc-col {
+  padding: 6px 8px;
+  background: var(--r2-slot);
+  transition: background-color var(--mn-dur-1) var(--mn-ease);
+}
+
+.lv.is-zoned .lv-card.dc .dc-col:hover,
+.lv.is-zoned .lv-card.dc .dc-col.is-open {
+  background: var(--r2-slot-2);
+}
+
+.lv.is-zoned .lv-card.dc .dc-col.is-open {
+  box-shadow: inset 0 -2px 0 var(--mn-accent);
+}
+
+.lv.is-zoned .lv-card.dc .dc-col__key b {
+  font-family: var(--mn-font);
+  font-size: var(--mn-fs-20);
+  font-weight: 600;
+  font-stretch: var(--r2-wide);
+  line-height: 1.1;
+}
+
+/* The fight row: ahead and behind as two slots, the gap big, the trend in its words. */
+.lv.is-zoned .lv-card.dc .dc-gaps {
+  gap: 2px;
+}
+
+.lv.is-zoned .lv-card.dc .dc-gap {
+  flex: 1;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 8px;
+  background: var(--r2-slot);
+}
+
+.lv.is-zoned .lv-card.dc .dc-gap b,
+.lv.is-zoned .lv-card.dc .dc-gap__value {
+  font-family: var(--mn-font);
+  font-size: var(--mn-fs-16);
+  font-weight: 600;
+  font-stretch: var(--r2-wide);
+}
+
+.lv.is-zoned .lv-card.dc .dc-gap[data-side="behind"] {
+  justify-content: flex-end;
+}
+
+/* The orders: the compounds as big rings, the rest as flat slot buttons. */
+.lv.is-zoned .lv-card.dc .lv-box.dc-pit {
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0 0;
+  border: 0;
+  background: none;
+}
+
+.lv.is-zoned .lv-card.dc .lv-box__tyre {
+  padding: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  transition: transform var(--mn-dur-1) var(--mn-ease), background-color var(--mn-dur-1) var(--mn-ease);
+}
+
+.lv.is-zoned .lv-card.dc .lv-box__tyre:hover {
+  background: var(--r2-slot-2);
+}
+
+.lv.is-zoned .lv-card.dc .lv-box__tyre:active {
+  transform: translateY(1px);
+}
+
+.lv.is-zoned .lv-card.dc .lv-box__tyre .mn-tyre {
+  width: 26px !important;
+  height: 26px !important;
+  font-size: 12px !important;
+}
+
+.lv.is-zoned .lv-card.dc .dc-pit__more .mn-btn,
+.lv.is-zoned .lv-card.dc .lv-box__called {
+  border-radius: 0;
+}
+
+.lv.is-zoned .lv-card.dc .dc-pit__more .mn-btn--ghost {
+  border-color: transparent;
+  background: var(--r2-slot);
+}
+
+.lv.is-zoned .lv-card.dc .dc-pit__more .mn-btn--ghost:hover {
+  background: var(--r2-slot-2);
+}
+
+/* Damage is the card's moment: the car from above, large, every part lit where it is, the words beside it. */
+.lv.is-zoned .lv-card.dc .dc-damage {
+  grid-template-columns: 72px minmax(0, 1fr);
+  padding: 6px 8px;
+  background: rgba(239, 91, 82, 0.08);
+  box-shadow: inset 3px 0 0 var(--mn-neg);
+  animation: r2-rise var(--mn-dur-3) var(--mn-ease) both;
+}
+
+.lv.is-zoned .lv-card.dc .dc-damage[data-tone="warn"] {
+  background: rgba(240, 164, 58, 0.08);
+  box-shadow: inset 3px 0 0 var(--mn-warn);
+}
+
+.lv.is-zoned .lv-card.dc .dc-damage .dc-carmap {
+  width: 72px;
+  height: auto;
+}
+
+/* Folded: one line of pit board - the slot, the name, the state. */
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-collapsed > .dc-head {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-collapsed .dc-ident .lv-card__pos {
+  height: 28px;
+  width: 34px;
+  font-size: var(--mn-fs-16);
+}
+
+/* Team orders between the cards: the words over flat slots. */
+.lv.is-zoned > .lv-cards > [data-zone="mid"] {
+  background: var(--r2-ink);
+  clip-path: polygon(var(--r2-cut) 0, calc(100% - var(--r2-cut)) 0, 100% var(--r2-cut), 100% 100%, 0 100%, 0 var(--r2-cut));
+}
+
+.lv.is-zoned > .lv-cards > [data-zone="mid"] .lv-orders__team {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.lv.is-zoned > .lv-cards > [data-zone="mid"] .mn-seg {
+  border: 0;
+  background: none;
+  gap: 2px;
+}
+
+.lv.is-zoned > .lv-cards > [data-zone="mid"] .mn-seg button {
+  border-radius: 0;
+  background: var(--r2-slot);
+}
+
+.lv.is-zoned > .lv-cards > [data-zone="mid"] .mn-seg button[aria-checked="true"] {
+  background: var(--mn-text);
+  color: var(--mn-text-inverse);
+}
+
+/* ---------------------------------------------------------------- broadcast plates: one anatomy */
+
+/* The event banner (incidents, passes, fastest lap, DRS…): the tone's tile with the icon in ink, the title wide. */
+.lv .lv-eventbanner {
+  gap: 0;
+  min-height: 44px;
+  padding: 0 calc(var(--mn-s-6) + 4px) 0 0;
+  background: var(--r2-ink);
+  box-shadow: none;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--r2-cut)) 100%, 0 100%);
+  animation: r2-plate-in var(--mn-dur-3) var(--mn-ease) both;
+}
+
+.lv .lv-eventbanner__icon {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  margin-right: var(--mn-s-3);
+  background: var(--eb-tone);
+  color: var(--mn-text-inverse);
+  animation: r2-tile-in var(--mn-dur-3) var(--mn-ease) both;
+}
+
+.lv .lv-eventbanner strong {
+  margin-right: var(--mn-s-3);
+  font-size: var(--mn-fs-16);
+  font-weight: 600;
+  font-stretch: 118%;
+  animation: r2-rise var(--mn-dur-3) var(--mn-ease) both;
+  animation-delay: 60ms;
+}
+
+.lv .lv-eventbanner__line {
+  animation: r2-rise var(--mn-dur-3) var(--mn-ease) both;
+  animation-delay: 120ms;
+}
+
+.lv .lv-eventbanner .mn-btn {
+  margin-left: var(--mn-s-3);
+  border-radius: 0;
+  background: var(--r2-slot-2);
+}
+
+.lv .lv-eventbanner[data-own] {
+  box-shadow: inset 0 -2px 0 var(--mn-accent);
+}
+
+/* The lower third: the position tile in bone, the team edge, the name wide, the clock in mono. */
+.lv .bc-lower {
+  --bc-surface: var(--r2-ink);
+  --bc-raised: var(--mn-brand-bone);
+  box-shadow: none;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--r2-cut)) 100%, 0 100%);
+  animation: r2-plate-in var(--mn-dur-3) var(--mn-ease) both;
+}
+
+.lv .bc-lower__pos {
+  font-family: var(--mn-font);
+  font-weight: 600;
+  font-stretch: var(--r2-wide);
+  color: var(--mn-text-inverse);
+  animation: r2-tile-in var(--mn-dur-3) var(--mn-ease) both;
+}
+
+.lv .bc-lower__rail {
+  flex-basis: 6px;
+}
+
+.lv .bc-lower__who b {
+  font-weight: 600;
+  font-stretch: 118%;
+}
+
+.lv .bc-lower__who,
+.lv .bc-lower__lap {
+  animation: r2-rise var(--mn-dur-3) var(--mn-ease) both;
+  animation-delay: 60ms;
+}
+
+/* The radio: the team edge, the radio icon in a bone tile, the words. */
+.lv .bc-radio {
+  --bc-surface: var(--r2-ink);
+  box-shadow: none;
+  clip-path: polygon(var(--r2-cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--r2-cut));
+  animation: r2-plate-in var(--mn-dur-3) var(--mn-ease) both;
+}
+
+/* The onboard band sits on the same ink. */
+.lv .bc-band {
+  --bc-surface: var(--r2-ink);
+}
+
+/* The battle graphic: the two cars as the track has them, the gap and its trend between them. */
+.lv .lv-chip.lv-chip--battle {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.bc-battle {
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  grid-template-rows: 20px 36px;
+  align-items: stretch;
+  color: var(--mn-text);
+  font-family: var(--mn-font);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  animation: r2-plate-in var(--mn-dur-3) var(--mn-ease) both;
+}
+
+.bc-battle__for {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 6px;
+  padding: 0 var(--mn-s-3);
+  background: var(--r2-ink);
+  font-size: var(--mn-fs-12);
+  font-weight: 600;
+  color: var(--mn-text-2);
+}
+
+.bc-battle__car {
+  display: grid;
+  grid-template-columns: 32px 4px auto;
+  align-items: stretch;
+  background: var(--r2-ink);
+}
+
+.bc-battle__car.is-chaser {
+  grid-column: 1;
+  clip-path: polygon(var(--r2-cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--r2-cut));
+}
+
+.bc-battle__car.is-ahead {
+  grid-column: 3;
+  clip-path: polygon(0 0, calc(100% - var(--r2-cut)) 0, 100% var(--r2-cut), 100% 100%, 0 100%);
+}
+
+.bc-battle__pos {
+  display: grid;
+  place-items: center;
+  background: var(--mn-brand-bone);
+  font-size: var(--mn-fs-16);
+  font-weight: 600;
+  font-stretch: var(--r2-wide);
+  color: var(--mn-text-inverse);
+}
+
+.bc-battle__rail {
+  background: var(--rail);
+}
+
+.bc-battle__code {
+  display: grid;
+  align-items: center;
+  padding: 0 var(--mn-s-5) 0 var(--mn-s-3);
+  font-size: var(--mn-fs-16);
+  font-weight: 600;
+  font-stretch: var(--r2-wide);
+}
+
+.bc-battle__car.is-chaser .bc-battle__pos {
+  padding-left: 6px;
+}
+
+.bc-battle__gap {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  padding: 0 var(--mn-s-3);
+  background: var(--r2-ink-solid);
+}
+
+.bc-battle__gap b {
+  font-family: var(--mn-mono);
+  font-size: var(--mn-fs-16);
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.bc-battle__gap small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--mn-fs-11);
+  line-height: 14px;
+  color: var(--mn-text-3);
+}
+
+.bc-battle[data-trend="closing"] .bc-battle__gap small { color: var(--mn-pos); }
+.bc-battle[data-trend="opening"] .bc-battle__gap small { color: var(--mn-warn); }
+
+/* The pit timer, the lights-out and chequered banners, the speed call: the same ink and cut. */
+.lv .lv-pittimer {
+  border: 0;
+  border-radius: 0;
+  background: var(--r2-ink);
+  box-shadow: none;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--r2-cut)) 100%, 0 100%);
+  animation: r2-plate-in var(--mn-dur-3) var(--mn-ease) both;
+}
+
+.lv .lv-banner {
+  border: 0;
+  border-radius: 0;
+  background: var(--r2-ink);
+  box-shadow: inset 0 -3px 0 var(--mn-text);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--r2-cut)) 100%, 0 100%);
+  font-size: var(--mn-fs-20);
+  font-weight: 600;
+  font-stretch: 118%;
+  animation: r2-plate-in var(--mn-dur-3) var(--mn-ease) both;
+}
+
+.lv .lv-banner.is-go {
+  box-shadow: inset 0 -3px 0 var(--mn-flag-green);
+}
+
+.lv .lv-speedcall {
+  border: 0;
+  border-radius: 0;
+  background: var(--r2-ink);
+  box-shadow: none;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--r2-cut)) 100%, 0 100%);
+}
+
+.lv .lv-speedcall strong {
+  font-stretch: var(--r2-wide);
+  font-weight: 600;
+}
+
+/* The race-control flag plate (FlagBanner): the same ink under its flag tile. */
+.lv .fb {
+  background: var(--r2-ink);
+  box-shadow: none;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--r2-cut)) 100%, 0 100%);
+}
+
+.lv .fb__title {
+  font-stretch: 118%;
+}
+
+/* ---------------------------------------------------------------- motion: one easing, three durations, once */
+
+/* A plate comes in from the left along its own cut. */
+@keyframes r2-plate-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The tile drops in first, the words after it. */
+@keyframes r2-tile-in {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes r2-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The signature wipe: a bone band whose leading edge is the 45° cut runs off the plate once. */
+@keyframes r2-wipe {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(101%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv .lv-tower .lv-row__pos,
+  .lv-row__ruler,
+  .lv .lv-tower[data-countdown] .lv-board::after,
+  .lv .lv-tower[data-countdown] .lv-board__lap,
+  .lv .lv-tower[data-countdown] .lv-board__words,
+  .lv .lv-tower__flag,
+  .lv .lv-eventbanner,
+  .lv .lv-eventbanner__icon,
+  .lv .lv-eventbanner strong,
+  .lv .lv-eventbanner__line,
+  .lv .bc-lower,
+  .lv .bc-lower__pos,
+  .lv .bc-lower__who,
+  .lv .bc-lower__lap,
+  .lv .bc-radio,
+  .bc-battle,
+  .lv .lv-pittimer,
+  .lv .lv-banner,
+  .lv.is-zoned .lv-card.dc .dc-damage,
+  .lv.is-zoned .lv-card.dc .dc-col,
+  .lv.is-zoned .lv-card.dc .lv-box__tyre {
+    animation: none;
+    transition: none;
+  }
+
+  .lv .lv-tower[data-countdown] .lv-board::after {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- fixes over the older sheets (HUD-R2) */
+
+/* The lap word under the race's name is quiet text; the gold parallelogram of 2026-11-24 is gone (gold = yours). */
+.lv .lv-board .lv-tower__sub {
+  display: inline;
+  height: auto;
+  padding: 0;
+  background: none;
+  clip-path: none;
+  font-weight: 400;
+  color: var(--mn-text-3);
+}
+
+/* Your rows carry the gold slot; the old gold corner goes, and the fight bracket is a plain bar. */
+.lv .lv-tower .lv-row.is-user::before {
+  display: none;
+}
+
+.lv .lv-tower .lv-row[data-battle]::before {
+  display: block;
+  clip-path: none;
+}
+
+/* The state line of a card stays on one line (its chips cut, never pushed under the identity). */
+.lv.is-zoned .lv-card.dc .dc-title {
+  flex-wrap: nowrap;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.lv.is-zoned .lv-card.dc .dc-title > * {
+  flex: none;
+}
+
+/* The instruments' figures: wide but sized to a third of a card. */
+.lv.is-zoned .lv-card.dc .dc-col__key b {
+  font-size: var(--mn-fs-16);
+  font-stretch: 112%;
+}
+
+/* The lower third's position tile in bone (the speed block keeps its own raised ink). */
+.lv .bc-lower {
+  --bc-raised: rgba(20, 24, 32, 0.96);
+}
+
+.lv .bc-lower__pos {
+  background: var(--mn-brand-bone);
+}
+
+/* ---------------------------------------------------------------- 3D name tags: the same plate over the cars */
+
+.lv .lv-stage .mn-race3d__tag {
+  gap: 6px;
+  height: 22px;
+  padding: 0 12px 0 0;
+  border: 0;
+  border-left: 4px solid var(--team);
+  border-radius: 0;
+  background: var(--r2-ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+.lv .lv-stage .mn-race3d__tag .t-pos {
+  min-width: 22px;
+  background: var(--mn-brand-bone);
+  color: var(--mn-text-inverse);
+  font-family: var(--mn-font);
+  font-size: var(--mn-fs-12);
+  font-weight: 600;
+  font-stretch: var(--r2-wide);
+}
+
+.lv .lv-stage .mn-race3d__tag .t-name {
+  font-stretch: var(--r2-wide);
+}
+
+.lv .lv-stage .mn-race3d__tag.is-user .t-pos {
+  background: var(--mn-accent);
+  color: var(--mn-accent-ink);
+}
+
+.lv .lv-stage .mn-race3d__tag.is-user .t-name {
+  color: var(--mn-text);
+}
+
+/* The countdown's words on the board: the laps left said in full, the race and the lap under them. */
+.lv .lv-board strong.lv-tower__countdown {
+  font-size: var(--mn-fs-14);
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.lv .lv-tower[data-countdown] .lv-board .lv-tower__sub {
+  color: rgba(17, 19, 23, 0.72);
+}
+
+/* The battle graphic stands on the lower third (or the onboard band), as TV hangs it over the bottom of the picture. */
+.lv.is-zoned .lv-chip.lv-chip--battle {
+  top: auto;
+  right: auto;
+  bottom: calc(100% - var(--z-centre-y, var(--z-mid-y, calc(100% - 96px))) + var(--mn-s-2));
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+}
+
+.lv .bc-battle .bc-battle__pos {
+  color: var(--mn-text-inverse);
+}
+
+.lv .bc-battle .bc-battle__code {
+  color: var(--mn-text);
+}
+
+.lv.is-zoned .lv-chip.lv-chip--battle {
+  max-width: none;
+}
+
+/* Down at the bottom it no longer sits under the flag plate: it stays up with a flag. */
+.lv.is-zoned[data-flag-banner] .lv-chip.lv-chip--battle {
+  visibility: visible;
+}
+
+.lv .bc-battle i.bc-battle__rail {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: var(--rail);
+}
+
+/* ---------------------------------------------------------------- the tyre instrument (DriverCard.js TyreGauge) */
+
+.dc-tyregauge {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+}
+
+.dc-tyregauge svg {
+  position: absolute;
+  inset: 0;
+}
+
+.dc-tyregauge__track {
+  fill: #101114;
+  stroke: rgba(241, 239, 232, 0.12);
+  stroke-width: 4;
+}
+
+.dc-tyregauge__life {
+  fill: none;
+  stroke: var(--tyre);
+  stroke-width: 4;
+  stroke-linecap: butt;
+  transition: stroke-dasharray var(--mn-dur-3) var(--mn-ease);
+}
+
+.dc-tyregauge__letter {
+  position: relative;
+  font-family: var(--mn-font);
+  font-size: var(--mn-fs-13);
+  font-weight: 600;
+  font-stretch: var(--r2-wide, 125%);
+  line-height: 1;
+  color: var(--tyre);
+}
+
+.dc-tyregauge__age {
+  position: absolute;
+  right: -6px;
+  bottom: -4px;
+  padding: 0 2px;
+  background: var(--r2-ink-solid, #07090d);
+  font-family: var(--mn-mono);
+  font-size: var(--mn-fs-11);
+  line-height: 13px;
+  color: var(--mn-text-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-tyregauge__life {
+    transition: none;
+  }
+}
+
+/* Folded, the card reads left to right as a pit board line: the gold slot and the name first, then the state. */
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-collapsed .dc-ident.dc-ident {
+  order: -1;
+}
+
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-collapsed .dc-ident.dc-ident {
+  flex: 0 1 auto;
+}
+
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-collapsed .dc-title.dc-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-collapsed .dc-ident.dc-ident {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  max-width: 60%;
+}
+
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-collapsed .lv-card__name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--mn-fs-14);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,11 @@
+[
+  {"wait": 20000},
+  {"shot": "race-later"},
+  {"eval": "(window.__ocHud.lapsLeft(3), 1)"},
+  {"wait": 700},
+  {"shot": "countdown"},
+  {"eval": "(window.__ocHud.lapsLeft(null), 1)"},
+  {"click": "^Cámara$", "label": "camera view"},
+  {"wait": 4000},
+  {"shot": "camera"}
+]

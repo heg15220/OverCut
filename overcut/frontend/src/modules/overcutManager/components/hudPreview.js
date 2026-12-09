@@ -14,7 +14,9 @@
  * Events are stamped with the race clock when they are injected; the view never sends anything to the engine.
  */
 
-const store = { cars: {}, events: [], tau: 0, list: [], positions: {} };
+import { t } from "./texts";
+
+const store = { cars: {}, events: [], tau: 0, list: [], positions: {}, countdown: undefined };
 let installed = false;
 
 export const PREVIEW_ON = process.env.NODE_ENV === "development";
@@ -52,9 +54,17 @@ export const installHudPreview = () => {
       store.events.push(stamped);
       return stamped;
     },
+    // HUD-R2: the tower's lap board as with `left` laps to go ("last" for the last lap, null to clear).
+    lapsLeft: (left) => {
+      if (left === null || left === undefined) store.countdown = undefined;
+      else if (left === "last") store.countdown = { left: 1, last: true, label: t("Última vuelta", "Final lap") };
+      else store.countdown = { left, last: false, label: t(`Quedan ${left} vueltas`, `${left} laps to go`) };
+      return store.countdown ?? null;
+    },
     clear: () => {
       store.cars = {};
       store.events = [];
+      store.countdown = undefined;
     },
   };
 };
@@ -72,6 +82,9 @@ export const previewCar = (car) => {
   if (!installed || !car || !store.cars[car.id]) return car;
   return { ...car, ...store.cars[car.id] };
 };
+
+/** HUD-R2: the lap countdown injected with __ocHud.lapsLeft, or the view's own. */
+export const previewCountdown = (countdown) => (installed && store.countdown !== undefined ? store.countdown : countdown);
 
 /** The events injected so far (already at or before the clock when they were made). */
 export const previewEvents = (tau) => (installed ? store.events.filter((event) => event.at <= tau) : []);

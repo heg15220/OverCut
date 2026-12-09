@@ -300,3 +300,23 @@ export const waveOf = (key, bars = BROADCAST.radio.bars) => {
   }
   return out;
 };
+
+/**
+ * HUD-R2 (DESIGN.md §6.5; hud.json broadcast.battle): the trend of the gap in the battle graphic. `memo` is a plain
+ * object the view keeps; `key` the pair (attacker|defender), `tau` race seconds, `gap` seconds. The gap now against the
+ * oldest sample of the last windowSec: "closing", "opening" or "steady" (inside deadbandSec), null until the window has
+ * a sample old enough or after a new pair or a step back (a replay, a skip).
+ */
+export const battleTrendOf = (memo, key, tau, gap, cfg = BROADCAST.battle) => {
+  if (!memo || !Number.isFinite(tau) || !Number.isFinite(gap)) return null;
+  if (memo.key !== key || !Array.isArray(memo.samples) || (memo.samples.length && tau < memo.samples[memo.samples.length - 1].tau)) {
+    memo.key = key;
+    memo.samples = [];
+  }
+  memo.samples.push({ tau, gap });
+  while (memo.samples.length > 2 && tau - memo.samples[1].tau >= cfg.windowSec) memo.samples.shift();
+  const first = memo.samples[0];
+  if (tau - first.tau < cfg.windowSec * 0.5) return null;
+  const delta = gap - first.gap;
+  return Math.abs(delta) <= cfg.deadbandSec ? "steady" : delta < 0 ? "closing" : "opening";
+};

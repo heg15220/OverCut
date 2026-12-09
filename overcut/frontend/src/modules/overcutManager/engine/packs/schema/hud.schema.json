@@ -159,6 +159,17 @@
             "sectorLabel": { "type": "boolean" }
           }
         },
+        "ruler": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "fullSec", "closeSec"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "fullSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 },
+            "closeSec": { "type": "number", "minimum": 0, "maximum": 5 }
+          }
+        },
         "liveSectors": {
           "type": "object",
           "additionalProperties": false,
@@ -702,6 +713,8 @@
           "properties": { "w": { "type": "integer", "minimum": 320, "maximum": 4000 }, "h": { "type": "integer", "minimum": 240, "maximum": 3000 } }
         },
         "gapPx": { "type": "number", "minimum": 0, "maximum": 48 },
+        "edgePx": { "type": "number", "minimum": 0, "maximum": 48 },
+        "$edgePx": { "type": "string" },
         "immersive": {
           "type": "object",
           "additionalProperties": false,
@@ -847,6 +860,18 @@
       "properties": {
         "$comment": { "type": "string" },
         "status": { "$ref": "#/definitions/status" },
+        "battle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "enabled", "windowSec", "deadbandSec"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "enabled": { "type": "boolean" },
+            "windowSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 120 },
+            "deadbandSec": { "type": "number", "minimum": 0, "maximum": 2 }
+          }
+        },
         "telemetry": {
           "type": "object",
           "additionalProperties": false,

@@ -139,6 +139,10 @@ todo el módulo. Un formato por magnitud: dinero con `money()`, posiciones con `
   dibuja siempre en planta y con el morro arriba, como el mapa de daños. Qué icono va con cada marca de la torre y cada
   banner está en `incidentIcons.js`; el icono toma el tono de su marca (neg, warn, info, best) y siempre lleva sus
   palabras en `title` o en el texto (RNF-09).
+- **Retransmisión (HUD-R2, `ICONS_BROADCAST`)**: DRS (alerón con el flap abierto), batería con rayo (KERS/ERS), lucha
+  (dos coches en planta, el de detrás saliendo del rebufo), hueco que se cierra y que se abre, pizarra de boxes, coche de
+  seguridad en planta y torre de dirección de carrera. Mismas reglas; dentro de una losa de color (§6.5) el icono va en
+  tinta (`--mn-text-inverse`), nunca en su tono sobre su tono.
 
 ### 2.6 Movimiento
 
@@ -161,6 +165,12 @@ todo el módulo. Un formato por magnitud: dinero con `money()`, posiciones con `
   - Radio: la onda solo se mueve mientras se habla (`broadcast.radio.speakSecPerChar`, acotado); después queda plana.
   - Nada anima `width`, `height`, `top` ni `left`. `motion.js` replica `--mn-dur-1..3` y `--mn-ease` para lo que hace
     JavaScript; con `prefers-reduced-motion` no se mueve nada.
+- **HUD-R2 (`styles/hudR2.css`)**: un solo lenguaje de entrada para todas las placas. La placa llega 12 px desde la
+  izquierda con fundido (`r2-plate-in`), su losa de color cae desde arriba (`r2-tile-in`) y las palabras suben 4 px
+  detrás (`r2-rise`, +60 y +120 ms): losa, título, línea. La cuenta atrás de vueltas entra tras el barrido en hueso con
+  el borde a 45° (`r2-wipe`). La losa de posición de la torre pasa a verde o rojo los 3 s de la flecha cuando el coche
+  gana o pierde un puesto (`background-color`, `--mn-dur-3`) y la regla del hueco cambia de largo con `transform:
+  scaleX`. Solo `transform` y `opacity` en los `@keyframes` (lo comprueba `hudR2.test.js`), nada en bucle.
 
 ---
 
@@ -262,6 +272,15 @@ Aplican a torres de tiempos, clasificaciones, resultados, mercado, transacciones
    incidents.marks.order`): retirado, accidente, avería, trompo, fuera de pista, renquea, contacto, daños, sanción,
    investigación, en boxes, vuelta rápida; icono de `ICONS_INCIDENT` en su tono y palabras en `title`. El hueco hace
    *tween*. Un coche en lucha pone su hueco en hueso (antes, un punto naranja en cada fila).
+   **HUD-R2: la torre es la pizarra de boxes.** Cabecera = pizarra de vuelta (la vuelta en cifras de 40 px con Archivo
+   al 125 % de ancho, «/57» en mono; con la cuenta atrás de 15, 10, 3 y última, la pizarra se vuelve oro y dice las
+   vueltas que quedan con palabras). Fila de 26 px: losa de posición (hueso sobre tinta; **oro con cifra en tinta para
+   tus coches**: el oro significa «tuyo» en todo el HUD), borde de equipo de 4 px, código ancho, hueco en mono con su
+   **regla** debajo (largo = hueco entre 0 y `hud.json tower.ruler.fullSec`; por debajo de `closeSec`, regla y cifra en
+   hueso), neumático (anillo del compuesto con su letra y las vueltas que lleva), marca. Los coches en lucha contiguos
+   llevan **un corchete** en hueso por el borde izquierdo y el icono de lucha en la primera fila; DRS abierto es una
+   etiqueta verde con la palabra (solo 2011-2025, la vista no la manda en otras eras); los retirados caen bajo una línea
+   discontinua, con el código tachado, sin neumático y con el icono de su motivo.
 6. **Clasificaciones:** fila propia siempre visible: si cae fuera del top N, se añade al final (ver `MiniStandings`).
 7. **Transacciones:** fecha (mono) · concepto · categoría (`Badge`) · importe a la derecha, positivo en
    `--mn-pos`, negativo en `--mn-neg`, con signo; total al pie en 600 con línea fuerte encima.
@@ -342,6 +361,37 @@ Invierno: el héroe pasa a «Preparando 20xx» con `StatTile` de balance, lista 
     tipos nuevos `damage`, `failure`, `dnf` y `crash` (eventos `partLost`, `failure`, `dnf`, `impact` del §3.2).
   - Herramienta de desarrollo: `window.__ocHud` (`hudPreview.js`, solo con `NODE_ENV=development`) inyecta daños,
     movimiento, humo, cojera y eventos del §3 para revisar los estados en la app antes de que el motor los mande.
+- **HUD-R2 (2026-12-09, `styles/hudR2.css`, INCIDENTS.md §8).** HUD-R cambió los detalles pero no la pantalla: cinco
+  cajas navy flotando con 8 px de margen, la misma densidad, la misma cara que cualquier otro juego de gestión. HUD-R2
+  cambia la composición y el lenguaje gráfico:
+
+  | | |
+  | --- | --- |
+  | **Producto** | El muro de boxes de un director de equipo: ves la carrera como en la tele y das las órdenes desde ahí |
+  | **Carácter** | Exacto, de pizarra, con nervio |
+  | **Mundo** | La pizarra de boxes que el equipo saca por encima del muro (losas con la posición, el hueco y las vueltas), los monitores de tiempos de noche, las banderas de los comisarios |
+  | **Momentos** | 1) La torre como pizarra: pizarra de vuelta, losas de posición, reglas de hueco, corchetes de lucha. 2) La tarjeta del piloto: la losa de oro con su posición, los instrumentos (anillo de neumático con la vida, batería), el coche en planta grande cuando hay daños |
+  | **Firma** | El corte de 45° del logo en el borde de cada placa que mira a la imagen |
+
+  - **Composición: el marco.** Todos los bloques van pegados al borde de la ventana (`hud.json layout.edgePx` 0; 8 px
+    solo entre bloques) y miran a la imagen con el corte: la torre baja por el borde izquierdo con el corte al pie, las
+    condiciones y la reproducción cuelgan del borde superior (la reproducción como pestaña con los dos pies cortados), el
+    mapa ocupa la esquina inferior derecha con la cabeza cortada y tus tarjetas se apoyan en el borde inferior con la
+    esquina interior cortada. El 3D es el protagonista; el HUD es su marco (≥ 65 % libre con todo plegado, VIEW-01).
+  - **Anatomía de placa, una para todo.** Tinta (`rgba(7, 9, 13, 0.92)`, no navy) en vez de superficie con borde; a la
+    izquierda una **losa** sólida del color que significa algo (oro = tuyo, el equipo, la bandera, el tono del
+    incidente, hueso = posición ajena) con la cifra o el icono en tinta; palabras en hueso; cifras en Chivo Mono;
+    códigos, posiciones y cifras grandes en Archivo al 125 % de ancho, peso 600. Sin bordes ni sombras: la profundidad
+    sale de la tinta y de las losas (`--r2-slot` 6 %, `--r2-slot-2` 11 % de hueso). Lo siguen la torre, las condiciones,
+    la reproducción, las tarjetas (losa de posición en oro, columnas como ranuras, neumático como instrumento
+    `TyreGauge`), las etiquetas 3D sobre los coches, el rótulo inferior (losa de posición en hueso), la radio, el
+    banner de evento (losa del tono con el icono en tinta), el temporizador de boxes, «Se apagan los semáforos», el ×N
+    de velocidad y la placa de bandera.
+  - **Gráfico de lucha** (`BroadcastHud.js BattleGraphic`, `hud.json broadcast.battle`): sobre el rótulo inferior (o la
+    banda onboard), «Lucha por Pn», el perseguidor a la izquierda y el de delante a la derecha (como van en pista), cada
+    uno con su losa de posición, su franja y su código, y entre ellos el hueco con su tendencia (se acerca en verde, se
+    aleja en ámbar, estable; icono y palabras), del hueco de ahora contra el de hace `windowSec` s de carrera.
+  - `window.__ocHud.lapsLeft(n | "last" | null)` enseña la pizarra de la cuenta atrás en la app para revisarla.
 
 ---
 

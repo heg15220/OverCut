@@ -61,6 +61,8 @@ import { canRender3D } from "../three/support";
 import { useRaceAudio } from "../three/audio";
 import SoundControl from "../three/audio/SoundControl";
 import "./styles/weekend.css";
+// HUD-R2: the pit-board skin of the zoned HUD, last so it dresses what the blocks' own sheets lay out.
+import "./styles/hudR2.css";
 
 const Race3D = React.lazy(() => import("../three/Race3D"));
 
