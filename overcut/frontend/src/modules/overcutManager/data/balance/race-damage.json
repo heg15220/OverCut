@@ -1,0 +1,55 @@
+{
+  "$comment": "INC-2 de docs/manager/INCIDENTS.md §4.3 (RF-DEV-08, RF-SIM-09, RF-SIM-10, RF-SIM-12, RF-SIM-15, RNF-05, RNF-07): daños por pieza en carrera del modo por pasos (engine/sim/damage.js). car.parts = {frontWing, rearWing, floor, sidepod 0-3, susp[fl,fr,rl,rr] 0-2, tyre[fl,fr,rl,rr] 0-3} (0 bien, 1 leve, 2 grave, 3 perdido; suspensión 1 doblada, 2 rota; neumático 3 pinchado). Origen: los toques de siempre (race-reliability.json contact: wing, puncture, suspension; quién y qué rueda por la geometría de la pareja, INC-1 §4.2) y los golpes contra la barrera de la física de incidentes (INC-1, severity por la parte del coche que toca). El modo rápido no cambia (race.js solo lectura): el alerón sigue costando car.damage s/vuelta (repartido en las curvas por la sensibilidad al agarre, subviraje) y se cambia en boxes (etapa wing de pitStop.js); el pinchazo es car.puncture. Un error o un toque que no abandonaba en el modo rápido no abandona aquí salvo por la rotura de una suspensión doblada (breakPerLap, muy rara): los abandonos por choque siguen siendo los de f1db (SIM-C3). Todo NV salvo lo marcado.",
+  "version": 1,
+  "status": "pending",
+  "wing": {
+    "$comment": "Alerón delantero: estado por la pérdida car.damage (s/vuelta, la de race-reliability.json contact.wingLoss y damage.view): hasta lightUpTo leve, hasta heavyUpTo grave, más perdido (la pieza queda en pista: partLost). cornerShare: parte de esa pérdida que se gasta donde manda el agarre (curvas lentas y medias, trackTables tyreSens: subviraje) en vez de por bandas. lossByState: s/vuelta que deja un golpe contra la barrera en cada estado (se suma a car.damage si es mayor).",
+    "lightUpTo": 0.9,
+    "heavyUpTo": 1.8,
+    "cornerShare": 1,
+    "lossByState": [0, 0.5, 1.2, 2.5],
+    "status": "pending",
+    "source": "Umbrales de race-reliability.json damage.view (light hasta 0,9 s, el repairAbove de los estrategas) y diseño propio para el perdido; NV."
+  },
+  "wall": {
+    "$comment": "Golpe contra la barrera (INC-1 impact): la parte que toca sale del ángulo del golpe en el marco del coche (frontal ±frontDeg: alerón delantero; trasero: alerón trasero y suspensión trasera; lateral: suspensión de ese lado, delantera o trasera, y pontón). Estado por severidad: el primer umbral superado de thresholds (de leve a perdido). La suspensión de un coche que sigue en carrera se queda como mucho doblada (maxSuspRunning) y el pontón da sidepodLossSec s/vuelta por estado.",
+    "frontDeg": 45,
+    "wingThresholds": [0.12, 0.35, 0.65],
+    "suspThresholds": [0.3, 0.75],
+    "sidepodThresholds": [0.35, 0.7],
+    "maxSuspRunning": 1,
+    "sidepodLossSec": [0, 0.15, 0.4, 0.8],
+    "status": "pending",
+    "source": "NV: diseño propio (los vídeos de F1M24 no muestran golpes contra el muro, INCIDENTS §1); S: en la F1 real un golpe lateral dobla o rompe la suspensión de ese lado y uno frontal se lleva el alerón."
+  },
+  "suspension": {
+    "$comment": "Suspensión doblada: bentLossSec s/vuelta y riesgo de rotura breakPerLap por vuelta en la línea (flujo crash). Rota: el coche cojea (LIMP) a limpShare de su ritmo hasta la línea o, como mucho, limpMaxSec, y se aparta y abandona en esa misma vuelta (no se repara en una parada); el abandono de un toque de suspensión es el de siempre (race.js retireAtLine).",
+    "bentLossSec": 0.6,
+    "breakPerLap": 0.01,
+    "limpShare": 0.45,
+    "limpMaxSec": 15,
+    "status": "pending",
+    "source": "NV: diseño propio; frecuencia de rotura sin medir (f1db no separa la suspensión doblada)."
+  },
+  "puncture": {
+    "$comment": "Pinchazo: el coche cojea (LIMP) hasta boxes con chispas de la llanta (snapshot sparks) a la pérdida de siempre (race.js applyContact limpLoss); cada vuelta entera que sigue pinchado tiene floorChance de dañar el suelo (car.floorDamage += floorLossSec, estado de floor) y suspChance de doblar la suspensión de esa rueda.",
+    "floorChance": 0.25,
+    "floorLossSec": 0.3,
+    "suspChance": 0.1,
+    "status": "pending",
+    "source": "S: un pinchazo lejos de boxes destroza el suelo y a veces la suspensión (F1 real); probabilidades NV."
+  },
+  "floor": {
+    "$comment": "Suelo: estado por car.floorDamage (s/vuelta, race-reliability.json damage.floor): hasta lightUpTo leve, más grave.",
+    "lightUpTo": 0.25,
+    "status": "pending",
+    "source": "Umbral de race-reliability.json damage.view floor; NV."
+  },
+  "career": {
+    "$comment": "Pieza de development (RF-DEV-08) de cada pieza de carrera y estado de development de cada estado de carrera, para development/damage.js (raceIncidents: eventos partDamage de todos los equipos).",
+    "parts": {"frontWing": "frontWing", "rearWing": "rearWing", "floor": "floor", "sidepod": "sidepods", "susp": "suspension"},
+    "states": {"frontWing": ["perfect", "light", "heavy", "destroyed"], "rearWing": ["perfect", "light", "heavy", "destroyed"], "floor": ["perfect", "light", "heavy"], "sidepod": ["perfect", "light", "heavy", "destroyed"], "susp": ["perfect", "heavy", "destroyed"]},
+    "status": "pending",
+    "source": "Correspondencia de diseño con development.json damage.states."
+  }
+}

@@ -209,7 +209,12 @@ export const crashSetup = ({ track, tables, side, n, year, seed, data = CRASH })
     granted: new Uint8Array(n),
     severity: new Float64Array(n),
     impacts: new Int32Array(n),
+    lastHit: new Float64Array(n).fill(-Infinity),
+    lastSeverity: new Float64Array(n),
     marshal: new Int32Array(n).fill(-1),
+    // INC-2: 1 while a racing car limps (broken suspension to the line, a puncture to the pits), for the watchers.
+    limp: new Uint8Array(n),
+    limpSince: new Float64Array(n),
     debrisN: 0,
     // INC-2 hook: a function (state, i, hit) the race calls on every impact (parts damage), or null.
     onImpact: null,
@@ -609,7 +614,13 @@ const subStep = (state, i, h, push) => {
     C.vs[i] = vs * (1 - W.scrub * clamp(vn / Math.max(1, Math.hypot(vs, vy)), 0, 1));
     if (C.phase[i] === PH.SLIDE || C.phase[i] === PH.WIDE_OUT) C.yawRate[i] += (right ? -1 : 1) * W.yawKickDegS * DEG * severity;
     if (C.phase[i] === PH.WIDE_OUT) C.phase[i] = PH.WIDE_BACK;
-    if (vn * 3.6 >= W.severityKmh[0]) impact(state, i, "wall", vn * 3.6, severity, right ? -1 : 1, 0, push);
+    // One impact per hit: scraping along the barrier afterwards (the road turning into it) is not a new one until
+    // wall.rehitSec have gone by or it comes in harder.
+    if (vn * 3.6 >= W.severityKmh[0] && (sim.clock - C.lastHit[i] >= W.rehitSec || severity > C.lastSeverity[i] + W.rehitMargin)) {
+      C.lastHit[i] = sim.clock;
+      C.lastSeverity[i] = severity;
+      impact(state, i, "wall", vn * 3.6, severity, right ? -1 : 1, 0, push);
+    }
     if (C.cos[i] && severity >= W.retireAbove) {
       C.vs[i] = 0;
       C.vy[i] = 0;

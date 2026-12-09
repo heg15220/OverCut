@@ -498,7 +498,7 @@
           }
         },
         "wall": {
-          "type": "object", "additionalProperties": false, "required": ["restitution", "scrub", "severityKmh", "yawKickDegS", "retireAbove", "status", "source"],
+          "type": "object", "additionalProperties": false, "required": ["restitution", "scrub", "severityKmh", "yawKickDegS", "retireAbove", "rehitSec", "rehitMargin", "status", "source"],
           "properties": {
             "$comment": {"type": "string"},
             "restitution": {"type": "number", "minimum": 0, "maximum": 1},
@@ -506,6 +506,8 @@
             "severityKmh": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0, "maximum": 400}},
             "yawKickDegS": {"type": "number", "minimum": 0, "maximum": 1000},
             "retireAbove": {"type": "number", "minimum": 0, "maximum": 1},
+            "rehitSec": {"type": "number", "minimum": 0, "maximum": 30},
+            "rehitMargin": {"type": "number", "minimum": 0, "maximum": 1},
             "status": {"$ref": "#/properties/crash/definitions/status"},
             "source": {"type": "string", "minLength": 1}
           }

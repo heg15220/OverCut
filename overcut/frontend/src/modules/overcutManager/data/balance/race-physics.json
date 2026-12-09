@@ -743,12 +743,14 @@
       "source": "NV: órdenes de magnitud de circuitos de grado 1 (escapatorias de 20-40 m en curvas lentas y medias con asfalto desde los 2000, grava en las rápidas; muros a 1-3 m en urbanos). Sin medir por circuito."
     },
     "wall": {
-      "$comment": "Golpe contra la barrera: velocidad normal al muro vn (km/h) → severity = (vn - severityKmh[0]) / (severityKmh[1] - severityKmh[0]) en [0, 1]; rebote con restitution, frotamiento scrub de la velocidad a lo largo y giro yawKickDegS. Un error o un toque no se retira por el golpe (los abandonos son los de f1db, SIM-C3): el daño va a las piezas (INC-2). Un coche ya retirado (accidente, choque) se queda CRASHED.",
+      "$comment": "Golpe contra la barrera: velocidad normal al muro vn (km/h) → severity = (vn - severityKmh[0]) / (severityKmh[1] - severityKmh[0]) en [0, 1]; rebote con restitution, frotamiento scrub de la velocidad a lo largo y giro yawKickDegS. Un error o un toque no se retira por el golpe (los abandonos son los de f1db, SIM-C3): el daño va a las piezas (INC-2). Un coche ya retirado (accidente, choque) se queda CRASHED. Un golpe es un solo evento impact: rozar la barrera después (la carretera gira contra ella) no es otro hasta pasados rehitSec o con rehitMargin más de severidad.",
       "restitution": 0.2,
       "scrub": 0.5,
       "severityKmh": [8, 110],
       "yawKickDegS": 120,
       "retireAbove": 0.6,
+      "rehitSec": 1,
+      "rehitMargin": 0.15,
       "status": "pending",
       "source": "NV: diseño propio; restitución de barreras de neumáticos y TecPro baja (0,1-0,3, S aproximado)."
     },

@@ -92,6 +92,7 @@ import { cornerRatioOf, downforceCutOf, dragCutOf, towStep, wakePhysicsSetup } f
 import { ENERGY, cellsFor, energyPlanOf, ersSpecOf, fuelEraOf, fuelFlowOf, lapDeployOf, referenceDeployOf, storeKwAt, traceDriveOf } from "../energy";
 import { SC_BALANCE, neutralAfter, neutralLeader, neutralLine, neutralStep, pitClosedFor, scLimit, scRateCap, scSnapshot, unlapExempt, vscDeltaStep, vscRate, vscSnapshot, weaveOf } from "./safetyCar";
 import { TYRE_THERMAL, heatStep, legacyIndexOf, loadOf, windowFor } from "../tyres/thermal";
+import { RACE_DAMAGE, anyDamage, extraLossOf, floorStateOf, freshParts, touchWheelOf, wallDamage, wallHitOf, wingStateOf } from "./raceDamage";
 import { CAUSE, carImpact, contactSpins, contactVictim, cosmeticStep, crashOn, crashSetup, crashStep, crashView, kickOf, lineAt as crashLineAt, lossStep, packDamage, rejoinCar, startRetired, startSpin, startWide } from "./crash";
 
 export const SIM_BALANCE = balanceData;
@@ -454,14 +455,151 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
   sim.ovt = ovtSetup(state, sim, track);
   if (preStart) sim.pre = preStartOf(state, preStart);
   // INC-1 (INCIDENTS §4.1; RF-SIM-09, RF-SIM-15): the physics of a car out of control, on its own `${seed}::step::crash`
-  // stream (crash.js); null with race-physics.json crash.enabled off (the step race of before, byte for byte).
-  sim.crash = crashOn() ? crashSetup({ track, tables, side: sim.side, n, year: rules.year ?? state.year, seed }) : null;
+  // stream (crash.js); absent with race-physics.json crash.enabled off (the step race of before, byte for byte).
+  if (crashOn()) sim.crash = crashSetup({ track, tables, side: sim.side, n, year: rules.year ?? state.year, seed });
   if (sim.crash) {
     // §4.2: who takes a touch's outcome by the pair's geometry, and the touch's impact and spin (duel.js contact).
     sim.contactVictim = (a, b, drawn, kind) => contactVictim(sim, a, b, drawn, kind);
     sim.contactSpin = (victim, other, outcome, lost, corner) => touchOf(state, victim, other, outcome, lost, corner);
+    // INC-2 (INCIDENTS §4.3; RF-DEV-08): every car's parts in the race, damaged by the touches and the barrier.
+    state.cars.forEach((car) => {
+      car.parts = freshParts();
+    });
+    sim.crash.onImpact = (st, i, hit) => partsOnImpact(st, i, hit);
   }
   return state;
+};
+
+const PART_EVENT_KEYS = ["frontWing", "rearWing", "floor", "sidepod"];
+
+/**
+ * INC-2 (§4.3, §3.2): the events of a part that got worse - `partDamage` {carId, part, wheel?, state, cause} for
+ * development/damage.js after the race (every team), and `partLost` {carId, part, s, lat, vx, vz} when a wing goes
+ * (the view drops it on the road).
+ */
+const partEvent = (state, i, part, state1, cause, wheel = -1) => {
+  const sim = state._sim;
+  const car = state.cars[i];
+  const lap = sim.laps[i] + 1;
+  pushEvent(state, lap, { type: "partDamage", carId: car.id, part, ...(wheel >= 0 ? { wheel } : {}), state: state1, cause, t: Math.round(sim.clock * 1000) / 1000 });
+  if ((part === "frontWing" || part === "rearWing") && state1 >= 3) {
+    const C = sim.crash;
+    const moving = C && (C.off[i] || C.cos[i]);
+    const P = moving ? C.P[i] : sim.P[i];
+    const vx = moving ? C.vy[i] : 0;
+    const vz = moving ? C.vs[i] : sim.v[i];
+    pushEvent(state, lap, { type: "partLost", carId: car.id, part, s: Math.round(frac(P) * 1000) / 1000, lat: Math.round((moving && C.cos[i] ? C.y[i] - crashLineAt(C, P) : sim.lat[i]) * 100) / 100, vx: Math.round(vx * 100) / 100, vz: Math.round(vz * 100) / 100, t: Math.round(sim.clock * 1000) / 1000 });
+  }
+};
+
+/**
+ * INC-2 (§4.3): car `i`'s parts brought into line with the quick mode's ledgers - the front wing's state from its loss
+ * (car.damage: a touch's wing, a barrier hit, back to 0 after a nose change), the floor's from car.floorDamage, the
+ * tyres (a puncture on its wheel; all new after a stop) - with an event for every part that got worse.
+ */
+const syncParts = (state, i, cause) => {
+  const sim = state._sim;
+  const car = state.cars[i];
+  const parts = car.parts;
+  if (!parts) return;
+  const wing = wingStateOf(car.damage || 0);
+  const floor = floorStateOf(car.floorDamage || 0);
+  // A retired car keeps what it had (the wing it lost stays lost); a running one follows its ledgers (a new nose).
+  const keep = car.status !== "running";
+  if (wing > parts.frontWing) partEvent(state, i, "frontWing", wing, cause);
+  parts.frontWing = keep ? Math.max(parts.frontWing, wing) : wing;
+  if (floor > parts.floor) partEvent(state, i, "floor", floor, cause);
+  parts.floor = keep ? Math.max(parts.floor, floor) : floor;
+  if (car.puncture) {
+    if (!(car.punctureWheel >= 0)) car.punctureWheel = sim.crash.stream.int(0, 3);
+    if (parts.tyre[car.punctureWheel] < 3) {
+      parts.tyre[car.punctureWheel] = 3;
+      partEvent(state, i, "tyre", 3, cause, car.punctureWheel);
+    }
+  } else if (!keep) {
+    parts.tyre.fill(0);
+    car.punctureWheel = -1;
+  }
+};
+
+/**
+ * INC-2 (§4.3) on an impact of car `i` (crash.js onImpact): against the barrier, the part that touches from the angle
+ * of the hit (raceDamage.js wallHitOf / wallDamage) - a front wing's state becomes its loss in car.damage, so the pit
+ * wall changes it as any wing; against a car, the wheel the touch hits for a puncture or a broken suspension, by the
+ * pair's geometry, and the wing of a wing outcome (already in car.damage).
+ */
+const partsOnImpact = (state, i, hit) => {
+  const sim = state._sim;
+  const car = state.cars[i];
+  const parts = car.parts;
+  if (!parts) return;
+  const running = car.status === "running";
+  if (hit.kind === "wall") {
+    // The barrier is on the side the car hit: its normal points back into the road (nx = -1 for a barrier on the right).
+    const side = hit.nx < 0 ? 1 : -1;
+    wallDamage(parts, wallHitOf(sim.crash.yaw[i], side), hit.severity, running).forEach((change) => {
+      if (change.part === "frontWing" && running) {
+        // The wing's loss is the quick mode's ledger (lapBudget, the stop's wing stage).
+        car.damage = Math.max(car.damage || 0, RACE_DAMAGE.wing.lossByState[change.state]);
+        return;
+      }
+      if (change.wheel !== undefined) parts[change.part][change.wheel] = change.state;
+      else parts[change.part] = change.state;
+      partEvent(state, i, change.part === "susp" ? "susp" : change.part, change.state, "wall", change.wheel ?? -1);
+      if (change.part === "frontWing") car.damage = Math.max(car.damage || 0, RACE_DAMAGE.wing.lossByState[change.state]);
+    });
+    syncParts(state, i, "wall");
+    return;
+  }
+  if (hit.kind !== "car") return;
+  const w = touchWheelOf({ victimInFront: Boolean(hit.front), otherToRight: hit.nx < 0 });
+  if (hit.outcome === "puncture") car.punctureWheel = w;
+  if (hit.outcome === "suspension" || hit.outcome === "retire") {
+    if (parts.susp[w] < 2) {
+      parts.susp[w] = 2;
+      partEvent(state, i, "susp", 2, "contact", w);
+    }
+  }
+  if (hit.outcome === "retire" && parts.frontWing < 3 && hit.noseTail && !hit.front) {
+    parts.frontWing = 3;
+    partEvent(state, i, "frontWing", 3, "contact");
+  }
+  syncParts(state, i, "contact");
+};
+
+/**
+ * INC-2 (§4.3) at the line of car `i`'s lap `lap` (crash stream only): a bent suspension may break (suspension.breakPerLap:
+ * it limps to the line and retires there, as a touch's broken suspension does); a puncture driven a whole lap may
+ * damage the floor (car.floorDamage, the quick mode's ledger) and bend that wheel's suspension.
+ */
+const partsAtLine = (state, i, lap) => {
+  const sim = state._sim;
+  const car = state.cars[i];
+  const parts = car.parts;
+  if (!parts || car.status !== "running") return;
+  const stream = sim.crash.stream;
+  const D = RACE_DAMAGE;
+  for (let w = 0; w < 4; w += 1) {
+    if (parts.susp[w] === 1 && stream.chance(D.suspension.breakPerLap)) {
+      parts.susp[w] = 2;
+      partEvent(state, i, "susp", 2, "break", w);
+      if (!car.retireAtLine) {
+        car.retireAtLine = lap;
+        car.retireCorner = null;
+      }
+    }
+  }
+  if (car.puncture && car.punctureLap !== undefined && car.punctureLap < lap) {
+    if (stream.chance(D.puncture.floorChance)) car.floorDamage = (car.floorDamage || 0) + D.puncture.floorLossSec;
+    const w = car.punctureWheel >= 0 ? car.punctureWheel : 2;
+    if (stream.chance(D.puncture.suspChance) && parts.susp[w] < 1) {
+      parts.susp[w] = 1;
+      partEvent(state, i, "susp", 1, "puncture", w);
+    }
+  }
+  if (car.puncture && car.punctureLap === undefined) car.punctureLap = lap;
+  if (!car.puncture) car.punctureLap = undefined;
+  syncParts(state, i, "line");
 };
 
 /** The sign of corner `corner` (+ right-hander), 0 when unknown. */
@@ -948,6 +1086,12 @@ const beginLap = (state, i, lap, t) => {
   }
   let budget = planLap(state, car, lap, stream, { gridIndex: i, scrumShare: sim.balance.lapOne.scrumShare }, lapOut);
   const planned = budget;
+  // INC-2 (§4.3): the parts at the line (a bent suspension breaking, a puncture driven on) and what only the step race
+  // charges for them (bent suspension, sidepod: race-damage.json), on the step budget.
+  if (car.parts) {
+    partsAtLine(state, i, lap);
+    budget += extraLossOf(car.parts);
+  }
   const en = sim.en;
   en.lapFuel[i] = 0;
   en.lapDep[i] = 0;
@@ -976,7 +1120,9 @@ const beginLap = (state, i, lap, t) => {
   drive.coasting[i] = sim.coast && car.fuelMode === "lean" ? 1 : 0;
   if (drive.coasting[i]) budget -= sim.coast.loss;
   sim.budget[i] = Math.max(1, budget);
-  splitBudget(sim, i, lapOut.tyreTime, planned);
+  // INC-2 (§4.3): a damaged front wing loses its time where the grip limits the car (understeer in the corners: the
+  // trace's grip sensitivity, as the tyre's share), race-damage.json wing.cornerShare of car.damage.
+  splitBudget(sim, i, lapOut.tyreTime + (car.parts ? (car.damage || 0) * RACE_DAMAGE.wing.cornerShare : 0), planned);
   wetLap(state, i, lap);
   driverLap(state, i);
   sim.mistakeTau[i] = -1;
@@ -1506,6 +1652,16 @@ const advance = (state, i) => {
     car.overtakeArmed = on;
     car.overtakeActive = deploying;
   }
+  // INC-2 (§4.3): a broken suspension limps (race-damage.json suspension.limpShare) to the line, or for limpMaxSec and
+  // then pulls over (checkpoints): it retires as before, in the same lap.
+  if (car.parts) {
+    const limping = Boolean(car.retireAtLine) && sim.laps[i] + 1 >= car.retireAtLine;
+    sim.crash.limp[i] = limping || (car.puncture && sim.delay[i] > 0) ? 1 : 0;
+    if (limping) {
+      mult *= RACE_DAMAGE.suspension.limpShare;
+      if (!(sim.crash.limpSince[i] > 0)) sim.crash.limpSince[i] = sim.clock;
+    }
+  }
   // RF-SIM-10: a local yellow - everyone lifts through that corner.
   if (sim.yellows.length && !sc) {
     for (let k = 0; k < sim.yellows.length; k += 1) {
@@ -1883,8 +2039,10 @@ const checkpoints = (state, i, from, to) => {
     sim.t1Tau[i] = -1;
     if (firstCorner(state, i, lap)) return;
   }
-  // RF-SIM-09: a suspension broken in a touch - the car limps to the line and stops there.
-  if (car.retireAtLine && lap >= car.retireAtLine && to >= RETIRE_AT_LINE_TAU) {
+  // RF-SIM-09: a suspension broken in a touch - the car limps to the line and stops there (INC-2: or pulls over after
+  // race-damage.json suspension.limpMaxSec of limping, whichever comes first: same retirement, same lap).
+  const limpedOut = Boolean(sim.crash) && sim.crash.limpSince[i] > 0 && sim.clock - sim.crash.limpSince[i] >= RACE_DAMAGE.suspension.limpMaxSec;
+  if (car.retireAtLine && lap >= car.retireAtLine && (to >= RETIRE_AT_LINE_TAU || limpedOut)) {
     retireCar(state, i, "collision", car.retireCorner ?? null);
     return;
   }
@@ -1952,6 +2110,8 @@ const checkpoints = (state, i, from, to) => {
     sim.debrisTau[i] = -1;
     if (sim.inPit[i] === 0 && !car.puncture) {
       sim.delay[i] += applyDebrisPuncture(state, car, { corner: sim.debrisCorner[i] >= 0 ? sim.debrisCorner[i] : null, limp: sim.debrisLimp[i] }, lap);
+      // INC-2: the puncture on its wheel (drawn on the crash stream: debris has no geometry).
+      if (car.parts) syncParts(state, i, "debris");
     }
   }
   // HUD-PIT HP-4 capa 2: the call is made `approachMetres` before the lane leaves the track, so a car that pits is on
@@ -1964,6 +2124,8 @@ const checkpoints = (state, i, from, to) => {
   if (sim.inPit[i] === 2 && (tables.pitExitTau > from && tables.pitExitTau <= to)) {
     sim.inPit[i] = 0;
     rejoin(sim, i);
+    // INC-2 (§4.3, RF-SIM-12): what the stop repaired - a new nose (stage wing: car.damage back to 0), new tyres.
+    if (car.parts) syncParts(state, i, "pit");
   }
   if (sim.inPit[i] !== 0) return;
 
@@ -3369,10 +3531,12 @@ export const snapshot = (state) => {
     // INC-1 (INCIDENTS §3.1): yaw against the road (rad, + nose right; 0 in NORMAL), motion (crash.js MOTION), surface,
     // tyre smoke / dust ({kind, rate}) and the share of power or grip left (limp).
     yaw: cv ? cv.yaw : 0,
-    motion: cv ? cv.motion : 0,
+    motion: cv ? limpMotionOf(sim, i, car, cv.motion) : 0,
     surface: cv ? cv.surface : 0,
     smoke: cv ? cv.smoke : { kind: 0, rate: 0 },
-    limp: cv ? cv.limp : 1,
+    limp: cv ? limpOf(sim, i, car, cv.limp) : 1,
+    // INC-2 (§4.3): a punctured car on the road throws sparks from the rim (the view's flag).
+    sparks: Boolean(car.puncture) && sim.active[i] === 1 && sim.inPit[i] === 0,
     // SIM-7: the driver's tactics and track-limits offences so far (HUD-7).
     tactics: car.tactics || null,
     trackLimits: car.trackLimits || 0,
@@ -3419,13 +3583,29 @@ export const snapshot = (state) => {
  */
 const STATE_INDEX = { perfect: 0, light: 1, heavy: 2, destroyed: 3 };
 const damageWithStates = (car, sim, i) => {
-  const base = damageOf(car);
-  if (!base || !sim.crash) return base;
   const parts = car.parts || null;
+  let base = damageOf(car);
+  // INC-2: a car whose only damage is one the quick mode does not know (bent suspension, sidepod, rear wing).
+  if (!base && parts && anyDamage(parts)) base = { frontWing: "perfect", floor: "perfect", puncture: false, lossSecPerLap: Math.round(extraLossOf(parts) * 1000) / 1000 };
+  if (!base || !sim.crash) return base;
   const states = parts
-    ? { frontWing: parts.frontWing, rearWing: parts.rearWing, floor: parts.floor, susp: parts.susp.slice(), puncture: parts.tyre.map((t) => t >= 2) }
+    ? { frontWing: parts.frontWing, rearWing: parts.rearWing, floor: parts.floor, sidepod: parts.sidepod, susp: parts.susp.slice(), puncture: parts.tyre.map((t) => t >= 3) }
     : { frontWing: STATE_INDEX[base.frontWing] || 0, rearWing: 0, floor: Math.min(2, STATE_INDEX[base.floor] || 0), susp: [0, 0, 0, 0], puncture: [false, false, Boolean(base.puncture), false] };
   return { ...base, states };
+};
+
+/** INC-2 (§3.1 motion 5): a car racing with a puncture or a broken suspension limps (LIMP) unless an episode drives it. */
+const limpMotionOf = (sim, i, car, motion) => {
+  if (motion !== 0 || !car.parts || sim.active[i] !== 1 || sim.inPit[i] !== 0) return motion;
+  return car.puncture || (car.retireAtLine && sim.laps[i] + 1 >= car.retireAtLine) ? 5 : motion;
+};
+
+/** INC-2 (§3.1 limp): the share of its pace a limping car keeps - its delay's pace with a puncture, the suspension's. */
+const limpOf = (sim, i, car, limp) => {
+  if (limp < 1 || !car.parts || sim.active[i] !== 1) return limp;
+  if (car.retireAtLine && sim.laps[i] + 1 >= car.retireAtLine) return RACE_DAMAGE.suspension.limpShare;
+  if (car.puncture && sim.delay[i] > 0) return sim.balance.mistake.slowFactor;
+  return limp;
 };
 
 /**

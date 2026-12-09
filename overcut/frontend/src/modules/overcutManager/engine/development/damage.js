@@ -14,15 +14,23 @@
 
 import { substream } from "../../../overcutTrayectoria/engine/rng";
 import DEV from "../../data/balance/development.json";
+import { careerDamageOf } from "../sim/raceDamage";
 
 const RANK = Object.fromEntries(DEV.damage.states.map((state, index) => [state, index]));
 
-/** The race's incidents per driver, small enough to keep on the weekend result. */
+/**
+ * The race's incidents per driver, small enough to keep on the weekend result. INC-2 (INCIDENTS §4.3): a step race
+ * says which part each car damaged and how (`partDamage` events, every team): those come as kind "parts" with the
+ * development part and its state (race-damage.json career).
+ */
 export const raceIncidents = (state) => {
   const byCar = Object.fromEntries(state.cars.map((car) => [car.id, car.driverId || car.id]));
   const out = [];
   (state.events || []).forEach((event) => {
-    if (event.type === "contact") out.push({ driverId: byCar[event.carId] || event.carId, kind: "contact" });
+    if (event.type === "partDamage") {
+      const hit = careerDamageOf(event.part, event.state);
+      if (hit) out.push({ driverId: byCar[event.carId] || event.carId, kind: "parts", part: hit.part, severity: hit.severity });
+    } else if (event.type === "contact") out.push({ driverId: byCar[event.carId] || event.carId, kind: "contact" });
     else if (event.type === "mistake") out.push({ driverId: byCar[event.carId] || event.carId, kind: "mistake" });
     else if (event.type === "dnf" && (event.reason === "collision" || event.reason === "accident")) out.push({ driverId: byCar[event.carId] || event.carId, kind: event.reason });
   });
@@ -56,7 +64,14 @@ export const worsen = (current, hit) => {
 export const rollDamage = ({ incidents, seed, year, round, driverId, parts }) => {
   const stream = substream(seed, "damage", year, round, driverId);
   const hits = [];
-  incidents.forEach((incident) => {
+  // INC-2: the parts a step race measured are the hits themselves; the touches and spins they came from are not
+  // rolled again (a retirement still is: the race stopped looking at the car when it went out).
+  const measured = incidents.filter((incident) => incident.kind === "parts");
+  const rolled = measured.length ? incidents.filter((incident) => incident.kind !== "parts" && incident.kind !== "contact" && incident.kind !== "mistake") : incidents;
+  measured.forEach((incident) => {
+    if (parts.includes(incident.part)) hits.push({ part: incident.part, severity: incident.severity });
+  });
+  rolled.forEach((incident) => {
     const spec = DEV.damage.incidents[incident.kind];
     if (!spec || !stream.chance(spec.chance)) return;
     for (let hit = 0; hit < spec.hits; hit += 1) {

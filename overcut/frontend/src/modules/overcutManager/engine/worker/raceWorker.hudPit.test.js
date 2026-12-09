@@ -90,10 +90,14 @@ describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and
   // All three re-recorded on 08/12/2026 after OVERTAKE-AI OVT-3 (wp/ovt3-fights: the dive on the road, the smooth lateral
   // movement and their recalibration of classes.cellFactor), deliberate engine changes; and again on 08/12/2026 after
   // wp/strategy (RF-SIM-13: the strategist's stops at their cheapest laps within the tyre's life).
+  // All three re-recorded on 09/12/2026 on wp/inc-physics after INCIDENTS INC-1 and INC-2 (the crash physics and the
+  // parts damaged in the race: new engine state, deliberate). With race-physics.json crash.enabled false the engine
+  // hashes as the tree before INC-1 (checked against a976a085 with the same walk in Node: 6c782475…, 9bd69824…,
+  // 7d09cd89… - not the three recorded before this comment either: those were already stale on a976a085).
   const RECORDED = {
-    2024: "86536573a4d8ccc1993e8b62c220e8343497a380a433db44f83816b9b8c6c454",
-    2012: "13ae1aa33f04ab09fb2ec2c5a858cd32eac0278f995cb421495b0fd2f1dcc255",
-    2026: "78746af03a963d4865dbc888f47746024256068abc64cc3f9888888a576fd0e2",
+    2024: "2c7316c05ec645b1986c5c44dd5c047a03eb0721139df440ef2b07c114d62138",
+    2012: "888d2b9b75944aee221020b5474b29d845ec0a1a3f7dbd8cdc057b1bb6540f7d",
+    2026: "d32d395225048a6967fad43b1cda57c9f4861dfdea33d5e6dffae7801b3b37a2",
   };
   // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).
   [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {

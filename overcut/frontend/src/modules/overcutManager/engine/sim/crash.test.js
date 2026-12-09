@@ -207,7 +207,7 @@ describe("INC-1 off: the step race of before (crash.enabled false)", () => {
     try {
       const w = weekend({ seed: "inc1-off" });
       const state = fromQuickRace(w.make(), { race: w.race, circuit: undefined });
-      expect(state._sim.crash).toBeNull();
+      expect(state._sim.crash).toBeUndefined();
       for (let k = 0; k < 200; k += 1) stepOnce(state);
       snapshot(state).forEach((car) => {
         expect(car.motion).toBe(0);
