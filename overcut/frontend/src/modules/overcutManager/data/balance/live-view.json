@@ -146,5 +146,11 @@
     "restoreCamera": true,
     "$userToggle": "HUD-C2 (VIEW-17): la opción la enciende el jugador con un botón de la barra de reproducción («Mapa en avance rápido»); enabled es su estado al abrir la sesión. Con la opción y la velocidad ≥ mapAtSpeed la vista pasa al mapa; al bajar de mapAtSpeed vuelve a la vista y la cámara de antes (components/playback.js fastForwardStep), salvo que el jugador haya elegido otra vista mientras tanto (entonces manda la suya). Sin 3D no cambia nada (ya es el mapa o la cenital).",
     "userToggle": true
+  },
+  "session": {
+    "$comment": "Q-SIM (QUALI-DRIVERS.md §2; RF-WKD-02, RF-3D-03): cómo dibuja la vista de sesiones (components/sessionClock.js) el garaje respecto a la calle de boxes del motor. El coche en el garaje queda garageOffsetM a un lado de la calle, del lado de los garajes (circuit.pit.side), frente a su box del motor (pitLane.laneGeometry slotFrom..slotTo, el mismo sitio donde para en la vuelta de entrada) y el segundo coche del equipo garageBayM más adelante; al salir lo sacan al carril rápido en sessions.json garage.exit.rollOutSec y al volver lo meten en el mismo tiempo. Valores de antes en raceClock.js carAt (11,5 y 6,5 m), ahora en datos; diseño (behaviour), sin medida externa.",
+    "status": "behaviour",
+    "garageOffsetM": 11.5,
+    "garageBayM": 6.5
   }
 }

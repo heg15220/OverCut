@@ -298,6 +298,17 @@
         "$userToggle": { "type": "string" },
         "userToggle": { "type": "boolean" }
       }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "status", "garageOffsetM", "garageBayM"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "status": { "$ref": "#/definitions/status" },
+        "garageOffsetM": { "type": "number", "minimum": 0, "maximum": 40 },
+        "garageBayM": { "type": "number", "minimum": 0, "maximum": 20 }
+      }
     }
   }
 }

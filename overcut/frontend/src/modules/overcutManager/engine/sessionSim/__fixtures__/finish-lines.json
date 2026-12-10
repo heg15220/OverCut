@@ -1,0 +1,215 @@
+{
+ "$comment": "GENERADO por tools/assets/finish_line_audit.mjs --fixture (QUALI-DRIVERS.md Q-SIM b): la línea de meta auditada de cada circuito GLB (punto 0 de data/splines.json en metros glTF x, z) y el veredicto de la revisión con vista cenital. Si una spline regenerada mueve la meta más de lo que tolera engine/sessionSim/finishLine.test.js, hay que volver a auditarla.",
+ "lines": {
+  "monza-7": {
+   "x": -164.6,
+   "z": 120.4,
+   "pit": "mesh (revisada)",
+   "verdict": "en la recta de boxes"
+  },
+  "spa-francorchamps-4": {
+   "x": -282.3,
+   "z": -710.2,
+   "pit": "procedural",
+   "verdict": "en la recta de boxes"
+  },
+  "silverstone-7": {
+   "x": -8.4,
+   "z": 16,
+   "pit": "mesh",
+   "verdict": "movida (review.finishLine)"
+  },
+  "shanghai-1": {
+   "x": 11.3,
+   "z": 351.1,
+   "pit": "mesh (revisada)",
+   "verdict": "en la recta de boxes"
+  },
+  "hungaroring-3": {
+   "x": -259,
+   "z": 353.9,
+   "pit": "mesh (revisada)",
+   "verdict": "en la recta de boxes"
+  },
+  "interlagos-2": {
+   "x": -478.3,
+   "z": 231.5,
+   "pit": "mesh (revisada)",
+   "verdict": "en la recta de boxes"
+  },
+  "montreal-6": {
+   "x": 258.2,
+   "z": 781.2,
+   "pit": "mesh (revisada)",
+   "verdict": "en la recta de boxes"
+  },
+  "bahrain-1": {
+   "x": 374.2,
+   "z": 114.3,
+   "pit": "mesh (revisada)",
+   "verdict": "en la recta de boxes"
+  },
+  "monaco-6": {
+   "x": -355.6,
+   "z": 192.4,
+   "pit": "mesh (revisada)",
+   "verdict": "en la recta de boxes"
+  },
+  "suzuka-2": {
+   "x": 702.2,
+   "z": 36.5,
+   "pit": "mesh (revisada)",
+   "verdict": "en la recta de boxes"
+  },
+  "nurburgring-4": {
+   "x": -8.8,
+   "z": -552.6,
+   "pit": "mesh (revisada)",
+   "verdict": "en la recta de boxes"
+  },
+  "silverstone-8": {
+   "x": -43.8,
+   "z": -723.8,
+   "pit": "mesh",
+   "verdict": "en la recta de boxes"
+  },
+  "catalunya-4": {
+   "x": 257.6,
+   "z": -113.5,
+   "pit": "mesh",
+   "verdict": "en la recta de boxes"
+  },
+  "catalunya-6": {
+   "x": 286.1,
+   "z": -70.9,
+   "pit": "procedural",
+   "verdict": "en la recta de boxes"
+  },
+  "melbourne-1": {
+   "x": 10.8,
+   "z": 579.8,
+   "pit": "mesh (revisada)",
+   "verdict": "en la recta de boxes"
+  },
+  "austin-1": {
+   "x": -543,
+   "z": 780.4,
+   "pit": "mesh (revisada)",
+   "verdict": "en la recta de boxes"
+  },
+  "sepang-1": {
+   "x": -155,
+   "z": 32.4,
+   "pit": "mesh",
+   "verdict": "movida (review.finishLine)"
+  },
+  "yas-marina-1": {
+   "x": -22.7,
+   "z": 206.6,
+   "pit": "procedural",
+   "verdict": "en la recta de boxes"
+  },
+  "yas-marina-2": {
+   "x": -770.8,
+   "z": 206.2,
+   "pit": "procedural",
+   "verdict": "en la recta de boxes"
+  },
+  "marina-bay-1": {
+   "x": 702.8,
+   "z": -1.8,
+   "pit": "mesh",
+   "verdict": "en la recta de boxes"
+  },
+  "istanbul-1": {
+   "x": -43.8,
+   "z": 345.8,
+   "pit": "mesh (revisada)",
+   "verdict": "en la recta de boxes"
+  },
+  "yeongam-1": {
+   "x": 374.5,
+   "z": 506.3,
+   "pit": "mesh (revisada)",
+   "verdict": "en la recta de boxes"
+  },
+  "valencia-1": {
+   "x": -203.3,
+   "z": 41.8,
+   "pit": "procedural",
+   "verdict": "en la recta de boxes"
+  },
+  "spielberg-3": {
+   "x": -419.1,
+   "z": -262.8,
+   "pit": "mesh",
+   "verdict": "en la recta de boxes"
+  },
+  "hockenheimring-4": {
+   "x": -582.9,
+   "z": 424.8,
+   "pit": "mesh (revisada)",
+   "verdict": "en la recta de boxes"
+  },
+  "hockenheimring-2": {
+   "x": 815.7,
+   "z": -414.9,
+   "pit": "procedural",
+   "verdict": "en la recta de boxes"
+  },
+  "monza-6": {
+   "x": 419.6,
+   "z": 267.3,
+   "pit": "mesh",
+   "verdict": "en la recta de boxes"
+  },
+  "spa-francorchamps-2": {
+   "x": 94.5,
+   "z": -7.1,
+   "pit": "procedural",
+   "verdict": "movida (review.finishLine)"
+  },
+  "suzuka-1": {
+   "x": 502.8,
+   "z": 500.6,
+   "pit": "mesh",
+   "verdict": "en la recta de boxes"
+  },
+  "imola-3": {
+   "x": -140.7,
+   "z": -420.6,
+   "pit": "procedural",
+   "verdict": "en la recta de boxes"
+  },
+  "magny-cours-3": {
+   "x": -126.3,
+   "z": 105.8,
+   "pit": "procedural",
+   "verdict": "en la recta de boxes"
+  },
+  "jeddah-1": {
+   "x": -716.6,
+   "z": 363.3,
+   "pit": "procedural",
+   "verdict": "en la recta de boxes"
+  },
+  "indianapolis-2": {
+   "x": -0.2,
+   "z": 357,
+   "pit": "procedural",
+   "verdict": "en la recta de boxes"
+  },
+  "nurburgring-3": {
+   "x": 106,
+   "z": -124.9,
+   "pit": "mesh (revisada)",
+   "verdict": "en la recta de boxes"
+  },
+  "jerez-2": {
+   "x": -100,
+   "z": -118,
+   "pit": "procedural",
+   "verdict": "en la recta de boxes"
+  }
+ }
+}

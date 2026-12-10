@@ -186,6 +186,16 @@ amarillo. Lo revisado se anota en `assets.config.json`, en el campo `review` del
 "review": { "approved": true, "mirror": true, "startShiftM": -180, "startReviewed": true, "note": "…" }
 ```
 
+### Línea de meta (QUALI-DRIVERS Q-SIM, 10/12/2026)
+
+`node tools/assets/finish_line_audit.mjs [--geo <f1-circuits.geojson>] [--md f] [--fixture f]` mide en cada circuito
+(35 splines y los procedurales) dónde está la meta frente a la calle de boxes, la parrilla y T1; `--fixture` reescribe
+`engine/sessionSim/__fixtures__/finish-lines.json`, el ancla de `finishLine.test.js`. Una meta en otra recta se mueve con
+`review.startNear` (punto glTF de la nueva) y `review.finishLine` (la nota), se rehace `circuits --only <id>` y
+`python tools/assets/splice_splines.py <id>...` reescribe solo esas splines en `data/splines.json`; después kerbs
+(`blender/extract_kerbs.py`), `road_profile.mjs --only`, `camera_zones.mjs --only --force` y `crowd --only`.
+`node tools/assets/session_trace.mjs` traza una Q1 como la dibuja la vista (velocidad, saltos, ritmo estable).
+
 ### Guía manual, escala y calle procedural (2026-12-07; RF-3D-03, RF-3D-05, criterio 7.2)
 
 Cuando la extracción automática no saca la vuelta del GP (asfalto troceado, óvalo o circuito de club pegados, trazado

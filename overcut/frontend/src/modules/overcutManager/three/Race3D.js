@@ -869,6 +869,13 @@ function step(state, props, dt) {
       entry.turn = yawRate;
     } else if (!entry.last) entry.yaw = pose.heading;
     entry.last = { x, z };
+    // Development only (QUALI-DRIVERS Q-SIM): where the focused car is drawn, frame by frame, for browser checks of its
+    // speed (window.__ocDrawTrace: [{tau, x, z, inPit, garage}], the last 3600 frames).
+    if (process.env.NODE_ENV !== "production" && typeof window !== "undefined" && car.id === props.focusId && !replayed) {
+      const trace = (window.__ocDrawTrace = window.__ocDrawTrace || []);
+      trace.push({ tau, wall: state.wallSec, x, z, inPit: Boolean(pose.inPit), garage: Boolean(pose.garage) });
+      if (trace.length > 3600) trace.splice(0, trace.length - 3600);
+    }
     // RF-3D-03 / RF-3D-05: on the road, the asphalt under the car where it is drawn (three/assets/roadHeight.js
     // carOnRoad): its distance from the centreline read off the engine's own centreline, the measured cross profile
     // there (or the centreline's height without one) and the pitch and roll that put its four wheels on it.
