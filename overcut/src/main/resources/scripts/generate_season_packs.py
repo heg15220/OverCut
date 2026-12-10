@@ -49,6 +49,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import driver_attributes  # noqa: E402  RF-STF-02 / RF-STF-03
+import driver_model  # noqa: E402  DRV-ML: media, nivel y extracción (RF-STF-02, RF-STF-03, RF-SIM-02)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
@@ -56,11 +57,13 @@ SEASONS_DIR = os.path.join(REPO, "overcut", "frontend", "src", "modules", "overc
 CURATED_DIR = os.path.join(SEASONS_DIR, "curated")
 
 SCHEMA_VERSION = 2
-PACK_VERSION = "2.1.0"
+PACK_VERSION = "2.2.0"
 F1DB_VERSION = "v2026.20.0"
 RATINGS_METHOD = "v1-qualifying-gap"
 # RF-STF-02 / RF-STF-03: the twelve driver attributes (driver_attributes.py, data/balance/driver-attributes.json).
 SKILLS_METHOD = "v1-f1db-attributes"
+# DRV-ML (docs/manager/QUALI-DRIVERS.md): the trained driver model (driver_model.py, data/balance/driver-model.json).
+MODEL_METHOD = driver_model.METHOD
 
 # reason_retired values (f1db spelling) grouped for reliability.
 ACCIDENT_REASONS = {
@@ -277,7 +280,7 @@ def pit_stops(con, race_id):
     return {"median": int(median) if float(median).is_integer() else median, "cars": len(stops)}
 
 
-def build_pack(con, year, regs_cur, events_cur, assets_cur, skills=None):
+def build_pack(con, year, regs_cur, events_cur, assets_cur, skills=None, model=None):
     if str(year) not in regs_cur:
         fail(f"{year}: no curated regulations in curated/regulations.json")
     cur = regs_cur[str(year)]
@@ -601,6 +604,9 @@ def build_pack(con, year, regs_cur, events_cur, assets_cur, skills=None):
             "teammateIndex": round(max(40.0, min(99.0, 75 - 20 * gap)), 1) if gap is not None else None,
             # RF-STF-02 / RF-STF-03: derived from f1db by driver_attributes.py (null: never started a race).
             "skills": ((skills or {}).get(year, {}).get(d["id"]) or {}).get("skills"),
+            # DRV-ML: media, driving level, extraction over the car and the Breakdown components (driver_model.py;
+            # null: never started a race).
+            "model": (model or {}).get(year, {}).get(d["id"]),
         })
 
     # ---------------------------------------------------------------- regulations
@@ -693,7 +699,8 @@ def build_pack(con, year, regs_cur, events_cur, assets_cur, skills=None):
         "sprintResults": sprint_results,
         "standings": standings,
         "standingsAdjustments": adjustments,
-        "ratings": {"method": RATINGS_METHOD, "skillsMethod": SKILLS_METHOD, "teams": team_ratings, "drivers": driver_ratings},
+        "ratings": {"method": RATINGS_METHOD, "skillsMethod": SKILLS_METHOD, "modelMethod": MODEL_METHOD, "teams": team_ratings,
+                    "drivers": driver_ratings},
         "events": events,
     }
 
@@ -714,8 +721,9 @@ def main():
     if not years:
         parser.error("give --years or --all")
     skills = driver_attributes.derive(con, years)
+    model = driver_model.derive(con, years)
     for year in years:
-        pack = build_pack(con, year, regs_cur, events_cur, assets_cur, skills)
+        pack = build_pack(con, year, regs_cur, events_cur, assets_cur, skills, model)
         path = os.path.join(args.out, f"{year}.json")
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(pack, fh, ensure_ascii=False, indent=1)

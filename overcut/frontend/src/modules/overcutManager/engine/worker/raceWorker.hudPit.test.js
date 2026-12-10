@@ -96,10 +96,12 @@ describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and
   // 7d09cd89… - not the three recorded before this comment either: those were already stale on a976a085).
   // All three re-recorded on 10/12/2026 after merging INC-1/INC-2 with INC-3/INC-4 (afd5bc78) and the step mode's
   // failure symptom (INCIDENTS §4.4: a progressive failure limps with smoke before it stops; deliberate).
+  // 2012 and 2026 re-recorded on 10/12/2026 on wp/drv-ml (DRV-ML): on the real packs the drivers rate by the trained
+  // model's media and its extraction enters the pace (drivers/model.js; deliberate). 2024 (kit context, no model) is unchanged.
   const RECORDED = {
     2024: "820782fc02df4e9b615db01440d85542430c62bb9e39f989c530354035efa0df",
-    2012: "d5c79b060dbfddc878d98beb31f2e93f8bee25204b9f8065461ba165cd134e3a",
-    2026: "12a53e8b1a49979528bbc322c6151df4a35a9cf85ae6f18d5dd266fc75edfbca",
+    2012: "4567eedcd9e8ca792f42c6d7f01462ee53b3b2fe7e51caecf22c3e81f8c629a2",
+    2026: "562aa6eed9c9aaf53a9c3c9f38821a776eb08c0cb517a878fe3ae05f031cf092",
   };
   // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).
   [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {

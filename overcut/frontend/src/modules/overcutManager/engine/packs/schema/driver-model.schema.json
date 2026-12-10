@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "RNF-07: esquema de data/balance/driver-model.json (DRV-ML, docs/manager/QUALI-DRIVERS.md: modelo de pilotos entrenado sobre f1db por driver_model.py, escala de la media y del nivel, curva de fuerza del coche y entrada en el ritmo; RF-STF-02, RF-STF-03, RF-SIM-02). Lo comprueba engine/drivers/model.test.js.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$comment", "version", "training", "media", "pace", "tiers", "carStrength", "engine"],
+  "definitions": {
+    "text": {"type": "string", "minLength": 1},
+    "positive": {"type": "number", "exclusiveMinimum": 0},
+    "share": {"type": "number", "minimum": 0, "maximum": 1},
+    "grid": {"type": "array", "minItems": 1, "items": {"type": "number", "exclusiveMinimum": 0}},
+    "scale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["centre", "perSd", "min", "max"],
+      "properties": {
+        "$comment": {"$ref": "#/definitions/text"},
+        "centre": {"type": "number", "minimum": 0, "maximum": 100},
+        "perSd": {"$ref": "#/definitions/positive"},
+        "min": {"type": "number", "minimum": 0, "maximum": 100},
+        "max": {"type": "number", "minimum": 0, "maximum": 100},
+        "poolYears": {"type": "integer", "minimum": 0},
+        "minStarts": {"type": "integer", "minimum": 0}
+      }
+    }
+  },
+  "properties": {
+    "$comment": {"$ref": "#/definitions/text"},
+    "version": {"type": "integer", "minimum": 1},
+    "training": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "years", "excludeGrandPrix", "excludeGrandPrixUntil", "folds", "irlsIterations", "huberK", "maxYearGap", "raceFuelWeight", "maxPairGapPct", "quali", "race", "dnf", "stack", "forwardYears", "carMaxGapPct"],
+      "properties": {
+        "$comment": {"$ref": "#/definitions/text"},
+        "years": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1950}},
+        "excludeGrandPrix": {"type": "array", "items": {"type": "string"}},
+        "excludeGrandPrixUntil": {"type": "integer"},
+        "folds": {"type": "integer", "minimum": 2},
+        "irlsIterations": {"type": "integer", "minimum": 1},
+        "huberK": {"$ref": "#/definitions/positive"},
+        "maxYearGap": {"type": "integer", "minimum": 1},
+        "raceFuelWeight": {"$ref": "#/definitions/share"},
+        "maxPairGapPct": {"$ref": "#/definitions/positive"},
+        "quali": {"type": "object", "additionalProperties": false, "required": ["s0", "rw"], "properties": {"s0": {"$ref": "#/definitions/grid"}, "rw": {"$ref": "#/definitions/grid"}}},
+        "race": {"type": "object", "additionalProperties": false, "required": ["s0", "rw"], "properties": {"s0": {"$ref": "#/definitions/grid"}, "rw": {"$ref": "#/definitions/grid"}}},
+        "dnf": {"type": "object", "additionalProperties": false, "required": ["priorStarts"], "properties": {"priorStarts": {"$ref": "#/definitions/positive"}}},
+        "stack": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["l2", "features"],
+          "properties": {"l2": {"type": "number", "minimum": 0}, "features": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["quali", "race", "dnf"]}}}
+        },
+        "forwardYears": {"type": "array", "items": {"type": "integer"}},
+        "carMaxGapPct": {"$ref": "#/definitions/positive"}
+      }
+    },
+    "media": {"$ref": "#/definitions/scale"},
+    "pace": {"$ref": "#/definitions/scale"},
+    "tiers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "object", "additionalProperties": false, "required": ["id", "from"], "properties": {"id": {"enum": ["elite", "top", "solid", "average", "weak"]}, "from": {"type": "number", "minimum": 0, "maximum": 100}}}
+    },
+    "carStrength": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "kneePct", "blendPct", "topShare", "minScalePct", "defaultScalePct"],
+      "properties": {
+        "$comment": {"$ref": "#/definitions/text"},
+        "kneePct": {"$ref": "#/definitions/positive"},
+        "blendPct": {"type": "number", "minimum": 0},
+        "topShare": {"$ref": "#/definitions/share"},
+        "minScalePct": {"$ref": "#/definitions/positive"},
+        "defaultScalePct": {"$ref": "#/definitions/positive"}
+      }
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "ratingShare", "extractionShare", "pctPerPacePoint", "maxExtractionPct"],
+      "properties": {
+        "$comment": {"$ref": "#/definitions/text"},
+        "ratingShare": {"$ref": "#/definitions/share"},
+        "extractionShare": {"type": "number", "minimum": 0, "maximum": 2},
+        "pctPerPacePoint": {"$ref": "#/definitions/positive"},
+        "maxExtractionPct": {"$ref": "#/definitions/positive"}
+      }
+    }
+  }
+}

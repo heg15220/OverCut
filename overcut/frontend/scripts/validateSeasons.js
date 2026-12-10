@@ -10,7 +10,7 @@
  *   node scripts/validateSeasons.js --set anchors.guidance.strength=0.5 --out <dir>
  *                                                   try a balance value without editing data
  *                                                   (anchors = historical-anchors.json,
- *                                                   packWorld = pack-world.json)
+ *                                                   packWorld = pack-world.json, driverModel = driver-model.json)
  *   node scripts/validateSeasons.js --bootstrap     also the bootstrap seasons without a pack
  *   node scripts/validateSeasons.js --compare <report.json>  add "before" columns from an earlier report
  *   node scripts/validateSeasons.js --no-validate   play packs even if they fail the schema (calibration only)
@@ -29,7 +29,7 @@ const FRONTEND = path.resolve(__dirname, "..");
 const MODULES = path.join(FRONTEND, "src", "modules");
 const MANAGER = path.join(MODULES, "overcutManager");
 const SEASONS = path.join(MANAGER, "data", "seasons");
-const BALANCE = { anchors: "historical-anchors.json", packWorld: "pack-world.json", development: "development.json", raceEras: "race-eras.json" };
+const BALANCE = { anchors: "historical-anchors.json", packWorld: "pack-world.json", development: "development.json", raceEras: "race-eras.json", driverModel: "driver-model.json" };
 
 const register = () => {
   // eslint-disable-next-line global-require, import/no-extraneous-dependencies

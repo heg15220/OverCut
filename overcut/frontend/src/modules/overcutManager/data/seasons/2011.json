@@ -1,7 +1,7 @@
 {
  "schemaVersion": 2,
  "year": 2011,
- "packVersion": "2.1.0",
+ "packVersion": "2.2.0",
  "sources": [
   {
    "name": "f1db",
@@ -11098,6 +11098,7 @@
  "ratings": {
   "method": "v1-qualifying-gap",
   "skillsMethod": "v1-f1db-attributes",
+  "modelMethod": "v1-team-mate-effects",
   "teams": [
    {
     "teamId": "ferrari",
@@ -11259,6 +11260,35 @@
      "aggression": 61.0,
      "potential": 69.9,
      "commercialValue": 55.3
+    },
+    "model": {
+     "media": 69.8,
+     "pace": 71.7,
+     "tier": "average",
+     "extractionPct": 0.07,
+     "extractionSdPct": 0.27,
+     "extractionSec": 0.063,
+     "racecraft": -0.46,
+     "racecraftSd": 0.61,
+     "driverDnfPer10": -0.031,
+     "carGapPct": 2.169,
+     "carStrength": 0.644,
+     "vsTeammatePct": -0.106,
+     "duels": {
+      "quali": {
+       "won": 11,
+       "lost": 8
+      },
+      "race": {
+       "won": 10,
+       "lost": 7
+      }
+     },
+     "consistency": 0.678,
+     "finishRate": 0.895,
+     "residual": 0.149,
+     "breakdownIndex": 55.7,
+     "starts": 19
     }
    },
    {
@@ -11287,6 +11317,35 @@
      "aggression": 53.0,
      "potential": 63.6,
      "commercialValue": 51.4
+    },
+    "model": {
+     "media": 62.0,
+     "pace": 62.1,
+     "tier": "weak",
+     "extractionPct": -0.334,
+     "extractionSdPct": 0.252,
+     "extractionSec": -0.301,
+     "racecraft": -1.03,
+     "racecraftSd": 0.65,
+     "driverDnfPer10": -0.145,
+     "carGapPct": 1.81,
+     "carStrength": 0.693,
+     "vsTeammatePct": 0.158,
+     "duels": {
+      "quali": {
+       "won": 3,
+       "lost": 5
+      },
+      "race": {
+       "won": 3,
+       "lost": 5
+      }
+     },
+     "consistency": 0.354,
+     "finishRate": 1.0,
+     "residual": -0.268,
+     "breakdownIndex": 33.9,
+     "starts": 8
     }
    },
    {
@@ -11315,6 +11374,35 @@
      "aggression": 58.9,
      "potential": 67.4,
      "commercialValue": 50.0
+    },
+    "model": {
+     "media": 68.2,
+     "pace": 65.4,
+     "tier": "average",
+     "extractionPct": -0.195,
+     "extractionSdPct": 0.286,
+     "extractionSec": -0.176,
+     "racecraft": 0.36,
+     "racecraftSd": 0.7,
+     "driverDnfPer10": -0.183,
+     "carGapPct": 6.261,
+     "carStrength": 0.281,
+     "vsTeammatePct": -0.128,
+     "duels": {
+      "quali": {
+       "won": 4,
+       "lost": 5
+      },
+      "race": {
+       "won": 4,
+       "lost": 2
+      }
+     },
+     "consistency": 0.826,
+     "finishRate": 0.727,
+     "residual": 0.104,
+     "breakdownIndex": 51.9,
+     "starts": 11
     }
    },
    {
@@ -11343,6 +11431,35 @@
      "aggression": 55.9,
      "potential": 71.2,
      "commercialValue": 70.6
+    },
+    "model": {
+     "media": 74.6,
+     "pace": 75.8,
+     "tier": "solid",
+     "extractionPct": 0.246,
+     "extractionSdPct": 0.288,
+     "extractionSec": 0.221,
+     "racecraft": 0.22,
+     "racecraftSd": 0.6,
+     "driverDnfPer10": -0.031,
+     "carGapPct": 1.096,
+     "carStrength": 0.691,
+     "vsTeammatePct": -0.347,
+     "duels": {
+      "quali": {
+       "won": 4,
+       "lost": 15
+      },
+      "race": {
+       "won": 3,
+       "lost": 14
+      }
+     },
+     "consistency": 0.706,
+     "finishRate": 0.842,
+     "residual": -0.182,
+     "breakdownIndex": 21.2,
+     "starts": 19
     }
    },
    {
@@ -11371,6 +11488,35 @@
      "aggression": 63.2,
      "potential": 73.9,
      "commercialValue": 76.4
+    },
+    "model": {
+     "media": 86.2,
+     "pace": 84.1,
+     "tier": "top",
+     "extractionPct": 0.596,
+     "extractionSdPct": 0.288,
+     "extractionSec": 0.537,
+     "racecraft": 2.36,
+     "racecraftSd": 0.6,
+     "driverDnfPer10": -0.031,
+     "carGapPct": 1.096,
+     "carStrength": 0.691,
+     "vsTeammatePct": 0.347,
+     "duels": {
+      "quali": {
+       "won": 15,
+       "lost": 4
+      },
+      "race": {
+       "won": 14,
+       "lost": 3
+      }
+     },
+     "consistency": 0.787,
+     "finishRate": 0.947,
+     "residual": 0.181,
+     "breakdownIndex": 85.7,
+     "starts": 19
     }
    },
    {
@@ -11399,6 +11545,35 @@
      "aggression": 61.1,
      "potential": 68.0,
      "commercialValue": 59.6
+    },
+    "model": {
+     "media": 71.9,
+     "pace": 73.4,
+     "tier": "average",
+     "extractionPct": 0.144,
+     "extractionSdPct": 0.267,
+     "extractionSec": 0.13,
+     "racecraft": -0.15,
+     "racecraftSd": 0.61,
+     "driverDnfPer10": -0.031,
+     "carGapPct": 4.931,
+     "carStrength": 0.368,
+     "vsTeammatePct": 0.461,
+     "duels": {
+      "quali": {
+       "won": 17,
+       "lost": 2
+      },
+      "race": {
+       "won": 9,
+       "lost": 4
+      }
+     },
+     "consistency": 0.758,
+     "finishRate": 0.737,
+     "residual": 0.055,
+     "breakdownIndex": 71.8,
+     "starts": 19
     }
    },
    {
@@ -11427,6 +11602,35 @@
      "aggression": 59.6,
      "potential": 56.4,
      "commercialValue": 52.9
+    },
+    "model": {
+     "media": 58.2,
+     "pace": 59.4,
+     "tier": "weak",
+     "extractionPct": -0.448,
+     "extractionSdPct": 0.466,
+     "extractionSec": -0.404,
+     "racecraft": -1.54,
+     "racecraftSd": 1.1,
+     "driverDnfPer10": 0.197,
+     "carGapPct": 2.297,
+     "carStrength": 0.628,
+     "vsTeammatePct": -0.231,
+     "duels": {
+      "quali": {
+       "won": 6,
+       "lost": 13
+      },
+      "race": {
+       "won": 7,
+       "lost": 7
+      }
+     },
+     "consistency": 0.597,
+     "finishRate": 0.842,
+     "residual": 0.058,
+     "breakdownIndex": 44.1,
+     "starts": 19
     }
    },
    {
@@ -11455,6 +11659,35 @@
      "aggression": 55.6,
      "potential": 53.8,
      "commercialValue": 64.6
+    },
+    "model": {
+     "media": 64.8,
+     "pace": 65.8,
+     "tier": "average",
+     "extractionPct": -0.179,
+     "extractionSdPct": 0.288,
+     "extractionSec": -0.161,
+     "racecraft": -0.98,
+     "racecraftSd": 0.7,
+     "driverDnfPer10": -0.25,
+     "carGapPct": 4.931,
+     "carStrength": 0.368,
+     "vsTeammatePct": -0.439,
+     "duels": {
+      "quali": {
+       "won": 2,
+       "lost": 16
+      },
+      "race": {
+       "won": 4,
+       "lost": 8
+      }
+     },
+     "consistency": 0.709,
+     "finishRate": 0.778,
+     "residual": -0.116,
+     "breakdownIndex": 29.1,
+     "starts": 18
     }
    },
    {
@@ -11483,6 +11716,35 @@
      "aggression": 60.2,
      "potential": 59.2,
      "commercialValue": 72.4
+    },
+    "model": {
+     "media": 76.7,
+     "pace": 74.0,
+     "tier": "solid",
+     "extractionPct": 0.169,
+     "extractionSdPct": 0.264,
+     "extractionSec": 0.153,
+     "racecraft": 1.26,
+     "racecraftSd": 0.55,
+     "driverDnfPer10": -0.258,
+     "carGapPct": 0.736,
+     "carStrength": 0.78,
+     "vsTeammatePct": -0.287,
+     "duels": {
+      "quali": {
+       "won": 5,
+       "lost": 14
+      },
+      "race": {
+       "won": 9,
+       "lost": 7
+      }
+     },
+     "consistency": 0.777,
+     "finishRate": 0.895,
+     "residual": 0.173,
+     "breakdownIndex": 54.8,
+     "starts": 19
     }
    },
    {
@@ -11511,6 +11773,35 @@
      "aggression": 57.4,
      "potential": 51.0,
      "commercialValue": 50.8
+    },
+    "model": {
+     "media": 61.5,
+     "pace": 60.7,
+     "tier": "weak",
+     "extractionPct": -0.391,
+     "extractionSdPct": 0.336,
+     "extractionSec": -0.352,
+     "racecraft": -0.95,
+     "racecraftSd": 0.88,
+     "driverDnfPer10": -0.258,
+     "carGapPct": 5.911,
+     "carStrength": 0.302,
+     "vsTeammatePct": -0.334,
+     "duels": {
+      "quali": {
+       "won": 5,
+       "lost": 14
+      },
+      "race": {
+       "won": 5,
+       "lost": 7
+      }
+     },
+     "consistency": 0.705,
+     "finishRate": 0.842,
+     "residual": 0.026,
+     "breakdownIndex": 36.3,
+     "starts": 19
     }
    },
    {
@@ -11539,6 +11830,35 @@
      "aggression": 64.9,
      "potential": 70.8,
      "commercialValue": 52.5
+    },
+    "model": {
+     "media": 70.9,
+     "pace": 69.6,
+     "tier": "average",
+     "extractionPct": -0.017,
+     "extractionSdPct": 0.26,
+     "extractionSec": -0.016,
+     "racecraft": 0.38,
+     "racecraftSd": 0.62,
+     "driverDnfPer10": -0.031,
+     "carGapPct": 2.63,
+     "carStrength": 0.587,
+     "vsTeammatePct": 0.087,
+     "duels": {
+      "quali": {
+       "won": 8,
+       "lost": 10
+      },
+      "race": {
+       "won": 8,
+       "lost": 5
+      }
+     },
+     "consistency": 0.657,
+     "finishRate": 0.789,
+     "residual": 0.083,
+     "breakdownIndex": 68.8,
+     "starts": 19
     }
    },
    {
@@ -11567,6 +11887,35 @@
      "aggression": 60.2,
      "potential": 60.0,
      "commercialValue": 50.0
+    },
+    "model": {
+     "media": 56.2,
+     "pace": 55.1,
+     "tier": "weak",
+     "extractionPct": -0.629,
+     "extractionSdPct": 0.405,
+     "extractionSec": -0.566,
+     "racecraft": -1.34,
+     "racecraftSd": 1.11,
+     "driverDnfPer10": -0.023,
+     "carGapPct": 4.931,
+     "carStrength": 0.368,
+     "vsTeammatePct": -0.857,
+     "duels": {
+      "quali": {
+       "won": 0,
+       "lost": 1
+      },
+      "race": {
+       "won": 0,
+       "lost": 1
+      }
+     },
+     "consistency": 0.508,
+     "finishRate": 1.0,
+     "residual": -0.321,
+     "breakdownIndex": 10.2,
+     "starts": 1
     }
    },
    {
@@ -11595,6 +11944,35 @@
      "aggression": 60.8,
      "potential": 69.4,
      "commercialValue": 73.2
+    },
+    "model": {
+     "media": 80.8,
+     "pace": 80.2,
+     "tier": "top",
+     "extractionPct": 0.428,
+     "extractionSdPct": 0.264,
+     "extractionSec": 0.386,
+     "racecraft": 1.51,
+     "racecraftSd": 0.56,
+     "driverDnfPer10": 0.197,
+     "carGapPct": 0.736,
+     "carStrength": 0.78,
+     "vsTeammatePct": 0.287,
+     "duels": {
+      "quali": {
+       "won": 14,
+       "lost": 5
+      },
+      "race": {
+       "won": 7,
+       "lost": 9
+      }
+     },
+     "consistency": 0.731,
+     "finishRate": 0.842,
+     "residual": 0.144,
+     "breakdownIndex": 72.8,
+     "starts": 19
     }
    },
    {
@@ -11623,6 +12001,35 @@
      "aggression": 62.1,
      "potential": 53.0,
      "commercialValue": 69.2
+    },
+    "model": {
+     "media": 64.7,
+     "pace": 65.4,
+     "tier": "average",
+     "extractionPct": -0.193,
+     "extractionSdPct": 0.33,
+     "extractionSec": -0.174,
+     "racecraft": -0.79,
+     "racecraftSd": 0.69,
+     "driverDnfPer10": -0.031,
+     "carGapPct": 0.0,
+     "carStrength": 1,
+     "vsTeammatePct": -0.465,
+     "duels": {
+      "quali": {
+       "won": 3,
+       "lost": 16
+      },
+      "race": {
+       "won": 2,
+       "lost": 16
+      }
+     },
+     "consistency": 0.656,
+     "finishRate": 0.947,
+     "residual": -0.272,
+     "breakdownIndex": 19.5,
+     "starts": 19
     }
    },
    {
@@ -11651,6 +12058,35 @@
      "aggression": 65.0,
      "potential": 53.9,
      "commercialValue": 83.1
+    },
+    "model": {
+     "media": 75.6,
+     "pace": 74.3,
+     "tier": "solid",
+     "extractionPct": 0.183,
+     "extractionSdPct": 0.345,
+     "extractionSec": 0.165,
+     "racecraft": 1.17,
+     "racecraftSd": 0.74,
+     "driverDnfPer10": 0.424,
+     "carGapPct": 1.828,
+     "carStrength": 0.69,
+     "vsTeammatePct": -0.406,
+     "duels": {
+      "quali": {
+       "won": 3,
+       "lost": 14
+      },
+      "race": {
+       "won": 7,
+       "lost": 9
+      }
+     },
+     "consistency": 0.551,
+     "finishRate": 0.737,
+     "residual": 0.145,
+     "breakdownIndex": 44.7,
+     "starts": 19
     }
    },
    {
@@ -11679,6 +12115,35 @@
      "aggression": 57.9,
      "potential": 46.1,
      "commercialValue": 51.5
+    },
+    "model": {
+     "media": 54.5,
+     "pace": 53.1,
+     "tier": "weak",
+     "extractionPct": -0.71,
+     "extractionSdPct": 0.305,
+     "extractionSec": -0.64,
+     "racecraft": -1.55,
+     "racecraftSd": 0.83,
+     "driverDnfPer10": -0.145,
+     "carGapPct": 6.261,
+     "carStrength": 0.281,
+     "vsTeammatePct": -0.584,
+     "duels": {
+      "quali": {
+       "won": 0,
+       "lost": 8
+      },
+      "race": {
+       "won": 2,
+       "lost": 4
+      }
+     },
+     "consistency": 0.671,
+     "finishRate": 0.875,
+     "residual": -0.014,
+     "breakdownIndex": 35.5,
+     "starts": 8
     }
    },
    {
@@ -11707,6 +12172,35 @@
      "aggression": 67.8,
      "potential": 52.3,
      "commercialValue": 63.2
+    },
+    "model": {
+     "media": 60.3,
+     "pace": 54.0,
+     "tier": "weak",
+     "extractionPct": -0.672,
+     "extractionSdPct": 0.286,
+     "extractionSec": -0.606,
+     "racecraft": 0.55,
+     "racecraftSd": 0.78,
+     "driverDnfPer10": 0.373,
+     "carGapPct": 1.81,
+     "carStrength": 0.693,
+     "vsTeammatePct": -0.553,
+     "duels": {
+      "quali": {
+       "won": 3,
+       "lost": 7
+      },
+      "race": {
+       "won": 6,
+       "lost": 4
+      }
+     },
+     "consistency": 0.674,
+     "finishRate": 0.727,
+     "residual": 0.1,
+     "breakdownIndex": 52.9,
+     "starts": 11
     }
    },
    {
@@ -11735,6 +12229,35 @@
      "aggression": 61.6,
      "potential": 70.2,
      "commercialValue": 58.9
+    },
+    "model": {
+     "media": 82.8,
+     "pace": 83.0,
+     "tier": "top",
+     "extractionPct": 0.548,
+     "extractionSdPct": 0.342,
+     "extractionSec": 0.494,
+     "racecraft": 1.54,
+     "racecraftSd": 0.7,
+     "driverDnfPer10": 0.197,
+     "carGapPct": 1.828,
+     "carStrength": 0.69,
+     "vsTeammatePct": 0.406,
+     "duels": {
+      "quali": {
+       "won": 14,
+       "lost": 3
+      },
+      "race": {
+       "won": 9,
+       "lost": 7
+      }
+     },
+     "consistency": 0.728,
+     "finishRate": 0.895,
+     "residual": 0.184,
+     "breakdownIndex": 74.4,
+     "starts": 19
     }
    },
    {
@@ -11763,6 +12286,35 @@
      "aggression": 55.1,
      "potential": 73.4,
      "commercialValue": 50.8
+    },
+    "model": {
+     "media": 70.6,
+     "pace": 73.5,
+     "tier": "average",
+     "extractionPct": 0.149,
+     "extractionSdPct": 0.283,
+     "extractionSec": 0.134,
+     "racecraft": -0.51,
+     "racecraftSd": 0.63,
+     "driverDnfPer10": 0.197,
+     "carGapPct": 2.862,
+     "carStrength": 0.56,
+     "vsTeammatePct": 0.159,
+     "duels": {
+      "quali": {
+       "won": 7,
+       "lost": 11
+      },
+      "race": {
+       "won": 5,
+       "lost": 9
+      }
+     },
+     "consistency": 0.682,
+     "finishRate": 0.684,
+     "residual": -0.049,
+     "breakdownIndex": 56.6,
+     "starts": 19
     }
    },
    {
@@ -11791,6 +12343,35 @@
      "aggression": 55.2,
      "potential": 58.5,
      "commercialValue": 50.8
+    },
+    "model": {
+     "media": 67.5,
+     "pace": 68.8,
+     "tier": "average",
+     "extractionPct": -0.052,
+     "extractionSdPct": 0.278,
+     "extractionSec": -0.047,
+     "racecraft": -0.74,
+     "racecraftSd": 0.65,
+     "driverDnfPer10": -0.258,
+     "carGapPct": 2.169,
+     "carStrength": 0.644,
+     "vsTeammatePct": 0.106,
+     "duels": {
+      "quali": {
+       "won": 8,
+       "lost": 11
+      },
+      "race": {
+       "won": 7,
+       "lost": 10
+      }
+     },
+     "consistency": 0.662,
+     "finishRate": 0.947,
+     "residual": 0.06,
+     "breakdownIndex": 56.4,
+     "starts": 19
     }
    },
    {
@@ -11819,6 +12400,35 @@
      "aggression": 57.9,
      "potential": 71.6,
      "commercialValue": 55.9
+    },
+    "model": {
+     "media": 64.8,
+     "pace": 64.5,
+     "tier": "average",
+     "extractionPct": -0.232,
+     "extractionSdPct": 0.326,
+     "extractionSec": -0.209,
+     "racecraft": -0.55,
+     "racecraftSd": 0.86,
+     "driverDnfPer10": -0.023,
+     "carGapPct": 2.63,
+     "carStrength": 0.587,
+     "vsTeammatePct": -0.4,
+     "duels": {
+      "quali": {
+       "won": 0,
+       "lost": 1
+      },
+      "race": {
+       "won": 0,
+       "lost": 1
+      }
+     },
+     "consistency": 0.508,
+     "finishRate": 1.0,
+     "residual": -0.339,
+     "breakdownIndex": 9.8,
+     "starts": 1
     }
    },
    {
@@ -11847,6 +12457,35 @@
      "aggression": 58.7,
      "potential": 60.3,
      "commercialValue": 73.3
+    },
+    "model": {
+     "media": 74.2,
+     "pace": 74.6,
+     "tier": "solid",
+     "extractionPct": 0.195,
+     "extractionSdPct": 0.29,
+     "extractionSec": 0.175,
+     "racecraft": 0.25,
+     "racecraftSd": 0.66,
+     "driverDnfPer10": -0.258,
+     "carGapPct": 2.862,
+     "carStrength": 0.56,
+     "vsTeammatePct": -0.159,
+     "duels": {
+      "quali": {
+       "won": 11,
+       "lost": 7
+      },
+      "race": {
+       "won": 9,
+       "lost": 5
+      }
+     },
+     "consistency": 0.711,
+     "finishRate": 0.842,
+     "residual": 0.032,
+     "breakdownIndex": 47.7,
+     "starts": 19
     }
    },
    {
@@ -11875,6 +12514,35 @@
      "aggression": 56.1,
      "potential": 68.9,
      "commercialValue": 74.5
+    },
+    "model": {
+     "media": 75.6,
+     "pace": 74.5,
+     "tier": "solid",
+     "extractionPct": 0.191,
+     "extractionSdPct": 0.33,
+     "extractionSec": 0.172,
+     "racecraft": 0.77,
+     "racecraftSd": 0.68,
+     "driverDnfPer10": -0.258,
+     "carGapPct": 0.0,
+     "carStrength": 1,
+     "vsTeammatePct": 0.465,
+     "duels": {
+      "quali": {
+       "won": 16,
+       "lost": 3
+      },
+      "race": {
+       "won": 16,
+       "lost": 2
+      }
+     },
+     "consistency": 0.873,
+     "finishRate": 0.947,
+     "residual": 0.057,
+     "breakdownIndex": 79.4,
+     "starts": 19
     }
    },
    {
@@ -11903,6 +12571,35 @@
      "aggression": 66.6,
      "potential": 64.0,
      "commercialValue": 53.5
+    },
+    "model": {
+     "media": 61.7,
+     "pace": 64.0,
+     "tier": "weak",
+     "extractionPct": -0.252,
+     "extractionSdPct": 0.466,
+     "extractionSec": -0.227,
+     "racecraft": -1.4,
+     "racecraftSd": 1.08,
+     "driverDnfPer10": 0.197,
+     "carGapPct": 2.297,
+     "carStrength": 0.628,
+     "vsTeammatePct": 0.231,
+     "duels": {
+      "quali": {
+       "won": 13,
+       "lost": 6
+      },
+      "race": {
+       "won": 7,
+       "lost": 7
+      }
+     },
+     "consistency": 0.713,
+     "finishRate": 0.737,
+     "residual": 0.083,
+     "breakdownIndex": 68.0,
+     "starts": 19
     }
    },
    {
@@ -11931,6 +12628,35 @@
      "aggression": 54.4,
      "potential": 65.0,
      "commercialValue": 50.7
+    },
+    "model": {
+     "media": 70.5,
+     "pace": 69.4,
+     "tier": "average",
+     "extractionPct": -0.025,
+     "extractionSdPct": 0.277,
+     "extractionSec": -0.022,
+     "racecraft": 0.19,
+     "racecraftSd": 0.65,
+     "driverDnfPer10": -0.242,
+     "carGapPct": 2.63,
+     "carStrength": 0.587,
+     "vsTeammatePct": -0.068,
+     "duels": {
+      "quali": {
+       "won": 10,
+       "lost": 7
+      },
+      "race": {
+       "won": 5,
+       "lost": 7
+      }
+     },
+     "consistency": 0.657,
+     "finishRate": 0.765,
+     "residual": -0.026,
+     "breakdownIndex": 38.6,
+     "starts": 17
     }
    },
    {
@@ -11959,6 +12685,35 @@
      "aggression": 61.3,
      "potential": 72.1,
      "commercialValue": 56.8
+    },
+    "model": {
+     "media": 70.3,
+     "pace": 72.2,
+     "tier": "average",
+     "extractionPct": 0.093,
+     "extractionSdPct": 0.321,
+     "extractionSec": 0.084,
+     "racecraft": -0.29,
+     "racecraftSd": 0.73,
+     "driverDnfPer10": 0.215,
+     "carGapPct": 5.911,
+     "carStrength": 0.302,
+     "vsTeammatePct": 0.334,
+     "duels": {
+      "quali": {
+       "won": 14,
+       "lost": 5
+      },
+      "race": {
+       "won": 7,
+       "lost": 5
+      }
+     },
+     "consistency": 0.739,
+     "finishRate": 0.722,
+     "residual": 0.147,
+     "breakdownIndex": 74.4,
+     "starts": 18
     }
    },
    {
@@ -11987,6 +12742,35 @@
      "aggression": 62.0,
      "potential": 56.6,
      "commercialValue": 53.5
+    },
+    "model": {
+     "media": 62.3,
+     "pace": 61.4,
+     "tier": "weak",
+     "extractionPct": -0.362,
+     "extractionSdPct": 0.242,
+     "extractionSec": -0.326,
+     "racecraft": -0.45,
+     "racecraftSd": 0.62,
+     "driverDnfPer10": 0.424,
+     "carGapPct": 1.81,
+     "carStrength": 0.693,
+     "vsTeammatePct": 0.237,
+     "duels": {
+      "quali": {
+       "won": 12,
+       "lost": 6
+      },
+      "race": {
+       "won": 9,
+       "lost": 9
+      }
+     },
+     "consistency": 0.494,
+     "finishRate": 0.842,
+     "residual": 0.008,
+     "breakdownIndex": 65.9,
+     "starts": 19
     }
    },
    {
@@ -12015,6 +12799,35 @@
      "aggression": 62.1,
      "potential": 56.3,
      "commercialValue": 54.8
+    },
+    "model": {
+     "media": 65.5,
+     "pace": 67.0,
+     "tier": "average",
+     "extractionPct": -0.127,
+     "extractionSdPct": 0.269,
+     "extractionSec": -0.114,
+     "racecraft": -0.87,
+     "racecraftSd": 0.69,
+     "driverDnfPer10": -0.004,
+     "carGapPct": 6.261,
+     "carStrength": 0.281,
+     "vsTeammatePct": 0.389,
+     "duels": {
+      "quali": {
+       "won": 12,
+       "lost": 3
+      },
+      "race": {
+       "won": 5,
+       "lost": 5
+      }
+     },
+     "consistency": 0.667,
+     "finishRate": 0.706,
+     "residual": 0.083,
+     "breakdownIndex": 67.2,
+     "starts": 17
     }
    }
   ]

@@ -336,6 +336,35 @@ export const ROLE = {
   second: () => t("Piloto n.º 2", "Number two"),
 };
 
+/** DRV-ML (RF-STF-02, RF-STF-03; RNF-08): the trained driver model's media, level and Breakdown components. */
+export const DRIVER_MODEL = {
+  title: () => t("Rendimiento real", "Real performance"),
+  source: (year) => t(`Modelo entrenado con f1db · temporada ${year}`, `Model trained on f1db · ${year} season`),
+  media: () => t("Media", "Overall"),
+  pace: () => t("Nivel de pilotaje", "Driving level"),
+  extraction: () => t("Extracción del coche", "Car extraction"),
+  extractionHint: () =>
+    t("Lo que saca por encima (+) o por debajo (−) del coche frente al piloto medio de la temporada.", "What he gets over (+) or under (−) the car against the season's average driver."),
+  perLap: () => t("por vuelta", "per lap"),
+  car: () => t("Fuerza del coche", "Car strength"),
+  racecraft: () => t("Carrera", "Racecraft"),
+  vsTeammate: () => t("Frente al compañero", "Against team-mate"),
+  duelsQuali: () => t("Duelos en clasificación", "Qualifying duels"),
+  duelsRace: () => t("Duelos en carrera", "Race duels"),
+  consistency: () => t("Constancia", "Consistency"),
+  finishRate: () => t("Llegadas", "Finishes"),
+  breakdown: () => t("Índice Breakdown", "Breakdown index"),
+  uncertain: () => t("muestra corta", "small sample"),
+};
+
+export const DRIVER_TIER = {
+  elite: () => t("Élite", "Elite"),
+  top: () => t("De punta", "Top"),
+  solid: () => t("Sólido", "Solid"),
+  average: () => t("Medio", "Average"),
+  weak: () => t("Discreto", "Modest"),
+};
+
 export const STAFF = {
   technical: () => t("Director técnico", "Technical director"),
   engineering: () => t("Jefe de ingeniería y estrategia", "Head of engineering & strategy"),

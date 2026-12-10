@@ -16,6 +16,7 @@ import { Facts, revealOnPhone } from "./dataScreen";
 import { IconStar } from "./icons";
 import { DRIVER_ATTRIBUTE, ROLE, money, t } from "./texts";
 import Negotiation from "./Negotiation";
+import DriverModelPanel from "./DriverModelPanel";
 import "./styles/market.css";
 
 const STATUS_LABEL = {
@@ -257,6 +258,7 @@ function DriverCard({ career, driver, best, onTalk, onStar }) {
             return <Bar key={key} label={DRIVER_ATTRIBUTE[key] ? DRIVER_ATTRIBUTE[key]() : key} value={value} min={30} max={99} marker={best[key]} caption={Math.round(value)} tone="steel" />;
           })}
         </div>
+        <DriverModelPanel model={driver.model} />
         <Facts
           label={t("Contrato", "Contract")}
           items={[

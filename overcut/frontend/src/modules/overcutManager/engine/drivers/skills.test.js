@@ -209,9 +209,11 @@ describe("RF-SIM-13 · the rival pit wall uses them", () => {
   it("an AI driver stuck behind a car it cannot pass drops back into clean air", () => {
     const career = raceOf(2012, "williams", "ai-2");
     const state = createWeekendRace(career);
-    const [ahead, car] = state.cars.filter((entry) => !entry.isUser).slice(4, 6);
-    ahead.position = 5;
-    car.position = 6;
+    // Two rival cars running one behind the other (their real places: re-numbering them would leave another car on
+    // the same place, and carAheadOf could find that one - DRV-ML moved the grid this test used to rely on).
+    const rivals = state.cars.filter((entry) => !entry.isUser).sort((a, b) => a.position - b.position);
+    const k = rivals.findIndex((entry, i) => i >= 3 && rivals[i + 1] && rivals[i + 1].position === entry.position + 1);
+    const [ahead, car] = [rivals[k], rivals[k + 1]];
     car.gapAhead = 0.5;
     car.gapBehind = 3;
     car.expected = 90;

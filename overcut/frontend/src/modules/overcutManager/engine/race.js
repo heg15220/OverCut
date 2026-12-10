@@ -58,7 +58,8 @@
 
 import { clamp, createStream } from "../../overcutTrayectoria/engine/rng";
 import { addTilt, fadeTilt, normaliseFormRisk } from "./drivers/form";
-import { fieldMomentsOf, paceOf } from "../../overcutTrayectoria/engine/race";
+import { fieldMomentsOf as trayectoriaMomentsOf, paceOf as trayectoriaPaceOf } from "../../overcutTrayectoria/engine/race";
+import { driverPaceShiftOf, extractionMomentsOf } from "./drivers/model";
 import { WEATHER } from "../../overcutTrayectoria/engine/weather";
 import {
   INTER_CAPACITY_MM, WEATHER_BALANCE as WB, aquaplaningOf, depthOfWetness, gripRatio, sprayLevelOf, sprayLossOf, sprayRiskOf, tyreForWetness as tyreForWater, trackTargetOf,
@@ -86,6 +87,15 @@ import {
 } from "./drivers/skills";
 
 export { commandsFor, drsOpen, rulesFor };
+
+/**
+ * DRV-ML (RF-STF-02, RF-SIM-02; drivers/model.js): the field's moments with the mean of the trained model's
+ * extraction, and the pace of an entrant with the driver part the model measured. Every pace below - quick
+ * mode, createRace (the step simulator's car.pace), qualifying and the sessions - goes through these two.
+ */
+export const fieldMomentsOf = (entrants) => ({ ...trayectoriaMomentsOf(entrants), extraction: extractionMomentsOf(entrants) });
+
+const paceOf = (args) => trayectoriaPaceOf(args) + driverPaceShiftOf(args);
 
 /** The rules of a race: its era profile when it has one (pack regulations or a year), else the bare year. */
 export const rulesOf = (era, year) => rulesFor(era && typeof era === "object" && (era.year !== undefined || era.regulations) ? era : year);
@@ -546,7 +556,6 @@ export const qualifyingAnchorOf = ({ entrants, race, era, moments = fieldMoments
   return { pole: race.qualifyingRef, top };
 };
 
-export { fieldMomentsOf };
 
 export const runQualifying = ({ entrants, race, era, year, wetness = 0, practice = {}, risk = {}, stream }) => {
   const moments = fieldMomentsOf(entrants);

@@ -1,0 +1,3424 @@
+{
+ "method": "v1-team-mate-effects",
+ "generatedBy": "overcut/src/main/resources/scripts/driver_model.py --validate",
+ "hyper": {
+  "quali": {
+   "s0": 0.8,
+   "rw": 0.3,
+   "loss": 0.42843,
+   "best": {
+    "s0": 2.5,
+    "rw": 0.9,
+    "loss": 0.41679,
+    "se": 0.01348
+   },
+   "grid": [
+    {
+     "s0": 0.5,
+     "rw": 0.2,
+     "loss": 0.44674,
+     "se": 0.01522
+    },
+    {
+     "s0": 0.5,
+     "rw": 0.3,
+     "loss": 0.43662,
+     "se": 0.01476
+    },
+    {
+     "s0": 0.5,
+     "rw": 0.45,
+     "loss": 0.43024,
+     "se": 0.01437
+    },
+    {
+     "s0": 0.5,
+     "rw": 0.65,
+     "loss": 0.42787,
+     "se": 0.01415
+    },
+    {
+     "s0": 0.5,
+     "rw": 0.9,
+     "loss": 0.4281,
+     "se": 0.01405
+    },
+    {
+     "s0": 0.8,
+     "rw": 0.2,
+     "loss": 0.43847,
+     "se": 0.01489
+    },
+    {
+     "s0": 0.8,
+     "rw": 0.3,
+     "loss": 0.42843,
+     "se": 0.01438
+    },
+    {
+     "s0": 0.8,
+     "rw": 0.45,
+     "loss": 0.42342,
+     "se": 0.01405
+    },
+    {
+     "s0": 0.8,
+     "rw": 0.65,
+     "loss": 0.4217,
+     "se": 0.01386
+    },
+    {
+     "s0": 0.8,
+     "rw": 0.9,
+     "loss": 0.42234,
+     "se": 0.01381
+    },
+    {
+     "s0": 1.2,
+     "rw": 0.2,
+     "loss": 0.43476,
+     "se": 0.01474
+    },
+    {
+     "s0": 1.2,
+     "rw": 0.3,
+     "loss": 0.42524,
+     "se": 0.01424
+    },
+    {
+     "s0": 1.2,
+     "rw": 0.45,
+     "loss": 0.42078,
+     "se": 0.01392
+    },
+    {
+     "s0": 1.2,
+     "rw": 0.65,
+     "loss": 0.41932,
+     "se": 0.01374
+    },
+    {
+     "s0": 1.2,
+     "rw": 0.9,
+     "loss": 0.41978,
+     "se": 0.01367
+    },
+    {
+     "s0": 1.8,
+     "rw": 0.2,
+     "loss": 0.43428,
+     "se": 0.01471
+    },
+    {
+     "s0": 1.8,
+     "rw": 0.3,
+     "loss": 0.42416,
+     "se": 0.01416
+    },
+    {
+     "s0": 1.8,
+     "rw": 0.45,
+     "loss": 0.42017,
+     "se": 0.01387
+    },
+    {
+     "s0": 1.8,
+     "rw": 0.65,
+     "loss": 0.41774,
+     "se": 0.01362
+    },
+    {
+     "s0": 1.8,
+     "rw": 0.9,
+     "loss": 0.41792,
+     "se": 0.01355
+    },
+    {
+     "s0": 2.5,
+     "rw": 0.2,
+     "loss": 0.434,
+     "se": 0.01469
+    },
+    {
+     "s0": 2.5,
+     "rw": 0.3,
+     "loss": 0.42407,
+     "se": 0.01416
+    },
+    {
+     "s0": 2.5,
+     "rw": 0.45,
+     "loss": 0.41903,
+     "se": 0.0138
+    },
+    {
+     "s0": 2.5,
+     "rw": 0.65,
+     "loss": 0.41736,
+     "se": 0.0136
+    },
+    {
+     "s0": 2.5,
+     "rw": 0.9,
+     "loss": 0.41679,
+     "se": 0.01348
+    }
+   ]
+  },
+  "race": {
+   "s0": 0.5,
+   "rw": 0.15,
+   "loss": 0.351,
+   "best": {
+    "s0": 1.2,
+    "rw": 0.3,
+    "loss": 0.34211,
+    "se": 0.01409
+   },
+   "grid": [
+    {
+     "s0": 0.5,
+     "rw": 0.15,
+     "loss": 0.351,
+     "se": 0.01492
+    },
+    {
+     "s0": 0.5,
+     "rw": 0.3,
+     "loss": 0.34486,
+     "se": 0.01447
+    },
+    {
+     "s0": 0.5,
+     "rw": 0.45,
+     "loss": 0.34594,
+     "se": 0.01438
+    },
+    {
+     "s0": 0.5,
+     "rw": 0.65,
+     "loss": 0.34898,
+     "se": 0.01435
+    },
+    {
+     "s0": 0.5,
+     "rw": 0.9,
+     "loss": 0.35268,
+     "se": 0.01441
+    },
+    {
+     "s0": 0.8,
+     "rw": 0.15,
+     "loss": 0.34865,
+     "se": 0.01469
+    },
+    {
+     "s0": 0.8,
+     "rw": 0.3,
+     "loss": 0.34352,
+     "se": 0.01427
+    },
+    {
+     "s0": 0.8,
+     "rw": 0.45,
+     "loss": 0.34386,
+     "se": 0.0141
+    },
+    {
+     "s0": 0.8,
+     "rw": 0.65,
+     "loss": 0.34729,
+     "se": 0.01411
+    },
+    {
+     "s0": 0.8,
+     "rw": 0.9,
+     "loss": 0.35158,
+     "se": 0.01424
+    },
+    {
+     "s0": 1.2,
+     "rw": 0.15,
+     "loss": 0.34722,
+     "se": 0.01453
+    },
+    {
+     "s0": 1.2,
+     "rw": 0.3,
+     "loss": 0.34211,
+     "se": 0.01409
+    },
+    {
+     "s0": 1.2,
+     "rw": 0.45,
+     "loss": 0.34397,
+     "se": 0.01401
+    },
+    {
+     "s0": 1.2,
+     "rw": 0.65,
+     "loss": 0.34682,
+     "se": 0.01399
+    },
+    {
+     "s0": 1.2,
+     "rw": 0.9,
+     "loss": 0.35086,
+     "se": 0.01412
+    },
+    {
+     "s0": 1.8,
+     "rw": 0.15,
+     "loss": 0.34636,
+     "se": 0.01442
+    },
+    {
+     "s0": 1.8,
+     "rw": 0.3,
+     "loss": 0.34379,
+     "se": 0.01415
+    },
+    {
+     "s0": 1.8,
+     "rw": 0.45,
+     "loss": 0.34502,
+     "se": 0.01401
+    },
+    {
+     "s0": 1.8,
+     "rw": 0.65,
+     "loss": 0.34799,
+     "se": 0.01399
+    },
+    {
+     "s0": 1.8,
+     "rw": 0.9,
+     "loss": 0.35177,
+     "se": 0.0141
+    },
+    {
+     "s0": 2.5,
+     "rw": 0.15,
+     "loss": 0.34698,
+     "se": 0.01445
+    },
+    {
+     "s0": 2.5,
+     "rw": 0.3,
+     "loss": 0.34452,
+     "se": 0.01417
+    },
+    {
+     "s0": 2.5,
+     "rw": 0.45,
+     "loss": 0.34575,
+     "se": 0.01401
+    },
+    {
+     "s0": 2.5,
+     "rw": 0.65,
+     "loss": 0.34858,
+     "se": 0.01397
+    },
+    {
+     "s0": 2.5,
+     "rw": 0.9,
+     "loss": 0.35222,
+     "se": 0.01407
+    }
+   ]
+  }
+ },
+ "stackWeights": {
+  "quali": 1.0473,
+  "race": 0.6664,
+  "dnf": 0.103
+ },
+ "data": {
+  "races": 1105,
+  "driverSeasons": 2411,
+  "qualiDuels": 14976,
+  "raceDuels": 6411,
+  "years": [
+   1958,
+   2026
+  ]
+ },
+ "outOfFold": {
+  "quali": {
+   "duels": 14909,
+   "model.quali": 0.7258,
+   "model.race": 0.6778,
+   "model.stack": 0.7252,
+   "current.teammateIndex": 0.703,
+   "breakdown.index": 0.6896,
+   "model.stack.logLoss": 0.5418
+  },
+  "race": {
+   "duels": 7989,
+   "model.quali": 0.6486,
+   "model.race": 0.6359,
+   "model.stack": 0.6541,
+   "current.teammateIndex": 0.6306,
+   "breakdown.index": 0.6293,
+   "model.stack.logLoss": 0.6367
+  }
+ },
+ "qualiOrderSpearman": {
+  "car": 0.7235,
+  "model": 0.8142,
+  "current": 0.7841,
+  "breakdown": 0.7402
+ },
+ "qualiOrderRaces": {
+  "car": 1015,
+  "model": 1015,
+  "current": 1015,
+  "breakdown": 1015
+ },
+ "forward": [
+  {
+   "year": 1980,
+   "quali": {
+    "duels": 187,
+    "model": 0.5401,
+    "current": 0.5989,
+    "breakdown": 0.5722
+   },
+   "race": {
+    "duels": 68,
+    "model": 0.5147,
+    "current": 0.6324,
+    "breakdown": 0.5441
+   }
+  },
+  {
+   "year": 1985,
+   "quali": {
+    "duels": 172,
+    "model": 0.5843,
+    "current": 0.6221,
+    "breakdown": 0.6773
+   },
+   "race": {
+    "duels": 67,
+    "model": 0.5522,
+    "current": 0.5373,
+    "breakdown": 0.597
+   }
+  },
+  {
+   "year": 1990,
+   "quali": {
+    "duels": 223,
+    "model": 0.5964,
+    "current": 0.5852,
+    "breakdown": 0.583
+   },
+   "race": {
+    "duels": 85,
+    "model": 0.5647,
+    "current": 0.5294,
+    "breakdown": 0.5235
+   }
+  },
+  {
+   "year": 1995,
+   "quali": {
+    "duels": 202,
+    "model": 0.6139,
+    "current": 0.5842,
+    "breakdown": 0.5767
+   },
+   "race": {
+    "duels": 101,
+    "model": 0.6089,
+    "current": 0.5891,
+    "breakdown": 0.5743
+   }
+  },
+  {
+   "year": 2000,
+   "quali": {
+    "duels": 187,
+    "model": 0.5829,
+    "current": 0.5615,
+    "breakdown": 0.5615
+   },
+   "race": {
+    "duels": 110,
+    "model": 0.6636,
+    "current": 0.5136,
+    "breakdown": 0.5136
+   }
+  },
+  {
+   "year": 2005,
+   "quali": {
+    "duels": 162,
+    "model": 0.5586,
+    "current": 0.5926,
+    "breakdown": 0.5432
+   },
+   "race": {
+    "duels": 135,
+    "model": 0.5074,
+    "current": 0.5778,
+    "breakdown": 0.563
+   }
+  },
+  {
+   "year": 2010,
+   "quali": {
+    "duels": 220,
+    "model": 0.5455,
+    "current": 0.5727,
+    "breakdown": 0.6273
+   },
+   "race": {
+    "duels": 168,
+    "model": 0.4613,
+    "current": 0.5,
+    "breakdown": 0.5833
+   }
+  },
+  {
+   "year": 2015,
+   "quali": {
+    "duels": 179,
+    "model": 0.5307,
+    "current": 0.6061,
+    "breakdown": 0.6341
+   },
+   "race": {
+    "duels": 140,
+    "model": 0.4821,
+    "current": 0.5071,
+    "breakdown": 0.5429
+   }
+  },
+  {
+   "year": 2020,
+   "quali": {
+    "duels": 168,
+    "model": 0.7232,
+    "current": 0.6369,
+    "breakdown": 0.5536
+   },
+   "race": {
+    "duels": 141,
+    "model": 0.6596,
+    "current": 0.5851,
+    "breakdown": 0.5922
+   }
+  },
+  {
+   "year": 2025,
+   "quali": {
+    "duels": 234,
+    "model": 0.7265,
+    "current": 0.6624,
+    "breakdown": 0.6453
+   },
+   "race": {
+    "duels": 214,
+    "model": 0.6589,
+    "current": 0.6519,
+    "breakdown": 0.6425
+   }
+  }
+ ],
+ "noise": {
+  "qualiSigmaPct": 0.7645,
+  "raceSigma": 0.7044
+ },
+ "seconds": 34.2,
+ "examples": [
+  {
+   "driverId": "ayrton-senna",
+   "name": "Ayrton Senna",
+   "year": 1984,
+   "media": 82.4,
+   "pace": 81.1,
+   "tier": "top",
+   "extractionPct": 1.22,
+   "extractionSdPct": 0.3,
+   "extractionSec": 1.025,
+   "racecraft": 1.95,
+   "carStrength": 0.44,
+   "vsTeammatePct": 1.973,
+   "duels": {
+    "quali": {
+     "won": 8,
+     "lost": 1
+    },
+    "race": {
+     "won": 3,
+     "lost": 0
+    }
+   },
+   "breakdownIndex": 84.7,
+   "starts": 14
+  },
+  {
+   "driverId": "ayrton-senna",
+   "name": "Ayrton Senna",
+   "year": 1985,
+   "media": 85.3,
+   "pace": 84.2,
+   "tier": "top",
+   "extractionPct": 1.539,
+   "extractionSdPct": 0.256,
+   "extractionSec": 1.274,
+   "racecraft": 1.99,
+   "carStrength": 0.808,
+   "vsTeammatePct": 1.372,
+   "duels": {
+    "quali": {
+     "won": 13,
+     "lost": 3
+    },
+    "race": {
+     "won": 5,
+     "lost": 3
+    }
+   },
+   "breakdownIndex": 66.0,
+   "starts": 16
+  },
+  {
+   "driverId": "ayrton-senna",
+   "name": "Ayrton Senna",
+   "year": 1986,
+   "media": 90.0,
+   "pace": 89.3,
+   "tier": "elite",
+   "extractionPct": 2.028,
+   "extractionSdPct": 0.272,
+   "extractionSec": 1.699,
+   "racecraft": 2.28,
+   "carStrength": 0.653,
+   "vsTeammatePct": 3.85,
+   "duels": {
+    "quali": {
+     "won": 15,
+     "lost": 0
+    },
+    "race": {
+     "won": 6,
+     "lost": 0
+    }
+   },
+   "breakdownIndex": 87.6,
+   "starts": 16
+  },
+  {
+   "driverId": "ayrton-senna",
+   "name": "Ayrton Senna",
+   "year": 1987,
+   "media": 92.2,
+   "pace": 91.7,
+   "tier": "elite",
+   "extractionPct": 2.242,
+   "extractionSdPct": 0.245,
+   "extractionSec": 1.87,
+   "racecraft": 2.44,
+   "carStrength": 0.573,
+   "vsTeammatePct": 3.904,
+   "duels": {
+    "quali": {
+     "won": 14,
+     "lost": 0
+    },
+    "race": {
+     "won": 9,
+     "lost": 1
+    }
+   },
+   "breakdownIndex": 84.9,
+   "starts": 16
+  },
+  {
+   "driverId": "ayrton-senna",
+   "name": "Ayrton Senna",
+   "year": 1988,
+   "media": 90.3,
+   "pace": 89.4,
+   "tier": "elite",
+   "extractionPct": 1.999,
+   "extractionSdPct": 0.238,
+   "extractionSec": 1.7,
+   "racecraft": 2.47,
+   "carStrength": 0.918,
+   "vsTeammatePct": 0.468,
+   "duels": {
+    "quali": {
+     "won": 14,
+     "lost": 2
+    },
+    "race": {
+     "won": 7,
+     "lost": 6
+    }
+   },
+   "breakdownIndex": 68.3,
+   "starts": 16
+  },
+  {
+   "driverId": "ayrton-senna",
+   "name": "Ayrton Senna",
+   "year": 1989,
+   "media": 89.4,
+   "pace": 88.1,
+   "tier": "elite",
+   "extractionPct": 1.862,
+   "extractionSdPct": 0.238,
+   "extractionSec": 1.52,
+   "racecraft": 2.65,
+   "carStrength": 1,
+   "vsTeammatePct": 0.994,
+   "duels": {
+    "quali": {
+     "won": 14,
+     "lost": 2
+    },
+    "race": {
+     "won": 7,
+     "lost": 3
+    }
+   },
+   "breakdownIndex": 68.6,
+   "starts": 16
+  },
+  {
+   "driverId": "ayrton-senna",
+   "name": "Ayrton Senna",
+   "year": 1990,
+   "media": 87.0,
+   "pace": 85.0,
+   "tier": "elite",
+   "extractionPct": 1.494,
+   "extractionSdPct": 0.249,
+   "extractionSec": 1.186,
+   "racecraft": 2.66,
+   "carStrength": 0.873,
+   "vsTeammatePct": 0.474,
+   "duels": {
+    "quali": {
+     "won": 12,
+     "lost": 4
+    },
+    "race": {
+     "won": 9,
+     "lost": 2
+    }
+   },
+   "breakdownIndex": 68.2,
+   "starts": 16
+  },
+  {
+   "driverId": "ayrton-senna",
+   "name": "Ayrton Senna",
+   "year": 1991,
+   "media": 87.1,
+   "pace": 85.4,
+   "tier": "elite",
+   "extractionPct": 1.49,
+   "extractionSdPct": 0.265,
+   "extractionSec": 1.194,
+   "racecraft": 2.44,
+   "carStrength": 0.817,
+   "vsTeammatePct": 0.83,
+   "duels": {
+    "quali": {
+     "won": 13,
+     "lost": 3
+    },
+    "race": {
+     "won": 7,
+     "lost": 3
+    }
+   },
+   "breakdownIndex": 72.9,
+   "starts": 16
+  },
+  {
+   "driverId": "ayrton-senna",
+   "name": "Ayrton Senna",
+   "year": 1992,
+   "media": 87.6,
+   "pace": 86.4,
+   "tier": "elite",
+   "extractionPct": 1.448,
+   "extractionSdPct": 0.258,
+   "extractionSec": 1.147,
+   "racecraft": 2.44,
+   "carStrength": 0.647,
+   "vsTeammatePct": 0.844,
+   "duels": {
+    "quali": {
+     "won": 15,
+     "lost": 1
+    },
+    "race": {
+     "won": 4,
+     "lost": 3
+    }
+   },
+   "breakdownIndex": 77.4,
+   "starts": 16
+  },
+  {
+   "driverId": "ayrton-senna",
+   "name": "Ayrton Senna",
+   "year": 1993,
+   "media": 86.8,
+   "pace": 85.2,
+   "tier": "top",
+   "extractionPct": 1.289,
+   "extractionSdPct": 0.261,
+   "extractionSec": 1.011,
+   "racecraft": 2.38,
+   "carStrength": 0.557,
+   "vsTeammatePct": 1.422,
+   "duels": {
+    "quali": {
+     "won": 15,
+     "lost": 1
+    },
+    "race": {
+     "won": 10,
+     "lost": 2
+    }
+   },
+   "breakdownIndex": 84.2,
+   "starts": 16
+  },
+  {
+   "driverId": "ayrton-senna",
+   "name": "Ayrton Senna",
+   "year": 1994,
+   "media": 87.1,
+   "pace": 86.7,
+   "tier": "elite",
+   "extractionPct": 1.357,
+   "extractionSdPct": 0.331,
+   "extractionSec": 1.109,
+   "racecraft": 2.46,
+   "carStrength": 1,
+   "vsTeammatePct": 1.205,
+   "duels": {
+    "quali": {
+     "won": 3,
+     "lost": 0
+    },
+    "race": {
+     "won": 0,
+     "lost": 1
+    }
+   },
+   "breakdownIndex": 34.5,
+   "starts": 2
+  },
+  {
+   "driverId": "alain-prost",
+   "name": "Alain Prost",
+   "year": 1984,
+   "media": 85.1,
+   "pace": 83.8,
+   "tier": "top",
+   "extractionPct": 1.523,
+   "extractionSdPct": 0.258,
+   "extractionSec": 1.28,
+   "racecraft": 2.0,
+   "carStrength": 0.716,
+   "vsTeammatePct": 1.524,
+   "duels": {
+    "quali": {
+     "won": 15,
+     "lost": 1
+    },
+    "race": {
+     "won": 5,
+     "lost": 4
+    }
+   },
+   "breakdownIndex": 70.3,
+   "starts": 16
+  },
+  {
+   "driverId": "alain-prost",
+   "name": "Alain Prost",
+   "year": 1985,
+   "media": 84.9,
+   "pace": 84.1,
+   "tier": "top",
+   "extractionPct": 1.535,
+   "extractionSdPct": 0.267,
+   "extractionSec": 1.27,
+   "racecraft": 1.86,
+   "carStrength": 0.632,
+   "vsTeammatePct": 1.739,
+   "duels": {
+    "quali": {
+     "won": 14,
+     "lost": 1
+    },
+    "race": {
+     "won": 3,
+     "lost": 1
+    }
+   },
+   "breakdownIndex": 78.2,
+   "starts": 16
+  },
+  {
+   "driverId": "alain-prost",
+   "name": "Alain Prost",
+   "year": 1986,
+   "media": 86.4,
+   "pace": 85.4,
+   "tier": "top",
+   "extractionPct": 1.622,
+   "extractionSdPct": 0.242,
+   "extractionSec": 1.359,
+   "racecraft": 1.94,
+   "carStrength": 0.63,
+   "vsTeammatePct": 0.477,
+   "duels": {
+    "quali": {
+     "won": 12,
+     "lost": 4
+    },
+    "race": {
+     "won": 6,
+     "lost": 1
+    }
+   },
+   "breakdownIndex": 82.9,
+   "starts": 16
+  },
+  {
+   "driverId": "alain-prost",
+   "name": "Alain Prost",
+   "year": 1987,
+   "media": 85.8,
+   "pace": 84.9,
+   "tier": "top",
+   "extractionPct": 1.541,
+   "extractionSdPct": 0.223,
+   "extractionSec": 1.286,
+   "racecraft": 1.98,
+   "carStrength": 0.7,
+   "vsTeammatePct": 2.129,
+   "duels": {
+    "quali": {
+     "won": 16,
+     "lost": 0
+    },
+    "race": {
+     "won": 7,
+     "lost": 2
+    }
+   },
+   "breakdownIndex": 72.3,
+   "starts": 16
+  },
+  {
+   "driverId": "alain-prost",
+   "name": "Alain Prost",
+   "year": 1988,
+   "media": 85.2,
+   "pace": 83.9,
+   "tier": "top",
+   "extractionPct": 1.436,
+   "extractionSdPct": 0.235,
+   "extractionSec": 1.221,
+   "racecraft": 1.98,
+   "carStrength": 0.918,
+   "vsTeammatePct": -0.468,
+   "duels": {
+    "quali": {
+     "won": 2,
+     "lost": 14
+    },
+    "race": {
+     "won": 6,
+     "lost": 7
+    }
+   },
+   "breakdownIndex": 46.4,
+   "starts": 16
+  },
+  {
+   "driverId": "alain-prost",
+   "name": "Alain Prost",
+   "year": 1989,
+   "media": 81.2,
+   "pace": 79.7,
+   "tier": "top",
+   "extractionPct": 1.001,
+   "extractionSdPct": 0.235,
+   "extractionSec": 0.817,
+   "racecraft": 1.72,
+   "carStrength": 1,
+   "vsTeammatePct": -0.994,
+   "duels": {
+    "quali": {
+     "won": 2,
+     "lost": 14
+    },
+    "race": {
+     "won": 3,
+     "lost": 7
+    }
+   },
+   "breakdownIndex": 24.2,
+   "starts": 16
+  },
+  {
+   "driverId": "alain-prost",
+   "name": "Alain Prost",
+   "year": 1990,
+   "media": 81.1,
+   "pace": 79.6,
+   "tier": "top",
+   "extractionPct": 0.956,
+   "extractionSdPct": 0.219,
+   "extractionSec": 0.759,
+   "racecraft": 1.8,
+   "carStrength": 0.782,
+   "vsTeammatePct": 0.125,
+   "duels": {
+    "quali": {
+     "won": 8,
+     "lost": 8
+    },
+    "race": {
+     "won": 5,
+     "lost": 3
+    }
+   },
+   "breakdownIndex": 77.8,
+   "starts": 16
+  },
+  {
+   "driverId": "alain-prost",
+   "name": "Alain Prost",
+   "year": 1991,
+   "media": 81.9,
+   "pace": 80.5,
+   "tier": "top",
+   "extractionPct": 1.01,
+   "extractionSdPct": 0.224,
+   "extractionSec": 0.809,
+   "racecraft": 1.89,
+   "carStrength": 0.647,
+   "vsTeammatePct": 0.651,
+   "duels": {
+    "quali": {
+     "won": 13,
+     "lost": 2
+    },
+    "race": {
+     "won": 5,
+     "lost": 2
+    }
+   },
+   "breakdownIndex": 81.4,
+   "starts": 14
+  },
+  {
+   "driverId": "alain-prost",
+   "name": "Alain Prost",
+   "year": 1993,
+   "media": 80.1,
+   "pace": 78.4,
+   "tier": "top",
+   "extractionPct": 0.711,
+   "extractionSdPct": 0.283,
+   "extractionSec": 0.557,
+   "racecraft": 1.63,
+   "carStrength": 1,
+   "vsTeammatePct": 0.613,
+   "duels": {
+    "quali": {
+     "won": 14,
+     "lost": 2
+    },
+    "race": {
+     "won": 7,
+     "lost": 6
+    }
+   },
+   "breakdownIndex": 65.6,
+   "starts": 16
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 1991,
+   "media": 78.0,
+   "pace": 76.9,
+   "tier": "solid",
+   "extractionPct": 0.669,
+   "extractionSdPct": 0.26,
+   "extractionSec": 0.536,
+   "racecraft": 1.41,
+   "carStrength": 0.699,
+   "vsTeammatePct": 0.377,
+   "duels": {
+    "quali": {
+     "won": 5,
+     "lost": 1
+    },
+    "race": {
+     "won": 2,
+     "lost": 2
+    }
+   },
+   "breakdownIndex": 75.2,
+   "starts": 6
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 1992,
+   "media": 82.8,
+   "pace": 82.1,
+   "tier": "top",
+   "extractionPct": 1.065,
+   "extractionSdPct": 0.23,
+   "extractionSec": 0.844,
+   "racecraft": 1.58,
+   "carStrength": 0.597,
+   "vsTeammatePct": 1.196,
+   "duels": {
+    "quali": {
+     "won": 16,
+     "lost": 0
+    },
+    "race": {
+     "won": 6,
+     "lost": 4
+    }
+   },
+   "breakdownIndex": 82.5,
+   "starts": 16
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 1993,
+   "media": 86.3,
+   "pace": 86.2,
+   "tier": "top",
+   "extractionPct": 1.377,
+   "extractionSdPct": 0.231,
+   "extractionSec": 1.08,
+   "racecraft": 1.93,
+   "carStrength": 0.549,
+   "vsTeammatePct": 1.364,
+   "duels": {
+    "quali": {
+     "won": 16,
+     "lost": 0
+    },
+    "race": {
+     "won": 7,
+     "lost": 1
+    }
+   },
+   "breakdownIndex": 92.3,
+   "starts": 16
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 1994,
+   "media": 91.3,
+   "pace": 91.0,
+   "tier": "elite",
+   "extractionPct": 1.702,
+   "extractionSdPct": 0.206,
+   "extractionSec": 1.391,
+   "racecraft": 2.43,
+   "carStrength": 0.599,
+   "vsTeammatePct": 2.238,
+   "duels": {
+    "quali": {
+     "won": 14,
+     "lost": 0
+    },
+    "race": {
+     "won": 9,
+     "lost": 0
+    }
+   },
+   "breakdownIndex": 86.3,
+   "starts": 14
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 1995,
+   "media": 93.8,
+   "pace": 94.0,
+   "tier": "elite",
+   "extractionPct": 1.91,
+   "extractionSdPct": 0.214,
+   "extractionSec": 1.565,
+   "racecraft": 2.84,
+   "carStrength": 0.652,
+   "vsTeammatePct": 1.598,
+   "duels": {
+    "quali": {
+     "won": 16,
+     "lost": 1
+    },
+    "race": {
+     "won": 12,
+     "lost": 4
+    }
+   },
+   "breakdownIndex": 80.3,
+   "starts": 17
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 1996,
+   "media": 91.4,
+   "pace": 90.5,
+   "tier": "elite",
+   "extractionPct": 1.563,
+   "extractionSdPct": 0.241,
+   "extractionSec": 1.291,
+   "racecraft": 2.69,
+   "carStrength": 0.661,
+   "vsTeammatePct": 1.027,
+   "duels": {
+    "quali": {
+     "won": 15,
+     "lost": 1
+    },
+    "race": {
+     "won": 7,
+     "lost": 1
+    }
+   },
+   "breakdownIndex": 84.6,
+   "starts": 15
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 1997,
+   "media": 89.9,
+   "pace": 88.3,
+   "tier": "elite",
+   "extractionPct": 1.383,
+   "extractionSdPct": 0.264,
+   "extractionSec": 1.121,
+   "racecraft": 2.91,
+   "carStrength": 0.543,
+   "vsTeammatePct": 0.87,
+   "duels": {
+    "quali": {
+     "won": 16,
+     "lost": 1
+    },
+    "race": {
+     "won": 13,
+     "lost": 2
+    }
+   },
+   "breakdownIndex": 84.9,
+   "starts": 17
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 1998,
+   "media": 89.3,
+   "pace": 87.7,
+   "tier": "elite",
+   "extractionPct": 1.285,
+   "extractionSdPct": 0.262,
+   "extractionSec": 1.083,
+   "racecraft": 2.78,
+   "carStrength": 0.605,
+   "vsTeammatePct": 0.832,
+   "duels": {
+    "quali": {
+     "won": 15,
+     "lost": 1
+    },
+    "race": {
+     "won": 11,
+     "lost": 1
+    }
+   },
+   "breakdownIndex": 81.3,
+   "starts": 16
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 1999,
+   "media": 87.3,
+   "pace": 85.4,
+   "tier": "elite",
+   "extractionPct": 1.102,
+   "extractionSdPct": 0.255,
+   "extractionSec": 0.922,
+   "racecraft": 2.76,
+   "carStrength": 0.595,
+   "vsTeammatePct": 0.9,
+   "duels": {
+    "quali": {
+     "won": 9,
+     "lost": 1
+    },
+    "race": {
+     "won": 5,
+     "lost": 3
+    }
+   },
+   "breakdownIndex": 77.7,
+   "starts": 9
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 2000,
+   "media": 86.9,
+   "pace": 85.3,
+   "tier": "top",
+   "extractionPct": 1.06,
+   "extractionSdPct": 0.263,
+   "extractionSec": 0.858,
+   "racecraft": 2.58,
+   "carStrength": 0.558,
+   "vsTeammatePct": 0.529,
+   "duels": {
+    "quali": {
+     "won": 15,
+     "lost": 2
+    },
+    "race": {
+     "won": 9,
+     "lost": 3
+    }
+   },
+   "breakdownIndex": 82.9,
+   "starts": 17
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 2001,
+   "media": 87.7,
+   "pace": 86.1,
+   "tier": "elite",
+   "extractionPct": 1.027,
+   "extractionSdPct": 0.298,
+   "extractionSec": 0.803,
+   "racecraft": 2.4,
+   "carStrength": 0.673,
+   "vsTeammatePct": 0.722,
+   "duels": {
+    "quali": {
+     "won": 16,
+     "lost": 1
+    },
+    "race": {
+     "won": 13,
+     "lost": 1
+    }
+   },
+   "breakdownIndex": 80.2,
+   "starts": 17
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 2002,
+   "media": 84.8,
+   "pace": 83.0,
+   "tier": "top",
+   "extractionPct": 0.787,
+   "extractionSdPct": 0.312,
+   "extractionSec": 0.604,
+   "racecraft": 2.1,
+   "carStrength": 0.813,
+   "vsTeammatePct": 0.264,
+   "duels": {
+    "quali": {
+     "won": 13,
+     "lost": 4
+    },
+    "race": {
+     "won": 9,
+     "lost": 4
+    }
+   },
+   "breakdownIndex": 77.4,
+   "starts": 17
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 2003,
+   "media": 82.8,
+   "pace": 81.5,
+   "tier": "top",
+   "extractionPct": 0.661,
+   "extractionSdPct": 0.321,
+   "extractionSec": 0.525,
+   "racecraft": 1.88,
+   "carStrength": 0.654,
+   "vsTeammatePct": -0.123,
+   "duels": {
+    "quali": {
+     "won": 10,
+     "lost": 6
+    },
+    "race": {
+     "won": 10,
+     "lost": 4
+    }
+   },
+   "breakdownIndex": 44.1,
+   "starts": 16
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 2004,
+   "media": 85.8,
+   "pace": 84.9,
+   "tier": "top",
+   "extractionPct": 0.796,
+   "extractionSdPct": 0.308,
+   "extractionSec": 0.632,
+   "racecraft": 1.99,
+   "carStrength": 0.811,
+   "vsTeammatePct": 0.692,
+   "duels": {
+    "quali": {
+     "won": 13,
+     "lost": 4
+    },
+    "race": {
+     "won": 14,
+     "lost": 4
+    }
+   },
+   "breakdownIndex": 73.5,
+   "starts": 18
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 2005,
+   "media": 83.0,
+   "pace": 82.5,
+   "tier": "top",
+   "extractionPct": 0.657,
+   "extractionSdPct": 0.278,
+   "extractionSec": 0.592,
+   "racecraft": 1.94,
+   "carStrength": 0.635,
+   "vsTeammatePct": 0.165,
+   "duels": {
+    "quali": {
+     "won": 10,
+     "lost": 5
+    },
+    "race": {
+     "won": 10,
+     "lost": 5
+    }
+   },
+   "breakdownIndex": 84.7,
+   "starts": 19
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 2006,
+   "media": 84.2,
+   "pace": 82.9,
+   "tier": "top",
+   "extractionPct": 0.654,
+   "extractionSdPct": 0.251,
+   "extractionSec": 0.528,
+   "racecraft": 1.81,
+   "carStrength": 0.879,
+   "vsTeammatePct": 0.408,
+   "duels": {
+    "quali": {
+     "won": 13,
+     "lost": 4
+    },
+    "race": {
+     "won": 12,
+     "lost": 4
+    }
+   },
+   "breakdownIndex": 73.9,
+   "starts": 18
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 2010,
+   "media": 76.5,
+   "pace": 75.3,
+   "tier": "solid",
+   "extractionPct": 0.23,
+   "extractionSdPct": 0.336,
+   "extractionSec": 0.206,
+   "racecraft": 0.94,
+   "carStrength": 0.684,
+   "vsTeammatePct": -0.296,
+   "duels": {
+    "quali": {
+     "won": 5,
+     "lost": 14
+    },
+    "race": {
+     "won": 4,
+     "lost": 13
+    }
+   },
+   "breakdownIndex": 21.3,
+   "starts": 19
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 2011,
+   "media": 75.6,
+   "pace": 74.3,
+   "tier": "solid",
+   "extractionPct": 0.183,
+   "extractionSdPct": 0.345,
+   "extractionSec": 0.165,
+   "racecraft": 1.17,
+   "carStrength": 0.69,
+   "vsTeammatePct": -0.406,
+   "duels": {
+    "quali": {
+     "won": 3,
+     "lost": 14
+    },
+    "race": {
+     "won": 7,
+     "lost": 9
+    }
+   },
+   "breakdownIndex": 44.7,
+   "starts": 19
+  },
+  {
+   "driverId": "michael-schumacher",
+   "name": "Michael Schumacher",
+   "year": 2012,
+   "media": 79.0,
+   "pace": 78.0,
+   "tier": "solid",
+   "extractionPct": 0.323,
+   "extractionSdPct": 0.351,
+   "extractionSec": 0.296,
+   "racecraft": 1.33,
+   "carStrength": 0.543,
+   "vsTeammatePct": 0.16,
+   "duels": {
+    "quali": {
+     "won": 10,
+     "lost": 10
+    },
+    "race": {
+     "won": 10,
+     "lost": 5
+    }
+   },
+   "breakdownIndex": 67.8,
+   "starts": 20
+  },
+  {
+   "driverId": "fernando-alonso",
+   "name": "Fernando Alonso",
+   "year": 2003,
+   "media": 78.6,
+   "pace": 76.0,
+   "tier": "solid",
+   "extractionPct": 0.347,
+   "extractionSdPct": 0.264,
+   "extractionSec": 0.276,
+   "racecraft": 1.66,
+   "carStrength": 0.549,
+   "vsTeammatePct": 0.057,
+   "duels": {
+    "quali": {
+     "won": 7,
+     "lost": 6
+    },
+    "race": {
+     "won": 7,
+     "lost": 2
+    }
+   },
+   "breakdownIndex": 82.1,
+   "starts": 16
+  },
+  {
+   "driverId": "fernando-alonso",
+   "name": "Fernando Alonso",
+   "year": 2004,
+   "media": 80.2,
+   "pace": 78.2,
+   "tier": "top",
+   "extractionPct": 0.438,
+   "extractionSdPct": 0.244,
+   "extractionSec": 0.348,
+   "racecraft": 1.82,
+   "carStrength": 0.603,
+   "vsTeammatePct": -0.133,
+   "duels": {
+    "quali": {
+     "won": 8,
+     "lost": 8
+    },
+    "race": {
+     "won": 7,
+     "lost": 6
+    }
+   },
+   "breakdownIndex": 53.8,
+   "starts": 18
+  },
+  {
+   "driverId": "fernando-alonso",
+   "name": "Fernando Alonso",
+   "year": 2005,
+   "media": 81.5,
+   "pace": 78.5,
+   "tier": "top",
+   "extractionPct": 0.45,
+   "extractionSdPct": 0.251,
+   "extractionSec": 0.405,
+   "racecraft": 2.0,
+   "carStrength": 0.843,
+   "vsTeammatePct": 0.576,
+   "duels": {
+    "quali": {
+     "won": 14,
+     "lost": 3
+    },
+    "race": {
+     "won": 13,
+     "lost": 3
+    }
+   },
+   "breakdownIndex": 74.5,
+   "starts": 18
+  },
+  {
+   "driverId": "fernando-alonso",
+   "name": "Fernando Alonso",
+   "year": 2006,
+   "media": 80.9,
+   "pace": 76.8,
+   "tier": "top",
+   "extractionPct": 0.344,
+   "extractionSdPct": 0.247,
+   "extractionSec": 0.278,
+   "racecraft": 2.09,
+   "carStrength": 0.778,
+   "vsTeammatePct": 0.085,
+   "duels": {
+    "quali": {
+     "won": 12,
+     "lost": 6
+    },
+    "race": {
+     "won": 13,
+     "lost": 2
+    }
+   },
+   "breakdownIndex": 77.1,
+   "starts": 18
+  },
+  {
+   "driverId": "fernando-alonso",
+   "name": "Fernando Alonso",
+   "year": 2007,
+   "media": 78.5,
+   "pace": 74.4,
+   "tier": "solid",
+   "extractionPct": 0.216,
+   "extractionSdPct": 0.247,
+   "extractionSec": 0.176,
+   "racecraft": 1.96,
+   "carStrength": 1,
+   "vsTeammatePct": 0.001,
+   "duels": {
+    "quali": {
+     "won": 9,
+     "lost": 8
+    },
+    "race": {
+     "won": 10,
+     "lost": 7
+    }
+   },
+   "breakdownIndex": 57.5,
+   "starts": 17
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2007,
+   "media": 76.6,
+   "pace": 73.1,
+   "tier": "solid",
+   "extractionPct": 0.152,
+   "extractionSdPct": 0.256,
+   "extractionSec": 0.124,
+   "racecraft": 1.59,
+   "carStrength": 1,
+   "vsTeammatePct": -0.001,
+   "duels": {
+    "quali": {
+     "won": 8,
+     "lost": 9
+    },
+    "race": {
+     "won": 7,
+     "lost": 10
+    }
+   },
+   "breakdownIndex": 48.5,
+   "starts": 17
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2008,
+   "media": 75.9,
+   "pace": 71.7,
+   "tier": "solid",
+   "extractionPct": 0.081,
+   "extractionSdPct": 0.24,
+   "extractionSec": 0.067,
+   "racecraft": 1.58,
+   "carStrength": 0.965,
+   "vsTeammatePct": -0.125,
+   "duels": {
+    "quali": {
+     "won": 10,
+     "lost": 8
+    },
+    "race": {
+     "won": 9,
+     "lost": 6
+    }
+   },
+   "breakdownIndex": 47.9,
+   "starts": 18
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2009,
+   "media": 77.8,
+   "pace": 74.7,
+   "tier": "solid",
+   "extractionPct": 0.214,
+   "extractionSdPct": 0.239,
+   "extractionSec": 0.193,
+   "racecraft": 1.62,
+   "carStrength": 0.319,
+   "vsTeammatePct": 0.28,
+   "duels": {
+    "quali": {
+     "won": 12,
+     "lost": 5
+    },
+    "race": {
+     "won": 10,
+     "lost": 4
+    }
+   },
+   "breakdownIndex": 82.7,
+   "starts": 17
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2010,
+   "media": 80.6,
+   "pace": 78.9,
+   "tier": "top",
+   "extractionPct": 0.383,
+   "extractionSdPct": 0.25,
+   "extractionSec": 0.343,
+   "racecraft": 1.64,
+   "carStrength": 0.766,
+   "vsTeammatePct": 0.172,
+   "duels": {
+    "quali": {
+     "won": 14,
+     "lost": 5
+    },
+    "race": {
+     "won": 11,
+     "lost": 6
+    }
+   },
+   "breakdownIndex": 74.0,
+   "starts": 19
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2011,
+   "media": 80.8,
+   "pace": 80.2,
+   "tier": "top",
+   "extractionPct": 0.428,
+   "extractionSdPct": 0.264,
+   "extractionSec": 0.386,
+   "racecraft": 1.51,
+   "carStrength": 0.78,
+   "vsTeammatePct": 0.287,
+   "duels": {
+    "quali": {
+     "won": 14,
+     "lost": 5
+    },
+    "race": {
+     "won": 7,
+     "lost": 9
+    }
+   },
+   "breakdownIndex": 72.8,
+   "starts": 19
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2012,
+   "media": 81.8,
+   "pace": 80.7,
+   "tier": "top",
+   "extractionPct": 0.434,
+   "extractionSdPct": 0.254,
+   "extractionSec": 0.397,
+   "racecraft": 1.65,
+   "carStrength": 0.826,
+   "vsTeammatePct": 0.315,
+   "duels": {
+    "quali": {
+     "won": 17,
+     "lost": 3
+    },
+    "race": {
+     "won": 10,
+     "lost": 6
+    }
+   },
+   "breakdownIndex": 67.9,
+   "starts": 20
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2013,
+   "media": 82.4,
+   "pace": 81.9,
+   "tier": "top",
+   "extractionPct": 0.467,
+   "extractionSdPct": 0.297,
+   "extractionSec": 0.419,
+   "racecraft": 1.56,
+   "carStrength": 0.755,
+   "vsTeammatePct": 0.145,
+   "duels": {
+    "quali": {
+     "won": 11,
+     "lost": 8
+    },
+    "race": {
+     "won": 8,
+     "lost": 9
+    }
+   },
+   "breakdownIndex": 65.5,
+   "starts": 19
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2014,
+   "media": 80.8,
+   "pace": 79.5,
+   "tier": "top",
+   "extractionPct": 0.376,
+   "extractionSdPct": 0.321,
+   "extractionSec": 0.348,
+   "racecraft": 1.55,
+   "carStrength": 1,
+   "vsTeammatePct": -0.225,
+   "duels": {
+    "quali": {
+     "won": 7,
+     "lost": 11
+    },
+    "race": {
+     "won": 10,
+     "lost": 5
+    }
+   },
+   "breakdownIndex": 54.8,
+   "starts": 19
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2015,
+   "media": 82.3,
+   "pace": 81.7,
+   "tier": "top",
+   "extractionPct": 0.46,
+   "extractionSdPct": 0.329,
+   "extractionSec": 0.424,
+   "racecraft": 1.39,
+   "carStrength": 1,
+   "vsTeammatePct": 0.163,
+   "duels": {
+    "quali": {
+     "won": 12,
+     "lost": 7
+    },
+    "race": {
+     "won": 11,
+     "lost": 6
+    }
+   },
+   "breakdownIndex": 74.0,
+   "starts": 19
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2016,
+   "media": 81.5,
+   "pace": 81.7,
+   "tier": "top",
+   "extractionPct": 0.455,
+   "extractionSdPct": 0.325,
+   "extractionSec": 0.406,
+   "racecraft": 1.21,
+   "carStrength": 1,
+   "vsTeammatePct": 0.029,
+   "duels": {
+    "quali": {
+     "won": 12,
+     "lost": 7
+    },
+    "race": {
+     "won": 10,
+     "lost": 9
+    }
+   },
+   "breakdownIndex": 58.6,
+   "starts": 21
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2017,
+   "media": 81.7,
+   "pace": 82.3,
+   "tier": "top",
+   "extractionPct": 0.468,
+   "extractionSdPct": 0.296,
+   "extractionSec": 0.412,
+   "racecraft": 1.02,
+   "carStrength": 0.976,
+   "vsTeammatePct": 0.291,
+   "duels": {
+    "quali": {
+     "won": 13,
+     "lost": 6
+    },
+    "race": {
+     "won": 11,
+     "lost": 8
+    }
+   },
+   "breakdownIndex": 68.4,
+   "starts": 20
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2018,
+   "media": 80.7,
+   "pace": 80.1,
+   "tier": "top",
+   "extractionPct": 0.384,
+   "extractionSdPct": 0.313,
+   "extractionSec": 0.33,
+   "racecraft": 1.23,
+   "carStrength": 0.875,
+   "vsTeammatePct": 0.191,
+   "duels": {
+    "quali": {
+     "won": 15,
+     "lost": 6
+    },
+    "race": {
+     "won": 17,
+     "lost": 3
+    }
+   },
+   "breakdownIndex": 80.0,
+   "starts": 21
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2019,
+   "media": 78.6,
+   "pace": 78.2,
+   "tier": "solid",
+   "extractionPct": 0.31,
+   "extractionSdPct": 0.314,
+   "extractionSec": 0.264,
+   "racecraft": 1.0,
+   "carStrength": 1,
+   "vsTeammatePct": 0.15,
+   "duels": {
+    "quali": {
+     "won": 14,
+     "lost": 7
+    },
+    "race": {
+     "won": 14,
+     "lost": 6
+    }
+   },
+   "breakdownIndex": 70.6,
+   "starts": 21
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2020,
+   "media": 77.7,
+   "pace": 77.0,
+   "tier": "solid",
+   "extractionPct": 0.258,
+   "extractionSdPct": 0.305,
+   "extractionSec": 0.204,
+   "racecraft": 0.92,
+   "carStrength": 1,
+   "vsTeammatePct": 0.266,
+   "duels": {
+    "quali": {
+     "won": 11,
+     "lost": 5
+    },
+    "race": {
+     "won": 11,
+     "lost": 4
+    }
+   },
+   "breakdownIndex": 76.1,
+   "starts": 16
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2021,
+   "media": 77.6,
+   "pace": 77.7,
+   "tier": "solid",
+   "extractionPct": 0.274,
+   "extractionSdPct": 0.288,
+   "extractionSec": 0.22,
+   "racecraft": 0.87,
+   "carStrength": 1,
+   "vsTeammatePct": 0.362,
+   "duels": {
+    "quali": {
+     "won": 17,
+     "lost": 5
+    },
+    "race": {
+     "won": 16,
+     "lost": 4
+    }
+   },
+   "breakdownIndex": 71.9,
+   "starts": 22
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2022,
+   "media": 74.2,
+   "pace": 74.4,
+   "tier": "solid",
+   "extractionPct": 0.155,
+   "extractionSdPct": 0.271,
+   "extractionSec": 0.128,
+   "racecraft": 0.42,
+   "carStrength": 0.51,
+   "vsTeammatePct": 0.066,
+   "duels": {
+    "quali": {
+     "won": 13,
+     "lost": 8
+    },
+    "race": {
+     "won": 10,
+     "lost": 12
+    }
+   },
+   "breakdownIndex": 68.6,
+   "starts": 22
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2023,
+   "media": 73.2,
+   "pace": 73.1,
+   "tier": "solid",
+   "extractionPct": 0.109,
+   "extractionSdPct": 0.295,
+   "extractionSec": 0.091,
+   "racecraft": 0.41,
+   "carStrength": 0.653,
+   "vsTeammatePct": 0.026,
+   "duels": {
+    "quali": {
+     "won": 11,
+     "lost": 11
+    },
+    "race": {
+     "won": 12,
+     "lost": 6
+    }
+   },
+   "breakdownIndex": 70.3,
+   "starts": 22
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2024,
+   "media": 70.2,
+   "pace": 70.3,
+   "tier": "average",
+   "extractionPct": 0.011,
+   "extractionSdPct": 0.3,
+   "extractionSec": 0.009,
+   "racecraft": -0.02,
+   "carStrength": 0.712,
+   "vsTeammatePct": -0.243,
+   "duels": {
+    "quali": {
+     "won": 5,
+     "lost": 18
+    },
+    "race": {
+     "won": 7,
+     "lost": 14
+    }
+   },
+   "breakdownIndex": 41.5,
+   "starts": 24
+  },
+  {
+   "driverId": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "year": 2025,
+   "media": 68.9,
+   "pace": 69.7,
+   "tier": "average",
+   "extractionPct": -0.009,
+   "extractionSdPct": 0.307,
+   "extractionSec": -0.007,
+   "racecraft": -0.24,
+   "carStrength": 0.482,
+   "vsTeammatePct": -0.294,
+   "duels": {
+    "quali": {
+     "won": 5,
+     "lost": 19
+    },
+    "race": {
+     "won": 3,
+     "lost": 18
+    }
+   },
+   "breakdownIndex": 29.6,
+   "starts": 24
+  },
+  {
+   "driverId": "max-verstappen",
+   "name": "Max Verstappen",
+   "year": 2015,
+   "media": 73.3,
+   "pace": 72.8,
+   "tier": "solid",
+   "extractionPct": 0.111,
+   "extractionSdPct": 0.277,
+   "extractionSec": 0.102,
+   "racecraft": 0.63,
+   "carStrength": 0.535,
+   "vsTeammatePct": 0.21,
+   "duels": {
+    "quali": {
+     "won": 8,
+     "lost": 8
+    },
+    "race": {
+     "won": 5,
+     "lost": 6
+    }
+   },
+   "breakdownIndex": 71.2,
+   "starts": 19
+  },
+  {
+   "driverId": "max-verstappen",
+   "name": "Max Verstappen",
+   "year": 2016,
+   "media": 75.3,
+   "pace": 73.7,
+   "tier": "solid",
+   "extractionPct": 0.144,
+   "extractionSdPct": 0.239,
+   "extractionSec": 0.128,
+   "racecraft": 0.96,
+   "carStrength": 0.747,
+   "vsTeammatePct": -0.212,
+   "duels": {
+    "quali": {
+     "won": 9,
+     "lost": 11
+    },
+    "race": {
+     "won": 9,
+     "lost": 10
+    }
+   },
+   "breakdownIndex": 50.1,
+   "starts": 21
+  },
+  {
+   "driverId": "max-verstappen",
+   "name": "Max Verstappen",
+   "year": 2017,
+   "media": 78.9,
+   "pace": 78.8,
+   "tier": "solid",
+   "extractionPct": 0.337,
+   "extractionSdPct": 0.251,
+   "extractionSec": 0.296,
+   "racecraft": 1.26,
+   "carStrength": 0.6,
+   "vsTeammatePct": 0.34,
+   "duels": {
+    "quali": {
+     "won": 12,
+     "lost": 8
+    },
+    "race": {
+     "won": 5,
+     "lost": 5
+    }
+   },
+   "breakdownIndex": 83.1,
+   "starts": 20
+  },
+  {
+   "driverId": "max-verstappen",
+   "name": "Max Verstappen",
+   "year": 2018,
+   "media": 81.8,
+   "pace": 80.5,
+   "tier": "top",
+   "extractionPct": 0.4,
+   "extractionSdPct": 0.237,
+   "extractionSec": 0.343,
+   "racecraft": 1.62,
+   "carStrength": 0.549,
+   "vsTeammatePct": 0.44,
+   "duels": {
+    "quali": {
+     "won": 15,
+     "lost": 5
+    },
+    "race": {
+     "won": 9,
+     "lost": 4
+    }
+   },
+   "breakdownIndex": 79.1,
+   "starts": 21
+  },
+  {
+   "driverId": "max-verstappen",
+   "name": "Max Verstappen",
+   "year": 2019,
+   "media": 85.0,
+   "pace": 82.9,
+   "tier": "top",
+   "extractionPct": 0.486,
+   "extractionSdPct": 0.213,
+   "extractionSec": 0.414,
+   "racecraft": 2.38,
+   "carStrength": 0.545,
+   "vsTeammatePct": 0.535,
+   "duels": {
+    "quali": {
+     "won": 16,
+     "lost": 2
+    },
+    "race": {
+     "won": 15,
+     "lost": 5
+    }
+   },
+   "breakdownIndex": 93.8,
+   "starts": 21
+  },
+  {
+   "driverId": "max-verstappen",
+   "name": "Max Verstappen",
+   "year": 2020,
+   "media": 87.5,
+   "pace": 84.6,
+   "tier": "elite",
+   "extractionPct": 0.538,
+   "extractionSdPct": 0.232,
+   "extractionSec": 0.425,
+   "racecraft": 2.8,
+   "carStrength": 0.562,
+   "vsTeammatePct": 0.742,
+   "duels": {
+    "quali": {
+     "won": 17,
+     "lost": 0
+    },
+    "race": {
+     "won": 11,
+     "lost": 2
+    }
+   },
+   "breakdownIndex": 90.4,
+   "starts": 17
+  },
+  {
+   "driverId": "max-verstappen",
+   "name": "Max Verstappen",
+   "year": 2021,
+   "media": 90.0,
+   "pace": 86.6,
+   "tier": "elite",
+   "extractionPct": 0.591,
+   "extractionSdPct": 0.254,
+   "extractionSec": 0.474,
+   "racecraft": 3.15,
+   "carStrength": 0.624,
+   "vsTeammatePct": 0.618,
+   "duels": {
+    "quali": {
+     "won": 20,
+     "lost": 1
+    },
+    "race": {
+     "won": 19,
+     "lost": 3
+    }
+   },
+   "breakdownIndex": 92.1,
+   "starts": 22
+  },
+  {
+   "driverId": "max-verstappen",
+   "name": "Max Verstappen",
+   "year": 2022,
+   "media": 89.4,
+   "pace": 85.3,
+   "tier": "elite",
+   "extractionPct": 0.537,
+   "extractionSdPct": 0.279,
+   "extractionSec": 0.444,
+   "racecraft": 2.96,
+   "carStrength": 0.881,
+   "vsTeammatePct": 0.642,
+   "duels": {
+    "quali": {
+     "won": 17,
+     "lost": 4
+    },
+    "race": {
+     "won": 16,
+     "lost": 4
+    }
+   },
+   "breakdownIndex": 71.9,
+   "starts": 22
+  },
+  {
+   "driverId": "max-verstappen",
+   "name": "Max Verstappen",
+   "year": 2023,
+   "media": 91.1,
+   "pace": 87.3,
+   "tier": "elite",
+   "extractionPct": 0.608,
+   "extractionSdPct": 0.291,
+   "extractionSec": 0.509,
+   "racecraft": 3.18,
+   "carStrength": 0.835,
+   "vsTeammatePct": 0.85,
+   "duels": {
+    "quali": {
+     "won": 19,
+     "lost": 0
+    },
+    "race": {
+     "won": 19,
+     "lost": 2
+    }
+   },
+   "breakdownIndex": 81.8,
+   "starts": 22
+  },
+  {
+   "driverId": "max-verstappen",
+   "name": "Max Verstappen",
+   "year": 2024,
+   "media": 90.2,
+   "pace": 84.7,
+   "tier": "elite",
+   "extractionPct": 0.521,
+   "extractionSdPct": 0.28,
+   "extractionSec": 0.432,
+   "racecraft": 3.34,
+   "carStrength": 0.623,
+   "vsTeammatePct": 0.611,
+   "duels": {
+    "quali": {
+     "won": 22,
+     "lost": 1
+    },
+    "race": {
+     "won": 22,
+     "lost": 0
+    }
+   },
+   "breakdownIndex": 93.4,
+   "starts": 24
+  },
+  {
+   "driverId": "max-verstappen",
+   "name": "Max Verstappen",
+   "year": 2025,
+   "media": 87.6,
+   "pace": 81.2,
+   "tier": "elite",
+   "extractionPct": 0.398,
+   "extractionSdPct": 0.275,
+   "extractionSec": 0.321,
+   "racecraft": 3.28,
+   "carStrength": 0.451,
+   "vsTeammatePct": 0.787,
+   "duels": {
+    "quali": {
+     "won": 23,
+     "lost": 0
+    },
+    "race": {
+     "won": 23,
+     "lost": 1
+    }
+   },
+   "breakdownIndex": 95.9,
+   "starts": 24
+  },
+  {
+   "driverId": "max-verstappen",
+   "name": "Max Verstappen",
+   "year": 2026,
+   "media": 84.6,
+   "pace": 77.8,
+   "tier": "top",
+   "extractionPct": 0.281,
+   "extractionSdPct": 0.314,
+   "extractionSec": 0.245,
+   "racecraft": 3.03,
+   "carStrength": 0.749,
+   "vsTeammatePct": 0.241,
+   "duels": {
+    "quali": {
+     "won": 15,
+     "lost": 3
+    },
+    "race": {
+     "won": 15,
+     "lost": 2
+    }
+   },
+   "breakdownIndex": 78.8,
+   "starts": 20
+  },
+  {
+   "driverId": "jenson-button",
+   "name": "Jenson Button",
+   "year": 2009,
+   "media": 75.0,
+   "pace": 73.2,
+   "tier": "solid",
+   "extractionPct": 0.145,
+   "extractionSdPct": 0.264,
+   "extractionSec": 0.131,
+   "racecraft": 1.0,
+   "carStrength": 0.538,
+   "vsTeammatePct": -0.362,
+   "duels": {
+    "quali": {
+     "won": 6,
+     "lost": 10
+    },
+    "race": {
+     "won": 11,
+     "lost": 5
+    }
+   },
+   "breakdownIndex": 49.4,
+   "starts": 17
+  },
+  {
+   "driverId": "jenson-button",
+   "name": "Jenson Button",
+   "year": 2010,
+   "media": 76.9,
+   "pace": 74.9,
+   "tier": "solid",
+   "extractionPct": 0.214,
+   "extractionSdPct": 0.252,
+   "extractionSec": 0.191,
+   "racecraft": 1.17,
+   "carStrength": 0.766,
+   "vsTeammatePct": -0.172,
+   "duels": {
+    "quali": {
+     "won": 5,
+     "lost": 14
+    },
+    "race": {
+     "won": 6,
+     "lost": 11
+    }
+   },
+   "breakdownIndex": 33.0,
+   "starts": 19
+  },
+  {
+   "driverId": "jenson-button",
+   "name": "Jenson Button",
+   "year": 2011,
+   "media": 76.7,
+   "pace": 74.0,
+   "tier": "solid",
+   "extractionPct": 0.169,
+   "extractionSdPct": 0.264,
+   "extractionSec": 0.153,
+   "racecraft": 1.26,
+   "carStrength": 0.78,
+   "vsTeammatePct": -0.287,
+   "duels": {
+    "quali": {
+     "won": 5,
+     "lost": 14
+    },
+    "race": {
+     "won": 9,
+     "lost": 7
+    }
+   },
+   "breakdownIndex": 54.8,
+   "starts": 19
+  },
+  {
+   "driverId": "jenson-button",
+   "name": "Jenson Button",
+   "year": 2012,
+   "media": 74.2,
+   "pace": 72.6,
+   "tier": "solid",
+   "extractionPct": 0.105,
+   "extractionSdPct": 0.248,
+   "extractionSec": 0.096,
+   "racecraft": 0.79,
+   "carStrength": 0.826,
+   "vsTeammatePct": -0.315,
+   "duels": {
+    "quali": {
+     "won": 3,
+     "lost": 17
+    },
+    "race": {
+     "won": 6,
+     "lost": 10
+    }
+   },
+   "breakdownIndex": 25.7,
+   "starts": 20
+  },
+  {
+   "driverId": "charles-leclerc",
+   "name": "Charles Leclerc",
+   "year": 2019,
+   "media": 76.0,
+   "pace": 76.8,
+   "tier": "solid",
+   "extractionPct": 0.257,
+   "extractionSdPct": 0.25,
+   "extractionSec": 0.219,
+   "racecraft": 0.53,
+   "carStrength": 0.905,
+   "vsTeammatePct": 0.057,
+   "duels": {
+    "quali": {
+     "won": 11,
+     "lost": 9
+    },
+    "race": {
+     "won": 7,
+     "lost": 11
+    }
+   },
+   "breakdownIndex": 62.9,
+   "starts": 21
+  },
+  {
+   "driverId": "charles-leclerc",
+   "name": "Charles Leclerc",
+   "year": 2020,
+   "media": 77.6,
+   "pace": 79.0,
+   "tier": "solid",
+   "extractionPct": 0.332,
+   "extractionSdPct": 0.242,
+   "extractionSec": 0.262,
+   "racecraft": 0.87,
+   "carStrength": 0.513,
+   "vsTeammatePct": 0.347,
+   "duels": {
+    "quali": {
+     "won": 13,
+     "lost": 4
+    },
+    "race": {
+     "won": 10,
+     "lost": 4
+    }
+   },
+   "breakdownIndex": 85.3,
+   "starts": 17
+  },
+  {
+   "driverId": "charles-leclerc",
+   "name": "Charles Leclerc",
+   "year": 2021,
+   "media": 79.1,
+   "pace": 79.7,
+   "tier": "solid",
+   "extractionPct": 0.345,
+   "extractionSdPct": 0.252,
+   "extractionSec": 0.277,
+   "racecraft": 0.96,
+   "carStrength": 0.412,
+   "vsTeammatePct": 0.045,
+   "duels": {
+    "quali": {
+     "won": 11,
+     "lost": 10
+    },
+    "race": {
+     "won": 14,
+     "lost": 7
+    }
+   },
+   "breakdownIndex": 64.0,
+   "starts": 21
+  },
+  {
+   "driverId": "charles-leclerc",
+   "name": "Charles Leclerc",
+   "year": 2022,
+   "media": 78.6,
+   "pace": 79.5,
+   "tier": "solid",
+   "extractionPct": 0.333,
+   "extractionSdPct": 0.277,
+   "extractionSec": 0.275,
+   "racecraft": 0.82,
+   "carStrength": 1,
+   "vsTeammatePct": 0.109,
+   "duels": {
+    "quali": {
+     "won": 13,
+     "lost": 9
+    },
+    "race": {
+     "won": 11,
+     "lost": 8
+    }
+   },
+   "breakdownIndex": 65.2,
+   "starts": 22
+  },
+  {
+   "driverId": "charles-leclerc",
+   "name": "Charles Leclerc",
+   "year": 2023,
+   "media": 78.2,
+   "pace": 79.0,
+   "tier": "solid",
+   "extractionPct": 0.315,
+   "extractionSdPct": 0.282,
+   "extractionSec": 0.264,
+   "racecraft": 0.87,
+   "carStrength": 0.656,
+   "vsTeammatePct": 0.046,
+   "duels": {
+    "quali": {
+     "won": 15,
+     "lost": 7
+    },
+    "race": {
+     "won": 11,
+     "lost": 6
+    }
+   },
+   "breakdownIndex": 66.6,
+   "starts": 21
+  },
+  {
+   "driverId": "charles-leclerc",
+   "name": "Charles Leclerc",
+   "year": 2024,
+   "media": 78.6,
+   "pace": 78.8,
+   "tier": "solid",
+   "extractionPct": 0.314,
+   "extractionSdPct": 0.267,
+   "extractionSec": 0.261,
+   "racecraft": 0.87,
+   "carStrength": 0.616,
+   "vsTeammatePct": 0.172,
+   "duels": {
+    "quali": {
+     "won": 15,
+     "lost": 9
+    },
+    "race": {
+     "won": 15,
+     "lost": 8
+    }
+   },
+   "breakdownIndex": 70.8,
+   "starts": 24
+  },
+  {
+   "driverId": "charles-leclerc",
+   "name": "Charles Leclerc",
+   "year": 2025,
+   "media": 76.3,
+   "pace": 76.9,
+   "tier": "solid",
+   "extractionPct": 0.247,
+   "extractionSdPct": 0.304,
+   "extractionSec": 0.2,
+   "racecraft": 0.71,
+   "carStrength": 0.482,
+   "vsTeammatePct": 0.294,
+   "duels": {
+    "quali": {
+     "won": 19,
+     "lost": 5
+    },
+    "race": {
+     "won": 18,
+     "lost": 3
+    }
+   },
+   "breakdownIndex": 91.9,
+   "starts": 24
+  },
+  {
+   "driverId": "nigel-mansell",
+   "name": "Nigel Mansell",
+   "year": 1986,
+   "media": 79.3,
+   "pace": 78.7,
+   "tier": "solid",
+   "extractionPct": 0.915,
+   "extractionSdPct": 0.225,
+   "extractionSec": 0.766,
+   "racecraft": 1.19,
+   "carStrength": 0.92,
+   "vsTeammatePct": 0.117,
+   "duels": {
+    "quali": {
+     "won": 8,
+     "lost": 8
+    },
+    "race": {
+     "won": 6,
+     "lost": 5
+    }
+   },
+   "breakdownIndex": 67.4,
+   "starts": 16
+  },
+  {
+   "driverId": "nigel-mansell",
+   "name": "Nigel Mansell",
+   "year": 1987,
+   "media": 81.2,
+   "pace": 80.9,
+   "tier": "top",
+   "extractionPct": 1.126,
+   "extractionSdPct": 0.227,
+   "extractionSec": 0.939,
+   "racecraft": 1.25,
+   "carStrength": 1,
+   "vsTeammatePct": 0.489,
+   "duels": {
+    "quali": {
+     "won": 10,
+     "lost": 5
+    },
+    "race": {
+     "won": 5,
+     "lost": 4
+    }
+   },
+   "breakdownIndex": 62.7,
+   "starts": 14
+  },
+  {
+   "driverId": "nigel-mansell",
+   "name": "Nigel Mansell",
+   "year": 1988,
+   "media": 81.4,
+   "pace": 82.2,
+   "tier": "top",
+   "extractionPct": 1.258,
+   "extractionSdPct": 0.212,
+   "extractionSec": 1.07,
+   "racecraft": 1.21,
+   "carStrength": 0.517,
+   "vsTeammatePct": 0.77,
+   "duels": {
+    "quali": {
+     "won": 13,
+     "lost": 1
+    },
+    "race": {
+     "won": 2,
+     "lost": 3
+    }
+   },
+   "breakdownIndex": 91.3,
+   "starts": 14
+  },
+  {
+   "driverId": "nigel-mansell",
+   "name": "Nigel Mansell",
+   "year": 1989,
+   "media": 79.8,
+   "pace": 79.6,
+   "tier": "solid",
+   "extractionPct": 0.984,
+   "extractionSdPct": 0.217,
+   "extractionSec": 0.804,
+   "racecraft": 0.97,
+   "carStrength": 0.607,
+   "vsTeammatePct": 0.185,
+   "duels": {
+    "quali": {
+     "won": 7,
+     "lost": 7
+    },
+    "race": {
+     "won": 2,
+     "lost": 0
+    }
+   },
+   "breakdownIndex": 72.5,
+   "starts": 15
+  },
+  {
+   "driverId": "nigel-mansell",
+   "name": "Nigel Mansell",
+   "year": 1990,
+   "media": 78.1,
+   "pace": 77.8,
+   "tier": "solid",
+   "extractionPct": 0.771,
+   "extractionSdPct": 0.219,
+   "extractionSec": 0.612,
+   "racecraft": 0.81,
+   "carStrength": 0.782,
+   "vsTeammatePct": -0.125,
+   "duels": {
+    "quali": {
+     "won": 8,
+     "lost": 8
+    },
+    "race": {
+     "won": 3,
+     "lost": 5
+    }
+   },
+   "breakdownIndex": 31.0,
+   "starts": 16
+  },
+  {
+   "driverId": "nigel-mansell",
+   "name": "Nigel Mansell",
+   "year": 1991,
+   "media": 76.2,
+   "pace": 76.3,
+   "tier": "solid",
+   "extractionPct": 0.607,
+   "extractionSdPct": 0.239,
+   "extractionSec": 0.486,
+   "racecraft": 0.68,
+   "carStrength": 1,
+   "vsTeammatePct": 0.09,
+   "duels": {
+    "quali": {
+     "won": 6,
+     "lost": 10
+    },
+    "race": {
+     "won": 7,
+     "lost": 3
+    }
+   },
+   "breakdownIndex": 73.1,
+   "starts": 16
+  },
+  {
+   "driverId": "nigel-mansell",
+   "name": "Nigel Mansell",
+   "year": 1992,
+   "media": 79.2,
+   "pace": 79.9,
+   "tier": "solid",
+   "extractionPct": 0.87,
+   "extractionSdPct": 0.258,
+   "extractionSec": 0.69,
+   "racecraft": 0.69,
+   "carStrength": 1,
+   "vsTeammatePct": 1.057,
+   "duels": {
+    "quali": {
+     "won": 14,
+     "lost": 2
+    },
+    "race": {
+     "won": 11,
+     "lost": 0
+    }
+   },
+   "breakdownIndex": 81.0,
+   "starts": 16
+  },
+  {
+   "driverId": "rubens-barrichello",
+   "name": "Rubens Barrichello",
+   "year": 2000,
+   "media": 77.0,
+   "pace": 77.8,
+   "tier": "solid",
+   "extractionPct": 0.538,
+   "extractionSdPct": 0.261,
+   "extractionSec": 0.436,
+   "racecraft": 0.35,
+   "carStrength": 0.558,
+   "vsTeammatePct": -0.529,
+   "duels": {
+    "quali": {
+     "won": 2,
+     "lost": 15
+    },
+    "race": {
+     "won": 3,
+     "lost": 9
+    }
+   },
+   "breakdownIndex": 23.6,
+   "starts": 17
+  },
+  {
+   "driverId": "rubens-barrichello",
+   "name": "Rubens Barrichello",
+   "year": 2001,
+   "media": 74.9,
+   "pace": 76.1,
+   "tier": "solid",
+   "extractionPct": 0.391,
+   "extractionSdPct": 0.298,
+   "extractionSec": 0.306,
+   "racecraft": 0.13,
+   "carStrength": 0.673,
+   "vsTeammatePct": -0.722,
+   "duels": {
+    "quali": {
+     "won": 1,
+     "lost": 16
+    },
+    "race": {
+     "won": 1,
+     "lost": 13
+    }
+   },
+   "breakdownIndex": 13.3,
+   "starts": 17
+  },
+  {
+   "driverId": "rubens-barrichello",
+   "name": "Rubens Barrichello",
+   "year": 2002,
+   "media": 77.0,
+   "pace": 78.0,
+   "tier": "solid",
+   "extractionPct": 0.486,
+   "extractionSdPct": 0.313,
+   "extractionSec": 0.373,
+   "racecraft": 0.37,
+   "carStrength": 0.813,
+   "vsTeammatePct": -0.264,
+   "duels": {
+    "quali": {
+     "won": 4,
+     "lost": 13
+    },
+    "race": {
+     "won": 4,
+     "lost": 9
+    }
+   },
+   "breakdownIndex": 35.2,
+   "starts": 15
+  },
+  {
+   "driverId": "rubens-barrichello",
+   "name": "Rubens Barrichello",
+   "year": 2003,
+   "media": 76.6,
+   "pace": 79.0,
+   "tier": "solid",
+   "extractionPct": 0.519,
+   "extractionSdPct": 0.322,
+   "extractionSec": 0.412,
+   "racecraft": 0.19,
+   "carStrength": 0.654,
+   "vsTeammatePct": 0.123,
+   "duels": {
+    "quali": {
+     "won": 6,
+     "lost": 10
+    },
+    "race": {
+     "won": 4,
+     "lost": 10
+    }
+   },
+   "breakdownIndex": 52.9,
+   "starts": 16
+  },
+  {
+   "driverId": "rubens-barrichello",
+   "name": "Rubens Barrichello",
+   "year": 2004,
+   "media": 76.5,
+   "pace": 78.1,
+   "tier": "solid",
+   "extractionPct": 0.432,
+   "extractionSdPct": 0.309,
+   "extractionSec": 0.343,
+   "racecraft": 0.18,
+   "carStrength": 0.811,
+   "vsTeammatePct": -0.692,
+   "duels": {
+    "quali": {
+     "won": 4,
+     "lost": 13
+    },
+    "race": {
+     "won": 4,
+     "lost": 14
+    }
+   },
+   "breakdownIndex": 23.5,
+   "starts": 18
+  },
+  {
+   "driverId": "rubens-barrichello",
+   "name": "Rubens Barrichello",
+   "year": 2005,
+   "media": 75.7,
+   "pace": 76.7,
+   "tier": "solid",
+   "extractionPct": 0.351,
+   "extractionSdPct": 0.283,
+   "extractionSec": 0.317,
+   "racecraft": 0.16,
+   "carStrength": 0.635,
+   "vsTeammatePct": -0.165,
+   "duels": {
+    "quali": {
+     "won": 5,
+     "lost": 10
+    },
+    "race": {
+     "won": 5,
+     "lost": 10
+    }
+   },
+   "breakdownIndex": 19.6,
+   "starts": 19
+  },
+  {
+   "driverId": "lando-norris",
+   "name": "Lando Norris",
+   "year": 2019,
+   "media": 72.5,
+   "pace": 73.3,
+   "tier": "solid",
+   "extractionPct": 0.123,
+   "extractionSdPct": 0.265,
+   "extractionSec": 0.105,
+   "racecraft": 0.11,
+   "carStrength": 0.424,
+   "vsTeammatePct": 0.058,
+   "duels": {
+    "quali": {
+     "won": 9,
+     "lost": 10
+    },
+    "race": {
+     "won": 5,
+     "lost": 10
+    }
+   },
+   "breakdownIndex": 57.7,
+   "starts": 21
+  },
+  {
+   "driverId": "lando-norris",
+   "name": "Lando Norris",
+   "year": 2020,
+   "media": 74.5,
+   "pace": 74.7,
+   "tier": "solid",
+   "extractionPct": 0.172,
+   "extractionSdPct": 0.249,
+   "extractionSec": 0.136,
+   "racecraft": 0.34,
+   "carStrength": 0.505,
+   "vsTeammatePct": -0.068,
+   "duels": {
+    "quali": {
+     "won": 8,
+     "lost": 9
+    },
+    "race": {
+     "won": 8,
+     "lost": 7
+    }
+   },
+   "breakdownIndex": 54.4,
+   "starts": 17
+  },
+  {
+   "driverId": "lando-norris",
+   "name": "Lando Norris",
+   "year": 2021,
+   "media": 77.7,
+   "pace": 79.0,
+   "tier": "solid",
+   "extractionPct": 0.32,
+   "extractionSdPct": 0.248,
+   "extractionSec": 0.256,
+   "racecraft": 0.65,
+   "carStrength": 0.541,
+   "vsTeammatePct": 0.42,
+   "duels": {
+    "quali": {
+     "won": 16,
+     "lost": 5
+    },
+    "race": {
+     "won": 14,
+     "lost": 7
+    }
+   },
+   "breakdownIndex": 76.3,
+   "starts": 22
+  },
+  {
+   "driverId": "lando-norris",
+   "name": "Lando Norris",
+   "year": 2022,
+   "media": 77.9,
+   "pace": 78.6,
+   "tier": "solid",
+   "extractionPct": 0.301,
+   "extractionSdPct": 0.271,
+   "extractionSec": 0.248,
+   "racecraft": 0.77,
+   "carStrength": 0.396,
+   "vsTeammatePct": 0.502,
+   "duels": {
+    "quali": {
+     "won": 20,
+     "lost": 2
+    },
+    "race": {
+     "won": 14,
+     "lost": 5
+    }
+   },
+   "breakdownIndex": 90.0,
+   "starts": 22
+  },
+  {
+   "driverId": "lando-norris",
+   "name": "Lando Norris",
+   "year": 2023,
+   "media": 76.3,
+   "pace": 77.0,
+   "tier": "solid",
+   "extractionPct": 0.246,
+   "extractionSdPct": 0.348,
+   "extractionSec": 0.206,
+   "racecraft": 0.66,
+   "carStrength": 0.448,
+   "vsTeammatePct": 0.219,
+   "duels": {
+    "quali": {
+     "won": 16,
+     "lost": 6
+    },
+    "race": {
+     "won": 16,
+     "lost": 5
+    }
+   },
+   "breakdownIndex": 76.5,
+   "starts": 22
+  },
+  {
+   "driverId": "lando-norris",
+   "name": "Lando Norris",
+   "year": 2024,
+   "media": 75.9,
+   "pace": 76.5,
+   "tier": "solid",
+   "extractionPct": 0.229,
+   "extractionSdPct": 0.405,
+   "extractionSec": 0.19,
+   "racecraft": 0.47,
+   "carStrength": 0.794,
+   "vsTeammatePct": 0.273,
+   "duels": {
+    "quali": {
+     "won": 20,
+     "lost": 4
+    },
+    "race": {
+     "won": 16,
+     "lost": 8
+    }
+   },
+   "breakdownIndex": 63.5,
+   "starts": 24
+  },
+  {
+   "driverId": "lando-norris",
+   "name": "Lando Norris",
+   "year": 2025,
+   "media": 72.9,
+   "pace": 73.3,
+   "tier": "solid",
+   "extractionPct": 0.116,
+   "extractionSdPct": 0.453,
+   "extractionSec": 0.094,
+   "racecraft": 0.15,
+   "carStrength": 1,
+   "vsTeammatePct": 0.086,
+   "duels": {
+    "quali": {
+     "won": 14,
+     "lost": 10
+    },
+    "race": {
+     "won": 13,
+     "lost": 10
+    }
+   },
+   "breakdownIndex": 59.2,
+   "starts": 24
+  },
+  {
+   "driverId": "lando-norris",
+   "name": "Lando Norris",
+   "year": 2026,
+   "media": 73.4,
+   "pace": 73.8,
+   "tier": "solid",
+   "extractionPct": 0.138,
+   "extractionSdPct": 0.504,
+   "extractionSec": 0.12,
+   "racecraft": 0.37,
+   "carStrength": 0.831,
+   "vsTeammatePct": 0.166,
+   "duels": {
+    "quali": {
+     "won": 13,
+     "lost": 7
+    },
+    "race": {
+     "won": 10,
+     "lost": 5
+    }
+   },
+   "breakdownIndex": 75.5,
+   "starts": 19
+  },
+  {
+   "driverId": "oscar-piastri",
+   "name": "Oscar Piastri",
+   "year": 2023,
+   "media": 67.8,
+   "pace": 69.2,
+   "tier": "average",
+   "extractionPct": -0.029,
+   "extractionSdPct": 0.366,
+   "extractionSec": -0.024,
+   "racecraft": -0.41,
+   "carStrength": 0.448,
+   "vsTeammatePct": -0.219,
+   "duels": {
+    "quali": {
+     "won": 6,
+     "lost": 16
+    },
+    "race": {
+     "won": 5,
+     "lost": 16
+    }
+   },
+   "breakdownIndex": 22.8,
+   "starts": 22
+  },
+  {
+   "driverId": "oscar-piastri",
+   "name": "Oscar Piastri",
+   "year": 2024,
+   "media": 69.0,
+   "pace": 69.4,
+   "tier": "average",
+   "extractionPct": -0.022,
+   "extractionSdPct": 0.407,
+   "extractionSec": -0.018,
+   "racecraft": -0.32,
+   "carStrength": 0.794,
+   "vsTeammatePct": -0.273,
+   "duels": {
+    "quali": {
+     "won": 4,
+     "lost": 20
+    },
+    "race": {
+     "won": 8,
+     "lost": 16
+    }
+   },
+   "breakdownIndex": 27.1,
+   "starts": 24
+  },
+  {
+   "driverId": "oscar-piastri",
+   "name": "Oscar Piastri",
+   "year": 2025,
+   "media": 69.0,
+   "pace": 70.1,
+   "tier": "average",
+   "extractionPct": 0.005,
+   "extractionSdPct": 0.453,
+   "extractionSec": 0.004,
+   "racecraft": -0.38,
+   "carStrength": 1,
+   "vsTeammatePct": -0.086,
+   "duels": {
+    "quali": {
+     "won": 10,
+     "lost": 14
+    },
+    "race": {
+     "won": 10,
+     "lost": 13
+    }
+   },
+   "breakdownIndex": 45.4,
+   "starts": 24
+  },
+  {
+   "driverId": "oscar-piastri",
+   "name": "Oscar Piastri",
+   "year": 2026,
+   "media": 68.2,
+   "pace": 69.4,
+   "tier": "average",
+   "extractionPct": -0.02,
+   "extractionSdPct": 0.504,
+   "extractionSec": -0.018,
+   "racecraft": -0.52,
+   "carStrength": 0.831,
+   "vsTeammatePct": -0.166,
+   "duels": {
+    "quali": {
+     "won": 7,
+     "lost": 13
+    },
+    "race": {
+     "won": 5,
+     "lost": 10
+    }
+   },
+   "breakdownIndex": 28.4,
+   "starts": 18
+  }
+ ]
+}
