@@ -783,12 +783,14 @@
       "source": "SRS 4.2 (equivalencia de los dos modos); mistakes.test.js mide la pérdida por trompo y salida ancha frente al modo rápido."
     },
     "smoke": {
-      "$comment": "§3.1 sk/skr (rate 0-100): humo de neumático (1) en el trompo a slideRate y en el bloqueo a lockupRate; polvo (5) en hierba o grava a dustRate por encima de dustMinKmh. Los tipos 2-4 (avería) los da car.failure (INC-3).",
+      "$comment": "§3.1 sk/skr (rate 0-100): humo de neumático (1) en el trompo a slideRate y en el bloqueo a lockupRate; polvo (5) en hierba o grava a dustRate por encima de dustMinKmh. Los tipos 2-4 y 6 (avería) los da car.failure (INC-3): en el síntoma de una avería progresiva crecen desde symptomStartShare × failureRate hasta failureRate al parar, y tras parar se apagan en failureFadeSec (el fuego, el doble).",
       "slideRate": 90,
       "lockupRate": 55,
       "dustRate": 70,
       "dustMinKmh": 15,
       "failureRate": 60,
+      "symptomStartShare": 0.3,
+      "failureFadeSec": 25,
       "status": "pending",
       "source": "V: humo blanco a bocanadas de las traseras ≈ 2 s (Baréin 104:29); polvo en la escapatoria (China 39:50). Intensidades de diseño, NV."
     },

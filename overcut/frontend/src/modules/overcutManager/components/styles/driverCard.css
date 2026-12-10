@@ -105,9 +105,8 @@
 }
 
 .dc-title > b {
-  font-size: var(--mn-fs-11);
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: var(--mn-fs-12);
+  font-weight: 600;
   color: var(--mn-accent);
 }
 
@@ -123,7 +122,7 @@
 
 .dc-ident {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 8px;
 }
@@ -374,7 +373,8 @@
   color: var(--mn-text-3);
 }
 
-.dc-gap b {
+.dc-gap b,
+.dc-gap__value {
   font-family: var(--mn-mono);
   font-weight: 500;
 }
@@ -433,7 +433,7 @@
 
 .dc-pitclock__state {
   font-size: var(--mn-fs-11);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--mn-text-2);
 }
 
@@ -663,9 +663,160 @@
   min-width: 0;
 }
 
+/* ---- HUD-R (INCIDENTS.md §7 moment 2): the car from above with its damaged parts lit in place */
+.dc-carmap {
+  flex: none;
+  overflow: visible;
+}
+
+.dc-carmap__body,
+.dc-carmap__cockpit {
+  fill: var(--mn-surface-2);
+  stroke: var(--mn-text-3);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.dc-carmap__cockpit {
+  fill: var(--mn-surface-0);
+}
+
+.dc-carmap__part,
+.dc-carmap__tyre {
+  fill: var(--mn-surface-3);
+  stroke: var(--mn-text-3);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: fill var(--mn-dur-3) var(--mn-ease), stroke var(--mn-dur-3) var(--mn-ease), opacity var(--mn-dur-3) var(--mn-ease);
+}
+
+.dc-carmap__tyre {
+  fill: var(--mn-brand-ink);
+  transition: fill var(--mn-dur-3) var(--mn-ease), stroke var(--mn-dur-3) var(--mn-ease), transform var(--mn-dur-3) var(--mn-ease);
+}
+
+.dc-carmap__arm {
+  fill: none;
+  stroke: var(--mn-text-3);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke var(--mn-dur-3) var(--mn-ease);
+}
+
+.dc-carmap [data-level="1"] {
+  fill: var(--mn-warn-soft);
+  stroke: var(--mn-warn);
+}
+
+.dc-carmap [data-level="2"] {
+  fill: var(--mn-neg-soft);
+  stroke: var(--mn-neg);
+}
+
+.dc-carmap .dc-carmap__arm[data-level="1"] {
+  fill: none;
+}
+
+.dc-carmap .dc-carmap__arm[data-level="2"] {
+  fill: none;
+  stroke-dasharray: 3 2;
+}
+
+/* Lost: the part is gone - only its dashed ghost stays where it was. */
+.dc-carmap [data-level="3"] {
+  fill: none;
+  stroke: var(--mn-neg);
+  stroke-dasharray: 2 2;
+  opacity: 0.6;
+}
+
+.dc-carmap__tyre[data-puncture] {
+  fill: var(--mn-neg-soft);
+  stroke: var(--mn-neg);
+}
+
+.dc-carmap__flat {
+  fill: none;
+  stroke: var(--mn-neg);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* The engine's smoke by kind: steam (bone), oil smoke (the info blue-grey), fire (red). */
+.dc-carmap [data-part="engine"][data-smoke="2"] {
+  fill: rgba(241, 239, 232, 0.16);
+  stroke: var(--mn-text);
+}
+
+.dc-carmap [data-part="engine"][data-smoke="3"] {
+  fill: rgba(90, 162, 230, 0.18);
+  stroke: var(--mn-info);
+}
+
+.dc-carmap [data-part="engine"][data-smoke="4"] {
+  fill: var(--mn-neg-soft);
+  stroke: var(--mn-neg);
+}
+
+/* Limping: the whole outline in the warning tone. */
+.dc-carmap[data-limp] .dc-carmap__body {
+  stroke: var(--mn-warn);
+}
+
+.dc-carmap.is-mini .dc-carmap__part,
+.dc-carmap.is-mini .dc-carmap__tyre,
+.dc-carmap.is-mini .dc-carmap__body {
+  stroke-width: 3;
+}
+
+.dc-carmap.is-mini .dc-carmap__cockpit {
+  display: none;
+}
+
+.dc-damage.lv-ctl {
+  align-items: start;
+}
+
+.dc-damage .dc-carmap {
+  justify-self: center;
+}
+
+/* The damage row keeps its height in a short card: the body scrolls instead of squeezing it over its neighbours. */
+.dc-body > * {
+  flex-shrink: 0;
+}
+
+/* Short windows (1366 × 768): a smaller car beside the words. */
+@media (max-height: 900px) {
+  .dc-damage .dc-carmap {
+    width: 28px;
+    height: 52px;
+  }
+}
+
+/* Every lit part in words, on as many lines as it takes (never cut off; hud.css keeps the other card values on one). */
+.lv-cards .lv-card .dc-damage .lv-ctl__value small,
+.dc-damage .lv-ctl__value small {
+  flex: 1 1 100%;
+  min-width: 0;
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+.lv-damage-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mn-s-1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dc-col,
-  .dc-order {
+  .dc-order,
+  .dc-carmap__part,
+  .dc-carmap__tyre,
+  .dc-carmap__arm {
     transition: none;
   }
 }

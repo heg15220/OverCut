@@ -54,9 +54,52 @@
   vertical-align: middle;
 }
 
-.lv-row__tag[data-tag="incident"] {
-  background: none;
-  color: var(--mn-flag-yellow);
+/* ---- HUD-R: the rows slide to their new place (Broadcast.js useSlidingRows) and carry one incident mark each */
+.lv-tower__rows > .lv-row {
+  position: relative;
+  transition: background-color var(--mn-dur-1) var(--mn-ease), transform var(--mn-dur-3) var(--mn-ease);
+}
+
+/* The row that gains places passes over the one it overtakes. */
+.lv-tower__rows > .lv-row[data-sliding="up"] {
+  z-index: 1;
+  background: var(--mn-surface-2);
+}
+
+.lv-row__mark {
+  display: inline-flex;
+  justify-content: center;
+  color: var(--mn-text-3);
+}
+
+.lv-row__mark[data-tone="neg"] { color: var(--mn-neg); }
+.lv-row__mark[data-tone="warn"] { color: var(--mn-warn); }
+.lv-row__mark[data-tone="info"] { color: var(--mn-info); }
+.lv-row__mark[data-tone="best"] { color: var(--mn-best); }
+
+/* A fresh incident's mark comes in once (a short drop and fade), then stays still for its holdSec. */
+.lv-row__mark[data-recent] > svg {
+  animation: lv-mark-in var(--mn-dur-3) var(--mn-ease) both;
+}
+
+@keyframes lv-mark-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-tower__rows > .lv-row {
+    transition: none;
+  }
+  .lv-row__mark[data-recent] > svg {
+    animation: none;
+  }
 }
 
 .lv-row__tag[data-tag="finished"] {

@@ -545,7 +545,7 @@
           "properties": {"$comment": {"type": "string"}, "giveBackShare": {"type": "number", "minimum": 0, "maximum": 1}, "status": {"$ref": "#/properties/crash/definitions/status"}, "source": {"type": "string", "minLength": 1}}
         },
         "smoke": {
-          "type": "object", "additionalProperties": false, "required": ["slideRate", "lockupRate", "dustRate", "dustMinKmh", "failureRate", "status", "source"],
+          "type": "object", "additionalProperties": false, "required": ["slideRate", "lockupRate", "dustRate", "dustMinKmh", "failureRate", "symptomStartShare", "failureFadeSec", "status", "source"],
           "properties": {
             "$comment": {"type": "string"},
             "slideRate": {"type": "number", "minimum": 0, "maximum": 100},
@@ -553,6 +553,8 @@
             "dustRate": {"type": "number", "minimum": 0, "maximum": 100},
             "dustMinKmh": {"type": "number", "minimum": 0, "maximum": 200},
             "failureRate": {"type": "number", "minimum": 0, "maximum": 100},
+            "symptomStartShare": {"type": "number", "minimum": 0, "maximum": 1},
+            "failureFadeSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 300},
             "status": {"$ref": "#/properties/crash/definitions/status"},
             "source": {"type": "string", "minLength": 1}
           }

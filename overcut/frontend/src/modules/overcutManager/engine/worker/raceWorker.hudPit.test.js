@@ -94,10 +94,12 @@ describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and
   // parts damaged in the race: new engine state, deliberate). With race-physics.json crash.enabled false the engine
   // hashes as the tree before INC-1 (checked against a976a085 with the same walk in Node: 6c782475…, 9bd69824…,
   // 7d09cd89… - not the three recorded before this comment either: those were already stale on a976a085).
+  // All three re-recorded on 10/12/2026 after merging INC-1/INC-2 with INC-3/INC-4 (afd5bc78) and the step mode's
+  // failure symptom (INCIDENTS §4.4: a progressive failure limps with smoke before it stops; deliberate).
   const RECORDED = {
-    2024: "2c7316c05ec645b1986c5c44dd5c047a03eb0721139df440ef2b07c114d62138",
-    2012: "888d2b9b75944aee221020b5474b29d845ec0a1a3f7dbd8cdc057b1bb6540f7d",
-    2026: "d32d395225048a6967fad43b1cda57c9f4861dfdea33d5e6dffae7801b3b37a2",
+    2024: "820782fc02df4e9b615db01440d85542430c62bb9e39f989c530354035efa0df",
+    2012: "d5c79b060dbfddc878d98beb31f2e93f8bee25204b9f8065461ba165cd134e3a",
+    2026: "12a53e8b1a49979528bbc322c6151df4a35a9cf85ae6f18d5dd266fc75edfbca",
   };
   // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).
   [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {

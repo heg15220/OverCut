@@ -46,7 +46,7 @@ const neutralised = (state, at, virtual) => {
     const inPitBefore = Uint8Array.from(sim.inPit);
     stepOnce(state);
     const shot = snapshot(state);
-    log.push({ t: sim.clock, before, after: Float64Array.from(sim.P), inPitBefore, inPit: Uint8Array.from(sim.inPit), active: Uint8Array.from(sim.active), unlap: sim.neutral && !sim.neutral.virtual ? Uint8Array.from(sim.neutral.unlap) : null, sc: shot.sc, vsc: shot.vsc, pit: shot.map((car) => car.inPit) });
+    log.push({ t: sim.clock, before, after: Float64Array.from(sim.P), inPitBefore, inPit: Uint8Array.from(sim.inPit), active: Uint8Array.from(sim.active), unlap: sim.neutral && !sim.neutral.virtual ? Uint8Array.from(sim.neutral.unlap) : null, sc: shot.sc, vsc: shot.vsc, pit: shot.map((car) => car.inPit), motion: state.cars.map((car) => (shot.find((row) => row.id === car.id) || {}).motion || 0) });
   }
   return { log, events: state.events.slice(from) };
 };
@@ -156,14 +156,19 @@ describe("SIM-5 the safety car on the ring (sc-fisico)", () => {
     let pairs = 0;
     runs.forEach(({ log }) => {
       const recentPit = new Float64Array(log[0].after.length).fill(-Infinity);
+      // INC-1: a car out of control (spin, off, stopped: motion ≠ NORMAL) leaves the racing line and may be passed
+      // (FIA 2024 art. 55.8: «unless a car slows with an obvious problem»), as a car in the pits; 30 s after it is back.
+      const recentOff = new Float64Array(log[0].after.length).fill(-Infinity);
       log.forEach((row) => {
         const n = row.after.length;
         for (let i = 0; i < n; i += 1) if (row.inPit[i] || row.inPitBefore[i]) recentPit[i] = row.t;
+        for (let i = 0; i < n; i += 1) if (row.motion[i]) recentOff[i] = row.t;
         if (!row.sc || row.sc.phase === "DEPLOYED" || row.sc.phase === "PICKUP") return;
         for (let i = 0; i < n; i += 1) {
           for (let j = i + 1; j < n; j += 1) {
             if (!row.active[i] || !row.active[j]) continue;
             if (row.t - recentPit[i] < 30 || row.t - recentPit[j] < 30) continue;
+            if (row.t - recentOff[i] < 30 || row.t - recentOff[j] < 30) continue;
             if (row.unlap && (row.unlap[i] || row.unlap[j])) continue;
             const before = row.before[i] - row.before[j];
             const after = row.after[i] - row.after[j];

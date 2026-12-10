@@ -34,12 +34,15 @@
  * segment of the camera to its label and the fast-forward-to-map option to the playback bar.
  */
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { offsetSpan, pathOf } from "../engine/trackGeometry";
 import HUD_DATA from "../data/balance/hud.json";
-import { Flag, Segmented, Tabs, readableOn } from "./atoms";
-import { IconArrowDown, IconArrowUp, IconChevronLeft, IconChevronRight, IconFlag, IconPlay, IconRadio } from "./icons";
-import { IconCamera, IconCloud, IconDroplet, IconPause, IconRain, IconSun, IconThermometer, IconTimer } from "./icons";
+import { Flag, Segmented, Tabs, Tyre, readableOn } from "./atoms";
+import { IconAlert, IconArrowDown, IconArrowRight, IconArrowUp, IconChevronLeft, IconChevronRight, IconFlag, IconPlay, IconRadio } from "./icons";
+import { MARK_ICON, bannerIconOf, bannerToneOf } from "./incidentIcons";
+import { markTone, markWords } from "./incidentModel";
+import { DUR, TweenNumber, reducedMotion } from "./motion";
+import { IconBattle, IconCamera, IconCloud, IconDroplet, IconPause, IconRain, IconSafetyCar, IconSun, IconThermometer } from "./icons";
 import { t } from "./texts";
 import { headerFlagOf, sectorTone } from "./tower";
 import { bannerText } from "./hudBanners";
@@ -71,15 +74,75 @@ const useMoves = (rows) => {
   return moves;
 };
 
+/**
+ * HUD-R: the row's one mark (incidentModel.rowMarkOf): what happened to the car - retired, crash, failure, spin, off,
+ * limping, contact, damage, penalty, investigation, in the pits, fastest lap - as its icon in its tone, with the words
+ * in the title and for screen readers (RNF-09). Without a mark, an incident flag or the fastest lap still show.
+ */
+const markOfRow = (flags) => flags.mark || (flags.incident ? { kind: "incident" } : flags.fastest ? { kind: "fastest" } : null);
+
+const RowMark = ({ mark }) => {
+  if (!mark) return <span className="lv-row__mark" />;
+  const incident = mark.kind === "incident";
+  const Icon = incident ? IconAlert : MARK_ICON[mark.kind];
+  const words = incident ? t("Incidente", "Incident") : markWords(mark.kind);
+  return (
+    <span className="lv-row__mark" data-mark={mark.kind} data-tone={incident ? "warn" : markTone(mark.kind)} data-recent={mark.recent ? "" : undefined} data-tag={incident ? "incident" : undefined} title={words}>
+      {Icon && <Icon size={16} />}
+      <span className="lv-sr">{words}</span>
+    </span>
+  );
+};
+
+/**
+ * HUD-R (INCIDENTS.md §7 moment 1): the tower moves for real - when the order changes, every row that changed place
+ * starts from where it was (a transform, measured once per change) and slides to its new place in --mn-dur-3 on
+ * --mn-ease (styles/tower.css). Only transform moves (RNF-02); with reduced motion the rows just swap. Folding or
+ * opening the tower re-measures without sliding.
+ */
+const useSlidingRows = (rows, collapsed) => {
+  const listRef = useRef(null);
+  const tops = useRef(new Map());
+  const last = useRef({ order: null, collapsed });
+  const order = rows.map((row) => row.id).join("|");
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const prev = last.current;
+    if (prev.order === order && prev.collapsed === collapsed) return;
+    const items = Array.from(list.children).filter((node) => node.dataset && node.dataset.id !== undefined);
+    const next = new Map(items.map((node) => [node.dataset.id, node.offsetTop]));
+    const slide = prev.order !== null && prev.order !== order && prev.collapsed === collapsed && !reducedMotion();
+    if (slide) {
+      const moved = [];
+      items.forEach((node) => {
+        const before = tops.current.get(node.dataset.id);
+        const after = next.get(node.dataset.id);
+        if (before === undefined || before === after) return;
+        node.style.transition = "none";
+        node.style.transform = `translateY(${before - after}px)`;
+        node.dataset.sliding = before > after ? "up" : "down";
+        moved.push(node);
+      });
+      if (moved.length) {
+        // One layout read for the whole batch, then every row runs to its place on the CSS transition.
+        void list.offsetHeight;
+        moved.forEach((node) => {
+          node.style.transition = "";
+          node.style.transform = "";
+        });
+        setTimeout(() => moved.forEach((node) => delete node.dataset.sliding), DUR[3]);
+      }
+    }
+    tops.current = next;
+    last.current = { order, collapsed };
+  });
+  return listRef;
+};
+
 /** Row tags (HUD-2): each with its words, never a colour alone (RNF-09). */
 const RowTags = ({ flags }) => (
   <>
-    {flags.incident && (
-      <span className="lv-row__tag" data-tag="incident" title={t("Incidente", "Incident")}>
-        <span aria-hidden="true">◆</span>
-        <span className="lv-sr">{t("Incidente", "Incident")}</span>
-      </span>
-    )}
     {flags.outLap && (
       <span className="lv-row__tag" data-tag="out" title={t("Vuelta de salida", "Out lap")}>
         {t("SAL", "OUT")}
@@ -92,7 +155,7 @@ const RowTags = ({ flags }) => (
     )}
     {flags.finished && (
       <span className="lv-row__tag" data-tag="finished" title={t("Terminado", "Finished")}>
-        <IconFlag size={12} />
+        <IconFlag size={16} />
         <span className="lv-sr">{t("Terminado", "Finished")}</span>
       </span>
     )}
@@ -160,15 +223,48 @@ export const ModeStepper = ({ options, value, onChange }) => {
 };
 
 /**
- * The tower. `rows` are { id, position, code, color, value, flags: { user, out, pit, eliminated,
- * fastest, focus, battle, danger, incident, outLap, inLap, finished } }; `modes` is
- * { options, value, onChange } or null; `flag` the flag state { kind, label } (HUD-2: the
- * header is tinted, with the words, for the kinds of hud.json tower.header). VIEW-01 (HUD-C1): `fold`
- * { open, onToggle, rows } - over the picture (hud.json layout) the tower folds to its first `rows` rows
- * plus yours and the one you follow, and the viewer opens or folds it (the view keeps the state, for the
- * zones); without it, the phone fold of always (five rows around your car).
+ * HUD-R2 (DESIGN.md §5.5, §6.5): the battle brackets of the tower. Cars in a fight (flags.battle) that sit next to
+ * each other form one group, drawn as one bracket down the position slots: "start", "mid", "end" (a lone car in a
+ * fight - its rival folded out of view - is "solo").
  */
-export const TimingTower = ({ title, subtitle, modes, rows, onPick, label, flag = null, fold = null, countdown = null }) => {
+export const battleRunsOf = (rows) =>
+  rows.map((row, index) => {
+    if (!row.flags?.battle || row.flags?.out) return null;
+    const up = index > 0 && rows[index - 1].flags?.battle && !rows[index - 1].flags?.out;
+    const down = index < rows.length - 1 && rows[index + 1].flags?.battle && !rows[index + 1].flags?.out;
+    return up && down ? "mid" : up ? "end" : down ? "start" : "solo";
+  });
+
+/** HUD-R2: the interval ruler of a row, 0..1 of hud.json tower.ruler.fullSec (null without a numeric gap). */
+export const rulerShareOf = (gapSec, hud = HUD_DATA) => (Number.isFinite(gapSec) ? Math.max(0.04, Math.min(1, gapSec / (hud.tower.ruler?.fullSec || 3))) : null);
+
+/** HUD-R2: the tyre on a row: compound letter in its ring and the laps on it (words in the title, RNF-09). */
+const RowTyre = ({ tyre }) =>
+  tyre && tyre.compound ? (
+    <span className="lv-row__tyre" title={t(`${tyre.age ?? 0} vueltas con este neumático`, `${tyre.age ?? 0} laps on this tyre`)}>
+      <Tyre compound={tyre.compound} size={16} />
+      <small>{Number.isFinite(tyre.age) ? tyre.age : ""}</small>
+    </span>
+  ) : (
+    <span className="lv-row__tyre" />
+  );
+
+/**
+ * The tower. `rows` are { id, position, code, color, value, gapSec, tyre: { compound, age }, flags: { user, out, pit,
+ * eliminated, fastest, focus, battle, danger, incident, outLap, inLap, finished, drs } }; `modes` is
+ * { options, value, onChange } or null; `flag` the flag state { kind, label } (HUD-2: the header is tinted, with the
+ * words, for the kinds of hud.json tower.header). VIEW-01 (HUD-C1): `fold` { open, onToggle, rows } - over the
+ * picture (hud.json layout) the tower folds to its first `rows` rows plus yours and the one you follow, and the
+ * viewer opens or folds it (the view keeps the state, for the zones); without it, the phone fold of always (five rows
+ * around your car).
+ *
+ * HUD-R2 (DESIGN.md §5.5): the tower is OverCut's pit board. `lap` { now, of } turns the head into the lap board (the
+ * lap in wide figures over the race's laps; with `countdown`, the board turns gold and says the laps left); each row
+ * has its position slot (gold for your cars; green or red for three seconds after it gains or loses a place, with the
+ * arrow), the team edge, the code in wide type, the gap with its ruler under it, the tyre and the one mark; cars in a
+ * fight are bracketed together and the retired cars drop under a divider with their reason.
+ */
+export const TimingTower = ({ title, subtitle, modes, rows, onPick, label, flag = null, fold = null, countdown = null, lap = null }) => {
   const [collapsedOwn, setCollapsedOwn] = useState(true);
   const collapsed = fold ? !fold.open : collapsedOwn;
   const setCollapsed = fold ? (next) => fold.onToggle(!(typeof next === "function" ? next(collapsed) : next)) : setCollapsedOwn;
@@ -177,20 +273,48 @@ export const TimingTower = ({ title, subtitle, modes, rows, onPick, label, flag 
   const userIndex = rows.findIndex((row) => row.flags?.user);
   const anchor = userIndex < 0 ? 0 : userIndex;
   const firstCut = rows.findIndex((row) => row.flags?.danger || row.flags?.eliminated);
+  const firstOut = rows.findIndex((row) => row.flags?.out);
+  const battles = battleRunsOf(rows);
+  const listRef = useSlidingRows(rows, collapsed);
+  const closeSec = HUD_DATA.tower.ruler?.closeSec ?? 1;
+  const board = Boolean(lap && Number.isFinite(lap.now) && Number.isFinite(lap.of));
+  const counting = Boolean(board && countdown && !countdown.last);
   return (
-    <section className={`lv-tower${collapsed ? " is-collapsed" : ""}`} aria-label={label} data-flag={header?.kind}>
-      <header className="lv-tower__head">
-        <strong>{title}</strong>
-        {subtitle && <span className="lv-tower__sub">{subtitle}</span>}
-        {countdown && (
-          <span className={`lv-tower__countdown${countdown.last ? " is-last" : ""}`} role="status" aria-live="polite" data-testid="lap-countdown" data-left={countdown.left}>
-            {countdown.label}
+    <section className={`lv-tower${collapsed ? " is-collapsed" : ""}${board ? " has-board" : ""}`} aria-label={label} data-flag={header?.kind} data-countdown={countdown ? (countdown.last ? "last" : countdown.left) : undefined}>
+      {board ? (
+        <header className="lv-tower__head lv-board" key={countdown ? `cd-${countdown.left}` : "lap"}>
+          <span className="lv-board__lap" role="img" aria-label={t(`Vuelta ${lap.now} de ${lap.of}`, `Lap ${lap.now} of ${lap.of}`)}>
+            <b>{counting ? countdown.left : lap.now}</b>
+            {!counting && <span>/{lap.of}</span>}
           </span>
-        )}
-      </header>
+          {countdown ? (
+            <span className="lv-board__words">
+              <strong className={`lv-tower__countdown${countdown.last ? " is-last" : ""}`} role="status" aria-live="polite" data-testid="lap-countdown" data-left={countdown.left}>
+                {countdown.label}
+              </strong>
+              <span className="lv-tower__sub">{t(`${title} · vuelta ${lap.now}/${lap.of}`, `${title} · lap ${lap.now}/${lap.of}`)}</span>
+            </span>
+          ) : (
+            <span className="lv-board__words">
+              <strong>{title}</strong>
+              <span className="lv-tower__sub">{t("Vuelta", "Lap")}</span>
+            </span>
+          )}
+        </header>
+      ) : (
+        <header className="lv-tower__head">
+          <strong>{title}</strong>
+          {subtitle && <span className="lv-tower__sub">{subtitle}</span>}
+          {countdown && (
+            <span className={`lv-tower__countdown${countdown.last ? " is-last" : ""}`} role="status" aria-live="polite" data-testid="lap-countdown" data-left={countdown.left}>
+              {countdown.label}
+            </span>
+          )}
+        </header>
+      )}
       {header && (
-        <p className="lv-tower__flag" data-flag={header.kind} role="status" aria-label={t("Bandera en pista", "Track flag")}>
-          <i aria-hidden="true" />
+        <p className="lv-tower__flag" data-flag={header.kind} role="status" aria-label={t("Bandera en pista", "Track flag")} key={`flag-${header.kind}`}>
+          <i aria-hidden="true">{header.kind === "sc" || header.kind === "vsc" ? <IconSafetyCar size={16} /> : <IconFlag size={16} />}</i>
           {header.label}
         </p>
       )}
@@ -199,11 +323,13 @@ export const TimingTower = ({ title, subtitle, modes, rows, onPick, label, flag 
           {modes.options.length > MODE_STEP_FROM ? <ModeStepper {...modes} /> : <Segmented label={t("Dato de la torre", "Tower data")} value={modes.value} onChange={modes.onChange} options={modes.options} />}
         </div>
       )}
-      <ol className="lv-tower__rows" aria-label={label}>
+      <ol className="lv-tower__rows" aria-label={label} ref={listRef}>
         {rows.map((row, index) => {
           const f = row.flags || {};
           const move = moves[row.id];
           const far = fold ? index >= fold.rows && !f.user && !f.focus : Math.abs(index - anchor) > 2 && index > 2;
+          const battle = battles[index];
+          const ruler = f.out || f.pit ? null : rulerShareOf(row.gapSec);
           const classes = [
             "lv-row",
             f.user && "is-user",
@@ -214,13 +340,18 @@ export const TimingTower = ({ title, subtitle, modes, rows, onPick, label, flag 
             f.focus && "is-focus",
             f.battle && "is-battle",
             index === firstCut && index > 0 && "is-cut",
+            index === firstOut && index > 0 && "is-first-out",
             far && "is-far",
           ].filter(Boolean).join(" ");
           return (
             <li
               key={row.id}
+              data-id={row.id}
               className={classes}
-              style={{ "--stripe": readableOn(row.color, "#0e1520") }}
+              data-move={move ? (move > 0 ? "up" : "down") : undefined}
+              data-battle={battle || undefined}
+              data-close={ruler !== null && index > 0 && row.gapSec < closeSec ? "" : undefined}
+              style={{ "--stripe": readableOn(row.color, "#0e1520"), ...(ruler === null ? {} : { "--ruler": String(Math.round(ruler * 1000) / 1000) }) }}
               onClick={() => onPick?.(row.id)}
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
@@ -237,13 +368,30 @@ export const TimingTower = ({ title, subtitle, modes, rows, onPick, label, flag 
                 {row.code}
                 {move ? (
                   <span className={`lv-row__move ${move > 0 ? "is-up" : "is-down"}`} title={move > 0 ? t("Gana un puesto", "Gained a place") : t("Pierde un puesto", "Lost a place")}>
-                    {move > 0 ? <IconArrowUp size={12} /> : <IconArrowDown size={12} />}
+                    {move > 0 ? <IconArrowUp size={16} /> : <IconArrowDown size={16} />}
                   </span>
                 ) : null}
+                {(battle === "start" || battle === "solo") && (
+                  <span className="lv-row__battle" title={t("En lucha", "In a fight")}>
+                    <IconBattle size={16} />
+                    <span className="lv-sr">{t("En lucha", "In a fight")}</span>
+                  </span>
+                )}
+                {f.drs && (
+                  <span className="lv-row__tag" data-tag="drs" title={t("DRS abierto", "DRS open")}>
+                    DRS
+                  </span>
+                )}
                 <RowTags flags={f} />
               </span>
-              <span className={`lv-row__value${typeof row.value === "string" && /^\p{L}/u.test(row.value) ? " is-text" : ""}`}>{row.value}</span>
-              <span className="lv-row__mark">{f.fastest ? <IconTimer size={14} title={t("Vuelta rápida", "Fastest lap")} /> : null}</span>
+              {typeof row.value === "string" || typeof row.value === "number" ? (
+                <TweenNumber value={row.value} className={`lv-row__value${typeof row.value === "string" && /^\p{L}/u.test(row.value) ? " is-text" : ""}`} />
+              ) : (
+                <span className="lv-row__value">{row.value}</span>
+              )}
+              <RowTyre tyre={f.out ? null : row.tyre} />
+              <RowMark mark={markOfRow(f)} />
+              {ruler !== null && <i className="lv-row__ruler" aria-hidden="true" />}
             </li>
           );
         })}
@@ -315,7 +463,11 @@ export const StatusStrip = ({ flag, clock, airTemp, rainChance, change, trackTem
       <div>
         <dt>{t("Goma", "Rubber")}</dt>
         <dd className="lv-status__rubber" data-testid="rubber-level" data-level={rubberNow.id || undefined} data-tone={rubberNow.tone || undefined}>
-          {rubberNow.tone === "low" && <span className="lv-status__mark" aria-hidden="true">◆</span>}
+          {rubberNow.tone === "low" && (
+            <span className="lv-status__mark" aria-hidden="true">
+              <IconAlert size={16} />
+            </span>
+          )}
           {rubberNow.label}
         </dd>
       </div>
@@ -491,18 +643,30 @@ export const Dots = ({ value, options, onChange, label, mode = "scale" }) => {
  * HUD-4) adds "watch the replay" when the replay buffer covers it. Words always, never a
  * colour alone (RNF-09); no animation with prefers-reduced-motion (playback.css).
  */
+/**
+ * HUD-3 / HUD-R: the event banner - the kind's icon in its tone, the title and the line in words, the replay button
+ * when the buffer has it. It enters behind the signature wipe (the logo's 45° cut on its leading edge) and holds
+ * still; a new banner is a new element (keyed), so each one makes its own entrance.
+ */
 export const EventBanner = ({ banner, names = {}, onReplay = null }) => {
   if (!banner) return null;
   const words = bannerText(banner, names);
+  const Icon = bannerIconOf(banner);
   return (
-    <div className="lv-eventbanner" role="status" aria-live="polite" data-kind={banner.kind} data-own={banner.own ? "" : undefined} key={banner.key}>
+    <div className="lv-eventbanner" role="status" aria-live="polite" data-kind={banner.kind} data-tone={bannerToneOf(banner)} data-own={banner.own ? "" : undefined} key={banner.key}>
+      {Icon && (
+        <span className="lv-eventbanner__icon" aria-hidden="true">
+          <Icon size={18} />
+        </span>
+      )}
       <strong>{words.title}</strong>
-      {words.line && <span>{words.line}</span>}
+      {words.line && <span className="lv-eventbanner__line">{words.line}</span>}
       {onReplay && (
         <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" onClick={() => onReplay(banner)}>
           {t("Ver repetición", "Watch replay")}
         </button>
       )}
+      <i className="lv-eventbanner__wipe" aria-hidden="true" />
       <i className="lv-eventbanner__rule" aria-hidden="true" />
     </div>
   );
@@ -677,7 +841,8 @@ const TREND_WORD = {
   falling: () => t("bajando", "falling"),
   steady: () => t("estable", "steady"),
 };
-const TREND_GLYPH = { rising: "↑", falling: "↓", steady: "→" };
+/** HUD-R: the trend as an icon of the family (it was a text arrow); the words stay in the label. */
+const TREND_ICON = { rising: IconArrowUp, falling: IconArrowDown, steady: IconArrowRight };
 const TONE_CLASS = { info: "is-info", warn: "is-warn", neg: "is-bad", pos: "is-good" };
 
 /**
@@ -699,8 +864,7 @@ export const TyreTemp = ({ tyreC, window = null, verdict = null, trend = null, s
         {round(tyreC.surface)} °C
         {trend && (
           <span className="lv-tyretemp__trend" aria-hidden="true">
-            {" "}
-            {TREND_GLYPH[trend.dir]}
+            {TREND_ICON[trend.dir] ? React.createElement(TREND_ICON[trend.dir], { size: 16 }) : null}
           </span>
         )}
       </small>

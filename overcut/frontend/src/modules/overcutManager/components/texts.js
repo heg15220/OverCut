@@ -58,6 +58,27 @@ export const STATUS = {
   fuel: () => t("Sin gasolina", "Out of fuel"),
 };
 
+/** INC-3 (INCIDENTS §4.4, RNF-08): the component a failure broke (race-reliability.json failures.byGroup[].component). */
+export const FAILURE = {
+  cooling: () => t("refrigeración", "cooling"),
+  engineInternal: () => t("motor", "engine"),
+  engineBlowUp: () => t("motor roto", "engine blow-up"),
+  engineFire: () => t("fuego en el motor", "engine fire"),
+  turbo: () => t("turbo", "turbo"),
+  mguh: () => t("MGU-H", "MGU-H"),
+  gearbox: () => t("caja de cambios", "gearbox"),
+  stuckGear: () => t("marcha atascada", "stuck in gear"),
+  hydraulics: () => t("hidráulica", "hydraulics"),
+  electronics: () => t("electrónica", "electronics"),
+  ers: () => t("sistema de energía", "energy store"),
+  fuelPressure: () => t("presión de combustible", "fuel pressure"),
+  brakes: () => t("frenos", "brakes"),
+  suspension: () => t("suspensión", "suspension"),
+  wheel: () => t("rueda", "wheel"),
+  aero: () => t("aerodinámica", "aero"),
+  other: () => t("avería", "failure"),
+};
+
 export const MIX = {
   lean: () => t("Lift & coast", "Lift & coast"),
   standard: () => t("Estándar", "Standard"),
@@ -115,6 +136,97 @@ export const DAMAGE_STATE = {
   light: () => t("Daño leve", "Light damage"),
   heavy: () => t("Daño grave", "Heavy damage"),
   destroyed: () => t("Destruido", "Destroyed"),
+};
+
+/**
+ * HUD-R (docs/manager/INCIDENTS.md §3, §7; RNF-08, RNF-09): the words of the live HUD's incident marks, banners and
+ * damage map - every icon and every lit part has its words (title, screen reader, the damage lines).
+ */
+export const INCIDENT = {
+  // the tower's marks, one per car (incidentModel.rowMarkOf)
+  mark: {
+    retired: () => t("Retirado", "Retired"),
+    crash: () => t("Accidente", "Crash"),
+    failure: () => t("Avería", "Failure"),
+    spin: () => t("Trompo", "Spin"),
+    off: () => t("Fuera de pista", "Off track"),
+    limp: () => t("Renquea", "Limping"),
+    contact: () => t("Contacto", "Contact"),
+    damage: () => t("Daños", "Damage"),
+    penalty: () => t("Sanción", "Penalty"),
+    investigation: () => t("Investigación", "Under investigation"),
+    pit: () => t("En boxes", "In the pits"),
+    fastest: () => t("Vuelta rápida", "Fastest lap"),
+  },
+  // the banners (hudBanners.bannerText)
+  banner: {
+    damage: () => t("Daños", "Damage"),
+    failure: () => t("Avería", "Failure"),
+    dnf: () => t("Abandono", "Retirement"),
+    crash: () => t("Accidente", "Crash"),
+  },
+  // the car's parts on the damage map and in the banners
+  part: {
+    frontWing: () => t("Alerón delantero", "Front wing"),
+    rearWing: () => t("Alerón trasero", "Rear wing"),
+    floor: () => t("Fondo", "Floor"),
+    engine: () => t("Motor", "Engine"),
+    susp_fl: () => t("Suspensión delantera izquierda", "Front left suspension"),
+    susp_fr: () => t("Suspensión delantera derecha", "Front right suspension"),
+    susp_rl: () => t("Suspensión trasera izquierda", "Rear left suspension"),
+    susp_rr: () => t("Suspensión trasera derecha", "Rear right suspension"),
+    tyre_fl: () => t("Neumático delantero izquierdo", "Front left tyre"),
+    tyre_fr: () => t("Neumático delantero derecho", "Front right tyre"),
+    tyre_rl: () => t("Neumático trasero izquierdo", "Rear left tyre"),
+    tyre_rr: () => t("Neumático trasero derecho", "Rear right tyre"),
+    wheel_fl: () => t("rueda delantera izquierda", "front left wheel"),
+    wheel_fr: () => t("rueda delantera derecha", "front right wheel"),
+    wheel_rl: () => t("rueda trasera izquierda", "rear left wheel"),
+    wheel_rr: () => t("rueda trasera derecha", "rear right wheel"),
+  },
+  // the four RF-DEV-08 states as the map says them (0 ok … 3 lost)
+  level: [() => t("bien", "fine"), () => t("leve", "light"), () => t("grave", "heavy"), () => t("perdido", "lost")],
+  punctured: () => t("pinchado", "punctured"),
+  // §3 smoke kinds (0 none … 6 brakes)
+  smoke: [null, () => t("humo de neumático", "tyre smoke"), () => t("vapor", "steam"), () => t("humo de aceite", "oil smoke"), () => t("fuego", "fire"), () => t("polvo", "dust"), () => t("humo de frenos", "brake smoke")],
+  // §3 motion states (0 normal … 6 parked)
+  motion: [null, () => t("Derrapa", "Sliding"), () => t("Fuera de pista", "Off track"), () => t("Parado", "Stopped"), () => t("Accidentado", "Crashed"), () => t("Renquea", "Limping"), () => t("Aparcado", "Parked")],
+  limpShare: (pct) => t(`${pct} % de potencia`, `${pct}% power`),
+  // failing components (race-reliability.json groups, units.js components)
+  component: {
+    engine: () => t("motor", "engine"),
+    ice: () => t("motor térmico", "combustion engine"),
+    tc: () => t("turbo", "turbo"),
+    mguh: () => t("MGU-H", "MGU-H"),
+    mguk: () => t("MGU-K", "MGU-K"),
+    es: () => t("batería", "battery"),
+    ce: () => t("electrónica", "electronics"),
+    electrics: () => t("electrónica", "electronics"),
+    gearbox: () => t("caja de cambios", "gearbox"),
+    hydraulics: () => t("hidráulica", "hydraulics"),
+    brakes: () => t("frenos", "brakes"),
+    suspension: () => t("suspensión", "suspension"),
+    fuel: () => t("combustible", "fuel system"),
+    cooling: () => t("refrigeración", "cooling"),
+  },
+  dnfReason: {
+    accident: () => t("accidente", "accident"),
+    collision: () => t("colisión", "collision"),
+    mechanical: () => t("avería", "mechanical"),
+    fuel: () => t("sin gasolina", "out of fuel"),
+    retired: () => t("retirado", "retired"),
+  },
+  impact: {
+    wall: () => t("contra el muro", "into the wall"),
+    car: () => t("contra otro coche", "with another car"),
+    gravel: () => t("en la grava", "in the gravel"),
+  },
+  failurePhase: {
+    symptom: () => t("pierde potencia", "losing power"),
+    stop: () => t("se para", "stops"),
+  },
+  mapTitle: () => t("Estado del coche", "Car condition"),
+  ok: () => t("Sin daños", "No damage"),
 };
 
 /** SIM-7 tacticas: the driver's tactics (race-sim.json tactics), for the tactics tab (HUD-7). */
@@ -600,6 +712,12 @@ export const radioText = (career, message, names) => {
       return t(`Ingeniero a ${who}: «Vamos justos de gasolina: modo pobre o no llegamos».`, `Engineer to ${who}: "We're marginal on fuel: lean mix or we won't make it."`);
     case "battery":
       return t(`Ingeniero a ${who}: «Batería vacía, deja de desplegar y recarga».`, `Engineer to ${who}: "Battery's empty, stop deploying and harvest."`);
+    case "failure":
+      return message.smoke === 4
+        ? t(`${who}: «¡Fuego, fuego! Me paro». Ingeniero: «Para el coche, sal del coche».`, `${who}: "Fire, fire! I'm stopping." Engineer: "Stop the car, get out of the car."`)
+        : message.smoke
+          ? t(`Ingeniero a ${who}: «Vemos humo: ${FAILURE[message.component]?.() ?? message.component}. Aparca en un sitio seguro».`, `Engineer to ${who}: "We see smoke: ${FAILURE[message.component]?.() ?? message.component}. Park it somewhere safe."`)
+          : t(`Ingeniero a ${who}: «Problema de ${FAILURE[message.component]?.() ?? message.component}. Lo siento, para el coche».`, `Engineer to ${who}: "We have a ${FAILURE[message.component]?.() ?? message.component} problem. Sorry, stop the car."`);
     case "issue":
       return t(`${who}: «Algo no va bien, pierdo potencia». Ingeniero: «Lo vemos, ${message.loss.toFixed(1)}s por vuelta».`, `${who}: "Something's wrong, I'm losing power." Engineer: "We see it, ${message.loss.toFixed(1)}s a lap."`);
     case "drs":
@@ -670,6 +788,7 @@ export const commentary = (event, names, track) => {
         `${a} pits: ${COMPOUND[event.compound]()} · ${event.stationary.toFixed(1)}s${event.slow ? " (slow)" : ""}${event.stacked ? " · double stack" : ""}`,
       );
     case "dnf":
+      if (event.failure && FAILURE[event.failure]) return t(`${a} abandona: ${FAILURE[event.failure]()}${event.smoke ? " (humo)" : ""}`, `${a} is out: ${FAILURE[event.failure]()}${event.smoke ? " (smoke)" : ""}`);
       return t(`${a} abandona${at}: ${STATUS[event.reason] ? STATUS[event.reason]().toLowerCase() : ""}`, `${a} is out${at}: ${STATUS[event.reason] ? STATUS[event.reason]().toLowerCase() : ""}`);
     case "sc":
       return t("¡Coche de seguridad en pista!", "Safety car deployed!");

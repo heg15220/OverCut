@@ -91,12 +91,76 @@ export const bodyDamageOf = (conditions) => {
   return Object.keys(out).length ? out : null;
 };
 
+// ------------------------------------------------------------------ INC-3: parts
+
+/** INC-3 (INCIDENTS §4.5, RF-DEV-02): an immaturity (design.immaturity) → the hazard multiplier of its group. */
+export const maturityFactorOf = (immaturity) => {
+  const spec = REL.mechanical.maturity;
+  if (!(immaturity > 0)) return 1;
+  return clamp(1 + spec.hazardPerUnit * immaturity, 1, spec.max);
+};
+
+/**
+ * INC-3 (§4.5): the immaturity each failure group carries, from the immaturity of each fitted part type
+ * (`{ part: value }`, development/index.js seatReliabilityOf): the most immature part of the group.
+ */
+export const groupImmaturityOf = (byPart) => {
+  if (!byPart) return null;
+  const out = {};
+  Object.entries(REL.mechanical.byPart.groups).forEach(([group, parts]) => {
+    parts.forEach((part) => {
+      const value = byPart[part];
+      if (Number.isFinite(value) && value > (out[group] ?? 0)) out[group] = value;
+    });
+  });
+  return Object.keys(out).length ? out : null;
+};
+
+/**
+ * INC-3 (§4.5): the heat multiplier of a group for a car whose cooling is `coolingZ` standard deviations from
+ * the field's, on a track at `trackTemp` °C at the start (race-reliability.json mechanical.heat).
+ */
+export const heatFactorOf = (group, coolingZ, trackTemp) => {
+  const heat = REL.mechanical.heat;
+  if (!heat.groups.includes(group) || !Number.isFinite(trackTemp) || !Number.isFinite(coolingZ)) return 1;
+  return clamp(1 + heat.perDegC * Math.max(0, trackTemp - heat.referenceC) * -coolingZ, heat.range[0], heat.range[1]);
+};
+
+/**
+ * Pure (INC-3, RF-SIM-14, RF-DEV-02, RF-DEV-08): each car's part factor per group - unit wear × carried damage ×
+ * immaturity × heat - renormalised over the field so each group's mean stays the era's f1db rate
+ * (mechanical.byPart.renormalise). `[{ group: factor }]` in the order of `cars`.
+ */
+export const partFactorsOf = (cars, trackTemp = null) => {
+  const coolings = cars.map((car) => car.cooling).filter(Number.isFinite);
+  const cMean = coolings.length ? coolings.reduce((s, v) => s + v, 0) / coolings.length : 0;
+  const cSd = coolings.length > 1 ? Math.sqrt(coolings.reduce((s, v) => s + (v - cMean) ** 2, 0) / coolings.length) : 0;
+  const raw = cars.map((car) => {
+    const coolingZ = Number.isFinite(car.cooling) && cSd > 1e-9 ? (car.cooling - cMean) / cSd : 0;
+    return Object.fromEntries(
+      MECHANICAL_GROUPS.map((group) => [
+        group,
+        wearFactorOf(car.unitWear?.[group]) * damageFactorOf(car.bodyDamage?.[group]) * maturityFactorOf(car.immaturity?.[group]) * heatFactorOf(group, coolingZ, trackTemp),
+      ]),
+    );
+  });
+  if (!REL.mechanical.byPart.renormalise || !cars.length) return raw;
+  MECHANICAL_GROUPS.forEach((group) => {
+    const mean = raw.reduce((s, row) => s + row[group], 0) / raw.length || 1;
+    raw.forEach((row) => {
+      row[group] /= mean;
+    });
+  });
+  return raw;
+};
+
 /**
  * Pure (RF-SIM-14, RF-SIM-09): each car's hazards for this race, given the field. Returns
  * `{ [carId]: { mech, groups: [[group, cumulative share]], accident } }` with `mech` and
- * `accident` per lap (before the pace mode, the safety car and the water).
+ * `accident` per lap (before the pace mode, the safety car and the water). INC-3: each group reads the
+ * parts the car runs (partFactorsOf) and `trackTemp` (°C at the start) the heat.
  */
-export const raceHazards = ({ cars, year, laps, attrition = REL.accident.attritionReference }) => {
+export const raceHazards = ({ cars, year, laps, attrition = REL.accident.attritionReference, trackTemp = null }) => {
   const measured = measuredFor(year);
   const cal = calibrationFor(year);
   const spec = REL.mechanical;
@@ -104,6 +168,7 @@ export const raceHazards = ({ cars, year, laps, attrition = REL.accident.attriti
   const unreliability = cars.map((car) => 1 - clamp(car.reliability ?? 0.9, 0, 0.999));
   const mean = unreliability.reduce((sum, value) => sum + value, 0) / Math.max(1, cars.length) || 1;
   const attritionFactor = (attrition ?? acc.attritionReference) / acc.attritionReference;
+  const factors = partFactorsOf(cars, trackTemp);
   const out = {};
   cars.forEach((car, index) => {
     const relative = clamp(unreliability[index] / mean, spec.relative[0], spec.relative[1]);
@@ -112,9 +177,7 @@ export const raceHazards = ({ cars, year, laps, attrition = REL.accident.attriti
     MECHANICAL_GROUPS.forEach((group) => {
       const base = measured.mechanicalByGroup[group] || 0;
       if (base <= 0) return;
-      const wear = wearFactorOf(car.unitWear?.[group]);
-      const damage = damageFactorOf(car.bodyDamage?.[group]);
-      const p = base * relative * wear * damage * cal.mechanical;
+      const p = base * relative * factors[index][group] * cal.mechanical;
       total += p;
       parts.push([group, p]);
     });
@@ -135,6 +198,41 @@ export const raceHazards = ({ cars, year, laps, attrition = REL.accident.attriti
 export const pickGroup = (groups, roll) => {
   for (let k = 0; k < groups.length; k += 1) if (roll <= groups[k][1]) return groups[k][0];
   return groups.length ? groups[groups.length - 1][0] : "engine";
+};
+
+const FAILURE_WHEN = {
+  turbo: (car, year) => Boolean(car.turbo) || year >= 2014,
+  mguh: (car, year) => year >= 2014 && year <= 2025,
+  energy: (car) => car.battery !== null && car.battery !== undefined,
+};
+
+/**
+ * Pure (INC-3, INCIDENTS §3.1/§4.4, RF-SIM-14): what a broken `group` does on this car - the component, sudden or
+ * progressive, the smoke kind and, when progressive, the seconds of symptoms and the power left (`limp`), from
+ * race-reliability.json `failures.byGroup` (rows whose `when` does not apply are skipped). One weighted pick
+ * and, when progressive, two uniform draws on `stream`.
+ */
+export const failureDetailOf = ({ group, car = {}, year, stream }) => {
+  const rows = (REL.failures.byGroup[group] || REL.failures.byGroup.other).filter((row) => !row.when || FAILURE_WHEN[row.when](car, year));
+  const total = rows.reduce((sum, row) => sum + row.weight, 0);
+  let roll = stream.next() * total;
+  let row = rows[rows.length - 1];
+  for (const candidate of rows) {
+    roll -= candidate.weight;
+    if (roll <= 0) {
+      row = candidate;
+      break;
+    }
+  }
+  const progressive = row.mode === "progressive";
+  return {
+    component: row.component,
+    group,
+    mode: row.mode,
+    smoke: row.smoke,
+    symptomSec: progressive ? Math.round(stream.range(row.symptomSec[0], row.symptomSec[1]) * 10) / 10 : 0,
+    limp: progressive ? Math.round(stream.range(row.limp[0], row.limp[1]) * 100) / 100 : 0,
+  };
 };
 
 /** The water factor of a solo crash (race-reliability.json accident.wet). */

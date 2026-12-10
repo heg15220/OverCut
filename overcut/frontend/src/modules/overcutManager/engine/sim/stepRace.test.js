@@ -35,6 +35,8 @@ const KNOWN_EVENTS = new Set([
   "lightsOut", "finished",
   // INC-1 / INC-2 (INCIDENTS §3.2, §4.3): impacts, debris and marshals of the crash physics; the parts damaged and lost.
   "impact", "debris", "marshals", "partDamage", "partLost",
+  // INC-3 (INCIDENTS §3.2, §4.4): a failure's symptom and its stop.
+  "failure",
   // SIM-4 (F1M24-GAMEPLAY §1.7): the phases of every fight for a corner.
   "duel",
   // SIM-5 (F1M24-GAMEPLAY §2.11): the safety car's phases and the VSC ending.

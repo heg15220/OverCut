@@ -215,6 +215,11 @@ export const crashSetup = ({ track, tables, side, n, year, seed, data = CRASH })
     // INC-2: 1 while a racing car limps (broken suspension to the line, a puncture to the pits), for the watchers.
     limp: new Uint8Array(n),
     limpSince: new Float64Array(n),
+    // INC-3 in the step mode (§4.4): a failure's phase - 0 none, 1 symptom (progressive: limping with smoke growing),
+    // 2 stopped (retired; the smoke fades) - since when, and where on the lap a progressive one starts showing.
+    failPhase: new Uint8Array(n),
+    failSince: new Float64Array(n),
+    symptomTau: new Float64Array(n).fill(-1),
     debrisN: 0,
     // INC-2 hook: a function (state, i, hit) the race calls on every impact (parts damage), or null.
     onImpact: null,
@@ -808,7 +813,9 @@ export const crashView = (sim, i, car, lockup) => {
   const C = sim.crash;
   const D = C.data;
   const moving = C.off[i] === 1 || C.cos[i] === 1;
-  const motion = moving || C.motion[i] !== MOTION.NORMAL ? C.motion[i] : MOTION.NORMAL;
+  const shown = moving || C.motion[i] !== MOTION.NORMAL ? C.motion[i] : MOTION.NORMAL;
+  // INC-3 (§4.4): a car in a failure's symptom is LIMP for the view (it races on, slower, smoking).
+  const motion = shown === MOTION.NORMAL && C.failPhase[i] === 1 ? MOTION.LIMP : shown;
   const P = moving ? C.P[i] : sim.P[i];
   const y = moving ? C.y[i] : sim.lat[i] + lineAt(C, P);
   const surface = moving ? surfaceAt(C, P, y) : surfaceAt(C, P, y) === SURFACE.TRACK ? SURFACE.TRACK : SURFACE.KERB;
@@ -816,9 +823,11 @@ export const crashView = (sim, i, car, lockup) => {
   let kind = SMOKE.NONE;
   let rate = 0;
   const failure = car && car.failure;
-  if (failure && failure.smoke) {
+  const failPhase = C.failPhase[i];
+  const failRate = failure && failure.smoke && failPhase ? failureSmokeRate(C, i, failure, sim.clock) : 0;
+  if (failRate > 0) {
     kind = failure.smoke;
-    rate = Number.isFinite(failure.rate) ? failure.rate : D.smoke.failureRate;
+    rate = failRate;
   } else if (motion === MOTION.SLIDE && sim.clock < C.smokeUntil[i] && speed > 1) {
     kind = SMOKE.TYRE;
     rate = D.smoke.slideRate;
@@ -839,6 +848,37 @@ export const crashView = (sim, i, car, lockup) => {
     // SIM-7's `offTrack` (metres beyond the painted edge, side, OUT / REJOIN) for an episode of a car still racing:
     // already inside `lateral` (§3.1), kept for the readers of the old contract.
     offTrack: C.off[i] === 1 ? offTrackOf(C, i, P, y) : undefined,
-    limp: motion === MOTION.LIMP ? D.retired.limpShare : 1,
+    limp: failPhase === 1 && failure ? failure.limp || D.retired.limpShare : motion === MOTION.LIMP ? D.retired.limpShare : 1,
   };
+};
+
+/**
+ * INC-3 in the step mode (§4.4): the failure smoke's rate - growing over the symptom from `symptomStartShare` of
+ * `failureRate`, full when the car stops, then fading over `failureFadeSec` (fire twice as long).
+ */
+export const failureSmokeRate = (C, i, failure, clock) => {
+  const D = C.data.smoke;
+  const since = clock - C.failSince[i];
+  if (C.failPhase[i] === 1) {
+    const grow = failure.symptomSec > 0 ? clamp(since / failure.symptomSec, 0, 1) : 1;
+    return Math.round(D.failureRate * (D.symptomStartShare + (1 - D.symptomStartShare) * grow));
+  }
+  if (C.failPhase[i] === 2) {
+    const fade = D.failureFadeSec * (failure.smoke === SMOKE.FIRE ? 2 : 1);
+    return Math.max(0, Math.round(D.failureRate * (1 - since / fade)));
+  }
+  return 0;
+};
+
+/**
+ * Car `i`'s failure enters `phase` (1 symptom, 2 stopped) now: the §3.2 `failure` event for the view, the HUD and the radio.
+ */
+export const failurePhase = (state, i, phase, push) => {
+  const sim = state._sim;
+  const C = sim.crash;
+  const failure = state.cars[i].failure;
+  if (!C || !failure || C.failPhase[i] >= phase) return;
+  C.failPhase[i] = phase;
+  C.failSince[i] = sim.clock;
+  push({ type: "failure", carId: state.cars[i].id, component: failure.component, mode: failure.mode, smoke: failure.smoke || 0, phase: phase === 1 ? "symptom" : "stop", s: Math.round(frac(sim.P[i]) * 1e5) / 1e5 });
 };

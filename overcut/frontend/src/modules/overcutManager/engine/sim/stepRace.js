@@ -93,7 +93,7 @@ import { ENERGY, cellsFor, energyPlanOf, ersSpecOf, fuelEraOf, fuelFlowOf, lapDe
 import { SC_BALANCE, neutralAfter, neutralLeader, neutralLine, neutralStep, pitClosedFor, scLimit, scRateCap, scSnapshot, unlapExempt, vscDeltaStep, vscRate, vscSnapshot, weaveOf } from "./safetyCar";
 import { TYRE_THERMAL, heatStep, legacyIndexOf, loadOf, windowFor } from "../tyres/thermal";
 import { RACE_DAMAGE, anyDamage, extraLossOf, floorStateOf, freshParts, touchWheelOf, wallDamage, wallHitOf, wingStateOf } from "./raceDamage";
-import { CAUSE, carImpact, contactSpins, contactVictim, cosmeticStep, crashOn, crashSetup, crashStep, crashView, kickOf, lineAt as crashLineAt, lossStep, packDamage, rejoinCar, startRetired, startSpin, startWide } from "./crash";
+import { CAUSE, carImpact, contactSpins, contactVictim, cosmeticStep, crashOn, crashSetup, crashStep, crashView, failurePhase, kickOf, lineAt as crashLineAt, lossStep, packDamage, rejoinCar, startRetired, startSpin, startWide } from "./crash";
 
 export const SIM_BALANCE = balanceData;
 
@@ -1149,6 +1149,11 @@ const beginLap = (state, i, lap, t) => {
     sim.failTau[i] = at;
     sim.failReason[i] = failure.reason;
     sim.failCorner[i] = corner ?? 0;
+    // INC-3 (§4.4): a progressive failure shows first - limping with smoke for its symptomSec before it stops, on the
+    // same lap (same retirement, same moment of the lap as before; an early failure has a shorter symptom).
+    if (sim.crash && failure.reason === "mechanical" && car.failure && car.failure.mode === "progressive" && car.failure.symptomSec > 0) {
+      sim.crash.symptomTau[i] = Math.max(0.001, at - car.failure.symptomSec / sim.budget[i]);
+    }
   }
   lapExtras(state, i, lap);
 };
@@ -1656,11 +1661,16 @@ const advance = (state, i) => {
   // then pulls over (checkpoints): it retires as before, in the same lap.
   if (car.parts) {
     const limping = Boolean(car.retireAtLine) && sim.laps[i] + 1 >= car.retireAtLine;
-    sim.crash.limp[i] = limping || (car.puncture && sim.delay[i] > 0) ? 1 : 0;
+    sim.crash.limp[i] = limping || (car.puncture && sim.delay[i] > 0) || sim.crash.failPhase[i] === 1 ? 1 : 0;
     if (limping) {
       mult *= RACE_DAMAGE.suspension.limpShare;
       if (!(sim.crash.limpSince[i] > 0)) sim.crash.limpSince[i] = sim.clock;
     }
+  }
+  // INC-3 (§4.4): the symptom of a progressive failure - the power or grip left (car.failure.limp).
+  if (sim.crash && sim.crash.failPhase[i] === 1 && car.failure) {
+    mult *= car.failure.limp || sim.crash.data.retired.limpShare;
+    sim.crash.limp[i] = 1;
   }
   // RF-SIM-10: a local yellow - everyone lifts through that corner.
   if (sim.yellows.length && !sc) {
@@ -2046,10 +2056,17 @@ const checkpoints = (state, i, from, to) => {
     retireCar(state, i, "collision", car.retireCorner ?? null);
     return;
   }
+  if (sim.crash && sim.crash.symptomTau[i] >= 0 && sim.crash.symptomTau[i] <= to) {
+    sim.crash.symptomTau[i] = -1;
+    failurePhase(state, i, 1, (event) => pushEvent(state, lap, event));
+  }
   if (sim.failTau[i] >= 0 && (sim.failTau[i] > from && sim.failTau[i] <= to)) {
     const corner = sim.failCorner[i] || null;
+    const reason = sim.failReason[i];
     sim.failTau[i] = -1;
-    retireCar(state, i, sim.failReason[i], corner);
+    retireCar(state, i, reason, corner);
+    // INC-3 (§4.4): the stop of a failure - the view's smoke at full, then fading where the car parks.
+    if (sim.crash && reason === "mechanical") failurePhase(state, i, 2, (event) => pushEvent(state, lap, event));
     return;
   }
   if (sim.mistakeTau[i] >= 0 && (sim.mistakeTau[i] > from && sim.mistakeTau[i] <= to)) {

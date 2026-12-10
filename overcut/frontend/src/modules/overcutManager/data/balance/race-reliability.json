@@ -56,6 +56,91 @@
         "heavy": 2.2,
         "destroyed": 2.2
       }
+    },
+    "byPart": {
+      "$comment": "INC-3 (INCIDENTS §4.5; RF-SIM-14, RF-DEV-02, RF-DEV-08): la probabilidad de cada grupo deja de leer solo el escalar de fiabilidad. Factor de pieza del grupo g = desgaste (wear, unidades de units.js) × daño (damage) × madurez (maturity) × calor (heat) de las piezas que lo llevan (groups: tipos de pieza de development.json; la madurez del grupo es la de su pieza más inmadura). Ese factor se renormaliza por carrera, grupo y era a la media de la parrilla (incidents.js raceHazards): la tasa media de cada grupo sigue siendo la de f1db (measured.eras[].mechanicalByGroup) y el reparto entre coches sale de las piezas que montan. Los rivales llevan sus piezas y su desarrollo igual (development/index.js rivalDevelopmentStep). La correspondencia grupo → pieza es de diseño (status NV): los frenos y las ruedas van en el conjunto de la suspensión (braking es estadística de suspension), la hidráulica en la caja y el chasis, el combustible y otros en el chasis.",
+      "status": "NV",
+      "groups": {
+        "engine": ["engine"],
+        "fuel": ["chassis"],
+        "gearbox": ["gearbox"],
+        "hydraulics": ["gearbox", "chassis"],
+        "electrics": ["ers", "kers"],
+        "suspension": ["suspension", "chassis", "floor"],
+        "brakes": ["suspension"],
+        "wheel": ["suspension"],
+        "aero": ["frontWing", "rearWing", "sidepods", "floor"],
+        "other": ["chassis"]
+      },
+      "renormalise": true
+    },
+    "maturity": {
+      "$comment": "INC-3 (§4.5; RF-DEV-02): fallos de juventud. Cada diseño lleva una inmadurez (design.immaturity) que se suma al montarse: perPoint por punto de estadística ganado (media ponderada de la pieza) × pace del ritmo de desarrollo (los rivales desarrollan a ritmo normal); un diseño de pretemporada empieza con seasonStart (× resetFactor en un año de cambio de reglamento, car.js isRegulationReset). Tras cada carrera la de las piezas montadas se reduce a la mitad cada halfLifeLaps vueltas de carrera. Factor de avería del grupo = 1 + hazardPerUnit × inmadurez, acotado en max. status NV: la forma (piezas nuevas fallan más, sobre todo con prisas) es la del oficio; los números son de diseño, pendientes de medir con f1db por número de carrera desde una actualización.",
+      "status": "NV",
+      "perPoint": 0.12,
+      "pace": {
+        "normal": 1,
+        "accelerated": 1.25,
+        "intense": 1.6,
+        "emergency": 2.2
+      },
+      "seasonStart": 0.5,
+      "resetFactor": 1.6,
+      "halfLifeLaps": 180,
+      "hazardPerUnit": 0.6,
+      "maxImmaturity": 2.5,
+      "max": 2.2
+    },
+    "heat": {
+      "$comment": "INC-3 (§4.5): calor. Para los grupos de heat.groups, factor = 1 + perDegC × max(0, temperatura de pista al empezar − referenceC) × (−z de la refrigeración del coche en la parrilla de esa carrera), acotado en range; cooling es la estadística de los pontones montados (development.json). Con la parrilla renormalizada, el calor reparte averías hacia los coches peor refrigerados en las carreras calurosas sin mover la media. status NV (forma S: refrigeración y calor son la causa clásica de las averías de motor en Malasia, Baréin o Hungría).",
+      "status": "NV",
+      "groups": ["engine", "electrics", "brakes"],
+      "referenceC": 35,
+      "perDegC": 0.02,
+      "range": [0.7, 1.6]
+    }
+  },
+  "failures": {
+    "$comment": "INC-3 (INCIDENTS §3.1, §4.4; RF-SIM-14): qué pasa cuando un grupo se rompe. race.js failureOf elige una fila de byGroup[grupo] por peso (en su flujo seed::failure::<coche>::<vuelta>, así no mueve el resto de la carrera, RNF-05) y deja car.failure = { component, group, mode, smoke, symptomSec, limp, lap } (contrato §3: el modo por pasos lo usa para los síntomas, el rápido solo para abandonar). mode: sudden (se para donde está) o progressive (síntoma durante symptomSec con la potencia que queda en limp, luego aparca). smoke: 0 ninguno, 2 vapor (refrigeración), 3 aceite, 4 fuego, 6 frenos (§3.1). when: turbo (coche turbo o desde 2014), mguh (2014-2025), energy (coche con KERS/ERS); una fila que no aplica se salta. Pesos y tiempos NV (forma S: F1 real; no hay humo de motor ni averías en los vídeos de F1M24, §1).",
+    "status": "NV",
+    "byGroup": {
+      "engine": [
+        { "component": "cooling", "weight": 0.3, "mode": "progressive", "smoke": 2, "symptomSec": [20, 60], "limp": [0.55, 0.8] },
+        { "component": "engineInternal", "weight": 0.35, "mode": "progressive", "smoke": 3, "symptomSec": [8, 30], "limp": [0.4, 0.7] },
+        { "component": "engineBlowUp", "weight": 0.2, "mode": "sudden", "smoke": 3 },
+        { "component": "engineFire", "weight": 0.04, "mode": "sudden", "smoke": 4 },
+        { "component": "turbo", "weight": 0.11, "mode": "progressive", "smoke": 3, "symptomSec": [10, 40], "limp": [0.35, 0.65], "when": "turbo" },
+        { "component": "mguh", "weight": 0.08, "mode": "progressive", "smoke": 0, "symptomSec": [20, 60], "limp": [0.6, 0.85], "when": "mguh" }
+      ],
+      "gearbox": [
+        { "component": "gearbox", "weight": 0.6, "mode": "sudden", "smoke": 0 },
+        { "component": "stuckGear", "weight": 0.4, "mode": "progressive", "smoke": 0, "symptomSec": [30, 90], "limp": [0.5, 0.75] }
+      ],
+      "hydraulics": [
+        { "component": "hydraulics", "weight": 1, "mode": "progressive", "smoke": 0, "symptomSec": [15, 45], "limp": [0.5, 0.75] }
+      ],
+      "electrics": [
+        { "component": "electronics", "weight": 0.6, "mode": "sudden", "smoke": 0 },
+        { "component": "ers", "weight": 0.4, "mode": "progressive", "smoke": 0, "symptomSec": [30, 90], "limp": [0.7, 0.9], "when": "energy" }
+      ],
+      "fuel": [
+        { "component": "fuelPressure", "weight": 1, "mode": "progressive", "smoke": 0, "symptomSec": [10, 40], "limp": [0.4, 0.7] }
+      ],
+      "brakes": [
+        { "component": "brakes", "weight": 1, "mode": "progressive", "smoke": 6, "symptomSec": [10, 30], "limp": [0.6, 0.8] }
+      ],
+      "suspension": [
+        { "component": "suspension", "weight": 1, "mode": "sudden", "smoke": 0 }
+      ],
+      "wheel": [
+        { "component": "wheel", "weight": 1, "mode": "sudden", "smoke": 0 }
+      ],
+      "aero": [
+        { "component": "aero", "weight": 1, "mode": "progressive", "smoke": 0, "symptomSec": [10, 30], "limp": [0.7, 0.9] }
+      ],
+      "other": [
+        { "component": "other", "weight": 1, "mode": "progressive", "smoke": 0, "symptomSec": [10, 40], "limp": [0.5, 0.8] }
+      ]
     }
   },
   "accident": {
@@ -207,7 +292,7 @@
     ]
   },
   "calibration": {
-    "$comment": "Escalas por era ajustadas con overcut/frontend/scripts/measureIncidents.js para que la simulación reproduzca measured: mechanical (averías por coche y carrera), accident (accidentes en solitario después de la apertura), collision (toque por adelantamiento logrado en el modo rápido, × contact.passContact), stepCollision (escala de duel.incident del modo de pasos, race-sim.json), turnOne (P de toque de una pareja que solapa del todo en la primera curva) y chain (P de arrastrar al siguiente, ajustada a los abandonos por carrera con abandono en la apertura: measured.openingIncidentRetirementsPerRace / racesWithOpeningIncidentRetirement). Reajuste del 23/11 (bloque de pilotos e IA, RF-STF-02): con la forma del domingo y los atributos hay más adelantamientos en las eras antiguas, así que turnOne y collision se dividieron por el cociente sim/real medido (measureIncidents.js, 3 temporadas por pack). Reajuste del 28/11 (SIM-C3, F1M24-CHINA GS-05; cierra la parte de toques de SIM-8): stepCollision dividido por el cociente sim/real de los abandonos por choque después de la apertura del modo por pasos (measureIncidents.js --mode step --seasons 1, una temporada por era: 1976, 1986, 1991, 1997, 2003, 2010, 2018, 2023 y 2024), que salían entre 1,3 y 2,7 veces los de f1db en todas las eras.",
+    "$comment": "Escalas por era ajustadas con overcut/frontend/scripts/measureIncidents.js para que la simulación reproduzca measured: mechanical (averías por coche y carrera), accident (accidentes en solitario después de la apertura), collision (toque por adelantamiento logrado en el modo rápido, × contact.passContact), stepCollision (escala de duel.incident del modo de pasos, race-sim.json), turnOne (P de toque de una pareja que solapa del todo en la primera curva) y chain (P de arrastrar al siguiente, ajustada a los abandonos por carrera con abandono en la apertura: measured.openingIncidentRetirementsPerRace / racesWithOpeningIncidentRetirement). Reajuste del 23/11 (bloque de pilotos e IA, RF-STF-02): con la forma del domingo y los atributos hay más adelantamientos en las eras antiguas, así que turnOne y collision se dividieron por el cociente sim/real medido (measureIncidents.js, 3 temporadas por pack). Reajuste del 28/11 (SIM-C3, F1M24-CHINA GS-05; cierra la parte de toques de SIM-8): stepCollision dividido por el cociente sim/real de los abandonos por choque después de la apertura del modo por pasos (measureIncidents.js --mode step --seasons 1, una temporada por era: 1976, 1986, 1991, 1997, 2003, 2010, 2018, 2023 y 2024), que salían entre 1,3 y 2,7 veces los de f1db en todas las eras. Reajuste del 09/12 (INC-3, INCIDENTS §4.5): el factor de pieza de cada grupo (desgaste × daño × madurez × calor) se renormaliza a media 1 en la parrilla; en 2006-2013 las unidades de dos carreras (2006-2008) dejaban la media del desgaste en ~0,86 y la escala la compensaba, así que mechanical de esa era pasa de 1,2161 a 1,10, interpolando entre dos medidas de measureIncidents.js (2 temporadas por era, 294 carreras; mismas semillas): 1,2161 → 0,1184 por coche y carrera y 1,0456 → 0,0936, frente a 0,1018 de f1db. Las demás eras quedaron dentro de ±10 % sin tocarlas.",
     "eras": [
       {
         "from": 1950,
@@ -262,7 +347,7 @@
       {
         "from": 2006,
         "to": 2013,
-        "mechanical": 1.2161,
+        "mechanical": 1.1,
         "accident": 0.9881,
         "collision": 2.3594,
         "stepCollision": 2.363,

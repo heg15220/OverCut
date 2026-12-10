@@ -219,3 +219,55 @@ describe("INC-1 off: the step race of before (crash.enabled false)", () => {
     }
   });
 });
+
+describe("INC-3 in the step race: a progressive failure shows before it stops (§4.4, §3.2 failure)", () => {
+  // A cooling failure planned on car 5's lap 6 at 70 % of the lap, with 20 s of symptom (race-reliability.json
+  // failures, the cooling row): it limps at 60 % with growing steam, stops on that lap, parks and the steam fades.
+  const w = weekend({ seed: "inc3-symptom" });
+  const state = fromQuickRace(w.make(), { race: w.race });
+  const sim = state._sim;
+  const i = 5;
+  const car = state.cars[i];
+  while (!(sim.laps[i] + 1 === 6 && sim.tau[i] > 0.02)) stepOnce(state);
+  car.failure = { component: "cooling", group: "engine", mode: "progressive", smoke: 2, symptomSec: 20, limp: 0.6, lap: 6 };
+  car.failedComponent = "engine";
+  sim.failTau[i] = 0.7;
+  sim.failReason[i] = "mechanical";
+  sim.crash.symptomTau[i] = Math.max(0.001, 0.7 - 20 / sim.budget[i]);
+  const shots = [];
+  const from = state.events.length;
+  for (let k = 0; k < 4 * 150; k += 1) {
+    stepOnce(state);
+    const shot = snapshot(state)[i];
+    shots.push({ t: sim.clock, motion: shot.motion, smoke: shot.smoke, limp: shot.limp, v: shot.v, status: car.status });
+  }
+  const events = state.events.slice(from).filter((event) => event.type === "failure" && event.carId === car.id);
+
+  it("emits the symptom, then the stop, on the same lap", () => {
+    expect(events.map((event) => event.phase)).toEqual(["symptom", "stop"]);
+    events.forEach((event) => expect(event).toMatchObject({ component: "cooling", mode: "progressive", smoke: 2 }));
+    expect(events[0].lap).toBe(6);
+    expect(events[1].lap).toBe(6);
+    expect(car.status).toBe("retired");
+    expect(car.retireReason).toBe("mechanical");
+  });
+
+  it("limps with steam that grows, then parks and the steam fades out", () => {
+    const symptom = shots.filter((row) => row.status === "running" && row.motion === MOTION.LIMP);
+    expect(symptom.length).toBeGreaterThan(20);
+    symptom.forEach((row) => {
+      expect(row.smoke.kind).toBe(2);
+      expect(row.limp).toBe(0.6);
+    });
+    expect(symptom[symptom.length - 1].smoke.rate).toBeGreaterThan(symptom[0].smoke.rate);
+    const retired = shots.filter((row) => row.status === "retired");
+    expect(retired[0].smoke.rate).toBe(CRASH.smoke.failureRate);
+    expect(retired[retired.length - 1].smoke.rate).toBe(0);
+    expect(retired[retired.length - 1].motion).toBe(MOTION.PARKED);
+  });
+
+  it("is quiet before the symptom (no smoke from the start of the lap)", () => {
+    expect(shots[0].smoke.kind).toBe(0);
+    expect(shots[0].motion).toBe(MOTION.NORMAL);
+  });
+});

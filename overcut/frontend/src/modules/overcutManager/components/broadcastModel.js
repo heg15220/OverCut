@@ -275,6 +275,18 @@ export const radioNowOf = (messages = [], timeOf = (message) => message.at, tau 
   return best ? { message: best, at: bestAt, age: tau - bestAt } : null;
 };
 
+/**
+ * HUD-R (INCIDENTS.md §7): race seconds the message is spoken for - its length × speakSecPerChar, between
+ * speakMinSec and speakMaxSec. The plate's waveform moves only while `age` is under it.
+ */
+export const speakSecOf = (text = "", radio = BROADCAST.radio) => {
+  const chars = String(text || "").length;
+  return Math.min(radio.speakMaxSec, Math.max(radio.speakMinSec, chars * radio.speakSecPerChar));
+};
+
+/** Is the message still being spoken at `age` race seconds after it came (the waveform is live only then)? */
+export const speakingOf = (age, text, radio = BROADCAST.radio) => Number.isFinite(age) && age >= 0 && age < speakSecOf(text, radio);
+
 /** A waveform of `bars` heights in 0.2..1, the same for the same message (RNF-05: no Math.random). */
 export const waveOf = (key, bars = BROADCAST.radio.bars) => {
   let seed = 2166136261;
@@ -287,4 +299,24 @@ export const waveOf = (key, bars = BROADCAST.radio.bars) => {
     out.push(Math.round((0.2 + 0.8 * envelope * (0.45 + 0.55 * (seed / 4294967296))) * 100) / 100);
   }
   return out;
+};
+
+/**
+ * HUD-R2 (DESIGN.md §6.5; hud.json broadcast.battle): the trend of the gap in the battle graphic. `memo` is a plain
+ * object the view keeps; `key` the pair (attacker|defender), `tau` race seconds, `gap` seconds. The gap now against the
+ * oldest sample of the last windowSec: "closing", "opening" or "steady" (inside deadbandSec), null until the window has
+ * a sample old enough or after a new pair or a step back (a replay, a skip).
+ */
+export const battleTrendOf = (memo, key, tau, gap, cfg = BROADCAST.battle) => {
+  if (!memo || !Number.isFinite(tau) || !Number.isFinite(gap)) return null;
+  if (memo.key !== key || !Array.isArray(memo.samples) || (memo.samples.length && tau < memo.samples[memo.samples.length - 1].tau)) {
+    memo.key = key;
+    memo.samples = [];
+  }
+  memo.samples.push({ tau, gap });
+  while (memo.samples.length > 2 && tau - memo.samples[1].tau >= cfg.windowSec) memo.samples.shift();
+  const first = memo.samples[0];
+  if (tau - first.tau < cfg.windowSec * 0.5) return null;
+  const delta = gap - first.gap;
+  return Math.abs(delta) <= cfg.deadbandSec ? "steady" : delta < 0 ? "closing" : "opening";
 };

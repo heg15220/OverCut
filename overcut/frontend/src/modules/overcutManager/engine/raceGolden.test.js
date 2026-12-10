@@ -53,6 +53,11 @@
  * mesh's access road from the inside of T16 (entry at -400 m instead of -99 m across the pit wall) and keeps off the
  * exit wall and the bridge posts (data/splines.json melbourne-1.pit; 566 → 845 m, green stop loss 13.66 → 12.91 s):
  * the races run at Melbourne move.
+ * 2026-12-09 (wp/inc-reliability, INCIDENTS INC-3/INC-4; RF-SIM-14, RF-DEV-02, RF-STF-05): each failure group reads the
+ * parts the car runs (unit wear, damage, immaturity, heat) renormalised over the field, a failure says what broke on its
+ * own seed::failure stream (dnf events carry it, the player's radio too) and the drivers' form and in-race tilt move
+ * mistakes and touches (field mean 1): every race with a mechanical retirement or a mistake moves. Regenerated with
+ * WRITE_GOLDEN=1 on purpose.
  */
 
 import crypto from "crypto";

@@ -27,6 +27,7 @@
  */
 
 import BALANCE from "../../data/balance/driver-attributes.json";
+import { formMistakeFactorOf } from "./form";
 
 export const DRIVER_BALANCE = BALANCE;
 export const SKILL_KEYS = BALANCE.keys;
@@ -119,14 +120,18 @@ export const switchbackSkillTerm = (me, them) => skillZ(me, "overtaking") * FX.s
 /** RF-SIM-09: the squeeze. A contact in a pass is likelier with an aggressive attacker or defender. */
 export const contactFactorOf = (attacker, defender) => {
   const c = FX.contact;
-  return within(1 + Math.max(0, skillZ(attacker, "aggression")) * c.aggression + Math.max(0, skillZ(defender, "aggression")) * c.defenderAggression - skillZ(defender, "defending") * c.defending, c.range);
+  const squeeze = within(1 + Math.max(0, skillZ(attacker, "aggression")) * c.aggression + Math.max(0, skillZ(defender, "aggression")) * c.defenderAggression - skillZ(defender, "defending") * c.defending, c.range);
+  // INC-4 (INCIDENTS §4.6): a driver under pressure or on a bad run takes more risk attacking and defending
+  // (drivers/form.js; formContact has a field mean of 1, so the era's rate of touches does not move).
+  return squeeze * (attacker?.formContact ?? 1) * (defender?.formContact ?? 1);
 };
 
 /** RF-SIM-09: a mistake's chance factor from control, and in the wet also adaptability. */
 export const mistakeFactorOf = (car, wetness = 0) => {
   const m = FX.mistake;
   const wet = wetness > m.wetFrom ? 1 - skillZ(car, "adaptability") * m.adaptabilityWet : 1;
-  return within(m.base - skillZ(car, "control") * m.control, m.range) * wet;
+  // INC-4 (INCIDENTS §4.6): form (streak, morale, recent incidents; field mean 1) and the in-race tilt (drivers/form.js).
+  return within(m.base - skillZ(car, "control") * m.control, m.range) * wet * formMistakeFactorOf(car);
 };
 
 /** RF-SIM-09: the solo-accident hazard factor from control (incidents.js raceHazards, turnOnePlan). */

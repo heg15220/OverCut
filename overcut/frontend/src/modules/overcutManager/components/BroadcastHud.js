@@ -20,9 +20,10 @@
 
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { readableOn } from "./atoms";
-import { t } from "./texts";
+import { cardWord, t } from "./texts";
 import { bt } from "./broadcastTexts";
-import { BROADCAST, arcPath, arcPoint, deltaText, lapToneOf, rpmTicksOf, runningText, waveOf } from "./broadcastModel";
+import { BROADCAST, arcPath, arcPoint, deltaText, lapToneOf, rpmTicksOf, runningText, speakingOf, waveOf } from "./broadcastModel";
+import { IconBattle, IconGapClosing, IconGapOpening, IconRadio } from "./icons";
 import { EnergyGauge } from "./energyGauge";
 import "./styles/broadcast.css";
 
@@ -410,10 +411,13 @@ export const lapText = (seconds) => {
 export const RadioPlate = ({ radio, name, color, text, bars = BROADCAST.radio.bars }) => {
   const wave = useMemo(() => (radio ? waveOf(`${radio.at}-${radio.message?.carId ?? ""}-${radio.message?.kind ?? ""}`, bars) : []), [radio, bars]);
   if (!radio) return null;
+  // HUD-R: the waveform moves only while the message is being spoken, then holds still (no loop without life).
+  const speaking = speakingOf(radio.age, text);
   return (
-    <section className="bc-radio" data-testid="radio-plate" role="status" aria-live="polite" style={{ "--rail": readableOn(color || "#808080", "#0e1520") }}>
+    <section key={radio.at} className="bc-radio" data-testid="radio-plate" data-speaking={speaking ? "" : undefined} role="status" aria-live="polite" style={{ "--rail": readableOn(color || "#808080", "#0e1520") }}>
       <header className="bc-radio__head">
         <i aria-hidden="true" />
+        <IconRadio size={16} className="bc-radio__icon" />
         <span>{t("Radio", "Radio")}</span>
         <b>{name}</b>
       </header>
@@ -423,6 +427,43 @@ export const RadioPlate = ({ radio, name, color, text, bars = BROADCAST.radio.ba
           <i key={index} style={{ "--h": value, "--d": `${(index % 6) * 70}ms` }} />
         ))}
       </span>
+    </section>
+  );
+};
+
+const TREND_ICON = { closing: IconGapClosing, opening: IconGapOpening };
+
+/**
+ * HUD-R2 (DESIGN.md §6.5; hud.json broadcast.battle): the battle graphic over the picture. `position` the place they
+ * fight for, `attacker` / `defender` { position, code, color }, `gap` seconds, `trend` closing | opening | steady | null
+ * (broadcastModel.battleTrendOf). The chaser on the left, the car ahead on the right, the gap between them - as the
+ * cars run on track; the trend with its icon and its words (RNF-09). It comes in on the brand's cut once per pair.
+ */
+export const BattleGraphic = ({ position, attacker, defender, gap, trend = null }) => {
+  if (!attacker || !defender || !Number.isFinite(gap)) return null;
+  const Trend = TREND_ICON[trend];
+  const car = (who, side) => (
+    <span className={`bc-battle__car is-${side}`} style={{ "--rail": readableOn(who.color || "#808080", "#0e1520") }}>
+      <b className="bc-battle__pos">{who.position}</b>
+      <i className="bc-battle__rail" aria-hidden="true" />
+      <span className="bc-battle__code">{who.code}</span>
+    </span>
+  );
+  return (
+    <section className="bc-battle" data-testid="battle-graphic" data-trend={trend || undefined} role="status" aria-label={t(`Lucha por P${position}`, `Battle for P${position}`)}>
+      <header className="bc-battle__for">
+        <IconBattle size={16} />
+        {t(`Lucha por P${position}`, `Battle for P${position}`)}
+      </header>
+      {car(attacker, "chaser")}
+      <span className="bc-battle__gap">
+        <b>{gap.toFixed(1)}</b>
+        <small>
+          {Trend ? <Trend size={16} /> : null}
+          {trend ? cardWord(`trend.${trend}`) : "s"}
+        </small>
+      </span>
+      {car(defender, "ahead")}
     </section>
   );
 };

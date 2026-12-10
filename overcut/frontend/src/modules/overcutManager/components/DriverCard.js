@@ -28,7 +28,7 @@ import { mixEffect, rulesOf, tyreLifeUsed, tyreSpec } from "../engine/race";
 import { DEFENCE_KEYS, RISK_KEYS } from "../engine/sim";
 import RACE_ERAS from "../data/balance/race-eras.json";
 import HUD from "../data/balance/hud.json";
-import { Meter, Segmented, Tyre, readableOn } from "./atoms";
+import { Meter, Segmented, TYRE_COLORS, Tyre, readableOn } from "./atoms";
 import { Dots, TyreTemp, stageWord } from "./Broadcast";
 import { TYRE_TEMP, createTempTrend, loadRaceTyres, pushTempSample, tempTrendOf, tyreCOf, tyreTempVerdict, tyreWindowOf } from "./tyreTempHud";
 import { TACTIC_HINT, TACTIC_LABEL, adviceText, damageLines, damageOf, damageVerdict, lossText, tacticValue, tacticsFor, tacticsPatch } from "./tacticsHud";
@@ -40,9 +40,36 @@ import {
 } from "./driverCardModel";
 import { OrderList, OrderPopover, PeekChart } from "./OrderPopover";
 import { vscDeltaText } from "./hudSafetyCar";
-import { IconFlag } from "./icons";
-import { BOOST, COMPOUND, DEFENCE, ERS, MIX, MODE, RISK, STATUS, cardWord, lapTime, t } from "./texts";
+import { IconCamera, IconFlag, IconFrontWing, IconPuncture } from "./icons";
+import { BOOST, COMPOUND, COMPOUND_LETTER, DEFENCE, ERS, INCIDENT, MIX, MODE, RISK, STATUS, cardWord, lapTime, t } from "./texts";
+import CarDamageMap from "./CarDamageMap";
+import { damageMapOf, damageWords, hasPartDamage } from "./incidentModel";
+import { TweenNumber } from "./motion";
 import "./styles/driverCard.css";
+
+/**
+ * HUD-R2 (DESIGN.md §6.5; RF-SIM-03, RNF-09): the tyre as an instrument - the compound's ring with its letter and,
+ * round it, the life left as an arc in the compound's colour on a quiet track; the laps on the tyre under the ring.
+ * The figure beside it (life %) says it in numbers too.
+ */
+const TYRE_R = 15;
+const TYRE_C = 2 * Math.PI * TYRE_R;
+export const TyreGauge = ({ compound, age, life }) => {
+  const share = Number.isFinite(life) ? Math.max(0, Math.min(1, life)) : 1;
+  return (
+    <span className="dc-tyregauge" style={{ "--tyre": TYRE_COLORS[compound] || "#9aa0a6" }} title={`${COMPOUND[compound] ? COMPOUND[compound]() : compound} · ${t(`${age ?? 0} vueltas`, `${age ?? 0} laps`)}`}>
+      <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
+        <circle className="dc-tyregauge__track" cx="18" cy="18" r={TYRE_R} />
+        <circle className="dc-tyregauge__life" cx="18" cy="18" r={TYRE_R} strokeDasharray={`${(share * TYRE_C).toFixed(2)} ${TYRE_C.toFixed(2)}`} transform="rotate(-90 18 18)" />
+      </svg>
+      <b className="dc-tyregauge__letter">{COMPOUND_LETTER[compound] || "?"}</b>
+      {Number.isFinite(age) && <small className="dc-tyregauge__age">{age}</small>}
+    </span>
+  );
+};
+
+/** The silhouette of a car with nothing lit (the head's small map before anything happens). */
+const CLEAN_MAP = { frontWing: 0, rearWing: 0, floor: 0, susp: [0, 0, 0, 0], puncture: [false, false, false, false], smoke: { kind: 0, rate: 0 }, limp: null, motion: 0, lossSecPerLap: null };
 
 /** The tyre's heat against the engine's own window (race-eras.json tyres.thermal, 0..1 scale; RNF-07). */
 const THERMAL = RACE_ERAS.tyres.thermal;
@@ -64,14 +91,30 @@ const seconds = (value) => (Number.isFinite(value) ? `${value.toFixed(1)} s` : "
  * HUD-7 danos-visibles: the car's damage on the card - every damaged part in words with its state and loss a lap,
  * the puncture, the total, and the advice (change the nose, box for the puncture) with the pit options.
  */
-export function DamageRow({ damage, verdict, advice, onPitDialog }) {
+export function DamageRow({ damage, verdict, advice, onPitDialog, map = null }) {
   const lines = damageLines(damage);
+  // HUD-R (INCIDENTS.md §7 moment 2): the car from above with each damaged part lit in its place, and every lit part in
+  // words beside it - the engine's parts first (with their loss a lap), then what only the map knows (suspension,
+  // tyres, the engine's smoke, the limp).
+  const told = new Set(lines.map((line) => line.key));
+  if (damage?.puncture) ["tyre_fl", "tyre_fr", "tyre_rl", "tyre_rr"].forEach((key) => told.add(key));
+  const extra = damageWords(map).filter((line) => !told.has(line.key));
+  const tone = verdict?.tone ?? "warn";
+  const headline = damage
+    ? Number.isFinite(damage.lossSecPerLap)
+      ? lossText(damage.lossSecPerLap)
+      : damage.puncture
+        ? t("Pinchazo", "Puncture")
+        : t("Con daños", "Damaged")
+    : map && map.limp !== null
+      ? INCIDENT.mark.limp()
+      : INCIDENT.mark.failure();
   return (
-    <div className="lv-ctl lv-damage dc-damage" data-testid="damage-row" data-tone={verdict.tone}>
-      <span>{t("Daños", "Damage")}</span>
+    <div className="lv-ctl lv-damage dc-damage" data-testid="damage-row" data-tone={tone}>
+      {map ? <CarDamageMap map={map} size={40} /> : <span>{t("Daños", "Damage")}</span>}
       <div className="lv-ctl__value">
-        <b className={verdict.tone === "bad" ? "is-bad" : "is-warn"}>{Number.isFinite(damage.lossSecPerLap) ? lossText(damage.lossSecPerLap) : damage.puncture ? t("Pinchazo", "Puncture") : t("Con daños", "Damaged")}</b>
-        <small>{lines.map((line) => line.text).join(" · ")}</small>
+        <b className={tone === "bad" ? "is-bad" : "is-warn"}>{headline}</b>
+        <small>{[...lines, ...extra].map((line) => line.text).join(" · ")}</small>
         {advice && <small className="lv-damage__advice">{advice}</small>}
         {onPitDialog && (
           <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" onClick={onPitDialog}>
@@ -218,6 +261,8 @@ export default function DriverCard({
   // ---- tactics and damage (HUD-7)
   const tactics = tacticsFor({ commands, supports: supports || ((name) => steps && (name === "setDefence" || name === "setOvertakeRisk")), energyModes: hasBattery ? energyModes : [], defenceKeys: DEFENCE_KEYS, riskKeys: RISK_KEYS });
   const damage = damageOf(car);
+  // HUD-R (INCIDENTS.md §3, §7): every part's level, the smoke and the limp for the car seen from above.
+  const damageMap = damageMapOf(car);
   const damageCall = damageVerdict(damage, { canChangeWing: Boolean(commands.pit.frontWing), pitCalled: Boolean(car.pitRequest) && car.pitRequest.frontWing !== false });
   const damageAdvice = adviceText(damageCall);
   const mandatory = rules.tyres?.mandatoryDryCompounds ?? 0;
@@ -308,7 +353,7 @@ export default function DriverCard({
       return (
         <>
           <span className="dc-col__key">
-            <Tyre compound={car.compound} age={car.tyreAge} size={20} />
+            <TyreGauge compound={car.compound} age={car.tyreAge} life={life} />
             <b className={lifeClass}>{Math.round(life * 100)}%</b>
             <small>{cardWord("life")}</small>
           </span>
@@ -589,16 +634,18 @@ export default function DriverCard({
         )}
         <div className="dc-ident">
           <span className="lv-card__pos">{position}</span>
+          <CarDamageMap map={damageMap || CLEAN_MAP} size={14} mini />
           <span className="lv-card__name">
             {car.name}
             {running && damage && (
               <span className={`lv-flagword lv-damage-tag is-${damageCall.tone}`} data-testid="damage-tag" title={damageLines(damage).map((line) => line.text).join(" · ")}>
+                {damage.puncture ? <IconPuncture size={16} /> : <IconFrontWing size={16} />}
                 {damage.puncture ? t("Pinchazo", "Puncture") : t("Daños", "Damage")}
               </span>
             )}
           </span>
           <button type="button" className="mn-icon-btn dc-camera" onClick={onFocus} aria-pressed={Boolean(focused)} aria-label={cardWord("camera", { name: car.name })} title={cardWord("camera", { name: car.name })}>
-            ◉
+            <IconCamera size={16} />
           </button>
           <span className="lv-card__lap">{car.lastLap ? lapTime(car.lastLap) : ""}</span>
         </div>
@@ -638,7 +685,9 @@ export default function DriverCard({
               ))}
             </div>
           )}
-          {damage && <DamageRow damage={damage} verdict={damageCall} advice={damageAdvice} onPitDialog={!car.pitRequest && damageCall.advice ? onPitDialog : null} />}
+          {(damage || (damageMap && (hasPartDamage(damageMap) || damageMap.limp !== null))) && (
+            <DamageRow damage={damage} verdict={damageCall} advice={damageAdvice} map={damageMap} onPitDialog={!car.pitRequest && damageCall?.advice ? onPitDialog : null} />
+          )}
           {PANEL.gaps.show && (
             <div className="dc-gaps" data-testid="card-gaps">
               {[
@@ -647,7 +696,7 @@ export default function DriverCard({
               ].map(([side, gap]) => (
                 <span key={side} className="dc-gap" data-side={side} data-trend={gap.trend || undefined}>
                   <small>{cardWord(`gap.${side}`)}</small>
-                  <b>{Number.isFinite(gap.gap) ? `${gap.gap.toFixed(1)} s` : cardWord("gap.none")}</b>
+                  {Number.isFinite(gap.gap) ? <TweenNumber value={`${gap.gap.toFixed(1)} s`} className="dc-gap__value" /> : <b>{cardWord("gap.none")}</b>}
                   {gap.trend && Number.isFinite(gap.gap) && <small className="dc-gap__trend">{cardWord(side === "behind" && gap.trend !== "steady" ? `trend.${gap.trend}Behind` : `trend.${gap.trend}`)}</small>}
                 </span>
               ))}

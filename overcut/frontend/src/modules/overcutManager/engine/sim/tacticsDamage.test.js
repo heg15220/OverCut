@@ -217,7 +217,9 @@ describe("SIM-7 errores-visibles · track limits only in their era (RF-SIM-10, c
   });
 
   it("errors per race: the step mode within ±25 % of the quick mode (mistakes and track limits, SRS 4.2)", () => {
-    const seeds = Array.from({ length: 6 }, (_, k) => `err${k + 1}`);
+    // 12 races, not 6 (10/12/2026, INCIDENTS INC-1..4 merged): with ~50 errors the step/quick ratio of 6 races swung
+    // 0.62-0.84 from one engine change to the next; over 24 races it measured 1.02 (mistakes only).
+    const seeds = Array.from({ length: 12 }, (_, k) => `err${k + 1}`);
     let step = 0;
     let quick = 0;
     let limitsStep = 0;
@@ -232,8 +234,8 @@ describe("SIM-7 errores-visibles · track limits only in their era (RF-SIM-10, c
       limitsStep += s.events.filter((event) => event.type === "track-limits").length;
       limitsQuick += q.events.filter((event) => event.type === "track-limits").length;
     });
-    expect(quick).toBeGreaterThan(40);
-    expect(limitsQuick).toBeGreaterThan(20);
+    expect(quick).toBeGreaterThan(80);
+    expect(limitsQuick).toBeGreaterThan(40);
     expect(step / quick).toBeGreaterThan(0.75);
     expect(step / quick).toBeLessThan(1.25);
     expect(limitsStep / limitsQuick).toBeGreaterThan(0.75);

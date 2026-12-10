@@ -4,10 +4,11 @@
  * lap", VSC, "VSC ending", red, green - and nothing else: the words come with it (never a colour alone).
  *
  * OverCut's own design: a navy plate with the brand's cut corner (--mn-cut), a flag block on the left in the
- * flag's colour with its short code (Chivo Mono) and moving hazard stripes, the title in Archivo, race control's
- * tag and "since lap N" in mono, the sector and corner chips, a light sweep across the plate and a flag-coloured
- * rule that wipes in. Entrance, pulse, sweep and exit are CSS (transform and opacity only, RNF-02); the timings
- * are hud.json flagBanner.motion. With prefers-reduced-motion the plate is static (styles/flagBanner.css).
+ * flag's colour with the flag's icon and its short code (Chivo Mono), the title in Archivo, race control's tag and
+ * "since lap N" in mono, the sector and corner chips, and a flag-coloured rule. HUD-R (INCIDENTS.md §7): no loops -
+ * the plate enters behind a cut-edged wipe of the flag's colour (--mn-dur-3), the flag block gives one attention
+ * beat, and then everything holds still until the exit (transform and opacity only, RNF-02); the timings are
+ * hud.json flagBanner.motion. With prefers-reduced-motion the plate is static (styles/flagBanner.css).
  *
  * Memoised on what it shows: the race view repaints every frame, this plate only when the flag changes. A flag
  * stays up at least motion.minShowMs of real time (so a green is seen at ×16 too), then plays its exit.
@@ -16,11 +17,17 @@
 import React, { memo, useEffect, useRef, useState } from "react";
 import HUD from "../data/balance/hud.json";
 import { flagStyleOf } from "./flagBannerModel";
+import { IconDoubleYellow, IconFlagWave } from "./icons";
 import "./styles/flagBanner.css";
 
 const MOTION = HUD.flagBanner.motion;
 
-const Plate = ({ banner, leaving = false }) => (
+/** The flag block's icon: a waved flag, two for the double yellow; the safety cars say it with their code alone. */
+const FLAG_ICON = { yellow: IconFlagWave, doubleYellow: IconDoubleYellow, red: IconFlagWave, green: IconFlagWave };
+
+const Plate = ({ banner, leaving = false }) => {
+  const Icon = FLAG_ICON[banner.kind];
+  return (
   <div
     className={`fb${leaving ? " is-out" : ""}`}
     data-kind={banner.kind}
@@ -31,7 +38,7 @@ const Plate = ({ banner, leaving = false }) => (
     aria-hidden={leaving ? "true" : undefined}
   >
     <div className="fb__flag" aria-hidden="true">
-      <i className="fb__stripes" />
+      {Icon && <Icon size={16} className="fb__icon" />}
       <span className="fb__code">{banner.code}</span>
     </div>
     <div className="fb__body">
@@ -49,10 +56,11 @@ const Plate = ({ banner, leaving = false }) => (
       </div>
       {banner.line && <div className="fb__line">{banner.line}</div>}
     </div>
-    <i className="fb__sweep" aria-hidden="true" />
+    <i className="fb__wipe" aria-hidden="true" />
     <i className="fb__rule" aria-hidden="true" />
   </div>
-);
+  );
+};
 
 const sig = (banner) => (banner ? `${banner.key}|${banner.title}|${banner.line}|${banner.chips.join(",")}|${banner.since}` : "");
 

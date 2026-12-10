@@ -80,7 +80,7 @@ export const Livery = ({ color = "#f2b705", color2 = "#10294f", width = 120, yea
 };
 
 // Same values as the --mn-tyre-* tokens in OvercutManager.css (DESIGN.md, "Data colours").
-const TYRE_COLORS = { soft: "#e8463c", medium: "#f2c230", hard: "#ebe8df", inter: "#3fae4a", wet: "#3d8fe0", dry: "#9aa0a6" };
+export const TYRE_COLORS = { soft: "#e8463c", medium: "#f2c230", hard: "#ebe8df", inter: "#3fae4a", wet: "#3d8fe0", dry: "#9aa0a6" };
 
 export const Tyre = ({ compound, age, size = 22 }) => (
   <span className="mn-tyre" style={{ width: size, height: size, "--tyre": TYRE_COLORS[compound] || "#9aa0a6", fontSize: size * 0.42 }} title={COMPOUND[compound] ? COMPOUND[compound]() : compound}>
