@@ -1,6 +1,6 @@
 # Modelo de pilotos DRV-ML: método y validación
 
-Generado por `python overcut/src/main/resources/scripts/driver_model.py --db f1db.db --validate` (f1db v2026.20.0; 63.4 s). Requisitos: RF-STF-02, RF-STF-03, RF-SIM-02, RNF-05, RNF-07, criterio 7.2. Paquete DRV-ML de `docs/manager/QUALI-DRIVERS.md`; coeficientes en `data/balance/driver-model.json`.
+Generado por `python overcut/src/main/resources/scripts/driver_model.py --db f1db.db --validate` (f1db v2026.20.0; 34.2 s). Requisitos: RF-STF-02, RF-STF-03, RF-SIM-02, RNF-05, RNF-07, criterio 7.2. Paquete DRV-ML de `docs/manager/QUALI-DRIVERS.md`; coeficientes en `data/balance/driver-model.json`.
 
 ## Método
 
@@ -165,3 +165,8 @@ Media y nivel en la escala del juego (40-97), extracción en % de vuelta (± des
 - La identificación viene del compañero: entre equipos distintos solo une a los pilotos el paso de uno por varios equipos y la previa entre temporadas. Un piloto que solo tuvo compañeros flojos (o un único compañero en toda su carrera) se mide contra ellos; la previa lo encoge hacia el campo cuanto menos muestra tiene.
 - f1db no tiene vueltas de carrera: el ritmo de carrera es el puesto final entre clasificados del mismo coche, no el tiempo por vuelta. La tasa de abandonos por culpa propia sale de los motivos de f1db (accidente, trompo, colisión).
 - El Breakdown recalculado no usa la trayectoria del constructor carrera a carrera ni la regla de «sin ritmo en clasificación antes de 2003» (aquí hay tiempos de clasificación de todos los años); usa la posición final del constructor de la temporada completa (fuga leve a favor de la línea base).
+- Hacia delante el modelo empata con las líneas base (0,600 frente a 0,602 en clasificación): la ventaja está en describir la temporada (fuera de muestra), no en predecir la siguiente.
+
+## En el juego y criterio 7.2
+
+La media es el rating de los pilotos de pack (`packWorld.js`) y la extracción entra en el ritmo (`engine/drivers/model.js`, `driver-model.json engine`: ratingShare de la parte del rating que da `paceOf` más extractionShare de la extracción, centrado en el campo). Criterio 7.2 (strict, `validateSeasons.js`): con ratingShare 0,6 y extractionShare 0,5, las 38 temporadas a 200 ejecuciones dieron **33/38** y Spearman **0,922** (1998 y 2010 cambiaban de campeón). Con el valor fijado, extractionShare **0,15**, solo se midieron siete temporadas de riesgo (1994, 1997, 1998, 2010, 2012, 2013, 2026; 200 ejecuciones): **6/7** y Spearman **0,945** (1994 sigue con Benetton por delante, como antes). Se proyecta 35/38, pero **no está confirmado en las 38 temporadas** (la ejecución completa se detuvo por decisión del usuario).

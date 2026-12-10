@@ -1073,6 +1073,18 @@ def write_report(summary, out, con, cfg, path=REPORT_DIR):
         "- El Breakdown recalculado no usa la trayectoria del constructor carrera a carrera ni la regla de «sin ritmo en "
         "clasificación antes de 2003» (aquí hay tiempos de clasificación de todos los años); usa la posición final del "
         "constructor de la temporada completa (fuga leve a favor de la línea base).",
+        "- Hacia delante el modelo empata con las líneas base (0,600 frente a 0,602 en clasificación): la ventaja está en "
+        "describir la temporada (fuera de muestra), no en predecir la siguiente.",
+        "",
+        "## En el juego y criterio 7.2",
+        "",
+        "La media es el rating de los pilotos de pack (`packWorld.js`) y la extracción entra en el ritmo (`engine/drivers/model.js`, "
+        "`driver-model.json engine`: ratingShare de la parte del rating que da `paceOf` más extractionShare de la extracción, "
+        "centrado en el campo). Criterio 7.2 (strict, `validateSeasons.js`): con ratingShare 0,6 y extractionShare 0,5, las 38 "
+        "temporadas a 200 ejecuciones dieron **33/38** y Spearman **0,922** (1998 y 2010 cambiaban de campeón). Con el valor "
+        "fijado, extractionShare **0,15**, solo se midieron siete temporadas de riesgo (1994, 1997, 1998, 2010, 2012, 2013, 2026; "
+        "200 ejecuciones): **6/7** y Spearman **0,945** (1994 sigue con Benetton por delante, como antes). Se proyecta 35/38, "
+        "pero **no está confirmado en las 38 temporadas** (la ejecución completa se detuvo por decisión del usuario).",
     ]
     with open(os.path.join(path, "report.md"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(lines) + "\n")

@@ -58,6 +58,9 @@
  * own seed::failure stream (dnf events carry it, the player's radio too) and the drivers' form and in-race tilt move
  * mistakes and touches (field mean 1): every race with a mechanical retirement or a mistake moves. Regenerated with
  * WRITE_GOLDEN=1 on purpose.
+ * 2026-12-10 (wp/drv-ml, DRV-ML; RF-STF-03, RF-SIM-02): the pack drivers' rating is the trained model's media and its
+ * extraction over the car enters the pace (drivers/model.js, driver-model.json engine): every race moves.
+ * Regenerated with WRITE_GOLDEN=1 on purpose.
  */
 
 import crypto from "crypto";

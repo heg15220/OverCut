@@ -51,9 +51,9 @@
     "defaultScalePct": 0.6
   },
   "engine": {
-    "$comment": "Ritmo (race.js driverPaceShiftOf, ambos modos y sesiones): la parte del piloto que paceOf da por la media (z en el campo × driverWeight × fieldSigma) se conserva en ratingShare y se añade la extracción medida en extractionShare, en puntos de ritmo (pctPerPacePoint = 0,12: race.js cobra baseLap·0,0012 s por punto), centrada en la media del campo de esa carrera (la media del campo no cambia, como INC-4). maxExtractionPct acota la extracción de una temporada con poca muestra.",
+    "$comment": "Ritmo (race.js driverPaceShiftOf, ambos modos y sesiones): la parte del piloto que paceOf da por la media (z en el campo × driverWeight × fieldSigma) se conserva en ratingShare y se añade la extracción medida en extractionShare, en puntos de ritmo (pctPerPacePoint = 0,12: race.js cobra baseLap·0,0012 s por punto), centrada en la media del campo de esa carrera (la media del campo no cambia, como INC-4). maxExtractionPct acota la extracción de una temporada con poca muestra. Calibrado con el criterio 7.2 (validateSeasons.js --set driverModel.engine...): ratingShare 0,6 con extractionShare 0,5 dio 33/38 y Spearman 0,922 en las 38 temporadas (1998 y 2010 cambiaban de campeón); con 0,15 dio 6/7 y Spearman 0,945 en siete temporadas de riesgo (1994, 1997, 1998, 2010, 2012, 2013, 2026, 200 ejecuciones); las 38 con 0,15 no se han medido (QUALI-DRIVERS §3).",
     "ratingShare": 0.6,
-    "extractionShare": 0.5,
+    "extractionShare": 0.15,
     "pctPerPacePoint": 0.12,
     "maxExtractionPct": 2.5
   }
