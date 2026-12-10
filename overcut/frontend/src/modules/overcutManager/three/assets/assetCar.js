@@ -43,7 +43,8 @@ import { WHEEL_DISPLAY, wheelLayoutFor } from "../wheelDisplay";
 import { driverEyeOf, glbDirToCar, glbPointToCar, steeringOf, wheelScreenPose } from "./steering";
 import { createWheelPivot, wheelFrameOf } from "../steeringRig";
 import { hideGlbDriver } from "./helmets";
-import { carFlapsOf, flapNodesFrom } from "./carFlaps";
+import { carFlapsOf, flapNodesFrom, noDerivatives } from "./carFlaps";
+import { applyDamage, restOf } from "../fx/carDamage";
 import { tyreProfileOf } from "./carTyres";
 import { measureProfile, profileSurface } from "../tyreSidewall";
 import { applySuspension } from "../suspension";
@@ -204,7 +205,8 @@ export const levelFrom = (gltf, asset, renderer = null) => {
   WHEEL_NODES.forEach((name) => {
     const node = scene.getObjectByName(name);
     if (node) {
-      node.rotation.order = "YXZ";
+      // Steer (Y) outside camber (Z, INCIDENTS INC-5 damage) outside the spin (X): with no camber the same as YXZ.
+      node.rotation.order = "YZX";
       wheels[name] = node;
     }
   });
@@ -232,7 +234,30 @@ export const levelFrom = (gltf, asset, renderer = null) => {
   const steer = asset?.steeringNode && scene.getObjectByName(asset.steeringNode);
   holder.userData.steeringNode = steer ? { node: steer, rest: steer.quaternion.clone() } : null;
   holder.userData.flapNodes = flapNodesOf(scene, asset);
+  holder.userData.damageNodes = damageNodesOf(scene, wheels, asset, holder.userData.flapNodes);
   return holder;
+};
+
+/**
+ * INCIDENTS INC-5 (RF-DEV-08, RF-3D-05): the nodes the damage is drawn on in one GLB level - the pipeline's
+ * `front_wing` with its endplates `front_wing_ep_l/_r` (data/car-frontwing.json; absent on a fallback car, which then
+ * shows only the wheel damage) and the wheel nodes. Never on a no-derivatives model (SRS 3.3: its nodes stay as they
+ * are). The front flaps of active aero ride on the wing and go with it.
+ */
+export const damageNodesOf = (scene, wheels, asset, flapNodes = []) => {
+  if (noDerivatives(asset)) return null;
+  const wing = scene.getObjectByName("front_wing");
+  const wheelNodes = {};
+  Object.entries(wheels || {}).forEach(([name, node]) => {
+    wheelNodes[name.slice(6)] = { node, side: Math.sign(node.position.x) || (name.endsWith("l") ? -1 : 1), applied: 0 };
+  });
+  return {
+    frame: "glb",
+    wing: wing ? { node: wing, rest: restOf(wing) } : null,
+    plates: { l: scene.getObjectByName("front_wing_ep_l") || null, r: scene.getObjectByName("front_wing_ep_r") || null },
+    flaps: wing ? (flapNodes || []).filter((flap) => flap.part === "front").map((flap) => flap.node) : [],
+    wheels: wheelNodes,
+  };
 };
 
 /**
@@ -383,6 +408,26 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
     }
   };
 
+  /**
+   * INCIDENTS INC-5 (RF-DEV-08): the engine's damage as a look (three/fx/carDamage.js damageLookOf), on the placeholder
+   * and on every loaded level; a level that arrives later gets the last look.
+   */
+  let damageLook = null;
+  car.userData.setDamage = (look) => {
+    damageLook = look;
+    placeholder.userData.setDamage?.(look);
+    for (let k = 0; k < levels.length; k += 1) applyDamage(levels[k].userData.damageNodes, look);
+  };
+  /** The front wing as drawn now (the shown GLB level's node, else the placeholder's group), for a lost part's copy. */
+  car.userData.frontWingNode = () => {
+    if (lod.visible && lod.levels.length) {
+      const shown = lod.levels.find((level) => level.object.visible) || lod.levels[0];
+      const node = shown.object.userData.damageNodes?.wing?.node;
+      if (node) return node;
+    }
+    return placeholder.userData.frontWingNode || null;
+  };
+
   /** RF-3D-05: the flaps' opening (0..1), on the placeholder and on every loaded level's named nodes. */
   car.userData.setAero = (rear, front) => {
     placeholder.userData.setAero?.(rear, front);
@@ -410,6 +455,7 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
       .then((gltf) => {
         const object = levelFrom(gltf, asset, renderer);
         paintLevel(object);
+        if (damageLook) applyDamage(object.userData.damageNodes, damageLook);
         levels.push(object);
         lod.addLevel(object, distance);
         car.userData.loaded += 1;

@@ -45,8 +45,10 @@ describe("the start as the live view draws it", () => {
     expect(t.frames).toBeGreaterThan(SEEDS * SECONDS * 60 * 0.9);
     if (LEGACY) return;
     // On screen: where the pass leaves them, turned by the drawn yaw (Race3D).
-    expect(t.sunkAfterYaw).toBe(0);
-    expect(t.offBody).toBe(0);
+    // INC-5 (INCIDENTS §5): a car the engine has out of control (§3.1 motion 1-4, 6) is drawn off the road and at its
+    // own yaw on purpose; it is counted apart (`*Incident`). Every other car stays on the road and apart.
+    expect([t.sunkAfterYaw - t.sunkAfterYawIncident, t.exampleAfter]).toEqual([0, null]);
+    expect(t.offBody - t.offBodyIncident).toBe(0);
     expect(t.yawDevDeg).toBeLessThan(30);
   });
 });

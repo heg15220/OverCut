@@ -85,6 +85,26 @@
     },
     "review": {}
   },
+  "frontwing": {
+    "$comment": "INCIDENTS INC-5 §5 (RF-DEV-08, RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-07; blender/split_frontwing.py, build_assets.py frontwing): el alerón delantero (con el morro bajo que se cambia con él) de cada coche GLB como nodo front_wing y sus placas laterales como hijos front_wing_ep_l/_r, para que la vista dibuje los daños (placa fuera, ladeado, perdido y la copia que cae como resto). Nunca en un GLB con licencia ND o allowRecolor=false. data: el fichero generado que lee el juego. split (metros, marco glTF del pipeline: morro hacia -Z, origen en el eje trasero): aheadOfTyreShare: el volumen empieza por delante del eje delantero esta parte del radio de la rueda; maxHeightM: techo del volumen; minSpanM/maxSpanM, minDepthM/maxDepthM, minTriangles/maxTriangles: aceptación; endplateM: franja de cada extremo de la envergadura que es placa; minEndplateTriangles: triángulos mínimos para que un lado tenga placa; maxLodBytes: un LOD comprimido mayor no se publica (RNF-03). review.<id>: reject (motivo) u otros umbrales del coche; se aplican en la siguiente ejecución. Valores de diseño sin medir (NV).",
+    "data": "overcut/frontend/src/modules/overcutManager/data/car-frontwing.json",
+    "split": {
+      "aheadOfTyreShare": 0.55,
+      "maxHeightM": 0.55,
+      "minSpanM": 0.85,
+      "maxSpanM": 2.3,
+      "minDepthM": 0.12,
+      "maxDepthM": 1.5,
+      "minTriangles": 40,
+      "maxTriangles": 80000,
+      "endplateM": 0.09,
+      "minEndplateTriangles": 6,
+      "maxLodBytes": 8388608,
+      "status": "pending",
+      "source": "Valores iniciales de diseño (INCIDENTS §5), sin medir"
+    },
+    "review": {}
+  },
   "tyres": {
     "$comment": "RF-SIM-03, RF-3D-02, RF-3D-05, RF-3D-06, RNF-03, RNF-07 (blender/split_tyres.py, build_assets.py tyres): los neumáticos de cada coche GLB como mallas propias tyre_fl/fr/rl/rr de goma lisa (sin la marca que dibuja el modelo) y el perfil medido de sus flancos, por donde three/assets/assetCar.js pasa la marca del compuesto. data: el fichero generado que lee el juego. split: umbrales (metros en el marco del nodo de rueda: origen en el buje, eje en X). treadMinShare: la banda de rodadura empieza en esta parte del radio; treadAxialNormalMax/treadRadialNormalMin: normal de una cara de banda; minWidthM/maxWidthM: ancho de banda aceptado; axialMarginM: holgura en X del volumen del neumático sobre la banda (el flanco abombado); ringSectors: una pieza entera dentro del volumen con caras en al menos estos de 36 sectores es un flanco; rimScanStepM/rimDropM: la llanta es donde, bajando desde la banda a estos pasos, la cara exterior cae rimDropM bajo el abombado (o se acaba la goma); decalGapM: una pieza local (letras en relieve, calcas) a esta distancia de las caras del flanco va con él; bodyGapM: las caras de la carrocería enteras dentro del volumen que barre la rueda (con esta holgura en X) también son neumático; wholePieceShare: parte del área de una pieza que tiene que caer dentro del volumen; minRimShare/maxRimShare: llanta/radio aceptados al medir; rimShareByEra: llanta/radio de la época cuando no se puede medir (neumático soldado a la llanta; 13 pulgadas hasta 2021, 18 desde 2022); profileSamples: radios del perfil del flanco; minCoverage: parte de los 36 sectores angulares con flanco en la cara mejor cubierta; minFaces/maxFaces: caras de neumático por rueda; roughness: la goma lisa (su color es data/balance/tyre-markings.json rubber); maxLodBytes: un LOD comprimido que pase de esto no se publica (RNF-03). review.<id>: reject (motivo: queda fallback) o wheels.<wheel_xx>.rimShare; se aplican en la siguiente ejecución.",
     "data": "overcut/frontend/src/modules/overcutManager/data/car-tyres.json",

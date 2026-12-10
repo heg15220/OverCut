@@ -33,7 +33,7 @@ import { poseAt } from "../engine/trackGeometry";
 import { roadRoomAt, trackDataFor } from "../engine/trackData";
 import { createContinuity, liveCarAt } from "../components/raceClock";
 import liveView from "../data/balance/live-view.json";
-import { onRacingLine } from "./racingLine";
+import { offRoadMotion, onRacingLine } from "./racingLine";
 import { boxPenetration, boxSpecFor, overlapPass } from "./viewOverlap";
 import { drawnYawTarget } from "./drawnYaw";
 
@@ -61,7 +61,7 @@ export const watchLiveStart = ({ year, teamId, seed, circuit: ref = null, contex
   const data = trackDataFor(circuit);
   const yaw = new Map();
   const last = new Map();
-  const seen = { circuit: circuit.splineId || circuit.id, frames: 0, pairs: 0, sunk: 0, sunkAfter: 0, sunkAfterYaw: 0, worstAfterYaw: -Infinity, yawDevDeg: 0, catchUps: 0, sunkYaw: 0, worst: -Infinity, worstAfter: -Infinity, worstYaw: -Infinity, abreast: 0, carFrames: 0, offCentre: 0, offBody: 0, offBodyRaw: 0, worstOff: -Infinity, example: null };
+  const seen = { circuit: circuit.splineId || circuit.id, frames: 0, pairs: 0, sunk: 0, sunkAfter: 0, sunkAfterYaw: 0, worstAfterYaw: -Infinity, yawDevDeg: 0, catchUps: 0, sunkYaw: 0, worst: -Infinity, worstAfter: -Infinity, worstYaw: -Infinity, abreast: 0, carFrames: 0, offCentre: 0, offBody: 0, offBodyRaw: 0, worstOff: -Infinity, example: null, sunkAfterYawIncident: 0, offBodyIncident: 0, exampleAfter: null };
   // Lights out at race time 0 (SIM-3: the procedure is shifted so it falls on a step boundary).
   let guardSteps = 0;
   while (!mirror.finished && mirror.clock <= 0 && guardSteps < 4000) {
@@ -87,12 +87,13 @@ export const watchLiveStart = ({ year, teamId, seed, circuit: ref = null, contex
       }
       yaw.set(car.id, heading);
       const dev = Math.abs(Math.atan2(Math.sin(heading - pose.heading), Math.cos(heading - pose.heading))) * (180 / Math.PI);
-      if (dev > seen.yawDevDeg) seen.yawDevDeg = dev;
+      // INC-5: a spin is drawn at the engine's yaw (all the way round): the bound is for the cars racing.
+      if (!offRoadMotion(pose) && dev > seen.yawDevDeg) seen.yawDevDeg = dev;
       last.set(car.id, { x: pose.x, y: pose.y });
       const centre = poseAt(circuit, frac(pose.progress));
       const room = legacy ? null : roadRoomAt(circuit, pose.progress);
       const road = room ? { nx: -Math.sin(centre.heading), nz: Math.cos(centre.heading), axis: -(pose.x - centre.x) * Math.sin(centre.heading) + (pose.y - centre.y) * Math.cos(centre.heading), lo: room.lo, hi: room.hi } : null;
-      cars.push({ id: car.id, x: pose.x, z: pose.y, heading: pose.heading, yaw: heading, road, along: frac(pose.progress) * circuit.length, progress: pose.progress });
+      cars.push({ id: car.id, incident: offRoadMotion(pose), motion: pose.motion, x: pose.x, z: pose.y, heading: pose.heading, yaw: heading, road, along: frac(pose.progress) * circuit.length, progress: pose.progress });
     });
     if (cars.length < 2) continue;
     seen.frames += 1;
@@ -131,7 +132,13 @@ export const watchLiveStart = ({ year, teamId, seed, circuit: ref = null, contex
         // On screen: where the pass left them, turned by the drawn yaw (Race3D object.rotation.y = -entry.yaw).
         const dy = boxPenetration({ ...p, heading: p.yaw }, { ...q, heading: q.yaw }, box.width, box.length).depth;
         if (dy > seen.worstAfterYaw) seen.worstAfterYaw = dy;
-        if (dy > box.tolerance) seen.sunkAfterYaw += 1;
+        if (dy > box.tolerance) {
+          seen.sunkAfterYaw += 1;
+          // INC-5: a car the engine has out of control (§3.1 motion 1-4, 6) is drawn at its own yaw and off the road;
+          // the pair counts apart, the others are the view's own overlaps.
+          if (p.incident || q.incident) seen.sunkAfterYawIncident += 1;
+          else if (!seen.exampleAfter) seen.exampleAfter = `${seed} t=${tau.toFixed(2)} ${p.id}(${p.motion})/${q.id}(${q.motion}) depth ${dy.toFixed(2)}`;
+        }
       }
     }
     // Abreast: most cars inside one car length along the lap.
@@ -156,7 +163,10 @@ export const watchLiveStart = ({ year, teamId, seed, circuit: ref = null, contex
       seen.carFrames += 1;
       if (beyond > seen.worstOff) seen.worstOff = beyond;
       if (beyond > 0) seen.offCentre += 1;
-      if (beyond > box.width / 2) seen.offBody += 1;
+      if (beyond > box.width / 2) {
+        seen.offBody += 1;
+        if (car.incident) seen.offBodyIncident += 1;
+      }
     });
   }
   seen.catchUps = guard.stats.corrected;
@@ -168,7 +178,7 @@ export const totalStarts = (runs) => {
   const out = {};
   runs.forEach(({ seen }) => {
     Object.entries(seen).forEach(([key, value]) => {
-      if (typeof value === "string") out[key] = out[key] ?? value;
+      if (typeof value === "string" || value === null) out[key] = out[key] ?? value;
       else if (key.startsWith("worst") || key === "abreast" || key === "yawDevDeg") out[key] = Math.max(out[key] ?? -Infinity, value);
       else out[key] = (out[key] ?? 0) + value;
     });

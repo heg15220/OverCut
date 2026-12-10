@@ -15,6 +15,13 @@ import broadcast from "../data/balance/broadcast.json";
 
 const MAX_SLIP = (broadcast.viewSafety.yaw.maxSlipDeg * Math.PI) / 180;
 
+/**
+ * Whether the engine gives this pose its own yaw (INCIDENTS §3.1): `motion` ≠ NORMAL (0) with a finite `yaw` and a
+ * heading to add it to. LIMP (5) on the road with yaw 0 is drawn along the road as before.
+ */
+export const engineYawOf = (pose) =>
+  Boolean(pose) && Number.isFinite(pose.motion) && pose.motion !== 0 && Number.isFinite(pose.yaw) && (Number.isFinite(pose.roadHeading) || Number.isFinite(pose.heading)) && !(pose.motion === 5 && pose.yaw === 0);
+
 /** Signed angle from `from` to `to` in (-π, π]. */
 export const angleBetween = (from, to) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
 
@@ -24,6 +31,10 @@ export const angleBetween = (from, to) => Math.atan2(Math.sin(to - from), Math.c
  * parked keeps the view's own rule (the pose's heading when stopped, else its motion).
  */
 export const drawnYawTarget = (pose, motionYaw, maxSlip = MAX_SLIP) => {
+  // INCIDENTS INC-5 §5 (§3.1): a car out of control, off the road, stopped across it, crashed, limping or parked is
+  // drawn at the engine's own yaw - the road's tangent where it is (`roadHeading`, else the pose's heading) plus `yaw`
+  // - with no slip cap: a spin turns it all the way round.
+  if (engineYawOf(pose)) return (Number.isFinite(pose.roadHeading) ? pose.roadHeading : pose.heading) + pose.yaw;
   if (pose.garage || pose.stopped) return pose.heading;
   if (pose.inPit || pose.parked || !Number.isFinite(pose.heading)) return motionYaw;
   const slip = angleBetween(pose.heading, motionYaw);

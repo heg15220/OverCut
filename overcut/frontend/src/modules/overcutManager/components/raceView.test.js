@@ -12,7 +12,7 @@ import { circuitFor } from "../engine/venue";
 import { createRaceSession } from "../engine/worker/raceSession";
 import { applyTick, mirrorOf } from "../engine/worker/raceClient";
 import { liveCarAt } from "./raceClock";
-import { onRacingLine, racingLine } from "../three/racingLine";
+import { offRoadMotion, onRacingLine, racingLine } from "../three/racingLine";
 import { trackDataFor } from "../engine/trackData";
 import { kerbReachOf, kerbSidesFor } from "../engine/trackKerbs";
 
@@ -23,7 +23,7 @@ describe("WP9 · the live view reads the step race (SIM-FISICA §3.7)", () => {
   const mirror = mirrorOf(session.handle({ type: "create", args }));
   const circuit = circuitFor(mirror.race, mirror.year);
   const lapRef = mirror.race.baseLap;
-  const seen = { poses: 0, offRoad: 0, onKerb: 0, maxV: 0, stationary: 0, stationaryMoving: 0, stages: new Set(), phases: new Set() };
+  const seen = { poses: 0, incident: 0, offRoad: 0, onKerb: 0, maxV: 0, stationary: 0, stationaryMoving: 0, stages: new Set(), phases: new Set() };
   const { wl, wr, marginM } = racingLine(circuit);
   const n = circuit.points.length;
   const kerbs = kerbSidesFor(circuit, n);
@@ -47,6 +47,11 @@ describe("WP9 · the live view reads the step race (SIM-FISICA §3.7)", () => {
             seen.stationary += 1;
             if (pose.v !== 0) seen.stationaryMoving += 1;
           }
+          return;
+        }
+        // INC-5 (INCIDENTS §5): a car out of control (§3.1 motion 1-4, 6) is drawn where the engine has it, off the road too.
+        if (offRoadMotion(pose)) {
+          seen.incident += 1;
           return;
         }
         const drawn = onRacingLine(circuit, pose);

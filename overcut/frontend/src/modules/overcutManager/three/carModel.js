@@ -40,6 +40,7 @@ import { sidewallUvs } from "./tyreSidewall";
 import { createWheelPivot, wheelFrameOf } from "./steeringRig";
 import { CANVAS as WHEEL_CANVAS, drawWheelDisplay, gearText, wheelLayoutFor } from "./wheelDisplay";
 import { applySuspension } from "./suspension";
+import { applyDamage, restOf } from "./fx/carDamage";
 
 export { carSpec, eraOf };
 
@@ -629,15 +630,46 @@ export const buildCar = ({ year = 2024, color = "#c8102e", color2, name = "", nu
   const rainLight = add(body.light, m.light);
   if (rainLight) rainLight.name = "rain-light";
   add(body.belt, m.suit);
-  // RF-3D-05 / RF-SIM-08 (aeroFlaps.js): the moving flaps of the year on their own pivots at the hinge.
+  // INCIDENTS INC-5 (RF-DEV-08, RF-3D-02): the front wing on its own pivot (the middle of its trailing edge, where it
+  // meets the nose) with each endplate apart, like a GLB's `front_wing` node: three/fx/carDamage.js takes an endplate
+  // off, tilts it or hides it.
+  let wingGroup = null;
+  const wingPlates = { l: null, r: null };
+  if (body.frontWing) {
+    const fw = body.frontWing;
+    wingGroup = new THREE.Group();
+    wingGroup.name = "front_wing";
+    wingGroup.position.set(fw.pivot[0], fw.pivot[1], 0);
+    const part = (geometry, material, name) => {
+      if (!geometry) return null;
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.name = name;
+      mesh.position.set(-fw.pivot[0], -fw.pivot[1], 0);
+      mesh.castShadow = shadows;
+      wingGroup.add(mesh);
+      return mesh;
+    };
+    part(fw.trim, m.trim, "front_wing_mesh");
+    part(fw.carbon, m.carbon, "front_wing_carbon");
+    wingPlates.l = part(fw.plateL, m.carbon, "front_wing_ep_l");
+    wingPlates.r = part(fw.plateR, m.carbon, "front_wing_ep_r");
+    car.add(wingGroup);
+  }
+  // RF-3D-05 / RF-SIM-08 (aeroFlaps.js): the moving flaps of the year on their own pivots at the hinge (the front ones
+  // ride on the front wing, so they go with it).
   const flaps = (body.flaps || []).map((flap) => {
     const pivot = new THREE.Group();
     pivot.name = `flap-${flap.part}`;
-    pivot.position.set(flap.hinge[0], flap.hinge[1], 0);
     const mesh = new THREE.Mesh(flap.geometry, m[flap.material] || m.carbon);
     mesh.castShadow = shadows;
     pivot.add(mesh);
-    car.add(pivot);
+    if (flap.part === "front" && wingGroup) {
+      pivot.position.set(flap.hinge[0] - wingGroup.position.x, flap.hinge[1] - wingGroup.position.y, 0);
+      wingGroup.add(pivot);
+    } else {
+      pivot.position.set(flap.hinge[0], flap.hinge[1], 0);
+      car.add(pivot);
+    }
     return { part: flap.part, pivot, maxAngle: flap.maxAngle };
   });
   // The driver's head (RF-3D-04): its own group, so a camera from the driver's eyes can hide it, and the
@@ -738,6 +770,17 @@ export const buildCar = ({ year = 2024, color = "#c8102e", color2, name = "", nu
   // RF-3D-05 (three/suspension.js): the body pitches and rolls over wheels that keep to the road.
   const suspension = wheels.map((w) => ({ node: w.pivot, x: w.pivot.position.x, z: w.pivot.position.z, up: { x: 0, y: 1, z: 0 }, applied: 0 }));
   car.userData.setSuspension = (pitch, roll) => applySuspension(suspension, pitch, roll);
+  // INCIDENTS INC-5 (RF-DEV-08): the damage the engine reports, drawn on the wing group and the wheel pivots.
+  const damageNodes = {
+    frame: "car",
+    wing: wingGroup ? { node: wingGroup, rest: restOf(wingGroup) } : null,
+    plates: wingPlates,
+    flaps: [],
+    wheels: Object.fromEntries(wheels.map((w) => [`${w.pivot.position.x >= 0 ? "f" : "r"}${w.pivot.position.z >= 0 ? "r" : "l"}`, { node: w.pivot, side: Math.sign(w.pivot.position.z) || 1, applied: 0 }])),
+  };
+  car.userData.damageNodes = damageNodes;
+  car.userData.frontWingNode = wingGroup;
+  car.userData.setDamage = (look) => applyDamage(damageNodes, look);
   car.userData.spec = spec;
   car.userData.flaps = flaps;
   car.userData.aero = { rear: 0, front: 0 };
