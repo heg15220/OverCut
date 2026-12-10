@@ -393,6 +393,60 @@ Invierno: el héroe pasa a «Preparando 20xx» con `StatTile` de balance, lista 
     aleja en ámbar, estable; icono y palabras), del hueco de ahora contra el de hace `windowSec` s de carrera.
   - `window.__ocHud.lapsLeft(n | "last" | null)` enseña la pizarra de la cuenta atrás en la app para revisarla.
 
+### 6.6 Clasificación en vivo — `SessionLive.js` con `QualiHud.js` (Q-HUD, 2026-12-10)
+
+El muro de la carrera no sirve para clasificar: la carrera se lee por intervalos y vueltas, la clasificación por el
+reloj y por una línea. Q-HUD (QUALI-DRIVERS.md §2, RF-WKD-03, RF-WKD-07, RF-3D-04) da a las sesiones un HUD propio,
+con la misma marca y la misma anatomía de placa que HUD-R2 y otro lenguaje.
+
+| | |
+| --- | --- |
+| **Producto** | El director en el muro durante la clasificación: decide cuándo sacar a sus pilotos y ve si pasan el corte |
+| **Carácter** | Tenso, exacto, a contrarreloj |
+| **Mundo** | La pantalla de tiempos de la clasificación: el reloj de la sesión, la línea de corte bajo el último que pasa, las luces de sector moradas, verdes y amarillas, la bandera a cuadros con coches aún en vuelta |
+| **Momentos** | 1) La torre del corte: la cabecera es el reloj, la línea de corte atraviesa la torre con su tiempo y la zona de eliminación queda debajo. 2) La placa de la vuelta lanzada: el crono, los tres sectores encendiéndose y el delta a su mejor y a la pole, con el puesto que vale la vuelta |
+| **Firma** | El corte de 45° del logo como **la pestaña de la línea de corte** (el nombre del juego, literal): «Corte 1:31.571». En el resto, el corte de HUD-R2 de siempre |
+
+- **Qué usa este HUD.** `hud.json quali.kinds`: clasificación, shootout y libres (variante sin corte). La carrera no
+  cambia (`LiveRace.js` y `TimingTower` siguen igual). Variantes (`qualiModel.qualiVariantOf`): `knockout` (Q1/Q2 con
+  corte), `final` (Q3 o SQ3: por la pole), `shootout` (SQ1/SQ2), `single` (vuelta única 2003-2005: el reloj cuenta los
+  coches por salir), `open` (una hora o dos sesiones antiguas: mejor vuelta, nadie cae) y `practice`.
+- **La torre (`QualiTower`).** Cabecera de 72 px: losa hueso con el segmento («Q1», «SQ2», «FP») y el tiempo que
+  queda en Chivo Mono de 32 px; debajo, en palabras, cuántos caen y cuántos pasan. En los últimos
+  `quali.clock.tensionSec` (120 s) de un segmento con corte o de la final, la losa y las cifras pasan a rojo una vez,
+  tras el barrido con el borde a 45°, y la línea de corte también («Zona de eliminación · pasan 15»). Con el reloj a
+  cero y coches aún en vuelta lanzada, la losa es la bandera a cuadros y las palabras dicen cuántos quedan en vuelta.
+  Filas por mejor vuelta: losa de posición (oro = tuyo; rojo suave en la zona de eliminación, rojo lleno en la tensión
+  o si eres tú), franja del equipo, código ancho, el estado del coche en palabras cortas (Box, Sale, Salida, Prepara,
+  Enfría, Aborta, Entra, Calle) o, en vuelta lanzada, sus **tres luces de sector** (vacías hasta pasar cada línea;
+  morado mejor de la sesión, verde mejor propio, amarillo más lento; la vuelta recién hecha sigue encendida
+  `quali.sectors.holdSec`), y el tiempo del P1 o el hueco al P1; sin tiempo, una raya con «Sin tiempo» para el lector.
+  Los eliminados de segmentos anteriores bajan bajo «Eliminados» con su segmento y su tiempo, en texto 3. Plegada,
+  la torre enseña las `foldTop` primeras y la ventana del corte (desde `foldAbove` puestos por encima de la línea hasta
+  el final de la zona de eliminación), más las tuyas y la que sigues: el corte se ve siempre.
+- **La placa (`QualiPlate`, zona central, 720 × 88).** Del coche que sigues, tres modos: en vuelta lanzada, la losa
+  dice el puesto que vale la vuelta («Vale 3») si la mantiene, el crono en décimas, los tres sectores con su tiempo y su
+  tono, y dos deltas: «A su mejor» y «A la pole» (verde si gana, rojo si pierde, con signo). Al cruzar la línea, la
+  vuelta hecha `quali.plate.resultHoldSec` con la losa del tono (morado pole provisional, verde mejora, amarillo no
+  mejora, ámbar anulada). Fuera de una vuelta lanzada, su estado, su mejor tiempo, el hueco y el neumático.
+- **El delta en directo (`qualiModel.liveDeltaOf`).** El motor da los sectores pasados y la pose; la vista no inventa
+  tiempos: en cada línea de sector el delta es exacto (suma de los sectores pasados frente a los de la referencia);
+  entre líneas, el sector de la referencia se reparte sobre la cuota de tiempo de la traza del circuito
+  (`timeShareAtDistance`) a la distancia que lleva el coche. Referencias: la mejor vuelta propia y la del P1.
+- **Banners (`QualiBanner`, bajo la reproducción, 480 × 66).** Pole provisional (o «Más rápido de la sesión» en
+  libres), «X mejora a Pn» (tuyos, diciendo si sale o sigue en la zona de eliminación), vuelta anulada (tuyos) y
+  eliminados al final del segmento (los tuyos primero). Uno a la vez por `quali.banners.priority`, `holdSec` segundos
+  de sesión y al menos `minShowMs` reales. Losa del tono con la cifra o el icono en tinta, título en hueso, línea en
+  texto 2. La tarjeta de fin de segmento baja bajo el banner mientras está.
+- **Tus tarjetas (`RunCard` con `qh-card`).** Las mismas tandas y órdenes; el estado en la ficha de la cabecera en el
+  lenguaje de la torre (hueso con tinta en vuelta lanzada, rojo en la zona de eliminación, ámbar si aborta), las luces
+  de sector con sus tiempos y, en pista, los **juegos que quedan** de cada compuesto (nuevos y usados, `TyreSets`).
+- Movimiento: una curva y las tres duraciones; filas que se deslizan con `transform` (FLIP de `Broadcast.useSlidingRows`),
+  placas que entran una vez (placa, losa, palabras), cambios de estado del reloj una vez; nada en bucle; con
+  `prefers-reduced-motion` nada se mueve (lo comprueba `qualiHud.test.js`). Hoja `styles/qualiHud.css`.
+- Por debajo de 1101 px (disposición apilada) la torre de clasificación sigue en su columna; la placa y los banners,
+  como los de la carrera, no se pintan.
+
 ---
 
 ## 7. Comprobación antes de dar una pantalla por terminada

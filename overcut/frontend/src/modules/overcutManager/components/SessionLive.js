@@ -49,7 +49,10 @@ import useAutoSpeed from "./useAutoSpeed";
 import { IconExit, IconFlag, IconLock, IconNextEvent, IconPlay } from "./icons";
 import { carAt, clockModeOf, createContinuity } from "./raceClock";
 import { FoldToggle, ImmersiveHost, ImmersiveToggle, useHudShell } from "./HudZones";
-import { cardOpenOf, hudZonesOf, towerRowsShown, zoneStyleOf } from "./hudLayout";
+import { LAYOUT, cardOpenOf, hudZonesOf, towerRowsShown, zoneStyleOf } from "./hudLayout";
+import { QualiBanner, QualiPlate, QualiTower, SectorLights, TyreSets } from "./QualiHud";
+import { QUALI, flyingLapOf, lapLightsOf, qualiBannerOf, qualiBoardOf, qualiClockOf, qualiClockWords, qualiFoldOf, qualiVariantOf, runStateOf, runStateText, tyreSetsOf, usesQualiHud } from "./qualiModel";
+import { timeShareAtDistance } from "../engine/trackGeometry";
 import { LowerThird } from "./BroadcastHud";
 import { BROADCAST, broadcastViewOf, lapClockOf, showsIn } from "./broadcastModel";
 import { sessionConditionsOf } from "./hudConditions";
@@ -271,6 +274,8 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   const radioSeen = useRef(0);
   const phases = useRef({});
   const feedRef = useRef([]);
+  // Q-HUD: the banner on screen and since when (real milliseconds).
+  const bannerHeld = useRef({ shown: null, since: 0 });
   const playRef = useRef({ playing, auto });
   playRef.current = { playing: playing && !auto.held, auto };
   const callbacks = useRef({ onRun, onPhase });
@@ -576,19 +581,92 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   const poleCar = ordered[0] && statuses[ordered[0].id]?.best !== null ? ordered[0] : null;
   const airReference = poleCar ? { label: "P1", code: code(poleCar.name), time: statuses[poleCar.id].best } : null;
 
+  // Q-HUD (QUALI-DRIVERS.md §2, DESIGN.md §6.6; RF-WKD-03, RF-WKD-07, RF-3D-04): qualifying's own HUD - the board by
+  // best lap with the clock and the cut, the sector lights, the plate of the flying lap and the banners - from the
+  // session engine's snapshot through components/qualiModel.js (read-only, RNF-05); hud.json quali (RNF-07).
+  const qualiHud = usesQualiHud(kind);
+  const variant = qualiVariantOf({ kind, segment, format: engine.format });
+  const who = Object.fromEntries(engine.cars.map((car) => [car.id, { code: code(byId[car.id]?.name), name: byId[car.id]?.name, team: byId[car.id]?.teamName, color: byId[car.id]?.color }]));
+  const board = qualiHud
+    ? qualiBoardOf({
+        entries: alive.map((car) => ({ id: car.id, index: car.index, best: statuses[car.id].best, status: statuses[car.id], user: byId[car.id]?.isUser })),
+        out: out.map((car) => ({ id: car.id, best: car.results?.[car.out]?.best ?? null, segmentName: engine.segments[car.out]?.name, user: byId[car.id]?.isUser })),
+        drop: segment.drop || 0,
+        variant,
+        over,
+      })
+    : null;
+  const qualiLights = qualiHud ? Object.fromEntries(alive.map((car) => [car.id, lapLightsOf({ car, status: statuses[car.id], now, sessionBest: bestSectors })]).filter(([, value]) => value)) : {};
+  const onFlyingLap = alive.filter((car) => runStateOf(statuses[car.id]) === "flying").length;
+  const toGo = alive.filter((car) => car.history.length === 0).length;
+  const qualiClock = qualiClockOf({ segment, now, flag, over, onLap: onFlyingLap, toGo, variant });
+  const qualiWords = qualiClockWords(qualiClock, { segmentName: kind === "practice" ? t("Libres", "Practice") : segmentName, keep: board?.keep ?? null, drop: segment.drop || 0, variant });
+  const foldKeep = board ? qualiFoldOf(board, { focusId }) : null;
+  // The banner due now, held on screen for hud.json quali.banners.minShowMs real milliseconds (it is in session seconds).
+  const bannerDue = qualiHud ? qualiBannerOf({ events: engine.events, now, segment: engine.segment, userIds: users.map((user) => user.id), variant }) : null;
+  {
+    const held = bannerHeld.current;
+    const ms = typeof performance !== "undefined" ? performance.now() : Date.now();
+    const settled = !held.shown || ms - held.since >= QUALI.banners.minShowMs;
+    const outranks = bannerDue && held.shown && (QUALI.banners.priority[bannerDue.kind] ?? 0) > (QUALI.banners.priority[held.shown.kind] ?? 0);
+    if (bannerDue && bannerDue.key !== held.shown?.key && (settled || outranks)) bannerHeld.current = { shown: bannerDue, since: ms };
+    else if (!bannerDue && held.shown && settled) bannerHeld.current = { shown: null, since: ms };
+  }
+  const qualiBanner = qualiHud ? bannerHeld.current.shown : null;
+  // The plate of the car you follow: its flying lap against its best and the pole, or the lap it has just finished.
+  const airRaw = qualiHud && airCar && showPlate ? carAt(viewCars.find((car) => car.id === airCar.id) || airCar, now, circuit, baseLap) : null;
+  const airLap =
+    qualiHud && airCar && showPlate
+      ? flyingLapOf({
+          car: airCar,
+          status: airStatus,
+          now,
+          share: airRaw && Number.isFinite(airRaw.progress) ? airRaw.progress - (airRaw.laps || 0) : null,
+          circuit,
+          timeShareAt: (share) => timeShareAtDistance(circuit, share),
+          pole: poleCar ? { id: poleCar.id, best: statuses[poleCar.id].best, sectors: poleCar.bestSectors } : null,
+          bests: alive.map((car) => ({ id: car.id, best: statuses[car.id].best })),
+          sessionBest: bestSectors,
+        })
+      : null;
+  let airResult = null;
+  if (qualiHud && airCar) {
+    for (let index = engine.events.length - 1; index >= 0; index -= 1) {
+      const event = engine.events[index];
+      if (event.t > now) continue;
+      if (now - event.t > QUALI.plate.resultHoldSec) break;
+      if (event.type !== "lapComplete" || event.carId !== airCar.id || event.segment !== engine.segment) continue;
+      const lit = lapLightsOf({ car: airCar, status: null, now, sessionBest: bestSectors });
+      airResult = { time: event.time, position: event.position, gapSec: event.gapSec, improved: event.improved, pole: event.improved && event.position === 1, deleted: Boolean(event.deleted), cells: lit?.cells ?? null };
+      break;
+    }
+  }
+
   // VIEW-01: the HUD by zones over the picture (hudLayout.js, hud.json layout).
   const userIds = users.map((user) => user.id);
   const zoneState = {
     cards: users.slice(0, 2).map((user) => ({ open: cardOpenOf({ id: user.id, zoned: shell.canZone, folds: cardFolds, focusId, userIds, inGarage: runPhaseOf(statuses[user.id]) === "GARAGE" }) })),
     mid: false,
-    towerRows: towerRowsShown({ rows, open: towerOpen }),
-    towerFlag: true,
-    towerModes: towerModes.length > 1,
+    // Q-HUD: the folded board keeps the cut window, plus a row each for the cut line and the knocked-out divider.
+    towerRows: board ? (towerOpen ? board.rows.length : foldKeep.size) + (board.keep !== null ? 1 : 0) + (board.live < board.rows.length ? 1 : 0) : towerRowsShown({ rows, open: towerOpen }),
+    towerFlag: board ? Boolean(yellow) : true,
+    towerModes: board ? false : towerModes.length > 1,
     feedOpen,
     map: cameraMode !== "map",
     centre: showPlate ? "plate" : null,
+    flag: Boolean(qualiBanner),
   };
-  const zones = shell.canZone ? hudZonesOf(shell.box, zoneState) : { zoned: false };
+  const zones = shell.canZone
+    ? qualiHud
+      ? hudZonesOf(
+          shell.box,
+          zoneState,
+          { ...LAYOUT, blocks: { ...LAYOUT.blocks, tower: { ...LAYOUT.blocks.tower, widthPx: QUALI.tower.widthPx, headPx: QUALI.tower.headPx, rowPx: QUALI.tower.rowPx } } },
+          { ...BROADCAST, plate: { ...BROADCAST.plate, widthPx: QUALI.plate.widthPx, heightPx: QUALI.plate.heightPx } },
+          QUALI.banners.layout,
+        )
+      : hudZonesOf(shell.box, { ...zoneState, flag: false })
+    : { zoned: false };
   const zoned = Boolean(zones.zoned);
 
   return (
@@ -596,8 +674,10 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
     <div
       ref={rootRef}
       className={`lv lv--session${compact ? " is-compact" : ""}${in3D ? " is-3d" : ""}${zoned ? " is-zoned" : ""}${shell.immersive ? " is-immersive" : ""}`}
-      style={zoneStyleOf(zones)}
+      style={qualiHud ? { ...zoneStyleOf(zones), "--qh-row": `${QUALI.tower.rowPx}px`, "--qh-head": `${QUALI.tower.headPx}px` } : zoneStyleOf(zones)}
       data-session={kind}
+      data-hud={qualiHud ? "quali" : undefined}
+      data-qbanner={qualiBanner && zones.rects?.flag ? "" : undefined}
       data-clock-mode="live"
     >
       <StatusStrip
@@ -661,7 +741,28 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
         </div>
       </div>
 
-      {zones.rects?.centre && showPlate && (
+      {qualiHud && zones.rects?.flag && qualiBanner && (
+        <div className="bc-zone" data-zone="qflag">
+          <QualiBanner banner={qualiBanner} who={who} segmentName={segmentName === "Q" ? t("la clasificación", "qualifying") : segmentName} variant={variant} />
+        </div>
+      )}
+
+      {qualiHud && zones.rects?.centre && showPlate && (
+        <div className="bc-zone" data-zone="centre">
+          <QualiPlate
+            key={`${airCar.id}-${airResult ? "result" : airLap ? "lap" : "state"}`}
+            who={{ position: positionOf[airCar.id] ?? "–", code: who[airCar.id]?.code, name: who[airCar.id]?.name, team: byId[airCar.id]?.teamName, color: airCar.color || byId[airCar.id]?.color }}
+            lap={airResult ? null : airLap}
+            result={airResult}
+            state={runStateOf(airStatus)}
+            best={airStatus.best}
+            gapSec={pole !== null && airStatus.best !== null ? Math.round((airStatus.best - pole) * 1000) / 1000 : null}
+            tyre={airStatus.record?.compound ? { compound: airStatus.record.compound, laps: airCar.run?.set?.laps } : null}
+          />
+        </div>
+      )}
+
+      {!qualiHud && zones.rects?.centre && showPlate && (
         <div className="bc-zone" data-zone="centre">
           <LowerThird
             who={{ position: positionOf[airCar.id] ?? "–", name: airCar.name, team: byId[airCar.id]?.teamName, color: airCar.color || byId[airCar.id]?.color }}
@@ -672,6 +773,22 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
         </div>
       )}
 
+      {board ? (
+        <QualiTower
+          label={t("Torre de tiempos", "Timing tower")}
+          board={board}
+          who={who}
+          lights={qualiLights}
+          clock={qualiClock}
+          words={qualiWords}
+          segmentName={kind === "practice" ? "FP" : segmentName}
+          variant={variant}
+          focusId={focusId}
+          onPick={setFocusId}
+          flag={yellow ? { kind: "yellow", label: yellow.label } : null}
+          fold={{ open: towerOpen, onToggle: setTowerOpen, keep: foldKeep }}
+        />
+      ) : (
       <TimingTower
         label={t("Torre de tiempos", "Timing tower")}
         title={sessionTitle}
@@ -682,6 +799,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
         flag={flagState}
         fold={zoned ? { open: towerOpen, onToggle: setTowerOpen, rows: HUD.layout.blocks.tower.foldedRows } : null}
       />
+      )}
 
       <section className="lv-cards" aria-label={t("Tus pilotos", "Your drivers")}>
           {users.map((user, index) => (
@@ -706,6 +824,8 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
               onFocus={() => setFocusId(user.id)}
               slotAt={segment.singleLap ? segment.slots?.[user.id] : null}
               now={now}
+              quali={qualiHud}
+              lights={qualiLights[user.id] || null}
             />
           ))}
       </section>
@@ -759,7 +879,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
  * One of your drivers: in the garage, the run plan and "Salir a pista"; on track, the lap
  * clock, the sectors and the calls; at the end, where they finished.
  */
-function RunCard({ kind, engine, user, status, position, danger, flag, over, plan, onPlan, order, bestSectors, pole, focused, onFocus, slotAt, now, zone, fold = null }) {
+function RunCard({ kind, engine, user, status, position, danger, flag, over, plan, onPlan, order, bestSectors, pole, focused, onFocus, slotAt, now, zone, fold = null, quali = false, lights = null }) {
   const car = status.car;
   const segment = engine.segments[engine.segment];
   const phase = status.phase;
@@ -783,21 +903,26 @@ function RunCard({ kind, engine, user, status, position, danger, flag, over, pla
     ? t(`Eliminado en ${engine.segments[car.out]?.name ?? ""}`, `Out in ${engine.segments[car.out]?.name ?? ""}`)
     : danger && qualifying && !over
       ? t("Zona de corte", "Drop zone")
-      : phaseWord(status);
+      : quali
+        ? runStateText(runStateOf(status))
+        : phaseWord(status);
+  const state = runStateOf(status);
   return (
-    <section className={`lv-card${focused ? " is-focus" : ""}${car.eliminated ? " is-out" : ""}${fold && !fold.open ? " is-collapsed" : ""}`} aria-label={user.name} data-phase={phase} data-run-phase={runPhase} data-zone={zone}>
+    <section className={`lv-card${quali ? " qh-card" : ""}${focused ? " is-focus" : ""}${car.eliminated ? " is-out" : ""}${fold && !fold.open ? " is-collapsed" : ""}`} aria-label={user.name} data-phase={phase} data-run-phase={runPhase} data-zone={zone}>
       {fold && <FoldToggle open={fold.open} onToggle={fold.onToggle} what={user.name} />}
       <button type="button" className="lv-card__head" onClick={onFocus}>
         <span className="lv-card__pos">{position ?? "—"}</span>
         <i className="lv-card__stripe" style={{ "--stripe": readableOn(user.color) }} aria-hidden="true" />
         <span className="lv-card__name">{user.name}</span>
-        <span className={`lv-flagword${danger && qualifying && !car.eliminated ? " is-danger" : onTrack ? " is-on" : ""}`}>{stateWord}</span>
+        <span className={`lv-flagword${danger && qualifying && !car.eliminated ? " is-danger" : onTrack ? " is-on" : ""}`} data-state={quali ? state : undefined}>
+          {stateWord}
+        </span>
         <span className="lv-card__lap">{status.best !== null ? lapTime(status.best) : ""}</span>
       </button>
 
-      {!car.eliminated && !over && runPhase !== "GARAGE" && (
+      {!car.eliminated && !over && runPhase !== "GARAGE" && (!quali || boxDistance !== null) && (
         <p className="lv-card__run" role="status">
-          <b>{runPhaseText(runPhase) || phaseWord(status)}</b>
+          <b>{(quali ? runStateText(state) : runPhaseText(runPhase)) || phaseWord(status)}</b>
           {boxDistance !== null && <span>{t(`Entrada a boxes a ${distanceText(boxDistance)}`, `Pit entry in ${distanceText(boxDistance)}`)}</span>}
         </p>
       )}
@@ -814,7 +939,13 @@ function RunCard({ kind, engine, user, status, position, danger, flag, over, pla
               </small>
             </div>
           </div>
-          {flying && <Sectors status={status} car={car} best={bestSectors} />}
+          {quali ? lights && <SectorLights cells={lights.cells} times /> : flying && <Sectors status={status} car={car} best={bestSectors} />}
+          {quali && (
+            <div className="lv-ctl qh-card__sets">
+              <span>{t("Juegos", "Sets")}</span>
+              <TyreSets sets={tyreSetsOf(car.tyres)} />
+            </div>
+          )}
           <div className="lv-ctl">
             <span>{qualifying ? t("Intentos", "Attempts") : t("Vueltas", "Laps")}</span>
             <div className="lv-ctl__value">

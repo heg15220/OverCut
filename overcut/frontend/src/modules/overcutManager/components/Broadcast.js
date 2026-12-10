@@ -100,7 +100,7 @@ const RowMark = ({ mark }) => {
  * --mn-ease (styles/tower.css). Only transform moves (RNF-02); with reduced motion the rows just swap. Folding or
  * opening the tower re-measures without sliding.
  */
-const useSlidingRows = (rows, collapsed) => {
+export const useSlidingRows = (rows, collapsed) => {
   const listRef = useRef(null);
   const tops = useRef(new Map());
   const last = useRef({ order: null, collapsed });
