@@ -14,6 +14,7 @@ import { useManager } from "./context";
 import { Badge, Bar, EmptyState, Flag, Meter, PageHeader, Panel, Rating, Segmented } from "./atoms";
 import { ROLE, money, t } from "./texts";
 import Negotiation from "./Negotiation";
+import DriverModelPanel from "./DriverModelPanel";
 import "./styles/people.css";
 
 /** RF-STF-02: the twelve attributes derived from f1db (engine/drivers/skills.js), on the era's scale. */
@@ -98,6 +99,7 @@ export function DriverCard({ driver, stats, children, compact = false, best }) {
           ))}
         </div>
       )}
+      {!compact && <DriverModelPanel model={driver.model} />}
       <div className="mn-pp-morale">
         <span>{t("Moral", "Morale")}</span>
         <Meter value={morale} label={t("Moral", "Morale")} />

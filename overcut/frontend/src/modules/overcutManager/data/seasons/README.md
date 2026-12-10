@@ -69,6 +69,19 @@ Derivados de la clasificación real, nunca puestos a mano:
   `teammateIndex = clamp(75 − 20 × gap, 40, 99)`. Es **relativo al compañero**: para comparar pilotos de equipos
   distintos hay que combinarlo con el `paceIndex` del equipo (fase 3).
 
+## Modelo de pilotos `v1-team-mate-effects` (DRV-ML, packs 2.2.0; RF-STF-02, RF-STF-03, RF-SIM-02)
+
+`ratings.drivers[].model` (null si no tomó la salida) lo escribe el generador con
+`overcut/src/main/resources/scripts/driver_model.py`, entrenado sobre f1db con los coeficientes de
+`data/balance/driver-model.json`: efectos de piloto-temporada sobre los duelos con el compañero (clasificación en % de
+vuelta y carrera), unidos entre temporadas con una previa (novatos encogidos al campo), y una media apilada por regresión
+logística. Campos: `media` y `pace` (nivel de pilotaje) en la escala del juego, `tier`, `extractionPct`/`extractionSec`
+(lo que saca por encima o por debajo del coche frente al piloto medio de la temporada) con `extractionSdPct`,
+`racecraft`, `driverDnfPer10` y los componentes del Breakdown de F1Hub (`carStrength`, `carGapPct`, `vsTeammatePct`,
+`duels`, `consistency`, `finishRate`, `residual`, `breakdownIndex`). Método y validación en
+`docs/manager/validation/driver-model/report.md` (`driver_model.py --validate`). En el juego la media es el rating del
+piloto (`packWorld.js driverRatingFromPack`) y la extracción entra en el ritmo (`engine/drivers/model.js`).
+
 ## Añadir una temporada
 
 1. Añadir su reglamento a `curated/regulations.json` (y comprobar que `curated/era-rules.json` cubre el año).

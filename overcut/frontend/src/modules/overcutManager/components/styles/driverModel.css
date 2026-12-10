@@ -1,0 +1,109 @@
+/* DRV-ML: the trained driver model on the driver and market cards (DriverModelPanel.js). */
+
+.mn-dm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mn-s-3);
+  padding-top: var(--mn-s-3);
+  border-top: 1px solid var(--mn-hairline);
+}
+
+.mn-dm__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--mn-s-2);
+}
+
+.mn-dm__head h4 {
+  margin: 0;
+  font-size: var(--mn-fs-13);
+  color: var(--mn-text);
+}
+
+.mn-dm__head small {
+  font-size: var(--mn-fs-11);
+  color: var(--mn-text-3);
+}
+
+.mn-dm__top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--mn-s-4);
+}
+
+.mn-dm__media {
+  display: flex;
+  align-items: center;
+  gap: var(--mn-s-2);
+}
+
+.mn-dm__media span {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mn-s-1);
+  font-size: var(--mn-fs-12);
+  color: var(--mn-text-2);
+}
+
+.mn-dm__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--mn-s-3);
+  margin: 0;
+}
+
+.mn-dm__facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mn-dm__facts dt {
+  font-size: var(--mn-fs-11);
+  color: var(--mn-text-3);
+}
+
+.mn-dm__facts dd {
+  margin: 0;
+  font-family: var(--mn-mono);
+  font-size: var(--mn-fs-16);
+  font-weight: 600;
+  color: var(--mn-text);
+}
+
+.mn-dm__facts dd small {
+  font-family: inherit;
+  font-size: var(--mn-fs-11);
+  font-weight: 400;
+  color: var(--mn-text-3);
+}
+
+.mn-dm__facts dd.is-pos {
+  color: var(--mn-pos);
+}
+
+.mn-dm__facts dd.is-neg {
+  color: var(--mn-neg);
+}
+
+.mn-dm__facts > div > small {
+  font-size: var(--mn-fs-11);
+  color: var(--mn-text-3);
+}
+
+.mn-dm__bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mn-s-3) var(--mn-s-5);
+}
+
+@media (max-width: 640px) {
+  .mn-dm__top,
+  .mn-dm__bars {
+    grid-template-columns: 1fr;
+  }
+}

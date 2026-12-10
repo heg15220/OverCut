@@ -23,6 +23,7 @@ import { circuitProfile } from "../../../overcutTrayectoria/engine/circuits";
 import balance from "../../data/balance/pack-world.json";
 import anchorBalance from "../../data/balance/historical-anchors.json";
 import { carFromRating } from "../car";
+import { ratingFromModel } from "../drivers/model";
 import { driverSalary } from "../economy";
 import { shortCode, teamIdentity } from "../identity";
 import { referenceLapsOf } from "./refLaps";
@@ -270,7 +271,13 @@ export const reliabilityAnchorFromPack = (rating, era) => {
   return clamp(finishes / Math.max(1, starts + prior), balance.reliability.min, balance.reliability.max);
 };
 
+/**
+ * A pack driver's rating: the trained model's media (DRV-ML, driver_model.py; RF-STF-03) when the pack has it,
+ * otherwise the v1-qualifying-gap derivation (the car's score plus the gap to the team-mate).
+ */
 export const driverRatingFromPack = (teamScore, driverRating) => {
+  const media = ratingFromModel(driverRating?.model);
+  if (media !== null) return media;
   const model = balance.driver;
   const mate = driverRating?.teammateIndex ?? model.mateNeutral;
   return clamp(model.base + model.carWeight * teamScore + model.mateWeight * (mate - model.mateNeutral), model.min, model.max);
@@ -325,6 +332,8 @@ export const buildPackWorld = ({ pack, bootstrap, reference: rawReference, seed 
   const driverRatings = Object.fromEntries(pack.ratings.drivers.map((rating) => [`${rating.teamId}::${rating.driverId}`, rating]));
   const packDrivers = Object.fromEntries(pack.drivers.map((driver) => [driver.id, driver]));
   const skillsOf = Object.fromEntries(pack.ratings.drivers.filter((rating) => rating.skills).map((rating) => [rating.driverId, rating.skills]));
+  // DRV-ML: the trained model's record of each driver this season (media, level, extraction, Breakdown components).
+  const modelOf = Object.fromEntries(pack.ratings.drivers.filter((rating) => rating.model).map((rating) => [rating.driverId, rating.model]));
   const position = Object.fromEntries((pack.standings.constructors || []).map((row) => [row.teamId, row.position]));
 
   // Rounds each driver started for each team, and each team's rounds.
@@ -365,6 +374,7 @@ export const buildPackWorld = ({ pack, bootstrap, reference: rawReference, seed 
       // RF-STF-02 / RF-STF-03: the attributes the pack derived from f1db (driver_attributes.py).
       skills: skillsOf[driverId] || null,
     });
+    if (modelOf[driverId]) made.model = { ...modelOf[driverId], year };
     drivers[made.id] = made;
     return made;
   };
@@ -377,7 +387,7 @@ export const buildPackWorld = ({ pack, bootstrap, reference: rawReference, seed 
     const own = Object.keys(home)
       .filter((driverId) => home[driverId].teamId === team.id)
       .sort((a, b) => home[b].count - home[a].count || a.localeCompare(b));
-    const ratingOf = (driverId) => driverRatingFromPack(score, driverRatings[`${team.id}::${driverId}`]);
+    const ratingOf = (driverId) => driverRatingFromPack(score, driverRatings[`${team.id}::${driverId}`] || (modelOf[driverId] ? { model: modelOf[driverId] } : undefined));
 
     const seated = own.slice(0, 2).map((driverId) =>
       addDriver({ driverId, team: { id: team.id }, status: "grid", prestige, rating: ratingOf(driverId), until: realTenure(bootstrap, team.name, packDrivers[driverId].name, year) }),

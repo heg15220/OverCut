@@ -523,6 +523,7 @@
       "properties": {
         "method": {"const": "v1-qualifying-gap"},
         "skillsMethod": {"const": "v1-f1db-attributes", "description": "RF-STF-02 / RF-STF-03: driver_attributes.py"},
+        "modelMethod": {"const": "v1-team-mate-effects", "description": "DRV-ML (docs/manager/QUALI-DRIVERS.md): driver_model.py"},
         "teams": {
           "type": "array",
           "items": {
@@ -568,7 +569,46 @@
               },
               "medianGapToTeammatePct": {"$ref": "#/definitions/nullableNumber"},
               "teammateIndex": {"type": ["number", "null"], "minimum": 40, "maximum": 99},
-              "skills": {"oneOf": [{"type": "object", "additionalProperties": false, "required": ["cornering", "braking", "control", "smoothness", "adaptability", "overtaking", "defending", "starts", "accuracy", "aggression", "potential", "commercialValue"], "properties": {"cornering": {"$ref": "#/definitions/skill"}, "braking": {"$ref": "#/definitions/skill"}, "control": {"$ref": "#/definitions/skill"}, "smoothness": {"$ref": "#/definitions/skill"}, "adaptability": {"$ref": "#/definitions/skill"}, "overtaking": {"$ref": "#/definitions/skill"}, "defending": {"$ref": "#/definitions/skill"}, "starts": {"$ref": "#/definitions/skill"}, "accuracy": {"$ref": "#/definitions/skill"}, "aggression": {"$ref": "#/definitions/skill"}, "potential": {"$ref": "#/definitions/skill"}, "commercialValue": {"$ref": "#/definitions/skill"}}}, {"type": "null"}]}
+              "skills": {"oneOf": [{"type": "object", "additionalProperties": false, "required": ["cornering", "braking", "control", "smoothness", "adaptability", "overtaking", "defending", "starts", "accuracy", "aggression", "potential", "commercialValue"], "properties": {"cornering": {"$ref": "#/definitions/skill"}, "braking": {"$ref": "#/definitions/skill"}, "control": {"$ref": "#/definitions/skill"}, "smoothness": {"$ref": "#/definitions/skill"}, "adaptability": {"$ref": "#/definitions/skill"}, "overtaking": {"$ref": "#/definitions/skill"}, "defending": {"$ref": "#/definitions/skill"}, "starts": {"$ref": "#/definitions/skill"}, "accuracy": {"$ref": "#/definitions/skill"}, "aggression": {"$ref": "#/definitions/skill"}, "potential": {"$ref": "#/definitions/skill"}, "commercialValue": {"$ref": "#/definitions/skill"}}}, {"type": "null"}]},
+              "model": {
+                "description": "DRV-ML (RF-STF-02, RF-STF-03, RF-SIM-02; docs/manager/QUALI-DRIVERS.md): driver_model.py. media y pace en la escala del juego; extracción = lo que el piloto saca por encima (+) o por debajo (−) del coche frente al piloto medio de la temporada (% de vuelta y s); componentes del Breakdown de F1Hub. null: no tomó la salida.",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["media", "pace", "tier", "extractionPct", "extractionSdPct", "extractionSec", "racecraft", "racecraftSd", "driverDnfPer10", "carGapPct", "carStrength", "vsTeammatePct", "duels", "consistency", "finishRate", "residual", "breakdownIndex", "starts"],
+                    "properties": {
+                      "media": {"type": "number", "minimum": 0, "maximum": 100},
+                      "pace": {"type": "number", "minimum": 0, "maximum": 100},
+                      "tier": {"enum": ["elite", "top", "solid", "average", "weak"]},
+                      "extractionPct": {"type": "number"},
+                      "extractionSdPct": {"type": "number", "minimum": 0},
+                      "extractionSec": {"type": "number"},
+                      "racecraft": {"type": "number"},
+                      "racecraftSd": {"type": "number", "minimum": 0},
+                      "driverDnfPer10": {"type": "number"},
+                      "carGapPct": {"$ref": "#/definitions/nullableNumber"},
+                      "carStrength": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+                      "vsTeammatePct": {"$ref": "#/definitions/nullableNumber"},
+                      "duels": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["quali", "race"],
+                        "properties": {
+                          "quali": {"type": "object", "additionalProperties": false, "required": ["won", "lost"], "properties": {"won": {"type": "integer", "minimum": 0}, "lost": {"type": "integer", "minimum": 0}}},
+                          "race": {"type": "object", "additionalProperties": false, "required": ["won", "lost"], "properties": {"won": {"type": "integer", "minimum": 0}, "lost": {"type": "integer", "minimum": 0}}}
+                        }
+                      },
+                      "consistency": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+                      "finishRate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+                      "residual": {"$ref": "#/definitions/nullableNumber"},
+                      "breakdownIndex": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+                      "starts": {"type": "integer", "minimum": 0}
+                    }
+                  },
+                  {"type": "null"}
+                ]
+              }
             }
           }
         }

@@ -349,6 +349,8 @@ export const entrantsFor = (career) => {
         powerBias,
         aeroBias,
         driverRating: clamp(driver.rating + morale, 30, 99),
+        // DRV-ML (RF-SIM-02; drivers/model.js): what the trained model says he gets over the car (% of the lap).
+        extraction: Number.isFinite(driver.model?.extractionPct) ? driver.model.extractionPct : null,
         qualifying: driver.attributes.qualifying,
         racecraft: driver.attributes.racecraft,
         consistency: driver.attributes.consistency,

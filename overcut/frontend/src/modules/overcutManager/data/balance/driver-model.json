@@ -1,0 +1,60 @@
+{
+  "$comment": "DRV-ML (docs/manager/QUALI-DRIVERS.md; RF-STF-02, RF-STF-03, RF-SIM-02, RNF-07): modelo de pilotos entrenado sin conexión sobre f1db por overcut/src/main/resources/scripts/driver_model.py. 'training' son los hiperparámetros y la rejilla que elige la validación cruzada; 'media', 'pace' y 'tiers' llevan el modelo a la escala del juego; 'carStrength' es la curva de fuerza del coche (idea del Breakdown de F1Hub); 'engine' es cómo la media y la extracción entran en el ritmo (race.js driverPaceShiftOf). Informe y métricas en docs/manager/validation/driver-model/.",
+  "version": 1,
+  "training": {
+    "$comment": "Efectos de piloto-temporada sobre duelos con el compañero (mismo coche, misma carrera): clasificación en % de tiempo (sesión común más profunda; sin la Q3 con combustible de carrera de 2006-2009) y carrera en puntuación normal del puesto entre clasificados. Previa: la primera temporada N(0, s0²) (novatos encogidos al campo) y paseo aleatorio entre temporadas N(0, rw²·Δaños); pérdida de Huber (huberK·σ) por IRLS. s0 y rw se eligen en la rejilla por la pérdida en las carreras apartadas (cada folds-ésima carrera). 'stack' combina los efectos en la media con una regresión logística L2 entrenada a predecir los duelos apartados.",
+    "years": [1958, 2026],
+    "excludeGrandPrix": ["indianapolis"],
+    "excludeGrandPrixUntil": 1960,
+    "folds": 5,
+    "irlsIterations": 4,
+    "huberK": 1.5,
+    "maxYearGap": 4,
+    "raceFuelWeight": 0.5,
+    "maxPairGapPct": 6,
+    "quali": {"s0": [0.5, 0.8, 1.2, 1.8, 2.5], "rw": [0.2, 0.3, 0.45, 0.65, 0.9]},
+    "race": {"s0": [0.5, 0.8, 1.2, 1.8, 2.5], "rw": [0.15, 0.3, 0.45, 0.65, 0.9]},
+    "dnf": {"priorStarts": 25},
+    "stack": {"l2": 1.0, "features": ["quali", "race", "dnf"]},
+    "forwardYears": [1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025],
+    "carMaxGapPct": 7
+  },
+  "media": {
+    "$comment": "media = centre + perSd·z, z = puntuación combinada (log-odds de ganar a un compañero medio) tipificada por la desviación de su era (piloto-temporadas con al menos minStarts salidas a ±poolYears años, cada temporada centrada en su campo). Misma escala que los ratings de piloto de pack-world.json (45-96).",
+    "centre": 70,
+    "perSd": 7.5,
+    "min": 40,
+    "max": 97,
+    "poolYears": 5,
+    "minStarts": 5
+  },
+  "pace": {
+    "$comment": "Nivel de pilotaje: solo la velocidad (efecto de clasificación), misma escala que la media.",
+    "centre": 70,
+    "perSd": 7.5,
+    "min": 40,
+    "max": 97
+  },
+  "tiers": [
+    {"id": "elite", "from": 87},
+    {"id": "top", "from": 80},
+    {"id": "solid", "from": 72},
+    {"id": "average", "from": 63},
+    {"id": "weak", "from": 0}
+  ],
+  "carStrength": {
+    "$comment": "Fuerza 0-1 del coche desde su hueco (% de vuelta) al mejor coche con un piloto medio: exp(−gap/escala) con escala p90 de la temporada y una escala menor (topShare) por debajo del codo (kneePct, mezcla suave blendPct), como el Breakdown de F1Hub.",
+    "kneePct": 1.2,
+    "blendPct": 0.4,
+    "topShare": 0.6,
+    "minScalePct": 0.2,
+    "defaultScalePct": 0.6
+  },
+  "engine": {
+    "$comment": "Ritmo (race.js driverPaceShiftOf, ambos modos y sesiones): la parte del piloto que paceOf da por la media (z en el campo × driverWeight × fieldSigma) se conserva en ratingShare y se añade la extracción medida en extractionShare, en puntos de ritmo (pctPerPacePoint = 0,12: race.js cobra baseLap·0,0012 s por punto), centrada en la media del campo de esa carrera (la media del campo no cambia, como INC-4). maxExtractionPct acota la extracción de una temporada con poca muestra.",
+    "ratingShare": 0.6,
+    "extractionShare": 0.5,
+    "pctPerPacePoint": 0.12,
+    "maxExtractionPct": 2.5
+  }
+}
