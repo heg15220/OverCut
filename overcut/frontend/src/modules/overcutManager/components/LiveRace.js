@@ -120,7 +120,7 @@ import useAutoSpeed from "./useAutoSpeed";
 import { IconFastForward, IconFlag } from "./icons";
 import { IconLap, IconNextEvent } from "./icons";
 import "./styles/weekend.css";
-import { STATUS, commentary, duelEvent, lapTime, radioText, t } from "./texts";
+import { STATUS, commentary, duelEvent, lapTime, t } from "./texts";
 import RaceStage from "./RaceStage";
 import { canRender3D } from "../three/support";
 import { useRaceAudio } from "../three/audio";
@@ -134,13 +134,15 @@ import { lightsOutOf, procedureLimit, replayTimelineOf, startProcedureOf, startS
 import { clockLabel, frameWeatherOf, raceConditionsOf, raceStartOf } from "./hudConditions";
 import { controlBanners, engineHasDrsControl, raceControlLabel, raceControlState } from "./hudRaceControl";
 import { hudOpacityOf } from "./hudStart";
+import { incidentReplayConfig } from "./director/incidentSequence";
 import { REPLAY, createReplayBuffer, createReplayQueue, enqueueReplay, nextReplay, planReplay, replayFrameAt, replayPoseAt, replaySpan } from "./replay/replayBuffer";
 import ReplayOverlay from "./replay/ReplayOverlay";
 import { weatherAheadOf } from "../three/lighting/transition";
 import { BattleGraphic, LowerThird, RadioPlate, TelemetryBand, chipWords, useTelemetryBus } from "./BroadcastHud";
 import FlagBanner from "./FlagBanner";
 import { flagBannerOf } from "./flagBannerModel";
-import { damageMapOf, mirrorIncident, rowMarkOf } from "./incidentModel";
+import { carAtPose, damageMapOf, incidentRadioOf, mirrorIncident, rowMarkOf } from "./incidentModel";
+import { radioLine, worded } from "./radioLines";
 import { installHudPreview, previewCar, previewCountdown, previewEvents, previewFrame } from "./hudPreview";
 import { BROADCAST, battleTrendOf, broadcastViewOf, lapClockOf, radioNowOf, rpmScaleOf, showsIn, telemetryFrameOf } from "./broadcastModel";
 // HUD-R2: the pit-board skin of the zoned HUD, last so it dresses what the blocks' own sheets lay out.
@@ -153,7 +155,9 @@ const Race3D = React.lazy(() => import("../three/Race3D"));
 const ZOOMS = [70, 130, 280];
 
 /** HUD-4: the replay a banner asks for, by banner kind (ReplayOverlay labels them; the rest say "Replay"). */
-const BANNER_REPLAY = { pass: "pass", mistake: "mistake", contact: "contact", investigation: "contact", penalty: "contact", fastest: "fastest", crash: "contact", damage: "contact" };
+const BANNER_REPLAY = { pass: "pass", mistake: "mistake", contact: "contact", investigation: "contact", penalty: "contact", fastest: "fastest", crash: "incident", damage: "incident", failure: "incident", dnf: "incident" };
+/** INC-6: an incident's replay is cut as broadcast.json sequences.incident.replay says (high angles, no onboard). */
+const INCIDENT_REPLAY = incidentReplayConfig();
 
 /** Three-letter timing code from the surname ("Nelson Piquet Jr." is PIQ, not JR.). */
 const code = (name = "") => {
@@ -598,6 +602,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   // TV pacing (broadcast.json zonesPolicy.pacing.replayGapSec): an automatic replay waits that many real
   // seconds after the last one ended - at x4 the race-time cooldown (replay.cooldownSec) was 10 s of screen.
   const replayEndedAt = useRef(-Infinity);
+  // INC-6: the incident sequence's last replay request already served (one replay per incident).
+  const incidentReplayKey = useRef(null);
   const endReplay = () => {
     replayEndedAt.current = now() / 1000;
     setReplay(null);
@@ -793,7 +799,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       start: startNow,
       sc: source.safetyCar(tau.current),
       year: current.year,
-      replay: replay ? { trigger: replay.plan.trigger, subjectId: replay.plan.subjectId ?? null, otherId: replay.plan.otherId ?? null } : null,
+      // INC-6: the replay's moment too, so the incident sequence knows its own replay (incidentSequence.js).
+      replay: replay ? { trigger: replay.plan.trigger, subjectId: replay.plan.subjectId ?? null, otherId: replay.plan.otherId ?? null, at: replay.plan.at } : null,
       userIds: userCars.map((car) => car.id),
     });
     director.current = tv.shot;
@@ -846,7 +853,19 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     }
     const pitOnAir = Boolean(director.current?.sequence?.active);
     const replayGap = now() / 1000 - replayEndedAt.current < PACING.replayGapSec;
-    const next = nextReplay(replayQueue.current, { tau: tau.current, buffer: replayBuffer, blocked: pitOnAir || replayGap });
+    // INC-6 (INCIDENTS.md §5 «Realización»): the incident sequence asks for its own replay once its live shot is over
+    // (broadcast.json sequences.incident.replay); the queued replays wait while it runs and drop what it already showed.
+    const incidentNow = cameraMode === "tv" ? director.current?.incident : null;
+    const request = LIVE_VIEW.replay.auto && incidentNow?.active && incidentNow.phase === "replay" ? incidentNow.request : null;
+    if (request && incidentReplayKey.current !== request.key) {
+      incidentReplayKey.current = request.key;
+      if (!replayGap) {
+        startReplay(planReplay({ trigger: "incident", event: { type: request.type, carId: request.carId, otherId: request.otherId }, at: request.at }, replayBuffer, { year: current.year, seed: current.seed ?? 0, config: INCIDENT_REPLAY }));
+        replayQueue.current = { ...replayQueue.current, lastAt: Math.max(replayQueue.current.lastAt, request.at) };
+        return;
+      }
+    }
+    const next = nextReplay(replayQueue.current, { tau: tau.current, buffer: replayBuffer, blocked: pitOnAir || replayGap || Boolean(incidentNow?.active) });
     replayQueue.current = next.queue;
     if (next.item) startReplay(planReplay(next.item, replayBuffer, { year: current.year, seed: current.seed ?? 0 }));
   });
@@ -1027,7 +1046,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const timedEvents = visibleEvents.map((event) => ({
     type: event.type,
     carId: event.carId,
-    otherId: event.otherId,
+    // INC-6: a car-to-car impact names the other car `other` (§3.2): the other car gets its contact mark too.
+    otherId: event.otherId ?? event.other,
     at: event.at ?? source.eventTime(event, leader?.car.id),
     // HUD-R: what the tower's mark needs to tell a spin from a crash or a failure (incidentModel.rowMarkOf).
     kind: event.kind,
@@ -1050,7 +1070,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const raceBestSectors = towerMode === "sectors" ? current.cars.map(ownSectorBest).reduce((best, own) => best.map((value, index) => Math.min(value, own[index])), [Infinity, Infinity, Infinity]) : null;
   const towerRows = rows.map((row, index) => {
     const { pose } = row;
-    const car = previewCar(row.car);
+    // INC-6: the car at the clock of the pictures (the trail's §3.1 motion, smoke, limp and `dm`), then the dev preview over it.
+    const car = previewCar(carAtPose(row.car, pose));
     const out = row.out;
     let value;
     if (out) value = STATUS[car.retireReason] ? STATUS[car.retireReason]() : t("Ab", "Out");
@@ -1112,11 +1133,15 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
 
   // ---- the feed: radio and commentary, newest first (RF-CMD-03)
   const leaderId = leader?.car.id;
+  // INC-6 (RF-CMD-03, RNF-08): the team radio as it is heard - the engine's calls and the view's own words for your
+  // incidents (incidentModel.incidentRadioOf), in race order, and never a message without words (radioLines.worded:
+  // the battle radio and the spray call reached the plate empty, HUD-R2 open item).
+  const teamRadio = worded([...(current.radio || []), ...incidentRadioOf(visibleEvents, userCars.map((car) => car.id))], career, names).sort((a, b) => source.radioTime(a) - source.radioTime(b));
   const feedEntries = [
-    ...current.radio
+    ...teamRadio
       .filter((message) => source.radioTime(message) <= tau.current)
       .slice(-8)
-      .map((message, index) => ({ key: `r-${message.lap}-${message.kind}-${index}`, at: source.radioTime(message), lap: message.lap, kind: "radio", alert: false, text: radioText(career, message, names) })),
+      .map((message, index) => ({ key: `r-${message.lap}-${message.kind}-${index}`, at: source.radioTime(message), lap: message.lap, kind: "radio", alert: false, text: radioLine(career, message, names) })),
     ...recent.map((event, index) => ({
       key: `e-${event.lap}-${event.type}-${event.carId}-${index}`,
       at: event.at ?? source.eventTime(event, leaderId),
@@ -1208,7 +1233,10 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const span = in3D ? replaySpan(replayBuffer) : null;
   const canReplay = (item) => Boolean(HUD.banners.replay.enabled && span && !replay && Number.isFinite(item?.at) && item.at >= span.from && item.at <= span.to);
   const onBannerReplay = banner && canReplay(banner)
-    ? (shown) => startReplay(planReplay({ trigger: BANNER_REPLAY[shown.kind] || shown.kind, event: { type: shown.kind, carId: shown.carId, otherId: shown.otherId }, at: shown.at }, replayBuffer, { year: current.year, seed: current.seed ?? 0 }))
+    ? (shown) => {
+        const trigger = BANNER_REPLAY[shown.kind] || shown.kind;
+        startReplay(planReplay({ trigger, event: { type: shown.kind, carId: shown.carId, otherId: shown.otherId }, at: shown.at }, replayBuffer, { year: current.year, seed: current.seed ?? 0, ...(trigger === "incident" ? { config: INCIDENT_REPLAY } : {}) }));
+      }
     : null;
   const chequeredUp = leaderFinished && winnerFlagAt !== null && tau.current < winnerFlagAt + HUD.finish.chequeredBannerSec;
   // VIEW-16 (HUD-C2): the lap countdown in the tower header (hud.json lapCountdown), from the leader's line crossings.
@@ -1218,7 +1246,9 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   // on TV, the followed car on a camera), the onboard band on the onboards, the lower third on TV and the
   // exterior cameras, your team's radio. Telemetry only from the step engine's pose (RF-SIM-01): the quick
   // mode has no speed, gear or revs to show, so it shows none.
-  const airView = broadcastViewOf(cameraMode, view === "camera" ? cameraSegmentOf(shownCamera) : null);
+  // INC-6 (HUD-R2 open item): the TV director's onboard insert is an onboard picture too - the band and its lower third.
+  const tvOnboard = cameraMode === "tv" && in3D && director.current?.shotKind === "insert" && director.current?.camType === "onboard";
+  const airView = tvOnboard ? "onboard" : broadcastViewOf(cameraMode, view === "camera" ? cameraSegmentOf(shownCamera) : null);
   const airRow = rowOf[tvSubjectId] && !rowOf[tvSubjectId].out && !rowOf[tvSubjectId].pose.gone ? rowOf[tvSubjectId] : null;
   const onAir = hudLive && !replay && !leaderFinished && airRow;
   const showBand = Boolean(onAir && source.steps && in3D && showsIn("telemetry", airView));
@@ -1237,7 +1267,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const airClock = showPlate ? lapClockOf(airRow.car.history || [], tau.current, BROADCAST.plate.lastLapHoldSec) : null;
   const airBest = showPlate ? (airRow.car.history || []).filter((lap) => lap.end <= tau.current && !lap.retired && !lap.deleted && !lap.pit && lap.lap > 1).reduce((best, lap) => Math.min(best, lap.end - lap.start), Infinity) : null;
   const radioOn = hudLive && !replay && BROADCAST.radio.enabled
-    ? radioNowOf((current.radio || []).filter((message) => userCars.some((car) => car.id === message.carId) || !message.carId), source.radioTime, tau.current, BROADCAST.radio.showSec)
+    ? radioNowOf(teamRadio.filter((message) => userCars.some((car) => car.id === message.carId) || !message.carId), source.radioTime, tau.current, BROADCAST.radio.showSec)
     : null;
 
   // ---- HUD-R2: the battle graphic (hud.json broadcast.battle) - the first fight on track, its gap and the gap's trend.
@@ -1259,6 +1289,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     feedOpen,
     map: cameraMode !== "map",
     centre: showBand ? "telemetry" : showPlate ? "plate" : null,
+    centrePlate: showBand && showPlate,
     radio: Boolean(radioOn) && !feedOpen,
     flag: Boolean(flagBanner),
   };
@@ -1379,7 +1410,13 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       {zones.rects?.centre && (showBand || showPlate) && (
         <div className="bc-zone" data-zone="centre" key={showBand ? "band" : "plate"}>
           {showBand ? (
-            <TelemetryBand bus={telemetryBus} scale={rpmScale} who={{ position: airRow.position, code: code(airRow.car.name), color: airRow.car.color }} />
+            // INC-6 (HUD-R2 open item): on an onboard the lower third names the driver over the band (hud.json plate.views).
+            <div className={`bc-stack${showPlate ? " has-plate" : ""}`} style={{ "--bc-plate-h": `${BROADCAST.plate.heightPx}px`, "--bc-plate-w": `${BROADCAST.plate.widthPx}px` }}>
+              {showPlate && (
+                <LowerThird who={{ position: airRow.position, name: airRow.car.name, team: airRow.car.teamName, color: airRow.car.color }} clock={airClock} reference={fastestNow} ownBest={Number.isFinite(airBest) ? airBest : null} speed={null} />
+              )}
+              <TelemetryBand bus={telemetryBus} scale={rpmScale} who={{ position: airRow.position, code: code(airRow.car.name), color: airRow.car.color }} />
+            </div>
           ) : (
             <LowerThird
               who={{ position: airRow.position, name: airRow.car.name, team: airRow.car.teamName, color: airRow.car.color }}
@@ -1398,7 +1435,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       )}
       {zones.rects?.radio && radioOn && (
         <div className="bc-zone" data-zone="radio" key={`radio-${radioOn.at}`}>
-          <RadioPlate radio={radioOn} name={byId[radioOn.message.carId]?.name || t("Muro", "Pit wall")} color={byId[radioOn.message.carId]?.color || userCars[0]?.color} text={radioText(career, radioOn.message, names)} />
+          <RadioPlate radio={radioOn} name={byId[radioOn.message.carId]?.name || t("Muro", "Pit wall")} color={byId[radioOn.message.carId]?.color || userCars[0]?.color} text={radioLine(career, radioOn.message, names)} />
         </div>
       )}
 
@@ -1433,7 +1470,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
               </div>
             )}
             <DriverCard
-              car={previewCar(car)}
+              car={previewCar(carAtPose(car, rowOf[car.id]?.pose))}
               row={rowOf[car.id]}
               state={current}
               commands={commands}

@@ -83,7 +83,7 @@
     "order": ["finish", "ownIncident", "userLock", "pitSeq", "zones"],
     "override": { "finish": true, "ownIncident": true, "userLock": false, "pitSeq": false, "zones": false },
     "restore": "userState",
-    "ownIncidentTriggers": ["mistake", "dnf"],
+    "ownIncidentTriggers": ["mistake", "dnf", "incident"],
     "shotClass": {
       "script:finish": "finish",
       "replay": "ownIncident",
@@ -92,6 +92,7 @@
       "script:start": "pitSeq",
       "script:scRestart": "pitSeq",
       "sc": "pitSeq",
+      "incident": "pitSeq",
       "pit": "pitSeq",
       "insert": "zones",
       "battle": "zones",
@@ -148,7 +149,7 @@
       "events": {
         "minShotSec": 4.5,
         "cooldownSec": 12,
-        "top": ["start", "finish", "sc"]
+        "top": ["start", "finish", "sc", "incident"]
       },
       "replayGapSec": 30
     },
@@ -302,6 +303,33 @@
         { "trigger": "next", "cam": "chase", "subject": "safetyCar", "requires": "safetyCar", "minSec": 3, "maxSec": 5 },
         { "trigger": "next", "cam": "heli", "subject": "safetyCar", "requires": "safetyCar", "minSec": 3, "maxSec": 5 }
       ]
+    },
+    "incident": {
+      "status": "pending",
+      "note": "INC-6 (docs/manager/INCIDENTS.md §1 «Presentación», §5 «Realización»; RF-3D-04, RF-SIM-10, RNF-05, RNF-07): la realización de un incidente, components/director/incidentSequence.js. Qué cuenta (relevance): un golpe (evento impact) con severity >= impactMinSeverity; el trompo o la salida (evento mistake de mistakeKinds, o el coche que entra en SLIDE en el rastro) de un coche entre los topPositions primeros o del jugador; una avería (evento failure en failurePhases) del jugador o de los topPositions; una pieza perdida (partLost); un coche que queda CRASHED; un abandono del jugador (dnf). Si hay varios a la vez gana el de más puntos (score, más userBonus si es del jugador). Un evento de hace más de maxLagSec de carrera ya no se filma; el mismo coche no vuelve a abrir secuencia en carCooldownSec de carrera, y entre el final de una secuencia y la siguiente pasan al menos gapRealSec reales (nada de ping-pong, TV-DIRECTOR.md §3). No entra mientras la secuencia de boxes del coche enfocado, el despliegue o el relanzamiento del coche de seguridad están en el aire; el despliegue del coche de seguridad que llega durante la secuencia espera a que acabe (primero el incidente, luego el SC) y entonces el garaje se salta (garage.skipWithSc). Fases: live = corte en directo a la cámara de pista que cubre el sitio (la misma elección por zonas de directorState.cameraFor y de la TV de pista), con el coche del incidente de sujeto, al menos live.minRealSec reales (el minShotSec del ritmo de corte) y mientras su motion siga en holdMotions (1 SLIDE, 2 OFF, 3 STOPPED, 5 LIMP), como mucho live.maxSimSec de carrera (para que la repetición quepa en el buffer de replay.bufferSec) o live.maxRealSec reales; replay = la repetición del momento con la cortinilla y la configuración de replay (preSec antes y postSec después, angles de al menos angles.minSec, sin onboard, ángulos de pista de los tipos angleTypes si cubren el sitio: los altos); la pone la vista (LiveRace) y la secuencia espera hasta waitRealSec reales a que empiece; garage = el plano del garaje del equipo (cámara garage de pitRig sobre el box del equipo) entre garage.minRealSec y garage.maxRealSec reales sacados con la semilla, solo para los coches de garage.scope (user: del jugador; top: además los topPositions primeros). Diseño propio a partir de los vídeos de referencia (INCIDENTS §1: banner con ver repetición, cortinilla, 1-3 ángulos altos de 3-5 s, garaje): de F1 Manager 24 ningún valor ni texto.",
+      "relevance": {
+        "impactMinSeverity": 0.3,
+        "topPositions": 6,
+        "mistakeKinds": ["spin", "wide"],
+        "failurePhases": ["symptom", "stop"],
+        "maxLagSec": 4,
+        "carCooldownSec": 30,
+        "gapRealSec": 6,
+        "userBonus": 2,
+        "score": { "impact": 4, "crashed": 4, "partLost": 3, "failure": 3, "dnf": 3, "spin": 2, "mistake": 1 }
+      },
+      "live": { "minRealSec": 4.5, "maxRealSec": 10, "maxSimSec": 12, "holdMotions": [1, 2, 3, 5] },
+      "replay": {
+        "enabled": true,
+        "preSec": 4,
+        "postSec": 6,
+        "maxSec": 12,
+        "angles": { "min": 2, "max": 3, "minSec": 3 },
+        "angleTypes": ["highWide", "grandstand", "corner"],
+        "onboard": null,
+        "waitRealSec": 1.5
+      },
+      "garage": { "enabled": true, "cam": "garage", "scope": "top", "minRealSec": 3, "maxRealSec": 5, "skipWithSc": true }
     },
     "scRestart": {
       "status": "pending",

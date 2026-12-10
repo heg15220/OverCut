@@ -570,6 +570,26 @@
   }
 }
 
+/* INC-6 (HUD-R2 open item): on an onboard the lower third rides over the band, both in the centre zone (hudLayout.js
+   centrePlate): the plate at its own size, centred, the band below it filling the rest. */
+.bc-stack {
+  display: grid;
+  grid-template-rows: 1fr;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bc-stack.has-plate {
+  grid-template-rows: var(--bc-plate-h, 64px) 1fr;
+}
+
+.bc-stack > .bc-lower {
+  width: min(var(--bc-plate-w, 520px), 100%);
+}
+
 /* Outside the zones (the stacked layout of narrow windows) the plates sit over the picture's foot. */
 .lv:not(.is-zoned) .bc-zone {
   display: none;

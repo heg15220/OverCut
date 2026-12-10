@@ -84,7 +84,10 @@ const wheelIndex = (wheel) => WHEELS.indexOf(typeof wheel === "string" ? wheel.r
 export const damageMapOf = (car) => {
   if (!car) return null;
   const live = car.damageLive;
-  const raw = finite(live) ? unpackDamage(live) : live && typeof live === "object" ? live : car.damage && typeof car.damage === "object" ? car.damage : null;
+  const given = finite(live) ? unpackDamage(live) : live && typeof live === "object" ? live : car.damage && typeof car.damage === "object" ? car.damage : null;
+  // INC-6: the snapshot's own damage (SIM-7 words) carries the §3.1 integers in `states` (stepRace.js damageWithStates):
+  // those are the parts, with the words' loss a lap.
+  const raw = given && given.states && typeof given.states === "object" ? { ...given.states, lossSecPerLap: given.lossSecPerLap } : given;
   const map = { frontWing: 0, rearWing: 0, floor: 0, susp: [0, 0, 0, 0], puncture: [false, false, false, false], smoke: { kind: 0, rate: 0 }, limp: null, motion: 0, lossSecPerLap: null };
   if (raw && isContract(raw)) {
     map.frontWing = clampLevel(raw.frontWing, 3);
@@ -157,7 +160,8 @@ export const mirrorIncident = (mirror, view) => {
     const car = (entry.id !== undefined && byId.get(entry.id)) || mirror.cars[index];
     if (!car) return;
     const motion = entry.motion ?? entry.mo;
-    const smoke = entry.smoke ?? (entry.sk !== undefined ? { kind: entry.sk, rate: entry.sr ?? 0 } : undefined);
+    // The trail's smoke rate is `skr` (`sr` is the road-wheel steer, raceSession.js INC_TRAIL_KEYS; INCIDENTS §8 INC-1).
+    const smoke = entry.smoke ?? (entry.sk !== undefined ? { kind: entry.sk, rate: entry.skr ?? 0 } : undefined);
     const limp = entry.limp ?? entry.lp;
     if (motion !== undefined || smoke !== undefined || limp !== undefined) {
       car.incidentLive = { ...(car.incidentLive || {}), ...(motion !== undefined ? { motion } : {}), ...(smoke !== undefined ? { smoke } : {}), ...(limp !== undefined ? { limp } : {}) };
@@ -165,6 +169,83 @@ export const mirrorIncident = (mirror, view) => {
     if (finite(entry.dm)) car.damageLive = entry.dm;
   });
   return mirror;
+};
+
+/**
+ * INC-6 (INCIDENTS.md §3.1; RF-WKD-07, RNF-05): the car as the HUD should show it at the clock of the pictures. The
+ * worker's snapshot (mirrorIncident, mirrorDamage) is the engine's latest step, a little ahead of what is drawn; the
+ * trail is sampled at the view's clock (raceClock.incidentAt: `motion`, `smoke`, `limp`, `damage` from `dm`). When the
+ * pose carries the contract its values win - the damage map, the tower's mark and the card change when the car on
+ * screen is hit, not before; the loss a lap stays the snapshot's (the trail has none). Without it (the quick mode, a
+ * trail without incident keys) the car is returned as it is. Pure: a new object, the car is not touched.
+ */
+export const carAtPose = (car, pose) => {
+  if (!car || !pose || !finite(pose.motion)) return car;
+  const loss = car.damageLive && typeof car.damageLive === "object" && finite(car.damageLive.lossSecPerLap) ? car.damageLive.lossSecPerLap : undefined;
+  const parts = pose.damage && typeof pose.damage === "object" ? pose.damage : { frontWing: 0, rearWing: 0, floor: 0, susp: [0, 0, 0, 0], puncture: [false, false, false, false] };
+  const smoke = pose.smoke && finite(pose.smoke.kind) ? { kind: pose.smoke.kind, rate: finite(pose.smoke.rate) ? pose.smoke.rate : 0 } : { kind: 0, rate: 0 };
+  return {
+    ...car,
+    damageLive: { ...parts, ...(loss !== undefined ? { lossSecPerLap: loss } : {}) },
+    incidentLive: { motion: pose.motion, smoke, limp: finite(pose.limp) ? pose.limp : 1 },
+  };
+};
+
+// ------------------------------------------------------------------ the team radio of an incident
+
+const fnv = (text) => {
+  let h = 0x811c9dc5;
+  const str = String(text);
+  for (let i = 0; i < str.length; i += 1) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+};
+
+/**
+ * INC-6 (INCIDENTS.md §1 «Presentación»; RF-CMD-03, RNF-05, RNF-08): the team radio of your incidents, from the
+ * engine's events (hud.json incidents.radio): [{ carId, otherId, kind: "incident-spin" | "incident-wide" |
+ * "incident-impact" | "incident-part" | "incident-failure" | "incident-out", at, lap, variant, ... }] in the shape of
+ * the engine's radio (texts.js radioText words them through incidentRadioText). Events without a race time (`at`, the
+ * quick mode) say nothing. One message per car and moment; `variant` from the car and the moment (no chance). Pure.
+ */
+export const incidentRadioOf = (events = [], userIds = [], hud = HUD) => {
+  const spec = hud.incidents.radio;
+  if (!spec || !spec.enabled) return [];
+  const users = userIds instanceof Set ? userIds : new Set(userIds || []);
+  const out = [];
+  const seen = new Set();
+  const add = (event, kind, extra = {}) => {
+    const at = event.at;
+    const key = `${event.carId}|${Math.round(at * 10)}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push({ carId: event.carId, otherId: event.otherId ?? event.other ?? null, kind, at, lap: event.lap, variant: fnv(`${event.carId}|${kind}|${Math.round(at * 1000)}`) % Math.max(1, spec.variants), ...extra });
+  };
+  (events || []).forEach((event) => {
+    if (!event || !users.has(event.carId) || !finite(event.at)) return;
+    switch (event.type) {
+      case "dnf":
+        if (CRASH_REASONS.includes(event.reason)) add(event, "incident-out");
+        break;
+      case "impact":
+        if (finite(event.severity) && event.severity >= spec.impactMinSeverity) add(event, "incident-impact", { impact: event.kind });
+        break;
+      case "partLost":
+        add(event, "incident-part", { part: event.part });
+        break;
+      case "failure":
+        if (event.phase === "symptom") add(event, "incident-failure", { smoke: event.smoke ?? 0, component: event.component });
+        break;
+      case "mistake":
+        if (spec.kinds.includes(event.kind)) add(event, event.kind === "wide" ? "incident-wide" : "incident-spin");
+        break;
+      default:
+        break;
+    }
+  });
+  return out;
 };
 
 // ------------------------------------------------------------------ the tower's mark

@@ -31,6 +31,9 @@ export const replayLabel = (trigger) => {
       return t("Parada en boxes", "Pit stop");
     case "finish":
       return t("Bandera a cuadros", "Chequered flag");
+    // INC-6 (INCIDENTS.md §5): the incident sequence's replay and the "watch replay" of a crash, damage, failure or retirement.
+    case "incident":
+      return t("Incidente", "Incident");
     default:
       return t("Repetición", "Replay");
   }

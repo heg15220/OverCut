@@ -57,7 +57,7 @@
     "$comment": "HUD-3 (event-banners, F1M24-GAMEPLAY §2.12.1): banners de uno en uno arriba en el centro, en orden de carrera. kinds: los que se muestran. durationSec: segundos reales por defecto de cada banner (byKind[kind].durationSec lo cambia); decisión de diseño de OverCut, no el tiempo del juego. lapsToGoCallouts: avisos de vueltas para el final al cruzar el líder la línea (1 = «última vuelta»), propuesta de §2.12.1. queueMax: banners como mucho en espera (si hay más, se va el de menor prioridad; el de un coche propio suma 1). staleSimSec: un banner que llega con más de esos segundos de carrera de retraso (un salto adelante) no se enseña. byKind.scope: all (cualquiera), own (solo tus coches) o top (tus coches y los top primeros). El pase se enseña en pass.confirmedAt cuando el motor lo manda (§1.7, SIM-4), si no a su hora; nunca con un retardo fijo de la vista. DRS: lo anuncia la dirección de carrera según la regla de la era (rules.drs: desde la vuelta fromLap, restartLaps tras un reinicio, apagado con lluvia; FIA Sporting Regulations 2011-2025, RF-SIM-08); en una era sin DRS no hay banner. Lo comprueba components/hud3.test.js.",
     "status": "behaviour",
     "kinds": ["pass", "mistake", "contact", "investigation", "penalty", "fastest", "drs", "lapsToGo", "lastLap", "raceControl", "damage", "failure", "dnf", "crash"],
-    "$incidentKinds": "HUD-R (INCIDENTS.md §3.2, §7; RF-SIM-09, RF-SIM-10, RF-CMD-03, RNF-09): damage = evento partLost del motor (pieza perdida, para tus coches y el top 10); failure = evento failure en su fase symptom (pierde potencia, humo; la fase stop la cuenta el abandono); dnf = abandono (evento dnf con su causa); crash = evento impact (contra el muro, la grava u otro coche). Cada uno con su icono de components/icons.js y sus palabras (texts.js INCIDENT). Decisiones de presentación de OverCut.",
+    "$incidentKinds": "HUD-R (INCIDENTS.md §3.2, §7; RF-SIM-09, RF-SIM-10, RF-CMD-03, RNF-09): damage = evento partLost del motor (pieza perdida, para tus coches y el top 10); failure = evento failure en su fase symptom (pierde potencia, humo; la fase stop la cuenta el abandono); dnf = abandono (evento dnf con su causa); crash = evento impact (contra el muro, la grava u otro coche) con severity >= byKind.crash.minSeverity (INC-6: un roce leve no es un accidente). Cada uno con su icono de components/icons.js y sus palabras (texts.js INCIDENT). Decisiones de presentación de OverCut.",
     "durationSec": 4,
     "lapsToGoCallouts": [15, 10, 3, 1],
     "queueMax": 4,
@@ -97,7 +97,8 @@
       "crash": {
         "scope": "all",
         "priority": 3,
-        "durationSec": 4.5
+        "durationSec": 4.5,
+        "minSeverity": 0.15
       },
       "investigation": {
         "scope": "all",
@@ -378,7 +379,7 @@
     }
   },
   "broadcast": {
-    "$comment": "Gráficos de retransmisión sobre la imagen en directo (RF-3D-04, RNF-09, RNF-08; diseño propio de OverCut a partir de referencias de TV, ningún asset, texto ni valor de F1 TV ni de F1 Manager 24). Todo sale del motor (pose de engine/sim/powertrain.js vía el rastro del worker: v, gear, rpm, throttle, brake, wingOpen; car.battery y car.ersMode) y de las reglas de la era (rules: drs, activeAero, energía): nada que la era no tenga (SRS §6). telemetry: banda onboard en las cámaras a bordo (views), velocidad (units[0] grande, units[1] pequeña), marcha, arco de vueltas desde rpmFromShare del limitRpm de la era (data/balance/race-powertrain.json) con aviso desde el shiftRpm, marcas cada tickRpm y número cada labelEveryRpm, pedales y chips de la era (DRS 2011-2025, aero activa y modo adelantamiento 2026, KERS/ERS con su carga). plate: rótulo inferior del coche en pantalla en TV y cámaras exteriores (views): posición, nombre, dorsal, cronómetro de la vuelta en curso y la referencia (vuelta rápida de carrera, o el P1 en libres y clasificación); al cruzar la línea enseña la vuelta hecha durante lastLapHoldSec con su diferencia (morado mejor de todos, verde mejor propia). speed: velocidad y marcha en directo junto al rótulo. radio: placa de la radio del equipo durante showSec segundos de carrera tras el mensaje, con onda de bars barras (estática con prefers-reduced-motion). widthPx/heightPx: tamaño de cada placa en la zona de hudLayout.js (fila inferior central, sobre las órdenes de equipo; la radio sobre el minimapa). Decisiones de presentación de OverCut, sin fuente que medir.",
+    "$comment": "Gráficos de retransmisión sobre la imagen en directo (RF-3D-04, RNF-09, RNF-08; diseño propio de OverCut a partir de referencias de TV, ningún asset, texto ni valor de F1 TV ni de F1 Manager 24). Todo sale del motor (pose de engine/sim/powertrain.js vía el rastro del worker: v, gear, rpm, throttle, brake, wingOpen; car.battery y car.ersMode) y de las reglas de la era (rules: drs, activeAero, energía): nada que la era no tenga (SRS §6). telemetry: banda onboard en las cámaras a bordo (views), velocidad (units[0] grande, units[1] pequeña), marcha, arco de vueltas desde rpmFromShare del limitRpm de la era (data/balance/race-powertrain.json) con aviso desde el shiftRpm, marcas cada tickRpm y número cada labelEveryRpm, pedales y chips de la era (DRS 2011-2025, aero activa y modo adelantamiento 2026, KERS/ERS con su carga). plate: rótulo inferior del coche en pantalla en TV, cámaras exteriores y a bordo (views; INC-6: a bordo va encima de la banda onboard): posición, nombre, dorsal, cronómetro de la vuelta en curso y la referencia (vuelta rápida de carrera, o el P1 en libres y clasificación); al cruzar la línea enseña la vuelta hecha durante lastLapHoldSec con su diferencia (morado mejor de todos, verde mejor propia). speed: velocidad y marcha en directo junto al rótulo. radio: placa de la radio del equipo durante showSec segundos de carrera tras el mensaje, con onda de bars barras (estática con prefers-reduced-motion). widthPx/heightPx: tamaño de cada placa en la zona de hudLayout.js (fila inferior central, sobre las órdenes de equipo; la radio sobre el minimapa). Decisiones de presentación de OverCut, sin fuente que medir.",
     "status": "behaviour",
     "telemetry": {
       "enabled": true,
@@ -441,7 +442,7 @@
     },
     "plate": {
       "enabled": true,
-      "views": ["tv", "exterior"],
+      "views": ["tv", "exterior", "onboard"],
       "lastLapHoldSec": 6,
       "widthPx": 520,
       "heightPx": 64
@@ -503,7 +504,14 @@
       "order": ["frontWing", "rearWing", "floor", "susp_fl", "susp_fr", "susp_rl", "susp_rr", "puncture_fl", "puncture_fr", "puncture_rl", "puncture_rr"],
       "bits": [2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1]
     },
-    "map": { "limpBelow": 0.98 }
+    "map": { "limpBelow": 0.98 },
+    "radio": {
+      "$comment": "INC-6 (INCIDENTS.md §1 «Presentación»: la radio del piloto tras el incidente; RF-CMD-03, RNF-08): la vista dice por la radio del equipo los incidentes de tus coches a partir de los eventos del motor (components/incidentModel.js incidentRadioOf, textos en texts.js incidentRadioText): trompo o salida (mistake de kinds), golpe (impact con severity >= impactMinSeverity), pieza perdida (partLost), síntoma de avería (failure en symptom) y abandono por accidente (dnf accident/collision). variants: frases por tipo, elegidas por el coche y el instante (sin azar). El motor no cambia (RNF-05). Diseño propio, palabras propias.",
+      "enabled": true,
+      "kinds": ["spin", "wide"],
+      "impactMinSeverity": 0.15,
+      "variants": 2
+    }
   },
   "$transitionSec": "WKD-1 (session-options-transition, §2.12.2: hud.json transitionSec): segundos de la transición con el logotipo de OverCut entre pantallas del fin de semana; saltable y sin animación con prefers-reduced-motion. pending: null = la fija WKD-1; mientras, sin transición (hoy).",
   "transitionSec": null

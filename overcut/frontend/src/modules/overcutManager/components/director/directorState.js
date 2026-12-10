@@ -59,6 +59,16 @@
  *   `zones.lengthM` for the gaps in metres) for the TV to open the frame on the train.
  * - `zones` also ends the start's high shot when the leader brakes for the first corner (raceScripts).
  *
+ * INC-6 (docs/manager/INCIDENTS.md §5 «Realización»; RF-3D-04, RF-SIM-10, RNF-05, RNF-07): `clock.userIds`, the race
+ * `events` (§3.2 impact, partLost, failure, dnf, mistake) and the rows' §3.1 `motion` feed
+ * components/director/incidentSequence.js. While it runs, `shotKind: "incident"` films the incident car (the subject):
+ * `incidentShot` { phase: "live" | "replay" | "garage", cam, key, carId } - live, the trackside camera covering the place
+ * (`cameraId`, null without a rig: the view's zone TV then chooses afresh for the new subject), then the replay it asks
+ * for (`incident.request`, played by LiveRace), then the team's garage (`cameraId` "garage", `camType: "pit"`). It ranks
+ * under the start and finish scripts and the followed car's pit stop, and over the safety car's sequences; a deployment
+ * seen while it runs waits for it to end (the incident first, then the deployment). `incident` is the state to hand
+ * back as `prev`.
+ *
  * `shotKind`: "zone" (one car in a trackside camera), "battle" (the subject and its
  * rival framed together), "pit" (the subject in the pit lane or leaving its garage: while
  * components/director/pitSequence.js runs the stop or the garage exit, its pit camera takes
@@ -73,6 +83,7 @@ import { zoneChoice } from "../../three/cameraZones";
 import { etaToBox, stepSequence } from "./pitSequence";
 import { camKindOf, stepInsert, stepScript } from "./raceScripts";
 import { stepScDeploy, stepScRestart, trainFraming } from "./scSequence";
+import { stepIncident } from "./incidentSequence";
 
 const PIT_CAMS = new Set(broadcast.pitRig.cams.map((cam) => cam.id));
 /** The kind of a safety-car shot's camera: "pit" for a pitRig camera, else as a script shot's (chase, heli...). */
@@ -247,23 +258,58 @@ const filmed = (focusId, rows, events, rig, clock, config) => {
   // air over the pit sequence and the zones - the start and finish scripts keep theirs. The subject
   // stays the chosen car; the view frames the safety car (`scShot`). Stepped under a script too, so a
   // deployment seen then is not filmed late.
-  const scDeploy = stepScDeploy(prev?.scDeploy ?? null, { sc: clock.sc ?? null, tau, seed: clock.seed ?? 0, year: clock.year });
+  // INC-6: the incident sequence (incidentSequence.js), under the start and finish scripts, the followed car's pit stop
+  // and a safety-car sequence already on air; while it runs it holds the safety car's own steps, so a deployment it
+  // caused is filmed right after it (its phase is then seen for the first time).
+  const scBusy = Boolean(prev?.scDeploy?.active || prev?.scRestart?.active);
+  const incident = stepIncident(prev?.incident ?? null, {
+    events,
+    rows,
+    tau,
+    // The cut rhythm is real time (TV-DIRECTOR.md §2); without a wall clock, the race clock.
+    now: Number.isFinite(clock.now) ? clock.now : tau,
+    seed: clock.seed ?? 0,
+    year: clock.year,
+    userIds: clock.userIds || rows.filter((row) => row.car?.isUser).map(idOf),
+    replay: clock.replay ?? null,
+    sc: clock.sc ?? null,
+    blocked: Boolean(script.active || sequence.active || scBusy),
+    rig,
+  });
+  const scHeld = incident.active;
+  const scIdle = { sc: null, tau, seed: clock.seed ?? 0, year: clock.year };
+  const scDeploy = scHeld ? prev?.scDeploy ?? stepScDeploy(null, scIdle) : stepScDeploy(prev?.scDeploy ?? null, { sc: clock.sc ?? null, tau, seed: clock.seed ?? 0, year: clock.year });
   // CAM-C3 (VIEW-13): the restart after the safety car (sequences.scRestart), told as a script shot so
   // the view films it as one ("rig:<type>", "heli"); its subject is the leader of the train. Stepped
   // under a script too, like the deployment.
-  const scRestart = stepScRestart(prev?.scRestart ?? null, { sc: clock.sc ?? null, tau, seed: clock.seed ?? 0, year: clock.year });
+  const scRestart = scHeld ? prev?.scRestart ?? stepScRestart(null, scIdle) : stepScRestart(prev?.scRestart ?? null, { sc: clock.sc ?? null, tau, seed: clock.seed ?? 0, year: clock.year });
   if (script.active && script.cam && camKindOf(script.cam) !== "tv") {
     const scriptSubject = script.subjectId ?? subjectId;
-    return { cameraId: script.cam, camType: camKindOf(script.cam), reason: script.subject === "finisher" ? "finish" : reason, hold, sequence, script, scDeploy, scRestart, insert: null, scParked: script.scParked, subjectIds: [scriptSubject], shotKind: "script" };
+    return { cameraId: script.cam, camType: camKindOf(script.cam), reason: script.subject === "finisher" ? "finish" : reason, hold, sequence, script, scDeploy, scRestart, incident, insert: null, scParked: script.scParked, subjectIds: [scriptSubject], shotKind: "script" };
   }
-  const extra = { script, scParked: script.scParked, scDeploy, scRestart };
+  const extra = { script, scParked: script.scParked, scDeploy, scRestart, incident };
+  if (incident.active) {
+    const garage = incident.phase === "garage";
+    return {
+      cameraId: incident.cam,
+      camType: garage ? "pit" : incident.camType ?? null,
+      reason: "incident",
+      hold,
+      sequence,
+      ...extra,
+      insert: null,
+      incidentShot: { phase: incident.phase, cam: incident.cam, key: incident.key, carId: incident.carId },
+      subjectIds: [incident.carId],
+      shotKind: "incident",
+    };
+  }
   if (scRestart.active && !scDeploy.active) {
     const leaderId = scRestart.subject === "leader" ? idOf(leader) : subjectId;
     return { cameraId: scRestart.cam, camType: camKindOf(scRestart.cam), reason, hold, sequence, ...extra, insert: null, scRestartOn: true, subjectIds: [leaderId ?? subjectId], shotKind: "script" };
   }
   if (scDeploy.active) return { cameraId: scDeploy.cam, camType: scCamKind(scDeploy.cam), reason, hold, sequence, ...extra, insert: null, scShot: { cam: scDeploy.cam, subject: scDeploy.subject }, subjectIds: [subjectId], shotKind: "sc" };
   if (sequence.active) return { cameraId: sequence.cam, camType: "pit", reason, hold, sequence, ...extra, insert: null, subjectIds: [subjectId], shotKind: "pit" };
-  const cam = cameraFor(rig, share, prev?.camType === "pit" || prev?.shotKind === "script" || prev?.shotKind === "insert" || prev?.shotKind === "sc" ? null : prev?.cameraId ?? null, { seed: clock.seed });
+  const cam = cameraFor(rig, share, prev?.camType === "pit" || prev?.shotKind === "script" || prev?.shotKind === "insert" || prev?.shotKind === "sc" || prev?.shotKind === "incident" ? null : prev?.cameraId ?? null, { seed: clock.seed });
   const base = { cameraId: cam?.id ?? null, camType: cam?.type ?? null, reason, hold, sequence, ...extra };
   if (subject.pose?.inPit) return { ...base, insert: null, subjectIds: [subjectId], shotKind: "pit" };
   const rival = rivalOf(rows, subjectId, config);

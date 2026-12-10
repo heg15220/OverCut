@@ -31,7 +31,8 @@ const pct = (value, of) => (value / 100) * of;
  * them is there; `towerRows` - rows the tower shows now (all when open, layout.blocks.tower.foldedRows
  * and yours when folded); `towerFlag` / `towerModes` - the tower shows its flag line / its mode picker;
  * `feedOpen` - the radio is open under the map; `map` - the map is drawn (not in the map view);
- * `centre` - "telemetry" (the onboard band) or "plate" (the lower third) along the bottom, or none;
+ * `centre` - "telemetry" (the onboard band) or "plate" (the lower third) along the bottom, or none; `centrePlate` - the
+ * lower third over the onboard band too (INC-6: an onboard shot names its driver);
  * `radio` - the team radio plate is up (hud.json broadcast); `flag` - race control's flag graphic is up
  * (FLAG-HUD, hud.json flagBanner.layout): top centre under the playback bar, between the tower and the conditions.
  */
@@ -86,7 +87,17 @@ export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT, broadcast = HU
   const hits = (rect) => Boolean(firstHit(rect));
   let centre = null;
   // HUD-PIT HP-1 (§2.2): the onboard band's size is hud.json broadcast.telemetry.layout (three modules, 560 px).
-  const centreSpec = state.centre === "telemetry" ? broadcast.telemetry.layout : state.centre === "plate" ? broadcast.plate : null;
+  // INC-6 (HUD-R2 open item «sin rótulo inferior en los planos a bordo»): on an onboard the lower third rides over the
+  // band (`centrePlate`): one zone, the band's width, the plate's height and a gap more.
+  const bandSpec = broadcast.telemetry.layout;
+  const centreSpec =
+    state.centre === "telemetry"
+      ? state.centrePlate
+        ? { widthPx: Math.max(bandSpec.widthPx, broadcast.plate.widthPx), heightPx: bandSpec.heightPx + g + broadcast.plate.heightPx }
+        : bandSpec
+      : state.centre === "plate"
+        ? broadcast.plate
+        : null;
   if (centreSpec) {
     const cw = Math.min(centreSpec.widthPx, w - 2 * g);
     const floor = Math.min(midRect ? midRect.y : h - e, ...cardRects.map((rect) => rect.y + rect.h - B.cards.foldedHeightPx)) - g;

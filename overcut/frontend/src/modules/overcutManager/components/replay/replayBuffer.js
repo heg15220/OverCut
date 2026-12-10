@@ -226,7 +226,8 @@ export const planReplay = (item, buffer, { year = null, seed = 0, config = REPLA
     const lastOne = k === count - 1;
     if (lastOne && closeUp && count > 1) kinds.push({ kind: "onboard", cam: closeUp });
     else if (k === 1 && onboard) kinds.push({ kind: "onboard", cam: onboard });
-    else kinds.push({ kind: "trackside", slot: Math.floor(hash01(salt, k) * 1e6) + k });
+    // INC-6: an incident's replay prefers the high trackside angles (broadcast.json sequences.incident.replay.angleTypes).
+    else kinds.push({ kind: "trackside", slot: Math.floor(hash01(salt, k) * 1e6) + k, ...(Array.isArray(config.angleTypes) && config.angleTypes.length ? { types: config.angleTypes } : {}) });
   }
   const angles = kinds.map((angle, k) => ({ ...angle, from: from + (contentSec * k) / count, to: from + (contentSec * (k + 1)) / count }));
   const stingSec = config.stingSec ?? 0;
@@ -269,11 +270,14 @@ const inSpan = (share, from, to) => {
 /**
  * The trackside camera of a replay angle: among the rig's fixed cameras covering `share` (the
  * subject's place at the start of the angle), the slot's pick with the seed - a different one for
- * each slot when there are several. null when none covers it (the view then uses the chase camera).
+ * each slot when there are several. null when none covers it (the view then uses the chase camera). INC-6: `types`
+ * (an incident replay's angleTypes) keeps those types when one of them covers the place, else any.
  */
-export const tracksideFor = (rig, share, slot, seed = 0) => {
+export const tracksideFor = (rig, share, slot, seed = 0, types = null) => {
   if (!rig?.length || !Number.isFinite(share)) return null;
-  const covering = rig.filter((cam) => cam.type !== "cable" && !cam.moving && inSpan(share, cam.from, cam.to)).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  const all = rig.filter((cam) => cam.type !== "cable" && !cam.moving && inSpan(share, cam.from, cam.to)).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  const preferred = Array.isArray(types) && types.length ? all.filter((cam) => types.includes(cam.type)) : [];
+  const covering = preferred.length ? preferred : all;
   if (!covering.length) return null;
   const start = Math.floor(hash01(fnv(`replay|${seed}`), slot) * covering.length);
   return covering[(start + slot) % covering.length];

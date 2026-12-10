@@ -249,6 +249,7 @@
                 "items": { "enum": ["spin", "wide", "lockup"] }
               },
               "keep": { "type": "boolean" },
+              "minSeverity": { "type": "number", "minimum": 0, "maximum": 1 },
               "staleSimSec": {
                 "type": "number",
                 "exclusiveMinimum": 0,
@@ -1119,6 +1120,18 @@
           "additionalProperties": false,
           "required": ["limpBelow"],
           "properties": { "limpBelow": { "type": "number", "minimum": 0, "maximum": 1 } }
+        },
+        "radio": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "enabled", "kinds", "impactMinSeverity", "variants"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "enabled": { "type": "boolean" },
+            "kinds": { "type": "array", "uniqueItems": true, "items": { "enum": ["spin", "wide", "lockup"] } },
+            "impactMinSeverity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "variants": { "type": "integer", "minimum": 1, "maximum": 4 }
+          }
         }
       }
     },

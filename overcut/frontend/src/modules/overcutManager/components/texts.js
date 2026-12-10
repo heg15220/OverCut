@@ -736,6 +736,57 @@ export const radioText = (career, message, names) => {
       return t(`${who}: «¡Pinchazo! He pasado por encima de restos». Ingeniero: «Box, box».`, `${who}: "Puncture! I ran over some debris." Engineer: "Box, box."`);
     case "track-limits":
       return t(`Ingeniero a ${who}: «Bandera blanca y negra por límites de pista. Una más y es sanción».`, `Engineer to ${who}: "Black and white flag for track limits. One more and it's a penalty."`);
+    // SIM-C4 (race.js radioFor «spray»; RF-CMD-03): it reached the radio plate with no words (HUD-R2 open item, INC-6).
+    case "spray": {
+      const loss = Number.isFinite(message.loss) ? message.loss.toFixed(1) : null;
+      const lost = loss ? t(`, perdemos ${loss} s por vuelta`, `, it's costing us ${loss}s a lap`) : "";
+      return message.cleanAir
+        ? t(`Ingeniero a ${who}: «Mucho spray detrás de ese coche${lost}. Busca aire limpio».`, `Engineer to ${who}: "Lots of spray behind that car${lost}. Find some clean air."`)
+        : t(`Ingeniero a ${who}: «Mucho spray${lost}».`, `Engineer to ${who}: "Lots of spray${lost}."`);
+    }
+    default:
+      return incidentRadioText(message, names);
+  }
+};
+
+/**
+ * INC-6 (INCIDENTS.md §1 «Presentación»; RF-CMD-03, RNF-08): the team radio after one of your incidents - the driver,
+ * then the pit wall - for the view's own messages (components/incidentModel.js incidentRadioOf: kinds "incident-*" with
+ * `variant` drawn from the car and the moment, no chance). Own wording, ES and EN; "" for a kind that is not one of these.
+ */
+export const incidentRadioText = (message, names = {}) => {
+  const who = names[message.carId] || "";
+  const other = names[message.otherId] || "";
+  const v = Number.isFinite(message.variant) ? message.variant : 0;
+  const part = message.part && INCIDENT.part[message.part] ? INCIDENT.part[message.part]().toLowerCase() : null;
+  switch (message.kind) {
+    case "incident-spin":
+      return v % 2
+        ? t(`${who}: «Se me ha ido la trasera». Ingeniero: «Recibido. Sin prisa al volver a pista».`, `${who}: "Lost the rear." Engineer: "Copy. Take your time rejoining."`)
+        : t(`${who}: «Trompo, he hecho un trompo. Sigo». Ingeniero: «Recibido, vigila el tráfico al entrar».`, `${who}: "Spun it, I spun it. Going again." Engineer: "Copy, watch the traffic as you rejoin."`);
+    case "incident-wide":
+      return v % 2
+        ? t(`${who}: «Me he pasado de frenada». Ingeniero: «Vale, vuelve con cuidado».`, `${who}: "Went long under braking." Engineer: "OK, rejoin carefully."`)
+        : t(`${who}: «Fuera de pista, vuelvo». Ingeniero: «Recibido, cuidado con la goma sucia en la próxima curva».`, `${who}: "Off the track, coming back." Engineer: "Copy, careful with dirty tyres into the next corner."`);
+    case "incident-impact":
+      if (message.impact === "car") return t(`${who}: «${other ? `¡${other} me ha dado!` : "¡Me han dado!"}». Ingeniero: «Recibido, estamos mirando los daños».`, `${who}: "${other ? `${other} hit me!` : "Someone hit me!"}" Engineer: "Copy, we're checking the damage."`);
+      return v % 2
+        ? t(`${who}: «He tocado el muro». Ingeniero: «Recibido. Dinos cómo va el coche».`, `${who}: "I touched the wall." Engineer: "Copy. Tell us how the car feels."`)
+        : t(`${who}: «¡Golpe, golpe!». Ingeniero: «Lo vemos. Revisamos los datos».`, `${who}: "Hit, I hit it!" Engineer: "We see it. Checking the data."`);
+    case "incident-part":
+      return message.part === "frontWing"
+        ? t(`${who}: «He perdido el alerón delantero». Ingeniero: «Box, box. Morro nuevo preparado».`, `${who}: "Front wing's gone." Engineer: "Box, box. New nose ready."`)
+        : t(`${who}: «He perdido una pieza${part ? `: ${part}` : ""}». Ingeniero: «Recibido, lo estamos mirando».`, `${who}: "Something came off${part ? `: the ${part}` : ""}." Engineer: "Copy, we're looking at it."`);
+    case "incident-failure":
+      return message.smoke === 4
+        ? t(`${who}: «¡Fuego atrás!». Ingeniero: «Aparca en cuanto puedas, sal del coche».`, `${who}: "Fire at the back!" Engineer: "Park it as soon as you can, get out."`)
+        : message.smoke
+          ? t(`${who}: «Hay humo, pierdo potencia». Ingeniero: «Lo vemos. Busca un sitio seguro».`, `${who}: "There's smoke, I'm losing power." Engineer: "We see it. Find a safe place."`)
+          : t(`${who}: «Algo va mal, pierdo potencia». Ingeniero: «Lo vemos en los datos. Sigue mientras puedas».`, `${who}: "Something's wrong, losing power." Engineer: "We see it on the data. Keep going while you can."`);
+    case "incident-out":
+      return v % 2
+        ? t(`${who}: «Estoy fuera. Lo siento». Ingeniero: «¿Estás bien?». ${who}: «Sí, estoy bien».`, `${who}: "I'm out. Sorry." Engineer: "Are you OK?" ${who}: "Yeah, I'm OK."`)
+        : t(`Ingeniero a ${who}: «¿Estás bien?». ${who}: «Estoy bien. El coche no».`, `Engineer to ${who}: "Are you OK?" ${who}: "I'm fine. The car isn't."`);
     default:
       return "";
   }
