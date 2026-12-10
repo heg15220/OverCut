@@ -615,7 +615,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   }
   const qualiBanner = qualiHud ? bannerHeld.current.shown : null;
   // The plate of the car you follow: its flying lap against its best and the pole, or the lap it has just finished.
-  const airRaw = qualiHud && airCar && showPlate ? carAt(viewCars.find((car) => car.id === airCar.id) || airCar, now, circuit, baseLap) : null;
+  const airRaw = qualiHud && airCar && showPlate ? sessionCarAt(engine, viewCars.find((car) => car.id === airCar.id) || airCar, now, circuit) : null;
   const airLap =
     qualiHud && airCar && showPlate
       ? flyingLapOf({
