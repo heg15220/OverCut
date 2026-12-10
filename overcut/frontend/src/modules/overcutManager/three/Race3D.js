@@ -77,7 +77,7 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { buildCar } from "./carModel";
 import { buildTrack } from "./trackScene";
-import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, critDampStep, fitRig, frame, garageShot, isOnboard, modeForYear, onboardFor, onboardWobble, pitShot, rigCamOfType, roadRoughness, gantryDropFor, gantryShareOf, gantryLightPoints, gantryShiftFor, setGantryShift, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, tvRival } from "./cameras";
+import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, critDampStep, fitRig, frame, garageShot, isOnboard, modeForYear, onboardFor, onboardWobble, pitShot, rigCamOfType, roadRoughness, gantryDropFor, gantryShareOf, gantryLightPoints, gantryShiftFor, setGantryShift, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, teamBoxOf, tvRival } from "./cameras";
 import { layoutTags, tagPolicyOf } from "./nameTags";
 import { shiftRpmFor, wheelFrameOf } from "./wheelDisplay";
 import { boostEffectOf } from "../engine/turboBoost";
@@ -762,7 +762,7 @@ function step(state, props, dt) {
       const key = `${plan.at}|${angle.from}`;
       if (state.replayAngle?.key !== key) {
         const start = replayPoseAt(replayBuffer, focusId, angle.from);
-        state.replayAngle = { key, cam: tracksideFor(state.rig, start ? ((start.progress % 1) + 1) % 1 : NaN, angle.slot, seed ?? 0) };
+        state.replayAngle = { key, cam: tracksideFor(state.rig, start ? ((start.progress % 1) + 1) % 1 : NaN, angle.slot, seed ?? 0, angle.types ?? null) };
       }
       lockCam = state.replayAngle.cam;
       mode = lockCam ? "tv" : "chase";
@@ -1187,7 +1187,35 @@ function step(state, props, dt) {
       scBus = sc.bus;
       scriptBus = scBus;
     }
-    let scriptKey = scriptShotOn ? `${scBus ? `sc:${scBus.id}` : scripted.cameraId}|${scBus ? "safetyCar" : focus.item?.car?.id ?? ""}` : null;
+    // INC-6 (INCIDENTS.md §5 «Realización»; RF-3D-04, RF-SIM-10): the director's incident sequence (shotKind
+    // "incident", components/director/incidentSequence.js) - the car of the incident is the focus. Live (and while its
+    // replay is asked for): the trackside camera the director named, else the zone TV chooses afresh for the new
+    // subject (as after a script); garage: the garage camera of pitRig on the box of the car's team (teamBoxOf).
+    let incidentDraw = null;
+    const incidentOn = !scriptShotOn && mode === "tv" && !replayed && !lockCam && !inGarage && director?.shotKind === "incident" && director.incidentShot ? director.incidentShot : null;
+    if (incidentOn) {
+      if (incidentOn.phase === "garage") {
+        const box = teamBoxOf(circuit, focus.item?.car);
+        const garageShotOn = box ? pitShot(incidentOn.cam || "garage", focus, circuit, state.pitRig || [], box, world) : null;
+        if (garageShotOn) {
+          incidentDraw = { type: "incident", phase: "garage", cam: incidentOn.cam || "garage", box, key: `incident:${incidentOn.key}:garage` };
+          scriptShotOn = garageShotOn;
+          scriptBus = { id: incidentDraw.cam, kind: "pit" };
+        }
+      } else {
+        if (state.lastIncidentKey !== incidentOn.key) state.camState.tvCam = null;
+        const rigCam = director.cameraId ? state.rig.find((cam) => cam.id === director.cameraId) || null : null;
+        incidentDraw = { type: "incident", phase: "live", rigCam, key: `incident:${incidentOn.key}:live` };
+        if (rigCam) {
+          state.camState.lockCam = rigCam;
+          scriptShotOn = frame("tv", focus, circuit, state.rig, state.camState, dt, world);
+          state.camState.lockCam = lockCam;
+          scriptBus = { id: rigCam.id, kind: rigCam.type };
+        }
+      }
+    }
+    state.lastIncidentKey = incidentOn?.key ?? null;
+    let scriptKey = scriptShotOn ? (incidentDraw ? incidentDraw.key : `${scBus ? `sc:${scBus.id}` : scripted.cameraId}|${scBus ? "safetyCar" : focus.item?.car?.id ?? ""}`) : null;
     if (scriptShotOn && state.lastScriptKey !== scriptKey) scriptShotOn.snap = true;
     // start-procedure.md §3: once per circuit, with the mesh and its height field loaded and the head-on start on air,
     // the procedural gantry steps towards the camera until no piece of the mesh's own structure at the line (Albert
@@ -1248,6 +1276,8 @@ function step(state, props, dt) {
       const scriptClass = scBus ? "sc" : scripted?.script?.name === "start" ? "start" : scripted?.script?.name === "finish" ? "finish" : "script";
       const want = inGarage
         ? { key: "garage", kind: "garage", holdable: false, draw: { type: "garage" } }
+        : incidentDraw
+          ? { key: incidentDraw.key, kind: "incident", draw: incidentDraw }
         : scriptShotOn
           ? { key: `script:${scriptKey}`, kind: scriptClass, draw: scBus ? { type: "sc", cam: scBus.id, camType: scBus.kind, key: scriptKey } : { type: "script", id: scripted.cameraId, kind: scripted.camType, rigCam: scriptRigCam, bus: scriptBus, key: scriptKey } }
           : seqCam
@@ -1269,6 +1299,18 @@ function step(state, props, dt) {
         } else if (d.type === "sc") {
           const drawn = drawSc(d.cam, d.camType);
           kept = drawn ? { shot: drawn.shot, bus: drawn.bus, sc: drawn.bus, seq: null, key: d.key } : null;
+        } else if (d.type === "incident") {
+          // INC-6: a held incident shot - the garage again on its box, or the trackside camera it was on (the zone TV
+          // when the director named none: as a held TV shot).
+          if (d.phase === "garage") {
+            const drawn = pitShot(d.cam, focus, circuit, state.pitRig || [], d.box, world);
+            kept = drawn ? { shot: drawn, bus: { id: d.cam, kind: "pit" }, sc: null, seq: null, key: d.key } : null;
+          } else if (d.rigCam) {
+            state.camState.lockCam = d.rigCam;
+            const drawn = frame("tv", focus, circuit, state.rig, state.camState, dt, world);
+            state.camState.lockCam = lockCam;
+            kept = drawn ? { shot: drawn, bus: { id: d.rigCam.id, kind: d.rigCam.type }, sc: null, seq: null, key: d.key } : null;
+          } else kept = { shot: null, bus: null, sc: null, seq: null, key: null };
         }
         if (kept) {
           scriptShotOn = kept.shot;

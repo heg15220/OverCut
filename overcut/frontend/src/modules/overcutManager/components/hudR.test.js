@@ -28,7 +28,13 @@ import { splitNumber, ease, TweenNumber } from "./motion";
 import { speakSecOf, speakingOf } from "./broadcastModel";
 import { RadioPlate } from "./BroadcastHud";
 import { TimingTower } from "./Broadcast";
-import { INCIDENT } from "./texts";
+import { FAILURE, INCIDENT, incidentRadioText, radioText } from "./texts";
+import { carAtPose, incidentRadioOf } from "./incidentModel";
+import { incidentAt, packDamage as trailPack, unpackDamage as trailUnpack } from "./raceClock";
+import { radioLine, worded } from "./radioLines";
+import { hudZonesOf } from "./hudLayout";
+import { replayLabel } from "./replay/ReplayOverlay";
+import { tvShotOf } from "./tvDirector";
 
 jest.mock("../../../helpers/sourceTictactoeImages", () => {
   const resolve = () => "logo.png";
@@ -88,9 +94,10 @@ describe("HUD-R · §3 damage into the map", () => {
     expect(damageMapOf({ damage: 0, puncture: null })).toBeNull();
   });
 
+  // INC-6: the smoke rate is the trail's `skr`; `sr` is the road-wheel steer (INCIDENTS §8 INC-1) and is never read as smoke.
   it("motion, smoke and limp come from the trace fields and light the map", () => {
     const mirror = { cars: [{ id: "a" }, { id: "b" }] };
-    mirrorIncident(mirror, { snapshot: [{ id: "a", mo: MOTION.limp, sk: SMOKE.steam, sr: 70, lp: 0.5 }, { id: "b", dm: pack({ frontWing: 1 }) }] });
+    mirrorIncident(mirror, { snapshot: [{ id: "a", mo: MOTION.limp, sk: SMOKE.steam, skr: 70, sr: -120, lp: 0.5 }, { id: "b", dm: pack({ frontWing: 1 }) }] });
     const a = damageMapOf(mirror.cars[0]);
     expect(a.motion).toBe(MOTION.limp);
     expect(a.smoke).toEqual({ kind: SMOKE.steam, rate: 70 });
@@ -282,5 +289,124 @@ describe("HUD-R · motion (RNF-02)", () => {
     expect(container.textContent).toBe("+1.190");
     rerender(<TweenNumber value="+0.950" />);
     expect(container.textContent).toBe("+0.950");
+  });
+});
+
+// ------------------------------------------------------------------ INC-6 (INCIDENTS.md §5, §8; RF-CMD-03, RF-WKD-07, RNF-08, RNF-09)
+
+describe("INC-6 · the HUD on the engine's real incident data", () => {
+  it("the card and the tower read the trail at the clock of the pictures: dm (18 bits LSB first), motion, smoke from skr, limp", () => {
+    // Two worker snapshots as raceSession.js sends them (INC_TRAIL_KEYS): the car hits the wall between them.
+    const a = { mo: [0], yw: [0], sf: [0], sk: [0], skr: [0], dm: [0], lp: [100] };
+    const b = { mo: [5], yw: [40], sf: [4], sk: [2], skr: [60], dm: [trailPack({ frontWing: 2, susp: [0, 2, 0, 0], puncture: [false, false, false, true] })], lp: [55] };
+    const pose = incidentAt(a, b, 0.9, 0, b);
+    const car = { id: "x", damageLive: { frontWing: "perfect", floor: "perfect", lossSecPerLap: 1.7 } };
+    const map = damageMapOf(carAtPose(car, pose));
+    expect(map.frontWing).toBe(2);
+    expect(map.susp).toEqual([0, 2, 0, 0]);
+    expect(map.puncture).toEqual([false, false, false, true]);
+    expect(map.smoke).toEqual({ kind: SMOKE.steam, rate: 60 });
+    expect(map.motion).toBe(MOTION.limp);
+    expect(map.limp).toBeCloseTo(0.55, 5);
+    expect(map.lossSecPerLap).toBe(1.7);
+    expect(rowMarkOf({ carId: "x", pose, map, events: [], tau: 0 }).kind).toBe("failure");
+    // The same 18 bits as the HUD's own unpacking (hud.json damagePacking) and the view's.
+    const packed = b.dm[0];
+    expect(unpackDamage(packed)).toMatchObject({ frontWing: 2, susp: [0, 2, 0, 0] });
+    expect(trailUnpack(packed)).toMatchObject({ frontWing: 2, susp: [0, 2, 0, 0] });
+    // Before the hit (the snapshot before): nothing lit, though the worker's latest snapshot already says so.
+    expect(damageMapOf(carAtPose({ id: "x", damageLive: { frontWing: "heavy" } }, incidentAt(a, b, 0.1, 0, a)))).toBeNull();
+    // Without the contract in the trail the car is shown as the worker sent it.
+    const plain = { id: "y", damageLive: { frontWing: "light" } };
+    expect(carAtPose(plain, { progress: 1 })).toBe(plain);
+  });
+
+  it("the snapshot's own damage (SIM-7 words with the §3.1 integers in states) lights every part", () => {
+    const map = damageMapOf({ damageLive: { frontWing: "perfect", floor: "light", puncture: false, lossSecPerLap: 0.6, states: { frontWing: 0, rearWing: 2, floor: 1, sidepod: 0, susp: [0, 0, 1, 0], puncture: [false, false, false, false] } } });
+    expect(map).toMatchObject({ rearWing: 2, floor: 1, susp: [0, 0, 1, 0], lossSecPerLap: 0.6 });
+  });
+
+  it("banners: a car-to-car impact names both cars, a brush is no crash, failures and retirements say what broke", () => {
+    const names = { a: "Ana Uno", b: "Bea Dos" };
+    const events = [
+      { type: "impact", carId: "a", other: "b", kind: "car", severity: 0.5, at: 10 },
+      { type: "impact", carId: "a", kind: "wall", severity: HUD.banners.byKind.crash.minSeverity / 2, at: 20 },
+      { type: "failure", carId: "a", component: "cooling", smoke: 2, phase: "symptom", at: 30 },
+      { type: "dnf", carId: "b", reason: "mechanical", component: "ice", failure: "engineBlowUp", at: 40 },
+    ];
+    const out = eventBanners({ events, isUser: () => false });
+    expect(out.map((banner) => banner.kind)).toEqual(["crash", "failure", "dnf"]);
+    expect(out[0].otherId).toBe("b");
+    expect(bannerText(out[0], names).line).toBe("Ana Uno · Bea Dos");
+    expect(bannerText(out[1], names).line).toBe(`Ana Uno · ${FAILURE.cooling()} · ${INCIDENT.smoke[2]()}`);
+    expect(bannerText(out[2], names).line).toBe(`Bea Dos · ${FAILURE.engineBlowUp()}`);
+  });
+
+  it("the radio of your incidents: from the engine's events, yours only, with words, the same every time", () => {
+    const events = [
+      { type: "mistake", kind: "spin", carId: "u", at: 5 },
+      { type: "mistake", kind: "lockup", carId: "u", at: 6 },
+      { type: "impact", carId: "u", other: "r", kind: "car", severity: 0.6, at: 9 },
+      { type: "partLost", carId: "u", part: "frontWing", at: 9.02 },
+      { type: "failure", carId: "u", component: "engineFire", smoke: 4, phase: "symptom", at: 20 },
+      { type: "failure", carId: "u", component: "engineFire", smoke: 4, phase: "stop", at: 25 },
+      { type: "dnf", carId: "u", reason: "accident", at: 30 },
+      { type: "mistake", kind: "spin", carId: "r", at: 40 },
+      { type: "impact", carId: "u", kind: "wall", severity: 0.9 },
+    ];
+    const radio = incidentRadioOf(events, ["u"]);
+    expect(radio.map((m) => m.kind)).toEqual(["incident-spin", "incident-impact", "incident-failure", "incident-out"]);
+    expect(radio).toEqual(incidentRadioOf(events, ["u"]));
+    const names = { u: "Uma Tres", r: "Rita Cuatro" };
+    radio.forEach((message) => {
+      const text = radioLine(null, message, names);
+      expect(text.length).toBeGreaterThan(10);
+      expect(text).toContain("Uma Tres");
+    });
+    expect(radioLine(null, radio[1], names)).toContain("Rita Cuatro");
+    // Each kind has its ES and its EN line (RNF-08): every case answers through t(es, en).
+    const text = source("texts.js");
+    const body = text.slice(text.indexOf("export const incidentRadioText"), text.indexOf("export const duelEvent"));
+    ["incident-spin", "incident-wide", "incident-impact", "incident-part", "incident-failure", "incident-out"].forEach((kind) => expect(body).toContain(`case "${kind}"`));
+    expect((body.match(/\bt\(`/g) || []).length).toBeGreaterThanOrEqual(10);
+    expect(incidentRadioText({ kind: "incident-part", carId: "u", part: "rearWing" }, names)).toContain(INCIDENT.part.rearWing().toLowerCase());
+  });
+
+  it("HUD-R2 open item: the radio plate never gets a message without words (battle radio, spray)", () => {
+    const names = { u: "Uma Tres", r: "Rita Cuatro" };
+    const messages = [
+      { kind: "battle-gaining", carId: "u", otherId: "r", gap: 1.2, gain: 0.3, at: 1 },
+      { kind: "battle-lost", carId: "u", otherId: "r", at: 2 },
+      { kind: "spray", carId: "u", loss: 0.4, cleanAir: true, at: 3 },
+      { kind: "something-new", carId: "u", at: 4 },
+    ];
+    expect(radioText(null, messages[0], names)).toBe("");
+    expect(radioLine(null, messages[0], names)).toContain("Rita Cuatro");
+    expect(radioLine(null, messages[2], names)).toContain("Uma Tres");
+    expect(worded(messages, null, names).map((m) => m.kind)).toEqual(["battle-gaining", "battle-lost", "spray"]);
+    const live = source("LiveRace.js");
+    expect(live).toMatch(/radioNowOf\(teamRadio\.filter/);
+    expect(live).toMatch(/text=\{radioLine\(career, radioOn\.message, names\)\}/);
+  });
+
+  it("HUD-R2 open item: an onboard shot keeps the lower third, over the band, in one zone that clears the cards", () => {
+    expect(HUD.broadcast.plate.views).toContain("onboard");
+    const box = { w: 1920, h: 1080 };
+    const state = { cards: [{ open: false }, { open: false }], mid: true, towerRows: 10, towerFlag: true, towerModes: true, feedOpen: false, map: true, radio: false };
+    const band = hudZonesOf(box, { ...state, centre: "telemetry" }).rects.centre;
+    const both = hudZonesOf(box, { ...state, centre: "telemetry", centrePlate: true }).rects.centre;
+    expect(both.h).toBe(band.h + HUD.layout.gapPx + HUD.broadcast.plate.heightPx);
+    expect(both.y + both.h).toBe(band.y + band.h);
+    const live = source("LiveRace.js");
+    expect(live).toMatch(/centrePlate: showBand && showPlate/);
+    expect(live).toMatch(/bc-stack\$\{showPlate \? " has-plate" : ""\}/);
+    // The TV director's onboard insert is an onboard picture: the band and its lower third.
+    expect(live).toMatch(/director\.current\?\.shotKind === "insert" && director\.current\?\.camType === "onboard"/);
+  });
+
+  it("the replay and the TV say what they show: an incident, its car", () => {
+    expect(replayLabel("incident")).not.toBe(replayLabel("unknown-trigger"));
+    const rows = [{ car: { id: "a", name: "Ana Uno" }, position: 1, pose: { x: 0, y: 0, heading: 0, progress: 1.2 } }];
+    expect(tvShotOf({ focusId: "a", rows, now: 0, tau: 0 }).label).toBe("Ana Uno");
   });
 });

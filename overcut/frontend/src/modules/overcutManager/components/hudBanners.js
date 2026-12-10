@@ -26,7 +26,10 @@
 import HUD from "../data/balance/hud.json";
 import { drsOpen } from "../engine/rules";
 import { controlText, drsReasonText } from "./hudRaceControl";
-import { INCIDENT, lapTime, t } from "./texts";
+import { FAILURE, INCIDENT, lapTime, t } from "./texts";
+
+/** INC-6: a failing part in words - the units of units.js (INCIDENT.component) or the failure rows of race-reliability.json (FAILURE: cooling, engineInternal...). */
+const componentWords = (component) => (component ? INCIDENT.component[component]?.() ?? FAILURE[component]?.() ?? null : null);
 
 const kindSpec = (kind, hud) => hud.banners.byKind?.[kind] || {};
 
@@ -88,17 +91,21 @@ export const eventBanners = ({ events = [], timeOf = (event) => event.at ?? 0, p
     const spec = kindSpec(kind, hud);
     if (kind === "mistake" && Array.isArray(spec.kinds) && !spec.kinds.includes(event.kind)) return;
     if (kind === "failure" && event.phase && event.phase !== "symptom") return;
-    if (!inScope(kind, event, positions, isUser, hud)) return;
+    // INC-6: a light brush against the wall is no crash (byKind.crash.minSeverity, the §3.2 impact's severity 0-1).
+    if (kind === "crash" && Number.isFinite(spec.minSeverity) && Number.isFinite(event.severity) && event.severity < spec.minSeverity) return;
+    // INC-6: a car-to-car `impact` names the other car `other` (crash.js, §3.2).
+    const otherId = event.otherId ?? event.other;
+    if (!inScope(kind, { carId: event.carId, otherId }, positions, isUser, hud)) return;
     // §1.7: the pass banner waits for the timing point that confirms it, when the engine says which.
     const at = kind === "pass" && Number.isFinite(event.confirmedAt) ? event.confirmedAt : timeOf(event);
     if (!Number.isFinite(at)) return;
     out.push({
-      key: `${event.type}:${event.carId ?? ""}:${event.otherId ?? ""}:${event.lap ?? ""}:${event.kind ?? event.offence ?? ""}:${Math.round(at * 1000)}`,
+      key: `${event.type}:${event.carId ?? ""}:${otherId ?? ""}:${event.lap ?? ""}:${event.kind ?? event.offence ?? ""}:${Math.round(at * 1000)}`,
       kind,
       at,
       carId: event.carId,
-      otherId: event.otherId,
-      own: Boolean(isUser(event.carId) || isUser(event.otherId)),
+      otherId,
+      own: Boolean(isUser(event.carId) || isUser(otherId)),
       detail: {
         mistake: event.kind,
         offence: event.offence,
@@ -109,6 +116,7 @@ export const eventBanners = ({ events = [], timeOf = (event) => event.at ?? 0, p
         // HUD-R: the incident's own words (INCIDENTS.md §3.2)
         reason: event.reason,
         component: event.component,
+        failure: event.failure,
         part: event.part,
         impact: kind === "crash" ? event.kind : undefined,
         smoke: event.smoke,
@@ -252,12 +260,12 @@ export const bannerText = (banner, names = {}) => {
       return { title: INCIDENT.banner.damage(), line: part ? `${a} · ${part}` : a };
     }
     case "failure": {
-      const what = d.component ? INCIDENT.component[d.component]?.() : null;
+      const what = componentWords(d.component);
       const smoke = Number.isFinite(d.smoke) && INCIDENT.smoke[d.smoke] ? INCIDENT.smoke[d.smoke]() : d.phase ? INCIDENT.failurePhase[d.phase]?.() : null;
       return { title: INCIDENT.banner.failure(), line: [a, what, smoke].filter(Boolean).join(" · ") };
     }
     case "dnf": {
-      const why = d.reason === "mechanical" && d.component ? INCIDENT.component[d.component]?.() : d.reason ? INCIDENT.dnfReason[d.reason]?.() : null;
+      const why = d.reason === "mechanical" && (d.failure || d.component) ? componentWords(d.failure) ?? componentWords(d.component) : d.reason ? INCIDENT.dnfReason[d.reason]?.() : null;
       return { title: INCIDENT.banner.dnf(), line: why ? `${a} · ${why}` : a };
     }
     case "crash": {

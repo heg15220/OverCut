@@ -47,6 +47,8 @@ export const tvShotOf = ({ focusId, rows = [], events = [], battle = null, cars 
       label: t(`${subject.car.name} · lucha por P${ahead.position}`, `${subject.car.name} · battle for P${ahead.position}`),
     };
   }
+  // INC-6: the incident sequence films the car of the incident (components/director/incidentSequence.js).
+  if (shot.shotKind === "incident") return { shot, subjectId, rivalId: null, target: subject.pose, label: t(`${subject.car.name} · incidente`, `${subject.car.name} · incident`) };
   return { shot, subjectId, rivalId: null, target: subject.pose, label: subject.car.name };
 };
 

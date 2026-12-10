@@ -98,6 +98,19 @@ export const laneBoxOf = (circuit) => {
 };
 
 /**
+ * INC-6 (INCIDENTS.md §5 «Realización»; RF-3D-04): the garage of a car's team, wherever the car is - its place in the
+ * row of garages (race.js `boxSlot`, the share stepRace.js and raceClock.js stop it at), spread over the lane's measured
+ * garages (laneGeometry slotFrom..slotTo); the middle of the row without one. null for a circuit without a lane.
+ */
+export const teamBoxOf = (circuit, car) => {
+  if (!circuit?.pit?.path || circuit.pit.path.length < 2) return null;
+  const geo = laneGeometry(circuit);
+  const share = Number.isFinite(car?.boxSlot) ? Math.min(1, Math.max(0, car.boxSlot)) : 0.5;
+  const pose = lanePoseAt(circuit, geo.slotFrom + (geo.slotTo - geo.slotFrom) * share);
+  return { x: pose.x, y: pose.y, heading: pose.heading };
+};
+
+/**
  * The shot from pit camera `id`: { pos, look, fov, critDamp, cameraId, camType: "pit", abs }.
  * `focus` is Race3D's { x, y, z, heading } of the car on air; `box` its box ({ x, y, heading }
  * from pitSequence.boxPointOf) or null (the middle of the garages); `world` { field } on a real

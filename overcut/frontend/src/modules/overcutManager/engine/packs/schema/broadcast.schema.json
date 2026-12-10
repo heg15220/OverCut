@@ -389,7 +389,7 @@
               "properties": {
                 "minShotSec": {"type": "number", "minimum": 0, "maximum": 30},
                 "cooldownSec": {"type": "number", "minimum": 0, "maximum": 300},
-                "top": {"type": "array", "uniqueItems": true, "items": {"enum": ["start", "finish", "sc", "red", "pit", "script", "tv", "garage"]}}
+                "top": {"type": "array", "uniqueItems": true, "items": {"enum": ["start", "finish", "sc", "red", "pit", "script", "tv", "garage", "incident"]}}
               }
             },
             "replayGapSec": {"type": "number", "minimum": 0, "maximum": 600}
@@ -442,14 +442,14 @@
           }
         },
         "restore": {"enum": ["userState", "zones"]},
-        "ownIncidentTriggers": {"type": "array", "items": {"enum": ["pass", "mistake", "dnf", "pitOther", "finish"]}, "uniqueItems": true},
+        "ownIncidentTriggers": {"type": "array", "items": {"enum": ["pass", "mistake", "dnf", "pitOther", "finish", "incident"]}, "uniqueItems": true},
         "shotClass": {
           "type": "object", "additionalProperties": false,
           "required": ["script:finish", "replay", "user", "script:preRace", "script:start", "script:scRestart", "sc", "pit", "insert", "battle", "zone", "none"],
           "properties": {
             "script:finish": {"$ref": "#/definitions/priority"}, "replay": {"$ref": "#/definitions/priority"}, "user": {"$ref": "#/definitions/priority"},
             "script:preRace": {"$ref": "#/definitions/priority"}, "script:start": {"$ref": "#/definitions/priority"}, "script:scRestart": {"$ref": "#/definitions/priority"},
-            "sc": {"$ref": "#/definitions/priority"}, "pit": {"$ref": "#/definitions/priority"}, "insert": {"$ref": "#/definitions/priority"},
+            "sc": {"$ref": "#/definitions/priority"}, "incident": {"$ref": "#/definitions/priority"}, "pit": {"$ref": "#/definitions/priority"}, "insert": {"$ref": "#/definitions/priority"},
             "battle": {"$ref": "#/definitions/priority"}, "zone": {"$ref": "#/definitions/priority"}, "none": {"$ref": "#/definitions/priority"}
           }
         },
@@ -546,7 +546,7 @@
     "sequences": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["pitStop", "garageExit", "preRace", "start", "finish", "scDeploy", "scRestart"],
+      "required": ["pitStop", "garageExit", "preRace", "start", "finish", "scDeploy", "incident", "scRestart"],
       "properties": {
         "pitStop": {"$ref": "#/definitions/sequence"},
         "garageExit": {"$ref": "#/definitions/sequence"},
@@ -554,6 +554,84 @@
         "start": {"$ref": "#/definitions/sequence"},
         "finish": {"$ref": "#/definitions/sequence"},
         "scDeploy": {"$ref": "#/definitions/sequence"},
+        "incident": {
+          "description": "INC-6 (INCIDENTS.md §5): la realización de un incidente, components/director/incidentSequence.js",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "note", "relevance", "live", "replay", "garage"],
+          "properties": {
+            "status": {"$ref": "#/definitions/status"},
+            "note": {"$ref": "#/definitions/text"},
+            "relevance": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["impactMinSeverity", "topPositions", "mistakeKinds", "failurePhases", "maxLagSec", "carCooldownSec", "gapRealSec", "userBonus", "score"],
+              "properties": {
+                "impactMinSeverity": {"type": "number", "minimum": 0, "maximum": 1},
+                "topPositions": {"type": "integer", "minimum": 0, "maximum": 30},
+                "mistakeKinds": {"type": "array", "uniqueItems": true, "items": {"enum": ["spin", "wide", "lockup"]}},
+                "failurePhases": {"type": "array", "uniqueItems": true, "items": {"enum": ["symptom", "stop"]}},
+                "maxLagSec": {"type": "number", "minimum": 0, "maximum": 60},
+                "carCooldownSec": {"type": "number", "minimum": 0, "maximum": 600},
+                "gapRealSec": {"type": "number", "minimum": 0, "maximum": 120},
+                "userBonus": {"type": "number", "minimum": 0, "maximum": 10},
+                "score": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["impact", "crashed", "partLost", "failure", "dnf", "spin", "mistake"],
+                  "properties": {
+                    "impact": {"type": "number", "minimum": 0}, "crashed": {"type": "number", "minimum": 0}, "partLost": {"type": "number", "minimum": 0},
+                    "failure": {"type": "number", "minimum": 0}, "dnf": {"type": "number", "minimum": 0}, "spin": {"type": "number", "minimum": 0}, "mistake": {"type": "number", "minimum": 0}
+                  }
+                }
+              }
+            },
+            "live": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["minRealSec", "maxRealSec", "maxSimSec", "holdMotions"],
+              "properties": {
+                "minRealSec": {"type": "number", "minimum": 0, "maximum": 30},
+                "maxRealSec": {"type": "number", "minimum": 0, "maximum": 60},
+                "maxSimSec": {"type": "number", "minimum": 0, "maximum": 60},
+                "holdMotions": {"type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 1, "maximum": 6}}
+              }
+            },
+            "replay": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["enabled", "preSec", "postSec", "maxSec", "angles", "angleTypes", "onboard", "waitRealSec"],
+              "properties": {
+                "enabled": {"type": "boolean"},
+                "preSec": {"type": "number", "minimum": 0, "maximum": 30},
+                "postSec": {"type": "number", "minimum": 0, "maximum": 30},
+                "maxSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 60},
+                "angles": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["min", "max", "minSec"],
+                  "properties": {"min": {"type": "integer", "minimum": 1, "maximum": 6}, "max": {"type": "integer", "minimum": 1, "maximum": 6}, "minSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 20}}
+                },
+                "angleTypes": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/definitions/rigTypeName"}},
+                "onboard": {"oneOf": [{"type": "null"}, {"$ref": "#/definitions/cameraId"}]},
+                "waitRealSec": {"type": "number", "minimum": 0, "maximum": 30}
+              }
+            },
+            "garage": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["enabled", "cam", "scope", "minRealSec", "maxRealSec", "skipWithSc"],
+              "properties": {
+                "enabled": {"type": "boolean"},
+                "cam": {"$ref": "#/definitions/cameraId"},
+                "scope": {"enum": ["user", "top"]},
+                "minRealSec": {"type": "number", "minimum": 0, "maximum": 30},
+                "maxRealSec": {"type": "number", "minimum": 0, "maximum": 30},
+                "skipWithSc": {"type": "boolean"}
+              }
+            }
+          }
+        },
         "scRestart": {"$ref": "#/definitions/sequence"}
       }
     },
