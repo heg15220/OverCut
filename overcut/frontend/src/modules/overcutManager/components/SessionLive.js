@@ -47,7 +47,8 @@ import { HUD, LIVE_VIEW, cameraModeOf, cameraName, cameraOnFocus, cameraRingOf, 
 import { sessionRadioText } from "./sessionRadioTexts";
 import useAutoSpeed from "./useAutoSpeed";
 import { IconExit, IconFlag, IconLock, IconNextEvent, IconPlay } from "./icons";
-import { carAt, clockModeOf, createContinuity } from "./raceClock";
+import { clockModeOf, createContinuity } from "./raceClock";
+import { sessionCarAt } from "./sessionClock";
 import { FoldToggle, ImmersiveHost, ImmersiveToggle, useHudShell } from "./HudZones";
 import { cardOpenOf, hudZonesOf, towerRowsShown, zoneStyleOf } from "./hudLayout";
 import { LowerThird } from "./BroadcastHud";
@@ -460,7 +461,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
       return {
         car: { ...car, compound },
         code: code(car.name),
-        pose: continuity.pose(car, now, carAt(car, now, circuit, baseLap)),
+        pose: continuity.pose(car, now, sessionCarAt(engine, car, now, circuit)),
         row: { position: positionOf[car.id] },
         tag: runPhaseOf(st) === "PUSH" ? lapTime(st.elapsed) : st.best !== null ? lapTime(st.best) : phaseWord(st),
       };
@@ -469,7 +470,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   // HUD-PIT HP-3 (RF-SIM-08, SRS 6.2): the engine's moving wings of each car at that instant (sessionWingsAt: DRS
   // free or in its zones, 2026 straight mode) copied onto the pose, as the race's trail does; Race3D eases them.
   const sample = useCallback(
-    (car, at) => ({ ...continuity.pose(car, at, carAt(car, at, circuit, baseLap)), ...sessionWingsAt(engineRef.current, car.id, at) }),
+    (car, at) => ({ ...continuity.pose(car, at, sessionCarAt(engineRef.current, car, at, circuit)), ...sessionWingsAt(engineRef.current, car.id, at) }),
     [circuit, baseLap, continuity],
   );
 

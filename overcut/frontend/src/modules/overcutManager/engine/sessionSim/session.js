@@ -96,13 +96,14 @@ import { clamp, createStream } from "../../../overcutTrayectoria/engine/rng";
 import { fieldMomentsOf, qualifyingAnchorOf, qualifyingPaceOf, raceFuelOf, tyreTime } from "../race";
 import { byYear, pitLaneSpeedFor, rulesFor } from "../rules";
 import { setupDistance } from "../setup";
-import { buildProfile, circuitIdOf, garageExitAt, garageExitProfile, laneGeometry, limitSpeed, PIT_LANE_BALANCE } from "../sim/pitLane";
+import { buildProfile, circuitIdOf, garageExitAt, garageExitProfile, laneGeometry, limitSpeed, pitLinesFor, PIT_LANE_BALANCE, sampleProfile } from "../sim/pitLane";
 import { distanceAtTimeShare, timeShareAtDistance } from "../trackGeometry";
 import { circuitFor } from "../venue";
 import { climateFor, hourlyConditions } from "../weather";
 import { SESSION_BALANCE as B, sessionFormat, tyreAllocation } from "./formats";
 import { impedingPenaltyOf, sessionAeroOf, sessionWingsOf, trafficContextOf, trafficStep } from "./stepSession";
 import { pushSessionRadio } from "./sessionRadio";
+import { isSteadyKind, shapeRatioOf, steadyShapeOf } from "./lapShape";
 
 const EPS = 1e-9;
 const round3 = (value) => Math.round(value * 1000) / 1000;
@@ -218,11 +219,16 @@ const laneOf = ({ circuit, race, era, baseLap, pitEntryShare }) => {
   const kmh = pitLaneSpeedFor(rules, { circuitId, date: race?.date ?? null });
   const hasLane = Boolean(circuit?.pit?.path);
   const corners = (circuit?.corners || []).map((corner) => corner.apex).filter((apex) => Number.isFinite(apex) && apex > 0 && apex < 1);
+  // Q-SIM: the car joins the track where its garage-exit profile ends (pitLane.garageExitProfile: the end of the white
+  // exit line, PIT-2 pitLinesFor), not at the end of the lane: from there on it is on its out-lap.
+  const lines = hasLane ? pitLinesFor(circuit) : null;
+  const exitDistance = hasLane ? (lines ? lines.exit.toShare : circuit.pit.exit) : 0;
   return {
     kmh,
     hasLane,
     entryShare: Number.isFinite(pitEntryShare) ? pitEntryShare : hasLane ? timeShareAtDistance(circuit, circuit.pit.entry) : 1,
-    exitShare: hasLane ? timeShareAtDistance(circuit, circuit.pit.exit) : 0,
+    exitShare: hasLane ? timeShareAtDistance(circuit, exitDistance) : 0,
+    exitDistance,
     entryDistance: hasLane ? circuit.pit.entry : 1,
     prepFrom: corners.length ? Math.max(...corners) : null,
     length: circuit?.length || null,
@@ -267,13 +273,42 @@ const trackShareOf = (record, tau) => {
 };
 
 /**
+ * Q-SIM: the time -> distance table of a lap record - the steady shape of a slow lap (lapShape.js, `record.shape` the
+ * lap's ratio, fixed when it starts) or the circuit's own trace for a timed one.
+ */
+const lapGeometryOf = (state, record) => {
+  const circuit = circuitOfState(state);
+  return (record?.shape && circuit ? steadyShapeOf(circuit, record.shape, Boolean(record.shapePrep)) : null) || circuit;
+};
+
+/** Q-SIM: the lap distance share where `record` has the car at time share `share` of its lap. */
+export const lapDistanceOf = (state, record, share) => {
+  const geo = lapGeometryOf(state, record);
+  if (!geo?.timeShare) return share;
+  return share >= 1 ? 1 : distanceAtTimeShare(geo, share);
+};
+
+/** Q-SIM: the time share of `record`'s lap at which it reaches lap distance share `d`. */
+const lapShareOfDistance = (state, record, d) => {
+  const geo = lapGeometryOf(state, record);
+  return geo?.timeShare ? timeShareAtDistance(geo, d) : d;
+};
+
+/** Q-SIM: a record's time share as the trace's (what the traffic model and the wings read: one trace for every car). */
+const traceShareOf = (state, record, share) => {
+  if (!record?.shape) return share;
+  const circuit = circuitOfState(state);
+  return circuit?.timeShare ? timeShareAtDistance(circuit, lapDistanceOf(state, record, share)) : share;
+};
+
+/**
  * Metres to pit entry from time share `share` of the lap: on this lap (`thisLap`) or, for a car
  * that finishes the lap first, round to the line and on to the next lap's entry. Null without a lane.
  */
-const metresToEntry = (state, share, thisLap) => {
+const metresToEntry = (state, share, thisLap, record = null) => {
   const circuit = circuitOfState(state);
   if (!circuit || !state.lane.hasLane || !state.lane.length) return null;
-  const d = share >= 1 ? 1 : distanceAtTimeShare(circuit, share);
+  const d = share >= 1 ? 1 : lapDistanceOf(state, record, share);
   const ahead = thisLap ? Math.max(0, state.lane.entryDistance - d) : 1 - d + state.lane.entryDistance;
   return Math.round(ahead * state.lane.length);
 };
@@ -809,7 +844,9 @@ const meetYellow = (state, car) => {
  * the physical profile down to its box (v = 0 there). `pit.entryAt` is when it turns in.
  */
 const toInLap = (state, car, record, trackAt, from, pace) => {
-  const entryAt = trackAt + Math.max(0, state.pitEntryShare - from) * pace;
+  // Q-SIM: pit entry on the lap's own shape (a slow lap is not the trace).
+  const entryShare = record.shape && state.lane.hasLane ? lapShareOfDistance(state, record, state.lane.entryDistance) : state.pitEntryShare;
+  const entryAt = trackAt + Math.max(0, entryShare - from) * pace;
   record.in = true;
   record.box = true;
   record.track = { at: trackAt, from, pace };
@@ -823,11 +860,17 @@ const beginLap = (state, car, kind, at, garageExit = null) => {
   const { time, sectors, mistake, where } = lapTimeOf(state, car, kind);
   car.laps += 1;
   const record = { lap: car.history.length + 1, start: at, end: at + time, kind, compound: car.run.set.compound };
+  // Q-SIM: a slow lap runs on the steady shape of its ratio (lapShape.js), fixed now.
+  if (isSteadyKind(kind)) {
+    record.shape = shapeRatioOf(time, state.baseLap);
+    // An out-lap or a cool-down lap ends into a timed lap: up to its speed after the last corner (lapShape.js prep).
+    if (kind === "out" || kind === "cool") record.shapePrep = true;
+  }
   if (kind === "out") {
     record.out = true;
     if (garageExit) {
-      // On the track from the pit exit to the line only: the share of the lap after the exit.
-      const from = state.lane.exitShare;
+      // On the track from the end of the exit line to the line only: the share of the lap after it.
+      const from = state.lane.hasLane ? lapShareOfDistance(state, record, state.lane.exitDistance) : state.lane.exitShare;
       record.garageExit = garageExit;
       record.track = { at: garageExit.trackAt, from, pace: time };
       record.end = garageExit.trackAt + (1 - from) * time;
@@ -1144,7 +1187,7 @@ const exitPassesOf = (state, car, now) => {
     const record = other.record;
     if (other === car || other.eliminated || !record || record.in) return;
     if (record.garageExit && now < record.garageExit.trackAt) return; // counted in the queue
-    const at = timeAtTrackShare(record, share);
+    const at = timeAtTrackShare(record, record.shape ? lapShareOfDistance(state, record, state.lane.exitDistance) : share);
     passes.push(at !== null && at >= now ? at : record.end + share * state.baseLap);
   });
   return passes;
@@ -1199,7 +1242,7 @@ const trackEntriesOf = (state, tau) => {
     const share = trackShareOf(record, tau);
     if (share === null) return;
     const timed = isTimedLap(record);
-    out.push({ car, index: car.index, tau: clamp(share, 0, 1 - EPS), lapSec: timed ? record.end - record.start : state.baseLap, timed, slow: !timed, met: record.metSlow || [] });
+    out.push({ car, index: car.index, tau: clamp(traceShareOf(state, record, share), 0, 1 - EPS), lapSec: timed ? record.end - record.start : state.baseLap, timed, slow: !timed, met: record.metSlow || [] });
   });
   return out;
 };
@@ -1444,15 +1487,15 @@ const ORDERS = {
     // Still leaving the garage: the car is in the lane and turns in at the end of its out-lap.
     const track = record.track || { at: record.start, from: 0, pace: record.end - record.start };
     const share = trackShareOf(record, state.clock) ?? track.from;
-    if (!record.flying && !record.warp && share < state.pitEntryShare) {
+    if (!record.flying && !record.warp && (record.shape ? lapDistanceOf(state, record, share) < state.lane.entryDistance : share < state.pitEntryShare)) {
       record.kind = "in";
       delete record.out;
       toInLap(state, car, record, track.at, track.from, track.pace);
       car.state = "in";
-      car.boxRequest = { at: state.clock, distanceM: metresToEntry(state, share, true) };
+      car.boxRequest = { at: state.clock, distanceM: metresToEntry(state, share, true, record) };
       return true;
     }
-    car.boxRequest = { at: state.clock, distanceM: metresToEntry(state, share, false) };
+    car.boxRequest = { at: state.clock, distanceM: metresToEntry(state, share, false, record) };
     return true;
   },
   /** Push style for the coming laps: safe, normal or push. */
@@ -1519,9 +1562,9 @@ const runPhaseOf = (state, car, live, tau) => {
   const share = trackShareOf(live, tau);
   if (live.in) {
     const onTrack = tau < live.pit.entryAt;
-    return { runPhase: "IN_LAP", garageExit: null, boxRequest: onTrack ? { distanceM: metresToEntry(state, share ?? live.track.from, true) } : { distanceM: 0 } };
+    return { runPhase: "IN_LAP", garageExit: null, boxRequest: onTrack ? { distanceM: metresToEntry(state, share ?? live.track.from, true, live) } : { distanceM: 0 } };
   }
-  const boxRequest = car.boxRequest && car.record === live ? { distanceM: metresToEntry(state, share ?? live.track?.from ?? 0, false) } : null;
+  const boxRequest = car.boxRequest && car.record === live ? { distanceM: metresToEntry(state, share ?? live.track?.from ?? 0, false, live) } : null;
   if ((live.kind === "push" || live.kind === "timed") && !live.aborted) return { runPhase: "PUSH", garageExit: null, boxRequest };
   const exit = live.garageExit;
   if (exit && tau < exit.trackAt) {
@@ -1534,7 +1577,7 @@ const runPhaseOf = (state, car, live, tau) => {
   }
   const prepFrom = state.lane.prepFrom;
   const next = car.record === live && car.run ? nextLapKind(state, car, live) : null;
-  const prep = prepFrom !== null && share !== null && (next === "push" || next === "timed") && distanceAtTimeShare(circuitOfState(state), Math.min(share, 1 - EPS)) >= prepFrom;
+  const prep = prepFrom !== null && share !== null && (next === "push" || next === "timed") && lapDistanceOf(state, live, Math.min(share, 1 - EPS)) >= prepFrom;
   return { runPhase: prep ? "PUSH_PREP" : "OUT_LAP", garageExit: null, boxRequest };
 };
 
@@ -1559,8 +1602,9 @@ export const sessionWingsAt = (state, carId, tau = state.clock) => {
   const inPit = Boolean(record.in && record.pit && tau >= record.pit.entryAt);
   const share = inPit ? null : trackShareOf(record, tau);
   if (share === null) return WINGS_CLOSED;
+  const onTrace = traceShareOf(state, record, share);
   const aero = sessionAeroOf(circuitOfState(state), state.era);
-  return sessionWingsOf(aero, state.kind === "practice" ? "practice" : "quali", share, { inPit, wetness: state.wetness || 0 });
+  return sessionWingsOf(aero, state.kind === "practice" ? "practice" : "quali", onTrace, { inPit, wetness: state.wetness || 0 });
 };
 
 /** Where a car is at session time `tau`, for the view: state, current lap clock, sector times so far. */
@@ -1594,6 +1638,86 @@ export const carStatus = (state, carId, tau = state.clock) => {
     traffic: live && car.record === live ? car.traffic : null,
     record: live, elapsed, sectors, laps: done.length, timedLaps: timed.length, best: bestSoFar, lastLap: timed.length ? timed[timed.length - 1].flying : null,
   };
+};
+
+// ------------------------------------------------------------------ where the view draws a car (Q-SIM)
+
+const inLaneCache = new WeakMap();
+
+/** The in-lap's lane profile down to box share `box` (the same buildProfile inLaneSecOf times), cached per circuit. */
+const inLaneProfileOf = (state, box) => {
+  const circuit = circuitOfState(state);
+  if (!state.lane.hasLane || !circuit) return null;
+  if (!inLaneCache.has(circuit)) inLaneCache.set(circuit, new Map());
+  const memo = inLaneCache.get(circuit);
+  const key = `${state.lane.vLimit}|${state.baseLap}|${box}`;
+  if (!memo.has(key)) {
+    const geo = laneGeometry(circuit);
+    const stopAt = geo.slotFrom + (geo.slotTo - geo.slotFrom) * clamp(box, 0, 1);
+    memo.set(key, buildProfile(circuit, { vLimit: state.lane.vLimit, baseLap: state.baseLap, stopAt }));
+  }
+  return memo.get(key);
+};
+
+/**
+ * Q-SIM (QUALI-DRIVERS.md §2 Q-SIM a, c; RF-WKD-02, RF-SIM-12, RF-3D-03): where car `carId` is at session time `tau`,
+ * as the engine has it, for the view (components/sessionClock.js draws it). Read-only, no stream (RNF-05).
+ *   {where: "garage", laps, box, since}     in its garage (`since`: seconds since an in-lap stopped at the box, null
+ *                                            before the first run)
+ *   {where: "rollout", laps, box, u, s}     being rolled out of the garage to its box on the lane (u 0..1, s metres)
+ *   {where: "lane", laps, box, s, v}        on the pit lane `s` metres from its entry (circuit.pit.path, the engine's
+ *                                            laneS): on the garage-exit profile to the end of the lane, or on the in-lap
+ *                                            from pit entry to the box (`stopping`)
+ *   {where: "track", laps, d, v?}           on the track at lap distance share `d` (the garage exit's run along the
+ *                                            white line, then the lap's own shape: lapShape.js for a slow lap, the
+ *                                            trace for a timed one); `laps` laps done before this one
+ * A lap that has ended before the step that starts the next one has run (the view draws between steps) carries on
+ * from the line at the same pace instead of jumping to the garage.
+ */
+export const sessionPlaceAt = (state, carId, tau) => {
+  const car = carOf(state, carId);
+  if (!car) return null;
+  const history = car.history;
+  let index = -1;
+  for (let i = history.length - 1; i >= 0; i -= 1) {
+    if (history[i].start <= tau) {
+      index = i;
+      break;
+    }
+  }
+  if (index < 0) return { where: "garage", laps: 0, box: car.box, since: null };
+  const record = history[index];
+  const circuit = circuitOfState(state);
+  if (tau >= record.end) {
+    if (record.in || !circuit?.timeShare) return { where: "garage", laps: index + 1, box: car.box, since: tau - record.end };
+    // The next lap as it will start at the line (the step that starts it has not run yet): its kind's pace and shape.
+    const next = car.record === record && car.run ? nextLapKind(state, car, record) : null;
+    const factor = next === "out" ? B.laps.outLap : next === "cool" ? B.laps.coolLap : next === "in" ? B.laps.inLap : next === "burn" ? B.laps.burnLap : 1;
+    // A timed lap at the car's own qualifying pace (its lap time adds the tyres, fuel and scatter: a frame or two).
+    const pace = factor === 1 && Number.isFinite(car.base) && next !== "burn" ? car.base : state.baseLap * factor;
+    const geo = isSteadyKind(next) ? steadyShapeOf(circuit, shapeRatioOf(pace, state.baseLap), next === "out" || next === "cool") || circuit : circuit;
+    const d = distanceAtTimeShare(geo, Math.min(0.5, (tau - record.end) / Math.max(EPS, pace)));
+    return { where: "track", laps: index + 1, d };
+  }
+  const exit = record.garageExit;
+  if (exit && tau < exit.trackAt) {
+    const profile = exitProfileOf(state, exit.box);
+    const elapsed = tau - record.start;
+    if (!profile) return { where: "garage", laps: index, box: car.box, since: null };
+    if (elapsed < exit.rollOutSec) return { where: "rollout", laps: index, box: car.box, u: elapsed / Math.max(EPS, exit.rollOutSec), s: profile.s0 };
+    const queued = elapsed >= exit.rollOutSec + exit.laneSec;
+    const at = garageExitAt(profile, Math.min(profile.T, elapsed - exit.rollOutSec));
+    if (!at.onTrack) return { where: "lane", laps: index, box: car.box, s: at.s, v: queued ? 0 : at.v, leaving: true };
+    return { where: "track", laps: index, d: at.share, v: queued ? 0 : at.v, exitLine: true };
+  }
+  if (record.in && record.pit && tau >= record.pit.entryAt) {
+    const profile = inLaneProfileOf(state, car.box);
+    if (!profile) return { where: "garage", laps: index, box: car.box, since: null };
+    const at = sampleProfile(profile, Math.min(profile.tStop, tau - record.pit.entryAt));
+    return { where: "lane", laps: index, box: car.box, s: at.s, v: tau - record.pit.entryAt >= profile.tStop ? 0 : at.v, stopping: true };
+  }
+  const share = trackShareOf(record, tau);
+  return { where: "track", laps: index, d: lapDistanceOf(state, record, share ?? 0) };
 };
 
 /** Session-best sectors among laps finished by `tau` (purple), for the live deltas. */

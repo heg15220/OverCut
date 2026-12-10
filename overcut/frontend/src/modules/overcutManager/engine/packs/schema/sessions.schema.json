@@ -136,7 +136,19 @@
         "coolLap": { "type": "number", "minimum": 1 },
         "abortRest": { "type": "number", "minimum": 1 },
         "inLap": { "type": "number", "minimum": 1 },
-        "burnLap": { "type": "number", "minimum": 1 }
+        "burnLap": { "type": "number", "minimum": 1 },
+        "shape": {
+          "type": "object",
+          "required": ["status", "kinds", "cornerShare", "ratioStep"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "enum": ["pending", "measured", "source"] },
+            "kinds": { "type": "array", "items": { "enum": ["out", "cool", "in", "burn"] }, "uniqueItems": true },
+            "cornerShare": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "ratioStep": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.1 }
+          },
+          "additionalProperties": false
+        }
       }
     },
     "garage": {

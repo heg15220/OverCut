@@ -17,7 +17,12 @@ registerHooks({
       const fromEngine = context.parentURL && context.parentURL.includes(ENGINE);
       const relative = specifier.startsWith("./") || specifier.startsWith("../");
       if (!fromEngine || !relative || /\.[cm]?js$|\.json$/.test(specifier)) throw error;
-      return next(`${specifier}.js`, context);
+      try {
+        return next(`${specifier}.js`, context);
+      } catch (missing) {
+        // Una carpeta con index.js ("./history"), como la resuelve el bundler.
+        return next(`${specifier}/index.js`, context);
+      }
     }
   },
   load(url, context, next) {

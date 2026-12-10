@@ -439,8 +439,10 @@
       "review": {
         "pitPending": "HUD-PIT HP-4 capa 1 (07/12/2026): sin revisar, carril procedural. La malla de 1999 no tiene garajes ni calle de boxes reconocible junto a la recta.",
         "grid": {"status": "none", "note": "Revisado el 29/11: sin casillas en la textura; raya a cuadros en ~+76 m. Parrilla por defecto (race-sim.json grid)."},
+        "startNear": [-8.4, 16.0],
+        "finishLine": "Q-SIM (QUALI-DRIVERS.md §3, 10/12/2026): la meta estaba a la salida de Abbey (pared oeste, recta hacia Bridge): la recta de boxes de 1997-2009 es la de Woodcote a Copse (garajes antiguos). Movida a s = 1.900 m de la antigua (mitad de esa recta, a ~300 m de Copse); revisada en la vista cenital con las marcas de metros. La malla no tiene garajes: calle procedural junto a la recta.",
         "startReviewed": true,
-        "note": "Cumple el criterio 7.2. Meta en la recta Woodcote-Copse (detectada junto a boxes). Sin reflejar: ICP recortado contra el trazado actual 4,6 m frente a 35,8 m reflejado."
+        "note": "Cumple el criterio 7.2. Meta en la recta Woodcote-Copse (Q-SIM: antes no lo estaba; ver finishLine). Sin reflejar: ICP recortado contra el trazado actual 4,6 m frente a 35,8 m reflejado."
       }
     },
     {
@@ -772,9 +774,11 @@
       "method": "cycle-geo",
       "group": "material",
       "review": {
-        "pitPending": "HUD-PIT HP-4 capa 1 (07/12/2026): sin revisar. La meta de la spline está en la recta de atrás (la de la T14 a la horquilla T15), no en la recta principal, que es la de después de la horquilla, con el edificio de garajes al norte: la calle de boxes real (a lo largo de esa recta) no cruza la meta del motor y meshPitLane no la acepta. La automática que usa el motor va bajo la tribuna doble entre las dos rectas. Antes hay que mover la meta (review.startShiftM ≈ +760 m, revisando parrilla, sectores y zonas DRS de Malasia: cambia el golden y la validación 7.2); render en .cache/pitlane/real/sepang-1.review.png.",
+        "pitPending": "HUD-PIT HP-4 capa 1 (07/12/2026): sin revisar. Q-SIM (10/12/2026): la meta ya está en la recta principal (finishLine); la calle automática que vuelva a sacar extract_pitlane con la meta nueva hay que revisarla a mano (review.pit). Render en .cache/pitlane/real/sepang-1.review.png (de antes del cambio).",
         "grid": {"status": "none", "note": "Revisado el 29/11: sin casillas en la textura (solo una retícula de puntos en -110..-95 m que no es parrilla). Parrilla por defecto (race-sim.json grid)."},
         "approved": true,
+        "startNear": [-155.0, 32.4],
+        "finishLine": "Q-SIM (QUALI-DRIVERS.md §3, 10/12/2026): la meta estaba en la recta de atrás (de la T14 a la horquilla T15). Movida a la recta principal, la de después de la horquilla, frente al centro del edificio de garajes (s = 1.000 m de la antigua; el trazado real de bacinger/f1-circuits, ajustado a 5 m, empieza 1.078 m más allá de la antigua); revisada en la vista cenital con las marcas de metros.",
         "startReviewed": true,
         "note": "Revisado el 28/11 en sepang-1.track.png: SidewalkNZ (F1 2010), forma correcta (T1-T2, Langkawi, horquilla final entre las dos rectas), sentido horario. Cumple el criterio 7.2 (máx 0,15 m en el 98 %, líneas pintadas); 5.552 m (+0,2 %). Sin reflejar (ICP 4 m frente a 147 m). Meta a mitad de la recta principal, revisada. La calle de boxes detectada va bajo la tribuna entre las dos rectas (no junto a los garajes): longitud similar a la real, pendiente de revisar si importa al motor."
       }
@@ -1018,12 +1022,14 @@
       "method": "cycle",
       "group": "material",
       "review": {
-        "pit": {"side": "right", "startAtEdge": true, "endAtEdge": true, "snapM": 3.0, "keepEndsM": 14.0, "boxFromM": -53, "boxToM": 155, "lane": [[-272, null], [-212.0, -12.4], [-201.1, -12.6], [-191.7, -12.7], [-181.2, -12.9], [-171.4, -13.0], [-162.2, -13.0], [-151.5, -12.6], [-141.5, -12.1], [-131.6, -11.8], [-121.7, -11.7], [-111.9, -11.7], [-101.7, -11.8], [-91.6, -11.7], [-81.8, -11.4], [-72.4, -11.2], [-61.4, -10.8], [-52.6, -13.8], [-41.5, -14.2], [-32.3, -13.9], [-22.5, -13.1], [-11.4, -13.0], [-2.7, -13.3], [7.7, -13.3], [18.4, -13.1], [28.9, -12.8], [38.3, -12.9], [47.7, -12.7], [57.6, -12.8], [67.9, -12.8], [78.7, -12.4], [87.8, -12.3], [98.8, -12.6], [109.0, -14.2], [119.3, -16.3], [128.6, -17.2], [138.8, -17.1], [146.5, -17.0], [158.0, -15.2], [168.4, -12.2], [178.9, -12.1], [186.6, -12.3], [200.1, -11.0], [250, null]], "note": "HUD-PIT HP-4 capa 1 (07/12/2026), revisada a mano: puntos de control (s, d) sacados de la calle automática suavizada en el plano (sigma 12 m, cada 10 m) y ajustados al centro de la cinta (snapM); extremos en el borde de la pista del lado del pit (startAtEdge/endAtEdge) 50 m antes/después de donde la cinta se separa; revisada en .cache/pitlane/real/spa-francorchamps-2.review.png (vista cenital con carril, entrada, salida, boxes y rejilla (s, d)). Entrada tras la Bus Stop; boxes delante del edificio; salida al borde antes de La Source."},
+        "pitProcedural": true,
+        "pitDescent": "Q-SIM (QUALI-DRIVERS.md §3, 10/12/2026): la calle revisada el 07/12/2026 (review.pit, en el historial de git) iba por la bajada de La Source a Eau Rouge: es la calle de resistencia (y la de F1 hasta 1980), no la de 1983-2002, que estaba en la recta de la Bus Stop a La Source con la meta (movida a ella en 1981, Wikipedia «Circuit de Spa-Francorchamps»). Sus puntos de control eran metros desde la meta antigua: no valen con la nueva. Calle procedural hasta revisar la de esa recta.",
         "grid": {"status": "none", "note": "Revisado el 29/11: sin casillas en la textura. Parrilla por defecto (race-sim.json grid)."},
         "approved": true,
-        "startNear": [-214.8, 179.7],
+        "startNear": [94.5, -7.1],
+        "finishLine": "Q-SIM (QUALI-DRIVERS.md §3, 10/12/2026): la meta estaba en la bajada de La Source a Eau Rouge (donde estuvo hasta 1980). De 1981 a 2006 estaba en la recta de la Bus Stop a La Source: movida a su mitad (s = 6.270 m de la antigua, 160 m antes del vértice de La Source); revisada en la vista cenital con las marcas de metros.",
         "startReviewed": true,
-        "note": "Revisado el 28/11 en spa-francorchamps-2.track.png: trazado de 1998 (layout 1983-2002 de f1db) correcto (Bus Stop antigua, La Source, Eau Rouge, Kemmel, Les Combes, Rivage, Pouhon, Stavelot, Blanchimont), sentido horario. Cumple el criterio 7.2 (máx 0,50 m en el 87 %); 6.834 m (-2,4 %). Meta movida de Blanchimont (calle de boxes mal detectada) a la bajada de La Source junto a los garajes, donde estaba la parrilla hasta 2002. Con la meta revisada, extract_pitlane encuentra la calle junto a los garajes (confianza alta)."
+        "note": "Revisado el 28/11 en spa-francorchamps-2.track.png: trazado de 1998 (layout 1983-2002 de f1db) correcto (Bus Stop antigua, La Source, Eau Rouge, Kemmel, Les Combes, Rivage, Pouhon, Stavelot, Blanchimont), sentido horario. Cumple el criterio 7.2 (máx 0,50 m en el 87 %); 6.834 m (-2,4 %). Meta movida de Blanchimont (calle de boxes mal detectada) a la bajada de La Source junto a los garajes (Q-SIM 10/12/2026: esa no era la de 1983-2002; ver finishLine). Con la meta revisada, extract_pitlane encuentra la calle junto a los garajes (confianza alta)."
       }
     },
     {
