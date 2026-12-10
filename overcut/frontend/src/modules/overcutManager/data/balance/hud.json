@@ -513,6 +513,24 @@
       "variants": 2
     }
   },
+  "quali": {
+    "$comment": "Q-HUD (docs/manager/QUALI-DRIVERS.md §2, DESIGN.md §6.6; RF-WKD-03, RF-WKD-07, RF-3D-04, RNF-07, RNF-08, RNF-09): HUD propio de las sesiones (clasificación, shootout, vuelta única, sesiones antiguas y, en su variante sin corte, libres), distinto del de carrera (components/qualiModel.js, QualiHud.js). kinds: tipos de sesión que lo usan (los demás, el muro de siempre). tower: ancho, cabecera y alto de fila de la torre por mejor vuelta; plegada enseña las foldTop primeras y, con corte, desde foldAbove puestos por encima de la línea hasta el final de la zona de eliminación (más las tuyas y la que sigues). clock: tensión de la zona de eliminación en los últimos tensionSec segundos de los segmentos de tensionIn (un cambio de estado, sin bucle). sectors.holdSec: segundos de sesión que la torre y el rótulo enseñan los tres sectores de la vuelta recién hecha. plate: rótulo central de la vuelta del coche que sigues (reloj, sectores, delta a su mejor y a la pole, puesto proyectado; resultado en la línea durante resultHoldSec). banners: pole provisional (más rápido en libres), mejora a Pn, vuelta anulada y eliminados, uno a la vez por priority durante holdSec segundos de sesión y al menos minShowMs reales. Decisiones de presentación de OverCut sin fuente que medir; de la retransmisión y de F1 Manager 24 solo la idea de la línea de corte y de los colores de sector, ningún valor, texto ni asset.",
+    "status": "behaviour",
+    "enabled": true,
+    "kinds": ["qualifying", "shootout", "practice"],
+    "tower": { "widthPx": 296, "headPx": 72, "rowPx": 26, "foldTop": 3, "foldAbove": 2 },
+    "clock": { "tensionSec": 120, "tensionIn": ["knockout", "shootout", "final"] },
+    "sectors": { "holdSec": 8 },
+    "plate": { "widthPx": 720, "heightPx": 88, "resultHoldSec": 8 },
+    "banners": {
+      "enabled": true,
+      "kinds": ["knockedOut", "pole", "fastest", "deleted", "improve"],
+      "priority": { "knockedOut": 90, "pole": 80, "fastest": 70, "deleted": 60, "improve": 50 },
+      "holdSec": 8,
+      "minShowMs": 2600,
+      "layout": { "widthPx": 480, "heightPx": 66 }
+    }
+  },
   "$transitionSec": "WKD-1 (session-options-transition, §2.12.2: hud.json transitionSec): segundos de la transición con el logotipo de OverCut entre pantallas del fin de semana; saltable y sin animación con prefers-reduced-motion. pending: null = la fija WKD-1; mientras, sin transición (hoy).",
   "transitionSec": null
 }

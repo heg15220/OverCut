@@ -1,0 +1,749 @@
+/*
+ * Q-HUD (DESIGN.md §6.6, QUALI-DRIVERS.md §2; RF-WKD-03, RF-WKD-07, RF-3D-04, RNF-02, RNF-09): the qualifying HUD.
+ * The plate anatomy of HUD-R2 (ink, a tile that means something, bone words, Chivo Mono figures, the logo's 45° cut
+ * toward the picture) in qualifying's own language: the clock and the cut.
+ *
+ *   The clock    the tower's head: the segment on a bone tile, the time left in big figures; the tile turns red with
+ *                the drop zone in the last minutes, and into the chequered flag when the clock has run out.
+ *   The cut      a bone line across the tower with its tab cut at 45° (the logo's diagonal, literally the cut), the
+ *                time that goes through on it; red in the last minutes. Cars under it carry a red position slot.
+ *   The lights   three sector lights per car on a flying lap: purple session best, green personal best, yellow slower.
+ *
+ * Motion: one easing (--mn-ease), the three durations; rows slide on transform (FLIP, Broadcast.useSlidingRows), the
+ * clock's state change and the plates come in once (transform and opacity only); nothing loops; with
+ * prefers-reduced-motion nothing moves.
+ */
+
+.lv {
+  --qh-row: 26px;
+  --qh-head: 72px;
+  --qh-red-soft: rgba(239, 91, 82, 0.18);
+}
+
+/* ---------------------------------------------------------------- the tower */
+
+.lv .qh-tower {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  font-family: var(--mn-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--mn-text);
+  background: var(--r2-ink, var(--mn-surface-0));
+}
+
+/* The clock: the segment tile and the time. */
+.qh-clock {
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: var(--qh-head) minmax(0, 1fr);
+  align-items: stretch;
+  height: var(--qh-head);
+  overflow: hidden;
+  border-bottom: 1px solid var(--r2-line, var(--mn-hairline));
+}
+
+.qh-clock__seg {
+  display: grid;
+  place-items: center;
+  background: var(--mn-text);
+  color: var(--mn-text-inverse);
+  font-size: var(--mn-fs-28);
+  font-weight: 600;
+  font-stretch: 125%;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  transition: background-color var(--mn-dur-3) var(--mn-ease);
+}
+
+.qh-clock__words {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 var(--mn-s-4) 0 var(--mn-s-3);
+}
+
+.qh-clock__time {
+  font-family: var(--mn-mono);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--mn-text);
+  transition: color var(--mn-dur-3) var(--mn-ease);
+}
+
+.qh-clock__words small {
+  overflow: hidden;
+  font-size: var(--mn-fs-12);
+  color: var(--mn-text-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The drop zone: the tile and the figures turn red once, behind a wipe with the cut on its edge. */
+.qh-tower[data-tension] .qh-clock__seg {
+  background: var(--mn-neg);
+}
+
+.qh-tower[data-tension] .qh-clock__time {
+  color: var(--mn-neg);
+}
+
+.qh-tower[data-tension] .qh-clock::after,
+.qh-tower[data-clock="chequered"] .qh-clock::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mn-neg);
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%);
+  transform: translateX(101%);
+  animation: qh-wipe var(--mn-dur-3) var(--mn-ease) both;
+  pointer-events: none;
+}
+
+/* The chequered flag: the tile is the flag (the words say it, RNF-09). */
+.qh-tower[data-clock="chequered"] .qh-clock::after {
+  background: var(--mn-text);
+}
+
+.qh-tower[data-clock="chequered"] .qh-clock__seg {
+  background-color: var(--mn-text);
+  background-image: conic-gradient(var(--mn-text-inverse) 0 25%, transparent 0 50%, var(--mn-text-inverse) 0 75%, transparent 0);
+  background-size: 16px 16px;
+  color: transparent;
+}
+
+.qh-tower[data-clock="chequered"] .qh-clock__seg svg {
+  display: none;
+}
+
+.qh-tower[data-clock="over"] .qh-clock__time {
+  font-family: var(--mn-font);
+  font-size: var(--mn-fs-20);
+  font-weight: 600;
+  font-stretch: 112%;
+}
+
+/* A yellow, with its sector (the words always). */
+.qh-flag {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--mn-s-2);
+  height: 28px;
+  margin: 0;
+  padding: 0 var(--mn-s-3);
+  background: var(--mn-flag-yellow);
+  color: var(--mn-text-inverse);
+  font-size: var(--mn-fs-12);
+  font-weight: 600;
+}
+
+/* The rows. */
+.qh-rows {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.qh-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 3px 48px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--mn-s-2);
+  height: var(--qh-row);
+  padding-right: var(--mn-s-3);
+  cursor: pointer;
+  font-size: var(--mn-fs-13);
+  transition: transform var(--mn-dur-3) var(--mn-ease), background-color var(--mn-dur-1) var(--mn-ease);
+}
+
+.qh-row:hover,
+.qh-row[data-focus] {
+  background: var(--r2-slot, var(--mn-surface-2));
+}
+
+.qh-row:focus-visible {
+  outline: 2px solid var(--mn-accent);
+  outline-offset: -2px;
+}
+
+.qh-row[data-sliding="up"] {
+  z-index: 1;
+}
+
+.qh-row__pos {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: var(--r2-slot, var(--mn-surface-2));
+  font-size: var(--mn-fs-13);
+  font-weight: 600;
+  font-stretch: 125%;
+  color: var(--mn-text);
+  transition: background-color var(--mn-dur-3) var(--mn-ease), color var(--mn-dur-3) var(--mn-ease);
+}
+
+.qh-row[data-user] .qh-row__pos {
+  background: var(--mn-accent);
+  color: var(--mn-accent-ink, var(--mn-text-inverse));
+}
+
+.qh-row[data-zone="drop"] .qh-row__pos {
+  background: var(--qh-red-soft);
+  color: var(--mn-neg);
+}
+
+.qh-tower[data-tension] .qh-row[data-zone="drop"] .qh-row__pos,
+.qh-row[data-zone="drop"][data-user] .qh-row__pos {
+  background: var(--mn-neg);
+  color: var(--mn-text-inverse);
+}
+
+.qh-row__stripe {
+  width: 3px;
+  height: 60%;
+  background: var(--stripe);
+}
+
+.qh-row__code {
+  font-weight: 600;
+  font-stretch: 125%;
+  letter-spacing: 0;
+}
+
+.qh-row__state {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.qh-row__word {
+  overflow: hidden;
+  font-size: var(--mn-fs-12);
+  color: var(--mn-text-3);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.qh-row[data-state="exit"] .qh-row__word,
+.qh-row[data-state="out"] .qh-row__word,
+.qh-row[data-state="prep"] .qh-row__word {
+  color: var(--mn-text-2);
+}
+
+.qh-row[data-state="aborted"] .qh-row__word {
+  color: var(--mn-warn);
+}
+
+.qh-row__value {
+  min-width: 64px;
+  font-family: var(--mn-mono);
+  font-size: var(--mn-fs-12);
+  text-align: right;
+  color: var(--mn-text);
+}
+
+.qh-row__value.is-none {
+  color: var(--mn-text-3);
+}
+
+.qh-row[data-zone="out"] .qh-row__code,
+.qh-row[data-zone="out"] .qh-row__value,
+.qh-row[data-knocked] .qh-row__pos {
+  color: var(--mn-text-3);
+}
+
+.qh-row[data-knocked] .qh-row__pos {
+  background: none;
+}
+
+.lv .qh-tower.is-collapsed .qh-row.is-far {
+  display: none;
+}
+
+/* The cut: a bone line across the tower, its tab cut at 45° with the time that goes through. */
+.qh-cut {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 20px;
+  padding-right: var(--mn-s-3);
+  font-size: var(--mn-fs-11);
+}
+
+.qh-cut::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--qh-cut, var(--mn-text));
+}
+
+.qh-cut > span,
+.qh-cut > b {
+  position: relative;
+  height: 16px;
+  line-height: 16px;
+  background: var(--qh-cut, var(--mn-text));
+  color: var(--mn-text-inverse);
+}
+
+.qh-cut > span {
+  padding: 0 var(--mn-s-1) 0 var(--mn-s-4);
+  font-weight: 600;
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.qh-cut > b {
+  padding-right: var(--mn-s-2);
+  font-family: var(--mn-mono);
+  font-weight: 500;
+}
+
+.qh-tower[data-tension] {
+  --qh-cut: var(--mn-neg);
+}
+
+.qh-out-divider {
+  height: 20px;
+  padding: 0 var(--mn-s-3);
+  border-top: 1px dashed var(--mn-hairline-strong);
+  font-size: var(--mn-fs-11);
+  line-height: 20px;
+  color: var(--mn-text-3);
+}
+
+.qh-more {
+  flex: 0 0 auto;
+  padding: var(--mn-s-1) var(--mn-s-3) var(--mn-s-2);
+  font-size: var(--mn-fs-12);
+}
+
+/* Over the picture: the tower takes its zone's width and row height (hudLayout with hud.json quali.tower). */
+.lv.is-zoned > .qh-tower .qh-rows {
+  overflow-y: auto;
+}
+
+/* ---------------------------------------------------------------- the sector lights */
+
+.qh-lights {
+  display: inline-grid;
+  grid-auto-flow: column;
+  gap: 3px;
+}
+
+.qh-lights__cell {
+  width: 14px;
+  height: 6px;
+  background: var(--r2-slot-2, var(--mn-surface-3));
+  transition: background-color var(--mn-dur-2) var(--mn-ease);
+}
+
+.qh-lights__cell[data-tone="best"] {
+  background: var(--mn-best);
+}
+
+.qh-lights__cell[data-tone="pb"] {
+  background: var(--mn-pos);
+}
+
+.qh-lights__cell[data-tone="slow"] {
+  background: var(--mn-flag-yellow);
+}
+
+.qh-lights.has-times {
+  gap: 2px;
+}
+
+.qh-lights.has-times .qh-lights__cell {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 24px;
+  font-family: var(--mn-mono);
+  font-size: var(--mn-fs-12);
+  color: var(--mn-text-3);
+}
+
+.qh-lights.has-times .qh-lights__cell[data-tone] {
+  color: var(--mn-text-inverse);
+}
+
+/* ---------------------------------------------------------------- the plate of the car you follow */
+
+.qh-plate {
+  --tone: var(--mn-text);
+  display: grid;
+  grid-template-columns: 64px 3px minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  column-gap: var(--mn-s-3);
+  width: 100%;
+  height: 100%;
+  padding-right: var(--mn-s-5);
+  background: var(--r2-ink, var(--mn-surface-0));
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  font-family: var(--mn-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--mn-text);
+  pointer-events: none;
+  animation: qh-in var(--mn-dur-3) var(--mn-ease) both;
+}
+
+.qh-plate[data-tone="best"] {
+  --tone: var(--mn-best);
+}
+
+.qh-plate[data-tone="pos"] {
+  --tone: var(--mn-pos);
+}
+
+.qh-plate[data-tone="warn"] {
+  --tone: var(--mn-warn);
+}
+
+.qh-plate[data-tone="slow"] {
+  --tone: var(--mn-flag-yellow);
+}
+
+.qh-plate__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  overflow: hidden;
+  background: var(--tone);
+  color: var(--mn-text-inverse);
+}
+
+.qh-plate[data-tone="live"] .qh-plate__tile {
+  background: var(--r2-slot-2, var(--mn-surface-3));
+  color: var(--mn-text);
+}
+
+.qh-plate__tile small {
+  font-size: var(--mn-fs-11);
+  font-weight: 600;
+}
+
+.qh-plate__tile b {
+  font-size: var(--mn-fs-28);
+  font-weight: 600;
+  font-stretch: 125%;
+  line-height: 1;
+  animation: qh-tile var(--mn-dur-3) var(--mn-ease) both;
+}
+
+.qh-plate__rail {
+  width: 3px;
+  height: 56%;
+  background: var(--rail);
+}
+
+.qh-plate__who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.qh-plate__who b {
+  overflow: hidden;
+  font-size: var(--mn-fs-16);
+  font-weight: 600;
+  font-stretch: 112%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.qh-plate__who small,
+.qh-plate__clock small,
+.qh-plate__deltas small {
+  overflow: hidden;
+  font-size: var(--mn-fs-12);
+  color: var(--mn-text-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.qh-plate__clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.qh-plate__clock b {
+  font-family: var(--mn-mono);
+  font-size: var(--mn-fs-28);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.qh-plate[data-mode="result"] .qh-plate__clock b {
+  color: var(--tone);
+}
+
+.qh-plate__deltas {
+  display: grid;
+  gap: 4px;
+}
+
+.qh-plate__deltas > span {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--mn-s-2);
+}
+
+.qh-plate__deltas b {
+  font-family: var(--mn-mono);
+  font-size: var(--mn-fs-14);
+  font-weight: 600;
+}
+
+.qh-plate__deltas [data-tone="pos"] b {
+  color: var(--mn-pos);
+}
+
+.qh-plate__deltas [data-tone="neg"] b {
+  color: var(--mn-neg);
+}
+
+.qh-plate__words,
+.qh-plate__who,
+.qh-plate__clock,
+.qh-plate__deltas {
+  animation: qh-rise var(--mn-dur-3) var(--mn-ease) 60ms both;
+}
+
+/* ---------------------------------------------------------------- the banners */
+
+/* The end-of-segment card steps down under the banner while it is up. */
+.lv.is-zoned[data-qbanner] .lv-stage .lv-overlay {
+  top: calc(var(--z-flag-y) + var(--z-flag-h) + var(--z-gap));
+}
+
+.lv.is-zoned > .bc-zone[data-zone="qflag"] {
+  left: var(--z-flag-x);
+  top: var(--z-flag-y);
+  width: var(--z-flag-w);
+  height: var(--z-flag-h);
+}
+
+.qh-banner {
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr);
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--r2-ink, var(--mn-surface-0));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+  font-family: var(--mn-font);
+  color: var(--mn-text);
+  animation: qh-in var(--mn-dur-3) var(--mn-ease) both;
+}
+
+.qh-banner[data-tone="best"] {
+  --tone: var(--mn-best);
+}
+
+.qh-banner[data-tone="pos"] {
+  --tone: var(--mn-pos);
+}
+
+.qh-banner[data-tone="warn"] {
+  --tone: var(--mn-warn);
+}
+
+.qh-banner[data-tone="neg"] {
+  --tone: var(--mn-neg);
+}
+
+.qh-banner__tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: var(--tone, var(--mn-text));
+  color: var(--mn-text-inverse);
+  animation: qh-tile var(--mn-dur-3) var(--mn-ease) both;
+}
+
+.qh-banner__tile b {
+  font-size: var(--mn-fs-20);
+  font-weight: 600;
+  font-stretch: 125%;
+}
+
+.qh-banner__words {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 var(--mn-s-6) 0 var(--mn-s-4);
+  animation: qh-rise var(--mn-dur-3) var(--mn-ease) 60ms both;
+}
+
+.qh-banner__words b {
+  overflow: hidden;
+  font-size: var(--mn-fs-16);
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.qh-banner__words small {
+  overflow: hidden;
+  font-size: var(--mn-fs-12);
+  color: var(--mn-text-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------------------------------------------------------------- your run cards, in the same language */
+
+.lv-card.qh-card .lv-card__pos {
+  font-stretch: 125%;
+}
+
+.lv-card.qh-card .lv-flagword[data-state] {
+  border: 0;
+  border-radius: 0;
+  background: var(--r2-slot, var(--mn-surface-2));
+  color: var(--mn-text-2);
+}
+
+.lv-card.qh-card .lv-flagword[data-state="flying"] {
+  background: var(--mn-text);
+  color: var(--mn-text-inverse);
+}
+
+.lv-card.qh-card .lv-flagword[data-state="aborted"] {
+  color: var(--mn-warn);
+}
+
+.lv-card.qh-card .lv-flagword.is-danger {
+  background: var(--mn-neg);
+  color: var(--mn-text-inverse);
+}
+
+.lv-card.qh-card .qh-lights {
+  margin: var(--mn-s-1) 0;
+}
+
+.qh-sets {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mn-s-3);
+}
+
+.qh-sets__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mn-s-1);
+  font-family: var(--mn-mono);
+  font-size: var(--mn-fs-12);
+  color: var(--mn-text);
+}
+
+.qh-sets__item small {
+  font-size: var(--mn-fs-11);
+  color: var(--mn-text-3);
+}
+
+.qh-sets__item.is-empty b {
+  color: var(--mn-text-3);
+}
+
+.lv-card.qh-card .qh-card__sets {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mn-s-3);
+  font-size: var(--mn-fs-12);
+  color: var(--mn-text-3);
+}
+
+/* ---------------------------------------------------------------- motion: transform and opacity only, once */
+
+@keyframes qh-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes qh-tile {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes qh-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes qh-wipe {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(101%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qh-plate,
+  .qh-plate__tile b,
+  .qh-plate__who,
+  .qh-plate__clock,
+  .qh-plate__deltas,
+  .qh-banner,
+  .qh-banner__tile,
+  .qh-banner__words {
+    animation: none;
+  }
+  .qh-row,
+  .qh-row__pos,
+  .qh-clock__seg,
+  .qh-clock__time,
+  .qh-lights__cell {
+    transition: none;
+  }
+  .qh-tower[data-tension] .qh-clock::after,
+  .qh-tower[data-clock="chequered"] .qh-clock::after {
+    display: none;
+  }
+}
