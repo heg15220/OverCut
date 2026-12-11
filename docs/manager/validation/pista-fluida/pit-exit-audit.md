@@ -486,6 +486,13 @@ un punto libre, en fases de pista sobre las anchuras del motor y los mismos obst
 al muro del óvalo, 98 → 105 m; Silverstone 1997-2009, línea blanca y vuelta a la trazada, 51 → 55 m; Valencia −1).
 Ningún obstáculo nuevo; la calle del motor no cambia (614 cruces de lane-raw antes y después).
 
+### 6.2 Tras PF-2 r3 (wp/pf-sessions, 12/12/2026)
+
+PF-2 r3 funde en los primeros `live-view.json session.exitBlendM` (60 m) de la línea blanca de salida de sesión el hueco
+entre el final de la calle dibujada y la pista (5,6 m en Melbourne): huella regenerada. Corredor 0 en los 123. Malla:
+cruces iguales en los cinco caminos (salida de sesión 1.023, salida de carrera 1.003, entradas 701, calle del motor
+614); roces de la salida de sesión 1.250 → 1.253 (Marina Bay 4 → 7, el fundido pasa más cerca del muro del pit).
+
 ## 7. Abierto
 
 - Calles del motor que cruzan muros (columna «calle del motor contra la malla»): revisión a mano con `review.pit` y

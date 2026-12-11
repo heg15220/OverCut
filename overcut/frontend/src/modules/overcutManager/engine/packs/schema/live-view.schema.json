@@ -302,14 +302,26 @@
     "session": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["$comment", "status", "garageOffsetM", "garageBayM", "exitMergeM"],
+      "required": ["$comment", "status", "garageOffsetM", "garageBayM", "exitMergeM", "drive"],
       "properties": {
         "$comment": { "type": "string" },
         "status": { "$ref": "#/definitions/status" },
         "garageOffsetM": { "type": "number", "minimum": 0, "maximum": 40 },
         "garageBayM": { "type": "number", "minimum": 0, "maximum": 20 },
         "$exitMergeM": { "type": "string" },
-        "exitMergeM": { "type": "number", "minimum": 1, "maximum": 1000 }
+        "exitMergeM": { "type": "number", "minimum": 1, "maximum": 1000 },
+        "$exitBlendM": { "type": "string" },
+        "exitBlendM": { "type": "number", "exclusiveMinimum": 0, "maximum": 500 },
+        "$drive": { "type": "string" },
+        "drive": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["speedSec", "accelSec"],
+          "properties": {
+            "speedSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "accelSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 }
+          }
+        }
       }
     },
     "garage": {

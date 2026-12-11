@@ -174,9 +174,14 @@ const run = async () => {
           continue;
         }
         if (step.eval) {
-          // A read of the page's state (development hooks such as window.__ocTyreDebug), printed as JSON.
+          // A read of the page's state (development hooks such as window.__ocTyreDebug), printed as JSON; with `save`
+          // (a path relative to --out) written to that file instead (PISTA-FLUIDA PF-2 r3: window.__ocDrawAll).
           const value = await page.evaluate(step.eval).catch((error) => `eval failed: ${error.message}`);
-          console.log("eval", JSON.stringify(value));
+          if (step.save) {
+            const file = path.join(OUT, `${PREFIX}${step.save}`);
+            fs.writeFileSync(file, JSON.stringify(value));
+            console.log("saved", path.relative(ROOT, file), typeof value === "string" ? value.slice(0, 120) : "");
+          } else console.log("eval", JSON.stringify(value));
           continue;
         }
         if (step.key) {
