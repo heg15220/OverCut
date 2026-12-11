@@ -103,8 +103,10 @@ export const impedingPenaltyOf = (year) => TRAFFIC.impeding.penalty.eras.find((r
 
 /**
  * A meeting with a slow car ahead (RF-WKD-02): four draws from the timed car's traffic stream, always all
- * four and in this order, so the same seed gives the same meetings (RF-SIM-15, RNF-05). Returns null when
- * the slow car is out of the way, else {lossSec, outcome: "lift"|"abandon", noted}.
+ * four and in this order, so the same seed gives the same meetings (RF-SIM-15, RNF-05). Returns
+ * {inWay, lossSec, outcome: "lift"|"abandon", noted}: `inWay` whether the slow driver misjudges it (PF-2: he moves late,
+ * trafficGps.js); the rest is what the meeting costs if the timed car is held up, by that or because the slow car had
+ * nowhere to go.
  */
 export const drawImpeding = (state, stream) => {
   const I = TRAFFIC.impeding;
@@ -113,16 +115,15 @@ export const drawImpeding = (state, stream) => {
   const pick = stream.range(0, 1);
   const giveUp = stream.range(0, 1);
   const note = stream.range(0, 1);
-  if (inWay >= I.chance[kind]) return null;
   const lossSec = I.lossSec.p25 + pick * (I.lossSec.p75 - I.lossSec.p25);
-  return { lossSec: round3(lossSec), outcome: giveUp < I.abandonShare ? "abandon" : "lift", noted: note < I.noteShare[kind] };
+  return { inWay: inWay < I.chance[kind], lossSec: round3(lossSec), outcome: giveUp < I.abandonShare ? "abandon" : "lift", noted: note < I.noteShare[kind] };
 };
 
 /**
  * One step of traffic (RF-SIM-01): for every car on a timed lap in `cars` ({car, index, tau, lapSec, timed,
  * slow, met}), what the car ahead does to it over the step [now, now + dt]. Returns actions in car order:
  *   {kind: "air", entry, deltaSec, aheadId, gapSec, effect: "tow"|"dirty"}
- *   {kind: "impeding", entry, slowId, gapSec, gapM, ...drawImpeding}
+ *   (PF-2: no "impeding" action any more: a slow car ahead is the traffic GPS's, session.js applyGps)
  *   {kind: "follow", entry, aheadId, gapSec}  (a slow car already met, out of the way: nothing to apply)
  */
 export const trafficStep = (state, ctx, cars, dt) => {
@@ -132,14 +133,10 @@ export const trafficStep = (state, ctx, cars, dt) => {
     if (!entry.timed) return;
     const near = aheadOf(ctx, cars, entry);
     if (!near) return;
-    const { ahead, gapSec, gapM } = near;
+    const { ahead, gapSec } = near;
+    // PF-2: a slow car ahead is the traffic GPS's (session.js applyGps): it gives way, or the meeting is an impeding.
     if (ahead.slow) {
-      if (gapSec >= TRAFFIC.impeding.windowSec || entry.met.includes(ahead.car.id)) {
-        out.push({ kind: "follow", entry, aheadId: ahead.car.id, gapSec: round3(gapSec) });
-        return;
-      }
-      const meeting = drawImpeding(state, entry.car.trafficStream);
-      out.push({ kind: "impeding", entry, slowId: ahead.car.id, gapSec: round3(gapSec), gapM: Math.round(gapM), meeting });
+      out.push({ kind: "follow", entry, aheadId: ahead.car.id, gapSec: round3(gapSec) });
       return;
     }
     const deltaSec = airDeltaSec(ctx, { tau: entry.tau, lapSec: entry.lapSec, gapSec, dt });

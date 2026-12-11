@@ -107,5 +107,10 @@ export const sessionCarAt = (state, car, tau, circuit) => {
     return { ...pose, progress: laps + laneProgressOf(circuit, place.s, !place.stopping), laps, inPit: true, stopped: place.v === 0 && Boolean(place.stopping), v: place.v };
   }
   const d = frac(place.d);
-  return { ...poseAt(circuit, d), progress: laps + d, laps, ...(Number.isFinite(place.v) ? { v: place.v } : {}) };
+  // PISTA-FLUIDA PF-2: the engine's own sideways move off the racing line (the traffic GPS, engine/sessionSim/
+  // trafficGps.js), as the race's liveCarAt hands its `lateral`: already in x/y, and three/racingLine.js onRacingLine
+  // keeps line + lateral on the asphalt. A pose with `lateral` is never pulled out of a wake by the view (viewOverlap.js
+  // wakePullOuts is for the quick replay, whose cars have none).
+  const lat = Number.isFinite(place.lat) ? place.lat : 0;
+  return { ...shift(poseAt(circuit, d), lat), progress: laps + d, laps, lateral: lat, ...(Number.isFinite(place.v) ? { v: place.v } : {}) };
 };

@@ -1,0 +1,30 @@
+2024 R0 Bahrain Grand Prix (bahrain-1), charles-leclerc, L=5377 m, pit mesh entry 0.909 exit 0.065
+  OUT_LAP      4133 m  swings/km 4.6  brakings/km 2.90  steady 53 %  |a| 3.41  jumps 0  vmax 190 km/h  v/vRef 0.716
+  PUSH_PREP    836 m  swings/km 6.0  brakings/km 1.20  steady 7 %  |a| 5.45  jumps 0  vmax 322 km/h  v/vRef 0.980
+  PUSH         5338 m  swings/km 4.7  brakings/km 2.25  steady 7 %  |a| 9.15  jumps 0  vmax 328 km/h  v/vRef 1.008
+  IN_LAP       4358 m  swings/km 4.8  brakings/km 2.52  steady 51 %  |a| 4.10  jumps 0  vmax 313 km/h  v/vRef 0.790
+  LINE         push from d=0.844  prep v/vRef 0.980  push v/vRef 1.005  line step 0.15 m/s  kick 2.1 m/s² (engine: 0.15 m/s, 2.1 m/s²)
+2013 R5 Monaco Grand Prix (monaco-6), felipe-massa, L=3281 m, pit mesh entry 0.895 exit 0.064
+  OUT_LAP      2279 m  swings/km 14.5  brakings/km 8.77  steady 41 %  |a| 3.66  jumps 0  vmax 165 km/h  v/vRef 0.708
+  PUSH_PREP    349 m  swings/km 5.7  brakings/km 5.73  steady 2 %  |a| 7.22  jumps 0  vmax 274 km/h  v/vRef 0.954
+  PUSH         3273 m  swings/km 12.2  brakings/km 8.55  steady 4 %  |a| 9.50  jumps 0  vmax 283 km/h  v/vRef 0.963
+  IN_LAP       3104 m  swings/km 14.2  brakings/km 8.05  steady 24 %  |a| 5.94  jumps 2  vmax 1341 km/h  v/vRef 0.713
+  LINE         push from d=0.894  prep v/vRef 0.954  push v/vRef 0.957  line step 2.78 m/s  kick 31.9 m/s² (engine: 0.10 m/s, 3.4 m/s²)
+2008 R13 Italian Grand Prix (monza-7), felipe-massa, L=5799 m, pit mesh entry 0.903 exit 0.028
+  OUT_LAP      4621 m  swings/km 4.3  brakings/km 3.03  steady 52 %  |a| 3.71  jumps 0  vmax 267 km/h  v/vRef 0.713
+  PUSH_PREP    681 m  swings/km 0.0  brakings/km 0.00  steady 17 %  |a| 2.43  jumps 0  vmax 340 km/h  v/vRef 0.992
+  PUSH         5765 m  swings/km 3.3  brakings/km 2.43  steady 19 %  |a| 7.20  jumps 0  vmax 346 km/h  v/vRef 0.998
+  IN_LAP       5527 m  swings/km 9.8  brakings/km 6.15  steady 47 %  |a| 4.49  jumps 13  vmax 1120 km/h  v/vRef 0.740
+  LINE         push from d=0.883  prep v/vRef 0.992  push v/vRef 0.992  line step 0.14 m/s  kick 1.7 m/s² (engine: 0.10 m/s, 1.5 m/s²)
+1995 R0 Brazilian Grand Prix (interlagos-2), gerhard-berger, L=4314 m, pit mesh entry 0.935 exit 0.152
+  OUT_LAP      2425 m  swings/km 6.2  brakings/km 4.12  steady 34 %  |a| 4.07  jumps 1  vmax 293 km/h  v/vRef 0.738
+  PUSH_PREP    783 m  swings/km 6.4  brakings/km 2.55  steady 57 %  |a| 1.07  jumps 0  vmax 338 km/h  v/vRef 0.974
+  PUSH         4286 m  swings/km 5.6  brakings/km 2.80  steady 14 %  |a| 7.00  jumps 0  vmax 338 km/h  v/vRef 0.977
+  IN_LAP       4209 m  swings/km 8.1  brakings/km 9.74  steady 39 %  |a| 4.90  jumps 2  vmax 1526 km/h  v/vRef 0.723
+  LINE         push from d=0.818  prep v/vRef 0.974  push v/vRef 0.973  line step 0.88 m/s  kick 44.3 m/s² (engine: 0.86 m/s, 44.2 m/s²)
+2024 R4 Chinese Grand Prix (shanghai-1), charles-leclerc, L=5419 m, pit mesh entry 0.933 exit 0.064
+  OUT_LAP      4562 m  swings/km 5.0  brakings/km 3.51  steady 47 %  |a| 3.40  jumps 0  vmax 202 km/h  v/vRef 0.731
+  PUSH_PREP    451 m  swings/km 2.2  brakings/km 2.22  steady 5 %  |a| 8.06  jumps 0  vmax 299 km/h  v/vRef 0.981
+  PUSH         5418 m  swings/km 5.5  brakings/km 3.14  steady 16 %  |a| 7.80  jumps 0  vmax 328 km/h  v/vRef 1.003
+  IN_LAP       3820 m  swings/km 5.5  brakings/km 3.93  steady 42 %  |a| 3.75  jumps 0  vmax 298 km/h  v/vRef 0.792
+  LINE         push from d=0.917  prep v/vRef 0.981  push v/vRef 1.000  line step 2.29 m/s  kick 39.5 m/s² (engine: 0.15 m/s, 4.0 m/s²)

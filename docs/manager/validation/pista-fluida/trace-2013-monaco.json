@@ -1,0 +1,90 @@
+{
+ "year": 2013,
+ "round": 5,
+ "race": "Monaco Grand Prix",
+ "circuit": "monaco-6",
+ "legacy": false,
+ "summary": {
+  "GARAGE": {
+   "metres": 36.88011213220463,
+   "swings": 3,
+   "brakes": 1,
+   "jumps": 3,
+   "swingsPerKm": 81.34465506085937,
+   "brakesPerKm": 27.114885020286454,
+   "steadyShare": 0.23511401563722373,
+   "meanAbsAccel": 102.39080648994113,
+   "vMaxKmh": 276.87993445043594,
+   "vRefRatio": 0.0127169962840175
+  },
+  "GARAGE_EXIT": {
+   "metres": 801.3470213733683,
+   "swings": 16,
+   "brakes": 6,
+   "jumps": 5,
+   "swingsPerKm": 19.96638107243327,
+   "brakesPerKm": 7.487392902162476,
+   "steadyShare": 0.3552792006218314,
+   "meanAbsAccel": 5.305065088361155,
+   "vMaxKmh": 769.4440218146325,
+   "vRefRatio": 0.40804065270521367
+  },
+  "OUT_LAP": {
+   "metres": 2279.424308362999,
+   "swings": 33,
+   "brakes": 20,
+   "jumps": 0,
+   "swingsPerKm": 14.477339685694334,
+   "brakesPerKm": 8.774145264057172,
+   "steadyShare": 0.40755023341112145,
+   "meanAbsAccel": 3.660538819305707,
+   "vMaxKmh": 165.03072548205674,
+   "vRefRatio": 0.7079338731153523
+  },
+  "PUSH_PREP": {
+   "metres": 349.20588237264946,
+   "swings": 2,
+   "brakes": 2,
+   "jumps": 0,
+   "swingsPerKm": 5.727280383741452,
+   "brakesPerKm": 5.727280383741452,
+   "steadyShare": 0.024888989638980275,
+   "meanAbsAccel": 7.217665453860017,
+   "vMaxKmh": 273.65041742552154,
+   "vRefRatio": 0.9544516185429232
+  },
+  "PUSH": {
+   "metres": 3273.212331598373,
+   "swings": 40,
+   "brakes": 28,
+   "jumps": 0,
+   "swingsPerKm": 12.220411005376857,
+   "brakesPerKm": 8.5542877037638,
+   "steadyShare": 0.03948380168209628,
+   "meanAbsAccel": 9.495522550282672,
+   "vMaxKmh": 282.9330799489912,
+   "vRefRatio": 0.9633520053411017
+  },
+  "IN_LAP": {
+   "metres": 3103.9471359330964,
+   "swings": 44,
+   "brakes": 25,
+   "jumps": 2,
+   "swingsPerKm": 14.17549915416742,
+   "brakesPerKm": 8.054260883049672,
+   "steadyShare": 0.24264837030710162,
+   "meanAbsAccel": 5.935783861961412,
+   "vMaxKmh": 1341.1851423193898,
+   "vRefRatio": 0.7127595885258509
+  },
+  "LINE": {
+   "pushFrom": 0.8935698572355388,
+   "prepRatio": 0.9544516185429232,
+   "pushRatio": 0.9565777577882203,
+   "lineStep": 2.784587733367161,
+   "kick": 31.882313434349356,
+   "engineStep": 0.10316811788447922,
+   "engineKick": 3.44826026465725
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "year": 2008,
+ "round": 13,
+ "race": "Italian Grand Prix",
+ "circuit": "monza-7",
+ "legacy": false,
+ "summary": {
+  "GARAGE": {
+   "metres": 37.5711660262689,
+   "swings": 2,
+   "brakes": 1,
+   "jumps": 3,
+   "swingsPerKm": 53.232311145244886,
+   "brakesPerKm": 26.616155572622443,
+   "steadyShare": 0.25474678062338313,
+   "meanAbsAccel": 131.06202388746084,
+   "vMaxKmh": 340.6213745593842,
+   "vRefRatio": 0.2181481465308931
+  },
+  "GARAGE_EXIT": {
+   "metres": 796.8543113805355,
+   "swings": 11,
+   "brakes": 4,
+   "jumps": 5,
+   "swingsPerKm": 13.804279957954549,
+   "brakesPerKm": 5.019738166528927,
+   "steadyShare": 0.38975461787555155,
+   "meanAbsAccel": 5.29557186560927,
+   "vMaxKmh": 1136.4892300799606,
+   "vRefRatio": 0.33881057235790746
+  },
+  "OUT_LAP": {
+   "metres": 4621.109746699623,
+   "swings": 20,
+   "brakes": 14,
+   "jumps": 0,
+   "swingsPerKm": 4.3279647306112805,
+   "brakesPerKm": 3.0295753114278963,
+   "steadyShare": 0.5156662868682824,
+   "meanAbsAccel": 3.7076666666744598,
+   "vMaxKmh": 267.14560472376434,
+   "vRefRatio": 0.7133322077828305
+  },
+  "PUSH_PREP": {
+   "metres": 681.2414271822433,
+   "swings": 0,
+   "brakes": 0,
+   "jumps": 0,
+   "swingsPerKm": 0,
+   "brakesPerKm": 0,
+   "steadyShare": 0.16868932005237938,
+   "meanAbsAccel": 2.429814760845349,
+   "vMaxKmh": 339.7542731932426,
+   "vRefRatio": 0.9923490623732192
+  },
+  "PUSH": {
+   "metres": 5765.243703401345,
+   "swings": 19,
+   "brakes": 14,
+   "jumps": 0,
+   "swingsPerKm": 3.295610901719643,
+   "brakesPerKm": 2.428344874951316,
+   "steadyShare": 0.19269505018815725,
+   "meanAbsAccel": 7.196851214981918,
+   "vMaxKmh": 346.384818251074,
+   "vRefRatio": 0.998062195655881
+  },
+  "IN_LAP": {
+   "metres": 5526.662545555693,
+   "swings": 54,
+   "brakes": 34,
+   "jumps": 13,
+   "swingsPerKm": 9.77081548853105,
+   "brakesPerKm": 6.151994937223253,
+   "steadyShare": 0.47189765532232497,
+   "meanAbsAccel": 4.4888145614804404,
+   "vMaxKmh": 1120.0589924655817,
+   "vRefRatio": 0.7395511786792309
+  },
+  "LINE": {
+   "pushFrom": 0.8826221360985826,
+   "prepRatio": 0.9923490623732192,
+   "pushRatio": 0.9924444259533232,
+   "lineStep": 0.1363604969312604,
+   "kick": 1.7020376376865443,
+   "engineStep": 0.09561544125848798,
+   "engineKick": 1.466286046840679
+  }
+ }
+}
