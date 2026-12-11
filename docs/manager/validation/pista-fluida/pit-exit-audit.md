@@ -477,6 +477,15 @@ de review reproduce lo versionado). Un intento automático de apartar la línea 
 la calle: los cruces están donde la línea pasa al otro lado de un muro (final del muro del pit, isleta de la entrada,
 barrera de la salida), lo que pide dibujar la calle de nuevo con puntos de control, no un apartado local. Descartado.
 
+### 6.1 Tras fusionar PF-4 (wp/overtake-ai ece26163)
+
+PF-4 cambió la geometría dibujada (trazada suavizada en trackData, rumbo Catmull-Rom en poseAt, trazada + lateral
+dentro del límite de pista del motor): huella regenerada. Corredor 0 en los 123 circuitos. Malla (centro del coche):
+3.428 cruces (3.420 antes) pero 3.557 m atravesados (3.563 antes): los +8 son tramos ya existentes partidos en dos por
+un punto libre, en fases de pista sobre las anchuras del motor y los mismos obstáculos (Indianápolis, aproximación junto
+al muro del óvalo, 98 → 105 m; Silverstone 1997-2009, línea blanca y vuelta a la trazada, 51 → 55 m; Valencia −1).
+Ningún obstáculo nuevo; la calle del motor no cambia (614 cruces de lane-raw antes y después).
+
 ## 7. Abierto
 
 - Calles del motor que cruzan muros (columna «calle del motor contra la malla»): revisión a mano con `review.pit` y
