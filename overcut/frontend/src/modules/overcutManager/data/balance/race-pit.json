@@ -56,6 +56,13 @@
       "enabledStatus": "measured",
       "enabledSource": "petición del usuario del 07/12/2026 («que entre por el carril del pit lane y conduzca hasta la caja delante del garaje»): capa 2 aprobada; golden y huellas regenerados en commit aparte",
       "approachMetres": 450,
+      "drift": {
+        "$comment": "PF-1 (PISTA-FLUIDA.md; queja del usuario del 11/12/2026 23:42: en carrera, el coche que va a entrar en boxes hacía una trazada rara y forzada en las últimas curvas). El coche llamado a boxes en el punto de aproximación sigue la trazada en las curvas que quedan y se abre hacia el lado del pit después del vértice de la última curva antes de la entrada (engine/sim/lateral.js pitDriftOf): suavizado (smoothstep) sobre la distancia hasta endM antes de la entrada, nunca en menos de minM (si el último vértice está más cerca, empieza antes y toma esa curva por el lado del pit). Antes iba al borde en el acto, a través de los vértices y contra la trazada.",
+        "endM": 60,
+        "minM": 160,
+        "status": "pending",
+        "source": "NV: diseño propio (los a bordo de entradas a boxes: el piloto sigue la trazada hasta la última curva y se abre en su salida); medir con OpenF1 location de entradas reales."
+      },
       "status": "pending",
       "source": "NV: 300 m en el diseño de HUD-PIT §5.4; 450 m tras medirlo en el motor (07/12/2026): con lateral.maxRate 2 m/s, 450 m a 85 m/s son 5,3 s y unos 10 m de lado, lo que necesita el coche que viene por el lado contrario de una recta ancha (Baréin); con 300 m llegaba a 0,85-4,6 m del borde. Pendiente de OpenF1 location (entradas al pit 2023-24)",
       "view": {
