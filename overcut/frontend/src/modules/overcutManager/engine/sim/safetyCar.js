@@ -729,7 +729,15 @@ const trainFollow = (state, i, rate, toSc, nearRate = rate) => {
   const cell = Math.min(T.M - 1, (frac(sim.tau[i]) * T.M) | 0);
   const perRate = (T.dOfTau[cell + 1] - T.dOfTau[cell]) * T.M * L;
   if (!(perRate > 0)) return rate;
-  const v = sim.v[i] > 0 ? sim.v[i] : 0;
+  // The model's own speed (`follow.v`), carried from the last step: the step simulator multiplies the rate this returns
+  // by the car's state afterwards (a limp, an error's delay), so integrating from the realized speed (sim.v) compounded
+  // that factor every step - a limping car under the safety car crawled at ~1.5 m/s through Monza's first chicane
+  // (liveStartView, monza 2013 st3). Taken from the realized speed when the model did not run on the last step or a
+  // guard held the car (sim.heldStep: no wind-up behind a clamp).
+  const real = sim.v[i] > 0 ? sim.v[i] : 0;
+  const F2 = followOf(sim);
+  const carried = F2.step[i] === sim.steps - 1 && !sim.heldStep[i];
+  const v = carried ? F2.v[i] : real;
   const N = sim.neutral;
   let gap = Infinity;
   let vA = 0;
@@ -774,7 +782,15 @@ const trainFollow = (state, i, rate, toSc, nearRate = rate) => {
   }
   if (acc < -F.maxDecelMps2) acc = -F.maxDecelMps2;
   const v1 = Math.min(v0, Math.max(0, v + acc * sim.dt));
+  F2.v[i] = v1;
+  F2.step[i] = sim.steps;
   return v1 / perRate;
+};
+
+/** PF-3: the train model's own speed per car and the step it was last set on (lazily, on the sim). */
+const followOf = (sim) => {
+  if (!sim.scFollow || sim.scFollow.v.length !== sim.n) sim.scFollow = { v: new Float64Array(sim.n), step: new Float64Array(sim.n).fill(-2) };
+  return sim.scFollow;
 };
 
 const WEAVING = new Set([SC_PHASE.START_BEHIND_SC, SC_PHASE.TRAIN, SC_PHASE.UNLAPPING, SC_PHASE.IN_THIS_LAP]);

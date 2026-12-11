@@ -35,7 +35,7 @@ import { createContinuity, liveCarAt } from "../components/raceClock";
 import liveView from "../data/balance/live-view.json";
 import { offRoadMotion, onRacingLine } from "./racingLine";
 import { boxPenetration, boxSpecFor, overlapPass } from "./viewOverlap";
-import { drawnYawTarget } from "./drawnYaw";
+import { drawnYawTarget, engineYawOf } from "./drawnYaw";
 
 const frac = (value) => value - Math.floor(value);
 const unwrap = (from, to) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from));
@@ -88,7 +88,9 @@ export const watchLiveStart = ({ year, teamId, seed, circuit: ref = null, contex
       yaw.set(car.id, heading);
       const dev = Math.abs(Math.atan2(Math.sin(heading - pose.heading), Math.cos(heading - pose.heading))) * (180 / Math.PI);
       // INC-5: a spin is drawn at the engine's yaw (all the way round): the bound is for the cars racing.
-      if (!offRoadMotion(pose) && dev > seen.yawDevDeg) seen.yawDevDeg = dev;
+      // PF-3 fix: nor a car pulling over to park (LIMP with the engine's own yaw, crash.js PH.PARK): drawnYaw.js draws it at
+      // that yaw on purpose, with no slip cap, as it turns off into the run-off.
+      if (!offRoadMotion(pose) && !engineYawOf(pose) && dev > seen.yawDevDeg) seen.yawDevDeg = dev;
       last.set(car.id, { x: pose.x, y: pose.y });
       const centre = poseAt(circuit, frac(pose.progress));
       const room = legacy ? null : roadRoomAt(circuit, pose.progress);
