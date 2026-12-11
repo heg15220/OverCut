@@ -43,7 +43,10 @@ const { timeShareAtDistance } = await imp("overcutManager/engine/trackGeometry.j
 const { pack } = await loadSeasonPack(year);
 const context = createContext(fallbackBootstrap, reference, { [year]: pack });
 const career = createCareer(context, { year, teamId: flag("team", "ferrari"), seed: flag("seed", "qsim") });
-career.round = round;
+// --circuit <id>: the round of that circuit in the year (instead of --round).
+const circuitFlag = flag("circuit", null);
+career.round = circuitFlag ? career.world.races.findIndex((race) => race.circuitId === circuitFlag || race.circuit === circuitFlag) : round;
+if (career.round < 0) throw new Error(`no ${circuitFlag} in ${year}`);
 runPractice(career, {});
 const options = { ...sessionOptions(career, "qualifying"), wetness: 0 };
 const state = createSession(options);
@@ -87,6 +90,9 @@ for (let f = 0; f <= seconds * fps; f += 1) {
   const st = carStatus(state, me, tau);
   const row = { t: tau, x: pose.x, y: pose.y, progress: pose.progress, inPit: Boolean(pose.inPit), garage: Boolean(pose.garage), phase: st?.runPhase ?? null };
   row.v = prev ? Math.hypot(pose.x - prev.x, pose.y - prev.y) * fps : 0;
+  // The engine's own speed along the lap (lap metres per frame), without the drawing's geometry (poseAt's Catmull-Rom
+  // between centreline points, the lateral): tells the engine's steps from the drawing's ripple.
+  row.vd = prev && !pose.inPit && !prev.inPit ? Math.abs(pose.progress - prev.progress) * L * fps : row.v;
   row.d = ((pose.progress % 1) + 1) % 1;
   row.vRef = speedAt(row.d);
   rows.push(row);
@@ -105,7 +111,7 @@ rows.forEach((r, i) => {
   if (r.vRef) b.ref.push(r.v / r.vRef);
 });
 const line = (label, m, extra = "") => `  ${label.padEnd(12)} ${Math.round(m.metres)} m  swings/km ${m.swingsPerKm.toFixed(1)}  brakings/km ${m.brakesPerKm.toFixed(2)}  steady ${(m.steadyShare * 100).toFixed(0)} %  |a| ${m.meanAbsAccel.toFixed(2)}  jumps ${m.jumps}${extra}`;
-console.log(`${year} R${round} ${options.race.name} (${circuit.splineId || circuit.ref}), ${me}${legacy ? " [legacy view]" : ""}, L=${Math.round(L)} m, pit ${circuit.pit?.source} entry ${circuit.pit?.entry?.toFixed(3)} exit ${circuit.pit?.exit?.toFixed(3)}`);
+console.log(`${year} R${career.round} ${options.race.name} (${circuit.splineId || circuit.ref}), ${me}${legacy ? " [legacy view]" : ""}, L=${Math.round(L)} m, pit ${circuit.pit?.source} entry ${circuit.pit?.entry?.toFixed(3)} exit ${circuit.pit?.exit?.toFixed(3)}`);
 const summary = {};
 Object.entries(byPhase).forEach(([phase, b]) => {
   const m = speedMetrics(b.v, { dt: 1 / fps });
@@ -113,6 +119,35 @@ Object.entries(byPhase).forEach(([phase, b]) => {
   summary[phase] = { ...m, vMaxKmh: b.vMax * 3.6, vRefRatio: mean };
   console.log(line(phase, m, `  vmax ${(b.vMax * 3.6).toFixed(0)} km/h  v/vRef ${mean?.toFixed(3)}`));
 });
+// PISTA-FLUIDA PF-2 (RF-SIM-01, RF-WKD-03): the run into the timed lap. From the last corner (lapShape.pushFromOf: where
+// the trace starts braking for the last apex) to the line the car should already be on the flying lap's trace; at the
+// line the drawn speed should not step. `prep v/vRef` is the mean ratio over that stretch on the prep lap, `push v/vRef`
+// the same stretch one lap later (the flying lap), `line step` the largest change of drawn speed over the 5 frames
+// either side of the crossing into the timed lap (m/s), `kick` the largest |a| (m/s², 0,1 s centred) there.
+{
+  const { pushFromOf } = await imp("overcutManager/engine/sessionSim/lapShape.js");
+  const from = pushFromOf ? pushFromOf(circuit) : null;
+  if (from !== null) {
+    const ratioOver = (phase) => {
+      const r = rows.filter((row) => row.phase === phase && row.d >= from && row.vRef);
+      return r.length ? r.reduce((s, row) => s + row.v / row.vRef, 0) / r.length : null;
+    };
+    const around = (key) => {
+      let step = 0;
+      let kick = 0;
+      rows.forEach((row, i) => {
+        if (i < 6 || i + 6 >= rows.length || row.phase !== "PUSH" || rows[i - 1].phase === "PUSH") return;
+        for (let k = i - 5; k <= i + 5; k += 1) step = Math.max(step, Math.abs(rows[k][key] - rows[k - 1][key]));
+        for (let k = i - 5; k <= i + 5; k += 1) kick = Math.max(kick, Math.abs(rows[k + 3][key] - rows[k - 3][key]) / (6 / fps));
+      });
+      return { step, kick };
+    };
+    const drawnLine = around("v");
+    const engineLine = around("vd");
+    summary.LINE = { pushFrom: from, prepRatio: ratioOver("PUSH_PREP"), pushRatio: ratioOver("PUSH"), lineStep: drawnLine.step, kick: drawnLine.kick, engineStep: engineLine.step, engineKick: engineLine.kick };
+    console.log(`  LINE         push from d=${from.toFixed(3)}  prep v/vRef ${summary.LINE.prepRatio?.toFixed(3)}  push v/vRef ${summary.LINE.pushRatio?.toFixed(3)}  line step ${drawnLine.step.toFixed(2)} m/s  kick ${drawnLine.kick.toFixed(1)} m/s² (engine: ${engineLine.step.toFixed(2)} m/s, ${engineLine.kick.toFixed(1)} m/s²)`);
+  }
+}
 // The race's step mode on the same weekend (RF-SIM-01): the same car's speed from the sim (sim.v, every step) on its
 // laps 3-6, the same measure.
 if (args.includes("--race")) {
@@ -138,6 +173,6 @@ if (args.includes("--race")) {
   console.log(line("RACE (step)", m, `  vmax ${(Math.max(...speeds) * 3.6).toFixed(0)} km/h, dt ${dt}`));
 }
 const json = flag("json", null);
-if (json) writeFileSync(json, JSON.stringify({ year, round, race: options.race.name, circuit: circuit.splineId || circuit.ref, legacy, summary }, null, 1));
+if (json) writeFileSync(json, JSON.stringify({ year, round: career.round, race: options.race.name, circuit: circuit.splineId || circuit.ref, legacy, summary }, null, 1));
 const csv = flag("csv", null);
-if (csv) writeFileSync(csv, ["t,phase,inPit,garage,d,v,vRef", ...rows.map((r) => [r.t.toFixed(3), r.phase, r.inPit ? 1 : 0, r.garage ? 1 : 0, r.d.toFixed(5), r.v.toFixed(2), r.vRef?.toFixed?.(2) ?? ""].join(","))].join("\n"));
+if (csv) writeFileSync(csv, ["t,phase,inPit,garage,d,v,vd,vRef", ...rows.map((r) => [r.t.toFixed(3), r.phase, r.inPit ? 1 : 0, r.garage ? 1 : 0, r.d.toFixed(5), r.v.toFixed(2), r.vd.toFixed(2), r.vRef?.toFixed?.(2) ?? ""].join(","))].join("\n"));

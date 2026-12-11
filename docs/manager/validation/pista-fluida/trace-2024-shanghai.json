@@ -1,0 +1,90 @@
+{
+ "year": 2024,
+ "round": 4,
+ "race": "Chinese Grand Prix",
+ "circuit": "shanghai-1",
+ "legacy": false,
+ "summary": {
+  "GARAGE": {
+   "metres": 33.72499619789301,
+   "swings": 0,
+   "brakes": 0,
+   "jumps": 1,
+   "swingsPerKm": 0,
+   "brakesPerKm": 0,
+   "steadyShare": 0,
+   "meanAbsAccel": 160.83264566473164,
+   "vMaxKmh": 301.2914466026324,
+   "vRefRatio": 0.4545405163453609
+  },
+  "GARAGE_EXIT": {
+   "metres": 428.4922595322069,
+   "swings": 15,
+   "brakes": 5,
+   "jumps": 5,
+   "swingsPerKm": 35.00646666610917,
+   "brakesPerKm": 11.66882222203639,
+   "steadyShare": 0.6056392089053956,
+   "meanAbsAccel": 5.02675626816588,
+   "vMaxKmh": 899.8417521483138,
+   "vRefRatio": 0.2415875799145766
+  },
+  "OUT_LAP": {
+   "metres": 4561.946829002214,
+   "swings": 23,
+   "brakes": 16,
+   "jumps": 0,
+   "swingsPerKm": 5.04170716190275,
+   "brakesPerKm": 3.507274547410608,
+   "steadyShare": 0.47053768135228075,
+   "meanAbsAccel": 3.402521679814102,
+   "vMaxKmh": 201.75657053922254,
+   "vRefRatio": 0.7306220370281507
+  },
+  "PUSH_PREP": {
+   "metres": 451.18243540015055,
+   "swings": 1,
+   "brakes": 1,
+   "jumps": 0,
+   "swingsPerKm": 2.2163983380982173,
+   "brakesPerKm": 2.2163983380982173,
+   "steadyShare": 0.04617170501861091,
+   "meanAbsAccel": 8.056218072260434,
+   "vMaxKmh": 298.90029327470603,
+   "vRefRatio": 0.9812444406885593
+  },
+  "PUSH": {
+   "metres": 5417.897701393736,
+   "swings": 30,
+   "brakes": 17,
+   "jumps": 0,
+   "swingsPerKm": 5.537203109664215,
+   "brakesPerKm": 3.137748428809722,
+   "steadyShare": 0.16399688403169957,
+   "meanAbsAccel": 7.804695704344502,
+   "vMaxKmh": 327.6355646396844,
+   "vRefRatio": 1.0034651663405878
+  },
+  "IN_LAP": {
+   "metres": 3820.451274031885,
+   "swings": 21,
+   "brakes": 15,
+   "jumps": 0,
+   "swingsPerKm": 5.496732844818567,
+   "brakesPerKm": 3.926237746298976,
+   "steadyShare": 0.4197487002001725,
+   "meanAbsAccel": 3.7514463773384414,
+   "vMaxKmh": 297.8560738227859,
+   "vRefRatio": 0.7919263692374534
+  },
+  "LINE": {
+   "pushFrom": 0.9166086105567486,
+   "prepRatio": 0.9812444406885593,
+   "pushRatio": 0.9995140838585267,
+   "lineStep": 2.285441070861509,
+   "kick": 39.5380393420767,
+   "engineStep": 0.1483263674362263,
+   "engineKick": 4.004333489071712
+  }
+ }
+}

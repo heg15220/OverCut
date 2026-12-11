@@ -1,0 +1,90 @@
+{
+ "year": 2024,
+ "round": 0,
+ "race": "Bahrain Grand Prix",
+ "circuit": "bahrain-1",
+ "legacy": false,
+ "summary": {
+  "GARAGE": {
+   "metres": 73.76988088706727,
+   "swings": 3,
+   "brakes": 2,
+   "jumps": 1,
+   "swingsPerKm": 40.66700344267379,
+   "brakesPerKm": 27.11133562844919,
+   "steadyShare": 0.057259486467006,
+   "meanAbsAccel": 77.66331286023052,
+   "vMaxKmh": 323.66770347554393,
+   "vRefRatio": 0.6311526397202465
+  },
+  "GARAGE_EXIT": {
+   "metres": 574.3511949310088,
+   "swings": 29,
+   "brakes": 32,
+   "jumps": 5,
+   "swingsPerKm": 50.491755316158944,
+   "brakesPerKm": 55.71504034886504,
+   "steadyShare": 0.6045214029527076,
+   "meanAbsAccel": 4.868792132781549,
+   "vMaxKmh": 1200.1205470122666,
+   "vRefRatio": 0.2526077166237074
+  },
+  "OUT_LAP": {
+   "metres": 4133.425270427055,
+   "swings": 19,
+   "brakes": 12,
+   "jumps": 0,
+   "swingsPerKm": 4.596671950485503,
+   "brakesPerKm": 2.9031612318855813,
+   "steadyShare": 0.5331889765284393,
+   "meanAbsAccel": 3.4071134673805594,
+   "vMaxKmh": 189.71991497781642,
+   "vRefRatio": 0.7163252339356421
+  },
+  "PUSH_PREP": {
+   "metres": 835.7113339139217,
+   "swings": 5,
+   "brakes": 1,
+   "jumps": 0,
+   "swingsPerKm": 5.982927115016248,
+   "brakesPerKm": 1.1965854230032495,
+   "steadyShare": 0.06567933542173948,
+   "meanAbsAccel": 5.451846146398637,
+   "vMaxKmh": 321.8412774100198,
+   "vRefRatio": 0.9799239764119284
+  },
+  "PUSH": {
+   "metres": 5338.260435568075,
+   "swings": 25,
+   "brakes": 12,
+   "jumps": 0,
+   "swingsPerKm": 4.6831735359759765,
+   "brakesPerKm": 2.247923297268469,
+   "steadyShare": 0.0693950982915816,
+   "meanAbsAccel": 9.146010470617231,
+   "vMaxKmh": 327.8452129874927,
+   "vRefRatio": 1.0080224176340857
+  },
+  "IN_LAP": {
+   "metres": 4358.173279362766,
+   "swings": 21,
+   "brakes": 11,
+   "jumps": 0,
+   "swingsPerKm": 4.8185325947091595,
+   "brakesPerKm": 2.5239932638952745,
+   "steadyShare": 0.5065212267937867,
+   "meanAbsAccel": 4.104562641524731,
+   "vMaxKmh": 312.99671721403956,
+   "vRefRatio": 0.7899405132221643
+  },
+  "LINE": {
+   "pushFrom": 0.8444099445179329,
+   "prepRatio": 0.9799239764119284,
+   "pushRatio": 1.0054064918968877,
+   "lineStep": 0.1458812983408393,
+   "kick": 2.1250332351347367,
+   "engineStep": 0.14701622766251887,
+   "engineKick": 2.108883267134729
+  }
+ }
+}

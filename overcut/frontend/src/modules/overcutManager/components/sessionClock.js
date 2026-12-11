@@ -114,9 +114,16 @@ export const sessionPoseOfPlace = (place, car, circuit) => {
     return { ...pose, progress: laps + laneProgressOf(circuit, place.s, !place.stopping), laps, inPit: true, stopped: place.v === 0 && Boolean(place.stopping), v: place.v };
   }
   const d = frac(place.d);
-  const lat = hasLane ? pitSideShareOf(circuit, place, d) * pitSideLateralAt(circuit, d) : 0;
-  const centre = poseAt(circuit, d);
-  return { ...(lat ? shift(centre, lat) : centre), lateral: lat, progress: laps + d, laps, ...(Number.isFinite(place.v) ? { v: place.v } : {}) };
+  // PISTA-FLUIDA PF-2: the engine's own sideways move off the racing line (the traffic GPS, engine/sessionSim/
+  // trafficGps.js), as the race's liveCarAt hands its `lateral`: already in x/y, and three/racingLine.js onRacingLine
+  // keeps line + lateral on the asphalt. A pose with `lateral` is never pulled out of a wake by the view (viewOverlap.js
+  // wakePullOuts is for the quick replay, whose cars have none).
+  // PF-1: on the white exit line, the out-lap's merge and the in-lap's approach, eased from that move to the pit-side
+  // edge (pitSideShareOf), as the race's engine places a car leaving or entering the pits.
+  const gps = Number.isFinite(place.lat) ? place.lat : 0;
+  const share = hasLane ? pitSideShareOf(circuit, place, d) : 0;
+  const lat = share > 0 ? gps + (pitSideLateralAt(circuit, d) - gps) * share : gps;
+  return { ...shift(poseAt(circuit, d), lat), progress: laps + d, laps, lateral: lat, ...(Number.isFinite(place.v) ? { v: place.v } : {}) };
 };
 
 /**

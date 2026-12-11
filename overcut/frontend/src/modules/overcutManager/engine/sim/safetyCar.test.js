@@ -21,6 +21,12 @@ import { entrantsFor, weekendRaceArgs } from "../career";
 import { eraProfileFor } from "../../../overcutTrayectoria/engine/eras";
 import { packContext, weekend } from "./simTestKit";
 import { createStream } from "../../../overcutTrayectoria/engine/rng";
+import Ajv from "ajv";
+import dynamics from "../../data/balance/safety-car-dynamics.json";
+import dynamicsSchema from "../packs/schema/safety-car-dynamics.schema.json";
+import { driveToward, scAccelMax, scBrakeMax, scLimitsOf, scVehicleOf } from "./safetyCar";
+import { liveSafetyCarAt } from "../../components/raceClock";
+import { scPoseOf } from "../../three/safetyCarView";
 
 const stepRaceOf = (options) => {
   const w = weekend(options);
@@ -46,7 +52,7 @@ const neutralised = (state, at, virtual) => {
     const inPitBefore = Uint8Array.from(sim.inPit);
     stepOnce(state);
     const shot = snapshot(state);
-    log.push({ t: sim.clock, before, after: Float64Array.from(sim.P), inPitBefore, inPit: Uint8Array.from(sim.inPit), active: Uint8Array.from(sim.active), unlap: sim.neutral && !sim.neutral.virtual ? Uint8Array.from(sim.neutral.unlap) : null, sc: shot.sc, vsc: shot.vsc, pit: shot.map((car) => car.inPit), motion: state.cars.map((car) => (shot.find((row) => row.id === car.id) || {}).motion || 0) });
+    log.push({ t: sim.clock, held: Uint8Array.from(sim.heldStep), before, after: Float64Array.from(sim.P), inPitBefore, inPit: Uint8Array.from(sim.inPit), active: Uint8Array.from(sim.active), unlap: sim.neutral && !sim.neutral.virtual ? Uint8Array.from(sim.neutral.unlap) : null, sc: shot.sc, vsc: shot.vsc, pit: shot.map((car) => car.inPit), motion: state.cars.map((car) => (shot.find((row) => row.id === car.id) || {}).motion || 0) });
   }
   return { log, events: state.events.slice(from) };
 };
@@ -507,5 +513,156 @@ describe("SIM-C4 AUD-C9 nothing frozen behind the safety car", () => {
     expect(again.shots.length).toBe(shots.length);
     const pick = (list) => list.map((shot) => shot.map((car) => [car.lateral, car.weave, car.rpm, car.gear]));
     expect(JSON.stringify(pick(again.shots))).toBe(JSON.stringify(pick(shots)));
+  });
+});
+
+// ------------------------------------------------------------------ PF-3 (PISTA-FLUIDA): the safety car's own physics
+
+describe("PF-3 the safety car moves as its car (safety-car-dynamics.json; RF-SIM-10, RF-SIM-01, RNF-07)", () => {
+  const vehicle = scVehicleOf(2024);
+  const lim = scLimitsOf(vehicle);
+
+  it("keeps its vehicle data with sources, under its schema", () => {
+    const validate = new Ajv({ allErrors: true, strict: true }).compile(dynamicsSchema);
+    expect(validate(dynamics) ? [] : validate.errors).toEqual([]);
+    expect(vehicle.id).toBe("mercedes-sls-amg");
+    // The drawn GLB is the SLS (data/safety-car.json): every era moves as it.
+    [1993, 2005, 2012, 2026].forEach((year) => expect(scVehicleOf(year).id).toBe("mercedes-sls-amg"));
+  });
+
+  it("reproduces the SLS's published 0-100 km/h and a road car's braking from its data", () => {
+    // Full throttle from rest on a straight with the race's own driver (drive: jerk, response).
+    const st = { v: 0, a: 0 };
+    let t = 0;
+    while (st.v < 100 / 3.6 && t < 20) {
+      driveToward(lim, st, 0.05, () => lim.vTop, () => 0);
+      t += 0.05;
+    }
+    expect(t).toBeGreaterThan(vehicle.zeroTo100Sec - 0.5);
+    expect(t).toBeLessThan(vehicle.zeroTo100Sec + 0.5);
+    // Braking from 100 km/h at the limit: within a road car's 30-40 m.
+    const v = 100 / 3.6;
+    expect((v * v) / (2 * scBrakeMax(lim, v / 2))).toBeGreaterThan(30);
+    expect((v * v) / (2 * scBrakeMax(lim, v / 2))).toBeLessThan(40);
+    // Its top speed is its own (the limiter), never an F1's.
+    expect(scAccelMax(lim, lim.vTop)).toBe(0);
+    expect(scAccelMax(lim, lim.vTop - 1)).toBeLessThan(2);
+  });
+
+  // One safety car out at 900 s, logged step by step with its profile.
+  const sc = (() => {
+    const state = stepRaceOf({ seed: "pf3-sc", year: 2024 });
+    const out = neutralised(state, 900, false);
+    return { state, ...out, profile: state._sim.scProfile, L: state._sim.tables.length };
+  })();
+
+  it("drives a lap of the measured length at a share of its own limits (SRS 4.2)", () => {
+    const { profile } = sc;
+    expect(profile.share).toBeGreaterThan(0);
+    expect(profile.share).toBeLessThanOrEqual(1);
+    // At the target where its limits allow it; at the limit and a little slower where they do not.
+    if (profile.share < 1) expect(profile.lapSec).toBeCloseTo(profile.targetLapSec, 0);
+    else expect(profile.lapSec).toBeGreaterThanOrEqual(profile.targetLapSec - 0.5);
+    expect(profile.lapSec / profile.targetLapSec).toBeLessThan(1.06);
+  });
+
+  it("accelerates, brakes and corners within the car's limits, with its jerk bounded and no jumps", () => {
+    const rows = sc.log.filter((row) => row.sc && !row.sc.inPit);
+    expect(rows.length).toBeGreaterThan(400);
+    let prev = null;
+    rows.forEach((row) => {
+      const { v, a } = row.sc;
+      // Longitudinal: inside traction/power and the brakes (a little rounding).
+      expect(a).toBeLessThanOrEqual(Math.max(0, scAccelMax(lim, v)) + 0.05);
+      expect(-a).toBeLessThanOrEqual(scBrakeMax(lim, v) + 0.05);
+      // Lateral: v² κ on the racing line within the car's grip (the jerk-bounded driver may run a few % over).
+      const M = sc.profile.kappa.length;
+      const kappa = Math.abs(sc.profile.kappa[Math.min(M - 1, (row.sc.s * M) | 0)]);
+      expect(v * v * kappa).toBeLessThan(lim.aLat * 1.1);
+      if (prev && prev.t + 0.26 > row.t) {
+        const dt = row.t - prev.t;
+        // Speed changes only by its acceleration; distance only by its speed (no jumps on the ring).
+        expect(Math.abs(v - prev.sc.v - 0.5 * (a + prev.sc.a) * dt)).toBeLessThan(0.5);
+        const ds = (((row.sc.s - prev.sc.s) % 1) + 1) % 1;
+        expect(Math.abs(ds * sc.L - 0.5 * (v + prev.sc.v) * dt)).toBeLessThan(0.5);
+        expect(Math.abs(a - prev.sc.a) / dt).toBeLessThanOrEqual(dynamics.drive.jerkMps3 + 0.5);
+      }
+      prev = row;
+    });
+  });
+
+  it("comes out of the end of the limiter from rest along the lane, and goes home through it at the end", () => {
+    const lane = sc.log.filter((row) => row.sc && row.sc.inPit && Number.isFinite(row.sc.laneS));
+    const out = lane.filter((row) => row.sc.phase === "DEPLOYED");
+    expect(out.length).toBeGreaterThan(4);
+    expect(out[0].sc.v).toBeLessThan(5);
+    for (let k = 1; k < out.length; k += 1) expect(out[k].sc.laneS).toBeGreaterThan(out[k - 1].sc.laneS);
+    // On the road it starts at the pit-side edge and moves to the line at a car's sideways pace.
+    const road = sc.log.filter((row) => row.sc && !row.sc.inPit);
+    expect(Math.abs(road[0].sc.lat)).toBeGreaterThan(1);
+    road.forEach((row) => expect(Math.abs(row.sc.latV)).toBeLessThanOrEqual(dynamics.lateral.maxRateMps + 1e-9));
+    // Home: into the lane after IN_THIS_LAP, never stopped dead on the track.
+    const home = sc.log.filter((row) => row.sc && row.sc.phase === "RESTART" && row.sc.inPit);
+    if (home.length) {
+      expect(Number.isFinite(home[0].sc.laneS)).toBe(true);
+      expect(home[0].sc.v).toBeGreaterThan(5);
+    }
+  });
+
+  it("is drawn at 60 fps without jumps, on the lane and on the road (raceClock + safetyCarView)", () => {
+    const snapshots = sc.log.filter((row) => row.sc).map((row) => ({ clock: row.t, sc: row.sc }));
+    const mirror = { snapshots };
+    const circuit = sc.state._sim.lane.circuit;
+    const year = 2024;
+    const pts = [];
+    for (let t = snapshots[0].clock; t <= snapshots[snapshots.length - 1].clock; t += 1 / 60) {
+      const at = liveSafetyCarAt(mirror, t);
+      const pose = at && scPoseOf(at, circuit, year);
+      pts.push(pose ? { x: pose.x, y: pose.y, v: pose.v || 0, lane: pose.inPit } : null);
+    }
+    let lane = 0;
+    let worst = 0;
+    const win = [];
+    for (let k = 1; k < pts.length; k += 1) {
+      const [a, b] = [pts[k - 1], pts[k]];
+      if (!a || !b) continue;
+      if (b.lane) lane += 1;
+      // Each frame moves the car by its speed (no pop between the lane and the road, nor at a snapshot).
+      worst = Math.max(worst, Math.hypot(b.x - a.x, b.y - a.y) - b.v / 60);
+      if (k >= 12 && pts[k - 12] && pts[k - 6] && !pts[k - 12].lane && !b.lane) {
+        const p0 = pts[k - 12];
+        const p1 = pts[k - 6];
+        win.push(Math.abs(Math.hypot(b.x - p1.x, b.y - p1.y) - Math.hypot(p1.x - p0.x, p1.y - p0.y)) / 0.01);
+      }
+    }
+    expect(lane).toBeGreaterThan(60);
+    expect(worst).toBeLessThan(0.3);
+    // The drawn acceleration over 0.1 s stays near the car's own (before: 380 m/s² at every snapshot).
+    win.sort((x, y) => x - y);
+    expect(win[Math.floor(win.length * 0.99)]).toBeLessThan(15);
+    expect(win[win.length - 1]).toBeLessThan(40);
+  });
+
+  it("lets the train follow it smoothly: no car held by force, accelerations of a car (IDM, train)", () => {
+    let steps = 0;
+    let held = 0;
+    const accs = [];
+    sc.log.forEach((row, k) => {
+      if (!row.sc || row.sc.phase !== "TRAIN" || k === 0) return;
+      const prev = sc.log[k - 1];
+      for (let i = 0; i < row.after.length; i += 1) {
+        if (!row.active[i] || row.inPit[i] !== 0 || prev.inPit[i] !== 0) continue;
+        steps += 1;
+        const v1 = ((row.after[i] - row.before[i]) * sc.L) / 0.25;
+        const v0 = ((prev.after[i] - prev.before[i]) * sc.L) / 0.25;
+        accs.push(Math.abs(v1 - v0) / 0.25);
+        if (row.held && row.held[i]) held += 1;
+      }
+    });
+    expect(steps).toBeGreaterThan(1000);
+    accs.sort((x, y) => x - y);
+    // Before PF-3: p99 ≈ 50 m/s² and up to 227 (cars pinned to the SC's pace and pushed back by the gap clamps).
+    expect(accs[Math.floor(accs.length * 0.99)]).toBeLessThan(20);
+    expect(held / steps).toBeLessThan(0.01);
   });
 });

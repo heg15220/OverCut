@@ -10,7 +10,7 @@ import fs from "fs";
 import path from "path";
 import broadcast from "../../data/balance/broadcast.json";
 import { circuitFor } from "../../engine/venue";
-import { poseAt } from "../../engine/trackGeometry";
+import { positionAt } from "../../engine/trackData";
 import { isScSnapshot, scDrawn, scInEra, scLightLevels, scLightsOn, scPoseOf, scShareOf } from "../../three/safetyCarView";
 import { directorState } from "./directorState";
 import { scSequenceCameras, scShotLength, stepScDeploy } from "./scSequence";
@@ -85,10 +85,12 @@ describe("the safety car from snapshot.sc (three/safetyCarView.js)", () => {
   });
 
   test("it is drawn at the engine's s: a share of the lap, or metres when above 1", () => {
+    // PF-3: on the racing line plus its own offset (0 here), as the cars (engine/trackData.js positionAt).
     const pose = scPoseOf({ phase: "PICKUP", s: 0.25, v: 30, lap: 2 }, monza, 2024);
-    const at = poseAt(monza, 0.25);
+    const at = positionAt(monza, 0.25, 0);
     expect(pose.x).toBeCloseTo(at.x, 6);
     expect(pose.y).toBeCloseTo(at.y, 6);
+    expect(pose.heading).toBeCloseTo(at.heading, 6);
     expect(pose.progress).toBe(0.25);
     expect(pose.v).toBe(30);
     expect(scShareOf({ s: monza.length / 2 }, monza)).toBeCloseTo(0.5, 9);

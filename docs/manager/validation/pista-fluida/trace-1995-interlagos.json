@@ -1,0 +1,90 @@
+{
+ "year": 1995,
+ "round": 0,
+ "race": "Brazilian Grand Prix",
+ "circuit": "interlagos-2",
+ "legacy": false,
+ "summary": {
+  "GARAGE": {
+   "metres": 46.41048587490323,
+   "swings": 3,
+   "brakes": 1,
+   "jumps": 3,
+   "swingsPerKm": 64.64056437776424,
+   "brakesPerKm": 21.54685479258808,
+   "steadyShare": 0.21315986741951146,
+   "meanAbsAccel": 121.13675505537327,
+   "vMaxKmh": 334.11980857797096,
+   "vRefRatio": 0.015518694710567816
+  },
+  "GARAGE_EXIT": {
+   "metres": 1167.003871395404,
+   "swings": 71,
+   "brakes": 35,
+   "jumps": 15,
+   "swingsPerKm": 60.83955823994331,
+   "brakesPerKm": 29.99133152673262,
+   "steadyShare": 0.23862467051169892,
+   "meanAbsAccel": 5.045475889454052,
+   "vMaxKmh": 763.137134871158,
+   "vRefRatio": 0.5713437698366303
+  },
+  "OUT_LAP": {
+   "metres": 2424.722921579539,
+   "swings": 15,
+   "brakes": 10,
+   "jumps": 1,
+   "swingsPerKm": 6.186273848654237,
+   "brakesPerKm": 4.124182565769491,
+   "steadyShare": 0.34123191624282967,
+   "meanAbsAccel": 4.067055133548088,
+   "vMaxKmh": 292.8616731573819,
+   "vRefRatio": 0.7380785488280326
+  },
+  "PUSH_PREP": {
+   "metres": 783.0204705972035,
+   "swings": 5,
+   "brakes": 2,
+   "jumps": 0,
+   "swingsPerKm": 6.385529098858092,
+   "brakesPerKm": 2.554211639543237,
+   "steadyShare": 0.5722935669628613,
+   "meanAbsAccel": 1.0695576776319182,
+   "vMaxKmh": 337.8322445726319,
+   "vRefRatio": 0.9740765747438802
+  },
+  "PUSH": {
+   "metres": 4285.705078033125,
+   "swings": 24,
+   "brakes": 12,
+   "jumps": 0,
+   "swingsPerKm": 5.600012031395899,
+   "brakesPerKm": 2.8000060156979494,
+   "steadyShare": 0.13911552444503875,
+   "meanAbsAccel": 6.996324303244565,
+   "vMaxKmh": 337.50789323857254,
+   "vRefRatio": 0.9765123964812154
+  },
+  "IN_LAP": {
+   "metres": 4209.196741400855,
+   "swings": 34,
+   "brakes": 41,
+   "jumps": 2,
+   "swingsPerKm": 8.077550679820332,
+   "brakesPerKm": 9.740575819783341,
+   "steadyShare": 0.3931947839561489,
+   "meanAbsAccel": 4.903780180915892,
+   "vMaxKmh": 1525.6343491053178,
+   "vRefRatio": 0.7225986541965129
+  },
+  "LINE": {
+   "pushFrom": 0.8184923827507526,
+   "prepRatio": 0.9740765747438802,
+   "pushRatio": 0.9734320758016072,
+   "lineStep": 0.8782416557539108,
+   "kick": 44.329101825015016,
+   "engineStep": 0.8583007033685419,
+   "engineKick": 44.1987201010177
+  }
+ }
+}

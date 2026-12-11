@@ -304,7 +304,8 @@ export const laneRoomOf = (circuit, config = WORKING) => {
       // road and the track) - a fault of the lane, not something a sideways nudge can mend (left to review.pit).
       // Only the track side moves the lane: the pit wall along the fast lane. The garage side (the working lane, where
       // the crews stand and the cars stop, three/pitCrewRig.js) keeps its design; its walls are the audit's to report.
-      const sh = push && pull ? 0 : push;
+      // Faded out continuously as the garage side closes in too (no jump where it does).
+      const sh = push * (1 - smoothstep(pull / keep));
       shift[m] = Math.max(-config.maxShiftM, Math.min(config.maxShiftM, sh));
     }
     out = { track, garage, shift, keep, N };
@@ -418,12 +419,17 @@ export const pitLaneSideOffset = ({ circuit, metres, total, boxM = null, stoppin
   // runs through an obstacle (walls close on both sides: a fault of the lane, review.pit).
   const walls = laneRoomOf(circuit, config);
   if (!walls) return offset;
-  const m = Math.max(0, Math.min(walls.N, Math.round(metres)));
-  const lo = walls.keep - (walls.track[m] + walls.shift[m]);
-  const pinched = walls.garage[m] < walls.keep && walls.track[m] < walls.keep;
+  // Between the metres, linearly (no step from one metre to the next).
+  const at = (arr) => {
+    const x = Math.max(0, Math.min(walls.N, metres));
+    const i = Math.min(walls.N - 1, Math.floor(x));
+    return arr[i] + (arr[i + 1] - arr[i]) * (x - i);
+  };
+  const lo = walls.keep - (at(walls.track) + at(walls.shift));
+  const pinched = smoothstep(Math.max(0, walls.keep - at(walls.garage)) / walls.keep);
   const g = offset * lanes.side;
   // Never closer to the working lane than minSeparationM (the crews reach about 2 m out from their car).
-  const clamped = pinched ? g : Math.max(Math.min(lo, lanes.work - config.minSeparationM), g);
+  const clamped = g + (Math.max(Math.min(lo, lanes.work - config.minSeparationM), g) - g) * (1 - pinched);
   return clamped * lanes.side;
 };
 
