@@ -691,6 +691,13 @@ const phaseStep = (state, i, push) => {
     const edgeDist = offSide > 0 ? C.y[i] - room.hi : offSide < 0 ? room.lo - C.y[i] : 0;
     if (!C.granted[i] && edgeDist <= D.rejoin.edgeM && (clearAt(state, C, i, C.P[i]) || tooLong)) C.granted[i] = 1;
     if (offSide === 0) return true;
+    // PISTA-FLUIDA PF-4 ronda 3 (Albert Park 2012 pc-4: Vergne parado en la hierba en WIDE_BACK, vs = vy = 0, y la carrera
+    // sin terminar): a wide moment that came to a stop off the road drives back as any stopped car (DRIVE) once the
+    // episode passes rejoin.maxEpisodeSec.
+    if (tooLong) {
+      C.phase[i] = PH.DRIVE;
+      C.motion[i] = MOTION.OFF;
+    }
   } else if (phase === PH.SLIDE && tooLong) {
     C.phase[i] = PH.DRIVE;
     C.motion[i] = MOTION.OFF;
