@@ -830,6 +830,8 @@ function step(state, props, dt) {
     if (pose.gone) return;
     // HUD-PIT HP-0: the sideways offset, into and out of the pit lane too (three/pitLanePose.js; HP-4 fills it).
     pitLanePose(entry, pose, { target: lateralTarget.get(car.id) ?? 0, blend: Math.min(1, smooth(1.6)) });
+    // Development QA (PISTA-FLUIDA PF-1): the pose drawn this frame, for browser checks through window.__ocView.
+    if (process.env.NODE_ENV !== "production") entry.devPose = pose;
     const x = pose.x - Math.sin(pose.heading) * entry.lateral;
     const z = pose.y + Math.cos(pose.heading) * entry.lateral;
     const spec = object.userData.spec;

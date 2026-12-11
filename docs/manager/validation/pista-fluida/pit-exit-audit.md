@@ -519,6 +519,18 @@ ella) y el borde que se ensancha en la boca de la calle. Huellas del modo por pa
 `simBalance`, `pitEntry` (36/36), `pitPathAudit`, `safetyCar` en verde; `lateral.test`/`lateral1988.test` SIM-2 ya estaban
 en rojo en 9248f876 (mismos números con y sin el cambio).
 
+### En la app (12/12/2026, puerto 3111)
+
+Capturas con la cámara fija en el coche llamado (`steps-pf1-approach.json` para `overcut/frontend/scripts/playwright/hudPit.mjs`:
+paso `burst`, `window.__ocRaceCommand("requestPit", id)` y `window.__ocDebugCam` siguiendo al coche desde 16 m detrás y 11 m
+arriba; `Race3D.js` deja la pose dibujada en `window.__ocView` solo en desarrollo). Hojas de contactos de los últimos ~10 s
+antes de la entrada (`tools/assets/contact_sheet.py`): `pf1-approach-{before,after}-{bahrain2024,albertpark2012}.jpg`.
+«Antes» = el código de ahora sin el bloque `drift` en race-pit.json (el objetivo ya interpolado: sin el vaivén por celdas,
+solo el ir al borde nada más llamarlo). Baréin 2024: antes el coche cruzaba la T13-T14 atravesado hacia el lado del pit
+(fotogramas 031-039); después las toma por la trazada y se abre en la recta de meta. Albert Park 2012: en la de después salió
+el coche de seguridad (accidente de la vuelta 1), el coche entra en el tren y sigue la trazada hasta la T16. Los fotogramas
+sueltos no se versionan (56 MB): se rehacen con el mismo guion.
+
 ## 7. Abierto
 
 - Calles del motor que cruzan muros (columna «calle del motor contra la malla»): revisión a mano con `review.pit` y
