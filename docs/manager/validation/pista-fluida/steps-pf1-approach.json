@@ -1,0 +1,12 @@
+[
+  {"click": "^×1$", "label": "x1"},
+  {"click": "^×4$", "label": "x4 to lap 3"},
+  {"wait": 50000},
+  {"click": "^×1$", "label": "x1"},
+  {"wait": 1500},
+  {"eval": "(() => { const v = window.__ocView; if (!v || !window.__ocRaceCommand) return 'no hooks'; const c = v.circuit; const fr = (x) => x - Math.floor(x); const toEntry = (e) => (e.devPose && Number.isFinite(e.devPose.progress) ? fr(c.pit.entry - fr(e.devPose.progress)) * c.length : -1); let best = null; for (const [id, e] of v.cars) { const m = toEntry(e); if (e.object.visible && !(e.devPose && e.devPose.inPit) && m > 1200 && (!best || m < best.m)) best = { id, m }; } if (!best) return 'no car far enough'; const s = window.__pf1 = { id: best.id, prev: null, dir: null, toEntry: best.m, mode: null, lane: 0 }; window.__ocRaceCommand('requestPit', s.id, null); clearInterval(window.__pf1Timer); window.__pf1Timer = setInterval(() => { const e = window.__ocView && window.__ocView.cars.get(s.id); if (!e) return; const p = e.object.position; if (s.prev) { const dx = p.x - s.prev.x; const dz = p.z - s.prev.z; const L = Math.hypot(dx, dz); if (L > 0.05) s.dir = [dx / L, dz / L]; } s.prev = { x: p.x, z: p.z }; const d = s.dir || [0, 1]; window.__ocDebugCam = { pos: [p.x - d[0] * 16, p.y + 11, p.z - d[1] * 16], look: [p.x + d[0] * 12, p.y, p.z + d[1] * 12], fov: 60 }; s.mode = e.pitLaneMode; if (s.mode === 'lane') s.lane += 1; else s.toEntry = toEntry(e); }, 16); return { id: s.id, toEntry: Math.round(best.m) }; })()"},
+  {"wait": 1500},
+  {"shot": "called"},
+  {"burst": {"startWhen": "Boolean(window.__pf1) && window.__pf1.mode !== 'lane' && window.__pf1.toEntry > 0 && window.__pf1.toEntry < 700", "until": "Boolean(window.__pf1) && window.__pf1.lane > 150", "every": 150, "max": 200, "name": "approach", "timeout": 300000}},
+  {"eval": "window.__pf1 && { id: window.__pf1.id, mode: window.__pf1.mode, lane: window.__pf1.lane }"}
+]
