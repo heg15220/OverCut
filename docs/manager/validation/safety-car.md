@@ -73,3 +73,58 @@ dos; cada mitad de la barra se enciende con los colores de `broadcast.json scVie
 - La barra encendida no se ha visto en la app (antes de la salida está apagada); el parpadeo por mitades está cubierto
   por los tests.
 - El disco de rejilla de la parrilla, donde estaba la estrella, queda como un sensor oscuro.
+
+## PF-3: el SC se mueve como un SLS (11/12/2026)
+
+Requisitos: RF-SIM-10, RF-SIM-01, RF-3D-04, RNF-02, RNF-05, RNF-07 (docs/manager/PISTA-FLUIDA.md, PF-3). Rama `wp/pf-safetycar`.
+
+**Antes.** El motor llevaba al SC por la forma de la traza de un F1 escalada a su vuelta (`lapFactor`), con las rectas
+cortadas a la punta del coche de la era: frenadas instantáneas de hasta 41 m/s², 6 g laterales en Monza, 5 m/s² de
+aceleración a cualquier velocidad, salida del pit lane dibujada sobre el eje de la pista y desaparición en seco en la línea
+de entrada. El tren lo sujetaban un tope de ritmo fijo y pinzas de posición. La vista interpolaba en línea recta entre
+instantáneas y, en la app, el SC solo llegaba con el tick: quieto durante 0,2-0,4 s y salto de 6-20 m.
+
+**Ahora.**
+
+- `data/balance/safety-car-dynamics.json` (+ `engine/packs/schema/safety-car-dynamics.schema.json`): ficha del SLS AMG
+  (fuente: prensa de Mercedes-Benz 2009 para potencia, Cx, punta, 0-100 y batalla; NV para masa con equipo, tracción,
+  frenada, agarre lateral, área frontal, rodadura y rendimiento de transmisión), ritmo, conductor, pit lane, lateral, tren y
+  carrocería.
+- `engine/sim/safetyCar.js`: perfil por distancia sobre la curvatura de la trazada (√(agarre/κ), pasada adelante con
+  tracción y potencia contra resistencia, pasada atrás con frenos, círculo de fricción), fracción `share` de sus límites
+  buscada por bisección con la misma dinámica que se integra para que la vuelta dure `lapFactor` × vuelta base (SRS 4.2;
+  si ni al límite llega, va al límite); `driveToward` con subpasos, anticipación y tirón acotado; salida parado del final del
+  limitador, incorporación desde el borde del lado del box, vuelta de entrada hacia ese borde, calle hasta el limitador y
+  aparcado (`homeStep`, `sim.scHome` tras la bandera verde en las eras «sc1»). El tren y la reanudación siguen al de delante
+  (el líder al SC) con el término de interacción del IDM (`trainFollow`).
+- `components/raceClock.js liveSafetyCarAt`: Hermite con las velocidades del motor; `a`, `lat`, `latV`, `laneS` suavizados y
+  el cambio calle ↔ pista llevado por los metros recorridos. `engine/worker/raceSession.js`: el SC en cada paso del rastro.
+  `three/Race3D.js`: lo lee a la hora de cada fotograma (`scSample`), balanceo, cabeceo y dirección filtrados por la
+  suspensión. `three/safetyCarView.js`: trazada + lateral del motor, calle de boxes dibujada, unión con los extremos de la
+  calle, `scAttitudeOf`. `three/assets/safetyCarAsset.js`: carrocería y barra en un pivote (`chassis`), ruedas delanteras
+  que giran (`poseLevel`).
+
+**Medidas** (motor: Albert Park 2012, Baréin, Monza y Mónaco 2024, un SC a los 900 s; dibujado a 60 fps con las funciones de
+la vista; app: Baréin 2024 a x4, `window.__ocScTrace`):
+
+| Medida | Antes | Después |
+|---|---|---|
+| Frenada máxima del SC (motor) | 21-41 m/s² | 10,6-11,6 m/s² (frenos 11,2 + resistencia) |
+| Lateral máxima v²κ en la trazada | 28-62 m/s² | ≤ 10,1 m/s² (agarre 9,8) |
+| Aceleración | 5 m/s² fija | ≤ 6,6 m/s², cae con la velocidad |
+| Tirón | 80-120 m/s³ | ≤ 25 m/s³ |
+| Vuelta del SC frente a `lapFactor` | exacta (forma de F1) | Mónaco exacta (share 0,98); Albert Park +2,7 %, Baréin +1,4 %, Monza +3,6 % al límite |
+| Dibujado: aceleración por fotograma | 320-380 m/s² máx. | p99 en ventana de 0,1 s 11-12 m/s² |
+| Dibujado: salto calle ↔ pista | 6-10 m | ≤ 0,21 m por encima de v/60 |
+| Tren: p99 de \|Δv/Δt\| entre pasos | 45-55 m/s² | 13-19 m/s² |
+| Tren: pasos retenidos por pinza | 900-3400 | 0-1 |
+| Duración del SC (despliegue → reanudación) | 404-756 s | 418-768 s |
+| App: aceleración dibujada (0,2 s) p99 / máx. | quieto la mitad de los fotogramas, saltos de 6-20 m | 11,4 / 14,1 m/s²; balanceo ≤ 2,3°, cabeceo ≤ 1,4°, dirección ≤ 17,5° |
+
+Capturas: `pista-fluida/pf3-onboard-1920x1080-*.jpg` (salida del pit lane, costado, detrás, delante, tren, TV).
+Para forzar un SC en desarrollo: `window.__ocRaceCommand("devSafetyCar")` (solo builds de desarrollo).
+
+**Abierto.** Todas las eras se mueven como el SLS (el GLB es el SLS; los modelos reales por época en `race-sim.json
+safetyCar.sc.cars` quedan para cuando haya GLB). En tres circuitos el SLS al límite no llega a `lapFactor` (vuelta medida
+con los SC de 2023-2025, más rápidos): el tren va 1-4 % más lento esas vueltas que el modo rápido (equivalencia 4.2 en
+verde). Ruido de rumbo de las splines en la meta y en los recortes de los pianos (picos aislados de un fotograma).

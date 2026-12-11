@@ -470,6 +470,15 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const { career } = useManager();
   // HUD-R: window.__ocHud for the browser checks of the incident states (development only; hudPreview.js).
   useEffect(() => installHudPreview(), []);
+  // PF-3: development only, the race's orders from the browser (window.__ocRaceCommand("devSafetyCar") brings out a
+  // safety car to check its motion; engine/worker/raceSession.js).
+  useEffect(() => {
+    if (process.env.NODE_ENV === "production" || typeof window === "undefined" || !source.command) return undefined;
+    window.__ocRaceCommand = (name, ...args) => source.command(name, ...args);
+    return () => {
+      delete window.__ocRaceCommand;
+    };
+  }, [source]);
   const current = source.current;
   const { circuit, lapRef } = source;
   const userCars = current.cars.filter((car) => car.isUser);
@@ -1344,6 +1353,9 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
               // shot on TV (scripts, SC sequences, framing), the session's place and hour for the sun, the engine's
               // weather and spray (in `cars` order), and the camera bus the sound's ear sits on.
               sc={scNow ?? null}
+              // PF-3: the safety car read at every frame's race time, as the cars are (`sample`): `sc` alone was the
+              // last render's, so the drawn car stood still between renders and then jumped 6-20 m.
+              scSample={source.safetyCar}
               director={cameraMode === "tv" ? director.current : null}
               session={raceSession}
               weather={frameWeather}

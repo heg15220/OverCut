@@ -89,7 +89,8 @@ import { boxPointOf, etaToBox, stepSequence } from "../components/director/pitSe
 import { isTopCut, paceCut } from "./cutPacing";
 import { recordReplay, replayFrameAt, replayPoseAt, tracksideFor } from "../components/replay/replayBuffer";
 import broadcast from "../data/balance/broadcast.json";
-import { isScSnapshot, scLightLevels, scLightsOn, scPoseOf } from "./safetyCarView";
+import scDynamics from "../data/balance/safety-car-dynamics.json";
+import { easeAttitude, isScSnapshot, scAttitudeOf, scLightLevels, scLightsOn, scPoseOf } from "./safetyCarView";
 import { createSafetyCarAsset, safetyCarAsset } from "./assets/safetyCarAsset";
 import { createRenderer, environmentFor } from "./studio";
 import { carAssetFor, circuitAssetFor } from "./assets/manifest";
@@ -202,35 +203,46 @@ const unwrap = (from, to) => {
 /**
  * A generic safety car: a low coupÃ© with a light bar in two halves that flash in turn (CAM-5,
  * broadcast.json scView.model and scLights; no make or livery of a real one). `setLights([l, r])`
- * sets each half's brightness (0..1), `roll(metres)` turns the wheels.
+ * sets each half's brightness (0..1), `roll(metres)` turns the wheels; PF-3: `setAttitude({ pitch, roll, steer })`
+ * pitches (+ nose up) and rolls (+ right side down) the body on a pivot (safety-car-dynamics.json view.pivotHeightM)
+ * and steers the front wheels (+ right), as the GLB does (three/assets/safetyCarAsset.js poseLevel).
  */
 const buildSafetyCar = () => {
   const look = SC_VIEW.model;
   const group = new THREE.Group();
   const paint = new THREE.MeshPhysicalMaterial({ color: look.paint, metalness: 0.7, roughness: 0.25, clearcoat: 1 });
   const dark = new THREE.MeshStandardMaterial({ color: look.dark, roughness: 0.3, metalness: 0.4 });
+  const pivotY = SC_BODY.pivotHeightM;
+  const chassis = new THREE.Group();
+  chassis.position.y = pivotY;
+  chassis.rotation.order = "YZX";
+  group.add(chassis);
   const body = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.7, 1.95), paint);
-  body.position.y = 0.55;
+  body.position.y = 0.55 - pivotY;
   const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.5, 1.6), dark);
-  cabin.position.set(-0.3, 1.1, 0);
-  group.add(body, cabin);
+  cabin.position.set(-0.3, 1.1 - pivotY, 0);
+  chassis.add(body, cabin);
   // The light bar: one half on each side of the roof.
   const halves = [0.3, -0.3].map((z) => {
     const material = new THREE.MeshStandardMaterial({ color: look.lightBase, emissive: look.lightOn, emissiveIntensity: look.emissiveOn });
     const half = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.12, 0.58), material);
-    half.position.set(-0.3, 1.42, z);
-    group.add(half);
+    half.position.set(-0.3, 1.42 - pivotY, z);
+    chassis.add(half);
     return material;
   });
   const lit = new THREE.Color(look.lightBase);
   const off = new THREE.Color(look.lightOff);
   const wheels = [];
+  const steering = [];
   [[1.45, 0.88], [1.45, -0.88], [-1.45, 0.88], [-1.45, -0.88]].forEach(([x, z]) => {
+    const hub = new THREE.Group();
+    hub.position.set(x, 0.33, z);
     const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.28, 20), dark);
     wheel.rotation.x = Math.PI / 2;
-    wheel.position.set(x, 0.33, z);
-    group.add(wheel);
+    hub.add(wheel);
+    group.add(hub);
     wheels.push(wheel);
+    if (x > 0) steering.push(hub);
   });
   group.traverse((node) => {
     node.castShadow = true;
@@ -250,10 +262,19 @@ const buildSafetyCar = () => {
       wheel.rotation.y = -spun / 0.33;
     });
   };
+  // Here +X is forward and +Z the right: nose up = +Z rotation, right side down = +X rotation, steer right = −Y.
+  group.userData.setAttitude = ({ pitch = 0, roll = 0, steer = 0 } = {}) => {
+    chassis.rotation.z = pitch;
+    chassis.rotation.x = roll;
+    steering.forEach((hub) => {
+      hub.rotation.y = -steer;
+    });
+  };
   return group;
 };
 
 const SC_VIEW = broadcast.scView;
+const SC_BODY = scDynamics.view;
 
 /**
  * INCIDENTS INC-5: a car's axles and half tracks in its own frame (+x forward from the middle of the wheelbase), for the
@@ -287,10 +308,10 @@ const partCopyOf = (state, id, part) => {
   return copy;
 };
 
-export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights, sc, safetyCar, teams, onPick, labels, clock, sample, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, grandPrixId = null, round = null, crowd = null, incidents = null }) {
+export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights, sc, scSample, safetyCar, teams, onPick, labels, clock, sample, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, grandPrixId = null, round = null, crowd = null, incidents = null }) {
   const mount = useRef(null);
   const props = useRef({});
-  props.current = { cars, focusId, mode, wet, lights, sc, safetyCar, onPick, clock, sample, year, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, crowd, incidents };
+  props.current = { cars, focusId, mode, wet, lights, sc, scSample, safetyCar, onPick, clock, sample, year, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, crowd, incidents };
   const world = useRef(null);
 
   // Renderer, sky, sun and camera: once.
@@ -986,7 +1007,9 @@ function step(state, props, dt) {
   // `safetyCar` from a view that hands the snapshot over under that name), never a fixed distance
   // ahead of the leader; a plain pose handed over is drawn as it is. Not in a replay: the buffer
   // has no safety car, and the view invents none.
-  const scGiven = isScSnapshot(scSnapshot) ? scSnapshot : isScSnapshot(safetyCar) ? safetyCar : null;
+  // PF-3: at this frame's race time when the view hands over its reader (`scSample`, LiveRace), else the snapshot.
+  const scFrame = !replayed && props.scSample && tau !== null && isScSnapshot(scSnapshot) ? props.scSample(tau) : scSnapshot;
+  const scGiven = isScSnapshot(scFrame) ? scFrame : isScSnapshot(safetyCar) ? safetyCar : null;
   let sc = replayed ? null : scGiven ? scPoseOf(scGiven, circuit, year) : safetyCar && Number.isFinite(safetyCar.x) ? safetyCar : null;
   let scLit = Boolean(sc) && (scGiven ? scLightsOn(scGiven) : true);
   // CAM-4: before lights out the safety car waits behind the grid, in the years it exists (the director says so); lights off.
@@ -1010,6 +1033,20 @@ function step(state, props, dt) {
     object.visible = true;
     object.position.set(sc.x, ground, sc.y);
     object.rotation.y = -sc.heading;
+    // PF-3: the body pitches and rolls with the engine's acceleration and the path's curvature, the front wheels steer,
+    // behind the suspension's lag on the race clock (safety-car-dynamics.json view; still when the race is paused).
+    const attNow = Number.isFinite(tau) ? tau : state.viewTime || 0;
+    const attTarget = scGiven ? scAttitudeOf(scGiven, circuit, year) : { pitch: 0, roll: 0, steer: 0 };
+    state.scAtt = easeAttitude(state.scAtt, attTarget, Number.isFinite(state.scAttT) ? attNow - state.scAttT : 0);
+    state.scAttT = attNow;
+    object.userData.setAttitude?.(state.scAtt);
+    // Development only (PF-3): where the safety car is drawn, frame by frame, for browser checks of its motion
+    // (window.__ocScTrace: [{tau, wall, x, z, heading, pitch, roll, steer, inPit}], the last 3600 frames).
+    if (process.env.NODE_ENV !== "production" && typeof window !== "undefined" && scGiven) {
+      const trace = (window.__ocScTrace = window.__ocScTrace || []);
+      trace.push({ tau, wall: state.wallSec, s: scGiven.s, sampled: scFrame !== scSnapshot, x: sc.x, z: sc.y, heading: sc.heading, pitch: state.scAtt.pitch, roll: state.scAtt.roll, steer: state.scAtt.steer, inPit: Boolean(sc.inPit) });
+      if (trace.length > 3600) trace.splice(0, trace.length - 3600);
+    }
     // The light bar flashes on the view's own clock (broadcast.json scLights).
     object.userData.setLights(scLightLevels(state.viewTime || 0, scLit));
     state.scFocus = { x: sc.x, y: ground, z: sc.y, heading: sc.heading, speed: Number.isFinite(sc.v) ? sc.v : 0, share: scShare ?? 0, turn: 0, spec: null, item: null };
@@ -1017,6 +1054,8 @@ function step(state, props, dt) {
     if (state.safetyCar) state.safetyCar.visible = false;
     state.scLast = null;
     state.scFocus = null;
+    state.scAtt = null;
+    state.scAttT = undefined;
   }
 
   state.track?.setLights(typeof lights === "number" ? lights : 0);

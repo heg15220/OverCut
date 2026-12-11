@@ -67,12 +67,45 @@ describe("HUD-5 · the engine's safety car at the pictures' clock (raceClock)", 
 
   it("eases forward between two snapshots, across the line too", () => {
     const mirror = { snapshots: [shot(10, { phase: "TRAIN", s: 0.98, v: 40, lap: 7, lightsOn: true }), shot(10.25, { phase: "TRAIN", s: 0.02, v: 44, lap: 8, lightsOn: true })] };
+    // PF-3: Hermite on the two speeds (the faster end covers more of the stretch), the line crossed forward.
     const half = liveSafetyCarAt(mirror, 10.125);
-    expect(half.s).toBeCloseTo(0, 6);
+    const ds = 0.04;
+    expect(half.s).toBeCloseTo(1 - ds * (8 / 84) / 8, 9);
     expect(half.v).toBeCloseTo(42, 6);
     expect(half.phase).toBe("TRAIN");
     const quarter = liveSafetyCarAt(mirror, 10.0625);
-    expect(quarter.s).toBeCloseTo(0.99, 6);
+    expect(quarter.s).toBeGreaterThan(0.989);
+    expect(quarter.s).toBeLessThan(0.99);
+    expect(liveSafetyCarAt(mirror, 10.25).s).toBeCloseTo(0.02, 9);
+  });
+
+  it("PF-3: the drawn speed is continuous across snapshots (no kink at 60 fps)", () => {
+    // A car braking at 10 m/s² on a 5 km lap, a snapshot every 0.25 s.
+    const L = 5000;
+    const snaps = [];
+    let s = 0.3;
+    let v = 60;
+    for (let k = 0; k < 8; k += 1) {
+      snaps.push(shot(10 + k * 0.25, { phase: "TRAIN", s, v, lap: 3, lightsOn: true }));
+      const v1 = v - 10 * 0.25;
+      s += (0.5 * (v + v1) * 0.25) / L;
+      v = v1;
+    }
+    const mirror = { snapshots: snaps };
+    let prev = null;
+    let prevSpeed = null;
+    let worst = 0;
+    for (let t = 10.25; t <= 11.5; t += 1 / 60) {
+      const at = liveSafetyCarAt(mirror, t).s;
+      if (prev !== null) {
+        const speed = ((at - prev) * L) * 60;
+        if (prevSpeed !== null) worst = Math.max(worst, Math.abs(speed - prevSpeed) * 60);
+        prevSpeed = speed;
+      }
+      prev = at;
+    }
+    // 10 m/s² of braking, drawn within 15 m/s² (the linear easing drew 600 m/s² at every snapshot).
+    expect(worst).toBeLessThan(15);
   });
 
   it("is null when the engine sends none (no safety car invented), and too far from the pictures", () => {
