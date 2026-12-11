@@ -1,0 +1,8 @@
+[
+  {"wait": 25000},
+  {"shot": "race-live"},
+  {"eval": "(() => { const t = (window.__ocDrawTrace || []).filter((r) => !r.inPit && !r.garage); const out = { frames: 0, stalls: 0, tauBack: 0, jerkOver1500: 0, accOver80: 0, dtau: [] }; let pv = null, pa = null; for (let k = 1; k < t.length; k += 1) { const d = t[k].tau - t[k - 1].tau; if (!(d > 0)) { if (d === 0) out.stalls += 1; else out.tauBack += 1; continue; } out.dtau.push(d); const vx = (t[k].x - t[k - 1].x) / d, vz = (t[k].z - t[k - 1].z) / d; if (pv) { const ax = (vx - pv.x) / d, az = (vz - pv.z) / d; if (Math.hypot(ax, az) > 80) out.accOver80 += 1; if (pa) { if (Math.hypot(ax - pa.x, az - pa.z) / d > 1500) out.jerkOver1500 += 1; } pa = { x: ax, z: az }; } pv = { x: vx, z: vz }; out.frames += 1; } const s = out.dtau.sort((a, b) => a - b); out.dtauP50 = s[s.length >> 1]; out.dtauMax = s[s.length - 1]; delete out.dtau; return out; })()"},
+  {"wait": 20000},
+  {"shot": "race-live-2"},
+  {"eval": "(() => { const t = (window.__ocDrawTrace || []).filter((r) => !r.inPit && !r.garage); const out = { frames: 0, stalls: 0, tauBack: 0, jerkOver1500: 0, accOver80: 0 }; let pv = null, pa = null; for (let k = 1; k < t.length; k += 1) { const d = t[k].tau - t[k - 1].tau; if (!(d > 0)) { if (d === 0) out.stalls += 1; else out.tauBack += 1; continue; } const vx = (t[k].x - t[k - 1].x) / d, vz = (t[k].z - t[k - 1].z) / d; if (pv) { const ax = (vx - pv.x) / d, az = (vz - pv.z) / d; if (Math.hypot(ax, az) > 80) out.accOver80 += 1; if (pa) { if (Math.hypot(ax - pa.x, az - pa.z) / d > 1500) out.jerkOver1500 += 1; } pa = { x: ax, z: az }; } pv = { x: vx, z: vz }; out.frames += 1; } return out; })()"}
+]

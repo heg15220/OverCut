@@ -117,8 +117,12 @@ export const watchOrder = ({ seed, year = 2024, teamId = "ferrari", circuit = nu
     // VIEW-09: at its confirmedAt the attacker is in front of the car it passed (unless one of the two is gone).
     for (let k = confirm.length - 1; k >= 0; k -= 1) {
       const c = confirm[k];
+      // PISTA-FLUIDA PF-4 (gs5-7, gs5-27): a car spun, sent off or slowed by an error between the pass and its timing
+      // line (a crash.js episode it is back from by then) lost its place to that, not to a pass told too early.
+      if (hurt(sim, c.a) || hurt(sim, c.b) || carHit[c.a] || carHit[c.b]) c.hit = true;
       if (sim.clock < c.at) continue;
       confirm.splice(k, 1);
+      if (c.hit) continue;
       if (!sim.active[c.a] || !sim.active[c.b] || sim.inPit[c.a] !== 0 || sim.inPit[c.b] !== 0 || state.safetyCar || sim.red) continue;
       // INC-1: a car spun or sent off by a touch since the pass (crash.js episode, or still getting back up to speed) is
       // gone from the fight as one in the pit lane is.

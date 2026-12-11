@@ -884,11 +884,20 @@ export const poseAt = (circuit, share) => {
   const c = P[(lo + 2) % n];
   const k = (target - d[lo]) / (d[lo + 1] - d[lo] || 1);
   const h0 = circuit.heading[lo % n];
-  let h1 = circuit.heading[(lo + 1) % n];
-  while (h1 - h0 > Math.PI) h1 -= TAU;
-  while (h1 - h0 < -Math.PI) h1 += TAU;
+  const near = (h) => {
+    let out = h;
+    while (out - h0 > Math.PI) out -= TAU;
+    while (out - h0 < -Math.PI) out += TAU;
+    return out;
+  };
+  const h1 = near(circuit.heading[(lo + 1) % n]);
   const speed = circuit.speed[lo % n] + (circuit.speed[(lo + 1) % n] - circuit.speed[lo % n]) * k;
-  return { x: catmull(z.x, a.x, b.x, c.x, k), y: catmull(z.y, a.y, b.y, c.y, k), heading: h0 + (h1 - h0) * k, speed };
+  // PISTA-FLUIDA PF-4 (a) (RF-3D-03, RF-3D-04): the heading through the samples either side too (Catmull-Rom, as the
+  // position), so the road's normal turns with a continuous rate - interpolated linearly, its rate jumped at every
+  // sample and a car drawn metres off the centreline (racing line + lateral) jumped in speed there (0,4 m/s at 75 m/s
+  // and 3 m off it, a 1500 m/s³ frame at every sample of a corner; three/drawnFlow.js).
+  const heading = catmull(near(circuit.heading[(lo - 1 + n) % n]), h0, h1, near(circuit.heading[(lo + 2) % n]), k);
+  return { x: catmull(z.x, a.x, b.x, c.x, k), y: catmull(z.y, a.y, b.y, c.y, k), heading, speed };
 };
 
 /**

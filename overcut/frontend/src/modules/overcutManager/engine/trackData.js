@@ -28,6 +28,7 @@
 
 import calibrated from "../data/splines.json";
 import raceSim from "../data/balance/race-sim.json";
+import physicsData from "../data/balance/race-physics.json";
 import { lineCurvature, minCurvatureLine } from "./racingLineSolver";
 import { poseAt } from "./trackGeometry";
 import { kerbSidesFor, kerbsInFightOn, maxKerbReach } from "./trackKerbs";
@@ -37,6 +38,43 @@ export { lineCurvature, minCurvatureLine, normalsOf } from "./racingLineSolver";
 const DEFAULTS = calibrated.defaults || {};
 
 const decode = (values, scale) => Float64Array.from(values, (v) => v / scale);
+
+/**
+ * PISTA-FLUIDA PF-4 (a) (RF-3D-03, RF-3D-04, RF-SIM-01; race-physics.json lateral.line): the racing line of a measured
+ * circuit comes in decimetres - a staircase of 0.1 m every few samples, which Catmull-Rom turned into a sideways shimmy
+ * and a heading wiggle every 0.15 s at speed. Decoded, it is smoothed with a circular Gaussian of sigma `sigmaM` metres
+ * along the centreline (`dist`, the samples' own spacing) and kept inside the room the line had (the half widths less
+ * `margin`). Only + - * / and Math.exp (RNF-05). `sigmaM` 0 leaves it as decoded.
+ */
+export const smoothLine = (line, dist, length, wl, wr, margin, sigmaM) => {
+  const n = line.length;
+  if (!(sigmaM > 0) || n < 3) return line;
+  const out = new Float64Array(n);
+  const reach = 3 * sigmaM;
+  const at = (k) => (k < n ? dist[k] : length);
+  for (let i = 0; i < n; i += 1) {
+    let sum = line[i];
+    let weight = 1;
+    for (let side = -1; side <= 1; side += 2) {
+      for (let s = 1; s < n; s += 1) {
+        const k = (i + side * s + n * 4) % n;
+        let gap = side > 0 ? at(k) - at(i) : at(i) - at(k);
+        if (gap < 0) gap += length;
+        if (gap > reach) break;
+        const w = Math.exp(-(gap * gap) / (2 * sigmaM * sigmaM));
+        sum += line[k] * w;
+        weight += w;
+      }
+    }
+    const lo = -(wl[i] - margin);
+    const hi = wr[i] - margin;
+    const v = sum / weight;
+    out[i] = lo <= hi ? (v < lo ? lo : v > hi ? hi : v) : v;
+  }
+  return out;
+};
+
+const LINE_SMOOTH_M = physicsData.lateral.line ? physicsData.lateral.line.smoothMetres : 0;
 
 const cache = new WeakMap();
 
@@ -52,13 +90,16 @@ export const trackDataFor = (circuit, splines = calibrated.splines || {}, defaul
   const spline = id ? splines[id] : null;
   let data;
   if (spline && spline.line && spline.line.length === n && spline.wl?.length === n && spline.wr?.length === n) {
+    const wl = decode(spline.wl, 10);
+    const wr = decode(spline.wr, 10);
+    const marginM = spline.trackMarginM ?? defaults.marginM;
     data = {
       source: "mesh",
-      wl: decode(spline.wl, 10),
-      wr: decode(spline.wr, 10),
-      line: decode(spline.line, 10),
+      wl,
+      wr,
+      line: smoothLine(decode(spline.line, 10), circuit.dist, circuit.length, wl, wr, marginM ?? 0, LINE_SMOOTH_M),
       kappa: spline.kappa?.length === n ? decode(spline.kappa, 1e4) : lineCurvature(circuit.points, decode(spline.line, 10), defaults.curvatureSpan ?? 2),
-      marginM: spline.trackMarginM ?? defaults.marginM,
+      marginM,
     };
   } else {
     const half = defaults.halfWidthM;
@@ -166,7 +207,7 @@ export const lineGeometryFor = (circuit) => {
  * Returns { offset, angle, line } with `offset` the line's part once clamped (offset + lat is the car's
  * distance from the centreline) and `line` the racing line's own offset there, before the clamp.
  */
-export const lineAt = (circuit, P, lat = 0) => {
+export const lineAt = (circuit, P, lat = 0, trackLimit = false) => {
   const geometry = lineGeometryFor(circuit);
   const { offsets, angles } = geometry;
   const n = offsets.length;
@@ -180,7 +221,12 @@ export const lineAt = (circuit, P, lat = 0) => {
   const line = h(offsets[before], offsets[i], offsets[j], offsets[after]);
   let offset = line;
   const angle = h(angles[before], angles[i], angles[j], angles[after]);
-  const room = roomBetween(geometry, i, j, k);
+  // PISTA-FLUIDA PF-4 (c): `trackLimit` (the view's own drawing, three/racingLine.js) keeps line + lateral inside the
+  // track limit the engine keeps (lateral.js wheelLo / wheelHi: one wheel on the track), not the kerb-aware room - a car
+  // the engine had legally beyond it in a fight was pulled in and let out where a kerb began (half a metre in two
+  // frames). The engine's own placement (positionAt) keeps the room: drawn further out there, the box gate let 47 %
+  // more passes through at Monza 2022.
+  const room = roomBetween(geometry, i, j, k, trackLimit);
   if (room) {
     const total = Math.max(Math.min(room.left, room.right), Math.min(Math.max(room.left, room.right), offset + lat));
     offset = total - lat;
@@ -189,11 +235,12 @@ export const lineAt = (circuit, P, lat = 0) => {
 };
 
 /** The drawable room between samples i and j (k of the way): as lineAt clamps, null without measured widths. */
-const roomBetween = ({ wl, wr, marginM, kerbs, kerbReach }, i, j, k) => {
+const roomBetween = ({ wl, wr, marginM, kerbs, kerbReach }, i, j, k, trackLimit = false) => {
   if (!wl || !wr) return null;
   const kerbed = kerbs && kerbsInFightOn();
   const wli = wl[i] + (wl[j] - wl[i]) * k;
   const wri = wr[i] + (wr[j] - wr[i]) * k;
+  if (trackLimit && kerbed) return { left: -(wli + kerbReach), right: wri + kerbReach };
   const left = -(kerbed && (kerbs.left[i] || kerbs.left[j]) ? wli + kerbReach : wli - marginM);
   const right = kerbed && (kerbs.right[i] || kerbs.right[j]) ? wri + kerbReach : wri - marginM;
   return { left, right };

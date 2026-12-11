@@ -98,10 +98,14 @@ describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and
   // failure symptom (INCIDENTS §4.4: a progressive failure limps with smoke before it stops; deliberate).
   // 2012 and 2026 re-recorded on 10/12/2026 on wp/drv-ml (DRV-ML): on the real packs the drivers rate by the trained
   // model's media and its extraction enters the pace (drivers/model.js; deliberate). 2024 (kit context, no model) is unchanged.
+  // All three re-recorded on 11/12/2026 on wp/pf-race (PISTA-FLUIDA PF-4, deliberate): the pace filter, manoeuvre costs
+  // paid off the throttle, flat-out bends weighted as straights for the step pace, the racing line decoded without its
+  // decimetre steps, the road's heading through Catmull-Rom and the claim's edge gained at claim.edgeAccel.
+  // Again on 11/12/2026 (PF-4 second round, deliberate): a pass alongside at the apex consolidates (claim.consolidate).
   const RECORDED = {
-    2024: "820782fc02df4e9b615db01440d85542430c62bb9e39f989c530354035efa0df",
-    2012: "4567eedcd9e8ca792f42c6d7f01462ee53b3b2fe7e51caecf22c3e81f8c629a2",
-    2026: "562aa6eed9c9aaf53a9c3c9f38821a776eb08c0cb517a878fe3ae05f031cf092",
+    2024: "90628970149bdf27dcbcf7d9f330368cf3f79b5532240e8cce0782f79a0e1130",
+    2012: "d8ab52d88a42c9e677cd769462f6f100d798d7db841c3e6fb5aa3d869dc7d067",
+    2026: "135ec270e25bf2150529a32225e9fe2c9fc3173382181385d68408e1376e39d3",
   };
   // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).
   [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {

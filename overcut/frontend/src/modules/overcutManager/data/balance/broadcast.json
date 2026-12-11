@@ -365,6 +365,9 @@
       "toleranceMetres": 0.05,
       "maxPushMetres": 2.5,
       "passes": 8,
+      "smoothRateMps": 6,
+      "smoothOmega": 18,
+      "smoothNote": "PISTA-FLUIDA PF-4 (a) (11/12/2026; RF-3D-04, RNF-02): la corrección de la pasada de seguridad se recuerda entre fotogramas (three/viewOverlap.js createSafetyPass) y la sigue con un muelle críticamente amortiguado de smoothOmega rad/s a como mucho smoothRateMps (al aplicarla y al soltarla, sin quiebros): antes aparecía y desaparecía de golpe, hasta 1,8 m en un fotograma en una lucha (Baréin 2024, three/drawnFlow.js). Una superposición que llega más deprisa se ve unos fotogramas en vez de un salto. Diseño propio.",
       "status": "pending",
       "note": "CAM-3 (no-overlap-view, F1M24-GAMEPLAY §2.9): pasada de seguridad de three/viewOverlap.js en Race3D.step. Cajas orientadas (giro dibujado, three/drawnYaw.js; antes el rumbo de la pose) del ancho y largo de la era (race-physics.json lateral.eras, lo que el motor garantiza; el spec del modelo si falta la era) entre coches en pista a menos de una diagonal. Solo corrige si las cajas se meten una en otra más de toleranceMetres, y entonces aparta al de detrás por el eje de menor penetración (atrás si van en fila; de lado, hasta la holgura lateral.clearanceMetres, si van en paralelo), como mucho maxPushMetres por fotograma y en 'passes' rondas para no empujarlo contra un tercero. Cada pareja corregida se cuenta (viewOverlapStats): el contador está para ver bugs del motor, no para taparlos. Diseño propio."
     },

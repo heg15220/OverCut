@@ -201,6 +201,67 @@ export const wakePullOuts = (ordered, quick = QUICK_REPLAY) => {
   return targets;
 };
 
+/**
+ * PISTA-FLUIDA PF-4 (a) (RF-3D-04, RNF-02; broadcast.json viewSafety.overlap.smoothRateMps): the safety pass with a memory
+ * between frames, as Race3D runs it. Each frame the pass says how far each car must be moved (overlapPass); what is drawn
+ * moves towards that at most `rate` m/s - when the push comes and when it goes - instead of appearing and vanishing in one
+ * frame (a jump on screen, up to 1,8 m in a fight). A car with no push and none left is not kept. `frame(cars, box, dt)`
+ * returns Map(id → { dx, dz }) like overlapPass's fixes; `stats` counts frames, corrections and the push still owed. View
+ * only (RNF-05).
+ */
+export const createSafetyPass = (rate = OVERLAP.smoothRateMps, omega = OVERLAP.smoothOmega) => {
+  const shown = new Map();
+  const stats = { frames: 0, corrections: 0, owedFrames: 0, worstOwed: 0 };
+  const pass = {
+    stats,
+    // The stateless pass's own result of the last frame (Race3D counts it, countOverlap).
+    last: null,
+    frame: (cars, box, dt) => {
+      const result = overlapPass(cars, box);
+      pass.last = result;
+      stats.frames += 1;
+      stats.corrections += result.corrections;
+      const out = new Map();
+      const smooth = Number.isFinite(rate) && rate > 0 && dt !== null && dt >= 0;
+      const present = new Set();
+      cars.forEach((car) => {
+        present.add(car.id);
+        const want = result.fixes.get(car.id) || { dx: 0, dz: 0 };
+        let now;
+        if (!smooth) now = { dx: want.dx, dz: want.dz, vx: 0, vz: 0 };
+        else {
+          // A critically damped spring towards the push this frame asks for, its speed within `rate`: the push comes and
+          // goes with a continuous speed (no kink on screen either).
+          const was = shown.get(car.id) || { dx: 0, dz: 0, vx: 0, vz: 0 };
+          let vx = was.vx + (omega * omega * (want.dx - was.dx) - 2 * omega * was.vx) * dt;
+          let vz = was.vz + (omega * omega * (want.dz - was.dz) - 2 * omega * was.vz) * dt;
+          const speed = Math.hypot(vx, vz);
+          if (speed > rate) {
+            vx *= rate / speed;
+            vz *= rate / speed;
+          }
+          now = { dx: was.dx + vx * dt, dz: was.dz + vz * dt, vx, vz };
+          const owed = Math.hypot(want.dx - now.dx, want.dz - now.dz);
+          if (owed > box.tolerance) {
+            stats.owedFrames += 1;
+            if (owed > stats.worstOwed) stats.worstOwed = owed;
+          }
+        }
+        if (Math.abs(now.dx) + Math.abs(now.dz) + Math.abs(now.vx) + Math.abs(now.vz) > 1e-6) {
+          shown.set(car.id, now);
+          out.set(car.id, { dx: now.dx, dz: now.dz });
+        } else shown.delete(car.id);
+      });
+      shown.forEach((_, id) => {
+        if (!present.has(id)) shown.delete(id);
+      });
+      return out;
+    },
+    reset: () => shown.clear(),
+  };
+  return pass;
+};
+
 const stats = { frames: 0, corrections: 0, worst: -Infinity };
 
 /** Count one frame's corrections (development counter, F1M24-GAMEPLAY §2.9). */

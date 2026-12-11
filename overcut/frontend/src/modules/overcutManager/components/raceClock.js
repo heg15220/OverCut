@@ -462,6 +462,51 @@ export const contractAt = (a, b, f, index, near) => {
 };
 
 /**
+ * PISTA-FLUIDA PF-4 (a) (petición del usuario del 11/12/2026: los coches van a «saltitos» en recta y en curva; RF-SIM-01,
+ * RF-3D-04, RNF-02): the value at share `f` of the span [t1, t2] of a curve through four samples (t0, y0) … (t3, y3) of
+ * the engine (its snapshots before, at both ends and after the span) that is continuous in value, speed and acceleration
+ * across every snapshot (C2): a quintic Hermite whose speed and acceleration at each end are the three-point finite
+ * differences of the samples around that end - the same at the end of one span and the start of the next, so nothing
+ * jumps at a snapshot. The engine's step speed `v` is the average over the step before a snapshot, not the speed at it:
+ * easing each span with those averages rescaled to the span (the cubic before, 26/11/2026) left the speed different on
+ * the two sides of every snapshot - 7,5 m/s in one frame where the braking starts, a 45 g frame (Bahrain 2024, flow-1).
+ * `bounded`: the value stays between y1 and y2 (a car never moves back, nor beyond the next place the engine gave it);
+ * `monotone`: Fritsch-Carlson speeds at the ends (for a value that turns back, like the lateral). Pure.
+ */
+export const quinticThrough = (t0, y0, t1, y1, t2, y2, t3, y3, f, bounded = true, monotone = false) => {
+  const h = t2 - t1;
+  if (!(h > 0)) return y1;
+  const h0 = t1 - t0 > 0 ? t1 - t0 : h;
+  const h2 = t3 - t2 > 0 ? t3 - t2 : h;
+  const s0 = (y1 - y0) / h0;
+  const s1 = (y2 - y1) / h;
+  const s2 = (y3 - y2) / h2;
+  // Three-point derivatives at the two ends (per second, per second²), scaled to the span's own parameter f.
+  // `monotone` (a value that turns back, the lateral): the speed at an end is 0 where the samples turn and the harmonic
+  // mean of the two slopes otherwise (Fritsch-Carlson), so the curve never swings past a turning sample.
+  const slope = (left, right, hl, hr) => (monotone ? (left * right <= 0 ? 0 : (2 * left * right) / (left + right)) : (left * hr + right * hl) / (hl + hr));
+  const v1 = slope(s0, s1, h0, h) * h;
+  const v2 = slope(s1, s2, h, h2) * h;
+  const a1 = ((2 * (s1 - s0)) / (h0 + h)) * h * h;
+  const a2 = ((2 * (s2 - s1)) / (h + h2)) * h * h;
+  const f2 = f * f;
+  const f3 = f2 * f;
+  const f4 = f3 * f;
+  const f5 = f4 * f;
+  const y =
+    (1 - 10 * f3 + 15 * f4 - 6 * f5) * y1 +
+    (f - 6 * f3 + 8 * f4 - 3 * f5) * v1 +
+    (0.5 * f2 - 1.5 * f3 + 1.5 * f4 - 0.5 * f5) * a1 +
+    (0.5 * f3 - f4 + 0.5 * f5) * a2 +
+    (-4 * f3 + 7 * f4 - 3 * f5) * v2 +
+    (10 * f3 - 15 * f4 + 6 * f5) * y2;
+  if (!bounded) return y;
+  const lo = y1 < y2 ? y1 : y2;
+  const hi = y1 < y2 ? y2 : y1;
+  return y < lo ? lo : y > hi ? hi : y;
+};
+
+/**
  * Lap progress between two snapshots, eased with the engine's speeds at both ends (cubic Hermite)
  * instead of a straight line: the position and its speed stay continuous across snapshots. With a
  * straight line the speed was constant inside each 0,25 s step and jumped at every snapshot (~40
@@ -470,9 +515,15 @@ export const contractAt = (a, b, f, index, near) => {
  * the engine's line differ by a few per cent), and the result never leaves the step. Linear when
  * the trail has no speeds, the car is (nearly) still, or the step goes backwards.
  */
-export const easedProgress = (a, b, f, index) => {
+export const easedProgress = (a, b, f, index, pa = null, nb = null) => {
   const p0 = a.p[index];
   const dp = b.p[index] - p0;
+  // PISTA-FLUIDA PF-4 (a): with the snapshots either side, a C2 curve through the engine's own places (quinticThrough).
+  if (pa && nb && pa !== a && nb !== b && b.clock > a.clock && dp >= 0) {
+    const pp = pa.p[index];
+    const pn = nb.p[index];
+    if (Number.isFinite(pp) && Number.isFinite(pn) && pp <= p0 && pn >= p0 + dp) return quinticThrough(pa.clock, pp, a.clock, p0, b.clock, p0 + dp, nb.clock, pn, f, true);
+  }
   if (!a.v || !b.v || !(b.clock > a.clock) || !(dp > 0)) return p0 + dp * f;
   const va = a.v[index];
   const vb = b.v[index];
@@ -502,6 +553,11 @@ export const easedLateral = ({ a, b, f, pa = a, nb = b }, index) => {
   const lp = pa.l ? pa.l[index] : l0;
   const ln = nb.l ? nb.l[index] : l1;
   if (!Number.isFinite(lp) || !Number.isFinite(ln) || !Number.isFinite(d) || (a.pit && a.pit[index]) || (b.pit && b.pit[index])) return lin;
+  if (Math.abs(d) < 1e-9 && Math.abs(lp - l0) < 1e-9 && Math.abs(ln - l1) < 1e-9) return l0;
+  // PISTA-FLUIDA PF-4 (a): with real neighbours, the C2 quintic with Fritsch-Carlson speeds - the sideways speed and
+  // acceleration continuous across the snapshots (the cubic kept the speed but not the acceleration: a lateral jerk
+  // spike four times a second), still never past the two snapshots' values.
+  if (pa !== a && nb !== b && pa.clock < a.clock && nb.clock > b.clock) return quinticThrough(pa.clock, lp, a.clock, l0, b.clock, l1, nb.clock, ln, f, true, true);
   if (Math.abs(d) < 1e-9) return l0;
   const tangent = (left, right) => (left * right <= 0 ? 0 : (2 * left * right) / (left + right));
   // Slopes per step on each side (monotone: a tangent is 0 where the motion turns, harmonic mean otherwise).
@@ -551,9 +607,16 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
   const fromGrid = a.clock <= 0 && a !== b && !history.length && a.p[index] === 0 && b.p[index] !== 0;
   const slot = gridSlot(circuit, car);
   const gridShare = -slot.P;
-  let progress = fromGrid ? -gridShare + (b.p[index] + gridShare) * f : easedProgress(a, b, f, index);
-  // Never ahead of a line crossing the view has not reached yet.
-  if (progress > done + 1) progress = done + 0.9999;
+  // PISTA-FLUIDA PF-4 (a): through the snapshots either side too (C2: no jump in speed at a snapshot), unless one of the
+  // four is in the pit lane (its `p` is then the lane's own parametrisation).
+  const pitNear = (shot) => Boolean(shot.pit && shot.pit[index]);
+  const fourOnRoad = !pitNear(around.pa) && !pitNear(a) && !pitNear(b) && !pitNear(around.nb) && around.pa.clock > 0;
+  let progress = fromGrid ? -gridShare + (b.p[index] + gridShare) * f : easedProgress(a, b, f, index, fourOnRoad ? around.pa : null, fourOnRoad ? around.nb : null);
+  // Never ahead of a line crossing the view has not reached yet. PISTA-FLUIDA PF-4 (a): the engine times the crossing
+  // inside its step by the time share and the view draws the step's curve through the places, so the two can disagree
+  // by a fraction of a step - within one step's travel the drawn car goes on (held at the line, it stopped there and
+  // jumped a few metres a frame later, a 300 000 m/s³ frame at every crossing).
+  if (progress > done + 1 + (b.clock - a.clock) * Math.max(a.v ? a.v[index] : 0, b.v ? b.v[index] : 0, 1) / circuit.length) progress = done + 0.9999;
   const gridLat = slot.lat;
   let lat = fromGrid ? gridLat + (b.l[index] - gridLat) * f : easedLateral(around, index);
   let d = frac(progress);

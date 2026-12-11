@@ -80,7 +80,7 @@ import { gridSlotOf, positionAt } from "../trackData";
 import { cornerNoiseSigmaOf, coverChanceOf, profileFactorsOf, skillZ, triggerFactorOf } from "../drivers/skills";
 import { beginLeaderLap, finishRace, pitDecision, planLap, pushEvent, radioFor, retire, rivalCalls, rollFailure, wetnessAt } from "./lapModel";
 import physicsData from "../../data/balance/race-physics.json";
-import { buildTrackTables, dAt, dirtyAt, inCorner, isStreetCircuit, shapeAt, shapeAtTau, tauAtD } from "./trackTables";
+import { buildTrackTables, dAt, dirtyAt, fullBinsOf, inCorner, isStreetCircuit, shapeAt, shapeAtTau, tauAtD } from "./trackTables";
 import { PHASE, PHASE_NAMES, PIT_LANE_BALANCE, boxPosition, buildProfile, createLaneState, laneGeometry, limitSpeed, pitExitLineEvents, pitLinesFor, rejoinAccel, sampleProfile, timeAtS } from "./pitLane";
 import { stageAt, stageInfoAt, stopEvents } from "./pitStop";
 import { WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot } from "../weather";
@@ -101,38 +101,15 @@ export const SIM_BALANCE = balanceData;
 const RECOVERY = physicsData.mistake.recovery;
 
 const frac = (value) => value - Math.floor(value);
+/** PISTA-FLUIDA PF-4 (diagnostics): the cap that held a car's advance last step (sim.heldBy), the last one applied. */
+export const HELD_BY = Object.freeze({ NONE: 0, LEVEL: 1, SECOND: 2, YIELD: 3, MIN_GAP: 4, SETTLED: 5, GATE: 6 });
+/** PISTA-FLUIDA PF-4 (diagnostics): bits of what slowed a car's pace last step (sim.liftBy). */
+export const LIFT_BY = Object.freeze({ DELAY: 1, BLUE: 2, SQUEEZE: 4, COST: 8, BAND: 16, YELLOW: 32, DUEL: 64, CLEAN_AIR: 128, DIRTY: 256 });
 // OVERTAKE-AI §3.1 A1: how far short of level (metres) a car beside the car ahead is held - numerical, not balance.
 const LEVEL_EPS = 0.0005;
 
 /** g in m/s² (race-physics.json constants), to read the drive's accelerations as g for the tyre's load (SIM-6). */
 const G_ACCEL = physicsData.constants.g;
-const FULL_TOP_SHARE = physicsData.trace.fullThrottleTopShare;
-
-/**
- * Where the reference trace is on the power, per time-share bin (1): where it accelerates, and on the top-speed
- * plateau of each straight - within trace.fullThrottleTopShare of the peak that straight's run reaches before the
- * braking zone (the run of bins that does not slow). Holding the top speed down a straight is flat out, on every
- * straight and not only on the lap's fastest one (Monza 2024: OpenF1 76 % of the lap at full throttle).
- */
-const fullBinsOf = (vRef) => {
-  const M = vRef.length;
-  const peak = new Float64Array(M);
-  // Walking back from the start of a braking zone: the peak a non-slowing run reaches.
-  let start = 0;
-  for (let j = 0; j < M; j += 1) if (vRef[(j + 1) % M] < vRef[j]) { start = (j + 1) % M; break; }
-  let run = 0;
-  for (let k = 0; k < M; k += 1) {
-    const j = (start - 1 - k + 2 * M) % M;
-    const next = vRef[(j + 1) % M];
-    run = next < vRef[j] ? vRef[j] : Math.max(run, vRef[j]);
-    peak[j] = run;
-  }
-  return Uint8Array.from(vRef, (v, j) => {
-    const next = vRef[(j + 1) % M];
-    return next > v * 1.0005 || (next >= v && v >= peak[j] * FULL_TOP_SHARE) ? 1 : 0;
-  });
-};
-
 /** The quick mode's start stagger per grid slot (race-eras.json `start.gridSpacing`); here the slot is physical. */
 const START_SPACING = raceBalance.start.gridSpacing;
 
@@ -295,6 +272,14 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     // RF-SIM-04 (powertrain.js coastPlan): 1 when last step's place was cut below the car's free one by the traffic,
     // the safety car, the red flag's grid or the box gate (shapeDrive reads it where a lift-and-coast zone starts).
     heldStep: new Uint8Array(n),
+    // PISTA-FLUIDA PF-4 (diagnostics only, nothing in the race reads it): which cap held the car last step (HELD_BY).
+    heldBy: new Uint8Array(n),
+    // PISTA-FLUIDA PF-4 (race-physics.json trace.pace): the two stages of each car's pace filter (time share a second;
+    // NaN: start again from the raw pace).
+    paceA: new Float64Array(n).fill(NaN),
+    paceB: new Float64Array(n).fill(NaN),
+    // PISTA-FLUIDA PF-4 (diagnostics only): what slowed the car's pace last step (LIFT_BY bits).
+    liftBy: new Uint16Array(n),
     lapStart: new Float64Array(n),
     active: new Uint8Array(n),
     inPit: new Uint8Array(n),
@@ -1494,10 +1479,38 @@ export const wakeSideShare = (side, dLat) => {
   return off >= side.fade ? 0 : 1 - off / side.fade;
 };
 
+/** PISTA-FLUIDA PF-4 (race-physics.json trace.pace): the pace filter's settings. */
+const PACE = physicsData.trace.pace || { filterSec: 0, costOffThrottle: false };
+
+/**
+ * PISTA-FLUIDA PF-4 (a, b) (petición del usuario del 11/12/2026: saltitos en pantalla y minifrenadas a fondo al final de
+ * las rectas; RF-SIM-01, RF-SIM-06, RNF-05, RNF-07): car `i`'s pace this step, `rate × mult` (the share of the lap a
+ * second it would cover against the reference trace), through two first-order filters of trace.pace.filterSec / 2
+ * each, so it changes smoothly - continuous, with a continuous rate of change - however its parts jump (the budget's
+ * band at a corner's edge, the dirty air of each sample of a fast corner, a manoeuvre's cost, the tow ending). A filter
+ * keeps the mean, so the lap still lasts its budget. `filtered` false (safety car, red flag) passes the pace through and
+ * the filter follows it, so the field leaves a neutralisation from its pace there. Returns the multiplier to use.
+ */
+const pacedMult = (sim, i, rate, mult, filtered) => {
+  const q = rate * mult;
+  const tau = PACE.filterSec;
+  if (!filtered || !(tau > 0) || !(rate > 0) || !Number.isFinite(sim.paceA[i])) {
+    sim.paceA[i] = q;
+    sim.paceB[i] = q;
+    return mult;
+  }
+  const k = 1 - Math.exp(-(2 * sim.dt) / tau);
+  sim.paceA[i] += (q - sim.paceA[i]) * k;
+  sim.paceB[i] += (sim.paceA[i] - sim.paceB[i]) * k;
+  return sim.paceB[i] / rate;
+};
+
 /** Advance car `i` one step. */
 const advance = (state, i) => {
   const sim = state._sim;
   if (sim.inPit[i] !== 0 && sim.lane.cars.prof[i]) {
+    // PF-4: back on the road the pace filter starts again from the car's own pace (pacedMult).
+    sim.paceA[i] = NaN;
     advanceInLane(state, i);
     return;
   }
@@ -1536,6 +1549,7 @@ const advance = (state, i) => {
     return;
   }
   const paceRate = rate;
+  sim.liftBy[i] = 0;
 
   const N = sim.neutral && sim.neutral.ref === sc ? sim.neutral : null;
   // §5.4.1: no tow carried through a neutralisation; out of anyone's wake the excess fades with the car's own drag.
@@ -1564,7 +1578,15 @@ const advance = (state, i) => {
       const d = gapM - sim.side.spec.carLength;
       const side = wakeSideShare(sim.wakeSide, sim.lat[i] - sim.lat[a]);
       mult += towStep(W, i, dragCutOf(W.row, d, side), dt, tables.vRef ? tables.vRef[cell] : 0, sim.fullBin[cell] === 1);
-      if (inTurn) mult *= cornerRatioOf(W.kappa[cell], W.muq[cell], W.mug[cell], W.vRef ? W.vRef[cell] : 0, downforceCutOf(W.row, d, side));
+      // PISTA-FLUIDA PF-4 (b): with trace.pace.dirtyOffThrottle the dirty air costs nothing where the trace is flat out (on
+      // the power, not the grip). Off by default: it took the follower's loss calibrated in wake.physics (2025: 0,53 s a
+      // lap) and raised the passes 40 % (Bahrain 2024); the loss there is now smoothed by the pace filter instead of a
+      // step (LIFT_BY.DIRTY tags it, engine/sim/liftWatch.js).
+      if (inTurn && !(PACE.dirtyOffThrottle && sim.fullBin[cell] === 1)) {
+        const ratio = cornerRatioOf(W.kappa[cell], W.muq[cell], W.mug[cell], W.vRef ? W.vRef[cell] : 0, downforceCutOf(W.row, d, side));
+        if (ratio < 1) sim.liftBy[i] |= LIFT_BY.DIRTY;
+        mult *= ratio;
+      }
     } else if (sim.wakeSide) mult += airEffect(sim, sim.budget[i], gapS, inTurn, sim.dev[i], sim.tyreQ[i], sim.lat[i] - sim.lat[a]) * (inTurn ? sim.dirtyW ? sim.dirtyW[Math.min(tables.M - 1, (frac(sim.tau[i]) * tables.M) | 0)] : dirtyAt(tables, sim.tau[i]) : 1);
     else mult += airEffect(sim, sim.budget[i], gapS, inTurn, sim.dev[i], sim.tyreQ[i]) * (inTurn ? dirtyAt(tables, sim.tau[i]) : 1);
     if (gapS < balance.traffic.followWindowSec) sim.lapFlags[i] |= 8;
@@ -1576,7 +1598,10 @@ const advance = (state, i) => {
     // SIM-C4 (GS-11): with spray the gap and the lift grow (race.js cleanAirOf, the quick mode's rule).
     if (car.tactics && car.tactics.cleanAir && sim.lapDiff[i] === 0) {
       const air = cleanAirOf(sprayLevelOf(sim.sprayH[i], sim.rules.year ?? state.year));
-      if (gapS < air.targetGapSec) mult -= air.maxDropSecPerLap / sim.budget[i];
+      if (gapS < air.targetGapSec) {
+        mult -= air.maxDropSecPerLap / sim.budget[i];
+        sim.liftBy[i] |= LIFT_BY.CLEAN_AIR;
+      }
     }
     // Blue flags: a car about to be lapped moves over, once per car lapping it; both
     // lose the quick mode's time for it (race.js blueFlags).
@@ -1595,11 +1620,13 @@ const advance = (state, i) => {
     const straight = balance.duel.straight;
     // SIM-C2 (GS-06): side by side in a fast corner the pass takes at least lateral.alongsideByBand.fast.minAlongsideSec.
     mult += inCorner(tables, d0) ? bandEdgeCap(sim, i, d0, edge) : edge > 0 ? Math.min(edge, straight.attackerBoost) : Math.max(edge, -straight.defenderLoss);
+    if (edge < 0) sim.liftBy[i] |= LIFT_BY.DUEL;
     sim.lapFlags[i] |= 16;
   }
   // SIM-C2 (GS-06): side by side at the turn-in of a slow corner, the one losing it lifts until they are in file.
   if (sim.bandYield && sim.bandYield[i] >= 0) {
     mult *= sim.bandLift;
+    sim.liftBy[i] |= LIFT_BY.BAND;
     sim.lapFlags[i] |= 16;
   }
   if (sim.delay[i] > 0) {
@@ -1613,6 +1640,7 @@ const advance = (state, i) => {
     } else {
       const slow = sim.incident[i] ? sim.mistakeSlow[i] : balance.mistake.slowFactor;
       mult *= slow;
+      sim.liftBy[i] |= LIFT_BY.DELAY;
       sim.delay[i] = Math.max(0, sim.delay[i] - dt * (1 - slow));
     }
     if (sim.delay[i] <= 0 && sim.incident[i]) {
@@ -1623,19 +1651,25 @@ const advance = (state, i) => {
   } else if (sim.blueDelay[i] > 0) {
     const slow = balance.blueFlags.slowFactor;
     mult *= slow;
+    sim.liftBy[i] |= LIFT_BY.BLUE;
     sim.blueDelay[i] = Math.max(0, sim.blueDelay[i] - dt * (1 - slow));
     sim.lapFlags[i] |= 16;
   } else if (sim.squeezeDelay[i] > 0) {
     // SIM-8: squeezed on an exit - a lift (race-physics.json duel.geometry.squeeze.liftFactor), not an error's crawl.
     const slow = DUEL_GEOMETRY.squeeze.liftFactor;
     mult *= slow;
+    sim.liftBy[i] |= LIFT_BY.SQUEEZE;
     sim.squeezeDelay[i] = Math.max(0, sim.squeezeDelay[i] - dt * (1 - slow));
     sim.lapFlags[i] |= 16;
-  } else if (sim.ovt && sim.tac.tcDelay[i] > 0) {
+  } else if (sim.ovt && sim.tac.tcDelay[i] > 0 && !(PACE.costOffThrottle && sim.fullBin[cell] === 1)) {
     // OVT-1 (OVERTAKE-AI §5.7): what a manoeuvre costs (a lock, a claim lost after braking, a corner side by side), paid
-    // as a lift (duel.tactics.costs.liftFactor), never as a draw.
+    // as a lift (duel.tactics.costs.liftFactor), never as a draw. PISTA-FLUIDA PF-4 (b): paid where the trace is off full
+    // throttle (the braking zone and the corner the cost belongs to), never as a lift down the straight before it. Paid on
+    // the exit too (a softer, longer throttle) it gave the car just passed a switchback and a re-pass in the same two laps
+    // three times as often (orderWatch VIEW-09, Bahrain 2024): kept off it.
     const slow = physicsData.duel.tactics.costs.liftFactor;
     mult *= slow;
+    sim.liftBy[i] |= LIFT_BY.COST;
     sim.tac.tcDelay[i] = Math.max(0, sim.tac.tcDelay[i] - dt * (1 - slow));
     sim.lapFlags[i] |= 16;
   }
@@ -1677,6 +1711,7 @@ const advance = (state, i) => {
     for (let k = 0; k < sim.yellows.length; k += 1) {
       if (inZone(d0, sim.yellows[k])) {
         mult *= balance.raceControl.yellow.slowFactor;
+        sim.liftBy[i] |= LIFT_BY.YELLOW;
         sim.lapFlags[i] |= 32;
         break;
       }
@@ -1691,6 +1726,8 @@ const advance = (state, i) => {
   // RF-SIM-05 / SRS §6.2 (2026, aero.js): straight mode on the long straights, corner mode elsewhere, for every car
   // racing; budget-neutral, so the lap keeps the quick mode's length (SRS 4.2).
   if (sim.aero && sim.aero.active && !sc && !sim.red && sim.inPit[i] === 0) mult *= sim.aero.active.factor[cell];
+  // PISTA-FLUIDA PF-4 (a, b) (race-physics.json trace.pace): the pace against the trace, filtered (pacedMult).
+  mult = pacedMult(sim, i, rate, mult < 0 ? 0 : mult, !sc && !sim.red);
   mult = shapeDrive(state, i, cell, rate, Math.max(0, mult), sc);
   // SIM-C2 (GS-04): a pass won on a DRS straight is driven there at the closing speed of its phase (duel.js).
   if (!sc && (sim.spPhase[i] === SP.PULL_OUT || sim.spPhase[i] === SP.ALONGSIDE)) mult = straightMult(sim, i, sim.tau[i], rate, mult);
@@ -1718,6 +1755,7 @@ const advance = (state, i) => {
     } else sim.rejoinV[i] = 0;
   }
   const Pfree = P1;
+  sim.heldBy[i] = HELD_BY.NONE;
 
   // Nobody drives through the car in front (unless passing it or lapping it).
   if (a >= 0 && sim.inPit[i] === 0) {
@@ -1744,6 +1782,7 @@ const advance = (state, i) => {
       // the one level with it with no duel (orderWatch, 08/12/2026).
       if ((ahead > 0 || sim.ahead[a] !== i) && P1 > level) {
         P1 = Math.max(sim.P0[i], level);
+        sim.heldBy[i] = HELD_BY.LEVEL;
         tau1 = tauAtD(tables, P1 - laps);
         if (tau1 < tau0) tau1 = tau0;
       }
@@ -1754,12 +1793,28 @@ const advance = (state, i) => {
     // running just past it (Bahrain 2024 gs5-25: Perez lapping Albon went through Piastri, side by side with Albon,
     // with no duel between them).
     const a2 = sim.ahead[a];
-    if (exempt && a2 >= 0 && a2 !== i && sim.duelOther[i] !== a2 && !unlapExempt(sim, i) && Math.abs(sim.P[a2] - sim.P0[i]) < 0.5) {
+    // PISTA-FLUIDA PF-4 (gs5-18): by the road, not by the lap count - a car passing the car ahead went in the same step past
+    // a lapped car running just ahead of that one (|ΔP| ≈ 1 lap), with no blue flag and no duel of its own.
+    if (exempt && a2 >= 0 && a2 !== i && sim.duelOther[i] !== a2 && !unlapExempt(sim, i) && frac(sim.P[a2] - sim.P0[i]) < 0.5) {
       const limit2 = sim.P0[i] + frac(sim.P[a2] - sim.P0[i]) - balance.traffic.minGapMetres / tables.length;
       if (P1 > limit2) {
         P1 = Math.max(sim.P0[i], limit2);
+        sim.heldBy[i] = HELD_BY.SECOND;
         tau1 = tauAtD(tables, P1 - laps);
         if (tau1 < tau0) tau1 = tau0;
+        sim.lapFlags[i] |= 8;
+      }
+    }
+    // PISTA-FLUIDA PF-4 (orderWatch.js, Bahrain 2024 gs5-21 / gs5-31): a car coming up beside the car ahead (A1, "up to
+    // level, never by") is not let by the car ahead of that one either when the two run abreast (three wide, the outer
+    // one in a duel with the middle one): it came up level with the middle car and went by the outer one, slowed off the
+    // line, with no duel of its own. Up to level with it too.
+    if (beside && a2 >= 0 && a2 !== i && sim.duelOther[i] !== a2 && frac(sim.P[a2] - sim.P0[i]) < 0.5) {
+      const level2 = sim.P0[i] + frac(sim.P[a2] - sim.P0[i]) - LEVEL_EPS / tables.length;
+      if (P1 > level2 && level2 > sim.P0[i]) {
+        P1 = level2;
+        sim.heldBy[i] = HELD_BY.SECOND;
+        tau1 = Math.max(tau0, tauAtD(tables, P1 - laps));
         sim.lapFlags[i] |= 8;
       }
     }
@@ -1771,6 +1826,7 @@ const advance = (state, i) => {
       const limit = sim.P0[i] + frac(sim.P[a] - sim.P0[i]);
       if (P1 > limit) {
         P1 = Math.max(sim.P0[i], limit);
+        sim.heldBy[i] = HELD_BY.YIELD;
         tau1 = tauAtD(tables, P1 - laps);
         if (tau1 < tau0) tau1 = tau0;
         sim.lapFlags[i] |= 8;
@@ -1780,6 +1836,7 @@ const advance = (state, i) => {
       const limit = sim.P0[i] + frac(sim.P[a] - sim.P0[i]) - balance.traffic.minGapMetres / tables.length;
       if (P1 > limit) {
         P1 = Math.max(sim.P0[i], limit);
+        sim.heldBy[i] = HELD_BY.MIN_GAP;
         tau1 = tauAtD(tables, P1 - laps);
         if (tau1 < tau0) tau1 = tau0;
         sim.lapFlags[i] |= 8;
@@ -1816,6 +1873,7 @@ const advance = (state, i) => {
         P1 = held;
         tau1 = Math.max(tau0, tauAtD(tables, P1 - laps));
         sim.lapFlags[i] |= 8;
+        sim.heldBy[i] = HELD_BY.SETTLED;
       }
     }
   }
@@ -1839,6 +1897,7 @@ const advance = (state, i) => {
     const gated = gateBoxes(sim, i, P1);
     if (gated < P1) {
       P1 = gated;
+      sim.heldBy[i] = HELD_BY.GATE;
       tau1 = Math.max(tau0, tauAtD(tables, P1 - laps));
       sim.lapFlags[i] |= 8;
     }

@@ -117,6 +117,8 @@ export const tacticsSetup = (n, dt, spec = tacticsSpec()) => {
     ckZone: new Int32Array(n),
     ckAch: new Float64Array(n),
     ckLock: new Uint8Array(n),
+    // PISTA-FLUIDA PF-4: 1 once claim `a` owned its corner at the apex (duel.js apexCheck), for the exit (exitCheck).
+    ckOwned: new Uint8Array(n),
     // A held attempt with overlap driven to it until the apex (a "look", OVERTAKE-AI §5.5).
     ckLook: new Uint8Array(n),
     ckLateM: new Float64Array(n),
