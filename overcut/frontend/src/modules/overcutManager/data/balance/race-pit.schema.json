@@ -120,6 +120,10 @@
                     "queueReachM": { "type": "number", "minimum": 0, "maximum": 20 },
                     "shiftInM": { "type": "number", "minimum": 0, "maximum": 100 },
                     "shiftOutM": { "type": "number", "minimum": 0, "maximum": 100 },
+                    "$room": { "type": "string" },
+                    "roomDilateM": { "type": "number", "minimum": 0, "maximum": 30 },
+                    "roomSigmaM": { "type": "number", "minimum": 0, "maximum": 30 },
+                    "maxShiftM": { "type": "number", "minimum": 0, "maximum": 10 },
                     "status": { "enum": ["pending", "measured"] },
                     "source": { "type": "string" },
                     "byCircuit": {

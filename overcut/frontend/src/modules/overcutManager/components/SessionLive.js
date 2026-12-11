@@ -301,6 +301,9 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
         compound: "soft",
         boxSlot: teamOrder.indexOf(byId[car.id]?.teamId) / Math.max(1, teamOrder.length - 1),
         garageBay: entrants.filter((entry) => entry.teamId === byId[car.id]?.teamId).findIndex((entry) => entry.id === car.id),
+        // PF-1 b: the garage layout of the whole row (three/pitGarages.js) - how many teams and cars per team.
+        teamCount: teamOrder.length,
+        garageBays: Math.max(2, ...teamOrder.map((teamId) => entrants.filter((entry) => entry.teamId === teamId).length)),
       })),
     // A new segment gives every car a new history array.
     // eslint-disable-next-line react-hooks/exhaustive-deps

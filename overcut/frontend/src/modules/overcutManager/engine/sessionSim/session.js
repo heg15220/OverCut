@@ -1670,7 +1670,8 @@ const inLaneProfileOf = (state, box) => {
  *                                            from pit entry to the box (`stopping`)
  *   {where: "track", laps, d, v?}           on the track at lap distance share `d` (the garage exit's run along the
  *                                            white line, then the lap's own shape: lapShape.js for a slow lap, the
- *                                            trace for a timed one); `laps` laps done before this one
+ *                                            trace for a timed one); `laps` laps done before this one; `outLap` /
+ *                                            `inLap` (PF-1) on the lap that leaves the pits / ends in them
  * A lap that has ended before the step that starts the next one has run (the view draws between steps) carries on
  * from the line at the same pace instead of jumping to the garage.
  */
@@ -1717,7 +1718,8 @@ export const sessionPlaceAt = (state, carId, tau) => {
     return { where: "lane", laps: index, box: car.box, s: at.s, v: tau - record.pit.entryAt >= profile.tStop ? 0 : at.v, stopping: true };
   }
   const share = trackShareOf(record, tau);
-  return { where: "track", laps: index, d: lapDistanceOf(state, record, share ?? 0) };
+  // PF-1: whether this lap leaves the pits (its out-lap) or ends in them (its in-lap), for the view's pit-side merge.
+  return { where: "track", laps: index, d: lapDistanceOf(state, record, share ?? 0), outLap: Boolean(record.garageExit), inLap: Boolean(record.in) };
 };
 
 /** Session-best sectors among laps finished by `tau` (purple), for the live deltas. */
