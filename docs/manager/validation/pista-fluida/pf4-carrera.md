@@ -173,3 +173,13 @@ sin planificador), `paceFlow`, `drawnFlow`, `raceGolden`, `raceClock`, `safetyCa
 `raceWorker.hudPit` (hashes de la primera ronda, sin regrabar) en verde. Rojos heredados: `liveStartView` Monza 2013
 (desvío de rumbo 96-99°, ya en `wp/overtake-ai` 58c6fbdc con PF-3), `wakePhysics` Monza 2010 (rebufo 3,96 > 4 km/h, de
 los conocidos), los de la primera ronda.
+
+
+**Celdas de OVERTAKE-AI §10.6** (`scripts/measureOverlap.js`, 48 carreras por celda, pases por carrera del modo por pasos
+de `wp/pf-race` frente a `wp/overtake-ai` 58c6fbdc con las mismas semillas): antes de recalibrar, 7 de 23 celdas fuera de
+±10 % (urbanas 2022, 2026, 1998-2008, 2009-16, 2023-25 entre 0,73 y 0,89; potencia y equilibrado 2022 1,14 y 1,12).
+`duel.tactics.classes.cellFactor` movido en esas celdas por (antes / después)^2 (la ganancia 2 de §10.6), dos pasadas:
+urbano 2022 0,166 → 0,21 (0,91), urbano 2026 0,612 → 0,771 (0,95), urbano 2009-16 0,329 → 0,459 (0,95), urbano 2023-25
+0,176 → 0,268 (0,92), potencia 2022 0,007 → 0,006 (1,07), equilibrado 2022 0,091 → 0,055 (1,08), equilibrado 1976-82
+0,045 → 0,037 (1,07), potencia 1976-82 0,093 → 0,044 (1,13 en la última medida, con el factor ya bajado otra vez).
+Urbano 1998-2008 queda en 0,79 con el factor en su tope 3 (ya estaba en el tope en §10.6).
