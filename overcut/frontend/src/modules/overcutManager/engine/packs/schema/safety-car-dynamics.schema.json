@@ -1,0 +1,155 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Esquema de data/balance/safety-car-dynamics.json (PF-3, docs/manager/PISTA-FLUIDA.md; RF-SIM-10, RF-SIM-01, RF-3D-04, RNF-07): el vehículo del coche de seguridad (ficha técnica con su fuente o NV), su ritmo, su conducción, el pit lane, su desplazamiento lateral, el tren que lo sigue (IDM) y su carrocería en la vista.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$comment", "version", "g", "airDensity", "vehicles", "eras", "pace", "profile", "drive", "lane", "lateral", "train", "view", "pending"],
+  "definitions": {
+    "positive": {"type": "number", "exclusiveMinimum": 0},
+    "vehicle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "massKg", "massSource", "powerKw", "powerSource", "drivelineEfficiency", "drivelineSource", "topKmh", "topSource", "zeroTo100Sec", "zeroTo100Source", "tractionMps2", "tractionSource", "brakeMps2", "brakeSource", "lateralMps2", "lateralSource", "cd", "cdSource", "frontalAreaM2", "frontalAreaSource", "rollingResistance", "rollingSource", "wheelbaseM", "wheelbaseSource", "status"],
+      "properties": {
+        "model": {"type": "string"},
+        "massKg": {"type": "number", "minimum": 800, "maximum": 3000},
+        "massSource": {"type": "string"},
+        "powerKw": {"type": "number", "minimum": 50, "maximum": 1000},
+        "powerSource": {"type": "string"},
+        "drivelineEfficiency": {"type": "number", "exclusiveMinimum": 0.5, "maximum": 1},
+        "drivelineSource": {"type": "string"},
+        "topKmh": {"type": "number", "minimum": 150, "maximum": 400},
+        "topSource": {"type": "string"},
+        "zeroTo100Sec": {"type": "number", "minimum": 2, "maximum": 10},
+        "zeroTo100Source": {"type": "string"},
+        "tractionMps2": {"type": "number", "minimum": 3, "maximum": 15},
+        "tractionSource": {"type": "string"},
+        "brakeMps2": {"type": "number", "minimum": 5, "maximum": 20},
+        "brakeSource": {"type": "string"},
+        "lateralMps2": {"type": "number", "minimum": 5, "maximum": 20},
+        "lateralSource": {"type": "string"},
+        "cd": {"type": "number", "minimum": 0.2, "maximum": 0.6},
+        "cdSource": {"type": "string"},
+        "frontalAreaM2": {"type": "number", "minimum": 1, "maximum": 3},
+        "frontalAreaSource": {"type": "string"},
+        "rollingResistance": {"type": "number", "minimum": 0, "maximum": 0.05},
+        "rollingSource": {"type": "string"},
+        "wheelbaseM": {"type": "number", "minimum": 2, "maximum": 3.5},
+        "wheelbaseSource": {"type": "string"},
+        "status": {"enum": ["source", "pending"]}
+      }
+    }
+  },
+  "properties": {
+    "$comment": {"type": "string"},
+    "version": {"const": 1},
+    "g": {"type": "number", "minimum": 9.7, "maximum": 9.9},
+    "airDensity": {"type": "number", "minimum": 1, "maximum": 1.4},
+    "vehicles": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/definitions/vehicle"}},
+    "eras": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "vehicle", "status", "note"],
+        "properties": {
+          "from": {"type": "integer", "minimum": 1950},
+          "to": {"type": "integer", "minimum": 1950},
+          "vehicle": {"type": "string"},
+          "status": {"enum": ["source", "pending"]},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "pace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "minShare", "maxShare", "iterations"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "minShare": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "maxShare": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "iterations": {"type": "integer", "minimum": 8, "maximum": 64}
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "curvatureSmoothM", "minSpeedMps"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "curvatureSmoothM": {"type": "number", "minimum": 0, "maximum": 50},
+        "minSpeedMps": {"$ref": "#/definitions/positive"}
+      }
+    },
+    "drive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "substeps", "responseSec", "lookAheadSec", "jerkMps3", "startFromRest"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "substeps": {"type": "integer", "minimum": 1, "maximum": 20},
+        "responseSec": {"$ref": "#/definitions/positive"},
+        "lookAheadSec": {"type": "number", "minimum": 0, "maximum": 3},
+        "jerkMps3": {"$ref": "#/definitions/positive"},
+        "startFromRest": {"type": "boolean"}
+      }
+    },
+    "lane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "brakeMps2", "parkWithinM"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "brakeMps2": {"$ref": "#/definitions/positive"},
+        "parkWithinM": {"$ref": "#/definitions/positive"}
+      }
+    },
+    "lateral": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "omega", "maxRateMps", "maxAccelMps2", "edgeShare"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "omega": {"$ref": "#/definitions/positive"},
+        "maxRateMps": {"$ref": "#/definitions/positive"},
+        "maxAccelMps2": {"$ref": "#/definitions/positive"},
+        "edgeShare": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "train": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "enabled", "headwaySec", "standstillM", "leaderHeadwaySec", "leaderStandstillM", "closeBlendM", "comfortDecelMps2", "maxDecelMps2"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "enabled": {"type": "boolean"},
+        "headwaySec": {"$ref": "#/definitions/positive"},
+        "standstillM": {"type": "number", "minimum": 0},
+        "leaderHeadwaySec": {"$ref": "#/definitions/positive"},
+        "leaderStandstillM": {"type": "number", "minimum": 0},
+        "closeBlendM": {"$ref": "#/definitions/positive"},
+        "comfortDecelMps2": {"$ref": "#/definitions/positive"},
+        "maxDecelMps2": {"$ref": "#/definitions/positive"}
+      }
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "rollDegPerG", "pitchDiveDegPerG", "pitchSquatDegPerG", "attitudeSec", "pivotHeightM", "maxSteerDeg", "curvatureSpanM", "laneJoinM"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "rollDegPerG": {"type": "number", "minimum": 0, "maximum": 6},
+        "pitchDiveDegPerG": {"type": "number", "minimum": 0, "maximum": 6},
+        "pitchSquatDegPerG": {"type": "number", "minimum": 0, "maximum": 6},
+        "attitudeSec": {"$ref": "#/definitions/positive"},
+        "pivotHeightM": {"type": "number", "minimum": 0, "maximum": 1},
+        "maxSteerDeg": {"type": "number", "minimum": 0, "maximum": 45},
+        "curvatureSpanM": {"$ref": "#/definitions/positive"},
+        "laneJoinM": {"type": "number", "minimum": 0}
+      }
+    },
+    "pending": {"type": "array", "items": {"type": "string"}}
+  }
+}

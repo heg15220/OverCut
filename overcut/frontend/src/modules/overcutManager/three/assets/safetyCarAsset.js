@@ -16,10 +16,12 @@
 import * as THREE from "three";
 import data from "../../data/safety-car.json";
 import broadcast from "../../data/balance/broadcast.json";
+import dynamics from "../../data/balance/safety-car-dynamics.json";
 import { loadGltfUrl } from "./loader";
 import { allowed, LOD_DISTANCES } from "./manifest";
 
 const LOOK = broadcast.scView.model;
+const BODY = dynamics.view;
 const WHEELS = ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"];
 const WHEEL_KEY = { wheel_fl: "fl", wheel_fr: "fr", wheel_rl: "rl", wheel_rr: "rr" };
 
@@ -57,9 +59,42 @@ export const safetyCarLevel = (gltf, entry = data) => {
     node.material = Array.isArray(node.material) ? node.material.map(swap) : swap(node.material);
   });
   holder.add(scene);
-  holder.userData.wheels = WHEELS.map((name) => ({ node: scene.getObjectByName(name), radius: entry.wheels?.[WHEEL_KEY[name]]?.radius || 0.33 })).filter((wheel) => wheel.node);
+  // PF-3: the body and the light bar on a pivot at the middle of the wheelbase, pivotHeightM above the ground
+  // (safety-car-dynamics.json view), so they roll and pitch while the wheels stay on the road.
+  const chassis = new THREE.Group();
+  chassis.name = "chassis";
+  chassis.position.set(0, BODY.pivotHeightM, -(entry.metrics?.wheelbaseM || 2.7) / 2);
+  chassis.rotation.order = "ZXY";
+  scene.add(chassis);
+  ["body", "lightbar_lens"].forEach((name) => {
+    const node = scene.getObjectByName(name);
+    if (node) chassis.attach(node);
+  });
+  holder.userData.chassis = chassis;
+  holder.userData.wheels = WHEELS.map((name) => ({ node: scene.getObjectByName(name), radius: entry.wheels?.[WHEEL_KEY[name]]?.radius || 0.33, front: name === "wheel_fl" || name === "wheel_fr" })).filter((wheel) => wheel.node);
+  holder.userData.wheels.forEach(({ node }) => {
+    node.rotation.order = "YXZ";
+  });
   holder.userData.lights = lights;
   return holder;
+};
+
+/**
+ * PF-3: one level's attitude - the chassis' pitch (+ nose up) and roll (+ right side down) in the car's frame, and the
+ * front wheels' steer (+ to the right). In the GLB's own frame (nose to -Z, right to +X): a positive rotation about X
+ * raises the nose at -Z (pitch as it is), the right side goes down with a negative rotation about Z (−roll), and a
+ * wheel steered right turns its -Z forward towards +X, a negative rotation about Y (−steer).
+ */
+export const poseLevel = (level, { pitch = 0, roll = 0, steer = 0, spun = 0 } = {}) => {
+  const chassis = level.userData.chassis;
+  if (chassis) {
+    chassis.rotation.x = pitch;
+    chassis.rotation.z = -roll;
+  }
+  level.userData.wheels.forEach(({ node, radius, front }) => {
+    node.rotation.x = wheelTurnOf(spun, radius);
+    node.rotation.y = front ? -steer : 0;
+  });
 };
 
 /** Paint a level's light bar: each half's brightness (0..1) as the procedural bar does (broadcast.json scView.model). */
@@ -85,11 +120,10 @@ export const createSafetyCarAsset = ({ asset, placeholder, renderer }) => {
   const levels = [];
   let lights = [0, 0];
   let spun = 0;
+  let attitude = { pitch: 0, roll: 0, steer: 0 };
   const pose = (level) => {
     paintLights(level, lights);
-    level.userData.wheels.forEach(({ node, radius }) => {
-      node.rotation.x = wheelTurnOf(spun, radius);
-    });
+    poseLevel(level, { ...attitude, spun });
   };
   car.userData.setLights = (next) => {
     lights = next;
@@ -99,9 +133,13 @@ export const createSafetyCarAsset = ({ asset, placeholder, renderer }) => {
   car.userData.roll = (metres) => {
     spun += metres;
     placeholder.userData.roll?.(metres);
-    levels.forEach((level) => level.userData.wheels.forEach(({ node, radius }) => {
-      node.rotation.x = wheelTurnOf(spun, radius);
-    }));
+    levels.forEach((level) => poseLevel(level, { ...attitude, spun }));
+  };
+  // PF-3: the body's pitch and roll and the front wheels' steer (three/safetyCarView.js scAttitudeOf, eased).
+  car.userData.setAttitude = (next) => {
+    attitude = { pitch: next.pitch || 0, roll: next.roll || 0, steer: next.steer || 0 };
+    placeholder.userData.setAttitude?.(attitude);
+    levels.forEach((level) => poseLevel(level, { ...attitude, spun }));
   };
   car.userData.loaded = 0;
   const lightest = asset.lods.length - 1;

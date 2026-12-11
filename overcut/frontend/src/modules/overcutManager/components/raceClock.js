@@ -726,8 +726,39 @@ export const liveSafetyCarAt = (mirror, tau, staleSec = Infinity) => {
     if (!a.sc || !b.sc || !Number.isFinite(a.sc.s) || !Number.isFinite(b.sc.s)) return { ...near.sc, s: frac(near.sc.s) };
     // Forward round the lap (it never reverses), across the line too.
     const ds = frac(b.sc.s - a.sc.s);
-    const v = Number.isFinite(a.sc.v) && Number.isFinite(b.sc.v) ? a.sc.v + (b.sc.v - a.sc.v) * f : near.sc.v;
-    return { ...near.sc, s: frac(a.sc.s + ds * f), v };
+    const hasV = Number.isFinite(a.sc.v) && Number.isFinite(b.sc.v);
+    const v = hasV ? a.sc.v + (b.sc.v - a.sc.v) * f : near.sc.v;
+    // PF-3 (PISTA-FLUIDA; RF-3D-04, RNF-02): cubic Hermite on the engine's speeds at both ends - the tangents ds·2v/(va+vb)
+    // so the stretch is still covered exactly - so the drawn speed is continuous across snapshots: linear in between,
+    // the speed jumped at every snapshot (up to 380 m/s² drawn at 60 fps).
+    let s = a.sc.s + ds * f;
+    if (hasV && a.sc.v + b.sc.v > 0) {
+      const m0 = (ds * 2 * a.sc.v) / (a.sc.v + b.sc.v);
+      const m1 = (ds * 2 * b.sc.v) / (a.sc.v + b.sc.v);
+      const f2 = f * f;
+      const f3 = f2 * f;
+      s = a.sc.s + (f3 - 2 * f2 + f) * m0 + (-2 * f3 + 3 * f2) * ds + (f3 - f2) * m1;
+    }
+    const out = { ...near.sc, s: frac(s), v };
+    // Its acceleration, offset and pit-lane metres eased the same way when both snapshots carry them.
+    ["a", "lat", "latV", "laneS"].forEach((key) => {
+      if (Number.isFinite(a.sc[key]) && Number.isFinite(b.sc[key])) out[key] = a.sc[key] + (b.sc[key] - a.sc[key]) * f;
+      else if (Number.isFinite(a.sc[key]) || Number.isFinite(b.sc[key])) out[key] = Number.isFinite(a.sc[key]) ? a.sc[key] : b.sc[key];
+    });
+    // Out of the pit lane or into it between the two: its metres along the lane carried on (or back) by the distance
+    // driven, so the view moves it from the lane to the road where the lane ends (three/safetyCarView.js scPoseOf)
+    // instead of freezing it for half a step and then jumping.
+    const laneA = Number.isFinite(a.sc.laneS);
+    if (hasV && laneA !== Number.isFinite(b.sc.laneS)) {
+      const span = b.clock - a.clock;
+      const t = f * span;
+      const along = a.sc.v * t + (0.5 * (b.sc.v - a.sc.v) * t * t) / Math.max(1e-9, span);
+      const whole = 0.5 * (a.sc.v + b.sc.v) * span;
+      out.laneS = laneA ? a.sc.laneS + along : b.sc.laneS - (whole - along);
+      out.inPit = true;
+      out.laneEdge = true;
+    }
+    return out;
   }
   const sc = mirror.sc;
   if (!sc || !Number.isFinite(sc.s)) return null;
