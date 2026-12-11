@@ -2,7 +2,7 @@
  "$comment": "GENERADO por tools/assets/pit_exit_audit.mjs --mesh … --fixture (PISTA-FLUIDA PF-1): cruces con la malla del GLB (tools/assets/blender/audit_pit_paths.py) de los caminos dibujados de salida y entrada de boxes, por circuito y tipo de camino, y la huella de esos caminos (suma de coordenadas) con la que se midieron. Si el test three/pitPathAudit.test.js ve otra huella, hay que volver a pasar la auditoría de malla.",
  "circuits": {
   "monza-7": {
-   "print": 1687821.2,
+   "print": 1687852.7,
    "session-exit": {
     "crossings": 16,
     "brushes": 13,
@@ -43,7 +43,7 @@
    }
   },
   "spa-francorchamps-4": {
-   "print": -9406716.1,
+   "print": -9406814.1,
    "session-exit": {
     "crossings": 48,
     "brushes": 51,
@@ -84,7 +84,7 @@
    }
   },
   "silverstone-7": {
-   "print": 210675.7,
+   "print": 210592,
    "session-exit": {
     "crossings": 26,
     "brushes": 30,
@@ -127,7 +127,7 @@
    }
   },
   "shanghai-1": {
-   "print": 6308642.3,
+   "print": 6308697.9,
    "session-exit": {
     "crossings": 2,
     "brushes": 0,
@@ -163,7 +163,7 @@
    }
   },
   "hungaroring-3": {
-   "print": 1914144.4,
+   "print": 1914249.4,
    "session-exit": {
     "crossings": 10,
     "brushes": 18,
@@ -204,7 +204,7 @@
    }
   },
   "interlagos-2": {
-   "print": -2205128,
+   "print": -2205123.1,
    "session-exit": {
     "crossings": 4,
     "brushes": 8,
@@ -243,7 +243,7 @@
    }
   },
   "montreal-6": {
-   "print": 8989645.2,
+   "print": 8989742.5,
    "session-exit": {
     "crossings": 18,
     "brushes": 54,
@@ -283,7 +283,7 @@
    }
   },
   "bahrain-1": {
-   "print": 3738837.8,
+   "print": 3738794,
    "session-exit": {
     "crossings": 17,
     "brushes": 22,
@@ -322,7 +322,7 @@
    }
   },
   "monaco-6": {
-   "print": -483355.6,
+   "print": -484663.5,
    "session-exit": {
     "crossings": 64,
     "brushes": 52,
@@ -363,7 +363,7 @@
    }
   },
   "suzuka-2": {
-   "print": 7048027.2,
+   "print": 7048024.4,
    "session-exit": {
     "crossings": 8,
     "brushes": 9,
@@ -404,7 +404,7 @@
    }
   },
   "nurburgring-4": {
-   "print": -6545920.3,
+   "print": -6545919.3,
    "session-exit": {
     "crossings": 0,
     "brushes": 0,
@@ -438,7 +438,7 @@
    }
   },
   "silverstone-8": {
-   "print": -7407625.6,
+   "print": -7407616.2,
    "session-exit": {
     "crossings": 13,
     "brushes": 18,
@@ -477,7 +477,7 @@
    }
   },
   "catalunya-4": {
-   "print": 1391632.3,
+   "print": 1391644.2,
    "session-exit": {
     "crossings": 1,
     "brushes": 4,
@@ -513,7 +513,7 @@
    }
   },
   "catalunya-6": {
-   "print": 1452900.7,
+   "print": 1452916.5,
    "session-exit": {
     "crossings": 18,
     "brushes": 24,
@@ -556,7 +556,7 @@
    }
   },
   "melbourne-1": {
-   "print": 9068282.2,
+   "print": 9068334.1,
    "session-exit": {
     "crossings": 1,
     "brushes": 0,
@@ -586,7 +586,7 @@
    }
   },
   "austin-1": {
-   "print": 2695626.3,
+   "print": 2695579.7,
    "session-exit": {
     "crossings": 3,
     "brushes": 13,
@@ -624,7 +624,7 @@
    }
   },
   "sepang-1": {
-   "print": -253556.8,
+   "print": -253539.5,
    "session-exit": {
     "crossings": 7,
     "brushes": 7,
@@ -663,7 +663,7 @@
    }
   },
   "yas-marina-1": {
-   "print": 26852.7,
+   "print": 26908.6,
    "session-exit": {
     "crossings": 47,
     "brushes": 54,
@@ -703,7 +703,7 @@
    }
   },
   "yas-marina-2": {
-   "print": -7134026.5,
+   "print": -7133539.4,
    "session-exit": {
     "crossings": 10,
     "brushes": 23,
@@ -746,10 +746,10 @@
    }
   },
   "marina-bay-1": {
-   "print": 5581858.5,
+   "print": 5582650.3,
    "session-exit": {
     "crossings": 3,
-    "brushes": 4,
+    "brushes": 7,
     "byPhase": {
      "rollout": 3
     }
@@ -778,7 +778,7 @@
    }
   },
   "istanbul-1": {
-   "print": 2978892.2,
+   "print": 2978995.3,
    "session-exit": {
     "crossings": 17,
     "brushes": 33,
@@ -819,7 +819,7 @@
    }
   },
   "yeongam-1": {
-   "print": 8186528.5,
+   "print": 8186549.3,
    "session-exit": {
     "crossings": 0,
     "brushes": 0,
@@ -859,7 +859,7 @@
    }
   },
   "valencia-1": {
-   "print": -1828673.4,
+   "print": -1828675.8,
    "session-exit": {
     "crossings": 66,
     "brushes": 78,
@@ -903,7 +903,7 @@
    }
   },
   "spielberg-3": {
-   "print": -5937989.4,
+   "print": -5939147.7,
    "session-exit": {
     "crossings": 6,
     "brushes": 21,
@@ -945,7 +945,7 @@
    }
   },
   "hockenheimring-4": {
-   "print": -6561545.5,
+   "print": -6561566.1,
    "session-exit": {
     "crossings": 48,
     "brushes": 59,
@@ -986,7 +986,7 @@
    }
   },
   "hockenheimring-2": {
-   "print": 6585464.9,
+   "print": 6585481.1,
    "session-exit": {
     "crossings": 200,
     "brushes": 241,
@@ -1027,7 +1027,7 @@
    }
   },
   "monza-6": {
-   "print": 6987688.2,
+   "print": 6987788.6,
    "session-exit": {
     "crossings": 10,
     "brushes": 13,
@@ -1068,7 +1068,7 @@
    }
   },
   "spa-francorchamps-2": {
-   "print": -2973116.7,
+   "print": -2973025.2,
    "session-exit": {
     "crossings": 99,
     "brushes": 94,
@@ -1112,7 +1112,7 @@
    }
   },
   "suzuka-1": {
-   "print": 8604116.2,
+   "print": 8604084.7,
    "session-exit": {
     "crossings": 12,
     "brushes": 24,
@@ -1151,7 +1151,7 @@
    }
   },
   "imola-3": {
-   "print": -4886181.8,
+   "print": -4886148.4,
    "session-exit": {
     "crossings": 143,
     "brushes": 120,
@@ -1191,7 +1191,7 @@
    }
   },
   "magny-cours-3": {
-   "print": -280178.3,
+   "print": -280043.7,
    "session-exit": {
     "crossings": 88,
     "brushes": 112,
@@ -1235,7 +1235,7 @@
    }
   },
   "jeddah-1": {
-   "print": -6130765.9,
+   "print": -6131466.9,
    "session-exit": {
     "crossings": 0,
     "brushes": 0,
@@ -1269,7 +1269,7 @@
    }
   },
   "indianapolis-2": {
-   "print": 4048572,
+   "print": 4048635.5,
    "session-exit": {
     "crossings": 12,
     "brushes": 39,
@@ -1314,7 +1314,7 @@
    }
   },
   "nurburgring-3": {
-   "print": -838403.1,
+   "print": -838390.8,
    "session-exit": {
     "crossings": 6,
     "brushes": 12,
@@ -1356,7 +1356,7 @@
    }
   },
   "jerez-2": {
-   "print": -2787810.8,
+   "print": -2788428.3,
    "session-exit": {
     "crossings": 0,
     "brushes": 0,

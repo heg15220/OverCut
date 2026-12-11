@@ -20,7 +20,8 @@
       "ratioStep": 0.005,
       "endScaleStep": 0.002,
       "liftMps2": 5,
-      "cruiseRoom": 0.92
+      "cruiseRoom": 0.92,
+      "joinMinMps": 5
     }
   },
   "garage": {
@@ -286,6 +287,8 @@
       "reactLateSec": 0.5,
       "lift": { "lossSec": 0.25, "durSec": 3, "maxLossSec": 4 },
       "impeded": { "floorShare": 0.55, "minSec": 1.5, "maxLossSec": 3, "rampSec": 1 },
+      "$minPaceShare": "PF-2 r3: las levantadas que se solapan (apartarse, seguir detrás, ganar) se suman; su suma nunca baja al coche de minPaceShare de su ritmo (una levantada sola ya no baja de 1 − 2 / 2,2 ≈ 0,09). Antes dos levantadas hondas a la vez en la cola de salida del pit hacían que la línea de tiempo de la vuelta fuese hacia atrás (coche dibujado marcha atrás y saltos de cientos de metros). No es comportamiento medido: es la cota de la suma.",
+      "minPaceShare": 0.09,
       "followGapM": 1.5,
       "plan": { "lossStepSec": 0.25, "floorShare": 0.6, "marginSec": 0.3, "maxGainSec": 1.5, "gainShare": 0.12, "replanSec": 0.75, "replans": 4, "earlySec": 2 }
     },

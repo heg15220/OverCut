@@ -18,7 +18,8 @@
  *     --scenario <id>      onboard | pit-stop | pit-entry | session | setup (default onboard)
  *     --viewport <WxH>     default 1920x1080 (repeatable: --viewport 1366x768)
  *     --steps <json>       extra steps after the scenario's: [{"click": "regex"} | {"eval": "js expression"} | {"waitText": "regex", "timeout": ms} | {"fill": "regex", "value": "text"}
- *                          | {"wait": ms} | {"key": "Escape"} | {"shot": "name"}]
+ *                          | {"wait": ms} | {"key": "Escape"} | {"shot": "name"}
+ *                          | {"burst": {"startWhen": "js", "until": "js", "every": ms, "max": n, "name": "x", "timeout": ms}}]
  *     --browser <path>     Chromium executable
  *     --headed             show the window
  *     --timeout <ms>       per step (default 20000)
@@ -153,7 +154,7 @@ const run = async () => {
       let n = 0;
       const shot = async (name) => {
         n += 1;
-        const file = path.join(OUT, `${PREFIX}${tag}-${String(n).padStart(2, "0")}-${name}.${JPG ? "jpg" : "png"}`);
+        const file = path.join(OUT, `${PREFIX}${tag}-${String(n).padStart(n > 99 ? 3 : 2, "0")}-${name}.${JPG ? "jpg" : "png"}`);
         await page.screenshot(JPG ? { path: file, type: "jpeg", quality: 82 } : { path: file });
         console.log("shot", path.relative(ROOT, file));
       };
@@ -174,9 +175,33 @@ const run = async () => {
           continue;
         }
         if (step.eval) {
-          // A read of the page's state (development hooks such as window.__ocTyreDebug), printed as JSON.
+          // A read of the page's state (development hooks such as window.__ocTyreDebug), printed as JSON; with `save`
+          // (a path relative to --out) written to that file instead (PISTA-FLUIDA PF-2 r3: window.__ocDrawAll).
           const value = await page.evaluate(step.eval).catch((error) => `eval failed: ${error.message}`);
-          console.log("eval", JSON.stringify(value));
+          if (step.save) {
+            const file = path.join(OUT, `${PREFIX}${step.save}`);
+            fs.writeFileSync(file, JSON.stringify(value));
+            console.log("saved", path.relative(ROOT, file), typeof value === "string" ? value.slice(0, 120) : "");
+          } else console.log("eval", JSON.stringify(value));
+          continue;
+        }
+        if (step.burst) {
+          // PISTA-FLUIDA PF-1: a sequence of frames - wait (polling) until `startWhen` is true in the page, then a shot
+          // every `every` ms until `until` is true or `max` shots (e.g. a car's last corners and its pit entry).
+          const b = step.burst;
+          const deadline = Date.now() + (b.timeout || 240000);
+          let started = false;
+          while (Date.now() < deadline) {
+            started = await page.evaluate(b.startWhen).catch(() => false);
+            if (started) break;
+            await page.waitForTimeout(200);
+          }
+          if (!started) console.log("burst never started:", b.startWhen);
+          for (let k = 0; started && k < (b.max || 60); k += 1) {
+            await shot(`${b.name || "burst"}-${String(k).padStart(3, "0")}`);
+            if (await page.evaluate(b.until).catch(() => false)) break;
+            await page.waitForTimeout(b.every || 400);
+          }
           continue;
         }
         if (step.key) {

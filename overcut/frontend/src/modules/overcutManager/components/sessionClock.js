@@ -23,11 +23,15 @@ import { sessionPlaceAt } from "../engine/sessionSim";
 import { pitLaneAlong, poseAt } from "../engine/trackGeometry";
 import { pitBoxMetresOf, pitLaneSideOffset, pitSideLateralAt, pitViewPoseAt } from "../three/pitLanePose";
 import { garagePoseOf, rollOutPoseAt } from "../three/pitGarages";
+import { onRacingLine } from "../three/racingLine";
 import { pitLinesFor } from "../engine/sim/pitLane";
 import { SESSION_BALANCE } from "../engine/sessionSim/formats";
+import { bodyOf, pedalsOf, powertrainFor, rpmOf } from "../engine/sim/powertrain";
+import { pathCurvatureAt, steerSnapshotAt, steeringSetup } from "../engine/sim/steering";
 import LIVE_VIEW from "../data/balance/live-view.json";
 import PIT_BALANCE from "../data/balance/race-pit.json";
 
+const G = 9.80665;
 const VIEW = LIVE_VIEW.session;
 const APPROACH_M = PIT_BALANCE.pitLane.entryApproach.approachMetres;
 const frac = (x) => x - Math.floor(x);
@@ -73,7 +77,68 @@ const garagePose = (circuit, car) => garagePoseOf(circuit, car, pitBoxMetresOf(c
  * built circuit), from `state` (the session engine). Same fields as raceClock.carAt: x, y, heading, progress, laps,
  * inPit, stopped, garage; plus `v` (m/s) where the engine knows it (the continuity guard reads it).
  */
-export const sessionCarAt = (state, car, tau, circuit) => sessionPoseOfPlace(sessionPlaceAt(state, car.id, tau), car, circuit);
+export const sessionCarAt = (state, car, tau, circuit) => {
+  const place = sessionPlaceAt(state, car.id, tau);
+  const pose = sessionPoseOfPlace(place, car, circuit);
+  return place && place.where === "track" && !place.exitLine ? { ...pose, ...sessionDriveAt(state, car, tau, circuit, place) } : pose;
+};
+
+const driveCache = new WeakMap();
+/** The era's powertrain and steering on this circuit (as the step race builds them), cached per circuit and year. */
+const driveSetupOf = (circuit, year) => {
+  if (!driveCache.has(circuit)) driveCache.set(circuit, new Map());
+  const memo = driveCache.get(circuit);
+  if (!memo.has(year)) {
+    let top = 0;
+    (circuit.speed || []).forEach((v) => {
+      top = Math.max(top, v);
+    });
+    const pt = powertrainFor({ year, layoutRef: circuit.ref || null, circuitTop: top > 0 ? top : null });
+    memo.set(year, { pt, steer: steeringSetup(year, circuit.ref || null, pt.wheelbase) });
+  }
+  return memo.get(year);
+};
+
+/** Metres along the session of a track place (laps × length + lap distance), or null. */
+const metresOfPlace = (place, length) => (place && place.where === "track" ? (place.laps + place.d) * length : null);
+
+/**
+ * PISTA-FLUIDA PF-2 r3 (RF-SIM-01, RF-3D-04, RF-3D-05): what the step race hands the view on every car and the sessions
+ * did not - its speed, gear, rpm, pedals, body pitch and roll and steering - so a car on a flying lap is drawn like one
+ * in the race (the view had to guess them from the drawn positions: wheels and body twitching with every frame's error,
+ * the engine sound on a guessed gear). From the engine's own timeline (sessionPlaceAt) around `tau`: the speed and the
+ * longitudinal acceleration by central differences (live-view.json session.drive), the lateral one from the curvature
+ * of the car's own path (steering.js pathCurvatureAt), then the step race's powertrain (gear by the era's shift and
+ * downshift rpm, rpmOf, pedalsOf, bodyOf) and steerSnapshotAt. Pure: no state between frames (RNF-05).
+ */
+export const sessionDriveAt = (state, car, tau, circuit, place) => {
+  const D = VIEW.drive;
+  const L = circuit.length;
+  const at = (t) => metresOfPlace(sessionPlaceAt(state, car.id, t), L);
+  const m0 = metresOfPlace(place, L);
+  const mA = at(tau - D.speedSec);
+  const mB = at(tau + D.speedSec);
+  if (m0 === null || mA === null || mB === null) return {};
+  const v = Math.max(0, (mB - mA) / (2 * D.speedSec));
+  const mC = at(tau - D.accelSec);
+  const mE = at(tau + D.accelSec);
+  const lonA = mC !== null && mE !== null ? (mE - 2 * m0 + mC) / (D.accelSec * D.accelSec) : 0;
+  const { pt, steer } = driveSetupOf(circuit, state.year);
+  const d = m0 / L - Math.floor(m0 / L);
+  const lat = Number.isFinite(place.lat) ? place.lat : 0;
+  const kappa = pathCurvatureAt(circuit, d, lat);
+  const per = pt.speedPerRpm;
+  // The gear the step race would be in: up at the era's shift rpm on the power, down at its downshift rpm braking.
+  const limit = lonA >= 0 ? pt.shiftRpm : pt.downRpm;
+  let gear = 1;
+  while (gear < pt.gears && v / per[gear - 1] > limit) gear += 1;
+  const rpm = rpmOf(pt, gear, v);
+  const pedals = pedalsOf(pt, v, lonA, rpm, 1);
+  const lonG = lonA / G;
+  const latG = (v * v * kappa) / G;
+  const body = bodyOf(pt, lonG, latG);
+  return { v, gear, rpm: Math.round(rpm), throttle: pedals.throttle, brake: pedals.brake, lonG, latG, pitch: body.pitch, roll: body.roll, ...steerSnapshotAt(steer, circuit, d, lat, v) };
+};
 
 /**
  * PF-1 (PISTA-FLUIDA.md §2; RF-WKD-02, RF-3D-03): the drawn pose of an engine place (sessionPlaceAt's answer) - split
@@ -123,7 +188,46 @@ export const sessionPoseOfPlace = (place, car, circuit) => {
   const gps = Number.isFinite(place.lat) ? place.lat : 0;
   const share = hasLane ? pitSideShareOf(circuit, place, d) : 0;
   const lat = share > 0 ? gps + (pitSideLateralAt(circuit, d) - gps) * share : gps;
-  return { ...shift(poseAt(circuit, d), lat), progress: laps + d, laps, lateral: lat, ...(Number.isFinite(place.v) ? { v: place.v } : {}) };
+  const pose = { ...shift(poseAt(circuit, d), lat), progress: laps + d, laps, lateral: lat, ...(Number.isFinite(place.v) ? { v: place.v } : {}) };
+  // PF-2 r3: where the lane ends and the white exit line begins the two drawings disagreed by metres (5,6 m in
+  // Melbourne: the car jumped forward/sideways in one frame on every out-lap); the gap is eased out over the first
+  // live-view.json session.exitBlendM of the line.
+  if (place.exitLine && hasLane) {
+    // Measured from where this car left the lane (the engine's `past`): the view's circuit can put the lane's end a
+    // few tenths of a metre away from the engine's, and a car joining just short of it was drawn without the blend
+    // (2,3 m in one frame in the app, Melbourne 2012).
+    const past = Number.isFinite(place.past) ? place.past : null;
+    const gap = exitGapOf(circuit, past !== null ? frac(d - past / circuit.length) : null, pitBoxMetresOf(circuit, car));
+    const along = past !== null ? past : frac(d - gap.d0) * circuit.length;
+    if (along < VIEW.exitBlendM) {
+      const w = 1 - ease(along / VIEW.exitBlendM);
+      pose.x += gap.dx * w;
+      pose.y += gap.dy * w;
+    }
+  }
+  return pose;
+};
+
+const exitGapCache = new WeakMap();
+/** The lane's last pose against the track pose where the exit line begins, as drawn (racing line, pit-side edge). */
+const exitGapOf = (circuit, from = null, boxM = null) => {
+  // Per circuit and lane-end share (rounded to a centimetre of lap: one or two per circuit in practice).
+  const at = from === null ? frac(circuit.pit.exit) : Math.round(from * circuit.length * 100) / (circuit.length * 100);
+  const known = exitGapCache.get(circuit);
+  if (known && known.has(`${at}|${boxM}`)) return known.get(`${at}|${boxM}`);
+  const total = laneTotalOf(circuit);
+  // The lane drawn as the lane place draws it (its fast lane off the pit wall, PF-1 laneRoomOf): 2,5 m off otherwise.
+  const end = lanePose(circuit, total - 1e-6, boxM, true) || pitViewPoseAt(circuit, total);
+  const d0 = at;
+  const lat = pitSideLateralAt(circuit, d0);
+  const raw = { ...shift(poseAt(circuit, d0), lat), progress: d0, lateral: lat };
+  const drawn = onRacingLine(circuit, raw);
+  const gap = { d0, dx: end && drawn ? end.x - drawn.x : 0, dy: end && drawn ? end.y - drawn.y : 0 };
+  const map = known || new Map();
+  if (map.size > 64) map.clear();
+  map.set(`${at}|${boxM}`, gap);
+  exitGapCache.set(circuit, map);
+  return gap;
 };
 
 /**

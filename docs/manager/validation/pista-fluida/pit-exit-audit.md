@@ -519,6 +519,25 @@ ella) y el borde que se ensancha en la boca de la calle. Huellas del modo por pa
 `simBalance`, `pitEntry` (36/36), `pitPathAudit`, `safetyCar` en verde; `lateral.test`/`lateral1988.test` SIM-2 ya estaban
 en rojo en 9248f876 (mismos números con y sin el cambio).
 
+### En la app (12/12/2026, puerto 3111)
+
+Capturas con la cámara fija en el coche llamado (`steps-pf1-approach.json` para `overcut/frontend/scripts/playwright/hudPit.mjs`:
+paso `burst`, `window.__ocRaceCommand("requestPit", id)` y `window.__ocDebugCam` siguiendo al coche desde 16 m detrás y 11 m
+arriba; `Race3D.js` deja la pose dibujada en `window.__ocView` solo en desarrollo). Hojas de contactos de los últimos ~10 s
+antes de la entrada (`tools/assets/contact_sheet.py`): `pf1-approach-{before,after}-{bahrain2024,albertpark2012}.jpg`.
+«Antes» = el código de ahora sin el bloque `drift` en race-pit.json (el objetivo ya interpolado: sin el vaivén por celdas,
+solo el ir al borde nada más llamarlo). Baréin 2024: antes el coche cruzaba la T13-T14 atravesado hacia el lado del pit
+(fotogramas 031-039); después las toma por la trazada y se abre en la recta de meta. Albert Park 2012: en la de después salió
+el coche de seguridad (accidente de la vuelta 1), el coche entra en el tren y sigue la trazada hasta la T16. Los fotogramas
+sueltos no se versionan (56 MB): se rehacen con el mismo guion.
+
+### 6.3 Tras PF-2 r3 (wp/pf-sessions, 12/12/2026)
+
+PF-2 r3 funde en los primeros `live-view.json session.exitBlendM` (60 m) de la línea blanca de salida de sesión el hueco
+entre el final de la calle dibujada y la pista (5,6 m en Melbourne): huella regenerada. Corredor 0 en los 123. Malla:
+cruces iguales en los cinco caminos (salida de sesión 1.023, salida de carrera 1.003, entradas 701, calle del motor
+614); roces de la salida de sesión 1.250 → 1.253 (Marina Bay 4 → 7, el fundido pasa más cerca del muro del pit).
+
 ## 7. Abierto
 
 - Calles del motor que cruzan muros (columna «calle del motor contra la malla»): revisión a mano con `review.pit` y

@@ -830,6 +830,8 @@ function step(state, props, dt) {
     if (pose.gone) return;
     // HUD-PIT HP-0: the sideways offset, into and out of the pit lane too (three/pitLanePose.js; HP-4 fills it).
     pitLanePose(entry, pose, { target: lateralTarget.get(car.id) ?? 0, blend: Math.min(1, smooth(1.6)) });
+    // Development QA (PISTA-FLUIDA PF-1): the pose drawn this frame, for browser checks through window.__ocView.
+    if (process.env.NODE_ENV !== "production") entry.devPose = pose;
     const x = pose.x - Math.sin(pose.heading) * entry.lateral;
     const z = pose.y + Math.cos(pose.heading) * entry.lateral;
     const spec = object.userData.spec;
@@ -896,6 +898,16 @@ function step(state, props, dt) {
       const trace = (window.__ocDrawTrace = window.__ocDrawTrace || []);
       trace.push({ tau, wall: state.wallSec, x, z, inPit: Boolean(pose.inPit), garage: Boolean(pose.garage) });
       if (trace.length > 3600) trace.splice(0, trace.length - 3600);
+    }
+    // Development only (PISTA-FLUIDA PF-2 r3): every car drawn, frame by frame, when window.__ocDrawAllOn is set
+    // (window.__ocDrawAll[id]: [tau, x, z, yaw, progress, lineOffset, lateral, inPit, pitch, roll, steer, pose.v, drawn speed],
+    // the last 7200 frames each), for
+    // Playwright checks of what the view really draws (tools/assets/pf2_app_trace.mjs).
+    if (process.env.NODE_ENV !== "production" && typeof window !== "undefined" && window.__ocDrawAllOn && !replayed) {
+      const all = (window.__ocDrawAll = window.__ocDrawAll || {});
+      const rows = (all[car.id] = all[car.id] || []);
+      rows.push([tau, x, z, entry.yaw, pose.progress, pose.lineOffset ?? null, (pose.lateral ?? 0) + entry.lateral, pose.inPit || pose.garage ? 1 : 0, entry.pitch ?? 0, entry.roll ?? 0, entry.steer ?? 0, Number.isFinite(pose.v) ? pose.v : null, entry.speed ?? null]);
+      if (rows.length > 7200) rows.splice(0, rows.length - 7200);
     }
     // RF-3D-03 / RF-3D-05: on the road, the asphalt under the car where it is drawn (three/assets/roadHeight.js
     // carOnRoad): its distance from the centreline read off the engine's own centreline, the measured cross profile

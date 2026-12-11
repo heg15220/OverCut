@@ -20,6 +20,7 @@
 
 import { distanceAtTimeShare, pitLaneAlong, pitPoseAt, pitPoseAtMetres, poseAt, timeShareAtDistance } from "../engine/trackGeometry";
 import { gridSlotOf, positionAt } from "../engine/trackData";
+import { onRacingLine } from "../three/racingLine";
 import { pitBoxMetresOf, pitLaneSideOffset, pitViewPoseAt, stopsThisPass } from "../three/pitLanePose";
 import LOOK from "../data/balance/view-look.json";
 
@@ -880,10 +881,15 @@ const onRoad = (pose) => pose && Number.isFinite(pose.progress) && !pose.inPit &
  */
 export const movedMetres = (prev, next, circuit) => {
   if (onRoad(prev) && onRoad(next)) return (next.progress - prev.progress) * circuit.length;
-  const dx = (next.x ?? 0) - (prev.x ?? 0);
-  const dy = (next.y ?? 0) - (prev.y ?? 0);
-  return Math.hypot(dx, dy);
+  // PISTA-FLUIDA PF-2 r3: between the lane and the road, where each is drawn - a road pose on its racing line
+  // (three/racingLine.js onRacingLine), not its centreline pose: 5,4 m apart at Melbourne's pit exit, read as a jump,
+  // held back one frame and let go the next (2,6 m in one frame on every out-lap in the app).
+  const a = drawnAt(prev, circuit);
+  const b = drawnAt(next, circuit);
+  return Math.hypot((b.x ?? 0) - (a.x ?? 0), (b.y ?? 0) - (a.y ?? 0));
 };
+/** Where a pose is drawn: on the road, on its racing line; anywhere else, as it is. */
+const drawnAt = (pose, circuit) => (onRoad(pose) && circuit ? onRacingLine(circuit, pose) : pose);
 
 /**
  * GS-01: the view's continuity guard. In `live`, a car drawn at τ never moves more than
@@ -942,8 +948,12 @@ export const createContinuity = ({ circuit, lapRef = 90, config }) => {
           const lat = Number.isFinite(raw.lateral) ? raw.lateral : 0;
           shown = { ...raw, ...lateral(poseAt(circuit, frac(progress)), lat), progress, continuity: "catchUp" };
         } else {
+          // Between the lane and the road: eased where they are drawn, handed back without the line's offset (the view
+          // adds it again).
           const share = allowed / Math.max(1e-9, Math.abs(moved));
-          shown = { ...raw, x: prev.pose.x + (raw.x - prev.pose.x) * share, y: prev.pose.y + (raw.y - prev.pose.y) * share, continuity: "catchUp" };
+          const a = drawnAt(prev.pose, circuit);
+          const b = drawnAt(raw, circuit);
+          shown = { ...raw, x: a.x + (b.x - a.x) * share - (b.x - raw.x), y: a.y + (b.y - a.y) * share - (b.y - raw.y), continuity: "catchUp" };
         }
       }
       memory.set(car.id, { tau, pose: shown });
