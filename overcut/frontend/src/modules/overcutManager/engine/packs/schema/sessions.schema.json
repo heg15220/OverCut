@@ -139,7 +139,7 @@
         "burnLap": { "type": "number", "minimum": 1 },
         "shape": {
           "type": "object",
-          "required": ["status", "kinds", "cornerShare", "ratioStep", "endScaleStep", "liftMps2", "cruiseRoom"],
+          "required": ["status", "kinds", "cornerShare", "ratioStep", "endScaleStep", "liftMps2", "cruiseRoom", "joinMinMps"],
           "properties": {
             "$comment": { "type": "string" },
             "status": { "enum": ["pending", "measured", "source"] },
@@ -148,7 +148,8 @@
             "ratioStep": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.1 },
             "endScaleStep": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.02 },
             "liftMps2": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 },
-            "cruiseRoom": { "type": "number", "exclusiveMinimum": 0.5, "maximum": 1 }
+            "cruiseRoom": { "type": "number", "exclusiveMinimum": 0.5, "maximum": 1 },
+            "joinMinMps": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 }
           },
           "additionalProperties": false
         }
@@ -428,7 +429,7 @@
           "$comment": "PISTA-FLUIDA PF-2: el GPS de tráfico (engine/sessionSim/trafficGps.js): cuándo y cómo se aparta un coche lento (RF-WKD-02, RF-SIM-07).",
           "type": "object",
           "additionalProperties": false,
-          "required": ["$comment", "status", "lookSec", "scanSteps", "catchM", "warnSec", "byCircuit", "marginM", "latRateMps", "passLatRateMps", "minMoveSec", "clearAfterM", "passSec", "clearShare", "reactLateSec", "lift", "impeded", "followGapM", "plan"],
+          "required": ["$comment", "status", "lookSec", "scanSteps", "catchM", "warnSec", "byCircuit", "marginM", "latRateMps", "passLatRateMps", "minMoveSec", "clearAfterM", "passSec", "clearShare", "reactLateSec", "lift", "impeded", "minPaceShare", "followGapM", "plan"],
           "properties": {
             "$comment": { "type": "string" },
             "status": { "$ref": "#/definitions/status" },
@@ -500,6 +501,8 @@
                 "maxLossSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 }
               }
             },
+            "$minPaceShare": { "type": "string" },
+            "minPaceShare": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
             "followGapM": { "type": "number", "minimum": 0, "maximum": 20 },
             "plan": {
               "type": "object",

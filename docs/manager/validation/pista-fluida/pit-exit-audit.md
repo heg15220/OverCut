@@ -531,6 +531,13 @@ solo el ir al borde nada más llamarlo). Baréin 2024: antes el coche cruzaba la
 el coche de seguridad (accidente de la vuelta 1), el coche entra en el tren y sigue la trazada hasta la T16. Los fotogramas
 sueltos no se versionan (56 MB): se rehacen con el mismo guion.
 
+### 6.3 Tras PF-2 r3 (wp/pf-sessions, 12/12/2026)
+
+PF-2 r3 funde en los primeros `live-view.json session.exitBlendM` (60 m) de la línea blanca de salida de sesión el hueco
+entre el final de la calle dibujada y la pista (5,6 m en Melbourne): huella regenerada. Corredor 0 en los 123. Malla:
+cruces iguales en los cinco caminos (salida de sesión 1.023, salida de carrera 1.003, entradas 701, calle del motor
+614); roces de la salida de sesión 1.250 → 1.253 (Marina Bay 4 → 7, el fundido pasa más cerca del muro del pit).
+
 ## 7. Abierto
 
 - Calles del motor que cruzan muros (columna «calle del motor contra la malla»): revisión a mano con `review.pit` y

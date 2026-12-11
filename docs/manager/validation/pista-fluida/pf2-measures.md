@@ -90,3 +90,37 @@ meta y primera mitad de la lanzada), 1999 fotogramas, 0 saltos, punta dibujada 3
 entre dos fotogramas 1,2 m/s. Capturas `after-setup-1920x1080-0*.jpg` (vuelta de salida, última curva, lanzada, tráfico).
 
 Coste: una clasificación entera sin vista (Baréin 2024, `runSessionToEnd`) 0,19 s → 0,70 s.
+
+## Tercera vuelta (12/12/2026): lo que se DIBUJA en la app
+
+Informe del usuario (11/12 23:42): «en clasificación o libres las vueltas rápidas siguen sin estar bien». Esta vez se
+mide en la app y no en el motor: servidor propio en el puerto 3112, Chromium sin ventana con
+`overcut/frontend/scripts/playwright/hudPit.mjs --steps-file docs/manager/validation/pista-fluida/r3/steps-r3-*.json`,
+gancho de desarrollo `window.__ocDrawAllOn` en `three/Race3D.js` (todas las poses dibujadas de todos los coches, con
+cabeceo, balanceo, dirección y velocidad del motor; ≈ 75 fotogramas/s en la máquina sin ventana) y análisis con
+`node tools/assets/pf2_app_analyze.mjs <draw.json> --year Y --circuit C` (por tramo de pista: velocidad dibujada
+frente a la traza de la era, escalones, rumbo, lateral, saltos del cuerpo por fotograma). Capturas TV, «Cámara» y
+ráfagas (una selección; el guion las rehace todas) en `r3/` (`before-2012-*` sin los arreglos, `race-2012-*` la carrera por pasos en el mismo circuito,
+`after-2024-*` con el primer arreglo, `fix-2012-*` y `fix-2008-*` con todos). Los JSON de poses no se
+versionan (18 MB cada uno); se rehacen con el guion.
+
+La velocidad de la vuelta lanzada ya era la buena (Albert Park 2012: velocidad dibujada / traza 0,98-1,01, ruido entre
+fotogramas 0,1 m/s, frenadas sobre la traza, empuje desde la última curva). Lo que estaba mal era todo lo demás:
+
+| # | Discrepancia (dibujada en la app) | Antes | Causa | Después |
+| --- | --- | --- | --- | --- |
+| 1 | El cuerpo y el volante de las sesiones los adivinaba la vista: balanceo a su tope de 4,3° en cada curva (`before-2012-*-q-flying-cam-8.jpg`), cabeceo nervioso; sin velocidad, marcha, rpm ni pedales del motor para HUD y sonido | cabeceo p99 0,17-0,18°/fotograma, balanceo p99 0,11°/fotograma, balanceo máx. 4,3° (carrera en el mismo circuito: 0,04-0,05°, ~2°); pose sin `v` | `sessionCarAt` solo daba posición | `sessionDriveAt` (motor: v, marcha, rpm, pedales, cabeceo y balanceo de `bodyOf`, dirección de `steerSnapshotAt`, como la carrera): cabeceo y balanceo p99 ≈ 0,06°/fotograma, balanceo máx. ≈ 2,0°; Baréin 2024 0,02-0,05°, máx. ≈ 1° |
+| 2 | Caída de velocidad al acabar la línea blanca de salida | 39 → 30 m/s en un fotograma (Melbourne) | la vuelta de salida empezaba a la velocidad de crucero de la forma, no a la de la salida del pit | la forma empieza en la incorporación a la velocidad con que sale (`steadyShapeOf startAt`, `sessions.json laps.shape.joinMinMps`): 39,1 → 39,5 → 38,1 |
+| 3 | Salto al final de la calle de boxes (todo coche que sale) | 5,6 m en un fotograma (≈ 340 m/s) | el final de la calle dibujada y el principio de la línea blanca no coincidían | el hueco se funde en `live-view.json session.exitBlendM` (60 m) medido desde donde el coche dejó la calle (`past` del motor) y con la misma pose de calle (carril rápido) que el tramo de calle |
+| 4 | Doble salto calle → línea blanca que quedaba en la app (no en el motor) | 2,3-2,7 m en el segundo fotograma (150-235 m/s; 48 fotogramas > 120 m/s con todo el campo en Node); `vmax` dibujada de las vueltas de salida 521-845 km/h en `fix-2012` previo | el guardián de continuidad (`raceClock.movedMetres`) comparaba la pose de calle con la pose de pista en su eje, sin la trazada (5,4 m de diferencia): retenía un fotograma y soltaba el siguiente | compara donde se dibuja cada una (`onRacingLine`) y, si corrige, lo hace en ese espacio: 0 correcciones, 0 fotogramas > 120 m/s; `vmax` de las salidas 188-289 km/h |
+| 5 | Con todo el campo en pista a la vez (cola de salida del pit), coches marcha atrás y saltando | líneas de tiempo hacia atrás hasta 125 m/s y saltos de 500 m (hasta 31 km/s) en un fotograma (Node, Melbourne 2012, 24 coches) | levantadas del GPS (r2) que se solapaban sumaban más de la velocidad del coche, y levantadas puestas antes de que el coche estuviese en pista | la suma nunca baja de `sessions.json traffic.yield.minPaceShare` (0,09) y ninguna levantada empieza antes de que el coche esté en pista: 0 hacia atrás, máx. < 110 m/s |
+
+Medido después (app, `fix-2012`, clasificación Q1 Albert Park 2012): vueltas de salida con velocidad dibujada / traza
+0,71-0,84 y ningún escalón > 3 m/s salvo en la meta; lanzadas 0,98-1,01, `vmax` 301-320 km/h, cabeceo y balanceo p99
+≈ 0,06°/fotograma. Albert Park 2008 (`fix-2008`, V8 con repostaje): lanzadas 0,99-1,01, punta 325-332 km/h, vueltas de salida ≤ 295 km/h sin saltos. Baréin 2024 (libres, `after-2024`): lanzadas 0,93-0,98, punta 313-323 km/h, sin saltos al salir.
+Estorbos por sesión: clasificación 17,45 (r2 16,05; antes de PF-2 17,85), libres 36,45 (r2 39,65); SES-8 error medio
+0,032 s (r2 0,022; puerta ≤ 0,05).
+
+Abierto (r3): un pico de 3-5 m/s en un fotograma al cruzar la meta al empezar y acabar la lanzada (≈ 7 cm; ya anotado
+en r1); un giro del rumbo de hasta ~10° por fotograma a pocos fps donde la fusión de PF-1 (`exitMergeM`) vuelve del
+borde a la trazada; `raceView.test` WP9 en rojo antes de esta vuelta (carrera, no sesiones).

@@ -324,6 +324,20 @@ const effInverse = (record, e) => {
   }
   return (lo + hi) / 2;
 };
+/** The lowest share of its pace a record would run at over `lift` with that lift added to its own (sampled). */
+const PACE_PROBE_SEC = 0.05;
+const minPaceWith = (record, lift) => {
+  const lifts = [...record.lifts, lift];
+  const lost = (tau) => lifts.reduce((sum, one) => sum + liftLost(one, tau), 0);
+  let least = 1;
+  let before = lost(lift.at);
+  for (let tau = lift.at + PACE_PROBE_SEC; tau <= lift.at + lift.dur + EPS; tau += PACE_PROBE_SEC) {
+    const now = lost(tau);
+    least = Math.min(least, 1 - (now - before) / PACE_PROBE_SEC);
+    before = now;
+  }
+  return least;
+};
 /** The record's end on its effective timeline (every lift ends before it). */
 const effEndOf = (record) => record.end - liftTotalOf(record);
 
@@ -353,7 +367,7 @@ const lapGeometryOf = (state, record) => {
   if (!record?.shape || !circuit) return circuit;
   const known = geometryCache.get(record);
   if (known && known.circuit === circuit) return known.geo;
-  const geo = steadyShapeOf(circuit, record.shape, Boolean(record.shapePrep), record.shapeScale ?? 1, record.shapeStart ?? null) || circuit;
+  const geo = steadyShapeOf(circuit, record.shape, Boolean(record.shapePrep), record.shapeScale ?? 1, record.shapeStart ?? null, record.shapeStartAt ?? 0) || circuit;
   geometryCache.set(record, { circuit, geo });
   return geo;
 };
@@ -973,7 +987,13 @@ const shiftLapAt = (state, record, at, delta) => {
  * to fit, dropped if it cannot fit `loss` that way). The end, a timed lap's time and the sector of its middle, an
  * in-lap's pit entry and the car's own mistake further on carry the loss. Returns whether it was added.
  */
-const addLift = (state, record, at, dur, loss, ramp = null) => {
+const addLift = (state, record, from, span, loss, ramp = null) => {
+  // PF-2 r3: never before the car is on the track (an out-lap still in the pit lane or queued at the light): the lap's
+  // track timeline starts there, and a lift before it moved the car behind the pit exit or to the line in one frame
+  // (jumps of 500 m in a frame in Melbourne 2012 with the field sent out at once). Same end, shorter.
+  const onAt = record.track ? record.track.at : record.start;
+  const at = Math.max(from, onAt);
+  const dur = span - (at - from);
   if (!loss || !(dur > 0)) return false;
   const trackEnd = record.in && record.pit ? record.pit.entryAt : record.end;
   const room = trackEnd - EPS - at;
@@ -985,10 +1005,15 @@ const addLift = (state, record, at, dur, loss, ramp = null) => {
     // A gain (a slow car speeding up a little): never above 1 + yield.plan.gainShare of its pace.
     if (!(length >= (2 * -loss) / B.traffic.yield.plan.gainShare - 1e-9)) return false;
   } else if (!(length >= 2.2 * loss) || !(length >= B.traffic.yield.minMoveSec)) return false;
+  const lift = { at: round3(at), dur: round3(length), loss: round3(loss), ...(ramp ? { ramp: round3(ramp) } : {}) };
+  // PF-2 r3: lifts that overlap add up; their sum must never take the car below yield.minPaceShare of its pace (before:
+  // two deep lifts at once on an out-lap queue ran its timeline backwards - drawn reversing and jumping hundreds of
+  // metres in a frame, Melbourne 2012 with the whole field sent out at once).
+  if (record.lifts && record.lifts.some((other) => other.at < lift.at + lift.dur && other.at + other.dur > lift.at) && minPaceWith(record, lift) < YIELD.minPaceShare) return false;
 
   gpsEpoch += 1;
   const middle = lapShareAt(record, at + length / 2);
-  record.lifts = [...(record.lifts || []), { at: round3(at), dur: round3(length), loss: round3(loss), ...(ramp ? { ramp: round3(ramp) } : {}) }];
+  record.lifts = [...(record.lifts || []), lift];
   const added = record.lifts[record.lifts.length - 1].loss;
   record.end += added;
   if (record.in && record.pit) record.pit.entryAt += added;
@@ -1109,6 +1134,18 @@ const beginLap = (state, car, kind, at, garageExit = null) => {
   if (kind === "out") {
     record.out = true;
     if (garageExit) {
+      // PF-2 r3: the out-lap starts where the car joins the track at the speed it comes out of the pit exit with (the
+      // garage-exit profile's last speed; from a standstill when it queued at the light), not at the steady lap's speed
+      // there (a drop from 39 to 30 m/s in one frame at the join in Melbourne 2012).
+      const profile = state.lane.hasLane ? exitProfileOf(state, garageExit.box) : null;
+      if (profile && record.shape) {
+        const joinV = garageExit.queueSec > 0.05 ? 0 : garageExitAt(profile, profile.T).v;
+        const start = startScaleOf(circuitOfState(state), Math.max(B.laps.shape.joinMinMps, joinV), time, record.shape, state.lane.exitDistance);
+        if (start !== null) {
+          record.shapeStart = start;
+          record.shapeStartAt = state.lane.exitDistance;
+        }
+      }
       // On the track from the end of the exit line to the line only: the share of the lap after it.
       const from = state.lane.hasLane ? lapShareOfDistance(state, record, state.lane.exitDistance) : state.lane.exitShare;
       record.garageExit = garageExit;
@@ -2553,7 +2590,8 @@ const placeOf = (state, car, tau) => {
     const queued = elapsed >= exit.rollOutSec + exit.laneSec;
     const at = garageExitAt(profile, Math.min(profile.T, elapsed - exit.rollOutSec));
     if (!at.onTrack) return { where: "lane", laps: index, box: car.box, s: at.s, v: queued ? 0 : at.v, leaving: true };
-    return { where: "track", laps: index, d: at.share, v: queued ? 0 : at.v, exitLine: true };
+    // PF-2 r3: `past` - metres past the end of the lane, for the view to ease its lane-end gap out from there.
+    return { where: "track", laps: index, d: at.share, v: queued ? 0 : at.v, exitLine: true, past: Number.isFinite(profile.laneEndS) ? Math.max(0, at.s - profile.laneEndS) : null };
   }
   if (record.in && record.pit && tau >= record.pit.entryAt) {
     const profile = inLaneProfileOf(state, car.box);

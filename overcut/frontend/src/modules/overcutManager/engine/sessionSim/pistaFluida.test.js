@@ -24,8 +24,11 @@ import { advanceTo, carStatus, command, createSession, runSegmentToEnd, sessionP
 import { endScaleOf, pushFromOf, steadyShapeOf } from "./lapShape";
 import { lateralAt, mayMoveAt, moveZonesOf, warnSecOf, YIELD } from "./trafficGps";
 import { lateralSpecFor } from "../sim/lateral";
+import { onRacingLine } from "../../three/racingLine";
+import { createContinuity } from "../../components/raceClock";
+import liveView from "../../data/balance/live-view.json";
 
-const YEARS = [2008, 2013, 2024];
+const YEARS = [2008, 2012, 2013, 2024];
 let context = null;
 beforeAll(async () => {
   const loaded = await Promise.all(YEARS.map((year) => loadSeasonPack(year)));
@@ -119,6 +122,121 @@ describe("PF-2 (a): the flying lap from the last corner (PISTA-FLUIDA §2 PF-2)"
     // Before PF-2: 82 → 64 m/s in one frame in Shanghai, 89 → 70 in Bahrain. Left: one frame of up to 3 m/s (≈ 5 cm)
     // where the view runs on past the line before the step that starts the next lap (open in PISTA-FLUIDA §3).
     for (let k = end - 3; k <= end + 30; k += 1) if (rows[k].v !== null && rows[k - 1].v !== null) expect(Math.abs(rows[k].v - rows[k - 1].v)).toBeLessThan(4);
+  });
+});
+
+describe("PF-2 round 3: what the session view draws, as the race draws it (PISTA-FLUIDA §3 PF-2)", () => {
+  it("2012 albert_park: on the track a session pose carries the step race's speed, gear, rpm, pedals, body and steering, smooth from frame to frame (RF-SIM-01, RF-3D-04)", () => {
+    const session = sessionAt(2012, "albert_park", "pf2-drive");
+    const { state, id } = session;
+    command(state, "sendOut", id, {});
+    const fps = 60;
+    let prev = null;
+    let frames = 0;
+    let worst = { pitch: 0, roll: 0, steer: 0, v: 0 };
+    let rollMax = 0;
+    for (let f = 0; f <= 230 * fps; f += 1) {
+      const t = f / fps;
+      advanceTo(state, t);
+      if (carStatus(state, id, t).runPhase !== "PUSH") continue;
+      const p = sessionCarAt(state, { id, boxSlot: 0, garageBay: 0 }, t, state.circuit);
+      ["v", "gear", "rpm", "throttle", "brake", "pitch", "roll", "steerRoad", "steerWheel"].forEach((key) => expect(Number.isFinite(p[key])).toBe(true));
+      frames += 1;
+      rollMax = Math.max(rollMax, Math.abs(p.roll));
+      if (prev) {
+        worst = { pitch: Math.max(worst.pitch, Math.abs(p.pitch - prev.pitch)), roll: Math.max(worst.roll, Math.abs(p.roll - prev.roll)), steer: Math.max(worst.steer, Math.abs(p.steerRoad - prev.steerRoad)), v: Math.max(worst.v, Math.abs(p.v - prev.v)) };
+      }
+      prev = p;
+    }
+    expect(frames).toBeGreaterThan(60 * 40);
+    // Degrees per frame at 60 fps (the view guessed them before: the body hit its 4,3° roll clamp on every curve).
+    expect(worst.pitch).toBeLessThan(0.3);
+    expect(worst.roll).toBeLessThan(0.3);
+    expect(worst.steer).toBeLessThan(0.02);
+    expect(worst.v).toBeLessThan(2);
+    expect(rollMax).toBeLessThan(4);
+  });
+
+  it("2012 albert_park: no jump where the pit lane ends and where the out-lap leaves the white exit line (drawn on the racing line)", () => {
+    const session = sessionAt(2012, "albert_park", "pf2-join");
+    const { state, id } = session;
+    command(state, "sendOut", id, {});
+    advanceTo(state, 60);
+    const fps = 60;
+    let prev = null;
+    let worst = 0;
+    for (let f = 1 * fps; f <= 45 * fps; f += 1) {
+      const t = f / fps;
+      const place = sessionPlaceAt(state, id, t);
+      if (place.where !== "lane" && place.where !== "track") {
+        prev = null;
+        continue;
+      }
+      const raw = sessionCarAt(state, { id, boxSlot: 0, garageBay: 0 }, t, state.circuit);
+      const p = onRacingLine(state.circuit, raw);
+      if (prev) worst = Math.max(worst, Math.hypot(p.x - prev.x, p.y - prev.y) * fps);
+      prev = p;
+    }
+    // Before round 3: 5,6 m in one frame at the end of the lane (≈ 340 m/s) and a drop of 9 m/s at the join.
+    expect(worst).toBeLessThan(60);
+  });
+
+  it("2012 albert_park: the whole field sent out at once - no car runs backwards or jumps along its lap (lifts never stack below yield.minPaceShare, none before the car is on track; RF-SIM-01, RNF-05)", () => {
+    const session = sessionAt(2012, "albert_park", "drive");
+    const { state, options } = session;
+    options.entrants.forEach((entrant) => command(state, "sendOut", entrant.id, {}));
+    const L = state.circuit.length;
+    const fps = 10;
+    const last = {};
+    let back = 0;
+    let jump = 0;
+    for (let f = 0; f <= 90 * fps; f += 1) {
+      const t = f / fps;
+      advanceTo(state, t);
+      options.entrants.forEach(({ id }) => {
+        const place = sessionPlaceAt(state, id, t);
+        const progress = place && place.where === "track" && !place.exitLine ? place.laps + place.d : null;
+        const prev = last[id];
+        if (progress !== null && prev !== null && prev !== undefined) {
+          const metres = (progress - prev) * L;
+          back = Math.min(back, metres);
+          jump = Math.max(jump, metres * fps);
+        }
+        last[id] = progress;
+      });
+    }
+    // Before round 3: out-lap cars ran backwards at up to 125 m/s and jumped up to 520 m in a frame.
+    expect(back).toBeGreaterThan(-0.01);
+    expect(jump).toBeLessThan(110);
+  });
+
+  it("2012 albert_park: through the view's continuity guard, the lane → exit line hand-over draws no jump (raceClock.movedMetres where each pose is drawn; RF-3D-04)", () => {
+    const session = sessionAt(2012, "albert_park", "drive");
+    const { state, options } = session;
+    options.entrants.forEach((entrant) => command(state, "sendOut", entrant.id, {}));
+    advanceTo(state, 50);
+    const guard = createContinuity({ circuit: state.circuit, lapRef: 90, config: liveView.continuity });
+    const fps = 30;
+    const prev = {};
+    let worst = 0;
+    for (let f = 5 * fps; f <= 45 * fps; f += 1) {
+      const t = f / fps;
+      guard.frame(t, "live");
+      options.entrants.forEach(({ id }) => {
+        const place = sessionPlaceAt(state, id, t);
+        if (!place || (place.where !== "lane" && place.where !== "track")) {
+          prev[id] = null;
+          return;
+        }
+        const p = onRacingLine(state.circuit, guard.pose({ id }, t, sessionCarAt(state, { id, boxSlot: 0, garageBay: 0 }, t, state.circuit)));
+        if (prev[id]) worst = Math.max(worst, Math.hypot(p.x - prev[id].x, p.y - prev[id].y) * fps);
+        prev[id] = p;
+      });
+    }
+    // Before round 3: held back one frame (the road pose compared off its racing line, 5,4 m away) and let go the
+    // next, 150-166 m/s for two frames on every out-lap.
+    expect(guard.stats.corrected).toBe(0);
+    expect(worst).toBeLessThan(110);
   });
 });
 

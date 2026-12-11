@@ -110,9 +110,10 @@ export const traceLapOf = (circuit) => {
  * cruise at laps.shape.liftMps2 instead of dropping to it in one frame (before: 82 → 64 m/s at the line in Shanghai).
  * Rounded to laps.shape.endScaleStep; null when any is missing.
  */
-export const startScaleOf = (circuit, lineSpeed, time, ratio) => {
+export const startScaleOf = (circuit, lineSpeed, time, ratio, atShare = 0) => {
   const lap = traceLapOf(circuit);
-  const v0 = circuit?.speed?.[0];
+  // PF-2 r3: or where an out-lap joins the track (atShare, the end of the white exit line) at the pit exit's speed.
+  const v0 = circuit?.speed?.[atShare > 0 && circuit.distShare ? Math.min(circuit.speed.length - 1, indexAtShare(circuit, atShare)) : 0];
   if (!(lineSpeed > 0) || !(time > 0) || !(ratio > 0) || !(lap > 0) || !(v0 > 0)) return null;
   const step = SHAPE.endScaleStep;
   return Math.round((lineSpeed * time) / (lap * ratio * v0) / step) * step;
@@ -159,7 +160,7 @@ const accelEnvelopeOf = (circuit) => {
  * with (never accelerating into a braking zone); after it, and wherever it is below the trace, it gains speed at the
  * trace's own full-throttle rate (accelEnvelopeOf) until it is on it.
  */
-export const steadyShapeOf = (circuit, ratio, prep = false, endScale = 1, startScale = null) => {
+export const steadyShapeOf = (circuit, ratio, prep = false, endScale = 1, startScale = null, startAt = 0) => {
   const v = circuit?.speed;
   const dist = circuit?.dist;
   if (!v || !dist || !circuit.distShare || !(ratio > 0)) return null;
@@ -167,7 +168,8 @@ export const steadyShapeOf = (circuit, ratio, prep = false, endScale = 1, startS
   const memo = cache.get(circuit);
   const e = prep && endScale > 0 ? endScale : 1;
   const e0 = startScale > 0 ? startScale : null;
-  const key = `${ratio.toFixed(4)}|${prep ? 1 : 0}|${e.toFixed(4)}|${e0 === null ? "-" : e0.toFixed(4)}`;
+  const s0 = e0 !== null && startAt > 0 ? startAt : 0;
+  const key = `${ratio.toFixed(4)}|${prep ? 1 : 0}|${e.toFixed(4)}|${e0 === null ? "-" : e0.toFixed(4)}|${s0.toFixed(5)}`;
   if (memo.has(key)) return memo.get(key);
   const n = dist.length;
   const tr = Float64Array.from({ length: n }, (_, i) => v[i % v.length]);
@@ -182,12 +184,26 @@ export const steadyShapeOf = (circuit, ratio, prep = false, endScale = 1, startS
     for (let i = 0; i < n; i += 1) profile[i] = Math.min(trace(i) * k, cap);
     if (e0 !== null) {
       // Straight after a lap at speed: it lifts from the line at laps.shape.liftMps2 (at the trace's scale) down to the
-      // steady lap, braking on the trace (at that scale) if a corner comes first.
-      let down = trace(0) * e0;
-      for (let i = 0; i < n; i += 1) {
-        if (i > 0) down = Math.sqrt(Math.max(0, down * down - 2 * SHAPE.liftMps2 * (dist[i] - dist[i - 1])));
-        if (down <= profile[i]) break;
-        profile[i] = Math.max(profile[i], Math.min(down, trace(i) * e0));
+      // steady lap, braking on the trace (at that scale) if a corner comes first. PF-2 r3: an out-lap starts where it
+      // joins the track at the pit exit's speed - above the steady lap it lifts the same way, below it it gains speed
+      // at the trace's own full-throttle rate (before: a drop from 39 to 30 m/s in one frame at the join, Melbourne).
+      const si = s0 > 0 ? Math.min(n - 1, indexAtShare(circuit, s0)) : 0;
+      const first = trace(si) * e0;
+      if (first > profile[si]) {
+        let down = first;
+        for (let i = si; i < n; i += 1) {
+          if (i > si) down = Math.sqrt(Math.max(0, down * down - 2 * SHAPE.liftMps2 * (dist[i] - dist[i - 1])));
+          if (down <= profile[i]) break;
+          profile[i] = Math.max(profile[i], Math.min(down, trace(i) * e0));
+        }
+      } else {
+        const pull = accelEnvelopeOf(circuit);
+        let up = first;
+        for (let i = si; i < n; i += 1) {
+          if (i > si) up = Math.sqrt(up * up + 2 * pull(up) * (dist[i] - dist[i - 1]));
+          if (up >= profile[i]) break;
+          profile[i] = up;
+        }
       }
     }
     if (pushAt < n) {
