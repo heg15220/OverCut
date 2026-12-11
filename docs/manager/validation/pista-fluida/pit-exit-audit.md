@@ -486,6 +486,39 @@ un punto libre, en fases de pista sobre las anchuras del motor y los mismos obst
 al muro del óvalo, 98 → 105 m; Silverstone 1997-2009, línea blanca y vuelta a la trazada, 51 → 55 m; Valencia −1).
 Ningún obstáculo nuevo; la calle del motor no cambia (614 cruces de lane-raw antes y después).
 
+## 6.2 Aproximación a la entrada en carrera (queja del usuario del 11/12/2026 23:42)
+
+«En carrera, los coches que van a entrar en boxes hacen una trazada rara y forzada en las últimas curvas antes de la
+calle». Medido con `tools/assets/pit_approach_trace.mjs` (motor por pasos, 0,25 s; un coche llamado a boxes en la
+vuelta 2, los últimos 800 m antes de la entrada; gráfica `pit-approach-before-after.png`).
+
+**Causa.** Llamado en el punto de aproximación (race-pit.json `approachMetres`, 450 m), el coche iba al borde del lado
+del pit en el acto (lateral.js, carril PIT), a través de las curvas que quedaban y contra la trazada; y el objetivo,
+celda a celda y relativo a una trazada que barre la carretera, lo llevaba con el arrastre del marco hasta el borde
+contrario y de vuelta (Baréin: −8 m del eje a 220 m de la entrada y +6 m 40 m después; 20 m/s de lado).
+
+**Arreglo.** `lateral.js pitDriftOf`: el coche sigue la trazada en las últimas curvas y se abre hacia el lado del pit
+tras el vértice de la última curva antes de la entrada, suavizado hasta `drift.endM` (60 m) antes de ella y nunca en
+menos de `drift.minM` (160 m); el objetivo se interpola entre celdas (`pitTargetAt`). Valores en race-pit.json
+`pitLane.entryApproach.drift` con esquema (RNF-07); stepRace.js pasa el bloque a `lateralSetup` (sigue siendo el único
+lector de `entryApproach`).
+
+| Carrera | Metros a > 1 m de la trazada dentro de curvas | Mayor separación de la trazada en curva (m) | Mayor velocidad lateral en la carretera (m/s) | Hueco al borde en la entrada (m) |
+| --- | --- | --- | --- | --- |
+| Australian Grand Prix 2012 (melbourne-1) | 211 → 91 | 8.1 → 7.41 | 11.81 → 6.91 | 0 → 0 |
+| Chinese Grand Prix 2012 (shanghai-1) | 168 → 59 | 10.84 → 4.59 | 12.77 → 5.3 | 0 → 0.57 |
+| Bahrain Grand Prix 2012 (bahrain-1) | 163 → 60 | 11.84 → 5.89 | 21.86 → 7.3 | 0 → 0.05 |
+| Canadian Grand Prix 2012 (montreal-6) | 14 → 14 | 7.08 → 7.09 | 4.58 → 4.54 | 0 → 0 |
+| British Grand Prix 2012 (silverstone-8) | 214 → 64 | 11.52 → 10.54 | 10.02 → 10 | 0 → 0 |
+| Italian Grand Prix 2012 (monza-7) | 224 → 30 | 6.96 → 2.4 | 8.12 → 3.31 | 0 → 0.02 |
+| Bahrain Grand Prix 2024 (bahrain-1) | 160 → 62 | 11.84 → 5.83 | 20.06 → 8.12 | 0 → 0.02 |
+
+La velocidad lateral que queda (5-10 m/s) es la propia trazada barriendo la carretera en las curvas (el coche va sobre
+ella) y el borde que se ensancha en la boca de la calle. Huellas del modo por pasos regrabadas a propósito
+(`raceWorker.hudPit.test.js`, `__fixtures__/stepRace.tactics-off.hash.json`); `raceGolden`, `equivalence`,
+`simBalance`, `pitEntry` (36/36), `pitPathAudit`, `safetyCar` en verde; `lateral.test`/`lateral1988.test` SIM-2 ya estaban
+en rojo en 9248f876 (mismos números con y sin el cambio).
+
 ## 7. Abierto
 
 - Calles del motor que cruzan muros (columna «calle del motor contra la malla»): revisión a mano con `review.pit` y

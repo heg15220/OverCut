@@ -102,10 +102,13 @@ describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and
   // paid off the throttle, flat-out bends weighted as straights for the step pace, the racing line decoded without its
   // decimetre steps, the road's heading through Catmull-Rom and the claim's edge gained at claim.edgeAccel.
   // Again on 11/12/2026 (PF-4 second round, deliberate): a pass alongside at the apex consolidates (claim.consolidate).
+  // All three re-recorded on 12/12/2026 on wp/pf-boxes (PISTA-FLUIDA PF-1, deliberate): a car called into the pits
+  // follows the racing line through the last corners and drifts to the pit side after the last apex (lateral.js
+  // pitDriftOf, race-pit.json entryApproach.drift), the target interpolated between cells.
   const RECORDED = {
-    2024: "90628970149bdf27dcbcf7d9f330368cf3f79b5532240e8cce0782f79a0e1130",
-    2012: "d8ab52d88a42c9e677cd769462f6f100d798d7db841c3e6fb5aa3d869dc7d067",
-    2026: "135ec270e25bf2150529a32225e9fe2c9fc3173382181385d68408e1376e39d3",
+    2024: "0bbee3887dda6ab84f47dfc9b2671c9758f5e33bf366c79e9d4e7a83b7a27bc5",
+    2012: "41f8f4cd0d3a17eacf706c33f30306fa0e6c2742e1378fc6eddb16be5d3a5028",
+    2026: "e748b6cab9e37ae2a026219ee3bbfde1c3052cc4d4ec13890a00194777ceb447",
   };
   // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).
   [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {
