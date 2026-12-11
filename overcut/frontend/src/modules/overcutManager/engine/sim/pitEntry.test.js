@@ -49,7 +49,7 @@ const edgePoint = (circuit, share, metres) => {
 };
 
 describe("HP-4 data: pitLane.entryApproach (HUD-PIT §5.4; RNF-07, RF-SIM-15)", () => {
-  it("passes race-pit.schema.json, is on (layer 2, 07/12/2026), and only the step simulator reads it", () => {
+  it("passes race-pit.schema.json, is on (layer 2, 07/12/2026), and only the step simulator reads it (and its safety car, PF-3)", () => {
     const ajv = new Ajv({ allErrors: true, strict: false });
     expect(ajv.validate(pitSchema, pitBalance)).toBe(true);
     expect(APPROACH.enabled).toBe(true);
@@ -64,7 +64,7 @@ describe("HP-4 data: pitLane.entryApproach (HUD-PIT §5.4; RNF-07, RF-SIM-15)", 
       else if (/\.js$/.test(entry.name) && !/\.test\.js$/.test(entry.name) && fs.readFileSync(file, "utf8").includes("entryApproach")) readers.push(path.basename(file));
     });
     walk(engine);
-    expect(readers).toEqual(["stepRace.js"]);
+    expect(readers.sort()).toEqual(["safetyCar.js", "stepRace.js"]);
   });
 
   it("the view's lateral speed is max(minLatRateMps, latPerSpeed × v) and keeps a frame within +5 cm of the physical step", () => {
