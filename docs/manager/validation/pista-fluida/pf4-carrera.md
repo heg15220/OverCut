@@ -111,4 +111,65 @@ Rojos que ya estaban en la base: `stepRace` RNF-01 (tiempo), `trackLimits` (coch
 OVT-0 (hashes con banderas apagadas), `speeds` PT-2/PT-C1, `lateral`/`lateral1988` SIM-2 (los solapes son de coches en episodio INC-1), `duelGeometry` SIM-C2 (2 de los 4 de la base pasan ahora),
 `tactics.defence`. Nuevo rojo: `orderWatch` (Baréin 2024, 32 carreras): 2 cambios de orden sin duelo (`gs5-21`, `gs5-31`,
 parejas a 0,4 m y 0,01 m con un tercero en duelo) y 2 pases contados con el atacante muy detrás (`gs5-7`, `gs5-27`);
-pases pasos / rápido 0,963 (base 0,967). Pendiente de investigar.
+pases pasos / rápido 0,963 (base 0,967). Resuelto en la segunda ronda (abajo).
+
+## Segunda ronda (11/12/2026, tras fusionar PF-3 de `wp/overtake-ai` 58c6fbdc)
+
+**Fusión**: sin conflictos de código (solo la tabla §3); la quíntica, la vista un paso por detrás y el muestreo del SC por
+fotograma (`scSample`, `liveSafetyCarAt`) conviven. `safetyCar`, `hud5`, `raceClock`, `drawnFlow`, `raceWorker.hudPit`
+(sin regrabar) y `raceGolden` en verde.
+
+**`orderWatch`** (rojo de la primera ronda):
+- `gs5-21`, `gs5-31`: tres de frente. Un coche que sube al lado del de delante (A1, «hasta la par, nunca más allá») pasaba
+  al coche que iba a la par de ese (más lento, fuera de la trazada, en duelo con el de en medio) sin duelo propio: el tope
+  «a la par» solo miraba al coche inmediatamente delante. Ahora también hasta la par del siguiente (`stepRace.js advance`).
+- `gs5-7`, `gs5-27`: el atacante hizo un trompo (episodio INC-1) entre el pase y su línea de cronometraje, 26 s después; el
+  vigilante ya descontaba un coche *en* el episodio en `confirmedAt` pero no uno que había vuelto. Ahora descarta la
+  confirmación si cualquiera de los dos tuvo un incidente entre medias (`orderWatch.js`).
+
+**Costes de maniobra y Monza 2010**: pagados solo fuera del gas a fondo pasaban el coste del defensor al ataque (Monza 2010
+1,17 de antes). Probado pagarlos también en la salida (a 0,95 de la velocidad, gas más suave y más largo): Monza 2010 y
+Baréin dentro de ±10 %, pero el pasado contraatacaba y volvía a pasar en las mismas dos vueltas tres veces más a menudo
+(`orderWatch` VIEW-09: 13 parejas con 3 cambios en 2 vueltas frente a 4 de la base, `scripts/overtake/repass.js`).
+Retirado: los costes siguen fuera del gas a fondo, y Monza 2010 se recalibra en su propia fila de era
+(`duel.tactics.eras[2010].stepScaleFactor` 1,512 → 0,9, la palanca de OVERTAKE-AI §4.5; solo 2010): 40,0 pases por carrera
+frente a 40,9 de la base (0,98), con 4 parejas de repase como la base.
+
+**Tirones en lucha por el piano**: la vista dibuja línea + lateral dentro del límite de pista del motor (`lineAt(…,
+trackLimit)` solo desde `three/racingLine.js`; la colocación del motor, `positionAt`, sigue con el espacio con pianos):
+la fuente «clamp» de los tirones en lucha pasa de 6,9 a 0,2 por 1000 fotogramas. El total en lucha depende mucho de las
+luchas de cada carrera: 26-55 por 1000 fotogramas en Baréin 2024 (semilla `flow-1` 29, las dos semillas juntas 55; antes
+de PF-4 120); recta 6,3, curva 9,8. Lo que queda: el lateral del motor en la pelea (16,5), la trazada en curva (11) y la
+pasada de seguridad (8,7).
+
+**Luchas** (`scripts/overtake/smooth.js`, Baréin 2024, 4 carreras × 12 vueltas, base → ahora): zigzags 3,12 → 2,43 por
+minuto de lucha, sacudida lateral p95 90 → 76 m/s³, objetivos deshechos 1,78 → 1,16, inversiones a la par 0,38 → 0,34
+por segundo (topes `lateral.smooth.limits`: 3 / 120 / 1,5 / 0,6).
+
+
+**Consolidar el pase a la par en el vértice** (petición del usuario, transmitida el 11/12: mantener toda la complejidad de
+OVERTAKE-AI y que un pase con el atacante a la par o algo por delante en el vértice se pueda completar; el defensor puede
+seguir peleando). Por qué era imposible: (1) un intento que la tirada daba por defendido pero que llegaba al vértice a la
+par o delante terminaba allí («look») con el atacante echándose atrás desde delante, y después los topes del tráfico (sin
+duelo) le mantenían detrás; (2) un reclamo a la par sin dueño por las reglas FIA (por dentro entre 0,3 y 0,7 largos, por
+fuera hasta el morro con morro) solo podía convertirse en `SIDE_BY_SIDE`, que se resuelve a la salida con recta o tras
+`sbs.maxCorners`. Ahora (`duel.js apexCheck`, `race-physics.json duel.tactics.claim.consolidate`): un reclamo con 0,6
+largos o más de solape en el vértice sin dueño FIA se queda la curva con probabilidad `chance` 0,55 + `perLength` 0,4 por
+largo (tirada del flujo tactics), × `outsideNextFactor` 0,5 si el defensor va por fuera con la curva siguiente cerca y al
+otro lado (tendrá el interior de esa); si no, lado a lado como antes. El intento defendido por la tirada que llega a la
+par o delante ya no se echa atrás: sigue lado a lado hasta la curva siguiente, donde `SIDE_BY_SIDE` lo puede resolver en
+pase (`heldShare`, completarlo ya en el vértice, queda en 0: con 0,25 los pases de 1988 subían un 15 %). Con la curva suya,
+a la salida basta con que su morro siga a la altura del defensor (`exitOverlap` 0). Contraataque (D8, D8b), repase y lado a
+lado siguen. Baréin 2024, 6 carreras, reclamos con 0,6-1,25 largos de solape en el vértice: antes 15 pases de 44 (34 %),
+21 lado a lado, 8 defendidos; ahora 39 de 79 en el mismo vértice (49 %; 8 consolidados), 35 lado a lado (que siguen a la
+curva siguiente), 5 defendidos. Prueba `tactics.consolidate.test.js` (más del 35 % y menos del 95 % ya en el vértice).
+Pases por carrera (16 carreras, después / antes de PF-4): Baréin 2024 0,99, Monza 2022 1,11, Monza 2010 1,11, 1988 1,03,
+2005 1,01 (error típico de cada celda ≈ 8 %). `orderWatch` y `tactics.dive` en verde.
+La coreografía visual (frenar los dos tarde a la par, dive que cierra la puerta, por fuera completando a la salida) usa la
+mecánica de OVT-1/2/3 que ya había (`sbsBrakingStep`, `diveStep`, `claimOwner`); PF-4 no añade otra.
+
+Pruebas de la segunda ronda: `orderWatch` (0 cambios sin causa), `tactics.dive` (15/14 intentos, 10/3 curvas ganadas con /
+sin planificador), `paceFlow`, `drawnFlow`, `raceGolden`, `raceClock`, `safetyCar`, `hud5`, `raceWorker`,
+`raceWorker.hudPit` (hashes de la primera ronda, sin regrabar) en verde. Rojos heredados: `liveStartView` Monza 2013
+(desvío de rumbo 96-99°, ya en `wp/overtake-ai` 58c6fbdc con PF-3), `wakePhysics` Monza 2010 (rebufo 3,96 > 4 km/h, de
+los conocidos), los de la primera ronda.

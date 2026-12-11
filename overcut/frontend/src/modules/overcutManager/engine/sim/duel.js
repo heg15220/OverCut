@@ -1693,6 +1693,7 @@ const finishClaim = (state, a, extra) => {
   tac.ckEntry[a] = null;
   tac.ckStage[a] = 0;
   tac.ckOther[a] = -1;
+  tac.ckOwned[a] = 0;
 };
 
 /**
@@ -1985,13 +1986,32 @@ const apexCheck = (state, a, b) => {
   const claimOverlap = claimOverlapOf();
   const geo = claimOwner(sim, a, b, tac.ckSign[a], claimOverlap);
   const lock = tac.ckLock[a] === 1;
+  // PISTA-FLUIDA PF-4 (petición del usuario del 11/12/2026): an attacker that reaches the apex alongside (claim.consolidate
+  // .apexOverlap lengths or more, either side) or slightly ahead with nobody owning the corner by the FIA rules keeps it
+  // with consolidate.chance (+ perLength for every length further on) - a draw of the tactics stream - unless the
+  // defender has a reason: on the outside with the next corner close and the other way (`zone.next.pair`), it has the
+  // inside of that one (outsideNextFactor). Otherwise, as before, side by side to the next corner. Before this the
+  // position could only become SIDE_BY_SIDE, which resolves at an exit with a straight or after maxCorners.
+  const consolidate = tacticsSpec().claim.consolidate;
+  const roleNow = sim.duelRole[a];
+  const zoneNow = sim.tables.attacks[tac.ckZone[a]] || null;
+  const consolidateDraw = (held = false) => {
+    const defenderHasNext = geo.inside && Boolean(zoneNow && zoneNow.next && zoneNow.next.pair);
+    // A held attempt (the defender won the execution's roll) keeps a smaller share: consolidate.heldShare of it.
+    const p = clamp((held ? consolidate.heldShare : 1) * (consolidate.chance + consolidate.perLength * Math.max(0, Math.min(1, geo.ov) - consolidate.apexOverlap)) * (defenderHasNext ? consolidate.outsideNextFactor : 1), 0, 1);
+    return sim.streams.tactics.next() < p;
+  };
+  const alongsideAtApex = !lock && Boolean(consolidate) && geo.ov >= consolidate.apexOverlap && geo.owner >= 0;
+  let consolidated = false;
+  if (alongsideAtApex && geo.owner === 0 && roleNow === ROLE.PASSING && sim.duelOther[a] === b) consolidated = consolidateDraw();
   // A lock: the attacker runs past the apex wide - the defender keeps the corner.
-  const owner = lock ? -1 : geo.owner;
+  const owner = lock ? -1 : consolidated ? 1 : geo.owner;
   const role = sim.duelRole[a];
   const pair = sim.duelOther[a] === b && sim.duelOther[b] === a;
   const sbsOn = sim.ovt.sideBySide;
   const apex = (sim.tables.apexes || []).find((row) => row.corner === tac.ckCorner[a]) || { corner: tac.ckCorner[a], sign: tac.ckSign[a], exitTau: tac.ckExitTau[a], straightAfterM: 0 };
-  const extra = { owner, ovApex: r3(geo.ov), inside: geo.inside, tApex: r3(sim.clock) };
+  const extra = { owner, ovApex: r3(geo.ov), inside: geo.inside, tApex: r3(sim.clock), ...(consolidated ? { consolidated: true } : {}) };
+  tac.ckOwned[a] = owner === 1 ? 1 : 0;
   if (role === ROLE.PASSING && pair) {
     if (owner === 1 || (owner === 0 && !sbsOn)) {
       // The corner is the attacker's: the pass goes on with its edges (startPass).
@@ -2028,7 +2048,21 @@ const apexCheck = (state, a, b) => {
   const held = entry && entry.outcome === "defended";
   const free = (role === ROLE.LOST && pair) || role === ROLE.NONE;
   const freeB = sim.duelRole[b] === ROLE.NONE || (sim.duelRole[b] === ROLE.HELD && sim.duelOther[b] === a);
-  if (sbsOn && held && free && freeB && owner === 0 && tac.sbsOther[b] < 0) {
+  // PF-4 (the cause of "impossible"): a held attempt - its roll said defended - that reached the apex alongside or ahead
+  // all the same ended there with the attacker dropping back from in front (the look's end above, the caps of the
+  // traffic after it: no duel, no pass). Now the road decides: with the consolidation draw the attacker keeps the
+  // corner and the pass is made (startPass, as SIDE_BY_SIDE resolves one); otherwise side by side to the next corner.
+  if (sbsOn && held && free && freeB && alongsideAtApex && tac.sbsOther[b] < 0 && consolidateDraw(true)) {
+    sim.duelRole[a] = ROLE.NONE;
+    sim.duelRole[b] = ROLE.NONE;
+    if (sim.duelLive) sim.duelLive[a] = 0;
+    startPass(state, a, b, Math.sign(sim.lat[a] - sim.lat[b]) || 1, { corner: apex.corner, duel: true, alongside: true, inside: apex.sign, exitTau: apex.exitTau });
+    tac.ckOwned[a] = 1;
+    finishClaim(state, a, { ...extra, owner: 1, consolidated: true, held: true, outcome: "pass" });
+    tac.ckOwned[a] = 1;
+    return;
+  }
+  if (sbsOn && held && free && freeB && (owner === 0 || alongsideAtApex) && tac.sbsOther[b] < 0) {
     if (role === ROLE.NONE) {
       sim.duelOther[a] = b;
       sim.duelOther[b] = a;
@@ -2051,7 +2085,13 @@ const exitCheck = (state, a, b) => {
   tac.ckStage[a] = 0;
   tac.ckOther[a] = -1;
   const ov = 1 + (wrapHalf(sim.P[a] - sim.P[b]) * sim.tables.length) / sim.side.spec.carLength;
-  if (ov >= claimOverlapOf() || !(sim.passPending && sim.passPending[a]) || sim.passPending[a].b !== b) return;
+  // PF-4: a corner owned at the apex is the attacker's on the exit too as long as its nose is still up to the defender's
+  // flank (claim.consolidate.exitOverlap): the defender yields rather than the pass being undone by a lift on the way out.
+  const consolidate = tacticsSpec().claim.consolidate;
+  const owned = tac.ckOwned[a] === 1;
+  tac.ckOwned[a] = 0;
+  const need = owned && consolidate ? Math.min(claimOverlapOf(), consolidate.exitOverlap) : claimOverlapOf();
+  if (ov >= need || !(sim.passPending && sim.passPending[a]) || sim.passPending[a].b !== b) return;
   // Dropped back on the exit (a lift, an error): the pass is not made; the defender kept the corner after all.
   sim.passPending[a] = null;
   if (sim.duelOther[a] === b) endDuel(sim, a);

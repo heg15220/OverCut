@@ -101,10 +101,11 @@ describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and
   // All three re-recorded on 11/12/2026 on wp/pf-race (PISTA-FLUIDA PF-4, deliberate): the pace filter, manoeuvre costs
   // paid off the throttle, flat-out bends weighted as straights for the step pace, the racing line decoded without its
   // decimetre steps, the road's heading through Catmull-Rom and the claim's edge gained at claim.edgeAccel.
+  // Again on 11/12/2026 (PF-4 second round, deliberate): a pass alongside at the apex consolidates (claim.consolidate).
   const RECORDED = {
-    2024: "562991f3660ef4d2bf054928b1e1127c7a764f87875aaa1799388953eb445134",
-    2012: "237c54e6850ef1d1671b42bc9535ba08eddc3728e4d6f37500e5df78a2b4e048",
-    2026: "2ca4437b7e849fb69450fe0aa8c7974cc54474429a734ebe30757ab804bae35a",
+    2024: "90628970149bdf27dcbcf7d9f330368cf3f79b5532240e8cce0782f79a0e1130",
+    2012: "d8ab52d88a42c9e677cd769462f6f100d798d7db841c3e6fb5aa3d869dc7d067",
+    2026: "135ec270e25bf2150529a32225e9fe2c9fc3173382181385d68408e1376e39d3",
   };
   // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).
   [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {
