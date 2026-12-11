@@ -183,3 +183,52 @@ urbano 2022 0,166 → 0,21 (0,91), urbano 2026 0,612 → 0,771 (0,95), urbano 20
 0,176 → 0,268 (0,92), potencia 2022 0,007 → 0,006 (1,07), equilibrado 2022 0,091 → 0,055 (1,08), equilibrado 1976-82
 0,045 → 0,037 (1,07), potencia 1976-82 0,093 → 0,044 (1,13 en la última medida, con el factor ya bajado otra vez).
 Urbano 1998-2008 queda en 0,79 con el factor en su tope 3 (ya estaba en el tope en §10.6).
+
+## Tercera ronda (12/12/2026): «imposible adelantar por dentro en la frenada»
+
+Prueba del usuario (11/12, Albert Park 2012, Rosberg por dentro de Vettel en la frenada; coches dibujados uno dentro del
+otro). Fusionados antes `wp/overtake-ai` 9248f876 y luego 8e7f67e6 (PF-1).
+
+**Causa, medida** (`scripts/overtake/inside.js`, `insideScenario.js`; Albert Park 2012, T3 a derechas, 136 m de frenada):
+el intento defendido por la tirada pero con solape es un *look*: va a su solape (`claimMult`) y solo se retira cuando el
+vértice dice de quién es la curva. Pero su duelo acababa por tiempo (`duelUntil` = `passMaxSeconds`/2 = 3 s desde el punto
+de ataque), a mitad de una frenada larga: el atacante frenaba en su punto y llegaba al vértice por detrás. Traza de un
+caso: a la par (solape 1,0, sujeto a la altura por LEVEL) hasta 1-2 pasos antes del giro, el duelo acaba, solape en el
+vértice -0,28, curva del defensor. 4 carreras: 566 de 595 reclamos por dentro juzgados en el vértice eran «defendidos».
+Otros frenos medidos, secundarios: el coche al que están pasando no puede lanzar su propio dive (`busyDefending`, 138 de
+145 esperas), el tope LEVEL en frenada a la par (28 % de los pasos), los enfriamientos.
+
+**Arreglo** (sin quitar ninguna táctica): `stepRace.js settleDuels` no acaba por tiempo un look cuyo reclamo va camino del
+vértice (tope `race-physics.json duel.tactics.claim.lookUntilApexSec` 4 s); `claim.consolidate.heldShare` 0 → 0,25 (el
+intento defendido que llega a la par al vértice completa el pase con un cuarto de la probabilidad de consolidación; con
+0,5 Monza 2022 subía un 28 %). Probado y retirado por no aportar: cajas en vez de `minGapMetres` para el reclamo, geometría
+del dive en el punto de ataque, dejar luchar al coche que está siendo pasado, soltar al retenido.
+
+**Prueba de escenario** `tactics.insideDive.test.js`: T3 de Albert Park 2012, el de detrás con el morro en la rueda trasera
+y por el interior, 24 semillas × 2 huecos: lo intenta en 38 de 48 y gana la curva en 25 (antes del arreglo 6), no siempre.
+Reclamos por dentro juzgados en el vértice (4 carreras): pases 28 → 41.
+
+**Avería encontrada de paso** (INC-1, `crash.js`): un coche que se para fuera de pista en WIDE_BACK (vs = vy = 0) no volvía
+nunca y la carrera no terminaba (2012 pc-4: 85.000 pasos); ahora pasa a DRIVE tras `rejoin.maxEpisodeSec`, como SLIDE.
+
+**Coches dibujados uno dentro del otro**: en el motor no hay solapes de cajas en lucha (2012, 4 carreras: 3 pasos-pareja,
+episodios de choque y uno neutralizado). En la app (puerto 3114, Albert Park 2012, tras la salida, ≈ 3500 fotogramas) la
+vista sí: 142 fotogramas con dos coches cruzándose a 2,5-4 m (p. ej. el pase de Rosberg a Glock). Causa: el muelle de la
+pasada de seguridad de la primera ronda (`smoothRateMps` 6 m/s) debía el empuje; con el empuje inmediato, 0. Ahora el
+muelle nunca debe más de `broadcast.json viewSafety.overlap.maxOwedMetres` 0,05 m. Capturas en `r3/` (`r3b-` antes,
+`r3c-` con el empuje inmediato, `r3d-` con el arreglo). En la pasada `r3d-` (otra carrera) quedan 235 fotogramas de 3619,
+todos con un coche que no está en la pasada de seguridad: Grosjean, abandonado en la primera vuelta y dibujado en pista
+(Glock, Pic y De la Rosa lo atraviesan a 2-4 m con lateral 0), y una pareja De la Rosa-Petrov sin explicar. **Abierto**
+(INC-1/vista): el coche retirado dibujado sobre la trazada.
+
+**Pases por carrera** (16 carreras, después / antes, frente a 8e7f67e6 con las mismas semillas): Baréin 2024 1,11,
+Monza 2022 1,22, Monza 2010 1,05, 1988 1,16, 2005 0,97, Mónaco 2016 1,02, 2019 1,11, Albert Park 2012 1,08 (error típico
+de cada cociente ≈ 8-10 %). Cuatro celdas por encima de +10 %: son los pases por dentro que antes eran imposibles.
+`classes.cellFactor` apenas los mueve (potencia 2022 0,006 → 0,0037 y equilibrado 1983-97 0,162 → 0,093 solo bajaban
+Monza 2022 1,28 → 1,25 y 1988 1,32 → 1,27: el pase se decide ahora en el vértice, no en la tirada de ejecución), ni
+`consolidate.chance` 0,4: se dejan sin tocar. Decisión del coordinador (12/12): se aceptan por ahora. **Abierto** (tarea aparte):
+recalibrar las 23 celdas contra la tirada del vértice.
+
+Pruebas: `orderWatch`, `tactics.consolidate` (42 en la banda, 18 pases), `tactics.insideDive`, `tactics.dive`,
+`tactics.scaffold`, `raceGolden` (idéntico), `equivalence`, `drawnFlow`, `paceFlow`, `raceWorker`, `crash`, en verde;
+`raceWorker.hudPit` 2012 y 2026 regrabados a propósito (2024 igual).
