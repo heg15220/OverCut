@@ -209,7 +209,7 @@ export const wakePullOuts = (ordered, quick = QUICK_REPLAY) => {
  * returns Map(id → { dx, dz }) like overlapPass's fixes; `stats` counts frames, corrections and the push still owed. View
  * only (RNF-05).
  */
-export const createSafetyPass = (rate = OVERLAP.smoothRateMps, omega = OVERLAP.smoothOmega) => {
+export const createSafetyPass = (rate = OVERLAP.smoothRateMps, omega = OVERLAP.smoothOmega, maxOwed = OVERLAP.maxOwedMetres ?? Infinity) => {
   const shown = new Map();
   const stats = { frames: 0, corrections: 0, owedFrames: 0, worstOwed: 0 };
   const pass = {
@@ -241,6 +241,13 @@ export const createSafetyPass = (rate = OVERLAP.smoothRateMps, omega = OVERLAP.s
             vz *= rate / speed;
           }
           now = { dx: was.dx + vx * dt, dz: was.dz + vz * dt, vx, vz };
+          // PF-4 ronda 3: the spring never owes more than maxOwedMetres of a push (two cars never drawn inside each other).
+          const gap = Math.hypot(want.dx - now.dx, want.dz - now.dz);
+          if (Number.isFinite(maxOwed) && gap > maxOwed) {
+            const k = 1 - maxOwed / gap;
+            now.dx += (want.dx - now.dx) * k;
+            now.dz += (want.dz - now.dz) * k;
+          }
           const owed = Math.hypot(want.dx - now.dx, want.dz - now.dz);
           if (owed > box.tolerance) {
             stats.owedFrames += 1;
