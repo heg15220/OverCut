@@ -1664,7 +1664,9 @@ const advance = (state, i) => {
   } else if (sim.ovt && sim.tac.tcDelay[i] > 0 && !(PACE.costOffThrottle && sim.fullBin[cell] === 1)) {
     // OVT-1 (OVERTAKE-AI §5.7): what a manoeuvre costs (a lock, a claim lost after braking, a corner side by side), paid
     // as a lift (duel.tactics.costs.liftFactor), never as a draw. PISTA-FLUIDA PF-4 (b): paid where the trace is off full
-    // throttle (the braking zone and the corner the cost belongs to), never as a lift down the straight before it.
+    // throttle (the braking zone and the corner the cost belongs to), never as a lift down the straight before it. Paid on
+    // the exit too (a softer, longer throttle) it gave the car just passed a switchback and a re-pass in the same two laps
+    // three times as often (orderWatch VIEW-09, Bahrain 2024): kept off it.
     const slow = physicsData.duel.tactics.costs.liftFactor;
     mult *= slow;
     sim.liftBy[i] |= LIFT_BY.COST;
@@ -1791,13 +1793,28 @@ const advance = (state, i) => {
     // running just past it (Bahrain 2024 gs5-25: Perez lapping Albon went through Piastri, side by side with Albon,
     // with no duel between them).
     const a2 = sim.ahead[a];
-    if (exempt && a2 >= 0 && a2 !== i && sim.duelOther[i] !== a2 && !unlapExempt(sim, i) && Math.abs(sim.P[a2] - sim.P0[i]) < 0.5) {
+    // PISTA-FLUIDA PF-4 (gs5-18): by the road, not by the lap count - a car passing the car ahead went in the same step past
+    // a lapped car running just ahead of that one (|ΔP| ≈ 1 lap), with no blue flag and no duel of its own.
+    if (exempt && a2 >= 0 && a2 !== i && sim.duelOther[i] !== a2 && !unlapExempt(sim, i) && frac(sim.P[a2] - sim.P0[i]) < 0.5) {
       const limit2 = sim.P0[i] + frac(sim.P[a2] - sim.P0[i]) - balance.traffic.minGapMetres / tables.length;
       if (P1 > limit2) {
         P1 = Math.max(sim.P0[i], limit2);
         sim.heldBy[i] = HELD_BY.SECOND;
         tau1 = tauAtD(tables, P1 - laps);
         if (tau1 < tau0) tau1 = tau0;
+        sim.lapFlags[i] |= 8;
+      }
+    }
+    // PISTA-FLUIDA PF-4 (orderWatch.js, Bahrain 2024 gs5-21 / gs5-31): a car coming up beside the car ahead (A1, "up to
+    // level, never by") is not let by the car ahead of that one either when the two run abreast (three wide, the outer
+    // one in a duel with the middle one): it came up level with the middle car and went by the outer one, slowed off the
+    // line, with no duel of its own. Up to level with it too.
+    if (beside && a2 >= 0 && a2 !== i && sim.duelOther[i] !== a2 && frac(sim.P[a2] - sim.P0[i]) < 0.5) {
+      const level2 = sim.P0[i] + frac(sim.P[a2] - sim.P0[i]) - LEVEL_EPS / tables.length;
+      if (P1 > level2 && level2 > sim.P0[i]) {
+        P1 = level2;
+        sim.heldBy[i] = HELD_BY.SECOND;
+        tau1 = Math.max(tau0, tauAtD(tables, P1 - laps));
         sim.lapFlags[i] |= 8;
       }
     }

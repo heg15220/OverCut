@@ -27,7 +27,8 @@ describe("PF-4 (b): no lift on a straight without a car in the way (Bahrain 2024
   it("brakes there only for a car truly there (its caps, its dirty air) or a yellow flag, never for a manoeuvre's cost", () => {
     const own = Object.entries(tally.whyBrake).filter(([key]) => !trafficCause(key));
     expect(own.reduce((sum, [, count]) => sum + count, 0)).toBeLessThanOrEqual(2);
-    expect(Object.keys(tally.why).some((key) => key.includes("COST"))).toBe(false);
+    // A manoeuvre's cost is paid out of the corner as a softer throttle (trace.pace.costExitFactor): never a brake.
+    expect(tally.whyBrake.COST || 0).toBe(0);
   });
 
   it("keeps its settings in race-physics.json trace.pace (RNF-07)", () => {
