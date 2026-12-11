@@ -127,6 +127,34 @@ const zoneGeometryOf = (circuit, zone, attack, { tauAt, vRef, M, traceLap, lengt
   };
 };
 
+const FULL_TOP_SHARE = physicsData.trace.fullThrottleTopShare;
+
+/**
+ * Where the reference trace is on the power, per time-share bin (1): where it accelerates, and on the top-speed
+ * plateau of each straight - within trace.fullThrottleTopShare of the peak that straight's run reaches before the
+ * braking zone (the run of bins that does not slow). Holding the top speed down a straight is flat out, on every
+ * straight and not only on the lap's fastest one (Monza 2024: OpenF1 76 % of the lap at full throttle).
+ * (Moved here from stepRace.js by PISTA-FLUIDA PF-4: the budget's bands read it too.)
+ */
+export const fullBinsOf = (vRef) => {
+  const M = vRef.length;
+  const peak = new Float64Array(M);
+  // Walking back from the start of a braking zone: the peak a non-slowing run reaches.
+  let start = 0;
+  for (let j = 0; j < M; j += 1) if (vRef[(j + 1) % M] < vRef[j]) { start = (j + 1) % M; break; }
+  let run = 0;
+  for (let k = 0; k < M; k += 1) {
+    const j = (start - 1 - k + 2 * M) % M;
+    const next = vRef[(j + 1) % M];
+    run = next < vRef[j] ? vRef[j] : Math.max(run, vRef[j]);
+    peak[j] = run;
+  }
+  return Uint8Array.from(vRef, (v, j) => {
+    const next = vRef[(j + 1) % M];
+    return next > v * 1.0005 || (next >= v && v >= peak[j] * FULL_TOP_SHARE) ? 1 : 0;
+  });
+};
+
 export const buildTrackTables = (circuit, { size = 2048, approachMetres = 160 } = {}) => {
   const key = `${size}:${approachMetres}`;
   const known = cache.get(circuit);
@@ -169,13 +197,28 @@ export const buildTrackTables = (circuit, { size = 2048, approachMetres = 160 } 
   for (let j = 0; j < M; j += 1) {
     const dd = (dOfTau[j + 1] - dOfTau[j]) * M;
     vRef[j] = traceLap ? (dd * circuit.length) / traceLap : 0;
+  }
+  // PISTA-FLUIDA PF-4 (b) (RF-SIM-01, RF-SIM-02): a bend taken flat out (Bahrain's T3, a kink) is a straight for the
+  // budget - the time a slower car loses there is the power's, not the grip's. Weighted as a corner, every car slowed
+  // down by a few per cent there in one step at full throttle (a "minifrenada" mid-straight, scripts/overtake/lifts.js).
+  // `sens` itself stays the band weights: the fuel of a lap (energy.js) and the quick mode's pit loss read it (raceGolden);
+  // the step race's pace reads `sensStep` (shapeAt).
+  const flat = traceLap ? fullBinsOf(vRef) : new Uint8Array(M);
+  const sensStep = new Float64Array(M);
+  let stepSum = 0;
+  for (let j = 0; j < M; j += 1) {
     const bin = Math.min(M - 1, Math.floor(((dOfTau[j] + dOfTau[j + 1]) / 2) * M));
     const kmh = vRef[j] * 3.6;
     const w = !corner[bin] ? weight.straight : kmh < slowMaxKmh ? weight.slow : kmh > fastMinKmh ? weight.fast : weight.medium;
     sens[j] = w;
     sensSum += w;
+    sensStep[j] = flat[j] ? weight.straight : w;
+    stepSum += sensStep[j];
   }
-  for (let j = 0; j < M; j += 1) sens[j] = traceLap ? (sens[j] * M) / sensSum : 1;
+  for (let j = 0; j < M; j += 1) {
+    sens[j] = traceLap ? (sens[j] * M) / sensSum : 1;
+    sensStep[j] = traceLap ? (sensStep[j] * M) / stepSum : 1;
+  }
   // TYR-1 / TYR-2 (RF-SIM-03, RF-SIM-01): where the tyre's time goes. Per time-share bin, how much slower the
   // trace on tyres with budget.tyre.probeGrip of the grip is there (circuit.tyreSpeed, trackGeometry), as
   // v_ref / v_tyre − 1, normalised to mean 1 over the lap: the corners and the traction-limited exits carry
@@ -311,8 +354,9 @@ export const buildTrackTables = (circuit, { size = 2048, approachMetres = 160 } 
     const bin = Math.min(M - 1, Math.floor(d * M));
     const next = vRef[(j + 1) % M];
     if (traceLap && next < vRef[j] * (1 - drop)) cls[j] = 1;
-    else if (corner[bin]) cls[j] = 2;
-    if (corner[bin]) {
+    else if (corner[bin] && !flat[j]) cls[j] = 2;
+    // PF-4 (b): flat out, the driver's cornering and its per-corner noise do not apply (a straight, as for the budget).
+    if (corner[bin] && !flat[j]) {
       const k = cornerList.findIndex((c) => {
         const f = frac(c.from);
         const t = frac(c.to);
@@ -385,6 +429,7 @@ export const buildTrackTables = (circuit, { size = 2048, approachMetres = 160 } 
     traceLap,
     vRef,
     sens,
+    sensStep,
     cornerSens,
     tyreSens,
     cornerTyre,
@@ -428,7 +473,11 @@ export const tauAtD = (tables, d) => {
  * the share `q` of the budget that is the tyre's goes by `tyreSens`, the rest by band (`sens`, with the
  * share `dev` over the physical trace). q = 0 is the WP3 density bit for bit.
  */
-export const shapeAt = (tables, dev, q, j) => (q === 0 ? 1 - dev + dev * tables.sens[j] : (1 - q) * (1 - dev + dev * tables.sens[j]) + q * tables.tyreSens[j]);
+export const shapeAt = (tables, dev, q, j) => {
+  // PISTA-FLUIDA PF-4 (b): the step race's own band weights (flat-out bends as straights), the shared ones without them.
+  const sens = tables.sensStep || tables.sens;
+  return q === 0 ? 1 - dev + dev * sens[j] : (1 - q) * (1 - dev + dev * sens[j]) + q * tables.tyreSens[j];
+};
 
 /** shapeAt at time share `tau`. */
 export const shapeAtTau = (tables, dev, q, tau) => shapeAt(tables, dev, q, Math.min(tables.M - 1, (frac(tau) * tables.M) | 0));

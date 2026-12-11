@@ -1677,6 +1677,10 @@ export const claimMult = (sim, i, tau0, rate, mult) => {
   let most = vNat * (1 + (late ? tacticsSpec().claim.maxEdge : sim.balance.duel.straight.attackerBoost));
   // Braking later is holding the speed longer, never gaining any: under braking at most the last step's speed.
   if (braking && sim.v[i] > 0) most = Math.min(most, Math.max(vNat, sim.v[i]));
+  // PISTA-FLUIDA PF-4 (c): the edge is gained at most claim.edgeAccel above the car's own last speed - never a jump of
+  // up to maxEdge in one step (the view drew the attacker leaping forward).
+  const edgeAccel = tacticsSpec().claim.edgeAccel;
+  if (edgeAccel > 0 && sim.v[i] > 0) most = Math.min(most, Math.max(vNat, sim.v[i] + edgeAccel * dt));
   const v = Math.min(most, Math.max(vNat, want));
   return mult * (v / vNat);
 };

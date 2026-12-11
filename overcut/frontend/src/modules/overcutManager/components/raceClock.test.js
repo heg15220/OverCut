@@ -8,7 +8,7 @@ import { weekendRaceArgs } from "../engine/career";
 import { packContext, weekend } from "../engine/sim/simTestKit";
 import { createRaceSession } from "../engine/worker/raceSession";
 import { applyTick, mirrorOf } from "../engine/worker/raceClient";
-import { CLOCK_MODES, carAt, clockModeOf, continuityLimit, createContinuity, easedProgress, computedUntil, liveCarAt, movedMetres, nextLiveTau, raceEndTime, standingsAt } from "./raceClock";
+import { CLOCK_MODES, carAt, clockModeOf, continuityLimit, createContinuity, easedProgress, computedUntil, liveCarAt, movedMetres, nextLiveTau, quinticThrough, raceEndTime, standingsAt } from "./raceClock";
 
 const context = createContext(fallbackBootstrap, reference);
 
@@ -84,6 +84,58 @@ describe("live progress between engine snapshots (no stumbles)", () => {
     const slope0 = (easedProgress(a, b, 1e-4, 0) - 1.0) / 1e-4;
     expect(slope0 / 0.003).toBeCloseTo(80 / 60, 2);
   });
+  test("PISTA-FLUIDA PF-4 (a): with the snapshots either side, the curve is C2 across every snapshot (no jump in speed or acceleration)", () => {
+    // A car braking hard from 83 m/s (the 45 g frame of Bahrain 2024 with the cubic): places every 0,25 s.
+    const L = 5000;
+    const speeds = [83, 83, 83, 70, 58, 47, 40, 40];
+    const shots = [];
+    let p = 1;
+    speeds.forEach((v, k) => {
+      if (k > 0) p += (v * 0.25) / L;
+      shots.push({ clock: 10 + 0.25 * k, p: [p], v: [v] });
+    });
+    const at = (t) => {
+      const k = Math.min(shots.length - 3, Math.max(1, Math.floor((t - 10) / 0.25)));
+      const f = (t - shots[k].clock) / 0.25;
+      return easedProgress(shots[k], shots[k + 1], f, 0, shots[k - 1], shots[k + 2]) * L;
+    };
+    // Exact at the snapshots, never outside the step.
+    for (let k = 1; k < shots.length - 2; k += 1) {
+      expect(easedProgress(shots[k], shots[k + 1], 0, 0, shots[k - 1], shots[k + 2])).toBeCloseTo(shots[k].p[0], 12);
+      expect(easedProgress(shots[k], shots[k + 1], 1, 0, shots[k - 1], shots[k + 2])).toBeCloseTo(shots[k + 1].p[0], 12);
+    }
+    // Speed and acceleration on both sides of each inner snapshot, by finite differences at 1 ms.
+    const h = 1e-3;
+    for (let k = 2; k < shots.length - 2; k += 1) {
+      const t = shots[k].clock;
+      const vLeft = (at(t - h) - at(t - 2 * h)) / h;
+      const vRight = (at(t + 2 * h) - at(t + h)) / h;
+      expect(Math.abs(vRight - vLeft)).toBeLessThan(0.5);
+      const aLeft = (at(t - h) - 2 * at(t - 2 * h) + at(t - 3 * h)) / (h * h);
+      const aRight = (at(t + 3 * h) - 2 * at(t + 2 * h) + at(t + h)) / (h * h);
+      expect(Math.abs(aRight - aLeft)).toBeLessThan(8);
+    }
+    // At 60 fps the drawn speed changes by well under the 7,5 m/s a frame of the cubic before PF-4 (the engine step itself is 0,9 m/s a frame here).
+    let worst = 0;
+    let previous = null;
+    for (let t = 10.3; t < 11.4; t += 1 / 60) {
+      const v = (at(t + 1 / 60) - at(t)) * 60;
+      if (previous !== null) worst = Math.max(worst, Math.abs(v - previous));
+      previous = v;
+    }
+    expect(worst).toBeLessThan(2);
+  });
+
+  test("PF-4 (a): quinticThrough is exact at the ends, bounded, and monotone where the samples turn (the lateral)", () => {
+    expect(quinticThrough(0, 0, 1, 1, 2, 3, 3, 4, 0)).toBeCloseTo(1, 12);
+    expect(quinticThrough(0, 0, 1, 1, 2, 3, 3, 4, 1)).toBeCloseTo(3, 12);
+    for (let k = 0; k <= 20; k += 1) {
+      const y = quinticThrough(0, 0, 1, 1, 2, 0.8, 3, 0, k / 20, true, true);
+      expect(y).toBeLessThanOrEqual(1 + 1e-12);
+      expect(y).toBeGreaterThanOrEqual(0.8 - 1e-12);
+    }
+  });
+
   test("falls back to the straight line without speeds or when still", () => {
     expect(easedProgress({ clock: 0, p: [1] }, { clock: 1, p: [2] }, 0.25, 0)).toBeCloseTo(1.25, 12);
     expect(easedProgress(shot(0, 1, 0), shot(1, 1, 0), 0.5, 0)).toBe(1);

@@ -335,8 +335,10 @@ const stepSource = (client, mirror) => {
     steps: true,
     requested: 0,
     final: null,
-    // The pictures wait for the engine (never draw a race that is not computed yet).
-    limit: (tau) => (mirror.finished ? tau : Math.min(tau, mirror.clock)),
+    // The pictures wait for the engine (never draw a race that is not computed yet). PISTA-FLUIDA PF-4 (a): one step
+    // behind it, so the snapshot after the one ahead of the pictures is there and the curve through them
+    // (raceClock.easedProgress / easedLateral) never changes under a car already drawn.
+    limit: (tau) => (mirror.finished ? tau : Math.min(tau, mirror.clock - (mirror.dt || 0))),
     advance: (tau, speed) => {
       if (mirror.finished || client.busy || jumps.size) return;
       // Ask for a chunk of race once less than half a chunk is left ahead of the clock (live-view.json engineLead).

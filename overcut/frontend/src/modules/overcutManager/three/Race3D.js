@@ -84,7 +84,7 @@ import { boostEffectOf } from "../engine/turboBoost";
 import { kerbZonesFor, onKerb } from "./audio/kerbs";
 import cameraData from "../data/balance/cameras.json";
 import { onRacingLine } from "./racingLine";
-import { boxSpecFor, countOverlap, overlapPass, wakePullOuts } from "./viewOverlap";
+import { boxSpecFor, countOverlap, createSafetyPass, wakePullOuts } from "./viewOverlap";
 import { boxPointOf, etaToBox, stepSequence } from "../components/director/pitSequence";
 import { isTopCut, paceCut } from "./cutPacing";
 import { recordReplay, replayFrameAt, replayPoseAt, tracksideFor } from "../components/replay/replayBuffer";
@@ -964,9 +964,13 @@ function step(state, props, dt) {
 
   // The safety pass (CAM-3 no-overlap-view): no two silhouettes inside one another, each correction counted.
   if (drawn.length > 1) {
-    const result = overlapPass(drawn, boxSpecFor(year));
-    countOverlap(result);
-    result.fixes.forEach((fix, id) => {
+    // PISTA-FLUIDA PF-4 (a): with its memory between frames, the push eased in and out (createSafetyPass); a replay, a
+    // seek or a jump of the clock starts it again.
+    if (!state.safetyPass) state.safetyPass = createSafetyPass();
+    if (replayed || simDt > 0.2) state.safetyPass.reset();
+    const fixes = state.safetyPass.frame(drawn, boxSpecFor(year), replayed ? null : Math.min(simDt, 0.1));
+    countOverlap(state.safetyPass.last);
+    fixes.forEach((fix, id) => {
       const entry = drawn.find((item) => item.id === id);
       if (!entry) return;
       entry.object.position.x += fix.dx;

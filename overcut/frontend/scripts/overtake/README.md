@@ -18,3 +18,10 @@ Contexto: docs/manager/OVERTAKE-AI.md §5.4.1, §10.3-10.5.
   lado a lado), con las banderas de serie frente a todas apagadas, e intentos por carrera.
 - `pdist.js <año> <circuito> <carreras>`: reparto de `p` de los intentos en curva y cuántos tocan `duel.max` (por qué una
   celda no responde a `classes.cellFactor`).
+
+PISTA-FLUIDA PF-4 (11/12/2026, docs/manager/validation/pista-fluida/pf4-carrera.md):
+- `flow.js <año> <circuito|-> <semillas> [desde] [segundos]`: la pose dibujada a 60 fps (three/drawnFlow.js): tirones, sacudida y
+  sus fuentes en recta, curva y lucha (`FLOW_TRAIL=1` imprime los fotogramas del peor).
+- `lifts.js <año> <circuito|-> <vueltas> <semillas>`: levantadas y frenadas en recta y su causa (engine/sim/liftWatch.js).
+- `passCount.js <año> <circuito|-> <carreras>`: pases por carrera de una celda (antes / después de un cambio).
+- `overlaps.js <año> <semillas>`: cajas solapadas en el motor y qué hacía cada coche.

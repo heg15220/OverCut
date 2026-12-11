@@ -528,6 +528,9 @@
             "toleranceMetres": {"type": "number", "minimum": 0, "maximum": 1},
             "maxPushMetres": {"type": "number", "exclusiveMinimum": 0, "maximum": 10},
             "passes": {"type": "integer", "minimum": 1, "maximum": 10},
+            "smoothRateMps": {"type": "number", "exclusiveMinimum": 0, "maximum": 100},
+            "smoothOmega": {"type": "number", "exclusiveMinimum": 0, "maximum": 200},
+            "smoothNote": {"type": "string"},
             "status": {"$ref": "#/definitions/status"},
             "note": {"type": "string"}
           }
