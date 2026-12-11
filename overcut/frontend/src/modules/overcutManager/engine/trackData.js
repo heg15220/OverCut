@@ -207,7 +207,7 @@ export const lineGeometryFor = (circuit) => {
  * Returns { offset, angle, line } with `offset` the line's part once clamped (offset + lat is the car's
  * distance from the centreline) and `line` the racing line's own offset there, before the clamp.
  */
-export const lineAt = (circuit, P, lat = 0) => {
+export const lineAt = (circuit, P, lat = 0, trackLimit = false) => {
   const geometry = lineGeometryFor(circuit);
   const { offsets, angles } = geometry;
   const n = offsets.length;
@@ -221,7 +221,12 @@ export const lineAt = (circuit, P, lat = 0) => {
   const line = h(offsets[before], offsets[i], offsets[j], offsets[after]);
   let offset = line;
   const angle = h(angles[before], angles[i], angles[j], angles[after]);
-  const room = roomBetween(geometry, i, j, k);
+  // PISTA-FLUIDA PF-4 (c): `trackLimit` (the view's own drawing, three/racingLine.js) keeps line + lateral inside the
+  // track limit the engine keeps (lateral.js wheelLo / wheelHi: one wheel on the track), not the kerb-aware room - a car
+  // the engine had legally beyond it in a fight was pulled in and let out where a kerb began (half a metre in two
+  // frames). The engine's own placement (positionAt) keeps the room: drawn further out there, the box gate let 47 %
+  // more passes through at Monza 2022.
+  const room = roomBetween(geometry, i, j, k, trackLimit);
   if (room) {
     const total = Math.max(Math.min(room.left, room.right), Math.min(Math.max(room.left, room.right), offset + lat));
     offset = total - lat;
@@ -230,11 +235,12 @@ export const lineAt = (circuit, P, lat = 0) => {
 };
 
 /** The drawable room between samples i and j (k of the way): as lineAt clamps, null without measured widths. */
-const roomBetween = ({ wl, wr, marginM, kerbs, kerbReach }, i, j, k) => {
+const roomBetween = ({ wl, wr, marginM, kerbs, kerbReach }, i, j, k, trackLimit = false) => {
   if (!wl || !wr) return null;
   const kerbed = kerbs && kerbsInFightOn();
   const wli = wl[i] + (wl[j] - wl[i]) * k;
   const wri = wr[i] + (wr[j] - wr[i]) * k;
+  if (trackLimit && kerbed) return { left: -(wli + kerbReach), right: wri + kerbReach };
   const left = -(kerbed && (kerbs.left[i] || kerbs.left[j]) ? wli + kerbReach : wli - marginM);
   const right = kerbed && (kerbs.right[i] || kerbs.right[j]) ? wri + kerbReach : wri - marginM;
   return { left, right };
