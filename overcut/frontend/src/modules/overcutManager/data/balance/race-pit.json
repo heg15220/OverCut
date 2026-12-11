@@ -94,6 +94,10 @@
           "queueReachM": 0,
           "shiftInM": 14,
           "shiftOutM": 14,
+          "$room": "PF-1 a (PISTA-FLUIDA.md §2; RF-3D-03, RNF-07): con los muros medidos a lo largo de la calle (data/pit-garages.json roomTrack / roomGarage: rayos a la altura de un coche desde la línea de la calle, tools/assets/blender/measure_garages.py) la vista aparta la calle dibujada del muro del lado de la pista (el muro del pit) si lo tiene a menos de carHalfM + wallMarginM (three/pitLanePose.js laneRoomOf) y no deja que el carril rápido se le acerque más; el lado de los garajes (carril de trabajo, mecánicos) mantiene su diseño. Donde la propia línea de la calle atraviesa un obstáculo (muros cerca de los dos lados) no se mueve nada: es un fallo de la calle (review.pit) que la auditoría señala. roomDilateM: mínimo de cada sitio en ± esos metros (un poste suelto cuenta en su entorno); roomSigmaM: suavizado gaussiano del sitio ya filtrado (nunca mayor que el sitio real); maxShiftM: lo más que se aparta la calle dibujada de su línea (una línea metida en un muro no se arregla aquí: se revisa la calle, review.pit). Diseño, sin medida externa.",
+          "roomDilateM": 3,
+          "roomSigmaM": 4,
+          "maxShiftM": 4,
           "status": "pending",
           "source": "NV: reparto a partes iguales de la calle entre carril rápido y de trabajo (reglamento deportivo FIA: carril rápido y carril interior junto a los garajes; anchuras de cada circuito sin fuente propia); maniobra de entrada y salida de la caja de diseño (vídeo de referencia de F1M24 solo como idea: el coche gira del carril rápido a su caja en sus últimos metros y para recto); medir con OpenF1 location.",
           "byCircuit": {

@@ -134,6 +134,46 @@ export const yieldSideAt = (circuit, d) => {
   return room.hi - line >= line - room.lo ? 1 : -1;
 };
 
+const roomCache = new WeakMap();
+
+/**
+ * PF-2 round 2: the room beside the racing line on each side (m from the line to where a car's centre may go, trackData
+ * roadRoomAt and lineAt), one pair per trace sample, cached per circuit. Infinity without measured edges. Pure.
+ */
+export const passRoomOf = (circuit) => {
+  if (roomCache.has(circuit)) return roomCache.get(circuit);
+  const ds = circuit?.distShare;
+  const n = circuit?.speed ? circuit.speed.length : 0;
+  if (!ds || !n) return null;
+  const right = new Float64Array(n);
+  const left = new Float64Array(n);
+  for (let i = 0; i < n; i += 1) {
+    const d = ds[i];
+    const line = lineAt(circuit, d, 0).line;
+    const room = roadRoomAt(circuit, d);
+    right[i] = room ? room.hi - line : Infinity;
+    left[i] = room ? line - room.lo : Infinity;
+  }
+  const table = { n, distShare: ds, right, left };
+  roomCache.set(circuit, table);
+  return table;
+};
+
+/** The room beside the line at lap distance share `d` ({right, left}, m). */
+export const roomBesideAt = (table, d) => {
+  if (!table) return { right: Infinity, left: Infinity };
+  const f = d - Math.floor(d);
+  const ds = table.distShare;
+  let lo = 0;
+  let hi = Math.min(ds.length, table.n) - 1;
+  while (lo < hi - 1) {
+    const mid = (lo + hi) >> 1;
+    if (ds[mid] <= f) lo = mid;
+    else hi = mid;
+  }
+  return { right: table.right[lo], left: table.left[lo] };
+};
+
 /**
  * The side to move to for a whole stretch (`ds`: the lap distance shares the slow car covers until the faster one is
  * by): the one whose narrowest room beside the racing line over the stretch is wider - the line swings across the road

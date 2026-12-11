@@ -27,6 +27,7 @@
  */
 
 import pitBalance from "../data/balance/race-pit.json";
+import PIT_GARAGES from "../data/pit-garages.json";
 import { lineGeometryFor } from "../engine/trackData";
 import { pitLaneAlong, poseAt } from "../engine/trackGeometry";
 import { laneGeometry } from "../engine/sim/pitLane";
@@ -62,10 +63,12 @@ const fracOf = (v) => v - Math.floor(v);
  * leadOutM, smoothed } or null without a lane. Cached per lane path. Pure (RNF-05): the engine never reads it.
  */
 const viewLaneCache = new WeakMap();
-export const pitViewLaneOf = (circuit, config = LANE_VIEW) => {
+const roomLaneCache = new WeakMap();
+export const pitViewLaneOf = (circuit, config = LANE_VIEW, { room: withRoom = true } = {}) => {
   const pit = circuit && circuit.pit;
   if (!pit || !Array.isArray(pit.path) || pit.path.length < 2) return null;
-  const known = viewLaneCache.get(pit.path);
+  const cache = withRoom ? roomLaneCache : viewLaneCache;
+  const known = cache.get(pit.path);
   if (known && known.config === config) return known.lane;
   const path = pit.path;
   const along = pitLaneAlong(circuit);
@@ -115,6 +118,20 @@ export const pitViewLaneOf = (circuit, config = LANE_VIEW) => {
       Y[m] = ey[m] + dy;
     }
   }
+  // PF-1 a: away from a measured wall closer than a car's half width and the margin (laneRoomOf), before the blends.
+  const walls = withRoom ? laneRoomOf(circuit) : null;
+  if (walls) {
+    const sideSign = pit.side >= 0 ? 1 : -1;
+    for (let m = 0; m <= N; m += 1) {
+      const sh = walls.shift[Math.min(m, walls.shift.length - 1)];
+      if (!sh) continue;
+      const a = Math.max(0, m - 2);
+      const b = Math.min(N, m + 2);
+      const h = Math.atan2(Y[b] - Y[a], X[b] - X[a]);
+      X[m] -= Math.sin(h) * sh * sideSign;
+      Y[m] += Math.cos(h) * sh * sideSign;
+    }
+  }
   // The track's pit-side edge at the entry and at the exit (the engine's measured half widths, wl/wr).
   const side = pit.side >= 0 ? 1 : -1;
   const geo = lineGeometryFor(circuit);
@@ -162,9 +179,139 @@ export const pitViewLaneOf = (circuit, config = LANE_VIEW) => {
     X[m] = r.x + (X[m] - r.x) * w;
     Y[m] = r.y + (Y[m] - r.y) * w;
   }
-  const lane = { X, Y, total, N, side, edgeIn, edgeOut, leadInM, leadOutM, smoothed: maxDev > 0 && sigma > 0, maxDev };
-  viewLaneCache.set(path, { config, lane });
+  // PF-1 a: a blend never cuts across the gore between the track and the lane (Shanghai's entry: 1.3 m beyond both,
+  // on the grass): a blended point neither on the track (its measured half width at the share alongside) nor within
+  // the lane's half width (less the margin) of the lane's own line is pulled back towards that line until it is.
+  const lim = Math.max(1, workingLaneOf(circuit).width / 2 - config.edgeInsetM);
+  const guard = (m, share) => {
+    const p = poseAt(circuit, share);
+    const lat = (X[m] - p.x) * -Math.sin(p.heading) + (Y[m] - p.y) * Math.cos(p.heading);
+    if (side * lat <= halfAt(share) && side * lat >= -halfAt(share)) return;
+    const dx = X[m] - ex[m];
+    const dy = Y[m] - ey[m];
+    const d = Math.hypot(dx, dy);
+    if (d <= lim) return;
+    X[m] = ex[m] + (dx * lim) / d;
+    Y[m] = ey[m] + (dy * lim) / d;
+  };
+  const pulled = [];
+  const guardAt = (m, share) => {
+    const x = X[m];
+    const y = Y[m];
+    guard(m, share);
+    if (X[m] !== x || Y[m] !== y) pulled.push(m);
+  };
+  for (let m = 0; m <= N && m < leadInM; m += 1) guardAt(m, pit.entry + m / length);
+  for (let j = 0; j <= N && j < leadOutM; j += 1) guardAt(N - j, pit.exit - j / length);
+  // The pulled points smoothed into their neighbours (no kink in the drawn heading), the ends kept on the track.
+  if (pulled.length) {
+    const r = 4;
+    const smoothRange = (a, b) => {
+      const sx = Float64Array.from(X);
+      const sy = Float64Array.from(Y);
+      for (let m = Math.max(1, a); m <= Math.min(N - 1, b); m += 1) {
+        let wx = 0;
+        let wy = 0;
+        let w = 0;
+        for (let j = -r; j <= r; j += 1) {
+          const q = Math.max(0, Math.min(N, m + j));
+          const wj = r + 1 - Math.abs(j);
+          wx += sx[q] * wj;
+          wy += sy[q] * wj;
+          w += wj;
+        }
+        X[m] = wx / w;
+        Y[m] = wy / w;
+      }
+    };
+    const atEntry = pulled.filter((m) => m < N / 2);
+    const atExit = pulled.filter((m) => m >= N / 2);
+    for (let pass = 0; pass < 2; pass += 1) {
+      if (atEntry.length) smoothRange(Math.min(...atEntry) - r, Math.max(...atEntry) + r);
+      if (atExit.length) smoothRange(Math.min(...atExit) - r, Math.max(...atExit) + r);
+    }
+  }
+  const lane = { X, Y, total, N, side, edgeIn, edgeOut, leadInM, leadOutM, smoothed: maxDev > 0 && sigma > 0, maxDev, walls };
+  cache.set(path, { config, lane });
   return lane;
+};
+
+/**
+ * PF-1 a (PISTA-FLUIDA.md §2; RF-3D-03, RNF-07): the walls along the lane, measured on the mesh at a car's height from
+ * the line the view draws without them (data/pit-garages.json roomTrack / roomGarage, tools/assets/pit_garages.mjs),
+ * one value per engine metre: `track[m]` / `garage[m]` the room (m) towards the track and towards the garages, each the
+ * minimum over ±roomDilateM then smoothed (roomSigmaM; never more than the room really there), and `shift[m]` (m, +
+ * towards the garages, at most maxShiftM) that keeps carHalfM + wallMarginM from a wall on the track side (the pit wall:
+ * the garage side, where the crews stand, keeps the working lane's design); with walls close
+ * on both sides the lane's own line runs through an obstacle and nothing is shifted or clamped there (a fault of the
+ * lane for review.pit, reported by the audit's lane-raw paths). Null without a measure for this very lane (the lane's length
+ * differs: a regenerated lane is measured again). Cached per lane path. Pure (RNF-05).
+ */
+const roomCache = new WeakMap();
+export const laneRoomOf = (circuit, config = WORKING) => {
+  const pit = circuit && circuit.pit;
+  if (!pit || !Array.isArray(pit.path) || pit.path.length < 2) return null;
+  if (roomCache.has(pit.path)) return roomCache.get(pit.path);
+  const id = circuit.splineId;
+  const measured = id && PIT_GARAGES.circuits ? PIT_GARAGES.circuits[id] : null;
+  const along = pitLaneAlong(circuit);
+  const total = along[along.length - 1];
+  let out = null;
+  if (measured && Array.isArray(measured.roomTrack) && Math.abs(measured.laneTotal - total) <= PIT_GARAGES.laneTolM) {
+    const N = Math.max(1, Math.ceil(total));
+    const keep = config.carHalfM + config.wallMarginM;
+    const reach = PIT_GARAGES.roomReachM;
+    const raw = (arr) => {
+      const v = new Float64Array(N + 1).fill(reach);
+      for (let m = 0; m <= N; m += 1) {
+        const k = m - measured.roomFromS;
+        if (k >= 0 && k < arr.length && Number.isFinite(arr[k])) v[m] = arr[k];
+      }
+      return v;
+    };
+    const filtered = (v) => {
+      const d = Math.max(0, Math.round(config.roomDilateM + 3 * config.roomSigmaM));
+      const lo = new Float64Array(N + 1);
+      for (let m = 0; m <= N; m += 1) {
+        let best = Infinity;
+        for (let j = Math.max(0, m - d); j <= Math.min(N, m + d); j += 1) best = Math.min(best, v[j]);
+        lo[m] = best;
+      }
+      if (!(config.roomSigmaM > 0)) return lo;
+      const r = Math.ceil(3 * config.roomSigmaM);
+      const sm = new Float64Array(N + 1);
+      for (let m = 0; m <= N; m += 1) {
+        let sum = 0;
+        let w = 0;
+        for (let j = -r; j <= r; j += 1) {
+          const q = m + j;
+          if (q < 0 || q > N) continue;
+          const wj = Math.exp(-(j * j) / (2 * config.roomSigmaM * config.roomSigmaM));
+          sum += lo[q] * wj;
+          w += wj;
+        }
+        sm[m] = sum / w;
+      }
+      return sm;
+    };
+    const track = filtered(raw(measured.roomTrack));
+    const garage = filtered(raw(measured.roomGarage));
+    const shift = new Float64Array(N + 1);
+    for (let m = 0; m <= N; m += 1) {
+      const push = Math.max(0, keep - track[m]);
+      const pull = Math.max(0, keep - garage[m]);
+      // Walls close on both sides: the line itself runs through an obstacle (a barrier's end, the wall between an exit
+      // road and the track) - a fault of the lane, not something a sideways nudge can mend (left to review.pit).
+      // Only the track side moves the lane: the pit wall along the fast lane. The garage side (the working lane, where
+      // the crews stand and the cars stop, three/pitCrewRig.js) keeps its design; its walls are the audit's to report.
+      // Faded out continuously as the garage side closes in too (no jump where it does).
+      const sh = push * (1 - smoothstep(pull / keep));
+      shift[m] = Math.max(-config.maxShiftM, Math.min(config.maxShiftM, sh));
+    }
+    out = { track, garage, shift, keep, N };
+  }
+  roomCache.set(pit.path, out);
+  return out;
 };
 
 /**
@@ -266,7 +413,24 @@ export const pitLaneSideOffset = ({ circuit, metres, total, boxM = null, stoppin
     else toWork = config.shiftOutM > 0 ? 1 - smoothstep((metres - boxM) / config.shiftOutM) : 0;
   }
   const fast = -lanes.side * lanes.fast * ramp;
-  return fast + (lanes.side * lanes.work - fast) * toWork;
+  const offset = fast + (lanes.side * lanes.work - fast) * toWork;
+  // PF-1 a: the fast lane no closer to the measured pit wall than a car's half width and the margin (laneRoomOf, the
+  // room left after the drawn lane's own shift), in garage-side metres g: g ≥ keep − track. Not where the line itself
+  // runs through an obstacle (walls close on both sides: a fault of the lane, review.pit).
+  const walls = laneRoomOf(circuit, config);
+  if (!walls) return offset;
+  // Between the metres, linearly (no step from one metre to the next).
+  const at = (arr) => {
+    const x = Math.max(0, Math.min(walls.N, metres));
+    const i = Math.min(walls.N - 1, Math.floor(x));
+    return arr[i] + (arr[i + 1] - arr[i]) * (x - i);
+  };
+  const lo = walls.keep - (at(walls.track) + at(walls.shift));
+  const pinched = smoothstep(Math.max(0, walls.keep - at(walls.garage)) / walls.keep);
+  const g = offset * lanes.side;
+  // Never closer to the working lane than minSeparationM (the crews reach about 2 m out from their car).
+  const clamped = g + (Math.max(Math.min(lo, lanes.work - config.minSeparationM), g) - g) * (1 - pinched);
+  return clamped * lanes.side;
 };
 
 /** Whether a pose in the lane is a car that stops at its box this pass (its plan, or a stopping phase of the engine). */
@@ -281,9 +445,31 @@ export const pitBoxPoseOf = (circuit, car) => {
   if (metres === null) return null;
   const at = pitViewPoseAt(circuit, metres);
   if (!at) return null;
-  const lanes = workingLaneOf(circuit);
-  const off = lanes.side * lanes.work;
+  // The stopping car's own offset there (the working lane, kept off the measured walls: pitLaneSideOffset).
+  const off = pitLaneSideOffset({ circuit, metres, total: pitLaneAlong(circuit)[pitLaneAlong(circuit).length - 1], boxM: metres, stopping: true });
   return { x: at.x - Math.sin(at.heading) * off, y: at.y + Math.cos(at.heading) * off, heading: at.heading, metres };
+};
+
+/**
+ * PF-1 (PISTA-FLUIDA.md §2; RF-SIM-12, RF-3D-03): the lateral (m off the racing line, + right of travel, the engine's
+ * `lat`) of a car on the pit side of the road at lap share `d`: the measured half width on that side less the margin
+ * (trackData lineGeometryFor wl / wr, marginM; never a kerb's reach - the pit side of a straight is often a wall), as
+ * lateral.js exitLatAt puts a car out of the lane (PIT_EXIT) and lane PIT one called in. 0 without measured widths.
+ */
+export const pitSideLateralAt = (circuit, d) => {
+  const geo = lineGeometryFor(circuit);
+  if (!geo.wl || !geo.wr) return 0;
+  const n = circuit.points.length;
+  const f = fracOf(d) * n;
+  const i = Math.floor(f) % n;
+  const j = (i + 1) % n;
+  const k = f - Math.floor(f);
+  const side = circuit.pit && circuit.pit.side < 0 ? -1 : 1;
+  // On the asphalt, its margin in (the pit side of a straight is often a wall: no kerb reach here).
+  const half = side > 0 ? geo.wr[i] + (geo.wr[j] - geo.wr[i]) * k : geo.wl[i] + (geo.wl[j] - geo.wl[i]) * k;
+  const edge = side * Math.max(0, half - geo.marginM);
+  const line = geo.offsets[i] + (geo.offsets[j] - geo.offsets[i]) * k;
+  return edge - line;
 };
 
 /** The frame's seconds from Race3D's blend `1 − e^(−blendRate·dt)` (null when the blend is total). */

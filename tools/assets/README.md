@@ -235,6 +235,23 @@ y los registros). `splines` y `manifest` prefieren esa calle a la automática; d
 guarda la rejilla de clases (s, d) con el brillo de cada celda. Las calles automáticas anteriores a HP-4 siguen con los
 extremos en el eje (moverlas cambiaría la calle del motor y el golden); cada una pasa al borde cuando se revisa.
 
+### Auditoría de la salida de boxes y garajes medidos (PISTA-FLUIDA PF-1, 11/12/2026; RF-3D-03, RF-SIM-12)
+
+- `node tools/assets/pit_exit_audit.mjs [--dump caminos.json] [--mesh muros.json] [--md tabla.md] [--fixture f]
+  [--only regex]`: dibuja fotograma a fotograma (`three/pitPathAudit.js`) la salida y la entrada de boxes de sesión y de
+  carrera en el primer, central y último box de cada circuito y mide el corredor (pista con su anchura medida o calle
+  con la suya). Con `--dump` escribe esos caminos (y la línea de la calle del motor, `lane-raw`) para
+  `blender -b --python blender/audit_pit_paths.py -- caminos.json muros.json [--only regex] [--preview carpeta]`, que
+  lanza rayos entre puntos seguidos sobre el suelo de la malla: cruces (el centro del coche atraviesa algo) y roces
+  (solo los laterales). `--mesh muros.json --fixture
+  overcut/frontend/src/modules/overcutManager/three/__fixtures__/pit-path-mesh-audit.json` deja la huella que comprueba
+  `three/pitPathAudit.test.js`. Tabla en `docs/manager/validation/pista-fluida/pit-exit-audit.md`.
+- `node tools/assets/pit_garages.mjs --dump calles.json` → `blender -b --python blender/measure_garages.py --
+  calles.json garajes.json` → `node tools/assets/pit_garages.mjs --build garajes.json` reescribe
+  `data/pit-garages.json` (generado): fachada y garajes abiertos de cada fila de boxes y el sitio libre a cada lado de
+  la calle a la altura de un coche. Si una calle cambia (review.pit), hay que repetirlo: la vista no usa una medida de
+  otra calle (`laneTotal`). Con `OVERCUT_ASSETS_CACHE` desde un worktree.
+
 ### Datos de pista (WP1 de `docs/manager/SIM-FISICA.md`, RF-3D-03)
 
 Tras la calle de boxes, la etapa `circuits` sigue con:

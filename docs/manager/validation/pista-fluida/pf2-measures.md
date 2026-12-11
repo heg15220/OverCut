@@ -51,6 +51,36 @@ recalculado (OpenF1 0,915). SES-8 (dispersión Q1 → Q2, mismas 12 rondas por e
 «Movimientos en frenada/curva»: comprobados en el instante en que empiezan (muestra de 5 puntos del movimiento en el
 motor; los que caen justo en el borde de una zona).
 
+## Segunda vuelta (11/12/2026): pase planificado, retenido sin atravesar, coste y abortar
+
+Mismas herramientas y semillas; tabla de tráfico completa en `traffic-after-r2.txt`. Sumas de Q1-Q3.
+
+| Sesión | atraviesan (antes → r1 → r2) | episodios de solape | estorbos |
+| --- | --- | --- | --- |
+| Baréin 2024 | 111/124 → 10/131 → 10/127 | 115 → 41 → 33 | 15 → 12 → 5 |
+| Mónaco 2013 | 180/183 → 46/197 → 17/200 | 180 → 94 → 44 | 22 → 76 → 36 |
+| Monza 2008 | 126/133 → 29/170 → 14/155 | 130 → 45 → 26 | 9 → 27 → 6 |
+| Interlagos 1995 | 315/324 → 64/314 → 50/342 | 324 → 127 → 120 | 34 → 77 → 40 |
+| Shanghái 2024 | 148/154 → 25/159 → 13/164 | 148 → 47 → 57 | 14 → 30 → 15 |
+
+Estorbos por sesión (20 clasificaciones y 20 libres de 2023-2024): clasificación 17,85 (antes de PF-2) → 38,45 (r1) →
+**16,05** (r2; 9,75 sin sitio); libres 28,5 → 63,45 → **39,65**; anotados 1,20 por clasificación (OpenF1 0,915).
+SES-8: error medio **0,022 s** (antes de PF-2 0,027; r1 0,035), todas las eras a ≤ 0,05 s de f1db.
+
+Coste (una clasificación entera sin vista, Baréin 2024, máquina libre): antes de PF-2 ≈ 0,10-0,16 s, sin tráfico 0,09 s,
+r1 0,70 s, **r2 0,34 s** (caché de posiciones del GPS por coche entre pasos, alcances por bisección, coches sin nada que
+hacer revisados cada `scanSteps` pasos, sin colocar los que están en el garaje).
+
+Abortar una lanzada: antes la velocidad caía a 1/`abortRest` (0,8) en un fotograma (≈ 15 m/s); ahora se mantiene el ritmo
+y se levanta con rampas de `impeded.rampSec` (test: < 2 m/s entre fotogramas).
+
+Lo que queda atravesando (7-15 % de los adelantamientos): trenes de varios coches juntos (Mónaco, Interlagos 1995 con
+una hora de sesión), coches en vuelta de entrada cerca de la entrada al pit y la incorporación desde la salida del pit
+(zona de PF-1); la pasada de seguridad de la vista los aparta.
+
+En la app (r2, mismo guion, puerto 3112): 25 s a ×1 por la última curva y la lanzada, 1942 fotogramas, 0 saltos, punta
+327 km/h, mayor cambio entre fotogramas 1,85 m/s; capturas en `r2/`.
+
 ## En la app
 
 Servidor propio en el puerto 3112, `node overcut/frontend/scripts/playwright/hudPit.mjs --scenario setup --steps-file

@@ -65,6 +65,8 @@ const viewCar = () => {
     status: "session",
     boxSlot: teamOrder.indexOf(entrant.teamId) / Math.max(1, teamOrder.length - 1),
     garageBay: entrants.filter((e) => e.teamId === entrant.teamId).findIndex((e) => e.id === me),
+    teamCount: teamOrder.length,
+    garageBays: 2,
   };
 };
 const L = circuit.length;

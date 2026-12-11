@@ -151,6 +151,38 @@
     "$comment": "Q-SIM (QUALI-DRIVERS.md §2; RF-WKD-02, RF-3D-03): cómo dibuja la vista de sesiones (components/sessionClock.js) el garaje respecto a la calle de boxes del motor. El coche en el garaje queda garageOffsetM a un lado de la calle, del lado de los garajes (circuit.pit.side), frente a su box del motor (pitLane.laneGeometry slotFrom..slotTo, el mismo sitio donde para en la vuelta de entrada) y el segundo coche del equipo garageBayM más adelante; al salir lo sacan al carril rápido en sessions.json garage.exit.rollOutSec y al volver lo meten en el mismo tiempo. Valores de antes en raceClock.js carAt (11,5 y 6,5 m), ahora en datos; diseño (behaviour), sin medida externa.",
     "status": "behaviour",
     "garageOffsetM": 11.5,
-    "garageBayM": 6.5
+    "garageBayM": 6.5,
+    "$exitMergeM": "PF-1 (PISTA-FLUIDA.md §2 PF-1 a): metros tras el final de la línea blanca de salida en que el coche de sesión vuelve del lado del pit a la trazada en su vuelta de salida (components/sessionClock.js pitSideShareOf, suavizado); la entrada usa la aproximación de la carrera, race-pit.json pitLane.entryApproach.approachMetres. Como lateral.js: el coche de carrera sigue pitExit.holdMetres por el lado del pit y vuelve a la trazada con su velocidad lateral. Diseño, sin medida externa.",
+    "exitMergeM": 150
+  },
+  "garage": {
+    "$comment": "PF-1 b (PISTA-FLUIDA.md §2; RF-3D-03, RF-3D-05, RF-WKD-02, RNF-07): dónde dibuja la vista de sesiones (components/sessionClock.js con three/pitGarages.js) a cada coche en su garaje cuando el circuito tiene los garajes medidos en la malla (data/pit-garages.json, generado por tools/assets/pit_garages.mjs y blender/measure_garages.py). measureMarginM: metros de calle medidos antes del primer box y después del último. carLengthM / carWidthM: la huella de un coche (la más larga de las eras modernas, ~5,6 × 2,0 m; three/viewOverlap.js usa una caja parecida); backMarginM: hueco libre detrás del coche hasta el fondo; frontInsetM: el morro queda esto dentro de la fachada; sideMarginM: hueco a cada pilar o pared lateral de la abertura; gapM: entre dos coches en el mismo garaje. apronGapM: un coche sin garaje libre queda aparcado en paralelo a la fachada, a esto de ella. laneTolM: si la calle medida y la del motor difieren más que esto (calle regenerada), la medida no se usa. exitStraightM: metros que el coche sale recto del garaje (perpendicular a la calle) antes de girar hacia su box. rowSpanM: metros a cada lado con que se mide el rumbo de la fila (los garajes, a escuadra con la fila y no con la ondulación de una calle automática). minFacadeM / maxFacadeM: una fachada medida fuera de ese margen no se usa (más cerca no cabe un coche delante sin pisar el carril de trabajo, Mónaco 2,6 m; más lejos no es una fila de garajes: rayos que no tocan nada, 45 m) y el circuito queda con la colocación de antes, repartida para que no se solapen. Diseño, sin medida externa salvo la malla.",
+    "status": "behaviour",
+    "measureMarginM": 10,
+    "carLengthM": 5.6,
+    "carWidthM": 2.0,
+    "backMarginM": 0.6,
+    "frontInsetM": 0.8,
+    "sideMarginM": 0.4,
+    "gapM": 1.2,
+    "apronGapM": 0.5,
+    "laneTolM": 0.5,
+    "exitStraightM": 2.0,
+    "rowSpanM": 8,
+    "minFacadeM": 6.0,
+    "maxFacadeM": 20.0
+  },
+  "pitAudit": {
+    "$comment": "PF-1 (PISTA-FLUIDA.md §2 PF-1 a; RF-SIM-12, RF-3D-03, RNF-07): parámetros de la auditoría de la salida y la entrada de boxes (three/pitPathAudit.js, tools/assets/pit_exit_audit.mjs, test three/pitPathAudit.test.js). fps y blendRate: los fotogramas y la mezcla lateral de three/Race3D.js (smooth(1.6)). boxes: cuotas de box auditadas (primer, central y último garaje). afterM: metros dibujados tras el final de la línea blanca; mergeM: metros en que el coche de carrera vuelve del lado del pit a la trazada tras pitExit.holdMetres (lateral.js; aproximación lineal); teams: equipos de la parrilla con la que se colocan los garajes (cuota de box k / (teams − 1)). La aproximación a la entrada es la de la carrera (race-pit.json pitLane.entryApproach.approachMetres). cellM: celda del índice espacial; toleranceM: lo que el centro del coche puede quedar fuera del corredor (pista con su anchura medida wl/wr o calle con su anchura medida) sin contar como cruce; defaultHalfM: media anchura sin medida. Herramienta de medida, no balance de juego.",
+    "status": "behaviour",
+    "fps": 60,
+    "blendRate": 1.6,
+    "boxes": [0, 0.5, 1],
+    "teams": 11,
+    "afterM": 150,
+    "mergeM": 120,
+    "cellM": 12,
+    "toleranceM": 0.5,
+    "defaultHalfM": 6
   }
 }

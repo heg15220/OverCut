@@ -302,12 +302,54 @@
     "session": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["$comment", "status", "garageOffsetM", "garageBayM"],
+      "required": ["$comment", "status", "garageOffsetM", "garageBayM", "exitMergeM"],
       "properties": {
         "$comment": { "type": "string" },
         "status": { "$ref": "#/definitions/status" },
         "garageOffsetM": { "type": "number", "minimum": 0, "maximum": 40 },
-        "garageBayM": { "type": "number", "minimum": 0, "maximum": 20 }
+        "garageBayM": { "type": "number", "minimum": 0, "maximum": 20 },
+        "$exitMergeM": { "type": "string" },
+        "exitMergeM": { "type": "number", "minimum": 1, "maximum": 1000 }
+      }
+    },
+    "garage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "status", "measureMarginM", "carLengthM", "carWidthM", "backMarginM", "frontInsetM", "sideMarginM", "gapM", "apronGapM", "laneTolM", "exitStraightM", "rowSpanM", "minFacadeM", "maxFacadeM"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "status": { "$ref": "#/definitions/status" },
+        "measureMarginM": { "type": "number", "minimum": 0, "maximum": 200 },
+        "carLengthM": { "type": "number", "minimum": 3, "maximum": 7 },
+        "carWidthM": { "type": "number", "minimum": 1.4, "maximum": 2.5 },
+        "backMarginM": { "type": "number", "minimum": 0, "maximum": 5 },
+        "frontInsetM": { "type": "number", "minimum": 0, "maximum": 5 },
+        "sideMarginM": { "type": "number", "minimum": 0, "maximum": 3 },
+        "gapM": { "type": "number", "minimum": 0, "maximum": 5 },
+        "apronGapM": { "type": "number", "minimum": 0, "maximum": 5 },
+        "laneTolM": { "type": "number", "minimum": 0, "maximum": 10 },
+        "exitStraightM": { "type": "number", "minimum": 0, "maximum": 20 },
+        "rowSpanM": { "type": "number", "minimum": 1, "maximum": 50 },
+        "minFacadeM": { "type": "number", "minimum": 0, "maximum": 30 },
+        "maxFacadeM": { "type": "number", "minimum": 0, "maximum": 60 }
+      }
+    },
+    "pitAudit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "status", "fps", "blendRate", "boxes", "teams", "afterM", "mergeM", "cellM", "toleranceM", "defaultHalfM"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "status": { "$ref": "#/definitions/status" },
+        "fps": { "type": "number", "minimum": 10, "maximum": 240 },
+        "blendRate": { "type": "number", "minimum": 0 },
+        "boxes": { "type": "array", "minItems": 1, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
+        "teams": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "afterM": { "type": "number", "minimum": 0 },
+        "mergeM": { "type": "number", "minimum": 1 },
+        "cellM": { "type": "number", "minimum": 2 },
+        "toleranceM": { "type": "number", "minimum": 0 },
+        "defaultHalfM": { "type": "number", "minimum": 1 }
       }
     }
   }

@@ -428,11 +428,12 @@
           "$comment": "PISTA-FLUIDA PF-2: el GPS de tráfico (engine/sessionSim/trafficGps.js): cuándo y cómo se aparta un coche lento (RF-WKD-02, RF-SIM-07).",
           "type": "object",
           "additionalProperties": false,
-          "required": ["$comment", "status", "lookSec", "catchM", "warnSec", "byCircuit", "marginM", "latRateMps", "passLatRateMps", "minMoveSec", "clearAfterM", "passSec", "clearShare", "reactLateSec", "lift", "impeded"],
+          "required": ["$comment", "status", "lookSec", "scanSteps", "catchM", "warnSec", "byCircuit", "marginM", "latRateMps", "passLatRateMps", "minMoveSec", "clearAfterM", "passSec", "clearShare", "reactLateSec", "lift", "impeded", "followGapM", "plan"],
           "properties": {
             "$comment": { "type": "string" },
             "status": { "$ref": "#/definitions/status" },
             "lookSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 },
+            "scanSteps": { "type": "integer", "minimum": 1, "maximum": 20 },
             "catchM": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
             "warnSec": {
               "type": "object",
@@ -491,11 +492,28 @@
             "impeded": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["floorShare", "minSec", "maxLossSec"],
+              "required": ["floorShare", "minSec", "maxLossSec", "rampSec"],
               "properties": {
                 "floorShare": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
                 "minSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
+                "rampSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 5 },
                 "maxLossSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 }
+              }
+            },
+            "followGapM": { "type": "number", "minimum": 0, "maximum": 20 },
+            "plan": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["lossStepSec", "floorShare", "marginSec", "maxGainSec", "gainShare", "replanSec", "replans", "earlySec"],
+              "properties": {
+                "replanSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 },
+                "replans": { "type": "integer", "minimum": 0, "maximum": 20 },
+                "earlySec": { "type": "number", "minimum": 0, "maximum": 10 },
+                "maxGainSec": { "type": "number", "minimum": 0, "maximum": 5 },
+                "gainShare": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.5 },
+                "lossStepSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 },
+                "floorShare": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+                "marginSec": { "type": "number", "minimum": 0, "maximum": 5 }
               }
             }
           }
