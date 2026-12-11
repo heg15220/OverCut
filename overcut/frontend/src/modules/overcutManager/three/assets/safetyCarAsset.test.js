@@ -10,7 +10,10 @@ import { render, screen } from "@testing-library/react";
 import DATA from "../../data/safety-car.json";
 import schema from "../../engine/packs/schema/safety-car.schema.json";
 import broadcast from "../../data/balance/broadcast.json";
-import { paintLights, safetyCarAsset, safetyCarLevel, safetyCarUrl, wheelTurnOf, createSafetyCarAsset } from "./safetyCarAsset";
+import { paintLights, poseLevel, safetyCarAsset, safetyCarLevel, safetyCarUrl, wheelTurnOf, createSafetyCarAsset } from "./safetyCarAsset";
+import { easeAttitude, scAttitudeOf } from "../safetyCarView";
+import { circuitFor } from "../../engine/venue";
+import dynamics from "../../data/balance/safety-car-dynamics.json";
 import { SafetyCarCredit } from "../Showroom";
 
 jest.mock("./loader", () => ({ loadGltfUrl: jest.fn(), __pending: [] }));
@@ -124,6 +127,78 @@ describe("the safety car's GLB in the view", () => {
     loader.__pending.forEach((p) => p.reject(new Error("offline")));
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(lonely.visible).toBe(true);
+  });
+});
+
+describe("PF-3: the body pitches and rolls, the front wheels steer (PISTA-FLUIDA; RF-3D-04, RF-3D-05)", () => {
+  /** A level with a body (a nose marker at -Z and a right-flank marker at +X) on the GLB's convention. */
+  const posed = () => {
+    const gltf = fakeGltf();
+    const body = new THREE.Group();
+    body.name = "body";
+    body.position.set(0, 0.8, -1.35);
+    const nose = new THREE.Object3D();
+    nose.position.set(0, 0, -2.3);
+    const flank = new THREE.Object3D();
+    flank.position.set(0.95, 0, 0);
+    body.add(nose, flank);
+    gltf.scene.add(body);
+    const level = safetyCarLevel(gltf, DATA);
+    const world = (node) => {
+      level.updateMatrixWorld(true);
+      return node.getWorldPosition(new THREE.Vector3());
+    };
+    return { level, body: level.userData.chassis.getObjectByName("body"), nose: () => world(level.getObjectByName("body").children[0]), flank: () => world(level.getObjectByName("body").children[1]) };
+  };
+
+  test("the body hangs on a chassis pivot; positive pitch raises the nose, positive roll drops the right flank", () => {
+    const { level, nose, flank } = posed();
+    expect(level.userData.chassis).toBeDefined();
+    const nose0 = nose().y;
+    const flank0 = flank().y;
+    poseLevel(level, { pitch: 0.02 });
+    expect(nose().y).toBeGreaterThan(nose0 + 0.02);
+    poseLevel(level, { pitch: -0.02 });
+    expect(nose().y).toBeLessThan(nose0 - 0.02);
+    poseLevel(level, { roll: 0.02 });
+    expect(flank().y).toBeLessThan(flank0 - 0.01);
+    // The wheels never move with the body.
+    level.userData.wheels.forEach(({ node }) => expect(node.parent.name).not.toBe("chassis"));
+  });
+
+  test("steering turns the front wheels to the side of the turn and leaves the rear ones straight", () => {
+    const { level } = posed();
+    poseLevel(level, { steer: 0.2 });
+    level.userData.wheels.forEach(({ node, front }) => {
+      const ahead = new THREE.Vector3(0, 0, -1).applyQuaternion(node.quaternion);
+      // In the GLB's frame the right is +X.
+      if (front) expect(ahead.x).toBeGreaterThan(0.15);
+      else expect(Math.abs(ahead.x)).toBeLessThan(1e-9);
+    });
+  });
+
+  test("the attitude follows the physics: braking dives, a left turn rolls the body out to the right, eased by the suspension", () => {
+    const monza = circuitFor({ name: "Italian Grand Prix", circuit: "monza" }, 2005);
+    expect(scAttitudeOf({ phase: "TRAIN", s: 0.5, v: 40, a: -10 }, monza, 2012).pitch).toBeLessThan(0);
+    expect(scAttitudeOf({ phase: "TRAIN", s: 0.5, v: 40, a: 6 }, monza, 2012).pitch).toBeGreaterThan(0);
+    // Find a left and a right bend along the lap (the sign of the path's own curvature).
+    let left = null;
+    let right = null;
+    for (let k = 0; k < 400 && (!left || !right); k += 1) {
+      const at = scAttitudeOf({ phase: "TRAIN", s: k / 400, v: 30, a: 0 }, monza, 2012);
+      if (at.ay < -5 && !left) left = at;
+      if (at.ay > 5 && !right) right = at;
+    }
+    expect(left.roll).toBeGreaterThan(0);
+    expect(left.steer).toBeLessThan(0);
+    expect(right.roll).toBeLessThan(0);
+    expect(right.steer).toBeGreaterThan(0);
+    // 1 g of cornering rolls the body by the data's gradient.
+    expect(Math.abs(left.roll) / (Math.abs(left.ay) / dynamics.g)).toBeCloseTo((dynamics.view.rollDegPerG * Math.PI) / 180, 6);
+    const eased = easeAttitude({ roll: 0, pitch: 0, steer: 0 }, { roll: 0.1, pitch: 0, steer: 0 }, 0.05);
+    expect(eased.roll).toBeGreaterThan(0);
+    expect(eased.roll).toBeLessThan(0.1);
+    expect(easeAttitude(eased, { roll: 0.1, pitch: 0, steer: 0 }, 0).roll).toBe(eased.roll);
   });
 });
 

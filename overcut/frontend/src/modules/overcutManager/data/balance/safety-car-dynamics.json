@@ -1,0 +1,104 @@
+{
+  "$comment": "PF-3 (docs/manager/PISTA-FLUIDA.md §2; RF-SIM-10, RF-SIM-01, RF-3D-04, RNF-02, RNF-05, RNF-07): la física del coche de seguridad del modo por pasos (engine/sim/safetyCar.js) y de su dibujo (three/safetyCarView.js, three/assets/safetyCarAsset.js). Antes el SC seguía la forma de la traza de un F1 escalada (hasta 4,2 g de frenada y 6 g laterales en Monza) y aceleraba a 5 m/s² constantes; ahora es un GT de calle: velocidad de paso por curva por su agarre lateral, aceleración por tracción y potencia contra la resistencia, frenada limitada, círculo de fricción, tirón acotado y anticipación. El piloto usa una fracción `pace.share` de esos límites, la misma para todo, buscada por bisección para que la vuelta dure safetyCar.lapFactor × la vuelta base (race-sim.json, la del modo rápido: SRS 4.2); si ni al límite llega, va al límite. El tren detrás sigue con un modelo de conductor inteligente (IDM, `train`). Todo lo que no tiene fuente pública es NV. race-sim.json safetyCar.sc.exitAccelMps2 y cars[].topKmh ya no los lee el motor (quedan como referencia).",
+  "version": 1,
+  "g": 9.81,
+  "airDensity": 1.2,
+  "vehicles": {
+    "mercedes-sls-amg": {
+      "model": "Mercedes-Benz SLS AMG (C197), coche de seguridad de la F1 de 2010 a 2014",
+      "massKg": 1830,
+      "massSource": "1620 kg en orden de marcha DIN (ficha de prensa de Mercedes-Benz, 2009) + barra de luces, radio y pantallas (~90 kg, NV) + dos ocupantes (~120 kg, NV)",
+      "powerKw": 420,
+      "powerSource": "M159 6,2 V8, 571 CV (420 kW) a 6800 rpm (ficha de prensa de Mercedes-Benz, 2009)",
+      "drivelineEfficiency": 0.85,
+      "drivelineSource": "NV: valor típico de un transeje de doble embrague",
+      "topKmh": 317,
+      "topSource": "317 km/h limitada electrónicamente (ficha de prensa de Mercedes-Benz, 2009)",
+      "zeroTo100Sec": 3.8,
+      "zeroTo100Source": "0-100 km/h en 3,8 s (ficha de prensa de Mercedes-Benz, 2009); safetyCar.test.js comprueba que la física lo reproduce",
+      "tractionMps2": 8.4,
+      "tractionSource": "NV: derivado del 0-100 en 3,8 s (7,3 m/s² de media con los cambios de marcha) y del 53 % del peso atrás",
+      "brakeMps2": 11.2,
+      "brakeSource": "NV: 100-0 km/h en unos 34,5 m en pruebas de revistas (≈ 1,14 g)",
+      "lateralMps2": 9.8,
+      "lateralSource": "NV: ≈ 1,0 g en la plataforma circular de pruebas de revistas, con neumáticos de calle",
+      "cd": 0.36,
+      "cdSource": "Cx 0,36 (ficha de prensa de Mercedes-Benz, 2009)",
+      "frontalAreaM2": 1.95,
+      "frontalAreaSource": "NV: 1,939 m de ancho × 1,262 m de alto × 0,8",
+      "rollingResistance": 0.012,
+      "rollingSource": "NV: neumático de calle de altas prestaciones",
+      "wheelbaseM": 2.68,
+      "wheelbaseSource": "batalla 2680 mm (ficha de prensa); el GLB mide 2,70 m",
+      "status": "pending"
+    }
+  },
+  "eras": [
+    {
+      "from": 1993,
+      "to": 2100,
+      "vehicle": "mercedes-sls-amg",
+      "status": "pending",
+      "note": "El coche que dibuja la vista es el SLS en todas las temporadas (data/safety-car.json), así que se mueve como el SLS. Los modelos reales de cada época (race-sim.json safetyCar.sc.cars, NV) quedan para cuando haya un GLB por era."
+    }
+  ],
+  "pace": {
+    "$comment": "La fracción de los límites del coche con que conduce el piloto del SC (agarre lateral, frenada, tracción y potencia): bisección en [minShare, maxShare] para que su vuelta dure safetyCar.lapFactor × la vuelta base, medida con la misma dinámica que se integra en carrera (dos vueltas lanzadas, la segunda). pickup: el ritmo esperando al líder (race-sim.json safetyCar.sc.pickupPaceShare) se aplica a la velocidad objetivo.",
+    "minShare": 0.3,
+    "maxShare": 1.0,
+    "iterations": 32
+  },
+  "profile": {
+    "$comment": "Velocidad objetivo por distancia: curvatura del eje (rumbo del circuito) suavizada en ±curvatureSmoothM (las splines extraídas tienen ruido de rumbo que pediría frenadas falsas), v = √(agarre/κ) y pasadas adelante (tracción y potencia, con el agarre que deja la curva) y atrás (frenada), dos vueltas para cerrar el anillo.",
+    "curvatureSmoothM": 12,
+    "minSpeedMps": 6
+  },
+  "drive": {
+    "$comment": "Cómo sigue el piloto la velocidad objetivo: subpasos de dt/substeps, error de velocidad corregido en responseSec, mirando lookAheadSec por delante (empieza a frenar antes lo que tarda en cargar los frenos con el tirón acotado) y con el tirón (derivada de la aceleración) acotado a jerkMps3. Siempre dentro de los límites físicos completos del coche (círculo de fricción). NV: valores de diseño para un piloto profesional en un GT de calle.",
+    "substeps": 5,
+    "responseSec": 0.4,
+    "lookAheadSec": 0.6,
+    "jerkMps3": 25,
+    "startFromRest": true
+  },
+  "lane": {
+    "$comment": "En el pit lane: sale parado del final del limitador hacia la pista con el pie a fondo (límite de tracción y potencia, capado por la velocidad de la pista en el punto equivalente); al final, entra en la calle por la entrada, frena a brakeMps2 para llegar al limitador a la velocidad de la era, lo recorre y se para al final del limitador, donde estaba (FIA: el SC se aparca al final del pit lane). NV.",
+    "brakeMps2": 6,
+    "parkWithinM": 8
+  },
+  "lateral": {
+    "$comment": "Desplazamiento lateral del SC (m, + a la derecha de la marcha, como los coches): al salir del pit lane empieza hacia el borde del lado del box (edgeShare × lateral.js roomAt: un poco por dentro, para que el recorte de la vista en los pianos no lo haga saltar) y vuelve a la trazada; en la vuelta de entrada se va hacia ese borde en los últimos race-pit.json pitLane.entryApproach.approachMetres antes de la entrada. Segundo orden con amortiguamiento crítico de pulsación omega, velocidad lateral ≤ maxRateMps y aceleración lateral añadida ≤ maxAccelMps2. NV.",
+    "omega": 0.9,
+    "maxRateMps": 1.6,
+    "maxAccelMps2": 2.5,
+    "edgeShare": 0.85
+  },
+  "train": {
+    "$comment": "Los coches detrás del SC (fases con el SC en pista, el doblado que pasa al tren no) y la reanudación (RESTART) siguen al de delante con un modelo de conductor inteligente (IDM, Treiber et al. 2000): aceleración a = aMax·(1 − (s*/s)²) (el término de interacción del IDM; la carretera libre es el propio tope v0, que se sigue a la tracción del F1 como antes: con el término (v/v0)^δ del IDM el hueco se asentaba en s*/√(1 − (v/v0)^δ), 85 m a 63 de 70 m/s, y el que alcanzaba al tren perdía tiempo en cada salida de curva), s* = standstillM + v·headwaySec + v·Δv/(2√(aMax·comfortDecelMps2)), con aMax la ley de tracción del F1 (race-pit.json pitLane.accel) y v0 el tope de ritmo: lejos del de delante, el del delta de alcance (safetyCar.sc.catchUp) mientras el SC está fuera; ya en el tren (a menos de closeBlendM de su hueco asentado s0 + v·T, con transición lineal) el ritmo propio del coche, así que en el tren manda el de delante y no la forma de la traza del F1 del delta (con ese tope en todo el tren los huecos se quedaban en 2 s, 130-160 m en las rectas); en la reanudación, el ritmo libre. El líder sigue al SC con leaderHeadwaySec y leaderStandstillM. Nunca más rápido que ese tope ni frenando más que maxDecelMps2. Antes: tope fijo del ritmo del SC y pinzas de posición (hasta 227 m/s² de un paso a otro y el 8-15 % de los pasos retenidos). El hueco del tren se asienta en s*; con 0,6 s el tren cabe en los diez largos del art. 55.7 hasta ~72 m/s (punta del SC con su ritmo). NV: valores de diseño.",
+    "enabled": true,
+    "headwaySec": 0.6,
+    "standstillM": 6,
+    "leaderHeadwaySec": 0.6,
+    "leaderStandstillM": 8,
+    "closeBlendM": 40,
+    "comfortDecelMps2": 8,
+    "maxDecelMps2": 30
+  },
+  "view": {
+    "$comment": "La carrocería en la vista: balanceo rollDegPerG grados por g lateral y cabeceo pitchDiveDegPerG (frenando, morro abajo) o pitchSquatDegPerG (acelerando, morro arriba) por g longitudinal, con un filtro de primer orden de attitudeSec (la suspensión), sobre un eje a pivotHeightM del suelo; las ruedas delanteras giran la dirección geométrica atan(batalla·κ), como mucho maxSteerDeg. La aceleración lateral sale de la curvatura del camino dibujado, la longitudinal del motor (snapshot.sc.a). laneJoinM: donde la calle de boxes toca la pista (sus primeros y últimos metros están en el borde del lado del box, three/pitLanePose.js pitViewLaneOf) el desplazamiento del SC se funde con ese borde en esos metros, para que salga de la calle y entre en ella donde se dibuja. NV: valores típicos de un deportivo de calle.",
+    "rollDegPerG": 1.6,
+    "pitchDiveDegPerG": 1.2,
+    "pitchSquatDegPerG": 0.8,
+    "attitudeSec": 0.18,
+    "pivotHeightM": 0.3,
+    "maxSteerDeg": 32,
+    "curvatureSpanM": 6,
+    "laneJoinM": 40
+  },
+  "pending": [
+    "vehicles.mercedes-sls-amg.massKg (equipo del SC y ocupantes)",
+    "tractionMps2, brakeMps2, lateralMps2, frontalAreaM2, rollingResistance, drivelineEfficiency",
+    "eras: un vehículo por época cuando haya GLB",
+    "drive, lane, lateral, train y view (valores de diseño)"
+  ]
+}

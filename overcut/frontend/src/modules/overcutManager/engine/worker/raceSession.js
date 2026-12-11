@@ -38,12 +38,27 @@ import {
 import { pitClockOf, setAuto, stopPlanOf } from "../sim/stepRace";
 import { packDamage } from "../sim/crash";
 import { commandsFor, rulesOf } from "../race";
+import { deployNeutralisation } from "../sim/safetyCar";
 
 /**
  * RF-CMD-01/02: the orders the view may send, by name (the sim setters). HUD-PIT HP-0 (§7): `setBoost` (RF-CMD-01,
  * engine/turboBoost.js), checked by `ORDER_GUARDS` before it reaches the sim.
  */
 export const COMMANDS = { setMode, setMix, setErs, setBoost, setAuto, requestPit, cancelPit, delayStop, skipStop, setTeamOrder, setDefence, setOvertakeRisk, setTactics };
+
+/**
+ * PF-3 (docs/manager/PISTA-FLUIDA.md), development builds only: bring out a safety car (or the VSC) now, as race.js does
+ * for an accident, to check its motion in the running app (window.__ocRaceCommand("devSafetyCar") in LiveRace.js).
+ * Logged like any order, so the session still replays (RNF-05); never in a production build.
+ */
+if (process.env.NODE_ENV !== "production") {
+  COMMANDS.devSafetyCar = (state, virtual = false) => {
+    const sim = state._sim;
+    if (!sim || state.safetyCar || state.finished) return;
+    deployNeutralisation(state, { virtual: Boolean(virtual), reason: "accident", share: 0.5, corner: null, rules: sim.rules, lap: sim.leaderLap });
+    state.events.push({ type: virtual ? "vsc" : "sc", lap: sim.leaderLap, dev: true });
+  };
+}
 
 /**
  * HUD-PIT HP-0 (§7): orders refused before they reach the sim (no log entry, no step: the race is untouched) - the
@@ -165,6 +180,10 @@ export const createRaceSession = () => {
       out.dm = cars.map((car) => (car.damage && car.damage.states ? packDamage(car.damage.states) : 0));
       out.lp = cars.map((car) => Math.round((car.limp ?? 1) * 100));
     }
+    // PF-3 (RF-3D-04, RNF-02): the safety car in every step's shot (snapshot.sc, null once it is gone), so the view
+    // eases it step by step (raceClock.liveSafetyCarAt); before, only the tick carried it and the drawn car stood
+    // still for a tick and then jumped 6-20 m. Only once a neutralisation has been out (no key in a green race).
+    if (cars.sc || (state.safetyCarSpells && state.safetyCarSpells.length)) out.sc = cars.sc || null;
     // HUD-PIT HP-0 (§7; RF-SIM-12): metres along the pit lane (×10) and the stop's clock (ms) while it stands.
     if (cars.some((car) => car.inPit)) {
       const clocks = cars.map((car, i) => pitClockOf(state, i));
