@@ -13,11 +13,14 @@
     "inLap": 1.24,
     "burnLap": 1.04,
     "shape": {
-      "$comment": "Q-SIM (QUALI-DRIVERS.md §2; RF-WKD-02, RF-SIM-01): forma de las vueltas lentas (kinds: salida, enfriamiento, entrada) en lugar de la traza de la vuelta lanzada a menor escala (que frenaba a fondo en cada curva y aceleraba a fondo al salir: el «acelera y frena constantemente» del informe del 10/12/2026). El coche va a velocidad de crucero constante y solo baja donde la traza de la era (engine/sim/physics.js) multiplicada por cornerShare (paso por curva con neumáticos fríos, sin atacar) es más lenta; el crucero se resuelve para que la vuelta dure su tiempo (outLap, coolLap, inLap). ratioStep: resolución de la razón de la vuelta (caché de formas). cornerShare NV: sin fuente pública de velocidades por curva en vuelta de salida; elegido para que el crucero de la vuelta de salida quede en el 60-75 % de la punta de la lanzada (medido con tools/assets/session_trace.mjs en Baréin 2024, Mónaco 2013 y Monza 2008, tabla en QUALI-DRIVERS.md §3).",
+      "$comment": "Q-SIM (QUALI-DRIVERS.md §2; RF-WKD-02, RF-SIM-01): forma de las vueltas lentas (kinds: salida, enfriamiento, entrada) en lugar de la traza de la vuelta lanzada a menor escala (que frenaba a fondo en cada curva y aceleraba a fondo al salir: el «acelera y frena constantemente» del informe del 10/12/2026). El coche va a velocidad de crucero constante y solo baja donde la traza de la era (engine/sim/physics.js) multiplicada por cornerShare (paso por curva con neumáticos fríos, sin atacar) es más lenta; el crucero se resuelve para que la vuelta dure su tiempo (outLap, coolLap, inLap). ratioStep: resolución de la razón de la vuelta (caché de formas). cornerShare NV: sin fuente pública de velocidades por curva en vuelta de salida; elegido para que el crucero de la vuelta de salida quede en el 60-75 % de la punta de la lanzada (medido con tools/assets/session_trace.mjs en Baréin 2024, Mónaco 2013 y Monza 2008, tabla en QUALI-DRIVERS.md §3). PISTA-FLUIDA PF-2 (11/12/2026; RF-WKD-03, RF-SIM-01): la vuelta de salida o de enfriamiento que precede a una lanzada termina en la propia lanzada desde la última curva antes de la meta (lapShape.js pushFromOf: donde la traza empieza a frenar para ese vértice): frena sobre la traza, pasa la curva a su velocidad y sale a fondo (aceleración de la propia traza a esa velocidad), y cruza la línea a la velocidad de la lanzada esperada (su tiempo limpio, sin error ni dispersión). endScaleStep: resolución de esa escala (velocidad de la lanzada frente a la de la vuelta lenta) en la caché de formas; no es comportamiento. Al revés, una vuelta lenta que empieza en la meta justo después de otra a ritmo (enfriamiento o entrada tras una lanzada) sale de la línea a la velocidad con que la cruzó y levanta hasta su crucero con liftMps2 (m/s² a la escala de la traza; frena antes sobre la traza si llega una curva), en vez de caer a él en un fotograma (82 → 64 m/s en Shanghái 2024). liftMps2 NV: levantar sin frenar, entre la deceleración por resistencia y motor de un F1 a 250-300 km/h (≈ 8-12 m/s²) y la de un coche que solo deja de empujar; sin fuente pública. cruiseRoom (NV): una vuelta lenta más rápida que las curvas a cornerShare (enfriamiento 1,2 o entrada 1,24 con cornerShare 0,8, que solas ya suman 1,25) era la traza entera escalada (frena y acelera en todas partes como una lanzada lenta); ahora sube el paso por curva hasta que las curvas dejan cruiseRoom del tiempo de la vuelta y el resto es crucero.",
       "status": "pending",
       "kinds": ["out", "cool", "in"],
       "cornerShare": 0.8,
-      "ratioStep": 0.005
+      "ratioStep": 0.005,
+      "endScaleStep": 0.002,
+      "liftMps2": 5,
+      "cruiseRoom": 0.92
     }
   },
   "garage": {
@@ -257,14 +260,39 @@
     }
   },
   "traffic": {
-    "$comment": "SES-8 trafico-sesion (F1M24-GAMEPLAY §2.12.3; RF-WKD-02, RF-SIM-01, RF-SIM-06, RNF-07): lo que el coche de delante hace a una vuelta cronometrada en la sesión jugable, paso a paso y sin duelos (engine/sessionSim/stepSession.js). El aire (aire sucio en curva y rebufo en recta) no tiene números propios: es el del motor por pasos, race-eras.json dirtyAir por año y race-sim.json slipstream por era con sus ventanas. Aquí solo el estorbo: una vuelta cronometrada que llega a menos de impeding.windowSec de un coche lento (vuelta de salida, de enfriamiento, de quemar combustible, de entrada o abortada) se lo encuentra una vez por vuelta; chance por tipo de sesión es la probabilidad de que esté en medio, lossSec lo que cuesta (uniforme entre p25 y p75), abandonShare la parte de esos encuentros en que el piloto abandona el intento y noteShare la parte que dirección de carrera anota («NOTED - IMPEDING»). chance, lossSec y abandonShare son comportamiento (pending: sin medida directa), ajustados para que la dispersión de la mejora Q1→Q2 de cada piloto caiga cerca de la de f1db (measured.q1ToQ2Iqr, test en engine/sessionSim/stepSession.test.js); noteShare sale de los incidentes por sesión de OpenF1 (measured.openf1) frente a los encuentros simulados. lossSec 07/12/2026 (HUD-PIT ola 2): p75 0,5 → 0,8 s. Con la calle de boxes real de Shanghái (768 m, HP-4) la salida de los coches cambió y el tráfico dejó de acercar la dispersión Q1→Q2 a f1db (error medio 0,0613 s con tráfico frente a 0,0603 s sin él). Barrido p25 0,1-0,15 × p75 0,5-0,8: 0,1-0,8 da 0,0543 s (la mejor), todas las eras a ≤ 0,12 s de measured.q1ToQ2Iqr. Q-SIM (10/12/2026): los coches salen a pista al final de la línea blanca y las vueltas lentas van a ritmo estable (lapShape.js); con 0,8 la era 2010-2013 quedaba en 0,393 frente a 0,515 (fuera por 0,002 s); p75 0,8 → 1,0: 2006-07 0,454/0,458, 2008-09 0,387/0,354, 2010-13 0,516/0,515, 2014-16 0,422/0,433, 2017-21 0,336/0,399, 2022-26 0,326/0,324 (error medio 0,027 s frente a 0,058 sin tráfico). Sigue pending.",
+    "$comment": "SES-8 trafico-sesion (F1M24-GAMEPLAY §2.12.3; RF-WKD-02, RF-SIM-01, RF-SIM-06, RNF-07): lo que el coche de delante hace a una vuelta cronometrada en la sesión jugable, paso a paso y sin duelos (engine/sessionSim/stepSession.js). El aire (aire sucio en curva y rebufo en recta) no tiene números propios: es el del motor por pasos, race-eras.json dirtyAir por año y race-sim.json slipstream por era con sus ventanas. Aquí solo el estorbo: una vuelta cronometrada que llega a menos de impeding.windowSec de un coche lento (vuelta de salida, de enfriamiento, de quemar combustible, de entrada o abortada) se lo encuentra una vez por vuelta; chance por tipo de sesión es la probabilidad de que esté en medio, lossSec lo que cuesta (uniforme entre p25 y p75), abandonShare la parte de esos encuentros en que el piloto abandona el intento y noteShare la parte que dirección de carrera anota («NOTED - IMPEDING»). chance, lossSec y abandonShare son comportamiento (pending: sin medida directa), ajustados para que la dispersión de la mejora Q1→Q2 de cada piloto caiga cerca de la de f1db (measured.q1ToQ2Iqr, test en engine/sessionSim/stepSession.test.js); noteShare sale de los incidentes por sesión de OpenF1 (measured.openf1) frente a los encuentros simulados. lossSec 07/12/2026 (HUD-PIT ola 2): p75 0,5 → 0,8 s. Con la calle de boxes real de Shanghái (768 m, HP-4) la salida de los coches cambió y el tráfico dejó de acercar la dispersión Q1→Q2 a f1db (error medio 0,0613 s con tráfico frente a 0,0603 s sin él). Barrido p25 0,1-0,15 × p75 0,5-0,8: 0,1-0,8 da 0,0543 s (la mejor), todas las eras a ≤ 0,12 s de measured.q1ToQ2Iqr. Q-SIM (10/12/2026): los coches salen a pista al final de la línea blanca y las vueltas lentas van a ritmo estable (lapShape.js); con 0,8 la era 2010-2013 quedaba en 0,393 frente a 0,515 (fuera por 0,002 s); p75 0,8 → 1,0: 2006-07 0,454/0,458, 2008-09 0,387/0,354, 2010-13 0,516/0,515, 2014-16 0,422/0,433, 2017-21 0,336/0,399, 2022-26 0,326/0,324 (error medio 0,027 s frente a 0,058 sin tráfico). PISTA-FLUIDA PF-2 (11/12/2026): con el GPS de tráfico (yield) el encuentro ya no es una tirada a menos de windowSec, sino lo que pasa cuando el rápido alcanza al lento: chance es ahora la parte de lentos que calculan mal y se apartan tarde, y además estorba quien no tiene sitio (cause noRoom: el rápido le sigue hasta que lo tiene, pérdida física ≤ yield.impeded.maxLossSec). Barrido (seis eras, mismas 12 rondas y semillas que el test): chance 0,1 y sin tope daban error medio 0,087 s (2006-07 0,590, 2022-26 0,490: fuera); 0,05 con tope 0,8 s 0,065 (2006-07 0,644: fuera); 0,04 con tope 0,5 s 0,035 (2006-07 0,485/0,458, 2008-09 0,395/0,354, 2010-13 0,546/0,515, 2014-16 0,473/0,433, 2017-21 0,411/0,399, 2022-26 0,383/0,324; sin tráfico 0,052). Sigue pending.",
+    "yield": {
+      "$comment": "PISTA-FLUIDA PF-2 (11/12/2026; RF-WKD-02, RF-WKD-03, RF-SIM-01, RF-SIM-07, RNF-07): el «GPS» de tráfico de libres y clasificación (engine/sessionSim/trafficGps.js, session.js applyGps). Cada coche en vuelta lenta conoce la posición, el estado y el hueco en tiempo de los coches que vienen detrás (lookSec: horizonte de la predicción, sobre las propias líneas de tiempo de las vueltas). Cuando uno en vuelta lanzada (o empujando ya desde la última curva) lo va a alcanzar (a catchM metros de su cola) dentro de warnSec (por era; byCircuit para un circuito concreto), se aparta de la trazada hacia el lado con más asfalto (fuera de la línea que necesita el rápido): el ancho del coche de la era y la holgura de race-physics.json lateral más marginM, a latRateMps de lado como máximo y en no menos de minMoveSec; nunca empieza a apartarse en una zona de frenada ni dentro de una curva (espera a salir). Levanta (lift.lossSec repartido en lift.durSec, centrado en el paso) y vuelve a la trazada cuando el rápido le saca clearAfterM. Las tiradas del encuentro son las de impeding (chance: el lento calcula mal y se aparta tarde, reactLateSec antes de que llegue). Si cuando llega el rápido el lento no le deja sitio (separación de centros < clearShare × ancho y holgura) o calculó mal, es un estorbo: el rápido levanta detrás de él lo que dice impeding.lossSec, con su velocidad nunca por debajo de impeded.floorShare de la suya (la duración sale de ahí, al menos impeded.minSec), y dirección de carrera puede anotarlo. Un coche que alcanza a otro que no se aparta (otro en lanzada, o uno que no pudo) lo rodea por el otro lado a passLatRateMps donde puede moverse. Todo NV/pending: comportamiento sin medida directa (OpenF1 no da posiciones laterales; las cámaras de TV muestran apartarse 1-3 s antes del paso y por la parte de fuera de la trazada). warnSec por era: sin radio de equipo bidireccional generalizada antes de mediados de los 90 el piloto lento solo tenía los espejos (aviso más corto).",
+      "status": "pending",
+      "lookSec": 10,
+      "catchM": 12,
+      "warnSec": {
+        "eras": [
+          { "from": 1950, "to": 1993, "status": "pending", "sec": 2.2, "note": "NV: solo espejos y pizarra; el piloto ve llegar al rápido en la recta." },
+          { "from": 1994, "to": 2100, "status": "pending", "sec": 3.2, "note": "NV: radio de equipo con avisos de tráfico («car behind, 3 seconds»)." }
+        ]
+      },
+      "byCircuit": {
+        "monaco": { "status": "pending", "warnSec": 4.5, "note": "NV: pocos sitios donde apartarse; el lento se aparta antes, en la recta del túnel o en la de boxes." }
+      },
+      "marginM": 0.4,
+      "latRateMps": 2.2,
+      "passLatRateMps": 3.5,
+      "minMoveSec": 1.2,
+      "clearAfterM": 30,
+      "passSec": 1.5,
+      "clearShare": 0.9,
+      "reactLateSec": 0.5,
+      "lift": { "lossSec": 0.25, "durSec": 3, "maxLossSec": 2 },
+      "impeded": { "floorShare": 0.55, "minSec": 1.5, "maxLossSec": 0.5 }
+    },
     "impeding": {
       "status": "pending",
       "windowSec": 1,
-      "chance": { "practice": 0.12, "qualifying": 0.1, "shootout": 0.1 },
+      "chance": { "practice": 0.05, "qualifying": 0.04, "shootout": 0.04 },
       "lossSec": { "p25": 0.1, "p75": 1.0 },
       "abandonShare": 0.12,
-      "noteShare": { "practice": 0.007, "qualifying": 0.058, "shootout": 0.026 },
+      "noteShare": { "practice": 0.0032, "qualifying": 0.0238, "shootout": 0.0106 },
       "penalty": {
         "$comment": "Lo que hacen los comisarios con un estorbo anotado. pending en todas las eras: OpenF1 race_control trae el aviso y la investigación pero no la decisión (0 sanciones vistas en 2023-2024; llegan por documento de los comisarios), y el artículo del Reglamento Deportivo de cada año no está copiado. Mientras tanto el evento sale con noted y sin sanción (penalty null): no se inventa la de parrilla.",
         "eras": [
@@ -290,10 +318,10 @@
         "shootout": { "sessions": 12, "incidents": 4, "perSession": 0.333, "investigatedShare": 0.5 }
       },
       "simulated": {
-        "$comment": "Encuentros con estorbo por sesión en la sesión jugable con estos valores (20 sesiones de cada tipo, 2023 y 2024, diez primeras rondas, pista seca): noteShare = openf1.perSession / simulated. Repetir si cambian chance, windowSec o el plan de la IA.",
-        "practice": 29.2,
-        "qualifying": 15.65,
-        "shootout": 12.75
+        "$comment": "Encuentros con estorbo por sesión en la sesión jugable con estos valores (20 sesiones de cada tipo, 2023 y 2024, diez primeras rondas, pista seca): noteShare = openf1.perSession / simulated. Repetir si cambian chance, windowSec o el plan de la IA. PISTA-FLUIDA PF-2 (11/12/2026): con el GPS de tráfico (yield) un estorbo es un coche en lanzada retenido de verdad: el lento calculó mal (chance, 0,04-0,05) o no tenía sitio (curva, zona de frenada, tramo estrecho; cause noRoom, pérdida ≥ lossSec.p25 y ≤ yield.impeded.maxLossSec); antes 15,65 y 29,2 por sesión, ahora 38,45 (31,85 sin sitio) y 63,45 (52,4) (20 sesiones de cada tipo como arriba); shootout escalado con la razón de clasificación (38,45 / 15,65 × 12,75), no medido.",
+        "practice": 63.45,
+        "qualifying": 38.45,
+        "shootout": 31.3
       }
     }
   },

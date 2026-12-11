@@ -1,0 +1,14 @@
+2024 bahrain qualifying Q1: frames 12744, overlap frames 169 (20 episodes), passes 78 (through 6, min across 0 m), impeding 8 (no room 5, abandon 1, noted 0), lifts 90, moves 179, moves in braking/corner 0
+2024 bahrain qualifying Q2: frames 11404, overlap frames 155 (17 episodes), passes 35 (through 3, min across 0.02 m), impeding 3 (no room 2, abandon 0, noted 0), lifts 38, moves 79, moves in braking/corner 0
+2024 bahrain qualifying Q3: frames 9819, overlap frames 33 (4 episodes), passes 18 (through 1, min across 1.92 m), impeding 1 (no room 1, abandon 0, noted 0), lifts 18, moves 35, moves in braking/corner 0
+2013 monaco qualifying Q1: frames 13504, overlap frames 687 (55 episodes), passes 111 (through 28, min across 0 m), impeding 47 (no room 42, abandon 7, noted 0), lifts 192, moves 203, moves in braking/corner 2
+2013 monaco qualifying Q2: frames 10939, overlap frames 580 (30 episodes), passes 71 (through 18, min across 0 m), impeding 24 (no room 21, abandon 3, noted 2), lifts 107, moves 151, moves in braking/corner 0
+2013 monaco qualifying Q3: frames 8044, overlap frames 53 (9 episodes), passes 15 (through 0, min across 2 m), impeding 5 (no room 5, abandon 0, noted 0), lifts 23, moves 30, moves in braking/corner 0
+2008 monza qualifying Q1: frames 13589, overlap frames 180 (25 episodes), passes 118 (through 15, min across 0 m), impeding 18 (no room 15, abandon 6, noted 0), lifts 140, moves 278, moves in braking/corner 3
+2008 monza qualifying Q2: frames 10894, overlap frames 165 (19 episodes), passes 46 (through 13, min across 0 m), impeding 7 (no room 5, abandon 1, noted 0), lifts 60, moves 98, moves in braking/corner 0
+2008 monza qualifying Q3: frames 8134, overlap frames 4 (1 episodes), passes 6 (through 1, min across 1.29 m), impeding 2 (no room 2, abandon 0, noted 0), lifts 9, moves 16, moves in braking/corner 0
+1995 interlagos qualifying Q1: frames 36000, overlap frames 516 (43 episodes), passes 132 (through 25, min across 0 m), impeding 32 (no room 28, abandon 6, noted 1), lifts 183, moves 280, moves in braking/corner 2
+1995 interlagos qualifying Q2: frames 36000, overlap frames 962 (84 episodes), passes 182 (through 39, min across 0 m), impeding 45 (no room 40, abandon 6, noted 0), lifts 234, moves 391, moves in braking/corner 2
+2024 shanghai qualifying Q1: frames 13104, overlap frames 343 (26 episodes), passes 96 (through 13, min across 0 m), impeding 18 (no room 14, abandon 2, noted 1), lifts 120, moves 220, moves in braking/corner 0
+2024 shanghai qualifying Q2: frames 11424, overlap frames 152 (15 episodes), passes 48 (through 7, min across 0 m), impeding 10 (no room 9, abandon 1, noted 1), lifts 71, moves 107, moves in braking/corner 0
+2024 shanghai qualifying Q3: frames 9164, overlap frames 84 (6 episodes), passes 15 (through 5, min across 0.02 m), impeding 2 (no room 1, abandon 1, noted 0), lifts 16, moves 22, moves in braking/corner 0

@@ -792,8 +792,12 @@ const distanceTangents = (circuit) => {
   const slope = new Float64Array(n - 1);
   for (let i = 0; i < n - 1; i += 1) slope[i] = (d[i + 1] - d[i]) / (t[i + 1] - t[i] || 1e-9);
   const m = new Float64Array(n);
-  // The lap is a loop: the speed leaving the line is the speed arriving at it.
-  m[0] = m[n - 1] = (slope[0] + slope[n - 2]) / 2;
+  // The lap is a loop: the speed leaving the line is the speed arriving at it. Not on an `open` table (a session's
+  // slow-lap shape, PISTA-FLUIDA PF-2): it starts and ends at its own speeds, so each end keeps its own slope.
+  if (circuit.open) {
+    m[0] = slope[0];
+    m[n - 1] = slope[n - 2];
+  } else m[0] = m[n - 1] = (slope[0] + slope[n - 2]) / 2;
   for (let i = 1; i < n - 1; i += 1) m[i] = slope[i - 1] * slope[i] <= 0 ? 0 : (slope[i - 1] + slope[i]) / 2;
   for (let i = 0; i < n - 1; i += 1) {
     if (slope[i] === 0) {

@@ -79,6 +79,8 @@
  * change is written into the lap like a lift (a warp at the step's start), so the view and the timing read it.
  * Rival pit walls hold their car in the garage while another car passes the pit exit within ai.spacingSec of the
  * moment it would join. carStatus(...).traffic {aheadId, gapSec, effect} and exitTrafficOf() only read.
+ * PISTA-FLUIDA PF-2: the meetings with slow cars are the traffic GPS (trafficGps.js, applyGps below): the slow car moves
+ * off the line and lifts, the timed one loses time (a lift, record.lifts) only when held up - `impeding` with its `cause`.
  *
  * Radio and events with the race's shape (SES-C1, F1M24-CHINA §1.5 «Radio en sesiones», §2.7 AUD-C3; RF-CMD-03,
  * RF-WKD-02, RNF-05, RNF-07): besides the session's own log, two events carry the car's `lap` like the race's
@@ -101,11 +103,14 @@ import { distanceAtTimeShare, timeShareAtDistance } from "../trackGeometry";
 import { circuitFor } from "../venue";
 import { climateFor, hourlyConditions } from "../weather";
 import { SESSION_BALANCE as B, sessionFormat, tyreAllocation } from "./formats";
-import { impedingPenaltyOf, sessionAeroOf, sessionWingsOf, trafficContextOf, trafficStep } from "./stepSession";
+import { TRAFFIC as TRAFFIC_ALL, drawImpeding, impedingPenaltyOf, sessionAeroOf, sessionWingsOf, trafficContextOf, trafficStep } from "./stepSession";
+import { YIELD, lateralAt, lateralTargetOf, mayMoveAt, moveLateral, moveZonesOf, sideBySideOf, warnSecOf, yieldOffsetOf, yieldSideAt, yieldSideOver } from "./trafficGps";
+import { lineAt, positionAt } from "../trackData";
 import { pushSessionRadio } from "./sessionRadio";
-import { isSteadyKind, shapeRatioOf, steadyShapeOf } from "./lapShape";
+import { endScaleOf, isSteadyKind, pushFromOf, shapeRatioOf, startScaleOf, steadyShapeOf } from "./lapShape";
 
 const EPS = 1e-9;
+const TRAFFIC_IMPEDING = TRAFFIC_ALL.impeding;
 const round3 = (value) => Math.round(value * 1000) / 1000;
 const DAY = 86400;
 
@@ -210,7 +215,7 @@ const exitProfileOf = (state, box) => {
 
 /**
  * The lane of a session: the limit (km/h, null before there was one), the pit entry and exit as
- * time shares of the lap, the last corner's apex (where PUSH_PREP starts) and, per box share, the
+ * time shares of the lap, the last corner's braking point (where PUSH_PREP starts, PF-2) and, per box share, the
  * seconds from the release to the track and from pit entry to the box. All geometry, no stream.
  */
 const laneOf = ({ circuit, race, era, baseLap, pitEntryShare }) => {
@@ -230,7 +235,8 @@ const laneOf = ({ circuit, race, era, baseLap, pitEntryShare }) => {
     exitShare: hasLane ? timeShareAtDistance(circuit, exitDistance) : 0,
     exitDistance,
     entryDistance: hasLane ? circuit.pit.entry : 1,
-    prepFrom: corners.length ? Math.max(...corners) : null,
+    // PF-2: PUSH_PREP from the last corner before the line (where the trace brakes for it), where the push starts.
+    prepFrom: corners.length ? pushFromOf(circuit) ?? Math.max(...corners) : null,
     length: circuit?.length || null,
     vLimit: hasLane ? limitSpeed(circuit, kmh, baseLap) : null,
   };
@@ -264,21 +270,83 @@ const clearExitAt = (state, arrival) => {
   return at;
 };
 
+// ------------------------------------------------------------------ lifts (PISTA-FLUIDA PF-2)
+
+/**
+ * PF-2 (RF-SIM-01, RF-WKD-02): a lift is time a car loses over a stretch of its lap - a slow car letting a timed one by,
+ * a timed car held up behind it - as `record.lifts` [{at, dur, loss}]. Over [at, at + dur] the car runs slower by a
+ * raised cosine (its speed eases down and back up, never a step: at most 1 − 2 × loss / dur of its pace) and is `loss`
+ * seconds later from then on. The lap's own timeline (warps, shapes, sector times) runs on the effective time
+ * tau − lost(tau); record.end (and an in-lap's pit entry) carry the loss. Before PF-2 a loss was a warp: the rest of the
+ * lap slower by loss / rest, with a step in the speed where it began.
+ */
+const liftCurve = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u - Math.sin(2 * Math.PI * u) / (2 * Math.PI));
+const liftLostBy = (record, tau) => {
+  let lost = 0;
+  const lifts = record.lifts;
+  for (let i = 0; i < lifts.length; i += 1) lost += lifts[i].loss * liftCurve((tau - lifts[i].at) / lifts[i].dur);
+  return lost;
+};
+const liftTotalOf = (record) => (record.lifts ? record.lifts.reduce((sum, lift) => sum + lift.loss, 0) : 0);
+/** The record's effective time at session time `tau` (tau itself without lifts). */
+const effOf = (record, tau) => (record.lifts ? tau - liftLostBy(record, tau) : tau);
+/** The session time at which the record's effective time is `e` (the lifts' inverse; monotone). */
+const effInverse = (record, e) => {
+  if (!record.lifts) return e;
+  let lo = e;
+  let hi = e + liftTotalOf(record);
+  for (let it = 0; it < 48 && hi - lo > 1e-9; it += 1) {
+    const mid = (lo + hi) / 2;
+    if (effOf(record, mid) < e) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+};
+/** The record's end on its effective timeline (every lift ends before it). */
+const effEndOf = (record) => record.end - liftTotalOf(record);
+
 /** Where a lap record has the car on the track at `tau`: the time share of the lap (null before it is on track). */
 const trackShareOf = (record, tau) => {
-  const track = record.track || { at: record.start, from: 0, pace: record.end - record.start };
+  const end = effEndOf(record);
+  const track = record.track || { at: record.start, from: 0, pace: end - record.start };
   if (tau < track.at) return null;
-  if (record.warp) return clamp(record.warp.share + ((tau - record.warp.at) / Math.max(EPS, record.end - record.warp.at)) * (1 - record.warp.share), 0, 1);
-  return clamp(track.from + (tau - track.at) / Math.max(EPS, track.pace), 0, 1);
+  const e = effOf(record, tau);
+  if (record.warp) {
+    const w = effOf(record, record.warp.at);
+    return clamp(record.warp.share + ((e - w) / Math.max(EPS, end - w)) * (1 - record.warp.share), 0, 1);
+  }
+  return clamp(track.from + (e - track.at) / Math.max(EPS, track.pace), 0, 1);
 };
 
 /**
  * Q-SIM: the time -> distance table of a lap record - the steady shape of a slow lap (lapShape.js, `record.shape` the
  * lap's ratio, fixed when it starts) or the circuit's own trace for a timed one.
  */
+// Per record (its shape is fixed when it starts): the lookup is on every position read, the view's and the GPS's.
+const geometryCache = new WeakMap();
+// sessionPlaceAt's run on past a lap's end into the next one (its pace and shape), per record.
+const bridgeCache = new WeakMap();
 const lapGeometryOf = (state, record) => {
   const circuit = circuitOfState(state);
-  return (record?.shape && circuit ? steadyShapeOf(circuit, record.shape, Boolean(record.shapePrep)) : null) || circuit;
+  if (!record?.shape || !circuit) return circuit;
+  const known = geometryCache.get(record);
+  if (known && known.circuit === circuit) return known.geo;
+  const geo = steadyShapeOf(circuit, record.shape, Boolean(record.shapePrep), record.shapeScale ?? 1, record.shapeStart ?? null) || circuit;
+  geometryCache.set(record, { circuit, geo });
+  return geo;
+};
+
+/**
+ * PF-2: the speed (m/s) at which `record`'s lap crosses the line at its end, from its own timeline (shape, warp and
+ * lifts) over the last LINE_PROBE_SEC. Null for a lap that ends in the pit lane or without a circuit.
+ */
+const LINE_PROBE_SEC = 0.05;
+const lineSpeedOf = (state, record) => {
+  const circuit = circuitOfState(state);
+  if (!circuit?.length || !record || record.in) return null;
+  const before = trackShareOf(record, record.end - LINE_PROBE_SEC);
+  if (before === null) return null;
+  return ((1 - lapDistanceOf(state, record, before)) * circuit.length) / LINE_PROBE_SEC;
 };
 
 /** Q-SIM: the lap distance share where `record` has the car at time share `share` of its lap. */
@@ -445,6 +513,12 @@ const startSegment = (state, index) => {
     // SES-8: the meetings with slow cars on its timed laps, a stream of its own (the laps never depend on it).
     car.trafficStream = createStream(`${state.seed}::session::${state.kind}::${segment.name}::traffic::${car.id}`);
     car.traffic = null;
+    // PF-2: the next timed lap's draws taken ahead (lapTimeOf), and the GPS of traffic (trafficGps.js): the car's
+    // sideways moves off the racing line and what it is doing about the cars around it.
+    car.nextScatter = null;
+    car.nextJitter = null;
+    car.lat = [];
+    car.yield = null;
     // SES-C1: the start of the out-lap whose join to the track has been announced (garageExit).
     car.joinedFrom = null;
     car.aiPlans = car.eliminated ? [] : rivalPlans(state, car, segment);
@@ -566,6 +640,51 @@ const pickSet = (car, compound, choice) => {
 export const sessionTyreWearTimeOf = ({ set, wetness = 0, era }) =>
   tyreTime({ compound: set.compound, age: Math.max(1, set.laps), wetness, era }) - tyreTime({ compound: set.compound, age: 1, wetness, era });
 
+/**
+ * The clean time of a timed lap for `car` (no mistake, no scatter): its pace, style, programme, tyres (the set `ahead`
+ * laps older), fuel (`ahead` laps lighter) and the rubber laid so far. lapTimeOf draws around it; PF-2 reads it ahead
+ * (`ahead` = 1: the timed lap after the lap starting now) for the speed a prep lap ends at. No stream.
+ */
+const cleanTimedOf = (state, car, ahead = 0) => {
+  const plan = car.run.plan;
+  const set = car.run.set;
+  const style = B.pace.styles[plan.style] || B.pace.styles.normal;
+  const fuelCost = Math.max(0, car.fuel - ahead) * state.fuelPerLap;
+  const wet = state.wetness;
+  const ref = Math.min(...[...dryCompounds(rulesFor(state.era)), "inter", "wet"].map((compound) => tyreTime({ compound, age: 1, wetness: wet, era: state.era })));
+  const tyre = tyreTime({ compound: set.compound, age: Math.max(1, set.laps + ahead), wetness: wet, era: state.era }) - ref;
+  const evolution = (state.evolution.startSec ?? 0) + Math.max(state.evolution.max, state.carry + state.fieldLaps * state.evolution.perFieldLap);
+  const offset = B.programmes[plan.programme]?.offset ? B.pace[B.programmes[plan.programme].offset] : 0;
+  return car.base + style.time + offset + tyre + fuelCost + evolution;
+};
+
+/** The draws of a timed lap from the car's lap stream, in their fixed order: mistake, scatter, sector split, where. */
+const drawTimedScatter = (state, car, style) => {
+  const wet = state.wetness;
+  const mistake = car.stream.chance(style.mistake * (1 + wet)) ? car.stream.range(B.pace.mistakeCost[0], B.pace.mistakeCost[1]) : 0;
+  const noise = car.stream.normal(0, state.volatility * B.pace.noiseScale * (1 + wet));
+  const split = [car.stream.range(0, 1), car.stream.range(0, 1), car.stream.range(0, 1)];
+  const where = car.stream.int(0, 2);
+  return { mistake, noise, split, where };
+};
+
+/**
+ * PISTA-FLUIDA PF-2 (RF-WKD-03, RF-SIM-15): the timed lap that should follow the lap starting now - its kind as the pit
+ * wall's plan stands (nextLapKind, counting the lap starting now), or null. A forecast only: it decides whether that
+ * lap's draws are taken now (they are taken from the same stream in the same order either way, and kept for the next
+ * timed lap if the forecast fails).
+ */
+const timedNextOf = (state, car, kind) => {
+  const run = car.run;
+  const segment = currentSegment(state);
+  if (!run || kind === "in" || car.boxRequest || state.flag || car.fuel - 1 < 1.5) return null;
+  if (segment.lapLimit && segment.lapLimit - car.laps <= 1) return null;
+  if (state.kind === "practice") return run.timed + (kind === "timed" ? 1 : 0) < run.plan.laps ? "timed" : null;
+  if ((kind === "out" || kind === "burn") && (run.burned ?? 0) + (kind === "burn" ? 1 : 0) < (run.plan.burn ?? 0)) return null;
+  if (run.pushes + (kind === "push" ? 1 : 0) >= run.plan.push) return null;
+  return kind === "out" || kind === "cool" || kind === "burn" ? "push" : null;
+};
+
 /** The time of a lap of this kind starting now (and its sectors), drawn from the car's own stream. */
 const lapTimeOf = (state, car, kind) => {
   const plan = car.run.plan;
@@ -574,24 +693,21 @@ const lapTimeOf = (state, car, kind) => {
   const fuelCost = car.fuel * state.fuelPerLap;
   if (kind === "out" || kind === "cool" || kind === "in" || kind === "burn") {
     const factor = kind === "out" ? B.laps.outLap : kind === "cool" ? B.laps.coolLap : kind === "burn" ? B.laps.burnLap : B.laps.inLap;
-    const jitter = car.stream.normal(0, 0.6);
+    // PF-2: drawn at the start of the lap before when a slow lap was due next (the same draw, in the same order).
+    const jitter = Number.isFinite(car.nextJitter) ? car.nextJitter : car.stream.normal(0, 0.6);
+    car.nextJitter = null;
     return { time: state.baseLap * factor + fuelCost + jitter, sectors: null };
   }
   const wet = state.wetness;
-  const ref = Math.min(...[...dryCompounds(rulesFor(state.era)), "inter", "wet"].map((compound) => tyreTime({ compound, age: 1, wetness: wet, era: state.era })));
-  const tyre = tyreTime({ compound: set.compound, age: Math.max(1, set.laps), wetness: wet, era: state.era }) - ref;
-  const evolution = (state.evolution.startSec ?? 0) + Math.max(state.evolution.max, state.carry + state.fieldLaps * state.evolution.perFieldLap);
-  const offset = B.programmes[plan.programme]?.offset ? B.pace[B.programmes[plan.programme].offset] : 0;
-  const mistake = car.stream.chance(style.mistake * (1 + wet)) ? car.stream.range(B.pace.mistakeCost[0], B.pace.mistakeCost[1]) : 0;
-  const noise = car.stream.normal(0, state.volatility * B.pace.noiseScale * (1 + wet));
-  const clean = car.base + style.time + offset + tyre + fuelCost + evolution;
+  const clean = cleanTimedOf(state, car);
+  // PF-2: drawn already, at the start of the lap before (preDrawTimed), or now - the same draws in the same order.
+  const { mistake, noise, split, where } = car.nextScatter || drawTimedScatter(state, car, style);
+  car.nextScatter = null;
   const time = clean + mistake + noise;
   // Sectors: the clean lap split by the circuit's own time shares, the scatter shared out.
   const [a, b] = state.sectorShares;
-  const split = [car.stream.range(0, 1), car.stream.range(0, 1), car.stream.range(0, 1)];
   const sum = split[0] + split[1] + split[2] || 1;
   const extra = mistake + noise;
-  const where = car.stream.int(0, 2);
   const shares = [a, b - a, 1 - b];
   const sectors = shares.map((share, index) => clean * share + extra * (B.pace.sectorNoiseShare * (split[index] / sum) + (index === where ? 1 - B.pace.sectorNoiseShare : 0)));
   // TYR-1: the set's wear in the lap, for the step session to spend by tyreSens (beginSessionLap).
@@ -711,17 +827,22 @@ const isTimedLap = (record) => Boolean(record && (record.kind === "push" || reco
 /** The share of `record`'s lap gone at `tau`, on its warped timeline (the same reading as components/raceClock lapShareAt). */
 const lapShareAt = (record, tau) => {
   const warp = record.warp;
-  if (!warp) return clamp((tau - record.start) / Math.max(EPS, record.end - record.start), 0, 1);
-  if (tau <= warp.at) return clamp(((tau - record.start) / Math.max(EPS, warp.at - record.start)) * warp.share, 0, 1);
-  return clamp(warp.share + ((tau - warp.at) / Math.max(EPS, record.end - warp.at)) * (1 - warp.share), 0, 1);
+  const e = effOf(record, tau);
+  const end = effEndOf(record);
+  if (!warp) return clamp((e - record.start) / Math.max(EPS, end - record.start), 0, 1);
+  const w = effOf(record, warp.at);
+  if (e <= w) return clamp(((e - record.start) / Math.max(EPS, w - record.start)) * warp.share, 0, 1);
+  return clamp(warp.share + ((e - w) / Math.max(EPS, end - w)) * (1 - warp.share), 0, 1);
 };
 
-/** When `record`'s lap reaches time share `share`, on the same warped timeline. */
+/** When `record`'s lap reaches time share `share`, on the same warped timeline (and its lifts, PF-2). */
 const lapTimeAtShare = (record, share) => {
   const warp = record.warp;
-  if (!warp) return record.start + share * (record.end - record.start);
-  if (share <= warp.share) return record.start + (warp.share > EPS ? (share / warp.share) * (warp.at - record.start) : 0);
-  return warp.at + ((share - warp.share) / Math.max(EPS, 1 - warp.share)) * (record.end - warp.at);
+  const end = effEndOf(record);
+  if (!warp) return effInverse(record, record.start + share * (end - record.start));
+  const w = effOf(record, warp.at);
+  if (share <= warp.share) return effInverse(record, record.start + (warp.share > EPS ? (share / warp.share) * (w - record.start) : 0));
+  return effInverse(record, w + ((share - warp.share) / Math.max(EPS, 1 - warp.share)) * (end - w));
 };
 
 /** The time share of the lap at distance share `s` (the event's place). */
@@ -758,7 +879,15 @@ const yellowHitDue = (car) => car.record?.yellowHit?.at ?? Infinity;
 const abortLapAt = (state, car, at, extra = {}) => {
   const record = car.record;
   const share = lapShareAt(record, at);
+  // PF-2: lifts not begun are dropped; one under way still costs what is left of it.
+  let pending = 0;
+  if (record.lifts) {
+    record.lifts = record.lifts.filter((lift) => lift.at < at);
+    pending = liftTotalOf(record) - liftLostBy(record, at);
+    if (!record.lifts.length) delete record.lifts;
+  }
   record.aborted = true;
+  if (gpsMemo) gpsMemo.clear();
   record.warp = { at, share };
   // SES-3: aborted before the place of the mistake - it never happens, nor does its yellow.
   if (record.yellow && !record.yellow.waved && record.yellow.at > at) record.yellow.dropped = true;
@@ -766,7 +895,7 @@ const abortLapAt = (state, car, at, extra = {}) => {
   delete record.sectors;
   delete record.yellowHit;
   delete record.deleteFor;
-  record.end = at + (1 - share) * state.baseLap * B.laps.abortRest;
+  record.end = at + (1 - share) * state.baseLap * B.laps.abortRest + pending;
   car.state = "cool";
   state.events.push({ t: round3(at), type: "abort", carId: car.id, ...extra });
 };
@@ -800,6 +929,39 @@ const shiftLapAt = (state, record, at, delta) => {
     own.at = lapTimeAtShare(record, own.share);
     own.until = own.at + duration;
   }
+};
+
+/**
+ * PF-2: a lift of `loss` seconds over [at, at + dur] on `record` (see liftCurve): eased, never slower than
+ * 1 − 2 × loss / dur of its pace, ended before the lap's track part ends (an in-lap's pit entry, else the line; shortened
+ * to fit, dropped if it cannot fit `loss` that way). The end, a timed lap's time and the sector of its middle, an
+ * in-lap's pit entry and the car's own mistake further on carry the loss. Returns whether it was added.
+ */
+const addLift = (state, record, at, dur, loss) => {
+  if (!(loss > 0) || !(dur > 0)) return false;
+  const trackEnd = record.in && record.pit ? record.pit.entryAt : record.end;
+  const room = trackEnd - EPS - at;
+  const length = Math.min(dur, room);
+  if (!(length >= 2.2 * loss) || !(length >= B.traffic.yield.minMoveSec)) return false;
+  if (gpsMemo) gpsMemo.clear();
+  const middle = lapShareAt(record, at + length / 2);
+  record.lifts = [...(record.lifts || []), { at: round3(at), dur: round3(length), loss: round3(loss) }];
+  const added = record.lifts[record.lifts.length - 1].loss;
+  record.end += added;
+  if (record.in && record.pit) record.pit.entryAt += added;
+  if (Number.isFinite(record.flying)) record.flying += added;
+  if (Array.isArray(record.sectors)) {
+    const [a, b] = state.sectorShares;
+    const sector = middle < a ? 0 : middle < b ? 1 : 2;
+    record.sectors = record.sectors.map((time, index) => (index === sector ? time + added : time));
+  }
+  const own = record.yellow;
+  if (own && !own.waved && !own.dropped && own.at > at) {
+    const duration = own.until - own.at;
+    own.at = lapTimeAtShare(record, own.share);
+    own.until = own.at + duration;
+  }
+  return true;
 };
 
 /**
@@ -846,7 +1008,19 @@ const meetYellow = (state, car) => {
 const toInLap = (state, car, record, trackAt, from, pace) => {
   // Q-SIM: pit entry on the lap's own shape (a slow lap is not the trace).
   const entryShare = record.shape && state.lane.hasLane ? lapShareOfDistance(state, record, state.lane.entryDistance) : state.pitEntryShare;
-  const entryAt = trackAt + Math.max(0, entryShare - from) * pace;
+  let entryAt = trackAt + Math.max(0, entryShare - from) * pace;
+  // PF-2: the lifts already on the lap (it was called in during an out-lap) still cost their time; one that would
+  // run past pit entry is dropped.
+  if (record.lifts) {
+    let kept = 0;
+    record.lifts = record.lifts.filter((lift) => {
+      const fits = lift.at + lift.dur <= entryAt + kept;
+      if (fits) kept += lift.loss;
+      return fits;
+    });
+    if (!record.lifts.length) delete record.lifts;
+    entryAt += kept;
+  }
   record.in = true;
   record.box = true;
   record.track = { at: trackAt, from, pace };
@@ -859,12 +1033,35 @@ const toInLap = (state, car, record, trackAt, from, pace) => {
 const beginLap = (state, car, kind, at, garageExit = null) => {
   const { time, sectors, mistake, where } = lapTimeOf(state, car, kind);
   car.laps += 1;
+  const previous = car.history[car.history.length - 1] || null;
   const record = { lap: car.history.length + 1, start: at, end: at + time, kind, compound: car.run.set.compound };
+  // PF-2 (RF-WKD-03, RF-SIM-15): the timed lap that should follow has its draws taken now (same stream, same order), so
+  // this lap knows the speed to cross the line at and the view the lap that comes (record.nextTime: its time but for
+  // the rubber laid meanwhile).
+  if (timedNextOf(state, car, kind)) {
+    if (!car.nextScatter) car.nextScatter = drawTimedScatter(state, car, B.pace.styles[car.run.plan.style] || B.pace.styles.normal);
+    record.nextTime = cleanTimedOf(state, car, 1) + car.nextScatter.mistake + car.nextScatter.noise;
+  } else if (kind !== "in") {
+    // A slow lap next (a cool-down, an in-lap): its jitter now, so the view runs on into it at its own pace.
+    if (!Number.isFinite(car.nextJitter)) car.nextJitter = car.stream.normal(0, 0.6);
+    record.nextJitter = car.nextJitter;
+  }
   // Q-SIM: a slow lap runs on the steady shape of its ratio (lapShape.js), fixed now.
   if (isSteadyKind(kind)) {
     record.shape = shapeRatioOf(time, state.baseLap);
-    // An out-lap or a cool-down lap ends into a timed lap: up to its speed after the last corner (lapShape.js prep).
-    if (kind === "out" || kind === "cool") record.shapePrep = true;
+    // An out-lap or a cool-down lap ends into a timed lap: on it from the last corner before the line (lapShape.js prep,
+    // PF-2), at the speed of the lap expected next (a fuel-burn lap at its own pace).
+    if (kind === "out" || kind === "cool") {
+      record.shapePrep = true;
+      const burn = kind === "out" && (car.run.burned ?? 0) < (car.run.plan.burn ?? 0);
+      const next = burn ? state.baseLap * B.laps.burnLap + Math.max(0, car.fuel - 1) * state.fuelPerLap : record.nextTime ?? cleanTimedOf(state, car, 1);
+      record.shapeScale = endScaleOf(time, record.shape, next);
+    }
+    // PF-2: straight after a lap on the track, from the speed it crossed the line at (not down to the cruise at once).
+    if (!garageExit && previous && !previous.in && Math.abs(previous.end - at) < 1e-6) {
+      const start = startScaleOf(circuitOfState(state), lineSpeedOf(state, previous), time, record.shape);
+      if (start !== null) record.shapeStart = start;
+    }
   }
   if (kind === "out") {
     record.out = true;
@@ -1167,12 +1364,16 @@ const handleDue = (state, car, at) => {
 
 /** When the lap timeline of `record` reaches time share `share` of the lap on the track (null if it is past it or off the track). */
 const timeAtTrackShare = (record, share) => {
-  const track = record.track || { at: record.start, from: 0, pace: record.end - record.start };
+  const end = effEndOf(record);
+  const track = record.track || { at: record.start, from: 0, pace: end - record.start };
   const warp = record.warp;
-  if (warp && share >= warp.share) return warp.at + ((share - warp.share) / Math.max(EPS, 1 - warp.share)) * (record.end - warp.at);
+  if (warp && share >= warp.share) {
+    const w = effOf(record, warp.at);
+    return effInverse(record, w + ((share - warp.share) / Math.max(EPS, 1 - warp.share)) * (end - w));
+  }
   if (warp) return null;
   if (share < track.from) return null;
-  return track.at + (share - track.from) * track.pace;
+  return effInverse(record, track.at + (share - track.from) * track.pace);
 };
 
 /**
@@ -1275,36 +1476,384 @@ const applyTraffic = (state, to) => {
       }
       return;
     }
-    // A meeting with a slow car: once per pair and lap.
-    record.metSlow = [...(record.metSlow || []), action.slowId];
-    const meeting = action.meeting;
-    car.traffic = { aheadId: action.slowId, gapSec: action.gapSec, effect: meeting ? "impeded" : null };
-    if (!meeting) return;
-    const penalty = impedingPenaltyOf(state.year);
-    state.events.push({
-      t: round3(now),
-      type: "impeding",
-      carId: action.slowId,
-      victimId: car.id,
-      segment: state.segment,
-      outcome: meeting.outcome,
-      lossSec: meeting.outcome === "abandon" ? null : meeting.lossSec,
-      gapM: action.gapM,
-      noted: meeting.noted,
-      // The stewards' decision: the era's penalty once its FIA text is copied; until then only noted.
-      penalty: meeting.noted && penalty?.status === "source" ? penalty.value : null,
-    });
-    // SES-C1: the engineer to the player's driver held up on a timed lap.
-    pushSessionRadio(state, car, "session-impeded", now, record.lap, { otherId: action.slowId, outcome: meeting.outcome, lossSec: meeting.outcome === "abandon" ? null : round3(meeting.lossSec) });
-    if (meeting.outcome === "abandon") {
-      abortLapAt(state, car, now, { reason: "impeding" });
+  });
+  // PF-2: the slow cars give way (or not) to the ones behind them.
+  gpsMemo = new Map();
+  try {
+    applyGps(state, now, to);
+  } finally {
+    gpsMemo = null;
+  }
+};
+
+// ------------------------------------------------------------------ the traffic GPS (PISTA-FLUIDA PF-2)
+
+const fracOf = (x) => x - Math.floor(x);
+
+/** Continuous metres of `car` along the session at `tau` (laps × length + lap distance), or null off the track. */
+// The GPS reads the same instants of the same cars many times in a step: remembered while applyGps runs (dropped
+// whenever a lap's timeline changes, addLift), never kept between steps.
+let gpsMemo = null;
+const metresAt = (state, car, tau) => {
+  const key = gpsMemo ? Math.round(tau * 1e4) * 64 + car.index : null;
+  if (key !== null) {
+    const known = gpsMemo.get(key);
+    if (known !== undefined) return known;
+  }
+  const place = placeOf(state, car, tau);
+  const metres = !place || place.where !== "track" ? null : (place.laps + place.d) * state.circuit.length;
+  if (key !== null) gpsMemo.set(key, metres);
+  return metres;
+};
+
+/** Metres of `ahead` in front of `behind` along the lap (0..length), or null if either is off the track. */
+const gapMetres = (state, behind, ahead, tau) => {
+  const a = metresAt(state, ahead, tau);
+  const b = metresAt(state, behind, tau);
+  if (a === null || b === null) return null;
+  const L = state.circuit.length;
+  return (((a - b) % L) + L) % L;
+};
+
+/** Is `car` pushing at `tau`: on a timed lap, or past the last corner before the line on a lap whose next one is timed. */
+const pushingAt = (state, car, tau) => {
+  const record = car.record;
+  if (!record) return false;
+  if (tau >= record.end) {
+    const next = car.run ? nextLapKind(state, car, record) : null;
+    return next === "push" || next === "timed";
+  }
+  if (isTimedLap(record)) return true;
+  if (!record.shapePrep || state.lane.prepFrom === null) return false;
+  const share = trackShareOf(record, tau);
+  return share !== null && lapDistanceOf(state, record, share) >= state.lane.prepFrom && timedNextOf(state, car, record.kind) !== null;
+};
+
+/**
+ * When `fast` reaches `slow` (yield.catchM behind it) within `horizon` seconds from `now`, from both lap timelines (the
+ * GPS: positions and plans, no draw), or null. Sampled every GPS_PROBE_SEC and interpolated.
+ */
+const GPS_PROBE_SEC = 0.25;
+const catchOf = (state, fast, slow, now, horizon) => {
+  const catchM = YIELD.catchM;
+  let prev = gapMetres(state, fast, slow, now);
+  if (prev === null) return null;
+  const L = state.circuit.length;
+  const steps = Math.ceil(horizon / GPS_PROBE_SEC);
+  // Still behind, by more than catchM, at the horizon (and not past): no catch in between (a faster car closes a gap
+  // steadily; one that is not faster never gets within catchM unless it already is).
+  if (prev > catchM) {
+    const behind = (gap) => gap !== null && gap > catchM && gap <= prev + L / 2;
+    const last = gapMetres(state, fast, slow, now + steps * GPS_PROBE_SEC);
+    const mid = gapMetres(state, fast, slow, now + Math.ceil(steps / 2) * GPS_PROBE_SEC);
+    if (behind(last) && behind(mid)) return null;
+  }
+  for (let k = 1; k <= steps; k += 1) {
+    const t = now + k * GPS_PROBE_SEC;
+    const gap = gapMetres(state, fast, slow, t);
+    if (gap === null) return null;
+    const passed = gap > prev + L / 2;
+    if (gap <= catchM || passed) {
+      const to = passed ? gap - L : gap;
+      const u = clamp((prev - catchM) / Math.max(EPS, prev - to), 0, 1);
+      return t - GPS_PROBE_SEC + u * GPS_PROBE_SEC;
+    }
+    prev = gap;
+  }
+  return null;
+};
+
+/** May `car` move sideways from `at` for `dur` seconds: never starting into, or across, a braking zone or a corner. */
+const mayMoveOver = (state, car, zones, at, dur) => {
+  const L = state.circuit.length;
+  for (let k = 0; k <= 4; k += 1) {
+    const m = metresAt(state, car, at + (dur * k) / 4);
+    if (m === null || !mayMoveAt(zones, fracOf(m / L))) return false;
+  }
+  return true;
+};
+
+/** Centre-to-centre distance across the road between two cars at `tau`, with their sideways moves (null off the track). */
+const acrossAt = (state, a, b, tau) => {
+  const circuit = circuitOfState(state);
+  const ma = metresAt(state, a, tau);
+  const mb = metresAt(state, b, tau);
+  if (ma === null || mb === null) return null;
+  const L = circuit.length;
+  const pa = positionAt(circuit, fracOf(ma / L), lateralAt(a, tau));
+  const pb = positionAt(circuit, fracOf(mb / L), lateralAt(b, tau));
+  return Math.abs(pa.axisOffset - pb.axisOffset);
+};
+
+/**
+ * Will `fast` find `slow` in its way as it goes by: centre to centre across the road under `need` metres at the catch
+ * or over the next yield.passSec (side by side while it passes), with the moves already decided.
+ */
+const blockedOver = (state, fast, slow, catchAt, need) => {
+  for (let k = 0; k <= 3; k += 1) {
+    const across = acrossAt(state, fast, slow, catchAt + (YIELD.passSec * k) / 3);
+    if (across !== null && across < need) return true;
+  }
+  return false;
+};
+
+/**
+ * From when `slow` leaves room for a car on the racing line beside it (`need` metres centre to centre) for
+ * yield.passSec, at or after `from`: with its moves decided so far and, if it has not moved over yet, the move it
+ * makes at its next chance (moveSec long). Null within lookSec.
+ */
+const freeAt = (state, slow, from, need, zones, moveSec) => {
+  const circuit = circuitOfState(state);
+  const L = circuit.length;
+  let moved = lateralTargetOf(slow) !== 0;
+  let readyAt = from;
+  if (!moved) {
+    for (let t = from; t <= from + YIELD.lookSec; t += state.dt) {
+      if (mayMoveOver(state, slow, zones, t, moveSec)) {
+        readyAt = t + moveSec;
+        moved = true;
+        break;
+      }
+    }
+    if (!moved) return null;
+  }
+  let run = null;
+  for (let t = readyAt; t <= from + YIELD.lookSec; t += state.dt) {
+    const m = metresAt(state, slow, t);
+    if (m === null) return t;
+    const d = fracOf(m / L);
+    const line = lineAt(circuit, d, 0).offset;
+    // Where the slow car will be: its decided lateral, or (a move still to come) the side with room at the yield offset.
+    const lat = lateralTargetOf(slow) !== 0 ? lateralAt(slow, t) : yieldSideAt(circuit, d) * yieldOffsetOf(state.year);
+    const across = Math.abs(positionAt(circuit, d, lat).axisOffset - line);
+    if (across >= need) {
+      if (run === null) run = t;
+      if (t - run >= YIELD.passSec - EPS) return run;
+    } else run = null;
+  }
+  return null;
+};
+
+/** A timed car held up behind a slow one: the impeding event, the radio, and its lift (or the attempt given up). */
+const impede = (state, fast, slow, meeting, catchAt, gapM, now, to, cause, freeSec = 0) => {
+  const record = fast.record;
+  const penalty = impedingPenaltyOf(state.year);
+  state.events.push({
+    t: round3(now),
+    type: "impeding",
+    carId: slow.id,
+    victimId: fast.id,
+    segment: state.segment,
+    outcome: meeting.outcome,
+    lossSec: meeting.outcome === "abandon" ? null : meeting.lossSec,
+    gapM: Math.round(gapM),
+    noted: meeting.noted,
+    // PF-2: the slow driver misjudged it (moved late) or had nowhere to go before the timed car reached it.
+    cause,
+    // The stewards' decision: the era's penalty once its FIA text is copied; until then only noted.
+    penalty: meeting.noted && penalty?.status === "source" ? penalty.value : null,
+  });
+  // SES-C1: the engineer to the player's driver held up on a timed lap.
+  pushSessionRadio(state, fast, "session-impeded", now, record.lap, { otherId: slow.id, outcome: meeting.outcome, lossSec: meeting.outcome === "abandon" ? null : round3(meeting.lossSec) });
+  fast.traffic = { aheadId: slow.id, gapSec: round3(Math.max(0, catchAt - now)), effect: "impeded" };
+  if (record.end - to <= EPS) return;
+  if (meeting.outcome === "abandon") {
+    abortLapAt(state, fast, to, { reason: "impeding" });
+    return;
+  }
+  // Behind the slow car until it has room (freeSec after the catch): down to impeded.floorShare of its pace at most.
+  const I = YIELD.impeded;
+  const dur = Math.max(I.minSec, (2 * meeting.lossSec) / (1 - I.floorShare), freeSec + I.minSec);
+  addLift(state, record, Math.max(to, catchAt - I.minSec / 2), dur, meeting.lossSec);
+  if (record.yellowHit || state.yellowUntil > now) planYellowHit(state, fast, now);
+};
+
+/**
+ * PF-2 (b): one step of the traffic GPS, decided at the step's start `now` and acting from its end `to` (trafficGps.js).
+ * Cars in car order; each pair is looked at once per lap of the faster car (record.metSlow, as SES-8's meetings).
+ */
+const applyGps = (state, now, to) => {
+  const circuit = circuitOfState(state);
+  if (!circuit?.length || !circuit.speed) return;
+  const L = circuit.length;
+  const zones = moveZonesOf(circuit);
+  const offset = yieldOffsetOf(state.year);
+  const pairGap = sideBySideOf(state.year);
+  const warn = warnSecOf(state.year, state.climateRace?.circuitId ?? null);
+  const on = [];
+  state.cars.forEach((car) => {
+    if (car.eliminated) return;
+    const m = metresAt(state, car, now);
+    if (m === null) {
+      // In the lane or the garage: back on the line for the next time it joins the track.
+      if (lateralTargetOf(car) !== 0 || (car.lat?.length && lateralAt(car, to) !== 0)) {
+        if (!car.lat) car.lat = [];
+        car.lat.push({ at: to, from: 0, to: 0, dur: YIELD.minMoveSec });
+      }
+      car.yield = null;
+      car.pass = null;
       return;
     }
-    if (record.end - to > EPS) {
-      shiftLapAt(state, record, now, meeting.lossSec);
-      if (record.yellowHit || state.yellowUntil > now) planYellowHit(state, car, now);
+    // Its lap's mean speed (the lap time on the track; the next lap's once this one is over).
+    const record = car.record;
+    const pace = record ? (record.track?.pace ?? effEndOf(record) - record.start) : state.baseLap;
+    const later = metresAt(state, car, now + GPS_PROBE_SEC);
+    on.push({ car, m, v: later === null ? 0 : (later - m) / GPS_PROBE_SEC, lapMps: L / Math.max(1, pace), pushing: pushingAt(state, car, now) });
+  });
+  let top = 0;
+  for (let i = 0; i < circuit.speed.length; i += 1) top = Math.max(top, circuit.speed[i]);
+  const byId = new Map(on.map((entry) => [entry.car.id, entry]));
+  const aheadBy = (me, other) => (((me.m - other.m) % L) + L) % L;
+  // `a` is past `b`: ahead of it by clearAfterM or more (and less than half a lap).
+  const isPast = (a, b) => {
+    const gap = aheadBy(a, b);
+    return gap >= YIELD.clearAfterM && gap < L / 2;
+  };
+  const moveSec = Math.max(YIELD.minMoveSec, (1.5 * offset) / YIELD.latRateMps);
+  on.forEach((me) => {
+    const car = me.car;
+    // The GPS: who is coming - the cars behind that reach it within lookSec, from their lap timelines (not from their
+    // speed now: in a corner the timed car may be the slower one).
+    let threat = null;
+    on.forEach((other) => {
+      if (other === me) return;
+      const gap = aheadBy(me, other);
+      if (gap > L / 2 || gap > YIELD.lookSec * top) return;
+      // Lap against lap: a car on a slower lap only matters right behind (it never closes a gap on average).
+      const closing = Math.max(other.lapMps - me.lapMps, other.v - me.v, other.pushing ? top - me.v : 0);
+      if (gap > 2 * YIELD.catchM && (closing <= 0 || (gap - YIELD.catchM) / closing > 2 * YIELD.lookSec)) return;
+      const at = catchOf(state, other.car, car, now, YIELD.lookSec);
+      if (at === null) return;
+      if (!threat || at < threat.at - EPS) threat = { other, at, gap };
+    });
+    // Within the warning, or the last chance to move before it comes (the straights left before the catch).
+    const lastChance = (at) => {
+      for (let t = to + state.dt; t <= at - moveSec + EPS; t += state.dt) if (mayMoveOver(state, car, zones, t, moveSec)) return false;
+      return true;
+    };
+    if (threat && threat.at - to > warn && !lastChance(threat.at)) threat = { ...threat, far: true };
+    if (threat?.far) threat = null;
+    // Pushing or not where the faster car reaches it (a timed lap that ends before is a slow lap by then).
+    const pushingThen = threat ? pushingAt(state, car, threat.at) : me.pushing;
+    if (threat && !pushingThen) {
+      // A slow car with a faster one coming: it gives way.
+      const fast = threat.other.car;
+      const fastRecord = fast.record;
+      if (!car.yield || car.yield.forId !== fast.id || car.yield.lap !== fastRecord?.lap) {
+        let meeting = null;
+        if (isTimedLap(fastRecord) && !(fastRecord.metSlow || []).includes(car.id)) {
+          fastRecord.metSlow = [...(fastRecord.metSlow || []), car.id];
+          meeting = drawImpeding(state, fast.trafficStream);
+        }
+        car.yield = { forId: fast.id, lap: fastRecord?.lap ?? null, meeting, settled: false, lifted: false };
+      }
+      const y = car.yield;
+      y.catchAt = threat.at;
+      const late = Boolean(y.meeting?.inWay);
+      const target = lateralTargetOf(car);
+      if (target === 0 && (!late || threat.at - to <= YIELD.reactLateSec) && mayMoveOver(state, car, zones, to, moveSec)) {
+        // The side with room all the way until the faster car is by (the line swings across the road in a corner).
+        const ds = [];
+        for (let t = to; t <= Math.max(to, threat.at) + YIELD.passSec + EPS; t += state.dt) {
+          const m = metresAt(state, car, t);
+          if (m !== null) ds.push(fracOf(m / L));
+        }
+        const { side } = yieldSideOver(circuit, ds);
+        moveLateral(car, to, side * offset, YIELD.latRateMps);
+      }
+      // It lifts while the faster car goes by (a slow lap only; an in-lap before its pit entry). If the pass would run
+      // into the braking zone or corner ahead, it lifts more, over the straight it is on, so the faster car comes by
+      // before it (up to lift.maxLossSec): the catch moves earlier by the time lost × (v fast − v slow) / v slow.
+      if (!y.lifted && car.record && !isTimedLap(car.record)) {
+        let loss = YIELD.lift.lossSec;
+        let from = Math.max(to, threat.at - YIELD.lift.durSec / 2);
+        let dur = YIELD.lift.durSec;
+        if (mayMoveOver(state, car, zones, to, 0)) {
+          let end = to;
+          while (end < threat.at + YIELD.passSec && mayMoveOver(state, car, zones, end + state.dt, 0)) end += state.dt;
+          const spill = threat.at + YIELD.passSec - end;
+          const mFast = [metresAt(state, fast, to), metresAt(state, fast, end)];
+          const mSlow = [metresAt(state, car, to), metresAt(state, car, end)];
+          if (spill > 0 && end - to > 1 && mFast.every((m) => m !== null) && mSlow.every((m) => m !== null)) {
+            const vFast = (mFast[1] - mFast[0]) / (end - to);
+            const vSlow = (mSlow[1] - mSlow[0]) / (end - to);
+            if (vSlow > 1 && vFast > vSlow) {
+              loss = Math.min(YIELD.lift.maxLossSec, Math.max(loss, (spill * (vFast - vSlow)) / vSlow), ((end - to) * (1 - YIELD.impeded.floorShare)) / 2);
+              from = to;
+              dur = end - to;
+            }
+          }
+        }
+        y.lifted = addLift(state, car.record, from, dur, loss) || threat.at - to < YIELD.lift.durSec / 2;
+      }
+      // When it is about to happen: room enough, or a meeting that holds the timed car up.
+      if (!y.settled && threat.at - to <= YIELD.impeded.minSec) {
+        y.settled = true;
+        const need = pairGap * YIELD.clearShare;
+        const blocked = blockedOver(state, fast, car, threat.at, need);
+        const misjudged = Boolean(y.meeting?.inWay);
+        if (misjudged || (blocked && !passAround(state, fast, car, threat.at, zones, to))) {
+          // Misjudged (it moves over late), or no room yet (a corner, a narrow stretch) and no way round: the faster car
+          // follows it until it has room, at its speed there - on a timed lap an impeding if it costs at least
+          // impeding.lossSec.p25 (a misjudged one at least the meeting's drawn loss).
+          const free = freeAt(state, car, threat.at, need, zones, moveSec);
+          const wait = free === null ? YIELD.lookSec : Math.max(0, free - threat.at);
+          const mSlow = [metresAt(state, car, threat.at), metresAt(state, car, threat.at + wait)];
+          const vSlow = mSlow.every((m) => m !== null) && wait > 0 ? (mSlow[1] - mSlow[0]) / wait : 0;
+          const vFast = state.circuit.length / Math.max(1, (fast.record.track?.pace ?? effEndOf(fast.record) - fast.record.start));
+          const follow = Math.min(YIELD.impeded.maxLossSec, wait * Math.max(0, 1 - vSlow / Math.max(1, vFast)));
+          const loss = misjudged ? Math.max(follow, y.meeting.lossSec) : follow;
+          if (misjudged || (y.meeting && loss >= TRAFFIC_IMPEDING.lossSec.p25)) impede(state, fast, car, { ...y.meeting, lossSec: round3(loss) }, threat.at, threat.gap, now, to, misjudged ? "misjudged" : "noRoom", wait);
+          else if (loss > 0 && fast.record) {
+            const I = YIELD.impeded;
+            addLift(state, fast.record, Math.max(to, threat.at - I.minSec / 2), Math.max(I.minSec, (2 * loss) / (1 - I.floorShare), wait + I.minSec), loss);
+          }
+        }
+      }
+      return;
+    }
+    if (threat && pushingThen) {
+      // A pushing car caught by a faster one: the faster one goes round it where it can.
+      const fast = threat.other.car;
+      if (threat.at - to <= YIELD.impeded.minSec && !(fast.pass && fast.pass.ofId === car.id) && blockedOver(state, fast, car, threat.at, pairGap * YIELD.clearShare)) passAround(state, fast, car, threat.at, zones, to);
+    }
+    // Nobody coming: back onto the line once the car it gave way to is clear of it (and where it may move).
+    const y = car.yield;
+    if (y && !threat) {
+      const other = byId.get(y.forId);
+      if (!other || isPast(other, me)) {
+        if (lateralTargetOf(car) === 0) car.yield = null;
+        else if (mayMoveOver(state, car, zones, to, YIELD.minMoveSec)) {
+          moveLateral(car, to, 0, YIELD.latRateMps);
+          car.yield = null;
+        }
+      }
+    } else if (!y && !car.pass && lateralTargetOf(car) !== 0 && mayMoveOver(state, car, zones, to, YIELD.minMoveSec)) moveLateral(car, to, 0, YIELD.latRateMps);
+    // A car that went round another: back onto the line once past it.
+    const pass = car.pass;
+    if (pass) {
+      const other = byId.get(pass.ofId);
+      if ((!other || isPast(me, other)) && mayMoveOver(state, car, zones, to, YIELD.minMoveSec)) {
+        moveLateral(car, to, 0, YIELD.passLatRateMps);
+        car.pass = null;
+      }
     }
   });
+};
+
+/** `fast` goes round `slow` on the other side, where it may move (its own sideways move, yield.passLatRateMps). */
+const passAround = (state, fast, slow, catchAt, zones, to) => {
+  const circuit = circuitOfState(state);
+  const L = circuit.length;
+  const dur = Math.max(YIELD.minMoveSec, catchAt - to);
+  if (!mayMoveOver(state, fast, zones, to, dur)) return false;
+  const latSlow = lateralAt(slow, catchAt);
+  const m = metresAt(state, fast, to);
+  const side = Math.abs(latSlow) > 0.05 ? -Math.sign(latSlow) : yieldSideAt(circuit, fracOf(m / L));
+  const want = side * Math.max(0.5, sideBySideOf(state.year) + YIELD.marginM - Math.abs(latSlow));
+  if (!moveLateral(fast, to, want, YIELD.passLatRateMps)) return false;
+  fast.pass = { ofId: slow.id };
+  return true;
 };
 
 /** One fixed step of session time: every lap end and departure inside it, in time order. */
@@ -1552,7 +2101,7 @@ export const replaySession = (options, log) => {
 
 /**
  * SES-2, §1.7 contract `phase[i]`: GARAGE, GARAGE_EXIT, OUT_LAP (also cool-down and fuel-burn laps),
- * PUSH_PREP (past the last corner's apex on a lap whose next one is timed), PUSH (a timed lap not
+ * PUSH_PREP (past the last corner's braking point on a lap whose next one is timed, PF-2), PUSH (a timed lap not
  * aborted) or IN_LAP, with `garageExit` and `boxRequest` details. Read-only.
  */
 export const RUN_PHASES = ["GARAGE", "GARAGE_EXIT", "OUT_LAP", "PUSH_PREP", "PUSH", "IN_LAP"];
@@ -1670,13 +2219,23 @@ const inLaneProfileOf = (state, box) => {
  *                                            from pit entry to the box (`stopping`)
  *   {where: "track", laps, d, v?}           on the track at lap distance share `d` (the garage exit's run along the
  *                                            white line, then the lap's own shape: lapShape.js for a slow lap, the
- *                                            trace for a timed one); `laps` laps done before this one
+ *                                            trace for a timed one); `laps` laps done before this one; `lat` metres
+ *                                            off the racing line (+ right of travel): the traffic GPS's sideways
+ *                                            moves (PF-2, trafficGps.js)
  * A lap that has ended before the step that starts the next one has run (the view draws between steps) carries on
  * from the line at the same pace instead of jumping to the garage.
  */
 export const sessionPlaceAt = (state, carId, tau) => {
   const car = carOf(state, carId);
   if (!car) return null;
+  const place = placeOf(state, car, tau);
+  // PF-2: the traffic GPS's sideways move off the racing line (none on the white exit line).
+  if (place.where === "track") place.lat = place.exitLine ? 0 : lateralAt(car, tau);
+  return place;
+};
+
+/** sessionPlaceAt without the lateral, from the car itself (the GPS reads it many times a step). */
+const placeOf = (state, car, tau) => {
   const history = car.history;
   let index = -1;
   for (let i = history.length - 1; i >= 0; i -= 1) {
@@ -1693,9 +2252,23 @@ export const sessionPlaceAt = (state, carId, tau) => {
     // The next lap as it will start at the line (the step that starts it has not run yet): its kind's pace and shape.
     const next = car.record === record && car.run ? nextLapKind(state, car, record) : null;
     const factor = next === "out" ? B.laps.outLap : next === "cool" ? B.laps.coolLap : next === "in" ? B.laps.inLap : next === "burn" ? B.laps.burnLap : 1;
-    // A timed lap at the car's own qualifying pace (its lap time adds the tyres, fuel and scatter: a frame or two).
-    const pace = factor === 1 && Number.isFinite(car.base) && next !== "burn" ? car.base : state.baseLap * factor;
-    const geo = isSteadyKind(next) ? steadyShapeOf(circuit, shapeRatioOf(pace, state.baseLap), next === "out" || next === "cool") || circuit : circuit;
+    // PF-2: a timed lap at the time already drawn for it (record.nextTime; before, car.base alone left out the tyres,
+    // fuel, rubber and scatter and the car stepped back at the first step of the lap: 35 m/s in one frame in Shanghai
+    // 2024); a slow lap from the speed this one crosses the line at, as beginLap will start it.
+    const timed = factor === 1 && Number.isFinite(car.base) && next !== "burn";
+    const cached = bridgeCache.get(record);
+    let pace;
+    let geo;
+    if (cached && cached.next === next && cached.end === record.end) ({ pace, geo } = cached);
+    else {
+      pace = timed ? record.nextTime ?? (car.run ? cleanTimedOf(state, car, 1) : car.base) : state.baseLap * factor + Math.max(0, car.fuel - 1) * state.fuelPerLap + (record.nextJitter ?? 0);
+      geo = circuit;
+      if (isSteadyKind(next)) {
+        const ratio = shapeRatioOf(pace, state.baseLap);
+        geo = steadyShapeOf(circuit, ratio, next === "out" || next === "cool", 1, startScaleOf(circuit, lineSpeedOf(state, record), pace, ratio)) || circuit;
+      }
+      bridgeCache.set(record, { next, end: record.end, pace, geo });
+    }
     const d = distanceAtTimeShare(geo, Math.min(0.5, (tau - record.end) / Math.max(EPS, pace)));
     return { where: "track", laps: index + 1, d };
   }
