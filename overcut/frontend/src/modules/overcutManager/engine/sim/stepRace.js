@@ -315,7 +315,8 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     latState: new Uint8Array(n),
     // SIM-2 (RF-SIM-07): the era's car box, the room across this circuit's measured asphalt and
     // each car's lateral speed (lateral.js, race-physics.json lateral).
-    side: lateralSetup(track, rules.year ?? state.year, n),
+    // PF-1: the approach to the pit entry (race-pit.json pitLane.entryApproach, drift) for the car called in.
+    side: lateralSetup(track, rules.year ?? state.year, n, undefined, PIT_LANE_BALANCE.entryApproach),
     // RF-SIM-10: each car's grid number (its column on the grid; engine/trackData.js gridSlotOf).
     gridNo: state.cars.map((car, i) => car.grid ?? i + 1),
     // RF-STF-02 (WP8): the driver's time density in braking zones and corners, this lap's noise per

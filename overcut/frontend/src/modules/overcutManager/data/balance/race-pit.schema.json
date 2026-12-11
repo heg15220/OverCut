@@ -69,6 +69,18 @@
             "enabledStatus": { "enum": ["measured"] },
             "enabledSource": { "type": "string" },
             "approachMetres": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 },
+            "drift": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["endM", "minM", "status"],
+              "properties": {
+                "$comment": { "type": "string" },
+                "endM": { "type": "number", "minimum": 0, "maximum": 300 },
+                "minM": { "type": "number", "minimum": 1, "maximum": 1000 },
+                "status": { "enum": ["pending", "measured"] },
+                "source": { "type": "string" }
+              }
+            },
             "status": { "enum": ["pending", "measured"] },
             "source": { "type": "string" },
             "view": {

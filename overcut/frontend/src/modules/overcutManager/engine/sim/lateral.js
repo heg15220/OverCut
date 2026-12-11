@@ -43,6 +43,45 @@ import { carFor, muAt } from "./physics";
 
 export const LATERAL = physicsData.lateral;
 
+/**
+ * PISTA-FLUIDA PF-1 (queja del usuario del 11/12/2026 23:42; RF-SIM-12, RF-SIM-01, RNF-07): how far a car called into
+ * the pits has gone from the racing line to the pit side of the road, per room cell (0 on the line, 1 on the edge).
+ * Before, a car called at the approach point (race-pit.json pitLane approach, approachMetres, 450 m) made for the edge at
+ * once, through the last corners and against the racing line - a forced line across the apexes. Now it follows the
+ * line through them and drifts over after the last corner's apex before the entry (corners within the approach), on a
+ * smoothstep over the distance to drift.endM before the entry; never over less than drift.minM (where the last apex is
+ * that close, the drift starts before it and the car takes that corner on the pit side). Without corners in the
+ * approach, over the whole approach. Pure geometry of the track (RF-SIM-15). `approach` = race-pit.json
+ * pitLane approach block (approachMetres, drift), handed over by stepRace.js (its only reader); without it, the old straight-to-the-edge target.
+ */
+const pitDriftOf = (track, m, approach) => {
+  const w = new Float64Array(m).fill(1);
+  const DRIFT = approach && approach.drift;
+  const len = track && track.length;
+  if (!DRIFT || !track || !track.pit || !(len > 0) || !Number.isFinite(track.pit.entry)) return w;
+  const fr = (x) => x - Math.floor(x);
+  const entry = track.pit.entry;
+  const A = approach.approachMetres;
+  let lastApex = A;
+  (track.corners || []).forEach((corner) => {
+    if (!Number.isFinite(corner.apex)) return;
+    const x = fr(entry - corner.apex) * len;
+    if (x > DRIFT.endM && x < lastApex) lastApex = x;
+  });
+  const from = Math.min(A, Math.max(lastApex, DRIFT.endM + DRIFT.minM));
+  const to = DRIFT.endM;
+  for (let k = 0; k < m; k += 1) {
+    const x = fr(entry - (k + 0.5) / m) * len;
+    if (x <= to) w[k] = 1;
+    else if (x >= from) w[k] = x > len / 2 ? 1 : 0;
+    else {
+      const u = (from - x) / (from - to);
+      w[k] = u * u * (3 - 2 * u);
+    }
+  }
+  return w;
+};
+
 /** WP4 (SIM-FISICA §3.1): what each car is doing sideways, for the view (snapshot.lane). */
 /**
  * OVT-1 (OVERTAKE-AI §5.4, §5.6): the manoeuvre lanes FEINT, COVER and CUTBACK (filled by OVT-2/3) and SIDE_BY_SIDE (a fight
@@ -73,7 +112,7 @@ export const lateralSpecFor = (year, data = LATERAL) => {
  * (`lo`, negative) and right (`hi`) of the racing line a car's centre may go, from the measured half
  * widths (trackData wl/wr, procedural default otherwise), and the per-car lateral state.
  */
-export const lateralSetup = (track, year, n, data = LATERAL) => {
+export const lateralSetup = (track, year, n, data = LATERAL, approach = null) => {
   const spec = lateralSpecFor(year, data);
   const td = trackDataFor(track);
   const m = td.line.length;
@@ -138,6 +177,8 @@ export const lateralSetup = (track, year, n, data = LATERAL) => {
   return {
     spec,
     data,
+    // PF-1: how far to the pit side a car called in is, per cell (pitDriftOf).
+    pitDrift: pitDriftOf(track, m, approach),
     lo,
     hi,
     loK,
@@ -350,6 +391,20 @@ const cellOf = (G, d) => Math.min(G.m - 1, (frac(d) * G.m) | 0);
 export const roomAt = (G, d, sign) => {
   const k = cellOf(G, d);
   return sign > 0 ? G.hi[k] : G.lo[k];
+};
+
+/**
+ * PF-1: the lateral a car called into the pits makes for at distance share `d`: the pit-side edge of the room times the
+ * drift (pitDriftOf), both interpolated between the cells' centres - a cell-by-cell target moved the car ±0.5 m from one
+ * step to the next where the racing line sweeps across the road (Silverstone's last corners), a zigzag on screen.
+ */
+const pitTargetAt = (G, d) => {
+  const x = frac(d) * G.m - 0.5;
+  const k0 = ((Math.floor(x) % G.m) + G.m) % G.m;
+  const k1 = (k0 + 1) % G.m;
+  const t = x - Math.floor(x);
+  const edge = (k) => (G.pitSide > 0 ? G.hi[k] : G.lo[k]) * G.pitDrift[k];
+  return edge(k0) + (edge(k1) - edge(k0)) * t;
 };
 
 /**
@@ -648,7 +703,8 @@ const targets = (sim, roleNone, mistake, yieldShare) => {
       // HUD-PIT HP-4 capa 2 (RF-SIM-12, RF-SIM-01): called in at the approach point (stepRace.js callPit), the car heads
       // for the pit side of the road - the edge of the room, its flank `edgeClearanceMetres` inside the painted line,
       // never across it - at the solver's lateral speed, and enters the lane from there (the lane starts on that edge).
-      target = roomAt(G, d, G.pitSide);
+      // PF-1: following the racing line through the last corners and drifting over after the last apex (pitDriftOf).
+      target = pitTargetAt(G, d);
       sim.latState[i] = LANE.PIT;
     } else if (sim.blueDelay[i] > 0) {
       // WP4 (SIM-FISICA §3.1): a car being lapped moves over to the outside of the next corner.
