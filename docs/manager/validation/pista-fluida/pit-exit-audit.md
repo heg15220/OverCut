@@ -460,7 +460,24 @@ Cenitales de Blender (`before-mesh-shanghai-garage.png`, `after-mesh-shanghai-ga
 central de Shanghái; antes el coche salía de dentro del edificio (11,5 m con la fachada a 8,4 m), después de delante de
 la fachada.
 
-## 6. Abierto
+## 6. Tras fusionar PF-2 y PF-3 (11/12/2026, segunda vuelta)
+
+`wp/overtake-ai` (d2b947f6) y `wp/pf-sessions` (fd690ea4) fusionadas en `wp/pf-boxes`: en sesiones el lateral del GPS
+de tráfico de PF-2 es la base y se funde hacia el borde del lado del pit en la línea blanca, la vuelta a la trazada y
+la aproximación a la entrada. El apartado de los muros de la calle dibujada se hizo continuo (sin saltos de 2 m en el
+carril rápido que daban velocidades dibujadas del doble del límite: `qsim.test.js`). Auditoría repetida y huella
+regenerada: corredor 0 en los 123 circuitos; malla (centro del coche) 3.420 cruces (antes de PF-1, 3.493).
+
+Herramientas para la revisión a mano de las calles (`review.pit`): `blender/pit_grid_view.py` (vistas cenitales con
+la rejilla (s, d), la calle del motor y los puntos de control, y el marco de cada panel), `pit_px_to_sd.py` (píxeles
+leídos en esas vistas → `[s, d]`) y `splice_pits.py` (rehace solo el `pit` de las splines pedidas en
+`data/splines.json` desde la caché de la etapa `pitlane`, sin tocar anchuras ni parrilla; comprobado que sin cambios
+de review reproduce lo versionado). Un intento automático de apartar la línea de la calle de los obstáculos de la malla
+(huecos libres a la altura de un coche a cada lado de cada punto) no bajó los cruces de Montreal (12 → 15) y ondulaba
+la calle: los cruces están donde la línea pasa al otro lado de un muro (final del muro del pit, isleta de la entrada,
+barrera de la salida), lo que pide dibujar la calle de nuevo con puntos de control, no un apartado local. Descartado.
+
+## 7. Abierto
 
 - Calles del motor que cruzan muros (columna «calle del motor contra la malla»): revisión a mano con `review.pit` y
   repetir `pitlane`, `splines`, `pit_garages.mjs` y `pit_exit_audit.mjs --fixture`. Prioridad: Mónaco (57), Ímola (89,
