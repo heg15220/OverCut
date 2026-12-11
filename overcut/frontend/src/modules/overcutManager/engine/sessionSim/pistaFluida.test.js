@@ -122,6 +122,39 @@ describe("PF-2 (a): the flying lap from the last corner (PISTA-FLUIDA §2 PF-2)"
   });
 });
 
+describe("PF-2 round 2: an aborted flying lap eases off (PISTA-FLUIDA §3 PF-2)", () => {
+  it("2024 bahrain: the order 'Abortar vuelta' slows the car down over impeded.rampSec, never in one frame", () => {
+    const session = sessionAt(2024, "bahrain", "pf2-abort");
+    const { state, id } = session;
+    command(state, "sendOut", id, {});
+    const fps = 60;
+    const L = state.circuit.length;
+    let aborted = null;
+    let prev = null;
+    let prevV = null;
+    let worst = 0;
+    for (let f = 0; f <= 230 * fps; f += 1) {
+      const t = f / fps;
+      advanceTo(state, t);
+      const st = carStatus(state, id, t);
+      if (aborted === null && st.runPhase === "PUSH" && st.elapsed > 20) {
+        command(state, "abortLap", id);
+        aborted = t;
+      }
+      const place = sessionPlaceAt(state, id, t);
+      const progress = place.where === "track" ? place.laps + place.d : null;
+      const v = prev !== null && progress !== null ? (progress - prev) * L * fps : null;
+      if (aborted !== null && t > aborted && t < aborted + 8 && v !== null && prevV !== null) worst = Math.max(worst, Math.abs(v - prevV));
+      prev = progress;
+      prevV = v;
+    }
+    expect(aborted).not.toBeNull();
+    expect(state.events.some((event) => event.type === "abort" && event.carId === id)).toBe(true);
+    // Before round 2: the speed fell to 1 / abortRest (0,8) of the flying pace in one frame (≈ 15 m/s).
+    expect(worst).toBeLessThan(2);
+  });
+});
+
 describe("PF-2 (b): the traffic GPS (PISTA-FLUIDA §2 PF-2)", () => {
   let run = null;
   beforeAll(() => {
@@ -181,7 +214,8 @@ describe("PF-2 (b): the traffic GPS (PISTA-FLUIDA §2 PF-2)", () => {
   it("the cars that are passed are mostly off the line: far fewer drawn through each other than before (≈ 95 % of passes then)", () => {
     const { passes, through } = run;
     expect(passes).toBeGreaterThan(20);
-    expect(through / passes).toBeLessThan(0.25);
+    // Round 2 (planned passes, held cars kept behind): Bahrain 2024 Q1 0 of 85 (round 1: 6 of 78).
+    expect(through / passes).toBeLessThan(0.08);
   });
 
   it("an impeding names its cause and costs the timed car a lift (its loss in the lap, never a step in its speed)", () => {
