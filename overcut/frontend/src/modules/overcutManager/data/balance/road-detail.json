@@ -1,0 +1,264 @@
+{
+  "$comment": "RF-3D-01/03/04, RNF-02/03/07, SRS §7.2. View only. Original material names reviewed against the base-colour maps and horizontal triangles along each spline in the 39 local GLBs. Merged palettes use a track mask. Optical settings are visual estimates, not simulation grip.",
+  "minimumSpecular": 0.58,
+  "surface": {
+    "asphalt": { "grainM": 0.88, "relief": 0.11, "contrast": 0.33, "roughness": 0.81 },
+    "kerb":    { "grainM": 1.24, "relief": 0.15, "contrast": 0.21, "roughness": 0.63 },
+    "paint":   { "grainM": 0.68, "relief": 0.07, "contrast": 0.16, "roughness": 0.54 },
+    "runoff":  { "grainM": 1.06, "relief": 0.13, "contrast": 0.31, "roughness": 0.85 },
+    "gravel":  { "grainM": 2.1, "relief": 0.46, "contrast": 0.71, "roughness": 0.94 }
+  },
+  "rubber": {
+    "halfTrackM": 0.81,
+    "bandWidthM": 0.48,
+    "spreadM": 2.25,
+    "deposit": 0.20,
+    "polish": 0.13
+  },
+  "materials": {
+    "austin-1": {
+      "asphalt": ["cota_pits_22"],
+      "kerb": ["cota_pits_11", "cota_pits_10"],
+      "runoff": ["cota_pits_26", "cota_pits_29", "cota_pits_32", "cota_pits_28", "cota_pits_25", "cota_pits_24", "cota_pits_34", "cota_pits_27", "cota_pits_30"],
+      "gravel": ["cota_pits_9"]
+    },
+    "bahrain-1": {
+      "asphalt": ["Material_41.001_71"],
+      "kerb": ["Material_41.001_85", "Material_41.001_61", "Material_41.001_10", "Material_41.001_83", "Material_41.001_6", "Material_41.001_91"],
+      "runoff": ["Bahrainv3001791Mtl_7", "Material_41.001_90", "Material_41.001_93", "Material_41.001_8"],
+      "paint": ["Material_41.001_63"],
+      "gravel": ["Material_41.001_9", "Material_41.001_95", "Material_41.001_12", "Material_41.001_78"]
+    },
+    "bahrain-2": {
+      "asphalt": ["Material_41.001_71"],
+      "kerb": ["Material_41.001_85", "Material_41.001_61", "Material_41.001_10", "Material_41.001_83", "Material_41.001_6", "Material_41.001_91"],
+      "runoff": ["Bahrainv3001791Mtl_7", "Material_41.001_90", "Material_41.001_93", "Material_41.001_8"],
+      "paint": ["Material_41.001_63"],
+      "gravel": ["Material_41.001_9", "Material_41.001_95", "Material_41.001_12", "Material_41.001_78"]
+    },
+    "catalunya-4": {
+      "asphalt": ["cat_grandstand_tribuna_a_060_8", "cat_grandstand_tribuna_a_060_0"],
+      "kerb": ["cat_grandstand_tribuna_a_060_11", "cat_grandstand_tribuna_a_060_7", "cat_grandstand_tribuna_a_060_5", "cat_grandstand_tribuna_a_060_13", "cat_grandstand_tribuna_a_060_16"],
+      "paint": ["cat_grandstand_tribuna_a_060_21", "cat_grandstand_tribuna_a_060_32", "cat_grandstand_tribuna_a_060_31"],
+      "runoff": ["cat_grandstand_tribuna_a_060_3", "cat_grandstand_tribuna_a_060_4", "cat_grandstand_tribuna_a_060_1", "cat_grandstand_tribuna_a_060_15", "cat_grandstand_tribuna_a_060_22", "cat_grandstand_tribuna_a_060_20", "cat_grandstand_tribuna_a_060_33"],
+      "gravel": ["cat_grandstand_tribuna_a_060_9"]
+    },
+    "catalunya-6": {
+      "asphalt": ["MOTOROLA_96", "MOTOROLA_53"],
+      "kerb": ["MOTOROLA_24", "MOTOROLA_17", "MOTOROLA_23", "MOTOROLA_15"],
+      "paint": ["MOTOROLA_14", "MOTOROLA_80", "MOTOROLA_9", "MOTOROLA_77"],
+      "runoff": ["MOTOROLA_11", "MOTOROLA_81", "MOTOROLA_82", "MOTOROLA_10", "MOTOROLA_27", "MOTOROLA_75", "MOTOROLA_13", "MOTOROLA_74"],
+      "gravel": ["MOTOROLA_12"]
+    },
+    "fuji-2": {
+      "asphalt": ["Fuji_Mat_2.021_14", "Fuji_Mat_2.021_10"],
+      "kerb": ["Fuji_Mat_2.021_13"],
+      "gravel": ["Fuji_Mat_2.021_19"]
+    },
+    "hockenheimring-2": {
+      "asphalt": ["Hockenheimring1988231Mtl.003_20", "Hockenheimring1988231Mtl.003_45", "Hockenheimring1988231Mtl.003_49", "Hockenheimring1988231Mtl.003_46"],
+      "kerb": ["Hockenheimring1988231Mtl.003_93"],
+      "gravel": ["Hockenheimring1988231Mtl.003_4"]
+    },
+    "hockenheimring-4": {
+      "asphalt": ["team3_1"],
+      "kerb": ["team3_15", "team3_12"],
+      "paint": ["team3_3", "team3_11", "team3_2", "team3_22"],
+      "runoff": ["team3_14", "team3_8", "team3_7", "team3_19"],
+      "gravel": ["team3_0"]
+    },
+    "hungaroring-3": {
+      "asphalt": ["drs_floor_a_01.001_76", "drs_floor_a_01.001_14"],
+      "kerb": ["drs_floor_a_01.001_2", "drs_floor_a_01.001_1", "drs_floor_a_01.001_0"],
+      "paint": ["drs_floor_a_01.001_56"],
+      "runoff": ["drs_floor_a_01.001_75", "drs_floor_a_01.001_3", "drs_floor_a_01.001_73"],
+      "gravel": ["drs_floor_a_01.001_74"]
+    },
+    "imola-3": {
+      "asphalt": ["asphalt.001", "asphalt_dark.001", "asph_old.001"],
+      "kerb": ["curbs.001", "curb_green.001"],
+      "runoff": ["green.001", "pit_conc.001"],
+      "paint": ["white_line.001", "starts.001", "imola_paint.001"],
+      "gravel": ["sand.001", "sand_brd.001"]
+    },
+    "indianapolis-2": {
+      "asphalt": ["standard_20.004_9", "standard_20.004_7", "standard_20.004_16", "standard_20.004_10", "standard_20.004_12"],
+      "paint": ["standard_20.004_22", "standard_20.004_8"],
+      "gravel": ["standard_20.004_34"]
+    },
+    "interlagos-2": {
+      "asphalt": ["rmbla.004_96", "rmbla.004_18"],
+      "kerb": ["rmbla.004_81"],
+      "paint": ["rmbla.004_97", "rmbla.004_69"],
+      "runoff": ["rmbla.004_17", "rmbla.004_16", "rmbla.004_38", "rmbla.004_51", "rmbla.004_2"]
+    },
+    "istanbul-1": {
+      "asphalt": ["fence_green_small_c_017_13"],
+      "kerb": ["fence_green_small_c_017_12", "fence_green_small_c_017_11"],
+      "paint": ["fence_green_small_c_017_10", "fence_green_small_c_017_24", "fence_green_small_c_017_30", "fence_green_small_c_017_29"],
+      "runoff": ["fence_green_small_c_017_2", "fence_green_small_c_017_17", "fence_green_small_c_017_19", "fence_green_small_c_017_23"]
+    },
+    "jeddah-1": {
+      "mixed": ["PaletteMaterial001"]
+    },
+    "jerez-2": {
+      "asphalt": ["Jerez_Road_Baked"],
+      "kerb": ["Cordoli_Baked"],
+      "paint": ["Linee_Baked"],
+      "gravel": ["Jerez_Brecciolino_Baked"]
+    },
+    "magny-cours-3": {
+      "asphalt": ["TYREWALLD1.004_13", "TYREWALLD1.004_11", "TYREWALLD1.004_10"],
+      "kerb": ["TYREWALLD1.004_2", "TYREWALLD1.004_1", "TYREWALLD1.004_0"],
+      "runoff": ["TYREWALLD1.004_67", "TYREWALLD1.004_12", "TYREWALLD1.004_31"],
+      "paint": ["TYREWALLD1.004_45"],
+      "gravel": ["TYREWALLD1.004_8", "TYREWALLD1.004_55"]
+    },
+    "marina-bay-1": {
+      "asphalt": ["sin_distant_building_k_2", "sin_distant_building_k_9", "sin_distant_building_k_10", "sin_distant_building_k_13"],
+      "kerb": ["sin_distant_building_k_16", "sin_distant_building_k_15"],
+      "paint": ["sin_distant_building_k_17", "sin_distant_building_k_50"],
+      "runoff": ["sin_distant_building_k_12", "sin_distant_building_k_22", "sin_distant_building_k_21", "sin_distant_building_k_3"]
+    },
+    "melbourne-1": {
+      "asphalt": ["PAT_rolex.004_65", "PAT_rolex.004_12", "PAT_rolex.004_63"],
+      "kerb": ["PAT_rolex.004_13", "PAT_rolex.004_14"],
+      "paint": ["PAT_rolex.004_27", "PAT_rolex.004_30", "PAT_rolex.004_68", "PAT_rolex.004_23"],
+      "runoff": ["PAT_rolex.004_11", "PAT_rolex.004_91"],
+      "gravel": ["PAT_rolex.004_28"]
+    },
+    "monaco-6": {
+      "asphalt": ["mon_gantry_overhang_a_030_4", "mon_gantry_overhang_a_030_17", "mon_gantry_overhang_a_030_8", "mon_gantry_overhang_a_030_20"],
+      "kerb": ["mon_gantry_overhang_a_030_14", "mon_gantry_overhang_a_030_10", "mon_gantry_overhang_a_030_22"],
+      "paint": ["mon_gantry_overhang_a_030_24"]
+    },
+    "montreal-6": {
+      "asphalt": ["Asphalt03Mat", "Asphalt02Mat"],
+      "kerb": ["KerbMat"],
+      "runoff": ["RunoffredMat", "RunoffgreenMat", "GrassbetonMat", "GrassbetonredMat"],
+      "gravel": ["GravelMat"],
+      "paint": ["MarksMat"]
+    },
+    "monza-6": {
+      "asphalt": ["logoansa_95", "logoansa_84", "logoansa_80", "logoansa_93", "logoansa_79", "logoansa_81", "logoansa_54"],
+      "kerb": ["logoansa_85", "logoansa_83"],
+      "gravel": ["logoansa_82"]
+    },
+    "monza-7": {
+      "asphalt": ["apsh-shader-norm.005", "apsh-shader-scuro.005", "apsh-shader2.005", "asph-pitlane.005"],
+      "kerb": ["curb-shader.005", "curb-NM.005"],
+      "paint": ["whiteline.005"],
+      "gravel": ["sand.005"]
+    },
+    "nurburgring-3": {
+      "asphalt": ["GURDR.007_54", "GURDR.007_52", "GURDR.007_51", "GURDR.007_53", "GURDR.007_49"],
+      "kerb": ["GURDR.007_23", "GURDR.007_22"],
+      "gravel": ["GURDR.007_50", "GURDR.007_73"]
+    },
+    "nurburgring-4": {
+      "asphalt": ["asphalt-.002"],
+      "kerb": ["curb-new.002", "curb_misc_new.002", "curb-outerzone.002"],
+      "paint": ["WHITE_LINE5.002", "BLUE_LINES.002"],
+      "runoff": ["asph_green.002", "asph_ext.002", "asph_ext_2.002"],
+      "gravel": ["SAND_new.002"]
+    },
+    "sepang-1": {
+      "asphalt": ["building5_24", "building5_12", "building5_15", "building5_6"],
+      "kerb": ["building5_21", "building5_14", "building5_20"],
+      "paint": ["building5_23", "building5_50"],
+      "runoff": ["building5_0", "building5_26", "building5_25", "building5_19", "building5_16", "building5_10", "building5_32"],
+      "gravel": ["building5_18"]
+    },
+    "shanghai-1": {
+      "asphalt": ["advert_side_a_22", "advert_side_a_86"],
+      "kerb": ["advert_side_a_12", "advert_side_a_61"],
+      "paint": ["advert_side_a_77", "advert_side_a_62"],
+      "runoff": ["advert_side_a_13", "advert_side_a_29", "advert_side_a_21"],
+      "gravel": ["advert_side_a_81", "advert_side_a_80"]
+    },
+    "silverstone-7": {
+      "asphalt": ["BUILDF_96", "BUILDF_97", "BUILDF_69", "BUILDF_76"],
+      "kerb": ["BUILDF_7", "BUILDF_12", "BUILDF_4"],
+      "gravel": ["BUILDF"]
+    },
+    "silverstone-8": {
+      "asphalt": ["sil_grandstand_stowe_a_010_1", "sil_grandstand_stowe_a_010_7"],
+      "kerb": ["sil_grandstand_stowe_a_010_6", "sil_grandstand_stowe_a_010_11"],
+      "paint": ["sil_grandstand_stowe_a_010_4"],
+      "runoff": ["sil_grandstand_stowe_a_010_9", "sil_grandstand_stowe_a_010_3", "sil_grandstand_stowe_a_010_8"],
+      "gravel": ["sil_grandstand_stowe_a_010_5"]
+    },
+    "spa-francorchamps-2": {
+      "asphalt": ["ROAD1X_30", "ROAD1X_29", "ROAD1X_31", "ROAD1X_33", "ROAD1X_27", "ROAD1X_86"],
+      "kerb": ["ROAD1X_34"],
+      "gravel": ["ROAD1X_19"]
+    },
+    "spa-francorchamps-4": {
+      "asphalt": ["asph.010", "asph-pitlane-old.005", "asph-grv.005", "asph_pitlane_old.005"],
+      "kerb": ["kerb_new.005", "CURB_B.005"],
+      "paint": ["line.005"],
+      "runoff": ["carpet.005", "road-ext-tile.005"],
+      "gravel": ["sand_new.005", "sand.005"]
+    },
+    "spielberg-3": {
+      "asphalt": ["Acuredbullring1051Mtl.003_29", "Acuredbullring1051Mtl.003_59"],
+      "kerb": ["Acuredbullring1051Mtl.003_83", "Acuredbullring1051Mtl.003_27", "Acuredbullring1051Mtl.003_13"],
+      "paint": ["Acuredbullring1051Mtl.003_37", "Acuredbullring1051Mtl.003_31"],
+      "gravel": ["Acuredbullring1051Mtl.003_26", "Acuredbullring1051Mtl.003_11", "Acuredbullring1051Mtl.003_40"]
+    },
+    "suzuka-1": {
+      "asphalt": ["282_69", "282_64", "282_68", "282_65", "282_63"],
+      "kerb": ["282_10"],
+      "gravel": ["282_59"]
+    },
+    "suzuka-2": {
+      "asphalt": ["lg_pit_exit_light_a_5"],
+      "kerb": ["lg_pit_exit_light_a_13", "lg_pit_exit_light_a_12", "lg_pit_exit_light_a_21"],
+      "paint": ["lg_pit_exit_light_a_7"],
+      "runoff": ["lg_pit_exit_light_a_3", "lg_pit_exit_light_a_1", "lg_pit_exit_light_a_11", "lg_pit_exit_light_a_19", "lg_pit_exit_light_a_23"],
+      "gravel": ["lg_pit_exit_light_a_4"]
+    },
+    "valencia-1": {
+      "asphalt": ["portacabin_lrg_a_6"],
+      "kerb": ["portacabin_lrg_a_17", "portacabin_lrg_a_8"],
+      "paint": ["portacabin_lrg_a_18"],
+      "runoff": ["portacabin_lrg_a_12", "portacabin_lrg_a_16", "portacabin_lrg_a_14", "portacabin_lrg_a_19"],
+      "gravel": ["portacabin_lrg_a_1"]
+    },
+    "yas-marina-1": {
+      "asphalt": ["monitorstation_cats_013_2", "monitorstation_cats_013_18", "monitorstation_cats_013_24"],
+      "kerb": ["monitorstation_cats_013_13", "monitorstation_cats_013_19", "monitorstation_cats_013_17", "monitorstation_cats_013_15"],
+      "paint": ["monitorstation_cats_013_23", "monitorstation_cats_013_14", "monitorstation_cats_013_11"],
+      "runoff": ["monitorstation_cats_013_20", "monitorstation_cats_013_5", "monitorstation_cats_013_4", "monitorstation_cats_013_21", "monitorstation_cats_013_6", "monitorstation_cats_013_26", "monitorstation_cats_013_27"],
+      "gravel": ["monitorstation_cats_013_25", "monitorstation_cats_013_0"]
+    },
+    "yas-marina-2": {
+      "asphalt": ["tentrail_32"],
+      "mixed": ["PaletteMaterial002", "PaletteMaterial001"],
+      "kerb": ["tentrail_20", "tentrail_21", "tentrail_18"],
+      "paint": ["tentrail_22"],
+      "runoff": ["tentrail_29", "tentrail_28"],
+      "gravel": ["tentrail_26"]
+    },
+    "yeongam-1": {
+      "asphalt": ["fence_high_main_a_013_0", "fence_high_main_a_013_7"],
+      "kerb": ["fence_high_main_a_013_4", "fence_high_main_a_013_5", "fence_high_main_a_013_14"],
+      "paint": ["fence_high_main_a_013_17", "fence_high_main_a_013_10", "fence_high_main_a_013_9", "fence_high_main_a_013_8"],
+      "runoff": ["fence_high_main_a_013_13", "fence_high_main_a_013_15", "fence_high_main_a_013_16"],
+      "gravel": ["fence_high_main_a_013_2"]
+    },
+    "zandvoort-5": {
+      "asphalt": ["Dado_LW_041_96", "Dado_LW_041_42", "Dado_LW_041_74"],
+      "kerb": ["Dado_LW_041_44", "Dado_LW_041_48", "Dado_LW_041_25"],
+      "paint": ["Dado_LW_041_75", "Dado_LW_041_59", "Dado_LW_041_92"],
+      "gravel": ["Dado_LW_041_43", "Dado_LW_041_26", "Dado_LW_041_51"]
+    },
+    "zolder-2": {
+      "asphalt": ["asphalt.001", "asphalt_patch.001"],
+      "kerb": ["curbs.001", "Material_249.001", "kerb_group.001"],
+      "paint": ["whitelines.001"],
+      "runoff": ["green.001", "Material_261.001"],
+      "gravel": ["gravel.001", "sand.001", "sandverge.001"]
+    }
+  }
+}

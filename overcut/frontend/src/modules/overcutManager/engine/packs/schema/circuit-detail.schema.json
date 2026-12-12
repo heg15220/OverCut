@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "RF-3D-04, RNF-02/07. data/balance/circuit-detail.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["anisotropy", "detail", "finishes", "gantry"],
+  "properties": {
+    "$comment": { "type": "string" },
+    "anisotropy": {
+      "type": "object", "required": ["low", "medium", "high"], "maxProperties": 3,
+      "additionalProperties": { "enum": [1, 2, 4, 8, 16] }
+    },
+    "detail": {
+      "type": "object", "additionalProperties": false,
+      "required": ["minimumSpecular", "size", "fadeStartM", "fadeEndM"],
+      "properties": {
+        "minimumSpecular": { "$ref": "#/definitions/unit" },
+        "size": { "enum": [128, 256, 512] },
+        "fadeStartM": { "$ref": "#/definitions/positive" },
+        "fadeEndM": { "$ref": "#/definitions/positive" }
+      }
+    },
+    "finishes": {
+      "type": "object", "required": ["sign", "wall", "metal", "tyres", "stand", "glass", "mixed"],
+      "maxProperties": 7,
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "required": ["roughness", "metalness", "tileM", "relief", "grain"],
+        "properties": {
+          "roughness": { "$ref": "#/definitions/unit" },
+          "metalness": { "$ref": "#/definitions/unit" },
+          "tileM": { "$ref": "#/definitions/positive" },
+          "relief": { "$ref": "#/definitions/unit" },
+          "grain": { "$ref": "#/definitions/unit" }
+        }
+      }
+    },
+    "gantry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["lensRadiusM", "hoodDepthM", "housingWidthM", "diodesAcross", "visorArcDeg"],
+      "properties": {
+        "lensRadiusM": { "$ref": "#/definitions/positive" },
+        "hoodDepthM": { "$ref": "#/definitions/positive" },
+        "housingWidthM": { "$ref": "#/definitions/positive" },
+        "diodesAcross": { "type": "integer", "minimum": 3, "maximum": 64 },
+        "visorArcDeg": { "type": "number", "minimum": 90, "maximum": 180 }
+      }
+    }
+  },
+  "definitions": {
+    "positive": { "type": "number", "exclusiveMinimum": 0 },
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 }
+  }
+}

@@ -6,6 +6,8 @@
  */
 
 import Ajv from "ajv";
+import * as THREE from "three";
+import { createFlagTexture } from "./atlas";
 import CROWD from "../../data/balance/crowd.json";
 import crowdSchema from "../../engine/packs/schema/crowd.schema.json";
 import STANDS from "../../data/crowd-stands.json";
@@ -210,6 +212,121 @@ describe("excitement from the race log on the race clock (RF-3D-04, RNF-05)", ()
     const plain = a.step({ tau: 0.4, events: [{ type: "pass", carId: "a" }], positionOf }).levels[0];
     const home = b.step({ tau: 0.4, events: [{ type: "pass", carId: "a" }], positionOf, homeCarIds: ["a"] }).levels[0];
     expect(home).toBeGreaterThan(plain);
+  });
+});
+
+describe("Grandstand spectators and cloth (RF-3D-01/03/04, RNF-02/03/07, SRS §7.2)", () => {
+  const teams = [{ id: "ferrari", color: "#dc0000" }];
+  const stands = standsFromEntry(STANDS.circuits["monza-7"]).slice(0, 1);
+  const context = { year: 2005, circuitId: "monza", country: "it", teams };
+
+  test("a gap leaves neither spectators nor their flags suspended above it", () => {
+    const crowd = createCrowd({ ...context, quality: "high" });
+    crowd.setStands(stands);
+    expect(crowd.stats.flags).toBeGreaterThan(0);
+    const probe = crowd.seatProbe({ minX: -5000, minZ: -5000, size: 2, nx: 5000, nz: 5000 });
+    probe.finish();
+    expect(crowd.stats.figures).toBe(0);
+    expect(crowd.stats.flags).toBe(0);
+    const flags = crowd.group.getObjectByName("crowd-flags");
+    expect(flags.geometry.attributes.aRand.getW(0)).toBe(-1);
+    crowd.dispose();
+  });
+
+  test("the near body and card share measured seats, flags are drawn only for their owners", () => {
+    const crowd = createCrowd({ ...context, quality: "high" });
+    crowd.setStands(stands);
+    const group = crowd.group.getObjectByName("crowd");
+    const bodies = group.children.filter(child => child.name === "crowd-people");
+    const cards = group.children.filter(child => child.name === "crowd-chunk");
+    const flags = group.children.filter(child => child.name === "crowd-flags");
+    expect(bodies).toHaveLength(1);
+    expect(crowd.stats.flags).toBeGreaterThan(0);
+    expect(flags.reduce((count, batch) => count + batch.geometry.instanceCount, 0)).toBe(crowd.stats.flags);
+    const owners = new Set();
+    const positionKey = (attributes, i) => attributes.aOffset.array.slice(i * 3, i * 3 + 3).join(",");
+    const seats = new Set();
+    cards.forEach((batch) => {
+      const { attributes, instanceCount } = batch.geometry;
+      for (let i = 0; i < instanceCount; i++) {
+        seats.add(positionKey(attributes, i));
+        if (attributes.aMisc.getY(i) >= 0) owners.add(positionKey(attributes, i));
+      }
+    });
+    const inks = new Set();
+    flags.forEach(({ geometry }) => {
+      for (let i = 0; i < geometry.instanceCount; i++) {
+        expect(owners.delete(positionKey(geometry.attributes, i))).toBe(true);
+        inks.add(geometry.attributes.aMisc.getY(i));
+      }
+    });
+    expect(owners.size).toBe(0);
+    expect(inks.size).toBe(2); // Home country and one team's colours.
+    const camera = stands[0].slices[0].f;
+    crowd.update({ camera, dt: 1, simDt: 1, tau: 1 });
+    expect(bodies[0].visible).toBe(true);
+    const { instanceCount, attributes } = bodies[0].geometry;
+    expect(instanceCount).toBeLessThanOrEqual(CROWD.lod.maxPeople.high);
+    for (let i = 0; i < instanceCount; i++) expect(seats.has(positionKey(attributes, i))).toBe(true);
+    const shader = () => ({ ...THREE.ShaderLib.lambert, uniforms: {} });
+    const body = shader();
+    const cloth = shader();
+    bodies[0].material.onBeforeCompile(body);
+    flags[0].material.onBeforeCompile(cloth);
+    expect(body.uniforms.uExcite).toBe(cloth.uniforms.uExcite);
+    expect(body.uniforms.uTime).toBe(cloth.uniforms.uTime);
+    crowd.update({ camera, dt: 1, simDt: 0, tau: 1 });
+    expect(cloth.uniforms.uTime.value).toBe(1);
+    expect(attributes.aOffset.version).toBe(1);
+    crowd.update({ camera: { ...camera, y: camera.y + 170 }, dt: 1, simDt: 16, tau: 17 });
+    expect(cloth.uniforms.uTime.value).toBe(2);
+    expect(bodies[0].visible).toBe(false);
+    expect(cards[0].visible).toBe(true);
+    const dispose = jest.fn();
+    flags[0].material.addEventListener("dispose", dispose);
+    crowd.setStands([]);
+    expect(dispose).toHaveBeenCalledTimes(1);
+    expect(crowd.stats.flags).toBe(0);
+    crowd.dispose();
+  });
+
+  test("a very deep Spa stand respects the medium geometry budget and retains the other seats", () => {
+    const crowd = createCrowd({ ...context, quality: "medium", circuitId: "spa-francorchamps", country: "be" });
+    const spa = standsFromEntry(STANDS.circuits["spa-francorchamps-2"]);
+    crowd.setStands(spa);
+    const body = crowd.group.getObjectByName("crowd-people");
+    const total = crowd.stats.figures;
+    let peak = 0;
+    for (const stand of spa) {
+      crowd.update({ camera: stand.slices[0].f, dt: 0.016, tau: 1 });
+      peak = Math.max(peak, body.geometry.instanceCount);
+      expect(body.geometry.instanceCount).toBeLessThanOrEqual(CROWD.lod.maxPeople.medium);
+      expect(crowd.stats.figures).toBe(total);
+    }
+    expect(peak).toBeGreaterThan(CROWD.lod.maxPeople.medium * 0.9);
+    crowd.dispose();
+  });
+
+  test("low quality skips body geometry and keeps animated flags", () => {
+    const crowd = createCrowd({ ...context, quality: "low" });
+    crowd.setStands(stands);
+    expect(crowd.group.getObjectByName("crowd-people")).toBeUndefined();
+    expect(crowd.group.getObjectByName("crowd-flags")).toBeDefined();
+    crowd.dispose();
+  });
+
+  test("national flags retain red at the centre of Japan and the Italian tricolour in sRGB", () => {
+    const { texture, rows, count } = createFlagTexture(CROWD.flags);
+    const { width, height, data } = texture.image;
+    const pixel = (country, x) => {
+      const index = ((rows[country] + 0.5) * (height / count) * width + Math.floor(x * width)) * 4;
+      return Array.from(data.subarray(index, index + 3));
+    };
+    expect(pixel("jp", 0.5)).toEqual([188, 0, 45]);
+    expect(pixel("jp", 0.1)).toEqual([241, 242, 241]);
+    expect(pixel("it", 0.1)).toEqual([0, 146, 70]);
+    expect(pixel("it", 0.9)).toEqual([206, 43, 55]);
+    texture.dispose();
   });
 });
 

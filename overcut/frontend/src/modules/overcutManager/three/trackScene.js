@@ -24,6 +24,7 @@ import { enableWetSurface, fillRacingLine, wetAttributes, wetLookFor } from "./r
 import { rainHazeOf } from "./rain/hookup";
 import { hazeColourFor } from "./sky";
 import { START_GANTRY, gantryLayoutOf, gantryLightOffsets, gantryShareOf } from "./cameras";
+import { buildSignalBridge, signalMaterials } from "./circuitDetail/gantry";
 import { applyRigAir, applyRigLights } from "./lighting/applyLights";
 import { proceduralStandGeometry, proceduralStands } from "./crowd/stands";
 
@@ -143,8 +144,7 @@ const materials = () => {
     pitLane: new THREE.MeshStandardMaterial({ map: asphalt, color: "#c9ccd2", roughness: 0.8 }),
     trunk: new THREE.MeshStandardMaterial({ color: "#5a4632", roughness: 1 }),
     leaves: new THREE.MeshStandardMaterial({ color: "#2f5a2a", roughness: 1 }),
-    lightOff: new THREE.MeshStandardMaterial({ color: "#2a1012", roughness: 0.4, emissive: "#000000" }),
-    lightOn: new THREE.MeshBasicMaterial({ color: "#ff1408", toneMapped: false }),
+    ...signalMaterials(),
   };
   Object.values(shared).forEach((material) => {
     material.userData.shared = true;
@@ -401,28 +401,7 @@ export const buildTrack = (circuit, { teams = [], street = null, year = 2020 } =
   gantry.name = "start-gantry";
   // start-procedure.md §3: over the middle of the painted grid, posts clear of the measured asphalt (gantryLayoutOf).
   const layout = gantryLayoutOf(circuit, HALF + 2);
-  const span = layout.halfSpanM * 2;
-  const top = START_GANTRY.heightM;
-  [-1, 1].forEach((side) => {
-    const post = new THREE.Mesh(new THREE.BoxGeometry(0.5, top + 0.5, 0.5), m.steel);
-    post.position.set(0, (top + 0.5) / 2, side * (span / 2));
-    post.userData.gantryFrame = true;
-    gantry.add(post);
-  });
-  const beam = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.4, span), m.steel);
-  beam.position.set(0, top, 0);
-  beam.userData.gantryFrame = true;
-  gantry.add(beam);
-  const lights = [];
-  gantryLightOffsets().forEach((across, i) => {
-    [-1, 1].forEach((face) => {
-      const light = new THREE.Mesh(new THREE.CircleGeometry(0.28, 20), m.lightOff);
-      light.position.set(face * START_GANTRY.faceOffsetM, top, across);
-      light.rotation.y = face * Math.PI / 2;
-      gantry.add(light);
-      lights.push({ mesh: light, index: i });
-    });
-  });
+  const lights = buildSignalBridge(gantry, m, layout, gantryLightOffsets(), START_GANTRY);
   gantry.position.set(line.x - Math.sin(line.heading) * layout.centreM, 0, line.y + Math.cos(line.heading) * layout.centreM);
   gantry.rotation.y = -line.heading;
   group.add(gantry);
@@ -524,6 +503,11 @@ export const buildTrack = (circuit, { teams = [], street = null, year = 2020 } =
     group,
     gantry,
     lights,
+    disposeSignals: () => {
+      m.lightOff.map.dispose();
+      m.lightOn.dispose();
+      m.lightOff.dispose();
+    },
     // crowds (RF-3D-04): the procedural stands, for three/crowd to seat the public on.
     crowdStands,
     biome,

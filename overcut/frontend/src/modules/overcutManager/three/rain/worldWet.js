@@ -330,17 +330,18 @@ export const wettableMaterialsOf = (root) => {
 
 /**
  * The uniforms every patched material shares, made once: each compiled program keeps the objects it was
- * built with, so a new mask or look is written into them in place (the GLB cache shares materials between
- * loads, and a material is patched only once).
+ * built with, so a new mask or look is written into them in place. Each circuit
+ * clone owns its uniforms. Updating one view cannot change another view's mask.
  */
-let SHARED = null;
-const sharedUniforms = (cfg, hook) => {
-  if (SHARED) return SHARED;
-  SHARED = {};
+const uniformsByMaterial = new WeakMap();
+const sharedUniforms = (materials, cfg, hook) => {
+  const cached = materials.length && uniformsByMaterial.get(materials[0]);
+  if (cached) return cached;
+  const uniforms = {};
   Object.entries(worldWetValues(null, cfg)).forEach(([key, value]) => {
-    SHARED[key] = { value: Array.isArray(value) ? value.slice() : value };
+    uniforms[key] = { value: Array.isArray(value) ? value.slice() : value };
   });
-  Object.assign(SHARED, {
+  Object.assign(uniforms, {
     ...filmUniforms(cfg),
     ocwBounds: { value: [] },
     ocwMask: { value: null },
@@ -361,7 +362,8 @@ const sharedUniforms = (cfg, hook) => {
     ocwUpFrom: { value: hook.upFrom },
     ocwUpFull: { value: hook.upFull },
   });
-  return SHARED;
+  materials.forEach(material => uniformsByMaterial.set(material, uniforms));
+  return uniforms;
 };
 
 /**
@@ -374,7 +376,7 @@ export const enableWorldWet = (materials, mask, { cfg = LOOK.wet, hook = LOOK.ra
   texture.minFilter = THREE.LinearFilter;
   texture.generateMipmaps = false;
   texture.needsUpdate = true;
-  const uniforms = sharedUniforms(cfg, hook);
+  const uniforms = sharedUniforms(materials, cfg, hook);
   uniforms.ocwMask.value = texture;
   uniforms.ocwBounds.value = Array.from({ length: cfg.sectors }, (_, i) => mask.bounds?.[i] ?? i / cfg.sectors);
   uniforms.ocwMin.value.set(mask.minX, mask.minZ);

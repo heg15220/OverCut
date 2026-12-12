@@ -57,10 +57,20 @@
     "lod": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "figuresM", "stripM", "stripLiftM"],
+      "required": ["status", "supportToleranceM", "peopleM", "maxPeople", "figuresM", "stripM", "stripLiftM"],
       "properties": {
         "$comment": {"type": "string"},
         "status": {"$ref": "#/definitions/status"},
+        "supportToleranceM": {"$ref": "#/definitions/positive"},
+        "peopleM": {
+          "type": "object", "required": ["low", "medium", "high"], "additionalProperties": false,
+          "properties": {
+            "low": {"type": "number", "minimum": 0},
+            "medium": {"type": "number", "minimum": 0},
+            "high": {"type": "number", "minimum": 0}
+          }
+        },
+        "maxPeople": {"$ref": "#/properties/seating/properties/maxFigures"},
         "figuresM": {"$ref": "#/definitions/positive"},
         "stripM": {"$ref": "#/definitions/positive"},
         "stripLiftM": {"type": "number", "minimum": 0, "maximum": 2}
@@ -103,7 +113,7 @@
     "palette": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "neutralShare", "neutral", "teamFanWeight", "homeTeams", "homeTeamBoost", "homeDriverBoost", "flagShare", "homeFlagShare", "skin", "hair", "trousers"],
+      "required": ["status", "neutralShare", "neutral", "teamFanWeight", "homeTeams", "homeTeamBoost", "homeDriverBoost", "flagShare", "homeFlagShare", "teamFlagShare", "skin", "hair", "trousers"],
       "properties": {
         "$comment": {"type": "string"},
         "status": {"$ref": "#/definitions/status"},
@@ -115,6 +125,7 @@
         "homeDriverBoost": {"type": "number", "minimum": 1},
         "flagShare": {"$ref": "#/definitions/share"},
         "homeFlagShare": {"$ref": "#/definitions/share"},
+        "teamFlagShare": {"$ref": "#/definitions/share"},
         "skin": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/hex"}},
         "hair": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/hex"}},
         "trousers": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/hex"}}

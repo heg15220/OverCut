@@ -709,7 +709,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
       <div className="lv-stage">
         {in3D ? (
           <React.Suspense fallback={<div className="lv-loading">{t("Cargando el circuito en 3D…", "Loading the circuit in 3D…")}</div>}>
-            <Race3D circuit={circuit} year={year} cars={stageCars} focusId={focusId} mode={cameraMode} wet={engine.wetness || 0} weather={sessionWeather} session={lookSession} lights={0} safetyCar={null} teams={teams} onPick={setFocusId} labels={{ near: sessionTitle }} clock={tau} sample={sample} cameraBus={audio.cameraBus} crowd={{ session: kind }} />
+            <Race3D circuit={circuit} year={year} cars={stageCars} focusId={focusId} mode={cameraMode} wet={engine.wetness || 0} weather={sessionWeather} session={lookSession} lights={0} safetyCar={null} teams={teams} onPick={setFocusId} labels={{ near: sessionTitle }} clock={tau} sample={sample} cameraBus={audio.cameraBus} crowd={{ session: kind, country: options.race?.country ?? null }} />
           </React.Suspense>
         ) : (
           <RaceStage

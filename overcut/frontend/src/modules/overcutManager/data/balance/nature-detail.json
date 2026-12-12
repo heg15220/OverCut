@@ -1,0 +1,218 @@
+{
+  "$comment": "RF-3D-01/03/04, RNF-02/03/07, SRS §7.2. Visual estimates in world metres. Exact runtime GLB names identified by inspecting embedded maps, height and horizontal area. Jeddah-1 has no natural surface. Mixed denotes terrain atlases with other uses. Keep source colour and UV unchanged.",
+  "ground": {
+    "patchM": 86,
+    "tuftM": 9.3,
+    "bladeM": 1.65,
+    "mowingWidthM": 4.8,
+    "mowingContrast": 0.052,
+    "patchContrast": 0.29,
+    "fibreContrast": 0.43,
+    "slope": 0.29,
+    "dryRoughness": 0.89,
+    "wetRoughness": 0.72
+  },
+  "foliage": {
+    "crownM": 32,
+    "leafM": 1.8,
+    "swayHz": 0.22,
+    "flutter": 0.064,
+    "slope": 0.24,
+    "contrast": 0.32,
+    "dryRoughness": 0.8,
+    "wetRoughness": 0.58
+  },
+  "water": {
+    "swellM": 34,
+    "chopM": 7.7,
+    "rippleM": 1.25,
+    "swellMps": 1.13,
+    "chopMps": 0.48,
+    "rippleMps": 0.21,
+    "slope": 0.091,
+    "calmRoughness": 0.14,
+    "stormRoughness": 0.24,
+    "unresolvedRoughness": 0.09
+  },
+  "surfaces": {
+    "austin-1": {
+      "grass": ["cota_pits_0", "cota_pits_33", "cota_pits_46"],
+      "foliage": ["cota_pits_62"]
+    },
+    "bahrain-1": {
+      "grass": ["Material_41.001_79", "Material_41.001_80", "Material_41.001_92"],
+      "foliage": ["Material_41.001_17", "Material_41.001_84"],
+      "soil": ["Material_41.001_72"]
+    },
+    "bahrain-2": {
+      "grass": ["Material_41.001_79", "Material_41.001_80", "Material_41.001_92"],
+      "foliage": ["Material_41.001_17", "Material_41.001_84"],
+      "soil": ["Material_41.001_72"]
+    },
+    "catalunya-4": {
+      "grass": ["cat_grandstand_tribuna_a_060", "cat_grandstand_tribuna_a_060_6", "cat_grandstand_tribuna_a_060_12", "cat_grandstand_tribuna_a_060_19"],
+      "foliage": ["cat_grandstand_tribuna_a_060_93", "cat_grandstand_tribuna_a_060_95"],
+      "soil": ["cat_grandstand_tribuna_a_060_28", "cat_grandstand_tribuna_a_060_29", "cat_grandstand_tribuna_a_060_30"]
+    },
+    "catalunya-6": {
+      "grass": ["MOTOROLA_21"],
+      "foliage": ["MOTOROLA_45", "MOTOROLA_46", "MOTOROLA_47", "MOTOROLA_52"],
+      "mixed": ["MOTOROLA_79"]
+    },
+    "fuji-2": {
+      "grass": ["Fuji_Mat_2.021_1"],
+      "foliage": ["Fuji_Mat_2.021_11", "Fuji_Mat_2.021_2"]
+    },
+    "hockenheimring-2": {
+      "grass": ["Hockenheimring1988231Mtl.003_14", "Hockenheimring1988231Mtl.003_19"],
+      "foliage": ["Hockenheimring1988231Mtl.003_31", "Hockenheimring1988231Mtl.003_32", "Hockenheimring1988231Mtl.003_33", "Hockenheimring1988231Mtl.003_34", "Hockenheimring1988231Mtl.003_35", "Hockenheimring1988231Mtl.003_36", "Hockenheimring1988231Mtl.003_37", "Hockenheimring1988231Mtl.003_38", "Hockenheimring1988231Mtl.003_39", "Hockenheimring1988231Mtl.003_40", "Hockenheimring1988231Mtl.003_41", "Hockenheimring1988231Mtl.003_42", "Hockenheimring1988231Mtl.003_43", "Hockenheimring1988231Mtl.003_44"]
+    },
+    "hockenheimring-4": {
+      "grass": ["team3", "team3_5", "team3_9", "team3_20"],
+      "foliage": ["team3_90", "team3_92", "team3_94", "team3_95"],
+      "soil": ["team3_89"]
+    },
+    "hungaroring-3": {
+      "grass": ["drs_floor_a_01.001_4", "Merged_materials"],
+      "foliage": ["drs_floor_a_01.001_77"],
+      "mixed": ["drs_floor_a_01.001_13"]
+    },
+    "imola-3": {
+      "grass": ["grass.001"],
+      "foliage": ["soveny.001", "trees_new2.003", "trees_new2.001", "it_pines.001"],
+      "mixed": ["imola_a.001", "imola_c.001"]
+    },
+    "indianapolis-2": {
+      "grass": ["standard_20.004_30", "standard_20.004_31", "standard_20.004_32"],
+      "foliage": ["standard_20.004_51", "standard_20.004_52", "standard_20.004_66"]
+    },
+    "interlagos-2": {
+      "grass": ["rmbla.004_19", "rmbla.004_95"],
+      "foliage": ["rmbla.004_21", "rmbla.004_22"],
+      "mixed": ["rmbla.004_9", "rmbla.004_20"]
+    },
+    "istanbul-1": {
+      "grass": ["fence_green_small_c_017_1", "fence_green_small_c_017_7", "fence_green_small_c_017_8", "fence_green_small_c_017_18"],
+      "foliage": ["fence_green_small_c_017_90", "fence_green_small_c_017_93", "fence_green_small_c_017_94", "fence_green_small_c_017_97"],
+      "mixed": ["fence_green_small_c_017"]
+    },
+    "jerez-2": {
+      "grass": ["Jerez_Herba_Baked"],
+      "soil": ["Terra_Externa_Baked"]
+    },
+    "magny-cours-3": {
+      "grass": ["TYREWALLD1.004_5", "TYREWALLD1.004_9"],
+      "foliage": ["TYREWALLD1.004_29", "TYREWALLD1.004_59", "TYREWALLD1.004_60", "TYREWALLD1.004_61", "TYREWALLD1.004_62", "TYREWALLD1.004_63", "TYREWALLD1.004_64", "TYREWALLD1.004_65"]
+    },
+    "marina-bay-1": {
+      "grass": ["sin_distant_building_k_7", "sin_distant_building_k_8", "sin_distant_building_k_11"],
+      "foliage": ["sin_distant_building_k_58", "sin_distant_building_k_92", "sin_distant_building_k_93"],
+      "water": ["sin_distant_building_k_1"]
+    },
+    "melbourne-1": {
+      "grass": ["PAT_rolex.004_75"],
+      "foliage": ["PAT_rolex.004_66", "PAT_rolex.004_67", "PAT_rolex.004_69"],
+      "water": ["PAT_rolex.004_20"]
+    },
+    "monaco-6": {
+      "grass": ["mon_gantry_overhang_a_030_13", "mon_gantry_overhang_a_030_19"],
+      "foliage": ["mon_gantry_overhang_a_030_84", "mon_gantry_overhang_a_030_88", "mon_gantry_overhang_a_030_93", "mon_gantry_overhang_a_030_96"],
+      "water": ["mon_gantry_overhang_a_030_1"],
+      "mixed": ["mon_gantry_overhang_a_030", "mon_gantry_overhang_a_030_0"]
+    },
+    "montreal-6": {
+      "grass": ["GrassMat"],
+      "foliage": ["trees_02", "trees_01", "grass_straws_01"],
+      "water": ["Water"]
+    },
+    "monza-6": {
+      "grass": ["logoansa"],
+      "foliage": ["logoansa_10", "logoansa_19", "logoansa_20", "logoansa_21", "logoansa_22", "logoansa_23", "logoansa_25"]
+    },
+    "monza-7": {
+      "grass": ["grass-shader.005"],
+      "foliage": ["treesline.005", "tree8.005", "trees.005", "branch5.005", "hedge.005", "bushes.005"],
+      "mixed": ["top_new.005"]
+    },
+    "nurburgring-3": {
+      "grass": ["GURDR.007_97"],
+      "foliage": ["GURDR.007_55", "GURDR.007_56", "GURDR.007_57", "GURDR.007_58", "GURDR.007_59", "GURDR.007_60", "GURDR.007_61", "GURDR.007_62", "GURDR.007_63", "GURDR.007_64", "GURDR.007_65", "GURDR.007_66", "GURDR.007_67", "GURDR.007_79"]
+    },
+    "nurburgring-4": {
+      "grass": ["sbanc_c.002", "grass.002"],
+      "foliage": ["bbgrass.002", "pines_new.002", "trees_new.002", "trees.002"],
+      "mixed": ["top2.002"]
+    },
+    "sepang-1": {
+      "grass": ["building5", "building5_1", "building5_3", "building5_4", "building5_5", "building5_8", "building5_22"],
+      "foliage": ["building5_93", "building5_94", "building5_95", "building5_97"]
+    },
+    "shanghai-1": {
+      "grass": ["advert_side_a_11", "advert_side_a_79", "advert_side_a_82"],
+      "foliage": ["advert_side_a_25", "advert_side_a_26", "advert_side_a_27", "advert_side_a_78"],
+      "water": ["advert_side_a_19"]
+    },
+    "silverstone-7": {
+      "grass": ["BUILDF_93"],
+      "mixed": ["BUILDF_77"]
+    },
+    "silverstone-8": {
+      "grass": ["sil_grandstand_stowe_a_010", "sil_grandstand_stowe_a_010_2"],
+      "foliage": ["sil_grandstand_stowe_a_010_83", "sil_grandstand_stowe_a_010_92", "sil_grandstand_stowe_a_010_95"]
+    },
+    "spa-francorchamps-2": {
+      "grass": ["ROAD1X"],
+      "foliage": ["ROAD1X_1", "ROAD1X_8", "ROAD1X_9", "ROAD1X_10", "ROAD1X_69", "ROAD1X_70"]
+    },
+    "spa-francorchamps-4": {
+      "grass": ["grass-side1B.005", "grass-side2.005", "grass-side1.005", "grass-side4.005", "GRASS.005", "grass-ext-shad.005"],
+      "foliage": ["bushes.005", "hedge.005", "treesline.005", "trees1.005", "bbgrassb.005"],
+      "mixed": ["top-ext.005"],
+      "water": ["water.005"]
+    },
+    "spielberg-3": {
+      "grass": ["Acuredbullring1051Mtl.003_6", "Acuredbullring1051Mtl.003_39"],
+      "foliage": ["Acuredbullring1051Mtl.003_30", "Acuredbullring1051Mtl.003_90", "Acuredbullring1051Mtl.003_93"],
+      "mixed": ["Acuredbullring1051Mtl.003_55"]
+    },
+    "suzuka-1": {
+      "grass": ["282_56", "282_57", "282_58", "282_60", "282_61", "282_62"],
+      "foliage": ["Merged_materials"]
+    },
+    "suzuka-2": {
+      "grass": ["lg_pit_exit_light_a", "lg_pit_exit_light_a_0", "lg_pit_exit_light_a_6", "lg_pit_exit_light_a_15"],
+      "foliage": ["lg_pit_exit_light_a_82", "lg_pit_exit_light_a_97"]
+    },
+    "valencia-1": {
+      "grass": ["portacabin_lrg_a_9", "portacabin_lrg_a_11"],
+      "foliage": ["portacabin_lrg_a_93", "portacabin_lrg_a_96"],
+      "water": ["portacabin_lrg_a"]
+    },
+    "yas-marina-1": {
+      "grass": ["monitorstation_cats_013_1", "monitorstation_cats_013_8", "monitorstation_cats_013_9", "monitorstation_cats_013_10", "monitorstation_cats_013_12", "monitorstation_cats_013_22"],
+      "foliage": ["monitorstation_cats_013_97"],
+      "water": ["monitorstation_cats_013"]
+    },
+    "yas-marina-2": {
+      "grass": ["tentrail_69"],
+      "foliage": ["tentrail_70"],
+      "water": ["tentrail_19"]
+    },
+    "yeongam-1": {
+      "grass": ["fence_high_main_a_013", "fence_high_main_a_013_1", "fence_high_main_a_013_11", "fence_high_main_a_013_18"],
+      "foliage": ["fence_high_main_a_013_86", "fence_high_main_a_013_91", "fence_high_main_a_013_93", "fence_high_main_a_013_94"],
+      "water": ["fence_high_main_a_013_3"]
+    },
+    "zandvoort-5": {
+      "grass": ["Dado_LW_041_86", "Dado_LW_041_97"],
+      "foliage": ["Dado_LW_041_87"],
+      "mixed": ["Dado_LW_041_31", "Dado_LW_041_73", "Dado_LW_041_81"]
+    },
+    "zolder-2": {
+      "grass": ["grass1.001"],
+      "foliage": ["tree2D_07.002", "tree2D_05.002", "tree2D_06.002", "tree2D_04.002", "tree2D_02.002", "tree2D_03.002", "tree2D_01.002", "treewall_1.002", "bush3D_pack_01.002"],
+      "mixed": ["terrain.001"],
+      "water": ["water.001"]
+    }
+  }
+}

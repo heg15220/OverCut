@@ -100,6 +100,7 @@ import { hidesOwnHead } from "./assets/helmetPick";
 import { hasSeasonPack, loadSeasonPack } from "../engine/packs/seasonPacks";
 import { flapStep, targetOf } from "./aeroFlaps";
 import { buildHeightField, loadCircuitAsset } from "./assets/assetCircuit";
+import { detailCircuit } from "./circuitDetail";
 import { axisOffsetOf, carOnRoad, roadSurfaceSampler } from "./assets/roadHeight";
 import { roadProfileLoader } from "../data/circuits/roadProfiles";
 import { createCrowd, proceduralStands, standSources } from "./crowd";
@@ -129,7 +130,7 @@ import { createMarshals } from "./marshals/marshals";
 import { applyInjected, installInjectHook } from "./fx/incidentInject";
 import { offRoadMotion } from "./racingLine";
 import { hideStrays, own, roadTopOf } from "./fx/strays";
-import { carSprayOf, createSprayLayer, enableWorldWet, frameWeatherFor, isRaining, lensDrops, rainFogDensity, seedFor, sprayAheadOf, sprayIntensityOf, spraySeedOf, streakCountFor, streakPositions, wettableMaterialsOf, worldMaskFor } from "./rain";
+import { carSprayOf, createSprayLayer, frameWeatherFor, isRaining, lensDrops, rainFogDensity, seedFor, sprayAheadOf, sprayIntensityOf, spraySeedOf, streakCountFor, streakPositions } from "./rain";
 import { racingLine } from "./racingLine";
 import { poseAt } from "../engine/trackGeometry";
 import { roadRoomAt } from "../engine/trackData";
@@ -397,7 +398,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       renderer, scene, camera, sun, fill, hemi, sky, rain, drops, streakCapacity, sprayLayer, overlay, host, nightDome,
       lightRig: null, envKey: null, envTarget: null, envPending: false, envBaker: createEnvironmentBaker(renderer), flood: null, floodlit: false, shadowSetup,
       wetPaint: createWetPaint(), sunLit: null, pitLimitKmh: null,
-      raining: false, assetScene: null, assetWet: null,
+      raining: false, assetScene: null, detail: null,
       quality: level, qualityLevel: LOOK.quality.levels[level], sparks, smoke, debris, marshals, smokeLight: new THREE.Color(1, 1, 1), exposure: createExposure(), post: null, dome: null, look: null, lookCtx: null,
       track: null, carObjects: new Map(), tags: new Map(), pitCrew: null, safetyCar: null, rig: [], camState: {},
       cam: { pos: new THREE.Vector3(0, 50, 0), look: new THREE.Vector3(), heading: 0 }, last: performance.now(),
@@ -474,7 +475,6 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       rainGeometry.dispose();
       rain.material.dispose();
       sprayLayer.dispose();
-      state.assetWet?.dispose();
       sparks.dispose();
       smoke.dispose();
       debris.dispose();
@@ -574,6 +574,8 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       loadCircuitAsset(asset, state.renderer, circuit)
         .then(({ scene, heightAt, spline, stands }) => {
           if (disposed) return null;
+          state.detail = detailCircuit(scene, { id: asset.splineId, renderer: state.renderer, quality: state.quality, circuit });
+          state.gantryShiftDone = false;
           assetScene = own(scene, "circuit");
           state.scene.add(scene);
           track.group.visible = false;
@@ -589,7 +591,6 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
             track.gantry.position.y = heightAt(gantryShareOf(circuit)) || 0;
             state.assetGantry = track.gantry;
           }
-          // LOOK-C4: its materials get the engine's water through a mask of the road, on the first wet frame.
           state.assetScene = scene;
           state.heightAt = heightAt;
           // RF-3D-03 / RF-3D-05: the road's cross profile measured on this mesh (tools/assets/road_profile.mjs, one
@@ -623,7 +624,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
             });
           }
           // Once per circuit: what stands around the road, then the rig fitted to it (RF-3D-04).
-          return buildHeightField(scene, spline.points).then((field) => {
+          return buildHeightField(scene, spline.points, { seatProbe: measured ? crowdNow.seatProbe : null }).then((field) => {
             if (disposed || !field) return;
             state.field = field;
             state.flood?.place({ heightAt, field });
@@ -643,10 +644,11 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       if (assetScene) state.scene.remove(assetScene);
       if (state.assetGantry) {
         state.scene.remove(state.assetGantry);
+        track.group.add(state.assetGantry);
         state.assetGantry = null;
       }
-      state.assetWet?.dispose();
-      state.assetWet = null;
+      state.detail?.dispose();
+      state.detail = null;
       state.assetScene = null;
       state.heightAt = null;
       state.surfaceAt = null;
@@ -658,9 +660,10 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
         state.flood = null;
       }
       state.scene.remove(track.group);
+      track.disposeSignals();
       track.group.traverse((node) => {
         if (node.geometry) node.geometry.dispose();
-        if (node.material && !node.material.userData?.shared && !Array.isArray(node.material)) node.material.dispose();
+        if (node.material && !track.lights.some(light => light.mesh === node) && !node.material.userData?.shared && !Array.isArray(node.material)) node.material.dispose();
       });
       state.track = null;
     };
@@ -1102,10 +1105,6 @@ function step(state, props, dt) {
   }
   // The asphalt from the water on and off the racing line, by sector: the procedural road and the GLB's.
   const wetLook = state.track ? state.track.setWater(frameWeather) : null;
-  if (state.assetScene && wetLook && (wetLook.wet || state.assetWet)) {
-    if (!state.assetWet) state.assetWet = enableWorldWet(wettableMaterialsOf(state.assetScene), worldMaskFor(circuit));
-    state.assetWet.update(wetLook);
-  }
   // VIEW-19 (lighting/transition.js): with the engine's timeline handed over (`weatherAhead`), the light
   // blends this lap's state into the next lap's and darkens ahead of rain; else the frame's own state.
   const ahead = frameWeather.radar ? null : lightWeatherOf(weatherAhead);
@@ -1135,6 +1134,7 @@ function step(state, props, dt) {
   const carWetness = Number.isFinite(weather?.wetness) ? weather.wetness : frameWeather.source === "none" ? 0 : wetnessOfDepth(lineMm);
   const paint = wetPaintFor(carWetness);
   const lightTau = tau ?? state.viewTime ?? 0;
+  state.detail?.update(lightTau, carWetness, wetLook);
   items.forEach((item) => {
     const entry = state.carObjects.get(item.car.id);
     if (!entry || !entry.object.visible) return;

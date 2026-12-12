@@ -1,5 +1,5 @@
 /**
- * The crowd in 3D (RF-3D-04, RNF-02, RNF-03): every spectator a card of the figure atlas (atlas.js), instanced in
+ * The crowd in 3D (RF-3D-04, RNF-02, RNF-03): articulated spectators nearby, then atlas cards, instanced in
  * runs ("chunks") of crowd.json seating.chunkM along each stand, plus one merged strip per circuit that paints the
  * crowd far away. All the per-figure work is in the shader:
  *
@@ -8,6 +8,7 @@
  *   - Animation: each figure reads its stand's excitement from a one-row float texture (set once per frame from
  *     crowdModel.createExcitement) and picks its pose from its own thresholds - seated, clapping, standing, arms
  *     up, waving, flag - with a soft sway and a bounce when cheering; after the flag a growing share leaves.
+ *   - Flags: an instanced sheet and pole tied to each flag bearer's wrist (spectators.js).
  *   - Colour: shirt, skin, trousers/hair per figure (instance attributes), the flag of crowd.json flags from a
  *     small texture; lit and fogged as a Lambert material.
  *
@@ -15,8 +16,10 @@
  */
 
 import * as THREE from "three";
+import { CROWD_VERTEX, spectatorMaterial, spectatorShape, flagShape } from "./spectators";
+import { seatSupport } from "./seatSupport";
 import CROWD from "../../data/balance/crowd.json";
-import { ATLAS_CELLS, FIGURE_CARD, createFigureAtlas, createFlagTexture } from "./atlas";
+import { ATLAS_CELLS, FIGURE_CARD, VARIANTS, createFigureAtlas, createFlagTexture } from "./atlas";
 import { pickWeighted, seededStream } from "./crowdModel";
 
 const linear = (hex, colour) => colour.set(hex);
@@ -37,6 +40,7 @@ export const dressFigures = (layout, { palette, flag = null, flagShare = 0, flag
   const n = layout.count;
   const shirt = new Uint8Array(n * 3);
   const other = new Uint8Array(n * 3);
+  const hair = new Uint8Array(n * 3);
   const skin = new Uint8Array(n * 3);
   const misc = new Float32Array(n * 2);
   const colour = new THREE.Color();
@@ -47,53 +51,40 @@ export const dressFigures = (layout, { palette, flag = null, flagShare = 0, flag
     array[i * 3 + 2] = Math.round(colour.b * 255);
   };
   const flagRow = flag && Number.isFinite(flagRows[flag]) ? flagRows[flag] : -1;
+  // Keep the team sentinel clear of the last national row after raster interpolation.
+  const teamRow = Object.keys(flagRows).length + 0.5;
   for (let i = 0; i < n; i += 1) {
-    put(shirt, i, pickWeighted(palette, random()).colour);
-    put(other, i, (random() < 0.5 ? P.trousers : P.hair)[Math.floor(random() * P.trousers.length) % P.trousers.length]);
+    const supporter = pickWeighted(palette, random());
+    put(shirt, i, supporter.colour);
+    put(other, i, P.trousers[Math.floor(random() * P.trousers.length)]);
+    put(hair, i, P.hair[Math.floor(random() * P.hair.length)]);
     put(skin, i, P.skin[Math.floor(random() * P.skin.length)]);
     misc[i * 2] = layout.stand[i];
-    misc[i * 2 + 1] = flagRow >= 0 && random() < flagShare ? flagRow : -1;
+    const teamFlag = supporter.team && (flagRow < 0 || random() < P.teamFlagShare);
+    const carriesFlag = random() < (flagRow < 0 ? P.flagShare : flagShare);
+    misc[i * 2 + 1] = carriesFlag ? (teamFlag ? teamRow : flagRow) : -1;
   }
-  return { shirt, other, skin, misc };
+  return { shirt, other, hair, skin, misc };
 };
 
-const VERTEX_HEAD = /* glsl */ `
-attribute vec3 aOffset;
-attribute float aYaw;
-attribute vec4 aRand;
-attribute vec3 aShirt;
-attribute vec3 aOther;
-attribute vec3 aSkin;
-attribute vec2 aMisc;
-uniform float uTime;
-uniform sampler2D uExcite;
-uniform float uStands;
-uniform float uLeave;
-uniform float uFar;
-uniform vec3 uCam;
-uniform vec4 uMotion;
-uniform vec2 uSway;
+const VERTEX_HEAD = CROWD_VERTEX + /* glsl */ `
+attribute vec3 aHair;
 uniform float uCells;
 varying vec2 vCellUv;
 varying vec3 vShirt;
 varying vec3 vOther;
 varying vec3 vSkin;
-varying float vFlag;
-varying float vPhase;
+varying vec3 vHair;
 `;
 
 const FRAGMENT_HEAD = /* glsl */ `
 uniform sampler2D uAtlas;
-uniform sampler2D uFlags;
-uniform float uFlagRows;
-uniform float uTime;
-uniform float uFlagHz;
+
 varying vec2 vCellUv;
 varying vec3 vShirt;
 varying vec3 vOther;
 varying vec3 vSkin;
-varying float vFlag;
-varying float vPhase;
+varying vec3 vHair;
 `;
 
 // uMotion: sway metres, bounce metres, bounce Hz, unused; uSway: the sway frequency range (Hz).
@@ -114,34 +105,23 @@ float cell = 0.0;
 if (aMisc.y >= 0.0) cell = standing ? 6.0 : 5.0;
 else if (standing) cell = armsUp ? (aRand.x > 0.5 ? 3.0 : 4.0) : 2.0;
 else cell = excite > aRand.y * 0.55 ? 1.0 : (aRand.w > 0.82 ? 7.0 : 0.0);
-float hide = max(step(aRand.w, uLeave), step(uFar, distance(uCam, aOffset)));
-vec3 transformed = vec3(position) * (1.0 - hide);
-float hz = mix(uSway.x, uSway.y, fract(aRand.x * 7.13));
-transformed.x += sin(uTime * hz * 6.2831853 + aRand.x * 40.0) * uMotion.x * (transformed.y / 1.5);
-if (armsUp) transformed.y += uMotion.y * max(0.0, sin(uTime * uMotion.z * 6.2831853 + aRand.x * 31.0)) * (1.0 - hide);
-transformed = vec3(cy * transformed.x + sy * transformed.z, transformed.y, -sy * transformed.x + cy * transformed.z) + aOffset;
-vCellUv = vec2((uv.x + cell) / uCells, uv.y);
+float dist = distance(uCam, aOffset);
+bool hidden = aRand.w <= uLeave || dist >= uFar || detailedSeat();
+vec3 transformed = hidden ? aOffset : seatPoint(position, standing && armsUp, false);
+float variant = floor(fract(aRand.x * 9.3) * ${VARIANTS}.0);
+vCellUv = vec2((uv.x + cell) / uCells, (uv.y + variant) / ${VARIANTS}.0);
 vShirt = aShirt;
 vOther = aOther;
 vSkin = aSkin;
-vFlag = aMisc.y;
-vPhase = aRand.x;
+vHair = aHair;
 `;
 
 const FRAGMENT_COLOUR = /* glsl */ `
 vec4 figure = texture2D(uAtlas, vCellUv);
 if (figure.a < 0.5) discard;
-vec3 dress;
-if (figure.b > 0.5 && vFlag >= 0.0) {
-  float u = clamp(figure.r + sin(uTime * uFlagHz * 6.2831853 + figure.r * 4.0 + vPhase * 20.0) * 0.04, 0.0, 0.999);
-  dress = texture2D(uFlags, vec2(u, (vFlag + clamp(figure.g, 0.0, 0.999)) / uFlagRows)).rgb;
-} else {
-  float rest = clamp(1.0 - figure.r - figure.g, 0.0, 1.0);
-  dress = vShirt * figure.r + vSkin * figure.g + vOther * rest;
-  // A little shade low on the body and under the chin.
-  dress *= 0.82 + 0.18 * vCellUv.y;
-}
-diffuseColor.rgb *= dress;
+float rest = clamp(1.0 - figure.r - figure.g - figure.b, 0.0, 1.0);
+vec3 dress = vShirt * figure.r + vSkin * figure.g + vHair * figure.b + vOther * rest;
+diffuseColor.rgb *= dress * (0.72 + 0.28 * fract(vCellUv.y * ${VARIANTS}.0));
 `;
 
 /** The figures' material: Lambert, lit and fogged like the scene, with the crowd's own vertex and colour code. */
@@ -152,6 +132,8 @@ export const createFigureMaterial = ({ atlas, flags, excite, standCount }, data 
     uExcite: { value: excite },
     uStands: { value: Math.max(1, standCount) },
     uLeave: { value: 0 },
+    uPeople: { value: 0 },
+    uDetailOrigin: { value: new THREE.Vector3() },
     uFar: { value: data.lod.figuresM },
     uCam: { value: new THREE.Vector3() },
     uMotion: { value: new THREE.Vector4(A.swayM, A.bounceM, A.bounceHz, 0) },
@@ -161,6 +143,7 @@ export const createFigureMaterial = ({ atlas, flags, excite, standCount }, data 
     uFlags: { value: flags.texture },
     uFlagRows: { value: flags.count },
     uFlagHz: { value: A.flagWaveHz },
+    uCardTilt: { value: THREE.MathUtils.degToRad(data.figure.tiltDeg) },
   };
   const material = new THREE.MeshLambertMaterial({ color: "#ffffff", side: THREE.DoubleSide });
   material.onBeforeCompile = (shader) => {
@@ -168,7 +151,7 @@ export const createFigureMaterial = ({ atlas, flags, excite, standCount }, data 
     shader.vertexShader = VERTEX_HEAD + shader.vertexShader.replace("#include <beginnormal_vertex>", VERTEX_BODY).replace("#include <begin_vertex>", VERTEX_TRANSFORM);
     shader.fragmentShader = FRAGMENT_HEAD + shader.fragmentShader.replace("#include <map_fragment>", FRAGMENT_COLOUR);
   };
-  material.customProgramCacheKey = () => "overcut-crowd-figures-v1";
+  material.customProgramCacheKey = () => "overcut-crowd-figures-v2";
   material.userData.uniforms = uniforms;
   return material;
 };
@@ -181,7 +164,7 @@ const fallbackAtlas = () => {
 };
 
 /** The far strip's texture: rows of people in the palette's colours on the stand's grey, as full as `fill`. */
-const stripTexture = (palette, fill, seed) => {
+const stripTexture = (palette, fill, seed, data) => {
   if (typeof document === "undefined") return null;
   const canvas = document.createElement("canvas");
   canvas.width = 256;
@@ -196,10 +179,18 @@ const stripTexture = (palette, fill, seed) => {
     g.fillRect(0, row * 8 + 7, 256, 1);
     for (let x = 0; x < 256; x += 4) {
       if (random() > fill) continue;
-      g.fillStyle = pickWeighted(palette, random()).colour;
-      g.fillRect(x + random(), row * 8 + 2, 3, 4);
-      g.fillStyle = "#d9b08c";
-      g.fillRect(x + 1, row * 8, 2, 2);
+      const top = row * 8 + random();
+      const left = x + random();
+      const shirt = pickWeighted(palette, random()).colour;
+      const { hair, skin } = data.palette;
+      g.fillStyle = shirt;
+      g.fillRect(left, top + 2, 3, 4);
+      g.fillStyle = skin[Math.floor(random() * skin.length)];
+      g.fillRect(left + 0.5, top, 2, 2);
+      g.fillStyle = random() < 0.5 ? shirt : hair[Math.floor(random() * hair.length)];
+      g.fillRect(left + 0.5, top, 2, 1);
+      g.fillStyle = "rgba(0,0,0,0.42)";
+      g.fillRect(left, top + 5, 3, 2);
     }
   }
   const texture = new THREE.CanvasTexture(canvas);
@@ -222,8 +213,9 @@ export const stripGeometry = (stands, data = CROWD) => {
       const step = Math.hypot(b.f.x - a.f.x, b.f.z - a.f.z);
       const da = Math.hypot(a.b.x - a.f.x, a.b.z - a.f.z) / (data.seating.rowPitchM * 8);
       const db = Math.hypot(b.b.x - b.f.x, b.b.z - b.f.z) / (data.seating.rowPitchM * 8);
-      const u0 = along / 16;
-      const u1 = (along + step) / 16;
+      const stripLength = data.seating.seatPitchM * 64;
+      const u0 = along / stripLength;
+      const u1 = (along + step) / stripLength;
       const q = [
         [a.f, u0, 0], [b.f, u1, 0], [b.b, u1, db],
         [a.f, u0, 0], [b.b, u1, db], [a.b, u0, da],
@@ -260,10 +252,90 @@ const createStripMaterial = (map, uniforms, data = CROWD) => {
 };
 
 /**
+ * Keep the articulated LOD to a single bounded draw, even when a deep stand
+ * has thousands of seats in one chunk. An eighth-metre histogram finds a
+ * common cut for the body, card and flag shaders without sorting or allocating.
+ * The body buffers change only when the camera moves another half metre.
+ */
+const closeAudience = ({ instances, uniforms, chunks, makeBatch, capacity, detail }) => {
+  const [offsets] = instances.aOffset;
+  const [random] = instances.aRand;
+  const seats = new Uint32Array(offsets.length / 3);
+  const distances = new Uint32Array(seats.length);
+  const histogram = new Uint32Array(Math.ceil(detail * 8));
+  const attributes = {};
+  const streams = Object.entries(instances).map(([name, [source, size]]) => {
+    const target = new source.constructor(capacity * size);
+    const attribute = new THREE.InstancedBufferAttribute(target, size, source instanceof Uint8Array);
+    attribute.setUsage(THREE.DynamicDrawUsage);
+    attributes[name] = attribute;
+    return { source, target, attribute, size };
+  });
+  const origin = uniforms.uDetailOrigin.value;
+  const sphere = new THREE.Sphere(origin, detail + FIGURE_CARD[1]);
+  const shape = spectatorShape();
+  const mesh = makeBatch(shape, spectatorMaterial(uniforms), "crowd-people", attributes, 0, sphere);
+  let initial = true;
+  return {
+    invalidate() {
+      initial = true;
+    },
+    update(camera) {
+      if (!initial && origin.distanceToSquared(camera) < 0.25) return;
+      initial = false;
+      origin.copy(camera);
+      histogram.fill(0);
+      let candidates = 0;
+      for (let k = 0; k < chunks.length; k++) {
+        const { cx, cy, cz, radius, start, count } = chunks[k];
+        if (Math.hypot(cx - camera.x, cy - camera.y, cz - camera.z) >= radius + detail) continue;
+        for (let i = start; i < start + count; i++) {
+          if (random[i * 4 + 3] < 0) continue;
+          const x = offsets[i * 3] - camera.x;
+          const y = offsets[i * 3 + 1] - camera.y;
+          const z = offsets[i * 3 + 2] - camera.z;
+          // Inverse of detailedSeat() in spectators.js. Stagger the seam by spectator.
+          const distance = Math.sqrt(x * x + y * y + z * z) / (0.78 + 0.22 * random[i * 4 + 3]);
+          if (distance >= detail) continue;
+          const bin = Math.floor(distance * 8);
+          seats[candidates] = i;
+          distances[candidates++] = bin;
+          histogram[bin]++;
+        }
+      }
+      let cut = 0;
+      let count = 0;
+      while (cut < histogram.length && count + histogram[cut] <= capacity) count += histogram[cut++];
+      uniforms.uPeople.value = Math.min(detail, cut / 8);
+      mesh.geometry.instanceCount = count;
+      mesh.visible = count > 0;
+      if (!count) return;
+      let selected = 0;
+      for (let i = 0; i < candidates; i++) {
+        if (distances[i] < cut) seats[selected++] = seats[i];
+      }
+      for (let k = 0; k < streams.length; k++) {
+        const { source, target, size, attribute } = streams[k];
+        for (let i = 0; i < count; i++) {
+          const start = seats[i] * size;
+          for (let j = 0; j < size; j++) target[i * size + j] = source[start + j];
+        }
+        attribute.needsUpdate = true;
+      }
+    },
+    dispose() {
+      mesh.geometry.dispose();
+      mesh.material.dispose();
+      shape.dispose();
+    },
+  };
+};
+
+/**
  * Builds the crowd for `stands` with a seat `layout` (crowdModel.seatLayout) and its `dress` (dressFigures):
  * { group, update({ camera, time, levels, leave }), stats, dispose }.
  */
-export const createCrowdMesh = ({ stands, layout, dress, palette, fill = 1, seed = "crowd" }, data = CROWD) => {
+export const createCrowdMesh = ({ stands, layout, dress, palette, quality = "medium", fill = 1, seed = "crowd" }, data = CROWD) => {
   const group = new THREE.Group();
   group.name = "crowd";
   const atlas = createFigureAtlas() || fallbackAtlas();
@@ -277,45 +349,105 @@ export const createCrowdMesh = ({ stands, layout, dress, palette, fill = 1, seed
   const material = createFigureMaterial({ atlas, flags, excite, standCount }, data);
   const uniforms = material.userData.uniforms;
   const card = figureCard(data);
-  const chunks = [];
-  layout.chunks.forEach(([start, count, , cx, cy, cz, radius]) => {
+  const flag = flagShape();
+  const flagMaterial = spectatorMaterial(uniforms, true);
+  const instances = {
+    aOffset: [layout.position, 3], aYaw: [layout.yaw, 1], aRand: [layout.random, 4],
+    aMisc: [dress.misc, 2], aShirt: [dress.shirt, 3], aOther: [dress.other, 3],
+    aSkin: [dress.skin, 3], aHair: [dress.hair, 3],
+  };
+  const makeBatch = (shape, material, name, attributes, count, sphere) => {
     const geometry = new THREE.InstancedBufferGeometry();
-    geometry.index = card.index;
-    geometry.setAttribute("position", card.getAttribute("position"));
-    geometry.setAttribute("normal", card.getAttribute("normal"));
-    geometry.setAttribute("uv", card.getAttribute("uv"));
-    const slice = (array, size) => array.subarray(start * size, (start + count) * size);
-    geometry.setAttribute("aOffset", new THREE.InstancedBufferAttribute(slice(layout.position, 3), 3));
-    geometry.setAttribute("aYaw", new THREE.InstancedBufferAttribute(slice(layout.yaw, 1), 1));
-    geometry.setAttribute("aRand", new THREE.InstancedBufferAttribute(slice(layout.random, 4), 4));
-    geometry.setAttribute("aShirt", new THREE.InstancedBufferAttribute(slice(dress.shirt, 3), 3, true));
-    geometry.setAttribute("aOther", new THREE.InstancedBufferAttribute(slice(dress.other, 3), 3, true));
-    geometry.setAttribute("aSkin", new THREE.InstancedBufferAttribute(slice(dress.skin, 3), 3, true));
-    geometry.setAttribute("aMisc", new THREE.InstancedBufferAttribute(slice(dress.misc, 2), 2));
+    geometry.index = shape.index;
+    Object.assign(geometry.attributes, shape.attributes, attributes);
     geometry.instanceCount = count;
-    geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx, cy, cz), radius + FIGURE_CARD[1]);
-    geometry.boundingBox = new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(cx, cy, cz), new THREE.Vector3(radius * 2, radius * 2, radius * 2));
+    geometry.boundingSphere = sphere;
     const mesh = new THREE.Mesh(geometry, material);
-    mesh.frustumCulled = true;
-    mesh.castShadow = false;
-    mesh.receiveShadow = false;
-    mesh.matrixAutoUpdate = false;
+    mesh.name = name;
     mesh.visible = false;
-    mesh.name = "crowd-chunk";
+    mesh.matrixAutoUpdate = false;
+    mesh.receiveShadow = shape !== card;
     group.add(mesh);
-    chunks.push({ mesh, cx, cy, cz, radius });
+    return mesh;
+  };
+  const chunks = [];
+  let flagCount = 0;
+  layout.chunks.forEach(([start, count, , cx, cy, cz, radius]) => {
+    const sphere = new THREE.Sphere(new THREE.Vector3(cx, cy, cz), radius + FIGURE_CARD[1]);
+    const attributes = {};
+    for (const [key, [array, size]] of Object.entries(instances)) {
+      const slice = array.subarray(start * size, (start + count) * size);
+      attributes[key] = new THREE.InstancedBufferAttribute(slice, size, array instanceof Uint8Array);
+    }
+    const mesh = makeBatch(card, material, "crowd-chunk", attributes, count, sphere);
+    // Compact the flag bearers once, so the GPU only transforms cloth that exists.
+    const bearers = [];
+    for (let i = start; i < start + count; i++) {
+      if (dress.misc[i * 2 + 1] >= 0) bearers.push(i);
+    }
+    let fabric = null;
+    if (bearers.length) {
+      const picked = {};
+      for (const key of ["aOffset", "aYaw", "aRand", "aMisc", "aShirt"]) {
+        const [array, size] = instances[key];
+        const values = new array.constructor(bearers.length * size);
+        bearers.forEach((seat, index) => {
+          for (let j = 0; j < size; j++) values[index * size + j] = array[seat * size + j];
+        });
+        picked[key] = new THREE.InstancedBufferAttribute(values, size, array instanceof Uint8Array);
+      }
+      fabric = makeBatch(flag, flagMaterial, "crowd-flags", picked, bearers.length, sphere);
+      flagCount += bearers.length;
+    }
+    chunks.push({ mesh, fabric, bearers, cx, cy, cz, radius, start, count });
   });
-  const stripMap = stripTexture(palette || [{ colour: "#c0c0c0", weight: 1 }], fill, seed);
+  const detail = data.lod.peopleM[quality] ?? data.lod.peopleM.medium;
+  const capacity = Math.min(layout.count, data.lod.maxPeople[quality] ?? data.lod.maxPeople.medium);
+  const bodies = capacity && detail ? closeAudience({ instances, uniforms, chunks, makeBatch, capacity, detail }) : null;
+  const stripMap = stripTexture(palette || [{ colour: "#c0c0c0", weight: 1 }], fill, seed, data);
   const strip = new THREE.Mesh(stripGeometry(stands, data), createStripMaterial(stripMap, uniforms, data));
   strip.name = "crowd-strip";
   strip.matrixAutoUpdate = false;
   group.add(strip);
   const near = data.lod.figuresM;
-  const stats = { chunks: chunks.length, figures: layout.count, visibleChunks: 0, visibleFigures: 0 };
+  const stats = { flags: flagCount, chunks: chunks.length, figures: layout.count, visibleChunks: 0, visibleFigures: 0 };
 
   return {
     group,
     stats,
+    seatProbe(grid, report) {
+      return seatSupport(layout, grid, data.lod.supportToleranceM, deltas => {
+        let removed = 0;
+        let removedFlags = 0;
+        for (let i = 0; i < deltas.length; i++) {
+          if (Number.isFinite(deltas[i])) layout.position[i * 3 + 1] += deltas[i];
+          else {
+            // The leave test is common to the card, the body and its flag.
+            layout.random[i * 4 + 3] = -1;
+            removed++;
+            if (dress.misc[i * 2 + 1] >= 0) removedFlags++;
+          }
+        }
+        for (const chunk of chunks) {
+          const { mesh, fabric, bearers, start, count } = chunk;
+          chunk.supported = 0;
+          for (let i = start; i < start + count; i++) {
+            if (Number.isFinite(deltas[i])) chunk.supported++;
+          }
+          const cards = mesh.geometry.attributes;
+          cards.aOffset.needsUpdate = cards.aRand.needsUpdate = true;
+          if (!fabric) continue;
+          const flags = fabric.geometry.attributes;
+          bearers.forEach((seat, i) => {
+            flags.aOffset.setY(i, layout.position[seat * 3 + 1]);
+            flags.aRand.setW(i, layout.random[seat * 4 + 3]);
+          });
+          flags.aOffset.needsUpdate = flags.aRand.needsUpdate = true;
+        }
+        bodies?.invalidate();
+        report(removed, removedFlags);
+      });
+    },
     /**
      * One frame: the camera (world position), the animation time in seconds (it stops with the race clock), each
      * stand's excitement (`levels`, 0-1, one per stand) and the share gone after the flag (`leave`).
@@ -325,6 +457,7 @@ export const createCrowdMesh = ({ stands, layout, dress, palette, fill = 1, seed
       if (cam) uniforms.uCam.value.set(cam.x, cam.y, cam.z);
       uniforms.uTime.value = time;
       uniforms.uLeave.value = leave;
+      if (bodies) bodies.update(uniforms.uCam.value);
       if (levels) {
         for (let i = 0; i < standCount; i += 1) exciteData[i] = levels[i] ?? 0;
         excite.needsUpdate = true;
@@ -336,16 +469,23 @@ export const createCrowdMesh = ({ stands, layout, dress, palette, fill = 1, seed
         const d = cam ? Math.hypot(chunk.cx - cam.x, chunk.cy - cam.y, chunk.cz - cam.z) - chunk.radius : 0;
         const visible = d < near;
         chunk.mesh.visible = visible;
+        if (chunk.fabric) chunk.fabric.visible = visible;
         if (visible) {
           shown += 1;
-          figures += chunk.mesh.geometry.instanceCount;
+          figures += chunk.supported ?? chunk.count;
         }
       }
       stats.visibleChunks = shown;
       stats.visibleFigures = figures;
     },
     dispose() {
-      chunks.forEach(({ mesh }) => mesh.geometry.dispose());
+      chunks.forEach(({ mesh, fabric }) => {
+        mesh.geometry.dispose();
+        fabric?.geometry.dispose();
+      });
+      flag.dispose();
+      flagMaterial.dispose();
+      bodies?.dispose();
       card.dispose();
       material.dispose();
       atlas.dispose();

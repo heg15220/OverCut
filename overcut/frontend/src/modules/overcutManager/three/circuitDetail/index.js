@@ -1,0 +1,109 @@
+/**
+ * RF-3D-01/03/04, RF-SIM-11, RNF-02/03/04/07, SRS §7.2.
+ * Each view owns its material hooks. GLTFLoader keeps the source meshes and
+ * KTX2 images for the next preview or race. Never bake over a licensed atlas.
+ */
+import * as THREE from "three";
+import tuning from "../../data/balance/circuit-detail.json";
+import { enableWorldWet, worldMaskFor } from "../rain/worldWet";
+import { applyRoadDetail, roadKind } from "./road";
+import { applyNatureDetail, natureKind } from "./nature";
+import { applyStructureDetail, structureKinds } from "./structures";
+
+function cloneSurface(source, lit) {
+  if (!lit || !source.isMeshBasicMaterial) return source.clone();
+  // Fuji was exported unlit. Its cutouts and vertex colours must survive
+  // conversion before the road can receive shadows or reflect the sky.
+  const material = new THREE.MeshStandardMaterial();
+  THREE.Material.prototype.copy.call(material, source);
+  material.color.copy(source.color);
+  material.map = source.map;
+  material.alphaMap = source.alphaMap;
+  material.name = source.name;
+  return material;
+}
+
+// The Austin grass primitive also contains 31 closed boxes used as grid
+// and marshal markers. They form one contiguous block of 12 faces each.
+// Only drop those indices on the measured topology, never on a re-export.
+function cleanGrid(node) {
+  const geometry = node.geometry;
+  const indices = geometry.index?.array;
+  if (node.material.name !== "cota_pits_33" || indices?.length !== 41871) return null;
+  const hash = indices.reduce((h, i) => Math.imul(h ^ i, 16777619), 2166136261) >>> 0;
+  if (hash !== 2913809134) return null;
+  const clean = geometry.clone();
+  const first = 4937 * 3;
+  const after = first + 31 * 12 * 3;
+  clean.index.array.copyWithin(first, after);
+  clean.setIndex(new THREE.BufferAttribute(clean.index.array.slice(0, indices.length - after + first), 1));
+  node.geometry = clean;
+  return clean;
+}
+
+export function detailCircuit(scene, { id, renderer, quality, circuit = null }) {
+  const structures = structureKinds(id);
+  const repaired = [];
+  const copies = new Map();
+  const maps = new Map();
+  const anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), tuning.anisotropy[quality]);
+  const context = { id, quality, time: { value: 0 }, wetness: { value: 0 } };
+  const batches = [];
+  function copy(source) {
+    if (copies.has(source)) return copies.get(source);
+    const structure = structures.get(source.name);
+    const nature = natureKind(source.name, id);
+    const road = roadKind(source.name, id);
+    const material = cloneSurface(source, structure || road || nature);
+    copies.set(source, material);
+    if (material.isMeshStandardMaterial) {
+      batches.push({ material, structure, nature, road });
+      // Cloning a sampler retains the compressed mip chain and texture
+      // transform. A low-cost preview must not downgrade a running race.
+      const map = material.map;
+      if (map && map.anisotropy < anisotropy && (structure || road || nature)) {
+        if (!maps.has(map)) {
+          const sampler = map.clone();
+          sampler.anisotropy = anisotropy;
+          sampler.needsUpdate = true;
+          maps.set(map, sampler);
+        }
+        material.map = maps.get(map);
+      }
+    }
+    return material;
+  }
+  scene.traverse(node => {
+    if (!node.isMesh) return;
+    if (id === "austin-1") {
+      const geometry = cleanGrid(node);
+      if (geometry) repaired.push(geometry);
+    }
+    node.material = Array.isArray(node.material) ? node.material.map(copy) : copy(node.material);
+  });
+  // Install the common film first. Its mask also locates the two tyre
+  // paths on a dry track. Open water has a separate dielectric surface.
+  const wet = circuit && enableWorldWet(
+    batches.filter(batch => batch.nature !== "water").map(batch => batch.material),
+    worldMaskFor(circuit)
+  );
+  for (const { material, structure, nature, road } of batches) {
+    if (structure) applyStructureDetail(material, structure, context);
+    if (road) applyRoadDetail(material, road, context);
+    if (nature) applyNatureDetail(material, nature, context);
+  }
+  return {
+    update(seconds, wetness, look) {
+      context.time.value = seconds;
+      context.wetness.value = wetness;
+      wet?.update(look);
+    },
+    dispose() {
+      wet?.dispose();
+      repaired.forEach(geometry => geometry.dispose());
+      copies.forEach(material => material.dispose());
+      maps.forEach(sampler => sampler.dispose());
+      context.finishMap?.dispose();
+    },
+  };
+}

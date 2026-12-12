@@ -51,7 +51,7 @@ const EMPTY = -1e9;
  * would otherwise cover the whole map). The work yields to the browser every
  * `chunk` triangles so the race keeps running while it is built.
  */
-export const buildHeightField = async (scene, points, { cell = 2, margin = 320, ceiling = 150, maxCells = 3.5e6, chunk = 120000, ySampleM = 0.5, underSlackM = 0.6, yieldTo = () => new Promise((resolve) => setTimeout(resolve, 0)) } = {}) => {
+export const buildHeightField = async (scene, points, { seatProbe = null, cell = 2, margin = 320, ceiling = 150, maxCells = 3.5e6, chunk = 120000, ySampleM = 0.5, underSlackM = 0.6, yieldTo = () => new Promise((resolve) => setTimeout(resolve, 0)) } = {}) => {
   if (!points?.length) return null;
   let minX = Infinity;
   let maxX = -Infinity;
@@ -122,10 +122,14 @@ export const buildHeightField = async (scene, points, { cell = 2, margin = 320, 
     return world;
   });
   let done = 0;
+  let support = seatProbe?.({ minX, minZ, size, nx, nz });
   const rasterize = async () => {
     for (let m = 0; m < meshes.length; m += 1) {
       const mesh = meshes[m];
       const world = worlds[m];
+      // Some foliage includes horizontal alpha cards across a gap in a stand.
+      const surface = mesh.material?.userData?.ocNature;
+      const seats = surface === "foliage" || surface === "water" ? null : support;
       const count = mesh.geometry.attributes.position.count;
       const index = mesh.geometry.index;
       const triangles = Math.floor(index ? index.count / 3 : count / 3);
@@ -178,6 +182,10 @@ export const buildHeightField = async (scene, points, { cell = 2, margin = 320, 
             }
           }
         }
+        // The seating samples also need small faces entirely inside one cell.
+        if (seats && area > 1e-9 && Math.abs(nyv) >= area * 0.5) {
+          seats.triangle(i0, i1, j0, j1, ax, ay, az, ux, uy, uz, wx, wy, wz, -nyv);
+        }
         if (i1 === i0 && j1 === j0) continue;
         const det = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
         if (Math.abs(det) < 1e-9) continue;
@@ -197,6 +205,8 @@ export const buildHeightField = async (scene, points, { cell = 2, margin = 320, 
   };
   sample = pass1;
   await rasterize();
+  support?.finish();
+  support = null;
   sample = pass2;
   await rasterize();
   return heightFieldFrom({ top, low, under, nx, nz, minX, minZ, size });

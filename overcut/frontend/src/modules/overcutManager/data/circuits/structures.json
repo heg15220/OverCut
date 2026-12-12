@@ -1,0 +1,278 @@
+{
+  "$comment": "RF-3D-01/03/04, ?7.2. Materiales del GLB procesado seg?n el atlas de cada trazado. Los nombres se reutilizan entre superficies de distintos circuitos. Yeda usa una paleta ?nica.",
+  "austin-1": {
+    "sign": ["cota_pits_4", "cota_pits_13", "cota_pits_16", "cota_pits_19", "cota_pits_52", "cota_pits_79", "cota_pits_81", "cota_pits_82", "cota_pits_94", "cota_pits_96"],
+    "wall": ["cota_pits_7", "cota_pits_48", "cota_pits_53", "cota_pits_73", "cota_pits_84"],
+    "metal": ["cota_pits_12", "cota_pits_14", "cota_pits_15", "cota_pits_45", "cota_pits_51", "cota_pits_55", "cota_pits_57", "cota_pits_58", "cota_pits_59", "cota_pits_60", "cota_pits_64", "cota_pits_74", "cota_pits_75", "cota_pits_76"],
+    "tyres": ["cota_pits_17", "cota_pits_18"],
+    "stand": ["cota_pits_63"],
+    "glass": ["cota_pits_37", "cota_pits_38", "cota_pits_43", "cota_pits_93"]
+  },
+  "bahrain-1": {
+    "sign": ["Material_41.001_41", "Material_41.001_42", "Material_41.001_43", "Material_41.001_46", "Material_41.001_47", "Material_41.001_56", "Material_41.001_73", "Material_41.001_81", "Material_41.001_82", "Material_41.001_89"],
+    "wall": ["Material_41.001_0", "Material_41.001_20", "Material_41.001_38", "Material_41.001_39", "Material_41.001_48", "Material_41.001_65"],
+    "metal": ["Material_41.001", "Material_41.001_5", "Material_41.001_14", "Material_41.001_18", "Material_41.001_29", "Material_41.001_30", "Material_41.001_31", "Material_41.001_32", "Material_41.001_34", "Material_41.001_54"],
+    "tyres": ["Material_41.001_19", "Material_41.001_75"],
+    "stand": ["Material_41.001_3", "Material_41.001_11", "Material_41.001_62"],
+    "glass": ["Bahrainv3001791Mtl_97", "Material_41.001_45"]
+  },
+  "bahrain-2": {
+    "sign": ["Material_41.001_41", "Material_41.001_42", "Material_41.001_43", "Material_41.001_46", "Material_41.001_47", "Material_41.001_56", "Material_41.001_73", "Material_41.001_81", "Material_41.001_82", "Material_41.001_89"],
+    "wall": ["Material_41.001_0", "Material_41.001_20", "Material_41.001_38", "Material_41.001_39", "Material_41.001_48", "Material_41.001_65"],
+    "metal": ["Material_41.001", "Material_41.001_5", "Material_41.001_14", "Material_41.001_18", "Material_41.001_29", "Material_41.001_30", "Material_41.001_31", "Material_41.001_32", "Material_41.001_34", "Material_41.001_54"],
+    "tyres": ["Material_41.001_19", "Material_41.001_75"],
+    "stand": ["Material_41.001_3", "Material_41.001_11", "Material_41.001_62"],
+    "glass": ["Bahrainv3001791Mtl_97", "Material_41.001_45"]
+  },
+  "catalunya-4": {
+    "sign": ["cat_grandstand_tribuna_a_060_17", "cat_grandstand_tribuna_a_060_25", "cat_grandstand_tribuna_a_060_26", "cat_grandstand_tribuna_a_060_34", "cat_grandstand_tribuna_a_060_35", "cat_grandstand_tribuna_a_060_60", "cat_grandstand_tribuna_a_060_61", "cat_grandstand_tribuna_a_060_75"],
+    "wall": ["cat_grandstand_tribuna_a_060_36", "cat_grandstand_tribuna_a_060_38", "cat_grandstand_tribuna_a_060_50", "cat_grandstand_tribuna_a_060_62", "cat_grandstand_tribuna_a_060_67", "cat_grandstand_tribuna_a_060_76"],
+    "metal": ["cat_grandstand_tribuna_a_060_37", "cat_grandstand_tribuna_a_060_53", "cat_grandstand_tribuna_a_060_56", "cat_grandstand_tribuna_a_060_68", "cat_grandstand_tribuna_a_060_71"],
+    "stand": ["cat_grandstand_tribuna_a_060_54"]
+  },
+  "catalunya-6": {
+    "sign": ["MOTOROLA_39", "MOTOROLA_40", "MOTOROLA_57", "MOTOROLA_58", "MOTOROLA_59", "MOTOROLA_60", "MOTOROLA_61"],
+    "wall": ["MOTOROLA_19", "MOTOROLA_35"],
+    "metal": ["MOTOROLA_18", "MOTOROLA_33", "MOTOROLA_36", "MOTOROLA_68", "MOTOROLA_73"],
+    "tyres": ["MOTOROLA_7"],
+    "glass": ["MOTOROLA_29"]
+  },
+  "fuji-2": {
+    "sign": ["Fuji_Mat_2.021_18", "Fuji_Mat_2.021_12"],
+    "wall": ["Fuji_Mat_2.021_26", "Fuji_Mat_2.021_21", "Fuji_Mat_2.021_3"],
+    "metal": ["Fuji_Mat_2.021_5", "Fuji_Mat_2.021"],
+    "glass": ["Fuji_Mat_2.021_17", "Fuji_Mat_2.021_25"]
+  },
+  "hockenheimring-2": {
+    "sign": ["Hockenheimring1988231Mtl.003_63", "Hockenheimring1988231Mtl.003_64", "Hockenheimring1988231Mtl.003_66", "Hockenheimring1988231Mtl.003_67", "Hockenheimring1988231Mtl.003_68", "Hockenheimring1988231Mtl.003_69", "Hockenheimring1988231Mtl.003_70", "Hockenheimring1988231Mtl.003_84", "Hockenheimring1988231Mtl.003_85", "Hockenheimring1988231Mtl.003_86", "Hockenheimring1988231Mtl.003_87", "Hockenheimring1988231Mtl.003_95"],
+    "wall": ["Hockenheimring1988231Mtl.003_55", "Hockenheimring1988231Mtl.003_62", "Hockenheimring1988231Mtl.003_97"],
+    "metal": ["Hockenheimring1988231Mtl.003_12", "Hockenheimring1988231Mtl.003_28", "Hockenheimring1988231Mtl.003_65", "Hockenheimring1988231Mtl.003_78", "Hockenheimring1988231Mtl.003_79", "Hockenheimring1988231Mtl.003_88", "Hockenheimring1988231Mtl.003_94"],
+    "tyres": ["Hockenheimring1988231Mtl.003_30", "Hockenheimring1988231Mtl.003_56", "Hockenheimring1988231Mtl.003_57", "Hockenheimring1988231Mtl.003_58", "Hockenheimring1988231Mtl.003_60", "Hockenheimring1988231Mtl.003_89"],
+    "stand": ["Hockenheimring1988231Mtl.003_1", "Hockenheimring1988231Mtl.003_2", "Hockenheimring1988231Mtl.003_3", "Hockenheimring1988231Mtl.003_8", "Hockenheimring1988231Mtl.003_13", "Hockenheimring1988231Mtl.003_15", "Hockenheimring1988231Mtl.003_50", "Hockenheimring1988231Mtl.003_51", "Hockenheimring1988231Mtl.003_52", "Hockenheimring1988231Mtl.003_53", "Hockenheimring1988231Mtl.003_54"],
+    "glass": ["Hockenheimring1988231Mtl.003_71", "Hockenheimring1988231Mtl.003_75"]
+  },
+  "hockenheimring-4": {
+    "sign": ["team3_32", "team3_33", "team3_34", "team3_35", "team3_54", "team3_55"],
+    "wall": ["team3_16", "team3_28", "team3_29", "team3_68"],
+    "metal": ["team3_21", "team3_24", "team3_25", "team3_26", "team3_27", "team3_47", "team3_52"],
+    "tyres": ["team3_30", "team3_31"],
+    "stand": ["team3_41", "team3_42"]
+  },
+  "hungaroring-3": {
+    "sign": ["drs_floor_a_01.001_31", "drs_floor_a_01.001_33", "drs_floor_a_01.001_34", "drs_floor_a_01.001_35", "drs_floor_a_01.001_37", "drs_floor_a_01.001_38", "drs_floor_a_01.001_57", "drs_floor_a_01.001_61", "drs_floor_a_01.001_88", "drs_floor_a_01.001_89"],
+    "wall": ["drs_floor_a_01.001_6", "drs_floor_a_01.001_24", "drs_floor_a_01.001_27", "drs_floor_a_01.001_30", "drs_floor_a_01.001_36", "drs_floor_a_01.001_50", "drs_floor_a_01.001_51", "drs_floor_a_01.001_59", "drs_floor_a_01.001_64", "drs_floor_a_01.001_69"],
+    "metal": ["drs_floor_a_01.001_7", "drs_floor_a_01.001_8", "drs_floor_a_01.001_9", "drs_floor_a_01.001_21", "drs_floor_a_01.001_44", "drs_floor_a_01.001_58", "drs_floor_a_01.001_80", "drs_floor_a_01.001_81", "drs_floor_a_01.001_82", "drs_floor_a_01.001_85", "drs_floor_a_01.001_86", "drs_floor_a_01.001_91", "drs_floor_a_01.001_95", "drs_floor_a_01.001_96"],
+    "tyres": ["drs_floor_a_01.001_20", "drs_floor_a_01.001_25", "drs_floor_a_01.001_26"],
+    "stand": ["drs_floor_a_01.001_83", "drs_floor_a_01.001_84"],
+    "glass": ["drs_floor_a_01.001_29", "drs_floor_a_01.001_32"]
+  },
+  "imola-3": {
+    "sign": ["glob_logos.001", "track_bridges.001", "billboard1.001", "tower_spons.001", "bridges_sponsor.001", "StartBridgeBackDisplay.001", "podium.001", "garage_spons.001", "Pannello_Skin_00.001", "pitsign.001"],
+    "wall": ["tower_wall.001"],
+    "metal": ["grilles.001", "railing.001", "scaffold.001", "box_fence.001", "grail.002", "numbers.001"],
+    "stand": ["seats.001"],
+    "glass": ["digiflag.001"]
+  },
+  "indianapolis-2": {
+    "sign": ["standard_20.004_17", "standard_20.004_20"],
+    "wall": ["standard_20.004_21", "standard_20.004_45", "standard_20.004_48", "standard_20.004_57", "standard_20.004_59"],
+    "metal": ["standard_20.004_44", "standard_20.004_53", "standard_20.004_54", "standard_20.004_65", "standard_20.004_88", "standard_20.004_89"],
+    "tyres": ["standard_20.004_38", "standard_20.004_39"],
+    "stand": ["standard_20.004_60"],
+    "glass": ["standard_20.004_41", "standard_20.004_64", "standard_20.004_68", "standard_20.004_70", "standard_20.004_72", "standard_20.004_84"]
+  },
+  "interlagos-2": {
+    "wall": ["rmbla.004_25", "rmbla.004_53", "rmbla.004_63", "rmbla.004_92"],
+    "metal": ["rmbla.004_39", "rmbla.004_49", "rmbla.004_60", "rmbla.004_65"],
+    "tyres": ["rmbla.004_87"],
+    "stand": ["rmbla.004_79"],
+    "glass": ["rmbla.004_72", "rmbla.004_76"]
+  },
+  "istanbul-1": {
+    "sign": ["fence_green_small_c_017_3", "fence_green_small_c_017_9", "fence_green_small_c_017_22", "fence_green_small_c_017_25", "fence_green_small_c_017_27", "fence_green_small_c_017_28", "fence_green_small_c_017_31", "fence_green_small_c_017_37", "fence_green_small_c_017_38", "fence_green_small_c_017_39"],
+    "wall": ["fence_green_small_c_017_14", "fence_green_small_c_017_33", "fence_green_small_c_017_36", "fence_green_small_c_017_41", "fence_green_small_c_017_49", "fence_green_small_c_017_61"],
+    "metal": ["fence_green_small_c_017_20", "fence_green_small_c_017_32", "fence_green_small_c_017_34", "fence_green_small_c_017_46", "fence_green_small_c_017_55"],
+    "stand": ["fence_green_small_c_017_52", "fence_green_small_c_017_54"]
+  },
+  "jeddah-1": {
+    "mixed": ["PaletteMaterial001"]
+  },
+  "jerez-2": {
+    "wall": ["Barriere_Baked", "Jerez_Corridoio_Baked"],
+    "metal": ["Container_Baked", "Grid_Baked", "Bridge_Baked"],
+    "tyres": ["Pneumatici_Baked"],
+    "stand": ["Gradinata_Baked"]
+  },
+  "magny-cours-3": {
+    "sign": ["TYREWALLD1.004_44", "TYREWALLD1.004_73", "TYREWALLD1.004_79", "TYREWALLD1.004_91", "TYREWALLD1.004_92"],
+    "wall": ["TYREWALLD1.004_17", "TYREWALLD1.004_18", "TYREWALLD1.004_22", "TYREWALLD1.004_76"],
+    "metal": ["TYREWALLD1.004_7", "TYREWALLD1.004_42", "TYREWALLD1.004_78"],
+    "tyres": ["TYREWALLD1.004_33", "TYREWALLD1.004_35", "TYREWALLD1.004_46", "TYREWALLD1.004_71", "TYREWALLD1.004_74"],
+    "stand": ["TYREWALLD1.004_84", "TYREWALLD1.004_97"],
+    "glass": ["TYREWALLD1.004_48", "TYREWALLD1.004_95", "TYREWALLD1.004_96"]
+  },
+  "marina-bay-1": {
+    "sign": ["sin_distant_building_k_14", "sin_distant_building_k_40", "sin_distant_building_k_41", "sin_distant_building_k_42", "sin_distant_building_k_43", "sin_distant_building_k_44", "sin_distant_building_k_56", "sin_distant_building_k_57", "sin_distant_building_k_69"],
+    "wall": ["sin_distant_building_k_23", "sin_distant_building_k_39", "sin_distant_building_k_52", "sin_distant_building_k_83"],
+    "metal": ["sin_distant_building_k_25", "sin_distant_building_k_27", "sin_distant_building_k_28", "sin_distant_building_k_30", "sin_distant_building_k_55", "sin_distant_building_k_73"],
+    "stand": ["sin_distant_building_k_49", "sin_distant_building_k_53", "sin_distant_building_k_65"],
+    "glass": ["sin_distant_building_k_79"]
+  },
+  "melbourne-1": {
+    "sign": ["PAT_rolex.004_1", "PAT_rolex.004_2", "PAT_rolex.004_3", "PAT_rolex.004_4", "PAT_rolex.004_5", "PAT_rolex.004_8", "PAT_rolex.004_9", "PAT_rolex.004_16", "PAT_rolex.004_17", "PAT_rolex.004_18", "PAT_rolex.004_76", "PAT_rolex.004_77", "PAT_rolex.004_78", "PAT_rolex.004_83", "PAT_rolex.004_84", "PAT_rolex.004_92", "PAT_rolex.004_93", "PAT_rolex.004_96"],
+    "wall": ["PAT_rolex.004_36", "PAT_rolex.004_54", "PAT_rolex.004_64"],
+    "metal": ["PAT_rolex.004_41", "PAT_rolex.004_70", "PAT_rolex.004_72", "PAT_rolex.004_73", "PAT_rolex.004_90"],
+    "stand": ["PAT_rolex.004_95"],
+    "glass": ["PAT_rolex.004_26", "PAT_rolex.004_29", "PAT_rolex.004_53", "PAT_rolex.004_82"]
+  },
+  "monaco-6": {
+    "sign": ["mon_gantry_overhang_a_030_32", "mon_gantry_overhang_a_030_33", "mon_gantry_overhang_a_030_42", "mon_gantry_overhang_a_030_43", "mon_gantry_overhang_a_030_44", "mon_gantry_overhang_a_030_45", "mon_gantry_overhang_a_030_46", "mon_gantry_overhang_a_030_66"],
+    "wall": ["mon_gantry_overhang_a_030_5", "mon_gantry_overhang_a_030_34", "mon_gantry_overhang_a_030_51", "mon_gantry_overhang_a_030_53", "mon_gantry_overhang_a_030_58", "mon_gantry_overhang_a_030_61"],
+    "metal": ["mon_gantry_overhang_a_030_15", "mon_gantry_overhang_a_030_30", "mon_gantry_overhang_a_030_31", "mon_gantry_overhang_a_030_35", "mon_gantry_overhang_a_030_49", "mon_gantry_overhang_a_030_55"],
+    "tyres": ["mon_gantry_overhang_a_030_14"],
+    "glass": ["mon_gantry_overhang_a_030_18", "mon_gantry_overhang_a_030_29"]
+  },
+  "montreal-6": {
+    "wall": ["WallMat"],
+    "metal": ["GitterMat", "GuardrailMat", "ZinkMat"],
+    "tyres": ["TiresMat"],
+    "glass": ["Glass_Black"]
+  },
+  "monza-6": {
+    "sign": ["logoansa_24", "logoansa_28", "logoansa_29", "logoansa_30", "logoansa_31", "logoansa_32", "logoansa_33", "logoansa_34", "logoansa_40", "logoansa_53", "logoansa_55", "logoansa_57", "logoansa_58", "logoansa_60", "logoansa_62", "logoansa_63", "logoansa_64", "logoansa_65", "logoansa_66", "logoansa_70", "logoansa_71", "logoansa_73", "logoansa_74", "logoansa_75", "logoansa_76"],
+    "wall": ["logoansa_2", "logoansa_68", "logoansa_69", "logoansa_77", "logoansa_87"],
+    "metal": ["logoansa_41", "logoansa_45", "logoansa_46", "logoansa_47", "logoansa_88"],
+    "tyres": ["logoansa_14", "logoansa_15", "logoansa_16", "logoansa_17", "logoansa_96", "logoansa_97"],
+    "stand": ["logoansa_36", "logoansa_37", "logoansa_38", "logoansa_39"],
+    "glass": ["logoansa_43", "logoansa_44", "logoansa_56"]
+  },
+  "monza-7": {
+    "sign": ["adv_add.003"],
+    "wall": ["wall2.005", "walls.005"],
+    "metal": ["grille.005", "bridges.005", "metals.005", "antennas.005", "metals-alpha.005", "fences1.005", "fences2.005"],
+    "tyres": ["tyres.003"],
+    "stand": ["gstand-alpha.005", "gstand.005"],
+    "glass": ["glass_B.005"]
+  },
+  "nurburgring-3": {
+    "sign": ["GURDR.007_96"],
+    "wall": ["GURDR.007_5", "GURDR.007_11", "GURDR.007_16", "GURDR.007_19", "GURDR.007_29", "GURDR.007_30", "GURDR.007_32"],
+    "metal": ["GURDR.007_18", "GURDR.007_20", "GURDR.007_21", "GURDR.007_24", "GURDR.007_25", "GURDR.007_26", "GURDR.007_27", "GURDR.007_31", "GURDR.007_34", "GURDR.007_38", "GURDR.007_39", "GURDR.007_45", "GURDR.007_74"],
+    "tyres": ["GURDR.007_12", "GURDR.007_13", "GURDR.007_14", "GURDR.007_15", "GURDR.007_28"],
+    "stand": ["GURDR.007_76"]
+  },
+  "nurburgring-4": {
+    "sign": ["ESDA_logos.002", "ADVAN_T_LOGO.002", "BANNERS_EXT.002", "BANNERS_1.002", "BETA_OUTDOOR.002", "OUTD_TOYOTA.002", "panel_new.002", "adv.002"],
+    "wall": ["pitlane-multimap2_colliderwall.002", "jersey.002"],
+    "metal": ["ADVAN_T_ARM.002", "BAN_ARM.002", "armco.002", "fence.002", "Tall_Lights_A_LOD_Start_Line.002", "Tall_Lights_A_LOD0.013_Start_Line.002", "rail01_c.002", "structures.002"],
+    "tyres": ["tyres.002", "tyres_add.002", "tyres_add2.002"],
+    "stand": ["gstands.002", "gstands-alpha_blend.002", "people_stand.002", "gstands-alpha.002"],
+    "glass": ["window_nw.002"]
+  },
+  "sepang-1": {
+    "sign": ["building5_11", "building5_30", "building5_31", "building5_33", "building5_34", "building5_38", "building5_40", "building5_44", "building5_45", "building5_47", "building5_62", "building5_63", "building5_74"],
+    "wall": ["building5_2", "building5_41", "building5_56", "building5_65", "building5_70"],
+    "metal": ["building5_35", "building5_36", "building5_42", "building5_55"],
+    "stand": ["building5_54"]
+  },
+  "shanghai-1": {
+    "sign": ["advert_side_a", "advert_side_a_2", "advert_side_a_3", "advert_side_a_4", "advert_side_a_5", "advert_side_a_6", "advert_side_a_7", "advert_side_a_8", "advert_side_a_20", "advert_side_a_32", "advert_side_a_33", "advert_side_a_59", "advert_side_a_83", "advert_side_a_84", "advert_side_a_89", "advert_side_a_90", "advert_side_a_91"],
+    "wall": ["advert_side_a_17", "advert_side_a_18", "advert_side_a_23", "advert_side_a_31", "advert_side_a_37", "advert_side_a_45", "advert_side_a_60", "advert_side_a_93"],
+    "metal": ["advert_side_a_30", "advert_side_a_44", "advert_side_a_48", "advert_side_a_68", "advert_side_a_88", "advert_side_a_96"],
+    "tyres": ["advert_side_a_46", "advert_side_a_47"],
+    "stand": ["advert_side_a_97"],
+    "glass": ["advert_side_a_35", "advert_side_a_36", "advert_side_a_42", "advert_side_a_85"]
+  },
+  "silverstone-7": {
+    "sign": ["BUILDF_28", "BUILDF_29", "BUILDF_30", "BUILDF_31", "BUILDF_51", "BUILDF_83", "BUILDF_88", "BUILDF_90"],
+    "wall": ["BUILDF_23", "BUILDF_41", "BUILDF_46", "BUILDF_57"],
+    "metal": ["BUILDF_5", "BUILDF_6", "BUILDF_8", "BUILDF_14", "BUILDF_18", "BUILDF_27", "BUILDF_32", "BUILDF_35", "BUILDF_36", "BUILDF_89"],
+    "stand": ["BUILDF_20", "BUILDF_24", "BUILDF_43", "BUILDF_53", "BUILDF_54", "BUILDF_58", "BUILDF_59", "BUILDF_60", "BUILDF_61", "BUILDF_62", "BUILDF_82"],
+    "glass": ["BUILDF_40", "BUILDF_42"]
+  },
+  "silverstone-8": {
+    "sign": ["sil_grandstand_stowe_a_010_29", "sil_grandstand_stowe_a_010_31", "sil_grandstand_stowe_a_010_32", "sil_grandstand_stowe_a_010_33", "sil_grandstand_stowe_a_010_39"],
+    "wall": ["sil_grandstand_stowe_a_010_19", "sil_grandstand_stowe_a_010_25", "sil_grandstand_stowe_a_010_26", "sil_grandstand_stowe_a_010_51"],
+    "metal": ["sil_grandstand_stowe_a_010_13", "sil_grandstand_stowe_a_010_14", "sil_grandstand_stowe_a_010_15", "sil_grandstand_stowe_a_010_20", "sil_grandstand_stowe_a_010_21", "sil_grandstand_stowe_a_010_22", "sil_grandstand_stowe_a_010_27", "sil_grandstand_stowe_a_010_41", "sil_grandstand_stowe_a_010_42"],
+    "glass": ["sil_grandstand_stowe_a_010_43"]
+  },
+  "spa-francorchamps-2": {
+    "sign": ["ROAD1X_15", "ROAD1X_25", "ROAD1X_26", "ROAD1X_48", "ROAD1X_73", "ROAD1X_75", "ROAD1X_76", "ROAD1X_79", "ROAD1X_80", "ROAD1X_85", "ROAD1X_87"],
+    "wall": ["ROAD1X_6", "ROAD1X_18", "ROAD1X_24", "ROAD1X_37", "ROAD1X_38", "ROAD1X_57", "ROAD1X_66"],
+    "metal": ["ROAD1X_11", "ROAD1X_14", "ROAD1X_21", "ROAD1X_32", "ROAD1X_39", "ROAD1X_47", "ROAD1X_91", "ROAD1X_97"],
+    "tyres": ["ROAD1X_41", "ROAD1X_42", "ROAD1X_43", "ROAD1X_44", "ROAD1X_88", "ROAD1X_89", "ROAD1X_94", "ROAD1X_95"],
+    "stand": ["ROAD1X_35", "ROAD1X_49", "ROAD1X_51", "ROAD1X_52", "ROAD1X_53"],
+    "glass": ["ROAD1X_20"]
+  },
+  "spa-francorchamps-4": {
+    "sign": ["texts_new.005", "texts.005"],
+    "wall": ["walls.005", "jersey.005", "barriers.009", "Concrete.005"],
+    "metal": ["metals1.005", "box-door.005", "fence-special.005", "grilles.005", "box-door2.005", "grails.005", "fences.005", "fence2_at.005", "grille-alpha_test.005"],
+    "stand": ["seat1.005", "main-gstand.005"],
+    "glass": ["Glass.005", "Glass-blend.005", "glasswall.005"]
+  },
+  "spielberg-3": {
+    "sign": ["Acuredbullring1051Mtl.003_1", "Acuredbullring1051Mtl.003_38", "Acuredbullring1051Mtl.003_46", "Acuredbullring1051Mtl.003_47", "Acuredbullring1051Mtl.003_49", "Acuredbullring1051Mtl.003_57", "Acuredbullring1051Mtl.003_91"],
+    "wall": ["Acuredbullring1051Mtl.003_21", "Acuredbullring1051Mtl.003_44", "Acuredbullring1051Mtl.003_45", "Acuredbullring1051Mtl.003_52", "Acuredbullring1051Mtl.003_65"],
+    "metal": ["Acuredbullring1051Mtl.003_17", "Acuredbullring1051Mtl.003_22", "Acuredbullring1051Mtl.003_32", "Acuredbullring1051Mtl.003_33", "Acuredbullring1051Mtl.003_34", "Acuredbullring1051Mtl.003_72"],
+    "tyres": ["Acuredbullring1051Mtl.003_9", "Acuredbullring1051Mtl.003_41", "Acuredbullring1051Mtl.003_89"],
+    "glass": ["Acuredbullring1051Mtl.003_23", "Acuredbullring1051Mtl.003_35", "Acuredbullring1051Mtl.003_48", "Acuredbullring1051Mtl.003_60"]
+  },
+  "suzuka-1": {
+    "sign": ["282_13", "282_25", "282_26", "282_55", "282_88"],
+    "wall": ["282_1", "282_31", "282_38", "282_40", "282_74", "282_90", "282_91"],
+    "metal": ["282_8", "282_36", "282_46", "282_71", "282_72", "282_73", "282_76"],
+    "tyres": ["282_6"],
+    "stand": ["282_81"],
+    "glass": ["282_15", "282_16", "282_19", "282_20", "282_24"]
+  },
+  "suzuka-2": {
+    "sign": ["lg_pit_exit_light_a_20", "lg_pit_exit_light_a_28", "lg_pit_exit_light_a_58", "lg_pit_exit_light_a_59", "lg_pit_exit_light_a_60", "lg_pit_exit_light_a_61", "lg_pit_exit_light_a_62"],
+    "wall": ["lg_pit_exit_light_a_18", "lg_pit_exit_light_a_24", "lg_pit_exit_light_a_32", "lg_pit_exit_light_a_34", "lg_pit_exit_light_a_47", "lg_pit_exit_light_a_64", "lg_pit_exit_light_a_67", "lg_pit_exit_light_a_71"],
+    "metal": ["lg_pit_exit_light_a_25", "lg_pit_exit_light_a_26", "lg_pit_exit_light_a_27", "lg_pit_exit_light_a_30", "lg_pit_exit_light_a_31", "lg_pit_exit_light_a_35", "lg_pit_exit_light_a_46", "lg_pit_exit_light_a_57", "lg_pit_exit_light_a_66"],
+    "stand": ["lg_pit_exit_light_a_41"]
+  },
+  "valencia-1": {
+    "sign": ["portacabin_lrg_a_32", "portacabin_lrg_a_55", "portacabin_lrg_a_56", "portacabin_lrg_a_57", "portacabin_lrg_a_58", "portacabin_lrg_a_59", "portacabin_lrg_a_60"],
+    "wall": ["portacabin_lrg_a_3", "portacabin_lrg_a_4", "portacabin_lrg_a_7", "portacabin_lrg_a_10", "portacabin_lrg_a_22", "portacabin_lrg_a_24", "portacabin_lrg_a_54", "portacabin_lrg_a_66", "portacabin_lrg_a_70"],
+    "metal": ["portacabin_lrg_a_21", "portacabin_lrg_a_23", "portacabin_lrg_a_25", "portacabin_lrg_a_26", "portacabin_lrg_a_28", "portacabin_lrg_a_29", "portacabin_lrg_a_30", "portacabin_lrg_a_39", "portacabin_lrg_a_44", "portacabin_lrg_a_47", "portacabin_lrg_a_69"],
+    "stand": ["portacabin_lrg_a_46"],
+    "glass": ["portacabin_lrg_a_43"]
+  },
+  "yas-marina-1": {
+    "sign": ["monitorstation_cats_013_46", "monitorstation_cats_013_65", "monitorstation_cats_013_66", "monitorstation_cats_013_67", "monitorstation_cats_013_68", "monitorstation_cats_013_69", "monitorstation_cats_013_90"],
+    "wall": ["monitorstation_cats_013_32", "monitorstation_cats_013_34", "monitorstation_cats_013_44", "monitorstation_cats_013_70", "monitorstation_cats_013_74"],
+    "metal": ["monitorstation_cats_013_30", "monitorstation_cats_013_31", "monitorstation_cats_013_35", "monitorstation_cats_013_36", "monitorstation_cats_013_62"],
+    "tyres": ["monitorstation_cats_013_45"],
+    "glass": ["monitorstation_cats_013_38", "monitorstation_cats_013_55", "monitorstation_cats_013_56"]
+  },
+  "yas-marina-2": {
+    "sign": ["tentrail_1", "tentrail_3", "tentrail_4", "tentrail_5", "tentrail_9", "tentrail_13", "tentrail_14", "tentrail_35", "tentrail_36", "tentrail_37", "tentrail_38", "tentrail_39", "tentrail_59", "tentrail_63", "tentrail_68"],
+    "wall": ["tentrail_15", "tentrail_64"],
+    "metal": ["tentrail_17", "tentrail_30", "tentrail_45", "tentrail_53", "tentrail_86"],
+    "tyres": ["tentrail_84"],
+    "stand": ["tentrail_56", "tentrail_76", "tentrail_77", "tentrail_78", "tentrail_79", "tentrail_80", "tentrail_81", "tentrail_97"],
+    "glass": ["tentrail_2", "tentrail_48"]
+  },
+  "yeongam-1": {
+    "sign": ["fence_high_main_a_013_29", "fence_high_main_a_013_30", "fence_high_main_a_013_31", "fence_high_main_a_013_49", "fence_high_main_a_013_50", "fence_high_main_a_013_56"],
+    "wall": ["fence_high_main_a_013_6", "fence_high_main_a_013_19", "fence_high_main_a_013_27", "fence_high_main_a_013_28", "fence_high_main_a_013_61", "fence_high_main_a_013_63"],
+    "metal": ["fence_high_main_a_013_20", "fence_high_main_a_013_22", "fence_high_main_a_013_26", "fence_high_main_a_013_45"],
+    "stand": ["fence_high_main_a_013_44"],
+    "glass": ["fence_high_main_a_013_39"]
+  },
+  "zandvoort-5": {
+    "sign": ["Dado_LW_041_0", "Dado_LW_041_1", "Dado_LW_041_2", "Dado_LW_041_3", "Dado_LW_041_4", "Dado_LW_041_21", "Dado_LW_041_32"],
+    "wall": ["Dado_LW_041_6", "Dado_LW_041_9", "Dado_LW_041_20", "Dado_LW_041_22", "Dado_LW_041_27", "Dado_LW_041_28", "Merged_materials"],
+    "metal": ["Dado_LW_041_23", "Dado_LW_041_40", "Dado_LW_041_52", "Dado_LW_041_64", "Dado_LW_041_68", "Dado_LW_041_89"],
+    "tyres": ["Dado_LW_041_19"]
+  },
+  "zolder-2": {
+    "sign": ["sponsor_paddock.001", "panels.001", "adverts_anim.001", "dist.001", "adds.001", "numbers_at.001"],
+    "wall": ["walls.001", "bricks.001", "barriers.001"],
+    "metal": ["pitlane_metal.001", "metals.001", "flags_holder.001", "fence2.001", "fences_ext.001", "fence.001", "grail.001", "gridfence.001", "garage_door.001"],
+    "tyres": ["barrier_tyre.001"],
+    "stand": ["central_standings.001"],
+    "glass": ["mirror.001", "glass_flat.001"]
+  }
+}

@@ -14,6 +14,7 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { createRenderer, environmentFor } from "./studio";
 import { loadCircuitAsset } from "./assets/assetCircuit";
+import { detailCircuit } from "./circuitDetail";
 
 const FRAME_MS = 50;
 const TURN_PER_SECOND = 0.05;
@@ -44,6 +45,8 @@ export default function CircuitPreview({ asset, label, onReady, onError, backgro
     const reduce = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let visible = true;
     let disposed = false;
+    let detail = null;
+    let seconds = 0;
     let handle = 0;
     let last = 0;
     let lastFrame = 0;
@@ -78,12 +81,15 @@ export default function CircuitPreview({ asset, label, onReady, onError, backgro
       last = time;
       lastFrame = time;
       view.angle += dt * TURN_PER_SECOND;
+      seconds += dt;
+      detail.update(seconds, 0);
       draw();
     };
 
     loadCircuitAsset(asset, renderer)
       .then(({ scene: circuit, spline }) => {
         if (disposed) return;
+        detail = detailCircuit(circuit, { id: asset.splineId, renderer, quality: "low" });
         scene.add(circuit);
         // Frame the road, not the whole mesh (a sky dome or far scenery would shrink it to a dot).
         const box = new THREE.Box3();
@@ -110,7 +116,7 @@ export default function CircuitPreview({ asset, label, onReady, onError, backgro
       cancelAnimationFrame(handle);
       resizeObserver?.disconnect();
       seen?.disconnect();
-      // Geometry and textures belong to the shared parse (loader.js): only the renderer goes.
+      detail?.dispose();
       renderer.dispose();
       renderer.forceContextLoss?.();
       if (canvas.parentNode === host) host.removeChild(canvas);

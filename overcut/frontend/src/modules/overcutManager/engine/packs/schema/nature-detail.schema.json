@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "RF-3D-01/03/04, RNF-02/03/07. data/balance/nature-detail.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ground", "foliage", "water", "surfaces"],
+  "definitions": {
+    "positive": { "type": "number", "exclusiveMinimum": 0 },
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "names": { "type": "array", "uniqueItems": true, "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+  },
+  "properties": {
+    "$comment": { "type": "string" },
+    "ground": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["patchM", "tuftM", "bladeM", "mowingWidthM", "mowingContrast", "patchContrast", "fibreContrast", "slope", "dryRoughness", "wetRoughness"],
+      "properties": {
+        "patchM": { "$ref": "#/definitions/positive" },
+        "tuftM": { "$ref": "#/definitions/positive" },
+        "bladeM": { "$ref": "#/definitions/positive" },
+        "mowingWidthM": { "$ref": "#/definitions/positive" },
+        "mowingContrast": { "$ref": "#/definitions/unit" },
+        "patchContrast": { "$ref": "#/definitions/unit" },
+        "fibreContrast": { "$ref": "#/definitions/unit" },
+        "slope": { "$ref": "#/definitions/unit" },
+        "dryRoughness": { "$ref": "#/definitions/unit" },
+        "wetRoughness": { "$ref": "#/definitions/unit" }
+      }
+    },
+    "foliage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["crownM", "leafM", "swayHz", "flutter", "slope", "contrast", "dryRoughness", "wetRoughness"],
+      "properties": {
+        "crownM": { "$ref": "#/definitions/positive" },
+        "leafM": { "$ref": "#/definitions/positive" },
+        "swayHz": { "$ref": "#/definitions/positive" },
+        "flutter": { "$ref": "#/definitions/unit" },
+        "slope": { "$ref": "#/definitions/unit" },
+        "contrast": { "$ref": "#/definitions/unit" },
+        "dryRoughness": { "$ref": "#/definitions/unit" },
+        "wetRoughness": { "$ref": "#/definitions/unit" }
+      }
+    },
+    "water": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["swellM", "chopM", "rippleM", "swellMps", "chopMps", "rippleMps", "slope", "calmRoughness", "stormRoughness", "unresolvedRoughness"],
+      "properties": {
+        "swellM": { "$ref": "#/definitions/positive" },
+        "chopM": { "$ref": "#/definitions/positive" },
+        "rippleM": { "$ref": "#/definitions/positive" },
+        "swellMps": { "$ref": "#/definitions/positive" },
+        "chopMps": { "$ref": "#/definitions/positive" },
+        "rippleMps": { "$ref": "#/definitions/positive" },
+        "slope": { "$ref": "#/definitions/unit" },
+        "calmRoughness": { "$ref": "#/definitions/unit" },
+        "stormRoughness": { "$ref": "#/definitions/unit" },
+        "unresolvedRoughness": { "$ref": "#/definitions/unit" }
+      }
+    },
+    "surfaces": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": false,
+        "properties": {
+          "grass": { "$ref": "#/definitions/names" },
+          "water": { "$ref": "#/definitions/names" },
+          "foliage": { "$ref": "#/definitions/names" },
+          "soil": { "$ref": "#/definitions/names" },
+          "mixed": { "$ref": "#/definitions/names" }
+        }
+      }
+    }
+  }
+}

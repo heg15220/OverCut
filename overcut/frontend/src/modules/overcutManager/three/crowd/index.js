@@ -38,9 +38,13 @@ export const createCrowd = ({ circuit = null, circuitId = null, year = 2020, ses
   let excitement = null;
   let stands = [];
   let time = 0;
-  const stats = { stands: 0, figures: 0, fill, visibleChunks: 0, visibleFigures: 0 };
+  const stats = { stands: 0, figures: 0, flags: 0, fill, visibleChunks: 0, visibleFigures: 0 };
 
   const clear = () => {
+    stats.figures = 0;
+    stats.flags = 0;
+    stats.visibleChunks = 0;
+    stats.visibleFigures = 0;
     if (mesh) {
       group.remove(mesh.group);
       mesh.dispose();
@@ -84,17 +88,25 @@ export const createCrowd = ({ circuit = null, circuitId = null, year = 2020, ses
         group.add(extra);
       }
       if (!stands.length || fill <= 0) {
-        stats.figures = 0;
         return controller;
       }
       const maxFigures = data.seating.maxFigures[quality] ?? data.seating.maxFigures.medium;
       const layoutSeed = `${seed}::${circuit?.splineId || circuit?.ref || circuitId || "circuit"}`;
       const layout = seatLayout(stands, { fill, maxFigures, seed: layoutSeed }, data);
       const dress = dressFigures(layout, { palette, flag: flags.flag, flagShare: flags.share, flagRows, seed: layoutSeed }, data);
-      mesh = createCrowdMesh({ stands, layout, dress, palette, fill, seed: layoutSeed }, data);
+      mesh = createCrowdMesh({ stands, layout, dress, palette, fill, quality, seed: layoutSeed }, data);
       group.add(mesh.group);
       stats.figures = layout.count;
+      stats.flags = mesh.stats.flags;
       return controller;
+    },
+    seatProbe(grid) {
+      const current = mesh;
+      return current?.seatProbe(grid, (removed, flags) => {
+        if (mesh !== current) return;
+        stats.figures -= removed;
+        stats.flags -= flags;
+      });
     },
     /** One repaint (see the module comment). Returns the excitement step's output (levels, leave, cheer). */
     update({ camera = null, dt = 0, simDt = null, tau = null, events = [], positionOf = null, lightsOut = false, lastLap = false } = {}) {

@@ -1,0 +1,170 @@
+/**
+ * RF-3D-01/03/04, RNF-02/03/07, SRS §7.2. Finish the GLB in circuit metres.
+ * The vertex positions, original liveries, albedo maps and calibrated spline
+ * stay authoritative. Wear follows the very same lateral coordinate as rain.
+ */
+import * as THREE from "three";
+import DETAIL from "../../data/balance/road-detail.json";
+import { roadGrainFor } from "./roadGrain";
+
+// Some exports name every material after an unrelated object. For example,
+// ROAD1X_19 is gravel at Spa, and advert_side_a_22 is Shanghai's asphalt.
+export const roadKind = (name, id) => {
+  const table = DETAIL.materials[id];
+  if (table) {
+    for (const [kind, names] of Object.entries(table)) {
+      if (names.includes(name)) return kind;
+    }
+    return null;
+  }
+  if (/^(asphalt|asph|tarmac|road)(?:[_. -]|$)/i.test(name)) return "asphalt";
+  if (/^(kerbs?|curbs?|cordoli)(?:[_. -]|$)/i.test(name)) return "kerb";
+  if (/^(whitelines?|white_line|track_paint)(?:[_. -]|$)/i.test(name)) return "paint";
+  if (/^run[_-]?off(?:[_. -]|$)/i.test(name)) return "runoff";
+  if (/^(gravel|sand)(?:[_. -]|$)/i.test(name)) return "gravel";
+  return null;
+};
+
+const previewVertex = /* glsl */ `
+  vec4 ocRoadPos = vec4(transformed, 1.0);
+  #ifdef USE_INSTANCING
+    ocRoadPos = instanceMatrix * ocRoadPos;
+  #endif
+  vOcRoadXZ = (modelMatrix * ocRoadPos).xz;
+`;
+
+const roadHead = /* glsl */ `
+uniform sampler2D ocRoadGrain;
+uniform vec4 ocRoadProfile;
+#ifndef OC_ROAD_WET_MASK
+  varying vec2 vOcRoadXZ;
+#endif
+`;
+
+const roadColour = /* glsl */ `
+#ifdef OC_ROAD_WET_MASK
+  vec2 ocRoadXZ = vOcWorld.xz;
+  float ocRoadWeight = smoothstep(0.42, 0.86, abs(vOcUp));
+#else
+  vec2 ocRoadXZ = vOcRoadXZ;
+  float ocRoadWeight = 1.0;
+#endif
+
+// Trilinear mips remove sub-pixel shimmer, including the slope perturbation.
+// Three unrelated scales break up repetition without extra map downloads.
+vec4 ocRoadStone = texture2D(ocRoadGrain, ocRoadXZ / ocRoadProfile.x);
+#ifdef OC_ROAD_LIGHT
+  vec4 ocRoadCoarse = ocRoadStone;
+#else
+  vec4 ocRoadCoarse = texture2D(ocRoadGrain, mat2(0.8, 0.6, -0.6, 0.8) * ocRoadXZ / 19.7);
+#endif
+float ocRoadPore = ocRoadStone.b - 0.5;
+float ocRoadMottle = ocRoadCoarse.b - 0.5;
+float ocRoadWear = ocRoadCoarse.a;
+#ifdef OC_ROAD_FINE
+  vec4 ocRoadBase = texture2D(ocRoadGrain, mat2(0.28, -0.96, 0.96, 0.28) * ocRoadXZ / 167.0);
+  ocRoadMottle += 0.5 * (ocRoadBase.b - 0.5);
+  ocRoadWear = mix(ocRoadWear, ocRoadBase.a, 0.38);
+#endif
+
+float ocRoadTone = ocRoadPore * ocRoadProfile.z + 0.12 * ocRoadMottle;
+float ocRoadRough = -0.12 * ocRoadPore + 0.10 * ocRoadMottle;
+float ocRoadLift = ocRoadProfile.y;
+#ifdef OC_ROAD_LINE
+  // The R channel is a signed distance, premultiplied by coverage at edges.
+  // Read the mask even in dry weather, when the wet shader skips its sample.
+  vec2 ocRoadUV = (ocRoadXZ - ocwMin) / ocwSpan;
+  vec4 ocRoadSample = texture2D(ocwMask, ocRoadUV);
+  float ocRoadCoverage = smoothstep(0.35, 0.85, ocRoadSample.a);
+  float ocRoadLat = (ocRoadSample.r * 255.0 / max(ocRoadSample.a, 0.01) - 128.0) * (ocwMaxD / 127.0);
+  #ifdef OC_ROAD_MIXED
+    ocRoadWeight *= ocRoadCoverage;
+  #endif
+  // The two polished tyre paths wander inside a wider rubbered-in corridor.
+  float ocRoadOffset = abs(ocRoadLat + 0.26 * ocRoadMottle);
+  float ocRoadBand = abs(ocRoadOffset - ${DETAIL.rubber.halfTrackM});
+  float ocRoadTrail = 1.0 - smoothstep(0.0, ${DETAIL.rubber.bandWidthM} + fwidth(ocRoadOffset), ocRoadBand);
+  float ocRoadLine = 1.0 - smoothstep(0.0, ${DETAIL.rubber.spreadM}, ocRoadOffset);
+  float ocRoadRubber = ocRoadCoverage * (0.65 * ocRoadLine + 0.35 * ocRoadTrail) * (0.75 + 0.5 * ocRoadWear);
+  ocRoadTone -= ${DETAIL.rubber.deposit} * ocRoadRubber;
+  ocRoadRough -= ${DETAIL.rubber.polish} * ocRoadRubber;
+  ocRoadLift *= 1.0 - 0.35 * ocRoadRubber;
+  #ifdef OC_ROAD_FINE
+    // Loose, irregular rubber fragments collect outside the swept corridor.
+    float ocRoadLoose = smoothstep(1.7, 3.8, ocRoadOffset) * ocRoadCoverage;
+    float ocRoadMarbles = smoothstep(0.72, 0.92, ocRoadCoarse.a) * smoothstep(0.68, 0.93, ocRoadStone.b);
+    ocRoadTone -= 0.64 * ocRoadLoose * ocRoadMarbles;
+  #endif
+#endif
+#ifdef OC_ROAD_PAINT
+  // Scuff the high spots of the painted ridges, keeping their original stripe pattern.
+  float ocRoadChips = smoothstep(0.45, 0.8, ocRoadWear) * smoothstep(0.08, 0.38, -ocRoadPore);
+  ocRoadTone -= 0.46 * ocRoadChips;
+  ocRoadRough += 0.21 * ocRoadChips;
+#endif
+#ifdef OC_ROAD_GRAVEL
+  ocRoadTone += 0.24 * ocRoadMottle - 0.24 * smoothstep(0.18, 0.48, -ocRoadPore);
+#endif
+diffuseColor.rgb *= 1.0 + ocRoadWeight * ocRoadTone;
+`;
+
+const roadNormal = /* glsl */ `
+vec2 ocRoadSlope = (ocRoadStone.rg * 2.0 - 1.0) * ocRoadWeight * ocRoadLift;
+normal = normalize(normal + mat3(viewMatrix) * vec3(ocRoadSlope.x, 0.0, ocRoadSlope.y));
+`;
+
+const targets = new WeakSet();
+
+/** Install on an owned material clone, after worldWet when present. Its film
+ * then smooths the aggregate normals and scales the new dry roughness. */
+export function applyRoadDetail(material, kind, context = {}) {
+  const mixed = kind === "mixed";
+  const profile = DETAIL.surface[mixed ? "asphalt" : kind];
+  const masked = Boolean(material?.userData?.ocWorldWet);
+  if (!material?.isMeshStandardMaterial || !profile || (mixed && !masked) || targets.has(material)) return;
+  targets.add(material);
+
+  // Several exports zero out KHR_materials_specular. On a dedicated
+  // dielectric surface that erases the entire dry roughness response.
+  if (!mixed && material.isMeshPhysicalMaterial) {
+    material.specularIntensity = Math.max(material.specularIntensity, DETAIL.minimumSpecular);
+  }
+  const grain = roadGrainFor(material);
+  const props = new THREE.Vector4(profile.grainM, profile.relief, profile.contrast, profile.roughness);
+  const features = [];
+  if (masked) features.push("OC_ROAD_WET_MASK");
+  if (masked && (kind === "asphalt" || mixed)) features.push("OC_ROAD_LINE");
+  if (mixed) features.push("OC_ROAD_MIXED");
+  if (kind === "kerb" || kind === "paint") features.push("OC_ROAD_PAINT");
+  if (kind === "gravel") features.push("OC_ROAD_GRAVEL");
+  if (context.quality === "low") features.push("OC_ROAD_LIGHT");
+  if (context.quality === "high") features.push("OC_ROAD_FINE");
+  const defines = features.map((name) => `#define ${name}\n`).join("");
+  const previous = material.onBeforeCompile;
+  // Three's default key stringifies the current hook. Capture it before
+  // replacing that hook so distinct previous shaders keep distinct programs.
+  const key = `${material.customProgramCacheKey()}|road:${features.join(",")}`;
+  material.customProgramCacheKey = () => key;
+  material.onBeforeCompile = (shader, renderer) => {
+    previous?.call(material, shader, renderer);
+    shader.uniforms.ocRoadGrain = { value: grain };
+    shader.uniforms.ocRoadProfile = { value: props };
+    if (!masked) {
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <common>", "#include <common>\nvarying vec2 vOcRoadXZ;")
+        .replace("#include <project_vertex>", `#include <project_vertex>\n${previewVertex}`);
+    }
+    // Insert right after the original Three chunks and before worldWet's
+    // coating. Albedo modulation preserves the map, alpha and vertex paint.
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", `#include <common>\n${defines}${roadHead}`)
+      .replace("#include <color_fragment>", `#include <color_fragment>\n${roadColour}`)
+      .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
+        float ocRoadDry = mix(ocRoadProfile.w, roughnessFactor, 0.16) + ocRoadRough;
+        roughnessFactor = mix(roughnessFactor, clamp(ocRoadDry, 0.30, 1.0), ocRoadWeight);`)
+      .replace("#include <metalnessmap_fragment>", `#include <metalnessmap_fragment>
+        metalnessFactor *= 1.0 - ocRoadWeight;`)
+      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${roadNormal}`);
+  };
+  material.needsUpdate = true;
+}
