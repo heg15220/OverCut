@@ -1480,6 +1480,9 @@ export const wakeSideShare = (side, dLat) => {
   return off >= side.fade ? 0 : 1 - off / side.fade;
 };
 
+/** PF-4 ronda 3 (race-physics.json duel.tactics.claim.lookUntilApexSec): how long past its time a look waits for its apex. */
+const LOOK_UNTIL_APEX = physicsData.duel.tactics.claim.lookUntilApexSec || 0;
+
 /** PISTA-FLUIDA PF-4 (race-physics.json trace.pace): the pace filter's settings. */
 const PACE = physicsData.trace.pace || { filterSec: 0, costOffThrottle: false };
 
@@ -2868,6 +2871,14 @@ const settleDuels = (state) => {
         endDuel(sim, i);
       }
     } else if (sim.duelRole[i] !== ROLE.YIELDING && sim.clock >= sim.duelUntil[i]) {
+      // PISTA-FLUIDA PF-4 (ronda 3, «imposible adelantar por dentro en la frenada»; RF-SIM-07): a look (a held attempt
+      // driven to its overlap, its claim on the way to the apex) is not over before that apex says whose the corner is -
+      // with the attacker's time out at the attack point + passMaxSeconds/2 it ended in the middle of the braking of a
+      // long braking zone, the attacker braked at its own point and reached the apex behind (Albert Park 2012 T3: level at
+      // the turn-in, -0,3 at the apex). Bounded by claim.lookUntilApexSec more.
+      const k = sim.duelRole[i] === ROLE.LOST ? i : other;
+      const looking = LOOK_UNTIL_APEX > 0 && k >= 0 && other >= 0 && sim.tac && sim.tac.ckStage[k] === 1 && sim.tac.ckLook[k] === 1 && sim.tac.ckOther[k] === (k === i ? other : i) && sim.clock < sim.duelUntil[i] + LOOK_UNTIL_APEX;
+      if (looking) continue;
       endDuel(sim, i);
     }
   }

@@ -366,6 +366,8 @@
       "maxPushMetres": 2.5,
       "passes": 8,
       "smoothRateMps": 6,
+      "maxOwedMetres": 0.05,
+      "maxOwedNote": "PISTA-FLUIDA PF-4 ronda 3 (11/12/2026, «los dos coches dibujados uno dentro del otro», Albert Park 2012): el muelle de la pasada de seguridad nunca debe más de esto; con solo smoothRateMps 6 m/s la vista dejaba dos coches cruzándose a 2,5-4 m (142 de 3489 fotogramas), con el empuje sin muelle 0. La llegada del empuje es inmediata hasta este resto; la retirada sigue suave.",
       "smoothOmega": 18,
       "smoothNote": "PISTA-FLUIDA PF-4 (a) (11/12/2026; RF-3D-04, RNF-02): la corrección de la pasada de seguridad se recuerda entre fotogramas (three/viewOverlap.js createSafetyPass) y la sigue con un muelle críticamente amortiguado de smoothOmega rad/s a como mucho smoothRateMps (al aplicarla y al soltarla, sin quiebros): antes aparecía y desaparecía de golpe, hasta 1,8 m en un fotograma en una lucha (Baréin 2024, three/drawnFlow.js). Una superposición que llega más deprisa se ve unos fotogramas en vez de un salto. Diseño propio.",
       "status": "pending",

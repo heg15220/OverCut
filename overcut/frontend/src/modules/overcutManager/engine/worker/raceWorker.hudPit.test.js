@@ -105,10 +105,13 @@ describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and
   // All three re-recorded on 12/12/2026 on wp/pf-boxes (PISTA-FLUIDA PF-1, deliberate): a car called into the pits
   // follows the racing line through the last corners and drifts to the pit side after the last apex (lateral.js
   // pitDriftOf, race-pit.json entryApproach.drift), the target interpolated between cells.
+  // 2012 and 2026 re-recorded on 12/12/2026 on wp/pf-race (PF-4 third round, deliberate): a look waits for its apex
+  // (claim.lookUntilApexSec), a held attempt alongside at the apex may complete the pass (consolidate.heldShare) and a
+  // wide moment stopped off the road drives back (crash.js). 2024 unchanged.
   const RECORDED = {
     2024: "0bbee3887dda6ab84f47dfc9b2671c9758f5e33bf366c79e9d4e7a83b7a27bc5",
-    2012: "41f8f4cd0d3a17eacf706c33f30306fa0e6c2742e1378fc6eddb16be5d3a5028",
-    2026: "e748b6cab9e37ae2a026219ee3bbfde1c3052cc4d4ec13890a00194777ceb447",
+    2012: "7fa62636356a4ccf7e35cdccba7099edeb7f8186327e58b1d47aed4b0206a762",
+    2026: "d9ec68e073c26cc4a6c85619e8f86d7244cb9d252402bfff59df5c93cd22ae32",
   };
   // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).
   [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {
