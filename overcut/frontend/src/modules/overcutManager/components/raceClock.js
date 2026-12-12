@@ -103,7 +103,6 @@ const quickLanePose = (circuit, share, boxShare, stopping) => {
 
 export const carAt = (car, tau, circuit, lapRef = 90) => {
   const history = car.history || [];
-  const length = circuit.length;
   const slot = car.garage ? null : gridSlot(circuit, car);
   const gridShare = slot ? -slot.P : 0;
   const index = entryIndex(history, tau);
@@ -662,7 +661,7 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
   if (across) sim.laneS = null;
   // INCIDENTS §3.1 (INC-5): motion, yaw, surface, smoke, damage and limp from the trail; the road's own heading so the
   // view adds the engine's yaw to it (three/drawnYaw.js); a retired car past fx.retired.hideAfterSec is gone.
-  Object.assign(sim, incidentAt(a, b, f, index, near));
+  Object.assign(sim, incidentAt(a, b, f, index));
   const centre = poseAt(circuit, d);
   if (retiredNow) {
     sim.retired = true;
@@ -709,13 +708,16 @@ export const packDamage = (damage) => {
 
 /**
  * INCIDENTS §3.1 (INC-5; RF-3D-04, RF-SIM-09): the incident fields of the worker trail between two snapshots, as pose
- * fields - `motion` (the nearer snapshot's), `yaw` (rad, trail centi-rad, eased by the shortest arc: a spin at 200 °/s
+ * fields - `motion` (last reached sample), `yaw` (rad, trail centi-rad, eased by the shortest arc: a spin at 200 °/s
  * turns 50° per 0,25 s snapshot), `surface`, `smoke` {kind, rate} (rate from `skr`: the contract's `sr` is already the
  * trail's road-wheel steer, raceClock.js steerAt; a kind without a rate reads as null and the view uses its default),
  * `damage` (unpackDamage of `dm`) and `limp` (0..1; a value over 1 is read as a percentage). Empty for trails without
  * the contract. Pure.
  */
-export const incidentAt = (a, b, f, index, near) => {
+export const incidentAt = (a, b, f, index) => {
+  // A discrete state (impact, smoke, limp, damage or repair) cannot start
+  // half a step before its timestamp. Only the yaw is interpolated.
+  const near = f >= 1 ? b : a;
   const mo = near.mo && Number.isFinite(near.mo[index]) ? near.mo[index] : a.mo && Number.isFinite(a.mo[index]) ? a.mo[index] : b.mo && Number.isFinite(b.mo[index]) ? b.mo[index] : null;
   if (mo === null) return {};
   const out = { motion: mo };
@@ -728,7 +730,7 @@ export const incidentAt = (a, b, f, index, near) => {
   const kind = near.sk && Number.isFinite(near.sk[index]) ? near.sk[index] : 0;
   const rate = near.skr && Number.isFinite(near.skr[index]) ? near.skr[index] : null;
   out.smoke = kind ? { kind, rate } : null;
-  out.damage = unpackDamage(near.dm ? near.dm[index] : null);
+  out.damage = unpackDamage(near.dm?.[index]);
   if (near.lp && Number.isFinite(near.lp[index])) out.limp = near.lp[index] > 1 ? near.lp[index] / 100 : near.lp[index];
   return out;
 };

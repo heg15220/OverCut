@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 202" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>OverCut 01</title>
+  <defs>
+    <!-- LogoOverCut: navy #10294f, gold #f2b705, bone #f3f1e9 -->
+    <linearGradient id="navy" x2="0" y2="1">
+      <stop stop-color="#335b87"/><stop offset=".32" stop-color="#10294f"/>
+      <stop offset=".8" stop-color="#091a34"/><stop offset="1" stop-color="#203d63"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".24" y2="1">
+      <stop stop-color="#ffe89a"/><stop offset=".35" stop-color="#ffc933"/>
+      <stop offset=".8" stop-color="#f2b705"/><stop offset="1" stop-color="#c18105"/>
+    </linearGradient>
+    <radialGradient id="rubber">
+      <stop offset=".58" stop-color="#080c13"/><stop offset=".87" stop-color="#151c27"/>
+      <stop offset=".97" stop-color="#080c13"/><stop offset="1" stop-color="#46566c"/>
+    </radialGradient>
+    <pattern id="carbon" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="8" height="8" fill="#060d19"/><path d="M1 0V4M5 4V8" stroke="#1b2b42" stroke-width="3"/>
+    </pattern>
+    <path id="spoke" d="M-3 -10L-7 -35H2L4 -11" fill="#293d59" stroke="#91a2ba" stroke-width="1.3"/>
+    <g id="trio">
+      <use xlink:href="#spoke"/><use xlink:href="#spoke" transform="rotate(30)"/><use xlink:href="#spoke" transform="rotate(60)"/>
+    </g>
+    <g id="wheel">
+      <circle r="71" fill="url(#rubber)" stroke="#a9b2c1" stroke-width="2.5"/>
+      <circle r="60" stroke="#f2b705" stroke-width="4" stroke-dasharray="81 14 9 10 64 10.5" transform="rotate(20)"/>
+      <circle r="51" stroke="#425675" stroke-width="2"/>
+      <circle r="44" fill="#050911" stroke="#94a7bf" stroke-width="4"/>
+      <circle r="39" stroke="#405878" stroke-width="2"/>
+      <circle r="30" stroke="#88672b" stroke-width="6" stroke-dasharray="2 4"/>
+      <use xlink:href="#trio"/><use xlink:href="#trio" transform="rotate(90)"/>
+      <use xlink:href="#trio" transform="rotate(180)"/><use xlink:href="#trio" transform="rotate(270)"/>
+      <circle r="14" fill="#071325" stroke="#b1c0d2" stroke-width="2"/>
+      <path d="M-10 0L-5 -9H5L10 0L5 9H-5Z" fill="#f2b705"/>
+      <circle r="5" fill="#0b111b"/>
+      <path d="M-60 -32Q-35 -74 11 -67" stroke="#f3f1e9" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <!-- Rear wing, beam wing and diffuser -->
+  <path d="M15 20L119 43L105 71L23 43Z M73 61L102 62L141 129H121Z" fill="url(#carbon)" stroke="#8ba1bf" stroke-width="3"/>
+  <path d="M12 16L100 28Q96 51 85 72L55 91L19 76Z" fill="url(#navy)" stroke="#f3f1e9" stroke-width="3"/>
+  <path d="M12 16L100 28L91 47L16 34Z M19 62L83 72L55 91L19 76Z" fill="url(#gold)"/>
+  <path d="M24 42L74 50M26 50L66 56M27 58L57 62" stroke="#7793b8" stroke-width="2.5"/>
+  <path d="M53 94L163 123L299 148L350 181H231L76 145Z" fill="url(#carbon)" stroke="#8495aa" stroke-width="3"/>
+  <path d="M47 98L136 111M56 110L115 121" stroke="#f2b705" stroke-width="5"/>
+  <path d="M76 132L140 148M80 142L143 158" stroke="#c6d1de" stroke-width="2.5"/>
+
+  <!-- Helmet, visor, roll hoop and halo -->
+  <path d="M580 94Q573 71 583 51Q592 35 612 39Q635 41 638 68L629 90Z" fill="url(#gold)" stroke="#f3f1e9" stroke-width="3"/>
+  <path d="M580 60L604 51L635 54L640 68L609 69L582 80Z" fill="#09162a"/>
+  <path d="M612 57L636 59" stroke="#91c5ea" stroke-width="4"/>
+  <path d="M553 82L583 41L642 41Q680 41 687 52L680 57L665 84" stroke="#f3f1e9" stroke-width="10"/>
+  <path d="M553 82L583 41L644 41Q677 41 687 52L680 57L665 84" stroke="#10294f" stroke-width="5"/>
+  <path d="M547 54L564 12L575 12L565 65" fill="#08101d" stroke="#8ba1bf" stroke-width="3"/>
+  <path d="M716 85L720 53M728 85L733 67" stroke="#a9b2c1" stroke-width="2.5"/>
+
+  <!-- Engine cover, survival cell and tapered nose -->
+  <path d="M187 123L256 83L331 53Q424 36 511 10L562 10L577 60L599 82L693 77Q805 80 951 126L1020 152L1014 165L912 148L795 127L714 129L626 172H253Z" fill="url(#navy)" stroke="#c8d6e6" stroke-width="3.5"/>
+  <path d="M222 105L331 53Q421 39 511 10H562L568 29L522 28L452 76L327 96Z" fill="url(#gold)"/>
+  <path d="M291 80L478 35L403 73L329 85Z" fill="#10294f"/>
+  <path d="M460 80L525 32L537 32L478 79Z" fill="#f3f1e9"/>
+  <path d="M543 24L553 24L559 44L547 43Z" fill="#091424"/>
+  <path d="M517 47L502 68M530 47L515 69M543 48L529 70M556 49L542 71" stroke="#050d1c" stroke-width="5"/>
+  <path d="M636 81L692 77Q807 81 951 126L1020 152L1014 165L913 142Q793 95 690 93H629Z" fill="url(#gold)"/>
+  <path d="M678 102Q741 99 821 119L720 113L659 134Z" fill="#f3f1e9"/>
+  <path d="M681 88L686 71L700 69L705 86" fill="#0b111b"/>
+  <path d="M623 93L641 67L660 67L662 76L647 81L642 96" fill="#f2b705" stroke="#f3f1e9" stroke-width="2.5"/>
+  <path d="M697 97L674 127L627 151" stroke="#57769e" stroke-width="2"/>
+  <path d="M688 118L779 118L857 127L743 111M685 144L851 126L729 132" fill="#08101d" stroke="#879db7" stroke-width="3"/>
+  <path d="M713 124L846 111M734 135L846 125" stroke="#0a1120" stroke-width="5"/>
+
+  <!-- Undercut, floor edge and sidepod intake -->
+  <path d="M200 141L331 105L564 104L670 143L732 161L728 183H235L181 163Z" fill="url(#carbon)" stroke="#889cb7" stroke-width="3"/>
+  <path d="M240 169H569L677 149L730 162L678 179H240Z" fill="#10294f"/>
+  <path d="M245 180H725" stroke="#f3f1e9" stroke-width="3"/>
+  <path d="M245 173H574L684 155L715 162L644 174" stroke="#f2b705" stroke-width="6"/>
+  <path d="M206 116L296 93Q409 63 555 76L610 82L628 104L612 125Q572 120 506 148L470 161L245 153Z" fill="url(#navy)" stroke="#a3bada" stroke-width="3"/>
+  <path d="M244 108Q370 63 556 78L580 81L574 92Q422 77 310 109L258 140Z" fill="url(#gold)"/>
+  <path d="M566 82L604 84L619 102L610 115L572 111Z" fill="#030911" stroke="#6984a6" stroke-width="3"/>
+  <path d="M572 84L602 88L611 98" stroke="#f3f1e9" stroke-width="3"/>
+  <path d="M265 146L391 151Q473 154 558 127L524 149L475 164L279 157Z" fill="url(#gold)"/>
+  <path d="M518 150L569 126L606 127L548 141Z" fill="#f3f1e9"/>
+  <path d="M597 160L640 120L633 155M633 155L679 125L665 151M670 153L704 138L699 156" fill="url(#navy)" stroke="#aecced" stroke-width="2"/>
+  <path d="M327 113L308 139M316 115L300 138" stroke="#f2b705" stroke-width="6"/>
+  <!-- Custom lettering keeps the livery independent of web fonts -->
+  <g transform="translate(338 104) skewX(-16)" stroke-width="7">
+    <path d="M6 3H20Q24 3 24 8V24Q24 28 20 28H5Q1 28 1 24V8Q1 3 6 3Z M34 3L43 28H48L57 3 M88 3H67V28H88M68 15H84 M99 28V3H116Q121 3 121 8V12Q121 16 117 16H100M112 16L122 28" stroke="#f3f1e9"/>
+    <path d="M154 3H138Q133 3 133 8V23Q133 28 138 28H154 M165 3V23Q165 28 170 28H182Q187 28 187 23V3 M198 3H221M210 4V28" stroke="#f2b705"/>
+  </g>
+  <path d="M749 91L759 93L755 103L745 101Z M766 94L770 95L766 105" stroke="#10294f" stroke-width="3"/>
+
+  <!-- Stacked front wing planes and endplate -->
+  <path d="M897 126L1007 152L1064 177L1061 185L921 182L910 164Z" fill="url(#carbon)" stroke="#b9c9de" stroke-width="3"/>
+  <path d="M920 140L1011 160L1052 176M919 153L1013 169L1037 178" stroke="#f3f1e9" stroke-width="3"/>
+  <path d="M947 141L1020 153L1058 174L1053 183H947Z" fill="url(#navy)" stroke="#e4ebf3" stroke-width="3"/>
+  <path d="M947 141L1020 153L1058 174L1013 166L979 178L947 177Z" fill="url(#gold)"/>
+  <path d="M930 183H1067" stroke="#f2b705" stroke-width="5"/>
+  <path d="M966 152L953 168M978 154L967 168" stroke="#10294f" stroke-width="5"/>
+  <use xlink:href="#wheel" x="185" y="125"/>
+  <use xlink:href="#wheel" x="861" y="125"/>
+</svg>

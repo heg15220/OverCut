@@ -179,7 +179,14 @@ const spanPoints = (circuit, from, to) => {
  * `teams` colour the garages; `seed` keeps trees in the same places.
  */
 export const buildTrack = (circuit, { teams = [], street = null, year = 2020 } = {}) => {
-  const m = materials();
+  // RF-3D-04. Share the heavy maps only. The wet film and the floodlight
+  // atlas belong to one race, even with two live views in the same page.
+  const m = { ...materials() };
+  for (const [key, source] of Object.entries(m)) {
+    if (!source.isMeshStandardMaterial) continue;
+    m[key] = source.clone();
+    m[key].userData.shared = false;
+  }
   const biome = biomeFor(circuit.ref, year);
   const group = new THREE.Group();
   const isStreet = street ?? STREET.has(circuit.ref);
@@ -193,6 +200,15 @@ export const buildTrack = (circuit, { teams = [], street = null, year = 2020 } =
   ground.rotateX(-Math.PI / 2);
   ground.translate((box.minX + box.maxX) / 2, -0.02, (box.minY + box.maxY) / 2);
   const land = groundMaterials(biome, size);
+  // Surface roles for the artificial-light receiver. These are local
+  // material instances, so a second live view can use a different clock.
+  land.ground.userData.nightSurface = "terrain";
+  land.gravel.userData.nightSurface = "terrain";
+  m.asphalt.userData.nightSurface = "asphalt";
+  m.concrete.userData.nightSurface = "wall";
+  m.fence.userData.nightSurface = "fence";
+  m.kerb.userData.nightSurface = "paint";
+  m.line.userData.nightSurface = "paint";
   group.add(meshOf(ground, land.ground));
 
   // Run-off and gravel beyond the corners.
@@ -408,7 +424,9 @@ export const buildTrack = (circuit, { teams = [], street = null, year = 2020 } =
 
   // The country around it.
   group.add(vegetation(circuit, biome, { street: isStreet }));
-  group.add(horizon(circuit, biome));
+  const hills = horizon(circuit, biome);
+  hills.traverse(node => { if (node.material) node.material.userData.nightSurface = "hills"; });
+  group.add(hills);
   const city = biome.skyline || isStreet ? skyline(circuit, biome) : null;
   if (city) group.add(city);
   group.add(water(circuit, biome));
@@ -501,6 +519,7 @@ export const buildTrack = (circuit, { teams = [], street = null, year = 2020 } =
 
   return {
     group,
+    city,
     gantry,
     lights,
     disposeSignals: () => {

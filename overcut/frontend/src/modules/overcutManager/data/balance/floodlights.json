@@ -1,0 +1,47 @@
+{
+  "$comment": "RF-3D-03/04, RF-SIM-11, RNF-02/05/07. Perfiles de dirección artística, no levantamientos topográficos. Metros de pista entre módulos, altura y distancia lateral desde el eje. Tipo de soporte, tamaño de la batería y color de acento arquitectónico por recinto. La elegibilidad histórica y los lux se leen de view-look.json.",
+  "status": "design",
+  "sites": {
+    "marina-bay": { "spacing": 24, "height": 11, "offset": 12.5, "arm": 3.8, "width": 4.8, "rows": 2, "accent": "#55d9e8", "facades": 0.63 },
+    "yas-marina": { "spacing": 36, "height": 19, "offset": 20, "arm": 3, "width": 5.2, "rows": 3, "accent": "#906eff", "facades": 0.34 },
+    "bahrain": { "spacing": 43, "height": 25, "offset": 25, "arm": 1.6, "width": 6.4, "rows": 4, "accent": "#ffac54", "facades": 0.08 },
+    "lusail": { "spacing": 36, "height": 21, "offset": 22, "arm": 1.8, "width": 5.8, "rows": 4, "accent": "#ac82ff", "facades": 0.09 },
+    "jeddah": { "spacing": 28, "height": 14, "offset": 15, "arm": 3.4, "width": 4.2, "rows": 3, "accent": "#30d5c6", "facades": 0.29 },
+    "las-vegas": { "spacing": 23, "height": 12, "offset": 13, "arm": 3.2, "width": 4.8, "rows": 2, "accent": "#ff458a", "facades": 0.76 }
+  },
+  "landmarks": {
+    "jeddah-1": { "corniche": "PaletteMaterial001", "seaLevelM": 0, "wallHeightM": 1.1, "wallInsetM": 0.65, "lightBandM": 0.08, "horizonM": 7000 },
+    "yas-marina-1": { "reflector": "monitorstation_cats_013_59", "fromY": 28.0 },
+    "yas-marina-2": { "reflector": "tentrail_89", "fromY": 19.0, "shell": "tentrail_44" }
+  },
+  "install": {
+    "roadClearance": 2.4, "pitClearance": 6.4, "shiftM": [0, 3, -2, 7],
+    "pitchM": 0.54, "projectorWidthM": 0.79, "thicknessM": 0.22, "armTubeM": 0.16,
+    "bankRadiusM": 7, "minPanelM": 2.4, "maxPanelM": 9, "reuseM": 18,
+    "bracketM": 1.65, "serviceHeightM": 9, "serviceSpacingM": 25,
+    "pitOffsetM": 7.4, "glareWidth": 3.6, "glareRainGain": 1.75,
+    "mistRangeM": 250, "mistSpread": 0.39, "mistDry": 0.005, "mistRain": 0.135,
+    "poolRadius": 0.82, "spread": 0.48, "pitGain": 1.18,
+    "finishGain": 1.12, "gainVariation": 0.055, "rollOff": 0.36
+  },
+  "map": { "low": 512, "medium": 1024, "high": 1536, "borderM": 100, "glintRadiusM": 2.8 },
+  "contact": {
+    "limit": { "low": 0, "medium": 4, "high": 8 },
+    "rangeM": 95, "fadeM": 14, "occlusion": 0.72,
+    "lampGain": 0.83, "trailM": 6.5, "trailWidthM": 0.21,
+    "mistFadeM": 0.34, "redSpillM": 2.4, "redSpillGain": 0.42
+  },
+  "reflection": {
+    "asphalt": "#555763", "wetLoss": 0.35, "upperAngleDeg": 47,
+    "bankWidthM": 4.7, "bankHeightM": 1.3, "upperGain": 0.82
+  },
+  "air": {
+    "ambientShare": 0.095, "bounceShare": 0.27, "bounceReachM": 3200,
+    "moonFill": "#819aca", "mist": "#465575", "wetAir": "#586477",
+    "lastLight": "#ff8c56", "duskMist": "#c77f70", "duskSky": "#596794",
+    "cloudTint": 0.39, "fogShare": 0.24, "mistInRain": 0.46,
+    "overcastSunsetLoss": 0.91, "rayJitter": 0.075, "wetReflectionGain": 0.34
+  },
+  "sky": { "starDensity": 0.007, "starIntensity": 0.08, "sunsetGain": 0.89, "cityGain": 0.095 },
+  "surface": { "fringe": 0.17, "peak": 1.20, "sandGain": 0.31, "hillGain": 0.095, "paintGain": 0.68, "wallGain": 0.72, "dryGlint": 0.035, "wetGlint": 1.24, "facadeHeightM": 17, "windowM": [2.4, 3.45] }
+}

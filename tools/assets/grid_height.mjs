@@ -1,7 +1,7 @@
 // Coches sobre el asfalto y parrilla en su sitio, medidos contra la malla GLB de cada circuito
 // (RF-3D-03, RF-3D-05, criterio 7.2; docs/manager/validation/circuits/grid-height.md).
 //
-//   node tools/assets/grid_height.mjs [--only <splineId>] [--mode before|remap|after] [--md <salida.md>] [--json <salida.json>]
+//   node tools/assets/grid_height.mjs [--only <splineId>] [--mode before|remap|after|contact] [--md <salida.md>] [--json <salida.json>]
 //
 // Para cada spline de data/splines.json con GLB en public/manager-assets/circuits:
 //   1. Construye el circuito del motor (engine/venue.js circuitFor) y la altura de la vista con la misma función
@@ -33,15 +33,17 @@ const { positionAt, gridOf, gridSlotOf } = await load("engine/trackData.js");
 const { poseAt } = await load("engine/trackGeometry.js");
 const roadHeight = await load("three/assets/roadHeight.js");
 const { axisOffsetOf, carOnRoad } = roadHeight;
+const { tyreSurface, fitTyres } = await load("three/assets/tyreContact.js");
 
 const args = process.argv.slice(2);
 const opt = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
 const only = opt("--only");
 const mdOut = opt("--md");
 const jsonOut = opt("--json");
-const mode = opt("--mode") || "after";
+const mode = opt("--mode") || "contact";
 
 const CAR = { wheelbaseM: 3.6, halfTrackM: 0.8 };
+const spec = { front: CAR.wheelbaseM / 2, rear: -CAR.wheelbaseM / 2, frontHalf: CAR.halfTrackM, rearHalf: CAR.halfTrackM };
 const WINDOW_M = 3;
 const SLOTS = 24;
 const SIDE_M = 2.5;
@@ -67,6 +69,8 @@ const quantile = (values, q) => {
 const view = (ctx, P, x, z, heading) => {
   const axis = axisOffsetOf(poseAt(ctx.circuit, P), x, z);
   const road = carOnRoad(ctx.surfaceAt, P, axis, ctx.length, { acrossM: CAR.halfTrackM });
+  const offsets = [0, 0, 0, 0];
+  const ground = ctx.support ? fitTyres(ctx.support.height, road, x, z, heading, spec, offsets) : road.y;
   const fx = Math.cos(heading);
   const fz = Math.sin(heading);
   const rx = -Math.sin(heading);
@@ -76,7 +80,7 @@ const view = (ctx, P, x, z, heading) => {
     for (const side of [-CAR.halfTrackM, CAR.halfTrackM]) {
       const wx = x + fx * along + rx * side;
       const wz = z + fz * along + rz * side;
-      const contact = road.y + along * Math.sin(road.pitch) + side * Math.sin(road.roll);
+      const contact = ground + offsets[(along < 0 ? 2 : 0) + (side < 0 ? 0 : 1)] + along * Math.sin(road.pitch) + side * Math.sin(road.roll);
       const surface = surfaceNear(ctx.mesh, wx, wz, contact);
       if (surface !== null) out.push(surface - contact);
     }
@@ -114,17 +118,19 @@ for (const [id, spline] of Object.entries(splines)) {
     continue;
   }
   const fullSpline = JSON.parse(readFileSync(full, "utf8"));
-  const mesh = await indexMesh(file, fullSpline.points);
+  const support = mode === "contact" ? tyreSurface(fullSpline.points) : null;
+  const mesh = await indexMesh(file, fullSpline.points, 30, support);
   // --mode before: the view before this work (spline's own share, centreline height); remap: the engine's share
   // taken onto the spline; after (default): remap + the measured cross profile when the circuit has one.
   const heightAt = roadHeight.heightSampler(fullSpline, mode === "before" ? null : circuit);
   const profileFile = join(manager, "data", "circuits", id, "road-profile.json");
-  const profile = mode === "after" && existsSync(profileFile) ? JSON.parse(readFileSync(profileFile, "utf8")) : null;
+  const profile = ["after", "contact"].includes(mode) && existsSync(profileFile) ? JSON.parse(readFileSync(profileFile, "utf8")) : null;
   const sampler = profile ? roadHeight.roadSurfaceSampler(profile, circuit) : null;
   const surfaceAt = sampler || ((share) => heightAt(share));
-  const ctx = { surfaceAt, length: circuit.length, mesh, circuit };
+  const ctx = { surfaceAt, length: circuit.length, mesh, circuit, support };
   const n = Math.round(circuit.length / 2);
   const line = [];
+  const wheelErrors = [];
   const centre = [];
   const sides = [];
   const worst = [];
@@ -132,6 +138,7 @@ for (const [id, spline] of Object.entries(splines)) {
     const P = s / n;
     const at = positionAt(circuit, P, 0);
     const wheels = view(ctx, P, at.x, at.y, at.heading);
+    wheelErrors.push(...wheels);
     const w = wheels.length ? Math.max(...wheels) : null;
     line.push(w);
     if (w !== null) worst.push({ P, m: (P * circuit.length).toFixed(0), sink: w });
@@ -163,6 +170,13 @@ for (const [id, spline] of Object.entries(splines)) {
     lengthM: circuit.length,
     triangles: mesh.triangles,
     line: stats(line),
+    // Keep both signs per tyre. The worst sink of four hides a floating opposite wheel.
+    tyres: {
+      samples: wheelErrors.length,
+      floatOver5cm: wheelErrors.filter((e) => e < -0.05).length,
+      sinkOver5cm: wheelErrors.filter((e) => e > 0.05).length,
+      absP95: quantile(wheelErrors.map(Math.abs), 0.95),
+    },
     sides: stats(sides),
     centre: stats(centre),
     grid: stats(gridSinks),

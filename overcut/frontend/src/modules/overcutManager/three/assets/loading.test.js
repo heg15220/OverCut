@@ -4,10 +4,10 @@
  */
 
 import { priorityOf, PREFETCH } from "./cacheStore";
-import { prefetchPlan } from "./prefetch";
+import { prefetchPlan, gridModels } from "./prefetch";
 import { carAssetFor, circuitAssetFor, assetUrl } from "./manifest";
 import { gateRenderer } from "./compileGate";
-import { canRender3D, resetRender3DProbe } from "../support";
+import { canRender3D, textureSupport, resetRender3DProbe } from "../support";
 import manifest from "../../data/manager-assets.json";
 
 describe("download priorities", () => {
@@ -44,10 +44,31 @@ describe("idle prefetch plan (RNF-04)", () => {
   });
 });
 
+it("RF-3D-01/02, RNF-04. Strategy prepares Sakhir and one light file per team with a GLB", () => {
+  const track = circuitAssetFor({ splineId: "bahrain-1" });
+  const car = carAssetFor(2024, "rb");
+  const files = gridModels({ year: 2024, splineId: "bahrain-1", teams: ["rb", "rb", "absent"] });
+  expect(files).toEqual([track?.file, car?.lods[car.lods.length - 1].file].filter(Boolean));
+});
+
 describe("WebGL probe", () => {
   afterEach(() => {
     resetRender3DProbe();
     delete window.WebGLRenderingContext;
+  });
+
+  it("keeps compressed texture capabilities after releasing the context", () => {
+    window.WebGLRenderingContext = function WebGLRenderingContext() {};
+    const getContext = jest.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+      getSupportedExtensions: () => ["WEBGL_compressed_texture_s3tc"],
+    });
+    try {
+      expect(canRender3D()).toBe(true);
+      expect(textureSupport().extensions.has("WEBGL_compressed_texture_s3tc")).toBe(true);
+      expect(textureSupport().extensions.has("WEBGL_compressed_texture_astc")).toBe(false);
+    } finally {
+      getContext.mockRestore();
+    }
   });
 
   it("creates one probe context per page, however often screens ask, and releases it", () => {
@@ -111,26 +132,50 @@ describe("shader compile gate (RNF-02)", () => {
   };
 
   it("skips frames while new programs link, then draws; renders into a target are never skipped", async () => {
-    {
-      const renderer = gateRenderer(fakeRenderer({ parallel: true }));
-      const scene = sceneOf({}, {});
-      renderer.render(scene, {});
-      renderer.render(scene, {});
-      expect(renderer.draws).toBe(0);
-      renderer.setRenderTarget({});
-      renderer.render(scene, {});
-      expect(renderer.draws).toBe(1);
-      renderer.setRenderTarget(null);
-      renderer.finish();
-      await new Promise((resolve) => setTimeout(resolve, 80));
-      renderer.render(scene, {});
-      expect(renderer.draws).toBe(2);
-    }
+    const view = gateRenderer(fakeRenderer({ parallel: true }));
+    const scene = sceneOf({}, {});
+    view.render(scene, {});
+    view.render(scene, {});
+    expect(view.draws).toBe(0);
+    view.setRenderTarget({});
+    view.render(scene, {});
+    expect(view.draws).toBe(1);
+    view.setRenderTarget(null);
+    view.finish();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    view.render(scene, {});
+    expect(view.draws).toBe(2);
+  });
+
+  it("RNF-02. Skips the hidden placeholder circuit and unused levels", () => {
+    const view = gateRenderer(fakeRenderer({ parallel: true }));
+    const visible = {};
+    const hidden = {};
+    const scene = sceneOf(visible, hidden);
+    scene.traverseVisible = sceneOf(visible).traverseVisible;
+    view.finish();
+    view.render(scene, {});
+    expect(view.properties.get(visible).currentProgram).toBeDefined();
+    expect(view.properties.get(hidden).currentProgram).toBeUndefined();
+  });
+
+  it("RNF-02. Batches light collection and compiles only opaque variants into the transmission target", () => {
+    const view = gateRenderer(fakeRenderer({ parallel: true }));
+    const compile = jest.spyOn(view, "compile");
+    const a = {}, b = {}, windowGlass = { transmission: 1 };
+    view.finish();
+    view.render(sceneOf(a, a, b, windowGlass), {});
+    expect(compile).toHaveBeenCalledTimes(2);
+    const variants = [];
+    compile.mock.calls[0][0].traverse((object) => variants.push(object.material));
+    expect(variants).toEqual([a, b]);
+    expect(view.getRenderTarget()).toBeNull();
+    expect(view.properties.get(windowGlass).currentProgram).toBeDefined();
   });
 
   it("leaves renderers without parallel compile alone", () => {
-    const renderer = fakeRenderer({ parallel: false });
-    const render = renderer.render;
-    expect(gateRenderer(renderer).render).toBe(render);
+    const view = fakeRenderer({ parallel: false });
+    const { render } = view;
+    expect(gateRenderer(view).render).toBe(render);
   });
 });

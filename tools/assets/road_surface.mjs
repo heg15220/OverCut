@@ -13,7 +13,7 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
 const mul = (m, x, y, z) => [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
 
 /** Triangles of the GLB near the road (within `margin` m of a spline point), indexed by 2 m cells in x/z. */
-export const indexMesh = async (file, points, margin = 30) => {
+export const indexMesh = async (file, points, margin = 30, support = null) => {
   const doc = await io.read(file);
   const near = new Set();
   const key = (i, j) => i * 100003 + j;
@@ -68,6 +68,7 @@ export const indexMesh = async (file, points, margin = 30) => {
         const len = Math.hypot(nx, ny, nz);
         if (!(len > 0) || Math.abs(ny) / len < 0.5) continue;
         const id = tris.length;
+        if (support) support.add(world[a], world[a + 1], world[a + 2], world[b], world[b + 1], world[b + 2], world[c], world[c + 1], world[c + 2]);
         tris.push([world[a], world[a + 1], world[a + 2], world[b], world[b + 1], world[b + 2], world[c], world[c + 1], world[c + 2]]);
         const i0 = Math.floor(Math.min(world[a], world[b], world[c]) / CELL);
         const i1 = Math.floor(Math.max(world[a], world[b], world[c]) / CELL);

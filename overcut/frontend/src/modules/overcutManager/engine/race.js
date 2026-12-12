@@ -778,12 +778,12 @@ export const energyPush = (rules, car) => {
  */
 export const createRace = ({
   race, era, year, entrants, grid, plans = {}, practice = {}, seed, crews = {}, strategists = {}, gridPenalties = {}, startTyres = null, sprint = false,
-  forecastAccuracy, rubber = 0, weatherStart = null,
+  forecastAccuracy, rubber = 0, weatherStart = null, liveClimate = false,
 }) => {
   const stream = createStream(`${seed}::race`);
   const laps = Math.max(5, race.laps || 60);
   // RF-SIM-11 / RF-HQ-02: the weather on its own streams; the forecast with the player's weather centre.
-  const timeline = weatherTimeline({ race, laps, seed, cars: entrants.length, accuracy: forecastAccuracy, startState: weatherStart });
+  const timeline = weatherTimeline({ race, laps, seed, cars: entrants.length, accuracy: forecastAccuracy, startState: weatherStart, liveClimate: liveClimate && !sprint });
   const moments = fieldMomentsOf(entrants);
   const circuit = circuitFor(race, year);
   const rules = rulesOf(era, year);
@@ -1588,14 +1588,17 @@ export const beginLapWorld = (state, lap) => {
   const wetness = weather.wetness[Math.min(lap, state.laps)] ?? 0;
   const previousWetness = weather.wetness[Math.max(0, lap - 1)] ?? 0;
   const climate = weatherClass(wetness);
-  // The track: the start's temperature (air and sun, engine/weather) and the afternoon's drift; rain
-  // pulls it towards the air plus the rain's offset (race-weather.json temperature, OpenF1). A cloud
-  // passing in the dry does not move it lap by lap.
+  // RF-SIM-11. The sunset solver already integrated the thermal response
+  // through the pre-race period, rain and sunset. Never relax it twice.
   if (state.trackTempBase !== undefined) {
-    const drift = trackDriftAt(lap, state.laps);
-    const raining = weather.states && weather.states[Math.min(lap, state.laps)] >= WB.states.rainFrom;
-    const target = (raining ? Math.min(state.trackTempBase, trackTargetOf(weather, lap)) : weather.states ? state.trackTempBase : state.trackTempBase - wetness * 16) + drift;
-    state.trackTemp = Math.round((state.trackTemp + (target - state.trackTemp) * WB.temperature.relaxPerLap) * 10) / 10;
+    if (weather.solarTrack) {
+      state.trackTemp = trackTargetOf(weather, lap);
+    } else {
+      const drift = trackDriftAt(lap, state.laps);
+      const raining = weather.states && weather.states[Math.min(lap, state.laps)] >= WB.states.rainFrom;
+      const target = (raining ? Math.min(state.trackTempBase, trackTargetOf(weather, lap)) : weather.states ? state.trackTempBase : state.trackTempBase - wetness * 16) + drift;
+      state.trackTemp = Math.round((state.trackTemp + (target - state.trackTemp) * WB.temperature.relaxPerLap) * 10) / 10;
+    }
     state.trackTemps.push(state.trackTemp);
   }
 

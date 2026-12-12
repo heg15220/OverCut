@@ -904,8 +904,17 @@ export const commentary = (event, names, track) => {
       return t("La pista se seca", "The track is drying");
     case "fastest":
       return t(`Vuelta rápida de ${a}`, `Fastest lap for ${a}`);
-    case "contact":
-      return t(`Toque entre ${a} y ${b}${at}: ${a} daña el coche`, `Contact between ${a} and ${b}${at}: ${a} has damage`);
+    case "contact": {
+      const touch = t(`Toque entre ${a} y ${b}${at}`, `Contact between ${a} and ${b}${at}`);
+      switch (event.outcome) {
+        case "loss": return touch + t(`. ${a} pierde tiempo`, `. ${a} loses time`);
+        case "wing": return touch + t(`. ${a} daña el alerón delantero`, `. ${a} damages the front wing`);
+        case "suspension": return touch + t(`. ${a} rompe la suspensión`, `. ${a} breaks the suspension`);
+        case "puncture": return touch + t(`. ${a} sufre un pinchazo`, `. ${a} has a puncture`);
+        case "retire": return touch + t(`. ${a} abandona`, `. ${a} retires`);
+        default: return touch;
+      }
+    }
     case "swap":
       return t(`Órdenes de equipo: ${b} deja pasar a ${a}`, `Team orders: ${b} lets ${a} through`);
     case "flag":

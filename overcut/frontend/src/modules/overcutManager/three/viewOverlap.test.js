@@ -42,6 +42,15 @@ describe("the pass", () => {
     expect(result.fixes.size).toBe(0);
   });
 
+  it("corrects penetration without hiding the touch for the impacted pair and step only", () => {
+    const cars = [{ id: "a", x: 0, z: 0, heading: 0 }, { id: "b", x: -1, z: box.width - 0.4, heading: 0 }];
+    const move = (time, other) => overlapPass(cars, { ...box, time, incidents: [{ type: "impact", kind: "car", carId: "b", other, t: 10 }] }).fixes.get("b").dz;
+    expect(move(10, "a")).toBeCloseTo(0.4, 9);
+    expect(move(10, "c")).toBeCloseTo(0.4 + box.clearance, 9);
+    expect(move(9.99, "a")).toBeCloseTo(0.4 + box.clearance, 9);
+    expect(move(10.25, "a")).toBeCloseTo(0.4 + box.clearance, 9);
+  });
+
   it("moves the car behind back when nose to tail, sideways to the clearance when alongside; never the car ahead", () => {
     const inLine = overlapPass([{ id: "a", x: 0, z: 0, heading: 0, along: 100 }, { id: "b", x: -(box.length - 0.5), z: 0, heading: 0, along: 94.9 }], box);
     expect(inLine.corrections).toBe(1);

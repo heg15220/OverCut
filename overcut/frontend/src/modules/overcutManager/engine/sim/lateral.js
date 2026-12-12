@@ -373,7 +373,7 @@ export const drawnDepth = (ax, ay, ah, bx, by, bh, width, length) => {
 const TOUCH = -1e-3;
 
 /** GS-07: how far the drawn boxes of cars `i` and `k` (at their current P and lat) sink into each other (<= 0 apart). */
-const drawnPairDepth = (G, sim, i, k) => {
+export const drawnPairDepth = (G, sim, i, k) => {
   if (roughApart(G, sim.P[i], sim.lat[i], sim.P[k], sim.lat[k])) return -1;
   drawnOf(G, sim, i);
   drawnOf(G, sim, k);
@@ -1123,7 +1123,10 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
   const push = (i, j, need) => {
     const before = prev[j] - prev[i];
     const sign = before > 0 ? 1 : before < 0 ? -1 : G.target[j] - G.target[i] >= 0 ? 1 : -1;
-    const deficit = need === undefined ? S - sign * (lat[j] - lat[i]) : need;
+    // A contact candidate may use the safety margin, never the space
+    // occupied by the other car. This does not pull the cars together.
+    const spacing = sim.contactRisk?.(i, j) ? W - TOUCH : S;
+    const deficit = need === undefined ? spacing - sign * (lat[j] - lat[i]) : need;
     if (deficit <= 1e-9) return true;
     // A car let alongside at a car's width (rule 1) may open the clearance at once; a squeeze from the
     // edge passes on to the neighbour (and on through a group three wide).
@@ -1154,7 +1157,7 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
   // the same passes, within the same lateral speed and asphalt, before the Frenet gap is put right again.
   const drawnPush = (i, j) => {
     const depth = drawnPairDepth(G, sim, i, j);
-    if (depth > TOUCH) push(i, j, depth + G.spec.clearance);
+    if (depth > TOUCH) push(i, j, depth + (sim.contactRisk?.(i, j) ? -TOUCH : G.spec.clearance));
     return true;
   };
   for (let pass = 0; pass < G.data.solverPasses; pass += 1) {

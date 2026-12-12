@@ -221,7 +221,9 @@ export const levelFrom = (gltf, asset, renderer = null) => {
     const at = hub ? new THREE.Vector3(-hub[2] - halfBase, hub[1], hub[0]) : node.getWorldPosition(new THREE.Vector3());
     const inverse = new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().copy(node.parent.matrixWorld).invert());
     const up = new THREE.Vector3(0, 1, 0).applyMatrix3(inverse);
-    return { node, x: at.x, z: at.z, up: { x: up.x, y: up.y, z: up.z }, applied: 0 };
+    const radius = asset.metrics?.wheelRadiusM?.[name];
+    const rest = hub && radius > 0 ? radius - at.y : 0;
+    return { node, x: at.x, z: at.z, corner: WHEEL_NODES.indexOf(name), rest, up: { x: up.x, y: up.y, z: up.z }, applied: 0 };
   });
   // RF-SIM-03: the sidewall the model brings painted with ITS compound (a "tyre"/"tire" material: generic_tyre_sof on
   // the 2012 cars) is drawn as plain rubber, so only our compound marking shows (it left a yellow medium band by the
@@ -370,9 +372,9 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
 
   // RF-3D-05 (three/suspension.js): the body's own pitch and roll undone at the wheels, on the placeholder and on every
   // loaded level (a level that arrives later catches up on the next frame).
-  car.userData.setSuspension = (pitch, roll) => {
-    placeholder.userData.setSuspension?.(pitch, roll);
-    levels.forEach((level) => applySuspension(level.userData.suspension, pitch, roll));
+  car.userData.setSuspension = (pitch, roll, offsets) => {
+    placeholder.userData.setSuspension?.(pitch, roll, offsets);
+    levels.forEach((level) => applySuspension(level.userData.suspension, pitch, roll, offsets));
   };
 
   /** Copy the proxy wheel angles onto the GLB wheel nodes of every loaded level. */
@@ -451,7 +453,7 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
   };
 
   const load = ({ entry, distance }) => {
-    loadGltf(entry.file, renderer)
+    return loadGltf(entry.file, renderer)
       .then((gltf) => {
         const object = levelFrom(gltf, asset, renderer);
         paintLevel(object);
@@ -478,7 +480,8 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
 
   // Race: the lightest level now, the others when the camera first comes near enough.
   const distanceOf = (level) => LOD_DISTANCES[level] ?? level * 40;
-  load({ entry: asset.lods[lightest], distance: distanceOf(lightest) });
+  // Resolved also on error: the procedural fallback is then the first level.
+  car.userData.firstLevel = load({ entry: asset.lods[lightest], distance: distanceOf(lightest) });
   let next = lightest - 1; // the next level to ask for
   const world = new THREE.Vector3();
   const eye = new THREE.Vector3();

@@ -1,0 +1,19 @@
+{
+  "$comment": "Horarios locales programados. Se aplican solo en ausencia de hora de sesión. La clave es la fecha del pack (UTC), que en Las Vegas es el domingo. Fuente por evento en https://www.formula1.com/en/racing/{año}/{gp}, con el huso de sites.json. Antes de 2024 sites.json solo recoge una media climatológica.",
+  "status": "sourced",
+  "races": {
+    "2018-04-08": ["bahrain", "18:10", "bahrain"],
+    "2018-09-16": ["marina-bay", "20:10", "singapore"],
+    "2018-11-25": ["yas-marina", "17:10", "united-arab-emirates"],
+    "2019-03-31": ["bahrain", "18:10", "bahrain"],
+    "2019-09-22": ["marina-bay", "20:10", "singapore"],
+    "2019-12-01": ["yas-marina", "17:10", "united-arab-emirates"],
+    "2020-11-29": ["bahrain", "17:10", "bahrain"],
+    "2020-12-06": ["bahrain", "20:10", "sakhir"],
+    "2020-12-13": ["yas-marina", "17:10", "united-arab-emirates"],
+    "2021-11-21": ["lusail", "17:00", "qatar"],
+    "2021-12-05": ["jeddah", "20:30", "saudi-arabia"],
+    "2023-10-08": ["lusail", "20:00", "qatar"],
+    "2023-11-19": ["las-vegas", "22:00", "las-vegas"]
+  }
+}

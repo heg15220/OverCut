@@ -72,9 +72,9 @@ import {
   cleanAirOf, launchLapOf, tyreLifeUsed,
 } from "../race";
 import { byYear, raceBalance } from "../rules";
-import { calibrationFor, damageOf } from "../incidents";
+import { calibrationFor, damageOf, RELIABILITY } from "../incidents";
 import { circuitFor } from "../venue";
-import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimMult, claimTouchStep, defenceExitStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, lineRadio, openDuel, passTellStep, rePassHeld, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, supersedeClaim, trySwitchback, upgradeDive } from "./duel";
+import { DUEL_GEOMETRY, LANE_NAMES, ROLE, SP, battleOf, battleSetup, battleStep, claimMult, claimTouchStep, confirmContact, contactClaim, contactConfirmed, defenceExitStep, drsAllowed, duelGeometrySetup, duelWatch, endDuel, fightOf, lineRadio, openDuel, passTellStep, rePassHeld, resolveClaim, straightAtAttack, straightGapOf, straightMult, straightPassOf, straightPassSetup, straightPassStep, supersedeClaim, trySwitchback, upgradeDive } from "./duel";
 import { alongsideSetup, alongsideStep, bandEdgeCap, exitBlocked, fightRoomAt, fitsAbreast, gateBoxes, lateralSetup, maneuverSetup, rejoin, roomAt, smoothSetup, stepLateral } from "./lateral";
 import { gridSlotOf, positionAt } from "../trackData";
 import { cornerNoiseSigmaOf, coverChanceOf, profileFactorsOf, skillZ, triggerFactorOf } from "../drivers/skills";
@@ -94,7 +94,7 @@ import { ENERGY, cellsFor, energyPlanOf, ersSpecOf, fuelEraOf, fuelFlowOf, lapDe
 import { SC_BALANCE, neutralAfter, neutralLeader, neutralLine, neutralStep, pitClosedFor, scLimit, scRateCap, scSnapshot, unlapExempt, vscDeltaStep, vscRate, vscSnapshot, weaveOf } from "./safetyCar";
 import { TYRE_THERMAL, heatStep, legacyIndexOf, loadOf, windowFor } from "../tyres/thermal";
 import { RACE_DAMAGE, anyDamage, extraLossOf, floorStateOf, freshParts, touchWheelOf, wallDamage, wallHitOf, wingStateOf } from "./raceDamage";
-import { CAUSE, carImpact, contactSpins, contactVictim, cosmeticStep, crashOn, crashSetup, crashStep, crashView, failurePhase, kickOf, lineAt as crashLineAt, lossStep, packDamage, rejoinCar, startRetired, startSpin, startWide } from "./crash";
+import { CAUSE, carImpact, contactSpins, contactVictim, cosmeticStep, crashOn, crashSetup, crashStep, crashView, failurePhase, kickOf, lineAt as crashLineAt, lossStep, rejoinCar, startRetired, startSpin, startWide } from "./crash";
 
 export const SIM_BALANCE = balanceData;
 
@@ -368,7 +368,7 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     unlapSide: null,
     unlapShare: SC_BALANCE.sc.unlapLateralShare,
     // RF-SIM-09: the era's scale of duel touches against f1db (race-reliability.json calibration.stepCollision).
-    collisionScale: calibrationFor(rules.year ?? state.year).stepCollision,
+    collisionScale: calibrationFor(rules.year ?? state.year).stepCollision * RELIABILITY.contact.stepRiskScale,
     // RF-SIM-01 / RF-SIM-02 / RF-DEV-01: the era's power unit and gearbox, fitted to this circuit, and each car's drive state.
     ...driveSetup(rules.year ?? state.year, track, tables, n, rules),
     // SIM-3 (RF-SIM-10, RF-SIM-15): the era's start procedure with its seeded wait, the PRE_START phase if asked for,
@@ -461,7 +461,6 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
   return state;
 };
 
-const PART_EVENT_KEYS = ["frontWing", "rearWing", "floor", "sidepod"];
 
 /**
  * INC-2 (§4.3, §3.2): the events of a part that got worse - `partDamage` {carId, part, wheel?, state, cause} for
@@ -577,6 +576,7 @@ const partsAtLine = (state, i, lap) => {
       if (!car.retireAtLine) {
         car.retireAtLine = lap;
         car.retireCorner = null;
+        car.suspensionFailure = true;
       }
     }
   }
@@ -944,7 +944,7 @@ export const createStepRace = (args) => fromQuickRace(createRace(args), { race: 
 /** The lights go out: grid slots behind the line and every car's first lap planned. */
 const start = (state) => {
   const sim = state._sim;
-  const { tables, balance } = sim;
+  const { tables } = sim;
   sim.started = true;
   // SIM-3 (RNF-05): what the PRE_START did to the drive state is dropped, so the race is the one without it.
   if (sim.pre) sim.drive = createDrive(sim.n);
@@ -965,6 +965,17 @@ const start = (state) => {
     sim.drive.gear[i] = 1;
     beginLap(state, i, 1, 0);
   });
+  // RF-SIM-09: the start plan nominates candidates only. Group members
+  // can meet different neighbours, especially after a poor launch.
+  const groups = state.turnOne?.contacts || [];
+  const zone = tables.attacks.find((z) => z.corner === state.turnOne?.corner);
+  sim.openingGroups = groups.map(({ ids }) => ids.map((id) => state.cars.findIndex((car) => car.id === id)).filter((i) => i >= 0));
+  sim.openingFrom = zone?.tau ?? 0;
+  sim.openingTo = zone?.exitTau;
+  sim.contactRisk = (i, j) => (sim.claimOther[i] === j && contactClaim(sim, i)) ||
+    (sim.claimOther[j] === i && contactClaim(sim, j)) ||
+    (sim.t1Tau[i] >= 0 && sim.t1Tau[j] >= 0 && sim.tau[i] >= sim.openingFrom && sim.tau[j] >= sim.openingFrom &&
+      sim.openingGroups.some((group) => group.includes(i) && group.includes(j)));
   // RF-SIM-10: race control watches the lights (the quick mode's check and stream); not after a wet start behind
   // the safety car (SIM-C4, GS-12: race.js launchLapOf).
   if (launchLapOf(state) === 1) jumpStartChecks(state, state.cars.filter((car) => car.status === "running"), 1);
@@ -1100,7 +1111,7 @@ const beginLap = (state, i, lap, t) => {
     budget = (budget + i * START_SPACING + (t1?.launch[car.id] || 0)) / (1 - sim.tau[i]);
   }
   sim.t1Tau[i] = -1;
-  // RF-SIM-09: a first-corner touch happens at that corner's apex on lap 1.
+  // RF-SIM-09: the apex bounds the opening risk window if no exit is mapped.
   if (t1 && t1.outcomes[car.id]) sim.t1Tau[i] = apexTauOf(sim, t1.corner, sim.streams.incidents);
   // Lift and coast (powertrain.js coastPlan): on the lean mix the car coasts before the braking
   // zones instead of losing the mix's time evenly; the budget gives that time to the coasting.
@@ -1123,8 +1134,8 @@ const beginLap = (state, i, lap, t) => {
     sim.mistakeTau[i] = apexTauOf(sim, corner, stream);
   }
   sim.failTau[i] = -1;
-  // A car whose race ends in the first corner does not roll a failure on that lap (as in the quick mode).
-  const failure = t1 && t1.outcomes[car.id]?.kind === "retire" ? null : rollFailure(state, car, lap, sim.streams.incidents);
+  // A predicted retirement need not occur. Keep the independent failure check.
+  const failure = rollFailure(state, car, lap, sim.streams.incidents);
   if (failure) {
     const inc = sim.streams.incidents;
     let at;
@@ -2075,15 +2086,12 @@ const RETIRE_AT_LINE_TAU = 0.97;
  * RF-SIM-09: car `i` reaches the first corner's touch of state.turnOne (the quick mode's
  * outcome, on the road): retirement there, or its delay, damage or puncture. True if it is out.
  */
-const firstCorner = (state, i, lap) => {
+const firstCorner = (state, i, other, lap) => {
   const sim = state._sim;
   const plan = state.turnOne;
   const car = state.cars[i];
   const outcome = plan.outcomes[car.id];
-  const contact = plan.contacts.find((row) => row.ids.includes(car.id));
-  const otherId = contact ? contact.ids.find((id) => id !== car.id) : null;
-  // INC-1 (§3.2): the other car of the touch, for the impact the view draws.
-  const other = otherId ? state.cars.findIndex((item) => item.id === otherId) : -1;
+  const otherId = state.cars[other].id;
   if (outcome.kind === "retire") {
     pushEvent(state, lap, { type: "contact", carId: car.id, otherId, corner: plan.corner, outcome: "retire", turnOne: true });
     if (sim.crash) touchOf(state, i, other, outcome, 0, plan.corner);
@@ -2095,6 +2103,40 @@ const firstCorner = (state, i, lap) => {
   sim.delay[i] += sim.crash ? touchOf(state, i, other, outcome, lost, plan.corner) : lost;
   sim.afterIncident();
   return false;
+};
+
+/** Resolve both outcomes from one snapshot. Do not assign everyone in
+ * a multi-car plan to the first driver, or charge absent partners later. */
+export const openingContacts = (state) => {
+  const sim = state._sim;
+  if (!sim.openingGroups?.length) return;
+  if (state.safetyCar || sim.red) {
+    sim.openingGroups.length = 0;
+    sim.t1Tau.fill(-1);
+    return;
+  }
+  let pending = false;
+  for (const group of sim.openingGroups) {
+    for (const i of group) {
+      if (sim.t1Tau[i] < 0) continue;
+      const end = Math.max(sim.t1Tau[i], sim.openingTo ?? 0);
+      if (!sim.active[i] || sim.laps[i] !== 0 || sim.tau0[i] > end) sim.t1Tau[i] = -1;
+      else pending = true;
+    }
+    const hits = [];
+    for (const i of group) {
+      if (sim.t1Tau[i] < 0 || sim.tau[i] < sim.openingFrom) continue;
+      const other = group.find((j) => j !== i && sim.t1Tau[j] >= 0 && sim.tau[j] >= sim.openingFrom && contactConfirmed(sim, i, j));
+      if (other !== undefined) hits.push({ i, other });
+    }
+    for (const { i, other } of hits) {
+      sim.t1Tau[i] = -1;
+      const from = state.events.length;
+      firstCorner(state, i, other, 1);
+      confirmContact(state, i, other, from);
+    }
+  }
+  if (!pending) sim.openingGroups.length = 0;
 };
 
 /**
@@ -2121,15 +2163,11 @@ const checkpoints = (state, i, from, to) => {
   // SIM-8 trafico-sesion: a session's car has no first-corner plan, no pit wall and no duels.
   const session = sim.mode === SIM_MODE.SESSION;
 
-  if (!session && sim.t1Tau[i] >= 0 && (sim.t1Tau[i] > from && sim.t1Tau[i] <= to)) {
-    sim.t1Tau[i] = -1;
-    if (firstCorner(state, i, lap)) return;
-  }
   // RF-SIM-09: a suspension broken in a touch - the car limps to the line and stops there (INC-2: or pulls over after
   // race-damage.json suspension.limpMaxSec of limping, whichever comes first: same retirement, same lap).
   const limpedOut = Boolean(sim.crash) && sim.crash.limpSince[i] > 0 && sim.clock - sim.crash.limpSince[i] >= RACE_DAMAGE.suspension.limpMaxSec;
   if (car.retireAtLine && lap >= car.retireAtLine && (to >= RETIRE_AT_LINE_TAU || limpedOut)) {
-    retireCar(state, i, "collision", car.retireCorner ?? null);
+    retireCar(state, i, car.suspensionFailure ? "mechanical" : "collision", car.retireCorner ?? null);
     return;
   }
   if (sim.crash && sim.crash.symptomTau[i] >= 0 && sim.crash.symptomTau[i] <= to) {
@@ -2269,7 +2307,10 @@ const checkpoints = (state, i, from, to) => {
     trySwitchback(state, i, target, gap);
   }
   // SIM-8: the exit of a claimed corner whose incident roll left a touch on the outside or a squeeze there.
-  if (sim.claimTau[i] >= 0 && (sim.claimTau[i] > from && sim.claimTau[i] <= to)) resolveClaim(state, i);
+  if (sim.claimTau[i] > from && sim.claimTau[i] <= to && sim.claimTau[i] >= 0) {
+    if (contactClaim(sim, i)) sim.claimDue[i] = 1;
+    else resolveClaim(state, i);
+  }
 };
 
 /**
@@ -3261,8 +3302,6 @@ export const stepOnce = (state) => {
   for (let i = 0; i < sim.n; i += 1) if (Number.isFinite(exitWatch[i]) && sim.lane.exitT0[i] < sim.clock) exitLineStep(state, i);
   // SIM-C2 (GS-04): the phases of the passes driven on a DRS straight, told when made (before they are settled).
   straightPassStep(state);
-  // SIM-C3 (AUD-C11): a touch on the inside is paid where the two meet.
-  claimTouchStep(state);
   settleDuels(state);
   // OVT-1 (OVERTAKE-AI §5.4, §5.5, §5.6): the claims at their apex or exit are judged on the road, SIDE_BY_SIDE goes on -
   // before the passes are told, so a claim lost there is never told (nothing with every flag off).
@@ -3278,6 +3317,8 @@ export const stepOnce = (state) => {
   battleStep(state);
   // SIM-2 (RF-SIM-07): sideways, inside the measured asphalt, nobody on top of anybody (lateral.js).
   stepLateral(sim, ROLE.NONE, physicsData.mistake, sim.balance.blueFlags.yieldShare);
+  openingContacts(state);
+  claimTouchStep(state);
   driveStep(state);
   if (sim.field) stepRaceField(state);
   if (sim.cooling > 0) coolStep(state);

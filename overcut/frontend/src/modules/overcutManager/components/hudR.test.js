@@ -299,7 +299,11 @@ describe("INC-6 · the HUD on the engine's real incident data", () => {
     // Two worker snapshots as raceSession.js sends them (INC_TRAIL_KEYS): the car hits the wall between them.
     const a = { mo: [0], yw: [0], sf: [0], sk: [0], skr: [0], dm: [0], lp: [100] };
     const b = { mo: [5], yw: [40], sf: [4], sk: [2], skr: [60], dm: [trailPack({ frontWing: 2, susp: [0, 2, 0, 0], puncture: [false, false, false, true] })], lp: [55] };
-    const pose = incidentAt(a, b, 0.9, 0, b);
+    // Damage, smoke and limp start at the impact sample, never at the
+    // midpoint of the interpolation interval leading up to it.
+    const before = incidentAt(a, b, 0.9, 0);
+    expect(before).toMatchObject({ damage: null, motion: 0, smoke: null, limp: 1 });
+    const pose = incidentAt(a, b, 1, 0);
     const car = { id: "x", damageLive: { frontWing: "perfect", floor: "perfect", lossSecPerLap: 1.7 } };
     const map = damageMapOf(carAtPose(car, pose));
     expect(map.frontWing).toBe(2);
@@ -315,7 +319,7 @@ describe("INC-6 · the HUD on the engine's real incident data", () => {
     expect(unpackDamage(packed)).toMatchObject({ frontWing: 2, susp: [0, 2, 0, 0] });
     expect(trailUnpack(packed)).toMatchObject({ frontWing: 2, susp: [0, 2, 0, 0] });
     // Before the hit (the snapshot before): nothing lit, though the worker's latest snapshot already says so.
-    expect(damageMapOf(carAtPose({ id: "x", damageLive: { frontWing: "heavy" } }, incidentAt(a, b, 0.1, 0, a)))).toBeNull();
+    expect(damageMapOf(carAtPose({ id: "x", damageLive: { frontWing: "heavy" } }, incidentAt(a, b, 0.1, 0)))).toBeNull();
     // Without the contract in the trail the car is shown as the worker sent it.
     const plain = { id: "y", damageLive: { frontWing: "light" } };
     expect(carAtPose(plain, { progress: 1 })).toBe(plain);

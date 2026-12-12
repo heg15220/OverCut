@@ -64,15 +64,18 @@ const measure = (name, start) => {
 };
 
 const parsed = new Map();
+const speculative = new Set();
 
 /**
  * Parsed glTF for an absolute asset URL, once per session. `family` picks the Cache Storage family
  * (cacheStore.namedCache): the cars' by default, the helmets' for three/assets/helmets.js.
  */
-export const loadGltfUrl = (url, renderer, { family = null, label = url } = {}) => {
+export const loadGltfUrl = (url, renderer, { family = null, label = url, prefetch = false } = {}) => {
+  if (!prefetch) speculative.delete(url);
   if (!parsed.has(url)) {
     const start = now();
-    const pending = fetchCached(url, { family }).then((buffer) => {
+    if (renderer) gltfLoader(renderer);
+    const pending = fetchCached(url, { family, prefetch }).then((buffer) => {
       measure(`mn:glb-fetch ${label}`, start);
       const parseStart = now();
       return gltfLoader(renderer)
@@ -82,7 +85,10 @@ export const loadGltfUrl = (url, renderer, { family = null, label = url } = {}) 
           return gltf;
         });
     });
-    pending.catch(() => parsed.delete(url));
+    pending.catch(() => {
+      if (parsed.get(url) === pending) parsed.delete(url);
+    });
+    if (prefetch) speculative.add(url);
     parsed.set(url, pending);
   }
   return parsed.get(url);
@@ -92,4 +98,25 @@ export const loadGltfUrl = (url, renderer, { family = null, label = url } = {}) 
 export const loadGltf = (path, renderer) => loadGltfUrl(assetUrl(path), renderer, { label: path });
 
 /** Forget parsed files (tests, or after a manifest change in development). */
-export const clearParsed = () => parsed.clear();
+export const clearParsed = () => {
+  parsed.clear();
+  speculative.clear();
+};
+
+/** RF-3D-01, RNF-02/04. During strategy run Basis and meshopt once.
+ * A race can take over any pending promise. Keep at most one speculative
+ * grid when the user simulates the race or changes career. */
+export async function prepareGrid(files, support, cancelled) {
+  const wanted = new Set(files.map(path => assetUrl(path)));
+  for (const url of speculative) {
+    if (wanted.has(url)) continue;
+    parsed.delete(url);
+    speculative.delete(url);
+  }
+  for (const path of files) {
+    if (cancelled()) return;
+    // Keep at most one idle parse competing with the running screen.
+    // eslint-disable-next-line no-await-in-loop
+    await loadGltfUrl(assetUrl(path), support, { label: path, prefetch: true }).catch(() => {});
+  }
+}

@@ -104,7 +104,7 @@ import { contactConfirmMetres, contactOutcome, contactRetireShare, crowdFactor, 
 import { coldForPass, gripC, windowFor } from "../tyres/thermal";
 import { drsOpen } from "../rules";
 import { pushEvent, wetnessAt } from "./lapModel";
-import { LANE, LANE_NAMES, LATERAL, fightRoomAt, fitsAbreast } from "./lateral";
+import { LANE, LANE_NAMES, LATERAL, drawnPairDepth, fightRoomAt, fitsAbreast } from "./lateral";
 import { dAt } from "./trackTables";
 import physicsData from "../../data/balance/race-physics.json";
 import { DRIVER_BALANCE, contactFactorOf, coverChanceOf, lateBrakeMetresOf, passSkillTerm, skillZ, switchbackSkillTerm, triggerFactorOf } from "../drivers/skills";
@@ -196,7 +196,7 @@ const duelEvent = (state, a, b, phase, extra = {}) => {
 export const DUEL_GEOMETRY = physicsData.duel.geometry;
 
 /** SIM-8: what a claim leaves for the corner's exit (claimKind). */
-const CLAIM = { NONE: 0, CONTACT_EXIT: 1, SQUEEZE: 2, CONTACT_ENTRY: 3 };
+export const CLAIM = { NONE: 0, CONTACT_EXIT: 1, SQUEEZE: 2, CONTACT_ENTRY: 3 };
 
 /**
  * SIM-8 (SIM-FISICA §3.5): the per-pair state of the fights (allocated once, RNF-01). `pairTries[i·n+j]` the
@@ -210,6 +210,7 @@ export const duelGeometrySetup = (n) => ({
   pairSwitch: new Int32Array(n * n),
   claimTau: new Float64Array(n).fill(-1),
   claimKind: new Uint8Array(n),
+  claimDue: new Uint8Array(n),
   claimOther: new Int32Array(n).fill(-1),
   claimVictim: new Int32Array(n).fill(-1),
   claimCorner: new Int32Array(n),
@@ -309,12 +310,21 @@ export const resetFight = (sim, i) => {
 
 /** SIM-8: leave the claim's incident (a touch or a squeeze) for the exit of the corner, on the attacker `a`. */
 const leaveClaim = (sim, a, b, kind, victim, zone) => {
+  sim.claimDue[a] = 0;
   sim.claimTau[a] = zone.exitTau;
   sim.claimKind[a] = kind;
   sim.claimOther[a] = b;
   sim.claimVictim[a] = victim;
   sim.claimCorner[a] = zone.corner || 0;
   sim.claimSign[a] = zone.sign || 1;
+};
+
+const clearClaim = (sim, a) => {
+  sim.claimTau[a] = -1;
+  sim.claimDue[a] = 0;
+  sim.claimKind[a] = CLAIM.NONE;
+  sim.claimOther[a] = -1;
+  sim.claimVictim[a] = -1;
 };
 
 /**
@@ -330,10 +340,7 @@ export const resolveClaim = (state, a) => {
   const victim = sim.claimVictim[a];
   const corner = sim.claimCorner[a] || null;
   const sign = sim.claimSign[a];
-  sim.claimTau[a] = -1;
-  sim.claimKind[a] = CLAIM.NONE;
-  sim.claimOther[a] = -1;
-  sim.claimVictim[a] = -1;
+  clearClaim(sim, a);
   const lap = sim.laps[a] + 1;
   if (b < 0 || !sim.active[a] || !sim.active[b] || sim.inPit[a] !== 0 || sim.inPit[b] !== 0) return;
   // Neutralised before the exit (safety car, VSC, red flag): the fight is off, and so is what it left there.
@@ -360,19 +367,19 @@ export const resolveClaim = (state, a) => {
   logDuel(state, { t: round(sim.clock), lap, corner, attacker: state.cars[a].id, defender: state.cars[b].id, outcome: "squeeze", kind: backOut ? "back-out" : "push-wide", victim: state.cars[victim].id, by: state.cars[other].id });
 };
 
-/**
- * SIM-C3 (AUD-C11 motor, GS-05), every step after the cars moved: a touch on the inside left by a claim is paid the
- * first step the two boxes are together (contactConfirmed), so the touch the view and the sound get is one they can
- * show; if they never get that close it is paid at the corner's exit as before (checkpoints, resolveClaim). The roll
- * was made at the attack point; nothing new is drawn here.
- */
+/** RF-SIM-07/09. A roll opens a risk window, not a guaranteed impact.
+ * Evaluate the pair only after both longitudinal and lateral solvers.
+ * Squeezes keep their own rules and never count as a collision. */
+export const contactClaim = (sim, a) => sim.claimKind[a] === CLAIM.CONTACT_ENTRY || sim.claimKind[a] === CLAIM.CONTACT_EXIT;
+
 export const claimTouchStep = (state) => {
   const sim = state._sim;
   if (!sim.claimKind) return;
-  for (let a = 0; a < sim.n; a += 1) {
-    if (sim.claimKind[a] !== CLAIM.CONTACT_ENTRY) continue;
+  for (let a = 0; a < sim.n; a++) {
+    if (!contactClaim(sim, a)) continue;
     const b = sim.claimOther[a];
-    if (b >= 0 && sim.active[a] && sim.active[b] && sim.inPit[a] === 0 && sim.inPit[b] === 0 && contactConfirmed(sim, a, b)) resolveClaim(state, a);
+    if (sim.claimDue[a] || state.safetyCar || sim.red || !sim.active[a] || !sim.active[b] ||
+        sim.inPit[a] || sim.inPit[b] || contactConfirmed(sim, a, b)) resolveClaim(state, a);
   }
 };
 
@@ -1115,6 +1122,10 @@ export const endDuel = (sim, i) => {
  */
 const contact = (state, a, b, corner, stream, lap, kind = "entryInside") => {
   const sim = state._sim;
+  if (!contactConfirmed(sim, a, b)) {
+    if (sim.tac) sim.tac.contactH[a] = 1;
+    return;
+  }
   const drawn = stream.chance(0.5) ? b : a;
   let outcome = contactOutcome(stream);
   // OVT-1 (OVERTAKE-AI §5.12): which touches end the race - the shape of this claim's touch, normalised by era.
@@ -1148,33 +1159,30 @@ const contact = (state, a, b, corner, stream, lap, kind = "entryInside") => {
   stewards(state, a, b);
 };
 
-/**
- * SIM-C3 (F1M24-CHINA §3.3 `contact {confirmed}`, AUD-C11 motor; RF-SIM-09, RF-3D-04): is the touch between `a` and
- * `b` one the view can show - their boxes of the era within race-reliability.json `contact.confirmMetres` of each
- * other along and across the road (lateral.js frame) right now? A touch rolled at the attack point with the attacker
- * still lengths behind is a racing incident the stewards look at, not an impact to hear or see.
- */
+/** RF-SIM-09 / RF-3D-03. The very same oriented boxes as the lateral
+ * solver. Traffic following distances and lap shares are not footprints. */
 export const contactConfirmed = (sim, a, b) => {
-  const len = sim.tables.length;
-  const { carLength: L, carWidth: W } = sim.side.spec;
-  const m = contactConfirmMetres();
-  // Along the road: nose to nose within the closest a car may follow another (traffic.minGapMetres, at least a
-  // length) plus the margin - the boxes touch end to end or overlap side by side.
-  const closest = Math.max(L, sim.balance && sim.balance.traffic ? sim.balance.traffic.minGapMetres : L);
-  const along = Math.abs(wrapHalf(sim.P[a] - sim.P[b])) * len - closest;
-  const across = Math.abs(sim.lat[a] - sim.lat[b]) - W;
-  return along <= m && across <= m;
+  if (a === b || a < 0 || b < 0 || !sim.side?.track) return false;
+  if (sim.active && (!sim.active[a] || !sim.active[b])) return false;
+  if (sim.inPit?.[a] || sim.inPit?.[b] || sim.crash?.off?.[a] || sim.crash?.off?.[b]) return false;
+  if (Math.abs(wrapHalf(sim.P[a] - sim.P[b])) * sim.tables.length > sim.side.reach) return false;
+  return drawnPairDepth(sim.side, sim, a, b) >= -contactConfirmMetres();
 };
 
-/** SIM-C3: mark the contact (or collision retirement) events told since index `from` with `confirmed` and the time. */
-const confirmContact = (state, a, b, from) => {
+// Stamp the accepted pair before sending events to the worker. The victim
+// may have retired by now, so never re-test against its post-impact state.
+export const confirmContact = (state, a, b, from) => {
   const sim = state._sim;
-  const confirmed = contactConfirmed(sim, a, b);
-  for (let k = from; k < state.events.length; k += 1) {
+  // A launch plan and a duel can nominate the same pair. Consume that
+  // duel here so one impact cannot roll damage a second time.
+  if (sim.claimOther?.[a] === b && contactClaim(sim, a)) clearClaim(sim, a);
+  if (sim.claimOther?.[b] === a && contactClaim(sim, b)) clearClaim(sim, b);
+  for (let k = from; k < state.events.length; k++) {
     const event = state.events[k];
     if (event.type === "contact" || (event.type === "dnf" && event.reason === "collision")) {
-      event.confirmed = confirmed;
-      if (event.t === undefined) event.t = r3(sim.clock);
+      event.confirmed = true;
+      event.otherId = state.cars[event.carId === state.cars[a].id ? b : a].id;
+      event.t = r3(sim.clock);
     }
   }
 };
@@ -1702,10 +1710,7 @@ const finishClaim = (state, a, extra) => {
  */
 const dropSqueeze = (sim, a) => {
   if (sim.claimKind && sim.claimKind[a] === CLAIM.SQUEEZE) {
-    sim.claimTau[a] = -1;
-    sim.claimKind[a] = CLAIM.NONE;
-    sim.claimOther[a] = -1;
-    sim.claimVictim[a] = -1;
+    clearClaim(sim, a);
   }
   const entry = sim.tac.ckEntry[a];
   if (entry && entry.squeeze) {

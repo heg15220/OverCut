@@ -151,7 +151,7 @@ import { BROADCAST, battleTrendOf, broadcastViewOf, lapClockOf, radioNowOf, rpmS
 import "./styles/hudR2.css";
 
 // three.js is only fetched when a race is watched in 3D, so the rest of OverCut stays light.
-const Race3D = React.lazy(() => import("../three/Race3D"));
+import CircuitLoading, { CircuitScene, useCircuitView } from "./CircuitLoading";
 
 /** Overhead camera widths, in metres of track across the screen. */
 const ZOOMS = [70, 130, 280];
@@ -465,7 +465,7 @@ function LiveStepRace({ args, onFinished, title }) {
     return () => client.dispose();
   }, [args]);
   if (error) return <div className="lv-loading">{t(`Error del motor de carrera: ${error}`, `Race engine error: ${error}`)}</div>;
-  if (!source) return <div className="lv-loading">{t("Preparando la carrera…", "Preparing the race…")}</div>;
+  if (!source) return <CircuitLoading phase="engine" race={args.race} year={args.year} session={title || t("Carrera", "Race")} />;
   return <RaceView source={source} onFinished={onFinished} title={title} />;
 }
 
@@ -538,6 +538,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const view = mirrorHeld && mirrorCamera ? "camera" : ffShown.view;
   const cameraMode = mirrorHeld && mirrorCamera ? mirrorCamera : cameraModeOf(view, ffShown.camera);
   const in3D = has3D && cameraMode !== "map";
+  const sceneView = useCircuitView(in3D);
   const in3DRef = useRef(in3D);
   in3DRef.current = in3D;
   const zoom = 1;
@@ -628,7 +629,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   // speed repaint from the loop below, without a React render per frame (RNF-02).
   const broadcastPump = useRef(null);
   const telemetryBus = useTelemetryBus();
-  playRef.current = { playing: playing && !auto.held, auto, playingRaw: playing };
+  playRef.current = { playing: playing && !auto.held, auto, playingRaw: playing, loading: sceneView.loading };
   const repaint = () => setFrame((value) => (value + 1) % 1e9);
 
   // Skips (next event, one lap, to the flag) land here, whenever the engine answers.
@@ -658,6 +659,10 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       const time = now();
       const dt = Math.min(0.1, (time - last) / 1000);
       last = time;
+      if (playRef.current.loading) {
+        handle = raf(tick);
+        return;
+      }
       const { playing: isPlaying, auto: playback, playingRaw } = playRef.current;
       // HUD-4: a replay runs on its own clock, in real time, while the race clock is held.
       if (replayRef.current && playingRaw) replayClock.current += dt;
@@ -1035,7 +1040,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   // HUD-C3 (hook of LOOK-C3): the session three/sky.js lights - the circuit, the day and the local start hour
   // the strip already uses (pack, climate or fallback); absent fields = the site's own.
   const raceSession = useMemo(
-    () => ({ circuitId: current.race?.circuitId ?? null, date: current.race?.date ?? null, startLocal: clockLabel(raceStart.startSec).slice(0, 5) }),
+    () => ({ circuitId: current.race?.packCircuitId ?? current.race?.circuitId ?? null, date: current.race?.date ?? null, startLocal: clockLabel(raceStart.startSec).slice(0, 5) }),
     [current.race, raceStart],
   );
   const clock = clockLabel(raceStart.startSec + procedureClock.current + Math.max(0, tau.current));
@@ -1319,6 +1324,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     <ImmersiveHost active={shell.immersive} portal={shell.canZone}>
     <div
       ref={rootRef}
+      data-loading-3d={sceneView.loading ? "" : undefined}
       className={`lv lv--race${in3D ? " is-3d" : ""}${replay ? " is-replay" : ""}${zoned ? " is-zoned" : ""}${shell.immersive ? " is-immersive" : ""}`}
       style={{ ...zoneStyleOf(zones), "--hud-fade": String(Math.round(hudFade * 1000) / 1000) }}
       data-engine={source.kind}
@@ -1334,10 +1340,20 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       <StatusStrip flag={flag} clock={clock} airTemp={conditions.airC} rainChance={rainChance ?? current.weather.forecast ?? 0} rainRate={frameWeather?.rainRate} cloud={frameWeather?.radar?.cloud} change={change} trackTemp={trackTemp} wetness={wetness} waterMm={conditions.waterMm} rubber={conditions.rubber} rubberBand={conditions.rubberLevel ?? null} notes={[current.year, ...eraNotes].join(" · ")} raceControl={raceControlNow} />
       {frameWeather?.radar && <WeatherRadar radar={frameWeather.radar} surface={frameWeather.surface} circuit={circuit} />}
 
+      {sceneView.loading && (
+        <CircuitLoading phase={sceneView.phase} circuit={circuit} race={current.race} year={current.year} session={title || t("Carrera", "Race")}
+          onMap={() => { setMirrorHeld(false); setView("map"); }} />
+      )}
       <div className="lv-stage">
-        {in3D ? (
-          <React.Suspense fallback={<div className="lv-loading">{t("Cargando el circuito en 3D…", "Loading the circuit in 3D…")}</div>}>
-            <Race3D
+        {sceneView.mounted && (
+          <CircuitScene
+              active={in3D}
+              onPhase={sceneView.onPhase}
+              onFailure={() => {
+                sceneView.onPhase("module");
+                setMirrorHeld(false);
+                setView("map");
+              }}
               circuit={circuit}
               year={current.year}
               round={current.race?.round ?? null}
@@ -1373,8 +1389,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
               // INCIDENTS INC-5 §3.2: the engine's impact, partLost, debris and marshals events for the debris and marshals.
               incidents={visibleEvents}
             />
-          </React.Suspense>
-        ) : (
+        )}
+        {!in3D && (
           <RaceStage
             circuit={circuit}
             year={current.year}

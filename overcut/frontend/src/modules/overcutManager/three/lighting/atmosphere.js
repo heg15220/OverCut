@@ -9,12 +9,15 @@
  */
 import * as THREE from "three";
 import A from "../../data/balance/atmosphere.json";
+import NIGHT from "../../data/balance/floodlights.json";
 import R from "../../data/balance/radar.json";
 import LOOK from "../../data/balance/view-look.json";
 import { corner } from "../../engine/weather/radar";
 import { hash01 } from "../rain/seeded";
 
 const cloud = LOOK.lighting.cloudShadow;
+const air = NIGHT.air;
+const skyTint = new THREE.Color();
 const mix = (a, b, t) => a + (b - a) * t;
 const half = A.coverageCells / 2;
 
@@ -72,6 +75,7 @@ export const createVolume = () => {
       ocTwilight: { value: new THREE.Color() },
       ocHaze: { value: new THREE.Color() },
       ocRain: { value: 0 },
+      ocDark: { value: 0 },
       ocAge: { value: 0 },
     },
     dispose() {
@@ -93,9 +97,17 @@ export const setVolume = (field, rig, camera, drift, tau) => {
   u.ocAge.value = tau;
   u.ocHaze.value.set(rig.fog.colour);
   u.ocDirect.value.set(sun.colour).multiplyScalar(A.direct * sun.intensity / LOOK.sky.sun.intensityMax);
-  u.ocAmbient.value.set(hemi.sky).multiplyScalar(A.ambient * hemi.intensity / LOOK.sky.hemi.intensity);
-  u.ocGlow.value.set(flood.colour).multiplyScalar(A.floodBounce * flood.weight * (1 + rain));
-  u.ocTwilight.value.set(sun.colour).multiplyScalar(A.twilightScatter * 4 * rig.dayWeight * (1 - rig.dayWeight) * (1 - rain));
+  // The hemisphere used on paint includes the reflector banks. Its
+  // artificial component does not light kilometres of cloud like a sun.
+  const dark = 1 - rig.dayWeight;
+  const dusk = 4 * rig.dayWeight * dark * rig.sky.afterglow * (1 - rain);
+  u.ocHaze.value.lerp(skyTint.set(rig.sky.duskMist ?? air.duskMist), dusk * 0.59);
+  u.ocDark.value = dark;
+  u.ocAmbient.value.set(hemi.sky).lerp(skyTint.set(air.moonFill), dark).lerp(skyTint.set(air.duskSky), dusk)
+    .multiplyScalar(A.ambient * hemi.intensity / LOOK.sky.hemi.intensity * mix(1, air.ambientShare, dark));
+  u.ocGlow.value.set(flood.colour).lerp(skyTint.set(rig.sky.glow), air.cloudTint)
+    .multiplyScalar(A.floodBounce * flood.weight * air.bounceShare * (rig.sky.cloudGain ?? 1) * (1 + rain));
+  u.ocTwilight.value.set(air.lastLight).multiplyScalar(A.twilightScatter * dusk);
 };
 
 // The view and light loop counts are compile-time constants per quality. Derivatives
@@ -109,7 +121,7 @@ const volumeGLSL = (quality) => /* glsl */ `
   uniform vec3 ocOrigin, ocSun, ocDirect, ocAmbient, ocGlow, ocHaze, ocTwilight;
   uniform vec4 ocLayer;
   uniform vec2 ocWind;
-  uniform float ocRain, ocAge;
+  uniform float ocRain, ocAge, ocDark;
 
   vec2 ocLattice(vec2 p) {
     vec2 uv = floor(p) + smoothstep(vec2(0.0), vec2(1.0), fract(p)) + 0.5;
@@ -119,7 +131,11 @@ const volumeGLSL = (quality) => /* glsl */ `
   float ocShape(vec3 p) {
     float h = (p.y - ocLayer.x) / ocLayer.y;
     if (h <= 0.0 || h >= 1.0) return 0.0;
-    float large = ocLayer.w - ocLattice((p.xz - ocWind) / ${f(cloud.cellM)}).r;
+    vec2 column = (p.xz - ocWind) / ${f(cloud.cellM)};
+    // Shear the vertical boundary progressively with height. Keep the
+    // mid-layer aligned with the solar shadow sampled on the CPU.
+    column += ocDark * (h - 0.5) * vec2(0.52, -0.29);
+    float large = ocLayer.w - ocLattice(column).r;
     if (large < -0.32) return 0.0;
     // Condensation near the base. The narrower top erodes first except in a rain deck.
     float shell = smoothstep(0.0, 0.14, h) * (1.0 - smoothstep(0.56, 1.0, h));
@@ -129,6 +145,10 @@ const volumeGLSL = (quality) => /* glsl */ `
     float textureGain = ${f(A.detailGain)} * billow;
     #if OC_STEPS > 3
       textureGain += ${f(A.erosionGain)} * (textureLod(ocDetail, uvw.zxy * 3.13, 0.0).r - 0.5);
+      #if OC_STEPS > 8
+        vec3 wisps = uvw.yzx * 7.31 + vec3(billow * 0.059);
+        textureGain += ocDark * ${f(A.erosionGain)} * (textureLod(ocDetail, wisps, 0.0).r - 0.5);
+      #endif
     #endif
     float shape = large + textureGain - (1.0 - shell) * (0.25 - 0.12 * ocRain);
     float cover = smoothstep(-${f(cloud.edge)}, ${f(cloud.edge)}, shape);
@@ -156,7 +176,9 @@ const volumeGLSL = (quality) => /* glsl */ `
     #if OC_STEPS == ${A.viewSteps.reflection}
       if (rd.y <= 0.0) return background;
     #endif
-    vec3 clearSky = mix(ocHaze, background, smoothstep(0.0, 0.18, rd.y));
+    vec3 clearSky = mix(ocHaze, background, smoothstep(0.0, mix(0.18, 0.39, ocDark), rd.y));
+    float glow = pow(max(dot(rd,ocSun),0.0), 8.0);
+    clearSky += ocTwilight * glow * exp(-abs(rd.y) * 5.0);
     if (rd.y <= 0.0 || ocLayer.w <= 0.0) return clearSky;
     const float limit = ${f(A.maxRangeM)};
     float entry = max(0.0, (ocLayer.x - ocOrigin.y) / rd.y);
@@ -175,6 +197,10 @@ const volumeGLSL = (quality) => /* glsl */ `
     vec2 baseXZ = ocOrigin.xz + rd.xz * entry;
     float cell = ocLattice((baseXZ - ocWind * ${f(R.cellDrift[0])}) / ${f(R.cellSpacingM[0])}).g;
     float storm = 1.0 - ocRain * ${f(A.rainContrast)} * smoothstep(0.07, 0.92, cell);
+    // Lamp bounce is local to the circuit. Cloud directly overhead can
+    // catch it, distant clouds have only the cool diffuse illumination.
+    vec2 radial = baseXZ / ${f(air.bounceReachM)};
+    float local = 1.0 / (1.0 + dot(radial,radial));
     // Vary the underside with the advected storm cell. The exposed deck is
     // brighter than the dense cores, even under diffuse light at full cover.
     #if OC_STEPS > 3
@@ -182,13 +208,14 @@ const volumeGLSL = (quality) => /* glsl */ `
       float folds = textureLod(ocDetail, vec3(deck * 0.6, ocAge * 0.01) / ${f(A.detailCells)}, 0.0).r;
       float eddies = textureLod(ocDetail, vec3(deck.yx * 2.4, ocAge * 0.02) / ${f(A.detailCells)}, 0.0).r;
       float relief = (folds - 0.5) + 0.38 * (eddies - 0.5);
-      storm *= 1.0 - ocRain * ${f(A.rainContrast)} * relief;
+      storm *= 1.0 - max(ocRain, ocDark) * ${f(A.rainContrast)} * relief;
     #endif
     float jitter = 0.5;
     #if OC_STEPS > 3
       // Deterministic sub-sample offsets suppress contour bands at grazing angles.
       float dither = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(0.06711, 0.00584))));
-      jitter += (dither - 0.5) * mix(0.76, 0.27, ocRain);
+      float quiet = smoothstep(0.0,0.5,ocDark);
+      jitter += (dither - 0.5) * mix(mix(0.76, 0.27, ocRain), ${f(air.rayJitter)}, quiet);
     #endif
     float T = 1.0;
     vec3 integrated = vec3(0.0);
@@ -199,7 +226,7 @@ const volumeGLSL = (quality) => /* glsl */ `
       float h = (p.y - ocLayer.x) / ocLayer.y;
       float light = 0.0;
       if (ocSun.y > 0.0) light = ocLighting(p, h, density);
-      vec3 ambient = (ocAmbient * mix(0.55, 1.12, h) + ocGlow * (1.0 - h)) * storm;
+      vec3 ambient = (ocAmbient * mix(0.55, 1.12, h) + ocGlow * local * (1.0 - h)) * storm;
       ambient *= 1.1 - 0.36 * density;
       float through = exp(-ocLayer.z * delta * density);
       integrated += T * (1.0 - through) * (ambient + key * light + twilight * (0.5 + h));
@@ -209,13 +236,16 @@ const volumeGLSL = (quality) => /* glsl */ `
     #if OC_STEPS > 3
       // Thin, sheared ice above the low deck, obscured by the lower layer.
       vec2 q = ocOrigin.xz + rd.xz * ((${f(A.cirrusM)} - ocOrigin.y) / rd.y) - ocWind * ${f(A.cirrusWindScale)};
-      vec3 iceUv = vec3(q.x + q.y * 0.65, q.y * 5.0, ocAge) / ${f(A.detailM * A.detailCells * 6)};
-      float ice = smoothstep(0.48, 0.86, textureLod(ocDetail, iceUv, 0.0).r);
-      clearSky = mix(clearSky, ocAmbient + key + twilight, ice * ${f(A.cirrusOpacity)} * (1.0 - ocRain));
+      vec3 iceUv = vec3(q.x + q.y * 0.65, q.y * 1.8, ocAge) / ${f(A.detailM * A.detailCells * 7)};
+      float shear = textureLod(ocDetail, iceUv.yzx * 0.51, 0.0).r;
+      iceUv.y += 0.048 * shear;
+      float ice = smoothstep(0.49, 0.86, textureLod(ocDetail, iceUv, 0.0).r) * shear;
+      float resolved = smoothstep(0.13, 0.46, rd.y);
+      clearSky = mix(clearSky, ocAmbient + key + twilight, ice * resolved * ${f(A.cirrusOpacity)} * (1.0 - ocRain));
     #endif
     vec3 sky = integrated + clearSky * T;
     // Aerial perspective suppresses stair-stepping of distant, grazing view rays.
-    float air = exp(-entry * (1.0 + 1.7 * ocRain) / limit);
+    float air = exp(-entry * (1.0 + 1.7 * ocRain + 3.4 * ocDark) / limit);
     vec3 distant = mix(ocHaze, sky, air);
     return mix(clearSky, distant, (1.0 - smoothstep(0.25, 1.0, entry / limit)) * smoothstep(0.0, 0.1, ocLayer.w));
   }

@@ -18,11 +18,14 @@
 export const suspensionLift = (x, z, pitch, roll) => -(x * Math.sin(pitch) - z * Math.sin(roll));
 
 /** Move every wheel of `wheels` by its lift for the body's `pitch` and `roll` (rad, as the car object is turned). No allocation (RNF-02). */
-export const applySuspension = (wheels, pitch, roll) => {
+export const applySuspension = (wheels, pitch, roll, offsets) => {
   if (!wheels) return;
   for (let k = 0; k < wheels.length; k += 1) {
     const wheel = wheels[k];
-    const lift = suspensionLift(wheel.x, wheel.z, pitch || 0, roll || 0);
+    // Account for hubs that were exported above the tyre radius, even
+    // on flat ground. Keep pit-jack and damage offsets additive.
+    const lift = suspensionLift(wheel.x, wheel.z, pitch || 0, roll || 0)
+      + (wheel.rest || 0) + (offsets?.[wheel.corner ?? k] || 0);
     const delta = lift - (wheel.applied || 0);
     if (delta === 0) continue;
     const p = wheel.node.position;

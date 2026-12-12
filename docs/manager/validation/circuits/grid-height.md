@@ -6,6 +6,31 @@ RNF-07 (nada de números en código), criterio 7.2. Rama `wp/circuit-grid-height
 Informe del usuario: (1) en algunos circuitos la salida y la parrilla no están donde la parrilla pintada y el pórtico;
 (2) en algunos circuitos los neumáticos se meten en el asfalto.
 
+## Actualización del 12 de diciembre de 2026
+
+Se añaden RF-3D-04 y RNF-02/05. El modo `--mode contact`, ahora predeterminado en
+`tools/assets/grid_height.mjs`, compara cada apoyo con los triángulos del GLB después de aplicar
+`three/assets/tyreContact.js`. Para reproducir la comparación, ejecutar con `--mode after` y luego
+con `--mode contact`, guardando cada resultado con `--json`. El campo `tyres` cuenta cada rueda
+por separado en la trazada. El campo histórico `line` toma el mayor hundimiento de las cuatro.
+
+| Medida en la trazada | Muestras de rueda | Separación > 5 cm antes | Después | Hundimiento > 5 cm antes | Después |
+|---|---:|---:|---:|---:|---:|
+| Baréin | 10 752 | 786 | 0 | 366 | 0 |
+| 35 trazados del manifiesto | 361 779 | 10 054 | 302 | 8 964 | 741 |
+
+Es una prueba geométrica con un coche de referencia. El índice local selecciona la superficie más
+cercana al perfil y conserva este si la distancia supera 24 cm. Así evita saltar entre pisos en un
+puente. El rayado de control admite hasta 3 m y puede encontrar otra superficie. Magny-Cours
+concentra 205 de los 302 casos de separación restantes y tiene dos superficies superpuestas (§4).
+Los cuatro archivos GLB locales sin entrada en el manifiesto quedan fuera de la medición.
+
+La vista aplica el ajuste después de separar los coches. Cada rueda compensa además la diferencia
+entre la altura del buje y el radio del neumático de su modelo. La prueba `tyreContact.test.js`
+comprueba también los bujes del McLaren de 2014 y las sombras de contacto. `tvTracking.test.js`
+comprueba el desplazamiento del encuadre con intervalos irregulares, pausa, cambio de plano y paso
+por meta. Las cifras de la tabla miden geometría, sin evaluar los fps.
+
 ## 1. Medida
 
 `node tools/assets/grid_height.mjs --mode before|remap|after` recorre los 35 circuitos con GLB del motor. En cada muestra

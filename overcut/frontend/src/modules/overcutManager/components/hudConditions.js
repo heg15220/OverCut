@@ -24,6 +24,7 @@
  *                              for the sound and the 3D view; null without it
  */
 
+import { raceSchedule } from "../engine/eveningStart";
 import WEATHER from "../data/balance/race-weather.json";
 import SESSIONS from "../data/balance/sessions.json";
 import HUD from "../data/balance/hud.json";
@@ -34,15 +35,11 @@ import { t } from "./texts";
 export const DISPLAY = WEATHER.display;
 
 const DAY = 86400;
-const hmToSec = (value) => {
-  const match = typeof value === "string" ? /^(\d{1,2}):(\d{2})/.exec(value) : null;
-  return match ? Number(match[1]) * 3600 + Number(match[2]) * 60 : null;
-};
 
-/** The race's local start time: { startSec, source: "pack" | "climate" | "fallback" }. */
+/** The race's local start time: { startSec, source: "pack" | "schedule" | "climate" | "fallback" }. */
 export const raceStartOf = (race = {}) => {
-  const own = (Array.isArray(race?.sessions) ? race.sessions : []).find((entry) => entry.kind === "race" && hmToSec(entry.startLocal) !== null);
-  if (own) return { startSec: hmToSec(own.startLocal), source: "pack" };
+  const scheduled = raceSchedule(race);
+  if (scheduled) return scheduled;
   const climate = climateFor(race || {});
   if (climate.key !== "global" && Number.isFinite(climate.startHour)) return { startSec: Math.round(climate.startHour * 3600), source: "climate" };
   return { startSec: Math.round(SESSIONS.clock.fallbackRaceStartHour * 3600), source: "fallback" };

@@ -1,0 +1,115 @@
+/* RF-3D-04, RNF-09. Keep the stage measurable while it boots, but
+   remove the controls behind the cover from keyboard navigation. */
+.lv[data-loading-3d] > :not(.oc-load) { visibility: hidden; }
+.lv .mn-race3d[hidden] { display: none; }
+.oc-load {
+  --load-gold: var(--mn-accent);
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  background:
+    linear-gradient(132deg, transparent 0 84%, var(--mn-hairline) 84% 84.2%, transparent 84.2% 85%, var(--mn-hairline) 85% 85.65%, transparent 85.65% 86.4%, var(--load-gold) 86.4%),
+    radial-gradient(ellipse at 10% 12%, var(--mn-brand-navy), transparent 68%),
+    var(--mn-bg);
+  color: var(--mn-brand-bone);
+  font-family: var(--mn-font);
+}
+.wk-body > .oc-load { min-height: min(62vh, 590px); flex: 1; width: 100%; }
+.lv.lv > .oc-load { position: absolute; inset: 0; z-index: 100; }
+.oc-load::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--mn-hairline) 1px, transparent 1px), linear-gradient(90deg, var(--mn-hairline) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: .46;
+  mask-image: radial-gradient(ellipse at 72% 45%, black, transparent 75%);
+  z-index: -1;
+}
+.oc-load__inner { width: min(76%, 1060px); }
+.oc-load__mast { display: flex; align-items: center; gap: clamp(18px, 3cqw, 52px); }
+.oc-load__mast img { width: 19%; height: auto; flex: none; box-shadow: 0 18px 56px var(--mn-scrim); }
+.oc-load__event { min-width: 0; flex: 1; }
+.oc-load__series, .oc-load__session, .oc-load__plan small {
+  text-transform: uppercase;
+  font: 600 clamp(11px, 1cqw, 15px)/1.4 var(--mn-mono);
+  letter-spacing: .12em;
+}
+.oc-load__series { color: var(--load-gold); }
+.oc-load__series span { margin-inline: .35em; }
+.oc-load__event strong {
+  display: block;
+  font: italic 900 clamp(28px, 4.2cqw, 66px)/1.03 var(--mn-font);
+  letter-spacing: -.045em;
+  margin-block: .22em .28em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.oc-load__session { color: var(--mn-text-2); }
+.oc-load__plan { width: 26%; text-align: center; }
+.oc-load__plan small { color: var(--mn-text-2); font-size: 11px; }
+.oc-load__track { width: 100%; height: clamp(90px, 14cqw, 195px); display: block; }
+.oc-load__track path:last-of-type { animation: oc-lap 4.8s linear infinite; }
+@keyframes oc-lap { to { stroke-dashoffset: -100; } }
+.oc-load__progress { margin: clamp(22px, 3.2cqw, 48px) 0 14px; overflow: hidden; }
+.oc-load__lane {
+  --car-width: 43%;
+  transform: translateX(calc((100% - var(--car-width)) * var(--travel)));
+  transition: transform .6s cubic-bezier(.22,.72,.26,1);
+}
+.oc-load__lane img { display: block; width: var(--car-width); height: auto; }
+.oc-load__rail { display: flex; gap: 5px; height: clamp(7px, .75cqw, 11px); margin: 2px; transform: skewX(-21deg); }
+.oc-load__rail i { flex: 1; background: var(--mn-surface-3); }
+.oc-load__rail .done { background: var(--load-gold); }
+.oc-load__rail .active {
+  background: repeating-linear-gradient(90deg, var(--load-gold) 0 7px, var(--mn-accent-line) 7px 12px);
+  animation: oc-stripes .8s linear infinite;
+}
+@keyframes oc-stripes { to { background-position: 24px 0; } }
+.oc-load__footer, .oc-load__footer [role=status] { display: flex; align-items: center; gap: 12px; }
+.oc-load__footer { justify-content: space-between; font-size: clamp(14px, 1.35cqw, 18px); font-weight: 600; }
+.oc-load__step {
+  color: var(--load-gold);
+  font: 700 clamp(14px, 1.35cqw, 18px)/1.4 var(--mn-mono);
+  white-space: nowrap;
+  border-right: 1px solid var(--mn-hairline-strong);
+  padding-right: 12px;
+}
+.oc-load__step span { color: var(--mn-text-2); font-weight: 500; }
+.oc-load__footer button {
+  background: var(--mn-surface-1);
+  border: 1px solid var(--mn-hairline-strong);
+  padding: 11px 16px;
+  font: 650 14px var(--mn-font);
+  color: var(--mn-text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.oc-load__footer button span { margin-left: 8px; color: var(--load-gold); }
+.oc-load__footer button:hover, .oc-load__footer button:focus-visible { border-color: var(--load-gold); outline: 2px solid var(--load-gold); outline-offset: 3px; }
+@container (max-width: 760px) {
+  .oc-load__inner { width: 84%; }
+  .oc-load__plan { display: none; }
+  .oc-load__mast img { width: 25%; }
+  .oc-load__lane { --car-width: 54%; }
+}
+@container (max-width: 500px) {
+  .oc-load__footer { flex-direction: column; align-items: flex-start; }
+  .oc-load__series { letter-spacing: .03em; }
+  .oc-load__lane { --car-width: 72%; }
+  .oc-load__rail { gap: 3px; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .oc-load__mast img { max-width: 24vh; }
+  .oc-load__track { height: 19vh; }
+  .oc-load__progress { margin-block: 3vh 8px; }
+  .oc-load__lane { --car-width: min(45%, 86vh); }
+  .oc-load__event strong { font-size: clamp(22px, 7vh, 40px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oc-load__track path:last-of-type, .oc-load__rail .active { animation: none; }
+  .oc-load__lane { transition: none; }
+}

@@ -28,6 +28,7 @@
 
 import LOOK from "../../data/balance/view-look.json";
 import ATMOSPHERE from "../../data/balance/atmosphere.json";
+import NIGHT from "../../data/balance/floodlights.json";
 import { hazeColourFor } from "../sky";
 
 export const LIGHTING = LOOK.lighting;
@@ -337,20 +338,36 @@ export const lightRigFor = ({ look, floodlit = false, rainMmH = 0, quality = "me
   // The air: the day's haze, the night's (lit by the floodlights by their weight) and the rain's by its share
   // of a full rain (review 9: no jump at the first 0.05 mm/h).
   const dayHaze = mixHex(hazeColourFor(haze, cloud), rainHaze.day, rainShare);
-  const nightHaze = mixHex(mixHex(night.haze, night.floodHaze, floodShare), rainHaze.night, rainShare);
+  const air = NIGHT.air;
+  const spill = mixHex(air.mist, night.glow, air.cloudTint);
+  const localHaze = mixHex(night.floodHaze, spill, air.fogShare * (night.spillGain ?? 1) * (1 + cloud));
+  const rainTint = mixHex(rainHaze.night, night.wetAir ?? air.wetAir, air.mistInRain * floodShare);
+  const nightHaze = mixHex(mixHex(night.haze, localHaze, floodShare), rainTint, rainShare);
   const fogColour = mixHex(nightHaze, dayHaze, dayWeight);
 
   // The sky above: Preetham dome by day; a night dome over it as the day goes (top/horizon of the twilight → the night).
-  const skyTop = mixHex(night.twilightTop, night.top, nightWeight);
-  const skyHorizon = mixHex(night.twilightHorizon, night.horizon, nightWeight);
+  // The warm belt disappears below the civil horizon even if the sun
+  // has yet to reach nautical twilight. An overcast sky hides it sooner.
+  // Broadcast exposure favours the track. Over the desert the twilight
+  // belt fades earlier than the astronomical end of nautical twilight.
+  const twilightEnd = smoothstep(0, -(night.duskEndDeg ?? L.twilight.nightBelowDeg), -elevation);
+  const afterglow = (1 - twilightEnd) * (1 - air.overcastSunsetLoss * cloud * cloud);
+  const skyTop = mixHex(night.top, night.twilightTop, afterglow);
+  const skyHorizon = mixHex(night.horizon, night.twilightHorizon, afterglow * afterglow);
   const sky = {
     domeVisible: dayWeight > 0,
     nightAlpha: 1 - dayWeight,
+    afterglow,
     top: mixHex(skyTop, rainHaze.night, rainShare * mix.skyRainShare),
     horizon: mixHex(skyHorizon, rainHaze.night, rainShare * mix.skyRainShare),
-    glow: mixHex(night.glow, floodColour, mix.skyGlowFlood * floodShare),
-    glowStrength: Math.max(floodWeight, nightWeight * mix.nightGlowShare),
+    glow: mixHex(night.glow, floodColour, mix.skyGlowFlood * floodShare * (1 - nightWeight)),
+    glowStrength: (night.spillGain ?? 1) * Math.max(floodWeight, nightWeight * mix.nightGlowShare),
     glowHeightDeg: night.glowHeightDeg,
+    // Urban light caught locally by a low cloud deck is independent
+    // of the distant haze. The open desert uses the same gain for both.
+    cloudGain: night.cloudGain ?? night.spillGain ?? 1,
+    duskMist: night.duskMist ?? air.duskMist,
+    starVisibility: night.starVisibility ?? 1,
   };
 
   // The looks' weights drive the exposure key, the grade and the bloom.
@@ -362,7 +379,9 @@ export const lightRigFor = ({ look, floodlit = false, rainMmH = 0, quality = "me
 
   // Reflections: the sky's environment, dimmer at night, stronger on a wet day.
   const env = L.env;
-  const envIntensity = lerp(env.intensityNight, lerp(env.intensityDay, env.intensityRain, rainShare), dayWeight);
+  const wetNight = Math.max(look.film || 0, rainShare) * floodShare;
+  const envIntensity = lerp(env.intensityNight * (1 + air.wetReflectionGain * wetNight),
+    lerp(env.intensityDay, env.intensityRain, rainShare), dayWeight);
 
   // Spray and streaks lit by the scene: sun on them, the sky and the floodlights over a full sunny day.
   const ref = LOOK.sky.sun.intensityMax + LOOK.sky.hemi.intensity;
@@ -378,6 +397,7 @@ export const lightRigFor = ({ look, floodlit = false, rainMmH = 0, quality = "me
   return {
     elevationDeg: elevation,
     cloud,
+    film: clamp(look.film || 0, 0, 1),
     rainMmH: rain,
     rainShare,
     dayWeight,

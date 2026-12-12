@@ -12,13 +12,25 @@
 import { assetUrl, carAssetFor, circuitAssetFor } from "./manifest";
 import { prefetchUrl } from "./cacheStore";
 
-const worthIt = () => {
+export const worthIt = () => {
   if (typeof navigator === "undefined" || typeof caches === "undefined") return false;
   const connection = navigator.connection;
   if (connection?.saveData) return false;
   if (["slow-2g", "2g", "3g"].includes(connection?.effectiveType)) return false;
   return true;
 };
+
+// RF-3D-01/02. Strategy needs only the actual circuit and one light
+// body per constructor. The camera will request higher levels on demand.
+export function gridModels({ year, splineId, teams }) {
+  const track = splineId && circuitAssetFor({ splineId });
+  const paths = track ? [track.file] : [];
+  for (const team of new Set(teams)) {
+    const levels = carAssetFor(year, team)?.lods;
+    if (levels?.length) paths.push(levels[levels.length - 1].file);
+  }
+  return paths;
+}
 
 /** The URLs to prefetch for a career, in order. Exported for tests. */
 export const prefetchPlan = ({ year, teamRef = null, gridTeamRefs = [], splineId = null } = {}) => {

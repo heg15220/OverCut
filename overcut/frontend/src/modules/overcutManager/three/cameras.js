@@ -1156,14 +1156,60 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
   const width = frameWidth(current, pairGap);
   // CAM-C1 (VIEW-02): with framing.shareOf "width" the metres framed span the frame's width (a
   // horizontal angle, made vertical for this canvas); "height", the vertical field as before.
-  const across = (2 * Math.atan(width / 2 / Math.max(5, distance))) / RAD;
-  const fov = THREE.MathUtils.clamp(FRAMING.shareOf === "width" ? vfovOf(across, aspect) : across, FRAMING.fovDeg.min, FRAMING.fovDeg.max);
+  const fov = tvFov(width, distance, aspect);
   const snap = state.cut;
   state.cut = false;
   const { critDamp } = framingFor(current.type);
   const lead = Math.min(FRAMING.lookAhead.maxM, (focus.speed || 0) * FRAMING.lookAhead.perSpeed);
-  return { pos, look: subject.add(dir.clone().multiplyScalar(lead)).setY(aimY), fov, snap, lookLag: critDamp, critDamp, cameraId: current.id ?? null, camType: current.type, pair: pairGap !== null, abs };
+  return { pos, look: subject.add(dir.clone().multiplyScalar(lead)).setY(aimY), fov, snap, lookLag: critDamp, critDamp, cameraId: current.id ?? null, camType: current.type, pair: pairGap !== null, abs,
+    tracking: { width, aspect, moving: isMoving(current), leadX: dir.x * lead, leadZ: dir.z * lead } };
 };
+
+function tvFov(width, distance, aspect) {
+  const across = (2 * Math.atan(width / 2 / Math.max(5, distance))) / RAD;
+  return THREE.MathUtils.clamp(FRAMING.shareOf === "width" ? vfovOf(across, aspect) : across, FRAMING.fovDeg.min, FRAMING.fovDeg.max);
+}
+
+// RF-3D-04, RNF-02/05. Pan in the subject's moving frame. A spring
+// chasing absolute positions falls behind by ~2v/omega and then has
+// to catch up after every slow frame. Carry actual horizontal motion
+// once, damping the composition (lead, battle centre, height and width).
+export function followTv(cam, shot, focus, h) {
+  const { width, aspect, moving, leadX, leadZ } = shot.tracking;
+  const { x, z } = focus;
+  const id = focus.item?.car?.id;
+  let pan = cam.pan;
+  if (!pan || shot.snap || pan.camera !== shot.cameraId || cam.pos.distanceTo(shot.pos) > 120) {
+    cam.pos.copy(shot.pos);
+    cam.look.copy(shot.look);
+    cam.lookVel = null;
+    cam.pan = { camera: shot.cameraId, id, x, z, width, zoom: 0, speed: v3(0, 0, 0) };
+    return shot.fov;
+  }
+  if (id === pan.id) {
+    cam.look.x += x - pan.x;
+    cam.look.z += z - pan.z;
+    if (moving) {
+      cam.pos.x += x - pan.x;
+      cam.pos.z += z - pan.z;
+    }
+  }
+  pan.id = id;
+  pan.x = x;
+  pan.z = z;
+  if (moving) cam.pos.lerp(shot.pos, 1 - Math.exp(-shot.critDamp * h));
+  else cam.pos.copy(shot.pos);
+  for (const axis of ["x", "y", "z"]) {
+    const next = critDampStep(cam.look[axis], pan.speed[axis], shot.look[axis], shot.critDamp, h);
+    cam.look[axis] = next.x;
+    pan.speed[axis] = next.v;
+  }
+  const zoom = critDampStep(pan.width, pan.zoom, width, shot.critDamp, h);
+  pan.width = zoom.x;
+  pan.zoom = zoom.v;
+  const distance = Math.hypot(cam.pos.x - cam.look.x + leadX, cam.pos.y - cam.look.y, cam.pos.z - cam.look.z + leadZ);
+  return tvFov(pan.width, distance, aspect);
+}
 
 /**
  * The rival the focused car is racing, for the TV frame for two (CAM-2 tv-lens-behaviour): the

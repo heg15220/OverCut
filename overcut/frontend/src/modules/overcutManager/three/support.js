@@ -5,6 +5,22 @@
  */
 
 let probed = null;
+let compression = null;
+
+// RF-3D-01, RNF-02. KTX2Loader only queries compressed texture formats.
+// Keep the capabilities of the race GPU after releasing the probe context.
+// No context, extension or canvas is held while the user plans a strategy.
+export const textureSupport = () => compression;
+function textureFormats(gl) {
+  const formats = new Set(gl.getSupportedExtensions?.() || []);
+  if (!formats.size) return null;
+  const profiles = gl.getExtension?.("WEBGL_compressed_texture_astc")?.getSupportedProfiles?.() || [];
+  const astc = { getSupportedProfiles: () => profiles };
+  return { extensions: {
+    has: name => formats.has(name),
+    get: name => name === "WEBGL_compressed_texture_astc" ? astc : null,
+  } };
+}
 
 /**
  * Whether this browser can draw WebGL at all (tests and old devices cannot).
@@ -22,9 +38,17 @@ export const canRender3D = () => {
   if (probed !== null) return probed;
   try {
     const canvas = document.createElement("canvas");
-    const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+    const gpu = canvas.getContext("webgl2", { powerPreference: "high-performance" });
+    const gl = gpu || canvas.getContext("webgl");
     probed = Boolean(gl);
-    gl?.getExtension?.("WEBGL_lose_context")?.loseContext();
+    try {
+      compression = gpu && textureFormats(gpu);
+    } catch {
+      // A restricted extension list only disables speculative transcoding.
+      compression = null;
+    } finally {
+      gl?.getExtension?.("WEBGL_lose_context")?.loseContext();
+    }
   } catch {
     probed = false;
   }
@@ -34,4 +58,5 @@ export const canRender3D = () => {
 /** Forget the probe (tests). */
 export const resetRender3DProbe = () => {
   probed = null;
+  compression = null;
 };

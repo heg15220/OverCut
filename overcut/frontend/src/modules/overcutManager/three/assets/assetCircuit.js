@@ -13,8 +13,26 @@ import { assetUrl } from "./manifest";
 import { fetchCached, loadGltf } from "./loader";
 import { assetStandsFor } from "../crowd/stands";
 import { heightSampler } from "./roadHeight";
+import { tyreSurface } from "./tyreContact";
 
 export { heightSampler, roadHeights } from "./roadHeight";
+
+// RF-3D-01/03. A warm GLB still waits for the spline and the lazy stand
+// descriptors. Keep only the current circuit's inputs, never a mutable scene.
+let metadata;
+export function circuitMetadata(asset, prefetch = false) {
+  const url = assetUrl(asset.spline);
+  if (metadata?.url === url) return metadata.promise;
+  const promise = Promise.all([
+    fetchCached(url, { prefetch }),
+    assetStandsFor(asset.splineId).catch(() => []),
+  ]);
+  metadata = { url, promise };
+  promise.catch(() => {
+    if (metadata?.promise === promise) metadata = null;
+  });
+  return promise;
+}
 
 /**
  * Resolves to { scene, heightAt, spline, asset, stands }; rejects if either file is missing. `stands` (crowds,
@@ -25,7 +43,7 @@ export { heightSampler, roadHeights } from "./roadHeight";
  * heightSampler), as every caller of the race view passes them.
  */
 export const loadCircuitAsset = async (asset, renderer, circuit = null) => {
-  const [gltf, buffer, stands] = await Promise.all([loadGltf(asset.file, renderer), fetchCached(assetUrl(asset.spline)), assetStandsFor(asset.splineId).catch(() => [])]);
+  const [gltf, [buffer, stands]] = await Promise.all([loadGltf(asset.file, renderer), circuitMetadata(asset)]);
   const spline = JSON.parse(new TextDecoder().decode(buffer));
   const scene = gltf.scene.clone(true);
   scene.traverse((node) => {
@@ -122,6 +140,7 @@ export const buildHeightField = async (scene, points, { seatProbe = null, cell =
     return world;
   });
   let done = 0;
+  const asphalt = tyreSurface(points);
   let support = seatProbe?.({ minX, minZ, size, nx, nz });
   const rasterize = async () => {
     for (let m = 0; m < meshes.length; m += 1) {
@@ -150,6 +169,32 @@ export const buildHeightField = async (scene, points, { seatProbe = null, cell =
         if (done % chunk === 0) await yieldTo();
         if (Math.min(ay, by, cy) > limit) continue;
         if (Math.max(ax, bx, cx) < minX || Math.min(ax, bx, cx) > maxX || Math.max(az, bz, cz) < minZ || Math.min(az, bz, cz) > maxZ) continue;
+        if (sample === pass1 && surface !== "foliage" && surface !== "water") asphalt.add(ax, ay, az, bx, by, bz, cx, cy, cz);
+        // RF-3D-03/04. Most small fittings lie wholly inside one cell.
+        // Linear interpolation cannot extend past any of the three vertex
+        // heights. Keep the full face for seat probes and for a possible gap.
+        const ix = Math.floor((ax - minX) / size);
+        const iz = Math.floor((az - minZ) / size);
+        if (ix >= 0 && ix < nx && iz >= 0 && iz < nz &&
+            ix === Math.floor((bx - minX) / size) && ix === Math.floor((cx - minX) / size) &&
+            iz === Math.floor((bz - minZ) / size) && iz === Math.floor((cz - minZ) / size)) {
+          const k = iz * nx + ix;
+          const ymin = Math.min(ay, by, cy);
+          const ymax = Math.max(ay, by, cy);
+          if (sample === pass1 && !seats) {
+            pass1(k, ymin);
+            pass1(k, ymax);
+            continue;
+          }
+          if (sample === pass2) {
+            const cut = low[k] + underSlackM;
+            if (ymax <= cut || ymin >= under[k]) continue;
+            if (ymin > cut) {
+              pass2(k, ymin);
+              continue;
+            }
+          }
+        }
         // The edges (a wall seen from above is only its edges), then every cell whose centre the triangle covers.
         edge(ax, ay, az, bx, by, bz);
         edge(bx, by, bz, cx, cy, cz);
@@ -169,9 +214,12 @@ export const buildHeightField = async (scene, points, { seatProbe = null, cell =
         const nxv = uy * wz - uz * wy;
         const nyv = uz * wx - ux * wz;
         const nzv = ux * wy - uy * wx;
-        const area = Math.hypot(nxv, nyv, nzv);
-        if (area > 1e-9 && Math.abs(nyv) < 0.5 * area) {
-          const n = Math.min(40, Math.ceil(Math.max(Math.hypot(ux, uy, uz), Math.hypot(wx, wy, wz)) / ySampleM));
+        // Only a slope test needs the area. Avoid a square root and
+        // three calls to Math.hypot per vertical triangle in both passes.
+        const area2 = nxv * nxv + nyv * nyv + nzv * nzv;
+        const steep = 4 * nyv * nyv < area2;
+        if (area2 > 1e-18 && steep) {
+          const n = Math.min(40, Math.ceil(Math.sqrt(Math.max(ux * ux + uy * uy + uz * uz, wx * wx + wy * wy + wz * wz)) / ySampleM));
           if (n > 1) {
             for (let p = 0; p <= n; p += 1) {
               for (let q = 0; q <= n - p; q += 1) {
@@ -183,7 +231,7 @@ export const buildHeightField = async (scene, points, { seatProbe = null, cell =
           }
         }
         // The seating samples also need small faces entirely inside one cell.
-        if (seats && area > 1e-9 && Math.abs(nyv) >= area * 0.5) {
+        if (seats && area2 > 1e-18 && !steep) {
           seats.triangle(i0, i1, j0, j1, ax, ay, az, ux, uy, uz, wx, wy, wz, -nyv);
         }
         if (i1 === i0 && j1 === j0) continue;
@@ -209,7 +257,7 @@ export const buildHeightField = async (scene, points, { seatProbe = null, cell =
   support = null;
   sample = pass2;
   await rasterize();
-  return heightFieldFrom({ top, low, under, nx, nz, minX, minZ, size });
+  return { ...heightFieldFrom({ top, low, under, nx, nz, minX, minZ, size }), tyreHeight: asphalt.height };
 };
 
 /** The questions a height grid answers (see buildHeightField). */

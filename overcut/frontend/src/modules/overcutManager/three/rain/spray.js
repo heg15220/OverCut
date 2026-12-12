@@ -17,6 +17,7 @@
 import * as THREE from "three";
 import LOOK from "../../data/balance/view-look.json";
 import PRECIP from "../../data/balance/precipitation.json";
+import NIGHT from "../../data/balance/floodlights.json";
 import { waterAt } from "../../engine/weather/surface";
 import { hash01, hash01x2, mix32, seedFor, valueNoise1 } from "./seeded";
 
@@ -171,14 +172,23 @@ export const createSprayLayer = ({ quality = "medium", cfg = LOOK.rain.spray } =
   const alpha = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, capacity)), 1);
   alpha.setUsage(THREE.DynamicDrawUsage);
   geometry.setAttribute("aOcAlpha", alpha);
+  const scatter = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, capacity) * 2), 2);
+  scatter.setUsage(THREE.DynamicDrawUsage);
+  geometry.setAttribute("aOcMist", scatter);
   const material = new THREE.MeshBasicMaterial({ color: cfg.colour, map: puffTexture(), transparent: true, depthWrite: false, fog: true });
   material.onBeforeCompile = (shader) => {
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nattribute float aOcAlpha;\nvarying float vOcAlpha;")
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvOcAlpha = aOcAlpha;");
+      .replace("#include <common>", "#include <common>\nattribute float aOcAlpha; attribute vec2 aOcMist; varying vec3 vOcMist;")
+      .replace("#include <begin_vertex>", `#include <begin_vertex>
+        // Altitude above the sampled road. A billboard can extend
+        // below it, leaving a hard horizontal cut through the plume.
+        float rise = (instanceMatrix * vec4(position, 0.0)).y;
+        vOcMist = vec3(aOcAlpha, aOcMist.x + rise, aOcMist.y);`);
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying float vOcAlpha;")
-      .replace("#include <alphamap_fragment>", "#include <alphamap_fragment>\ndiffuseColor.a *= vOcAlpha;");
+      .replace("#include <common>", "#include <common>\nvarying vec3 vOcMist;")
+      .replace("#include <alphamap_fragment>", `#include <alphamap_fragment>
+        diffuseColor.a *= vOcMist.x * smoothstep(0.0, ${NIGHT.contact.mistFadeM}, vOcMist.y);
+        diffuseColor.rgb += vec3(1.0,0.015,0.005) * vOcMist.z;`);
   };
   material.customProgramCacheKey = () => "ocSpray";
   const mesh = new THREE.InstancedMesh(geometry, material, Math.max(1, capacity));
@@ -236,6 +246,9 @@ export const createSprayLayer = ({ quality = "medium", cfg = LOOK.rain.spray } =
         mesh.setMatrixAt(n, matrix);
         const fade = camera ? Math.min(1, position.distanceToSquared(camera.position) / (PLUME.nearFadeM ** 2)) : 1;
         alpha.array[n] = p.alpha * fade / Math.sqrt(1 + stretch);
+        scatter.array[2 * n] = p.up;
+        scatter.array[2 * n + 1] = car.tailLight > 0 ? car.tailLight * NIGHT.contact.redSpillGain *
+          Math.exp(-(p.back ** 2 + p.side ** 2 + p.up ** 2) / NIGHT.contact.redSpillM ** 2) : 0;
         n += 1;
       }
     });
@@ -243,6 +256,7 @@ export const createSprayLayer = ({ quality = "medium", cfg = LOOK.rain.spray } =
     if (n) {
       mesh.instanceMatrix.needsUpdate = true;
       alpha.needsUpdate = true;
+      scatter.needsUpdate = true;
     }
     return n;
   };

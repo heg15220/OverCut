@@ -3,7 +3,7 @@
   "$comment": "RNF-07: esquema de data/balance/view-look.json (cielo, sol, niebla, grading, exposición, desenfoque, mojado, lluvia y efectos de la vista 3D; RF-3D-04, RF-SIM-11, RNF-02). Contrato completo de la ola 1 (F1M24-CHINA §3.2): LOOK-C2 rellenó wet y rain (con las claves que necesitan sus módulos, three/rain/*) y LOOK-C3 rellena fx sin cambiar su forma. Lo comprueba three/sky.test.js.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["$comment", "version", "sky", "fog", "grade", "exposure", "blur", "quality", "wet", "rain", "fx", "lighting"],
+  "required": ["$comment", "version", "tyreContact", "sky", "fog", "grade", "exposure", "blur", "quality", "wet", "rain", "fx", "lighting"],
   "definitions": {
     "gradeProfile": {
       "type": "object",
@@ -75,6 +75,21 @@
   "properties": {
     "$comment": { "type": "string" },
     "version": { "const": 1 },
+    "tyreContact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["bandM", "maxCorrectionM", "rideResponseM", "wheelResponseM", "maxWheelLagM", "patchLengthM", "patchWidthM", "opacity"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "bandM": { "$ref": "#/definitions/positive" },
+        "maxCorrectionM": { "$ref": "#/definitions/positive" },
+        "rideResponseM": { "$ref": "#/definitions/positive" },
+        "wheelResponseM": { "$ref": "#/definitions/positive" },
+        "maxWheelLagM": { "$ref": "#/definitions/positive" },
+        "patchLengthM": { "$ref": "#/definitions/positive" },
+        "patchWidthM": { "$ref": "#/definitions/positive" },
+        "opacity": { "$ref": "#/definitions/share" }
+      }
+    },
     "sky": {
       "type": "object",
       "additionalProperties": false,
@@ -1116,7 +1131,7 @@
       "$comment": "VIEW-19 propuesto: rig de luz de día, crepúsculo, noche con focos y lluvia (three/lighting/*). Cada entrada de floodlit y carLights.eras lleva source y status (lighting.test.js).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["$comment", "status", "headlights", "twilight", "mix", "quantise", "cityLights", "floodlit", "flood", "nightSky", "rain", "transition", "cloudShadow", "env", "exposureKey", "grade", "bloom", "shadow", "particles", "wetCar", "carLights"],
+      "required": ["$comment", "status", "headlights", "twilight", "mix", "quantise", "cityLights", "floodlit", "flood", "nightSky", "rain", "transition", "cloudShadow", "env", "exposureKey", "grade", "bloom", "shadow", "particles", "frontWing", "wetCar", "carLights"],
       "properties": {
         "$comment": { "type": "string" },
         "status": { "$ref": "#/definitions/status" },
@@ -1290,7 +1305,18 @@
                 "properties": {
                   "top": { "$ref": "#/definitions/colour" },
                   "horizon": { "$ref": "#/definitions/colour" },
-                  "glow": { "$ref": "#/definitions/colour" }
+                  "glow": { "$ref": "#/definitions/colour" },
+                  "glowHeightDeg": { "type": "number", "minimum": 0, "maximum": 90 },
+                  "haze": { "$ref": "#/definitions/colour" },
+                  "floodHaze": { "$ref": "#/definitions/colour" },
+                  "spillGain": { "$ref": "#/definitions/share" },
+                  "cloudGain": { "$ref": "#/definitions/share" },
+                  "wetAir": { "$ref": "#/definitions/colour" },
+                  "duskMist": { "$ref": "#/definitions/colour" },
+                  "starVisibility": { "$ref": "#/definitions/share" },
+                  "duskEndDeg": { "type": "number", "minimum": -18, "maximum": -6 },
+                  "twilightTop": { "$ref": "#/definitions/colour" },
+                  "twilightHorizon": { "$ref": "#/definitions/colour" }
                 }
               }
             }
@@ -1476,6 +1502,20 @@
             "maxLum": { "$ref": "#/definitions/positive" },
             "nightTint": { "$ref": "#/definitions/colour" },
             "streakColour": { "$ref": "#/definitions/colour" }
+          }
+        },
+        "frontWing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "roughDry", "roughWet", "coatFloor", "reflection", "highlightLimit"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "roughDry": { "$ref": "#/definitions/share" },
+            "roughWet": { "$ref": "#/definitions/share" },
+            "coatFloor": { "$ref": "#/definitions/share" },
+            "reflection": { "$ref": "#/definitions/share" },
+            "highlightLimit": { "$ref": "#/definitions/positive" }
           }
         },
         "wetCar": {

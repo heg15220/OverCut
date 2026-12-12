@@ -25,6 +25,7 @@
 import LOOK from "../../data/balance/view-look.json";
 
 const W = LOOK.lighting.wetCar;
+const wingFinish = LOOK.lighting.frontWing;
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
 /** 0 below fromWetness, 1 at full wetness, quantised to wetCar.quantum. */
@@ -75,6 +76,12 @@ export const applyWetPaint = (material, paint, env = null) => {
     material.envMap = env.map;
     material.envMapIntensity = (Number.isFinite(env.intensity) ? env.intensity : 1) * paint.envBoost;
   } else material.envMapIntensity = dry.envMapIntensity * paint.envBoost;
+  if (material.userData.ocFrontWing) {
+    const floor = wingFinish.roughDry + paint.share * (wingFinish.roughWet - wingFinish.roughDry);
+    material.roughness = Math.max(floor, material.roughness);
+    if (material.clearcoat > 0) material.clearcoatRoughness = Math.max(wingFinish.coatFloor, material.clearcoatRoughness);
+    material.envMapIntensity *= wingFinish.reflection;
+  }
 };
 
 /** The paintable materials of a car object: painted and carbon bodywork (not tyres, glass or lamps). */
@@ -114,10 +121,73 @@ export const restoreDry = (materials) => {
  * every material ever tracked back to dry (the old LODs' too) and forgets them.
  */
 export const createWetPaint = () => {
+  // RF-3D-05. A team shares paint between the nose, wing and body.
+  // Isolate only split front elements, including the procedural fallback.
+  // Reuse each finish across team-mates and levels within this view.
+  const wings = new Map();
+  const satin = source => {
+    if (!source?.isMeshStandardMaterial || source.userData.ocFrontWing || source.transparent || source.transmission > 0) return source;
+    if (wings.has(source)) return wings.get(source);
+    // A previous LOD or team-mate may already reflect the live environment.
+    // Avoid serialising its PMREM texture through Material.copy(userData).
+    const dry = source.userData.ocDry;
+    const base = Object.create(source);
+    base.userData = { ...source.userData };
+    delete base.userData.ocDry;
+    const copy = new source.constructor().copy(base);
+    if (dry) Object.assign(copy, dry);
+    copy.userData.ocFrontWing = true;
+    // Compress only the specular lobe, before the final tone mapping.
+    // The diffuse livery and emissive decals keep their original colours.
+    copy.onBeforeCompile = shader => {
+      if (copy.roughnessMap || copy.clearcoatRoughnessMap) {
+      // A black texel can cancel the scalar roughness entirely.
+        shader.fragmentShader = shader.fragmentShader.replace("#include <lights_physical_fragment>",
+          `#include <lights_physical_fragment>
+           material.roughness = max(material.roughness, ${wingFinish.roughWet});
+           #ifdef USE_CLEARCOAT
+             material.clearcoatRoughness = max(material.clearcoatRoughness, ${wingFinish.coatFloor});
+           #endif`);
+      }
+      shader.fragmentShader = shader.fragmentShader.replace("#include <aomap_fragment>", `#include <aomap_fragment>
+        vec3 ocWingSpec = reflectedLight.directSpecular + reflectedLight.indirectSpecular;
+        #ifdef USE_CLEARCOAT
+          ocWingSpec += (clearcoatSpecularDirect + clearcoatSpecularIndirect) * material.clearcoat;
+        #endif
+        float ocPeak = max(ocWingSpec.r, max(ocWingSpec.g, ocWingSpec.b));
+        float ocRollOff = 1.0 / (1.0 + ocPeak / ${wingFinish.highlightLimit});
+        reflectedLight.directSpecular *= ocRollOff;
+        reflectedLight.indirectSpecular *= ocRollOff;
+        #ifdef USE_CLEARCOAT
+          clearcoatSpecularDirect *= ocRollOff;
+          clearcoatSpecularIndirect *= ocRollOff;
+        #endif`);
+    };
+    copy.customProgramCacheKey = () => copy.roughnessMap || copy.clearcoatRoughnessMap ? "wing-map-v1" : "wing-v1";
+    wings.set(source, copy);
+    return copy;
+  };
+  const finishWing = part => part?.traverse(mesh => {
+    if (mesh.isMesh) mesh.material = Array.isArray(mesh.material) ? mesh.material.map(satin) : satin(mesh.material);
+  });
   const all = new Set();
   let last = null;
   let dirty = false;
   return {
+    trackCar(object) {
+      object.traverse(node => {
+        // damageNodes already excludes models without derivative rights.
+        const parts = node.userData.damageNodes;
+        if (parts?.wing) {
+          finishWing(parts.wing.node);
+          finishWing(parts.plates?.l);
+          finishWing(parts.plates?.r);
+          parts.flaps?.forEach(finishWing);
+        }
+        if (node.userData.frontWingNode?.isObject3D) finishWing(node.userData.frontWingNode);
+      });
+      this.track(paintMaterialsOf(object));
+    },
     track: (materials) => {
       materials.forEach((material) => {
         if (!all.has(material)) {
@@ -137,6 +207,8 @@ export const createWetPaint = () => {
     },
     restore: () => {
       restoreDry([...all]);
+      wings.forEach(material => material.dispose());
+      wings.clear();
       all.clear();
       last = null;
     },

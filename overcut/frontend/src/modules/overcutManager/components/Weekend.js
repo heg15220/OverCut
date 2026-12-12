@@ -30,7 +30,9 @@ import { Badge, DataTable, Flag, Meter, Panel, Segmented, StatTile, Tabs, TeamBa
 import { IconCheck, IconClose, IconFastForward, IconFlag, IconLock, IconPlay, IconRadio } from "./icons";
 import { COMPOUND, PROGRAM, PROGRAM_HINT, QUALI_STYLE, lapTime, ordinal, raceName, shortDate, t } from "./texts";
 import LiveRace from "./LiveRace";
-import { canRender3D } from "../three/support";
+import { canRender3D, textureSupport } from "../three/support";
+import { gridModels, worthIt } from "../three/assets/prefetch";
+import { circuitAssetFor } from "../three/assets/manifest";
 import "./styles/weekend.css";
 
 // The 3D podium brings three.js with it; fetched only when a result is shown in a browser that can draw it.
@@ -793,6 +795,7 @@ function PlanEditor({ driver, color }) {
 }
 
 /** Sunday morning: the grid, the plan for each car, and the call - run it live or simulate it. */
+// RF-3D-01/02, RNF-02/04. Start decoding as soon as the grid is known.
 function Strategy({ rules, onStart }) {
   const { career } = useManager();
   const race = currentRace(career);
@@ -800,6 +803,33 @@ function Strategy({ rules, onStart }) {
   const color = career.world.teams[career.teamId]?.color;
   const quali = career.weekend.qualifying;
   const sprint = career.weekend.sprint;
+  const year = career.year;
+  const teams = quali.teams;
+  useEffect(() => {
+    if (!worthIt() || !canRender3D() || !textureSupport()) return undefined;
+    let cancelled = false;
+    const warm = () => {
+      if (cancelled) return;
+      const splineId = circuitFor(race, year)?.splineId;
+      const files = gridModels({ year, splineId, teams: Object.values(teams) });
+      // Fetch the same lazy chunk as CircuitScene while the player picks a strategy.
+      import("../three/Race3D").catch(() => {});
+      const track = splineId && circuitAssetFor({ splineId });
+      if (track) import("../three/assets/assetCircuit")
+        .then(({ circuitMetadata }) => !cancelled && circuitMetadata(track, true))
+        .catch(() => {});
+      if (!files.length) return;
+      import("../three/assets/loader")
+        .then(({ prepareGrid }) => !cancelled && prepareGrid(files, textureSupport(), () => cancelled))
+        .catch(() => {});
+    };
+    const idle = window.requestIdleCallback ? window.requestIdleCallback(warm) : setTimeout(warm, 0);
+    return () => {
+      cancelled = true;
+      if (window.requestIdleCallback) window.cancelIdleCallback?.(idle);
+      else clearTimeout(idle);
+    };
+  }, [year, race, teams]);
   const own = (sprint?.setsGrid ? sprint.order : quali.order).map((id, index) => ({ id, index })).filter((entry) => quali.teams[entry.id] === career.teamId);
   const best = own[0];
   const forecast = weekendForecast(career);

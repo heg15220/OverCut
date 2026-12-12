@@ -30,6 +30,7 @@ import { createRace } from "../engine/race";
 import { rulesFor } from "../engine/rules";
 import { ManagerContext } from "./context";
 import LiveRace from "./LiveRace";
+import CircuitLoading from "./CircuitLoading";
 import { HudMiniMap, TimingTower, miniMapDrsOf, miniMapShareOf } from "./Broadcast";
 import { cameraOnFocus, cameraRingOf, cameraSegmentOf, createFastForward, cycle, fastForwardStep, isMirrorKey, mirrorCameraOf, pickViewDuringFastForward, radioForAudio } from "./playback";
 import { countdownReplacesBanners, createSectorClock, lapCountdownOf, sectorClockBest, sectorClockSectors, stepSectorClock } from "./tower";
@@ -40,10 +41,12 @@ jest.mock("../../../helpers/sourceTictactoeImages", () => {
   return { sourceTictactoeImages: resolve };
 });
 
-// The 3D view is a stub here (jsdom has no WebGL): it only says which camera mode it was asked to film.
+// Simulate the first GPU frame explicitly. jsdom has no WebGL.
 jest.mock("../three/support", () => ({ canRender3D: () => true }));
 jest.mock("../three/Race3D", () => {
-  const Stub = ({ mode }) => <div data-testid="race3d" data-mode={mode} />;
+  const Stub = ({ mode, active, onPhase }) => (
+    <div hidden={!active} data-testid="race3d" data-mode={mode} onClick={() => onPhase("ready")} />
+  );
   return { __esModule: true, default: Stub };
 });
 
@@ -278,6 +281,41 @@ describe("VIEW-14 / VIEW-17 · in the race view (3D stubbed)", () => {
 
   afterEach(() => jest.useRealTimers());
 
+  it("RF-WKD-02 / RF-3D-04 / RNF-09, SRS §7.2: shows completed and current loading steps without a timer", () => {
+    const view = render(<CircuitLoading phase="engine" />);
+    const stages = ["engine", "module", "circuit", "grid", "render"];
+    const bar = screen.getByRole("progressbar");
+    const car = screen.getByAltText("");
+    expect(bar.getAttribute("aria-valuemax")).toBe("5");
+    stages.forEach((phase, index) => {
+      view.rerender(<CircuitLoading phase={phase} />);
+      expect(bar.getAttribute("aria-valuenow")).toBe(String(index));
+      expect(bar.getAttribute("aria-valuetext")).toBe(`Step ${index + 1} of 5`);
+      expect(screen.getByAltText("")).toBe(car);
+      expect(screen.getByRole("status").textContent).toContain(`0${index + 1} / 05`);
+    });
+  });
+
+  it("RF-3D-04: holds the start during loading and lets the player leave for the map", async () => {
+    jest.useFakeTimers();
+    const state = createRace({ ...args, seed: `${args.seed}-loading` });
+    const view = render(
+      <ManagerContext.Provider value={{ career }}>
+        <LiveRace state={state} onFinished={() => {}} title="Race" />
+      </ManagerContext.Provider>,
+    );
+    const clock = () => screen.getByTestId("status-clock").textContent;
+    const initial = clock();
+    await act(async () => { jest.advanceTimersByTime(1800); });
+    expect(clock()).toBe(initial);
+    fireEvent.click(screen.getByRole("button", { name: /view 2d map/i }));
+    expect(screen.queryByTestId("race3d")).toBeNull();
+    expect(screen.queryByAltText("OverCut")).toBeNull();
+    await act(async () => { jest.advanceTimersByTime(1800); });
+    expect(clock()).not.toBe(initial);
+    view.unmount();
+  });
+
   it("the mirror shows while the key is held and is gone on release; the map at ×8 and the camera back at ×1", async () => {
     jest.useFakeTimers();
     const state = createRace({ ...args, seed: `${args.seed}-c2` });
@@ -294,6 +332,10 @@ describe("VIEW-14 / VIEW-17 · in the race view (3D stubbed)", () => {
     await act(async () => {
       jest.advanceTimersByTime(100);
     });
+    const stage = screen.getByTestId("race3d");
+    expect(screen.getByAltText("OverCut")).toBeTruthy();
+    fireEvent.click(stage);
+    expect(screen.queryByAltText("OverCut")).toBeNull();
     const ring = cameraRingOf({ has3D: true, year: state.year });
     const picked = ring[0] === LIVE_VIEW.views.defaultCamera.with3D ? ring[0] : LIVE_VIEW.views.defaultCamera.with3D;
     expect(screen.getByTestId("race3d").dataset.mode).toBe(picked);
@@ -305,11 +347,14 @@ describe("VIEW-14 / VIEW-17 · in the race view (3D stubbed)", () => {
     expect(screen.getByTestId("race3d").dataset.mode).toBe("tcamRear");
     fireEvent.keyUp(window, { key: LIVE_VIEW.views.mirror.key });
     expect(screen.getByTestId("race3d").dataset.mode).toBe(chosen);
-    // Fast forward: with the option on and ×8, the map (no 3D stage); back at ×1, the same camera.
+    // VIEW-17 / RF-3D-04: hide the stage at ×8, resume the same canvas at ×1.
     fireEvent.click(screen.getByTestId("ff-map"));
     fireEvent.click(screen.getByRole("radio", { name: "×8" }));
-    expect(screen.queryByTestId("race3d")).toBeNull();
+    expect(stage.hidden).toBe(true);
     fireEvent.click(screen.getByRole("radio", { name: "×1" }));
+    expect(screen.getByTestId("race3d")).toBe(stage);
+    expect(stage.hidden).toBe(false);
+    expect(screen.queryByAltText("OverCut")).toBeNull();
     expect(screen.getByTestId("race3d").dataset.mode).toBe(chosen);
     view.unmount();
   });

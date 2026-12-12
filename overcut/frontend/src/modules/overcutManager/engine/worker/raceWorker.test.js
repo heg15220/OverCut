@@ -77,7 +77,7 @@ describe("SRS 4 race worker: the session handler", () => {
     for (let k = 0; k < 600; k += 1) {
       const reply = session.handle({ type: "step", seconds: 1 });
       const trail = reply.trail || [];
-      trail.forEach((entry) => {
+      for (const entry of trail) {
         expect(entry.wo).toHaveLength(args.entrants.length);
         expect(entry.fwo).toHaveLength(args.entrants.length);
         entry.wo.forEach((value) => expect([0, 100]).toContain(value));
@@ -85,7 +85,7 @@ describe("SRS 4 race worker: the session handler", () => {
         entry.fwo.forEach((value) => expect(value).toBe(0));
         seen += 1;
         if (entry.wo.some((value) => value === 100)) opened += 1;
-      });
+      }
     }
     expect(seen).toBeGreaterThan(0);
     // 2024 (the kit's default season) has DRS: some car opens its flap within two minutes of racing.
@@ -152,6 +152,18 @@ describe("SRS 4 race worker: the session handler", () => {
     const tick = session.handle({ type: "next" });
     expect(tick.events.some((event) => NEXT_EVENT_TYPES.includes(event.type))).toBe(true);
     tick.events.forEach((event) => expect(event.at).toBeCloseTo(tick.clock, 3));
+  });
+
+  it("RF-SIM-09: incidents keep their physics time across a batch of steps", () => {
+    const session = createRaceSession();
+    session.handle({ type: "create", args: sunday().args });
+    session.handle({ type: "step", seconds: 2 });
+    const state = session.peek();
+    const t = state.clock;
+    state.events.push({ type: "contact", confirmed: true, t }, { type: "impact", kind: "car", t }, { type: "partDamage", t });
+    const tick = session.handle({ type: "step", seconds: 2 });
+    expect(tick.clock).toBeGreaterThan(t);
+    expect(tick.events.slice(0, 3).map((e) => e.at)).toEqual([t, t, t]);
   });
 
   it("ticks are incremental: every event, radio call and line crossing reaches the view exactly once", () => {
@@ -256,7 +268,8 @@ describe("RNF-09 / SRS 4 live view: positions from the worker's snapshots (raceC
     mirror.cars.forEach((car, index) => {
       const pose = liveCarAt(mirror, car, shot.clock, circuit, lapRef);
       expect(Number.isFinite(pose.x) && Number.isFinite(pose.y)).toBe(true);
-      if (car.status === "running") expect(pose.progress).toBeCloseTo(shot.p[index], 6);
+      if (car.status !== "running") return;
+      expect(pose.progress).toBeCloseTo(shot.p[index], 6);
     });
     // Half a step later: between the two snapshots, never behind the first.
     const next = shots[shots.length - 9];

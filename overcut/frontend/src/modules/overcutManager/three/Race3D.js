@@ -77,7 +77,7 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { buildCar } from "./carModel";
 import { buildTrack } from "./trackScene";
-import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, critDampStep, fitRig, frame, garageShot, isOnboard, modeForYear, onboardFor, onboardWobble, pitShot, rigCamOfType, roadRoughness, gantryDropFor, gantryShareOf, gantryLightPoints, gantryShiftFor, setGantryShift, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, teamBoxOf, tvRival } from "./cameras";
+import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, critDampStep, fitRig, followTv, frame, garageShot, isOnboard, modeForYear, onboardFor, onboardWobble, pitShot, rigCamOfType, roadRoughness, gantryDropFor, gantryShareOf, gantryLightPoints, gantryShiftFor, setGantryShift, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, teamBoxOf, tvRival } from "./cameras";
 import { layoutTags, tagPolicyOf } from "./nameTags";
 import { shiftRpmFor, wheelFrameOf } from "./wheelDisplay";
 import { boostEffectOf } from "../engine/turboBoost";
@@ -103,10 +103,13 @@ import { flapStep, targetOf } from "./aeroFlaps";
 import { buildHeightField, loadCircuitAsset } from "./assets/assetCircuit";
 import { detailCircuit } from "./circuitDetail";
 import { axisOffsetOf, carOnRoad, roadSurfaceSampler } from "./assets/roadHeight";
+import { fitTyres, settleRide } from "./assets/tyreContact";
+import { tyreShadows } from "./lighting/tyreShadows";
 import { roadProfileLoader } from "../data/circuits/roadProfiles";
 import { createCrowd, proceduralStands, standSources } from "./crowd";
 import { clearCrowd, publishCrowd } from "./crowd/registry";
 import { pruneOldCaches } from "./assets/loader";
+import { firstFrame } from "./assets/firstFrame";
 import LOOK from "../data/balance/view-look.json";
 import { applySkyDome, circuitIdFor, createSkyDome, lookAt, lookContextFor, lookIsStale } from "./sky";
 import { assetCastsShadow, atlasStemsOf, floodlitFor, keyFillIntensitiesOf, lightRigFor, materialStemOf, shadowSetupFor } from "./lighting/rig";
@@ -117,7 +120,7 @@ import { localRainOf } from "./rain/hookup";
 import { waterAt } from "../engine/weather/surface";
 import { updateCloudSky, smoothCloudLight } from "./lighting/cloudShadow";
 import { attachRainLights, flashPhaseOf, harvestingOf, pitLimitKmhFor, pitPhaseOf, rainLightLevel } from "./lighting/carLights";
-import { createWetPaint, paintMaterialsOf, wetPaintFor } from "./lighting/wetCar";
+import { createWetPaint, wetPaintFor } from "./lighting/wetCar";
 import { wetnessOfDepth } from "../engine/weather";
 import { createPostChain, qualityFor, renderMask } from "./post/chain";
 import { cutExposure, createExposure, exposureMultiplier, sceneLuminanceFrom, stepExposure } from "./post/exposure";
@@ -167,6 +170,7 @@ const relightScene = (state, { raining, rainFog, lightRain, aheadDim }) => {
   state.cloudSeed = `${state.circuitId ?? ""}|${state.lookCtx?.date ?? ""}`;
   if (rig) state.track.applyRig(state, rig, { dome: Boolean(state.dome), fogDensity: rainFog, lookFog: state.look.fogDensity });
   else {
+    if (!state.scene.environment) state.scene.environment = environmentFor(state.renderer);
     state.track.applyWeather(state, raining, { fogDensity: rainFog });
     // RNF-02: off is intensity 0, never `visible` (that changes the light count and recompiles).
     state.fill.intensity = 0;
@@ -177,10 +181,10 @@ const relightScene = (state, { raining, rainFog, lightRain, aheadDim }) => {
     if (state.daylit) applySkyDome(state.dome, state.look.sun, state.look.cloud);
   }
   state.nightDome.update(rig);
-  state.flood?.update(rig);
+  state.flood?.update(rig, state.scene.fog);
   state.sprayLayer.mesh.material.color.set(rig ? rig.particles.spray : LOOK.rain.spray.colour);
   state.rain.material.color.set(rig ? rig.particles.streak : LOOK.lighting.particles.streakColour);
-  if (rig && !state.envPending && envIsStale(state.envKey, rig)) {
+  if (rig && state.envTarget && !state.envPending && envIsStale(state.envKey, rig)) {
     state.envPending = true;
     idle(() => {
       state.envPending = false;
@@ -312,10 +316,10 @@ const partCopyOf = (state, id, part) => {
   return copy;
 };
 
-export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights, sc, scSample, safetyCar, teams, onPick, labels, clock, sample, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, grandPrixId = null, round = null, crowd = null, incidents = null }) {
+export default function Race3D({ active = true, onPhase, onFailure, circuit, year, cars, focusId, mode, wet, lights, sc, scSample, safetyCar, teams, onPick, labels, clock, sample, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, grandPrixId = null, round = null, crowd = null, incidents = null }) {
   const mount = useRef(null);
   const props = useRef({});
-  props.current = { cars, focusId, mode, wet, lights, sc, scSample, safetyCar, onPick, clock, sample, year, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, crowd, incidents };
+  props.current = { active, onPhase, onFailure, cars, focusId, mode, wet, lights, sc, scSample, safetyCar, onPick, clock, sample, year, cameraBus, seed, replayBuffer, replay, director, session, weather, weatherAhead, spray, humidity, quality, tagPolicy, crowd, incidents };
   const world = useRef(null);
 
   // Renderer, sky, sun and camera: once.
@@ -329,7 +333,6 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     host.appendChild(overlay);
     const renderer = createRenderer(canvas);
     const scene = new THREE.Scene();
-    scene.environment = environmentFor(renderer);
     scene.environmentIntensity = 0.55;
     const sky = new THREE.Color("#8fb6dc");
     scene.background = sky;
@@ -406,7 +409,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     };
     world.current = state;
     let disposed = false;
-    createSkyDome()
+    const skyReady = createSkyDome()
       .then((dome) => {
         if (disposed) return;
         own(dome, "sky");
@@ -417,7 +420,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
         state.lookCtx = null;
       })
       .catch(() => {});
-    createPostChain({ renderer, scene, camera, quality: level, lens: true, bloom: true })
+    const postReady = createPostChain({ renderer, scene, camera, quality: level, lens: true, bloom: true })
       .then((chain) => {
         if (disposed) {
           chain.dispose();
@@ -428,9 +431,16 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       })
       .catch(() => {});
 
+    state.effectsReady = Promise.all([skyReady, postReady]);
+
+    let lastWidth = 0;
+    let lastHeight = 0;
     const resize = () => {
-      const width = host.clientWidth || 800;
-      const height = host.clientHeight || 480;
+      const width = host.clientWidth;
+      const height = host.clientHeight;
+      if (!width || !height || (width === lastWidth && height === lastHeight)) return;
+      lastWidth = width;
+      lastHeight = height;
       renderer.setSize(width, height, false);
       state.post?.setSize(width, height);
       if (state.mask) state.mask.target.setSize(Math.max(1, Math.round(width / 2)), Math.max(1, Math.round(height / 2)));
@@ -456,21 +466,51 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     canvas.addEventListener("click", click);
 
     let frame = 0;
-    const loop = () => {
-      frame = requestAnimationFrame(loop);
-      const now = performance.now();
-      const dt = Math.min(0.1, (now - state.last) / 1000);
-      state.last = now;
-      step(state, props.current, dt);
-      if (state.post) state.post.render(dt);
-      else renderer.render(scene, camera);
+    const fail = (error) => {
+      if (disposed || state.failed) return;
+      state.failed = true;
+      if (error) console.error("OverCut WebGL", error);
+      props.current.onFailure?.();
     };
-    frame = requestAnimationFrame(loop);
+    const lostContext = () => fail();
+    canvas.addEventListener("webglcontextlost", lostContext);
+    const loop = () => {
+      frame = 0;
+      if (disposed || !props.current.active || state.failed) return;
+      try {
+        const now = performance.now();
+        const dt = Math.min(0.1, (now - state.last) / 1000);
+        state.last = now;
+        const boot = state.boot;
+        const action = boot.next(now, props.current.onPhase);
+        if (action === "map") {
+          fail();
+          return;
+        }
+        if (action === "draw") {
+          step(state, props.current, dt);
+          const before = renderer.info.render.frame;
+          if (state.post) state.post.render(dt);
+          else renderer.render(scene, camera);
+          if (!boot.ready && renderer.info.render.frame !== before) boot.submitted(renderer.getContext());
+        }
+        frame = requestAnimationFrame(loop);
+      } catch (error) {
+        fail(error);
+      }
+    };
+    state.resume = () => {
+      if (disposed || frame || state.failed) return;
+      resize();
+      state.last = performance.now();
+      frame = requestAnimationFrame(loop);
+    };
 
     return () => {
       disposed = true;
       state.disposed = true;
       cancelAnimationFrame(frame);
+      canvas.removeEventListener("webglcontextlost", lostContext);
       observer?.disconnect();
       canvas.removeEventListener("click", click);
       rainGeometry.dispose();
@@ -497,10 +537,27 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     };
   }, []);
 
+  // Keep the WebGL context, decoded assets, camera grid and shader
+  // programs when the map takes over. The loop sleeps until TV returns.
+  useEffect(() => {
+    if (active) world.current?.resume();
+  }, [active]);
+
   // The circuit: rebuilt when it changes.
   useEffect(() => {
     const state = world.current;
     if (!state) return undefined;
+    const boot = firstFrame(performance.now());
+    state.boot = boot;
+    state.effectsReady.then(boot.effectsReady);
+    // RF-3D-01. Request the mesh before the temporary track, crowd and cars
+    // are built. Kick off Basis in parallel with the cache read.
+    const asset = circuit.splineId ? circuitAssetFor({ splineId: circuit.splineId }) : null;
+    const pendingCircuit = asset && loadCircuitAsset(asset, state.renderer, circuit);
+    const profile = asset && roadProfileLoader(circuit.splineId)?.()
+      .then((module) => roadSurfaceSampler(module.default || module, circuit))
+      .catch(() => null);
+    if (!pendingCircuit) boot.trackReady();
     const track = buildTrack(circuit, { teams, year });
     own(track.group, "track");
     state.scene.add(track.group);
@@ -511,7 +568,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     track.setRacingLine((i) => line.offsets[i]);
     // VIEW-19: the floodlights, only on the circuits and years that had them (lighting.floodlit, SRS §6),
     // hung from the scene so they also stand on a GLB circuit; their point lights by quality.
-    state.circuitId = circuitIdFor(circuit.ref);
+    state.circuitId = circuitIdFor(props.current.session?.circuitId || circuit.ref);
     state.floodlit = floodlitFor(state.circuitId, year);
     // VIEW-19 (SRS §6, review 3): the season's pit lane speed limit at this circuit (engine/rules.js), for the rain light.
     state.pitLimitKmh = pitLimitKmhFor(year, { circuitId: state.circuitId, date: props.current.session?.date ?? null });
@@ -522,7 +579,10 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       state.flood = null;
     }
     if (state.floodlit) {
-      const flood = createFloodlights(circuit, { pointCount: LOOK.lighting.flood.pointLights[state.quality] ?? 0 });
+      const flood = createFloodlights(circuit, {
+        circuitId: state.circuitId, quality: state.quality, pointCount: LOOK.lighting.flood.pointLights[state.quality] ?? 0,
+      });
+      flood.attach(track.group);
       own(flood.group, "light");
       state.scene.add(flood.group);
       state.flood = flood;
@@ -570,12 +630,12 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     // procedural track stays on screen until it arrives, and if it never does (RF-3D-02).
     let disposed = false;
     let assetScene = null;
-    const asset = circuit.splineId ? circuitAssetFor({ splineId: circuit.splineId }) : null;
-    if (asset) {
-      loadCircuitAsset(asset, state.renderer, circuit)
-        .then(({ scene, heightAt, spline, stands }) => {
+    if (pendingCircuit) {
+      Promise.all([pendingCircuit, profile])
+        .then(([{ scene, heightAt, spline, stands }, surfaceAt]) => {
           if (disposed) return null;
           state.detail = detailCircuit(scene, { id: asset.splineId, renderer: state.renderer, quality: state.quality, circuit });
+          state.flood?.attach(scene, track.city);
           state.gantryShiftDone = false;
           assetScene = own(scene, "circuit");
           state.scene.add(scene);
@@ -596,12 +656,8 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
           state.heightAt = heightAt;
           // RF-3D-03 / RF-3D-05: the road's cross profile measured on this mesh (tools/assets/road_profile.mjs, one
           // lazy chunk per circuit): the cars stand on the camber and the crown where they are drawn, not on the
-          // centreline's height. Until it arrives (or without one) they stand on heightAt.
-          roadProfileLoader(circuit.splineId)?.()
-            .then((module) => {
-              if (!disposed) state.surfaceAt = roadSurfaceSampler(module.default || module, circuit);
-            })
-            .catch(() => {});
+          // centreline's height. Start both requests together to avoid a height jump.
+          state.surfaceAt = surfaceAt;
           state.roadTop = roadTopOf(heightAt);
           state.strayAt = null;
           // VIEW-19: the towers on the mesh's road; in high quality its big standing meshes (stands, bridges,
@@ -633,10 +689,12 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
             state.camState = {};
           });
         })
-        .catch(() => {});
+        .catch(() => {})
+        .then(boot.trackReady);
     }
     return () => {
       disposed = true;
+      boot.dispose();
       state.scene.remove(crowdNow.group);
       crowdNow.dispose();
       clearCrowd(state);
@@ -675,6 +733,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     const state = world.current;
     if (!state) return undefined;
     const created = [];
+    const firstLevels = [];
     // Team-mates are told apart, as on TV, by the colour of the T-camera: black, then yellow.
     const seenTeams = new Map();
     cars.forEach(({ car, code }, index) => {
@@ -686,6 +745,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       const asset = carAssetFor(year, car.teamId);
       const object = asset ? createAssetCar({ asset, placeholder: procedural, renderer: state.renderer, year }) : procedural;
       object.userData.carId = car.id;
+      if (object.userData.firstLevel) firstLevels.push(object.userData.firstLevel);
       // The driver in his helmet of this season and the team's suit (three/assets/helmets.js; RF-3D-02, RF-3D-05).
       dressDriver(object, { driverId: car.driverId ?? car.id, year, grandPrixId, round, calendar: state.calendar || null, team: { id: car.teamId, color: car.color, color2: car.color2 }, renderer: state.renderer });
       own(object, "car");
@@ -714,12 +774,20 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       state.overlay.appendChild(tag);
       // VIEW-19: the car's own rain lights (by era) and its paint for the wet (lighting/carLights.js, wetCar.js).
       const rainLights = attachRainLights(object, { year, asset });
-      state.wetPaint.track(paintMaterialsOf(object));
+      state.wetPaint.trackCar(object);
       state.carObjects.set(car.id, { object, lateral: 0, last: null, compound: car.compound, spin: 0, yaw: 0, speed: 0, latAcc: 0, lonAcc: 0, steer: 0, turn: 0, wing: 0, frontWing: 0, rainLights, paintLoaded: object.userData.loaded ?? 0 });
       state.tags.set(car.id, tag);
       created.push(car.id);
     });
+    const patches = tyreShadows(created.length);
+    const contactMesh = own(patches.mesh, "car");
+    state.scene.add(contactMesh);
+    state.patches = patches;
+    Promise.all(firstLevels).then(state.boot.gridReady);
     return () => {
+      state.scene.remove(contactMesh);
+      patches.dispose();
+      state.patches = null;
       created.forEach((id) => {
         const entry = state.carObjects.get(id);
         if (entry) {
@@ -755,7 +823,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     };
   }, [year, grandPrixId, round]);
 
-  return <div ref={mount} className="mn-race3d" role="img" aria-label={labels?.near || "3D"} />;
+  return <div ref={mount} hidden={!active} className="mn-race3d" role="img" aria-label={labels?.near || "3D"} />;
 }
 
 /**
@@ -934,6 +1002,7 @@ function step(state, props, dt) {
     const offRoad = offRoadMotion(pose) || pose.surface >= 2;
     if ((pose.inPit || offRoad) && state.field) ground = state.field.floorNear(x, z, ground, offRoad ? 3 : undefined) ?? ground;
     object.position.set(x, ground, z);
+    entry.road = road && !offRoad ? road : null;
     // INCIDENTS INC-5 (RF-DEV-08): the engine's damage on the car, repainted only when it changes.
     const damageKey = pose.damage ? `${pose.damage.frontWing}${pose.damage.rearWing}${(pose.damage.susp || []).join("")}${(pose.damage.puncture || []).map(Number).join("")}` : "";
     if (damageKey !== (entry.damageKey || "")) {
@@ -956,9 +1025,7 @@ function step(state, props, dt) {
     // Up and down the hills of a real circuit the car pitches with the road, and leans with its camber (local +Z is
     // the right of travel: a road rising to the right turns it by -roll about +X).
     object.rotation.x = (entry.roll || 0) - (road ? road.roll : 0);
-    if (road) object.rotation.z = (entry.pitch || 0) + road.pitch;
-    // The body's own pitch and roll lean it over its wheels; the tyres keep to the asphalt (three/suspension.js).
-    object.userData.setSuspension?.(entry.pitch || 0, entry.roll || 0);
+    object.rotation.z = (entry.pitch || 0) + (road?.pitch || 0);
     // RF-3D-04 / RF-3D-05 (three/steeringRig.js): the rim, its screen and the driver's hands turn with the wheel angle;
     // the arms' IK only for the cars near the camera (driver-figure.json steer.ikMaxDistanceM, RNF-02).
     if (object.userData.setSteer && Number.isFinite(entry.steerWheel)) {
@@ -1011,7 +1078,10 @@ function step(state, props, dt) {
     // seek or a jump of the clock starts it again.
     if (!state.safetyPass) state.safetyPass = createSafetyPass();
     if (replayed || simDt > 0.2) state.safetyPass.reset();
-    const fixes = state.safetyPass.frame(drawn, boxSpecFor(year), replayed ? null : Math.min(simDt, 0.1));
+    const box = boxSpecFor(year);
+    box.incidents = props.incidents;
+    box.time = tau;
+    const fixes = state.safetyPass.frame(drawn, box, replayed ? null : Math.min(simDt, 0.1));
     countOverlap(state.safetyPass.last);
     fixes.forEach((fix, id) => {
       const entry = drawn.find((item) => item.id === id);
@@ -1024,6 +1094,30 @@ function step(state, props, dt) {
       }
     });
   }
+  // RF-3D-03/05. Resolve tyre contact after the overlap pass, at the
+  // final displayed coordinates. Pit jacks and incident poses keep their offsets.
+  for (const entry of state.carObjects.values()) {
+    const { object, road } = entry;
+    if (!object.visible) {
+      entry.ride = null;
+      continue;
+    }
+    let offsets;
+    if (road && state.field?.tyreHeight) {
+      if (!entry.tyreOffsets) {
+        entry.tyreOffsets = new Float64Array(4);
+        entry.axles = carGeomOf(object);
+      }
+      const p = object.position;
+      const ground = fitTyres(state.field.tyreHeight, road, p.x, p.z, entry.yaw, entry.axles, entry.tyreOffsets);
+      if (!entry.ride) entry.ride = {};
+      p.y = settleRide(entry.ride, road, ground, p.x, p.z, entry.tyreOffsets, simDt > 0.5);
+      offsets = entry.ride.lift;
+      if (focus?.entry === entry) focus.y = p.y;
+    } else entry.ride = null;
+    object.userData.setSuspension?.(entry.pitch || 0, entry.roll || 0, offsets);
+  }
+  state.patches?.update(state.carObjects.values());
   if (!focus && ordered[0]) {
     const lead = state.carObjects.get(ordered[0].car.id);
     if (lead) focus = { x: lead.object.position.x, y: lead.object.position.y, z: lead.object.position.z, heading: lead.yaw, speed: lead.speed || 0, share: ordered[0].pose.progress, spec: lead.object.userData.spec, item: ordered[0] };
@@ -1138,6 +1232,7 @@ function step(state, props, dt) {
   const paint = wetPaintFor(carWetness);
   const lightTau = tau ?? state.viewTime ?? 0;
   state.detail?.update(lightTau, carWetness, wetLook);
+  state.flood?.setSurface(carWetness, lightTau);
   items.forEach((item) => {
     const entry = state.carObjects.get(item.car.id);
     if (!entry || !entry.object.visible) return;
@@ -1161,13 +1256,21 @@ function step(state, props, dt) {
         }),
       );
     }
-    // A GLB car's materials arrive later (and change with its LOD): track the new ones too.
+    // Each new LOD can bring a different front wing and paint material.
     const loaded = entry.object.userData.loaded ?? 0;
     if (loaded !== entry.paintLoaded) {
-      state.wetPaint.track(paintMaterialsOf(entry.object));
+      state.wetPaint.trackCar(entry.object);
       entry.paintLoaded = loaded;
     }
   });
+  // Bake the first race environment once, with the live cloud field.
+  // This replaces the studio PMREM and avoids its flash on the grid.
+  if (!state.envTarget && state.lightRig) {
+    if (focus) updateCloudSky(state, focus, lightTau, frameWeather);
+    state.envTarget = state.envBaker.bake(state.lightRig, state);
+    state.scene.environment = state.envTarget.texture;
+    state.envKey = envKeyOf(state.lightRig);
+  }
   // Review 2: the wetness reaches the shader through each paint's explicit envMap (lighting/wetCar.js).
   state.wetPaint.update(paint, { map: state.scene.environment, intensity: state.scene.environmentIntensity });
 
@@ -1439,7 +1542,10 @@ function step(state, props, dt) {
       }
     }
     // A shot that comes already smoothed (`held`: the helicopter's damped bearing, CAM-C1) is taken as it is.
-    if (shot.snap || shot.held || cam.pos.distanceTo(shot.pos) > 120) {
+    if (!shot.tracking) cam.pan = null;
+    if (shot.tracking) {
+      camera.fov = followTv(cam, shot, focus, Math.min(simDt, 0.5));
+    } else if (shot.snap || shot.held || cam.pos.distanceTo(shot.pos) > 120) {
       cam.pos.copy(shot.pos);
       cam.look.copy(shot.look);
       cam.lookVel = null;
@@ -1461,7 +1567,7 @@ function step(state, props, dt) {
         cam.look.lerp(shot.look, Math.min(1, ease * (shot.lookLag ?? 10)));
       }
     }
-    camera.fov += (shot.fov - camera.fov) * Math.min(1, shot.snap ? 1 : dt * 3);
+    if (!shot.tracking) camera.fov += (shot.fov - camera.fov) * Math.min(1, shot.snap ? 1 : dt * 3);
     camera.near = shot.near ?? 0.3;
     camera.updateProjectionMatrix();
     camera.position.copy(cam.pos);
@@ -1624,7 +1730,7 @@ function step(state, props, dt) {
       }
     }
     // The floodlights' point lights on the towers nearest the car on air.
-    state.flood?.focus({ x: focus.x, z: focus.z });
+    state.flood?.focus(focus, state.carObjects, boxSpecFor(year));
     // VIEW-05 / VIEW-06: grade, onboard blur with the car on air masked, auto exposure on the race clock.
     if (state.post) {
       const cloud = state.look ? state.look.cloud : raining ? 1 : 0;
@@ -1706,7 +1812,8 @@ function step(state, props, dt) {
             return { x: p.x - Math.sin(p.heading) * off, z: p.y + Math.cos(p.heading) * off, y: state.heightAt ? state.heightAt(share) : at.y, heading: p.heading };
           }
         : null;
-      sprayCars.push({ geom: carGeomOf(entry.object), progress: pose.progress, lateral: (pose.lateral ?? 0) + entry.lateral, seed: entry.spraySeed, x: at.x, y: at.y, z: at.z, heading: entry.yaw, speedMps: entry.speed || 0, spray: level, behind });
+      const tailLight = entry.rainLights?.lit ? state.lightRig?.cityLights ?? 0 : 0;
+      sprayCars.push({ tailLight, geom: carGeomOf(entry.object), progress: pose.progress, lateral: (pose.lateral ?? 0) + entry.lateral, seed: entry.spraySeed, x: at.x, y: at.y, z: at.z, heading: entry.yaw, speedMps: entry.speed || 0, spray: level, behind });
     });
     state.sprayLayer.update(sprayCars, { radar: frameWeather.radar, surface: frameWeather.surface, t: tau ?? state.viewTime ?? 0, camera });
   }

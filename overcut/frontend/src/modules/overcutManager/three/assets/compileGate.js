@@ -49,7 +49,9 @@ const pendingObjects = (renderer, scene) => {
   const seen = new Set();
   const list = [];
   let transmissive = false;
-  scene.traverse((object) => {
+  // Hidden procedural stand-ins and inactive LODs can outnumber the
+  // visible grid. Their own first visible frame will pass this gate.
+  scene.traverseVisible((object) => {
     if (!isDrawable(object)) return;
     if (!transmissive && materialsOf(object).some((material) => material.transmission > 0)) transmissive = true;
     const fresh = materialsOf(object).filter((material) => !seen.has(material) && !renderer.properties.get(material).currentProgram);
@@ -91,23 +93,32 @@ export const compileInBackground = (renderer, scene, camera) =>
     }
     if (transmissive && !target) target = new WebGLRenderTarget(1, 1);
     const variantTarget = transmissive ? target : null;
+    // Three gathers lights from the entire target scene on every compile.
+    // Amortise that traversal over small batches while keeping RAF slices short.
+    const compileBatch = (batch) => {
+      renderer.compile(subset(batch), camera, scene);
+      batch.forEach((object) => materialsOf(object).forEach((material) => programs.add(renderer.properties.get(material)?.currentProgram)));
+    };
     let index = 0;
     const compileSome = () => {
       const started = performance.now();
       try {
         while (index < objects.length && performance.now() - started < SLICE_MS) {
-          const batch = [objects[index]];
-          index += 1;
-          const materials = materialsOf(batch[0]);
-          if (variantTarget && !materials.some((material) => material.transparent || material.transmission > 0)) {
-            const previous = renderer.getRenderTarget();
-            renderer.setRenderTarget(variantTarget);
-            renderer.compile(subset(batch), camera, scene);
-            renderer.setRenderTarget(previous);
-            materials.forEach((material) => programs.add(renderer.properties.get(material)?.currentProgram));
+          const batch = objects.slice(index, index + 16);
+          index += batch.length;
+          if (variantTarget) {
+            const opaque = batch.filter((object) => !materialsOf(object).some((material) => material.transparent || material.transmission > 0));
+            if (opaque.length) {
+              const previous = renderer.getRenderTarget();
+              try {
+                renderer.setRenderTarget(variantTarget);
+                compileBatch(opaque);
+              } finally {
+                renderer.setRenderTarget(previous);
+              }
+            }
           }
-          renderer.compile(subset(batch), camera, scene);
-          materials.forEach((material) => programs.add(renderer.properties.get(material)?.currentProgram));
+          compileBatch(batch);
         }
       } catch {
         index = objects.length;

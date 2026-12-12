@@ -213,8 +213,10 @@
         "byCars": "pending: 1,8 para tres es el antiguo duel.incident.threeWide de race-sim.json (diseño de SIM-8); sin cifra de f1db por número de coches (f1db solo da abandonos por choque)."
       }
     },
-    "confirmMetres": 0.5,
-    "confirmMetresNote": "SIM-C3 (F1M24-CHINA §3.3 contact {confirmed}, AUD-C11): metros como máximo entre las cajas de los dos coches, a lo largo y a lo ancho de la pista, para que un toque del duelo se dé por visto (evento contact con confirmed: true, engine/sim/duel.js contactConfirmed). pending: diseño propio; el contacto real es 0 m.",
+    "confirmMetres": 0.02,
+    "stepRiskScale": 6.5,
+    "stepRiskNote": "RF-SIM-09. Frecuencia de candidatos de duelo en modo por pasos, tras exigir contacto real en duelos y salidas. En 32 carreras de Baréin 2024 (gs5-1 a gs5-32), 33 de 79 candidatos llegaron a tocarse. Con la salida se contabilizaron 18 abandonos por colisión en 640 participaciones (0,77 veces la referencia de f1db). Calibración provisional para las demás eras.",
+    "confirmMetresNote": "RF-SIM-09 / RF-3D-03. Tolerancia de dos centímetros entre las cajas orientadas en la trazada, tras el solver lateral. Cubre redondeo y el milímetro de separación de gateBoxes. Diseño de simulación.",
     "debris": {
       "$comment": "RF-SIM-10: un toque sin abandono que deja restos (alerón o pinchazo) con probabilidad chance pone amarillas en la curva; con SC en la era sale el SC con sc y, con VSC (desde 2015), el VSC con vsc. status NV: no hay cifras públicas por era de coches de seguridad por restos.",
       "status": "NV",

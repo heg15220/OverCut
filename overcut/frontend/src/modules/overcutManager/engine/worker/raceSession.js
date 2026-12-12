@@ -196,7 +196,12 @@ export const createRaceSession = () => {
 
   const tick = (trail = []) => {
     const at = Math.round(state.clock * 1000) / 1000;
-    const events = state.events.slice(sent.events).map((event) => ({ ...event, at }));
+    // A worker tick can span several physics samples. Replay and the HUD
+    // must use the impact sample, even at accelerated playback speeds.
+    const events = state.events.slice(sent.events).map((event) => {
+      const incident = event.confirmed || event.type === "impact" || event.type === "partDamage" || event.type === "partLost";
+      return { ...event, at: incident && Number.isFinite(event.t) ? event.t : at };
+    });
     const radio = state.radio.slice(sent.radio).map((message) => ({ ...message, at }));
     const duels = (state.duels || []).slice(sent.duels).map((duel) => ({ ...duel, at }));
     sent.duels = (state.duels || []).length;

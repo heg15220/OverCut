@@ -19,6 +19,7 @@
 
 import * as THREE from "three";
 import LOOK from "../../data/balance/view-look.json";
+import NIGHT from "../../data/balance/floodlights.json";
 import { attachVolume } from "./atmosphere";
 
 const E = LOOK.lighting.env;
@@ -32,12 +33,13 @@ export const envIsStale = (last, rig, cfg = E) => {
     Math.abs(last.cloud - rig.cloud) >= cfg.regenCloud ||
     Math.abs(last.floodWeight - rig.floodWeight) >= cfg.regenFlood ||
     Math.abs(last.rainShare - (rig.rainShare ?? 0)) >= cfg.regenRain ||
+    Math.abs((last.film ?? 0) - (rig.film ?? 0)) >= cfg.regenRain ||
     last.mode !== rig.env.mode
   );
 };
 
 /** What envIsStale compares, kept after a rebuild. */
-export const envKeyOf = (rig) => ({ elevationDeg: rig.elevationDeg, cloud: rig.cloud, floodWeight: rig.floodWeight, rainShare: rig.rainShare ?? 0, mode: rig.env.mode });
+export const envKeyOf = (rig) => ({ elevationDeg: rig.elevationDeg, cloud: rig.cloud, floodWeight: rig.floodWeight, rainShare: rig.rainShare ?? 0, film: rig.film ?? 0, mode: rig.env.mode });
 
 const GRADIENT_VERTEX = /* glsl */ `
   varying vec3 vDir;
@@ -56,12 +58,36 @@ export const GRADIENT_FRAGMENT = /* glsl */ `
   uniform float glowStrength;
   uniform float glowHeight;
   uniform float alpha;
+  uniform vec3 ocSolarBearing;
+  uniform vec4 ocSkyPhase;
   varying vec3 vDir;
   void main() {
-    float h = vDir.y;
+    vec3 dir = normalize(vDir);
+    float h = dir.y;
     vec3 sky = mix(horizon, top, smoothstep(0.0, 0.6, h));
     float g = glowStrength * exp(-max(h, 0.0) / max(glowHeight, 1e-3));
-    sky += glow * g;
+    // The amber belt follows the western sky. The opposite horizon
+    // cools towards the blue hour. Later only the city dome remains.
+    float west = max(0.0, dot(dir, ocSolarBearing));
+    float lobe = pow(west, 5.0);
+    float belt = exp(-abs(h - 0.035) * 7.0) * ocSkyPhase.x;
+    sky = mix(sky, vec3(0.022,0.038,0.105), (1.0 - lobe) * belt * 0.86);
+    sky += vec3(1.0,0.265,0.063) * belt * (0.15 * lobe + pow(west, 75.0));
+    // Angular variation in urban skyglow, stable across replay and camera cuts.
+    vec2 p = dir.xz;
+    float district = 0.64 + 0.24 * sin(dot(p,vec2(8.7,14.2))) + 0.12 * sin(dot(p,vec2(27.5,-13.1)));
+    sky += glow * g * district * ocSkyPhase.y;
+    // Sparse stars on a direction grid. Fade them before subpixel
+    // scintillation, in haze, and behind the cloud field applied below.
+    vec2 star = dir.xz / (1.0 + max(h, 0.0)) * 320.0;
+    vec2 cell = floor(star);
+    vec3 rnd = fract(cell.xyx * vec3(0.1031,0.11369,0.13787));
+    rnd += dot(rnd, rnd.yzx + 19.19);
+    vec3 seed = fract((rnd.xxy + rnd.yzz) * rnd.zyx);
+    float footprint = max(0.035, length(fwidth(star)) * 0.42);
+    vec2 delta = fract(star) - (seed.xy * 0.60 + 0.2);
+    float spark = exp(-dot(delta,delta) / (footprint * footprint)) * step(1.0 - ocSkyPhase.w, seed.z);
+    sky += ocSkyPhase.z * spark * smoothstep(0.12,0.45,h) * (1.0 - smoothstep(0.18,0.46,footprint));
     vec3 colour = h >= 0.0 ? sky : mix(horizon, ground, smoothstep(0.0, 0.15, -h));
     gl_FragColor = vec4(colour, alpha);
     #include <tonemapping_fragment>
@@ -89,6 +115,8 @@ const gradientUniforms = () => ({
   glowStrength: { value: 0 },
   glowHeight: { value: 0.2 },
   alpha: { value: 1 },
+  ocSolarBearing: { value: new THREE.Vector3() },
+  ocSkyPhase: { value: new THREE.Vector4() },
 });
 
 const scratch = new THREE.Color();
@@ -100,9 +128,23 @@ const fillGradient = (u, rig, { forEnv = false } = {}, cfg = E) => {
   u.top.value.set(rig.sky.top).lerp(scratch.set(rig.hemi.sky).multiplyScalar(cfg.dayTopScale), day);
   u.horizon.value.set(rig.sky.horizon).lerp(scratch.set(rig.fog.colour), day);
   u.ground.value.set(rig.hemi.ground).multiplyScalar(cfg.groundScale);
+  // Paint sees the illuminated tarmac below the car, not the unlit
+  // underside of the skydome. Keep this bounce out of the visible sky.
+  if (forEnv && rig.flood.on) {
+    const bounce = NIGHT.reflection;
+    scratch.set(bounce.asphalt).multiplyScalar(1 - bounce.wetLoss * rig.film);
+    u.ground.value.lerp(scratch, rig.floodWeight * (1 - day));
+  }
   u.glow.value.set(rig.sky.glow);
   u.glowStrength.value = rig.sky.glowStrength;
   u.glowHeight.value = Math.sin((rig.sky.glowHeightDeg * Math.PI) / 180);
+  const { sky } = NIGHT;
+  const clear = (1 - rig.cloud) * (1 - rig.rainShare) * (rig.sky.starVisibility ?? 1);
+  const sunset = rig.sky.afterglow * (1 - (forEnv ? day : 0));
+  const d = rig.sun.dir;
+  u.ocSolarBearing.value.set(d.x, 0, d.z).normalize();
+  u.ocSkyPhase.value.set(sunset * sky.sunsetGain * (1 - rig.rainShare),
+    sky.cityGain * (1 + rig.cloud), forEnv ? 0 : clear * rig.nightWeight * sky.starIntensity, sky.starDensity);
 };
 
 /**
@@ -163,15 +205,24 @@ export const environmentSceneFor = (rig, cfg = E, volume = null) => {
   // The floodlights low on the horizon: a ring of lamps, so wet asphalt and paint show streaks of them.
   if (rig.flood.on && rig.flood.weight > 0 && cfg.ringCount > 0) {
     const material = new THREE.MeshBasicMaterial({ color: linear(rig.flood.colour, cfg.ringEmissive * rig.flood.weight) });
-    const geometry = new THREE.SphereGeometry(0.9, 8, 6);
-    const el = (cfg.ringHeightDeg * Math.PI) / 180;
+    // Long strip highlights on the clear coat and visor, instead of
+    // the pin-point reflection of a spherical bulb.
+    const probe = NIGHT.reflection;
+    const geometry = new THREE.BoxGeometry(probe.bankWidthM, probe.bankHeightM, 0.28);
+    const upper = material.clone();
+    upper.color.multiplyScalar(probe.upperGain);
+    // The distant banks trace a low belt on vertical panels. Nearby
+    // fixtures appear much higher on the nose, cockpit and wheel arches.
     for (let i = 0; i < cfg.ringCount; i += 1) {
       const a = (i / cfg.ringCount) * Math.PI * 2;
-      const lamp = new THREE.Mesh(geometry, material);
+      const overhead = i % 3 === 1;
+      const el = (overhead ? probe.upperAngleDeg : cfg.ringHeightDeg) * Math.PI / 180;
+      const lamp = new THREE.Mesh(geometry, overhead ? upper : material);
       lamp.position.set(Math.cos(a) * Math.cos(el) * 40, Math.sin(el) * 40, Math.sin(a) * Math.cos(el) * 40);
+      lamp.lookAt(0, 0, 0);
       scene.add(lamp);
     }
-    disposables.push(geometry, material);
+    disposables.push(geometry, material, upper);
   }
   return { scene, dispose: () => disposables.forEach((item) => item.dispose()) };
 };

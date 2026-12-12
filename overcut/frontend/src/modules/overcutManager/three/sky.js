@@ -20,6 +20,7 @@
 
 import LOOK from "../data/balance/view-look.json";
 import ATMOSPHERE from "../data/balance/atmosphere.json";
+import { eveningStart, raceCivilDate } from "../engine/eveningStart";
 import SITES from "../data/circuits/sites.json";
 
 export const VIEW_LOOK = LOOK;
@@ -307,20 +308,21 @@ export const hourOf = (text) => {
  * table does not have; date and start null for a year it did not hold a GP.
  */
 export const siteFor = ({ ref, circuitId, year, date } = {}) => {
-  const id = circuitId || circuitIdFor(ref);
+  const id = circuitIdFor(circuitId) || circuitIdFor(ref);
   const place = id ? SITES.circuits[id] : null;
   if (!place) return null;
   const rows = (SITES.races[String(year)] || []).filter((row) => row[0] === id);
   const row = rows.find((entry) => !date || entry[1] === date) || null;
   const race = row ? Object.fromEntries(COLUMNS.map((column, k) => [column, row[k]])) : {};
+  const scheduled = race.startSource === "f1db" ? null : eveningStart(id, race.date);
   return {
     circuitId: id,
     lat: place.lat,
     lon: place.lon,
     tz: place.tz,
     date: race.date ?? null,
-    startLocal: race.startLocal ?? null,
-    startSource: race.startSource ?? null,
+    startLocal: scheduled ?? race.startLocal ?? null,
+    startSource: scheduled ? "schedule" : race.startSource ?? null,
     tzHours: Number.isFinite(race.utcOffsetH) ? race.utcOffsetH : null,
   };
 };
@@ -340,9 +342,12 @@ export const siteFor = ({ ref, circuitId, year, date } = {}) => {
 export const lookContextFor = ({ circuit, year, tau = 0, session = null, weather = null, wet = false, humidity } = {}) => {
   const site = siteFor({ ref: circuit?.ref, circuitId: session?.circuitId, year, date: session?.date });
   if (!site) return null;
-  const date = session?.date || site.date;
+  let date = session?.date || site.date;
   if (!date) return null;
   const start = hourOf(session?.startLocal) ?? hourOf(site.startLocal) ?? SESSION.defaultStartHour;
+  // The GP pack uses the UTC race date. The Strip's Saturday start is
+  // Sunday UTC. Leave practice and qualifying dates from the local clock alone.
+  if (date === site.date) date = raceCivilDate(site.circuitId, date, start, site.tzHours);
   const state = weather && weather.state !== undefined && weather.state !== null ? weather.state : wet ? SESSION.wetState : SESSION.dryState;
   const rh = Number.isFinite(humidity) ? humidity : Number.isFinite(weather?.humidity) ? weather.humidity : LOOK.fog.defaultHumidity;
   // Quantise only the slow rig. The moving volume keeps its continuous clock between changes.

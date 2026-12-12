@@ -12,6 +12,7 @@ import LOOK from "../data/balance/view-look.json";
 import { carAt, hasIncidentContract, incidentAt, liveCarAt, MOTION, packDamage, retiredRollOf, unpackDamage } from "./raceClock";
 import { drawnYawTarget, engineYawOf } from "../three/drawnYaw";
 import { onRacingLine } from "../three/racingLine";
+import { commentary, t } from "./texts";
 
 const context = createContext(fallbackBootstrap, reference);
 const circuit = circuitFor(currentRace(createCareer(context, { year: 2024, teamId: "ferrari", seed: "inc5" })), 2024);
@@ -19,6 +20,22 @@ const circuit = circuitFor(currentRace(createCareer(context, { year: 2024, teamI
 const shot = (clock, extra = {}) => ({ clock, p: [10.2 + clock * 0.01], l: [0], pit: [0], duel: [null], v: [60], ...extra });
 
 describe("contrato motor → vista en raceClock (INC-5)", () => {
+  test("RF-SIM-09 distingue un toque con pérdida de tiempo de un alerón dañado", () => {
+    const say = (outcome) => commentary({ type: "contact", carId: "a", otherId: "b", outcome }, { a: "Kobayashi", b: "Rosberg" });
+    expect(say("loss")).toContain(t("pierde tiempo", "loses time"));
+    expect(say("loss")).not.toContain(t("daña", "damage"));
+    expect(say("wing")).toContain(t("alerón delantero", "front wing"));
+  });
+
+  test("RF-3D-04 el alerón se rompe y repara en la muestra correspondiente", () => {
+    const clean = { mo: [0] };
+    const broken = { mo: [1], dm: [packDamage({ frontWing: 3 })] };
+    expect(incidentAt(clean, broken, 0.99, 0).damage).toBeNull();
+    expect(incidentAt(clean, broken, 1, 0).damage.frontWing).toBe(3);
+    expect(incidentAt(broken, clean, 0.99, 0).damage.frontWing).toBe(3);
+    expect(incidentAt(broken, clean, 1, 0).damage).toBeNull();
+  });
+
   test("daño empaquetado: ida y vuelta, objeto tal cual, nada = null", () => {
     const damage = { frontWing: 3, rearWing: 1, floor: 2, susp: [0, 2, 1, 0], puncture: [false, true, false, true] };
     expect(unpackDamage(packDamage(damage))).toEqual(damage);
@@ -32,7 +49,7 @@ describe("contrato motor → vista en raceClock (INC-5)", () => {
     const a = { mo: [1], yw: [300], sf: [4], sk: [1], skr: [90], dm: [packDamage({ frontWing: 2 })], lp: [60] };
     const b = { mo: [1], yw: [-300], sf: [4], sk: [1], skr: [90], dm: [0], lp: [60] };
     // 3.00 rad → -3.00 rad: the short way is across ±π (0.28 rad), not back through 0 (6 rad).
-    const mid = incidentAt(a, b, 0.5, 0, a);
+    const mid = incidentAt(a, b, 0.5, 0);
     expect(Math.abs(Math.cos(mid.yaw) - Math.cos(Math.PI))).toBeLessThan(0.01);
     expect(mid.motion).toBe(MOTION.SLIDE);
     expect(mid.surface).toBe(4);
@@ -40,7 +57,7 @@ describe("contrato motor → vista en raceClock (INC-5)", () => {
     expect(mid.damage.frontWing).toBe(2);
     expect(mid.limp).toBeCloseTo(0.6, 9);
     // Older trails: nothing.
-    expect(incidentAt({}, {}, 0.5, 0, {})).toEqual({});
+    expect(incidentAt({}, {}, 0.5, 0)).toEqual({});
     expect(hasIncidentContract({}, {}, 0)).toBe(false);
     expect(hasIncidentContract({ mo: [0] }, {}, 0)).toBe(true);
   });

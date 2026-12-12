@@ -167,6 +167,7 @@ export const attachRainLights = (object, { year, asset = null } = {}, cfg = C) =
   set(0);
   return {
     set,
+    get lit() { return last > cfg.emissiveOff; },
     dispose: () => {
       meshes.forEach((mesh) => {
         object.remove(mesh);

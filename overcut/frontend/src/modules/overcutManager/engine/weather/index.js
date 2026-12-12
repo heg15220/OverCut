@@ -38,6 +38,7 @@ import W from "../../data/balance/race-weather.json";
 import SESSIONS from "../../data/balance/sessions.json";
 import CLIMATE from "../../data/weather/climate.json";
 import { SUN_SITES, clearSkyKw, siteOf, solarElevationDeg } from "./solar";
+import { raceCivilDate, raceSchedule } from "../eveningStart";
 
 export const WEATHER_BALANCE = W;
 export const STATES = W.states.list;
@@ -368,7 +369,7 @@ export const kindOf = (wetness) => {
  * the cars really running (`updateLapWater`). `startState` forces the state at the start (tests,
  * scenarios).
  */
-export const weatherTimeline = ({ race = {}, laps, cars = 20, seed = "weather", accuracy = W.forecast.defaultAccuracy, startState = null }) => {
+export const weatherTimeline = ({ race = {}, laps, cars = 20, seed = "weather", accuracy = W.forecast.defaultAccuracy, startState = null, liveClimate = false }) => {
   // Keyed on the date too: one seed reused across seasons (tests, tools) does not replay one afternoon.
   const stream = createStream(`${seed}::weather::${race.date || ""}`);
   const climate = climateFor(race);
@@ -379,7 +380,19 @@ export const weatherTimeline = ({ race = {}, laps, cars = 20, seed = "weather", 
   // Rain cools the air by the climatology's own dry-wet difference at the start hour.
   const rainCooling = Math.max(0, (climate.airC?.dry ?? 0) - (climate.airC?.wet ?? climate.airC?.dry ?? 0));
   const airOf = (state) => (state >= RAIN_FROM ? airBase - rainCooling : airBase);
-  const night = isNight(climate);
+  const clock = sunClockOf(race, climate);
+  // RF-SIM-11 / RF-WKD-01. Use the same local instant as the sky. A
+  // schedule correction never changes the date used to seed the weather.
+  if (clock) {
+    const scheduled = raceSchedule(race);
+    if (scheduled) clock.startHour = scheduled.startSec / 3600;
+    clock.date = raceCivilDate(clock.id, clock.date, clock.startHour, clock.utcOffsetH);
+  }
+  // Apply thermal inertia to live GPs which start or finish after sunset.
+  // Never apply race.js's afternoon drift on top of the relaxed prediction.
+  const solarTrack = Boolean(liveClimate && clock && (elevationAt(clock, 0) <= 0 ||
+    elevationAt(clock, laps * baseLap / 60) <= 0));
+  const night = solarTrack ? elevationAt(clock, 0) <= 0 : isNight(climate);
 
   // Two hours before the start: the chain and the water run, with support races, reconnaissance and
   // formation laps keeping a line (chain.preCarsShare of the field).
@@ -389,22 +402,21 @@ export const weatherTimeline = ({ race = {}, laps, cars = 20, seed = "weather", 
   const pre = W.chain.preMinutes;
   // GS-14: the track's excess, warmed up at equilibrium SUN.warmupMin before the pre-run under the
   // first state (no stream: the same draws as before), then relaxed with every state the chain takes.
-  // The water's evaporation keeps reading the old track temperature (trackTempOf) until the SIM lane
-  // moves race.js onto `track`, so the water and every race stay byte-identical (RNF-05, golden).
-  const clock = sunClockOf(race, climate);
+  // Quick races retain their legacy evaporation and deterministic streams.
   let excess = null;
   if (clock) {
     const from = -pre - SUN.warmupMin;
     excess = runExcess(excessTargetOf(elevationAt(clock, from), state), clock, state, from, SUN.warmupMin);
   }
   const trackNow = (st) => (clock ? clampTrack(airOf(st) + excess) : trackTempOf(airOf(st), st, night));
+  const dryingTemp = st => solarTrack ? trackNow(st) : trackTempOf(airOf(st), st, night);
   for (let t = 0; t < pre; t += W.chain.stepMinutesMax) {
     const minutes = Math.min(W.chain.stepMinutesMax, pre - t);
     const before = state;
     state = startState ?? transition(climate.matrix, state, minutes, stream);
     if (state >= RAIN_FROM && before < RAIN_FROM) spread = spreadFor(km, stream);
     if (clock) excess = runExcess(excess, clock, state, -pre + t, minutes);
-    water = advanceWater(water, { rain: STATES[state].rainMmPerHour, trackC: trackTempOf(airOf(state), state, night), cars: cars * W.chain.preCarsShare, minutes, spread });
+    water = advanceWater(water, { rain: STATES[state].rainMmPerHour, trackC: dryingTemp(state), cars: cars * W.chain.preCarsShare, minutes, spread });
   }
   let elapsed = 0;
   const round1 = (value) => Math.round(value * 10) / 10;
@@ -416,6 +428,7 @@ export const weatherTimeline = ({ race = {}, laps, cars = 20, seed = "weather", 
   const capacity = capacityFor(year);
   const out = {
     climate: climate.key,
+    ...(solarTrack ? { solarTrack: true } : {}),
     year,
     capacity: { interMm: capacity.interMm, wetMm: capacity.wetMm, slickInterMm: capacity.slickInterMm },
     states: [state],
@@ -440,7 +453,7 @@ export const weatherTimeline = ({ race = {}, laps, cars = 20, seed = "weather", 
     if (state >= RAIN_FROM && before < RAIN_FROM) spread = spreadFor(km, stream);
     if (clock) excess = runExcess(excess, clock, state, elapsed, minutes);
     elapsed += minutes;
-    water = advanceWater(water, { rain: STATES[state].rainMmPerHour, trackC: trackTempOf(airOf(state), state, night), cars, minutes, spread });
+    water = advanceWater(water, { rain: STATES[state].rainMmPerHour, trackC: dryingTemp(state), cars, minutes, spread });
     out.track.push(round1(trackNow(state)));
     out.trackEq.push(round1(eqNow(state)));
     out.sunElevation.push(sunNow());
@@ -461,13 +474,14 @@ export const weatherTimeline = ({ race = {}, laps, cars = 20, seed = "weather", 
 };
 
 /**
- * The track temperature target for lap `lap` as race.js reads it today (air + trackOverAirDry ×
- * sunShare, or the rain's offset). GS-14 leaves it as it was on purpose: race.js (carril SIM) still
- * starts from it and adds its own afternoon drift; moving it moves every race and the quick mode's
- * golden. The sun's model is in the timeline (`track`, `trackEq`) and `trackAt` for the SIM lane to
- * wire in (F1M24-CHINA SIM-C4 writes race.js).
+ * The live evening timeline already includes both irradiance and thermal
+ * inertia. Missing series and older saves fall back to the legacy model.
  */
 export const trackTargetOf = (weather, lap) => {
+  if (weather.solarTrack) {
+    const measured = trackAt(weather, lap);
+    if (measured !== null) return measured;
+  }
   const k = Math.min(Math.max(0, lap), weather.states.length - 1);
   return trackTempOf(weather.air[k], weather.states[k], Boolean(weather.night));
 };
@@ -475,8 +489,8 @@ export const trackTargetOf = (weather, lap) => {
 /**
  * GS-14: the track temperature the weather model gives on lap `lap` (the timeline's `track`: the
  * sun's excess relaxed with the asphalt's time constant, rain towards air + trackOverAirRain), for
- * the engine lanes to follow lap by lap instead of race.js's fixed drift (contract, not yet read by
- * race.js); null without the series. `trackEq[lap]` is the equilibrium it heads for.
+ * live evening races instead of fixed drift. Null without the series.
+ * `trackEq[lap]` is the equilibrium it heads for.
  */
 export const trackAt = (weather, lap) => {
   if (!weather || !Array.isArray(weather.track) || !weather.track.length) return null;

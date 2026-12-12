@@ -72,7 +72,7 @@ import "./styles/weekend.css";
 // HUD-R2: the pit-board skin of the zoned HUD, last so it dresses what the blocks' own sheets lay out.
 import "./styles/hudR2.css";
 
-const Race3D = React.lazy(() => import("../three/Race3D"));
+import CircuitLoading, { CircuitScene, useCircuitView } from "./CircuitLoading";
 
 const LIMITS = SESSION_BALANCE.limits;
 const PROGRAMMES = Object.keys(SESSION_BALANCE.programmes).filter((key) => !key.startsWith("$"));
@@ -250,6 +250,8 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   const view = mirrorHeld && mirrorCamera ? "camera" : ffShown.view;
   const shownCamera = mirrorHeld && mirrorCamera ? mirrorCamera : ffShown.camera;
   const cameraMode = mirrorHeld && mirrorCamera ? mirrorCamera : cameraModeOf(view, ffShown.camera);
+  const in3D = has3D && cameraMode !== "map";
+  const sceneView = useCircuitView(in3D);
   const in3DRef = useRef(false);
   const users = entrants.filter((entry) => entry.isUser);
   const [focusId, setFocusRaw] = useState(users[0]?.id ?? entrants[0]?.id);
@@ -282,7 +284,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   // Q-HUD: the banner on screen and since when (real milliseconds).
   const bannerHeld = useRef({ shown: null, since: 0 });
   const playRef = useRef({ playing, auto });
-  playRef.current = { playing: playing && !auto.held, auto };
+  playRef.current = { playing: playing && !auto.held, auto, loading: sceneView.loading };
   const callbacks = useRef({ onRun, onPhase });
   callbacks.current = { onRun, onPhase };
   const repaint = () => setFrame((value) => (value + 1) % 1e9);
@@ -373,6 +375,10 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
       const time = performance.now();
       const dt = Math.min(0.1, (time - last) / 1000);
       last = time;
+      if (playRef.current.loading) {
+        handle = raf(tick);
+        return;
+      }
       if (playRef.current.playing && !engine.over) {
         playRef.current.auto.tick(tau.current);
         tau.current += dt * playRef.current.auto.machine.speed;
@@ -540,7 +546,6 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
     repaint();
   };
 
-  const in3D = has3D && cameraMode !== "map";
   in3DRef.current = in3D;
   // The car arrows step through the tower by position; cars knocked out earlier are off the track.
   const towerOrder = rows.map((row) => ({ id: row.id, out: Boolean(engine.cars.find((car) => car.id === row.id)?.eliminated) }));
@@ -684,6 +689,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
     <ImmersiveHost active={shell.immersive} portal={shell.canZone}>
     <div
       ref={rootRef}
+      data-loading-3d={sceneView.loading ? "" : undefined}
       className={`lv lv--session${compact ? " is-compact" : ""}${in3D ? " is-3d" : ""}${zoned ? " is-zoned" : ""}${shell.immersive ? " is-immersive" : ""}`}
       style={qualiHud ? { ...zoneStyleOf(zones), "--qh-row": `${QUALI.tower.rowPx}px`, "--qh-head": `${QUALI.tower.headPx}px` } : zoneStyleOf(zones)}
       data-session={kind}
@@ -706,12 +712,23 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
       />
       {live && <WeatherRadar radar={sessionWeather.radar} surface={sessionWeather.surface} circuit={circuit} />}
 
+      {sceneView.loading && (
+        <CircuitLoading phase={sceneView.phase} circuit={circuit} race={options.race} year={year} session={sessionTitle}
+          onMap={() => { setMirrorHeld(false); setView("map"); }} />
+      )}
       <div className="lv-stage">
-        {in3D ? (
-          <React.Suspense fallback={<div className="lv-loading">{t("Cargando el circuito en 3D…", "Loading the circuit in 3D…")}</div>}>
-            <Race3D circuit={circuit} year={year} cars={stageCars} focusId={focusId} mode={cameraMode} wet={engine.wetness || 0} weather={sessionWeather} session={lookSession} lights={0} safetyCar={null} teams={teams} onPick={setFocusId} labels={{ near: sessionTitle }} clock={tau} sample={sample} cameraBus={audio.cameraBus} crowd={{ session: kind, country: options.race?.country ?? null }} />
-          </React.Suspense>
-        ) : (
+        {sceneView.mounted && (
+          <CircuitScene
+              active={in3D}
+              onPhase={sceneView.onPhase}
+              onFailure={() => {
+                sceneView.onPhase("module");
+                setMirrorHeld(false);
+                setView("map");
+              }}
+              circuit={circuit} year={year} cars={stageCars} focusId={focusId} mode={cameraMode} wet={engine.wetness || 0} weather={sessionWeather} session={lookSession} lights={0} safetyCar={null} teams={teams} onPick={setFocusId} labels={{ near: sessionTitle }} clock={tau} sample={sample} cameraBus={audio.cameraBus} crowd={{ session: kind, country: options.race?.country ?? null }} />
+        )}
+        {!in3D && (
           <RaceStage
             circuit={circuit}
             year={year}

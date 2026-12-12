@@ -175,7 +175,7 @@
     "contact": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["$comment", "status", "outcomes", "lossSeconds", "limpLoss", "wingLoss", "repairAbove", "passContact", "debris"],
+      "required": ["$comment", "status", "outcomes", "lossSeconds", "limpLoss", "wingLoss", "repairAbove", "passContact", "debris", "confirmMetres", "confirmMetresNote", "stepRiskScale", "stepRiskNote"],
       "properties": {
         "$comment": {"type": "string"},
         "status": {"$ref": "#/definitions/status"},
@@ -208,6 +208,8 @@
           }
         },
         "confirmMetres": {"$ref": "#/definitions/nonNegative"},
+        "stepRiskScale": {"$ref": "#/definitions/positive"},
+        "stepRiskNote": {"type": "string"},
         "confirmMetresNote": {"type": "string"},
         "debris": {
           "type": "object",

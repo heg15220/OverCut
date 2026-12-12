@@ -20,10 +20,19 @@
  */
 
 import broadcast from "../data/balance/broadcast.json";
+import raceSim from "../data/balance/race-sim.json";
 import { LATERAL, lateralSpecFor } from "../engine/sim/lateral";
 
 const OVERLAP = broadcast.viewSafety.overlap;
 export const QUICK_REPLAY = broadcast.viewSafety.quickReplay;
+
+// RF-3D-04. Keep resolving penetration at impact, but don't add an
+// artificial gap between the two cars for that sample (live or replay).
+export const touchingAt = (events, time, a, b) => events?.some((event) =>
+  event.type === "impact" && event.kind === "car" &&
+  time >= event.t && time - event.t < raceSim.step.dt &&
+  ((event.carId === a && event.other === b) || (event.carId === b && event.other === a))
+);
 
 /** Width and length of the era's box (race-physics.json), the model's spec without an era, and the pass settings. */
 export const boxSpecFor = (year, spec = null) => {
@@ -125,7 +134,8 @@ export const overlapPass = (cars, box) => {
         const [fwd, side] = axesOf(ahead.heading);
         const sideways = Math.abs(axis.x * side.x + axis.z * side.z) > Math.abs(axis.x * fwd.x + axis.z * fwd.z);
         const sign = dx * axis.x + dz * axis.z >= 0 ? 1 : -1;
-        const push = Math.min(maxPush, depth + (sideways ? clearance : 0)) * sign;
+        const gap = sideways && !touchingAt(box.incidents, box.time, me.id, ahead.id) ? clearance : 0;
+        const push = Math.min(maxPush, depth + gap) * sign;
         const [px, pz] = onRoad(me, axis.x * push, axis.z * push);
         me.x += px;
         me.z += pz;
