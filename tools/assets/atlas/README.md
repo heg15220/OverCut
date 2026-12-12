@@ -1,10 +1,19 @@
 # Atlas de circuitos de OverCut Mánager
 
-RF-3D-02/03/04, RNF-02/03/05/07/08/09 y SRS §7.2.
+RF-3D-01/02/03/04, RNF-02/03/04/05/07/08/09 y SRS §7.2.
 
-El atlas se abre desde el menú de Mánager y carga cada recorrido bajo demanda. Las escenas son procedurales. La vista orbital, la cámara a bordo, la vista aérea, el plano 2D y el perfil comparten un eje de distancia en tres dimensiones. El jugador puede explorar el circuito sin iniciar una partida.
+El atlas se abre desde el menú de Mánager y carga cada GLB bajo demanda. Si falta el modelo, se usa la representación procedural local. La vista orbital, la cámara a bordo, la vista aérea, el plano 2D y el perfil comparten un eje de distancia en tres dimensiones. El jugador puede explorar el circuito sin iniciar una partida.
 
 La referencia de [nombres del catálogo](https://www.iracing.com/tracks/) aporta 152 entradas. Las 150 sedes reales cuentan con geometría independiente. Las dos ficticias (56 y 148) carecen de posición geográfica y de geometría en el atlas. Las sesiones históricas mantienen el manifiesto y las splines calibradas. El atlas no altera los calendarios ni certifica una trazada de competición conforme al criterio 7.2.
+
+## Modelos 3D
+
+La [release privada de los modelos](https://github.com/heg15220/overcut-manager-assets/releases/tag/atlas-20261212) contiene dos ZIP, cada uno con 150 GLB, catálogo, créditos y sumas SHA-256.
+
+- **Meshopt-KTX2**. Copia la carpeta `manager-assets` del ZIP a `overcut/frontend/public/`, conservando los otros recursos de Mánager. El visor usa `data/atlasModels.json` para resolver la URL de cada modelo y su versión de caché. El botón **Descargar GLB** guarda el mismo archivo optimizado que usa el juego.
+- **Blender-PNG**. Los GLB de `masters/` llevan texturas PNG integradas y geometría sin compresión Meshopt. Se pueden importar en Blender 5.2. Los dos formatos usan `EXT_mesh_gpu_instancing` para los objetos repetidos. Los lectores sin soporte del atributo `_COLOR_0` pueden mostrar diferencias de color.
+
+Los archivos contienen la malla de terreno, calzada, señalización horizontal, protecciones, edificios, vegetación y gradas de cada escenario. Los datos de colocación del público se guardan en los metadatos de la escena. El juego añade el público animado, las banderas, la iluminación y los detalles de superficie al cargarlos. El campo `maxDeviationM` compara cada muestra del eje local con el centro de los dos bordes de la calzada descomprimida. Esta medida verifica la exportación y no determina la precisión geográfica respecto al circuito real.
 
 ## Cartografía y precisión
 
@@ -29,6 +38,18 @@ node tools/assets/atlas/build.mjs
 ```
 
 Para revisar las sedes de Estados Unidos, `node tools/assets/atlas/sites-review.mjs` genera un mosaico de comprobación en la caché. Los datos de entrada no se solicitan durante una partida. La interfaz importa `data/atlasCatalog.json` y los ficheros individuales de `data/atlas` bajo `overcut/frontend/src/modules/overcutManager`.
+
+## Exportación y validación de GLB
+
+El exportador lee los JSON versionados y reutiliza los generadores de geometría de Three.js mediante los ganchos ESM del proyecto. Requiere Node con `registerHooks`, dependencias del frontend y de `tools/assets`, y KTX-Software. Por defecto busca `tools/assets/.cache/ktx/bin/toktx.exe`. Se puede indicar otro ejecutable mediante `TOKTX`. Las fuentes PNG y los ZIP se guardan en `tools/assets/.cache/atlas-models/`.
+
+```powershell
+node tools/assets/atlas/glb.mjs
+& 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' -b --factory-startup --python-exit-code 1 --python tools/assets/atlas/check_blender.py
+python tools/assets/atlas/package_glb.py
+```
+
+Para una comprobación parcial se pueden pasar identificadores, por ejemplo `node tools/assets/atlas/glb.mjs 87 55`. Solo una ejecución completa actualiza el manifiesto. El empaquetador valida los tamaños, la cabecera GLB, el hash de cada modelo web y los CRC de los ZIP.
 
 ## Pruebas
 

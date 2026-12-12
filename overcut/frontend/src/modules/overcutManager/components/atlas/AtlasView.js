@@ -1,5 +1,7 @@
 /** RF-3D-02/03/04, RNF-02/03/07, SRS §7.2. Standalone atlas viewport. */
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { t } from "../texts";
+import { atlasModelUrl, readAtlasModel } from "../../three/atlas/models";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { createRenderer, disposeTree } from "../../three/studio";
@@ -13,6 +15,7 @@ const style = { position: "absolute", inset: 0, display: "block", width: "100%",
 
 export default function AtlasView({ site, mode = "orbit", playing = false, speed = 1, onProgress, onError, seek }) {
   const canvas = useRef(null);
+  const [source, setSource] = useState("loading");
   const props = useRef(null);
   props.current = { mode, playing, speed, onProgress, onError, seek };
 
@@ -48,11 +51,23 @@ export default function AtlasView({ site, mode = "orbit", playing = false, speed
       fail(new Error("WebGL context lost"));
     }
 
-    try {
-      renderer = createRenderer(element);
-      element.addEventListener("webglcontextlost", lost);
+    async function start() {
       const route = atlasRoute(site);
-      const road = buildRoad(site);
+      let model = null;
+      if (atlasModelUrl(site)) {
+        setSource("loading");
+        model = await readAtlasModel(site, renderer, () => disposed).catch(() => null);
+      }
+      if (disposed) {
+        if (model) {
+          scene.add(model.road, model.surroundings);
+          model.surroundings.userData.dispose();
+          scene.traverse(item => { if (item.isInstancedMesh) item.dispose(); });
+          disposeTree(scene);
+        }
+        return;
+      }
+      const road = model?.road || buildRoad(site);
       scene.add(road);
       // Distant fence mip levels carry the mean wire coverage. A binary
       // cutoff would turn the entire fence into an opaque wall at speed.
@@ -60,7 +75,8 @@ export default function AtlasView({ site, mode = "orbit", playing = false, speed
       if (fence) Object.assign(fence.material, {
         transparent: true, depthWrite: false, forceSinglePass: true, alphaTest: 0.01, alphaToCoverage: false,
       });
-      surroundings = buildSurroundings(site);
+      surroundings = model?.surroundings || buildSurroundings(site);
+      setSource(model ? "glb" : "procedural");
       scene.add(surroundings);
       for (const mesh of surroundings.children) {
         if (/^atlas-(broad|conifer|palm|trunks|outcrops|glazing|tents|framing)$/.test(mesh.name)) mesh.castShadow = true;
@@ -166,11 +182,26 @@ export default function AtlasView({ site, mode = "orbit", playing = false, speed
         }
       }
       request = requestAnimationFrame(frame);
+    }
+    try {
+      renderer = createRenderer(element);
+      element.addEventListener("webglcontextlost", lost);
+      start().catch(fail);
     } catch (error) {
       fail(error);
     }
     return dispose;
   }, [site]);
 
-  return <canvas ref={canvas} style={style} aria-label={site?.name} />;
+  return (
+    <>
+      <canvas ref={canvas} style={style} aria-label={site?.name} data-model={source} />
+      {source === "loading" && <span className="at-loading-model" role="status">{t("Cargando modelo 3D…", "Loading 3D model…")}</span>}
+      {source === "glb" && (
+        <a className="at-download" href={atlasModelUrl(site)} download={atlasModelUrl(site).split("?")[0].split("/").pop()}>
+          {t("Descargar GLB", "Download GLB")}
+        </a>
+      )}
+    </>
+  );
 }

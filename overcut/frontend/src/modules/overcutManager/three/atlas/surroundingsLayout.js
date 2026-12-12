@@ -6,6 +6,17 @@ import * as THREE from "three";
 import { groundHeight, roadProfile } from "./roadTerrain";
 import { coverAt } from "./cover";
 
+// Both generated and loaded trees keep their original instance data.
+export function foliageLOD(mesh, distant) {
+  const close = mesh.geometry;
+  mesh.computeBoundingBox();
+  mesh.addEventListener("dispose", () => (mesh.geometry === distant ? close : distant).dispose());
+  return camera => {
+    const threshold = mesh.geometry === distant ? 205 : 240;
+    mesh.geometry = mesh.boundingBox.distanceToPoint(camera.position) > threshold ? distant : close;
+  };
+}
+
 const gridStep = 48;
 const key = (i, j) => i + j * 1048576;
 
@@ -142,16 +153,7 @@ export const batchesFor = (group) => {
       mesh.castShadow = castShadow;
       mesh.receiveShadow = true;
       mesh.computeBoundingSphere();
-      if (distant) {
-        mesh.computeBoundingBox();
-        // Aerial views can contain thousands of crowns. Swap only the shared
-        // geometry, leaving colours, transforms and instance buffers intact.
-        lods.push(camera => {
-          const threshold = mesh.geometry === distant ? 205 : 240;
-          mesh.geometry = mesh.boundingBox.distanceToPoint(camera.position) > threshold ? distant : geometry;
-        });
-        mesh.addEventListener("dispose", () => (mesh.geometry === distant ? geometry : distant).dispose());
-      }
+      if (distant) lods.push(foliageLOD(mesh, distant));
       group.add(mesh);
     });
     return (plot, colour, x, y, z, width, height, depth, pitch = 0, roll = 0, yaw = 0) => {

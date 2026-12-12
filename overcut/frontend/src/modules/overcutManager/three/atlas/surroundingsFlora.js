@@ -87,6 +87,8 @@ const crown = (species, random, distant = false) => {
   return geo;
 };
 
+export const distantCrown = (species, random) => crown(species, random, true);
+
 // Diffuse leaf clusters with sub-canopy shadows. Mips average out the flecks
 // in aerial views. Geometry colours still supply the darker canopy underside.
 const foliageMap = random => {

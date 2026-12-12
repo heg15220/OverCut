@@ -275,18 +275,12 @@ export const buildSurroundings = (site) => {
   plantVerges(site, layout, batch, random, oval ? -inside : null);
   finish();
 
-  const crowd = createCrowd({
-    circuitId: String(site.id), year: 2026, quality: "medium", seed: "atlas:" + site.id,
-    teams: accents.map((color, i) => ({ id: "supporters-" + i, color })),
-  });
-  crowd.setStands(stands, { geometry: true });
+  group.userData.stands = stands;
+  const crowd = atlasCrowd(site, stands, true);
   group.add(crowd.group);
-  let previous = 0;
-  group.userData.update = (camera, elapsedSeconds = 0) => {
+  group.userData.update = (camera, elapsedSeconds) => {
     if (camera) updateLOD(camera);
-    const dt = Math.min(0.1, Math.max(0, elapsedSeconds - previous));
-    previous = elapsedSeconds;
-    crowd.update({ camera, dt, simDt: dt, tau: elapsedSeconds });
+    crowd.advance(camera, elapsedSeconds);
   };
   group.userData.dispose = () => {
     crowd.dispose();
@@ -301,3 +295,21 @@ export const buildSurroundings = (site) => {
   };
   return group;
 };
+
+// RF-3D-01/02. A GLB already includes the treads. Recreate only the animated
+// spectators and flags from the same stand coordinates and seed.
+export function atlasCrowd(site, stands, geometry = false) {
+  const accents = palettes[site.landscape] || palettes.grassland;
+  const crowd = createCrowd({
+    circuitId: String(site.id), year: 2026, quality: "medium", seed: "atlas:" + site.id,
+    teams: accents.map((color, i) => ({ id: "supporters-" + i, color })),
+  });
+  crowd.setStands(stands, { geometry });
+  let previous = 0;
+  crowd.advance = (camera, elapsedSeconds = 0) => {
+    const dt = Math.min(0.1, Math.max(0, elapsedSeconds - previous));
+    previous = elapsedSeconds;
+    crowd.update({ camera, dt, simDt: dt, tau: elapsedSeconds });
+  };
+  return crowd;
+}

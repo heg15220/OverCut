@@ -122,6 +122,20 @@
   padding: var(--mn-s-5);
   color: var(--mn-text-2);
 }
+.at-download, .at-loading-model {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  background: #0c1524e8;
+  color: #ffcd37;
+  font-weight: 700;
+  font-size: var(--mn-fs-12);
+  border-radius: var(--mn-r-2);
+  padding: 8px 12px;
+}
+.at-view__scene .at-download { color: #ffcd37; text-decoration: none; }
+.at-view__scene .at-download:hover, .at-view__scene .at-download:focus-visible { background: #111d33; color: white; }
 .at-view__scene {
   isolation: isolate;
   position: relative;

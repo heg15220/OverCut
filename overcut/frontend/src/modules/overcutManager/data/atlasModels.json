@@ -1,0 +1,1357 @@
+{
+  "hash": "f4c40aa999466fb9",
+  "author": "OverCut",
+  "credits": "atlas-credits.txt",
+  "models": {
+    "1": {
+      "path": "circuits/atlas/001-circuit-paul-ricard.glb",
+      "bytes": 4194836,
+      "sha256": "56023dd26e68ba54e0614c628025576e0df2411448db503604c965f4df18912a",
+      "triangles": 941448,
+      "instances": 6816,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "2": {
+      "path": "circuits/atlas/002-winchester-speedway.glb",
+      "bytes": 2055916,
+      "sha256": "7041ab31ca8627b4bed707914c44b7e7aff4b7b6982ce21091ef24fcd687acab",
+      "triangles": 304394,
+      "instances": 2069,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "3": {
+      "path": "circuits/atlas/003-circuit-des-24-heures-du-mans.glb",
+      "bytes": 6005976,
+      "sha256": "0d83e043d0b93aef7f3339d30a5394e607075f38573e8cb8ce8bf90914c0719d",
+      "triangles": 1254832,
+      "instances": 12160,
+      "textures": 6,
+      "maxDeviationM": 0.0002
+    },
+    "4": {
+      "path": "circuits/atlas/004-qualcomm-circuit-at-naval-base-coronado.glb",
+      "bytes": 3613516,
+      "sha256": "dd740de20d25ef9855c1f94722e05a4ed8ecea02965369972f323340965cd044",
+      "triangles": 518880,
+      "instances": 4221,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "5": {
+      "path": "circuits/atlas/005-st-petersburg-grand-prix.glb",
+      "bytes": 3352636,
+      "sha256": "d1b1db9e25462e638e88a963ea183215b46bbe2b79726e67617ecad08921725a",
+      "triangles": 407898,
+      "instances": 2757,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "6": {
+      "path": "circuits/atlas/006-adelaide-street-circuit.glb",
+      "bytes": 3625372,
+      "sha256": "44f0d3b4265f7c11e36a9f2beed0ba58da62a2c2019eff7825e55510fde07b37",
+      "triangles": 461876,
+      "instances": 4020,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "7": {
+      "path": "circuits/atlas/007-miami-international-autodrome.glb",
+      "bytes": 3962688,
+      "sha256": "dd5e3c190fd7d364e3b0894c771c735ccb6008fc359a7be544cf96b10bc45ba1",
+      "triangles": 519104,
+      "instances": 4924,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "8": {
+      "path": "circuits/atlas/008-shell-v-power-motorsports-park-at-the-bend.glb",
+      "bytes": 3896052,
+      "sha256": "8b54b7ee6c7fc6d6359119506dd1aeb2fcab206ba82613aa90b378618fd9ef5c",
+      "triangles": 777160,
+      "instances": 5411,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "9": {
+      "path": "circuits/atlas/009-autodromo-hermanos-rodriguez.glb",
+      "bytes": 3787604,
+      "sha256": "462b141bb82daa2fba1bc392d095b71a3d2a17df03106b18e8f968ef588669a4",
+      "triangles": 478646,
+      "instances": 3561,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "10": {
+      "path": "circuits/atlas/010-portland-international-raceway.glb",
+      "bytes": 3497468,
+      "sha256": "826ab3c8cf00c886ee284be4b02bc6472e7c0d16efb9001545f0495cdbddd0f3",
+      "triangles": 581372,
+      "instances": 3436,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "11": {
+      "path": "circuits/atlas/011-the-milwaukee-mile.glb",
+      "bytes": 3545672,
+      "sha256": "30f34d77262a984a9ad7d2931516cd6f54b41b258aa44f7a1de72b4afa81a768",
+      "triangles": 394888,
+      "instances": 4195,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "12": {
+      "path": "circuits/atlas/012-mid-ohio-sports-car-course.glb",
+      "bytes": 3595572,
+      "sha256": "de4007424e58350bb96339e773721b68038766bc9479e6a82422b52b56dc8245",
+      "triangles": 891264,
+      "instances": 5375,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "13": {
+      "path": "circuits/atlas/013-weathertech-raceway-laguna-seca.glb",
+      "bytes": 3515812,
+      "sha256": "845ab5f50e89dc2402815aa2cc2f120811d8e7ad61c3dd7d4d487c187a867bb7",
+      "triangles": 626978,
+      "instances": 3700,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "14": {
+      "path": "circuits/atlas/014-road-america.glb",
+      "bytes": 4457744,
+      "sha256": "661dd4ff0d06aeb744345b7b535c04350db357837c3124d0bae5642ef6dfd1f9",
+      "triangles": 1066058,
+      "instances": 8019,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "15": {
+      "path": "circuits/atlas/015-huset-s-speedway.glb",
+      "bytes": 1698796,
+      "sha256": "8dd1383a1ac404a96cb299a1696099ee878be93d7228806eb81af8936af38cf1",
+      "triangles": 217314,
+      "instances": 1216,
+      "textures": 2,
+      "maxDeviationM": 0.0001
+    },
+    "16": {
+      "path": "circuits/atlas/016-thruxton-circuit.glb",
+      "bytes": 3597676,
+      "sha256": "ed794794399be38a25d5fad2d486232fe19a3d2b8e59cdc9b2e34653f47d2d46",
+      "triangles": 683198,
+      "instances": 4248,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "17": {
+      "path": "circuits/atlas/017-cadwell-park-circuit.glb",
+      "bytes": 3595648,
+      "sha256": "89563214cdd2f61b97702cc9f7ec256f0fff3eefbb21724cea4cd78a2d1c21fa",
+      "triangles": 871290,
+      "instances": 5139,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "18": {
+      "path": "circuits/atlas/018-circuito-de-navarra.glb",
+      "bytes": 3540016,
+      "sha256": "56ebde9a687c29c18ca896b4cf1bf7ab70f953d7962601c5a1cf4488b8ed307c",
+      "triangles": 628114,
+      "instances": 3960,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "19": {
+      "path": "circuits/atlas/019-oswego-speedway.glb",
+      "bytes": 2067416,
+      "sha256": "f42fe8d3aacf4084460f5d28d3e49efdf60ac712e1a786029f2190cd7988a2c7",
+      "triangles": 237920,
+      "instances": 1986,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "20": {
+      "path": "circuits/atlas/020-sachsenring.glb",
+      "bytes": 3467496,
+      "sha256": "c33254a8d55ad57dd854fdc426a82592c7e623cbc683cfe404dd3e4e1cd543f7",
+      "triangles": 623828,
+      "instances": 4047,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "21": {
+      "path": "circuits/atlas/021-algarve-international-circuit.glb",
+      "bytes": 3981260,
+      "sha256": "9fb6508c5827d4f0f9ef748d01c26f88d9af0046c12697648f1ab07090680f96",
+      "triangles": 696418,
+      "instances": 4665,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "22": {
+      "path": "circuits/atlas/022-millbridge-speedway.glb",
+      "bytes": 1386076,
+      "sha256": "137ddbd88a2b5b1259f3c44dc2a3f166f598ec2b0597d8c2de4d334b32890e5b",
+      "triangles": 212318,
+      "instances": 858,
+      "textures": 3,
+      "maxDeviationM": 0.0001
+    },
+    "23": {
+      "path": "circuits/atlas/023-misano-world-circuit-marco-simoncelli.glb",
+      "bytes": 3713896,
+      "sha256": "189a8eb38bf45cd650544398918974d2ca379c445884a41e92376e8f7b7cffa7",
+      "triangles": 642624,
+      "instances": 4362,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "24": {
+      "path": "circuits/atlas/024-autodromo-internazionale-del-mugello.glb",
+      "bytes": 4121440,
+      "sha256": "d4f8afb3f29add7b6286efa7ddd3d31bc5d59c3a30ddb10bb25e244e5e260adb",
+      "triangles": 893184,
+      "instances": 6102,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "25": {
+      "path": "circuits/atlas/025-slinger-speedway.glb",
+      "bytes": 1762296,
+      "sha256": "1a75562d9f6932cf4653360c154887216e3fa30fa738eaaeff18fc0a3ff22006",
+      "triangles": 217270,
+      "instances": 1277,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "26": {
+      "path": "circuits/atlas/026-circuit-de-ledenon.glb",
+      "bytes": 3410108,
+      "sha256": "c01d0d4319e6f3ba47370cf15646701810f2ffdac1803e5fc517e1ae5a8ae310",
+      "triangles": 536966,
+      "instances": 3072,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "27": {
+      "path": "circuits/atlas/027-kevin-harvick-s-kern-raceway.glb",
+      "bytes": 1919560,
+      "sha256": "e578957033dda975cda7728d989fb992c3f62991e6bacc892d7a50a06332e13a",
+      "triangles": 303290,
+      "instances": 2479,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "28": {
+      "path": "circuits/atlas/028-circuit-park-zandvoort.glb",
+      "bytes": 3607648,
+      "sha256": "0a9569c5195bd1a2ce6a85631a84084f0ed00ca1e94bc69d4d14c0d8da273ed3",
+      "triangles": 661456,
+      "instances": 4701,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "29": {
+      "path": "circuits/atlas/029-motorland-aragon.glb",
+      "bytes": 3935052,
+      "sha256": "a5823df549eb073e15bbfbed9a321dc7819a85b3db4a357805390c5f46e02038",
+      "triangles": 769230,
+      "instances": 5306,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "30": {
+      "path": "circuits/atlas/030-willow-springs-raceway.glb",
+      "bytes": 3609076,
+      "sha256": "fd4012973c7fd6cf4726b6f16dfe4387d380536bbde72273ca265bf504930793",
+      "triangles": 658260,
+      "instances": 4084,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "31": {
+      "path": "circuits/atlas/031-circuito-de-jerez-angel-nieto.glb",
+      "bytes": 3606656,
+      "sha256": "3f42a545f9e98b25cc66d16f9ef68404536bb54b8e4aebaa9e4076a3fecbef8e",
+      "triangles": 661494,
+      "instances": 4217,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "32": {
+      "path": "circuits/atlas/032-virginia-international-raceway.glb",
+      "bytes": 4172236,
+      "sha256": "8aa55af66655ca7fa9c2d34a39cb7bed7110b319091a56cdede03832faf9a7ec",
+      "triangles": 1010368,
+      "instances": 7089,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "33": {
+      "path": "circuits/atlas/033-circuit-de-nevers-magny-cours.glb",
+      "bytes": 3753204,
+      "sha256": "0151111fee8ee5a550b43e6eed5fd29c8002dcfb707557d73ab56b6126f2c9e8",
+      "triangles": 649820,
+      "instances": 4393,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "34": {
+      "path": "circuits/atlas/034-lincoln-speedway.glb",
+      "bytes": 1742440,
+      "sha256": "9ae56f1aa435e4cd1b2c1fa9ad7f0adb7cf1130070788cf42ac82ca7a8df3bc5",
+      "triangles": 232910,
+      "instances": 1416,
+      "textures": 2,
+      "maxDeviationM": 0.0001
+    },
+    "35": {
+      "path": "circuits/atlas/035-lucas-oil-speedway.glb",
+      "bytes": 1843676,
+      "sha256": "702382bcc2c91c84d287e18b4ad78eb46e12dfb1a819d75cf51486b181836999",
+      "triangles": 256438,
+      "instances": 1493,
+      "textures": 2,
+      "maxDeviationM": 0.0001
+    },
+    "36": {
+      "path": "circuits/atlas/036-motorsport-arena-oschersleben.glb",
+      "bytes": 3428528,
+      "sha256": "af62e9a406613a83c267fdd755fdff8215b03c25b0c4a3c24ea7cf6a91beec96",
+      "triangles": 606634,
+      "instances": 3912,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "37": {
+      "path": "circuits/atlas/037-rudskogen-motorsenter.glb",
+      "bytes": 3682956,
+      "sha256": "1138d209c3a7a9bc185496eb7edd6bde136148ecd5d11e57ecf2968fbc1aea98",
+      "triangles": 777422,
+      "instances": 4505,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "38": {
+      "path": "circuits/atlas/038-fuji-international-speedway.glb",
+      "bytes": 4026248,
+      "sha256": "f59f542d0c73698499b01280ad296119497e154b851e731304ca58154752be7c",
+      "triangles": 936318,
+      "instances": 6071,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "39": {
+      "path": "circuits/atlas/039-port-royal-speedway.glb",
+      "bytes": 2125772,
+      "sha256": "923adda2167a24c28a720fc33af29d2c0a78ac6ddb39d53ca25eebb83c8b6601",
+      "triangles": 299306,
+      "instances": 1686,
+      "textures": 2,
+      "maxDeviationM": 0.0001
+    },
+    "40": {
+      "path": "circuits/atlas/040-sandown-international-motor-raceway.glb",
+      "bytes": 3560376,
+      "sha256": "5be5e15e83712248f9c7b59ae79e1b5ec601afe5a6c7ef39281d043b16d6618c",
+      "triangles": 429196,
+      "instances": 2372,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "41": {
+      "path": "circuits/atlas/041-winton-motor-raceway.glb",
+      "bytes": 3447336,
+      "sha256": "71b2709a4d4a840b02217fc2ac8217287ff89fe3d703821aa3eccc80c214ae7b",
+      "triangles": 560068,
+      "instances": 3224,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "42": {
+      "path": "circuits/atlas/042-federated-auto-parts-raceway-at-i-55.glb",
+      "bytes": 1718068,
+      "sha256": "3359b65b210432f5546482cfe99c026194966494339a554f8d5e9e7b4046d02b",
+      "triangles": 301108,
+      "instances": 1683,
+      "textures": 3,
+      "maxDeviationM": 0.0001
+    },
+    "43": {
+      "path": "circuits/atlas/043-la-coliseum.glb",
+      "bytes": 1628416,
+      "sha256": "cfd798116e0f7cb6964c6397b2650c5566e3b74b69e61cd83125fb6119dcf884",
+      "triangles": 199246,
+      "instances": 1367,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "44": {
+      "path": "circuits/atlas/044-bark-river-international-raceway.glb",
+      "bytes": 2401208,
+      "sha256": "b29baf049fe5bb53a4d39afad9fb33e54e595401cb271de06fae5f520c3416e1",
+      "triangles": 564860,
+      "instances": 3008,
+      "textures": 3,
+      "maxDeviationM": 0.0001
+    },
+    "45": {
+      "path": "circuits/atlas/045-knockhill-racing-circuit.glb",
+      "bytes": 3170780,
+      "sha256": "7296012a241c004a582a70cb3bdac687a3f578696b4b46a86e13f89de2a440e2",
+      "triangles": 494248,
+      "instances": 2472,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "46": {
+      "path": "circuits/atlas/046-cedar-lake-speedway.glb",
+      "bytes": 1691944,
+      "sha256": "eb2577b2438551825afe297daf05a3251adc24f9dbaf5c0c92d5e2d449d6e630",
+      "triangles": 301526,
+      "instances": 1664,
+      "textures": 3,
+      "maxDeviationM": 0.0001
+    },
+    "47": {
+      "path": "circuits/atlas/047-chicago-street-course.glb",
+      "bytes": 2912108,
+      "sha256": "a4a5302525c64c4e0cc5a848fe33cdaf200cfde96995fc007f299de395142378",
+      "triangles": 445482,
+      "instances": 3570,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "48": {
+      "path": "circuits/atlas/048-circuit-de-barcelona-catalunya.glb",
+      "bytes": 3919340,
+      "sha256": "50d74750defb8227d869f563eec6cc9ffe759fee320f4a31b831be1dc82cb500",
+      "triangles": 697970,
+      "instances": 4730,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "49": {
+      "path": "circuits/atlas/049-crandon-international-raceway.glb",
+      "bytes": 2838208,
+      "sha256": "5fb14cd6a76b19c190f037a1832339e35ef54bfdadc3c6f0dc33ad390404f53f",
+      "triangles": 555878,
+      "instances": 2894,
+      "textures": 3,
+      "maxDeviationM": 0.0001
+    },
+    "50": {
+      "path": "circuits/atlas/050-fairbury-speedway.glb",
+      "bytes": 1529040,
+      "sha256": "648e33ebcd85f9c06942dd7d2a73d564cb4657f7b1281df8c14a459dd3f65991",
+      "triangles": 212658,
+      "instances": 1167,
+      "textures": 2,
+      "maxDeviationM": 0.0001
+    },
+    "51": {
+      "path": "circuits/atlas/051-hickory-motor-speedway.glb",
+      "bytes": 1833300,
+      "sha256": "673b41246df133bafc68c14f8bf180908a4a82121a8197d8282231294b2a0632",
+      "triangles": 233844,
+      "instances": 1707,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "52": {
+      "path": "circuits/atlas/052-hockenheimring.glb",
+      "bytes": 3768044,
+      "sha256": "a294cf0b0a129d5cd5431f39e7f1aa2d6c25ea334b7c8d82482bae31bfb5c9fa",
+      "triangles": 905008,
+      "instances": 6246,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "53": {
+      "path": "circuits/atlas/053-hungaroring.glb",
+      "bytes": 3663652,
+      "sha256": "e3c2e60abc9571e746c665b83b22e12923903dc4ab741bc634544ac3a3f036ce",
+      "triangles": 701834,
+      "instances": 4528,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "54": {
+      "path": "circuits/atlas/054-lankebanen-hellrx.glb",
+      "bytes": 2040604,
+      "sha256": "8ebd4193a4e719647d80993dee745a70b2dd44915e6b6b2170a91e781041c1ae",
+      "triangles": 321242,
+      "instances": 1601,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "55": {
+      "path": "circuits/atlas/055-mount-washington-auto-road.glb",
+      "bytes": 4659080,
+      "sha256": "bf512562c941ef93c19bb20ceb918f70a3e20ba89f89ac15fe95965075b8e04d",
+      "triangles": 956816,
+      "instances": 8935,
+      "textures": 3,
+      "maxDeviationM": 0.0003
+    },
+    "57": {
+      "path": "circuits/atlas/057-nashville-fairgrounds-speedway.glb",
+      "bytes": 2211796,
+      "sha256": "bb50ffb330e58a77b4f728a37a78120e712ce029bb1ee5d1c069173b3b0eb17b",
+      "triangles": 261026,
+      "instances": 1881,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "58": {
+      "path": "circuits/atlas/058-nashville-superspeedway.glb",
+      "bytes": 3509896,
+      "sha256": "7f3670be992152313243bc1ecb32f867b6f4dc3a82dbc4f6c0fc25a214c33791",
+      "triangles": 522632,
+      "instances": 3893,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "59": {
+      "path": "circuits/atlas/059-north-wilkesboro-speedway.glb",
+      "bytes": 2195020,
+      "sha256": "742f0927184205b6c66bff3dd301f00973435b6f5d0651660cabd60fdb5042ff",
+      "triangles": 317872,
+      "instances": 1972,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "60": {
+      "path": "circuits/atlas/060-red-bull-ring-spielberg.glb",
+      "bytes": 3751908,
+      "sha256": "81433d28c1c1b9fce5a51815178af14d19a5ad933713cfefc827e6a7ed4949b7",
+      "triangles": 940036,
+      "instances": 6060,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "61": {
+      "path": "circuits/atlas/061-texas-motor-speedway-2009.glb",
+      "bytes": 3222544,
+      "sha256": "186ed5edb2eb6c0668d0eb801ec8219e0e237152754f41b27fede71475b5fa8c",
+      "triangles": 533548,
+      "instances": 3698,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "62": {
+      "path": "circuits/atlas/062-weedsport-speedway.glb",
+      "bytes": 1618124,
+      "sha256": "63e37396526c5df13f41281b4e8a66fb2c0697cce9ee90d521d4873fb67ee74a",
+      "triangles": 231518,
+      "instances": 1458,
+      "textures": 2,
+      "maxDeviationM": 0.0001
+    },
+    "63": {
+      "path": "circuits/atlas/063-world-wide-technology-raceway-gateway.glb",
+      "bytes": 3434656,
+      "sha256": "c8dd8f548bddd2e1e6d608a1351a6e860cd766b2ff5c3619f9fe85ef46a58339",
+      "triangles": 397584,
+      "instances": 3234,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "64": {
+      "path": "circuits/atlas/064-lime-rock-park.glb",
+      "bytes": 3378048,
+      "sha256": "f00336d005c3360efe2ebfb2aca588d64dd28d26c30039ce5ba19b230e2702f9",
+      "triangles": 854544,
+      "instances": 4719,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "65": {
+      "path": "circuits/atlas/065-lernerville-speedway.glb",
+      "bytes": 1927840,
+      "sha256": "26eb61d7e677fd6ff8873afe11415d27658c8a6c318f1351a723c56309b4b308",
+      "triangles": 254892,
+      "instances": 1367,
+      "textures": 2,
+      "maxDeviationM": 0.0001
+    },
+    "66": {
+      "path": "circuits/atlas/066-silverstone-circuit.glb",
+      "bytes": 4098568,
+      "sha256": "438addebeff6cc24498534a81d80b622aac20ff4db7ded3bd4f842036ce5a2e8",
+      "triangles": 829498,
+      "instances": 6760,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "67": {
+      "path": "circuits/atlas/067-firebird-motorsports-park.glb",
+      "bytes": 1968092,
+      "sha256": "cffbcf0fb25903c21ea103b6319ba7d632d6e36e2cbc5d6495bf26ae4fb4fa9c",
+      "triangles": 380742,
+      "instances": 1490,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "68": {
+      "path": "circuits/atlas/068-wild-west-motorsports-park.glb",
+      "bytes": 1684928,
+      "sha256": "c3861b48e5a39daa8f51febbb1e0368fc293637f6ccbc178c3f5400e75686568",
+      "triangles": 249608,
+      "instances": 859,
+      "textures": 2,
+      "maxDeviationM": 0.0001
+    },
+    "69": {
+      "path": "circuits/atlas/069-daytona-international-speedway.glb",
+      "bytes": 3951424,
+      "sha256": "b7dc924312815c7a6e93f77b7783a5d6d8bb4cf59f99a9e89c63a7ba99bad8f3",
+      "triangles": 669448,
+      "instances": 5866,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "70": {
+      "path": "circuits/atlas/070-nurburgring-nordschleife.glb",
+      "bytes": 7456756,
+      "sha256": "711c0b144b77544df34b56845761681dd7c3a4091935054af3940064ae260bde",
+      "triangles": 1400806,
+      "instances": 14758,
+      "textures": 6,
+      "maxDeviationM": 0.0003
+    },
+    "71": {
+      "path": "circuits/atlas/071-indianapolis-motor-speedway.glb",
+      "bytes": 4057164,
+      "sha256": "dfe2cae6354b083ade091a09c42f68093dba5a520af4053c4ecd4acd5b8cb276",
+      "triangles": 471436,
+      "instances": 5001,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "72": {
+      "path": "circuits/atlas/072-autodromo-internazionale-enzo-e-dino-ferrari.glb",
+      "bytes": 4022188,
+      "sha256": "7dd9de14fb4f0ea3eafcf7c16ef330cb4cec4fe518a887b0c33146c8692edcde",
+      "triangles": 777660,
+      "instances": 5992,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "73": {
+      "path": "circuits/atlas/073-tsukuba-circuit.glb",
+      "bytes": 2579764,
+      "sha256": "9a9221c73ffe3bca8cff47918185450ea9877e2b1902ac54ba04c72342ab3aab",
+      "triangles": 392828,
+      "instances": 2075,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "74": {
+      "path": "circuits/atlas/074-chili-bowl.glb",
+      "bytes": 1525636,
+      "sha256": "dbe20dee17394782c0f2b529b084989dedc599ef4594b2d59feb8272fc2d01dc",
+      "triangles": 165780,
+      "instances": 1035,
+      "textures": 3,
+      "maxDeviationM": 0.0001
+    },
+    "75": {
+      "path": "circuits/atlas/075-mount-panorama-circuit.glb",
+      "bytes": 4165592,
+      "sha256": "3d218fb890f08360c3691476ea3193d195a74e5331e38eb0f7aef5f4f5041f58",
+      "triangles": 879640,
+      "instances": 6645,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "76": {
+      "path": "circuits/atlas/076-charlotte-motor-speedway.glb",
+      "bytes": 3348232,
+      "sha256": "0ae009fcbae5a7651195d8ff06225071f58750b2d5a7f04c2c3abca96599818d",
+      "triangles": 536274,
+      "instances": 3390,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "77": {
+      "path": "circuits/atlas/077-kokomo-speedway.glb",
+      "bytes": 1616212,
+      "sha256": "9f78c7852f68bc51fa760449b15824b1d4d8b7f4dec9d9dd7e7001c60cfe9573",
+      "triangles": 213222,
+      "instances": 1167,
+      "textures": 2,
+      "maxDeviationM": 0.0001
+    },
+    "78": {
+      "path": "circuits/atlas/078-snetterton-circuit.glb",
+      "bytes": 3619008,
+      "sha256": "5b987a3aa509144fb4cf7dfeb54c2c753007dbb1135a1563dc481760a0104641",
+      "triangles": 698228,
+      "instances": 4677,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "79": {
+      "path": "circuits/atlas/079-eldora-speedway.glb",
+      "bytes": 1775372,
+      "sha256": "4e504603b63bea2bb5ec16f7a4917559c8cd777792c429a80bea0a5a071dd64f",
+      "triangles": 264034,
+      "instances": 1384,
+      "textures": 2,
+      "maxDeviationM": 0.0001
+    },
+    "80": {
+      "path": "circuits/atlas/080-knoxville-raceway.glb",
+      "bytes": 2164036,
+      "sha256": "8dd3eebc5ea296ba886fcd5a500bfc331579d6c3f84c545ea0067828c6074820",
+      "triangles": 252630,
+      "instances": 1583,
+      "textures": 2,
+      "maxDeviationM": 0.0001
+    },
+    "81": {
+      "path": "circuits/atlas/081-circuit-of-the-americas.glb",
+      "bytes": 4082276,
+      "sha256": "908b668612697c6cfa13da122e820e52d2590231a34bee34352fe702e5465630",
+      "triangles": 809644,
+      "instances": 5679,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "82": {
+      "path": "circuits/atlas/082-detroit-grand-prix-at-belle-isle.glb",
+      "bytes": 2955104,
+      "sha256": "4bd421591b477abd794faedbc34354bb6f1e365f26601f24aa769a81efdb5af3",
+      "triangles": 444550,
+      "instances": 3125,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "83": {
+      "path": "circuits/atlas/083-bristol-motor-speedway.glb",
+      "bytes": 2108820,
+      "sha256": "ab58973e61505060f5c2ae4020b7991890fb978fd92104447bf636a0391e2ab2",
+      "triangles": 414546,
+      "instances": 2339,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "84": {
+      "path": "circuits/atlas/084-myrtle-beach-speedway.glb",
+      "bytes": 2073136,
+      "sha256": "33d08d8b09d37a74025e00187200dfc5fd6c4b322a83fd0210b004a94b2e9250",
+      "triangles": 289260,
+      "instances": 2566,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "85": {
+      "path": "circuits/atlas/085-pocono-raceway.glb",
+      "bytes": 4024520,
+      "sha256": "43c8a17b0f5354f5136fd81514e99fac7e25b4f05e708b403d02bfc20589f4d3",
+      "triangles": 917756,
+      "instances": 7274,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "86": {
+      "path": "circuits/atlas/086-southern-national-motorsports-park.glb",
+      "bytes": 2066276,
+      "sha256": "6e572b7e3f6320f83450b1aaa00b2ba4ebfd7647d5af9ab7465c5018bc01b5e8",
+      "triangles": 350980,
+      "instances": 2278,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "87": {
+      "path": "circuits/atlas/087-circuit-de-spa-francorchamps.glb",
+      "bytes": 4498600,
+      "sha256": "b95feaa66a64dbce441bdd423ca30a59910d85edeacce488d6d3aba0eb98da62",
+      "triangles": 1054908,
+      "instances": 7931,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "88": {
+      "path": "circuits/atlas/088-williams-grove-speedway.glb",
+      "bytes": 2030932,
+      "sha256": "fa761be619973cd473703fd23ff9d7016f91e2468c5888c8c909e1b57524880e",
+      "triangles": 269418,
+      "instances": 1674,
+      "textures": 2,
+      "maxDeviationM": 0.0001
+    },
+    "89": {
+      "path": "circuits/atlas/089-talladega-superspeedway.glb",
+      "bytes": 3820360,
+      "sha256": "472507f52a2172074ff881983e78962f8594a9eb7fb79ee13597f99cff6c3c81",
+      "triangles": 952904,
+      "instances": 7030,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "90": {
+      "path": "circuits/atlas/090-the-bullring-at-lvms.glb",
+      "bytes": 1977932,
+      "sha256": "4f3b5fca40301a2d9b1fe8b3e540d81e1fbd7bae0e7518d504aafc7f4ecf75e9",
+      "triangles": 257092,
+      "instances": 1793,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "91": {
+      "path": "circuits/atlas/091-volusia-speedway-park.glb",
+      "bytes": 1796172,
+      "sha256": "019c831d2698c5c029bc4cc04cb411aa175e979a06b1b8b456735c19a9e4b649",
+      "triangles": 371874,
+      "instances": 2172,
+      "textures": 3,
+      "maxDeviationM": 0.0001
+    },
+    "92": {
+      "path": "circuits/atlas/092-watkins-glen-international.glb",
+      "bytes": 4227108,
+      "sha256": "1dfb8c45b2dea25ba74dbda175d957e782d56e7ae5a54307cb7a2f13203baa53",
+      "triangles": 1017182,
+      "instances": 7284,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "93": {
+      "path": "circuits/atlas/093-autodromo-nazionale-monza.glb",
+      "bytes": 4179100,
+      "sha256": "15b9bbe3bc9ac0f68f013786dfa261bbe78576d18c606aead6031645ec29f0a3",
+      "triangles": 1050904,
+      "instances": 7885,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "94": {
+      "path": "circuits/atlas/094-nurburgring-grand-prix-strecke.glb",
+      "bytes": 4075796,
+      "sha256": "89a83c1d057c5a4400cb6c434efc805e9a8c6e8fc32cb35b0335b2727e9a3a67",
+      "triangles": 902946,
+      "instances": 6262,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "95": {
+      "path": "circuits/atlas/095-autodromo-jose-carlos-pace.glb",
+      "bytes": 3927312,
+      "sha256": "92cb64c64f8a88f6af63a8a4897f6ee8c32afb4a53d3ed192c674415e6b15d0e",
+      "triangles": 484196,
+      "instances": 3865,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "96": {
+      "path": "circuits/atlas/096-limaland-motorsports-park.glb",
+      "bytes": 1579080,
+      "sha256": "9714400df1718ca4f46862b874f2b5ee4edeffb739ab8cb9bdfe26e21e2945fb",
+      "triangles": 211954,
+      "instances": 1028,
+      "textures": 2,
+      "maxDeviationM": 0.0001
+    },
+    "97": {
+      "path": "circuits/atlas/097-michigan-international-speedway.glb",
+      "bytes": 3669616,
+      "sha256": "9f4f8840506e13e232fdc60a036481a5766bb6c37b31c8c4ed24785510de3a72",
+      "triangles": 894972,
+      "instances": 6133,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "98": {
+      "path": "circuits/atlas/098-circuit-gilles-villeneuve.glb",
+      "bytes": 3090040,
+      "sha256": "895f05f2e6bbb80bb00db779a87b0cf7d1478a24cfdbcec69f5b68b7fa7ec7b3",
+      "triangles": 451904,
+      "instances": 3105,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "99": {
+      "path": "circuits/atlas/099-brands-hatch-circuit.glb",
+      "bytes": 3732116,
+      "sha256": "dcb755f058e85ef1552cdf2cd44ffbb74172608c685a4516752513c85d2eada7",
+      "triangles": 893982,
+      "instances": 5822,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "100": {
+      "path": "circuits/atlas/100-silverstone-circuit-2008.glb",
+      "bytes": 3882044,
+      "sha256": "c6c1770a063297bddd7b1d324b91fc49d5b75d3552f6e46ac003dba206effcc7",
+      "triangles": 776310,
+      "instances": 6031,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "101": {
+      "path": "circuits/atlas/101-lanier-national-speedway-dirt.glb",
+      "bytes": 1742552,
+      "sha256": "c948f58a052c364e4997b32e4a4fa86ae0990be14c1d1b0b355f80cb8e8f272e",
+      "triangles": 319754,
+      "instances": 1863,
+      "textures": 3,
+      "maxDeviationM": 0.0001
+    },
+    "102": {
+      "path": "circuits/atlas/102-south-boston-speedway.glb",
+      "bytes": 2112572,
+      "sha256": "b21517973ee497c88474fe13993eff803d7214dd9f2dafc329f7b352ed4a1294",
+      "triangles": 269350,
+      "instances": 2048,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "103": {
+      "path": "circuits/atlas/103-the-dirt-track-at-charlotte.glb",
+      "bytes": 1807684,
+      "sha256": "3c7275f167a54630a907434b752677c9782ce744dceb56c831f1c064f787c480",
+      "triangles": 252824,
+      "instances": 1216,
+      "textures": 2,
+      "maxDeviationM": 0.0001
+    },
+    "104": {
+      "path": "circuits/atlas/104-kansas-speedway.glb",
+      "bytes": 3277684,
+      "sha256": "f2d012189ea567d1aec82a545ba23815d700d2f1d656916f5136e58cf535dc43",
+      "triangles": 532414,
+      "instances": 3326,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "105": {
+      "path": "circuits/atlas/105-phillip-island-circuit.glb",
+      "bytes": 3787020,
+      "sha256": "502c654b59b38ffc667fcf0142bacbe01bb82b880f133be52cc6f259db910730",
+      "triangles": 721798,
+      "instances": 4884,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "106": {
+      "path": "circuits/atlas/106-suzuka-international-racing-course.glb",
+      "bytes": 4177796,
+      "sha256": "919b55cd07245fff84f63c31e90e584fdb3c1ee1341071e730c1d2ed4abe32b1",
+      "triangles": 929710,
+      "instances": 6822,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "107": {
+      "path": "circuits/atlas/107-canadian-tire-motorsport-park.glb",
+      "bytes": 3763048,
+      "sha256": "3aea5839aee322fbb2b387b83694c944925b71fe70b62048472c9dd56e29ad37",
+      "triangles": 947906,
+      "instances": 6037,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "108": {
+      "path": "circuits/atlas/108-dover-motor-speedway.glb",
+      "bytes": 3403412,
+      "sha256": "325accb9b3a4f84eafc8b0ed47e26b165f79c7e5de1791743eea6b814a5a64e5",
+      "triangles": 383372,
+      "instances": 3040,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "109": {
+      "path": "circuits/atlas/109-sebring-international-raceway.glb",
+      "bytes": 3654916,
+      "sha256": "d55d0de7b97d3419c0b3de6fc1f0b9ae7cba00a513718907ced6c7156800790e",
+      "triangles": 843740,
+      "instances": 6097,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "110": {
+      "path": "circuits/atlas/110-mobility-resort-motegi.glb",
+      "bytes": 4112108,
+      "sha256": "4682a488a1f1a5ecb9ba1ea7df138e311817ffc05f1579683b677f1073815d59",
+      "triangles": 896430,
+      "instances": 5865,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "111": {
+      "path": "circuits/atlas/111-lucas-oil-indianapolis-raceway-park.glb",
+      "bytes": 2442736,
+      "sha256": "a92bf6428b6a6827034802d3d41d11b3b0cdcd8c311b5e7cea4717604a78d25c",
+      "triangles": 356516,
+      "instances": 2628,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "112": {
+      "path": "circuits/atlas/112-darlington-raceway.glb",
+      "bytes": 3496212,
+      "sha256": "ac824306c108c73d26284a7abdf21e19f854e3bcffb701240c93dd3a5ffd4e02",
+      "triangles": 523820,
+      "instances": 3958,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "113": {
+      "path": "circuits/atlas/113-iowa-speedway.glb",
+      "bytes": 2549684,
+      "sha256": "4fecb5559be99f0e1d56e54d290f972e945722ab0425a3f98d1df25039163687",
+      "triangles": 397688,
+      "instances": 2467,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "114": {
+      "path": "circuits/atlas/114-auto-club-speedway.glb",
+      "bytes": 3547080,
+      "sha256": "1cb20a142f044f18400ac84a835cf72e495a5c2a1afb48eec4a1213de467511d",
+      "triangles": 464504,
+      "instances": 6649,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "115": {
+      "path": "circuits/atlas/115-kentucky-speedway.glb",
+      "bytes": 3447676,
+      "sha256": "dafa49e0c1432692c71dac53f7bf548012985c5aad80a48d5144c796bcc9fafb",
+      "triangles": 524674,
+      "instances": 3555,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "116": {
+      "path": "circuits/atlas/116-oran-park-raceway.glb",
+      "bytes": 3297360,
+      "sha256": "c5b99a8d6d189d0a7e1fa4537784ca9ac4a94d80469c9aacc844b6f9df04a0b8",
+      "triangles": 520830,
+      "instances": 2708,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "117": {
+      "path": "circuits/atlas/117-new-smyrna-speedway.glb",
+      "bytes": 2087468,
+      "sha256": "c6e6a8da1dc7e73403c1f7878c1f6f05a05a55481987b2b402a358e269ef07ef",
+      "triangles": 296030,
+      "instances": 2134,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "118": {
+      "path": "circuits/atlas/118-donington-park-racing-circuit.glb",
+      "bytes": 3712288,
+      "sha256": "531a316f5b89e6b82f9a1d5929c9c7c8919c1ef727e5a748f6fe2b7865066ffa",
+      "triangles": 675344,
+      "instances": 4282,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "119": {
+      "path": "circuits/atlas/119-thompson-speedway-motorsports-park.glb",
+      "bytes": 2160540,
+      "sha256": "b21834d4c91c49a2cf64fe8d3aaa5cb5378dc79342eb508ad8a4adf8d0667142",
+      "triangles": 441940,
+      "instances": 3151,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "120": {
+      "path": "circuits/atlas/120-phoenix-raceway.glb",
+      "bytes": 3356400,
+      "sha256": "e09624ac1b2fcd1330bdb181080cfc7a67d3fa0604c16c35eff2c9c111e06ff5",
+      "triangles": 465590,
+      "instances": 3472,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "121": {
+      "path": "circuits/atlas/121-texas-motor-speedway.glb",
+      "bytes": 3345652,
+      "sha256": "932db9c70634352a67b0199d9270369089a36d2ac6c295f4bc541ab06d2e8678",
+      "triangles": 535520,
+      "instances": 4149,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "122": {
+      "path": "circuits/atlas/122-oulton-park-circuit.glb",
+      "bytes": 3692588,
+      "sha256": "81a92814f4c43be9f72d5172e1aa8ca5b0964b9bfd5b9a7d634af183bbb5667a",
+      "triangles": 878060,
+      "instances": 5843,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "123": {
+      "path": "circuits/atlas/123-rockingham-speedway.glb",
+      "bytes": 3263896,
+      "sha256": "afb9b513660f52d75a7000f5a62f00c38d9a67081d6ff7107235b0e38f5cae44",
+      "triangles": 648132,
+      "instances": 4052,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "124": {
+      "path": "circuits/atlas/124-okayama-international-circuit.glb",
+      "bytes": 3808060,
+      "sha256": "6e0ef608b53c3811afc85eee67aca9ebdc07d5f2c494adf1e0342fffce5ac1f5",
+      "triangles": 806624,
+      "instances": 4822,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "125": {
+      "path": "circuits/atlas/125-echopark-speedway-atlanta.glb",
+      "bytes": 3282280,
+      "sha256": "09cc348b0d45d060b87478acc785f1aa5ac47fc70a73495ac3c094dacd66b577",
+      "triangles": 536252,
+      "instances": 3357,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "126": {
+      "path": "circuits/atlas/126-richmond-raceway.glb",
+      "bytes": 2610120,
+      "sha256": "78a8ff363bf9492bfa5f834bc2e54cbfcb193629ba1685ca9e8685f6f4594864",
+      "triangles": 298344,
+      "instances": 2285,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "127": {
+      "path": "circuits/atlas/127-las-vegas-motor-speedway.glb",
+      "bytes": 3393728,
+      "sha256": "743e70a5a40b52b01d9816c52eaa5b9cdd0d26d27d3be884d4bb800c15f7d289",
+      "triangles": 518680,
+      "instances": 3604,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "128": {
+      "path": "circuits/atlas/128-martinsville-speedway.glb",
+      "bytes": 2203212,
+      "sha256": "106d1cf9728753da2d88205705115225ee54cfda26a47058332a4041ebce23ef",
+      "triangles": 303410,
+      "instances": 2033,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "129": {
+      "path": "circuits/atlas/129-new-hampshire-motor-speedway.glb",
+      "bytes": 3451716,
+      "sha256": "94382f4dcd29acc8ea23fcdcbab21481fd43e18743591a72b69caeb8da911460",
+      "triangles": 694448,
+      "instances": 4791,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "130": {
+      "path": "circuits/atlas/130-concord-speedway.glb",
+      "bytes": 2019928,
+      "sha256": "e400ef21eb22cd6b2fca07642aa32e5901c50b73b4d90213c6799de0d86dc965",
+      "triangles": 384770,
+      "instances": 2405,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "131": {
+      "path": "circuits/atlas/131-chicagoland-speedway.glb",
+      "bytes": 3425980,
+      "sha256": "a31be1f81e3bdc2b48e4726c9c8f40ca4990aef6b84caa73593cc3bc797dfeb0",
+      "triangles": 545900,
+      "instances": 3699,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "132": {
+      "path": "circuits/atlas/132-stafford-motor-speedway.glb",
+      "bytes": 2219056,
+      "sha256": "0e976449864f188d9f84075c3238b9a68f96b86e811fa4a106de2cad4ef99cba",
+      "triangles": 392446,
+      "instances": 3242,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "133": {
+      "path": "circuits/atlas/133-homestead-miami-speedway.glb",
+      "bytes": 3416616,
+      "sha256": "3a1ad733e1d6d5472233f523eb226b58237c7eca1fa5c6ec60f14fed83770a1a",
+      "triangles": 519804,
+      "instances": 3987,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "134": {
+      "path": "circuits/atlas/134-oxford-plains-speedway.glb",
+      "bytes": 1726520,
+      "sha256": "7c31456a37839bee58ac5503c6acb3bbd14aba3a4019c2d66a5dcc3c83d5d983",
+      "triangles": 326070,
+      "instances": 2328,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "135": {
+      "path": "circuits/atlas/135-lanier-national-speedway.glb",
+      "bytes": 1867192,
+      "sha256": "9defa4a098835cbf3ce0bc5d54eeadfad7d384d109433293de839bf2474f352c",
+      "triangles": 327794,
+      "instances": 2308,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "136": {
+      "path": "circuits/atlas/136-usa-international-speedway.glb",
+      "bytes": 2524068,
+      "sha256": "ebfb0253d8b1a08809ea5e4cbc3e63c4834823a65bca5dc377d5b5692ed82204",
+      "triangles": 343136,
+      "instances": 2717,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "137": {
+      "path": "circuits/atlas/137-irwindale-speedway.glb",
+      "bytes": 1920720,
+      "sha256": "7f2f07091a4cf819e327275c714478525e6c610edf76a87f267d4e0740c0a8a6",
+      "triangles": 228912,
+      "instances": 1244,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "138": {
+      "path": "circuits/atlas/138-sonoma-raceway.glb",
+      "bytes": 3462008,
+      "sha256": "0f6392c1daecee02c7e6c5e0e60f89919c856f1fe834ebe0316af68d9b112cb2",
+      "triangles": 636798,
+      "instances": 3954,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "139": {
+      "path": "circuits/atlas/139-michelin-raceway-road-atlanta.glb",
+      "bytes": 3993056,
+      "sha256": "72049aa4786af20a426f78726bc71473d88da0a5bb41557139abadedc8b3c2d2",
+      "triangles": 954006,
+      "instances": 6105,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "140": {
+      "path": "circuits/atlas/140-summit-point-motorsports-park.glb",
+      "bytes": 3728872,
+      "sha256": "f7335b790809b24502570e6a0a7ad4422f09541f53a99918fef7db8aade4e9c6",
+      "triangles": 872770,
+      "instances": 5277,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "141": {
+      "path": "circuits/atlas/141-barber-motorsports-park.glb",
+      "bytes": 3853872,
+      "sha256": "d38ba17732148d6291c56b69e2c3680e529465eee1af2091877494bf7c73c6b8",
+      "triangles": 757644,
+      "instances": 4274,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "142": {
+      "path": "circuits/atlas/142-langley-speedway.glb",
+      "bytes": 1965584,
+      "sha256": "d3aa94340d5c9ccf2d4973735a13364c687e9871342c3181ba5c1aeaea982fc7",
+      "triangles": 243456,
+      "instances": 2244,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "143": {
+      "path": "circuits/atlas/143-circuit-zolder.glb",
+      "bytes": 3767552,
+      "sha256": "2e166a1378940d20a9d41d6d8fdaa963e8e6de2fba18bc86e1f729d8e7cb4ca6",
+      "triangles": 899474,
+      "instances": 5971,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "144": {
+      "path": "circuits/atlas/144-five-flags-speedway.glb",
+      "bytes": 2124252,
+      "sha256": "fc145002c8445fa97a942f2d51d6bab6bc0633ba0d9e5a2c0dce62c89c8f5d20",
+      "triangles": 283958,
+      "instances": 2370,
+      "textures": 4,
+      "maxDeviationM": 0.0001
+    },
+    "145": {
+      "path": "circuits/atlas/145-usa-international-speedway-dirt.glb",
+      "bytes": 2392556,
+      "sha256": "c45967274aeacd7194f77a5dfd224562ec1b7bfb5839e2e737cfb47856b7c05c",
+      "triangles": 324160,
+      "instances": 1885,
+      "textures": 2,
+      "maxDeviationM": 0.0001
+    },
+    "146": {
+      "path": "circuits/atlas/146-phoenix-raceway-2008.glb",
+      "bytes": 3357268,
+      "sha256": "2327fe7dfd48558a869933b59e2002881aa46a8b62866823622117761ce0c181",
+      "triangles": 463382,
+      "instances": 3597,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "147": {
+      "path": "circuits/atlas/147-daytona-international-speedway-rallycross.glb",
+      "bytes": 2365520,
+      "sha256": "3d8a84acba8eca8f4580a3fc689b517cfdfba1c1559f2dc3552798a26ee6da0c",
+      "triangles": 301978,
+      "instances": 1185,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "149": {
+      "path": "circuits/atlas/149-pocono-raceway-2009.glb",
+      "bytes": 4035288,
+      "sha256": "ae9578905cfadc48939e032d9ac3299a01830730f66ddd4d349daf96a01b3093",
+      "triangles": 934768,
+      "instances": 7782,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "150": {
+      "path": "circuits/atlas/150-michigan-international-speedway-2009.glb",
+      "bytes": 3664824,
+      "sha256": "9c39fbf1604cec79a88c1c507837ae76ff07dee64a9af9eb1ba4ac0c802509ae",
+      "triangles": 889528,
+      "instances": 5903,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    },
+    "151": {
+      "path": "circuits/atlas/151-long-beach-street-circuit.glb",
+      "bytes": 3232660,
+      "sha256": "e182357e0950a939910fed4914fbd9501920af1e1f2bdc89d93e33e9f72da88f",
+      "triangles": 421138,
+      "instances": 3120,
+      "textures": 6,
+      "maxDeviationM": 0.0001
+    },
+    "152": {
+      "path": "circuits/atlas/152-new-jersey-motorsports-park.glb",
+      "bytes": 3394704,
+      "sha256": "44a0be8881926220cc49dad4d0780a4f3874e6d6671cfd9838b4abf9a48ead58",
+      "triangles": 635764,
+      "instances": 3730,
+      "textures": 5,
+      "maxDeviationM": 0.0001
+    }
+  }
+}
