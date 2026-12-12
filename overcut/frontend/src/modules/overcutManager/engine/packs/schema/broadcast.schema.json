@@ -643,9 +643,10 @@
     "replay": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["bufferSec", "sampleHz", "stingSec", "maxSec", "preSec", "postSec", "angles", "onboard", "closeUp", "cooldownSec", "queueMax", "pauseSim", "triggers", "scope", "status"],
+      "required": ["bufferSec", "archiveSize", "sampleHz", "stingSec", "maxSec", "preSec", "postSec", "angles", "onboard", "closeUp", "cooldownSec", "queueMax", "pauseSim", "triggers", "scope", "status"],
       "properties": {
         "bufferSec": {"type": "number", "exclusiveMinimum": 0, "maximum": 120},
+        "archiveSize": {"type": "integer", "minimum": 1, "maximum": 48},
         "sampleHz": {"type": "number", "exclusiveMinimum": 0, "maximum": 60},
         "stingSec": {"$ref": "#/definitions/secOrNull"},
         "stingNote": {"type": "string"},

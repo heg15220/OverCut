@@ -101,6 +101,7 @@ export const eventBanners = ({ events = [], timeOf = (event) => event.at ?? 0, p
     if (!Number.isFinite(at)) return;
     out.push({
       key: `${event.type}:${event.carId ?? ""}:${otherId ?? ""}:${event.lap ?? ""}:${event.kind ?? event.offence ?? ""}:${Math.round(at * 1000)}`,
+      replayEvent: event,
       kind,
       at,
       carId: event.carId,

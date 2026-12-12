@@ -16,11 +16,17 @@ import logo from "../../../app/components/Resources/LogoOverCut.png";
 import { prefersReducedMotion } from "../Transition";
 import { t } from "../texts";
 import { replayFrameAt } from "./replayBuffer";
+import { IconCamera, IconFastForward, IconPause, IconPlay } from "../icons";
+import HelmetProfile from "./HelmetProfile";
 import "./replay.css";
 
 /** The words for what a replay shows (ES / EN, RNF-08). */
 export const replayLabel = (trigger) => {
   switch (trigger) {
+    case "fastest":
+      return t("Vuelta rápida", "Fastest lap");
+    case "contact":
+      return t("Contacto", "Contact");
     case "pass":
       return t("Adelantamiento", "Overtake");
     case "mistake":
@@ -46,7 +52,7 @@ export const replayLabel = (trigger) => {
  */
 export const stingMs = (plan) => Math.round(Math.max(0, plan?.stingSec || 0) * 1000);
 
-export default function ReplayOverlay({ plan, elapsed = 0, names = {}, onSkip }) {
+export default function ReplayOverlay({ plan, elapsed = 0, names = {}, drivers = {}, year, round, grandPrixId, paused, rate = 1, onPause, onRate, onSeek, onSkip }) {
   const [reduced] = useState(prefersReducedMotion);
   const skip = useRef(onSkip);
   skip.current = onSkip;
@@ -66,21 +72,50 @@ export default function ReplayOverlay({ plan, elapsed = 0, names = {}, onSkip })
   const frame = replayFrameAt(plan, elapsed);
   if (frame.phase === "done") return null;
   const sting = frame.phase === "stingIn" || frame.phase === "stingOut";
-  const driver = plan.subjectId !== null ? names[plan.subjectId] : null;
-  const other = plan.otherId !== null ? names[plan.otherId] : null;
+  const ids = [...new Set([plan.subjectId, plan.otherId].filter((id) => id != null && names[id]))];
+  const played = frame.tau - plan.from;
+  const shot = plan.angles.indexOf(frame.angle) + 1;
   return (
-    <div className={`mn-replay is-${frame.phase}${reduced ? " is-still" : ""}`} data-testid="replay-overlay" data-phase={frame.phase} data-sting-ms={stingMs(plan)} style={{ "--mn-replay-sting": `${stingMs(plan)}ms` }}>
+    <div className={`mn-replay is-${frame.phase}${reduced ? " is-still" : ""}`} data-testid="replay-overlay" data-phase={frame.phase} data-sting-ms={stingMs(plan)}
+      style={{ "--mn-replay-sting": `${stingMs(plan)}ms`, "--played": `${100 * played / plan.contentSec}%`, "--moment": `${100 * (plan.at - plan.from) / plan.contentSec}%` }}>
       {sting && (
-        <div className="mn-replay__sting" aria-hidden="true" data-testid="replay-sting">
-          <img src={logo} alt="" />
+        <div key={frame.phase} className="mn-replay__sting" aria-hidden="true" data-testid="replay-sting">
+          {["left", "right"].map((side) => <div key={side} className={`mn-replay__shutter is-${side}`}><img src={logo} alt="" /></div>)}
         </div>
       )}
       <div className="mn-replay__bar" role="status" aria-live="polite">
-        <span className="mn-replay__tag">{t("Repetición", "Replay")}</span>
-        <strong className="mn-replay__label">{replayLabel(plan.trigger)}</strong>
-        {driver && <span className="mn-replay__driver">{other ? `${driver} · ${other}` : driver}</span>}
-        <button type="button" className="mn-btn mn-replay__skip" onClick={() => skip.current?.()}>
-          {t("Saltar", "Skip")}
+        <div className="mn-replay__heading">
+          <span className="mn-replay__tag"><IconPlay size={16} />{t("Repetición", "Replay")}</span>
+          <strong>{replayLabel(plan.trigger)}</strong>
+          {plan.lap > 0 && <span>{t("Vuelta", "Lap")} {plan.lap}</span>}
+        </div>
+        <div className="mn-replay__drivers">
+          {ids.map((id, i) => (
+            <React.Fragment key={id}>
+              {i > 0 && <span className="mn-replay__divider"> · </span>}
+              <div className="mn-replay__driver" style={{ "--team": drivers[id]?.color || "var(--mn-brand-gold)" }}>
+                <HelmetProfile id={id} driver={drivers[id]} year={year} round={round} grandPrixId={grandPrixId} />
+                <span>{names[id]}</span>
+              </div>
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+      <div className="mn-replay__controls">
+        {!sting && (
+          <>
+            {onPause && <button type="button" onClick={onPause} aria-label={paused ? t("Reanudar", "Resume") : t("Pausa", "Pause")}>{paused ? <IconPlay /> : <IconPause />}</button>}
+            {onRate && <button type="button" onClick={onRate} aria-label={t("Cámara lenta", "Slow motion")} aria-pressed={rate < 1}>{rate}×</button>}
+            <span className="mn-replay__angle"><IconCamera size={16} />{frame.angle.kind === "onboard" ? "Onboard" : "TV"} {shot}/{plan.angles.length}</span>
+            {onSeek && <div className="mn-replay__timeline">
+              <input aria-label={t("Tiempo de repetición", "Replay time")} type="range" min="0" max={plan.contentSec} step="0.01" value={played} onChange={(event) => onSeek(Number(event.target.value))} />
+              <i aria-hidden="true" />
+            </div>}
+            <span className="mn-replay__clock">{played.toFixed(1)} / {plan.contentSec.toFixed(1)} s</span>
+          </>
+        )}
+        <button type="button" className="mn-replay__skip" onClick={() => skip.current?.()}>
+          {t("Saltar", "Skip")} <IconFastForward size={15} />
         </button>
       </div>
     </div>

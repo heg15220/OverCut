@@ -136,7 +136,8 @@ import { clockLabel, frameWeatherOf, raceConditionsOf, raceStartOf } from "./hud
 import { controlBanners, engineHasDrsControl, raceControlLabel, raceControlState } from "./hudRaceControl";
 import { hudOpacityOf } from "./hudStart";
 import { incidentReplayConfig } from "./director/incidentSequence";
-import { REPLAY, createReplayBuffer, createReplayQueue, enqueueReplay, nextReplay, planReplay, replayFrameAt, replayPoseAt, replaySpan } from "./replay/replayBuffer";
+import { REPLAY, createReplayQueue, enqueueReplay, nextReplay, planReplay, replayFrameAt, replayPoseAt } from "./replay/replayBuffer";
+import { createReplayArchive, hasAction } from "./replay/replayArchive";
 import ReplayOverlay from "./replay/ReplayOverlay";
 import WeatherRadar from "./WeatherRadar";
 import { useRainChance } from "./useRainChance";
@@ -584,8 +585,11 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const procedureClock = useRef(0);
   const introDone = useRef(false);
   const procedure = useMemo(() => startProcedureOf(rulesOf(current.era, current.year)), [current.era, current.year]);
-  // HUD-4 replays (CAM-3's buffer, filled by Race3D from the race clock; one replay at a time).
-  const replayBuffer = useMemo(() => createReplayBuffer(), [source]);
+  // RF-3D-04: record the engine on its own clock, even when the map is on air.
+  const archive = useMemo(() => createReplayArchive(source, {
+    ...REPLAY, incidentPreSec: INCIDENT_REPLAY.preSec, incidentPostSec: INCIDENT_REPLAY.postSec,
+  }), [source]);
+  const replayBuffer = archive.ring;
   const replayQueue = useRef(createReplayQueue());
   const replayClock = useRef(0);
   const [replay, setReplay] = useState(null);
@@ -618,10 +622,10 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     hold("replay");
     return () => release("replay");
   }, [replay, hold, release]);
-  const startReplay = (plan) => {
+  const startReplay = (plan, clip = replayBuffer) => {
     if (!plan) return;
     replayClock.current = 0;
-    setReplay({ plan, key: `${plan.trigger}:${plan.at}` });
+    setReplay({ plan, clip, paused: false, rate: 1, key: `${plan.trigger}:${plan.at}` });
   };
   // TV pacing (broadcast.json zonesPolicy.pacing.replayGapSec): an automatic replay waits that many real
   // seconds after the last one ended - at x4 the race-time cooldown (replay.cooldownSec) was 10 s of screen.
@@ -633,7 +637,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     setReplay(null);
   };
   // The loop reads the auto-speed machine itself (a drop lands on the very next frame).
-  const playRef = useRef({ playing, auto, playingRaw: playing });
+  const playRef = useRef({ playing, auto });
   // The audio is fed from the animation loop, every frame (below), not on React's repaints.
   const audioPump = useRef(null);
   // The broadcast plates' per-frame channel (components/BroadcastHud.js): the onboard band and the live
@@ -641,7 +645,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const broadcastPump = useRef(null);
   const telemetryBus = useTelemetryBus();
   const onboardHud = useOnboardHud();
-  playRef.current = { playing: playing && !auto.held, auto, playingRaw: playing, loading: sceneView.loading };
+  playRef.current = { playing: playing && !auto.held, auto, loading: sceneView.loading };
   const repaint = () => setFrame((value) => (value + 1) % 1e9);
 
   // Skips (next event, one lap, to the flag) land here, whenever the engine answers.
@@ -653,6 +657,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     tau.current = Math.max(tau.current, time);
     // GS-01: a skip is a seek - the cars are placed where the engine has them, at once.
     continuity.frame(tau.current, "seek");
+    archive.record(tau.current, true);
     seeking.current = false;
     // VIEW-16: no sector is timed across a skip.
     sectorSeek.current = true;
@@ -675,9 +680,14 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
         handle = raf(tick);
         return;
       }
-      const { playing: isPlaying, auto: playback, playingRaw } = playRef.current;
+      const { auto: playback } = playRef.current;
+      const isPlaying = playRef.current.playing && !replayRef.current;
       // HUD-4: a replay runs on its own clock, in real time, while the race clock is held.
-      if (replayRef.current && playingRaw) replayClock.current += dt;
+      if (replayRef.current && !replayRef.current.paused) {
+        const { plan, rate } = replayRef.current;
+        const content = replayClock.current >= plan.stingSec && replayClock.current < plan.stingSec + plan.contentSec;
+        replayClock.current += dt * (content ? rate : 1);
+      }
       if (isPlaying && !finishedRef.current) playback.tick(tau.current);
       const rate = playback.machine.speed;
       if (isPlaying && !finishedRef.current) {
@@ -699,6 +709,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
         }
       }
       // GS-01: every pose drawn this frame is guarded at this τ, in the clock's mode.
+      if (introDone.current && !replayRef.current) archive.record(tau.current, seeking.current);
       continuity.frame(tau.current, clockModeOf({ replay: Boolean(replayRef.current), seeking: seeking.current }));
       seeking.current = false;
       // Paused (or held by an open dialog, HUD-3 PitDialog): the engine is asked for nothing.
@@ -717,7 +728,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     };
     handle = raf(tick);
     return () => cancel(handle);
-  }, [source, procedure, continuity]);
+  }, [source, procedure, continuity, archive]);
 
   const raceEnd = raceEndTime(current);
   // HUD-4: the view stays on after the last car's flag (live-view.json finish), then hands the race back.
@@ -861,19 +872,26 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   useEffect(() => {
     if (!seenEvents.current) seenEvents.current = new WeakSet();
     const fresh = visibleEvents.filter((event) => !seenEvents.current.has(event));
-    fresh.forEach((event) => seenEvents.current.add(event));
+    fresh.forEach((event) => {
+      seenEvents.current.add(event);
+      archive.remember(event, source.eventTime(event, leader?.car.id));
+    });
     const inPit = Object.fromEntries(userCars.map((car) => [car.id, Boolean(rowOf[car.id] && !rowOf[car.id].out && rowOf[car.id].pose.inPit)]));
     const pitEntries = pitBefore.current ? userCars.filter((car) => inPit[car.id] && pitBefore.current[car.id] === false).map((car) => car.id) : [];
     pitBefore.current = inPit;
     const triggers = raceTriggers({ events: fresh, pitEntries, isUser: (id) => Boolean(byId[id]?.isUser) });
     if (triggers.length) auto.notify(triggers, tau.current);
     // HUD-4 replays: broadcast.json replay.triggers queue themselves on TV (live-view.json replay), one at a time.
-    if (!in3D) return;
+    if (!in3D) {
+      if (replayRef.current) endReplay();
+      return;
+    }
     const users = userCars.map((car) => car.id);
     if (LIVE_VIEW.replay.auto && LIVE_VIEW.replay.autoViews.includes(cameraMode)) {
       fresh.forEach((event) => {
-        const at = event.type === "finished" && Number.isFinite(event.t) ? event.t : source.eventTime(event, leader?.car.id);
-        replayQueue.current = enqueueReplay(replayQueue.current, { ...event, at }, { userIds: users, leaderId: leader?.car.id ?? null });
+        const recording = archive.find(event);
+        const at = recording?.at ?? source.eventTime(event, leader?.car.id);
+        replayQueue.current = enqueueReplay(replayQueue.current, { ...event, at, recording }, { userIds: users, leaderId: leader?.car.id ?? null });
       });
     }
     if (replayRef.current) {
@@ -889,14 +907,21 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     if (request && incidentReplayKey.current !== request.key) {
       incidentReplayKey.current = request.key;
       if (!replayGap) {
-        startReplay(planReplay({ trigger: "incident", event: { type: request.type, carId: request.carId, otherId: request.otherId }, at: request.at }, replayBuffer, { year: current.year, seed: current.seed ?? 0, config: INCIDENT_REPLAY }));
+        const saved = archive.resolve(request.carId, request.at);
+        const clip = hasAction(saved) ? saved : replayBuffer;
+        startReplay(planReplay({ trigger: "incident", event: { type: request.type, carId: request.carId, otherId: request.otherId ?? saved?.otherId }, at: request.at }, clip, { year: current.year, seed: current.seed ?? 0, config: INCIDENT_REPLAY }), clip);
         replayQueue.current = { ...replayQueue.current, lastAt: Math.max(replayQueue.current.lastAt, request.at) };
         return;
       }
     }
     const next = nextReplay(replayQueue.current, { tau: tau.current, buffer: replayBuffer, blocked: pitOnAir || replayGap || Boolean(incidentNow?.active) });
     replayQueue.current = next.queue;
-    if (next.item) startReplay(planReplay(next.item, replayBuffer, { year: current.year, seed: current.seed ?? 0 }));
+    if (next.item) {
+      const item = next.item;
+      const saved = item.event.recording;
+      const recording = hasAction(saved) ? saved : replayBuffer;
+      startReplay(planReplay(item, recording, { year: current.year, seed: current.seed ?? 0 }), recording);
+    }
   });
 
   // HUD-5 (sc-pose-from-sim): the safety car where the engine has it (§1.7 snapshot.sc), never placed by the view.
@@ -979,13 +1004,13 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
         audio.frame({
           tau: at,
           // AUD-C1 (HUD-C1): the playback speed - a replay plays in real time; the mix decides (audio.json).
-          speed: replayLive ? 1 : playRef.current.auto.machine.speed,
-          playing: (replayLive ? ctx.playing : ctx.playing && !ctx.held) && !ctx.done,
+          speed: replayLive ? replayRef.current.rate : playRef.current.auto.machine.speed,
+          playing: (replayLive ? !replayRef.current.paused : ctx.playing && !ctx.held) && !ctx.done,
           view: replayLive ? "replay" : null,
           mode: ctx.cameraMode,
           focusId: replayLive ? replayRef.current.plan.subjectId ?? ctx.tvSubjectId : ctx.tvSubjectId,
           // HUD-C3 (AUD-C5): each car's compound for the colour of its spray's hiss.
-          cars: live.map((row) => ({ id: row.car.id, teamId: row.car.teamId, compound: row.car.compound ?? null, pose: (replayLive && replayPoseAt(replayBuffer, row.car.id, at)) || row.pose })),
+          cars: live.map((row) => ({ id: row.car.id, teamId: row.car.teamId, compound: row.car.compound ?? null, pose: (replayLive && replayPoseAt(replayRef.current.clip, row.car.id, at)) || row.pose })),
           wetness: ctx.wetness,
           events: ctx.events,
           started: introDone.current,
@@ -1264,13 +1289,13 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
             ? { kind: "session", label: startNow.phase === "formation" ? t("Vuelta de formación", "Formation lap") : t("Salida", "Start") }
             : { kind: "green", label: t("Bandera verde", "Green flag") };
 
-  // HUD-4 replays: "watch replay" on a banner whose moment the buffer still holds (3D only: Race3D records it).
-  const span = in3D ? replaySpan(replayBuffer) : null;
-  const canReplay = (item) => Boolean(HUD.banners.replay.enabled && span && !replay && Number.isFinite(item?.at) && item.at >= span.from && item.at <= span.to);
-  const onBannerReplay = banner && canReplay(banner)
+  // A banner may be several laps later than the action (a steward decision).
+  const clip = banner && in3D && !replay && HUD.banners.replay.enabled ? archive.find(banner.replayEvent) : null;
+  const onBannerReplay = hasAction(clip)
     ? (shown) => {
         const trigger = BANNER_REPLAY[shown.kind] || shown.kind;
-        startReplay(planReplay({ trigger, event: { type: shown.kind, carId: shown.carId, otherId: shown.otherId }, at: shown.at }, replayBuffer, { year: current.year, seed: current.seed ?? 0, ...(trigger === "incident" ? { config: INCIDENT_REPLAY } : {}) }));
+        const config = trigger === "incident" || trigger === "contact" ? INCIDENT_REPLAY : REPLAY;
+        startReplay(planReplay({ trigger, event: clip, at: clip.at }, clip, { year: current.year, seed: current.seed ?? 0, config }), clip);
       }
     : null;
   const chequeredUp = leaderFinished && winnerFlagAt !== null && tau.current < winnerFlagAt + HUD.finish.chequeredBannerSec;
@@ -1392,7 +1417,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
               onPick={setFocusId}
               labels={{ near: t("Retransmisión en 3D", "3D broadcast") }}
               seed={current.seed}
-              replayBuffer={replayBuffer}
+              replayBuffer={replay?.clip}
               replay={replay ? { plan: replay.plan, clock: replayClock } : null}
               // HUD-C3 (hooks of CAM-5, CAM-C3, LOOK-C3/C4): the engine's safety car (snapshot.sc), the director's
               // shot on TV (scripts, SC sequences, framing), the session's place and hour for the sun, the engine's
@@ -1450,7 +1475,15 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
         </div>
         {hudLive && !replay && <PitTimer entries={widgetEntries} />}
         <SpeedCallout callout={auto.callout} reasonText={reasonText} />
-        {replay && <ReplayOverlay plan={replay.plan} elapsed={replayClock.current} names={names} onSkip={endReplay} />}
+        {replay && (
+          <ReplayOverlay key={replay.key} plan={replay.plan} elapsed={replayClock.current} names={names} drivers={byId}
+            year={current.year} round={current.race?.round} grandPrixId={current.race?.grandPrixId}
+            paused={replay.paused} rate={replay.rate} onSkip={endReplay}
+            onPause={() => setReplay((prev) => prev && { ...prev, paused: !prev.paused })}
+            onRate={() => setReplay((prev) => prev && { ...prev, rate: prev.rate === 1 ? 0.5 : 1 })}
+            onSeek={(seconds) => { replayClock.current = replay.plan.stingSec + Math.max(0, Math.min(replay.plan.contentSec - 0.001, seconds)); }}
+          />
+        )}
         {battleOn && (
           <div className="lv-chip lv-chip--battle" key={battleKey}>
             <BattleGraphic

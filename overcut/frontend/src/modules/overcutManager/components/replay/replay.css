@@ -1,73 +1,157 @@
-/* CAM-3: the replay overlay (F1M24-GAMEPLAY §2.5 replays; RF-3D-04, RNF-09). OverCut's own sting. */
-
+/* RF-3D-04, RNF-09. Only the replay is interactive while the race clock is held. */
+.lv.lv--race.is-replay > :not(.lv-stage),
+.lv.lv--race.is-replay .lv-stage > :is(.lv-overlay, .lv-speedcallout, .lv-lights) { visibility: hidden; }
+.lv.lv--race.is-replay > .lv-stage { z-index: 20; }
 .mn-replay {
+  --ink: var(--mn-surface-0);
+  --gold: var(--mn-brand-gold);
+  --navy: var(--mn-brand-navy);
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  z-index: 6;
+  overflow: hidden;
+  z-index: 20;
+  pointer-events: auto;
+  color: var(--mn-brand-bone);
+  background: linear-gradient(180deg, #0005, transparent 19%, transparent 75%, #0007);
+  font-family: var(--mn-font);
+  font-variant-numeric: tabular-nums;
 }
-
-.mn-replay__sting {
+.mn-replay__sting, .mn-replay__shutter {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  background: var(--mn-surface-1, #101317);
-  animation: mn-replay-wipe var(--mn-replay-sting, 800ms) ease-in-out both;
 }
-
-.mn-replay.is-stingOut .mn-replay__sting {
-  animation-direction: reverse;
+.mn-replay__sting { z-index: 2; pointer-events: none; }
+.mn-replay__shutter {
+  background: linear-gradient(122deg, var(--ink) 8%, var(--navy) 48%, var(--ink) 96%);
+  animation: oc-close var(--mn-replay-sting) cubic-bezier(.68,.02,.22,1) both;
 }
-
-.mn-replay__sting img {
-  width: min(28%, 180px);
-  height: auto;
+.mn-replay__shutter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(117deg, transparent 0 42px, #ffffff08 43px 44px);
+  border-block: 5px solid var(--gold);
 }
-
-.mn-replay.is-still .mn-replay__sting {
-  animation: none;
+.mn-replay__shutter.is-left { --exit: -61%; clip-path: polygon(0 0, 60.1% 0, 40.1% 100%, 0 100%); }
+.mn-replay__shutter.is-right { --exit: 61%; clip-path: polygon(60% 0, 100% 0, 100% 100%, 40% 100%); }
+.mn-replay__shutter img { width: min(46vw, 58vh, 430px); position: relative; }
+@keyframes oc-close {
+  0%, 100% { transform: translateX(var(--exit)); }
+  36%, 64% { transform: translateX(0); }
 }
-
+.mn-replay.is-still .mn-replay__shutter { animation: none; }
 .mn-replay__bar {
   position: absolute;
-  left: var(--mn-s-3, 12px);
-  bottom: var(--mn-s-3, 12px);
+  top: clamp(12px, 4vh, 46px);
+  left: clamp(12px, 3vw, 64px);
+  max-width: calc(100% - 6vw - 12px);
   display: flex;
-  gap: var(--mn-s-2, 8px);
+  flex-direction: column;
+  align-items: flex-start;
+  filter: drop-shadow(0 4px 10px #0005);
+}
+.mn-replay__heading, .mn-replay__tag, .mn-replay__driver,
+.mn-replay__controls, .mn-replay__controls button, .mn-replay__angle {
+  display: flex;
   align-items: center;
-  max-width: calc(100% - 2 * var(--mn-s-3, 12px));
-  padding: var(--mn-s-2, 8px) var(--mn-s-3, 12px);
-  border: 1px solid var(--mn-hairline-strong, rgba(255, 255, 255, 0.2));
-  border-radius: var(--mn-r-1, 4px);
-  background: var(--mn-surface-2, rgba(16, 19, 23, 0.85));
-  color: var(--mn-text, #f2f5f8);
-  pointer-events: auto;
+  gap: 8px;
 }
-
+.mn-replay__heading {
+  background: var(--navy);
+  font-size: clamp(13px, 1.1vw, 18px);
+  padding-right: 22px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+.mn-replay__heading > span:last-child { color: var(--mn-text-2); font-size: 13px; }
 .mn-replay__tag {
-  font-size: var(--mn-fs-12, 12px);
-  color: var(--mn-text-2, #c3c9d1);
+  background: var(--gold);
+  color: var(--mn-accent-ink);
+  padding: 8px 18px 8px 10px;
+  font-weight: 750;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
 }
-
+.mn-replay__drivers {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+}
 .mn-replay__driver {
-  color: var(--mn-text-2, #c3c9d1);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  border-left: 5px solid var(--team);
+  padding: 3px 22px 3px 7px;
+  font-size: clamp(15px, 1.25vw, 21px);
+  font-weight: 650;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
 }
-
-@keyframes mn-replay-wipe {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
+.mn-replay__helmet { width: clamp(64px, 6.6vw, 104px); height: auto; }
+.mn-replay__divider { position: absolute; clip-path: inset(100%); }
+.mn-replay__controls {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(16px, 4vh);
+  width: min(780px, 94%);
+  padding: 7px 10px;
+  box-sizing: border-box;
+  background: var(--ink);
+  border-top: 2px solid var(--gold);
+  box-shadow: 0 6px 26px #0006;
+  font-size: 13px;
+  z-index: 3;
 }
-
+.mn-replay:not(.is-content) .mn-replay__controls { width: auto; }
+.mn-replay__controls button {
+  justify-content: center;
+  background: var(--navy);
+  border: 0;
+  padding: 0 10px;
+  min-height: 36px;
+  min-width: 40px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.mn-replay__controls .mn-replay__skip, .mn-replay__controls button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--mn-accent-ink);
+  font-weight: 700;
+}
+.mn-replay__controls button:is(:hover, :focus-visible) { outline: 2px solid var(--mn-brand-bone); }
+.mn-replay__angle { color: var(--mn-text-2); }
+.mn-replay__clock { font: 12px var(--mn-mono); }
+.mn-replay__timeline { flex: 1; position: relative; min-width: 48px; }
+.mn-replay__timeline input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.mn-replay__timeline i {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--mn-brand-bone);
+  left: var(--moment);
+  pointer-events: none;
+}
+.lv .lv-eventbanner button.mn-btn { background: var(--mn-brand-gold); color: var(--mn-accent-ink); }
+@media (max-width: 660px) {
+  .mn-replay__clock { display: none; }
+  .mn-replay__controls { gap: 4px; padding: 4px; }
+  .mn-replay__angle { font-size: 11px; gap: 2px; }
+  .mn-replay__drivers { flex-direction: column; }
+  .mn-replay__helmet { width: 56px; }
+}
+@media (max-width: 440px) {
+  .mn-replay__angle, .mn-replay__heading > span:last-child { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .mn-replay__sting {
-    animation: none;
-  }
+  .mn-replay__shutter { animation: none; }
 }

@@ -178,7 +178,8 @@ export const nextReplay = (queue, { tau, buffer, blocked = false, config = REPLA
   const items = queue.items.slice();
   while (items.length) {
     const item = items[0];
-    const stale = (span && item.at < span.from) || item.at - queue.lastAt < config.cooldownSec;
+    const saved = item.event.recording && replaySpan(item.event.recording);
+    const stale = (!saved && span && item.at < span.from) || item.at - queue.lastAt < config.cooldownSec;
     if (stale) {
       items.shift();
       continue;
@@ -209,13 +210,13 @@ const inEra = (id, year, replayOnly) => {
  */
 export const planReplay = (item, buffer, { year = null, seed = 0, config = REPLAY } = {}) => {
   const span = replaySpan(buffer);
-  if (!span || !item) return null;
+  if (!span || !item || !Number.isFinite(item.at) || item.at < span.from || item.at > span.to) return null;
   const to = Math.min(span.to, item.at + config.postSec);
   const from = Math.max(span.from, item.at - config.preSec, to - (config.maxSec ?? Infinity));
   const contentSec = to - from;
   if (!(contentSec > 0)) return null;
   const subjectId = item.event.carId ?? null;
-  const otherId = item.event.otherId ?? null;
+  const otherId = item.event.otherId ?? item.event.other ?? null;
   const salt = fnv(`${seed}|${item.trigger}|${subjectId}|${Math.round(item.at * 10)}`);
   const fit = Math.max(1, Math.floor(contentSec / config.angles.minSec));
   const count = Math.max(1, Math.min(config.angles.max, Math.max(config.angles.min, fit), fit));
@@ -229,9 +230,18 @@ export const planReplay = (item, buffer, { year = null, seed = 0, config = REPLA
     // INC-6: an incident's replay prefers the high trackside angles (broadcast.json sequences.incident.replay.angleTypes).
     else kinds.push({ kind: "trackside", slot: Math.floor(hash01(salt, k) * 1e6) + k, ...(Array.isArray(config.angleTypes) && config.angleTypes.length ? { types: config.angleTypes } : {}) });
   }
-  const angles = kinds.map((angle, k) => ({ ...angle, from: from + (contentSec * k) / count, to: from + (contentSec * (k + 1)) / count }));
+  // Protect the action from a cut while preserving the season's onboard
+  // and the finish close-up. Allow the last shot to start slightly early.
+  const cuts = Array.from({ length: count + 1 }, (_, k) => from + contentSec * k / count);
+  const guard = config.angles.minSec / 2;
+  for (let k = count - 1; k > 0; k -= 1) {
+    if (Math.abs(cuts[k] - item.at) < guard) {
+      cuts[k] = Math.max(cuts[k - 1] + config.angles.minSec, item.at - guard);
+    }
+  }
+  const angles = kinds.map((angle, k) => ({ ...angle, from: cuts[k], to: cuts[k + 1] }));
   const stingSec = config.stingSec ?? 0;
-  return { trigger: item.trigger, subjectId, otherId, at: item.at, from, to, contentSec, stingSec, totalSec: contentSec + 2 * stingSec, angles };
+  return { trigger: item.trigger, subjectId, otherId, lap: item.event.lap, at: item.at, from, to, contentSec, stingSec, totalSec: contentSec + 2 * stingSec, angles };
 };
 
 /**

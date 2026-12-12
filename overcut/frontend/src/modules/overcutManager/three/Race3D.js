@@ -842,8 +842,11 @@ function step(state, props, dt) {
   // CAM-3 replays: the buffer fills from the race clock while the race is on screen; a replay
   // draws the buffer at the replay's own race time, from the angles of its plan.
   const plan = replay?.plan && replayBuffer ? replay.plan : null;
-  const replayed = plan ? replayFrameAt(plan, replay.clock ? replay.clock.current : 0) : null;
-  if (!replayed && replayBuffer && liveTau !== null) {
+  // Switch sources behind the closed shutters, never on a visible frame.
+  const elapsed = replay?.clock?.current ?? 0;
+  const replayed = plan && elapsed >= plan.stingSec / 2 && elapsed < plan.totalSec - plan.stingSec / 2
+    ? replayFrameAt(plan, elapsed) : null;
+  if (!plan && replayBuffer && liveTau !== null) {
     const byId = new Map(cars.map((item) => [item.car.id, item]));
     recordReplay(replayBuffer, liveTau, [...byId.keys()], (id, t) => (sample ? sample(byId.get(id).car, t) : byId.get(id).pose));
   }
@@ -858,7 +861,9 @@ function step(state, props, dt) {
     else {
       const key = `${plan.at}|${angle.from}`;
       if (state.replayAngle?.key !== key) {
-        const start = replayPoseAt(replayBuffer, focusId, angle.from);
+        // Cover the action itself, even when the approach was in another camera zone.
+        const anchor = angle.from <= plan.at && plan.at <= angle.to ? plan.at : (angle.from + angle.to) / 2;
+        const start = replayPoseAt(replayBuffer, focusId, anchor);
         state.replayAngle = { key, cam: tracksideFor(state.rig, start ? ((start.progress % 1) + 1) % 1 : NaN, angle.slot, seed ?? 0, angle.types ?? null) };
       }
       lockCam = state.replayAngle.cam;
@@ -1510,6 +1515,7 @@ function step(state, props, dt) {
     state.lastSeqCam = seqCam;
     if (!shot) shot = frame(mode, focus, circuit, state.rig, state.camState, dt, world);
     if (pacedSnap) shot.snap = true;
+    if (!replayed) state.lastReplayKey = null;
     if (replayed && state.lastReplayKey !== `${plan.at}|${replayed.angle.from}`) {
       shot.snap = true;
       state.lastReplayKey = `${plan.at}|${replayed.angle.from}`;
