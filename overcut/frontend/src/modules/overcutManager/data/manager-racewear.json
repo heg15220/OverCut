@@ -1,0 +1,102 @@
+{
+  "source": "MakeHuman hm08 (CC0-1.0), OverCut racewear",
+  "hash": "cacf9dce368fd808",
+  "bodies": {
+    "driver-1980": [
+      {
+        "level": "lod0",
+        "file": "driver/racewear-1980.lod0.glb",
+        "bytes": 860644,
+        "triangles": 53320,
+        "sha256": "bdacaa5904366a3123877bbb2939088244f66df400217dec083ed8d7a5a71c94"
+      },
+      {
+        "level": "lod1",
+        "file": "driver/racewear-1980.lod1.glb",
+        "bytes": 219912,
+        "triangles": 8912,
+        "sha256": "9a311c79e40e48168d67e4dd01aea2959a42a4c0aa8ca7102625daef2322fcb3"
+      }
+    ],
+    "driver-1993": [
+      {
+        "level": "lod0",
+        "file": "driver/racewear-1993.lod0.glb",
+        "bytes": 857616,
+        "triangles": 53178,
+        "sha256": "0040f8dc49e4eabd99f4cfccb043063726587c29b5e9531f2521d053403036c6"
+      },
+      {
+        "level": "lod1",
+        "file": "driver/racewear-1993.lod1.glb",
+        "bytes": 221228,
+        "triangles": 8946,
+        "sha256": "67d401ea55467ee31855b3f9c1e743457fb443a46db8ff086e72055ad6ab2a41"
+      }
+    ],
+    "driver-1997": [
+      {
+        "level": "lod0",
+        "file": "driver/racewear-1997.lod0.glb",
+        "bytes": 858664,
+        "triangles": 53226,
+        "sha256": "20964a89f0885336904468a8a9084cbfb5c342003cec65284a5830336808a0ab"
+      },
+      {
+        "level": "lod1",
+        "file": "driver/racewear-1997.lod1.glb",
+        "bytes": 219636,
+        "triangles": 8896,
+        "sha256": "b83073299976b963ee185c8396b919bc09b46f16f42fa8ab86562324331c57b8"
+      }
+    ],
+    "driver-2003": [
+      {
+        "level": "lod0",
+        "file": "driver/racewear-2003.lod0.glb",
+        "bytes": 852200,
+        "triangles": 52134,
+        "sha256": "6bcd16d16eac58fc31d73530a68628d926822926780afe5fdccf5e9767c8cbe2"
+      },
+      {
+        "level": "lod1",
+        "file": "driver/racewear-2003.lod1.glb",
+        "bytes": 230728,
+        "triangles": 10406,
+        "sha256": "4d47eb9bc1520daa5f64953f6365e0fa34055a44aacc46079a7218d4c6e51279"
+      }
+    ],
+    "driver-2011": [
+      {
+        "level": "lod0",
+        "file": "driver/racewear-2011.lod0.glb",
+        "bytes": 852212,
+        "triangles": 52060,
+        "sha256": "9e55dbee60616cd199677dd12e59c684d1b0ad01b5f40aed2a97ea98791a537f"
+      },
+      {
+        "level": "lod1",
+        "file": "driver/racewear-2011.lod1.glb",
+        "bytes": 231200,
+        "triangles": 10424,
+        "sha256": "91c3feac7552ff1ccb54b3cf4bce36b932bea1e190ff968c9e4b62a3d40748ed"
+      }
+    ],
+    "driver-2019": [
+      {
+        "level": "lod0",
+        "file": "driver/racewear-2019.lod0.glb",
+        "bytes": 852772,
+        "triangles": 52096,
+        "sha256": "a4e0943730d09272b8f4c782cf376f57787091b75807aaeb20a8a4bb231676b5"
+      },
+      {
+        "level": "lod1",
+        "file": "driver/racewear-2019.lod1.glb",
+        "bytes": 230844,
+        "triangles": 10392,
+        "sha256": "442c7bda478c0c9b06041d4e5932215bf7575a3d0ca07c7dc2019d733ebb635e"
+      }
+    ]
+  }
+}

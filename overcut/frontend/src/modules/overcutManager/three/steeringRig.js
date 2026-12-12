@@ -13,7 +13,7 @@
  * the column, a positive angle about it turns the wheel anticlockwise as the driver sees it).
  *
  * Hands: a grip (left, right) keeps its place on the rim: it turns with the rim about the column, and each arm
- * reaches it with a two-bone IK (shoulder fixed, elbow on the side its rest pose bends to). The era's GLB body
+ * reaches it with a two-bone IK (shoulder fixed, elbow tucked inside the cockpit). The era's GLB body
  * (tools/assets/blender/build_driver_human.py; driver-figure.json glbFrame) has a skinned arm chain per side and the
  * empties `grip_l` / `grip_r`, whose frames (X right, Y up, Z column) are the car grip frames' at rest; our own
  * primitive arms use the same IK.
@@ -84,9 +84,12 @@ export const solveTwoBone = (S, E0, W0, T, pole = null) => {
   const length = reach.length();
   const dir = length > 1e-9 ? reach.clone().divideScalar(length) : new THREE.Vector3().subVectors(W0, S).normalize();
   const d = Math.min(Math.max(length, Math.abs(L1 - L2) + 1e-4), L1 + L2 - 1e-5);
-  const restBend = new THREE.Vector3().subVectors(E0, S);
+  const restBend = pole ? pole.clone() : new THREE.Vector3().subVectors(E0, S);
   restBend.addScaledVector(dir, -restBend.dot(dir));
-  if (restBend.lengthSq() < 1e-10 && pole) restBend.copy(pole).addScaledVector(dir, -pole.dot(dir));
+  if (restBend.lengthSq() < 1e-10 && pole) {
+    restBend.subVectors(E0, S);
+    restBend.addScaledVector(dir, -restBend.dot(dir));
+  }
   if (restBend.lengthSq() < 1e-10) restBend.set(0, -1, 0).addScaledVector(dir, -dir.y);
   restBend.normalize();
   const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
@@ -124,7 +127,7 @@ const setWorldQuat = (bone, q) => {
  * two car grip frames (left, right; axes X right, Y up, Z column, like the empties) and poses both arms: each hand
  * keeps its rest place relative to its grip, the arm reaches it by two-bone IK.
  */
-export const createBodyIk = (level, arms, grips) => {
+export const createBodyIk = (level, arms, grips, inward = null) => {
   const sides = ["l", "r"].map((key, index) => {
     const names = arms?.[key] || [];
     const bones = names.map((name) => level.getObjectByName(name));
@@ -139,6 +142,7 @@ export const createBodyIk = (level, arms, grips) => {
   const R1 = new THREE.Quaternion();
   const hand = new THREE.Matrix4();
   const restRoot = level.parent;
+  const pole = new THREE.Vector3();
   return {
     sides,
     /** Back to the rest pose (the palms on the body's own rim). */
@@ -161,7 +165,12 @@ export const createBodyIk = (level, arms, grips) => {
         const T = new THREE.Vector3().setFromMatrixPosition(hand);
         const handQ = new THREE.Quaternion();
         hand.decompose(_p, handQ, _s);
-        const { elbow, wrist } = solveTwoBone(S, E0, W0, T);
+        // Bend down and towards the seat in car space. The bind pose
+        // splays elbows beyond the narrow sidewalls of older monocoques.
+        const bend = restRoot && inward != null
+          ? pole.set(0, -1, index ? -inward : inward).transformDirection(restRoot.matrixWorld)
+          : null;
+        const { elbow, wrist } = solveTwoBone(S, E0, W0, T, bend);
         // Upper arm: the shortest turn of its rest direction onto the new one.
         R1.setFromUnitVectors(_p.subVectors(E0, S).normalize(), _s.subVectors(elbow, S).normalize());
         setWorldQuat(upper, _q.copy(R1).multiply(worldQuat(upper, _q2)));

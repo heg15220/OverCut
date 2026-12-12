@@ -34,7 +34,7 @@ import { gridOf, gridSlotOf, positionAt, startLineShareOf, trackDataFor } from "
 import cameraData from "../data/balance/cameras.json";
 import broadcast from "../data/balance/broadcast.json";
 import raceSim from "../data/balance/race-sim.json";
-import { rigType, zoneChoice, zonesFor } from "./cameraZones";
+import { liveTvCamera, rigType, zoneChoice, zonesFor } from "./cameraZones";
 
 export { buildCameraZones, pickVariant, zoneChoice, zonesFor, zoneIndexAt } from "./cameraZones";
 // CAM-3 (F1M24-GAMEPLAY §2.5 pit-sequence): the pit-lane cameras.
@@ -867,9 +867,13 @@ export const frame = (mode, focus, circuit, rig, state, dt, world = null) => {
   // (state.seed, set by Race3D; RNF-05); on the priority rig the highest priority covers it.
   const share = wrap(focus.share);
   const lap = Number.isFinite(focus.lap) ? focus.lap : Math.max(0, Math.floor(focus.share || 0));
+  // RF-3D-04. The overhead cable stays available for an explicit replay
+  // angle. Exclude it before the live draw, including the next-zone preview.
+  if (!state.lockCam && state.tvCam?.type === "cable") state.tvCam = null;
   const chooseAt = (covering, at, onLap) => {
-    const zoned = zoneChoice(covering, at, onLap, state.seed ?? 0);
-    return zoned || covering.slice().sort((a, b) => b.priority - a.priority);
+    const eligible = covering.filter(liveTvCamera);
+    const zoned = zoneChoice(eligible, at, onLap, state.seed ?? 0);
+    return zoned || eligible.sort((a, b) => b.priority - a.priority);
   };
   const choose = (covering) => chooseAt(covering, share, lap);
   const target = v3(focus.x, y0 + 0.8, focus.z);
@@ -1245,19 +1249,19 @@ export const gantryLightOffsets = () => Array.from({ length: GANTRY.count }, (_,
  * centreline of its middle), halfSpanM (from the middle to each post), fromMesh }. Over a grid painted on the mesh the
  * lights hang over the middle of the two front columns (Monza's and Montreal's splines run down one side of their
  * straights: centred on the centreline the lights were 7-10 m off the grid and a post stood on the real road) and
- * the posts clear the measured asphalt at the start line by gantry.postClearanceM; elsewhere centred on the
- * centreline with the procedural span `fallbackHalfM`.
+ * the posts clear the measured asphalt by gantry.postClearanceM. Where only the road is measured,
+ * use the same clearance and keep the procedural span as a minimum.
  */
 export const gantryLayoutOf = (circuit, fallbackHalfM) => {
   const g = gridOf(circuit);
-  if (g.source !== "mesh") return { centreM: 0, halfSpanM: fallbackHalfM, fromMesh: false };
+  if (!g.fromCentre) return { centreM: 0, halfSpanM: fallbackHalfM, fromMesh: false };
   const row = [0, 1].map((slot) => gridSlotOf(circuit, slot, slot + 1).axis);
   const centreM = (row[0] + row[1]) / 2;
   const td = trackDataFor(circuit);
   const n = circuit.points.length;
-  const i = Math.floor(wrap(g.startLineM / circuit.length) * n) % n;
+  const i = Math.floor(gantryShareOf(circuit) * n) % n;
   const halfSpanM = Math.max(td.wr[i] - centreM, td.wl[i] + centreM, Math.abs(row[0] - centreM) + 2) + GANTRY.postClearanceM;
-  return { centreM, halfSpanM, fromMesh: true };
+  return { centreM, halfSpanM: g.source === "mesh" ? halfSpanM : Math.max(fallbackHalfM, halfSpanM), fromMesh: g.source === "mesh" };
 };
 
 const gantryShift = new WeakMap();

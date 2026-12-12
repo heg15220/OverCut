@@ -6,6 +6,8 @@
 import * as THREE from "three";
 import DETAIL from "../../data/balance/road-detail.json";
 import { roadGrainFor } from "./roadGrain";
+import { gridOf, gridSlotOf, positionAt } from "../../engine/trackData";
+import raceSim from "../../data/balance/race-sim.json";
 
 // Some exports name every material after an unrelated object. For example,
 // ROAD1X_19 is gravel at Spa, and advert_side_a_22 is Shanghai's asphalt.
@@ -36,6 +38,10 @@ const previewVertex = /* glsl */ `
 const roadHead = /* glsl */ `
 uniform sampler2D ocRoadGrain;
 uniform vec4 ocRoadProfile;
+#ifdef OC_START_RUBBER
+  uniform vec4 ocGridAxis;
+  uniform vec4 ocGridShape;
+#endif
 #ifndef OC_ROAD_WET_MASK
   varying vec2 vOcRoadXZ;
 #endif
@@ -87,6 +93,32 @@ float ocRoadLift = ocRoadProfile.y;
   float ocRoadLine = 1.0 - smoothstep(0.0, ${DETAIL.rubber.spreadM}, ocRoadOffset);
   float ocRoadRubber = ocRoadCoverage * (0.65 * ocRoadLine + 0.35 * ocRoadTrail) * (0.75 + 0.5 * ocRoadWear);
   ocRoadTone -= ${DETAIL.rubber.deposit} * ocRoadRubber;
+  #ifdef OC_START_RUBBER
+    // On the unpainted straight, worn launch marks sit under the two
+    // columns, not on the fast line at the left edge of the road.
+    vec2 ocGridDelta = ocRoadXZ - ocGridAxis.xy;
+    float ocGridAlong = dot(ocGridDelta, ocGridAxis.zw);
+    float ocGridSide = dot(ocGridDelta, vec2(-ocGridAxis.w, ocGridAxis.z));
+    float ocGridRight = step(ocGridShape.z * 0.5, ocGridSide);
+    float ocGridRow = ocGridAlong + ocGridRight * ocGridShape.x;
+    float ocGridBack = ocGridShape.x * 2.0;
+    float ocGridT = mod(ocGridRow + 3.0, ocGridBack) - 3.0;
+    float ocGridWidth = abs(ocGridSide - ocGridShape.z * ocGridRight);
+    float ocGridFade = smoothstep(-ocGridShape.y, -ocGridShape.y + 6.0, ocGridAlong)
+                     * (1.0 - smoothstep(4.0, 14.0, ocGridAlong));
+    float ocScuff = abs(ocGridWidth - ${DETAIL.rubber.halfTrackM} + ocRoadMottle * 0.09);
+    float ocGridWear = (1.0 - smoothstep(0.055, 0.33, ocScuff))
+                     * smoothstep(-2.2, -1.35, ocGridT) * (1.0 - smoothstep(-0.2, 6.2, ocGridT));
+    ocRoadTone -= ocGridFade * ocRoadCoverage * (0.32 + ocRoadMottle * 0.35) * ocGridWear;
+    // Anti-aliased box corners, slightly chipped along the front edge.
+    float ocMarkX = ocGridT - ocGridShape.w;
+    float ocEnd = max(abs(ocMarkX), ocGridWidth - 1.15);
+    float ocWing = max(abs(ocGridWidth - 1.1), abs(ocMarkX + 0.43) - 0.43);
+    float ocAA = clamp(0.5 * fwidth(ocGridAlong), 0.015, 0.45);
+    float ocInk = (1.0 - smoothstep(0.06 - ocAA, 0.06 + ocAA, min(ocEnd, ocWing))) * min(1.0, 0.09 / ocAA);
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.78), ocRoadWeight * ocGridFade *
+      ocRoadCoverage * ocInk * (0.78 + 0.28 * ocRoadMottle));
+  #endif
   ocRoadRough -= ${DETAIL.rubber.polish} * ocRoadRubber;
   ocRoadLift *= 1.0 - 0.35 * ocRoadRubber;
   #ifdef OC_ROAD_FINE
@@ -134,6 +166,9 @@ export function applyRoadDetail(material, kind, context = {}) {
   const features = [];
   if (masked) features.push("OC_ROAD_WET_MASK");
   if (masked && (kind === "asphalt" || mixed)) features.push("OC_ROAD_LINE");
+  const grid = context.id === "sepang-1" && context.circuit && kind === "asphalt" && masked
+    ? gridOf(context.circuit) : null;
+  if (grid?.source === "default" && grid.fromCentre) features.push("OC_START_RUBBER");
   if (mixed) features.push("OC_ROAD_MIXED");
   if (kind === "kerb" || kind === "paint") features.push("OC_ROAD_PAINT");
   if (kind === "gravel") features.push("OC_ROAD_GRAVEL");
@@ -149,6 +184,19 @@ export function applyRoadDetail(material, kind, context = {}) {
     previous?.call(material, shader, renderer);
     shader.uniforms.ocRoadGrain = { value: grain };
     shader.uniforms.ocRoadProfile = { value: props };
+    if (features.includes("OC_START_RUBBER")) {
+      const slot = index => {
+        const { P, lat } = gridSlotOf(context.circuit, index);
+        return positionAt(context.circuit, P, lat);
+      };
+      const pole = slot(0);
+      const back = slot(20);
+      const axis = new THREE.Vector2(pole.x - back.x, pole.y - back.y).normalize();
+      shader.uniforms.ocGridAxis = { value: new THREE.Vector4(pole.x, pole.y, axis.x, axis.y) };
+      shader.uniforms.ocGridShape = {
+        value: new THREE.Vector4(grid.pitchM, grid.pitchM * raceSim.grid.fitSlots, grid.columns[1] - grid.columns[0], raceSim.grid.carToFrontLineM),
+      };
+    }
     if (!masked) {
       shader.vertexShader = shader.vertexShader
         .replace("#include <common>", "#include <common>\nvarying vec2 vOcRoadXZ;")

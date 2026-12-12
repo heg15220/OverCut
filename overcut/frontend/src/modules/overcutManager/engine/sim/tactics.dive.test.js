@@ -33,13 +33,35 @@ describe("A2 on the road: the dive (OVERTAKE-AI §3.1, §10.7)", () => {
     laps: 1,
     features: { attackPlanner },
     cars: [{}, { gapSec: 0.05, lat: 2.6, expectedDelta: -0.3 }],
+    // RF-SIM-07. Compare the same fresh attack with and without the planner.
+    // The five simulated warm-up laps can otherwise make this a prohibited
+    // re-pass in just one arm of the comparison (SIM-C3).
+    onStart: ({ _sim: sim }, [leader, attacker]) => {
+      sim.rePassUntil[attacker * sim.n + leader] = 0;
+    },
   });
   const T4 = 4;
   const SEEDS = 16;
 
+  it("keeps the re-pass guard when the attacker has just lost the place", async () => {
+    const context = await scenarioContext();
+    const r = runScenario({
+      ...setup("dive-15", true),
+      onStart: ({ _sim: sim, race }, [leader, attacker]) => {
+        sim.rePassUntil[attacker * sim.n + leader] = sim.clock + race.baseLap;
+      },
+    }, context);
+    const sim = r.state._sim;
+    const zone = sim.tables.attacks.findIndex(z => z.corner === T4);
+    expect(sim.tac.diveLog).toContainEqual(expect.objectContaining({
+      car: r.cars[1], other: r.cars[0], zone, why: "rePassHeld",
+    }));
+  });
+
   it("with the nose at the rear wheel and the inside it goes for the corner, or the log says why not; the corner is won more often than without the planner", async () => {
     const context = await scenarioContext();
     const runs = { on: { tried: 0, won: 0, explained: 0 }, off: { tried: 0, won: 0 } };
+    const unexplained = [];
     for (let k = 1; k <= SEEDS; k += 1) {
       for (const flag of [true, false]) {
         const r = runScenario(setup(`dive-${k}`, flag), context);
@@ -61,11 +83,12 @@ describe("A2 on the road: the dive (OVERTAKE-AI §3.1, §10.7)", () => {
             continue;
           }
           // No attempt at T4: a reason was measured for that braking (never silence).
-          expect(decision && DIVE_REASONS.includes(decision.why)).toBe(true);
-          runs.on.explained += 1;
+          if (decision && DIVE_REASONS.includes(decision.why)) runs.on.explained += 1;
+          else unexplained.push({ seed: k, decision });
         }
       }
     }
+    expect(unexplained).toEqual([]);
     expect(runs.on.noSituation || 0).toBeLessThanOrEqual(2);
     expect(runs.on.tried + runs.on.explained + (runs.on.noSituation || 0)).toBe(SEEDS);
     expect(runs.on.tried).toBeGreaterThanOrEqual(Math.ceil(SEEDS * 0.6));

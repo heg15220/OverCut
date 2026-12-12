@@ -73,7 +73,8 @@ export const pickVariant = (cams, { seed = 0, zoneIndex = 0, lap = 0 } = {}, pol
   for (let l = 0; l <= last; l += 1) {
     const allowed = [];
     for (let i = 0; i < cams.length; i += 1) if (i !== prev || again > 0) allowed.push(i);
-    const drawn = weights.map((w, i) => w * (i === prev ? again : 1));
+    const drawn = weights.slice();
+    if (prev >= 0) drawn[prev] *= again;
     const total = allowed.reduce((sum, i) => sum + drawn[i], 0);
     const r = hash01(salted, Math.imul(zoneIndex + 1, 65537) + l);
     if (total <= 0) pick = allowed[Math.floor(r * allowed.length)];
@@ -316,6 +317,9 @@ export const zoneChoice = (rig, share, lap, seed) => {
   const rest = cams.filter((_, i) => i !== pick).sort((a, b) => b.weight - a.weight || a.variant - b.variant);
   return [cams[pick], ...rest];
 };
+
+/** RF-3D-04. Live TV excludes the overhead cable, including in file-backed zones. */
+export const liveTvCamera = cam => cam.type !== "cable";
 
 /** Index of the zone that holds a share of the lap (-1 if none). */
 export const zoneIndexAt = (zones, share, lengthM = zones.lengthM) => {

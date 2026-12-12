@@ -1,0 +1,573 @@
+{
+ "$comment": "Generado por tools/assets/camera_zones.mjs (CAM-2) desde la geometría del circuito; esquema engine/packs/schema/camera-zones.schema.json. Editable a mano: poner \"edited\": true para que el generador no lo sobrescriba.",
+ "splineId": "valencia-1",
+ "lengthM": 5372.8,
+ "year": 2012,
+ "source": "buildCameraZones (three/cameraZones.js) + broadcast.json zonesPolicy",
+ "zones": [
+  {
+   "fromM": 107,
+   "toM": 346.8,
+   "kind": "corner",
+   "corners": [
+    1
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 214.9,
+     "side": -1,
+     "cornerKind": "fast"
+    },
+    {
+     "type": "highWide",
+     "atM": 214.9,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 346.8,
+   "toM": 430.5,
+   "kind": "straight",
+   "cams": [
+    {
+     "type": "straight",
+     "atM": 388.7,
+     "side": 1
+    },
+    {
+     "type": "passPan",
+     "atM": 388.7,
+     "side": 1
+    },
+    {
+     "type": "lateralTrack",
+     "atM": 388.7,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 430.5,
+   "toM": 697.4,
+   "kind": "corner",
+   "corners": [
+    2,
+    3
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 524.7,
+     "side": -1,
+     "cornerKind": "slow"
+    },
+    {
+     "type": "highWide",
+     "atM": 524.7,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 697.4,
+   "toM": 775.3,
+   "kind": "straight",
+   "cams": [
+    {
+     "type": "straight",
+     "atM": 736.3,
+     "side": 1
+    },
+    {
+     "type": "passPan",
+     "atM": 736.3,
+     "side": 1
+    },
+    {
+     "type": "lateralTrack",
+     "atM": 736.3,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 775.3,
+   "toM": 1003.4,
+   "kind": "corner",
+   "corners": [
+    4,
+    5
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 846.5,
+     "side": 1,
+     "cornerKind": "medium"
+    },
+    {
+     "type": "highWide",
+     "atM": 846.5,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 1003.4,
+   "toM": 1174.1,
+   "kind": "corner",
+   "corners": [
+    6
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 1084.2,
+     "side": 1,
+     "cornerKind": "fast"
+    },
+    {
+     "type": "highWide",
+     "atM": 1084.2,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 1174.1,
+   "toM": 1336.2,
+   "kind": "braking",
+   "cams": [
+    {
+     "type": "braking",
+     "atM": 1336.2,
+     "side": -1
+    },
+    {
+     "type": "headOn",
+     "atM": 1336.2,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 1336.2,
+   "toM": 1522,
+   "kind": "corner",
+   "corners": [
+    7
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 1396.1,
+     "side": -1,
+     "cornerKind": "fast"
+    },
+    {
+     "type": "highWide",
+     "atM": 1396.1,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 1522,
+   "toM": 1719.5,
+   "kind": "corner",
+   "corners": [
+    8,
+    9
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 1597.8,
+     "side": -1,
+     "cornerKind": "slow"
+    },
+    {
+     "type": "highWide",
+     "atM": 1597.8,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 1719.5,
+   "toM": 1848.1,
+   "kind": "corner",
+   "corners": [
+    10
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 1798,
+     "side": -1,
+     "cornerKind": "slow"
+    },
+    {
+     "type": "highWide",
+     "atM": 1798,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 1848.1,
+   "toM": 2319.1,
+   "kind": "corner",
+   "corners": [
+    11
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 2061.1,
+     "side": 1,
+     "cornerKind": "medium"
+    },
+    {
+     "type": "highWide",
+     "atM": 2061.1,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 2319.1,
+   "toM": 2479.1,
+   "kind": "straight",
+   "cams": [
+    {
+     "type": "straight",
+     "atM": 2399.1,
+     "side": 1
+    },
+    {
+     "type": "passPan",
+     "atM": 2399.1,
+     "side": 1
+    },
+    {
+     "type": "lateralTrack",
+     "atM": 2399.1,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 2479.1,
+   "toM": 2829.1,
+   "kind": "braking",
+   "cams": [
+    {
+     "type": "braking",
+     "atM": 2829.1,
+     "side": -1
+    },
+    {
+     "type": "headOn",
+     "atM": 2829.1,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 2829.1,
+   "toM": 3080.2,
+   "kind": "corner",
+   "corners": [
+    12,
+    13
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 2911.4,
+     "side": -1,
+     "cornerKind": "slow"
+    },
+    {
+     "type": "highWide",
+     "atM": 2911.4,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 3080.2,
+   "toM": 3267.7,
+   "kind": "corner",
+   "corners": [
+    14
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 3160.3,
+     "side": -1,
+     "cornerKind": "medium"
+    },
+    {
+     "type": "highWide",
+     "atM": 3160.3,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 3267.7,
+   "toM": 3429.5,
+   "kind": "straight",
+   "cams": [
+    {
+     "type": "straight",
+     "atM": 3348.6,
+     "side": -1
+    },
+    {
+     "type": "passPan",
+     "atM": 3348.6,
+     "side": -1
+    },
+    {
+     "type": "lateralTrack",
+     "atM": 3348.6,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 3429.5,
+   "toM": 3609.4,
+   "kind": "corner",
+   "corners": [
+    15
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 3507.5,
+     "side": 1,
+     "cornerKind": "fast"
+    },
+    {
+     "type": "highWide",
+     "atM": 3507.5,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 3609.4,
+   "toM": 3688.9,
+   "kind": "straight",
+   "cams": [
+    {
+     "type": "straight",
+     "atM": 3649.2,
+     "side": -1
+    },
+    {
+     "type": "passPan",
+     "atM": 3649.2,
+     "side": -1
+    },
+    {
+     "type": "lateralTrack",
+     "atM": 3649.2,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 3688.9,
+   "toM": 3951.3,
+   "kind": "braking",
+   "cams": [
+    {
+     "type": "braking",
+     "atM": 3951.3,
+     "side": -1
+    },
+    {
+     "type": "headOn",
+     "atM": 3951.3,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 3951.3,
+   "toM": 4121.7,
+   "kind": "corner",
+   "corners": [
+    16
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 4039.3,
+     "side": -1,
+     "cornerKind": "slow"
+    },
+    {
+     "type": "highWide",
+     "atM": 4039.3,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 4121.7,
+   "toM": 4338.9,
+   "kind": "corner",
+   "corners": [
+    17,
+    18
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 4192.9,
+     "side": 1,
+     "cornerKind": "medium"
+    },
+    {
+     "type": "highWide",
+     "atM": 4192.9,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 4338.9,
+   "toM": 4503.4,
+   "kind": "corner",
+   "corners": [
+    19
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 4407.5,
+     "side": -1,
+     "cornerKind": "fast"
+    },
+    {
+     "type": "highWide",
+     "atM": 4407.5,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 4503.4,
+   "toM": 4802.8,
+   "kind": "straight",
+   "cams": [
+    {
+     "type": "straight",
+     "atM": 4653.1,
+     "side": -1
+    },
+    {
+     "type": "passPan",
+     "atM": 4653.1,
+     "side": -1
+    },
+    {
+     "type": "lateralTrack",
+     "atM": 4653.1,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 4802.8,
+   "toM": 5012.4,
+   "kind": "corner",
+   "corners": [
+    20,
+    21
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 4958.5,
+     "side": -1,
+     "cornerKind": "fast"
+    },
+    {
+     "type": "highWide",
+     "atM": 4958.5,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 5012.4,
+   "toM": 5188.1,
+   "kind": "corner",
+   "corners": [
+    22
+   ],
+   "cams": [
+    {
+     "type": "corner",
+     "atM": 5087,
+     "side": 1,
+     "cornerKind": "slow"
+    },
+    {
+     "type": "highWide",
+     "atM": 5087,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "fromM": 5188.1,
+   "toM": 5262.8,
+   "kind": "braking",
+   "cams": [
+    {
+     "type": "braking",
+     "atM": 107,
+     "side": -1
+    },
+    {
+     "type": "headOn",
+     "atM": 107,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "fromM": 5262.8,
+   "toM": 5479.8,
+   "kind": "line",
+   "cams": [
+    {
+     "type": "grandstand",
+     "atM": 0,
+     "side": -1
+    },
+    {
+     "type": "cable",
+     "atM": 5371.3,
+     "side": 1
+    },
+    {
+     "type": "passPan",
+     "atM": 5371.3,
+     "side": 1
+    }
+   ]
+  }
+ ]
+}

@@ -27,8 +27,8 @@
     "helmetLodDistances": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 1, "maxItems": 3 },
     "upgradeMargin": { "type": "number", "minimum": 1, "maximum": 2 },
     "steer": {
-      "type": "object", "additionalProperties": false, "required": ["$comment", "ikMaxDistanceM", "minDeltaRad"],
-      "properties": { "$comment": { "type": "string" }, "ikMaxDistanceM": { "type": "number", "exclusiveMinimum": 0 }, "minDeltaRad": { "type": "number", "minimum": 0 } }
+      "type": "object", "additionalProperties": false, "required": ["$comment", "ikMaxDistanceM", "detailDistanceM", "detailReleaseM", "elbowInward", "minDeltaRad"],
+      "properties": { "$comment": { "type": "string" }, "ikMaxDistanceM": { "type": "number", "exclusiveMinimum": 0 }, "detailDistanceM": { "type": "number", "exclusiveMinimum": 0 }, "detailReleaseM": { "type": "number", "exclusiveMinimum": 0 }, "elbowInward": { "$ref": "#/definitions/share" }, "minDeltaRad": { "type": "number", "minimum": 0 } }
     },
     "seat": {
       "type": "object", "additionalProperties": false, "required": ["headFromEye", "gripShare", "gripDrop"],
@@ -36,6 +36,10 @@
         "$comment": { "type": "string" },
         "headFromEye": { "type": "array", "items": { "$ref": "#/definitions/metres" }, "minItems": 2, "maxItems": 2 },
         "gripShare": { "$ref": "#/definitions/share" },
+        "fixedGripsM": {
+          "$comment": "Centros de agarre medidos sobre volantes fijos del GLB, en el marco del coche [x, y, semiancho].",
+          "type": "object", "additionalProperties": { "type": "array", "items": { "$ref": "#/definitions/metres" }, "minItems": 3, "maxItems": 3 }
+        },
         "gripDrop": { "$ref": "#/definitions/metres" },
         "headAboveRimM": {
           "$comment": "Centro de la cabeza sobre el borde de la cabina (data/car-cockpit.json rimM) por época; tramos sin solapes y ordenados.",

@@ -37,7 +37,7 @@
  */
 
 import physicsData from "../../data/balance/race-physics.json";
-import { lineAt, positionAt, trackDataFor } from "../trackData";
+import { lineAt, positionAt, roadRoomAt, trackDataFor } from "../trackData";
 import { kerbReachOf, kerbSidesFor } from "../trackKerbs";
 import { carFor, muAt } from "./physics";
 
@@ -188,6 +188,8 @@ export const lateralSetup = (track, year, n, data = LATERAL, approach = null) =>
     // How many times the track limit had the last word (diagnostics, scripts/overtake/kerbs.js; nothing reads it).
     wheelClamps: 0,
     wheelMoved: new Uint8Array(n),
+    stepLo: new Float64Array(n),
+    stepHi: new Float64Array(n),
     wheelGave: 0,
     kerbReach,
     m,
@@ -1075,7 +1077,30 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
     if (!sim.active[i] || sim.inPit[i] !== 0) continue;
     prev[i] = lat[i];
     const free = steer(sim, i, dt);
-    lat[i] = clampFor(G, sim, i, sim.P[i], free);
+    // RF-3D-03 / RF-SIM-07. The line can cross a car width between two
+    // samples (Shanghai T2-T3). Measure room at the car, not at the start
+    // of the cell. Keep those bounds for separation and pair rollbacks.
+    const d = sim.P[i];
+    const c = cellOf(G, d);
+    let lo = G.wheelLo[c];
+    let hi = G.wheelHi[c];
+    if (G.kerbReach !== null && G.source === "mesh") {
+      const room = roadRoomAt(G.track, d);
+      const line = lineAt(G.track, d).line;
+      lo = Math.max(lo, room.lo - line);
+      hi = Math.min(hi, room.hi - line);
+      // A cover or feint alone must not steer a car onto the kerb.
+      // Keep that space for actual fights and collision avoidance.
+      if (!inFight(sim, i) || (!sim.duelRole[i] && (sim.latState[i] === LANE.COVER || sim.latState[i] === LANE.FEINT))) {
+        const f = frac(d) * G.m - c;
+        const j = (c + 1) % G.m;
+        lo = Math.max(lo, G.lo[c] + f * (G.lo[j] - G.lo[c]));
+        hi = Math.min(hi, G.hi[c] + f * (G.hi[j] - G.hi[c]));
+      }
+    }
+    G.stepLo[i] = lo;
+    G.stepHi[i] = hi;
+    lat[i] = Math.max(lo, Math.min(hi, clampFor(G, sim, i, d, free)));
     // How far the edge of the road moved this car (the line running close to the edge).
     G.shift[i] = Math.abs(lat[i] - free);
   }
@@ -1091,7 +1116,7 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
     const own = G.maneuver ? G.maneuver.rate[i] * dt : budget;
     const most = prev[i] + (delta > 0 ? own + extra : -own - extra);
     const fight = inFight(sim, i);
-    const bound = delta > 0 ? Math.min(fight ? G.hiK[k] : G.hi[k], most) : Math.max(fight ? G.loK[k] : G.lo[k], most);
+    const bound = delta > 0 ? Math.min(fight ? G.hiK[k] : G.hi[k], most, G.stepHi[i]) : Math.max(fight ? G.loK[k] : G.lo[k], most, G.stepLo[i]);
     return delta > 0 ? Math.max(0, bound - lat[i]) : Math.min(0, bound - lat[i]);
   };
   // `need` (GS-07): how much further apart the pair must go where drawn; by default the Frenet gap's deficit.
@@ -1172,12 +1197,11 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
     for (let k = 0; k < size; k += 1) {
       const i = G.order[k];
       moved[i] = 0;
-      const c = cellOf(G, sim.P[i]);
-      if (lat[i] > G.wheelHi[c]) {
-        lat[i] = G.wheelHi[c];
+      if (lat[i] > G.stepHi[i]) {
+        lat[i] = G.stepHi[i];
         moved[i] = 1;
-      } else if (lat[i] < G.wheelLo[c]) {
-        lat[i] = G.wheelLo[c];
+      } else if (lat[i] < G.stepLo[i]) {
+        lat[i] = G.stepLo[i];
         moved[i] = 1;
       }
       if (moved[i]) {
@@ -1190,9 +1214,8 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
       // The one not brought in gives way, away from the other, to the gap kept side by side.
       const [stay, go] = moved[i] && !moved[j] ? [i, j] : moved[j] && !moved[i] ? [j, i] : Math.abs(lat[i]) > Math.abs(lat[j]) ? [i, j] : [j, i];
       const away = lat[go] >= lat[stay] ? 1 : -1;
-      const c = cellOf(G, sim.P[go]);
       const want = lat[stay] + away * S;
-      lat[go] = away > 0 ? Math.min(G.wheelHi[c], Math.max(lat[go], want)) : Math.max(G.wheelLo[c], Math.min(lat[go], want));
+      lat[go] = away > 0 ? Math.min(G.stepHi[go], Math.max(lat[go], want)) : Math.max(G.stepLo[go], Math.min(lat[go], want));
       moved[go] = 1;
       G.wheelGave += 1;
       return true;

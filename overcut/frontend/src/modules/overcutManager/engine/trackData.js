@@ -207,7 +207,7 @@ export const lineGeometryFor = (circuit) => {
  * Returns { offset, angle, line } with `offset` the line's part once clamped (offset + lat is the car's
  * distance from the centreline) and `line` the racing line's own offset there, before the clamp.
  */
-export const lineAt = (circuit, P, lat = 0, trackLimit = false) => {
+export const lineAt = (circuit, P, lat = 0) => {
   const geometry = lineGeometryFor(circuit);
   const { offsets, angles } = geometry;
   const n = offsets.length;
@@ -221,12 +221,9 @@ export const lineAt = (circuit, P, lat = 0, trackLimit = false) => {
   const line = h(offsets[before], offsets[i], offsets[j], offsets[after]);
   let offset = line;
   const angle = h(angles[before], angles[i], angles[j], angles[after]);
-  // PISTA-FLUIDA PF-4 (c): `trackLimit` (the view's own drawing, three/racingLine.js) keeps line + lateral inside the
-  // track limit the engine keeps (lateral.js wheelLo / wheelHi: one wheel on the track), not the kerb-aware room - a car
-  // the engine had legally beyond it in a fight was pulled in and let out where a kerb began (half a metre in two
-  // frames). The engine's own placement (positionAt) keeps the room: drawn further out there, the box gate let 47 %
-  // more passes through at Monza 2022.
-  const room = roomBetween(geometry, i, j, k, trackLimit);
+  // RF-3D-03. Use the same signed bounds for the simulation, race, replay
+  // and safety pass. A kerb on the opposite side grants no extra room.
+  const room = roomBetween(geometry, i, j, k);
   if (room) {
     const total = Math.max(Math.min(room.left, room.right), Math.min(Math.max(room.left, room.right), offset + lat));
     offset = total - lat;
@@ -235,14 +232,16 @@ export const lineAt = (circuit, P, lat = 0, trackLimit = false) => {
 };
 
 /** The drawable room between samples i and j (k of the way): as lineAt clamps, null without measured widths. */
-const roomBetween = ({ wl, wr, marginM, kerbs, kerbReach }, i, j, k, trackLimit = false) => {
+const roomBetween = ({ wl, wr, marginM, kerbs, kerbReach }, i, j, k) => {
   if (!wl || !wr) return null;
   const kerbed = kerbs && kerbsInFightOn();
   const wli = wl[i] + (wl[j] - wl[i]) * k;
   const wri = wr[i] + (wr[j] - wr[i]) * k;
-  if (trackLimit && kerbed) return { left: -(wli + kerbReach), right: wri + kerbReach };
-  const left = -(kerbed && (kerbs.left[i] || kerbs.left[j]) ? wli + kerbReach : wli - marginM);
-  const right = kerbed && (kerbs.right[i] || kerbs.right[j]) ? wri + kerbReach : wri - marginM;
+  // Ramp the extra width at kerb ends, instead of moving a car a whole
+  // margin in a single frame when the mark changes between samples.
+  const extra = kerbed ? marginM + kerbReach : 0;
+  const left = -(wli - marginM + extra * (kerbs.left[i] * (1 - k) + kerbs.left[j] * k));
+  const right = wri - marginM + extra * (kerbs.right[i] * (1 - k) + kerbs.right[j] * k);
   return { left, right };
 };
 
@@ -299,10 +298,10 @@ export const fitColumns = (circuit, columns, poleM, pitchM, slots = 2) => {
   let hi = Infinity;
   for (let slot = 0; slot < slots; slot += 1) {
     const f = fracOf((poleM - slot * pitchM) / circuit.length) * n;
-    [Math.floor(f) % n, (Math.floor(f) + 1) % n].forEach((i) => {
+    for (const i of [Math.floor(f) % n, (Math.floor(f) + 1) % n]) {
       lo = Math.max(lo, -(wl[i] - marginM));
       hi = Math.min(hi, wr[i] - marginM);
-    });
+    }
   }
   const a = Math.min(...columns);
   const b = Math.max(...columns);
@@ -389,8 +388,8 @@ export const paintedOnEngine = (circuit, spline, m) => {
  * centreline); elsewhere race-sim.json grid as before (poleBackMetres behind the line, gapMetres apart,
  * staggerMetres either side). Returns { source, poleM (where the pole car's centre sits, metres along
  * the lap), pitchM, columns [pole column, other column] (metres, + right of travel), fromCentre (columns
- * measured from the centreline: true on a mesh; on the default grid they are the engine's own lateral,
- * off the racing line, as they always were), startLineM }. Cached per circuit object.
+ * measured from the centreline: true on a calibrated mesh, including unpainted grids. The racing line can
+ * run across a kerb, so using it as a grid axis can put a column off the asphalt), startLineM }. Cached per circuit object.
  */
 export const gridOf = (circuit, splines = calibrated.splines || {}) => {
   if (gridCache.has(circuit)) return gridCache.get(circuit);
@@ -423,7 +422,17 @@ export const gridOf = (circuit, splines = calibrated.splines || {}) => {
     };
     if (g.fit) grid.measuredColumns = measured;
   } else {
-    grid = { source: "default", poleM: -GRID.poleBackMetres, pitchM: GRID.gapMetres, columns: [-GRID.staggerMetres, GRID.staggerMetres], fromCentre: false, startLineM: 0 };
+    const poleM = -GRID.poleBackMetres;
+    const pitchM = GRID.gapMetres;
+    const columns = [-GRID.staggerMetres, GRID.staggerMetres];
+    // RF-SIM-10 / RF-3D-03. Sepang has a measured straight but no usable
+    // starting boxes. Keep the configured spacing and fit both columns as
+    // a pair, so the engine, TV camera and standing cars share one axis.
+    const fromCentre = Boolean(spline && trackDataFor(circuit).source === "mesh");
+    grid = {
+      source: "default", poleM, pitchM, fromCentre, startLineM: 0,
+      columns: fromCentre ? fitColumns(circuit, columns, poleM, pitchM, GRID.fitSlots) : columns,
+    };
   }
   gridCache.set(circuit, grid);
   return grid;

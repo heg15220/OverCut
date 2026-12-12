@@ -24,10 +24,12 @@ import * as THREE from "three";
 import { carSpec, proceduralWheelFrame } from "../carBody";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils";
 import { loadGltfUrl } from "./loader";
-import { createBodyIk, gripMatrices, gripsTurned, wheelFrameOf } from "../steeringRig";
+import { createBodyIk, createWheelPivot, gripMatrices, gripsTurned, wheelFrameOf } from "../steeringRig";
 import { driverEyeOf, glbDirToCar, glbPointToCar, steeringOf } from "./steering";
 import { FIGURE, baseMaterialName, bodyFor, glbDriverOf, helmetCacheFamily, helmetFor, helmetUrl, HELMET_MANIFEST } from "./helmetPick";
 import cockpitData from "../../data/car-cockpit.json";
+import cameraData from "../../data/balance/cameras.json";
+import { racewearLevels } from "./racewear";
 
 const P = FIGURE.painter;
 const PROC = FIGURE.procedural;
@@ -374,24 +376,35 @@ export const seatFor = ({ year, asset = null, spec = carSpec(year), cockpit = co
   const seatedY = (y) => (aboveRim === null ? y : rim.rimM + aboveRim);
   // A reviewed car whose measured wheel left the head over the engine cover moves it along the car (headDxM).
   const dx = (aboveRim !== null && rim.headDxM) || 0;
-  if (eye) {
-    const head = [eye[0] + FIGURE.seat.headFromEye[0] + dx, seatedY(eye[1] + FIGURE.seat.headFromEye[1]), eye[2]];
-    const centre = glbPointToCar(steering.centre, wheelbase);
-    const normal = unit(glbDirToCar(steering.normal));
-    const up = unit(glbDirToCar(steering.up));
+  // A dashboard LCD is not a rim. The 1994 Ferrari has a separate wheel
+  // measurement for the hands. Keep the original head and eye placement.
+  const split = steering?.node?.status === "split" ? steering.node : null;
+  if (eye || split?.rimM) {
+    const head = eye
+      ? [eye[0] + FIGURE.seat.headFromEye[0] + dx, seatedY(eye[1] + FIGURE.seat.headFromEye[1]), eye[2]]
+      : [spec.head[0] + dx, seatedY(spec.head[1]), 0];
+    const centre = glbPointToCar(split?.pivot || steering.centre, wheelbase);
+    const normal = unit(glbDirToCar(split?.axis || steering.normal));
+    const up = unit(glbDirToCar(split?.up || steering.up));
     const right = unit(cross(up, normal));
-    const half = (steering.rimM[0] / 2) * FIGURE.seat.gripShare;
+    const side = split?.extentM?.side;
+    const width = side?.length === 2 && side[1] > side[0] ? side[1] - side[0] : (split?.rimM || steering.rimM)[0];
+    const half = (width / 2) * FIGURE.seat.gripShare;
     const grips = [-1, 1].map((side) => add(add(centre, right, side * half), up, -FIGURE.seat.gripDrop));
     return { head, grips, wheel: { centre, axis: normal, up }, measured: true, onRim: aboveRim !== null };
   }
   const hx = spec.head[0] + dx;
   const hy = seatedY(spec.head[1]);
   const w = PROC.wheelFromHead;
-  const grips = [-1, 1].map((side) => [hx + w.ahead, hy + w.up, side * w.halfWidth]);
+  // The MP4/13 has a fixed rim behind a separately measured dashboard.
+  const fixed = FIGURE.seat.fixedGripsM?.[`${asset?.season}-${asset?.teamRef}`];
+  const ahead = asset?.lods?.length ? cameraData.wheelDisplay.assetOffset.ahead : w.ahead;
+  const [x, y, half] = fixed || [hx + ahead, hy + w.up, w.halfWidth];
+  const grips = [-1, 1].map((side) => [x, y, side * half]);
   // The rim the grips sit on: the procedural wheel's tilt, centred between the grips.
   const own = proceduralWheelFrame(spec);
-  const wheel = { centre: [hx + w.ahead, hy + w.up, 0], axis: own.axis, up: own.up };
-  return { head: [hx, hy, 0], grips, wheel, measured: false, onRim: aboveRim !== null };
+  const wheel = { centre: [x, y, 0], axis: own.axis, up: own.up };
+  return { head: [hx, hy, 0], grips, wheel, measured: Boolean(fixed), onRim: aboveRim !== null };
 };
 
 /** Shoulder, elbow and hand of each arm: a two-bone arm, the elbow dropped down and out. */
@@ -683,6 +696,40 @@ const dressHead = (slot, pick, { at, renderer, closeUp, manifest, load }) => {
   slot.lod = lod;
 };
 
+// Swap only the suit and arms. Retain the car's head group across body changes.
+const mountBody = ({ rig, figure, fallback, body, suit, team, renderer, closeUp, manifest, load }) => {
+  const { arms, seat } = rig;
+  rig.setBodyDistance = racewearLevels({
+    body, closeUp,
+    load: (url, opts) => load(url, renderer, opts),
+    original: entry => load(helmetUrl(entry.file, manifest), renderer, { family: helmetCacheFamily(manifest), label: entry.file }),
+    install(gltf) {
+      const level = glbLevel(gltf, null, true);
+      tintSuit(level, suit, team.color2 || null);
+      level.updateMatrixWorld(true);
+      const socket = level.getObjectByName(FIGURE.glbFrame.headSocketNode);
+      // Without a socket node, the entry's headSocketM (GLB frame: -Z ahead) turned like the level.
+      const given = Array.isArray(body.headSocketM) ? new THREE.Vector3(...body.headSocketM).applyAxisAngle(new THREE.Vector3(0, 1, 0), -Math.PI / 2) : new THREE.Vector3();
+      const offset = socket ? new THREE.Vector3().setFromMatrixPosition(socket.matrixWorld) : given;
+      level.position.set(seat.head[0] - offset.x, seat.head[1] - offset.y, seat.head[2] - offset.z);
+      level.name = "driver-body";
+      return { level, ik: null };
+    },
+    show(next, previous) {
+      if (previous) figure.remove(previous.level);
+      const { level } = next;
+      figure.add(level);
+      fallback.visible = false;
+      if (!next.ik) next.ik = createBodyIk(level, FIGURE.glbFrame.armBones, FIGURE.glbFrame.gripNodes, FIGURE.steer.elbowInward);
+      rig.ik = next.ik;
+      rig.body = level;
+      arms.visible = !(FIGURE.glbFrame.armsFrom === "glb" && rig.ik);
+      rig.angle = null;
+      poseRig(rig, rig.lastAngle || 0);
+    },
+  });
+};
+
 /**
  * The figure of a GLB car: head (primitive + GLB), body (era GLB or our torso), arms on the measured rim. `rig`
  * (three/steeringRig.js) carries what turns the hands with the wheel: the primitive arms, the seat's grips and rim,
@@ -706,7 +753,19 @@ const buildGlbFigure = ({ year, asset, team, renderer, closeUp, manifest, load, 
   const arms = buildArms(seat, suit);
   figure.add(arms);
   const rig = { ...given, arms, seat, ik: null, body: null };
-  const body = bodyFor(year, manifest);
+  // An unmeasured GLB may ship without a wheel. Reuse the car's era-specific
+  // rim at the fallback grip centre, sharing its material and geometry.
+  if (!seat.measured && !rig.frame && asset.lods?.length) {
+    const rim = rig.owner?.userData.placeholder?.userData.steering?.pivot?.getObjectByName("steering-wheel");
+    if (rim) {
+      rig.frame = wheelFrameOf(seat.wheel);
+      rig.reserveWheel = createWheelPivot(rig.frame);
+      rig.reserveWheel.add(rim.clone());
+      figure.add(rig.reserveWheel);
+    }
+  }
+  // The 1976 seat predates the first supplied, non-HANS torso.
+  const body = bodyFor(year, manifest) || (year === 1976 ? bodyFor(1980, manifest) : null);
   const placeTorso = () => {
     const t = PROC.torso;
     const mesh = new THREE.Mesh(torso(), suitMaterial(suit));
@@ -715,32 +774,10 @@ const buildGlbFigure = ({ year, asset, team, renderer, closeUp, manifest, load, 
     figure.add(mesh);
     return mesh;
   };
-  if (body && Array.isArray(body.lods) && body.lods.length) {
-    // A close-up (showroom) wears the detailed level; the race the light one.
-    const entry = body.lods[closeUp ? 0 : body.lods.length - 1];
-    const fallback = placeTorso();
-    load(helmetUrl(entry.file, manifest), renderer, { family: helmetCacheFamily(manifest), label: entry.file })
-      .then((gltf) => {
-        const level = glbLevel(gltf, null, true);
-        tintSuit(level, suit, team.color2 || null);
-        level.updateMatrixWorld(true);
-        const socket = level.getObjectByName(FIGURE.glbFrame.headSocketNode);
-        // Without a socket node, the entry's headSocketM (GLB frame: -Z ahead) turned like the level.
-        const given = Array.isArray(body.headSocketM) ? new THREE.Vector3(...body.headSocketM).applyAxisAngle(new THREE.Vector3(0, 1, 0), -Math.PI / 2) : new THREE.Vector3();
-        const offset = socket ? new THREE.Vector3().setFromMatrixPosition(socket.matrixWorld) : given;
-        level.position.set(seat.head[0] - offset.x, seat.head[1] - offset.y, seat.head[2] - offset.z);
-        level.name = "driver-body";
-        figure.add(level);
-        fallback.visible = false;
-        // The body's own arms, by IK on this car's wheel (three/steeringRig.js): with them, our primitive arms go.
-        rig.ik = createBodyIk(level, FIGURE.glbFrame.armBones, FIGURE.glbFrame.gripNodes);
-        rig.body = level;
-        if (FIGURE.glbFrame.armsFrom === "glb" && rig.ik) arms.visible = false;
-        rig.angle = null;
-        rig.pose?.(rig.lastAngle || 0, true);
-      })
-      .catch(() => {});
-  } else placeTorso();
+  const fallback = placeTorso();
+  if (body?.lods?.length) {
+    mountBody({ rig, figure, fallback, body, suit, team, renderer, closeUp, manifest, load });
+  }
   return { figure, slot: { group: head, helmet, lod: null }, seat, rig };
 };
 
@@ -753,6 +790,7 @@ const poseRig = (rig, angle) => {
   const turning = rig.frame ? angle : 0;
   if (rig.angle !== null && rig.angle !== undefined && Math.abs(turning - rig.angle) < (FIGURE.steer?.minDeltaRad ?? 0.002)) return;
   rig.angle = turning;
+  rig.reserveWheel?.userData.turn(turning);
   const frame = rig.frame || rig.restFrame;
   if (!frame) return;
   if (rig.arms?.visible) rig.arms.userData.setGrips(gripsTurned(frame, rig.seat.grips, turning));
@@ -801,10 +839,6 @@ export const dressDriver = (car, context, { index, manifest = HELMET_MANIFEST, l
     const own = built.rig;
     own.restFrame = wheelFrameOf(built.seat.wheel);
     own.visible = () => figure.visible;
-    own.pose = (angle, force) => {
-      if (force) own.angle = null;
-      poseRig(own, angle);
-    };
     rigs.push(own);
     // Shown with the GLB car (assetCar.js onShow): until then the placeholder's own driver is on screen.
     figure.visible = Boolean(car.userData.shown);
@@ -834,6 +868,9 @@ export const dressDriver = (car, context, { index, manifest = HELMET_MANIFEST, l
         rig.lastAngle = angle;
         if (near && rig.visible()) poseRig(rig, angle);
       });
+    },
+    setBodyDistance(distance) {
+      rigs.forEach(rig => rig.setBodyDistance?.(distance));
     },
     update(patch = {}) {
       Object.assign(ctx, patch);

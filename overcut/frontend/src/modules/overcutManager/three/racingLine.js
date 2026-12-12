@@ -29,8 +29,7 @@ export const offRoadMotion = (pose) => Boolean(pose) && Number.isFinite(pose.mot
  */
 export const onRacingLine = (circuit, pose) => {
   if (pose.inPit || pose.onGrid || pose.parked || pose.garage || pose.progress === undefined) return pose;
-  // PISTA-FLUIDA PF-4 (c): inside the engine's own track limit (engine/trackData.js lineAt `trackLimit`).
-  const { offset: clamped, angle, line } = lineAt(circuit, pose.progress, pose.lateral ?? 0, true);
+  const { offset: clamped, angle, line } = lineAt(circuit, pose.progress, pose.lateral ?? 0);
   // INCIDENTS INC-5 §5: a car the engine has off the asphalt (sliding, off, stopped, crashed or parked; §3.1 motion
   // 1-4, 6) is drawn where it is - the line without the clamp - so it reaches the grass, the gravel and the wall.
   const offset = offRoadMotion(pose) ? line : clamped;

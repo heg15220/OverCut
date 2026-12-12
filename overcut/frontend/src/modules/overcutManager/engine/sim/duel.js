@@ -2048,18 +2048,19 @@ const apexCheck = (state, a, b) => {
   const held = entry && entry.outcome === "defended";
   const free = (role === ROLE.LOST && pair) || role === ROLE.NONE;
   const freeB = sim.duelRole[b] === ROLE.NONE || (sim.duelRole[b] === ROLE.HELD && sim.duelOther[b] === a);
-  // PF-4 (the cause of "impossible"): a held attempt - its roll said defended - that reached the apex alongside or ahead
-  // all the same ended there with the attacker dropping back from in front (the look's end above, the caps of the
-  // traffic after it: no duel, no pass). Now the road decides: with the consolidation draw the attacker keeps the
-  // corner and the pass is made (startPass, as SIDE_BY_SIDE resolves one); otherwise side by side to the next corner.
-  if (sbsOn && held && free && freeB && alongsideAtApex && tac.sbsOther[b] < 0 && consolidateDraw(true)) {
+  // RF-SIM-07. A genuine inside overlap already judged in the attacker's
+  // favour must not be vetoed by the earlier execution roll. A disputed
+  // apex still uses the normal draw. passTellStep requires a real lead.
+  const insideWon = pair && geo.inside && owner === 1 && Math.abs(sim.lat[a] - sim.lat[b]) >= sim.side.spec.carWidth;
+  if (sbsOn && held && free && freeB && alongsideAtApex && tac.sbsOther[b] < 0 && (insideWon || consolidateDraw(true))) {
     sim.duelRole[a] = ROLE.NONE;
     sim.duelRole[b] = ROLE.NONE;
     if (sim.duelLive) sim.duelLive[a] = 0;
     startPass(state, a, b, Math.sign(sim.lat[a] - sim.lat[b]) || 1, { corner: apex.corner, duel: true, alongside: true, inside: apex.sign, exitTau: apex.exitTau });
+    logDuel(state, { ...entry, ...extra, owner: 1, consolidated: true, held: true, outcome: "pass" });
+    tac.ckEntry[a] = null;
     tac.ckOwned[a] = 1;
-    finishClaim(state, a, { ...extra, owner: 1, consolidated: true, held: true, outcome: "pass" });
-    tac.ckOwned[a] = 1;
+    tac.ckStage[a] = 2;
     return;
   }
   if (sbsOn && held && free && freeB && (owner === 0 || alongsideAtApex) && tac.sbsOther[b] < 0) {
@@ -2121,12 +2122,13 @@ export const defenceExitStep = (state) => {
       }
       continue;
     }
-    const at = stage === 1 ? tac.ckApexTau[a] : tac.ckExitTau[a];
     const from = fracOf(sim.tau0[a]);
     const to = fracOf(sim.tau[a]);
-    if (!(to >= from ? at > from && at <= to : at > from || at <= to)) continue;
-    if (stage === 1) apexCheck(state, a, b);
-    else exitCheck(state, a, b);
+    const crossed = at => to >= from ? at > from && at <= to : at > from || at <= to;
+    if (stage === 1 && crossed(tac.ckApexTau[a])) apexCheck(state, a, b);
+    // A short exit can fall in the same step as the apex. Waiting until
+    // the following lap would leave the claim open through other turns.
+    if (tac.ckStage[a] === 2 && crossed(tac.ckExitTau[a])) exitCheck(state, a, b);
   }
   if (sim.ovt.sideBySide) sideBySideStep(state, SBS_OPS);
   // §5.6 (08/12/2026): the braking of the pairs still side by side.

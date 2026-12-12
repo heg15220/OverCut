@@ -84,6 +84,7 @@ import { boostEffectOf } from "../engine/turboBoost";
 import { kerbZonesFor, onKerb } from "./audio/kerbs";
 import cameraData from "../data/balance/cameras.json";
 import { onRacingLine } from "./racingLine";
+import { liveTvCamera } from "./cameraZones";
 import { boxSpecFor, countOverlap, createSafetyPass, wakePullOuts } from "./viewOverlap";
 import { boxPointOf, etaToBox, stepSequence } from "../components/director/pitSequence";
 import { isTopCut, paceCut } from "./cutPacing";
@@ -535,7 +536,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     state.smoke?.reset();
     state.debris?.reset();
     // The TV rig by zones (CAM-2): the circuit's camera-zones.json, or zones built from its geometry.
-    state.rig = buildZoneRig(circuit);
+    state.rig = buildZoneRig(circuit).filter(liveTvCamera);
     state.camState = {};
     state.circuit = circuit;
     // CAM-3: the pit-lane cameras on this circuit's lane, and no sequence under way.
@@ -628,7 +629,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
             if (disposed || !field) return;
             state.field = field;
             state.flood?.place({ heightAt, field });
-            state.rig = fitRig(buildZoneRig(circuit), circuit, field, heightAt);
+            state.rig = fitRig(buildZoneRig(circuit).filter(liveTvCamera), circuit, field, heightAt);
             state.camState = {};
           });
         })
@@ -961,7 +962,9 @@ function step(state, props, dt) {
     // RF-3D-04 / RF-3D-05 (three/steeringRig.js): the rim, its screen and the driver's hands turn with the wheel angle;
     // the arms' IK only for the cars near the camera (driver-figure.json steer.ikMaxDistanceM, RNF-02).
     if (object.userData.setSteer && Number.isFinite(entry.steerWheel)) {
-      object.userData.setSteer(entry.steerWheel, camera.position.distanceTo(object.position) < IK_MAX_DISTANCE);
+      const driverDistance = camera.position.distanceTo(object.position);
+      object.userData.driver?.setBodyDistance?.(driverDistance);
+      object.userData.setSteer(entry.steerWheel, driverDistance < IK_MAX_DISTANCE);
     }
     // RF-3D-05 / RF-SIM-08 (three/aeroFlaps.js): the DRS / active-aero flaps follow the engine's opening
     // in this frame's pose (live or replayed), eased over race time so they travel as the real ones do

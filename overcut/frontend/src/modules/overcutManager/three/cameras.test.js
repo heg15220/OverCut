@@ -863,6 +863,22 @@ describe("pit-lane cameras (F1M24-GAMEPLAY §2.5 pit-sequence, CAM-3; RF-3D-04, 
     expect(pitShot("nope", { x: 0, y: 0, z: 0, heading: 0 }, bahrain, buildPitRig(bahrain))).toBeNull();
   });
 
+  it("drops the overhead cable from live TV, even when it was on air", () => {
+    const focus = focusAt(0.97);
+    const span = { from: 0.9, to: 0.99, y: 12, width: 40 };
+    const cable = { ...span, type: "cable", id: "cable", moving: true, priority: 10 };
+    const tower = { ...span, type: "straight", id: "tower", priority: 1, x: focus.x + 50, z: focus.z + 20 };
+    const rig = [cable, tower];
+    expect(cameraFor(rig, focus.share, cable.id)).toBe(tower);
+    expect(cameraFor([cable], focus.share)).toBeNull();
+    for (const world of [null, { heightAt: () => 0 }]) {
+      const state = { tvCam: cable };
+      const shot = frame("tv", focus, circuit, rig, state, 0.016, world);
+      expect(shot.cameraId).toBe(tower.id);
+      expect(state.tvCam).toBe(tower);
+    }
+  });
+
   it("a replay angle locks the TV on one tower whatever the car does (state.lockCam)", () => {
     const rig = buildZoneRig(circuit);
     const lock = rig.find((cam) => !cam.moving && cam.type !== "cable");

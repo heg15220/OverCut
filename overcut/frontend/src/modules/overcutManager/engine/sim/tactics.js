@@ -738,8 +738,17 @@ export const diveStep = (state, ops, spec = tacticsSpec()) => {
     // for seconds, glued at the same speed, until the attack point said anything.
     let straight = false;
     for (let k = 0; k < attacks.length; k += 1) {
-      const m = fracOf(at - ops.dAt(attacks[k].tau)) * len;
-      if (m <= windowM) {
+      const zone = attacks[k];
+      const marker = ops.dAt(zone.tau);
+      const m = fracOf(at - marker) * len;
+      // RF-SIM-07. In a long braking zone the normal dive window can end
+      // well before turn-in. An attacker already beside the defender on
+      // the inside can still claim the apex. No new lunge after turn-in
+      // from behind, or after either car has passed the apex.
+      const sideGap = (sim.lat[i] - sim.lat[a]) * zone.sign;
+      const insideRun = m > windowM && ov >= D.alongsideOverlap && sideGap >= W &&
+        Number.isFinite(zone.apexTau) && m + (1 - ov) * L < fracOf(ops.dAt(zone.apexTau) - marker) * len;
+      if (m <= windowM || insideRun) {
         z = k;
         into = m;
         break;

@@ -79,7 +79,7 @@
  */
 
 import broadcast from "../../data/balance/broadcast.json";
-import { zoneChoice } from "../../three/cameraZones";
+import { liveTvCamera, zoneChoice } from "../../three/cameraZones";
 import { etaToBox, stepSequence } from "./pitSequence";
 import { camKindOf, stepInsert, stepScript } from "./raceScripts";
 import { stepScDeploy, stepScRestart, trainFraming } from "./scSequence";
@@ -141,7 +141,7 @@ export const rivalOf = (rows, subjectId, config = broadcast.director) => {
  */
 export const cameraFor = (rig, share, keepId = null, opts = {}) => {
   if (!rig?.length || !Number.isFinite(share)) return null;
-  const covering = rig.filter((cam) => inSpan(share, cam.from, cam.to));
+  const covering = rig.filter((cam) => liveTvCamera(cam) && inSpan(share, cam.from, cam.to));
   const kept = keepId !== null ? covering.find((cam) => cam.id === keepId) : null;
   if (kept) return kept;
   const lap = Number.isFinite(opts.lap) ? opts.lap : Math.max(0, Math.floor(share));

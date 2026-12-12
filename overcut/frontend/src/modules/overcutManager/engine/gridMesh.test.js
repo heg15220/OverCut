@@ -2,8 +2,8 @@
  * RF-SIM-10 / RF-3D-03 (F1M24-CHINA, cameras.md: "parrilla con los coches en sus casillas y salida parada"):
  * the starting grid painted on a calibrated circuit's mesh (data/splines.json grid, measured by
  * tools/assets/extract_grid.py and reviewed in tools/assets/assets.config.json review.grid) is where the
- * step race puts the cars, and the start line where the view hangs the gantry. Circuits without a
- * measured grid keep race-sim.json grid exactly as before.
+ * step race puts the cars, and the start line where the view hangs the gantry. Circuits without
+ * measured boxes keep the default pitch and fit the columns on the measured asphalt.
  */
 
 import calibrated from "../data/splines.json";
@@ -61,7 +61,9 @@ describe("the grid painted on the mesh (RF-SIM-10, RF-3D-03)", () => {
       expect(s.P * circuit.length).toBeCloseTo(own.m, 6);
       // Odd grid numbers (the pole's) in the pole column, plus the measured spline's offset from the engine's centreline.
       expect(s.axis).toBeCloseTo(g.columns[slot % 2 ? 1 : 0] + own.shift, 9);
-      if (!splines[id].grid.fit) expect(s.axis).toBeCloseTo((slot % 2 ? splines[id].grid.otherColumnM : splines[id].grid.poleColumnM) + own.shift, 9);
+      const painted = slot % 2 ? splines[id].grid.otherColumnM : splines[id].grid.poleColumnM;
+      const column = splines[id].grid.fit ? g.columns[slot % 2] : painted;
+      expect(s.axis).toBeCloseTo(column + own.shift, 9);
       // Where the engine and the view put it is that column: the asphalt's clamp does not move it.
       expect(positionAt(circuit, s.P, s.lat).axisOffset).toBeCloseTo(s.axis, 2);
       expect(lineAt(circuit, s.P, s.lat).offset + s.lat).toBeCloseTo(s.axis, 2);
@@ -76,8 +78,9 @@ describe("the grid painted on the mesh (RF-SIM-10, RF-3D-03)", () => {
     const td = trackDataFor(circuit);
     const i = Math.floor(frac(g.poleM / circuit.length) * circuit.points.length);
     const width = td.wl[i] + td.wr[i] - 2 * td.marginM;
-    if (Math.abs(pole - other) < width - 0.5) expect(g.columns[0] - g.columns[1]).toBeCloseTo(pole - other, 9);
-    else expect(Math.abs(g.columns[0] - g.columns[1])).toBeLessThanOrEqual(Math.abs(pole - other) + 1e-9);
+    const spread = Math.abs(g.columns[0] - g.columns[1]);
+    expect(spread).toBeLessThanOrEqual(Math.abs(pole - other) + 1e-9);
+    expect(spread).toBeGreaterThanOrEqual(Math.abs(pole - other) < width - 0.5 ? Math.abs(pole - other) - 5e-10 : 0);
     // The pole stays on the side of the other column it is painted on.
     expect(Math.sign(g.columns[0] - g.columns[1])).toBe(Math.sign(pole - other));
   });
@@ -93,13 +96,26 @@ describe("the grid painted on the mesh (RF-SIM-10, RF-3D-03)", () => {
     expect(scriptAnchorM("scParked", 20, circuit)).toBeLessThan(scriptAnchorM("gridBack", 20, circuit));
   });
 
-  it.each(withoutGrid)("%s (no measured grid): race-sim.json grid and the old gantry share, unchanged", (id) => {
+  it.each(withoutGrid)("%s: default spacing, centred on the measured road with both columns inside it", (id) => {
     const circuit = circuitOf(id);
     const g = gridOf(circuit);
-    expect(g).toEqual({ source: "default", poleM: -GRID.poleBackMetres, pitchM: GRID.gapMetres, columns: [-GRID.staggerMetres, GRID.staggerMetres], fromCentre: false, startLineM: 0 });
+    expect(g).toMatchObject({ source: "default", poleM: -GRID.poleBackMetres, pitchM: GRID.gapMetres, fromCentre: true, startLineM: 0 });
+    const td = trackDataFor(circuit);
+    expect(g.columns[1]).toBeGreaterThan(g.columns[0]);
+    for (let slot = 0; slot < SLOTS; slot++) {
+      const { P, lat, axis } = gridSlotOf(circuit, slot);
+      const i = Math.floor(frac(P) * circuit.points.length);
+      expect(axis).toBeGreaterThanOrEqual(-td.wl[i] + td.marginM - 1e-5);
+      expect(axis).toBeLessThanOrEqual(td.wr[i] - td.marginM + 1e-5);
+      expect(positionAt(circuit, P, lat).axisOffset).toBeCloseTo(axis, 5);
+    }
     expect(gantryShareOf(circuit)).toBe(START_GANTRY.lineShare);
     ["pole", "gridMid", "gridBack", "scParked", "line"].forEach((anchor) => expect(scriptAnchorM(anchor, 20, circuit)).toBe(scriptAnchorM(anchor, 20)));
   });
+});
+
+it("retains both default offsets on the Sepang straight", () => {
+  expect(gridOf(circuitOf("sepang-1")).columns).toEqual([-GRID.staggerMetres, GRID.staggerMetres]);
 });
 
 describe("a standing start from the painted grid (RF-SIM-01, RF-SIM-10)", () => {

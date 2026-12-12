@@ -649,6 +649,16 @@ Se revisaron las páginas de Sketchfab de cada asset (API pública) y los nombre
   (`REACT_APP_PUBLIC_BUILD=true`) no muestran ningún modelo real, solo los procedurales.
 - **Para publicar con modelos reales hace falta sustituirlos por modelos de autoría propia o con licencia verificable.**
 
+## Cuerpo del piloto (RF-3D-04/05, SRS §7.2)
+
+Con las dependencias de `tools/assets` instaladas, ejecuta `node tools/assets/racewear.mjs` desde la raíz.
+El proceso usa los doce cuerpos CC0 con esqueleto de `.cache/helmets/driver-raw/` generados por
+`blender/build_driver_human.py` con MPFB. Produce seis épocas con dos niveles de detalle en
+`overcut/frontend/public/manager-assets/driver/racewear-*.glb` y actualiza `data/manager-racewear.json`.
+También puedes descargar los doce GLB de [driver-20261212](https://github.com/heg15220/overcut-manager-assets/releases/tag/driver-20261212)
+y colocarlos en `overcut/frontend/public/manager-assets/driver/`. Comprueba los SHA-256 con `data/manager-racewear.json`.
+El manifiesto y la caché de cascos se conservan.
+
 ## Pendiente
 
 - Calle de boxes en Silverstone, Spa, Yas Marina e Imola (sin garajes detectables, sin calle extraída o con la

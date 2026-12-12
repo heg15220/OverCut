@@ -9,6 +9,7 @@ import { enableWorldWet, worldMaskFor } from "../rain/worldWet";
 import { applyRoadDetail, roadKind } from "./road";
 import { applyNatureDetail, natureKind } from "./nature";
 import { applyStructureDetail, structureKinds } from "./structures";
+import { sepangFascia } from "./sepang";
 
 function cloneSurface(source, lit) {
   if (!lit || !source.isMeshBasicMaterial) return source.clone();
@@ -47,7 +48,7 @@ export function detailCircuit(scene, { id, renderer, quality, circuit = null }) 
   const copies = new Map();
   const maps = new Map();
   const anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), tuning.anisotropy[quality]);
-  const context = { id, quality, time: { value: 0 }, wetness: { value: 0 } };
+  const context = { id, quality, circuit, time: { value: 0 }, wetness: { value: 0 } };
   const batches = [];
   function copy(source) {
     if (copies.has(source)) return copies.get(source);
@@ -81,6 +82,7 @@ export function detailCircuit(scene, { id, renderer, quality, circuit = null }) 
     }
     node.material = Array.isArray(node.material) ? node.material.map(copy) : copy(node.material);
   });
+  const removeFascia = id === "sepang-1" && circuit ? sepangFascia(scene, anisotropy) : null;
   // Install the common film first. Its mask also locates the two tyre
   // paths on a dry track. Open water has a separate dielectric surface.
   const wet = circuit && enableWorldWet(
@@ -100,6 +102,7 @@ export function detailCircuit(scene, { id, renderer, quality, circuit = null }) 
     },
     dispose() {
       wet?.dispose();
+      removeFascia?.();
       repaired.forEach(geometry => geometry.dispose());
       copies.forEach(material => material.dispose());
       maps.forEach(sampler => sampler.dispose());

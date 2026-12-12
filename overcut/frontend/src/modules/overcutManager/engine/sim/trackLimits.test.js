@@ -10,6 +10,7 @@ import physicsData from "../../data/balance/race-physics.json";
 import { kerbReachOf, kerbSidesFor, maxKerbReach, KERB_FILES } from "../trackKerbs";
 import { lineAt, trackDataFor } from "../trackData";
 import { fromQuickRace, stepOnce } from "./index";
+import { MOTION } from "./crash";
 import { weekend, packContext } from "./simTestKit";
 
 const LAT = physicsData.lateral;
@@ -70,9 +71,10 @@ describe("OVERTAKE-AI §5.4.2: kerbs in a fight, one wheel on the track (RF-SIM-
     expect(kerbCells).toBeGreaterThan(20);
   });
 
-  it("over whole races of Bahrain 2024: cars in a fight use the kerbs, and no car ever has its track-side wheel off the track", () => {
+  it("over whole races of Bahrain 2024: cars in a fight use the kerbs, and no car under steering control has its track-side wheel off the track", () => {
     let beyond = 0;
     let wheelOut = 0;
+    const offMotions = new Set();
     const half = widthOf(2024) / 2;
     const tyre = tyreOf(2024);
     for (let s = 1; s <= 2; s += 1) {
@@ -85,6 +87,12 @@ describe("OVERTAKE-AI §5.4.2: kerbs in a fight, one wheel on the track (RF-SIM-
         stepOnce(state);
         for (let i = 0; i < sim.n; i += 1) {
           if (!sim.active[i] || sim.inPit[i] !== 0) continue;
+          // INC-1 owns the trajectory of a car that has left the road
+          // after a crash. Never exclude racing or limping cars.
+          if (sim.crash?.off[i]) {
+            offMotions.add(sim.crash.motion[i]);
+            continue;
+          }
           const k = Math.min(G.m - 1, ((sim.P[i] - Math.floor(sim.P[i])) * G.m) | 0);
           const l = sim.lat[i];
           if (l > G.hi[k] + 1e-6 || l < G.lo[k] - 1e-6) beyond += 1;
@@ -95,6 +103,8 @@ describe("OVERTAKE-AI §5.4.2: kerbs in a fight, one wheel on the track (RF-SIM-
         }
       }
     }
+    const episodes = [MOTION.SLIDE, MOTION.OFF, MOTION.STOPPED, MOTION.CRASHED, MOTION.PARKED];
+    expect([...offMotions].filter(motion => !episodes.includes(motion))).toEqual([]);
     expect(beyond).toBeGreaterThan(0);
     expect(wheelOut).toBe(0);
   }, 300000);
