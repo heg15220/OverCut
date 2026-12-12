@@ -896,12 +896,18 @@ describe("SES-4: the lap under a yellow - lifted, abandoned or deleted by era (F
   });
 
   it("the player's abort still works on a lap that has lifted: the car goes on from where it is", () => {
-    const state = createSession(optionsFor(2024, "qualifying", 3, "ses4-det"));
+    // The first seed with a flying lap lifted for a yellow (VUELTA-ESTILO 12/12/2026: the traffic and the mistakes' corners
+    // changed which seeds have one; the behaviour under test did not).
+    let state = null;
     let target = null;
-    for (let guard = 0; guard < 60000 && !target && !state.done; guard += 1) {
-      if (state.over) nextSegment(state);
-      stepOnce(state);
-      target = state.cars.find((car) => car.record?.warp && Number.isFinite(car.record.flying) && !car.record.aborted && car.record.end > state.clock + 5) || null;
+    for (const seed of ["ses4-det", "ses4-det-2", "ses4-det-3", "ses4-det-4", "ses4-det-5", "ses4-det-6"]) {
+      state = createSession(optionsFor(2024, "qualifying", 3, seed));
+      for (let guard = 0; guard < 60000 && !target && !state.done; guard += 1) {
+        if (state.over) nextSegment(state);
+        stepOnce(state);
+        target = state.cars.find((car) => car.record?.warp && Number.isFinite(car.record.flying) && !car.record.aborted && car.record.end > state.clock + 5) || null;
+      }
+      if (target) break;
     }
     expect(target).not.toBeNull();
     const record = target.record;

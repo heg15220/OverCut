@@ -139,7 +139,7 @@
         "burnLap": { "type": "number", "minimum": 1 },
         "shape": {
           "type": "object",
-          "required": ["status", "kinds", "cornerShare", "ratioStep", "endScaleStep", "liftMps2", "cruiseRoom", "joinMinMps"],
+          "required": ["status", "kinds", "cornerShare", "ratioStep", "endScaleStep", "liftMps2", "cruiseRoom", "joinMinMps", "cruiseKnee"],
           "properties": {
             "$comment": { "type": "string" },
             "status": { "enum": ["pending", "measured", "source"] },
@@ -149,7 +149,9 @@
             "endScaleStep": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.02 },
             "liftMps2": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 },
             "cruiseRoom": { "type": "number", "exclusiveMinimum": 0.5, "maximum": 1 },
-            "joinMinMps": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 }
+            "joinMinMps": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 },
+            "$cruiseKnee": { "type": "string" },
+            "cruiseKnee": { "type": "number", "minimum": 0, "maximum": 50 }
           },
           "additionalProperties": false
         }
@@ -233,7 +235,46 @@
         }
       }
     },
-    "pace": { "type": "object", "required": ["styles", "mistakeCost", "practiceOffset", "longRunOffset", "noiseScale", "sectorNoiseShare"] },
+    "pace": {
+      "type": "object",
+      "required": ["styles", "mistakeCost", "drawnMistake", "practiceOffset", "longRunOffset", "noiseScale", "sectorNoiseShare"],
+      "properties": {
+        "styles": {
+          "type": "object",
+          "required": ["safe", "normal", "push"],
+          "additionalProperties": {
+            "type": "object",
+            "required": ["time", "mistake"],
+            "additionalProperties": false,
+            "properties": {
+              "time": { "type": "number", "minimum": -1, "maximum": 1 },
+              "mistake": { "type": "number", "minimum": 0, "maximum": 1 },
+              "drive": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "brake": { "type": "number", "minimum": 0.5, "maximum": 1.5 },
+                  "apex": { "type": "number", "minimum": 0.8, "maximum": 1.1 },
+                  "throttle": { "type": "number", "minimum": 0.5, "maximum": 1.2 }
+                }
+              }
+            }
+          }
+        },
+        "drawnMistake": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "maxDepth", "depthStep", "fadeM"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "enum": ["pending", "measured", "source"] },
+            "maxDepth": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.9 },
+            "depthStep": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.05 },
+            "fadeM": { "type": "number", "exclusiveMinimum": 0, "maximum": 2000 }
+          }
+        }
+      }
+    },
     "programmes": { "type": "object", "required": ["setup", "longrun", "quali"] },
     "limits": {
       "type": "object",
@@ -493,11 +534,12 @@
             "impeded": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["floorShare", "minSec", "maxLossSec", "rampSec"],
+              "required": ["floorShare", "minSec", "maxLossSec", "rampSec", "accelMps2"],
               "properties": {
                 "floorShare": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
                 "minSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
                 "rampSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 5 },
+                "accelMps2": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
                 "maxLossSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 }
               }
             },

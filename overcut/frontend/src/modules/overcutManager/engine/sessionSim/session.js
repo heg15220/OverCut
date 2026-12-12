@@ -108,7 +108,7 @@ import { YIELD, lateralAt, lateralTargetOf, mayMoveAt, moveLateral, moveZonesOf,
 import { lateralSpecFor } from "../sim/lateral";
 import { lineAt, positionAt } from "../trackData";
 import { pushSessionRadio } from "./sessionRadio";
-import { endScaleOf, isSteadyKind, pushFromOf, shapeRatioOf, startScaleOf, steadyShapeOf } from "./lapShape";
+import { endScaleOf, isSteadyKind, mistakeCornerOf, pushFromOf, shapeRatioOf, startScaleOf, steadyShapeOf, timedShapeOf } from "./lapShape";
 
 const EPS = 1e-9;
 const TRAFFIC_IMPEDING = TRAFFIC_ALL.impeding;
@@ -288,14 +288,16 @@ const liftCurve = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u - Math.sin(2 * Math.PI * u
  */
 const heldLost = (lift, x) => {
   const r = lift.ramp;
+  // VUELTA-ESTILO: back up in `rampUp` (s; the time to regain the speed at impeded.accelMps2), down in `ramp`.
+  const u = lift.rampUp ?? r;
   const T = lift.dur;
   if (x <= 0) return 0;
   if (x >= T) return lift.loss;
-  const rate = lift.loss / (T - r);
+  const rate = lift.loss / (T - (r + u) / 2);
   if (x < r) return rate * (x / 2 - (r / (2 * Math.PI)) * Math.sin((Math.PI * x) / r));
-  if (x < T - r) return rate * (r / 2 + (x - r));
+  if (x < T - u) return rate * (r / 2 + (x - r));
   const y = T - x;
-  return rate * (T - r - (y / 2 - (r / (2 * Math.PI)) * Math.sin((Math.PI * y) / r)));
+  return rate * (T - (r + u) / 2 - (y / 2 - (u / (2 * Math.PI)) * Math.sin((Math.PI * y) / u)));
 };
 const liftLost = (lift, tau) => (lift.ramp ? heldLost(lift, tau - lift.at) : lift.loss * liftCurve((tau - lift.at) / lift.dur));
 const liftLostBy = (record, tau) => {
@@ -305,6 +307,38 @@ const liftLostBy = (record, tau) => {
   return lost;
 };
 const liftTotalOf = (record) => (record.lifts ? record.lifts.reduce((sum, lift) => sum + lift.loss, 0) : 0);
+/**
+ * VUELTA-ESTILO (RF-SIM-01, RF-WKD-02): the shape of a held lift of `loss` s from `at` over `dur` s on `record`, down in
+ * `ramp` - {dur, rampUp}: back up in `rampUp`, long enough to regain the pace it cut at traffic.yield.impeded.accelMps2
+ * at the speed the lap has where the lift ends, and the lift as much longer as that needs (same loss, a shallower cut).
+ * Before: back up in impeded.rampSec (1 s) whatever the cut - from 143 to 280 km/h in 0,8 s, 48 m/s², Bahrain 2024 in
+ * the app. The traffic planner and addLift both use it, so what the GPS predicts is what is drawn. Pure.
+ */
+const RAMP_PROBE_SEC = 0.1;
+const heldShapeOf = (state, record, at, dur, loss, ramp) => {
+  const I = B.traffic.yield.impeded;
+  const a = I.accelMps2;
+  const L = state.circuit?.length;
+  if (!(a > 0) || !(L > 0) || !(loss > 0) || !(dur > ramp) || !record) return { dur, rampUp: ramp };
+  // The speed of the lap where the lift ends (on its track timeline: an out-lap is in the lane before track.at).
+  const end = Math.min(at + dur, record.end - RAMP_PROBE_SEC);
+  const s0 = trackShareOf(record, end - RAMP_PROBE_SEC);
+  const s1 = trackShareOf(record, end);
+  const v = s0 === null || s1 === null ? 0 : Math.max(0, ((lapDistanceOf(state, record, s1) - lapDistanceOf(state, record, s0)) * L) / RAMP_PROBE_SEC);
+  // The cut of its pace, rate = loss / (T − (ramp + u) / 2), never deeper than 1 − floorShare; back up in u with
+  // rate × v / u <= a. The lift is as long as both need (at least dur); u found by fixed point (rate <= 1 − floor bounds it).
+  const deepest = 1 - I.floorShare;
+  let u = ramp;
+  let T = dur;
+  for (let it = 0; it < 24; it += 1) {
+    T = Math.max(dur, loss / deepest + (ramp + u) / 2, ramp + u);
+    const need = ((loss / (T - (ramp + u) / 2)) * v) / a;
+    if (need <= u + 1e-4) break;
+    u = need;
+  }
+  return { dur: T, rampUp: u };
+};
+
 /** The record's effective time at session time `tau` (tau itself without lifts). */
 const effOf = (record, tau) => (record.lifts ? tau - liftLostBy(record, tau) : tau);
 /** The session time at which the record's effective time is `e` (the lifts' inverse; monotone). */
@@ -364,10 +398,14 @@ const geometryCache = new WeakMap();
 const bridgeCache = new WeakMap();
 const lapGeometryOf = (state, record) => {
   const circuit = circuitOfState(state);
-  if (!record?.shape || !circuit) return circuit;
+  if ((!record?.shape && !record?.drive) || !circuit) return circuit;
   const known = geometryCache.get(record);
   if (known && known.circuit === circuit) return known.geo;
-  const geo = steadyShapeOf(circuit, record.shape, Boolean(record.shapePrep), record.shapeScale ?? 1, record.shapeStart ?? null, record.shapeStartAt ?? 0) || circuit;
+  // VUELTA-ESTILO: a timed lap is driven in its pace style, its mistake at one corner (lapShape.js timedShapeOf).
+  const drive = record.drive;
+  const geo = record.shape
+    ? steadyShapeOf(circuit, record.shape, Boolean(record.shapePrep), record.shapeScale ?? 1, record.shapeStart ?? null, record.shapeStartAt ?? 0, record.shapeStyle ?? null) || circuit
+    : timedShapeOf(circuit, drive.style, { mistake: drive.mistake, at: drive.at, time: drive.time }) || circuit;
   geometryCache.set(record, { circuit, geo });
   return geo;
 };
@@ -400,7 +438,7 @@ const lapShareOfDistance = (state, record, d) => {
 
 /** Q-SIM: a record's time share as the trace's (what the traffic model and the wings read: one trace for every car). */
 const traceShareOf = (state, record, share) => {
-  if (!record?.shape) return share;
+  if (!record?.shape && !record?.drive) return share;
   const circuit = circuitOfState(state);
   return circuit?.timeShare ? timeShareAtDistance(circuit, lapDistanceOf(state, record, share)) : share;
 };
@@ -748,7 +786,7 @@ const lapTimeOf = (state, car, kind) => {
   const shares = [a, b - a, 1 - b];
   const sectors = shares.map((share, index) => clean * share + extra * (B.pace.sectorNoiseShare * (split[index] / sum) + (index === where ? 1 - B.pace.sectorNoiseShare : 0)));
   // TYR-1: the set's wear in the lap, for the step session to spend by tyreSens (beginSessionLap).
-  return { time, sectors, mistake: mistake > 0, where, tyreWear: sessionTyreWearTimeOf({ set, wetness: wet, era: state.era }) };
+  return { time, sectors, mistake: mistake > 0, mistakeSec: mistake, where, pick: split[where], tyreWear: sessionTyreWearTimeOf({ set, wetness: wet, era: state.era }) };
 };
 
 // ------------------------------------------------------------------ local yellows (SES-3)
@@ -902,7 +940,7 @@ const planYellowHit = (state, car, now) => {
   let hit = null;
   state.events.forEach((event, index) => {
     if (event.type !== "yellow" || event.segment !== state.segment || seen.includes(index)) return;
-    const at = lapTimeAtShare(record, clamp(timeShareOfPlace(state, event.s), 0, 1));
+    const at = lapTimeAtShare(record, clamp(record.drive ? lapShareOfDistance(state, record, event.s) : timeShareOfPlace(state, event.s), 0, 1));
     if (at < now - EPS || at < event.t - EPS || at >= event.until || at >= record.end - EPS) return;
     if (!hit || at < hit.at - EPS) hit = { at, event: index };
   });
@@ -997,15 +1035,26 @@ const addLift = (state, record, from, span, loss, ramp = null) => {
   if (!loss || !(dur > 0)) return false;
   const trackEnd = record.in && record.pit ? record.pit.entryAt : record.end;
   const room = trackEnd - EPS - at;
-  const length = Math.min(dur, room);
+  let length = Math.min(dur, room);
+  let rampUp = null;
   if (ramp) {
-    // Held behind another car: two ramps and a flat cut of its pace no deeper than impeded.floorShare.
-    if (!(length >= 2 * ramp) || loss / (length - ramp) > 1 - B.traffic.yield.impeded.floorShare + 1e-9) return false;
+    // Held behind another car: two ramps and a flat cut of its pace no deeper than impeded.floorShare. VUELTA-ESTILO: back
+    // up at the car's own acceleration, the lift longer if that needs it (heldShapeOf), within the lap's track part.
+    const floor = 1 - B.traffic.yield.impeded.floorShare + 1e-9;
+    if (!(length >= 2 * ramp) || loss / (length - ramp) > floor) return false;
+    const held = heldShapeOf(state, record, at, length, loss, ramp);
+    const longer = Math.min(held.dur, room);
+    const up = longer < held.dur ? heldShapeOf(state, record, at, longer, loss, ramp).rampUp : held.rampUp;
+    if (up > ramp && up < longer - ramp + 1e-9 && loss / (longer - (ramp + up) / 2) <= floor) {
+      rampUp = up;
+      length = longer;
+    }
+
   } else if (loss < 0) {
     // A gain (a slow car speeding up a little): never above 1 + yield.plan.gainShare of its pace.
     if (!(length >= (2 * -loss) / B.traffic.yield.plan.gainShare - 1e-9)) return false;
   } else if (!(length >= 2.2 * loss) || !(length >= B.traffic.yield.minMoveSec)) return false;
-  const lift = { at: round3(at), dur: round3(length), loss: round3(loss), ...(ramp ? { ramp: round3(ramp) } : {}) };
+  const lift = { at: round3(at), dur: round3(length), loss: round3(loss), ...(ramp ? { ramp: round3(ramp) } : {}), ...(rampUp ? { rampUp: round3(rampUp) } : {}) };
   // PF-2 r3: lifts that overlap add up; their sum must never take the car below yield.minPaceShare of its pace (before:
   // two deep lifts at once on an out-lap queue ran its timeline backwards - drawn reversing and jumping hundreds of
   // metres in a frame, Melbourne 2012 with the whole field sent out at once).
@@ -1099,7 +1148,7 @@ const toInLap = (state, car, record, trackAt, from, pace) => {
 
 /** Start a lap of `kind` at session time `at` (an out-lap with its garage exit, see leave). */
 const beginLap = (state, car, kind, at, garageExit = null) => {
-  const { time, sectors, mistake, where } = lapTimeOf(state, car, kind);
+  const { time, sectors, mistake, mistakeSec, where, pick } = lapTimeOf(state, car, kind);
   car.laps += 1;
   const previous = car.history[car.history.length - 1] || null;
   const record = { lap: car.history.length + 1, start: at, end: at + time, kind, compound: car.run.set.compound };
@@ -1109,6 +1158,14 @@ const beginLap = (state, car, kind, at, garageExit = null) => {
   if (timedNextOf(state, car, kind)) {
     if (!car.nextScatter) car.nextScatter = drawTimedScatter(state, car, B.pace.styles[car.run.plan.style] || B.pace.styles.normal);
     record.nextTime = cleanTimedOf(state, car, 1) + car.nextScatter.mistake + car.nextScatter.noise;
+    // VUELTA-ESTILO: that lap's mistake is lost at one corner; the line is crossed at the pace of the rest of it.
+    const sc = car.nextScatter;
+    const circuit = circuitOfState(state);
+    if (sc.mistake > 0 && circuit) {
+      const corner = mistakeCornerOf(circuit, { where: sc.where, pick: sc.split[sc.where] });
+      const geo = Number.isInteger(corner) ? timedShapeOf(circuit, car.run.plan.style || "normal", { mistake: sc.mistake, at: corner, time: record.nextTime }) : null;
+      if (geo && geo.paceShare < 1) record.nextLinePace = round3(record.nextTime * geo.paceShare);
+    }
   } else if (kind !== "in") {
     // A slow lap next (a cool-down, an in-lap): its jitter now, so the view runs on into it at its own pace.
     if (!Number.isFinite(car.nextJitter)) car.nextJitter = car.stream.normal(0, 0.6);
@@ -1121,8 +1178,10 @@ const beginLap = (state, car, kind, at, garageExit = null) => {
     // PF-2), at the speed of the lap expected next (a fuel-burn lap at its own pace).
     if (kind === "out" || kind === "cool") {
       record.shapePrep = true;
+      // VUELTA-ESTILO: from the last corner it is on the timed lap as the driver will drive it (its pace style).
+      if (car.run.plan.style) record.shapeStyle = car.run.plan.style;
       const burn = kind === "out" && (car.run.burned ?? 0) < (car.run.plan.burn ?? 0);
-      const next = burn ? state.baseLap * B.laps.burnLap + Math.max(0, car.fuel - 1) * state.fuelPerLap : record.nextTime ?? cleanTimedOf(state, car, 1);
+      const next = burn ? state.baseLap * B.laps.burnLap + Math.max(0, car.fuel - 1) * state.fuelPerLap : record.nextLinePace ?? record.nextTime ?? cleanTimedOf(state, car, 1);
       record.shapeScale = endScaleOf(time, record.shape, next);
     }
     // PF-2: straight after a lap on the track, from the speed it crossed the line at (not down to the cruise at once).
@@ -1156,10 +1215,29 @@ const beginLap = (state, car, kind, at, garageExit = null) => {
   if (kind === "push" || kind === "timed") {
     record.flying = time;
     record.sectors = sectors;
+    let yellow = null;
     if (mistake) {
       record.mistake = true;
-      const yellow = planYellow(state, car, record, where);
+      yellow = planYellow(state, car, record, where);
       if (yellow) record.yellow = yellow;
+    }
+    // VUELTA-ESTILO (RF-WKD-03, RF-SIM-09): the lap driven in its pace style, the mistake at one corner of the sector it
+    // was lost in (by the split the lap already drew: no new draw, and the same with or without yellows, RNF-05) instead
+    // of spread over the lap; a yellow it brings out is waved at that corner.
+    const circuit = circuitOfState(state);
+    const at = mistake && circuit ? mistakeCornerOf(circuit, { where, pick }) : null;
+    record.drive = { style: car.run.plan.style || "normal", time: round3(time), ...(Number.isInteger(at) ? { mistake: round3(mistakeSec), at } : {}) };
+    if (lapGeometryOf(state, record) === circuit) delete record.drive;
+    if (yellow && Number.isInteger(at)) {
+      const duration = yellow.until - yellow.at;
+      const s = circuit.distShare[at];
+      const near = (circuit.corners || []).filter((corner) => Number.isFinite(corner.apex)).reduce((best, corner) => (!best || Math.abs(corner.apex - s) < Math.abs(best.apex - s) ? corner : best), null);
+      yellow.s = s;
+      yellow.sector = sectorOfDistance(circuit, s) ?? yellow.sector;
+      if (near && Number.isFinite(near.number)) yellow.corner = near.number;
+      yellow.share = clamp(lapShareOfDistance(state, record, s), 0, 1);
+      yellow.at = record.start + yellow.share * (record.end - record.start);
+      yellow.until = yellow.at + duration;
     }
   }
   if (kind === "in") toInLap(state, car, record, at, 0, time);
@@ -1887,7 +1965,14 @@ const followLossOf = (state, fast, slow, from, free, to) => {
   const ramp = YIELD.impeded.rampSec;
   const dur = Math.max(2 * ramp, until - to + ramp);
   const most = Math.min(YIELD.impeded.maxLossSec, (dur - ramp) * (1 - YIELD.impeded.floorShare));
-  const liftOf = (loss) => ({ at: to, dur, loss, ramp });
+  // VUELTA-ESTILO: the same lift addLift will draw (heldShapeOf: ramp back up and length), so the prediction holds.
+  const floor = 1 - YIELD.impeded.floorShare + 1e-9;
+  const liftOf = (loss) => {
+    if (!(loss > 0)) return { at: to, dur, loss, ramp };
+    const held = heldShapeOf(state, fast.record, to, dur, loss, ramp);
+    const up = held.rampUp;
+    return up > ramp && up < held.dur - ramp + 1e-9 && loss / (held.dur - (ramp + up) / 2) <= floor ? { at: to, dur: held.dur, loss, ramp, rampUp: up } : { at: to, dur, loss, ramp };
+  };
   const durOf = () => dur;
   const tooClose = (loss) => {
     const lift = loss > 0 ? liftOf(loss) : null;
@@ -2570,8 +2655,10 @@ const placeOf = (state, car, tau) => {
     let geo;
     if (cached && cached.next === next && cached.end === record.end) ({ pace, geo } = cached);
     else {
-      pace = timed ? record.nextTime ?? (car.run ? cleanTimedOf(state, car, 1) : car.base) : state.baseLap * factor + Math.max(0, car.fuel - 1) * state.fuelPerLap + (record.nextJitter ?? 0);
+      pace = timed ? record.nextLinePace ?? record.nextTime ?? (car.run ? cleanTimedOf(state, car, 1) : car.base) : state.baseLap * factor + Math.max(0, car.fuel - 1) * state.fuelPerLap + (record.nextJitter ?? 0);
       geo = circuit;
+      // VUELTA-ESTILO: into a timed lap as its style drives it (the view runs on into the lap beginLap will start).
+      if (timed && car.run) geo = timedShapeOf(circuit, car.run.plan.style || "normal") || circuit;
       if (isSteadyKind(next)) {
         const ratio = shapeRatioOf(pace, state.baseLap);
         geo = steadyShapeOf(circuit, ratio, next === "out" || next === "cool", 1, startScaleOf(circuit, lineSpeedOf(state, record), pace, ratio)) || circuit;
