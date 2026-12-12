@@ -1,0 +1,42 @@
+OverCut Manager — Circuit Atlas / Atlas de circuitos
+
+Atlas database (atlasCatalog.json and data/atlas/*.json)
+Open Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+https://github.com/heg15220/OverCut/tree/wp/overtake-ai/overcut/frontend/src/modules/overcutManager/data
+
+Map data © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+Track geometry © OpenTrackData, derived from © OpenStreetMap contributors (ODbL).
+https://github.com/chendo/opentrackdata/releases/tag/v0.1.0
+Land cover and building footprints from OpenFreeMap, © OpenMapTiles,
+data © OpenStreetMap contributors. https://openfreemap.org/ https://openmaptiles.org/
+Elevation from Mapzen Terrain Tiles on AWS.
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+Venue sources, historic configurations and independent cartographic estimates
+https://github.com/heg15220/OverCut/tree/wp/overtake-ai/tools/assets/atlas
+USGS National Map imagery and Florida Department of Transportation 2011
+aerial imagery were used as geographic references. No imagery is distributed.
+Oran Park GP map reference by Will Pittenger, Wikimedia Commons.
+https://commons.wikimedia.org/wiki/File:Track_map_for_Oran_Park--Grand_Prix_circuit.svg
+
+F1 Circuits, https://github.com/bacinger/f1-circuits
+Copyright (c) 2019-2025 Tomislav Bacinger
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

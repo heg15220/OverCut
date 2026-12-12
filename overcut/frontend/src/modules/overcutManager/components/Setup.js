@@ -26,6 +26,8 @@ import { IconArrowLeft, IconArrowRight, IconBranch, IconLock, IconPlus, IconShuf
 import { AREA, BACKER, GAME_MODE, TIER, locale, money, ordinal, t } from "./texts";
 import "./styles/setup.css";
 
+const Atlas = React.lazy(() => import("./atlas/Atlas"));
+
 const newSeed = () => `M-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
 
 const stars = (rank, total) => Math.max(1, Math.min(5, Math.round(5 - ((rank - 1) / Math.max(1, total - 1)) * 4)));
@@ -153,6 +155,13 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
     setSeed(newSeed());
   };
 
+  if (mode === "atlas") {
+    return (
+      <React.Suspense fallback={<div role="status">{t("Cargando atlas…", "Loading atlas…")}</div>}>
+        <Atlas onBack={() => setMode("home")} />
+      </React.Suspense>
+    );
+  }
   if (mode === "home") {
     const first = years[0];
     const latest = years[years.length - 1];
@@ -194,6 +203,10 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
               <button type="button" className={`mn-btn mn-btn--xl${summary ? "" : " mn-btn--primary"}`} onClick={openWizard}>
                 <IconPlus size={16} />
                 {t("Nueva partida", "New career")}
+              </button>
+              <button type="button" className="mn-btn mn-btn--ghost" onClick={() => setMode("atlas")}>
+                <IconFlag size={16} />
+                {t("Atlas de circuitos", "Circuit atlas")}
               </button>
               <button type="button" className="mn-btn mn-btn--ghost" onClick={() => setImportOpen(true)}>
                 <IconUpload size={16} />

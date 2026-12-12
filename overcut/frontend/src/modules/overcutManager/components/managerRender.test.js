@@ -53,6 +53,16 @@ describe("OvercutManager", () => {
     expect(screen.getByRole("link", { name: /start manager mode/i })).toHaveAttribute("href", "/careerMode/manager");
   });
 
+  it("RF-3D-02/04, RNF-08, §7.2 opens the offline atlas without starting a career", async () => {
+    renderGame();
+    fireEvent.click(await screen.findByRole("button", { name: /circuit atlas/i }));
+    expect(await screen.findByRole("heading", { name: /spa-francorchamps/i })).toBeInTheDocument();
+    expect(await screen.findByRole("slider", { name: /elevation profile/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /^back$/i }));
+    expect(await screen.findByRole("button", { name: /new career/i })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /continue career/i })).not.toBeInTheDocument();
+  });
+
   it("starts a career with a real team and plays a weekend", async () => {
     await startWizard();
     fireEvent.click(screen.getByRole("button", { name: /next/i }));
