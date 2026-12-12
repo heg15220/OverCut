@@ -23,7 +23,7 @@ import { readableOn } from "./atoms";
 import { cardWord, t } from "./texts";
 import { bt } from "./broadcastTexts";
 import { BROADCAST, arcPath, arcPoint, deltaText, lapToneOf, rpmTicksOf, runningText, speakingOf, waveOf } from "./broadcastModel";
-import { IconBattle, IconGapClosing, IconGapOpening, IconRadio } from "./icons";
+import { IconBattle, IconGauge, IconGearbox, IconGapClosing, IconGapOpening, IconRadio } from "./icons";
 import { EnergyGauge } from "./energyGauge";
 import "./styles/broadcast.css";
 
@@ -161,8 +161,12 @@ export const TelemetryBand = ({ bus = null, frame = null, scale, who = null, con
     setText(n.brakePct, pctText(next.brake));
     // The g dot and its short trail (lateral to the right, braking up: the way the body is pushed).
     if (next.g && n.gDot) {
-      const x = G.cx + (next.g.lat / G.max) * G.r;
-      const y = G.cy - (next.g.lon / G.max) * G.r;
+      // Keep diagonal loads inside the circular instrument, without clipping the numeric reading.
+      const magnitude = Math.hypot(next.g.lat, next.g.lon);
+      const extent = Math.max(G.max, magnitude);
+      const x = G.cx + (next.g.lat / extent) * G.r;
+      const y = G.cy - (next.g.lon / extent) * G.r;
+      setText(n.gLoad, `${magnitude.toFixed(1)} g`);
       n.gDot.setAttribute("cx", x.toFixed(1));
       n.gDot.setAttribute("cy", y.toFixed(1));
       if (G.trail > 0) {
@@ -171,6 +175,12 @@ export const TelemetryBand = ({ bus = null, frame = null, scale, who = null, con
         n.gTrail?.setAttribute("points", trail.current.join(" "));
       }
     }
+    if (!next.g) {
+      trail.current.length = 0;
+      n.gTrail?.setAttribute("points", "");
+      setText(n.gLoad, "—");
+    }
+    n.gDot?.setAttribute("visibility", next.g ? "visible" : "hidden");
     const gWords = next.g ? `${Math.abs(next.g.lat).toFixed(1)} g ${bt("gLateral")}, ${Math.abs(next.g.lon).toFixed(1)} g ${bt("gLongitudinal")}` : "";
     n.root.setAttribute(
       "aria-label",
@@ -239,6 +249,7 @@ export const TelemetryBand = ({ bus = null, frame = null, scale, who = null, con
               </text>
             </g>
             <g className="bc-band__g" data-testid="g-dot">
+              <text ref={ref("gLoad")} className="bc-band__load" x={G.cx} y={G.cy + G.r + 33} textAnchor="middle" />
               <circle className="bc-band__g-ring" cx={G.cx} cy={G.cy} r={G.r} />
               <circle className="bc-band__g-ring is-inner" cx={G.cx} cy={G.cy} r={G.r / 2} />
               <line className="bc-band__g-axis" x1={G.cx - G.r} y1={G.cy} x2={G.cx + G.r} y2={G.cy} />
@@ -287,8 +298,8 @@ export const TelemetryBand = ({ bus = null, frame = null, scale, who = null, con
               </text>
             </g>
             <g className="bc-band__rpmbox">
-              <text ref={ref("rpm")} x={geometry.cx + 82} y={112} textAnchor="middle" />
-              <text className="bc-band__caption" x={geometry.cx + 82} y={138} textAnchor="middle">
+              <text ref={ref("rpm")} x={geometry.cx + 78} y={109} textAnchor="middle" />
+              <text className="bc-band__caption" x={geometry.cx + 78} y={130} textAnchor="middle">
                 {bt("rpmThousands")}
               </text>
             </g>
@@ -296,13 +307,6 @@ export const TelemetryBand = ({ bus = null, frame = null, scale, who = null, con
         </svg>
         <div className="bc-band__energy" data-module="energy">
           {energyModel && energyModel.kind ? <EnergyGauge model={energyModel} size="band" bus={bus} busKey="energy" /> : null}
-          {fuel && (
-            <p className="bc-band__fuel" data-testid="band-fuel" title={`${bt("fuel")} (${bt("fuelOnBoard")})`}>
-              <small>{bt("fuel")}</small>
-              {fuel.fields.includes("kg") && <b ref={ref("fuelKg")}>{Number.isFinite(fuel.kg) ? `${fuel.kg.toFixed(1)} kg` : ""}</b>}
-              {fuel.fields.includes("lapKg") && <span ref={ref("fuelLap")}>{Number.isFinite(fuel.lapKg) ? `${fuel.lapKg.toFixed(2)} kg/${bt("fuelLap")}` : ""}</span>}
-            </p>
-          )}
         </div>
       </div>
       <div className="bc-band__chips">
@@ -324,7 +328,13 @@ export const TelemetryBand = ({ bus = null, frame = null, scale, who = null, con
             </span>
           ))}
         </span>
-        <span aria-hidden="true" />
+        {fuel && (
+          <p className="bc-band__fuel" data-testid="band-fuel" title={`${bt("fuel")} (${bt("fuelOnBoard")})`}>
+            <small>{bt("fuel")}</small>
+            {fuel.fields.includes("kg") && <b ref={ref("fuelKg")}>{Number.isFinite(fuel.kg) ? `${fuel.kg.toFixed(1)} kg` : ""}</b>}
+            {fuel.fields.includes("lapKg") && <span ref={ref("fuelLap")}>{Number.isFinite(fuel.lapKg) ? `${fuel.lapKg.toFixed(2)} kg/${bt("fuelLap")}` : ""}</span>}
+          </p>
+        )}
       </div>
     </div>
   );
@@ -343,11 +353,11 @@ const SpeedReadout = ({ bus, frame }) => {
     <span className="bc-lower__speed" data-testid="live-speed">
       <span>
         <b ref={speed}>—</b>
-        <small>{unit}</small>
+        <small><IconGauge size={14} />{unit}</small>
       </span>
       <span>
         <b ref={gear}>—</b>
-        <small>{t("marcha", "gear")}</small>
+        <small><IconGearbox size={14} />{t("marcha", "gear")}</small>
       </span>
     </span>
   );
@@ -364,7 +374,7 @@ export const LowerThird = ({ who, clock, reference = null, ownBest = null, speed
   if (!who || !clock) return null;
   const tone = clock.showLast ? lapToneOf(clock.last, reference?.time, ownBest) : null;
   return (
-    <section className="bc-lower" data-testid="lower-third" aria-label={t("Coche en pantalla", "Car on air")} style={{ "--rail": readableOn(who.color || "#808080", "#0e1520") }}>
+    <section className="bc-lower" data-leader={who.position === 1 ? "" : undefined} data-testid="lower-third" aria-label={t("Coche en pantalla", "Car on air")} style={{ "--rail": readableOn(who.color || "#808080", "#0e1520") }}>
       <span className="bc-lower__pos">{who.position}</span>
       <i className="bc-lower__rail" aria-hidden="true" />
       <span className="bc-lower__who">
@@ -443,7 +453,7 @@ export const BattleGraphic = ({ position, attacker, defender, gap, trend = null 
   if (!attacker || !defender || !Number.isFinite(gap)) return null;
   const Trend = TREND_ICON[trend];
   const car = (who, side) => (
-    <span className={`bc-battle__car is-${side}`} style={{ "--rail": readableOn(who.color || "#808080", "#0e1520") }}>
+    <span className={`bc-battle__car is-${side}`} data-leader={who.position === 1 ? "" : undefined} style={{ "--rail": readableOn(who.color || "#808080", "#0e1520") }}>
       <b className="bc-battle__pos">{who.position}</b>
       <i className="bc-battle__rail" aria-hidden="true" />
       <span className="bc-battle__code">{who.code}</span>
@@ -457,10 +467,10 @@ export const BattleGraphic = ({ position, attacker, defender, gap, trend = null 
       </header>
       {car(attacker, "chaser")}
       <span className="bc-battle__gap">
-        <b>{gap.toFixed(1)}</b>
+        <b>{gap.toFixed(2)} s</b>
         <small>
           {Trend ? <Trend size={16} /> : null}
-          {trend ? cardWord(`trend.${trend}`) : "s"}
+          {trend ? cardWord(`trend.${trend}`) : null}
         </small>
       </span>
       {car(defender, "ahead")}

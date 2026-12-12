@@ -9,8 +9,8 @@
  *   head     position, name, damage tag, the camera, the plan's window chip (closed / open / optimal, "plan") and
  *            the wing chip (DRS 2011-2025 rear; Aero 2026 front and rear; off / available / open, from the engine's
  *            drsEligible / aeroAvailable), the last lap and the fold
- *   columns  tyre and pace (40 %), fuel (30 %), energy or boost (30 %): each with its key figure top left and the order
- *            now at its right, and a health figure under them. Hover: a passive chart; click: the column's orders,
+ *   columns  tyre and pace (40 %), fuel (30 %), energy or boost (30 %): each with its key figure and the order
+ *            below it, and a health figure under them. Hover: a passive chart; click: the column's orders,
  *            each with two effects as segment bars with words (driverCardModel *Options), sent on the pick
  *   fight    gap ahead and behind with their trend over the last laps (our own row)
  *   pit      the stop call, the stop plan (delay, drop, window, damage advice, compounds), "More orders" (defence,
@@ -24,7 +24,8 @@
  */
 
 import React, { useEffect, useRef, useState } from "react";
-import { mixEffect, rulesOf, tyreLifeUsed, tyreSpec } from "../engine/race";
+import { mixEffect, rulesOf, tyreSpec } from "../engine/race";
+import { lifePercent, tyresAt } from "./raceReadouts";
 import { DEFENCE_KEYS, RISK_KEYS } from "../engine/sim";
 import RACE_ERAS from "../data/balance/race-eras.json";
 import HUD from "../data/balance/hud.json";
@@ -40,7 +41,10 @@ import {
 } from "./driverCardModel";
 import { OrderList, OrderPopover, PeekChart } from "./OrderPopover";
 import { vscDeltaText } from "./hudSafetyCar";
-import { IconCamera, IconFlag, IconFrontWing, IconPuncture } from "./icons";
+import {
+  IconArrowDown, IconArrowUp, IconBolt, IconCamera, IconClock, IconFlag, IconFrontWing, IconFuel, IconGauge,
+  IconHeadset, IconPit, IconPitBoard, IconPuncture, IconRadio, IconTyre, IconWrench,
+} from "./icons";
 import { BOOST, COMPOUND, COMPOUND_LETTER, DEFENCE, ERS, INCIDENT, MIX, MODE, RISK, STATUS, cardWord, lapTime, t } from "./texts";
 import CarDamageMap from "./CarDamageMap";
 import { damageMapOf, damageWords, hasPartDamage } from "./incidentModel";
@@ -217,7 +221,8 @@ export default function DriverCard({
   const vscText = vscDeltaText(vscDelta);
 
   // ---- tyre and pace
-  const life = Math.max(0, 1 - tyreLifeUsed(car, rules));
+  const tyre = tyresAt(car, pose, rules);
+  const { life } = tyre;
   const temp = TEMP_LABEL(car.tyreTemp ?? 0.5);
   const tyreC = tyreCOf(car);
   const trendRef = useRef(null);
@@ -318,14 +323,15 @@ export default function DriverCard({
   const peekOf = (id) => {
     const laps = Math.max(1, state.laps);
     if (id === "tyrePace") {
-      const wearLap = car.tyreAge > 0 ? (1 - life) / car.tyreAge : 0;
-      const start = Math.max(0, state.lap - (car.tyreAge || 0));
+      const nowLap = Math.max(0, pose.progress ?? state.lap);
+      const wearLap = tyre.age > 0 ? (1 - life) / tyre.age : 0;
+      const start = Math.max(0, nowLap - (tyre.age || 0));
       const until = Number.isFinite(nextStop) ? nextStop : laps;
       const stops = (car.history || []).filter((lap) => lap.pit).map((lap) => lap.lap).concat(car.plan.stops.filter((lap) => lap > state.lap));
       return {
         label: cardWord("chart.tyre"),
-        series: [{ points: [[start / laps, 1], [state.lap / laps, life], [until / laps, Math.max(0, life - wearLap * (until - state.lap))]], tone: "accent" }],
-        marks: [...stops.map((lap) => ({ x: lap / laps })), { x: state.lap / laps, now: true }],
+        series: [{ points: [[start / laps, 1], [nowLap / laps, life], [until / laps, Math.max(0, life - wearLap * (until - nowLap))]], tone: "accent" }],
+        marks: [...stops.map((lap) => ({ x: lap / laps })), { x: nowLap / laps, now: true }],
       };
     }
     if (id === "fuel" && Number.isFinite(fuel.onboardKg) && Number.isFinite(kgPerLap)) {
@@ -353,8 +359,8 @@ export default function DriverCard({
       return (
         <>
           <span className="dc-col__key">
-            <TyreGauge compound={car.compound} age={car.tyreAge} life={life} />
-            <b className={lifeClass}>{Math.round(life * 100)}%</b>
+            <TyreGauge compound={tyre.compound} age={Math.floor(tyre.age)} life={life} />
+            <b className={lifeClass}>{lifePercent(life)}%</b>
             <small>{cardWord("life")}</small>
           </span>
           <span className="dc-col__order">
@@ -612,7 +618,7 @@ export default function DriverCard({
     >
       {running && radio && (
         <div className="dc-radio" role="status" aria-live="polite" data-testid="card-radio" data-kind={radio.kind}>
-          <b>{cardWord("radio.engineer")}</b>
+          <b><IconRadio size={14} />{cardWord("radio.engineer")}</b>
           <span>{cardWord(`radio.${radio.kind}`, { value: radio.value })}</span>
           {radio.replied && (
             <span className="dc-radio__reply">
@@ -647,7 +653,9 @@ export default function DriverCard({
           <button type="button" className="mn-icon-btn dc-camera" onClick={onFocus} aria-pressed={Boolean(focused)} aria-label={cardWord("camera", { name: car.name })} title={cardWord("camera", { name: car.name })}>
             <IconCamera size={16} />
           </button>
-          <span className="lv-card__lap">{car.lastLap ? lapTime(car.lastLap) : ""}</span>
+          {car.lastLap > 0 && (
+            <span className="lv-card__lap" title={t("Última vuelta", "Last lap")}><IconClock size={13} />{lapTime(car.lastLap)}</span>
+          )}
         </div>
       </div>
       {running ? (
@@ -667,7 +675,10 @@ export default function DriverCard({
             <div className="dc-cols" data-testid="card-columns">
               {columns.map((column) => (
                 <div key={column.id} className={`dc-col${open === column.id ? " is-open" : ""}`} data-col={column.id} style={{ flexBasis: `${column.widthPct}%` }} onMouseEnter={() => hoverIn(column.id)} onMouseLeave={hoverOut}>
-                  <span className="dc-col__name">{columnName(column)}</span>
+                  <span className="dc-col__name">
+                    {column.id === "tyrePace" ? <IconTyre size={15} /> : column.id === "fuel" ? <IconFuel size={15} /> : column.id === "boost" ? <IconGauge size={15} /> : <IconBolt size={15} />}
+                    {columnName(column)}
+                  </span>
                   {columnBody(column)}
                   <button
                     type="button"
@@ -695,7 +706,7 @@ export default function DriverCard({
                 ["behind", gaps.behind],
               ].map(([side, gap]) => (
                 <span key={side} className="dc-gap" data-side={side} data-trend={gap.trend || undefined}>
-                  <small>{cardWord(`gap.${side}`)}</small>
+                  <small>{side === "ahead" ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />}{cardWord(`gap.${side}`)}</small>
                   {Number.isFinite(gap.gap) ? <TweenNumber value={`${gap.gap.toFixed(1)} s`} className="dc-gap__value" /> : <b>{cardWord("gap.none")}</b>}
                   {gap.trend && Number.isFinite(gap.gap) && <small className="dc-gap__trend">{cardWord(side === "behind" && gap.trend !== "steady" ? `trend.${gap.trend}Behind` : `trend.${gap.trend}`)}</small>}
                 </span>
@@ -712,7 +723,7 @@ export default function DriverCard({
               </button>
             ) : HUD.pitDialog.quickCall && commands.pit.tyres ? (
               <>
-                <span>{pitThisLap ? cardWord("pit.boxThis") : cardWord("pit.boxNext")}</span>
+                <span><IconPit size={15} />{pitThisLap ? cardWord("pit.boxThis") : cardWord("pit.boxNext")}</span>
                 {commands.pit.compounds.map((compound) => (
                   <button type="button" key={compound} className="lv-box__tyre" onClick={() => callStop(compound)} aria-label={cardWord("pit.boxFor", { tyre: COMPOUND[compound]() })} title={cardWord("pit.boxFor", { tyre: COMPOUND[compound]() })}>
                     <Tyre compound={compound} size={20} />
@@ -726,15 +737,15 @@ export default function DriverCard({
             ) : null}
             <span className="dc-pit__more">
               <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" aria-haspopup="dialog" aria-expanded={open === "pit"} onClick={() => toggle("pit")}>
-                {cardWord("pit.title")}
+                <IconPitBoard size={14} />{cardWord("pit.title")}
               </button>
               {onPitDialog && (
                 <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" onClick={onPitDialog}>
-                  {t("Opciones de parada", "Pit options")}
+                  <IconWrench size={14} />{t("Opciones de parada", "Pit options")}
                 </button>
               )}
               <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" aria-haspopup="dialog" aria-expanded={open === "more"} onClick={() => toggle("more")}>
-                {cardWord("more")}
+                <IconHeadset size={14} />{cardWord("more")}
               </button>
             </span>
             {car.issue ? <em className="lv-box__issue">{t("Problema", "Issue")} +{car.issue.toFixed(1)} s</em> : null}

@@ -96,7 +96,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   cancelPit, commandsFor, delayStop, energyEra, requestPit, rulesOf, runToFinish, setBoost, setErs, setMix, setMode, setTeamOrder, skipStop,
-  stepLap, tyreLifeUsed,
+  stepLap,
 } from "../engine/race";
 import * as RACE from "../engine/race";
 import { COMMANDS as STEP_COMMANDS } from "../engine/worker/raceSession";
@@ -117,7 +117,8 @@ import { PACING } from "../three/cutPacing";
 import { countdownReplacesBanners, createSectorClock, hasSectorTimes, incidentOf, lapCountdownOf, lapSectorsOf, lastLapOf, raceInLap, raceOutLap, sectorClockBest, sectorClockSectors, stepSectorClock, stopsOf, towerModeName, towerModesFor, yellowFlag } from "./tower";
 import { HUD, LIVE_VIEW, cameraModeOf, cameraName, cameraOnFocus, cameraRingOf, cameraSegmentOf, createFastForward, cycle, defaultCameraOf, defaultSpeedOf, defaultViewOf, engineChunk, fastForwardStep, isMirrorKey, mirrorCameraOf, pickViewDuringFastForward, radioForAudio, raceTriggers, reasonText, segmentName, speedsOf, stepCar, viewName, viewsOf } from "./playback";
 import useAutoSpeed from "./useAutoSpeed";
-import { IconFastForward, IconFlag } from "./icons";
+import { IconFastForward, IconFlag, IconHeadset, IconBattle, IconLock, IconShuffle } from "./icons";
+import { createTowerTiming, lifePercent, observeTyres, tyresAt } from "./raceReadouts";
 import { IconLap, IconNextEvent } from "./icons";
 import "./styles/weekend.css";
 import { STATUS, commentary, duelEvent, lapTime, t } from "./texts";
@@ -148,7 +149,10 @@ import { radioLine, worded } from "./radioLines";
 import { installHudPreview, previewCar, previewCountdown, previewEvents, previewFrame } from "./hudPreview";
 import { BROADCAST, battleTrendOf, broadcastViewOf, lapClockOf, radioNowOf, rpmScaleOf, showsIn, telemetryFrameOf } from "./broadcastModel";
 // HUD-R2: the pit-board skin of the zoned HUD, last so it dresses what the blocks' own sheets lay out.
+import { onboardHidden, useOnboardHud } from "./onboardHud";
 import "./styles/hudR2.css";
+import "./styles/liveInstruments.css";
+import "./styles/raceControls.css";
 
 // three.js is only fetched when a race is watched in 3D, so the rest of OverCut stays light.
 import CircuitLoading, { CircuitScene, useCircuitView } from "./CircuitLoading";
@@ -231,11 +235,16 @@ const quickSource = (state) => {
   const circuit = circuitFor(state.race, state.year);
   const lapRef = state.race.baseLap;
   const times = new Map();
+  const advanceLap = () => {
+    stepLap(state);
+    observeTyres(state.cars, false);
+  };
+  observeTyres(state.cars, false);
   const ensure = (tau) => {
-    if (state.lap === 0) stepLap(state);
+    if (state.lap === 0) advanceLap();
     let guard = 0;
     while (!state.finished && tau >= computedUntil(state) && guard < 60) {
-      stepLap(state);
+      advanceLap();
       guard += 1;
     }
   };
@@ -283,7 +292,7 @@ const quickSource = (state) => {
           return;
         }
         if (state.finished) break;
-        stepLap(state);
+        advanceLap();
       }
       source.jump(raceEndTime(state) + 0.01);
     },
@@ -421,6 +430,7 @@ function LiveStepRace({ args, onFinished, title }) {
       listener: (reply) => {
         if (reply.type === "created") {
           mirror = mirrorOf(reply);
+          observeTyres(mirror.cars, true);
           current = stepSource(client, mirror);
           setSource(current);
           return;
@@ -433,6 +443,7 @@ function LiveStepRace({ args, onFinished, title }) {
         const view = reply.type === "tick" ? reply : reply.view;
         if (view) {
           applyTick(mirror, view);
+          observeTyres(mirror.cars, true);
           // applyTick keeps the initial observation and every later radar scan in the mirror.
           // HUD-C3 (F1M24-CHINA §1.5 «Spray»): each car's spray when the worker sends it (absent today: the sound
           // and the 3D view then read the water on the line, as before).
@@ -629,6 +640,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   // speed repaint from the loop below, without a React render per frame (RNF-02).
   const broadcastPump = useRef(null);
   const telemetryBus = useTelemetryBus();
+  const onboardHud = useOnboardHud();
   playRef.current = { playing: playing && !auto.held, auto, playingRaw: playing, loading: sceneView.loading };
   const repaint = () => setFrame((value) => (value + 1) % 1e9);
 
@@ -1087,20 +1099,24 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const ownSectorBest = (car) => (liveSectors ? sectorClockBest(sectorClocks.current.get(car.id)) : ownBestSectors(car));
   const sectorsOf = (car) => (liveSectors ? sectorClockSectors(sectorClocks.current.get(car.id)) : lapSectorsOf(car, tau.current));
   const raceBestSectors = towerMode === "sectors" ? current.cars.map(ownSectorBest).reduce((best, own) => best.map((value, index) => Math.min(value, own[index])), [Infinity, Infinity, Infinity]) : null;
+  const towerTiming = useMemo(() => createTowerTiming(source.lapRef), [source]);
+  const relatives = towerTiming(rows, tau.current);
   const towerRows = rows.map((row, index) => {
+    const relative = relatives[index];
     const { pose } = row;
     // INC-6: the car at the clock of the pictures (the trail's §3.1 motion, smoke, limp and `dm`), then the dev preview over it.
     const car = previewCar(carAtPose(row.car, pose));
+    const tyre = tyresAt(car, pose, towerRules);
     const out = row.out;
     let value;
     if (out) value = STATUS[car.retireReason] ? STATUS[car.retireReason]() : t("Ab", "Out");
     else if (pose.inPit) value = t("En boxes", "In pit");
-    else if (towerMode === "tyres") value = <Tyre compound={car.compound} age={car.tyreAge} size={18} />;
+    else if (towerMode === "tyres") value = <Tyre compound={tyre.compound} age={Math.floor(tyre.age)} size={18} />;
     else if (towerMode === "tyresPct") {
-      const life = Math.round(Math.max(0, 1 - tyreLifeUsed(car, towerRules)) * 100);
+      const life = lifePercent(tyre.life);
       value = (
         <span className="lv-row__tyre">
-          <Tyre compound={car.compound} size={16} /> {life}%
+          <Tyre compound={tyre.compound} size={16} /> {life}%
         </span>
       );
     } else if (towerMode === "lastLap") {
@@ -1112,14 +1128,14 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     } else if (towerMode === "stops") {
       const stops = stopsOf(car, tau.current);
       value = stops === 1 ? t("1 parada", "1 stop") : t(`${stops} paradas`, `${stops} stops`);
-    } else if (index === 0) value = pose.finished ? t("Meta", "Finish") : towerMode === "gap" ? t("Líder", "Leader") : row.completed > 0 ? `${t("V", "L")}${row.completed + 1}` : t("Líder", "Leader");
+    } else if (index === 0) value = pose.finished ? t("Meta", "Finish") : t("Líder", "Leader");
     else if (row.lapsDown > 0) value = `+${row.lapsDown} ${t("V", "L")}`;
     else {
-      const gap = towerMode === "gap" ? row.gap : row.interval;
+      const gap = towerMode === "gap" ? relative.gap : relative.interval;
       value = gap !== undefined ? `+${Math.max(0, gap).toFixed(3)}` : "";
     }
     // HUD-R2 (DESIGN.md §5.5): the interval ruler (only where the tower shows a gap), the tyre on every running row.
-    const gapSec = !out && !pose.inPit && index > 0 && !(row.lapsDown > 0) && (towerMode === "interval" || towerMode === "gap") ? (towerMode === "gap" ? row.gap : row.interval) : undefined;
+    const gapSec = !out && !pose.inPit && index > 0 && !(row.lapsDown > 0) && (towerMode === "interval" || towerMode === "gap") ? (towerMode === "gap" ? relative.gap : relative.interval) : undefined;
     return {
       id: car.id,
       position: index + 1,
@@ -1127,7 +1143,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       color: car.color,
       value,
       gapSec: Number.isFinite(gapSec) ? Math.max(0, gapSec) : null,
-      tyre: towerMode === "tyres" || towerMode === "tyresPct" || out ? null : { compound: car.compound, age: car.tyreAge },
+      tyre: towerMode === "tyres" || towerMode === "tyresPct" || out ? null : { compound: tyre.compound, age: Math.floor(tyre.age) },
       flags: {
         // HUD-R2: DRS open on this car, only in the eras that have it (SRS §6: 2011-2025).
         drs: Boolean(commands.drs) && !out && !pose.inPit && (pose.wingOpen ?? 0) > 0.5,
@@ -1269,7 +1285,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const tvOnboard = cameraMode === "tv" && in3D && director.current?.shotKind === "insert" && director.current?.camType === "onboard";
   const airView = tvOnboard ? "onboard" : broadcastViewOf(cameraMode, view === "camera" ? cameraSegmentOf(shownCamera) : null);
   const airRow = rowOf[tvSubjectId] && !rowOf[tvSubjectId].out && !rowOf[tvSubjectId].pose.gone ? rowOf[tvSubjectId] : null;
-  const onAir = hudLive && !replay && !leaderFinished && airRow;
+  const hideInstruments = onboardHidden(airView, onboardHud.enabled);
+  const onAir = hudLive && !hideInstruments && !replay && !leaderFinished && airRow;
   const showBand = Boolean(onAir && source.steps && in3D && showsIn("telemetry", airView));
   const showPlate = Boolean(onAir && showsIn("plate", airView));
   const showSpeed = Boolean(showPlate && source.steps && showsIn("speed", airView));
@@ -1289,10 +1306,14 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     ? radioNowOf(teamRadio.filter((message) => userCars.some((car) => car.id === message.carId) || !message.carId), source.radioTime, tau.current, BROADCAST.radio.showSec)
     : null;
 
-  // ---- HUD-R2: the battle graphic (hud.json broadcast.battle) - the first fight on track, its gap and the gap's trend.
-  const battleOn = Boolean(BROADCAST.battle?.enabled && hudLive && !replay && !leaderFinished && battles[0] && cameraMode !== "map");
-  const battleKey = battleOn ? `${battles[0].attacker.car.id}|${battles[0].defender.car.id}` : null;
-  const battleTrend = battleOn ? battleTrendOf(battleMemo.current, battleKey, tau.current, battles[0].gap) : null;
+  // Match an onboard fight to its actual driver. On other cameras keep
+  // the director's headline battle.
+  const battle = airView === "onboard"
+    ? battles.find(({ attacker, defender }) => attacker.car.id === tvSubjectId || defender.car.id === tvSubjectId)
+    : battles[0];
+  const battleOn = Boolean(BROADCAST.battle?.enabled && hudLive && !hideInstruments && !replay && !leaderFinished && battle && cameraMode !== "map");
+  const battleKey = battleOn ? `${battle.attacker.car.id}|${battle.defender.car.id}` : null;
+  const battleTrend = battleOn ? battleTrendOf(battleMemo.current, battleKey, tau.current, battle.gap) : null;
 
   // ---- VIEW-01: the HUD by zones over the picture (hudLayout.js, hud.json layout)
   const userIds = userCars.map((car) => car.id);
@@ -1319,6 +1340,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const eraNotes = [commands.drs && "DRS", commands.activeAero && t("Aero activa", "Active aero"), energy === "kers" ? "KERS" : energy ? "ERS" : null, refuel && t("Repostaje", "Refuelling")].filter(Boolean);
   const orderOptions = commands.teamOrders;
   const ORDER_LABEL = { free: t("Libres", "Race"), hold: t("Mantener", "Hold"), swap: t("Intercambiar", "Swap") };
+  const orderIcons = { free: IconBattle, hold: IconLock, swap: IconShuffle };
 
   return (
     <ImmersiveHost active={shell.immersive} portal={shell.canZone}>
@@ -1328,6 +1350,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       className={`lv lv--race${in3D ? " is-3d" : ""}${replay ? " is-replay" : ""}${zoned ? " is-zoned" : ""}${shell.immersive ? " is-immersive" : ""}`}
       style={{ ...zoneStyleOf(zones), "--hud-fade": String(Math.round(hudFade * 1000) / 1000) }}
       data-engine={source.kind}
+      data-onboard={showBand ? "instruments" : hideInstruments ? "clean" : undefined}
       data-start={startNow.phase}
       data-hud-fade={Math.round(hudFade * 1000) / 1000}
       data-hud-hidden={hudFade <= 0 ? "" : undefined}
@@ -1431,10 +1454,10 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
         {battleOn && (
           <div className="lv-chip lv-chip--battle" key={battleKey}>
             <BattleGraphic
-              position={battles[0].position}
-              attacker={{ position: battles[0].position + 1, code: code(battles[0].attacker.car.name), color: battles[0].attacker.car.color }}
-              defender={{ position: battles[0].position, code: code(battles[0].defender.car.name), color: battles[0].defender.car.color }}
-              gap={battles[0].gap}
+              position={battle.position}
+              attacker={{ position: battle.position + 1, code: code(battle.attacker.car.name), color: battle.attacker.car.color }}
+              defender={{ position: battle.position, code: code(battle.defender.car.name), color: battle.defender.car.color }}
+              gap={battle.gap}
               trend={battleTrend}
             />
           </div>
@@ -1497,8 +1520,11 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
               <div className="lv-cards__mid" data-zone="mid">
                 {!current.finished && !commands.teamOrdersBanned && (
                   <div className="lv-orders__team">
-                    <span>{t("Órdenes de equipo", "Team orders")}</span>
-                    <Segmented label={t("Órdenes de equipo", "Team orders")} value={current.teamOrders[userTeam] || "free"} onChange={(value) => command("setTeamOrder", userTeam, value)} options={orderOptions.map((value) => ({ value, label: ORDER_LABEL[value] }))} />
+                    <span><IconHeadset size={14} />{t("Órdenes de equipo", "Team orders")}</span>
+                    <Segmented label={t("Órdenes de equipo", "Team orders")} value={current.teamOrders[userTeam] || "free"} onChange={(value) => command("setTeamOrder", userTeam, value)} options={orderOptions.map((value) => {
+                      const Icon = orderIcons[value];
+                      return { value, label: <>{Icon && <Icon size={15} />}{ORDER_LABEL[value]}</> };
+                    })} />
                   </div>
                 )}
               </div>
@@ -1542,7 +1568,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
           circuit={circuit}
           share={pitRow ? (((pitRow.pose.progress ?? 0) % 1) + 1) % 1 : null}
           position={pitRow && !pitRow.out ? pitRow.position : null}
-          tyreLife={Math.max(0, 1 - tyreLifeUsed(pitCar, towerRules))}
+          tyreLife={tyresAt(pitCar, pitRow?.pose, towerRules).life}
           pitThisLap={(((pitRow?.pose?.progress ?? 0) % 1) + 1) % 1 < circuit.pit.entry}
           defaultFuel={pitFuelDefault(current, pitCar)}
           maxFuel={Math.max(1, current.laps - current.lap + 1)}
@@ -1585,6 +1611,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
         car={{ label: code(focusName), onStep: (step) => setFocusId((id) => stepCar(towerOrder, id, step)) }}
         cameraLabel={cameraLabel}
         onCamera={onCamera}
+        onboardHud={in3D && airView === "onboard" ? onboardHud : null}
         fastForwardMap={has3D && LIVE_VIEW.fastForward.userToggle ? { enabled: ffMap, onToggle: setFfMap, atSpeed: LIVE_VIEW.fastForward.mapAtSpeed } : null}
       >
         <button type="button" className="mn-btn mn-btn--sm" onClick={skip(source.next)} aria-label={t("Siguiente evento", "Next event")} title={t("Saltar al siguiente evento", "Skip to the next event")} disabled={over}>

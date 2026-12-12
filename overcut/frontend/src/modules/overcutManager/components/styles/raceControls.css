@@ -1,0 +1,266 @@
+/* RF-CMD-01/03, RF-3D-04, RNF-09. Size to the space left by the other HUD zones. */
+.lv .lv-card.dc { container: driver / inline-size; }
+.lv .lv-cards > .lv-card.dc > .dc-head {
+  align-items: stretch;
+  flex: none;
+  gap: 5px;
+}
+.lv.is-zoned > .lv-cards > .lv-card.dc:not(.is-collapsed) > .dc-head {
+  padding: 6px 12px 0 16px;
+}
+.lv .lv-card.dc .dc-ident {
+  order: -1;
+  gap: 6px;
+  min-width: 0;
+}
+.lv.is-zoned .lv-card.dc .dc-ident {
+  grid-template-columns: 34px auto minmax(0, 1fr) auto auto;
+  padding-right: 36px;
+}
+.lv.is-zoned .lv-card.dc .dc-ident .lv-card__pos { width: 34px; height: 32px; }
+.lv .lv-card.dc .dc-ident .lv-card__name {
+  line-height: 1.1;
+  font-size: clamp(14px, 4cqi, 17px);
+  font-stretch: 105%;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.lv .lv-card.dc .dc-ident .lv-card__lap,
+.lv .dc-radio > b,
+.lv .dc-pit > span:first-child,
+.lv .dc-gap > small:first-child,
+.lv .lv-orders__team > span,
+.lv .bc-lower__speed small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.lv .lv-card.dc .dc-ident .lv-card__lap { font-size: 12px; white-space: nowrap; }
+.lv.is-zoned .lv-card.dc .dc-title {
+  flex-wrap: wrap;
+  white-space: normal;
+  overflow: visible;
+  gap: 3px 6px;
+}
+.lv .lv-card.dc .dc-title .dc-chip {
+  flex-wrap: wrap;
+  max-width: 100%;
+  white-space: normal;
+  padding: 1px 4px;
+  line-height: 1.25;
+}
+.lv .lv-card.dc .dc-chip :is(small, span) { font-family: var(--mn-font); font-size: 11px; }
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-collapsed .dc-head .dc-ident {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  padding-right: 0;
+  gap: 5px;
+}
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-collapsed .dc-ident .lv-card__name {
+  flex: 1;
+  white-space: normal;
+  overflow: visible;
+  font-size: 14px;
+}
+.lv.is-zoned > .lv-cards > .lv-card.dc.is-collapsed .dc-head .dc-title { flex: 0 1 auto; }
+.lv.is-zoned .lv-card.dc.is-collapsed .dc-chip { display: none; }
+
+/* Each metric gets the full width of its instrument. The scale represents the selected
+   command, the tyre arc and battery represent the measured remaining resource. */
+.lv .lv-card.dc .dc-col {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "name" "key" "order" "health";
+  grid-template-rows: auto minmax(36px, auto) auto 1fr;
+  gap: 4px;
+  padding: 6px;
+}
+.lv .lv-card.dc .dc-col__name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mn-text-2);
+  font-weight: 600;
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.12;
+}
+.lv .dc-col__name svg, .lv .dc-radio > b svg, .lv .dc-pit > span:first-child svg,
+.lv .lv-orders__team > span svg, .lv .bc-lower__speed small svg {
+  color: var(--mn-accent);
+  flex: none;
+}
+.lv .dc-col__key { overflow: visible; gap: 2px 4px; }
+.lv .dc-tyregauge { margin-right: 5px; }
+.lv .dc-tyregauge__age { bottom: 0; }
+.lv .lv-card.dc .dc-col__key small { color: var(--mn-text-2); }
+.lv .lv-card.dc .dc-col__key b:not(.dc-tyregauge__letter) {
+  font-size: clamp(14px, 4cqi, 18px);
+  font-stretch: 100%;
+  line-height: 1.1;
+  white-space: normal;
+}
+.lv .dc-col__order, .lv .dc-scale { width: 100%; min-width: 0; }
+.lv .dc-scale { align-items: stretch; gap: 4px; vertical-align: top; }
+.lv .dc-scale__steps i { flex: 1; height: 3px; }
+.lv .dc-scale__word { font-size: 12px; font-weight: 600; color: var(--mn-text); }
+.lv .dc-scale__word, .lv .dc-col__key small, .lv .dc-col__health small,
+.lv .lv-card.dc .dc-pit .mn-btn {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.18;
+}
+.lv .dc-col__health {
+  align-content: start;
+  border-top: 1px solid var(--mn-hairline);
+  padding-top: 4px;
+}
+.lv .dc-col__health small, .lv .dc-col__key small:not(.dc-tyregauge__age) {
+  font-family: var(--mn-font);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+.lv .dc-col__health .lv-tyretemp { flex-wrap: wrap; min-width: 0; gap: 2px 5px; }
+.lv .dc-col__health [data-dir="recovering"] { color: var(--mn-pos); }
+.lv .dc-col__health [data-dir="deploying"] { color: var(--mn-accent); }
+.lv .lv-card.dc .dc-gap { flex-wrap: wrap; align-items: center; padding: 3px 6px; gap: 2px 5px; }
+.lv .dc-gap small { font-size: 11px; }
+.lv .dc-gap__value { white-space: nowrap; }
+.lv .dc-pit__more .mn-btn { flex: 1 1 auto; justify-content: center; gap: 4px; padding: 4px; }
+.lv .dc-pit__more .mn-btn svg { flex: none; }
+.lv .dc-radio { flex-wrap: wrap; overflow-wrap: anywhere; }
+.lv .dc-radio > span { min-width: 0; }
+@container driver (max-width: 360px) {
+  .lv.is-zoned .lv-card.dc.is-collapsed .dc-title > *,
+  .lv.is-zoned .lv-card.dc.is-collapsed .lv-card__lap { display: none; }
+  .lv .lv-card.dc .dc-col { padding: 5px 4px; }
+  .lv .lv-card.dc .dc-col__name { font-size: 11px; gap: 2px; }
+  .lv .dc-col__key .mn-energy-gauge--mini { flex-basis: 27px; width: 27px; }
+  .lv .lv-card.dc .dc-ident .lv-card__lap { font-size: 11px; gap: 2px; }
+  .lv .lv-card.dc .dc-gap { padding: 3px; }
+}
+@media (max-height: 800px) {
+  .lv.is-zoned > .lv-cards > .lv-card.dc:not(.is-collapsed),
+  .lv.is-zoned .lv-card.dc .dc-body { gap: 3px; }
+  .lv.is-zoned .lv-card.dc .dc-col { gap: 2px; padding-block: 4px; }
+  .lv.is-zoned .lv-card.dc .dc-scale { gap: 2px; }
+  .lv.is-zoned .lv-card.dc .dc-col__health { padding-top: 2px; }
+  .lv.is-zoned .lv-card.dc .lv-box.dc-pit { gap: 3px; padding: 0; }
+  .lv.is-zoned .lv-card.dc .dc-gap { padding-block: 1px; min-height: 22px; }
+  .lv.is-zoned .lv-card.dc .dc-col__key small { font-size: 11px; }
+  .lv.is-zoned .lv-card.dc .dc-head { gap: 3px; }
+  .lv.is-zoned .lv-card.dc .dc-pit__more .mn-btn { min-height: 24px; padding-block: 2px; }
+  .lv.is-zoned .lv-card.dc .lv-box__tyre { padding: 0; }
+}
+@container driver (max-width: 315px) {
+  .lv.is-zoned .lv-card.dc .dc-ident { gap: 4px; }
+  .lv .lv-card.dc:not(.is-collapsed) .dc-ident .lv-card__lap { grid-column: 3 / -1; }
+  .lv .lv-card.dc .dc-pit__more .mn-btn { flex: 1; min-width: 0; padding: 4px 2px; font-size: 11px; }
+  .lv.is-zoned .lv-card.dc .lv-box.dc-pit { column-gap: 2px; }
+  .lv.is-zoned .lv-card.dc .lv-box__tyre { width: 27px; height: 28px; padding: 0; }
+  .lv .dc-pit > span:first-child { font-size: 11px; }
+  .lv .dc-pit__more .mn-btn svg { display: none; }
+  .lv .lv-card.dc .dc-cols {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .lv .lv-card.dc .dc-col { padding-inline: 3px; }
+  .lv .lv-card.dc .dc-col__name { flex-direction: column; align-items: start; gap: 1px; }
+  .lv .lv-card.dc .dc-col__key { gap: 3px; }
+  .lv .lv-card.dc .dc-col__key b:not(.dc-tyregauge__letter) { font-size: 13px; }
+  .lv .lv-card.dc .dc-col__health small { line-height: 1.2; }
+  .lv .dc-col__health .lv-tyretemp { flex-direction: column; align-items: start; }
+  .lv .lv-card.dc .dc-scale__word { font-size: 11px; }
+  .lv .dc-tyregauge, .lv .dc-tyregauge svg { width: 30px; height: 30px; }
+  .lv .dc-tyregauge__age { bottom: -3px; }
+}
+@container driver (max-width: 235px) {
+  .lv .lv-card.dc .dc-cols { display: flex; flex-direction: column; }
+  .lv .lv-card.dc .dc-col {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "name order" "key health";
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 2px 8px;
+  }
+  .lv .dc-col__health { border: none; padding: 0; }
+}
+
+/* TV plate. The on-board stack has its own layout. */
+.lv--race .bc-zone[data-zone="centre"] { container: plate / inline-size; }
+.lv--race .bc-zone > .bc-lower .bc-lower__pos { flex-basis: 40px; font-size: 24px; }
+.lv--race .bc-zone > .bc-lower .bc-lower__who { padding: 0 9px; }
+.lv--race .bc-zone > .bc-lower .bc-lower__who small { overflow-wrap: anywhere; }
+.lv--race .bc-zone > .bc-lower .bc-lower__who b {
+  font-size: clamp(14px, 3.4cqi, 18px);
+  line-height: 1.06;
+  font-stretch: 105%;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.lv--race .bc-zone > .bc-lower small {
+  font-size: 11px;
+  color: var(--mn-text-2);
+  line-height: 1.12;
+  overflow: visible;
+  white-space: normal;
+}
+.lv--race .bc-zone > .bc-lower .bc-lower__lap {
+  flex: 0 0 112px;
+  min-width: 0;
+  padding: 0 8px;
+  text-align: right;
+}
+.lv--race .bc-zone > .bc-lower .bc-lower__lap b { font-size: 18px; }
+.lv--race .bc-zone > .bc-lower .bc-lower__speed { gap: 10px; padding: 0 17px 0 9px; }
+.lv--race .bc-zone > .bc-lower .bc-lower__speed > span { align-items: center; }
+.lv--race .bc-zone > .bc-lower .bc-lower__speed > span + span b { color: var(--mn-accent); }
+@container plate (max-width: 440px) {
+  .lv--race .bc-zone > .bc-lower {
+    display: grid;
+    grid-template-columns: 32px 4px minmax(0, 1fr) auto;
+    grid-template-rows: 1fr 1fr;
+  }
+  .lv--race .bc-zone > .bc-lower :is(.bc-lower__pos, .bc-lower__rail) { grid-row: span 2; }
+  .lv--race .bc-zone > .bc-lower .bc-lower__who { grid-column: 3 / -1; }
+  .lv--race .bc-zone > .bc-lower .bc-lower__who small { display: none; }
+  .lv--race .bc-zone > .bc-lower .bc-lower__lap { align-items: start; text-align: left; }
+  .lv--race .bc-zone > .bc-lower .bc-lower__lap b { font-size: 14px; }
+  .lv--race .bc-zone > .bc-lower .bc-lower__speed b { font-size: 15px; }
+  .lv--race .bc-zone > .bc-lower .bc-lower__speed { padding-right: 14px; gap: 6px; }
+}
+.lv.is-zoned > .lv-cards > [data-zone="mid"] .lv-orders__team {
+  flex-wrap: nowrap;
+  padding: 5px 10px;
+  gap: 3px;
+  color: var(--mn-text-2);
+}
+.lv.is-zoned > .lv-cards > [data-zone="mid"] .mn-seg { flex-wrap: nowrap; }
+.lv--race.is-zoned:not([data-onboard]) .lv-chip.lv-chip--battle {
+  left: calc(var(--z-centre-x, var(--z-mid-x)) + var(--z-centre-w, var(--z-mid-w)) / 2);
+}
+.lv--race:not([data-onboard]) .bc-battle__for {
+  color: var(--mn-text);
+  background: var(--mn-brand-navy);
+  border-top: 2px solid var(--mn-brand-gold);
+}
+.lv--race:not([data-onboard]) .bc-battle__car { grid-template-columns: 29px 4px auto; }
+.lv--race:not([data-onboard]) .bc-battle__code { font-size: 14px; padding: 0 12px 0 6px; }
+.lv--race:not([data-onboard]) .bc-battle__gap { padding: 0 5px; min-width: 86px; }
+.lv.is-zoned > .lv-cards > [data-zone="mid"] .mn-seg button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+  font-size: 12px;
+  white-space: normal;
+}
+.lv.is-zoned > .lv-cards > [data-zone="mid"] .mn-seg button[aria-checked="true"] {
+  color: var(--mn-accent-ink);
+  background: var(--mn-accent);
+}

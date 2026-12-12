@@ -569,6 +569,13 @@ export const ICONS_INCIDENT = {
 /* Same family: grid 24, stroke 1.6, round caps; the car seen from above, nose up. */
 
 /** DRS: the rear wing seen from the side with its upper flap lifted open. */
+export const IconFuel = make("Fuel", (
+  <>
+    <path d="M3 21h13M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16M5 10h9M14 13h1.5a2 2 0 0 1 2 2v2a1.75 1.75 0 0 0 3.5 0V8l-4-4" />
+    <path d="M19 6v3h2" />
+  </>
+));
+
 export const IconDrs = make("Drs", (
   <>
     <path d="M4 17.5h16" />

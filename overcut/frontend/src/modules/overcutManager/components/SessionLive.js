@@ -52,7 +52,7 @@ import { sessionCarAt } from "./sessionClock";
 import { FoldToggle, ImmersiveHost, ImmersiveToggle, useHudShell } from "./HudZones";
 import { LAYOUT, cardOpenOf, hudZonesOf, towerRowsShown, zoneStyleOf } from "./hudLayout";
 import { QualiBanner, QualiPlate, QualiTower, SectorLights, TyreSets } from "./QualiHud";
-import { QUALI, flyingLapOf, lapLightsOf, qualiBannerOf, qualiBoardOf, qualiClockOf, qualiClockWords, qualiFoldOf, qualiVariantOf, runStateOf, runStateText, tyreSetsOf, usesQualiHud } from "./qualiModel";
+import { QUALI, flyingLapOf, lapLightsOf, qualiBannerOf, qualiBoardOf, qualiClockOf, qualiClockWords, qualiFoldOf, qualiVariantOf, referenceSectors, runStateOf, runStateText, tyreSetsOf, usesQualiHud, visibleSectorBests } from "./qualiModel";
 import { timeShareAtDistance } from "../engine/trackGeometry";
 import { LowerThird } from "./BroadcastHud";
 import { BROADCAST, broadcastViewOf, lapClockOf, showsIn } from "./broadcastModel";
@@ -70,7 +70,9 @@ import { useRaceAudio } from "../three/audio";
 import SoundControl from "../three/audio/SoundControl";
 import "./styles/weekend.css";
 // HUD-R2: the pit-board skin of the zoned HUD, last so it dresses what the blocks' own sheets lay out.
+import { onboardHidden, useOnboardHud } from "./onboardHud";
 import "./styles/hudR2.css";
+import "./styles/liveInstruments.css";
 
 import CircuitLoading, { CircuitScene, useCircuitView } from "./CircuitLoading";
 
@@ -213,6 +215,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   const cameraList = useMemo(() => cameraRingOf({ has3D, year }), [has3D, year]);
   const [viewPick, setViewPick] = useState(() => defaultViewOf(kind, has3D));
   const [cameraPick, setCameraPick] = useState(() => defaultCameraOf(cameraList, has3D));
+  const onboardHud = useOnboardHud();
   // VIEW-17 (HUD-C2): the optional map in fast forward, the player's view and camera given back when the speed drops.
   const [ffMap, setFfMap] = useState(Boolean(LIVE_VIEW.fastForward.enabled));
   const fastForward = useRef(createFastForward());
@@ -427,7 +430,8 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   const out = engine.cars.filter((car) => car.eliminated);
   const pole = statuses[ordered[0]?.id]?.best ?? null;
   const cut = segment.drop ? ordered.length - segment.drop : Infinity;
-  const bestSectors = sessionBestSectors(engine, now);
+  const completedSectors = sessionBestSectors(engine, now);
+  const bestSectors = usesQualiHud(kind) ? visibleSectorBests(completedSectors, alive.map((car) => statuses[car.id])) : completedSectors;
   const positionOf = Object.fromEntries(ordered.map((car, index) => [car.id, index + 1]));
 
   const towerValue = (car, st, index) => {
@@ -593,7 +597,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   const airView = broadcastViewOf(cameraMode, view === "camera" ? cameraSegmentOf(shownCamera) : null);
   const airCar = engine.cars.find((car) => car.id === focusId) || null;
   const airStatus = airCar ? statuses[airCar.id] : null;
-  const showPlate = Boolean(airCar && !airCar.eliminated && airStatus && runPhaseOf(airStatus) !== "GARAGE" && showsIn("plate", airView));
+  const showPlate = Boolean(!onboardHidden(airView, onboardHud.enabled) && airCar && !airCar.eliminated && airStatus && runPhaseOf(airStatus) !== "GARAGE" && showsIn("plate", airView));
   const poleCar = ordered[0] && statuses[ordered[0].id]?.best !== null ? ordered[0] : null;
   const airReference = poleCar ? { label: "P1", code: code(poleCar.name), time: statuses[poleCar.id].best } : null;
 
@@ -630,6 +634,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
   }
   const qualiBanner = qualiHud ? bannerHeld.current.shown : null;
   // The plate of the car you follow: its flying lap against its best and the pole, or the lap it has just finished.
+  const leaderSectors = qualiHud ? referenceSectors(poleCar, pole, now) : null;
   const airRaw = qualiHud && airCar && showPlate ? sessionCarAt(engine, viewCars.find((car) => car.id === airCar.id) || airCar, now, circuit) : null;
   const airLap =
     qualiHud && airCar && showPlate
@@ -640,7 +645,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
           share: airRaw && Number.isFinite(airRaw.progress) ? airRaw.progress - (airRaw.laps || 0) : null,
           circuit,
           timeShareAt: (share) => timeShareAtDistance(circuit, share),
-          pole: poleCar ? { id: poleCar.id, best: statuses[poleCar.id].best, sectors: poleCar.bestSectors } : null,
+          pole: poleCar ? { id: poleCar.id, best: statuses[poleCar.id].best, sectors: leaderSectors } : null,
           bests: alive.map((car) => ({ id: car.id, best: statuses[car.id].best })),
           sessionBest: bestSectors,
         })
@@ -666,7 +671,8 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
     // Q-HUD: the folded board keeps the cut window, plus a row each for the cut line and the knocked-out divider.
     towerRows: board ? (towerOpen ? board.rows.length : foldKeep.size) + (board.keep !== null ? 1 : 0) + (board.live < board.rows.length ? 1 : 0) : towerRowsShown({ rows, open: towerOpen }),
     towerFlag: board ? Boolean(yellow) : true,
-    towerModes: board ? false : towerModes.length > 1,
+    towerModes: Boolean(board) || towerModes.length > 1,
+    quali: qualiHud,
     feedOpen,
     map: cameraMode !== "map",
     centre: showPlate ? "plate" : null,
@@ -782,10 +788,11 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
       {qualiHud && zones.rects?.centre && showPlate && (
         <div className="bc-zone" data-zone="centre">
           <QualiPlate
-            key={`${airCar.id}-${airResult ? "result" : airLap ? "lap" : "state"}`}
+            key={`${airCar.id}-${airLap ? "lap" : airResult ? "result" : "state"}`}
             who={{ position: positionOf[airCar.id] ?? "–", code: who[airCar.id]?.code, name: who[airCar.id]?.name, team: byId[airCar.id]?.teamName, color: airCar.color || byId[airCar.id]?.color }}
-            lap={airResult ? null : airLap}
-            result={airResult}
+            lap={airLap}
+            cutTime={board.cutTime}
+            result={airLap ? null : airResult}
             state={runStateOf(airStatus)}
             best={airStatus.best}
             gapSec={pole !== null && airStatus.best !== null ? Math.round((airStatus.best - pole) * 1000) / 1000 : null}
@@ -811,6 +818,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
           board={board}
           who={who}
           lights={qualiLights}
+          monitor={{ statuses, now, leaderSectors, onFlyingLap }}
           clock={qualiClock}
           words={qualiWords}
           segmentName={kind === "practice" ? "FP" : segmentName}
@@ -883,6 +891,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
         disabled={over}
         views={{ value: view, onChange: setView, options: viewsOf().map((value) => ({ value, label: viewName(value) })) }}
         car={{ label: code(byId[focusId]?.name || ""), onStep: (step) => setFocusId((id) => stepCar(towerOrder, id, step)) }}
+        onboardHud={in3D && airView === "onboard" ? onboardHud : null}
         cameraLabel={view === "tv" ? "TV" : view === "map" ? viewName("map") : `${cameraSegmentName(cameraSegmentOf(shownCamera))} · ${cameraName(shownCamera)}`}
         onCamera={(step) => (view !== "camera" ? setView("camera") : setCameraPick((value) => cycle(cameraList, value, step)))}
         fastForwardMap={has3D && LIVE_VIEW.fastForward.userToggle ? { enabled: ffMap, onToggle: setFfMap, atSpeed: LIVE_VIEW.fastForward.mapAtSpeed } : null}

@@ -39,6 +39,7 @@
       "kinds": ["yellow", "sc", "vsc", "red", "chequered"],
       "sectorLabel": true
     },
+    "relativeRefreshSec": 10,
     "ruler": {
       "$comment": "HUD-R2 (DESIGN.md §5.5; RF-WKD-07, RNF-09): la regla de cada fila de la torre, una línea bajo el hueco cuya longitud es el hueco que enseña la torre (intervalo o al líder) entre 0 y fullSec segundos; por debajo de closeSec la regla y el hueco van en hueso (al alcance: en las eras con DRS, la ventana del segundo). Siempre con la cifra al lado (RNF-09). Decisión de presentación de OverCut.",
       "status": "behaviour",
@@ -521,7 +522,7 @@
     "tower": { "widthPx": 296, "headPx": 72, "rowPx": 26, "foldTop": 3, "foldAbove": 2 },
     "clock": { "tensionSec": 120, "tensionIn": ["knockout", "shootout", "final"] },
     "sectors": { "holdSec": 8 },
-    "plate": { "widthPx": 720, "heightPx": 88, "resultHoldSec": 8 },
+    "plate": { "widthPx": 720, "heightPx": 124, "resultHoldSec": 8 },
     "banners": {
       "enabled": true,
       "kinds": ["knockedOut", "pole", "fastest", "deleted", "improve"],

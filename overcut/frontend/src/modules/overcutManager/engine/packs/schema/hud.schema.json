@@ -159,6 +159,7 @@
             "sectorLabel": { "type": "boolean" }
           }
         },
+        "relativeRefreshSec": { "type": "number", "exclusiveMinimum": 0 },
         "ruler": {
           "type": "object",
           "additionalProperties": false,

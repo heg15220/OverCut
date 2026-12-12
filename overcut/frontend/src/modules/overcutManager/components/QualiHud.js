@@ -14,11 +14,11 @@
  * Data from components/qualiModel.js (pure, tested); thresholds in data/balance/hud.json quali (RNF-07).
  */
 
-import React from "react";
+import React, { useState } from "react";
 import { Tyre, readableOn } from "./atoms";
 import { useSlidingRows } from "./Broadcast";
 import { IconAlert, IconArrowUp, IconExit, IconFlag } from "./icons";
-import { deltaText, hasCut, runStateText } from "./qualiModel";
+import { deltaText, hasCut, runStateText, timedAttemptsOf } from "./qualiModel";
 import { COMPOUND, lapTime, t } from "./texts";
 import "./styles/qualiHud.css";
 
@@ -40,6 +40,38 @@ export const SectorLights = ({ cells, times = false, label = null }) => (
   </span>
 );
 
+const AttemptMonitor = ({ attempts, who, onPick, focusId, board }) => (
+  <div className="qh-monitor">
+    <div className="qh-monitor__head">
+      <span>{t("Parciales", "Splits")}</span>
+      <span>{board.cutTime !== null ? t("Corte", "Cut") : "P1"} <b>{lapTime(board.cutTime ?? board.rows[0]?.best)}</b></span>
+    </div>
+    <ol aria-label={t("Intentos cronometrados", "Timed attempts")}>
+      {attempts.map((row) => {
+        const driver = who[row.id];
+        const sector = row.flying ? `S${row.passed + 1}` : t("Meta", "Line");
+        return (
+          <li key={row.id}>
+            <button type="button" className="qh-attempt" aria-current={row.id === focusId ? "true" : undefined}
+              data-user={row.user ? "" : undefined} data-live={row.flying ? "" : undefined}
+              style={{ "--rail": readableOn(driver?.color || "#808080", "#0e1520") }}
+              onClick={() => onPick?.(row.id)}>
+              <span className="qh-attempt__driver"><small>P{row.position}</small> {driver?.code || row.id}</span>
+              <span className="qh-attempt__phase">{sector}</span>
+              <b>{row.flying ? lapTime(row.time).slice(0, -2) : lapTime(row.time)}</b>
+              <SectorLights cells={row.cells} times />
+              <span className="qh-attempt__delta" data-tone={DELTA_TONE(row.delta)}>
+                <small>Δ P1</small> {deltaText(row.delta)}
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+    {!attempts.length && <p>{t("Sin vueltas lanzadas en pista", "No flying laps on track")}</p>}
+  </div>
+);
+
 /** The value of a row: the lap time for P1 (and for the knocked out), the gap for the rest, a dash without a time. */
 const rowValue = (row) => {
   if (row.best === null) return "—";
@@ -52,9 +84,11 @@ const rowValue = (row) => {
  * (qualiModel.lapLightsOf), `clock` (qualiClockOf) with its `words`, `fold` { open, onToggle, keep: Set } over the
  * picture, `flag` a yellow { kind, label } or null.
  */
-export const QualiTower = ({ board, who = {}, lights = {}, clock, words, segmentName, variant, focusId = null, onPick, fold = null, flag = null, label }) => {
+export const QualiTower = ({ board, who = {}, lights = {}, clock, words, segmentName, variant, focusId = null, onPick, fold = null, monitor = null, flag = null, label }) => {
+  const [following, setFollowing] = useState(false);
+  const attempts = following && monitor ? timedAttemptsOf({ ...monitor, board, lights }) : null;
   const collapsed = Boolean(fold && !fold.open);
-  const listRef = useSlidingRows(board.rows, collapsed);
+  const listRef = useSlidingRows(attempts || board.rows, collapsed);
   const cut = hasCut(variant) && board.keep !== null && board.keep < board.live ? board.keep : null;
   const firstKnocked = board.live < board.rows.length ? board.live : null;
   // Folded, the divider of the knocked-out cars stays only over one of yours.
@@ -84,6 +118,15 @@ export const QualiTower = ({ board, who = {}, lights = {}, clock, words, segment
           {flag.label}
         </p>
       )}
+      {monitor && (
+        <div className="qh-views" role="group" aria-label={t("Vista de tiempos", "Timing view")}>
+          <button type="button" aria-pressed={!following} onClick={() => setFollowing(false)}>{t("Tiempos", "Standings")}</button>
+          <button type="button" aria-pressed={following} onClick={() => setFollowing(true)}>
+            {t("En vuelta", "Flying laps")} <b>{monitor.onFlyingLap}</b>
+          </button>
+        </div>
+      )}
+      {attempts ? <AttemptMonitor attempts={attempts} who={who} focusId={focusId} onPick={onPick} board={board} /> : (
       <ol className="qh-rows" ref={listRef} aria-label={label}>
         {board.rows.map((row, index) => {
           const meta = who[row.id] || {};
@@ -106,6 +149,7 @@ export const QualiTower = ({ board, who = {}, lights = {}, clock, words, segment
                 data-id={row.id}
                 className={`qh-row${far ? " is-far" : ""}`}
                 data-zone={row.zone || undefined}
+                data-leader={row.position === 1 && row.best !== null ? "" : undefined}
                 data-state={row.state}
                 data-user={row.user ? "" : undefined}
                 data-focus={row.id === focusId ? "" : undefined}
@@ -145,9 +189,10 @@ export const QualiTower = ({ board, who = {}, lights = {}, clock, words, segment
           );
         })}
       </ol>
-      {fold && board.rows.length > fold.keep.size && (
+      )}
+      {!attempts && fold && board.rows.length > fold.keep.size && (
         <div className="qh-more">
-          <button type="button" className="mn-link" onClick={() => fold.onToggle(!fold.open)}>
+          <button type="button" className="mn-link" aria-expanded={fold.open} onClick={() => fold.onToggle(!fold.open)}>
             {fold.open ? t("Ver solo el corte y lo mío", "Show the cut and mine only") : t(`Ver los ${board.rows.length}`, `Show all ${board.rows.length}`)}
           </button>
         </div>
@@ -163,7 +208,7 @@ const DELTA_TONE = (value) => (!Number.isFinite(value) ? "" : value <= 0 ? "pos"
  * (qualiModel.flyingLapOf) or null; `result` the lap it has just finished at the line { time, position, improved,
  * pole, deleted, cells } or null; `state` its run state; `best`, `gapSec`; `tyre` { compound, laps }.
  */
-export const QualiPlate = ({ who, lap = null, result = null, state, best = null, gapSec = null, tyre = null }) => {
+export const QualiPlate = ({ who, lap = null, result = null, state, best = null, gapSec = null, tyre = null, cutTime = null }) => {
   if (!who) return null;
   const mode = lap ? "flying" : result ? "result" : "state";
   const tile = mode === "flying" && lap.projected ? lap.projected : mode === "result" && result.position ? result.position : who.position;
@@ -171,7 +216,7 @@ export const QualiPlate = ({ who, lap = null, result = null, state, best = null,
   return (
     <section className="qh-plate" data-testid="quali-plate" data-mode={mode} data-tone={tone || undefined} aria-label={t("Coche en pantalla", "Car on air")} style={{ "--rail": readableOn(who.color || "#808080", "#0e1520") }}>
       <span className="qh-plate__tile" title={mode === "flying" && lap.projected ? t(`Esta vuelta vale P${tile}`, `This lap is worth P${tile}`) : undefined}>
-        <small>{mode === "flying" && lap.projected ? t("Vale", "Worth") : "P"}</small>
+        <small>{mode === "flying" && lap.projected ? t("Est.", "Est.") : "P"}</small>
         <b>{tile ?? "–"}</b>
       </span>
       <i className="qh-plate__rail" aria-hidden="true" />
@@ -183,7 +228,7 @@ export const QualiPlate = ({ who, lap = null, result = null, state, best = null,
         <b data-testid="quali-lap-clock">{mode === "flying" ? lapTime(lap.elapsed).replace(/\d\d$/, "") : mode === "result" ? lapTime(result.time) : best !== null ? lapTime(best) : "—"}</b>
         <small>{mode === "state" ? (best !== null ? (gapSec ? `+${gapSec.toFixed(3)}` : t("Mejor de la sesión", "Session best")) : t("Sin tiempo", "No time")) : mode === "result" && result.gapSec ? `+${result.gapSec.toFixed(3)}` : ""}</small>
       </span>
-      {mode !== "state" && <SectorLights cells={mode === "flying" ? lap.lights?.cells : result.cells} times />}
+      {mode === "result" && <SectorLights cells={result.cells} times />}
       {mode === "flying" && (
         <span className="qh-plate__deltas">
           <span data-tone={DELTA_TONE(lap.own) || undefined}>
@@ -191,10 +236,36 @@ export const QualiPlate = ({ who, lap = null, result = null, state, best = null,
             <b data-testid="quali-delta-own">{lap.own === null ? "—" : deltaText(lap.own)}</b>
           </span>
           <span data-tone={DELTA_TONE(lap.pole) || undefined}>
-            <small>{t("A la pole", "To pole")}</small>
+            <small>{t("A P1", "To P1")}</small>
             <b data-testid="quali-delta-pole">{lap.pole === null ? "—" : deltaText(lap.pole)}</b>
           </span>
         </span>
+      )}
+      {mode === "flying" && (
+        <div className="qh-splits">
+          {[0, 1, 2].map((i) => {
+            const cell = lap.lights?.cells?.[i];
+            const active = lap.active === i;
+            return (
+              <span key={i} data-active={active ? "" : undefined} data-tone={cell?.tone || undefined} title={cell?.text}>
+                <small>S{i + 1}</small>
+                <b>{active ? lap.sectorClock.toFixed(1) : Number.isFinite(cell?.value) ? cell.value.toFixed(3) : "—"}</b>
+                {cell?.text && <span className="lv-sr">{cell.text}</span>}
+              </span>
+            );
+          })}
+          <span className="qh-splits__estimate">
+            <small>{t("Estimación", "Estimate")}</small>
+            <b>{lapTime(lap.projectedTime)}</b>
+          </span>
+          {Number.isFinite(cutTime) && (
+            <span className="qh-splits__cut" data-tone={DELTA_TONE(Number.isFinite(lap.projectedTime) ? lap.projectedTime - cutTime : null)}>
+              <small>{t("Al corte", "To cut")}</small>
+              <b>{Number.isFinite(lap.projectedTime) ? deltaText(lap.projectedTime - cutTime) : "—"}</b>
+            </span>
+          )}
+          {Number.isFinite(lap.progress) && <i aria-hidden="true" style={{ transform: `scaleX(${lap.progress})` }} />}
+        </div>
       )}
       {mode === "state" && tyre && tyre.compound && (
         <span className="qh-plate__tyre" title={`${COMPOUND[tyre.compound]?.() ?? tyre.compound} · ${t(`${tyre.laps ?? 0} vueltas`, `${tyre.laps ?? 0} laps`)}`}>

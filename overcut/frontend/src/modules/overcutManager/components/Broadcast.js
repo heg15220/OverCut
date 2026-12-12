@@ -332,6 +332,7 @@ export const TimingTower = ({ title, subtitle, modes, rows, onPick, label, flag 
           const ruler = f.out || f.pit ? null : rulerShareOf(row.gapSec);
           const classes = [
             "lv-row",
+            board && row.position === 1 && "is-leader",
             f.user && "is-user",
             f.out && "is-out",
             f.pit && "is-pit",
@@ -398,8 +399,10 @@ export const TimingTower = ({ title, subtitle, modes, rows, onPick, label, flag 
       </ol>
       {rows.length > (fold ? fold.rows : 5) && (
         <div className="lv-tower__more">
-          <button type="button" className="mn-link" onClick={() => setCollapsed((value) => !value)}>
-            {collapsed ? t(`Ver los ${rows.length}`, `Show all ${rows.length}`) : t("Ver solo mi zona", "Show my part only")}
+          <button type="button" className="mn-link" aria-expanded={!collapsed} onClick={() => setCollapsed((value) => !value)}>
+            {board
+              ? collapsed ? t(`Tabla completa · ${rows.length}`, `Full standings · ${rows.length}`) : t("Tabla compacta", "Compact standings")
+              : collapsed ? t(`Ver los ${rows.length}`, `Show all ${rows.length}`) : t("Ver solo mi zona", "Show my part only")}
           </button>
         </div>
       )}
@@ -490,11 +493,23 @@ export const StatusStrip = ({ flag, clock, airTemp, rainChance, change, trackTem
  * by position; `autoSpeed` { enabled, onToggle }; `held` - paused by an open dialog.
  * HUD-C2 (VIEW-17): `fastForwardMap` { enabled, onToggle, atSpeed } - the option to go to the map at that speed.
  */
-export const PlaybackBar = ({ playing, onPlay, speeds, speed, onSpeed, speedText = (value) => `×${value}`, cameraLabel, onCamera, children, disabled, views = null, car = null, autoSpeed = null, held = false, fastForwardMap = null }) => (
+export const PlaybackBar = ({ playing, onPlay, speeds, speed, onSpeed, speedText = (value) => `×${value}`, cameraLabel, onCamera, children, disabled, views = null, car = null, autoSpeed = null, held = false, fastForwardMap = null, onboardHud = null }) => (
   <div className="lv-play" data-held={held ? "" : undefined}>
     <button type="button" className="mn-icon-btn lv-play__toggle" onClick={onPlay} aria-label={playing ? t("Pausa", "Pause") : t("Seguir", "Play")} title={held ? t("En pausa mientras el diálogo está abierto", "Paused while the dialog is open") : playing ? t("Pausa", "Pause") : t("Seguir", "Play")} disabled={disabled}>
       {playing && !held ? <IconPause size={18} /> : <IconPlay size={18} />}
     </button>
+    {onboardHud && (
+      <button type="button" className="lv-instruments" aria-pressed={onboardHud.enabled}
+        aria-label={t("HUD onboard", "Onboard HUD")}
+        title={onboardHud.enabled ? t("Ocultar HUD onboard", "Hide onboard HUD") : t("Mostrar HUD onboard", "Show onboard HUD")}
+        onClick={() => onboardHud.onToggle(!onboardHud.enabled)}>
+        <svg width="18" height="16" viewBox="0 0 20 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M2 13a8.3 8.3 0 1 1 16 0M10 11l4-6M6 13h8" />
+          {!onboardHud.enabled && <path d="M2 1l16 14" />}
+        </svg>
+        HUD
+      </button>
+    )}
     <Segmented label={t("Velocidad", "Speed")} value={speed} onChange={onSpeed} options={speeds.map((value) => ({ value, label: speedText(value) }))} />
     {fastForwardMap && (
       <button

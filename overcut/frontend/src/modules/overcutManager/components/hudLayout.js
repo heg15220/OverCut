@@ -110,6 +110,17 @@ export const hudZonesOf = ({ w, h }, state = {}, layout = LAYOUT, broadcast = HU
       const right = Math.min(w - g, radioLeft, ...open.filter((rect) => rect.x + rect.w / 2 >= w / 2).map((rect) => rect.x - g));
       centre.w = Math.max(0, Math.min(cw, right - left));
       centre.x = Math.min(Math.max(centre.x, left), right - centre.w);
+      // RF-WKD-03. With both run cards open there may be barely enough
+      // room between them for a single time. Use the clear row above
+      // the cards, outside the tower, for the complete split comparison.
+      if (state.quali && centre.w < B.cards.maxWidthPx && open.length) {
+        const y = Math.min(...open.map((rect) => rect.y)) - g - centre.h;
+        const x0 = tower.x + tower.w + g;
+        const x1 = sideH && side.y < y + centre.h ? side.x - g : w - g;
+        const width = Math.min(cw, x1 - x0);
+        const above = { x: Math.max(x0, Math.min((w - width) / 2, x1 - width)), y, w: width, h: centre.h };
+        if (width > centre.w && y > play.y + play.h && !hits(above)) centre = above;
+      }
     }
   }
   // HUD-PIT HP-1: the wider onboard band can reach under the radio's column at 1280 px - the radio climbs over it.

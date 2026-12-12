@@ -102,6 +102,19 @@ export const runStateText = (state, short = false) =>
 
 // ------------------------------------------------------------------ sectors
 
+// RF-WKD-03. A purple split can be beaten before either driver finishes
+// the lap. carStatus.sectors contains only lines already crossed.
+export const visibleSectorBests = (completed, statuses) => {
+  const best = [...completed];
+  for (const status of statuses) {
+    if (runStateOf(status) !== "flying" || status.record?.aborted) continue;
+    (status.sectors || []).forEach((value, i) => {
+      if (finite(value) && value < best[i]) best[i] = value;
+    });
+  }
+  return best;
+};
+
 /** A car's best time in each sector over the laps finished by `tau` (Infinity where it has none). */
 export const personalBestSectors = (car, tau) => {
   const best = [Infinity, Infinity, Infinity];
@@ -112,6 +125,15 @@ export const personalBestSectors = (car, tau) => {
     });
   });
   return best;
+};
+
+// RF-WKD-03, RNF-05. Only the reference lap already known at the
+// viewer's clock may supply splits, even if the worker has crossed the line.
+export const referenceSectors = (car, best, now) => {
+  if (!car || !finite(best)) return null;
+  const entry = car.history?.find((lap) => lap.end <= now && lap.flying === best && !lap.deleted && !lap.aborted);
+  if (entry) return entry.sectors ?? null;
+  return car.best === best ? car.bestSectors ?? null : null;
 };
 
 /** The last timed lap a car finished by `tau` (sector times and all), or null. */
@@ -186,13 +208,40 @@ export const flyingLapOf = ({ car, status, now, share = null, circuit = null, ti
   if (!car || !status || runStateOf(status) !== "flying" || !finite(status.elapsed)) return null;
   const starts = circuit?.sectors || null;
   const common = { elapsed: status.elapsed, share, done: status.sectors || [], starts, timeShareAt };
-  const own = liveDeltaOf({ ...common, ref: finite(car.best) && car.bestSectors ? car.bestSectors : null });
+  const best = status.best === undefined ? car.best : status.best;
+  const own = liveDeltaOf({ ...common, ref: referenceSectors(car, best, now) });
   const toPole = pole && pole.id !== car.id && finite(pole.best) ? liveDeltaOf({ ...common, ref: pole.sectors }) : null;
   let projectedTime = null;
-  if (own !== null) projectedTime = car.best + own;
+  if (own !== null) projectedTime = best + own;
   else if (toPole !== null) projectedTime = pole.best + toPole;
   const projected = projectedTime === null ? null : 1 + bests.filter((entry) => entry.id !== car.id && finite(entry.best) && entry.best < projectedTime).length;
-  return { elapsed: status.elapsed, lights: lapLightsOf({ car, status, now, sessionBest, hud }), own, pole: toPole, projected };
+  const active = Math.min(2, common.done.length);
+  const sectorClock = Math.max(0, status.elapsed - sum(common.done));
+  const progress = finite(share) ? clamp(share, 0, 1) : null;
+  return { elapsed: status.elapsed, lights: lapLightsOf({ car, status, now, sessionBest, hud }),
+    own, pole: toPole, projected, projectedTime, active, sectorClock, progress };
+};
+
+/** Live attempts first, followed by recent finishes. Deltas compare only
+ * completed sectors with the same splits on the actual P1 lap. No eventual
+ * lap time, future sector or predicted traffic enters the monitor. */
+export const timedAttemptsOf = ({ board, statuses, lights, now, leaderSectors }) => {
+  const attempts = [];
+  for (const row of board.rows) {
+    const status = statuses[row.id];
+    if (!status || row.knocked !== null) continue;
+    const flying = row.state === "flying" && finite(status.elapsed);
+    const last = flying ? null : lastTimedLapOf(status.car, now);
+    if (!flying && (!last || now - last.end > QUALI.plate.resultHoldSec)) continue;
+    const done = flying ? status.sectors || [] : last.sectors;
+    const ref = leaderSectors?.slice(0, done.length);
+    const delta = done.length && ref?.length === done.length && ref.every(finite)
+      ? round3(sum(done) - sum(ref)) : null;
+    attempts.push({ ...row, flying, time: flying ? status.elapsed : last.flying,
+      cells: lights[row.id]?.cells, delta, passed: done.length, end: last?.end });
+  }
+  return attempts.sort((a, b) => Number(b.flying) - Number(a.flying) ||
+    (a.flying ? b.passed - a.passed || b.time - a.time : b.end - a.end) || a.position - b.position);
 };
 
 // ------------------------------------------------------------------ the board
