@@ -1,0 +1,22 @@
+{
+  "type":"object", "additionalProperties":false,
+  "required":["waterIOR","puddleReliefMm","patchMetres","rainFullMmH","rippleCellM","rippleDurationSec","rippleSlope","rainRoughness","layers"],
+  "definitions":{
+    "length":{"type":"number","exclusiveMinimum":0},
+    "fraction":{"type":"number","minimum":0,"maximum":1},
+    "octaves":{"type":"integer","minimum":0,"maximum":2}
+  },
+  "properties":{
+    "$comment":{"type":"string"},
+    "waterIOR":{"type":"number","exclusiveMinimum":1,"maximum":2},
+    "puddleReliefMm":{"$ref":"#/definitions/length"},
+    "patchMetres":{"$ref":"#/definitions/length"},
+    "rainFullMmH":{"$ref":"#/definitions/length"},
+    "rippleCellM":{"$ref":"#/definitions/length"},
+    "rippleDurationSec":{"$ref":"#/definitions/length"},
+    "rippleSlope":{"$ref":"#/definitions/fraction"},
+    "rainRoughness":{"$ref":"#/definitions/fraction"},
+    "layers":{"type":"object","additionalProperties":false,"required":["low","medium","high"],
+      "properties":{"low":{"$ref":"#/definitions/octaves"},"medium":{"$ref":"#/definitions/octaves"},"high":{"$ref":"#/definitions/octaves"}}}
+  }
+}

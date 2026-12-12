@@ -137,6 +137,8 @@ import { hudOpacityOf } from "./hudStart";
 import { incidentReplayConfig } from "./director/incidentSequence";
 import { REPLAY, createReplayBuffer, createReplayQueue, enqueueReplay, nextReplay, planReplay, replayFrameAt, replayPoseAt, replaySpan } from "./replay/replayBuffer";
 import ReplayOverlay from "./replay/ReplayOverlay";
+import WeatherRadar from "./WeatherRadar";
+import { useRainChance } from "./useRainChance";
 import { weatherAheadOf } from "../three/lighting/transition";
 import { BattleGraphic, LowerThird, RadioPlate, TelemetryBand, chipWords, useTelemetryBus } from "./BroadcastHud";
 import FlagBanner from "./FlagBanner";
@@ -431,8 +433,7 @@ function LiveStepRace({ args, onFinished, title }) {
         const view = reply.type === "tick" ? reply : reply.view;
         if (view) {
           applyTick(mirror, view);
-          // HUD-4 status-strip-data: the weather as the engine has it now (weatherNow: water, rubber, track).
-          if (view.weather) mirror.weatherNow = view.weather;
+          // applyTick keeps the initial observation and every later radar scan in the mirror.
           // HUD-C3 (F1M24-CHINA §1.5 «Spray»): each car's spray when the worker sends it (absent today: the sound
           // and the 3D view then read the water on the line, as before).
           const spray = view.spray !== undefined ? view.spray : view.snapshot?.spray;
@@ -732,7 +733,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const names = Object.fromEntries(current.cars.map((car) => [car.id, car.name]));
   const leader = rows.find((row) => !row.out);
   const displayLap = leaderLap(rows, current.laps);
-  const wetness = current.weather.wetness[Math.min(displayLap, current.laps)] ?? 0;
+  const wetness = current.weatherNow?.wetness ?? current.weather.wetness[Math.min(displayLap, current.laps)] ?? 0;
   const leaderFinished = Boolean(leader?.pose.finished);
   // HUD-4 (§1.7 `finished` {carId, t, pos}, SIM-3): each car's flag at its own race time; the quick
   // replay has no such event and its line crossings say it (pose.finished).
@@ -945,7 +946,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   // VIEW-19 (three/lighting/transition.js): this lap's and the next lap's state and rain from the engine's fixed
   // timeline (read only) and the leader's progress through the lap, so the light blends instead of jumping at the line.
   const leaderProgress = Number.isFinite(leader?.pose?.progress) ? leader.pose.progress : 0;
-  const weatherAhead = weatherAheadOf(current.weather, Math.min(displayLap, current.laps), leaderProgress - Math.floor(leaderProgress));
+  const rainChance = useRainChance(frameWeather?.radar);
+  const weatherAhead = frameWeather?.radar ? null : weatherAheadOf(current.weather, Math.min(displayLap, current.laps), leaderProgress - Math.floor(leaderProgress));
   // The engine's spray is by its car index; the sound and the 3D view get it by car id / in their own order.
   const sprayById = source.steps && Array.isArray(current.spray) ? Object.fromEntries(current.cars.map((car, index) => [car.id, current.spray[index]]).filter(([, level]) => Number.isFinite(level))) : null;
   const frameSpray = sprayById;
@@ -1019,7 +1021,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   let change = t("Condiciones estables", "Settled conditions");
   // RF-HQ-02: the pit wall sees the forecast outlook (its timing error shrinks with the weather centre), not the future.
   const outlook = current.weather.outlook || current.weather.wetness;
-  for (let lap = displayLap + 1; lap <= current.laps; lap += 1) {
+  if (rainChance !== null) change = t(`Lluvia a 5 min · ${rainChance}%`, `Rain in 5 min · ${rainChance}%`);
+  for (let lap = displayLap + 1; rainChance === null && lap <= current.laps; lap += 1) {
     if (weatherClassOf(outlook[lap] ?? 0) !== weatherClassOf(wetness)) {
       const minutes = Math.max(1, Math.round(((lap - displayLap) * lapRef) / 60));
       change = (outlook[lap] ?? 0) > wetness ? t(`Lluvia en ${minutes} min`, `Rain in ${minutes} min`) : t(`Seca en ${minutes} min`, `Drying in ${minutes} min`);
@@ -1328,7 +1331,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       data-continuity={continuity.stats.corrected}
       data-testid="live-race"
     >
-      <StatusStrip flag={flag} clock={clock} airTemp={conditions.airC} rainChance={current.weather.forecast ?? 0} change={change} trackTemp={trackTemp} wetness={wetness} waterMm={conditions.waterMm} rubber={conditions.rubber} rubberBand={conditions.rubberLevel ?? null} notes={[current.year, ...eraNotes].join(" · ")} raceControl={raceControlNow} />
+      <StatusStrip flag={flag} clock={clock} airTemp={conditions.airC} rainChance={rainChance ?? current.weather.forecast ?? 0} rainRate={frameWeather?.rainRate} cloud={frameWeather?.radar?.cloud} change={change} trackTemp={trackTemp} wetness={wetness} waterMm={conditions.waterMm} rubber={conditions.rubber} rubberBand={conditions.rubberLevel ?? null} notes={[current.year, ...eraNotes].join(" · ")} raceControl={raceControlNow} />
+      {frameWeather?.radar && <WeatherRadar radar={frameWeather.radar} surface={frameWeather.surface} circuit={circuit} />}
 
       <div className="lv-stage">
         {in3D ? (
@@ -1384,7 +1388,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
             labels={{ map: t("Mapa del circuito", "Circuit map"), near: t("Cámara cenital", "Overhead camera"), box: "Box", sc: t("Coche de seguridad", "Safety car") }}
           />
         )}
-        {wetness > 0.2 && !in3D && <div className="lv-rain" style={{ opacity: Math.min(0.85, wetness + 0.15) }} aria-hidden="true" />}
+        {(frameWeather ? frameWeather.rainRate > 0 : wetness > 0.2) && !in3D && <div className="lv-rain" style={{ opacity: Math.min(0.85, wetness + 0.15) }} aria-hidden="true" />}
         {!introDone.current && !in3D && lamps > 0 && (
           <div className="lv-lights" role="img" aria-label={t(`Semáforo de salida: ${lightsOn} de ${lamps} luces`, `Start lights: ${lightsOn} of ${lamps} lit`)} data-procedure={startNow.procedure || undefined}>
             {Array.from({ length: lamps }, (_, index) => (

@@ -420,8 +420,9 @@ const degrees = (value) => (Number.isFinite(value) ? `${value.toFixed(0)} °C` :
  * (RNF-09) - and `raceControl`, the words of what race control has said that still holds (wet track,
  * slippery sectors, low grip, DRS disabled; hudRaceControl.raceControlLabel), or nothing.
  */
-export const StatusStrip = ({ flag, clock, airTemp, rainChance, change, trackTemp, wetness = 0, waterMm = null, rubber = null, rubberBand = null, notes = null, raceControl = null }) => {
-  const Sky = SKY_ICON[skyOf(wetness, rainChance)];
+export const StatusStrip = ({ flag, clock, airTemp, rainChance, change, trackTemp, rainRate, cloud, wetness = 0, waterMm = null, rubber = null, rubberBand = null, notes = null, raceControl = null }) => {
+  const sky = Number.isFinite(cloud) ? (rainRate > 0 ? "rain" : skyOf(0, cloud * 100)) : skyOf(wetness, rainChance);
+  const Sky = SKY_ICON[sky];
   const water = showsWater(wetness);
   const rubberNow = rubberLevel(rubber, rubberBand);
   return (

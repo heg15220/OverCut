@@ -83,7 +83,8 @@ import physicsData from "../../data/balance/race-physics.json";
 import { buildTrackTables, dAt, dirtyAt, fullBinsOf, inCorner, isStreetCircuit, shapeAt, shapeAtTau, tauAtD } from "./trackTables";
 import { PHASE, PHASE_NAMES, PIT_LANE_BALANCE, boxPosition, buildProfile, createLaneState, laneGeometry, limitSpeed, pitExitLineEvents, pitLinesFor, rejoinAccel, sampleProfile, timeAtS } from "./pitLane";
 import { stageAt, stageInfoAt, stopEvents } from "./pitStop";
-import { WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot } from "../weather";
+import { contactDepth, fieldReport, planFieldGrip, raceField, stepRaceField } from "./raceField";
+import { STATES, WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot } from "../weather";
 import { POWERTRAIN, coastDecel, coastPlan, createDrive, curvatureBins, driveSnapshot, launchAccel, powertrainFor, updateDrive } from "./powertrain";
 import { NO_STEER, steerSnapshotAt, steeringSetup } from "./steering";
 import { aeroSetup, wingsOf } from "./aero";
@@ -160,7 +161,7 @@ export const SIM_MODE = { RACE: "race", SESSION: "session" };
  * Wrap a fresh quick-mode race (createRace output, lap 0) as a step race. `race` is the
  * calendar entry createRace was given (for the circuit); `circuit` may be passed directly.
  */
-export const fromQuickRace = (state, { race, circuit, balance = balanceData, preStart = null } = {}) => {
+export const fromQuickRace = (state, { race, circuit, balance = balanceData, preStart = null, liveClimate = false } = {}) => {
   if (state.lap !== 0 || state.finished) throw new Error("fromQuickRace needs a race that has not started");
   const track = circuit || circuitFor(race || state.race, state.year);
   const tables = buildTrackTables(track, { size: balance.step.tableSize, approachMetres: balance.duel.approachMetres });
@@ -414,6 +415,10 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
     sim.overtake.fullShare = full > 0 ? full / tables.M : 1;
   }
   for (let i = 0; i < n; i += 1) sim.order[i] = i;
+  if (liveClimate && state.weather?.states) {
+    sim.field = raceField(state, track, race || state.race);
+    sim.fieldGrip = new Float64Array(n).fill(1);
+  }
   state._sim = sim;
   state.mode = "step";
   state.clock = 0;
@@ -934,7 +939,7 @@ const planEnergy = (state, i, battery, energyTime) => {
 };
 
 /** A step race from the same arguments as race.js createRace (RF-SIM-01). */
-export const createStepRace = (args) => fromQuickRace(createRace(args), { race: args.race, preStart: args.preStart || null });
+export const createStepRace = (args) => fromQuickRace(createRace(args), { race: args.race, preStart: args.preStart || null, liveClimate: args.liveClimate });
 
 /** The lights go out: grid slots behind the line and every car's first lap planned. */
 const start = (state) => {
@@ -1180,6 +1185,7 @@ const lapExtras = (state, i, lap) => {
  */
 const wetLap = (state, i, lap) => {
   const sim = state._sim;
+  if (sim.field) return planFieldGrip(sim, i, state.cars[i].compound);
   const weather = state.weather;
   const base = i * 3;
   const k = Math.min(Math.max(0, lap), state.laps);
@@ -1534,6 +1540,7 @@ const advance = (state, i) => {
   const gapS = sim.gapS[i];
   const gapM = sim.gapM[i];
   const d0 = frac(sim.P[i]);
+  if (sim.field) sim.sprayH[i] = contactDepth(sim, i);
   const dev = sim.dev[i];
   const cell = Math.min(tables.M - 1, (frac(sim.tau[i]) * tables.M) | 0);
   // RF-SIM-05: the lap's energy time is spent where the deployment differs (planEnergy), the rest as before.
@@ -1595,7 +1602,8 @@ const advance = (state, i) => {
     else mult += airEffect(sim, sim.budget[i], gapS, inTurn, sim.dev[i], sim.tyreQ[i]) * (inTurn ? dirtyAt(tables, sim.tau[i]) : 1);
     if (gapS < balance.traffic.followWindowSec) sim.lapFlags[i] |= 8;
     // RF-SIM-11: the spray of the car ahead, all round the lap (the quick mode adds it to the wake).
-    if (sim.sprayH[i] > 0) mult -= sprayLossOf(sim.sprayH[i], gapS) / sim.budget[i];
+    const plume = sim.field ? contactDepth(sim, a) : sim.sprayH[i];
+    if (plume > 0) mult -= sprayLossOf(plume, gapS, sim.field ? state.year : undefined) / sim.budget[i];
     // RF-SIM-08 (aero.js): the open flap's drag cut, growing down the straight until the flap shuts at the braking point.
     if (sim.drsOpen[i] > 0 && sim.aero && sim.aero.drs) mult += sim.aero.drs.gain[cell];
     // SIM-7 tacticas: in clean-air mode the driver lifts within the target gap, maxDropSecPerLap a lap (as the quick mode).
@@ -1722,7 +1730,12 @@ const advance = (state, i) => {
     }
   }
   // RF-SIM-11: away from the racing line the track is wetter (race-weather.json offLine).
-  if (sim.offPen[i] > 0) {
+  if (sim.field && !sim.inPit[i]) {
+    const local = gripRatio(car.compound, sim.sprayH[i], state.year);
+    const correction = sim.fieldGrip[i] / local;
+    // Do not accelerate through a safety-car speed cap.
+    mult *= sc ? Math.min(1, correction) : correction;
+  } else if (sim.offPen[i] > 0) {
     const off = WEATHER_BALANCE.offLine;
     const away = Math.abs(sim.lat[i]) - off.lineHalfWidthM;
     if (away > 0) mult /= 1 + sim.offPen[i] * Math.min(1, away / (off.fullAtM - off.lineHalfWidthM));
@@ -3266,6 +3279,7 @@ export const stepOnce = (state) => {
   // SIM-2 (RF-SIM-07): sideways, inside the measured asphalt, nobody on top of anybody (lateral.js).
   stepLateral(sim, ROLE.NONE, physicsData.mistake, sim.balance.blueFlags.yieldShare);
   driveStep(state);
+  if (sim.field) stepRaceField(state);
   if (sim.cooling > 0) coolStep(state);
   sortOrder(state);
   state.clock = sim.clock;
@@ -3729,6 +3743,8 @@ const lineOf = (sim, i) => {
  * from engine/weather weatherSnapshot (nothing computed here); null without a weather model.
  */
 const weatherOf = (state) => {
+  const live = state._sim.field;
+  if (live) return { state: STATES[live.state].id, rainRate: live.rainRate, waterMm: live.stats };
   const w = weatherSnapshot(state, state._sim.leaderLap);
   if (!w) return null;
   return { state: w.state, rainRate: w.rainMmPerHour, waterMm: { line: w.waterMm, off: w.offLineMm, sectors: w.sectorsMm } };
@@ -3744,6 +3760,7 @@ const sprayOf = (state, i) => {
   const sim = state._sim;
   const weather = state.weather;
   if (!weather || !weather.water || sim.inPit[i] !== 0 || sim.cool[i] || !sim.active[i] || !(sim.v[i] > 0)) return 0;
+  if (sim.field) return sprayLevelOf(contactDepth(sim, i), state.year);
   const k = Math.min(Math.max(0, sim.laps[i] + 1), weather.water.length - 1);
   const sectors = weather.sectors && weather.sectors[k];
   const h = sectors ? sectors[sim.tables.sectorOf[Math.min(sim.tables.M - 1, (frac(sim.tau[i]) * sim.tables.M) | 0)]] ?? weather.water[k] : weather.water[k];
@@ -3775,7 +3792,10 @@ const lonOf = (sim, i) => {
  * agent (rain ambience): state, rain, water on and off the line per sector, spray, track
  * temperature, rubber (engine/weather weatherSnapshot).
  */
-export const weatherNow = (state) => weatherSnapshot(state, state._sim ? state._sim.leaderLap : state.lap);
+export const weatherNow = (state) => {
+  const report = weatherSnapshot(state, state._sim ? state._sim.leaderLap : state.lap);
+  return state._sim?.field ? fieldReport(state._sim.field, report) : report;
+};
 
 /**
  * The state as the UI and career read it (classificationOf, completeRace, raceClock): the

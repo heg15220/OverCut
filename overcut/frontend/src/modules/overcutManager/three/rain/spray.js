@@ -4,22 +4,23 @@
  * i) and the view only reads it; the same figure costs the follower time in the engine and is heard by
  * the sound (AUD-C5), so what is seen, heard and paid is one number.
  *
- * The spray of a car is a cloud that hangs in the air almost where it was thrown (it keeps `carry` of
- * the car's speed) and fades out: its trail is speed × life × (1 − carry), 50–150 m by level at racing
- * speed (rain.spray.trailM). The particle system is stateless: particle k of a car has a seeded phase,
- * and its age at race time t is ((t / life + phase) mod 1) × life; its jitter changes every cycle with a
- * seeded hash of (k, cycle). The same seed, car and race clock give the same particles (seedOf, never an
- * unseeded random or the wall clock; F1M24-CHINA §1.4 rule 7). No spray with no water or no speed; none in
- * the `low` quality level (proposed amendment 10, §4).
+ * A coarse fan leaves each rear wheel and falls back under gravity. Finer droplets lift and curl in
+ * the wake, settle and follow a crosswind with a shorter relaxation time. These are representative
+ * parcels, not a CFD solver. Their phases are locked to the simulation clock, even as the level
+ * changes: one slot has a fixed period and a variable extinction time. The same seed and clock are
+ * sufficient to scrub replays in either direction. No spray at rest, in the dry or on low quality.
  *
- * Values in data/balance/view-look.json rain.spray. LOOK-C4 draws it in Race3D.js from each car's engine
+ * Values in data/balance/{view-look,precipitation}.json. LOOK-C4 draws it in Race3D.js from each car's engine
  * spray (three/rain/hookup.js carSprayOf), with the trail following the track.
  */
 
 import * as THREE from "three";
 import LOOK from "../../data/balance/view-look.json";
-import { hash01, hash01x2, mix32, seedFor } from "./seeded";
+import PRECIP from "../../data/balance/precipitation.json";
+import { waterAt } from "../../engine/weather/surface";
+import { hash01, hash01x2, mix32, seedFor, valueNoise1 } from "./seeded";
 
+const PLUME = PRECIP.plume;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const finite = (v, fallback = 0) => (Number.isFinite(v) ? v : fallback);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -52,36 +53,71 @@ export const sprayBudget = (intensities, quality = "medium", cfg = LOOK.rain.spr
   return intensities.map((v) => (v > 0 ? Math.max(1, Math.round(perCar * clamp(v, 0, 1))) : 0));
 };
 
+/** The engine sets total emission. Relative depths only redistribute it between the two rear wheels. */
+export const wheelBiasOf = (surface, progress, lateral = 0, halfTrack = LOOK.rain.spray.halfTrackM) => {
+  if (!surface?.mm || !(surface.halfM > 0) || !Number.isFinite(progress)) return 0;
+  const left = waterAt(surface, progress, (finite(lateral) - halfTrack) / surface.halfM);
+  const right = waterAt(surface, progress, (finite(lateral) + halfTrack) / surface.halfM);
+  return left + right > 0 ? PLUME.wheelBias * (right - left) / (right + left) : 0;
+};
+
+/** Integrated response to horizontal wind starting from zero transverse speed: dv/dt = (wind - v)/tau. */
+const entrainment = (age, tau) => age + tau * Math.expm1(-age / tau);
+
 /**
- * The particles of one car at race time `t` (s), in the car's frame: `back` metres behind the rear axle
- * along the track, `up` above the road, `side` to the right of travel; `size` (m) and `alpha` (0..1).
- * `seed` from seedFor("spray", seedText, carId).
+ * Coordinates relative to the rear axle: back, side, up (metres). Apply wind in world X/Z after
+ * sampling the track curve and road height. The renderer reuses pooled records, tests get fresh ones.
  */
-export const sprayParticles = ({ seed, t, intensity, speedMps, count, cfg = LOOK.rain.spray }) => {
-  const out = [];
+export const sprayParticles = ({
+  seed, t, intensity, speedMps, count, cfg = LOOK.rain.spray, halfTrack = cfg.halfTrackM,
+  wheelBias = 0, radar = null, pool = null,
+}) => {
+  const out = pool ?? [];
   const i = clamp(finite(intensity), 0, 1);
-  if (!(i > 0) || !(count > 0)) return out;
+  if (!(i > 0) || !(count > 0) || !(speedMps > 0)) return [];
   const { lifeSec } = trailOf(i, cfg);
   const v = Math.max(0, finite(speedMps));
   const clock = finite(t);
+  const windX = finite(radar?.windX);
+  const windZ = finite(radar?.windY);
+  const energy = Math.sqrt(clamp(v / cfg.speedFullMps, 0, 1));
   for (let k = 0; k < count; k += 1) {
-    const phase = hash01(seed, k);
-    const cycles = clock / lifeSec + phase;
+    const jet = k % 3 === 0;
+    const period = jet ? PLUME.jetLifeSec : cfg.lifeMaxSec;
+    const cycles = clock / period + hash01(seed, k);
     const cycle = Math.floor(cycles);
-    const share = cycles - cycle;
-    const age = share * lifeSec;
+    const age = (cycles - cycle) * period;
+    const share = Math.min(1, age / (jet ? period : lifeSec));
     const jitter = mix32(seed, k);
-    const wheel = hash01x2(jitter, cycle, 1) < 0.5 ? -1 : 1;
-    const spread = (hash01x2(jitter, cycle, 2) * 2 - 1) * cfg.spreadMps * age;
-    const rise = cfg.riseMps * age * (0.5 + hash01x2(jitter, cycle, 3));
-    out.push({
-      back: age * v * (1 - cfg.carry) + hash01x2(jitter, cycle, 4) * 0.6,
-      up: cfg.startHeightM + rise,
-      side: wheel * cfg.halfTrackM + spread,
-      size: lerp(cfg.sizeM[0], cfg.sizeM[1], share) * (0.8 + 0.4 * hash01x2(jitter, cycle, 5)),
-      alpha: cfg.opacity * i * (1 - share) * (1 - share * 0.35),
-      age,
-    });
+    const wheel = k % 2 ? 1 : -1;
+    const lateral = hash01x2(jitter, cycle, 2);
+    const lift = hash01x2(jitter, cycle, 3);
+    const radius = hash01x2(jitter, cycle, 4);
+    const drift = entrainment(age, jet ? PLUME.jetWindSec : PLUME.mistWindSec);
+    const p = out[k] || (out[k] = {});
+    p.jet = jet;
+    p.age = age;
+    p.back = age * v * (1 - (jet ? PLUME.jetCarry : cfg.carry));
+    p.windX = windX * drift;
+    p.windZ = windZ * drift;
+    if (jet) {
+      const vertical = energy * lerp(PLUME.jetLiftMps[0], PLUME.jetLiftMps[1], lift);
+      p.up = Math.max(0, cfg.startHeightM + vertical * age - PLUME.gravityMps2 * age * age / 2);
+      p.side = wheel * (halfTrack + age * PLUME.jetDispersionMps * lateral * energy);
+      p.size = lerp(PLUME.jetSizeM[0], PLUME.jetSizeM[1], share);
+    } else {
+      // Opposite curls at the two wheels, correlated at a given wake age. The oscillation
+      // radius grows from zero so the emission stays attached to the contact patches.
+      const phase = 2 * Math.PI * (age * PLUME.curlHz + hash01(seed, 0));
+      const curl = PLUME.curlM * energy * Math.min(1, age * PLUME.curlHz);
+      const rise = cfg.riseMps * energy * (0.5 + lift) - PLUME.mistSettleMps;
+      p.up = Math.max(0, cfg.startHeightM + rise * age + curl * Math.sin(phase));
+      p.side = wheel * (halfTrack + curl * Math.cos(phase)) + (2 * lateral - 1) * cfg.spreadMps * age;
+      p.size = lerp(cfg.sizeM[0], cfg.sizeM[1], Math.sqrt(share)) * PLUME.mistExpand;
+    }
+    p.size *= 0.8 + 0.4 * radius;
+    const fade = (1 - share) * Math.min(1, p.up / cfg.startHeightM);
+    p.alpha = clamp(cfg.opacity * i * fade * (1 + wheel * wheelBias), 0, 1);
   }
   return out;
 };
@@ -91,15 +127,22 @@ export const spraySeedOf = (seedText, carId) => seedFor("spray", seedText, carId
 
 // ------------------------------------------------------------------ three.js layer
 
-/** A soft round sprite (radial falloff), generated in code so no image is shipped. */
-const puffTexture = (size = 32) => {
+// Bilinear value noise for the once-per-layer, mipmapped mist texture.
+const wisps = (u, v) => {
+  const y = Math.floor(v);
+  const t = v - y;
+  return lerp(valueNoise1(mix32(43, y), u), valueNoise1(mix32(43, y + 1), u), t * t * (3 - 2 * t));
+};
+
+const puffTexture = (size = 64) => {
   const data = new Uint8Array(size * size * 4);
   for (let y = 0; y < size; y += 1) {
     for (let x = 0; x < size; x += 1) {
       const dx = (x + 0.5) / size - 0.5;
       const dy = (y + 0.5) / size - 0.5;
       const r = Math.min(1, Math.hypot(dx, dy) * 2);
-      const a = (1 - r * r) ** 2;
+      const turbulence = 0.6 * wisps(dx * 5, dy * 5) + 0.3 * wisps(dx * 13, dy * 13) + 0.1 * wisps(dx * 31, dy * 31);
+      const a = Math.min(1, (1 - r * r) ** 2 * (0.32 + 1.36 * turbulence));
       const o = (y * size + x) * 4;
       data[o] = 255;
       data[o + 1] = 255;
@@ -108,6 +151,9 @@ const puffTexture = (size = 32) => {
     }
   }
   const texture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+  texture.generateMipmaps = true;
+  texture.magFilter = THREE.LinearFilter;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
   texture.needsUpdate = true;
   return texture;
 };
@@ -115,7 +161,7 @@ const puffTexture = (size = 32) => {
 /**
  * The spray layer: one InstancedMesh of camera-facing puffs sized for the quality level's budget. Its
  * per-instance alpha is an attribute (aOcAlpha) multiplied in the fragment shader. Returns
- * `{mesh, capacity, update(cars, {t, camera, quality}), dispose()}`; `cars` is
+ * `{mesh, capacity, update(cars, {t, camera, quality, radar, surface}), dispose()}`; `cars` is
  * `[{seed, x, z, y?, heading, speedMps, spray, behind?(d) → {x, z, heading}}]` (world metres, heading in
  * the circuit plane as in trackScene.js; `behind` follows the track for long trails).
  */
@@ -136,6 +182,7 @@ export const createSprayLayer = ({ quality = "medium", cfg = LOOK.rain.spray } =
   };
   material.customProgramCacheKey = () => "ocSpray";
   const mesh = new THREE.InstancedMesh(geometry, material, Math.max(1, capacity));
+  mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   mesh.count = 0;
   mesh.frustumCulled = false;
   mesh.renderOrder = 2;
@@ -143,30 +190,60 @@ export const createSprayLayer = ({ quality = "medium", cfg = LOOK.rain.spray } =
   const position = new THREE.Vector3();
   const scale = new THREE.Vector3();
   const facing = new THREE.Quaternion();
-  const update = (cars, { t, camera = null, quality: level = quality } = {}) => {
+  const inverse = new THREE.Quaternion();
+  const localZ = new THREE.Vector3(0, 0, 1);
+  const axis = new THREE.Vector3();
+  const orientation = new THREE.Quaternion();
+  const pool = [];
+  const update = (cars, { t, camera = null, quality: level = quality, radar = null, surface = null } = {}) => {
+    if (!capacity || !cars.length) {
+      mesh.count = 0;
+      return 0;
+    }
     const intensities = cars.map((car) => sprayIntensityOf(car.spray, car.speedMps, cfg));
     const counts = sprayBudget(intensities, level, cfg);
     if (camera) facing.copy(camera.quaternion);
+    else facing.identity();
+    inverse.copy(facing).invert();
     let n = 0;
     cars.forEach((car, c) => {
       if (!counts[c]) return;
-      const particles = sprayParticles({ seed: car.seed, t, intensity: intensities[c], speedMps: car.speedMps, count: counts[c], cfg });
-      particles.forEach((p) => {
-        if (n >= capacity) return;
-        const at = car.behind ? car.behind(p.back) : { x: car.x - Math.cos(car.heading) * p.back, z: car.z - Math.sin(car.heading) * p.back, heading: car.heading };
-        const h = finite(at.heading, car.heading);
-        // LOOK-C4: a trail that follows the track (`behind`) also follows the road's height when it gives one.
-        position.set(at.x - Math.sin(h) * p.side, finite(at.y, finite(car.y, 0)) + p.up, at.z + Math.cos(h) * p.side);
-        scale.set(p.size, p.size, p.size);
-        matrix.compose(position, facing, scale);
-        mesh.setMatrixAt(n, matrix);
-        alpha.array[n] = p.alpha;
-        n += 1;
+      const halfTrack = finite(car.geom?.rearHalf, cfg.halfTrackM);
+      const rear = Math.abs(finite(car.geom?.rear, PLUME.rearOffsetM));
+      const wheelBias = wheelBiasOf(surface, car.progress, car.lateral, halfTrack);
+      const particles = sprayParticles({
+        seed: car.seed, t, intensity: intensities[c], speedMps: car.speedMps, count: counts[c],
+        cfg, halfTrack, wheelBias, radar, pool,
       });
+      for (let k = 0; k < counts[c] && n < capacity; k += 1) {
+        const p = particles[k];
+        if (!(p.alpha > 0)) continue;
+        const back = p.back + rear;
+        const at = car.behind ? car.behind(back) : null;
+        const h = finite(at?.heading, car.heading);
+        const dx = Math.cos(h);
+        const dz = Math.sin(h);
+        // Wind is a world vector, including around bends. Back is an arc length along the track.
+        position.set((at?.x ?? car.x - dx * back) - dz * p.side + p.windX,
+          finite(at?.y, finite(car.y)) + p.up, (at?.z ?? car.z - dz * back) + dx * p.side + p.windZ);
+        // Project the wake tangent onto the billboard: elongated filaments side-on, almost
+        // circular from behind. Limit overdraw at an onboard camera passing through the plume.
+        axis.set(-dx, 0, -dz).applyQuaternion(inverse);
+        const stretch = (p.jet ? 2 : 1) * (axis.x ** 2 + axis.y ** 2);
+        orientation.setFromAxisAngle(localZ, Math.atan2(axis.y, axis.x)).premultiply(facing);
+        scale.set(p.size * (1 + stretch), p.size, p.size);
+        matrix.compose(position, orientation, scale);
+        mesh.setMatrixAt(n, matrix);
+        const fade = camera ? Math.min(1, position.distanceToSquared(camera.position) / (PLUME.nearFadeM ** 2)) : 1;
+        alpha.array[n] = p.alpha * fade / Math.sqrt(1 + stretch);
+        n += 1;
+      }
     });
     mesh.count = n;
-    mesh.instanceMatrix.needsUpdate = true;
-    alpha.needsUpdate = true;
+    if (n) {
+      mesh.instanceMatrix.needsUpdate = true;
+      alpha.needsUpdate = true;
+    }
     return n;
   };
   return {
@@ -174,6 +251,7 @@ export const createSprayLayer = ({ quality = "medium", cfg = LOOK.rain.spray } =
     capacity,
     update,
     dispose: () => {
+      mesh.dispose();
       geometry.dispose();
       material.map.dispose();
       material.dispose();

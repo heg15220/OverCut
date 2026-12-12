@@ -1,0 +1,38 @@
+{
+  "$comment": "RF-SIM-11, RNF-07. Local equivalent film depth in the scale of race-weather.json water. Spatial coefficients are game estimates (NV), not laser surveys or tyre specifications. Time in seconds, temperatures in °C, speed in m/s.",
+  "status": "NV",
+  "version": 1,
+  "grid": {
+    "rowsPerSector": 48,
+    "columnsPerSide": 4,
+    "halfM": 6.5
+  },
+  "drainage": {
+    "$comment": "Depressions intercept adjacent runoff and retain a residual film below the spill level. runoffScale offsets local retention to preserve the Montreal and Silverstone reference drying curves in race-weather.json (surface.test.js, 20 cars, reference climate). Supplied heights describe broad valleys only. Microrelief is fixed and procedural. See Gallaway et al. 1971 on the influence of texture, path and slope https://rosap.ntl.bts.gov/view/dot/84801",
+    "variation": 0.21,
+    "runoffScale": 1.17,
+    "basinThreshold": 0.80,
+    "basinMm": 0.85,
+    "valleyScaleM": 0.60,
+    "valleyMm": 0.28,
+    "retention": 0.73,
+    "intercept": 0.28
+  },
+  "evaporation": {
+    "$comment": "Vapour pressure deficit normalised to the fitted OpenF1 drying scale at refTrackC. Saturation pressure from FAO 56, eq. 11 https://www.fao.org/4/x0490e/x0490e07.htm . Empirical wind and flux cap for asphalt.",
+    "refAirC": 20,
+    "refHumidity": 0.68,
+    "refWind": 3,
+    "windShare": 0.36,
+    "maxMmHour": 0.95
+  },
+  "traffic": {
+    "$comment": "Exponential removal by vehicle passage, normalised at refCars per fallbackBaseLap in race-weather.json. Direction of speed effect follows road weather models https://gmd.copernicus.org/articles/18/9945/2025/ . Coefficients and splash redistribution NV. One cell represents a car-width strip.",
+    "refSpeed": 55,
+    "maxSpeedFactor": 1.4,
+    "pickup": { "slick": 0.86, "inter": 1, "wet": 1.24 },
+    "shoulder": 0.25,
+    "redeposit": 0.36,
+    "splashM": 3.25
+  }
+}

@@ -113,13 +113,21 @@ describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and
     2012: "7fa62636356a4ccf7e35cdccba7099edeb7f8186327e58b1d47aed4b0206a762",
     2026: "d9ec68e073c26cc4a6c85619e8f86d7244cb9d252402bfff59df5c93cd22ae32",
   };
+  // RF-SIM-11 (12/12/2026). The new _sim.field and per-car fieldGrip
+  // are part of the engine state, even in a dry race. Keep the legacy hashes
+  // above and test both modes with the exact same sequence of commands.
+  const LIVE = {
+    2024: "479dcbbc38995b5a8f3655a348146c67a1cbc305f34d49e9918f92e3749bcaf3",
+    2012: "e1ddd7de75d9198665619e69d023ea958ecffb0bbb73b4e6502a2faee8a7d9ba",
+    2026: "6b200a801bf45c5ec6116c289a7e05d10b3d42732c0135e22c05771ed5251753",
+  };
   // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).
   [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {
     it(`${year}: the state after the scripted race is the recorded one`, async () => {
       if (teamId && !packs) packs = await packContext();
       const { args } = sunday(year, `hp0-${year}`, teamId, teamId ? packs : null);
-      const session = drive(args);
-      expect(engineHash(session.peek())).toBe(RECORDED[year]);
+      expect(engineHash(drive({ ...args, liveClimate: false }).peek())).toBe(RECORDED[year]);
+      expect(engineHash(drive(args).peek())).toBe(LIVE[year]);
     });
   });
 });
@@ -319,10 +327,12 @@ describe("HUD-PIT HP-0 §7 test 4: the new fields where they apply, null elsewhe
         if (state._sim.drsOpen[i] !== 0) return;
         probed += 1;
         const lap = state._sim.laps[i] + 1;
-        const wet = state.weather.wetness[Math.min(lap, state.laps)];
-        state.weather.wetness[Math.min(lap, state.laps)] = 1;
+        // RF-SIM-11: probe the instantaneous surface, including for lapped cars.
+        const field = state._sim.field;
+        const wet = field.wetness;
+        field.wetness = 1;
         expect(aeroFlagsOf(state, i).drsEligible).toBe(0);
-        state.weather.wetness[Math.min(lap, state.laps)] = wet;
+        field.wetness = wet;
         const restart = state.restartLap;
         state.restartLap = lap;
         expect(aeroFlagsOf(state, i).drsEligible).toBe(0);

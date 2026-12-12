@@ -1,0 +1,8 @@
+{
+  "$comment": "RF-SIM-11. NV. Representative relative humidity by sky state (0..1), exponential adjustment times in seconds and rain sensor floor in mm/h. Smooth forcing from the climate chain, independent of graphics quality.",
+  "status": "NV",
+  "humidity": [0.48, 0.62, 0.75, 0.82, 0.88, 0.93, 0.97],
+  "cloudSeconds": 75,
+  "rainSeconds": 28,
+  "sensorFloor": 0.005
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "definitions": {
+    "positive": { "type": "number", "exclusiveMinimum": 0 },
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "intervals": { "type": "integer", "minimum": 1, "maximum": 200 },
+    "steps": {
+      "type": "object",
+      "required": ["low", "medium", "high", "reflection"],
+      "additionalProperties": false,
+      "properties": {
+        "low": { "type": "integer" },
+        "medium": { "type": "integer" },
+        "high": { "type": "integer" },
+        "reflection": { "type": "integer" }
+      }
+    }
+  },
+  "required": [
+    "$comment", "status", "viewSteps", "lightSteps", "coverageCells", "detailCells",
+    "cloudIntervals", "baseM", "rainBaseM", "depthM", "rainDepthM", "detailM", "detailGain",
+    "erosionGain", "maxRangeM", "extinction", "rainExtinction", "asymmetry", "direct", "ambient",
+    "rim", "floodBounce", "twilightScatter", "rainContrast", "cirrusM", "cirrusWindScale",
+    "cirrusOpacity", "wetGroundLoss", "wetFilmMm", "filmIntervals"
+  ],
+  "properties": {
+    "$comment": { "type": "string" },
+    "status": { "enum": ["design", "measured"] },
+    "viewSteps": {
+      "allOf": [
+        { "$ref": "#/definitions/steps" },
+        { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1, "maximum": 32 } }
+      ]
+    },
+    "lightSteps": {
+      "allOf": [
+        { "$ref": "#/definitions/steps" },
+        { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 6 } }
+      ]
+    },
+    "coverageCells": { "enum": [128, 256, 512] },
+    "detailCells": { "enum": [16, 32, 64] },
+    "cloudIntervals": { "$ref": "#/definitions/intervals" },
+    "filmIntervals": { "$ref": "#/definitions/intervals" },
+    "baseM": { "$ref": "#/definitions/positive" },
+    "rainBaseM": { "$ref": "#/definitions/positive" },
+    "depthM": { "$ref": "#/definitions/positive" },
+    "rainDepthM": { "$ref": "#/definitions/positive" },
+    "detailM": { "$ref": "#/definitions/positive" },
+    "detailGain": { "$ref": "#/definitions/unit" },
+    "erosionGain": { "$ref": "#/definitions/unit" },
+    "maxRangeM": { "$ref": "#/definitions/positive" },
+    "extinction": { "$ref": "#/definitions/positive" },
+    "rainExtinction": { "$ref": "#/definitions/positive" },
+    "asymmetry": { "type": "number", "exclusiveMinimum": -1, "exclusiveMaximum": 1 },
+    "direct": { "$ref": "#/definitions/positive" },
+    "ambient": { "$ref": "#/definitions/positive" },
+    "rim": { "$ref": "#/definitions/unit" },
+    "floodBounce": { "$ref": "#/definitions/unit" },
+    "twilightScatter": { "$ref": "#/definitions/unit" },
+    "rainContrast": { "$ref": "#/definitions/unit" },
+    "cirrusM": { "$ref": "#/definitions/positive" },
+    "cirrusWindScale": { "$ref": "#/definitions/positive" },
+    "cirrusOpacity": { "$ref": "#/definitions/unit" },
+    "wetGroundLoss": { "$ref": "#/definitions/unit" },
+    "wetFilmMm": { "$ref": "#/definitions/positive" }
+  }
+}

@@ -7,12 +7,12 @@
  * the circuit, rasterised once from the spline and the engine's racing line (engine/trackData.js
  * lineGeometryFor: the same offsets and measured half widths the cars are placed with) into a texture
  * over the circuit's box. Each texel on the asphalt holds
- *   R  the distance to the racing line (0 … maxLineDistM),
- *   G  the timing sector (0 … sectors − 1, as wetSurface sectorCoordOf),
- *   B  the puddle-prone share of that edge (wetSurface puddleField),
+ *   R  signed lateral distance from the racing line, in units of maxLineDistM / 127,
+ *   GB complex lap phase. Its length encodes the fallback puddle mask. Its direction is continuous
+ *      across the start line even under bilinear filtering. No extra full-resolution texture.
  *   A  255 on the asphalt, 0 elsewhere.
- * The shader patch reads it at the fragment's world position and draws the same two layers (damp, film)
- * and the drier line as wetSurface.js, with the engine's water (`snapshot.weather.waterMm`). Off the
+ * The shader reads the dynamic water field at each fragment's lap and signed offset or uses the old
+ * line and sector data for snapshots without the field. Off the
  * asphalt the ground darkens less and does not turn glossy (offRoadDamp, offRoadFilm); only surfaces that
  * face the sky get wet (upFrom → upFull on the world normal's y). `worldSurfaceAt` is the CPU reference of
  * the shader, so what is tested is what is drawn. Values in view-look.json wet and rain.hookup.worldMask.
@@ -21,7 +21,8 @@
 import * as THREE from "three";
 import LOOK from "../../data/balance/view-look.json";
 import { lineGeometryFor } from "../../engine/trackData";
-import { puddleField, sectorBlend, sectorCoordOf } from "./wetSurface";
+import { puddleField, sectorBlend, sectorCoordOf, surfaceAt } from "./wetSurface";
+import { filmHead, filmUniforms, updateFilm, disposeFilm, patchFilmLighting } from "./surfaceFilm";
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const smoothstep = (a, b, x) => {
@@ -75,7 +76,7 @@ export const worldMaskFor = (circuit, { cfg = LOOK.wet, mask = LOOK.rain.hookup.
     const c = Math.cos(heading);
     const sub = Math.max(1, Math.ceil(segment / step));
     const share = dist ? dist[i] / length : i / n;
-    const sectorByte = sectorsN > 1 ? Math.round((sectorCoordOf(share, bounds) / (sectorsN - 1)) * 255) : 0;
+    const endShare = j === 0 ? 1 : dist ? dist[j] / length : j / n;
     for (let k = 0; k < sub; k += 1) {
       const t = k / sub;
       const x = p.x + (q.x - p.x) * t;
@@ -85,22 +86,29 @@ export const worldMaskFor = (circuit, { cfg = LOOK.wet, mask = LOOK.rain.hookup.
       const right = half(geo.wr, i) + (half(geo.wr, j) - half(geo.wr, i)) * t;
       const lowL = field.left[i] + (field.left[j] - field.left[i]) * t;
       const lowR = field.right[i] + (field.right[j] - field.right[i]) * t;
+      const angle = 2 * Math.PI * (share + (endShare - share) * t);
+      const ca = Math.cos(angle);
+      const sa = Math.sin(angle);
       for (let lat = -left; lat <= right + 1e-9; lat += step) {
         const u = Math.floor((x - s * lat - minX) / mpt);
         const v = Math.floor((y + c * lat - minZ) / mpt);
         if (u < 0 || v < 0 || u >= size || v >= size) continue;
         const o = (v * size + u) * 4;
-        const d = Math.round((clamp(Math.abs(lat - lineLat), 0, mask.maxLineDistM) / mask.maxLineDistM) * 255);
+        // Project the texel centre, not the closest sub-sample. The latter would widen the
+        // dry racing line on large circuits where one texel can cover more than a metre.
+        const centreLat = (minZ + (v + 0.5) * mpt - y) * c - (minX + (u + 0.5) * mpt - x) * s;
+        const d = Math.round(clamp((centreLat - lineLat) / mask.maxLineDistM, -1, 1) * 127);
         // Where two stretches of road overlap in plan (a crossover, a hairpin's edges) the nearer line wins.
-        if (data[o + 3] !== 0 && d >= data[o]) continue;
-        data[o] = d;
-        data[o + 1] = sectorByte;
-        data[o + 2] = Math.round(clamp(lat < 0 ? lowL : lowR, 0, 1) * 255);
+        if (data[o + 3] !== 0 && Math.abs(d) >= Math.abs(data[o] - 128)) continue;
+        const radius = 96 + 31 * clamp(lat < 0 ? lowL : lowR, 0, 1);
+        data[o] = 128 + d;
+        data[o + 1] = 128 + Math.round(ca * radius);
+        data[o + 2] = 128 + Math.round(sa * radius);
         data[o + 3] = 255;
       }
     }
   }
-  return { data, size, minX, minZ, span, metresPerTexel: mpt, maxLineDistM: mask.maxLineDistM, sectors: sectorsN };
+  return { data, size, minX, minZ, span, metresPerTexel: mpt, maxLineDistM: mask.maxLineDistM, sectors: sectorsN, bounds };
 };
 
 /** The mask's texel at world (x, z), nearest: `{road, lineDist, sector, low}` (off the box or the road: road false). */
@@ -110,11 +118,17 @@ export const maskAt = (mask, x, z) => {
   if (u < 0 || v < 0 || u >= mask.size || v >= mask.size) return { road: false, lineDist: mask.maxLineDistM, sector: 0, low: 0 };
   const o = (v * mask.size + u) * 4;
   const road = mask.data[o + 3] >= 128;
+  const signedM = road ? ((mask.data[o] - 128) / 127) * mask.maxLineDistM : mask.maxLineDistM;
+  const cos = mask.data[o + 1] - 128;
+  const sin = mask.data[o + 2] - 128;
+  const lap = road ? (Math.atan2(sin, cos) / (2 * Math.PI) + 1) % 1 : 0;
   return {
     road,
-    lineDist: road ? (mask.data[o] / 255) * mask.maxLineDistM : mask.maxLineDistM,
-    sector: road ? (mask.data[o + 1] / 255) * Math.max(0, mask.sectors - 1) : 0,
-    low: road ? mask.data[o + 2] / 255 : 0,
+    lineDist: Math.abs(signedM),
+    signedM,
+    lap,
+    sector: road ? sectorCoordOf(lap, mask.bounds) : 0,
+    low: road ? clamp((Math.hypot(sin, cos) - 96) / 31, 0, 1) : 0,
   };
 };
 
@@ -129,6 +143,9 @@ export const worldSurfaceAt = (mask, { x = 0, z = 0, up = 1 } = {}, look, { cfg 
   const m = maskAt(mask, x, z);
   const upW = smoothstep(hook.upFrom, hook.upFull, up);
   const share = m.road ? 1 - smoothstep(look.innerHalf, look.outerHalf, m.lineDist) : 0;
+  if (look.surface && m.road && upW === 1) {
+    return { ...surfaceAt({ lap: m.lap, lat: m.signedM }, look, cfg), road: true, share };
+  }
   const offFactorDamp = m.road ? 1 : hook.offRoadDamp;
   const offFactorFilm = m.road ? 1 : hook.offRoadFilm;
   const dO = sectorBlend(look.dampOff, m.sector);
@@ -173,6 +190,8 @@ vOcUp = dot(ocN, ocN) > 0.0 ? normalize(ocN).y : 1.0;
 
 const fragmentHead = (n) => /* glsl */ `
 #define OCW_SECTORS ${n}
+${filmHead}
+uniform float ocwBounds[OCW_SECTORS];
 uniform sampler2D ocwMask;
 uniform vec2 ocwMin;
 uniform float ocwSpan;
@@ -213,19 +232,41 @@ const FRAGMENT_WET = /* glsl */ `
 float ocwDamp = 0.0;
 float ocwFilm = 0.0;
 float ocwPud = 0.0;
+float ocwRoad = 0.0;
+float ocFootprint = length(fwidth(vOcWorld.xz));
+float ocLocalRain = ocRainGlobal;
 if (ocwWetOn > 0.5) {
   vec2 ocwUv = (vOcWorld.xz - ocwMin) / ocwSpan;
   bool ocwIn = ocwUv.x >= 0.0 && ocwUv.x <= 1.0 && ocwUv.y >= 0.0 && ocwUv.y <= 1.0;
   vec4 ocwM = ocwIn ? texture2D(ocwMask, ocwUv) : vec4(1.0, 0.0, 0.0, 0.0);
-  float ocwRoad = step(0.5, ocwM.a);
-  float ocwSec = ocwM.g * float(OCW_SECTORS - 1);
-  float ocwShare = ocwRoad * (1.0 - smoothstep(ocwInnerHalf, ocwOuterHalf, ocwM.r * ocwMaxD));
+  ocwRoad = step(0.5, ocwM.a);
   float ocwUpW = smoothstep(ocwUpFrom, ocwUpFull, vOcUp);
-  float ocwDO = ocwSector(ocwDampOff, ocwSec);
-  float ocwFO = ocwSector(ocwFilmOff, ocwSec);
-  ocwDamp = ocwUpW * mix(ocwOffRoadDamp, 1.0, ocwRoad) * (ocwDO + (ocwSector(ocwDampLine, ocwSec) - ocwDO) * ocwShare);
-  ocwFilm = ocwUpW * mix(ocwOffRoadFilm, 1.0, ocwRoad) * (ocwFO + (ocwSector(ocwFilmLine, ocwSec) - ocwFO) * ocwShare);
-  ocwPud = ocwUpW * ocwRoad * ocwSector(ocwPuddle, ocwSec) * clamp(ocwM.b, 0.0, 1.0) * (1.0 - ocwShare);
+  if (ocwRoad > 0.5 && ocwUpW > 0.0) {
+    // Divide by coverage at the verge. Empty texels are transparent black.
+    vec3 encoded = ocwM.rgb * (255.0 / ocwM.a) - 128.0;
+    float lateral = encoded.r * (ocwMaxD / 127.0);
+    float lap = dot(encoded.gb, encoded.gb) > 0.01 ? fract(atan(encoded.b, encoded.g) * RECIPROCAL_PI2) : 0.0;
+    if (ocFieldSize.z > 0.0) {
+      vec4 layers = ocWaterLayers(lap, lateral, vOcWorld.xz, ocFootprint);
+      ocwDamp = ocwUpW * layers.r;
+      ocwFilm = ocwUpW * layers.g;
+      ocwPud = ocwUpW * layers.b;
+      ocLocalRain = layers.a;
+    } else {
+      float ocwSec = 0.0;
+      for (int k = 1; k < OCW_SECTORS; k++) {
+        ocwSec += step(ocwBounds[k], lap);
+      }
+      float ocwShare = 1.0 - smoothstep(ocwInnerHalf, ocwOuterHalf, abs(lateral));
+      ocwDamp = ocwUpW * mix(ocwSector(ocwDampOff, ocwSec), ocwSector(ocwDampLine, ocwSec), ocwShare);
+      ocwFilm = ocwUpW * mix(ocwSector(ocwFilmOff, ocwSec), ocwSector(ocwFilmLine, ocwSec), ocwShare);
+      float low = clamp((length(encoded.gb) - 96.0) / 31.0, 0.0, 1.0);
+      ocwPud = ocwUpW * ocwSector(ocwPuddle, ocwSec) * low * (1.0 - ocwShare);
+    }
+  } else {
+    ocwDamp = ocwUpW * ocwOffRoadDamp * ocwDampOff[0];
+    ocwFilm = ocwUpW * ocwOffRoadFilm * ocwFilmOff[0];
+  }
   diffuseColor.rgb *= max(0.0, 1.0 - ocwDarkDamp * ocwDamp - ocwDarkFilm * ocwFilm - ocwDarkPuddle * ocwPud);
 }
 `;
@@ -241,6 +282,7 @@ if (ocwWetOn > 0.5) {
 
 const FRAGMENT_METALNESS = /* glsl */ `
 if (ocwWetOn > 0.5) metalnessFactor = max(metalnessFactor, ocwMetalDry + (ocwMetalWet - ocwMetalDry) * max(ocwFilm, ocwPud));
+if (ocFieldSize.z > 0.0 && ocwRoad > 0.5 && ocwDamp > 0.0) metalnessFactor = ocwMetalDry * (1.0 - max(ocwFilm, ocwPud));
 `;
 
 /** Inject the world-wet chunks into a three.js shader (`onBeforeCompile`'s argument). Exported for tests. */
@@ -254,6 +296,7 @@ export const patchWorldWetShader = (shader, uniforms, cfg = LOOK.wet) => {
     .replace("#include <map_fragment>", `#include <map_fragment>\n${FRAGMENT_WET}`)
     .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n${FRAGMENT_ROUGHNESS}`)
     .replace("#include <metalnessmap_fragment>", `#include <metalnessmap_fragment>\n${FRAGMENT_METALNESS}`);
+  shader.fragmentShader = patchFilmLighting(shader.fragmentShader, "vOcWorld.xz", "ocwFilm", "ocwPud", "ocwRoad");
   return shader;
 };
 
@@ -298,6 +341,8 @@ const sharedUniforms = (cfg, hook) => {
     SHARED[key] = { value: Array.isArray(value) ? value.slice() : value };
   });
   Object.assign(SHARED, {
+    ...filmUniforms(cfg),
+    ocwBounds: { value: [] },
     ocwMask: { value: null },
     ocwMin: { value: new THREE.Vector2() },
     ocwSpan: { value: 1 },
@@ -331,6 +376,7 @@ export const enableWorldWet = (materials, mask, { cfg = LOOK.wet, hook = LOOK.ra
   texture.needsUpdate = true;
   const uniforms = sharedUniforms(cfg, hook);
   uniforms.ocwMask.value = texture;
+  uniforms.ocwBounds.value = Array.from({ length: cfg.sectors }, (_, i) => mask.bounds?.[i] ?? i / cfg.sectors);
   uniforms.ocwMin.value.set(mask.minX, mask.minZ);
   uniforms.ocwSpan.value = mask.span;
   uniforms.ocwMaxD.value = mask.maxLineDistM;
@@ -340,7 +386,7 @@ export const enableWorldWet = (materials, mask, { cfg = LOOK.wet, hook = LOOK.ra
     material.userData.ocWorldWet = true;
     const previous = material.onBeforeCompile;
     material.onBeforeCompile = (shader, renderer) => {
-      if (typeof previous === "function") previous(shader, renderer);
+      if (typeof previous === "function") previous.call(material, shader, renderer);
       patchWorldWetShader(shader, uniforms, cfg);
     };
     const previousKey = material.customProgramCacheKey?.bind(material);
@@ -351,14 +397,18 @@ export const enableWorldWet = (materials, mask, { cfg = LOOK.wet, hook = LOOK.ra
     uniforms,
     texture,
     update: (look) => {
+      updateFilm(uniforms, look);
       Object.entries(worldWetValues(look, cfg)).forEach(([key, value]) => {
         if (Array.isArray(value)) value.forEach((v, k) => (uniforms[key].value[k] = v));
         else uniforms[key].value = value;
       });
     },
     dispose: () => {
-      uniforms.ocwWetOn.value = 0;
-      if (uniforms.ocwMask.value === texture) uniforms.ocwMask.value = null;
+      if (uniforms.ocwMask.value === texture) {
+        uniforms.ocwWetOn.value = 0;
+        uniforms.ocwMask.value = null;
+        disposeFilm(uniforms);
+      }
       texture.dispose();
     },
   };

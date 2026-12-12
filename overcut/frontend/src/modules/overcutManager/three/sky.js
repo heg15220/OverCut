@@ -19,6 +19,7 @@
  */
 
 import LOOK from "../data/balance/view-look.json";
+import ATMOSPHERE from "../data/balance/atmosphere.json";
 import SITES from "../data/circuits/sites.json";
 
 export const VIEW_LOOK = LOOK;
@@ -272,12 +273,13 @@ export const domeParamsFor = (cloud) => {
  * `{lat, lon, date, hour, tzHours?, northDeg?, layoutId?, state, humidity?}` →
  * `{sun, light, fogDensity, dome, cloud}`.
  */
-export const lookAt = ({ lat, lon, date, hour, tzHours, northDeg, layoutId, state = 0, humidity } = {}) => {
+export const lookAt = ({ lat, lon, date, hour, tzHours, northDeg, layoutId, state = 0, humidity, cover, film = 0 } = {}) => {
   const sun = sunDirection(lat, lon, date, hour, { tzHours, northDeg, layoutId });
-  const cloud = cloudCoverOf(state);
+  const cloud = Number.isFinite(cover) ? clamp(cover, 0, 1) : cloudCoverOf(state);
   return {
     sun,
     cloud,
+    film,
     light: lightingFor({ elevationDeg: sun.elevationDeg, cloud }),
     fogDensity: fogDensityFor(humidity),
     dome: domeParamsFor(cloud),
@@ -343,6 +345,10 @@ export const lookContextFor = ({ circuit, year, tau = 0, session = null, weather
   const start = hourOf(session?.startLocal) ?? hourOf(site.startLocal) ?? SESSION.defaultStartHour;
   const state = weather && weather.state !== undefined && weather.state !== null ? weather.state : wet ? SESSION.wetState : SESSION.dryState;
   const rh = Number.isFinite(humidity) ? humidity : Number.isFinite(weather?.humidity) ? weather.humidity : LOOK.fog.defaultHumidity;
+  // Quantise only the slow rig. The moving volume keeps its continuous clock between changes.
+  const { cloudIntervals, filmIntervals, wetFilmMm } = ATMOSPHERE;
+  const cover = weather?.radar?.cloud;
+  const water = weather?.waterMm?.off ?? weather?.waterMm?.line ?? weather?.waterMm;
   return {
     lat: site.lat,
     lon: site.lon,
@@ -351,6 +357,8 @@ export const lookContextFor = ({ circuit, year, tau = 0, session = null, weather
     tzHours: Number.isFinite(session?.tzHours) ? session.tzHours : site.tzHours,
     layoutId: circuit?.splineId ?? null,
     state,
+    cover: Number.isFinite(cover) ? Math.round(clamp(cover, 0, 1) * cloudIntervals) / cloudIntervals : undefined,
+    film: Number.isFinite(water) ? Math.round(clamp(water / wetFilmMm, 0, 1) * filmIntervals) / filmIntervals : 0,
     humidity: rh,
   };
 };
@@ -361,6 +369,8 @@ export const lookIsStale = (last, ctx) =>
   !ctx ||
   last.date !== ctx.date ||
   last.state !== ctx.state ||
+  last.cover !== ctx.cover ||
+  last.film !== ctx.film ||
   last.layoutId !== ctx.layoutId ||
   last.humidity !== ctx.humidity ||
   Math.abs((last.hour - ctx.hour) * 3600) >= SESSION.updateSec - 1e-6;

@@ -52,6 +52,8 @@ export const weatherViewOf = (input) => {
     humidity: finite(w.humidity) ? w.humidity : null,
     source: "engine",
   };
+  if (w.radar) view.radar = w.radar;
+  if (w.surface) view.surface = w.surface;
   if (offSectors) view.waterMm.offSectors = offSectors.map((h) => nonNeg(h));
   return view;
 };
@@ -76,6 +78,15 @@ export const frameWeatherFor = ({ weather = null, wet = false, cfg = LOOK.rain.h
     humidity: null,
     source: "flag",
   };
+};
+
+/** Camera position on the cyclic rain transect. A dry sector can still have puddles. */
+export const localRainOf = (frame, progress) => {
+  const samples = frame.surface?.rain;
+  if (!samples?.length || !finite(progress)) return frame.rainRate;
+  const p = (progress - Math.floor(progress)) * samples.length;
+  const j = Math.floor(p);
+  return samples[j % samples.length] * (1 - (p - j)) + samples[(j + 1) % samples.length] * (p - j);
 };
 
 /** Whether rain is falling in a frame weather (streaks, rain fog, the wet light). */

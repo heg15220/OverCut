@@ -59,6 +59,10 @@ import { BROADCAST, broadcastViewOf, lapClockOf, showsIn } from "./broadcastMode
 import { sessionConditionsOf } from "./hudConditions";
 import { localClockOf } from "../engine/sessionSim/session";
 import { sessionLookOf, sessionWeatherOf } from "../three/lighting/session";
+import { mandatoryDryTyre } from "../engine/sessionSim/sessionClimate";
+import { liveView } from "../engine/weather/live";
+import { useRainChance } from "./useRainChance";
+import WeatherRadar from "./WeatherRadar";
 import RaceStage from "./RaceStage";
 import { COMPOUND, PROGRAM, QUALI_STYLE, lapTime, t } from "./texts";
 import { canRender3D } from "../three/support";
@@ -397,9 +401,11 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [engine, engine.segment, year],
   );
-  // VIEW-19 (review, mixed conditions): the session engine's wetness as the view's weather (water, rain light,
-  // wet paint by degree); the session has no per-lap timeline, so no weatherAhead (three/lighting/session.js).
-  const sessionWeather = useMemo(() => sessionWeatherOf(engine.wetness), [engine.wetness]);
+  // RF-SIM-11: the circuit, timing and audio read the same film. The team's
+  // forecast refreshes on the radar clock, including after a jump in time.
+  const live = engine.liveWeather;
+  const sessionWeather = live ? liveView(live) : sessionWeatherOf(engine.wetness);
+  const forecast = useRainChance(sessionWeather?.radar) ?? rainChance;
   const flag = engine.flag || now >= segment.duration;
   const over = engine.over;
   const alive = engine.cars.filter((car) => !car.eliminated);
@@ -467,7 +473,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
       const st = statuses[car.id];
       const compound = st.record?.compound || car.compound;
       return {
-        car: { ...car, compound },
+        car: { ...car, compound, spray: live ? engine.cars.find((entry) => entry.id === car.id)?.spray : undefined },
         code: code(car.name),
         pose: continuity.pose(car, now, sessionCarAt(engine, car, now, circuit)),
         row: { position: positionOf[car.id] },
@@ -493,8 +499,9 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
       playing: playing && !engine.over,
       mode: cameraMode,
       focusId,
-      // HUD-C3 (AUD-C5): each car's compound (the tyre of its run) for the colour of its spray's hiss.
-      cars: stageCars.map((item) => ({ id: item.car.id, teamId: item.car.teamId, compound: item.car.compound ?? null, pose: item.pose })),
+      // AUD-C5: compound and local spray.
+      cars: stageCars.map((item) => ({ id: item.car.id, teamId: item.car.teamId, compound: item.car.compound ?? null, spray: item.car.spray, pose: item.pose })),
+      weather: sessionWeather,
       wetness: engine.wetness || 0,
       // AUD-C3 (HUD-C2, F1M24-CHINA §1.5 «Radio en sesiones»): the session's log and its engineer's radio with the race's
       // shape (SES-C1), the radio with the side of each of your cards for its pan.
@@ -553,7 +560,7 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
     ? t("Vuelta única: cada coche sale en su turno", "Single lap: each car goes out in its slot")
     : segment.lapLimit
       ? t(`Máximo ${segment.lapLimit} vueltas por piloto`, `${segment.lapLimit} laps per driver at most`)
-      : segment.tyre
+      : mandatoryDryTyre(engine)
         ? t(`Neumático obligatorio: ${COMPOUND[segment.tyre]().toLowerCase()} nuevo`, `Mandatory tyre: new ${COMPOUND[segment.tyre]().toLowerCase()}`)
         : segment.raceFuel
           ? t("Con el combustible de la salida (parque cerrado)", "On race fuel (parc fermé)")
@@ -688,12 +695,16 @@ export default function SessionLive({ kind, options, entrants, circuit, year, ba
         flag={flagState}
         clock={strip.clock ?? "—"}
         airTemp={strip.airC}
-        rainChance={rainChance}
+        rainChance={forecast}
+        waterMm={sessionWeather?.waterMm?.line}
+        rainRate={sessionWeather?.rainRate}
+        cloud={sessionWeather?.radar?.cloud}
         change={formatNote}
         trackTemp={strip.trackC ?? trackTemp}
         wetness={engine.wetness}
         rubber={strip.rubber}
       />
+      {live && <WeatherRadar radar={sessionWeather.radar} surface={sessionWeather.surface} circuit={circuit} />}
 
       <div className="lv-stage">
         {in3D ? (
@@ -1007,7 +1018,7 @@ function RunCard({ kind, engine, user, status, position, danger, flag, over, pla
           )}
           <div className="lv-ctl lv-ctl--stack">
             <span>{t("Neumático", "Tyre")}</span>
-            <TyrePicker sets={car.tyres} compound={segment.tyre || plan.compound} set={plan.set} locked={Boolean(segment.tyre)} wet={engine.wetness >= 0.15} onChange={(patch) => onPlan(patch)} />
+            <TyrePicker sets={car.tyres} compound={mandatoryDryTyre(engine) || plan.compound} set={plan.set} locked={Boolean(mandatoryDryTyre(engine))} wet={Boolean(engine.liveWeather) || engine.wetness >= 0.15} onChange={(patch) => onPlan(patch)} />
           </div>
           <div className="lv-ctl lv-ctl--stack">
             <span>{qualifying ? t("Intentos", "Attempts") : t("Vueltas", "Laps")}</span>

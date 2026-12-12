@@ -1,0 +1,43 @@
+{
+  "$comment": "RF-SIM-11, RF-3D-04, RNF-02/05/07. View only. Wind in world m/s, diameters in mm and times in seconds. No additional particles beyond view-look.rain quality budgets.",
+  "rain": {
+    "$comment": "Atlas et al. (1973), fit to Gunn & Kinzer, sea level. D in [0.6,5.8] mm. https://ntrs.nasa.gov/api/citations/19830016998/downloads/19830016998.pdf#page=190. Sample range, apparent shutter and luminance are artistic rescaling for single pixel lines. See https://www.cs.columbia.edu/CAVE/databases/rain_streak_db/rain_streak.php",
+    "terminalMps": 9.65,
+    "deltaMps": 10.3,
+    "decayPerMm": 0.6,
+    "diameterMm": [0.65, 3.8],
+    "shutterSec": 0.035,
+    "onboardShutterSec": 0.012,
+    "onboardMps": 30,
+    "nearBoxScale": 0.61,
+    "softNearM": 2.4,
+    "tailAlpha": 0.32,
+    "opacity": [0.46, 1],
+    "heavyMmH": 12
+  },
+  "plume": {
+    "$comment": "Design, not CFD. Coarse wheel ejecta and a mist entrained by the wake are represented separately. Kabanovs et al. (2019), simplified vehicle, https://www.sciencedirect.com/science/article/pii/S0167610518307669. Mean accelerations and wind response require circuit calibration.",
+    "gravityMps2": 9.80665,
+    "jetLifeSec": 0.48,
+    "jetLiftMps": [1.4, 3.8],
+    "jetCarry": 0.55,
+    "jetDispersionMps": 2.6,
+    "jetSizeM": [0.28, 1.05],
+    "mistWindSec": 0.24,
+    "jetWindSec": 0.72,
+    "mistSettleMps": 0.22,
+    "mistExpand": 1.35,
+    "curlM": 0.72,
+    "curlHz": 0.8,
+    "nearFadeM": 3.5,
+    "rearOffsetM": 1.6,
+    "wheelBias": 0.75
+  },
+  "lens": {
+    "$comment": "Design. Pinned drops move outward in the slipstream and down under gravity. Screen heights per life, adjusted by the drop radius. Edge sheen assumes uncoated water.",
+    "gravityUv": 0.075,
+    "airUv": 0.18,
+    "crosswindUvPerMps": 0.008,
+    "rimGain": 0.13
+  }
+}

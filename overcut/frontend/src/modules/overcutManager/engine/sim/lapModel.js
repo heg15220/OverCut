@@ -22,7 +22,8 @@ import {
   wetnessOn,
 } from "../race";
 
-export const wetnessAt = wetnessOn;
+// Lapped drivers share the leader's physical track at this instant.
+export const wetnessAt = (state, lap) => state._sim?.field?.wetness ?? wetnessOn(state, lap);
 
 /** Events carry the lap of the car they are about (raceClock times them on that car's lap). */
 export const pushEvent = (state, lap, event) => quickPushEvent(state, event, lap);

@@ -23,6 +23,8 @@
  */
 
 import LOOK from "../../data/balance/view-look.json";
+import A from "../../data/balance/atmosphere.json";
+import { attachVolume, cloudLattice, createVolume, seedVolume, setVolume } from "./atmosphere";
 import { hash01, seedFor } from "../rain/seeded";
 import { smoothstep } from "./rig";
 
@@ -56,8 +58,9 @@ export const cloudWindOf = (seedText, cfg = S) => {
 };
 
 /** Offset of the cloud field after `tau` seconds of race clock (metres): the wind times the clock. */
-export const cloudCookieOffset = ({ seedText, tau = 0 } = {}, cfg = S) => {
-  const wind = cloudWindOf(seedText, cfg);
+export const cloudCookieOffset = ({ seedText, tau = 0, radar } = {}, cfg = S) => {
+  const wind = Number.isFinite(radar?.windX) && Number.isFinite(radar?.windY)
+    ? { x: radar.windX, z: radar.windY } : cloudWindOf(seedText, cfg);
   const t = Number.isFinite(tau) ? tau : 0;
   return { x: wind.x * t, z: wind.z * t };
 };
@@ -70,9 +73,9 @@ export const valueNoise2 = (seed, u, v) => {
   const fv = v - j;
   const su = fu * fu * (3 - 2 * fu);
   const sv = fv * fv * (3 - 2 * fv);
-  const at = (a, b) => hash01(seed, (a & 0xffff) * 65536 + (b & 0xffff));
-  const top = at(i, j) + (at(i + 1, j) - at(i, j)) * su;
-  const bottom = at(i, j + 1) + (at(i + 1, j + 1) - at(i, j + 1)) * su;
+  const at = (a, b) => cloudLattice(seed, a, b) / 255;
+  const top = at(i, j) * (1 - su) + at(i + 1, j) * su;
+  const bottom = at(i, j + 1) * (1 - su) + at(i + 1, j + 1) * su;
   return top + (bottom - top) * sv;
 };
 
@@ -112,11 +115,11 @@ export const coveredMeanOf = (seedText, cloud, cfg = S) => {
  * a cloud, with mean 1 over the field (see the header). 1 when the cover is out of range or the quality has
  * no cloud shadows.
  */
-export const cloudLightAt = ({ seedText, tau = 0, x = 0, z = 0, cloud = 0, quality = "medium" } = {}, cfg = S) => {
+export const cloudLightAt = ({ seedText, tau = 0, x = 0, z = 0, cloud = 0, quality = "medium", drift } = {}, cfg = S) => {
   if (!cloudShadowsFor(cloud, quality, cfg)) return 1;
   const amplitude = cloudAmplitudeOf(cloud, cfg);
   if (!(amplitude > 0)) return 1;
-  const off = cloudCookieOffset({ seedText, tau }, cfg);
+  const off = drift ?? cloudCookieOffset({ seedText, tau }, cfg);
   const n = valueNoise2(seedsOf(seedText).field, (x - off.x) / cfg.cellM, (z - off.z) / cfg.cellM);
   const covered = coveredOf(n, cloud, cfg);
   const k = kastenCzeplakOf(cloud);
@@ -125,6 +128,39 @@ export const cloudLightAt = ({ seedText, tau = 0, x = 0, z = 0, cloud = 0, quali
   const c = mean > 0 ? clamp(1 - (1 - k) / mean, 0, 1) : 1;
   const mask = (1 - covered * (1 - c)) / k;
   return 1 + (mask - 1) * amplitude;
+};
+
+/**
+ * One race-clock update for both domes and the normalised light on the subject.
+ * The global key samples the same coverage lattice along the ray to the sun,
+ * at mid-layer height. Cloud edges on the sky also carry fine 3D erosion.
+ * Below the horizon only atmospheric fill and floodlighting remain.
+ */
+export const updateCloudSky = (state, focus, tau, weather) => {
+  const { lightRig: rig, nightDome, dome, quality, cloudSeed: seedText, camera } = state;
+  // After a qualifying break the local lap clock resets, but the air mass has travelled on.
+  const t = Number.isFinite(weather?.radar?.seconds) ? weather.radar.seconds : Number.isFinite(tau) ? tau : 0;
+  const drift = cloudCookieOffset({ seedText, tau: t, radar: weather?.radar });
+  if (!nightDome.volume) {
+    nightDome.volume = createVolume();
+    const volume = nightDome.volume;
+    nightDome.material.addEventListener("dispose", () => volume.dispose());
+    attachVolume(nightDome.material, volume, quality);
+  }
+  const field = nightDome.volume;
+  seedVolume(field, seedsOf(seedText).field, weather?.radar?.key);
+  setVolume(field, rig, camera, drift, t);
+  if (dome && !dome.material.uniforms.ocCoverage) {
+    attachVolume(dome.material, field, quality, true);
+    // Let opaque circuit geometry reject occluded sky fragments before the march.
+    dome.renderOrder = Number.MAX_SAFE_INTEGER;
+  }
+  const dir = rig.sun.dir;
+  if (dir.y <= 0) return 1;
+  const layer = field.uniforms.ocLayer.value;
+  const path = Math.max(0, layer.x + layer.y / 2 - (focus.y || 0)) / dir.y;
+  const mask = cloudLightAt({ seedText, drift, x: focus.x + dir.x * path, z: focus.z + dir.z * path, cloud: rig.cloud, quality });
+  return 1 + (mask - 1) * (1 - smoothstep(A.maxRangeM / 2, A.maxRangeM, path));
 };
 
 /**

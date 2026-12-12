@@ -1572,7 +1572,16 @@ export const beginLapWorld = (state, lap) => {
   aiTeamOrders(state, lap);
   // RF-SIM-11: this lap's water for real - the previous lap's with the cars running now, the
   // safety car and the track temperature (engine/weather updateLapWater; lap 0 is the start).
-  if (weather.sectors && lap >= 1 && lap <= state.laps) {
+  const field = state._sim?.field;
+  if (field && lap >= 1 && lap <= state.laps) {
+    // Snapshot the shared field at the line. Never run the aggregate solver on
+    // top of the wheel passes, or the same cars would dry the track twice.
+    weather.water[lap] = field.stats.line;
+    weather.offLine[lap] = field.stats.off;
+    weather.sectors[lap] = field.stats.sectors;
+    weather.offSectors[lap] = field.stats.offSectors;
+    weather.wetness[lap] = field.wetness;
+  } else if (weather.sectors && lap >= 1 && lap <= state.laps) {
     const cars = state.cars.reduce((count, car) => count + (car.status === "running" ? 1 : 0), 0);
     updateLapWater(weather, lap, { cars, sc: Boolean(state.safetyCar), trackC: state.trackTemp ?? 30, baseLap: state.race.baseLap });
   }

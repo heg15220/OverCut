@@ -101,7 +101,9 @@ import { setupDistance } from "../setup";
 import { buildProfile, circuitIdOf, garageExitAt, garageExitProfile, laneGeometry, limitSpeed, pitLinesFor, PIT_LANE_BALANCE, sampleProfile } from "../sim/pitLane";
 import { distanceAtTimeShare, timeShareAtDistance } from "../trackGeometry";
 import { circuitFor } from "../venue";
-import { climateFor, hourlyConditions } from "../weather";
+import { climateFor, gripRatio, hourlyConditions, sprayLevelOf, sprayLossOf, wetTyreAgeTime } from "../weather";
+import { waterAt } from "../weather/surface";
+import { advanceClimate, mandatoryDryTyre, sessionWetCompound, startClimateSegment } from "./sessionClimate";
 import { SESSION_BALANCE as B, sessionFormat, tyreAllocation } from "./formats";
 import { TRAFFIC as TRAFFIC_ALL, drawImpeding, impedingPenaltyOf, sessionAeroOf, sessionWingsOf, trafficContextOf, trafficStep } from "./stepSession";
 import { YIELD, lateralAt, lateralTargetOf, mayMoveAt, moveLateral, moveZonesOf, sideBySideOf, passRoomOf, roomBesideAt, warnSecOf, yieldOffsetOf, yieldSideAt, yieldSideOver } from "./trafficGps";
@@ -193,6 +195,10 @@ export const localClockOf = (state, tau = state.clock, segmentIndex = state.segm
 export const sessionConditions = (state, tau = state.clock) => {
   const clock = localClockOf(state, tau);
   if (!clock) return null;
+  if (state.liveWeather) {
+    const { airC, trackC } = state.liveWeather;
+    return { ...state.climate.clock.conditions, localClock: clock, hour: clock.hour, airC: Math.round(airC * 10) / 10, trackC: Math.round(trackC * 10) / 10 };
+  }
   return { localClock: clock, ...hourlyConditions({ race: state.climateRace, hour: clock.seconds / 3600, diurnal: B.clock.diurnal }) };
 };
 
@@ -467,9 +473,12 @@ const metresToEntry = (state, share, thisLap, record = null) => {
  * garage exit and the in-lap drive (SES-2). Each team has its box along the lane in entry order.
  */
 export const createSession = ({
-  kind, entrants, race, era, seed, wetness = 0, practice = {}, raceFuel = {}, runOrder = null, sectorShares = [1 / 3, 2 / 3], pitEntryShare = null, tyres = null,
+  kind, entrants, race, era, seed, wetness: fixedWetness, practice = {}, raceFuel = {}, runOrder = null, sectorShares = [1 / 3, 2 / 3], pitEntryShare = null, tyres = null,
+  liveClimate = false, forecastAccuracy, weatherStart = null,
   sessionName = null, setups = null, crews = null, circuit = null, traffic = true,
 }) => {
+  // RF-SIM-11: a numeric override is a controlled fixed-weather scenario, including a forced dry run.
+  const wetness = fixedWetness ?? 0;
   const rules = rulesFor(era);
   const built = circuit || circuitFor(race, rules.year);
   // Boxes in entry order of the teams, as the view lays the garages out (share 0..1 along the slots).
@@ -532,6 +541,9 @@ export const createSession = ({
   };
   // The built circuit stays out of the serialised state (it is geometry, rebuilt from the race).
   Object.defineProperty(state, "circuit", { value: built, enumerable: false, writable: true });
+  if (liveClimate && !Number.isFinite(fixedWetness)) {
+    state.climate = { startState: weatherStart, accuracy: forecastAccuracy, wetSeconds: 0, seconds: 0 };
+  }
   state.cars.forEach((car) => {
     const exit = exitProfileOf(state, car.box);
     car.lane = { exitSec: exit ? exit.T : 0, toLimitEnd: exit ? exit.toLimitEnd : 0, metres: exit ? exit.metres : 0, inSec: inLaneSecOf(state, car.box) };
@@ -563,6 +575,7 @@ const startSegment = (state, index) => {
     const garage = Math.max(0, ...state.cars.map((car) => B.garage.exit.rollOutSec + (car.lane?.exitSec ?? 0)));
     segment.duration = order.length * segment.spacing + garage + state.baseLap * (B.laps.outLap + 1);
   }
+  if (state.climate) startClimateSegment(state, segmentStartsOf(state.segments)[index]);
   state.cars.forEach((car) => {
     car.history = [];
     car.state = "garage";
@@ -607,9 +620,7 @@ const startSegment = (state, index) => {
 /** The softest dry compound of the era (the qualifying tyre), or the right one for the water. */
 const qualifyingCompound = (state) => {
   const rules = rulesFor(state.era);
-  if (state.wetness >= 0.62) return "wet";
-  if (state.wetness >= 0.24) return "inter";
-  return dryCompounds(rules)[0];
+  return sessionWetCompound(state) || dryCompounds(rules)[0];
 };
 
 /** What a rival pit wall plans for this segment: when each run goes out and what it does. */
@@ -619,7 +630,7 @@ const rivalPlans = (state, car, segment) => {
   const duration = segment.duration;
   const rules = rulesFor(state.era);
   const dry = dryCompounds(rules);
-  const wetTyre = state.wetness >= 0.62 ? "wet" : state.wetness >= 0.24 ? "inter" : null;
+  const wetTyre = sessionWetCompound(state);
   if (state.kind === "practice") {
     const hardest = wetTyre || dry[dry.length - 1];
     const middle = wetTyre || dry[Math.floor((dry.length - 1) / 2)];
@@ -635,7 +646,7 @@ const rivalPlans = (state, car, segment) => {
     });
   }
   if (segment.singleLap) return [];
-  const compound = segment.tyre || qualifyingCompound(state);
+  const compound = mandatoryDryTyre(state) || qualifyingCompound(state);
   const pushes = () => (stream.chance(ai.twoPushChance) ? 2 : 1);
   const fuelFor = (push) => (segment.raceFuel && car.raceFuel ? car.raceFuel : 2 + push * 2);
   if (segment.duration >= 45 * 60) {
@@ -678,7 +689,7 @@ export const sanitisePlan = (state, car, plan = {}) => {
   let fuel = clamp(Math.round(plan.fuel ?? needed + (spec.fuelExtra ?? 0)), Math.max(minFuel, Math.min(needed, maxFuel)), maxFuel);
   // Race fuel (2003-2009): declared on the first run, kept to the flag (parc fermé).
   if (segment.raceFuel) fuel = car.declaredFuel ?? clamp(Math.round(plan.fuel ?? car.raceFuel ?? needed), Math.max(minFuel, needed), maxFuel);
-  const compound = segment.tyre || (car.tyres.some((set) => set.compound === plan.compound) ? plan.compound : defaultCompound(state));
+  const compound = mandatoryDryTyre(state) || (car.tyres.some((set) => set.compound === plan.compound) ? plan.compound : defaultCompound(state));
   const out = { programme, laps, push, fuel, compound, set: segment.newTyre ? "new" : plan.set === "used" ? "used" : "new", style: STYLES.includes(plan.style) ? plan.style : spec.style };
   if (segment.fuelBurn) out.burn = burn;
   // trabajo-garaje: a setup asked for the run (sliders 0..100), kept as given.
@@ -688,9 +699,10 @@ export const sanitisePlan = (state, car, plan = {}) => {
 
 /** The tyre a plan starts with when none is given. */
 export const defaultCompound = (state) => {
-  const segment = currentSegment(state);
-  if (segment?.tyre) return segment.tyre;
-  if (state.wetness >= 0.24) return qualifyingCompound(state);
+  const mandatory = mandatoryDryTyre(state);
+  if (mandatory) return mandatory;
+  const wet = sessionWetCompound(state);
+  if (wet) return wet;
   const dry = dryCompounds(rulesFor(state.era));
   return state.kind === "practice" ? dry[dry.length - 1] : dry[0];
 };
@@ -725,9 +737,17 @@ const cleanTimedOf = (state, car, ahead = 0) => {
   const set = car.run.set;
   const style = B.pace.styles[plan.style] || B.pace.styles.normal;
   const fuelCost = Math.max(0, car.fuel - ahead) * state.fuelPerLap;
-  const wet = state.wetness;
+  // Live laps start on the dry qualifying baseline. Account for tyre wear once
+  // and add the physical grip cost once, corrected locally as the car moves.
+  const wet = state.liveWeather ? 0 : state.wetness;
   const ref = Math.min(...[...dryCompounds(rulesFor(state.era)), "inter", "wet"].map((compound) => tyreTime({ compound, age: 1, wetness: wet, era: state.era })));
-  const tyre = tyreTime({ compound: set.compound, age: Math.max(1, set.laps + ahead), wetness: wet, era: state.era }) - ref;
+  const age = Math.max(1, set.laps + ahead);
+  let tyre = tyreTime({ compound: set.compound, age, wetness: wet, era: state.era }) - ref;
+  if (state.liveWeather) {
+    const h = state.liveWeather.stats.line;
+    if (set.compound === "wet" || set.compound === "inter") tyre = wetTyreAgeTime(set.compound, age, h);
+    tyre += state.baseLap * (gripRatio(set.compound, h, state.year) - 1);
+  }
   const evolution = (state.evolution.startSec ?? 0) + Math.max(state.evolution.max, state.carry + state.fieldLaps * state.evolution.perFieldLap);
   const offset = B.programmes[plan.programme]?.offset ? B.pace[B.programmes[plan.programme].offset] : 0;
   return car.base + style.time + offset + tyre + fuelCost + evolution;
@@ -771,7 +791,8 @@ const lapTimeOf = (state, car, kind) => {
     // PF-2: drawn at the start of the lap before when a slow lap was due next (the same draw, in the same order).
     const jitter = Number.isFinite(car.nextJitter) ? car.nextJitter : car.stream.normal(0, 0.6);
     car.nextJitter = null;
-    return { time: state.baseLap * factor + fuelCost + jitter, sectors: null };
+    const grip = state.liveWeather ? gripRatio(set.compound, state.liveWeather.stats.line, state.year) : 1;
+    return { time: state.baseLap * factor * grip + fuelCost + jitter, sectors: null };
   }
   const wet = state.wetness;
   const clean = cleanTimedOf(state, car);
@@ -1215,6 +1236,7 @@ const beginLap = (state, car, kind, at, garageExit = null) => {
   if (kind === "push" || kind === "timed") {
     record.flying = time;
     record.sectors = sectors;
+    if (state.liveWeather) record.grip = gripRatio(record.compound, state.liveWeather.stats.line, state.year);
     let yellow = null;
     if (mistake) {
       record.mistake = true;
@@ -1511,6 +1533,11 @@ const handleDue = (state, car, at) => {
     return;
   }
   car.aiPlans.shift();
+  if (state.liveWeather && next) {
+    // Re-evaluate the automated call on departure, preserving a planned dry compound on dry asphalt.
+    const wet = sessionWetCompound(state);
+    if (wet || ["inter", "wet"].includes(next.plan.compound)) next.plan.compound = wet || defaultCompound(state);
+  }
   if (next && at < segment.duration && leave(state, car, sanitisePlan(state, car, next.plan), at) && next.heldSec) {
     // The wait for a gap shows on the departure.
     const out = state.events[state.events.length - 1];
@@ -2249,6 +2276,45 @@ const passAround = (state, fast, slow, catchAt, zones, to) => {
   return true;
 };
 
+/**
+ * RF-SIM-11. Sample every car against the SAME film, then advance the field
+ * once. The GPS is in metres along the lap and metres off the racing line.
+ * A stationary car, a garage exit and the pit lane displace no track water.
+ * Lens/audio layers multiply spray level by speed, so publish depth only.
+ */
+const applyClimate = (state, to) => {
+  const live = state.liveWeather;
+  const length = state.circuit.length;
+  const passes = [];
+  for (const car of state.cars) {
+    car.spray = 0;
+    const record = car.record;
+    if (!record || (!live.hasWater && !(record.grip > 1))) continue;
+    const at = state.clock;
+    if (record.garageExit?.trackAt > at) continue;
+    const start = metresAt(state, car, at);
+    if (start === null) continue;
+    const from = start / length;
+    const lateral = clamp(lateralAt(car, at) / live.surface.halfM, -1, 1);
+    const h = waterAt(live.surface, fracOf(from), lateral);
+    if (isTimedLap(record) && record.end > to + EPS) {
+      // Fraction of this tick lost relative to the film budgeted at
+      // lap start. The timing warp also moves the sector and any yellow.
+      const local = gripRatio(record.compound, h, state.year) + sprayLossOf(h, car.traffic?.gapSec, state.year) / state.baseLap;
+      const delta = state.dt * (1 - record.grip / local);
+      if (Math.abs(delta) > EPS) {
+        shiftLapAt(state, record, at, delta);
+        if (record.yellowHit || state.yellowUntil > at) planYellowHit(state, car, at);
+      }
+    }
+    const end = metresAt(state, car, to);
+    if (end === null || !(end > start)) continue;
+    car.spray = sprayLevelOf(h, state.year);
+    passes.push({ from, to: end / length, lateral, speed: (end - start) / state.dt, compound: record.compound });
+  }
+  advanceClimate(state, passes);
+};
+
 /** One fixed step of session time: every lap end and departure inside it, in time order. */
 export const stepOnce = (state) => {
   if (state.over || state.done) return state;
@@ -2256,6 +2322,7 @@ export const stepOnce = (state) => {
   const to = state.clock + state.dt;
   // SES-8: what the traffic does to the timed laps over this step, before anything inside it happens.
   applyTraffic(state, to);
+  if (state.liveWeather) applyClimate(state, to);
   for (let guard = 0; guard < 400; guard += 1) {
     let pick = null;
     let when = Infinity;
@@ -2780,6 +2847,7 @@ export const sessionResult = (state) => {
     tyres,
     runs: Object.fromEntries(state.cars.map((car) => [car.id, car.runs])),
     live: true,
+    ...(state.climate ? { wetness: state.climate.seconds ? round3(state.climate.wetSeconds / state.climate.seconds) : state.wetness } : {}),
     log: state.log.slice(),
   };
 };

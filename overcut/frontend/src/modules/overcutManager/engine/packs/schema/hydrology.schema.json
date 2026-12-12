@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "RF-SIM-11 / RNF-07. data/balance/hydrology.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$comment", "status", "version", "grid", "drainage", "evaporation", "traffic"],
+  "definitions": {
+    "share": { "type": "number", "minimum": 0, "maximum": 1 },
+    "positive": { "type": "number", "exclusiveMinimum": 0 }
+  },
+  "properties": {
+    "$comment": { "type": "string" },
+    "status": { "const": "NV" },
+    "version": { "const": 1 },
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rowsPerSector", "columnsPerSide", "halfM"],
+      "properties": {
+        "rowsPerSector": { "type": "integer", "minimum": 2, "maximum": 256 },
+        "columnsPerSide": { "type": "integer", "minimum": 3, "maximum": 16 },
+        "halfM": { "$ref": "#/definitions/positive" }
+      }
+    },
+    "drainage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "variation", "runoffScale", "basinThreshold", "basinMm", "valleyScaleM", "valleyMm", "retention", "intercept"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "variation": { "$ref": "#/definitions/share" },
+        "runoffScale": { "$ref": "#/definitions/positive" },
+        "basinThreshold": { "type": "number", "minimum": 0, "exclusiveMaximum": 1 },
+        "basinMm": { "$ref": "#/definitions/positive" },
+        "valleyScaleM": { "$ref": "#/definitions/positive" },
+        "valleyMm": { "type": "number", "minimum": 0 },
+        "retention": { "$ref": "#/definitions/share" },
+        "intercept": { "$ref": "#/definitions/share" }
+      }
+    },
+    "evaporation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "refAirC", "refHumidity", "refWind", "windShare", "maxMmHour"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "refAirC": { "type": "number", "minimum": 0, "maximum": 25 },
+        "refHumidity": { "$ref": "#/definitions/share" },
+        "refWind": { "$ref": "#/definitions/positive" },
+        "windShare": { "$ref": "#/definitions/share" },
+        "maxMmHour": { "$ref": "#/definitions/positive" }
+      }
+    },
+    "traffic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["$comment", "refSpeed", "maxSpeedFactor", "pickup", "shoulder", "redeposit", "splashM"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "refSpeed": { "$ref": "#/definitions/positive" },
+        "maxSpeedFactor": { "$ref": "#/definitions/positive" },
+        "pickup": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["slick", "inter", "wet"],
+          "properties": {
+            "slick": { "$ref": "#/definitions/positive" },
+            "inter": { "$ref": "#/definitions/positive" },
+            "wet": { "$ref": "#/definitions/positive" }
+          }
+        },
+        "shoulder": { "$ref": "#/definitions/share" },
+        "redeposit": { "$ref": "#/definitions/share" },
+        "splashM": { "$ref": "#/definitions/positive" }
+      }
+    }
+  }
+}

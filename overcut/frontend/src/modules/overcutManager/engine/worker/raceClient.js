@@ -46,6 +46,8 @@ export const applyTick = (mirror, tick) => {
   if (tick.events.length) mirror.events.push(...tick.events);
   if (tick.radio.length) mirror.radio.push(...tick.radio);
   if (tick.duels && tick.duels.length) mirror.duels.push(...tick.duels);
+  if (tick.weather) mirror.weatherNow = tick.weather;
+  if (Array.isArray(tick.snapshot?.spray)) mirror.spray = tick.snapshot.spray;
   mirror.clock = tick.clock;
   mirror.lap = tick.lap;
   mirror.finished = tick.finished;

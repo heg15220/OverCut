@@ -19,6 +19,7 @@
 
 import * as THREE from "three";
 import LOOK from "../../data/balance/view-look.json";
+import { attachVolume } from "./atmosphere";
 
 const E = LOOK.lighting.env;
 
@@ -111,6 +112,8 @@ const fillGradient = (u, rig, { forEnv = false } = {}, cfg = E) => {
 export const createNightDome = (radius = LOOK.sky.dome.scale * 0.9) => {
   const uniforms = gradientUniforms();
   const material = gradientMaterial(uniforms, { transparent: true });
+  // Keep the backdrop at far depth even when the camera clips before the dome radius.
+  material.vertexShader = material.vertexShader.replace("vec4(position, 1.0);", "vec4(position, 1.0); gl_Position.z = gl_Position.w;");
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 16), material);
   mesh.name = "night-dome";
   mesh.frustumCulled = false;
@@ -136,11 +139,14 @@ export const createNightDome = (radius = LOOK.sky.dome.scale * 0.9) => {
 };
 
 /** The small scene the environment is rendered from (pure THREE, no renderer): sky, sun disc, lamp ring. */
-export const environmentSceneFor = (rig, cfg = E) => {
+export const environmentSceneFor = (rig, cfg = E, volume = null) => {
   const scene = new THREE.Scene();
   const uniforms = gradientUniforms();
   fillGradient(uniforms, rig, { forEnv: true }, cfg);
   const dome = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), gradientMaterial(uniforms));
+  // Low-frequency copy of the visible cloud volume at the last scheduled bake.
+  // This borrows the night dome's seeds/textures; the temporary material owns neither.
+  if (volume) attachVolume(dome.material, volume, "reflection");
   scene.add(dome);
   const disposables = [dome.geometry, dome.material];
   // The sun's disc by day: as bright as the sun is (HDR), where the sun is (not the blended key).
@@ -180,9 +186,9 @@ export const createEnvironmentBaker = (renderer, { Generator = THREE.PMREMGenera
   let pmrem = null;
   let bakes = 0;
   return {
-    bake: (rig) => {
+    bake: (rig, state) => {
       if (!pmrem) pmrem = new Generator(renderer);
-      const { scene, dispose } = environmentSceneFor(rig, cfg);
+      const { scene, dispose } = environmentSceneFor(rig, cfg, state?.nightDome?.volume);
       const target = pmrem.fromScene(scene, cfg.blurSigma);
       dispose();
       bakes += 1;

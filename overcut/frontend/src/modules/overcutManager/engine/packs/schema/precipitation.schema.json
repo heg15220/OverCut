@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "RNF-07. Renderer settings for RF-SIM-11. Simulation data live in race-weather and hydrology.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rain", "plume", "lens"],
+  "definitions": {
+    "positive": { "type": "number", "exclusiveMinimum": 0 },
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "pair": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/definitions/positive" } }
+  },
+  "properties": {
+    "$comment": { "type": "string" },
+    "rain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["terminalMps", "deltaMps", "decayPerMm", "diameterMm", "shutterSec", "onboardShutterSec", "onboardMps", "nearBoxScale", "softNearM", "tailAlpha", "opacity", "heavyMmH"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "terminalMps": { "const": 9.65 },
+        "deltaMps": { "const": 10.3 },
+        "decayPerMm": { "const": 0.6 },
+        "diameterMm": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0.6, "maximum": 5.8 } },
+        "shutterSec": { "$ref": "#/definitions/positive" },
+        "onboardShutterSec": { "$ref": "#/definitions/positive" },
+        "onboardMps": { "$ref": "#/definitions/positive" },
+        "nearBoxScale": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "softNearM": { "$ref": "#/definitions/positive" },
+        "tailAlpha": { "$ref": "#/definitions/unit" },
+        "opacity": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/definitions/unit" } },
+        "heavyMmH": { "$ref": "#/definitions/positive" }
+      }
+    },
+    "plume": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gravityMps2", "jetLifeSec", "jetLiftMps", "jetCarry", "jetDispersionMps", "jetSizeM", "mistWindSec", "jetWindSec", "mistSettleMps", "mistExpand", "curlM", "curlHz", "nearFadeM", "rearOffsetM", "wheelBias"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "gravityMps2": { "const": 9.80665 },
+        "jetLifeSec": { "$ref": "#/definitions/positive" },
+        "jetLiftMps": { "$ref": "#/definitions/pair" },
+        "jetCarry": { "$ref": "#/definitions/unit" },
+        "jetDispersionMps": { "$ref": "#/definitions/positive" },
+        "jetSizeM": { "$ref": "#/definitions/pair" },
+        "mistWindSec": { "$ref": "#/definitions/positive" },
+        "jetWindSec": { "$ref": "#/definitions/positive" },
+        "mistSettleMps": { "$ref": "#/definitions/positive" },
+        "mistExpand": { "$ref": "#/definitions/positive" },
+        "curlM": { "$ref": "#/definitions/positive" },
+        "curlHz": { "$ref": "#/definitions/positive" },
+        "nearFadeM": { "$ref": "#/definitions/positive" },
+        "rearOffsetM": { "$ref": "#/definitions/positive" },
+        "wheelBias": { "$ref": "#/definitions/unit" }
+      }
+    },
+    "lens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gravityUv", "airUv", "crosswindUvPerMps", "rimGain"],
+      "properties": {
+        "$comment": { "type": "string" },
+        "gravityUv": { "$ref": "#/definitions/unit" },
+        "airUv": { "$ref": "#/definitions/unit" },
+        "crosswindUvPerMps": { "$ref": "#/definitions/unit" },
+        "rimGain": { "$ref": "#/definitions/unit" }
+      }
+    }
+  }
+}

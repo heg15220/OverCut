@@ -111,7 +111,9 @@ import { assetCastsShadow, atlasStemsOf, floodlitFor, keyFillIntensitiesOf, ligh
 import { lightWeatherOf } from "./lighting/transition";
 import { createFloodlights } from "./lighting/floodlights";
 import { createEnvironmentBaker, createNightDome, envIsStale, envKeyOf } from "./lighting/environment";
-import { cloudLightAt, smoothCloudLight } from "./lighting/cloudShadow";
+import { localRainOf } from "./rain/hookup";
+import { waterAt } from "../engine/weather/surface";
+import { updateCloudSky, smoothCloudLight } from "./lighting/cloudShadow";
 import { attachRainLights, flashPhaseOf, harvestingOf, pitLimitKmhFor, pitPhaseOf, rainLightLevel } from "./lighting/carLights";
 import { createWetPaint, paintMaterialsOf, wetPaintFor } from "./lighting/wetCar";
 import { wetnessOfDepth } from "../engine/weather";
@@ -184,7 +186,7 @@ const relightScene = (state, { raining, rainFog, lightRain, aheadDim }) => {
       const now = state.lightRig;
       if (state.disposed || !now) return;
       // Review 5: the view's one PMREMGenerator (lighting/environment.js createEnvironmentBaker).
-      const target = state.envBaker.bake(now);
+      const target = state.envBaker.bake(now, state);
       state.envTarget?.dispose();
       state.envTarget = target;
       state.scene.environment = target.texture;
@@ -376,8 +378,9 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
     const drops = new Float32Array(streakCapacity * 6);
     const rainGeometry = new THREE.BufferGeometry();
     rainGeometry.setAttribute("position", new THREE.BufferAttribute(drops, 3));
+    rainGeometry.setAttribute("color", new THREE.BufferAttribute(new Float32Array(streakCapacity * 8), 4));
     rainGeometry.setDrawRange(0, 0);
-    const rain = own(new THREE.LineSegments(rainGeometry, new THREE.LineBasicMaterial({ color: LOOK.lighting.particles.streakColour, transparent: true, opacity: 0.45 })), "rain");
+    const rain = own(new THREE.LineSegments(rainGeometry, new THREE.LineBasicMaterial({ color: LOOK.lighting.particles.streakColour, vertexColors: true, transparent: true, depthWrite: false, opacity: 0.45 })), "rain");
     rain.frustumCulled = false;
     rain.visible = false;
     scene.add(rain);
@@ -469,6 +472,7 @@ export default function Race3D({ circuit, year, cars, focusId, mode, wet, lights
       observer?.disconnect();
       canvas.removeEventListener("click", click);
       rainGeometry.dispose();
+      rain.material.dispose();
       sprayLayer.dispose();
       state.assetWet?.dispose();
       sparks.dispose();
@@ -1084,6 +1088,9 @@ function step(state, props, dt) {
 
   // Weather. LOOK-C4 (GS-10, VIEW-07): the engine's water and rain (or the old flag's stand-in).
   const frameWeather = frameWeatherFor({ weather, wet });
+  frameWeather.timeSec = tau ?? state.viewTime ?? 0;
+  frameWeather.quality = state.quality;
+  frameWeather.rainRate = localRainOf(frameWeather, focus?.share);
   const raining = isRaining(frameWeather);
   const rh = Number.isFinite(humidity) ? humidity : Number.isFinite(frameWeather.humidity) ? frameWeather.humidity : LOOK.fog.defaultHumidity;
   const rainFog = raining ? rainFogDensity({ humidity: rh, rainMmH: frameWeather.rainRate }) : null;
@@ -1101,12 +1108,12 @@ function step(state, props, dt) {
   }
   // VIEW-19 (lighting/transition.js): with the engine's timeline handed over (`weatherAhead`), the light
   // blends this lap's state into the next lap's and darkens ahead of rain; else the frame's own state.
-  const ahead = lightWeatherOf(weatherAhead);
+  const ahead = frameWeather.radar ? null : lightWeatherOf(weatherAhead);
   const lookState = ahead ? ahead.state : frameWeather.state;
   const lightRain = quantise(ahead ? ahead.rainMmH : frameWeather.rainRate, QUANT.rainMmH);
   const aheadDim = ahead ? quantise(ahead.aheadDim, QUANT.aheadDim) : 0;
   // LOOK-C3 (VIEW-06): the sun of this circuit at the session's hour on the race clock, the engine's clouds.
-  const ctx = lookContextFor({ circuit, year, tau: tau ?? 0, session, weather: lookState !== null && lookState !== undefined ? { ...frameWeather, state: lookState } : null, wet: raining, humidity });
+  const ctx = lookContextFor({ circuit, year, tau: tau ?? 0, session, weather: lookState !== null && lookState !== undefined ? { ...frameWeather, state: lookState } : null, wet: raining, humidity: Math.round(rh) });
   if (ctx ? lookIsStale(state.lookCtx, ctx) : state.lookCtx !== null || state.look) {
     state.lookCtx = ctx;
     state.look = ctx ? lookAt(ctx) : null;
@@ -1138,8 +1145,10 @@ function step(state, props, dt) {
         rainLightLevel({
           year,
           compound: pose.compound ?? item.car.tyre ?? item.car.compound ?? null,
-          waterMm: frameWeather.source === "none" ? null : lineMm,
-          rainMmH: frameWeather.rainRate,
+          waterMm: frameWeather.surface && Number.isFinite(pose.progress)
+            ? waterAt(frameWeather.surface, pose.progress, (pose.lateral || 0) / frameWeather.surface.halfM)
+            : frameWeather.source === "none" ? null : lineMm,
+          rainMmH: localRainOf(frameWeather, pose.progress),
           // Review 3: the engine's phase (LIMITER, BOX_APPROACH, RELEASE), never inPit: no flash on the entry road.
           pitPhase: pose.inPit && !pose.garage && !pose.parked ? pitPhaseOf(pose) : null,
           pitLimitKmh: state.pitLimitKmh,
@@ -1566,7 +1575,7 @@ function step(state, props, dt) {
       state.fill.target.position.set(focus.x, base, focus.z);
       // Clouds drifting over the sun on the car on air (lighting/cloudShadow.js, seeded, race clock): the
       // normalised mask (mean 1 over Kasten–Czeplak), followed in time so a cut does not jump (review 7).
-      const target = cloudLightAt({ seedText: state.cloudSeed, tau: tau ?? state.viewTime ?? 0, x: focus.x, z: focus.z, cloud: lightRig.cloud, quality: state.quality });
+      const target = updateCloudSky(state, focus, tau ?? state.viewTime ?? 0, frameWeather);
       state.sunLit = smoothCloudLight(state.sunLit, target, simDt);
       const lit = keyFillIntensitiesOf(lightRig, state.sunLit);
       state.sun.intensity = lit.key;
@@ -1639,7 +1648,7 @@ function step(state, props, dt) {
         const aheadEntry = ahead ? state.carObjects.get(ahead.car.id) : null;
         const aheadLevel = ahead ? sprayIntensityOf(carSprayOf({ car: ahead.car, pose: ahead.pose, index: cars.findIndex((c) => c.car.id === ahead.car.id), spray: sprayGiven, frame: frameWeather, year }), aheadEntry?.speed || 0) : 0;
         const sprayAhead = ahead ? sprayAheadOf(aheadLevel, ahead.metres - ordered[k].metres) : 0;
-        lens = lensDrops({ seed: seedFor("lens", seed ?? state.camState.seed ?? 0, subject ?? ""), t: tau ?? state.viewTime, rainRate: raining ? frameWeather.rainRate : 0, sprayAhead, speedMps: focus.speed || 0, cameraKind: "onboard" });
+        lens = lensDrops({ radar: frameWeather.radar, heading: focus.heading, seed: seedFor("lens", seed ?? state.camState.seed ?? 0, subject ?? ""), t: tau ?? state.viewTime, rainRate: raining ? frameWeather.rainRate : 0, sprayAhead, speedMps: focus.speed || 0, cameraKind: "onboard" });
       }
       // VIEW-19: the grade of the moment (day, dusk, night, rain profiles) and the rig's bloom.
       const grade = lightRig ? gradeFor({ cloud, profile: lightRig.grade }) : gradeFor(cloud);
@@ -1663,9 +1672,11 @@ function step(state, props, dt) {
     state.rain.visible = streaks > 0;
     if (streaks > 0) {
       const streakSeed = seedFor("streaks", seed ?? state.camState.seed ?? 0);
-      streakPositions({ seed: streakSeed, t: tau ?? state.viewTime, count: streaks, centre: { x: camera.position.x, y: camera.position.y, z: camera.position.z }, out: state.drops });
+      streakPositions({ radar: frameWeather.radar, heading: focus.heading, speedMps: rider ? focus.speed : 0,
+        rainRate: frameWeather.rainRate, colors: state.rain.geometry.attributes.color.array, seed: streakSeed, t: tau ?? state.viewTime, count: streaks, centre: { x: camera.position.x, y: camera.position.y, z: camera.position.z }, out: state.drops });
       state.rain.geometry.setDrawRange(0, streaks * 2);
       state.rain.geometry.attributes.position.needsUpdate = true;
+      state.rain.geometry.attributes.color.needsUpdate = true;
     }
   }
 
@@ -1692,9 +1703,9 @@ function step(state, props, dt) {
             return { x: p.x - Math.sin(p.heading) * off, z: p.y + Math.cos(p.heading) * off, y: state.heightAt ? state.heightAt(share) : at.y, heading: p.heading };
           }
         : null;
-      sprayCars.push({ seed: entry.spraySeed, x: at.x, y: at.y, z: at.z, heading: entry.yaw, speedMps: entry.speed || 0, spray: level, behind });
+      sprayCars.push({ geom: carGeomOf(entry.object), progress: pose.progress, lateral: (pose.lateral ?? 0) + entry.lateral, seed: entry.spraySeed, x: at.x, y: at.y, z: at.z, heading: entry.yaw, speedMps: entry.speed || 0, spray: level, behind });
     });
-    state.sprayLayer.update(sprayCars, { t: tau ?? state.viewTime ?? 0, camera });
+    state.sprayLayer.update(sprayCars, { radar: frameWeather.radar, surface: frameWeather.surface, t: tau ?? state.viewTime ?? 0, camera });
   }
 
   // VIEW-18: sparks on the race clock, seeded by the race (three/fx/sparks.js); INCIDENTS INC-5: the smoke, the

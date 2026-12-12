@@ -27,6 +27,7 @@
  */
 
 import LOOK from "../../data/balance/view-look.json";
+import ATMOSPHERE from "../../data/balance/atmosphere.json";
 import { hazeColourFor } from "../sky";
 
 export const LIGHTING = LOOK.lighting;
@@ -328,7 +329,10 @@ export const lightRigFor = ({ look, floodlit = false, rainMmH = 0, quality = "me
   const nightHemi = mixHex(night.hemiSky, floodColour, mix.nightHemiFlood * floodShare);
   const hemiSky = mixHex(nightHemi, light.hemiSkyColour, dayWeight);
   // The only ground colour of the sky light: the view applies it as it is (review 10).
-  const hemiGround = mixHex(night.hemiGround, sand ? mix.sandGround : light.hemiGroundColour, dayWeight);
+  // A film of water reduces diffuse bounce even after rainfall stops. The road material
+  // carries the directional reflection. Only the ground hemisphere is attenuated here.
+  const ground = mixHex(night.hemiGround, sand ? mix.sandGround : light.hemiGroundColour, dayWeight);
+  const hemiGround = look.film > 0 ? scaleHex(ground, 1 - ATMOSPHERE.wetGroundLoss * clamp(look.film, 0, 1)) : ground;
 
   // The air: the day's haze, the night's (lit by the floodlights by their weight) and the rain's by its share
   // of a full rain (review 9: no jump at the first 0.05 mm/h).

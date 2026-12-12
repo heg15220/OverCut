@@ -23,6 +23,7 @@
 import LOOK from "../../data/balance/view-look.json";
 import WEATHER from "../../data/balance/race-weather.json";
 import { seedFor, valueNoise1 } from "./seeded";
+import { validField, filmSampleAt, filmHead, filmUniforms, updateFilm, disposeFilm, patchFilmLighting } from "./surfaceFilm";
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const smoothstep = (a, b, x) => {
@@ -51,6 +52,7 @@ export const puddleOf = (h, cfg = LOOK.wet) => (h > cfg.puddleFromMm ? smoothste
 export const wetLookFor = (weather, cfg = LOOK.wet) => {
   const n = cfg.sectors;
   const water = weather && weather.waterMm;
+  const surface = validField(weather?.surface) ? weather.surface : null;
   const line = Math.max(0, finite(water && water.line));
   const off = Math.max(line, finite(water && water.off, line));
   const raw = water && Array.isArray(water.sectors) && water.sectors.length ? water.sectors : null;
@@ -65,7 +67,11 @@ export const wetLookFor = (weather, cfg = LOOK.wet) => {
   const dryShare = off > 0 ? clamp(1 - line / off, 0, 1) : 0;
   const innerHalf = cfg.lineDryWidthM / 2 + (cfg.lineWidenToM / 2 - cfg.lineDryWidthM / 2) * dryShare;
   return {
-    wet: off > 0,
+    wet: off > 0 || Boolean(surface?.mm.some((h) => h > 0)),
+    surface,
+    timeSec: finite(weather?.timeSec),
+    quality: weather?.quality ?? "medium",
+    rainRate: Math.max(0, finite(weather?.rainRate)),
     lineMm: line,
     offMm: off,
     dampLine: lineBySector.map((h) => dampOf(h, cfg)),
@@ -95,19 +101,20 @@ export const sectorBlend = (values, s) => {
  * The surface at a point of the road: `{lat, lineLat, sector, low}` (low = puddle-prone share of that
  * point, from `puddleField`). Returns the albedo multiplier, roughness, metalness and the layers.
  */
-export const surfaceAt = ({ lat = 0, lineLat = 0, sector = 0, low = 0 } = {}, look, cfg = LOOK.wet) => {
+export const surfaceAt = ({ lat = 0, lineLat = 0, sector = 0, low = 0, lap = 0 } = {}, look, cfg = LOOK.wet) => {
   if (!look || !look.wet) return { albedo: 1, roughness: cfg.roughnessDry, metalness: cfg.metalnessDry, damp: 0, film: 0, puddle: 0 };
   const share = lineShareAt(lat, lineLat, look);
-  const damp = sectorBlend(look.dampOff, sector) + (sectorBlend(look.dampLine, sector) - sectorBlend(look.dampOff, sector)) * share;
-  const film = sectorBlend(look.filmOff, sector) + (sectorBlend(look.filmLine, sector) - sectorBlend(look.filmOff, sector)) * share;
-  const puddle = sectorBlend(look.puddle, sector) * clamp(low, 0, 1) * (1 - share);
+  const sample = filmSampleAt(look.surface, lap, lat - lineLat, look.rainRate);
+  const damp = sample ? dampOf(sample.mm, cfg) : sectorBlend(look.dampOff, sector) + (sectorBlend(look.dampLine, sector) - sectorBlend(look.dampOff, sector)) * share;
+  const film = sample ? filmOf(sample.mm, cfg) : sectorBlend(look.filmOff, sector) + (sectorBlend(look.filmLine, sector) - sectorBlend(look.filmOff, sector)) * share;
+  const puddle = sample ? puddleOf(sample.mm, cfg) : sectorBlend(look.puddle, sector) * clamp(low, 0, 1) * (1 - share);
   const gloss = cfg.dampGloss * damp + (1 - cfg.dampGloss) * film;
   let roughness = cfg.roughnessDry + (cfg.roughnessWet - cfg.roughnessDry) * gloss;
   roughness += (cfg.puddleRoughness - roughness) * puddle;
   return {
     albedo: Math.max(0, 1 - cfg.darkenAtSaturation * damp - cfg.darkenFilm * film - cfg.puddleDarken * puddle),
     roughness,
-    metalness: cfg.metalnessDry + (cfg.metalnessWet - cfg.metalnessDry) * Math.max(film, puddle),
+    metalness: sample ? cfg.metalnessDry * (1 - Math.max(film, puddle)) : cfg.metalnessDry + (cfg.metalnessWet - cfg.metalnessDry) * Math.max(film, puddle),
     damp,
     film,
     puddle,
@@ -179,6 +186,7 @@ export const wetAttributes = (circuit, { half, closed = true, seed = null, cfg =
   const lat = new Float32Array(rows * 2);
   const line = new Float32Array(rows * 2);
   const sector = new Float32Array(rows * 2);
+  const lap = new Float32Array(rows * 2);
   const lowL = new Float32Array(rows * 2);
   const lowR = new Float32Array(rows * 2);
   const field = puddleField(circuit, { seed, cfg });
@@ -193,11 +201,13 @@ export const wetAttributes = (circuit, { half, closed = true, seed = null, cfg =
       const v = r * 2 + side;
       lat[v] = side === 0 ? -half : half;
       sector[v] = k;
+      // Separate closing row at 1.0 prevents interpolation backwards through the whole lap.
+      lap[v] = r === n ? 1 : share;
       lowL[v] = field.left[i];
       lowR[v] = field.right[i];
     }
   }
-  return { aOcLat: lat, aOcLine: line, aOcSector: sector, aOcLowL: lowL, aOcLowR: lowR };
+  return { aOcLat: lat, aOcLine: line, aOcSector: sector, aOcLowL: lowL, aOcLowR: lowR, aOcLap: lap };
 };
 
 /** Fill the racing line attribute from `lateralAt(i)` (m, + = right of travel, the engine's sign). */
@@ -235,6 +245,9 @@ attribute float aOcLine;
 attribute float aOcSector;
 attribute float aOcLowL;
 attribute float aOcLowR;
+attribute float aOcLap;
+varying float vOcLap;
+varying vec2 vOcGround;
 varying float vOcLat;
 varying float vOcLine;
 varying float vOcSector;
@@ -248,10 +261,15 @@ vOcLine = aOcLine;
 vOcSector = aOcSector;
 vOcLowL = aOcLowL;
 vOcLowR = aOcLowR;
+vOcLap = aOcLap;
+vOcGround = (modelMatrix * vec4(transformed, 1.0)).xz;
 `;
 
 const fragmentHead = (n) => /* glsl */ `
 #define OC_SECTORS ${n}
+${filmHead}
+varying float vOcLap;
+varying vec2 vOcGround;
 uniform float ocDampLine[OC_SECTORS];
 uniform float ocDampOff[OC_SECTORS];
 uniform float ocFilmLine[OC_SECTORS];
@@ -293,6 +311,15 @@ float ocDamp = ocWetOn * (ocDampO + (ocSector(ocDampLine) - ocDampO) * ocShare);
 float ocFilm = ocWetOn * (ocFilmO + (ocSector(ocFilmLine) - ocFilmO) * ocShare);
 float ocLow = vOcLat < 0.0 ? vOcLowL : vOcLowR;
 float ocPud = ocWetOn * ocSector(ocPuddle) * clamp(ocLow, 0.0, 1.0) * (1.0 - ocShare);
+float ocFootprint = length(fwidth(vOcGround));
+float ocLocalRain = ocRainGlobal;
+if (ocFieldSize.z > 0.0) {
+  vec4 layers = ocWaterLayers(vOcLap, vOcLat - vOcLine, vOcGround, ocFootprint);
+  ocDamp = layers.r;
+  ocFilm = layers.g;
+  ocPud = layers.b;
+  ocLocalRain = layers.a;
+}
 diffuseColor.rgb *= max(0.0, 1.0 - ocDarkDamp * ocDamp - ocDarkFilm * ocFilm - ocDarkPuddle * ocPud);
 `;
 
@@ -306,6 +333,7 @@ if (ocWetOn > 0.5) {
 
 const FRAGMENT_METALNESS = /* glsl */ `
 if (ocWetOn > 0.5) metalnessFactor = ocMetalDry + (ocMetalWet - ocMetalDry) * max(ocFilm, ocPud);
+if (ocFieldSize.z > 0.0) metalnessFactor = ocMetalDry * (1.0 - max(ocFilm, ocPud));
 `;
 
 /** Inject the wet-surface chunks into a three.js shader (the `onBeforeCompile` argument). Exported for tests. */
@@ -319,6 +347,7 @@ export const patchWetShader = (shader, uniforms, cfg = LOOK.wet) => {
     .replace("#include <map_fragment>", `#include <map_fragment>\n${FRAGMENT_WET}`)
     .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n${FRAGMENT_ROUGHNESS}`)
     .replace("#include <metalnessmap_fragment>", `#include <metalnessmap_fragment>\n${FRAGMENT_METALNESS}`);
+  shader.fragmentShader = patchFilmLighting(shader.fragmentShader, "vOcGround", "ocFilm", "ocPud", "1.0");
   return shader;
 };
 
@@ -335,6 +364,7 @@ export const enableWetSurface = (material, cfg = LOOK.wet) => {
     uniforms[key] = { value: Array.isArray(value) ? value.slice() : value };
   });
   Object.assign(uniforms, {
+    ...filmUniforms(cfg),
     ocDarkDamp: { value: cfg.darkenAtSaturation },
     ocDarkFilm: { value: cfg.darkenFilm },
     ocDarkPuddle: { value: cfg.puddleDarken },
@@ -347,15 +377,17 @@ export const enableWetSurface = (material, cfg = LOOK.wet) => {
   });
   const previous = material.onBeforeCompile;
   material.onBeforeCompile = (shader, renderer) => {
-    if (typeof previous === "function") previous(shader, renderer);
+    if (typeof previous === "function") previous.call(material, shader, renderer);
     patchWetShader(shader, uniforms, cfg);
   };
   const previousKey = material.customProgramCacheKey?.bind(material);
   material.customProgramCacheKey = () => `${previousKey ? previousKey() : ""}|ocWet${cfg.sectors}`;
   material.needsUpdate = true;
+  material.addEventListener?.("dispose", () => disposeFilm(uniforms));
   const handle = {
     uniforms,
     update: (look) => {
+      updateFilm(uniforms, look);
       const next = wetUniformValues(look, cfg);
       Object.entries(next).forEach(([key, value]) => {
         if (Array.isArray(value)) value.forEach((v, k) => (uniforms[key].value[k] = v));

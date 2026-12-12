@@ -1,0 +1,12 @@
+{
+  "$comment": "RF-SIM-11 / RF-3D-04. Visual calibration only. Water and rain come from the simulation. The refractive index refers to liquid water in the visible spectrum. Microtexture and drop controls are design values, pending trackside reference calibration.",
+  "waterIOR": 1.333,
+  "puddleReliefMm": 0.33,
+  "patchMetres": 1.8,
+  "rainFullMmH": 12,
+  "rippleCellM": 0.52,
+  "rippleDurationSec": 0.58,
+  "rippleSlope": 0.075,
+  "rainRoughness": 0.08,
+  "layers": { "low": 0, "medium": 1, "high": 2 }
+}

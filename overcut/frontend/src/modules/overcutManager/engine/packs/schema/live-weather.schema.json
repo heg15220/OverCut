@@ -1,0 +1,12 @@
+{
+  "type":"object", "additionalProperties":false,
+  "required":["status","humidity","cloudSeconds","rainSeconds","sensorFloor"],
+  "properties":{
+    "$comment":{"type":"string"},
+    "status":{"const":"NV"},
+    "humidity":{"type":"array","minItems":7,"maxItems":7,"items":{"type":"number","minimum":0,"maximum":1}},
+    "cloudSeconds":{"type":"number","exclusiveMinimum":0},
+    "rainSeconds":{"type":"number","exclusiveMinimum":0},
+    "sensorFloor":{"type":"number","exclusiveMinimum":0,"maximum":0.1}
+  }
+}

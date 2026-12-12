@@ -64,13 +64,13 @@ const finite = (value) => (Number.isFinite(value) ? value : null);
  */
 export const raceConditionsOf = (state, lap, live = null) => {
   const weather = state.weather || {};
-  const wetness = finite(at(weather.wetness, lap)) ?? finite(live?.wetness) ?? 0;
+  const wetness = finite(live?.wetness) ?? finite(at(weather.wetness, lap)) ?? 0;
   const trackC = finite(live?.trackTemp) ?? finite(at(state.trackTemps, lap)) ?? finite(state.trackTemp);
   const waterMm = finite(live?.waterMm) ?? finite(at(weather.water, lap)) ?? depthOfWetness(wetness);
   const rubber = finite(live?.rubber) ?? finite(state.evolution) ?? null;
   // HUD-C3 (GS-14): the engine's own band of the rubber (weatherNow.rubberLevel) when it sends one.
   const rubberBand = typeof live?.rubberLevel === "string" ? live.rubberLevel : undefined;
-  return { airC: finite(at(weather.air, lap)), trackC, waterMm, wetness, rubber, rubberLevel: rubberBand };
+  return { airC: finite(live?.airC) ?? finite(at(weather.air, lap)), trackC, waterMm, wetness, rubber, rubberLevel: rubberBand };
 };
 
 /**
@@ -121,9 +121,10 @@ export const frameWeatherOf = (now) => {
   if (!now || typeof now !== "object") return null;
   if (now.waterMm && typeof now.waterMm === "object") return now;
   return {
+    ...(now.radar ? { radar: now.radar, surface: now.surface, humidity: now.humidity, wetness: now.wetness } : {}),
     state: now.state ?? null,
     rainRate: finite(now.rainRate) ?? finite(now.rainMmPerHour) ?? 0,
-    waterMm: { line: finite(now.waterMm) ?? 0, off: finite(now.offLineMm) ?? finite(now.waterMm) ?? 0, sectors: Array.isArray(now.sectorsMm) ? now.sectorsMm : [] },
+    waterMm: { line: finite(now.waterMm) ?? 0, off: finite(now.offLineMm) ?? finite(now.waterMm) ?? 0, sectors: Array.isArray(now.sectorsMm) ? now.sectorsMm : [], ...(now.offSectorsMm ? { offSectors: now.offSectorsMm } : {}) },
   };
 };
 

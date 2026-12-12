@@ -543,12 +543,12 @@ export const runQualifyingSession = (career, risk = {}) => {
 
 /**
  * Saturday's weather (RF-SIM-11, RF-WKD-02): the circuit's own weather chain and water over the
- * session (engine/weather sessionWetness, ERA5 climatology), the same seeded draw for the quick
- * and the played qualifying.
+ * session (engine/weather sessionWetness, ERA5 climatology) for quick qualifying.
+ * Playable sessions keep their own time-resolved wetness and actual traffic.
  */
 const qualifyingWetness = (career) => sessionWetness({ race: currentRace(career), kind: "qualifying", stream: substream(weekendSeed(career), "quali-weather") });
 
-/** Friday's weather for the played practice (its own draw: the quick practice has none). */
+/** Fallback for unplayed practice and saves from before the live surface model. */
 const practiceWetness = (career) => sessionWetness({ race: currentRace(career), kind: "practice", stream: substream(weekendSeed(career), "practice-weather") });
 
 /**
@@ -560,7 +560,7 @@ const sundayRubber = (career) => {
   const r = WEATHER_BALANCE.rubber;
   const wet = WEATHER_BALANCE.kinds.mixedFrom;
   if ((weekend?.qualifying?.wetness ?? qualifyingWetness(career)) >= wet) return r.washedStart;
-  return practiceWetness(career) >= wet ? r.practiceWashedStart : 0;
+  return (weekend?.practiceWetness ?? practiceWetness(career)) >= wet ? r.practiceWashedStart : 0;
 };
 
 /** RF-HQ-02: the player's weather centre sets how good the race forecast is. */
@@ -737,7 +737,8 @@ export const sessionOptions = (career, kind) => {
     race,
     era,
     seed: `${seed}::${kind}`,
-    wetness: kind === "practice" ? practiceWetness(career) : qualifyingWetness(career),
+    liveClimate: true,
+    forecastAccuracy: forecastAccuracyOf(career),
     practice: kind === "practice" ? {} : weekend.practice || {},
     raceFuel,
     runOrder: ranked.slice().reverse(),
@@ -764,6 +765,7 @@ export const commitPracticeSession = (career, result, programmes = {}) => {
   const weekend = startWeekend(career);
   if (!weekend || weekend.practice) return weekend?.feedback || null;
   weekend.tyres = result.tyres;
+  if (Number.isFinite(result.wetness)) weekend.practiceWetness = result.wetness;
   weekend.practiceRuns = Object.fromEntries(entrantsFor(career).filter((entrant) => entrant.isUser).map((entrant) => [entrant.id, result.runs[entrant.id] || []]));
   weekend.practiceTimes = practiceTimesOf(result.runs);
   return runPractice(career, programmes);
@@ -781,7 +783,7 @@ export const commitQualifyingSession = (career, result) => {
   const entrants = entrantsFor(career);
   const { tyres, runs, ...kept } = result;
   weekend.tyres = tyres;
-  weekend.qualifying = { ...kept, wetness: qualifyingWetness(career), teams: Object.fromEntries(entrants.map((entrant) => [entrant.id, entrant.teamId])) };
+  weekend.qualifying = { ...kept, wetness: result.wetness ?? qualifyingWetness(career), teams: Object.fromEntries(entrants.map((entrant) => [entrant.id, entrant.teamId])) };
   weekend.stage = afterQualifyingStage(career);
   reviewSession(weekend, "qualifying");
   driversOf(career.world, career.teamId).forEach((driver) => {
@@ -865,7 +867,7 @@ export const sprintRaceArgs = (career) => {
   entrants.forEach((entrant) => {
     if (!order.includes(entrant.id)) order.push(entrant.id);
   });
-  return { race, era, year: career.year, entrants, grid: order, plans, practice: weekend.practice, seed: `${weekendSeed(career)}::sprint`, crews, strategists, gridPenalties: {}, sprint: true };
+  return { race, era, year: career.year, entrants, grid: order, plans, practice: weekend.practice, seed: `${weekendSeed(career)}::sprint`, crews, strategists, gridPenalties: {}, sprint: true, liveClimate: true, forecastAccuracy: forecastAccuracyOf(career) };
 };
 
 /** The sprint quick: to the flag at once (RF-WKD-02). */
@@ -978,6 +980,7 @@ export const weekendRaceArgs = (career) => {
     crews,
     strategists,
     // RF-SIM-11 / RF-HQ-02: the forecast's accuracy (weather centre) and Sunday's rubber.
+    liveClimate: true,
     forecastAccuracy: forecastAccuracyOf(career),
     rubber: sundayRubber(career),
     // RF-SIM-14: places lost for units over the era's allocation, set after the previous race.
