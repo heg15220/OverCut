@@ -102,7 +102,7 @@ export const trackDataFor = (circuit, splines = calibrated.splines || {}, defaul
       marginM,
     };
   } else {
-    const half = defaults.halfWidthM;
+    const half = circuit.atlasWidth ? circuit.atlasWidth / 2 : defaults.halfWidthM;
     const margin = defaults.marginM;
     if (!(half > 0) || !(margin >= 0)) throw new Error("splines.json defaults: halfWidthM / marginM missing");
     const wl = new Float64Array(n).fill(half);
@@ -151,7 +151,7 @@ export const pitMarksFor = (circuit, splines = calibrated.splines || {}, default
     return Math.sqrt(best);
   });
   const full = Math.max(...offset);
-  const half = defaults.halfWidthM ?? 0;
+  const half = circuit.atlasWidth ? circuit.atlasWidth / 2 : defaults.halfWidthM ?? 0;
   const first = (test) => offset.findIndex(test);
   const last = (test) => {
     for (let k = offset.length - 1; k >= 0; k -= 1) if (test(offset[k])) return k;

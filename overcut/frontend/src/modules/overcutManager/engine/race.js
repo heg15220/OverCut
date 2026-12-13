@@ -226,7 +226,7 @@ export const refuellingEra = (eraOrYear) => rulesFor(eraOrYear).refuelling;
  * era's limit and, without refuelling, the laps of fuel a car starts with. The fuel ledger
  * (`car.fuel`) is kept in laps of fuel; kg = laps x kgPerLap.
  */
-export const raceFuelOf = ({ race, rules, laps = Math.max(5, race.laps || 60), year = rules.year }) =>
+export const raceFuelOf = ({ race, rules, laps = raceLaps(race), year = rules.year }) =>
   fuelSpecOf({ rules, circuit: circuitFor(race, year), laps, baseLap: race.baseLap, lengthKm: race.lengthKm ?? null });
 
 /** A race state's fuel spec (computed again for an old save or a postMessage copy without it). */
@@ -451,6 +451,8 @@ export const evaluatePlan = ({ plan, year, era, laps, baseLap, profile, crew, la
  * climate (strategyTrackWearOf, `trackWear`), so the scale is what is left of the real stops once the circuit's
  * abrasion at its usual track temperature is counted; createRace plans with that day's own factor (planWear).
  */
+// Custom sprint and race lengths are explicit. Legacy calendars retain their five-lap floor.
+export const raceLaps = race => Math.max(race.personalized ? 1 : 5, race.laps || 60);
 const scaleCache = new Map();
 
 /**
@@ -459,7 +461,7 @@ const scaleCache = new Map();
  */
 export const strategyContextOf = ({ race, era, year }) => {
   const rules = rulesOf(era, year);
-  const laps = Math.max(5, race.laps || 60);
+  const laps = raceLaps(race);
   const pitLane = pitLaneOf({ circuit: circuitFor(race, year), race, rules });
   const fuel = raceFuelOf({ race, rules, laps, year: rules.year ?? year });
   // Before the race (no afternoon drawn yet): the asphalt's factor of the Grand Prix's climate (WX-2).
@@ -781,7 +783,7 @@ export const createRace = ({
   forecastAccuracy, rubber = 0, weatherStart = null, liveClimate = false,
 }) => {
   const stream = createStream(`${seed}::race`);
-  const laps = Math.max(5, race.laps || 60);
+  const laps = raceLaps(race);
   // RF-SIM-11 / RF-HQ-02: the weather on its own streams; the forecast with the player's weather centre.
   const timeline = weatherTimeline({ race, laps, seed, cars: entrants.length, accuracy: forecastAccuracy, startState: weatherStart, liveClimate: liveClimate && !sprint });
   const moments = fieldMomentsOf(entrants);

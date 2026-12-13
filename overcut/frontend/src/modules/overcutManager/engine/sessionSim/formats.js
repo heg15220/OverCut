@@ -130,6 +130,7 @@ export const tyreAllocation = (era) => {
 
 /** Sprint distance in laps (2021-): about 100 km. */
 export const sprintLaps = (race) => {
+  if (Number.isInteger(race.sprintLaps) && race.sprintLaps > 0) return race.sprintLaps;
   const km = race.km || race.lengthKm || (race.laps ? 305 / race.laps : 5);
   return Math.max(5, Math.ceil(balance.sprint.distanceKm / km));
 };

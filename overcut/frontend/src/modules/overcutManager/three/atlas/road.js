@@ -275,8 +275,8 @@ function pavement(site, frames, strip) {
   const mixed = site.surface === "mixed";
   // A mixed venue without per-point surface data has a representative
   // unpaved sector. Keep both transitions on a shared cross-section.
-  const from = mixed ? frames.findIndex(f => f.distance >= length * 0.36) : -1;
-  const to = mixed ? frames.findIndex(f => f.distance >= length * 0.76) : -1;
+  const from = mixed ? frames.findIndex(f => f.distance >= length * (site.dirt?.[0] ?? 0.36)) : -1;
+  const to = mixed ? frames.findIndex(f => f.distance >= length * (site.dirt?.[1] ?? 0.76)) : -1;
   if (from > 0 && to > from) {
     strip("asphalt", deck, 18, frames.slice(0, from + 1));
     strip("dirt", deck, 18, frames.slice(from, to + 1));

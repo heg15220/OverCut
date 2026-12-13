@@ -7,7 +7,7 @@ const sample = (items, random) => items[Math.floor(items.length * random())];
 
 // Radial layers with a broken outer edge instead of a solid conical crown.
 // The darker undersides give the canopy depth in overcast conditions.
-const crown = (species, random, distant = false) => {
+export const crown = (species, random, distant = false) => {
   const pos = [];
   const colours = [];
   const index = [];
@@ -91,7 +91,7 @@ export const distantCrown = (species, random) => crown(species, random, true);
 
 // Diffuse leaf clusters with sub-canopy shadows. Mips average out the flecks
 // in aerial views. Geometry colours still supply the darker canopy underside.
-const foliageMap = random => {
+export const foliageMap = random => {
   const size = 64;
   const data = new Uint8Array(size * size * 4);
   const patches = Array.from({ length: 256 }, () => random());

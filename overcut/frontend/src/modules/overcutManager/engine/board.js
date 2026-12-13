@@ -76,6 +76,11 @@ export const setObjectives = (career) => {
     } else if (spec.type === "budget") objectives.push({ id: "budget", type: "budget", weight: spec.weight });
   });
 
+  if (career.customSeason) {
+    for (const goal of objectives) {
+      if (goal.type === "wins" || goal.type === "podium") goal.target = Math.min(goal.target, world.races.length);
+    }
+  }
   career.board.objectives = objectives;
   career.board.expected = expected;
   career.board.rating = rating;
@@ -171,7 +176,8 @@ export const midSeasonReview = (career) => {
 };
 
 export const checkJobSecurity = (career) => {
-  if (career.ended) return null;
+  // A standalone championship keeps the chosen principal through the finale.
+  if (career.ended || career.customSeason) return null;
   const sec = boardData.security;
   if (career.owner) {
     const floor = sec.bankruptFloorShare * career.finances.seasonIncome;

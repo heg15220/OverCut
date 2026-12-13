@@ -124,8 +124,26 @@ export const buildHeightField = async (scene, points, { seatProbe = null, cell =
 
   scene.updateMatrixWorld(true);
   const meshes = [];
+  const volumes = [];
+  const world = new THREE.Matrix4();
+  const bounds = new THREE.Box3();
   scene.traverse((node) => {
-    if (node.isMesh && node.geometry?.attributes?.position) meshes.push(node);
+    if (!node.isMesh || !node.geometry?.attributes?.position || node.userData.cameraCutaway) return;
+    if (node.isInstancedMesh && node.userData.cameraVolume) {
+      // Atlas foliage is stored once per species. The prototype at the
+      // origin is invisible. Rasterise the actual crowns and stems without
+      // copying millions of instance triangles to the main thread.
+      const geo = node.geometry;
+      if (!geo.boundingBox) geo.computeBoundingBox();
+      for (let i = 0; i < node.count; i++) {
+        node.getMatrixAt(i, world);
+        bounds.copy(geo.boundingBox).applyMatrix4(world.premultiply(node.matrixWorld));
+        const { min, max } = bounds;
+        if (min.y > limit || min.x > maxX || max.x < minX || min.z > maxZ || max.z < minZ) continue;
+        volumes.push([(min.x + max.x) / 2, (min.z + max.z) / 2, min.y, max.y,
+          (max.x - min.x) * .38, (max.z - min.z) * .38]);
+      }
+    } else meshes.push(node);
   });
   const v = new THREE.Vector3();
   const worlds = meshes.map((mesh) => {
@@ -143,6 +161,18 @@ export const buildHeightField = async (scene, points, { seatProbe = null, cell =
   const asphalt = tyreSurface(points);
   let support = seatProbe?.({ minX, minZ, size, nx, nz });
   const rasterize = async () => {
+    for (const [x, z, bottom, peak, rx, rz] of volumes) {
+      const di = Math.floor(rx / size), dj = Math.floor(rz / size);
+      for (let i = -di; i <= di; i++) {
+        for (let j = -dj; j <= dj; j++) {
+          const d = (i * size / (rx || 1)) ** 2 + (j * size / (rz || 1)) ** 2;
+          if (d >= 1) continue;
+          const inset = (1 - Math.sqrt(1 - d)) * .5 * (peak - bottom);
+          const u = x + i * size, v = z + j * size;
+          edge(u, bottom + inset, v, u, peak - inset, v);
+        }
+      }
+    }
     for (let m = 0; m < meshes.length; m += 1) {
       const mesh = meshes[m];
       const world = worlds[m];

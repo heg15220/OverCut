@@ -28,7 +28,7 @@ import { maybeEvent, settlePromises } from "./events";
 import { constructorStandings, driverStandings, emptySeason, recordRace, scoreRace } from "./standings";
 import { driversOf, fillEmptySeats, prepareReference, signForTeam, teamsByPace } from "./world";
 import { eraWithRegulations, roundLineup, worldForSeason } from "./packs/packWorld";
-import { classificationOf, createRace, evaluatePlan, plannedStopsFor, runQualifying, runToFinish, strategyContextOf, suggestPlan, weatherTimeline } from "./race";
+import { classificationOf, createRace, evaluatePlan, plannedStopsFor, raceLaps, runQualifying, runToFinish, strategyContextOf, suggestPlan, weatherTimeline } from "./race";
 import { createStepRace, runStepToFinish } from "./sim";
 import { createSession, sessionFormat, sprintLaps } from "./sessionSim";
 import { circuitFor } from "./venue";
@@ -147,9 +147,33 @@ export const buildCustomTeam = ({ world, custom, year }) => {
  * 7.2) runs the season with no principal at all: the nominal team races, develops and is guided as
  * a rival, and no board, books, events or mail are processed.
  */
-export const createCareer = (context, { year, teamId = null, custom = null, managerName = "", seed = null, mode = DEFAULT_MODE, spectator = false }) => {
+export const createCareer = (context, { year, teamId = null, custom = null, personalized = null, managerName = "", seed = null, mode = DEFAULT_MODE, spectator = false }) => {
   const careerSeed = seed || `M${year}-${teamId || "custom"}-${Date.now().toString(36)}`;
   const world = seasonWorld(context, year, careerSeed);
+  if (personalized) {
+    if (custom) throw Error("invalid-grid");
+    world.events = [];
+    world.anchors = null;
+    world.races = personalized.races;
+    world.regulations = { ...world.regulations, pointsScheme:personalized.points,
+      sprintWeekends:world.races.filter(r => r.sprint).length };
+    world.order = personalized.grid.map(entry => entry.id);
+    for (const id of Object.keys(world.teams)) {
+      if (!world.order.includes(id)) delete world.teams[id];
+      else Object.assign(world.teams[id], { drivers:[], reserve:null, realPosition:null });
+    }
+    for (const driver of Object.values(world.drivers)) {
+      if (driver.teamId) Object.assign(driver, {teamId:null, status:"free", contract:null});
+    }
+    for (const entry of personalized.grid) {
+      const team = world.teams[entry.id];
+      for (const source of entry.drivers) {
+        const driver = JSON.parse(JSON.stringify(source));
+        world.drivers[driver.id] = driver;
+        signForTeam(world, driver, team, { year, until:year, salary:driverSalary(driver.rating, team.prestige, year) });
+      }
+    }
+  }
   let team = teamId ? world.teams[teamId] : null;
   // A team that did not enter every Grand Prix of the year cannot be run (fixed anchor, SRS 6.1).
   if (team?.partial) team = null;
@@ -183,7 +207,8 @@ export const createCareer = (context, { year, teamId = null, custom = null, mana
     game: MANAGER_GAME,
     v: MANAGER_VERSION,
     seed: careerSeed,
-    mode: mode === MODES.FREE ? MODES.FREE : MODES.STRICT,
+    mode: personalized || mode === MODES.FREE ? MODES.FREE : MODES.STRICT,
+    ...(personalized ? { customSeason: { name:personalized.name } } : {}),
     ...(spectator ? { spectator: true } : {}),
     created: new Date().toISOString(),
     managerName: String(managerName || "").trim().slice(0, 32) || "Team Principal",
@@ -234,7 +259,7 @@ export const createCareer = (context, { year, teamId = null, custom = null, mana
   addInbox(career, { kind: "welcome", teamId: team.id, year, owner });
   addInbox(career, { kind: "objectives" });
   addNews(career, { kind: owner ? "new-team" : "new-principal", teamId: team.id, manager: career.managerName });
-  if (isRegulationReset(year + 1)) addInbox(career, { kind: "regulations", year: year + 1 });
+  if (!personalized && isRegulationReset(year + 1)) addInbox(career, { kind: "regulations", year: year + 1 });
   // RF-INB-02: historical events already due at the start of the career.
   deliverHistoryEvents(career);
   return career;
@@ -243,7 +268,14 @@ export const createCareer = (context, { year, teamId = null, custom = null, mana
 // ------------------------------------------------------------ the grid
 
 /** The year's era, with the pack's regulations over it when the season has one. */
-export const eraOf = (career) => eraWithRegulations(career.year, career.world.regulations);
+export const eraOf = (career) => {
+  const regulations = career.world.regulations;
+  // There is no opportunity to make a mandatory stop in a one-lap event.
+  if (career.customSeason && career.world.races[career.round]?.laps === 1) {
+    return eraWithRegulations(career.year, { ...regulations, mandatoryDryCompounds:0, refuelling:false });
+  }
+  return eraWithRegulations(career.year, regulations);
+};
 
 export const currentRace = (career) => career.world.races[career.round] || null;
 
@@ -1019,7 +1051,7 @@ export const weekendForecast = (career) => {
   const race = currentRace(career);
   if (!race) return null;
   const entrants = entrantsFor(career);
-  return weatherTimeline({ race, laps: Math.max(5, race.laps || 60), seed: weekendSeed(career), cars: entrants.length, accuracy: forecastAccuracyOf(career) }).forecast;
+  return weatherTimeline({ race, laps: raceLaps(race), seed: weekendSeed(career), cars: entrants.length, accuracy: forecastAccuracyOf(career) }).forecast;
 };
 
 /** Seconds a plan gives away to the strategist's best one (0 = it is the best). */
@@ -1046,7 +1078,8 @@ export const completeRace = (career, state) => {
   const names = Object.fromEntries(state.cars.map((car) => [car.id, car.name]));
   const classification = classificationOf(state);
   const fastestLap = state.fastestLap?.carId || null;
-  const scored = scoreRace({ rows: classification, fastestLapDriverId: fastestLap, year: career.year, era: eraOf(career) });
+  const scored = scoreRace({ rows: classification, fastestLapDriverId: fastestLap, year: career.year, era: eraOf(career),
+    poleDriverId: weekend.qualifying?.order?.[0], finalRound: career.round === career.world.races.length - 1 });
   // The sprint's points count for the round they were scored in (2021-).
   const sprint = weekend.sprint || null;
   const driverPoints = { ...scored.driverPoints };
@@ -1178,6 +1211,7 @@ export const simulateWeekend = (career) => {
   startWeekend(career);
   if (!career.weekend.practice) runPractice(career, {});
   if (!career.weekend.qualifying) runQualifyingSession(career, {});
+  if (career.customSeason && isSprintWeekend(career) && !career.weekend.sprint) completeSprint(career, createSprintRace(career));
   const state = createWeekendRace(career);
   runToFinish(state);
   return completeRace(career, state);
@@ -1211,8 +1245,8 @@ export const closeWeekend = (career) => {
   if (career.ended && !career.jobOffers.length) career.jobOffers = generateJobOffers(career, "sacked");
 
   const marketRound = Math.ceil(raceCount * 0.55);
-  if (career.round + 1 === marketRound) addInbox(career, { kind: "market-open", year: career.year + 1, stop: false });
-  if (career.round + 1 === raceCount - 3) {
+  if (!career.customSeason && career.round + 1 === marketRound) addInbox(career, { kind: "market-open", year: career.year + 1, stop: false });
+  if (!career.customSeason && career.round + 1 === raceCount - 3) {
     const expiring = driversOf(career.world, career.teamId).filter((driver) => driver.contract && driver.contract.until <= career.year);
     if (expiring.length) addInbox(career, { kind: "expiring", drivers: expiring.map((driver) => driver.id) });
   }
@@ -1354,7 +1388,7 @@ const endSeason = (career) => {
   if (championDriver?.teamId === career.teamId) career.trophies.push({ year: career.year, kind: "drivers", name: championDriver.name, teamName: team.name });
 
   addNews(career, { kind: "champion", driverId: championDriver?.driverId, teamId: championTeam?.teamId });
-  career.jobOffers = career.ended ? generateJobOffers(career, "sacked") : generateJobOffers(career, "season");
+  career.jobOffers = career.customSeason ? [] : career.ended ? generateJobOffers(career, "sacked") : generateJobOffers(career, "season");
   career.review = { ...review, year: career.year, position: own?.position ?? null, champion: championDriver, constructorChampion: championTeam };
   career.finances.lastPosition = own?.position ?? Object.keys(career.world.teams).length;
   if (!career.ended) career.phase = PHASES.REVIEW;
@@ -1363,7 +1397,7 @@ const endSeason = (career) => {
 };
 
 export const openOffseason = (career) => {
-  if (career.phase === PHASES.REVIEW) career.phase = PHASES.OFFSEASON;
+  if (!career.customSeason && career.phase === PHASES.REVIEW) career.phase = PHASES.OFFSEASON;
   return career;
 };
 

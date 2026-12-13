@@ -4,6 +4,11 @@ import catalog from "../../data/atlasCatalog.json";
 import manifest from "../../data/atlasModels.json";
 import { fetchCached, gltfLoader } from "../assets/loader";
 import { atlasModelUrl, readAtlasModel } from "./models";
+import { loadAtlasRace } from "./race";
+import { buildHeightField } from "../assets/assetCircuit";
+import { loadSite } from "../../components/atlas/atlasData";
+import { atlasRace } from "../../engine/customSeason";
+import { circuitFor } from "../../engine/venue";
 
 jest.mock("../assets/loader", () => ({ fetchCached: jest.fn(), gltfLoader: jest.fn() }));
 
@@ -50,6 +55,47 @@ test("incomplete responses and stale selections never enter the parser", async (
   expect(await readAtlasModel(spa, {}, () => false)).toBeNull();
   expect(await readAtlasModel(spa, {}, () => true)).toBeNull();
   expect(gltfLoader).not.toHaveBeenCalled();
+});
+
+test("RF-3D-03 §7.2 race adapter keeps elevation, cross slope and single ownership of the crowd", async () => {
+  const site = await loadSite(87);
+  const circuit = circuitFor(atlasRace(site),2024);
+  const scene = makeScene();
+  fetchCached.mockResolvedValueOnce(bytes());
+  gltfLoader.mockReturnValueOnce({ parseAsync: async () => ({scene}) });
+  const result = await loadAtlasRace(circuit,{},()=>false);
+  expect(result.scene).toBe(scene);
+  expect(scene.getObjectByName("crowd-root")).toBeUndefined();
+  const i = 41;
+  expect(result.heightAt(circuit.distShare[i],2)).toBeCloseTo(site.points[i][1]+2*Math.tan(site.points[i][3]*Math.PI/180));
+  expect(result.heightAt(1)).toBeCloseTo(result.heightAt(0));
+  expect(result.spline.points[i]).toEqual(site.points[i].slice(0, 3));
+  const field = await buildHeightField(scene, result.spline.points);
+  expect(field.tyreHeight).toEqual(expect.any(Function));
+  result.detail.dispose();
+});
+
+test("RF-3D-03 mismatched saved routes keep their own track even when their sample counts match", async () => {
+  const site = await loadSite(87);
+  const old = circuitFor(atlasRace(site), 2024);
+  const moved = { ...old, points: old.points.map((p, i) => i ? p : { ...p, x: p.x + 5 }) };
+  expect(await loadAtlasRace(moved, {}, () => false)).toBeNull();
+  expect(fetchCached).not.toHaveBeenCalled();
+});
+
+test("RF-3D-04 TV cameras avoid transformed crowns and ignore cutaway roofs and invisible prototypes", async () => {
+  const scene = new THREE.Group();
+  scene.position.x = 5;
+  const crowns = new THREE.InstancedMesh(new THREE.BoxGeometry(6, 8, 6), new THREE.MeshStandardMaterial(), 1);
+  crowns.userData.cameraVolume = true;
+  crowns.setMatrixAt(0, new THREE.Matrix4().makeTranslation(40, 8, 43));
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(60, 2, 60));
+  roof.position.y = 31;
+  roof.userData.cameraCutaway = true;
+  scene.add(crowns, roof);
+  const field = await buildHeightField(scene, [[0, 0, 0], [52, 4, 56]]);
+  expect(field.topNear(45, 43)).toBeCloseTo(12);
+  expect(field.topNear(5, 0)).toBeNull();
 });
 
 test("restore the GLB with the original surface detail and live spectators", async () => {

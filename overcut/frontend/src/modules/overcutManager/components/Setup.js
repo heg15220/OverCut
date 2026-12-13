@@ -27,6 +27,7 @@ import { AREA, BACKER, GAME_MODE, TIER, locale, money, ordinal, t } from "./text
 import "./styles/setup.css";
 
 const Atlas = React.lazy(() => import("./atlas/Atlas"));
+const CustomSetup = React.lazy(() => import("./custom/CustomSetup"));
 
 const newSeed = () => `M-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
 
@@ -155,6 +156,13 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
     setSeed(newSeed());
   };
 
+  if (mode === "personalized") {
+    return (
+      <React.Suspense fallback={<div role="status">{t("Cargando catálogo…", "Loading catalog…")}</div>}>
+        <CustomSetup engine={engine} seed={seed} summary={summary} onStart={onStart} onBack={() => setMode("home")} />
+      </React.Suspense>
+    );
+  }
   if (mode === "atlas") {
     return (
       <React.Suspense fallback={<div role="status">{t("Cargando atlas…", "Loading atlas…")}</div>}>
@@ -186,7 +194,7 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
               <div className="mn-su-resume" style={{ "--stripe": readableOn(summary.color) }}>
                 <TeamBadge team={{ name: summary.teamName, short: summary.short, color: summary.color, color2: summary.color2, custom: summary.custom }} size={48} />
                 <div className="mn-su-resume__text">
-                  <small>{t("Partida guardada", "Saved career")}</small>
+                  <small>{summary.championship || t("Partida guardada", "Saved career")}</small>
                   <strong>{summary.teamName}</strong>
                   <span>
                     {summary.manager} · {summary.year} · {t("Ronda", "Round")} {Math.min(summary.round + 1, summary.races)} {t("de", "of")} {summary.races}
@@ -203,6 +211,10 @@ export default function Setup({ backTo, engine, summary, fallbackMode, onStart, 
               <button type="button" className={`mn-btn mn-btn--xl${summary ? "" : " mn-btn--primary"}`} onClick={openWizard}>
                 <IconPlus size={16} />
                 {t("Nueva partida", "New career")}
+              </button>
+              <button type="button" className="mn-btn mn-btn--xl" onClick={() => { setSeed(newSeed()); setMode("personalized"); }}>
+                <IconShuffle size={16} />
+                {t("Modo personalizado", "Custom mode")}
               </button>
               <button type="button" className="mn-btn mn-btn--ghost" onClick={() => setMode("atlas")}>
                 <IconFlag size={16} />

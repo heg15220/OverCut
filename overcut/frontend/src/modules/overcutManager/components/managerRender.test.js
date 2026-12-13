@@ -63,6 +63,24 @@ describe("OvercutManager", () => {
     expect(screen.queryByRole("button", { name: /continue career/i })).not.toBeInTheDocument();
   });
 
+  it("RF-CAR-01/03, RNF-08/09 §7.2 starts a custom championship through the four panels", async () => {
+    renderGame();
+    fireEvent.click(await screen.findByRole("button", { name: /custom mode/i }));
+    await screen.findByLabelText("Championship name");
+    fireEvent.click(screen.getByText("Next"));
+    fireEvent.click(screen.getByText("Clear"));
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "atlas-1" } });
+    fireEvent.click(screen.getByText("Circuit Paul Ricard"));
+    fireEvent.click(screen.getByText("Next"));
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Fangio" } });
+    fireEvent.click(screen.getByText("Juan Manuel Fangio"));
+    fireEvent.click(screen.getByText("Next"));
+    fireEvent.change(screen.getByLabelText("Race P1"), { target: { value: "31" } });
+    fireEvent.click(screen.getByText("Start championship"));
+    expect(await screen.findByRole("button", { name: /let's get to work/i })).toBeInTheDocument();
+    expect(screen.getByTestId("manager-root")).toHaveTextContent("OverCut Cup");
+  });
+
   it("starts a career with a real team and plays a weekend", async () => {
     await startWizard();
     fireEvent.click(screen.getByRole("button", { name: /next/i }));

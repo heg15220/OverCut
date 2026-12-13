@@ -24,7 +24,7 @@ const bestCarOnly = (year) => year < 1979;
  * Points for one classification. `rows` are in finishing order with a status;
  * returns driverId -> points and teamId -> points.
  */
-export const scoreRace = ({ rows, fastestLapDriverId, year, era: given = null }) => {
+export const scoreRace = ({ rows, fastestLapDriverId, poleDriverId, finalRound = false, year, era: given = null }) => {
   // A pack season brings its own points scheme (RF-CAR-02); otherwise the era's.
   const era = given || eraProfileFor(year);
   const oneCar = era.constructorsBestCarOnly ?? bestCarOnly(year);
@@ -47,6 +47,16 @@ export const scoreRace = ({ rows, fastestLapDriverId, year, era: given = null })
     if (row && (!rule.requiresTopTen || (row.status === "finished" && row.position <= 10))) {
       driverPoints[row.driverId] = (driverPoints[row.driverId] || 0) + rule.point;
       if (!oneCar) teamPoints[row.teamId] = (teamPoints[row.teamId] || 0) + rule.point;
+    }
+  }
+  if (era.regulations?.pointsScheme?.personalized) {
+    const pole = rows.find(row => row.driverId === poleDriverId);
+    if (pole && era.polePoints) {
+      driverPoints[pole.driverId] = (driverPoints[pole.driverId] || 0) + era.polePoints;
+      teamPoints[pole.teamId] = (teamPoints[pole.teamId] || 0) + era.polePoints;
+    }
+    if (finalRound && era.doubleLastRace) {
+      for (const table of [driverPoints, teamPoints]) Object.keys(table).forEach(id => { table[id] *= 2; });
     }
   }
   return { driverPoints, teamPoints };
@@ -90,7 +100,7 @@ const compare = (a, b) => b.total - a.total || b.wins - a.wins || b.podiums - a.
 
 export const driverStandings = (career) => {
   const season = career.season;
-  const counting = countingRoundsFor(season.year, career.world.races.length || 1);
+  const counting = career.customSeason ? career.world.races.length : countingRoundsFor(season.year, career.world.races.length || 1);
   const rows = Object.values(season.drivers)
     .map((row) => {
       const sorted = [...row.points].sort((a, b) => b - a);

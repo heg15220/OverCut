@@ -75,6 +75,7 @@ function resolveClosePasses(site, frames) {
   const length = last.distance + Math.hypot(last.x - first.x, last.y - first.y, last.z - first.z);
   const step = site.width + 42;
   const cells = new Map();
+  const crossings = new Set();
   for (const f of frames) {
     const i = Math.floor(f.x / step);
     const j = Math.floor(f.z / step);
@@ -95,9 +96,11 @@ function resolveClosePasses(site, frames) {
           const sideA = a < 0 ? "left" : "right";
           const sideB = b < 0 ? "left" : "right";
           if (distance > f[sideA] + other[sideB] + 8) continue;
-          if (Math.abs(f.y - other.y) > 3) {
-            const upper = f.y > other.y ? f : other;
-            upper.bridge = true;
+          // Parallel hillside roads can be tens of metres apart at
+          // different elevations. Only open a cut under an actual crossing.
+          // Samples are at most 5 m apart on either leg of the crossing.
+          if (Math.abs(f.y - other.y) > 3 && distance < 4.5) {
+            crossings.add(f.y > other.y ? f : other);
           } else if (Math.min(Math.abs(a), Math.abs(b)) > 0.88 * distance) {
             const limit = Math.max(site.width / 2 + 1, distance / 2 - 0.45);
             f[sideA] = Math.min(f[sideA], limit);
@@ -108,6 +111,19 @@ function resolveClosePasses(site, frames) {
     }
     if (!cells.has(key)) cells.set(key, []);
     cells.get(key).push(f);
+  }
+  for (const crossing of crossings) {
+    for (const f of frames) {
+      const along = Math.abs(f.distance - crossing.distance);
+      const delta = site.closed ? Math.min(along, length - along) : along;
+      const span = site.width * 1.6 + 3;
+      if (delta > span + 18) continue;
+      if (delta <= span) f.bridge = true;
+      // A deck has narrow shoulders even when the approach has a gravel trap.
+      const limit = site.width / 2 + 1.2 + 14 * smooth(clamp((delta - span) / 18, 0, 1));
+      f.left = Math.min(f.left, limit);
+      f.right = Math.min(f.right, limit);
+    }
   }
 }
 

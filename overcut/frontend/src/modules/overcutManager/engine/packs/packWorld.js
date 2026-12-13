@@ -52,7 +52,7 @@ export const eraWithRegulations = (year, regulations) => {
   return {
     ...era,
     points: scheme.race,
-    fastestLap: { ...era.fastestLap, point: scheme.fastestLap },
+    fastestLap: { ...era.fastestLap, point: scheme.fastestLap, requiresTopTen: scheme.requiresTopTen ?? era.fastestLap.requiresTopTen },
     polePoints: scheme.pole,
     sprintPoints: scheme.sprint,
     doubleLastRace: scheme.doubleLastRace,

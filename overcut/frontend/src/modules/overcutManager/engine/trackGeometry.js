@@ -258,7 +258,7 @@ export const buildCircuitFromPath = (path, year = 2020) => {
   if (raw.length > 2 && Math.hypot(raw[raw.length - 1].x - raw[0].x, raw[raw.length - 1].y - raw[0].y) < 0.5) raw.pop();
   // The extracted centre line carries a few decimetres of noise; at racing speed that reads as lateral
   // jerks. Three binomial passes ([1, 2, 1] / 4) take it out while closing even a hairpin by under a metre.
-  for (let pass = 0; pass < 3; pass += 1) {
+  for (let pass = 0; !path.atlas && pass < 3; pass += 1) {
     const copy = raw.map((p) => ({ ...p }));
     const m = copy.length;
     for (let i = 0; i < m; i += 1) {

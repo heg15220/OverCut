@@ -11,6 +11,7 @@
 import { buildCircuit, buildCircuitFromPath } from "./trackGeometry";
 import { LAYOUTS, LAYOUT_REFS, layoutFor } from "./layouts";
 import calibrated from "../data/splines.json";
+import { decodePath } from "./atlasPath";
 
 const GP_VENUES = {
   "70th Anniversary Grand Prix": "silverstone",
@@ -103,6 +104,8 @@ const hashOf = (text) => {
 
 /** The f1db reference of the circuit a race uses. */
 export const circuitRefFor = (race = {}, year = 2020) => {
+  if (race.customPath) return race.packCircuitId;
+  if (race.atlasId) return "atlas-" + race.atlasId;
   if (race.circuit && LAYOUTS[race.circuit]) return race.circuit;
   const byEra = BY_ERA[race.name];
   if (byEra) {
@@ -156,18 +159,30 @@ export const splineFor = (race = {}, year = 2020, splines = calibrated.splines |
  * `splines` defaults to data/splines.json; tests inject their own.
  */
 export const circuitFor = (race = {}, year = 2020, splines = undefined) => {
-  const ref = circuitRefFor(race, year);
+  const layoutYear = race.layoutYear || year;
+  const ref = circuitRefFor(race, layoutYear);
+  if (race.atlasId || race.customPath) {
+    // A save can contain a previous centreline with the same id and year.
+    // The full delta-coded path also disambiguates legacy layouts without a revision.
+    const code = race.atlasPath || race.customPath;
+    const key = [ref, bucketYear(year), race.lengthKm, race.atlasWidth, code].join("@");
+    if (!cache.has(key)) {
+      const path = { id: ref, km: race.lengthKm, points: decodePath(code), atlas: !!race.atlasId };
+      cache.set(key, { ref, atlasId: race.atlasId, atlasWidth: race.atlasWidth, ...buildCircuitFromPath(path, bucketYear(year)) });
+    }
+    return cache.get(key);
+  }
   const spline = splineFor(race, year, splines);
   if (spline) {
     const key = `spline:${spline.id}@${bucketYear(year)}`;
     if (!cache.has(key)) {
-      const sketch = layoutFor(ref, year);
+      const sketch = layoutFor(ref, layoutYear);
       const built = buildCircuitFromPath({ id: `spline:${spline.id}`, km: spline.km, points: spline.points, drs: sketch?.drs, pit: spline.pit, layoutRef: spline.layoutRef, line: spline.line }, bucketYear(year));
       cache.set(key, { ref, splineId: spline.id, ...built, corners: namedLike(built.corners, sketch, bucketYear(year)) });
     }
     return cache.get(key);
   }
-  const layout = layoutFor(ref, year);
+  const layout = layoutFor(ref, layoutYear);
   const key = `${layout.id}@${bucketYear(year)}`;
   if (!cache.has(key)) cache.set(key, { ref, ...buildCircuit(layout, bucketYear(year)) });
   return cache.get(key);

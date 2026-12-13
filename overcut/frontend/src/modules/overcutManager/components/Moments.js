@@ -102,7 +102,7 @@ export default function Moments() {
     const rank = carRankOf(career, team.id);
     return (
       <Frame
-        kicker={[career.year, career.owner ? t("Equipo propio", "Your own team") : t("Jefe de equipo", "Team principal"), GAME_MODE[modeOf(career)].name()].join(" · ")}
+        kicker={[career.year, career.owner ? t("Equipo propio", "Your own team") : t("Jefe de equipo", "Team principal"), career.customSeason?.name || GAME_MODE[modeOf(career)].name()].join(" · ")}
         title={team.name}
         stage={<Livery color={team.color} color2={team.color2} width={560} height={320} year={career.year} name={team.name} teamRef={team.custom ? null : team.id} drivers={seatedDrivers(career.world, team)} />}
         strap={
@@ -309,13 +309,14 @@ export default function Moments() {
             className="mn-btn mn-btn--primary mn-btn--xl"
             onClick={() => {
               dismiss();
-              if (!career.ended) {
+              if (career.customSeason) go("standings");
+              else if (!career.ended) {
                 toOffseason();
                 go("central");
               }
             }}
           >
-            {career.ended ? t("Continuar", "Continue") : t("Al invierno", "Into the winter")}
+            {career.customSeason ? t("Clasificación final", "Final standings") : career.ended ? t("Continuar", "Continue") : t("Al invierno", "Into the winter")}
           </button>
         }
       >

@@ -106,6 +106,7 @@ export const summarize = (career) => {
     color2: team?.color2,
     short: team?.short,
     custom: Boolean(team?.custom),
+    ...(career.customSeason ? { championship:career.customSeason.name } : {}),
     year: career.year,
     round: career.round,
     races: career.world.races.length,

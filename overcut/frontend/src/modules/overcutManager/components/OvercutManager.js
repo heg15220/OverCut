@@ -237,7 +237,10 @@ export const OvercutManager = ({ backTo = "/careerMode" }) => {
   /** A saved or imported career: its season's pack and the next one before the hub opens. */
   const enterLoaded = useCallback(
     (career) => {
-      careerPacks(contextRef.current, career).then(() => enterCareer(career, false));
+      const refresh = career.customSeason
+        ? import("../engine/customSeason").then(({ refreshAtlasRounds }) => refreshAtlasRounds(career)).catch(() => undefined)
+        : Promise.resolve();
+      Promise.all([careerPacks(contextRef.current, career), refresh]).then(() => enterCareer(career, false));
     },
     [enterCareer],
   );

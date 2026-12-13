@@ -553,7 +553,9 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
     // RF-3D-01. Request the mesh before the temporary track, crowd and cars
     // are built. Kick off Basis in parallel with the cache read.
     const asset = circuit.splineId ? circuitAssetFor({ splineId: circuit.splineId }) : null;
-    const pendingCircuit = asset && loadCircuitAsset(asset, state.renderer, circuit);
+    const pendingCircuit = circuit.atlasId
+      ? import("./atlas/race").then(({ loadAtlasRace }) => loadAtlasRace(circuit, state.renderer, () => disposed))
+      : asset && loadCircuitAsset(asset, state.renderer, circuit);
     const profile = asset && roadProfileLoader(circuit.splineId)?.()
       .then((module) => roadSurfaceSampler(module.default || module, circuit))
       .catch(() => null);
@@ -632,9 +634,14 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
     let assetScene = null;
     if (pendingCircuit) {
       Promise.all([pendingCircuit, profile])
-        .then(([{ scene, heightAt, spline, stands }, surfaceAt]) => {
-          if (disposed) return null;
-          state.detail = detailCircuit(scene, { id: asset.splineId, renderer: state.renderer, quality: state.quality, circuit });
+        .then(([model, surfaceAt]) => {
+          if (!model) return null;
+          const { scene, heightAt, spline, stands, detail } = model;
+          if (disposed) {
+            detail?.dispose();
+            return null;
+          }
+          state.detail = detail || detailCircuit(scene, { id: asset.splineId, renderer: state.renderer, quality: state.quality, circuit });
           state.flood?.attach(scene, track.city);
           state.gantryShiftDone = false;
           assetScene = own(scene, "circuit");
@@ -643,7 +650,7 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
           // crowds: the stands measured on this mesh (data/crowd-stands.json); none detected, the procedural ones
           // on its road, drawn with their own steps (RF-3D-02).
           const measured = stands && stands.length ? stands : null;
-          crowdNow.setStands(measured || proceduralStands(circuit, { heightAt }), { geometry: !measured });
+          crowdNow.setStands(measured || (circuit.atlasId ? [] : proceduralStands(circuit, { heightAt })), { geometry: !measured });
           publish();
           // CAM-C4 (VIEW-10): the procedural gantry stays for the start on the real circuit
           // (broadcast.json scriptRig.gantry.showOnAsset), standing on the mesh's road.
@@ -657,7 +664,7 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
           // RF-3D-03 / RF-3D-05: the road's cross profile measured on this mesh (tools/assets/road_profile.mjs, one
           // lazy chunk per circuit): the cars stand on the camber and the crown where they are drawn, not on the
           // centreline's height. Start both requests together to avoid a height jump.
-          state.surfaceAt = surfaceAt;
+          state.surfaceAt = surfaceAt || (circuit.atlasId ? heightAt : null);
           state.roadTop = roadTopOf(heightAt);
           state.strayAt = null;
           // VIEW-19: the towers on the mesh's road; in high quality its big standing meshes (stands, bridges,
@@ -675,6 +682,7 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
             // A texture atlas names dozens of whole-circuit batches after one object: those names say nothing.
             const atlas = atlasStemsOf(meshes.map(nameOf));
             meshes.forEach((node) => {
+              if (node.userData.cameraCutaway) return;
               box.setFromObject(node).getSize(size);
               const name = nameOf(node);
               if (assetCastsShadow(size, state.shadowSetup, atlas.has(materialStemOf(name)) ? "" : name)) node.castShadow = true;
@@ -1236,7 +1244,7 @@ function step(state, props, dt) {
   const carWetness = Number.isFinite(weather?.wetness) ? weather.wetness : frameWeather.source === "none" ? 0 : wetnessOfDepth(lineMm);
   const paint = wetPaintFor(carWetness);
   const lightTau = tau ?? state.viewTime ?? 0;
-  state.detail?.update(lightTau, carWetness, wetLook);
+  state.detail?.update(lightTau, carWetness, wetLook, camera);
   state.flood?.setSurface(carWetness, lightTau);
   items.forEach((item) => {
     const entry = state.carObjects.get(item.car.id);

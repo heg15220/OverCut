@@ -82,6 +82,50 @@ const pump = () => {
   }
 };
 
+// RF-3D-01, RNF-03/04. For size-checked regional models observe
+// inactivity only once a queued download starts. A steady 35 MB stream
+// can take much longer than a cold-cache time limit on a mobile link.
+async function downloadSized(url, cache, expectedBytes) {
+  const controller = new AbortController();
+  let deadline;
+  const reset = () => {
+    clearTimeout(deadline);
+    deadline = setTimeout(() => controller.abort(), 25000);
+  };
+  reset();
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+    if (!response.ok) throw new Error(`asset ${response.status}: ${url}`);
+    const reader = response.body?.getReader?.();
+    let buffer;
+    if (reader) {
+      const result = new Uint8Array(expectedBytes);
+      let offset = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (offset + value.byteLength > expectedBytes) {
+          controller.abort();
+          throw new Error("Asset exceeds declared size");
+        }
+        result.set(value, offset);
+        offset += value.byteLength;
+        if (value.byteLength) reset();
+      }
+      if (offset !== expectedBytes) throw new Error("Incomplete asset");
+      buffer = result.buffer;
+    } else {
+      buffer = await response.arrayBuffer();
+      if (buffer.byteLength !== expectedBytes) throw new Error("Incomplete asset");
+    }
+    // A disconnected request or HTML fallback must never poison the cache.
+    if (cache) cache.put(url, new Response(buffer)).catch(() => {});
+    return buffer;
+  } finally {
+    clearTimeout(deadline);
+  }
+}
+
 const download = async (url, cache) => {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`asset ${response.status}: ${url}`);
@@ -96,11 +140,15 @@ const inflight = new Map();
  * otherwise (and then cached). A screen's request raises a queued prefetch of
  * the same file to the screen's priority.
  */
-export const fetchCached = async (url, { prefetch = false, family = null } = {}) => {
+export const fetchCached = async (url, { prefetch = false, family = null, expectedBytes = 0 } = {}) => {
   const priority = priorityOf(url) + (prefetch ? PREFETCH : 0);
   const cache = await openCache(family);
   const hit = cache ? await cache.match(url).catch(() => null) : null;
-  if (hit) return hit.arrayBuffer();
+  if (hit) {
+    const data = await hit.arrayBuffer();
+    if (!expectedBytes || data.byteLength === expectedBytes) return data;
+    await cache.delete(url).catch(() => {});
+  }
   const current = inflight.get(url);
   if (current) {
     const waiting = queue.find((job) => job.url === url);
@@ -110,7 +158,10 @@ export const fetchCached = async (url, { prefetch = false, family = null } = {})
   let job = null;
   const pending = new Promise((resolve, reject) => {
     order += 1;
-    job = { url, priority, order, run: () => download(url, cache), resolve, reject };
+    const run = expectedBytes
+      ? () => downloadSized(url, cache, expectedBytes)
+      : () => download(url, cache);
+    job = { url, priority, order, run, resolve, reject };
     queue.push(job);
     pump();
   });

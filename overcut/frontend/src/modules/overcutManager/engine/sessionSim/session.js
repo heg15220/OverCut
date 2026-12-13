@@ -516,7 +516,7 @@ export const createSession = ({
     era,
     baseLap: race.baseLap,
     // RF-SIM-04: what a lap of fuel aboard costs a lap, the race's own number (race.js raceFuelOf, engine/energy.js).
-    fuelPerLap: raceFuelOf({ race, rules, laps: Math.max(5, race.laps || 60) }).secPerLap,
+    fuelPerLap: raceFuelOf({ race, rules }).secPerLap,
     wetness,
     volatility: era.paceVolatility ?? 1,
     sectorShares,

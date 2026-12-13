@@ -30,7 +30,7 @@ export default function Standings() {
   const races = career.world.races;
   const results = career.season.results;
   const raced = results.length;
-  const counting = countingRoundsFor(career.year, races.length);
+  const counting = career.customSeason ? races.length : countingRoundsFor(career.year, races.length);
   const drivers = driverStandings(career);
   const constructors = constructorStandings(career);
   const teamOf = (id) => career.world.teams[id];

@@ -29,7 +29,8 @@ export default function Central() {
     <div className="mn-home">
       <PageHeader
         title={t("Central", "Home")}
-        meta={t(`Temporada ${career.year} · ${races} Grandes Premios`, `${career.year} season · ${races} Grands Prix`)}
+        meta={career.customSeason ? [career.customSeason.name, career.year, races + " GP"].join(" · ") :
+          t(`Temporada ${career.year} · ${races} Grandes Premios`, `${career.year} season · ${races} Grands Prix`)}
       />
       <div className="mn-home__grid">
         {winter ? <WinterDesk /> : <NextRace />}
@@ -481,9 +482,9 @@ function WinterDesk() {
   return (
     <section className="mn-panel mn-home-next mn-home-winter" aria-labelledby="mn-winter-title">
       <header className="mn-home-next__head">
-        <span className="mn-home-next__eyebrow">{t("Invierno", "Winter")}</span>
+        <span className="mn-home-next__eyebrow">{career.customSeason ? t("Final de temporada","Season over") : t("Invierno", "Winter")}</span>
         <h2 id="mn-winter-title">
-          <span>{t(`Preparando ${career.year + 1}`, `Preparing ${career.year + 1}`)}</span>
+          <span>{career.customSeason?.name || t(`Preparando ${career.year + 1}`, `Preparing ${career.year + 1}`)}</span>
         </h2>
       </header>
       {review && (
@@ -493,7 +494,7 @@ function WinterDesk() {
           <StatTile label={t("Reputación", "Reputation")} value={`${Math.round(career.reputation)}`} delta={`${review.reputationDelta >= 0 ? "+" : ""}${review.reputationDelta}`} trend={review.reputationDelta >= 0 ? "up" : "down"} hint={t("vs. año pasado", "vs last year")} />
         </div>
       )}
-      <ul className="mn-home-checklist">
+      {!career.customSeason && <ul className="mn-home-checklist">
         <li className={seats.race >= 2 ? "is-ok" : "is-warn"}>
           <span>{t(`Pilotos con contrato para ${career.year + 1}: ${seats.race}/2`, `Drivers under contract for ${career.year + 1}: ${seats.race}/2`)}</span>
           {seats.race < 2 && (
@@ -512,7 +513,7 @@ function WinterDesk() {
             {t("Ir a la fábrica", "Go to the factory")}
           </button>
         </li>
-      </ul>
+      </ul>}
       {career.jobOffers.length > 0 && (
         <div className="mn-home-offers">
           <h3 className="mn-home-label">{t("Te quieren otros equipos", "Other teams want you")}</h3>
@@ -532,7 +533,11 @@ function WinterDesk() {
         </div>
       )}
       <footer className="mn-home-next__foot">
-        {career.phase === PHASES.REVIEW ? (
+        {career.customSeason && career.phase === PHASES.REVIEW ? (
+          <button type="button" className="mn-btn mn-btn--primary mn-btn--xl" onClick={() => go("standings")}>
+            {t("Clasificación final", "Final standings")}
+          </button>
+        ) : career.phase === PHASES.REVIEW ? (
           <button type="button" className="mn-btn mn-btn--primary mn-btn--xl" onClick={toOffseason}>
             {t("Abrir el invierno", "Into the winter")}
           </button>
