@@ -104,8 +104,14 @@ if (${cloth ? "true" : "joint == 0.0 || joint == 3.0 || joint == 4.0 || joint ==
   material.onBeforeCompile = shader => {
     base(shader);
     const anchor = "#include <defaultnormal_vertex>";
-    shader.vertexShader = shader.vertexShader.replace(anchor, posture + anchor);
+    // A lawn has no seat pan, pedestal or backrest. Keep the standing
+    // pose and the same flag wrist on both sides of the detail boundary.
+    const chair = cloth ? "" : "if (joint == 6.0 && aRand.y < 0.0) hidden = true;\n";
+    shader.vertexShader = shader.vertexShader
+      .replace("excite > aRand.y *", "excite > abs(aRand.y) *")
+      .replace("aRand.y < 0.55", "abs(aRand.y) < 0.55")
+      .replace(anchor, chair + posture + anchor);
   };
-  material.customProgramCacheKey = () => cloth ? "atlas-flag-v1" : "atlas-spectator-v1";
+  material.customProgramCacheKey = () => cloth ? "atlas-flag-v2" : "atlas-spectator-v2";
   return material;
 }

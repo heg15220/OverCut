@@ -6,6 +6,7 @@ import { makeDriver } from "./world";
 import { packCalendar, selectableTeams, worldForSeason } from "./packs/packWorld";
 import { ensureSeasonPacks } from "./packs/seasonPacks";
 import { elevationProfileCm, encodePath } from "./atlasPath";
+import pitLanes from "../data/atlasPitLanes.json";
 import { circuitFor } from "./venue";
 import { catalog, loadSite } from "../components/atlas/atlasData";
 import archive from "../data/customCatalog.json";
@@ -67,7 +68,9 @@ function driverSnapshot({id, year}, worlds, seed) {
 }
 
 export function atlasRace(site) {
+  const pit = pitLanes[site.id];
   return { atlasId:site.id, atlasRevision:site.revision, atlasWidth:site.width,
+    atlasPit:pit && pit.revision === site.revision ? pit : null,
     atlasPath:encodePath(site), atlasElevationCm:elevationProfileCm(site.points), lengthKm:(site.measured || site.length) / 1000 };
 }
 
@@ -79,7 +82,8 @@ export async function refreshAtlasRounds(career, fetchSite = loadSite) {
   const pending = career.world.races.slice(next).filter(race => {
     if (!race.atlasId) return false;
     const row = catalog.find(s => s.id === race.atlasId);
-    return row?.available && row.kind !== "hill" && (!row.revision || row.revision !== race.atlasRevision || !race.atlasElevationCm?.length);
+    return row?.available && row.kind !== "hill" && (!row.revision || row.revision !== race.atlasRevision ||
+      !race.atlasElevationCm?.length || pitLanes[row.id]?.hash !== race.atlasPit?.hash);
   });
   async function load() {
     while (pending.length) {

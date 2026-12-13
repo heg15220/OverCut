@@ -60,6 +60,7 @@
  */
 
 import pitBalance from "../../data/balance/race-pit.json";
+import atlasPits from "../../data/balance/atlas-pits.json";
 import raceBalance from "../../data/balance/race-eras.json";
 import simBalance from "../../data/balance/race-sim.json";
 import calibrated from "../../data/splines.json";
@@ -288,34 +289,47 @@ export const buildProfile = (circuit, { vLimit, baseLap, stopAt = null, over = n
   cap[N] = Math.min(cap[N], Math.max(vExit, vLimit));
   const stopIndex = stopAt === null ? -1 : clamp(Math.round(stopAt / step), 1, N - 1);
   if (stopIndex >= 0) cap[stopIndex] = 0;
+  // RF-SIM-12 / RF-WKD-02. Atlas garages can lie within half a cell
+  // of the line. Pin the zero-speed node to the actual garage, keeping
+  // its neighbours fixed. A rounded stop can cross the line before
+  // servicing the car, then move backwards as the team takes over.
+  // Leave the uniform grid of historical races and drive-throughs intact.
+  let stations;
+  if (circuit.pit.atlas && stopIndex >= 0 && stopAt > 0 && stopAt < geo.total) {
+    stations = new Float64Array(N + 1);
+    for (let i = 0; i <= N; i += 1) stations[i] = i === stopIndex ? stopAt : i * step;
+  }
+  const span = (i) => stations ? stations[i + 1] - stations[i] : step;
 
   // Backward pass: braking. Into the limit line at the entry-road rate; to the box at the box rate.
   const v = new Float64Array(N + 1);
   v[N] = cap[N];
   for (let i = N - 1; i >= 0; i -= 1) {
     const decel = i * step >= geo.limitFromS - 1 ? LANE.boxDecel : LANE.brakeDecel;
-    v[i] = Math.min(cap[i], Math.sqrt(v[i + 1] * v[i + 1] + 2 * decel * step));
+    v[i] = Math.min(cap[i], Math.sqrt(v[i + 1] * v[i + 1] + 2 * decel * span(i)));
   }
   // Forward pass: traction. The entry starts at the track speed (or what braking allows).
   for (let i = 1; i <= N; i += 1) {
     const a = accelAt(v[i - 1]);
-    v[i] = Math.min(v[i], Math.sqrt(v[i - 1] * v[i - 1] + 2 * a * step));
+    v[i] = Math.min(v[i], Math.sqrt(v[i - 1] * v[i - 1] + 2 * a * span(i - 1)));
   }
   if (stopIndex >= 0) v[stopIndex] = 0;
 
   const t = new Float64Array(N + 1);
   for (let i = 1; i <= N; i += 1) {
     const mean = v[i - 1] + v[i];
-    t[i] = t[i - 1] + (mean > 1e-9 ? (2 * step) / mean : 0);
+    t[i] = t[i - 1] + (mean > 1e-9 ? (2 * span(i - 1)) / mean : 0);
   }
-  return { v, t, T: t[N], tStop: stopIndex >= 0 ? t[stopIndex] : -1, stopIndex, step, N, vLimit, overTo };
+  const profile = { v, t, T: t[N], tStop: stopIndex >= 0 ? t[stopIndex] : -1, stopIndex, step, N, vLimit, overTo };
+  if (stations) profile.stations = stations;
+  return profile;
 };
 
 /** Metres along the lane and speed at `elapsed` seconds of driving (stop excluded) on `profile`. */
 export const sampleProfile = (profile, elapsed) => {
-  const { t, v, N, step } = profile;
+  const { t, v, N, step, stations } = profile;
   if (elapsed <= 0) return { s: 0, v: v[0] };
-  if (elapsed >= t[N]) return { s: N * step, v: v[N] };
+  if (elapsed >= t[N]) return { s: stations ? stations[N] : N * step, v: v[N] };
   let lo = 0;
   let hi = N;
   while (hi - lo > 1) {
@@ -327,22 +341,32 @@ export const sampleProfile = (profile, elapsed) => {
   const dtCell = t[hi] - t[lo];
   const k = dtCell > 0 ? (elapsed - t[lo]) / dtCell : 0;
   const vNow = v[lo] + (v[hi] - v[lo]) * k;
-  const s = lo * step + (v[lo] + vNow) * 0.5 * (elapsed - t[lo]);
-  return { s: Math.min(hi * step, s), v: vNow };
+  const s = (stations ? stations[lo] : lo * step) + (v[lo] + vNow) * 0.5 * (elapsed - t[lo]);
+  return { s: Math.min(stations ? stations[hi] : hi * step, s), v: vNow };
 };
 
 /** Time (s of driving) at which `profile` reaches `s` metres. */
 export const timeAtS = (profile, s) => {
-  const { t, v, N, step } = profile;
+  const { t, v, N, step, stations } = profile;
   const x = clamp(s / step, 0, N);
-  const i = Math.min(N - 1, Math.floor(x));
-  const f = x - i;
-  if (f === 0) return t[i];
+  let i = Math.min(N - 1, Math.floor(x));
+  let span = step;
+  let d = (x - i) * step;
+  if (stations) {
+    if (s <= 0) return t[0];
+    if (s >= stations[N]) return t[N];
+    // One node moved by less than one cell. The same holds for
+    // a garage-exit profile whose distances start at that node.
+    if (s < stations[i]) i -= 1;
+    else if (s >= stations[i + 1]) i += 1;
+    span = stations[i + 1] - stations[i];
+    d = s - stations[i];
+  }
+  if (d === 0) return t[i];
   // Inside a cell of constant acceleration.
   const v0 = v[i];
   const v1 = v[i + 1];
-  const a = (v1 * v1 - v0 * v0) / (2 * step);
-  const d = f * step;
+  const a = (v1 * v1 - v0 * v0) / (2 * span);
   const vd = Math.sqrt(Math.max(0, v0 * v0 + 2 * a * d));
   return t[i] + (v0 + vd > 1e-9 ? (2 * d) / (v0 + vd) : 0);
 };
@@ -448,6 +472,127 @@ export const createLaneState = (n) => ({
   plan: new Array(n).fill(null),
   stage: new Array(n).fill(null),
 });
+
+// RF-SIM-10/12/15, RF-3D-03, SRS §7.2. The Atlas apron and survey
+// routes have two measured offsets. A moving car can pass a *parked*
+// one only if it stays on the fast lane over the complete occupied
+// length, including the nose and tail through both lateral transitions.
+// A car in a queue is already halfway across, so it blocks the aisle.
+export const atlasLaneRules = (circuit, spec) => {
+  const section = atlasPits[circuit.pit.kind];
+  const { clearanceM, sideClearanceM } = atlasPits.traffic;
+  const { shiftInM, shiftOutM } = LANE.entryApproach.view.workingLane;
+  const gap = Math.max(LANE.queueOffsetMetres, spec.carLength + clearanceM);
+  // On the inside of a bend the separation at the inner body edge
+  // shrinks by (radius - offset) / radius. Protect the diagonal even
+  // with different yaw angles, retaining the usual gap on straights.
+  const diagonal = Math.sqrt(spec.carLength ** 2 + spec.carWidth ** 2) + clearanceM;
+  const offset = (section ? Math.max(section.fast, section.work) : 0) + spec.carWidth * 0.5;
+  const { radius } = laneGeometry(circuit);
+  const spacing = radius.map(r => Math.max(gap, diagonal * r / Math.max(r * 0.5, r - offset)));
+  return {
+    gap, spacing, order: [], departed: [], before: shiftInM + gap, after: shiftOutM + gap,
+    twoLanes: Boolean(section && section.fast + section.work >= spec.carWidth + sideClearanceM),
+  };
+};
+
+const passesBox = (lane, i, parkedAt) => {
+  const { twoLanes, before, after } = lane.traffic;
+  const target = lane.cars.boxS[i];
+  return twoLanes && (target < 0 || target >= parkedAt + before || target <= parkedAt - after);
+};
+
+// The fastest car keeps the right of way. A crew error may force it
+// to yield, never send a departing car into a car already alongside.
+// A team-mate waiting a full car length short cannot hold up its leader.
+export const atlasRelease = (sim, i) => {
+  const { lane } = sim;
+  const { cars, traffic } = lane;
+  let approaching = false;
+  for (let j = 0; j < sim.n; j += 1) {
+    if (i === j || !sim.active[j] || !sim.inPit[j] || !cars.prof[j]) continue;
+    const d = cars.boxS[i] - cars.s[j];
+    if (Math.abs(d) < traffic.gap - 1e-8) return "occupied";
+    if (d > 0 && d < LANE.unsafeRelease.gapMetres && cars.v[j] > 0 &&
+      passesBox(lane, j, cars.boxS[i])) approaching = true;
+  }
+  return approaching ? "yield" : "clear";
+};
+
+// Lost time stretches the *driving* clock. It neither consumes service
+// stages nor changes the gate timestamp. The original, exact free-flow
+// profile remains the upper bound. After waiting, traction limits the
+// run from the queue to the actual garage, at which service can begin.
+export const atlasLaneStep = (sim, i, next, dt, served) => {
+  const { lane } = sim;
+  const { cars, traffic } = lane;
+  const prof = cars.prof[i];
+  const flow = prof.flow;
+  const s0 = cars.s[i];
+  const v0 = cars.v[i];
+  let cap = Infinity;
+  let leader = -1;
+  for (let j = 0; j < sim.n; j += 1) {
+    if (i === j || !sim.active[j] || !sim.inPit[j] || !cars.prof[j]) continue;
+    const s = cars.s[j];
+    if (s < s0 || (s === s0 && (cars.enteredAt[j] > cars.enteredAt[i] ||
+      (cars.enteredAt[j] === cars.enteredAt[i] && j > i)))) continue;
+    if (cars.phase[j] === PHASE.STATIONARY && passesBox(lane, i, s)) continue;
+    const mid = Math.max(0, Math.round((s - 0.5 * traffic.gap) / lane.geo.step));
+    const space = traffic.spacing[mid];
+    if (s - space < cap) {
+      cap = s - space;
+      leader = j;
+    }
+  }
+  // Never start a pass that would strand this car diagonally across
+  // a working stall. In a train the car ahead can itself be waiting
+  // for the next garage. Leave a full gap until there is room beyond.
+  if (Number.isFinite(cap) && traffic.twoLanes) {
+    for (let j = 0; j < sim.n; j += 1) {
+      if (j === i || !sim.active[j] || !sim.inPit[j] || cars.phase[j] !== PHASE.STATIONARY) continue;
+      const station = cars.s[j];
+      if (s0 <= station - traffic.gap + 1e-8 && Math.abs(cap - station) < traffic.gap - 1e-8) {
+        cap = station - traffic.gap;
+        leader = j;
+      }
+    }
+  }
+  // An in-lane retirement removes the car from the next worker
+  // snapshot. Keep its last footprint clear over the interpolation
+  // interval instead of letting the following car run through it.
+  for (const old of traffic.departed) {
+    if (old >= s0 && old - traffic.gap < cap) {
+      cap = old - traffic.gap;
+      leader = -1;
+    }
+  }
+  const accel = accelAt(v0);
+  // Brake towards the next available station. A vehicle in front may
+  // have been held at the exit in this same step.
+  let reach = flow.recover ? s0 + dt * (v0 + 0.5 * accel * dt) : Infinity;
+  if (leader >= 0) {
+    const safeV = Math.sqrt(cars.v[leader] ** 2 + 2 * LANE.boxDecel * Math.max(0, cap - s0));
+    if (safeV < next.v) reach = Math.min(reach, s0 + 0.5 * dt * (v0 + safeV));
+  }
+  const s = Math.max(s0, Math.min(next.s, cap, reach));
+  if (s >= next.s - 1e-10) {
+    flow.recover = false;
+    return next;
+  }
+  const arrival = timeAtS(prof, s);
+  const planned = sim.clock - cars.enteredAt[i] - flow.delay - (served ? cars.stopFor[i] - cars.queue[i] : 0);
+  const extra = Math.max(0, planned - arrival);
+  flow.delay += extra;
+  flow.recover = true;
+  const sameBox = leader >= 0 && cars.boxS[i] >= 0 && cars.boxS[leader] === cars.boxS[i];
+  const queued = sameBox && !served && cars.phase[leader] === PHASE.STATIONARY &&
+    Math.abs(s - cap) < 1e-8;
+  const v = queued || s <= s0 + 1e-9 ? 0 : Math.min(v0 + accel * dt,
+    sampleProfile(prof, arrival).v,
+    Math.sqrt((leader >= 0 ? cars.v[leader] ** 2 : 0) + 2 * LANE.boxDecel * Math.max(0, cap - s)));
+  return { s, v, queued, waited: queued ? Math.min(extra, dt) : 0 };
+};
 
 // ------------------------------------------------------------ the pit-stop preview (PIT-1)
 
@@ -627,7 +772,7 @@ const stopClockOf = (state, circuit, index, car, queued) => {
   if (L) {
     const geo = L.geo;
     const own = L.boxOf?.[car.teamId] ?? (geo.slotFrom + geo.slotTo) / 2;
-    const box = Math.max(geo.limitFromS + 1, own - (queued ? LANE.queueOffsetMetres : 0));
+    const box = Math.max(geo.limitFromS + 1, own - (queued && !circuit.pit.atlas ? LANE.queueOffsetMetres : 0));
     const drive = laneDriveTime(L.circuit, { vLimit: L.vLimit, baseLap: L.baseLap, stopAt: box });
     const budget = state._sim.budget && index >= 0 && index < state._sim.budget.length ? state._sim.budget[index] : NaN;
     const pace = Number.isFinite(budget) && budget > 1 ? budget : L.baseLap;
@@ -931,7 +1076,7 @@ const boxMetres = (geo, box) => {
  * blends into; default the trace's own lap).
  *
  * Returns { fromS, toS, metres, kmh, vLimit, T, toLimitEnd, N, step, s0, v, t, marks }: v[k] and
- * t[k] are the speed and the time since the release at `s0 + k × step` metres along the lane;
+ * t[k] are the speed and the time since the release at `s0 + (stations?.[k] ?? k × step)` metres;
  * `garageExitAt` samples it. null for a circuit without a lane. Pure: no stream, no state.
  */
 export const garageExitProfile = (circuit, era, box = null, opts = {}) => {
@@ -969,19 +1114,27 @@ export const garageExitProfile = (circuit, era, box = null, opts = {}) => {
       t[k] = t[k - 1] + (mean > 1e-9 ? (2 * step) / mean : 0);
     }
   }
+  const fromS = profile.stations ? profile.stations[first] : first * step;
   const shape = { v, t, N, step };
+  if (profile.stations) {
+    const stations = new Float64Array(N + 1);
+    for (let k = 1; k <= N; k += 1) stations[k] = (first + k) * step - fromS;
+    shape.stations = stations;
+  }
+  const metres = shape.stations ? shape.stations[N] : N * step;
+  const laneMetres = shape.stations ? shape.stations[laneCells] : laneCells * step;
   return {
-    fromS: first * step,
-    toS: first * step + N * step,
-    metres: N * step,
+    fromS,
+    toS: fromS + metres,
+    metres,
     kmh,
     vLimit,
     T: t[N],
-    toLimitEnd: timeAtS(shape, clamp(geo.limitToS - first * step, 0, laneCells * step)),
+    toLimitEnd: timeAtS(shape, clamp(geo.limitToS - fromS, 0, laneMetres)),
     toLaneEnd: t[laneCells],
     N,
     step,
-    s0: first * step,
+    s0: fromS,
     laneEndS: (first + laneCells) * step,
     laneEndShare: lines ? lines.exit.laneEndShare : frac(circuit.pit.exit),
     lapMetres: lapMetresOf(circuit),
@@ -989,6 +1142,7 @@ export const garageExitProfile = (circuit, era, box = null, opts = {}) => {
     v,
     t,
     marks: extra > 0 ? "exitLine" : "laneEnd",
+    ...(shape.stations && { stations: shape.stations }),
   };
 };
 

@@ -2,6 +2,7 @@
 import { loadSite } from "../../components/atlas/atlasData";
 import { readAtlasModel } from "./models";
 import { raceSurface } from "./roadFilm";
+import { pitSurface } from "./pitSurface";
 
 export function atlasSurface(circuit, points) {
   const { distShare } = circuit;
@@ -35,6 +36,7 @@ export async function loadAtlasRace(circuit, renderer, cancelled, gridSize = 0, 
   });
   if (!model) return null;
   return { ...model, heightAt: atlasSurface(circuit, site.points),
+    pitSurface: pitSurface(circuit, model.scene),
     // The visibility and tyre grids take [east, elevation, south] in
     // metres. The compact XZ decimetre stream is only for saved calendars.
     spline: { points: site.points.map(([x, y, z]) => [x, y, z]) } };

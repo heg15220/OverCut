@@ -113,7 +113,14 @@ function orientCards(geometry, camera, card) {
 function shadeDress(stands, layout, dress) {
   let flags = 0;
   for (let i = 0; i < layout.count; i++) {
-    const shade = stands[layout.stand[i]].roof ? 0.79 : 1;
+    const stand = stands[layout.stand[i]];
+    // A negative rise threshold keeps hillside spectators on their feet
+    // at every distance. The magnitude still controls applause and dress.
+    if (stand.surface === "lawn") {
+      const threshold = i * 4 + 1;
+      layout.random[threshold] = -Math.max(0.001, Math.abs(layout.random[threshold]));
+    }
+    const shade = stand.roof ? 0.79 : 1;
     const k = i * 3;
     const cloth = 0.95 - layout.random[i * 4] * 0.22;
     const s = dress.shirt;

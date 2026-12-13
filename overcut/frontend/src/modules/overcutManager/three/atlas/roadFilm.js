@@ -6,12 +6,58 @@
  */
 import * as THREE from "three";
 import { gridOf, lineAt } from "../../engine/trackData";
+import { laneGeometry, trackShareAt } from "../../engine/sim/pitLane";
+import atlasPits from "../../data/balance/atlas-pits.json";
 import { enableWetSurface, patchWetShader, puddleField, sectorCoordOf } from "../rain/wetSurface";
 import { framesFor } from "./roadTerrain";
 import { extendGridPaint, ribbonFrames, visitRoadSections } from "./road";
 import { applyUsage } from "./usage";
 
 const names = ["aOcLat", "aOcLine", "aOcSector", "aOcLowL", "aOcLowR", "aOcLap", "aAtBend"];
+
+// The service deck's UVs are metric. U is station / 14, V goes from
+// trackside to the garage edge even in left-hand pits. Use the runoff
+// water on that side, not the dry racing line or a neighbouring hairpin.
+// The field wraps vertically: do not interpolate from .999 to .001.
+function pitCoordinates(site, circuit, road, batches, field) {
+  const pit = circuit.pit;
+  if (site.id === 74 || !pit?.atlas || !atlasPits[pit.kind]?.width || !(pit.path?.length >= 2)) return;
+  const lane = laneGeometry(circuit);
+  if (!(lane.total > 0 && lane.lineS > 0 && lane.total > lane.lineS)) return;
+  const side = pit.side, { distShare } = circuit;
+  const lows = side < 0 ? field.left : field.right;
+  for (const kind of ["pit-lane", "pit-paint"]) {
+    const mesh = road.getObjectByName("atlas-" + kind);
+    const uv = mesh?.geometry?.attributes.uv;
+    if (!mesh?.material?.isMeshStandardMaterial || !uv || uv.count !== mesh.geometry.attributes.position.count) continue;
+    const values = new Float32Array(uv.count * names.length);
+    let offset = 0, first = Infinity, last = -Infinity;
+    for (let j = 0; j < uv.count; j++) {
+      const along = uv.getX(j) * 14, cross = uv.getY(j);
+      if (!(along >= -0.01 && along <= lane.total + 0.3 && cross >= -0.001 && cross <= 1.001)) break;
+      first = Math.min(first, along);
+      last = Math.max(last, along);
+      const share = trackShareAt(lane, Math.min(lane.total, Math.max(0, along)));
+      const lap = share % 1;
+      let a = 0, b = distShare.length - 1;
+      while (b > a + 1) {
+        const mid = (a + b) >> 1;
+        if (distShare[mid] <= lap) a = mid;
+        else b = mid;
+      }
+      const t = (lap - distShare[a]) / (distShare[b] - distShare[a] || 1);
+      const low = lows[a] + (lows[b % lows.length] - lows[a]) * t;
+      values[offset] = side * (site.width * 0.5 + cross * atlasPits[pit.kind].width);
+      values[offset + 2] = sectorCoordOf(lap, circuit.sectors);
+      values[offset + 3] = values[offset + 4] = low;
+      values[offset + 5] = share;
+      offset += names.length;
+    }
+    // Older exports have no station chart on the paint. A repeating
+    // albedo-only chart must not be interpreted as a complete route.
+    if (offset === values.length && last - first > 14) batches.set(kind, { mesh, values, index:offset });
+  }
+}
 
 // A 3D metre of inclined ribbon is not a metre on the saved XZ path.
 // Convert by station, proportionally inside each individual segment.
@@ -63,6 +109,7 @@ export function roadCoordinates(site, circuit, road, slots) {
     });
   };
   visitRoadSections(site, visible, road, strip);
+  pitCoordinates(site, circuit, road, batches, field);
   const materials = new Map();
   // A stale export must never sample another lane or another surface's
   // attributes. Keep its original dry material if its topology differs.

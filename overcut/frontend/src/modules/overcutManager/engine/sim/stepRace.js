@@ -65,7 +65,7 @@
 import balanceData from "../../data/balance/race-sim.json";
 import { clamp, createStream } from "../../../overcutTrayectoria/engine/rng";
 import {
-  applyContact, applyPitStop, cancelPit as quickCancelPit, createRace, decideInvestigations, investigate, pitStopTime, delayStop as quickDelayStop, skipStop as quickSkipStop, duePitPenalty, energyStep, jumpStartChecks, markPenaltyServed, mixEffect, modeEffect, pitLaneLoss,
+  applyContact, applyPitStop, budgetBeforeService, cancelPit as quickCancelPit, createRace, decideInvestigations, investigate, pitStopTime, delayStop as quickDelayStop, skipStop as quickSkipStop, duePitPenalty, energyStep, jumpStartChecks, markPenaltyServed, mixEffect, modeEffect, pitLaneLoss,
   rainRedFlagCheck, redFlagRestart, redFlagTyres, requestPit as quickRequestPit, restartProcedureOf, setErs as quickSetErs, setMix as quickSetMix, setAuto as quickSetAuto, setBoost as quickSetBoost, boostOfCar,
   setMode as quickSetMode, setTeamOrder as quickSetTeamOrder, showRedFlag, spotOn, stateRules, waveYellow,
   activeDebris, applyDebrisPuncture, debrisPass, judgeTrackLimits, rollFloorDamage, rollTrackLimits, setTactics as quickSetTactics, tacticTime,
@@ -81,7 +81,7 @@ import { cornerNoiseSigmaOf, coverChanceOf, profileFactorsOf, skillZ, triggerFac
 import { beginLeaderLap, finishRace, pitDecision, planLap, pushEvent, radioFor, retire, rivalCalls, rollFailure, wetnessAt } from "./lapModel";
 import physicsData from "../../data/balance/race-physics.json";
 import { buildTrackTables, dAt, dirtyAt, fullBinsOf, inCorner, isStreetCircuit, shapeAt, shapeAtTau, tauAtD } from "./trackTables";
-import { PHASE, PHASE_NAMES, PIT_LANE_BALANCE, boxPosition, buildProfile, createLaneState, laneGeometry, limitSpeed, pitExitLineEvents, pitLinesFor, rejoinAccel, sampleProfile, timeAtS } from "./pitLane";
+import { PHASE, PHASE_NAMES, PIT_LANE_BALANCE, atlasLaneRules, atlasLaneStep, atlasRelease, boxPosition, buildProfile, createLaneState, laneGeometry, limitSpeed, pitExitLineEvents, pitLinesFor, rejoinAccel, sampleProfile, timeAtS } from "./pitLane";
 import { stageAt, stageInfoAt, stopEvents } from "./pitStop";
 import { contactDepth, fieldReport, planFieldGrip, raceField, stepRaceField } from "./raceField";
 import { STATES, WEATHER_BALANCE, gripRatio, sprayLevelOf, sprayLossOf, weatherSnapshot } from "../weather";
@@ -447,6 +447,7 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
   if (preStart) sim.pre = preStartOf(state, preStart);
   // INC-1 (INCIDENTS §4.1; RF-SIM-09, RF-SIM-15): the physics of a car out of control, on its own `${seed}::step::crash`
   // stream (crash.js); absent with race-physics.json crash.enabled off (the step race of before, byte for byte).
+  if (track.pit?.atlas) sim.lane.traffic = atlasLaneRules(track, sim.side.spec);
   if (crashOn()) sim.crash = crashSetup({ track, tables, side: sim.side, n, year: rules.year ?? state.year, seed });
   if (sim.crash) {
     // §4.2: who takes a touch's outcome by the pair's geometry, and the touch's impact and spin (duel.js contact).
@@ -1331,7 +1332,9 @@ const endLap = (state, i, lap, tc) => {
     sim.cooling += 1;
     return false;
   }
-  beginLap(state, i, lap + 1, tc);
+  const booking = sim.inPit[i] && sim.lane.cars.prof[i]?.flow?.booking;
+  if (booking) budgetBeforeService(state, car, booking, sim.rules, () => beginLap(state, i, lap + 1, tc));
+  else beginLap(state, i, lap + 1, tc);
   return true;
 };
 
@@ -1930,6 +1933,33 @@ const advance = (state, i) => {
       sim.lapFlags[i] |= 8;
     }
   }
+  // RF-SIM-12. Two cars side by side on the approach cannot occupy
+  // the single entry at once. Stay on the road before the gate until
+  // the previous car has cleared it. A short oval can reach the entry
+  // before its first approach call, so retain that call if it waits.
+  if (sim.lane.traffic && sim.mode !== SIM_MODE.SESSION && !sim.inPit[i] && !sim.red &&
+    tau0 < tables.pitEntryTau && tau1 >= tables.pitEntryTau) {
+    const gap = sim.lane.traffic.gap;
+    let room = gap;
+    for (let j = 0; j < sim.n; j += 1) {
+      if (sim.active[j] && sim.inPit[j]) {
+        // At most one car crosses the gate in a tick. Even if a fast
+        // leader has already covered the full gap by its end, two
+        // simultaneous interpolated turns would otherwise intersect.
+        const newArrival = sim.lane.cars.enteredAt[j] > sim.clock - dt;
+        room = Math.min(room, newArrival ? 0 : sim.lane.cars.s[j]);
+      }
+    }
+    if (room < gap) {
+      if (sim.pitCallOf[i]?.lap !== laps + 1) callPit(state, i, laps + 1);
+      if (sim.pitCall[i] || car.pitRequest) {
+        P1 = Math.max(sim.P0[i], laps + sim.lane.geo.entry + (room - gap) / tables.length);
+        tau1 = Math.max(tau0, Math.min(tables.pitEntryTau - 1e-10, tauAtD(tables, P1 - laps)));
+        sim.heldBy[i] = HELD_BY.GATE;
+        sim.lapFlags[i] |= 8;
+      }
+    }
+  }
   // INC-1 (§4.1, SRS 4.2): back on the road after an episode, the time lost is measured until the car is up to speed again.
   if (sim.crash && sim.crash.settle[i]) settleCrash(state, i, tau1 - tau0, paceRate, sim.rejoinV[i] === 0 || Boolean(sc) || Boolean(sim.red));
   sim.heldStep[i] = P1 < Pfree ? 1 : 0;
@@ -2360,11 +2390,12 @@ const enterPit = (state, i, lap) => {
   if (penalty) {
     const stopGo = penalty.type === "stopGo";
     const lane = pitLaneLoss(state, null, { through: !stopGo });
-    markPenaltyServed(state, car, penalty, lane + penalty.seconds, lap);
+    if (!sim.lane.traffic) markPenaltyServed(state, car, penalty, lane + penalty.seconds, lap);
     // The lane cannot serve a penalty and a stop at once: a stop planned for this lap waits one.
     if (car.plan.stops.includes(lap) && lap + 1 < state.laps) car.plan = { ...car.plan, stops: car.plan.stops.map((stop) => (stop === lap ? lap + 1 : stop)) };
     car.pit = { lane, stationary: penalty.seconds, penalty: penalty.type };
     intoLane(state, i, entered, { stop: stopGo, stationary: penalty.seconds, queue: 0, plan: null });
+    if (sim.lane.traffic) sim.lane.cars.prof[i].flow.sanction = { penalty, loss: lane + penalty.seconds, lap };
     return;
   }
 
@@ -2373,12 +2404,25 @@ const enterPit = (state, i, lap) => {
   const decision = called ? called.decision || (car.pitRequest ? pitDecision(state, car, lap, runningCars(state), stream) : null) : pitDecision(state, car, lap, runningCars(state), stream);
   if (!decision) return;
   const L = sim.lane;
+  // The crew draw stays at entry. On Atlas, the garage is a physical
+  // resource: neither tyres, repairs, penalties nor the stop counter
+  // can be booked for a car that has not reached it.
+  const stop = pitStopTime(car, decision, { rules: sim.rules, stream, crew: sim.streams.crew, kgPerLap: sim.kgPerLap });
+  if (L.traffic) {
+    const seconds = car.pendingTime || 0;
+    const plan = serviceAfterPenalty(stop, seconds);
+    const ready = plan.stages.find(stage => stage.stage === (stop.tyresChanged ? "wheels" : "refuel"));
+    const readyAfter = ready ? ready.start + ready.duration : plan.stationary;
+    car.pitRequest = null;
+    car.pit = { lane: pitLaneLoss(state, state.safetyCar), stationary: plan.stationary };
+    intoLane(state, i, entered, { stop: true, stationary: plan.stationary, queue: 0, plan });
+    L.cars.prof[i].flow.booking = { lap, stop, decision, readyAfter, seconds, penaltyCount: car.penalties?.length || 0 };
+    return;
+  }
   const box = L.boxOf[car.teamId] ?? (L.geo.slotFrom + L.geo.slotTo) / 2;
   const arrival = entered + timeAtS(buildProfile(L.circuit, { vLimit: L.vLimit, baseLap: L.baseLap, stopAt: box }), box);
   const free = sim.boxFree[car.teamId] ?? -Infinity;
   const queue = free > arrival ? free - arrival + raceBalance.pit.doubleStackWait : 0;
-  // The quick mode's servicePit, with the stop by stages on the crew stream (RF-SIM-12, WP7).
-  const stop = pitStopTime(car, decision, { rules: sim.rules, stream, crew: sim.streams.crew, kgPerLap: sim.kgPerLap });
   const served = applyPitStop(state, car, decision, stop, { lap, queue, rules: sim.rules });
   const own = stop.stationary + served;
   sim.boxFree[car.teamId] = arrival + queue + own;
@@ -2387,6 +2431,20 @@ const enterPit = (state, i, lap) => {
 };
 
 // ------------------------------------------------------------ the pit lane (WP6)
+
+// A time penalty is served at rest, before even the first jack. Keep
+// the original crew times for the pit report and move every one-shot
+// in the visible plan without adding a new trail phase.
+const serviceAfterPenalty = (stop, seconds) => {
+  if (!seconds) return stop;
+  const stages = stop.stages.map((stage, index) => {
+    if (index === 0) return { ...stage, duration: stage.duration + seconds };
+    const delayed = { ...stage, start: stage.start + seconds };
+    if (stage.wheels) delayed.wheels = stage.wheels.map(w => ({ ...w, start: w.start + seconds }));
+    return delayed;
+  });
+  return { ...stop, stages, stationary: stop.stationary + seconds };
+};
 
 /**
  * RF-SIM-12 / SRS 6.2: the race's pit lane for the step simulator - the circuit's lane
@@ -2448,16 +2506,30 @@ const intoLane = (state, i, entered, { stop, stationary, queue, plan }) => {
   const late = crew.next() < PIT_LANE_BALANCE.speeding.chancePerPass;
   const overKmh = PIT_LANE_BALANCE.speeding.overKmh[0] + crew.next() * (PIT_LANE_BALANCE.speeding.overKmh[1] - PIT_LANE_BALANCE.speeding.overKmh[0]);
   const over = late && L.kmh !== null ? { kmh: overKmh, metres: PIT_LANE_BALANCE.speeding.metres } : null;
-  const boxS = stop ? Math.max(L.geo.limitFromS + 1, (L.boxOf[car.teamId] ?? (L.geo.slotFrom + L.geo.slotTo) / 2) - (queue > 0 ? PIT_LANE_BALANCE.queueOffsetMetres : 0)) : -1;
+  // An Atlas queue is a physical wait before the garage, never a
+  // second service point seven metres short of it.
+  const targetS = stop ? Math.max(L.geo.limitFromS + 1, (L.boxOf[car.teamId] ?? (L.geo.slotFrom + L.geo.slotTo) / 2) - (queue > 0 && !L.traffic ? PIT_LANE_BALANCE.queueOffsetMetres : 0)) : -1;
+  // RF-SIM-12. On symmetric Atlas aprons the middle garage and line
+  // coincide. The two interpolation formulas can differ by a few ULPs.
+  const boxS = stop && L.circuit.pit.atlas && Math.abs(targetS - L.geo.lineS) <= 8 * Number.EPSILON * L.geo.total
+    ? L.geo.lineS : targetS;
   cars.prof[i] = buildProfile(L.circuit, { vLimit: L.vLimit, baseLap: L.baseLap, stopAt: stop ? boxS : null, over });
   cars.plan[i] = plan;
   cars.boxS[i] = boxS;
   cars.enteredAt[i] = entered;
   cars.stopFor[i] = stop ? stationary : 0;
   cars.queue[i] = queue;
+  if (L.traffic) {
+    cars.prof[i].flow = { delay: 0, lineDelay: 0, recover: false, ticket: car.pit };
+  }
   // HP-4 capa 2: the car has been in the lane since `entered`, inside this step - where it is at the step's end (before,
   // the first snapshot said 0 m and the car stood still for a step; the view guessed the rest).
-  const first = sampleProfile(cars.prof[i], Math.max(0, sim.clock - entered));
+  let first = sampleProfile(cars.prof[i], Math.max(0, sim.clock - entered));
+  if (L.traffic) {
+    cars.s[i] = 0;
+    cars.v[i] = cars.prof[i].v[0];
+    first = atlasLaneStep(sim, i, first, Math.max(0, sim.clock - entered), false);
+  }
   cars.s[i] = first.s;
   cars.v[i] = first.v;
   cars.maxInZone[i] = 0;
@@ -2480,10 +2552,12 @@ const laneTau = (sim, s) => {
 
 /** Seconds of driving (the stop excluded) car `i` has done at race time `t`. */
 const drivenAt = (cars, i, t) => {
-  const e = t - cars.enteredAt[i];
+  const flow = cars.prof[i].flow;
+  const e = t - cars.enteredAt[i] - (flow ? flow.delay : 0);
   const tStop = cars.prof[i].tStop;
   if (tStop < 0 || e <= tStop) return e;
-  return e < tStop + cars.stopFor[i] ? tStop : e - cars.stopFor[i];
+  const service = cars.stopFor[i] - (flow ? cars.queue[i] : 0);
+  return e < tStop + service ? tStop : e - service;
 };
 
 /** RF-SIM-10: is a car coming down the fast lane within `gapMetres` behind `i`'s box? */
@@ -2519,37 +2593,63 @@ const advanceInLane = (state, i) => {
   const s0 = cars.s[i];
   const tau0 = sim.tau[i];
   const tStop = prof.tStop;
-  const e1 = t1 - cars.enteredAt[i];
-  const stoppedNow = tStop >= 0 && e1 >= tStop && e1 < tStop + cars.stopFor[i];
-  const wasStopped = cars.phase[i] === PHASE.STATIONARY || cars.phase[i] === PHASE.QUEUE;
+  const flow = prof.flow;
+  const service = cars.stopFor[i] - (flow ? cars.queue[i] : 0);
+  const e1 = t1 - cars.enteredAt[i] - (flow ? flow.delay : 0);
+  const stoppedNow = tStop >= 0 && e1 >= tStop && e1 < tStop + service;
+  const wasStopped = cars.phase[i] === PHASE.STATIONARY || (!flow && cars.phase[i] === PHASE.QUEUE);
 
-  // The release (RF-SIM-10): the crew holds the car while one comes down the fast lane, unless it misses it.
-  if (!stoppedNow && wasStopped && tStop >= 0 && carComing(state, i)) {
-    const miss = sim.streams.crew.next() < PIT_LANE_BALANCE.unsafeRelease.crewMissChance * Math.max(0, sim.balance.pitRelease.crewCeiling - car.crew / sim.balance.pitRelease.crewScale);
+  // The release (RF-SIM-10): a parked car is not a fast-lane hazard,
+  // and a second car already alongside has precedence even after a
+  // crew mistake. A genuinely unsafe move can still be investigated.
+  const leaving = !stoppedNow && wasStopped && tStop >= 0;
+  if (wasStopped && flow?.booking && e1 >= tStop + flow.booking.readyAfter) {
+    const booking = flow.booking;
+    applyPitStop(state, car, booking.decision, booking.stop, { lap: booking.lap, queue: cars.queue[i], rules: sim.rules, booking });
+    flow.booking = null;
+  }
+  if (leaving && flow?.sanction) {
+    const { penalty, loss, lap } = flow.sanction;
+    markPenaltyServed(state, car, penalty, loss, lap);
+    flow.sanction = null;
+  }
+  const traffic = leaving && flow ? atlasRelease(sim, i) : "clear";
+  if (leaving && (flow ? traffic !== "clear" : carComing(state, i))) {
+    const miss = traffic !== "occupied" && sim.streams.crew.next() < PIT_LANE_BALANCE.unsafeRelease.crewMissChance * Math.max(0, sim.balance.pitRelease.crewCeiling - car.crew / sim.balance.pitRelease.crewScale);
     if (miss) {
       if (L.judgesRelease) investigateWithCause(state, car, "unsafeRelease", { metres: PIT_LANE_BALANCE.unsafeRelease.gapMetres });
     } else {
       const hold = PIT_LANE_BALANCE.unsafeRelease.holdSeconds;
       cars.stopFor[i] += hold;
-      if (car.pit) car.pit.stationary += hold;
+      const ticket = flow ? flow.ticket : car.pit;
+      if (ticket) ticket.stationary += hold;
       cars.phase[i] = PHASE.STATIONARY;
       return;
     }
   }
 
-  let s1;
-  let v1;
-  if (stoppedNow) {
-    s1 = cars.boxS[i];
-    v1 = 0;
+  // A nominal arrival does not start the jacks while the box is
+  // occupied. Consume only driving time until the car really reaches it.
+  let at = stoppedNow ? { s: cars.boxS[i], v: 0 } : sampleProfile(prof, drivenAt(cars, i, t1));
+  const delay0 = flow ? flow.delay : 0;
+  if (flow && !(stoppedNow && wasStopped)) {
+    at = atlasLaneStep(sim, i, at, sim.dt, tStop >= 0 && e1 >= tStop + service);
+    if (at.queued) {
+      cars.queue[i] += at.waited;
+      cars.stopFor[i] += at.waited;
+      if (flow.ticket) flow.ticket.stationary += at.waited;
+    }
+  }
+  const { s: s1, v: v1 } = at;
+  if (at.queued) {
+    cars.phase[i] = PHASE.QUEUE;
+    cars.stage[i] = null;
+  } else if (stoppedNow && s1 === cars.boxS[i]) {
     const inStop = e1 - tStop;
-    const queue = cars.queue[i];
+    const queue = flow ? 0 : cars.queue[i];
     cars.phase[i] = inStop < queue ? PHASE.QUEUE : PHASE.STATIONARY;
     cars.stage[i] = inStop < queue || !cars.plan[i] ? null : stageAt(cars.plan[i], inStop - queue);
   } else {
-    const at = sampleProfile(prof, drivenAt(cars, i, t1));
-    s1 = at.s;
-    v1 = at.v;
     const afterBox = tStop < 0 ? -1 : s1 >= cars.boxS[i] ? 1 : s1 >= L.geo.limitFromS ? 0 : -1;
     cars.phase[i] = s1 < L.geo.limitFromS ? PHASE.ENTRY_ROAD : s1 > L.geo.limitToS ? PHASE.EXIT_ROAD : afterBox === 1 ? PHASE.RELEASE : afterBox === 0 ? PHASE.BOX_APPROACH : PHASE.LIMITER;
     cars.stage[i] = null;
@@ -2565,7 +2665,14 @@ const advanceInLane = (state, i) => {
   if (s0 < lineS && s1 >= lineS && sim.inPit[i] === 1) {
     checkpoints(state, i, tau0, 1);
     if (!sim.active[i]) return;
-    const tc = cars.enteredAt[i] + timeAtS(prof, lineS) + (tStop >= 0 && cars.boxS[i] <= lineS ? cars.stopFor[i] : 0);
+    // An Atlas car stopped on the line has already reached it. Its
+    // service belongs to the next lap. Keep historical timing unchanged.
+    const beforeLine = L.circuit.pit.atlas ? cars.boxS[i] < lineS : cars.boxS[i] <= lineS;
+    const nominal = cars.enteredAt[i] + timeAtS(prof, lineS) + (tStop >= 0 && beforeLine ? service : 0);
+    // If blocked in this very step, interpolate only the part of its
+    // extra delay paid before the line. Never charge a later queue.
+    if (flow) flow.lineDelay = delay0 + (flow.delay - delay0) * (lineS - s0) / (s1 - s0);
+    const tc = nominal + (flow ? flow.lineDelay : 0);
     sim.laps[i] += 1;
     sim.tau[i] = 0;
     sim.P[i] = sim.laps[i];
@@ -2582,9 +2689,9 @@ const advanceInLane = (state, i) => {
     // Out of the lane: back on the track at the exit. HP-4 capa 2: the rest of the step from the lane's end speed (from
     // rest if it was held there), on the traction limit - not at race pace at once (it went 21 → 80 m/s in a step).
     const side = sim.side;
-    const tEnd = cars.enteredAt[i] + prof.T + (tStop >= 0 ? cars.stopFor[i] : 0) + side.exitWait[i];
+    const tEnd = cars.enteredAt[i] + prof.T + (tStop >= 0 ? service : 0) + (flow ? flow.delay : 0) + side.exitWait[i];
     const rest = Math.max(0, t1 - tEnd);
-    const vEnd = side.exitWait[i] > 0 ? 0 : prof.v[prof.N];
+    const vEnd = side.exitWait[i] > 0 ? 0 : flow ? v1 : prof.v[prof.N];
     const aEnd = rejoinAccel(vEnd);
     const exitD = dAt(sim.tables, sim.tables.pitExitTau);
     const P = sim.laps[i] + exitD + (vEnd * rest + 0.5 * aEnd * rest * rest) / sim.tables.length;
@@ -2615,6 +2722,11 @@ const advanceInLane = (state, i) => {
       L.exitShare0[i] = lines.exit.laneEndShare;
       L.exitT0[i] = Math.min(t1, tEnd);
       exitLineStep(state, i);
+    }
+    if (flow?.sanction) {
+      const { penalty, loss, lap } = flow.sanction;
+      markPenaltyServed(state, car, penalty, loss, lap);
+      flow.sanction = null;
     }
     // RF-SIM-10: late on the limiter is only an offence if the car really went over it (held up in the lane, it never did).
     if (cars.over[i] && L.judgesSpeeding && Math.round(cars.maxInZone[i] * 3.6 * 10) / 10 > L.kmh) investigateWithCause(state, car, "pitSpeeding", { kmh: Math.round(cars.maxInZone[i] * 3.6 * 10) / 10, limit: L.kmh });
@@ -2671,7 +2783,8 @@ const pitStageOf = (sim, i) => {
   if (!cars.prof[i] || !cars.plan[i] || !cars.stage[i]) return null;
   const tStop = cars.prof[i].tStop;
   if (!(tStop >= 0)) return null;
-  const inStop = sim.clock - cars.enteredAt[i] - tStop - cars.queue[i];
+  const flow = cars.prof[i].flow;
+  const inStop = sim.clock - cars.enteredAt[i] - tStop - (flow ? flow.delay : cars.queue[i]);
   const info = stageInfoAt(cars.plan[i], inStop);
   if (info) return { name: info.name, t: Math.round(info.t * 1000) / 1000 };
   // Held past the end of the stop for a car coming down the lane (unsafe release): still the release, its time running on.
@@ -3256,6 +3369,7 @@ export const stepOnce = (state) => {
   }
   sim.clock += sim.dt;
   sim.steps += 1;
+  if (sim.lane.traffic) sim.lane.traffic.departed.length = 0;
   if (state.safetyCar && state.safetyCar.since === undefined) state.safetyCar.since = scSince(state);
 
   // SIM-5: a new neutralisation taken on, the safety car moved and the VSC clock run before the cars move.
@@ -3285,11 +3399,26 @@ export const stepOnce = (state) => {
     const i = sim.ring[(first - k + sim.ringSize) % sim.ringSize];
     if (sim.active[i]) advance(state, i);
   }
-  // Cars in the pit lane run on their own.
+  // With Atlas traffic, advance front to back so a following car sees
+  // the actual space left by the leader, including a refused exit.
+  // Stable index order resolves ties and preserves all historical races.
+  const laneOrder = sim.lane.traffic?.order;
+  if (laneOrder) laneOrder.length = 0;
   for (let i = 0; i < sim.n; i += 1) {
     if (sim.active[i] && sim.inPit[i] !== 0 && sim.P0[i] === sim.P[i] && sim.tau0[i] === sim.tau[i]) {
       sim.ahead[i] = -1;
+      if (laneOrder) laneOrder.push(i);
+      else advance(state, i);
+    }
+  }
+  if (laneOrder && laneOrder.length) {
+    const laneCars = sim.lane.cars;
+    laneOrder.sort((i, j) => laneCars.s[j] - laneCars.s[i] || laneCars.enteredAt[i] - laneCars.enteredAt[j] || i - j);
+    for (const i of laneOrder) {
+      if (!sim.active[i]) continue;
+      const previous = laneCars.s[i];
       advance(state, i);
+      if (!sim.active[i] && state.cars[i].status === "retired") sim.lane.traffic.departed.push(previous);
     }
   }
   // INC-1 (§4.1): the cars out of control move by their own physics (off the ring), then the retired ones for the view.
@@ -3581,7 +3710,8 @@ export const pitClockOf = (state, i) => {
   const laneS = cars.s[i];
   if (cars.phase[i] !== PHASE.STATIONARY) return { laneS, stopT: null, stopTotal: null };
   const tStop = cars.prof[i].tStop;
-  const inStop = sim.clock - cars.enteredAt[i] - tStop - cars.queue[i];
+  const flow = cars.prof[i].flow;
+  const inStop = sim.clock - cars.enteredAt[i] - tStop - (flow ? flow.delay : cars.queue[i]);
   return { laneS, stopT: Math.max(0, inStop), stopTotal: Math.max(0, cars.stopFor[i] - cars.queue[i]) };
 };
 
@@ -3618,7 +3748,7 @@ export const stopPlanOf = (state, i) => {
     tyres: Boolean(plan.tyresChanged),
     refuelSec: refuel ? refuel.duration : 0,
     wing: stages.some((stage) => stage.stage === "wing") ? "change" : null,
-    compound: car.compound,
+    compound: plan.tyresChanged ? sim.lane.cars.prof[i].flow?.booking?.decision.compound ?? car.compound : car.compound,
     stationary: plan.stationary,
     events: stopEvents(plan),
   };

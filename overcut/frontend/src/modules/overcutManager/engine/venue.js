@@ -165,9 +165,13 @@ export const circuitFor = (race = {}, year = 2020, splines = undefined) => {
     // A save can contain a previous centreline with the same id and year.
     // The full delta-coded path also disambiguates legacy layouts without a revision.
     const code = race.atlasPath || race.customPath;
-    const key = [ref, bucketYear(year), race.lengthKm, race.atlasWidth, race.atlasElevationCm, code].join("@");
+    const lane = race.atlasId && race.atlasPit?.revision === race.atlasRevision ? race.atlasPit : null;
+    const key = [ref, bucketYear(year), race.lengthKm, race.atlasWidth, race.atlasElevationCm, code, lane?.hash].join("@");
     if (!cache.has(key)) {
       const path = { id: ref, km: race.lengthKm, points: decodePath(code), atlas: !!race.atlasId };
+      // RF-3D-03 RF-SIM-12. Pit samples use centimetres. The historic mesh
+      // loader accepts decimetres and measures entry on this exact lap.
+      if (lane) path.pit = { ...lane, atlas:true, points:decodePath(lane.path).map(v => v / 10) };
       cache.set(key, { ref, atlasId: race.atlasId, atlasWidth: race.atlasWidth, atlasElevationCm: race.atlasElevationCm,
         ...buildCircuitFromPath(path, bucketYear(year)) });
     }

@@ -126,6 +126,8 @@ export const trackDataFor = (circuit, splines = calibrated.splines || {}, defaul
 export const pitMarksFor = (circuit, splines = calibrated.splines || {}, defaults = DEFAULTS) => {
   const pit = circuit.pit;
   if (!pit || !pit.path) return null;
+  if (pit.atlas) return { entryLine:0, limitFrom:pit.limitFrom, boxFrom:pit.boxFrom, boxTo:pit.boxTo,
+    limitTo:pit.limitTo, exitBlend:1, source:"atlas" };
   const id = circuit.splineId || (typeof circuit.id === "string" && circuit.id.startsWith("spline:") ? circuit.id.slice(7) : null);
   const marks = id && pit.source === "mesh" ? splines[id]?.pit : null;
   if (marks && Number.isFinite(marks.limitFrom) && Number.isFinite(marks.limitTo)) {
@@ -402,9 +404,13 @@ export const gridOf = (circuit, splines = calibrated.splines || {}) => {
     // All Atlas paint, including on banked ovals, is symmetric about the
     // mapped centreline. A grid relative to the racing line slid off it.
     const column = circuit.atlasWidth * 0.5 * atlasGrid.columnShareOfHalf;
+    // The start stripe and the timing control can be separate. Keep
+    // old saves on the grid that was painted on their own revision.
+    const separation = atlasGrid.startBeforeFinishM[circuit.atlasId];
+    const startLineM = circuit.pit?.atlas && separation ? -separation : 0;
     grid = {
-      source: "atlas", poleM: -atlasGrid.frontLineM - GRID.carToFrontLineM,
-      pitchM: atlasGrid.pitchM, fromCentre: true, startLineM: 0, columns: [-column, column],
+      source: "atlas", poleM: startLineM - atlasGrid.frontLineM - GRID.carToFrontLineM,
+      pitchM: atlasGrid.pitchM, fromCentre: true, startLineM, columns: [-column, column],
     };
   } else if (g && Number.isFinite(g.poleM) && g.slotPitchM > 0 && Number.isFinite(g.poleColumnM) && Number.isFinite(g.otherColumnM)) {
     // start-procedure.md §2: each box where it is painted (paintedOnEngine) - its own metre along the engine's lap

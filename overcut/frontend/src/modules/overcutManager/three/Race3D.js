@@ -399,6 +399,7 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
     const state = {
       heightAt: null,
       surfaceAt: null,
+      pitSurface: null,
       field: null,
       renderer, scene, camera, sun, fill, hemi, sky, rain, drops, streakCapacity, sprayLayer, overlay, host, nightDome,
       lightRig: null, envKey: null, envTarget: null, envPending: false, envBaker: createEnvironmentBaker(renderer), flood: null, floodlit: false, shadowSetup,
@@ -671,6 +672,7 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
           // lazy chunk per circuit): the cars stand on the camber and the crown where they are drawn, not on the
           // centreline's height. Start both requests together to avoid a height jump.
           state.surfaceAt = surfaceAt || (circuit.atlasId ? heightAt : null);
+          state.pitSurface = model.pitSurface ?? null;
           state.roadTop = roadTopOf(heightAt);
           state.strayAt = null;
           // VIEW-19: the towers on the mesh's road; in high quality its big standing meshes (stands, bridges,
@@ -725,6 +727,7 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
       state.assetScene = null;
       state.heightAt = null;
       state.surfaceAt = null;
+      state.pitSurface = null;
       state.roadTop = 0;
       state.field = null;
       if (state.flood) {
@@ -924,7 +927,7 @@ function step(state, props, dt) {
     object.visible = !pose.gone;
     if (pose.gone) return;
     // HUD-PIT HP-0: the sideways offset, into and out of the pit lane too (three/pitLanePose.js; HP-4 fills it).
-    pitLanePose(entry, pose, { target: lateralTarget.get(car.id) ?? 0, blend: Math.min(1, smooth(1.6)) });
+    pitLanePose(entry, pose, { target: lateralTarget.get(car.id) ?? 0, blend: Math.min(1, smooth(1.6)), atlas: state.circuit?.pit?.atlas });
     // Development QA (PISTA-FLUIDA PF-1): the pose drawn this frame, for browser checks through window.__ocView.
     if (process.env.NODE_ENV !== "production") entry.devPose = pose;
     const x = pose.x - Math.sin(pose.heading) * entry.lateral;
@@ -943,7 +946,10 @@ function step(state, props, dt) {
       // (a spin, a car stopped across the road) is followed even standing still, and much faster (raceClock already
       // eases it between snapshots by the shortest arc).
       const engineYaw = engineYawOf(pose);
-      const target = travelled > 0.05 || engineYaw ? unwrap(entry.yaw, yawWanted) : entry.yaw;
+      // RF-3D-03: align with the garage even after motion falls below the yaw threshold.
+      // Otherwise the last diagonal approach can leave the nose across a live Atlas lane.
+      const align = !engineYaw && state.circuit?.pit?.atlas && pose.inPit && pose.pitPhase === "STATIONARY";
+      const target = align ? unwrap(entry.yaw, pose.heading) : travelled > 0.05 || engineYaw ? unwrap(entry.yaw, yawWanted) : entry.yaw;
       const previousYaw = entry.yaw;
       entry.yaw += (target - entry.yaw) * Math.min(1, smooth(engineYaw ? 40 : 14));
       const yawRate = (entry.yaw - previousYaw) / simDt;
@@ -1016,12 +1022,23 @@ function step(state, props, dt) {
         ground = road.y;
       }
     }
-    // In the pit lane, off the racing line the heights were sampled on, the grid says where the road is.
+    // RF-SIM-12 / RF-3D-03/05. Atlas pit roads can be a whole storey
+    // above or below the track. Use the actual lane under the rendered car.
+    if (pose.inPit && state.pitSurface) {
+      if (!entry.tyreOffsets) {
+        entry.tyreOffsets = new Float64Array(4);
+        entry.axles = carGeomOf(object);
+      }
+      road = state.pitSurface.contact(x, z, ground, entry.yaw, entry.axles, entry.tyreOffsets);
+      if (road) ground = road.y;
+    }
+    entry.pitContact = pose.inPit && !!road;
+    // Keep the camera grid fallback for historical assets and missing faces.
     // INCIDENTS INC-5 §5: off the asphalt (grass, gravel, run-off, a wall) the mesh's own ground where the car is.
     const offRoad = offRoadMotion(pose) || pose.surface >= 2;
-    if ((pose.inPit || offRoad) && state.field) ground = state.field.floorNear(x, z, ground, offRoad ? 3 : undefined) ?? ground;
+    if ((pose.inPit || offRoad) && !entry.pitContact && state.field) ground = state.field.floorNear(x, z, ground, offRoad ? 3 : undefined) ?? ground;
     object.position.set(x, ground, z);
-    entry.road = road && !offRoad ? road : null;
+    entry.road = road && !pose.inPit && !offRoad ? road : null;
     // INCIDENTS INC-5 (RF-DEV-08): the engine's damage on the car, repainted only when it changes.
     const damageKey = pose.damage ? `${pose.damage.frontWing}${pose.damage.rearWing}${(pose.damage.susp || []).join("")}${(pose.damage.puncture || []).map(Number).join("")}` : "";
     if (damageKey !== (entry.damageKey || "")) {
@@ -1121,7 +1138,7 @@ function step(state, props, dt) {
       entry.ride = null;
       continue;
     }
-    let offsets;
+    let offsets = entry.pitContact ? entry.tyreOffsets : undefined;
     if (road && state.field?.tyreHeight) {
       if (!entry.tyreOffsets) {
         entry.tyreOffsets = new Float64Array(4);
@@ -1166,7 +1183,8 @@ function step(state, props, dt) {
     const object = state.safetyCar;
     const scShare = Number.isFinite(sc.progress) ? sc.progress : null;
     // On the road's cross profile where it is drawn, as the cars (RF-3D-05).
-    const ground = state.heightAt && scShare !== null ? (state.surfaceAt ? state.surfaceAt(scShare, axisOffsetOf(poseAt(circuit, scShare), sc.x, sc.y)) : state.heightAt(scShare)) : 0;
+    const reference = state.heightAt && scShare !== null ? (state.surfaceAt ? state.surfaceAt(scShare, axisOffsetOf(poseAt(circuit, scShare), sc.x, sc.y)) : state.heightAt(scShare)) : 0;
+    const ground = sc.inPit ? state.pitSurface?.height(sc.x, sc.y, reference) ?? reference : reference;
     if (object.visible && state.scLast) object.userData.roll(Math.hypot(sc.x - state.scLast.x, sc.y - state.scLast.y));
     state.scLast = { x: sc.x, y: sc.y };
     object.visible = true;

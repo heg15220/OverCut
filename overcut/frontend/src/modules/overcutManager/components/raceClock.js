@@ -589,6 +589,20 @@ export const liveCarAt = (mirror, car, tau, circuit, lapRef = 90) => {
   // can stand, or CRASHED where it stopped), so it is drawn from the snapshots like any other; without it, it rolls to
   // the side and stops (retiredRollOf) instead of jumping 10 m (INC-5).
   const contract = hasIncidentContract(a, b, index);
+  // RF-SIM-12 / RF-3D-03. A DNF in the Atlas lane clears the pit
+  // flag, just like a rejoin. It must not be interpolated across all
+  // remaining garages and onto the track in the last quarter-second.
+  // Read only existing trail fields, including when seeking a replay.
+  if (circuit.pit?.atlas && last?.retired && b.clock >= last.end && tau - last.end <= RETIRED.hideAfterSec) {
+    const prior = retiredNow ? bracket(mirror.snapshots, last.end)?.pa : a;
+    if (prior?.pit?.[index] && prior.clock < last.end && Number.isFinite(prior.laneS?.[index])) {
+      const laneS = prior.laneS[index] / 10;
+      const pitPhase = prior.ph?.[index];
+      const progress = prior.p[index];
+      const lane = laneAt(circuit, frac(progress), laneS, { car, stopping: stopsThisPass({ pitPhase }) });
+      if (lane) return { ...lane, progress, laps: done, inPit: !retiredNow, laneS, pitPhase, lateral: 0, v: 0, parked: retiredNow, gone: retiredNow };
+    }
+  }
   if (retiredNow && !contract) {
     const roll = retiredRollOf(tau - last.end, b.l ? b.l[index] || 0 : 0);
     const progressNow = b.p[index] + roll.alongM / circuit.length;

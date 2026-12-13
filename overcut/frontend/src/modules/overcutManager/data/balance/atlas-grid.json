@@ -1,6 +1,7 @@
 {
   "note": "RF-3D-03/04, RF-SIM-10, RNF-05/07, SRS §7.2. Convención de pintado de la malla Atlas survey-5. El centro del coche queda a carToFrontLineM de la raya. En tierra se conserva la misma separación sin pintar. Las columnas se miden desde el eje geográfico.",
   "frontLineM": 8,
+  "startBeforeFinishM": { "6": 26.81 },
   "pitchM": 7.5,
   "columnShareOfHalf": 0.46,
   "marks": 20,

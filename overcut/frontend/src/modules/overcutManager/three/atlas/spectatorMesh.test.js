@@ -127,6 +127,28 @@ test("shared race clock and flag owners stay in sync during pause, correction an
   expect(dispose).toHaveBeenCalledTimes(owned.length);
 });
 
+test("open ground stays chair-free among regular seats, including flags and long shots", () => {
+  const lawn = { ...bank("atlas-64-lawn-0", 3, 1, 7), surface: "lawn" };
+  const raised = bank("atlas-26-survey-0", 3, 1);
+  const crowd = createAtlasCrowd(context, packed).setStands([lawn, raised]);
+  for (const [fov, key] of [[55, "silhouettes"], [5, "broadcast"], [1.6, "people"], [1.6, "flags"]]) {
+    crowd.update({ camera: shot(fov) });
+    const m = mesh(crowd, key);
+    const { aRand, aOffset } = m.geometry.attributes;
+    expect(m.geometry.instanceCount).toBe(12);
+    for (let i = 0; i < m.geometry.instanceCount; i++) {
+      expect(aRand.getY(i) < 0).toBe(aOffset.getZ(i) > 0);
+    }
+    const shader = { ...THREE.ShaderLib.lambert, uniforms: {} };
+    m.material.onBeforeCompile(shader);
+    const card = key === "silhouettes";
+    expect(shader.vertexShader).toContain(card ? "bool standing = excite > aRand.y" : "bool seated = excite <= aRand.y");
+    expect(shader.vertexShader.includes("excite > abs(aRand.y) *")).toBe(!card);
+    expect(shader.vertexShader.includes("joint == 6.0 && aRand.y < 0.0")).toBe(!card && key !== "flags");
+  }
+  crowd.dispose();
+});
+
 test("historical circuits keep their own renderer and Atlas honours restricted attendance", () => {
   const historic = createCrowd(context).setStands([bank()]);
   expect(mesh(historic, "strip")).toBeTruthy();

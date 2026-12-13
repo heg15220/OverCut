@@ -37,6 +37,7 @@ function restore(site, scene, race) {
   const finishes = {
     asphalt: "asphalt", dirt: "gravel", kerb: "kerb", paint: "paint", concrete: "runoff",
     access: "asphalt", "lane-markers": "paint",
+    "pit-lane": site.surface === "dirt" ? "gravel" : "asphalt", "pit-paint": "paint",
   };
   const film = race?.prepareRoad?.(road);
   const lods = [];
@@ -49,7 +50,10 @@ function restore(site, scene, race) {
     const mat = mesh.material;
     if (mat.map) mat.map.anisotropy = 8;
     const kind = mesh.name.slice(6);
-    if (kind === "water") applyNatureDetail(mat, "water", context);
+    // The live start rig replaces only the passive timing panel.
+    if (site.id === 37 && race && (kind === "rudskogen-finish" || kind === "rudskogen-name"))
+      mesh.visible = false;
+    if (kind === "water" || kind === "chicago-water") applyNatureDetail(mat, "water", context);
     if (kind === "hills") mesh.userData.cameraCutaway = true;
     if (["broad", "palm", "conifer", "hedge"].includes(kind)) applyNatureDetail(mat, "foliage", context);
     if (kind === "wire") mat.alphaToCoverage = !race || !!race.multisampled;
@@ -71,7 +75,9 @@ function restore(site, scene, race) {
       });
     }
     if (["terrain", "shoulder", "verge-ends"].includes(kind)) ground.push(mat);
-    if (kind === "paint") Object.assign(mat, { polygonOffset: true, polygonOffsetUnits: -2, polygonOffsetFactor: -1 });
+    if (kind === "paint" || kind === "pit-paint") {
+      Object.assign(mat, { polygonOffset: true, polygonOffsetUnits: -2, polygonOffsetFactor: -1 });
+    }
     if (finishes[kind]) applyRoadDetail(mat, finishes[kind], context);
     if (mesh.isInstancedMesh && ["trunks", "palm", "conifer", "broad"].includes(kind)) {
       mesh.userData.cameraVolume = true;

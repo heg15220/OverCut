@@ -27,6 +27,7 @@
  */
 
 import pitBalance from "../data/balance/race-pit.json";
+import atlasPits from "../data/balance/atlas-pits.json";
 import PIT_GARAGES from "../data/pit-garages.json";
 import { lineGeometryFor } from "../engine/trackData";
 import { pitLaneAlong, poseAt } from "../engine/trackGeometry";
@@ -158,7 +159,8 @@ export const pitViewLaneOf = (circuit, config = LANE_VIEW, { room: withRoom = tr
   // Never into the garages: the blends end before the first box and start after the last one.
   const firstBox = marks && Number.isFinite(marks.boxFromS) ? marks.boxFromS : null;
   const lastBox = marks && Number.isFinite(marks.slotTo) ? Math.max(marks.slotTo, Number.isFinite(marks.boxToS) ? Math.min(marks.boxToS, marks.lineS) : marks.slotTo) : null;
-  const capOf = (room) => Math.max(0, Math.min(config.leadInMaxM, room));
+  // Atlas links already include the curve joining the lane to the road.
+  const capOf = (room) => pit.atlas ? 0 : Math.max(0, Math.min(config.leadInMaxM, room));
   let clearIn = N;
   for (let m = 0; m <= N; m += 1) if (offRoad(m, pit.entry + m / length, edgeIn)) { clearIn = m; break; }
   let clearOut = N;
@@ -323,12 +325,24 @@ export const pitViewPoseAt = (circuit, metres, lane = pitViewLaneOf(circuit)) =>
   if (!lane) return null;
   const m = Math.max(0, Math.min(lane.total, Number.isFinite(metres) ? metres : 0));
   const i = Math.min(lane.N - 1, Math.floor(m));
-  const t = m - i;
+  const atlas = circuit?.pit?.atlas;
+  // RF-SIM-12 / RF-3D-03. The final Atlas sample can be less than a
+  // metre from its predecessor. Reach the true end before rejoining.
+  const t = atlas && i === lane.N - 1 ? (m - i) / (lane.total - i || 1) : m - i;
   const x = lane.X[i] + (lane.X[i + 1] - lane.X[i]) * t;
   const y = lane.Y[i] + (lane.Y[i + 1] - lane.Y[i]) * t;
   const a = Math.max(0, i - 2);
   const b = Math.min(lane.N, i + 3);
-  const heading = Math.atan2(lane.Y[b] - lane.Y[a], lane.X[b] - lane.X[a]);
+  let dx = lane.X[b] - lane.X[a], dy = lane.Y[b] - lane.Y[a];
+  if (atlas) {
+    // At a curved stall a snapped tangent can move the offset car
+    // backwards as laneS increases. Blend secants at the two stations
+    // before atan2, so the direction is continuous across ±π too.
+    const u = Math.min(lane.N, i + 2), v = Math.max(0, i - 1);
+    dx = (1 - t) * (lane.X[u] - lane.X[a]) + t * (lane.X[b] - lane.X[v]);
+    dy = (1 - t) * (lane.Y[u] - lane.Y[a]) + t * (lane.Y[b] - lane.Y[v]);
+  }
+  const heading = Math.atan2(dy, dx);
   return { x, y, heading, leadIn: m < lane.leadInM, leadOut: m > lane.total - lane.leadOutM };
 };
 
@@ -354,6 +368,7 @@ const STOP_PHASES = new Set(["BOX_APPROACH", "QUEUE", "STATIONARY", "RELEASE"]);
 export const workingLaneOf = (circuit, config = WORKING) => {
   const pit = circuit && circuit.pit;
   const side = pit && pit.side < 0 ? -1 : 1;
+  if (pit?.atlas) return { ...atlasPits[pit.kind], side };
   const id = circuit && (circuit.splineId || circuit.layoutId);
   const own = config.byCircuit && id ? config.byCircuit[id] : null;
   const measured = own && Number.isFinite(own.widthM) ? own.widthM : config.laneWidthM;
@@ -496,7 +511,7 @@ export const poseModeOf = (pose) => {
  *        (0..1) and, if the caller knows it, the frame's seconds (else recovered from the blend)
  * @returns {number} the new `entry.lateral`
  */
-export const pitLanePose = (entry, pose, { target = 0, blend = 1, dt = undefined, view = VIEW } = {}) => {
+export const pitLanePose = (entry, pose, { target = 0, blend = 1, dt = undefined, view = VIEW, atlas = false } = {}) => {
   const mode = poseModeOf(pose);
   const was = entry.pitLaneMode;
   entry.pitLaneMode = mode;
@@ -520,7 +535,10 @@ export const pitLanePose = (entry, pose, { target = 0, blend = 1, dt = undefined
     const diff = want - entry.lateral;
     if (seconds === null) entry.lateral = want;
     else {
-      const step = latRateOf(speed, view) * seconds;
+      // Atlas connectors already turn into the lane. Ease away any large
+      // road offset before the first stall, even when stuck in a queue.
+      const ease = atlas && mode === "lane" ? Math.abs(diff) * (1 - Math.exp(-view.blendRate * seconds)) : 0;
+      const step = Math.max(latRateOf(speed, view) * seconds, ease);
       entry.lateral += Math.max(-step, Math.min(step, diff));
     }
     if (Math.abs(want - entry.lateral) < 1e-3) {

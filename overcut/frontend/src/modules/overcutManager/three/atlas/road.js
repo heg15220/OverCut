@@ -189,6 +189,8 @@ function gridPaint(site, frames, strip) {
     return;
   }
   if (site.surface === "dirt") return;
+  const start = atlasGrid.startBeforeFinishM[site.id] ?? 0;
+  if (start > 0) rect(length - start - 0.12, length - start + 0.12, -half, half, white);
   paintBoxes(site, length, rect, 0, bakedCount(length));
 }
 
@@ -198,7 +200,7 @@ function paintBoxes(site, length, rect, first, count) {
   const half = site.width / 2;
   const white = 0xfffcf4;
   for (let i = first; i < count; i++) {
-    const s = length - atlasGrid.frontLineM - atlasGrid.pitchM * i;
+    const s = length - (atlasGrid.startBeforeFinishM[site.id] ?? 0) - atlasGrid.frontLineM - atlasGrid.pitchM * i;
     const x = half * (i % 2 ? atlasGrid.columnShareOfHalf : -atlasGrid.columnShareOfHalf);
     const w = Math.min(1.34, half * 0.33);
     rect(s - 0.13, s, x - w, x + w, white);
@@ -254,7 +256,8 @@ export function extendGridPaint(site, road, slots, sections = null) {
   const frames = sections?.frames || framesFor(site);
   const length = frames[frames.length - 1].distance;
   const first = bakedCount(length);
-  const limit = Math.min(slots, Math.floor((length - atlasGrid.frontLineM - 1.23) / atlasGrid.pitchM) + 1);
+  const span = length - (atlasGrid.startBeforeFinishM[site.id] ?? 0);
+  const limit = Math.min(slots, Math.floor((span - atlasGrid.frontLineM - 1.23) / atlasGrid.pitchM) + 1);
   if (limit <= first) return 0;
   const visible = sections?.visible || ribbonFrames(site, frames);
   const extra = new THREE.Group();

@@ -723,6 +723,18 @@ const meshPitLane = (pit, { P, H, dist, length, n }) => {
   // Entry late in the lap, exit early in the next: the lane crosses the line.
   if (!(entry > 0.5 && exit < 0.5)) return null;
   const path = lane.map((p) => ({ ...p }));
+  // RF-3D-03 RF-SIM-12. Pit branches at large ovals can be far from the
+  // grid. Their lap crossing and stall interval were projected offline on
+  // this revision, in metres along the routed polyline. Both ends are
+  // already tangent to the correct edge, including the car-width inset.
+  if (pit.atlas) {
+    const { lineAt, boxFrom, boxTo, limitFrom, limitTo, side, kind } = pit;
+    if (!(Math.abs(side) === 1 && limitFrom > 0 && limitFrom < lineAt && lineAt < limitTo &&
+          limitFrom < boxFrom && boxFrom < boxTo && boxTo < limitTo && limitTo < 1)) return null;
+    return { entry, exit, path, side, atlas:true, kind, source:"atlas",
+      lineAt, boxAt:(boxFrom + boxTo) / 2, boxFrom, boxTo, limitFrom, limitTo,
+      startAtEdge:true, endAtEdge:true, entryEdgeM:first.d, exitEdgeM:last.d };
+  }
   // A reviewed end sits on the engine's own edge: the measured half width (`entryEdgeM`/`exitEdgeM`, the wl/wr the
   // engine uses) off this circuit's centre line - the extractor measured it on the 2 m spline, which the engine
   // smooths and thins to 6 m (up to ~1 m apart at a bend).

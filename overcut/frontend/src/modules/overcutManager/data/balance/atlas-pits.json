@@ -1,0 +1,10 @@
+{
+  "note": "RF-SIM-12 RF-3D-03 RNF-05/07 §7.2. Distribución transversal en metros de la calle del Atlas. Signo positivo hacia los puestos de servicio. Se toma el eje de la calzada modelada como referencia. Las velocidades se rigen por la era. El modo apron usa el margen existente en circuitos sin vía de boxes acreditada.",
+  "survey": { "width": 7.5, "fast": 1.45, "work": 1.7 },
+  "apron": { "width": 6.2, "fast": 1.13, "work": 1.25 },
+  "traffic": {
+    "note": "RF-SIM-10/12/15, RNF-05/07. Márgenes de simulación. Se conserva al menos queueOffsetMetres entre centros. Para pasar junto a un servicio detenido se reserva el cambio de carril completo más ese espacio. El margen lateral entre las carrocerías se comprueba sobre la separación de los carriles, antes de autorizar el paso.",
+    "clearanceM": 1,
+    "sideClearanceM": 0.25
+  }
+}

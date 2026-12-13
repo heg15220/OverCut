@@ -967,7 +967,7 @@ export const createRace = ({
       circuit: race.circuit || null, lengthKm: race.lengthKm || circuit.km || null,
       ...(race.atlasId || race.customPath || race.personalized ? Object.fromEntries([
         "date", "sessions", "circuitId", "packCircuitId", "grandPrixId", "layoutId", "layoutYear",
-        "customPath", "atlasId", "atlasRevision", "atlasWidth", "atlasPath", "atlasElevationCm",
+        "customPath", "atlasId", "atlasRevision", "atlasWidth", "atlasPath", "atlasElevationCm", "atlasPit",
       ].filter(key => race[key] != null).map(key => [key, race[key]])) : {}),
     },
     pitLane,
@@ -2048,37 +2048,66 @@ export const pitStopTime = (car, decision, { rules, stream, crew = stream, kgPer
 /** The wait for a team-mate already in the box (double stack), in seconds (race-eras.json `pit.doubleStackWait`). */
 export const DOUBLE_STACK_WAIT = PIT.doubleStackWait;
 
+// The state used by the lap budget. No events, counters or penalties:
+// on an Atlas route the line may come before the actual garage.
+const fitStopSetup = (state, car, decision, stop, lap, rules) => {
+  if (stop.tyresChanged) {
+    car.compound = decision.compound;
+    car.tyreAge = 0;
+    car.tyreWear = 0;
+    fitFreshSet(state, car, rules, lap);
+  }
+  car.lastPitLap = lap;
+  car.outLap = true;
+  car.stint += decision.planned ? 1 : 0;
+  if (decision.repair) {
+    car.damage = 0;
+    car.puncture = false;
+    car.issue = car.issue > 1.2 ? car.issue * 0.5 : 0;
+  }
+  if (rules.refuelling) car.fuel = decision.fuel;
+};
+
+/**
+ * RF-SIM-03/04/12/15. Plan once, on the same RNG stream and with the
+ * setup the driver will have on the out-lap. Until the real work in
+ * the garage, keep the old set, stint and damage visible. A retirement
+ * before the box discards the projection without booking a stop.
+ */
+export const budgetBeforeService = (state, car, booking, rules, begin) => {
+  const keys = ["lastPitLap", "outLap", "stint"];
+  if (booking.stop.tyresChanged) keys.push("compound", "tyreAge", "tyreWear", "tyreThermal", "tyreC", "tyreTemp", "tyreSet", "tyreFitted", "tyreLap");
+  if (booking.decision.repair) keys.push("damage", "puncture", "issue");
+  if (rules.refuelling) keys.push("fuel");
+  const capture = () => Object.fromEntries(keys.map(key => [key, car[key]]));
+  const before = capture();
+  try {
+    fitStopSetup(state, car, booking.decision, booking.stop, booking.lap, rules);
+    begin();
+    booking.setup = capture();
+  } finally {
+    Object.assign(car, before);
+  }
+};
+
 /**
  * RF-SIM-12 / RF-SIM-10: the work done in the box - tyres, fuel, repairs, a +5/+10 s
  * penalty served before the crew touches the car - with its events and the pit-lane
  * offences the stewards may look at. `stop` is pitStopTime's answer, `queue` the
  * double-stack wait. Returns the penalty seconds served at this stop.
  */
-export const applyPitStop = (state, car, decision, stop, { lap = state.lap, queue = 0, rules = stateRules(state) } = {}) => {
+export const applyPitStop = (state, car, decision, stop, { lap = state.lap, queue = 0, rules = stateRules(state), booking = null } = {}) => {
   const { stationary, slow, tyresChanged, refuelLoad } = stop;
   const refuel = rules.refuelling;
-  const served = car.pendingTime || 0;
-  if (tyresChanged) {
-    car.compound = decision.compound;
-    if (!car.compoundsUsed.includes(decision.compound)) car.compoundsUsed.push(decision.compound);
-    car.tyreAge = 0;
-    car.tyreWear = 0;
-    fitFreshSet(state, car, rules, lap);
-  }
-  car.stops += 1;
-  car.lastPitLap = lap;
-  car.outLap = true;
-  car.stint += decision.planned ? 1 : 0;
-  if (decision.call) pushEvent(state, { type: "call", carId: car.id, call: decision.call }, lap);
+  const served = booking ? booking.seconds : car.pendingTime || 0;
   // RF-SIM-09: what was repaired - a puncture, or a front wing (damage) - shown on the pit event.
   const repaired = decision.repair ? (car.puncture ? "puncture" : car.damage > 0 ? "wing" : null) : null;
-  if (decision.repair) {
-    car.damage = 0;
-    car.puncture = false;
-    car.issue = car.issue > 1.2 ? car.issue * 0.5 : 0;
-  }
-  if (refuel) car.fuel = decision.fuel;
-  car.pitRequest = null;
+  if (booking?.setup) Object.assign(car, booking.setup);
+  else fitStopSetup(state, car, decision, stop, lap, rules);
+  if (tyresChanged && !car.compoundsUsed.includes(decision.compound)) car.compoundsUsed.push(decision.compound);
+  car.stops += 1;
+  if (decision.call) pushEvent(state, { type: "call", carId: car.id, call: decision.call }, lap);
+  if (!booking) car.pitRequest = null;
   pushEvent(state, {
     type: "pit", carId: car.id, compound: car.compound, stationary: Math.round((stationary + queue) * 10) / 10, slow: slow > 0, stacked: queue > 0,
     ...(refuel ? { refuel: refuelLoad } : {}),
@@ -2087,8 +2116,11 @@ export const applyPitStop = (state, car, decision, stop, { lap = state.lap, queu
     ...(served ? { penalty: served } : {}),
   }, lap);
   if (served) {
-    car.pendingTime = 0;
-    car.penalties.filter((penalty) => penalty.kind === "time" && !penalty.served).forEach((penalty) => (penalty.served = true));
+    // A sanction issued after the Atlas car crossed the entry did
+    // not reserve any time in this stop. Leave it for the next one.
+    car.pendingTime = booking ? Math.max(0, car.pendingTime - served) : 0;
+    const due = booking ? car.penalties.slice(0, booking.penaltyCount) : car.penalties;
+    due.filter((penalty) => penalty.kind === "time" && !penalty.served).forEach((penalty) => (penalty.served = true));
     pushEvent(state, { type: "penalty-served", carId: car.id, seconds: served }, lap);
   }
   pitLaneOffences(state, car, queue > 0, lap);
