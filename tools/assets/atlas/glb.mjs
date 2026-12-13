@@ -98,6 +98,19 @@ async function make(site) {
   if (!rows || rows.length !== visible.length || rows.some(([x,z],i)=> x!==visible[i].x || z!==visible[i].z))
     throw Error("Run frames.mjs again for " + site.id);
   const road = buildRoad(site,visible), scenery = mappedForest(survey);
+  if(survey.soilRGB){
+    const map=road.getObjectByName("atlas-dirt").material.map;
+    const {data,width,height}=map.image;
+    const shift=survey.soilRGB.map((v,k)=>v-[170,121,77][k]);
+    // Cross-raked clay and compacted wheel lines, periodic along the lap.
+    for(let i=0;i<width*height;i++){
+      const u=(i%width+.5)/width, v=(Math.floor(i/width)+.5)/height;
+      const t=2*Math.PI, phase=t*(u*68+v*3+.6*Math.sin(t*v));
+      const groove=Math.pow(Math.max(0,Math.sin(phase)),8);
+      const grit=groove*(3+7*Math.abs(u-.5)) + 2.2*Math.sin(t*(5*u-v));
+      for(let k=0;k<3;k++) data[i*4+k]=Math.max(0,Math.min(255,Math.round(data[i*4+k]+shift[k]-grit)));
+    }
+  }
   const transfers=[];
   // The georeferenced apron and relief, barriers, buildings, water and
   // bleachers are authored in Blender. Keep the shared driving strip.

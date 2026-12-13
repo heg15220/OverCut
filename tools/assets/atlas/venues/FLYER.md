@@ -1,0 +1,9 @@
+# Singapur · Singapore Flyer y Marina Bay Sands
+
+SRS §7.2, RF-3D-02/03/04, RNF-02/03/05/07. La sede 155 incorpora dos mallas arquitectónicas agrupadas por material en Blender.
+
+La noria se sitúa a 1,28941034° N y 103,86312568° E. La orientación de 51,96° respecto al norte y el centro proceden de dos segmentos opuestos de OpenMapTiles y OpenStreetMap. Se retiran solo las seis huellas verticales que duplicarían el aro. Se conserva el centro comercial. La [ficha de Singapore Flyer](https://www.singaporeflyer.com/en/fun-facts) establece el diámetro de 150 m, la altura de 165 m y las 28 cabinas de 4 × 7 m. El entramado sigue el [proyecto de Arup](https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-2008-issue-2.pdf#page=13) y la inclinación de los apoyos se toma de la [descripción de obra](https://www.worldconstructionnetwork.com/contractors/data//pressreleases/press19/). El modelo es estático. Las secciones de los perfiles, el reparto de tirantes, los vidrios y la estación son aproximaciones visuales.
+
+La cubierta de [Marina Bay Sands](https://www.arup.com/en-us/projects/marina-bay-sands-integrated-resort/) conecta las tres torres del distrito. Su curva sigue los centroides de sus plantas y sus apoyos respetan las cotas de cubierta que calcula `district.fit`. La [documentación estructural](https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-2012-issue-1.pdf#page=10) guía la prolongación hacia el norte. La curva de la plataforma, los apoyos, la posición de la piscina y los acabados son estimaciones.
+
+Con la caché preparada, ejecutar desde `tools/assets/atlas` el comando `blender -b --factory-startup --python-exit-code 1 --python venues/test_flyer.py`. La prueba genera geometría temporal y comprueba su altura, las caras degeneradas y la separación respecto a la pista y el pit lane. Se mide desde la envolvente convexa de todos los vértices de cada hito hasta la unión de ambas zonas reservadas.

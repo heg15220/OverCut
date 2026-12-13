@@ -82,11 +82,11 @@ function roundTrip(career) {
 const initial = roundTrip(fresh);
 const encoded = await exportLongCode(initial.copy);
 const restored = await importLongCode(encoded);
-assert.equal(restored.world.races.length, 149);
+assert.equal(restored.world.races.length, 154);
 const roundIds = restored.world.races.map((r) => r.atlasId);
 const selected = roundIds.filter((id) => !ids.length || ids.includes(id));
-assert.equal(selected.length, ids.length || 149, "unknown or duplicate ID");
-for (let i = 0; i < 149; i++) {
+assert.equal(selected.length, ids.length || 154, "unknown or duplicate ID");
+for (let i = 0; i < 154; i++) {
   const a = fresh.world.races[i],
     b = restored.world.races[i];
   assert.equal(b.atlasRevision, a.atlasRevision);

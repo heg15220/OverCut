@@ -1394,7 +1394,10 @@ export function gantryCorrection(circuit, eye, scene, heightAt) {
     return { light, hit: hit ? hit.distance : null };
   });
   const dir = new THREE.Vector3(lightsNow[0].x, lightsNow[0].y, lightsNow[0].z).sub(eye).normalize();
-  const shift = gantryShiftFor(hits, Math.abs(dir.x * Math.cos(line.heading) + dir.z * Math.sin(line.heading)));
+  // RF-3D-04. The measured Yeongam light rack is beyond the generic
+  // occluder search. Its unlit housings leave gaps between centre rays.
+  const mount = GANTRY.assetMounts?.[circuit.splineId];
+  const shift = mount?.aheadM ?? gantryShiftFor(hits, Math.abs(dir.x * Math.cos(line.heading) + dir.z * Math.sin(line.heading)));
   // Still hidden by something further in front: hang the lights lower, where the camera sees all five under it.
   const seenAt = (drop, ahead) =>
     lightsNow.every((p) => {
@@ -1404,7 +1407,7 @@ export function gantryCorrection(circuit, eye, scene, heightAt) {
       ray.far = far - 0.2;
       return ray.intersectObject(scene, true).length === 0;
     });
-  const drop = gantryDropFor((d) => seenAt(d, shift)) ?? 0;
+  const drop = gantryDropFor((d) => d >= (mount?.dropM || 0) && seenAt(d, shift)) ?? 0;
   return { hits, line, shift, drop };
 }
 

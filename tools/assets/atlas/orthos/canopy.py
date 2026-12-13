@@ -22,7 +22,8 @@ from atlasgeo import CACHE, Venue, np, save, shp
 
 ROOT = CACHE / "atlas-ortho-revision"
 PRODUCTION = CACHE / "atlas-canopy"
-SITES = (6, 8, 21, 23, 29, 37, 40, 41, 53, 54, 72, 73, 75, 87, 93, 105, 106, 110, 124)
+SITES = (6, 8, 21, 23, 29, 37, 40, 41, 53, 54, 72, 73, 75, 87, 93, 105, 106, 110, 124,
+         154, 155, 156, 157)
 BASE = "https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/"
 REGISTRY = "https://registry.opendata.aws/dataforgood-fb-forests/"
 SOURCE = "Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction)"

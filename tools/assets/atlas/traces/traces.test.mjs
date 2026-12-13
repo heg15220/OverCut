@@ -196,6 +196,34 @@ test("Firebird West short · USGS 3DEP 2020 through the 6A connector after smoot
     assert.ok(Math.max(...gap)<1.25,JSON.stringify(gap));
   });
 
+test('TC2000 uses the main straight and car link, clear of the pit lane and bike chicane',
+  {skip:!process.env.ATLAS_STAGE},()=>{
+    const line=read('../../.cache/atlas-stage/data/atlas/73').points.map(([x,,z])=>[x,z]);
+    // Local metres. GSI timing stripe and OSM way 110390472.
+    assert.ok(distance(line[0],[-168,168])<2);
+    assert.ok(markerDistance([66,118],line)<2);
+    // Previous pit control and apex of the motorcycle-only detour.
+    assert.ok(markerDistance([-155,171],line)>10);
+    assert.ok(markerDistance([55,146],line)>20);
+  });
+
+test('RF-3D-03 §7.2 GP timing lines face T1 and La Monumental slopes towards the inside',
+  {skip:!process.env.ATLAS_STAGE},()=>{
+    const expected=[[153,-1,0.17],[154,0.92,-0.39],[155,-0.14,-0.99],[156,-0.35,-0.94],[157,-0.48,-0.88]];
+    for (const [id,dx,dz] of expected) {
+      const {points}=read('../../.cache/atlas-stage/data/atlas/'+id);
+      const [x,,z]=points[0], [a,,b]=points[1];
+      assert.ok(((a-x)*dx+(b-z)*dz)/Math.hypot(a-x,b-z)>.99,sites.get(id).name);
+      for (const [i,[u,h,v]] of points.entries()) {
+        const [p,y,q]=points[(i+1)%points.length];
+        assert.ok(Math.abs(y-h)<.12*Math.hypot(p-u,q-v),id+' grade at '+i);
+      }
+    }
+    const {points}=read('../../.cache/atlas-stage/data/atlas/153');
+    const crest=points[Math.round(points.length*.45)][3];
+    assert.ok(Math.abs(Math.tan(crest*Math.PI/180)+.24)<.001);
+  });
+
 test('Finish controls refer to real circuits and share alignment across editions',()=>{
   assert.ok(Object.keys(starts).length>=100);
   for(const [id,p] of Object.entries(starts)){

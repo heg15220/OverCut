@@ -1,5 +1,6 @@
 // RF-3D-02/03. The atlas renderer and simulator share sample order and right-positive bank.
 import { loadSite } from "../../components/atlas/atlasData";
+import manifest from "../../data/atlasModels.json";
 import { readAtlasModel } from "./models";
 import { raceSurface } from "./roadFilm";
 import { pitSurface } from "./pitSurface";
@@ -22,14 +23,35 @@ export function atlasSurface(circuit, points) {
   };
 }
 
-export async function loadAtlasRace(circuit, renderer, cancelled, gridSize = 0, multisampled = false) {
+async function matchingSite(circuit, cancelled) {
   const site = await loadSite(circuit.atlasId);
   if (cancelled() || site.points.length !== circuit.points.length) return null;
+  // RF-SIM-12. A saved weekend can predate an infield survey even if
+  // the racing line did not change. Keep that session on its own pit deck.
+  const pit = circuit.pit;
+  const current = manifest.models[site.id]?.survey?.pit;
+  if (pit?.atlas && (pit.kind !== current?.kind || (pit.hash && pit.hash !== current?.hash))) return null;
   // Same vertex count does not guarantee that the start line or direction
   // is the same. Never put a car from an old replay on the wrong embankment.
   if (site.points.some(([x, , z], i) => Math.hypot(
     circuit.points[i].x - x, circuit.points[i].y - z,
   ) > 0.1)) return null;
+  return site;
+}
+
+// RF-3D-01/02/03, RNF-02/04. Reuse the versioned bytes and camera LODs.
+// The briefing needs neither a live crowd nor grid, tyre or pit simulation.
+export async function loadAtlasPreview(circuit, renderer, cancelled) {
+  const site = await matchingSite(circuit, cancelled);
+  if (!site || cancelled()) return null;
+  const model = await readAtlasModel(site, renderer, cancelled, { multisampled:true });
+  if (!model) return null;
+  return { ...model, spline:site, survey:manifest.models[site.id].survey };
+}
+
+export async function loadAtlasRace(circuit, renderer, cancelled, gridSize = 0, multisampled = false) {
+  const site = await matchingSite(circuit, cancelled);
+  if (!site || cancelled()) return null;
   const model = await readAtlasModel(site, renderer, cancelled, {
     multisampled,
     prepareRoad: road => raceSurface(site, circuit, road, gridSize),

@@ -17,8 +17,8 @@ STAGE=CACHE/"atlas-stage"
 PUBLIC=REPO/"overcut/frontend/public"
 MANAGER=REPO/"overcut/frontend/src/modules/overcutManager"
 NOTICES=PUBLIC/"atlas-credits.txt"
-TAG="atlas-20261213-survey"
-OUT=STAGE/"release"
+TAG="atlas-20261213-grand-prix"
+OUT=STAGE/TAG
 OUT.mkdir(exist_ok=True)
 READ=lambda path:json.loads(path.read_bytes())
 CATALOG=READ(STAGE/"data/atlasCatalog.json")
@@ -26,7 +26,7 @@ SITES={row["id"]:row for row in CATALOG if row["available"]}
 IDS=sorted(SITES)
 PHOTO_CREDITS=READ(HERE/"orthos/credits.json")
 FOLDERS=("web","masters","blend")
-if len(IDS)!=150 or {s["id"] for s in CATALOG if not s["available"]}!={56,148}:
+if set(IDS)!=set(range(1,158))-{56,148} or {s["id"] for s in CATALOG if not s["available"]}!={56,148}:
     raise ValueError("Unexpected atlas coverage")
 
 
@@ -156,12 +156,15 @@ def site_credit(i):
     lines.append("    "+SITES[i]["elevationSource"]+" | "+SITES[i]["geometrySource"])
     stats=READ(scene(i)/"blender.json")["stats"]
     for key in ("mexico","rudskogen","eventBridges","spectatorLawns","nuerburgring","pit",
-                "southAustralia","montreal","buckingham","adelaideHeights"):
+                "southAustralia","montreal","buckingham","adelaideHeights",
+                "pitFront","jerez","jerezStands","eastPits","openPits"):
         source=stats.get(key)
         if not source:
             continue
         if key=="pit":
             lines.append("    Service road: "+("registered" if source["kind"]=="survey" else "provisional apron"))
+            if i in (39,79,80,88,91):
+                lines.append("    Infield access interpreted from NAIP. Event routing and stalls are estimates.")
         if source.get("source"):
             lines.append("    "+str(source["source"])+" | "+str(source.get("license","")))
         for value in source.get("sources",[]):
@@ -192,6 +195,12 @@ def publication(ids):
             landscapeM=stats["landscape"]["extentM"],estimatedCanopyHeights=stats["estimatedCanopyHeights"],
             municipalTreeHeights=stats["vegetation"].get("inspection",0),laserTreeHeights=stats["laserTreeHeights"],
             photogrammetricTreeHeights=stats["photogrammetricTreeHeights"])
+        if "pitFront" in stats:
+            item["survey"]["frontageM"]=round(sum(r["spanM"] for r in stats["pitFront"]["runs"]),2)
+        if i==31:
+            block,stand=stats["jerez"],stats["jerezStands"]
+            item["survey"].update(frontageM=block["lengthM"],garageCount=block["garages"],
+                                  grandstandFrontM=stand["frontM"])
         if "pit" in stats:
             lane=stats["pit"]
             item["survey"]["pit"]={k:lane[k] for k in ("kind","hash","lengthM","widthM")}

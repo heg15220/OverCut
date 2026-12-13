@@ -37,7 +37,7 @@ function restore(site, scene, race) {
   const finishes = {
     asphalt: "asphalt", dirt: "gravel", kerb: "kerb", paint: "paint", concrete: "runoff",
     access: "asphalt", "lane-markers": "paint",
-    "pit-lane": site.surface === "dirt" ? "gravel" : "asphalt", "pit-paint": "paint",
+    "pit-lane": site.surface === "dirt" && ![79, 91].includes(site.id) ? "gravel" : "asphalt", "pit-paint": "paint",
   };
   const film = race?.prepareRoad?.(road);
   const lods = [];

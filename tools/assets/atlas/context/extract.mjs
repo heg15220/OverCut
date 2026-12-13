@@ -235,6 +235,14 @@ const selected=new Set(process.argv.slice(2).filter(a=>!a.startsWith('--')).map(
 const staged=new URL('stac.json',output);
 const release=fs.existsSync(staged)?read(staged).latest:'';
 const overture=readOverture(output,selected);
+// Isolated Overture updates take precedence only for sites they contain.
+const ext=new URL("extensions/",output);
+if(fs.existsSync(ext))for(const folder of fs.readdirSync(ext).sort()){
+  if(!/^\d+(-\d+)*$/.test(folder))continue;
+  const keys=folder.split("-").map(Number).filter(id=>!selected.size||selected.has(id));
+  if(!keys.length)continue;
+  for(const [id,rows] of readOverture(new URL(folder+"/",ext),new Set(keys)))overture.set(id,rows);
+}
 const totals={};
 for(const site of sites) {
   if(!site.available || (selected.size&&!selected.has(site.id)))continue;

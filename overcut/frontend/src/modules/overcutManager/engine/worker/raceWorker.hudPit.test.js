@@ -108,26 +108,30 @@ describe("HUD-PIT HP-0 §7 test 2: the engine's state hashes the same before and
   // 2012 and 2026 re-recorded on 12/12/2026 on wp/pf-race (PF-4 third round, deliberate): a look waits for its apex
   // (claim.lookUntilApexSec), a held attempt alongside at the apex may complete the pass (consolidate.heldShare) and a
   // wide moment stopped off the road drives back (crash.js). 2024 unchanged.
+  // 13/12/2026, PF-4 / HP-4 (RF-3D-03, RF-SIM-12): both climate modes re-recorded after
+  // bounding line smoothing by the stored precision, fixing pit entry steering speed,
+  // and updating separation, yielding and the crash handover (RF-SIM-07/09).
   const RECORDED = {
-    2024: "0bbee3887dda6ab84f47dfc9b2671c9758f5e33bf366c79e9d4e7a83b7a27bc5",
-    2012: "7fa62636356a4ccf7e35cdccba7099edeb7f8186327e58b1d47aed4b0206a762",
-    2026: "d9ec68e073c26cc4a6c85619e8f86d7244cb9d252402bfff59df5c93cd22ae32",
+    2024: "0d3ff05e92ee946a60ef599f03c95d997f5359e6eba4cf2137ca367f1e8c405e",
+    2012: "b90dfe7fe34648ee7d0c4d4340bb406334d0260c31515bcbbcdd29565e27cdb5",
+    2026: "0af88a853b91368a2ad26956eed472aed6e4f0096558073b2af090931ade5293",
   };
   // RF-SIM-11 (12/12/2026). The new _sim.field and per-car fieldGrip
   // are part of the engine state, even in a dry race. Keep the legacy hashes
   // above and test both modes with the exact same sequence of commands.
   const LIVE = {
-    2024: "479dcbbc38995b5a8f3655a348146c67a1cbc305f34d49e9918f92e3749bcaf3",
-    2012: "e1ddd7de75d9198665619e69d023ea958ecffb0bbb73b4e6502a2faee8a7d9ba",
-    2026: "6b200a801bf45c5ec6116c289a7e05d10b3d42732c0135e22c05771ed5251753",
+    2024: "e4e5e776bb656bca5e0e9b545d9189c74130277c599884d2589dbf67c32c52cf",
+    2012: "02c40d9901962421e3d13b8ab432fe1b24ec25b9db9eedebb96deb5da6b68e67",
+    2026: "57b94a3760b49670889655650078ca5dc4ec8ec2443b850e19da6ad313fded93",
   };
   // 2024 on the kit's own context; 2012 and 2026 on the real packs (their grids).
   [[2024, null], [2012, "mclaren"], [2026, "ferrari"]].forEach(([year, teamId]) => {
     it(`${year}: the state after the scripted race is the recorded one`, async () => {
       if (teamId && !packs) packs = await packContext();
       const { args } = sunday(year, `hp0-${year}`, teamId, teamId ? packs : null);
-      expect(engineHash(drive({ ...args, liveClimate: false }).peek())).toBe(RECORDED[year]);
-      expect(engineHash(drive(args).peek())).toBe(LIVE[year]);
+      const legacy = engineHash(drive({ ...args, liveClimate: false }).peek());
+      const live = engineHash(drive(args).peek());
+      expect({ legacy, live }).toEqual({ legacy: RECORDED[year], live: LIVE[year] });
     });
   });
 });
@@ -211,6 +215,8 @@ describe("HUD-PIT HP-0 §7 test 4: the new fields where they apply, null elsewhe
     const laps = args.entrants.map(() => 0);
     let prevSnap = null;
     let lumps = 0;
+    let worstExcess = -Infinity;
+    let flatOutWithStore = 0;
     stepThrough(session, 1200, (reply) => {
       const shot = reply.trail[reply.trail.length - 1];
       expect(shot.soc).toHaveLength(args.entrants.length);
@@ -231,7 +237,7 @@ describe("HUD-PIT HP-0 §7 test 4: the new fields where they apply, null elsewhe
           }
           checked += 1;
           const most = ((shot.dk[i] + shot.hk[i] + 1) * dt) / 1000 / spec.storeMJ;
-          expect(Math.abs(soc - prev.soc[i]) / 1000).toBeLessThanOrEqual(most + 0.0015);
+          worstExcess = Math.max(worstExcess, Math.abs(soc - prev.soc[i]) / 1000 - (most + 0.0015));
         });
       }
       prev = shot;
@@ -242,13 +248,15 @@ describe("HUD-PIT HP-0 §7 test 4: the new fields where they apply, null elsewhe
         expect(car.energy.deployLimitMJ).toBe(spec.deployPerLapMJ);
         expect(car.energy.storeDeployKw).toBeLessThanOrEqual(car.energy.deployKw + 1e-9);
         if (car.throttle >= 0.999 && Math.abs(car.energy.deployKw - spec.mguhDirectKw) < 1e-9) {
-          expect(car.energy.storeDeployKw).toBe(0);
+          if (!Object.is(car.energy.storeDeployKw, 0)) flatOutWithStore += 1;
           flatOutNoStore += 1;
         }
         if (car.energy.storeDeployKw > 0) deploying += 1;
       });
     });
     expect(checked).toBeGreaterThan(1000);
+    expect(worstExcess).toBeLessThanOrEqual(0);
+    expect(flatOutWithStore).toBe(0);
     expect(lumps).toBeLessThan(checked / 20);
     expect(flatOutNoStore).toBeGreaterThan(0);
     expect(deploying).toBeGreaterThan(0);
@@ -260,48 +268,43 @@ describe("HUD-PIT HP-0 §7 test 4: the new fields where they apply, null elsewhe
     const userId = args.entrants[userIndex].id;
     const session = createRaceSession();
     session.handle({ type: "create", args });
-    let plans = 0;
+    const plans = [];
     let cleared = 0;
-    let standing = 0;
-    let lastStopT = -1;
-    let plan = null;
+    const userStopTimes = [];
     stepThrough(session, 2400, (reply) => {
       const patch = reply.cars[userIndex];
       if (Object.prototype.hasOwnProperty.call(patch, "stopPlan")) {
-        if (patch.stopPlan) {
-          plans += 1;
-          plan = patch.stopPlan;
-          expect(plan.events).toEqual(stopEvents(plan));
-          expect(plan.stages.map((s) => s.stage)).toEqual(expect.arrayContaining(["marks", "release"]));
-          expect(typeof plan.tyres).toBe("boolean");
-          expect(plan.compound).toBe("hard");
-        } else cleared += 1;
+        if (patch.stopPlan) plans.push(patch.stopPlan);
+        else cleared += 1;
       }
       reply.trail.forEach((shot) => {
         shot.pit.forEach((inPit, i) => {
-          if (!inPit) {
-            if (shot.laneS) expect(shot.laneS[i]).toBeNull();
-            if (shot.stopT) expect(shot.stopT[i]).toBeNull();
-            return;
-          }
-          expect(Number.isFinite(shot.laneS[i])).toBe(true);
-          if (shot.ph[i] === "STATIONARY") {
-            expect(Number.isFinite(shot.stopT[i])).toBe(true);
-            expect(shot.stopTotal[i]).toBeGreaterThan(0);
-            if (i === userIndex) {
-              standing += 1;
-              expect(shot.stopT[i]).toBeGreaterThanOrEqual(lastStopT);
-              lastStopT = shot.stopT[i];
-            }
-          } else expect(shot.stopT[i]).toBeNull();
+          if (!inPit && !shot.laneS && !shot.stopT) return;
+          const stationary = inPit && shot.ph[i] === "STATIONARY";
+          const laneS = shot.laneS ? shot.laneS[i] : null;
+          const stopT = shot.stopT ? shot.stopT[i] : null;
+          expect(inPit ? Number.isFinite(laneS) : laneS === null).toBe(true);
+          expect(stationary ? Number.isFinite(stopT) : stopT === null).toBe(true);
+          if (!inPit) return;
+          expect(shot.stopT).toBeTruthy();
+          if (!stationary) return;
+          expect(shot.stopTotal[i]).toBeGreaterThan(0);
+          if (i === userIndex) userStopTimes.push(shot.stopT[i]);
         });
       });
     }, { 240: [{ type: "command", name: "requestPit", args: [userId, "hard"] }] });
-    expect(plans).toBeGreaterThanOrEqual(1);
+    expect(plans.length).toBeGreaterThanOrEqual(1);
+    plans.forEach((plan) => {
+      expect(plan.events).toEqual(stopEvents(plan));
+      expect(plan.stages.map((s) => s.stage)).toEqual(expect.arrayContaining(["marks", "release"]));
+      expect(typeof plan.tyres).toBe("boolean");
+      expect(plan.compound).toBe("hard");
+    });
     expect(cleared).toBeGreaterThanOrEqual(1);
-    expect(standing).toBeGreaterThan(0);
+    expect(userStopTimes.length).toBeGreaterThan(0);
+    userStopTimes.forEach((t, i) => expect(t).toBeGreaterThanOrEqual(i ? userStopTimes[i - 1] : -1));
     // stopTotal covers the plan's stationary time (penalties served and holds only add to it).
-    expect(lastStopT / 1000).toBeLessThanOrEqual(plan.stationary + 1);
+    expect(userStopTimes[userStopTimes.length - 1] / 1000).toBeLessThanOrEqual(plans[plans.length - 1].stationary + 1);
   });
 
   it("2024: drsEligible 0 before DRS opens; 1 for some car once racing; 0 on a wet track and after a restart", () => {
@@ -356,11 +359,12 @@ describe("HUD-PIT HP-0 §7 test 4: the new fields where they apply, null elsewhe
       expect(shot.drsEligible).toBeUndefined();
       expect(shot.aeroAvailable).toHaveLength(args.entrants.length);
       shot.aeroAvailable.forEach((value, i) => {
-        if (shot.pit[i]) expect(value).toBe(0);
         if (value === 1) available += 1;
+        if (!shot.pit[i]) return;
+        expect(value).toBe(0);
       });
-      reply.snapshot.forEach((car) => {
-        if (car.energy) expect(car.energy.deployLimitMJ).toBeNull();
+      reply.snapshot.filter((car) => car.energy).forEach((car) => {
+        expect(car.energy.deployLimitMJ).toBeNull();
       });
     });
     expect(available).toBeGreaterThan(0);

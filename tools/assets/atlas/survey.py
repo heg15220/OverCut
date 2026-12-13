@@ -277,6 +277,15 @@ def analyse(code):
     elif code==9:
         from venues import mexico
         trees=mexico.filter_trees(venue,trees)
+    elif code in (10,14,17,30,92,140):
+        from venues import open_pits
+        trees=open_pits.filter_trees(venue,trees)
+    elif code==36:
+        from venues import east_pits
+        trees=east_pits.filter_trees(venue,trees)
+    elif code==31:
+        from venues import jerez
+        trees=jerez.filter_trees(venue,trees)
     elif code==87:
         from venues import spa
         trees=spa.filter_trees(venue,trees)
@@ -305,6 +314,17 @@ def analyse(code):
            "estimatedCanopyHeights":sum(t[9] for t in trees),
            "laserTreeHeights":0 if stereo else measured,
            "photogrammetricTreeHeights":measured if stereo else 0,"trees":trees}
+    if str(code) in load(HERE/"pit/infield.json") and venue.site["surface"]=="dirt":
+        # The indoor arena and Lanier's temporary dirt configuration have
+        # only a roof or pavement in the aerial. Retain the base clay there.
+        if code not in (74,101):
+            src=cv.imread(str(venue.photo))
+            uv=venue.project(venue.frames[:,:2])*len(src)-.5
+            pixels=cv.remap(src,uv.astype("f4").reshape(-1,1,2),None,cv.INTER_LINEAR).reshape(-1,3)
+            sample=np.median(pixels[:,::-1],axis=0)
+            out["soilSampleRGB"]=np.rint(sample).astype(int).tolist()
+            # Tone the dry image into race condition without baking shadows.
+            out["soilRGB"]=np.rint(np.clip(sample*.62+np.array([158,114,80])*.38,75,192)).astype(int).tolist()
     save(venue.path / "survey.json",out)
     print("SURVEY",code,out["treeCounts"],flush=True)
 

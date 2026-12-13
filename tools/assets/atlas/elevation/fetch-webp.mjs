@@ -9,7 +9,15 @@ fs.mkdirSync(new URL("webp/",dir),{recursive:true});
 const read = p => JSON.parse(fs.readFileSync(new URL(p,data)));
 const ids = process.argv.slice(2).filter(arg=>/^\d+$/.test(arg)).map(Number);
 const fine = process.argv.includes("--fine");
-const sites = read("atlasCatalog.json").filter(s=>s.available && (ids.length ? ids.includes(s.id) : s.country!=="US"));
+// RF-3D-03 §7.2. A new geolocated route has no stage file until the first
+// terrain pass. Seed only explicitly selected sites, then use the exact
+// bounds from the layout for all later builds.
+const seed = process.argv.includes("--seed");
+if(seed && !ids.length) throw Error("--seed requires explicit site IDs");
+const catalogue = seed ? JSON.parse(fs.readFileSync(new URL("../sites.json",import.meta.url))) : read("atlasCatalog.json");
+const sites = catalogue.filter(s=>(seed || s.available) && (ids.length ? ids.includes(s.id) : s.country!=="US"));
+if(seed && (sites.length!==new Set(ids).size || sites.some(s=>![s.lat,s.lon,s.length].every(Number.isFinite))))
+  throw Error("Unknown or ungeolocated site requested");
 const missing = new Set(), seen = new Set();
 const headers={"User-Agent":"OverCut-Atlas/1.0 (+https://github.com/heg15220/OverCut)"};
 const att=new URL("attribution.json",dir);
@@ -40,7 +48,9 @@ async function collect(key) {
 const jobs = new Map();
 for(const s of sites) {
   if(s.id===4) Object.assign(s,{lat:32.7083,lon:-117.1956});
-  const terrain=s.id===4 ? {x:-2300,z:-2300,n:2,step:4600} : read("atlas/"+s.id+".json").terrain;
+  const radius = Math.max(1400,Math.ceil(s.length*.31+500));
+  const terrain=s.id===4 ? {x:-2300,z:-2300,n:2,step:4600} : seed ?
+    {x:-radius,z:-radius,n:2,step:radius*2} : read("atlas/"+s.id+".json").terrain;
   const zoom = fine && ["FR","GB","ES","BE","NO","DE","AT","PT","JP"].includes(s.country)
     ? s.id===70 ? 15 : 16
     : (s.id===70 || s.country==="AU" || s.country==="IT" || s.country==="NL") ? 14 : 15;

@@ -4,7 +4,7 @@ import catalog from "../../data/atlasCatalog.json";
 import manifest from "../../data/atlasModels.json";
 import { fetchCached, gltfLoader } from "../assets/loader";
 import { atlasModelUrl, readAtlasModel } from "./models";
-import { loadAtlasRace } from "./race";
+import { loadAtlasPreview, loadAtlasRace } from "./race";
 import { buildHeightField } from "../assets/assetCircuit";
 import { loadSite } from "../../components/atlas/atlasData";
 import { atlasRace } from "../../engine/customSeason";
@@ -33,9 +33,14 @@ beforeEach(() => jest.clearAllMocks());
 test("one versioned GLB per geographic route, within the circuit budget and centreline tolerance", () => {
   const real = catalog.filter(entry => entry.available);
   const items = Object.values(manifest.models);
-  expect(real).toHaveLength(150);
+  expect(real).toHaveLength(155);
   expect(items).toHaveLength(real.length);
-  expect(manifest.release).toBe("atlas-20261213-survey");
+  expect(manifest.release).toBe("atlas-20261213-grand-prix");
+  expect(items.filter(item => item.survey.pit?.kind === "survey")).toHaveLength(127);
+  expect(items.filter(item => item.survey.pit?.kind === "apron")).toHaveLength(27);
+  expect(manifest.models[31].survey).toMatchObject({ garageCount: 43, grandstandFrontM: 163.02 });
+  expect(manifest.models[31].survey.frontageM).toBeGreaterThan(300);
+  expect(items.filter(item => item.survey.frontageM > 0)).toHaveLength(22);
   expect(new Set(items.map(item => item.path)).size).toBe(real.length);
   for (const entry of real) {
     const model = manifest.models[entry.id];
@@ -49,16 +54,17 @@ test("one versioned GLB per geographic route, within the circuit budget and cent
     const { trees, municipalTreeHeights, laserTreeHeights, photogrammetricTreeHeights, estimatedCanopyHeights } = model.survey;
     const vicmap = model.survey.vicmapTreeHeights || 0;
     expect(municipalTreeHeights + laserTreeHeights + photogrammetricTreeHeights + estimatedCanopyHeights + vicmap).toBeLessThanOrEqual(trees);
-    if (entry.id === 40) expect(vicmap).toBeGreaterThan(0);
-    if (entry.id === 9 || entry.id === 24) {
-      expect(photogrammetricTreeHeights).toBeGreaterThan(0);
-      expect(laserTreeHeights).toBe(0);
-    }
     expect(model.sha256).toMatch(/^[a-f0-9]{64}$/);
     expect(model.textures).toBeGreaterThan(0);
     expect(model.instances).toBeGreaterThan(0);
     expect(model.triangles).toBeGreaterThan(0);
     expect(atlasModelUrl(entry)).toContain(model.path + "?v=" + manifest.hash);
+  }
+  expect(manifest.models[40].survey.vicmapTreeHeights).toBeGreaterThan(0);
+  for (const id of [9, 24]) {
+    const { photogrammetricTreeHeights, laserTreeHeights } = manifest.models[id].survey;
+    expect(photogrammetricTreeHeights).toBeGreaterThan(0);
+    expect(laserTreeHeights).toBe(0);
   }
   expect(atlasModelUrl({ id: 56 })).toBeNull();
   expect(atlasModelUrl({ id: 148 })).toBeNull();
@@ -94,6 +100,19 @@ test("RF-3D-03 mismatched saved routes keep their own track even when their samp
   const old = circuitFor(atlasRace(site), 2024);
   const moved = { ...old, points: old.points.map((p, i) => i ? p : { ...p, x: p.x + 5 }) };
   expect(await loadAtlasRace(moved, {}, () => false)).toBeNull();
+  expect(fetchCached).not.toHaveBeenCalled();
+});
+
+test("RF-SIM-12 RF-3D-03 §7.2 | don't place a saved pit stop over a newer service lane", async () => {
+  const site = await loadSite(79);
+  const current = atlasRace(site);
+  const circuit = circuitFor(current, 2024);
+  expect(circuit.pit.hash).toEqual(manifest.models[79].survey.pit.hash);
+  for (const pit of [{ ...circuit.pit, hash:"old" }, { ...circuit.pit, kind:"apron", hash:undefined }]) {
+    const saved = { ...circuit, pit };
+    expect(await loadAtlasRace(saved, {}, () => false)).toBeNull();
+    expect(await loadAtlasPreview(saved, {}, () => false)).toBeNull();
+  }
   expect(fetchCached).not.toHaveBeenCalled();
 });
 

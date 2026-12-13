@@ -47,6 +47,7 @@ const digest=(...parts)=>{
 const files=names=>digest(...names.map(file=>readFileSync(file)));
 const at=names=>names.map(name=>join(here,name));
 const pits=read(join(here,"pit/ways.json"));
+const infield=read(join(here,"pit/infield.json"));
 const pitDimensions=read(join(manager,"data/balance/atlas-pits.json"));
 const code={
   survey:files(at(["survey.py","atlasgeo.py","pointheight.py","distance.py","context/district.py","orthos/canopy.py","paddock.py"])),
@@ -55,7 +56,8 @@ const code={
     join(manager, "data/balance/atlas-grid.json"), join(manager, "data/balance/atlas-verges.json")]),
   blend:files([...at(["aprons.py","architecture.py","blender_mesh.py","earthwork.py","finishes.py",
     "pit/deck.py","pit/registry.py","pit/pack.py","water/surface.py","water/levels.py",
-    "reconstruct.py","roadside.py","stands.py","cameras.py","roofsurvey.py","frontage.py","stand_support.py"]),
+    "reconstruct.py","roadside.py","stands.py","cameras.py","roofsurvey.py","frontage.py","stand_support.py",
+    "pit/front.py"]),
     ...readdirSync(join(here,"landmarks")).filter(s=>s.endsWith(".py")).sort().map(s=>join(here,"landmarks",s))]),
   check:files(at(["check_master.py"])),
 };
@@ -78,6 +80,11 @@ function fingerprints(site){
   if(id===9) sources.push(join(here,"venues/mexico.py"));
   if([70,94,105].includes(id)) sources.push(join(here,"venues/sightlines.py"));
   if(id===94) sources.push(join(here,"venues/nuerburgring.py"));
+  if(id===31) sources.push(join(here,"venues/jerez.py"));
+  if([10,14,17,30,92,140].includes(id)) sources.push(join(here,"venues/open_pits.py"));
+  if([20,26,36,73,124].includes(id)) sources.push(join(here,"venues/east_pits.py"));
+  if([39,79,80,88,91].includes(id)) sources.push(join(here,"pit/photo_extra.py"));
+  if(infield[id]) sources.push(...at(["pit/infield.py","pit/infield.json"]));
   if(id===87) sources.push(join(here,"venues/spa.py"));
   if([26,139,140].includes(id)) sources.push(join(here,"venues/spectator_sites.py"));
   if([54,55,64,107,141].includes(id)) sources.push(join(here,"venues/spectator_sites2.py"));
@@ -92,9 +99,15 @@ function fingerprints(site){
   const foundation=digest(survey,code.base);
   const extras=files(at(id===43||id===74?["pavilions.py"]:id===106||id===116?["bridges.py"]:
     id===6||id===8?["venues/sa.py"]:[]));
-  const detail=files(at(id===37?["venues/rudskogen.py"]:[70,94].includes(id)?["venues/nuerburgring.py"]:
+  const detail=files(at(id===31?["venues/jerez_stands.py"]:
+    id===37?["venues/rudskogen.py"]:[70,94].includes(id)?["venues/nuerburgring.py"]:
     id===98?["venues/montreal.py"]:[5,47,75].includes(id)?["venues/urban.py"]:[]));
-  const blend=digest(foundation,code.blend,extras,detail,JSON.stringify(pits[id]||null),JSON.stringify(landmarks[id]||[]),
+  const gp = [];
+  if (goal>=2 && id>=153 && id<=157) {
+    gp.push(files(at(["venues/gp_stands.py","venues/east_pits.py"])));
+    if (id===155) gp.push(files(at(["venues/flyer.py"])));
+  }
+  const blend=digest(foundation,code.blend,extras,detail,...gp,JSON.stringify(pits[id]||null),JSON.stringify(landmarks[id]||[]),
     JSON.stringify([pitDimensions.survey,pitDimensions.apron]));
   const web=digest(blend,code.base);
   return [survey,foundation,blend,web,digest(web,code.check)];

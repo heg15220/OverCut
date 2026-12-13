@@ -163,7 +163,7 @@ class Lane:
         trace=np.exp(-((np.abs(channel+.04*patch)-.81)/.26)**2)
         value=119+grain*7+rock*6+patch*3+wear*1.6-pits*20
         value-=trace*(13+2*wear)+9*np.exp(-(channel/1.26)**2)
-        hard=self.site.site["surface"]!="dirt"
+        hard=self.site.site["surface"]!="dirt" or self.site.id in (79,91)
         if hard:
             joint=np.abs(((x+256)%512)-256)
             value+=(18-21*np.exp(-(joint/1.6)**2))*ease((u-.1)/.4)
@@ -179,7 +179,9 @@ class Lane:
             rgb=np.stack([value+2,value+1,value],axis=2)
         else:
             value+=noise(205,4)*4+noise(60,12)*4
-            rgb=np.stack([value*.64,value*.89,value*1.16],axis=2)
+            soil=load(self.site.path/"survey.json").get("soilRGB")
+            rgb=(value[:,:,None]*np.asarray(soil[::-1])/153. if soil else
+                 np.stack([value*.64,value*.89,value*1.16],axis=2))
         if not cv.imwrite(str(self.site.path/"service.png"),np.clip(rgb,0,255).astype("u1")):
             raise OSError("Pit texture")
 
@@ -287,7 +289,7 @@ class Lane:
                 paint.quad(*quad[::self.side],tint,uv[::self.side])
         ink="#e4b54a" if self.mapped else "#e2d5a5"
         work=self.cfg["work"]
-        if self.site.site["surface"]!="dirt":
+        if self.site.site["surface"]!="dirt" or self.site.id in (79,91):
             if self.mapped:
                 for s in np.arange(self.a-10,self.b+9,4.0):
                     strip(s,s+2.7,.06,.17,"#e9dfc6")

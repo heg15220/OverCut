@@ -225,6 +225,9 @@
       "occluderSearchM": 25,
       "occluderClearanceM": 0.6,
       "maxShiftM": 25,
+      "assetMounts": {
+        "yeongam-1": { "aheadM": 26.6, "dropM": 2 }
+      },
       "minHeightM": 4.5,
       "dropStepM": 0.25,
       "lightClearM": 0.35,

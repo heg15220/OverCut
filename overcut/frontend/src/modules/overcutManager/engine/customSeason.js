@@ -8,6 +8,7 @@ import { ensureSeasonPacks } from "./packs/seasonPacks";
 import { elevationProfileCm, encodePath } from "./atlasPath";
 import pitLanes from "../data/atlasPitLanes.json";
 import { circuitFor } from "./venue";
+import { layoutBySite, siteByLayout } from "./atlasGrandPrix";
 import { catalog, loadSite } from "../components/atlas/atlasData";
 import archive from "../data/customCatalog.json";
 import balance from "../data/balance/custom-season.json";
@@ -106,7 +107,9 @@ async function makeRound({id, laps, sprint}, index, world, count, fetchSite) {
   const track = byTrack[id];
   const year = world.year;
   const historical = world.races.find(r => r.layoutId === id);
-  const event = { round:index+1, layoutId:id, circuitId:track.venue || id, name:track.name,
+  // Match climate and evening schedule to the GP, even for an Atlas pick.
+  const venue = track.venue || archive.layouts[layoutBySite[track.atlasId]]?.venue;
+  const event = { round:index+1, layoutId:id, circuitId:venue || id, name:track.name,
     place:track.place || track.name, country:track.country, laps, date:track.date || year + "-01-01",
     lengthKm:track.km, circuitType:track.atlasId ? (track.type === "street" ? "STREET" : "RACE") : track.type };
   const [basis] = packCalendar({ pack:{year:track.year || year, entries:[], calendar:[event]}, reference:{racesByYear:{}} });
@@ -120,9 +123,10 @@ async function makeRound({id, laps, sprint}, index, world, count, fetchSite) {
     race.profile = { overtaking, power, aero, attrition, rain, prestige };
   }
   if (sprint) race.sprintLaps = Math.max(1, Math.ceil(laps * balance.sprintKm / balance.distanceKm));
-  if (track.path) race.customPath = track.path;
-  if (track.atlasId) Object.assign(race,atlasRace(await fetchSite(track.atlasId)));
-  if (!historical) race.baseLap = Math.round(circuitFor(race,year).simulatedLap * 100) / 100;
+  const modelSite = track.atlasId || siteByLayout[id];
+  if (modelSite) Object.assign(race,atlasRace(await fetchSite(modelSite)));
+  else if (track.path) race.customPath = track.path;
+  if (!historical || modelSite) race.baseLap = Math.round(circuitFor(race,year).simulatedLap * 100) / 100;
   return race;
 }
 

@@ -278,7 +278,7 @@ def main():
         subprocess.run(["node", str(TOOLS / "check.mjs"), *flags, *map(str, args.ids)], check=True)
     config = read(root / "config.json")
     assert bool(config.get("staging")) == args.stage
-    assert (config["ids"] == sorted(args.ids)) if args.ids else len(set(config["ids"])) == 149
+    assert (config["ids"] == sorted(args.ids)) if args.ids else len(set(config["ids"])) == 154
     metrics = [v["metrics"] for v in read(MANAGER / "manager-assets.json")["cars"] if v["season"] == config["year"]]
     assert len(metrics) == 11
     car = envelope(metrics)

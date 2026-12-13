@@ -118,6 +118,14 @@ export const floodlitEntryFor = (circuitId, year, cfg = L.floodlit) => {
 /** Whether a circuit had floodlights in a season. */
 export const floodlitFor = (circuitId, year, cfg = L.floodlit) => Boolean(floodlitEntryFor(circuitId, year, cfg));
 
+// RF-3D-04. A custom grid from an earlier era can visit a modern venue.
+// The lighting equipment belongs to the selected layout, not the cars.
+export function raceLightingSite(circuitId, year, atlasId) {
+  const installation = {155:["marina-bay",2023], 157:["lusail",2021]}[atlasId];
+  const [id, layoutYear] = installation || [circuitId, year];
+  return { circuitId:id, floodlit:floodlitFor(id, layoutYear) };
+}
+
 /** Whether the lamps are lit: a floodlit circuit, in every session (alwaysOnSessions) or once the sun is below onBelowDeg. */
 export const floodOnOf = ({ floodlit = false, elevationDeg } = {}, cfg = L) => {
   if (!floodlit) return false;

@@ -39,13 +39,16 @@ export { lineCurvature, minCurvatureLine, normalsOf } from "./racingLineSolver";
 const DEFAULTS = calibrated.defaults || {};
 
 const decode = (values, scale) => Float64Array.from(values, (v) => v / scale);
+const LINE_UNITS_PER_METRE = 10; // racing_line.mjs rounds the solved offsets to decimetres.
+const HALF_LINE_UNIT_M = 0.5 / LINE_UNITS_PER_METRE;
 
 /**
  * PISTA-FLUIDA PF-4 (a) (RF-3D-03, RF-3D-04, RF-SIM-01; race-physics.json lateral.line): the racing line of a measured
  * circuit comes in decimetres - a staircase of 0.1 m every few samples, which Catmull-Rom turned into a sideways shimmy
  * and a heading wiggle every 0.15 s at speed. Decoded, it is smoothed with a circular Gaussian of sigma `sigmaM` metres
- * along the centreline (`dist`, the samples' own spacing) and kept inside the room the line had (the half widths less
- * `margin`). Only + - * / and Math.exp (RNF-05). `sigmaM` 0 leaves it as decoded.
+ * along the centreline (`dist`, the samples' own spacing). Keep the estimate within the original rounding
+ * interval so a broad filter cannot move a tight apex across the centreline. Road margins take priority
+ * if the rounded widths leave less room. `sigmaM` 0 leaves it as decoded.
  */
 export const smoothLine = (line, dist, length, wl, wr, margin, sigmaM) => {
   const n = line.length;
@@ -69,7 +72,7 @@ export const smoothLine = (line, dist, length, wl, wr, margin, sigmaM) => {
     }
     const lo = -(wl[i] - margin);
     const hi = wr[i] - margin;
-    const v = sum / weight;
+    const v = Math.max(line[i] - HALF_LINE_UNIT_M, Math.min(line[i] + HALF_LINE_UNIT_M, sum / weight));
     out[i] = lo <= hi ? (v < lo ? lo : v > hi ? hi : v) : v;
   }
   return out;
@@ -94,12 +97,15 @@ export const trackDataFor = (circuit, splines = calibrated.splines || {}, defaul
     const wl = decode(spline.wl, 10);
     const wr = decode(spline.wr, 10);
     const marginM = spline.trackMarginM ?? defaults.marginM;
+    const line = smoothLine(decode(spline.line, LINE_UNITS_PER_METRE), circuit.dist, circuit.length, wl, wr, marginM ?? 0, LINE_SMOOTH_M);
     data = {
       source: "mesh",
       wl,
       wr,
-      line: smoothLine(decode(spline.line, 10), circuit.dist, circuit.length, wl, wr, marginM ?? 0, LINE_SMOOTH_M),
-      kappa: spline.kappa?.length === n ? decode(spline.kappa, 1e4) : lineCurvature(circuit.points, decode(spline.line, 10), defaults.curvatureSpan ?? 2),
+      line,
+      // The offline solver measured curvature before quantisation. For
+      // older inputs lacking it, derive it from the actual running line.
+      kappa: spline.kappa?.length === n ? decode(spline.kappa, 1e4) : lineCurvature(circuit.points, line, defaults.curvatureSpan ?? 2),
       marginM,
     };
   } else {

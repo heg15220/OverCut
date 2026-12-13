@@ -5,6 +5,16 @@
  */
 
 import { axisOffsetOf, carOnRoad, heightSampler, roadSurfaceSampler, splineMetresOf } from "./roadHeight";
+import yeongam from "../../data/circuits/yeongam-1/road-profile.json";
+
+test("RF-3D-03/05 §7.2 | the Yeongam grid stays on the continuous upper road", () => {
+  // Mesh 59a4832dbbdd3496, vertical rays at the line and 120 m upstream.
+  expect(yeongam.baseCm[0]).toBeCloseTo(-122, 0);
+  expect(yeongam.baseCm.at(-20)).toBeCloseTo(-135, 0);
+  expect(yeongam.coverage).toBeGreaterThan(0.99);
+  const steps = yeongam.baseCm.map((height,i) => Math.abs(height - yeongam.baseCm.at(i-1)));
+  expect(Math.max(...steps)).toBeLessThan(60);
+});
 
 // A 100 m square loop, [x, height, z] every 2 m, with a hill: height = 5 sin(2π s / 400).
 const SIDE = 100;

@@ -4,9 +4,19 @@ SRS §7.2, RF-3D-01/02/03 y RNF-02/03/04/05/07. El proceso de preparación se ej
 
 ## Punto de reanudación
 
-El lote de diciembre de 2026 contiene 150 recortes y 39 nombres de fuente. Las 100 sedes estadounidenses mantienen sus imágenes de referencia. Se han sustituido 28 de las 35 coberturas internacionales que solo disponían de Sentinel-2, incluida la composición canadiense de montreal.py. Conservan Sentinel-2 a 10 m las sedes 6, 8, 37, 40, 41, 54 y 105.
+El lote de diciembre de 2026 contiene 155 recortes y 39 nombres de fuente. Las 100 sedes estadounidenses mantienen sus imágenes de referencia. Se han sustituido 28 de las 35 coberturas internacionales originales que solo disponían de Sentinel-2, incluida la composición canadiense de montreal.py. Usan Sentinel-2 a 10 m las sedes 6, 8, 37, 40, 41, 54, 105, 154, 155, 156 y 157.
 
-Las siete sedes con Sentinel-2 incorporan además una capa independiente de copas de árboles. Se descartó la cobertura de 1945 de [OpenAerialMap](https://api.openaerialmap.org/meta/5afcd3382b6a08001185f0f8) para Sandown por ser anterior al trazado. El [servicio de ortofotos de Noruega](https://kartkatalog.geonorge.no/api/getdata/d6611216-1c4a-4fed-9953-cbdee8832ee0) tiene acceso restringido a Norge digitalt. El visor público permite consultar imágenes bajo [condiciones distintas](https://www.geonorge.no/nib).
+Las once sedes con Sentinel-2 incorporan además una capa independiente de copas de árboles. Se descartó la cobertura de 1945 de [OpenAerialMap](https://api.openaerialmap.org/meta/5afcd3382b6a08001185f0f8) para Sandown por ser anterior al trazado. El [servicio de ortofotos de Noruega](https://kartkatalog.geonorge.no/api/getdata/d6611216-1c4a-4fed-9953-cbdee8832ee0) tiene acceso restringido a Norge digitalt. El visor público permite consultar imágenes bajo [condiciones distintas](https://www.geonorge.no/nib).
+
+La ampliación 153–157 emplea [Mapterhorn](https://mapterhorn.com/attribution/) para el relieve. Antes de generar los marcos locales se pueden preparar las teselas con `node atlas/elevation/fetch-webp.mjs --seed --fine 153 154 155 156 157`. El relieve exterior cubre 11 km de lado en una cuadrícula de 257 × 257 muestras, salvo Bakú con 11,2 km. Las elevaciones urbanas pueden incluir cubiertas y requieren revisar por separado la cota de la calzada.
+
+| Sede | Lado del recorte local | Fuente y alcance |
+| --- | --- | --- |
+| 153 Madring | 2720 m, 4096 px | [IGN PNOA MA](https://pnoa.ign.es/web/portal/pnoa-imagen/visualizadores-y-servicios-web), CC BY 4.0 ign.es. La ortofoto es anterior a la construcción de la pista. |
+| 154 Bakú | 2960 m, 370 px | [ESA WorldCover, Sentinel-2 2021](https://esa-worldcover.org/en/data-access). Mosaico de color a 10 m remuestreado para el entorno. |
+| 155 Singapur | 2400 m, 300 px | Misma fuente de 2021, anterior al cambio de trazado de 2023. |
+| 156 Buddh | 2560 m, 320 px | Misma fuente de 2021. La imagen permite identificar masas de vegetación y explanadas. |
+| 157 Lusail | 2400 m, 300 px | Misma fuente de 2021. El modelo de copas estima vegetación de más de 3 m en menos del 0,02 % de la ventana. |
 
 Para una próxima revisión de Adelaida, [South Australia publica capas derivadas de LiDAR y teledetección de 2022](https://data.sa.gov.au/data/dataset/metropolitan-adelaide-tree-canopy-green-spaces-and-built-environment-2022). El [índice de vegetación a 0,5 m](https://location.sa.gov.au/LMS/Reports/ReportMetadata.aspx?p_no=2737) podría delimitar mejor las zonas verdes. El servidor de los GeoTIFF interrumpió la transferencia y estas capas quedan fuera de esta edición.
 
@@ -35,7 +45,7 @@ Las matrices binarias se leen por filas desde el noroeste y contienen n × n cel
 
 ## Cobertura arbórea
 
-Las 19 sedes 6, 8, 21, 23, 29, 37, 40, 41, 53, 54, 72, 73, 75, 87, 93, 105, 106, 110 y 124 usan recortes de [High Resolution Canopy Height Maps de Meta y WRI](https://registry.opendata.aws/dataforgood-fb-forests/) publicados en 2024 bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). El modelo estima la altura de la vegetación a partir de imágenes Maxar. Las observaciones en las huellas de esta selección corresponden a 2016–2020. Se conservan las fechas por tesela en `files[].dates`. La resolución óptica de las ortofotos permanece intacta.
+Las 23 sedes 6, 8, 21, 23, 29, 37, 40, 41, 53, 54, 72, 73, 75, 87, 93, 105, 106, 110, 124, 154, 155, 156 y 157 usan recortes de [High Resolution Canopy Height Maps de Meta y WRI](https://registry.opendata.aws/dataforgood-fb-forests/) publicados en 2024 bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). El modelo estima la altura de la vegetación a partir de imágenes Maxar. Las observaciones en las huellas de esta selección corresponden a 2016–2020. Se conservan las fechas por tesela en `files[].dates`. La resolución óptica de las ortofotos permanece intacta.
 
 Cada pareja `atlas-canopy/{id}.u8` y `atlas-canopy/{id}.json` contiene una cuadrícula local de paso 1 m y una ficha con el origen geográfico, las URL, los intervalos de bytes y las huellas SHA-256. Los valores son metros sobre el suelo. Cero representa ausencia de copa y 255 se reserva para huecos. El lector devuelve −9999 fuera del recorte. El origen es la esquina noroeste de la ventana local y la primera muestra está en el centro de la primera celda. La cuadrícula original mide 1,1943 m en proyección Web Mercator y su distancia real sobre el terreno varía con la latitud.
 

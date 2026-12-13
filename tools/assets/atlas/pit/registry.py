@@ -217,6 +217,7 @@ def centreline(road, record):
         66: [(360,460,40,.90)],
         70: [(95,270,42,1.08)],
         71: [(561,690,49,1.41)],   # scoring pylon
+        73: [(258,504,30,-1.7)],   # TC2000 garage threshold and tower
         78: [(211,458,68,1.13)],
         87: [(166,475,48,1.48)],
         94: [(446,828,72,-1.56)],
@@ -349,7 +350,7 @@ def register(site):
         # Leave space for the release before the projecting booth at +6.2 m.
         48: (-107, 171), 52: (31, 218), 53: (-268, -12), 60: (-149, 131),
         66: (-304, 42), 72: (-182, 136), 75: (-123, 173), 78: (-155, -19),
-        81: (-311, 29), 87: (-167, 130), 93: (-290, 20), 94: (21, 303),
+        73: (-55,111), 81: (-311, 29), 87: (-167, 130), 93: (-290, 20), 94: (21, 303),
         # At Interlagos the Overture footprint wraps around the bend.
         # The bays on the aerial stop before the downhill exit.
         95: (-12, 242), 98: (-112, 213), 99: (-225, -19), 105: (-309, -62),

@@ -9,7 +9,7 @@ import { lookAt, lookContextFor, siteFor, solarPosition } from "../sky";
 import { trackTargetOf, weatherTimeline } from "../../engine/weather";
 import { createVolume, setVolume } from "./atmosphere";
 import { createNightDome, environmentSceneFor, envIsStale, envKeyOf } from "./environment";
-import { floodlitFor, lightRigFor } from "./rig";
+import { floodlitFor, lightRigFor, raceLightingSite } from "./rig";
 import { createFloodlights } from "./floodlights";
 import { installBanks, planBanks } from "./nightLayout";
 import { createLightMap } from "./trackLight";
@@ -18,6 +18,13 @@ import { roadContacts } from "./roadContact";
 import { createSprayLayer } from "../rain/spray";
 import { lightCountsOf } from "./applyLights";
 import { createWetPaint, wetPaintFor } from "./wetCar";
+
+test("RF-3D-04 §7.2 | Atlas night lighting follows the venue across car eras", () => {
+  expect(raceLightingSite("atlas-157", 2014, 157)).toEqual({circuitId:"lusail", floodlit:true});
+  expect(raceLightingSite("marina-bay", 1999, 155)).toEqual({circuitId:"marina-bay", floodlit:true});
+  expect(raceLightingSite("lusail", 2014)).toEqual({circuitId:"lusail", floodlit:false});
+  expect(raceLightingSite("bahrain", 2013)).toEqual({circuitId:"bahrain", floodlit:false});
+});
 
 test("RF-3D-04, RF-SIM-11. Sakhir keeps the real sunset and loses the bright desert haze at night", () => {
   const at = tau => {

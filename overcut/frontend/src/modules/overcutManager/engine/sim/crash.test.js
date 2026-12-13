@@ -110,7 +110,15 @@ describe("INC-1 scenario: a spin leaves the line, stops, waits for a gap and rej
     const motions = mine.map((row) => row.me.motion);
     // The phases in order: SLIDE, STOPPED, OFF (back to the road), NORMAL.
     const first = (m) => motions.indexOf(m);
-    expect(first(MOTION.SLIDE)).toBeGreaterThanOrEqual(0);
+    const onset = first(MOTION.SLIDE);
+    expect(onset).toBeGreaterThan(0);
+    // RF-SIM-07/09: the normal step already reached the spin trigger.
+    // The first crash integration must wait one tick. P and v are rounded
+    // to four decimal places by scenarioKit (two positions and a speed).
+    const triggered = mine[onset].me;
+    const travelled = (triggered.P - mine[onset - 1].me.P) * sim.tables.length;
+    expect(Math.abs(travelled - triggered.v * sim.dt)).toBeLessThanOrEqual((sim.tables.length + sim.dt / 2) / 1e4);
+    expect(triggered.yaw).toBe(0);
     expect(first(MOTION.STOPPED)).toBeGreaterThan(first(MOTION.SLIDE));
     expect(first(MOTION.OFF)).toBeGreaterThan(first(MOTION.STOPPED));
     const back = motions.findIndex((m, k) => k > first(MOTION.OFF) && m === MOTION.NORMAL);
@@ -195,7 +203,8 @@ describe("INC-1 whole race (RF-SIM-15, RNF-05)", () => {
       const shot = shots[i];
       expect([car.id, shot.motion]).toEqual([car.id, car.retireReason === "mechanical" || car.retireReason === "fuel" ? MOTION.PARKED : expect.any(Number)]);
       expect([MOTION.CRASHED, MOTION.PARKED]).toContain(shot.motion);
-      if (shot.motion === MOTION.PARKED) expect(shot.surface).not.toBe(SURFACE.TRACK);
+      if (shot.motion !== MOTION.PARKED) return;
+      expect(shot.surface).not.toBe(SURFACE.TRACK);
     });
   });
 });

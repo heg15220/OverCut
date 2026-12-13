@@ -202,6 +202,8 @@ export const lateralSetup = (track, year, n, data = LATERAL, approach = null) =>
     exitAt: new Float64Array(n).fill(-1),
     // HUD-PIT HP-4 capa 2: last step's target of a car on its way to the pit side (lane PIT), NaN otherwise (steer).
     pitTarget: new Float64Array(n).fill(NaN),
+    // Moving reference frame for both pit entries and duels, independent of steering smoothing.
+    carryUsed: new Float64Array(n),
     exitWait: new Float64Array(n),
     shift: new Float64Array(n),
     order: new Int32Array(n),
@@ -460,11 +462,21 @@ export const gateBoxes = (sim, i, P1) => {
   const P0 = sim.P0[i];
   const reach = P1 - P0 + L;
   let limit = P1;
+  let abreast = 0;
+  let first = Infinity;
   let k = sim.ahead[i];
   for (let guard = 0; k >= 0 && k !== i && guard < sim.ringSize; guard += 1) {
     // Start-of-step order is sorted, so the walk stops at the first car out of reach.
     if (frac(sim.P0[k] - P0) > reach) break;
     if (sim.active[k] && sim.inPit[k] === 0) {
+      // The duel planner reserves at most maxCars lanes. A train catching
+      // several cars at once must also respect that limit at the gate.
+      const ahead = P0 + frac(sim.P[k] - P0);
+      if (Math.abs(ahead - P1) < L) {
+        first = Math.min(first, ahead);
+        abreast += 1;
+        if (abreast >= physicsData.duel.geometry.claim.maxCars) limit = Math.min(limit, first - L);
+      }
       const dl = sim.lat[i] - sim.lat[k];
       if (dl < W && dl > -W) {
         const cap = P0 + frac(sim.P[k] - P0) - L;
@@ -816,8 +828,6 @@ export const smoothSetup = (G, track, n, data = LATERAL) => {
     tOut: new Float64Array(n).fill(NaN),
     lineOut: new Float64Array(n),
     carry: new Float64Array(n),
-    // The part of this step's move that was the frame carried (steer), left out of the steering speed nV.
-    carryUsed: new Float64Array(n),
     tHoldAt: new Float64Array(n).fill(-Infinity),
     tLane: new Int8Array(n).fill(-1),
   };
@@ -995,7 +1005,7 @@ const steer = (sim, i, dt) => {
   // §5.4.3: the frame's share of this move is not the car's steering speed (stepLateral leaves it out of nV; before,
   // the speed kept it and the next step carried the line's sweep a second time: the car overshot its place on the road
   // by metres and swung back, a zigzag in every quick swing of the racing line).
-  if (S && carried !== 0) S.carryUsed[i] = carried;
+  G.carryUsed[i] = carried;
   return sim.lat[i] + carried + move;
 };
 
@@ -1070,7 +1080,6 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
     // §5.4.3: the targets that would run into a car beside are pulled back to it.
     neighbourTargets(sim, roadOrder(sim));
     smooth.vOld.set(G.nV);
-    smooth.carryUsed.fill(0);
   }
   for (let k = 0; k < sim.ringSize; k += 1) {
     const i = sim.ring[k];
@@ -1229,9 +1238,35 @@ export const stepLateral = (sim, roleNone, mistake, yieldShare) => {
       any = G.wheelGave !== before;
     }
   }
+  // A rollback or a wheel clamp can leave the oriented boxes touching.
+  // Resolve the remaining constraints inside each car's current road limits.
+  // Allow a correction to propagate through a queue. When the full clearance
+  // cannot fit across the road, keep at least the physical width of each car.
+  for (let pass = 0; pass < size * G.data.solverPasses; pass += 1) {
+    const clearance = pass < Math.max(size, G.data.solverPasses) ? G.spec.clearance : 0;
+    let corrected = false;
+    forNear(sim, size, G.reach, (i, j) => {
+      const depth = drawnPairDepth(G, sim, i, j);
+      const along = frac(sim.P[j] - sim.P[i]) * sim.tables.length;
+      const gap = sim.contactRisk?.(i, j) ? 0 : clearance;
+      const deficit = along < G.spec.carLength ? W + gap - Math.abs(lat[j] - lat[i]) : 0;
+      if (depth <= 0 && deficit <= 1e-9) return true;
+      const [left, right] = lat[i] < lat[j] ? [i, j] : [j, i];
+      const need = Math.max(deficit, depth + (depth > 0 ? gap : 0));
+      const roomLeft = lat[left] - G.stepLo[left];
+      const roomRight = G.stepHi[right] - lat[right];
+      const dl = Math.min(roomLeft, Math.max(need / 2, need - roomRight));
+      const dr = Math.min(roomRight, need - dl);
+      lat[left] -= dl;
+      lat[right] += dr;
+      corrected = true;
+      return true;
+    });
+    if (!corrected) break;
+  }
   for (let k = 0; k < size; k += 1) {
     const i = G.order[k];
-    G.nV[i] = (lat[i] - prev[i] - (smooth ? smooth.carryUsed[i] : 0)) / dt;
+    G.nV[i] = (lat[i] - prev[i] - G.carryUsed[i]) / dt;
     // §5.4.3: the acceleration the car really had this step (pushed, held or clamped), within the manoeuvres' limit.
     if (smooth) {
       const a = (G.nV[i] - smooth.vOld[i]) / dt;

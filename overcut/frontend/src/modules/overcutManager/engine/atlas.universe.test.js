@@ -29,7 +29,7 @@ test("RF-3D-03 RNF-06 | a full Atlas calendar keeps the surveyed position after 
   const career = createCareer(context, { year, seed, teamId, personalized });
   expect(saveLocal(career)).toBe(true);
   const saved = loadLocal();
-  expect(saved.world.races).toHaveLength(149);
+  expect(saved.world.races).toHaveLength(154);
   for (const [k,race] of saved.world.races.entries()) {
     const site = await loadSite(rounds[k].atlasId);
     const circuit = circuitFor(race, year);

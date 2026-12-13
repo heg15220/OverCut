@@ -11,7 +11,12 @@ Cada pista, textura y conjunto de datos conserva las atribuciones aplicables.
 Sources were cropped, reprojected, registered, interpolated and adapted for
 surface and scenery modelling. The edition and precision differ by venue.
 No endorsement by the contributing public bodies is implied.
-Source and derivation records accompany the release.
+Revisión local de grandes premios · atlas-20261213-grand-prix.
+MADRING (153), La Monumental, peralte nominal / nominal crossfall
+https://www.madring.com/circuito
+Centrelines 154–157 · OpenTrackData / © OpenStreetMap contributors.
+Photographs may predate the current course. Pit layouts and stands are estimates.
+Base geográfica y fuentes de la edición anterior / Base geographic data and sources
 https://github.com/heg15220/overcut-manager-assets/releases/tag/atlas-20261213-survey
 https://github.com/heg15220/OverCut/tree/atlas-20261213-survey/tools/assets/atlas
 

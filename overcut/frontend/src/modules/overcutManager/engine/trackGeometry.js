@@ -731,7 +731,7 @@ const meshPitLane = (pit, { P, H, dist, length, n }) => {
     const { lineAt, boxFrom, boxTo, limitFrom, limitTo, side, kind } = pit;
     if (!(Math.abs(side) === 1 && limitFrom > 0 && limitFrom < lineAt && lineAt < limitTo &&
           limitFrom < boxFrom && boxFrom < boxTo && boxTo < limitTo && limitTo < 1)) return null;
-    return { entry, exit, path, side, atlas:true, kind, source:"atlas",
+    return { entry, exit, path, side, atlas:true, kind, hash:pit.hash, source:"atlas",
       lineAt, boxAt:(boxFrom + boxTo) / 2, boxFrom, boxTo, limitFrom, limitTo,
       startAtEdge:true, endAtEdge:true, entryEdgeM:first.d, exitEdgeM:last.d };
   }

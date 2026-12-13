@@ -18,7 +18,8 @@ class CoverageTest(unittest.TestCase):
         # The western strip crosses 11.25 E. Neither side may disappear.
         self.assertEqual(list(keys([1251697,8258125,1255143,8261576])), ["120021331","120030220"])
         self.assertEqual(list(keys([16158538,-4573904,16161375,-4571055])), ["311223130"])
-        self.assertEqual(len(set(SITES)), 19)
+        self.assertEqual(len(set(SITES)), 23)
+        self.assertTrue({154,155,156,157}.issubset(SITES))
         self.assertNotIn(116, SITES)
 
     def test_source_geometry_and_dates_must_match(self):

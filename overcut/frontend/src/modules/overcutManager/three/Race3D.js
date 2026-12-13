@@ -113,7 +113,7 @@ import { pruneOldCaches } from "./assets/loader";
 import { firstFrame } from "./assets/firstFrame";
 import LOOK from "../data/balance/view-look.json";
 import { applySkyDome, circuitIdFor, createSkyDome, lookAt, lookContextFor, lookIsStale } from "./sky";
-import { assetCastsShadow, atlasStemsOf, floodlitFor, keyFillIntensitiesOf, lightRigFor, materialStemOf, shadowSetupFor } from "./lighting/rig";
+import { assetCastsShadow, atlasStemsOf, raceLightingSite, keyFillIntensitiesOf, lightRigFor, materialStemOf, shadowSetupFor } from "./lighting/rig";
 import { lightWeatherOf } from "./lighting/transition";
 import { createFloodlights } from "./lighting/floodlights";
 import { createEnvironmentBaker, createNightDome, envIsStale, envKeyOf } from "./lighting/environment";
@@ -574,8 +574,9 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
     track.setRacingLine((i) => line.offsets[i]);
     // VIEW-19: the floodlights, only on the circuits and years that had them (lighting.floodlit, SRS §6),
     // hung from the scene so they also stand on a GLB circuit; their point lights by quality.
-    state.circuitId = circuitIdFor(props.current.session?.circuitId || circuit.ref);
-    state.floodlit = floodlitFor(state.circuitId, year);
+    const lighting = raceLightingSite(circuitIdFor(props.current.session?.circuitId || circuit.ref), year, circuit.atlasId);
+    state.circuitId = lighting.circuitId;
+    state.floodlit = lighting.floodlit;
     // VIEW-19 (SRS §6, review 3): the season's pit lane speed limit at this circuit (engine/rules.js), for the rain light.
     state.pitLimitKmh = pitLimitKmhFor(year, { circuitId: state.circuitId, date: props.current.session?.date ?? null });
     state.sunLit = null;
@@ -640,7 +641,10 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
       Promise.all([pendingCircuit, profile])
         .then(([model, surfaceAt]) => {
           if (!model) return null;
-          const { scene, heightAt, spline, stands, detail } = model;
+          const { scene, spline, stands, detail } = model;
+          // Yeongam's original spline follows a buried deck along the grid.
+          // Share the measured upper asphalt with the cameras and gantry.
+          const heightAt = circuit.splineId === "yeongam-1" && surfaceAt ? surfaceAt : model.heightAt;
           if (disposed) {
             detail?.dispose();
             return null;

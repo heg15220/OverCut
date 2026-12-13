@@ -54,5 +54,11 @@
     "url": "https://www.nascar.com/news-media/2020/08/05/michigan-101-tv-times-statistics-revised-procedures-and-more/",
     "note": "Interpolate the oval's nominal front stretch, corners and backstretch banks over the archived alignment.",
     "controls": [[0,12],[0.081,12],[0.16,18],[0.322,18],[0.416,5],[0.566,5],[0.666,18],[0.808,18],[0.922,12],[1,12]]
+  },
+  "153": {
+    "source": "MADRING, La Monumental, turn 12",
+    "url": "https://www.madring.com/circuito",
+    "note": "The nominal 24% crossfall corresponds to 13.50 degrees. Right turn, right edge lower. Taper along the 550 m sweep is estimated. Other banks unresolved on the pre-construction surface.",
+    "controls": [[0,0],[0.403,0],[0.428,-13.50],[0.48,-13.50],[0.504,0],[1,0]]
   }
 }

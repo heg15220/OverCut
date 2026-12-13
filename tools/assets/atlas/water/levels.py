@@ -60,7 +60,13 @@ def profile(poly,kind,site,local,hills):
         return None
     low,median,high=np.quantile(main[:,2],[.10,.42,.90])
     h=float(median)
-    if kind=="ocean":
+    if kind=="ocean" and site.id==154:
+        # OpenMapTiles labels the enclosed Caspian Sea as ocean. Confirm
+        # the distinct vertical range in both DEMs before fitting a plane.
+        if (len(nearby)<10 or len(far)<10 or not -31<h<-25
+                or abs(float(np.median(far[:,2]))-h)>1):
+            return None
+    elif kind=="ocean":
         if abs(median)>2 and len(far)>=10:
             h=float(np.median(far[:,2]))
         if abs(h)>2:

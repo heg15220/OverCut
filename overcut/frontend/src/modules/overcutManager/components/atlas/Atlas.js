@@ -6,6 +6,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { locale, t } from "../texts";
 import { IconArrowLeft, IconAlert, IconPause, IconPlay, IconFlag, IconCamera } from "../icons";
 import { catalog, loadSite } from "./atlasData";
+import { circuitAliases } from "../../engine/atlasGrandPrix";
 import models from "../../data/atlasModels.json";
 import { atlasSunSite } from "../../engine/atlasSun";
 import AtlasView from "./AtlasView";
@@ -28,7 +29,7 @@ const distance = m => Number.isFinite(m) && m > 0 ? number(m / 1000, 3) + " km" 
 const altitude = n => number(n, 1) + " m";
 const rows = catalog.map(entry => ({
   ...entry,
-  search: normalize([entry.id, entry.name, entry.country, country(entry.country), surfaces[entry.surface]].join(" ")),
+  search: normalize([entry.id, entry.name, entry.country, country(entry.country), circuitAliases(entry.id), surfaces[entry.surface]].join(" ")),
 })).sort((a, b) => a.name.localeCompare(b.name, locale));
 const initial = catalog.find(s => s.id === 87 && s.available) || catalog.find(s => s.available) || catalog[0];
 
@@ -52,7 +53,7 @@ function Catalog({ selected, choose }) {
       parent.scrollTop = first.offsetTop;
     } else parent.scrollTop = 0;
   }, [selected, query, kind, expanded]);
-  // Avoid 152 tab stops between the filters and playback controls.
+  // Keep the entire catalogue in one tab stop.
   const browse = event => {
     const row = event.target;
     const move = {

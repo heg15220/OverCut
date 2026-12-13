@@ -145,7 +145,9 @@ export async function detailGrid(site) {
 }
 
 export async function elevations(site,points) {
-  const bbox=bounds(points);
+  // TC2000 changed branches at pit entry. Keep the existing 1360 m
+  // survey window registered to its water, canopy and district rasters.
+  const bbox=site.id===73 ? {x:-640,z:-553,n:241,step:1360/240} : bounds(points);
   const direct=regional(site) || tiff(site);
   if(direct) {
     const result=reconstruct(site,points,bbox,direct);

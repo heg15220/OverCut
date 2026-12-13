@@ -11,7 +11,7 @@ import broadcast from "../data/balance/broadcast.json";
 import { circuitFor } from "../engine/venue";
 import { gridSlotOf, positionAt, startLineShareOf } from "../engine/trackData";
 import { poseAt } from "../engine/trackGeometry";
-import { gantryDropFor, gantryLightPoints, gantryShiftFor, gantryShiftOf, scriptShot, setGantryShift, startEndPlacement } from "./cameras";
+import { gantryCorrection, gantryDropFor, gantryLightPoints, gantryShiftFor, gantryShiftOf, scriptShot, setGantryShift, startEndPlacement } from "./cameras";
 import { lensZoomOf } from "./assets/assetCar";
 
 const CAM = broadcast.scriptRig.cams.find((cam) => cam.id === "startEnd");
@@ -106,6 +106,14 @@ describe("start-procedure §3: the head-on start shot from the end of the straig
       expect(mean).toBeLessThan(CAM.frame.lightsY + 0.08);
       ys.forEach((y) => expect(y).toBeLessThan(0.9));
     });
+  });
+
+  test("RF-3D-04 §7.2 Yeongam places the active lights in front of the static beam", () => {
+    const circuit = circuitFor({ layoutId:"yeongam-1" }, 2013);
+    const {shift, drop} = gantryCorrection(circuit, new THREE.Vector3(500, 4, 570), new THREE.Group(), () => -1.35);
+    // Upper deck rays intersect the native beam at 57–58 m from timing.
+    expect(32.4 + shift).toBeGreaterThan(58);
+    expect(broadcast.scriptRig.gantry.heightM - drop).toBeGreaterThanOrEqual(broadcast.scriptRig.gantry.minHeightM);
   });
 
   test("a mesh structure right in front of the lights moves the gantry towards the camera, nothing else does", () => {

@@ -36,9 +36,9 @@ async function fetchSite(s) {
   if(!raw.trim().startsWith('{'))throw Error(raw.slice(0,350));
   const result=JSON.parse(raw);
   if (result.remark || !Array.isArray(result.elements)) throw Error(result.remark || 'missing OSM elements');
-  const data = JSON.stringify({...result,provenance:{attribution:'© OpenStreetMap contributors',license:'https://www.openstreetmap.org/copyright',query:q,endpoint}});
-  fs.writeFileSync(file,data);
-  console.log(s.id,s.name,result.elements.length,data.length);
+  const payload = JSON.stringify({...result,provenance:{attribution:'© OpenStreetMap contributors',license:'https://www.openstreetmap.org/copyright',query:q,endpoint}});
+  fs.writeFileSync(file,payload);
+  console.log(s.id,s.name,result.elements.length,payload.length);
   await wait(1000);
 }
 let failures=0;

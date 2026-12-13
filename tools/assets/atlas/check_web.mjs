@@ -2,6 +2,7 @@
 // node tools/assets/atlas/check_web.mjs [3 6 70 ...] [--software]
 // node tools/assets/atlas/check_web.mjs --race [3 87 105] [--tv] [--wet]
 // node tools/assets/atlas/check_web.mjs --weekend [3 87 105]
+// node tools/assets/atlas/check_web.mjs --weekend --historical yeongam-1 marina-bay-1
 // node tools/assets/atlas/check_web.mjs --grid [3 87 105]
 import { chromium } from "playwright-core";
 import { createRequire } from "node:module";
@@ -25,10 +26,13 @@ const wet = process.argv.includes("--wet");
 const race = weekend || process.argv.includes("--race");
 const output = join(root,"../.cache/atlas-stage/qa",grid?"grid":weekend?"weekend":race?"race":"browser");
 const manifest = JSON.parse(readFileSync(join(manager,"data/atlasModels.json")));
-const selection = process.argv.slice(2).filter(s=>!s.startsWith("--")).map(Number);
+const historical = weekend && process.argv.includes("--historical");
+const catalogue=JSON.parse(readFileSync(join(manager,"data/manager-assets.json")));
+const legacy = new Map(catalogue.circuits.filter(c=>c.splineId && c.spline && c.file).map(c=>[c.splineId,c]));
+const selection = process.argv.slice(2).filter(s=>!s.startsWith("--")).map(historical ? String : Number);
 const ids = selection.length ? [...new Set(selection)] : race ? [3,87,105] : Object.keys(manifest.models).map(Number).filter(id=>!grid||id!==55);
 if(race || grid) assert.ok(!ids.includes(55),"Open hill climb is available in the viewer only");
-assert.ok(ids.length && ids.every(id=>manifest.models[id]), "Invalid course selection");
+assert.ok(ids.length && ids.every(id=>historical ? legacy.has(id) : manifest.models[id]), "Invalid course selection");
 const compiler = webpack({
   mode:race?"production":"development", devtool:false, entry:join(root,grid?"gridProbe.js":weekend?"weekendProbe.js":race?"raceProbe.js":"webScene.js"),
   optimization:{minimize:false},
@@ -68,7 +72,6 @@ if(race) {
       if (/^[\w.-]+\.wav$/.test(name)) files.set("/manager-assets/sounds/engines/"+name,join(assets,"sounds/engines",name));
     }
   }
-  const catalogue=JSON.parse(readFileSync(join(manager,"data/manager-assets.json")));
   const year=catalogue.cars.filter(c=>c.season===2014 && c.status==="ok");
   assert.equal(year.length,11);
   for(const team of year) {
@@ -80,15 +83,20 @@ if(race) {
   }
 }
 const urls=ids.map(id => {
-  const {path,bytes}=manifest.models[id];
-  assert.match(path,/^circuits\/atlas\/\d{3}-[a-z0-9-]+\.glb$/);
+  const {path,bytes}=historical ? { ...legacy.get(id), path:legacy.get(id).file } : manifest.models[id];
+  if (historical) {
+    const {spline}=legacy.get(id);
+    assert.match(spline,/^splines\/[a-z0-9-]+\.json$/);
+    files.set("/manager-assets/"+spline,join(assets,spline));
+    assert.match(path,/^circuits\/[a-z0-9-]+\.glb$/);
+  } else assert.match(path,/^circuits\/atlas\/\d{3}-[a-z0-9-]+\.glb$/);
   const local=join(assets,path);
   assert.equal(statSync(local).size,bytes);
   files.set("/manager-assets/"+path,local);
   return "/manager-assets/"+path;
 });
 const counts=new Map();
-const mime={".glb":"model/gltf-binary",".wasm":"application/wasm",".js":"application/javascript",".wav":"audio/wav"};
+const mime={".json":"application/json",".glb":"model/gltf-binary",".wasm":"application/wasm",".js":"application/javascript",".wav":"audio/wav"};
 const server=createServer((req,res)=>{
   const path=req.url.split("?")[0];
   if (path==="/") {
@@ -160,7 +168,7 @@ try {
       assert.equal(carTypes.size,weekend ? stats.teams : 11,"2014 field incomplete");
       console.log(stats);
       const file=join(output,id+"-"+mode+(wet?"-wet":""));
-      writeFileSync(file+".json",JSON.stringify({hash:manifest.hash,stats},null,2)+"\n");
+      writeFileSync(file+".json",JSON.stringify({hash:historical ? catalogue.hash : manifest.hash,stats},null,2)+"\n");
       await page.screenshot({path:file+".jpg",quality:90});
       await page.evaluate(()=>window.releaseScene());
     }

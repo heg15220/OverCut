@@ -82,6 +82,8 @@ def arrange(site, scene, camera):
             yield anchor(station(index,-back),side,up),anchor(station(index,6),0,1.3),32
 
     grid=[(23,1.6,5.,23,.9),(23,-1.6,4.7,18,.9),(18,0,3.4,8,1.15)]
+    if site.id==31:
+        grid.insert(0,(67,1.3,5.6,5,2.1))
     if site.id==6:
         grid.insert(0,(86,-2.5,6.1,-13,1.8))
     if site.id==37:
@@ -101,6 +103,8 @@ def arrange(site, scene, camera):
 
     def sector():
         y=start[2]
+        if site.id==31:
+            yield anchor(station(0,-153),3,13.2),anchor(station(0,-47),-10,4.2),42
         if site.id==43:
             yield (-42,-29,y+9.3),(120,-14,y+16),32
         if site.id==74:

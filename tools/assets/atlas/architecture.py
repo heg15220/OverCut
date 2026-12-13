@@ -8,6 +8,7 @@ import landmarks
 import roofsurvey
 import frontage
 import paddock
+from pit import front
 
 
 def cladding(site):
@@ -182,6 +183,9 @@ def build(site,layer,stats):
                 s = max(base,bottom)
                 if bottom<s:
                     masonry.face(a,b,bottom,s,"#797a78")
+                if (pit and ring.is_ccw and not offset and
+                        front.build(site,batches,stats,a,b,s,top,floors,facade,seed,p)):
+                    continue
                 if pit and length>4.5:
                     shoulder = min(top,s+4.05)
                     bays = max(1,round(length/6.4))

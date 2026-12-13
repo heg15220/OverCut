@@ -4,11 +4,11 @@ Reconstrucción georreferenciada en curso. Los datos públicos combinan vuelos, 
 
 ## Para ver los circuitos sin instalar el juego
 
-Descarga `OverCut-Atlas.html`, verifica su suma y abre el archivo local en un navegador de escritorio o móvil. Incluye las 450 vistas de Blender, los 150 perfiles de elevación, los trazados, las fuentes y las licencias. Busca por nombre o país, cambia de vista y recorre el perfil para localizar cada estación en el plano. Puedes alternar entre español e inglés. La galería funciona sin conexión.
+Descarga `OverCut-Atlas.html`, verifica su suma y abre el archivo local en un navegador de escritorio o móvil. Incluye las 465 vistas de Blender, los 155 perfiles de elevación, los trazados, las fuentes y las licencias. Busca por nombre o país, cambia de vista y recorre el perfil para localizar cada estación en el plano. Puedes alternar entre español e inglés. La galería funciona sin conexión.
 
 ## Para jugar
 
-Usa el código de la etiqueta `atlas-20261213-survey` del repositorio OverCut. Descarga de la [release privada](https://github.com/heg15220/overcut-manager-assets/releases/tag/atlas-20261213-survey) los seis ZIP `OverCut-Atlas-Web-*.zip`. Cada paquete es independiente y los números indican el intervalo de identificadores. Si solo necesitas una sede puedes descargar su intervalo. Verifica las descargas con `SHA256SUMS.txt`.
+Usa el código de la etiqueta `atlas-20261213-grand-prix` del repositorio OverCut. Descarga de la [release privada](https://github.com/heg15220/overcut-manager-assets/releases/tag/atlas-20261213-grand-prix) los siete ZIP `OverCut-Atlas-Web-*.zip`. Cada paquete es independiente y los números indican el intervalo de identificadores. Si solo necesitas una sede puedes descargar su intervalo. Verifica las descargas con `SHA256SUMS.txt`.
 
 Descomprime los ZIP Web en `overcut/frontend/public/`. Los modelos deben quedar en `overcut/frontend/public/manager-assets/circuits/atlas/`. Mantén también las licencias de la carpeta `Atlas`. El repositorio incluye `atlas-credits.txt`, el catálogo, las trayectorias y el manifiesto con las huellas SHA-256. Los decodificadores Basis usados por todo el Manager deben permanecer en `manager-assets/basis/`.
 
@@ -22,7 +22,7 @@ foreach ($file in 'basis_transcoder.js','basis_transcoder.wasm') {
 }
 ```
 
-Los identificadores 56 y 148 corresponden a pistas ficticias. Mount Washington, 55, es una subida abierta. El visor admite los 150 recorridos geográficos y el calendario personalizado admite 149 recorridos cerrados.
+Los identificadores 56 y 148 corresponden a pistas ficticias. Mount Washington, 55, es una subida abierta. El visor admite los 155 recorridos geográficos y el calendario personalizado admite 154 recorridos cerrados.
 
 ## Qué representa el modelo
 
@@ -32,13 +32,13 @@ Consulta en `atlasModels.json` el campo `survey` de cada sede. `image` y `sample
 
 La capa de agua conserva islas y orillas. `water` cuenta las superficies resueltas y `district` los volúmenes del entorno exterior. `statistics.district` en la auditoría distingue alturas cartográficas, estimaciones y alturas obtenidas de superficies observadas. Las fachadas y sus acabados son interpretaciones.
 
-Cada uno de los 149 trazados cerrados tiene una calle de boxes vinculada a la revisión del eje. En `survey.pit.kind`, `survey` indica una vía registrada con cartografía, una ortofoto o un plano del evento (117 casos). `apron` indica una solución provisional para la simulación (32 casos). Usa el archivo `atlasPitLanes.json` de la misma versión. Los paquetes Geo contienen los puntos y cotas de trabajo, las capas urbanas e hidrográficas y los datos del registro de boxes.
+Cada uno de los 154 trazados cerrados tiene una calle de boxes vinculada a la revisión del eje. En `survey.pit.kind`, `survey` indica una vía registrada con cartografía, una ortofoto o un plano del evento (127 casos). `apron` indica una solución provisional para la simulación (27 casos). Usa el archivo `atlasPitLanes.json` de la misma versión. Los paquetes Geo contienen los puntos y cotas de trabajo, las capas urbanas e hidrográficas y los datos del registro de boxes.
 
 ## Para editar o reanudar
 
 - **Blender** contiene los proyectos `.blend` con las imágenes empaquetadas, las cámaras y los objetos editables. Se han verificado en Blender 5.2.
 - **GLB-PNG** contiene los GLB sin compresión Meshopt ni texturas KTX2. Sirven para importar en herramientas de modelado.
-- **Geo** contiene las entradas georreferenciadas procesadas, las máscaras, las cotas y las secciones de cada modelo. Descomprime estos ZIP en la raíz de la copia de trabajo. Los archivos de caché van bajo `tools/assets/.cache`. Descarga todos los intervalos para recompilar las 150 entradas. Conserva una copia aparte si tienes mediciones locales más recientes.
+- **Geo** contiene las entradas georreferenciadas procesadas, las máscaras, las cotas y las secciones de cada modelo. Descomprime estos ZIP en la raíz de la copia de trabajo. Los archivos de caché van bajo `tools/assets/.cache`. Descarga todos los intervalos para recompilar las 155 entradas. Conserva una copia aparte si tienes mediciones locales más recientes.
 - Cada paquete contiene su índice, comprobaciones, créditos y sumas en `Atlas/<tipo>-<intervalo>/`. El informe global es `Atlas-audit.json`. Las verificaciones de eje y malla comprueban la exportación, sin certificar la exactitud absoluta de la cartografía.
 
 Las imágenes modificadas de Interlagos conservan CC BY-SA 4.0. El paquete Geo 076–100 incluye su textura y su original recortado, los datos fuente de altura PMSP, las capas derivadas y sus avisos independientes. El código de reconstrucción está en `tools/assets/atlas`. La base geográfica derivada se comparte con ODbL 1.0. Consulta `atlas-credits.txt` y los créditos del paquete para las fuentes de cada sede.

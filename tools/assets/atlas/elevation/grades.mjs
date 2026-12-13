@@ -125,7 +125,44 @@ export function dirtGrades(site, xy, prior, fit, survey) {
   return result;
 }
 
+// RF-3D-03 §7.2. The surface model includes roofs, trees and pre-event
+// works. Use a robust local estimate in metres along the lap, including
+// the seam. Never mix the opposing carriageways of the Baku boulevard.
+const profileRadiusM = {153: 28, 154: 44, 155: 65, 156: 29, 157: 26};
+function raceProfile(xy, y, sigma) {
+  const n = xy.length;
+  const step = xy.map((p,i) => distance(p,xy[(i+1)%n]));
+  function smooth(values, radius, robust) {
+    return values.map((h,i) => {
+      const samples = [[h,1]];
+      for (const dir of [-1,1]) {
+        let d=0, j=i;
+        while (d<radius*3) {
+          const next=(j+dir+n)%n;
+          d+=step[dir>0 ? j : next];
+          if (next===i) break;
+          samples.push([values[next], Math.exp(-0.5*(d/radius)**2)]);
+          j=next;
+        }
+      }
+      const heights=robust ? samples.map(p=>p[0]).sort((a,b)=>a-b) : [];
+      const median=heights[Math.floor(heights.length/2)];
+      let sum=0, weight=0;
+      for (const [v,w] of samples) {
+        const factor=robust ? w/Math.sqrt(1+((v-median)/3)**2) : w;
+        sum+=factor*v;
+        weight+=factor;
+      }
+      return sum/weight;
+    });
+  }
+  return smooth(smooth(y,sigma,true),sigma*0.75,false);
+}
+
 export function reviewGrades(site, xy, y, source, survey) {
+  if (source==="Mapterhorn" && !survey && profileRadiusM[site.id]) {
+    return raceProfile(xy,y,profileRadiusM[site.id]);
+  }
   const band = straight[site.id];
   if (source !== "Mapterhorn" || survey || (!band && site.id !== 93)) return y;
   const s = [0];

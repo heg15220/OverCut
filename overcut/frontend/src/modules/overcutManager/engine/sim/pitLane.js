@@ -478,10 +478,9 @@ export const createLaneState = (n) => ({
 // one only if it stays on the fast lane over the complete occupied
 // length, including the nose and tail through both lateral transitions.
 // A car in a queue is already halfway across, so it blocks the aisle.
-export const atlasLaneRules = (circuit, spec) => {
+export const atlasLaneRules = (circuit, spec, { shiftInM, shiftOutM }) => {
   const section = atlasPits[circuit.pit.kind];
   const { clearanceM, sideClearanceM } = atlasPits.traffic;
-  const { shiftInM, shiftOutM } = LANE.entryApproach.view.workingLane;
   const gap = Math.max(LANE.queueOffsetMetres, spec.carLength + clearanceM);
   // On the inside of a bend the separation at the inner body edge
   // shrinks by (radius - offset) / radius. Protect the diagonal even

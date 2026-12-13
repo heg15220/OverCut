@@ -76,7 +76,12 @@ for (const [id, spline] of Object.entries(splines)) {
     continue;
   }
   const fullSpline = JSON.parse(readFileSync(full, "utf8"));
+  // RF-3D-03/05 §7.2. Yeongam contains two overlapping decks. The
+  // spline switches to the lower layer near the grid. Follow the continuous
+  // upper asphalt in this batch alone, excluding gantries and buildings.
+  const upper = id === "yeongam-1";
   const mesh = await indexMesh(glb, fullSpline.points, Math.max(...across.map(Math.abs)) + 10);
+  const deck = upper ? await indexMesh(glb, fullSpline.points, 5, null, "Object_13") : null;
   const heightAt = heightSampler(fullSpline, circuit);
   const n = circuit.points.length;
   const k = across.length;
@@ -94,7 +99,9 @@ for (const [id, spline] of Object.entries(splines)) {
     const sz = Math.cos(h);
     const ref = heightAt(circuit.dist[i] / circuit.length);
     const at = (o, guess, window) => surfaceNear(mesh, x + sx * o, y + sz * o, guess, window);
-    const centre = at(0, ref, P.centreWindowM);
+    const centre = deck ? Math.max(...deck.hits(x,y)) : at(0, ref, P.centreWindowM);
+    if (upper && (!Number.isFinite(centre) || Math.abs(centre-ref)>2.6 ||
+        (i && Math.abs(centre-raw[i-1][zero])>0.6))) throw Error("Review Yeongam road layer at "+i);
     raw[i][zero] = centre;
     for (const dir of [1, -1]) {
       let last = centre ?? ref;

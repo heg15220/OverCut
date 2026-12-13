@@ -164,6 +164,14 @@ if __name__=="__main__":
     requested={int(arg[7:]) for arg in sys.argv if arg.startswith("--site=")}
     if requested.difference(sites):
         raise ValueError(f"Unknown site: {requested.difference(sites)}")
+    # A new venue can share a regional Parquet tile with a shipped one.
+    # Only update the requested venues in a separate snapshot.
+    if "--extension" in sys.argv:
+        if not requested:
+            raise ValueError("An extension needs explicit --site= arguments")
+        sites={k:v for k,v in sites.items() if k in requested}
+        subset=cache/"extensions"/("-".join(map(str,sorted(requested))))/subset.name
+        subset.mkdir(exist_ok=True,parents=True)
     inputs=[]
     index=cache/("indices" if kind=="building" else kind+"-index")
     for path in sorted(index.glob("*.json")):

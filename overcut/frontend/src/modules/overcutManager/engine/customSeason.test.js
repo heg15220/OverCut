@@ -29,7 +29,7 @@ test("RF-CAR-02 all playable grids, years and layouts are represented, including
     expect(calendar.every(r=>!!byTrack[r.id])).toBe(true);
     expect(pack.drivers.every(d=>byDriver[d.id].packs.includes(pack.year))).toBe(true);
   }
-  expect(tracks.filter(track=>!track.disabled && track.atlasId)).toHaveLength(149);
+  expect(tracks.filter(track=>!track.disabled && track.atlasId)).toHaveLength(154);
 });
 
 test("RF-CAR-03 RF-SIM-01 swap, save, drive an atlas race and finish with the same cross-era grid", async () => {
@@ -82,6 +82,29 @@ test("RF-3D-03 RNF-06 refreshes only future atlas rounds, preserving saved race 
   expect(circuitFor(races[2],career.year)).not.toBe(before);
   expect(races[2].baseLap).toBeGreaterThan(0);
   expect(races[3].atlasRevision).toBe("legacy");
+});
+
+test("RF-CAR-02 RF-3D-03 RF-SIM-12 §7.2 | GP and Atlas picks use the same registered road and pit", async () => {
+  const opts = draft(2024);
+  const pairs = ["madring-1","baku-1","marina-bay-4","buddh-1","lusail-1"];
+  const ids = pairs.flatMap((id,k)=>[id, "atlas-"+(153+k)]);
+  opts.calendar = [...ids,"marina-bay-1","marina-bay-2","marina-bay-3","yeongam-1"].map(id=>({id,laps:1}));
+  const {world:{races}} = await start(opts);
+  pairs.forEach((id,k)=>{
+    const a = races[2*k], b = races[2*k+1];
+    expect(a.layoutId).toBe(id);
+    expect(a.customPath).toBeUndefined();
+    expect(b.packCircuitId).toBe(byTrack[id].venue);
+    expect(a.atlasId).toBe(153+k);
+    expect(b.atlasId).toBe(a.atlasId);
+    expect(b.atlasPath).toBe(a.atlasPath);
+    expect(a.atlasPit.kind).toBe("survey");
+    expect(a.atlasPit.hash).toBe(b.atlasPit.hash);
+    expect(circuitFor(a,2024).ref).toBe("atlas-"+(153+k));
+  });
+  for (const race of races.slice(ids.length)) expect(race.atlasId).toBeUndefined();
+  expect(circuitFor(races[10],2024).splineId).toBe("marina-bay-1");
+  expect(circuitFor(races[13],2024).splineId).toBe("yeongam-1");
 });
 
 test("RF-SIM-02 pole, fastest, sprint, both constructors' cars and final multiplier", async () => {

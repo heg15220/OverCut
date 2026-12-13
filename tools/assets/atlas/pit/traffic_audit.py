@@ -199,7 +199,7 @@ def main():
     (source / "traffic-summary.json").write_text(text, encoding="utf-8")
     print(text)
     if args.strict:
-        assert len(rows) == (len(args.ids) if args.ids else 149)
+        assert len(rows) == (len(args.ids) if args.ids else 154)
         registry = (CACHE / "atlas-stage/data" if args.stage else MANAGER / "data") / "atlasPitLanes.json"
         current = json.loads(registry.read_bytes())
         changed = [r["id"] for r in rows if not r["hash"] or r["hash"] != current[str(r["id"])]["hash"]]

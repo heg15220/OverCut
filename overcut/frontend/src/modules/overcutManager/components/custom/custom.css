@@ -114,6 +114,21 @@
 .mn-custom .mc-team button[aria-pressed=true]:not(.mn-btn) { background:var(--mn-brand-navy); }
 .mn-custom .mc-round { display:flex; gap:8px; align-items:center; padding:6px 0; }
 .mn-custom .mc-round > button { flex:1; min-width:0; }
+.mn-custom .mc-track-meta {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:2px 9px;
+  margin-top:3px;
+  font-variant-numeric:tabular-nums;
+}
+.mn-custom .mc-model {
+  background:var(--mn-brand-navy);
+  color:var(--gold);
+  border-left:2px solid currentColor;
+  padding:0 6px;
+  font-weight:700;
+}
 .mn-custom .mc-round label { font-size:11px; justify-items:center; }
 .mn-custom .mc-round input[type=number] { width:62px; font:13px var(--mn-mono); }
 .mn-custom .mc-controls { gap:0; }

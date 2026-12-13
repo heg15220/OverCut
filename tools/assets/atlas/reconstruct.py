@@ -235,6 +235,9 @@ def construct(number):
     elif number==9:
         from venues import mexico
         mexico.prepare(site)
+    elif number==31:
+        from venues import jerez, jerez_stands
+        jerez.prepare(site)
     elif number==87:
         from venues import spa
         spa.prepare(site)
@@ -244,6 +247,18 @@ def construct(number):
     elif number==98:
         from venues import montreal
         montreal.prepare(site)
+    if number==155:
+        from venues import flyer
+        flyer.prepare(site)
+    pit_detail = None
+    if number in (10,14,17,30,92,140):
+        from venues import open_pits as pit_detail
+    elif number in (20,26,36,73,124):
+        from venues import east_pits as pit_detail
+    elif number in (153,154,155,156,157):
+        from venues import gp_stands as pit_detail
+    if pit_detail:
+        pit_detail.prepare(site)
     meshes.extend(architecture.build(site,collection("20 · Buildings and pit lane"),stats))
     if number==116:
         from periods import oran
@@ -252,6 +267,10 @@ def construct(number):
     if number in (43,74):
         meshes.extend(pavilions.build(site,collection("22 · Event pavilion"),stats))
     meshes.extend(landmarks.build(site,collection("21 · Landmarks and race control"),stats))
+    if number==155:
+        meshes.extend(flyer.build(site,collection("22 · Singapore Flyer"),stats))
+    if number==31:
+        jerez_stands.prepare(site)
     grandstands,stands = seating.build(site,collection("30 · Grandstands"),stats)
     meshes.extend(grandstands)
     if number in (6,8):
@@ -260,6 +279,9 @@ def construct(number):
         meshes.extend(lemans.build(site,collection("25 · Le Mans"),stats,stands))
     elif number==9:
         meshes.extend(mexico.build(site,collection("25 · Ciudad de México"),stats,stands))
+    elif number==31:
+        meshes.extend(jerez.build(site,collection("25 · Jerez paddock"),stats,stands))
+        meshes.extend(jerez_stands.build(site,collection("26 · Jerez grandstand"),stats,stands))
     elif number==87:
         meshes.extend(spa.build(site,collection("26 · Spa-Francorchamps"),stats,stands))
     elif number in (26,139,140):
@@ -276,6 +298,8 @@ def construct(number):
     elif number in (5,47,75):
         from venues import urban
         meshes.extend(urban.build(site,collection("28 · Event bridges"),stats,stands))
+    if pit_detail:
+        meshes.extend(pit_detail.build(site,collection("28 · Paddock and race facilities"),stats,stands))
     # Both built grandstands and open spectator areas feed the in-game crowd.
     stats.update(sectors=len(stands),modelledSeats=sum(s["seats"] for s in stands),
                  removedPitCandidates=survey["removedPitCandidates"])
@@ -287,6 +311,9 @@ def construct(number):
     meshes.extend(roadside.build(site,collection("40 · Access, barriers and fencing"),stats))
     if site.pit:
         meshes.extend(site.pit.build(collection("42 · Pit road"),stats))
+        if str(number) in load(HERE/"pit/infield.json"):
+            from pit import infield
+            meshes.extend(infield.build(site,collection("43 · Infield and pit stations"),stats))
     if number in (106,116):
         meshes.extend(bridges.build(site,collection("41 · Crossovers"),stats))
     stats["lidar"] = site.lidar.summary()

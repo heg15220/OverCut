@@ -197,9 +197,9 @@ function paths(site, sim, shares) {
 }
 
 const rounds = tracks.filter((t) => t.atlasId && !t.disabled).sort((a, b) => a.atlasId - b.atlasId);
-assert.equal(rounds.length, 149);
+assert.equal(rounds.length, 154);
 const selected = rounds.map((r) => r.atlasId).filter((id) => !ids.length || ids.includes(id));
-assert.equal(selected.length, ids.length || 149, "unknown or duplicate ID");
+assert.equal(selected.length, ids.length || 154, "unknown or duplicate ID");
 const model = geometry(selected);
 if (!args.includes("--reuse-routes")) {
   const context = await packContext(),

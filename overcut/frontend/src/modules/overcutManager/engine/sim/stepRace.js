@@ -447,7 +447,9 @@ export const fromQuickRace = (state, { race, circuit, balance = balanceData, pre
   if (preStart) sim.pre = preStartOf(state, preStart);
   // INC-1 (INCIDENTS §4.1; RF-SIM-09, RF-SIM-15): the physics of a car out of control, on its own `${seed}::step::crash`
   // stream (crash.js); absent with race-physics.json crash.enabled off (the step race of before, byte for byte).
-  if (track.pit?.atlas) sim.lane.traffic = atlasLaneRules(track, sim.side.spec);
+  if (track.pit?.atlas) {
+    sim.lane.traffic = atlasLaneRules(track, sim.side.spec, PIT_LANE_BALANCE.entryApproach.view.workingLane);
+  }
   if (crashOn()) sim.crash = crashSetup({ track, tables, side: sim.side, n, year: rules.year ?? state.year, seed });
   if (sim.crash) {
     // §4.2: who takes a touch's outcome by the pair's geometry, and the touch's impact and spin (duel.js contact).
@@ -1652,6 +1654,12 @@ const advance = (state, i) => {
   // SIM-C2 (GS-06): side by side at the turn-in of a slow corner, the one losing it lifts until they are in file.
   if (sim.bandYield && sim.bandYield[i] >= 0) {
     mult *= sim.bandLift;
+    // A yield at turn-in cannot wait for the full pace filter.
+    if (sim.duelOther[i] !== sim.bandYield[i]) {
+      const cap = rate * mult;
+      sim.paceA[i] = Math.min(sim.paceA[i], cap);
+      sim.paceB[i] = Math.min(sim.paceB[i], cap);
+    }
     sim.liftBy[i] |= LIFT_BY.BAND;
     sim.lapFlags[i] |= 16;
   }
@@ -2004,7 +2012,11 @@ const advanceCrash = (state, i, rate) => {
   sim.heldStep[i] = 0;
   sim.lapFlags[i] |= 18;
   lossStep(C, i, dt, tau1 - tau0, rate, false);
-  if (back) rejoinCar(state, i);
+  if (back) {
+    rejoinCar(state, i);
+    // Rejoin before this step’s separation pass. buildRing left the car out while off track.
+    sim.ring[sim.ringSize++] = i;
+  }
   checkpoints(state, i, tau0, Math.min(tau1, 1));
   if (sim.active[i] && tau1 >= 1) {
     const tc = sim.clock - dt + (dt * (1 - tau0)) / Math.max(1e-12, tau1 - tau0);
@@ -3424,7 +3436,10 @@ export const stepOnce = (state) => {
   // INC-1 (§4.1): the cars out of control move by their own physics (off the ring), then the retired ones for the view.
   if (sim.crash) {
     const C = sim.crash;
-    for (let i = 0; i < sim.n; i += 1) if (sim.active[i] && C.off[i] && sim.inPit[i] === 0) advance(state, i);
+    // A spin or wide triggered by checkpoints has already used this step on the road.
+    for (let i = 0; i < sim.n; i += 1) {
+      if (sim.active[i] && C.off[i] && C.t0[i] < sim.clock && sim.inPit[i] === 0) advance(state, i);
+    }
     for (let i = 0; i < sim.n; i += 1) if (C.cos[i]) cosmeticStep(state, i, pushEvent);
   }
   // SIM-C3 (PIT-C2 handover, AUD-C7): the end of the painted exit line for the cars just out of the lane.

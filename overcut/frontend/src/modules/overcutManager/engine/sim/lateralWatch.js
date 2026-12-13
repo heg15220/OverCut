@@ -7,6 +7,9 @@
  *              the larger of the two must never be negative (no overlap).
  *   clearance  for pairs side by side (less than a car's length apart along the road), the gap
  *              between their flanks; the share of those pair-steps with at least `minClear` metres.
+ *   INC-1      a car in a spin or excursion is outside the steering solver. Verify its position against
+ *              the crash integrator through re-entry. Keep checking the full speed bound on the step
+ *              triggering the episode and include rejoining cars in the separation check immediately.
  *   advance    for every car on the road at both ends of a step, the metres it moved against the
  *              speed it reports (ΔP ≤ v·dt + ε) and never backwards. Steps that start or end with a
  *              red flag are left out (the grid behind it is formed by placing the late cars in their
@@ -47,10 +50,12 @@ export const watchRace = ({ seed, year, teamId, minClear = 0.3, followKmh = 250,
   const poseOf = [];
   const P0 = new Float64Array(sim.n);
   const pit0 = new Uint8Array(sim.n);
+  const off0 = new Uint8Array(sim.n);
   const order = [];
   while (!state.finished) {
     P0.set(sim.P);
     pit0.set(sim.inPit);
+    if (sim.crash) off0.set(sim.crash.off);
     const started = sim.started;
     const red0 = Boolean(sim.red);
     stepOnce(state);
@@ -59,7 +64,13 @@ export const watchRace = ({ seed, year, teamId, minClear = 0.3, followKmh = 250,
     order.length = 0;
     for (let i = 0; i < sim.n; i += 1) {
       if (!sim.active[i] || sim.inPit[i] !== 0) continue;
-      order.push(i);
+      // INC-1 uses substeps on an offset curve, so its ending speed is
+      // not the average centreline speed. Check that the engine follows
+      // that integrated distance exactly, including the step of re-entry.
+      if (off0[i] && (!Number.isFinite(sim.P[i]) || sim.P[i] !== sim.crash.P[i] || sim.P[i] < P0[i])) {
+        throw new Error(`${seed} t=${sim.clock} car ${i} diverged from crash motion`);
+      }
+      if (!sim.crash?.off[i]) order.push(i);
       if (pit0[i] !== 0) {
         seen.rejoins += 1;
         const edge = roomAt(sim.side, sim.P[i], sim.side.pitSide);
@@ -67,7 +78,7 @@ export const watchRace = ({ seed, year, teamId, minClear = 0.3, followKmh = 250,
         if (lanes[i].lane === "pit-exit") seen.rejoinsAsPitExit += 1;
         continue;
       }
-      if (!started || red0 || sim.red) continue;
+      if (!started || red0 || sim.red || off0[i]) continue;
       const moved = (sim.P[i] - P0[i]) * len;
       seen.advanced += 1;
       if (moved < -1e-9) seen.backwards += 1;

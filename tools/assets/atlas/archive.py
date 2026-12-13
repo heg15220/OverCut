@@ -15,7 +15,7 @@ from urllib.request import urlopen
 from pathlib import Path
 
 FORMATS=("Web","Blender","GLB-PNG","Geo")
-BANDS=((1,25),(26,50),(51,75),(76,100),(101,125),(126,152))
+BANDS=((1,25),(26,50),(51,75),(76,100),(101,125),(126,152),(153,157))
 LICENSES={
     "GPL-3.0.txt":("GPL-3.0-only","fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"),
     "CDLA-Permissive-2.0.txt":("CDLA-Permissive-2.0","4531a67d443284d93ffed0803df5b10634aff21c3d77e381f2d48af01d875868"),

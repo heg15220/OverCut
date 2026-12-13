@@ -3,6 +3,10 @@ import {
   assignSeat, baseCalendar, baseGrid, basePoints, byDriver, byTrack, closestYear, drivers,
   maxLaps, maxRounds, presets, tracks,
 } from "../../engine/customSeason";
+import { splineFor } from "../../engine/venue";
+import { circuitAliases, siteByLayout } from "../../engine/atlasGrandPrix";
+import { circuitAssetFor } from "../../three/assets/manifest";
+import atlasModels from "../../data/atlasModels.json";
 import { t } from "../texts";
 import { Flag, TeamBadge } from "../atoms";
 import { IconArrowUp, IconArrowDown, IconPlus, IconTrash, IconShuffle } from "../icons";
@@ -16,6 +20,51 @@ const kindNames = {
   street:t("Urbanos","Street"), offroad:t("Todoterreno","Off-road"),
 };
 const surfaces = { asphalt:t("Asfalto","Asphalt"), dirt:t("Tierra","Dirt"), mixed:t("Mixto","Mixed") };
+
+// RF-CAR-02, RF-3D-01/02/03. Match the exact layout used by Race3D. A
+// catalogue entry describes a model, not whether its download has succeeded.
+function hasModel(track) {
+  if (track.disabled) return false;
+  const site = track.atlasId || siteByLayout[track.id];
+  if (site) return !!atlasModels.models[site]?.path;
+  if (track.path) return false;
+  const spline = splineFor({layoutId:track.id});
+  return !!spline && !!circuitAssetFor({splineId:spline.id});
+}
+
+const modeled = new Set(tracks.filter(hasModel).map(track=>track.id));
+const kindFor = track => ({ STREET:"street", RACE:"road", ROAD:"road" }[track.type] || track.type);
+const displayName = track => {
+  if (track.atlasId === 21) return track.name + " (Portimão)";
+  if (track.venue === "yeongam") return "Korea International Circuit (Yeongam)";
+  if (track.venue === "marina-bay" || track.atlasId === 155) return track.name + t(" (Singapur)", " (Singapore)");
+  return track.name;
+};
+
+function trackYears(years) {
+  // Don't imply races in 1995 or 1996 for the 1994 and 1997 Jerez layout.
+  const ranges = [];
+  let start = 0;
+  for (let end=0; end<years.length; end++) {
+    if (years[end+1]===years[end]+1) continue;
+    ranges.push(start===end ? years[start] : years[start]+"–"+years[end]);
+    start = end+1;
+  }
+  return ranges.join(", ");
+}
+
+function TrackLabel({track}) {
+  const glb = modeled.has(track.id);
+  const model = track.atlasId || siteByLayout[track.id] ? "GLB Atlas" : t("GLB histórico","Historical GLB");
+  return <span>{displayName(track)}<small className="mc-track-meta">
+    {track.disabled ? (track.disabled==="open" ? t("Subida sin retorno","Open hillclimb") : t("Sin trazado","No geometry"))
+      : <>
+        <span className={glb ? "mc-model" : undefined}>{glb ? model : t("Trazado generado","Generated track")}</span>
+        <span>{track.years ? trackYears(track.years) : surfaces[track.surface]}</span>
+        <span>{track.km.toFixed(3)} km</span>
+      </>}
+  </small></span>;
+}
 
 function Search({label, query, setQuery, children}) {
   return <div className="mc-filter">
@@ -38,8 +87,14 @@ export function Schedule({world,calendar,setCalendar}) {
   const [filter, setFilter] = useState("");
   const [target, setTarget] = useState(calendar.length);
   const [replace, setReplace] = useState(null);
-  const shown = tracks.filter(r=>(!filter || (filter==="history" ? !r.atlasId : filter==="atlas" ? r.atlasId : r.type===filter)) &&
-    normal([r.name,r.place,r.country,r.id,r.gp,...(r.years || [])].join(" ")).includes(normal(query)));
+  const search = normal(query);
+  const shown = tracks.filter(r=>{
+    if (filter==="glb" && !modeled.has(r.id)) return false;
+    if (filter==="history" && r.atlasId) return false;
+    if (filter==="atlas" && !r.atlasId) return false;
+    if (kindNames[filter] && kindFor(r)!==filter) return false;
+    return normal([displayName(r),r.place,r.country,r.id,r.gp,circuitAliases(r.atlasId,r.venue),...(r.years || [])].join(" ")).includes(search);
+  });
   const update = rows => { setCalendar(rows); setTarget(rows.length); setReplace(null); };
   const change = (i,values) => setCalendar(calendar.map((r,j)=>i===j ? {...r,...values} : r));
   const move = (from,to) => {
@@ -70,7 +125,7 @@ export function Schedule({world,calendar,setCalendar}) {
           return <div className="mc-round" key={i}>
             <button aria-pressed={replace===i} onClick={()=>setReplace(replace===i ? null : i)}>
               <b>{String(i+1).padStart(2,"0")}</b>
-              <span>{track.name}<small>{track.km.toFixed(2)} km · {track.years ? span(track.years) : "Atlas"}</small></span>
+              <TrackLabel track={track}/>
             </button>
             <label>{t("Vueltas","Laps")}<input type="number" min="1" max={maxLaps} value={r.laps} onChange={e=>change(i,{laps:numeric(e)})}/></label>
             {world.year>=2021 && <label>Sprint<input type="checkbox" checked={r.sprint} onChange={e=>change(i,{sprint:e.target.checked})}/></label>}
@@ -88,17 +143,15 @@ export function Schedule({world,calendar,setCalendar}) {
       <Search label={t("Circuito, país ISO o año","Track, country code or year")} {...{query,setQuery}}>
         <select aria-label={t("Catálogo","Catalog")} value={filter} onChange={e=>setFilter(e.target.value)}>
           <option value="">{t("Todo","All")}</option><option value="history">{t("Históricos","Historical")}</option>
+          <option value="glb">{t("Con GLB","With GLB")}</option>
           <option value="atlas">Atlas</option>
-          {Object.entries(kindNames).map(([type,label])=><option key={type} value={type}>Atlas · {label}</option>)}
+          {Object.entries(kindNames).map(([type,label])=><option key={type} value={type}>{label}</option>)}
         </select>
       </Search>
       <Results items={shown} query={query+filter}>{track=>
         <button className="mc-line" key={track.id} disabled={!!track.disabled || (replace===null && calendar.length>=maxRounds)}
           onClick={()=>{const rows=[...calendar]; rows[replace ?? rows.length]=makeRound(track);update(rows);}}>
-          <Flag code={track.country}/><span>{track.name}<small>
-            {track.disabled ? (track.disabled==="open" ? t("Subida sin retorno","Open hillclimb") : t("Sin trazado","No geometry"))
-              : (track.years ? span(track.years) : "Atlas · "+surfaces[track.surface])+" · "+track.km.toFixed(2)+" km"}
-          </small></span>
+          <Flag code={track.country}/><TrackLabel track={track}/>
           {replace===null ? <IconPlus size={16}/> : <IconShuffle size={16}/>}
         </button>}
       </Results>

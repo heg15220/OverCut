@@ -4,9 +4,25 @@ RF-3D-01/02/03/04/05, RNF-02/03/04/05/07/08/09 y SRS §7.2. Aplican [CLAUDE.md](
 
 ## Qué se entrega
 
-El [catálogo de referencia](https://www.iracing.com/tracks/) aporta nombres y contexto. La geometría se modela con fuentes geográficas independientes. Hay 150 entradas geográficas, incluidas variantes históricas, 149 circuitos cerrados y una subida abierta. Las dos entradas ficticias 56 y 148 carecen de coordenadas. Las sesiones históricas conservan las splines calibradas. El modo personalizado identifica los recorridos del Atlas por su revisión para conservar los fines de semana ya iniciados.
+El [catálogo de referencia](https://www.iracing.com/tracks/) aporta nombres y contexto. La geometría se modela con fuentes geográficas independientes. Hay 155 entradas geográficas, incluidas variantes históricas, 154 circuitos cerrados y una subida abierta. Las dos entradas ficticias 56 y 148 carecen de coordenadas. Las sesiones históricas conservan las splines calibradas. El modo personalizado identifica los recorridos del Atlas por su revisión para conservar los fines de semana ya iniciados.
 
 El visor solicita un GLB bajo demanda y dispone de una representación local de respaldo. Cada modelo web conserva la misma proyección que la escena de Blender. El juego aporta las animaciones del público, banderas, iluminación y sombreado del firme. El atributo `maxDeviationM` compara las muestras del eje local con el punto medio entre los dos bordes de la calzada descomprimida. Esta medida controla la exportación. La calidad cartográfica depende del vuelo, la variante y la antigüedad de cada fuente.
+
+## Grandes premios · atlas-20261213-grand-prix
+
+El intervalo 153–157 incluye MADRING, Bakú, Marina Bay desde 2023, Buddh y Lusail. En el modo personalizado, los cinco identificadores de F1DB correspondientes también seleccionan estas geometrías. Los filtros de tipo incluyen las sedes históricas. Corea usa el GLB histórico de Yeongam. Las tres ediciones anteriores de Marina Bay conservan sus propios recorridos.
+
+- [Datos de entorno y boxes](context/GP.md), [calles de servicio](pit/README.md) y [Singapore Flyer y SkyPark](venues/FLYER.md). OpenTrackData proporciona los ejes 154–157. En Madrid se utiliza la línea de bacinger/f1-circuits. La [ficha de MADRING](https://www.madring.com/circuito) especifica una pendiente transversal del 24 % en La Monumental. El intervalo de transición es estimado.
+- El perfil de la calzada usa dos pasadas de suavizado sobre la distancia recorrida en las cinco sedes. Se atenúa la influencia de las celdas que mezclan asfalto, arbolado y edificios. Las imágenes de Madrid son anteriores a la obra. Las otras cuatro imágenes se basan en Sentinel-2 de 2021 a 10 m. No equivalen a escaneos actuales de pista.
+- Para verificar la carga en carrera, ejecutar `node tools/assets/atlas/check_web.mjs --weekend 153 154 155 156 157` y `node tools/assets/atlas/check_web.mjs --weekend --historical yeongam-1 marina-bay-1`. El perfil de Yeongam se regenera con `node tools/assets/road_profile.mjs --only yeongam-1`. El eje de referencia contiene una segunda superficie que pasa bajo la visible a ambos lados de meta. Se utiliza la superior del lote Object_13 y se comprueba su continuidad.
+
+## Revisión de viales interiores y edificios · atlas-20261213-infield
+
+La segunda tanda modifica las 43 sedes pendientes de inspección. Consultar [torres, naves y pasos superiores](venues/OPEN_PITS.md), [edificios de boxes europeos y japoneses](venues/EAST_PITS.md), [accesos interiores](pit/PHOTO_EXTRA.md) y [materiales y equipos desmontables](pit/INFIELD.md). La revisión propia de la vuelta cambia en Tsukuba. Cinco óvalos renuevan la huella de la calle sin cambiar la vuelta. Una carrera guardada con la calle anterior conserva sus datos y recibe el trazado de respaldo si el GLB es incompatible.
+
+## Primera revisión de boxes y tribunas
+
+La versión `atlas-20261213-paddock` amplía 22 modelos de la base geográfica. La edición anterior de Releases se mantiene separada. Ver [boxes y torre de Jerez](venues/JEREZ.md), [tribuna de meta](venues/JEREZ-STANDS.md) y [fachadas de boxes](pit/README.md). El modo personalizado distingue GLB Atlas, GLB histórico y trazado generado. En Jerez hay que elegir la variante Atlas de 4,430 km para ver la reconstrucción. La vista del fin de semana comprueba la misma geometría que la carrera antes de sustituir el plano.
 
 ## Fuentes y coordenadas
 
@@ -21,7 +37,7 @@ El visor solicita un GLB bajo demanda y dispone de una representación local de 
 
 ## Reproducir el corte localmente
 
-La [release privada](https://github.com/heg15220/overcut-manager-assets/releases/tag/atlas-20261213-survey) contiene seis intervalos por formato. Para volver a modelar desde los recortes procesados extrae todos los paquetes Geo sobre una copia de la etiqueta del código. No hace falta descargar de nuevo las nubes originales. Usa Node con `registerHooks`, las dependencias de `tools/assets` y del frontend, Blender 5.2, KTX-Software y su ejecutable `toktx`. El valor predeterminado de `TOKTX` es `tools/assets/.cache/ktx/bin/toktx.exe`. Las variables `BLENDER` y `ATLAS_PYTHON` admiten rutas alternativas. Las bibliotecas se instalan en la caché del proyecto sin cambiar NumPy de Blender.
+La [release privada](https://github.com/heg15220/overcut-manager-assets/releases/tag/atlas-20261213-grand-prix) contiene siete intervalos por formato. Para volver a modelar desde los recortes procesados extrae todos los paquetes Geo sobre una copia de la etiqueta del código. No hace falta descargar de nuevo las nubes originales. Usa Node con `registerHooks`, las dependencias de `tools/assets` y del frontend, Blender 5.2, KTX-Software y su ejecutable `toktx`. El valor predeterminado de `TOKTX` es `tools/assets/.cache/ktx/bin/toktx.exe`. Las variables `BLENDER` y `ATLAS_PYTHON` admiten rutas alternativas. Las bibliotecas se instalan en la caché del proyecto sin cambiar NumPy de Blender.
 
 ```powershell
 $python = 'C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\bin\python.exe'
@@ -69,4 +85,4 @@ Set-Location overcut/frontend
 node node_modules/react-scripts/scripts/test.js --watchAll=false --maxWorkers=3 --testPathPattern='overcutManager/(components/(atlas|managerRender)|engine/customSeason|three/(atlas|assets))'
 ```
 
-La auditoría DEM usa los rásteres oficiales de la campaña original. El empaquetado utiliza su índice `atlas-elevation/stage-sources.json`, los créditos de cada vuelo y las licencias SPDX, además de los modelos verificados. Los ZIP se escriben en `atlas-stage/release` y se validan con CRC y SHA-256. Para rehacer un único intervalo usa `archive.py 1` hasta `archive.py 6`. Después ejecuta `archive.py --finalize` para detectar paquetes desactualizados. Verifica los hashes de GitHub contra los locales antes de publicar.
+La auditoría DEM usa los rásteres oficiales de la campaña original. El empaquetado utiliza su índice `atlas-elevation/stage-sources.json`, los créditos de cada vuelo y las licencias SPDX, además de los modelos verificados. Los ZIP se escriben en `atlas-stage/atlas-20261213-grand-prix` y se validan con CRC y SHA-256. Para rehacer un único intervalo usa `archive.py 1` hasta `archive.py 7`. Después ejecuta `archive.py --finalize` para detectar paquetes desactualizados. Verifica los hashes de GitHub contra los locales antes de publicar.

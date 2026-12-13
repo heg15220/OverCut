@@ -7,10 +7,12 @@ the bends. The registered revision pins the origin and axis. See PHOTO.md
 for event variants, image interpretation and uncertainty.
 """
 from atlasgeo import np
+from pit.photo_extra import CONTROL as EXTRA
 
 
 # revision, USDA NAIP tiles, independent source, frontageM, plan coordinates
 CONTROL = {
+    **EXTRA,
     # Oswego · alternate Turn 4 entry, Turn 2 exit
     19: (
         "37a29f35ae9364f4",

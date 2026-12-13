@@ -70,6 +70,10 @@ const tracks = {
   139: "road-atlanta",
   141: "barber",
   151: "long-beach",
+  154: "baku",
+  155: "singapore",
+  156: "buddh",
+  157: "lusail",
 };
 
 // Project onto a segment. A signed lap marker can be hundreds of metres
@@ -112,7 +116,7 @@ function select(site) {
     const path = prepare(site, coords);
     if (path) choices.push({ ...path, geometrySource, reference });
   }
-  if (tracks[id] && ![69, 71].includes(id)) {
+  if (tracks[id] && ![69, 71, 73].includes(id)) {
     const features = read(root + "tracks/geojson/" + tracks[id] + ".geojson").features;
     start = features.find((f) => f.properties.kind === "start_finish")?.geometry.coordinates;
     const ways = features
@@ -129,6 +133,10 @@ function select(site) {
       if (id === 20) return w.id === 31321783;
       if (id === 40) return w.tags.name === "Sandown Motor Circuit";
       if (id === 42) return w.id === 1307735228;
+      // TC2000. Both the pit entry and the motorcycle chicane share
+      // vertices with the car circuit. A best-length search took the pits.
+      if (id === 73) return [1577050071, 1577050075, 1577050074, 1577050082, 1577050081,
+        110390474, 110390472, 1577050073, 1577050072, 1577050076].includes(w.id);
       if (id === 69) return !/chicane|pit/i.test(w.tags.name);
       if (id === 71) return /^Indianapolis Motor Speedway/.test(w.tags.name);
       if (id === 76) return /^Charlotte Motor Speedway($|;)/.test(w.tags.name);
@@ -141,10 +149,20 @@ function select(site) {
       if (archived && w.tags?.highway !== "raceway") return false;
       return !/pit[_ ]?(lane|road)|kart/i.test([w.tags?.name, w.tags?.raceway, w.tags?.sport].join(" "));
     });
+    if (id === 73) {
+      const branch = ways.find(w => w.id === 110390472);
+      const full = ways.find(w => w.id === 110390474);
+      const endpoint = p => full.geometry.findIndex(q => p.lon === q.lon && p.lat === q.lat);
+      const first = endpoint(branch.geometry[0]), last = endpoint(branch.geometry.at(-1));
+      if (first < 1 || last <= first) throw Error("Review TC2000 car bypass");
+      full.geometry = [...full.geometry.slice(0, first), ...branch.geometry, ...full.geometry.slice(last+1)];
+    }
     const coords = ways.map((w) => w.geometry.map((p) => [p.lon, p.lat]));
     consider(loop(site, coords), archived ? "OpenStreetMap (2018)" : "OpenStreetMap");
   }
-  if (site.kind === "road" || site.kind === "street") {
+  // Registered Grand Prix centrelines take precedence over a sparser
+  // polyline whose nominal length happens to be closer (Marina Bay).
+  if ((site.kind === "road" || site.kind === "street") && ![154,155,156,157].includes(id)) {
     for (const f of f1) {
       const [[lon, lat]] = f.geometry.coordinates;
       if (Math.abs(lon - site.lon) < 0.03 && Math.abs(lat - site.lat) < 0.03 && id !== 100 && id !== 70) {
@@ -163,7 +181,7 @@ function select(site) {
       return sum + x * b - z * a;
     }, 0) > 0;
   const ccw =
-    ["oval", "trioval"].includes(site.kind) || [7, 13, 20, 26, 29, 40, 72, 75, 81, 95, 105].includes(id);
+    ["oval", "trioval"].includes(site.kind) || [7, 13, 20, 26, 29, 40, 72, 75, 81, 95, 105, 154, 155].includes(id);
   if (clockwise === ccw) path.reverse();
   path.push(path[0]);
   return alignStart(site, { ...best, path }, starts[id] || start);

@@ -7,10 +7,16 @@
 
 import { CORNER_RADIUS, buildCircuit, buildCircuitFromPath, pitPoseAt, poseAt } from "./trackGeometry";
 import { LAYOUT_REFS, layoutFor } from "./layouts";
-import { lineCurvature, pitMarksFor, trackDataFor } from "./trackData";
+import { lineCurvature, pitMarksFor, smoothLine, trackDataFor } from "./trackData";
 import { circuitFor, circuitRefFor, namedLike, splineFor } from "./venue";
 import calibrated from "../data/splines.json";
 import { loadSeasonPack } from "./packs/seasonPacks";
+
+const expectSeparatedCorners = (corners) => {
+  corners.slice(1).forEach((corner, index) => {
+    expect(corner.from).toBeGreaterThan(corners[index].to);
+  });
+};
 
 /**
  * A closed path from pieces, sampled every ~6 m, in decimetres (rounded, as the
@@ -101,10 +107,8 @@ describe("RF-3D-03 · buildCircuitFromPath (calibrated spline)", () => {
     const circuit = buildCircuitFromPath({ id: "rect", km: 5.26, points: rectangle() }, 2012);
     expect(circuit.corners).toHaveLength(4);
     expect(new Set(circuit.corners.map((corner) => corner.sign))).toEqual(new Set([1]));
-    circuit.corners.forEach((corner, index) => {
-      expect(corner.number).toBe(index + 1);
-      if (index) expect(corner.from).toBeGreaterThan(circuit.corners[index - 1].to);
-    });
+    circuit.corners.forEach((corner, index) => expect(corner.number).toBe(index + 1));
+    expectSeparatedCorners(circuit.corners);
     // Four identical corners, taken at the same speed.
     const speeds = circuit.corners.map((corner) => corner.kmh);
     expect(Math.max(...speeds) - Math.min(...speeds)).toBeLessThanOrEqual(2);
@@ -129,10 +133,7 @@ describe("RF-3D-03 · buildCircuitFromPath (calibrated spline)", () => {
     const points = pathFrom([{ straight: 1200 }, { arc: r, turn: Math.PI }, { straight: 1200 }, { arc: r, turn: Math.PI }]);
     const circuit = buildCircuitFromPath({ id: "flicker", km: ownLength(points) / 1000, points }, 2012);
     // However the flicker falls, no two numbered corners may be the same group of samples.
-    const spans = circuit.corners.map((corner) => [corner.from, corner.to]);
-    spans.forEach((span, index) => {
-      if (index) expect(span[0]).toBeGreaterThan(spans[index - 1][1]);
-    });
+    expectSeparatedCorners(circuit.corners);
     expect(circuit.corners.length).toBeLessThanOrEqual(2);
   });
 
@@ -217,12 +218,9 @@ describe("RF-3D-03 · venue picks the calibrated spline", () => {
   });
 
   it("keeps the sketch circuit while splines.json has nothing for the race (RF-3D-02)", () => {
-    const empty = Object.keys(calibrated.splines || {}).length === 0;
-    const circuit = circuitFor({ name: "Australian Grand Prix", layoutId: "melbourne-1" }, 2012);
-    if (empty) {
-      expect(circuit.calibrated).toBeUndefined();
-      expect(circuit.splineId).toBeUndefined();
-    }
+    const circuit = circuitFor({ name: "Australian Grand Prix", layoutId: "melbourne-1" }, 2012, {});
+    expect(circuit.calibrated).toBeUndefined();
+    expect(circuit.splineId).toBeUndefined();
     expect(circuit.ref).toBe("albert_park");
     expect(circuitFor({ name: "Australian Grand Prix" }, 2012, {}).calibrated).toBeUndefined();
   });
@@ -237,7 +235,8 @@ describe("RF-3D-03 · venue picks the calibrated spline", () => {
       expect(circuit.corners.length).toBeGreaterThanOrEqual(3);
       expect(circuit.sectors).toHaveLength(3);
       // A calibrated spline, when present, must be the one of this very layout.
-      if (circuit.splineId) expect(calibrated.splines[circuit.splineId].layoutId).toBe(event.layoutId);
+      if (!circuit.splineId) return;
+      expect(calibrated.splines[circuit.splineId].layoutId).toBe(event.layoutId);
     });
   });
 });
@@ -358,11 +357,11 @@ describe("RF-3D-03 · corner numbering on a calibrated circuit", () => {
     ], { startShift: Math.round(920 / 6) + 10 });
     const circuit = buildCircuitFromPath({ id: "across", km: ownLength(points) / 1000, points }, 2012);
     expect(circuit.corners.map((corner) => corner.number)).toEqual([1, 2, 3, 4]);
-    circuit.corners.forEach((corner, index) => {
+    circuit.corners.forEach((corner) => {
       expect(corner.from).toBeLessThan(corner.apex + 1e-9);
       expect(corner.apex).toBeLessThan(corner.to + 1e-9);
-      if (index) expect(corner.from).toBeGreaterThan(circuit.corners[index - 1].to);
     });
+    expectSeparatedCorners(circuit.corners);
     const across = circuit.corners.filter((corner) => corner.from < 0 || corner.to > 1);
     expect(across).toHaveLength(1);
   });
@@ -402,9 +401,7 @@ describe("RF-3D-03 · corner numbering on a calibrated circuit", () => {
         // Numbered once each, in order, none twice across the line.
         const numbers = circuit.corners.map((corner) => corner.number);
         expect(numbers).toEqual(numbers.map((_, index) => index + 1));
-        circuit.corners.forEach((corner, index) => {
-          if (index) expect(corner.from).toBeGreaterThan(circuit.corners[index - 1].to);
-        });
+        expectSeparatedCorners(circuit.corners);
         expect(circuit.corners[circuit.corners.length - 1].to - 1).toBeLessThan(circuit.corners[0].from + 1e-9);
       });
     });
@@ -415,8 +412,8 @@ describe("RF-3D-03 · corner numbering on a calibrated circuit", () => {
     const count = buildCircuit(sketch, 2012).corners.length;
     const corners = (k) => Array.from({ length: k }, (_, index) => ({ number: index + 1, name: null }));
     const named = namedLike(corners(count), sketch, 2012);
-    Object.entries(sketch.names).forEach(([number, name]) => {
-      if (Number(number) <= count) expect(named[Number(number) - 1].name).toBe(name);
+    Object.entries(sketch.names).filter(([number]) => Number(number) <= count).forEach(([number, name]) => {
+      expect(named[Number(number) - 1].name).toBe(name);
     });
     expect(namedLike(corners(count + 1), sketch, 2012).every((corner) => corner.name === null)).toBe(true);
   });
@@ -475,6 +472,36 @@ describe("RF-3D-03 · track data per point: widths, racing line, curvature, pit 
     });
   });
 
+  it("smooths across the lap seam without cutting through an apex or the road margin", () => {
+    const raw = Float64Array.of(0, 0, 0, 2, 0, 0, 0.1);
+    const dist = raw.map((_, i) => i * 6);
+    const width = raw.map(() => 4);
+    const filtered = smoothLine(raw, dist, 42, width, width, 1, 2);
+    expect(filtered[0]).toBeGreaterThan(0); // Only the last sample contributes here.
+    expect(filtered[3]).toBeLessThan(2);
+    const tight = width.slice();
+    tight[3] = 2.9;
+    expect(smoothLine(raw, dist, 42, width, tight, 1, 9)[3]).toBeCloseTo(1.9, 10);
+    expect(smoothLine(raw, dist, 42, width, width, 1, 0)).toEqual(raw);
+  });
+
+  it("keeps each decoded sample inside its half-decimetre rounding interval and the usable road", () => {
+    withTrack.forEach((entry) => {
+      const [id, spline] = entry;
+      const { line, wl, wr, marginM } = trackDataFor(circuitOf(entry));
+      const outside = line.findIndex((v, i) => Math.abs(v - spline.line[i] / 10) > 0.05 + 1e-9
+        || v < marginM - wl[i] - 1e-9 || v > wr[i] - marginM + 1e-9);
+      expect([id, outside]).toEqual([id, -1]);
+    });
+  });
+
+  it("derives missing curvature from the same filtered line used to place the cars", () => {
+    const [id, spline] = withTrack[0];
+    const circuit = { ...circuitOf(withTrack[0]) };
+    const { line, kappa } = trackDataFor(circuit, { [id]: { ...spline, kappa: undefined } });
+    expect(kappa).toEqual(lineCurvature(circuit.points, line, calibrated.defaults.curvatureSpan));
+  });
+
   it("is the line of the very circuit the engine builds: same points, and its curvature matches", () => {
     withTrack.forEach((entry) => {
       const [id, spline] = entry;
@@ -522,8 +549,10 @@ describe("RF-3D-03 · track data per point: widths, racing line, curvature, pit 
       // The engine reads them wherever it races on the mesh's lane (it may still fall back to the procedural one).
       const circuit = circuitOf(entry);
       const marks = pitMarksFor(circuit);
-      if (circuit.pit.source === "mesh") expect([id, marks.source, marks.limitFrom, marks.limitTo]).toEqual([id, "mesh", pit.limitFrom, pit.limitTo]);
-      else expect([id, marks.source]).toEqual([id, "procedural"]);
+      const expected = circuit.pit.source === "mesh"
+        ? { source: "mesh", limitFrom: pit.limitFrom, limitTo: pit.limitTo }
+        : { source: "procedural" };
+      expect({ id, ...marks }).toMatchObject({ id, ...expected });
     });
   });
 
