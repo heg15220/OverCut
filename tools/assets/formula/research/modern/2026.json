@@ -1,0 +1,726 @@
+{
+  "2026-alpine-a526": {
+    "colors": [
+      "#064CA6",
+      "#FF80BD",
+      "#F7F9FA",
+      "#0D1321"
+    ],
+    "pattern": "spine",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "dark",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "second",
+      "rearEnd": "second",
+      "mirror": "dark",
+      "halo": "second",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "BWT",
+      "cover": "eni",
+      "nose": "BWT",
+      "rear": "BWT",
+      "front": "BWT",
+      "endplate": "eni",
+      "cockpit": "MSC"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "split",
+      "pod": "ramp",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pullrod-front"
+    ],
+    "notes": "El A526 de pista tiene conductos rectangulares altos, hombros redondeados y radiadores que se estrechan hacia el suelo. Franja rosa ancha desde el halo hasta el emblema azul de la nariz. El azul eléctrico vira a azul noche en las superficies inferiores. Boca superior dividida, tirantes delanteros y cámaras en negro. Los perfiles móviles llevan BWT rosa y azul por delante y ALPINE en blanco en la cara posterior del ala trasera.",
+    "sources": [
+      {
+        "url": "https://es.motorsport.com/f1/news/alpine-presenta-coche-a526-colores-2026/10792215/",
+        "image": "https://cdn-2.motorsport.com/images/amp/YXypvdK6/s6/decoracion-de-alpine-para-la-f-2.jpg",
+        "sha256": "e77bdd191067a2b3ed4a282821708f72bec869efa85a49d5a1d2f6f96916a24e",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://fr.motorsport.com/f1/galleries/presentation-alpine-a526-2026-photos/11426/",
+        "image": "https://cdn-8.motorsport.com/images/mgl/2dE7DdDY/s1100/alpine-a526-livery.jpg",
+        "sha256": "156dfa2ea93ca9a1b8f7dc19fb5bc59de861bcedf05215693822a7e432bcbdb3",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cadena3.com/noticia/australia-2026/colapinto-termino-14-en-australia-russell-gano-y-gasly-sumo-puntos-para-alpine_526981",
+        "image": "https://images-tools.cadena3.com/tools/r/31d34d26-b9c5-4758-9714-368d10f992d9.jpg?height=764&width=1200",
+        "sha256": "239a07b5fa2d5251bed4ed46ea67721eb610a1254cfc6c0667da1b5f79cac034",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://fr.motorsport.com/f1/news/pourquoi-aileron-alpine-nerfs-epreuve/10797387/",
+        "image": "https://cdn-3.motorsport.com/images/amp/6zoJE9j0/s6/pierre-gasly-alpine-2.jpg",
+        "sha256": "115a3cd6cd2b6d779eacea2a6571d6867bb7db0aaad0d925e0bdd3121c321755",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://fr.motorsport.com/f1/news/pourquoi-aileron-alpine-nerfs-epreuve/10797387/",
+        "image": "https://cdn.motorsport.com/images/mgl/6lmdxeL0/s1000/pierre-gasly-alpine.jpg",
+        "sha256": "f976c399a4c4076f55ab6cda5edee60566a2639146fa115545159c01149d2777",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/why-alpine-is-nervous-about-its-unique-2026-f1-rear-wing-setup/10797363/",
+        "image": "https://cdn-7.motorsport.com/images/amp/2y7ABLp6/s6/franco-colapinto-alpine.jpg",
+        "sha256": "bc0cd078a1bbbf0b093101cc1829d8c09885bac80a6679b9192a0c8b353caa26",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.0221.com.ar/deportes/la-ilusion-y-optimismo-franco-colapinto-sus-primeras-pruebas-alpine-n122737",
+        "image": "https://media.0221.com.ar/p/1ce9773961736d6d48eb21c8baff5c32/adjuntos/357/imagenes/100/264/0100264826/1400x0/smart/colapinto-tests-barcelona-3.png",
+        "sha256": "b6a0655667f8675dc6d3f4a395fe3e90a28875e775bb868aa1625e3fb93f82e5",
+        "views": [
+          "cockpit",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.as-web.jp/f1/1285606/attachment/bwt-alpine-formula-one-team-bwt-alpine-formula-one-team-2026-press-pack-4",
+        "image": "https://cdn-image.as-web.jp/2026/01/23211032/BWT-Alpine-Formula-One-Team-BWT-Alpine-Formula-One-Team-2026-Press-Pack-1-1.jpg",
+        "sha256": "2e21e34defc33071feefc310c1a603014d28007da8f6f35e02c63632dce63a4f",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/the-fascinating-tech-secrets-of-the-2026-regulations-revealed-by-ferrari-and.3cMuqQXJ7RTqHvGkyV1H8t",
+        "views": [],
+        "note": "Análisis técnico de la suspensión delantera."
+      },
+      {
+        "url": "https://www.alpinef1.com/partners",
+        "views": [],
+        "note": "Grafía de los rótulos secundarios identificados en el A526."
+      }
+    ],
+    "number": "43"
+  },
+  "2026-aston-martin-amr26": {
+    "colors": [
+      "#00786F",
+      "#151B22",
+      "#BADE29",
+      "#090D13"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "dark",
+      "frontWing": "carbon",
+      "rearWing": "#09A5D1",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "aramco",
+      "cover": "Honda",
+      "nose": "Valvoline",
+      "rear": "aramco",
+      "front": "aramco",
+      "endplate": "coinbase",
+      "cockpit": "BOSS"
+    },
+    "shape": {
+      "nose": "wide",
+      "intake": "triangle",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pushrod-rear",
+      "high-wishbone",
+      "cooling-louvres"
+    ],
+    "notes": "AMR26 con hombros de pontón en verde metálico, panel inferior de carbono y delineado lima bajo la nariz. La toma triangular es pequeña. Los brazos superiores traseros parten de posiciones muy altas. La tapa desciende hacia la salida Honda y abre una hilera de branquias detrás del habitáculo en el coche de pruebas. Sobre el borde de los pontones aparece un degradado amarillo de pequeños motivos diagonales. Alerón aramco turquesa delante y Valvoline por detrás.",
+    "sources": [
+      {
+        "url": "https://sports.yahoo.com/articles/aston-martin-reveals-f1-2026-194638116.html",
+        "image": "https://s.yimg.com/ny/api/res/1.2/nPOJVdGTu53QA4p8AhHy.w--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTY0MDtjZj13ZWJw/https%3A/media.zenfs.com/en/motorsport_articles_445/701834f2a0a30e9268a49f135a1a7ca1",
+        "sha256": "92afedd608e065a331bb5b136d4a91fbe848e5c8093240a59e16c797acad316c",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/this-is-every-2026-formula-1-car-weve-seen/10792662/",
+        "image": "https://cdn-6.motorsport.com/images/amp/YN7wMgV6/s6/aston-martin-amr26-7.jpg",
+        "sha256": "9cf0d446a0f1dfe167fa497ff44347a14beace199a32e3e876ddfba72c294b4e",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/f1-fantasy-strategist-preview-what-you-need-to-know-ahead-of-the-australian.2jUBPzbfbMUyXzxxLETJus",
+        "image": "https://media.formula1.com/image/upload/t_16by9Centre/c_lfill%2Cw_3392/q_auto/v1740000001/trackside-images/2026/Formula_1_Testing_in_Bahrain___Day_1/2262312436.webp",
+        "sha256": "46f5de1c3e12b0bcaabcf74661f8193e9690d0c861cb9c6fd11b9f1a29c08db1",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gpblog.com/en/breaking-news/aston-martin-driver-prompts-first-red-flag-of-afternoon-session-in-bahrain",
+        "image": "https://s3-newsifier.ams3.digitaloceanspaces.com/gpblog.com/images/2026-02/20260213-0335-6995b8be60fd7.jpg",
+        "sha256": "f7f5c8bac8e41de3dbcd06e940669f4d2e37b90c55fb05fa37f0305031f73c0d",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/aston-martin-ends-f1-bahrain-pre-season-test-early-after-six-laps-on-final-day/10799228/",
+        "image": "https://cdn-2.motorsport.com/images/amp/YE9wqyDY/s6/lance-stroll-aston-martin-raci-3.jpg",
+        "sha256": "a7446606b3bfcb04dd9e0a6ab893fb8040ef53e676656ed77076b1c69b7010e7",
+        "views": [
+          "rear3q",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.raceteq.com/articles/2026/02/adrian-newey-on-amr26-f1-car",
+        "image": "https://www.raceteq.com/-/jssmedia/raceteq/articles/2026/02/newey-on-amr26/xpb_1394079_hires.jpg?cx=0.5&cy=0.5",
+        "sha256": "75bae664777722798b9d2c45d354cc19e2b459a360ac9ceb0a23808c2ad66be2",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.planetf1.com/features/f1-2026-april-break-red-bull-williams-aston-martin-cadillac",
+        "image": "https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2026%2F03%2F31124817%2Ffernando-alonso-aston-martin-suzuka-2026-planetf1.jpg",
+        "sha256": "0463109a4429c9aa968c72c5175ea3b9988bb68d707fb9f291a0614151b16e56",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-analysis-why-adrian-neweys-first-aston-martin-design-has-caused-a-stir.57Gu2EU7z7Bo6fWUF9qRwc",
+        "views": [],
+        "note": "Implantación de los brazos superiores."
+      },
+      {
+        "url": "https://global.honda/en/F1/machine/2026_AMR26/",
+        "views": [],
+        "note": "Ficha del socio de motores."
+      }
+    ],
+    "number": "18"
+  },
+  "2026-haas-vf-26": {
+    "colors": [
+      "#F7F7F7",
+      "#DE1926",
+      "#191A1E",
+      "#0A0B0F"
+    ],
+    "pattern": "chevron",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "dark",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "HAAS",
+      "cover": "GR",
+      "nose": "HAAS",
+      "rear": "HAAS",
+      "front": "GR",
+      "endplate": "SINGHA",
+      "cockpit": "FIX"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "split",
+      "pod": "ramp",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "cooling-louvres"
+    ],
+    "notes": "Blanco sobre la parte superior de los pontones, gran rótulo negro inclinado en ambos flancos y punta de flecha roja bajo la sigla GR del capó. Rectángulo negro con doble vértice rojo sobre el morro delante del halo blanco. Lamas transversales en los hombros y pieza de carbono a la altura de la cintura del suelo. La cara posterior del ala lleva HAAS rojo sobre blanco, al revés de la delantera.",
+    "number": "87",
+    "sources": [
+      {
+        "url": "https://www.autosport.com/f1/galleries/haas-launch-in-photos/11257/",
+        "image": "https://cdn-8.motorsport.com/images/mgl/Y9lLw8Z2/s8/haas-vf-26.jpg",
+        "sha256": "0557514f1d0d8b5fa627c4651831b313c04f8133a5f0b096b47dd5bcc0a7378a",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://fr.motorsport.com/f1/news/haas-presente-monoplace-2026/10791009/",
+        "image": "https://cdn-7.motorsport.com/images/mgl/2eZgmDaY/s800/haas-vf-26.jpg",
+        "sha256": "7a1639ed46596e7676225a81176ee42720e3b2611db31da4821519eb7aa4b0ef",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.haasf1team.com/news/2026-shakedown-week-running-day-2-recap",
+        "image": "https://cdn.haasf1team.com/s3fs-public/2026-01/gd1_2179_9sloncop_20260128123404.jpg?VersionId=O7u7kd0T9L9tK8sPlD04ZmS6RTJNCvCg",
+        "sha256": "f7a6fdde6ba90d41a5d8061f3c068c31ddfd5c6416bb19409de31679f9f86715",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://it.motorsport.com/f1/news/f1-haas-in-sinergia-con-ferrari-sulla-vf-26-appare-lo-scarico-soffiato/10804583/",
+        "image": "https://cdn-1.motorsport.com/images/amp/YMX35oG2/s6/oliver-bearman-haas-f1-team-2.jpg",
+        "sha256": "083996839f564fe9950e6fb215d7abe0a35472a8690f9db2bb7047927bd0adec",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.as-web.jp/f1/1284279",
+        "image": "https://cdn-image.as-web.jp/2026/02/14144635/XPB_1395107_HiRes-660x440.jpg",
+        "sha256": "1849bd4f97fcd58252244861f971ad802c0d79b1fa56807f555ee95ff3f7c682",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://motorsport.nextgen-auto.com/fr/formule-1/photos/photos-presentation-de-la-haas-f1-vf-26%2C205486.html",
+        "image": "https://motorsport.nextgen-auto.com/IMG/logo/004-4.jpg",
+        "sha256": "8c100742afdfc2059a0c30cb48c4e8ca41300db99e543c5d8715caec7b091e85",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://au.motorsport.com/f1/galleries/haas-launch-in-photos/11256/",
+        "image": "https://cdn-3.motorsport.com/images/mgl/0R7w4eE2/s1100/haas-vf-26.webp",
+        "sha256": "1b799b1bb4417ac3de904ec5133e91434c0b230126d8a81c77b70a29ca632054",
+        "views": [
+          "cockpit",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File%3AHaas_VF-26_of_Oliver_Bearman_%28028A8069%29.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Haas_VF-26_of_Oliver_Bearman_%28028A8069%29.jpg/1280px-Haas_VF-26_of_Oliver_Bearman_%28028A8069%29.jpg",
+        "sha256": "183b66ecf4212306b6b5725228455b3f4b29816043304959937e3df5252a52fe",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.haasf1team.com/news/tgr-haas-f1-team-reveals-vf-26-design-livery",
+        "views": [],
+        "note": "El VF-26 y la nueva decoración de presentación."
+      },
+      {
+        "url": "https://haasf1team.com/news/moneygram-haas-f1-team-announces-ic-official-fx-trading-partner",
+        "views": [],
+        "note": "Letras IC en la punta y el alerón delantero."
+      },
+      {
+        "url": "https://www.haasf1team.com/index.php/partners/infobip",
+        "views": [],
+        "note": "Nombre en el lateral negro del morro."
+      }
+    ]
+  },
+  "2026-mclaren-mcl40": {
+    "colors": [
+      "#FF8400",
+      "#202125",
+      "#15B6CE",
+      "#101115"
+    ],
+    "pattern": "diagonal",
+    "paint": {
+      "nose": "dark",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "second",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "dark",
+      "halo": "dark",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "OKX",
+      "cover": "Gemini",
+      "nose": "Dell",
+      "rear": "OKX",
+      "front": "McLaren",
+      "endplate": "Dropbox",
+      "cockpit": "DP WORLD"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "split",
+      "pod": "ramp",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "rainbow-rims"
+    ],
+    "notes": "El coche de carrera combina papaya con carbono satinado. Banda oblicua papaya en el capó, superficies superiores del pontón casi enteramente oscuras y arco de color alrededor del neumático en la llanta. El extremo del morro tiene una pieza central negra redondeada rodeada por los dos soportes. Retrovisores y halo negros. Se excluye la decoración gris del ensayo previo a la presentación. La cara posterior del ala varía entre McLaren y ETIHAD según el evento. Las imágenes de los test en negro se emplean para el diseño del ala y los anillos de la llanta.",
+    "number": "1",
+    "sources": [
+      {
+        "url": "https://www.the-race.com/formula-1/mclaren-f1-2026-livery-mcl40-revealed/",
+        "image": "https://storage.ghost.io/c/dd/af/ddafbd99-2ccd-468c-b622-4b3cccf80b49/content/images/size/w2000/2026/02/MCL40_LN1_Side_Right-1.jpg",
+        "sha256": "aa00f3b4a67387a7915ab7c892470306943b2424055e7ec5fab699041cec826e",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://es.motorsport.com/f1/galleries/fotos-presentacion-mclaren-mcl40-2026/11727/",
+        "image": "https://cdn-1.motorsport.com/images/mgl/0o5Peb1Y/s1100/mclaren-mcl40-livery.webp",
+        "sha256": "22d418bb5875a2631088dc5391afff2d9721958b2e3746aa5f758f07697c35d7",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://formula1-data.com/article/mclaren-unveils-2026-mcl40-livery",
+        "image": "https://formula1-data.com/assets/img/uploads/2026/02/mclaren-unveils-2026-mcl40-livery-10.jpg",
+        "sha256": "133aee6498da630c95586e09ce1c9c915a9e89c4a2ee1e86007df30f518fc2fb",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://tr.motorsport.com/f1/news/mclaren-avusturya-gpde-macarena-kanadini-neden-kullanmadi/10833814/",
+        "image": "https://cdn-5.motorsport.com/images/amp/YWKwolxY/s1000/lando-norris-mclaren.webp",
+        "sha256": "dcb55477b8c39a8e63bbda0776240f0c5c071569ba1ea1337bc2697e4bba7b32",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.as-web.jp/f1/1292306",
+        "image": "https://cdn-image.as-web.jp/2026/02/20181102/XPB_1397009_1200px.jpg",
+        "sha256": "46d6c019fc248568c8927294155702df44144458bacc65239f4562871b792f5a",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://racingnews365.com/mclaren-2026-f1-livery-unveiled-first-images",
+        "image": "https://cdn.racingnews365.com/production/2026/Launches/McLaren/MCL40_LN1_Overhead.jpg?quality=85&v=1770650870&width=975",
+        "sha256": "b9ca6afee6d30b589b09b26a635cd167688a9ec3bf6832f6fdd3a87404c045cd",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/galleries/mclaren-barcelona-test-livery-in-photos/11464/",
+        "image": "https://cdn-1.motorsport.com/images/mgl/YvKQopv6/s1100/mclaren-mcl40-barcelona-test-l.jpg",
+        "sha256": "66afd6187251555e4dd1b84b1ae25ce2c93976207b297da176fe0acf907c7ad6",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://fr.motorsport.com/f1/galleries/mclaren-mcl40-livree-essais-f1-2026-photos/11466/",
+        "image": "https://cdn-2.motorsport.com/images/mgl/0kZAlDl6/s1100/mclaren-mcl40-barcelona-test-l.webp",
+        "sha256": "21a4aad7b0e411df75b7843298d4a1771d76eca5b6fd5fc24690cdeefd8be253",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/mclaren-is-the-third-fastest-team-in-2026-but-cant-yet-rely-on-one-of-its-strongest-assets/10807527/",
+        "image": "https://cdn-2.motorsport.com/images/amp/6Al7XqkY/s1000/lando-norris-mclaren.webp",
+        "sha256": "b04475b06dc48c08d0b160992af7cfd8e32759050cb005ed52ea7baf33c2dbd0",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.mclaren.com/racing/formula-1/2026/mclaren-racing-reveal-livery-for-the-mclaren-mastercard-formula-1-teams-2026-challenger/",
+        "views": [],
+        "note": "Presentación del MCL40. En la vista superior se lee OKX en el flap, en la toma trasera de pista usada aquí se ve McLaren."
+      }
+    ]
+  },
+  "2026-racing-bulls-vcarb-03": {
+    "colors": [
+      "#F7F9FA",
+      "#0D1D50",
+      "#FFC41B",
+      "#0B1017"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "accent",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "#173789",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "dark",
+      "halo": "dark",
+      "rim": "base"
+    },
+    "labels": {
+      "side": "VISA",
+      "cover": "Red Bull",
+      "nose": "VISA",
+      "rear": "TUDOR",
+      "front": "HUGO",
+      "endplate": "VISA",
+      "cockpit": "Cash App"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "split",
+      "pod": "ramp",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "white-rims"
+    ],
+    "notes": "El VCARB 03 de presentación combina flancos blancos en curva con azul profundo en la cintura y tras el dorsal. Llantas claras con núcleo oscuro. Boca superior anchísima dividida en tres conductos y pintada en amarillo, con silueta roja sobre el capó hasta la aleta azul. En el morro la mancha amarilla se recorta entre dos sectores rojos. Letras HUGO rojas, ala superior blanca con TUDOR y Cash App negro en su cara posterior.",
+    "number": "30",
+    "sources": [
+      {
+        "url": "https://www.redbull.com/pl-pl/visa-cash-app-racing-bulls-2026-f1-prezentacja",
+        "image": "https://img.redbull.com/images/q_auto%2Cf_auto/redbullcom/2026/1/16/bcfx2iuiarnygragfudb/vcarb-2026-bolid-detroit-f1",
+        "sha256": "ffe099858233c4bede9b77ecef0a467e9515a13c9843603bb5b5260ab8783388",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-china-2026.6hVXOFx0F2xachN46KTtrL",
+        "image": "https://media.formula1.com/image/upload/t_16by9Centre/c_lfill%2Cw_3392/q_auto/v1740000000/trackside-images/2026/F1_Grand_Prix_Of_China/2266579492.webp",
+        "sha256": "b6edbc9c9d8051bb1b3f07ac7617e0cc886dea34e674f0d1831c039546688b0f",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.guerinsportivo.it/news/formula1/2026/03/02-8657255/monoposto_f1_2026_aston_martin_cadillac_williams_racing_bulls_e_haas/4",
+        "image": "https://cdn.guerinsportivo.it/images/2026/02/27/192522717-00780f9c-7249-4561-98a9-9e40c5c9d641.jpg",
+        "sha256": "c03a6058939d517c7f71285a3031301d6e879370e013631e440f693deb37ae8a",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/galleries/bahrain-pre-season-testing-day-3-in-photos/11805/",
+        "image": "https://cdn-2.motorsport.com/images/mgl/0rVxwBq0/s1100/liam-lawson-racing-bulls.jpg",
+        "sha256": "43d87bc0d9b120ec3a8d6a21a5f5e13ea739e82959e5d19b6cfc76e45a88e4de",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://it.motorsport.com/f1/news/fotogallery-f1-il-debutto-della-racing-bulls-vcarb03-a-imola/10791412/",
+        "image": "https://cdn-2.motorsport.com/images/amp/YXypvKR6/s6/arvid-lindblad-racing-bulls.jpg",
+        "sha256": "1f7534f3275bea6f1354774231a10ffeebe94ba36721a3168f75b484f3bb00fc",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://fr.motorsport.com/f1/galleries/racing-bulls-livree-2026-photos/11178/",
+        "image": "https://cdn-3.motorsport.com/images/mgl/2Qe8mx32/s1100/racing-bulls-livery.jpg",
+        "sha256": "17742e678d7ea6f11313ac4272f8978ef66ecb8d6e368b988216e1f70f825c07",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://espanol.motorsport.com/f1/galleries/primeras-fotos-coche-real-racing-bull-2026/11307/",
+        "image": "https://cdn-8.motorsport.com/images/mgl/2Gdwpw1Y/s8/liam-lawson-racing-bulls.jpg",
+        "sha256": "7ff1c613bcea5592d1d187e2ac04636b3a9b6b7e6b2ee1dff132c092cf7b85c9",
+        "views": [
+          "detail"
+        ]
+      }
+    ]
+  },
+  "2026-williams-fw48": {
+    "colors": [
+      "#1258B4",
+      "#F5F6F7",
+      "#2EBAEA",
+      "#10131D"
+    ],
+    "pattern": "waves",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "dark",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "base",
+      "mirror": "accent",
+      "halo": "dark",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "KOMATSU",
+      "cover": "ATLASSIAN",
+      "nose": "Gulf",
+      "rear": "ATLASSIAN",
+      "front": "Barclays",
+      "endplate": "KOMATSU",
+      "cockpit": "Stephens"
+    },
+    "shape": {
+      "nose": "wide",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "single"
+    },
+    "special": [
+      "copper-airbox"
+    ],
+    "notes": "La nariz baja y ancha termina con un filete claro. Hombro azul, segmento cian curvo y panel blanco perla con KOMATSU sobre el flanco del pontón. Parte superior del capó azul con símbolo de Atlassian y boca de admisión rematada en cobre y negro a modo de pila Duracell. Retrovisores cian. Ala trasera negra con letras de ATLASSIAN de frente y BARCLAYS sobre azul al mirar desde atrás. La caligrafía de los neumáticos varía entre presentación y pista.",
+    "number": "55",
+    "sources": [
+      {
+        "url": "https://www.motorsport.com/f1/news/progress-but-no-title-battle-williams-on-f1-2026-ambitions/10795184/",
+        "image": "https://cdn-5.motorsport.com/images/amp/6zoJg470/s6/williams-fw48.jpg",
+        "sha256": "458c51edd5b8d22e999dd5e3a5fa595058a9797c784c3e6b971067c44c482b72",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://fr.motorsport.com/f1/news/williams-presente-livree-2026-f1/10794857/",
+        "image": "https://cdn-5.motorsport.com/images/amp/6lmdOKK0/s6/williams-fw48-3.jpg",
+        "sha256": "c6514a0062203db8d86f7a04266faad154e529fe8501a2e18380c974ff0387ae",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/the-challenges-facing-williams-ahead-of-f1-2026/10794776/",
+        "image": "https://cdn-8.motorsport.com/images/amp/2GdwVxlY/s6/williams-fw48-3.jpg",
+        "sha256": "13385cef89b38f8e2ba65a377ca5312d48af59c628a30dd1dc4e88c705f81297",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/f1-williams-admits-to-recharging-batteries-by-burning-fuel/10795251/",
+        "image": "https://cdn-4.motorsport.com/images/amp/6DGqRz9Y/s6/williams-fw48-2.jpg",
+        "sha256": "5f6f9409c9cdd4f6e6e5d1b970c8040f296f14395b42dcc9eebf89146d5c4efc",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.planetf1.com/news/williams-fw48-f1-2026-car-weight",
+        "image": "https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2026%2F02%2F03135443%2Fwilliams-fw48-rear-view-planetf1-1320x742.jpg",
+        "sha256": "f3e1e2d24b772433ac0436cc65b51746423049144bce95e6caf31e437cf8f6d1",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://ca.sports.yahoo.com/news/williams-finally-hits-track-2026-182819252.html",
+        "image": "https://s.yimg.com/ny/api/res/1.2/_Z3sG7jCF1f45CjoHVjv0A--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTY0MDtjZj13ZWJw/https%3A/media.zenfs.com/en/motorsport_articles_445/eb61bf3f531df0feb8743c09cbd2e5bf",
+        "sha256": "cdd7d7ef2a9800535ae4aa2c3fa01e3ec169fda8f9feb12af2761bd2c32199f7",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.planetf1.com/features/williams-fw48-bahrain-debut-aero-innovations-2026",
+        "image": "https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2026%2F02%2F11143257%2FWilliams-FW48-overhead.jpg",
+        "sha256": "4aa08e0aa0a97b0108447baf6bedb29c8122ad19d618c3ded7175e463256a666",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://x.com/AlbertFabrega/status/2021477877917810789",
+        "image": "https://pbs.twimg.com/media/HA27Z_NWUAA5DjF.jpg",
+        "sha256": "18fc8f380f77b2cd05c8c6c54d675d440880164d1b53ab775b569f15928622a7",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://formula1-data.com/article/sainz-hulkenberg-reprimand-ferrari-fine-belgian-gp",
+        "image": "https://formula1-data.com/assets/img/uploads/2026/07/sainz-hulkenberg-reprimand-ferrari-fine-belgian-gp-3.jpg",
+        "sha256": "3f6c8fab347cc2142fbbac8f0c8155c614a1118c5580c5058d462cb11d89579c",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.motorbox.com/auto/sport/f1/news/f1-2026-ecco-livrea-williams-fw48-albon-sainz",
+        "image": "https://www.motorbox.com/image/8/6/1/861135/861135-16x9-lg.jpg",
+        "sha256": "3cb7a4c05a965fc3a788de487a0f27062a61767c593b1950f799143f088f84c6",
+        "views": [
+          "rear3q"
+        ]
+      }
+    ]
+  }
+}

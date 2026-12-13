@@ -1,0 +1,1628 @@
+{
+  "2004-bar-006": {
+    "colors": [
+      "#F9F9F8",
+      "#CD2424",
+      "#B39955",
+      "#131416"
+    ],
+    "pattern": "spine",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "accent",
+      "frontWing": "black",
+      "rearWing": "base",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "rim": "silver",
+      "pylon": true
+    },
+    "labels": {
+      "side": "LUCKY STRIKE",
+      "cover": "HONDA",
+      "nose": "LUCKY STRIKE",
+      "rear": "HONDA",
+      "front": "LUCKY STRIKE",
+      "endplate": "BARf1.com",
+      "cockpit": "HONDA"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "mid-wing",
+      "chimney",
+      "pod-winglets"
+    ],
+    "notes": "BAR 006. Morro blanco alto de caída suave y alerón negro curvado con dos montantes claros. Pontón de hombro plano y caja de aire alta con franja dorada en diagonal por detrás. Una delgada cinta roja llega a la caja desde los laterales del habitáculo. El disco Lucky Strike va sobre la cara del pontón. Plano medio por delante del alerón posterior y tres aletas laterales junto a los escapes.",
+    "wheelbaseM": 3.14,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=1#2004_10_001",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Jenson Button. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=1#2004_10_004",
+        "views": [
+          "side",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Jenson Button. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=1#2004_10_008",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Takuma Sato. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=1#2004_12_005",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Monza, Jenson Button. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=1#2004_12_011",
+        "views": [
+          "top"
+        ],
+        "note": "Monza, Anthony Davidson. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2004-bar-launch-4975324/4975324/",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "951cd95b12dabd2b63a9",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Trasera de presentación con DON’T WALK."
+      },
+      {
+        "url": "https://global.honda/en/F1/machine/2004_BARHonda006/",
+        "views": [
+          "rear3q",
+          "top",
+          "cockpit"
+        ],
+        "samples": [
+          {
+            "id": "a16857a5b5182c96dcff",
+            "views": [
+              "rear3q"
+            ]
+          },
+          {
+            "id": "14082c577834aecee217",
+            "views": [
+              "top"
+            ]
+          },
+          {
+            "id": "5861374421c58fb197d0",
+            "views": [
+              "cockpit"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/BAR_006",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2004/nov03/scarborough.html",
+        "views": [],
+        "note": "Forma de los pontones y alerón intermedio."
+      }
+    ]
+  },
+  "2004-jaguar-r5": {
+    "colors": [
+      "#13613D",
+      "#F7F7F1",
+      "#C8242D",
+      "#152A24"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "second",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "accent",
+      "rearWing": "white",
+      "frontEnd": "white",
+      "rearEnd": "base",
+      "mirror": "accent",
+      "rim": "silver",
+      "sill": "second",
+      "pylon": true
+    },
+    "labels": {
+      "side": "HSBC",
+      "cover": "JAGUAR",
+      "nose": "DuPont",
+      "rear": "HSBC",
+      "front": "Pioneer",
+      "endplate": "HSBC",
+      "cockpit": "AT&T"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "oval",
+      "pod": "ramp",
+      "fin": "cut",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets",
+      "chimney"
+    ],
+    "notes": "El R5 tiene entrada frontal de pontón alta retrasada y cintura trasera muy baja. Carenado del motor con corte vertical en el eje posterior. Mantiene una quilla central. El jaguar blanco atraviesa la tapa del motor verde metálico. Grandes rombos HSBC en rojo y blanco quedan bajo la línea verde, AT&T al lado de la entrada, espejos rojos. Los flaps frontales son blancos y el borde delantero, rojo. Batalla aproximada, 291/61 px en el perfil de Silverstone y 174/37 en un segundo perfil.",
+    "wheelbaseEstimateM": 3.11,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=1#2004_10_035",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Christian Klien. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=1#2004_10_038",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Christian Klien. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=1#2004_10_045",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Björn Wirdheim. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=1#2004_10_047",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Björn Wirdheim. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_051",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=1#2004_12_040",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Monza, Christian Klien. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=1#2004_12_041",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Monza, Mark Webber. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://exclusivecarregistry.com/details/jaguar/r5/90249",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2004-malaysian-gp-sunday-4975503/4975503/",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Bjorn_Wirdheim_-_Jaguar_R5_during_practice_for_the_2004_British_Grand_Prix_(50830712548).jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Bjorn_Wirdheim_-_Jaguar_R5_during_practice_for_the_2004_British_Grand_Prix_(50831466811).jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Wirdheim_Jaguar_R5_2004.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2004/jan21/jaguar-scarborough.html",
+        "views": [],
+        "note": "Diseño del carenado del motor y colocación de radiadores."
+      }
+    ]
+  },
+  "2004-jaguar-r5b": {
+    "colors": [
+      "#13613D",
+      "#F7F7F1",
+      "#C8242D",
+      "#152A24"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "second",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "accent",
+      "rearWing": "white",
+      "frontEnd": "white",
+      "rearEnd": "base",
+      "mirror": "accent",
+      "rim": "silver",
+      "sill": "second",
+      "pylon": true
+    },
+    "labels": {
+      "side": "HSBC",
+      "cover": "JAGUAR",
+      "nose": "DuPont",
+      "rear": "HSBC",
+      "front": "Pioneer",
+      "endplate": "HSBC",
+      "cockpit": "滙豐"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "oval",
+      "pod": "ramp",
+      "fin": "cut",
+      "exhaust": "periscope",
+      "derivedFrom": "2004-jaguar-r5",
+      "wheelbaseOffsetM": 0
+    },
+    "special": [
+      "pod-winglets",
+      "chimney"
+    ],
+    "notes": "R5B-06 de Christian Klien en Shanghái. Monocasco más ligero y rígido con el centro de gravedad más bajo. No se alarga la batalla. Se conservan las superficies externas del R5, con pequeñas modificaciones de los soportes del perfil lateral. La cámara desde arriba de Malasia se usa sólo para completar la distribución de origen. Klien condujo esta unidad en China y Webber en Japón. Batalla aproximada, se conserva la aproximación del R5 al no constar un cambio de batalla. Se conserva el dorsal 15 de Klien, con 滙豐 junto al cockpit y 捷豹 en el deflector.",
+    "wheelbaseEstimateM": 3.11,
+    "sources": [
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christian-klien-jaguar-r5b-formula-one-world-foto-jornal%C3%ADstica/2179564228",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christian-klien-jaguar-r5b-formula-one-world-foto-jornal%C3%ADstica/2176028770",
+        "views": [
+          "top",
+          "cockpit"
+        ],
+        "note": "Detalle desde arriba del puesto de Klien en Shanghái."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christian-klien-jaguar-r5b-formula-one-world-foto-jornal%C3%ADstica/2172372900",
+        "views": [
+          "rear",
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christian-klien-jaguar-r5b-formula-one-world-foto-jornal%C3%ADstica/2172372573",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christian-klien-jaguar-r5b-formula-one-world-foto-jornal%C3%ADstica/2172371122",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christian-klien-jaguar-r5b-cosworth-during-the-foto-jornal%C3%ADstica/2160387999",
+        "views": [
+          "rear3q",
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christian-klien-jaguar-r5b-cosworth-during-the-foto-jornal%C3%ADstica/2160387374",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2004-malaysian-gp-sunday-4975503/4975503/",
+        "views": [
+          "top"
+        ],
+        "note": "Distribución del R5 base en Malasia.",
+        "samples": [
+          {
+            "id": "8f774fee9794948bec8f",
+            "views": [
+              "top"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/jag-introduces-lightweight-chassis-5005039/5005039/",
+        "views": [],
+        "note": "Presentación del chasis aligerado."
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/webber-gets-lightweight-jaguar-5003244/5003244/",
+        "views": [],
+        "note": "Asignación de la unidad 06 a Klien y Webber."
+      }
+    ]
+  },
+  "2004-jordan-ej14": {
+    "colors": [
+      "#F3D517",
+      "#151515",
+      "#E72B27",
+      "#111112"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "Trust",
+      "cover": "child focus",
+      "nose": "BENSON + HEDGES",
+      "rear": "BENSON + HEDGES",
+      "front": "Trust",
+      "endplate": "LIQUI MOLY",
+      "cockpit": "Royal Plastic"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "EJ14 de Spa con el símbolo azul turquesa y verde en la tapa del motor, Trust en los laterales negros y un óvalo rojo Jordan en el monocasco. La proa ancha y poco arqueada termina en dos montantes amarillos muy finos por encima de un alerón negro. De vuelta a quilla simple. Se conservan los pequeños flaps que aparecen a la altura de los hombros y los laterales que nacen sobre el suelo. El mensaje de Child Focus distingue la rotulación de Spa. Batalla aproximada, 370/80 px en el perfil del Jordan.",
+    "wheelbaseEstimateM": 3.04,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_057",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Nick Heidfeld. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_060",
+        "views": [
+          "side",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Nick Heidfeld. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_066",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Giorgio Pantano. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=1#2004_12_047",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Timo Glock. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=1#2004_12_050",
+        "views": [
+          "top",
+          "rear3q"
+        ],
+        "note": "Monza, Nick Heidfeld. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Nick_Heidfeld_-_Jordan_EJ14_during_practice_for_the_2004_British_Grand_Prix_(50830715623).jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/general/news/the-jordan-ej14-4975346/4975346/",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/formula-one-testing-silverstone-england-14th-foto-jornal%C3%ADstica/2229496318",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/giorgio-pantano-jordan-ej14-ford-runs-into-the-foto-jornal%C3%ADstica/2232129708",
+        "views": [
+          "rear"
+        ],
+        "note": "Pantano en la grava de Sepang."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=1#2004_12_049",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Nick Heidfeld. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2004/nov03/scarborough.html",
+        "views": [],
+        "note": "Cambio a quilla sencilla y aletas delanteras en los pontones."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2004/feb11/scarborough.html",
+        "views": [],
+        "note": "Análisis del diseño del EJ14."
+      }
+    ]
+  },
+  "2004-mclaren-mp4-19b": {
+    "colors": [
+      "#B9BCC1",
+      "#151519",
+      "#C72630",
+      "#111113"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "second",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "base",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "West",
+      "cover": "Mobil 1",
+      "nose": "Mercedes-Benz",
+      "rear": "West",
+      "front": "Mobil 1",
+      "endplate": "SCHÜCO",
+      "cockpit": "SIEMENS"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "w-wing",
+      "chimney",
+      "pod-winglets"
+    ],
+    "notes": "MP4-19B a partir de Francia. Morro bajo, muy delgado y puntiagudo que acaba con el pequeño trazo naranja. Monocasco de contorno revisado y capó de motor más alto, con la trasera mucho más apretada alrededor de los escapes. El ribete rojo recorre la división entre el negro y el aluminio. Cápsula West bajo la inscripción de Siemens. La vista superior de Monza se usa para la planta.",
+    "wheelbaseM": 3.1,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_071",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_074",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_077",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Kimi Raikkonen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_083",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_056",
+        "views": [
+          "front"
+        ],
+        "note": "Monza, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_059",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Kimi Raikkonen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Fale_F1_Monza_2004_74.jpg",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_072",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_081",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_062",
+        "views": [
+          "top",
+          "rear3q"
+        ],
+        "note": "Monza, Alexander Wurz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/kimi-raikkonen-of-finland-and-mclaren-mercedes-in-foto-jornal%C3%ADstica/51288599",
+        "views": [
+          "front"
+        ],
+        "note": "Räikkönen en Monza."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/kimi-raikkonen-of-finland-and-mclaren-in-action-foto-jornal%C3%ADstica/51019360",
+        "views": [
+          "front"
+        ],
+        "note": "Estreno del 19B, Magny-Cours."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Raikkonen_2004_China_02_PHC.jpg/Search:Team:McLaren%20Year:2004/p33x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "451f0f6a4661afbef7a3",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Shanghái, Räikkönen. Entrada en la calle de boxes. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/new-mclaren-breaks-cover-5010257/5010257/",
+        "views": [],
+        "note": "Cambios exteriores del 19B."
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/1017/mclaren-mp4-19b",
+        "views": [],
+        "note": "Estreno del chasis en Francia."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/McLaren_MP4-19",
+        "views": [],
+        "note": "Batalla del MP4-19 como referencia."
+      }
+    ]
+  },
+  "2004-minardi-ps04": {
+    "colors": [
+      "#13161A",
+      "#F8F8F8",
+      "#16774F",
+      "#111318"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "second",
+      "cover": "accent",
+      "fin": "accent",
+      "frontWing": "dark",
+      "rearWing": "second",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "CONNECT",
+      "cover": "SUPERFUND",
+      "nose": "Cosworth",
+      "rear": "muermans",
+      "front": "Bridgestone",
+      "endplate": "EROS",
+      "cockpit": "UNIQA"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "mid-wing",
+      "pod-winglets"
+    ],
+    "notes": "PS04B de competición con los dorsales 20 y 21, documentado en Spa y Monza. El PS04 basado en el A23 se limitó a pruebas. Para el curso 2004 se usó la evolución del PS03 con Cosworth CR-3L y los perfiles intermedios en la cubierta de motor. Variante de fin de verano. Base y morro negros con lomo blanco y filete rojo, pontones blancos con CONNECT y tapa verde con SUPERFUND. En Silverstone, Wilux.",
+    "displayChassis": "PS04B",
+    "wheelbaseM": 3.097,
+    "sources": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File%3AGianmaria_Bruni_-_Minardi_PS04B_during_practice_for_the_2004_British_Grand_Prix_%2850831551302%29.jpg",
+        "views": [
+          "side"
+        ],
+        "note": "Variante anterior con Wilux."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=2",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "6343749f33e9a03d55ce",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_090",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Zsolt Baumgartner. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_091",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Zsolt Baumgartner. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_098",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Bas Leinders. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_099",
+        "views": [
+          "top"
+        ],
+        "note": "Spa-Francorchamps, Bas Leinders. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_104",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_063",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Zsolt Baumgartner. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_065",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Monza, Gianmaria Bruni. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_067",
+        "views": [
+          "front3q"
+        ],
+        "note": "Monza, Gianmaria Bruni. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/zsolt-baumgartner-minardi-ps04b-cosworth-locks-up-foto-jornal%C3%ADstica/2232182426",
+        "views": [
+          "rear"
+        ],
+        "note": "Trasera de la evolución de Brasil, con OzJet en el alerón."
+      },
+      {
+        "url": "https://www.grandprix.com/ns/ns12294.html",
+        "views": [],
+        "note": "Distinción entre prototipo y chasis inscrito."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Minardi_PS04",
+        "views": [],
+        "note": "Historial de la denominación PS04."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2004/nov03/scarborough.html",
+        "views": [],
+        "note": "Carrocería derivada del PS03."
+      },
+      {
+        "url": "https://www.ultimatecarpage.com/spec/1971/Minardi-PS04B-Cosworth.html",
+        "views": [],
+        "note": "Dimensiones del PS04B de 2004."
+      }
+    ]
+  },
+  "2004-renault-r24b": {
+    "colors": [
+      "#51A4DF",
+      "#F5D230",
+      "#F4F7F9",
+      "#163254"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "second",
+      "top": "base",
+      "tub": "second",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "dark",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "dark",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "MILD SEVEN",
+      "cover": "RENAULT",
+      "nose": "elf",
+      "rear": "MILD SEVEN",
+      "front": "MILD SEVEN",
+      "endplate": "Telefónica",
+      "cockpit": "HANJIN"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "ramp",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "mid-wing",
+      "chimney",
+      "shark-gills",
+      "pod-winglets"
+    ],
+    "notes": "R24B, versión de Imola en adelante con revisión de motor. Se conserva la batalla y el aspecto general del R24. Los pontones tienen doble curvatura, con branquias inclinadas y escape abierto delante de la aleta. Se incluye el pequeño plano intermedio de la tapa del motor de los coches de Spa. Morro amarillo con filete azul oscuro, círculo blanco MILD SEVEN sobre azul, elf al costado del monocasco. TEAM SPIRIT en las pruebas con restricciones.",
+    "wheelbaseM": 3.1,
+    "lengthM": 4.6,
+    "widthM": 1.8,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_108",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Fernando Alonso. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_111",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Fernando Alonso. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_112",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Fernando Alonso. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_119",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_122",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_075",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Monza, Fernando Alonso. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_081",
+        "views": [
+          "detail"
+        ],
+        "note": "Monza, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://rmsothebys.com/auctions/pa22/lots/r0006-2004-renault-r24/",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "3113f8532c1567c1209d",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Trasera de R24 de la misma familia, como apoyo."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Fale_F1_Monza_2004_107.jpg",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Renault_R24",
+        "views": [],
+        "note": "Referencia de batalla, longitud, anchura del R24 como aproximación."
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/879/renault-r24b",
+        "views": [],
+        "note": "Alcance de la evolución de San Marino."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2004/nov03/scarborough.html",
+        "views": [],
+        "note": "Curvatura de deflectores y superficies laterales."
+      }
+    ]
+  },
+  "2004-sauber-c23": {
+    "colors": [
+      "#193475",
+      "#18A99F",
+      "#F8B928",
+      "#111329"
+    ],
+    "pattern": "waves",
+    "paint": {
+      "nose": "white",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "base",
+      "frontEnd": "second",
+      "rearEnd": "white",
+      "mirror": "accent",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "Red Bull",
+      "nose": "CREDIT SUISSE",
+      "rear": "CREDIT SUISSE",
+      "front": "CREDIT SUISSE",
+      "endplate": "CREDIT SUISSE",
+      "cockpit": "MALAYSIA"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "triangle",
+      "pod": "undercut",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "chimney",
+      "pod-winglets",
+      "shark-gills"
+    ],
+    "notes": "C23 con quilla central y radiadores plegados. El capó azul lleva dos toros rojos bajo la entrada amarilla, los hombros son turquesa y la pincelada verde se ensancha hacia la entrada del pontón. Pastilla amarillo dorado para el sello MTS y pequeños retrovisores naranja. El morro y las palas blancas llevan CREDIT SUISSE azul y rojo. Llantas muy oscuras con borde de metal pulido.",
+    "wheelbaseM": 3.12,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_125",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_128",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_129",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_132",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Felipe Massa. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_135",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_136",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_085",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2004-sauber-launch-4975248/4975248/",
+        "views": [
+          "rear3q",
+          "front",
+          "top"
+        ],
+        "samples": [
+          {
+            "id": "04cef78dfd95c415e7db",
+            "views": [
+              "rear3q"
+            ]
+          },
+          {
+            "id": "af44991ac8e3fca09e56",
+            "views": [
+              "front"
+            ]
+          },
+          {
+            "id": "bc61204e369c9435b115",
+            "views": [
+              "top",
+              "rear3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/giancarlo-fisichella-sauber-c23-petronas-during-the-foto-jornal%C3%ADstica/2232178278",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/felipe-massa-sauber-c23-petronas-during-the-monaco-foto-jornal%C3%ADstica/2232130385",
+        "views": [
+          "top"
+        ],
+        "note": "Massa en Mónaco."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/nick-heidfeld-jordan-ej14-ford-follows-felipe-massa-foto-jornal%C3%ADstica/2232181952",
+        "views": [
+          "rear"
+        ],
+        "note": "Trasera del C23 de Massa, en la hilera de coches en Hockenheim."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Sauber_C23",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://www.f1network.net/main/s200/st42803.htm",
+        "views": [],
+        "note": "Paso de dos quillas a una."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2004/nov03/scarborough.html",
+        "views": [],
+        "note": "Disposición de los radiadores."
+      }
+    ]
+  },
+  "2004-toyota-tf104": {
+    "colors": [
+      "#FAFAF9",
+      "#D62124",
+      "#1257A2",
+      "#141619"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "second",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "base",
+      "frontEnd": "second",
+      "rearEnd": "white",
+      "mirror": "second",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "Panasonic",
+      "cover": "DENSO",
+      "nose": "TOYOTA",
+      "rear": "Panasonic",
+      "front": "TOYOTA",
+      "endplate": "DENSO",
+      "cockpit": "KÄRCHER"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets",
+      "chimney"
+    ],
+    "notes": "TF104 del lanzamiento de Colonia. Se cubre el motor con un capó de mayor altura y el lateral repite DENSO en rojo bajo Esso. El blanco del monocasco termina en una pincelada horizontal roja sobre el hombro del pontón con Panasonic en azul. Alerón delantero con palas blancas y perfil inferior rojo. Se consultan también las fotos de Briscoe y Zonta, catalogadas como TF104 aunque tomadas después de la aparición del B.",
+    "lengthM": 4.627,
+    "wheelbaseM": 3.09,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_140",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Ryan Briscoe. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_088",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "note": "Monza, Ryan Briscoe. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_091",
+        "views": [
+          "front"
+        ],
+        "note": "Monza, Ricardo Zonta. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_094",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Monza, Ricardo Zonta. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File%3ACristiano_da_Matta_-_Toyota_TF104_during_practice_for_the_2004_British_Grand_Prix_%2850831466016%29.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://response.jp/article/img/2004/01/20/57102/35226.html",
+        "views": [
+          "top"
+        ],
+        "note": "Planta de presentación de enero de 2004."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/toyota-tf104-launch-toyota-factory-koln-germany-17-foto-jornal%C3%ADstica/2201610630",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/toyota-tf104-launch-toyota-factory-koln-germany-17-foto-jornal%C3%ADstica/2201610275",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/cristiano-da-matta-toyota-tf104-formula-one-testing-foto-jornal%C3%ADstica/2182497931",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/toyota-tf104-launch-toyota-factory-koln-germany-17-foto-jornal%C3%ADstica/2201610654",
+        "views": [
+          "detail"
+        ],
+        "note": "Perfil exterior del pontón, TF104 de presentación."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/DaMatta_2004_Australia_01_PHC.jpg/Search:Team:Toyota%20Year:2004/p2x20",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "8de3f65faa9d0fdd07c4",
+            "views": [
+              "front"
+            ]
+          }
+        ],
+        "note": "Melbourne, Da Matta. Delantera de la primera especificación. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Zonta_2004_Monaco_01_PHC.jpg/Search:Team:Toyota%20Year:2004/p45x20",
+        "views": [
+          "rear3q",
+          "detail"
+        ],
+        "samples": [
+          {
+            "id": "f4b696580fc55327dd29",
+            "views": [
+              "rear3q",
+              "detail"
+            ]
+          }
+        ],
+        "note": "Mónaco, Zonta. Costado y rueda trasera en la versión inicial. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/olivier-panis-toyota-tf104-leads-cristiano-da-matta-foto-jornal%C3%ADstica/2179573559",
+        "views": [
+          "rear"
+        ],
+        "note": "Imola, Panis y Da Matta. Vista posterior de la especificación inicial."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Toyota_TF104",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://toyotagazooracing.com/archive/ms/en/F1archive/team/tf104/index.html",
+        "views": [],
+        "note": "Presentación del TF104 por Toyota."
+      },
+      {
+        "url": "https://www.fedef1.com/news/f1n_jan04.html",
+        "views": [],
+        "note": "Longitud total y batalla en la ficha Toyota de enero."
+      }
+    ]
+  },
+  "2004-toyota-tf104b": {
+    "colors": [
+      "#FAFAF9",
+      "#D62124",
+      "#1257A2",
+      "#141619"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "second",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "base",
+      "frontEnd": "second",
+      "rearEnd": "white",
+      "mirror": "second",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "Panasonic",
+      "cover": "DENSO",
+      "nose": "TOYOTA",
+      "rear": "Panasonic",
+      "front": "TOYOTA",
+      "endplate": "DENSO",
+      "cockpit": "KÄRCHER"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets",
+      "chimney",
+      "shark-gills"
+    ],
+    "notes": "TF104B de Hockenheim en adelante. Nuevo monocasco aligerado y revisión aerodinámica, con un canal inferior más marcado en los pontones. La toma de aire se estrecha al pie del arco y el hombro desciende hacia la aleta. La parte de atrás se verifica en los coches de Zonta y Panis. Se conserva el tratamiento de pincel blanco y rojo y el fondo blanco de Panasonic del TF104.",
+    "wheelbaseM": 3.09,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_144",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Olivier Panis. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_145",
+        "views": [
+          "top"
+        ],
+        "note": "Spa-Francorchamps, Olivier Panis. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_148",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Ricardo Zonta. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=3#2004_10_150",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Ricardo Zonta. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=4#2004_10_154",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Ricardo Zonta. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=4#2004_10_157",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_099",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Olivier Panis. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=2#2004_12_100",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Monza, Olivier Panis. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.vezess.hu/vezetunk/2019/08/20/2004-toyota-tf104b-formula-1-monoposto-arveres/",
+        "views": [
+          "rear3q",
+          "cockpit"
+        ],
+        "samples": [
+          {
+            "id": "7098b840e11445cf6759",
+            "views": [
+              "rear3q"
+            ]
+          },
+          {
+            "id": "11ebac8a6881f1333c11",
+            "views": [
+              "cockpit"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/ralf-schumacher-toyota-tf104b-formula-one-testing-foto-jornal%C3%ADstica/2179570484",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/ralf-schumacher-toyota-tf104b-formula-one-testing-foto-jornal%C3%ADstica/2179571312",
+        "views": [
+          "rear"
+        ],
+        "note": "Especificación B en el ensayo de Jerez."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Toyota_TF104",
+        "views": [],
+        "note": "Referencia de batalla del TF104 como aproximación."
+      },
+      {
+        "url": "https://toyotagazooracing.com/archive/ms/en/F1archive/season/gp2004/12_germany/04_ger_02.html",
+        "views": [],
+        "note": "Estreno del TF104B en el GP de Alemania."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2004/nov03/scarborough.html",
+        "views": [],
+        "note": "Monocasco revisado."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Pitstop_2004_Germany_02_PHC.jpg/Search:Team:Toyota%20Year:2004/p33x20",
+        "views": [
+          "rear"
+        ],
+        "note": "Alemania, estreno del TF104B, detalle del difusor y del ala posterior. Foto de Paul-Henri Cahier.",
+        "samples": [
+          {
+            "id": "5817393eade0a8798d36",
+            "views": [
+              "rear"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "2004-williams-fw26": {
+    "colors": [
+      "#15295F",
+      "#F9FAF9",
+      "#8CACC9",
+      "#151725"
+    ],
+    "pattern": "spine",
+    "paint": {
+      "nose": "second",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "base",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "hp",
+      "cover": "Allianz",
+      "nose": "hp",
+      "rear": "invent",
+      "front": "FedEx",
+      "endplate": "BR",
+      "cockpit": "Castrol"
+    },
+    "shape": {
+      "nose": "twin",
+      "intake": "triangle",
+      "pod": "rounded",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "walrus",
+      "twin-keel",
+      "chimney",
+      "pod-winglets"
+    ],
+    "notes": "FW26 de morro de morsa. El extremo central termina corto, con dos colmillos blancos largos en posición adelantada y separados para sostener el alerón. Dos quillas alojan los anclajes inferiores. La banda blanca superior se abre sobre las raíces, con círculo BMW y sello hp. Toma blanca con Bud en la base y gran cuña blanca en los escapes. Se utilizan las tomas de Valencia, Canadá y Estados Unidos, anteriores al cambio de morro. Batalla aproximada desde la presentación, 354 px entre centros para un diámetro exterior de unos 76 px.",
+    "wheelbaseEstimateM": 3.06,
+    "sources": [
+      {
+        "url": "https://www.autosport.com/general/news/2004-june-testing-events-4976246/4976246/",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.goodwood.com/grr/f1/the-nine-ugliest-f1-cars-ever-made/",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Montoya_2004_Canada.jpg",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:J_p_montoya_usgp_2004.jpg",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/10-unforgettable-f1-moments-from-the-month-of-january-from-driver-shootouts.56A0odxmF4iMZxjl5yyEw8",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/the-team-behind-the-new-bmw-f1-car-patrick-head-juan-foto-jornal%C3%ADstica/2844795",
+        "views": [
+          "side"
+        ],
+        "note": "Referencia de proporciones en el lanzamiento de Valencia."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/motorsport-formel-1-bmw-williams-praesentation-2004-foto-jornal%C3%ADstica/52504680",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/colombian-juan-pablo-montoya-is-pushed-into-the-pits-foto-jornal%C3%ADstica/2844935",
+        "views": [
+          "top",
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/juan-pablo-montoya-of-columbia-prepares-to-drive-the-foto-jornal%C3%ADstica/2844912",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/the-bmw-williams-fw26-sits-on-stage-during-the-its-foto-jornal%C3%ADstica/2844647",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/motorsport-formel-1-bmw-williams-praesentation-2004-foto-jornal%C3%ADstica/52504711",
+        "views": [
+          "detail"
+        ],
+        "note": "Endplate en detalle."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/motorsport-formel-1-bmw-williams-praesentation-2004-foto-jornal%C3%ADstica/52504701",
+        "views": [
+          "front"
+        ],
+        "note": "La luz central entre los dos colmillos."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/motorsport-formel-1-bmw-williams-praesentation-2004-foto-jornal%C3%ADstica/52504682",
+        "views": [
+          "detail"
+        ],
+        "note": "Forma lateral del conjunto corto."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Pizzonia_2004_Hungary_02_PHC.jpg/Search:Team:Williams%20Year:2004/p34x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "cec6ebdb280860a2773d",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Hungría, Pizzonia. Vista del ala posterior tras la modificación del frontal. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/new-williams-nose-stands-out-5019006/5019006/",
+        "views": [],
+        "note": "Construcción del morro."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2004/nov03/scarborough.html",
+        "views": [],
+        "note": "Anclajes y comportamiento del conjunto de dos colmillos."
+      }
+    ]
+  }
+}

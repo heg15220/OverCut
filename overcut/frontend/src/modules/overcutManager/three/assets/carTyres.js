@@ -22,7 +22,7 @@ export const carTyresIdOf = (asset) => (asset && Number.isFinite(asset.season) &
 /** The car's split row, or null (fallback, pending or no row). */
 export const carTyresOf = (asset, data = tyresData) => {
   const id = carTyresIdOf(asset);
-  const row = id ? data?.cars?.[id] : null;
+  const row = asset?.formulaId ? asset.tyres : id ? data?.cars?.[id] : null;
   return row && row.status === "split" && row.wheels ? row : null;
 };
 

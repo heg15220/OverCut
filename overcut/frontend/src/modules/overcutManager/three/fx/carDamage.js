@@ -118,11 +118,13 @@ export const applyDamage = (nodes, look) => {
       const delta = shape.drop - (w.applied || 0);
       if (delta) {
         node.position.y -= delta;
+        if (w.carrier) w.carrier.position.y -= delta;
         w.applied = shape.drop;
       }
       if (nodes.frame === "glb") {
         node.rotation.order = "YZX";
         node.rotation.z = -w.side * shape.camber;
+        if (w.carrier) w.carrier.rotation.z = node.rotation.z;
       } else {
         node.rotation.x = w.side * shape.camber;
         node.scale.set(shape.squash, shape.squash, 1);

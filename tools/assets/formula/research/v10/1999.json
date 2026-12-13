@@ -1,0 +1,1476 @@
+{
+  "1999-bar-01": {
+    "colors": [
+      "#F9F8F5",
+      "#D32C2A",
+      "#282525",
+      "#191822"
+    ],
+    "pattern": "waves",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "#142C6B",
+      "frontEnd": "second",
+      "rearEnd": "#B51B27",
+      "mirror": "white",
+      "rim": "second",
+      "pylon": true
+    },
+    "labels": {
+      "side": "LUCKY STRIKE",
+      "cover": "TELEGLOBE",
+      "nose": "LUCKIES",
+      "rear": "555",
+      "front": "LUCKY STRIKE",
+      "endplate": "",
+      "cockpit": "TELEGLOBE"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "zipper",
+      "pod-winglets"
+    ],
+    "notes": "Dos mitades vistas desde el asiento. A la izquierda, blanco, discos rojos de Lucky Strike, trazo negro, llanta roja y espejo blanco. A la derecha, azul metálico, texto amarillo 555, llanta y espejo azules. Cremallera central en el lomo de la tapa y sobre el morro. Dos filas de 555 en azul y amarillo por delante y LUCKIES sobre plata por detrás, según la imagen de Interlagos. La versión de Canadá conserva la publicidad que en Imola aparece sustituida.",
+    "wheelbaseM": 3.02,
+    "lengthM": 4.47,
+    "right": {
+      "colors": [
+        "#173685",
+        "#F7BF29",
+        "#EBE9E0",
+        "#17235C"
+      ],
+      "pattern": "sweep",
+      "paint": {
+        "nose": "base",
+        "top": "base",
+        "tub": "base",
+        "pod": "base",
+        "cover": "base",
+        "fin": "base",
+        "frontWing": "base",
+        "rearWing": "base",
+        "frontEnd": "base",
+        "rearEnd": "base",
+        "mirror": "base",
+        "rim": "base"
+      },
+      "labels": {
+        "side": "555",
+        "cover": "TELEGLOBE",
+        "nose": "555",
+        "rear": "555",
+        "front": "555",
+        "endplate": "555",
+        "cockpit": "TELEGLOBE"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_005",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Jacques Villeneuve. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_006",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Jacques Villeneuve. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_008",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Ricardo Zonta. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_009",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Ricardo Zonta. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_010",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Ricardo Zonta. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://fr.motorsport.com/f1/news/retro-1999-flop-ecurie-bar/4324802/",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jacques_Villeneuve_1999_Canada.jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.goodwood.com/grr/f1/the-14-weirdest-motorsport-liveries-of-all-time/",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.fedef1.com/teams/bar99.html",
+        "views": [
+          "top",
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Villeneuve_1999_Australia_04_PHC.jpg/Search:Team:BAR%20Year:1999/p1x20",
+        "views": [
+          "front3q"
+        ],
+        "samples": [
+          {
+            "id": "1651dba025ab5923bc77",
+            "views": [
+              "front3q"
+            ]
+          }
+        ],
+        "note": "Albert Park, Villeneuve. Detalle de la separación entre las dos decoraciones. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jacques-villeneuve-drives-the-british-american-foto-jornal%C3%ADstica/1039612252",
+        "views": [
+          "top"
+        ],
+        "note": "Imola, entrenamientos. Villeneuve desde arriba permite situar el cambio de color en la toma y el morro."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jacques-villeneuve-bar-supertec-01-grand-prix-of-foto-jornal%C3%ADstica/868966602",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Hockenheim, salida de curva, cuarto trasero derecho de Villeneuve."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jacques-villeneuve-bar-01-supertec-during-the-foto-jornal%C3%ADstica/2231884830",
+        "views": [
+          "detail"
+        ],
+        "note": "Suzuka, detalle de la hoja de desvío de aire izquierda y trazos rojos."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jacques-villeneuve-bar-01-supertec-during-the-monaco-foto-jornal%C3%ADstica/2231889620",
+        "views": [
+          "top"
+        ],
+        "note": "Mónaco, lado blanco y dibujo de los trazos sobre el pontón de Villeneuve."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/canadas-jacques-villeneuve-holds-the-wheel-of-his-foto-jornal%C3%ADstica/951079452",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Interlagos, entrenamientos. El panel vertical posterior es rojo a la izquierda. La cara posterior del plano lleva LUCKIES sobre plateado."
+      },
+      {
+        "url": "https://www.boris-lux.de/04_types/11_f1/f1_99/f199.php",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://www.atlasf1.com/news/1998/1031.htm",
+        "views": [],
+        "note": "Acuerdo con Teleglobe y Excel. El rótulo de Excel va en la punta del morro."
+      }
+    ],
+    "missingViews": [
+      "rear"
+    ],
+    "search": "1999 BAR 01 F1 rear Grand Prix car photos"
+  },
+  "1999-benetton-b199": {
+    "colors": [
+      "#53A0CE",
+      "#F9F9F5",
+      "#287047",
+      "#1A2F58"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "dark",
+      "frontWing": "white",
+      "rearWing": "base",
+      "frontEnd": "dark",
+      "rearEnd": "white",
+      "mirror": "#D31F25",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "PLAYLIFE",
+      "cover": "MILD SEVEN",
+      "nose": "BENETTON",
+      "rear": "MILD SEVEN",
+      "front": "MILD SEVEN",
+      "endplate": "D2",
+      "cockpit": "AGIP"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "round",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Azul celeste con borde azul marino sobre óvalo blanco de PLAYLIFE y placa verde del deflector. El dorsal y KOREAN AIR ocupan una cuña lateral blanca, espejos rojo vivo. Cubierta larga de entrada redonda. Canadá para la rotulación habitual, en Imola se empleó BENETTON en vez de MILD SEVEN.",
+    "wheelbaseM": 3.15,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_011",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_012",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_014",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Alexander Wurz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://exclusivecarregistry.com/model/benetton/b199",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "samples": [
+          {
+            "id": "db2f7caaeffbbb899dda",
+            "views": [
+              "top",
+              "front3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Giancarlo_Fisichella_1999_Canada.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/driver/alexander-wurz/497/",
+        "views": [
+          "top"
+        ],
+        "note": "Vista de Wurz a la salida de una curva."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/giancarlo-fisichella-benetton-playlife-b199-grand-foto-jornal%C3%ADstica/936117268",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/giancarlo-fisichella-benetton-b199-playlife-during-foto-jornal%C3%ADstica/2231891410",
+        "views": [
+          "top",
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/alexander-wurz-benetton-b199-playlife-during-the-foto-jornal%C3%ADstica/2231888413",
+        "views": [
+          "rear"
+        ],
+        "note": "Austria, Wurz. Vista posterior en pista."
+      },
+      {
+        "url": "https://fastestlaps.com/models/benetton-formula-b199",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ],
+    "missingViews": [
+      "rear3q"
+    ],
+    "search": "1999 Benetton B199 F1 rear three quarter Grand Prix car photos"
+  },
+  "1999-ferrari-f399": {
+    "colors": [
+      "#E0291D",
+      "#F7F4ED",
+      "#FFD528",
+      "#161617"
+    ],
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "black",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "silver",
+      "pylon": true
+    },
+    "labels": {
+      "side": "Shell",
+      "cover": "Marlboro",
+      "nose": "Shell",
+      "rear": "Marlboro",
+      "front": "FedEx",
+      "endplate": "Shell",
+      "cockpit": "Marlboro"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "triangle",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "La versión de Monza lleva la cuña blanca Marlboro en la tapa del motor. Pilones rectos, perfil delantero negro y placas TIM rojas. Bocas rectangulares con labio alto, salidas de escape sobre la tapa y perfil corto de carga delante de cada rueda trasera. El monoplaza de exposición sirve de referencia de forma posterior.",
+    "wheelbaseM": 3,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_015",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Eddie Irvine. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_016",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Eddie Irvine. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_018",
+        "views": [
+          "top"
+        ],
+        "note": "Spa-Francorchamps, Mika Salo. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_019",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Mika Salo. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Formula_One_sponsorship_liveries",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://us.f1authentics.com/products/official-ferrari-f399-1999-span-formula-1-show-car-span",
+        "views": [
+          "rear",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://uk.pinterest.com/pin/ferrari-f399-v10-de-1999-michael-schumacher-eddi-irvine-mika-salo--602215781444564949/",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.ferrari.com/en-EN/formula1/f399",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Mika_Salo_1999_Monza.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Ferrari_F399",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1999-jordan-199": {
+    "colors": [
+      "#FFD11A",
+      "#151618",
+      "#EE3B23",
+      "#131313"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "BENSON & HEDGES",
+      "cover": "zepter",
+      "nose": "B&H",
+      "rear": "BENSON & HEDGES",
+      "front": "BENSON",
+      "endplate": "PEARL",
+      "cockpit": "MasterCard"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "square",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "hornet",
+      "pod-winglets"
+    ],
+    "notes": "Segundo año de la avispa. Ojos rojos de borde negro con alas blancas, rayas negras diagonales en los laterales del morro y patrocinio PEARL en las placas. Toma de bordes casi rectos con zepter. Mayor sección amarilla sobre el pontón y franja negra quebrada que termina antes de la rueda trasera. Rótulos normales de Montreal, en Imola aparece BUZZIN HORNETS.",
+    "wheelbaseM": 3.05,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_020",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Heinz-Harald Frentzen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_021",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Heinz-Harald Frentzen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_023",
+        "views": [
+          "side",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Damon Hill. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://rmsothebys.com/auctions/mc18/lots/r0068-1999-jordan-199-formula-1/",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "da2a74602f264e84a9d5",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Heinz-Harald_Frentzen_1999_Canada.jpg",
+        "views": [
+          "top",
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Damon_Hill_1999_Canada.jpg",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.salracing.com/story/2019/9/1999-jordan-199-formula-1-car",
+        "views": [
+          "cockpit"
+        ],
+        "samples": [
+          {
+            "id": "c367d041d90bdb529522",
+            "views": [
+              "cockpit"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.motorsportmagazine.com/archive/article/november-2004/83/yellow-fever/",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.redbull.com/es-es/motor-f1-1999-jordan-titulo",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Frentzen_1999_Austria_02_PHC.jpg/Search:Team:Jordan%20Year:1999/p3x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "7436753846a9bc026cab",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Austria, Frentzen. Silueta del perfil del alerón. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Frentzen_1999_Germany_03_PHC.jpg/Search:Team:Jordan%20Year:1999/p11x20",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "8cde956f51397c8f7ee9",
+            "views": [
+              "front"
+            ]
+          }
+        ],
+        "note": "Alemania, Frentzen. Detalle de la punta en recta. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Frentzen_1999_Monaco_01_PHC.jpg/Search:Team:Jordan%20Year:1999/p17x20",
+        "views": [
+          "rear",
+          "top"
+        ],
+        "samples": [
+          {
+            "id": "4b4e7bfd4ce5b82c36f6",
+            "views": [
+              "rear",
+              "top"
+            ]
+          }
+        ],
+        "note": "Mónaco, Frentzen. Zaga desde arriba. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Jordan_199",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1999-mclaren-mp4-14": {
+    "colors": [
+      "#BCC0C4",
+      "#18191C",
+      "#E32A24",
+      "#111317"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "second",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "black",
+      "rearWing": "base",
+      "frontEnd": "black",
+      "rearEnd": "black",
+      "mirror": "dark",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "West",
+      "cover": "Mobil 1",
+      "nose": "Mobil 1",
+      "rear": "West",
+      "front": "Mobil",
+      "endplate": "LOCTITE",
+      "cockpit": "Mercedes-Benz"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Lomo plateado, degradado claro elíptico en el pontón negro, filete rojo inferior y pico rojo en la nariz. El plano trasero lleva West en negro sobre plata, con placas negras. La versión de Imola sustituye la palabra West por el nombre del piloto. Flancos estrechados hacia atrás y pequeñas aletas encima del fondo.",
+    "wheelbaseM": 3.07,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_024",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_026",
+        "views": [
+          "top"
+        ],
+        "note": "Spa-Francorchamps, Mika Hakkinen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/formula-one-mclaren-cars-photos-gallery/4330910/",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.pinterest.com/pin/569635052841955126/",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://us.f1authentics.com/products/official-1999-mclaren-mp4-14-show-car",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.joemacari.com/stock/1999-mclaren-f1-mp4-14-show-car/10002538",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "c22816b15cf4550e44aa",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Trasera de la unidad de exhibición."
+      },
+      {
+        "url": "https://exclusivecarregistry.com/details/mclaren/mp414/86891",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/mika-hakkinen-from-finland-looks-on-from-the-cockpit-foto-jornal%C3%ADstica/2303661213",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Perfil interior de la cabina de Häkkinen."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/mika-h%C3%A4kkinen-mclaren-mercedes-mp4-14-grand-prix-of-foto-jornal%C3%ADstica/864176684",
+        "views": [
+          "detail"
+        ],
+        "note": "Vista oblicua superior en la parrilla de Australia."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/McLaren_MP4/14",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1999-minardi-m01": {
+    "colors": [
+      "#AFB4BC",
+      "#213E7F",
+      "#F1D336",
+      "#101220"
+    ],
+    "pattern": "belt",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "second",
+      "frontWing": "black",
+      "rearWing": "black",
+      "frontEnd": "second",
+      "rearEnd": "black",
+      "mirror": "second",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "FONDMETAL",
+      "cover": "Telefónica",
+      "nose": "Telefónica",
+      "rear": "FONDMETAL",
+      "front": "Bridgestone",
+      "endplate": "Telefónica",
+      "cockpit": "FREZA"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "round",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Fuselaje largo plata con capó azul oscuro hasta el reposacabezas y placas delanteras azules. Letras amarillas de Telefónica y rectángulo blanco con dos franjas en FONDMETAL. El apoyo de la suspensión delantera lleva un vivo naranja. Pequeño labio superior en la salida de los pontones.",
+    "wheelbaseM": 2.95,
+    "lengthM": 4.42,
+    "widthM": 1.8,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_028",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Luca Badoer. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_029",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Luca Badoer. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_031",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Marc Gene. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/we-rank-every-minardi-f1-driver/",
+        "views": [
+          "side",
+          "top",
+          "front3q"
+        ],
+        "samples": [
+          {
+            "id": "585a0ab4609b35960318",
+            "views": [
+              "side"
+            ]
+          },
+          {
+            "id": "39238bfc8d95ba0e2cee",
+            "views": [
+              "top",
+              "front3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://tn.com.ar/autos/novedades/2021/08/24/se-vende-uno-de-los-formula-1-que-participo-del-ultimo-gran-premio-de-argentina/",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "f156ffac046b5fc35e29",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Minardi_M01.jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/overhead-view-of-the-disassembled-fondmetal-minardi-foto-jornal%C3%ADstica/2226788177",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/overhead-view-of-the-disassembled-fondmetal-minardi-foto-jornal%C3%ADstica/2226788032",
+        "views": [
+          "top",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/marc-gen%C3%A9-minardi-m01-ford-during-the-monaco-gp-at-foto-jornal%C3%ADstica/2231890081",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/luca-badoer-minardi-m01-ford-during-the-monaco-gp-at-foto-jornal%C3%ADstica/2231890072",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/marc-gen%C3%A9-minardi-m01-ford-during-the-european-gp-at-foto-jornal%C3%ADstica/2231885345",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Gene_1999_Malaysia_01_PHC.jpg/Search:Team:Minardi%20Year:1999/p2x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "c0a3a14040ba5f9b9115",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Malasia, Gené. Plano posterior en frenada. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.boris-lux.de/04_types/11_f1/f1_99/f199.php",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1999-prost-ap02": {
+    "colors": [
+      "#12267A",
+      "#182552",
+      "#E52926",
+      "#101841"
+    ],
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "base",
+      "rearEnd": "dark",
+      "mirror": "accent",
+      "rim": "silver",
+      "pylon": true
+    },
+    "labels": {
+      "side": "PlayStation",
+      "cover": "GAULOISES",
+      "nose": "AGFA",
+      "rear": "GAULOISES",
+      "front": "GAULOISES",
+      "endplate": "Sodexho",
+      "cockpit": "BIC"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "round",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Evolución más curvada del AP01. Aleta pequeña por delante de la rueda trasera, tapas ovales de escapes altas y difusor con secciones divididas. Azul metalizado, espejos rojos, PlayStation al costado, blanco ALCATEL sobre azul del deflector. Las vistas de subasta aportan la geometría, los textos se toman de Canadá. Batalla aproximada, 446/93 px en el perfil del AP02 en pista.",
+    "wheelbaseEstimateM": 3.14,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_033",
+        "views": [
+          "top"
+        ],
+        "note": "Spa-Francorchamps, Olivier Panis. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_034",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_035",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://rmsothebys.com/auctions/mc24/lots/r0099-1999-prost-ap02/",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "520c3882e04f58f4d582",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://rmsothebys.com/auctions/jg21/lots/r0070-1999-prost-ap02-formula-1/",
+        "views": [
+          "rear",
+          "top",
+          "detail",
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "36dba289c7551f1fb8e7",
+            "views": [
+              "rear"
+            ]
+          },
+          {
+            "id": "c4d8dafea461815af515",
+            "views": [
+              "top",
+              "detail"
+            ]
+          },
+          {
+            "id": "14e2141493a9268a85b6",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jarno_Trulli_1999_Canada.jpg",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Prost_Grand_Prix_02.jpg",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jarno-trulli-prost-ap02-peugeot-lights-up-his-rear-foto-jornal%C3%ADstica/2231888781",
+        "views": [
+          "rear"
+        ],
+        "note": "Trasera de Trulli en Canadá."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/olivier-panis-prost-ap02-peugeot-during-the-german-foto-jornal%C3%ADstica/2231888059",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Perfil de la cabina del AP02 en Hockenheim."
+      },
+      {
+        "url": "https://www.prost-scriptum.com/ecurie/1999/voiture.htm",
+        "views": [],
+        "note": "Información de presentación. No fija las dimensiones del chasis."
+      }
+    ]
+  },
+  "1999-sauber-c18": {
+    "colors": [
+      "#234592",
+      "#1FAEA6",
+      "#FFD338",
+      "#161B31"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "dark",
+      "frontEnd": "second",
+      "rearEnd": "second",
+      "mirror": "#C32136",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "Red Bull",
+      "nose": "CATIA",
+      "rear": "parmalat",
+      "front": "Red Bull",
+      "endplate": "BRASTEMP",
+      "cockpit": "MALAYSIA"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Azul con lomo y crestas de pontón metalizados, franja turquesa en pico sobre el suelo. La toma de aire incluye el círculo amarillo de Red Bull y el borde de la cabina es rojo. El ala posterior de Parmalat contrasta con la anterior de Red Bull. Llantas oscuras con múltiples radios.",
+    "wheelbaseM": 2.98,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_036",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Jean Alesi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_037",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Jean Alesi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_038",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Jean Alesi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://auta5p.eu/lang/en/katalog/auto.php?idf=Sauber-C18-Pertonas-F1-25593",
+        "views": [
+          "top",
+          "rear3q",
+          "cockpit"
+        ],
+        "samples": [
+          {
+            "id": "0611edcf69cfb1debdad",
+            "views": [
+              "top"
+            ]
+          },
+          {
+            "id": "44f654266d9f79c011f5",
+            "views": [
+              "rear3q"
+            ]
+          },
+          {
+            "id": "e1bdc1e27d4310d11479",
+            "views": [
+              "cockpit"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jean_Alesi_1999_Canada.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Sauber_C18-1999.jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Alesi_1999_Imola_01_PHC.jpg/Search:Team:Sauber%20Year:1999/p1x20",
+        "views": [
+          "front3q"
+        ],
+        "samples": [
+          {
+            "id": "97bbee8dfc930f4724bf",
+            "views": [
+              "front3q"
+            ]
+          }
+        ],
+        "note": "Imola, Alesi. Placa delantera y morro. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Diniz_1999_Imola_01_PHC.jpg/Search:Team:Sauber%20Year:1999/p6x20",
+        "views": [
+          "top"
+        ],
+        "samples": [
+          {
+            "id": "59dac7c3a7c3a392b317",
+            "views": [
+              "top"
+            ]
+          }
+        ],
+        "note": "Imola, Diniz. Planta con el morro hacia la derecha. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jean-alesi-from-france-drives-the-red-bull-sauber-foto-jornal%C3%ADstica/1513392311",
+        "views": [
+          "top"
+        ],
+        "note": "Vista superior en las pruebas de Imola. Anchura real de la transición de color en el lomo de los pontones."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Sauber_C18",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ],
+    "missingViews": [
+      "rear"
+    ],
+    "search": "1999 Sauber C18 F1 rear Grand Prix car photos"
+  },
+  "1999-stewart-sf3": {
+    "colors": [
+      "#F9F9F5",
+      "#1B385D",
+      "#BF2632",
+      "#202129"
+    ],
+    "pattern": "pinstripe",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "HSBC",
+      "cover": "Ford",
+      "nose": "LEAR",
+      "rear": "HSBC",
+      "front": "HSBC",
+      "endplate": "Visteon",
+      "cockpit": "MCI WORLDCOM"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "square",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "El morro es más delgado que el del SF02. Entrada rectangular de bordes redondeados, pontón recortado y tapa corta con Ford y Bridgestone. Líneas de tartán estrechas sin invadir el panel de HSBC. MCI WORLDCOM en el deflector, LEAR en el morro y dos espejos blancos.",
+    "wheelbaseM": 3.095,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_041",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Rubens Barrichello. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_042",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Rubens Barrichello. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_043",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Johnny Herbert. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.historyracingpedia.com/drivers/rubens-barrichello.html",
+        "views": [
+          "top",
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://exclusivecarregistry.com/details/stewart/sf3/86999",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Johnny_Herbert_1999_Canada.jpg",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Stewart_SF3.jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/oral-history-the-inside-story-of-stewart-gps-fairytale-99-victory.2lCDkxrUBfEdyFprakzrJy",
+        "views": [
+          "front",
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "8c120aff72525e06db31",
+            "views": [
+              "front"
+            ]
+          },
+          {
+            "id": "d307b62eb60889c5ba8c",
+            "views": [
+              "rear"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Herbert_1999_Japan_01_PHC.jpg/Search:Team:Stewart%20Year:1999/p20x20",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "53e09f4b0af01045ebe3",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ],
+        "note": "Suzuka, Herbert. Cola y alerón posterior. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.boris-lux.de/04_types/11_f1/f1_99/f199.php",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1999-williams-fw21": {
+    "colors": [
+      "#BF222A",
+      "#FAF9F8",
+      "#DE9D2A",
+      "#202E70"
+    ],
+    "pattern": "spine",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "dark",
+      "frontWing": "white",
+      "rearWing": "base",
+      "frontEnd": "white",
+      "rearEnd": "white",
+      "mirror": "base",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "Winfield",
+      "cover": "VELTINS",
+      "nose": "Castrol",
+      "rear": "Winfield",
+      "front": "Winfield",
+      "endplate": "Castrol",
+      "cockpit": "Castrol"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Nariz de lomo blanco con centro rojo, primera banda dorada, segundo filete rojo y curva azul oscuro hacia la caja. Toma de aire amarilla y naranja sobre cubierta de motor blanca. Winfield en el costado rojo y borde de llanta rojo. En las imágenes de Imola WilliamsF1 sustituye al patrocinador, la vista de Monza fija el dibujo habitual.",
+    "wheelbaseM": 3.05,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_045",
+        "views": [
+          "top"
+        ],
+        "note": "Spa-Francorchamps, Ralf Schumacher. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_048",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Alex Zanardi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1999_02&page=1#1999_02_049",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Alex Zanardi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.reddit.com/r/formula1/comments/a9nnh5/ralf_schumacher_williams_fw21/",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.rnrclassics.be/nl/wagens/27259-1999-williams-supertec-renault-fw21-formula-1",
+        "views": [
+          "rear",
+          "detail",
+          "cockpit"
+        ],
+        "samples": [
+          {
+            "id": "289de96e195214dc4265",
+            "views": [
+              "rear"
+            ]
+          },
+          {
+            "id": "d56edc73b77c9874366b",
+            "views": [
+              "detail"
+            ]
+          },
+          {
+            "id": "4a6f5f1fa2d678f83f71",
+            "views": [
+              "cockpit",
+              "detail"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.classicdriver.com/en/car/williams/fw21/1999/902104",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "97462485f703c1b3951d",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Alex_Zanardi_1999_Canada.jpg",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Alex_Zanardi_1999_Monza_2.jpg",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.officinacaira.com/inventory/williams-fw21-02",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Volante de la unidad FW21-02."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Williams_FW21",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  }
+}

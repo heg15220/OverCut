@@ -1,0 +1,1714 @@
+{
+  "2007-bmw-sauber-f1-07": {
+    "colors": [
+      "#F7F7F8",
+      "#182556",
+      "#D92031",
+      "#10121B"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "white",
+      "mirror": "second",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "intel",
+      "nose": "BMW",
+      "rear": "PETRONAS",
+      "front": "CREDIT SUISSE",
+      "endplate": "CREDIT SUISSE",
+      "cockpit": "DELL"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "triangle",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "zero-keel",
+      "mid-wing",
+      "chimney",
+      "pod-winglets"
+    ],
+    "notes": "BMW Sauber F1.07. Morro blanco más fino en planta con sobreimpresión azul oscuro y rojo en forma de U al llegar a la punta. Palas blancas del alerón delantero con texto azul, perfiles curvados y dos ranuras centrales. Toma triangular, aletas verticales, conductos laterales y borde azul metalizado de los pontones. La zona de SYNTIUM ahora es blanca. El blanco de la tapa desciende hacia la rueda trasera. La suspensión delantera prescinde de quilla.",
+    "wheelbaseM": 3.11,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_002",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Nick Heidfeld. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_005",
+        "views": [
+          "front3q"
+        ],
+        "note": "Monza, Nick Heidfeld. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=1#2007_24_002",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Nick Heidfeld. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=1#2007_24_004",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Robert Kubica. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=1#2007_24_007",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=1#2007_24_008",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/bmw-says-no-plans-to-return-to-formula-1-871513/871513/",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.officinacaira.com/inventory/bmw-sauber-f1-07a-01",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "8a1d68a59f9686aa6adc",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Trasera de la unidad F1.07A-01 de colección."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Javi_Villa_en_su_test_de_Jerez_2007.jpg",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/polish-formula-one-driver-robert-kubica-drives-his-foto-jornal%C3%ADstica/1272916102",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/nick-heidfeld-of-germany-and-bmw-sauber-drives-into-foto-jornal%C3%ADstica/73011556",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/the-new-bmw-sauber-f1-07-2007-challenger-is-reveled-foto-jornal%C3%ADstica/73008993",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/BMW_Sauber_F1.07",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://www.press.bmwgroup.com/global/article/attachment/T0000369EN/476#page=34",
+        "views": [],
+        "note": "Documentación del F1.07 de BMW."
+      },
+      {
+        "url": "https://www.f1technical.net/development/20465/2006-adaptation-of-the-zero-keel",
+        "views": [],
+        "note": "Evolución de la suspensión delantera sin quilla."
+      }
+    ]
+  },
+  "2007-honda-ra107": {
+    "colors": [
+      "#193359",
+      "#65B0CA",
+      "#799B6C",
+      "#121719"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "dark",
+      "frontWing": "base",
+      "rearWing": "black",
+      "frontEnd": "base",
+      "rearEnd": "black",
+      "mirror": "base",
+      "rim": "silver"
+    },
+    "labels": {
+      "nose": "HONDA",
+      "rear": "myearthdream.com",
+      "front": "Bridgestone"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "zero-keel",
+      "mid-wing",
+      "chimney",
+      "pod-winglets"
+    ],
+    "notes": "Honda RA107 Earth Car. El planeta ocupa la carrocería, con mares azul oscuro, masas continentales verdosas y ocre, nubes y transición a cian en la toma. El negro se extiende hacia el alerón posterior con myearthdream.com y los dorsales blancos en las placas. Morro estrecho y puntiagudo con leve hendidura central, emblema Honda y número. La fotografía cenital de presentación complementa las imágenes de pista. La suspensión delantera prescinde de quilla.",
+    "wheelbaseM": 3.15,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_010",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Rubens Barrichello. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_012",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Rubens Barrichello. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_016",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Christian Klien. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_024",
+        "views": [
+          "front"
+        ],
+        "note": "Monza, Rubens Barrichello. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_025",
+        "views": [
+          "rear"
+        ],
+        "note": "Monza, Rubens Barrichello. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_033",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Christian Klien. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=1#2007_24_029",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Rubens Barrichello. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=1#2007_24_035",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.f1technical.net/gallery/Honda/RA107/Launch/4767_1280",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://global.honda/en/F1/machine/2007_HondaRA107/",
+        "views": [
+          "cockpit"
+        ],
+        "samples": [
+          {
+            "id": "a0fa18bdee9b6cfe93c5",
+            "views": [
+              "cockpit"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://global.honda/jp/F1/machine/2007_HondaRA107/",
+        "views": [
+          "detail"
+        ],
+        "samples": [
+          {
+            "id": "35ae8f68dc06647d2c1e",
+            "views": [
+              "detail"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Honda_RA107",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/f1s-most-memorable-car-launches-honda-ra107.4mXN6I2jOaMlK9xKI41HMB",
+        "views": [],
+        "note": "Presentación y contexto de la decoración de 2007."
+      },
+      {
+        "url": "https://www.f1technical.net/development/20465/2006-adaptation-of-the-zero-keel",
+        "views": [],
+        "note": "Evolución de la suspensión delantera sin quilla."
+      }
+    ]
+  },
+  "2007-mclaren-mp4-22": {
+    "colors": [
+      "#BFC1C0",
+      "#EE351C",
+      "#F9F9F8",
+      "#16181E"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "vodafone",
+      "cover": "Mobil 1",
+      "nose": "vodafone",
+      "rear": "Santander",
+      "front": "Bridgestone",
+      "endplate": "Henkel",
+      "cockpit": "aigo"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "zero-keel",
+      "bridge-wing",
+      "chimney",
+      "mid-wing",
+      "pod-winglets"
+    ],
+    "notes": "McLaren MP4-22 de la segunda parte de 2007. Acabado cromo con áreas en rojo fluorescente y negro. Franja curva roja muy fina a lo largo del morro, disco Vodafone en reserva cromada sobre pontón rojo y arco oscuro en torno al lateral de la entrada. El puente plateado une los extremos del ala y sobrevuela el morro sin apoyarse en la punta. Perfil superior del carenado en rojo y soporte de cámara negro. Inscripciones de SAP, Mobil 1 y Bridgestone bajo el dorsal. La suspensión delantera prescinde de quilla.",
+    "wheelbaseM": 3.1,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_023",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Lewis Hamilton. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_037",
+        "views": [
+          "front3q"
+        ],
+        "note": "Monza, Fernando Alonso. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_040",
+        "views": [
+          "top"
+        ],
+        "note": "Monza, Fernando Alonso. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_046",
+        "views": [
+          "front"
+        ],
+        "note": "Monza, Lewis Hamilton. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=1#2007_16_048",
+        "views": [
+          "rear"
+        ],
+        "note": "Monza, Lewis Hamilton. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=1#2007_24_038",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Fernando Alonso. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=1#2007_24_039",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Fernando Alonso. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_058",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_059",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/view-of-the-cockpit-of-the-2007-mclaren-mp4-22-f1-foto-jornal%C3%ADstica/2296573371",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/mclaren-mp4-22-f1-car-in-the-studio-on-a-black-foto-jornal%C3%ADstica/2296596396",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/mclaren-mp4-22-f1-car-in-the-studio-on-a-black-foto-jornal%C3%ADstica/2296571481",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_052",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Santander sobre el flap posterior y Henkel en las placas cromadas."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_057",
+        "views": [
+          "detail"
+        ],
+        "note": "Etiqueta Vodafone de la cara superior del monocasco."
+      },
+      {
+        "url": "https://www.f1technical.net/news/4663",
+        "views": [],
+        "note": "Ficha de presentación."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/McLaren_MP4-22",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/mclaren-likely-to-race-new-wing-in-spain-4409684/4409684/",
+        "views": [],
+        "note": "Introducción del puente delantero."
+      },
+      {
+        "url": "https://www.f1technical.net/development/20465/2006-adaptation-of-the-zero-keel",
+        "views": [],
+        "note": "Evolución de la suspensión delantera sin quilla."
+      }
+    ]
+  },
+  "2007-red-bull-rb3": {
+    "colors": [
+      "#17213B",
+      "#E21E3B",
+      "#F9CB37",
+      "#101522"
+    ],
+    "pattern": "stripes",
+    "paint": {
+      "nose": "accent",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "Red Bull",
+      "cover": "RENAULT",
+      "nose": "Red Bull",
+      "rear": "Red Bull",
+      "front": "Red Bull",
+      "endplate": "Bridgestone",
+      "cockpit": "metro"
+    },
+    "shape": {
+      "nose": "wide",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "twin-keel",
+      "chimney",
+      "pod-winglets"
+    ],
+    "notes": "RB3. Morro ancho en planta y en gancho desde el lateral, alerón delantero de tres elementos y quillas integradas en los deflectores. Retrovisores adelantados y muy externos. Profundo vaciado en la entrada lateral. Fondo azul marino con finas líneas roja y plata en la proa, gran toro rojo calado en blanco sobre disco amarillo y leyendas metro con la última letra en forma de globo. Batalla estimada en dos perfiles, 415 px entre centros para 88 de rueda y 403 para 85.",
+    "wheelbaseEstimateM": 3.1,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_027",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_028",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Mark Webber. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_059",
+        "views": [
+          "front"
+        ],
+        "note": "Monza, Mark Webber. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_062",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Mark Webber. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_064",
+        "views": [
+          "detail"
+        ],
+        "note": "Monza, Mark Webber. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_068",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_069",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_072",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Mark Webber. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_074",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/red-bull-racing-formula-one-team-badge-on-the-nose-foto-jornal%C3%ADstica/1279743917",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/mark-webber-of-australia-in-action-in-the-new-rb3-foto-jornal%C3%ADstica/73114246",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Webber_2007_Nurburgring_04_PHC.jpg/Search:Team:Red_Bull%20Year:2007/p57x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "afce178fbfdb4236f8c8",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Nürburgring, Webber. Ambos RB3 en mojado. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.autosport.com/general/news/tech-analysis-red-bull-rb3-5077371/5077371/",
+        "views": [],
+        "note": "Posición de los anclajes respecto a los deflectores y forma del morro."
+      }
+    ]
+  },
+  "2007-renault-r27": {
+    "colors": [
+      "#F9F9F7",
+      "#F2CC31",
+      "#F78C1F",
+      "#162A54"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "second",
+      "top": "base",
+      "tub": "second",
+      "pod": "base",
+      "cover": "base",
+      "fin": "accent",
+      "frontWing": "base",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "ING",
+      "cover": "ING",
+      "nose": "ING",
+      "rear": "RENAULT",
+      "front": "ING",
+      "endplate": "Bridgestone",
+      "cockpit": "elf"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "v-keel",
+      "pod-winglets",
+      "chimney",
+      "mid-wing"
+    ],
+    "notes": "R27 blanco, amarillo y naranja con ribetes azul marino. El amarillo se concentra en el morro y la zona superior del monocasco. Un óvalo blanco rodea el logotipo azul de ING y el león naranja en cada pontón. Zaga naranja con flaps recortados y placa azul. Los retrovisores forman parte de las aletas sobre los hombros laterales. El anclaje en V bajo el monocasco continúa la geometría del R26.",
+    "wheelbaseM": 3.1,
+    "widthM": 1.8,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_032",
+        "views": [
+          "rear"
+        ],
+        "note": "Spa-Francorchamps, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_037",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Nelson Piquet jr. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_068",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_071",
+        "views": [
+          "detail"
+        ],
+        "note": "Monza, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_075",
+        "views": [
+          "front3q"
+        ],
+        "note": "Monza, Heikki Kovalainen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_080",
+        "views": [
+          "front"
+        ],
+        "note": "Monza, Nelson Piquet jr. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_076",
+        "views": [
+          "top"
+        ],
+        "note": "Spa-Francorchamps, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_079",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Heikki Kovalainen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_081",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/heikki-kovalainen-renault-r27-formula-one-world-foto-jornal%C3%ADstica/2171800990",
+        "views": [
+          "top"
+        ],
+        "note": "R27 de Kovalainen desde arriba en Mónaco."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Renault_R27",
+        "views": [],
+        "note": "Referencia de batalla, anchura."
+      },
+      {
+        "url": "https://www.f1technical.net/features/4779",
+        "views": [],
+        "note": "Deflectores de los pontones."
+      },
+      {
+        "url": "https://www.autosport.com/general/news/tech-analysis-renault-r27-5077369/5077369/",
+        "views": [],
+        "note": "Estructura en V y configuración de los retrovisores."
+      }
+    ]
+  },
+  "2007-spyker-f8-vii": {
+    "colors": [
+      "#EF7223",
+      "#474949",
+      "#08714C",
+      "#14171A"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "second",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "second",
+      "rearEnd": "base",
+      "mirror": "second",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "ALDAR",
+      "cover": "MEDIONmobile",
+      "nose": "ALDAR",
+      "rear": "ETIHAD",
+      "front": "Exact",
+      "endplate": "MEDION",
+      "cockpit": "SUPERFUND"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "zero-keel",
+      "chimney",
+      "pod-winglets",
+      "mid-wing"
+    ],
+    "notes": "F8-VII de la primera parte del campeonato. Naranja de competición revisado, con una banda gris grafito desde los hombros del pontón hasta la mitad del morro, parche verde de SUPERFUND delante de MEDION y gran reserva naranja para ALDAR ABU DHABI. Llantas negras. Perfil exterior del alerón delantero oscuro con Exact en blanco. La zaga de Magny-Cours fija la versión anterior al B.",
+    "wheelbaseM": 3,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_040",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Christian Klien. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_041",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Christian Klien. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_042",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Christian Klien. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_047",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Giedo Van der Garde. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_048",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Giedo Van der Garde. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Christijan_Albers_2007_Britain_2.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Christijan_Albers_2007_USA.jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Magnycourt2.JPG",
+        "views": [
+          "top",
+          "rear3q"
+        ],
+        "note": "Plano superior desde la zaga en Magny-Cours."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christijan-albers-spyker-f8-vii-formula-one-world-foto-jornal%C3%ADstica/2229188244",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Albers_2007_Spain_01_PHC.jpg/Search:Team:Spyker%20Year:2007/p1x20",
+        "views": [
+          "top"
+        ],
+        "samples": [
+          {
+            "id": "f0ce1c7dce9360729d07",
+            "views": [
+              "top"
+            ]
+          }
+        ],
+        "note": "Barcelona, Albers. Cintura de los pontones y trazado de las bandas. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christijan-albers-spyker-f8-vii-formula-one-world-foto-jornal%C3%ADstica/2229188098",
+        "views": [
+          "rear"
+        ],
+        "note": "Sepang, entrenamientos del 6 de abril. Albers sale del box, zaga del F8-VII original."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Spyker_F8-VII",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://www.pitpass.com/30669/Spyker-on-track-with-revised-livery",
+        "views": [],
+        "note": "Color de competición revisado."
+      },
+      {
+        "url": "https://www.f1technical.net/news/4849",
+        "views": [],
+        "note": "Optimización de la suspensión sin quilla."
+      }
+    ]
+  },
+  "2007-spyker-f8-viib": {
+    "colors": [
+      "#F27423",
+      "#444746",
+      "#106544",
+      "#151819"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "second",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "second",
+      "rearEnd": "base",
+      "mirror": "second",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "ALDAR",
+      "cover": "MEDIONmobile",
+      "nose": "ALDAR",
+      "rear": "ETIHAD",
+      "front": "Exact",
+      "endplate": "MEDION",
+      "cockpit": "SUPERFUND"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "zero-keel",
+      "chimney",
+      "pod-winglets",
+      "mid-wing"
+    ],
+    "notes": "F8-VIIB de Monza en adelante. Borde curvado superior de la placa delantera y pequeña protuberancia tubular en la aleta del morro para la cámara. Pontones con canal inferior más profundo, tramo frontal gris alrededor del conducto y salida roja naranja despejada. El gradiente plateado de la toma lleva LeasePlan y el frontal de los pontones conserva el óvalo naranja de ALDAR. Se utilizan las tomas de Spa para la configuración de carga elevada.",
+    "wheelbaseM": 3,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_082",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Adrian Sutil. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_083",
+        "views": [
+          "detail"
+        ],
+        "note": "Monza, Adrian Sutil. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_084",
+        "views": [
+          "front"
+        ],
+        "note": "Monza, Adrian Sutil. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=2#2007_16_090",
+        "views": [
+          "front3q"
+        ],
+        "note": "Monza, Sakon Yamamoto. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_087",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Adrian Sutil. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_088",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Adrian Sutil. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_092",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Sakon Yamamoto. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_095",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/adrian-sutil-of-germany-and-spyker-f1-in-action-foto-jornal%C3%ADstica/77412487",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/adrian-sutil-of-germany-and-spyker-f1-drives-during-foto-jornal%C3%ADstica/77075376",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/adrian-sutil-of-germany-and-spyker-f1-drives-during-foto-jornal%C3%ADstica/76770751",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/adrian-sutil-of-germany-and-spyker-f1-drives-during-foto-jornal%C3%ADstica/76590464",
+        "views": [
+          "rear"
+        ],
+        "note": "Trasera en sombra, clasificación en Monza."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Spyker_F8-VII",
+        "views": [],
+        "note": "Referencia de batalla del F8-VII como aproximación."
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2007-belgian-gp-technical-review-5078535/5078535/",
+        "views": [],
+        "note": "Deflector y cámara específicos del B."
+      },
+      {
+        "url": "https://www.f1technical.net/news/6927",
+        "views": [],
+        "note": "Presentación del B en Monza."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Ferrari_Spyker_2007_Spa.jpg",
+        "views": [
+          "top"
+        ],
+        "note": "Spa desde la grada. Vista superior parcial, en escorzo.",
+        "samples": [
+          {
+            "id": "efa0f63b1f1af72926bb",
+            "views": [
+              "top"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "2007-super-aguri-sa07": {
+    "colors": [
+      "#FBFAF7",
+      "#C9232E",
+      "#7E1921",
+      "#14191B"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "second",
+      "frontEnd": "second",
+      "rearEnd": "second",
+      "mirror": "second",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "SS UNITED",
+      "cover": "SAMANTHA KINGZ",
+      "nose": "Bridgestone",
+      "rear": "SS UNITED",
+      "front": "SS UNITED",
+      "endplate": "SUPER AGURI",
+      "cockpit": "HONDA"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "zero-keel",
+      "chimney",
+      "pod-winglets",
+      "mid-wing"
+    ],
+    "notes": "SA07. La entrada superior roja, los hombros y los pontones blancos llevan ribetes finos y un medallón circular rojo de SS United en la envolvente del pontón. Zócalo curvado con un motivo negro muy delgado sobre el rojo. Ala delantera con el centro hundido y extremo del morro blanco enmarcado en rojo. Placa trasera bicolor con el símbolo de Super Aguri. Alas en la parte alta del arco, dobles salidas altas y HONDA hacia atrás en el alerón negro. La documentación de Honda confirma el tamaño del monocasco y la semejanza visual con el RA106.",
+    "wheelbaseM": 3.135,
+    "lengthM": 4.68,
+    "widthM": 1.8,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=2#2007_14_054",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, James Rossiter. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=2#2007_14_056",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Takuma Sato. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=3#2007_16_101",
+        "views": [
+          "front3q"
+        ],
+        "note": "Monza, James Rossiter. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=3#2007_16_114",
+        "views": [
+          "detail"
+        ],
+        "note": "Monza, Takuma Sato. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=2#2007_24_099",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Anthony Davidson. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=3#2007_24_101",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Anthony Davidson. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=3#2007_24_105",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=3#2007_24_109",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://global.honda/jp/F1/machine/2007_SuperAguriSA07/",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://global.honda/en/F1/machine/2007_SuperAguriSA07/",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "samples": [
+          {
+            "id": "ee428bf8d32d1181fdcd",
+            "views": [
+              "top",
+              "front3q"
+            ]
+          }
+        ],
+        "note": "Detalle oficial de la planta, en escorzo."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/takuma-sato-super-aguri-f1-team-sa07-formula-one-foto-jornal%C3%ADstica/2179705901",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/anthony-davidson-super-aguri-f1-sa07-formula-one-foto-jornal%C3%ADstica/2179706497",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/takuma-sato-super-aguri-f1-team-sa07-formula-one-foto-jornal%C3%ADstica/2179598490",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Super_Aguri_SA07",
+        "views": [],
+        "note": "Referencia de batalla, longitud, anchura."
+      }
+    ]
+  },
+  "2007-toro-rosso-str2": {
+    "colors": [
+      "#101832",
+      "#CE2532",
+      "#72C5F0",
+      "#11151C"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "#C1955E",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "second",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "Bridgestone",
+      "cover": "Toro Rosso",
+      "nose": "MAGNETI MARELLI",
+      "rear": "GIVES YOU WINGS",
+      "front": "Red Bull",
+      "endplate": "Bridgestone",
+      "cockpit": "Toro Rosso"
+    },
+    "shape": {
+      "nose": "wide",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "twin-keel",
+      "chimney",
+      "pod-winglets"
+    ],
+    "notes": "STR2. Morro curvado con remate dorado, cuerpo azul noche y grandes cuernos azul claro en perspectiva. La cabeza de toro roja a pinceladas blancas recorre el pontón y la cubierta del Ferrari V8 hasta la entrada superior roja. Línea roja estilizada sobre las placas traseras. Letras blancas sobre la cara delantera del ala trasera. Fondo con la inscripción Scuderia Toro Rosso. Batalla aproximada desde los perfiles, con 430/93 px en el coche en pista, 325/69 px en Jerez y la referencia del RB3.",
+    "wheelbaseEstimateM": 3.1,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=2#2007_14_060",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Sebastian Bourdais. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=2#2007_14_063",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Vitantonio Liuzzi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=3#2007_16_123",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Monza, Vitantonio Liuzzi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=3#2007_16_127",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Sebastian Vettel. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=3#2007_16_129",
+        "views": [
+          "detail"
+        ],
+        "note": "Monza, Sebastian Vettel. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=3#2007_24_126",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Sebastian Vettel. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=3#2007_24_129",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.conceptcarz.com/view/photo/215607%2C13423/2007-scuderia-toro-rosso-str2_photo.aspx",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Toro_rosso_detail07_1009833929.jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Toro_Rosso_STR2_2007_London.jpg",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/french-grand-prix-circuit-de-nevers-magny-cours-foto-jornal%C3%ADstica/2229942885",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/testing-jerez-spain-7th-december-2007-sebastian-foto-jornal%C3%ADstica/2229938749",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/vitantonio-liuzzi-of-italy-and-scuderia-toro-rosso-foto-jornal%C3%ADstica/77427524",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.pinterest.com/pin/440649144770269641/",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "note": "Dorsal 18 de Liuzzi, vista parcial elevada. El ala delantera lleva ya el puente sobre la punta dorada."
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/926/scuderia-toro-rosso-str2",
+        "views": [],
+        "note": "Chasis compartido, motorización Ferrari y trenes de rodaje."
+      }
+    ]
+  },
+  "2007-toyota-tf107": {
+    "colors": [
+      "#F8F8F6",
+      "#D01E28",
+      "#0C4D91",
+      "#191A21"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "second",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "Panasonic",
+      "cover": "DENSO",
+      "nose": "TOYOTA",
+      "rear": "Panasonic",
+      "front": "TOYOTA",
+      "endplate": "KDDI",
+      "cockpit": "FLY KINGFISHER"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "zero-keel",
+      "chimney",
+      "pod-winglets",
+      "mid-wing"
+    ],
+    "notes": "TF107. Monocasco más alto que el del TF106B y ligera ondulación central del alerón delantero. Entradas negras de hombros rectos y reborde delgado en rojo. Pinceladas oblicuas de corte irregular alrededor del cockpit, sobre el morro y el arco. Kingfisher ocupa el nervio lateral rojo y la parte alta de los pontones. En el cubremotor aparecen DENSO y TOYOTA. Panasonic azul rotulado sobre blanco en el faldón y el ala trasera. Placas traseras en rojo con banda blanca diagonal para KDDI.",
+    "lengthM": 4.53,
+    "widthM": 1.8,
+    "wheelbaseM": 3.09,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=2#2007_14_067",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=3#2007_16_135",
+        "views": [
+          "front3q"
+        ],
+        "note": "Monza, Ralf Schumacher. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=3#2007_16_142",
+        "views": [
+          "front"
+        ],
+        "note": "Monza, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=3#2007_16_143",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=3#2007_24_133",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Ralf Schumacher. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=3#2007_24_139",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=3#2007_24_140",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.flashscore.de/news/autorennen-formel-1-toyota-kehrt-nach-15-jahren-in-die-formel-1-zuruck/Sd6ssIkn/",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://toyotagazooracing.com/archive/ms/public/en/gp2007/13_italy/images/free02.html",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://toyotagazooracing.com/archive/ms/public/en/gp2007/08_france/images/free02.html",
+        "views": [
+          "top",
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "2bcddd23e64feb9c6443",
+            "views": [
+              "top",
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jarno_Trulli_2007_Belgium_(crop).JPG",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/toyota-tf107-technical-detail-toyota-tf107-launch-foto-jornal%C3%ADstica/2184728770",
+        "views": [
+          "rear"
+        ],
+        "note": "Detalle del centro de la zaga durante la presentación."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/toyota-tf107-techincal-detail-toyota-tf107-launch-foto-jornal%C3%ADstica/2184719760",
+        "views": [
+          "rear",
+          "detail"
+        ],
+        "note": "Túnel central y difusor de la presentación en Colonia."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Toyota_TF107",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://toyotagazooracing.com/archive/ms/en/F1archive/team/tf107/index.html",
+        "views": [],
+        "note": "Dimensiones oficiales del TF107."
+      },
+      {
+        "url": "https://toyotagazooracing.com/archive/ms/en/F1archive/news/2007/20070112.html",
+        "views": [],
+        "note": "Altura del monocasco y suspensión."
+      }
+    ]
+  },
+  "2007-williams-fw29": {
+    "colors": [
+      "#17203F",
+      "#F6F7F9",
+      "#7EB9DC",
+      "#14171E"
+    ],
+    "pattern": "spine",
+    "paint": {
+      "nose": "second",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "lenovo",
+      "cover": "RBS",
+      "nose": "Bridgestone",
+      "rear": "lenovo",
+      "front": "RBS",
+      "endplate": "at&t",
+      "cockpit": "PETROBRAS"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "zero-keel",
+      "bridge-wing",
+      "chimney",
+      "pod-winglets"
+    ],
+    "notes": "FW29 con puente delantero arqueado y zaga oscura. Conjunto azul marino satinado con banda superior ancha blanca desde el morro hasta el cockpit, reborde celeste sobre la tapa, toma blanca y RBS con su flor de ocho brazos sobre el lateral. Hombro azul oscuro con lenovo en blanco y PETROBRAS LUBRAX en el monocasco. Deflector blanco airasia y placas delanteras ORIS. Quilla eliminada y grandes chimeneas. Se utiliza attwilliams.com en el reverso del alerón.",
+    "wheelbaseM": 3.1,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=2#2007_14_074",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Alexander Wurz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=2#2007_14_075",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Alexander Wurz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=4#2007_16_152",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Kazuki Nakajima. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=4#2007_16_156",
+        "views": [
+          "detail"
+        ],
+        "note": "Monza, Nico Rosberg. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=4#2007_16_159",
+        "views": [
+          "detail"
+        ],
+        "note": "Monza, Alexander Wurz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=4#2007_16_160",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Monza, Alexander Wurz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=4#2007_16_162",
+        "views": [
+          "front"
+        ],
+        "note": "Monza, Alexander Wurz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_16&page=4#2007_16_165",
+        "views": [
+          "front3q"
+        ],
+        "note": "Monza, Alexander Wurz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=3#2007_24_142",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Nico Rosberg. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=3#2007_24_144",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Alexander Wurz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=3#2007_24_149",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Williams_FW29_SW.JPG",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/rear-view-of-the-fw29-williams-formula-one-car-foto-jornal%C3%ADstica/73310241",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Rosberg_2007_Brazil_01_PHC.jpg/Search:Team:Williams%20Year:2007/p14x20",
+        "views": [
+          "top",
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "d1cb128c0ff34a374b8e",
+            "views": [
+              "top",
+              "rear"
+            ]
+          }
+        ],
+        "note": "Brasil, Rosberg. Toma elevada desde atrás, por Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Rosberg_2007_Italy_02_PHC.jpg/Search:Team:Williams%20Year:2007/p20x20",
+        "views": [
+          "top"
+        ],
+        "samples": [
+          {
+            "id": "74f4fa95082a93be5390",
+            "views": [
+              "top"
+            ]
+          }
+        ],
+        "note": "Monza, vista superior en carrera. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Rosberg_2007_Spain_03_PHC.jpg/Search:Team:Williams%20Year:2007/p27x20",
+        "views": [
+          "top",
+          "detail"
+        ],
+        "samples": [
+          {
+            "id": "8c6d61067f7971f5c868",
+            "views": [
+              "top",
+              "detail"
+            ]
+          }
+        ],
+        "note": "Parte superior del morro en España. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Williams_FW29",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/technical-analysis-of-the-williams-fw29-4407601/4407601/",
+        "views": [],
+        "note": "Suspensión, canal inferior y placas laterales."
+      }
+    ]
+  }
+}

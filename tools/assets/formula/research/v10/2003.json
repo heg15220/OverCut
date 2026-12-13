@@ -1,0 +1,1485 @@
+{
+  "2003-bar-005": {
+    "colors": [
+      "#FAFAF9",
+      "#D92224",
+      "#BBA45D",
+      "#141416"
+    ],
+    "pattern": "spine",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "dark",
+      "rearWing": "white",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "second",
+      "rim": "silver",
+      "pylon": true
+    },
+    "labels": {
+      "side": "LUCKY STRIKE",
+      "cover": "HONDA",
+      "nose": "LUCKY STRIKE",
+      "rear": "HONDA",
+      "front": "LUCKY STRIKE",
+      "endplate": "Bridgestone",
+      "cockpit": "HONDA"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "high"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Blanco con espina roja desde el reposacabezas y filete dorado de contorno negro. El círculo del pontón va inclinado, con sendas líneas negras en el hombro y el suelo. Morro blanco alto de lomo ancho, dos pilones claros, pequeños cuernos de guiado junto a las entradas y llantas de radios oscuros con aro pulido. En los circuitos con restricciones se sustituyó el lema por LOOK ALIKE o LOOKIES.",
+    "wheelbaseM": 3.14,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_005",
+        "views": [
+          "side"
+        ],
+        "note": "Spielberg, Jacques Villeneuve. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_002",
+        "views": [
+          "top",
+          "cockpit"
+        ],
+        "note": "Monza, Jenson Button. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_004",
+        "views": [
+          "front3q"
+        ],
+        "note": "Monza, Anthony Davidson. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_009",
+        "views": [
+          "detail"
+        ],
+        "note": "Monza, Jacques Villeneuve. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://f12003season.blogspot.com/2008/04/bar-honda.html",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "76cad8a74f7ac527db3a",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://response.jp/article/2003/04/18/50426.html",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jacques_Villeneuve,_Jenson_Button_and_Michael_Schumacher_2003_Silverstone.jpg",
+        "views": [
+          "rear"
+        ],
+        "note": "Trasera de dos 005 en Silverstone."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/BAR_005",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "2003-ferrari-f2002b": {
+    "colors": [
+      "#DF2020",
+      "#FBF9F8",
+      "#FFCE19",
+      "#141419"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "white",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "silver",
+      "pylon": true,
+      "sill": "base"
+    },
+    "labels": {
+      "side": "vodafone",
+      "cover": "Marlboro",
+      "nose": "Shell",
+      "rear": "Marlboro",
+      "front": "vodafone",
+      "endplate": "AMD",
+      "cockpit": "Shell"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "triangle",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets",
+      "chimney"
+    ],
+    "notes": "F2002B de Melbourne a Imola de 2003. Se mantiene la batalla corta del F2002, con morro más caído y hombros más llenos que el GA, escapes carenados y entrada superior con arco rojo. El pontón lleva el disco blanco de Vodafone y el alerón delantero lleva rótulos rojos sobre blanco. La planta y el volante se verifican en Malasia y Brasil. Para el perfil y la vista de tres cuartos posterior se usa el F2002 de origen.",
+    "wheelbaseM": 3.02,
+    "sources": [
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/von-malaysia-2003-kuala-lumpur-michael-schumacher-foto-jornal%C3%ADstica/52704467",
+        "views": [
+          "top"
+        ],
+        "note": "Schumacher en boxes en Malasia, marzo de 2003."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/von-brasilien-2003-sao-paulo-cockpit-von-michael-foto-jornal%C3%ADstica/52704538",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Volante en Interlagos."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/rubens-barrichello-from-brazil-drives-the-scuderia-foto-jornal%C3%ADstica/2193251641",
+        "views": [
+          "front3q"
+        ],
+        "note": "F2002 de Barrichello en el GP de Brasil de 2003."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/von-brasilien-2003-sao-paulo-rubens-barrichello-bra-foto-jornal%C3%ADstica/52945858",
+        "views": [
+          "front"
+        ],
+        "note": "Frontal en Interlagos."
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2003-australian-gp-saturday-4969924/4969924/",
+        "views": [
+          "front"
+        ],
+        "note": "El monoplaza de Melbourne en la calle de boxes."
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2003-san-marino-gp-friday-4970053/4970053/",
+        "views": [
+          "rear"
+        ],
+        "note": "Ala trasera en Imola, abril de 2003."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2002_04&page=1",
+        "views": [
+          "side"
+        ],
+        "note": "Referencia de perfil del F2002 de origen."
+      },
+      {
+        "url": "https://www.ferrari.com/en-EN/history/garage/2002/f2002",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Carrocería base del F2002."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Ferrari_F2002",
+        "views": [],
+        "note": "Referencia de batalla del F2002 como aproximación."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2003/oct22/scarborough.html",
+        "views": [],
+        "note": "Transición al F2003-GA."
+      }
+    ]
+  },
+  "2003-ferrari-f2003-ga": {
+    "colors": [
+      "#E82121",
+      "#FBF9F8",
+      "#FFCE19",
+      "#141419"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "white",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "silver",
+      "pylon": true,
+      "sill": "base"
+    },
+    "labels": {
+      "side": "vodafone",
+      "cover": "Marlboro",
+      "nose": "Shell",
+      "rear": "Marlboro",
+      "front": "vodafone",
+      "endplate": "AMD",
+      "cockpit": "Shell"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "triangle",
+      "pod": "undercut",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets",
+      "chimney",
+      "shark-gills"
+    ],
+    "notes": "Morro arqueado de sección muy estrecha y dos pilones rojos. Carenado más ajustado y caída más abrupta del hombro, branquias, chimeneas de vano muy abierto y deflectores blancos de varias piezas. El círculo Vodafone ocupa el centro de un pontón rojo casi sin franja blanca. La cuña blanca termina en la curva del airbox. Se usa la rotulación de los coches en pista.",
+    "wheelbaseM": 3.1,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_009",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spielberg, Rubens Barrichello. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_013",
+        "views": [
+          "side",
+          "detail"
+        ],
+        "note": "Spielberg, Michael Schumacher. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_021",
+        "views": [
+          "top"
+        ],
+        "note": "Monza, Michael Schumacher. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://formula1-data.com/media/41624",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.autoevolution.com/news/1487m-for-schumacher-s-f2003-ga-ferrari-is-the-new-auction-world-record-for-f1-cars-203405.html",
+        "views": [
+          "rear3q",
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "628a8a1b81f15bdd51b9",
+            "views": [
+              "rear3q"
+            ]
+          },
+          {
+            "id": "7efb85c95843bb5e849c",
+            "views": [
+              "rear"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Ferrari_F2003-GA_in_Suzuka.jpg",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.salracing.com/story/2022/10/ex-schumacher-2003-ferrari-f2003-ga",
+        "views": [
+          "cockpit",
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "fa13098a0953fd01c9cb",
+            "views": [
+              "cockpit"
+            ]
+          },
+          {
+            "id": "de81ae87d3b116b953c7",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Ferrari_F2003-GA",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "2003-jaguar-r4": {
+    "colors": [
+      "#146746",
+      "#F9F9F7",
+      "#BA2630",
+      "#102F23"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "white",
+      "frontEnd": "white",
+      "rearEnd": "white",
+      "mirror": "base",
+      "rim": "gold",
+      "sill": "base"
+    },
+    "labels": {
+      "side": "HSBC",
+      "cover": "JAGUAR",
+      "nose": "AT&T",
+      "rear": "HSBC",
+      "front": "EDS",
+      "endplate": "HSBC",
+      "cockpit": "JAGUAR"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Pintura verde metálica, franja blanca con filete rojo que nace en el pontón y un jaguar blanco saltando hacia la cabina. El difusor lateral de entrada anuncia el XJ. Un óvalo oscuro envuelve BECK’S en el frente de la toma. Alargado morro con delgada caída en la punta, palas blancas con sellos azules, hombro redondeado y llantas doradas. Se adopta la quilla simple descrita en la presentación del R4 y confirmada en la del R5. El resumen de octubre de 2003 discrepa.",
+    "wheelbaseM": 3.1,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_017",
+        "views": [
+          "side",
+          "detail"
+        ],
+        "note": "Spielberg, Antonio Pizzonia. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_021",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spielberg, Mark Webber. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_028",
+        "views": [
+          "top"
+        ],
+        "note": "Monza, Mark Webber. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_030",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Mark Webber. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://f12003season.blogspot.com/2008/04/pictures-of-jaguar-f1-team-2003.html",
+        "views": [
+          "top",
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "8cf9181658812eefeba5",
+            "views": [
+              "top",
+              "rear3q"
+            ]
+          }
+        ],
+        "note": "Plano superior desde la zaga."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Ant%C3%B4nio_Pizzonia_2003_Silverstone_3.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2003-jaguar-launch-4969837/4969837/",
+        "views": [
+          "top",
+          "cockpit",
+          "detail",
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "933c85da81c45aad7336",
+            "views": [
+              "top",
+              "cockpit"
+            ]
+          },
+          {
+            "id": "d211f511ae0b24629973",
+            "views": [
+              "detail"
+            ]
+          },
+          {
+            "id": "2f1a7088ad8c3829fd47",
+            "views": [
+              "front"
+            ]
+          },
+          {
+            "id": "d0910b77426d8bdacba8",
+            "views": [
+              "detail"
+            ]
+          }
+        ],
+        "note": "Presentación del Jaguar R4."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/the-jaguar-r4-makes-it-way-down-the-pit-lane-to-foto-jornal%C3%ADstica/2175740",
+        "views": [
+          "top",
+          "rear"
+        ],
+        "note": "Paso del R4 por el carril de boxes desde la zaga."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/the-new-2003-jaguar-r4-at-fords-proving-ground-in-foto-jornal%C3%ADstica/1735549",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/detail-of-the-new-jaguar-r4-photographed-at-fords-foto-jornal%C3%ADstica/1735351",
+        "views": [
+          "detail"
+        ],
+        "note": "Inscripción EDS sobre blanco en el alerón delantero."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Jaguar_R4",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2003/feb26/scarborough.html",
+        "views": [],
+        "note": "Diferencia entre la quilla triple del R3 y la simple del R4."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2004/jan21/jaguar-scarborough.html",
+        "views": [],
+        "note": "Continuidad de la quilla simple en el R5."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2003/oct22/scarborough.html",
+        "views": [],
+        "note": "Descripción de la triple quilla de Jaguar."
+      }
+    ]
+  },
+  "2003-jordan-ej13": {
+    "colors": [
+      "#F7D712",
+      "#161518",
+      "#F1F2F1",
+      "#141418"
+    ],
+    "pattern": "diagonal",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "black",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "silver",
+      "pylon": true
+    },
+    "labels": {
+      "side": "BENSON + HEDGES",
+      "cover": "CCTV",
+      "nose": "BENSON + HEDGES",
+      "rear": "BENSON + HEDGES",
+      "front": "BENSON + HEDGES",
+      "endplate": "LIQUI MOLY",
+      "cockpit": "Ford"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "round",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "high"
+    },
+    "special": [
+      "twin-keel",
+      "pod-winglets"
+    ],
+    "notes": "Toma de aire circular de borde amarillo con Ford encima de CCTV. Tapa baja, con pequeña joroba para el depósito auxiliar. La doble quilla más estrecha prescinde del travesaño. El panel lateral negro de contorno inclinado lleva la leyenda en tres líneas y la parte alta del morro repite el lema en negro. Los flancos quedan amarillos. Batalla aproximada, 430/87 px en el perfil del Jordan.",
+    "lengthM": 4.65,
+    "wheelbaseEstimateM": 3.2,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_026",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spielberg, Ralph Firman. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_028",
+        "views": [
+          "detail"
+        ],
+        "note": "Spielberg, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_029",
+        "views": [
+          "side"
+        ],
+        "note": "Spielberg, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_038",
+        "views": [
+          "top"
+        ],
+        "note": "Monza, Zsolt Baumgartner. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_039",
+        "views": [
+          "top",
+          "cockpit"
+        ],
+        "note": "Monza, Zsolt Baumgartner. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://rmsothebys.com/auctions/mc26/lots/n0015-2003-jordan-ej13-show-car/",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "cd14812154172ac02fae",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Trasera de una unidad de exposición como contraste."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Ralph_Firman_2003.JPG",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Baumgartner_Zsolt_2003_Monza.jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2003/oct22/scarborough.html",
+        "views": [],
+        "note": "Detalles de quilla y carenado."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/news/2003/features/teams/jordan.html",
+        "views": [],
+        "note": "Longitud declarada. La batalla sólo consta como mayor de tres metros."
+      }
+    ]
+  },
+  "2003-mclaren-mp4-17d": {
+    "colors": [
+      "#C1C3C4",
+      "#13141A",
+      "#CA242C",
+      "#101016"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "second",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "black",
+      "rearWing": "base",
+      "frontEnd": "black",
+      "rearEnd": "black",
+      "mirror": "dark",
+      "rim": "silver",
+      "sill": "second",
+      "pylon": true
+    },
+    "labels": {
+      "side": "West",
+      "cover": "Mobil 1",
+      "nose": "Mercedes-Benz",
+      "rear": "West",
+      "front": "Mobil 1",
+      "endplate": "Schüco",
+      "cockpit": "SIEMENS"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "oval",
+      "pod": "slim",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "w-wing",
+      "chimney",
+      "pod-winglets"
+    ],
+    "notes": "MP4-17D de Monza. Ala en W de bordes ascendentes con dos pequeñas depresiones junto a los pilones. El sistema de refrigeración posterior adopta la carrocería más estrecha y las chimeneas del MP4-18, con un único plano curvo lateral. Cápsula plateada en el flanco negro, filetes rojos finos sobre los hombros y punta naranja fluorescente. En las pruebas restringidas se ven Kimi y David en lugar de West.",
+    "wheelbaseM": 3.1,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_032",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spielberg, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_033",
+        "views": [
+          "side",
+          "detail"
+        ],
+        "note": "Spielberg, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_037",
+        "views": [
+          "side"
+        ],
+        "note": "Spielberg, Kimi Raikkonen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_042",
+        "views": [
+          "top"
+        ],
+        "note": "Monza, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_046",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Monza, Kimi Raikkonen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.autoevolution.com/news/f1-david-coulthard-s-final-race-winning-mclaren-could-be-yours-features-a-v10-engine-264130.html",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "b2098810203b52127ce1",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://rmsothebys.com/auctions/sm21/lots/r0014-2002-mclaren-mp417d/",
+        "views": [
+          "rear",
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "f7403380d1836ab9b04b",
+            "views": [
+              "rear"
+            ]
+          },
+          {
+            "id": "4b45b7357417ce2c6c2f",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2003-japanese-gp-sunday-4975152/4975152/",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2003/oct22/scarborough.html",
+        "views": [],
+        "note": "Ala anterior y caja de cambios."
+      },
+      {
+        "url": "https://www.f1technical.net/features/60",
+        "views": [],
+        "note": "Evolución de Monza."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/McLaren_MP4-17",
+        "views": [],
+        "note": "Batalla del MP4-17 como referencia."
+      }
+    ]
+  },
+  "2003-minardi-ps03": {
+    "colors": [
+      "#18191F",
+      "#F5F5F5",
+      "#C62C37",
+      "#101112"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "base",
+      "frontEnd": "dark",
+      "rearEnd": "white",
+      "mirror": "white",
+      "rim": "black",
+      "sill": "base"
+    },
+    "labels": {
+      "side": "Trust",
+      "cover": "EUROPEAN",
+      "nose": "Trust",
+      "rear": "EUROPEAN",
+      "front": "Muermans",
+      "endplate": "Bridgestone",
+      "cockpit": "SUPERFUND"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "PS03 con Trust. La sección de los pontones adopta radiadores verticales, salidas de escape a través de los hombros y tapa baja. A partir de Monza, un deflector de borde y una aleta reemplazan las tres superficies superpuestas. Las tomas de principio de temporada muestran la versión oscura con EUROPEAN. Se reproduce la variante con paneles blancos, centro del morro negro y doble ribete rojo y blanco.",
+    "wheelbaseM": 3.097,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=1#2003_03_040",
+        "views": [
+          "side"
+        ],
+        "note": "Primera decoración."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_048",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "note": "Monza, Gianmaria Bruni. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=1#2003_11_049",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Monza, Gianmaria Bruni. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=2#2003_11_052",
+        "views": [
+          "side",
+          "detail"
+        ],
+        "note": "Monza, Nicolas Kiesa. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jos_Verstappen_-_Minardi_PS03.jpg",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jos_Verstappen_2003_Silverstone_2.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jos_Verstappen_2003_Silverstone.jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Minardi_PS03_Verstappen.jpg",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jos-verstappen-minardi-ps03-cosworth-missing-a-rear-foto-jornal%C3%ADstica/2232126468",
+        "views": [
+          "rear3q"
+        ],
+        "note": "La pérdida del alerón de Verstappen deja visible la suspensión en Sepang."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jos-verstappen-minardi-ps03-cosworth-battles-with-foto-jornal%C3%ADstica/2232127627",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/european-grand-prix-friday-practice-nurburgring-foto-jornal%C3%ADstica/2229466330",
+        "views": [
+          "rear3q",
+          "rear"
+        ],
+        "note": "Wilson, vista de difusor y caja de cambios en Nürburgring."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Minardi_PS03",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2003/oct22/scarborough.html",
+        "views": [],
+        "note": "Cambios de refrigeración y aletas de Monza."
+      }
+    ]
+  },
+  "2003-renault-r23b": {
+    "colors": [
+      "#4EA7DF",
+      "#F8D238",
+      "#F7F7F1",
+      "#152342"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "second",
+      "top": "dark",
+      "tub": "second",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "white",
+      "rearEnd": "white",
+      "mirror": "dark",
+      "rim": "silver",
+      "sill": "second",
+      "pylon": true
+    },
+    "labels": {
+      "side": "MILD SEVEN",
+      "cover": "MILD SEVEN",
+      "nose": "elf",
+      "rear": "MILD SEVEN",
+      "front": "MILD SEVEN",
+      "endplate": "RENAULT",
+      "cockpit": "RENAULT"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "ramp",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "chimney",
+      "pod-winglets"
+    ],
+    "notes": "R23B de Silverstone en adelante. Pontones más bajos con salida de radiador inmediatamente delante de las aletas y difusor revisado. Azul claro sobre la cabina y los pontones, cuña amarilla alrededor del monocasco con un fino filo azul noche. El coche de Hockenheim fija la rotulación de los flancos, que en Monza quedan lisos. Se completa con el frontal de Hungría. Deflector delantero blanco con RENAULT en negro y Hanjin en la parte baja del lateral.",
+    "wheelbaseM": 3.1,
+    "lengthM": 4.6,
+    "widthM": 1.8,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=2#2003_11_055",
+        "views": [
+          "front3q"
+        ],
+        "note": "Monza, Fernando Alonso. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=2#2003_11_056",
+        "views": [
+          "top",
+          "cockpit"
+        ],
+        "note": "Monza, Fernando Alonso. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=2#2003_11_061",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Fernando_Alonso_2003_Silverstone_11.jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/fernando-alonso-renault-r23b-grand-prix-of-hungary-foto-jornal%C3%ADstica/872840244",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Salida de curva del R23B en Hungría."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jarno-trulli-renault-r23b-formula-one-world-foto-jornal%C3%ADstica/2179547609",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/race-winner-fernando-alonso-renault-r23b-formula-one-foto-jornal%C3%ADstica/2179547257",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/fernando-alonso-renault-r23b-during-the-british-gp-foto-jornal%C3%ADstica/2232128428",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Plano corto del borde del puesto de Alonso en Silverstone."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/fernando-alonso-leaps-from-his-renault-r23b-over-the-foto-jornal%C3%ADstica/2232128101",
+        "views": [
+          "rear"
+        ],
+        "note": "Trasera al abandonar en Silverstone."
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2003-german-gp-sunday-4974947/4974947/",
+        "views": [
+          "side"
+        ],
+        "note": "Costado en Hockenheim, Gran Premio de Alemania de 2003."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/race-winner-fernando-alonso-renault-r23b-formula-one-foto-jornal%C3%ADstica/2179547451",
+        "views": [
+          "front"
+        ],
+        "note": "Frontal de Alonso en el Gran Premio de Hungría de 2003."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Renault_R23",
+        "views": [],
+        "note": "Referencia de batalla, longitud, anchura del R23 como aproximación."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2003/oct22/scarborough.html",
+        "views": [],
+        "note": "Posición de las chimeneas."
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/917/renault-r23b",
+        "views": [],
+        "note": "Novedades de los pontones respecto al R23."
+      }
+    ]
+  },
+  "2003-sauber-c22": {
+    "colors": [
+      "#263882",
+      "#16A795",
+      "#F8BC39",
+      "#121830"
+    ],
+    "pattern": "waves",
+    "paint": {
+      "nose": "base",
+      "top": "accent",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "base",
+      "frontEnd": "second",
+      "rearEnd": "white",
+      "mirror": "accent",
+      "rim": "black",
+      "sill": "base"
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "Red Bull",
+      "nose": "CREDIT SUISSE",
+      "rear": "CREDIT SUISSE",
+      "front": "PETRONAS",
+      "endplate": "CREDIT SUISSE",
+      "cockpit": "CREDIT SUISSE"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "twin-keel",
+      "pod-winglets",
+      "shark-gills"
+    ],
+    "notes": "C22 con doble quilla y caja de cambios voluminosa. Laterales azules con una onda turquesa ancha sobre el pontón y una pastilla amarilla adelantada. El extremo del morro y las palas del alerón delantero son blancos. Las pequeñas branquias y el flap sobre la toma lateral se ven especialmente bien en el chasis C22-05. Las fotografías de la competición mandan sobre la presentación.",
+    "wheelbaseM": 3.1,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=2#2003_03_053",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spielberg, Heinz-Harald Frentzen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=2#2003_11_066",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Monza, Nick Heidfeld. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Heinz-Harald_Frentzen_2003_Silverstone_2.jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Heinz-Harald_Frentzen_2003_Silverstone_5.jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://officinacaira.com/inventory/sauber-c22-05",
+        "views": [
+          "side",
+          "rear",
+          "cockpit",
+          "detail"
+        ],
+        "samples": [
+          {
+            "id": "12d5890cb5f5ab97082f",
+            "views": [
+              "side"
+            ]
+          },
+          {
+            "id": "a4a48d3673b67dc1528c",
+            "views": [
+              "rear"
+            ]
+          },
+          {
+            "id": "f1f2912abb2876d587ee",
+            "views": [
+              "cockpit"
+            ]
+          },
+          {
+            "id": "eed7ce93d3fe91866fce",
+            "views": [
+              "detail"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/san-marino-grand-prix-friday-1st-qualifying-imola-foto-jornal%C3%ADstica/2229455439",
+        "views": [
+          "top"
+        ],
+        "note": "Imola, toma superior en boxes."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/formula-one-testing-imola-italy-19-february-2003-foto-jornal%C3%ADstica/2229448541",
+        "views": [
+          "side"
+        ],
+        "note": "Ensayos del C22 en Imola."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Sauber_C22",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2003/oct22/scarborough.html",
+        "views": [],
+        "note": "Configuración de quillas y caja de cambios."
+      }
+    ]
+  },
+  "2003-toyota-tf103": {
+    "colors": [
+      "#FAFAF8",
+      "#D92128",
+      "#165697",
+      "#111315"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "second",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "base",
+      "frontEnd": "second",
+      "rearEnd": "second",
+      "mirror": "second",
+      "rim": "silver",
+      "sill": "base",
+      "pylon": true
+    },
+    "labels": {
+      "side": "Panasonic",
+      "cover": "TOYOTA",
+      "nose": "TOYOTA",
+      "rear": "Panasonic",
+      "front": "KDDI",
+      "endplate": "WELLA",
+      "cockpit": "KÄRCHER"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets",
+      "chimney"
+    ],
+    "notes": "TF103 de la primera parte del campeonato. Pontones aún voluminosos con escapes carenados y pequeñas aletas. El rojo sube por los laterales del morro, se abre con límites de pincel seco delante del habitáculo y recorre el hombro de los pontones. La tapa blanca acaba con una franja roja posterior. Se conserva el alerón anterior con plano base rojo y flaps blancos del lanzamiento.",
+    "wheelbaseM": 3.09,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=2#2003_03_059",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spielberg, Christiano Da Matta. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=2#2003_03_063",
+        "views": [
+          "detail"
+        ],
+        "note": "Spielberg, Olivier Panis. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=2#2003_11_083",
+        "views": [
+          "top"
+        ],
+        "note": "Monza, Christiano Da Matta. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=2#2003_11_085",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Christiano Da Matta. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=2#2003_11_088",
+        "views": [
+          "top",
+          "cockpit"
+        ],
+        "note": "Monza, Olivier Panis. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2003-european-gp-saturday-4974786/4974786/",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2003-toyota-launch-4969787/4969787/",
+        "views": [
+          "front"
+        ],
+        "note": "Frontal en la presentación del TF103."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/olivier-panis-with-his-broken-toyota-tf103-during-foto-jornal%C3%ADstica/2232128702",
+        "views": [
+          "rear"
+        ],
+        "note": "TF103 de Panis en Monza."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/ralph-firman-jordan-ej13-ford-suffers-a-massive-foto-jornal%C3%ADstica/2232126929",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Vista oblicua del coche de Panis en Brasil."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Toyota_TF103",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2003/oct22/scarborough.html",
+        "views": [],
+        "note": "Comparación del TF103 inicial con la revisión de Silverstone."
+      }
+    ]
+  },
+  "2003-williams-fw25": {
+    "colors": [
+      "#192D53",
+      "#FAFAF9",
+      "#7EA0B5",
+      "#14171D"
+    ],
+    "pattern": "spine",
+    "paint": {
+      "nose": "second",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "base",
+      "rim": "silver",
+      "sill": "base",
+      "pylon": true
+    },
+    "labels": {
+      "side": "hp",
+      "cover": "Allianz",
+      "nose": "hp",
+      "rear": "BMW Power",
+      "front": "FedEx",
+      "endplate": "BR PETROBRAS",
+      "cockpit": "Castrol"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "triangle",
+      "pod": "square",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets",
+      "chimney"
+    ],
+    "notes": "FW25 con morro afinado y más alto que el anterior, deflectores a media distancia y aletas inclinadas en los costados. Banda blanca muy ancha en la espina superior con borde azul acero y un dibujo blanco que abraza el logo hp en el flanco. La toma blanca de borde negro se apoya en una tapa azul con Allianz en blanco. La foto de Mónaco fija la planta posterior y la de Hungría el alerón trasero.",
+    "wheelbaseM": 3.1,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=2#2003_03_067",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spielberg, Juan Pablo Montoya. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=2#2003_03_069",
+        "views": [
+          "side"
+        ],
+        "note": "Spielberg, Ralf Schumacher. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_03&page=2#2003_03_074",
+        "views": [
+          "detail"
+        ],
+        "note": "Spielberg. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2003_11&page=3#2003_11_102",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Monza, Juan Pablo Montoya. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/montoya-williams-monaco-win-2003/6523021/",
+        "views": [
+          "top",
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2003-hungarian-gp-saturday-4974973/4974973/",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2003-williams-launch-4969839/4969839/",
+        "views": [
+          "top"
+        ],
+        "samples": [
+          {
+            "id": "d41bea2b96bae5721158",
+            "views": [
+              "top"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.press.bmwgroup.com/canada/article/detail/T0033712EN/the-bmw-williamsf1-team-launches-the-fw25-at-barcelona?language=en",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "14d6b794b0b702d82141",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2003-italian-gp-friday-4975023/4975023/",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2003-european-gp-saturday-4974786/4974786/",
+        "views": [
+          "side",
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "cdf3c1a51881b3ad7982",
+            "views": [
+              "side",
+              "rear3q"
+            ]
+          }
+        ],
+        "note": "Borde de la toma y placa del alerón trasero."
+      },
+      {
+        "url": "https://www.pinterest.com/pin/440649144770108368/",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "note": "Bandas de la cubierta superior y del morro."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Williams_FW25",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2003/oct22/scarborough.html",
+        "views": [],
+        "note": "Morro y revisión de chimeneas."
+      }
+    ]
+  }
+}

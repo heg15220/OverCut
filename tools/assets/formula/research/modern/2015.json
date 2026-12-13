@@ -1,0 +1,1570 @@
+{
+  "2015-ferrari-sf15-t": {
+    "colors": [
+      "#CB1021",
+      "#F8F8F3",
+      "#F5C417",
+      "#16151A"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "silver",
+      "sill": "second"
+    },
+    "labels": {
+      "side": "Shell",
+      "cover": "Scuderia Ferrari",
+      "nose": "Shell",
+      "rear": "Santander",
+      "front": "Santander",
+      "endplate": "Santander",
+      "cockpit": "Kaspersky"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "triangle",
+      "pod": "rounded",
+      "fin": "small",
+      "exhaust": "single"
+    },
+    "special": [
+      "pullrod-front",
+      "pullrod-rear",
+      "italian-tip"
+    ],
+    "notes": "SF15-T de los ensayos de Jerez. El morro, muy largo y plano, sobresale del ala delantera con extremo redondeado y franja tricolor vertical entre dos soportes espaciados. La toma triangular del arco descansa sobre una abertura pequeña. Pontones rojos de hombro redondeado y gran boca rectangular con giro de las esquinas. Los triángulos blancos del capó convergen tras la cámara y se cierran con una U blanca sobre la salida de refrigeración negra. Al frente destacan los flaps blancos contra la base roja y los apéndices negros exteriores. Tirantes delanteros y traseros y llanta de radios plateados.",
+    "number": "5",
+    "sources": [
+      {
+        "url": "https://www.ledauphine.com/sport/2015/02/02/essais-f1-a-jerez-mercedes-en-panne",
+        "image": "https://cdn-s-www.ledauphine.com/images/95B4848F-4623-4F9C-BA91-F754EBF1D829/NW_raw/vettel-et-la-ferrari-f15-t-detiennent-le-meilleur-temps-de-ces-debuts-d-essais-photo-afp-1422909717.jpg",
+        "sha256": "6aa1cdda8ef839c6a17199ad38e65f269bd745b529ee27d8f4ecb48d6a08c86a",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/ferrari-launches-sexy-sf15-t-contender/461925/",
+        "image": "https://cdn-5.motorsport.com/static/img/amp/400000/460000/461000/461900/461925/s6_181413/f1-scuderia-ferrari-sf15-t-launch-2015-ferrari-sf15-t.jpg",
+        "sha256": "4355721350f5c91e90078dec409ce3073e0a625f933b4bddf6560d45d1d0f9b5",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.motor.es/formula-1/nuevo-ferrari-sf15t-vettel-raikkonen-201519816.html",
+        "image": "https://www.motor.es/fotos-noticias/2015/01/min652x435/nuevo-ferrari-sf15t-vettel-raikkonen-201519816_11.jpg",
+        "sha256": "2379e413b3ebcb745353ee1c8235605e48409345b311d5760e11f3746873efdf",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/ferrari-reveal-their-2015-car-the-sf15-t.giYDbMAlkekqh2fVzi89U",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/manual/teams/Ferrari/dcd1530ja30a.webp",
+        "sha256": "5a7594a056f17a6d2cb77e9da6851788d2f748fbf54b18fc528f45d2d0e3a6b2",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/the-essential-sebastian-vettel.1NMvfoPMVujy35mPWHLxev",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/sutton/2015/Belgium/Sunday/dcc1523au551.webp",
+        "sha256": "ae65ff1d566bcd656da22249f80f44e93141a78c6831d7c2a8b2712bac15b633",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.ausmotive.com/2015/01/31/2015-ferrari-sf15-t-revealed.html",
+        "image": "https://www.ausmotive.com/F1/2015/Ferrari-SF15T-11.jpg",
+        "sha256": "7122a4a876ccbc7c61a6e362ec9acab28e9f72ba40118164b939d9f426aa310b",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://sidepodcast.com/post/arrivabene-introduces-sexy-ferrari-sf15-t",
+        "image": "https://sidepodcast.com/static/content/2015/01/ferrari-sf-15t-launch-picture-top-view.jpg",
+        "sha256": "e8ec80eb13ad18b98d8d13a29fd0cd21e55ae65dccb10f11d7b353f71beb29e8",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://rossoautomobili.com/blogs/magazine/scuderia-ferrari-s-hybrid-era-performance-keeping-up-the-fight",
+        "image": "https://cdn.shopify.com/s/files/1/0035/9877/8435/files/2015_Ferrari_SF15-T_2048x2048.jpg?v=1613732792",
+        "sha256": "f381c2c2cc5b0ecf1b1c997b9e1a21071afa878bddf2edab9e8a6bef80d4ebfb",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/technical-feature-of-the-sf-15t/461941/",
+        "views": [],
+        "note": "La ficha de Ferrari publicada por Motorsport confirma tirantes en ambos ejes."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/ferrari-reveal-their-2015-car-the-sf15-t.giYDbMAlkekqh2fVzi89U",
+        "views": [],
+        "note": "Presentación del morro largo y carrocería más estrecha atrás."
+      }
+    ],
+    "wheelbaseEstimateM": 3.5
+  },
+  "2015-force-india-vjm08": {
+    "colors": [
+      "#181B20",
+      "#B7C4CF",
+      "#FF8A20",
+      "#090A0C"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "second",
+      "top": "second",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "base",
+      "frontEnd": "dark",
+      "rearEnd": "base",
+      "mirror": "dark",
+      "rim": "dark",
+      "sill": "dark"
+    },
+    "labels": {
+      "side": "SAHARA",
+      "cover": "NEC",
+      "nose": "Claro",
+      "rear": "SMIRNOFF",
+      "front": "KINGFISHER",
+      "endplate": "Quaker State",
+      "cockpit": "Royal Challenge"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "triangle",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "s-duct"
+    ],
+    "notes": "VJM08 inicial de Hülkenberg, sin las dos aberturas del paquete de Silverstone. Punta larga de sección superior lisa y redondeada, labio naranja continuo, salida del conducto en S cerca del mamparo. Las horquillas inferiores delanteras confluyen en una superficie ancha. Entrada triangular sobre el piloto y hombro plateado con línea naranja que se eleva sobre el anagrama Sahara. En la base aparece un filete verde. Las letras sobre carbono del ala posterior son blancas, con fondo naranja hacia el piloto. Las tomas elevadas de Barcelona y Mónaco cubren la planta en oblicuo, sin una cenital completa.",
+    "number": "27",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_12&page=1#2015_12_045",
+        "image": "https://www.cr-images.de/images/2015/2015_12/2015_12_045_2015-05-12_w0900.webp",
+        "sha256": "0192ecd600605adf20ca0e3f88deda27819e7449e262916dadd0662fcae338c2",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/perez-cautious-on-revised-force-india.6k1am86QRoOoZQF7AILbwf",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2015/Austria/Sunday/dcd1521ju991.webp",
+        "sha256": "ddec1e308d77f525327b5489e6bf004fbba9d3299f3bdffdfd129175f12811ad",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_12&page=1#2015_12_044",
+        "image": "https://www.cr-images.de/images/2015/2015_12/2015_12_044_2015-05-12_w0900.webp",
+        "sha256": "a172c4ce0f1ba9031c885ebfdc1fb590543d6f70597e1d363093264d9f2b8be4",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_12&page=1#2015_12_046",
+        "image": "https://www.cr-images.de/images/2015/2015_12/2015_12_046_2015-05-12_w0900.webp",
+        "sha256": "b2890de62ad1e03c8fdc7526a449e08a8229dff43ad6e573b665a3973738ee55",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_12&page=1#2015_12_029",
+        "image": "https://www.cr-images.de/images/2015/2015_12/2015_12_029_2015-05-13_w0900.webp",
+        "sha256": "e8b1a487b9f3ba008e44d8c935e45a0b25a91eca5a6ca8857de36c591398da0f",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/vijay-mallya-q-a-force-india-upgrade-will-bring-regular-points.zIyjcA2kI72qHuERoWVXk",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2015/Monaco/Saturday/F115MCO_20754.webp",
+        "sha256": "d14069d22996fef3ffdfd456a7d1d920dcde8bc463bda93dfff779a10f3981fa",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=1#2015_06_032",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_032_2015-02-28_w0900.webp",
+        "sha256": "ccf430417dd76e1bf728e7d6860818f0421068ad4d1e3c3b4eb2cf4dcd60581b",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=1#2015_06_033",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_033_2015-02-28_w0900.webp",
+        "sha256": "00da5d4fe719f694abd50036d7d9430ecfff912f08242075d78ae2d61d9c3f53",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/vijay-mallya-q-a-force-india-upgrade-will-bring-regular-points.zIyjcA2kI72qHuERoWVXk",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/sutton/2015/Monaco/Saturday/dcd1523my792.webp",
+        "sha256": "2930eb1a217d8af99226a3e5ab097488f781232d4ab8103ca37173a034a10282",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/vijay-mallya-q-a-force-india-upgrade-will-bring-regular-points.zIyjcA2kI72qHuERoWVXk",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2015/Monaco/Saturday/dcd1523my836.webp",
+        "sha256": "9c2f699c33487ca52f07caea65ed04384d82c992ff9cfd7ba9bf20ccffe8fff7",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/sahara-force-india-2015-formula-one-australian-gp-preview/483557/",
+        "image": "https://cdn-7.motorsport.com/static/img/amp/400000/480000/483000/483500/483557/s6_206232/f1-barcelona-february-testing-ii-2015-sergio-perez-sahara-force-india-f1-vjm08.jpg",
+        "sha256": "73b3418bdf7567866f6a6ddb56ba347ba6570e0515af9ba502f793a0dfeac00b",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/05/23/2015-monaco-gp-f1-qualifying/",
+        "image": "https://octanephotos.co.uk/gallery/2015-monaco-f1-qual/1282CB1L1338.jpg",
+        "sha256": "6b425ae76f6789543679f4f2139974965a7e6373b284eeb7f6235f0346c4e17f",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/05/08/2015-spanish-gp-f1-practice-2/",
+        "image": "https://octanephotos.co.uk/gallery/2015-spanish-gp-f1-practice-2/1251LB1D7255.jpg",
+        "sha256": "fe86dac8c4f0e05b8fca7a54c04cf003abde1e5ad0033da43c4767de1135c249",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/06/06/2015-montreal-gp-f1-qualifying/",
+        "image": "https://octanephotos.co.uk/gallery/2015-montreal-gp-f1-qualifying/1296LB1D2360.jpg",
+        "sha256": "0a12ebb1adfccfe7cf96019f4d9f248f7128a8cc4dee19ce705921060ad796d1",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/06/19/2015-austrian-gp-f1-practice-2/",
+        "image": "https://octanephotos.co.uk/gallery/2015-austrian-gp-f1-practice-2/1306CB7D3854.jpg",
+        "sha256": "5b5d99beae6c194eb2ade621967e38a8be1a59793547c5e91f694088aff4fed2",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/05/09/2015-spanish-gp-f1-practice-3/",
+        "image": "https://octanephotos.co.uk/gallery/2015-spanish-gp-f1-practice-3/1256CB7D7874.jpg",
+        "sha256": "01e40672a27842301a9dc8bb3686330b37d487ad6c253ceb04efc1ca18f3503c",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.racecar-engineering.com/cars/force-india-vjm08/",
+        "views": [],
+        "note": "Racecar Engineering distingue el coche de pista del exhibido en enero, el gradiente de nariz y la suspensión."
+      }
+    ],
+    "wheelbaseEstimateM": 3.4
+  },
+  "2015-force-india-vjm08b": {
+    "colors": [
+      "#18191E",
+      "#BCC5CA",
+      "#FF841F",
+      "#090A0C"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "second",
+      "top": "second",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "base",
+      "frontEnd": "dark",
+      "rearEnd": "base",
+      "mirror": "dark",
+      "rim": "dark",
+      "sill": "dark"
+    },
+    "labels": {
+      "side": "SAHARA",
+      "cover": "NEC",
+      "nose": "Claro",
+      "rear": "SMIRNOFF",
+      "front": "KINGFISHER",
+      "endplate": "Quaker State",
+      "cockpit": "Royal Challenge"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "triangle",
+      "pod": "undercut",
+      "fin": "none",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "nostril-nose",
+      "s-duct"
+    ],
+    "notes": "VJM08B de Pérez a partir de Silverstone. La punta plateada en V alberga dos grandes conductos longitudinales de esquinas redondeadas. Se conserva el conducto en S cerca del mamparo. Las bocas de los radiadores ceden paso a una cintura más recogida y a la espalda negra con Claro y NEC en blanco. La línea naranja desciende hacia el borde delantero del pontón y otra verde recorre su base. Placa trasera negra ranurada, labio naranja hacia el piloto y KINGFISHER blanco detrás. La toma de Monza documenta la planta, con SMIRNOFF en blanco sobre el panel negro del ala y naranja delante, y la toma de Austin muestra el cambio de patrocinio.",
+    "number": "11",
+    "sources": [
+      {
+        "url": "https://www.formula1.com/en/latest/article/friday-analysis-drivers-lament-loss-of-track-time.7tLeBDYzSrjD4DZqvgYv1i",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/sutton/2015/Russia/Friday/dcc1509oc357.webp",
+        "sha256": "abd507884845c0730107e3a91d835b47a91d9a08fd6a1d8935f4f9607b1757d5",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.bonhams.com/press_release/35017/",
+        "image": "https://images1.bonhams.com/image?bottom=0.885000000000&height=480&left=0.050000000000&right=0.996666666666&src=Images%2Flive%2F2022-08%2F16%2F25206317-17-26.jpg&top=0.175000000000&width=960",
+        "sha256": "53afddc7d9cc0a53a608d9873e3fd158f903bba6bb4b45056ac3bf4b8a794f4e",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/sahara-force-india-podium-in-sochi-increase-hopes-of-a-strong-race-in-austin/650573/",
+        "image": "https://cdn-3.motorsport.com/static/img/amp/600000/650000/650000/650500/650573/s6_656950/f1-russian-gp-2015-sergio-perez-sahara-force-india-f1-vjm08.jpg",
+        "sha256": "75d008621cc2637c193626e0da8cce754f5ee290bb7768ec3273b4994e070cc2",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://racecarsdirect.com/Advert/Details/136691/24-hours-left-2015-force-india-vjm08-03-ex-ra",
+        "image": "https://racecarsdirect.com/content/UserImages/136691/782485.jpg?v=0",
+        "sha256": "4622d1512a7ed65b5d8ae9f01e52a245f39963936d3bbf5cdbdbda38a009c0e2",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/perez-hails-great-form-after-podium-finish/649237/",
+        "image": "https://cdn-1.motorsport.com/static/img/amp/600000/640000/649000/649200/649237/s6_640681/f1-russian-gp-2015-sergio-perez-sahara-force-india.jpg",
+        "sha256": "ef5ff7b74b595d22796ad6bc5605b36e632f04cc6c7b3e3be1ac0995a4bcc052",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://espanol.motorsport.com/f1/news/checo-perez-subasta-force-india-formula1-2015/10458116/",
+        "image": "https://cdn-8.motorsport.com/static/img/mgl/5900000/5990000/5990000/5990600/5990643/s8/f1-gp-de-mexico-2015-sergio-perez-sahara-force-india-f1-vjm08.jpg",
+        "sha256": "feeae11fbee3d6ed730a2e76dbf03a6c393e993f32975bdf51e9298f11f048ef",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://es.motorsport.com/f1/news/venta-subasta-coche-antiguo-force-india-sergio-perez/10459724/",
+        "image": "https://cdn-1.motorsport.com/images/amp/6O13emN2/s1000/force-india-de-sergio-perez-1.jpg",
+        "sha256": "b93020abacf4b44fb97a971435d8f0d11caa37ca70ba30befb8f758f890f6e64",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://nl.motorsport.com/f1/news/force-india-opvallende-neusgaten-aangeboden-f1-veiling/10458147/",
+        "image": "https://cdn-4.motorsport.com/images/amp/0kXdgQj2/s1000/f1-singapore-gp-2015-sergio-pe.jpg",
+        "sha256": "813d4dd65cc7a7de502a92e382867fb0f6f407f3e6954cd8a174b66ab2519af0",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://racecarsdirect.com/Advert/Details/136691/24-hours-left-2015-force-india-vjm08-03-ex-ra",
+        "image": "https://racecarsdirect.com/content/UserImages/136691/782492.jpg?v=0",
+        "sha256": "54dcbd95063b4cf002848b21713c95e382100f2b7ef81a0610b9e7df046c28b0",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/09/05/2015-italian-gp-f1-qualifying/",
+        "image": "https://octanephotos.co.uk/gallery/2015-italian-gp-f1-qualifying/1412LB1D1359.jpg",
+        "sha256": "e969a4e1325b1895e79841a00ebf62ae5fd97d7e085f84a27438ecdff88953af",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/09/04/2015-italian-gp-f1-practice-2/",
+        "image": "https://octanephotos.co.uk/gallery/2015-italian-gp-practice-2/1407LB1D9422.jpg",
+        "sha256": "a7582751251a91ad99722e91404394f7f227885170eebfcebe63372d5db1649c",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/11/27/2015-abu-dhabi-f1-practice-1/",
+        "image": "https://octanephotos.co.uk/gallery/2015-abu-dhabi-f1-p1/1477CB1L5100.jpg",
+        "sha256": "5ed2c6b6bd7f1305e7452766ff8d686940dc8482c02bd1509fdb05b1b0862213",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/11/27/2015-abu-dhabi-f1-practice-1/",
+        "image": "https://octanephotos.co.uk/gallery/2015-abu-dhabi-f1-p1/1477CB1L5310.jpg",
+        "sha256": "bc16612d2f672707b9de3c2f90b68f7ea68e5f6cf0fcedd25226407f7bc316e8",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/11/27/2015-abu-dhabi-f1-practice-1/",
+        "image": "https://octanephotos.co.uk/gallery/2015-abu-dhabi-f1-p1/1477CB7D1711.jpg",
+        "sha256": "2490ba64544a9581a263da2f4c4ea338da515f05e6fd9b6d34c71f165f35b1a8",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/force-india-vjm08-nosecone-nostrils.2JW8nb2nQDpW7Y9BbMIcsL",
+        "views": [],
+        "note": "Origen de los dos conductos de la nariz y conducto en S."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/force-india-vjm08-rear-suspension-updates.1y4zjODwJxjGFdLl8HIPfY",
+        "views": [],
+        "note": "Actualización de Silverstone y modificaciones de Singapur en el eje posterior."
+      }
+    ],
+    "wheelbaseEstimateM": 3.4
+  },
+  "2015-lotus-f1-e23": {
+    "colors": [
+      "#121215",
+      "#E8C77A",
+      "#E31830",
+      "#07080A"
+    ],
+    "pattern": "pinstripe",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "accent",
+      "rearWing": "accent",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "accent",
+      "rim": "gold"
+    },
+    "labels": {
+      "side": "EMC²",
+      "cover": "GENII",
+      "nose": "LOTUS",
+      "rear": "PDVSA",
+      "front": "PDVSA",
+      "endplate": "PDVSA",
+      "cockpit": "Microsoft Dynamics"
+    },
+    "shape": {
+      "nose": "short",
+      "intake": "round",
+      "pod": "slim",
+      "fin": "small",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "side-ears"
+    ],
+    "notes": "El E23 de las pruebas de Barcelona tiene una punta única, corta y estrecha, con escalón por abajo. Una entrada redonda central sobre el arco va flanqueada por dos bocas, y la tapa se abre en dos amplias salidas a ambos lados de la cola. Pintura negra con perfilado oro en el perímetro de la nariz, rayas diagonales sobre los flancos del monocasco y líneas finas sobre los radiadores. Llanta dorada, espejos rojos, zonas PDVSA rojas y Venezuela detrás del alerón. La cenital y la toma de Singapur muestran la librea posterior con diferente distribución de GENII.",
+    "number": "8",
+    "sources": [
+      {
+        "url": "https://www.ausmotive.com/tag/pastor-maldonado",
+        "image": "https://www.ausmotive.com/F1/2015/Lotus-E23-Barcelona-03.jpg",
+        "sha256": "6ac5f992ca053c00fb7032a68c6d89132e892e5e348f18f7a1a0998cdd488d50",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/the-lotus-e23-in-numbers/461989/",
+        "image": "https://cdn-6.motorsport.com/static/img/amp/400000/460000/461000/461900/461989/s6_182641/f1-lotus-e23-hybrid-launch-2015-the-new-2015-lotus-e23-hybrid.jpg",
+        "sha256": "916fb1ac9a465270d768e457a810f24324205a75752339cf459c479855962ead",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/formula-1-technical-insight-2015-lotus-e23-5019024/5019024/",
+        "image": "https://cdn-6.motorsport.com/static/img/amp/5000000/5010000/5019000/5019000/5019024/s6_1000754/1000754.jpg",
+        "sha256": "3fd294d0e56234e8d7e25b090cf501a681c1d9e23574d934265f209baa0de00d",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=2#2015_06_059",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_059_2015-03-01_w0900.webp",
+        "sha256": "64b65d46bd68969f9dbfbec92b1fb2755b080be560f63c26990b8efd502739a9",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/the-jerez-test-in-numbers-who-went-fastest-and-furthest.2p35ssx0F6fpXrZMy46sr2",
+        "image": "https://media.formula1.com/image/upload/f_auto%2Cc_limit%2Cw_1440%2Cq_auto/content/dam/fom-website/manual/teams/Lotus/dcd1503fe360",
+        "sha256": "7a3ea4ae2e4b9e1ba24f2681d9b4475df316cf9393d212cec6c09a782abc2133",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.f1technical.net/forum/viewtopic.php?start=15&t=21396",
+        "image": "https://img1.auto-motor-und-sport.de/Pastor-Maldonado-Lotus-Formel-1-Test-Jerez-2-Februar-2015-fotoshowBigImage-300f52fb-840745.jpg",
+        "sha256": "c9f8dcad806c6fc96e12141d94246a823474dbccbf44895f65e6bc38eee972d7",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/maldonado-confirms-lotus-departure.1gta5NdU0xxN9KAHQGtyVz",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_2048/q_auto/v1740000001/content/dam/fom-website/sutton/2015/Abu%20Dhabi/Friday/dcc1527no554.webp",
+        "sha256": "31a3e96c81949585e62284ead0df5b845937503ee3328c5e2c5b8b30d516ee6f",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.topgear.com/car-news/big-reads/what-goes-behind-scenes-formula-one-race",
+        "image": "https://www.topgear.com/sites/default/files/images/inline-galleries/2015/09/ffac11f285060290e52477e5fe30c59a/f1singa15js_0147.jpg",
+        "sha256": "100e0e899030dd44f81c56194ecd8b7592ee37f911c4cea945b790d25b7d09dc",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=2#2015_06_052",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_052_2015-02-28_w0900.webp",
+        "sha256": "55685fdfceade5721e2be1ce4ef5fd6bf38b54a143a4ab68bcb738564f2692cc",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/formula-1-technical-insight-2015-lotus-e23-5019024/5019024/",
+        "views": [],
+        "note": "Geometría de nariz, tres entradas a la altura del arco y volumen de la tapa del motor."
+      }
+    ],
+    "wheelbaseEstimateM": 3.5
+  },
+  "2015-marussia-mr03b": {
+    "colors": [
+      "#FC492C",
+      "#F4F5F5",
+      "#112B73",
+      "#0B0D13"
+    ],
+    "pattern": "belt",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "second",
+      "pod": "accent",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "second",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "FLEX-BOX",
+      "cover": "airbnb",
+      "nose": "airbnb",
+      "rear": "",
+      "front": "",
+      "endplate": "",
+      "cockpit": ""
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "triangle",
+      "pod": "square",
+      "fin": "small",
+      "exhaust": "single"
+    },
+    "special": [
+      "nose-spacer"
+    ],
+    "notes": "MR03B de Stevens a partir de Silverstone. El morro blanco se alarga con una pieza de transición al monocasco y termina en una punta naranja ancha. Bajo el arco alto se recorta una toma triangular de costados casi verticales. Entradas laterales grandes, de borde blanco, sobre pontones azules. Una línea blanca separa FLEX-BOX del naranja del capó. Espejos claros, ala delantera negra con rectángulos naranjas y ala posterior oscura. Las fotos de Mónaco enseñan el flanco todavía blanco. Las tomas de Monza muestran la planta del 28 y la delimitación de los dos paneles superiores. La trasera se verifica con varios ángulos oblicuos de Mónaco, Hungría, Brasil, Abu Dabi y Suzuka, sin una vista axial completa. Placa trasera bicolor con franja horizontal blanca bajo el cuarto superior azul.",
+    "number": "28",
+    "sources": [
+      {
+        "url": "https://f1statblog.co.uk/2015/12/manor-marussia-2015-head-to-head/",
+        "image": "https://i0.wp.com/f1statblog.co.uk/wp-content/uploads/2015/12/Will_Stevens_driving_the_Manor_F1_MR03B_at_the_British_GP.jpg?fit=1500%2C1000&ssl=1",
+        "sha256": "c46d59d2075486b2db393bbb5c70f96ee49503e40591c1376cbc5a9923af8544",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/will-stevens-q-a-i-want-to-earn-a-career-in-f1.7pJUiZhvDXIRej5AGz3le6",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2015/Britain/Sunday/dcd1505jy855.webp",
+        "sha256": "ca8bc6d93206d54fc13c510e9d42a9a6529366c8f5a4dd640961efbd3d025ebe",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/marussia-over-the-moon-with-stevens-and-merhi.4tsO8sdOLbuUx6n7jWzOEV",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2015/Britain/Saturday/dcd1504jy394.webp",
+        "sha256": "2ac2c6cb601ed363479d0bf01a8ca91eb5fed6306b6975c07e25015c6eff562a",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.salracing.com/story/manor-marussia-f1-team-chooses-mercedes-benz-power-from-2016",
+        "image": "https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1443701750426-PF73G4ORPEFBIQKSWMWD/image-asset.jpeg?format=2500w",
+        "sha256": "301cd643cc39ffeac899fae0410fd3e803dd3047683a5bbafe9dbfb8ff5c9562",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Sparks_fly_Brazil_2015.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Sparks_fly_Brazil_2015.jpg/500px-Sparks_fly_Brazil_2015.jpg",
+        "sha256": "c338e75fb6672d3a3f0551ef912381cf85e549501c4a82f1de57752316f4228c",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.diariomotor.com/competicion/2015/05/23/roberto-merhi-reduce-la-brecha-con-will-stevens-en-clasificacion/",
+        "image": "https://www.diariomotor.com/imagenes/2015/05/roberto-merhi-pirelli-gp-monaco-temporada-2015-QF.jpg?class=XL",
+        "sha256": "388a5da226651cd93db18c95e6936e9fd18aa02380ddaf23a76b1dd6399f36a3",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.motorsport-magazin.com/formel1/news-222919-saisonziel-erreicht-team-analyse-manor-marussia/",
+        "image": "https://images.motorsport-magazin.com/images/1200/900/0712486.jpg",
+        "sha256": "9f4089a32712daa895e8738e8e200761a7557253592a2bf641983b112005f74a",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/abu-dhabi-preview-quotes.3wXxGyrtsaFZK3zgSWnlzl",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/sutton/2015/Russia/Sunday/dcc1511oc1076.webp",
+        "sha256": "213751e9a7d3fed64c92634b42b0c8bd827888a56d35ec5c9694c1cfe79a0d61",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.grandprix247.com/formula-1-news/flex-box-becomes-official-manor-partner",
+        "image": "https://s3-newsifier.ams3.digitaloceanspaces.com/grandprix247.com/images/2025-11/manor-17968-hires.jpg",
+        "sha256": "351370e7e58d1e1d60470db4896b7236df66e00abe7deadcf1998176026a4643",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:0D9A5637_(16265781044).jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/0D9A5637_%2816265781044%29.jpg/500px-0D9A5637_%2816265781044%29.jpg",
+        "sha256": "48b34826daaabb2ff266cc8edd71b6d35ef6fdb78859d607404ea36f05bcd0cb",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/09/05/2015-italian-gp-f1-qualifying/",
+        "image": "https://octanephotos.co.uk/gallery/2015-italian-gp-f1-qualifying/1412LB1D1362.jpg",
+        "sha256": "d0defac7d189647cfbf6c1108b6f7bfc2801f8b149f49ea8db8b274373bae717",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/09/05/2015-italian-gp-f1-qualifying/",
+        "image": "https://octanephotos.co.uk/gallery/2015-italian-gp-f1-qualifying/1412LB1D1501.jpg",
+        "sha256": "79a0c555bcdd2b8089279ffec44bd3592ffb95be279150c3001d3e90e6ced7dd",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/09/26/2015-japanese-gp-f1-practice-3/",
+        "image": "https://octanephotos.co.uk/gallery/2015-japanese-gp-f1-practice-3/1446LB1D2578.jpg",
+        "sha256": "e2158d69de8c0b9ea73b0feab39d9ffbc54b22cfa0ddbf45f01b1b587894bbd4",
+        "views": [
+          "rear3q",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/10/22/2015-usa-gp-thursday-setup/",
+        "image": "https://octanephotos.co.uk/gallery/2015-circuit-of-americas-thursday-setup/1457LB1D8434.jpg",
+        "sha256": "fda2408fd45fd221a383131895f39c9680914d71f3d6dde9f493a46bccb8cf97",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/09/03/2015-italian-gp-f1-thursday-setup/",
+        "image": "https://octanephotos.co.uk/gallery/2015-italian-gp-f1-thursday-setup/1400LB5D8087.jpg",
+        "sha256": "df4ff1bc58d94eeddf03723e68eb0a4566161bf6b6c0f1847d728c1765a49859",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/07/26/2015-hungarian-gp-f1-race/",
+        "image": "https://octanephotos.co.uk/gallery/2015-hungarian-gp-f1-race/1360CB1L7862.jpg",
+        "sha256": "874b4ff2d78b17d520f847e34614c09505c5cb5265096e8060a172bcf29452ec",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/11/27/2015-abu-dhabi-f1-practice-1/",
+        "image": "https://octanephotos.co.uk/gallery/2015-abu-dhabi-f1-p1/1477CB7D1717.jpg",
+        "sha256": "66c5c92358ba2f92453649816df90f894260de4503985b51e2cc573be8b5a273",
+        "views": [
+          "rear3q",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://octanephotos.co.uk/2015/05/09/2015-spanish-gp-f1-qualifying/",
+        "image": "https://octanephotos.co.uk/gallery/2015-spanish-gp-f1-qualifying/1257CB7D7997.jpg",
+        "sha256": "d5d45d1768031692226c0901db80cd78b7d7a19a241108e1fab913d66ba04539",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/tech-analysis-how-manor-concessions-helped-mercedes-build-a-winner-828955/828955/",
+        "views": [],
+        "note": "La revisión de Motorsport identifica la pieza que adapta el monocasco del MR03 a la normativa de 2015."
+      }
+    ],
+    "wheelbaseEstimateM": 3.45
+  },
+  "2015-mclaren-mp4-30": {
+    "colors": [
+      "#171A20",
+      "#C7CBD0",
+      "#F5181F",
+      "#08090B"
+    ],
+    "pattern": "pinstripe",
+    "paint": {
+      "nose": "second",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "second",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "accent",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "",
+      "cover": "Mobil 1",
+      "nose": "Mobil 1",
+      "rear": "",
+      "front": "",
+      "endplate": "Segafredo",
+      "cockpit": "Esso"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "triangle",
+      "pod": "slim",
+      "fin": "none",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "s-duct"
+    ],
+    "notes": "MP4-30 de los primeros ensayos con Honda. Color cromo en lomo y panel de morro, negro grafito en los flancos, línea roja en U alrededor de la nariz larga y dos marcas rojas sobre los pontones. Entrada superior triangular redondeada, laterales altas y recogidas con borde interior recto. El volumen detrás del puesto del piloto se ciñe mucho al motor bajo el rótulo Mobil 1. Espejos rojos, alerones de carbono y CNN en las placas delanteras. En estas pruebas el panel trasero lleva Segafredo y Hilton. La toma oblicua posterior de mayo ya muestra el grafito oscuro, anterior al morro corto de Austria.",
+    "number": "22",
+    "sources": [
+      {
+        "url": "https://www.formula1.com/en/latest/article/mclaren-unveil-evolutionary-mp4-30.C1dZ0fxJza8dhxz1fsjBU",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/manual/teams/McLaren/dcd1529ja221.webp",
+        "sha256": "911b1208566c9fb8e0b46629d76b198202c2c1a673b4c4372e4990a6a719daee",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=2#2015_06_070",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_070_2015-03-01_w0900.webp",
+        "sha256": "52e1e522d74737ba52a1f0c5a3d83d040bdf756634d5ddd17ed848bf715a7b9a",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/mclaren-unveil-evolutionary-mp4-30.C1dZ0fxJza8dhxz1fsjBU",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/manual/teams/McLaren/McLaren%202015%20car%20launch.webp",
+        "sha256": "08752c6b6db56decb5f108a32ae8a699deb2c63e929029b23ed5afc828b90351",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_12&page=2#2015_12_072",
+        "image": "https://www.cr-images.de/images/2015/2015_12/2015_12_072_2015-05-13_w0900.webp",
+        "sha256": "558e4a23351b7fe5a0bf77fa1e853d82dd21e37bcd250388440a4623e4faf211",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_12&page=2#2015_12_079",
+        "image": "https://www.cr-images.de/images/2015/2015_12/2015_12_079_2015-05-13_w0900.webp",
+        "sha256": "7da038e7309e696128d2df0026365a9a7e71fb793179029159d49cedf0c6a326",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.carmagazine.co.uk/car-news/first-official-pictures/mclaren/mclaren-reveals-2015-f1-car-and-bizzarre-promo-vid/",
+        "image": "https://car-images.bauersecure.com/wp-images/10863/1752x1168/03mclaren2015.jpg?mode=max&quality=90&scale=down",
+        "sha256": "d51850104e06c4d21cc2166adb5e735a7442ad397da5bbfdbe40b560514c23c0",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=2#2015_06_065",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_065_2015-03-01_w0900.webp",
+        "sha256": "2a40f6285846f9fee0870f643488162d542f3351f4e4c22c5d940763840f7e2d",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.honda.co.jp/F1/news2015/06/",
+        "image": "https://www.honda.co.jp/F1/news2015/06/images/01.jpg",
+        "sha256": "4885f17d814cc842eb04440a7691466f6c224c7da9c007e5251a99b345c4f7a6",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://global.honda/en/F1/machine/2015_McLarenHondaMP430/",
+        "views": [],
+        "note": "Honda describe el empaquetado Size Zero y las suspensiones del MP4-30."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/mclaren-mp4-30-new-short-nose-design.4SkoZHZsdfyVepRCp3Lqo",
+        "views": [],
+        "note": "Fecha y alcance de la sustitución del morro largo."
+      }
+    ],
+    "wheelbaseEstimateM": 3.5
+  },
+  "2015-mercedes-f1-w06": {
+    "colors": [
+      "#BFC3C6",
+      "#191D21",
+      "#03BDB7",
+      "#0A0D11"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "accent",
+      "frontEnd": "dark",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "silver",
+      "sill": "base"
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "HYBRID",
+      "nose": "PETRONAS",
+      "rear": "PETRONAS",
+      "front": "PETRONAS",
+      "endplate": "EPSON",
+      "cockpit": "BlackBerry"
+    },
+    "shape": {
+      "nose": "short",
+      "intake": "split",
+      "pod": "slim",
+      "fin": "small",
+      "exhaust": "single",
+      "lengthM": 5,
+      "widthM": 1.8
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "monkey-seat"
+    ],
+    "notes": "W06 de Rosberg. Punta corta de plata satinada, extremo suavemente apuntado y pilones de perfil fino, con cámaras en ángulo por encima de los brazos. Bocas laterales reducidas con cuerpo de radiador fino. Toma del arco partida horizontalmente para dos alturas de refrigeración. Sobre el pontón plateado se extiende un degradado turquesa ancho bajo PETRONAS, con remate oscuro en el fondo. Capó grafito con estrella y franja plateada ascendente, placas posteriores plateadas EPSON. Llantas plateadas con ribete turquesa y pequeño alerón central tras el escape.",
+    "number": "6",
+    "sources": [
+      {
+        "url": "https://www.ausmotive.com/2015/02/02/2015-mercedes-amg-f1-w06-revealed.html",
+        "image": "https://www.ausmotive.com/F1/2015/Mercedes-AMG-W06-03.jpg",
+        "sha256": "cb93d9e9faee6e5f5f42ae2911f981fe7bd0015ac7c0c6a6eaf4e44acfaf6ffa",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/nico-rosberg-q-a-mercedes-more-at-home-in-cooler-conditions.1Vud8sPsUpYPjlEhL2ThYK",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2015/China/Friday/dcd1510ap564.webp",
+        "sha256": "d9c20b51348366b42a0ba650ae173253ed2b3ee770780ebb78bfba452a6a6563",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.motorauthority.com/news/1029429_reigning-world-champion-mercedes-amg-reveals-w06-hybrid-2015-formula-one-car",
+        "image": "https://cimg1.ibsrv.net/ibimg/hgm/1920x1080-1/100/499/mercedes-amg-w06-hybrid-2015-formula-one-car_100499045.jpg",
+        "sha256": "1d05cbe8c4c9f7e020716f08a6f3c6951f9da572eae98e6ea08f830efe1b5d99",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=2#2015_06_089",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_089_2015-03-01_w0900.webp",
+        "sha256": "0a8383f4cf22ca08eda07d3e5887bfcc84bcc30554596621263f7c8dad3aa08d",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=2#2015_06_082",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_082_2015-02-28_w0900.webp",
+        "sha256": "fbe2a5bb50e105cded947c97c86f02b2ec09b051f716c5623e041d1b7803800f",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.bol.uol.com.br/fotos/2015/05/23/treino-classificatorio-para-o-gp-de-monaco-235.htm",
+        "image": "https://conteudo.imguol.com.br/c/esporte/2015/05/23/carro-de-nico-rosberg-solta-faiscas-ao-despejar-velocidade-na-reta-1432385347890_1920x1185.jpg",
+        "sha256": "33125a6d5f368b7c9acb243d656bbb16a1b4dd93f43cdf4c2e5321225cf0d49c",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/in-pictures-the-best-of-monte-carlo.2HhMjKfw26t6buOGTUv3HX",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/sutton/2015/Monaco/Sunday/dcd1524my623.webp",
+        "sha256": "890aa65421205880ffa7c07d1219dfa479dfd347df4c3d8674632f1a7f69e326",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/f1-teams-given-triple-exhaust-option/649793/",
+        "image": "https://cdn-9.motorsport.com/static/img/amp/600000/640000/649000/649700/649793/s6_646701/f1-singapore-gp-2015-mercedes-f1-w06-hybrid.jpg",
+        "sha256": "8217554f0abea8cf8a0ee65b6ae4c5a6bd9f0efd0c4a5e581f004cabea065bd5",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/technical-analysis-mercedes-w06-5104346/5104346/",
+        "views": [],
+        "note": "Pilones, toma dividida en altura y radiadores de menor volumen del W06."
+      },
+      {
+        "url": "https://www.f1-fansite.com/f1-cars/mercedes-w06-specifications-information/",
+        "views": [],
+        "note": "Longitud total nominal de la ficha y tipo de suspensión de ambos ejes."
+      }
+    ],
+    "wheelbaseEstimateM": 3.5
+  },
+  "2015-red-bull-rb11": {
+    "colors": [
+      "#13234F",
+      "#632982",
+      "#FFCE0A",
+      "#090D17"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "accent",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "second",
+      "frontEnd": "#EF2131",
+      "rearEnd": "#EF2131",
+      "mirror": "base",
+      "rim": "silver",
+      "sill": "second"
+    },
+    "labels": {
+      "side": "INFINITI",
+      "cover": "Renault",
+      "nose": "TOTAL",
+      "rear": "INFINITI",
+      "front": "Red Bull",
+      "endplate": "TOTAL",
+      "cockpit": "Red Bull"
+    },
+    "shape": {
+      "nose": "short",
+      "intake": "round",
+      "pod": "slim",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "s-duct"
+    ],
+    "notes": "RB11 con la decoración de carrera de Kvyat. La nariz amarilla corta presenta una pequeña extensión central inferior entre pilones retorcidos y una ranura transversal cerca del habitáculo. El halo de color amarillo del arco rodea una boca redonda con un pequeño hueco debajo. Los laterales de los radiadores llevan un degradado púrpura, con el plano alto de azul noche prolongado al capó. Toro rojo con contorno blanco, placas TOTAL rojas y grafismo frontal rojo y blanco entre flaps azules. Las tomas elevadas y de atrás de pretemporada muestran el patrón de camuflaje usado para los ensayos.",
+    "number": "26",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_12&page=3#2015_12_125",
+        "image": "https://www.cr-images.de/images/2015/2015_12/2015_12_125_2015-05-13_w0900.webp",
+        "sha256": "48680ce562132e3dd6e343ece2b2a621fc8261d65bfaeede1dd047dc09446fd2",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.ausmotive.com/2015/03/03/red-bull-racing-rb11-livery-revealed.html",
+        "image": "https://www.ausmotive.com/F1/2015/Red-Bull-Racing-RB11-livery-02.jpg",
+        "sha256": "23f38758dfbc3eaea0112f40a5b5a484a0f1f65c4d0547ff71d3ebd20123cf8d",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.autoweek.com/racing/formula-1/a1864896/red-bull-scrambling-make-nose-changes-2015-f1-car/",
+        "image": "https://hips.hearstapps.com/autoweek/assets/s3fs-public/RB11_LIVERY_03.JPG?resize=640%3A%2A",
+        "sha256": "541c22a7f0ddd5da2c6462944acf7332fc2dc9984cd7503c61497e4ccdd5bcb3",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_12&page=3#2015_12_136",
+        "image": "https://www.cr-images.de/images/2015/2015_12/2015_12_136_2015-05-12_w0900.webp",
+        "sha256": "aaec1e14541484e3d5ba0c14da80fe6c6f90f7daf1169761dde05d368268b3ff",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=3#2015_06_112",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_112_2015-03-01_w0900.webp",
+        "sha256": "80fde6accd86856e940bcde8931e9dce96b535c49165f0b7a2c44431be3b788e",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_12&page=3#2015_12_134",
+        "image": "https://www.cr-images.de/images/2015/2015_12/2015_12_134_2015-05-12_w0900.webp",
+        "sha256": "c250ace04e0e0247d4744f8173c33f160787b607eedd13dc82de2611d7afcbe4",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/surprises-from-car-launches-unveilings.2OMCNfP6ukiQ0m8I2AUo6A",
+        "image": "https://media.formula1.com/image/upload/f_auto%2Cc_limit%2Cw_1440%2Cq_auto/f_auto/q_auto/content/dam/fom-website/manual/Misc/Surprises%20from%20launches/dcd1501fe223",
+        "sha256": "636514425918101e1d3887b7a52b34e162b2c60a5202d4e5edda82aa151885d6",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.f1technical.net/forum/viewtopic.php?start=810&t=21387",
+        "image": "https://img1.auto-motor-und-sport.de/Daniil-Kvyat-Red-Bull-Formel-1-GP-Singapur-18-September-2015-fotoshowImage-99a0067b-897531.jpg",
+        "sha256": "6ad0e86ebe9590646fce9e520b7b0c52db91087ff89abf927b85e2cf03766c89",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_12&page=3#2015_12_129",
+        "image": "https://www.cr-images.de/images/2015/2015_12/2015_12_129_2015-05-12_w0900.webp",
+        "sha256": "dc95584a6759b4aaaff33647404f6c07e53800bbae95ce394c2507a479683859",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/technical-analysis-red-bull-rb11-5104347/5104347/",
+        "views": [],
+        "note": "Análisis de los pilones, conducto en S, geometría de suspensión e intercambiadores."
+      }
+    ],
+    "wheelbaseEstimateM": 3.5
+  },
+  "2015-sauber-c34": {
+    "colors": [
+      "#123B98",
+      "#FFCD08",
+      "#FAFBFD",
+      "#0B121C"
+    ],
+    "pattern": "blocks",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "accent",
+      "rearWing": "dark",
+      "frontEnd": "accent",
+      "rearEnd": "accent",
+      "mirror": "second",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "Banco do Brasil",
+      "cover": "oerlikon",
+      "nose": "Sauber",
+      "rear": "Sauber F1 Team",
+      "front": "",
+      "endplate": "Silanna",
+      "cockpit": "Silanna"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "triangle",
+      "pod": "slim",
+      "fin": "small",
+      "exhaust": "single",
+      "lengthM": 5.3
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear"
+    ],
+    "notes": "C34 de Nasr observado en Jerez y Baréin. La nariz baja se proyecta hacia delante entre dos pilones verticales con una prolongación de punta ovalada. La entrada de aire superior triangular tiene apoyo estrecho y conducto pequeño inferior. Pontones azules, compactos y muy recogidos al final, con cartela amarilla oblicua dentro de otra blanca. Los espejos amarillos y placas Silanna blancas contrastan con el cuerpo azul. El morro de presentación era liso, más tarde recibió un borde amarillo y una punta corta. Flap trasero de Banco do Brasil visible por detrás. Planta obtenida desde arriba con ligera oblicuidad.",
+    "number": "12",
+    "sources": [
+      {
+        "url": "https://www.formula1.com/en/latest/article/in-quotes-saturday-in-sakhir.1AvjfE5eWgJaPHQlTO5QJY",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/sutton/2015/Bahrain/Saturday/dcd1518ap765.webp",
+        "sha256": "4683e21175a40ff5f83722fb0b19a8ac59010fac28b2619356f853efc28bf0df",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/sauber-unveil-newly-liveried-c34.3zK6sncNj3fJGgFOHhsKCC",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/manual/teams/Sauber/dcd1530ja06.webp",
+        "sha256": "b7bb563430d3f04eb3fbb636b409c4abd231b7e20d9d15fc13276a57fd2fce32",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://gtspirit.com/2015/01/31/official-2015-sauber-c34-f1-car/",
+        "image": "https://www.gtspiritmedia.com/gtspirit/uploads/2015/01/Sauber_C34_Front_02-696x385.jpg",
+        "sha256": "c1ef8aabed4e2d1c7cfcb00fe9c266718fd437ae6a9259084ad45e9f91821244",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=3#2015_06_130",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_130_2015-03-01_w0900.webp",
+        "sha256": "12052bd24eebba4eb0af7674cfc7f42ce8ca0db807bd73ed61e8feaea1cc3ecc",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_12&page=3#2015_12_137",
+        "image": "https://www.cr-images.de/images/2015/2015_12/2015_12_137_2015-05-12_w0900.webp",
+        "sha256": "3f04dd36e0a3b2fe62b037235e02f1e2e4a3b2caba42fc7c6c4ca4419843ab5c",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/vettel-keeps-ferrari-on-top-on-rain-hit-second-day.6CtJkyAJYV4B1GiMVnwr4e",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/manual/teams/Sauber/dcd1502fe251.webp",
+        "sha256": "246f5b4db637f435a5b2b78edba8e840ae942eafcdf6d876cffb50c6ad8cc5a3",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=3#2015_06_129",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_129_2015-03-01_w0900.webp",
+        "sha256": "2813d417fe741f14a8215ec9a9eeaac37389e432a3fe39d37b8836524ee95200",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.redbull.com/int-en/galleries/sauber-team-profile-best-pictures",
+        "image": "https://img.redbull.com/images/q_auto%2Cf_auto/redbullcom/2015/02/02/1331702978116_9/sauber-c34-jerez",
+        "sha256": "22ec81c8e1f04f9946df01a8b15488c6fbe16e156d33d2d95b1d25b524fa2008",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/1024/sauber-c34",
+        "views": [],
+        "note": "F1Technical aporta longitud de 5,30 m y geometría de suspensión."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/sauber-unveil-newly-liveried-c34.3zK6sncNj3fJGgFOHhsKCC",
+        "views": [],
+        "note": "La presentación describe una boca más baja y menor volumen lateral y trasero."
+      }
+    ],
+    "wheelbaseEstimateM": 3.5
+  },
+  "2015-toro-rosso-str10": {
+    "colors": [
+      "#162146",
+      "#B70B21",
+      "#F4C459",
+      "#0B0D13"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "accent",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "second",
+      "frontEnd": "dark",
+      "rearEnd": "second",
+      "mirror": "base",
+      "rim": "gold"
+    },
+    "labels": {
+      "side": "Red Bull",
+      "cover": "RENAULT",
+      "nose": "CEPSA",
+      "rear": "CEPSA",
+      "front": "Red Bull",
+      "endplate": "CEPSA",
+      "cockpit": "NOVA Chemicals"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "small",
+      "exhaust": "single"
+    },
+    "special": [],
+    "notes": "STR10 de Sainz en configuración de carrera. Tras los primeros ensayos el morro largo dio paso a una punta central dorada corta con un pequeño orificio, rodeada por los dos soportes. Arco alto con entrada ovalada, hombros redondeados y salida bajo el arco. Dos trazos rojo y dorado discurren sobre azul noche. El toro ilustrado cubre el motor por encima del rótulo Renault. Placas CEPSA rojas, aleta delantera con SAPINDA y llantas doradas. La toma superior de la presentación de Jerez corresponde al morro largo y sirve de referencia de pintura.",
+    "number": "55",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_12&page=4#2015_12_174",
+        "image": "https://www.cr-images.de/images/2015/2015_12/2015_12_174_2015-05-13_w0900.webp",
+        "sha256": "fa23521874442df277557d4ebfdb907b1877a781e3d979b08ab82755bcaab661",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://nl.motorsport.com/f1/news/f1-liverys-toro-rosso-alphatauri-door-de-jaren-heen/10429619/",
+        "image": "https://cdn-7.motorsport.com/images/amp/0oAeLQbY/s6/f1-italian-gp-2015-carlos-sain.jpg",
+        "sha256": "12d23ab35e82dee72951141e074ead76b2b35d80e135f8d303dc987b61e7b7e2",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/winners-and-losers-japan.MId9S0J5ZH0NDB7pgXuCX",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2015/Japan/Sunday/dcd1527se313.webp",
+        "sha256": "cc051b604e5904c55d0db5c4b3e6eea478ddba338a3fdfc9376ae25e42970659",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=4#2015_06_152",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_152_2015-03-01_w0900.webp",
+        "sha256": "609d03c67f24c1c9a68508421436c938da1ed404d76b9e9734f167bbafc62b01",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_12&page=4#2015_12_161",
+        "image": "https://www.cr-images.de/images/2015/2015_12/2015_12_161_2015-05-12_w0900.webp",
+        "sha256": "cbb0a5c49cb81109d7f5e808a3913084ea1779ffc2b2fc93c6045b3d9b9c7788",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://jhonmotorsports.blogspot.com/2016/09/top-six-best-toro-rosso-f1-cars-ever.html",
+        "image": "https://4.bp.blogspot.com/-whBz1EaApcU/VP5U2sEmsyI/AAAAAAAAEIo/IrlEv3WQyCwNmwV9gus37gzPS1rchy6vQCPcB/s1600/str10-2015-toro-rosso-CS.jpeg",
+        "sha256": "3a107b28784566ca1fb7f8498317364d2fedcd60cfdd36f62d20f69d61187aa4",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=3#2015_06_150",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_150_2015-02-28_w0900.webp",
+        "sha256": "d1bea7e2dba9187af591dba1dbf501ef953241c2f6e1e718f027d42c10052d38",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=4#2015_06_155",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_155_2015-03-01_w0900.webp",
+        "sha256": "7b4ca9f3df9d6afd7c34643b2248eba2e2565ab2212cae8d8579900c4c7dc0fa",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=4#2015_06_156",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_156_2015-03-01_w0900.webp",
+        "sha256": "902d0fe707aef402ee1f50614a2d2d17ffffbb40520aaae5574ac3bf6199ec39",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/toro-rosso-brings-brand-new-2015-formula-1-car-for-last-test-5016890/5016890/",
+        "views": [],
+        "note": "Cambio al morro corto con apéndice y revisión de la refrigeración antes de la primera carrera."
+      }
+    ],
+    "wheelbaseEstimateM": 3.55
+  },
+  "2015-williams-fw37": {
+    "colors": [
+      "#F7F9FA",
+      "#77D0E8",
+      "#E62336",
+      "#0F1A2C"
+    ],
+    "pattern": "stripes",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "carbon",
+      "rearWing": "dark",
+      "frontEnd": "carbon",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "Rexona",
+      "cover": "randstad",
+      "nose": "ORIS",
+      "rear": "MARTINI",
+      "front": "Rexona",
+      "endplate": "Genworth",
+      "cockpit": "PETROBRAS"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "round",
+      "pod": "rounded",
+      "fin": "small",
+      "exhaust": "single",
+      "lengthM": 5
+    },
+    "special": [
+      "martini-stripes",
+      "pushrod-front",
+      "pullrod-rear"
+    ],
+    "notes": "FW37 de Bottas. La punta corta se prolonga en un apéndice blanco de sección reducida entre grandes vanos en U. El ala delantera es negra en toda su anchura. Doble ribete de azul marino, celeste y rojo desde el frente a cada lado del habitáculo, reunido en una banda diagonal ancha sobre el extremo posterior. Toma redonda alta sobre una segunda abertura menor. Perfil exterior de los radiadores blanco y convexo, con Rexona centrado. Placas traseras negras con Genworth y Wihuri. El dorsal ocupa el frontal y el borde delantero del pontón.",
+    "number": "77",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=4#2015_06_170",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_170_2015-03-01_w0900.webp",
+        "sha256": "5699d05dae82c8a5fb0b3ea05be9455547828d287c49c207a2d8fbfcc1b5a522",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.ausmotive.com/2015/02/01/2015-williams-fw37-revealed.html",
+        "image": "https://www.ausmotive.com/F1/2015/Williams-FW37-01.jpg",
+        "sha256": "a81d729608fd098e2369165120bc35e60ab4b351773328936f7311e0ba055e5a",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.motorauthority.com/news/1096422_williams-is-first-to-reveal-its-2015-formula-one-car",
+        "image": "https://cimg2.ibsrv.net/ibimg/hgm/1920x1080-1/100/497/williams-fw37-2015-formula-one-car_100497902.jpg",
+        "sha256": "9a2cb282dd511daca8823f886e85c05a2519e2f69d3731e901e5cfc444084913",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=4#2015_06_165",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_165_2015-03-01_w0900.webp",
+        "sha256": "9b899e0fd994fff4a4f4b4c3b862519b47b691123490e76d0ce6b5c5a998ec68",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_12&page=4#2015_12_193",
+        "image": "https://www.cr-images.de/images/2015/2015_12/2015_12_193_2015-05-12_w0900.webp",
+        "sha256": "14c6c77c2d1dd49ec4ef2c271337664e9042db948c363313b195835aed71294f",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/f1-qualifying-analysis-bottas-shines-in-sochi.5Tsdzh1oUjS0V7YUs0YAAZ",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/sutton/2015/Russia/Saturday/dcc1510oc168.webp",
+        "sha256": "8f47e1ded7fb59f696d56e7114221a3c7beedb1afa5c21fb26f831c99e8bd5b7",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/bottas-confident-he-is-fit-to-race.7ngpu03q7wXAveAic1qHY2",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/sutton/2015/Australia/dcd1513ma1269.webp",
+        "sha256": "0ab7241885b2ed325bac531818f24d3acf53e80bc1b5d72cd2af2cf2814ab6a6",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_06&page=4#2015_06_167",
+        "image": "https://www.cr-images.de/images/2015/2015_06/2015_06_167_2015-03-01_w0900.webp",
+        "sha256": "b528ed17b0dc1c851986b4bcb40695df78d7b2cfbf1775af0e889b21acc9ec3e",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2015_12&page=4#2015_12_191",
+        "image": "https://www.cr-images.de/images/2015/2015_12/2015_12_191_2015-05-12_w0900.webp",
+        "sha256": "6bc3e497a748891b81ee99997d63f161f16325555a5b2e5e253de658d1921be1",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/williams-fw37-stub-nose.C23rDWmTDZJ9YeQPU4N1j",
+        "views": [],
+        "note": "La FIA especificó dos áreas de control. Williams usó una punta de sección mínima para la primera."
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/tech-insight-and-video-williams-fw37-launch-5053583/5053583/",
+        "views": [],
+        "note": "Pilones en U, ángulos y sección transversal del morro."
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/1018/williams-fw37",
+        "views": [],
+        "note": "Longitud total nominal de la ficha y tipo de suspensión de ambos ejes."
+      }
+    ],
+    "wheelbaseEstimateM": 3.5
+  }
+}

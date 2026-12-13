@@ -1,0 +1,1383 @@
+{
+  "2001-arrows-a22": {
+    "colors": [
+      "#F58224",
+      "#181618",
+      "#F9F9F5",
+      "#131214"
+    ],
+    "pattern": "belt",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "second",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "dark",
+      "frontEnd": "base",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "orange",
+      "cover": "chello",
+      "nose": "LOST BOYS",
+      "rear": "orange",
+      "front": "EUROBET",
+      "endplate": "LOST BOYS",
+      "cockpit": "EUROBET"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "square",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Punta estrecha y sección central del alerón deprimida, con canto naranja. Bocas de pontón rectangulares, tapa naranja brillante con chello y firma de Red Bull bajo el borde del airbox. La franja negra incluye un marco fino para EUROBET. Se conserva la configuración habitual, sin el ala que se probó en el morro en Mónaco.",
+    "wheelbaseM": 2.995,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_001",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Enrique Bernoldi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_002",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Enrique Bernoldi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_003",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Enrique Bernoldi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.officinacaira.com/inventory/arrows-a22-03",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "1bb0ea658054368b730a",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.racecarsdirect.com/Advert/Details/147683/f1-arrows-a22-no-8-and-no3",
+        "views": [
+          "rear",
+          "detail"
+        ],
+        "samples": [
+          {
+            "id": "eee586cd5f594bca326e",
+            "views": [
+              "rear",
+              "detail"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/autosport-podcast-ranking-the-top-10-arrows-f1-drivers/10352291/",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Hockenheim_Classics_001_Arrows_F1.jpg",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jos-verstappen-arrows-a22-asiatech-during-the-monaco-foto-jornal%C3%ADstica/2232193554",
+        "views": [
+          "top"
+        ],
+        "note": "Mónaco, vista de la tapa del motor."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Arrows_A22",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "2001-bar-003": {
+    "colors": [
+      "#F7F7F4",
+      "#D52523",
+      "#BCA77A",
+      "#13151B"
+    ],
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "white",
+      "frontEnd": "white",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "rim": "silver",
+      "pylon": true
+    },
+    "labels": {
+      "side": "LUCKY STRIKE",
+      "cover": "HONDA",
+      "nose": "LUCKY STRIKE",
+      "rear": "LUCKY STRIKE",
+      "front": "LUCKY STRIKE",
+      "endplate": "BRIDGESTONE",
+      "cockpit": "TISCALI"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Toma ovalada con base estrecha y borde adelantado, lámpara sobre arco negro. HONDA en rojo con línea negra y oro a lo largo de la tapa y discreta inscripción WORLD ONLINE. El aro rojo de Lucky Strike está recortado por el borde superior del pontón. TISCALI en negro delante de las entradas, espejos oscuros y frente blanco.",
+    "wheelbaseM": 3.05,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_007",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Olivier Panis. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_008",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Olivier Panis. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_009",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Jacques Villeneuve. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.fedef1.com/teams/bar2001.html",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/archive-why-bars-first-podium-wasnt-a-turning-point-for-villeneuve/6504921/",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:005_2A_(8968624845).jpg",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:2001_Spanish_Grand_Prix_(8969786816).jpg",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Villeneuve_2001_England_02_PHC.jpg/Search:Team:BAR%20Year:2001/p14x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "0dfaf9f6073bde3f1a45",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Silverstone, Villeneuve. Plano posterior con lluvia. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/BAR_003",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "2001-benetton-b201": {
+    "colors": [
+      "#309BD3",
+      "#2B4481",
+      "#FDFDFD",
+      "#171B44"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "second",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "base",
+      "frontEnd": "white",
+      "rearEnd": "white",
+      "mirror": "base",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "Marconi",
+      "cover": "MILD SEVEN",
+      "nose": "elf",
+      "rear": "MILD SEVEN",
+      "front": "Vodafone",
+      "endplate": "Vodafone",
+      "cockpit": "elf"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Último Benetton. Degradado de azul celeste en altura a marino en el pontón redondeado. Texto Marconi en blanco, KOREAN AIR bajo el pequeño elf y Vodafone en las placas blancas de las dos alas. Borde frontal arqueado y morro azul. La batalla se estima por proporción entre ejes y ruedas. Batalla aproximada, 480/104 px en el segundo perfil del Benetton.",
+    "wheelbaseEstimateM": 3.03,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_012",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Jenson Button. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_013",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Jenson Button. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_014",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Jenson Button. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://fr.motorsport.com/f1/news/jour-benetton-derniere-monoplace-histoire-2001/4332930/",
+        "views": [
+          "top",
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://exclusivecarregistry.com/model/benetton/b201",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Button_2001_French_Grand_Prix.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://es.motorsport.com/f1/news/b201-benetton-renault-historia-f1-2001-1004105/1644052/",
+        "views": [
+          "front3q"
+        ],
+        "samples": [
+          {
+            "id": "225bdbfd3f2ed137378e",
+            "views": [
+              "front3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_015",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Button_2001_England_01_PHC.jpg/Search:Team:Benetton%20Year:2001/p1x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "8eb4853ad3c59a4273c4",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Silverstone, Button. Rotulación de la zaga. Foto de Paul-Henri Cahier."
+      }
+    ]
+  },
+  "2001-jaguar-r2": {
+    "colors": [
+      "#237849",
+      "#F9F9F6",
+      "#BF1E2C",
+      "#17352B"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "white",
+      "frontEnd": "white",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "gold"
+    },
+    "labels": {
+      "side": "HSBC",
+      "cover": "JAGUAR",
+      "nose": "BECK’S",
+      "rear": "HSBC",
+      "front": "HSBC",
+      "endplate": "AT&T",
+      "cockpit": "AT&T Business"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "triangle",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "high"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "La franja blanca rodea los costados por debajo de un estrecho perfil verde. Círculo de Beck’s sobre el deflector, felino blanco sobre el capó, AT&T junto al habitáculo y llantas doradas. El ala delantera es verde en el centro y blanca en los extremos. Vista superior a partir de la presentación y la fotografía del coche de exhibición. Batalla aproximada, 488/106 px en el perfil del dorsal 18.",
+    "wheelbaseEstimateM": 3.02,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_025",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Pedro De La Rosa. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_026",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Pedro De La Rosa. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_027",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Pedro De La Rosa. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.officinacaira.com/inventory/jaguar-r2-06",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Pedro_de_la_Rosa_2001_Canada.jpg",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jaguar_R2_of_Pedro_de_la_Rosa_at_the_2026_Adelaide_Motorsport_Festival_(028A6819).jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/364145",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Presentación del Jaguar número 18. Revs Institute."
+      },
+      {
+        "url": "https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/356294",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "note": "Ángulo alto de la presentación. Revs Institute."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_028",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Eddie Irvine. Foto de Carsten Riede."
+      }
+    ]
+  },
+  "2001-jordan-ej11": {
+    "colors": [
+      "#FBE817",
+      "#131211",
+      "#DA2923",
+      "#111113"
+    ],
+    "pattern": "diagonal",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "base",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "BENSON & HEDGES",
+      "cover": "Deutsche Post",
+      "nose": "B&H",
+      "rear": "BENSON & HEDGES",
+      "front": "BENSON",
+      "endplate": "DANZAS",
+      "cockpit": "MasterCard"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "triangle",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "high"
+    },
+    "special": [
+      "shark",
+      "pod-winglets"
+    ],
+    "notes": "La decoración del EJ11 sustituye la avispa por un tiburón amarillo con dientes blancos triangulares sobre boca roja y negra. Morro fino y aireado, pilares negros de perfil curvo y alerón con centro muy bajo. Deutsche Post sobre la toma y franja Honda roja debajo. La batalla publicada supera tres metros sin cifra exacta. Batalla aproximada, 473/100 px en el perfil del EJ11 de Spa.",
+    "wheelbaseEstimateM": 3.1,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_030",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Jean Alesi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_031",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Jean Alesi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_032",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Jean Alesi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_033",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.racecarsdirect.com/Advert/Details/107197/formula-one-jordan-ej11-show-car",
+        "views": [
+          "rear",
+          "top",
+          "cockpit"
+        ],
+        "samples": [
+          {
+            "id": "c916d9dda2144a4d0776",
+            "views": [
+              "rear"
+            ]
+          },
+          {
+            "id": "bb89e31d6f200fd6d7d7",
+            "views": [
+              "top",
+              "cockpit"
+            ]
+          }
+        ],
+        "note": "Unidad de exhibición."
+      },
+      {
+        "url": "https://global.honda/jp/F1/machine/2001_JordanHondaEJ11/",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:2001_Spanish_Grand_Prix_(8968865341).jpg",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jarno-trulli-jordan-ej11-honda-leads-mika-h%C3%A4kkinen-foto-jornal%C3%ADstica/2232193786",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Trulli en el grupo de Mónaco."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_034",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/heinz-harald-frentzen-jordan-honda-ej11-grand-prix-foto-jornal%C3%ADstica/893469642",
+        "views": [
+          "front"
+        ],
+        "note": "Frentzen, Mónaco, mayo de 2001. Tipo de letra del frontal y sección hundida central."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jordan-ej11-f1-car-in-the-studio-united-kingdom-5th-foto-jornal%C3%ADstica/2282715924",
+        "views": [
+          "front",
+          "detail"
+        ],
+        "note": "Vista de estudio, 2011. Rotulación alternativa y proporciones del plano delantero."
+      },
+      {
+        "url": "https://bang-theautogeek.blogspot.com/2022/04/jordan-honda-ej11-2001.html",
+        "views": [
+          "top",
+          "side"
+        ],
+        "note": "Variante de Indianápolis, dorsal conmemorativo 200 de Alesi. Se toma la forma de la boca, no esa rotulación excepcional."
+      },
+      {
+        "url": "https://www.atlasf1.com/news/2001/features/teams/jordan.html",
+        "views": [],
+        "note": "Límite inferior de la batalla."
+      }
+    ]
+  },
+  "2001-mclaren-mp4-16": {
+    "colors": [
+      "#B8BFC3",
+      "#191A1E",
+      "#EA312C",
+      "#121216"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "second",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "base",
+      "frontEnd": "second",
+      "rearEnd": "second",
+      "mirror": "base",
+      "rim": "silver",
+      "pylon": true
+    },
+    "labels": {
+      "side": "West",
+      "cover": "Mobil 1",
+      "nose": "Mobil 1",
+      "rear": "West",
+      "front": "Mobil",
+      "endplate": "Schüco",
+      "cockpit": "SIEMENS"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "triangle",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "La base plata continúa por encima de los pontones negros y se corta en dos chevrones naranja detrás del cockpit. Panel West oval, Siemens mobile delante y Mercedes-Benz debajo de Mobil 1. Alerón delantero con centro bajo, dos puntales negros y punta roja. La unidad de subasta emplea David en lugar del patrocinador habitual.",
+    "wheelbaseM": 3.074,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_036",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_037",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_038",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Mika Hakkinen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://rmsothebys.com/auctions/mu22/lots/r0046-2001-mclaren-mp416/",
+        "views": [
+          "rear3q",
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "059f20e72139d6ad3e49",
+            "views": [
+              "rear3q"
+            ]
+          },
+          {
+            "id": "03cb45f15bd96b3902bf",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://rmsothebys.com/auctions/ml25/lots/r0030-2001-mclaren-mp416/",
+        "views": [
+          "cockpit"
+        ],
+        "samples": [
+          {
+            "id": "ee8c74d478aa68fe794b",
+            "views": [
+              "cockpit"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.autoevolution.com/news/race-winning-2001-mclaren-mp4-16-is-looking-for-a-new-owner-deep-pockets-are-required-203646.html",
+        "views": [
+          "top"
+        ],
+        "samples": [
+          {
+            "id": "e879bd031a3d27b25a6a",
+            "views": [
+              "top"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Coulthard_2001_Monaco_02_PHC.jpg/Search:Team:McLaren%20Year:2001/p17x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "d7cc9046d94498da29ac",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Mónaco, Coulthard. Ala posterior y difusor. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Hakkinen_2001_Belgium_01_PHC.jpg/Search:Team:McLaren%20Year:2001/p22x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "7aa572f17bfc982725eb",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Spa, Häkkinen. Ruedas y suspensión. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/McLaren_MP4-16",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "2001-minardi-ps01": {
+    "colors": [
+      "#161518",
+      "#FBFBF8",
+      "#F3CF22",
+      "#0C0D10"
+    ],
+    "pattern": "spine",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "EUROPEAN",
+      "cover": "",
+      "nose": "EUROPEAN",
+      "rear": "EUROPEAN",
+      "front": "The Fourth Estate",
+      "endplate": "EUROPEAN",
+      "cockpit": "F1-Sales.com"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "triangle",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Inicio de la campaña de Alonso. Negro con triángulo plata sobre la punta del morro y letras blancas EUROPEAN. Gran arco de admisión con hueco triangular. Los deflectores rodean la entrada y el borde de la tapa desciende hacia el interior. El chasis expuesto permite ver el difusor y la suspensión. Batalla aproximada, 469/103 px en el perfil inicial del PS01.",
+    "wheelbaseEstimateM": 3,
+    "sources": [
+      {
+        "url": "https://www.autosport.com/f1/news/alonso-showed-championship-credentials-in-first-f1-race-ex-minardi-boss/10447212/",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "72842822fb478da381ae",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://soymotor.com/f1/noticias/los-coches-de-fernando-alonso-en-la-formula-1",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File%3AMinardi_PS01_rear-left_2017_Museo_Fernando_Alonso.jpg",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/nascar/news/ex-minardi-f1-driver-tarso-marques-to-make-nascar-cup-debut/8816325/",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:European_Minardi_F1_PS01_(8969498872).jpg",
+        "views": [
+          "rear",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/tight-cockpit-side-view-of-fernando-alonso-from-foto-jornal%C3%ADstica/2217628489",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Detalle del puesto de Alonso."
+      },
+      {
+        "url": "https://www.motor.es/formula-1/temporada-milagrosa-fernando-alonso-minardi-contada-protagonistas-202290173.html",
+        "views": [
+          "side"
+        ],
+        "samples": [
+          {
+            "id": "afada23d2ed3473f4d97",
+            "views": [
+              "side"
+            ]
+          }
+        ],
+        "note": "Dorsal 21 al inicio de temporada."
+      },
+      {
+        "url": "https://www.minardi.it/en/minardi-ps01-fernando-alonsos-star-is-born/",
+        "views": [],
+        "note": "Historia del chasis y su evolución de transmisión."
+      }
+    ]
+  },
+  "2001-minardi-ps01b": {
+    "colors": [
+      "#171619",
+      "#F4F3F4",
+      "#F4C915",
+      "#0C0D0E"
+    ],
+    "pattern": "spine",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "EUROPEAN",
+      "cover": "MAGNUM",
+      "nose": "EUROPEAN",
+      "rear": "EUROPEAN",
+      "front": "MAGNUM",
+      "endplate": "Leaseman",
+      "cockpit": "F1-Sales.com"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "triangle",
+      "pod": "slim",
+      "fin": "none",
+      "exhaust": "low",
+      "derivedFrom": "2001-minardi-ps01",
+      "wheelbaseOffsetM": -0.028
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Spa-Francorchamps. Recoge la caja de cambios revisada, la cola más compacta y los 28 mm menos de distancia entre ejes que documenta Minardi. MAGNUM amarillo en la tapa del motor de los coches de Alonso y Marques sobre el negro. La vista superior y el difusor se apoyan en el PS01 por continuidad de volúmenes. Batalla aproximada, batalla estimada del PS01 menos 28 mm, compatible con unos 466/102 px en el PS01B.",
+    "wheelbaseEstimateM": 2.972,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_041",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Fernando Alonso. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_042",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Fernando Alonso. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_043",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Fernando Alonso. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_044",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Tarso Marques. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_046",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Tarso Marques. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File%3AMinardi_PS01_rear-left_2017_Museo_Fernando_Alonso.jpg",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Geometría general de la zaga de un PS01 expuesto."
+      },
+      {
+        "url": "https://www.autosport.com/nascar/news/ex-minardi-f1-driver-tarso-marques-to-make-nascar-cup-debut/8816325/",
+        "views": [
+          "top"
+        ],
+        "note": "Planta de la familia PS01 de 2001."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/alex-yoong-european-minardi-ps01b-united-states-foto-jornal%C3%ADstica/2176532476",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "note": "PS01B de Yoong en Indianápolis."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_045",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Tarso Marques. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Alonso_2001_Belgium_01_PHC.jpg/Search:Team:Minardi%20Year:2001/p1x20",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "2552e258699036e8aeb2",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ],
+        "note": "Spa, Alonso. Toma oblicua de la segunda versión. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/alex-yoong-european-minardi-ps01b-japanese-grand-foto-jornal%C3%ADstica/2176533632",
+        "views": [
+          "rear",
+          "top"
+        ],
+        "note": "Suzuka, Yoong. Zaga y cubierta desde arriba, tras la revisión de la caja."
+      },
+      {
+        "url": "https://www.minardi.it/en/minardi-ps01-fernando-alonsos-star-is-born/",
+        "views": [],
+        "note": "Minardi confirma la reducción de 28 mm en la batalla de la versión B."
+      }
+    ]
+  },
+  "2001-prost-ap04": {
+    "colors": [
+      "#244BA7",
+      "#12245C",
+      "#E04829",
+      "#10142F"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "dark",
+      "frontEnd": "base",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "PROST",
+      "cover": "acer",
+      "nose": "PSN",
+      "rear": "PSN",
+      "front": "PSN",
+      "endplate": "DARK DOG",
+      "cockpit": "Adecco"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "triangle",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Azul eléctrico metalizado con caída hacia violeta. Óvalo punteado PROST en el pontón, escudo PSN y fondo rojo de Adecco sobre el deflector. Perfil frontal negro y azul con labio claro. Zaga muy estrecha y ala alta. La unidad de Alesi en Barcelona conserva las inscripciones de la primera parte del año.",
+    "wheelbaseM": 3.18,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_047",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Luciano Burti. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_048",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Luciano Burti. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=1#2001_02_050",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Heinz-Harald Frentzen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.autosport.com/wrc/news/what-could-have-been-the-f1-to-wrc-switch-that-didnt-come-off/10575060/",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jean_Alesi_2001_Canada.jpg",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jean_Alesi,_Prost_AP04,_Friday_practice_session_(8968562395).jpg",
+        "views": [
+          "top",
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://fr.motorsport.com/f1/news/burti-survecu-securite-crash-senna/4332745/",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "cbffe3d72970e8117480",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/tom%C3%A0%C5%A1-enge-prost-ap04-acer-during-the-italian-gp-at-foto-jornal%C3%ADstica/2232120682",
+        "views": [
+          "top"
+        ],
+        "note": "Monza, Enge. Planta casi perpendicular."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/monaco-grand-prix-monte-carlo-monaco-24-27-may-2001-foto-jornal%C3%ADstica/2229448313",
+        "views": [
+          "top"
+        ],
+        "note": "Mónaco, Alesi. Vista elevada en Mirabeau."
+      },
+      {
+        "url": "https://fastestlaps.com/models/prost-ap04",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ],
+    "missingViews": [
+      "rear"
+    ],
+    "search": "2001 Prost AP04 F1 rear Grand Prix car photos"
+  },
+  "2001-sauber-c20": {
+    "colors": [
+      "#253D84",
+      "#079B99",
+      "#FCD92D",
+      "#151B36"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "white",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "base",
+      "frontEnd": "second",
+      "rearEnd": "base",
+      "mirror": "#C62234",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "Red Bull",
+      "nose": "CREDIT SUISSE",
+      "rear": "CREDIT SUISSE",
+      "front": "CREDIT SUISSE",
+      "endplate": "PETRONAS",
+      "cockpit": "21.net"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "round",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "twin-keel",
+      "pod-winglets"
+    ],
+    "notes": "Desarrollo de la doble quilla del C19. Nariz muy fina blanca sobre el perfil central hundido del alerón blanco y azul. Entrada superior circular, flanco azul metalizado con panel turquesa y flecha clara en la parte alta. CREDIT SUISSE sustituye a Parmalat. Cuerpo de pontón sinuoso terminado en un estrechamiento delante de las ruedas traseras.",
+    "wheelbaseM": 3.04,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=2#2001_02_051",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Nick Heidfeld. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=2#2001_02_052",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Nick Heidfeld. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=2#2001_02_054",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Kimi Raikkonen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.raceteq.com/articles/2025/02/sergio-rinland-interview-2025",
+        "views": [
+          "top",
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://au.motorsport.com/f1/news/friday-favourite-the-brief-f1-pairing-that-brought-fun-to-sauber/10532284/",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/the-twin-keel-car-that-took-sauber-to-new-heights-5113953/5113953/",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Kimi_Raikkonen,_Sauber_Petronas_C20_(8968309513).jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Kimi_Raikkonen,_Sauber_Petronas_C20_(8969844988).jpg",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Sauber_C20",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "2001-williams-fw23": {
+    "colors": [
+      "#F6F5F1",
+      "#192253",
+      "#9DA5B1",
+      "#111421"
+    ],
+    "pattern": "diagonal",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "second",
+      "pod": "second",
+      "cover": "second",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "second",
+      "rearEnd": "second",
+      "mirror": "base",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "COMPAQ",
+      "cover": "Allianz",
+      "nose": "BMW Power",
+      "rear": "COMPAQ",
+      "front": "NORTEL",
+      "endplate": "Castrol",
+      "cockpit": "VELTINS"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "triangle",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "high"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Morro blanco sobre el conjunto curvado del ala azul. Toma blanca triangular y amplia zona azul a ambos lados de la tapa. Flancos rectos, COMPAQ en el pontón, Allianz y BMW Power en letras blancas. Las aletas laterales junto a la rueda destacan por su acabado blanco. La presentación de 2001 confirma la forma de la suspensión y el labio posterior.",
+    "wheelbaseM": 3.16,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=2#2001_02_055",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Juan Pablo Montoya. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=2#2001_02_056",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Juan Pablo Montoya. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2001_02&page=2#2001_02_058",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Juan Pablo Montoya. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.officinacaira.com/inventory/williams-fw23-02",
+        "views": [
+          "rear",
+          "rear3q",
+          "cockpit"
+        ],
+        "samples": [
+          {
+            "id": "de876afd2d0dc9c4cd3c",
+            "views": [
+              "rear"
+            ]
+          },
+          {
+            "id": "7f6f25d9a6882bbf72b2",
+            "views": [
+              "rear3q"
+            ]
+          },
+          {
+            "id": "cd1d58d7117dc3ddb0aa",
+            "views": [
+              "cockpit"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Williams_FW23.jpg",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:BMW-Williams_FW23-05_(31713121893).jpg",
+        "views": [
+          "top",
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/354910",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Presentación de BMW Williams, Revs Institute."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Williams_FW23",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  }
+}

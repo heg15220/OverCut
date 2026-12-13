@@ -69,12 +69,12 @@ export const Flag = ({ code, width = 18, title }) =>
 export const seatedDrivers = (world, team) =>
   team && !team.custom ? (team.drivers || []).map((id) => ({ driverId: id, name: world?.drivers?.[id]?.name || id })) : null;
 
-export const Livery = ({ color = "#f2b705", color2 = "#10294f", width = 120, year = 2024, name = "", height, teamRef = null, drivers = null }) => {
+export const Livery = ({ color = "#f2b705", color2 = "#10294f", width = 120, year = 2024, name = "", height, teamRef = null, drivers = null, formulaId = null }) => {
   const side = <CarSide year={year} color={color} color2={color2} width={width} />;
   if (!canRender3D()) return side;
   return (
     <React.Suspense fallback={side}>
-      <Showroom year={year} color={color} color2={color2} name={name} height={height || Math.round(width * 0.62)} label={name} teamRef={teamRef} drivers={drivers} />
+      <Showroom year={year} color={color} color2={color2} name={name} height={height || Math.round(width * 0.62)} label={name} teamRef={teamRef} drivers={drivers} formulaId={formulaId} />
     </React.Suspense>
   );
 };

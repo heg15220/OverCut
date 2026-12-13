@@ -202,15 +202,24 @@ export const levelFrom = (gltf, asset, renderer = null) => {
   // driver then sits in it (three/assets/helmets.js dressDriver).
   hideGlbDriver(scene, asset);
   const wheels = {};
+  const carriers = {};
   WHEEL_NODES.forEach((name) => {
     const node = scene.getObjectByName(name);
     if (node) {
       // Steer (Y) outside camber (Z, INCIDENTS INC-5 damage) outside the spin (X): with no camber the same as YXZ.
       node.rotation.order = "YZX";
       wheels[name] = node;
+      // The caliper and non-rotating 2009 fairing are on the upright. They stay
+      // on the car when the pit crew slides the rotating assembly off the axle.
+      const carrier = asset.formulaId && scene.getObjectByName("carrier_" + name.slice(6));
+      if (carrier && carrier.parent === node.parent) {
+        carrier.rotation.order = "YZX";
+        carriers[name] = carrier;
+      }
     }
   });
   holder.userData.wheelNodes = wheels;
+  holder.userData.wheelCarriers = carriers;
   // RF-3D-05 (three/suspension.js): each wheel's hub in the car frame (+x forward, +z right; the pipeline's measured
   // hub, else the node's origin) and the car's up in its parent's frame, so the body can pitch and roll over wheels
   // that keep to the road.
@@ -225,6 +234,11 @@ export const levelFrom = (gltf, asset, renderer = null) => {
     const rest = hub && radius > 0 ? radius - at.y : 0;
     return { node, x: at.x, z: at.z, corner: WHEEL_NODES.indexOf(name), rest, up: { x: up.x, y: up.y, z: up.z }, applied: 0 };
   });
+  Object.entries(carriers).forEach(([name, carrier]) => {
+    const suspension = holder.userData.suspension;
+    const hub = suspension.find((part) => part.node === wheels[name]);
+    suspension.push({ ...hub, node: carrier });
+  });
   // RF-SIM-03: the sidewall the model brings painted with ITS compound (a "tyre"/"tire" material: generic_tyre_sof on
   // the 2012 cars) is drawn as plain rubber, so only our compound marking shows (it left a yellow medium band by the
   // rim under our red soft ring).
@@ -236,7 +250,7 @@ export const levelFrom = (gltf, asset, renderer = null) => {
   const steer = asset?.steeringNode && scene.getObjectByName(asset.steeringNode);
   holder.userData.steeringNode = steer ? { node: steer, rest: steer.quaternion.clone() } : null;
   holder.userData.flapNodes = flapNodesOf(scene, asset);
-  holder.userData.damageNodes = damageNodesOf(scene, wheels, asset, holder.userData.flapNodes);
+  holder.userData.damageNodes = damageNodesOf(scene, wheels, asset, holder.userData.flapNodes, carriers);
   return holder;
 };
 
@@ -246,12 +260,12 @@ export const levelFrom = (gltf, asset, renderer = null) => {
  * shows only the wheel damage) and the wheel nodes. Never on a no-derivatives model (SRS 3.3: its nodes stay as they
  * are). The front flaps of active aero ride on the wing and go with it.
  */
-export const damageNodesOf = (scene, wheels, asset, flapNodes = []) => {
+export const damageNodesOf = (scene, wheels, asset, flapNodes = [], carriers = {}) => {
   if (noDerivatives(asset)) return null;
   const wing = scene.getObjectByName("front_wing");
   const wheelNodes = {};
   Object.entries(wheels || {}).forEach(([name, node]) => {
-    wheelNodes[name.slice(6)] = { node, side: Math.sign(node.position.x) || (name.endsWith("l") ? -1 : 1), applied: 0 };
+    wheelNodes[name.slice(6)] = { node, carrier: carriers[name], side: Math.sign(node.position.x) || (name.endsWith("l") ? -1 : 1), applied: 0 };
   });
   return {
     frame: "glb",
@@ -387,6 +401,8 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
         // Proxy spin is about +Z of the +X-forward frame = +X of the GLB frame.
         node.rotation.x = proxy.spin.rotation.z;
         node.rotation.y = proxy.steer ? proxy.pivot.rotation.y : 0;
+        const fixed = level.userData.wheelCarriers[proxy.name];
+        if (fixed) fixed.rotation.y = node.rotation.y;
       });
     });
   };

@@ -1,0 +1,437 @@
+{
+  "2006-bmw-sauber-f1-06": {
+    "colors": [
+      "#F4F4F3",
+      "#162555",
+      "#D8222D",
+      "#11151C"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "white",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "intel",
+      "nose": "BMW",
+      "rear": "PETRONAS",
+      "front": "O2",
+      "endplate": "CREDIT SUISSE",
+      "cockpit": "Dell"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "triangle",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "zero-keel",
+      "mid-wing",
+      "chimney",
+      "pod-winglets"
+    ],
+    "notes": "BMW Sauber F1.06 de temporada regular. Blanco superior con franja azul marino bordeada de rojo que rodea la punta y baja por el lateral hasta la base del pontón. Toma triangular estrecha y capó de gran superficie para Intel. En la pieza blanca delante del pontón aparece SYNTIUM. El panel del pontón lleva PETRONAS MALAYSIA. Se prescinde de las dos torres verticales, empleadas en Francia. El material del museo y la versión 09B sólo sirven para contrastar la disposición superior y la zona de escapes. La suspensión delantera prescinde de quilla.",
+    "wheelbaseM": 3.11,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2006_12&page=1#2006_12_001",
+        "views": [
+          "front3q"
+        ],
+        "note": "Monza, Nick Heidfeld. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2006_12&page=1#2006_12_003",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Nick Heidfeld. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2006_12&page=1#2006_12_007",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Monza, Sebastian Vettel. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2006_12&page=1#2006_12_009",
+        "views": [
+          "detail"
+        ],
+        "note": "Monza, Sebastian Vettel. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2006_12&page=1#2006_12_010",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Sebastian Vettel. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.officinacaira.com/inventory/bmw-sauber-f1-06-09b",
+        "views": [
+          "rear3q",
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "b3682d1a869673840d37",
+            "views": [
+              "rear3q"
+            ]
+          },
+          {
+            "id": "b5c56eed6e7fd6f51245",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Vista de la familia F1.06, unidad 09B."
+      },
+      {
+        "url": "https://www.bmw-welt.com/en/ausstellungen/ausstellungen-im-bmw-museum/haus-des-motorsports.html",
+        "views": [
+          "top"
+        ],
+        "note": "Planta de la unidad del museo BMW."
+      },
+      {
+        "url": "https://www.press.bmwgroup.com/global/photo/detail/P0025960/steering-wheel-of-bmw-sauber-f1-06-03/2006",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Volante oficial del F1.06."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/brazilian-grand-prix-saturday-practice-interlagos-foto-jornal%C3%ADstica/2229698722",
+        "views": [
+          "front"
+        ],
+        "note": "Gran Premio de Brasil, Kubica."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/BMW_Sauber_F1.06",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://www.press.bmwgroup.com/italy/article/attachment/T0014766IT/31279#page=29",
+        "views": [],
+        "note": "Ficha técnica de presentación."
+      },
+      {
+        "url": "https://www.press.bmwgroup.com/global/article/attachment/T0000365EN/471#page=16",
+        "views": [],
+        "note": "Configuración específica de Magny-Cours."
+      },
+      {
+        "url": "https://www.f1technical.net/development/20465/2006-adaptation-of-the-zero-keel",
+        "views": [],
+        "note": "Evolución de la suspensión delantera sin quilla."
+      }
+    ]
+  },
+  "2006-super-aguri-sa05": {
+    "colors": [
+      "#F8F8F9",
+      "#D72228",
+      "#B6B5AC",
+      "#18191C"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "dark",
+      "frontEnd": "second",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "SUPER AGURI",
+      "cover": "HONDA",
+      "nose": "Bridgestone",
+      "rear": "HONDA",
+      "front": "SUPER AGURI",
+      "endplate": "HONDA",
+      "cockpit": "HONDA"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "twin-keel",
+      "pod-winglets"
+    ],
+    "notes": "SA05 basado en el Arrows A23, con doble quilla, pilones más cortos y nueva sección de pontón para el V8 Honda. Toma superior de borde blanco, motor con nueva tapa y ala trasera de dos planos. Fondo blanco, franja roja fina sobre la cara superior del morro y un gran trazo curvo en las tomas de aire. Marca de Super Aguri en negro delante. Rotulación japonesa del lateral en las primeras carreras. Se evita mezclar el posterior SA06.",
+    "wheelbaseM": 3.1,
+    "sources": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Franck_Montagny_2006_French_Grand_Prix.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://racingnews365.com/in-defence-of-f1s-worst-ever-driver-on-his-birthday",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/takuma-sato-super-aguri-f1-sa05-formula-one-world-foto-jornal%C3%ADstica/2176513926",
+        "views": [
+          "front3q"
+        ],
+        "note": "Sato en Mónaco."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/franck-montagny-super-aguri-f1-sa05-formula-one-foto-jornal%C3%ADstica/2176387026",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/takuma-sato-super-aguri-f1-sa05-and-fernando-alonso-foto-jornal%C3%ADstica/2176518148",
+        "views": [
+          "top"
+        ],
+        "note": "Sato y Alonso en Imola."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/snow-on-the-front-wing-of-the-super-aguri-f1-sa05-foto-jornal%C3%ADstica/2176297424",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/yuji-ide-super-aguri-f1-sa05-formula-one-world-foto-jornal%C3%ADstica/2176517289",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/takuma-sato-super-aguri-f1-sa05-formula-one-world-foto-jornal%C3%ADstica/2179596597",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/franck-montagny-super-aguri-f1-sa05-formula-one-foto-jornal%C3%ADstica/2176517480",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Super_Aguri_SA05_Bridgestone_Today.jpg",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "note": "SA05 expuesto en Bridgestone, para contrastar la planta."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/yuji-ide-super-aguri-f1-sa05-formula-one-world-foto-jornal%C3%ADstica/2176518204",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Salida de curva del SA05 de Ide, en Sepang."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Super_Aguri_SA05",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://global.honda/en/F1/machine/2006_SuperAguriSA0506/",
+        "views": [],
+        "note": "Descripción de Honda de las adaptaciones del A23."
+      },
+      {
+        "url": "https://www.f1technical.net/development/20448/super-aguris-twin-keel",
+        "views": [],
+        "note": "Continuidad del montaje de dos quillas."
+      }
+    ]
+  },
+  "2006-toyota-tf106b": {
+    "colors": [
+      "#F8F8F7",
+      "#D51C26",
+      "#1555A0",
+      "#131921"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "base",
+      "frontEnd": "white",
+      "rearEnd": "second",
+      "mirror": "second",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "Panasonic",
+      "cover": "DENSO",
+      "nose": "TOYOTA",
+      "rear": "Panasonic",
+      "front": "TOYOTA",
+      "endplate": "KDDI",
+      "cockpit": "EMC"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "zero-keel",
+      "mid-wing",
+      "chimney",
+      "pod-winglets"
+    ],
+    "notes": "TF106B desde Mónaco. Monocasco optimizado para el montaje directo de la suspensión y dos abultamientos en la sección frontal para los balancines. La batalla se conserva pese al V8 de menor longitud. Aletas de hombro alargadas y tapa alta blanca, con el borde de la toma en rojo vivo. Las pinceladas nacen en la zona del habitáculo y se extienden delante de los pontones. Time Inc. aparece en el lateral del alerón delantero. La planta se estima con los ángulos picados de Barcelona, sin extrapolar la del TF104.",
+    "lengthM": 4.53,
+    "wheelbaseM": 3.09,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2006_12&page=3#2006_12_104",
+        "views": [
+          "front"
+        ],
+        "note": "Monza, Olivier Panis. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2006_12&page=3#2006_12_107",
+        "views": [
+          "front3q"
+        ],
+        "note": "Monza, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2006_12&page=3#2006_12_110",
+        "views": [
+          "detail"
+        ],
+        "note": "Monza, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2006_12&page=3#2006_12_114",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Monza, Ricardo Zonta. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2006_12&page=3#2006_12_120",
+        "views": [
+          "detail"
+        ],
+        "note": "Monza. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2006_20&page=3#2006_20_115",
+        "views": [
+          "side"
+        ],
+        "note": "Barcelona, Kamui Kobayashi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2006_20&page=3#2006_20_119",
+        "views": [
+          "top"
+        ],
+        "note": "Planta parcial del TF106B desde encima del morro."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2006_20&page=3#2006_20_123",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Barcelona, Ralf Schumacher. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2006_20&page=3#2006_20_127",
+        "views": [
+          "detail"
+        ],
+        "note": "Barcelona, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jarno-trulli-of-italy-drives-his-toyota-tf106b-foto-jornal%C3%ADstica/72099837",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/brazilian-grand-prix-saturday-practice-interlagos-foto-jornal%C3%ADstica/2229698638",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/RalfSchum_2006_Monaco_01_PHC.jpg/Search:Team:Toyota%20Year:2006/p27x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "94616f1fb6fcf3fb4b0a",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Mónaco, Ralf Schumacher. Zaga de la versión B bajo el túnel. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Toyota_TF106",
+        "views": [],
+        "note": "Referencia de batalla del TF106 como aproximación."
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2006-monaco-gp-technical-review-5076978/5076978/",
+        "views": [],
+        "note": "Descripción de la revisión del monocasco y la suspensión."
+      },
+      {
+        "url": "https://toyotagazooracing.com/archive/ms/en/F1archive/team/tf106/index.html",
+        "views": [],
+        "note": "Longitud total y batalla del TF106 de origen."
+      }
+    ]
+  }
+}

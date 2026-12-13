@@ -51,3 +51,5 @@ tools/assets/atlas/**/node_modules/
 overcut/frontend/public/manager-assets/
 # Bytecode de los scripts de Blender
 tools/assets/**/__pycache__/
+# Modelos originales de Fórmula 1, proyectos de Blender y galería local
+/outputs/OverCut-F1-1988-2026/

@@ -1,0 +1,1726 @@
+{
+  "1996-benetton-b196": {
+    "colors": [
+      "#F5F7FA",
+      "#2D79B9",
+      "#149452",
+      "#18254F"
+    ],
+    "pattern": "diagonal",
+    "paint": {
+      "nose": "#5DBEE4",
+      "top": "base",
+      "tub": "base",
+      "pod": "accent",
+      "cover": "second",
+      "fin": "second",
+      "frontWing": "white",
+      "rearWing": "dark",
+      "frontEnd": "second",
+      "rearEnd": "dark",
+      "mirror": "white",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "BENETTON SPORTSYSTEM",
+      "cover": "MILD SEVEN",
+      "nose": "MILD SEVEN",
+      "rear": "MILD SEVEN",
+      "front": "MILD SEVEN",
+      "endplate": "FONDMETAL",
+      "cockpit": "KINGFISHER"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Pontón de entrada casi vertical, panel verde de borde blanco, apéndice azul antes del neumático trasero. El morro claro con punta roja se separa de la célula blanca mediante una franja oblicua azul marino. Dos pilones sujetan el ala blanca. La toma tiene base plana y arco superior. Se reproduce la decoración de Barcelona. La vista de Hungría permite identificar la variante Prince. Las superficies ocultas se estiman.",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_001",
+        "views": [
+          "front3q"
+        ],
+        "note": "Barcelona, Jean Alesi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_004",
+        "views": [
+          "side",
+          "detail"
+        ],
+        "note": "Barcelona, Gerhard Berger. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_002",
+        "views": [
+          "side"
+        ],
+        "note": "Budapest, Jean Alesi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://lat.motorsport.com/f1/news/monaco-1996-jean-alesi-formula1/4794164/",
+        "views": [
+          "front"
+        ],
+        "note": "Frontal en Mónaco."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jean_Alesi_-_Imola_1996_(4).jpg",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Salida de curva en Imola, Alesi."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jean-alesi-benetton-b196-in-the-garage-michael-foto-jornal%C3%ADstica/2176048988",
+        "views": [
+          "top",
+          "cockpit"
+        ],
+        "note": "Plano superior parcial. Garaje de Alesi en Hungría."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jean-alesi-pilote-automobile-fran%C3%A7ais-ici-au-volant-foto-jornal%C3%ADstica/965996886",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Alesi_1996_Japan_01_PHC.jpg/Search:Team:Benetton%20Year:1996/p7x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "a676382cb83081478845",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Suzuka, Alesi. Zaga en mojado. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Berger_1996_Imola_01_PHC.jpg/Search:Team:Benetton%20Year:1996/p9x20",
+        "views": [
+          "top",
+          "cockpit"
+        ],
+        "samples": [
+          {
+            "id": "41024f5f5234265122e4",
+            "views": [
+              "top",
+              "cockpit"
+            ]
+          }
+        ],
+        "note": "Imola, Berger. Vista superior del puesto de conducción. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Benetton_B196",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ],
+    "wheelbaseM": 2.99
+  },
+  "1996-ferrari-f310": {
+    "colors": [
+      "#BC0B1C",
+      "#F9F6EE",
+      "#F5C22A",
+      "#15151A"
+    ],
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "rim": "gold"
+    },
+    "labels": {
+      "side": "Asprey",
+      "cover": "Marlboro",
+      "nose": "Shell",
+      "rear": "Marlboro",
+      "front": "Shell",
+      "endplate": "Shell",
+      "cockpit": "Marlboro"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "triangle",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "raised-pods",
+      "pod-winglets"
+    ],
+    "notes": "Versión inicial con punta muy baja. Dos tomas casi cuadradas elevadas sobre el suelo, alerones oscuros con canto de ataque blanco y llantas doradas. El morro alto de la segunda mitad solo sirve para contrastar la evolución.",
+    "wheelbaseM": 2.99,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_005",
+        "views": [
+          "front3q"
+        ],
+        "note": "Barcelona, Eddie Irvine. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_007",
+        "views": [
+          "side",
+          "detail"
+        ],
+        "note": "Barcelona, Michael Schumacher. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_007",
+        "views": [
+          "front3q"
+        ],
+        "note": "Morro alto posterior, solo como contraste."
+      },
+      {
+        "url": "https://www.formulapassion.it/motorsport/storia/f1-ferrari-f310-la-prima-con-il-dieci-cilindri",
+        "views": [
+          "top",
+          "cockpit"
+        ],
+        "note": "Volúmenes superiores y deflectores separados."
+      },
+      {
+        "url": "https://roarington.com/media-house/stories/1981-the-revolution-of-the-carbon-fibre-monocoque",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Ferrari_F310_1996_Schumacher.jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://fineartscene.com/products/ferrari-f310-1996-rear-view-by-rick-graves-limited-edition-print",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "0791eab9c1230543e742",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ],
+        "note": "Vista alta trasera de Rick Graves."
+      },
+      {
+        "url": "https://www.goodwood.com/grr/f1/the-nine-ugliest-f1-cars-ever-made/",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Schumacher_1996_Argentina_02_PHC.jpg/Search:Team:Ferrari%20Year:1996/p7x20",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "38a958447fa759b04c2b",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ],
+        "note": "Argentina, Schumacher. Toma oblicua del coche de morro bajo. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Schumacher_1996_Canada_03_PHC.jpg/Search:Team:Ferrari%20Year:1996/p18x20",
+        "views": [
+          "detail"
+        ],
+        "samples": [
+          {
+            "id": "5aa72445f12b5970ca9f",
+            "views": [
+              "detail"
+            ]
+          }
+        ],
+        "note": "Canadá, Schumacher. Cartelas del pontón y del capó. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/brazilian-grand-prix-interlagos-sao-paulo-brazil-29-foto-jornal%C3%ADstica/2229346090",
+        "views": [
+          "front"
+        ],
+        "note": "Interlagos, Schumacher. Confirmación del morro bajo."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/race-winner-michael-schumacher-ferrari-f310-takes-foto-jornal%C3%ADstica/2176552602",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Barcelona, Schumacher cruza la meta con lluvia."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/michael-schumacher-ferrari-f310-claimed-pole-foto-jornal%C3%ADstica/2176338648",
+        "views": [
+          "top"
+        ],
+        "note": "Mónaco, Schumacher. Planta de la primera versión."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/michael-schumacher-ferrari-f310-formula-one-world-foto-jornal%C3%ADstica/2176587162",
+        "views": [
+          "rear"
+        ],
+        "note": "Mónaco, Schumacher. Vista a nivel del ala posterior de la versión de morro bajo, con chispas en el fondo."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Ferrari_F310",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1996-footwork-fa17": {
+    "colors": [
+      "#CB1C2A",
+      "#2144A4",
+      "#F6F4EA",
+      "#171725"
+    ],
+    "pattern": "spine",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "POWER HORSE",
+      "cover": "Philips Car Systems",
+      "nose": "TWR",
+      "rear": "parmalat",
+      "front": "TWR",
+      "endplate": "brother",
+      "cockpit": "BELLSOUTH"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Franja azul fileteada en blanco desde la nariz hasta el arco de admisión. Morro ancho y descendente, ala trasera roja y deflectores delanteros oscuros. El ejemplar de subasta solo guía la lectura de la zaga, pues sus neumáticos y parte de la rotulación difieren de los de carrera.",
+    "wheelbaseM": 2.925,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_010",
+        "views": [
+          "side"
+        ],
+        "note": "Barcelona, Jos Verstappen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_011",
+        "views": [
+          "front3q"
+        ],
+        "note": "Budapest, Ricardo Rosset. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.pinterest.com/pin/520588038147611446/",
+        "views": [
+          "top"
+        ],
+        "note": "Vista oblicua superior, no ortogonal."
+      },
+      {
+        "url": "https://www.automotive-auctions.nl/nl/ons-aanbod/61633-kerstspecial-supercar-sportscar-verzameling-mclaren-ferrari-porsche-aston-martin-etc/formule-1-auto-f1-footwork-fa17-jos-verstappen-1996-arrows",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "5fc839bef79c954a05d2",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.automotive-auctions.nl/en/offer/62519-luxury-sports-and-classic-cars-in-boxmeer/formule-1-auto-f1-footwork-fa17-jos-verstappen-1996-arrows",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jos-verstappen-footwork-hart-fa17-grand-prix-of-san-foto-jornal%C3%ADstica/942682282",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/ricardo-rosset-footwork-fa17-hart-during-the-foto-jornal%C3%ADstica/2231906923",
+        "views": [
+          "front"
+        ],
+        "note": "Frontal de la decoración azul y blanca de Melbourne."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/eddie-irvine-ferrari-f310-gets-on-the-grass-as-he-foto-jornal%C3%ADstica/2231902917",
+        "views": [
+          "rear"
+        ],
+        "note": "Trasera en Argentina."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jos-verstappen-footwork-fa17-hart-during-the-san-foto-jornal%C3%ADstica/2231898988",
+        "views": [
+          "top"
+        ],
+        "note": "Vista en planta completa en Imola."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Footwork_FA17",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://forums.autosport.com/topic/214925-f1-rewind-wed-15-apr-1996-spanish-grand-prix-1800-utc/",
+        "views": [
+          "top"
+        ],
+        "note": "Barcelona 1996, abajo a la derecha del conjunto de cuatro tomas elevadas.",
+        "samples": [
+          {
+            "id": "b71cdf18c5744f765bab",
+            "views": [
+              "top"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "1996-forti-fg01b": {
+    "colors": [
+      "#FFD529",
+      "#20235F",
+      "#D31926",
+      "#16151B"
+    ],
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "accent",
+      "frontWing": "base",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "Hudson",
+      "cover": "ROCES",
+      "nose": "ITS",
+      "rear": "FORTI",
+      "front": "TAT",
+      "endplate": "ICM",
+      "cockpit": "parmalat"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [],
+    "notes": "Forti amarillo de las primeras pruebas. Punta ancha y baja con corte casi horizontal, entrada roja, laterales lisos y ala trasera azul. El coche de Montermini usó Hudson en Argentina. Las imágenes de Interlagos muestran cambios de patrocinio. El dato de batalla es orientativo. Plano principal amarillo, blanco y verde con TAT y sección azul para Hewlett Packard. El nombre FORTI va en amarillo sobre azul oscuro al frente del alerón trasero.",
+    "wheelbaseM": 2.881,
+    "sources": [
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/andrea-montermini-from-italy-drives-the-forti-corse-foto-jornal%C3%ADstica/1601051998",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/luca-badoer-of-italy-drives-the-forti-grand-prix-foto-jornal%C3%ADstica/595723715",
+        "views": [
+          "side",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/andrea-montermini-from-italy-driving-the-forti-corse-foto-jornal%C3%ADstica/2285042218",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/andrea-montermini-from-italy-driving-the-forti-corse-foto-jornal%C3%ADstica/2285042336",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/luca-badoer-from-italy-driving-the-forti-corse-f1-foto-jornal%C3%ADstica/2285042253",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Andrea_Montermini,_David_Coulthard_-_Imola_1996.jpg",
+        "views": [
+          "front3q"
+        ],
+        "note": "Lejana de Imola."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/luca-badoer-forti-fg01b-ford-is-launched-after-foto-jornal%C3%ADstica/2231903769",
+        "views": [
+          "detail"
+        ],
+        "note": "Parte inferior del morro y patín en Argentina."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/luca-badoer-forti-fg01b-ford-during-the-argentinian-foto-jornal%C3%ADstica/2231902336",
+        "views": [
+          "top",
+          "front",
+          "cockpit"
+        ],
+        "note": "Argentina. Vista alta del morro bajo, cockpit y toma."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/andrea-montermini-forti-fg01b-ford-during-the-foto-jornal%C3%ADstica/2160409597",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Vista oblicua trasera con barrido, solo para volúmenes generales."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/forti-fg01b-ford-follows-a-williams-fw18-renault-foto-jornal%C3%ADstica/2231900200",
+        "views": [
+          "rear"
+        ],
+        "note": "Imola, recta de meta. Forti FG01B detrás del FW18."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Forti_FG01-95",
+        "views": [],
+        "note": "Referencia de batalla del FG01 como aproximación."
+      }
+    ]
+  },
+  "1996-forti-fg03": {
+    "colors": [
+      "#187F4C",
+      "#F6F8F3",
+      "#BB2028",
+      "#121617"
+    ],
+    "pattern": "diagonal",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "second",
+      "pod": "base",
+      "cover": "second",
+      "fin": "accent",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "second",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "SHANNON",
+      "cover": "ROCES",
+      "nose": "PUBLI GLOBE",
+      "rear": "SOKOL",
+      "front": "ITS",
+      "endplate": "STEGO",
+      "cockpit": "parmalat"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [],
+    "notes": "Versión verde y blanca de Shannon, con media capota verde, banda blanca en el morro y caja de aire roja. Tapa más cerrada sobre la transmisión y pilones de nariz estrechos. La vista del salpicadero de Mónaco corresponde a la fase amarilla del mismo chasis. El globo azul del morro va sobre la cuña blanca y el dorsal blanco queda delante, sobre verde.",
+    "wheelbaseM": 2.981,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_011",
+        "views": [
+          "front3q"
+        ],
+        "note": "Barcelona, Luca Badoer. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_012",
+        "views": [
+          "side"
+        ],
+        "note": "Barcelona, Andrea Montermini. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_013",
+        "views": [
+          "detail"
+        ],
+        "note": "Barcelona, Andrea Montermini. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.pinterest.com/pin/520588038147851195/",
+        "views": [
+          "top"
+        ],
+        "note": "Toma alta, planta de la versión verde."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/dashboard-on-a-forti-fg03-ford-during-the-monaco-gp-foto-jornal%C3%ADstica/2159539991",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/luca-badoer-of-italy-drives-the-forti-grand-prix-foto-jornal%C3%ADstica/640615537",
+        "views": [
+          "front"
+        ],
+        "note": "La primera configuración llevaba amarillo."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/composite-of-two-images-showing-the-engine-through-foto-jornal%C3%ADstica/2274767794",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Detalle técnico de la zaga amarilla."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/andrea-montermini-from-italy-driving-the-forti-corse-foto-jornal%C3%ADstica/2285042600",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/luca-badoer-forti-fg03-ford-leads-jos-verstappen-foto-jornal%C3%ADstica/2160409211",
+        "views": [
+          "front3q"
+        ],
+        "note": "Montreal, Badoer. Combinación de blanco y verde."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Forti_FG03",
+        "views": [],
+        "note": "Referencia de batalla del FG03."
+      }
+    ],
+    "missingViews": [
+      "rear"
+    ],
+    "search": "1996 Forti FG03 F1 rear Grand Prix car photos"
+  },
+  "1996-jordan-196": {
+    "colors": [
+      "#C2A679",
+      "#E01B23",
+      "#EEE6D9",
+      "#131319"
+    ],
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "second",
+      "rearWing": "dark",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "second",
+      "rim": "gold"
+    },
+    "labels": {
+      "side": "B&H",
+      "cover": "BENSON & HEDGES",
+      "nose": "B&H",
+      "rear": "PEUGEOT",
+      "front": "TOTAL",
+      "endplate": "Startek",
+      "cockpit": "GdeZ"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Champán metálico con remate rojo sobre la toma de aire, espejos rojos y aletas doradas escalonadas frente a las ruedas posteriores. Deflectores rectos largos y pontones con apenas recorte inferior. La fotografía de presentación en museo conserva TOTAL en la cara posterior del plano móvil y PEUGEOT en la anterior.",
+    "wheelbaseM": 2.95,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_014",
+        "views": [
+          "front3q"
+        ],
+        "note": "Barcelona, Rubens Barrichello. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_015",
+        "views": [
+          "side",
+          "detail"
+        ],
+        "note": "Barcelona, Martin Brundle. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/which-is-the-best-looking-black-and-gold-car-in-f1-history.mas7aVIM8NnPwaNYZFMAg",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://rmsothebys.com/auctions/pa19/lots/r0072-1996-jordan-196-formula-1/",
+        "views": [
+          "rear3q",
+          "rear",
+          "top"
+        ],
+        "samples": [
+          {
+            "id": "8290f787b37399debb86",
+            "views": [
+              "rear3q"
+            ]
+          },
+          {
+            "id": "1295029f3d4497e826c9",
+            "views": [
+              "rear"
+            ]
+          },
+          {
+            "id": "452b58e1738de7c90761",
+            "views": [
+              "top"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:1996_Jordan_J196_pic1.JPG",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Formula_One_Lineup_overhead_02_SATM_05June2013_(14600051942).jpg",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.auto-motor-und-sport.de/formel-1/f1-aerodynamik-verrueckteste-fluegel-der-geschichte/",
+        "views": [
+          "front",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Jordan_196",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1996-ligier-js43": {
+    "colors": [
+      "#163C94",
+      "#F5F5EF",
+      "#FFE433",
+      "#10245F"
+    ],
+    "pattern": "pinstripe",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "gold"
+    },
+    "labels": {
+      "side": "GAULOISES",
+      "cover": "MUGEN",
+      "nose": "Giordana",
+      "rear": "GAULOISES",
+      "front": "ARISCO",
+      "endplate": "Kibon",
+      "cockpit": "parmalat"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Nariz ancha con pilares centrales y faldones cortos. Caja de aire muy recogida. Franja amarilla en el borde del cockpit y paneles blancos de Parmalat en los deflectores. La trasera se comprobó también en el Honda Collection Hall.",
+    "wheelbaseM": 2.935,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_019",
+        "views": [
+          "side"
+        ],
+        "note": "Barcelona, Pedro Diniz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_017",
+        "views": [
+          "front3q"
+        ],
+        "note": "Budapest, Pedro Diniz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/olivier-panis-on-that-monaco-grand-prix-victory.3ssD41qZZk0IiGkCdA6j0Z",
+        "views": [
+          "top",
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "8896a7fc57b6ee13ec11",
+            "views": [
+              "top",
+              "rear3q"
+            ]
+          }
+        ],
+        "note": "Panis en Mónaco, vista alta desde atrás."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Ligier_JS43.jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Ligier_JS43_diffuser_Honda_Collection_Hall.jpg",
+        "views": [
+          "rear",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Ligier_JS43_rear-left_Honda_Collection_Hall.jpg",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://lat.motorsport.com/f1/news/olivier-panis-monaco-1996-victoria/10822159/",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Panis en el puesto de conducción de Mónaco."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Ligier_JS43",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1996-mclaren-mp4-11": {
+    "colors": [
+      "#FAFAF9",
+      "#FF4128",
+      "#AF1223",
+      "#1D1D1E"
+    ],
+    "pattern": "chevron",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "Marlboro",
+      "cover": "Mobil 1",
+      "nose": "Marlboro",
+      "rear": "Marlboro",
+      "endplate": "LOCTITE",
+      "cockpit": "Marlboro",
+      "front": "GOODYEAR"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Punta blanca en cuña, ceja roja fluorescente sobre el eje delantero y segundo pico blanco en la tapa del motor. El texto negro se prolonga desde el deflector blanco hasta el pontón y lleva Mercedes-Benz bajo Mobil 1. Flaps blancos detrás de pilones blancos anchos. Aletines con placa roja exterior antes de las ruedas traseras.",
+    "wheelbaseM": 2.99,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_022",
+        "views": [
+          "front"
+        ],
+        "note": "Barcelona, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_026",
+        "views": [
+          "side",
+          "detail"
+        ],
+        "note": "Barcelona, Mika Hakkinen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_023",
+        "views": [
+          "front3q"
+        ],
+        "note": "Barcelona, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.pinterest.com/pin/david-coulthard-mclaren-mp411-1996-monaco-gp-1024x700--721209327841273566/",
+        "views": [
+          "rear3q",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.speedweek.com/a/formel-1/david-coulthard-rang-2-in-monaco-e28093-mit-schumi-helm",
+        "views": [
+          "rear3q",
+          "top"
+        ],
+        "note": "Mónaco, vista alta de la decoración y de la zaga."
+      },
+      {
+        "url": "https://www.grandprix247.com/formula-1-news/coulthard-i-asked-michael-if-i-could-borrow-a-helmet",
+        "views": [
+          "top",
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.motorpasion.com/formula1/gran-premio-de-monaco-1996-el-momento-de-gloria-de-olivier-panis",
+        "views": [
+          "rear3q",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://library.revsinstitute.org/mclaren-mp4-11/630860",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/630941",
+        "views": [
+          "top"
+        ],
+        "note": "Foto de Karl Ludvigsen. Distribución de las franjas vistas desde la zaga."
+      },
+      {
+        "url": "https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/629495",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Volante y asiento, Revs Institute."
+      },
+      {
+        "url": "https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/631202",
+        "views": [
+          "top",
+          "front"
+        ],
+        "note": "Carrocería de configuración sin rótulos, vista desde arriba."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Coulthard-Hakkinen_1996_Imola_01_PHC.jpg/Search:Team:McLaren%20Year:1996/p1x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "e5bae54bbdacfd20be87",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Imola, Coulthard y Häkkinen. Ala trasera a corta distancia. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Coulthard_1996_Canada_01_PHC.jpg/Search:Team:McLaren%20Year:1996/p3x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "8e51cda993ac39d52df7",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Canadá, Coulthard. Zaga en mojado. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/McLaren_MP4/11",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1996-mclaren-mp4-11b": {
+    "colors": [
+      "#FBFAF7",
+      "#FF4025",
+      "#D01E17",
+      "#1D1B21"
+    ],
+    "pattern": "chevron",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "Marlboro",
+      "cover": "Mobil 1",
+      "nose": "Marlboro",
+      "rear": "Marlboro",
+      "endplate": "LOCTITE",
+      "cockpit": "Marlboro",
+      "front": "GOODYEAR"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "mid-wing",
+      "pod-winglets"
+    ],
+    "notes": "Especificación de Budapest con aleta intermedia roja sobre el capó, por encima del eje del fondo, y placas de punta blancas. Suspensión trasera revisada. Se mantiene la batalla larga nominal compartida con el MP4/11 para este ajuste. Zaga y vista superior orientativas a partir del modelo de Mónaco anterior a la revisión.",
+    "wheelbaseM": 2.99,
+    "sources": [
+      {
+        "url": "https://www.speedweek.com/a/formel-1/david-coulthard-rang-2-in-monaco-e28093-mit-schumi-helm",
+        "views": [
+          "rear3q",
+          "top"
+        ],
+        "note": "MP4/11, solo para el trazado de franjas en planta."
+      },
+      {
+        "url": "https://www.pinterest.com/pin/david-coulthard-mclaren-mp411-1996-monaco-gp-1024x700--721209327841273566/",
+        "views": [
+          "rear3q",
+          "cockpit"
+        ],
+        "note": "MP4/11 de Mónaco, referencia del habitáculo y de la pintura."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/McLaren_MP4/11",
+        "views": [],
+        "note": "Referencia de batalla del MP4/11 como aproximación."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_020",
+        "views": [
+          "front3q",
+          "detail"
+        ],
+        "note": "Budapest, David Coulthard. Foto de Carsten Riede.",
+        "samples": [
+          {
+            "id": "aa5a7acc0d665e7c7f7a",
+            "views": [
+              "front3q",
+              "detail"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_021",
+        "views": [
+          "side"
+        ],
+        "note": "Budapest, David Coulthard. Foto de Carsten Riede.",
+        "samples": [
+          {
+            "id": "27395b1aa60fbfaee321",
+            "views": [
+              "side"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_023",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Budapest, Mika Hakkinen. Foto de Carsten Riede.",
+        "samples": [
+          {
+            "id": "34a934bd82fe6f6a5ed5",
+            "views": [
+              "cockpit",
+              "detail"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_024",
+        "views": [
+          "front"
+        ],
+        "note": "Budapest, Mika Hakkinen. Foto de Carsten Riede.",
+        "samples": [
+          {
+            "id": "8cd0eb2748c060fe2263",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      }
+    ],
+    "missingViews": [
+      "rear"
+    ],
+    "search": "1996 McLaren MP4/11B F1 rear Grand Prix car photos"
+  },
+  "1996-minardi-m195b": {
+    "colors": [
+      "#111329",
+      "#F9F7F1",
+      "#23A24D",
+      "#15151A"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "accent",
+      "rearWing": "accent",
+      "frontEnd": "base",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "DOIMO",
+      "cover": "BOSSINI",
+      "nose": "DOIMO",
+      "rear": "DOIMO",
+      "endplate": "AGIP",
+      "cockpit": "VEGLIA",
+      "front": "FONDMETAL"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Especificación de Hungría. Azul noche con banda blanca ondulada que rodea la base del cockpit y una línea verde fina. BRUMS en la toma blanca. Flap delantero verde sobre plano oscuro. Fuselaje con punta muy alzada, dos pilones de sección estrecha inclinados, pontones de entrada rectangular con hombro blanco y perfiles verdes sobre el fondo.",
+    "wheelbaseM": 2.853,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_028",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Barcelona, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_027",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Budapest, Pedro Lamy. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_028",
+        "views": [
+          "side"
+        ],
+        "note": "Budapest, Pedro Lamy. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_030",
+        "views": [
+          "front3q"
+        ],
+        "note": "Budapest, Giovanni Lavaggi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/we-rank-every-minardi-f1-driver/",
+        "views": [
+          "rear3q",
+          "top"
+        ],
+        "samples": [
+          {
+            "id": "382d26d6da7a034da7a3",
+            "views": [
+              "rear3q",
+              "top"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.historyracingpedia.com/teams/minardi-team-in-fomula-1/minardi-f1-team-1996.html",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "0be5e6b4777d3be087d0",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/pedro-lamy-minardi-m195b-ford-during-the-monaco-gp-foto-jornal%C3%ADstica/2231900587",
+        "views": [
+          "top",
+          "rear"
+        ],
+        "note": "Montecarlo, 19 de mayo, Pedro Lamy visto desde arriba y detrás."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Minardi_M195B",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1996-sauber-c15": {
+    "colors": [
+      "#193067",
+      "#41B6AF",
+      "#FFE129",
+      "#111938"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "white",
+      "frontEnd": "base",
+      "rearEnd": "white",
+      "mirror": "accent",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "Red Bull",
+      "nose": "Ford",
+      "rear": "PETRONAS",
+      "front": "Red Bull",
+      "endplate": "PETRONAS",
+      "cockpit": "Ford"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Punta amarillo vivo, espejo rojo y perfil superior de los pontones lacado en azul metálico. El turquesa de PETRONAS se disuelve en franjas verticales sobre el deflector recortado y el monocasco. Dos aletines curvados de placas azules delante del eje trasero. El ala delantera lleva un plano blanco y el texto en rojo.",
+    "wheelbaseM": 2.96,
+    "lengthM": 4.34,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_031",
+        "views": [
+          "side",
+          "detail"
+        ],
+        "note": "Barcelona, Heinz-Harald Frentzen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_033",
+        "views": [
+          "front3q"
+        ],
+        "note": "Budapest, Johnny Herbert. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://jhonmotorsports.blogspot.com/2015/11/",
+        "views": [
+          "top",
+          "front3q",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.laola1.at/de/red/motorsport/formel-1/30-jahre-sauber-in-der-formel-1--immer-starker-oesterreich-bezug/",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Sauber_C15-1996.jpg",
+        "views": [
+          "front",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Pedro_Lamy,_Johnny_Herbert_-_Imola_1996.jpg",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Imola, vista lejana del coche de Herbert."
+      },
+      {
+        "url": "https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/306209",
+        "views": [
+          "front3q"
+        ],
+        "note": "Sauber exhibido, Revs Institute."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/heinz-harald-frentzen-sauber-c15-ford-retired-spins-foto-jornal%C3%ADstica/2231902332",
+        "views": [
+          "rear"
+        ],
+        "note": "Buenos Aires, Frentzen. Plano trasero ligeramente desplazado hacia la izquierda."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/heinz-harald-frentzen-sauber-c15-ford-is-pushed-back-foto-jornal%C3%ADstica/2231901618",
+        "views": [
+          "rear3q",
+          "top"
+        ],
+        "note": "Nevers, Frentzen. Cola y cubierta al entrar al garaje."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Sauber_C15",
+        "views": [],
+        "note": "Referencia de batalla, longitud."
+      },
+      {
+        "url": "https://forums.autosport.com/topic/214925-f1-rewind-wed-15-apr-1996-spanish-grand-prix-1800-utc/",
+        "views": [
+          "top"
+        ],
+        "note": "Composición fotográfica de 1996. Sauber en el sector inferior izquierdo.",
+        "samples": [
+          {
+            "id": "b71cdf18c5744f765bab",
+            "views": [
+              "top"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "1996-tyrrell-024": {
+    "colors": [
+      "#FAFAF9",
+      "#222A58",
+      "#54B6DD",
+      "#12141B"
+    ],
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "black",
+      "frontEnd": "second",
+      "rearEnd": "black",
+      "mirror": "accent",
+      "rim": "black"
+    },
+    "labels": {
+      "cover": "YAMAHA",
+      "nose": "MOTOROLA",
+      "front": "",
+      "endplate": "FONDMETAL",
+      "cockpit": "MILD SEVEN"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "La franja azul cielo sobre azul oscuro se limita al borde de la cabina. KOREAN AIR figura delante de la toma lateral y el pontón queda blanco. Tapa con pendiente recta, morro chato y largo, pilones oscuros y flaps blancos.",
+    "wheelbaseM": 2.94,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_033",
+        "views": [
+          "front3q"
+        ],
+        "note": "Barcelona, Ukyo Katayama. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_034",
+        "views": [
+          "side",
+          "detail"
+        ],
+        "note": "Barcelona, Mika Salo. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_035",
+        "views": [
+          "front"
+        ],
+        "note": "Budapest, Ukyo Katayama. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_036",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Budapest, Ukyo Katayama. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_038",
+        "views": [
+          "side"
+        ],
+        "note": "Budapest, Mika Salo. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Tyrrell_024_Mika_Salo_1996_German_Grand_Prix.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/ukyo-katayama-tyrrell-024-yamaha-during-the-foto-jornal%C3%ADstica/2231903932",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "note": "Ángulo alto oblicuo y parcial de la tapa del motor."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/mika-salo-tyrrell-024-yamaha-during-the-brazilian-gp-foto-jornal%C3%ADstica/2231903750",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/ukyo-katayama-tyrrell-024-yamaha-during-the-german-foto-jornal%C3%ADstica/2231900657",
+        "views": [
+          "detail"
+        ],
+        "note": "Frontal picado, brazos de suspensión."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/mika-salo-tyrrell-024-yamaha-during-the-brazilian-gp-foto-jornal%C3%ADstica/2231904145",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Vista desde la rueda trasera en Interlagos, Mika Salo."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/mika-salo-tyrrell-024-yamaha-follows-mika-h%C3%A4kkinen-foto-jornal%C3%ADstica/2231904031",
+        "views": [
+          "rear"
+        ],
+        "note": "Mika Salo tras Häkkinen en Brasil."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Tyrrell_024",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1996-williams-fw18": {
+    "colors": [
+      "#132366",
+      "#FAFAFA",
+      "#B89B58",
+      "#121A30"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "white",
+      "frontEnd": "white",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "gold"
+    },
+    "labels": {
+      "side": "Rothmans",
+      "cover": "Rothmans",
+      "nose": "elf",
+      "rear": "Rothmans",
+      "front": "SANYO",
+      "endplate": "elf",
+      "cockpit": "RENAULT"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "triangle",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Pilones frontales blancos con cuña roja, centro azul y flaps blancos en el alerón. Boca de pontón alta y patrón curvo rojo, oro y blanco desde el lomo del morro elevado hasta las tapas laterales. El extremo del cubremotor queda azul y la toma triangular es blanca. Llantas doradas. El coche restaurado permite apreciar la zaga.",
+    "wheelbaseM": 2.89,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_01&page=1#1996_01_037",
+        "views": [
+          "side"
+        ],
+        "note": "Barcelona, Jacques Villeneuve. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_039",
+        "views": [
+          "front3q"
+        ],
+        "note": "Budapest, Damon Hill. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1996_02&page=1#1996_02_042",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Budapest, Jacques Villeneuve. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.goodwood.com/grr/event-coverage/festival-of-speed/video-massas-drive-in-hills-championship-winning-fw18/",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jacques_Villeneuve_1996.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Silverstone_Sponsor_Driving_Day_-_Martini_May_2015_(18728280744).jpg",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.pinterest.com/pin/1996-damon-hill-williams-fw18-renault--399835273143351685/",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://speedmastercars.com/vehicle/williams-fw18-3-renault-35l-v10/",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.classicdriver.com/en/car/williams/fw18/1996/996851",
+        "views": [
+          "front",
+          "detail"
+        ],
+        "note": "Detalle de los pilones en el coche expuesto, con neumáticos de lluvia."
+      },
+      {
+        "url": "https://www.salracing.com/story/2022/2/the-1996-williams-fw18",
+        "views": [
+          "top",
+          "detail"
+        ],
+        "samples": [
+          {
+            "id": "cc3ad019ce5fd25a98ec",
+            "views": [
+              "top",
+              "detail"
+            ]
+          }
+        ],
+        "note": "Elementos interiores de la suspensión."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Hill_1996_Australia_01_PHC.jpg/Search:Team:Williams%20Year:1996/p2x20",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "f33ea4ef259cc95c5dcd",
+            "views": [
+              "front"
+            ]
+          }
+        ],
+        "note": "Australia, Hill. Toma baja. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/damon-hill-from-great-britain-drives-the-rothmans-foto-jornal%C3%ADstica/1659259766",
+        "views": [
+          "top",
+          "rear"
+        ],
+        "note": "Entrenamientos, Damon Hill con ruedas derechas sobre el piano."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Williams_FW18",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  }
+}

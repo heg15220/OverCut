@@ -111,7 +111,7 @@ const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]
 
 /** The measured cockpit rim beside a GLB car's head (data/car-cockpit.json, tools/assets/cockpit_rims.mjs), or null. */
 export const cockpitOf = (asset, data = cockpitData) => {
-  const row = asset ? data?.cars?.[`${asset.season}-${asset.teamRef}`] : null;
+  const row = asset?.formulaId ? asset.cockpit : asset ? data?.cars?.[`${asset.season}-${asset.teamRef}`] : null;
   return row && row.status === "measured" ? row : null;
 };
 

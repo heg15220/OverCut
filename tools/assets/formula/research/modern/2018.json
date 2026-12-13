@@ -1,0 +1,1044 @@
+{
+  "2018-force-india-vjm11": {
+    "colors": [
+      "#F3A5CA",
+      "#1868B0",
+      "#D72B6C",
+      "#14131B"
+    ],
+    "pattern": "diagonal",
+    "paint": {
+      "nose": "white",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "white",
+      "frontWing": "base",
+      "rearWing": "white",
+      "frontEnd": "white",
+      "rearEnd": "base",
+      "mirror": "white",
+      "halo": "base",
+      "rim": "dark",
+      "sill": "dark"
+    },
+    "labels": {
+      "side": "BWT",
+      "cover": "NEC",
+      "nose": "HYPE",
+      "rear": "KINGFISHER",
+      "front": "BWT",
+      "endplate": "telcel",
+      "cockpit": "Claro"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "split",
+      "pod": "slim",
+      "fin": "cut",
+      "exhaust": "single",
+      "wheelbaseM": 3.64
+    },
+    "special": [
+      "nostril-nose",
+      "pushrod-front",
+      "pullrod-rear",
+      "cooling-louvres"
+    ],
+    "notes": "VJM11 de Pérez en Barcelona. El escalón sobre la suspensión se suaviza y los conductos frontales siguen flanqueando una punta central alargada, ahora blanca. La toma oval sobre el piloto incorpora dos nervios diagonales. Pontones más compactos y muy recogidos en la parte baja. Franja inferior blanca bajo BWT y bandas paralelas fucsia y plata hacia la cola. Cresta blanca que lleva el dorsal y las iniciales BWT. El halo rosa lleva remate negro sobre el arco frontal, espejos claros con letras pequeñas, centro del ala delantera rosa y placas posteriores en dos tonos de rosa. El panel del ala trasera es blanco y azul con reverso negro de Kingfisher bajo BWT.",
+    "number": "11",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=2#2018_03_067",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_067_2018-03-08_w0900.webp",
+        "sha256": "3d5f8175860cae8559608e72309e4f1cd9f0e606640f1a900d99ab306ff5c172",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=5#2018_03_211",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_211_2018-03-08_w0900.webp",
+        "sha256": "fe7e6922788cff27f42701c6193f2385836ac2e6ba57070493c8e97415000f1a",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=3#2018_03_129",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_129_2018-03-08_w0900.webp",
+        "sha256": "794f4e6c3e77ba99c6c717226af8dbb560edc2317d986931aaf3f55ead141452",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=1#2018_03_008",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_008_2018-03-07_w0900.webp",
+        "sha256": "09e2d5cd3583935cc9666c35fe45d032a31df3edb9d4c990be0d11ff9111a4fc",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=6#2018_03_299",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_299_2018-03-06_w0900.webp",
+        "sha256": "5d42f2a9092c440d0901918a1938238dbf5ece79e693ebd34e6f68c3b321d6f0",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/force-india-take-the-wraps-of-new-f1-car-in-barcelona.mnEQCwHRjEkg8imuM0sQK",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2018_cars/SUT_F1_Testing_Day_1567745.webp",
+        "sha256": "4be35a6ed677d9b0f52895076abfc5151311e4cfdc1974b83cc11492a120554e",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=1#2018_03_009",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_009_2018-03-06_w0900.webp",
+        "sha256": "7016f26f20310d1023279fd7a2f577e860d55476de1bf1901eb8d6e11456438a",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=6#2018_03_295",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_295_2018-03-09_w0900.webp",
+        "sha256": "b577ca09f52ca6702a63845d55274529ca5857dcb697cae55c3c0ae2dc9617b2",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/how-the-halo-has-opened-up-new-aero-possibilities-1011542/1394663/",
+        "image": "https://cdn-4.motorsport.com/images/mgl/01KwaWZY/s8/f1-barcelona-february-testing-2018-esteban-ocon-sahara-force-india-vjm11.jpg",
+        "sha256": "4c20310d22feaa1a394ee0a16b09f5abdbc2cc5ea4644de9a2517c2f54e5f217",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/force-india-take-the-wraps-of-new-f1-car-in-barcelona.mnEQCwHRjEkg8imuM0sQK",
+        "views": [],
+        "note": "La presentación muestra el contorno de los pontones y los cambios de librea."
+      },
+      {
+        "url": "https://www.motorsinside.com/en/f1/news/22535-2018-presentation-revamped-optimized-force-india-toro-rosso",
+        "views": [],
+        "note": "Se redujo la altura del escalón frontal frente al VJM10."
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/1060/force-india-vjm11",
+        "views": [],
+        "note": "Empujadores delanteros y tirantes posteriores."
+      },
+      {
+        "url": "https://it.motorsport.com/f1/news/tecnica-f1-monoscocca-lunga-e-cambio-piu-corto-per-le-f1-2019/4319051/",
+        "views": [],
+        "note": "Estimación de la batalla de 3,64 m, publicada por Motorsport Italia."
+      }
+    ]
+  },
+  "2018-haas-vf-18": {
+    "colors": [
+      "#F2F4F4",
+      "#2B3035",
+      "#E82C33",
+      "#0B0D10"
+    ],
+    "pattern": "spine",
+    "paint": {
+      "nose": "accent",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "dark",
+      "frontWing": "carbon",
+      "rearWing": "dark",
+      "frontEnd": "accent",
+      "rearEnd": "accent",
+      "mirror": "base",
+      "halo": "dark",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "HAAS",
+      "cover": "HaasCNC.com",
+      "nose": "HAAS",
+      "rear": "JACK & JONES",
+      "front": "",
+      "endplate": "",
+      "cockpit": "RICHARD MILLE"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "triangle",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "high-side-inlets",
+      "cooling-louvres"
+    ],
+    "notes": "VF-18 de Grosjean. Se conserva el morro rojo con pulgar sobresaliente y cartela oscura rematada en U blanca. La cresta trasera, mucho más baja, empieza detrás de la toma triangular blanca y termina en un corte oblicuo negro donde se repite el dorsal. Bajo las bocas elevadas se distinguen perfiles horizontales apilados. Halo de carbono, espejos blancos y bandera estadounidense en gris sobre el deflector. Lateral blanco con degradado negro desde abajo y letras HAAS rojas, a diferencia del gris de 2017. Cara frontal del alerón trasero oscura con letras claras y JACK & JONES por detrás.",
+    "number": "8",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=2#2018_03_076",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_076_2018-03-09_w0900.webp",
+        "sha256": "270695c8d3ed9628a51774d88b97c9a0cc2f8bad64b468e784ad6bf5da08f234",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=3#2018_03_132",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_132_2018-03-06_w0900.webp",
+        "sha256": "db5bb07d82b47d43468c9a2910fd79e6396e626580c823e23caec1629278bb3b",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=3#2018_03_131",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_131_2018-03-08_w0900.webp",
+        "sha256": "ee993aa11ecb549a0c46fa982da112192e67fe804ec6bac38f52cf8b6c2bfe2c",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=1#2018_03_013",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_013_2018-03-06_w0900.webp",
+        "sha256": "e6ebb832d2d918c809df7696702374c2301544807a65298274948cbb8a42214e",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=2#2018_03_073",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_073_2018-03-08_w0900.webp",
+        "sha256": "eae8ec611481c425f9374762121b05033894fe5045258ca52823b1b0c566d052",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/haas-first-to-reveal-2018-f1-car.4QmRWgKZSgaGgQquaUiO0m",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2018_cars/HF1_VF18_TOP%20%282%29.webp",
+        "sha256": "53fa6d8fe530c34c835839a93b9d94c9e036e31c43c9950ff1a73c3c51d6e7fe",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.skysports.com/f1/news/12433/11533248/haas-sign-rich-energy-deal",
+        "image": "https://e1.365dm.com/18/09/1600x900/skysports-f1-kevin-magnussen_4437098.jpg",
+        "sha256": "e4edcac130a3fd21f212b4cbd994020c5c898792a76cf6d875e13b64fb2a32db",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=1#2018_03_014",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_014_2018-03-07_w0900.webp",
+        "sha256": "57d340956b595ec949c4fe00220614455ad2737306168a67eb4f29e7047c4390",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/haas-overheating-suspension-problem-altering-f1-car-ride-height-4977867/4977867/",
+        "image": "https://cdn-1.motorsport.com/static/img/amp/4900000/4970000/4977000/4977800/4977867/s6_1001111/1001111.jpg",
+        "sha256": "c806403b6ad4e0f1c7902deea1bad8d02d182cf1eea63ac09205e605749476ed",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=3#2018_03_135",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_135_2018-03-09_w0900.webp",
+        "sha256": "b6a9af0331f2cae1608f8c1bdd9d3848e024d2484eb68c020627f09d654064d6",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/haas-first-to-reveal-2018-f1-car.4QmRWgKZSgaGgQquaUiO0m",
+        "views": [],
+        "note": "Cambios con respecto al VF-17 y nueva línea superior del monocasco."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-tuesday-what-has-made-the-difference-in-renault-and-haas%27-battle-for.35VzQ06rVeIgQSqOAC2Miu",
+        "views": [],
+        "note": "Carrocería inferior trasera muy recortada y cinemática basada en Ferrari."
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/1053/haas-vf-18",
+        "views": [],
+        "note": "Empujadores delanteros y tirantes traseros."
+      }
+    ],
+    "wheelbaseEstimateM": 3.65
+  },
+  "2018-mclaren-mcl33": {
+    "colors": [
+      "#FF9415",
+      "#173A95",
+      "#FFFFFF",
+      "#0D1116"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "dark",
+      "halo": "dark",
+      "rim": "dark",
+      "sill": "dark"
+    },
+    "labels": {
+      "side": "DELL Technologies",
+      "cover": "PETROBRAS",
+      "nose": "kimoa",
+      "rear": "kimoa.com",
+      "front": "",
+      "endplate": "NTT Communications",
+      "cockpit": "RICHARD MILLE"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "triangle",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "sidepod-fins"
+    ],
+    "notes": "MCL33 de Alonso en configuración de inicio de año. Pulgar macizo entre dos pilares ranurados. A partir de España aparecen un orificio central y dos conductos laterales que se distinguen en la vista aérea de Montmeló. Toma triangular de esquinas redondeadas, halo negro y coronas de aletines sobre las entradas de refrigeración. Triángulo superior trasero muy adelantado con el anclaje cerca del centro. Papaya uniforme en el carenado. Aleta truncada azul con dorsal blanco de contorno hueco, flaps delanteros azules, placas en naranja y CHANDON blanco sobre azul en la cara delantera del plano posterior. Reverso oscuro con kimoa.com.",
+    "number": "14",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=2#2018_03_078",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_078_2018-03-09_w0900.webp",
+        "sha256": "261236276bd6611980ca9b6e531e1b08dfacbdd56c8a8a3ddfa33eb64b36d4f1",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=3#2018_03_142",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_142_2018-03-08_w0900.webp",
+        "sha256": "e3a3b6f2bc69bbaa272b1651f702eeecf95dadac1770b91a0741b37809b82dff",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=3#2018_03_141",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_141_2018-03-08_w0900.webp",
+        "sha256": "e8388471efeb50eb70679c19dbbdb77ecf4c049d9640e6e94c7acf6adcf0f485",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=1#2018_03_022",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_022_2018-03-06_w0900.webp",
+        "sha256": "3c502fbce7ddc58b8849d7deed7d62e86d6e3b7112d19b95ed2db963baa9ca98",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-canada.250OkUNcna4eScM2Yei4EW",
+        "image": "https://media.formula1.com/image/upload/f_auto%2Cc_limit%2Cw_1440%2Cq_auto/f_auto/q_auto/content/dam/fom-website/sutton/2018/Canada/Saturday/dcd1809ju1365",
+        "sha256": "b215ecf15550cdce559376d321681862b813a0bba9756e17cd09df10dea6fc4a",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.autocarindia.com/motor-sports-news/f1-2018-mclaren-adopts-new-look-with-mcl33-407522",
+        "image": "https://cdni.autocarindia.com/ExtraImages/20180223034126_McLaren-F1-2018-top.jpg",
+        "sha256": "afbfa3b5e83eb3de7b42a6eee2e822528bca32f313b48299f327d7c017226be4",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=3#2018_03_138",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_138_2018-03-07_w0900.webp",
+        "sha256": "7adb9ee59d1e86b0798b4138380a3397a8c7af96d004a9f555a527a6846a6d01",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.f1technical.net/forum/viewtopic.php?start=435&t=27061",
+        "image": "https://pbs.twimg.com/media/DXrYSU3XUAAk_wI.jpg",
+        "sha256": "f0adc16a7cdcf72dc4923068fb40f0524d5ab2f753df1e586a8cfa22f4a754e5",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-practice-in-spain-2018.5BlseCUlt6c0go828IuIO4",
+        "image": "https://media.formula1.com/image/upload/f_auto%2Cc_limit%2Cw_1440%2Cq_auto/f_auto/q_auto/content/dam/fom-website/sutton/2018/Spain/Friday/dcd1811my622",
+        "sha256": "9d839bc6beacd649e21994883b8ef70b870b3db33ee8038b7b3e024e59084564",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/f1-tech-round-up-innovations-test-1.hdxYQwHd162WgmqWK24qe",
+        "views": [],
+        "note": "La horquilla y el soporte centrales de la suspensión trasera."
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/formula-1-details-of-new-mclaren-upgrade-revealed-at-spanish-gp-5319158/5319158/",
+        "views": [],
+        "note": "Morro actualizado en el GP de España."
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/why-first-class-mclaren-contains-hidden-gems-5110589/5110589/",
+        "views": [],
+        "note": "Suspensión delantera por empujador."
+      }
+    ],
+    "wheelbaseEstimateM": 3.55
+  },
+  "2018-mercedes-f1-w09": {
+    "colors": [
+      "#BCC5D0",
+      "#273039",
+      "#00D1C8",
+      "#0B0F15"
+    ],
+    "pattern": "waves",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "accent",
+      "frontEnd": "carbon",
+      "rearEnd": "dark",
+      "mirror": "accent",
+      "halo": "dark",
+      "rim": "silver",
+      "sill": "dark",
+      "spanFlaps": true
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "AMG EQ Power+",
+      "nose": "UBS",
+      "rear": "PETRONAS",
+      "front": "PETRONAS",
+      "endplate": "EPSON",
+      "cockpit": "TOMMY HILFIGER"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "split",
+      "pod": "slim",
+      "fin": "cut",
+      "exhaust": "single",
+      "wheelbaseM": 3.726
+    },
+    "special": [
+      "high-wishbone",
+      "s-duct",
+      "pushrod-front",
+      "pullrod-rear"
+    ],
+    "notes": "W09 de Bottas, con plata oscurecida en el eje del capó y bajo el lateral, estrella en el flanco superior, halo de carbono, 77 azul y filete turquesa en ambas llantas. Las líneas luminosas bajan del morro hacia PETRONAS, pasan por debajo del rótulo y se juntan tras el pontón. Plano trasero frontal turquesa con reverso y placas de EPSON en negro. Morro fino y continuo con canal bajo la punta y capa inferior. Suspensión alta en ambos ejes, toma superior ancha dividida, aleta dorsal recortada y salida posterior de pendiente suave. La entrada ancha del pontón de lanzamiento se redujo en Austria.",
+    "number": "77",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=2#2018_03_088",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_088_2018-03-08_w0900.webp",
+        "sha256": "7b74932d244c42645722d2a8782a075a0016d32e170e3fef5e6cb11768201f9d",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=3#2018_03_145",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_145_2018-03-09_w0900.webp",
+        "sha256": "c79b7b34fa3706f21a93c33ae207e15797cc766ed2ffc642fb1c7ce06b08f61a",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=3#2018_03_146",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_146_2018-03-08_w0900.webp",
+        "sha256": "85cbbe7a731c619104e1af707c65e21eefd1eeba174ab82614ed4f9205d156dc",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=1#2018_03_024",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_024_2018-03-07_w0900.webp",
+        "sha256": "80506b96b7f51469a6ffb03eae2371252b06285f8b55557b69616cf5ae7c936c",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=4#2018_03_197",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_197_2018-03-08_w0900.webp",
+        "sha256": "b6710173ba1b7e30810023895496f961d42003c61fed4e255333a260a1b99a58",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/mercedes-2018-challenger-breaks-cover-at-silverstone.1nPyJsbJ6g060kaUmIQWoS",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/sutton/2018/Launches/Mercedes/dcd1822fe30.webp",
+        "sha256": "2cfb2c60af51190c913193c160dcfacd20a52ded6401218a13eab548ee5d16b0",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=6#2018_03_264",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_264_2018-03-07_w0900.webp",
+        "sha256": "19e390b36eb314d68627ed2f98828df674f50405eca9f538e962c805cd557c7a",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://sport.sky.it/formula-1/2018/02/22/nuova-mercedes-w09-streaming",
+        "image": "https://static.sky.it/editorialimages/b13612f9b99d2fe2c226f0b8b3cf8c48dbbe3e1e/static/contentimages/original/sezioni/sport/gossip/2018/02/22/mercedes4.jpg?im=Resize%2Cwidth%3D1218",
+        "sha256": "f018e26a8d92631833007cdbff1ebfd3dfd2dc28dbaaf3779217b5e9272ce553",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=7#2018_03_309",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_309_2018-03-06_w0900.webp",
+        "sha256": "034b2e630a53c185d9433e6c7bf8cadd5ed36cda75dde8734cc6a5fee4f5dc6a",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.f1enestadopuro.com/analisis-tecnico-del-mercedes-w09/",
+        "image": "https://cdn-6.motorsport.com/images/mgl/0oxmD8w2/s8/f1-mercedes-amg-f1-w09-launch-2018-mercedes-amg-f1-w09-sidepod-inlet-detail.jpg",
+        "sha256": "da410b971e7b7b720b39f51b1746ca968b4bf83df182e20388238865a2b6b242",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://de.motorsport.com/f1/news/formel-1-technik-so-innovativ-ist-der-neue-mercedes-w09-1008109/1488525/",
+        "image": "https://cdn-1.motorsport.com/images/mgl/2GmeL4l6/s8/f1-mercedes-amg-f1-w09-launch-2018-mercedes-amg-f1-w09-brake-duct-and-suspension-detail.jpg",
+        "sha256": "4cae19a178450f736e2e058b88b53eda7f17347ccc62b5aedd14e27b5b2a27fe",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-tuesday-how-mercedes-f1-car-has-evolved-from-2017-to-2018.FcJ1BsQVJQwyUkEmmk2E6",
+        "image": "https://media.formula1.com/image/upload/f_auto%2Cc_limit%2Cw_1440%2Cq_auto/f_auto/q_auto/content/dam/fom-website/ooyala-videos/2018/5/83bHc5ZjE6yECvL6kyPv1Y7AZGG9kySP",
+        "sha256": "40b9778dc962569705c7d3bdebd8c70d53d9638a9d04edf38f8b35e54d66b412",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-tuesday-the-lowdown-on-mercedes-major-austrian-overhaul.2UQlDcP4piG684gSE4s0e2",
+        "views": [],
+        "note": "Evolución de la entrada y el borde delantero del pontón en Austria."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-tuesday-how-mercedes-unique-rear-suspension.5nxKFYYsoggUEaCKY0YYua",
+        "views": [],
+        "note": "Prolongaciones en las manguetas de ambos ejes."
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/revealed-how-wheelbase-rake-of-f1s-top-teams-compare/3174238/",
+        "views": [],
+        "note": "Estimación de la batalla en 3,726 m por Motorsport."
+      },
+      {
+        "url": "https://sport.sky.it/formula-1/2018/02/23/formula-1-mercedes-w09-e-ferrari-sf71h-a-confronto",
+        "views": [],
+        "note": "Comparación del canal en S, soporte delantero y punta con el Ferrari SF71H."
+      }
+    ]
+  },
+  "2018-sauber-c37": {
+    "colors": [
+      "#F8F9F9",
+      "#A60920",
+      "#132B42",
+      "#0C0D13"
+    ],
+    "pattern": "pinstripe",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "second",
+      "frontWing": "carbon",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "halo": "base",
+      "rim": "dark",
+      "sill": "base",
+      "spanFlaps": true
+    },
+    "labels": {
+      "side": "",
+      "cover": "Alfa Romeo",
+      "nose": "Claro",
+      "rear": "Alfa Romeo",
+      "front": "",
+      "endplate": "Claro",
+      "cockpit": "RICHARD MILLE"
+    },
+    "shape": {
+      "nose": "wide",
+      "intake": "blade",
+      "pod": "slim",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "nostril-nose",
+      "high-wishbone",
+      "split-side-inlets"
+    ],
+    "notes": "C37 de Leclerc. Dos aberturas en la parte plana del morro junto a la pequeña punta blanca. Manguetas prolongadas, trapecios superiores a gran altura. Entrada baja y otra más pequeña encima de cada pontón, sección estrecha con una cintura inferior muy acusada al llegar al eje trasero. El soporte central rojo divide las tomas de admisión con huecos extra arriba. Blanco continuo desde el morro hasta el halo y las placas. Pareja de filetes azul oscuro que abrazan el habitáculo y recortan en curva la superficie roja metalizada del motor. Dorsal azul en el morro y blanco en la cresta. Sigla circular blanca y trébol en el capó, banda suiza delantera y Alfa Romeo en cursiva sobre rojo detrás.",
+    "number": "16",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=3#2018_03_104",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_104_2018-03-09_w0900.webp",
+        "sha256": "9fd16b834d425a8ef5c75582fc0e2c4db35b65cf527eaf306c9af4daf7dc2c90",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=5#2018_03_234",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_234_2018-03-07_w0900.webp",
+        "sha256": "ddac815bfcab62a40a5d2c541446fde46883b52285a26ea478ae0413d3be9475",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=4#2018_03_162",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_162_2018-03-08_w0900.webp",
+        "sha256": "7627cdc9ae2a5c9110c2653bce23ee9ffb0062ed97742ead0ed8f8f8606a4004",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=1#2018_03_039",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_039_2018-03-07_w0900.webp",
+        "sha256": "805d44801a5a30ffc75c896a6ef336eb338519ceee9042b4788635bf508dcc0d",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=3#2018_03_108",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_108_2018-03-08_w0900.webp",
+        "sha256": "1b9a29c9269c136d6cce02510d2902881eb967560b1bd8b70ce6256a09426721",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.topgear.com/car-news/formula-one/could-charles-leclerc-be-f1s-next-superstar",
+        "image": "https://www.topgear.com/sites/default/files/images/news-article/carousel/2018/05/564823429658e8281e273f5f53654411/dcd1828ap734.jpg",
+        "sha256": "74465fc621495648a27caacf29f00c7d7306d6abeb1f9f8e3192ea3379da0c33",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/ericsson-keen-to-go-out-on-a-high-after-career-best-qualifying%20.3q1ktLIsLeA4OG8cg2YCiS",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2018/Brazil/Saturday/dcb1810no402.webp",
+        "sha256": "ba4027ff10d996cc20df0f5639dd8a099695da6526207f63c8112e1c8b2bb2a2",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=4#2018_03_164",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_164_2018-03-06_w0900.webp",
+        "sha256": "138b097d65b97e121c4147b340bea5bb38001a202fb3286640a8b1ccd7ec1d50",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://formula1-data.com/media/10355",
+        "image": "https://formula1-data.com/assets/img/uploads/2018/02/f1-car-sauber-c37-2018-05.jpg",
+        "sha256": "3f99b51018015ec802396d739b53edde3cfe648222223a4bc9ad10d2b8bc3db0",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-tuesday-how-sauber-turned-their-c37-into-a-mighty-midfielder.1xAKPolIzKsewAqk4uC4yK",
+        "views": [],
+        "note": "Suspensión alta, entradas superior e inferior y salida estrecha a la altura de los bajos."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-insight-sauber-and-ferraris-sidepod-secrets.3l0BDIt2wMySmeMiUigKoe",
+        "views": [],
+        "note": "Comparación de las dos tomas de radiadores del C37 y el Ferrari."
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/sauber-f1-launch-c37-wheelbase-tweak-hints-at-2018-ferrari-change-5322717/5322717/",
+        "views": [],
+        "note": "La distancia entre ejes creció respecto al C36, cuya longitud no se traslada a este modelo."
+      }
+    ],
+    "wheelbaseEstimateM": 3.65
+  },
+  "2018-toro-rosso-str13": {
+    "colors": [
+      "#2435A3",
+      "#CFD9DF",
+      "#F22A42",
+      "#0C1026"
+    ],
+    "pattern": "belt",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "accent",
+      "rearEnd": "accent",
+      "mirror": "base",
+      "halo": "base",
+      "rim": "silver",
+      "sill": "base",
+      "spanFlaps": true,
+      "uvCowlSill": 0.282
+    },
+    "labels": {
+      "side": "Red Bull",
+      "cover": "HONDA HYBRID",
+      "nose": "HONDA",
+      "rear": "Red Bull",
+      "front": "Red Bull",
+      "endplate": "Simply COLA",
+      "cockpit": "Gasly"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "split",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single",
+      "wheelbaseM": 3.65,
+      "widthM": 2
+    },
+    "special": [
+      "high-wishbone",
+      "pushrod-front",
+      "pullrod-rear"
+    ],
+    "notes": "STR13 de Gasly. La punta corta sobresale del morro ancho y plano que sustituye al estrecho del STR12. Anclaje delantero superior elevado, arcos sobre las grandes bocas laterales y deflectores verticales azules. La abertura sobre el piloto es casi redonda y está dividida por dos tabiques inclinados. Azul metalizado hasta el halo, toro plata horizontal recortado en la aleta y Red Bull sobre la base oscura de los laterales. El filete rojo nace a la altura del eje delantero, se ensancha en el hombro del pontón y acaba en punta bajo HONDA. Zona central roja del ala delantera. La planta se documenta con dos vistas altas de test y otra oblicua del coche completo.",
+    "number": "10",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=3#2018_03_113",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_113_2018-03-08_w0900.webp",
+        "sha256": "7cf92027a7f774bc57e74500d47e6d085f001e74f40b2bd87d677a39e6fa669e",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=4#2018_03_167",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_167_2018-03-09_w0900.webp",
+        "sha256": "f8ec2739f507e310ac1ed0a4f0bff8146cff9e822552608aaed755a37a765c1a",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=4#2018_03_172",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_172_2018-03-08_w0900.webp",
+        "sha256": "1af2371ed6e7f1b9237090f93282641456f226ec878e3d8da04c72f3f8f16a72",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=2#2018_03_053",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_053_2018-03-06_w0900.webp",
+        "sha256": "879e4602756effa90a12b2732217b35bc9f6f46d1f242c93694df9552361787d",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=3#2018_03_112",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_112_2018-03-09_w0900.webp",
+        "sha256": "5c0390da331b8208c082e9d6ff3b04ba713c1564f8265fa94106d0c0275ae043",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/feature-how-toro-rosso-and-honda-got-off-to-a-flying-start.1OVhzDn1ecowY2Y20ewekK",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2018/Testing/BarcelonaTestOne/Day%20Three/dcd1828fe438.webp",
+        "sha256": "05b0cdb63abb658a480efd6afabc61c35ddc6fd9bb0a69e832c27b5e84178645",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/the-making-of-red-bulls-pierre-gasly.3O6poyKg3ZPUPRcnv5Tkvd",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2018/Abu%20Dhabi/Saturday/dcd1824no1065.webp",
+        "sha256": "ad944b2b703e19e5ec5f164a9b2ced37c7aa3b41c0b9ab40dbc5e115804dfbd3",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.motorsport-magazin.com/formel1/news-244894-formel-1-testfahrten-barcelona-2018-toro-rosso-honda-fortschritt-f1-test-live/",
+        "image": "https://images.motorsport-magazin.com/images/950/q_80/sw_adrivo/se_sutton/0860629.jpg",
+        "sha256": "151173797c416171085601b1ab652d625b91f8ea3c28a9ae76b6ff28832eb134",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=4#2018_03_169",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_169_2018-03-09_w0900.webp",
+        "sha256": "316d61aad6d5c500c6c8e18073a088c1cea60c594ab837b671b54a48aa1c6974",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-friday-in-abu-dhabi.1NOdkW1kAIouKM20KooMQ",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/sutton/2018/Abu%20Dhabi/Friday/dcd1823no950.webp",
+        "sha256": "37b29c62f236ccc156faec7183523f2aa541d1e4547d7dc7b8e273386c9c1a3d",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=5#2018_03_242",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_242_2018-03-08_w0900.webp",
+        "sha256": "38d0702349aaa35f9180d7cec46dcc76854616d2153c8860a144c6800e63b9ce",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://global.honda/en/F1/machine/2018_ToroRossoSTR13/",
+        "views": [],
+        "note": "Honda detalla los cambios en el morro y en la suspensión."
+      },
+      {
+        "url": "https://it.motorsport.com/f1/news/tecnica-f1-monoscocca-lunga-e-cambio-piu-corto-per-le-f1-2019/4319051/",
+        "views": [],
+        "note": "Estimación de la batalla en 3,650 m por Motorsport Italia."
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/1058/toro-rosso-str13",
+        "views": [],
+        "note": "Ancho de 2 m."
+      }
+    ]
+  },
+  "2018-williams-fw41": {
+    "colors": [
+      "#F7FAFC",
+      "#162F50",
+      "#EF2F42",
+      "#0E121A"
+    ],
+    "pattern": "stripes",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "carbon",
+      "rearWing": "dark",
+      "frontEnd": "carbon",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "Rexona",
+      "cover": "MARTINI",
+      "nose": "Rexona",
+      "rear": "MARTINI",
+      "front": "",
+      "endplate": "JCB",
+      "cockpit": "SMP RACING"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "split",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single",
+      "widthM": 2
+    },
+    "special": [
+      "martini-stripes",
+      "s-duct",
+      "pushrod-front",
+      "pullrod-rear",
+      "cooling-louvres",
+      "high-side-inlets"
+    ],
+    "notes": "FW41 de Stroll. Morro de punta corta con parte inferior más elevada y canal en S, soporte alto de los espejos y entradas laterales enmarcadas por el borde horizontal blanco sobre el gran deflector oscuro. Toma sobre el arco de sección oval con dos tabiques inclinados. Paneles de radiador con ranuras detrás del halo blanco. Pintura blanca, líneas concéntricas en marino, celeste y rojo a ambos lados de la nariz. El abanico diagonal de la tapa asciende y termina con un dorsal blanco en el rojo. En el alerón trasero la franja pasa bajo MARTINI, reverso negro y placas JCB. Se documenta también la revisión del ala delantera en Alemania.",
+    "number": "18",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=3#2018_03_117",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_117_2018-03-08_w0900.webp",
+        "sha256": "e5b958278b2b69d32bf23ff75e65e1a32a7bc03b1a5a2a0e7628996f868ddead",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=4#2018_03_175",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_175_2018-03-08_w0900.webp",
+        "sha256": "8136de0094739ae0329dae0344a7d14c1bbc9bdf911f17d3f8043cdb26ad43e9",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/williams-to-stick-with-new-front-wing-after-positive-test.7w1fiLEZ6oykAoucqMYEuy",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2018/Germany/Friday/dcd1820jy138.webp",
+        "sha256": "b7fcc7e3b4197b7a6df812af0a56b372c4fe6e375c00ae356155bc404afe61dd",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=2#2018_03_055",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_055_2018-03-07_w0900.webp",
+        "sha256": "171bad98a197247dc295715d46e379ba87c9b817782420a947843750ef1731fc",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=7#2018_03_328",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_328_2018-03-06_w0900.webp",
+        "sha256": "8b579fb8459e01bc88079c314a3949a985d07d08f063671185e01ec86d5737e4",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/how-gulf-deal-has-boosted-williams-commercial-strategy/10438240/",
+        "image": "https://cdn-6.motorsport.com/images/mgl/YP3ZXkB2/s8/lance-stroll-williams-fw41--1.jpg",
+        "sha256": "8e488d60a9bf75976a5f01d0f759edb4c61fba569071520d4c0eef0b7ae9a3ef",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.f1technical.net/gallery/2018/bcn-mar7/292",
+        "image": "https://f1tcdn.net/gallery/var/resizes/2018/bcn-mar7/292.jpg",
+        "sha256": "979e44a2fddc57811301b328735ccbcaaaf1eb2fdef1bf7a924eedb7d673ab06",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=2#2018_03_056",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_056_2018-03-06_w0900.webp",
+        "sha256": "613b1275e309b8a3551fa32148f30e0d4454ab206a4d3d507ff4b33280642144",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=4#2018_03_176",
+        "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_176_2018-03-08_w0900.webp",
+        "sha256": "7b64a6c91e79570d1a087345c2b23ce913108496f8eb7c8d1a56019ed16792cd",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.f1technical.net/forum/viewtopic.php?start=165&t=27030",
+        "image": "https://images.motorsport-magazin.com/images/950/q_80/sw_adrivo/se_sutton/0860679.jpg",
+        "sha256": "cc6ede30b80f55aaa8eee15433890ac3d1128434aee4150b743184f76790f5ef",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.motorsportmagazine.com/archive/article/may-2018/84/williams-fw41/",
+        "views": [],
+        "note": "Perfil inferior del morro y localización de las entradas."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/williams-introduce-new-front-wing-in-bid-for-better-aero-stability.1crnIbvE0c6aCII2EO6SSQ",
+        "views": [],
+        "note": "Versión adicional del ala delantera en Hockenheim."
+      },
+      {
+        "url": "https://www.f1-fansite.com/f1-cars/williams-fw41-specifications-information/",
+        "views": [],
+        "note": "Configuración de la suspensión y anchura de 2 m."
+      }
+    ],
+    "wheelbaseEstimateM": 3.75
+  }
+}

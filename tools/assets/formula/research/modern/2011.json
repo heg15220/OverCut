@@ -1,0 +1,270 @@
+{
+  "2011-virgin-mvr-02": {
+    "colors": [
+      "#E62D25",
+      "#1D1D23",
+      "#F5F5F5",
+      "#0A0B0D"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "accent",
+      "top": "second",
+      "tub": "base",
+      "pod": "second",
+      "cover": "second",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "base",
+      "frontEnd": "second",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "",
+      "cover": "MARUSSIA",
+      "nose": "Quantel",
+      "rear": "Virgin",
+      "front": "QNET",
+      "endplate": "QNET",
+      "cockpit": "NIVEN"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "blown",
+      "lengthM": 5.2,
+      "widthM": 1.8,
+      "wheelbaseM": 3.3
+    },
+    "special": [
+      "central-exhaust"
+    ],
+    "notes": "Nariz baja con extremo blanco y panel central negro bordeado por un filete blanco. Monocasco bermellón, flanco del pontón negro sin rótulos grandes en la presentación y línea blanca ascendente bajo la toma de aire. Doble salida de escape agrupada en la línea central del difusor al inicio del año. Longitud y batalla aproximadas. La toma trasera en los ensayos de Barcelona permite situar los montantes rectos, la abertura del capó y el piloto central.",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2011_11&page=3",
+        "image": "https://www.cr-images.de/images/2011/2011_11/2011_11_102_2011-03-08_w0900.webp",
+        "sha256": "0bcfa679db6c1e34bf1c5482646d2a40d37148fd0b371f427ee2b2da34359974",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.it/scuderia/122/marussia-virgin-racing",
+        "image": "https://www.formula1.it/admin/fotoscu/Foto_122_2.jpg",
+        "sha256": "df6cd2b3ed299b94f4ee1cf65feec991e0bfa105ba5d288e3114de0ce50c183b",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://petrolicious.com/blogs/articles/this-tdf-1-is-a-genuine-f1-car-and-it-can-be-yours-for-195-million",
+        "image": "https://cdn.shopify.com/s/files/1/0905/5702/2506/files/Marussia-MVR-02-2.jpg?v=1739253038",
+        "sha256": "56c581a87236ca7bb79412b464dede19bbb75f074710807f21f7087724ce4bc4",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.autoevolution.com/news/ring-automotive-partners-with-marussia-virgin-racing-f1-team-35849.html",
+        "image": "https://s1.cdn.autoevolution.com/images/news/ring-automotive-partners-with-marussia-virgin-racing-f1-team-35849_1.jpg",
+        "sha256": "c8281232e09c1b5dfc04ad5025532bd2167110cbdc893e52d17cf12c792c8816",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:2011_British_GP_-_Marussia_Cars_2.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/2011_British_GP_-_Marussia_Cars_2.jpg/500px-2011_British_GP_-_Marussia_Cars_2.jpg",
+        "sha256": "4282594d3750483ef85f56b3ec3d83663f716254b3ae31e087c9b1046061140f",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jerome_D%27Ambrosio_(6195689475).jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Jerome_D%27Ambrosio_%286195689475%29.jpg/500px-Jerome_D%27Ambrosio_%286195689475%29.jpg",
+        "sha256": "2e8af3ec91b989f1986b7ea7c121c9bce6716ab77c7d442e04db13729cf3667c",
+        "views": [
+          "rear3q",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:2011_British_GP_-_Cars_2.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/2011_British_GP_-_Cars_2.jpg/500px-2011_British_GP_-_Cars_2.jpg",
+        "sha256": "855add183b6b7914fca70476596637e2e3d23796433c0475d169d2a032013347",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2011_11&page=3#2011_11_118",
+        "image": "https://www.cr-images.de/images/2011/2011_11/2011_11_118_2011-03-11_w0900.webp",
+        "sha256": "3088e7ceb4334dda4d7ef92b5f9760ce2a619e27d30967643fbeac8eb428828d",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2011_08&page=2#2011_08_078",
+        "image": "https://www.cr-images.de/images/2011/2011_08/2011_08_078_2011-02-18_w0900.webp",
+        "sha256": "0d17de06caf40351e188a1b9acc1ba4903d2ebe99b69318fad546d086bf61531",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2011_08&page=2#2011_08_086",
+        "image": "https://www.cr-images.de/images/2011/2011_08/2011_08_086_2011-02-19_w0900.webp",
+        "sha256": "a4677487573594f6f52568d2f85328861e35994e962002fc15439772c44ff2ba",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/979/virgin-racing-mvr-02",
+        "views": [],
+        "note": "Dimensiones aproximadas, anchura del morro y escape inicial."
+      }
+    ],
+    "number": "24"
+  },
+  "2011-williams-fw33": {
+    "colors": [
+      "#17294E",
+      "#F5F5F4",
+      "#961E30",
+      "#0B1020"
+    ],
+    "pattern": "chevron",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "second",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "second",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "",
+      "cover": "PDVSA",
+      "nose": "PDVSA",
+      "rear": "PDVSA",
+      "front": "at&t",
+      "endplate": "THOMSON REUTERS",
+      "cockpit": "at&t"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "blown",
+      "lengthM": 5,
+      "widthM": 1.8,
+      "wheelbaseM": 3.3
+    },
+    "special": [
+      "low-gearbox",
+      "pullrod-rear"
+    ],
+    "notes": "El FW33 de carrera luce azul marino con dos líneas claras en los hombros del morro que se abren junto al habitáculo. Filete granate y doble punta de flecha blanca sobre los pontones. Dorsal circular sobre el pontón y la nariz. El capó blanco lleva una banda azul Randstad, con la toma de aire estrecha y ovalada. Caja de cambios muy baja y suspensión trasera por tirantes. Se descarta la librea azul lisa de los ensayos. La toma superior es oblicua.",
+    "sources": [
+      {
+        "url": "https://www.officinacaira.com/inventory/williams-fw33-02",
+        "image": "https://www.officinacaira.com/content/2-inventory/63-williams-fw33-02/exterior_9.jpg",
+        "sha256": "96cab09c18281c750f47ae60ad2ceb53091051f25a491c75271c6392532e973e",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.officinacaira.com/inventory/williams-fw33-02",
+        "image": "https://www.officinacaira.com/content/2-inventory/63-williams-fw33-02/exterior_36.jpg",
+        "sha256": "c0bc5f9253eae2ddc5c22721c0acc9d9346ba22da7da9a9b4e9490c16162a464",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.salracing.com/f1-cars-for-sale/2025/2/2011-williams-fw33-02",
+        "image": "https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1738502826112-12A526ZHN5MPVL4BVYMU/2011%2BWilliams%2BFW33-02%2B4.jpg",
+        "sha256": "90965cef1b5dfecefad47d59536456c4ce070e829176e729eb22bc60d53023b0",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.officinacaira.com/inventory/williams-fw33-02",
+        "image": "https://www.officinacaira.com/content/2-inventory/63-williams-fw33-02/exterior_15.jpg",
+        "sha256": "69ec98a96c6ef149108305793400e93504084dbbeba2558bd32ab0a417401c42",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://fail-auto.wixsite.com/website/post-1/williams_2011",
+        "image": "https://static.wixstatic.com/media/1b354b_46868d10a0754337a2a1fde7fe98c02b~mv2.jpg/v1/fill/w_1000%2Ch_666%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/1b354b_46868d10a0754337a2a1fde7fe98c02b~mv2.jpg",
+        "sha256": "2ffc6a3ce9bb2fc020eca4fc8049d90c36532a10a4193338c2cca80e02f02af1",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://suwalls.com/sports/williams-fw33-2",
+        "image": "https://cdn.suwalls.com/wallpapers/sports/williams-fw33-30511-1920x1080.jpg",
+        "sha256": "8a7830b86e3306c2520682c5478d417d9c951b66f73c4b13ec8ea2216e321112",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.salracing.com/f1-cars-for-sale/2025/2/2011-williams-fw33-02",
+        "image": "https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1738592542060-C19JY7ANS8VAJN1AQQP8/2011%2BPastor%2BMaldonado%2B%7C%2BWilliams%2BFW33%2B%7C%2B2011%2BSpanish%2BGP%2B1.jpg",
+        "sha256": "7187cfff6ecef04071ffd9843f7f4be368284a09efab9c6c726872e0e693da2e",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.crash.net/f1/news/170108/1/maldonado-admits-hamilton-incident-was-race-contact",
+        "image": "https://www.crash.net/sites/default/files/hires/944554.jpg?aspect_ratio=16%3A9&width=1600",
+        "sha256": "58c66f1467076654b874a52919a81085eebaac6f5bc0e379ee472b0bc4335883",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.officinacaira.com/inventory/williams-fw33-02",
+        "image": "https://www.officinacaira.com/content/2-inventory/63-williams-fw33-02/interior_2.jpg",
+        "sha256": "5885e2b1ffb647f1e6ba38843b29c359739218abb389c466e9ce0f0903c09426",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.racecar-engineering.com/cars/williams-fw33/",
+        "views": [],
+        "note": "Caja y suspensión del tren trasero."
+      },
+      {
+        "url": "https://www.ausmotive.com/2011/02/01/williams-unveils-2011-f1-car.html",
+        "views": [],
+        "note": "Dimensiones indicadas en la presentación del FW33."
+      }
+    ],
+    "number": "12"
+  }
+}

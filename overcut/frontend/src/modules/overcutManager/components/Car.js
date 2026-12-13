@@ -28,7 +28,7 @@ import { PACES, canFitNow, designRounds, designScore, latestDesign, unitCost, un
 import { DEV, isBodyPart } from "../engine/development/parts";
 import { partOfComponent } from "../engine/development/units";
 import { testingBanned } from "../engine/development/aero";
-import { carAssetFor } from "../three/assets/manifest";
+import { carAssetFor, carChoicesFor } from "../three/assets/manifest";
 import { useManager } from "./context";
 import { Badge, Bar, EmptyState, Livery, Meter, PageHeader, Panel, Rating, Segmented, TeamBadge, TeamStripe } from "./atoms";
 import { AREA, AREA_HINT, CONDITION, PACE, PART, SIZE, STAT, UNIT_COMPONENT, money, ordinal, raceName, t } from "./texts";
@@ -90,7 +90,7 @@ export default function Car() {
         meta={t(`${chassis ? `${chassis} · ` : ""}Temporada ${career.year} · ${ordinal(rank)} de ${teams.length} en ritmo`, `${chassis ? `${chassis} · ` : ""}${career.year} season · ${ordinal(rank)} of ${teams.length} on pace`)}
       />
       <div className="mn-carx__grid">
-        <Stage team={team} chassis={chassis} rank={rank} count={teams.length} />
+        <Stage key={`${career.year}-${team.id}`} team={team} chassis={chassis} rank={rank} count={teams.length} />
         <Performance team={team} teams={teams} />
         {parts ? (
           <>
@@ -117,7 +117,11 @@ export default function Car() {
 /** The one 3D scene of the screen (RNF-02): the real car when the manifest has it (RF-3D-01), with its credit (RF-3D-06). */
 function Stage({ team, chassis, rank, count }) {
   const { career } = useManager();
-  const asset = team.custom ? null : carAssetFor(career.year, team.id);
+  const choices = team.custom ? [] : carChoicesFor(career.year, team.id);
+  const [picked, setPicked] = useState(null);
+  const choice = choices.find((entry) => entry.id === picked) || choices[0];
+  const formulaId = choice?.id || null;
+  const asset = team.custom ? null : carAssetFor(career.year, team.id, { formulaId });
   const { powerBias } = biasesOf(team.car);
   const character =
     powerBias > 0.62
@@ -132,7 +136,7 @@ function Stage({ team, chassis, rank, count }) {
           <span className="mn-carx-stage__kicker">
             <TeamStripe color={team.color} height={14} /> {team.name} · {career.year}
           </span>
-          <h2>{chassis || t(`Coche de ${career.year}`, `${career.year} car`)}</h2>
+          <h2>{choice?.label || chassis || t(`Coche de ${career.year}`, `${career.year} car`)}</h2>
           <p>{character}</p>
         </div>
         <div className="mn-carx-stage__rating">
@@ -141,8 +145,19 @@ function Stage({ team, chassis, rank, count }) {
         </div>
       </header>
       <div className="mn-carx-stage__floor">
-        <Livery color={team.color} color2={team.color2} width={720} height="100%" year={career.year} name={team.name} teamRef={team.custom ? null : team.id} drivers={team.drivers.map((id) => ({ driverId: id, name: career.world.drivers[id]?.name || id }))} />
+        <Livery color={team.color} color2={team.color2} width={720} height="100%" year={career.year} name={team.name} teamRef={team.custom ? null : team.id} formulaId={formulaId} drivers={team.drivers.map((id) => ({ driverId: id, name: career.world.drivers[id]?.name || id }))} />
       </div>
+      {choices.length > 1 && (
+        <div className="mn-carx-stage__versions">
+          <span>{t("Chasis en exposición", "Chassis on display")}</span>
+          <Segmented
+            label={t("Ver otro chasis de la temporada", "View another chassis from this season")}
+            options={choices.map(({ id, label }) => ({ value: id, label }))}
+            value={choice.id}
+            onChange={setPicked}
+          />
+        </div>
+      )}
       <SeasonHelmets />
       {!asset && (
         <p className="mn-carx-stage__note">{t(`Modelo procedural de la era ${career.year}: no hay modelo 3D de este equipo`, `Procedural model of the ${career.year} era: there is no 3D model of this team`)}</p>

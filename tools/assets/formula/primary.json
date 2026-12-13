@@ -1,0 +1,19 @@
+{
+  "note": "The original models retain priority. For a season without an installed model these choices are a representative race variant, not a per-event entry list. Other variants remain selectable in the showroom.",
+  "cars": [
+    "1988-coloni-fc188", "1988-dallara-f188", "1988-osella-fa1l",
+    "1989-ags-jh23b", "1989-benetton-b189", "1989-coloni-c3", "1989-eurobrun-er189",
+    "1989-lola-lc89", "1989-march-cg891", "1989-minardi-m189", "1989-tyrrell-018", "1989-williams-fw12c",
+    "1990-ags-jh25", "1990-arrows-a11b", "1990-brabham-bt59", "1990-coloni-c3c",
+    "1990-lola-lc90", "1990-minardi-m190", "1990-onyx-ore-1b", "1990-osella-fa1me", "1990-tyrrell-019",
+    "1991-ags-jh25b", "1991-benetton-b191", "1991-brabham-bt60y", "1991-ferrari-643",
+    "1991-fondmetal-fomet-1", "1991-footwork-fa12c", "1991-ligier-js35b",
+    "1992-andrea-moda-s921", "1992-benetton-b192", "1992-ferrari-f92a", "1992-fondmetal-gr02",
+    "1992-lotus-107", "1992-mclaren-mp4-7a", "1992-minardi-m192",
+    "1993-benetton-b193b", "1993-footwork-fa14", "1993-tyrrell-021",
+    "1994-lotus-109", "1994-minardi-m194", "1994-williams-fw16b",
+    "1995-mclaren-mp4-10b", "1995-williams-fw17",
+    "1996-forti-fg03", "1996-mclaren-mp4-11", "2000-jordan-ej10", "2001-minardi-ps01",
+    "2003-ferrari-f2003-ga", "2004-jaguar-r5", "2004-toyota-tf104", "2007-spyker-f8-vii", "2015-force-india-vjm08b"
+  ]
+}

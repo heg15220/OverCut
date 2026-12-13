@@ -1,0 +1,1248 @@
+{
+  "2019-alfa-romeo-c38": {
+    "colors": [
+      "#F6F7F9",
+      "#AC0D27",
+      "#24374D",
+      "#0F1014"
+    ],
+    "pattern": "pinstripe",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "second",
+      "frontWing": "carbon",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "dark",
+      "halo": "second",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "",
+      "cover": "Alfa Romeo",
+      "nose": "MAGNETI MARELLI",
+      "rear": "Alfa Romeo",
+      "front": "",
+      "endplate": "ADLER",
+      "cockpit": "RICHARD MILLE"
+    },
+    "shape": {
+      "nose": "wide",
+      "intake": "blade",
+      "pod": "slim",
+      "fin": "cut",
+      "exhaust": "single",
+      "wheelbaseM": 3.697
+    },
+    "special": [
+      "nostril-nose",
+      "central-inlet-nose",
+      "outwash-wing",
+      "high-side-inlets"
+    ],
+    "notes": "C38 de Räikkönen. Punta ancha con perforación oval central baja y dos conductos mayores arriba. Sobre el piloto, hoja roja que separa dos entradas con otras dos por detrás. Desaparece la boca pequeña del pontón del C37. Los perfiles del ala delantera caen casi hasta el suelo al acercarse a las ruedas. Halo rojo, espejos oscuros y flancos inferiores blancos separados por filetes finos. La cruz y el biscione se amplían hasta ocupar la parte posterior del capó, con el siete blanco junto al borde de la aleta y STELVIO delante. Monza añade una tricolor en el centro de la tapa del motor que no corresponde a la librea habitual.",
+    "number": "7",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=2#2019_04_088",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_088_2019-03-01_w0900.webp",
+        "sha256": "3394bee5e78c0959dbe8995403ae5d34901eedc49829cf0eda3080e4d48810ba",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=4#2019_04_196",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_196_2019-02-27_w0900.webp",
+        "sha256": "e2ba28fb497a7ea8ea523367b74fd952d76bc5549f0a9784d8bacab392d5cfe0",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/raikkonen-realistic-on-alfa-progress-despite-third-straight-points-finish.1YF2GVSVXMmMhMAUxa2rQc",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/sutton/2019/GreatBritain/Saturday/1017602094-SUT-20190713-_GH29821.webp",
+        "sha256": "40f2bb03ff2174e9d3c00057540bbfddee3359fcc2b48af360683c44637e02df",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=1#2019_04_004",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_004_2019-02-26_w0900.webp",
+        "sha256": "0e1936bfde1c9583a5befa8afd8edd35285ee7497f433415386f361f349cd62f",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=1#2019_04_002",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_002_2019-02-26_w0900.webp",
+        "sha256": "58e1de80ab57bf29f1cd28bc361d6d5491229c97f1eee48ed3cab9c415dfc1fa",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/raikkonen-mexico-answers-needed-if-alfa-to-bounce-back-in-austin.97VMXnadHMUWLTVGbYqcG",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2019/Mexico/Saturday/DXI17084_2019102681544805.webp",
+        "sha256": "69e6820163385c87b9c2d4ec3a83e929b7032e77fb47a6c339e4644da3772ad4",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://de.motorsport.com/f1/news/nach-q3-farce-comeback-des-einzelzeitfahrens-in-monza-19090807/4535401/",
+        "image": "https://cdn-0.motorsport.com/static/img/archive/de/news/4535401/220445.jpg",
+        "sha256": "bce1ccab538ca7dd081e55f24acc0230492f39150a3e2adf6b518ea26b963b11",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=7#2019_04_342",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_342_2019-02-28_w0900.webp",
+        "sha256": "1246ab28869e748c7bdcb42db7898d71f5b5bf54dc5c23e1c0ea716c6959ad8b",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=1#2019_04_006",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_006_2019-02-27_w0900.webp",
+        "sha256": "cf87f488863bc9f1454899041948ee580b3f873ad44b99fea46e17266add5424",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=3#2019_04_131",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_131_2019-03-01_w0900.webp",
+        "sha256": "03aaa14cfc4cddeab7694655c68967dc5664689b41f8d269b4dc844fc1dbbce9",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/front-wings-the-differing-designs-of-mercedes-ferrari-and-the-rest-of-the.nZRjhVIjUYEjoHf2qiCuT",
+        "image": "https://media.formula1.com/image/upload/f_auto%2Cc_limit%2Cw_1440%2Cq_auto/f_auto/q_auto/content/dam/fom-website/manual/Misc/2019-front-wings/1017346991-LAT-20190220-_R3I7830%20%281%29",
+        "sha256": "26eb04346db8fec9a4f62c795361610fc1effbd625ebb45c3c5e80f520797833",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/5-of-the-2019-f1-season%27s-most-intriguing-tech-developments-so-far.lD6NrvcbO7VYZBWZtNsnN",
+        "views": [],
+        "note": "Cambio en la forma y el número de planos entre la primera prueba y Barcelona."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/front-wings-the-differing-designs-of-mercedes-ferrari-and-the-rest-of-the.nZRjhVIjUYEjoHf2qiCuT",
+        "views": [],
+        "note": "Perfil exterior del alerón delantero con una bajada especialmente marcada."
+      },
+      {
+        "url": "https://formula1-data.com/article/f1-wheelbase-and-rake-2019",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de las mediciones publicadas de 2019. No es una cota oficial."
+      }
+    ]
+  },
+  "2019-haas-vf-19": {
+    "colors": [
+      "#17191C",
+      "#C4A160",
+      "#DCE0E3",
+      "#080A0F"
+    ],
+    "pattern": "pinstripe",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "carbon",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "second",
+      "halo": "carbon",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "HAAS",
+      "cover": "RICH ENERGY",
+      "nose": "RICH ENERGY",
+      "rear": "JACK & JONES",
+      "front": "",
+      "endplate": "PEAK",
+      "cockpit": "RICHARD MILLE"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "split",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single",
+      "widthM": 2,
+      "wheelbaseM": 3.621
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "full-wing",
+      "high-side-inlets"
+    ],
+    "notes": "VF-19 de Grosjean con la presentación gráfica de comienzo de año. Morro de pulgar corto, plano delantero ancho con perfiles altos casi hasta las placas y pontones muy socavados con un labio horizontal por encima de la boca. Arco de entrada negro, ovalado y dividido. Negro brillante con filete dorado en U alrededor del ocho, dos retrovisores dorados, dorsal y franja fina de oro en la aleta. En el flanco domina HAAS en plata. Placas traseras PEAK en blanco y azul. Reverso JACK & JONES. La imagen de Sochi ya carece de Rich Energy y muestra una banda dorada más gruesa, posterior a la ruptura del patrocinio.",
+    "number": "8",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=3#2019_04_103",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_103_2019-03-01_w0900.webp",
+        "sha256": "e5db9f65cbd1de421e422a28d07618e0803f921d20f34b65c6f3349736bc82b6",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=5#2019_04_202",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_202_2019-02-27_w0900.webp",
+        "sha256": "eb77029e2d57a117555028bcda1901f7099bb0d95b7da55294949c83c869be92",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/haas-best-baseline-midfield-grosjean/4380687/",
+        "image": "https://cdn-1.motorsport.com/images/amp/6xEaPEm0/s1000/romain-grosjean-haas-f1-team-v.jpg",
+        "sha256": "7a7d1136f9637b3cf107c9f475658dab13610d5bbf4139e903da616dc1f8363a",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=1#2019_04_021",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_021_2019-02-26_w0900.webp",
+        "sha256": "69833555fb4ae4de13ce1d2bf7cc21d7e577efe84ce0cd89d9b3255739d6be51",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=7#2019_04_307",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_307_2019-03-01_w0900.webp",
+        "sha256": "7dee4833bbddea49c04d6691be56f872cc2f79c42d1c3a251b69cf299de42acd",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.topgear.com/car-news/motorsport/haass-new-2019-f1-car",
+        "image": "https://www.topgear.com/sites/default/files/images/news-article/carousel/2019/02/b37147d0053797ada4ca45dc7db130a8/rehf1_top-379.jpg",
+        "sha256": "464082e9f64dd064f0f8103c41c442d44a4d98cb01bf1a2672edd024965816d7",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/rosss-russian-gp-review-red-run-grinds-to-a-halt.8wn0tgNwj9kRhGWvlE1QI",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2019/Russia/Friday/AY7I5799_2019092723940695.webp",
+        "sha256": "fe8196a8a81313dd09ba32d44c3aecf70d38e973729a8a2187ae5370279d0574",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=1#2019_04_019",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_019_2019-02-26_w0900.webp",
+        "sha256": "9e9f51fc7958f9ca71beb6b3869ab9a07496024a8f15a61245c22a9ee74c29d3",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=5#2019_04_250",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_250_2019-03-01_w0900.webp",
+        "sha256": "75838c14420897ef5a8a155dce0b713600cfc58cb498db4012e94ae644a778ea",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=8#2019_04_352",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_352_2019-02-26_w0900.webp",
+        "sha256": "9fa03583071d47ebdfe3dc6b601b6a23dc516006d1ab35117f453724a79b1925",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/front-wings-the-differing-designs-of-mercedes-ferrari-and-the-rest-of-the.nZRjhVIjUYEjoHf2qiCuT",
+        "views": [],
+        "note": "El ala aprovecha la profundidad máxima hacia el exterior."
+      },
+      {
+        "url": "https://www.racecar-engineering.com/articles/f1-haas-vf-19-launch/",
+        "views": [],
+        "note": "Comparación del VF-19 de presentación y el VF-18 físico, con atención a las alas."
+      },
+      {
+        "url": "https://www.ultimatecarpage.com/spec/7542/Haas-VF-19-Ferrari.html",
+        "views": [],
+        "note": "Empujadores delanteros, tirantes traseros y ancho de 2 m."
+      },
+      {
+        "url": "https://formula1-data.com/article/f1-wheelbase-and-rake-2019",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de las mediciones publicadas de 2019. No es una cota oficial."
+      }
+    ]
+  },
+  "2019-mclaren-mcl34": {
+    "colors": [
+      "#FF9014",
+      "#123EAC",
+      "#F8F9FB",
+      "#0B1018"
+    ],
+    "pattern": "blocks",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "second",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "second",
+      "rearEnd": "second",
+      "mirror": "dark",
+      "halo": "dark",
+      "rim": "dark",
+      "sill": "dark",
+      "spanFlaps": true,
+      "uvCowlSill": 0.282
+    },
+    "labels": {
+      "side": "",
+      "cover": "PETROBRAS",
+      "nose": "DELL",
+      "rear": "HUSKI CHOCOLATE",
+      "front": "FxPro",
+      "endplate": "Estrella Galicia",
+      "cockpit": "A BETTER TOMORROW"
+    },
+    "shape": {
+      "nose": "wide",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single",
+      "wheelbaseM": 3.648
+    },
+    "special": [
+      "nostril-nose",
+      "central-inlet-nose",
+      "high-side-inlets",
+      "pushrod-front",
+      "pullrod-rear"
+    ],
+    "notes": "MCL34 de Norris a principios de temporada. Los tres conductos frontales desembocan en el plano inferior negro, ahora con contornos curvos. Entrada oval y ancha sobre el piloto, espejos oscuros sobre varillas largas y pontones con hombros altos. Papaya hasta mitad de la tapa del motor. El cambio a azul baja hacia la parte trasera en grupos de triángulos alternados. Dorsal blanco detrás y azul delante. El suelo conserva pequeñas diagonales claras. FxPro en los flaps y Estrella Galicia en las placas. DELL Technologies mira hacia delante y HUSKI CHOCOLATE hacia atrás. La imagen de test de Alonso se usa únicamente para contrastar la sección frontal.",
+    "number": "4",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=3#2019_04_106",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_106_2019-02-26_w0900.webp",
+        "sha256": "adfbf8773003e6e2ce030af44f6db1a27cbfef6856caae2665c7cc3d0eea4761",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=6#2019_04_257",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_257_2019-02-28_w0900.webp",
+        "sha256": "efb387ff06bc36f2d940835638e830b1d1102e3efa83657654e4a56088bbe164",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://soymotor.com/f1/noticias/fernando-alonso-prueba-el-mclaren-mcl34-en-el-test-de-barein",
+        "image": "https://soymotor.com/sites/default/files/imagenes/noticia/alonso-mclaren-test-barein-2019-f1-soymotor.jpg",
+        "sha256": "770efc49bc04994a74883910bfd04229eebed5d088a9f17b043e93a2dbc1da45",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=1#2019_04_035",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_035_2019-02-26_w0900.webp",
+        "sha256": "56c67d882e0837a00f099765d26b33902d52d7b150ad9e3887ee2dde42efda5a",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/mclaren-renault-optimism-honesty-brown/4338632/",
+        "image": "https://cdn-8.motorsport.com/images/amp/6D1zMOV0/s1000/mclaren-mcl34-detail-1.jpg",
+        "sha256": "8de6f01993a02561abdac37cd5e07706e8b2b78145070632e2b3fa6093134517",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/norris-completely-different-2019-mclaren/4340867/",
+        "image": "https://cdn-2.motorsport.com/images/amp/6O15p3G2/s1000/lando-norris-mclaren-mcl34-1.jpg",
+        "sha256": "03bcea7ffb1635897ba63bf1095d4d5e512abe334d0dcbf42ce4bec9785ed6f5",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.tudn.com/formula-1/mclaren-presento-el-mcl34-su-primer-auto-despues-de-la-era-alonso-fotos",
+        "image": "https://www.tudn.com/_next/image?q=75&url=https%3A%2F%2Fst1.uvnimg.com%2F96%2F8b%2Fbf394cfa4687a267f820d3def420%2Fimage-2.jpg&w=1280",
+        "sha256": "d4ddcecd173d0066902b5a7179821d506b8d5e4a554e91306246675ccf98ad55",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=3#2019_04_142",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_142_2019-02-28_w0900.webp",
+        "sha256": "48ee231342e2a94b75d510d2c34d378c82db4676502e0c726ea1f46dee3da41d",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=3#2019_04_140",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_140_2019-02-27_w0900.webp",
+        "sha256": "0c20100d2707c712f999f4c588319172e2f12163f95fa75f599fee7d0dce1059",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/sainz-%27proud%27-of-mclaren-after-%27very-good%27-start-to-testing.18FClBmP8mVi41qVI06xNv",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/sutton/2019/Testing/BarcelonaTestOne/DayOne/1017344588-LAT-20190218-AN7T7989-16x9.webp",
+        "sha256": "aead6ea27616ad9eb9d9264256889324a5a6e5673df86e2a35524e0da0e5ca62",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=6#2019_04_256",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_256_2019-03-01_w0900.webp",
+        "sha256": "e9a03878874120e87b2f5be498b4219f57eba8e597ce9d818bea1a82640915e4",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.racecar-engineering.com/articles/f1-mclaren-mcl34-launch/",
+        "views": [],
+        "note": "Tres pasos de aire, plano inferior negro y cambio de geometría frente al MCL33."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/front-wings-the-differing-designs-of-mercedes-ferrari-and-the-rest-of-the.nZRjhVIjUYEjoHf2qiCuT",
+        "views": [],
+        "note": "Extremos delanteros con labio inferior curvado hacia arriba."
+      },
+      {
+        "url": "https://www.ultimatecarpage.com/spec/7543/McLaren-MCL34-Renault.html",
+        "views": [],
+        "note": "Empujadores delanteros y tirantes traseros."
+      },
+      {
+        "url": "https://formula1-data.com/article/f1-wheelbase-and-rake-2019",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de las mediciones publicadas de 2019. No es una cota oficial."
+      }
+    ]
+  },
+  "2019-mercedes-f1-w10": {
+    "colors": [
+      "#BEC7CD",
+      "#28323D",
+      "#06D8CB",
+      "#09101B"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "accent",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "accent",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "Qualcomm",
+      "nose": "TOMMY HILFIGER",
+      "rear": "PETRONAS",
+      "front": "PETRONAS SYNTIUM",
+      "endplate": "EPSON",
+      "cockpit": "AMG"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "split",
+      "pod": "ramp",
+      "fin": "cut",
+      "exhaust": "single",
+      "widthM": 2,
+      "wheelbaseM": 3.698
+    },
+    "special": [
+      "star-field",
+      "s-duct",
+      "high-wishbone",
+      "full-wing",
+      "pushrod-front",
+      "pullrod-rear",
+      "low-t-wing"
+    ],
+    "notes": "W10 de Hamilton, referencia de los segundos test de Barcelona. Ligero estrechamiento detrás de la punta redondeada, plano guía inferior negro y cinco flaps altos en la cara del neumático. Bocas de radiador relativamente bajas, pontón con caída más pronunciada y salida estrecha. Halo plata, espejos turquesa y anillos de llanta a juego. Una sola cinta luminosa se hunde bajo el PETRONAS negro. La plata se funde con el negro hacia la zaga y aparece un campo de estrellas pequeñas en el degradado, también sobre el borde de la aleta. El dorsal migra del negro al blanco entre morro y tapa. Diferenciar el color de los flaps traseros, turquesa por delante, negro detrás.",
+    "number": "44",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=3#2019_04_107",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_107_2019-02-26_w0900.webp",
+        "sha256": "aa197536ff1fb937b69ec4fb3c47d221befc1f9b3d4b1fc038a578dc503c59db",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=5#2019_04_210",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_210_2019-02-27_w0900.webp",
+        "sha256": "468c2e585e061d9a6e95a012f80e117892280152a43091ff0c5b3d302d609fbb",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/front-wings-the-differing-designs-of-mercedes-ferrari-and-the-rest-of-the.nZRjhVIjUYEjoHf2qiCuT",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2019-front-wings/1017347232-LAT-20190220-_56I9991.webp",
+        "sha256": "4a5127415da292e11993bc370a5cb5af5d618385f08326ebec49e08a9c6a7ed0",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=1#2019_04_043",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_043_2019-02-27_w0900.webp",
+        "sha256": "3ab0a15ca08cf711b26bd188784f7772d1cd3c3c14df044d75527fc6b8d0a275",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=8#2019_04_357",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_357_2019-02-26_w0900.webp",
+        "sha256": "a5574c4110f6e75ad642c6f6a8b582b259102fb158ab8b72fc2a2d2e79b3015b",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-tuesday-the-hidden-cooling-compromises-that-mercedes-made-to-win-in.5wq0MAo8UYQesXZsHXSouH",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2019-Races/UnitedStates_2019/GettyImages-1183622272.webp",
+        "sha256": "77a9f34c0eda6c7749f57c149924527214385cd86f378a0662214a1692a0464d",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=1#2019_04_042",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_042_2019-02-27_w0900.webp",
+        "sha256": "8ebb054e7b682056abd1d828bdb906580b4c3c39c3630a2f201aa514e2c07880",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=1#2019_04_039",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_039_2019-02-26_w0900.webp",
+        "sha256": "b252fa09e4f5652351546ff9de79701a72f3fcb31bc6bf48ac112ec1fbf0435c",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=5#2019_04_211",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_211_2019-02-27_w0900.webp",
+        "sha256": "360068414b89fb124ede29ba94b61e5d16e3452af0aacab1a37834c4f9c9ca67",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/why-mercedes-brought-such-a-heavily-revised-car-to-test-2.1LtnfYtp4oLgQVEXOCw4DH",
+        "views": [],
+        "note": "Cambio de perfil del morro y caída posterior del pontón entre las dos pruebas de Barcelona."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/front-wings-the-differing-designs-of-mercedes-ferrari-and-the-rest-of-the.nZRjhVIjUYEjoHf2qiCuT",
+        "views": [],
+        "note": "Configuración de altura máxima de los elementos exteriores."
+      },
+      {
+        "url": "https://www.f1-fansite.com/f1-cars/mercedes-w10/",
+        "views": [],
+        "note": "Ancho de 2 m y elementos de suspensión."
+      },
+      {
+        "url": "https://formula1-data.com/article/f1-wheelbase-and-rake-2019",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de las mediciones publicadas de 2019. No es una cota oficial."
+      },
+      {
+        "url": "https://www.racecar-engineering.com/articles/f1-baku-grand-prix-tech-updates/",
+        "views": [],
+        "note": "Las fotos de Bakú muestran canales dobles en el morro y la salida superior interpretada como conducto en S. Plano inferior en T de una o dos alturas según circuito."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/racing-points-rp20-and-the-mercedes-w10-are-similar-but-not-identical-heres.6iocL43gVsMH8rkAYf7o5r",
+        "views": [],
+        "note": "La comparativa de 2020 discrepa sobre el conducto del W10. Para la forma externa se ha priorizado el desmontaje de 2019 en Bakú."
+      }
+    ]
+  },
+  "2019-racing-point-rp19": {
+    "colors": [
+      "#F5A4C8",
+      "#182968",
+      "#E82E76",
+      "#142133"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "second",
+      "frontEnd": "white",
+      "rearEnd": "second",
+      "mirror": "silver",
+      "halo": "white",
+      "rim": "dark",
+      "sill": "dark"
+    },
+    "labels": {
+      "side": "BWT",
+      "cover": "SportPesa",
+      "nose": "BWT",
+      "rear": "BWT",
+      "front": "SportPesa",
+      "endplate": "JCB",
+      "cockpit": "NEC"
+    },
+    "shape": {
+      "nose": "wide",
+      "intake": "split",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single",
+      "wheelbaseM": 3.664
+    },
+    "special": [
+      "nostril-nose",
+      "pushrod-front",
+      "pullrod-rear"
+    ],
+    "notes": "RP19 de Pérez en configuración inicial, con pareja de canales profundos y estrechos a ambos lados de la punta ancha rosada heredada de Force India. Tomas de radiador grandes con perfil horizontal encima y rebaje delantero en la parte inferior. Entrada superior ovalada de tres secciones. Halo blanco con borde rosa y espejos cromados. BWT azul contorneado en blanco sobre lateral rosa, filete fucsia curvado al iniciar el pontón y cuña blanca con NEC y Claro. Tapa azul oscuro ribeteada en rosa, once fucsia con línea blanca. SportPesa en ambas alas mirando hacia delante y BWT sobre blanco detrás. La actualización estival cerró los canales y cambió los costados.",
+    "number": "11",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=3#2019_04_114",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_114_2019-03-01_w0900.webp",
+        "sha256": "35701ac84766c6ad7f4b55dd95c0af4963affe88b02fb49dcbc36c94c1ffeaa8",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=3#2019_04_150",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_150_2019-03-01_w0900.webp",
+        "sha256": "448fa26138841f542e2d7900874c54879b57de40f10ee56d5a697671bbf53659",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=5#2019_04_215",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_215_2019-02-27_w0900.webp",
+        "sha256": "02f47b16a8ceac72e8de1f2f4878ae001fa5806f6ca2b7e3c177f98fbb9e2d19",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=1#2019_04_047",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_047_2019-02-26_w0900.webp",
+        "sha256": "d8f6d23fc3c679607304cfff71b059f4d29c90069c69a44f16d2c6c56bec9934",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=1#2019_04_046",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_046_2019-02-26_w0900.webp",
+        "sha256": "5679912462582bf33560676d23dd25134fa1e526f1f88ddda1d19eee1da17450",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://id.motorsport.com/f1/news/racing-point-pede-bangkit-kanada/4414171/",
+        "image": "https://cdn-1.motorsport.com/images/amp/6AE8M9w6/s6/sergio-perez-racing-point-rp19.jpg",
+        "sha256": "cea3ce4aa304b9ac2a2e60f56973559a2a4ff5bc76f55a6256622fcbe58e2cac",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.it/scuderia/201/sportpesa-racing-point-f1-team",
+        "image": "https://www.formula1.it/admin/fotoscu/racing-point-2019-201-5.jpg",
+        "sha256": "659714701b714bf56abac0855d5909be6a562c6dc86b12c277002611937a35f7",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=8#2019_04_360",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_360_2019-02-28_w0900.webp",
+        "sha256": "9ba83c5cc98d7f4bd55cd5808a7f1cebe8d9501d788c6629487e1131dc6e3021",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=4#2019_04_151",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_151_2019-02-27_w0900.webp",
+        "sha256": "fdc54f5a5223e0d38574df273685c1b53115b5da44f13718a2b25f072fef339e",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/front-wings-the-differing-designs-of-mercedes-ferrari-and-the-rest-of-the.nZRjhVIjUYEjoHf2qiCuT",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2019-front-wings/1017347026-LAT-20190220-_R3I8229.webp",
+        "sha256": "827f1e33e039193a9e653e25ebec272d85b4763c9c48e4dbce3669d67668c973",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/the-tech-developments-f1-made-while-on-holiday-5112739/5112739/",
+        "views": [],
+        "note": "Cambio al morro sin conductos al acabar el verano."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-tuesday-how-racing-points-radical-upgrades-provide-a-mid-season.6mHcI50ibvQ9EuzoRBsLOn",
+        "views": [],
+        "note": "Cambio de geometría en los pontones de Hockenheim y posterior elevación de la suspensión."
+      },
+      {
+        "url": "https://www.ultimatecarpage.com/spec/7541/Racing-Point-RP19-Mercedes.html",
+        "views": [],
+        "note": "Suspensión delantera y trasera."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/front-wings-the-differing-designs-of-mercedes-ferrari-and-the-rest-of-the.nZRjhVIjUYEjoHf2qiCuT",
+        "views": [],
+        "note": "Cierre moderado de los planos delanteros en los extremos."
+      },
+      {
+        "url": "https://formula1-data.com/article/f1-wheelbase-and-rake-2019",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de las mediciones publicadas de 2019. No es una cota oficial."
+      }
+    ]
+  },
+  "2019-renault-rs19": {
+    "colors": [
+      "#12161C",
+      "#FEE025",
+      "#EFF2F4",
+      "#090D12"
+    ],
+    "pattern": "stripes",
+    "paint": {
+      "nose": "second",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "carbon",
+      "rearWing": "second",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "halo": "dark",
+      "rim": "dark",
+      "sill": "dark"
+    },
+    "labels": {
+      "side": "RCI BANK AND SERVICES",
+      "cover": "INFINITI",
+      "nose": "RENAULT",
+      "rear": "RENAULT",
+      "front": "",
+      "endplate": "Castrol",
+      "cockpit": "MAPFRE"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single",
+      "widthM": 2,
+      "wheelbaseM": 3.672
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "french-tip"
+    ],
+    "notes": "R.S.19 de Ricciardo en los test de Barcelona. Punta central con bandera francesa vertical, planos de incidencia moderada y rótulo INFINITI en las placas delanteras. Bocas a los lados bajo hombros rectos. Halo y admisión negros. Pintura oscura con un panel amarillo que entra por el morro y se bifurca por los laterales del habitáculo para continuar sobre el pontón a ambos lados de Castrol EDGE. Otro filete amarillo roza el suelo. Dorsal negro en el morro, amarillo en la fina aleta recortada. Alerón posterior de test amarillo con letras negras en ambas caras. En México aparece INFINITI sobre negro hacia delante.",
+    "number": "3",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=3#2019_04_121",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_121_2019-03-01_w0900.webp",
+        "sha256": "e553178fe7c227e20a05d51a32f9f9122fbc860a48f2665bc71003ed126dcb1f",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=4#2019_04_158",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_158_2019-02-27_w0900.webp",
+        "sha256": "dbea2a36701f11d2f843e9a6f6fdbdf3fe19ac5dabd48c046cf8dceb24d511de",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=5#2019_04_222",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_222_2019-02-27_w0900.webp",
+        "sha256": "5ccb8f4350047e6d6d31052219bed7e33e786fe4212ac9182a36f8449fd9e03e",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=2#2019_04_065",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_065_2019-02-26_w0900.webp",
+        "sha256": "9b4f6b12566a59a845d729f81279fe9c27b1b9081ee70a6631d50acdaa2a2ee5",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=2#2019_04_064",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_064_2019-02-26_w0900.webp",
+        "sha256": "00a55ec883e0bf4dd97155a9e398b3d91a968e021ea49c6bf18e0a21ab95212b",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.f1enestadopuro.com/ya-esta-aqui-el-nuevo-rs19-de-renaultf1team-para-este-2019-videos-fotos/",
+        "image": "https://pbs.twimg.com/media/DzJfqVeXcAAXyfE.jpg",
+        "sha256": "cc46d734446829be1690f845882a9845a6ee705e34fd7dfd819d0ca00ae8f63c",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/renault-restructure-aerodynamics-department.5GD49XgcSSA4GUQQcEJFvg",
+        "image": "https://media.formula1.com/image/upload/content/dam/fom-website/sutton/2019/Mexico/Saturday/DXI17100_2019102681544806.jpg",
+        "sha256": "246354b342118d72d53f5c7c5441d75c1153c6c6128d41361af92a683e603ef3",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=2#2019_04_063",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_063_2019-02-26_w0900.webp",
+        "sha256": "7a64e64ee810b0521870d22604913f7b8936c7ae707ef2e91818f5c51585292e",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=4#2019_04_160",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_160_2019-02-27_w0900.webp",
+        "sha256": "fc5a830579c0c97603daef2e751fdd34bb0cc9315feaca84d11c73e7b5c65f8b",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=4#2019_04_164",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_164_2019-02-28_w0900.webp",
+        "sha256": "0a6767fd7ac7baa097345e2c9a48fc3345cf1df38a69e1f3c6a71818029abe69",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.racecar-engineering.com/cars/renault-rs19/",
+        "views": [],
+        "note": "Paso del ala compleja de 2018 al plano ancho de 2 m."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/front-wings-the-differing-designs-of-mercedes-ferrari-and-the-rest-of-the.nZRjhVIjUYEjoHf2qiCuT",
+        "views": [],
+        "note": "Curvatura tenue hacia fuera en el ala delantera."
+      },
+      {
+        "url": "https://www.ultimatecarpage.com/spec/7546/Renault-R.S.-19.html",
+        "views": [],
+        "note": "Empujadores delanteros y tirantes traseros."
+      },
+      {
+        "url": "https://formula1-data.com/article/f1-wheelbase-and-rake-2019",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de las mediciones publicadas de 2019. No es una cota oficial."
+      }
+    ]
+  },
+  "2019-toro-rosso-str14": {
+    "colors": [
+      "#293EA6",
+      "#C6CFD6",
+      "#F92439",
+      "#0F1330"
+    ],
+    "pattern": "belt",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "accent",
+      "rearEnd": "accent",
+      "mirror": "base",
+      "halo": "base",
+      "rim": "silver",
+      "sill": "base",
+      "spanFlaps": true,
+      "uvCowlSill": 0.282
+    },
+    "labels": {
+      "side": "Red Bull",
+      "cover": "HONDA",
+      "nose": "HONDA",
+      "rear": "Red Bull",
+      "front": "Red Bull",
+      "endplate": "COLA",
+      "cockpit": "myWorld"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "split",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single",
+      "widthM": 2,
+      "wheelbaseM": 3.693
+    },
+    "special": [
+      "outwash-wing",
+      "pushrod-front",
+      "pullrod-rear",
+      "high-side-inlets"
+    ],
+    "notes": "STR14 de Kvyat. Plano delantero azul con altura máxima dentro y pérdida de altura cerca del neumático, letras plateadas grandes, centro rojo y placas rojas. Morro ancho de pulgar corto, hombros rectos elevados sobre entradas horizontales y boca superior de tres secciones. En el flanco azul metalizado, la banda roja pasa por encima de Red Bull y termina tras HONDA con un corte oblicuo. Toro en plata sobre la cubierta y dorsal rojo detrás. El halo sigue el azul. La cara posterior del plano trasero lleva dos toros enfrentados y las placas tienen tres campos diagonales en azul, plata y rojo.",
+    "number": "26",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=3#2019_04_125",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_125_2019-03-01_w0900.webp",
+        "sha256": "4deeae93607624f3ebc80c712ec6b6d37a1f07b7b75624a8798a4effc2fa597f",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=4#2019_04_168",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_168_2019-02-27_w0900.webp",
+        "sha256": "1d130ca4e300c16862bb8ae0a87a097abd22273cac98fc4d25a9e9990b4aa7ca",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=5#2019_04_228",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_228_2019-02-27_w0900.webp",
+        "sha256": "2e4d116438c77a4e7ff374267885151fb3d60beb29379e92bda5495bcb3cf585",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=2#2019_04_069",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_069_2019-02-26_w0900.webp",
+        "sha256": "691219aa5f550ef9c15258077cf1facf45e2ca63371b8a6ceece09d7575f7af7",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=2#2019_04_068",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_068_2019-02-26_w0900.webp",
+        "sha256": "80cb6a41d63deed415e9e183a86f5443f83c9495a4b5eb54b4a7b0e4252b43bf",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://global.honda/jp/F1/machine/2019_ToroRossoSTR14/",
+        "image": "https://global.honda/jp/F1/machine/2019_ToroRossoSTR14/img/1.jpg",
+        "sha256": "a2b645ddb978f41b6f2171ae9159142578dbe2d41b970984c04552680d72f8f4",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/f1-pre-season-testing-albon-leads-ofor-toro-rossmidway-through-day-4.3qByY1z9Kel7xoNu9ibdsK",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2019/Testing/BarcelonaTestOne/DayTwo/1017346592--20190219-Formel1_Test_01472Barcelona-16x9.webp",
+        "sha256": "e6e3e13cd38b69057734486dec784177d41b7c977b93a9b1725aeaa2932a4695",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=4#2019_04_167",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_167_2019-02-28_w0900.webp",
+        "sha256": "e4c7bc9305429d3ccb7c96c2f8dc8195edc8fd36cc5bc64cb7d9cb50f9f4efa6",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=2#2019_04_073",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_073_2019-02-27_w0900.webp",
+        "sha256": "23eb696f07d2fc5a6576e5b4e8716a6d4d24f87de73a1db2436bfff6e6dab1ef",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=5#2019_04_230",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_230_2019-02-27_w0900.webp",
+        "sha256": "d27dcd9546e8ca7f1230e9df0849a8dbec394510ea6f92c800bcd617fdd946e6",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://global.honda/en/F1/machine/2019_ToroRossoSTR14/",
+        "views": [],
+        "note": "Honda describe los nuevos límites del ala, diseño de los flaps y suspensión."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/front-wings-the-differing-designs-of-mercedes-ferrari-and-the-rest-of-the.nZRjhVIjUYEjoHf2qiCuT",
+        "views": [],
+        "note": "Caída de los perfiles cerca de la rueda delantera."
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/1071/toro-rosso-str14",
+        "views": [],
+        "note": "Anchura de 2 m."
+      },
+      {
+        "url": "https://formula1-data.com/article/f1-wheelbase-and-rake-2019",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de las mediciones publicadas de 2019. No es una cota oficial."
+      }
+    ]
+  },
+  "2019-williams-fw42": {
+    "colors": [
+      "#F8FAFC",
+      "#34ACE8",
+      "#EC1F31",
+      "#0B121C"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "second",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "dark",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "Rexona",
+      "cover": "ROKiT",
+      "nose": "ROKiT",
+      "rear": "ORLEN",
+      "front": "",
+      "endplate": "",
+      "cockpit": "ORLEN"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "split",
+      "pod": "rounded",
+      "fin": "cut",
+      "exhaust": "single",
+      "widthM": 2,
+      "wheelbaseM": 3.644
+    },
+    "special": [
+      "full-wing",
+      "pushrod-front",
+      "pullrod-rear"
+    ],
+    "notes": "FW42 de Kubica. Morro con extensión central redondeada y dos soportes negros, flaps superiores azules de borde curvo y boca superior azul ovalada con nervios inclinados. Entrada del pontón retrasada respecto a las barras de protección. El blanco del halo y el cockpit se funde en azul hacia la punta, el costado inferior y la cresta del capó. ROKiT en letras negras con la O roja sobre el área clara, Rexona en negro sobre azul. Aleta negra con 88 blanco, alas de carbono con ROKiT delante y ORLEN detrás. El apéndice adicional en la suspensión delantera y los espejos de los test se revisaron para Melbourne.",
+    "number": "88",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=3#2019_04_127",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_127_2019-03-01_w0900.webp",
+        "sha256": "09c44429b8e64307eb572965b25a396f93bf24f0953b0f42ff5e7703f69dd915",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=6#2019_04_286",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_286_2019-02-28_w0900.webp",
+        "sha256": "51c0a3a23ad0206926a0582a0913d4c0a9e7cc77335fa27f0ecea1e0b3fea8d7",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://f1grandprix.motorionline.com/f1-test-williams-kubica-preoccupato-laustralia-non-e-lontana-servirebbero-piu-chilometri/",
+        "image": "https://f1grandprix.motorionline.com/wp-content/uploads/2019/02/f1-williams-fw-42-robert-kubica-test-montmelo-2019-1024x683.jpg",
+        "sha256": "137a20743ad43f0b1ec539366b621d04430367b53ad0d83086ca6d16c2ed8cfb",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=2#2019_04_080",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_080_2019-02-26_w0900.webp",
+        "sha256": "06a441d519a63edadbe724daad7c8b70fea0d99b09614f4a388287b4e4c13fab",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=5#2019_04_234",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_234_2019-02-26_w0900.webp",
+        "sha256": "4ae6befcc04fe77dc2e130cb257a9b3103d57f4e3058f4cc0524faa102111000",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://sport.orf.at/stories/3045318/",
+        "image": "https://assets.orf.at/mims/2019/08/98/crops/w%3D1280%2Cq%3D90/108862_bigpicture_22798_formel_1_barcelona_tests_tag3_kwjat_body_r.jpg?s=6c68afff327a5a7f1ab4b38d68b14fdf7d269e2e",
+        "sha256": "4d12398dce66f35303624b6d0071f184800846b081f1634f6ccd954db0df3e4d",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.goodwood.com/grr/f1/the-9-best-williams-f1-liveries-ever/",
+        "image": "https://www.goodwood.com/globalassets/.road--racing/race/historic/2023/2-february/list-best-williams-liveries/best-williams-liveries-10.jpg?rxy=0.5",
+        "sha256": "c230a23788ed177b1ae562238bbc6b32ae8e423c2ac26b41750ebb5e97ea3c05",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=2#2019_04_078",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_078_2019-02-26_w0900.webp",
+        "sha256": "dd6348b40d7e6ac00625f08f68ed78ee951a7146dec77d5b12b3262871ca7603",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=5#2019_04_238",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_238_2019-02-27_w0900.webp",
+        "sha256": "4bbfc2ed2d5323273f479a3209d3e242ca13b1da98a1c0562ac1f00e59554e3f",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2019_04&page=5#2019_04_236",
+        "image": "https://www.cr-images.de/images/2019/2019_04/2019_04_236_2019-02-27_w0900.webp",
+        "sha256": "5b5656e62433795c915c8e683dcb679d86de3e88a40ca6a94c20a631c7af932e",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-tuesday-analysing-williams-and-red-bulls-post-testing-advances.1E3q6vdESnOiSf8EOTTDRz",
+        "views": [],
+        "note": "Modificación del anclaje junto al trapecio inferior antes de la primera carrera."
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/williams-f1-changes-to-ensure-legality-on-display-at-australian-gp-5280848/5280848/",
+        "views": [],
+        "note": "Cambios en Melbourne para cumplir el reglamento."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/front-wings-the-differing-designs-of-mercedes-ferrari-and-the-rest-of-the.nZRjhVIjUYEjoHf2qiCuT",
+        "views": [],
+        "note": "Dos perfiles superiores altos en el ala delantera."
+      },
+      {
+        "url": "https://www.ultimatecarpage.com/spec/7549/Williams-FW42-Mercedes.html",
+        "views": [],
+        "note": "Ancho de 2 m y elementos de suspensión."
+      },
+      {
+        "url": "https://formula1-data.com/article/f1-wheelbase-and-rake-2019",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de las mediciones publicadas de 2019. No es una cota oficial."
+      }
+    ]
+  }
+}

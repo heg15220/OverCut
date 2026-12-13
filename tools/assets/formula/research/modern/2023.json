@@ -1,0 +1,448 @@
+{
+  "2023-alfa-romeo-c43": {
+    "colors": [
+      "#BB1026",
+      "#17191D",
+      "#1A8B60",
+      "#08090B"
+    ],
+    "pattern": "diagonal",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "dark",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "halo": "dark",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "Stake",
+      "cover": "Alfa Romeo",
+      "nose": "Stake",
+      "rear": "Alfa Romeo",
+      "front": "CryptoDATA",
+      "endplate": "SINGHA",
+      "cockpit": "senseTime"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "blade",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pushrod-rear",
+      "cooling-louvres"
+    ],
+    "notes": "C43 de Bottas. Morro rojo de longitud completa con cruz y serpiente blancas en la punta. Sustitución del blanco del C42 por carbono negro, conservando el rojo metalizado en cubierta y cola. Entrada superior de doble conducto flanqueando el arco en cuchilla. Hombro más afilado y más hueco bajo la entrada. La salida de calor sube en la cubierta, con lamas junto a la línea central. Halo oscuro, cockpit rojo, trébol, dorsal y leyendas blancas. Tapas con triángulos rojos. Stake en blanco en pontones y frontal trasero, al dorso tricolor italiano con la firma negra. En Baréin se lee CryptoDATA en el ala delantera, que pasa a negra en otras pruebas.",
+    "number": "77",
+    "sources": [
+      {
+        "url": "https://sport.sky.it/formula-1/2023/02/07/alfa-romeo-formula-1-foto-presentazione",
+        "image": "https://static.sky.it/images/skysport/it/motori/formula-1/2023/02/07/alfa-romeo-formula-1-foto-presentazione/f1_alfa_romeo_2023_lato.jpg.transform/gallery-horizontal-mobile-2x/d559ae0f41a12e3f30f36c379e3711e580ad3110/img.jpg",
+        "sha256": "486e368c883d3323d7cc132b935cd2a28563bf1c2165ceb4f04a626361cf5ec7",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.media.stellantis.com/em-en/alfa-romeo/press/2023-bahrain-grand-prix-saturday",
+        "image": "https://www.media.stellantis.com/cache/4/c/c/5/1/4cc51665900519d0c9423a0d74585791ec8473ed.jpeg",
+        "sha256": "86f7b41518a5c8804c501b211013b370a030233407c3c9557c31dcf19a6405d9",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.auto-motor-und-sport.de/formel-1/neuer-alfa-romeo-sauber-c43-f1-saison-2023/",
+        "image": "https://imgr1.auto-motor-und-sport.de/Alfa-Romeo-Sauber-C43-F1-Auto-2023-Vorstellung-169FullWidth-b1029246-1973615.jpg",
+        "sha256": "ff1d688b9212a473b832e0e8feb172324f3b83aede82177311f34525e3959a89",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/f1-tech-review-alfa-romeo-slide/10561345/",
+        "image": "https://cdn-2.motorsport.com/images/mgl/254vPZQ0/s1000/alfa-romeo-c43-technical-detai-1.jpg",
+        "sha256": "f674cdac590bf9b0ce2a31275d26cdd8afd8e403d6cd856214ab4d80285ca84a",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/live-day-2-of-f1-2023-pre-season-testing/?v=79cba1185463",
+        "image": "https://motorsportmagazine.b-cdn.net/wp-content/uploads/2023/02/Zhou-Guanyu.jpg",
+        "sha256": "2d58b6816bd74434a6a4a45ca7bb4fff94f138bcd30c5f7535d8ffd2c6501d2b",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/bottas-alfa-romeo-f1-lack-of-grip-worse-than-fixing-balance/10465400/",
+        "image": "https://cdn-1.motorsport.com/images/mgl/YBeDV8z2/s1000/valtteri-bottas-alfa-romeo-c43-1.jpg",
+        "sha256": "648d7ac1d5682ea51494447366e382f165dc2f78c40a75f3c979d4f4f59a1951",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://es.motorsport.com/f1/news/video-directo-presentacion-coche-2023-alfa-romeo/10428899/",
+        "image": "https://cdn-1.motorsport.com/images/mgl/2GzrBmr0/s8/alfa-romeo-c43-detail-1.jpg",
+        "sha256": "85e5181f36ac2c932f016fe6bc83ec2049917e59f1220ca01aeae1503551ad17",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/first-look-alfa-romeo-show-off-2023-c43-f1-car-with-striking-new-livery.3eyobBgMrif9zCCJat7zTK",
+        "image": "https://media.formula1.com/image/upload/content/dam/fom-website/manual/2023/Launches2023/AlfaRomeoLaunch/C43_Top_LM_ZHO_4-5.jpg",
+        "sha256": "28ea2a4bf02f88ec821eef21be392f640e61fd568a20e6cc2063cc35cf19f16b",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://topgear.nl/formule-1/alfa-romeo-f1-auto-2023/",
+        "image": "https://media.1815.io/topgear/i/full/2023/02/alfa-romeo-f1-auto-2023-3-4-achter.jpg",
+        "sha256": "ee9caceab33890c4fa7fae858784fb8fb3c446530130817ed787cdc7bf759dc6",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://es.motorsport.com/f1/news/alfa-romeo-mejores-coche-2023-las-vegas/10527257/",
+        "image": "https://cdn-1.motorsport.com/images/amp/01W3pJQY/s6/formula-1-japanese-gp-2023-val-2.jpg",
+        "sha256": "3b10311fcdcf9c82e664fd527278c2505f586f3e548b6db14f5d606c9e110ea2",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.auto-motor-und-sport.de/formel-1/alfa-romeo-sauber-wunder-zhou-bottas-q3-qualifikation-gp-ungarn-2023/",
+        "image": "https://imgr1.auto-motor-und-sport.de/Guanyu-Zhou-Alfa-Romeo-GP-Ungarn-2023-Budapest-Formel-1-169FullWidth-4b248255-2020760.jpg",
+        "sha256": "b4be5f55ce4675c28ed3161c0793e3b9a29f8f298312998cd79090db1726643d",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-what-we-learned-from-a-first-look-at-the-brand-new-alfa-romeo-c43.3IfC6XTlRn8Mee41Nu9295",
+        "views": [],
+        "note": "Desplazamiento de radiadores y salidas de calor hacia el centro."
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/how-the-last-sauber-built-alfa-offers-f1-2023-evolution-clues/10429093/",
+        "views": [],
+        "note": "Detalle de la revisión de la estructura antivuelco."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/explainer-whats-the-difference-between-pull-rod-and-push-rod-suspension.1I3wL4LEL0nQZbKZbx1Dhz",
+        "views": [],
+        "note": "Suspensión de carrera por empujador en ambos ejes, confirmada en Australia."
+      }
+    ]
+  },
+  "2023-haas-vf-23": {
+    "colors": [
+      "#161719",
+      "#F8F9F9",
+      "#D62329",
+      "#090A0B"
+    ],
+    "pattern": "belt",
+    "paint": {
+      "nose": "accent",
+      "top": "second",
+      "tub": "second",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "accent",
+      "rearWing": "accent",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "halo": "second",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "HAAS",
+      "cover": "MoneyGram",
+      "nose": "HANTEC MARKETS",
+      "rear": "HAAS",
+      "front": "MoneyGram",
+      "endplate": "",
+      "cockpit": "Palm Angels"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "triangle",
+      "pod": "bathtub",
+      "fin": "cut",
+      "exhaust": "single",
+      "widthM": 2
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "cooling-louvres"
+    ],
+    "notes": "VF-23 de Hülkenberg de la primera parte del año. Pontones de borde elevado con paños de lamas negros, más estrechos delante y con cubierta de motor más ancha tras la toma. Morro blanco que acaba en una flecha roja y conserva el borde de ese tono hasta los espejos. Halo blanco. Franja blanca decreciente que se descompone en barras oblicuas delante de la rueda posterior. Gran HAAS en blanco sobre pontón negro y disco rojo bajo la parte delantera de la aleta. El número gris claro se aloja en un rectángulo oscuro bajo MoneyGram. Ala delantera roja con MoneyGram blanco. Reverso trasero negro y tapacubos con anillo rojo.",
+    "number": "27",
+    "sources": [
+      {
+        "url": "https://www.motorsport.com/f1/news/the-detail-changes-that-stand-out-on-the-new-haas-f1-2023-car/10430776/",
+        "image": "https://cdn-4.motorsport.com/images/amp/6xEXa4r0/s6/formula-1-haas-vf-23-silversto-3.jpg",
+        "sha256": "09304649e1162e697f5c0cfdf101a4bbdb4a8dbfb8ae89842938de50c249fb9f",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.wbtv.com/2023/03/05/challenging-start-f-season-kannapolis-based-haas-team/",
+        "image": "https://cloudfront-us-east-1.images.arcpublishing.com/gray/PXUF7HMACFCHFGKS4JPOUS53JE.jpeg",
+        "sha256": "2131fdbdbd96df20dce0fdf1a590e35fcb737043456b87f6937f47622b934039",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://nl.motorsport.com/f1/news/haas-update-austin-voortgekomen-uit-ontwikkeling-voor-2024/10523029/",
+        "image": "https://cdn-5.motorsport.com/images/amp/0RraA8E0/s1000/nico-hulkenberg-haas-vf-23-1.jpg",
+        "sha256": "30af3f5818849e4c60318eff04f9e869346c93ff3b209b37486ebe2f10326be1",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://lat.motorsport.com/f1/news/analisis-tecnico-f1-2023-haas/10561149/",
+        "image": "https://cdn-3.motorsport.com/images/mgl/0ZRMQr80/s1000/haas-f1-team-vf-23-technical-d-1.jpg",
+        "sha256": "bb053b6ef0f08b679c1a037a5555c0d170fded416e6c7bf19ad7da5cdabf848d",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/what-is-f1s-summer-break-why-does-it-happen-and-how-long-is-it/10345377/",
+        "image": "https://cdn-5.motorsport.com/images/mgl/6AEZkrN6/s1000/nico-hulkenberg-haas-vf-23-1.jpg",
+        "sha256": "fbfd73d989591f969f85c13207257ec271a57ebbcff5859f8a3a3f57014b21a8",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.band.com.br/esportes/automobilismo/formula-1/noticias/f1-2023-haas-objetivo-pontos-16578843",
+        "image": "https://pubimg.band.com.br/files/14f3d27c686bef8334dd.jpeg",
+        "sha256": "cd418e3a0dc430a43f3f34a1c1d17bb3f265de4872fc230707be1731e4968267",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-abu-dhabi-2023.6DEyIRVncN2WbgzvsD7UCJ",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/trackside-images/2023/F1_Grand_Prix_of_Abu_Dhabi___Qualifying/1813102595.webp",
+        "sha256": "d13c36319c05ba901ece6a59d9e584cb3b37015ff8aec921394ac4cf86adc909",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/hulkenberg-haas-f1-car-fix-complex-and-doesnt-lay-on-the-street/10503422/",
+        "image": "https://cdn-1.motorsport.com/images/amp/YKEa38k0/s6/nico-hulkenberg-haas-vf-23-1.jpg",
+        "sha256": "a5ce859aff1c4e96de1eefa260dfa2184aa6975ca9cb4dd04d51a5dd0eb9667e",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://sportowefakty.wp.pl/formula-1/1043103/pierwszy-bolid-f1-pokazany-haas-w-nowych-barwach",
+        "image": "https://sf-administracja.wpcdn.pl/storage2/featured_original/63d924510708f4_07842640.jpg",
+        "sha256": "790aa9af96a747f42002878029a2ff846bb9372e345253acd28f2c76a69d26df",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-the-key-design-features-revealed-by-haass-shakedown-runs-in-the-vf.REc809fV1FxQuzlX3Lxxu",
+        "views": [],
+        "note": "Forma del capó, cambios de entradas de túnel y configuración de la suspensión."
+      },
+      {
+        "url": "https://www.ultimatecarpage.com/spec/8444/Haas-VF-23-Ferrari.html",
+        "views": [],
+        "note": "Anchura."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-tuesday-inside-haass-major-upgrade-and-how-it-will-help-guide-the.7ywcXOKWX0qbqpkuyUnje",
+        "views": [],
+        "note": "Revisión posterior del concepto en Austin."
+      }
+    ]
+  },
+  "2023-williams-fw45": {
+    "colors": [
+      "#194FC6",
+      "#12276B",
+      "#25BEF2",
+      "#121419"
+    ],
+    "pattern": "chevron",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "dark",
+      "pod": "base",
+      "cover": "base",
+      "fin": "dark",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "Dorilton.",
+      "cover": "DURACELL",
+      "nose": "Gulf",
+      "rear": "kraken",
+      "front": "",
+      "endplate": "Gulf",
+      "cockpit": "Stephens"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "square",
+      "pod": "ramp",
+      "fin": "cut",
+      "exhaust": "single",
+      "widthM": 2
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "cooling-louvres",
+      "copper-airbox"
+    ],
+    "notes": "FW45 de Albon. Carenado largo desde la zona de hombros hasta la salida de refrigeración. Rampa lateral menos voluminosa en la entrada del radiador. Labio superior del arco en cobre imitando una pila sobre negro con DURACELL en blanco. Franjas azul cian y roja recorren la deriva y los costados. Dorilton sobre el polígono azul más claro del pontón. V celeste sobre el 23 blanco perfilado en rojo en la nariz y W clara en la punta. Halo azul y tapacubos con pequeñas puntas de flecha azules. Gulf en la placa posterior, frontal WILLIAMS RACING y Kraken sobre violeta al dorso a partir de Australia.",
+    "number": "23",
+    "sources": [
+      {
+        "url": "https://formula1-data.com/article/williams-f1-reveals-the-actual-new-2023-fw45-car",
+        "image": "https://formula1-data.com/assets/img/uploads/2023/02/williams-f1-reveals-the-actual-new-2023-fw45-car-12.jpg",
+        "sha256": "0f65281fc05d078e2a34c9c0dbf3ab70debac3583bce8c325b2d34f13e034368",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/alex-albon-williams-cold-las-vegas-f1-race/10546135/",
+        "image": "https://cdn-5.motorsport.com/images/mgl/YpNEE4d0/s1000/alex-albon-williams-fw45-1.jpg",
+        "sha256": "97ea73eedde7f972be4ff12d2bf69b7d76ca6d71a642be6cc65bf94aaba72247",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.williamsf1.com/articles/67ee4e4e-b7b7-423d-9535-6644fa225104/fast-facts-from-the-2023-canadian-grand-prix",
+        "image": "https://www.williamsf1.com/_next/image?dpl=dpl_4CLsPe2mgCtu4ixCaxqETnMN9kUi&q=75&url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Ffnx611yr%2Fproductionv2%2Fc12a7bbedd151f45821069c3fdb5bd6ea1223edc-2522x1418.jpg%3Frect%3D1%2C0%2C2521%2C1418%26w%3D1920%26h%3D1080%26auto%3Dformat&w=3840",
+        "sha256": "e3fabfb296d4354051aad078fbc06f4bdf84160a26a7a608da6f88bdfa47b9d0",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://motorsportsace.com/2023/06/19/10-things-we-learned-at-the-2023-f1-canadian-grand-prix/",
+        "image": "https://cdn-8.motorsport.com/images/mgl/0k7RM380/s1000/williams-fw45-rear-1.jpg",
+        "sha256": "6487ca20534f28693f9a413a5f7e2f1eac4a03d4b72c49df3f1587da0053c236",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://jp.motorsport.com/f1/news/the-changes-helping-f1s-second-most-improved-team-shine/10454525/",
+        "image": "https://cdn-5.motorsport.com/images/mgl/Y99dKG7Y/s8/williams-fw45-single-element-b-1.jpg",
+        "sha256": "7470caf8d4c69e7edf2d3b106990b87c96318f3ac3084df69c9174f0125a1e56",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/williams-not-wedded-to-mercedes-for-2026-f1-engine-supply/10448642/",
+        "image": "https://cdn-7.motorsport.com/images/mgl/0L1DGPv2/s8/alex-albon-williams-fw45-1.jpg",
+        "sha256": "f7f4640e15d3d13c35c545ee5f50f5ff6876aa5cc57fa4eb4b51f471c0e6711e",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.f1technical.net/forum/viewtopic.php?start=105&t=30905",
+        "image": "https://pbs.twimg.com/media/FuzosPbXwAEnJyB?format=jpg&name=large",
+        "sha256": "3a25c5ad5179e197dd7fd41301ccc7623cf373dd56adc74d08a9a99161515a05",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.tuttosport.com/news/formula-1/2023/02/13-103539318/f1_williams_copia_ferrari_e_red_bull_la_nuova_fw45_foto",
+        "image": "https://cdn.tuttosport.com/images/2023/02/13/130822522-36a617ba-2548-4831-81c6-feef98a367e3.jpg",
+        "sha256": "6940e842834630e2a59e1e51f22fd1937e375329256a3472e9e58257599507ba",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://es.motorsport.com/f1/news/williams-actualizaciones-coche-fw45-canada/10483713/",
+        "image": "https://cdn-3.motorsport.com/images/amp/0qXOq3y6/s6/williams-fw45-rear-wing-1.jpg",
+        "sha256": "dc4d2b38ec3ad044b53a78045d4b47504b536b7fdb71e3a0810ab18665808db4",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://lat.motorsport.com/f1/news/williams-f1-destaca-colapinto-test-abu-dhabi/10553627/",
+        "image": "https://cdn-2.motorsport.com/images/amp/YP3wbWj2/s6/franco-colapinto-williams-fw45.jpg",
+        "sha256": "7607683328c2a15f11c31a2fb606e682425052694028adea829f0758f9f029d2",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.infobae.com/deportes/2023/11/01/el-argentino-franco-colapinto-probara-un-williams-de-formula-1-el-detras-de-escena-del-historico-anuncio/",
+        "image": "https://cloudfront-us-east-1.images.arcpublishing.com/infobae/UPB24BJJK5GPVFRZ3HFJ54JS4E.jpg",
+        "sha256": "62f4c9034197a21dcf27e63195d4a5f026e6f0753b58461c4b84108c4a76cc28",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-analysis-williams-continue-red-bull-like-trend-with-fw45-design.6ba6Htqx4ogju1h3jXK0zc",
+        "views": [],
+        "note": "Cambios en los pontones y salida trasera del FW45 con respecto al FW44."
+      },
+      {
+        "url": "https://www.ultimatecarpage.com/spec/8441/Williams-FW45-Mercedes.html",
+        "views": [],
+        "note": "Anchura del coche."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/explainer-whats-the-difference-between-pull-rod-and-push-rod-suspension.1I3wL4LEL0nQZbKZbx1Dhz",
+        "views": [],
+        "note": "Configuración de suspensión en Australia."
+      }
+    ]
+  }
+}

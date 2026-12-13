@@ -1,0 +1,1273 @@
+{
+  "2016-ferrari-sf16-h": {
+    "colors": [
+      "#CD1625",
+      "#F8F9F8",
+      "#FFD51F",
+      "#111518"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "second",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "second",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "silver",
+      "sill": "second"
+    },
+    "labels": {
+      "side": "Shell",
+      "cover": "Scuderia Ferrari",
+      "nose": "Shell",
+      "rear": "Santander",
+      "front": "Santander",
+      "endplate": "V-Power",
+      "cockpit": "HUBLOT"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "oval",
+      "pod": "slim",
+      "fin": "small",
+      "exhaust": "single",
+      "wheelbaseM": 3.494
+    },
+    "special": [
+      "italian-tip",
+      "cooling-louvres",
+      "pushrod-front",
+      "pullrod-rear"
+    ],
+    "notes": "SF16-H de Vettel. Cambia el morro largo de 2015 por una punta corta con el tricolor italiano en vertical entre dos profundos huecos y pilones independientes. Toma oval blanca más elevada, pequeña batería de diez salidas a cada lado del piloto y radiadores largos y bajos. La cuña blanca arranca en el reposacabezas y ocupa la mitad alta de la cubierta bajo un borde rojo, con escudo y banda diagonal. Tira blanca bajo Santander en el morro, base negra en el pontón rojo. Ala delantera con flaps blancos, plano central rojo y puntas de carbono. Alerón trasero blanco entre placas rojas. Llantas plateadas.",
+    "number": "5",
+    "sources": [
+      {
+        "url": "https://www.thequint.com/tech-and-auto/car-and-bike/ferraris-new-car-for-2016-f1-championship-should-lewis-worry",
+        "image": "https://images.thequint.com/thequint%2F2016-02%2Fd5dab214-f1f1-41c7-afe6-412780c8e52f%2FFerrari-hero.jpg?auto=format%2Ccompress&fmt=webp",
+        "sha256": "a41fc5f12e5b80e716d87da2d6c26658e1ac0dd5068753b65fe44c984cee1ede",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.dw.com/en/ferrari-unveil-new-car-for-the-2016-formula-one-season/a-19061257",
+        "image": "https://static.dw.com/image/19061300_605.jpg",
+        "sha256": "5aef3969d36af95822dc122cc12e7cf1d082d02ab77c7f7ef191d413ad288fd9",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.autoweek.com/racing/formula-1/a1840601/ferrari-unveils-2016-f1-car/",
+        "image": "https://hips.hearstapps.com/autoweek/assets/s3fs-public/FerrariF1.jpg",
+        "sha256": "c20b72caf3f03af217a625be11c65faddd5c7439870853bc94215ff2181256e8",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.motorbox.com/auto/sport/f1/news/f1-in-ferrari-stanno-gia-modificando-il-progetto-della-monoposto-2017",
+        "image": "https://media.motorbox.com/image/monoposto-ferrari-f1-2016/5/5/7/557953/557953-16x9-lg.jpg",
+        "sha256": "c3cf98b8dff9dd19e46b3b47ca9dfd3a280e523a5addc6fb2aed67a09b1e7526",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/in-pictures-second-pre-season-test-in-barcelona.2G5c2y2hbOVBos7D2woj2d",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/sutton/2016/BarcelonaTestTwo/Friday/dcd1604ma65.webp",
+        "sha256": "2d9f88095ae89db895c66a7ec75a21e95a55d374c9f160e166f01ea9d32e6b75",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://it.motorsport.com/f1/news/ferrari-il-diffusore-posteriore-migliora-l-efficienza-aerodinamica-810211/810211/",
+        "image": "https://cdn-2.motorsport.com/static/img/amp/800000/810000/810000/810200/810211/s6_2039289/f1-belgian-gp-2016-rear-ferrari-sf16-h.jpg",
+        "sha256": "9866e1701fc108c8f66a942fc39592406608c4a5070120317e2455f4f8d99efa",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=1#2016_03_002",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_002_2016-03-03_w0900.webp",
+        "sha256": "195f66ea1bd99436e15ff18389a3863560dc6edb140348e6ed06812bc74ac525",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=1#2016_03_035",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_035_2016-03-04_w0900.webp",
+        "sha256": "15a9c9ea2536806125101fea48211b128207d4261cef2378c52e7769dfea9bc3",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-whats-new-on-the-ferrari-sf16-h-.7IZTG9SBPvpQtbLLfBvEdp",
+        "views": [],
+        "note": "Giorgio Piola detalla la punta corta, las diez ranuras de ventilación, la toma elevada y la salida posterior estrecha."
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/1038/ferrari-sf16-h",
+        "views": [],
+        "note": "Suspensión por empujadores delante y tirantes detrás."
+      },
+      {
+        "url": "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de la comparativa de Auto Motor und Sport de los test de 2017 y la temporada anterior. No es una cota oficial."
+      },
+      {
+        "url": "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de la comparativa de Auto Motor und Sport de los test de 2017 y la temporada anterior. No es una cota oficial."
+      }
+    ]
+  },
+  "2016-force-india-vjm09": {
+    "colors": [
+      "#1C2023",
+      "#BFC8CC",
+      "#F68420",
+      "#0A0C0D"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "second",
+      "top": "second",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "base",
+      "frontEnd": "dark",
+      "rearEnd": "base",
+      "mirror": "dark",
+      "rim": "dark",
+      "sill": "dark"
+    },
+    "labels": {
+      "side": "SAHARA",
+      "cover": "NEC",
+      "nose": "Claro",
+      "rear": "SMIRNOFF",
+      "front": "KINGFISHER",
+      "endplate": "Quaker State",
+      "cockpit": "TELMEX"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "triangle",
+      "pod": "slim",
+      "fin": "none",
+      "exhaust": "single",
+      "wheelbaseM": 3.412
+    },
+    "special": [
+      "nostril-nose",
+      "s-duct"
+    ],
+    "notes": "VJM09 de Hülkenberg. Frente al VJM08B las bocas de pontón se estrechan y el labio superior es más recto. El morro conserva dos conductos independientes con bandejas interiores curvas, extremos redondeados y pequeña punta central plateada con borde naranja. La línea naranja se ensancha bajo Claro y la verde se adhiere al fondo del pontón. Toma triangular negra con aberturas auxiliares a sus pies. Frente del alerón trasero naranja y negro, reverso negro y placa Quaker State. La vista superior es posterior a las modificaciones del paquete de Barcelona.",
+    "number": "27",
+    "sources": [
+      {
+        "url": "https://www.crashs-tests.fr/rge/vehiclemodel/read/id/271.html",
+        "image": "https://www.crashs-tests.fr/data/photo/2017/08/14/1502742869.5338_1240px-Alfonso_Celis_Bahrain_2016.jpg",
+        "sha256": "8614e26fba3f8d0de5f3dc469d09d982a55bd9c747eb9b130ce3a13a0a96e8ed",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/tech-debrief-how-monza-s-midfield-battle-heated-up-816372/816372/",
+        "image": "https://cdn-5.motorsport.com/images/mgl/0oRDVEj6/s8/f1-italian-gp-2016-sergio-perez-sahara-force-india-f1-vjm09.jpg",
+        "sha256": "29fb73a46baac09cdc851f1abfea0541e1c80ad57863f3b25c1c407fb3f3adeb",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/saturday-in-shanghai-team-by-team.2WAJXx9Qx1TV1crlOdUwlU",
+        "image": "https://media.formula1.com/image/upload/f_auto%2Cc_limit%2Cw_1440%2Cq_auto/content/dam/fom-website/sutton/2016/China/Saturday/dcd1616ap792",
+        "sha256": "69e1a4acf8b70e706faf01a4e248823e7cb4b61222adf538742c5a9af396e261",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/friday-in-shanghai-team-by-team.2162dXdbo8djMApfypwxYP",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/sutton/2016/China/Friday/dcc1615ap193.webp",
+        "sha256": "35f350682b33854020c5d4eefe799c645aa8fcd19071a5651882549576fa1096",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.f1technical.net/forum/viewtopic.php?t=23858",
+        "image": "https://i.imgur.com/Jn6liu2.jpg",
+        "sha256": "f4dbf2ed4a7136725fbcff2dc9875539c4d1919a6cf135cb76d6e4f7bc055d02",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/there-is-only-one-nico-hulkenberg.kV4LygvrtiBCg8WQKxV5A",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/sutton/2016/Monaco/Saturday/dcc1628my1397.webp",
+        "sha256": "78dc3cdfe56e1baeb4d6b2dcdf1a1a590064eec118fbf66be92f4c2c916f55dd",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/video/qualifying-highlights-europe-2016.6060973719001",
+        "image": "https://d2n9h2wits23hf.cloudfront.net/image/v1/static/6057949432001/8a2ed3c9-5a37-4e9d-8d38-e3275b37f732/ba95dc29-ac8b-41d5-8faf-202ed07b66c2/864x486/match/image.jpg",
+        "sha256": "9cd7496adf59696ed27b0c35d30216690ea2205d0deb5a1a60de968b4b77a54e",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.f1technical.net/forum/viewtopic.php?start=120&t=23858",
+        "image": "https://imgr1.auto-motor-und-sport.de/Force-India-Formel-1-GP-Deutschland-Hockenheim-28-Juli-2016-fotoshowBig-9e80805d-966611.jpg",
+        "sha256": "90a68b351a5f2e447044b52bd70ff0e30f896228fd68908966d382aafd3996dc",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.racecar-engineering.com/cars/force-india-vjm09/",
+        "views": [],
+        "note": "Comparación directa de la geometría de los conductos delanteros y de los radiadores de 2015 y 2016."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-debrief-barcelona-updates-review.baa7c4du1ejPod3c1LheW",
+        "views": [],
+        "note": "Segunda configuración de la carrocería lateral y de la tapa del motor en España."
+      },
+      {
+        "url": "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de la comparativa de Auto Motor und Sport de los test de 2017 y la temporada anterior. No es una cota oficial."
+      },
+      {
+        "url": "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de la comparativa de Auto Motor und Sport de los test de 2017 y la temporada anterior. No es una cota oficial."
+      }
+    ]
+  },
+  "2016-haas-vf-16": {
+    "colors": [
+      "#BFC3C7",
+      "#22252B",
+      "#E82934",
+      "#0A0C0D"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "accent",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "carbon",
+      "rearWing": "accent",
+      "frontEnd": "accent",
+      "rearEnd": "accent",
+      "mirror": "base",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "HAAS",
+      "cover": "Haas Automation Inc.",
+      "nose": "HAAS",
+      "rear": "HAAS",
+      "front": "",
+      "endplate": "",
+      "cockpit": "GROSJEAN"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "triangle",
+      "pod": "rounded",
+      "fin": "small",
+      "exhaust": "single",
+      "wheelbaseM": 3.494
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear"
+    ],
+    "notes": "VF-16 de Grosjean. El apéndice rojo entre pilones sobresale menos que el del SF16-H y el perfil presenta una joroba sobre el eje delantero. Arco con dos apoyos delanteros separados y toma triangular de vértices redondeados. Bocas de pontón descolgadas con pequeña rendija inferior. Franja negra de cantos blancos por el centro del morro, plata en los hombros y antracita en el tercio inferior del costado. Letras HAAS rojas inclinadas y corte diagonal rojo fino antes de la rueda trasera. Bandera de EE. UU. sobre el deflector. Flaps delanteros negros, placas rojas y cara del ala trasera roja con letras blancas.",
+    "number": "8",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=2#2016_03_084",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_084_2016-03-04_w0900.webp",
+        "sha256": "25c317c23a291231edc31882dd6b6ca914b63b97deb53ea8b8b83f58123cff59",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://fr.motorsport.com/f1/news/grosjean-encore-un-enorme-potentiel-sur-la-haas-vf-16-686281/686281/",
+        "image": "https://cdn-6.motorsport.com/static/img/amp/600000/680000/686000/686200/686281/s6_1230319/f1-bahrain-gp-2016-romain-grosjean-haas-f1-team-vf-16.jpg",
+        "sha256": "3a3102a052d6a74ad875e1c64b25b19ee35aa5a806416d009690013ed6ce8a28",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://f1-gate.com/haas/f1_30029.html",
+        "image": "https://f1-gate.com/media/2016/20160221-haas-vf16.jpg",
+        "sha256": "0b7fd033a423d443aed98798ef03ea14f4a12ef48d0d15ddd93305dec2e44567",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=2#2016_03_068",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_068_2016-03-03_w0900.webp",
+        "sha256": "abf6854bdcf8a15c07a080be70f2b1ac72c3428b1a4a7da1ed5bc1da44f4eef2",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=2#2016_03_087",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_087_2016-03-02_w0900.webp",
+        "sha256": "de0bf819f82032f27b0f2a05564beb2fc6d6115367f017075b791d6540157395",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/haas-present-maiden-f1-challenger.5iZ0t8jwpOyRf9hDHpbOZd",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/manual/teams/Haas/PRESS_GRAPHICS4.webp",
+        "sha256": "981742b60814aa476babb22cefd724dad99f0cbbdacb5116973283ea17b49336",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=2#2016_03_078",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_078_2016-03-03_w0900.webp",
+        "sha256": "307caba501ee59486fb3cb684bcf1634a30fdc51b96608d1866abec5f4364543",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/tech-analysis-the-big-trends-of-f1-2016-675335/675335/",
+        "image": "https://cdn-8.motorsport.com/images/mgl/2ex7NQm0/s8/f1-haas-vf-16-launch-2016-haas-vf-16.jpg",
+        "sha256": "c0bdca53e26481305b36154a6b24a0d4387611c6101147086bfbff9183333a15",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.autoweek.com/racing/formula-1/a1840711/haas-f1-introduces-vf-16-its-first-race-car/",
+        "image": "https://hips.hearstapps.com/autoweek/assets/s3fs-public/Haas_2.jpg?crop=1xw%3A0.8xh%3Bcenter%2Ctop&resize=1200%3A%2A",
+        "sha256": "8e5f4dfa0a21a7df6e51b35cd0894f830549c0a3061c4e55f349fcbc6d6aa393",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.racecar-engineering.com/cars/haas-vf-16/",
+        "views": [],
+        "note": "Comparación con el Ferrari, resalte del morro, apoyos del arco y elementos de suspensión compartidos."
+      },
+      {
+        "url": "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de la comparativa de Auto Motor und Sport de los test de 2017 y la temporada anterior. No es una cota oficial."
+      },
+      {
+        "url": "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de la comparativa de Auto Motor und Sport de los test de 2017 y la temporada anterior. No es una cota oficial."
+      }
+    ]
+  },
+  "2016-manor-mrt05": {
+    "colors": [
+      "#1F5EAD",
+      "#F76430",
+      "#FAFAF9",
+      "#0B0F16"
+    ],
+    "pattern": "spine",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "dark",
+      "frontWing": "carbon",
+      "rearWing": "dark",
+      "frontEnd": "base",
+      "rearEnd": "dark",
+      "mirror": "accent",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "",
+      "cover": "MANOR RACING",
+      "nose": "PERTAMINA",
+      "rear": "PERTAMINA",
+      "front": "MANOR RACING",
+      "endplate": "SHAZAM",
+      "cockpit": "MANOR RACING"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "triangle",
+      "pod": "rounded",
+      "fin": "small",
+      "exhaust": "single"
+    },
+    "special": [
+      "sidepod-fins"
+    ],
+    "notes": "MRT05 de Wehrlein en los primeros grandes premios. Morro largo, ancho y plano que llega muy cerca del borde del ala, sin punta independiente. Los pequeños aletines azules sobre las bocas de refrigeración están dispuestos en fila transversal. Arco naranja con apoyo posterior hueco y perfil negro en la cresta. Una banda naranja de borde blanco recorre toda la cara superior del morro y vuelve a ensancharse en el capó, donde gira hacia arriba antes de la cola negra. Azul metalizado en el costado, letras y espejos blancos. PERTAMINA delante y MANOR RACING detrás en el alerón. La vista superior con el 88 corresponde a Haryanto.",
+    "number": "94",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=3#2016_03_116",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_116_2016-03-03_w0900.webp",
+        "sha256": "41f31468557ce347977ae9d510bce2ba5d4e3d072d427d207136c3ae965ffb6d",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=3#2016_03_119",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_119_2016-03-03_w0900.webp",
+        "sha256": "19f8c719144dd3ab39f78eeaeddeb1ced3048992df05039560c9f1f508ecd13e",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/manor-mrt05-breaks-cover-in-barcelona.51AN2McfVTb6Rl38ceHEPm",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/manual/teams/Manor/dcd1622fe125.webp",
+        "sha256": "9b4b87558aefafe964d3023a83dc87998f7a6b48eb566120606183bb8d961166",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=3#2016_03_114",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_114_2016-03-03_w0900.webp",
+        "sha256": "fc099cef37aec8c12413644c470bc3cf4a4914bbaad953669dad02ba7bfc2a3a",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=3#2016_03_106",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_106_2016-03-02_w0900.webp",
+        "sha256": "9c5c60a4d7021cc207912357fe5ad56d27c7541d9c62b36b43a80dd2ad0a4e3e",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://olahraga.kompas.com/read/2016/12/12/19000061/kisah.rio.haryanto.dan.formula.1.2016?page=all",
+        "image": "https://asset.kompas.com/data/photo/2016/05/02/0126158rio-0105c780x390.jpg",
+        "sha256": "22778e3f0fa70c5382e860b0b6515ef8666a6114f290bc7c93fd8d993b2484b0",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://id.motorsport.com/f1/news/retro-rio-haryanto-tes-mobil-f1-2016-indonesia-jadi-sorotan-dunia-875458/875458/",
+        "image": "https://cdn-8.motorsport.com/images/amp/2wKRRPe2/s6/f1-barcelona-february-testing-2016-rio-haryanto-manor-racing-mrt05.jpg",
+        "sha256": "b6965644128040bfeb4ce64276dcae81daa85d59a7ea0e93ec85f4ab08f7e228",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/manor-mrt05-breaks-cover-in-barcelona.51AN2McfVTb6Rl38ceHEPm",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/manual/teams/Manor/dcd1622fe127.webp",
+        "sha256": "22965dec85438844caafb4251677b25a78b068bdc671b401d3e168b3194cb60e",
+        "views": [
+          "cockpit",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=3#2016_03_117",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_117_2016-03-03_w0900.webp",
+        "sha256": "37bbf179cd76bd4a4e2c8f14037b23702568096f867a3c3dcafc81bdad6ed673",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.racecar-engineering.com/cars/manor-mrt05/",
+        "views": [],
+        "note": "Sección del morro sin apéndice, deflectores sobre las bocas y caja de origen Williams."
+      }
+    ],
+    "wheelbaseEstimateM": 3.6
+  },
+  "2016-mercedes-f1-w07": {
+    "colors": [
+      "#BCC4CB",
+      "#242933",
+      "#05C6BB",
+      "#0A0E12"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "accent",
+      "frontEnd": "carbon",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "rim": "silver",
+      "sill": "dark"
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "AMG HYBRID",
+      "nose": "QUALCOMM",
+      "rear": "PETRONAS",
+      "front": "PETRONAS",
+      "endplate": "EPSON",
+      "cockpit": "BOSS"
+    },
+    "shape": {
+      "nose": "short",
+      "intake": "split",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "single",
+      "wheelbaseM": 3.5
+    },
+    "special": [
+      "s-duct",
+      "pushrod-front"
+    ],
+    "notes": "W07 de Rosberg con el morro bajo de los test de Barcelona, conocido como Bruce. Punta corta redondeada, salida del conducto S en la parte alta y pilones de unión muy estrechos. La boca del arco es un gran óvalo horizontal partido en tres por la estructura triangular interior. Pontón convexo arriba y cóncavo en el tercio inferior. La línea turquesa se abre bajo PETRONAS, de letras blancas, y se funde con el negro del fondo. Estrella y AMG HYBRID sobre una gran mancha antracita en el capó, borde superior plata. Placas traseras EPSON negras y aros turquesa en las ruedas.",
+    "number": "6",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=4#2016_03_190",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_190_2016-03-03_w0900.webp",
+        "sha256": "72703fb8b0defa6f34f1172aeabf08f331ebeee22fa0f979c429a2ef04adb61e",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=4#2016_03_181",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_181_2016-03-04_w0900.webp",
+        "sha256": "5502c20d727dd948db0d81a98ddcf0530d8b602bddc4fe838e56cbf07e876ab4",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=4#2016_03_180",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_180_2016-03-04_w0900.webp",
+        "sha256": "7408fe6ae8fce59ca86452f844d256408c62d5e36598c440bed3d3a73dd13bfb",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=4#2016_03_178",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_178_2016-03-04_w0900.webp",
+        "sha256": "a5332df8b22a93f16708ff2ddaa56440a2a0ecb227a3f594ab7fe0eb5b84921c",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=4#2016_03_196",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_196_2016-03-04_w0900.webp",
+        "sha256": "d0ad25bd3d3c636bf5bc9376d106f350771b2703b2ea3bd9a73a1c7da9d6f6ea",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/bright-start-for-the-silver-arrows-in-barcelona-736119/736119/",
+        "image": "https://cdn-4.motorsport.com/images/amp/6zyqzKeY/s1000/f1-spanish-gp-2016-nico-rosberg-mercedes-amg-f1-w07-hybrid.jpg",
+        "sha256": "303a9955de627de3bc81c778d95dff6b200df9c542bf9e0ca928941f56097298",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=4#2016_03_179",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_179_2016-03-04_w0900.webp",
+        "sha256": "a01c4ecfcb52087db7f3f5190572bdb5c279bd1498cb31768058ee9443668964",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/new-mercedes-f1-car-breaks-cover-674643/674643/",
+        "image": "https://cdn-7.motorsport.com/images/amp/0myGoMM0/s6/f1-mercedes-amg-f1-w07-launch-2016-mercedes-amg-f1-w07-detail.jpg",
+        "sha256": "66a4e4c5741e5d32aedaeaef6cd24d7613ad4406110d5abe1b509ba629c6d705",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.automoto.it/news/pagina-3063",
+        "image": "https://img.stcrm.it/images/2171684/CINEMA/800x/f1-2016-spagna-sab-3.jpg",
+        "sha256": "562453cee160b8b479bcb11030beed271f8097856595a82ff4516ec368f6d5f2",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/technical-analysis-mercedes-w07-5105195/5105195/",
+        "views": [],
+        "note": "Geometría del arco, distribución interna de la toma y estrechamiento de las entradas laterales."
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/mercedes-shows-innovative-new-nose-for-w07-formula-1-car-4993787/4993787/",
+        "views": [],
+        "note": "La segunda especificación del morro incorpora conducto S desde los test de Barcelona."
+      },
+      {
+        "url": "https://www.racecar-engineering.com/cars/mercedes-w07-hybrid/",
+        "views": [],
+        "note": "Anclajes finos bajo el morro y suspensión delantera de empujadores."
+      },
+      {
+        "url": "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de la comparativa de Auto Motor und Sport de los test de 2017 y la temporada anterior. No es una cota oficial."
+      },
+      {
+        "url": "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de la comparativa de Auto Motor und Sport de los test de 2017 y la temporada anterior. No es una cota oficial."
+      }
+    ]
+  },
+  "2016-renault-rs16": {
+    "colors": [
+      "#F3A818",
+      "#17191C",
+      "#F2F2F1",
+      "#090B0E"
+    ],
+    "pattern": "blocks",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "dark",
+      "frontWing": "carbon",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "RENAULT",
+      "cover": "INFINITI",
+      "nose": "TOTAL",
+      "rear": "RENAULT",
+      "front": "RENAULT",
+      "endplate": "Microsoft Dynamics",
+      "cockpit": "Computacenter"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "round",
+      "pod": "rounded",
+      "fin": "small",
+      "exhaust": "single",
+      "widthM": 1.8,
+      "wheelbaseM": 3.638
+    },
+    "special": [
+      "side-ears",
+      "pushrod-front",
+      "pullrod-rear"
+    ],
+    "notes": "R.S.16 amarillo de Magnussen, especificación de carrera desde Melbourne. El morro lleva un pequeño pulgar de base en V entre los apoyos. Toma redonda amarilla con dos orificios auxiliares bajo sus hombros. Grandes superficies laterales redondeadas, caja negra detrás de INFINITI y fondo negro. Alas de carbono con Renault en blanco, placa trasera negra con Microsoft Dynamics. Deflector lateral negro con el número en blanco. La vista superior es elevada oblicua. La segunda vista trasera oblicua ilustra la cola de los test, en negro y con morro distinto, sin usar esa librea.",
+    "number": "20",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Jolyon_Palmer",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Palmer_Bahrain_2016.jpg",
+        "sha256": "f8ec464d75bcea1da67ac8791e0559cef0c3184ad6e9ee3929567487bd74531e",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/kevin-magnussen-engine-upgrade-hope-monaco-f1.1fcQtAlkMAmveWdycSf3r0",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2016/BarcelonaTestThree/Wednesday/dcd1618my416.webp",
+        "sha256": "5254f59f10264f50e081fc6633ab0e50c28e4d9ea06f96c174eff980afb1ef15",
+        "views": [
+          "front3q",
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/f1-renault-mountain-to-climb-vasseur.8uJcjy2NStFoSuKfvXbEb",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2016/Russia/Sunday/dcc1601my495.webp",
+        "sha256": "c93cd9ef3ae607a8b60ccbc9618b19e57b0ddd8e9a15a6d73c5049ad1862bca0",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://wallpapers.com/wallpapers/renault-rs16-championship-racing-car-kdot9cj28jzwij3n.html",
+        "image": "https://wallpapers.com/images/hd/renault-rs16-championship-racing-car-kdot9cj28jzwij3n.jpg",
+        "sha256": "846b1987a4c513e229da15c85684eadb75c1936aaf9c07ba52304ad99eba2b64",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.topgear.com/car-news/motorsport/renault-gives-2016-formula-1-grid-some-welcome-colour",
+        "image": "https://www.topgear.com/sites/default/files/images/news-article/carousel/2016/03/c394ddd1c2446e590ad4101281236625/renault_76430_global_en.jpg",
+        "sha256": "d3abdd6cffc5811cd194d279dc18b6cebbb874f9ce65dc658c79382ca8b86e25",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.skysports.com/f1/news/12473/10206738/renault-unveil-yellow-2016-livery-ahead-of-australian-gp",
+        "image": "https://e2.365dm.com/16/03/1600x900/australie-circuit-formula-1-formule-1-formule-un-grand-prix-race-prsentation_3432047.jpg",
+        "sha256": "0179f66f608e1e09dfa0b790d25359766c9e52809abab6863a9207473d4f0383",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=5#2016_03_232",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_232_2016-03-02_w0900.webp",
+        "sha256": "0e03a7ecb7a752026eaa56cf7894e51c5e7505e21aba4d8023652ce463e22e37",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/saturday-in-baku-team-by-team.4VgI7rJMGgCWQcsp8pI3ca",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/sutton/2016/Europe/Saturday/dcc1618ju611.webp",
+        "sha256": "af925aec7e7d1ff7df01c7ba41f28c6944db8c7b2808b04214aab1235d52d369",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/technical-analysis-f1-s-midfield-fighters-keep-the-updates-coming-739204/739204/",
+        "image": "https://cdn-9.motorsport.com/images/mgl/YpQ3kWW6/s8/f1-spanish-gp-2016-renault-sport-f1-team-rs16-back-detail.jpg",
+        "sha256": "a1e02f03451674a377b3658dd89c23d7ed4fd303bd1853006a853857ebf6f7c7",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/friday-in-barcelona-team-by-team.4BaaW2YnHiErjIYClmaGZJ",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/sutton/2016/Spain/Friday/dcc1613my19.webp",
+        "sha256": "5c94be0e2f8865ab24c38eeb5a730f4f40e66b64159ca61f86c1860a2711977f",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.racecar-engineering.com/cars/renault-rs16/",
+        "views": [],
+        "note": "Cambio de morro para Melbourne, entradas auxiliares y modificación posterior de los pontones."
+      },
+      {
+        "url": "https://www.f1-fansite.com/f1-cars/renault-sport-r-s-16-specifications-information/",
+        "views": [],
+        "note": "Ancho al límite reglamentario y accionamiento de las suspensiones."
+      },
+      {
+        "url": "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de la comparativa de Auto Motor und Sport de los test de 2017 y la temporada anterior. No es una cota oficial."
+      },
+      {
+        "url": "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de la comparativa de Auto Motor und Sport de los test de 2017 y la temporada anterior. No es una cota oficial."
+      }
+    ]
+  },
+  "2016-sauber-c35": {
+    "colors": [
+      "#1A3F99",
+      "#FFCD0A",
+      "#F8F8F9",
+      "#0B121D"
+    ],
+    "pattern": "blocks",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "accent",
+      "rearWing": "dark",
+      "frontEnd": "accent",
+      "rearEnd": "accent",
+      "mirror": "second",
+      "rim": "silver",
+      "sill": "accent"
+    },
+    "labels": {
+      "side": "Banco do Brasil",
+      "cover": "Silanna",
+      "nose": "Sauber",
+      "rear": "Banco do Brasil",
+      "front": "",
+      "endplate": "Malbuner",
+      "cockpit": "Silanna"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "triangle",
+      "pod": "slim",
+      "fin": "small",
+      "exhaust": "single",
+      "lengthM": 5.15,
+      "widthM": 1.8,
+      "wheelbaseM": 3.591
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear"
+    ],
+    "notes": "C35 de Ericsson en su presentación y primeras carreras. Punta corta azul enmarcada por una U amarilla muy alargada, dos conductos abiertos por abajo y ala blanca con esquinas y borde inferior en carbono. Toma triangular prolongada en un soporte azul con dos ventanas bajo Silanna. Pontones altos con recorte inferior y cola recogida alrededor de la nueva caja Ferrari. En el flanco azul se superponen dos trapecios redondeados, blanco bajo el amarillo de Banco do Brasil. Los espejos y el reverso del alerón trasero repiten el amarillo. Placa trasera blanca con Malbuner y CNBC. Vista de planta oblicua.",
+    "number": "9",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=6#2016_03_274",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_274_2016-03-04_w0900.webp",
+        "sha256": "86d89dd026207652dcf5e7bf4ca4effea1ea889ded97ca801a7c9825f76131a2",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.salracing.com/story/the-sauber-c35-ferrari",
+        "image": "https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1456757291748-6PKR6T1GZHFKDSFW1AD6/SauberC35-Ferrari_FrontSide_300dpi_01%2Bcopy.jpg",
+        "sha256": "c7ec540fb71453f364538ff5c613c7c47182a93a6bd1b4d664e79eabec9ef761",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.salracing.com/story/the-sauber-c35-ferrari",
+        "image": "https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1456757280072-C1Q02G9ZR3SR7LSEZCMW/SauberC35-Ferrari_FrontLow__01%2Bcopy.jpg",
+        "sha256": "1015220c80410c705282a4f6d48e3e4529d1d768d5d491e492fd10d36a5c0d5e",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=6#2016_03_284",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_284_2016-03-03_w0900.webp",
+        "sha256": "e70862032d9f13acd381aa72d02358e626129440068e5816c8d1d0948d2b1701",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=6#2016_03_279",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_279_2016-03-04_w0900.webp",
+        "sha256": "94f68f2aad3db806fec19bbd8c877a903afd66ea0dfa4b1bb7826d487e068e8d",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/f1-sauber-reveal-new-car-launch.1d1Y2AQnraw4IEY0iSICqS",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2016/Abu%20Dhabi/Friday/dcd1625no2225.webp",
+        "sha256": "d18971379e0338fd7fa9b5d9b02a171e1da5d1a8919faff2980b11196fa451e0",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=6#2016_03_270",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_270_2016-03-04_w0900.webp",
+        "sha256": "f80e6a3f750bea055eeccaac665e6806629a613b32be62129c6901cffde6923d",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://forums.autosport.com/topic/201021-sauber-c35-2016/",
+        "image": "https://pbs.twimg.com/media/CbueyyrWwAAEZZh.jpg",
+        "sha256": "15d8eccad3cc1b5c2bbe11e7e588d23aeecc68f1ca3c2737120f78e1374d8f84",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/f1-sauber-unveil-2016-car-c35-ferrari.1ycpDKPR8s1DJrqqchFixZ",
+        "views": [],
+        "note": "Sauber documentó el cambio del volumen posterior y las modificaciones aerodinámicas del C35."
+      },
+      {
+        "url": "https://www.ultimatecarpage.com/spec/6494/Sauber-C35-Ferrari.html",
+        "views": [],
+        "note": "Longitud de 5,15 m, ancho de 1,80 m y cinemática de los dos ejes."
+      },
+      {
+        "url": "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de la comparativa de Auto Motor und Sport de los test de 2017 y la temporada anterior. No es una cota oficial."
+      },
+      {
+        "url": "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de la comparativa de Auto Motor und Sport de los test de 2017 y la temporada anterior. No es una cota oficial."
+      }
+    ]
+  },
+  "2016-toro-rosso-str11": {
+    "colors": [
+      "#191B3D",
+      "#E82B35",
+      "#E2AA31",
+      "#0E0E17"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "accent",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "carbon",
+      "rearWing": "base",
+      "frontEnd": "carbon",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "Red Bull",
+      "cover": "Toro Rosso",
+      "nose": "EDIFICE",
+      "rear": "COLA",
+      "front": "Red Bull",
+      "endplate": "Simply COLA",
+      "cockpit": "SAPINDA"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "split",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "single",
+      "wheelbaseM": 3.616
+    },
+    "special": [
+      "s-duct",
+      "pushrod-front",
+      "pullrod-rear"
+    ],
+    "notes": "STR11 de Verstappen a comienzos de 2016. Punta dorada con pequeño orificio oval, costados con dos canalizaciones NACA por lado y resalte sobre el eje delantero. Arco oval con entradas laterales integradas y apoyo central. Recorte trasero de pontón atravesado por el tirante de suspensión. Pintura azul marino con reflejos violetas. Letras rojas de contorno blanco en pontones y flaps delanteros, toro rojo de cuernos blancos a lo largo del capó. Bandas finas oro y rojo en los cantos del monocasco. Placas traseras en diagonal azul, blanco y rojo con Simply COLA. Se toma de referencia el ala de principios de año.",
+    "number": "33",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=7#2016_03_322",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_322_2016-03-03_w0900.webp",
+        "sha256": "1d8a84a510e2f0b96ee956cdfa9b5cb90b7d5d011c5db4b1946137d87736c7d1",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=7#2016_03_323",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_323_2016-03-03_w0900.webp",
+        "sha256": "7d42daacff64486e65f2063c22ff917080f93b2a7e93fa5e44cd527d9c2e858a",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=7#2016_03_308",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_308_2016-03-04_w0900.webp",
+        "sha256": "b6bed5dd6b80ab37a0abe0a3ff0274378c47abdd7603efd7deaa9042a0dca9f0",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=7#2016_03_321",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_321_2016-03-03_w0900.webp",
+        "sha256": "6292e388cd0f68bc6b6dab83c4015fda1a5e1753fdad765167d5489da9a9de29",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=7#2016_03_316",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_316_2016-03-03_w0900.webp",
+        "sha256": "592e2f44daf21edf0148db05a64ccea09e25c58a8423459888f111358cfdb1fa",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.pinterest.com/pin/max-verstappen-scuderia-toro-rosso-str11-at-russian-gp--392094711290512854/",
+        "image": "https://i.pinimg.com/originals/92/20/e4/9220e40f3dab8f6e3a4a7fa359de11d0.jpg",
+        "sha256": "881f6a0b9e48ac68ab78ddea2d7704cd8dab6f211fcf0ad374a7cb9b8a482cc4",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=7#2016_03_319",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_319_2016-03-03_w0900.webp",
+        "sha256": "acb14152e3a2a6f283c9337f32172598b1e44f12937d508c1fbac7350d52e947",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/in-pictures-second-pre-season-test-in-barcelona.2G5c2y2hbOVBos7D2woj2d",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/sutton/2016/BarcelonaTestTwo/Wednesday/dcd1602ma15.webp",
+        "sha256": "c36670a5e220710644bc8b4cd4354696725493d312f93f558ea7d2d65f9ad023",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://news.verstappen.com/en/article/2408",
+        "image": "https://news.verstappen.com/img/2016/Presentatie_STR11_Barcelona/_JMP2911-10b.jpg",
+        "sha256": "42a093ca4d7e28f6c9556b48dd620b30afe1175bc3566082d076e42fea3d97f6",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.racecar-engineering.com/cars/toro-rosso-str11/",
+        "views": [],
+        "note": "Detalles de los cuatro conductos del morro, tirante posterior y divisiones del arco."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-insight-toro-rossos-revised-front-wing.2lqB4YlVKI8GiCxQrcxSPa",
+        "views": [],
+        "note": "El cambio a una aleta delantera pequeña tuvo lugar en Alemania."
+      },
+      {
+        "url": "https://www.f1-fansite.com/f1-cars/toro-rosso-str11-specifications-information/",
+        "views": [],
+        "note": "Fichas de suspensión de los ejes delantero y posterior."
+      },
+      {
+        "url": "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de la comparativa de Auto Motor und Sport de los test de 2017 y la temporada anterior. No es una cota oficial."
+      },
+      {
+        "url": "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de la comparativa de Auto Motor und Sport de los test de 2017 y la temporada anterior. No es una cota oficial."
+      }
+    ]
+  },
+  "2016-williams-fw38": {
+    "colors": [
+      "#F7F9FA",
+      "#77D0E8",
+      "#E62336",
+      "#0F1A2C"
+    ],
+    "pattern": "stripes",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "carbon",
+      "rearWing": "dark",
+      "frontEnd": "carbon",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "Rexona",
+      "cover": "randstad",
+      "nose": "ORIS",
+      "rear": "MARTINI",
+      "front": "Rexona",
+      "endplate": "Esquire",
+      "cockpit": "HACKETT"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "round",
+      "pod": "rounded",
+      "fin": "small",
+      "exhaust": "single",
+      "lengthM": 5,
+      "wheelbaseM": 3.589
+    },
+    "special": [
+      "martini-stripes",
+      "pushrod-front",
+      "pullrod-rear",
+      "sidepod-fins"
+    ],
+    "notes": "FW38 de Bottas, variante inicial. Punta blanca entre dos amplios arcos en U. Las entradas de los pontones se elevan y extienden hacia fuera, con aletines sobre cada hombro. La carrocería lateral alcanza la suspensión trasera y envuelve el cambio con dos salientes. Toma redonda sobre arco blanco con doble apoyo inferior. El conjunto de líneas azul marino, celeste y rojo recorre los dos cantos del morro y forma una V muy marcada con MARTINI en el capó, por encima de Rexona. Las placas negras traseras ahora llevan Esquire en blanco. La toma elevada oblicua recoge la evolución de morro acortado introducida en Baréin.",
+    "number": "77",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=7#2016_03_336",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_336_2016-03-02_w0900.webp",
+        "sha256": "2b74c73492fad19af66058943e8ebca0a3f7a271d46476563a2ac7f85cc97532",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=8#2016_03_353",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_353_2016-03-04_w0900.webp",
+        "sha256": "62fbbf09e585d65a1003f560b6c5042c963c4e34bff1624b001662dc2d8aa5f5",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=8#2016_03_357",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_357_2016-03-04_w0900.webp",
+        "sha256": "9233204c16909e3586a148fb97df6032ba2faf1b25c42db87f184992adf796c3",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=8#2016_03_352",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_352_2016-03-04_w0900.webp",
+        "sha256": "e7b140e9730f8ad62eb2fa7f02261ba9f7b0e170162ed9d3fe868ee3b022f28d",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=7#2016_03_348",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_348_2016-03-03_w0900.webp",
+        "sha256": "6aeeba1a32e04db76b25c574d45bc2828a24510509ce740d3fae1c618c0d3804",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.moderntiredealer.com/industry-news/racing/article/11541122/williams-martini-racing-russian-grand-prix-2016-05-02",
+        "image": "https://img.moderntiredealer.com/files/base/ebm/moderntiredealer/image/2023/01/1673375972195-williamsmartiniracingrussiangrandprix.png?auto=format%2Ccompress&fill=blur&fit=fill&h=630&w=1200",
+        "sha256": "0d0070149f26864bd86d858e358e7c4df915674fa3aff795c66df16142a23f4b",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/williams-already-focused-on-2017-f1-design-738482/738482/",
+        "image": "https://cdn-1.motorsport.com/images/amp/2yD4NLm0/s6/f1-barcelona-may-testing-2016-felipe-massa-williams-fw38.jpg",
+        "sha256": "86420d9e364a987aa5cc8edd21d565eb8c7680359e8be26b256a1b828b89627f",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2016_03&page=7#2016_03_342",
+        "image": "https://www.cr-images.de/images/2016/2016_03/2016_03_342_2016-03-02_w0900.webp",
+        "sha256": "5895b43d41afaf8bcae4ac8a5c85f3c2d5cc3acb0269818a5dc68aa906e4c71d",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.f1technical.net/forum/viewtopic.php?start=75&t=23849",
+        "image": "https://pbs.twimg.com/media/Cbw3WUOWwAEOlRF.jpg",
+        "sha256": "ed8c433294ca9df5367047ca6fa247f9b7b645b0c3719a7e1347d24871197236",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.aquelamaquina.pt/desporto/detalhe/williams-a-378-kmh-em-baku.html",
+        "image": "https://cdn.aquelamaquina.pt/images/2016-06/img_944x629%242016_06_20_11_02_16_3154.jpg",
+        "sha256": "679189806e2a0b8fed367d1df6363b9e7f23bbcba472519fe51956afd0688f87",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://hypebeast.com/2016/5/os-gemeos-felipe-massa-monaco-grand-prix-helmet",
+        "image": "https://image-cdn.hypb.st/https%3A%2F%2Fhypebeast.com%2Fimage%2F2016%2F05%2Fos-gemeos-felipe-massa-monaco-grand-prix-helmet-0.jpg?cbr=1&fit=max&q=90&w=1080",
+        "sha256": "a0c4a8cfa122918ba01c053f466db823304f5a0444d0079a64219817d2764058",
+        "views": [
+          "cockpit",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/technical-analysis-williams-fw38-5105193/5105193/",
+        "views": [],
+        "note": "Diferencias con el FW37 en los radiadores, las salidas de refrigeración y la suspensión."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-williams-new-shorter-nose.phS7xPAK44uy5qTDIAaYL",
+        "views": [],
+        "note": "La evolución de punta ultracorta debutó en el coche de Massa en Baréin."
+      },
+      {
+        "url": "https://www.f1-fansite.com/f1-cars/williams-fw38-specifications-information/",
+        "views": [],
+        "note": "Cotas nominales y suspensión del FW38."
+      },
+      {
+        "url": "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de la comparativa de Auto Motor und Sport de los test de 2017 y la temporada anterior. No es una cota oficial."
+      },
+      {
+        "url": "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+        "views": [],
+        "note": "Estimación de la distancia entre ejes a partir de la comparativa de Auto Motor und Sport de los test de 2017 y la temporada anterior. No es una cota oficial."
+      }
+    ]
+  }
+}

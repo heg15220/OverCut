@@ -1,0 +1,675 @@
+{
+  "2005-ferrari-f2004m": {
+    "colors": [
+      "#E32424",
+      "#F9F8F5",
+      "#FFCC12",
+      "#191921"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "white",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "vodafone",
+      "cover": "Marlboro",
+      "nose": "Shell",
+      "rear": "Marlboro",
+      "front": "vodafone",
+      "endplate": "AMD",
+      "cockpit": "Shell"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "triangle",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "chin-wing",
+      "mid-wing",
+      "chimney",
+      "shark-gills",
+      "pod-winglets"
+    ],
+    "notes": "F2004M de Australia y Malasia. Conserva los pontones estrechos del F2004 y monta un plano pequeño justo delante del centro del ala anterior elevada. Morro con vientre pronunciado. Alerón posterior reposicionado y plano intermedio de menor envergadura por delante. El círculo de Vodafone se recorta en la entrada lateral, con Shell hacia delante. Las fotos del F2004 padre se usan sólo para la planta del habitáculo y las masas de la cubierta, ajustando las alas de 2005.",
+    "wheelbaseM": 3.05,
+    "sources": [
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/michael-schumacher-ferrari-f2004m-formula-one-foto-jornal%C3%ADstica/2172918026",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Ensayo del F2004M en Jerez."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/michael-schumacher-ferrari-f2004m-during-the-foto-jornal%C3%ADstica/2232132963",
+        "views": [
+          "side"
+        ],
+        "note": "Schumacher en Melbourne."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/rubens-barrichello-ferrari-f2004m-runs-wide-during-foto-jornal%C3%ADstica/2232177966",
+        "views": [
+          "front",
+          "detail"
+        ],
+        "note": "Alerón elevado de Barrichello en Australia."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/michael-schumacher-ferrari-f2004m-leads-jacques-foto-jornal%C3%ADstica/2232134788",
+        "views": [
+          "front3q"
+        ],
+        "note": "F2004M de Schumacher en Sepang."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/rubens-barrichello-ferrari-f2004m-during-the-foto-jornal%C3%ADstica/2232134777",
+        "views": [
+          "side"
+        ],
+        "note": "F2004M de Barrichello en Malasia."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/michael-schumacher-ferrari-f2004m-during-the-foto-jornal%C3%ADstica/2232132832",
+        "views": [
+          "rear"
+        ],
+        "note": "Trasera de Schumacher en Melbourne."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_12&page=1",
+        "views": [
+          "rear3q"
+        ],
+        "note": "F2004 original, referencia de los pontones y los escapes."
+      },
+      {
+        "url": "https://fr.motorsport.com/f1/news/ferrari-f2004-michael-schumacher-lego/10788397/",
+        "views": [
+          "top"
+        ],
+        "note": "Foto del F2004 original para la planta del monocasco."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Ferrari_F2004",
+        "views": [],
+        "note": "Referencia de batalla del F2004 como aproximación."
+      },
+      {
+        "url": "https://www.atlasf1.com/2005/feb09/scarborough.html",
+        "views": [],
+        "note": "Superficie bajo la proa, pilones y planos posteriores."
+      },
+      {
+        "url": "https://www.autosport.com/general/news/technical-review-australia-2005-5076245/5076245/",
+        "views": [],
+        "note": "Presencia del F2004M en Australia."
+      }
+    ]
+  },
+  "2005-jordan-ej15b": {
+    "colors": [
+      "#F8D523",
+      "#131315",
+      "#FDF8EC",
+      "#16171A"
+    ],
+    "pattern": "spine",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "dark",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "BE ON EDGE",
+      "cover": "TATA",
+      "nose": "BE ON EDGE",
+      "rear": "BE ON EDGE",
+      "endplate": "Bridgestone",
+      "cockpit": "LIBID-X.com"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "mid-wing",
+      "pod-winglets",
+      "chimney"
+    ],
+    "notes": "EJ15B estrenado en Monza. Se toma la decoración de Spa, con la palabra BE ON EDGE en negro sobre amarillo y en blanco sobre el plano posterior negro. TATA queda en la parte alta del arco negro. Las letras desaparecen en las zonas recortadas de los pontones. Alerón anterior con flap unido a la placa lateral y dos aletines en la proa. Capó posterior recortado y con pequeño soporte vertical. La trasera directa de Suzuka muestra otra rotulación.",
+    "wheelbaseM": 3,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_22&page=1#2005_22_044",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Narain Karthikeyan. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_22&page=1#2005_22_045",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Narain Karthikeyan. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_22&page=1#2005_22_048",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Narain Karthikeyan. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_22&page=1#2005_22_049",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Narain Karthikeyan. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_22&page=1#2005_22_050",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Tiago Monteiro. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_22&page=2#2005_22_054",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Tiago Monteiro. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_22&page=2#2005_22_059",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/narain-karthekeyan-jordan-ej15b-formula-one-world-foto-jornal%C3%ADstica/2176545760",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/narain-karthekeyan-jordan-ej15b-formula-one-world-foto-jornal%C3%ADstica/2176251262",
+        "views": [
+          "rear"
+        ],
+        "note": "Trasera de Suzuka con SOBRANIE en lugar de la leyenda de Spa."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/tiago-monteiro-shakes-down-the-new-jordan-ej15b-foto-jornal%C3%ADstica/2184475246",
+        "views": [
+          "top"
+        ],
+        "note": "Presentación en pista con Monteiro."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Jordan_EJ15",
+        "views": [],
+        "note": "Referencia de batalla del EJ15 como aproximación."
+      },
+      {
+        "url": "https://www.autosport.com/general/news/technical-review-belgium-italy-2005-5076601/5076601/",
+        "views": [],
+        "note": "Placas, aletines y nueva tapa de motor."
+      }
+    ]
+  },
+  "2005-minardi-ps04b": {
+    "colors": [
+      "#131316",
+      "#F8F8F7",
+      "#DB2626",
+      "#101113"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "base",
+      "frontEnd": "dark",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "OzJet",
+      "cover": "OzJet",
+      "nose": "Muermans",
+      "rear": "CO2",
+      "front": "Bridgestone",
+      "endplate": "OzJet",
+      "cockpit": "JVC"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "small",
+      "exhaust": "periscope",
+      "derivedFrom": "2004-minardi-ps04",
+      "wheelbaseOffsetM": 0
+    },
+    "special": [
+      "mid-wing",
+      "pod-winglets"
+    ],
+    "notes": "PS04B inscrito hasta Baréin en 2005. Conserva el monocasco del PS04B de 2004 pero acorta los pilones para subir el alerón delantero. La rampa del difusor y la placa posterior se adaptan al nuevo reglamento. Lateral blanco con filete rojo inferior, cubierta negra y cartela de OzJet en lugar del verde de SUPERFUND. Se utilizan las tomas de Sepang y Sakhir y el PS04B base para confirmar la planta, ya que el PS05 se estrenó después.",
+    "wheelbaseM": 3.097,
+    "sources": [
+      {
+        "url": "https://www.formule1.nl/nieuws/flashback-de-eerste-race-van-christijan-albers-welkom-in-de-slangenkuil-die-f1-heet/",
+        "views": [
+          "front3q"
+        ],
+        "note": "Albers, Melbourne."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christijan-albers-minardi-cosworth-ps04b-minardi-foto-jornal%C3%ADstica/2184515928",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "PS04B de demostración de Albers en Róterdam, útil para la distribución de OzJet."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/patrick-friesacher-minardi-ps04b-cosworth-spins-off-foto-jornal%C3%ADstica/2232177841",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Friesacher en Sepang."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/dutchman-christijan-albers-of-minardi-leads-foto-jornal%C3%ADstica/52458665",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/dutchman-christijan-albers-of-minardi-during-the-foto-jornal%C3%ADstica/52449771",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/gulf-air-bahrain-grand-prix-friday-practice-bahrain-foto-jornal%C3%ADstica/2229514271",
+        "views": [
+          "side"
+        ],
+        "note": "Albers en los entrenamientos de Baréin."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/malaysian-grand-prix-friday-practice-sepang-kuala-foto-jornal%C3%ADstica/2229512452",
+        "views": [
+          "top"
+        ],
+        "note": "Plano oblicuo elevado, Sepang."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/patrick-friesacher-of-austria-drives-the-minardi-foto-jornal%C3%ADstica/1039612306",
+        "views": [
+          "front3q"
+        ],
+        "note": "Friesacher en Baréin."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/patrick-friesacher-of-austria-and-the-minardi-team-foto-jornal%C3%ADstica/52278196",
+        "views": [
+          "front3q"
+        ],
+        "note": "Albert Park, Friesacher. Perfil de la transición de blanco a negro en la carrocería del PS04B."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Minardi_PS04B",
+        "views": [],
+        "note": "Referencia de batalla del PS04B como aproximación."
+      },
+      {
+        "url": "https://www.autosport.com/general/news/technical-review-australia-2005-5076245/5076245/",
+        "views": [],
+        "note": "Cambios de alerón y difusor."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=2#2004_10_099",
+        "views": [
+          "top"
+        ],
+        "note": "Planta de la base PS04B previa a la adaptación de 2005.",
+        "samples": [
+          {
+            "id": "919c06a2cd3a0f61a478",
+            "views": [
+              "top"
+            ]
+          }
+        ]
+      }
+    ],
+    "missingViews": [
+      "rear"
+    ],
+    "search": "2005 Minardi PS04B F1 rear Grand Prix car photos"
+  },
+  "2005-red-bull-rb1": {
+    "colors": [
+      "#1D2841",
+      "#BDC2C4",
+      "#F5C037",
+      "#101424"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "accent",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "silver",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "accent",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "Red Bull",
+      "cover": "Red Bull",
+      "nose": "Red Bull",
+      "rear": "Red Bull",
+      "front": "Red Bull",
+      "endplate": "HANGAR-7",
+      "cockpit": "HANGAR-7"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "mid-wing",
+      "pod-winglets",
+      "chimney"
+    ],
+    "notes": "RB1 azul noche metálico. El morro lleva un círculo amarillo curvo con el toro hacia delante y perfil rojo y plata a ambos lados hasta el puesto de conducción. Gran toro rojo en la tapa del motor que sale del disco amarillo en el arco. El deflector plateado con HANGAR-7 no invade el rótulo principal rojo con contorno blanco. Las chimeneas están unidas a las aletas y sostenidas mediante tirantes. La estimación de la batalla se basa en el perfil lateral, unos 446 px entre ejes y 95 px de diámetro de rueda.",
+    "wheelbaseEstimateM": 3.08,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_19&page=3#2005_19_121",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Christian Klien. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_19&page=3#2005_19_124",
+        "views": [
+          "side"
+        ],
+        "note": "Monza, Christian Klien. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_19&page=3#2005_19_128",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "note": "Monza, Christian Klien. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_19&page=3#2005_19_130",
+        "views": [
+          "front"
+        ],
+        "note": "Monza, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_19&page=3#2005_19_139",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Monza, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_22&page=3#2005_22_108",
+        "views": [
+          "top"
+        ],
+        "note": "Spa-Francorchamps, Christian Klien. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_22&page=3#2005_22_113",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_22&page=3#2005_22_118",
+        "views": [
+          "rear"
+        ],
+        "note": "Spa-Francorchamps, Vitantonio Liuzzi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_22&page=3#2005_22_119",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_22&page=3#2005_22_127",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2005_22&page=3#2005_22_130",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.atlasf1.com/2005/feb09/redbull-scarborough.html",
+        "views": [],
+        "note": "Deflectores y disposición de la refrigeración."
+      }
+    ]
+  },
+  "2005-toyota-tf105b": {
+    "colors": [
+      "#F9F9F6",
+      "#D82326",
+      "#1551A3",
+      "#17171C"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "second",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "base",
+      "frontEnd": "second",
+      "rearEnd": "second",
+      "mirror": "second",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "Panasonic",
+      "cover": "DENSO",
+      "nose": "TOYOTA",
+      "rear": "Panasonic",
+      "front": "KDDI",
+      "endplate": "EMC",
+      "cockpit": "KÄRCHER"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "zero-keel",
+      "chimney",
+      "pod-winglets"
+    ],
+    "notes": "Evolución TF105B de Japón y China. Suspensión delantera sin quilla, plano central del alerón frontal muy curvado con palas blancas KDDI TOYOTA y franja inferior roja, pontones de entrada recortada con un amplio canal rojo inferior, aletas altas y salida de escape carenada. Laterales inferiores en rojo más intenso. La toma superior documenta la proa, el resto de la planta se infiere de las fotografías en carrera.",
+    "wheelbaseM": 3.09,
+    "sources": [
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/chinese-grand-prix-saturday-qualifying-shanghai-foto-jornal%C3%ADstica/2229552598",
+        "views": [
+          "side",
+          "cockpit"
+        ],
+        "note": "Trulli, Shanghái."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/japanese-grand-prix-%C3%B0-sunday-race-suzuka-japan-9th-foto-jornal%C3%ADstica/2229551417",
+        "views": [
+          "front"
+        ],
+        "note": "Salida de curva del TF105B en Japón."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/olivier-panis-toyota-tf105b-formula-one-testing-foto-jornal%C3%ADstica/2168182634",
+        "views": [
+          "front3q"
+        ],
+        "note": "Ensayo de Silverstone."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/olivier-panis-toyota-tf105b-formula-one-testing-foto-jornal%C3%ADstica/2168182445",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Trasera del TF105B de pruebas."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/the-front-wing-of-the-toyota-tf105b-formula-one-foto-jornal%C3%ADstica/2168182155",
+        "views": [
+          "top",
+          "detail"
+        ],
+        "note": "Parte anterior en vista superior, Silverstone."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/chinese-grand-prix-friday-practice-shanghai-china-foto-jornal%C3%ADstica/2229548455",
+        "views": [
+          "side"
+        ],
+        "note": "Perfil de Zonta en China."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/japanese-grand-prix-friday-practice-suzuka-japan-7th-foto-jornal%C3%ADstica/2229547878",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Ralf Schumacher en Suzuka."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Trulli_2005_China_01_PHC.jpg/Search:Team:Toyota%20Year:2005/p63x20",
+        "views": [
+          "front3q"
+        ],
+        "samples": [
+          {
+            "id": "6e6f2f3e4c7e981eb69e",
+            "views": [
+              "front3q"
+            ]
+          }
+        ],
+        "note": "Shanghái, Trulli. Tren delantero de la evolución de final de año. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/japanese-grand-prix-%C3%B0-sunday-race-suzuka-japan-9th-foto-jornal%C3%ADstica/2229552448",
+        "views": [
+          "front"
+        ],
+        "note": "Suzuka, Ralf Schumacher. Tren delantero en curva."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/chinese-grand-prix-friday-practice-shanghai-china-foto-jornal%C3%ADstica/2229548435",
+        "views": [
+          "side"
+        ],
+        "note": "Shanghái, Ralf Schumacher. Perfil en pista."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jarno-trulli-toyota-tf105-retired-from-the-race-foto-jornal%C3%ADstica/2176512086",
+        "views": [
+          "detail"
+        ],
+        "note": "Suzuka, domingo. Aro de rueda y triángulo izquierdo de la suspensión vistos por detrás, zona central oculta."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Toyota_TF105",
+        "views": [],
+        "note": "Referencia de batalla del TF105 como aproximación."
+      },
+      {
+        "url": "https://toyotagazooracing.com/archive/ms/public/jp/gp2005/18_japan/release/2_report.html",
+        "views": [],
+        "note": "Identificación en el GP de Japón."
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2006-monaco-gp-technical-review-5076978/5076978/",
+        "views": [],
+        "note": "Suspensión sin quilla ensayada en competición en 2005."
+      }
+    ],
+    "missingViews": [
+      "rear"
+    ],
+    "search": "2005 Toyota TF105B F1 rear Grand Prix car photos"
+  }
+}

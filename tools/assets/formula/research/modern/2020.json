@@ -1,0 +1,1406 @@
+{
+  "2020-alfa-romeo-c39": {
+    "colors": [
+      "#F5F6F7",
+      "#A40D25",
+      "#D62033",
+      "#11151C"
+    ],
+    "pattern": "pinstripe",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "second",
+      "frontWing": "carbon",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "dark",
+      "halo": "second",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "ORLEN",
+      "cover": "Alfa Romeo",
+      "nose": "ORLEN",
+      "rear": "Alfa Romeo",
+      "front": "",
+      "endplate": "ADLER",
+      "cockpit": "RICHARD MILLE"
+    },
+    "shape": {
+      "nose": "wide",
+      "intake": "split",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "nostril-nose",
+      "central-inlet-nose",
+      "outwash-wing",
+      "high-side-inlets",
+      "high-wishbone"
+    ],
+    "notes": "C39 de Giovinazzi con la toma triangular central enmarcada en rojo y dos conductos laterales, en lugar de la división vertical del C38. Trío de entradas en el morro con el paso central inferior en forma de escudo. Planos del ala delantera muy rebajados delante de las ruedas y trapecios elevados. Labio superior del pontón blanco, separado del deflector. Perfil rojo intenso desde la punta hasta el halo, carrocería blanca con ORLEN rojo y parte alta de la tapa en granate metalizado. Cruz y serpiente rebasan el hombro lateral. STELVIO y GIULIA en lados distintos de la cubierta. Interior de las placas delanteras rojo con HUSKI, exterior blanco con ORLEN.",
+    "number": "99",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_104",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_104_2020-02-26_w0900.webp",
+        "sha256": "de3d936a7b945e9ef7f54932a4adc25c74083fc5073211a441412e85f29b4595",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_140",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_140_2020-02-26_w0900.webp",
+        "sha256": "e3d8b3e45a67e7398915e06e9427141339122b2ad7d502aec8287b1d2bf6d8ec",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.sportphotogallery.com/motor-racing/antonio-giovinazzi-italy-alfa-romeo-eifel-grand-prix-germany-2020-35933/",
+        "image": "https://www.sportphotogallery.com/content/images/cmsfiles/product/35933/36685-list.jpg",
+        "sha256": "929a3d4f166f0b1027820f3ab352724874e208f89ec8b41e14a547e6a1888c6f",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=1#2020_13_005",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_005_2020-02-28_w0900.webp",
+        "sha256": "ad9a2c9cee33738d420802a3b12d9da576875db7a2e35cb51169775008f95ff2",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=4#2020_13_193",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_193_2020-02-26_w0900.webp",
+        "sha256": "84c00d64b51118ce77adda69d1fab520922e2f4e7bcf2ebf795a52f1f7bf1430",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.f1technical.net/gallery/2020/bcn-feb21/015",
+        "image": "https://f1tcdn.net/gallery/var/resizes/2020/bcn-feb21/015.jpg",
+        "sha256": "27a3078e91e1447bc8ac976037fc0332c50d59bc1f8a65c66c890df75dc7ccc9",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.autoweek.com/racing/formula-1/a37051136/alfa-romeo-ceo-ev-directives-formula-1/",
+        "image": "https://hips.hearstapps.com/hmg-prod/images/kimi-raikkonen-of-finland-driving-the-alfa-romeo-racing-c39-news-photo-1626470742.jpg?crop=0.8979xw%3A1xh%3Bcenter%2Ctop&resize=1200%3A%2A",
+        "sha256": "b5e6c2397252b9c55616d6a914fa8fcf307f5fc2fe7f81cc6ada98e01cbd19bb",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_103",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_103_2020-02-26_w0900.webp",
+        "sha256": "4477a42c6639942a5ec3db300370b1e11cc2d1bdada00884981023feaf9c4e2e",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_141",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_141_2020-02-26_w0900.webp",
+        "sha256": "109fff39a984c7a8207a6a46d85e84b9b7f34f573ac2ee805ac514137f076db1",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/raikkonen-confident-of-breaking-points-duck-at-silverstone-double-header.2NKD8l0NZaws90k8avI3QF",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/sutton/2020/Hungary/Sunday/1257063956.webp",
+        "sha256": "9120e072bcd37c3d0a9273fbd1aeb3108a28d4d6bf1f4d27221f095376957a60",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=5#2020_13_240",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_240_2020-02-26_w0900.webp",
+        "sha256": "332afa12923f46af15b49a8df6f3afc98d43433c972cade9846baf546a6dc49a",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://soymotor.com/f1/articulos/tecnica-analisis-del-alfa-romeo-c39",
+        "views": [],
+        "note": "La admisión y los dos pasos auxiliares del motor de 2020."
+      },
+      {
+        "url": "https://www.motor.es/formula-1/analisis-tecnico-alfa-romeo-c39-video-202064889.html",
+        "views": [],
+        "note": "Revisión de la geometría frontal y de la suspensión."
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/what-sneak-preview-tells-us-about-alfas-pragmatic-refinement-5113400/5113400/",
+        "views": [],
+        "note": "Enlace entre los triángulos altos de suspensión y el paso del aire bajo el monocasco."
+      }
+    ],
+    "wheelbaseEstimateM": 3.6
+  },
+  "2020-alphatauri-at01": {
+    "colors": [
+      "#F7F9FA",
+      "#121D30",
+      "#DE1325",
+      "#0A0E1A"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "second",
+      "frontEnd": "second",
+      "rearEnd": "second",
+      "mirror": "base",
+      "halo": "second",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "HONDA HYBRID",
+      "cover": "ALPHATAURI",
+      "nose": "moose",
+      "rear": "ALPHATAURI",
+      "front": "ALPHA TAURI",
+      "endplate": "ALPHATAURI",
+      "cockpit": "FITS BODY AND MIND"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "split",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "s-duct",
+      "high-side-inlets",
+      "pushrod-front",
+      "pullrod-rear"
+    ],
+    "notes": "AT01 de Gasly. Mantiene el pulgar compacto y el voluminoso arco de entrada de la base STR14, ahora dividido con un travesaño. Ranura del conducto en S justo antes de la placa azul oscuro del dorsal y plano inferior de mayor superficie. Entradas altas rectangulares y un plano vertical elevado en la fijación del espejo. Blanco mate en morro, flaps delanteros y flancos. El capó, el halo y las placas en azul noche. El gran símbolo blanco de AlphaTauri se prolonga prácticamente hasta el suelo con la silueta del toro en negativo. Eslogan fino en el lateral del cockpit y HONDA HYBRID en rojo sobre la base blanca.",
+    "number": "10",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_107",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_107_2020-02-27_w0900.webp",
+        "sha256": "981befee133503d9286f57f655f428b1ec190a08b363023e72a5bcb2b1e691ed",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_142",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_142_2020-02-28_w0900.webp",
+        "sha256": "ec1b95802fbbd6f59b2e69f0c51eab4270e721166f2dffb929448917f2587b5c",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=5#2020_13_219",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_219_2020-02-27_w0900.webp",
+        "sha256": "7db0d663291e7380f23cd4d88026e601b117cd1b73d4f7c6d4b159a0f7ca5815",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=1#2020_13_009",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_009_2020-02-28_w0900.webp",
+        "sha256": "b2ecb369db49daffedf056e617dc90ae27e3f6fcdf6b506a428fdadd220ba062",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_05&page=1#2020_05_004",
+        "image": "https://www.cr-images.de/images/2020/2020_05/2020_05_004_2020-02-21_w0900.webp",
+        "sha256": "89c6efc447f8d45e3781e14d10ddefce649baeae193e51a24dd6f54fdbb62dd8",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/alphatauri-reveal-striking-2020-livery-after-toro-rosso-rebrand.3zbnWCzu4AyTSLrBYOoReL",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2020/Car-launches/AlphaTauri/EQwnvmXXYAcmw_X.webp",
+        "sha256": "c92698922bfebdaeabb976cd89fee6ce1a8f9e767321adc5a455358bdfc11e08",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/it-felt-surreal-to-outqualify-ferraris-says-gasly-as-kvyat-blames-wind-for.4YIlsUrDJXd70KGFazFCCM",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2020/70thAnniversary/Saturday/1264671239.webp",
+        "sha256": "9fef74d89bb0fee825c880ddff7e6e7c5b1097efb5f5298e5dc177e1f024077b",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=7#2020_13_313",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_313_2020-02-27_w0900.webp",
+        "sha256": "436ce9d079829d46aafbecac1e1d6327c81d92bb4b59a9bef71c7d24fc9e03f3",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_144",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_144_2020-02-28_w0900.webp",
+        "sha256": "0d47026f5678388e436422bae2327147ea9489ea4b6e9d42ae164f1df7878fd6",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_05&page=1#2020_05_003",
+        "image": "https://www.cr-images.de/images/2020/2020_05/2020_05_003_2020-02-21_w0900.webp",
+        "sha256": "872565b3ba480023800e65adcd78a8c1ab090e47684f8fa85c55dfbd6a779a6d",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.racecar-engineering.com/cars/alpha-tauri-at01/",
+        "views": [],
+        "note": "Entrada y salida de los conductos del morro y forma del plano inferior."
+      },
+      {
+        "url": "https://global.honda/en/F1/machine/2020_AlphaTauriAT01/",
+        "views": [],
+        "note": "Honda confirma las piezas de la suspensión y transmisión y la evolución del STR14."
+      }
+    ],
+    "wheelbaseEstimateM": 3.65
+  },
+  "2020-ferrari-sf1000": {
+    "colors": [
+      "#E11719",
+      "#141418",
+      "#FFD020",
+      "#08090B"
+    ],
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "halo": "carbon",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "Shell",
+      "cover": "",
+      "nose": "Shell",
+      "rear": "",
+      "front": "V-Power",
+      "endplate": "V-Power",
+      "cockpit": "HUBLOT"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "triangle",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "s-duct",
+      "high-side-inlets",
+      "outwash-wing",
+      "side-ears",
+      "low-t-wing",
+      "pushrod-front",
+      "pullrod-rear",
+      "italian-tip"
+    ],
+    "notes": "SF1000 de Vettel en Austria. Nariz ancha con pulgar rojo, pequeña bandera italiana vertical y perfiles de unión a los pilares. Entrada triangular rematada con dos cuernos estrechos, alerón bajo en T y cola muy estrecha. Halo negro, llantas grises y carrocería roja mate hasta las placas. Bajo el escudo lateral y la cifra blanca de la cresta se ve un filete tricolor. Shell, UPS y Ray-Ban sobre la zona abombada del pontón. V-Power y MAHLE en la placa roja, franja superior del ala trasera roja por delante. En los test se ven gráficos negros de Mission Winnow, ausentes en Austria. Mugello usó una decoración especial en granate.",
+    "number": "5",
+    "sources": [
+      {
+        "url": "https://www.ferrari.com/formula1/en-IN/articles/f1-austrian-gp-2020-practice-2?amp=true",
+        "image": "https://cdn.ferrari.com/cms/network/media/img/resize/5eff47d1b32c866e80cf0d83-ferrari-austrian-gp-free-practice-2-vettel-home-f1-desk",
+        "sha256": "d0624d981d27f2396fec24fb300f8bb0b094b27cee89d24d38b6489716a9b45b",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://ge.globo.com/motor/formula-1/noticia/apos-polemica-em-2019-ferrari-perdeu-0s7-por-volta-na-austria-so-por-causa-do-motor.ghtml",
+        "image": "https://s2-ge.glbimg.com/FMqwmGzF7NuHcnjkvEfkztlnNBM%3D/0x0%3A2048x1366/984x0/smart/filters%3Astrip_icc%28%29/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2020/X/V/B6P20eQL6DM20aJV2B0Q/leclerc-austria-2020.jpg",
+        "sha256": "b74a8535926282ab97b136e0a3c647d25d35b3e66a4e5956f9e6780938e46b2b",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/vettel-explains-ferrari-farewell-song-in-abu-dhabi-gp-4976264/4976264/",
+        "image": "https://cdn-1.motorsport.com/static/img/archive/autosport/news/154231_1000695/s8/1000695.jpg",
+        "sha256": "23169c66d493d5b21c16b7c2e48977dc855a43d33440831ad9a5af8e14581746",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=1#2020_13_012",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_012_2020-02-28_w0900.webp",
+        "sha256": "61654c1dd5571a7a564f60bcefc678e246d69088a3e2a45fe66e77f09d8b6de1",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://lat.motorsport.com/f1/news/ferrari-sf1000-simulaciones-motor-2020/4807428/",
+        "image": "https://cdn-1.motorsport.com/images/amp/2Qzk75OY/s1000/charles-leclerc-ferrari-sf1000.jpg",
+        "sha256": "27302b5401875911c003d35e44714ca5af9e333a8c08397902a1c5dee24a0228",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/fia-responds-to-teams-over-ferrari-settlement-objection.5rN5cVVCnx3neak9hrc1oy",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2020/Testing/BarcelonaTestTwo/DayTwo/1209049280.webp",
+        "sha256": "2184edf55e916e0b32ac73f56d9c97f77f962f85dd87220bea5edccb18b00b62",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/ferrari-performance-even-worse-than-expected-admits-leclerc-after-difficult.6wbbwxLLZHmd0lOgHWk5y8",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/sutton/2020/Austria/Friday/1254087352.webp",
+        "sha256": "5fcaef4fa6bc5c6e203450fa6c9b759cd953175396f9fda8856158bcd4687f74",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=1#2020_13_011",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_011_2020-02-28_w0900.webp",
+        "sha256": "11eab8b57ad214fe811706ab2db74b5a9f01b6e2e76abe98bc33c9805cd6fdc5",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/ferrari-is-like-a-different-car-on-high-fuel-after-new-upgrades-says-vettel.6XkXtzZbL6XvBQh82lXjSU",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/manual/Misc/2020/2020races/Styrian/GettyImages-1255424524.webp",
+        "sha256": "39b2edfa423805785bdf4e8b93deaf57266bde26d4b75b59863cd2cb28f0b95b",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=5#2020_13_222",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_222_2020-02-27_w0900.webp",
+        "sha256": "d4fb1c6683c75f9a72077529bad2dc5e17d0ad42c124affa9647ec1ef3b01277",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.salracing.com/story/2020/9/in-pictures-tuscany-2020",
+        "image": "https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1600107473325-ZVML0O9943BACX8ZRE6L/1%2B2020%2BTuscan%2BGP%2BThursday%2B1.jpg",
+        "sha256": "f4e49a2d2cc65e6da066064ca4f8b16a6cb66562c99b8f9b66b05e7da2632747",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_110",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_110_2020-02-27_w0900.webp",
+        "sha256": "0686d82daf2587e4514b3c3cfe3ab8a364f086909ce52a1a61df7daa10cc5ffd",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://sport.sky.it/formula-1/2020/02/11/ferrari-2020-f1-analisi-tecnica",
+        "views": [],
+        "note": "Dos apéndices laterales de la toma, conducto en S y perfiles de unión del morro."
+      },
+      {
+        "url": "https://www.racecar-engineering.com/cars/ferrari-sf1000/",
+        "views": [],
+        "note": "Carrocería estrecha, plano bajo en T y deflector vertical separado de la entrada de radiador."
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/1074/ferrari-sf1000",
+        "views": [],
+        "note": "Configuración de la suspensión."
+      }
+    ],
+    "wheelbaseEstimateM": 3.65
+  },
+  "2020-haas-vf-20": {
+    "colors": [
+      "#E9EBEC",
+      "#17191D",
+      "#E21D2D",
+      "#090B0E"
+    ],
+    "pattern": "chevron",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "second",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "dark",
+      "rearWing": "accent",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "accent",
+      "halo": "carbon",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "HAAS",
+      "cover": "HAAS AUTOMATION INC.",
+      "nose": "Pirelli",
+      "rear": "JACK & JONES",
+      "front": "",
+      "endplate": "PEAK",
+      "cockpit": "RICHARD MILLE"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "triangle",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "s-duct",
+      "high-side-inlets",
+      "low-t-wing",
+      "pushrod-front",
+      "pullrod-rear"
+    ],
+    "notes": "VF-20 de Magnussen. Regreso al blanco con cartela central sobre negro rematada por una V roja frente al piloto. Punta corta de carbono, ala delantera con el panel superior rojo sobre blanco en la primera presentación y negro visto en la segunda semana de test. Halo de carbono, espejos con frontal rojo, arco de entrada triangular partido horizontalmente y plano doble bajo en T. Cresta negra con el 20 blanco. HAAS en rojo inclinado cruza la transición inferior del pontón. Letras blancas sobre rojo delante del ala posterior, JACK & JONES sobre negro detrás y PEAK en las placas.",
+    "number": "20",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_112",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_112_2020-02-27_w0900.webp",
+        "sha256": "06b605792111339d3614f4f779bb451f0b6495b5b03c2bdd0986a0695626b177",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_150",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_150_2020-02-28_w0900.webp",
+        "sha256": "c84235923f6d4520dffd937f45e51be18637d77585cce325d89546e915b46a92",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_05&page=2#2020_05_074",
+        "image": "https://www.cr-images.de/images/2020/2020_05/2020_05_074_2020-02-19_w0900.webp",
+        "sha256": "0b0f75eff40869e30827fe727c8303c3f16744b0567e9a0c84d2bda0e211f087",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=1#2020_13_023",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_023_2020-02-28_w0900.webp",
+        "sha256": "4ec96cd0c6bd0f6896fe948b36b9a7764c00aaa1c6a64328f8e8727d07bdac62",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/haas-rear-suspension-overheating/4898274/",
+        "image": "https://cdn-4.motorsport.com/images/amp/0oO1Xrl0/s1000/kevin-magnussen-haas-vf-20-1.jpg",
+        "sha256": "33852bf286cccc97eca6d67b35b9bbe11ee8faa726534b4806cdf6d16aafac32",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://espanol.motorsport.com/f1/news/haas-revela-imagenes-monoplaza-2020/4681218/",
+        "image": "https://cdn-1.motorsport.com/images/mgl/24vR8l46/s8/haas-f1-team-vf-20-1.jpg",
+        "sha256": "e57c93d930bbb694fd7bfbc27a32c416cd4602fabc0daac7effe07d244b6055d",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/haas-hints-at-solution-to-2019-problems/",
+        "image": "https://storage.googleapis.com/the-race-com.appspot.com/1/2020/02/Mag-tyres-2.jpg",
+        "sha256": "1d4eefc9a9ee650e8b641a1bbcf304ad551215ecc676d12cc422d97679ebae27",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=2#2020_13_075",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_075_2020-02-26_w0900.webp",
+        "sha256": "12debc5b8bfb1b7d85a75f9f9d3e6f5efaf5cbf65d5be820b6e14e3207ea0545",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=5#2020_13_248",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_248_2020-02-28_w0900.webp",
+        "sha256": "e9fdc0099f73fac527ccd03eab9291ad4def3527abea43e9896d6f17bc3700a1",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/how-haas-and-magnussen-raced-to-perfection/",
+        "image": "https://storage.googleapis.com/the-race-com.appspot.com/1/2020/07/XPB_1043168_HiRes-1024x683.jpg",
+        "sha256": "20c02ed9d6935e50357615e9ccd1d05fdc8ec8510a946152011c6cdf88abac19",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://soymotor.com/f1/articulos/tecnica-analisis-del-haas-vf-20",
+        "views": [],
+        "note": "Conducto en S, admisión superior, elementos en T y distribución de la suspensión."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/haas-first-to-reveal-2020-f1-car-with-return-to-familiar-livery.DAWhMU78RpQP9tj0kZWAv",
+        "views": [],
+        "note": "Cambio en la decoración respecto a 2019."
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/1075/haas-vf-20",
+        "views": [],
+        "note": "Conjunto de empujadores delanteros y tirantes traseros."
+      }
+    ],
+    "wheelbaseEstimateM": 3.65
+  },
+  "2020-mclaren-mcl35": {
+    "colors": [
+      "#FF9015",
+      "#1166BD",
+      "#F9F9F9",
+      "#0B0F16"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "second",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "halo": "base",
+      "rim": "dark",
+      "sill": "dark",
+      "spanFlaps": true,
+      "uvCowlSill": 0.282
+    },
+    "labels": {
+      "side": "A BETTER TOMORROW",
+      "cover": "DELL Technologies",
+      "nose": "DELL",
+      "rear": "HUSKI CHOCOLATE",
+      "front": "VELO",
+      "endplate": "Estrella Galicia",
+      "cockpit": "RICHARD MILLE"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "split",
+      "pod": "slim",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "outwash-wing",
+      "high-side-inlets",
+      "pushrod-front",
+      "pullrod-rear",
+      "rainbow-halo"
+    ],
+    "notes": "MCL35 de Norris con los motivos arcoíris de la reanudación. Morro de sección reducida, dos resaltes longitudinales por delante del habitáculo y carenado negro bajo la punta que hace más pequeñas las aberturas laterales. Pontones muy estrechos y altos, admisión ovalada, naranja mate hasta el halo y paños de azul eléctrico a negro bajo la aleta y en los pontones. Línea de arcoíris en el borde interior del halo y franjas horizontales de colores en el final de la zona azul. DARKTRACE delante, HUSKI detrás. Las inscripciones de los flancos y ala delantera variaron por Gran Premio. Se usa el MCL35 de la parte superior de la comparativa con el MCL34.",
+    "number": "4",
+    "sources": [
+      {
+        "url": "https://www.formula1.com/en/latest/article/mclaren-reveal-updated-weraceasone-livery-ahead-of-2020-season-opener.33CE8JyTDkHdCIwIAugjW",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2020/Misc/MCL35_Rainbow_BB_3840X2160_1.webp",
+        "sha256": "ed654c378151b6c8f736addde6a5f0ceecf4de76109b5a1c4002c561bd194913",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=4#2020_13_186",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_186_2020-02-27_w0900.webp",
+        "sha256": "7bae054b7f464b5e592afe7bd50c95d85b8e19a8e0ffdf9ab66a563232fbca59",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/i-was-in-a-pretty-bad-way-norris-explains-pain-problems-in-austria-but-says.37MuQuZq6cRKEHWLbUYVxt",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/sutton/2020/Hungary/Sunday/1257063817.webp",
+        "sha256": "d783a5a56c8c8097dc710c847ab951da9bfaf2728208cffb2315813466a33ae3",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=1#2020_13_027",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_027_2020-02-28_w0900.webp",
+        "sha256": "1082a0538a13d72d391877e849f27fd92ad8bdd3baeeb1b95e283198ad26fd28",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/mclaren-reveal-updated-weraceasone-livery-ahead-of-2020-season-opener.33CE8JyTDkHdCIwIAugjW",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2020/Misc/MCL35-weraceasonelivery/MCL35_Rainbow_BB_3000X3000_2SQ.webp",
+        "sha256": "5d0cc1b5a3e9f0178bce0e08eff3c1aef1a1208f83129e0a00a1b02455749d54",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.mclaren.com/racing/formula-1/2020/car-launch/spot-the-difference-mcl34-mcl35/",
+        "image": "https://images.ctfassets.net/gy95mqeyjg28/RVfG4qIxLsVGeK980L83m/d9de6ea3125d8d955949818bb1ea4cc2/mcl45_mcl35_topdown_new.jpg",
+        "sha256": "486512cc48d58b527b23e6be990fe86fb840347e4290604e278a02e3646b98bd",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.mclaren.com/racing/team/mclaren-racing-supports-formula-1s-weraceasone-campaign/",
+        "image": "https://images.ctfassets.net/gy95mqeyjg28/6WRTgIjCskrFLHmuasqOg6/fec5c60d0755e25ec081386d7d564197/MCL35_Rainbow_Social_1920X1080_V224.jpg?fit=fill&fm=webp&q=75&w=3840",
+        "sha256": "ea7c37ff72eef750ae65c9663b6f7b38d49f2b523dc1a3d4c4d5cf80502b6573",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=1#2020_13_025",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_025_2020-02-28_w0900.webp",
+        "sha256": "774bec2ae981cd1f37f283c82b456c32630ea4205489bcec1d1c71c5d72b1a62",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/the-car-changes-that-have-helped-mclaren-shine-in-2020/4871583/",
+        "image": "https://cdn-3.motorsport.com/images/amp/68yOVgX0/s6/lando-norris-mclaren-mcl35-1.jpg",
+        "sha256": "bba4035cd5798c2c2e1d1979d09b32f4c6a11ddaeba31d8e68d541480985df4e",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=4#2020_13_157",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_157_2020-02-28_w0900.webp",
+        "sha256": "4904b1fef4e06d7b410c5ad3dba0f1391213e26237c664eb2e226e93e0aac710",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_118",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_118_2020-02-27_w0900.webp",
+        "sha256": "6575b5beec48c31a9edfd8af482f0844d5c01abadf6bf826e267834e1428216c",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.racecar-engineering.com/cars/mclaren-mcl35/",
+        "views": [],
+        "note": "Áreas modificadas respecto al MCL34, estrechamiento del frontal y sección trasera."
+      },
+      {
+        "url": "https://www.mclaren.com/racing/team/mcl35-new-livery-2020-restart/",
+        "views": [],
+        "note": "Presentación de la decoración para el reinicio en Austria."
+      },
+      {
+        "url": "https://www.f1-fansite.com/f1-cars/mclaren-mcl35/",
+        "views": [],
+        "note": "Suspensión por empujador delantero y tirante trasero."
+      }
+    ],
+    "wheelbaseEstimateM": 3.7
+  },
+  "2020-racing-point-rp20": {
+    "colors": [
+      "#F6A2C7",
+      "#0862B3",
+      "#DC367E",
+      "#10131A"
+    ],
+    "pattern": "diagonal",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "white",
+      "frontEnd": "white",
+      "rearEnd": "silver",
+      "mirror": "black",
+      "halo": "white",
+      "rim": "dark",
+      "sill": "dark",
+      "spanFlaps": true
+    },
+    "labels": {
+      "side": "BWT",
+      "cover": "BWT",
+      "nose": "BWT",
+      "rear": "BWT",
+      "front": "BWT",
+      "endplate": "JCB",
+      "cockpit": "Claro"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "split",
+      "pod": "ramp",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "s-duct",
+      "high-wishbone",
+      "full-wing",
+      "pushrod-front",
+      "pullrod-rear"
+    ],
+    "notes": "RP20 de Stroll en Barcelona. Morro de sección redondeada y estrecha que ensancha en punta, con dos pilares casi verticales, salida central superior y círculo oscuro en el extremo. Labio del ala delantera de mucha profundidad. Carrocería lateral estrechándose hacia abajo y hacia atrás. La geometría cambiaría en Mugello. Halo blanco con borde rosa y parte superior negra, espejos oscuros y toma rosa dividida. El azul de la cubierta del RP19 desaparece, dejando una franja blanca diagonal con BWT azul que cruza desde el suelo al centro del capó. Flaps blancos, placas traseras metalizadas y JCB amarillo.",
+    "number": "18",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_127",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_127_2020-02-26_w0900.webp",
+        "sha256": "93483018053fb16bd94fa629337e6e2c1ecdc32cc106d46ebe9ec574377b7345",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=6#2020_13_256",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_256_2020-02-26_w0900.webp",
+        "sha256": "cc218af5e0f07e18f45433cfedc63101c22277399ec5728e9b101af9cdb54b09",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/odds-and-betting-lines-for-the-sakhir-gp-with-hamilton-absent-whos-favourite.51Pm87TlzV3xbnmYjmjU9o",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2020/Bahrain/Sunday/1288439707.webp",
+        "sha256": "957300d3693d32141ff16f5dc3d7c1a7a2ad50dffb69d84c2f98e41cbf23e8e4",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=1#2020_13_042",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_042_2020-02-28_w0900.webp",
+        "sha256": "5feab347c77f4de6576046a12fadc96d06a5f91b7473869f2d308587682ba3a4",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=5#2020_13_204",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_204_2020-02-26_w0900.webp",
+        "sha256": "2c11b9573539dfff0bbfa15c8bd83c4dcbebe1e59e9f63e0a7a585a0d8132316",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/technical-analysis-piola-racing-point-mercedes/4847402/",
+        "image": "https://cdn-9.motorsport.com/images/amp/2QzWoO3Y/s6/lance-stroll-racing-point-rp20.jpg",
+        "sha256": "e2aa11d9a287e0e18ace044d39ee357aa588ccc7186fd57332eee46bf40b032b",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/racing-point-to-appeal-verdict-in-brake-duct-case.3cWVqF5qGvalnj2qeD1UEY",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2020/70thAnniversary/Saturday/_R651785_2020080825237248.webp",
+        "sha256": "0aedf9149ef31a2eb6ea5c339f5e5af8e0fc3c751ee37341f02d905f869de133",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=1#2020_13_041",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_041_2020-02-28_w0900.webp",
+        "sha256": "89022f5905040ce085d01a65a74b23e80c4f82d37d762ee2a8840dee6ee0a754",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=1#2020_13_040",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_040_2020-02-28_w0900.webp",
+        "sha256": "2c6c30530ea92c4ee9840965d845e6550f52018b60d079e5c14569578eb13527",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=7#2020_13_320",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_320_2020-02-27_w0900.webp",
+        "sha256": "88defc966b0872139aae200bf5d21125f254ce869cfe5d23db61f6f86094cb9e",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=7#2020_13_305",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_305_2020-02-26_w0900.webp",
+        "sha256": "0785ef53b610c4a7c6cc541f638106c960d9e6dd706ac8bf534c48ff9819b27c",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.racecar-engineering.com/cars/racing-point-rp20/",
+        "views": [],
+        "note": "Cúpula del morro, dos conductos y soportes del ala más pequeños que en el RP19."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/the-mugello-updates-that-show-racing-points-rp20-is-moving-away-from-its.11VDrrwxkSDiUv1uuk0myZ",
+        "views": [],
+        "note": "Comparación del costado original con el rediseño de Mugello."
+      },
+      {
+        "url": "https://www.ultimatecarpage.com/spec/7845/Racing-Point-RP20-Mercedes.html",
+        "views": [],
+        "note": "Tipos de suspensión."
+      }
+    ],
+    "wheelbaseEstimateM": 3.65
+  },
+  "2020-red-bull-rb16": {
+    "colors": [
+      "#182134",
+      "#E71B34",
+      "#FFD024",
+      "#0A0E16"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "accent",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "dark",
+      "halo": "base",
+      "rim": "silver",
+      "sill": "dark",
+      "spanFlaps": true,
+      "uvCowlSill": 0.282
+    },
+    "labels": {
+      "side": "Red Bull",
+      "cover": "HONDA HYBRID",
+      "nose": "TAG HEUER",
+      "rear": "ASTON MARTIN",
+      "front": "Red Bull",
+      "endplate": "ESSO",
+      "cockpit": "ASTON MARTIN"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "oval",
+      "pod": "slim",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "s-duct",
+      "central-inlet-nose",
+      "high-side-inlets",
+      "full-wing",
+      "pushrod-front",
+      "pullrod-rear"
+    ],
+    "notes": "RB16 de Verstappen. Morro más estrecho, punta amarilla con abertura central de mayor sección y otras dos hendiduras en la parte alta. Plano superior del ala con poco espacio libre delante de las ruedas. Bocas de pontón rectangulares altas y horizontales. Entrada oval amarilla. Azul marino mate, gran toro rojo de perfil amarillo a la altura de la tapa del motor, dorsal rojo segmentado y HONDA HYBRID en blanco. La línea roja se curva encima del logotipo del pontón. Se repite el motivo del toro en la cara del morro. Frente del alerón trasero con insignia alada, reverso tipográfico y placas rojas ESSO bajo el rectángulo azul de AT&T.",
+    "number": "33",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_131",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_131_2020-02-27_w0900.webp",
+        "sha256": "18d111648a2cdad8ff2b5f9a941b281f5069639e54c6ef91929820951f56c516",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=4#2020_13_164",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_164_2020-02-28_w0900.webp",
+        "sha256": "a4201869a38ca86ee90f6c0033b24e091940d7807af8847c44afa4e31d4a2c7b",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=5#2020_13_232",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_232_2020-02-27_w0900.webp",
+        "sha256": "5bffe6851e9bf382e6811096ef8f57435a2137ede8b541efc054811c1560a68b",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=1#2020_13_045",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_045_2020-02-28_w0900.webp",
+        "sha256": "fb9af437d45ceddc1e918003bc1e0e17561d52fd951f149e6babb3b7f6888481",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=7#2020_13_324",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_324_2020-02-27_w0900.webp",
+        "sha256": "3ba9f8b04b635a4f1867b6430fe6936eaf0b499d35434cc381973fe35d8ff980",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://global.honda/en/F1/machine/2020_RedBullRB16/",
+        "image": "https://global.honda/en/F1/machine/2020_RedBullRB16/img/1.jpg",
+        "sha256": "3fcf13cc373b7768efc466eaff2d1c5bcbe607e6cb5ffcf33590f143aa3f4f65",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/why-history-repeated-for-red-bull-in-2020/",
+        "image": "https://storage.googleapis.com/the-race-com.appspot.com/1/2020/12/XPB_1037684_HiRes-1024x683.jpg",
+        "sha256": "68f05710b625d6ad6ee7d64983e06c862bf4db2c2240a7700fd6cc89551ee143",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=1#2020_13_044",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_044_2020-02-28_w0900.webp",
+        "sha256": "893116cf1003763973315c0a717146b5b020834c7c9a4380cdb5b748f62adc2d",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=4#2020_13_166",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_166_2020-02-28_w0900.webp",
+        "sha256": "edb84a91f2236f30313767741c9ff9b74666d355083ae2547b4f8c617fedf3be",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/red-bull-escape-penalty-after-accusation-of-artificially-drying-albons-grid.28cJY0kDa68z46MSjfQa7D",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2020/Hungary/Sunday/1257064126.webp",
+        "sha256": "3ae9fcc1c2b0beec49682b430977e250d5a7f55ca585d9d7e524b78751736e1f",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/rapid-reaction-our-first-take-on-red-bulls-rb16.4Z50n2DYFGTUgZDU3RwkUz",
+        "views": [],
+        "note": "Geometría del extremo del ala delantera y entrada del morro."
+      },
+      {
+        "url": "https://www.racecar-engineering.com/cars/red-bull-racing-rb16/",
+        "views": [],
+        "note": "Hendiduras y conducto en S del morro."
+      },
+      {
+        "url": "https://www.ultimatecarpage.com/spec/7841/Red-Bull-Racing-RB16-Honda.html",
+        "views": [],
+        "note": "Configuración por empujadores delanteros y tirantes traseros."
+      }
+    ],
+    "wheelbaseEstimateM": 3.65
+  },
+  "2020-renault-rs20": {
+    "colors": [
+      "#11151A",
+      "#F8D620",
+      "#F2F2F1",
+      "#080A10"
+    ],
+    "pattern": "stripes",
+    "paint": {
+      "nose": "second",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "carbon",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "halo": "dark",
+      "rim": "dark",
+      "sill": "dark"
+    },
+    "labels": {
+      "side": "RCI BANK AND SERVICES",
+      "cover": "INFINITI",
+      "nose": "RENAULT",
+      "rear": "RENAULT",
+      "front": "DP WORLD",
+      "endplate": "Castrol",
+      "cockpit": "MAPFRE"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single",
+      "lengthM": 5.425,
+      "widthM": 2
+    },
+    "special": [
+      "french-tip",
+      "high-side-inlets",
+      "pushrod-front",
+      "pullrod-rear",
+      "low-t-wing"
+    ],
+    "notes": "R.S.20 de Ocon con decoración de carrera. Morro muy fino, de punta convexa y redondeada, plano guía inferior negro. El render del anuncio conservaba la nariz de pulgar anterior. El coche rodó en Barcelona con pintura negra provisional. En pista el capó, halo, pontones y alerones son negros. La zona amarilla se concentra en el morro y las bocas de los radiadores, con filetes que bordean la aleta y convergen hacia el escape. Bandera francesa en la punta, DP WORLD en blanco sobre los flaps delante. El alerón posterior cambia a negro con RENAULT DP WORLD en blanco.",
+    "number": "31",
+    "sources": [
+      {
+        "url": "https://www.motorauthority.com/news/renault",
+        "image": "https://cimg0.ibsrv.net/ibimg/hgm/1920x1080-1/100/775/2020-renault-r-s-20-formula-one-race-car_100775188.jpg",
+        "sha256": "296d5e7fcc011ca45ce1bd9750ed9c61eb0afa56806d11e33f0c188074aeecbe",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://imprensa.renault.com.br/release/item/grande-premio-da-hungria-de-formula-1-2020/pt",
+        "image": "https://storage.googleapis.com/ire-74774-ope/files%2Fmigration%2Ftb_fotos-36469-612.jpg",
+        "sha256": "9205eab4be9fa92a6ba60b1b465f68f3e19828d4bcc508aba5dafc9310e740a1",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=5#2020_13_234",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_234_2020-02-27_w0900.webp",
+        "sha256": "4bf7cf9a26458dc0b935ac0d70ecc3c697965824a57715169e24534275a9b7c7",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=2#2020_13_052",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_052_2020-02-28_w0900.webp",
+        "sha256": "ff99a1fef7e3c39ebf966f959c7cf7df9c0702be172ba6e205691db09ac29472",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=7#2020_13_327",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_327_2020-02-27_w0900.webp",
+        "sha256": "19065ce99048b6d9804152c160a3cb88b5c9b3f1c24eecfb81b0f976155eae3c",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://wallpapers.com/esteban-ocon-background",
+        "image": "https://wallpapers.com/images/hd/aerial-shot-of-esteban-ocon-race-car-owu5s8pzwh7zol9n.jpg",
+        "sha256": "bcb3960d61412db134db9b4ed226eb2d0a3f8461af87ff6c712b067c95fe09b9",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_134",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_134_2020-02-27_w0900.webp",
+        "sha256": "d589a50d8b3aa9a819651ff6582a09b9df6a4cbaea5ba4591e882d268afc0997",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=7#2020_13_308",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_308_2020-02-26_w0900.webp",
+        "sha256": "505dc5001e4e1ae72dbf475e44ab47759bfa41fbf0bbdc9bac3770e34a5aec05",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.gpfans.com/en/f1-news/55247/renault-has-potential-if-it-can-improve-in-high-speed-corners-ricciardo/",
+        "image": "https://sportsbase.io/images/gpfans/copy_1200x800/08368cd7f780222308c57c5d64e36a67e7e6116a.jpg",
+        "sha256": "e970c18e05b80b32438a21c5d5594537d8291b8c484010a832b13c29db986bcc",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/renault-everything-you-need-to-know-before-the-2020-f1-season-starts.4ntpxnU2WnpdIdkdYHBVyT",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2020/Misc/Pre-seasonFeatures/762d-546c-1841-4e2983e685f1_48d9227c8dd534245d46c822d1aa7dd7ca8b017a.webp",
+        "sha256": "561a918401a0d60cf02def1a609b01068efe208719fa9b14ded9cf5b5dce22f4",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=1#2020_13_050",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_050_2020-02-28_w0900.webp",
+        "sha256": "7d0f9b788cc15fbc97a03164c6f7c1ba39baf3f3c2a5a6484c160b1698cb9020",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_133",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_133_2020-02-26_w0900.webp",
+        "sha256": "ae86808eb673f2759835e1924221528cd3ab12f2e88e2a1a21aeca8bea63987d",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.racecar-engineering.com/cars/renault-rs20/",
+        "views": [],
+        "note": "Cambio de forma en la punta y en el plano guía bajo la nariz."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/renault-launch-livery-ahead-of-australian-grand-prix-2020.5td91wEl8K76nvJBd7HdwM",
+        "views": [],
+        "note": "Decoración definitiva tras los test de pretemporada."
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/1080/renault-sport-rs20",
+        "views": [],
+        "note": "Longitud de 5,425 m, anchura de 2 m y distribución de la suspensión."
+      }
+    ],
+    "wheelbaseEstimateM": 3.7
+  },
+  "2020-williams-fw43": {
+    "colors": [
+      "#F8F9F9",
+      "#102143",
+      "#1EAAF7",
+      "#0C0F14"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "SOFINA",
+      "cover": "Acronis",
+      "nose": "Lavazza",
+      "rear": "SOFINA",
+      "front": "",
+      "endplate": "We Race As One",
+      "cockpit": "PONOS"
+    },
+    "shape": {
+      "nose": "thumb",
+      "intake": "split",
+      "pod": "rounded",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "outwash-wing",
+      "high-side-inlets",
+      "pushrod-front",
+      "pullrod-rear",
+      "rainbow-halo"
+    ],
+    "notes": "FW43 de Russell con decoración de Austria. La presentación y las pruebas de Barcelona aún muestran rojo en el lateral. El morro se reduce a un pulgar en carbono al final de las dos líneas azules que rodean el panel central. Aberturas de radiador más pequeñas y horizontales, toma superior blanca con tabiques. Franja curva azul en dos tonos recortada con puntos y 63 de contorno azul. SOFINA se sitúa en blanco sobre el alerón y en negro sobre el costado blanco. Acronis y LAVAZZA en la parte alta. Arcoíris en placa lateral trasera y parte alta del halo.",
+    "number": "63",
+    "sources": [
+      {
+        "url": "https://www.motorsport.com/f1/news/williams-aitken-fp1-styria-austria/4826605/",
+        "image": "https://cdn-1.motorsport.com/images/amp/YpNwBzM0/s6/george-russell-williams-fw43-1.jpg",
+        "sha256": "9332e7f49d30f9d8664a5c11aad18453cf01d07fb0de94c05e7e8325bbea2a74",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/williams-russell-q2-austria-qualifying/4825750/",
+        "image": "https://cdn-6.motorsport.com/images/amp/6D1L45x0/s1000/george-russell-williams-fw43-1.jpg",
+        "sha256": "8367e4958dd525eb604ef9f45c616d68f4de0f6fa6fa05d1ece95a1d1a064ff3",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/russell-pinpoints-fw43s-weakness-after-williams-fail-to-match-qualifying.6CbwwqWTnZGE0CeivAU6zL",
+        "image": "https://media.formula1.com/image/upload/content/dam/fom-website/sutton/2020/Hungary/Saturday/1256856577.jpg",
+        "sha256": "46b32a78a6b49509d71584678539bb0b5626b4d6730f9c7acc04c76b274d7bf6",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/williams-to-use-mercedes-f1-gearbox-from-2022-in-new-technical-tie-up-4976000/4976000/",
+        "image": "https://cdn-1.motorsport.com/static/img/archive/autosport/news/154451_1000234/s8/1000234.jpg",
+        "sha256": "c1f95b25e5ff566ebcc00ed4c287d24e6f4914cf16e0986ac3856e4ec2d0e664",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.indymotorspeedway.com/20_F1-launch-13-Williams.html",
+        "image": "https://www.indymotorspeedway.com/images/NEW-williams-car-left-diag-rear-c.jpg",
+        "sha256": "7b3457ab2d2ea7d782c887b2eeb64add5a54502ee2e508d5b29d3dd797f8e363",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/williams-launch-evolutionary-2020-f1-car-in-online-reveal.6Wz9gzBL8x9LqSfiVBYwih",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2020Williams/Williams3.webp",
+        "sha256": "688e77c8a5d96cc435fa289c747bf2802ef07abaed5b539f8ca7916634ce2256",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/latifi-targets-qualifying-gains-as-2020s-only-rookie-says-race-pace-is-on.2Cl9kIhvzZzoQUG7e5avoI",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/sutton/2020/70thAnniversary/Saturday/1264661159.webp",
+        "sha256": "04c18b438007293d36cf6cc08357c7d8a0a0cab6b4354ff2d3e93cffe9eb047b",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.jalopnik.com/williams-unveils-new-livery-after-mercedes-reportedly-s-1844182320/",
+        "image": "https://www.jalopnik.com/jalopnik/images/f2bxambq22fgw7yt9lat.jpg",
+        "sha256": "1eda824e26aa4f2c917cfd73ff8677d4aea4e2c513688a6c9987d8223adab062",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/williams-f1-driver-russell-could-just-have-made-austrian-gp-q2-4981447/4981447/",
+        "image": "https://cdn-1.motorsport.com/static/img/archive/autosport/news/150353_1007389/s8/1007389.jpg",
+        "sha256": "91c18df5810ba84a5dcaa21db7af92cb8ee4d012526fa499f4d7cf5e376c985c",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=4#2020_13_174",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_174_2020-02-26_w0900.webp",
+        "sha256": "053b801189bdca324e93469f84558fb4ae835fc577e348b9b897ee0f28319cc4",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=2#2020_13_061",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_061_2020-02-28_w0900.webp",
+        "sha256": "b60fa1cf2f662c1d9f2f2a5dbcaa525175bfc15e2f5ca62b518557d38218f05a",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_138",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_138_2020-02-26_w0900.webp",
+        "sha256": "020513b0395bd4979e78e91a934847f16ccd04eda5d185246c61877045e9bad7",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/first-look-williams-reveal-striking-new%3Dlivery-ahead-of-2020-season-opener.4EiLjnHqlMgA4VCbteqVDx",
+        "views": [],
+        "note": "La nueva decoración blanca y en dos tonos de azul para el inicio de la temporada."
+      },
+      {
+        "url": "https://www.ultimatecarpage.com/spec/7846/Williams-FW43-Mercedes.html",
+        "views": [],
+        "note": "Suspensión por empujador delantero y tirante trasero."
+      }
+    ],
+    "wheelbaseEstimateM": 3.65
+  }
+}

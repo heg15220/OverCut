@@ -1,0 +1,76 @@
+"""Cross-check actual installed models with f1db and season packs (RF-3D-01/02/05/06, SRS 7.2)."""
+from pathlib import Path
+import collections
+import json
+import sqlite3
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+DATA = ROOT / 'overcut/frontend/src/modules/overcutManager/data'
+STATIC = ROOT / 'overcut/frontend/public/manager-assets'
+CACHE = HERE.parent / '.cache'
+DB = CACHE / 'f1db/f1db.db'
+
+# The old manifest aggregates names. Use sourceFile, not the combined chassis label.
+LEGACY = {
+    (1990, 'benetton'): 'benetton-b190', (1994, 'ferrari'): 'ferrari-412t1',
+    (2002, 'ferrari'): 'ferrari-f2002', (2002, 'jaguar'): 'jaguar-r3',
+    (2003, 'renault'): 'renault-r23', (2004, 'mclaren'): 'mclaren-mp4-19',
+    (2004, 'renault'): 'renault-r24', (2005, 'ferrari'): 'ferrari-f2005',
+    (2005, 'jordan'): 'jordan-ej15', (2005, 'minardi'): 'minardi-ps05',
+    (2005, 'toyota'): 'toyota-tf105', (2006, 'super-aguri'): 'super-aguri-sa06',
+    (2006, 'toyota'): 'toyota-tf106', (2008, 'toro-rosso'): 'toro-rosso-str3',
+}
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf8'))
+
+
+def export():
+    db = sqlite3.connect(DB.as_uri() + '?mode=ro', uri=True)
+    installed = {(row['season'], row['teamRef']): row for row in read(DATA / 'manager-assets.json')['cars']
+                 if row['season'] >= 1988 and not row.get('formulaId')}
+    roster = collections.defaultdict(list)
+    for year, team, number in db.execute('''
+           select r.year, d.constructor_id, d.driver_number
+           from race r join race_result d on r.id = d.race_id where r.year between 1988 and 2026
+           group by r.year, d.constructor_id, d.driver_number
+           order by r.year, d.constructor_id, count(*) desc, min(r.round), cast(d.driver_number as int)'''):
+        if number is not None:
+            roster[year, team].append(str(number))
+    models = []
+    for year, team, name, chassis_id, chassis in db.execute('''
+           select distinct e.year, e.constructor_id, t.name, c.id, c.name
+           from season_entrant_chassis e join chassis c on c.id=e.chassis_id
+           join constructor t on t.id=e.constructor_id where e.year between 1988 and 2026
+           order by e.year, e.constructor_id, c.id'''):
+        old = installed.get((year, team))
+        existing = bool(old and LEGACY.get((year, team), chassis_id) == chassis_id)
+        if existing and not (STATIC / old['lods'][0]['file']).is_file():
+            raise ValueError(f'Legacy file absent: {year} {team}')
+        tyres = [row[0] for row in db.execute('''select distinct tyre_manufacturer_id
+                     from season_entrant_tyre_manufacturer where year=? and constructor_id=? order by 1''', (year, team))]
+        engines = [row[0] for row in db.execute('''select distinct e.full_name from season_entrant_engine se
+                     join engine e on e.id=se.engine_id where year=? and se.constructor_id=? order by 1''', (year, team))]
+        numbers = roster[year, team]
+        models.append(dict(id=f'{year}-{chassis_id}', year=year, teamRef=team, team=name, chassisId=chassis_id,
+                           chassis=chassis, tyres=tyres, engines=engines, numbers=numbers,
+                           existing=existing, entered=bool(numbers)))
+    db.close()
+    assert len(installed) == sum(row['existing'] for row in models)
+    assert len({row['id'] for row in models}) == len(models)
+    for year in range(1988, 2027):
+        file = DATA / 'seasons' / f'{year}.json'
+        if file.exists():
+            pack = {(team['id'], c['id']) for team in read(file)['teams'] for c in team['chassis']}
+            assert pack == {(row['teamRef'], row['chassisId']) for row in models
+                            if row['year'] == year and row['entered']}, year
+    (HERE / 'catalog.json').write_text('[\n' + ',\n'.join('  ' + json.dumps(row, ensure_ascii=False) for row in models)
+                                       + '\n]\n', encoding='utf8', newline='\n')
+    print(len(models), 'models,', len(installed), 'installed,', len(models) - len(installed), 'remaining')
+    print([x['id'] for x in models if not x['entered']])
+
+
+if __name__ == '__main__':
+    export()

@@ -158,6 +158,37 @@ describe("RF-3D-05 · asset car", () => {
     });
   });
 
+  it("steers each upright with suspension travel but never spins it or takes it off at a stop", async () => {
+    const gltf = fakeGltf();
+    const upright = gltf.scene.getObjectByName("wheel_fl").clone();
+    upright.name = "carrier_fl";
+    gltf.scene.add(upright);
+    loadGltf.mockImplementation(() => Promise.resolve(gltf));
+    const car = createAssetCar({ asset: { ...asset, formulaId: "2009-red-bull-rb5", season: 2009 },
+      placeholder: placeholder(), renderer: null, year: 2009 });
+    car.userData.upgradeFor(0);
+    await flush();
+    const proxy = car.userData.wheels[0];
+    proxy.spin.rotation.z = 3.91;
+    proxy.pivot.rotation.y = -0.3;
+    car.userData.sync();
+    car.userData.setSuspension(0.041, 0.025, [0.038, 0, 0, 0]);
+    const lod = car.children.find((child) => child.isLOD);
+    expect(lod.levels.length).toBeGreaterThan(0);
+    lod.levels.forEach(({ object }) => {
+      const { wheelNodes, wheelCarriers } = object.userData;
+      const wheel = wheelNodes.wheel_fl;
+      const fixed = wheelCarriers.wheel_fl;
+      expect(fixed.position.distanceTo(wheel.position)).toBeCloseTo(0, 9);
+      expect(fixed.rotation.y).toBeCloseTo(-0.3, 9);
+      expect(fixed.rotation.x).toBeCloseTo(0, 9);
+      expect(wheel.rotation.x).toBeCloseTo(3.91, 9);
+      wheel.position.x -= 0.32;
+      car.userData.sync();
+      expect(fixed.position.x - wheel.position.x).toBeCloseTo(0.32, 9);
+    });
+  });
+
   it("keeps the procedural car if every level fails to load (RF-3D-02)", async () => {
     loadGltf.mockImplementation(() => Promise.reject(new Error("404")));
     const proc = placeholder();

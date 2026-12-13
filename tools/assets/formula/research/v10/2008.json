@@ -1,0 +1,287 @@
+{
+  "2008-toro-rosso-str2b": {
+    "colors": [
+      "#101731",
+      "#C32531",
+      "#73C9F0",
+      "#10151A"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "#C09B62",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "second",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "Bridgestone",
+      "cover": "Toro Rosso",
+      "nose": "MAGNETI MARELLI",
+      "rear": "GIVES YOU WINGS",
+      "front": "Red Bull",
+      "endplate": "Bridgestone",
+      "cockpit": "Toro Rosso"
+    },
+    "shape": {
+      "nose": "wide",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope",
+      "derivedFrom": "2007-toro-rosso-str2",
+      "wheelbaseOffsetM": 0
+    },
+    "special": [
+      "twin-keel",
+      "chimney",
+      "pod-winglets"
+    ],
+    "notes": "STR2B del inicio de 2008, antes de la introducción del STR3 en Mónaco. El reposacabezas es más alto y la suspensión delantera se modifica en los ensayos de Barcelona. Mantiene el gran toro rojo a pinceladas blancas sobre el azul oscuro del STR2, cuernos azules y la punta dorada. La base del arco se estrecha en las hendiduras para refrigeración. La toma elevada posterior y dos delanteras sobre el circuito de Barcelona fijan la planta parcial. Batalla aproximada del STR2 contrastada con el perfil del Bourdais de pruebas, unos 391 px entre ejes por 82 de rueda.",
+    "wheelbaseEstimateM": 3.1,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_174",
+        "views": [
+          "front3q"
+        ],
+        "note": "Barcelona, Sebastian Bourdais. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_175",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Barcelona, Sebastian Bourdais. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_178",
+        "views": [
+          "front3q"
+        ],
+        "note": "Barcelona, Sebastian Bourdais. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_184",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "note": "Barcelona, vista elevada oblicua del capó, morro y ala. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_185",
+        "views": [
+          "side"
+        ],
+        "note": "Barcelona, Sebastian Vettel. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_187",
+        "views": [
+          "rear"
+        ],
+        "note": "Barcelona, Sebastian Vettel. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_188",
+        "views": [
+          "top",
+          "rear3q"
+        ],
+        "note": "Barcelona desde el exterior. Se aprecian el perfil sobre el pontón y los conductos altos. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Tororosso-bourdais-spain-2008-lrg.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Sebastian_Vettel_2008_Barcelona_test.jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Sebastian_Vettel_2008_Malaysia.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/sebastian-vettel-toro-rosso-str2b-ferrari-exits-the-foto-jornal%C3%ADstica/2160174325",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/s%C3%A9bastien-bourdais-toro-rosso-str2b-ferrari-during-foto-jornal%C3%ADstica/2160173975",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_186",
+        "views": [
+          "detail"
+        ],
+        "note": "Barcelona, Sebastian Vettel. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Toro_Rosso_STR2",
+        "views": [],
+        "note": "Evoluciones del chasis para 2008, reposacabezas y suspensión."
+      }
+    ]
+  },
+  "2008-toyota-tf108": {
+    "colors": [
+      "#F8F8F6",
+      "#D11D28",
+      "#104C91",
+      "#151722"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "Panasonic",
+      "cover": "DENSO",
+      "nose": "TOYOTA",
+      "rear": "Panasonic",
+      "front": "Panasonic",
+      "endplate": "TOYOTA",
+      "cockpit": "EMC"
+    },
+    "shape": {
+      "nose": "wide",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "zero-keel",
+      "chimney",
+      "pod-winglets"
+    ],
+    "notes": "TF108 de inicio de temporada, antes de la aleta prolongada. El frontal se aplana y ensancha sobre el plano principal de borde ondulado. Deflectores que descienden de los hombros y grandes canalizaciones blancas bajo el volumen rojo. Los trazos rojos en la zona delantera son irregulares y se cortan antes de la antena. Plano superior y laterales de alerón blanco, Panasonic en azul, DENSO y TOYOTA en rojo. Las últimas vistas muestran la ampliación de la aleta a lo largo del campeonato. El equipo confirma un cambio de batalla. Se estima en 3,14 m desde la longitud oficial, por proporciones de 502/738 y 527/782 px en dos vistas de perfil.",
+    "lengthM": 4.636,
+    "widthM": 1.8,
+    "wheelbaseEstimateM": 3.14,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_189",
+        "views": [
+          "front"
+        ],
+        "note": "Barcelona, Timo Glock. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_196",
+        "views": [
+          "top"
+        ],
+        "note": "Barcelona, Timo Glock. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_197",
+        "views": [
+          "rear"
+        ],
+        "note": "Barcelona, Timo Glock. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_198",
+        "views": [
+          "front3q"
+        ],
+        "note": "Barcelona, Timo Glock. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_02&page=5#2008_02_202",
+        "views": [
+          "side"
+        ],
+        "note": "Barcelona, Kamui Kobayashi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_02&page=5#2008_02_208",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Barcelona, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_02&page=5#2008_02_210",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Barcelona, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_20&page=4#2008_20_162",
+        "views": [
+          "side"
+        ],
+        "note": "Variante posterior de Barcelona con aleta prolongada. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_20&page=4#2008_20_175",
+        "views": [
+          "rear",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://toyotagazooracing.com/archive/ms/public/en/gp2008/04_spain/images/free02.html",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Goodwood_FOS_2008_(2660973265).jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://toyotagazooracing.com/archive/ms/public/en/gp2008/11_hungary/images/free01.html",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://toyotagazooracing.com/archive/ms/en/F1archive/news/2008/20080110_vasselon.html",
+        "views": [],
+        "note": "Motivos del cambio de batalla y perfiles inferiores."
+      },
+      {
+        "url": "https://toyotagazooracing.com/archive/ms/en/F1archive/team/tf108/index.html",
+        "views": [],
+        "note": "Longitud total y anchura del TF108."
+      }
+    ]
+  }
+}

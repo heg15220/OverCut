@@ -1,0 +1,953 @@
+{
+  "2024-alpine-a524": {
+    "colors": [
+      "#20232C",
+      "#0567BC",
+      "#F190CB",
+      "#060A10"
+    ],
+    "pattern": "chevron",
+    "paint": {
+      "nose": "second",
+      "top": "base",
+      "tub": "base",
+      "pod": "accent",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "accent",
+      "rearWing": "accent",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "halo": "dark",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "BWT",
+      "cover": "Castrol",
+      "nose": "ALPINE",
+      "rear": "BWT",
+      "front": "BWT",
+      "endplate": "Castrol",
+      "cockpit": "ALPINE"
+    },
+    "shape": {
+      "nose": "wide",
+      "intake": "split",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-rear"
+    ],
+    "notes": "A524 de Gasly en la combinación azul. El carbono ocupa gran parte del coche, incluido el halo. Cuchara ancha con punta azul y A blanca. La boca superior rectangular se divide en conductos. La cota elevada de las entradas laterales horizontales y el rebaje largo reducen el volumen central. El eje trasero incorpora empujadores. La A lateral de gran tamaño atraviesa el pontón en rosa, plata y azul. Sobre la tapa se encadenan ángulos azules y rosas. Al frente de las alas se lee BWT y por detrás ALPINE. Los discos de rueda se rematan en azul delante y rosa detrás.",
+    "number": "10",
+    "sources": [
+      {
+        "url": "https://www.carmagazine.co.uk/car-news/first-official-pictures/alpine/a524-f1-car/",
+        "image": "https://car-images.bauersecure.com/wp-images/178150/alpine_a524_3.jpg",
+        "sha256": "3d438b8ac33e2060ce2776cdd35d230fd338dd6446d34d04816ab5ea1c3e860b",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://tr.motorsport.com/f1/news/galeri-alpine-a524/10573410/",
+        "image": "https://cdn-2.motorsport.com/images/mgl/2wBdQRb0/s800/alpine-a524.jpg",
+        "sha256": "daa39ffe69ae6c9dcc9441956a830c74175ea5e4be18bfb2bce3dd0632b30a45",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://de.motorsport.com/f1/news/alpine-a524-ist-komplett-neu-von-vorn-bis-hinten-24020708/3402339/",
+        "image": "https://cdn-1.motorsport.com/images/amp/q63Rdm8Y/s6/alpine-a524-ist-komplett-neu-von-vorn-bis-hinten-24020708.jpg",
+        "sha256": "79a785a9373ec90217a6be85e3e1472cb884d67ed6fc1ccef2d6be56978aa39c",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/renault-launches-study-on-future-of-viry-engine-facility-amid-f1-project-review/10637924/",
+        "image": "https://cdn-8.motorsport.com/images/amp/0a9ZJ3P0/s1000/esteban-ocon-alpine-a524-2.jpg",
+        "sha256": "042925ceea82a9c540f73259cc669434c65cbebde67daf1d197f4a7de5ddbfb4",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/alpine-confirm-they-are-to-shut-down-works-engine-programme-at-the-end-of.2Bcubn03U8oaIOMFVggZDl",
+        "image": "https://media.formula1.com/image/upload/t_16by9North/c_lfill%2Cw_3392/q_auto/v1740000001/trackside-images/2024/F1_Grand_Prix_of_Netherlands___Qualifying/2168223538.webp",
+        "sha256": "1cd3b457feeb2c55f0c5c08b2a99000f7776cbf98bdd0a526c46c2daa71d7dcb",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.f1-fansite.com/f1-wallpaper/2024-alpine-a524-f1-car-launch-photos/",
+        "image": "https://www.f1-fansite.com/wp-content/uploads/2024/02/Formula-1-Alpine-A524-2024-season-23.jpg",
+        "sha256": "2273d9f66192c10d36e061d187dc62999223e9b41f303ec7ea6ec2fb5883f79e",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/gallery-every-angle-as-alpine-show-off-their-latest-f1-challenger.3gxp6nimn72xfY1tAnx2Rr",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/fom-website/2023/Miscellaneous/alpine-2024-car-launch-16.webp",
+        "sha256": "61487d0acbc748f50837af4c065031001584b653a1df9a76e2856c4cbc47935a",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.guerinsportivo.it/news/formula1/2024/02/26-7043524/monoposto_formula_1_2024_alpine_williams_racing_bulls_sauber_e_haas",
+        "image": "https://cdn.guerinsportivo.it/images/2024/02/23/140318846-2611ec8d-b3f3-464c-9030-f21e176898ee.jpg",
+        "sha256": "fcccf99c0da838cf4be29129868ec5016736f3ab4d499fbb8b6e80d02cc256dc",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-analysis-why-theres-more-to-alpines-new-a524-car-than-meets-the-eye.42VSKfSV5w64oez4uZDA7B",
+        "views": [],
+        "note": "Cambio de volumen bajo los pontones y geometría de suspensión posterior."
+      }
+    ]
+  },
+  "2024-aston-martin-amr24": {
+    "colors": [
+      "#006A60",
+      "#151D20",
+      "#CBE51F",
+      "#090D11"
+    ],
+    "pattern": "pinstripe",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "carbon",
+      "rearWing": "dark",
+      "frontEnd": "carbon",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "halo": "dark",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "aramco",
+      "cover": "ASTON MARTIN",
+      "nose": "Valvoline",
+      "rear": "aramco",
+      "front": "aramco",
+      "endplate": "Banco Master",
+      "cockpit": "BOSS"
+    },
+    "shape": {
+      "nose": "short",
+      "intake": "split",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pushrod-rear",
+      "underbite-inlet",
+      "cooling-louvres"
+    ],
+    "notes": "AMR24 de presentación con verde metalizado, brillo turquesa superior y una línea de lima que desciende bajo BOSS y Aramco. El morro se fija al segundo elemento dejando libre el plano base. El labio inferior del pontón sobresale mucho y queda prolongado en una hendidura de carbono sobre el lateral. Branquias oscuras en dos islas estrechas del capó. El ala trasera de perfil cóncavo lleva Aramco degradado por delante y Valvoline por detrás. Espejos negros y suspensión por empujadores en los dos ejes.",
+    "number": "14",
+    "sources": [
+      {
+        "url": "https://www.dazn.com/es-ES/news/motor/aston-martin-explica-por-que-coche-mundial-f1-2024-fuerte-evolucion-2023-aspecto-bastante-diferente/1fsmjoukoxnky1040cr6jjsyrk",
+        "image": "https://images.daznservices.com/di/library/DAZN_News/eb/2c/aston-martin-2024_1v89cy59s04xo15i03ezgisad0.jpg?t=-1635729411",
+        "sha256": "1f640c327daa8267b58c991ee0f79ffb0375a60cb085acf84a1116189ed87ce1",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.skysportaustria.at/mercedes-red-bull-ferrari-mclaren-co-so-sehen-die-formel-1-autos-2024-aus/",
+        "image": "https://www.skysportaustria.at/wp-content/uploads/2024/02/GGHze8nWkAAEwlf-1.jpg",
+        "sha256": "630c49ed8d2fb14c06b2e5d51915a5fab087078e6c2fb1fedb990fbf0de0cf53",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/aston-martin-plans-rebound-f1-errors/10575067/",
+        "image": "https://cdn-6.motorsport.com/images/amp/2y3qkkv6/s6/aston-martin-amr24.jpg",
+        "sha256": "300c8416c0d1febb5ffc5e837bc7dc3d7556da642d251b89ae78836443d7bb16",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.autocarindia.com/motor-sports-news/aston-martin-2024-f1-challenger-revealed-what8217s-new-430654",
+        "image": "https://cdni.autocarindia.com/ExtraImages/20240212032008_Aston_Martin_F1_AMR24_rear.jpg",
+        "sha256": "6c8a1841c63f54e52396f08e8036d3344b4d283607b6e11ace0630534cff0b54",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://espanol.motorsport.com/f1/news/f1-aston-martin-cambios-tecnicos-amr24-bahrein-miercoles-2024/10578279/",
+        "image": "https://cdn.motorsport.com/images/mgl/68yraqD0/s1000/fernando-alonso-aston-martin-a.jpg",
+        "sha256": "7d4c4ca7d055d27622ccf0c3776443c19bd5af29b15cfd5365fcca2bacf9997c",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.motor.es/formula-1/analisis-tecnico-aston-martin-amr24-f1-fernando-alonso-2024100305.html",
+        "image": "https://static.motor.es/fotos-noticias/2024/02/analisis-tecnico-aston-martin-amr24-f1-fernando-alonso-2024100305-1707737712_8.jpg",
+        "sha256": "2541d27180257500a777f58666253d2dbf68f228c10422cd598978bcb4cd03e4",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.astonmartinf1.com/en-GB/news/announcement/aston-martin-aramco-presents-the-amr24",
+        "image": "https://assets.astonmartinf1.com/public/cms/5MDlRM6QuQa0ZxCn5ylvi5/55e6deb7857873da52ad4ae447033726/AMR24_5_28X16.jpg?fit=thumb&fm=jpg&h=1197&w=1800",
+        "sha256": "855bb733e14d83827ff0ef53252c9d384004b0ceb0a9b335bb4bf12307f3fd49",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://motorsports-news.org/2024/12/31/formula-1/gallery-how-f1-tech-developed-throughout-the-2024-season/",
+        "image": "https://cdn.motorsport.com/images/mgl/YKEMR510/s1000/aston-martin-amr24-rear-detail.jpg",
+        "sha256": "8cb03f5e201d55958cfb5bc32ffc62ef6d3ccf77b75933ecb32b9d2ff5473a54",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://lat.motorsport.com/f1/news/f1-aston-martin-cirugia-correctiva-coche-2024-hungria/10636479/",
+        "image": "https://cdn-5.motorsport.com/images/amp/27vEjnX0/s6/lance-stroll-aston-martin-amr2.jpg",
+        "sha256": "f9eb4e64c42a8e2d60e799a3aa1fcb7c9a1419f921486421ed4729146a8e3d63",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-analysis-the-three-key-stand-out-visible-changes-on-aston-martins-amr24.3k5vuToVYlpM6UsmnTda3Z",
+        "views": [],
+        "note": "Unión del morro al ala, bandeja de entrada lateral y empujadores en ambos ejes."
+      }
+    ]
+  },
+  "2024-ferrari-sf-24": {
+    "colors": [
+      "#C51225",
+      "#FCF8F0",
+      "#FFD23F",
+      "#0F1014"
+    ],
+    "pattern": "stripes",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "halo": "base",
+      "rim": "base"
+    },
+    "labels": {
+      "side": "Shell",
+      "cover": "Santander",
+      "nose": "Shell",
+      "rear": "Ferrari",
+      "front": "V-Power",
+      "endplate": "VGW Play",
+      "cockpit": "RICHARD MILLE"
+    },
+    "shape": {
+      "nose": "wide",
+      "intake": "triangle",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "underbite-inlet",
+      "cooling-louvres"
+    ],
+    "notes": "SF-24 de Leclerc antes de la llegada de HP. Rojo continuo desde el morro ancho hasta la salida de refrigeración, doble filete amarillo y blanco en la cintura y otra pareja sobre el contorno trasero. El 16 es blanco con sombra amarilla. El plano base del ala frontal, las placas y el remate del ala posterior son de carbono. El labio inferior prolongado de los pontones precede a una excavación profunda y a una rampa superior suave con zona interior negra. Abertura triangular en lo alto del arco, pequeñas branquias a sus espaldas. La foto de Imola muestra la revisión posterior.",
+    "number": "16",
+    "sources": [
+      {
+        "url": "https://www.autocarindia.com/motor-sports-news/ferrari-2024-f1-racer-revealed-what8217s-new-430674",
+        "image": "https://img.autocarindia.com/ExtraImages/20240213052530_Ferrari_SF_24_side.jpg?q=75&w=728",
+        "sha256": "119fe721b63e1f6dbb9ee7c98aa9d62366f85edb61f63b6ebdaca23c99bb0039",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/ferrari-reveals-its-2024-formula-1-car-the-sf-24/10575263/",
+        "image": "https://cdn-1.motorsport.com/images/amp/YBe5yXW2/s6/ferrari-sf-24.jpg",
+        "sha256": "bec60362163ad252380b91c9f2ece0eaca70bc5dfcf1a088c7640301a3b04428",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://fr.motorsport.com/f1/news/ferrari-presente-f1-2024/10575050/",
+        "image": "https://cdn-4.motorsport.com/images/mgl/0ZRQbmo0/s800/ferrari-sf-24.jpg",
+        "sha256": "3eb4443daf97c004f073b2de6ced6f37f72d3e7d3d5f602a92ac9153ab11c70b",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://es.motorsport.com/f1/news/fotos-nuevo-coche-ferrari-sf24-detalles/10575159/",
+        "image": "https://cdn-1.motorsport.com/images/amp/6b7BOAB0/s6/ferrari-sf-24.jpg",
+        "sha256": "e10b798fb389e836741887a6de5d8f5cfd7fa5931bf8635304a7751cd6e50f57",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://it.motorsport.com/f1/news/f1-leclerc-punta-in-alto-2-3-vittorie-non-mi-bastano/10575445/",
+        "image": "https://cdn-9.motorsport.com/images/amp/Y9985OLY/s1000/charles-leclerc-ferrari-sf-24-2.jpg",
+        "sha256": "f0d759c7761d0ef4ec7c5f379c5387f11c9bccc2103c98fa31820777d7818852",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.as-web.jp/f1/1040965/attachment/asimg_ggnluk9wiaed6_g_2e65cb4df879956",
+        "image": "https://cdn-image.as-web.jp/2024/02/13200945/asimg_GGNlUK9WIAEd6_G_2e65cb4df879956.jpg",
+        "sha256": "6cafe26082c480078925fcf42b89a28023e6363ec0d8e11c5fa86621625461f8",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/leclerc-praises-performance-of-ferrari-upgrades-as-he-prepares-for-super.2CvdjpeOPVJa9ooUimEOv9",
+        "image": "https://media.formula1.com/image/upload/t_16by9North/c_lfill%2Cw_3392/q_auto/v1740000001/trackside-images/2024/F1_Grand_Prix_of_Emilia_Romagna___Practice/2153386720.webp",
+        "sha256": "d03721c578e223d45f7dc3cc1155841a8b62e1ec44869693b6cc1acc2419f130",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-analysis-whats-new-on-ferraris-sf-24-with-the-2024-challenger-a-big.5xRmOCcG6nZT70IxSXpPPR",
+        "views": [],
+        "note": "Forma del morro, labio inferior, rampas de pontón y esquema de suspensión."
+      }
+    ]
+  },
+  "2024-haas-vf-24": {
+    "colors": [
+      "#171A1D",
+      "#F4F6F7",
+      "#E01B26",
+      "#080A0F"
+    ],
+    "pattern": "pinstripe",
+    "paint": {
+      "nose": "second",
+      "top": "base",
+      "tub": "second",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "accent",
+      "rearWing": "accent",
+      "frontEnd": "second",
+      "rearEnd": "second",
+      "mirror": "dark",
+      "halo": "second",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "HAAS",
+      "cover": "MoneyGram",
+      "nose": "HAAS",
+      "rear": "HAAS",
+      "front": "MoneyGram",
+      "endplate": "",
+      "cockpit": "CHIPOTLE"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "triangle",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "cooling-louvres"
+    ],
+    "notes": "VF-24 de pruebas. El pontón es negro y el gran HAAS blanco queda bajo una fina línea angular. El borde del morro rodea en blanco el panel oscuro con dorsal 27. Cerca del halo blanco, una segunda línea roja cierra la placa del chasis. Las entradas, altas y rectangulares, se suavizan hacia los extremos y dejan mucho espacio libre al inicio del suelo. Aletas de refrigeración inclinadas tras el emblema redondo de MoneyGram. Ala delantera roja sobre base de carbono, placas blancas con ribete rojo. El anverso del ala trasera es rojo y el reverso negro.",
+    "number": "27",
+    "sources": [
+      {
+        "url": "https://www.raceteq.com/en/articles/2024/03/the-major-formula-1-technical-changes-for-2024",
+        "image": "https://www.raceteq.com/-/jssmedia/raceteq/articles/2024/03/the-major-formula-1/2024-haas-vf-24.jpg?cx=0.5&cy=0.5",
+        "sha256": "4e1f506d869ecb37c62a9d698e40b0be095c9d3b9116a8ff59c96eb1caee34f1",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.autosprint.it/news/formula1/2024/02/02-7005695/la_haas_presenta_la_nuova_vf-24_livrea_in_nero_bianco_e_rosso",
+        "image": "https://cdn-autosprint.corrieredellosport.it/images/2024/02/02/154855045-01f1c302-926d-4704-9a5c-05dcc75dd218.jpg",
+        "sha256": "1a76be07296b07064ca17d544e0e016549c86a2dd3c5f0df76d486f0640b021b",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.autoweek.com/racing/formula-1/g46890922/f1-bahrain-test-photo-gallery-results/",
+        "image": "https://hips.hearstapps.com/hmg-prod/images/kevin-magnussen-of-denmark-driving-the-haas-f1-vf-24-news-photo-1708552321.jpg?crop=1.00xw%3A0.893xh%3B0%2C0.0491xh&resize=1200%3A%2A",
+        "sha256": "08910a7819df5d1373919c82ced172186c1df63ef814d5ee45c166544658a7d0",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.motorsportgp.pl/moneygram-haas-f1-team-prezentuje-bolid-vf-24-na-sezon-2024",
+        "image": "https://www.motorsportgp.pl/images/2024/formula1/h/haas-vf24-002.webp",
+        "sha256": "9591f12b85e189a1dcce13c9f97262c4693966ef1700b7c847a7d6b168a09446",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.haasf1team.com/news/pre-season-testing-day-1-recap-1",
+        "image": "https://cdn.haasf1team.com/s3fs-public/inline-images/1020015498-LAT-20240221-F124T01_075238SMG_3413.jpg?VersionId=1n2aoWL11UTpBOskQqKZSXmiSVOWEy_i",
+        "sha256": "2d8bf9312a1ff8c563d90a2f59badac45f1e7dfed7fe3d3958589360a79af125",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.autoweek.com/racing/formula-1/a46624540/first-look-haas-f1-team-reveals-vf-24-predicts-towards-the-back-of-the-grid-start-to-season/",
+        "image": "https://hips.hearstapps.com/hmg-prod/images/untitled8-65bce9b61d445.jpg?resize=980%3A%2A",
+        "sha256": "1c9ae5e18146c62219f72ea7f83ac5ffff8948ff9fedb231da7697fe125c5730",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/in-numbers-who-was-the-fastest-and-who-recorded-the-most-laps-at-bahrains.3V6uHXcEkLPUKKF6M0PNRw",
+        "image": "https://media.formula1.com/image/upload/t_16by9North/c_lfill%2Cw_3392/q_auto/v1740000001/trackside-images/2024/Formula_1_Testing_in_Bahrain___Day_3/2032650920.webp",
+        "sha256": "54286ca271a764d4efea1492cd74c179aa5a8f0f05959474fbaa731af064b72e",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/the-haas-f1-updates-that-have-bucked-a-sprint-race-trend/10600833/",
+        "image": "https://cdn.motorsport.com/images/mgl/2y3qOBv6/s1000/haas-vf-24-technical-detail.jpg",
+        "sha256": "f24bc54a00a9c97e6d67174f5c6ddda42dbd3c31175adadd8ba38dc7b6c1e1c1",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-analysis-how-the-haas-2024-challenger-builds-on-their-major-upgrade.5qEcqtQLAisMQd1UMDZcLf",
+        "views": [],
+        "note": "Reubicación de radiadores, vaciado de la parte anterior del pontón y suspensiones Ferrari."
+      }
+    ]
+  },
+  "2024-kick-sauber-c44": {
+    "colors": [
+      "#10141B",
+      "#00EC44",
+      "#F3FBF8",
+      "#05070B"
+    ],
+    "pattern": "blocks",
+    "paint": {
+      "nose": "second",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "base",
+      "halo": "dark",
+      "rim": "second"
+    },
+    "labels": {
+      "side": "Stake",
+      "cover": "Stake",
+      "nose": "K",
+      "rear": "Stake",
+      "front": "",
+      "endplate": "SINGHA",
+      "cockpit": "sensetime"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "split",
+      "pod": "ramp",
+      "fin": "small",
+      "exhaust": "single"
+    },
+    "special": [
+      "pullrod-front",
+      "pullrod-rear",
+      "cooling-louvres",
+      "green-rims",
+      "high-wishbone"
+    ],
+    "notes": "C44 de Zhou en las pruebas de Baréin. Halo negro, discos verdes en ambos ejes, frente del chasis negro con dos filetes que convergen en la punta verde. En el alerón delantero los perfiles verdes forman dos crestas en el tercio exterior y acaban contra placas negras. La toma superior está tabicada. Los pontones negros tienen una caída acusada y una franja verde en su base. Dos bloques verdes escalonados interrumpen el capó, atravesados por ranuras negras. Dorsal 24 inclinado en verde y UNLEASHED negro por detrás del ala.",
+    "number": "24",
+    "sources": [
+      {
+        "url": "https://www.zhou-guanyu.com/en/news/detail/206",
+        "image": "https://www.zhou-guanyu.com/uploads/20240222/1708575620239442.jpg",
+        "sha256": "d99dbe6d6242508edb548a8a9331c29ffa95fd3c051ce4505b60546c01a31614",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://de.motorsport.com/f1/news/c44-in-neuen-farben-2024-fuer-sauber-nur-ein-uebergang-oder-mehr-24020510/3402227/",
+        "image": "https://cdn.motorsport.com/images/mgl/0a98Brr0/s1000/sauber-c44.jpg",
+        "sha256": "152b40ed1564e1108b0efdddfb84484aa1fbf7f4af1ebd9693af4db24437000d",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.sportingnews.com/au/formula-1/news/stake-f1-team-kick-sauber-alfa-romeo-name-change-explainer/bd9f1414ca1afed38c7eeaaa",
+        "image": "https://library.sportingnews.com/styles/twitter_card_120x120/s3/2024-03/Kick%20Sauber%20F1%20022924.jpg?itok=wljtwjT5",
+        "sha256": "349b12e78b6e3da03fbff3b82aab231554e0be963e0e7fc3427e4213a7028de8",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-friday-in-hungary-2024.5L03XkP7mWuV3OUVbsnUgH",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/trackside-images/2024/F1_Grand_Prix_of_Hungary___Practice/2162681910.webp",
+        "sha256": "9b95e53b81dfeba4f0375b00b83618376e943094c047541674d9e49accf91fb7",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.lasexta.com/noticias/deportes/motor/formula1/presentado-nuevo-c44-asi-llamativo-coche-stake-sauber-2024_2024020565c13bb0b834070001be000f.html",
+        "image": "https://fotografias.lasexta.com/clipping/cmsimages01/2024/02/05/872DFA2B-068A-4AFA-B9D9-CF01FEEB6522/aleron-trasero-nuevo-c44-stake-sauber_104.jpg?crop=695%2C695%2Cx250%2Cy0&format=webply&height=1200&optimize=low&width=1200",
+        "sha256": "e802785272c06ee88685cc8b2651bf5264795485b0a8c29134210e9ff1d17bfa",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.zhou-guanyu.com/en/news/detail/268",
+        "image": "https://www.zhou-guanyu.com/uploads/20241027/1730006472401387.jpg",
+        "sha256": "fd0bef6e34af46ebbca95e8089e78b190e8f39243e01a7454579ae093deeee53",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://de.motorsport.com/f1/news/valtteri-bottas-und-sauber-mit-hohen-erwartungen-in-die-saison-2024-24020513/3402236/",
+        "image": "https://cdn-3.motorsport.com/images/amp/k2Q1KAm2/s1000/valtteri-bottas-und-sauber-mit-hohen-erwartungen-in-die-saison-2024-24020513.jpg",
+        "sha256": "e59493d910d5817b4b0bb76ca04214335728e55a99fb82ae6928ed0851b5f6fd",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://especiales.marca.com/motor/formula1/escuderias/2024/kicksauber.html",
+        "image": "https://e00-especiales-marca.uecdn.es/motor/images/formula1/escuderias/2024/kicksauber/coche16.jpg",
+        "sha256": "9dca4da711150d06c635638f227f74be65de7df4f7e7a53b933fb27aa09c1f05",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-analysis-how-kick-saubers-c44-moves-further-than-ever-towards-a-red.7DsHOA1B2VezuuQnwVTrgt",
+        "views": [],
+        "note": "Suspensión de tirante con brazo superior elevado y nueva rampa de pontón."
+      }
+    ]
+  },
+  "2024-mclaren-mcl38": {
+    "colors": [
+      "#FF8000",
+      "#14161A",
+      "#F8F8F9",
+      "#07090A"
+    ],
+    "pattern": "diagonal",
+    "paint": {
+      "nose": "dark",
+      "top": "base",
+      "tub": "second",
+      "pod": "second",
+      "cover": "second",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "dark",
+      "halo": "dark",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "OKX",
+      "cover": "Chrome",
+      "nose": "Google",
+      "rear": "OKX",
+      "front": "McLaren",
+      "endplate": "Dropbox",
+      "cockpit": "DP WORLD"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "split",
+      "pod": "ramp",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pullrod-front",
+      "pushrod-rear",
+      "rainbow-rims",
+      "cooling-louvres",
+      "high-wishbone"
+    ],
+    "notes": "MCL38 de Piastri. Punta de carbono con disco de Google sobre el que arranca una nariz estrecha papaya. El plano central del ala queda oscuro y los tres perfiles naranjas se curvan hacia las ruedas. Labio bajo la entrada del radiador y aleta transversal sobre la boca. La tapa lateral de carbono se recorta entre dos superficies naranjas diagonales y el capó oscuro incorpora branquias altas. Halo bicolor, tapas de rueda con anillos multicolor, reverso negro del ala con DARKTRACE. La cenital de Austin ilustra el contorno con una librea especial cromada.",
+    "number": "81",
+    "sources": [
+      {
+        "url": "https://motorsport.uol.com.br/f1/news/f1-saiba-truque-da-mclaren-para-nao-entregar-mudanca-importante-em-novo-carro/10575798/",
+        "image": "https://cdn-6.motorsport.com/images/amp/0qXxd4E6/s1000/mclaren-mcl38-2.jpg",
+        "sha256": "f5eeced20776b111c6083ba14b947c109f8e56cdf0317088a3302618dbf444b6",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://racer.com/2024/02/14/new-mclaren-mcl38-launched-with-a-number-of-innovations",
+        "image": "https://cdn-cs-images.racer.com/v3/assets/blte77f57883ea46be1/blte15a07d9499003a8/67d52dc125a0b07bf9b63ae3/GGSTuQsXUAAKFaT.jpeg?environment=live&fit=crop&height=630&width=1200",
+        "sha256": "0ac08344067a4f50e56460393bb3cb34468ba0b48cf7346ad272a5da5759891e",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/gary-anderson-mclaren-verdict-suspension-inlet-mcl38-2024-f1-car/",
+        "image": "https://storage.ghost.io/c/dd/af/ddafbd99-2ccd-468c-b622-4b3cccf80b49/content/images/2024/02/image0--1-.jpeg",
+        "sha256": "8e936656373b3d4d811366747daa8cf287185bbc59cd3ff1fa2d0b10112cee50",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/ferrari-mclaren-rear-wing-legality-was-black-and-white-matter/10656176/",
+        "image": "https://cdn-1.motorsport.com/images/amp/2GzMMqE0/s6/lando-norris-mclaren-mcl38.jpg",
+        "sha256": "e05e11a9115195bf0c2cf5039f9377a664737a27941b611555ab349ab787cd23",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/stella-improved-rear-grip-mclarens-key-f1-2024-gain/10578942/",
+        "image": "https://cdn-8.motorsport.com/images/amp/01WlaqZY/s6/oscar-piastri-mclaren-mcl38.jpg",
+        "sha256": "9924c46b9e378447125479a3b2a34ee251e8d79ddff399cf6821e1c74bdb2383",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.f1technical.net/forum/viewtopic.php?start=210&t=31567",
+        "image": "https://pbs.twimg.com/media/GG2QljMXoAEWEHe?format=jpg&name=large",
+        "sha256": "00eb5a55747881686dcc359a3ecd6e0608fa76ad75149a6692c9c98c2ea2e998",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.as-web.jp/f1/1138788",
+        "image": "https://cdn-image.as-web.jp/2024/10/16102009/asimg_2024US-McLaren-4_aa670f14c8be97c.jpg",
+        "sha256": "dccf7b3a815ca3c5973c1c709e944c07d640b6e0c5e2689e5c64c66085079469",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://motorsport.uol.com.br/f1/news/f1-mclaren-parte-traseira-do-carro-tera-mais-aerodinamica-em-singapura/10656548/",
+        "image": "https://cdn-9.motorsport.com/images/amp/6D1ppdJ0/s6/il-diffusore-della-mclaren-mcl.jpg",
+        "sha256": "ead1b5dbfde8269d91e54c3e08ba506022be1c0eaf0503c54ec4fead9f3ba563",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-analysis-how-mclaren-have-taken-their-impressive-2023-updates-to.59n4myEjqhTai8yadbAMBs",
+        "views": [],
+        "note": "Estructura lateral expuesta sobre las entradas y cambio de geometría en los brazos superiores."
+      }
+    ]
+  },
+  "2024-mercedes-f1-w15": {
+    "colors": [
+      "#111519",
+      "#ACB3B9",
+      "#02CABC",
+      "#06080B"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "second",
+      "top": "second",
+      "tub": "second",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "accent",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "INEOS",
+      "nose": "PETRONAS",
+      "rear": "PETRONAS",
+      "front": "TeamViewer",
+      "endplate": "Snapdragon",
+      "cockpit": "AMG"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "split",
+      "pod": "ramp",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pushrod-rear",
+      "star-field",
+      "cooling-louvres"
+    ],
+    "notes": "W15 de Russell. La suspensión trasera pasa a empujadores. El asiento se retrasa unos diez centímetros frente al W14. La punta plateada estrecha se separa del elemento principal del ala. Los laterales de la nariz presentan filetes turquesa unidos a la franja sobre el pontón, que se afila hacia la rueda posterior. Halo negro y toma tabicada con borde rojo. La mancha burdeos de INEOS asciende sobre las estrellas y se repite por detrás del ala. En la cenital de Singapur el morro aparece en turquesa especial.",
+    "number": "63",
+    "sources": [
+      {
+        "url": "https://www.formula1.com/en/latest/article/gallery-every-angle-of-the-new-mercedes-w15-challenger.5tCeyYLld8ReOpck6CXMbD",
+        "image": "https://media.formula1.com/image/upload/t_16by9Centre/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/fom-website/2023/Mercedes/W15%20launch/Mercedes-AMG%20W15%20E%20PERFORMANCE%20-%20George%20Russell%20-%20Side%20Profile.webp",
+        "sha256": "3d68d6c550a257db2d37802fcc6cc445e0489c668dee57c2a247a9442bb2ebd8",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://tr.motorsport.com/f1/news/mercedes-buyuk-bir-adim-attigini-dusunse-de-gercekci-kaliyor/10575766/",
+        "image": "https://cdn-5.motorsport.com/images/amp/6gp9ODn0/s1000/lewis-hamilton-mercedes-george.jpg",
+        "sha256": "287c61c6954d6cb08ea649d90717314d4016c783383ffc1646ffbdb6eefee8d2",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-mercedes-w15-mistakes-2024-red-bull.7hJUoEL5RGNG1jwhUsEICQ",
+        "image": "https://media.formula1.com/image/upload/t_16by9Centre/c_lfill%2Cw_3392/q_auto/v1740000001/fom-website/2023/Mercedes/W15%20launch/Mercedes-AMG%20W15%20E%20PERFORMANCE%20-%20Lewis%20Hamilton%20-%20Front%20High.webp",
+        "sha256": "7deb1c497616e440bee5a76b95299073b6a742a14c587200c875360883d596d8",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://it.motorsport.com/f1/news/f1-mercedes-w16-focus-sul-posteriore-per-una-miglior-gestione-gomma/10689907/",
+        "image": "https://cdn-3.motorsport.com/images/amp/6D1J51O0/s6/george-russell-mercedes-f1-w15.jpg",
+        "sha256": "7db4cf1887c24a2ce4d96683e7c1ca945f816d49de1b103f8c3501571f840e7a",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.mercedesamgf1.com/news/in-pictures-the-best-images-from-the-bahrain-gp",
+        "image": "https://images.ctfassets.net/1fvlg6xqnm65/5reomjFJoktoVjeGjv9Gp5/1811b7eb024f974ca67a8a64b938d7a6/M415803.jpg?fm=webp&q=75&w=1920",
+        "sha256": "7e34be6fec10864e7554a3beaab60c0c83d69f58df5c428abd79d9146682d270",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://au.motorsport.com/f1/news/mercedes-not-tempted-to-write-off-2025-for-new-rules-headstart/10661075/",
+        "image": "https://cdn-2.motorsport.com/images/amp/6n9xxlmY/s1000/george-russell-mercedes-f1-w15-2.jpg",
+        "sha256": "1ffb2b9cd25021be02c406f19aac14ff061144f98372880680b2634ae3af57b5",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://es.motorsport.com/f1/news/cambios-coches-austria-mercedes-mclaren-analisis/10630554/",
+        "image": "https://cdn-5.motorsport.com/images/amp/Yv8qRAG0/s1000/mercedes-w15-beam-wing-compari.jpg",
+        "sha256": "e928be3194053cf77467fe60ec51d64ca1a90cdc035fdac91864434763a1ada0",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-analysis-the-major-changes-mercedes-have-made-with-their-w15-in-a-bid.1t0phywYt5RAh63aPZs7V9",
+        "views": [],
+        "note": "Posición del piloto, nueva arquitectura del pontón y suspensión trasera."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-analysis-how-mercedes-have-targeted-their-key-weaknesses-through-the.01qX10KtcigWQeyCCLAYvm",
+        "views": [],
+        "note": "Comparación del anclaje del ala de 2024 con su sucesor."
+      }
+    ]
+  },
+  "2024-williams-fw46": {
+    "colors": [
+      "#10295A",
+      "#1655C4",
+      "#FBFCF9",
+      "#0B121C"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "second",
+      "top": "second",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "second",
+      "mirror": "dark",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "KOMATSU",
+      "cover": "DURACELL",
+      "nose": "Gulf",
+      "rear": "WILLIAMS",
+      "front": "MYPROTEIN",
+      "endplate": "KOMATSU",
+      "cockpit": "Stephens"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "square",
+      "pod": "ramp",
+      "fin": "small",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "copper-airbox"
+    ],
+    "notes": "FW46 de Albon en Baréin. La ancha nariz azul viva se estrecha al final, con filetes rojo y blanco y un pequeño emblema W. El dorso azul marino traza una V blanca hacia la toma rectangular con esquinas redondeadas de color cobre. Las tomas laterales se encajan bajo los espejos y la rampa deja libre una franja larga del suelo. La cuña KOMATSU de azul luminoso apunta hacia la cola. Delante, el ala es de carbono y lleva MYPROTEIN en blanco. La posterior muestra el nombre Williams por delante y Kraken en violeta por detrás.",
+    "number": "23",
+    "sources": [
+      {
+        "url": "https://motorsport.uol.com.br/f1/news/f1-williams-apresenta-o-fw46-seu-carro-de-2024-em-nova-york-veja/10572554/",
+        "image": "https://cdn-9.motorsport.com/images/amp/0RreJrr0/s6/williams-racing-fw46.jpg",
+        "sha256": "2331ea26014ad11c2ccc68cdcd8c3e96c761a4056d3fe3a0c75682bc9c5fe0cc",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://lat.motorsport.com/f1/news/williams-albon-comisarios-investigacion/10647406/",
+        "image": "https://cdn-8.motorsport.com/images/amp/2GzMnZl0/s6/alex-albon-williams-fw46.jpg",
+        "sha256": "5897e5a714db14a1ef7cdd8fca5b7fb4ad6526d12b41a6b55433526bc3817d13",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.it/news/18318/1/f1-2024-presentazione-williams-fw46-il-video-e-tutte-le-immagini",
+        "image": "https://www.formula1.it/admin/foto/f1-2024-presentazione-williams-fw46-il-video-e-tutte-le-immagini-18318-2.jpg",
+        "sha256": "d208f883e588837c43c56726b5f2113af70f049b1a89f9366c02d3444e12493c",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.williamsf1.com/videos/28d95d0b-2323-4b37-933c-82165c64ec79/watch-behind-the-scenes-of-our-fw46-shoot-day",
+        "image": "https://cdn.sanity.io/images/fnx611yr/productionv2/0a5682e00c2b522f1ee1bd154be75f8521399a45-7764x5176.jpg?auto=format&h=600&rect=0%2C403%2C7764%2C4370&w=1066",
+        "sha256": "fa20091938587f018ca26343b63eaa39ba6784be8a2f6d943f099c991de43a37",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/williams-f1-2024-car-appears-at-bahrain-shakedown/10577657/",
+        "image": "https://cdn-8.motorsport.com/images/amp/2d1ZGrwY/s6/williams-fw46-2.jpg",
+        "sha256": "2e246039bbdaca6d821f397ccd3f433a772d95470040260f651165a9c750e318",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/bahrain-f1-testing-tech-photos-explained-day-2/10578903/",
+        "image": "https://cdn.motorsport.com/images/mgl/6n9Oo3mY/s1000/logan-sargeant-williams-fw46.jpg",
+        "sha256": "df2058d210a22c832916f4cde43748d85a190a306dbca26d4aa7aaee0d1f3bb7",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://formula1-data.com/article/williams-on-f1-2024-test-day-1",
+        "image": "https://formula1-data.com/assets/img/uploads/2024/02/williams-on-f1-2024-test-day-1-1.jpg",
+        "sha256": "4992820d47c55dc981cf620696925b9aa7671a9a1da12a7b26809521aa63b93a",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.williamsf1.com/articles/6a31f66c-1ebc-4498-8f71-01809e11de3e/williams-mercedes-fw46-technical-specification-2024",
+        "views": [],
+        "note": "Williams detalla los empujadores delanteros y tirantes traseros."
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/williams-f1-maiden-test-car-details/10577918/",
+        "views": [],
+        "note": "Comparativa entre coche de presentación y primera salida de ensayo."
+      }
+    ]
+  }
+}

@@ -31,7 +31,7 @@ export const steeringIdOf = (asset) => (asset ? `${asset.season}-${asset.teamRef
 
 /** The measured wheel of a manifest car, or null (no entry, or a fallback entry). */
 export const steeringOf = (asset, data = steeringData) => {
-  const row = data?.cars?.[steeringIdOf(asset)];
+  const row = asset?.formulaId ? asset.steering : data?.cars?.[steeringIdOf(asset)];
   return row && row.status === "measured" ? row : null;
 };
 

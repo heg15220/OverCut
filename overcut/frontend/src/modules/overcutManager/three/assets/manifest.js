@@ -13,23 +13,43 @@
  */
 
 import manifest from "../../data/manager-assets.json";
+import { allFormulaCars, formulaChoices, formulaFor, formulaHash, legacyLabel } from "./formulaCars";
 
 const publicBuild = () => process.env.REACT_APP_PUBLIC_BUILD === "true";
 
 /** May this asset be shown in this build? */
-export const allowed = (entry, { isPublic = publicBuild() } = {}) => Boolean(entry) && (!isPublic || entry.riskRipped === false);
+export const allowed = (entry, { isPublic = publicBuild() } = {}) =>
+  Boolean(entry) && (!isPublic || (entry.riskRipped === false && entry.publicCleared !== false));
 
 const base = (data = manifest) => `${process.env.PUBLIC_URL || ""}${data.baseUrl || "/manager-assets/"}`;
 
 /** Absolute URL of a manifest path, versioned by the manifest hash so a new build never reads a stale file. */
-export const assetUrl = (path, data = manifest) => `${base(data)}${path}?v=${data.hash || "0"}`;
+export const assetUrl = (path, data = manifest) => {
+  const formula = data === manifest && /^(cars|thumbs)\/formula\//.test(path);
+  return `${base(data)}${path}?v=${(formula && formulaHash) || data.hash || "0"}`;
+};
 
-export const manifestHash = () => manifest.hash || "0";
+export const manifestHash = () => [manifest.hash, formulaHash].filter(Boolean).join("-") || "0";
 
 /** The processed car of one team in one season, or null. */
 export const carAssetFor = (season, teamRef, options = {}, data = manifest) => {
-  const entry = (data.cars || []).find((car) => car.season === Number(season) && car.teamRef === teamRef);
+  const installed = (data.cars || []).find((car) => car.season === Number(season) && car.teamRef === teamRef);
+  // An installed car always keeps its place. Only the showroom opts into another variant.
+  const entry = data !== manifest ? installed : options.formulaId
+    ? formulaFor(season, teamRef, options.formulaId)
+    : installed || formulaFor(season, teamRef);
   return allowed(entry, options) ? entry : null;
+};
+
+/** Multiple actual chassis in one season. Never substitute another team, season or private asset. */
+export const carChoicesFor = (season, teamRef, options = {}) => {
+  const installed = manifest.cars.find((car) => car.season === Number(season) && car.teamRef === teamRef);
+  const list = allowed(installed, options)
+    ? [{ id: "", label: legacyLabel(season, teamRef) || installed.chassis }]
+    : [];
+  return list.concat(formulaChoices(season, teamRef)
+    .filter((car) => allowed(car, options))
+    .map((car) => ({ id: car.formulaId, label: car.chassis })));
 };
 
 /**
@@ -49,6 +69,7 @@ export const circuitAssetFor = ({ layoutId = null, circuitRef = null, layoutRef 
 /** Every asset a season shows, with author and licence, for the showroom credits (RF-3D-06, criterio 7.2). */
 export const creditsFor = (season, data = manifest) =>
   (data.cars || [])
+    .concat(data === manifest ? allFormulaCars(season).filter((entry) => allowed(entry)) : [])
     .filter((car) => car.season === Number(season))
     .map((car) => ({ teamRef: car.teamRef, chassis: car.chassis, author: car.author, license: car.license, source: car.source, status: car.status }));
 

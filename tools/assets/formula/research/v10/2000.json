@@ -1,0 +1,1474 @@
+{
+  "2000-arrows-a21": {
+    "colors": [
+      "#F78525",
+      "#171516",
+      "#FDFCF6",
+      "#100F0F"
+    ],
+    "pattern": "belt",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "second",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "dark",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "dark",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "orange",
+      "cover": "chello",
+      "nose": "LOST BOYS",
+      "rear": "orange",
+      "front": "REPSOL YPF",
+      "endplate": "chello",
+      "cockpit": "REPSOL YPF"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "triangle",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Naranja continuo desde el morro al hombro del pontón y negro en la cara del radiador. Caja de aire alta con esquinas romas. Letras grandes orange con remate cuadrado, EUROBET en un óvalo al costado, chello en la tapa y REPSOL YPF en la franja negra. Dobles pilones oscuros y llanta de aluminio. La parte inferior de la zaga queda aproximada por la distancia y el desenfoque de las fotos posteriores.",
+    "wheelbaseM": 2.995,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_002",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Pedro De La Rosa. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_003",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Jos Verstappen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.motorsportmagazine.com/articles/historic-racing/classified-spotlight-arrows-a21/",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.gpfans.com/nl/f1-nieuws/65640/arrows-bolide-jos-verstappen-in-de-verkoop/",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jos_Verstappen_2000_Monza_(cropped).jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Pedro_de_la_Rosa_2000_Belgian.jpg",
+        "views": [
+          "top",
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://rmsothebys.com/auctions/lf19/lots/r0053-2000-arrows-a21/",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "a4e5d0ca62f07d487b98",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/479406",
+        "views": [
+          "detail"
+        ],
+        "note": "Alerón en el garaje de Indianápolis, Revs Institute."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/pedro-de-la-rosa-arrows-a21-supertec-during-the-foto-jornal%C3%ADstica/2232115451",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/the-cars-of-marc-gen%C3%A9-minardi-m02-fondmetal-jacques-foto-jornal%C3%ADstica/2232115577",
+        "views": [
+          "top"
+        ],
+        "note": "Parque cerrado en Hungría."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/an-arrows-a21-supertec-lays-some-more-rubber-on-top-foto-jornal%C3%ADstica/2232115340",
+        "views": [
+          "rear"
+        ],
+        "note": "Silueta desenfocada en boxes, útil para proporciones generales."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jos-verstappen-arrows-a21-supertec-and-heinz-harald-foto-jornal%C3%ADstica/2232115081",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Vista lejana del A21 de Verstappen en Hockenheim."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Arrows_A21",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "2000-bar-002": {
+    "colors": [
+      "#FBFAF7",
+      "#D82320",
+      "#D6BA71",
+      "#141621"
+    ],
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "white",
+      "frontEnd": "white",
+      "rearEnd": "white",
+      "mirror": "base",
+      "rim": "silver",
+      "pylon": true
+    },
+    "labels": {
+      "side": "LUCKY STRIKE",
+      "cover": "TELEGLOBE",
+      "nose": "LUCKY STRIKE",
+      "rear": "LUCKY STRIKE",
+      "front": "LUCKIES",
+      "endplate": "SONAX",
+      "cockpit": "Honda"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "round",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Primer BAR de color blanco en los dos lados. Disco rojo de borde dorado y negro sobre el radiador, TELEGLOBE en negro en la cubierta, placa del alerón delantero SONAX, lomo estrecho y borde trasero de pontón con una aleta blanca. Las fotos de Canadá muestran la suspensión en extensión.",
+    "wheelbaseM": 3.1,
+    "sources": [
+      {
+        "url": "https://global.honda/jp/F1/machine/2000_BARHonda002/",
+        "views": [
+          "side"
+        ],
+        "samples": [
+          {
+            "id": "3925f18268eb992968ed",
+            "views": [
+              "side"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.ne.jp/asahi/cyber/pit/sab_2000-2/photo_2000_zonta01.htm",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:BAR_002_Honda_Collection_Hall.jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jacques_Villeneuve_2000_Belgium.jpg",
+        "views": [
+          "top",
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:BAR_002_Zonta_2000_Canadian_GP.jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/477021",
+        "views": [
+          "front"
+        ],
+        "note": "Box de Indianápolis, Revs Institute."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jacques-villeneuve-from-canada-drives-the-lucky-foto-jornal%C3%ADstica/1496651497",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jacques-villeneuve-jock-clear-bar-honda-002-grand-foto-jornal%C3%ADstica/868970018",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Villeneuve en su asiento durante el GP de Austria."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/the-new-formula-one-bar-honda-is-launched-in-london-foto-jornal%C3%ADstica/949452",
+        "views": [
+          "detail"
+        ],
+        "note": "Detalle de la rotulación de la parte superior."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Villeneuve_2000_France_02_PHC.jpg/Search:Team:BAR%20Year:2000/p9x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "92c0df7a6f85d8de52c2",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Francia, Villeneuve. Variante LOOK ALIKE. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Villeneuve_2000_Japan_01_PHC.jpg/Search:Team:BAR%20Year:2000/p14x20",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "0654914518eeaeddf22a",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ],
+        "note": "Suzuka, Villeneuve. Carenado y alerón. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/BAR_002",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://global.honda/en/F1/machine/2000_BARHonda002/",
+        "views": [],
+        "note": "Honda confirma el cambio de identidad y el 555 reducido en la parte alta de la toma."
+      }
+    ]
+  },
+  "2000-benetton-b200": {
+    "colors": [
+      "#2797C9",
+      "#25417D",
+      "#F2F2EB",
+      "#191F39"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "white",
+      "mirror": "white",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "Marconi",
+      "cover": "MILD SEVEN",
+      "nose": "D2",
+      "rear": "MILD SEVEN",
+      "front": "MILD SEVEN",
+      "endplate": "D2",
+      "cockpit": "KOREAN AIR"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "round",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Sustituye el gran óvalo blanco de PLAYLIFE por el fondo celeste de Marconi. KOREAN AIR en el deflector oscuro, D2 negro y rojo en placas y morro. Espejos blancos. La vista del ala posterior conserva el plano central curvado y la fotografía de Mónaco confirma las ranuras bajas.",
+    "wheelbaseM": 3.195,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_010",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_012",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Alexander Wurz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_013",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Alexander Wurz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.formula1.it/scuderia/223/-mild-seven-benetton-playlife",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.racecarsdirect.com/Advert/Details/120766/2000-benetton-b200-formula-1",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://f1-photo.com/Photo/Fisichella_2000_Monaco_01_PHC.jpg/Search%3AGiancarlo%20Fisichella/p52x16",
+        "views": [
+          "rear",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Benetton_F1_2000.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/480102",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Gran Premio de Estados Unidos. Vista elevada lejana, Revs Institute."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/alexander-wurz-of-austria-drives-the-mild-seven-foto-jornal%C3%ADstica/1035560702",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/the-benetton-team-with-the-damaged-car-of-giancarlo-foto-jornal%C3%ADstica/2232116709",
+        "views": [
+          "top",
+          "detail"
+        ],
+        "note": "Parte superior del morro."
+      },
+      {
+        "url": "https://boris-lux.de/04_types/11_f1/f1_00/f100.php?print=yes",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "2000-jaguar-r1": {
+    "colors": [
+      "#155238",
+      "#F8F8F5",
+      "#B91F31",
+      "#123627"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "second",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "gold"
+    },
+    "labels": {
+      "side": "HSBC",
+      "cover": "JAGUAR",
+      "nose": "BECK’S",
+      "rear": "HSBC",
+      "front": "DHL",
+      "endplate": "BECK’S",
+      "cockpit": "WORLDCOM"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Verde británico metalizado con silueta blanca del felino en salto y una cuña blanca fileteada en rojo sobre el pontón. Patrón blanco de alerón con placas laterales verdes y nariz verde sobre pilares verdes. Indicaciones de LEAR delante, WorldCom bajo el espejo y Beck’s en el deflector. La vista frontal sin rotulación corresponde a pruebas.",
+    "wheelbaseM": 3.06,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_019",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Johnny Herbert. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_020",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Johnny Herbert. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_022",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Eddie Irvine. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/the-short-term-pain-alphatauris-60-windtunnel-move-may-cause/",
+        "views": [
+          "top",
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.kgc-automobiles.com/jaguar-r1",
+        "views": [
+          "cockpit"
+        ],
+        "samples": [
+          {
+            "id": "ff98b5591cd133ab1d4f",
+            "views": [
+              "cockpit"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:2000_Jaguar_R1_3.0_Front.jpg",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:2000_Jaguar_R1_3.0_Rear.jpg",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://fr.motorsport.com/f1/news/retro-jaguar-racing-aventure-f1/10559449/",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/monaco-grand-prix-monte-carlo-monaco-1-4-june-2000-foto-jornal%C3%ADstica/2229339534",
+        "views": [
+          "top",
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/johnny-herbert-jaguar-r1-cosworth-during-the-foto-jornal%C3%ADstica/2232112456",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/mika-salo-sauber-c19-petronas-battles-with-johnny-foto-jornal%C3%ADstica/2232116645",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Herbert_2000_Imola_02_PHC.jpg/Search:Team:Jaguar%20Year:2000/p12x20",
+        "views": [
+          "top"
+        ],
+        "samples": [
+          {
+            "id": "072f08c8067a251bb67f",
+            "views": [
+              "top"
+            ]
+          }
+        ],
+        "note": "Imola, Herbert. Cubierta motor y cintura desde arriba. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://boris-lux.de/04_types/11_f1/f1_00/f100.php?print=yes",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ],
+    "missingViews": [
+      "rear"
+    ],
+    "search": "2000 Jaguar R1 F1 rear Grand Prix car photos"
+  },
+  "2000-jordan-ej10": {
+    "colors": [
+      "#F9DD13",
+      "#101112",
+      "#DB3428",
+      "#171613"
+    ],
+    "pattern": "diagonal",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "BENSON & HEDGES",
+      "cover": "Deutsche Post",
+      "nose": "B&H",
+      "rear": "BENSON & HEDGES",
+      "front": "PlayStation",
+      "endplate": "Deutsche Post",
+      "cockpit": "MasterCard"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "triangle",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "hornet",
+      "pod-winglets"
+    ],
+    "notes": "Especificación inicial. Morro alto con dos pilares negros y dibujo de avispa hasta la punta. La base de los pontones es negra con tres barras amarillas oblicuas delante de la rueda trasera. Caja triangular de perímetro amarillo. La línea superior de los laterales desciende hacia la suspensión. La unidad de Trulli aporta las dos vistas opuestas.",
+    "wheelbaseM": 3.05,
+    "sources": [
+      {
+        "url": "https://officinacaira.com/inventory/jordan-ej10-04",
+        "views": [
+          "side",
+          "rear",
+          "rear3q",
+          "detail"
+        ],
+        "samples": [
+          {
+            "id": "e349a9f2da0595cfec51",
+            "views": [
+              "side"
+            ]
+          },
+          {
+            "id": "ba249300f5e820e32549",
+            "views": [
+              "rear"
+            ]
+          },
+          {
+            "id": "364d94aed94c3ca8a261",
+            "views": [
+              "rear3q"
+            ]
+          },
+          {
+            "id": "0bbe2d7e2d1920d59f9e",
+            "views": [
+              "detail"
+            ]
+          },
+          {
+            "id": "34865290bf8f2ce1a3eb",
+            "views": [
+              "detail"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.carandclassic.com/make-an-offer/2000-jordan-ej10-chassis-04-driven-by-jarno-trulli-4XwW2n",
+        "views": [
+          "front3q"
+        ],
+        "samples": [
+          {
+            "id": "af79b365ea5efe853822",
+            "views": [
+              "front3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.officinacaira.com/inventory/jordan-ej10-04",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "aa896702cefa7a727f8a",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://exclusivecarregistry.com/details/jordan/ej10/98000",
+        "views": [
+          "top",
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Frentzen_French_GP_Grid_2000.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.carandclassic.com/es/haz-una-oferta/2000-jordan-ej10-chassis-04-driven-by-jarno-trulli-ndmKN4",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Cinturones y acolchado, EJ10-04."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Jordan_EJ10",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "2000-jordan-ej10b": {
+    "colors": [
+      "#F9DD12",
+      "#131314",
+      "#D83529",
+      "#181717"
+    ],
+    "pattern": "diagonal",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "BENSON & HEDGES",
+      "cover": "Deutsche Post",
+      "nose": "B&H",
+      "rear": "BENSON & HEDGES",
+      "front": "PlayStation",
+      "endplate": "Deutsche Post",
+      "cockpit": "MasterCard"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "triangle",
+      "pod": "slim",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "hornet",
+      "pod-winglets"
+    ],
+    "notes": "Revisión de la segunda mitad de 2000, basada en Spa. Morro largo de arco más suave, entrada elevada sobre pontón estrecho y acabado más compacto en la caída hacia el eje trasero. El alerón delantero conserva las placas amarillas. Las dimensiones de la base EJ10 y de su zaga se usan como aproximación.",
+    "wheelbaseM": 3.05,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_023",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Heinz-Harald Frentzen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_024",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Heinz-Harald Frentzen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_025",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_026",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Heinz-Harald_Frentzen_2000_Belgium.jpg",
+        "views": [
+          "top",
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://officinacaira.com/inventory/jordan-ej10-04",
+        "views": [
+          "rear",
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "ba249300f5e820e32549",
+            "views": [
+              "rear"
+            ]
+          },
+          {
+            "id": "364d94aed94c3ca8a261",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ],
+        "note": "EJ10-04, comparativa del ala posterior de la familia."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jarno-trulli-from-italy-driving-the-benson-and-foto-jornal%C3%ADstica/2275823642",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jarno-trulli-of-italy-driving-the-benson-and-hedges-foto-jornal%C3%ADstica/1396249596",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jarno-trulli-of-italy-driving-the-benson-and-hedges-foto-jornal%C3%ADstica/1396249595",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Jordan_EJ10",
+        "views": [],
+        "note": "Referencia de batalla del EJ10 como aproximación."
+      },
+      {
+        "url": "https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/476712",
+        "views": [
+          "side"
+        ],
+        "note": "Indianápolis, archivo Revs Institute.",
+        "samples": [
+          {
+            "id": "4af187af5993911a1895",
+            "views": [
+              "side"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.autoweek.com/news/a2126236/so-does-jordan/",
+        "views": [],
+        "note": "Revisión aerodinámica y fecha prevista del estreno."
+      }
+    ]
+  },
+  "2000-mclaren-mp4-15": {
+    "colors": [
+      "#BFC4CB",
+      "#151518",
+      "#DD2224",
+      "#111215"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "second",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "base",
+      "frontEnd": "second",
+      "rearEnd": "second",
+      "mirror": "base",
+      "rim": "silver",
+      "pylon": true
+    },
+    "labels": {
+      "side": "West",
+      "cover": "Mobil 1",
+      "nose": "Mobil 1",
+      "rear": "West",
+      "front": "Mobil",
+      "endplate": "Schüco",
+      "cockpit": "Mercedes-Benz"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "El reflejo plata se concentra en el lomo de la tapa del motor y en el panel ovalado de West. Costado negro más alto que el del MP4/14, dos chevrones rojo anaranjado sobre cada pontón y punta roja. Dos pilones claros y flaps oscuros. El ligero alabeo del plano trasero se aprecia en la unidad conservada.",
+    "wheelbaseM": 3.145,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_028",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_029",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, David Coulthard. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_031",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Mika Hakkinen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.joemacari.com/stock/mclaren-mp415a/10005222",
+        "views": [
+          "rear",
+          "top"
+        ],
+        "samples": [
+          {
+            "id": "5c24252c5c1bfa5f67ea",
+            "views": [
+              "rear"
+            ]
+          },
+          {
+            "id": "5bbf895dc8381eea2fc0",
+            "views": [
+              "top"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Mika_H%C3%A4kkinen_2000_United_States_Grand_Prix.jpg",
+        "views": [
+          "top",
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/614784",
+        "views": [
+          "front"
+        ],
+        "note": "Salida de boxes, Revs Institute."
+      },
+      {
+        "url": "https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/477182",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Indianápolis, Revs Institute."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/McLaren_MP4/15",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "2000-minardi-m02": {
+    "colors": [
+      "#E3F229",
+      "#313483",
+      "#99A8AF",
+      "#18171A"
+    ],
+    "pattern": "waves",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "second",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "GP 250",
+      "cover": "Telefónica",
+      "nose": "Telefónica",
+      "rear": "Telefónica",
+      "front": "FONDMETAL",
+      "endplate": "Telefónica",
+      "cockpit": "PSN"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "triangle",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Amarillo lima con relámpagos azul violeta y plata que cruzan el lateral y el deflector. El alerón delantero prolonga el color claro del morro y el trasero lleva la palabra Telefónica sobre azul. Fondo abombado en el pontón y dos canaletas metálicas alrededor de los escapes superiores. Gran entrada triangular y retrovisores azules.",
+    "wheelbaseM": 3.03,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_032",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Marc Gene. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_033",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Marc Gene. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_036",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Gaston Mazzacane. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://x.com/CrystalRacing/status/1673555756657033216",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.formulawebmagazine.com/f1team/227/telefnica-minardi-fondmetal",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Mazzacane_en_Minardi_F1_2000.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/476990",
+        "views": [
+          "side"
+        ],
+        "note": "Gran Premio de Estados Unidos. Revs Institute."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/marc-gene-of-spain-drives-the-telefonica-minardi-foto-jornal%C3%ADstica/594609197",
+        "views": [
+          "top"
+        ],
+        "note": "Salida de boxes en Imola."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/german-grand-prix-hockenheim-germany-28-30-july-2000-foto-jornal%C3%ADstica/2230367082",
+        "views": [
+          "rear3q",
+          "rear"
+        ],
+        "note": "M02 de Marc Gené en la hierba de Hockenheim."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Minardi_M02",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "2000-prost-ap03": {
+    "colors": [
+      "#1D3383",
+      "#131E4C",
+      "#EED82B",
+      "#15172F"
+    ],
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "#C72632",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "YAHOO!",
+      "cover": "GAULOISES",
+      "nose": "TOTAL",
+      "rear": "GAULOISES",
+      "front": "GAULOISES",
+      "endplate": "Bridgestone",
+      "cockpit": "BIC"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Azul profundo metalizado y YAHOO! amarillo sobre los laterales de 2000. AGFA y BIC en el hombro delantero y PlayStation en el deflector. Placas de punta bajas, espejos rojos, culata de sección delgada, salidas de escape ovaladas en dos escudos de metal pulido.",
+    "wheelbaseM": 3.05,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_037",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Jean Alesi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_038",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Jean Alesi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_039",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Nick Heidfeld. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_040",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Nick Heidfeld. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://lat.motorsport.com/f1/news/prost-equipo-f1-cierre-historia/10570022/",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Prost_AP03_-_%C3%89chappements_sur%C3%A9lev%C3%A9s_-_R%C3%A9tromobile_2025.jpg",
+        "views": [
+          "top",
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Prost_Grand_Prix_07.jpg",
+        "views": [
+          "front",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/477239",
+        "views": [
+          "front"
+        ],
+        "note": "Garaje de Indianápolis, Revs Institute."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Heidfeld_2000_Austria_01_PHC.jpg/Search:Team:Prost%20Year:2000/p8x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "1733373341881524a23a",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Austria, Heidfeld. Difusor y ala trasera. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Prost_AP03",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "2000-sauber-c19": {
+    "colors": [
+      "#263777",
+      "#2AAEAA",
+      "#F9D52A",
+      "#151D39"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "dark",
+      "frontEnd": "second",
+      "rearEnd": "base",
+      "mirror": "#CE2237",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "Red Bull",
+      "nose": "CATIA",
+      "rear": "parmalat",
+      "front": "Red Bull",
+      "cockpit": "parmalat",
+      "endplate": "BRIDGESTONE"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "twin-keel",
+      "pod-winglets"
+    ],
+    "notes": "Primer Sauber con quilla doble. Dos zonas de anclaje a los lados del morro liberan la parte central. Azul metálico con remate amarillo en la punta y bocas de freno oscuras. El dorsal ocupa el extremo amarillo, PETRONAS la franja turquesa de borde ascendente y parmalat el panel del deflector. Ala posterior con distintas decoraciones según carrera.",
+    "wheelbaseM": 3.02,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_042",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Pedro Diniz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_044",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Mika Salo. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.pinterest.com/pin/440649144769963597/",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.salracing.com/f1-cars-for-sale/2025/1/2000-sauber-c19-07",
+        "views": [
+          "rear",
+          "cockpit"
+        ],
+        "samples": [
+          {
+            "id": "8833014ce643851ecf17",
+            "views": [
+              "rear"
+            ]
+          },
+          {
+            "id": "e3892194d318be4918f7",
+            "views": [
+              "cockpit"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.pinterest.com/pin/440649144769906093/",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.pinterest.com/pin/440649144769963678/",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Sauber_C19_front_suspension_2013_Malaysia.jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Sauber_C19-2000.jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://cdm17257.contentdm.oclc.org/digital/collection/p17257coll1/id/480871",
+        "views": [
+          "detail"
+        ],
+        "note": "Ala trasera en el garaje. Revs Institute."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/pedro-diniz-sauber-c19-petronas-during-the-belgian-foto-jornal%C3%ADstica/2232116853",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa, Diniz. Tres cuartos de zaga en la curva."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Sauber_C19",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/the-twin-keel-car-that-took-sauber-to-new-heights-5113953/5113953/",
+        "views": [],
+        "note": "Primera utilización documentada de la quilla doble."
+      }
+    ]
+  },
+  "2000-williams-fw22": {
+    "colors": [
+      "#F3F4F4",
+      "#15244A",
+      "#A8AFB3",
+      "#10141E"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "second",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "second",
+      "rearEnd": "second",
+      "mirror": "base",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "COMPAQ",
+      "cover": "Allianz",
+      "nose": "BMW Power",
+      "rear": "COMPAQ",
+      "front": "NORTEL",
+      "endplate": "Castrol",
+      "cockpit": "VELTINS"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Primer año del BMW Williams blanco. Azul oscuro sobre el airbox y en el panel de COMPAQ de los pontones, que se prolonga en una franja estrecha hacia el morro. Entradas de refrigeración angulosas, pontones de desarrollo horizontal y dos pilones claros sobre plano frontal azul. Alerón trasero plano con texto blanco.",
+    "wheelbaseM": 3.195,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_048",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Jenson Button. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2000_01&page=1#2000_01_049",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Jenson Button. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.bmw-m.com/en/topics/magazine-article-pool/legendaere-rennwagen-bmw-m.html",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.pinterest.com/pin/440649144769977581/",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.pinterest.com/pin/bmwwilliams-fw22-formula-one-car-2000--364228688588806077/",
+        "views": [
+          "top",
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:2000_Williams_FW22_SCD24.jpg",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:2000_Williams_FW22_(12683512575).jpg",
+        "views": [
+          "top",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/RalfSchumacher_2000_Belgium_01_PHC.jpg/Search:Team:Williams%20Year:2000/p14x20",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "e819a123da8ac17cce17",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ],
+        "note": "Spa, Ralf Schumacher. Alerón y tirantes desde atrás. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jenson-button-williams-fw22-bmw-takes-a-trip-across-foto-jornal%C3%ADstica/2232115822",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Monza, Button. Detalle del tren posterior sobre la grava."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Williams_FW22",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ],
+    "missingViews": [
+      "rear"
+    ],
+    "search": "2000 Williams FW22 F1 rear Grand Prix car photos"
+  }
+}

@@ -1,0 +1,442 @@
+{
+  "2002-arrows-a23": {
+    "colors": [
+      "#F1761B",
+      "#161619",
+      "#FEF9EF",
+      "#101110"
+    ],
+    "pattern": "belt",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "second",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "dark",
+      "frontEnd": "base",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "rim": "base",
+      "sill": "second",
+      "pylon": true
+    },
+    "labels": {
+      "side": "orange",
+      "cover": "COSWORTH",
+      "nose": "BRIDGESTONE",
+      "rear": "orange",
+      "front": "Red Bull",
+      "endplate": "orange",
+      "cockpit": "LOST BOYS"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "round",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "high"
+    },
+    "special": [
+      "twin-keel",
+      "pod-winglets"
+    ],
+    "notes": "Quilla doble de sección grande y abertura central muy marcada. En el A23 el alerón delantero se curva hacia el suelo entre dos puntales naranja. Perfil negro elevado en los costados del morro, dos entradas angulosas en los pontones y placa de carga delantera alta y corta. Aros de las llantas naranjas. En Francia se ve la distribución del texto sobre el lateral.",
+    "wheelbaseM": 3.08,
+    "sources": [
+      {
+        "url": "https://www.autosport.com/general/news/2002-french-gp-ii-4969550/4969550/",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2002-german-gp-i-4969570/4969570/",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.pinterest.com/pin/440649144770046953/",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/general/news/2002-german-gp-ii-4969578/4969578/",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Heinz-Harald_Frentzen_2002_French_Gran_Prix.jpg",
+        "views": [
+          "rear3q",
+          "side"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:36_Photo14_13A.jpg",
+        "views": [
+          "front",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Frentzen_Bernoldi_France_2002.jpg",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/enrique-bernoldi-from-brazil-drives-the-orange-foto-jornal%C3%ADstica/1397694857",
+        "views": [
+          "top",
+          "cockpit"
+        ],
+        "note": "Bernoldi en la Nouvelle Chicane."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Frentzen_2002_Monaco_01_PHC.jpg/Search:Team:Arrows%20Year:2002/p8x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "0578be42a71a7943aa0c",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Mónaco, Frentzen. Suspensión y alerón. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Arrows_A23",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/852/arrows-a23",
+        "views": [],
+        "note": "Explicación del montaje de la suspensión delantera."
+      }
+    ]
+  },
+  "2002-ferrari-f2001b": {
+    "colors": [
+      "#E01E21",
+      "#F8F8F3",
+      "#FFD125",
+      "#17161A"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "white",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "silver",
+      "sill": "base",
+      "pylon": true
+    },
+    "labels": {
+      "side": "vodafone",
+      "cover": "Marlboro",
+      "nose": "Shell",
+      "rear": "Marlboro",
+      "front": "vodafone",
+      "endplate": "AMD",
+      "cockpit": "Shell"
+    },
+    "shape": {
+      "nose": "low",
+      "intake": "triangle",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "F2001B de las primeras pruebas de 2002. Morro curvado con caída muy marcada, pilones cortos, entrada triangular y pontón de hombro alto del F2001. La librea ya lleva el gran anillo blanco de Vodafone sobre rojo y el panel blanco en el deflector. Dimensiones de referencia del F2001, sin utilizar la geometría del posterior F2002.",
+    "wheelbaseM": 3.01,
+    "lengthM": 4.445,
+    "widthM": 1.796,
+    "sources": [
+      {
+        "url": "https://sport.sky.it/formula-1/2023/08/11/f1-ferrari-schumacher-asta",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.jeremycliff.com/schumacherf1",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.motorauthority.com/news/1140481_ferrari-f2001b-f1-race-car-driven-by-michael-schumacher-for-sale",
+        "views": [
+          "rear",
+          "rear3q",
+          "side"
+        ],
+        "samples": [
+          {
+            "id": "947cbfc2ddcc67e90118",
+            "views": [
+              "rear"
+            ]
+          },
+          {
+            "id": "bc2debbeb647b095ca07",
+            "views": [
+              "rear3q",
+              "side"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://autos.yahoo.com/2002-ferrari-f2001b-formula-1-133000312.html",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "cbfdba9258d845a6205a",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://tn.com.ar/autos/novedades/2023/07/31/una-mitica-ferrari-de-michael-schumacher-sale-a-subasta-y-se-espera-una-puja-multimillonaria/",
+        "views": [
+          "top",
+          "cockpit"
+        ],
+        "note": "Cenital parcial de la apertura del cockpit y los hombros laterales."
+      },
+      {
+        "url": "https://www.salracing.com/story/2023/8/the-2001-ferrari-2001b",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/ferrari-f2001b-during-the-rm-sothebys-auto-auction-foto-jornal%C3%ADstica/1608507158",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "note": "Exposición de la subasta de Monterey."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Ferrari_F2001",
+        "views": [],
+        "note": "Referencia de batalla, longitud, anchura del F2001 como aproximación."
+      }
+    ]
+  },
+  "2002-jaguar-r3b": {
+    "colors": [
+      "#176446",
+      "#F6F4EF",
+      "#BF222C",
+      "#0C3025"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "white",
+      "frontEnd": "white",
+      "rearEnd": "white",
+      "mirror": "base",
+      "rim": "gold",
+      "sill": "base"
+    },
+    "labels": {
+      "side": "HSBC",
+      "cover": "JAGUAR",
+      "nose": "BECK’S",
+      "rear": "HSBC",
+      "front": "EDS",
+      "endplate": "AT&T",
+      "cockpit": "AT&T"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "triple-keel",
+      "pod-winglets"
+    ],
+    "notes": "Evolución estrenada en Silverstone. Revisados el plano delantero, los deflectores, el suelo y el carenado del motor. El deflector lateral mantiene la insignia diagonal de Beck’s y el pontón lleva una pastilla blanca con filete rojo. Las tomas en pista fijan la variante y la unidad R3 de colección sirve como guía de la zona del difusor. Se conserva la disposición delantera de tres quillas del R3.",
+    "wheelbaseM": 3.19,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2002_04&page=1#2002_04_019",
+        "views": [
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Pedro De La Rosa. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2002_04&page=1#2002_04_020",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Pedro De La Rosa. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2002_04&page=1#2002_04_021",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Pedro De La Rosa. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2002_04&page=1#2002_04_022",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Pedro De La Rosa. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2002_04&page=1#2002_04_023",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Pedro De La Rosa. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2002_04&page=1#2002_04_025",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Eddie Irvine. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.salracing.com/f1-cars-for-sale/2026/1/2002-jaguar-r3-06",
+        "views": [
+          "rear",
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "64017a4922df7083c617",
+            "views": [
+              "rear"
+            ]
+          },
+          {
+            "id": "d3a1ba478c0c3df22b48",
+            "views": [
+              "front"
+            ]
+          }
+        ],
+        "note": "Trasera de R3-06, referencia de familia."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/pedro-de-la-rosa-jaguar-cosworth-r3b-french-grand-foto-jornal%C3%ADstica/2179540499",
+        "views": [
+          "top"
+        ],
+        "note": "R3B de Pedro de la Rosa en Francia."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/eddie-irvine-jaguar-cosworth-r3b-finished-10th-foto-jornal%C3%ADstica/2175954267",
+        "views": [
+          "front"
+        ],
+        "note": "Irvine en Indianápolis."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Graphics_2002_Italy_05_PHC.jpg/Search:Team:Jaguar%20Year:2002/p7x20",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "samples": [
+          {
+            "id": "7e378f1a405cb2f05efb",
+            "views": [
+              "cockpit",
+              "detail"
+            ]
+          }
+        ],
+        "note": "Monza. Volante y guante al detalle. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Irvine_2002_Hungary_02_PHC.jpg/Search:Team:Jaguar%20Year:2002/p16x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "da7332f3e611bb43832a",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Hungría, Irvine. Zaga de la revisión B. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/pedro-de-la-rosa-jaguar-r3b-retired-with-broken-foto-jornal%C3%ADstica/2172334339",
+        "views": [
+          "rear"
+        ],
+        "note": "Spa, De la Rosa. En recta sobre el piano."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/japanese-grand-prix-suzuka-japan-11-13-october-2002-foto-jornal%C3%ADstica/2229445527",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Suzuka, Pedro de la Rosa. Vista del ala, capó y difusor de la revisión del segundo semestre."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Jaguar_R3",
+        "views": [],
+        "note": "Referencia de batalla del R3 como aproximación."
+      },
+      {
+        "url": "https://www.atlasf1.com/2002/bri/scarborough.html",
+        "views": [],
+        "note": "Descripción de la revisión de Silverstone."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2003/feb26/scarborough.html",
+        "views": [],
+        "note": "Diferencia entre la quilla triple del R3 y la simple del R4."
+      }
+    ]
+  }
+}

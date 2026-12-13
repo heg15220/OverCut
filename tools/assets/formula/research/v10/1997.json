@@ -1,0 +1,1141 @@
+{
+  "1997-arrows-a18": {
+    "colors": [
+      "#F6F7F9",
+      "#244C94",
+      "#D2242D",
+      "#141C31"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "accent",
+      "frontEnd": "base",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "rim": "silver",
+      "pylon": true
+    },
+    "labels": {
+      "side": "zepter",
+      "cover": "DANKA",
+      "nose": "DANKA",
+      "rear": "Power Horse",
+      "front": "Bridgestone",
+      "endplate": "Power Horse",
+      "cockpit": "YAMAHA"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "round",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [],
+    "notes": "Dos pilones altos sostienen un ala blanca con borde rojo. La banda azul nace en lo alto del morro, baja al flanco del monocasco y envuelve el borde del pontón. Zepter en el blanco inferior, Parmalat en los deflectores y DANKA centrado en el capó, boquilla circular azul. La zaga se aproxima desde una toma oblicua bajo la lluvia.",
+    "wheelbaseM": 3,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_02&page=1#1997_02_001",
+        "views": [
+          "front3q"
+        ],
+        "note": "Barcelona, Pedro Diniz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_02&page=1#1997_02_003",
+        "views": [
+          "detail"
+        ],
+        "note": "Barcelona, Damon Hill. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_03&page=1#1997_03_001",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Pedro Diniz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_03&page=1#1997_03_002",
+        "views": [
+          "side"
+        ],
+        "note": "Spa-Francorchamps, Damon Hill. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_03&page=1#1997_03_003",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Damon Hill. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Arrows_A18_-_Brands_Hatch_2018_(2).jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Autosport_International_2003_(283781728).jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Autosport_International_2003_(283847347).jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://racecarsdirect.com/Advert/Details/84359/arrows-a18-f1-ex-damon-hill",
+        "views": [
+          "top",
+          "detail"
+        ],
+        "samples": [
+          {
+            "id": "4b5ff037e9a476a66713",
+            "views": [
+              "top",
+              "detail"
+            ]
+          }
+        ],
+        "note": "Parte superior del morro y elementos del alerón delantero."
+      },
+      {
+        "url": "https://racecarsdirect.com/Advert/Details/82129/arrows-a18-f1--97-yamaha-v10",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "8424487d684b1a556f80",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Hill_1997_England_01_PHC.jpg/Search:Team:Arrows%20Year:1997/p6x20",
+        "views": [
+          "rear3q",
+          "top"
+        ],
+        "samples": [
+          {
+            "id": "edef9778e333c2c2e030",
+            "views": [
+              "rear3q",
+              "top"
+            ]
+          }
+        ],
+        "note": "Silverstone, Hill. Ala trasera y cubierta vistas desde arriba. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/pedro-diniz-arrows-yamaha-a18-grand-prix-of-france-foto-jornal%C3%ADstica/898052216",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Nevers, Diniz. Ala posterior con BRIDGESTONE."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/pedro-diniz-arrows-a18-yamaha-follows-heinz-harald-foto-jornal%C3%ADstica/2231897705",
+        "views": [
+          "rear"
+        ],
+        "note": "Hungaroring, Diniz. Rotulación de zaga y carrocería vistas a contraluz."
+      },
+      {
+        "url": "https://www.f1-fansite.com/f1-cars/arrows-a18-specs-info/",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1997-jordan-197": {
+    "colors": [
+      "#FFD321",
+      "#181716",
+      "#B72B26",
+      "#121111"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "accent",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "B&H",
+      "cover": "PEUGEOT",
+      "nose": "B&H",
+      "rear": "BENSON & HEDGES",
+      "front": "TOTAL",
+      "endplate": "s.Oliver",
+      "cockpit": "Benson & Hedges"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "snake",
+      "pod-winglets"
+    ],
+    "notes": "Serpiente de escamas negras en los flancos, dos ojos verdes sobre las mejillas y escamas en torno a la punta. El trazo rojo llega hasta la cabina. Toma oval apaisada roja sobre tapa amarilla con EXCALIBUR en arco, llantas negras y franja dorada. La configuración de Canadá varía en las inscripciones. La vista superior sale de una toma alta oblicua.",
+    "wheelbaseM": 2.95,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_02&page=1#1997_02_013",
+        "views": [
+          "front3q"
+        ],
+        "note": "Barcelona, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_02&page=1#1997_02_014",
+        "views": [
+          "side"
+        ],
+        "note": "Barcelona, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_03&page=1#1997_03_013",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Spa-Francorchamps, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://de.motorsport.com/f1/news/vor-20-jahren-fahrer-und-teams-der-formel-1-saison-1997-871438/871438/",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/gary-anderson-podcast-jordans-rollercoaster-1997/",
+        "views": [
+          "rear3q",
+          "top"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jordan_197_F1_Peugeot.JPG",
+        "views": [
+          "front"
+        ],
+        "note": "Vehículo conservado."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Fisichella_1997_Imola_02_PHC.jpg/Search:Team:Jordan%20Year:1997/p6x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "ace93ccb4cb09a6bab2b",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Imola, Fisichella. Plano inferior amarillo. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Jordan_1997_Argentina_01_PHC.jpg/Search:Team:Jordan%20Year:1997/p10x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "3e19bedb20f948c84563",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Argentina. Silueta de las dos unidades. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Jordan_197",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1997-lola-t97-30": {
+    "colors": [
+      "#142E6C",
+      "#FAF9F3",
+      "#FF9E25",
+      "#B91F2D"
+    ],
+    "pattern": "blocks",
+    "paint": {
+      "nose": "dark",
+      "top": "second",
+      "tub": "base",
+      "pod": "accent",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "accent",
+      "rim": "gold"
+    },
+    "labels": {
+      "side": "PENNZOIL",
+      "cover": "MasterCard",
+      "nose": "Safra",
+      "rear": "MasterCard",
+      "front": "Men's Health",
+      "endplate": "Men's Health",
+      "cockpit": "LYCRA"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [],
+    "notes": "Melbourne. Morro ancho y descendente de lomo blanco y costados rojos. Alerón delantero rojo sobre dos pilones azules. Pontones con hombros blancos y laterales naranja, deflectores azules bajos y pincelada roja en la caída del carenado. Se infiere la planta desde encima del morro y la zaga desde las tomas lejanas de Rosset.",
+    "wheelbaseM": 3,
+    "lengthM": 4.5,
+    "sources": [
+      {
+        "url": "https://fr.motorsport.com/f1/news/lola-retour-fiasco-carriere-sospiri/4774761/",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://motorsport.uol.com.br/f1/news/especial-a-historia-da-equipe-de-f1-que-fracassou-mesmo-com-nomes-fortes-por-tras/4773773/",
+        "views": [
+          "side"
+        ],
+        "samples": [
+          {
+            "id": "25ba9b6ee25939085547",
+            "views": [
+              "side"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.speedweek.com/a/formel-1/vor-25-jahren-wie-lola-in-der-formel-1-versagte",
+        "views": [
+          "front3q",
+          "cockpit"
+        ],
+        "samples": [
+          {
+            "id": "6b7d89ce46111765c107",
+            "views": [
+              "front3q",
+              "cockpit"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:F1Lola1997.jpg",
+        "views": [
+          "side",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Ricardo_Rosset_at_1997_Australian_Grand_Prix_cropped.jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/what-happens-when-your-big-f1-break-spirals-into-a-farce/4772508/",
+        "views": [
+          "front",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://exclusivecarregistry.com/details/lola/t9730/90885",
+        "views": [
+          "front3q"
+        ],
+        "note": "Pareja de coches conservados."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/lola-t97-30-ford-steering-wheel-and-cockpit-during-foto-jornal%C3%ADstica/2159047562",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/lola-t97-30-ford-steering-wheel-and-cockpit-during-foto-jornal%C3%ADstica/2159047547",
+        "views": [
+          "top",
+          "detail"
+        ],
+        "note": "Parte superior del habitáculo."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/vincenzo-sospiri-lola-t97-30-ford-during-the-foto-jornal%C3%ADstica/2159047466",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/ricardo-rosset-mastercard-lola-t97-30-formula-one-foto-jornal%C3%ADstica/2229129918",
+        "views": [
+          "rear"
+        ],
+        "note": "Ala trasera y ancho entre ruedas de Ricardo Rosset desde la salida de curva, fotografía lejana."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Lola_T97/30",
+        "views": [],
+        "note": "Referencia de batalla, longitud."
+      }
+    ],
+    "missingViews": [
+      "rear3q"
+    ],
+    "search": "1997 Lola T97/30 F1 rear three quarter Grand Prix car photos"
+  },
+  "1997-minardi-m197": {
+    "colors": [
+      "#F8F9F4",
+      "#161A23",
+      "#F9C613",
+      "#DA2230"
+    ],
+    "pattern": "belt",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "#3375AA",
+      "frontWing": "accent",
+      "rearWing": "accent",
+      "frontEnd": "accent",
+      "rearEnd": "second",
+      "mirror": "#64B3CF",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "ROCES",
+      "cover": "MILD SEVEN",
+      "nose": "Beta",
+      "rear": "FONDMETAL",
+      "front": "Bridgestone",
+      "endplate": "BOSSINI",
+      "cockpit": "DOIMO"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "triangle",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [],
+    "notes": "Decoración de la segunda mitad de campaña. MILD SEVEN sobre la toma bicolor, DOIMO sobre la banda negra longitudinal, ROCES sobre el panel blanco. Fondo amarillo con VALLEVERDE FORMULA en negro. Flaps del morro entre pilares amarillos divergentes. Vista de planta reconstruida a partir del ángulo elevado.",
+    "wheelbaseM": 2.9,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_02&page=1#1997_02_021",
+        "views": [
+          "front3q"
+        ],
+        "note": "Barcelona, Ukyo Katayama. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_02&page=1#1997_02_023",
+        "views": [
+          "detail"
+        ],
+        "note": "Barcelona, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_03&page=1#1997_03_019",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Ukyo Katayama. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_03&page=1#1997_03_020",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Spa-Francorchamps, Ukyo Katayama. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_03&page=1#1997_03_022",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Tarso Marques. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.formulapassion.it/motorsport/formula-1/f1-buon-compleanno-jarno-trulli",
+        "views": [
+          "front",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.goodwood.com/grr/f1/minardi-the-ultimate-f1-underdog/",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/we-rank-every-minardi-f1-driver/",
+        "views": [
+          "top",
+          "front3q"
+        ],
+        "samples": [
+          {
+            "id": "2254f9eda2dda18b8a84",
+            "views": [
+              "top",
+              "front3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Minardi_M197.jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/giancarlo-fisichella-jordan-197-peugeot-is-spun-foto-jornal%C3%ADstica/2231898721",
+        "views": [
+          "rear"
+        ],
+        "note": "Buenos Aires. Al fondo se ve la cara posterior del plano de FONDMETAL del Minardi de Katayama, el JS45 tapa los bajos."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Minardi_M197",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1997-prost-js45": {
+    "colors": [
+      "#163F94",
+      "#0D2052",
+      "#F5C532",
+      "#16182B"
+    ],
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "white",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "gold"
+    },
+    "labels": {
+      "side": "GAULOISES",
+      "cover": "CANAL+",
+      "nose": "elf",
+      "rear": "GAULOISES",
+      "front": "GAULOISES",
+      "endplate": "Bridgestone",
+      "cockpit": "BIC"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "JS45 de motor Mugen Honda. Monocasco alto en azul francés metalizado, dos pilares anchos azules, placa delantera blanca y llanta dorada multipalo. BIC en óvalo amarillo sobre la entrada. ALCATEL sobre banda blanca baja, pontón con GAULOISES Blondes y alerón trasero a juego. En algunas carreras los textos de la marca cambian.",
+    "wheelbaseM": 2.995,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_02&page=1#1997_02_025",
+        "views": [
+          "front3q",
+          "cockpit"
+        ],
+        "note": "Barcelona, Shinji Nakano. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_02&page=1#1997_02_026",
+        "views": [
+          "side"
+        ],
+        "note": "Barcelona, Shinji Nakano. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_02&page=1#1997_02_027",
+        "views": [
+          "detail"
+        ],
+        "note": "Barcelona, Olivier Panis. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_03&page=1#1997_03_023",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Shinji Nakano. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/gallery-f1-teams-that-became-defunct-in-the-last-25-years-889186/889186/",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Prost_Mugen_Honda_JS45.jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://exclusivecarregistry.com/details/prost/js45/98154",
+        "views": [
+          "top",
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://exclusivecarregistry.com/model/prost/js45",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "b7eb43f6a15a04f1b5fe",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/giancarlo-fisichella-jordan-197-peugeot-is-spun-foto-jornal%C3%ADstica/2231898721",
+        "views": [
+          "rear"
+        ],
+        "note": "Buenos Aires. Cara posterior del ala de BRIDGESTONE y eje trasero junto al incidente."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/olivier-panis-prost-js45-mugen-honda-during-the-foto-jornal%C3%ADstica/2231898411",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Interlagos, Panis. Llamas de escape y lateral del difusor."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Prost_JS45",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1997-sauber-c16": {
+    "colors": [
+      "#18377A",
+      "#26BCC1",
+      "#FBD12C",
+      "#151D35"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "white",
+      "rearWing": "white",
+      "frontEnd": "base",
+      "rearEnd": "white",
+      "mirror": "accent",
+      "rim": "silver",
+      "pylon": true
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "Red Bull",
+      "nose": "Red Bull",
+      "rear": "PETRONAS",
+      "front": "Red Bull",
+      "endplate": "PETRONAS"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "triangle",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Alerón frontal blanco con letras rojas, puntal doble, punta amarilla y entrada superior con lados casi rectos. Barras turquesa sobre azul metálico en el gran deflector y frente de los pontones. Se conserva la rotulación de 1997 sin la marca Ford de su antecesor. El cockpit del C16A restaurado sirve de apoyo.",
+    "wheelbaseM": 2.94,
+    "lengthM": 4.41,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_02&page=1#1997_02_029",
+        "views": [
+          "side"
+        ],
+        "note": "Barcelona, Johnny Herbert. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_02&page=1#1997_02_031",
+        "views": [
+          "detail"
+        ],
+        "note": "Barcelona, Gianni Morbidelli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_03&page=1#1997_03_026",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Johnny Herbert. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_03&page=1#1997_03_027",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Johnny Herbert. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://lat.motorsport.com/f1/news/sauber-historia-coches-formula1/10558943/",
+        "views": [
+          "front",
+          "front3q"
+        ],
+        "samples": [
+          {
+            "id": "379ed9318eca1aaf20aa",
+            "views": [
+              "front",
+              "front3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://noticias.autocosmos.com.ar/2021/09/13/norberto-fontana-encontro-su-f1-a-la-venta-y-pregunto-a-cuanto-lo-venden",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Sauber_C16-1997.jpg",
+        "views": [
+          "front",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Hangar-7_(15258470752).jpg",
+        "views": [
+          "top",
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://racecarsdirect.com/Advert/Details/148323/f1-sauber-c16a-01-1997-rolling-chassis",
+        "views": [
+          "cockpit",
+          "rear3q",
+          "detail"
+        ],
+        "samples": [
+          {
+            "id": "fc07206a479fdd3417fa",
+            "views": [
+              "cockpit"
+            ]
+          },
+          {
+            "id": "fd234c0d0b6cc8710422",
+            "views": [
+              "rear3q"
+            ]
+          },
+          {
+            "id": "177cf80717627f559abb",
+            "views": [
+              "detail"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Sauber_1997_Germany_01_PHC.jpg/Search:Team:Sauber%20Year:1997/p11x20",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "2065acc87ae5c5b3f7a4",
+            "views": [
+              "front"
+            ]
+          }
+        ],
+        "note": "Alemania, ambos Sauber en paralelo. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/johnny-herbert-sauber-c16-petronas-during-the-foto-jornal%C3%ADstica/2231897161",
+        "views": [
+          "rear"
+        ],
+        "note": "Nürburgring, Herbert. Plano trasero ligeramente desplazado hacia la derecha."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Sauber_C16",
+        "views": [],
+        "note": "Referencia de batalla, longitud."
+      }
+    ]
+  },
+  "1997-stewart-sf01": {
+    "colors": [
+      "#F8FAF9",
+      "#16315F",
+      "#BF233A",
+      "#202436"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "white",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "HSBC",
+      "cover": "Ford",
+      "nose": "HSBC",
+      "rear": "MALAYSIA",
+      "front": "HSBC",
+      "endplate": "Texaco",
+      "cockpit": "SANYO"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [],
+    "notes": "Coche de Barcelona de Barrichello y Magnussen. Blanco con franja de tartán estrecha azul marino, roja y gris rodeando cabina y morro. HSBC en rojo y negro en pontones de entrada cuadrada. Ford oval sobre la cubierta y MALAYSIA sobre azul detrás. Pilones rectos muy separados.",
+    "wheelbaseM": 2.95,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_02&page=1#1997_02_033",
+        "views": [
+          "front3q"
+        ],
+        "note": "Barcelona, Rubens Barrichello. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_02&page=1#1997_02_034",
+        "views": [
+          "side"
+        ],
+        "note": "Barcelona, Rubens Barrichello. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_03&page=1#1997_03_029",
+        "views": [
+          "front3q"
+        ],
+        "note": "Spa-Francorchamps, Rubens Barrichello. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_03&page=1#1997_03_031",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Jan Magnussen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/bring-back-v10s-stewart-gp-rollercoaster-debut-f1-season/",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/ford-confirms-formula-1-return-for-2026/10427644/",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://exclusivecarregistry.com/details/stewart/sf01/83332",
+        "views": [
+          "front",
+          "detail"
+        ],
+        "note": "Vehículo conservado."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Barrichello_1997_Austria_01_PHC.jpg/Search:Team:Stewart%20Year:1997/p1x20",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "5283ab8442c505f7ff88",
+            "views": [
+              "front"
+            ]
+          }
+        ],
+        "note": "Austria, Barrichello. Vista de frente en grupo. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jan-magnussen-stewart-sf1-ford-during-the-hungarian-foto-jornal%C3%ADstica/2231898071",
+        "views": [
+          "rear"
+        ],
+        "note": "Hungaroring, contraluz del SF1 de Magnussen con el alerón y el tren inferior vistos de atrás."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Stewart_SF01",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1997-tyrrell-025": {
+    "colors": [
+      "#FAFAFB",
+      "#19191D",
+      "#979EA9",
+      "#18171A"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "PIAA",
+      "cover": "BARBARA",
+      "nose": "PIAA",
+      "rear": "PIAA",
+      "front": "EUROPEAN",
+      "endplate": "MORSE",
+      "cockpit": "PIAA"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "x-wings",
+      "single-pylon"
+    ],
+    "notes": "Versión de alta carga de Mónaco. Dos pequeños planos con extremos rojos, por encima de los pontones a la altura de la toma, sostenidos por varillas diagonales. Alerón delantero sujeto por un pilar central. Laterales blancos sobre zócalo negro, sin las torres en los grandes premios de baja carga.",
+    "wheelbaseM": 2.99,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_02&page=1#1997_02_038",
+        "views": [
+          "side"
+        ],
+        "note": "Barcelona, Mika Salo. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_02&page=1#1997_02_040",
+        "views": [
+          "front3q"
+        ],
+        "note": "Barcelona, Jos Verstappen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_03&page=1#1997_03_032",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Spa-Francorchamps, Mika Salo. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1997_03&page=1#1997_03_033",
+        "views": [
+          "front"
+        ],
+        "note": "Spa-Francorchamps, Jos Verstappen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/monaco-magic-moments-as-told-by-the-stars-/6514002/",
+        "views": [
+          "front3q",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.timeslive.co.za/motoring/motorsport/2019-11-08-forgotten-f1-friday-tyrrell-025/",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "ac203b6230469d99c787",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.formulapassion.it/motorsport/formula-1/suabruttezza-mclaren-mp410-vs-tyrrell-025",
+        "views": [
+          "front",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jos-verstappen-of-the-netherlands-drives-the-piaa-foto-jornal%C3%ADstica/681603487",
+        "views": [
+          "top"
+        ],
+        "note": "Monoplaza en la horquilla de Mónaco."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/mika-salo-tyrrell-025-ford-monaco-grand-prix-monte-foto-jornal%C3%ADstica/2176529242",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/argentinian-grand-prix-buenos-aires-argentina-11th-foto-jornal%C3%ADstica/2230800748",
+        "views": [
+          "top",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Salo_1997_England_01_PHC.jpg/Search:Team:Tyrrell%20Year:1997/p1x20",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "d1d2af4b9bd62d89beb3",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ],
+        "note": "Silverstone, Salo. Zaga oblicua en mojado. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jos-verstappen-of-the-netherlands-drives-the-tyrrell-foto-jornal%C3%ADstica/784818467",
+        "views": [
+          "rear3q"
+        ],
+        "note": "Buenos Aires, Verstappen. Vista posterior con las torres y alerón liso."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jos-verstappen-tyrrell-025-ford-during-the-san-foto-jornal%C3%ADstica/2231895996",
+        "views": [
+          "rear"
+        ],
+        "note": "Imola, Verstappen. Zaga y piloto de lluvia."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/argentinian-grand-prix-buenos-aires-argentina-11-13-foto-jornal%C3%ADstica/2229347518",
+        "views": [
+          "rear3q",
+          "detail"
+        ],
+        "note": "Buenos Aires, Verstappen. Placa MORSE, torres y difusor."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Tyrrell_025",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  }
+}

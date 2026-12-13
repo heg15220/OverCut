@@ -33,6 +33,7 @@ export const noDerivatives = (asset) => Boolean(asset && (asset.allowRecolor ===
 
 /** The car's split row, or null (fallback, pending, no row, a no-derivatives licence or a season without moving flaps). */
 export const carFlapsOf = (asset, data = flapsData) => {
+  if (asset?.formulaId) return null; // original articulated meshes, not a split of a legacy model
   const id = carFlapsIdOf(asset);
   const row = id ? data?.cars?.[id] : null;
   if (!row || row.status !== "split" || !row.rear || !aeroFlapsFor(asset.season) || noDerivatives(asset)) return null;
@@ -52,6 +53,7 @@ export const flapNodesFrom = (row, season) => {
 /** RF-3D-06: the GLB was modified by the pipeline (separated into flap nodes). */
 export const modifiedOf = (asset, data = flapsData) => {
   if (!asset) return false;
+  if (asset.formulaId) return false;
   if (asset.modified === true) return true;
   const id = carFlapsIdOf(asset);
   return Boolean(id && data?.cars?.[id]?.status === "split" && data.cars[id].modified);

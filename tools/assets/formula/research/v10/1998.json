@@ -1,0 +1,1251 @@
+{
+  "1998-arrows-a19": {
+    "colors": [
+      "#15161A",
+      "#26262C",
+      "#D3262A",
+      "#090B0E"
+    ],
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "rim": "silver"
+    },
+    "labels": {
+      "side": "zepter",
+      "cover": "DANKA",
+      "nose": "DANKA",
+      "rear": "DANKA",
+      "front": "Bridgestone",
+      "endplate": "EAGLE STAR",
+      "cockpit": "parmalat"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [],
+    "notes": "Negro satinado sobre el chasis y negro brillante en los costados. Texto blanco de DANKA sobre la cara vertical del capó, banda plateada mínima en la boca de entrada, gran zepter blanco centrado sobre el pontón y Parmalat sobre bargeboards negros. Punta alta y afilada.",
+    "wheelbaseM": 2.95,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_001",
+        "views": [
+          "side"
+        ],
+        "note": "Imola, Pedro Diniz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_003",
+        "views": [
+          "front3q"
+        ],
+        "note": "Imola, Mika Salo. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://topgear.nl/formule-1/arrows-a19-1998/",
+        "views": [
+          "front3q",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.diariomotor.com/competicion/noticia/arrows-a19-el-cuerpo-sin-alma/",
+        "views": [
+          "front3q",
+          "detail"
+        ],
+        "samples": [
+          {
+            "id": "0ccfe897eaaf64c91e3a",
+            "views": [
+              "front3q",
+              "detail"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/why-vettel-visited-former-f1-driver-diniz-farm-in-brazil/6773082/",
+        "views": [
+          "top",
+          "front"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Mika_Salo_Arrows_A19_Sinsheim_Baden-W%C3%BCrttemberg.jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/pedro-diniz-arrows-a19-during-the-monaco-gp-at-monte-foto-jornal%C3%ADstica/2231892715",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/pedro-diniz-arrows-a19-during-the-monaco-gp-at-monte-foto-jornal%C3%ADstica/2231892631",
+        "views": [
+          "top",
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/pedro-diniz-arrows-a19-during-the-spanish-gp-at-foto-jornal%C3%ADstica/2231891730",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Arrows_A19",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1998-benetton-b198": {
+    "colors": [
+      "#3B82C3",
+      "#F7F7F9",
+      "#DE3531",
+      "#173565"
+    ],
+    "pattern": "belt",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "dark",
+      "fin": "base",
+      "frontWing": "accent",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "second",
+      "mirror": "white",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "FedEx",
+      "cover": "MILD SEVEN",
+      "nose": "MILD SEVEN",
+      "rear": "MILD SEVEN",
+      "front": "MILD SEVEN",
+      "endplate": "AKAI",
+      "cockpit": "AGIP"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "round",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Azul medio metálico en el fuselaje, sombra azul oscuro sobre el airbox circular y retrovisores blancos. Flancos blancos con FedEx y KOREAN AIR. Placas de punta azules y borde frontal rojo AKAI. Toma de la zaga desde una unidad conservada con la variante BENETTON.",
+    "wheelbaseM": 2.9,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_004",
+        "views": [
+          "side"
+        ],
+        "note": "Imola, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_005",
+        "views": [
+          "front3q"
+        ],
+        "note": "Imola, Giancarlo Fisichella. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_007",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Imola, Alexander Wurz. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.roadandtrack.com/car-culture/classic-cars/a26908244/benetton-v10-f1-car-for-sale/",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "2f5d8fe30dd57fce30db",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://espirituracer.com/curiosidades/1998-benetton-b198-a-la-venta/",
+        "views": [
+          "top",
+          "detail",
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "972796b88f4617c8cadf",
+            "views": [
+              "top",
+              "detail"
+            ]
+          },
+          {
+            "id": "2b032cd2198c9093493d",
+            "views": [
+              "rear",
+              "top"
+            ]
+          }
+        ],
+        "note": "Suspensión y amortiguadores traseros sin tapa."
+      },
+      {
+        "url": "https://www.f1authentics.com/products/official-b198-benetton-1998-running-race-car",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "b56745ca920513789022",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Benetton_B198",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1998-ferrari-f300": {
+    "colors": [
+      "#DB251D",
+      "#F7F4EA",
+      "#FFC91E",
+      "#171719"
+    ],
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "black",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "silver",
+      "pylon": true
+    },
+    "labels": {
+      "side": "Asprey",
+      "cover": "Marlboro",
+      "nose": "Shell",
+      "rear": "Marlboro",
+      "front": "GOODYEAR",
+      "endplate": "Shell",
+      "cockpit": "tic tac"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "triangle",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "periscope"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Versión posterior a Imola, con dos escapes ascendentes sobre paneles metálicos. El morro cae hacia dos pilones rojos sobre el perfil negro. Espejos rojos, tapa muy ceñida y pontones rectos con Shell y Asprey. Las fotos italianas se aprovechan como referencia de pintura, sin montar las torres que aparecen en ellas.",
+    "wheelbaseM": 2.953,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_008",
+        "views": [
+          "side"
+        ],
+        "note": "Imola, Eddie Irvine. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_011",
+        "views": [
+          "front3q"
+        ],
+        "note": "Imola, Michael Schumacher. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://carmica.ru/f/ferarri/formula/ferrari-f300-1998",
+        "views": [
+          "rear3q",
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "3745eab3c8d4f0805e80",
+            "views": [
+              "rear3q"
+            ]
+          },
+          {
+            "id": "0259dbe52a2769445eb9",
+            "views": [
+              "rear"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://formula1-data.com/article/new-record-price-is-inevitable-schumachers-1988-ferrari-f300-is-up-for-auction",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:1998_F1_car_Ferrari_F300_Goodwood_2009.jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://es.motor1.com/news/614102/ferrari-f1-schumacher-subasta-venta/",
+        "views": [
+          "top",
+          "cockpit"
+        ],
+        "note": "Planta del habitáculo y su apertura."
+      },
+      {
+        "url": "https://noticias.autocosmos.com.ar/2022/08/22/la-ferrari-de-michael-schumacher-de-1998-se-vendio-a-una-fortuna",
+        "views": [
+          "front",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Ferrari_F300",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://news.verstappen.com/en/article/714",
+        "views": [],
+        "note": "Cronología del cambio de escape."
+      },
+      {
+        "url": "https://rmsothebys.com/auctions/mo22/lots/r0058-1998-ferrari-f300/",
+        "views": [],
+        "note": "Descripción de la configuración de escape elevada."
+      }
+    ]
+  },
+  "1998-jordan-198": {
+    "colors": [
+      "#FFDB1F",
+      "#181913",
+      "#D52A27",
+      "#15161B"
+    ],
+    "pattern": "diagonal",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "BENSON & HEDGES",
+      "cover": "REPSOL",
+      "nose": "B&H",
+      "rear": "BENSON & HEDGES",
+      "front": "REPSOL",
+      "cockpit": "MasterCard"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "hornet",
+      "x-wings",
+      "pod-winglets"
+    ],
+    "notes": "Gran Premio de San Marino. La primera avispa con ojos rojos ocupa el morro y lleva franjas negras sobre amarillo. Toma achatada con borde naranja, torres amarillas altas a cada lado y dos pequeños planos detrás de los pontones. Las fotos de España y Spa permiten identificar el dorso y la nariz sin torres.",
+    "wheelbaseM": 2.9,
+    "lengthM": 4.4,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_012",
+        "views": [
+          "side"
+        ],
+        "note": "Imola, Damon Hill. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_013",
+        "views": [
+          "front3q"
+        ],
+        "note": "Imola, Damon Hill. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_015",
+        "views": [
+          "detail"
+        ],
+        "note": "Imola, Ralf Schumacher. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jordan_198_front-left_Donington_Grand_Prix_Collection.jpg",
+        "views": [
+          "top",
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Dhill98es.jpg",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Jordan_198_front_nose_art_Donington_Grand_Prix_Collection.jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.motorpasion.com/formula1/gran-premio-belgica-1998-eddie-jordan-y-su-gran-dia",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/tight-cockpit-side-view-of-damon-hill-from-great-foto-jornal%C3%ADstica/2216407503",
+        "views": [
+          "cockpit"
+        ],
+        "note": "Perfil de la abertura del puesto de Hill."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/ralf-schumacher-jordan-mugen-honda-198-grand-prix-of-foto-jornal%C3%ADstica/941852664",
+        "views": [
+          "rear"
+        ],
+        "note": "Trasera bajo lluvia en Spa."
+      },
+      {
+        "url": "https://www.boris-lux.de/04_types/11_f1/f1_98/f198.php",
+        "views": [],
+        "note": "Referencia de batalla y longitud."
+      }
+    ]
+  },
+  "1998-minardi-m198": {
+    "colors": [
+      "#A1A7B0",
+      "#171636",
+      "#C3222D",
+      "#14151C"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "dark",
+      "frontEnd": "base",
+      "rearEnd": "dark",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "ROCES",
+      "cover": "a",
+      "nose": "TELECOM",
+      "rear": "FONDMETAL",
+      "front": "Bridgestone",
+      "endplate": "FONDMETAL",
+      "cockpit": "DOIMO"
+    },
+    "shape": {
+      "nose": "high",
+      "intake": "round",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [],
+    "notes": "Carrocería azul violácea, mitad superior plata satinada, línea de separación ascendente hacia la tapa. La toma redondeada lleva una pequeña a en un disco. La cuña roja de la suspensión contrasta con dos pilones delanteros oscuros y flaps plateados. El anuncio de venta muestra el interior del tren posterior.",
+    "wheelbaseM": 2.95,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_019",
+        "views": [
+          "side"
+        ],
+        "note": "Imola, Shinji Nakano. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_020",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Imola, Shinji Nakano. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.speedweek.com/a/formel-1/esteban-tuero-vermeintliches-minardi-wunderkind-geht",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "d3b4abc6af5e515b5169",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://tn.com.ar/autos/novedades/2021/08/24/se-vende-uno-de-los-formula-1-que-participo-del-ultimo-gran-premio-de-argentina/",
+        "views": [
+          "rear3q",
+          "detail"
+        ],
+        "samples": [
+          {
+            "id": "5d000c4752de017cbb6c",
+            "views": [
+              "rear3q",
+              "detail"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://www.formulapassion.it/automoto/classiche/una-minardi-m198-in-vendita-a-530mila-euro",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Minardi_M198_2025-09-06_Italian_Grand_Prix_mod.jpg",
+        "views": [
+          "top",
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Nakano_1998_Spanish_GP.jpg",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/esteban-tuero-minardi-m198-ford-during-the-monaco-gp-foto-jornal%C3%ADstica/2231892620",
+        "views": [
+          "front",
+          "top"
+        ],
+        "note": "Mónaco, Tuero. Planta de la parte frontal."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/esteban-tuero-minardi-m198-ford-does-a-burnout-foto-jornal%C3%ADstica/2160091301",
+        "views": [
+          "rear"
+        ],
+        "note": "Suzuka, Tuero. Vista clara de los triángulos traseros y la salida de humos del M198."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Minardi_M198",
+        "views": [],
+        "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/why-i-hated-the-1998-f1-season/",
+        "views": [
+          "top",
+          "side"
+        ],
+        "note": "Minardi M198 por detrás del Williams de la imagen.",
+        "samples": [
+          {
+            "id": "94c235d59e4df8bc0324",
+            "views": [
+              "top",
+              "side"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "1998-prost-ap01": {
+    "colors": [
+      "#132876",
+      "#18204B",
+      "#D32D29",
+      "#111A37"
+    ],
+    "pattern": "solid",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "accent",
+      "rim": "silver",
+      "pylon": true
+    },
+    "labels": {
+      "side": "PlayStation",
+      "cover": "GAULOISES",
+      "nose": "CANAL+",
+      "rear": "GAULOISES",
+      "front": "GAULOISES",
+      "endplate": "Sodexho",
+      "cockpit": "BIC"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "x-wings"
+    ],
+    "notes": "De azul casi uniforme, pero con fina línea horizontal blanca en el capó, BIC amarillo y doble retrovisor rojo. Rotulación PlayStation sobre la cara del pontón. Torres laterales de Imola en azul, entre el piloto y las ruedas delanteras. La entrada es una boca redonda muy alta, más estrecha arriba.",
+    "wheelbaseM": 2.795,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_022",
+        "views": [
+          "side"
+        ],
+        "note": "Imola, Olivier Panis. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_023",
+        "views": [
+          "front3q"
+        ],
+        "note": "Imola, Olivier Panis. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_026",
+        "views": [
+          "cockpit",
+          "detail"
+        ],
+        "note": "Imola, Jarno Trulli. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.carjager.com/blog/article/prost-grand-prix-chronique-dune-chute-annoncee.html",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Loh%C3%A9ac_Manoir_de_l%27Automobile_141.jpg",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Prost_AP01_(31457991535).jpg",
+        "views": [
+          "top",
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Trulli_1998_Brazil_01_PHC.jpg/Search:Team:Prost%20Year:1998/p4x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "ff16fb7ced58e4c2775f",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Brasil, Trulli. Primer plano del ala trasera. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://gpevolution.blogspot.com/2013/09/prost-grand-prix.html",
+        "views": [
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "589f259b13ac78ba2edb",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ],
+        "note": "Vista de la zaga con torres azules."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Prost_AP01",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1998-sauber-c17": {
+    "colors": [
+      "#183B8B",
+      "#24B8BE",
+      "#FFD51C",
+      "#151932"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "second",
+      "frontEnd": "second",
+      "rearEnd": "second",
+      "mirror": "accent",
+      "rim": "silver",
+      "pylon": true
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "Red Bull",
+      "nose": "CATIA",
+      "rear": "PETRONAS",
+      "front": "Red Bull",
+      "endplate": "PETRONAS",
+      "cockpit": "Red Bull"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "x-wings",
+      "pod-winglets"
+    ],
+    "notes": "Imola. Entrada de aire amarilla con los toros rojos y cruz de aletas turquesa sobre soportes dobles azules. Morro de punta amarilla, grandes letras rojas en el ala delantera azul. Cintas turquesa en los laterales y lomo del pontón. La versión conservada permite ver el mando y el difusor.",
+    "wheelbaseM": 2.92,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_028",
+        "views": [
+          "side"
+        ],
+        "note": "Imola, Jean Alesi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_029",
+        "views": [
+          "front3q"
+        ],
+        "note": "Imola, Jean Alesi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_031",
+        "views": [
+          "detail"
+        ],
+        "note": "Imola, Johnny Herbert. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.salracing.com/f1-cars-for-sale/2025/1/1998-sauber-c17-04",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "3cb6be75d164fa2d22e0",
+            "views": [
+              "rear"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Sauber_C17.jpg",
+        "views": [
+          "top",
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Johnny_Herbert_Sauber_C17-Petronas_(12095973306).jpg",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Sauber_C17_Herbert_(Cockpit).jpg",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Sauber_C17_Herbert_(Rear_Wing_2).jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File%3ASauber_C17-1998.jpg",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Sauber_C17",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1998-stewart-sf02": {
+    "colors": [
+      "#FAFAF9",
+      "#163966",
+      "#C72432",
+      "#111C2B"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "HSBC",
+      "cover": "Ford",
+      "nose": "HSBC",
+      "rear": "HSBC",
+      "front": "HSBC",
+      "endplate": "Malaysia",
+      "cockpit": "MCI"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [],
+    "notes": "Franja de tartán estrecha azul y roja en el arranque del morro y detrás de cabina. El emblema geométrico rojo de HSBC domina la cara vertical del pontón, detrás de la ranura lateral cuadrada. A diferencia del SF01, el ala trasera suele ser blanca. Perfil de nariz elevado y doble pilón.",
+    "wheelbaseM": 2.9,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_032",
+        "views": [
+          "side"
+        ],
+        "note": "Imola, Rubens Barrichello. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_033",
+        "views": [
+          "front3q"
+        ],
+        "note": "Imola, Rubens Barrichello. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.pinterest.com/pin/217650594471823827/",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Stewart_SF02_4.jpg",
+        "views": [
+          "front",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Barrichello-StewartSF02-98es.jpg",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Barrichello98es.jpg",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Magnussen_1998_Canada_01_PHC.jpg/Search:Team:Stewart%20Year:1998/p4x20",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "4e8b7b19c2d6233b26f1",
+            "views": [
+              "front"
+            ]
+          }
+        ],
+        "note": "Canadá, Magnussen. Vista frontal. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/rubens-barrichello-of-brazil-drives-the-hsbc-stewart-foto-jornal%C3%ADstica/799322705",
+        "views": [
+          "rear3q",
+          "top"
+        ],
+        "note": "Suzuka, Barrichello. Tren posterior y cara del ala desde un picado oblicuo."
+      },
+      {
+        "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/jan-magnussen-stewart-sf2-ford-during-the-brazilian-foto-jornal%C3%ADstica/2160090857",
+        "views": [
+          "top"
+        ],
+        "note": "Brasil, Magnussen. Proporciones entre ejes desde arriba."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Stewart_SF02",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ],
+    "missingViews": [
+      "rear"
+    ],
+    "search": "1998 Stewart SF02 F1 rear Grand Prix car photos"
+  },
+  "1998-tyrrell-026": {
+    "colors": [
+      "#F8F9F8",
+      "#191B25",
+      "#CA2523",
+      "#15161E"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "base",
+      "frontEnd": "second",
+      "rearEnd": "base",
+      "mirror": "base",
+      "rim": "black"
+    },
+    "labels": {
+      "side": "PIAA",
+      "cover": "PIAA",
+      "nose": "PIAA",
+      "rear": "MORSE",
+      "front": "EUROPEAN",
+      "endplate": "YKK",
+      "cockpit": "Safra"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "oval",
+      "pod": "square",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "x-wings",
+      "single-pylon"
+    ],
+    "notes": "Grandes pontones blancos con PIAA negro encajados en forma de cuña bajo una banda oscura. Flaps delanteros negros y pilar central. Versión inicial con las torres blancas y retrovisores altos. Toma sobre cabina negra en su parte delantera, tapa corta y estrecha. En el GP de España ya no llevaba torres. Inscripción MORSE en ambas caras del alerón trasero.",
+    "wheelbaseM": 2.99,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_037",
+        "views": [
+          "front3q"
+        ],
+        "note": "Imola, Ricardo Rosset. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_039",
+        "views": [
+          "detail"
+        ],
+        "note": "Imola, Toranosuke Takagi. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.motorsport.com/driver/ricardo-rosset/1261/",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://exclusivecarregistry.com/details/tyrrell/026/90832",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://thejudge13.com/2017/02/17/1998-tyrrell-026-remembering-the-old-days/",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Tyrrell_026_Goodwood_1998.jpg",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Takagi_1998_Spanish_GP.jpg",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Tyrrell_026_(disassembled).jpg",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Takagi_1998_Argentina_01_PHC.jpg/Search:Team:Tyrrell%20Year:1998/p2x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "6202147d3d05c266df64",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Argentina, Takagi. Tren posterior en carga. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://www.f1-photo.com/Photo/Tyrrell_1998_Argentina_01_PHC.jpg/Search:Team:Tyrrell%20Year:1998/p6x20",
+        "views": [
+          "rear"
+        ],
+        "samples": [
+          {
+            "id": "2105baade4b60babb934",
+            "views": [
+              "rear"
+            ]
+          }
+        ],
+        "note": "Argentina. Escape, difusor y panel MORSE. Foto de Paul-Henri Cahier."
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Tyrrell_026",
+        "views": [],
+        "note": "Referencia de batalla."
+      }
+    ]
+  },
+  "1998-williams-fw20": {
+    "colors": [
+      "#B51B22",
+      "#F9F7EE",
+      "#DAA346",
+      "#19171D"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "base",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "second",
+      "mirror": "white",
+      "rim": "black",
+      "pylon": true
+    },
+    "labels": {
+      "side": "Winfield",
+      "cover": "VELTINS",
+      "nose": "Winfield",
+      "rear": "Winfield",
+      "front": "Winfield",
+      "endplate": "GOODYEAR",
+      "cockpit": "Castrol"
+    },
+    "shape": {
+      "nose": "raised",
+      "intake": "round",
+      "pod": "rounded",
+      "fin": "none",
+      "exhaust": "low"
+    },
+    "special": [
+      "pod-winglets"
+    ],
+    "notes": "Diseño rojo intenso. Línea dorada rodeando la cuña blanca del morro que se prolonga por la parte superior de los pontones. Capó con parche blanco VELTINS y toma casi redonda de borde rojo. Retrovisores blancos, llantas negras y placa delantera con SONAX. El material de subasta documenta la caja, el volante y los soportes del ala posterior.",
+    "wheelbaseM": 3.048,
+    "lengthM": 4.392,
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_042",
+        "views": [
+          "side"
+        ],
+        "note": "Imola, Heinz-Harald Frentzen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_043",
+        "views": [
+          "front3q"
+        ],
+        "note": "Imola, Heinz-Harald Frentzen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=1998_02&page=1#1998_02_044",
+        "views": [
+          "detail"
+        ],
+        "note": "Imola, Heinz-Harald Frentzen. Foto de Carsten Riede."
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/why-i-hated-the-1998-f1-season/",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://rmsothebys.com/auctions/pa25/lots/r0005-1998-williams-fw20/",
+        "views": [
+          "rear",
+          "rear3q"
+        ],
+        "samples": [
+          {
+            "id": "92c242d491d9ad764887",
+            "views": [
+              "rear"
+            ]
+          },
+          {
+            "id": "b82a5df52ee9013596cb",
+            "views": [
+              "rear3q"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://rmsothebys.com/auctions/wp26/lots/r0029-1998-williams-fw20/",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.carthrottle.com/news/disastrous-defense-1998-williams-fw20-mecachrome",
+        "views": [
+          "front"
+        ],
+        "samples": [
+          {
+            "id": "317c6827756c18235ce1",
+            "views": [
+              "front"
+            ]
+          }
+        ]
+      },
+      {
+        "url": "https://fr.wikipedia.org/wiki/Williams_FW20",
+        "views": [],
+        "note": "Referencia de batalla, longitud."
+      }
+    ]
+  }
+}

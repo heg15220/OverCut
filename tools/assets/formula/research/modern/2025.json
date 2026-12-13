@@ -1,0 +1,472 @@
+{
+  "2025-haas-vf-25": {
+    "colors": [
+      "#F7F9FA",
+      "#1F2228",
+      "#E32133",
+      "#090C0F"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "second",
+      "tub": "base",
+      "pod": "base",
+      "cover": "second",
+      "fin": "second",
+      "frontWing": "accent",
+      "rearWing": "accent",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "dark",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "HAAS",
+      "cover": "MoneyGram",
+      "nose": "HAAS",
+      "rear": "HAAS",
+      "front": "MoneyGram",
+      "endplate": "Play’n GO",
+      "cockpit": "ORION180"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "triangle",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "cooling-louvres"
+    ],
+    "notes": "VF-25 de Ocon con dorsal 31 en negro sobre blanco. La punta blanca, larga y redondeada, baja entre los flaps rojos y el plano inferior de carbono. El panel superior negro se perfila en rojo antes del halo blanco. Pontones muy rebajados detrás de las bocas, con hombro exterior redondeado y volumen que crece hacia atrás. La cartela blanca asciende desde el fondo y se recorta sobre el capó negro con salidas de aire y círculo rojo de MoneyGram. Sobre fondo blanco el reverso del ala lleva Toyota Gazoo Racing.",
+    "number": "31",
+    "sources": [
+      {
+        "url": "https://www.formula1.com/en/teams/haas",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/common/f1/2025/haas/2025haascarright.webp",
+        "sha256": "3f2ac89525e6f8e4dc49ebe6e6e50bc33dd8ad5ebf5d81d8a78e9dc26b297554",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.roadandtrack.com/news/a69044512/haas-f1-is-hoping-for-a-home-run-with-austin-upgrades/",
+        "image": "https://hips.hearstapps.com/hmg-prod/images/moneygram-haas-f1-team-driver-esteban-ocon-participates-in-news-photo-1760546005.pjpeg?crop=1.00xw%3A0.753xh%3B0%2C0.142xh&resize=1200%3A%2A",
+        "sha256": "1d1bd9ab4b45b863d87f80b6844b5aaa0967a731c003a74ce18f9e59ebf7f887",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/in-photos-every-2025-f1-car-on-track-during-pre-season-testing-in-bahrain.2pwWZi63q3DCmyoLTiFFgq",
+        "image": "https://media.formula1.com/image/upload/t_16by9Centre/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/trackside-images/2025/Formula_1_Testing_in_Bahrain___Day_1/2202030074.webp",
+        "sha256": "c25ea9a378604bfe2c37063a65cafb308c860b339eba9a729e127ee8b1cdb2f3",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://f1-gate.com/f1car/f1_85681.html",
+        "image": "https://f1-gate.com/media/img2025/20250219-haas-vf25.jpg",
+        "sha256": "bce6c9e8b06aa12fb782b35bb8e4712abd9c8bc15b765d8f940236acd046dbae",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formulapassion.it/f1/f1-analisi-tecnica/australia-nuovi-test-flessibilita-beam-wing-mirino",
+        "image": "https://storage.googleapis.com/fp-media/1/2025/03/haas-f1-2025-beam-wing.jpg",
+        "sha256": "2bc8af7fb4a90dd6fdaf0ee05d03ade25fc2f333f8f44cc39b354fded925e494",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/every-2025-f1-car-trackside-verdict-edd-straw/",
+        "image": "https://storage.ghost.io/c/dd/af/ddafbd99-2ccd-468c-b622-4b3cccf80b49/content/images/2025/02/XPB_1327230_HiRes.jpg",
+        "sha256": "012878d08334c04688bde9192f7f3225d471c9c018f063f882ec23c75769303f",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-friday-in-emilia-romagna-2025.5ldn5LvjvLOjI2E16kLZgU",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/trackside-images/2025/F1_Grand_Prix_of_Emilia_Romagna___Practice/2215410465.webp",
+        "sha256": "431b1bf2b3b6ecec795ac4d6f1e9a802e28f43ef9959c518eda35d5ee49c5b78",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.haasf1team.com/news/bahrain-grand-prix-qualifying-recap-8",
+        "image": "https://fluidideas.s3.eu-west-1.amazonaws.com/haas/s3fs-public/styles/landscape_desktop_1x/public/2025-04/2209891874.jpg?VersionId=b8LSZr4Am8ymV.oj6IiHaY73Tzd.3.6E",
+        "sha256": "5a67dfc75823f7327ddbdfaa56995a562a5ea68939266cdbf482de769ad156e1",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-analysis-whats-changed-with-haas-vf-25-and-are-they-set-for-a-massive.nymZx9e5kZuUeKnxX2hh9",
+        "views": [],
+        "note": "Formula 1 examina el socavado más profundo y confirma la suspensión delantera de empujadores."
+      }
+    ]
+  },
+  "2025-kick-sauber-c45": {
+    "colors": [
+      "#1B1E20",
+      "#19E90A",
+      "#F0F4F7",
+      "#080A0C"
+    ],
+    "pattern": "gradient",
+    "paint": {
+      "nose": "second",
+      "top": "second",
+      "tub": "second",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "halo": "second",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "Stake",
+      "cover": "Stake",
+      "nose": "K",
+      "rear": "Stake",
+      "front": "MASCOT",
+      "endplate": "Libertex",
+      "cockpit": "sensetime"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "round",
+      "pod": "ramp",
+      "fin": "small",
+      "exhaust": "single"
+    },
+    "special": [
+      "pullrod-front",
+      "pullrod-rear",
+      "cooling-louvres",
+      "green-front-rims"
+    ],
+    "notes": "El C45 de pruebas lleva verde fluorescente en la nariz, el halo, la toma redonda y las tapas delanteras. Las traseras son negras. En el ala frontal, dos flaps de color coronan un plano negro con MASCOT. El hombro junto al piloto se eleva y desciende a la tapa oscura del motor, con branquias inclinadas y dos ranuras casi verticales situadas por debajo. Verde degradado sobre el capó con una línea fina en la aleta. El alerón trasero tiene una sola columna central, Libertex sobre el costado y CoinPayments por detrás. La toma elevada de Bortoleto ilustra la variante KICK en vez de Stake.",
+    "number": "5",
+    "sources": [
+      {
+        "url": "https://www.formula1.com/en/drivers/gabriel-bortoleto",
+        "image": "https://media.formula1.com/image/upload/t_16by9North/c_lfill%2Cw_3392/q_auto/v1740000000/trackside-images/2025/Formula_1_Testing_in_Bahrain___Day_1/2202077152.webp",
+        "sha256": "feb579eaa19c4d32917903e8204c50b63fdce1587aa9b4a2b13f8537218ef952",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.as-web.jp/f1/1181818",
+        "image": "https://cdn-image.as-web.jp/2025/02/19052545/asimg_f175live_sau04_sau_bc67b4ecc92289f.jpg",
+        "sha256": "503a79fb6dd90fd8829c3b09e42b082fb601a22b681e5752c641675031913018",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://it.motorsport.com/f1/galleries/asi-es-la-decoracion-del-c45-el-coche-de-sauber-para-la-f1-2025/6398/",
+        "image": "https://cdn-4.motorsport.com/images/mgl/Y99KAkLY/s8/kick-sauber-c45.jpg",
+        "sha256": "904e35376418ce86db727d7982c1fd69024223120855b5d109754bd8c8057625",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://espanol.motorsport.com/f1/galleries/fotos-decoracion-sauber-c45-coche-2025/6393/",
+        "image": "https://cdn-4.motorsport.com/images/mgl/2jXPZ4b6/s1100/kick-sauber-c45.webp",
+        "sha256": "93061cd08e36027f9d0dbd5dc8553a89ae5be3b542c3069e2cc5564563e61fc5",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/sauber-unpacks-mystery-behind-nico-hulkenbergs-plank-wear-disqualification/10713507/",
+        "image": "https://cdn-8.motorsport.com/images/amp/27vkdrX0/s6/nico-hulkenberg-sauber.jpg",
+        "sha256": "0658b5b7c025ef3f001f243678b418a49f0afbb84552d3d56e60e0d4fa03c92f",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://fansbrands.cz/blogs/news/sokujici-odhaleni-proc-hulkenberg-v-sauberu-zaostava-1",
+        "image": "https://fansbrands.cz/cdn/shop/articles/sauber_auto_10.jpg?v=1759202906&width=1600",
+        "sha256": "1815e66cea42308edb1550f2ecca421ad85e84eafad9a25227af0f16a1dcfd4e",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.autoevolution.com/news/f1-sauber-returns-to-respectability-as-bortoleto-and-hulkenberg-shine-263032.html",
+        "image": "https://s1.cdn.autoevolution.com/images-webp/news/f1-sauber-returns-to-respectability-as-bortoleto-and-hulkenberg-shine-263032-7.jpg.webp",
+        "sha256": "b52220777a03c6f11dbae60f5e0d12ad90624434ff531a00661275219b3c70c4",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.collisionrepairmag.com/business/mso/franchise-models/article/15738736/fix-network-canada-warmup-season-f1-preseason-testing-with-fix-network-world",
+        "image": "https://p1-cms-assets.imgix.net/mindful/media-matters/workspaces/default/uploads/2025/03/large-Stake%20F1%20Team%20KICK%20Sauber%20C45%20-%20now%20on%20track-2.Pvus2UgTNr.jpg?auto=format%2Ccompress&fit=max&q=70&w=1200",
+        "sha256": "7a6de0ca5d7cd02ed8bfd0c1d02d8c06f06922c1d93efc354f0e16ddadecca39",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-analysis-how-sauber-combined-evolution-and-revolution-with-their-c45.1AcdOqm1pIy0xA6Bvb2RmO",
+        "views": [],
+        "note": "Comparación C44 y C45. Tirantes delanteros y traseros y mayor cota del hombro del pontón."
+      }
+    ]
+  },
+  "2025-mercedes-f1-w16": {
+    "colors": [
+      "#A8AFB7",
+      "#14181F",
+      "#00CFBF",
+      "#080B0E"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "second",
+      "cover": "second",
+      "fin": "dark",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "accent",
+      "halo": "dark",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "TeamViewer",
+      "nose": "PETRONAS",
+      "rear": "PETRONAS",
+      "front": "TeamViewer",
+      "endplate": "Snapdragon",
+      "cockpit": "AMG"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "split",
+      "pod": "undercut",
+      "fin": "small",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pushrod-rear",
+      "star-field"
+    ],
+    "notes": "W16 de presentación. La superficie superior plateada del morro estrecho se funde con el monocasco. La punta negra baja al plano principal del alerón y las franjas turquesa cierran los flaps a ambos lados. Sobre las bocas se alza un labio plateado con dos acentos turquesa en los extremos. Socavado continuo bajo el pontón, silueta de ola negra y franja verde agua descendente. El capó se oscurece hacia una constelación plateada. Dorsal 12 en contorno fino. La toma alta tiene dos tabiques interiores y la cara posterior del alerón dice CROWDSTRIKE. Vista superior de pista ligeramente oblicua.",
+    "number": "12",
+    "sources": [
+      {
+        "url": "https://swiatwyscigow.pl/aktualnosci/f1/29870/mercedes-amg-prezentuje-nowy-bolid-f1-na-sezon-2025",
+        "image": "https://swiatwyscigow.pl/images/articles/2025/f1-aktualnosci-mercedes-amg-prezentuje-nowy-bolid-f1-na-sezon-2025.jpg",
+        "sha256": "14a8576a2f47eac742ab17f634aa199913f5ddb855795fdbb715ca2509572832",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://me.motorsport.com/f1/galleries/mercedes-w16-unveil/6577/",
+        "image": "https://cdn-5.motorsport.com/images/mgl/6xERpn40/s8/mercedes-f1-w16.jpg",
+        "sha256": "385f5fd3f2e7ab62ca0a5f58089cfa9398a5d6a4209ab131ed7539ac6227a0f7",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://es.motorsport.com/f1/news/mercedes-cambios-objetivos-nuevos-w16/10698156/",
+        "image": "https://cdn-5.motorsport.com/images/amp/63vd1g4Y/s1000/mercedes-f1-w16.jpg",
+        "sha256": "ac1abbe287e7918364503190fe376e9575cf76afea2cb7b592d4161235f9e08b",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://sport.sky.it/formula-1/2025/02/24/mercedes-formula-1-foto-presentazione",
+        "image": "https://static.sky.it/editorialimages/d447d7261338dcdd528d344225e153e9a14b995b/skysport/it/motori/formula-1/2025/02/24/mercedes-formula-1-foto-presentazione/f1_twitter_mercedes_posteriore_2025.jpg?im=Resize",
+        "sha256": "721d086530428dbd56e0299522323dcdccfbbd093676b09d9ebc8bcb7bc53fbc",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/mercedes-reverts-to-new-suspension-it-parked-after-its-debut/",
+        "image": "https://storage.ghost.io/c/dd/af/ddafbd99-2ccd-468c-b622-4b3cccf80b49/content/images/size/w1200/2025/06/XPB_1344430_HiRes.jpg",
+        "sha256": "0da715b6a8838b0964a84a43f7a432c421c5f5e0721ae93787fe1b541c04ff9e",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://espanol.motorsport.com/f1/news/f1-mercedes-explica-grandes-problemas-ralentizaron-w16/10786539/",
+        "image": "https://cdn-3.motorsport.com/images/amp/YvKQP4e6/s6/andrea-kimi-antonelli-mercedes.jpg",
+        "sha256": "dfec9bc4acb3924c6a554abfc1053ae67c077a17c942f5b9eef4acbbb562f384",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.as-web.jp/f1/1279384",
+        "image": "https://cdn-image.as-web.jp/2025/12/20091450/25Rd24Abu-Sat-Rus-XPB1.jpg",
+        "sha256": "f2a1e36a60ddb89303b1ad1ca8757b3d7aed0f6de8a1a1168d24410fbb35deb4",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.mercedesamgf1.com/f1-w16-2025-technical-specifications",
+        "views": [],
+        "note": "Mercedes confirma accionamiento por empujador en ambos ejes."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-analysis-how-mercedes-have-targeted-their-key-weaknesses-through-the.01qX10KtcigWQeyCCLAYvm",
+        "views": [],
+        "note": "Comparación del ala frontal, morro y bajos del pontón de lanzamiento con el W15."
+      }
+    ]
+  },
+  "2025-racing-bulls-vcarb-02": {
+    "colors": [
+      "#FAFAFB",
+      "#112776",
+      "#FFBE07",
+      "#0A0E18"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "accent",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "VISA",
+      "cover": "Red Bull",
+      "nose": "VISA",
+      "rear": "Red Bull",
+      "front": "HUGO",
+      "endplate": "Cash App",
+      "cockpit": "HUGO"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "square",
+      "pod": "ramp",
+      "fin": "small",
+      "exhaust": "single"
+    },
+    "special": [
+      "pullrod-front",
+      "pushrod-rear",
+      "overbite-inlet"
+    ],
+    "notes": "VCARB 02 con dorsal 6. El morro amarillo de cantos suaves baja a la depresión central del ala, con labios blancos y plano principal de carbono. El blanco del halo continúa hasta el anillo cuadrado amarillo. Sobre la entrada oscura del pontón sobresale la plataforma superior. Visa en azul sigue el lateral blanco y termina en una cuña azul marino. El toro rojo sobre fondo amarillo se disuelve en pequeños motivos azules al estrecharse el capó tras la cifra del piloto. Cara posterior del ala negra con Cash App, cara delantera blanca y roja.",
+    "number": "6",
+    "sources": [
+      {
+        "url": "https://it.motorsport.com/f1/news/f1-piola-racing-bulls-vcarb-02-ora-lanima-e-red-bull/10697629/",
+        "image": "https://cdn-3.motorsport.com/images/amp/0ZR74R40/s6/racing-bulls-vcarb02.jpg",
+        "sha256": "5849abb6a9beb43eceb645286f85e90e3016893c53b83712e757b05ee3fb0c5e",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/the-f1-75-team-livery-reveal-as-it-happened-at-londons-o2/10696906/",
+        "image": "https://cdn-5.motorsport.com/images/mgl/YBeLGol2/s700/racing-bulls-vcarb-02.jpg",
+        "sha256": "45c345b0b2ca4b89d01de29580b3efd6d28e2771c52efd9e1550f00e4c2cb12a",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://f1grandprix.motorionline.com/f1-75-live-presentata-la-racing-bulls-vcarb02-foto/",
+        "image": "https://f1grandprix.motorionline.com/wp-content/uploads/2025/02/SI202502180805-1024x768.jpg",
+        "sha256": "0ced99f7148c33c4e93aa5d062abaca1060d9be4267d325ad1d2550dafb4dc54",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.si.com/onsi/f1/news/watch-vcarb-tests-2025-challenger-at-imola-with-yuki-tsunoda-01jmf2xkhw9x",
+        "image": "https://images2.minutemediacdn.com/image/upload/c_crop%2Cx_0%2Cy_410%2Cw_3840%2Ch_2160/c_fill%2Cw_720%2Car_16%3A9%2Cf_auto%2Cq_auto%2Cg_auto/images/voltaxMediaLibrary/mmsport/f1briefings/01jmf4h75f1tcee8m87x.jpg",
+        "sha256": "f207e943f5fc910af130be9825f99e89c1cb126bb544cd3a5758a48673bd6499",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://formula1-data.com/media/57350",
+        "image": "https://formula1-data.com/assets/img/uploads/2025/03/2025-f1-pre-season-test-in-graphs-lap-times-and-laps.jpg",
+        "sha256": "6fd948d977eac9a9881855537c07b9b288e58dfe78b5e188851892efaff80f11",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/galleries/bahrain-pre-season-testing-day-3-in-photos/11805/",
+        "image": "https://cdn-2.motorsport.com/images/mgl/0rVxwBq0/s1100/liam-lawson-racing-bulls.jpg",
+        "sha256": "43d87bc0d9b120ec3a8d6a21a5f5e13ea739e82959e5d19b6cfc76e45a88e4de",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.planetf1.com/features/racing-bulls-vcarb-02-uncovered-more-than-meets-the-eye-for-red-bull-sister-team",
+        "image": "https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2025%2F02%2F21104832%2FRacing-Bulls-VCARB02-TOP-DOWN.jpg",
+        "sha256": "e4d33eb5b9ee757693b89bcb4dcb2b4a068e771f342510ad16f0c07237d31c42",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/analysis-how-racing-bulls-renewed-its-latest-charge-to-lead-the-midfield-order/10697342/",
+        "views": [],
+        "note": "Análisis de los brazos de suspensión, la boca superior cuadrada y la caída del morro."
+      },
+      {
+        "url": "https://global.honda/en/F1/machine/2025_VCARB02/",
+        "views": [],
+        "note": "Especificaciones del VCARB 02 publicadas por Honda."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1395 @@
+{
+  "2022-alfa-romeo-c42": {
+    "colors": [
+      "#B81531",
+      "#F8F8F8",
+      "#147F56",
+      "#111215"
+    ],
+    "pattern": "diagonal",
+    "paint": {
+      "nose": "second",
+      "top": "base",
+      "tub": "dark",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "carbon",
+      "rearWing": "base",
+      "frontEnd": "second",
+      "rearEnd": "dark",
+      "mirror": "second",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "ORLEN",
+      "cover": "Alfa Romeo",
+      "nose": "AMX",
+      "rear": "Alfa Romeo",
+      "front": "Accelleron",
+      "endplate": "SINGHA",
+      "cockpit": "CARRERA"
+    },
+    "shape": {
+      "nose": "short",
+      "intake": "blade",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pushrod-rear",
+      "cooling-louvres",
+      "outwash-wing"
+    ],
+    "notes": "C42 de Zhou. Batalla algo mayor de 3,50 m, corta dentro de la parrilla. Nariz roja con remate blanco en un rebaje del plano delantero ondulado. Tomas a los lados del arco central en cuchilla. Gran vaciado bajo los radiadores, costado voluminoso y dos grupos de lamas sobre cada pontón. Halo rojo, flancos del monocasco negros y paneles blancos en diagonal con ORLEN en rojo. Trébol verde en la unión de los colores. Denominación blanca en cursiva y número blanco con sombra en el área roja. Tricolor en el reverso del alerón y ORLEN delante. Tapas de rueda con radios blancos y rojos sobre fondo negro.",
+    "number": "24",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_067",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_067_2022-08-26_w0900.webp",
+        "sha256": "b9f583f5f9f26734f282c741e7cfd8786d464af1049b9aa5d66738f769aafb52",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_070",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_070_2022-08-27_w0900.webp",
+        "sha256": "9a689d2e369f56c136f28b7e39841e359e75c1e4b09d3196b7d00df22bf3b5cd",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-why-alfa-romeo-have-gone-bold-with-innovative-c42-design.46SaG3FccMCoEe3vQyJoOg",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2022manual/WinterFebruary/AlfaRomeoLaunch/front%20wing%20detail.webp",
+        "sha256": "acf2e9476aa07caf87172f100afe83a1dee0db6499fdf7a7eb1aad5974addc50",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/new-ferrari-clutch-at-french-gp-to-address-compromised-starts/",
+        "image": "https://storage.googleapis.com/the-race-com.appspot.com/1/2022/07/XPB_1158327_HiRes-1024x684.jpg",
+        "sha256": "1e148e65bbed44d5c8b3939fbd75932ef48f335af0a7f68347186301f1d5e783",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/bottas-work-to-do-for-alfa-romeo-after-limited-f1-test-running/8545441/",
+        "image": "https://cdn-7.motorsport.com/images/amp/0rGgBGP2/s1000/alfa-romeo-c42-1.jpg",
+        "sha256": "3b5ba79fc590c3be696bd6bbeda04feda188fd1764923a1ce463114276900539",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-tuesday-has-a-philosophy-change-at-alfa-romeo-launched-them-to-the-head.5SaRfHp41soLMyBCF9OiiG",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/manual/Misc/2022manual/2022Races/EmiliaRomagnaGP/Sunday/2022-Emilia-Romagna-Grand-Prix---Friday-%281%29.webp",
+        "sha256": "c2ab4410723e12edd39b0d6889ef4410e2cb2844a394130e4366870f035aac9c",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_069",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_069_2022-08-26_w0900.webp",
+        "sha256": "34b8881b016f62f9aa5f944425021a255b0e255d144c195dc98b4117d1e34055",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_098",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_098_2022-08-26_w0900.webp",
+        "sha256": "aee1a7d2d5dbf143bc4592bcb9ba17e7c910adc52f5cbfc1b1b0401103679ddd",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-why-alfa-romeo-have-gone-bold-with-innovative-c42-design.46SaG3FccMCoEe3vQyJoOg",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2022manual/WinterFebruary/AlfaRomeoLaunch/C42_Side_Left_ZHO_4000x3000_96DPI.webp",
+        "sha256": "a7b9583e8db234b23f3eedc88479b101763c68461eb506e3b5007e794a36492e",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formulapassion.it/english/alfa-romeo-f1-team-orlen-and-zhou-guanyu-continue-together-for-2023",
+        "image": "https://storage.googleapis.com/fp-media/1/2022/08/zhou-quali-belgio.jpg",
+        "sha256": "277f0af19a1e06e884e3b9115d26c6cfd1f2fbe51c413c923bfa1a4074ec9e71",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/bottas-work-to-do-for-alfa-romeo-after-limited-f1-test-running/8545526/",
+        "image": "https://cdn-2.motorsport.com/images/amp/0ZRn7RR0/s6/formula-1-alfa-romeo-launch-20-2.jpg",
+        "sha256": "699f21eb3b7cb944d134d1edfc2160a3a807f036eb5c42774b4a11863aa0909c",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-why-alfa-romeo-have-gone-bold-with-innovative-c42-design.46SaG3FccMCoEe3vQyJoOg",
+        "views": [],
+        "note": "Estimación de batalla de poco más de 3,50 m, empujadores en ambos ejes y perfil del ala delantera."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-tuesday-has-a-philosophy-change-at-alfa-romeo-launched-them-to-the-head.5SaRfHp41soLMyBCF9OiiG",
+        "views": [],
+        "note": "Configuración compacta y planta cenital del coche de Imola."
+      }
+    ],
+    "wheelbaseEstimateM": 3.51
+  },
+  "2022-alphatauri-at03": {
+    "colors": [
+      "#202B42",
+      "#FAFAFA",
+      "#D32830",
+      "#0D1119"
+    ],
+    "pattern": "belt",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "second",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "halo": "second",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "ALPHATAURI",
+      "cover": "HRC",
+      "nose": "ZIBA FOODS",
+      "rear": "ALPHATAURI",
+      "front": "ALPHA TAURI",
+      "endplate": "Rapid",
+      "cockpit": "Buzz"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "oval",
+      "pod": "ramp",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pushrod-rear",
+      "outwash-wing"
+    ],
+    "notes": "AT03 de Gasly en Bélgica. Nariz larga, toma ovalada achatada y bocas rectangulares delineadas en blanco. La cara inferior del pontón recorta una cuña tras la toma y su hombro desciende hacia la rueda. Trazo blanco doble siguiendo el canto de la nariz, el contorno del pontón y el de la inscripción ALPHATAURI en blanco sobre azul muy oscuro. Alta silueta blanca del toro en la tapa del motor. Dorsal blanco delante y oscuro sobre el remate de la aleta blanca. Espejos con franja tricolor. El coche de presentación tenía la banda del ala trasera blanca, invertida después en carrera.",
+    "number": "10",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_025",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_025_2022-08-27_w0900.webp",
+        "sha256": "8ea24d2b9b3f6ca77b4879d8a85a3ebdefd7d019716bde488f0dd9cd73de4d0b",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_030",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_030_2022-08-27_w0900.webp",
+        "sha256": "d11927327d126f942838b6cb4c438952530415ad211bf24ad9a5d9cf3860cdac",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://nl.motorsport.com/f1/news/pierre-gasly-punten-mexico-prestaties-vorig-jaar-herhalen/10390945/",
+        "image": "https://cdn-5.motorsport.com/images/amp/0k78apy0/s1000/pierre-gasly-alphatauri-at03-1.jpg",
+        "sha256": "5fb58927b8adb29260ca448f17ed1c8442b0becd95df1f509b6123eaf8082411",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.gpfans.com/en/f1-news/98455/alphatauri-announce-new-york-launch-for-2023-f1-car/",
+        "image": "https://sportsbase.io/images/gpfans/copy_1200x800/c2c94a64face001407bb981e8518f93ec70b5de4.jpg",
+        "sha256": "5754fa6879430df5177f461402110ff9d707e6376650511d93f420cdd4207eaa",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/verstappen-beats-leclerc-and-sainz-to-pole-position-in-ultra-close-japanese.6HG2NmvCVZfVGq3WkiXze",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2022/Japan/Saturday/1431589204.webp",
+        "sha256": "0c6fa3cade28272a132b98a97f708f0be13706140238dbc5c786bbca75352e67",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://global.honda/en/F1/machine/2022_AlphaTauriAT03/",
+        "image": "https://global.honda/en/F1/machine/2022_AlphaTauriAT03/img/1.jpg",
+        "sha256": "83179829d3185489408cf4bd1dd06c34b39a3860623e9344c4de91ddf96ecd92",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/alphatauri-reveal-their-2022-f1-car-the-at03.4GpOH3Dkx0KqfrzpWobyWk",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2022manual/WinterFebruary/AlphaTauri/SI202202140098_news.webp",
+        "sha256": "b1818142758b505db2974f3d1a8817ea134b68a6d922e434edac7b12fd20f7b2",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_076",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_076_2022-08-26_w0900.webp",
+        "sha256": "582b2635ad72862c8218b7538007ff69ff6aecba06cb9fcf5fdb269b2044d2ae",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_028",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_028_2022-08-26_w0900.webp",
+        "sha256": "a2c68429f127f7ea42abf9537481ad5f788e832d3673dd0fc67a2125a96bc1d7",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://es.motorsport.com/f1/news/comparacion-alphatauri-at03-2022-vs-2021/8165111/",
+        "image": "https://cdn-2.motorsport.com/images/mgl/6D1nQ8D0/s8/alphatauri-at03-1.jpg",
+        "sha256": "3b59aff10f4a93d6f40a83eedf5ff71f701e1d45dabf4cccca96e79b68d03eb4",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.sportskeeda.com/f1/news-fia-blames-idiosyncrasies-specific-circuit-scenario-behind-yuki-tsunoda-s-2022-f1-brazilian-gp-safety-car-unlapping-confusion",
+        "image": "https://staticg.sportskeeda.com/editor/2022/11/84555-16684228117393-1920.jpg",
+        "sha256": "89bc88c07d0fabe5f05bcd8de155e0e5af8d2aa1cc6a2ed18370c6d26229d945",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.racecar-engineering.com/articles/scuderia-alphatauri-at03/",
+        "views": [],
+        "note": "Entrevista con Egginton y descripción del coche definitivo con empujadores delante y detrás, conjunto trasero compartido con Red Bull."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-the-fascinating-design-features-and-red-bull-cues-on-alphatauris.keFqhDDge7dEISXYIsvLk",
+        "views": [],
+        "note": "Rampa de los flancos, recorte anterior y ala en las imágenes de presentación. La suspensión difiere de lo documentado después."
+      }
+    ]
+  },
+  "2022-alpine-a522": {
+    "colors": [
+      "#177ED2",
+      "#F6A6CC",
+      "#1844AE",
+      "#121316"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "dark",
+      "pod": "second",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "second",
+      "rearWing": "second",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "BWT",
+      "cover": "Castrol",
+      "nose": "ALPINE",
+      "rear": "ALPINE",
+      "front": "BWT",
+      "endplate": "Castrol",
+      "cockpit": "MAPFRE"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "split",
+      "pod": "ramp",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "cooling-louvres",
+      "french-tip"
+    ],
+    "notes": "A522 de Alonso. Nariz redondeada con franja azul, blanca y roja hacia la punta. El capó alto con lamas queda claramente separado de la rampa corta y pronunciada de cada pontón. Boca superior alta y redondeada, partida en tres. La franja negra deja sobre ella una cuña rosa de BWT, que sigue la caída del pontón. MAPFRE blanco en cartela roja y Castrol en blanca. A blanca junto a la toma, E-TECH y el dorsal sobre el punteado de la aleta. Alas rosas con BWT azul y alerón negro con ALPINE blanco al dorso. Se usa el azul predominante de la temporada. La variante de Baréin y Yeda intercambia el azul y el rosa.",
+    "number": "14",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_038",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_038_2022-08-26_w0900.webp",
+        "sha256": "d0c51886c8d430d096d76b6b8a9f543fa5e045e3c54acdd27e948cfa26bad53a",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_042",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_042_2022-08-27_w0900.webp",
+        "sha256": "8904d86c96c90aa5b15ba060b3eca39b2c56ff5e2b7a04e75731da5feb5eebdd",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/beyond-alonsos-fire-how-bad-was-alpines-f1-test/",
+        "image": "https://storage.googleapis.com/the-race-com.appspot.com/1/2022/02/XPB_1128231_HiRes.jpg",
+        "sha256": "c352e6eac36edeaaf40f9070268a9e720c8fff08a32d5d8a691b1e8d4a2cece0",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/belgian-gp-latest-f1-technical-images-from-the-pitlane/10358076/",
+        "image": "https://cdn-2.motorsport.com/images/mgl/6D1Pok90/s8/alpine-a522-rear-detail-1.jpg",
+        "sha256": "62a0400d9586206f46d4c89e70a13cc403a21f827c7747a2d71581e88355113d",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/alpine-to-bring-new-f1-rear-wing-to-spanish-gp/10305728/",
+        "image": "https://cdn-3.motorsport.com/images/amp/YW7OvpxY/s1000/formula-1-miami-gp-2022-fernan-2.jpg",
+        "sha256": "35ffe139b7cecae1187ca01112b75f3483e4e8c73ac1f5129cf1101d9fcf01d1",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.moniteurautomobile.be/actu-auto/sport-auto/photos--alpine-a522-la-vie-en-rose.html",
+        "image": "https://static.moniteurautomobile.be/imgcontrol/images_tmp/clients/moniteur/c680-d465/content/medias/images/news/39000/400/30/12-2022_-_bwt_alpine_f1_team_-_launch_a522_-_blue_single_seater.jpg",
+        "sha256": "c8260358836987b96c02a42ec38bd3d08e3d6108e5dbe7f37b0e6666bca594ff",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/gasly-potential-with-alpine-even-better-than-expected-after-first-f1-test/10406662/",
+        "image": "https://cdn-5.motorsport.com/images/amp/2eAvmw92/s6/pierre-gasly-alpine-a522-1.jpg",
+        "sha256": "88e713872ebef580f8fe67793694f081714b2de9bfe5d60ec7a581a6e2e395ce",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_041",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_041_2022-08-26_w0900.webp",
+        "sha256": "e5a1fe8be1ce80b385570fd072c0794fc14d21766f918f037edc5d7bf362318a",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_072",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_072_2022-08-26_w0900.webp",
+        "sha256": "f76c400f12a6995b5ab3348a6e916430445d09b8257a1d7d24b1676a92b8c48c",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/alpine-eyes-adding-rivals-best-designs-to-its-load-of-upgrades/",
+        "image": "https://storage.googleapis.com/the-race-com.appspot.com/1/2022/02/2022-BWT-Alpine-F1-Team-Launch-A522-Blue-single-seater-1024x683.jpg",
+        "sha256": "108270f6f577ccfa8b32f927dbcd1ee1a89a059d1bf10b62dea5cdfc0bcff311",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.as-web.jp/f1/785972/attachment/asimg_10-2022-bwt-alpine-f1-team-launch-a522-pink-single-seater_8f6213d56a0da34",
+        "image": "https://cdn-image.as-web.jp/2022/02/22030946/asimg_10-2022-BWT-Alpine-F1-Team-Launch-A522-Pink-single-seater_8f6213d56a0da34-1280x853.jpg",
+        "sha256": "78154b1d5d288f617586152a5674fc296854bf9bfaeda7f181912987750954ca",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://tr.motorsport.com/f1/news/grosjean-formula-1de-cok-fazla-kural-var/10414579/",
+        "image": "https://cdn-5.motorsport.com/images/mgl/0JBPmvo0/s8/fernando-alonso-alpine-a522-1.jpg",
+        "sha256": "fe2cf150ae3b7544daa734dbb1585bac97ff5b5f47f0900a6c162c4a0971b482",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-have-alpine-discovered-an-aerodynamic-sweet-spot-with-distinctive.3dOMxn9vVxEdnZGuUOqup5",
+        "views": [],
+        "note": "Rampa separada del capó, dos zonas de refrigeración y disposición de la suspensión."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/alpine-unveil-blue-and-pink-2022-challenger-the-a522.37RIZP9p7FyPIFrS1bwIzv",
+        "views": [],
+        "note": "Presentación de las dos combinaciones de colores."
+      }
+    ]
+  },
+  "2022-aston-martin-amr22": {
+    "colors": [
+      "#05746F",
+      "#12453E",
+      "#CFED42",
+      "#0F1216"
+    ],
+    "pattern": "pinstripe",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "dark",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "halo": "dark",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "Cognizant",
+      "cover": "aramco",
+      "nose": "NetApp",
+      "rear": "aramco",
+      "front": "aramco",
+      "endplate": "JCB",
+      "cockpit": "PERONI"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "split",
+      "pod": "ramp",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "cooling-louvres",
+      "underbite-inlet"
+    ],
+    "notes": "AMR22 de Vettel en la configuración posterior a Barcelona. La primera versión de hombro plano y lamas muy largas aparece en la presentación y en Baréin. La revisión tiene una rampa tras la entrada, labio inferior adelantado y cubierta más afilada. Morro de punta rectangular, espejos oscuros y toma dividida en tres. Halo negro y cola negra con dorsal blanco y línea amarilla muy fina que se repite sobre el lateral y en la circunferencia de la rueda. Emblema alado en amarillo. Cognizant blanco en el pontón y frontal trasero, aramco en blanco sobre el motor y las alas con degradado verde-azul detrás.",
+    "number": "5",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_016",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_016_2022-08-26_w0900.webp",
+        "sha256": "445fa36f60caff5cef3282464f85d50ccd467ae7dd6361aa9c45248954354ab2",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_018",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_018_2022-08-27_w0900.webp",
+        "sha256": "ca6860e59b2fa1e186a05f560f4d8a8fe8f7c36a3c472da77d8370402ee3617c",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.astonmartinf1.com/en-GB/news/Gallery/the-best-snaps-from-super-suzuka",
+        "image": "https://assets.astonmartinf1.com/public/cms/7lo7saLuI0rKDZlN3TZgoV/d7293053a1ff2af3ae2e31a450917bda/GP2218_035658_67A1187.jpg?fit=thumb&h=442&w=670",
+        "sha256": "3e42dd132914828dab98be8aa9028c890b9131833498a8ec07fe412ac6989561",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/aramco-has-option-to-own-part-of-aston-martin-f1-team/",
+        "image": "https://storage.googleapis.com/the-race-com.appspot.com/1/2022/05/GP2206_153606_54I6966-1024x683.jpg",
+        "sha256": "d2945dbcd3a4cb9949e75622e0e47fa5c3447af2aa9e8de4099ed688ff654199",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/vettel-new-aston-martin-rear-wing-not-only-reason-for-hungary-pace/10345346/",
+        "image": "https://cdn-6.motorsport.com/images/amp/0qXn1j86/s6/formula-1-hungarian-gp-2022-se-2.jpg",
+        "sha256": "d5e1c3a8f8cc1efeb8c5d0fdd263195bc627b98e0d5f3d0ab18924556fb73132",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/aston-martin-2023-f1-car-will-have-significant-differences/10409331/",
+        "image": "https://cdn-6.motorsport.com/images/amp/6gpA3Ba0/s1000/lance-stroll-aston-martin-amr2.jpg",
+        "sha256": "537f810568281c7203f8d187b598d2011b61616c59ee3e278b2b43a9fa67b9eb",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_050",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_050_2022-08-26_w0900.webp",
+        "sha256": "0803e67a6ee1acd2a0b1abf8173c08e32a8c9fa1289c4ff8c40a63f1bac217df",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_017",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_017_2022-08-26_w0900.webp",
+        "sha256": "5034ed33d22fa18ce86a4aefd4ab2dd58f9d95e6820441b3bf89089e49e5f8c4",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.astonmartinf1.com/en-GB/news/announcement/amf1-launches-amr22-at-aston-martin-hq",
+        "image": "https://assets.astonmartinf1.com/public/cms/5YVQqgdaLYQ0yoQ4B19SeX/8ea815c92265da907627892d0641146a/6762_LS_AM_F1_ST_005_w4_F_RGB.jpg?fit=thumb&fm=jpg&h=1200&w=2880",
+        "sha256": "58acdb8e07360057445f557e3ec51e9b26ebb5eb7280539150eac3eb380eb0e1",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.autobild.de/artikel/formel-1-aston-martin-amr22-21213299.html",
+        "image": "https://i.auto-bild.de/ir_img/3/0/2/4/0/6/1/Formel_1_Aston_Martin_AMR22_02-fb671cfe7137fa4e.jpg?impolicy=leadteaser",
+        "sha256": "6b3f8eb22d97f4ded451f0dc64e3bafb8c74c196330c58fd372dcdb59388a7df",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.astonmartinf1.com/en-GB/races/2022-bahrain-gp",
+        "image": "https://assets.astonmartinf1.com/public/cms/1uVfrFfUySRDxUIhUMN1lo/d83cf05f92b145922294fb24659ba3ea/GP2201_213633MS3_5423.jpg?fit=thumb&h=700&w=720",
+        "sha256": "ed249156d8ba0a7a343fb9b4eb7056b7c37a2e8394a542be52687443bd7fd1d7",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.as-web.jp/f1/787028/2",
+        "image": "https://cdn-image.as-web.jp/2022/02/25022014/asimg_38_5a6217be4e13a40.jpg",
+        "sha256": "08855b7487b1f07a77f1b3df76e02d7278c83b1ecb64a887586ceb213359d803",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.astonmartinf1.com/en-GB/news/feature/six-key-areas-of-f1-2022-return-of-ground-effect",
+        "image": "https://assets.astonmartinf1.com/public/cms/36z1zsUU1FPg6Q02jZXzAg/9fb7339a59af89bc6d95b6a1b8f082f5/FLM2201_164631177A6365.jpg?fit=fill&w=1500",
+        "sha256": "a743cf7549d5765c5341f566859099aaa1c5c13946184a9e90425e2ee214f9a1",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/the-key-upgrades-that-have-got-everyone-talking-in-spain-including-aston.5Y6ru5xnaZgqhdgcCZiAVK",
+        "views": [],
+        "note": "Variación de la inclinación del radiador y del volumen en España."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-the-intriguing-design-features-in-aston-martins-new-amr22.6IGoj6UXTLoVFL0Ur9gu6v",
+        "views": [],
+        "note": "Revisión de la disposición original de los radiadores."
+      },
+      {
+        "url": "https://www.ultimatecarpage.com/spec/8270/Aston-Martin-AMR22-Mercedes.html",
+        "views": [],
+        "note": "Suspensiones."
+      }
+    ]
+  },
+  "2022-haas-vf-22": {
+    "colors": [
+      "#F8F9F9",
+      "#DC1A24",
+      "#154088",
+      "#111316"
+    ],
+    "pattern": "sweep",
+    "paint": {
+      "nose": "dark",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "second",
+      "frontWing": "second",
+      "rearWing": "base",
+      "frontEnd": "base",
+      "rearEnd": "base",
+      "mirror": "dark",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "HAAS",
+      "cover": "HAAS TOOLING.COM",
+      "nose": "1&1",
+      "rear": "HAAS",
+      "front": "HAAS",
+      "endplate": "1&1",
+      "cockpit": "IONOS"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "triangle",
+      "pod": "bathtub",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "cooling-louvres"
+    ],
+    "notes": "VF-22 de Magnussen con el blanco, rojo y negro de carrera tras la retirada de Uralkali. Longitud completa de nariz, filete rojo grueso que envuelve la punta de carbono y prosigue por debajo de las bocas hasta encontrarse con el rojo del rótulo HAAS. Boca superior triangular y ranuras laterales en el arco. El pontón de la revisión húngara tiene borde exterior alto y grupo negro de lamas sobre la depresión. Cola de bordes rojos, 20 blanco perfilado en el morro y HAAS blanco sobre rojo delante. Placas traseras de fondo blanco con 1&1 azul y reverso de ala negro con HAAS blanco.",
+    "number": "20",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_052",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_052_2022-08-26_w0900.webp",
+        "sha256": "a7d378b331efc4222dc527afb1d62274a4782d66218b91fb4c87fc2abef6ffa5",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_055",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_055_2022-08-27_w0900.webp",
+        "sha256": "e904f11b8938791bc683f4c27175a686b17e67fcdaeba4255bbd3c5d2e5e7159",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.haasf1team.com/news/mexico-city-grand-prix-qualifying-recap-0",
+        "image": "https://fluidideas.s3.eu-west-1.amazonaws.com/haas/s3fs-public/styles/landscape_desktop_1x/public/2022-10/saturday_web_2.jpg?VersionId=jSO4rbuLvsYO6bfssQRlkrqmlUwz1JMP",
+        "sha256": "cda5cbb926582401d32af02426c8635a4c68b3c59701108ea412a7b1e0790ddb",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/verstappen-leads-red-bull-1-2-as-both-leclerc-and-sainz-retire-in-azerbaijan.Hfh10Nl59OKh2MNOIvhcy",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/sutton/2022/Azerbaijan/Saturday/1402314494.webp",
+        "sha256": "3de1961edb78ea07cd1737e9110a4426b25126e83b5f1a1079ea419b2a470451",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/steiner-haas-f1-barcelona-upgrade/10308553/",
+        "image": "https://cdn-5.motorsport.com/images/amp/24v1zw46/s1000/kevin-magnussen-haas-vf-22-1.jpg",
+        "sha256": "f334c04ebbb84721941026cca56b8d06b83cf24a6aec131d759d206ba2274321",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.planetf1.com/news/sponsors-partners-queuing-up-at-haas",
+        "image": "https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2022%2F05%2F03110020%2Fmick-schmuacher-birds-eye-haas-april-2022-planetf1.jpg",
+        "sha256": "08ba6a33a686fa93315f1bea501f47cec27753829e7f641e3fc8a6a25e363a73",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.haasf1team.com/news/spanish-grand-prix-friday-practice-recap-5",
+        "image": "https://cdn.haasf1team.com/s3fs-public/styles/landscape_desktop_1x/public/2022-05/friday_web_0.jpg?VersionId=cLF9teE1.EjQxAdcwLLxYdnSaGbgOPjZ",
+        "sha256": "6e9b28ab1171fba077f64eb550dad4abd08a382cd0f8004233c4f229abe31e48",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_054",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_054_2022-08-26_w0900.webp",
+        "sha256": "97c19548ed8c0871ab6ab4a88de931e0d36e14022039ca83af9ceb185529e562",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_085",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_085_2022-08-26_w0900.webp",
+        "sha256": "5c31d583ad99a3625b864e3a84fe547a70e67cfaf6b463f7e31b97c4219825b2",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/haas-good-interest-sponsors-fill-big-hole-uralkali/9041212/",
+        "image": "https://cdn-6.motorsport.com/images/amp/0RrgKxv0/s6/mick-schumacher-haas-vf-22-1.jpg",
+        "sha256": "f87caf1774141855195fee463ec11fb187c7809722440a42ea78d726577fac62",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-japan-2022.56tkYIB2iH2ZMj9VblYNlP",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/sutton/2022/Japan/Sunday/1431876344.webp",
+        "sha256": "73b7c0e428e9aaa1f016749a82461542408c240b4b0968c7de7a05129ee1713f",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/haas-says-no-surprise-in-ferrari-copy-after-hungary-upgrade-revealed/10344959/",
+        "views": [],
+        "note": "Cambios de volumen de los flancos, branquias y salida trasera en Hungría."
+      },
+      {
+        "url": "https://www.ultimatecarpage.com/spec/8272/Haas-VF-22-Ferrari.html",
+        "views": [],
+        "note": "Disposición de los elementos de suspensión."
+      }
+    ]
+  },
+  "2022-mclaren-mcl36": {
+    "colors": [
+      "#FF890F",
+      "#171B20",
+      "#69C5E7",
+      "#090C10"
+    ],
+    "pattern": "wedge",
+    "paint": {
+      "nose": "dark",
+      "top": "base",
+      "tub": "second",
+      "pod": "base",
+      "cover": "second",
+      "fin": "second",
+      "frontWing": "base",
+      "rearWing": "accent",
+      "frontEnd": "base",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "VELO",
+      "cover": "android",
+      "nose": "DELL",
+      "rear": "McLaren",
+      "front": "VELO",
+      "endplate": "OKX",
+      "cockpit": "Tezos"
+    },
+    "shape": {
+      "nose": "narrow",
+      "intake": "split",
+      "pod": "ramp",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pullrod-front",
+      "pushrod-rear",
+      "rainbow-rims"
+    ],
+    "notes": "MCL36 de Ricciardo en Imola. En la presentación la cubierta era naranja y las tapas azul claro. Ya en carrera aparecen Android sobre la cubierta negra y los aros de colores de Chrome. Línea azul cielo y antracita abraza el panel naranja del pontón. Halo y arco en papaya, punta de carbono tras una franja celeste, flaps delanteros naranjas y parte superior del alerón trasero celeste en las primeras carreras. El ala muestra DARKTRACE delante y McLaren detrás. En Spa la placa posterior ya luce OKX en blanco y el lateral cambia a PRESS SHOP & MORE. Pontón de entrada redondeada y fuerte contracción en planta.",
+    "number": "3",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_006",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_006_2022-08-26_w0900.webp",
+        "sha256": "c1363975fe608aeb179dccc62cc571a21c242080cb2300150311043acdebf650",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/McLaren",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Daniel_Ricciardo_2022_Emilia_Romagna.jpg",
+        "sha256": "3fbd9c55c95e42e0f53d383c389cbc10217b7ea3eadf401034f7c76bbc3dce29",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.planetf1.com/news/mclaren-porpoising-fix-easy-copy",
+        "image": "https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2022%2F02%2F27161218%2FClose-up-of-Daniel-Ricciardos-McLaren-MCL36-planetF1.jpg",
+        "sha256": "b0c1530a2ac5c491430a790390115ebefe4577feb14ea77516974269b2c5ec95",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/mclaren-reckons-f1-teams-will-solve-porpoising-headache-early-on/8716951/",
+        "image": "https://cdn-8.motorsport.com/images/mgl/6n9RxBmY/s8/daniel-ricciardo-mclaren-mcl36-1.jpg",
+        "sha256": "7ec0f99749a95c527cc75a01b64c46bcb56294320cbefbd0dc5b72f4a56fb96b",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/norris-heavier-f1-2022-cars-feel-quite-sluggish/8436698/",
+        "image": "https://cdn-7.motorsport.com/images/amp/0k7DVz80/s6/lando-norris-mclaren-mcl36-1.jpg",
+        "sha256": "c2cb092ded9de2efeb1004bb31c5e2cdd1acf35536a22bd7063611368e4947a8",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-the-key-feature-on-the-mcl36-that-mclaren-are-hoping-will-give-them.6IaZdMm4KfhJmt9toSxVTO",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2022manual/WinterFebruary/McLarenMCL36/MCL36_Launch_5_Overhead_LN_Velo.webp",
+        "sha256": "e34547d97a2076b5a30ed94b5e6e9377cd6d8e7de3318dc1925494f994f4353a",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_007",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_007_2022-08-26_w0900.webp",
+        "sha256": "3ae309b6c738d7009a49bc8e734b06522f2ac6aaa2ea5b0dad8adf8c6186129c",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_014",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_014_2022-08-26_w0900.webp",
+        "sha256": "376293cd96c0225c86e64c8b32521a69977de516c88e33829a8617b42740ce38",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.motorauthority.com/news/1135059_2022-mclaren-mcl36-f1-race-car-revealed",
+        "image": "https://cimg3.ibsrv.net/ibimg/hgm/1920x1080-1/100/829/2022-mclaren-mcl36-formula-one-race-car_100829167.jpg",
+        "sha256": "df2b9e89dd75ec973160bffaf065fb50ca42dc68b8e3b7a9e16cf6285f5284b1",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/analysis-f1-midfield-battle-hots-up-with-imola-updates/10118894/",
+        "image": "https://cdn-9.motorsport.com/images/amp/0oO9V8j0/s1000/daniel-ricciardo-mclaren-mcl36.jpg",
+        "sha256": "fe5638ff776ab3eea3436ccc107655b036e2ccba866f739521dc4f1c10cc35c2",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/f1-2022-tech-review-how-mclaren-coped-with-the-aftershock-of-its-race-one-woes/10413719/",
+        "image": "https://cdn-2.motorsport.com/images/amp/6AEo3mw6/s1000/formula-1-mexico-city-gp-2022--2.jpg",
+        "sha256": "4ddb683f0dd3b4f4072b46c4646520d50aab9843b21dcdbdfe07971599549e1d",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_009",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_009_2022-08-27_w0900.webp",
+        "sha256": "9eccd9c71002d2105b86d6ce840e6690f75c4a1b117ca07f96daf810c9b9c610",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-the-key-feature-on-the-mcl36-that-mclaren-are-hoping-will-give-them.6IaZdMm4KfhJmt9toSxVTO",
+        "views": [],
+        "note": "Tirante delantero, empujador trasero, organización de radiadores y forma en planta."
+      },
+      {
+        "url": "https://www.ultimatecarpage.com/spec/8264/McLaren-MCL36-Mercedes.html",
+        "views": [],
+        "note": "Confirmación del esquema de suspensiones."
+      }
+    ]
+  },
+  "2022-mercedes-f1-w13": {
+    "colors": [
+      "#CDD1D5",
+      "#992032",
+      "#0CC9BF",
+      "#14161A"
+    ],
+    "pattern": "pinstripe",
+    "paint": {
+      "nose": "base",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "accent",
+      "rearWing": "accent",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "accent",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "PETRONAS",
+      "cover": "TeamViewer",
+      "nose": "PETRONAS SYNTIUM",
+      "rear": "INEOS",
+      "front": "PETRONAS SYNTIUM",
+      "endplate": "FTX",
+      "cockpit": "AMG"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "split",
+      "pod": "zero",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "star-field",
+      "cooling-louvres",
+      "high-side-inlets"
+    ],
+    "notes": "W13 de Hamilton después del rediseño de Baréin. Entradas casi verticales y separadas de los carenados horizontales que sirven de soporte a los espejos. Gran zona de fondo descubierto. El arco es granate con INEOS como el reverso del alerón trasero. El azul turquesa cruza el canal negro de los flancos, los espejos y los flaps. Halo plata con arco oscuro central, estrellas gris claro de gran tamaño muy sutiles sobre la plata mate. 44 amarillo ácido con contorno negro en el morro y la zaga. El círculo del número en el costado es especial de Spa. La cenital y vista frontal de Imola muestran el diseño de carrera.",
+    "number": "44",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_077",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_077_2022-08-26_w0900.webp",
+        "sha256": "83957ac5d58701cca8b08c983863befdf73c7402fc655fc0dae5411b3e5429ef",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_080",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_080_2022-08-27_w0900.webp",
+        "sha256": "e78987c0c8615a4d2d3c64421b238b67ca30da163b75e4aa9b8305d81c48373b",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://fr.motorsport.com/f1/news/hamilton-piloter-mercedes-w13-corvee/10361777/",
+        "image": "https://cdn-1.motorsport.com/images/amp/6gpLd1x0/s1000/lewis-hamilton-mercedes-w13-1.webp",
+        "sha256": "97446c3eefbe17017f9bb5138088b8714cd37fa2466842204695dcd70aa6c1e8",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/how-a-1980s-design-phenomenon-has-trapped-f1s-new-rules-in-a-tough-spot-on-car-safety/8465724/",
+        "image": "https://cdn-8.motorsport.com/images/amp/6xE3kZ50/s1000/george-russell-mercedes-w13-1.jpg",
+        "sha256": "eec19f90f48c90aafecd12cfeb8d7c74153f962cafb8b1c8bd169f08b8e3616a",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/mercedes-f1-car-borrows-a-few-tricks-from-rocket-technology/8895120/",
+        "image": "https://cdn-5.motorsport.com/images/amp/Yv8OByj0/s6/formula-1-bahrain-march-testin-2.jpg",
+        "sha256": "ee2a24b9c760b8de0ec8c9eb73586a1f19d67ab3af2e77620df7c3f0c36e9129",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.planetf1.com/news/damon-hill-mercedes-massive-carrot",
+        "image": "https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2022%2F04%2F28082019%2Flewis-hamilton-mercedes-w13.jpg",
+        "sha256": "7464539b60f868ff65a98a1b842623d6e37e3c6d9a43eca7f8feb00bd3ff7d60",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/weirdest-f1-cars/",
+        "image": "https://storage.googleapis.com/the-race-com.appspot.com/1/2022/08/XPB_1129906_HiRes-1536x1024.jpg",
+        "sha256": "0096de6bc73843a15ddbffc9443d2f55dbef9f86ed0fab61a6b4d9875e356bc0",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/theres-nothing-i-can-do-hamilton-despondent-after-losing-position-in-imola.3wTT5bgetO3fS6I4D3ewwz",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2022manual/2022Races/EmiliaRomagnaGP/Saturday/GettyImages-1240170134.webp",
+        "sha256": "0f8b6be084f3842b738ebfafcbb9c7163f33d55eacfddf946e9887eab25c8950",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_078",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_078_2022-08-26_w0900.webp",
+        "sha256": "87ef489dd92372df06b349aab0de9b4a6f22db547161fcfd1ef33d9fe6675735",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_079",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_079_2022-08-26_w0900.webp",
+        "sha256": "3893efd959886b64ea16e534091e5f43eeafafda7c3b75c6ce5838406c3e7067",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://fr.motorsport.com/f1/news/pourquoi-fleches-argent-retour-mercedes/8280707/",
+        "image": "https://cdn-9.motorsport.com/images/amp/YN1nxp32/s6/formula-1-mercedes-launch-2022-2.jpg",
+        "sha256": "4166412a55be6cf72dad1ef0214ad41ca1f4d37c97a5805b535442a9fb407e1d",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://au.motorsport.com/f1/news/how-f1-teams-have-adapted-to-new-generation-rear-wings/10424323/",
+        "image": "https://cdn-5.motorsport.com/images/amp/6D1Q7J70/s6/george-russell-mercedes-w13-1.jpg",
+        "sha256": "f8eda41260512c99cc5eb8e09a4872af00628dfbd9286e80c284ba9247245730",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/f1-2022-tech-review-how-mercedes-turned-early-season-pain-into-late-victory-joy/10414621/",
+        "views": [],
+        "note": "Diferencia entre los dos coches de los test, exposición del carenado alto y guías de los espejos."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-delving-into-the-details-on-the-new-for-2022-mercedes-w13.5Fu1Lt4LfA8RuR8Y69tPtR",
+        "views": [],
+        "note": "La variante de presentación en Barcelona aún tenía pontones horizontales convencionales."
+      }
+    ]
+  },
+  "2022-red-bull-rb18": {
+    "colors": [
+      "#18213F",
+      "#D92438",
+      "#FFD000",
+      "#090C13"
+    ],
+    "pattern": "pinstripe",
+    "paint": {
+      "nose": "accent",
+      "top": "base",
+      "tub": "base",
+      "pod": "base",
+      "cover": "base",
+      "fin": "base",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "halo": "dark",
+      "rim": "dark",
+      "spanFlaps": true,
+      "uvCowlSill": 0.282
+    },
+    "labels": {
+      "side": "ORACLE",
+      "cover": "Red Bull",
+      "nose": "ORACLE",
+      "rear": "ORACLE",
+      "front": "Red Bull",
+      "endplate": "Mobil 1",
+      "cockpit": "BYBIT"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "oval",
+      "pod": "undercut",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pullrod-front",
+      "pushrod-rear",
+      "underbite-inlet"
+    ],
+    "notes": "RB18 de Verstappen. Nariz larga, franja amarilla de extremo redondeado y aletas delanteras negras con grafía roja. Gran labio inferior y profundo vaciado bajo las bocas, flancos que descienden con rapidez y espejo muy avanzado. Amarillo en la toma oval y detrás del toro rojo con contorno amarillo. Dos toros enfrentados alrededor de la entrada en planta. Línea roja que parte a los lados de BYBIT, rodea ORACLE y vuelve hacia el centro del capó. Disco de rueda oscuro con aro rojo. BYBIT delante en el alerón y ORACLE detrás. El emplazamiento de ESSO y Mobil 1 en las placas cambia según Gran Premio.",
+    "number": "1",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_001",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_001_2022-08-26_w0900.webp",
+        "sha256": "39a892ed818e78638e71b787f0ee9781005d6fe5f4e09fa0fd74b81aee3a8f79",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_004",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_004_2022-08-27_w0900.webp",
+        "sha256": "cf1d0835282e8018ca65c4e0f670f39a7bab0cef53a488e560fe1640f710bcd1",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.autoweek.com/racing/formula-1/a40156598/sergio-perez-extension-red-bull-affects-f1-market/",
+        "image": "https://hips.hearstapps.com/hmg-prod/images/race-winner-sergio-perez-of-mexico-and-oracle-red-bull-news-photo-1654029324.jpg?crop=1.00xw%3A0.753xh%3B0%2C0.164xh&resize=1200%3A%2A",
+        "sha256": "02027b3483cd113a2dd6c7c62dabb96668f3a3d4f0a134af63db56e12555c91b",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/verstappen-favouritism-in-red-bull-upgrades-is-just-physics/",
+        "image": "https://storage.googleapis.com/the-race-com.appspot.com/1/2022/07/XPB_1158952_HiRes.jpg",
+        "sha256": "12d75c71cae04e76d09401642506cd37be9d847b3caeeab991fdbcd75466b1d1",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/verstappen-british-gp-red-bull/10332706/",
+        "image": "https://cdn-1.motorsport.com/images/amp/YW7PmBOY/s1000/max-verstappen-red-bull-racing.jpg",
+        "sha256": "bc617067dcbec7a40f0529df31e789d81fb15c266b8680290e0885945b4dca1a",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/alfa-romeo-rival-teams-played-games-with-fia-to-raise-f1-weight-limit/10246856/",
+        "image": "https://cdn-2.motorsport.com/images/mgl/2QzQDBmY/s8/sergio-perez-red-bull-racing-r-1.jpg",
+        "sha256": "2f8f2d4ecc0e658128293684dbb23eb53801a08cf326e0eff14bf9130e2443f0",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.planetf1.com/news/sergio-perez-red-bull-on-top-of-reliability",
+        "image": "https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2022%2F04%2F23121032%2Fsergio-perez-aerial-planetf1.jpg",
+        "sha256": "a3b92556ac8830d1d7895c1ccce736f3ace0972575c06e4c7e352aa98efe5dec",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_002",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_002_2022-08-26_w0900.webp",
+        "sha256": "084bda4eae2a558730f020ffaa7f3f96e0c935afa86852c6425dbe473bb329b4",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_035",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_035_2022-08-26_w0900.webp",
+        "sha256": "08dbc8ce6d6c4d1c745460f76e6d2d0734dc9a180ca4a0269701b44a2ac63600",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-tuesday-which-teams-have-found-a-solution-to-porpoising-ahead-of-the.645e6AosNKxsT4wU3Mmhkt",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2022manual/WinterMarch/GettyImages-1384561316.webp",
+        "sha256": "5734bbb8d46b75ff83b2ec68eb8b9b5be7d3bf5817cd87cc5bc09a5d4da3603e",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/verstappen-explains-360%C2%BA-spin-during-crazy-hungary-f1-race/10346728/",
+        "image": "https://cdn-8.motorsport.com/images/amp/6D1AL740/s6/max-verstappen-red-bull-racing.jpg",
+        "sha256": "29999a6e0dd5623f8c746f246c4cd3cf55101adfebb2738207ba67db1f2cddf6",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-tuesday-the-design-secrets-that-set-red-bulls-rb18-apart-from-its-f1.1ul2YIRb2nFywEwjYLWe0l",
+        "views": [],
+        "note": "Geometría de entradas y pontones, variación de los túneles y suspensión por tirante delantero."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-the-fascinating-features-on-show-as-red-bulls-proper-rb18-is.3iOdNQByTPdKLgMp5K3hwC",
+        "views": [],
+        "note": "Diferencias entre el coche real de los test y la maqueta de presentación."
+      }
+    ]
+  },
+  "2022-williams-fw44": {
+    "colors": [
+      "#1747B6",
+      "#0C1C55",
+      "#2AB5EE",
+      "#0D1116"
+    ],
+    "pattern": "chevron",
+    "paint": {
+      "nose": "dark",
+      "top": "base",
+      "tub": "dark",
+      "pod": "dark",
+      "cover": "base",
+      "fin": "dark",
+      "frontWing": "dark",
+      "rearWing": "dark",
+      "frontEnd": "dark",
+      "rearEnd": "dark",
+      "mirror": "dark",
+      "halo": "base",
+      "rim": "dark"
+    },
+    "labels": {
+      "side": "Dorilton.",
+      "cover": "LAVAZZA",
+      "nose": "SOFINA",
+      "rear": "SOFINA",
+      "front": "",
+      "endplate": "VERSA",
+      "cockpit": "DURACELL"
+    },
+    "shape": {
+      "nose": "long",
+      "intake": "split",
+      "pod": "ramp",
+      "fin": "cut",
+      "exhaust": "single"
+    },
+    "special": [
+      "pushrod-front",
+      "pullrod-rear",
+      "cooling-louvres"
+    ],
+    "notes": "FW44 de Latifi en Spa. La montura de marzo tenía flancos muy cortos. La de Spa incorpora una rampa más larga y borde de radiador adelantado, zona inferior de carbono y pequeño conjunto de lamas laterales. El arco con labio rojo lleva una entrada muy grande. Halo azul y faldones del morro recortados en carbono. Triángulos y rombos azules en el capó, W celeste, líneas cian y roja junto al dorsal y franja a juego en el borde de ataque frontal. Cuatro líneas rojas en V sobre la deriva y dorso negro con SOFINA, placas con pie azul. La vista superior de Albon ilustra el refinamiento de las franjas.",
+    "number": "6",
+    "sources": [
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_020",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_020_2022-08-26_w0900.webp",
+        "sha256": "fd2be13f14d5e4824a7fe3eaa494b344018bf00ab404d623332426ad34f9ef62",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_023",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_023_2022-08-27_w0900.webp",
+        "sha256": "78143f686102d712134d29cca7172538aa1775937e170ef7e04c4a9a94524e2e",
+        "views": [
+          "front3q"
+        ]
+      },
+      {
+        "url": "https://www.f1network.net/main/s107/st203774.htm",
+        "image": "https://v4admin.sportnetwork.net/upload/107/107_0_1662813014.jpg",
+        "sha256": "121c85f9d10fd351572e1e2194f52237a83c75c69201ec0625ff35e5d5e1e374",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/the-mechanics-behind-porpoising-in-f1-and-how-to-fix-it/8693581/",
+        "image": "https://cdn-7.motorsport.com/images/amp/YBeaOdM2/s6/nicholas-latifi-williams-fw44-.jpg",
+        "sha256": "f6bb4486b5b1770b5a383ae3eff7e6fb378ffecbf6f61c6186111cd72c7bcaa2",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.inkl.com/news/red-bull-s-latest-design-tweak-inspired-by-williams",
+        "image": "https://cdn-1.motorsport.com/images/amp/6n9E54AY/s6/alex-albon-williams-fw44-1.jpg",
+        "sha256": "5c1c66653461a29d6caf34cfa6268a6f7b9c472ce1b4283e8220e2d54e877205",
+        "views": [
+          "rear3q"
+        ]
+      },
+      {
+        "url": "https://www.the-race.com/formula-1/williams-gaining-quite-a-lot-from-reduced-f1-livery/",
+        "image": "https://storage.googleapis.com/the-race-com.appspot.com/1/2022/04/XPB_1139411_HiRes-1024x683.jpg",
+        "sha256": "b7b33be0e609414bdbb231d3be9c120308e0c6367834d8bb07f40505b3a7e9b3",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/williams-announces-date-for-f1-2023-livery-unveil-and-season-launch/10419514/",
+        "image": "https://cdn-5.motorsport.com/images/amp/0mb8LwA2/s6/alex-albon-williams-fw44-1.jpg",
+        "sha256": "0b7c1391807231012b050bda2008b2a0c4999ef082d6b5429ff4c7a4c451b629",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://motorsport.uol.com.br/f1/news/f1-de-vries-escapa-de-punicoes-revela-noite-em-claro-e-conselho-de-verstappen/10367995/",
+        "image": "https://cdn-9.motorsport.com/images/amp/6AEP8Av6/s1000/formula-1-italian-gp-2022-nyck-2.jpg",
+        "sha256": "e6a94b77ca7a7a0e2bc59345e5add5b1a5d16d006fea6c359180f3311cea8d15",
+        "views": [
+          "top",
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_022",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_022_2022-08-26_w0900.webp",
+        "sha256": "5a37e61bd13d95f2a623eae6c4e1e54899b78e9bd3edd7c6f12b2255c58f7457",
+        "views": [
+          "cockpit"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_063",
+        "image": "https://www.cr-images.de/images/2022/2022_36/2022_36_063_2022-08-26_w0900.webp",
+        "sha256": "ec8d853d3d02592dad9417fd59612bd5d949146d345413979dc91a6a82cf5e15",
+        "views": [
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.williamsf1.com/articles/19f72c78-b718-4b1b-a277-156ae5a61968/the-inspiration-behind-the-fw44-livery",
+        "image": "https://www.williamsf1.com/_next/image?dpl=dpl_DgfppNhtWJ7Xnk6SReRawusZRcrD&q=75&url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Ffnx611yr%2Fproductionv2%2Fa2eb3195f10763080dca54f25d0b73f78bb50a10-3859x2170.jpg%3Frect%3D1%2C0%2C3858%2C2170%26w%3D1920%26h%3D1080%26auto%3Dformat&w=3840",
+        "sha256": "09ca868ba4d634cd5608c8ec9f4fc69d2b255a819ca1e4735374ed91029e550a",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.planetf1.com/news/williams-understanding-updated-fw44",
+        "image": "https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2022%2F07%2F20074102%2Falex-albon-flo-vis-paint-rear-of-the-fw44-planetf1.jpg",
+        "sha256": "03f5c742e291ede659aade547c52e678860479c8a7cd8a19c65ea3a5f084c7fd",
+        "views": [
+          "rear"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/analysis-williams-forge-their-own-path-with-fw44-design.5u6wJFgUpltHBHl479PX0d",
+        "views": [],
+        "note": "Geometría inicial de las tomas y la suspensión."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-tuesday-assessing-the-strengths-and-weaknesses-of-every-car-on-the-2022.5NvHUQb5fl03U5J1xCnPJc",
+        "views": [],
+        "note": "Paso a una configuración lateral más convencional, manteniendo el concepto de refrigeración."
+      },
+      {
+        "url": "https://www.ultimatecarpage.com/spec/8269/Williams-FW44-Mercedes.html",
+        "views": [],
+        "note": "Disposición de los elementos de suspensión."
+      }
+    ]
+  }
+}

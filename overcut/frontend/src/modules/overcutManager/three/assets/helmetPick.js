@@ -285,7 +285,8 @@ export const helmetBaseCredit = (rows, manifest = HELMET_MANIFEST) =>
 export const hidesOwnHead = (cameraId, config = figure) => config.hideOwnHeadOnboards.ids.includes(cameraId);
 
 /** The GLB car's own driver (materials named in driver-figure.json glbDriverMeshes), or null. */
-export const glbDriverOf = (asset, config = figure) => (asset ? config.glbDriverMeshes.cars[`${asset.season}-${asset.teamRef}`] || null : null);
+export const glbDriverOf = (asset, config = figure) =>
+  asset && !asset.formulaId ? config.glbDriverMeshes.cars[`${asset.season}-${asset.teamRef}`] || null : null;
 
 /** A material name without Blender's ".NNN" suffix. */
 export const baseMaterialName = (name) => String(name || "").replace(/\.\d+$/, "");

@@ -14,7 +14,7 @@ import * as THREE from "three";
 import { buildCar } from "./carModel";
 import { createRenderer, studioEnvironmentFor } from "./studio";
 import { createContactShadow } from "./contactShadow";
-import { carAssetFor } from "./assets/manifest";
+import { carAssetFor, carChoicesFor } from "./assets/manifest";
 import { createAssetCar } from "./assets/assetCar";
 import { frameTurntable } from "./showroomFraming";
 import { dressDriver } from "./assets/helmets";
@@ -62,13 +62,14 @@ const measure = (turntable, car) => {
   return { radius: Math.hypot(size.x, size.z) / 2, minY: box.min.y, maxY: box.max.y };
 };
 
-export default function Showroom({ year = 2024, color = "#c8102e", color2, name = "", number = null, height = 220, className = "", label, teamRef = null, margin = 0.06, drivers = null }) {
+export default function Showroom({ year = 2024, color = "#c8102e", color2, name = "", number = null, height = 220, className = "", label, teamRef = null, margin = 0.06, drivers = null, formulaId = null }) {
   // RF-3D-06: the team's drivers of the season - the first one sits in the car with his helmet, and every
   // helmet is credited with its sources and confidence (three/assets/helmetPick.js helmetCredits).
   const seated = Array.isArray(drivers) && drivers.length ? drivers[0] : null;
   const seatedId = seated?.driverId || null;
   // The team's real car of that season when the manifest has it (RF-3D-01), with its author and licence (RF-3D-06).
-  const asset = teamRef ? carAssetFor(year, teamRef) : null;
+  const asset = teamRef ? carAssetFor(year, teamRef, { formulaId }) : null;
+  const chassis = asset && !asset.formulaId ? carChoicesFor(year, teamRef)[0]?.label || asset.chassis : asset?.chassis;
   const mount = useRef(null);
   const state = useRef({});
 
@@ -247,7 +248,7 @@ export default function Showroom({ year = 2024, color = "#c8102e", color2, name 
       <div ref={mount} className="mn-showroom" style={{ height }} role="img" aria-label={label || name} />
       {asset && (
         <figcaption className="mn-showroom__credit">
-          {asset.chassis ? `${asset.chassis} · ` : ""}
+          {chassis ? `${chassis} · ` : ""}
           {asset.source ? (
             <a href={asset.source} target="_blank" rel="noopener noreferrer">
               {asset.author || "?"}
@@ -256,7 +257,7 @@ export default function Showroom({ year = 2024, color = "#c8102e", color2, name 
             asset.author || "?"
           )}
           {" · "}
-          {asset.license || "?"}
+          {asset.formulaId ? t("Uso privado", "Private use") : asset.license || "?"}
           {/* HUD-PIT HP-3 (RF-3D-06): the pipeline split the CC-BY model into flap nodes. */}
           {modifiedOf(asset) && <span data-testid="showroom-modified">{` · ${t("modificado (alerones móviles separados)", "modified (moving flaps split out)")}`}</span>}
           {asset.status === "review" ? " · por revisar" : ""}
