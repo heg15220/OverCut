@@ -136,10 +136,11 @@ No se incluyen copias de sus imágenes en los modelos.
    `construction.surveyedTerraces` registra fuentes, huellas, perfil y límites.
 
 Desde la raíz, tras disponer de los insumos de Atlas y Blender configurado,
-se pueden reproducir las tres sedes y comprobar sus GLB.
+se pueden reproducir las tres sedes con estructuras y las cinco con laderas
+para comprobar sus GLB.
 
 ```powershell
-node tools/assets/atlas/compile.mjs 26 139 140
+node tools/assets/atlas/compile.mjs 26 54 55 64 107 139 140 141
 node --test tools/assets/atlas/venues/spectator_sites.integration.mjs
 ```
 
@@ -150,3 +151,59 @@ Exige apoyo a menos de 3 mm del perfil serializado. Esa tolerancia mide la
 coherencia de la geometría del juego, sin establecer precisión física en
 el mundo real. El resultado actual incluye 288, 5.994 y 1.420 posiciones
 de simulación, respectivamente.
+
+## Público en terreno natural
+
+`venues/spectator_sites2.py` añade grupos de pie en las zonas de observación
+delimitadas a continuación. No modifica la malla, los árboles, las vallas
+ni el pavimento. El grupo se describe en la misma lista de público de la
+escena que usa el sonorizador. El atributo `surface: "lawn"` hace que las
+figuras conserven la postura de pie en las tres escalas de detalle. Se ocultan
+el respaldo, la base y el asiento. El número de posiciones de simulación es
+un presupuesto visual. Ni las asistencias de una carrera ni la capacidad
+publicitaria de todo el recinto determinan cuánta gente cabe en cada talud.
+
+La generación descarta las zonas ocupadas por edificios, copas, viales,
+agua, protecciones, aparcamientos y pista. Cada grupo exige una línea de
+visión sobre el terreno desde la altura de los ojos hasta un coche del
+sector, un margen al eje del circuito de al menos 12 m y una pendiente
+local de hasta el 42 %. Las posiciones se ajustan a los triángulos del
+terreno en el GLB y se distribuyen en grupos irregulares de 2 a 6 personas
+con semilla estable. Los datos se guardan en `construction.spectatorLawns`.
+Estas cotas son controles gráficos. La posición individual de los aficionados
+y la extensión exacta de cada recinto son estimaciones, sin validez para
+organizar el acceso público a una prueba real.
+
+| ID | Zonas reproducidas | Base geográfica y documentación | Exclusiones |
+| --- | --- | --- | --- |
+| 54 · Lånkebanen | Pendiente junto al paddock, vueltas de salida hacia la recta | [Vista aérea de la campaña de rallycross](https://www.dinfritid.no/reise/2020/12/fart-og-stemning-p%C3%A5-vm-campen) y [Norsk Bilsport](https://bilsport.no/hell-rx-mer-en-rallycross/). Se contrastaron la nave longitudinal, el acceso curvo, la plataforma de camiones y el corte del talud con el modelo de alturas. | El resto de la ladera no ofrece una posición suficientemente inequívoca. Las cifras de asistentes citadas por la prensa abarcan toda la prueba. |
+| 55 · Mount Washington | Signal Corps, Cragway Turn y zona final de observación | [Organizador y fotografías de ubicación](https://mt-washington.com/hillclimb/spectator-information/) y [entradas y lanzaderas](https://mt-washington.com/hillclimb/tickets/). Se utilizaron las dos curvas reconocibles y la explanada junto a la meta. | Se han dejado libres el área de trabajo del paddock, Corner One, Cow Pasture y la cima fuera de las áreas de acceso identificadas. |
+| 64 · Lime Rock Park | Dos sectores exteriores de Sam Posey Straight y una porción interior de la ladera | El [plano del IMSA](https://limerock.com/wp-content/uploads/2022/07/IMSA-Guided-Map-2022-v1.1.pdf#page=1) distingue exteriores e interiores. Las [preguntas frecuentes](https://limerock.com/faqs/what-should-i-bring-to-the-track/) confirman que el parque prescinde deliberadamente de gradas. | Se dejan libres el arroyo, el borde de la valla de la zona interior, los aparcamientos y las áreas privadas de hospitalidad. |
+| 107 · Canadian Tire Motorsport Park | Ladera exterior de Moss Corner, T5A/B | [IMSA](https://www.imsa.com/news/2023/06/30/tourist-guide-canadian-tire-motorsport-park/) identifica el anfiteatro natural, [Deep Throttle](https://deepthrottle.com/Essays/13_mos_day3.shtml) documenta el acondicionamiento exterior y [el recinto](https://canadiantiremotorsportpark.com/blogs/faq/do-you-have-grandstands-do-you-have-reserved-seating) confirma instalaciones desmontables. | Se descartan graderíos ocasionales y las explanadas junto a las vías de servicio. |
+| 141 · Barber Motorsports Park | T2–3, T14 y T15–16 | La [guía del organizador](https://barberracingevents.com/indycar-fan-info/) identifica específicamente las tres paradas y pendientes. El [plano de 2019](https://barberracingevents.com/wp-content/uploads/2019/01/2019-Indy-Map1.pdf#page=1) sirve de contraste con las curvas y accesos. | Se evita confundir las [instalaciones eventuales](https://barberracingevents.com/indycar-covid-policies/) y el aparcamiento con una grada permanente. |
+
+En Noruega se usó el relieve de [© Kartverket, NDH Trondheim-Malvik-Stjørdal 5pkt Midt 2022](https://kartkatalog.geonorge.no/no/metadata/91bd03b1-54b5-4393-9fd0-3c927b4bb608)
+bajo [CC BY 4.0](https://www.kartverket.no/api-og-data/vilkar-for-bruk).
+OverCut recorta y reproyecta los rásteres DOM/DTM de 0,25 m y los agrega a
+la rejilla de 1 m del recinto. El mosaico visible de
+[WorldCover / Sentinel-2 2021](https://esa-worldcover.org/)
+solo aporta contexto porque carece del detalle de una ortofoto local.
+
+En Estados Unidos se cruzaron los vuelos USDA NAIP de 2025 y las campañas
+USGS 3DEP de [New Hampshire](https://usgs-lidar-public.s3.us-west-2.amazonaws.com/NH_Umbagog_2016/ept.json),
+[Connecticut](https://usgs-lidar-public.s3.us-west-2.amazonaws.com/CT_Statewide_B7_2016/ept.json)
+y [Alabama](https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_AL_JeffersonCo_2013_LAS_2015/ept.json).
+Son datos de dominio público del Gobierno de los EE. UU.
+
+En Canadá se cruzó la ortofoto de [Ontario, 2018–2022](https://ws.geoservices.lrc.gov.on.ca/arcgis5/services/AerialImagery/GEO_Imagery_Data_Service_2018to2022/ImageServer/WMSServer/)
+y [CanElevation, Central East 2025](https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947).
+Contains information licensed under the [Open Government Licence – Ontario](https://www.ontario.ca/page/open-government-licence-ontario).
+Natural Resources Canada / Government of Ontario, [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada).
+
+La prueba de integración requiere ahora las ocho sedes. Se puede ejecutar
+después de la compilación general o tras preparar solo estas ocho con
+`node tools/assets/atlas/compile.mjs 26 54 55 64 107 139 140 141`. Además
+del apoyo y del despeje, la prueba verifica que cada grupo permanezca
+dentro de su polígono, mire hacia su tramo de pista y conserve huecos entre
+las personas. El ejecutable del juego comprueba por separado la asistencia
+del evento y la visibilidad desde la cámara.

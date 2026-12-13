@@ -4,7 +4,7 @@ Dimensions with published plans are listed with the site. Other members,
 finishes and positions are visual reconstructions. East, south, height in m.
 """
 import bpy
-from atlasgeo import np,math
+from atlasgeo import np,math,shp
 from blender_mesh import Batch
 
 
@@ -175,8 +175,7 @@ def coliseum(site,stone,metal,glass,lights):
             return (*(fr[:2]-fr[3:5]*d),fr[2]-fr[5]*min(d,site.width/2)+h)
         stone.beam(at(f,side,.37),at(g,side,.37),.55,"#a4a39c",.97,True)
         stone.beam(at(f,side,.87),at(g,side,.87),.5,"#dbdbd1",.14)
-        if i%5==0:
-            stone.beam(at(f,9.25,.04),at(f,12.88,.04),.13,"#eeebe1",.022)
+        # The temporary stall divider paint is laid on the service deck.
     for x in range(-48,49,12):
         metal.beam((x,14,y-.26),(x,14,y+3.26),.23,"#6e7174")
         metal.beam((x-2.28,14,y+3.2),(x+2.28,14,y+3.2),.49,"#424b51",.28,True)
@@ -274,6 +273,8 @@ def expo(site,stone,metal,glass,lights,roof,rig,bulbs):
     for i in range(0,len(site.frames)-1,6):
         f=site.frames[i]
         q=f[:2]-f[3:5]*9.05
+        if getattr(site,"pit",None) and site.pit.drive.distance(shp.Point(q))<1.04:
+            continue
         level=float(site.ground.upper(q))+.03
         ring(stone,q,[(.94,level-.16),(.94,level+.34),(.82,level+.48),(.47,level+.48),(.47,level+.09)],
              "#dedbd1" if i%12 else "#a83327",12)

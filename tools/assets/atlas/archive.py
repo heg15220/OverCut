@@ -43,6 +43,8 @@ def geo_inputs(i):
     yield CACHE/f"atlas-ortho/{i}.jpg"
     yield CACHE/f"atlas-ortho/{i}.json"
     yield CACHE/f"atlas-context/{i}.json"
+    yield CACHE/f"atlas-hydro/{i}.json"
+    yield CACHE/f"atlas-skyline/{i}.json"
     for ext in ("json","jpg","f32"):
         yield CACHE/f"atlas-distance/{i}.{ext}"
     if (CACHE/f"atlas-city/{i}.json").exists():
@@ -51,6 +53,8 @@ def geo_inputs(i):
         yield CACHE/f"atlas-canopy/{i}.json"
         yield CACHE/f"atlas-canopy/{i}.u8"
     yield STAGE/f"data/atlas/{i}.json"
+    if SITES[i]["kind"]!="hill":
+        yield scene(i)/"pit.json"
     for name in ("frames.json","grid.bin","detail.f32","verge.f32","verge.u32"):
         yield scene(i)/name
     for ext in (".json",".ground",".f32",".u8",".intensity",".fine",".dsm"):
@@ -138,7 +142,8 @@ def bundle(lo,hi,formats):
             for name,path in licenses():
                 add(header+"licenses/"+name,path)
             if kind=="Geo":
-                add("tools/assets/.cache/atlas-stage/data/atlasCatalog.json",STAGE/"data/atlasCatalog.json")
+                for name in ("atlasCatalog.json","atlasPitLanes.json"):
+                    add("tools/assets/.cache/atlas-stage/data/"+name,STAGE/"data"/name)
                 add(header+"coverage.json",CACHE/"atlas-context/coverage.json")
                 inputs=READ(CACHE/"atlas-elevation/stage-sources.json")
                 add(header+"terrain.json",encode([s for s in inputs if s["id"] in ids]))

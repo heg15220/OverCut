@@ -194,7 +194,9 @@ async function make(site) {
       prim.setAttribute("NORMAL", attr(normals, 3));
     }
     if (color) prim.setAttribute("COLOR_0", rgb(color.array));
-    if (uv && mat.map) prim.setAttribute("TEXCOORD_0", attr(uv.array, 2));
+    // Service marks carry the same station chart as the pavement so
+    // both surfaces can use the live rainfall field across the line.
+    if (uv && (mat.map || name === "atlas-pit-paint")) prim.setAttribute("TEXCOORD_0", attr(uv.array, 2));
     const node = doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(prim));
     const planes = mat.map?.userData.canopyPlanes;
     node.setExtras({ castShadow: mesh.castShadow, receiveShadow: mesh.receiveShadow,

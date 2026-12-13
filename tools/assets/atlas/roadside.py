@@ -162,7 +162,20 @@ def pavement(site,layer,stats):
             l,r=q-n*sep,q+n*sep
             # The apron and access roads meet at the same surface height.
             lift={"road":.046,"pit":.052,"rail":.064,"service":.035,"path":.027}[kind]
-            h=site.ground.upper(np.vstack([l,r,q])).reshape(3,-1)+lift
+            paving=np.vstack([l,r,q])
+            h=site.ground.upper(paving)+lift
+            pit=getattr(site,"pit",None)
+            visible=np.ones(len(q),bool)
+            if pit and piece.distance(pit.route)<pit.half+width:
+                # The authored pit surface replaces access asphalt in its
+                # corridor. Preserve service spurs and the original imprint
+                # beneath it, including the stretched Le Mans podium road.
+                d,along,_,_=pit.locate(paving).T
+                active=d<(pit.half+.52)**2
+                level=pit.heights(paving[active],along[active])[0]
+                h[active]=np.minimum(h[active],level-.024)
+                visible=d[-len(q):]>(pit.half+sep-.42)**2
+            h=h.reshape(3,-1)
             left=np.column_stack([l,h[0]])
             right=np.column_stack([r,h[1]])
             center=np.column_stack([q,h[2]])
@@ -176,6 +189,8 @@ def pavement(site,layer,stats):
                     for side in (-.7175,.7175):
                         a,b=q[i]+n[i]*side,q[j]+n[j]*side
                         rail.beam((*a,h[2,i]+.09),(*b,h[2,j]+.09),.09,"#8a8886",.12)
+                if kind!="rail" and not (visible[i] and visible[j]):
+                    continue
                 if kind=="road" and width>5 and i%3==0:
                     a,b=q[i],q[i]+(q[j]-q[i])*.57
                     m,k=h[2,i]+.016,h[2,i]+(h[2,j]-h[2,i])*.57+.016
@@ -360,6 +375,9 @@ def barriers(site,layer,stats):
     oval=kind in ("oval","trioval")
     street=kind=="street"
     safe=site.track.buffer(site.width*.5+.32,quad_segs=3)
+    pit=getattr(site,"pit",None)
+    if pit:
+        safe=safe.union(pit.drive)
     shp.prepare(safe)
     inferred=0
     if oval:
@@ -379,6 +397,8 @@ def barriers(site,layer,stats):
         shape=line.intersection(site.window)
         if oval and b in ("wall","guard_rail","retaining_wall","fence") and zone.intersects(shape):
             shape=shape.difference(zone)
+        if pit and pit.drive.intersects(shape):
+            shape=shp.union_all([pit.barriers(seg) for seg in lines(shape) if seg.length>.25])
         if safe.intersects(shape):
             shape=shape.difference(safe)
         for seg in lines(shape):

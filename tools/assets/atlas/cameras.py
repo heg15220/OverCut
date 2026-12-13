@@ -82,6 +82,11 @@ def arrange(site, scene, camera):
             yield anchor(station(index,-back),side,up),anchor(station(index,6),0,1.3),32
 
     grid=[(23,1.6,5.,23,.9),(23,-1.6,4.7,18,.9),(18,0,3.4,8,1.15)]
+    if site.id==6:
+        grid.insert(0,(86,-2.5,6.1,-13,1.8))
+    if site.id==37:
+        # Keep both the near finish panel and the Operabroen in frame.
+        grid.insert(0,(40,-2.5,4.35,19,1.3))
     if not site.site["closed"]:
         grid=[(0,0,3.3,25,.75),(0,0,2.6,13,1.0)]
     scene.camera=choose("Grid",views(0,grid,32))
@@ -100,6 +105,12 @@ def arrange(site, scene, camera):
             yield (-42,-29,y+9.3),(120,-14,y+16),32
         if site.id==74:
             yield (118,4.8,y+7.3),(170,4.8,y+1),25
+        if site.id==47:
+            # From the lakeside towards Grant Park and the Loop.
+            yield (282,-101,y+43),(133.75,-3.46,y+7),37
+        if site.id==105:
+            # From the inside of Southern Loop to the Bass Strait coast.
+            yield (-388,-662,y+47),(-271,-774,y-10),42
         if site.id==116:
             yield anchor(station(0,-42),-4.6,3.5),anchor(0,14,4.4),39
         pit=len(frames)//4

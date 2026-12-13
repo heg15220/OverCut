@@ -77,6 +77,54 @@ function monza(site, xy, y, s) {
   return out;
 }
 
+// Bare earth is part of the driving surface at these four venues. The
+// usual long filter for roofs, bridges and trees erases the McCoy crest
+// and can carry a 3 m error down the Reno descent. Only the reviewed
+// alignments with dense classified ground qualify. Daytona's temporary
+// jump remains an event model.
+export function dirtGrades(site, xy, prior, fit, survey) {
+  if (site.kind !== "offroad" || ![44,49,54,68].includes(site.id) || !survey ||
+      !fit || fit.gridM > 1 || fit.id !== site.id || survey.accepted < xy.length*.98)
+    return prior;
+  const n = xy.length;
+  const measured = fit.rows.map(row => row.length === 6 && row[4] <= .112 && row[5] >= 14);
+  const height = fit.rows.map(row => row[2]);
+  const step = xy.map((p,i) => distance(p,xy[(i+n-1)%n]));
+  if (step.some(d => d < 1 || d > 5.2)) return prior;
+  // Three consecutive unaccepted sections in the 2017 Reno USGS survey.
+  // Interpolate along this one flank only. Preserve the observed support
+  // count and reject new gaps or a changed summit on a later survey.
+  const missing = measured.flatMap((ok,i) => ok ? [] : [i]);
+  if (missing.length) {
+    if (site.id !== 68 || missing.join(",") !== "241,242,243" ||
+        Math.abs(height[240]-21.438) > .12 || Math.abs(height[244]-15.658) > .12)
+      return prior;
+    const span = step.slice(241,245).reduce((a,b) => a+b,0);
+    let s = 0;
+    for (const i of missing) {
+      s += step[i];
+      height[i] = height[240] + (height[244]-height[240])*s/span;
+    }
+  }
+  // Reject discontinuities before smoothing. The maximum measured
+  // grade on this one flank is steeper than a tarmac road.
+  const slope = height.map((h,i) => (h-height[(i+n-1)%n])/step[i]);
+  if (slope.some((v,i) => !Number.isFinite(v) || Math.abs(v) >
+      (site.id === 68 && i >= 241 && i <= 246 ? .31 : .24) ||
+      Math.abs(v-slope[(i+n-1)%n]) > .175)) return prior;
+  // Smooth in metres on both sides of the lap seam. A constant grade
+  // and a level road are fixed points even at unevenly spaced samples.
+  let result = height;
+  for (let pass = 0; pass < 2; pass++) {
+    result = result.map((h,i) => {
+      const a = (i+n-1)%n, b = (i+1)%n;
+      const mid = (result[a]*step[b] + result[b]*step[i])/(step[i]+step[b]);
+      return h + .4*(mid-h);
+    });
+  }
+  return result;
+}
+
 export function reviewGrades(site, xy, y, source, survey) {
   const band = straight[site.id];
   if (source !== "Mapterhorn" || survey || (!band && site.id !== 93)) return y;

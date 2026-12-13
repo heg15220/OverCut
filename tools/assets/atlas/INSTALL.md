@@ -30,6 +30,10 @@ La versión `survey-5` incluye una zona cercana con fotografía, relieve y detal
 
 Consulta en `atlasModels.json` el campo `survey` de cada sede. `image` y `sampleM` describen la imagen de proximidad y el paso de muestreo en metros. `landscapeM` es el lado del paisaje completo. `estimatedCanopyHeights` cuenta los árboles cuya altura se ha inferido mediante un modelo de copas. Las cantidades en `municipalTreeHeights`, `laserTreeHeights` y `photogrammetricTreeHeights` proceden de inspecciones, retornos láser y fotogrametría, respectivamente. El informe `Atlas-audit.json` contiene las comprobaciones y la procedencia de la geometría. La precisión de exportación se calcula respecto al eje digital de partida.
 
+La capa de agua conserva islas y orillas. `water` cuenta las superficies resueltas y `district` los volúmenes del entorno exterior. `statistics.district` en la auditoría distingue alturas cartográficas, estimaciones y alturas obtenidas de superficies observadas. Las fachadas y sus acabados son interpretaciones.
+
+Cada uno de los 149 trazados cerrados tiene una calle de boxes vinculada a la revisión del eje. En `survey.pit.kind`, `survey` indica una vía registrada con cartografía, una ortofoto o un plano del evento (117 casos). `apron` indica una solución provisional para la simulación (32 casos). Usa el archivo `atlasPitLanes.json` de la misma versión. Los paquetes Geo contienen los puntos y cotas de trabajo, las capas urbanas e hidrográficas y los datos del registro de boxes.
+
 ## Para editar o reanudar
 
 - **Blender** contiene los proyectos `.blend` con las imágenes empaquetadas, las cámaras y los objetos editables. Se han verificado en Blender 5.2.

@@ -35,7 +35,7 @@ async function scene(id,names) {
     parts[name]={p:prim.getAttribute("POSITION").getArray(),index:prim.getIndices().getArray(),
       texture:prim.getMaterial().getBaseColorTexture()?.getMimeType()};
   }
-  return {parts,trees,stands:extra.stands,info:extra.construction.surveyedTerraces};
+  return {parts,trees,stands:extra.stands,info:extra.construction.surveyedTerraces,construction:extra.construction};
 }
 
 // Spatially restrict the TIN to the registered deck. Query the highest
@@ -149,5 +149,87 @@ for(const [id,title,outlines,sectors] of [
     const seats=measured.reduce((n,s)=>n+checkSupport(s,deck,terrain,bank),0);
     assert.equal(seats,info.modelledSeats);
     assert.ok(seats>(bank?5500:id===26?260:1300));
+  });
+}
+
+// The same crowd stream can represent a small group standing directly on
+// grass. It must not add treads, collision surfaces or an invented capacity.
+function contains(polygon,x,z) {
+  let inside=false;
+  for (let j=0,k=polygon.length-1;j<polygon.length;k=j++) {
+    const [a,b]=polygon[k],[c,d]=polygon[j];
+    if ((b>z)!==(d>z) && x<a+(z-b)*(c-a)/(d-b)) inside=!inside;
+  }
+  return inside;
+}
+
+for(const [id,title,names] of [
+  [54,"Lånkebanen",["Paddock bank"]],
+  [55,"Mount Washington",["Signal Corps","Cragway Turn","Finish"]],
+  [64,"Lime Rock",["Sam Posey Straight west","Sam Posey Straight east","Infield"]],
+  [107,"Mosport",["Moss Corner"]],
+  [141,"Barber",["Turns 2–3","Turn 14","Turns 15–16"]],
+]) {
+  test("RF-3D-02/03/04 open spectator areas · "+title,async()=>{
+    const surfaces=["atlas-terrain","atlas-access","atlas-roofs","atlas-shoulder"];
+    const {parts,trees,stands,construction}=await scene(id,surfaces);
+    const info=construction.spectatorLawns;
+    assert.equal(construction.standFootprints,0);
+    assert.deepEqual(info.areas.map(area=>area.name),names);
+    assert.ok(info.limitations && info.sources.length>=3);
+    const xz=stands.flatMap(s=>s.slices.map(e=>e.f));
+    const x=xz.map(p=>p.x),z=xz.map(p=>p.z);
+    const bounds=[Math.min(...x)-1,Math.max(...x)+1,Math.min(...z)-1,Math.max(...z)+1];
+    const terrain=surface(parts["atlas-terrain"],bounds);
+    const blocked=surfaces.slice(1).filter(name=>parts[name]).map(name=>surface(parts[name],bounds));
+    const frames=json(join(stage,"scene",String(id),"frames.json")).frames;
+    let count=0;
+    for (const zone of info.areas) {
+      const current=stands.filter(s=>s.provenance.startsWith(zone.name+" · "));
+      const previous=count;
+      assert.ok(current.length>0);
+      assert.equal(current.length,zone.groups);
+      const positions=[];
+      for (const s of current) {
+        assert.match(s.id,/^atlas-\d+-lawn-\d+$/);
+        assert.equal(s.surface,"lawn");
+        assert.equal(s.procedural,false);
+        assert.equal(s.roof,false);
+        assert.equal(s.rows,1);
+        assert.deepEqual(s.profile,[0,0,0]);
+        assert.equal(s.seats,s.slices.length-1);
+        for (let j=1;j<s.slices.length;j++) {
+          const a=s.slices[j-1],b=s.slices[j];
+          const along=Math.hypot(a.f.x-b.f.x,a.f.z-b.f.z);
+          assert.equal(Math.floor(along/seating.seatPitchM),1);
+          const fx=(a.f.x+b.f.x)*0.5,fz=(a.f.z+b.f.z)*0.5;
+          const dx=(a.b.x+b.b.x)*0.5-fx,dz=(a.b.z+b.b.z)*0.5-fz;
+          const t=seating.firstRowM/Math.hypot(dx,dz);
+          const x=fx+t*dx,z=fz+t*dz,y=(a.f.y+b.f.y)*0.5;
+          assert.ok(contains(zone.polygon,x,z),"Outside registered viewing area "+s.id);
+          assert.ok(Math.abs(y-terrain(x,z))<0.003,"Floating spectator "+[s.id,x,z,y,terrain(x,z)]);
+          assert.ok(blocked.every(footprint=>footprint(x,z)===-Infinity),"Building or road at "+s.id);
+          let distance=Infinity,dot=-Infinity;
+          for (const [px,pz,,,,,,,,station] of frames) {
+            const d=Math.hypot(x-px,z-pz);
+            distance=Math.min(distance,d);
+            if (station>=zone.trackM[0] && station<=zone.trackM[1]) {
+              dot=Math.max(dot,((x-px)*dx+(z-pz)*dz)/(d*Math.hypot(dx,dz)));
+            }
+          }
+          assert.ok(distance>=12,"Person near racing line at "+s.id);
+          assert.ok(dot>.94,"Person facing away from track at "+s.id);
+          assert.ok(positions.every(p=>Math.hypot(x-p[0],z-p[1])>.55),"Overlapping spectators "+s.id);
+          for(let k=0;k<trees.length;k+=3) {
+            if (Math.abs(trees[k]-x)<1) assert.ok(Math.hypot(trees[k]-x,trees[k+2]-z)>1,"Tree at "+s.id);
+          }
+          positions.push([x,z]);
+          count++;
+        }
+      }
+      assert.equal(count-previous,zone.positions);
+    }
+    assert.equal(count,info.positions);
+    assert.equal(stands.length,info.groups);
   });
 }

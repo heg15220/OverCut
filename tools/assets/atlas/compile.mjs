@@ -46,12 +46,15 @@ const digest=(...parts)=>{
 };
 const files=names=>digest(...names.map(file=>readFileSync(file)));
 const at=names=>names.map(name=>join(here,name));
+const pits=read(join(here,"pit/ways.json"));
+const pitDimensions=read(join(manager,"data/balance/atlas-pits.json"));
 const code={
-  survey:files(at(["survey.py","atlasgeo.py","pointheight.py","distance.py","orthos/canopy.py","paddock.py"])),
+  survey:files(at(["survey.py","atlasgeo.py","pointheight.py","distance.py","context/district.py","orthos/canopy.py","paddock.py"])),
   base:files([...at(["glb.mjs","components.mjs","botany.mjs","sprayBake.mjs"]),
     ...["road.js","roadMaterials.js","roadTerrain.js","surroundingsFlora.js","surroundingsLayout.js"].map(s=>join(atlas,s)),
     join(manager, "data/balance/atlas-grid.json"), join(manager, "data/balance/atlas-verges.json")]),
   blend:files([...at(["aprons.py","architecture.py","blender_mesh.py","earthwork.py","finishes.py",
+    "pit/deck.py","pit/registry.py","pit/pack.py","water/surface.py","water/levels.py",
     "reconstruct.py","roadside.py","stands.py","cameras.py","roofsurvey.py","frontage.py","stand_support.py"]),
     ...readdirSync(join(here,"landmarks")).filter(s=>s.endsWith(".py")).sort().map(s=>join(here,"landmarks",s))]),
   check:files(at(["check_master.py"])),
@@ -64,24 +67,35 @@ function fingerprints(site){
   const sources=["ortho/"+id+".jpg","ortho/"+id+".json","context/"+id+".json","stage/data/atlas/"+id+".json"]
     .map(p=>join(cache,"atlas-"+p));
   for (const ext of ["json","jpg","f32"]) sources.push(join(cache,"atlas-distance",id+"."+ext));
+  sources.push(join(cache,"atlas-hydro",id+".json"),join(cache,"atlas-skyline",id+".json"));
   for (const ext of ["json","u8"]) {
     const path = join(cache,"atlas-canopy",id+"."+ext);
     if(existsSync(path)) sources.push(path);
   }
+  if(id===41) sources.push(...at(["elevation/altimetry/winton.mjs","elevation/altimetry/controls.json"]));
   if(id===3) sources.push(join(here,"venues/lemans.py"));
+  if(id===47) sources.push(join(here,"venues/chicago.py"));
+  if(id===9) sources.push(join(here,"venues/mexico.py"));
+  if([70,94,105].includes(id)) sources.push(join(here,"venues/sightlines.py"));
+  if(id===94) sources.push(join(here,"venues/nuerburgring.py"));
   if(id===87) sources.push(join(here,"venues/spa.py"));
   if([26,139,140].includes(id)) sources.push(join(here,"venues/spectator_sites.py"));
+  if([54,55,64,107,141].includes(id)) sources.push(join(here,"venues/spectator_sites2.py"));
   if(id===6) sources.push(join(here,"venues/adelaide.py"),join(cache,"atlas-city/6.json"));
   if(id===40) sources.push(join(here,"venues/sandown.py"),join(cache,"atlas-city/40.json"));
   if(id===116) sources.push(join(here,"periods/oran.py"));
   if(id===43||id===74) sources.push(join(here,"periods/events.py"));
   if(id===24) sources.push(join(cache,"atlas-elevation/local/24.objects"));
   const laser=[".json",".f32",".u8",".ground"].map(file).filter(existsSync);
-  const survey=digest(code.survey,JSON.stringify(site),files([...local,...sources,...laser]));
+  const survey=digest(code.survey,JSON.stringify(site),JSON.stringify(pits[id]||null),
+    files(at(["pit/registry.py","pit/photo.py"])),files([...local,...sources,...laser]));
   const foundation=digest(survey,code.base);
   const extras=files(at(id===43||id===74?["pavilions.py"]:id===106||id===116?["bridges.py"]:
     id===6||id===8?["venues/sa.py"]:[]));
-  const blend=digest(foundation,code.blend,extras,JSON.stringify(landmarks[id]||[]));
+  const detail=files(at(id===37?["venues/rudskogen.py"]:[70,94].includes(id)?["venues/nuerburgring.py"]:
+    id===98?["venues/montreal.py"]:[5,47,75].includes(id)?["venues/urban.py"]:[]));
+  const blend=digest(foundation,code.blend,extras,detail,JSON.stringify(pits[id]||null),JSON.stringify(landmarks[id]||[]),
+    JSON.stringify([pitDimensions.survey,pitDimensions.apron]));
   const web=digest(blend,code.base);
   return [survey,foundation,blend,web,digest(web,code.check)];
 }

@@ -4,7 +4,8 @@ import fs from "node:fs";
 import { projection, elevations } from "./elevation/index.mjs";
 const raceSpecs=JSON.parse(fs.readFileSync(new URL("./elevation/race-specs.json",import.meta.url)));
 import { readSections, refineSections } from "./elevation/sections.mjs";
-import { reviewGrades } from "./elevation/grades.mjs";
+import { reviewGrades, dirtGrades } from "./elevation/grades.mjs";
+import { winton } from "./elevation/altimetry/winton.mjs";
 
 const round = (v) => Math.round(v * 100) / 100;
 const clamp = (v, a, b) => Math.max(a, Math.min(v, b));
@@ -130,7 +131,7 @@ export function registerRibbon(site, route, review) {
   path.push(path[0]);
   const measured=length(path);
   return {...route,path,measured,error:Math.abs(measured/site.length-1),
-    geometrySource:route.geometrySource+" + NOAA / NAIP",reference:review.url};
+    geometrySource:route.geometrySource+" + "+(review.label||"NOAA / NAIP"),reference:review.url};
 }
 
 export async function makeLayout(site, { path, closed, measured }) {
@@ -157,7 +158,10 @@ export async function makeLayout(site, { path, closed, measured }) {
   const corrected = bridgeProfiles(alt,spacing,closed,site.kind);
   const fit=readSections(site,xy,heightBase);
   const refined=refineSections(fit,spacing,closed,corrected.alt,bankProfile || alt.map(()=>0));
-  const y = reviewGrades(site, xy, heightProfile(refined.alt, spacing, closed, oval), source, refined.survey);
+  const profile = reviewGrades(site, xy, heightProfile(refined.alt, spacing, closed, oval), source, refined.survey);
+  const y = site.id === 41 && source === "Mapterhorn" && !refined.survey && !fit
+    ? winton(site, xy, profile) : dirtGrades(site, xy, profile, fit, refined.survey);
+  if (refined.survey && y !== profile) refined.survey.longitudinal = "bare-ground";
   // https://mt-washington.com/mount-washington-road-race/course-details/
   // Constrain the last approach on the open hillclimb using actual plan
   // distances. Holding the final DEM sample during smoothing created a lip.

@@ -30,6 +30,8 @@ def sources(site):
     return dict(photo=digest(site.photo),vectors=digest(vectors),
                 city=digest(city) if city.exists() else None,
                 landscape=digest(distance.ROOT/f"{site.id}.json"),
+                water=digest(CACHE/f"atlas-hydro/{site.id}.json"),
+                district=digest(CACHE/f"atlas-skyline/{site.id}.json"),
                 canopy=digest(canopy) if canopy.exists() else None,
                 objectHeight=digest(CACHE/"atlas-elevation/local/24.objects") if visual else None,
                 layout=digest(STAGE/"data"/"atlas"/f"{site.id}.json"), frames=digest(site.path/"frames.json"),
@@ -272,13 +274,24 @@ def analyse(code):
     if code==3:
         from venues import lemans
         trees=lemans.filter_trees(venue,trees)
+    elif code==9:
+        from venues import mexico
+        trees=mexico.filter_trees(venue,trees)
     elif code==87:
         from venues import spa
         trees=spa.filter_trees(venue,trees)
     elif code in (26,139,140):
         from venues import spectator_sites
         trees=spectator_sites.filter_trees(venue,trees)
+    if code in (70,94,105):
+        from venues import sightlines
+        trees=sightlines.filter_trees(venue,trees)
+    from context import district
+    trees=district.clear_roofs(venue,trees)
     trees=paddock.keep_clear(venue,trees)
+    if venue.site["closed"] and trees:
+        from pit.registry import clear_service
+        trees=clear_service(venue,trees)
     color = distance.prepare(venue,ground_layer(venue,raster))
     path = venue.path / "ortho.png"
     assert cv.imwrite(str(path), color, [cv.IMWRITE_PNG_COMPRESSION,1])

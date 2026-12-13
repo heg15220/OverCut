@@ -98,8 +98,12 @@ def geometry(site, meta, heights):
     relief = np.abs(heights-cv.GaussianBlur(heights,(5,5),.91))
     dist = outside(p)
     keep = (dist > max(1.,gap*.6)) & (((i%2==0)&(j%2==0)) | (dist < 420) | (relief > 3.2))
-    xz = np.vstack([boundary,p[keep]])
-    triangles = Delaunay(xz).simplices[:,::-1]
+    from water.surface import distant_rims
+    banks=distant_rims(site,outside,max(1.,gap*.6)) if getattr(site.ground,"basins",None) else []
+    exterior=np.vstack([p[keep],banks]) if len(banks) else p[keep]
+    xz = np.vstack([boundary,np.unique(exterior,axis=0)])
+    tin = Delaunay(xz)
+    triangles = tin.simplices[:,::-1]
     # Remove the inner cap. Verify the resulting hole shares every edge
     # with the detailed terrain, including the closing edge.
     triangles = triangles[outside(xz[triangles].mean(axis=1)) > 1.e-6]
@@ -120,13 +124,37 @@ def geometry(site, meta, heights):
     w = 1/(1+distances**2)
     corr = np.sum(w*(dz[neighbours]-datum),axis=1)/np.sum(w,axis=1)
     y[close] += corr*np.maximum(0,1-distances[:,0]/(4*step))**2
+    for basin in getattr(site.ground,"basins",()):
+        if not site.window.covers(basin.shape):
+            basin.cut(xz[limit:],y[limit:])
     y[:limit] = border
+    site.outer_terrain = (tin,y)
     uv = (xz-origin)/size
     if np.min(uv)<-1.e-7 or np.max(uv)>1.0000001:
         raise ValueError(f"{site.id} horizon does not cover the site")
     return np.column_stack((xz,y)),triangles,uv,dict(rimVertices=limit,extentM=size,
         textureStepM=round(size/meta["width"],3),heightStepM=step,
         datumOffsetM=round(datum,3),triangles=len(triangles),source=meta["source"])
+
+
+def elevations(site,xz):
+    """Sample exactly the two rendered TINs, including shared rim heights."""
+    xz=np.asarray(xz,dtype="f8")
+    interior=np.all((xz>=site.origin)&(xz<=site.origin+site.size),axis=1)
+    out=np.empty(len(xz))
+    if interior.any():
+        out[interior]=site.height(xz[interior])
+    if not interior.all():
+        tin,y=site.outer_terrain
+        points=xz[~interior]
+        cell=tin.find_simplex(points)
+        if (cell<0).any():
+            raise ValueError(f"{site.id} outside landscape")
+        k=tin.transform[cell]
+        ab=np.einsum("ijk,ik->ij",k[:,:2],points-k[:,2])
+        weights=np.column_stack([ab,1-ab.sum(axis=1)])
+        out[~interior]=np.sum(y[tin.simplices[cell]]*weights,axis=1)
+    return out
 
 
 def build(site,layer,stats):

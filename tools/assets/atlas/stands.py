@@ -181,6 +181,9 @@ def generate(site,metadata,sector,batches,stands):
         has_roof=False
     # Limit floor jumps on sloped terrain, and anchor the vertical back wall
     # below the local cut so no edge floats.
+    if site.id in (70,94):
+        from venues import nuerburgring
+        riser=nuerburgring.riser(site,front,riser)
     fg=site.ground.upper(front)
     bg=site.height(front+direct*depths[:,None])
     base=np.maximum(fg+.74,bg+.35-riser*w)

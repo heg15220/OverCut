@@ -1,4 +1,24 @@
 {
+  "49": {
+    "source": "Crandon McCoy Finish Line · USDA NAIP WI 2024-09-11 / NOAA Digital Coast project 10005",
+    "label": "USGS 3DEP (2017) / NAIP",
+    "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/10005/index.html",
+    "length": 2420,
+    "stations": 484,
+    "width": 16,
+    "evidence": "Register the crest and centre of the transverse stripe at point 7 of the event map. The Land Rush grid before T1 is a separate start location. Feather the offset to zero before the next bend.",
+    "adjustment": [[0,2.52],[2,2.4],[5,1.33],[10,0],[474,0],[479,1.2],[482,2.45],[484,2.52]]
+  },
+  "67": {
+    "source": "Firebird West short · USGS 3DEP AZ_MaricopaPinal_1_2020 / USDA NAIP 2025",
+    "label": "USGS 3DEP (2020) / NAIP",
+    "url": "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/AZ_MaricopaPinal_1_2020/ept.json",
+    "length": 1310,
+    "stations": 291,
+    "width": 10,
+    "evidence": "Two edges of the low-reflectance band on 2020 intensity across 10 m of asphalt. On the short 6A branch use the outer of the two dark returns until they fork, then the inner returns leading to the grid. The 2025 image alone obscures that connector with desert dust.",
+    "adjustment": [[0,0.55],[5,1.35],[13,1.37],[22,1.14],[31,1.39],[39,1.68],[51,1.60],[59,2.1],[65,1.92],[72,2.77],[78,2.62],[85,2.32],[91,0.14],[95,-0.66],[102,-2],[112,-1.69],[127,-1.5],[143,-1.76],[154,-2.14],[163,-1.23],[178,-0.98],[188,-0.32],[195,0.2],[201,-1.1],[206,-0.84],[211,0.52],[219,0.27],[232,-0.4],[235,-0.55],[238,1.3],[241,2.2],[244,1.46],[247,3.63],[248,4.6],[251,1.57],[254,2.27],[257,2.66],[260,3.18],[263,4.18],[266,1.68],[269,0.17],[275,0.17],[281,0.53],[291,0.55]]
+  },
   "123": {
     "source": "Rockingham Speedway · USGS / NOAA Digital Coast 2015 LAZ and USDA NAIP",
     "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/6209/index.html",

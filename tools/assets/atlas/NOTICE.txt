@@ -40,6 +40,17 @@ https://doi.org/10.5270/ESA-c5d3d65
 Hungaroring terrain and road profile based on © Lechner Knowledge Center.
 DDM25 adapted by OverCut, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 https://data.lechnerkozpont.hu/adatkor/ingyenes-domborzatmodell-25m
+Winton, Australia — relative fall on the start straight, derived from:
+Neumann, T. A., Hancock, D., Robbins, J., Gibbons, A., Lee, J., Brenner, A.,
+Felikson, D., Harbeck, K., Saba, J., Luthcke, S. B., Rebold, T., Reese, A.
+& Sutterley, T. (2025). ATLAS/ICESat-2 L2A Global Geolocated Photon Data,
+ATL03 Version 7. NASA NSIDC DAAC, Boulder, CO, USA. Australian subset,
+accessed 13 December 2026. https://doi.org/10.5067/ATLAS/ATL03.007
+Khalsa, S. J. S., Borsa, A., Nandigam, V. et al. (2020). OpenAltimetry.
+Earth Science Informatics. https://doi.org/10.1007/s12145-020-00520-2
+AUSGeoid2020 © Commonwealth of Australia (Geoscience Australia), CC BY 4.0.
+https://www.ga.gov.au/scientific-topics/positioning-navigation/positioning-australia/geodesy/ahdgm/ausgeoid2020
+NGA EGM2008, public domain. Vertical conversion, filtering and profile by OverCut.
 USGS 3D Elevation Program and The National Map
 https://www.usgs.gov/3d-elevation-program/about-3dep-products-services
 https://registry.opendata.aws/usgs-lidar/

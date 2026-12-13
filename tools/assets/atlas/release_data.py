@@ -92,6 +92,7 @@ def checked(i):
         raise ValueError(f"{i} stale layout")
     projections={"photo":CACHE/f"atlas-ortho/{i}.jpg",
                  "landscape":CACHE/f"atlas-distance/{i}.json","canopy":CACHE/f"atlas-canopy/{i}.json",
+                 "water":CACHE/f"atlas-hydro/{i}.json","district":CACHE/f"atlas-skyline/{i}.json",
                  "vectors":HERE/"periods/oran.py" if i==116 else CACHE/f"atlas-context/{i}.json",
                  "frames":d/"frames.json","elevation":d/"detail.f32",
                  "city":CACHE/f"atlas-city/{i}.json","lidar":CACHE/f"atlas-lidar/{i}.json"}
@@ -111,6 +112,19 @@ def checked(i):
         raise ValueError(f"{i} budget, packing or centreline failure")
     check_compressed_images(web,model["textures"])
     stats=native["stats"]
+    if SITES[i]["kind"]!="hill":
+        from pit.pack import compact
+        from pit.registry import register, Venue
+        saved=READ(d/"pit.json")
+        info=stats.get("pit",{})
+        if (saved["id"]!=i or saved.get("revision")!=SITES[i]["revision"] or
+                compact(saved)["hash"]!=info.get("hash") or sha(d/"pit.json")!=info.get("registration") or
+                saved!=register(Venue(i,False))):
+            raise ValueError(f"{i} stale or incompatible service lane")
+        if not any(item["name"]=="atlas-pit-lane" and item["triangles"]>10 for item in native["meshes"]):
+            raise ValueError(f"{i} missing pit deck")
+    elif "pit" in stats:
+        raise ValueError(f"{i} unexpected service lane on open hill climb")
     if min(stats["minimumClearanceM"],stats["minimumApronClearanceM"])<.0349:
         raise ValueError(f"{i} insufficient terrain clearance")
     if SITES[i]["kind"] in ("oval","trioval") and stats["outerWallClearanceM"]<.26:
@@ -129,7 +143,8 @@ def site_credit(i):
     lines=[f"{i:03}  {SITES[i]['name']}",
            f"    {source} | {record['credit']} | {record['license']}",
            f"    {record['url']}  {record.get('terms','')}"]
-    for path in [extra,p,CACHE/f"atlas-city/{i}.json",CACHE/f"atlas-canopy/{i}.json",CACHE/f"atlas-distance/{i}.json"]:
+    for path in [extra,p,CACHE/f"atlas-city/{i}.json",CACHE/f"atlas-canopy/{i}.json",
+                 CACHE/f"atlas-distance/{i}.json",CACHE/f"atlas-hydro/{i}.json",CACHE/f"atlas-skyline/{i}.json"]:
         if not path.exists():
             continue
         data=READ(path)
@@ -139,6 +154,18 @@ def site_credit(i):
         for url in list(dict.fromkeys(u for u in urls if u and len(u)<260))[:4]:
             lines.append("    "+url)
     lines.append("    "+SITES[i]["elevationSource"]+" | "+SITES[i]["geometrySource"])
+    stats=READ(scene(i)/"blender.json")["stats"]
+    for key in ("mexico","rudskogen","eventBridges","spectatorLawns","nuerburgring","pit",
+                "southAustralia","montreal","buckingham","adelaideHeights"):
+        source=stats.get(key)
+        if not source:
+            continue
+        if key=="pit":
+            lines.append("    Service road: "+("registered" if source["kind"]=="survey" else "provisional apron"))
+        if source.get("source"):
+            lines.append("    "+str(source["source"])+" | "+str(source.get("license","")))
+        for value in source.get("sources",[]):
+            lines.append("    "+str(value))
     return "\n".join(line.rstrip() for line in lines)
 
 
@@ -161,9 +188,13 @@ def publication(ids):
         item["survey"]=dict(image=photo["source"],imageUrl=PHOTO_CREDITS[photo["source"]]["url"],
             terrain=(stats.get("lidar") or {}).get("source"),sampleM=stats["photoStepM"],trees=stats["trees"],
             buildings=stats["buildings"],grandstands=stats["standFootprints"],landmarks=stats.get("landmarks",0),
+            district=stats["district"]["volumes"],water=stats["hydrography"]["bodies"],
             landscapeM=stats["landscape"]["extentM"],estimatedCanopyHeights=stats["estimatedCanopyHeights"],
             municipalTreeHeights=stats["vegetation"].get("inspection",0),laserTreeHeights=stats["laserTreeHeights"],
             photogrammetricTreeHeights=stats["photogrammetricTreeHeights"])
+        if "pit" in stats:
+            lane=stats["pit"]
+            item["survey"]["pit"]={k:lane[k] for k in ("kind","hash","lengthM","widthM")}
         if stats["vegetation"].get("vicmap"):
             item["survey"]["vicmapTreeHeights"]=stats["vegetation"]["vicmap"]
         models[str(i)]=item
@@ -191,7 +222,10 @@ def materialize(src,destination):
 
 
 def install():
+    from pit.pack import package
     manifest,results=publication(IDS)
+    roads={str(i):READ(scene(i)/"pit.json") for i in IDS if SITES[i]["kind"]!="hill"}
+    materialize(package(roads),STAGE/"data/atlasPitLanes.json")
     materialize(encode(manifest),STAGE/"data/atlasModels.json")
     materialize(encode(results),OUT/"Atlas-audit.json")
     # Write binaries first. Do not remove any files from earlier releases.
@@ -201,7 +235,7 @@ def install():
     for i in IDS:
         path=f"atlas/{i}.json"
         materialize(STAGE/"data"/path,MANAGER/"data"/path)
-    for name in ("atlasCatalog.json","atlasModels.json"):
+    for name in ("atlasCatalog.json","atlasPitLanes.json","atlasModels.json"):
         materialize(STAGE/"data"/name,MANAGER/"data"/name)
     materialize(credits(IDS),NOTICES)
     print("INSTALLED",len(IDS),manifest["hash"],sum(s["bytes"] for s in manifest["models"].values()))

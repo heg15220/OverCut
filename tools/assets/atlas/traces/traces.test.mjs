@@ -180,6 +180,22 @@ test('RF-3D-03 §7.2 preserves the surveyed widths and jump after smoothing',
     }
   });
 
+test("Firebird West short · USGS 3DEP 2020 through the 6A connector after smoothing",
+  {skip:!process.env.ATLAS_STAGE},()=>{
+    const route=read("../../.cache/atlas-stage/data/atlas/67");
+    const line=route.points.map(([x,,z])=>[x,z]);
+    line.push(line[0]);
+    // Cross sections of AZ_MaricopaPinal_1_2020 in the pre-fit grid frame.
+    // Preserve the fork and both tangencies, even when the 2025 ortho shows dust.
+    const fixes=[[-156,-95],[-162.88,-85],[-170.62,-75],[-175.12,-65],[-180,-55],
+      [-182.12,-50],[-183,-45],[-181.20,-39],[-172,-30.5],[-167,-24.62],
+      [-162,-20.62],[-157,-16.88],[-152,-15.12],[-147,-12.88],[-142,-10.62],
+      [-137,-8.25],[-122,-3],[-100,.12],[-77,.12]];
+    const gap=fixes.map(([u,v])=>markerDistance(
+      [25.09-.549820016*u+.835283156*v,73.12-.835283156*u-.549820016*v],line));
+    assert.ok(Math.max(...gap)<1.25,JSON.stringify(gap));
+  });
+
 test('Finish controls refer to real circuits and share alignment across editions',()=>{
   assert.ok(Object.keys(starts).length>=100);
   for(const [id,p] of Object.entries(starts)){

@@ -17,7 +17,7 @@ import aprons
 import roadside
 import stands as seating
 from earthwork import Ground
-from blender_mesh import Batch
+
 
 VERSION="survey-5"
 ROOT=STAGE/"blend"
@@ -116,10 +116,8 @@ def surface(site,layer,stats):
     flip = (b[:,0]-a[:,0])*(c[:,1]-a[:,1]) > (b[:,1]-a[:,1])*(c[:,0]-a[:,0])
     triangles[flip] = triangles[flip,::-1]
     verge = aprons.build(site,layer,points,triangles,stats)
-    lake=Batch("water",roughness=.21,shadow=False,group="road")
-    for polygon,level in site.ground.ponds:
-        lake.roof(polygon,level,"#335b64")
-    return [terrain,distance.build(site,layer,stats),*verge,lake.finish(site,layer)]
+    from water import surface as hydro
+    return [terrain,distance.build(site,layer,stats),*verge,hydro.build(site,layer,stats)]
 
 
 def studio(site):
@@ -202,6 +200,8 @@ def construct(number):
     scene["terrain_source"]=site.site["elevationSource"]
     scene["photo_source"]=survey["source"]
     scene["attribution"]="See Sources — OverCut in Text Editor"
+    from pit.deck import Lane
+    site.pit=Lane(site) if site.site["closed"] else None
     site.ground=Ground(site)
     if number in (106,116):
         import bridges
@@ -224,18 +224,26 @@ def construct(number):
                  minimumClearanceM=round(site.ground.clearance,4),
                  minimumApronClearanceM=round(site.ground.apron_clearance,4))
     meshes = surface(site,collection("01 · Survey surface"),stats)
+    from context import district
+    meshes.extend(district.build(site,collection("02 · District and skyline"),stats))
     if number in (6,8):
         from venues import sa
         sa.prepare(site)
     elif number==3:
         from venues import lemans
         lemans.prepare(site)
+    elif number==9:
+        from venues import mexico
+        mexico.prepare(site)
     elif number==87:
         from venues import spa
         spa.prepare(site)
     elif number in (26,139,140):
         from venues import spectator_sites
         spectator_sites.prepare(site)
+    elif number==98:
+        from venues import montreal
+        montreal.prepare(site)
     meshes.extend(architecture.build(site,collection("20 · Buildings and pit lane"),stats))
     if number==116:
         from periods import oran
@@ -250,14 +258,35 @@ def construct(number):
         meshes.extend(sa.build(site,collection("24 · South Australia"),stats,stands))
     elif number==3:
         meshes.extend(lemans.build(site,collection("25 · Le Mans"),stats,stands))
+    elif number==9:
+        meshes.extend(mexico.build(site,collection("25 · Ciudad de México"),stats,stands))
     elif number==87:
         meshes.extend(spa.build(site,collection("26 · Spa-Francorchamps"),stats,stands))
     elif number in (26,139,140):
         meshes.extend(spectator_sites.build(site,collection("27 · Surveyed terraces"),stats,stands))
-    # Custom grandstands are also present in the in-game crowd data.
+    elif number in (54,55,64,107,141):
+        from venues import spectator_sites2
+        spectator_sites2.build(site,stats,stands,survey["trees"])
+    elif number in (70,94):
+        from venues import nuerburgring
+        meshes.extend(nuerburgring.build(site,collection("28 · Nürburgring"),stats,stands))
+    elif number==37:
+        from venues import rudskogen
+        meshes.extend(rudskogen.build(site,collection("28 · Rudskogen"),stats))
+    elif number in (5,47,75):
+        from venues import urban
+        meshes.extend(urban.build(site,collection("28 · Event bridges"),stats,stands))
+    # Both built grandstands and open spectator areas feed the in-game crowd.
     stats.update(sectors=len(stands),modelledSeats=sum(s["seats"] for s in stands),
                  removedPitCandidates=survey["removedPitCandidates"])
+    if number==47:
+        from venues import chicago
+        meshes.extend(chicago.build(site,collection("29 · Buckingham Fountain"),stats))
+    if number==98:
+        meshes.extend(montreal.build(site,collection("29 · Île Notre-Dame"),stats))
     meshes.extend(roadside.build(site,collection("40 · Access, barriers and fencing"),stats))
+    if site.pit:
+        meshes.extend(site.pit.build(collection("42 · Pit road"),stats))
     if number in (106,116):
         meshes.extend(bridges.build(site,collection("41 · Crossovers"),stats))
     stats["lidar"] = site.lidar.summary()
@@ -268,6 +297,7 @@ def construct(number):
     import finishes
     finishes.detail(site)
     stats["cameras"]=studio(site)
+    finishes.daylight(site)
     note=bpy.data.texts.new("Sources — OverCut")
     note.write(json.dumps({"id":number,"name":site.site["name"],"originWgs84":[site.lon,site.lat],
         "axis":"X east, Y north, Z up. Metric local scene reconstructed from georeferenced data.",

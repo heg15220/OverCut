@@ -4,7 +4,7 @@ Retain salient changes of grade, lake margins and both edges of each road.
 A DEM can only encode one surface at an overpass. The two road decks are
 kept separate from this mesh and only the lower one cuts the ground.
 """
-from atlasgeo import np, math, shp, cv, polygons
+from atlasgeo import np, math, cv
 from scipy.spatial import cKDTree, Delaunay
 
 
@@ -31,7 +31,9 @@ class Ground:
                 outside = np.maximum(np.abs(x-120)-64,np.abs(z+4.8)-57)
             height=self.frames[0,2]
             self.filtered[:,:]=height+np.clip(outside/(26 if site.id==43 else 9),0,1)*(self.filtered-height)
-        self.ponds = self.water()
+        from water.surface import basins, local_rims
+        self.basins = basins(site)
+        self.ponds = local_rims(site,self.basins,self.step)
         self.make_mesh()
 
     def sample(self,xz):
@@ -41,31 +43,7 @@ class Ground:
         f = self.filtered
         return (f[z,x]*(1-u)+f[z,x+1]*u)*(1-v)+(f[z+1,x]*(1-u)+f[z+1,x+1]*u)*v
 
-    def water(self):
-        site = self.site
 
-        shapes = [p for f,p in site.parts(("water",)) if p.area>12]
-        if not shapes:
-            return []
-        merged = shp.union_all(shapes).difference(site.reserved)
-        result=[]
-        for pond in polygons(merged):
-            if pond.area<15:
-                continue
-            pond=pond.simplify(.45).segmentize(max(self.step*2,5))
-            perimeter=np.asarray(pond.exterior.coords)
-            levels=self.sample(perimeter)
-            p=pond.representative_point()
-            center=self.sample(np.array([[p.x,p.y]]))[0]
-            # One site datum, robust to retaining walls and the occasional
-            # high shoreline pixel. Narrow, sloping streams use local grade.
-            level=min(float(np.quantile(levels,.37)),float(center)+.45)
-            if np.ptp(levels)>3.4 and np.std(levels)>1.65 and pond.area/pond.length<10:
-                continue
-
-            shp.prepare(pond)
-            result.append((pond,level))
-        return result
 
     def adaptive_samples(self):
         size = len(self.raw)
@@ -131,6 +109,9 @@ class Ground:
         f=self.frames
         half=site.width/2
         points=[self.adaptive_samples()]
+        pit=getattr(site,"pit",None)
+        if pit:
+            points.extend(pit.breaklines(self))
         for side in (-1,1):
             verge=f[:,6] if side<0 else f[:,7]
             # The transverse slope ends 80 cm past the paint. The TIN
@@ -138,7 +119,7 @@ class Ground:
             for offset in (half,half+.8,verge,verge+1.5,verge+5.0):
                 points.append(f[:,:2]+side*f[:,3:5]*np.asarray(offset).reshape(-1,1))
         points.append(f[:,:2])
-        for shape,_ in self.ponds:
+        for shape in self.ponds:
             points.extend(np.asarray(r.coords)[:-1] for r in [shape.exterior,*shape.interiors])
         xz=np.vstack(points)
         _,idx=np.unique(np.rint(xz*100).astype("i4"),axis=0,return_index=True)
@@ -151,12 +132,14 @@ class Ground:
         mix=k*k*(3-2*k)
         designed=y-.115
         h=np.where(bridge,np.minimum(h,y-4.1*(1-mix)-.15),designed*(1-mix)+h*mix)
-        for pond,level in self.ponds:
-            mask=shp.intersects_xy(pond,xz[:,0],xz[:,1])
-            h[mask]=np.minimum(h[mask],level-.16)
+        for basin in self.basins:
+            if not basin.inside.is_empty:
+                basin.cut(xz,h)
         if site.id==87:
             from venues import spa
             h=spa.paddock(self,xz,h,dist,edge)
+        if pit:
+            pit.grade(xz,h)
         # Keep triangulation efficient with spatially coherent input order.
         order=np.lexsort((xz[:,0],np.floor((xz[:,1]-site.z)/12)))
         self.xz=xz[order]

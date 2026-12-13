@@ -12,6 +12,9 @@ from shapely.geometry import LineString, Point, Polygon
 
 SOURCES = {
     6: [
+        # Victoria Park slab and modern grid, visual control only.
+        "https://gis.cityofadelaide.com.au/image/rest/services/Aerial_Imagery/AERIAL_2025_05_WGS84_PUBLIC/ImageServer",
+        "https://meetings.cityofadelaide.com.au/documents/s7150/Representation%20-%20Adelaide%20500.pdf#page=10",
         # HTS event structure, 40 shutter bays, curved air-filled membrane.
         "https://intentsmag.com/2009/08/01/unique-structure-built-for-australian-sporting-event/",
         "https://www.iedm.com.au/projects/500-adelaide-v8-supercar-event",
