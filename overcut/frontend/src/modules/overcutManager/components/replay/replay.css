@@ -141,7 +141,128 @@
   left: var(--moment);
   pointer-events: none;
 }
-.lv .lv-eventbanner button.mn-btn { background: var(--mn-brand-gold); color: var(--mn-accent-ink); }
+/* The live invitation shares the replay's profiles. Keep its controls clear of the race toolbar. */
+.lv.is-zoned:not([data-flag-banner]) .lv-overlay:has(.mn-replay-offer) {
+  top: calc(max(var(--z-play-y) + var(--z-play-h), var(--z-status-y) + var(--z-status-h)) + var(--z-gap));
+}
+.lv .lv-eventbanner.mn-replay-offer {
+  --ink: var(--mn-surface-0);
+  --gold: var(--mn-brand-gold);
+  --cut: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: fit-content;
+  max-width: min(100%, 660px);
+  padding: 0 0 2px;
+  color: var(--mn-brand-bone);
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+  filter: drop-shadow(0 4px 8px #0005);
+}
+.mn-replay-offer__header {
+  display: flex;
+  align-items: stretch;
+  background: var(--mn-brand-navy);
+}
+.mn-replay-offer__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  padding-right: 5px;
+  background: var(--eb-tone);
+  color: var(--mn-accent-ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+}
+.mn-replay-offer__title {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 12px;
+  min-width: 0;
+  padding: 6px 12px 6px 5px;
+  font: 12px/1.2 var(--mn-mono);
+  overflow-wrap: anywhere;
+}
+.lv .mn-replay-offer__title strong {
+  margin: 0;
+  font: 700 clamp(14px, 1.1vw, 17px)/1.1 var(--mn-font);
+  white-space: normal;
+}
+.mn-replay-offer__title span { color: var(--mn-brand-bone); }
+.mn-replay-offer__header button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: none;
+  min-height: 36px;
+  padding: 4px 20px;
+  border: 0;
+  background: var(--gold);
+  color: var(--mn-accent-ink);
+  font-size: 13px;
+  line-height: 1.15;
+  font-weight: 750;
+  cursor: pointer;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%);
+}
+.mn-replay-offer__header button:is(:hover, :focus-visible) {
+  background: var(--mn-brand-bone);
+  box-shadow: inset 0 0 0 3px var(--gold);
+}
+.mn-replay-offer .mn-replay__drivers {
+  flex-flow: row nowrap;
+  align-items: stretch;
+  background: linear-gradient(110deg, var(--mn-surface-1), var(--ink));
+  clip-path: none;
+}
+.mn-replay-offer .mn-replay__driver {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 2px 12px 2px 6px;
+  gap: 6px;
+  font-size: clamp(14px, 1.1vw, 17px);
+}
+.mn-replay-offer .mn-replay__helmet { flex: none; width: clamp(50px, 4.5vw, 76px); }
+.mn-replay-offer .mn-replay__driver span { min-width: 0; text-wrap: balance; }
+.mn-replay-offer .mn-replay__divider {
+  position: static;
+  clip-path: none;
+  align-self: center;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mn-replay-offer .mn-replay__driver:last-child:not(:only-child) {
+  flex-direction: row-reverse;
+  border-left: none;
+  padding: 2px 18px 2px 12px;
+  text-align: right;
+  background: linear-gradient(99deg, transparent calc(100% - 14px), var(--team) calc(100% - 13px));
+}
+.mn-replay-offer .mn-replay__driver:last-child:not(:only-child) canvas { transform: scaleX(-1); }
+@media (max-width: 600px) {
+  .mn-replay-offer__icon { width: 31px; }
+  .mn-replay-offer__title { column-gap: 6px; font-size: 11px; }
+  .mn-replay-offer__header button { max-width: 114px; padding: 5px 14px; }
+  .mn-replay-offer__header button svg { flex: none; }
+  .mn-replay-offer .mn-replay__driver,
+  .mn-replay-offer .mn-replay__driver:last-child:not(:only-child) {
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3px 12px 7px;
+    gap: 0;
+    text-align: center;
+    font-size: 13px;
+  }
+  .mn-replay-offer .mn-replay__driver:only-child { flex-direction: row; gap: 6px; }
+  .mn-replay-offer .mn-replay__divider { font-size: 11px; }
+}
 @media (max-width: 660px) {
   .mn-replay__clock { display: none; }
   .mn-replay__controls { gap: 4px; padding: 4px; }

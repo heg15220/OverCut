@@ -165,18 +165,20 @@
         "exit": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["$comment", "status", "rollOutSec", "measured"],
+          "required": ["$comment", "status", "rollOutSec", "fallbackRollOutSec", "measured"],
           "properties": {
             "$comment": { "type": "string" },
             "status": { "$ref": "#/definitions/status" },
             "rollOutSec": { "type": "number", "minimum": 0, "maximum": 30 },
+            "fallbackRollOutSec": { "type": "number", "minimum": 0, "maximum": 30 },
             "measured": {
               "type": "object",
-              "required": ["source", "circuitId", "year", "n", "median", "p10", "p90"],
+              "required": ["source", "circuitId", "year", "limitKmh", "n", "median", "p10", "p90"],
               "properties": {
                 "source": { "type": "string", "minLength": 10 },
                 "circuitId": { "type": "string" },
                 "year": { "$ref": "#/definitions/year" },
+                "limitKmh": { "$ref": "#/definitions/positive" },
                 "n": { "type": "integer", "minimum": 1 },
                 "median": { "$ref": "#/definitions/positive" },
                 "p10": { "$ref": "#/definitions/positive" },
@@ -237,8 +239,29 @@
     },
     "pace": {
       "type": "object",
-      "required": ["styles", "mistakeCost", "drawnMistake", "practiceOffset", "longRunOffset", "noiseScale", "sectorNoiseShare"],
+      "required": ["styles", "qualifyingDrive", "qualifyingKnee", "cornerCarry", "downshift", "mistakeCost", "drawnMistake", "practiceOffset", "longRunOffset", "noiseScale", "qualifyingNoiseScale", "sectorNoiseShare"],
       "properties": {
+        "qualifyingDrive": { "$ref": "#/properties/pace/properties/styles/additionalProperties/properties/drive" },
+        "qualifyingKnee": { "type": "number", "minimum": 2, "maximum": 32 },
+        "qualifyingNoiseScale": { "type": "number", "minimum": 0, "maximum": 1 },
+        "cornerCarry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["windowSec", "maxGain"],
+          "properties": {
+            "windowSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 },
+            "maxGain": { "type": "number", "minimum": 0, "maximum": 0.3 }
+          }
+        },
+        "downshift": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minGears", "lowGearShares"],
+          "properties": {
+            "minGears": { "type": "integer", "minimum": 1, "maximum": 8 },
+            "lowGearShares": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 } }
+          }
+        },
         "styles": {
           "type": "object",
           "required": ["safe", "normal", "push"],

@@ -277,6 +277,18 @@ describe("CAM-C4 · VIEW-10: the low start-lights shot keeps the gantry in frame
     expect(START_GANTRY.count).toBe(5);
   });
 
+  it("RF-3D-04, RNF-07 · keeps per-circuit light mounts strictly typed", () => {
+    const validate = new Ajv().compile(broadcastSchema);
+    const scriptRig = broadcastData.scriptRig;
+    const withMount = mount => ({ ...broadcastData, scriptRig: {
+      ...scriptRig, gantry: { ...scriptRig.gantry, assetMounts: { "yeongam-1": mount } },
+    } });
+    expect(validate(withMount({ aheadM: 26.6, dropM: 2 }))).toBe(true);
+    for (const mount of [{}, { aheadM: "26.6" }, { dropM: -1 }, { aheadM: 3, drop: 2 }]) {
+      expect(validate(withMount(mount))).toBe(false);
+    }
+  });
+
   it.each(circuits)("≥ 4 of 5 lights inside the frustum at 16:9, 21:9 and 4:3 (%s)", (name, circuit) => {
     [16 / 9, 21 / 9, 4 / 3].forEach((aspect) => {
       expect(lightsInFrame(circuit, aspect)).toBeGreaterThanOrEqual(4);

@@ -59,6 +59,7 @@
     "suitAccentMaterials": ["suit_secondary", "suit_accent"],
     "glovesMaterials": ["gloves"],
     "bootsMaterials": ["boots"],
+    "headMaterials": ["balaclava", "skin", "eyes"],
     "armsFrom": "glb"
   },
   "helmetGlb": {

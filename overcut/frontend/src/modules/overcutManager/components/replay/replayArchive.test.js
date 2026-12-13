@@ -1,7 +1,7 @@
 /** RF-SIM-09/10, RF-3D-04, RNF-05/07, SRS §7.2. */
 import { createReplayArchive, hasAction } from "./replayArchive";
 import { REPLAY, planReplay, replayPoseAt, replaySpan } from "./replayBuffer";
-import { eventBanners } from "../hudBanners";
+import { createBannerQueue, currentBanner, dismissBanner, eventBanners, offerBanners, offerReplay } from "../hudBanners";
 
 const setup = () => {
   const source = {
@@ -13,6 +13,44 @@ const setup = () => {
   desk.record(12);
   return desk;
 };
+
+test("the button gets 15 real seconds from the first playable frame, including a burst at ×16", () => {
+  const desk = setup();
+  const pass = { type: "pass", carId: "a", otherId: "b", at: 12 };
+  const [banner] = eventBanners({ events: [pass], isUser: () => true });
+  const queue = createBannerQueue();
+  offerBanners(queue, [banner], 12);
+  expect(currentBanner(queue, 2, 12)).toBe(banner);
+  expect(offerReplay(queue, desk.find(pass), 2)).toBeNull();
+  desk.remember(pass, 12);
+  desk.record(13);
+  const kept = offerReplay(queue, desk.find(pass), 2.5);
+  expect(queue.until).toBe(17.5);
+  for (let t = 14; t <= 19; t += 1) {
+    desk.record(t);
+    desk.remember({ type: "pass", carId: "a", otherId: "b" }, t);
+  }
+  expect(hasAction(desk.find(pass))).toBe(false);
+  expect(currentBanner(queue, 17.499, 252)).toBe(banner);
+  expect(offerReplay(queue, null, 17.499)).toBe(kept);
+  expect(planReplay({ trigger: "pass", at: 12, event: kept }, kept)).toBeTruthy();
+  expect(currentBanner(queue, 17.5, 252)).toBeNull();
+  expect(queue.offer).toBeNull();
+});
+
+test("selecting a replay releases its banner immediately and leaves the next notice on its own clock", () => {
+  const desk = setup();
+  const pass = { type: "pass", carId: "a", otherId: "b", at: 12 };
+  const [banner] = eventBanners({ events: [pass], isUser: () => true });
+  const queue = createBannerQueue();
+  offerBanners(queue, [banner, { ...banner, key: "next" }], 12);
+  currentBanner(queue, 0, 12);
+  offerReplay(queue, desk.remember(pass, 12), 0);
+  dismissBanner(queue);
+  expect(currentBanner(queue, 1, 13).key).toBe("next");
+  expect(queue.offer).toBeNull();
+  expect(queue.until).toBeLessThan(15);
+});
 
 test("a pass confirmed a sector later still contains the original approach, crossing and exit", () => {
   const desk = setup();

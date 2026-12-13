@@ -110,7 +110,7 @@ import { YIELD, lateralAt, lateralTargetOf, mayMoveAt, moveLateral, moveZonesOf,
 import { lateralSpecFor } from "../sim/lateral";
 import { lineAt, positionAt } from "../trackData";
 import { pushSessionRadio } from "./sessionRadio";
-import { endScaleOf, isSteadyKind, mistakeCornerOf, pushFromOf, shapeRatioOf, startScaleOf, steadyShapeOf, timedShapeOf } from "./lapShape";
+import { endScaleOf, isSteadyKind, mistakeCornerOf, pushFromOf, qualifyingTraceOf, shapeRatioOf, startScaleOf, steadyShapeOf, timedShapeOf, traceLapOf } from "./lapShape";
 
 const EPS = 1e-9;
 const TRAFFIC_IMPEDING = TRAFFIC_ALL.impeding;
@@ -205,7 +205,7 @@ export const sessionConditions = (state, tau = state.clock) => {
 // ------------------------------------------------------------------ the garage and the lane (SES-2)
 
 /** The built circuit of a session (not serialised with the state). */
-const circuitOfState = (state) => state.circuit || null;
+const circuitOfState = (state) => state.qualifyingTrace || state.circuit || null;
 
 const exitCache = new WeakMap();
 
@@ -235,9 +235,12 @@ const laneOf = ({ circuit, race, era, baseLap, pitEntryShare }) => {
   // exit line, PIT-2 pitLinesFor), not at the end of the lane: from there on it is on its out-lap.
   const lines = hasLane ? pitLinesFor(circuit) : null;
   const exitDistance = hasLane ? (lines ? lines.exit.toShare : circuit.pit.exit) : 0;
+  const { measured, rollOutSec, fallbackRollOutSec } = B.garage.exit;
   return {
     kmh,
     hasLane,
+    // The measured time depends on this particular garage row and speed-limit line.
+    rollOutSec: hasLane && circuitId === measured.circuitId && kmh === measured.limitKmh ? rollOutSec : fallbackRollOutSec,
     entryShare: Number.isFinite(pitEntryShare) ? pitEntryShare : hasLane ? timeShareAtDistance(circuit, circuit.pit.entry) : 1,
     exitShare: hasLane ? timeShareAtDistance(circuit, exitDistance) : 0,
     exitDistance,
@@ -480,7 +483,7 @@ export const createSession = ({
   // RF-SIM-11: a numeric override is a controlled fixed-weather scenario, including a forced dry run.
   const wetness = fixedWetness ?? 0;
   const rules = rulesFor(era);
-  const built = circuit || circuitFor(race, rules.year);
+  const original = circuit || circuitFor(race, rules.year);
   // Boxes in entry order of the teams, as the view lays the garages out (share 0..1 along the slots).
   const teamOrder = [...new Set(entrants.map((entrant) => entrant.teamId))];
   const boxOf = (teamId) => (teamOrder.length > 1 ? teamOrder.indexOf(teamId) / (teamOrder.length - 1) : 0.5);
@@ -488,6 +491,13 @@ export const createSession = ({
   const moments = fieldMomentsOf(entrants);
   // WP10 (RF-WKD-02): the same anchor to the real pole as the quick qualifying.
   const anchor = qualifyingAnchorOf({ entrants, race, era, moments });
+  const built = kind === "practice" ? original : qualifyingTraceOf(original, rules.year, anchor?.pole ?? race.baseLap);
+  if (built !== original) {
+    // The shares supplied by career.js point to physical timing lines on the original trace.
+    const remap = (share) => timeShareAtDistance(built, distanceAtTimeShare(original, share));
+    sectorShares = sectorShares.map(remap);
+    if (Number.isFinite(pitEntryShare)) pitEntryShare = remap(pitEntryShare);
+  }
   const allocation = tyreAllocation(era);
   const cars = entrants.map((entrant, index) => ({
     id: entrant.id,
@@ -541,7 +551,8 @@ export const createSession = ({
       ...(race.atlasId ? { atlasId: race.atlasId } : {}) },
   };
   // The built circuit stays out of the serialised state (it is geometry, rebuilt from the race).
-  Object.defineProperty(state, "circuit", { value: built, enumerable: false, writable: true });
+  Object.defineProperty(state, "circuit", { value: original, enumerable: false, writable: true });
+  if (built !== original) Object.defineProperty(state, "qualifyingTrace", { value: built, enumerable: false });
   if (liveClimate && !Number.isFinite(fixedWetness)) {
     state.climate = { startState: weatherStart, accuracy: forecastAccuracy, wetSeconds: 0, seconds: 0 };
   }
@@ -573,7 +584,7 @@ const startSegment = (state, index) => {
   if (segment.singleLap) {
     const order = state.runOrder.filter((id) => !carOf(state, id)?.eliminated);
     segment.slots = Object.fromEntries(order.map((id, slot) => [id, slot * segment.spacing]));
-    const garage = Math.max(0, ...state.cars.map((car) => B.garage.exit.rollOutSec + (car.lane?.exitSec ?? 0)));
+    const garage = Math.max(0, ...state.cars.map((car) => state.lane.rollOutSec + (car.lane?.exitSec ?? 0)));
     segment.duration = order.length * segment.spacing + garage + state.baseLap * (B.laps.outLap + 1);
   }
   if (state.climate) startClimateSegment(state, segmentStartsOf(state.segments)[index]);
@@ -650,10 +661,11 @@ const rivalPlans = (state, car, segment) => {
   const compound = mandatoryDryTyre(state) || qualifyingCompound(state);
   const pushes = () => (stream.chance(ai.twoPushChance) ? 2 : 1);
   const fuelFor = (push) => (segment.raceFuel && car.raceFuel ? car.raceFuel : 2 + push * 2);
+  const attempt = (push) => ({ programme: "quali", push, fuel: fuelFor(push), compound, set: "new", style: B.programmes.quali.style });
   if (segment.duration >= 45 * 60) {
     return ai.hourRuns.map((share) => {
       const push = pushes();
-      return { at: clamp(share + stream.range(-ai.hourSpread, ai.hourSpread), 0.02, 0.86) * duration, plan: { programme: "quali", push, fuel: fuelFor(push), compound, set: "new", style: "normal" } };
+      return { at: clamp(share + stream.range(-ai.hourSpread, ai.hourSpread), 0.02, 0.86) * duration, plan: attempt(push) };
     });
   }
   const isLast = state.segment === state.segments.length - 1;
@@ -661,18 +673,26 @@ const rivalPlans = (state, car, segment) => {
     // 2006-2007 Q3: out early on race fuel, burn laps at near race pace, then the attempt.
     const at = stream.range(ai.lastSegmentRuns[0][0], ai.lastSegmentRuns[0][1]) * duration;
     const burn = Math.max(0, Math.floor((duration * ai.fuelBurnShare - at) / (state.baseLap * B.laps.burnLap)) - 1);
-    return [{ at, plan: { programme: "quali", push: 1, burn, fuel: fuelFor(1), compound, set: "new", style: "normal" } }];
+    return [{ at, plan: { ...attempt(1), burn } }];
   }
   const runs = isLast ? ai.lastSegmentRuns : ai.qualiRuns;
   return runs.map(([from, to]) => {
     const push = pushes();
-    return { at: stream.range(from, to) * duration, plan: { programme: "quali", push, fuel: fuelFor(push), compound, set: "new", style: "normal" } };
+    return { at: stream.range(from, to) * duration, plan: attempt(push) };
   });
 };
 
 // ------------------------------------------------------------------ plans
 
 const STYLES = Object.keys(B.pace.styles);
+
+// Keep the driver's three selectable styles. Only timed qualifying/shootout attacks use the qualifying profile.
+const driveStyleOf = (state, plan) => (state.kind !== "practice" && plan.style === "push" ? "qualifyingPush" : plan.style || "normal");
+
+const attackShapeOf = (state, plan) => {
+  const profile = driveStyleOf(state, plan);
+  return profile === "qualifyingPush" ? timedShapeOf(circuitOfState(state), profile) : null;
+};
 
 /** A plan the engine accepts: within the limits, on a tyre set the car still has, the era's rules. */
 export const sanitisePlan = (state, car, plan = {}) => {
@@ -751,14 +771,20 @@ const cleanTimedOf = (state, car, ahead = 0) => {
   }
   const evolution = (state.evolution.startSec ?? 0) + Math.max(state.evolution.max, state.carry + state.fieldLaps * state.evolution.perFieldLap);
   const offset = B.programmes[plan.programme]?.offset ? B.pace[B.programmes[plan.programme].offset] : 0;
-  return car.base + style.time + offset + tyre + fuelCost + evolution;
+  // RF-WKD-02/05: use the same integrated speed profile for the clock, the GPS and the approach to the line.
+  // Scale only the car's baseline, leaving fuel, tyres, surface and subsequent losses at their full cost.
+  const attack = attackShapeOf(state, plan);
+  const reference = attack && traceLapOf(circuitOfState(state));
+  const base = reference > 0 ? car.base * (attack.seconds / reference) : car.base + style.time;
+  return base + offset + tyre + fuelCost + evolution;
 };
 
 /** The draws of a timed lap from the car's lap stream, in their fixed order: mistake, scatter, sector split, where. */
 const drawTimedScatter = (state, car, style) => {
   const wet = state.wetness;
   const mistake = car.stream.chance(style.mistake * (1 + wet)) ? car.stream.range(B.pace.mistakeCost[0], B.pace.mistakeCost[1]) : 0;
-  const noise = car.stream.normal(0, state.volatility * B.pace.noiseScale * (1 + wet));
+  const scale = state.kind === "practice" ? B.pace.noiseScale : B.pace.qualifyingNoiseScale;
+  const noise = car.stream.normal(0, state.volatility * scale * (1 + wet));
   const split = [car.stream.range(0, 1), car.stream.range(0, 1), car.stream.range(0, 1)];
   const where = car.stream.int(0, 2);
   return { mistake, noise, split, where };
@@ -801,8 +827,12 @@ const lapTimeOf = (state, car, kind) => {
   const { mistake, noise, split, where } = car.nextScatter || drawTimedScatter(state, car, style);
   car.nextScatter = null;
   const time = clean + mistake + noise;
-  // Sectors: the clean lap split by the circuit's own time shares, the scatter shared out.
-  const [a, b] = state.sectorShares;
+  // Keep the timing lines at the same distances. An attack gains more in the sector with the hard braking.
+  const attack = attackShapeOf(state, plan);
+  const circuit = circuitOfState(state);
+  const [a, b] = attack && circuit.timeShare
+    ? state.sectorShares.map((share) => timeShareAtDistance(attack, distanceAtTimeShare(circuit, share)))
+    : state.sectorShares;
   const sum = split[0] + split[1] + split[2] || 1;
   const extra = mistake + noise;
   const shares = [a, b - a, 1 - b];
@@ -1185,7 +1215,7 @@ const beginLap = (state, car, kind, at, garageExit = null) => {
     const circuit = circuitOfState(state);
     if (sc.mistake > 0 && circuit) {
       const corner = mistakeCornerOf(circuit, { where: sc.where, pick: sc.split[sc.where] });
-      const geo = Number.isInteger(corner) ? timedShapeOf(circuit, car.run.plan.style || "normal", { mistake: sc.mistake, at: corner, time: record.nextTime }) : null;
+      const geo = Number.isInteger(corner) ? timedShapeOf(circuit, driveStyleOf(state, car.run.plan), { mistake: sc.mistake, at: corner, time: record.nextTime }) : null;
       if (geo && geo.paceShare < 1) record.nextLinePace = round3(record.nextTime * geo.paceShare);
     }
   } else if (kind !== "in") {
@@ -1201,7 +1231,7 @@ const beginLap = (state, car, kind, at, garageExit = null) => {
     if (kind === "out" || kind === "cool") {
       record.shapePrep = true;
       // VUELTA-ESTILO: from the last corner it is on the timed lap as the driver will drive it (its pace style).
-      if (car.run.plan.style) record.shapeStyle = car.run.plan.style;
+      if (car.run.plan.style) record.shapeStyle = driveStyleOf(state, car.run.plan);
       const burn = kind === "out" && (car.run.burned ?? 0) < (car.run.plan.burn ?? 0);
       const next = burn ? state.baseLap * B.laps.burnLap + Math.max(0, car.fuel - 1) * state.fuelPerLap : record.nextLinePace ?? record.nextTime ?? cleanTimedOf(state, car, 1);
       record.shapeScale = endScaleOf(time, record.shape, next);
@@ -1249,7 +1279,7 @@ const beginLap = (state, car, kind, at, garageExit = null) => {
     // of spread over the lap; a yellow it brings out is waved at that corner.
     const circuit = circuitOfState(state);
     const at = mistake && circuit ? mistakeCornerOf(circuit, { where, pick }) : null;
-    record.drive = { style: car.run.plan.style || "normal", time: round3(time), ...(Number.isInteger(at) ? { mistake: round3(mistakeSec), at } : {}) };
+    record.drive = { style: driveStyleOf(state, car.run.plan), time: round3(time), ...(Number.isInteger(at) ? { mistake: round3(mistakeSec), at } : {}) };
     if (lapGeometryOf(state, record) === circuit) delete record.drive;
     if (yellow && Number.isInteger(at)) {
       const duration = yellow.until - yellow.at;
@@ -1456,7 +1486,7 @@ const leave = (state, car, plan, at) => {
   car.run = { plan, set, pushes: 0, timed: 0, burned: 0, times: [], from: round3(at) };
   car.boxRequest = false;
   // SES-2: rolled out, down the lane from the box, then onto the track when the exit is clear.
-  const rollOutSec = B.garage.exit.rollOutSec;
+  const { rollOutSec } = state.lane;
   const arrival = at + rollOutSec + car.lane.exitSec;
   const trackAt = clearExitAt(state, arrival);
   state.exitQueue.push(trackAt);
@@ -1582,7 +1612,7 @@ const exitPassesOf = (state, car, now) => {
 
 /** The gaps a car released at `at` would join with: seconds to the nearest car passing the exit before and after it. */
 const exitGapsOf = (state, car, at) => {
-  const trackAt = clearExitAt(state, at + B.garage.exit.rollOutSec + car.lane.exitSec);
+  const trackAt = clearExitAt(state, at + state.lane.rollOutSec + car.lane.exitSec);
   let ahead = null;
   let behind = null;
   exitPassesOf(state, car, at).forEach((pass) => {
@@ -1602,7 +1632,7 @@ const spacingHold = (state, car, at, next) => {
   const { spacingSec, spacingMaxHoldSec } = B.ai;
   if (!state.traffic || !(spacingSec > 0)) return false;
   if ((next.heldSec ?? 0) + state.dt > spacingMaxHoldSec) return false;
-  const latest = currentSegment(state).duration - (B.garage.exit.rollOutSec + car.lane.exitSec + (1 - state.lane.exitShare) * state.baseLap * B.laps.outLap) - state.dt;
+  const latest = currentSegment(state).duration - (state.lane.rollOutSec + car.lane.exitSec + (1 - state.lane.exitShare) * state.baseLap * B.laps.outLap) - state.dt;
   if (at + state.dt > latest) return false;
   const { ahead, behind } = exitGapsOf(state, car, at);
   return (ahead !== null && ahead < spacingSec) || (behind !== null && behind < spacingSec);
@@ -2106,19 +2136,19 @@ const applyGps = (state, now, to) => {
   const need0 = pairGap * YIELD.clearShare;
   on.forEach((me) => {
     const car = me.car;
-    // Two slow cars at the same pace never catch each other, and may sit inside one another: the one behind on a slow lap
-    // drops back to a car length and yield.followGapM (once per pair and lap, a held lift).
+    // Two slow cars in a queue need room to react before their gap shrinks to one car length.
     if (car.record && !isTimedLap(car.record)) {
       on.forEach((other) => {
         if (other === me) return;
         const gap = aheadBy(other, me);
-        if (!(gap > 0 && gap < lengthGap) || Math.abs(lateralAt(other.car, now) - lateralAt(car, now)) >= need0) return;
+        const spacing = isTimedLap(other.car.record) ? lengthGap : Math.max(lengthGap, YIELD.catchM);
+        if (!(gap > 0 && gap < spacing) || Math.abs(lateralAt(other.car, now) - lateralAt(car, now)) >= need0) return;
         const key = `${other.car.id}|${car.record.lap}`;
         if (car.record.separated === key) return;
         car.record.separated = key;
         const pace = car.record.track?.pace ?? effEndOf(car.record) - car.record.start;
         const v = L / Math.max(1, pace);
-        const loss = (lengthGap - gap) / Math.max(5, v);
+        const loss = (spacing - gap) / Math.max(5, v);
         const ramp = YIELD.impeded.rampSec;
         addLift(state, car.record, to, 2 * ramp + loss / (1 - YIELD.impeded.floorShare), loss, ramp);
       });
@@ -2141,12 +2171,17 @@ const applyGps = (state, now, to) => {
       // its last corner, a slow car slows in every corner.)
       const at = catchOf(state, other.car, car, now, YIELD.lookSec);
       if (at === null) return;
-      if (!threat || at < threat.at - EPS) threat = { other, at, gap };
+      // A group on out/in laps can catch one another repeatedly. Give the approaching flying lap
+      // priority over those swaps, including the final corner of its preparation lap.
+      const attacking = pushingAt(state, other.car, at);
+      if (!threat || (attacking && !threat.attacking) || (attacking === threat.attacking && at < threat.at - EPS)) {
+        threat = { other, at, gap, attacking };
+      }
     });
     // Pushing or not where the faster car reaches it (a timed lap that ends before is a slow lap by then).
     const pushingThen = threat ? pushingAt(state, car, threat.at) : false;
     const need = pairGap * YIELD.clearShare;
-    if (threat && !pushingThen) {
+    if (threat && !pushingThen && threat.attacking) {
       // A slow car with a faster one coming: it plans where to let it by (planPass), and gives way there.
       const fast = threat.other.car;
       const fastRecord = fast.record;
@@ -2194,7 +2229,11 @@ const applyGps = (state, now, to) => {
       // It lifts while the faster car goes by (a slow lap only; an in-lap before its pit entry).
       if (!y.lifted && car.record && !isTimedLap(car.record) && threat.at - to <= YIELD.lift.durSec / 2 + state.dt) {
         y.lifted = true;
-        addLift(state, car.record, Math.max(to, threat.at - YIELD.lift.durSec / 2), YIELD.lift.durSec, YIELD.lift.lossSec);
+        // A train passing in one gap needs one lift. Stacking the same lift for each car also
+        // stacks the accelerations when the driver goes back on the power.
+        const from = Math.max(to, threat.at - YIELD.lift.durSec / 2);
+        const lifting = car.record.lifts?.some((lift) => lift.loss >= YIELD.lift.lossSec && lift.at <= threat.at && lift.at + lift.dur >= threat.at);
+        if (!lifting) addLift(state, car.record, from, YIELD.lift.durSec, YIELD.lift.lossSec);
       }
       // When it is about to happen: room enough, or the faster car is held up behind it.
       if (!y.settled && threat.at - to <= YIELD.impeded.minSec) {
@@ -2203,8 +2242,8 @@ const applyGps = (state, now, to) => {
       }
       return;
     }
-    if (threat && pushingThen) {
-      // A pushing car caught by a faster one: the faster one goes round it where it can, else it follows it (no event).
+    if (threat) {
+      // Only a flying lap gets priority. Otherwise the faster car goes round where it can or follows.
       const fast = threat.other.car;
       if (threat.at - to <= YIELD.impeded.minSec && !(fast.pass && fast.pass.ofId === car.id) && !(fast.held && fast.held.ofId === car.id && fast.held.lap === fast.record?.lap)) {
         holdUp(state, fast, car, null, false, threat, now, to, zones, need, moveSec);
@@ -2520,7 +2559,8 @@ const ORDERS = {
     car.auto = true;
     const segment = currentSegment(state);
     if (!segment.singleLap && car.best === null && !car.record && !car.aiPlans.length) {
-      car.aiPlans = [{ at: state.clock, plan: { programme: state.kind === "practice" ? "setup" : "quali", push: 1, compound: defaultCompound(state), set: "new", style: "normal", laps: 4 } }];
+      const programme = state.kind === "practice" ? "setup" : "quali";
+      car.aiPlans = [{ at: state.clock, plan: { programme, push: 1, compound: defaultCompound(state), set: "new", style: B.programmes[programme].style, laps: 4 } }];
     } else {
       car.aiPlans = car.aiPlans.filter((plan) => plan.at >= state.clock);
     }
@@ -2710,7 +2750,7 @@ const placeOf = (state, car, tau) => {
   const record = history[index];
   const circuit = circuitOfState(state);
   if (tau >= record.end) {
-    if (record.in || !circuit?.timeShare) return { where: "garage", laps: index + 1, box: car.box, since: tau - record.end };
+    if (record.in || !circuit?.timeShare) return { where: "garage", laps: index + 1, box: car.box, since: tau - record.end, rollOutSec: state.lane.rollOutSec };
     // The next lap as it will start at the line (the step that starts it has not run yet): its kind's pace and shape.
     const next = car.record === record && car.run ? nextLapKind(state, car, record) : null;
     const factor = next === "out" ? B.laps.outLap : next === "cool" ? B.laps.coolLap : next === "in" ? B.laps.inLap : next === "burn" ? B.laps.burnLap : 1;
@@ -2726,7 +2766,7 @@ const placeOf = (state, car, tau) => {
       pace = timed ? record.nextLinePace ?? record.nextTime ?? (car.run ? cleanTimedOf(state, car, 1) : car.base) : state.baseLap * factor + Math.max(0, car.fuel - 1) * state.fuelPerLap + (record.nextJitter ?? 0);
       geo = circuit;
       // VUELTA-ESTILO: into a timed lap as its style drives it (the view runs on into the lap beginLap will start).
-      if (timed && car.run) geo = timedShapeOf(circuit, car.run.plan.style || "normal") || circuit;
+      if (timed && car.run) geo = timedShapeOf(circuit, driveStyleOf(state, car.run.plan)) || circuit;
       if (isSteadyKind(next)) {
         const ratio = shapeRatioOf(pace, state.baseLap);
         geo = steadyShapeOf(circuit, ratio, next === "out" || next === "cool", 1, startScaleOf(circuit, lineSpeedOf(state, record), pace, ratio)) || circuit;

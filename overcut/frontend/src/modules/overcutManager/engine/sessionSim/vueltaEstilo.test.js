@@ -17,6 +17,9 @@ import { reference } from "../../data/reference";
 import balance from "../../data/balance/sessions.json";
 import { createCareer, createContext, runPractice, sessionOptions } from "../career";
 import { loadSeasonPack } from "../packs/seasonPacks";
+import { sessionCarAt } from "../../components/sessionClock";
+import telemetry from "../sim/__fixtures__/openf1-powertrain.json";
+import { carFor, topSpeedOf } from "../sim/physics";
 import { advanceTo, command, createSession, sessionPlaceAt } from ".";
 import { mistakeCornerOf, steadyShapeOf, styleNaturalDeltaOf, styledSpeedsOf, timedShapeOf, traceLapOf } from "./lapShape";
 
@@ -29,7 +32,7 @@ beforeAll(async () => {
 
 const sessionAt = (year, circuitId, seed = "estilo") => {
   const career = createCareer(context, { year, teamId: "ferrari", seed });
-  career.round = career.world.races.findIndex((race) => race.circuitId === circuitId || race.circuit === circuitId);
+  career.round = career.world.races.findIndex((race) => race.circuitId === circuitId || race.circuit === circuitId || race.packCircuitId === circuitId);
   runPractice(career, {});
   const options = { ...sessionOptions(career, "qualifying"), wetness: 0 };
   return { state: createSession(options), options };
@@ -73,6 +76,139 @@ const hardestCornerOf = (v) => {
   }
   return best;
 };
+
+describe("Qualifying attacks (RF-WKD-02/05, RF-SIM-01/02/15, RNF-05/07, SRS §7.2)", () => {
+  const solo = (id) => {
+    const { state } = sessionAt(2024, id, "test");
+    const car = state.cars.find((other) => !other.isUser);
+    state.cars.forEach((other) => { if (other !== car) other.aiPlans = []; });
+    advanceTo(state, 580);
+    const lap = car.history.find((r) => r.kind === "push" && r.flying);
+    const pose = (t) => sessionCarAt(state, car, lap.start + t, state.circuit);
+    return { state, lap, pose };
+  };
+
+  it.each(["bahrain", "hungaroring", "monza"])("%s: sequential gears and shift count against the OpenF1 pole lap", (id) => {
+    const { lap, pose } = solo(id);
+    const { samples } = [...telemetry.sessions, ...telemetry.corners.sessions].find((s) => s.circuit === id).lap;
+    const changes = samples.slice(1).reduce((sum, p, i) => sum + Math.abs(p[3] - samples[i][3]), 0);
+    const seek = pose(lap.flying / 2);
+    let previous = pose(0);
+    let shifts = 0;
+    let maxStep = 0;
+    for (let frame = 1; frame < lap.flying * 60; frame += 1) {
+      const p = pose(frame / 60);
+      const step = Math.abs(p.gear - previous.gear);
+      shifts += step;
+      maxStep = Math.max(maxStep, step);
+      previous = p;
+    }
+    expect(maxStep).toBe(1);
+    expect(Math.abs(shifts - changes)).toBeLessThan(changes * 0.2);
+    expect(pose(lap.flying / 2).gear).toBe(seek.gear);
+  });
+
+  it.each(["bahrain", "hungaroring"])("%s: first corner speed and gear against OpenF1", (id) => {
+    const { pose } = solo(id);
+    const { samples } = [...telemetry.sessions, ...telemetry.corners.sessions].find((s) => s.circuit === id).lap;
+    const apex = samples.filter(([t]) => t < 10).reduce((a, b) => a[1] < b[1] ? a : b);
+    let first = pose(0);
+    for (let frame = 1; frame < 60 * 10; frame += 1) {
+      const p = pose(frame / 60);
+      if (p.v < first.v) first = p;
+    }
+    expect(Math.abs(first.v * 3.6 - apex[1])).toBeLessThan(apex[1] * 0.1);
+    expect(first.gear).toBe(apex[3]);
+  });
+
+  it("keeps both Monza chicane apexes and the acceleration between them on a flying lap", () => {
+    const { state, pose } = solo("monza");
+    const [a, b] = state.circuit.corners;
+    const approach = [];
+    for (let frame = 0; frame < 60 * 15; frame += 1) {
+      const { progress, v } = pose(frame / 60);
+      const d = progress % 1;
+      if (d >= a.from && d <= b.to) approach.push({ d, kmh: v * 3.6 });
+    }
+    const minimum = (corner) => Math.min(...approach.filter(({ d }) => d >= corner.from && d <= corner.to).map((p) => p.kmh));
+    const first = minimum(a);
+    const second = minimum(b);
+    const link = Math.max(...approach.filter(({ d }) => d > a.apex && d < b.apex).map((p) => p.kmh));
+    // OpenF1 2024, first chicane (11.499 s and 12.699 s). Lap timing starts at a different point.
+    expect(Math.abs(first - 83)).toBeLessThan(8.3);
+    expect(Math.abs(second - 73)).toBeLessThan(7.3);
+    expect(link).toBeGreaterThan(first);
+  });
+
+  it.each(["las-vegas", "marina-bay"])("%s: the actual GPS lap respects terminal speed after pole scaling", (id) => {
+    const { state, lap, pose } = solo(id);
+    const car = carFor({ year: state.year, layoutRef: state.circuit.ref, stats: { power: 1, drag: 1 } });
+    let top = 0;
+    for (let t = 0; t < lap.flying; t += 0.05) top = Math.max(top, pose(t).v);
+    expect(top).toBeGreaterThan(0);
+    expect(top).toBeLessThanOrEqual(topSpeedOf(car));
+    expect(traceLapOf(state.qualifyingTrace)).toBeCloseTo(traceLapOf(state.circuit), 5);
+  });
+
+  it("uses the same attack for the player's car and respects an explicit normal or safe plan", () => {
+    const { options } = sessionAt(2024, "bahrain", "player-attack");
+    const run = (style) => {
+      const state = createSession(options);
+      const me = state.cars.find((car) => car.isUser);
+      state.cars.forEach((car) => { car.aiPlans = []; });
+      command(state, "sendOut", me.id, { style, compound: "soft", fuel: 4, push: 1 });
+      advanceTo(state, 360);
+      return me.history.find((lap) => lap.kind === "push");
+    };
+    const safe = run("safe");
+    const normal = run("normal");
+    const push = run("push");
+    expect(safe.drive.style).toBe("safe");
+    expect(normal.drive).toBeUndefined();
+    expect(push.drive.style).toBe("qualifyingPush");
+    expect(push.flying).toBeLessThan(normal.flying);
+    expect(normal.flying).toBeLessThan(safe.flying);
+  });
+
+  it.each([
+    [2008, "monza"],
+    [2013, "sepang"],
+    [2024, "bahrain"],
+    [2024, "silverstone"],
+  ])("%i %s: an AI flying lap gains time on entry, at the apex and on exit without adding top speed", (year, id) => {
+    const { state, options } = sessionAt(year, id, "test");
+    const c = state.qualifyingTrace;
+    const rivals = state.cars.filter((car) => !car.isUser);
+    expect(rivals.every((car) => car.aiPlans.length && car.aiPlans.every(({ plan }) => plan.style === "push"))).toBe(true);
+    // Same driver, set, fuel, departure and draws. Clear the track so a tow or a yellow cannot buy time.
+    const run = (session, control) => {
+      const car = session.cars.find((other) => other.id === rivals[0].id);
+      session.cars.forEach((other) => {
+        if (other !== car) other.aiPlans = [];
+      });
+      if (control) car.aiPlans[0].plan.style = "normal";
+      advanceTo(session, 580);
+      const lap = car.history.find((record) => record.kind === "push");
+      expect(lap.flying).toBeGreaterThan(0);
+      expect(lap.mistake || lap.aborted || lap.deleted).toBeFalsy();
+      expect(lap.sectors.reduce((a, b) => a + b, 0)).toBeCloseTo(lap.flying, 6);
+      const shape = lap.drive ? timedShapeOf(c, lap.drive.style, lap.drive) : c;
+      return { v: speedsOfShape(c, shape, lap.flying), time: lap.flying, shape, prep: car.history[0] };
+    };
+    const attack = run(state, false);
+    const normal = run(createSession(options), true);
+    expect(attack.prep.shapeStyle).toBe(attack.shape.style);
+    const gain = rivals[0].base * (1 - attack.shape.seconds / traceLapOf(c));
+    expect(gain).toBeGreaterThan(0);
+    expect(normal.time - attack.time).toBeCloseTo(gain, 5);
+    const apex = hardestCornerOf(c.speed);
+    const mid = Math.round((brakeStartOf(c.speed, apex) + apex) / 2);
+    for (const i of [mid, apex, apex + 5]) expect(attack.v[i]).toBeGreaterThan(normal.v[i]);
+    // Before fuel, wear and the driver's scatter, even the fastest straight respects the era's ceiling.
+    const physical = speedsOfShape(c, attack.shape, attack.shape.seconds);
+    expect(Math.max(...physical)).toBeLessThanOrEqual(Math.max(...c.speed) + 1e-6);
+  });
+});
 
 describe("VUELTA-ESTILO: the three pace styles drive differently, all at or near the maximum (RF-WKD-03, RF-SIM-01)", () => {
   it.each([

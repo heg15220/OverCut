@@ -381,18 +381,25 @@ export const createHelmetLod = ({ asset, design = null, shell = null, manifest =
 
 /**
  * Tint a body GLB's suit materials with the team's colours, and its gloves and boots with suit.glovesColor /
- * suit.bootsColor (driver-figure.json glbFrame).
+ * suit.bootsColor (driver-figure.json glbFrame). The skinned body includes a second head.
+ * Give its materials private copies so the visor never hides another driver's face or changes the cache.
  */
 export const tintSuit = (root, color, color2 = null) => {
   const suit = new Set(FIGURE.glbFrame.suitMaterials);
   const accent = new Set(FIGURE.glbFrame.suitAccentMaterials);
   const glove = new Set(FIGURE.glbFrame.glovesMaterials || []);
   const boot = new Set(FIGURE.glbFrame.bootsMaterials || []);
+  const headMaterials = [];
   root.traverse((node) => {
     if (!node.isMesh) return;
     const list = Array.isArray(node.material) ? node.material : [node.material];
     const next = list.map((material) => {
       const name = baseMaterialName(material?.name);
+      if (FIGURE.glbFrame.headMaterials.includes(name)) {
+        const copy = material.clone();
+        headMaterials.push(copy);
+        return copy;
+      }
       const tint = suit.has(name) ? color : accent.has(name) && color2 ? color2 : glove.has(name) ? FIGURE.suit.glovesColor : boot.has(name) ? FIGURE.suit.bootsColor : null;
       if (!tint) return material;
       const copy = material.clone();
@@ -401,6 +408,7 @@ export const tintSuit = (root, color, color2 = null) => {
     });
     node.material = Array.isArray(node.material) ? next : next[0];
   });
+  return headMaterials;
 };
 
 /** Hide a GLB car's own driver when driver-figure.json says so (materials by name). */
@@ -457,7 +465,7 @@ const dressHead = (slot, pick, { at, renderer, closeUp, manifest, load }) => {
 };
 
 // Swap only the suit and arms. Retain the car's head group across body changes.
-const mountBody = ({ rig, figure, fallback, body, suit, team, renderer, closeUp, manifest, load }) => {
+const mountBody = ({ rig, figure, head, fallback, body, suit, team, renderer, closeUp, manifest, load }) => {
   const { arms, seat } = rig;
   rig.setBodyDistance = racewearLevels({
     body, closeUp,
@@ -465,7 +473,7 @@ const mountBody = ({ rig, figure, fallback, body, suit, team, renderer, closeUp,
     original: entry => load(helmetUrl(entry.file, manifest), renderer, { family: helmetCacheFamily(manifest), label: entry.file }),
     install(gltf) {
       const level = glbLevel(gltf, null, true);
-      tintSuit(level, suit, team.color2 || null);
+      const headMaterials = tintSuit(level, suit, team.color2 || null);
       level.updateMatrixWorld(true);
       const socket = level.getObjectByName(FIGURE.glbFrame.headSocketNode);
       // Without a socket node, the entry's headSocketM (GLB frame: -Z ahead) turned like the level.
@@ -473,11 +481,14 @@ const mountBody = ({ rig, figure, fallback, body, suit, team, renderer, closeUp,
       const offset = socket ? new THREE.Vector3().setFromMatrixPosition(socket.matrixWorld) : given;
       level.position.set(seat.head[0] - offset.x, seat.head[1] - offset.y, seat.head[2] - offset.z);
       level.name = "driver-body";
-      return { level, ik: null };
+      return { level, headMaterials, ik: null };
     },
     show(next, previous) {
       if (previous) figure.remove(previous.level);
       const { level } = next;
+      // The visor may already be on air when a download finishes or a cached LOD returns.
+      rig.headMaterials = next.headMaterials;
+      rig.headMaterials.forEach(material => { material.visible = head.visible; });
       figure.add(level);
       fallback.visible = false;
       if (!next.ik) next.ik = createBodyIk(level, FIGURE.glbFrame.armBones, FIGURE.glbFrame.gripNodes, FIGURE.steer.elbowInward);
@@ -536,7 +547,7 @@ const buildGlbFigure = ({ year, asset, team, renderer, closeUp, manifest, load, 
   };
   const fallback = placeTorso();
   if (body?.lods?.length) {
-    mountBody({ rig, figure, fallback, body, suit, team, renderer, closeUp, manifest, load });
+    mountBody({ rig, figure, head, fallback, body, suit, team, renderer, closeUp, manifest, load });
   }
   return { figure, slot: { group: head, helmet, lod: null }, seat, rig };
 };
@@ -658,5 +669,8 @@ export const setOwnHeadHidden = (car, hidden) => {
   const heads = car?.userData.driver?.heads || (car?.userData.head ? [car.userData.head] : []);
   heads.forEach((head) => {
     head.visible = !hidden;
+  });
+  car?.userData.driver?.rigs?.forEach(rig => {
+    rig.headMaterials?.forEach(material => { material.visible = !hidden; });
   });
 };

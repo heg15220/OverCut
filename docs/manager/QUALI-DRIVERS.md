@@ -171,3 +171,79 @@ fuera de este paquete).
   ±0,15 m por fotograma (rumbo de `pitViewPoseAt` × desplazamiento; también en carrera).
 - Validación 7.2 y golden del modo rápido sin repetir (la meta de tres circuitos cambia sectores, parrilla y DRS en
   Malasia 1999-2017, Gran Bretaña 1997-2009 y Bélgica 1983-2002).
+
+### 3.4 Ritmo de las vueltas lanzadas (13/12/2026)
+
+RF-WKD-02/03/05, RF-SIM-01/02/07/10/12/15, RNF-05/07 y SRS §7.2.
+
+En clasificación y en la clasificación del sprint, la IA toma el estilo de `programmes.quali.style`.
+El piloto del jugador que recibe la orden «Al límite» usa el mismo perfil. Siguen disponibles
+«Normal» y «Sin riesgos». En libres se conservan los perfiles de cada programa.
+
+`qualifyingTraceOf` calcula la velocidad media en los 1,25 s anteriores y posteriores a cada muestra.
+La recuperación en un mínimo estrecho llega como máximo al 18 % antes de normalizar la vuelta.
+En las chicanes lentas con vértices opuestos dentro de esa ventana conserva ambos mínimos y la
+aceleración intermedia. Si ajustar la vuelta a la pole excedería la punta del modelo de potencia
+y resistencia, redistribuye el tiempo con un límite progresivo. Los sectores siguen en el mismo sitio.
+
+Para el ataque, el motor multiplica el tiempo base del conjunto coche y piloto por la razón entre
+el tiempo integrado de ataque y el de referencia. Los factores de frenada y vértice son parámetros
+de simulación. El combustible, los neumáticos, la evolución de pista y las incidencias se contabilizan
+aparte. La última curva de preparación, el GPS y el cronometraje comparten el perfil. El coche lento
+da prioridad al piloto en vuelta lanzada y puede levantar una sola vez cuando pasa un grupo.
+
+`sessionClock.js` reconstruye los cambios en pasos de tiempo fijos a partir de la distancia recorrida.
+Conserva la marcha al volver al gas y evita reducciones innecesarias mientras el motor pueda
+recuperar desde la marcha superior. Las rpm y la marcha se pueden consultar en cualquier instante
+de la vuelta. Los desarrollos fijos desde 2014 se ajustan a la punta del modelo actual de menor carga.
+
+**Comparación con la versión anterior** · Semilla `test`, seco, Ferrari como equipo del jugador,
+primer intento de la primera IA sin tráfico. Vettel en 2013 y Verstappen en 2024. Muestreo de
+`sessionCarAt` a 60 Hz. La entrada se mide 55 m antes del primer vértice geométrico, redondeando
+su posición al metro. El mínimo se busca entre el inicio y el fin de esa curva. Los cambios se
+cuentan en toda la vuelta. Las flechas muestran el valor anterior y el actual.
+
+| Circuito | Entrada (km/h) | Mínimo (km/h y marcha) | Cambios | Vuelta (s) |
+|---|---:|---:|---:|---:|
+| Baréin 2024 | 149 → 162 | 62,3 en 1.ª → 69,9 en 3.ª | 112 → 58 | 89,982 → 89,379 |
+| Hungaroring 2024 | 161 → 176 | 85,5 en 1.ª → 94,4 en 3.ª | 115 → 44 | 76,157 → 75,549 |
+| Silverstone 2024 | 235 → 249 | 162,6 en 3.ª → 189,1 en 6.ª | 105 → 42 | 87,135 → 86,507 |
+| Monza 2024 | 175 → 192 | 90,8 en 1.ª → 87,5 en 3.ª | 77 → 40 | 80,105 → 79,710 |
+| Sepang 2013 | 118 → 126 | 86,4 en 2.ª → 87,2 en 2.ª | 98 → 48 | 97,964 → 97,216 |
+
+El contraste con OpenF1 usa las vueltas de 2024 del archivo `engine/sim/__fixtures__/openf1-powertrain.json`.
+En Baréin y Hungría la muestra registra 71 y 95 km/h en tercera. En la primera chicane de Monza
+la simulación conserva 88 y 79 km/h en tercera frente a 83 y 73 km/h en segunda en la muestra de Norris.
+Son referencias de vueltas concretas. La simulación conserva diferencias por piloto, coche y condiciones.
+
+En las 40 curvas que identifica el juego en esos tres circuitos, el error absoluto medio de velocidad
+en el punto más lento pasó del 14,3 % al 11,1 %. La marcha quedó a una posición o menos de la registrada
+en 40 de 40 curvas, frente a 23 anteriormente. Cumplen a la vez el margen de una marcha y el 10 % de
+velocidad 20 curvas, frente a 9 anteriormente. El ensayo `flying laps against OpenF1 poles` de
+`engine/sim/speeds.test.js` alinea las distancias de cada vuelta por el perfil de velocidad completo.
+La correspondencia es aproximada cuando no hay un mínimo identificable en la vuelta registrada.
+
+El banco de **carrera** de Shanghái mantiene tres fallos reproducibles en la versión anterior.
+Las curvas 9 y 12 de 2024 y la 12 de 2013 quedan por debajo de la velocidad esperada. La punta del
+grupo con DRS y rebufo en 2024 excede el margen. La comparación de 2013 usa datos de 2024 escalados.
+Los controles siguen activos sin excepciones nuevas.
+
+`engine/sessionSim/vueltaEstilo.test.js` comprueba frenada, vértices, salida, marchas, sectores y punta.
+`session.test.js` y `stepSession.test.js` contrastan la evolución entre rondas con f1db y la frecuencia
+de amarillas e impedimentos con las mediciones de OpenF1 del repositorio.
+
+### Dónde retomar
+
+El objetivo pendiente es reducir el error de paso por curva conservando las diferencias de coche,
+piloto, época y condiciones. En la rama `wp/overtake-ai`, empezar por el ensayo `flying laps against
+OpenF1 poles` y contrastar las curvas medias y rápidas de Hungría, Monza y Baréin con los datos
+de `openf1-powertrain.json`. Comprobar la alineación de los vértices antes de tocar los parámetros
+de agarre. Repetir después el control de punta y de avance continuo del GPS en el calendario de 2024.
+En la comprobación del 13/12 pasaron los 24 trazados en seco, con un rival aislado y muestreo a 60 Hz.
+
+Para el modo carrera, reproducir por separado los tres fallos de Shanghái en `engine/sim/speeds.test.js`
+con `PTC1_PRINT=1`. Revisar el emparejamiento con la telemetría y la velocidad con rebufo y DRS.
+En el HUD, validar en partida el aviso con los cascos de los participantes durante 15 segundos
+reales a ×1 y ×16 y la vista de piloto al cambiar de coche. Se mantiene la duración del vídeo.
+La [especificación del VPS](SPEC-VPS-MANAGER.md) sigue pendiente de integración. Para retomar los modelos
+consultar el [registro del Atlas](ATLAS-REANUDAR.md).

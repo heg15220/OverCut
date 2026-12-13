@@ -46,6 +46,7 @@ import { IconBattle, IconCamera, IconCloud, IconDroplet, IconPause, IconRain, Ic
 import { t } from "./texts";
 import { headerFlagOf, sectorTone } from "./tower";
 import { bannerText } from "./hudBanners";
+import ReplayDrivers from "./replay/ReplayDrivers";
 import { gripLevel, rubberLevel, showsWater, skyOf } from "./hudConditions";
 import { depthOfWetness } from "../engine/weather";
 import "./styles/weekend.css";
@@ -664,23 +665,36 @@ export const Dots = ({ value, options, onChange, label, mode = "scale" }) => {
  * when the buffer has it. It enters behind the signature wipe (the logo's 45° cut on its leading edge) and holds
  * still; a new banner is a new element (keyed), so each one makes its own entrance.
  */
-export const EventBanner = ({ banner, names = {}, onReplay = null }) => {
+export const EventBanner = ({ banner, names = {}, drivers, year, round, grandPrixId, clip, onReplay = null }) => {
   if (!banner) return null;
   const words = bannerText(banner, names);
   const Icon = bannerIconOf(banner);
+  // A verdict may name just the investigated driver. The clip has both cars and the lap of the contact.
+  const lap = clip?.lap ?? banner.replayEvent?.lap;
+  const subjects = [banner.carId, banner.otherId, clip?.carId, clip?.otherId];
   return (
-    <div className="lv-eventbanner" role="status" aria-live="polite" data-kind={banner.kind} data-tone={bannerToneOf(banner)} data-own={banner.own ? "" : undefined} key={banner.key}>
-      {Icon && (
-        <span className="lv-eventbanner__icon" aria-hidden="true">
-          <Icon size={18} />
-        </span>
-      )}
-      <strong>{words.title}</strong>
-      {words.line && <span className="lv-eventbanner__line">{words.line}</span>}
-      {onReplay && (
-        <button type="button" className="mn-btn mn-btn--sm mn-btn--ghost" onClick={() => onReplay(banner)}>
-          {t("Ver repetición", "Watch replay")}
-        </button>
+    <div className={onReplay ? "lv-eventbanner mn-replay-offer" : "lv-eventbanner"} role="status" aria-live="polite" data-kind={banner.kind} data-tone={bannerToneOf(banner)} data-own={banner.own ? "" : undefined} key={banner.key}>
+      {onReplay ? (
+        <>
+          <div className="mn-replay-offer__header">
+            <span className="mn-replay-offer__icon" aria-hidden="true"><Icon size={19} /></span>
+            <div className="mn-replay-offer__title">
+              <strong>{words.title}</strong>
+              {lap > 0 && <span>{t("Vuelta", "Lap")} {lap}</span>}
+              {words.detail && <span>{words.detail}</span>}
+            </div>
+            <button type="button" onClick={() => onReplay(banner)}>
+              <IconPlay size={18} />{t("Ver repetición", "Watch replay")}
+            </button>
+          </div>
+          <ReplayDrivers ids={subjects} names={names} drivers={drivers} year={year} round={round} grandPrixId={grandPrixId} divider={words.divider} />
+        </>
+      ) : (
+        <>
+          {Icon && <span className="lv-eventbanner__icon" aria-hidden="true"><Icon size={18} /></span>}
+          <strong>{words.title}</strong>
+          {words.line && <span className="lv-eventbanner__line">{words.line}</span>}
+        </>
       )}
       <i className="lv-eventbanner__wipe" aria-hidden="true" />
       <i className="lv-eventbanner__rule" aria-hidden="true" />

@@ -174,7 +174,25 @@ export const drsBanners = (calls, { ends = [], hud = HUD } = {}) => {
 // ------------------------------------------------------------------ the queue
 
 /** One queue per race view. */
-export const createBannerQueue = () => ({ shown: null, until: -Infinity, waiting: [], seen: new Set() });
+export const createBannerQueue = () => ({ shown: null, offer: null, until: -Infinity, waiting: [], seen: new Set() });
+
+/** RF-3D-04. Start once the action is playable, even if the banner preceded the recording.
+ * Retain its frame array while offered. The archive appends the tail in place and may evict
+ * the original clip during a burst at ×16. No frame or pose is copied. */
+export const offerReplay = (queue, clip, realNow, hud = HUD) => {
+  if (!queue.shown || !hud.banners.replay.enabled) return null;
+  if (clip && !queue.offer) {
+    queue.offer = { ...clip };
+    queue.until = realNow + hud.banners.replay.offerSec;
+  }
+  return queue.offer;
+};
+
+export const dismissBanner = (queue) => {
+  queue.shown = null;
+  queue.offer = null;
+  queue.until = -Infinity;
+};
 
 /**
  * Offer banners whose time has come (`at` ≤ tau): new ones join the queue in race order; ones
@@ -213,7 +231,7 @@ export const offerBanners = (queue, items, tau, hud = HUD) => {
 /** The banner up at real time `realNow` (seconds), moving the queue on; null when none. */
 export const currentBanner = (queue, realNow, tau = Infinity, hud = HUD) => {
   if (queue.shown && realNow < queue.until) return queue.shown;
-  queue.shown = null;
+  dismissBanner(queue);
   while (queue.waiting.length) {
     const next = queue.waiting.shift();
     if (Number.isFinite(tau) && tau - next.at > staleOf(next.kind, hud)) continue;
@@ -226,14 +244,18 @@ export const currentBanner = (queue, realNow, tau = Infinity, hud = HUD) => {
 
 // ------------------------------------------------------------------ words
 
-/** What a banner says: { title, line } with the drivers' names (`names` id → name). */
+/** The plain line includes the names. The replay card puts them by the helmets and keeps the detail separately. */
 export const bannerText = (banner, names = {}) => {
   const a = names[banner.carId] || "";
   const b = names[banner.otherId] || "";
   const d = banner.detail || {};
+  const withDetail = (title, detail) => ({ title, detail, line: [a, detail].filter(Boolean).join(" · ") });
   switch (banner.kind) {
-    case "pass":
-      return { title: t("Adelantamiento", "Overtake"), line: t(`${a} adelanta a ${b}${d.drs ? " con DRS" : ""}`, `${a} passes ${b}${d.drs ? " with DRS" : ""}`) };
+    case "pass": {
+      const divider = t(" adelanta a ", " passes ");
+      return { title: t("Adelantamiento", "Overtake"), divider, detail: d.drs ? "DRS" : "",
+        line: `${a}${divider}${b}${d.drs ? t(" con DRS", " with DRS") : ""}` };
+    }
     case "mistake":
       return d.mistake === "spin"
         ? { title: t("Trompo", "Spin"), line: a }
@@ -247,7 +269,7 @@ export const bannerText = (banner, names = {}) => {
     case "penalty":
       return { title: t("Sanción", "Penalty"), line: a };
     case "fastest":
-      return { title: t("Vuelta rápida", "Fastest lap"), line: Number.isFinite(d.time) ? `${a} · ${lapTime(d.time)}` : a };
+      return withDetail(t("Vuelta rápida", "Fastest lap"), Number.isFinite(d.time) ? lapTime(d.time) : null);
     case "drs": {
       // HUD-C3: the engine's reason when it gives one (engine/rules.js DRS_REASONS).
       const why = d.open ? "" : drsReasonText(d.reason);
@@ -258,21 +280,21 @@ export const bannerText = (banner, names = {}) => {
     // HUD-R (INCIDENTS.md §3.2): damage, failure, retirement and crash, each with what happened in words.
     case "damage": {
       const part = d.part ? INCIDENT.part[d.part]?.() : null;
-      return { title: INCIDENT.banner.damage(), line: part ? `${a} · ${part}` : a };
+      return withDetail(INCIDENT.banner.damage(), part);
     }
     case "failure": {
       const what = componentWords(d.component);
       const smoke = Number.isFinite(d.smoke) && INCIDENT.smoke[d.smoke] ? INCIDENT.smoke[d.smoke]() : d.phase ? INCIDENT.failurePhase[d.phase]?.() : null;
-      return { title: INCIDENT.banner.failure(), line: [a, what, smoke].filter(Boolean).join(" · ") };
+      return withDetail(INCIDENT.banner.failure(), [what, smoke].filter(Boolean).join(" · "));
     }
     case "dnf": {
       const why = d.reason === "mechanical" && (d.failure || d.component) ? componentWords(d.failure) ?? componentWords(d.component) : d.reason ? INCIDENT.dnfReason[d.reason]?.() : null;
-      return { title: INCIDENT.banner.dnf(), line: why ? `${a} · ${why}` : a };
+      return withDetail(INCIDENT.banner.dnf(), why);
     }
     case "crash": {
       const where = d.impact ? INCIDENT.impact[d.impact]?.() : null;
       if (b) return { title: INCIDENT.banner.crash(), line: `${a} · ${b}` };
-      return { title: INCIDENT.banner.crash(), line: where ? `${a} · ${where}` : a };
+      return withDetail(INCIDENT.banner.crash(), where);
     }
     case "lapsToGo":
       return { title: t(`Quedan ${banner.left} vueltas`, `${banner.left} laps to go`), line: "" };

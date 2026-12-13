@@ -26,8 +26,8 @@ import { garagePoseOf, rollOutPoseAt } from "../three/pitGarages";
 import { onRacingLine } from "../three/racingLine";
 import { pitLinesFor } from "../engine/sim/pitLane";
 import { SESSION_BALANCE } from "../engine/sessionSim/formats";
-import { bodyOf, pedalsOf, powertrainFor, rpmOf } from "../engine/sim/powertrain";
-import { pathCurvatureAt, steerSnapshotAt, steeringSetup } from "../engine/sim/steering";
+import { bodyOf, coastDecel, pedalsOf, powertrainFor, rpmOf, shiftGear } from "../engine/sim/powertrain";
+import { steeredCurvatureAt, steerSnapshotAt, steeringSetup } from "../engine/sim/steering";
 import LIVE_VIEW from "../data/balance/live-view.json";
 import PIT_BALANCE from "../data/balance/race-pit.json";
 
@@ -93,10 +93,50 @@ const driveSetupOf = (circuit, year) => {
     (circuit.speed || []).forEach((v) => {
       top = Math.max(top, v);
     });
-    const pt = powertrainFor({ year, layoutRef: circuit.ref || null, circuitTop: top > 0 ? top : null });
+    const pt = powertrainFor({ year, layoutRef: circuit.ref || null, circuitTop: circuit.qualifyingTop ?? (top > 0 ? top : null) });
     memo.set(year, { pt, steer: steeringSetup(year, circuit.ref || null, pt.wheelbase) });
   }
   return memo.get(year);
+};
+
+// RF-SIM-02/15. Reconstruct shifts on fixed session ticks. A gear lasts through the apex
+// until a real shift, even when acceleration changes sign. Cache per lap, never per camera.
+const gearsByLap = new WeakMap();
+const gearOnPower = (pt, v) => shiftGear(pt, 1, v, 0);
+
+const flyingGearAt = (record, pt, at, tau, v) => {
+  const dt = VIEW.drive.speedSec;
+  const i = Math.floor((tau - record.start) / dt);
+  if (i < 1) return gearOnPower(pt, v);
+  let run = gearsByLap.get(record);
+  if (!run || run.pt !== pt) {
+    run = { pt, metres: at(record.start), gears: [null], speed: null };
+    gearsByLap.set(record, run);
+  }
+  const { minGears, lowGearShares } = SESSION_BALANCE.pace.downshift;
+  for (let k = run.gears.length; k <= i; k += 1) {
+    const metres = at(record.start + k * dt);
+    if (metres === null || run.metres === null) return gearOnPower(pt, v);
+    const speed = Math.max(0, (metres - run.metres) / dt);
+    const accel = run.speed === null ? 0 : (speed - run.speed) / dt;
+    const previous = run.gears[k - 1] ?? gearOnPower(pt, speed);
+    // Keep shifting into a corner under trail braking too. A driver merely coasting can hold the gear.
+    const braking = accel < 0 && -accel > coastDecel(pt, speed, rpmOf(pt, previous, speed));
+    const target = braking && previous > 1 && speed / pt.speedPerRpm[previous - 2] <= pt.downRpm
+      ? previous - 1
+      : shiftGear(pt, previous, speed, accel);
+    let gear = previous + Math.sign(target - previous);
+    // Keep a taller traction gear in slow corners when the engine can pull it. A hairpin
+    // still gets a downshift below the usable rev range, including first gear if necessary.
+    if (gear < previous && pt.gears >= minGears && gear <= lowGearShares.length) {
+      const lowerRpm = speed / pt.speedPerRpm[gear - 1];
+      if (lowerRpm > pt.downRpm * lowGearShares[gear - 1] && speed / pt.speedPerRpm[previous - 1] >= pt.floorRpm) gear = previous;
+    }
+    run.gears.push(gear);
+    run.metres = metres;
+    run.speed = speed;
+  }
+  return run.gears[i];
 };
 
 /** Metres along the session of a track place (laps × length + lap distance), or null. */
@@ -108,7 +148,7 @@ const metresOfPlace = (place, length) => (place && place.where === "track" ? (pl
  * in the race (the view had to guess them from the drawn positions: wheels and body twitching with every frame's error,
  * the engine sound on a guessed gear). From the engine's own timeline (sessionPlaceAt) around `tau`: the speed and the
  * longitudinal acceleration by central differences (live-view.json session.drive), the lateral one from the curvature
- * of the car's own path (steering.js pathCurvatureAt), then the step race's powertrain (gear by the era's shift and
+ * the driver follows at this speed (steering.js steeredCurvatureAt), then the step race's powertrain (gear by the era's shift and
  * downshift rpm, rpmOf, pedalsOf, bodyOf) and steerSnapshotAt. Pure: no state between frames (RNF-05).
  */
 export const sessionDriveAt = (state, car, tau, circuit, place) => {
@@ -123,15 +163,15 @@ export const sessionDriveAt = (state, car, tau, circuit, place) => {
   const mC = at(tau - D.accelSec);
   const mE = at(tau + D.accelSec);
   const lonA = mC !== null && mE !== null ? (mE - 2 * m0 + mC) / (D.accelSec * D.accelSec) : 0;
-  const { pt, steer } = driveSetupOf(circuit, state.year);
+  const { pt, steer } = driveSetupOf(state.qualifyingTrace || circuit, state.year);
   const d = m0 / L - Math.floor(m0 / L);
   const lat = Number.isFinite(place.lat) ? place.lat : 0;
-  const kappa = pathCurvatureAt(circuit, d, lat);
-  const per = pt.speedPerRpm;
-  // The gear the step race would be in: up at the era's shift rpm on the power, down at its downshift rpm braking.
-  const limit = lonA >= 0 ? pt.shiftRpm : pt.downRpm;
-  let gear = 1;
-  while (gear < pt.gears && v / per[gear - 1] > limit) gear += 1;
+  // Use the same speed-dependent window as the wheel so mesh noise cannot kick the body at high speed.
+  const kappa = steeredCurvatureAt(steer, circuit, d, lat, v);
+  const record = state.cars.find((entry) => entry.id === car.id)?.history[place.laps];
+  const gear = record?.kind === "push" || record?.kind === "timed"
+    ? flyingGearAt(record, pt, at, tau, v)
+    : shiftGear(pt, 1, v, 0, lonA >= 0 ? pt.shiftRpm : pt.downRpm);
   const rpm = rpmOf(pt, gear, v);
   const pedals = pedalsOf(pt, v, lonA, rpm, 1);
   const lonG = lonA / G;
@@ -155,7 +195,7 @@ export const sessionPoseOfPlace = (place, car, circuit) => {
   if (place.where === "garage" || place.where === "rollout") {
     const garage = garagePose(circuit, car);
     const boxM = pitBoxMetresOf(circuit, car) ?? 0;
-    const rollOut = SESSION_BALANCE.garage.exit.rollOutSec;
+    const rollOut = place.rollOutSec ?? SESSION_BALANCE.garage.exit.fallbackRollOutSec;
     // Rolled out to its box on the lane, or (just back from an in-lap) pushed in from it.
     const u = place.where === "rollout" ? ease(place.u) : place.since !== null && place.since < rollOut ? 1 - ease(place.since / rollOut) : 0;
     if (u <= 0) return { ...garage, progress: laps + laneProgressOf(circuit, boxM), laps, inPit: true, stopped: true, garage: true, v: 0 };

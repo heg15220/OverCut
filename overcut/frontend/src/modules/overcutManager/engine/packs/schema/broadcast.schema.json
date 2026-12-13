@@ -498,6 +498,19 @@
             "occluderSearchM": {"type": "number", "minimum": 0, "maximum": 50},
             "occluderClearanceM": {"type": "number", "minimum": 0, "maximum": 5},
             "maxShiftM": {"type": "number", "minimum": 0, "maximum": 30},
+            "assetMounts": {
+              "type": "object",
+              "propertyNames": {"minLength": 1},
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "properties": {
+                  "aheadM": {"type": "number", "minimum": 0},
+                  "dropM": {"type": "number", "minimum": 0}
+                }
+              }
+            },
             "minHeightM": {"type": "number", "exclusiveMinimum": 0, "maximum": 20},
             "dropStepM": {"type": "number", "exclusiveMinimum": 0, "maximum": 2},
             "lightClearM": {"type": "number", "minimum": 0, "maximum": 2},

@@ -17,8 +17,7 @@ import { prefersReducedMotion } from "../Transition";
 import { t } from "../texts";
 import { replayFrameAt } from "./replayBuffer";
 import { IconCamera, IconFastForward, IconPause, IconPlay } from "../icons";
-import HelmetProfile from "./HelmetProfile";
-import "./replay.css";
+import ReplayDrivers from "./ReplayDrivers";
 
 /** The words for what a replay shows (ES / EN, RNF-08). */
 export const replayLabel = (trigger) => {
@@ -72,7 +71,6 @@ export default function ReplayOverlay({ plan, elapsed = 0, names = {}, drivers =
   const frame = replayFrameAt(plan, elapsed);
   if (frame.phase === "done") return null;
   const sting = frame.phase === "stingIn" || frame.phase === "stingOut";
-  const ids = [...new Set([plan.subjectId, plan.otherId].filter((id) => id != null && names[id]))];
   const played = frame.tau - plan.from;
   const shot = plan.angles.indexOf(frame.angle) + 1;
   return (
@@ -89,17 +87,7 @@ export default function ReplayOverlay({ plan, elapsed = 0, names = {}, drivers =
           <strong>{replayLabel(plan.trigger)}</strong>
           {plan.lap > 0 && <span>{t("Vuelta", "Lap")} {plan.lap}</span>}
         </div>
-        <div className="mn-replay__drivers">
-          {ids.map((id, i) => (
-            <React.Fragment key={id}>
-              {i > 0 && <span className="mn-replay__divider"> · </span>}
-              <div className="mn-replay__driver" style={{ "--team": drivers[id]?.color || "var(--mn-brand-gold)" }}>
-                <HelmetProfile id={id} driver={drivers[id]} year={year} round={round} grandPrixId={grandPrixId} />
-                <span>{names[id]}</span>
-              </div>
-            </React.Fragment>
-          ))}
-        </div>
+        <ReplayDrivers ids={[plan.subjectId, plan.otherId]} names={names} drivers={drivers} year={year} round={round} grandPrixId={grandPrixId} />
       </div>
       <div className="mn-replay__controls">
         {!sting && (

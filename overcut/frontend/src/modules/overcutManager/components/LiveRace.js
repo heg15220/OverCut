@@ -106,7 +106,7 @@ import { useManager } from "./context";
 import { Segmented, Tyre } from "./atoms";
 import { EventBanner, Feed, HudMiniMap, PitTimer, PlaybackBar, SectorBars, SpeedCallout, StatusStrip, TimingTower } from "./Broadcast";
 import { mirrorTyreC } from "./tyreTempHud";
-import { createBannerQueue, currentBanner, drsBanners, drsCalls, eventBanners, lapCallouts, offerBanners } from "./hudBanners";
+import { createBannerQueue, currentBanner, dismissBanner, drsBanners, drsCalls, eventBanners, lapCallouts, offerBanners, offerReplay } from "./hudBanners";
 import { createPitClock, setPitEstimate, stepPitClock } from "./pitTimer";
 import PitDialog, { pitEstimateOf } from "./PitDialog";
 import { engineSupports, mirrorDamage } from "./tacticsHud";
@@ -591,6 +591,8 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   }), [source]);
   const replayBuffer = archive.ring;
   const replayQueue = useRef(createReplayQueue());
+  const bannerQueue = useRef(null);
+  if (!bannerQueue.current) bannerQueue.current = createBannerQueue();
   const replayClock = useRef(0);
   const [replay, setReplay] = useState(null);
   const replayRef = useRef(null);
@@ -898,6 +900,11 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       if (replayFrameAt(replayRef.current.plan, replayClock.current).phase === "done") endReplay();
       return;
     }
+    // Let the viewer decide before the TV director cuts away to an automatic replay.
+    const queue = bannerQueue.current;
+    if (queue.offer && now() / 1000 < queue.until) return;
+    // The effect may just have recorded the event after its banner rendered. Give it the next paint.
+    if (!leaderFinished && !queue.offer && HUD.banners.replay.enabled && hasAction(archive.find(queue.shown?.replayEvent))) return;
     const pitOnAir = Boolean(director.current?.sequence?.active);
     const replayGap = now() / 1000 - replayEndedAt.current < PACING.replayGapSec;
     // INC-6 (INCIDENTS.md §5 «Realización»): the incident sequence asks for its own replay once its live shot is over
@@ -1215,8 +1222,6 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     .slice(0, 24);
 
   // ---- HUD-3 event banners: one at a time, at the race time the engine gives (hudBanners.js)
-  const bannerQueue = useRef(null);
-  if (!bannerQueue.current) bannerQueue.current = createBannerQueue();
   const leaderEnds = (leader?.car.history || []).filter((entry) => !entry.retired).map((entry) => entry.end);
   const drsPlan = useMemo(
     () => drsCalls(rulesOf(current.era, current.year), { laps: current.laps, wetness: current.weather.wetness, zones: current.track?.drs ?? 0, restartLap: current.restartLap || 0 }),
@@ -1227,6 +1232,7 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
   const controlRules = rulesOf(current.era, current.year);
   const engineDrs = engineHasDrsControl(current.events);
   const raceControlNow = raceControlLabel(raceControlState(visibleEvents, tau.current, { rules: controlRules }));
+  const realNow = now() / 1000;
   let banner = null;
   if (hudLive) {
     offerBanners(
@@ -1240,7 +1246,9 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
       ],
       tau.current,
     );
-    banner = leaderFinished ? null : currentBanner(bannerQueue.current, now() / 1000, tau.current);
+    if (!replay && (!leaderFinished || (bannerQueue.current.offer && realNow < bannerQueue.current.until))) {
+      banner = currentBanner(bannerQueue.current, realNow, tau.current);
+    }
   }
 
   // ---- HUD-3 pit widget: your cars' stops from the engine's pit phase (pitTimer.js)
@@ -1256,7 +1264,6 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
     .filter(Boolean);
   // HUD-PIT HP-2 (§3.2 «Pit dentro de la tarjeta»): the stop's clock goes into the card of each of your cars that is
   // running; the widget over the picture stays only for a car without a running card.
-  const realNow = now() / 1000;
   const cardClockOf = Object.fromEntries(
     pitEntries.map((entry) => [entry.id, pitCardOf({ clock: entry.clock, pose: rowOf[entry.id]?.pose, realNow, exitReal: pitClocks.current.get(entry.id)?.exitReal ?? null })]),
   );
@@ -1290,12 +1297,18 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
             : { kind: "green", label: t("Bandera verde", "Green flag") };
 
   // A banner may be several laps later than the action (a steward decision).
-  const clip = banner && in3D && !replay && HUD.banners.replay.enabled ? archive.find(banner.replayEvent) : null;
-  const onBannerReplay = hasAction(clip)
+  const recording = banner && in3D && HUD.banners.replay.enabled ? archive.find(banner.replayEvent) : null;
+  const clip = banner && in3D ? offerReplay(bannerQueue.current, hasAction(recording) ? recording : null, realNow) : null;
+  const replayDrivers = { names, drivers: byId, year: current.year, round: current.race?.round, grandPrixId: current.race?.grandPrixId };
+  const onBannerReplay = clip
     ? (shown) => {
         const trigger = BANNER_REPLAY[shown.kind] || shown.kind;
         const config = trigger === "incident" || trigger === "contact" ? INCIDENT_REPLAY : REPLAY;
-        startReplay(planReplay({ trigger, event: clip, at: clip.at }, clip, { year: current.year, seed: current.seed ?? 0, config }), clip);
+        const plan = planReplay({ trigger, event: clip, at: clip.at }, clip, { year: current.year, seed: current.seed ?? 0, config });
+        if (!plan) return;
+        dismissBanner(bannerQueue.current);
+        replayQueue.current = { ...replayQueue.current, lastAt: Math.max(replayQueue.current.lastAt, clip.at) };
+        startReplay(plan, clip);
       }
     : null;
   const chequeredUp = leaderFinished && winnerFlagAt !== null && tau.current < winnerFlagAt + HUD.finish.chequeredBannerSec;
@@ -1471,13 +1484,12 @@ function RaceView({ source, onFinished, title = t("Carrera", "Race") }) {
             </div>
           )}
           {!zoned && flagBanner && <FlagBanner banner={flagBanner} />}
-          {!replay && <EventBanner banner={banner} names={names} onReplay={onBannerReplay} />}
+          {!replay && <EventBanner banner={banner} {...replayDrivers} clip={clip} onReplay={onBannerReplay} />}
         </div>
         {hudLive && !replay && <PitTimer entries={widgetEntries} />}
         <SpeedCallout callout={auto.callout} reasonText={reasonText} />
         {replay && (
-          <ReplayOverlay key={replay.key} plan={replay.plan} elapsed={replayClock.current} names={names} drivers={byId}
-            year={current.year} round={current.race?.round} grandPrixId={current.race?.grandPrixId}
+          <ReplayOverlay key={replay.key} plan={replay.plan} elapsed={replayClock.current} {...replayDrivers}
             paused={replay.paused} rate={replay.rate} onSkip={endReplay}
             onPause={() => setReplay((prev) => prev && { ...prev, paused: !prev.paused })}
             onRate={() => setReplay((prev) => prev && { ...prev, rate: prev.rate === 1 ? 0.5 : 1 })}

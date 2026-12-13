@@ -262,7 +262,17 @@
         "$byKind": { "type": "string" },
         "$incidentKinds": { "type": "string" },
         "activeAero": { "$ref": "#/definitions/pendingSwitch" },
-        "replay": { "$ref": "#/definitions/pendingSwitch" }
+        "replay": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$comment", "status", "enabled", "offerSec"],
+          "properties": {
+            "$comment": { "type": "string" },
+            "status": { "$ref": "#/definitions/status" },
+            "enabled": { "type": "boolean" },
+            "offerSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 }
+          }
+        }
       }
     },
     "driverPanel": {

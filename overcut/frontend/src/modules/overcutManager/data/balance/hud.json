@@ -143,8 +143,9 @@
       "enabled": false
     },
     "replay": {
-      "$comment": "HUD-4 (replays, el enganche): botón «Ver repetición» en el banner cuando el buffer de CAM-3 (components/replay/replayBuffer.js, broadcast.json replay) cubre el instante del evento; solo con la vista 3D, que es la que graba el buffer. Mientras dura, la sesión se para (live-view.json pauseOn replay) si broadcast.json replay.pauseSim.",
+      "$comment": "HUD-4. Tiempo real desde que se puede pulsar «Ver repetición» en 3D, independiente de la velocidad de carrera y la duración del vídeo. El mapa y los avisos sin grabación conservan su duración por tipo.",
       "status": "behaviour",
+      "offerSec": 15,
       "enabled": true
     }
   },

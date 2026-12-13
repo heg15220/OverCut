@@ -32,6 +32,9 @@ import { SIM_BALANCE, airEffect, fromQuickRace, snapshot, stepOnce } from "./ind
 import { dirtyAt, sensAt } from "./trackTables";
 import physicsData from "../../data/balance/race-physics.json";
 import { packContext, weekend } from "./simTestKit";
+import { createCareer, runPractice, sessionOptions } from "../career";
+import { createSession, advanceTo } from "../sessionSim";
+import { sessionCarAt } from "../../components/sessionClock";
 import { circuitFor } from "../venue";
 import { budgetBandOf, budgetWeights, carFor, quarterPower, radiusAt, radiusExponentOf, splineLap } from "./physics";
 import splineData from "../../data/splines.json";
@@ -214,19 +217,18 @@ const realSessions = [...telemetry.sessions, ...((telemetry.corners && telemetry
 // bench lap is a racing lap of car 0 among the field, so the traffic it meets moves with any change of the race; four
 // corners land just past ±10 % (Monza T6 157 against 174 km/h, 10,06 %; Bahrain T9 147 against 132, 11,5 %, and T13 117
 // against 131, 11,0 %; Hungaroring T9 147 against 163, 10,06 %), two too fast and two too slow - no bias of the physics.
+// 13/12/2026: with the current field and the eight-speed ratios fitted to the current
+// minimum-drag layout, Monza T6, Bahrain T1/T9 and Hungaroring T9 pass the full checks.
 const KNOWN_OFF = {
   "monza:1": [84, 68, 2, 2],
   "monza:2": [79, 68, 2, 2],
-  "monza:6": [157, 174, 5, 4],
   "monza:7": [138, 164, 4, 4],
   "monza:8": [144, 179, 4, 4],
   "monza:10": [205, 240, 5, 6],
   "monza:11": [130, 198, 4, 5],
-  "bahrain:1": [58, 63, 1, 3],
   "bahrain:2": [123, 166, 3, 4],
   "bahrain:4": [100, 117, 3, 4],
   "bahrain:6": [151, 176, 4, 5],
-  "bahrain:9": [147, 132, 4, 3],
   "bahrain:11": [119, 149, 3, 4],
   "bahrain:13": [117, 131, 4, 4],
   "bahrain:14": [95, 117, 3, 4],
@@ -236,7 +238,6 @@ const KNOWN_OFF = {
   "hungaroring:6": [127, 102, 3, 3],
   "hungaroring:7": [158, 121, 3, 3],
   "hungaroring:8": [121, 150, 3, 4],
-  "hungaroring:9": [147, 163, 4, 4],
   "hungaroring:10": [240, 211, 6, 5],
   "hungaroring:11": [176, 206, 6, 6],
   "hungaroring:14": [106, 130, 3, 4],
@@ -422,6 +423,33 @@ const withinTolerance = (row) =>
   Math.abs(row.sim.kmh / row.real.kmh - 1) <= BENCH.minTolerance && Math.abs(row.sim.gear - row.real.gear) <= BENCH.gearTolerance;
 
 const benchCircuits = realSessions.filter((session) => session.year === BENCH.year).map((session) => session.circuit);
+
+// RF-WKD-02, RF-SIM-01/02. Compare like sessions, using the same distance alignment as
+// the race bench. The AI drives its actual plan. Measure every turn, including those
+// that miss the race tolerance. The previous qualifying model passed 9 of 40.
+it("flying laps against OpenF1 poles: every gear within one, mean absolute speed error at most 12%", () => {
+  const rows = benchCircuits.flatMap((circuit) => {
+    const career = createCareer(context, { year: BENCH.year, teamId: "ferrari", seed: "test" });
+    career.round = career.world.races.findIndex((r) => r.circuit === circuit);
+    runPractice(career, {});
+    const state = createSession({ ...sessionOptions(career, "qualifying"), wetness: 0 });
+    const rival = state.cars.find((car) => !car.isUser && car.aiPlans.length);
+    state.cars.forEach((car) => { if (car !== rival) car.aiPlans = []; });
+    advanceTo(state, 580);
+    const lap = rival.history.find((r) => r.kind === "push" && r.flying);
+    const trace = [];
+    for (let frame = 0; frame < lap.flying * 60; frame += 1) {
+      const { progress, v, gear } = sessionCarAt(state, rival, lap.start + frame / 60, state.circuit);
+      trace.push({ share: progress % 1, v, gear });
+    }
+    return matchCorners(trace, state.circuit, defaultSource(circuit).pole, []).corners;
+  });
+  const errors = rows.map(({ sim, pole }) => Math.abs(sim.kmh / pole.kmh - 1));
+  expect(rows.length).toBeGreaterThanOrEqual(40);
+  expect(Math.max(...rows.map(({ sim, pole }) => Math.abs(sim.gear - pole.gear)))).toBeLessThanOrEqual(BENCH.gearTolerance);
+  expect(errors.reduce((sum, e) => sum + e, 0) / rows.length).toBeLessThanOrEqual(0.12);
+  expect(errors.filter((e) => e <= BENCH.minTolerance).length).toBeGreaterThanOrEqual(rows.length / 2);
+});
 const benchCases = benchCircuits.flatMap((circuit) =>
   circuitFor({ circuit }, BENCH.year).corners.map((corner) => [circuit, corner.number, corner.kind]),
 );
@@ -658,7 +686,6 @@ const CHINA_KNOWN_OFF = {
   "trace:2013:12": [174, 222],
   "trace:2013:14": [125, 176],
   "race:2024:1": [131, 137, 7, 3],
-  "race:2024:2": [87, 85, 5, 3],
   "race:2024:4": [89, 78, 4, 3],
   "race:2024:14": [122, 156, 3, 4],
   "race:2013:14": [120, 158],
@@ -668,7 +695,7 @@ const CHINA_KNOWN_OFF = {
   // their tolerance and leave the list (14 entries, as on 31a5038d). 2024 T12 is out (168 against 193, its trace
   // 179 against 224 is trace:2024:12): not listed, its test stays red until the cause is fixed.
   // 05/12/2026 (OVERTAKE-AI OVT-1/OVT-2): 2013 T12 is inside its tolerance and leaves the list.
-  "race:2024:13": [57, 59, 1, 3],
+  // 13/12/2026: T2 and T13 now pass both the race speed and the gear checks.
 };
 
 const offOf = (rows, tolerance) => rows.filter((row) => Math.abs(row.sim / row.real - 1) > tolerance);

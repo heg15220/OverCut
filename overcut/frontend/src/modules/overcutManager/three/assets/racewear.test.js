@@ -6,7 +6,7 @@ import cars from "../../data/manager-assets.json";
 import shells from "../../data/helmet-shells.json";
 import figure from "../../data/balance/driver-figure.json";
 import { racewearLevels } from "./racewear";
-import { dressDriver, seatFor } from "./helmets";
+import { dressDriver, seatFor, setOwnHeadHidden } from "./helmets";
 import { solveTwoBone } from "../steeringRig";
 import { steeringOf, glbPointToCar } from "./steering";
 
@@ -61,6 +61,59 @@ test("a missing download falls back to the original rig for that era", async () 
   await flush();
   expect(show).toHaveBeenCalledWith(body.lods[0].file, null);
   expect(load).toHaveBeenCalledTimes(1);
+});
+
+// RF-3D-04/05, RNF-02, SRS §7.2. The visor can be selected before the first body arrives.
+test.each([false, true])("visor isolates the face across cars, downloads and LOD changes (fallback %s)", async fallback => {
+  const scene = new THREE.Group();
+  const material = name => new THREE.MeshStandardMaterial({ name });
+  const face = new THREE.Mesh(new THREE.BoxGeometry(), [material("skin.001"), material("eyes"), material("race_gloves")]);
+  face.name = "face-and-gloves";
+  const hood = new THREE.Mesh(new THREE.BoxGeometry(), material("balaclava"));
+  hood.name = "hood";
+  scene.add(face, hood);
+  const load = async url => {
+    if (fallback && url.includes("racewear-")) throw new Error("offline");
+    return { scene };
+  };
+  const makeCar = () => {
+    const car = new THREE.Group();
+    car.userData = { asset: carFor(2013, "ferrari"), shown: true };
+    dressDriver(car, { year: 2013, team: { color: "#cc1111" } }, { load, isPublic: false });
+    return car;
+  };
+  const ctx = jest.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+  try {
+    const car = makeCar();
+    const rival = makeCar();
+    const driver = car.userData.driver;
+    const check = (target, visible) => {
+      const body = target.getObjectByName("driver-body");
+      const [skin, eyes, gloves] = body.getObjectByName(face.name).material;
+      expect([skin.visible, eyes.visible, body.getObjectByName(hood.name).material.visible]).toEqual([visible, visible, visible]);
+      expect(gloves.visible).toBe(true);
+      expect(target.getObjectByName("driver-head").visible).toBe(visible);
+      return body;
+    };
+    setOwnHeadHidden(car, true);
+    await flush();
+    const far = check(car, false);
+    driver.setBodyDistance(0);
+    await flush();
+    expect(check(car, false)).not.toBe(far);
+    check(rival, true);
+    expect(face.material[0].visible).toBe(true);
+    setOwnHeadHidden(car, false);
+    setOwnHeadHidden(rival, true);
+    check(car, true);
+    check(rival, false);
+    driver.setBodyDistance(100);
+    expect(check(car, true)).toBe(far);
+    setOwnHeadHidden(rival, false);
+    check(rival, true);
+  } finally {
+    ctx.mockRestore();
+  }
 });
 
 test.each([-1, 1])("the elbow bends inside the sidewall with the wrist still on the grip (%i)", side => {

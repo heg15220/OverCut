@@ -23,6 +23,8 @@
  */
 
 import balance from "../../data/balance/sessions.json";
+import { carFor, topSpeedOf } from "../sim/physics";
+import { distanceAtTimeShare } from "../trackGeometry";
 
 const SHAPE = balance.laps.shape;
 const cache = new WeakMap();
@@ -101,6 +103,80 @@ export const traceLapOf = (circuit) => {
     lapCache.set(circuit, lapSeconds(circuit.dist, (i) => v[i % v.length]));
   }
   return lapCache.get(circuit);
+};
+
+// RF-SIM-01/02: a synthetic trace can be much slower than the qualifying reference. Uniformly
+// squeezing it into the pole time put Las Vegas over 430 km/h. Only when that scaling would
+// exceed the fastest power/drag combination for the layout, ease into its terminal speed.
+// Solve for the pace below that ceiling, keeping the lap budget and every distance unchanged.
+const qualifyingTraces = new WeakMap();
+export const qualifyingTraceOf = (circuit, year, pole) => {
+  const lap = traceLapOf(circuit);
+  if (!(pole > 0) || !(lap > 0) || !circuit.timeShare || !circuit.distShare || !(circuit.length > 0)) return circuit;
+  const known = qualifyingTraces.get(circuit);
+  if (known && known.year === year && known.pole === pole) return known.trace;
+  const { dist, speed } = circuit;
+  const car = carFor({ year, layoutRef: circuit.ref, stats: { power: 1, drag: 1 } });
+  const limit = topSpeedOf(car) * pole / lap;
+  if (circuit.length >= limit * lap || speed.some((v) => !(v > 0))) return circuit;
+  const n = speed.length;
+  // A single tight sample forces a brake-and-relaunch on an otherwise flowing bend. Carry
+  // the mean speed over the approach and exit, bounded locally. A sustained hairpin keeps
+  // its low speed. The window wraps at the line and uses time, not the mesh sample count.
+  const { windowSec, maxGain } = balance.pace.cornerCarry;
+  const span = windowSec / lap;
+  const distance = (t) => (Math.floor(t) + distanceAtTimeShare(circuit, t)) * circuit.length;
+  // When both apexes of a slow chicane share that window, the change of direction is
+  // grip-limited. Preserve both minima and the short acceleration between them. Fade
+  // back to the flowing-corner profile over one window on entry and exit.
+  const chicanes = [];
+  (circuit.corners || []).forEach((a, i, corners) => {
+    const b = corners[(i + 1) % corners.length];
+    if (a.kind !== "slow" || b.kind !== "slow" || a.sign === b.sign) return;
+    const start = circuit.timeShare[a.apexIndex];
+    const duration = (circuit.timeShare[b.apexIndex] - start + 1) % 1;
+    if (duration > 0 && duration < 2 * span) chicanes.push({ start, duration });
+  });
+  const carry = Float64Array.from(speed, (v, i) => {
+    const t = circuit.timeShare[i];
+    const mean = (distance(t + span) - distance(t - span)) / (2 * windowSec);
+    const flowing = Math.max(v, Math.min(v * (1 + maxGain), mean));
+    let blend = 1;
+    for (const { start, duration } of chicanes) {
+      const since = (t - start + 1) % 1;
+      blend = Math.min(blend, Math.max(0, since - duration) / span, (1 - since) / span);
+    }
+    const lateralLimit = v * Math.min(1, pole / lap);
+    return flowing + (lateralLimit - flowing) * (1 - blend);
+  });
+  const knee = balance.pace.qualifyingKnee;
+  const limited = carry.some((v) => v > limit);
+  const power = Float64Array.from(carry, (v) => limited ? (v / limit) ** knee : 0);
+  const u = new Float64Array(n);
+  const seconds = (scale) => {
+    const scalePower = scale ** knee;
+    for (let i = 0; i < n; i += 1) u[i] = carry[i] * scale / (1 + power[i] * scalePower) ** (1 / knee);
+    return lapSeconds(dist, (i) => u[i % n]);
+  };
+  let lo = 0;
+  let hi = 2;
+  while (seconds(hi) > lap && hi < 64) hi *= 2;
+  if (seconds(hi) > lap) return circuit;
+  for (let k = 0; k < 32; k += 1) {
+    const mid = (lo + hi) / 2;
+    if (seconds(mid) > lap) lo = mid;
+    else hi = mid;
+  }
+  const total = seconds(hi);
+  const timeShare = [0];
+  for (let i = 1; i < dist.length; i += 1) {
+    timeShare.push(timeShare[i - 1] + 2 * (dist[i] - dist[i - 1]) / ((u[i - 1] + u[i % n]) * total));
+  }
+  timeShare[timeShare.length - 1] = 1;
+  const tyreSpeed = circuit.tyreSpeed?.map((v, i) => v * u[i] / speed[i]);
+  const trace = { ...circuit, speed: Array.from(u), timeShare, tyreSpeed, qualifyingTop: u.reduce((best, v) => Math.max(best, v), 0) * lap / pole };
+  qualifyingTraces.set(circuit, { year, pole, trace });
+  return trace;
 };
 
 /**
@@ -195,7 +271,7 @@ const apexIndicesOf = (v) => {
 
 /** The pace styles' driving (sessions.json pace.styles[*].drive, explained in pace.$styleDrive): brake, apex, throttle factors; null = the trace. */
 const driveOf = (style) => {
-  const drive = balance.pace.styles?.[style]?.drive;
+  const drive = style === "qualifyingPush" ? balance.pace.qualifyingDrive : balance.pace.styles?.[style]?.drive;
   if (!drive) return null;
   const { brake = 1, apex = 1, throttle = 1 } = drive;
   return brake === 1 && apex === 1 && throttle === 1 ? null : { brake, apex, throttle };
@@ -263,7 +339,8 @@ const drivenSpeedsOf = (circuit, drive, dip = null) => {
     }
   }
   const u = new Float64Array(m);
-  for (let i = 0; i < m; i += 1) u[i] = ceiling[i] + extra[i];
+  const top = v.reduce((best, speed) => Math.max(best, speed), 0);
+  for (let i = 0; i < m; i += 1) u[i] = Math.min(top, ceiling[i] + extra[i]);
   apexes.forEach((i) => {
     u[i] = Math.min(u[i], v[i] * apex);
   });
@@ -397,7 +474,7 @@ export const timedShapeOf = (circuit, style, { mistake = 0, at = null, time = nu
   // paceShare: the clean part of the lap against the whole - away from the mistake the car runs at time × paceShare
   // (what a prep lap must reach the line at, and the view runs on into).
   const paceShare = depth > 0 && clean > 0 ? clean / total : 1;
-  const shape = { timeShare: Array.from(T, (t) => t / total), distShare: circuit.distShare, style, mistakeAt: depth > 0 ? at : null, depth, paceShare };
+  const shape = { timeShare: Array.from(T, (t) => t / total), distShare: circuit.distShare, seconds: total, style, mistakeAt: depth > 0 ? at : null, depth, paceShare };
   memo.set(key, shape);
   return shape;
 };

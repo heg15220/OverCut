@@ -174,8 +174,40 @@ describe("HUD-3 · event banners (event-banners)", () => {
     expect(within(box).queryByRole("button")).toBeNull();
     const onReplay = jest.fn();
     rerender(<EventBanner banner={banner} names={{ a: "Alpha Driver" }} onReplay={onReplay} />);
+    expect(screen.getAllByTestId("replay-helmet")).toHaveLength(1);
+    expect(screen.getByRole("status")).toHaveTextContent("1:32.345");
     fireEvent.click(within(screen.getByRole("status")).getByRole("button"));
     expect(onReplay).toHaveBeenCalledWith(banner);
+  });
+
+  it("RF-3D-04/05, RNF-08/09, §7.2 · the invitation identifies both drivers and keeps the original action", () => {
+    const [banner] = eventBanners({ events: [{ type: "pass", carId: "a", otherId: "b", lap: 4, at: 89, drs: true }], isUser: () => true });
+    const names = { a: "Romain Grosjean", b: "Pastor Maldonado" };
+    const drivers = { a: { driverId: "romain-grosjean", color: "#cc1122" }, b: { driverId: "pastor-maldonado", color: "#123456" } };
+    const clip = { carId: "a", otherId: "b", lap: 4 };
+    const onReplay = jest.fn();
+    const props = { names, drivers, year: 2013, round: 2, clip, onReplay };
+    const { rerender } = render(<EventBanner banner={banner} {...props} />);
+    const box = screen.getByRole("status");
+    const profiles = within(box).getAllByTestId("replay-driver");
+    expect(within(box).getAllByTestId("replay-helmet")).toHaveLength(2);
+    expect(profiles[0]).toHaveTextContent(names.a);
+    expect(profiles[1]).toHaveTextContent(names.b);
+    expect(profiles[1].style.getPropertyValue("--team")).toBe(drivers.b.color);
+    expect(box).toHaveTextContent(/Romain Grosjean (passes|adelanta a) Pastor Maldonado/);
+    expect(box).toHaveTextContent("DRS");
+    fireEvent.click(within(box).getByRole("button", { name: /watch replay|ver repetición/i }));
+    expect(onReplay).toHaveBeenCalledWith(banner);
+
+    // A delayed verdict names one driver. Keep that driver first, then the other party from the clip.
+    rerender(<EventBanner banner={{ key: "verdict", kind: "penalty", carId: "b", replayEvent: { lap: 9 } }} {...props} />);
+    const verdict = screen.getByRole("status");
+    expect(verdict).toHaveTextContent(/(Lap|Vuelta) 4/);
+    expect(within(verdict).getAllByTestId("replay-helmet")).toHaveLength(2);
+    expect(within(verdict).getAllByTestId("replay-driver")[0]).toHaveTextContent(names.b);
+    rerender(<EventBanner banner={banner} names={names} />);
+    expect(screen.getByRole("status")).toHaveTextContent(bannerText(banner, names).line);
+    expect(screen.queryByRole("button")).toBeNull();
   });
 });
 

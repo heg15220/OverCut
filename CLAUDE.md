@@ -109,6 +109,10 @@ Reglas:
 
 - Atlas de circuitos (2026-12-13). El [estado de reconstrucción y los pasos de reanudación](docs/manager/ATLAS-REANUDAR.md) y la [guía de Blender](tools/assets/atlas/README.md) documentan 155 sedes y variantes geográficas, 154 disponibles para carrera personalizada. La geometría del Atlas se versiona por separado de las splines históricas. La etiqueta de código y la release privada de modelos comparten el nombre `atlas-20261213-grand-prix`. Retomar en «Dónde retomar» del registro del Atlas.
 
+- Para preparar la integración del Manager en `BackUp-OverCutServer`, consultar la [especificación de despliegue y capacidad del VPS](docs/manager/SPEC-VPS-MANAGER.md). Mantener el coste adicional en 0 €, verificar las condiciones de cada servicio y registrar los resultados de las pruebas en el acta de la especificación.
+
+- Manager · punto de reanudación del 13/12/2026 en `wp/overtake-ai`. El objetivo es que la IA aproveche el coche en vuelta lanzada y que los cambios, la posición y el cronómetro coincidan. Los [resultados y el trabajo pendiente](docs/manager/QUALI-DRIVERS.md#dónde-retomar) incluyen la comparación con 40 curvas de OpenF1. El aviso de repetición con cascos ofrece 15 s reales y se ha corregido la vista desde el casco. La entrega de modelos del Atlas sigue en `atlas-20261213-grand-prix`.
+
 ## Proyecto
 
 - Backend: Java 17, Spring Boot 3.1 (Maven multi-módulo: `f1Hub`, `overcut`, `overcutPredictions`). `mvn spring-boot:run` en `overcut` (puerto 8080).

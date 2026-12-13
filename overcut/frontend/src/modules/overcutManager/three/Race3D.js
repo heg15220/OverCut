@@ -1160,7 +1160,8 @@ function step(state, props, dt) {
   state.patches?.update(state.carObjects.values());
   if (!focus && ordered[0]) {
     const lead = state.carObjects.get(ordered[0].car.id);
-    if (lead) focus = { x: lead.object.position.x, y: lead.object.position.y, z: lead.object.position.z, heading: lead.yaw, speed: lead.speed || 0, share: ordered[0].pose.progress, spec: lead.object.userData.spec, item: ordered[0] };
+    // Keep the visor attached to the replacement car when the selected driver has left the picture.
+    if (lead) focus = { x: lead.object.position.x, y: lead.object.position.y, z: lead.object.position.z, heading: lead.yaw, speed: lead.speed || 0, share: ordered[0].pose.progress, spec: lead.object.userData.spec, item: ordered[0], entry: lead };
   }
 
   // Safety car (CAM-5): where the engine says it is (snapshot.sc, §1.7, SIM-5, as `sc` - or as
