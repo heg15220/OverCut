@@ -1,24 +1,29 @@
 // SRS §7.2 RF-3D-02/03 RNF-02/05/08/09. Offline compiler. No external
 // requests, no changes to the F1 season packs, GLB catalogue or race splines.
 import fs from "node:fs";
+import {createHash} from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { loop } from "./loops.mjs";
 import { cover } from "./cover.mjs";
 import { buildings } from "./buildings.mjs";
 import { projection } from "./elevation.mjs";
-import { prepare, makeLayout } from "./layout.mjs";
+import { prepare, makeLayout, registerRibbon } from "./layout.mjs";
 
 const dir = fileURLToPath(new URL("./", import.meta.url));
 const root = dir + "../.cache/atlas/";
-const out = dir + "../../../overcut/frontend/src/modules/overcutManager/data/";
+const out = dir + (process.env.ATLAS_STAGE ? "../.cache/atlas-stage/data/" : "../../../overcut/frontend/src/modules/overcutManager/data/");
+const selection = process.argv.slice(2).map(Number);
+if (selection.length && !process.env.ATLAS_STAGE) throw Error("Selective builds require ATLAS_STAGE=1");
 const read = (p) => JSON.parse(fs.readFileSync(p));
 const write = (p, v) => fs.writeFileSync(out + p, JSON.stringify(v) + "\n");
 const sites = read(dir + "sites.json"),
   names = read(dir + "names.json");
-const specials = ["special.json", "ovals.json"].flatMap((file) =>
+const starts = fs.existsSync(dir + "traces/starts.json") ? read(dir + "traces/starts.json") : {};
+const specials = ["traces/reviewed.json", "special.json", "ovals.json"].flatMap((file) =>
   fs.existsSync(dir + file) ? read(dir + file) : [],
 );
 const f1 = read(root + "f1.geojson").features;
+const crosschecks = read(dir + "traces/crosschecks.json");
 const tracks = {
   1: "paul-ricard",
   3: "le-mans",
@@ -67,16 +72,40 @@ const tracks = {
   151: "long-beach",
 };
 
+// Project onto a segment. A signed lap marker can be hundreds of metres
+// from the nearest OSM node on an uninterrupted straight.
+function alignStart(site, route, marker) {
+  if (!route?.closed || !marker) return route;
+  const [x, z] = projection(site).local(marker);
+  const path = route.path.slice(0, -1);
+  let nearest = Infinity, after = 0, onLine;
+  for (let i = 0; i < path.length; i++) {
+    const [a, b] = path[i], [c, d] = route.path[i + 1], dx = c - a, dz = d - b;
+    const t = Math.max(0, Math.min(1, ((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz || 1)));
+    const p = [a + dx*t, b + dz*t], dist = Math.hypot(p[0]-x,p[1]-z);
+    if (dist >= nearest) continue;
+    nearest = dist;
+    const along = Math.hypot(dx,dz);
+    after = along*t < 0.2 ? i : i + 1;
+    onLine = Math.min(t,1-t)*along < 0.2 ? null : p;
+  }
+  path.push(...path.splice(0, after));
+  if (onLine) path.unshift(onLine);
+  path.push(path[0]);
+  return { ...route, path, startOffsetM: Math.round(nearest*10)/10 };
+}
+
 function select(site) {
   const { id } = site;
   if (site.kind === "fictional") return null;
   const special = specials.find((s) => s.id === id);
   if (special)
-    return {
+    return alignStart(site, {
       ...prepare(site, special.points),
       geometrySource: special.estimated ? "approximate" : special.source,
       reference: special.url,
-    };
+      dirt: special.dirt,
+    }, starts[id]);
   const choices = [];
   let start;
   function consider(coords, geometrySource, reference) {
@@ -136,14 +165,8 @@ function select(site) {
   const ccw =
     ["oval", "trioval"].includes(site.kind) || [7, 13, 20, 26, 29, 40, 72, 75, 81, 95, 105].includes(id);
   if (clockwise === ccw) path.reverse();
-  if (start) {
-    const [x, z] = projection(site).local(start);
-    const dist = ([a, b]) => Math.hypot(x - a, z - b);
-    const from = path.reduce((k, p, i) => (dist(p) < dist(path[k]) ? i : k), 0);
-    path.push(...path.splice(0, from));
-  }
   path.push(path[0]);
-  return { ...best, path };
+  return alignStart(site, { ...best, path }, starts[id] || start);
 }
 
 const catalog = [],
@@ -153,13 +176,15 @@ const catalog = [],
 fs.mkdirSync(out + "atlas", { recursive: true });
 for (const site of sites) {
   const { id, name } = site;
+  if (selection.length && !selection.includes(id)) continue;
   if (names[id - 1].name !== name) throw Error("Catalogue mismatch " + id);
+  if (crosschecks[id]) site.width=crosschecks[id].width;
   const entry = { ...site, available: false };
   catalog.push(entry);
-  const route = select(site);
+  const route = registerRibbon(site,select(site),crosschecks[id]);
   // Several short ovals publish the length near the outer wall. Retain
   // the measured centreline, never stretch it to meet the advertised length.
-  const shortOval = [19, 22, 42, 46, 59, 79, 91, 119].includes(id);
+  const shortOval = [15, 19, 22, 42, 46, 59, 79, 91, 119].includes(id);
   if (!route || route.error > (shortOval ? 0.23 : 0.145)) {
     if (site.kind !== "fictional")
       missing.push(id + " " + name + (route ? " " + Math.round(route.measured) + "/" + site.length : ""));
@@ -175,14 +200,24 @@ for (const site of sites) {
   totals[source] = (totals[source] || 0) + 1;
   Object.assign(entry, {
     available: true,
+    revision: createHash("sha256").update(JSON.stringify([site.width,layout.points])).digest("hex").slice(0,16),
     geometrySource: source,
-    elevationSource: "Mapzen",
+    elevationSource: layout.elevationSource,
+    gridSpacingM: layout.gridSpacingM,
+    bankSamples: layout.bankSamples,
+    bank: Math.max(...layout.points.map(p=>Math.abs(p[3]))),
     reference: route.reference,
+    startOffsetM: route.startOffsetM,
+    dirt: route.dirt,
     measured: Math.round(route.measured),
   });
   layouts.push(layout);
 }
-if (missing.length || catalog.length !== names.length) throw Error("Incomplete atlas: " + missing.join(", "));
+if (missing.length || (!selection.length && catalog.length !== names.length)) throw Error("Incomplete atlas: " + missing.join(", "));
 for (const layout of layouts) write("atlas/" + layout.id + ".json", layout);
-write("atlasCatalog.json", catalog);
+if (selection.length) {
+  // Merge staged reviews without touching the live catalogue.
+  const existing = fs.existsSync(out+"atlasCatalog.json") ? read(out+"atlasCatalog.json") : [];
+  write("atlasCatalog.json", [...existing.filter(row=>!selection.includes(row.id)), ...catalog].sort((a,b)=>a.id-b.id));
+} else write("atlasCatalog.json", catalog);
 console.log(totals, "pending", missing.length, missing.join(", "));

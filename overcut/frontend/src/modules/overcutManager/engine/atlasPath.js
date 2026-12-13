@@ -1,5 +1,30 @@
-// RF-3D-03, RNF-06. Only the chosen centrelines travel with a save and the
-// simulation worker. Delta-coded decimetres, same x/z convention as splines.
+// RF-3D-03, RF-SIM-11, RNF-06. Only selected centrelines and sampled heights
+// travel with a save and the simulation worker. Same x/z as splines.
+import hydrology from "../data/balance/hydrology.json";
+import weather from "../data/balance/race-weather.json";
+
+// One sample per row of the drainage model. Use horizontal distance on the
+// saved decimetre axis, not the vertex index or the terrain under a bridge.
+export function elevationProfileCm(points) {
+  const count = hydrology.grid.rowsPerSector * weather.sectors.count;
+  const ds = [0];
+  for (let i = 0; i < points.length; i++) {
+    const [x, , z] = points[i];
+    const [u, , v] = points[(i + 1) % points.length];
+    ds.push(ds[i] + Math.hypot(Math.round(x * 10) - Math.round(u * 10), Math.round(z * 10) - Math.round(v * 10)));
+  }
+  let i = 0;
+  return Array.from({ length: count }, (_, row) => {
+    const s = ds[points.length] * row / count;
+    while (i + 1 < points.length && ds[i + 1] <= s) i++;
+    const t = (s - ds[i]) / (ds[i + 1] - ds[i] || 1);
+    const y = points[i][1], next = points[(i + 1) % points.length][1];
+    const cm = Math.round((y + (next - y) * t) * 100);
+    if (!Number.isFinite(cm)) throw Error("invalid-elevation");
+    return cm === 0 ? 0 : cm;  // JSON saves canonicalise negative zero.
+  });
+}
+
 export function encodePath(site) {
   if (!site.closed || site.points.length < 3) throw Error("open-layout");
   const prev = [0, 0];

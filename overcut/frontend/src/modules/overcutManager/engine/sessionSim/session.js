@@ -537,7 +537,8 @@ export const createSession = ({
     // SES-8: traffic on the timed laps and the rivals' spacing at the pit exit (false: every lap as drawn, as before).
     traffic: traffic !== false,
     schedule: sessionScheduleOf({ kind, race, era, sessionName }),
-    climateRace: { date: race.date || null, packCircuitId: race.packCircuitId || null, circuitId: race.circuitId || null, circuit: race.circuit || null },
+    climateRace: { date: race.date || null, packCircuitId: race.packCircuitId || null, circuitId: race.circuitId || null, circuit: race.circuit || null,
+      ...(race.atlasId ? { atlasId: race.atlasId } : {}) },
   };
   // The built circuit stays out of the serialised state (it is geometry, rebuilt from the race).
   Object.defineProperty(state, "circuit", { value: built, enumerable: false, writable: true });

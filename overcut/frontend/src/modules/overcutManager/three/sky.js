@@ -22,6 +22,7 @@ import LOOK from "../data/balance/view-look.json";
 import ATMOSPHERE from "../data/balance/atmosphere.json";
 import { eveningStart, raceCivilDate } from "../engine/eveningStart";
 import SITES from "../data/circuits/sites.json";
+import { atlasSunSite } from "../engine/atlasSun";
 
 export const VIEW_LOOK = LOOK;
 const SKY = LOOK.sky;
@@ -308,6 +309,8 @@ export const hourOf = (text) => {
  * table does not have; date and start null for a year it did not hold a GP.
  */
 export const siteFor = ({ ref, circuitId, year, date } = {}) => {
+  if (ref?.startsWith?.("atlas-")) return atlasSunSite(ref, date);
+  if (circuitId?.startsWith?.("atlas-")) return atlasSunSite(circuitId, date);
   const id = circuitIdFor(circuitId) || circuitIdFor(ref);
   const place = id ? SITES.circuits[id] : null;
   if (!place) return null;
@@ -341,7 +344,7 @@ export const siteFor = ({ ref, circuitId, year, date } = {}) => {
  */
 export const lookContextFor = ({ circuit, year, tau = 0, session = null, weather = null, wet = false, humidity } = {}) => {
   const site = siteFor({ ref: circuit?.ref, circuitId: session?.circuitId, year, date: session?.date });
-  if (!site) return null;
+  if (!site || site.indoor) return null;
   let date = session?.date || site.date;
   if (!date) return null;
   const start = hourOf(session?.startLocal) ?? hourOf(site.startLocal) ?? SESSION.defaultStartHour;
@@ -373,6 +376,7 @@ export const lookIsStale = (last, ctx) =>
   !last ||
   !ctx ||
   last.date !== ctx.date ||
+  last.lat !== ctx.lat || last.lon !== ctx.lon || last.tzHours !== ctx.tzHours ||
   last.state !== ctx.state ||
   last.cover !== ctx.cover ||
   last.film !== ctx.film ||

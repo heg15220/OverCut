@@ -39,6 +39,7 @@ import SESSIONS from "../../data/balance/sessions.json";
 import CLIMATE from "../../data/weather/climate.json";
 import { SUN_SITES, clearSkyKw, siteOf, solarElevationDeg } from "./solar";
 import { raceCivilDate, raceSchedule } from "../eveningStart";
+import { atlasSunSite, isIndoorAtlas } from "../atlasSun";
 
 export const WEATHER_BALANCE = W;
 export const STATES = W.states.list;
@@ -214,12 +215,19 @@ const dryWater = () => {
 
 const monthOf = (date) => (typeof date === "string" && date.length >= 7 ? Number(date.slice(5, 7)) : null);
 
+// A roofed venue has diffuse light and no precipitation on the track.
+// Sharing the same chain keeps radar, forecasts and qualifying in sync.
+const indoorDry = STATES.map(state => Number(state.id === "overcast"));
+const indoorClimate = { ...CLIMATE.global, key: "indoor", start: indoorDry, matrix: STATES.map(() => indoorDry) };
+const atlasRef = race => race.atlasId ?? [race.packCircuitId, race.circuitId, race.circuit].find(ref => ref?.startsWith?.("atlas-"));
+
 /**
  * The climatology of this Grand Prix: its circuit (the pack's f1db id, or the calendar's circuit ref
  * through climate.json `aliases`) and month, the nearest month, or every circuit pooled.
  */
 export const climateFor = (race = {}) => {
   const id = race.packCircuitId || race.circuitId || (race.circuit && (CLIMATE.aliases?.[race.circuit] || race.circuit)) || null;
+  if (isIndoorAtlas(atlasRef(race))) return indoorClimate;
   const circuit = (id && CLIMATE.circuits[id]) || null;
   const month = monthOf(race.date);
   if (circuit) {
@@ -331,9 +339,17 @@ export const relaxExcess = (excess, target, minutes, tauMin) => target + (excess
  * them (the pooled climate, a race without a date): the track then keeps the old sunShare excess.
  */
 const sunClockOf = (race, climate) => {
-  const site = siteOf(climate.key);
   const date = typeof race.date === "string" && race.date.length >= 10 ? race.date.slice(0, 10) : null;
-  if (!site || !date || !Number.isFinite(climate.startHour)) return null;
+  if (!date) return null;
+  // Geographic irradiance and the statistical climate are independent.
+  // Keep the pooled Markov chain until a local series has been calibrated.
+  const venue = atlasSunSite(atlasRef(race), date);
+  if (venue && !venue.indoor && Number.isFinite(venue.tzHours)) {
+    return { id: venue.circuitId, lat: venue.lat, lon: venue.lon, date,
+      startHour: SESSIONS.clock.fallbackRaceStartHour, utcOffsetH: venue.tzHours, atlas: true };
+  }
+  const site = siteOf(climate.key);
+  if (!site || !Number.isFinite(climate.startHour)) return null;
   return { ...site, date, startHour: climate.startHour };
 };
 const elevationAt = (clock, minutesFromStart) =>
@@ -390,12 +406,13 @@ export const weatherTimeline = ({ race = {}, laps, cars = 20, seed = "weather", 
   }
   // Apply thermal inertia to live GPs which start or finish after sunset.
   // Never apply race.js's afternoon drift on top of the relaxed prediction.
-  const solarTrack = Boolean(liveClimate && clock && (elevationAt(clock, 0) <= 0 ||
+  const solarTrack = Boolean(liveClimate && clock && (clock.atlas || elevationAt(clock, 0) <= 0 ||
     elevationAt(clock, laps * baseLap / 60) <= 0));
   const night = solarTrack ? elevationAt(clock, 0) <= 0 : isNight(climate);
 
   // Two hours before the start: the chain and the water run, with support races, reconnaissance and
   // formation laps keeping a line (chain.preCarsShare of the field).
+  if (climate === indoorClimate) startState = null;
   let state = startState ?? draw(climate.start, stream);
   let spread = spreadFor(km, stream);
   let water = dryWater();
@@ -470,6 +487,7 @@ export const weatherTimeline = ({ race = {}, laps, cars = 20, seed = "weather", 
   out.kind = kindOf(out.wetness);
   out.rainChance = Math.round(rainChanceOf(climate, (laps * baseLap) / 3600) * 100);
   Object.assign(out, forecastOf({ timeline: out, climateChance: out.rainChance / 100, accuracy, baseLap, seed }));
+  if (climate === indoorClimate) out.forecast = 0;
   return out;
 };
 

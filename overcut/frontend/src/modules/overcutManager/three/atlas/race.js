@@ -1,6 +1,7 @@
 // RF-3D-02/03. The atlas renderer and simulator share sample order and right-positive bank.
 import { loadSite } from "../../components/atlas/atlasData";
 import { readAtlasModel } from "./models";
+import { raceSurface } from "./roadFilm";
 
 export function atlasSurface(circuit, points) {
   const { distShare } = circuit;
@@ -20,7 +21,7 @@ export function atlasSurface(circuit, points) {
   };
 }
 
-export async function loadAtlasRace(circuit, renderer, cancelled) {
+export async function loadAtlasRace(circuit, renderer, cancelled, gridSize = 0, multisampled = false) {
   const site = await loadSite(circuit.atlasId);
   if (cancelled() || site.points.length !== circuit.points.length) return null;
   // Same vertex count does not guarantee that the start line or direction
@@ -28,7 +29,10 @@ export async function loadAtlasRace(circuit, renderer, cancelled) {
   if (site.points.some(([x, , z], i) => Math.hypot(
     circuit.points[i].x - x, circuit.points[i].y - z,
   ) > 0.1)) return null;
-  const model = await readAtlasModel(site, renderer, cancelled, true);
+  const model = await readAtlasModel(site, renderer, cancelled, {
+    multisampled,
+    prepareRoad: road => raceSurface(site, circuit, road, gridSize),
+  });
   if (!model) return null;
   return { ...model, heightAt: atlasSurface(circuit, site.points),
     // The visibility and tyre grids take [east, elevation, south] in

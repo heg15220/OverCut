@@ -165,10 +165,11 @@ export const circuitFor = (race = {}, year = 2020, splines = undefined) => {
     // A save can contain a previous centreline with the same id and year.
     // The full delta-coded path also disambiguates legacy layouts without a revision.
     const code = race.atlasPath || race.customPath;
-    const key = [ref, bucketYear(year), race.lengthKm, race.atlasWidth, code].join("@");
+    const key = [ref, bucketYear(year), race.lengthKm, race.atlasWidth, race.atlasElevationCm, code].join("@");
     if (!cache.has(key)) {
       const path = { id: ref, km: race.lengthKm, points: decodePath(code), atlas: !!race.atlasId };
-      cache.set(key, { ref, atlasId: race.atlasId, atlasWidth: race.atlasWidth, ...buildCircuitFromPath(path, bucketYear(year)) });
+      cache.set(key, { ref, atlasId: race.atlasId, atlasWidth: race.atlasWidth, atlasElevationCm: race.atlasElevationCm,
+        ...buildCircuitFromPath(path, bucketYear(year)) });
     }
     return cache.get(key);
   }

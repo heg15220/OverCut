@@ -112,6 +112,11 @@ export default function CircuitLoading({ phase, race, year, session, circuit, on
           </div>
           {onMap && <button type="button" onClick={onMap}>{t("Ver mapa 2D", "View 2D map")} <span aria-hidden="true">→</span></button>}
         </div>
+        {circuit?.atlasId && (
+          <a className="oc-load__sources" href={(process.env.PUBLIC_URL || "") + "/atlas-credits.txt"} target="_blank" rel="noreferrer">
+            © OpenStreetMap · OpenMapTiles · Overture Maps · {t("Fuentes del circuito", "Circuit sources")} {circuit.atlasId}
+          </a>
+        )}
       </div>
     </div>
   );

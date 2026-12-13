@@ -1,4 +1,4 @@
-/** RF-3D-01/02/03, RNF-02/03/04, §7.2. The release binaries live outside Git. */
+/** RF-3D-01/02/03/04, RNF-02/03/04/05/07/09, SRS §7.2. The release binaries live outside Git. */
 import * as THREE from "three";
 import catalog from "../../data/atlasCatalog.json";
 import manifest from "../../data/atlasModels.json";
@@ -33,13 +33,27 @@ beforeEach(() => jest.clearAllMocks());
 test("one versioned GLB per geographic route, within the circuit budget and centreline tolerance", () => {
   const real = catalog.filter(entry => entry.available);
   const items = Object.values(manifest.models);
+  expect(real).toHaveLength(150);
   expect(items).toHaveLength(real.length);
+  expect(manifest.release).toBe("atlas-20261213-survey");
   expect(new Set(items.map(item => item.path)).size).toBe(real.length);
   for (const entry of real) {
     const model = manifest.models[entry.id];
     expect(model.bytes).toBeGreaterThan(0);
     expect(model.bytes).toBeLessThanOrEqual(60000000);
-    expect(model.maxDeviationM).toBeLessThanOrEqual(2);
+    expect(model.build).toBe("survey-5");
+    expect(model.maxDeviationM).toBeLessThanOrEqual(0.01);
+    expect(model.survey.landscapeM).toBeGreaterThanOrEqual(11000);
+    expect(model.survey.sampleM).toBeGreaterThan(0);
+    expect(model.survey.imageUrl).toMatch(/^https?:\/\//);
+    const { trees, municipalTreeHeights, laserTreeHeights, photogrammetricTreeHeights, estimatedCanopyHeights } = model.survey;
+    const vicmap = model.survey.vicmapTreeHeights || 0;
+    expect(municipalTreeHeights + laserTreeHeights + photogrammetricTreeHeights + estimatedCanopyHeights + vicmap).toBeLessThanOrEqual(trees);
+    if (entry.id === 40) expect(vicmap).toBeGreaterThan(0);
+    if (entry.id === 9 || entry.id === 24) {
+      expect(photogrammetricTreeHeights).toBeGreaterThan(0);
+      expect(laserTreeHeights).toBe(0);
+    }
     expect(model.sha256).toMatch(/^[a-f0-9]{64}$/);
     expect(model.textures).toBeGreaterThan(0);
     expect(model.instances).toBeGreaterThan(0);

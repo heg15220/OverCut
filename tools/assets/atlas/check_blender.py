@@ -4,11 +4,11 @@ import json
 from pathlib import Path
 import bpy
 
-root = Path(__file__).resolve().parents[1] / ".cache" / "atlas-models" / "masters"
+root = Path(__file__).resolve().parents[1] / ".cache" / "atlas-stage" / "masters"
 manifest = Path(__file__).resolve().parents[3] / "overcut/frontend/src/modules/overcutManager/data/atlasModels.json"
 ids = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 for code in ids or json.loads(manifest.read_bytes())["models"]:
-    path = next(root.glob(f"{int(code):03d}-*.glb"))
+    path = root / Path(json.loads(manifest.read_bytes())["models"][str(code)]["path"]).name
     bpy.ops.wm.read_factory_settings(use_empty=True)
     result = bpy.ops.import_scene.gltf(filepath=str(path), import_pack_images=True)
     meshes = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]

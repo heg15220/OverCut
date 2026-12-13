@@ -1,0 +1,42 @@
+# Atlas de OverCut · Corte del 13 de diciembre de 2026
+
+Reconstrucción georreferenciada en curso. Los datos públicos combinan vuelos, ortofotos, modelos digitales, cartografía y reconstrucciones documentales. No todas las zonas cuentan con observaciones LiDAR. Las superficies, los colores y las dimensiones sin medida directa son estimaciones. Algunas imágenes de entorno y construcciones pertenecen a campañas distintas de la fecha de competición.
+
+## Para ver los circuitos sin instalar el juego
+
+Descarga `OverCut-Atlas.html`, verifica su suma y abre el archivo local en un navegador de escritorio o móvil. Incluye las 450 vistas de Blender, los 150 perfiles de elevación, los trazados, las fuentes y las licencias. Busca por nombre o país, cambia de vista y recorre el perfil para localizar cada estación en el plano. Puedes alternar entre español e inglés. La galería funciona sin conexión.
+
+## Para jugar
+
+Usa el código de la etiqueta `atlas-20261213-survey` del repositorio OverCut. Descarga de la [release privada](https://github.com/heg15220/overcut-manager-assets/releases/tag/atlas-20261213-survey) los seis ZIP `OverCut-Atlas-Web-*.zip`. Cada paquete es independiente y los números indican el intervalo de identificadores. Si solo necesitas una sede puedes descargar su intervalo. Verifica las descargas con `SHA256SUMS.txt`.
+
+Descomprime los ZIP Web en `overcut/frontend/public/`. Los modelos deben quedar en `overcut/frontend/public/manager-assets/circuits/atlas/`. Mantén también las licencias de la carpeta `Atlas`. El repositorio incluye `atlas-credits.txt`, el catálogo, las trayectorias y el manifiesto con las huellas SHA-256. Los decodificadores Basis usados por todo el Manager deben permanecer en `manager-assets/basis/`.
+
+Si instalas solo el Atlas y faltan los decodificadores, instala primero las dependencias del frontend y ejecuta estos comandos de PowerShell desde la raíz. Usan la misma versión de Three.js que el visor.
+
+```powershell
+$basis = 'overcut/frontend/public/manager-assets/basis'
+New-Item -ItemType Directory -Force -Path $basis | Out-Null
+foreach ($file in 'basis_transcoder.js','basis_transcoder.wasm') {
+  Copy-Item -LiteralPath "overcut/frontend/node_modules/three/examples/jsm/libs/basis/$file" -Destination $basis
+}
+```
+
+Los identificadores 56 y 148 corresponden a pistas ficticias. Mount Washington, 55, es una subida abierta. El visor admite los 150 recorridos geográficos y el calendario personalizado admite 149 recorridos cerrados.
+
+## Qué representa el modelo
+
+La versión `survey-5` incluye una zona cercana con fotografía, relieve y detalle reconstruido y una segunda malla de paisaje de entre 11 y 28 km de lado. La malla exterior combina un modelo digital de elevación con color de satélite. La simulación y las cámaras usan la superficie de pista para determinar las cotas del coche. Los tramos curvos incorporan muestras intermedias en la malla visible.
+
+Consulta en `atlasModels.json` el campo `survey` de cada sede. `image` y `sampleM` describen la imagen de proximidad y el paso de muestreo en metros. `landscapeM` es el lado del paisaje completo. `estimatedCanopyHeights` cuenta los árboles cuya altura se ha inferido mediante un modelo de copas. Las cantidades en `municipalTreeHeights`, `laserTreeHeights` y `photogrammetricTreeHeights` proceden de inspecciones, retornos láser y fotogrametría, respectivamente. El informe `Atlas-audit.json` contiene las comprobaciones y la procedencia de la geometría. La precisión de exportación se calcula respecto al eje digital de partida.
+
+## Para editar o reanudar
+
+- **Blender** contiene los proyectos `.blend` con las imágenes empaquetadas, las cámaras y los objetos editables. Se han verificado en Blender 5.2.
+- **GLB-PNG** contiene los GLB sin compresión Meshopt ni texturas KTX2. Sirven para importar en herramientas de modelado.
+- **Geo** contiene las entradas georreferenciadas procesadas, las máscaras, las cotas y las secciones de cada modelo. Descomprime estos ZIP en la raíz de la copia de trabajo. Los archivos de caché van bajo `tools/assets/.cache`. Descarga todos los intervalos para recompilar las 150 entradas. Conserva una copia aparte si tienes mediciones locales más recientes.
+- Cada paquete contiene su índice, comprobaciones, créditos y sumas en `Atlas/<tipo>-<intervalo>/`. El informe global es `Atlas-audit.json`. Las verificaciones de eje y malla comprueban la exportación, sin certificar la exactitud absoluta de la cartografía.
+
+Las imágenes modificadas de Interlagos conservan CC BY-SA 4.0. El paquete Geo 076–100 incluye su textura y su original recortado, los datos fuente de altura PMSP, las capas derivadas y sus avisos independientes. El código de reconstrucción está en `tools/assets/atlas`. La base geográfica derivada se comparte con ODbL 1.0. Consulta `atlas-credits.txt` y los créditos del paquete para las fuentes de cada sede.
+
+El punto de reanudación, los resultados y los límites conocidos se documentan en `docs/manager/ATLAS-REANUDAR.md`.

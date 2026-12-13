@@ -11,6 +11,9 @@ import { seededStream } from "../crowd/crowdModel";
 import { atlasCrowd } from "./surroundings";
 import { distantCrown } from "./surroundingsFlora";
 import { foliageLOD } from "./surroundingsLayout";
+import { canopyLOD } from "./canopyLOD";
+import { applyFacadeDetail } from "./facadeDetail";
+import { applySurveyGround } from "./terrainDetail";
 
 const family = { prefix: "overcut-atlas-glb-", hash: manifest.hash };
 const model = site => manifest.models[site.id];
@@ -33,10 +36,11 @@ function restore(site, scene, race) {
   const context = { id: site.id, quality: "high", time: { value: 0 }, wetness: { value: 0 } };
   const finishes = {
     asphalt: "asphalt", dirt: "gravel", kerb: "kerb", paint: "paint", concrete: "runoff",
-    shoulder: site.kind === "street" ? "runoff" : "gravel",
     access: "asphalt", "lane-markers": "paint",
   };
+  const film = race?.prepareRoad?.(road);
   const lods = [];
+  const projected = [], ground = [], crowns = [];
   const random = seededStream("atlas-lod:" + site.id);
   scene.traverse(mesh => {
     if (!mesh.isMesh) return;
@@ -46,7 +50,13 @@ function restore(site, scene, race) {
     if (mat.map) mat.map.anisotropy = 8;
     const kind = mesh.name.slice(6);
     if (kind === "water") applyNatureDetail(mat, "water", context);
-    if (kind === "wire") mat.alphaToCoverage = true;
+    if (kind === "hills") mesh.userData.cameraCutaway = true;
+    if (["broad", "palm", "conifer", "hedge"].includes(kind)) applyNatureDetail(mat, "foliage", context);
+    if (kind === "wire") mat.alphaToCoverage = !race || !!race.multisampled;
+    applyFacadeDetail(mesh, context);
+    // At Oran Park, thin hangers above the upper lane would fill the only
+    // opening in the camera grid. Keep both decks and arches as occluders.
+    if (site.id === 116 && kind === "crossover-ties") mesh.userData.cameraCutaway = true;
     if (kind === "expo-lamps" || kind === "venue-lights") {
       mat.emissive.set(0xffefd1);
       mat.emissiveIntensity = 1.15;
@@ -60,25 +70,33 @@ function restore(site, scene, race) {
         mesh.visible = camera.position.y - level < (mesh.visible ? 9.1 : 8.6);
       });
     }
-    if (kind === "terrain") {
-      const soil = site.landscape === "desert" || site.landscape === "urban";
-      applyNatureDetail(mat, soil ? "soil" : "grass", context);
-    }
+    if (["terrain", "shoulder", "verge-ends"].includes(kind)) ground.push(mat);
     if (kind === "paint") Object.assign(mat, { polygonOffset: true, polygonOffsetUnits: -2, polygonOffsetFactor: -1 });
     if (finishes[kind]) applyRoadDetail(mat, finishes[kind], context);
     if (mesh.isInstancedMesh && ["trunks", "palm", "conifer", "broad"].includes(kind)) {
       mesh.userData.cameraVolume = true;
     }
     if (mesh.isInstancedMesh && ["palm", "conifer", "broad"].includes(kind)) {
-      lods.push(foliageLOD(mesh, distantCrown(kind, random)));
+      crowns.push(mesh);
+      if (mesh.userData.canopyPlanes?.length === 4) projected.push(mesh);
+      else lods.push(foliageLOD(mesh, distantCrown(kind, random)));
     }
   });
+  applySurveyGround(ground, crowns, context);
+  // Attach projected crowns only once the imported tree has been traversed.
+  for (const mesh of projected) {
+    lods.push(canopyLOD(mesh, mesh.userData.canopyPlanes));
+    // The race compositor uses a single-sample HDR target. Partial
+    // coverage there leaks into the output alpha as white fog fringes.
+    mesh.material.alphaToCoverage = !race || !!race.multisampled;
+  }
   if (race) {
     // Race3D owns a single crowd, shared with the audio and replay systems.
     return { scene, stands, detail: {
       update(time, wetness, look, camera) {
         context.time.value = time;
         context.wetness.value = site.id === 74 ? 0 : wetness;
+        film?.update(look);
         for (const update of lods) update(camera);
       },
       dispose: () => release(scene),

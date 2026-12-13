@@ -1,0 +1,58 @@
+{
+  "43": {
+    "source": "USGS 3DEP 2016 Los Angeles field returns and NASCAR Clash 2022 construction",
+    "url": "https://www.nascar.com/news-media/2022/02/02/la-memorial-coliseum-2022-busch-light-clash-track-construction/",
+    "note": "The sampled playing field is 42.60 m. Account for 12 in of fill, 4 in of pavement and a nominal 0.25 m rise to the centreline. The stadium stands remain anchored to the field datum.",
+    "fieldAltitudeM": 42.6,
+    "centreAltitudeM": 43.26,
+    "maximumDeg": 2.5
+  },
+  "61": {
+    "source": "Texas Motor Speedway, history of the 2017 reprofile",
+    "url": "https://www.texasmotorspeedway.com/documents/tms-2021-all-star-media-guide-public-052621.pdf#page=26",
+    "note": "The later survey has shallower turns 1 and 2. Interpolate the earlier 24° turns from the historic footprint.",
+    "controls": [[0,5],[0.022,5],[0.084,24],[0.256,24],[0.328,5],[0.453,5],[0.532,24],[0.722,24],[0.793,5],[1,5]]
+  },
+  "69": {
+    "source": "NASCAR, Daytona",
+    "url": "https://www.nascar.com/news-media/2019/07/03/daytona-101-tv-times-tires-rules-package-in-play-this-weekend/",
+    "note": "Limit extreme DEM crossfall at the outside wall to the nominal 31°.",
+    "maximumDeg": 31
+  },
+  "89": {
+    "source": "NASCAR, Talladega Superspeedway",
+    "url": "https://careers.nascar.com/talladega-superspeedway/",
+    "note": "Limit extreme DEM crossfall to the nominal 33°.",
+    "maximumDeg": 33
+  },
+  "121": {
+    "source": "Texas Motor Speedway, Track Facts",
+    "url": "https://www.texasmotorspeedway.com/media/track-facts/track-facts.html",
+    "note": "Two different turn banking specifications after 2017. Transition limits estimated on the NAIP plan.",
+    "controls": [[0,5],[0.021,5],[0.083,20],[0.25,20],[0.33,5],[0.45,5],[0.536,24],[0.71,24],[0.79,5],[1,5]]
+  },
+  "125": {
+    "source": "NASCAR, Atlanta track reprofile 2022",
+    "url": "https://www.nascar.com/news-media/2021/07/06/atlanta-motor-speedway-2022-track-reprofile/",
+    "note": "Local bare ground predates resurfacing. Interpolate 28° turns and 5° straights using current bend extents.",
+    "controls": [[0,5],[0.098,5],[0.185,28],[0.344,28],[0.437,5],[0.544,5],[0.642,28],[0.805,28],[0.90,5],[1,5]]
+  },
+  "147": {
+    "source": "Daytona 2016, event plan via NBC Sports",
+    "url": "https://www.nbcsports.com/motor-sports/news/red-bull-grc-daytona-course-layout-revealed",
+    "note": "Temporary jump on the dirt section, modelled as a continuous rise and descent for the car path. Ramp and landing dimensions estimated.",
+    "jump": {"at": 0.1724,"spanM": 47.8,"riseM": 1.65}
+  },
+  "149": {
+    "source": "NASCAR, Pocono",
+    "url": "https://www.nascar.com/news-media/2015/06/01/stats-advance-analyzing-the-axalta-we-paint-winners-400/",
+    "note": "Three distinct nominal turn banks. Transition limits estimated on the 2009 footprint.",
+    "controls": [[0,0],[0.157,0],[0.207,14],[0.287,14],[0.354,0],[0.529,0],[0.578,8],[0.62,8],[0.67,0],[0.736,0],[0.796,6],[0.884,6],[0.938,0],[1,0]]
+  },
+  "150": {
+    "source": "NASCAR, Michigan",
+    "url": "https://www.nascar.com/news-media/2020/08/05/michigan-101-tv-times-statistics-revised-procedures-and-more/",
+    "note": "Interpolate the oval's nominal front stretch, corners and backstretch banks over the archived alignment.",
+    "controls": [[0,12],[0.081,12],[0.16,18],[0.322,18],[0.416,5],[0.566,5],[0.666,18],[0.808,18],[0.922,12],[1,12]]
+  }
+}

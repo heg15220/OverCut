@@ -1,0 +1,14 @@
+{
+  "note": "RF-3D-02/03 RNF-05/07 SRS §7.2. Anchos visuales de los márgenes de óvalos asfaltados, medidos desde el borde de la cinta. El muro exterior se obtiene con roadside.oval_perimeter. Se reserva espacio para la distancia máxima observada desde el borde más 26 cm de zócalo y 4 cm de guarda, redondeando al decímetro superior. Se excluyen barreras interiores y de otros viales. No modifica la anchura del motor.",
+  "innerM": 4,
+  "outerM": 1.4,
+  "outerBySiteM": {
+    "58": 3.3,
+    "59": 2.9,
+    "69": 2.6,
+    "71": 2.1,
+    "115": 3.2,
+    "120": 3.2,
+    "129": 3.3
+  }
+}

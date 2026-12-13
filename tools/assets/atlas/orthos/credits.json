@@ -1,0 +1,314 @@
+{
+  "INEGI – Mapa Base Ortofoto": {
+    "credit": "Fuente: INEGI, Mapa Base Ortofoto. Mosaico recortado y reproyectado de teselas de dos niveles de resolución. Fecha del vuelo no indicada.",
+    "license": "Términos de Libre Uso de la Información del INEGI",
+    "url": "https://www.inegi.org.mx/temas/imagenes/ortoimagenes/",
+    "terms": "https://www.inegi.org.mx/inegi/terminos.html"
+  },
+  "AgEA – Ortofoto 2024 Lombardia": {
+    "credit": "Fonte: Agenzia per le Erogazioni in Agricoltura (AgEA) / MASAF, Ortofoto AgEA volo 2024, Lombardia, mosaico WMTS ritagliato e riproiettato.",
+    "license": "CC BY 4.0",
+    "url": "https://geodati.gov.it/geoportal-catalog/rest/metadata/item/agea%3AOI%3AORTOIMMAGINI%3Am005%2B-%2B%2B-%2B2026-09-25%2B13%3A30%3A51/html",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Lechner Knowledge Center – Orthoimagery 2025, 2.5 m": {
+    "credit": "Data Source: © Lechner Knowledge Center. Licensed under CC BY 4.0. Orthoimagery 2025, 2.5 m service, cropped and reprojected.",
+    "license": "CC BY 4.0",
+    "url": "https://inspire.lechnerkozpont.hu/inspire/hvd/orthoseries/manifest.json",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "NSW Spatial Services – Bathurst ADS Towns 2022": {
+    "credit": "© State of New South Wales (Department of Customer Service, Spatial Services), Bathurst ADS Towns, 12 February 2022. Adapted from NSW Imagery. Extracted 13 December 2026.",
+    "license": "Creative Commons Attribution (NSW Imagery)",
+    "url": "https://data.nsw.gov.au/data/dataset/nsw-imagery",
+    "terms": "https://data.nsw.gov.au/data/dataset/nsw-foundation-spatial-data-framework-imagery-town-aerial-imagery"
+  },
+  "USDA NAIP 2003": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2003",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USDA NAIP 2004": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2004",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USDA NAIP 2005": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2005",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USDA NAIP 2006": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2006",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USDA NAIP 2008": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2008",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USDA NAIP 2009": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2009",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USDA NAIP 2011": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2011",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USDA NAIP 2013": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2013",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USDA NAIP 2014": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2014",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USDA NAIP 2015": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2015",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USDA NAIP 2018": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2018",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USDA NAIP 2019": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2019",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "Regione Toscana – Ortofoto 2021 RGB": {
+    "credit": "Regione Toscana – Ortofoto anno 2021, ripresa luglio–agosto 2021, rielaborazione",
+    "license": "CC BY 4.0",
+    "url": "https://www502.regione.toscana.it/geonetwork/regione-toscana/api/records/r_toscan%3A763cc2f1-b018-4461-b1a5-92ac14aea897",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "CanElevation LiDAR RGB 2023–2024, Sentinel-2 inset": {
+    "credit": "Contains information licensed under the Open Government Licence – Canada. Natural Resources Canada / Government of Quebec, CanElevation 2023–2024, reprojected RGB returns. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.",
+    "license": "Open Government Licence – Canada + CC BY 4.0",
+    "url": "https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947",
+    "terms": "https://open.canada.ca/en/open-government-licence-canada"
+  },
+  "Virtual Shizuoka 2019 LP – orthophotography 20 cm": {
+    "credit": "Virtual Shizuoka, 3D Point Cloud Data was accessed on 2026-12-13 from https://registry.opendata.aws/virtual_shizuoka. © Shizuoka Prefecture / AIGID. Orthomosaic adapted from 2019 LP aerial photos.",
+    "license": "CC BY 4.0",
+    "url": "https://registry.opendata.aws/virtual_shizuoka/",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Regione Emilia-Romagna – Ortofoto RER 2022 / 2023–2024": {
+    "credit": "Regione Emilia-Romagna, Settore Trasformazione Digitale, Sistemi Informativi e Data Governance, ortofoto RER 2022 e 2023–2024 RGB, mosaico rielaborato",
+    "license": "CC BY 4.0",
+    "url": "https://geoportale.regione.emilia-romagna.it/servizi/servizi-ogc/elenco-capabilities-dei-servizi-wms/cartografia-di-base/service-42",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Regione Emilia-Romagna – Ortofoto RER 2023–2024": {
+    "credit": "Regione Emilia-Romagna, Settore Trasformazione Digitale, Sistemi Informativi e Data Governance, ortofoto RER 2023–2024 RGB, rielaborazione",
+    "license": "CC BY 4.0",
+    "url": "https://geoportale.regione.emilia-romagna.it/servizi/servizi-ogc/elenco-capabilities-dei-servizi-wms/cartografia-di-base/service-47",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Scottish Government Phase 5 LiDAR intensity / ESA WorldCover Sentinel-2 2021": {
+    "credit": "Contains public sector information licensed under the Open Government Licence v3.0. Scottish Government, Scottish Public Sector LiDAR Phase 5, SP Energy Networks / Fugro 2020–2021. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery.",
+    "license": "OGL v3.0 + CC BY 4.0",
+    "url": "https://www.data.gov.uk/dataset/b2ad2bb5-d112-4b86-a0d6-6ec57d0ae3fb/lidar-for-scotland-phase-5-las",
+    "terms": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  "Land Steiermark – Orthophotos 2022–2024": {
+    "credit": "Datenquelle: Land Steiermark – data.steiermark.gv.at, Orthophotos 2022–2024, bearbeitet",
+    "license": "CC BY 4.0",
+    "url": "https://www.landesentwicklung.steiermark.at/cms/ziel/143660187/DE/",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "USDA NAIP 2007": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2007",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USDA NAIP 2021": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2021",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USDA NAIP 2022": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2022",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USDA NAIP 2023": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2023",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USDA NAIP 2024": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2024",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USDA NAIP 2025": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2025",
+    "license": "Public domain, United States",
+    "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+    "terms": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery"
+  },
+  "USGS Landsat 7 ETM+ 2002-12-01": {
+    "credit": "Oran Park – Landsat 7 ETM+ imagery, 1 December 2002, courtesy of the U.S. Geological Survey. Collection 1 Tier 1, WRS-2 089/084. Optical 30 m and panchromatic 15 m, combined and adapted by OverCut.",
+    "license": "Public domain, United States",
+    "url": "https://www.usgs.gov/landsat-missions/landsat-7",
+    "terms": "https://www.usgs.gov/centers/eros/data-citation/"
+  },
+  "Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021": {
+    "credit": "Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery.",
+    "license": "OGL v3.0 + CC BY 4.0",
+    "url": "https://ckan.publishing.service.gov.uk/dataset/national-lidar-programme",
+    "terms": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  "USGS The National Map / USDA NAIP": {
+    "credit": "USGS The National Map, USDA National Agriculture Imagery Program (NAIP)",
+    "license": "Public domain, United States",
+    "url": "https://www.usgs.gov/faqs/what-are-urls-imagery-services-national-map-and-are-they-cached-or-dynamic",
+    "terms": "https://www.usgs.gov/media/images/national-agriculture-imagery-program-naip"
+  },
+  "USDA NAIP 2010": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2010",
+    "license": "Public domain, United States",
+    "url": "https://naip-usdaonline.hub.arcgis.com/",
+    "terms": "https://www.usgs.gov/media/images/national-agriculture-imagery-program-naip"
+  },
+  "USDA NAIP 2012": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2012",
+    "license": "Public domain, United States",
+    "url": "https://naip-usdaonline.hub.arcgis.com/",
+    "terms": "https://www.usgs.gov/media/images/national-agriculture-imagery-program-naip"
+  },
+  "USDA NAIP 2016": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2016",
+    "license": "Public domain, United States",
+    "url": "https://naip-usdaonline.hub.arcgis.com/",
+    "terms": "https://www.usgs.gov/media/images/national-agriculture-imagery-program-naip"
+  },
+  "USDA NAIP 2017": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2017",
+    "license": "Public domain, United States",
+    "url": "https://naip-usdaonline.hub.arcgis.com/",
+    "terms": "https://www.usgs.gov/media/images/national-agriculture-imagery-program-naip"
+  },
+  "USDA NAIP 2020": {
+    "credit": "USDA National Agriculture Imagery Program (NAIP) 2020",
+    "license": "Public domain, United States",
+    "url": "https://naip-usdaonline.hub.arcgis.com/",
+    "terms": "https://www.usgs.gov/media/images/national-agriculture-imagery-program-naip"
+  },
+  "ESA WorldCover / Sentinel-2 2021": {
+    "credit": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+    "license": "CC BY 4.0",
+    "url": "https://esa-worldcover.org/en/data-access",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "IGN BD ORTHO": {
+    "credit": "© IGN – BD ORTHO®, France, extraction 2026",
+    "license": "Licence Ouverte Etalab 2.0",
+    "url": "https://geoservices.ign.fr/bdortho",
+    "terms": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+  },
+  "PNOA MA CC BY 4.0 ign.es": {
+    "credit": "PNOA MA CC BY 4.0 scne.es, IGN / CNIG",
+    "license": "CC BY 4.0",
+    "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "PDOK Beeldmateriaal": {
+    "credit": "Bron: Landelijke Voorziening Beeldmateriaal, Het Waterschapshuis / PDOK – Actueel_ortho25",
+    "license": "CC BY 4.0",
+    "url": "https://www.pdok.nl/-/luchtfoto-2025-nu-beschikbaar-bij-pdok",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "© GeoSN Sachsen DOP-RGB": {
+    "credit": "Quelle: GeoSN, dl-de/by-2-0, Digitale Orthophotos Sachsen (2026) [Daten bearbeitet]",
+    "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+    "url": "https://www.geodaten.sachsen.de/luftbild-produkte-3995.html",
+    "terms": "https://www.govdata.de/dl-de/by-2-0"
+  },
+  "© GeoBasis-DE / LVermGeo LSA DOP20": {
+    "credit": "© GeoBasis-DE / LVermGeo LSA, 2026, dl-de/by-2-0, www.lvermgeo.sachsen-anhalt.de [Daten bearbeitet]",
+    "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+    "url": "https://geodatenportal.sachsen-anhalt.de/gfds/de/gdp-open-data.html",
+    "terms": "https://www.govdata.de/dl-de/by-2-0"
+  },
+  "© LGL-BW (2026) DOP20": {
+    "credit": "LGL-BW (2026) Datenlizenz Deutschland – Namensnennung – Version 2.0, www.lgl-bw.de [Daten bearbeitet]",
+    "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+    "url": "https://www.lgl-bw.de/Produkte/Geodatendienste/Luftbildprodukte/",
+    "terms": "https://www.govdata.de/dl-de/by-2-0"
+  },
+  "© GeoBasis-DE / LVermGeoRP DOP20": {
+    "credit": "©GeoBasis-DE / LVermGeoRP (2026), dl-de/by-2-0, http://www.lvermgeo.rlp.de [Daten bearbeitet]",
+    "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+    "url": "https://geo4.service24.rlp.de/wms/rp_dop20.fcgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+    "terms": "https://www.govdata.de/dl-de/by-2-0"
+  },
+  "© SPW Wallonie ORTHO 2024": {
+    "credit": "Source : Service public de Wallonie (SPW) – Orthophotos 2024 (2026-01-15)",
+    "license": "CC BY 4.0",
+    "url": "https://geodata.wallonie.be/id/a12b5915-e56e-4827-8e4c-1f774934a2b1",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "© Digitaal Vlaanderen, Orthofotomozaïek winter meest recent": {
+    "credit": "Bron: Digitaal Vlaanderen – Orthofotomozaïek, middenschalig, winteropnamen, kleur, meest recent, Vlaanderen",
+    "license": "Open data, Digitaal Vlaanderen",
+    "url": "https://www.vlaanderen.be/datavindplaats/catalogus/orthofotomozaiek-middenschalig-winteropnamen-kleur-meest-recent-vlaanderen",
+    "terms": "https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/geografische-webdiensten/gebruiksrecht-en-privacyverklaring-geografische-webdiensten"
+  },
+  "Direção-Geral do Território – Ortofotomapas 2025": {
+    "credit": "Direção-Geral do Território – Ortofotomapas 2025",
+    "license": "CC BY 4.0",
+    "url": "https://www.dgterritorio.gov.pt/novo-catalogo-de-ortofotos-de-portugal-continental-no-centro-de-dados-da-dgt",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "basemap.at Orthofoto": {
+    "credit": "Datenquelle: basemap.at",
+    "license": "CC BY 4.0",
+    "url": "https://basemap.at/orthofoto/",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Geospatial Information Authority of Japan (GSI) – Seamless photo": {
+    "credit": "Source: Geospatial Information Authority of Japan (GSI), 地理院タイル（全国最新写真）を加工して作成",
+    "license": "Public Data License 1.0, Japan",
+    "url": "https://maps.gsi.go.jp/development/ichiran.html",
+    "terms": "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html"
+  },
+  "Contains information licensed under the Open Government Licence – Ontario, imagery 2018–2022": {
+    "credit": "Contains information licensed under the Open Government Licence – Ontario. Geospatial Ontario imagery 2018–2022.",
+    "license": "Open Government Licence – Ontario",
+    "url": "https://data.ontario.ca/en/dataset/open-ontario-imagery",
+    "terms": "https://www.ontario.ca/page/open-government-licence-ontario"
+  },
+  "GeoSampa – PMSP, Ortofoto 2020 RGB (CC BY-SA 4.0)": {
+    "credit": "© Prefeitura do Município de São Paulo (PMSP), GeoSampa – Ortofoto 2020 RGB. The processed raster and adaptations of this imagery remain under CC BY-SA 4.0.",
+    "license": "CC BY-SA 4.0",
+    "url": "https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/geoprodam/api/records/b0046671-e190-46a8-ba1d-19f39c5bf4c8",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+}

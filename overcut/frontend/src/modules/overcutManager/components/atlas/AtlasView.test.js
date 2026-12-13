@@ -4,7 +4,7 @@ import { render, screen } from "@testing-library/react";
 import * as THREE from "three";
 import AtlasView from "./AtlasView";
 import { atlasRoute } from "./AtlasViewCamera";
-import { atlasSky } from "./AtlasViewSky";
+import { atlasSky, horizon } from "./AtlasViewSky";
 import { buildRoad } from "../../three/atlas/road";
 import * as studio from "../../three/studio";
 
@@ -66,6 +66,34 @@ test.each([0.6, 1.777, 3])("orbit fits every route point at aspect ratio %s", as
     point.set(x, y, z).project(camera);
     expect(Math.max(Math.abs(point.x), Math.abs(point.y))).toBeLessThan(1);
   }
+});
+
+test("RF-3D-01/04 §7.2 orbit preserves a reordered, textured rim without vertex colours", () => {
+  const geo = new THREE.BufferGeometry();
+  // Four corners, one extra edge sample and two interior survey vertices.
+  geo.setAttribute("position", new THREE.Float32BufferAttribute([
+    0, 3, 5, 5, 4, 5, 1, 8, 1, -5, 1, -5, -5, 2, 5, 5, 7, -5, 0, 9, 0,
+  ], 3));
+  geo.setAttribute("uv", new THREE.Float32BufferAttribute([
+    0.5, 1, 1, 1, 0.6, 0.6, 0, 0, 0, 1, 1, 0, 0.5, 0.5,
+  ], 2));
+  const map = new THREE.Texture();
+  const terrain = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map }));
+  const apron = horizon(terrain, 520, "forest");
+  const { position, uv, color } = apron.geometry.attributes;
+  expect(apron.material.map).toBe(map);
+  expect(position.array.every(Number.isFinite)).toBe(true);
+  expect(Array.from(position.array.slice(0, 15))).toEqual([
+    -5, 1, -5, 5, 7, -5, 5, 4, 5, 0, 3, 5, -5, 2, 5,
+  ]);
+  expect(uv.getX(3)).toBe(0.5);
+  expect(uv.getY(3)).toBe(1);
+  expect(color.getW(0)).toBe(0);
+  expect(color.getW(color.count - 1)).toBe(1);
+  expect(apron.geometry.attributes.normal.getY(1)).toBeGreaterThan(0);
+  apron.geometry.dispose();
+  apron.material.dispose();
+  studio.disposeTree(terrain);
 });
 
 test("shadow map is reused until the camera crosses its central zone", () => {

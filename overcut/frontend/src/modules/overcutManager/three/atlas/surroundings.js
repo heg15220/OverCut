@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import crowdData from "../../data/balance/crowd.json";
 import { createCrowd } from "../crowd";
+import { createAtlasCrowdMesh } from "./spectatorMesh";
 import { seededStream } from "../crowd/crowdModel";
 import { batchesFor, layoutFor, localPoint } from "./surroundingsLayout";
 import { plantVerges } from "./surroundingsFlora";
@@ -296,11 +297,13 @@ export const buildSurroundings = (site) => {
   return group;
 };
 
+export const createAtlasCrowd = (context, data = crowdData) => createCrowd(context, data, createAtlasCrowdMesh);
+
 // RF-3D-01/02. A GLB already includes the treads. Recreate only the animated
 // spectators and flags from the same stand coordinates and seed.
 export function atlasCrowd(site, stands, geometry = false) {
   const accents = palettes[site.landscape] || palettes.grassland;
-  const crowd = createCrowd({
+  const crowd = createAtlasCrowd({
     circuitId: String(site.id), year: 2026, quality: "medium", seed: "atlas:" + site.id,
     teams: accents.map((color, i) => ({ id: "supporters-" + i, color })),
   });

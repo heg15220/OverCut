@@ -1,0 +1,19 @@
+{
+  "note": "RF-3D-03/04, RF-SIM-10, RNF-05/07, SRS §7.2. Convención de pintado de la malla Atlas survey-5. El centro del coche queda a carToFrontLineM de la raya. En tierra se conserva la misma separación sin pintar. Las columnas se miden desde el eje geográfico.",
+  "frontLineM": 8,
+  "pitchM": 7.5,
+  "columnShareOfHalf": 0.46,
+  "marks": 20,
+  "metresPerMark": 32,
+  "camera": {
+    "note": "Diseño de cámara virtual. Distancia y altura en metros. Se acerca a meta hasta ver ambas primeras plazas y los cinco focos. Una recta corta puede exigir un objetivo más angular.",
+    "minM": 14,
+    "preferredM": 60,
+    "maxRoadOffset": 0.85,
+    "baseM": 0.32,
+    "headM": 0.91,
+    "shoulderM": 0.9,
+    "clearM": 0.1,
+    "skipM": 0.5
+  }
+}

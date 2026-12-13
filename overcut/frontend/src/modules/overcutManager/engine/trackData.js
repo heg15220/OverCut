@@ -28,6 +28,7 @@
 
 import calibrated from "../data/splines.json";
 import raceSim from "../data/balance/race-sim.json";
+import atlasGrid from "../data/balance/atlas-grid.json";
 import physicsData from "../data/balance/race-physics.json";
 import { lineCurvature, minCurvatureLine } from "./racingLineSolver";
 import { poseAt } from "./trackGeometry";
@@ -397,7 +398,15 @@ export const gridOf = (circuit, splines = calibrated.splines || {}) => {
   const spline = id ? splines[id] : null;
   const g = spline?.grid;
   let grid;
-  if (g && Number.isFinite(g.poleM) && g.slotPitchM > 0 && Number.isFinite(g.poleColumnM) && Number.isFinite(g.otherColumnM)) {
+  if (circuit.atlasId && circuit.atlasWidth > 0) {
+    // All Atlas paint, including on banked ovals, is symmetric about the
+    // mapped centreline. A grid relative to the racing line slid off it.
+    const column = circuit.atlasWidth * 0.5 * atlasGrid.columnShareOfHalf;
+    grid = {
+      source: "atlas", poleM: -atlasGrid.frontLineM - GRID.carToFrontLineM,
+      pitchM: atlasGrid.pitchM, fromCentre: true, startLineM: 0, columns: [-column, column],
+    };
+  } else if (g && Number.isFinite(g.poleM) && g.slotPitchM > 0 && Number.isFinite(g.poleColumnM) && Number.isFinite(g.otherColumnM)) {
     // start-procedure.md §2: each box where it is painted (paintedOnEngine) - its own metre along the engine's lap
     // and the sideways gap between the measured spline and the engine's smoothed centreline there - so the column
     // measured from the spline lands on the paint. Before, the painted metres were scaled by the ratio of the two lap
@@ -445,7 +454,7 @@ export const gridOf = (circuit, splines = calibrated.splines || {}) => {
  */
 export const startLineShareOf = (circuit, fallback = 0) => {
   const g = gridOf(circuit);
-  if (g.source !== "mesh") return fallback;
+  if (g.source !== "mesh" && g.source !== "atlas") return fallback;
   return (((g.startLineM / circuit.length) % 1) + 1) % 1;
 };
 

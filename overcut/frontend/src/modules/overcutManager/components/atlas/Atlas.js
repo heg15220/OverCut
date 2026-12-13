@@ -6,6 +6,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { locale, t } from "../texts";
 import { IconArrowLeft, IconAlert, IconPause, IconPlay, IconFlag, IconCamera } from "../icons";
 import { catalog, loadSite } from "./atlasData";
+import models from "../../data/atlasModels.json";
+import { atlasSunSite } from "../../engine/atlasSun";
 import AtlasView from "./AtlasView";
 import "./atlas.css";
 
@@ -197,6 +199,8 @@ function Profile({ site, track, marker, progress, jump }) {
 function Credits({ site }) {
   const { geometrySource: geometry, elevationSource: elevation } = site;
   const sources = [geometry, elevation].join(" ");
+  const survey = models.models[site.id]?.survey;
+  const sun = atlasSunSite(site.id);
   const estimate = t("Estimación", "Estimate");
   const source = value => value === "approximate" ? estimate : value || "—";
   return (
@@ -209,6 +213,44 @@ function Credits({ site }) {
         <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">© OpenMapTiles</a>
       </>}
       <span>{t("Elevación", "Elevation")} · {source(elevation)}</span>
+      {survey && <>
+        <a href={survey.imageUrl} target="_blank" rel="noreferrer">{t("Imagen", "Imagery")} · {survey.image}</a>
+        <details className="at-survey">
+          <summary>{t("Entorno 3D", "3D surroundings")} · {number(survey.landscapeM / 1000, 1)} {t("km de lado", "km across")}</summary>
+          <dl>
+            {sun && <div><dt>{t("Zona horaria", "Time zone")}</dt><dd>{sun.tz}</dd></div>}
+            <div><dt>{t("Muestreo de imagen local", "Local imagery sampling")}</dt><dd>{number(survey.sampleM, 2)} m/px</dd></div>
+            <div><dt>{t("Edificios", "Buildings")}</dt><dd>{number(survey.buildings)}</dd></div>
+            <div><dt>{t("Árboles", "Trees")}</dt><dd>{number(survey.trees)}</dd></div>
+            {[
+              [t("Alturas de inventario", "Inventory heights"), survey.municipalTreeHeights],
+              [t("Alturas de láser", "Laser heights"), survey.laserTreeHeights],
+              [t("Copas según Vicmap", "Vicmap canopy heights"), survey.vicmapTreeHeights],
+              [t("Alturas de fotogrametría", "Photogrammetric heights"), survey.photogrammetricTreeHeights],
+              [t("Alturas estimadas por modelo de copas", "Modelled canopy heights"), survey.estimatedCanopyHeights],
+              [t("Otras alturas estimadas", "Other estimated heights"), survey.trees - survey.municipalTreeHeights -
+                survey.laserTreeHeights - survey.photogrammetricTreeHeights - survey.estimatedCanopyHeights -
+                (survey.vicmapTreeHeights || 0)],
+            ].filter(([, count]) => count > 0).map(([label, count]) => (
+              <div key={label}><dt>{label}</dt><dd>{number(count)}</dd></div>
+            ))}
+          </dl>
+          {t("El muestreo indica la separación de los píxeles de la textura local. La resolución de origen puede ser inferior.",
+            "Sampling is the pixel spacing of the local texture. Source resolution may be lower.")}
+        </details>
+        {survey.terrain && <span>{t("Datos de altura", "Height data")} · {survey.terrain}</span>}
+        <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noreferrer">© Overture Maps</a>
+        <a href="https://www.iana.org/time-zones/tz-link" target="_blank" rel="noreferrer">IANA tzdata</a>
+        <a href="https://github.com/evansiroky/timezone-boundary-builder" target="_blank" rel="noreferrer">Timezone Boundary Builder · ODbL</a>
+        <a href="https://esa-worldcover.org/en/data-access" target="_blank" rel="noreferrer">© ESA WorldCover project 2021</a>
+        <span>Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium</span>
+        {survey.estimatedCanopyHeights > 0 && <span>© Meta / WRI · High Resolution Canopy Height (2024)</span>}
+        {survey.vicmapTreeHeights > 0 && <span>© State of Victoria · Vicmap Vegetation (CC BY 4.0)</span>}
+        {site.id === 95 && <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">© GeoSampa · CC BY-SA 4.0</a>}
+        {[37, 54].includes(site.id) && <a href="https://kartverket.no/api-og-data/vilkar-for-bruk" target="_blank" rel="noreferrer">© Kartverket</a>}
+      </>}
+      {(survey?.landscapeM > 0 || /mapterhorn/i.test(sources)) &&
+        <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noreferrer">{t("Proveedores de Mapterhorn", "Mapterhorn providers")}</a>}
       {(site.terrain?.cover || /openstreetmap|osm|opentrackdata/i.test(sources)) &&
         <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors · ODbL</a>}
       {/opentrackdata/i.test(sources) &&
@@ -220,7 +262,8 @@ function Credits({ site }) {
       <a href={(process.env.PUBLIC_URL || "") + "/atlas-credits.txt"} target="_blank" rel="noreferrer">
         {t("Fuentes y licencias", "Sources and licences")}
       </a>
-      <span>{t("Elevación modelada sobre el terreno. Entorno y acabados recreados.", "Terrain-based elevations. Scenery and surfaces are illustrative.")}</span>
+      <span>{t("Reconstrucción geográfica. Las alturas, la fecha de las imágenes y el detalle varían por zona.",
+        "Geographic reconstruction. Heights, imagery dates and detail vary by area.")}</span>
     </footer>
   );
 }

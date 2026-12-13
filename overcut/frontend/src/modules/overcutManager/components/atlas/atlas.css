@@ -248,6 +248,13 @@
 }
 .at-source a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .at-source a:hover { color: var(--mn-accent); }
+.at-survey { min-width: 0; }
+.at-survey summary { cursor: pointer; color: var(--mn-text); font-weight: 600; }
+.at-survey summary::marker { color: var(--mn-accent); }
+.at-survey[open] { flex-basis: 100%; padding-block: 4px; }
+.at-survey dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 1px; }
+.at-survey dl div { background: var(--mn-surface-1); padding: 8px; }
+.at-survey dd { margin: 4px 0 0; color: var(--mn-text); font-variant-numeric: tabular-nums; }
 @container (max-width: 900px) {
   .at-body { grid-template-columns: minmax(0, 1fr); }
   .at-catalog { position: static; }

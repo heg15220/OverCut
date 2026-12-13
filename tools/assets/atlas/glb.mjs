@@ -3,7 +3,7 @@
 import "../engine_loader.mjs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, unlinkSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import sharp from "sharp";
@@ -13,14 +13,16 @@ import { MeshoptEncoder, MeshoptDecoder } from "meshoptimizer";
 
 const frontend = new URL("../../../overcut/frontend/", import.meta.url);
 const manager = new URL("src/modules/overcutManager/", frontend);
-const { buildRoad } = await import(new URL("three/atlas/road.js", manager));
-const { buildSurroundings } = await import(new URL("three/atlas/surroundings.js", manager));
+const { buildRoad, ribbonFrames } = await import(new URL("three/atlas/road.js", manager));
+const { mappedForest, instanceStream, fromBlender } = await import("./components.mjs");
 const { Matrix4, Vector3, Quaternion, DoubleSide, RepeatWrapping } = await import(
   new URL("node_modules/three/build/three.module.js", frontend)
 );
 const cache = fileURLToPath(new URL("../.cache/atlas-models/", import.meta.url));
-const data = fileURLToPath(new URL("data/", manager));
-const destination = fileURLToPath(new URL("public/manager-assets/circuits/atlas/", frontend));
+const stage = fileURLToPath(new URL("../.cache/atlas-stage/",import.meta.url));
+const data = join(stage,"data");
+const destination = join(stage,"web");
+const foundation=process.argv.includes("--foundation");
 const ktx = process.env.TOKTX || fileURLToPath(new URL("../.cache/ktx/bin/toktx.exe", import.meta.url));
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const catalog = JSON.parse(readFileSync(join(data, "atlasCatalog.json"))).filter((e) => e.available);
@@ -31,14 +33,29 @@ await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready]);
 
 // A lossless PNG edition remains importable by DCC tools without Basis or
 // meshopt support. KTX2 is encoded once per unique tile for the web edition.
+function publishTile(part, file) {
+  // Jobs generating the same shared texture can finish in any order.
+  // Never read a partial KTX2 or PNG from another process.
+  try { renameSync(part, file); }
+  catch (error) {
+    if (!existsSync(file) || !readFileSync(file).equals(readFileSync(part))) throw error;
+    unlinkSync(part);
+  }
+}
 async function image(map) {
-  const { width, height, data: pixels } = map.image;
+  const source=map.userData?.blenderFile;
+  const {width,height,data:pixels}=source?{data:readFileSync(source)}:map.image;
   const linear = map.colorSpace !== "srgb";
   const key = join(cache, "tiles", digest(pixels) + (linear ? "-linear" : "-srgb"));
-  if (!existsSync(key + ".ktx2")) {
+  if(!existsSync(key+".png")){
     const raw = { width, height, channels: 4 };
-    const png = await sharp(pixels, { raw }).png().toBuffer();
-    writeFileSync(key + ".png", png);
+    const png = source ? pixels : await sharp(pixels, { raw }).png().toBuffer();
+    const part=key+"."+process.pid+".png";
+    writeFileSync(part,png);
+    publishTile(part,key+".png");
+  }
+  if(!foundation && !existsSync(key+".ktx2")){
+    const part=key+"."+process.pid+".ktx2";
     execFileSync(
       ktx,
       [
@@ -46,32 +63,61 @@ async function image(map) {
         "--encode",
         "uastc",
         "--uastc_quality",
-        "2",
+        source ? "1" : "2",
         "--threads",
-        "1",
+        source ? "3" : "1",
         "--zcmp",
         "5",
         "--genmipmap",
         "--assign_oetf",
         "srgb",
-        key + ".ktx2",
+        part,
         key + ".png",
       ],
       { windowsHide: true },
     );
+    publishTile(part,key+".ktx2");
   }
   return key;
 }
 
 async function make(site) {
-  const road = buildRoad(site),
-    scenery = buildSurroundings(site);
+  const dir=join(stage,"scene",String(site.id));
+  const read=name=>JSON.parse(readFileSync(join(dir,name+".json")));
+  const survey=read("survey");
+  const constructed=foundation?null:read("blender");
+  if(site.id!==survey.id || (constructed&&constructed.id!==site.id)) throw Error("Site mismatch");
+  if(!foundation) {
+    if(JSON.stringify(constructed.inputs)!==JSON.stringify(survey.sources))throw Error("Stale Blender model "+site.id);
+    const bytes=readFileSync(join(dir,"canopy.f32"));
+    if(bytes.length!==survey.trees.length*4)throw Error("Stale canopy "+site.id);
+    survey.trees.forEach((point,i)=>{point[2]=bytes.readFloatLE(i*4);});
+  }
+  const visible = ribbonFrames(site);
+  const rows = read("frames").ribbons;
+  if (!rows || rows.length !== visible.length || rows.some(([x,z],i)=> x!==visible[i].x || z!==visible[i].z))
+    throw Error("Run frames.mjs again for " + site.id);
+  const road = buildRoad(site,visible), scenery = mappedForest(survey);
+  const transfers=[];
+  // The georeferenced apron and relief, barriers, buildings, water and
+  // bleachers are authored in Blender. Keep the shared driving strip.
+  for(const old of [...road.children]){
+    if(/^atlas-(asphalt|dirt|kerb|paint)$/.test(old.name))continue;
+    old.removeFromParent();
+    old.dispose?.();
+    old.material.map?.dispose();
+    old.material.dispose();
+    old.geometry.dispose();
+  }
+  for(const info of constructed?.meshes||[]){
+    (info.group==="road"?road:scenery).add(fromBlender(dir,info));
+  }
   const doc = new Document(),
     buffer = doc.createBuffer();
   const scene = doc.createScene(site.name);
   doc.getRoot().setDefaultScene(scene);
   doc.getRoot().getAsset().copyright =
-    "OverCut | Map data © OpenStreetMap contributors (ODbL), OpenTrackData, OpenFreeMap, OpenMapTiles, Mapzen. See atlas-credits.txt";
+    "OverCut | © OpenStreetMap contributors, Overture Maps Foundation and contributors, OpenMapTiles. "+survey.source+" / "+site.elevationSource+". See atlas-credits.txt";
   scene.setExtras({
     atlasId: site.id,
     lat: site.lat,
@@ -79,10 +125,14 @@ async function make(site) {
     heightBase: site.heightBase,
     closed: site.closed,
     geometrySource: site.geometrySource,
-    stands: scenery.userData.stands,
+    stands: constructed?.stands||[],
+    source:survey.source,
+    construction:constructed?.stats,
+    registration:survey.sources,
+    build:constructed?.version,
   });
-  const instancing = doc.createExtension(EXTMeshGPUInstancing).setRequired(true);
-  const images = [];
+  const instancing = foundation?null:doc.createExtension(EXTMeshGPUInstancing).setRequired(true);
+  const images = [], byFile=new Map();
   const attr = (array, size) =>
     doc
       .createAccessor()
@@ -114,11 +164,12 @@ async function make(site) {
     if (mat.alphaTest) material.setAlphaMode("MASK").setAlphaCutoff(mat.alphaTest);
     if (mat.map) {
       const file = await image(mat.map);
-      const tex = doc
-        .createTexture(name)
-        .setMimeType("image/png")
-        .setImage(readFileSync(file + ".png"));
-      images.push({ tex, file });
+      let tex = byFile.get(file);
+      if(!tex){
+        tex = doc.createTexture(name).setMimeType("image/png").setImage(readFileSync(file + ".png"));
+        images.push({ tex,file });
+        byFile.set(file,tex);
+      }
       material.setBaseColorTexture(tex);
       material
         .getBaseColorTextureInfo()
@@ -145,12 +196,18 @@ async function make(site) {
     if (color) prim.setAttribute("COLOR_0", rgb(color.array));
     if (uv && mat.map) prim.setAttribute("TEXCOORD_0", attr(uv.array, 2));
     const node = doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(prim));
-    node.setExtras({ castShadow: mesh.castShadow, receiveShadow: mesh.receiveShadow });
+    const planes = mat.map?.userData.canopyPlanes;
+    node.setExtras({ castShadow: mesh.castShadow, receiveShadow: mesh.receiveShadow,
+      ...(planes && !foundation ? { canopyPlanes: planes } : {}) });
     parent.addChild(node);
     const count = mesh.isInstancedMesh ? mesh.count : 1;
     triangles += ((geo.index?.count || position.count) / 3) * count;
     instances += count;
     if (!mesh.isInstancedMesh) return;
+    if(foundation){
+      transfers.push(instanceStream(mesh,dir));
+      return;
+    }
     const translation = new Float32Array(count * 3),
       scale = new Float32Array(count * 3),
       rotation = new Float32Array(count * 4);
@@ -174,8 +231,12 @@ async function make(site) {
       const parent = doc.createNode(group.name);
       scene.addChild(parent);
       for (const item of group.children) if (item.isMesh) await add(item, parent);
-      const treads = group.getObjectByName("crowd-stands");
-      if (treads) await add(treads.children[0], parent, "atlas-grandstands");
+    }
+    if(foundation){
+      const base=await io.writeBinary(doc);
+      writeFileSync(join(dir,"foundation.glb"),base);
+      writeFileSync(join(dir,"inputs.json"),JSON.stringify({transfers,sha256:digest(base),sources:survey.sources}));
+      return {bytes:base.length,maxDeviationM:"input"};
     }
     const filename =
       String(site.id).padStart(3, "0") +
@@ -188,8 +249,17 @@ async function make(site) {
         .replace(/-$/, "") +
       ".glb";
     const master = await io.writeBinary(doc);
-    writeFileSync(join(cache, "masters", filename), master);
-    for (const { tex, file } of images) tex.setMimeType("image/ktx2").setImage(readFileSync(file + ".ktx2"));
+    writeFileSync(join(stage, "masters", filename), master);
+    for (const { tex, file } of images) {
+      const payload = readFileSync(file + ".ktx2");
+      // A KTX2 decoder alone accepts partial blocks, but D3D11 rejects
+      // BCn uploads whose base dimensions are not both multiples of 4.
+      const width = payload.readUInt32LE(20), height = payload.readUInt32LE(24);
+      if (!width || !height || width % 4 || height % 4) {
+        throw Error(`${filename}: ${tex.getName()} invalid KTX2 extent ${width}x${height}`);
+      }
+      tex.setMimeType("image/ktx2").setImage(payload);
+    }
     doc.createExtension(KHRTextureBasisu).setRequired(true);
     doc
       .createExtension(EXTMeshoptCompression)
@@ -207,6 +277,7 @@ async function make(site) {
       instances,
       textures: images.length,
       maxDeviationM: Math.ceil(deviation * 10000) / 10000,
+      build:constructed.version,
     };
   } finally {
     scenery.userData.dispose();
@@ -245,22 +316,23 @@ async function verify(site, bytes) {
     if (!p) throw Error("Missing row " + site.id + " " + x + " " + z);
     max = Math.max(max, Math.hypot(x - p[0], y - p[1], z - p[2]));
   }
-  if (max > 2) throw Error("SRS §7.2 " + site.name);
+  if (max > 0.01) throw Error("SRS §7.2 " + site.name);
   return max;
 }
 
-for (const folder of [destination, join(cache, "masters"), join(cache, "tiles")])
+for (const folder of [destination, join(stage, "masters"), join(cache, "tiles")])
   mkdirSync(folder, { recursive: true });
-const ids = process.argv.slice(2).map(Number);
+const ids = process.argv.slice(2).filter(s=>/^\d+$/.test(s)).map(Number);
 const models = {};
 for (const entry of catalog) {
   if (ids.length && !ids.includes(entry.id)) continue;
   const site = { ...entry, ...JSON.parse(readFileSync(join(data, "atlas", entry.id + ".json"))) };
   const item = await make(site);
   models[entry.id] = item;
-  console.log(entry.id, entry.name, item.bytes, item.maxDeviationM);
+  if(!foundation)writeFileSync(join(stage,"scene",String(site.id),"web.json"),JSON.stringify(item));
+  console.log(entry.id,entry.name,item.bytes,item.maxDeviationM);
 }
-if (!ids.length) {
+if (!ids.length && !foundation) {
   const hash = digest(JSON.stringify(models)).slice(0, 16);
   writeFileSync(
     join(data, "atlasModels.json"),

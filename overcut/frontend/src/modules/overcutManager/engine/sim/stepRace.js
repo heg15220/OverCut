@@ -2828,7 +2828,8 @@ const formGrid = (state) => {
       return;
     }
     if (front - sim.P[i] >= 1) return;
-    const slot = lap - (balance.grid.poleBackMetres + k * balance.grid.gapMetres) / tables.length;
+    const slot = sim.side.track.atlasId ? lap + gridSlotOf(sim.side.track, k).P
+      : lap - (balance.grid.poleBackMetres + k * balance.grid.gapMetres) / tables.length;
     if (slot > sim.laps[i]) sim.red.slot[i] = slot;
   });
 };

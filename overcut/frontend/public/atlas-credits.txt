@@ -1,24 +1,80 @@
-OverCut Manager — Circuit Atlas / Atlas de circuitos
+OverCut Manager — Atlas de circuitos / Circuit Atlas
+Corte de reconstrucción 2026-12-13 · Reconstruction snapshot
 
-Atlas database (atlasCatalog.json and data/atlas/*.json)
-Open Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/
-https://github.com/heg15220/OverCut/tree/wp/overtake-ai/overcut/frontend/src/modules/overcutManager/data
+Se han adaptado las fuentes mediante recorte, reproyección, registro,
+interpolación, clasificación de cubierta, ajuste de rasantes y modelado.
+Las fechas, muestras y referencias varían por sede. Parte de las estructuras,
+anchuras, peraltes, materiales y posiciones de salida son estimaciones visuales.
+La separación entre vértices no equivale a la exactitud del levantamiento.
+Cada pista, textura y conjunto de datos conserva las atribuciones aplicables.
 
-Map data © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
-Track geometry © OpenTrackData, derived from © OpenStreetMap contributors (ODbL).
+Sources were cropped, reprojected, registered, interpolated and adapted for
+surface and scenery modelling. The edition and precision differ by venue.
+No endorsement by the contributing public bodies is implied.
+Source and derivation records accompany the release.
+https://github.com/heg15220/overcut-manager-assets/releases/tag/atlas-20261213-survey
+https://github.com/heg15220/OverCut/tree/atlas-20261213-survey/tools/assets/atlas
+
+Geographic database and derived vector layers — ODbL 1.0
+https://opendatacommons.org/licenses/odbl/1-0/
+© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+© OpenTrackData derived from OpenStreetMap
 https://github.com/chendo/opentrackdata/releases/tag/v0.1.0
-Land cover and building footprints from OpenFreeMap, © OpenMapTiles,
-data © OpenStreetMap contributors. https://openfreemap.org/ https://openmaptiles.org/
-Elevation from Mapzen Terrain Tiles on AWS.
-https://registry.opendata.aws/terrain-tiles/
-https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+OpenFreeMap https://openfreemap.org/ © OpenMapTiles https://openmaptiles.org/
+© Overture Maps Foundation and contributors, release 2026-11-18.0
+https://docs.overturemaps.org/attribution/
+Building and base contributors include OpenStreetMap, Microsoft, Esri
+Community Maps, Google Open Buildings, Qian Shi et al. (2023)
+https://doi.org/10.5281/zenodo.8174931, BTN 2024 © IGN España, USGS 3DEP,
+ESA WorldCover, Daylight, ETOPO1 and GLOBathy. Additional building footprints
+© Microsoft Global ML Building Footprints, CDLA Permissive 2.0
+https://github.com/microsoft/GlobalMLBuildingFootprints
+https://cdla.dev/permissive-2-0/
 
-Venue sources, historic configurations and independent cartographic estimates
-https://github.com/heg15220/OverCut/tree/wp/overtake-ai/tools/assets/atlas
-USGS National Map imagery and Florida Department of Transportation 2011
-aerial imagery were used as geographic references. No imagery is distributed.
-Oran Park GP map reference by Will Pittenger, Wikimedia Commons.
-https://commons.wikimedia.org/wiki/File:Track_map_for_Oran_Park--Grand_Prix_circuit.svg
+Relieve y fotografía / Elevation and photography
+Mapterhorn and original providers https://mapterhorn.com/attribution/
+Selected landscapes and terrain profiles produced using Copernicus WorldDEM-30
+© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided
+under COPERNICUS by the European Union and ESA, all rights reserved.
+https://doi.org/10.5270/ESA-c5d3d65
+Hungaroring terrain and road profile based on © Lechner Knowledge Center.
+DDM25 adapted by OverCut, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+https://data.lechnerkozpont.hu/adatkor/ingyenes-domborzatmodell-25m
+USGS 3D Elevation Program and The National Map
+https://www.usgs.gov/3d-elevation-program/about-3dep-products-services
+https://registry.opendata.aws/usgs-lidar/
+NOAA Office for Coastal Management and contributing providers
+https://coast.noaa.gov/dataviewer/
+United States Department of Agriculture, National Agriculture Imagery Program
+https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip
+USGS Landsat 7 ETM+, 1 December 2002, historical imagery for Oran Park.
+Historic references include FDOT aerial photography (2008 and 2011) and the maps,
+event documentation and imagery listed in traces, periods and context.
+No assets from a third-party racing simulator are included.
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)
+processed by ESA WorldCover consortium. Zanaga et al. (2022), ESA WorldCover
+10 m 2021 v200 https://doi.org/10.5281/zenodo.7254221
+https://esa-worldcover.org/en/data-access
+https://creativecommons.org/licenses/by/4.0/
+
+Selected sites include predicted tree heights, cropped and reprojected from
+Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height
+Maps (CHM). Source imagery for CHM © 2016 Maxar. CC BY 4.0.
+https://registry.opendata.aws/dataforgood-fb-forests/
+https://creativecommons.org/licenses/by/4.0/
+
+095 São Paulo — layers distributed separately in the accompanying data files
+GeoSampa, Prefeitura Municipal de São Paulo (PMSP), orthophotography 2020.
+Cropped and adapted imagery including the terrain and apron textures remains
+under Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+Prefeitura Municipal de São Paulo (PMSP) LiDAR Point Cloud, M3DC 2017.
+The modified elevation and normalised point products retain GPL v3.0.
+The editable scene, related source data and conversion scripts are available
+with this release. Distributed without warranty.
+https://registry.opendata.aws/pmsp-lidar/
+https://www.gnu.org/licenses/gpl-3.0.html
+https://github.com/heg15220/OverCut/tree/atlas-20261213-survey/tools/assets/atlas
 
 F1 Circuits, https://github.com/bacinger/f1-circuits
 Copyright (c) 2019-2025 Tomislav Bacinger
@@ -40,3 +96,1593 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Fuentes por sede / Site sources
+
+001  Circuit Paul Ricard
+    IGN BD ORTHO | © IGN – BD ORTHO®, France, extraction 2026 | Licence Ouverte Etalab 2.0
+    https://geoservices.ign.fr/bdortho  https://www.etalab.gouv.fr/licence-ouverte-open-licence/
+    IGN France – LiDAR HD MNH / MNT 0.50 m | © IGN, LiDAR HD (MNH / MNT), données adaptées, Licence Ouverte 2.0. Vegetation and roof masks from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | Licence Ouverte / Open Licence 2.0 (heights), ODbL 1.0 (mapped masks)
+    https://cartes.gouv.fr/telechargement/IGNF_MNH-LIDAR-HD
+    https://www.etalab.gouv.fr/licence-ouverte-open-licence/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | bacinger/f1-circuits
+
+002  Winchester Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | IN_Statewide_Opt1_B2_2017 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/IN_Statewide_Opt1_B2_2017/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+003  Circuit des 24 Heures du Mans
+    IGN BD ORTHO | © IGN – BD ORTHO®, France, extraction 2026 | Licence Ouverte Etalab 2.0
+    https://geoservices.ign.fr/bdortho  https://www.etalab.gouv.fr/licence-ouverte-open-licence/
+    IGN France – LiDAR HD MNH / MNT 0.50 m | © IGN, LiDAR HD (MNH / MNT), données adaptées, Licence Ouverte 2.0. Vegetation and roof masks from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | Licence Ouverte / Open Licence 2.0 (heights), ODbL 1.0 (mapped masks)
+    https://cartes.gouv.fr/telechargement/IGNF_MNH-LIDAR-HD
+    https://www.etalab.gouv.fr/licence-ouverte-open-licence/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenTrackData
+
+004  Qualcomm Circuit at Naval Base Coronado
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    NOAA Digital Coast / USGS 3DEP | NOAA_1124 | NOAA Office for Coastal Management, Digital Coast and contributing agencies | 2026-12-12 | US Government Public Domain
+    https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/1124/index.html
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | approximate
+
+005  St Petersburg Grand Prix
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    NOAA Digital Coast / USGS 3DEP | NOAA_9480 | NOAA Office for Coastal Management, Digital Coast and contributing agencies | 2026-12-12 | US Government Public Domain
+    https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9480/index.html
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+006  Adelaide Street Circuit
+    ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
+    https://esa-worldcover.org/en/data-access  https://creativecommons.org/licenses/by/4.0/
+    City of Adelaide – Street Trees (inspection heights) | © City of Adelaide. Extracted and reprojected inspection records. | 2026-12-13 | CC BY 4.0
+    https://data.sa.gov.au/data/dataset/street-trees
+    https://creativecommons.org/licenses/by/4.0/
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | approximate
+
+007  Miami International Autodrome
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    NOAA Digital Coast / USGS 3DEP | NOAA_10338 | NOAA Office for Coastal Management, Digital Coast and contributing agencies | 2026-12-12 | US Government Public Domain
+    https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/10338/index.html
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenTrackData
+
+008  Shell V-Power Motorsports Park at The Bend
+    ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
+    https://esa-worldcover.org/en/data-access  https://creativecommons.org/licenses/by/4.0/
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+009  Autódromo Hermanos Rodriguez
+    INEGI – Mapa Base Ortofoto | Fuente: INEGI, Mapa Base Ortofoto. Mosaico recortado y reproyectado de teselas de dos niveles de resolución. Fecha del vuelo no indicada. | Términos de Libre Uso de la Información del INEGI
+    https://www.inegi.org.mx/temas/imagenes/ortoimagenes/  https://www.inegi.org.mx/inegi/terminos.html
+    INEGI México – MDE fotogramétricos de terreno y superficie 1.5 m | Fuente: INEGI, Modelos digitales de elevación E14A39C3, 2020, 1.5 m, datos procesados. Contraste con LiDAR de 5 m de 2011. Vegetation and roof masks from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | Términos de Libre Uso de la Información del INEGI (heights), ODbL 1.0 (mapped masks)
+    https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/imagen_cartografica/1_10_000/lidar/1_5m/terreno/889463846604_t.zip
+    https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/imagen_cartografica/1_10_000/lidar/1_5m/Superficie/889463843221_t.zip
+    https://www.inegi.org.mx/app/geo2/elevacionesmex/
+    https://www.inegi.org.mx/inegi/terminos.html
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    INEGI México – MDE fotogramétricos de terreno y superficie 1.5 m | OpenStreetMap
+
+010  Portland International Raceway
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | OR_OLCMetro_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/OR_OLCMetro_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+011  The Milwaukee Mile
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_WI_SEWRPC_2017_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_WI_SEWRPC_2017_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+012  Mid-Ohio Sports Car Course
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | OH_Statewide_Phase1_3_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/OH_Statewide_Phase1_3_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenTrackData
+
+013  WeatherTech Raceway Laguna Seca
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | CA_FEMA_Z4_B1_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/CA_FEMA_Z4_B1_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenTrackData
+
+014  Road America
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | WI_Oshkosh_3Rivers_B2_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/WI_Oshkosh_3Rivers_B2_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+015  Huset’s Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | SD_EasternSD_3_2020 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/SD_EasternSD_3_2020/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | USDA NAIP 2025
+
+016  Thruxton Circuit
+    Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
+    https://ckan.publishing.service.gov.uk/dataset/national-lidar-programme  https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    Environment Agency National LIDAR Programme (England) | Contains public sector information licensed under the Open Government Licence v3.0. © Environment Agency copyright and/or database right. Contains OS data © Crown copyright and database right. Building mask from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | OGL v3.0 (laser data), ODbL 1.0 (mapped building mask)
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2021/1/SU2540
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_point_cloud/2021/1/SU2540
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_vom/2021/1/SU2540
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2021/1/SU2545
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+017  Cadwell Park Circuit
+    Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
+    https://ckan.publishing.service.gov.uk/dataset/national-lidar-programme  https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    Environment Agency National LIDAR Programme (England) | Contains public sector information licensed under the Open Government Licence v3.0. © Environment Agency copyright and/or database right. Contains OS data © Crown copyright and database right. Building mask from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | OGL v3.0 (laser data), ODbL 1.0 (mapped building mask)
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2019/1/TF2575
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_point_cloud/2019/1/TF2575
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_vom/2019/1/TF2575
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2019/1/TF2580
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+018  Circuito de Navarra
+    PNOA MA CC BY 4.0 ign.es | PNOA MA CC BY 4.0 scne.es, IGN / CNIG | CC BY 4.0
+    https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities  https://creativecommons.org/licenses/by/4.0/
+    LiDAR Navarra 2024 | 5_6_2024_NAV_cam_EPSG25830 | Fuente de los datos: SITNA – Gobierno de Navarra | 2026-12-12 | CC BY 4.0
+    https://filescartografia.navarra.es/5_LIDAR/5_6_2024_NAV_cam_EPSG25830/
+    https://geoportal.navarra.es/es/aviso-legal
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+019  Oswego Speedway
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_NY_CayugaOswego_2018_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_NY_CayugaOswego_2018_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+020  Sachsenring
+    © GeoSN Sachsen DOP-RGB | Quelle: GeoSN, dl-de/by-2-0, Digitale Orthophotos Sachsen (2026) [Daten bearbeitet] | Datenlizenz Deutschland – Namensnennung – Version 2.0
+    https://www.geodaten.sachsen.de/luftbild-produkte-3995.html  https://www.govdata.de/dl-de/by-2-0
+    GeoSN Sachsen – DOM1 / DGM1 | Quelle: GeoSN, dl-de/by-2-0, Digitale Höhenmodelle Sachsen (2026) [Daten bearbeitet]. Vegetation and roof masks from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | Datenlizenz Deutschland – Namensnennung – Version 2.0 (heights), ODbL 1.0 (mapped masks)
+    https://geocloud.landesvermessung.sachsen.de/public.php/dav/files/S6wwnFwX7882sZm/dom1_33336_5628_2_sn_tiff.zip
+    https://geocloud.landesvermessung.sachsen.de/public.php/dav/files/JCcXyifaNdLDnxZ/dgm1_33336_5628_2_sn_tiff.zip
+    https://geocloud.landesvermessung.sachsen.de/public.php/dav/files/S6wwnFwX7882sZm/dom1_33336_5630_2_sn_tiff.zip
+    https://geocloud.landesvermessung.sachsen.de/public.php/dav/files/JCcXyifaNdLDnxZ/dgm1_33336_5630_2_sn_tiff.zip
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenTrackData
+
+021  Algarve International Circuit
+    Direção-Geral do Território – Ortofotomapas 2025 | Direção-Geral do Território – Ortofotomapas 2025 | CC BY 4.0
+    https://www.dgterritorio.gov.pt/novo-catalogo-de-ortofotos-de-portugal-continental-no-centro-de-dados-da-dgt  https://creativecommons.org/licenses/by/4.0/
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | bacinger/f1-circuits
+
+022  Millbridge Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_NC_Phase4_Rowan_2017_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_NC_Phase4_Rowan_2017_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+023  Misano World Circuit Marco Simoncelli
+    Regione Emilia-Romagna – Ortofoto RER 2023–2024 | Regione Emilia-Romagna, Settore Trasformazione Digitale, Sistemi Informativi e Data Governance, ortofoto RER 2023–2024 RGB, rielaborazione | CC BY 4.0
+    https://geoportale.regione.emilia-romagna.it/servizi/servizi-ogc/elenco-capabilities-dei-servizi-wms/cartografia-di-base/service-47  https://creativecommons.org/licenses/by/4.0/
+    Regione Emilia-Romagna – DTM LiDAR 0.50 m | Regione Emilia-Romagna, Settore Trasformazione Digitale, Sistemi Informativi e Data Governance, DTM RER 2023–2024, rielaborazione | CC BY 4.0
+    https://servizigis.regione.emilia-romagna.it/wcs/dtmrer2023_24?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=1&FORMAT=GeoTIFF&CRS=EPSG:7791&BBOX=794000,4873000,795000,4874000&WIDTH=2000&HEIGHT=2000
+    https://servizigis.regione.emilia-romagna.it/wcs/dtmrer2023_24?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=1&FORMAT=GeoTIFF&CRS=EPSG:7791&BBOX=794000,4874000,795000,4875000&WIDTH=2000&HEIGHT=2000
+    https://servizigis.regione.emilia-romagna.it/wcs/dtmrer2023_24?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=1&FORMAT=GeoTIFF&CRS=EPSG:7791&BBOX=794000,4875000,795000,4876000&WIDTH=2000&HEIGHT=2000
+    https://servizigis.regione.emilia-romagna.it/wcs/dtmrer2023_24?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=1&FORMAT=GeoTIFF&CRS=EPSG:7791&BBOX=795000,4873000,796000,4874000&WIDTH=2000&HEIGHT=2000
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Regione Emilia-Romagna – DTM LiDAR 0.50 m | OpenTrackData
+
+024  Autodromo Internazionale del Mugello
+    Regione Toscana – Ortofoto 2021 RGB | Regione Toscana – Ortofoto anno 2021, ripresa luglio–agosto 2021, rielaborazione | CC BY 4.0
+    https://www502.regione.toscana.it/geonetwork/regione-toscana/api/records/r_toscan%3A763cc2f1-b018-4461-b1a5-92ac14aea897  https://creativecommons.org/licenses/by/4.0/
+    Regione Toscana – DSM 2021, terreno filtrado | Regione Toscana – DSM 2021, Italian Remote Sensing S.r.l., selezione della superficie stradale | CC BY
+    https://www502.regione.toscana.it/geoscopio/geometa/html/r_toscan_c5c907bf-50cc-4a76-8787-abc547509c8d.htm
+    https://creativecommons.org/licenses/by/4.0/
+    Regione Toscana – DSM 2021, pavimentazione 1 m | Regione Toscana – DSM 2021, Italian Remote Sensing S.r.l., selezione della superficie stradale | CC BY
+    https://www502.regione.toscana.it/geoscopio/geometa/html/r_toscan_c5c907bf-50cc-4a76-8787-abc547509c8d.htm
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Regione Toscana – DSM 2021, terreno filtrado | bacinger/f1-circuits
+
+025  Slinger Speedway
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_WI_SEWRPC_2017_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_WI_SEWRPC_2017_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+026  Circuit de Lédenon
+    IGN BD ORTHO | © IGN – BD ORTHO®, France, extraction 2026 | Licence Ouverte Etalab 2.0
+    https://geoservices.ign.fr/bdortho  https://www.etalab.gouv.fr/licence-ouverte-open-licence/
+    IGN France – LiDAR HD MNH / MNT 0.50 m | © IGN, LiDAR HD (MNH / MNT), données adaptées, Licence Ouverte 2.0. Vegetation and roof masks from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | Licence Ouverte / Open Licence 2.0 (heights), ODbL 1.0 (mapped masks)
+    https://cartes.gouv.fr/telechargement/IGNF_MNH-LIDAR-HD
+    https://www.etalab.gouv.fr/licence-ouverte-open-licence/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+027  Kevin Harvick’s Kern Raceway
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | CA_SanJoaquin_7_2021 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/CA_SanJoaquin_7_2021/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap + USGS National Map / NAIP
+
+028  Circuit Park Zandvoort
+    PDOK Beeldmateriaal | Bron: Landelijke Voorziening Beeldmateriaal, Het Waterschapshuis / PDOK – Actueel_ortho25 | CC BY 4.0
+    https://www.pdok.nl/-/luchtfoto-2025-nu-beschikbaar-bij-pdok  https://creativecommons.org/licenses/by/4.0/
+    Actueel Hoogtebestand Nederland – DSM / DTM 0.50 m | Actueel Hoogtebestand Nederland (AHN), via PDOK, bewerkt. Vegetation and roof masks from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | CC0 1.0 (heights), ODbL 1.0 (mapped masks)
+    https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&FORMAT=GEOTIFF&CRS=EPSG:28992&BBOX=96000,488000,97000,489000&WIDTH=2000&HEIGHT=2000
+    https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&FORMAT=GEOTIFF&CRS=EPSG:28992&BBOX=96000,488000,97000,489000&WIDTH=2000&HEIGHT=2000
+    https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&FORMAT=GEOTIFF&CRS=EPSG:28992&BBOX=96000,489000,97000,490000&WIDTH=2000&HEIGHT=2000
+    https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&FORMAT=GEOTIFF&CRS=EPSG:28992&BBOX=96000,489000,97000,490000&WIDTH=2000&HEIGHT=2000
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+029  MotorLand Aragón
+    PNOA MA CC BY 4.0 ign.es | PNOA MA CC BY 4.0 scne.es, IGN / CNIG | CC BY 4.0
+    https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities  https://creativecommons.org/licenses/by/4.0/
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenTrackData
+
+030  Willow Springs Raceway
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_CA_SoCal_Wildfires_B2_2018_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_CA_SoCal_Wildfires_B2_2018_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+031  Circuito de Jerez – Ángel Nieto
+    PNOA MA CC BY 4.0 ign.es | PNOA MA CC BY 4.0 scne.es, IGN / CNIG | CC BY 4.0
+    https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities  https://creativecommons.org/licenses/by/4.0/
+    PNOA LiDAR Andalucía Sur 2020 | AND-S 2020, segunda cobertura | Derivado de LiDAR-PNOA 2020 CC BY 4.0 scne.es, © Instituto Geográfico Nacional y Junta de Andalucía (REDIAM) | 2026-12-12 | CC BY 4.0
+    https://pnoa.ign.es/pnoa-lidar/segunda-cobertura
+    https://www.juntadeandalucia.es/medioambiente/portal/boletin-rediam/-/blogs/disponible-la-cobertura-lidar-andalucia-2020-2021
+    https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+032  Virginia International Raceway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | VA_South_Central_B2_2017 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/VA_South_Central_B2_2017/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+033  Circuit de Nevers Magny-Cours
+    IGN BD ORTHO | © IGN – BD ORTHO®, France, extraction 2026 | Licence Ouverte Etalab 2.0
+    https://geoservices.ign.fr/bdortho  https://www.etalab.gouv.fr/licence-ouverte-open-licence/
+    IGN France – LiDAR HD MNH / MNT 0.50 m | © IGN, LiDAR HD (MNH / MNT), données adaptées, Licence Ouverte 2.0. Vegetation and roof masks from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | Licence Ouverte / Open Licence 2.0 (heights), ODbL 1.0 (mapped masks)
+    https://cartes.gouv.fr/telechargement/IGNF_MNH-LIDAR-HD
+    https://www.etalab.gouv.fr/licence-ouverte-open-licence/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+034  Lincoln Speedway
+    USDA NAIP 2022 | USDA National Agriculture Imagery Program (NAIP) 2022 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_PA_South_Central_B1_2017_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_PA_South_Central_B1_2017_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+035  Lucas Oil Speedway
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_MO_FEMAR7_North_A4_2017_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_MO_FEMAR7_North_A4_2017_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+036  Motorsport Arena Oschersleben
+    © GeoBasis-DE / LVermGeo LSA DOP20 | © GeoBasis-DE / LVermGeo LSA, 2026, dl-de/by-2-0, www.lvermgeo.sachsen-anhalt.de [Daten bearbeitet] | Datenlizenz Deutschland – Namensnennung – Version 2.0
+    https://geodatenportal.sachsen-anhalt.de/gfds/de/gdp-open-data.html  https://www.govdata.de/dl-de/by-2-0
+    LVermGeo Sachsen-Anhalt – DOM1 / DGM1 | © GeoBasis-DE / LVermGeo LSA, 2026, dl-de/by-2-0, www.lvermgeo.sachsen-anhalt.de [Daten bearbeitet]. Vegetation and roof masks from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | Datenlizenz Deutschland – Namensnennung – Version 2.0 (heights), ODbL 1.0 (mapped masks)
+    https://geodatenportal.sachsen-anhalt.de/ows_WCS_ST_DOM1?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=1&FORMAT=GeoTIFF&CRS=EPSG:25832&BBOX=655000,5765000,656000,5766000&WIDTH=1000&HEIGHT=1000
+    https://geodatenportal.sachsen-anhalt.de/ows_WCS_ST_DGM1?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=ST_DGM1&FORMAT=GeoTIFF&CRS=EPSG:25832&BBOX=655000,5765000,656000,5766000&WIDTH=1000&HEIGHT=1000
+    https://geodatenportal.sachsen-anhalt.de/ows_WCS_ST_DOM1?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=1&FORMAT=GeoTIFF&CRS=EPSG:25832&BBOX=655000,5766000,656000,5767000&WIDTH=1000&HEIGHT=1000
+    https://geodatenportal.sachsen-anhalt.de/ows_WCS_ST_DGM1?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=ST_DGM1&FORMAT=GeoTIFF&CRS=EPSG:25832&BBOX=655000,5766000,656000,5767000&WIDTH=1000&HEIGHT=1000
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+037  Rudskogen Motorsenter
+    ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
+    https://esa-worldcover.org/en/data-access  https://creativecommons.org/licenses/by/4.0/
+    Kartverket NHM DOM/DTM 1 m | © Kartverket | 2026-12-12 | CC BY 4.0
+    https://hoydedata.no/arcgis/rest/services/NHM_DOM_25833/ImageServer
+    https://hoydedata.no/arcgis/rest/services/NHM_DTM_25833/ImageServer
+    https://kartverket.no/api-og-data/vilkar-for-bruk
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+038  Fuji International Speedway
+    Virtual Shizuoka 2019 LP – orthophotography 20 cm | Virtual Shizuoka, 3D Point Cloud Data was accessed on 2026-12-13 from https://registry.opendata.aws/virtual_shizuoka. © Shizuoka Prefecture / AIGID. Orthomosaic adapted from 2019 LP aerial photos. | CC BY 4.0
+    https://registry.opendata.aws/virtual_shizuoka/  https://creativecommons.org/licenses/by/4.0/
+    Virtual Shizuoka 2019 LP – classified LAS and 0.50 m DEM | Virtual Shizuoka, 3D Point Cloud Data was accessed on 2026-12-13 from https://registry.opendata.aws/virtual_shizuoka. © Shizuoka Prefecture / AIGID. Adapted from the 2019 LP survey.. Vegetation and roof masks from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | CC BY 4.0 (heights), ODbL 1.0 (mapped masks)
+    https://virtual-shizuoka.s3.ap-northeast-1.amazonaws.com/2019/LP/Grid/08/ME/29/08ME2984.zip
+    https://virtual-shizuoka.s3.ap-northeast-1.amazonaws.com/2019/LP/Ground/08/ME/29/08ME2984.zip
+    https://virtual-shizuoka.s3.ap-northeast-1.amazonaws.com/2019/LP/Grid/08/ME/29/08ME2985.zip
+    https://virtual-shizuoka.s3.ap-northeast-1.amazonaws.com/2019/LP/Ground/08/ME/29/08ME2985.zip
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenTrackData
+
+039  Port Royal Speedway
+    USDA NAIP 2022 | USDA National Agriculture Imagery Program (NAIP) 2022 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_PA_South_Central_B1_2017_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_PA_South_Central_B1_2017_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | USDA NAIP 2022
+
+040  Sandown International Motor Raceway
+    ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
+    https://esa-worldcover.org/en/data-access  https://creativecommons.org/licenses/by/4.0/
+    Vicmap Elevation – Melbourne Metro 1–5 m | © State of Victoria (Vicmap Elevation) | 2026-12-13 | CC BY 4.0
+    https://discover.data.vic.gov.au/dataset/vicmap-elevation-rest-api
+    https://creativecommons.org/licenses/by/4.0/
+    Vicmap Vegetation Tree Urban | 2019 aerial detections, heights from the 2017–18 LiDAR canopy model | © State of Victoria (Department of Transport and Planning). Cropped, filtered and reprojected. | 2026-12-13 | CC BY 4.0
+    https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/ArcGIS/rest/services/Vicmap_Vegetation_Tree_Urban/FeatureServer/0
+    https://discover.data.vic.gov.au/dataset/vicmap-vegetation-tree-urban-rest-api
+    https://creativecommons.org/licenses/by/4.0/
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Vicmap Elevation – Melbourne Metro 1–5 m | OpenStreetMap
+
+041  Winton Motor Raceway
+    ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
+    https://esa-worldcover.org/en/data-access  https://creativecommons.org/licenses/by/4.0/
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+042  Federated Auto Parts Raceway at I-55
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | MO_NSEMO_1_2021 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/MO_NSEMO_1_2021/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+043  LA Coliseum
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_CA_LosAngeles_2016_LAS_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_CA_LosAngeles_2016_LAS_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | approximate
+
+044  Bark River International Raceway
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_MI_13Co_Delta_C16_2015_LAS_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_MI_13Co_Delta_C16_2015_LAS_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+045  Knockhill Racing Circuit
+    Scottish Government Phase 5 LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Scottish Government, Scottish Public Sector LiDAR Phase 5, SP Energy Networks / Fugro 2020–2021. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
+    https://www.data.gov.uk/dataset/b2ad2bb5-d112-4b86-a0d6-6ec57d0ae3fb/lidar-for-scotland-phase-5-las  https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    Scottish Government – Scottish Public Sector LiDAR Phase 5 (2020–2021) | Contains public sector information licensed under the Open Government Licence v3.0. Scottish Government, Scottish Public Sector LiDAR Phase 5, SP Energy Networks / Fugro 2020–2021. British National Grid transformation via OSTN15 © Ordnance Survey.. Vegetation and roof masks from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | OGL v3.0 (heights), ODbL 1.0 (mapped masks)
+    https://srsp-open-data.s3-eu-west-2.amazonaws.com/lidar/phase-5/dtm/27700/gridded/NT09SE_50CM_DTM_PHASE5.tif
+    https://srsp-open-data.s3-eu-west-2.amazonaws.com/lidar/phase-5/laz/27700/gridded/NT0593_4PPM_LAS_PHASE5.laz
+    https://srsp-open-data.s3-eu-west-2.amazonaws.com/lidar/phase-5/laz/27700/gridded/NT0594_4PPM_LAS_PHASE5.laz
+    https://srsp-open-data.s3-eu-west-2.amazonaws.com/lidar/phase-5/laz/27700/gridded/NT0693_4PPM_LAS_PHASE5.laz
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+046  Cedar Lake Speedway
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | WI_StWide_4_StCroix_2021 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/WI_StWide_4_StCroix_2021/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+047  Chicago Street Course
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_IL_4County_Cook_2017_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_IL_4County_Cook_2017_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | approximate
+
+048  Circuit de Barcelona-Catalunya
+    PNOA MA CC BY 4.0 ign.es | PNOA MA CC BY 4.0 scne.es, IGN / CNIG | CC BY 4.0
+    https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities  https://creativecommons.org/licenses/by/4.0/
+    LiDAR territorial de Catalunya | v3r1 2021–2023 | Institut Cartogràfic i Geològic de Catalunya (ICGC) | 2026-12-12 | CC BY 4.0
+    https://datacloud.icgc.cat/datacloud/lidar-territorial/laz_unzip/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenTrackData
+
+049  Crandon International Raceway
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    NOAA Digital Coast / USGS 3DEP | NOAA_10005 | NOAA Office for Coastal Management, Digital Coast and contributing agencies | 2026-12-12 | US Government Public Domain
+    https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/10005/index.html
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+050  Fairbury Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | IL_FordIroquoisLivingston_L2_2014 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/IL_FordIroquoisLivingston_L2_2014/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | USDA NAIP 2025
+
+051  Hickory Motor Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_NC_Phase4_Catawba_2017_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_NC_Phase4_Catawba_2017_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+052  HockenheimRing
+    © LGL-BW (2026) DOP20 | LGL-BW (2026) Datenlizenz Deutschland – Namensnennung – Version 2.0, www.lgl-bw.de [Daten bearbeitet] | Datenlizenz Deutschland – Namensnennung – Version 2.0
+    https://www.lgl-bw.de/Produkte/Geodatendienste/Luftbildprodukte/  https://www.govdata.de/dl-de/by-2-0
+    LGL Baden-Württemberg – DOM1 / DGM025 | LGL-BW (2026), dl-de/by-2-0, www.lgl-bw.de [Daten bearbeitet]. Vegetation and roof masks from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | Datenlizenz Deutschland – Namensnennung – Version 2.0 (heights), ODbL 1.0 (mapped masks)
+    https://opengeodata.lgl-bw.de/data/dom1/dom1_32_467_5462_2_bw.zip
+    https://opengeodata.lgl-bw.de/data/dgm025/dgm025_32_467_5462_2_bw.zip
+    https://opengeodata.lgl-bw.de/data/dom1/dom1_32_467_5464_2_bw.zip
+    https://opengeodata.lgl-bw.de/data/dgm025/dgm025_32_467_5464_2_bw.zip
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenTrackData
+
+053  Hungaroring
+    Lechner Knowledge Center – Orthoimagery 2025, 2.5 m | Data Source: © Lechner Knowledge Center. Licensed under CC BY 4.0. Orthoimagery 2025, 2.5 m service, cropped and reprojected. | CC BY 4.0
+    https://inspire.lechnerkozpont.hu/inspire/hvd/orthoseries/manifest.json  https://creativecommons.org/licenses/by/4.0/
+    Lechner Knowledge Center · DDM25 | © Lechner Knowledge Center. DDM25, cropped and reprojected by OverCut | 2026-12-13 | CC BY 4.0
+    https://inspire.lechnerkozpont.hu/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full&id=ddm25md-8def1182-149f-49fd-b0b0-3ce27cc2601e
+    https://inspire.lechnerkozpont.hu/inspire/atom/data/ddm/out_25m.zip
+    https://data.lechnerkozpont.hu/adatkor/ingyenes-domborzatmodell-25m
+    https://creativecommons.org/licenses/by/4.0/
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Lechner Knowledge Center · DDM25 | bacinger/f1-circuits
+
+054  Lånkebanen (HellRX)
+    ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
+    https://esa-worldcover.org/en/data-access  https://creativecommons.org/licenses/by/4.0/
+    Kartverket NHM DOM/DTM 1 m | © Kartverket | 2026-12-12 | CC BY 4.0
+    https://hoydedata.no/arcgis/rest/services/NHM_DOM_25833/ImageServer
+    https://hoydedata.no/arcgis/rest/services/NHM_DTM_25833/ImageServer
+    https://kartverket.no/api-og-data/vilkar-for-bruk
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+055  Mount Washington Auto Road
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | NH_Umbagog_2016 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/NH_Umbagog_2016/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+057  Nashville Fairgrounds Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | TN_DavidsonCo_1_2022 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/TN_DavidsonCo_1_2022/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+058  Nashville Superspeedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_TN_Middle_B2_2018_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_TN_Middle_B2_2018_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+059  North Wilkesboro Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_NC_Phase4_Wilkes_2017_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_NC_Phase4_Wilkes_2017_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+060  Red Bull Ring – Spielberg
+    Land Steiermark – Orthophotos 2022–2024 | Datenquelle: Land Steiermark – data.steiermark.gv.at, Orthophotos 2022–2024, bearbeitet | CC BY 4.0
+    https://www.landesentwicklung.steiermark.at/cms/ziel/143660187/DE/  https://creativecommons.org/licenses/by/4.0/
+    Land Steiermark – Airborne Laserscanning, Oberflächen- und Geländehöhe 1 m | Datenquelle: Land Steiermark – data.steiermark.gv.at, ALS 1 m, bearbeitet. Vegetation and roof masks from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | CC BY 4.0 (heights), ODbL 1.0 (mapped masks)
+    https://www.landesentwicklung.steiermark.at/cms/beitrag/12803182/143660187/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+061  Texas Motor Speedway – 2009
+    USDA NAIP 2008 | USDA National Agriculture Imagery Program (NAIP) 2008 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | TX_Pecos_Dallas_B3_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/TX_Pecos_Dallas_B3_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap (2012)
+
+062  Weedsport Speedway
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_NY_CayugaOswego_2018_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_NY_CayugaOswego_2018_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+063  World Wide Technology Raceway (Gateway)
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | IL_HicksDome_FluorsparDist_3_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/IL_HicksDome_FluorsparDist_3_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+064  Lime Rock Park
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | CT_Statewide_B7_2016 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/CT_Statewide_B7_2016/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+065  Lernerville Speedway
+    USDA NAIP 2022 | USDA National Agriculture Imagery Program (NAIP) 2022 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | PA_WesternPA_1_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/PA_WesternPA_1_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+066  Silverstone Circuit
+    Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
+    https://ckan.publishing.service.gov.uk/dataset/national-lidar-programme  https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    Environment Agency National LIDAR Programme (England) | Contains public sector information licensed under the Open Government Licence v3.0. © Environment Agency copyright and/or database right. Contains OS data © Crown copyright and database right. Building mask from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | OGL v3.0 (laser data), ODbL 1.0 (mapped building mask)
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2019/1/SP6540
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_point_cloud/2019/1/SP6540
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_vom/2019/1/SP6540
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+067  Firebird Motorsports Park
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | AZ_MaricopaPinal_1_2020 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/AZ_MaricopaPinal_1_2020/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+068  Wild West Motorsports Park
+    USDA NAIP 2017 | USDA National Agriculture Imagery Program (NAIP) 2017 | Public domain, United States
+    https://naip-usdaonline.hub.arcgis.com/  https://www.usgs.gov/media/images/national-agriculture-imagery-program-naip
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_NV_Reno_Carson_QL2_2017_LAS_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_NV_Reno_Carson_QL2_2017_LAS_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | approximate
+
+069  Daytona International Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | FL_Peninsular_Volusia_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+070  Nürburgring Nordschleife
+    © GeoBasis-DE / LVermGeoRP DOP20 | ©GeoBasis-DE / LVermGeoRP (2026), dl-de/by-2-0, http://www.lvermgeo.rlp.de [Daten bearbeitet] | Datenlizenz Deutschland – Namensnennung – Version 2.0
+    https://geo4.service24.rlp.de/wms/rp_dop20.fcgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities  https://www.govdata.de/dl-de/by-2-0
+    LVermGeo Rheinland-Pfalz – DOM1 / DGM1 | ©GeoBasis-DE / LVermGeoRP (2026), dl-de/by-2-0, http://www.lvermgeo.rlp.de [Daten bearbeitet]. Vegetation and roof masks from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | Datenlizenz Deutschland – Namensnennung – Version 2.0 (heights), ODbL 1.0 (mapped masks)
+    https://geobasis-rlp.de/data/dom1/current/tif/dom1_32_351_5576_1_rp_2025.tif
+    https://geobasis-rlp.de/data/dgm1/current/tif/dgm1_32_351_5576_1_rp_2025.tif
+    https://geobasis-rlp.de/data/dom1/current/tif/dom1_32_351_5577_1_rp_2025.tif
+    https://geobasis-rlp.de/data/dgm1/current/tif/dgm1_32_351_5577_1_rp_2025.tif
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenTrackData
+
+071  Indianapolis Motor Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_IN_Central_MarionCo_2016_LAS_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_IN_Central_MarionCo_2016_LAS_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+072  Autódromo Internazionale Enzo e Dino Ferrari
+    Regione Emilia-Romagna – Ortofoto RER 2022 / 2023–2024 | Regione Emilia-Romagna, Settore Trasformazione Digitale, Sistemi Informativi e Data Governance, ortofoto RER 2022 e 2023–2024 RGB, mosaico rielaborato | CC BY 4.0
+    https://geoportale.regione.emilia-romagna.it/servizi/servizi-ogc/elenco-capabilities-dei-servizi-wms/cartografia-di-base/service-42  https://creativecommons.org/licenses/by/4.0/
+    Regione Emilia-Romagna – DTM LiDAR 0.50 m | Regione Emilia-Romagna, Settore Trasformazione Digitale, Sistemi Informativi e Data Governance, DTM RER 2022 e 2023–2024, rielaborazione | CC BY 4.0
+    https://servizigis.regione.emilia-romagna.it/wcs/dtmrer2023_24?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=1&FORMAT=GeoTIFF&CRS=EPSG:7791&BBOX=714000,4911000,715000,4912000&WIDTH=2000&HEIGHT=2000
+    https://servizigis.regione.emilia-romagna.it/wcs/dtmrer2023_24?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=1&FORMAT=GeoTIFF&CRS=EPSG:7791&BBOX=714000,4912000,715000,4913000&WIDTH=2000&HEIGHT=2000
+    https://servizigis.regione.emilia-romagna.it/wcs/dtmrer2023_24?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=1&FORMAT=GeoTIFF&CRS=EPSG:7791&BBOX=714000,4913000,715000,4914000&WIDTH=2000&HEIGHT=2000
+    https://servizigis.regione.emilia-romagna.it/wcs/dtmrer2023_24?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=1&FORMAT=GeoTIFF&CRS=EPSG:7791&BBOX=714000,4914000,715000,4915000&WIDTH=2000&HEIGHT=2000
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Regione Emilia-Romagna – DTM LiDAR 0.50 m | bacinger/f1-circuits
+
+073  Tsukuba Circuit
+    Geospatial Information Authority of Japan (GSI) – Seamless photo | Source: Geospatial Information Authority of Japan (GSI), 地理院タイル（全国最新写真）を加工して作成 | Public Data License 1.0, Japan
+    https://maps.gsi.go.jp/development/ichiran.html  https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html
+    GSI Japan – DEM1A / DEM5A (terrain) | Source: Geospatial Information Authority of Japan (GSI), 地理院タイル（標高タイル DEM1A / DEM5A）を加工して作成 | Public Data License 1.0, Japan
+    https://cyberjapandata.gsi.go.jp/xyz/dem1a_png/17/116479/51399.png
+    https://cyberjapandata.gsi.go.jp/xyz/dem1a_png/17/116480/51399.png
+    https://cyberjapandata.gsi.go.jp/xyz/dem1a_png/17/116481/51399.png
+    https://cyberjapandata.gsi.go.jp/xyz/dem1a_png/17/116482/51399.png
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+074  Chili Bowl
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_OK_Woodward_UTM15_B6_2016_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_OK_Woodward_UTM15_B6_2016_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | approximate
+
+075  Mount Panorama Circuit
+    NSW Spatial Services – Bathurst ADS Towns 2022 | © State of New South Wales (Department of Customer Service, Spatial Services), Bathurst ADS Towns, 12 February 2022. Adapted from NSW Imagery. Extracted 13 December 2026. | Creative Commons Attribution (NSW Imagery)
+    https://data.nsw.gov.au/data/dataset/nsw-imagery  https://data.nsw.gov.au/data/dataset/nsw-foundation-spatial-data-framework-imagery-town-aerial-imagery
+    DCS Spatial Services NSW – Bathurst DEM 5 m | © Department Customer Service, DCS Spatial Services, NSW | 2026-12-12 | CC BY 3.0 AU
+    https://portal.spatial.nsw.gov.au/portal/apps/webappviewer/index.html?id=437c0697e6524d8ebf10ad0d915bc219
+    https://creativecommons.org/licenses/by/3.0/au/
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    DCS Spatial Services NSW – Bathurst DEM 5 m | OpenTrackData
+
+076  Charlotte Motor Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP / The National Map | NC_Phase4_Cabarrus_2016 | U.S. Geological Survey, National Geospatial Program | 2026-12-13 | US Government Public Domain
+    https://www.sciencebase.gov/catalog/item/648f0d0dd34ef77fcaffb1ac
+    https://www.sciencebase.gov/catalog/item/648f0d0ed34ef77fcaffb1b8
+    https://www.sciencebase.gov/catalog/item/648f0d14d34ef77fcaffb1ea
+    https://www.sciencebase.gov/catalog/item/648f0d56d34ef77fcaffb448
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+077  Kokomo Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | IN_Statewide_Opt1_B2_2017 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/IN_Statewide_Opt1_B2_2017/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+078  Snetterton Circuit
+    Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
+    https://ckan.publishing.service.gov.uk/dataset/national-lidar-programme  https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    Environment Agency National LIDAR Programme (England) | Contains public sector information licensed under the Open Government Licence v3.0. © Environment Agency copyright and/or database right. Contains OS data © Crown copyright and database right. Building mask from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | OGL v3.0 (laser data), ODbL 1.0 (mapped building mask)
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2017/1/TM0085
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_point_cloud/2017/1/TM0085
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_vom/2017/1/TM0085
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2017/1/TM0090
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+079  Eldora Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | OH_StatewideP3_1_B21 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/OH_StatewideP3_1_B21/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+080  Knoxville Raceway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | IA_SouthCentral_2_2020 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/IA_SouthCentral_2_2020/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+081  Circuit of the Americas
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_TX_Central_B1_2017_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_TX_Central_B1_2017_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | bacinger/f1-circuits
+
+082  Detroit Grand Prix at Belle Isle
+    USDA NAIP 2020 | USDA National Agriculture Imagery Program (NAIP) 2020 | Public domain, United States
+    https://naip-usdaonline.hub.arcgis.com/  https://www.usgs.gov/media/images/national-agriculture-imagery-program-naip
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_MI_WayneCo_2017_LAS_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_MI_WayneCo_2017_LAS_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap (2021)
+
+083  Bristol Motor Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_TN_Eastern_2_16_B16_Del4_2016_LAS_2017 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_TN_Eastern_2_16_B16_Del4_2016_LAS_2017/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+084  Myrtle Beach Speedway
+    USDA NAIP 2017 | USDA National Agriculture Imagery Program (NAIP) 2017 | Public domain, United States
+    https://naip-usdaonline.hub.arcgis.com/  https://www.usgs.gov/media/images/national-agriculture-imagery-program-naip
+    NOAA Digital Coast / USGS 3DEP | NOAA_4814 | NOAA Office for Coastal Management, Digital Coast and contributing agencies | 2026-12-12 | US Government Public Domain
+    https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/4814/index.html
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap (2018)
+
+085  Pocono Raceway
+    USDA NAIP 2022 | USDA National Agriculture Imagery Program (NAIP) 2022 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | PA_Northcentral_B5_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/PA_Northcentral_B5_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+086  Southern National Motorsports Park
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | NC_HurricaneFlorence_8_2020 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/NC_HurricaneFlorence_8_2020/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+087  Circuit de Spa-Francorchamps
+    © SPW Wallonie ORTHO 2024 | Source : Service public de Wallonie (SPW) – Orthophotos 2024 (2026-01-15) | CC BY 4.0
+    https://geodata.wallonie.be/id/a12b5915-e56e-4827-8e4c-1f774934a2b1  https://creativecommons.org/licenses/by/4.0/
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenTrackData
+
+088  Williams Grove Speedway
+    USDA NAIP 2022 | USDA National Agriculture Imagery Program (NAIP) 2022 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_PA_South_Central_B1_2017_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_PA_South_Central_B1_2017_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+089  Talladega Superspeedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | AL_17Co_2_2020 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/AL_17Co_2_2020/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+090  The Bullring at LVMS
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_NV_LasVegas_QL1_2016_LAS_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_NV_LasVegas_QL1_2016_LAS_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+091  Volusia Speedway Park
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | FL_Peninsular_Volusia_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+092  Watkins Glen International
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | NY_FingerLakes_1_2020 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/NY_FingerLakes_1_2020/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenTrackData
+
+093  Autódromo Nazionale Monza
+    AgEA – Ortofoto 2024 Lombardia | Fonte: Agenzia per le Erogazioni in Agricoltura (AgEA) / MASAF, Ortofoto AgEA volo 2024, Lombardia, mosaico WMTS ritagliato e riproiettato. | CC BY 4.0
+    https://geodati.gov.it/geoportal-catalog/rest/metadata/item/agea%3AOI%3AORTOIMMAGINI%3Am005%2B-%2B%2B-%2B2026-09-25%2B13%3A30%3A51/html  https://creativecommons.org/licenses/by/4.0/
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | bacinger/f1-circuits
+
+094  Nürburgring Grand-Prix-Strecke
+    © GeoBasis-DE / LVermGeoRP DOP20 | ©GeoBasis-DE / LVermGeoRP (2026), dl-de/by-2-0, http://www.lvermgeo.rlp.de [Daten bearbeitet] | Datenlizenz Deutschland – Namensnennung – Version 2.0
+    https://geo4.service24.rlp.de/wms/rp_dop20.fcgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities  https://www.govdata.de/dl-de/by-2-0
+    LVermGeo Rheinland-Pfalz – DOM1 / DGM1 | ©GeoBasis-DE / LVermGeoRP (2026), dl-de/by-2-0, http://www.lvermgeo.rlp.de [Daten bearbeitet]. Vegetation and roof masks from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | Datenlizenz Deutschland – Namensnennung – Version 2.0 (heights), ODbL 1.0 (mapped masks)
+    https://geobasis-rlp.de/data/dom1/current/tif/dom1_32_352_5576_1_rp_2025.tif
+    https://geobasis-rlp.de/data/dgm1/current/tif/dgm1_32_352_5576_1_rp_2025.tif
+    https://geobasis-rlp.de/data/dom1/current/tif/dom1_32_352_5577_1_rp_2025.tif
+    https://geobasis-rlp.de/data/dgm1/current/tif/dgm1_32_352_5577_1_rp_2025.tif
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+095  Autódromo José Carlos Pace
+    GeoSampa – PMSP, Ortofoto 2020 RGB (CC BY-SA 4.0) | © Prefeitura do Município de São Paulo (PMSP), GeoSampa – Ortofoto 2020 RGB. The processed raster and adaptations of this imagery remain under CC BY-SA 4.0. | CC BY-SA 4.0
+    https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/geoprodam/api/records/b0046671-e190-46a8-ba1d-19f39c5bf4c8  https://creativecommons.org/licenses/by-sa/4.0/
+    Prefeitura Municipal de São Paulo (PMSP) LiDAR Point Cloud | GeoSampa M3DC 2017 | Prefeitura Municipal de São Paulo (PMSP) LiDAR Point Cloud | 2026-12-12 | GPL v3.0 (AWS register)
+    https://registry.opendata.aws/pmsp-lidar/
+    https://ept-m3dc-pmsp.s3.sa-east-1.amazonaws.com/ept.json
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+096  Limaland Motorsports Park
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | OH_Statewide_Phase1_2_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/OH_Statewide_Phase1_2_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+097  Michigan International Speedway
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | MI_LakeErie_UTM16_2010 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/MI_LakeErie_UTM16_2010/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+098  Circuit Gilles Villeneuve
+    CanElevation LiDAR RGB 2023–2024, Sentinel-2 inset | Contains information licensed under the Open Government Licence – Canada. Natural Resources Canada / Government of Quebec, CanElevation 2023–2024, reprojected RGB returns. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. | Open Government Licence – Canada + CC BY 4.0
+    https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947  https://open.canada.ca/en/open-government-licence-canada
+    CanElevation LiDAR Point Clouds | 600023_52_CMM_2023, 600023_52_CMM_2024 | Natural Resources Canada / Government of Quebec | 2026-12-12 | Open Government Licence – Canada
+    https://maps-cartes.services.geo.ca/server_serveur/rest/services/NRCan/lidar_point_cloud_canelevation_en/MapServer
+    https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947
+    https://open.canada.ca/en/open-government-licence-canada
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+099  Brands Hatch Circuit
+    Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
+    https://ckan.publishing.service.gov.uk/dataset/national-lidar-programme  https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    Environment Agency National LIDAR Programme (England) | Contains public sector information licensed under the Open Government Licence v3.0. © Environment Agency copyright and/or database right. Contains OS data © Crown copyright and database right. Building mask from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | OGL v3.0 (laser data), ODbL 1.0 (mapped building mask)
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2018/1/TQ5560
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_point_cloud/2018/1/TQ5560
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_vom/2018/1/TQ5560
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2018/1/TQ5565
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenTrackData
+
+100  Silverstone Circuit – 2008
+    Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
+    https://ckan.publishing.service.gov.uk/dataset/national-lidar-programme  https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    Environment Agency National LIDAR Programme (England) | Contains public sector information licensed under the Open Government Licence v3.0. © Environment Agency copyright and/or database right. Contains OS data © Crown copyright and database right. Building mask from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | OGL v3.0 (laser data), ODbL 1.0 (mapped building mask)
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2019/1/SP6540
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_point_cloud/2019/1/SP6540
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_vom/2019/1/SP6540
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap (2008/2012)
+
+101  Lanier National Speedway – Dirt
+    USDA NAIP 2010 | USDA National Agriculture Imagery Program (NAIP) 2010 | Public domain, United States
+    https://naip-usdaonline.hub.arcgis.com/  https://www.usgs.gov/media/images/national-agriculture-imagery-program-naip
+    USGS 3DEP LiDAR Point Clouds | ARRA-GA_LakeLanier_2010 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/ARRA-GA_LakeLanier_2010/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+102  South Boston Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | VA_South_Central_B3_2017 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/VA_South_Central_B3_2017/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap + USGS National Map / NAIP
+
+103  The Dirt Track at Charlotte
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP / The National Map | NC_Phase4_Cabarrus_2016 | U.S. Geological Survey, National Geospatial Program | 2026-12-13 | US Government Public Domain
+    https://www.sciencebase.gov/catalog/item/648f0d0dd34ef77fcaffb1ac
+    https://www.sciencebase.gov/catalog/item/648f0d13d34ef77fcaffb1da
+    https://www.sciencebase.gov/catalog/item/648f0d14d34ef77fcaffb1ea
+    https://www.sciencebase.gov/catalog/item/648f0d74d34ef77fcaffb542
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+104  Kansas Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | KS_Statewide_B16_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/KS_Statewide_B16_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+105  Phillip Island Circuit
+    ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
+    https://esa-worldcover.org/en/data-access  https://creativecommons.org/licenses/by/4.0/
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+106  Suzuka International Racing Course
+    Geospatial Information Authority of Japan (GSI) – Seamless photo | Source: Geospatial Information Authority of Japan (GSI), 地理院タイル（全国最新写真）を加工して作成 | Public Data License 1.0, Japan
+    https://maps.gsi.go.jp/development/ichiran.html  https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html
+    GSI Japan – DEM5A (terrain) | Source: Geospatial Information Authority of Japan (GSI), 地理院タイル（標高タイル DEM5A）を加工して作成 | Public Data License 1.0, Japan
+    https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/15/28810/12995.png
+    https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/15/28811/12995.png
+    https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/15/28812/12995.png
+    https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/15/28810/12996.png
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+107  Canadian Tire Motorsport Park
+    Contains information licensed under the Open Government Licence – Ontario, imagery 2018–2022 | Contains information licensed under the Open Government Licence – Ontario. Geospatial Ontario imagery 2018–2022. | Open Government Licence – Ontario
+    https://data.ontario.ca/en/dataset/open-ontario-imagery  https://www.ontario.ca/page/open-government-licence-ontario
+    CanElevation LiDAR Point Clouds | Central_East_2025 | Natural Resources Canada / Government of Ontario | 2026-12-12 | Open Government Licence – Canada
+    https://maps-cartes.services.geo.ca/server_serveur/rest/services/NRCan/lidar_point_cloud_canelevation_en/MapServer
+    https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947
+    https://open.canada.ca/en/open-government-licence-canada
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenTrackData
+
+108  Dover Motor Speedway
+    USDA NAIP 2021 | USDA National Agriculture Imagery Program (NAIP) 2021 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_DE_Snds_2013_LAS_2015 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_DE_Snds_2013_LAS_2015/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+109  Sebring International Raceway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | FL_Peninsular_FDEM_Highlands_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_FDEM_Highlands_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenTrackData
+
+110  Mobility Resort Motegi
+    Geospatial Information Authority of Japan (GSI) – Seamless photo | Source: Geospatial Information Authority of Japan (GSI), 地理院タイル（全国最新写真）を加工して作成 | Public Data License 1.0, Japan
+    https://maps.gsi.go.jp/development/ichiran.html  https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html
+    GSI Japan – DEM1A / DEM5A (terrain) | Source: Geospatial Information Authority of Japan (GSI), 地理院タイル（標高タイル DEM1A / DEM5A）を加工して作成 | Public Data License 1.0, Japan
+    https://cyberjapandata.gsi.go.jp/xyz/dem1a_png/17/116588/51225.png
+    https://cyberjapandata.gsi.go.jp/xyz/dem1a_png/17/116589/51225.png
+    https://cyberjapandata.gsi.go.jp/xyz/dem1a_png/17/116590/51225.png
+    https://cyberjapandata.gsi.go.jp/xyz/dem1a_png/17/116591/51225.png
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+111  Lucas Oil Indianapolis Raceway Park
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_IN_Central_MarionCo_2016_LAS_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_IN_Central_MarionCo_2016_LAS_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+112  Darlington Raceway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | SC_SavannahPeeDee_6_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/SC_SavannahPeeDee_6_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+113  Iowa Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | IA_NorthCentral_2_2020 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/IA_NorthCentral_2_2020/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+114  Auto Club Speedway
+    USDA NAIP 2020 | USDA National Agriculture Imagery Program (NAIP) 2020 | Public domain, United States
+    https://naip-usdaonline.hub.arcgis.com/  https://www.usgs.gov/media/images/national-agriculture-imagery-program-naip
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_CA_SoCal_Wildfires_B1_2018_LAS_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_CA_SoCal_Wildfires_B1_2018_LAS_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap (2018)
+
+115  Kentucky Speedway
+    USDA NAIP 2020 | USDA National Agriculture Imagery Program (NAIP) 2020 | Public domain, United States
+    https://naip-usdaonline.hub.arcgis.com/  https://www.usgs.gov/media/images/national-agriculture-imagery-program-naip
+    USGS 3DEP LiDAR Point Clouds | KY_Statewide_1_2021 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/KY_Statewide_1_2021/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+116  Oran Park Raceway
+    USGS Landsat 7 ETM+ 2002-12-01 | Oran Park – Landsat 7 ETM+ imagery, 1 December 2002, courtesy of the U.S. Geological Survey. Collection 1 Tier 1, WRS-2 089/084. Optical 30 m and panchromatic 15 m, combined and adapted by OverCut. | Public domain, United States
+    https://www.usgs.gov/landsat-missions/landsat-7  https://www.usgs.gov/centers/eros/data-citation/
+    DCS Spatial Services NSW – 1975, curvas de nivel de 2 m | © State of New South Wales (Spatial Services, a business unit of the Department of Customer Service NSW). For current information go to spatial.nsw.gov.au | 2026-12-12 | Creative Commons
+    https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Elevation_and_Depth_Theme_multiCRS/FeatureServer/2
+    https://data.nsw.gov.au/data/dataset/1-85ca688f5e9c43e28363dda4bbf23d42
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    DCS Spatial Services NSW – 1975, curvas de nivel de 2 m | OpenStreetMap (2008)
+
+117  New Smyrna Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | FL_Peninsular_Volusia_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+118  Donington Park Racing Circuit
+    Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
+    https://ckan.publishing.service.gov.uk/dataset/national-lidar-programme  https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    Environment Agency National LIDAR Programme (England) | Contains public sector information licensed under the Open Government Licence v3.0. © Environment Agency copyright and/or database right. Contains OS data © Crown copyright and database right. Building mask from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | OGL v3.0 (laser data), ODbL 1.0 (mapped building mask)
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2018/1/SK4020
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_point_cloud/2018/1/SK4020
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_vom/2018/1/SK4020
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2018/1/SK4025
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+119  Thompson Speedway Motorsports Park
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | CT_Statewide_B6_2016 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/CT_Statewide_B6_2016/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+120  Phoenix Raceway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | AZ_MaricopaPinal_1_2020 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/AZ_MaricopaPinal_1_2020/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+121  Texas Motor Speedway
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | TX_Pecos_Dallas_B3_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/TX_Pecos_Dallas_B3_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+122  Oulton Park Circuit
+    Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
+    https://ckan.publishing.service.gov.uk/dataset/national-lidar-programme  https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    Environment Agency National LIDAR Programme (England) | Contains public sector information licensed under the Open Government Licence v3.0. © Environment Agency copyright and/or database right. Contains OS data © Crown copyright and database right. Building mask from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | OGL v3.0 (laser data), ODbL 1.0 (mapped building mask)
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2021/1/SJ5560
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_point_cloud/2021/1/SJ5560
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_vom/2021/1/SJ5560
+    https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2021/1/SJ5565
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+123  Rockingham Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    NOAA Digital Coast / USGS 3DEP | NOAA_6209 | NOAA Office for Coastal Management, Digital Coast and contributing agencies | 2026-12-12 | US Government Public Domain
+    https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/6209/index.html
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap + NOAA / NAIP
+
+124  Okayama International Circuit
+    Geospatial Information Authority of Japan (GSI) – Seamless photo | Source: Geospatial Information Authority of Japan (GSI), 地理院タイル（全国最新写真）を加工して作成 | Public Data License 1.0, Japan
+    https://maps.gsi.go.jp/development/ichiran.html  https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html
+    GSI Japan – DEM1A / DEM5A (terrain) | Source: Geospatial Information Authority of Japan (GSI), 地理院タイル（標高タイル DEM1A / DEM5A）を加工して作成 | Public Data License 1.0, Japan
+    https://cyberjapandata.gsi.go.jp/xyz/dem1a_png/17/114400/51950.png
+    https://cyberjapandata.gsi.go.jp/xyz/dem1a_png/17/114401/51950.png
+    https://cyberjapandata.gsi.go.jp/xyz/dem1a_png/17/114402/51950.png
+    https://cyberjapandata.gsi.go.jp/xyz/dem1a_png/17/114403/51950.png
+    Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
+    https://registry.opendata.aws/dataforgood-fb-forests/
+    https://creativecommons.org/licenses/by/4.0/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+125  EchoPark Speedway (Atlanta)
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | GA_Central_5_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/GA_Central_5_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+126  Richmond Raceway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    NOAA Digital Coast / USGS 3DEP | NOAA_14835 | NOAA Office for Coastal Management, Digital Coast and contributing agencies | 2026-12-12 | US Government Public Domain
+    https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/14835/index.html
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+127  Las Vegas Motor Speedway
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_NV_LasVegas_QL1_2016_LAS_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_NV_LasVegas_QL1_2016_LAS_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+128  Martinsville Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | VA_South_Central_B2_2017 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/VA_South_Central_B2_2017/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+129  New Hampshire Motor Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | NH_Coastal_2_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/NH_Coastal_2_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+130  Concord Speedway
+    USDA NAIP 2016 | USDA National Agriculture Imagery Program (NAIP) 2016 | Public domain, United States
+    https://naip-usdaonline.hub.arcgis.com/  https://www.usgs.gov/media/images/national-agriculture-imagery-program-naip
+    USGS 3DEP / The National Map | NC_Phase4_Cabarrus_2016 | U.S. Geological Survey, National Geospatial Program | 2026-12-13 | US Government Public Domain
+    https://www.sciencebase.gov/catalog/item/648f0dc3d34ef77fcaffb77e
+    https://www.sciencebase.gov/catalog/item/648f0e40d34ef77fcaffbba4
+    https://www.sciencebase.gov/catalog/item/648f0e4fd34ef77fcaffbc0c
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap (2018)
+
+131  Chicagoland Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_IL_5County_WillCo_2014_LAS_2016 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_IL_5County_WillCo_2014_LAS_2016/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+132  Stafford Motor Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_CT_Statewide_B8_2016 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_CT_Statewide_B8_2016/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+133  Homestead Miami Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    NOAA Digital Coast / USGS 3DEP | NOAA_10338 | NOAA Office for Coastal Management, Digital Coast and contributing agencies | 2026-12-12 | US Government Public Domain
+    https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/10338/index.html
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+134  Oxford Plains Speedway
+    USDA NAIP 2023 | USDA National Agriculture Imagery Program (NAIP) 2023 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    NOAA Digital Coast / USGS 3DEP | NOAA_6264 | NOAA Office for Coastal Management, Digital Coast and contributing agencies | 2026-12-12 | US Government Public Domain
+    https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/6264/index.html
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+135  Lanier National Speedway
+    USDA NAIP 2010 | USDA National Agriculture Imagery Program (NAIP) 2010 | Public domain, United States
+    https://naip-usdaonline.hub.arcgis.com/  https://www.usgs.gov/media/images/national-agriculture-imagery-program-naip
+    USGS 3DEP LiDAR Point Clouds | ARRA-GA_LakeLanier_2010 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/ARRA-GA_LakeLanier_2010/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+136  USA International Speedway
+    USDA NAIP 2007 | USDA National Agriculture Imagery Program (NAIP) 2007 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    NOAA Digital Coast / USGS 3DEP | NOAA_71 | NOAA Office for Coastal Management, Digital Coast and contributing agencies | 2026-12-12 | US Government Public Domain
+    https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/71/index.html
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | FDOT (2008)
+
+137  Irwindale Speedway
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_CA_LosAngeles_2016_LAS_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_CA_LosAngeles_2016_LAS_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+138  Sonoma Raceway
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | CA_NorthernCA_1_B22 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/CA_NorthernCA_1_B22/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+139  Michelin Raceway Road Atlanta
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | GA_Statewide_B3_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/GA_Statewide_B3_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenTrackData
+
+140  Summit Point Motorsports Park
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | VA-WV-MD_FEMA_Region3_UTM18_2012 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/VA-WV-MD_FEMA_Region3_UTM18_2012/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+141  Barber Motorsports Park
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_AL_JeffersonCo_2013_LAS_2015 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_AL_JeffersonCo_2013_LAS_2015/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+142  Langley Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_VA_Norfolk_2013_LAS_2015 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_VA_Norfolk_2013_LAS_2015/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+143  Circuit Zolder
+    © Digitaal Vlaanderen, Orthofotomozaïek winter meest recent | Bron: Digitaal Vlaanderen – Orthofotomozaïek, middenschalig, winteropnamen, kleur, meest recent, Vlaanderen | Open data, Digitaal Vlaanderen
+    https://www.vlaanderen.be/datavindplaats/catalogus/orthofotomozaiek-middenschalig-winteropnamen-kleur-meest-recent-vlaanderen  https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/geografische-webdiensten/gebruiksrecht-en-privacyverklaring-geografische-webdiensten
+    Digitaal Hoogtemodel Vlaanderen II – DSM / DTM 1 m | Bron: Digitaal Vlaanderen, Digitaal Hoogtemodel Vlaanderen II, DSM en DTM raster 1 m, bewerkt. Vegetation and roof masks from the atlas context, © OpenStreetMap contributors and Overture Maps Foundation and contributors (ODbL). | Modellicentie voor gratis hergebruik (heights), ODbL 1.0 (mapped masks)
+    https://geo.api.vlaanderen.be/dhmv/wcs?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=DHMVII_DSM_1m&FORMAT=GeoTIFF&CRS=EPSG:31370&BBOX=211000,185000,212000,186000&WIDTH=1000&HEIGHT=1000
+    https://geo.api.vlaanderen.be/dhmv/wcs?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=DHMVII_DTM_1m&FORMAT=GeoTIFF&CRS=EPSG:31370&BBOX=211000,185000,212000,186000&WIDTH=1000&HEIGHT=1000
+    https://geo.api.vlaanderen.be/dhmv/wcs?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=DHMVII_DSM_1m&FORMAT=GeoTIFF&CRS=EPSG:31370&BBOX=211000,186000,212000,187000&WIDTH=1000&HEIGHT=1000
+    https://geo.api.vlaanderen.be/dhmv/wcs?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=DHMVII_DTM_1m&FORMAT=GeoTIFF&CRS=EPSG:31370&BBOX=211000,186000,212000,187000&WIDTH=1000&HEIGHT=1000
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    Mapterhorn | OpenStreetMap
+
+144  Five Flags Speedway
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    NOAA Digital Coast / USGS 3DEP | NOAA_8680 | NOAA Office for Coastal Management, Digital Coast and contributing agencies | 2026-12-12 | US Government Public Domain
+    https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8680/index.html
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap
+
+145  USA International Speedway – Dirt
+    USDA NAIP 2007 | USDA National Agriculture Imagery Program (NAIP) 2007 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    NOAA Digital Coast / USGS 3DEP | NOAA_71 | NOAA Office for Coastal Management, Digital Coast and contributing agencies | 2026-12-12 | US Government Public Domain
+    https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/71/index.html
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | approximate
+
+146  Phoenix Raceway – 2008
+    USDA NAIP 2010 | USDA National Agriculture Imagery Program (NAIP) 2010 | Public domain, United States
+    https://naip-usdaonline.hub.arcgis.com/  https://www.usgs.gov/media/images/national-agriculture-imagery-program-naip
+    USGS 3DEP LiDAR Point Clouds | AZ_MaricopaPinal_1_2020 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/AZ_MaricopaPinal_1_2020/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap (2012)
+
+147  Daytona International Speedway – Rallycross
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | FL_Peninsular_Volusia_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | approximate
+
+149  Pocono Raceway – 2009
+    USDA NAIP 2008 | USDA National Agriculture Imagery Program (NAIP) 2008 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | PA_Northcentral_B5_2019 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/PA_Northcentral_B5_2019/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap (2012)
+
+150  Michigan International Speedway – 2009
+    USDA NAIP 2009 | USDA National Agriculture Imagery Program (NAIP) 2009 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | MI_LakeErie_UTM16_2010 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/MI_LakeErie_UTM16_2010/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap (2012)
+
+151  Long Beach Street Circuit
+    USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | USGS_LPC_CA_LosAngeles_2016_LAS_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_CA_LosAngeles_2016_LAS_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenTrackData
+
+152  New Jersey Motorsports Park
+    USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
+    https://planetarycomputer.microsoft.com/dataset/naip  https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery
+    USGS 3DEP LiDAR Point Clouds | NJ_SouthernNJ_2018 | USGS 3DEP LiDAR Point Clouds | 2026-12-12 | US Government Public Domain
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/NJ_SouthernNJ_2018/ept.json
+    https://registry.opendata.aws/usgs-lidar/
+    © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
+    https://esa-worldcover.org/en/data-access
+    USGS 3DEP | OpenStreetMap

@@ -107,6 +107,8 @@ Reglas:
 - Si un cambio contradice el SRS, avisar y proponer la enmienda en vez de desviarse en silencio.
   Fuente original editable: https://claude.ai/artifact/2ZaMbCs2RJZtKSwU1Hugi4 (PDF en `docs/manager/`).
 
+- Atlas de circuitos (2026-12-13). El [estado de reconstrucción y los pasos de reanudación](docs/manager/ATLAS-REANUDAR.md) y la [guía de Blender](tools/assets/atlas/README.md) documentan 150 sedes y variantes geográficas, 149 disponibles para carrera personalizada. La geometría del Atlas se versiona por separado de las splines históricas. Los binarios van al repositorio privado de assets.
+
 ## Proyecto
 
 - Backend: Java 17, Spring Boot 3.1 (Maven multi-módulo: `f1Hub`, `overcut`, `overcutPredictions`). `mvn spring-boot:run` en `overcut` (puerto 8080).

@@ -43,6 +43,13 @@ test("Spa opens first. Filter by type, country or folded name without fetching h
   expect(screen.getByRole("button", { name: /El óvalo/ })).toHaveFocus();
   expect(screen.getByRole("link", { name: /OpenStreetMap/ })).toHaveAttribute("href", "https://www.openstreetmap.org/copyright");
   expect(screen.getByRole("link", { name: /Mapzen/ })).toBeVisible();
+  expect(screen.getByRole("link", { name: /Mapterhorn/ })).toBeVisible();
+  expect(screen.getByRole("link", { name: /ESA WorldCover/ })).toBeVisible();
+  fireEvent.click(screen.getByText(/Entorno 3D|3D surroundings/));
+  expect(screen.getByText(/Muestreo de imagen local|Local imagery sampling/)).toBeVisible();
+  expect(screen.getByText(/Edificios|Buildings/)).toBeVisible();
+  expect(screen.getByText("Europe/Brussels")).toBeVisible();
+  expect(screen.getByRole("link", { name: /IANA/ })).toHaveAttribute("href", "https://www.iana.org/time-zones/tz-link");
   fireEvent.change(screen.getByRole("combobox"), { target: { value: "oval" } });
   expect(screen.queryByRole("button", { name: /Spa/ })).toBeNull();
   const search = screen.getByRole("searchbox");

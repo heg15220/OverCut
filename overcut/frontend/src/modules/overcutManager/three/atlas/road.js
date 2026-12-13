@@ -1,8 +1,9 @@
 /** RF-3D-02/03/04, RNF-02/03/07, SRS §7.2. Georeferenced road and landscape. */
 import * as THREE from "three";
+import atlasGrid from "../../data/balance/atlas-grid.json";
 import { roadMaterials } from "./roadMaterials";
 import { coverAt, coverTint } from "./cover";
-import { roadProfile, roadElevation, oval, groundHeight } from "./roadTerrain";
+import { framesFor, roadProfile, roadElevation, oval, groundHeight } from "./roadTerrain";
 export { groundHeight, roadClearance } from "./roadTerrain";
 
 const palette = {
@@ -19,9 +20,11 @@ const land = [null, [0x193522, 0x527543], [0x537b39, 0x9ca74d], [0x7f7838, 0xcbb
   [0x6a6b69, 0xa39e92], [0xb89668, 0xefd2a2], [0x405e32, 0x8c894c],
   [0x1d4855, 0x3f8280], [0x55595d, 0x888a90]].map(pair => pair?.map(c => new THREE.Color(c)));
 
+export const landscapeColors = style => (palette[style] || palette.grassland).map(c => new THREE.Color(c));
+
 function landscape(grid, style, material, terrain) {
   const { n, step, heights } = grid;
-  const [a, b] = (palette[style] || palette.grassland).map(c => new THREE.Color(c));
+  const [a, b] = landscapeColors(style);
   const color = new THREE.Color();
   const background = new THREE.Color();
   const positions = new Float32Array(n * n * 3);
@@ -151,10 +154,7 @@ function protection(site, frames, group, strip, material) {
   }
 }
 
-function gridPaint(site, frames, strip) {
-  const length = frames[frames.length - 1].distance;
-  const half = site.width / 2;
-  const white = 0xfffcf4;
+function paintRectangle(frames, strip) {
   const sample = s => {
     let i = frames.length - 1;
     while (i > 1 && frames[i - 1].distance > s) i--;
@@ -164,10 +164,17 @@ function gridPaint(site, frames, strip) {
     const blend = key => a[key] + (b[key] - a[key]) * t;
     return { x: blend("x"), y: blend("y"), z: blend("z"), nx: blend("nx"), nz: blend("nz"), slope: blend("slope"), distance: s };
   };
-  const rect = (start, end, left, right, tint) => {
+  return (start, end, left, right, tint) => {
     const rows = [sample(start), sample(end)];
     strip("paint", () => [[left, 0.027, 0, tint], [right, 0.027, 1, tint]], 1, rows);
   };
+}
+
+function gridPaint(site, frames, strip) {
+  const length = frames[frames.length - 1].distance;
+  const half = site.width / 2;
+  const white = 0xfffcf4;
+  const rect = paintRectangle(frames, strip);
   const columns = 2 * Math.max(3, Math.round(site.width / 0.86));
   const size = site.width / columns;
   for (let row = 0; row < 3; row++) {
@@ -182,10 +189,17 @@ function gridPaint(site, frames, strip) {
     return;
   }
   if (site.surface === "dirt") return;
-  const count = Math.min(20, Math.floor(length / 32));
-  for (let i = 0; i < count; i++) {
-    const s = length - 8 - 7.5 * i;
-    const x = half * (i % 2 ? 0.46 : -0.46);
+  paintBoxes(site, length, rect, 0, bakedCount(length));
+}
+
+const bakedCount = length => Math.min(atlasGrid.marks, Math.floor(length / atlasGrid.metresPerMark));
+
+function paintBoxes(site, length, rect, first, count) {
+  const half = site.width / 2;
+  const white = 0xfffcf4;
+  for (let i = first; i < count; i++) {
+    const s = length - atlasGrid.frontLineM - atlasGrid.pitchM * i;
+    const x = half * (i % 2 ? atlasGrid.columnShareOfHalf : -atlasGrid.columnShareOfHalf);
     const w = Math.min(1.34, half * 0.33);
     rect(s - 0.13, s, x - w, x + w, white);
     for (const side of [-1, 1]) {
@@ -195,10 +209,84 @@ function gridPaint(site, frames, strip) {
   }
 }
 
-export function buildRoad(site) {
+// Interpolate the visible ribbons, preserving every simulation station and
+// the height and bank used by tyre contact. Limit the lateral displacement
+// of inserted rows in hairpins, where a full cubic can overshoot the survey.
+export function ribbonFrames(site, frames = roadProfile(site).frames) {
+  const rows = [];
+  for (let i = 1; i < frames.length; i++) {
+    const a = frames[i - 1], b = frames[i];
+    rows.push(a);
+    if (a.bridge || b.bridge) continue; // Pier stations also define the underside.
+    const dx = b.x - a.x, dz = b.z - a.z;
+    const chord = Math.hypot(dx, dz);
+    const turn = Math.hypot(b.nx - a.nx, b.nz - a.nz);
+    const pieces = Math.min(5, Math.ceil(chord / 1.05), Math.ceil(Math.sqrt(turn * chord / 0.075)));
+    for (let k = 1; k < pieces; k++) {
+      const t = k / pieces, u = 1 - t;
+      const at = key => a[key] * u + b[key] * t;
+      const nx = at("nx"), nz = at("nz");
+      const len = Math.hypot(nx, nz);
+      if (len < 0.5) continue;
+      const ex = t * u * (u * (a.nz * chord - dx) - t * (b.nz * chord - dx));
+      const ez = t * u * (u * (-a.nx * chord - dz) - t * (-b.nx * chord - dz));
+      const weight = 0.18 / Math.max(0.18, Math.hypot(ex, ez));
+      rows.push({ x: at("x") + ex * weight, z: at("z") + ez * weight, y: at("y"),
+        nx: nx / len, nz: nz / len, left: at("left"), right: at("right"), slope: at("slope"),
+        distance: at("distance"), bend: at("bend"), bridge: t < 0.5 ? a.bridge : b.bridge });
+    }
+  }
+  rows.push(frames[frames.length - 1]);
+  return rows;
+}
+
+// RF-SIM-10, RF-3D-03. The packaged grid is intentionally short on
+// compact ovals. Draw only the missing slots for this race, in a single
+// batch, with the same paint, curve interpolation and banking as the GLB.
+// There is no reason to generate the terrain grid or any new textures.
+export function extendGridPaint(site, road, slots, sections = null) {
+  if (!site.closed || site.surface === "dirt" || !Number.isInteger(slots) ||
+      slots <= 0 || road.getObjectByName("atlas-extra-grid")) return 0;
+  // The number painted is derived from the mesh length, which can differ
+  // from a published oval length measured near its outside wall.
+  const paint = road.getObjectByName("atlas-paint")?.material;
+  if (!paint) return 0;
+  const frames = sections?.frames || framesFor(site);
+  const length = frames[frames.length - 1].distance;
+  const first = bakedCount(length);
+  const limit = Math.min(slots, Math.floor((length - atlasGrid.frontLineM - 1.23) / atlasGrid.pitchM) + 1);
+  if (limit <= first) return 0;
+  const visible = sections?.visible || ribbonFrames(site, frames);
+  const extra = new THREE.Group();
+  const { strip, finish } = ribbons(site, visible, extra, () => paint);
+  paintBoxes(site, length, paintRectangle(visible, strip), first, limit);
+  finish();
+  const mesh = extra.children[0];
+  mesh.name = "atlas-extra-grid";
+  mesh.userData.firstSlot = first;
+  mesh.userData.endSlot = limit;
+  road.add(mesh);
+  return limit - first;
+}
+
+// Replay the exact section order written by glb.mjs, including the
+// separate final station at 1.0, mixed surfaces and optional extra boxes.
+// This visits attributes only. No rebuilding of the landscape or the GPU
+// triangles, and no loss of vertical separation at crossovers.
+export function visitRoadSections(site, visible, road, strip) {
+  pavement(site, visible, strip);
+  gridPaint(site, visible, strip);
+  const extra = road.getObjectByName("atlas-extra-grid");
+  if (extra) {
+    const rect = paintRectangle(visible, (_, ...args) => strip("extra-grid", ...args));
+    paintBoxes(site, visible[visible.length - 1].distance, rect, extra.userData.firstSlot, extra.userData.endSlot);
+  }
+}
+
+export function buildRoad(site, frames = roadProfile(site).frames) {
   const group = new THREE.Group();
   group.name = "atlas-road";
-  const { grid, frames } = roadProfile(site);
+  const { grid } = roadProfile(site);
   const material = roadMaterials(site);
   const { strip, finish } = ribbons(site, frames, group, material);
   group.add(landscape(grid, site.landscape, material("terrain"), site.terrain));

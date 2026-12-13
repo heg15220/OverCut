@@ -3,6 +3,8 @@
  * Each section has one shared frame for track, shoulders, barriers and scenery.
  * Positive banking raises the right edge. All grading is visual only.
  */
+import verges from "../../data/balance/atlas-verges.json";
+
 const cache = new WeakMap();
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const smooth = x => x * x * (3 - 2 * x);
@@ -10,7 +12,7 @@ const mix = (a, b, t) => a + (b - a) * t;
 
 export const oval = site => site.kind === "oval" || site.kind === "trioval";
 
-function framesFor(site) {
+export function framesFor(site) {
   const { points, closed } = site;
   const n = points.length;
   const half = site.width / 2;
@@ -35,6 +37,17 @@ function framesFor(site) {
     };
   });
 
+  // An oval has one outside wall around the lap. Local curvature can
+  // alternate signs on a straight even when the path is accurate to a
+  // centimetre. Use the same signed XZ area as roadside.oval_perimeter.
+  let outsideWall = 0;
+  if (closed && oval(site) && site.surface !== "dirt") {
+    const area = frames.reduce((sum, f, i) => {
+      const next = frames[(i + 1) % n];
+      return sum + f.x * next.z - next.x * f.z;
+    }, 0);
+    outsideWall = area < 0 ? 1 : -1;
+  }
   // Widen the outside of corners progressively. Bound the inside by the
   // local radius so sharp hairpins do not fold their verges over the road.
   const frame = i => frames[closed ? (i + n) % n : clamp(i, 0, n - 1)];
@@ -46,7 +59,7 @@ function framesFor(site) {
     const clearance = side => {
       const outside = smooth(clamp(-side * bend * 56, 0, 1));
       let apron = 4.2 + 11 * outside;
-      if (oval(site)) apron = side * bend < 0 ? 1.4 : 4;
+      if (outsideWall) apron = side === outsideWall ? verges.outerBySiteM[site.id] ?? verges.outerM : verges.innerM;
       if (site.kind === "street") apron = 1.4;
       if (site.kind === "hill") apron = 2;
       if (site.surface === "dirt") apron = 3.6;

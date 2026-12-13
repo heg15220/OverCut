@@ -5,7 +5,7 @@ import { circuitProfile } from "../../overcutTrayectoria/engine/circuits";
 import { makeDriver } from "./world";
 import { packCalendar, selectableTeams, worldForSeason } from "./packs/packWorld";
 import { ensureSeasonPacks } from "./packs/seasonPacks";
-import { encodePath } from "./atlasPath";
+import { elevationProfileCm, encodePath } from "./atlasPath";
 import { circuitFor } from "./venue";
 import { catalog, loadSite } from "../components/atlas/atlasData";
 import archive from "../data/customCatalog.json";
@@ -68,7 +68,7 @@ function driverSnapshot({id, year}, worlds, seed) {
 
 export function atlasRace(site) {
   return { atlasId:site.id, atlasRevision:site.revision, atlasWidth:site.width,
-    atlasPath:encodePath(site), lengthKm:(site.measured || site.length) / 1000 };
+    atlasPath:encodePath(site), atlasElevationCm:elevationProfileCm(site.points), lengthKm:(site.measured || site.length) / 1000 };
 }
 
 // RF-3D-03, RNF-06, §7.2. Only unstarted weekends may adopt a newer
@@ -79,7 +79,7 @@ export async function refreshAtlasRounds(career, fetchSite = loadSite) {
   const pending = career.world.races.slice(next).filter(race => {
     if (!race.atlasId) return false;
     const row = catalog.find(s => s.id === race.atlasId);
-    return row?.available && row.kind !== "hill" && (!row.revision || row.revision !== race.atlasRevision);
+    return row?.available && row.kind !== "hill" && (!row.revision || row.revision !== race.atlasRevision || !race.atlasElevationCm?.length);
   });
   async function load() {
     while (pending.length) {

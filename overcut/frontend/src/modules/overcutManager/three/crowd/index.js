@@ -25,7 +25,8 @@ import { proceduralStandGeometry } from "./stands";
 export { assetStandsFor, proceduralStands, proceduralStandGeometry, standSources, standsFromEntry, loadCrowdStands } from "./stands";
 export { createExcitement, fillFor, homeCarsOf, paletteFor, seatLayout, sessionKindOf } from "./crowdModel";
 
-export const createCrowd = ({ circuit = null, circuitId = null, year = 2020, session = "race", teams = [], cars = [], country = null, quality = "medium", seed = "crowd" } = {}, data = CROWD) => {
+// Atlas supplies a view-dependent renderer. Historical circuits keep their own mesh and LODs.
+export const createCrowd = ({ circuit = null, circuitId = null, year = 2020, session = "race", teams = [], cars = [], country = null, quality = "medium", seed = "crowd" } = {}, data = CROWD, makeMesh = createCrowdMesh) => {
   const group = new THREE.Group();
   group.name = "crowd-root";
   const fill = fillFor({ circuitId, year, session }, data);
@@ -94,7 +95,7 @@ export const createCrowd = ({ circuit = null, circuitId = null, year = 2020, ses
       const layoutSeed = `${seed}::${circuit?.splineId || circuit?.ref || circuitId || "circuit"}`;
       const layout = seatLayout(stands, { fill, maxFigures, seed: layoutSeed }, data);
       const dress = dressFigures(layout, { palette, flag: flags.flag, flagShare: flags.share, flagRows, seed: layoutSeed }, data);
-      mesh = createCrowdMesh({ stands, layout, dress, palette, fill, quality, seed: layoutSeed }, data);
+      mesh = makeMesh({ stands, layout, dress, palette, fill, quality, seed: layoutSeed }, data);
       group.add(mesh.group);
       stats.figures = layout.count;
       stats.flags = mesh.stats.flags;

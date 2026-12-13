@@ -50,7 +50,8 @@ export const sessionLookOf = ({ clock, raceDate, circuitId, year } = {}) => {
   if (!clock || !Number.isFinite(clock.seconds) || !raceDate) return null;
   const date = addDays(raceDate, clock.day || 0);
   if (!date) return null;
-  const site = circuitId ? siteFor({ circuitId, year, date: raceDate }) : null;
+  // A custom weekend can straddle the local change to summer time.
+  const site = circuitId ? siteFor({ circuitId, year, date: circuitId.startsWith?.("atlas-") ? date : raceDate }) : null;
   const seconds = ((Math.floor(clock.seconds) % 86400) + 86400) % 86400;
   return {
     circuitId: circuitId || null,

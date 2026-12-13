@@ -1,6 +1,8 @@
 /** RF-3D-02/03/04, RNF-02/03/07, SRS §7.2. */
 import * as THREE from "three";
-import { buildRoad, groundHeight, roadClearance } from "./road";
+import { buildRoad, groundHeight, roadClearance, ribbonFrames } from "./road";
+import { framesFor, roadProfile } from "./roadTerrain";
+import { loadSite } from "../../components/atlas/atlasData";
 
 const venue = {
   id: "banked", width: 10, closed: true, landscape: "forest", kind: "road", surface: "asphalt",
@@ -17,6 +19,28 @@ const dispose = group => group.traverse(mesh => {
   mesh.material.dispose();
   mesh.dispose?.();
 });
+
+// RF-3D-02/03 RNF-05/07 §7.2. A change of local curvature on the grid
+// must never swap the infield and the outer apron. Reverse the survey to
+// check that this holds for clockwise and anticlockwise tracks.
+test.each([[2, 1.4], [58, 3.3], [69, 2.6], [129, 3.3], [74, 3.6]])(
+  "the full outer wall of oval %i stays on one shoulder in both directions",
+  async (id, outsideM) => {
+    const site = await loadSite(id);
+    for (const points of [site.points, [...site.points].reverse()]) {
+      const frames = framesFor({ ...site, points });
+      const area = points.reduce((sum, [x, , z], i) => {
+        const [u, , v] = points[(i + 1) % points.length];
+        return sum + (x + u) * (v - z);
+      }, 0);
+      const innerM = site.surface === "dirt" ? 3.6 : 4;
+      const outside = area < 0 ? "right" : "left";
+      const inside = area < 0 ? "left" : "right";
+      expect(frames).toHaveLength(points.length + 1);
+      expect(Math.max(...frames.map(f => Math.abs(f[outside] - site.width / 2 - outsideM)))).toBeLessThan(0.001);
+      expect(Math.max(...frames.map(f => Math.abs(f[inside] - site.width / 2 - innerM)))).toBeLessThan(0.001);
+    }
+  });
 
 test("closed centreline preserves source altitudes, bank sign, UV continuity and terrain clearance", () => {
   const group = buildRoad(venue);
@@ -42,6 +66,34 @@ test("closed centreline preserves source altitudes, bank sign, UV continuity and
   const terrain = group.getObjectByName("atlas-terrain");
   const cast = new THREE.Raycaster(new THREE.Vector3(-93, 50, 86), new THREE.Vector3(0, -1, 0));
   expect(cast.intersectObject(terrain)[0].point.y).toBeCloseTo(groundHeight(venue, -93, 86));
+  dispose(group);
+});
+
+test("RF-3D-03 §7.2 smooth ribbons retain stations, tyre heights and camber with a bounded offset", () => {
+  const { frames } = roadProfile(venue);
+  const rows = ribbonFrames(venue);
+  expect(rows.length).toBeGreaterThan(frames.length);
+  const group = buildRoad(venue, rows);
+  const { position } = group.getObjectByName("atlas-asphalt").geometry.attributes;
+  expect(position.count).toBe(3 * rows.length);
+  let stop = 0;
+  rows.forEach((f, index) => {
+    expect(position.getY(3 * index + 1)).toBeCloseTo(f.y, 4);
+    if (f.distance === frames[stop].distance) {
+      expect(f).toEqual(frames[stop++]);
+      return;
+    }
+    const a = frames[stop - 1], b = frames[stop];
+    const t = (f.distance - a.distance) / (b.distance - a.distance);
+    const at = key => a[key] + (b[key] - a[key]) * t;
+    expect(t).toBeGreaterThan(0);
+    expect(t).toBeLessThan(1);
+    expect(f.y).toBeCloseTo(at("y"), 9);
+    expect(f.slope).toBeCloseTo(at("slope"), 9);
+    expect(Math.hypot(f.nx, f.nz)).toBeCloseTo(1, 9);
+    expect(Math.hypot(f.x - at("x"), f.z - at("z"))).toBeLessThanOrEqual(0.180001);
+  });
+  expect(stop).toBe(frames.length);
   dispose(group);
 });
 

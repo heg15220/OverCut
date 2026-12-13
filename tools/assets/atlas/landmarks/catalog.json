@@ -1,0 +1,3019 @@
+{
+  "1": [
+    {
+      "kind": "pitblock",
+      "name": "Pit Building I · Bâtiment principal",
+      "lon": 5.7933552,
+      "lat": 43.2516567,
+      "headingDeg": 302.34,
+      "widthM": 260.93,
+      "depthM": 53.22,
+      "heightM": 10.22,
+      "design": "ricard",
+      "bays": 29,
+      "sources": [
+        "https://www.openstreetmap.org/way/158903945",
+        "https://www.openstreetmap.org/way/158903932",
+        "https://www.circuitpaulricard.com/fr/circuit/histoire",
+        "https://cartes.gouv.fr/telechargement/IGNF_MNH-LIDAR-HD"
+      ],
+      "estimated": [
+        "bays",
+        "terrace",
+        "rearWings"
+      ],
+      "note": "Fachada hacia el carril de boxes con cubierta principal de unos 10 m y cuerpos salientes de hasta 13 m según LiDAR HD IGN 2021. Se simplifica la parte trasera de planta irregular."
+    },
+    {
+      "kind": "pitblock",
+      "name": "Pit Building II",
+      "lon": 5.7912144,
+      "lat": 43.252549,
+      "headingDeg": 307.39,
+      "widthM": 92.88,
+      "depthM": 13.14,
+      "heightM": 11.23,
+      "design": "ricardExtension",
+      "bays": 5,
+      "sources": [
+        "https://www.openstreetmap.org/way/158903942",
+        "https://www.circuitpaulricard.com/fr/circuit/histoire",
+        "https://cartes.gouv.fr/telechargement/IGNF_MNH-LIDAR-HD"
+      ],
+      "estimated": [
+        "roof",
+        "commentary",
+        "podium"
+      ],
+      "note": "Ampliación de 2010. Cinco garajes divisibles, dos cuerpos técnicos, cinco cabinas y podio. Perfil de 8–12 m según el levantamiento IGN 2021."
+    },
+    {
+      "kind": "overpass",
+      "name": "Passerelle Sud",
+      "lon": 5.7901565,
+      "lat": 43.2527856,
+      "headingDeg": 38.33,
+      "widthM": 35.76,
+      "depthM": 3.54,
+      "heightM": 7.14,
+      "crossing": true,
+      "baseM": 5.33,
+      "design": "ricard",
+      "sources": [
+        "https://www.openstreetmap.org/way/242947741",
+        "https://cartes.gouv.fr/telechargement/IGNF_MNH-LIDAR-HD"
+      ],
+      "estimated": [
+        "depthM",
+        "baseM",
+        "heightM",
+        "stairs"
+      ],
+      "note": "Pasarela de hormigón sobre el sector de salida. Trazado OSM con referencias de altura aisladas en LiDAR HD IGN. El gálibo, la barandilla y los accesos se estiman."
+    },
+    {
+      "kind": "overpass",
+      "name": "Passerelle Pinède",
+      "lon": 5.7887592,
+      "lat": 43.2535452,
+      "headingDeg": 37.03,
+      "widthM": 40.41,
+      "depthM": 3.54,
+      "heightM": 7.63,
+      "crossing": true,
+      "baseM": 5.33,
+      "design": "ricard",
+      "sources": [
+        "https://www.openstreetmap.org/way/1107731474",
+        "https://cartes.gouv.fr/telechargement/IGNF_MNH-LIDAR-HD"
+      ],
+      "estimated": [
+        "depthM",
+        "baseM",
+        "heightM",
+        "stairs"
+      ],
+      "note": "Pasarela de hormigón sobre el sector de salida. Trazado OSM con referencias de altura aisladas en LiDAR HD IGN. El gálibo, la barandilla y los accesos se estiman."
+    }
+  ],
+  "3": [
+    {
+      "kind": "wheel",
+      "name": "Grande roue de la fête foraine",
+      "lon": 0.2064616,
+      "lat": 47.945843,
+      "headingDeg": 5,
+      "widthM": 42,
+      "depthM": 18,
+      "heightM": 45,
+      "diameterM": 42,
+      "cabins": 32,
+      "cabinM": 2.05,
+      "legs": [
+        [
+          0.2063616,
+          47.9457559
+        ],
+        [
+          0.2063856,
+          47.9459405
+        ],
+        [
+          0.2065376,
+          47.9457455
+        ],
+        [
+          0.2065616,
+          47.9459301
+        ]
+      ],
+      "sources": [
+        "https://www.24h-lemans.com/en/news/seven-top-tips-to-enhance-your-24-hours-of-le-mans-experience-46610",
+        "https://www.lemans.org/media/cache/api_news_large/assets/fileuploads/62/b9/62b97f005d282.jpg",
+        "https://www.alouette.fr/insolite-une-grande-roue-en-plein-bocage-vendeen"
+      ],
+      "estimated": [
+        "lon",
+        "lat",
+        "headingDeg",
+        "widthM",
+        "depthM",
+        "legs",
+        "cabins",
+        "cabinM",
+        "diameterM"
+      ],
+      "note": "Instalación itinerante. Ubicación interpretada sobre la explanada al oeste del Porsche Experience Center junto a Maison Blanche. Puede cambiar según el año."
+    },
+    {
+      "kind": "arch",
+      "name": "Passerelle Goodyear",
+      "lon": 0.2124476,
+      "lat": 47.9578092,
+      "headingDeg": 152.96,
+      "widthM": 35.9,
+      "depthM": 6.63,
+      "heightM": 13.8,
+      "baseM": 5.7,
+      "crossing": true,
+      "sources": [
+        "https://www.openstreetmap.org/way/975419383",
+        "https://www.openstreetmap.org/way/167562784",
+        "https://www.openstreetmap.org/way/256129643",
+        "https://www.24h-lemans.com/fr/actualites/l-aco-et-goodyear-annoncent-des-ameliorations-strategiques-dans-lexperience-des-24-heures-60190"
+      ],
+      "estimated": [
+        "heightM",
+        "baseM",
+        "stairs"
+      ],
+      "note": "Puente antiguo Dunlop. El arco representa la estructura sin vinilos comerciales. Los apoyos se ajustan a la cota del tablero y taludes."
+    },
+    {
+      "kind": "pylon",
+      "name": "Tour de chronométrage",
+      "lon": 0.2078432,
+      "lat": 47.9530426,
+      "headingDeg": 1.7,
+      "widthM": 3.9,
+      "depthM": 2.1,
+      "heightM": 24,
+      "sources": [
+        "https://www.openstreetmap.org/node/7251952832"
+      ],
+      "estimated": [
+        "widthM",
+        "depthM",
+        "heightM",
+        "headingDeg",
+        "display"
+      ],
+      "note": "Mástil de tiempos en la salida de boxes. Se estima la sección y el alzado."
+    },
+    {
+      "kind": "showroom",
+      "name": "Porsche Experience Center",
+      "lon": 0.207821,
+      "lat": 47.9465528,
+      "headingDeg": 172.34,
+      "widthM": 64.16,
+      "depthM": 32.43,
+      "heightM": 13.43,
+      "sources": [
+        "https://docs.overturemaps.org/guides/buildings/",
+        "https://www.lemans.org/media/cache/api_news_large/assets/fileuploads/62/b9/62b97f005d282.jpg"
+      ],
+      "estimated": [
+        "heightM",
+        "facade"
+      ],
+      "note": "Huella y altura indicativa de Overture Buildings, voladizos y distribución visual a partir de la vista del ACO."
+    }
+  ],
+  "7": [
+    {
+      "kind": "stadium",
+      "name": "Hard Rock Stadium",
+      "lon": -80.2390258,
+      "lat": 25.95793,
+      "headingDeg": 121.68,
+      "widthM": 276.8,
+      "depthM": 247.8,
+      "heightM": 108.8136,
+      "roofM": 47.8536,
+      "portal": [
+        133.4,
+        78.8
+      ],
+      "legs": [
+        [
+          -80.2394117,
+          25.9589907
+        ],
+        [
+          -80.2378041,
+          25.9580938
+        ],
+        [
+          -80.2402475,
+          25.9577663
+        ],
+        [
+          -80.2386399,
+          25.9568694
+        ]
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/way/171419981",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/10338/index.html",
+        "https://media.miamidolphins.com/wp-content/uploads/2016/09/Hard-Rock-Stadium-Modernization.pdf#page=2"
+      ],
+      "estimated": [
+        "widthM",
+        "depthM",
+        "cableLocations",
+        "bowl",
+        "portal"
+      ],
+      "note": "Cubierta de 2016, mástiles y óculo ajustados al vuelo de 2025. Los Dolphins especifican 357 pies de altura y 200 pies sobre cubierta. El color de los asientos, las gradas y los tirantes son interpretaciones."
+    }
+  ],
+  "11": [
+    {
+      "kind": "pressbox",
+      "name": "Milwaukee Mile · Grandstand press box",
+      "lon": -88.0135392,
+      "lat": 43.0204051,
+      "headingDeg": 0,
+      "widthM": 52,
+      "depthM": 11,
+      "heightM": 29.7,
+      "design": "mile",
+      "baseM": 21.5,
+      "levels": 2,
+      "cores": [
+        -17,
+        18
+      ],
+      "boxes": [
+        [
+          -16,
+          -2,
+          7.8,
+          5.3,
+          33.6
+        ],
+        [
+          18,
+          -2,
+          7.2,
+          5.3,
+          33.3
+        ]
+      ],
+      "palette": [
+        "#325475",
+        "#dbcfc0"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_WI_SEWRPC_2017_LAS_2019/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://onmilwaukee.com/articles/milwaukeemile"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage"
+      ],
+      "note": "Cuerpo elevado unos 8 m sobre la última fila. El barrido SEWRPC muestra dos salientes posteriores de más de 33 m."
+    }
+  ],
+  "13": [
+    {
+      "kind": "bridge",
+      "name": "Start/Finish Bridge",
+      "lon": -121.7567532,
+      "lat": 36.5861282,
+      "headingDeg": 125.2,
+      "widthM": 48.768,
+      "depthM": 5.25,
+      "heightM": 10.5,
+      "baseM": 6.25,
+      "crossing": true,
+      "sources": [
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.openstreetmap.org/way/60116334",
+        "https://www.ksbw.com/article/new-finish-line-bridge-installed-over-laguna-seca-raceway/43543369"
+      ],
+      "estimated": [
+        "headingDeg",
+        "depthM",
+        "heightM",
+        "baseM",
+        "access"
+      ],
+      "note": "El nuevo puente instalado en 2023 mide 160 pies y se ha medido sobre el vuelo NAIP de 2024. La vía peatonal OSM anterior conserva el ángulo aproximado."
+    },
+    {
+      "kind": "control",
+      "name": "Tower",
+      "lon": -121.7568356,
+      "lat": 36.5866954,
+      "headingDeg": 143.81,
+      "widthM": 11.21,
+      "depthM": 10.3,
+      "heightM": 18.3,
+      "levels": 5,
+      "sources": [
+        "https://www.openstreetmap.org/way/639859962",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+      ],
+      "estimated": [
+        "heightM",
+        "roof"
+      ],
+      "note": "Torre hexagonal de cinco plantas, a partir de la planta cartográfica y una altura estimada por piso."
+    },
+    {
+      "kind": "raceoffice",
+      "name": "Start/finish building",
+      "lon": -121.7568777,
+      "lat": 36.5865314,
+      "headingDeg": 201.81,
+      "widthM": 16.42,
+      "depthM": 9.12,
+      "heightM": 3.95,
+      "sources": [
+        "https://www.openstreetmap.org/way/639859963",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+      ],
+      "estimated": [
+        "heightM",
+        "cladding"
+      ],
+      "note": "Edificio bajo junto a la torre del lado exterior de meta."
+    }
+  ],
+  "24": [
+    {
+      "kind": "pitblock",
+      "name": "Mugello · Palazzina box",
+      "lon": 11.3714118,
+      "lat": 43.9968534,
+      "headingDeg": 24.24,
+      "widthM": 249.6,
+      "depthM": 14.88,
+      "heightM": 21.44,
+      "design": "mugello",
+      "bays": 20,
+      "garageM": [
+        12,
+        12
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/way/339812256",
+        "https://www502.regione.toscana.it/geoscopio/geometa/html/r_toscan_c5c907bf-50cc-4a76-8787-abc547509c8d.htm",
+        "https://mugellocircuit.com/en/35-autodromo/pista"
+      ],
+      "estimated": [
+        "facade",
+        "controlRoom",
+        "windows"
+      ],
+      "note": "Veinte garajes de 12 × 12 m según el circuito. El DSM de Toscana 2021 registra dos cotas, unos 10 m para boxes y 21 m para la torre del extremo noreste."
+    },
+    {
+      "kind": "mugelloSpan",
+      "name": "Mugello · Passerella",
+      "lon": 11.3717025,
+      "lat": 43.9980108,
+      "headingDeg": 113.41,
+      "widthM": 78.78,
+      "depthM": 4.36,
+      "heightM": 11.46,
+      "crossing": true,
+      "baseM": 7.31,
+      "sources": [
+        "https://www.openstreetmap.org/way/612264990",
+        "https://www502.regione.toscana.it/geoscopio/geometa/html/r_toscan_c5c907bf-50cc-4a76-8787-abc547509c8d.htm",
+        "https://cdn-motosprint.corrieredellosport.it/images/2022/03/24/152233375-8badbba9-d4fb-463d-a85c-2bc9ec918089.jpg"
+      ],
+      "estimated": [
+        "baseM",
+        "depthM",
+        "heightM",
+        "columns"
+      ],
+      "note": "Galería cerrada desde la tribuna a la torre del paddock, con paneles translúcidos y estructura de tubos vista bajo el vano."
+    }
+  ],
+  "28": [
+    {
+      "kind": "pitblock",
+      "name": "Pitgebouw",
+      "lon": 4.541935,
+      "lat": 52.3897838,
+      "headingDeg": 23.01,
+      "widthM": 220.87,
+      "depthM": 27.8,
+      "heightM": 13.6,
+      "design": "zandvoort",
+      "bays": 30,
+      "extensionM": 35,
+      "sources": [
+        "https://www.openstreetmap.org/way/52473177",
+        "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0",
+        "https://www.circuitzandvoort.nl/nieuws/grootschalige-uitbreiding-en-vernieuwing-pitgebouw/",
+        "https://govigo.nl/project/circuit-zandvoort"
+      ],
+      "estimated": [
+        "heightM",
+        "bays",
+        "widthM",
+        "extension",
+        "control"
+      ],
+      "note": "Se prolonga la planta histórica de OSM 35 m hacia Tarzan según la cubierta visible en PDOK tras las obras de 2024. Las seis puertas acristaladas del anexo se modelan aparte."
+    }
+  ],
+  "31": [
+    {
+      "kind": "saucer",
+      "name": "Plataforma Mirador Ovni",
+      "lon": -6.0328592,
+      "lat": 36.7104091,
+      "headingDeg": 65.9,
+      "widthM": 34.1,
+      "depthM": 34.1,
+      "heightM": 20,
+      "baseM": 8.55,
+      "pierM": -31.7,
+      "crossing": true,
+      "sources": [
+        "https://www.openstreetmap.org/way/1592126502",
+        "https://circuitodejerez.com/circuito/"
+      ],
+      "estimated": [
+        "baseM",
+        "pierM",
+        "glazing"
+      ],
+      "note": "Planta y altura de la cubierta circular según OSM. El soporte está en el lado interior de boxes."
+    }
+  ],
+  "38": [
+    {
+      "kind": "pitblock",
+      "name": "ピットビルA",
+      "lon": 138.9287792,
+      "lat": 35.3727795,
+      "headingDeg": 51.22,
+      "widthM": 324.24,
+      "depthM": 41.67,
+      "heightM": 15.9,
+      "design": "fuji",
+      "bays": 34,
+      "garageM": [
+        7,
+        22
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/way/374404683",
+        "https://fsw.tv/guide/facility/racing.html",
+        "https://www.fsw.tv/freeinfo/pdf-cms/SF_test_map.pdf#page=1"
+      ],
+      "estimated": [
+        "heightM",
+        "gallery",
+        "ends"
+      ],
+      "note": "Fachada de 34 boxes de 7 × 22 m según el circuito. La cubierta excede los garajes a ambos lados."
+    },
+    {
+      "kind": "pitblock",
+      "name": "ピットビルB",
+      "lon": 138.9306486,
+      "lat": 35.3740574,
+      "headingDeg": 50.94,
+      "widthM": 98.02,
+      "depthM": 13.3,
+      "heightM": 6.4,
+      "design": "fujib",
+      "bays": 11,
+      "garageM": [
+        7,
+        11
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/way/593209602",
+        "https://fsw.tv/guide/facility/racing.html"
+      ],
+      "estimated": [
+        "heightM",
+        "ends"
+      ],
+      "note": "Bloque secundario de 11 boxes de 7 × 11 m según el circuito."
+    },
+    {
+      "kind": "fujiControl",
+      "name": "コントロールセンター",
+      "lon": 138.927165,
+      "lat": 35.3718059,
+      "headingDeg": 49.58,
+      "widthM": 35.05,
+      "depthM": 13.92,
+      "heightM": 21.1,
+      "sources": [
+        "https://www.openstreetmap.org/way/593469925",
+        "https://fsw.tv/guide/facility/racing.html",
+        "https://www.fsw.tv/freeinfo/pdf-cms/SF_test_map.pdf#page=1"
+      ],
+      "estimated": [
+        "heightM",
+        "cladding",
+        "levels"
+      ],
+      "note": "Edificio de dirección de carrera junto al extremo occidental de boxes A. Alzado y distribución interior estimados."
+    }
+  ],
+  "48": [
+    {
+      "kind": "rooftop",
+      "name": "The Rooftop",
+      "lon": 2.2606965,
+      "lat": 41.5722463,
+      "headingDeg": 149.19,
+      "widthM": 70.75,
+      "depthM": 27.67,
+      "heightM": 30,
+      "crossing": true,
+      "baseM": 6.48,
+      "sources": [
+        "https://www.openstreetmap.org/way/1372681544",
+        "https://pnoa.ign.es/",
+        "https://www.circuitcat.com/es/noticias/formula-1/el-rooftop-ya-se-alza-como-nuevo-emblema-del-circuit/"
+      ],
+      "estimated": [
+        "baseM",
+        "floors",
+        "staircase",
+        "fins"
+      ],
+      "note": "Puente de 2024 sobre la contrarrecta. Altura declarada de la torre sur desde su propia base en la cota baja, no desde la rasante de la pista. Los vuelos LiDAR anteriores a 2024 no contienen el edificio."
+    }
+  ],
+  "52": [
+    {
+      "kind": "baden",
+      "name": "Baden-Württemberg-Center",
+      "lon": 8.5665002,
+      "lat": 49.3290231,
+      "headingDeg": 68.83,
+      "widthM": 27.46,
+      "depthM": 27.29,
+      "heightM": 26.46,
+      "sources": [
+        "https://www.openstreetmap.org/way/232009816",
+        "https://www.lgl-bw.de/Produkte/Open-Data/",
+        "https://www.hockenheimring.de/wp-content/uploads/2024/03/detailinfo-panoramaterrasse-hockenheimring.pdf#page=13"
+      ],
+      "estimated": [
+        "core",
+        "pilots",
+        "cladding"
+      ],
+      "note": "Siete niveles según OSM. Perfil de planta curva y alero a 26,46 m según DOM1 menos DGM de Baden-Württemberg, 2022. El volumen de terraza se eleva otros 3 m."
+    },
+    {
+      "kind": "ravenol",
+      "name": "RAVENOL-Haus",
+      "lon": 8.5662195,
+      "lat": 49.3278885,
+      "headingDeg": 334.59,
+      "widthM": 32.6,
+      "depthM": 13.42,
+      "heightM": 10.61,
+      "sources": [
+        "https://www.openstreetmap.org/way/202491056",
+        "https://www.lgl-bw.de/Produkte/Open-Data/",
+        "https://www.hockenheimring.de/wp-content/uploads/2024/02/streckenplan-hockenheimring-2024.pdf#page=1"
+      ],
+      "estimated": [
+        "facade",
+        "bottle",
+        "signage"
+      ],
+      "note": "Dos cuerpos escalonados y terraza. DOM1 2022 sitúa la coronación del monolito a unos 23 m. La silueta se simplifica sin copiar marcas."
+    },
+    {
+      "kind": "sachs",
+      "name": "SACHS-Haus",
+      "lon": 8.5662661,
+      "lat": 49.3295022,
+      "headingDeg": 64.32,
+      "widthM": 28.02,
+      "depthM": 27.16,
+      "heightM": 7.24,
+      "sources": [
+        "https://www.openstreetmap.org/way/256789030",
+        "https://www.lgl-bw.de/Produkte/Open-Data/",
+        "https://www.hockenheimring.de/wp-content/uploads/2024/02/streckenplan-hockenheimring-2024.pdf#page=1"
+      ],
+      "estimated": [
+        "roof",
+        "cladding"
+      ],
+      "note": "Bloque de planta cuadrada. En DOM1 2022 las cotas son 4 m para la primera terraza y 7,24 m para el volumen central."
+    },
+    {
+      "kind": "pitblock",
+      "name": "Boxengebäude",
+      "lon": 8.5655608,
+      "lat": 49.3288897,
+      "headingDeg": 334.05,
+      "widthM": 197.33,
+      "depthM": 20.8,
+      "heightM": 9.27,
+      "design": "hockenheim",
+      "bays": 47,
+      "sources": [
+        "https://www.openstreetmap.org/way/202491057",
+        "https://www.lgl-bw.de/Produkte/Open-Data/",
+        "https://www.hockenheimring.de/wp-content/uploads/2024/04/detailinfo-boxengebaeude-hockenheimring-en.pdf#page=6"
+      ],
+      "estimated": [
+        "canopy",
+        "cladding"
+      ],
+      "note": "Cuarenta y siete garajes y tres zonas técnicas según el plano del circuito. Altura de cubierta de DOM1 2022."
+    }
+  ],
+  "53": [
+    {
+      "kind": "pitblock",
+      "name": "Hungaroring · Paddock",
+      "lon": 19.2474292,
+      "lat": 47.5797853,
+      "headingDeg": 308.28,
+      "widthM": 340,
+      "depthM": 19.5,
+      "heightM": 20.23,
+      "design": "hungary",
+      "bays": 41,
+      "sources": [
+        "https://www.openstreetmap.org/way/123905481",
+        "https://www.dvmgroup.com/en/references/projects/hungaroring",
+        "https://hungaroring.hu/site/files/ops/f1mediakit2025.pdf#page=16"
+      ],
+      "estimated": [
+        "heightM",
+        "widthM",
+        "depthM",
+        "lon",
+        "lat",
+        "canopy"
+      ],
+      "note": "Renovación de 2025 según DVM. Cinco niveles y más de 340 m de largo. Se identifican 36 boxes numerados y 5 auxiliares A–E hacia pista. Se conserva el eje de la construcción preexistente y se aproxima el alargamiento. No se presupone que sobreviva la pasarela anterior a las obras."
+    }
+  ],
+  "58": [
+    {
+      "kind": "pressbox",
+      "name": "Nashville · Tower Suites",
+      "lon": -86.4105653,
+      "lat": 36.0463651,
+      "headingDeg": 10.5,
+      "widthM": 69.4,
+      "depthM": 30.5,
+      "heightM": 46,
+      "design": "nashville",
+      "baseM": 27.2,
+      "levels": 4,
+      "cores": [
+        -28.8,
+        0,
+        28.8
+      ],
+      "boxes": [
+        [
+          0,
+          -10,
+          28.4,
+          9.5,
+          53.9
+        ],
+        [
+          -0.9,
+          8.1,
+          48.6,
+          13.4,
+          50.7
+        ]
+      ],
+      "palette": [
+        "#405571",
+        "#dfded3"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_TN_Middle_B2_2018_LAS_2019/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.nashvillesuperspeedway.com/documents/nss-facility-map.pdf",
+        "https://cdnph.upi.com/svc/sv/upi_com/9891591187206/2020/1/2639f220fd249bf79f8a448c3ad69543/Nashville-Superspeedway-to-host-first-NASCAR-Cup-Series-race-in-2021.jpg"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage"
+      ],
+      "note": "Torre alta en H3. Dos cuerpos escalonados, posterior y frontal, identificados en el retorno de Tennessee. Las alas de la grada quedan libres."
+    }
+  ],
+  "60": [
+    {
+      "kind": "bull",
+      "name": "Der Bulle vom Spielberg",
+      "lon": 14.7611031,
+      "lat": 47.2232459,
+      "headingDeg": 123,
+      "widthM": 22.4,
+      "depthM": 19.1,
+      "heightM": 17.2,
+      "bullM": 14.6,
+      "sources": [
+        "https://www.openstreetmap.org/node/5443064309",
+        "https://www.redbullring.com/de/red-bull-ring/geschichte/",
+        "https://www.clemensneugebauer.at/newpage",
+        "https://gis.stmk.gv.at/"
+      ],
+      "estimated": [
+        "widthM",
+        "depthM",
+        "headingDeg",
+        "facets",
+        "stance"
+      ],
+      "note": "Monumento de Clemens Neugebauer y Martin Kölldorfer del año 2013. Interpretación geométrica original del toro de acero de 14,6 m y arco de 17,2 m. Eje medido sobre ortofoto de Estiria."
+    }
+  ],
+  "61": [
+    {
+      "kind": "residence",
+      "name": "Lone Star Tower",
+      "lon": -97.2801867,
+      "lat": 33.0325642,
+      "headingDeg": 233.1,
+      "widthM": 138.8,
+      "depthM": 35,
+      "heightM": 48.5,
+      "design": "loneStar",
+      "levels": 10,
+      "officeLevels": 4,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/TX_Pecos_Dallas_B3_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.fortworthtexas.gov/files/assets/public/v/1/city-manager/documents/planning/comprehensive-planning/tms/tmsappendixcinsightresearchtmseconomicanalysis.pdf#page=4",
+        "https://www.texasmotorspeedway.com/documents/tms-2021-fall-media-guide-101421-pub.pdf#page=13",
+        "https://www.skyrises.com/uploads/texas-motor-speedway-skyrise.39.jpg"
+      ],
+      "estimated": [
+        "facade",
+        "recesses",
+        "balconies",
+        "equipment",
+        "windowPitch"
+      ],
+      "note": "Diez plantas en la curva 2, cuatro de oficinas y seis residenciales. Núcleo de 54 m de altura y cubierta azul en dos alas orientadas a la pista. Modelo para 2009 a partir del edificio permanente de 1997 y un vuelo posterior."
+    },
+    {
+      "kind": "club",
+      "name": "The Speedway Club",
+      "lon": -97.2838158,
+      "lat": 33.0324759,
+      "headingDeg": 307.9,
+      "widthM": 81.8,
+      "depthM": 45.2,
+      "heightM": 47.5,
+      "design": "speedwayClub",
+      "levels": 9,
+      "aboveStand": true,
+      "baseM": 20.9,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/TX_Pecos_Dallas_B3_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.texasmotorspeedway.com/documents/tms-2021-fall-media-guide-101421-pub.pdf#page=9",
+        "https://www.fortworthtexas.gov/files/assets/public/v/1/city-manager/documents/planning/comprehensive-planning/tms/tmsappendixcinsightresearchtmseconomicanalysis.pdf",
+        "https://a.espncdn.com/combiner/i?img=%2Fphoto%2F2018%2F0406%2Fr352566_1296x729_16-9.jpg"
+      ],
+      "estimated": [
+        "facade",
+        "terrace",
+        "windowPitch",
+        "roofDetails"
+      ],
+      "note": "Edificio de nueve plantas sobre la curva 1, con terraza intermedia y dos plantas acristaladas altas. El vuelo de 2018 muestra un frente de planta escalonada y una cubierta posterior ancha. Modelo para 2009 a partir del edificio permanente de 1997 y un vuelo posterior."
+    }
+  ],
+  "66": [
+    {
+      "kind": "wing",
+      "name": "Silverstone Wing",
+      "lon": -1.021412,
+      "lat": 52.0693297,
+      "headingDeg": 35.27,
+      "widthM": 359.4,
+      "depthM": 27.05,
+      "heightM": 30,
+      "sources": [
+        "https://www.openstreetmap.org/way/227332429",
+        "https://www.openstreetmap.org/way/1418514082",
+        "https://www.openstreetmap.org/way/1418514090",
+        "https://www.ashandlacy.com/case-studies/the-silverstone-wing-building/",
+        "https://www.silverstone.co.uk/sites/default/files/pdf/Handy%20Guide%20Casuals%20Web.pdf#page=3"
+      ],
+      "estimated": [
+        "overhangs",
+        "folds",
+        "facade"
+      ],
+      "note": "Longitud y orientación del cuerpo principal. Cubierta quebrada ajustada a las alturas de los volúmenes cartografiados. La punta sur sobresale del cuerpo de boxes."
+    },
+    {
+      "kind": "skyway",
+      "name": "Hamilton Straight footbridge",
+      "lon": -1.0223358,
+      "lat": 52.0692611,
+      "headingDeg": 126.37,
+      "widthM": 69.75,
+      "depthM": 4.75,
+      "heightM": 18.5,
+      "baseM": 14.5,
+      "crossing": true,
+      "sources": [
+        "https://www.openstreetmap.org/way/1412628537",
+        "https://www.openstreetmap.org/way/1412628538"
+      ],
+      "estimated": [
+        "mullions"
+      ],
+      "note": "Galería peatonal acristalada entre el hotel y el complejo Wing, elevada sobre la pista."
+    }
+  ],
+  "69": [
+    {
+      "kind": "daytona",
+      "name": "Daytona 500 Club",
+      "lon": -81.0717937,
+      "lat": 29.1868764,
+      "headingDeg": 36.32,
+      "widthM": 68.63,
+      "depthM": 27.38,
+      "heightM": 17.44,
+      "sources": [
+        "https://www.openstreetmap.org/way/407709762",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+        "https://www.daytonainternationalspeedway.com/Host-Your-Event/"
+      ],
+      "estimated": [
+        "facade",
+        "entrance",
+        "parapet"
+      ],
+      "note": "Perfil frontal de 16–18 m y alas traseras de 4–9 m de acuerdo con USGS 3DEP 2018. Vidrieras hacia la recta del trióvalo."
+    },
+    {
+      "kind": "pressbox",
+      "name": "Daytona Rising · Frontstretch suites",
+      "lon": -81.0732633,
+      "lat": 29.187974,
+      "headingDeg": 35.9,
+      "widthM": 165.4,
+      "depthM": 22.64,
+      "heightM": 45.6,
+      "design": "daytonaPress",
+      "baseM": 30.3,
+      "aboveStand": true,
+      "levels": 3,
+      "sources": [
+        "https://www.openstreetmap.org/way/350943720",
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.daytonainternationalspeedway.com/daytona-rising/"
+      ],
+      "estimated": [
+        "depthM",
+        "baseM",
+        "cladding",
+        "floors"
+      ],
+      "note": "Torre de prensa y palcos acristalados de la tribuna central. Contorno superior y equipos de cubierta de 3DEP 2018. Se reserva la zona de apoyo al generar filas y público."
+    },
+    {
+      "kind": "flagbox",
+      "name": "Start and finish flagstand",
+      "lon": -81.0728299,
+      "lat": 29.1877095,
+      "headingDeg": 114.64,
+      "widthM": 4.2,
+      "depthM": 2.23,
+      "heightM": 11.8,
+      "baseM": 7.7,
+      "postSetback": 4.7,
+      "sources": [
+        "https://www.openstreetmap.org/way/1448349081",
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+      ],
+      "estimated": [
+        "baseM",
+        "ladder",
+        "roof",
+        "postSetback"
+      ],
+      "note": "Cabina en la planta cartografiada con altura máxima tomada de los retornos de 2018. La columna se repliega hacia la grada dejando el asfalto despejado."
+    },
+    {
+      "kind": "victory",
+      "name": "Victory Lane",
+      "lon": -81.0719713,
+      "lat": 29.1870077,
+      "headingDeg": 36.34,
+      "widthM": 44.72,
+      "depthM": 17.72,
+      "heightM": 3.8,
+      "sources": [
+        "https://www.openstreetmap.org/way/407709763",
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.daytonainternationalspeedway.com/Host-Your-Event/"
+      ],
+      "estimated": [
+        "heightM",
+        "podium",
+        "entrance"
+      ],
+      "note": "Recinto frente al 500 Club. Se respeta el acceso de vehículos por el lado sur. Se ha interpretado el diseño de las gradas y el friso ajedrezado."
+    },
+    {
+      "kind": "trilon",
+      "name": "Daytona · UNOH FanZone",
+      "lon": -81.0694708,
+      "lat": 29.1887448,
+      "headingDeg": 56,
+      "widthM": 3.048,
+      "depthM": 2.64,
+      "heightM": 34.4,
+      "panelM": 23.4696,
+      "era": 2022,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.daytonainternationalspeedway.com/2022/08/24/want-clear-colorful-informative-new-led-scoring-trilons-to-enhance-fan-experience-at-daytona-international-speedway-during-this-weekends-coke-zero-sugar-400-wawa-250/"
+      ],
+      "estimated": [
+        "headingDeg",
+        "supports",
+        "ledArtwork"
+      ],
+      "note": "Origen en el grupo de retornos de 32–35 m de 3DEP 2018. El circuito publica una cara útil de 77 × 10 pies para cada uno de los dos marcadores triangulares."
+    },
+    {
+      "kind": "trilon",
+      "name": "Daytona · Pit road exit",
+      "lon": -81.0733263,
+      "lat": 29.1848292,
+      "headingDeg": 15.2,
+      "widthM": 3.048,
+      "depthM": 2.64,
+      "heightM": 33.4,
+      "panelM": 23.4696,
+      "era": 2022,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.daytonainternationalspeedway.com/2022/08/24/want-clear-colorful-informative-new-led-scoring-trilons-to-enhance-fan-experience-at-daytona-international-speedway-during-this-weekends-coke-zero-sugar-400-wawa-250/"
+      ],
+      "estimated": [
+        "headingDeg",
+        "supports",
+        "ledArtwork"
+      ],
+      "note": "Origen en el grupo de retornos de 32–35 m de 3DEP 2018. El circuito publica una cara útil de 77 × 10 pies para cada uno de los dos marcadores triangulares."
+    },
+    {
+      "kind": "screen",
+      "name": "Daytona · Vision Norte",
+      "lon": -81.0710963,
+      "lat": 29.1878408,
+      "headingDeg": 35.5,
+      "widthM": 25.74,
+      "depthM": 5.72,
+      "heightM": 24.384,
+      "baseM": 11.86,
+      "panelM": [
+        24.384,
+        12.192
+      ],
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://speedwaydigest.com/index.php/news/speedway-news/27300-daytona-international-speedway-begins-installation-of-new-larger-video-display-boards/"
+      ],
+      "estimated": [
+        "depthM",
+        "truss",
+        "ledArtwork"
+      ],
+      "note": "Pantalla de 80 × 40 pies en estructura de 80 pies. Ajustada a la franja de retornos de unos 26 × 6 m situada detrás de boxes."
+    },
+    {
+      "kind": "screen",
+      "name": "Daytona · Vision Sur",
+      "lon": -81.0725233,
+      "lat": 29.1860986,
+      "headingDeg": 37.6,
+      "widthM": 25.74,
+      "depthM": 5.72,
+      "heightM": 24.384,
+      "baseM": 11.86,
+      "panelM": [
+        24.384,
+        12.192
+      ],
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://speedwaydigest.com/index.php/news/speedway-news/27300-daytona-international-speedway-begins-installation-of-new-larger-video-display-boards/"
+      ],
+      "estimated": [
+        "depthM",
+        "truss",
+        "ledArtwork"
+      ],
+      "note": "Pantalla de 80 × 40 pies en estructura de 80 pies. Ajustada a la franja de retornos de unos 26 × 6 m situada detrás de boxes."
+    }
+  ],
+  "71": [
+    {
+      "kind": "pagoda",
+      "name": "IMS Pagoda",
+      "lon": -86.2382157,
+      "lat": 39.7931631,
+      "headingDeg": 359.2,
+      "widthM": 58,
+      "depthM": 33.8,
+      "heightM": 60.6552,
+      "levels": 10,
+      "floorM": 4.34,
+      "sources": [
+        "https://www.openstreetmap.org/way/286357114",
+        "https://www.openstreetmap.org/way/1213055867",
+        "https://www.indianapolismotorspeedway.com/-/media/IMS/pdf/2025/Seasonal_staff/2025_Safety_Patrol_Handbook.pdf#page=38",
+        "https://pvu.thebluebook.com/inc/img/qp/2010283/r-a-d-fabrication-pogoda-indianapolis-motor-speedway.png"
+      ],
+      "estimated": [
+        "eaves",
+        "floorM",
+        "facade"
+      ],
+      "note": "El IMS indica diez pisos y 199 pies hasta la punta del mástil. Anchura del alero y retranqueos parciales se estiman con la ortofoto NAIP de 2025."
+    },
+    {
+      "kind": "pylon",
+      "name": "IMS Timing & Scoring Pylon",
+      "lon": -86.2387459,
+      "lat": 39.7919757,
+      "headingDeg": 359.2,
+      "widthM": 2.41,
+      "depthM": 2.15,
+      "heightM": 28.0924,
+      "sources": [
+        "https://www.openstreetmap.org/node/5623124056",
+        "https://www.performanceracing.com/magazine/industry-news/07-23-2014/ims-introduces-new-high-tech-scoring-pylon"
+      ],
+      "estimated": [
+        "widthM",
+        "depthM",
+        "display"
+      ],
+      "note": "Marcador LED de 2014, altura de 92 pies y 2 pulgadas, con manga de viento."
+    },
+    {
+      "kind": "starter",
+      "name": "IMS Flag Stand",
+      "lon": -86.2389491,
+      "lat": 39.7931587,
+      "headingDeg": 89.2,
+      "widthM": 4.76,
+      "depthM": 2.25,
+      "heightM": 8.35,
+      "baseM": 5.52,
+      "sources": [
+        "https://www.openstreetmap.org/way/589357975",
+        "https://www.openstreetmap.org/way/1213055867"
+      ],
+      "estimated": [
+        "heightM",
+        "baseM"
+      ],
+      "note": "Puesto sobre el muro de la grada frente al Yard of Bricks. El soporte queda fuera de pista."
+    }
+  ],
+  "75": [
+    {
+      "kind": "pitblock",
+      "name": "Mount Panorama · Pit Complex",
+      "lon": 149.5580817,
+      "lat": -33.4395473,
+      "headingDeg": 99.23,
+      "widthM": 306.18,
+      "depthM": 24.99,
+      "heightM": 10.82,
+      "design": "bathurst",
+      "bays": 36,
+      "sources": [
+        "https://www.openstreetmap.org/way/80890302",
+        "https://www.bathurst.nsw.gov.au/Services/Facilities/Mount-Panorama/Venue-Function-Hire/Other-Function-Spaces/Pit-Lane"
+      ],
+      "estimated": [
+        "heightM",
+        "terrace",
+        "facade"
+      ],
+      "note": "Treinta y seis garajes en el edificio de dos plantas. Los cuatro cuerpos de la fachada posterior están situados en las posiciones medidas sobre la planta OSM."
+    },
+    {
+      "kind": "overpass",
+      "name": "Pit Straight pedestrian bridge",
+      "lon": 149.5597715,
+      "lat": -33.4395953,
+      "headingDeg": 9.75,
+      "widthM": 50.17,
+      "depthM": 4.36,
+      "heightM": 8.48,
+      "crossing": true,
+      "baseM": 5.62,
+      "design": "bathurst",
+      "sources": [
+        "https://www.openstreetmap.org/way/791554959",
+        "https://www.bathurst.nsw.gov.au/Services/Facilities/Mount-Panorama/Freqently-Asked-Questions"
+      ],
+      "estimated": [
+        "depthM",
+        "baseM",
+        "heightM",
+        "stairs"
+      ],
+      "note": "Pasarela de Harris Park sobre Pit Straight. Planta según el eje peatonal GPS de OSM. Proporciones y acabado estimados."
+    }
+  ],
+  "81": [
+    {
+      "kind": "tower",
+      "name": "Observation Tower",
+      "lon": -97.6379009,
+      "lat": 30.134249,
+      "headingDeg": 50.9,
+      "widthM": 14.4,
+      "depthM": 10.3,
+      "heightM": 76.5048,
+      "deckM": 70.104,
+      "tubeDiameterM": 0.2032,
+      "tubeCount": 18,
+      "stairRadiusM": 3.47,
+      "stageCenter": [
+        272.3,
+        -210.2
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/node/7911006730",
+        "https://www.openstreetmap.org/way/847781224",
+        "https://www.openstreetmap.org/way/847781223",
+        "https://www.mirorivera.com/observation-tower"
+      ],
+      "estimated": [
+        "headingDeg",
+        "widthM",
+        "depthM",
+        "stairRadiusM",
+        "tubeCount",
+        "bracing"
+      ],
+      "note": "Cotas de 251 y 230 pies y tubos de ocho pulgadas según Miró Rivera. Eje hacia el anfiteatro y sección del mirador ajustados en planta."
+    }
+  ],
+  "83": [
+    {
+      "kind": "video",
+      "name": "Colossus TV",
+      "lon": -82.2569742,
+      "lat": 36.5156375,
+      "headingDeg": 61.25,
+      "widthM": 19.2024,
+      "depthM": 19.2024,
+      "heightM": 45.55,
+      "baseM": 31.3,
+      "screenM": 9.144,
+      "ringM": 18.288,
+      "beltM": 1.829,
+      "masts": [
+        [
+          -82.2591328,
+          36.5164651,
+          60.4
+        ],
+        [
+          -82.2565093,
+          36.5177808,
+          67.36
+        ],
+        [
+          -82.2547565,
+          36.514852,
+          60
+        ],
+        [
+          -82.2575364,
+          36.5134462,
+          57.61
+        ]
+      ],
+      "sources": [
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.openstreetmap.org/way/116606212",
+        "https://www.bristolmotorspeedway.com/media/media-guide.html",
+        "https://www.enr.com/articles/40811-sportsentertainment-award-of-merit---bristol-motor-speedway-colossus-tv"
+      ],
+      "estimated": [
+        "lon",
+        "lat",
+        "headingDeg",
+        "baseM",
+        "heightM",
+        "masts"
+      ],
+      "note": "Pantallas activas de 63 por 30 pies. Corona LED de 60 pies de diámetro y 6 de altura. Altura libre superior a 100 pies. Las bases se aproximan en el perímetro exterior."
+    }
+  ],
+  "85": [
+    {
+      "kind": "pressbox",
+      "name": "Pocono · Grandstand suites",
+      "lon": -75.5128422,
+      "lat": 41.0523044,
+      "headingDeg": 292.3,
+      "widthM": 172,
+      "depthM": 13.9,
+      "heightM": 22.1,
+      "design": "pocono",
+      "baseM": 16.9,
+      "levels": 1,
+      "cores": [
+        -48,
+        67
+      ],
+      "boxes": [
+        [
+          -78,
+          0.7,
+          14.4,
+          10.6,
+          28.2
+        ],
+        [
+          -57,
+          1.8,
+          24.5,
+          10,
+          24.6
+        ],
+        [
+          70,
+          1.6,
+          19.5,
+          8.9,
+          24.2
+        ]
+      ],
+      "palette": [
+        "#384a58",
+        "#ece8df"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/PA_Northcentral_B5_2019/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.poconoraceway.com/ticket/nascar-tickets/",
+        "https://www.poconoraceway.com/simplified-grandstand-seating-layout-announced/"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage"
+      ],
+      "note": "Franja asimétrica de palcos del lado de la curva 3. La ortofoto sitúa el extremo alto junto a la línea de salida. Los retornos aislados de 35 m se interpretan como mástiles."
+    }
+  ],
+  "87": [
+    {
+      "kind": "pitblock",
+      "name": "Stand F1",
+      "lon": 5.9655816,
+      "lat": 50.4442938,
+      "headingDeg": 330.05,
+      "widthM": 312.18,
+      "depthM": 32.28,
+      "heightM": 21.8,
+      "design": "spa",
+      "bays": 42,
+      "sources": [
+        "https://www.openstreetmap.org/way/77352246",
+        "https://geoservices.wallonie.be/arcgis/services/IMAGERIE/ORTHO_2024/MapServer/WMSServer",
+        "https://bag.archi/projets/infrastructures-et-voiries-du-circuit-de-formule-1-spa-francorchamps/",
+        "https://www.spa-francorchamps.be/en/our-rooms"
+      ],
+      "estimated": [
+        "heightM",
+        "bays",
+        "terrace",
+        "control"
+      ],
+      "note": "Planta OSM del pabellón F1, con cuerpo longitudinal de unos 300 m según BAG. Incluye la tribuna de prensa y el saliente central de 78 m. Número de módulos y perfil estimados."
+    },
+    {
+      "kind": "lodge",
+      "name": "Salons de l’Eau Rouge",
+      "lon": 5.9700256,
+      "lat": 50.4422164,
+      "headingDeg": 17.21,
+      "widthM": 50.97,
+      "depthM": 40.48,
+      "heightM": 15.2,
+      "sources": [
+        "https://www.openstreetmap.org/way/176136366",
+        "https://geoservices.wallonie.be/arcgis/services/IMAGERIE/ORTHO_2024/MapServer/WMSServer",
+        "https://www.spa-francorchamps.be/fr/news/437_travaux-damenagement-des-infrastructures-au-circuit",
+        "https://www.spa-francorchamps.be/assets/cache/d451d18f-65a2-431b-9c02-6b0562c26947/eau-rouge-facade.jpg"
+      ],
+      "estimated": [
+        "heightM",
+        "truss",
+        "annex",
+        "roof"
+      ],
+      "note": "Villa con entramado oscuro y anexo de planta redondeada. La posición de los hastiales y la altura de las cubiertas son aproximaciones visuales."
+    },
+    {
+      "kind": "customs",
+      "name": "Ancienne Douane",
+      "lon": 5.973016,
+      "lat": 50.4427715,
+      "headingDeg": 73.77,
+      "widthM": 23.56,
+      "depthM": 9.39,
+      "heightM": 10.4,
+      "sources": [
+        "https://www.openstreetmap.org/way/77352241",
+        "https://geoservices.wallonie.be/arcgis/services/IMAGERIE/ORTHO_2024/MapServer/WMSServer",
+        "https://www.spa-francorchamps.be/assets/92877afd-4a41-48f6-91ad-c6e9602aa0a3/panneau-ancienne-douane-ok-compressed.pdf#page=1"
+      ],
+      "estimated": [
+        "heightM",
+        "fenestration",
+        "roof"
+      ],
+      "note": "Antiguo edificio aduanero. Planta medida, interpretación de los vanos de la fábrica de piedra y tejado de pizarra."
+    }
+  ],
+  "89": [
+    {
+      "kind": "pressbox",
+      "name": "Talladega · Control Tower",
+      "lon": -86.0709908,
+      "lat": 33.5642121,
+      "headingDeg": 328.4,
+      "widthM": 62.9,
+      "depthM": 16.2,
+      "heightM": 39.4,
+      "design": "talladega",
+      "baseM": 29.5,
+      "levels": 2,
+      "cores": [
+        -22,
+        19
+      ],
+      "boxes": [
+        [
+          -3,
+          -0.6,
+          14.3,
+          7.5,
+          40.5
+        ]
+      ],
+      "palette": [
+        "#344d5c",
+        "#d0d5d5"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/AL_17Co_2_2020/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.talladegasuperspeedway.com/facility-rentals/",
+        "https://www.yardbarker.com/media/5/2/52a35ce7e4baf13c80e75a76dd7d880a97c79af7/thumb_16x9/nascar-potential-solution-fuel-saving-talladega.jpg?v=1"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage"
+      ],
+      "note": "Bloque más alto en un extremo de la tribuna frontal. Se ha medido el volumen completo separado de las alturas de las gradas contiguas."
+    }
+  ],
+  "93": [
+    {
+      "kind": "pitblock",
+      "name": "Palazzina Box",
+      "lon": 9.2814411,
+      "lat": 45.6172692,
+      "headingDeg": 6.14,
+      "widthM": 230.1,
+      "depthM": 25.34,
+      "heightM": 15.4,
+      "design": "monza",
+      "bays": 60,
+      "sources": [
+        "https://www.openstreetmap.org/way/34404652",
+        "https://www.monzanet.it/wp-content/uploads/2025/06/MIMO-2025_mappa_MONZA-10.pdf#page=1",
+        "https://www.monzanet.it/images/content/pages/docs/autodromo-monza-3XeO5SonZeuiMpy.pdf#page=2"
+      ],
+      "estimated": [
+        "heightM",
+        "cantilever",
+        "fascia"
+      ],
+      "note": "Fachada del edificio de boxes anterior a la ampliación prevista. Sesenta módulos en planta según la distribución del recinto."
+    },
+    {
+      "kind": "hospitality",
+      "name": "Hospitality Building",
+      "lon": 9.2816389,
+      "lat": 45.6188279,
+      "headingDeg": 5.4,
+      "widthM": 90.29,
+      "depthM": 29.27,
+      "heightM": 24.13,
+      "sources": [
+        "https://www.openstreetmap.org/way/194458105",
+        "https://www.fia.com/sites/default/files/media_kit_-_italian_grand_prix_2025.pdf#page=6",
+        "https://images.msv.com/high-res/59e17521-88b4-490b-8c53-142df380ca2c/main.jpg"
+      ],
+      "estimated": [
+        "heightM",
+        "roof",
+        "levels",
+        "seating"
+      ],
+      "note": "Pabellón elevado a continuación de la palazzina. Galerías, graderío azul y esquinas acristaladas estimadas visualmente."
+    },
+    {
+      "kind": "podium",
+      "name": "Podio",
+      "lon": 9.2809925,
+      "lat": 45.6164933,
+      "headingDeg": 6.14,
+      "widthM": 10.88,
+      "depthM": 10.8,
+      "heightM": 11.86,
+      "sources": [
+        "https://www.openstreetmap.org/way/219396377",
+        "https://www.openstreetmap.org/way/219396384",
+        "https://www.fia.com/sites/default/files/media_kit_-_italian_grand_prix_2025.pdf#page=6"
+      ],
+      "estimated": [
+        "heightM",
+        "headingDeg",
+        "supports",
+        "railings"
+      ],
+      "note": "Plataforma circular junto a la línea de meta y pasarela de 7,48 m hacia boxes. La altura del balcón es aproximada."
+    },
+    {
+      "kind": "signalTower",
+      "name": "Torre Nord",
+      "lon": 9.2813278,
+      "lat": 45.6214439,
+      "headingDeg": 186.14,
+      "widthM": 8.5,
+      "depthM": 6.42,
+      "heightM": 15.98,
+      "sources": [
+        "https://www.openstreetmap.org/node/2396630508",
+        "https://www.fia.com/sites/default/files/media_kit_-_italian_grand_prix_2025.pdf#page=6",
+        "https://www.monzasport.it/sopraelevata-curiosita/"
+      ],
+      "estimated": [
+        "headingDeg",
+        "widthM",
+        "depthM",
+        "heightM",
+        "glazing"
+      ],
+      "note": "Antigua torre de señalización en la recta principal. Localización a partir del nodo y alzado aproximado por comparación visual."
+    },
+    {
+      "kind": "signalTower",
+      "name": "Torre Sud",
+      "lon": 9.280641,
+      "lat": 45.6161958,
+      "headingDeg": 186.14,
+      "widthM": 8.5,
+      "depthM": 6.42,
+      "heightM": 15.98,
+      "sources": [
+        "https://www.openstreetmap.org/node/2396630532",
+        "https://www.fia.com/sites/default/files/media_kit_-_italian_grand_prix_2025.pdf#page=6",
+        "https://www.monzasport.it/sopraelevata-curiosita/"
+      ],
+      "estimated": [
+        "headingDeg",
+        "widthM",
+        "depthM",
+        "heightM",
+        "glazing"
+      ],
+      "note": "Antigua torre de señalización en la recta principal. Localización a partir del nodo y alzado aproximado por comparación visual."
+    }
+  ],
+  "94": [
+    {
+      "kind": "rheinland",
+      "name": "TÜV Rheinland Tower",
+      "lon": 6.9473883,
+      "lat": 50.3357782,
+      "headingDeg": 224.03,
+      "widthM": 41.35,
+      "depthM": 28.03,
+      "heightM": 28.35,
+      "sources": [
+        "https://www.openstreetmap.org/way/33076412",
+        "https://lvermgeo.rlp.de/geodaten-geoshop/open-data",
+        "https://nuerburgring.de/news/tuev-rheinland-und-nuerburgring-betreiber-verlaengern-partnerschaft-fruehzeitig-bis-2027?locale=en"
+      ],
+      "estimated": [
+        "cladding",
+        "floors",
+        "antennae"
+      ],
+      "note": "Alturas escalonadas de fachada y equipos de cubierta según DOM1 de Rheinland-Pfalz de 2025. El dibujo de paneles y plantas es aproximado."
+    }
+  ],
+  "97": [
+    {
+      "kind": "pressbox",
+      "name": "Michigan · Frontstretch tower",
+      "lon": -84.2452902,
+      "lat": 42.067726,
+      "headingDeg": 13.3,
+      "widthM": 67.7,
+      "depthM": 13,
+      "heightM": 36.8,
+      "design": "michigan",
+      "baseM": 17.7,
+      "levels": 4,
+      "cores": [
+        -23,
+        -4,
+        23
+      ],
+      "boxes": [],
+      "palette": [
+        "#29435a",
+        "#dad9cd"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/MI_LakeErie_UTM16_2010/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.legislature.mi.gov/documents/2009-2010/billanalysis/Senate/htm/2009-SFA-6235-A.htm"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage"
+      ],
+      "note": "Alzado principal según el frente de retorno continuo de 2010. Volumen técnico trasero y desembarco central de 40 m medidos aparte."
+    }
+  ],
+  "98": [
+    {
+      "kind": "sphere",
+      "name": "Biosphère",
+      "lon": -73.5314266,
+      "lat": 45.5140927,
+      "headingDeg": 158.76,
+      "widthM": 75.44,
+      "depthM": 75.33,
+      "heightM": 62,
+      "frequency": 8,
+      "sources": [
+        "https://www.openstreetmap.org/way/26288030",
+        "https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947",
+        "https://www.parcjeandrapeau.com/en/the-dome-biosphere-history/"
+      ],
+      "estimated": [
+        "innerFrame",
+        "frequency",
+        "gallery",
+        "headingDeg"
+      ],
+      "note": "Domo geodésico de la isla Sainte-Hélène. Dimensiones de la envolvente OSM. Densidad de la malla reducida para la vista desde el circuito."
+    },
+    {
+      "kind": "pitblock",
+      "name": "Espace Paddock",
+      "lon": -73.5226319,
+      "lat": 45.5013679,
+      "headingDeg": 347.99,
+      "widthM": 329.91,
+      "depthM": 26.86,
+      "heightM": 13.98,
+      "design": "montreal",
+      "bays": 39,
+      "roofLengthM": 300,
+      "sources": [
+        "https://www.openstreetmap.org/way/42229671",
+        "https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947",
+        "https://www.nordic.ca/en/projects/structures/paddocks-grand-prix-du-canada",
+        "https://www.parcjeandrapeau.com/files/publications/parc_jean_drapeau_rapport_annuel_2019.pdf#page=33"
+      ],
+      "estimated": [
+        "bays",
+        "glulamSpacing",
+        "facade"
+      ],
+      "note": "Pabellón de tres niveles para trece equipos. Cubierta de madera laminada de 300 m. Cota de alero según CanElevation 2023–2024. Se interpreta la retícula de vigas y la terraza ajardinada."
+    }
+  ],
+  "104": [
+    {
+      "kind": "pressbox",
+      "name": "Kansas · Central suite level",
+      "lon": -94.8345565,
+      "lat": 39.1167437,
+      "headingDeg": 16.7,
+      "widthM": 46.7,
+      "depthM": 15.6,
+      "heightM": 37.4,
+      "design": "kansas",
+      "baseM": 23.6,
+      "levels": 3,
+      "cores": [
+        -17,
+        15
+      ],
+      "boxes": [],
+      "palette": [
+        "#263f4c",
+        "#d0d0c8"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/KS_Statewide_B16_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://kansasspeedwaytraining.com/wp-content/uploads/2025/04/2025-KSC-EVENT-STAFF-HANDBOOK.pdf#page=6",
+        "https://tireball.com/nascar/files/2014/05/kansasspeedway.jpg"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage"
+      ],
+      "note": "Tramo central de 37 m de altura, diferenciado de los palcos laterales más bajos y de las cajas traseras de ascensor."
+    }
+  ],
+  "105": [
+    {
+      "kind": "islandControl",
+      "name": "Race Control",
+      "lon": 145.2323726,
+      "lat": -38.5025347,
+      "headingDeg": 347.72,
+      "widthM": 13.54,
+      "depthM": 11.23,
+      "heightM": 15.72,
+      "sources": [
+        "https://www.openstreetmap.org/way/43598517",
+        "https://www.phillipislandcircuit.com.au/wp-content/uploads/2020/05/2022-Circuit-Map-Colour-No-Gridlines.pdf#page=1",
+        "https://photos.worldsbk.com/2025/02/16/00008_dcp_r1_2025_ambience_full.jpg"
+      ],
+      "estimated": [
+        "heightM",
+        "roof",
+        "windows"
+      ],
+      "note": "Torre de cristaleras oscuras con cubierta piramidal y escalera lateral. Altura aproximada a partir de sus tres niveles y planta baja."
+    },
+    {
+      "kind": "pitblock",
+      "name": "Pit Garages and Pit Roof Suites",
+      "lon": 145.2317136,
+      "lat": -38.5010259,
+      "headingDeg": 341.72,
+      "widthM": 264.36,
+      "depthM": 20.06,
+      "heightM": 9.45,
+      "design": "island",
+      "bays": 59,
+      "sources": [
+        "https://www.openstreetmap.org/way/43598497",
+        "https://www.phillipislandcircuit.com.au/wp-content/uploads/2020/05/2022-Circuit-Map-Colour-No-Gridlines.pdf#page=1",
+        "https://www.phillipislandcircuit.com.au/wp-content/uploads/2021/02/Phillip-Island-Grand-Prix-Circuit_COVIDSafe-Plan-22.01.21.pdf#page=10"
+      ],
+      "estimated": [
+        "heightM",
+        "roof",
+        "garageSpacing"
+      ],
+      "note": "Cincuenta y nueve garajes repartidos en tres bloques y suites de planta superior. Profundidad variable de la fachada simplificada."
+    },
+    {
+      "kind": "overpass",
+      "name": "Gardner Straight pedestrian overpass",
+      "lon": 145.2322933,
+      "lat": -38.5030692,
+      "headingDeg": 70.5,
+      "widthM": 49.34,
+      "depthM": 3.72,
+      "heightM": 8.81,
+      "crossing": true,
+      "baseM": 5.85,
+      "design": "island",
+      "sources": [
+        "https://www.openstreetmap.org/way/43598419",
+        "https://www.phillipislandcircuit.com.au/latest-news/maintenance-works-on-schedule/",
+        "https://www.phillipislandcircuit.com.au/wp-content/uploads/2020/05/2022-Circuit-Map-Colour-No-Gridlines.pdf#page=1"
+      ],
+      "estimated": [
+        "depthM",
+        "baseM",
+        "heightM",
+        "stairs"
+      ],
+      "note": "Pasarela junto a la línea de salida. Celosías de acero a los lados, escaleras de acceso y friso inspirado en Melbourne sin marcas."
+    }
+  ],
+  "106": [
+    {
+      "kind": "wheel",
+      "name": "Circuit Wheel",
+      "lon": 136.5388658,
+      "lat": 34.8459875,
+      "headingDeg": 143.36,
+      "widthM": 48,
+      "depthM": 16,
+      "heightM": 50,
+      "diameterM": 48,
+      "cabins": 36,
+      "cabinM": 2.08,
+      "legs": [
+        [
+          136.5388949,
+          34.8460689
+        ],
+        [
+          136.5389686,
+          34.8459871
+        ],
+        [
+          136.5387629,
+          34.845988
+        ],
+        [
+          136.5388367,
+          34.8459062
+        ]
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/way/184107083",
+        "https://www.suzukacircuit.jp/eng/park/attraction/circuit-wheel/",
+        "https://www.fwgp.com/db/fwdb2402/"
+      ],
+      "estimated": [
+        "legs",
+        "depthM",
+        "cabinM"
+      ],
+      "note": "El eje longitudinal y las bases se ajustan a la planta OSM. Altura redondeada por el parque. Apoyos estimados dentro del saliente central."
+    },
+    {
+      "kind": "pylon",
+      "name": "Leader Tower",
+      "lon": 136.5411045,
+      "lat": 34.8423864,
+      "headingDeg": 140.4,
+      "widthM": 3.62,
+      "depthM": 1.9,
+      "heightM": 27,
+      "sources": [
+        "https://www.openstreetmap.org/way/469636517"
+      ],
+      "estimated": [
+        "heightM",
+        "display"
+      ],
+      "note": "Planta y situación según cartografía. Alzado y secuencia de paneles estimados."
+    }
+  ],
+  "107": [
+    {
+      "kind": "mosport",
+      "name": "Canadian Tire Motorsport Park Event Centre",
+      "lon": -78.6760134,
+      "lat": 44.0551978,
+      "headingDeg": 288.07,
+      "widthM": 80.03,
+      "depthM": 18.06,
+      "heightM": 16.1,
+      "sources": [
+        "https://www.openstreetmap.org/way/661721321",
+        "https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947",
+        "https://canadiantiremotorsportpark.com/pages/about-us"
+      ],
+      "estimated": [
+        "cladding",
+        "windows",
+        "roof"
+      ],
+      "note": "Edificio del centro de eventos de 23 000 pies cuadrados. CanElevation Central East 2025 registra 8–10 m en el ala larga y hasta 16,1 m en la torre."
+    },
+    {
+      "kind": "overpass",
+      "name": "Mosport · Front straight footbridge",
+      "lon": -78.6738728,
+      "lat": 44.0542278,
+      "headingDeg": 16.4,
+      "widthM": 38,
+      "depthM": 5.25,
+      "heightM": 7.54,
+      "crossing": true,
+      "baseM": 5.16,
+      "design": "mosport",
+      "sources": [
+        "https://www.openstreetmap.org/way/1181187872",
+        "https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947"
+      ],
+      "estimated": [
+        "depthM",
+        "baseM",
+        "stairs"
+      ],
+      "note": "Tramo recto de 38 m y escalera oblicua bajo el tramo occidental según cartografía. La parte alta en el perfil LiDAR de Ontario de 2025 mide unos 7,5 m."
+    }
+  ],
+  "114": [
+    {
+      "kind": "pressbox",
+      "name": "Auto Club · Frontstretch suites",
+      "lon": -117.5006826,
+      "lat": 34.0856059,
+      "headingDeg": 270.4,
+      "widthM": 294,
+      "depthM": 19.3,
+      "heightM": 36.46,
+      "design": "fontana",
+      "baseM": 21.3,
+      "levels": 3,
+      "cores": [
+        -124,
+        -7,
+        119
+      ],
+      "boxes": [
+        [
+          -124,
+          0,
+          14.7,
+          10.3,
+          39.1
+        ],
+        [
+          -8,
+          -5,
+          21.7,
+          10.3,
+          41.1
+        ],
+        [
+          119,
+          0.24,
+          17.4,
+          9.8,
+          39
+        ]
+      ],
+      "palette": [
+        "#334b5c",
+        "#dedfd5"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_CA_SoCal_Wildfires_B1_2018_LAS_2019/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://lus.sbcounty.gov/wp-content/uploads/sites/48/Valley/AutoClubSpeedway/Appendices-A-H.pdf#page=4",
+        "https://www.nascar.com/wp-content/uploads/sites/7/2022/02/15/Auto-Club-Speedway.pdf"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage"
+      ],
+      "note": "Configuración del óvalo largo antes de la demolición. Tres núcleos sobresalientes en el vuelo de 2018. La unión con la tribuna suaviza la diferencia de ancho en los extremos."
+    }
+  ],
+  "115": [
+    {
+      "kind": "pressbox",
+      "name": "Kentucky · Central race tower",
+      "lon": -84.9192948,
+      "lat": 38.713017,
+      "headingDeg": 39.3,
+      "widthM": 41.5,
+      "depthM": 13.6,
+      "heightM": 33,
+      "design": "kentucky",
+      "baseM": 22.3,
+      "levels": 2,
+      "cores": [
+        -14,
+        12
+      ],
+      "boxes": [
+        [
+          1.8,
+          2.1,
+          29,
+          8.5,
+          37.87
+        ]
+      ],
+      "palette": [
+        "#3b5f75",
+        "#e5e2d9"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/KY_Statewide_1_2021/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.kentuckyspeedway.com/documents/season-seating-chart.pdf",
+        "https://www.kentuckyspeedway.com/media/facts/",
+        "https://www.snaplap.net/wp-content/uploads/2016/07/KentuckySpeedway_1.jpg"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage"
+      ],
+      "note": "La cabina frontal supera en unos cinco metros la cubierta posterior. Los dos niveles inferiores y los voladizos son estimados."
+    }
+  ],
+  "120": [
+    {
+      "kind": "pressbox",
+      "name": "Phoenix · Grandstand tower",
+      "lon": -112.3145555,
+      "lat": 33.3750953,
+      "headingDeg": 24.9,
+      "widthM": 50.9,
+      "depthM": 17.2,
+      "heightM": 37.1,
+      "design": "phoenix",
+      "baseM": 17.8,
+      "levels": 4,
+      "cores": [
+        -19.6
+      ],
+      "boxes": [],
+      "palette": [
+        "#354750",
+        "#d9c8b3"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/AZ_MaricopaPinal_1_2020/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.phoenixraceway.com/maps/",
+        "https://cronkitenews.azpbs.org/2018/05/30/ism-raceway-demolition/"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage"
+      ],
+      "note": "Geometría posterior a la demolición de la torre de 2018. Se reconstruye el tramo alto de 51 m de frente registrado en 2020."
+    }
+  ],
+  "121": [
+    {
+      "kind": "residence",
+      "name": "Lone Star Tower",
+      "lon": -97.2801867,
+      "lat": 33.0325642,
+      "headingDeg": 233.1,
+      "widthM": 138.8,
+      "depthM": 35,
+      "heightM": 48.5,
+      "design": "loneStar",
+      "levels": 10,
+      "officeLevels": 4,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/TX_Pecos_Dallas_B3_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.fortworthtexas.gov/files/assets/public/v/1/city-manager/documents/planning/comprehensive-planning/tms/tmsappendixcinsightresearchtmseconomicanalysis.pdf#page=4",
+        "https://www.texasmotorspeedway.com/documents/tms-2021-fall-media-guide-101421-pub.pdf#page=13",
+        "https://www.skyrises.com/uploads/texas-motor-speedway-skyrise.39.jpg"
+      ],
+      "estimated": [
+        "facade",
+        "recesses",
+        "balconies",
+        "equipment",
+        "windowPitch"
+      ],
+      "note": "Diez plantas en la curva 2, cuatro de oficinas y seis residenciales. Núcleo de 54 m de altura y cubierta azul en dos alas orientadas a la pista."
+    },
+    {
+      "kind": "club",
+      "name": "The Speedway Club",
+      "lon": -97.2838158,
+      "lat": 33.0324759,
+      "headingDeg": 307.9,
+      "widthM": 81.8,
+      "depthM": 45.2,
+      "heightM": 47.5,
+      "design": "speedwayClub",
+      "levels": 9,
+      "aboveStand": true,
+      "baseM": 20.9,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/TX_Pecos_Dallas_B3_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.texasmotorspeedway.com/documents/tms-2021-fall-media-guide-101421-pub.pdf#page=9",
+        "https://www.fortworthtexas.gov/files/assets/public/v/1/city-manager/documents/planning/comprehensive-planning/tms/tmsappendixcinsightresearchtmseconomicanalysis.pdf",
+        "https://a.espncdn.com/combiner/i?img=%2Fphoto%2F2018%2F0406%2Fr352566_1296x729_16-9.jpg"
+      ],
+      "estimated": [
+        "facade",
+        "terrace",
+        "windowPitch",
+        "roofDetails"
+      ],
+      "note": "Edificio de nueve plantas sobre la curva 1, con terraza intermedia y dos plantas acristaladas altas. El vuelo de 2018 muestra un frente de planta escalonada y una cubierta posterior ancha."
+    },
+    {
+      "kind": "screen",
+      "name": "Big Hoss TV",
+      "lon": -97.2785992,
+      "lat": 33.0359374,
+      "headingDeg": 15.9,
+      "widthM": 69.3,
+      "depthM": 7.7,
+      "heightM": 46.8,
+      "baseM": 14.12,
+      "panelM": [
+        66.56,
+        31.68
+      ],
+      "design": "bigHoss",
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/TX_Pecos_Dallas_B3_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.texasmotorspeedway.com/media/news/big-hoss-become-bigger-hoss-time-for-autotrader-echopark-automotive-400-weekend-texas-motor-speedway.html",
+        "https://www.texasmotorspeedway.com/documents/tms-2021-fall-media-guide-101421-pub.pdf#page=8"
+      ],
+      "estimated": [
+        "panelAspect",
+        "baseM",
+        "truss",
+        "ledArtwork"
+      ],
+      "note": "Pantalla de la contrarrecta. Pórtico medido en 2018. Área activa actual de 8 236 800 píxeles a 16 mm. Se supone matriz de 4160 × 1980. Inaugurada en 2014, se excluye de 2009."
+    }
+  ],
+  "125": [
+    {
+      "kind": "pressbox",
+      "name": "Atlanta · Main grandstand suites",
+      "lon": -84.3166229,
+      "lat": 33.3863395,
+      "headingDeg": 109.4,
+      "widthM": 254,
+      "depthM": 15.8,
+      "heightM": 31.14,
+      "design": "atlanta",
+      "baseM": 21.68,
+      "levels": 2,
+      "cores": [
+        -120.2,
+        -60.1,
+        0,
+        60.1,
+        120.2
+      ],
+      "boxes": [
+        [
+          -42,
+          4,
+          110.2,
+          6.1,
+          33.4
+        ]
+      ],
+      "palette": [
+        "#344f5c",
+        "#d8d2bf"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/GA_Central_5_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://hs.atlantamotorspeedway.com/media/track-info/",
+        "https://www.echoparkspeedway.com/documents/2024seatingdiagramnascar.pdf"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage"
+      ],
+      "note": "Tramo recto sobre la tribuna principal. El barrido registra cinco núcleos a intervalos de unos 60 m, con coronaciones alternas de 36 y 33 m."
+    },
+    {
+      "kind": "residence",
+      "name": "Tara Place",
+      "lon": -84.3132934,
+      "lat": 33.3844429,
+      "headingDeg": 140,
+      "widthM": 128.4,
+      "depthM": 26.2,
+      "heightM": 44.5,
+      "design": "taraPlace",
+      "levels": 9,
+      "officeLevels": 4,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/GA_Central_5_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://hs.atlantamotorspeedway.com/media/track-info/",
+        "https://d36xftgacqn2p.cloudfront.net/listingphotos86/10599686-1.jpg"
+      ],
+      "estimated": [
+        "facade",
+        "windowPitch",
+        "roofDetails",
+        "officeLevels"
+      ],
+      "note": "Torre de nueve plantas de 1994, con oficinas, salón, palcos y 46 viviendas. Coronación en el eje y alas a ambos lados medidos en el vuelo de Georgia."
+    }
+  ],
+  "127": [
+    {
+      "kind": "pressbox",
+      "name": "Las Vegas · Main grandstand suites",
+      "lon": -115.0130398,
+      "lat": 36.2749132,
+      "headingDeg": 50,
+      "widthM": 97.8,
+      "depthM": 9.2,
+      "heightM": 20.18,
+      "design": "vegas",
+      "baseM": 15.4,
+      "levels": 1,
+      "cores": [
+        -37,
+        -12,
+        13,
+        38
+      ],
+      "boxes": [
+        [
+          -41,
+          0.4,
+          14.5,
+          6.6,
+          24.3
+        ],
+        [
+          41,
+          0.4,
+          14.5,
+          6.6,
+          24.3
+        ]
+      ],
+      "palette": [
+        "#315565",
+        "#d8ddd8"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_NV_LasVegas_QL1_2016_LAS_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.lvms.com/documents/lvms-speedway-seating-chart.pdf",
+        "https://www.lvms.com/documents/premium-comparison-chart.pdf"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage"
+      ],
+      "note": "Frente de palcos central junto al área de control. Se excluye la zona de retornos altos en la curva 1 ocupada por asientos y accesos."
+    }
+  ],
+  "128": [
+    {
+      "kind": "pressbox",
+      "name": "Martinsville · Frontstretch suites",
+      "lon": -79.8530835,
+      "lat": 36.6342622,
+      "headingDeg": 22.4,
+      "widthM": 85.7,
+      "depthM": 17.6,
+      "heightM": 34.9,
+      "design": "martinsville",
+      "baseM": 21,
+      "levels": 3,
+      "cores": [
+        7.3
+      ],
+      "boxes": [
+        [
+          -3.1,
+          3.8,
+          69.8,
+          9.1,
+          38.5
+        ]
+      ],
+      "palette": [
+        "#314e62",
+        "#e6e3d8"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/VA_South_Central_B2_2017/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.martinsvillespeedway.com/maps/"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage"
+      ],
+      "note": "Cuerpo superior acristalado hacia la línea de meta. Se interpreta el núcleo de acceso trasero de unos 41 m y la cabina frontal de 38 m."
+    }
+  ],
+  "129": [
+    {
+      "kind": "pressbox",
+      "name": "New Hampshire · Speedway suites",
+      "lon": -71.4627736,
+      "lat": 43.3632692,
+      "headingDeg": 19.1,
+      "widthM": 133.6,
+      "depthM": 17.8,
+      "heightM": 28.24,
+      "design": "loudon",
+      "baseM": 18.6,
+      "levels": 2,
+      "cores": [
+        -51.7,
+        0.1,
+        49.5
+      ],
+      "boxes": [
+        [
+          -0.3,
+          0.2,
+          16.1,
+          15.1,
+          31.8
+        ]
+      ],
+      "palette": [
+        "#40566b",
+        "#e2e1d8"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/NH_Coastal_2_2019/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.nhms.com/documents/track-pass-access-map.pdf"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage"
+      ],
+      "note": "El vuelo de 2019 registra un descenso lateral hacia los extremos y una coronación central. Cajas posteriores y retranqueos aproximados."
+    }
+  ],
+  "131": [
+    {
+      "kind": "pressbox",
+      "name": "Chicagoland · Suite tower",
+      "lon": -88.0606128,
+      "lat": 41.4727211,
+      "headingDeg": 322.1,
+      "widthM": 94,
+      "depthM": 23.2,
+      "heightM": 47.4,
+      "design": "chicagoland",
+      "baseM": 26,
+      "levels": 5,
+      "cores": [
+        -40,
+        17.2,
+        38
+      ],
+      "boxes": [
+        [
+          0,
+          2.4,
+          45.2,
+          17.4,
+          51.25
+        ]
+      ],
+      "palette": [
+        "#304d61",
+        "#d8d8d4"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_IL_5County_WillCo_2014_LAS_2016/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.chicagolandspeedway.com/track-history/",
+        "https://fathead.com/cdn/shop/products/bdkxqbpruxtpm6vqpbmv.jpg?v=1627476732"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage"
+      ],
+      "note": "Torre equivalente a 15 plantas según el circuito. Alturas de cubierta y remate central contrastadas con los retornos de Will County."
+    }
+  ],
+  "133": [
+    {
+      "kind": "pressbox",
+      "name": "Homestead · Tower Building",
+      "lon": -80.4100467,
+      "lat": 25.4543051,
+      "headingDeg": 63,
+      "widthM": 124.9,
+      "depthM": 20.1,
+      "heightM": 31.46,
+      "design": "homestead",
+      "baseM": 21.4,
+      "levels": 2,
+      "cores": [
+        -54,
+        0,
+        54
+      ],
+      "boxes": [
+        [
+          0.3,
+          0,
+          22.7,
+          17.4,
+          35.6
+        ],
+        [
+          0.6,
+          4.7,
+          19.1,
+          8.5,
+          39.7
+        ]
+      ],
+      "palette": [
+        "#346073",
+        "#e4dfca"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/10338/index.html",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.homesteadmiamispeedway.com/track-history/",
+        "https://files.cdn-files-a.com/uploads/1270957/2000_5b42a45c82fd4.jpg"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage"
+      ],
+      "note": "Tribunas de prensa y retransmisión escalonadas respecto al nivel de palcos. Torre central de 40 m y núcleos de escaleras traseros medidos en los datos de NOAA."
+    },
+    {
+      "kind": "pressbox",
+      "name": "Homestead · Champions Club Tower",
+      "lon": -80.4138279,
+      "lat": 25.4518786,
+      "headingDeg": 24,
+      "widthM": 97.3,
+      "depthM": 28.2,
+      "heightM": 38.26,
+      "design": "champions",
+      "baseM": 23.6,
+      "levels": 3,
+      "cores": [
+        -30.4,
+        8.1,
+        39.2
+      ],
+      "boxes": [
+        [
+          -11.4,
+          -5.7,
+          18.3,
+          12.4,
+          40.1
+        ]
+      ],
+      "palette": [
+        "#3b6070",
+        "#e6ddc8"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/10338/index.html",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.homesteadmiamispeedway.com/track-history/",
+        "https://files.cdn-files-a.com/uploads/1270957/2000_5b42a45c82fd4.jpg"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage"
+      ],
+      "note": "Torre junto a la primera curva. El área VIP tiene dieciséis palcos según el circuito. El volumen se escalona por la curvatura de la tribuna."
+    }
+  ],
+  "147": [
+    {
+      "kind": "daytona",
+      "name": "Daytona 500 Club",
+      "lon": -81.0717937,
+      "lat": 29.1868764,
+      "headingDeg": 36.32,
+      "widthM": 68.63,
+      "depthM": 27.38,
+      "heightM": 17.44,
+      "sources": [
+        "https://www.openstreetmap.org/way/407709762",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+        "https://www.daytonainternationalspeedway.com/Host-Your-Event/"
+      ],
+      "estimated": [
+        "facade",
+        "entrance",
+        "parapet"
+      ],
+      "note": "Perfil frontal de 16–18 m y alas traseras de 4–9 m de acuerdo con USGS 3DEP 2018. Vidrieras hacia la recta del trióvalo."
+    },
+    {
+      "kind": "pressbox",
+      "name": "Daytona Rising · Frontstretch suites",
+      "lon": -81.0732633,
+      "lat": 29.187974,
+      "headingDeg": 35.9,
+      "widthM": 165.4,
+      "depthM": 22.64,
+      "heightM": 45.6,
+      "design": "daytonaPress",
+      "baseM": 30.3,
+      "aboveStand": true,
+      "levels": 3,
+      "sources": [
+        "https://www.openstreetmap.org/way/350943720",
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.daytonainternationalspeedway.com/daytona-rising/"
+      ],
+      "estimated": [
+        "depthM",
+        "baseM",
+        "cladding",
+        "floors"
+      ],
+      "note": "Torre de prensa y palcos acristalados de la tribuna central. Contorno superior y equipos de cubierta de 3DEP 2018. Se reserva la zona de apoyo al generar filas y público."
+    },
+    {
+      "kind": "flagbox",
+      "name": "Start and finish flagstand",
+      "lon": -81.0728299,
+      "lat": 29.1877095,
+      "headingDeg": 114.64,
+      "widthM": 4.2,
+      "depthM": 2.23,
+      "heightM": 11.8,
+      "baseM": 7.7,
+      "postSetback": 4.7,
+      "sources": [
+        "https://www.openstreetmap.org/way/1448349081",
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+      ],
+      "estimated": [
+        "baseM",
+        "ladder",
+        "roof",
+        "postSetback"
+      ],
+      "note": "Cabina en la planta cartografiada con altura máxima tomada de los retornos de 2018. La columna se repliega hacia la grada dejando el asfalto despejado."
+    },
+    {
+      "kind": "victory",
+      "name": "Victory Lane",
+      "lon": -81.0719713,
+      "lat": 29.1870077,
+      "headingDeg": 36.34,
+      "widthM": 44.72,
+      "depthM": 17.72,
+      "heightM": 3.8,
+      "sources": [
+        "https://www.openstreetmap.org/way/407709763",
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.daytonainternationalspeedway.com/Host-Your-Event/"
+      ],
+      "estimated": [
+        "heightM",
+        "podium",
+        "entrance"
+      ],
+      "note": "Recinto frente al 500 Club. Se respeta el acceso de vehículos por el lado sur. Se ha interpretado el diseño de las gradas y el friso ajedrezado."
+    },
+    {
+      "kind": "trilon",
+      "name": "Daytona · UNOH FanZone",
+      "lon": -81.0694708,
+      "lat": 29.1887448,
+      "headingDeg": 56,
+      "widthM": 3.048,
+      "depthM": 2.64,
+      "heightM": 34.4,
+      "panelM": 23.4696,
+      "era": 2016,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.daytonainternationalspeedway.com/2022/08/24/want-clear-colorful-informative-new-led-scoring-trilons-to-enhance-fan-experience-at-daytona-international-speedway-during-this-weekends-coke-zero-sugar-400-wawa-250/"
+      ],
+      "estimated": [
+        "headingDeg",
+        "supports",
+        "ledArtwork"
+      ],
+      "note": "Origen en el grupo de retornos de 32–35 m de 3DEP 2018. El circuito publica una cara útil de 77 × 10 pies para cada uno de los dos marcadores triangulares. Se representa un marcador segmentado de la época de la prueba de RX, anterior a las pantallas de 2022."
+    },
+    {
+      "kind": "trilon",
+      "name": "Daytona · Pit road exit",
+      "lon": -81.0733263,
+      "lat": 29.1848292,
+      "headingDeg": 15.2,
+      "widthM": 3.048,
+      "depthM": 2.64,
+      "heightM": 33.4,
+      "panelM": 23.4696,
+      "era": 2016,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.daytonainternationalspeedway.com/2022/08/24/want-clear-colorful-informative-new-led-scoring-trilons-to-enhance-fan-experience-at-daytona-international-speedway-during-this-weekends-coke-zero-sugar-400-wawa-250/"
+      ],
+      "estimated": [
+        "headingDeg",
+        "supports",
+        "ledArtwork"
+      ],
+      "note": "Origen en el grupo de retornos de 32–35 m de 3DEP 2018. El circuito publica una cara útil de 77 × 10 pies para cada uno de los dos marcadores triangulares. Se representa un marcador segmentado de la época de la prueba de RX, anterior a las pantallas de 2022."
+    },
+    {
+      "kind": "screen",
+      "name": "Daytona · Vision Norte",
+      "lon": -81.0710963,
+      "lat": 29.1878408,
+      "headingDeg": 35.5,
+      "widthM": 25.74,
+      "depthM": 5.72,
+      "heightM": 24.384,
+      "baseM": 11.86,
+      "panelM": [
+        24.384,
+        12.192
+      ],
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://speedwaydigest.com/index.php/news/speedway-news/27300-daytona-international-speedway-begins-installation-of-new-larger-video-display-boards/"
+      ],
+      "estimated": [
+        "depthM",
+        "truss",
+        "ledArtwork"
+      ],
+      "note": "Pantalla de 80 × 40 pies en estructura de 80 pies. Ajustada a la franja de retornos de unos 26 × 6 m situada detrás de boxes."
+    },
+    {
+      "kind": "screen",
+      "name": "Daytona · Vision Sur",
+      "lon": -81.0725233,
+      "lat": 29.1860986,
+      "headingDeg": 37.6,
+      "widthM": 25.74,
+      "depthM": 5.72,
+      "heightM": 24.384,
+      "baseM": 11.86,
+      "panelM": [
+        24.384,
+        12.192
+      ],
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://speedwaydigest.com/index.php/news/speedway-news/27300-daytona-international-speedway-begins-installation-of-new-larger-video-display-boards/"
+      ],
+      "estimated": [
+        "depthM",
+        "truss",
+        "ledArtwork"
+      ],
+      "note": "Pantalla de 80 × 40 pies en estructura de 80 pies. Ajustada a la franja de retornos de unos 26 × 6 m situada detrás de boxes."
+    }
+  ],
+  "149": [
+    {
+      "kind": "pressbox",
+      "name": "Pocono · Grandstand suites",
+      "lon": -75.5128422,
+      "lat": 41.0523044,
+      "headingDeg": 292.3,
+      "widthM": 172,
+      "depthM": 13.9,
+      "heightM": 22.1,
+      "design": "pocono",
+      "baseM": 16.9,
+      "levels": 1,
+      "cores": [
+        -48,
+        67
+      ],
+      "boxes": [
+        [
+          -78,
+          0.7,
+          14.4,
+          10.6,
+          28.2
+        ],
+        [
+          -57,
+          1.8,
+          24.5,
+          10,
+          24.6
+        ],
+        [
+          70,
+          1.6,
+          19.5,
+          8.9,
+          24.2
+        ]
+      ],
+      "palette": [
+        "#384a58",
+        "#ece8df"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/PA_Northcentral_B5_2019/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.poconoraceway.com/ticket/nascar-tickets/",
+        "https://www.poconoraceway.com/simplified-grandstand-seating-layout-announced/",
+        "https://www.poconoraceway.com/wp-content/uploads/2011/03/Pocono_Raceway_2011_E-Brochure.pdf#page=2"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage",
+        "historicalFootprint"
+      ],
+      "note": "Franja asimétrica de palcos del lado de la curva 3. La ortofoto sitúa el extremo alto junto a la línea de salida. Los retornos aislados de 35 m se interpretan como mástiles. Variante 2009. Se usa el volumen de la campaña 2019 como aproximación. Se desconoce la configuración exacta de entonces."
+    }
+  ],
+  "150": [
+    {
+      "kind": "pressbox",
+      "name": "Michigan · Frontstretch tower",
+      "lon": -84.2452902,
+      "lat": 42.067726,
+      "headingDeg": 13.3,
+      "widthM": 67.7,
+      "depthM": 13,
+      "heightM": 36.8,
+      "design": "michigan",
+      "baseM": 17.7,
+      "levels": 4,
+      "cores": [
+        -23,
+        -4,
+        23
+      ],
+      "boxes": [],
+      "palette": [
+        "#29435a",
+        "#dad9cd"
+      ],
+      "aboveStand": true,
+      "sources": [
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/MI_LakeErie_UTM16_2010/ept.json",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.legislature.mi.gov/documents/2009-2010/billanalysis/Senate/htm/2009-SFA-6235-A.htm"
+      ],
+      "estimated": [
+        "baseM",
+        "levels",
+        "cladding",
+        "coreDetails",
+        "windowPitch",
+        "seatColours",
+        "signage",
+        "historicalFootprint"
+      ],
+      "note": "Alzado principal según el frente de retorno continuo de 2010. Volumen técnico trasero y desembarco central de 40 m medidos aparte. Variante 2009. Se usa el volumen de la campaña 2010 como aproximación. Se desconoce la configuración exacta de entonces."
+    }
+  ],
+  "151": [
+    {
+      "kind": "lighthouse",
+      "name": "Lions Lighthouse",
+      "lon": -118.1941073,
+      "lat": 33.7602383,
+      "headingDeg": 77.8,
+      "widthM": 4.33,
+      "depthM": 4.29,
+      "heightM": 20,
+      "sources": [
+        "https://www.openstreetmap.org/way/1054968664",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_CA_LosAngeles_2016_LAS_2018/ept.json"
+      ],
+      "estimated": [
+        "lantern",
+        "balcony"
+      ],
+      "note": "Faro del parque en la orilla de Rainbow Harbor, altura y planta OSM. La linterna se interpreta visualmente."
+    },
+    {
+      "kind": "wheel",
+      "name": "The Pike Ferris Wheel",
+      "lon": -118.193588,
+      "lat": 33.7638885,
+      "headingDeg": 95.33,
+      "widthM": 24.5,
+      "depthM": 15.2,
+      "heightM": 27.432,
+      "diameterM": 24.5,
+      "cabins": 16,
+      "cabinM": 1.9,
+      "legs": [
+        [
+          -118.1936452,
+          33.7639424
+        ],
+        [
+          -118.1935199,
+          33.7639326
+        ],
+        [
+          -118.1936561,
+          33.7638444
+        ],
+        [
+          -118.1935308,
+          33.7638346
+        ]
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/way/561127354",
+        "https://www.visitlongbeach.com/blog/long-beach-summer-bucket-list/",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+      ],
+      "estimated": [
+        "diameterM",
+        "legs",
+        "cabins",
+        "cabinM",
+        "depthM",
+        "widthM"
+      ],
+      "note": "Ubicada según la planta de OSM y la ortofoto NAIP de 2024. Altura de 90 pies. Cabinas de color en la orientación de la explanada."
+    },
+    {
+      "kind": "arena",
+      "name": "Long Beach Arena",
+      "lon": -118.1883045,
+      "lat": 33.764146,
+      "headingDeg": 141.1,
+      "widthM": 121.2,
+      "depthM": 120.9,
+      "heightM": 32.1,
+      "sources": [
+        "https://www.openstreetmap.org/way/27525583",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_CA_LosAngeles_2016_LAS_2018/ept.json",
+        "https://www.longbeachcc.com/facilities/arena/"
+      ],
+      "estimated": [
+        "headingDeg",
+        "wallFinish",
+        "gallery"
+      ],
+      "note": "Cuerpo circular principal ajustado a NAIP 2024 y a la cubierta según 3DEP 2018. El diseño ondulado original de fachada evoca el puerto. El anexo oeste se conserva desde los datos generales del recinto."
+    },
+    {
+      "kind": "fountain",
+      "name": "Rainbow Riders",
+      "lon": -118.1960492,
+      "lat": 33.7630178,
+      "headingDeg": 28.6,
+      "widthM": 25.9,
+      "depthM": 25.9,
+      "heightM": 5.18,
+      "sources": [
+        "https://www.openstreetmap.org/node/299098640",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://www.aquariumofpacific.org/visit/parking"
+      ],
+      "estimated": [
+        "heightM",
+        "jets",
+        "headingDeg",
+        "figures"
+      ],
+      "note": "Rotonda de Aquarium Way. Planta medida en NAIP 2024. Se representan chorros y formas estilizadas de delfines en el emplazamiento de la fuente de James Bottoms."
+    },
+    {
+      "kind": "coaster",
+      "name": "The Pike pedestrian bridge",
+      "lon": -118.1947144,
+      "lat": 33.7642163,
+      "headingDeg": 29.05,
+      "widthM": 123.97,
+      "depthM": 7.57,
+      "heightM": 26.5176,
+      "baseM": 5.86,
+      "crossing": true,
+      "roofM": [
+        15,
+        15,
+        13,
+        15,
+        18,
+        23,
+        25,
+        24,
+        26,
+        25,
+        21,
+        20,
+        18,
+        16,
+        15,
+        17,
+        20,
+        22,
+        24,
+        24,
+        22,
+        23,
+        23,
+        23,
+        21,
+        20,
+        20,
+        20,
+        16,
+        14,
+        13
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/way/27275726",
+        "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+        "https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_CA_LosAngeles_2016_LAS_2018/ept.json",
+        "https://www.latimes.com/archives/la-xpm-2003-oct-16-me-surround16-story.html"
+      ],
+      "estimated": [
+        "depthM",
+        "baseM",
+        "trussCurvature"
+      ],
+      "note": "Tramo recto sobre Shoreline Drive, con cerchas inspiradas en una montaña rusa. Altura total de 87 pies, perfil longitudinal en 31 tramos según el percentil 88 del LiDAR 3DEP de 2018. La rampa curva del centro comercial no forma parte del vano."
+    }
+  ]
+}

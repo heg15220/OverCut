@@ -27,7 +27,7 @@ export const createLiveWeather = ({
     line, off, sectors, offSectors, cuts: radar.cuts,
     // Drainage follows the venue across weekends, not the weather seed.
     seed: circuit?.splineId || circuit?.id || race?.circuitId || race?.circuit || "venue",
-    elevations: heights[circuit?.splineId]?.map(cm => cm / 100),
+    elevations: (circuit?.atlasElevationCm ?? heights[circuit?.splineId])?.map(cm => cm / 100),
   });
   const stats = surfaceStats(surface);
   for (let j = 0; j < surface.n; j++) surface.rain[j] = rainAt(radar, j / surface.n);

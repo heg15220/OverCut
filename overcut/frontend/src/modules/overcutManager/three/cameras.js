@@ -32,6 +32,7 @@ import * as THREE from "three";
 import { poseAt } from "../engine/trackGeometry";
 import { gridOf, gridSlotOf, positionAt, startLineShareOf, trackDataFor } from "../engine/trackData";
 import cameraData from "../data/balance/cameras.json";
+import atlasGrid from "../data/balance/atlas-grid.json";
 import broadcast from "../data/balance/broadcast.json";
 import raceSim from "../data/balance/race-sim.json";
 import { liveTvCamera, rigType, zoneChoice, zonesFor } from "./cameraZones";
@@ -1376,6 +1377,37 @@ export const gantryLightPoints = (circuit, ground = 0) => {
 
 const startEndCache = new WeakMap();
 
+/** RF-3D-04. One mesh query when the TV feed reaches the start.
+ * Kept independent of the display so offline verification uses exactly
+ * the same final light positions as the race camera.
+ */
+export function gantryCorrection(circuit, eye, scene, heightAt) {
+  const ray = new THREE.Raycaster();
+  const lightsNow = gantryLightPoints(circuit, (heightAt ? heightAt(gantryShareOf(circuit)) : 0) || 0);
+  const line = poseAt(circuit, gantryShareOf(circuit));
+  const hits = lightsNow.map((p) => {
+    const to = new THREE.Vector3(p.x, p.y, p.z).sub(eye);
+    const light = to.length();
+    ray.set(eye, to.normalize());
+    ray.far = light;
+    const hit = ray.intersectObject(scene, true)[0];
+    return { light, hit: hit ? hit.distance : null };
+  });
+  const dir = new THREE.Vector3(lightsNow[0].x, lightsNow[0].y, lightsNow[0].z).sub(eye).normalize();
+  const shift = gantryShiftFor(hits, Math.abs(dir.x * Math.cos(line.heading) + dir.z * Math.sin(line.heading)));
+  // Still hidden by something further in front: hang the lights lower, where the camera sees all five under it.
+  const seenAt = (drop, ahead) =>
+    lightsNow.every((p) => {
+      const to = new THREE.Vector3(p.x + Math.cos(line.heading) * ahead, p.y - drop + START_GANTRY.lightClearM, p.z + Math.sin(line.heading) * ahead).sub(eye);
+      const far = to.length();
+      ray.set(eye, to.normalize());
+      ray.far = far - 0.2;
+      return ray.intersectObject(scene, true).length === 0;
+    });
+  const drop = gantryDropFor((d) => seenAt(d, shift)) ?? 0;
+  return { hits, line, shift, drop };
+}
+
 /**
  * Where the head-on start camera stands (start-procedure.md §3; RF-3D-04, RF-SIM-10, RNF-07): fixed at the end of
  * the start straight, on the axis of the front row (through the middle of the pole and P2 cars, along the road's
@@ -1402,7 +1434,7 @@ export const startEndPlacement = (circuit, cfg, { world = null, gridCount = 20 }
   const row = [0, 1].map((slot) => {
     const g = gridSlotOf(circuit, slot, slot + 1);
     const at = positionAt(circuit, g.P, g.lat);
-    return { x: at.x, z: at.y, share: wrap(g.P) };
+    return { x: at.x, z: at.y, share: wrap(g.P), axis: g.axis };
   });
   const mid = { x: (row[0].x + row[1].x) / 2, z: (row[0].z + row[1].z) / 2 };
   // The end of the straight, measured on the centreline from the start line.
@@ -1423,11 +1455,71 @@ export const startEndPlacement = (circuit, cfg, { world = null, gridCount = 20 }
   const lights = gantryLightPoints(circuit, 0).reduce((acc, p, i, all) => ({ x: acc.x + p.x / all.length, y: acc.y + p.y / all.length, z: acc.z + p.z / all.length }), { x: 0, y: 0, z: 0 });
   const tMid = along(mid);
   const at = (d) => ({ x: mid.x + ax.x * (d - tMid) - ax.z * (cfg.sideM || 0), z: mid.z + ax.z * (d - tMid) + ax.x * (cfg.sideM || 0) });
-  let D = Math.max(st.minM, Math.min(st.maxM, end - st.backoffM));
+  const survey = circuit.atlasId && circuit.atlasWidth > 0 ? atlasGrid.camera : null;
+  let D = Math.max(survey ? survey.preferredM : st.minM, Math.min(st.maxM, end - st.backoffM));
   let spot = at(D);
   let ground = 0;
   let clear = !field;
-  if (field) {
+  if (survey) {
+    // A long F1 lens can land outside a short oval or behind a crest.
+    // Back up to the longest clear point inside the actual track ribbon.
+    const floor = (s, offset = 0) => world?.heightAt?.(s, offset) ?? 0;
+    const lamps = gantryLightPoints(circuit, floor(lineShare));
+    // A positive sight slack tolerates a crest above a tyre. Aim slightly
+    // below it instead, and test the driver's helmet under each bridge.
+    const targets = row.flatMap((p, i) => {
+      const { P, lat } = gridSlotOf(circuit, i);
+      const wheels = [-survey.shoulderM, 0, survey.shoulderM].map(offset => {
+        const atWheel = positionAt(circuit, P, lat + offset);
+        return { x: atWheel.x, z: atWheel.y, y: floor(p.share, p.axis + offset) + survey.baseM - survey.clearM };
+      });
+      return [...wheels, { x: p.x, z: p.z, y: floor(p.share, p.axis) + survey.headM }];
+    });
+    const options = { skipStart: survey.skipM, skipEnd: survey.skipM, slack: 0 };
+    let best;
+    for (let d = D; ; d = Math.max(survey.minM, d - st.stepM)) {
+      const p = at(d);
+      const s = wrap(lineShare + d / L);
+      const local = poseAt(circuit, s);
+      const lateral = -(p.x - local.x) * Math.sin(local.heading) + (p.z - local.y) * Math.cos(local.heading);
+      const inside = Math.abs(lateral) <= circuit.atlasWidth * 0.5 * survey.maxRoadOffset;
+      if (inside || d === survey.minM) {
+        const g = floor(s, lateral);
+        const eye = { x: p.x, y: g + cfg.height, z: p.z };
+        const seen = test => !field || field.sight(eye, test, options);
+        const cars = targets.filter(seen).length;
+        const lightsSeen = lamps.filter(seen).length;
+        const complete = inside && cars === targets.length && lightsSeen === lamps.length;
+        const canopy = field?.topNear(eye.x, eye.z);
+        const covered = canopy != null && canopy > eye.y + st.overheadM;
+        const score = cars * (lamps.length + 1) + lightsSeen - Number(covered) / 2;
+        if (!best || score > best.score) best = { d, p, g, score, complete };
+        if (complete && !covered) break;
+      }
+      if (d === survey.minM) break;
+    }
+    D = best.d;
+    spot = best.p;
+    ground = best.g;
+    clear = best.complete;
+    // The visibility grid grows coarser over very long courses. A cell
+    // touching a barrier can cover the open lane as well. If none of the
+    // candidates passed, confirm the best one once against the mesh.
+    if (!clear && world?.startScene) {
+      const meshes = [];
+      world.startScene.traverseVisible(mesh => {
+        if (mesh.isMesh && !mesh.userData.cameraCutaway) meshes.push(mesh);
+      });
+      const ray = new THREE.Raycaster();
+      const eye = new THREE.Vector3(spot.x, ground + cfg.height, spot.z);
+      clear = [...targets, ...lamps].every(target => {
+        const to = new THREE.Vector3(target.x, target.y, target.z).sub(eye);
+        ray.far = to.length() - survey.clearM;
+        ray.set(eye, to.normalize());
+        return ray.intersectObjects(meshes, false).length === 0;
+      });
+    }
+  } else if (field) {
     // The road's height there (world.heightAt, the engine's lap share) picks the mesh's surface: a reference of 0 put
     // the lens under an elevated circuit (Interlagos).
     const roadAt = (share) => (world.heightAt ? world.heightAt(share) : 0);
@@ -1489,8 +1581,11 @@ const startEndShot = (cam, focus, circuit, { gridCount, world, aspect }) => {
   const ground = real ? place.ground : 0;
   const pos = new THREE.Vector3(place.x, ground + cam.height, place.z);
   const roadAt = (share) => (real && world.heightAt ? world.heightAt(share) : level);
-  const lineGround = real ? world.field.floorNear(place.lights.x, place.lights.z, roadAt(gantryShareOf(circuit))) ?? roadAt(gantryShareOf(circuit)) : 0;
-  const rowGround = (p) => (real ? world.field.floorNear(p.x, p.z, roadAt(p.share)) ?? roadAt(p.share) : 0);
+  const surveyed = real && circuit.atlasId && world.heightAt;
+  const lineGround = surveyed ? roadAt(gantryShareOf(circuit))
+    : real ? world.field.floorNear(place.lights.x, place.lights.z, roadAt(gantryShareOf(circuit))) ?? roadAt(gantryShareOf(circuit)) : 0;
+  const rowGround = (p) => surveyed ? world.heightAt(p.share, p.axis)
+    : real ? world.field.floorNear(p.x, p.z, roadAt(p.share)) ?? roadAt(p.share) : 0;
   const f = cam.frame;
   const flat = (p) => Math.hypot(p.x - pos.x, p.z - pos.z);
   // The lights' centre and the front row's wheels, as elevations from the lens.

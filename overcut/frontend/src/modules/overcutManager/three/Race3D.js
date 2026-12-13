@@ -77,7 +77,7 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { buildCar } from "./carModel";
 import { buildTrack } from "./trackScene";
-import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, critDampStep, fitRig, followTv, frame, garageShot, isOnboard, modeForYear, onboardFor, onboardWobble, pitShot, rigCamOfType, roadRoughness, gantryDropFor, gantryShareOf, gantryLightPoints, gantryShiftFor, setGantryShift, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, teamBoxOf, tvRival } from "./cameras";
+import { angularShake, buildPitRig, buildZoneRig, carBodyFrame, critDampStep, fitRig, followTv, frame, garageShot, isOnboard, modeForYear, onboardFor, onboardWobble, pitShot, rigCamOfType, roadRoughness, gantryCorrection, gantryShareOf, setGantryShift, scParkedPose, scriptShot, seedOf, shakeOffset, START_GANTRY, teamBoxOf, tvRival } from "./cameras";
 import { layoutTags, tagPolicyOf } from "./nameTags";
 import { shiftRpmFor, wheelFrameOf } from "./wheelDisplay";
 import { boostEffectOf } from "../engine/turboBoost";
@@ -107,6 +107,7 @@ import { fitTyres, settleRide } from "./assets/tyreContact";
 import { tyreShadows } from "./lighting/tyreShadows";
 import { roadProfileLoader } from "../data/circuits/roadProfiles";
 import { createCrowd, proceduralStands, standSources } from "./crowd";
+import { createAtlasCrowd } from "./atlas/surroundings";
 import { clearCrowd, publishCrowd } from "./crowd/registry";
 import { pruneOldCaches } from "./assets/loader";
 import { firstFrame } from "./assets/firstFrame";
@@ -554,7 +555,9 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
     // are built. Kick off Basis in parallel with the cache read.
     const asset = circuit.splineId ? circuitAssetFor({ splineId: circuit.splineId }) : null;
     const pendingCircuit = circuit.atlasId
-      ? import("./atlas/race").then(({ loadAtlasRace }) => loadAtlasRace(circuit, state.renderer, () => disposed))
+      ? import("./atlas/race").then(({ loadAtlasRace }) =>
+        loadAtlasRace(circuit, state.renderer, () => disposed, props.current.cars?.length || 0,
+          !LOOK.quality.levels[state.quality].post))
       : asset && loadCircuitAsset(asset, state.renderer, circuit);
     const profile = asset && roadProfileLoader(circuit.splineId)?.()
       .then((module) => roadSurfaceSampler(module.default || module, circuit))
@@ -607,7 +610,7 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
     state.pitBox = null;
     // crowds (RF-3D-02, RF-3D-04): the public on the procedural stands now, on the GLB's own stands when it arrives.
     const crowdContext = props.current.crowd || {};
-    const crowdNow = createCrowd({
+    const crowdNow = (circuit.atlasId ? createAtlasCrowd : createCrowd)({
       circuit,
       circuitId: state.circuitId,
       year,
@@ -643,6 +646,9 @@ export default function Race3D({ active = true, onPhase, onFailure, circuit, yea
           }
           state.detail = detail || detailCircuit(scene, { id: asset.splineId, renderer: state.renderer, quality: state.quality, circuit });
           state.flood?.attach(scene, track.city);
+          // Circuits are cached between sessions, but the new gantry is
+          // always created in its original position.
+          setGantryShift(circuit, 0);
           state.gantryShiftDone = false;
           assetScene = own(scene, "circuit");
           state.scene.add(scene);
@@ -1303,7 +1309,7 @@ function step(state, props, dt) {
       const rival = tvRival(ordered, focus.item?.car?.id, state.carObjects);
       focus.rival = rival ? { x: rival.object.position.x, z: rival.object.position.z } : null;
     }
-    const world = state.heightAt ? { heightAt: state.heightAt, field: state.field } : null;
+    const world = state.heightAt ? { heightAt: state.heightAt, field: state.field, startScene: state.assetScene } : null;
     // CAM-3 pit-sequence / garage exit: on TV (not on a camera the viewer picked, not in a replay)
     // the stop of the car on air is told with the pit cameras, on the race clock (RNF-05).
     const subjectPose = focus.item?.pose;
@@ -1412,30 +1418,7 @@ function step(state, props, dt) {
     // Park's gantry) hides its lights (gantryShiftFor), and the shot is framed again on the moved lights.
     if (scriptShotOn?.startEnd && state.assetScene && state.field && state.assetGantry && !state.gantryShiftDone) {
       state.gantryShiftDone = true;
-      const eye = scriptShotOn.pos;
-      const ray = new THREE.Raycaster();
-      const lightsNow = gantryLightPoints(circuit, (state.heightAt ? state.heightAt(gantryShareOf(circuit)) : 0) || 0);
-      const line = poseAt(circuit, gantryShareOf(circuit));
-      const hits = lightsNow.map((p) => {
-        const to = new THREE.Vector3(p.x, p.y, p.z).sub(eye);
-        const light = to.length();
-        ray.set(eye, to.normalize());
-        ray.far = light;
-        const hit = ray.intersectObject(state.assetScene, true)[0];
-        return { light, hit: hit ? hit.distance : null };
-      });
-      const dir = new THREE.Vector3(lightsNow[0].x, lightsNow[0].y, lightsNow[0].z).sub(eye).normalize();
-      const shift = gantryShiftFor(hits, Math.abs(dir.x * Math.cos(line.heading) + dir.z * Math.sin(line.heading)));
-      // Still hidden by something further in front: hang the lights lower, where the camera sees all five under it.
-      const seenAt = (drop, ahead) =>
-        lightsNow.every((p) => {
-          const to = new THREE.Vector3(p.x + Math.cos(line.heading) * ahead, p.y - drop + START_GANTRY.lightClearM, p.z + Math.sin(line.heading) * ahead).sub(eye);
-          const far = to.length();
-          ray.set(eye, to.normalize());
-          ray.far = far - 0.2;
-          return ray.intersectObject(state.assetScene, true).length === 0;
-        });
-      const drop = gantryDropFor((d) => seenAt(d, shift)) ?? 0;
+      const { hits, line, shift, drop } = gantryCorrection(circuit, scriptShotOn.pos, state.assetScene, state.heightAt);
       if (state.host) state.host.dataset.gantryHits = JSON.stringify(hits.map((h) => [Math.round(h.light * 10) / 10, h.hit === null ? null : Math.round(h.hit * 10) / 10]));
       if (shift > 0 || drop > 0) {
         setGantryShift(circuit, shift, drop);

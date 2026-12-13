@@ -33,6 +33,14 @@
 .oc-load__mast { display: flex; align-items: center; gap: clamp(18px, 3cqw, 52px); }
 .oc-load__mast img { width: 19%; height: auto; flex: none; box-shadow: 0 18px 56px var(--mn-scrim); }
 .oc-load__event { min-width: 0; flex: 1; }
+.oc-load__sources {
+  align-self: flex-start;
+  font: 400 clamp(10px, 1cqw, 12px)/1.4 var(--mn-font);
+  color: var(--mn-text-2);
+  text-underline-offset: .22em;
+  overflow-wrap: anywhere;
+}
+.oc-load__sources:hover, .oc-load__sources:focus-visible { color: var(--load-gold); }
 .oc-load__series, .oc-load__session, .oc-load__plan small {
   text-transform: uppercase;
   font: 600 clamp(11px, 1cqw, 15px)/1.4 var(--mn-mono);

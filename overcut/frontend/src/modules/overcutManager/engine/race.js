@@ -515,7 +515,7 @@ export const strategyScales = ({ race, rules, laps, baseLap = race.baseLap, lane
  * and per sector, and Friday's forecast with the weather centre's accuracy (RF-HQ-02). Its own
  * streams (`seed::weather`, `seed::forecast`), so the forecast never moves the race.
  */
-export const weatherTimeline = ({ race, laps, seed, cars = 20, accuracy, startState = null }) => weatherOf({ race, laps, seed, cars, accuracy, startState });
+export const weatherTimeline = weatherOf;
 
 // ------------------------------------------------------------- qualifying
 
@@ -785,7 +785,10 @@ export const createRace = ({
   const stream = createStream(`${seed}::race`);
   const laps = raceLaps(race);
   // RF-SIM-11 / RF-HQ-02: the weather on its own streams; the forecast with the player's weather centre.
-  const timeline = weatherTimeline({ race, laps, seed, cars: entrants.length, accuracy: forecastAccuracy, startState: weatherStart, liveClimate: liveClimate && !sprint });
+  // RF-SIM-11. The Atlas has a civil-time/height profile. Keep the
+  // calibrated historical race trajectories and pre-existing saves intact.
+  const timeline = weatherTimeline({ race, laps, seed, cars: entrants.length, accuracy: forecastAccuracy,
+    startState: weatherStart, liveClimate: liveClimate && !sprint && Boolean(race.atlasId) });
   const moments = fieldMomentsOf(entrants);
   const circuit = circuitFor(race, year);
   const rules = rulesOf(era, year);
@@ -957,7 +960,16 @@ export const createRace = ({
   const turnOne = turnOnePlan({ cars, circuit, year: rules.year ?? year, wetness: startWet, grid: simBalance.grid, stream: createStream(`${seed}::start`) });
 
   const state = {
-    race: { name: race.name, round: race.round, country: race.country, laps, baseLap: race.baseLap, profile: race.profile, circuit: race.circuit || null, lengthKm: race.lengthKm || circuit.km || null },
+    // RF-3D-03/04 RF-SIM-11. The worker's "created" reply and quick
+    // replays rebuild the circuit from this summary. A name alone would
+    // select a different track and lose the custom calendar's civil day.
+    race: { name: race.name, round: race.round, country: race.country, laps, baseLap: race.baseLap, profile: race.profile,
+      circuit: race.circuit || null, lengthKm: race.lengthKm || circuit.km || null,
+      ...(race.atlasId || race.customPath || race.personalized ? Object.fromEntries([
+        "date", "sessions", "circuitId", "packCircuitId", "grandPrixId", "layoutId", "layoutYear",
+        "customPath", "atlasId", "atlasRevision", "atlasWidth", "atlasPath", "atlasElevationCm",
+      ].filter(key => race[key] != null).map(key => [key, race[key]])) : {}),
+    },
     pitLane,
     turnOne,
     wearScale,

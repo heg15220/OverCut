@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+  <title>OverCut · Atlas</title>
+  <style>
+    :root{color-scheme:dark;--navy:#10294f;--gold:#f2b705;--paper:#f3f1e9;--muted:#a9b5c6;--line:#2a3342;--mono:ui-monospace,Consolas,monospace}
+    *{box-sizing:border-box}
+    body{margin:0;background:#090d14;color:var(--paper);font:15px/1.45 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+    button,input,select{font:inherit;color:inherit;background:#131d2b;border:1px solid var(--line);border-radius:5px;padding:8px 13px}
+    button,select{cursor:pointer}
+    button:hover{background:#1b304d}
+    button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+    button[aria-pressed=true]{background:var(--gold);color:#09101c;border-color:transparent;font-weight:650}
+    header{background:#0d1624;display:flex;align-items:center;gap:14px;height:72px;padding:0 3vw;border-bottom:1px solid var(--line)}
+    header img{height:52px;width:66px;object-fit:contain}
+    header b{font-size:20px;letter-spacing:-.7px}
+    header b::before{content:"";display:inline-block;background:var(--gold);width:3px;height:18px;transform:skewX(-19deg);margin-right:15px;vertical-align:-2px}
+    header span{font:12px var(--mono);letter-spacing:.1em;color:var(--muted)}
+    #credits{margin-left:auto}
+    #lang{font:700 14px var(--mono);min-height:40px}
+    main{display:grid;grid-template-columns:clamp(270px,22vw,350px) minmax(0,1fr);max-width:2050px;margin:auto}
+    aside{height:calc(100dvh - 72px);position:sticky;top:0;display:flex;flex-direction:column;background:#0c121c;border-right:1px solid var(--line)}
+    .filters{display:grid;gap:10px;padding:20px 16px 10px}
+    .filters>*{min-width:0;width:100%}
+    input[type=search]{background:#090d14}
+    input::placeholder{color:var(--muted)}
+    .tiny,#count,.id,#data small,.cap{font:12px/1.5 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+    #count{margin:4px 18px 10px}
+    nav{overflow-y:auto;scrollbar-color:#3e526a #101925;overscroll-behavior:contain}
+    nav button{border:0;border-top:1px solid #222b38;border-radius:0;padding:13px 15px;display:grid;grid-template-columns:43px 1fr;width:100%;text-align:left;align-items:center;gap:11px;background:transparent;font-size:14px;line-height:1.35}
+    nav button svg{width:43px;max-height:35px;color:#8596ad}
+    nav button[aria-current=true]{box-shadow:inset 4px 0 var(--gold);background:linear-gradient(100deg,#152f50,#111e32)}
+    nav button[aria-current=true] svg,nav button[aria-current=true] .id{color:var(--gold)}
+    nav strong{font-weight:600;display:block}
+    .id{font-size:11px;display:block;margin-bottom:3px}
+    article{padding:clamp(20px,2.4vw,48px);background:radial-gradient(ellipse at 75% -30%,#15294466,transparent 58%)}
+    .top{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-bottom:20px}
+    #country{color:var(--gold);font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.11em}
+    h1{font-size:clamp(23px,2.55vw,43px);letter-spacing:-.04em;line-height:1.12;margin:7px 0;overflow-wrap:anywhere}
+    #meta{font-size:14px;color:var(--muted)}
+    #next,#prev{font-size:23px;line-height:25px;padding:8px 13px}
+    .actions{display:flex;gap:7px;flex-shrink:0}
+    .visual{display:grid;grid-template-columns:minmax(0,2.9fr) minmax(240px,1fr);align-items:start;gap:22px}
+    .photo{position:relative;display:block;padding:0;border:0;width:100%;background:#111c2c;overflow:hidden;border-radius:6px;cursor:zoom-in}
+    .photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+    .photo span{position:absolute;bottom:12px;right:13px;background:#0a101fe0;padding:3px 9px;border-radius:3px;color:white;font-size:18px}
+    .tabs{display:flex;align-items:stretch;gap:6px;margin-top:10px}
+    .tabs button{flex:1;font-size:14px;min-width:0;white-space:normal;padding:9px 5px}
+    #data{min-width:0}
+    .course{background-color:#0f1b2c;background-image:linear-gradient(#36475c45 1px,transparent 1px),linear-gradient(90deg,#36475c45 1px,transparent 1px);background-size:22px 22px;position:relative;padding:15px;border-radius:6px}
+    #route{width:100%;height:clamp(110px,11vw,205px);display:block;color:var(--paper)}
+    #north{position:absolute;top:9px;right:10px;color:#b1bfce;font:12px var(--mono)}
+    dl{margin:13px 0 0}
+    dl div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;border-bottom:1px solid var(--line);padding:10px 0}
+    dt{color:var(--muted);font-size:14px}
+    dd{margin:0;font:600 15px var(--mono)}
+    .elevation{margin:24px 0;border-top:1px solid var(--line);padding-top:16px}
+    #altline{width:100%;display:block;height:96px;margin-top:9px;overflow:visible}
+    .strip{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap}
+    #readout{font:13px var(--mono);color:var(--gold)}
+    #axis{display:flex;justify-content:space-between;color:var(--muted);font:12px var(--mono)}
+    #scrub{appearance:none;display:block;width:100%;padding:0;height:6px;margin:9px 0 12px;cursor:pointer;background:#334253;accent-color:var(--gold);border:0}
+    #scrub::-webkit-slider-thumb{appearance:none;background:var(--gold);width:14px;height:14px;border:2px solid #0e1520;border-radius:8px}
+    #sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+    #sources b{display:block;margin-top:4px;font-size:14px;font-weight:550;overflow-wrap:anywhere}
+    #notice,footer{margin:7px 0 14px;color:var(--muted);font-size:13px}
+    #notice{border-left:2px solid var(--gold);padding-left:12px}
+    footer{margin-bottom:0}
+    dialog{border:1px solid var(--line);max-width:96vw;max-height:95dvh;width:1040px;background:#0f1825;color:var(--paper);border-radius:8px;padding:18px}
+    dialog::backdrop{background:#03060bd9}
+    dialog button{display:block;margin:0 0 14px auto}
+    dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 var(--mono)}
+    dialog img{width:100%;object-fit:contain;max-height:76dvh}
+    [hidden]{display:none!important}
+    @media(min-width:1600px){article{padding:38px 4vw}.visual{grid-template-columns:minmax(0,3fr) minmax(250px,1fr)}}
+    @media(max-width:1110px){.visual{grid-template-columns:1fr}#data{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}dl{margin:0}#route{height:100%;min-height:145px}}
+    @media(max-width:760px){header{height:58px;padding:0 13px;gap:9px}header b{font-size:17px}header span{display:none}header img{width:45px;height:41px}header button{padding:6px 9px;font-size:13px}#lang{min-height:34px}
+      main{display:block}aside{height:auto;position:static;border:0}.filters{display:grid;grid-template-columns:1.25fr 1fr;padding:12px;gap:8px}.filters input,.filters select{padding:8px;font-size:14px}#count{font-size:11px;margin:0 12px 5px}
+      nav{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:thin}nav button{min-width:211px;border-left:1px solid var(--line);padding:9px 12px;font-size:13px;grid-template-columns:32px 1fr}nav button svg{width:32px}
+      .top{gap:7px;margin-bottom:14px}article{padding:19px 14px}#country{font-size:11px;letter-spacing:.05em}.tabs button{font-size:13px}
+      #next,#prev{font-size:17px;padding:6px 9px}#meta{font-size:13px}#data{gap:13px}.course{padding:6px}dl div{padding:8px 0;gap:3px}dd,dt{font-size:12px}#sources{grid-template-columns:1fr}#sources b{margin-top:0}}
+  </style>
+</head>
+<body>
+  <header><img alt="OverCut" src="data:image/png;base64,__LOGO__"><b>Atlas</b>
+    <span id="edition"></span><button id="credits"></button><button id="lang"></button>
+  </header>
+  <main>
+    <aside><div class="filters"><input type="search" id="search" autocomplete="off"><select id="filter"></select></div>
+      <span id="count" aria-live="polite"></span><nav id="list"></nav>
+    </aside>
+    <article id="detail">
+      <div class="top">
+        <div><div id="country"></div><h1 id="title" aria-live="polite"></h1><div id="meta"></div></div>
+        <div class="actions"><button id="prev">←</button><button id="next">→</button></div>
+      </div>
+      <div class="visual">
+        <section>
+          <button id="open" class="photo"><img id="photo" alt=""><span aria-hidden="true">⛶</span></button>
+          <div class="tabs" role="group" id="views"></div>
+        </section>
+        <section id="data">
+          <div class="course"><svg viewBox="0 0 260 155" id="route" role="img"></svg><span id="north">↑ N</span></div>
+          <dl id="numbers"></dl>
+        </section>
+      </div>
+      <section class="elevation">
+        <div class="strip"><span class="cap" id="profile"></span><output id="readout" for="scrub"></output></div>
+        <svg id="altline" viewBox="0 0 900 98" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <input id="scrub" type="range" min="0" max="1000" value="0">
+        <div id="axis"></div>
+      </section>
+      <div id="sources"></div>
+      <p id="notice"></p>
+      <footer id="footer"></footer>
+    </article>
+    <p id="empty" hidden></p>
+  </main>
+  <dialog id="dialog"><form method="dialog"><button id="close"></button></form><img id="large" hidden alt=""><pre id="text" hidden></pre></dialog>
+  <script id="payload" type="application/json">/*ATLAS*/</script>
+  <script>
+    "use strict";
+    const $ = id => document.getElementById(id);
+    const payload = JSON.parse($("payload").textContent);
+    $("payload").remove();
+    let es = true, view = 0, selected = payload.items.find(s=>s.id===6) || payload.items[0];
+    let results = [], countries, mapper, pointer;
+    const t = (a,b) => es ? a : b;
+    const number = (v, d=0) => v.toLocaleString(t("es-ES","en-GB"),{minimumFractionDigits:d,maximumFractionDigits:d});
+    const key = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+    const code = row => String(row.id).padStart(3,"0");
+    const surfaces = () => ({asphalt:t("Asfalto","Asphalt"),dirt:t("Tierra","Dirt"),mixed:t("Mixto","Mixed")});
+    const kinds = () => ({road:t("Permanente","Road course"),street:t("Urbano","Street"),oval:t("Óvalo","Oval"),
+      trioval:t("Trióvalo","Tri-oval"),offroad:t("Todoterreno","Off-road"),hill:t("Subida","Hill climb")});
+    const angles = () => [t("Parrilla","Grid"),t("Sector","Trackside"),t("Vista aérea","From above")];
+    const flag = row => row.geometrySource==="approximate";
+    const name = row => countries.of(row.country);
+    const slot = (element, tag, label, cls) => {
+      const field = document.createElement(tag);
+      field.textContent = label;
+      if (cls) field.className=cls;
+      element.append(field);
+      return field;
+    };
+    function route(svg, row, active) {
+      const xs=row.line.map(p=>p[1]), zs=row.line.map(p=>p[3]);
+      const a=Math.min(...xs), b=Math.min(...zs);
+      const w=Math.max(...xs)-a, h=Math.max(...zs)-b;
+      const scale=Math.min(232/Math.max(1,w),130/Math.max(1,h));
+      const position=p=>[130+(p[1]-a-w*.5)*scale,77+(p[3]-b-h*.5)*scale];
+      const points=row.line.map(p=>position(p).map(v=>v.toFixed(1)).join(",")).join(" ");
+      svg.setAttribute("viewBox","0 0 260 155");
+      svg.innerHTML='<polyline stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="'+(active?3:10)+'" points="'+points+'"/>';
+      if (active) {
+        mapper=position;
+        pointer=document.createElementNS(svg.namespaceURI,"circle");
+        for (const [k,v] of Object.entries({r:6,fill:"#f2b705",stroke:"#111924","stroke-width":2})) pointer.setAttribute(k,v);
+        svg.append(pointer);
+      }
+    }
+    function updateCursor() {
+      const line=selected.line;
+      const t=Number($("scrub").value)/1000;
+      const target=line.at(-1)[0]*t;
+      let j=1;
+      while (j<line.length-1 && line[j][0]<target) j++;
+      const a=line[j-1], b=line[j];
+      const u=(target-a[0])/(b[0]-a[0]||1);
+      const point=a.map((v,k)=>v+u*(b[k]-v));
+      const [x,y]=mapper(point);
+      pointer.setAttribute("cx",x);
+      pointer.setAttribute("cy",y);
+      $("cursor").setAttribute("x1",900*t);
+      $("cursor").setAttribute("x2",900*t);
+      const value=number(target/1000,3)+" km  ·  "+number(point[2]+selected.base,1)+" m";
+      $("readout").textContent=value;
+      $("scrub").setAttribute("aria-valuetext",value);
+    }
+    function altitude() {
+      const {line,base}=selected;
+      const heights=line.map(p=>p[2]);
+      const min=Math.min(...heights), max=Math.max(...heights);
+      const length=line.at(-1)[0];
+      const points=line.map(([d,,h])=>(900*d/length).toFixed(2)+","+(91-(h-min)*85/Math.max(1,max-min)).toFixed(2)).join(" ");
+      $("altline").innerHTML='<defs><linearGradient id="wash" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#f2b705" stop-opacity=".36"/><stop offset="100%" stop-color="#f2b705" stop-opacity=".02"/></linearGradient></defs>'+
+        '<path stroke="#283342" d="M0 10H900M0 48H900M0 90H900"/>'+
+        '<polygon fill="url(#wash)" points="0,98 '+points+' 900,98"/>'+
+        '<polyline stroke="#f2b705" stroke-width="2.1" stroke-linejoin="round" fill="none" points="'+points+'"/>'+
+        '<line y1="0" y2="98" stroke="#f3f1e9" stroke-width="2" id="cursor"/>';
+      $("axis").replaceChildren();
+      for (const i of [0,.25,.5,.75,1]) slot($("axis"),"span",number(length*i/1000,i?2:0)+" km");
+      $("profile").textContent=t("Altitud","Elevation")+"  ·  "+number(min+base,1)+" – "+number(max+base,1)+" m";
+      updateCursor();
+    }
+    function changeView(index) {
+      view=index;
+      const label=selected.name+" · "+angles()[index];
+      $("photo").src="data:image/jpeg;base64,"+selected.photos[index];
+      $("photo").alt=label;
+      $("open").setAttribute("aria-label",t("Ampliar ","Enlarge ")+label);
+      for (const [i,b] of [...$("views").children].entries()) b.setAttribute("aria-pressed",String(index===i));
+    }
+    function display(row, reset=true) {
+      selected=row;
+      if (reset) $("scrub").value=0;
+      for (const anchor of $("list").children) anchor.setAttribute("aria-current",String(Number(anchor.dataset.id)===row.id));
+      $("title").textContent=row.name;
+      $("country").textContent=code(row)+"  /  "+name(row);
+      $("meta").textContent=[kinds()[row.kind],surfaces()[row.surface],number(row.metres/1000,3)+"\u00a0km",t("Desnivel","Elevation range")+"\u00a0"+number(Math.max(...row.line.map(s=>s[2]))-Math.min(...row.line.map(s=>s[2])),1)+"\u00a0m"].join("   ·   ");
+      changeView(view);
+      route($("route"),row,true);
+      $("route").setAttribute("aria-label",t("Trazado de ","Layout of ")+row.name);
+      const stats=[
+        [t("Paisaje","Scene width"),number(row.extent/1000,1)+" km"],
+        [t("Edificios","Buildings"),number(row.buildings)],
+        [t("Árboles","Trees"),number(row.trees)],
+        [t("Plazas modeladas","Modelled seats"),number(row.seats)],
+        ["GLB web",number(row.web/1e6,2)+" MB"]
+      ];
+      $("numbers").replaceChildren();
+      for (const [k,v] of stats) {
+        const part=slot($("numbers"),"div","");
+        slot(part,"dt",k);
+        slot(part,"dd",v);
+      }
+      altitude();
+      $("sources").replaceChildren();
+      for (const [key,label] of [
+        [t("Trazado","Layout"),flag(row)?t("Aproximado","Approximate"):row.geometrySource],
+        [t("Relieve","Relief"),[row.elevationSource,row.returns].filter(Boolean).join(" · ")],
+        [t("Imagen de proximidad","Near-field imagery"),row.source+" · "+number(row.step,2)+t(" m/muestra"," m/sample")]]) {
+        const item=slot($("sources"),"div","");
+        slot(item,"span",key,"tiny");
+        slot(item,"b",label);
+      }
+      const uncertain=[];
+      if (row.confidence==="approximate") uncertain.push(t("ubicación","location"));
+      if (flag(row)) uncertain.push(t("trazado","layout"));
+      for(const [k,a,b] of [["width","ancho","width"],["bank","peralte","banking"],["variant","variante","variant"],["era","época","era"]]) {
+        if(row.estimated.includes(k)) uncertain.push(t(a,b));
+      }
+      if([106,116].includes(row.id)) uncertain.push(t("gálibo","clearance"));
+      $("notice").textContent=(uncertain.length?t("Estimaciones · ","Estimates · ")+uncertain.join(", ")+". ":"")+
+        t("Las vistas se han generado en Blender. Los acabados, alturas sin medir y detalles históricos son interpretaciones. Las imágenes y la topografía pueden corresponder a años distintos.",
+          "Views rendered in Blender. Finishes, unmeasured heights and historical details are interpretations. Imagery and terrain can refer to different years.");
+      $("footer").textContent="© OpenStreetMap contributors · Overture Maps Foundation · ESA WorldCover / Copernicus · Mapterhorn · "+t("Atribuciones completas en Créditos.","See Credits for full attribution.");
+    }
+    function select(row) {
+      display(row);
+      const button=$("list").querySelector('[aria-current="true"]');
+      const parent=$("list");
+      if (parent.scrollWidth>parent.clientWidth) {
+        parent.scrollLeft+=button.getBoundingClientRect().left-parent.getBoundingClientRect().left-12;
+      } else {
+        const y=button.getBoundingClientRect().top-parent.getBoundingClientRect().top;
+        if(y<0 || y+button.offsetHeight>parent.clientHeight) parent.scrollTop+=y-parent.clientHeight/3;
+      }
+    }
+    function search() {
+      const filter=$("filter").value;
+      const query=key($("search").value);
+      results=payload.items.filter(s=>(!filter || filter===s.kind || filter===s.surface ||
+        (filter==="approx" && flag(s))) && key([code(s),s.name,s.country,name(s),kinds()[s.kind],surfaces()[s.surface]].join(" ")).includes(query));
+      $("count").textContent=results.length+" / "+payload.items.length+t(" circuitos"," tracks");
+      $("list").replaceChildren();
+      for (const row of results) {
+        const b=slot($("list"),"button","");
+        b.dataset.id=row.id;
+        const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+        svg.setAttribute("aria-hidden","true");
+        route(svg,row,false);
+        b.append(svg);
+        const info=slot(b,"span","");
+        slot(info,"span",code(row)+" · "+row.country+" · "+number(row.metres/1000,2)+" km","id");
+        slot(info,"strong",row.name);
+        b.onclick=()=>display(row);
+      }
+      $("empty").hidden=!!results.length;
+      $("detail").hidden=!results.length;
+      if (!results.length) return;
+      if(results.includes(selected)) display(selected,false);
+      else display(results[0]);
+    }
+    function labels() {
+      document.documentElement.lang=t("es","en");
+      countries=new Intl.DisplayNames([document.documentElement.lang],{type:"region"});
+      $("edition").textContent="BLENDER  /  "+payload.tag;
+      $("lang").textContent=t("EN","ES");
+      $("lang").setAttribute("aria-label",t("English","Español"));
+      $("credits").textContent=t("Créditos","Credits");
+      $("close").textContent=t("Cerrar","Close");
+      $("search").placeholder=t("Buscar circuito o país","Find a track or country");
+      $("search").setAttribute("aria-label",$("search").placeholder);
+      $("filter").setAttribute("aria-label",t("Tipo de circuito","Track type"));
+      $("list").setAttribute("aria-label",t("Circuitos","Tracks"));
+      $("views").setAttribute("aria-label",t("Vistas","Views"));
+      $("scrub").setAttribute("aria-label",t("Recorrer la elevación del trazado","Explore track elevation"));
+      $("empty").textContent=t("No hay circuitos que coincidan. Prueba otro término.","No matching tracks. Try a different search.");
+      $("next").setAttribute("aria-label",t("Siguiente circuito","Next track"));
+      $("prev").setAttribute("aria-label",t("Circuito anterior","Previous track"));
+      const filter=$("filter").value;
+      $("filter").replaceChildren();
+      for (const [id,label] of Object.entries({"":t("Todo el catálogo","All tracks"),...kinds(),...surfaces(),approx:t("Trazados aproximados","Approximate layouts")})) {
+        const opt=slot($("filter"),"option",label);
+        opt.value=id;
+      }
+      $("filter").value=filter;
+      $("views").replaceChildren();
+      angles().forEach((label,i)=>{slot($("views"),"button",label).onclick=()=>changeView(i);});
+      search();
+    }
+    function show(large) {
+      $("large").hidden=!large;
+      $("text").hidden=large;
+      if (large) {
+        $("large").src=$("photo").src;
+        $("large").alt=$("photo").alt;
+      } else $("text").textContent=payload.credits;
+      $("dialog").setAttribute("aria-label",large?$("photo").alt:$("credits").textContent);
+      $("dialog").showModal();
+    }
+    $("lang").onclick=()=>{es=!es;labels();};
+    $("filter").onchange=$("search").oninput=search;
+    $("scrub").oninput=updateCursor;
+    $("prev").onclick=()=>select(results[(results.indexOf(selected)+results.length-1)%results.length]);
+    $("next").onclick=()=>select(results[(results.indexOf(selected)+1)%results.length]);
+    $("credits").onclick=()=>show(false);
+    $("open").onclick=()=>show(true);
+    $("dialog").onclose=()=>{$("large").removeAttribute("src");$("text").textContent="";};
+    labels();
+    select(selected);
+  </script>
+</body>
+</html>
