@@ -50,7 +50,7 @@ class TestCrossings(unittest.TestCase):
         stats = {}
         outputs = venue.build(site,layer,stats)
         self.assertEqual({o["name"] for o in outputs},
-            {"atlas-rudskogen-"+s for s in ("finish","bridge","panels","deck")})
+            {"atlas-rudskogen-"+s for s in ("finish","bridge","panels","deck","name")})
         self.assertEqual(site.lidar.measured,{})
         info = stats["rudskogen"]
         self.assertLess(info["triangles"],5300)
@@ -66,6 +66,14 @@ class TestCrossings(unittest.TestCase):
             a,b,c = v[idx].transpose((1,0,2))
             area = np.linalg.norm(np.cross(a-b,a-c),axis=1)*.5
             self.assertTrue(np.all(np.isfinite(area)&(area>1e-6)))
+            if name.endswith("name"):
+                # The removable sign is one face on the timing truss. Its
+                # lower edge must be above the roadway and its two complete
+                # triangles must cover the 12.8 x 1.2 m lettering rectangle.
+                self.assertEqual(len(idx),2)
+                self.assertAlmostEqual(float(area.sum()),12.8*1.2,delta=.01)
+                self.assertAlmostEqual(float(v[:,1].min()),5.2,delta=.01)
+                self.assertAlmostEqual(float(v[:,1].max()),6.4,delta=.01)
             if name.endswith("finish"):
                 p,q = np.array(venue.PIT)
                 normal = np.array([q[1]-p[1],p[0]-q[0]])/np.linalg.norm(q-p)

@@ -1,16 +1,16 @@
 {
-  "hash": "94e6487c83df91dd",
+  "hash": "d3b8a72f0509145a",
   "author": "OverCut",
   "credits": "atlas-credits.txt",
   "release": "atlas-20261213-survey",
   "models": {
     "1": {
       "path": "circuits/atlas/001-circuit-paul-ricard.glb",
-      "bytes": 38967388,
-      "sha256": "a0e40601a54972259bfe09fcca54bb7f6846122be02f51e7a693ec9c0f30a26e",
-      "triangles": 2386665,
-      "instances": 11107,
-      "textures": 13,
+      "bytes": 40184232,
+      "sha256": "8875714184680ec35d793246af46c7e21b5dcdccf4d7e11e53f7ae7889599052",
+      "triangles": 2389672,
+      "instances": 10989,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -18,24 +18,32 @@
         "imageUrl": "https://geoservices.ign.fr/bdortho",
         "terrain": "IGN France – LiDAR HD MNH / MNT 0.50 m",
         "sampleM": 0.742,
-        "trees": 5540,
+        "trees": 5479,
         "buildings": 98,
         "grandstands": 22,
         "landmarks": 4,
+        "district": 207,
+        "water": 7,
         "landscapeM": 11600,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 5526,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 5465,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "e46e89b67cc29b5c",
+          "lengthM": 796.752,
+          "widthM": 7.5
+        }
       }
     },
     "2": {
       "path": "circuits/atlas/002-winchester-speedway.glb",
-      "bytes": 14499840,
-      "sha256": "968f482cda075bcc312be965a73581a4eb7ac400e36a15904c878fe92c205e45",
-      "triangles": 519631,
-      "instances": 1743,
-      "textures": 11,
+      "bytes": 15291788,
+      "sha256": "0dea143d294d15fd3cad2789f04cb474ec9be6a48f203508067d754a4d030574",
+      "triangles": 523207,
+      "instances": 1746,
+      "textures": 13,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -47,20 +55,28 @@
         "buildings": 14,
         "grandstands": 3,
         "landmarks": 0,
+        "district": 0,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 862,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "2bcea4f2f50e1cd4",
+          "lengthM": 332.514,
+          "widthM": 7.5
+        }
       }
     },
     "3": {
       "path": "circuits/atlas/003-circuit-des-24-heures-du-mans.glb",
-      "bytes": 53563840,
-      "sha256": "9c5a9875b3f9936a09de29faf50d61e301785d9aa0d628e6a375191512f81f4c",
-      "triangles": 3754705,
-      "instances": 16814,
-      "textures": 19,
+      "bytes": 55839504,
+      "sha256": "d528c6bc61c4fb0744470314f9a5dff968be77bf2ddb28bdf7b32d8c75168c13",
+      "triangles": 3837361,
+      "instances": 16818,
+      "textures": 22,
       "maxDeviationM": 0.0002,
       "build": "survey-5",
       "survey": {
@@ -72,20 +88,28 @@
         "buildings": 1192,
         "grandstands": 24,
         "landmarks": 4,
+        "district": 820,
+        "water": 127,
         "landscapeM": 24000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 8354,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "bd98fcfba5444616",
+          "lengthM": 993.066,
+          "widthM": 7.5
+        }
       }
     },
     "4": {
       "path": "circuits/atlas/004-qualcomm-circuit-at-naval-base-coronado.glb",
-      "bytes": 39925260,
-      "sha256": "24af5f629deea234d6765e29b56689dce79ef92c810182fb0daf8909afa6cccc",
-      "triangles": 841849,
-      "instances": 1814,
-      "textures": 12,
+      "bytes": 42004440,
+      "sha256": "0b1fce4a38392ad608fd73c5ebb4b2c449ee14e7286566cc3335232ac409affd",
+      "triangles": 899518,
+      "instances": 1817,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -93,24 +117,32 @@
         "imageUrl": "https://planetarycomputer.microsoft.com/dataset/naip",
         "terrain": "NOAA Digital Coast / USGS 3DEP",
         "sampleM": 0.684,
-        "trees": 895,
+        "trees": 894,
         "buildings": 364,
         "grandstands": 6,
         "landmarks": 0,
+        "district": 1457,
+        "water": 5,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 892,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 891,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "6f51c68d78c8fcaf",
+          "lengthM": 350.166,
+          "widthM": 6.2
+        }
       }
     },
     "5": {
       "path": "circuits/atlas/005-st-petersburg-grand-prix.glb",
-      "bytes": 35680828,
-      "sha256": "d0f7a9d4fe0c39c145aeaf5ff7838db0482ef569c4addacd28e8424bb75185b1",
-      "triangles": 905185,
-      "instances": 2889,
-      "textures": 13,
+      "bytes": 38506728,
+      "sha256": "bf3c1614e9f71949a2411063126495aee3deaf46c7a1a918ad48254d555f2e25",
+      "triangles": 980293,
+      "instances": 2875,
+      "textures": 18,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -118,24 +150,32 @@
         "imageUrl": "https://planetarycomputer.microsoft.com/dataset/naip",
         "terrain": "NOAA Digital Coast / USGS 3DEP",
         "sampleM": 0.43,
-        "trees": 1433,
+        "trees": 1420,
         "buildings": 172,
-        "grandstands": 1,
+        "grandstands": 8,
         "landmarks": 0,
+        "district": 1946,
+        "water": 17,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 1359,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 1346,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "b078dc5bcd9e9e86",
+          "lengthM": 732.249,
+          "widthM": 7.5
+        }
       }
     },
     "6": {
       "path": "circuits/atlas/006-adelaide-street-circuit.glb",
-      "bytes": 26076524,
-      "sha256": "d713c9f713383cdab884652b0244c6321b6c0585308a28225b6cd84e6356a67c",
-      "triangles": 1585759,
-      "instances": 6164,
-      "textures": 17,
+      "bytes": 28170780,
+      "sha256": "507422231985abb0d2d73661a2e5444bd6a347d687b84e1c9c6d0fdc604ed478",
+      "triangles": 1631928,
+      "instances": 6153,
+      "textures": 21,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -143,24 +183,32 @@
         "imageUrl": "https://esa-worldcover.org/en/data-access",
         "terrain": null,
         "sampleM": 7.812,
-        "trees": 3067,
+        "trees": 3059,
         "buildings": 1069,
         "grandstands": 11,
         "landmarks": 0,
+        "district": 1946,
+        "water": 8,
         "landscapeM": 11000,
-        "estimatedCanopyHeights": 2362,
+        "estimatedCanopyHeights": 2351,
         "municipalTreeHeights": 109,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "7a7b87ba1d7016f3",
+          "lengthM": 420.485,
+          "widthM": 7.5
+        }
       }
     },
     "7": {
       "path": "circuits/atlas/007-miami-international-autodrome.glb",
-      "bytes": 44162536,
-      "sha256": "c130bbcbaedfe94d09e32f166f0512e000eb0594998fb72209df027e87eabc02",
-      "triangles": 2569006,
-      "instances": 11687,
-      "textures": 13,
+      "bytes": 46326940,
+      "sha256": "44e08d708ca82be69b740c764f9cda8416aebc57a6bc713c0bdf8117b84923c5",
+      "triangles": 2626231,
+      "instances": 11690,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -168,24 +216,32 @@
         "imageUrl": "https://planetarycomputer.microsoft.com/dataset/naip",
         "terrain": "NOAA Digital Coast / USGS 3DEP",
         "sampleM": 0.605,
-        "trees": 5829,
+        "trees": 5828,
         "buildings": 583,
         "grandstands": 8,
         "landmarks": 1,
+        "district": 1417,
+        "water": 19,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 5753,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 5752,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "3eda737da4823ec1",
+          "lengthM": 703.57,
+          "widthM": 7.5
+        }
       }
     },
     "8": {
       "path": "circuits/atlas/008-shell-v-power-motorsports-park-at-the-bend.glb",
-      "bytes": 18267748,
-      "sha256": "041df2e3f1a80b219c231a1e7c1eb385db914cd73bb5c8cd186579297502d5a3",
-      "triangles": 479743,
-      "instances": 751,
-      "textures": 16,
+      "bytes": 19273988,
+      "sha256": "5f36fbd3430491b8c006394c407fec2a34013abdcfc42427807ae75378df6dfb",
+      "triangles": 493885,
+      "instances": 756,
+      "textures": 19,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -197,20 +253,28 @@
         "buildings": 21,
         "grandstands": 3,
         "landmarks": 0,
+        "district": 17,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 355,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "269308b7b932b0b6",
+          "lengthM": 628.609,
+          "widthM": 7.5
+        }
       }
     },
     "9": {
       "path": "circuits/atlas/009-autodromo-hermanos-rodriguez.glb",
-      "bytes": 21239896,
-      "sha256": "2b5236861fd5eb70e493d307459ec52741d503bdb507161aef5c3015bc71af17",
-      "triangles": 1995635,
-      "instances": 9241,
-      "textures": 13,
+      "bytes": 23131804,
+      "sha256": "4e6da7ab04658f949aad590ca9c93492f9ea32172bea1447e668e8906c6d730c",
+      "triangles": 2022657,
+      "instances": 9093,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -218,24 +282,32 @@
         "imageUrl": "https://www.inegi.org.mx/temas/imagenes/ortoimagenes/",
         "terrain": "INEGI México – MDE fotogramétricos de terreno y superficie 1.5 m",
         "sampleM": 1.119,
-        "trees": 4609,
-        "buildings": 1172,
+        "trees": 4530,
+        "buildings": 1168,
         "grandstands": 26,
         "landmarks": 0,
+        "district": 1949,
+        "water": 2,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 4008
+        "photogrammetricTreeHeights": 3929,
+        "pit": {
+          "kind": "survey",
+          "hash": "1d49571c93fea819",
+          "lengthM": 737.185,
+          "widthM": 7.5
+        }
       }
     },
     "10": {
       "path": "circuits/atlas/010-portland-international-raceway.glb",
-      "bytes": 33590524,
-      "sha256": "8ba3c9039c49c5a66232bce10f53f49a6f9d173a28cf0211e44271740bb9edb0",
-      "triangles": 970595,
-      "instances": 3669,
-      "textures": 13,
+      "bytes": 35952780,
+      "sha256": "fff6db0204f4fcaeaad6c914a1a804b095e6555e8133b4d6d6bb19a9823a3266",
+      "triangles": 1042191,
+      "instances": 3674,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -247,20 +319,28 @@
         "buildings": 26,
         "grandstands": 13,
         "landmarks": 0,
+        "district": 1946,
+        "water": 26,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1777,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "db67fc55cda01491",
+          "lengthM": 599.575,
+          "widthM": 7.5
+        }
       }
     },
     "11": {
       "path": "circuits/atlas/011-the-milwaukee-mile.glb",
-      "bytes": 20550912,
-      "sha256": "fd16b9c1dd942e006ac6b95cf321c89cd4abde61bcf704b00bf46cb1252e80fe",
-      "triangles": 854010,
-      "instances": 3037,
-      "textures": 13,
+      "bytes": 22534884,
+      "sha256": "588116c50c1b3380f8259943c84769f573a78ee2000797cf18dbcf6454cf9b35",
+      "triangles": 882959,
+      "instances": 2927,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -268,24 +348,32 @@
         "imageUrl": "https://planetarycomputer.microsoft.com/dataset/naip",
         "terrain": "USGS 3DEP LiDAR Point Clouds",
         "sampleM": 0.781,
-        "trees": 1506,
+        "trees": 1448,
         "buildings": 940,
         "grandstands": 1,
         "landmarks": 1,
+        "district": 1950,
+        "water": 2,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 1465,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 1407,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "35a6254ac2fc06ac",
+          "lengthM": 414.22,
+          "widthM": 7.5
+        }
       }
     },
     "12": {
       "path": "circuits/atlas/012-mid-ohio-sports-car-course.glb",
-      "bytes": 33788608,
-      "sha256": "f66bb0c121cc6cb2b20f286e2c26c129441a2a096671173816761297107e7d53",
-      "triangles": 1306621,
-      "instances": 5888,
-      "textures": 13,
+      "bytes": 34799924,
+      "sha256": "b67d10b0354f12495fec81fa76625924308e2f0864850135f432163d53b82a5a",
+      "triangles": 1325133,
+      "instances": 5891,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -297,20 +385,28 @@
         "buildings": 39,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 0,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 2586,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "272256d0d2ca5001",
+          "lengthM": 598.546,
+          "widthM": 7.5
+        }
       }
     },
     "13": {
       "path": "circuits/atlas/013-weathertech-raceway-laguna-seca.glb",
-      "bytes": 19587740,
-      "sha256": "d0778a65a8ae9fe440580dd927bc3ba64a5057603a124a8a58423db1a01a7ddd",
-      "triangles": 1708421,
-      "instances": 7783,
-      "textures": 12,
+      "bytes": 20656524,
+      "sha256": "09b13f91287ec23d6658b7693d6b0545e93011bd528f6ed004e66e2320fcaad5",
+      "triangles": 1728589,
+      "instances": 7787,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -322,20 +418,28 @@
         "buildings": 78,
         "grandstands": 6,
         "landmarks": 3,
+        "district": 7,
+        "water": 3,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 3879,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "0471087c2e2e32b5",
+          "lengthM": 953.302,
+          "widthM": 7.5
+        }
       }
     },
     "14": {
       "path": "circuits/atlas/014-road-america.glb",
-      "bytes": 35821260,
-      "sha256": "e3e5b73f42a152c5c782f3424a1204883fa79d8ee6fd87ed971c260a0037f9ff",
-      "triangles": 2789673,
-      "instances": 14039,
-      "textures": 13,
+      "bytes": 36985844,
+      "sha256": "237737213b75a6d3c22abc301899f9448ddd96e206ddc8c6dfed305139561c05",
+      "triangles": 2816234,
+      "instances": 14043,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -347,20 +451,28 @@
         "buildings": 109,
         "grandstands": 5,
         "landmarks": 0,
+        "district": 1,
+        "water": 11,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 7004,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "6412462cb9140220",
+          "lengthM": 934.016,
+          "widthM": 7.5
+        }
       }
     },
     "15": {
       "path": "circuits/atlas/015-huset-s-speedway.glb",
-      "bytes": 29207304,
-      "sha256": "a6304ad026f10b070428f4ebf2ca13dcf2c937f1eeb0c4b4daf3695559c3d45e",
-      "triangles": 377018,
-      "instances": 953,
-      "textures": 11,
+      "bytes": 30170156,
+      "sha256": "8b536bfe241436dc2a483837fade91b8a3c6ae4aa4bf3b141d1635949f9038fc",
+      "triangles": 390028,
+      "instances": 954,
+      "textures": 13,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -372,20 +484,28 @@
         "buildings": 20,
         "grandstands": 4,
         "landmarks": 0,
+        "district": 0,
+        "water": 2,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 466,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "7a55fca43654bde2",
+          "lengthM": 194.838,
+          "widthM": 6.2
+        }
       }
     },
     "16": {
       "path": "circuits/atlas/016-thruxton-circuit.glb",
-      "bytes": 15680072,
-      "sha256": "32f9c8a4079ad8e8bdaa156d72948e2b17369070051575b098457e5822382956",
-      "triangles": 1133828,
+      "bytes": 16387744,
+      "sha256": "ffc1d0fb3a5689385c4be328f74df1bbba2ceb1de1ef5906aebaac7dbbfddcb3",
+      "triangles": 1142102,
       "instances": 5085,
-      "textures": 12,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -393,24 +513,32 @@
         "imageUrl": "https://ckan.publishing.service.gov.uk/dataset/national-lidar-programme",
         "terrain": "Environment Agency National LIDAR Programme (England)",
         "sampleM": 1.0,
-        "trees": 2532,
+        "trees": 2530,
         "buildings": 102,
         "grandstands": 2,
         "landmarks": 0,
+        "district": 9,
+        "water": 0,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 2531,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 2529,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "bc7bac66ba226153",
+          "lengthM": 415.204,
+          "widthM": 7.5
+        }
       }
     },
     "17": {
       "path": "circuits/atlas/017-cadwell-park-circuit.glb",
-      "bytes": 15576500,
-      "sha256": "fd5d3bd5b676b2d88ed59b64a8f4529a4c78d6b1e6ba931ec62af07273563b7f",
-      "triangles": 821357,
-      "instances": 3157,
-      "textures": 12,
+      "bytes": 16245252,
+      "sha256": "398b6f33d86fde01bb40d9f7bed672d13d4a9fee048a5cc8f6ea0c62d8e947df",
+      "triangles": 826869,
+      "instances": 3161,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -422,20 +550,28 @@
         "buildings": 28,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 19,
+        "water": 0,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1551,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "1cab5c5da1460de4",
+          "lengthM": 237.524,
+          "widthM": 7.5
+        }
       }
     },
     "18": {
       "path": "circuits/atlas/018-circuito-de-navarra.glb",
-      "bytes": 16960784,
-      "sha256": "c030f1a49f43f4398e2ccaa28a0839d300dc89c889faea2493cc16f14262418b",
-      "triangles": 476082,
-      "instances": 741,
-      "textures": 12,
+      "bytes": 18045764,
+      "sha256": "38b75fa1d475fe0e8a6a64eb1da7ae49b679aaba3447c3905806f26e1df386e2",
+      "triangles": 499292,
+      "instances": 743,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -447,20 +583,28 @@
         "buildings": 6,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 0,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 359,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "84514d64430abf77",
+          "lengthM": 1112.124,
+          "widthM": 7.5
+        }
       }
     },
     "19": {
       "path": "circuits/atlas/019-oswego-speedway.glb",
-      "bytes": 15389332,
-      "sha256": "d206b53b8bd520890fdabaa6d7740136a6ccf4678846bc524fdd77d11f3d99db",
-      "triangles": 556859,
-      "instances": 1762,
-      "textures": 11,
+      "bytes": 16429816,
+      "sha256": "6e40f1a8bd06550589503aeeba497769bc9e7e2f372458ce384e952177ddb277",
+      "triangles": 570384,
+      "instances": 1767,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -472,20 +616,28 @@
         "buildings": 56,
         "grandstands": 5,
         "landmarks": 0,
+        "district": 99,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 871,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "31b36d8eabc8fa73",
+          "lengthM": 340.812,
+          "widthM": 7.5
+        }
       }
     },
     "20": {
       "path": "circuits/atlas/020-sachsenring.glb",
-      "bytes": 19868148,
-      "sha256": "a0089230514b21d483803ca24ec8eb611e8ad1825b618a342008be0cf1bbfbdb",
-      "triangles": 1585941,
-      "instances": 6830,
-      "textures": 13,
+      "bytes": 21135520,
+      "sha256": "a5a8f88220bd9a5836c4f7a02adface6614e509f3a6a62ab2df398288f4aefb9",
+      "triangles": 1594917,
+      "instances": 6746,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -493,24 +645,32 @@
         "imageUrl": "https://www.geodaten.sachsen.de/luftbild-produkte-3995.html",
         "terrain": "GeoSN Sachsen – DOM1 / DGM1",
         "sampleM": 0.938,
-        "trees": 3403,
+        "trees": 3359,
         "buildings": 359,
         "grandstands": 12,
         "landmarks": 0,
+        "district": 491,
+        "water": 11,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 3391,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 3347,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "8c0e694c95c574e0",
+          "lengthM": 680.886,
+          "widthM": 7.5
+        }
       }
     },
     "21": {
       "path": "circuits/atlas/021-algarve-international-circuit.glb",
-      "bytes": 37161996,
-      "sha256": "4e99786666796aa61be5b3fde2623a2f93f898319a319d06acf098c7421d0559",
-      "triangles": 970091,
-      "instances": 2796,
-      "textures": 13,
+      "bytes": 38394848,
+      "sha256": "5f73f12964640cf5d067eddfb8253bdd45eb4015354642d2a2a228d38d29319d",
+      "triangles": 1001341,
+      "instances": 2800,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -522,20 +682,28 @@
         "buildings": 75,
         "grandstands": 30,
         "landmarks": 0,
+        "district": 5,
+        "water": 15,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 1330,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "dc9ac40942e8bc7d",
+          "lengthM": 1168.59,
+          "widthM": 7.5
+        }
       }
     },
     "22": {
       "path": "circuits/atlas/022-millbridge-speedway.glb",
-      "bytes": 29462148,
-      "sha256": "5880761d10d7672050cf2687c60f8084d26faeb6c19032f773251a2a9377957a",
-      "triangles": 340920,
-      "instances": 700,
-      "textures": 11,
+      "bytes": 30254700,
+      "sha256": "a943b0de5b4d78a03cc74a438eede8686fd5ad57fce0d5c9a64d0b4527e439bd",
+      "triangles": 344274,
+      "instances": 702,
+      "textures": 13,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -547,20 +715,28 @@
         "buildings": 14,
         "grandstands": 2,
         "landmarks": 0,
+        "district": 0,
+        "water": 2,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 340,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "63595492d4941dd3",
+          "lengthM": 141.292,
+          "widthM": 6.2
+        }
       }
     },
     "23": {
       "path": "circuits/atlas/023-misano-world-circuit-marco-simoncelli.glb",
-      "bytes": 34441064,
-      "sha256": "21cae9cc76c92054c58895f5f0ceeff365b65776ad57f7be99ece5ba8346a643",
-      "triangles": 731109,
+      "bytes": 35822092,
+      "sha256": "62b9148e9124a7143d10d9e63959bea1c5894868d8ec5b9ad8b97e919ea39968",
+      "triangles": 762779,
       "instances": 2089,
-      "textures": 14,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -568,24 +744,32 @@
         "imageUrl": "https://geoportale.regione.emilia-romagna.it/servizi/servizi-ogc/elenco-capabilities-dei-servizi-wms/cartografia-di-base/service-47",
         "terrain": "Regione Emilia-Romagna – DTM LiDAR 0.50 m",
         "sampleM": 0.488,
-        "trees": 1033,
+        "trees": 1031,
         "buildings": 255,
         "grandstands": 8,
         "landmarks": 0,
+        "district": 308,
+        "water": 3,
         "landscapeM": 11000,
-        "estimatedCanopyHeights": 1032,
+        "estimatedCanopyHeights": 1030,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "ab1d140dd50ad9af",
+          "lengthM": 912.387,
+          "widthM": 7.5
+        }
       }
     },
     "24": {
       "path": "circuits/atlas/024-autodromo-internazionale-del-mugello.glb",
-      "bytes": 33827312,
-      "sha256": "783b78193d17d3eaca5ee068b8731be9f144ff442c22317c1740e4e213c6ff76",
-      "triangles": 1837234,
-      "instances": 8446,
-      "textures": 12,
+      "bytes": 34726264,
+      "sha256": "fc50b9e93c98be2052cf63edcf14f2fcdfa0851a7208a426755c1001e9bc809c",
+      "triangles": 1859150,
+      "instances": 8450,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -597,20 +781,28 @@
         "buildings": 45,
         "grandstands": 10,
         "landmarks": 2,
+        "district": 130,
+        "water": 0,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 4211
+        "photogrammetricTreeHeights": 4211,
+        "pit": {
+          "kind": "survey",
+          "hash": "5df85c5f1fda8395",
+          "lengthM": 975.9,
+          "widthM": 7.5
+        }
       }
     },
     "25": {
       "path": "circuits/atlas/025-slinger-speedway.glb",
-      "bytes": 13631172,
-      "sha256": "1c24ccff5e39bdbbca7d8c7cee31c22ff9165cf8b279a180db61f414a5e532a2",
-      "triangles": 392688,
-      "instances": 925,
-      "textures": 11,
+      "bytes": 14575288,
+      "sha256": "34263bd831a3077b10c8994b3a0b6ffdd2791438b578498212879d2502028c86",
+      "triangles": 401966,
+      "instances": 929,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -622,20 +814,28 @@
         "buildings": 92,
         "grandstands": 6,
         "landmarks": 0,
+        "district": 64,
+        "water": 7,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 452,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "258e75519cd6fbe1",
+          "lengthM": 193.224,
+          "widthM": 6.2
+        }
       }
     },
     "26": {
       "path": "circuits/atlas/026-circuit-de-ledenon.glb",
-      "bytes": 17008796,
-      "sha256": "06420d7847b34281916cc77e4cd06860070f49ab9a6ed27a96cd513a8ba0385a",
-      "triangles": 1498874,
-      "instances": 6801,
-      "textures": 11,
+      "bytes": 18296308,
+      "sha256": "6d184e80c5b7b2c9ef2c742a8ba583c6095eeab688da7e3a0e82b56fc0785ba4",
+      "triangles": 1521881,
+      "instances": 6782,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -643,24 +843,32 @@
         "imageUrl": "https://geoservices.ign.fr/bdortho",
         "terrain": "IGN France – LiDAR HD MNH / MNT 0.50 m",
         "sampleM": 0.82,
-        "trees": 3391,
+        "trees": 3379,
         "buildings": 87,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 211,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 3391,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 3379,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "4020858e2e5d3095",
+          "lengthM": 605.588,
+          "widthM": 7.5
+        }
       }
     },
     "27": {
       "path": "circuits/atlas/027-kevin-harvick-s-kern-raceway.glb",
-      "bytes": 16354472,
-      "sha256": "f4468275f2905039993863cb6ee326fdc684897d32fa1daada352670ac4bcd5a",
-      "triangles": 551968,
-      "instances": 1909,
-      "textures": 11,
+      "bytes": 17173008,
+      "sha256": "da4f5f1de6af309d436455bf6625c40df9b6f6f5b5788ffe767ad1f8a717bab5",
+      "triangles": 557276,
+      "instances": 1911,
+      "textures": 13,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -672,20 +880,28 @@
         "buildings": 21,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 0,
+        "water": 2,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 944,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "3b5eb9c1b9e56447",
+          "lengthM": 220.104,
+          "widthM": 6.2
+        }
       }
     },
     "28": {
       "path": "circuits/atlas/028-circuit-park-zandvoort.glb",
-      "bytes": 20259748,
-      "sha256": "4000036491eb72ed99023475f3bac78c2b82298f10a4285cd10ea56a8376c00f",
-      "triangles": 1077649,
-      "instances": 3616,
-      "textures": 13,
+      "bytes": 22379464,
+      "sha256": "284ab57ac4d41dce06ddfc524804781929be4a551ce6ad4e2f58cadd25f34fc9",
+      "triangles": 1126112,
+      "instances": 3593,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -693,24 +909,32 @@
         "imageUrl": "https://www.pdok.nl/-/luchtfoto-2025-nu-beschikbaar-bij-pdok",
         "terrain": "Actueel Hoogtebestand Nederland – DSM / DTM 0.50 m",
         "sampleM": 0.938,
-        "trees": 1795,
+        "trees": 1781,
         "buildings": 839,
         "grandstands": 1,
         "landmarks": 1,
+        "district": 1593,
+        "water": 38,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 1622,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 1617,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "2c74e174fe46a7c7",
+          "lengthM": 674.284,
+          "widthM": 7.5
+        }
       }
     },
     "29": {
       "path": "circuits/atlas/029-motorland-aragon.glb",
-      "bytes": 34087072,
-      "sha256": "3bd6a19d28e336fcdf48a83087a2b0714b4203601f52b927d6d753d7d8505236",
-      "triangles": 444774,
-      "instances": 148,
-      "textures": 13,
+      "bytes": 35136920,
+      "sha256": "d6a32b2ddab6ed68fbc39cd3d7f437ec402d07dfb5f6a69da801cc34946504c9",
+      "triangles": 461743,
+      "instances": 153,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -722,20 +946,28 @@
         "buildings": 17,
         "grandstands": 4,
         "landmarks": 0,
+        "district": 18,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 57,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "0f37a8ddff1746a7",
+          "lengthM": 691.277,
+          "widthM": 7.5
+        }
       }
     },
     "30": {
       "path": "circuits/atlas/030-willow-springs-raceway.glb",
-      "bytes": 30856984,
-      "sha256": "2159fbc4feb3368b4faa9d65edc5fd21dceaa7c1e5c406860d85a99a2648a49e",
-      "triangles": 303647,
-      "instances": 52,
-      "textures": 10,
+      "bytes": 31556172,
+      "sha256": "09c3c458dd65b349f6508172b7a8d7283e01ff17d5ead5fedbd5d84a2272a150",
+      "triangles": 316013,
+      "instances": 54,
+      "textures": 11,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -747,20 +979,28 @@
         "buildings": 26,
         "grandstands": 3,
         "landmarks": 0,
+        "district": 0,
+        "water": 0,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 17,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "4dbd46166f006f07",
+          "lengthM": 529.674,
+          "widthM": 7.5
+        }
       }
     },
     "31": {
       "path": "circuits/atlas/031-circuito-de-jerez-angel-nieto.glb",
-      "bytes": 19593496,
-      "sha256": "f8b8face38164746547695e96c6317c76a6374d666fa90267949d06fd29275a2",
-      "triangles": 2028954,
-      "instances": 9563,
-      "textures": 12,
+      "bytes": 20624960,
+      "sha256": "68ac20543565a1227b4162165e09587a03b516ade21b9e537e9b0f429b23d874",
+      "triangles": 2045043,
+      "instances": 9567,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -772,20 +1012,28 @@
         "buildings": 130,
         "grandstands": 19,
         "landmarks": 1,
+        "district": 10,
+        "water": 2,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 4761,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "0df10ef0aa82cdd8",
+          "lengthM": 694.632,
+          "widthM": 7.5
+        }
       }
     },
     "32": {
       "path": "circuits/atlas/032-virginia-international-raceway.glb",
-      "bytes": 33002292,
-      "sha256": "67624b3274fcfa7ce96a02f5a58d657550d226923ab14a4c9748ddf1a0a12ed6",
-      "triangles": 2241840,
-      "instances": 11374,
-      "textures": 12,
+      "bytes": 34133496,
+      "sha256": "0f9bf32e298c5d992c0f259a02e72b0507665bb153d03141aeab0b489c8ee632",
+      "triangles": 2261244,
+      "instances": 11372,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -793,24 +1041,32 @@
         "imageUrl": "https://planetarycomputer.microsoft.com/dataset/naip",
         "terrain": "USGS 3DEP LiDAR Point Clouds",
         "sampleM": 0.684,
-        "trees": 5676,
+        "trees": 5673,
         "buildings": 33,
         "grandstands": 5,
         "landmarks": 0,
+        "district": 7,
+        "water": 4,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 5662,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 5659,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "0b1baa9c14512651",
+          "lengthM": 615.263,
+          "widthM": 7.5
+        }
       }
     },
     "33": {
       "path": "circuits/atlas/033-circuit-de-nevers-magny-cours.glb",
-      "bytes": 18717696,
-      "sha256": "c209805a3afbaf2d5d25ea64707815b1ab0148e469b0069fe1c44ffa7a6543ee",
-      "triangles": 743877,
-      "instances": 2130,
-      "textures": 13,
+      "bytes": 19736960,
+      "sha256": "9c044b7c21aab7248dded0e85b8ffefeb348bb8c6501b00428641ceb18cb9e86",
+      "triangles": 758305,
+      "instances": 2132,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -818,24 +1074,32 @@
         "imageUrl": "https://geoservices.ign.fr/bdortho",
         "terrain": "IGN France – LiDAR HD MNH / MNT 0.50 m",
         "sampleM": 0.977,
-        "trees": 1053,
+        "trees": 1052,
         "buildings": 88,
         "grandstands": 22,
         "landmarks": 0,
+        "district": 63,
+        "water": 4,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 1053,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 1052,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "4b631755aae7b0ba",
+          "lengthM": 662.295,
+          "widthM": 7.5
+        }
       }
     },
     "34": {
       "path": "circuits/atlas/034-lincoln-speedway.glb",
-      "bytes": 15191332,
-      "sha256": "765cb047b20356e52efd9823a559825e97949fb9a56adbeff3417befe89314b2",
-      "triangles": 445612,
-      "instances": 1233,
-      "textures": 11,
+      "bytes": 16075188,
+      "sha256": "efcb8723d533e195565dcbe91aaf35ce28b59325135a9e664609630f4b68c2e5",
+      "triangles": 450907,
+      "instances": 1236,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -847,20 +1111,28 @@
         "buildings": 36,
         "grandstands": 2,
         "landmarks": 0,
+        "district": 8,
+        "water": 4,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 591,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "463779b5ea3de9a6",
+          "lengthM": 208.995,
+          "widthM": 6.2
+        }
       }
     },
     "35": {
       "path": "circuits/atlas/035-lucas-oil-speedway.glb",
-      "bytes": 14600172,
-      "sha256": "bbd87f80302d2f400213772a39af0376f08794c30ffddd4a8ca0532013a7c014",
-      "triangles": 353192,
-      "instances": 857,
-      "textures": 11,
+      "bytes": 15497604,
+      "sha256": "76d6373ced7f51c667735e432cbd9ad839c517871b0e4da50185200cdd3d1dae",
+      "triangles": 358984,
+      "instances": 860,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -872,20 +1144,28 @@
         "buildings": 52,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 20,
+        "water": 3,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 406,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "44fd3ccb7e730f15",
+          "lengthM": 203.455,
+          "widthM": 6.2
+        }
       }
     },
     "36": {
       "path": "circuits/atlas/036-motorsport-arena-oschersleben.glb",
-      "bytes": 18858096,
-      "sha256": "f333b1a28f03e1165bc31bb012d41a9c9b03899106c7eb26497e3be8be4e417f",
-      "triangles": 796136,
-      "instances": 2469,
-      "textures": 13,
+      "bytes": 20196464,
+      "sha256": "3d268817edb94c74aab55eb60fb9c1b0eb0ab8b90443e7e6560dba4a0c8321bd",
+      "triangles": 828655,
+      "instances": 2471,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -893,24 +1173,32 @@
         "imageUrl": "https://geodatenportal.sachsen-anhalt.de/gfds/de/gdp-open-data.html",
         "terrain": "LVermGeo Sachsen-Anhalt – DOM1 / DGM1",
         "sampleM": 0.977,
-        "trees": 1223,
+        "trees": 1222,
         "buildings": 133,
         "grandstands": 6,
         "landmarks": 0,
+        "district": 23,
+        "water": 15,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 1045,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 1044,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "df6491ac27c9efa6",
+          "lengthM": 1061.918,
+          "widthM": 7.5
+        }
       }
     },
     "37": {
       "path": "circuits/atlas/037-rudskogen-motorsenter.glb",
-      "bytes": 16301356,
-      "sha256": "e607240e8a5e75a9d0d6242b17a29ff821eaa54f8651298d3f2985c4e002bf06",
-      "triangles": 1533275,
-      "instances": 7018,
-      "textures": 14,
+      "bytes": 17541936,
+      "sha256": "a9b0e59c88ef1a66e2fa74318585c93f996198136e70bc166fd5146002f4c9f7",
+      "triangles": 1554419,
+      "instances": 7027,
+      "textures": 18,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -922,20 +1210,28 @@
         "buildings": 53,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 16,
+        "water": 3,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 3498,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "dc208d1f712705cc",
+          "lengthM": 742.028,
+          "widthM": 7.5
+        }
       }
     },
     "38": {
       "path": "circuits/atlas/038-fuji-international-speedway.glb",
-      "bytes": 34004228,
-      "sha256": "9af2f5f591fa2376dd5d88f8241ba9bf04fdb5b77c00d21d3f7c74ad16d4e1ff",
-      "triangles": 2039800,
-      "instances": 9852,
-      "textures": 11,
+      "bytes": 35157776,
+      "sha256": "803cf9abc0344634617611e6cb0422bc594fcf8a73515fa653da14f8149d2991",
+      "triangles": 2063108,
+      "instances": 9854,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -943,24 +1239,32 @@
         "imageUrl": "https://registry.opendata.aws/virtual_shizuoka/",
         "terrain": "Virtual Shizuoka 2019 LP – classified LAS and 0.50 m DEM",
         "sampleM": 0.547,
-        "trees": 4914,
+        "trees": 4913,
         "buildings": 94,
         "grandstands": 1,
         "landmarks": 3,
+        "district": 63,
+        "water": 4,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 4914,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 4913,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "35a2d7f335002664",
+          "lengthM": 975.169,
+          "widthM": 7.5
+        }
       }
     },
     "39": {
       "path": "circuits/atlas/039-port-royal-speedway.glb",
-      "bytes": 16387360,
-      "sha256": "c5e40002d88d01e7c6d8d8c0dea252c5c06141e7f452150220bdda021b00dad4",
-      "triangles": 578595,
-      "instances": 1779,
-      "textures": 11,
+      "bytes": 17311152,
+      "sha256": "62737678f858777e6c3e8277940b71f79e2350ef778a7cd4d7e6f65ed0619d21",
+      "triangles": 589573,
+      "instances": 1781,
+      "textures": 13,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -972,20 +1276,28 @@
         "buildings": 266,
         "grandstands": 3,
         "landmarks": 0,
+        "district": 0,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 879,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "d2306b0892cf2024",
+          "lengthM": 216.906,
+          "widthM": 6.2
+        }
       }
     },
     "40": {
       "path": "circuits/atlas/040-sandown-international-motor-raceway.glb",
-      "bytes": 17090712,
-      "sha256": "a9159d8320f22a9aa5802f422fe2e3793abe04c18bb7463c4e1a765fea335c97",
-      "triangles": 1054457,
-      "instances": 4384,
-      "textures": 13,
+      "bytes": 19132460,
+      "sha256": "d1a1a119f8f3ff7ce2f97b56bcecaec0aa0cf43c07dad086e7879605c06b8c58",
+      "triangles": 1102600,
+      "instances": 4389,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -997,21 +1309,29 @@
         "buildings": 635,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 1947,
+        "water": 12,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 651,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
         "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "271fb9de577cb4a3",
+          "lengthM": 523.967,
+          "widthM": 7.5
+        },
         "vicmapTreeHeights": 1518
       }
     },
     "41": {
       "path": "circuits/atlas/041-winton-motor-raceway.glb",
-      "bytes": 13862216,
-      "sha256": "cdadac686bd5914d5eb099e52ad1667e85961ac123cbb1dc50611b3c39171b0d",
-      "triangles": 563905,
-      "instances": 2298,
-      "textures": 12,
+      "bytes": 14857356,
+      "sha256": "ef7ace46c28861259648549c221306ecd332cab5d922747802378c96f75f18f1",
+      "triangles": 578306,
+      "instances": 2302,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1023,20 +1343,28 @@
         "buildings": 95,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 8,
+        "water": 13,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 971,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "ac19170e3d4aba60",
+          "lengthM": 632.682,
+          "widthM": 7.5
+        }
       }
     },
     "42": {
       "path": "circuits/atlas/042-federated-auto-parts-raceway-at-i-55.glb",
-      "bytes": 13751672,
-      "sha256": "f05165c5e05cee89efdacde18e63f409a0e5777dc010493cc5665632d70f269e",
-      "triangles": 400859,
-      "instances": 977,
-      "textures": 11,
+      "bytes": 14737948,
+      "sha256": "34798db1cc3c904f1cee527dbeb663dcd353ee803fbf9a5c8b73b7bdc5f0ceea",
+      "triangles": 415557,
+      "instances": 978,
+      "textures": 13,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1048,20 +1376,28 @@
         "buildings": 21,
         "grandstands": 9,
         "landmarks": 0,
+        "district": 0,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 478,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "6787bc7df2c89b71",
+          "lengthM": 194.212,
+          "widthM": 6.2
+        }
       }
     },
     "43": {
       "path": "circuits/atlas/043-la-coliseum.glb",
-      "bytes": 15708148,
-      "sha256": "527e316eb08e10e95549577f79fe02f7567a5fc18fe10f44abbaca44bbd6c0ac",
-      "triangles": 447362,
-      "instances": 857,
-      "textures": 11,
+      "bytes": 17616852,
+      "sha256": "3b2b2258e69032a0ba92fb7b4e2a380a4c97b1d77315ccc2f25a2e32b2cf3ac5",
+      "triangles": 489125,
+      "instances": 860,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1069,24 +1405,32 @@
         "imageUrl": "https://planetarycomputer.microsoft.com/dataset/naip",
         "terrain": "USGS 3DEP LiDAR Point Clouds",
         "sampleM": 0.547,
-        "trees": 416,
+        "trees": 415,
         "buildings": 139,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 1251,
+        "water": 2,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 416,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 415,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "5d083f6de3d31252",
+          "lengthM": 183.446,
+          "widthM": 6.2
+        }
       }
     },
     "44": {
       "path": "circuits/atlas/044-bark-river-international-raceway.glb",
-      "bytes": 17325708,
-      "sha256": "233ddc51ef7472a1a8841cbaf068175baf4f93bb171b42ac4ac14be917349bd5",
-      "triangles": 1041967,
-      "instances": 4740,
-      "textures": 9,
+      "bytes": 18269480,
+      "sha256": "eb062a9a81cb3ed506555da114868bce258bb2c611c132a9bb585bedb5153826",
+      "triangles": 1050668,
+      "instances": 4741,
+      "textures": 12,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1094,24 +1438,32 @@
         "imageUrl": "https://planetarycomputer.microsoft.com/dataset/naip",
         "terrain": "USGS 3DEP LiDAR Point Clouds",
         "sampleM": 0.742,
-        "trees": 2361,
+        "trees": 2360,
         "buildings": 29,
         "grandstands": 5,
         "landmarks": 0,
+        "district": 33,
+        "water": 8,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 2360,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 2359,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "71a6611991e9e45c",
+          "lengthM": 361.847,
+          "widthM": 6.2
+        }
       }
     },
     "45": {
       "path": "circuits/atlas/045-knockhill-racing-circuit.glb",
-      "bytes": 16237668,
-      "sha256": "915a3c58638960e18b283d2587ee98f8b1b353213c63869006c5db47602675bb",
-      "triangles": 1029264,
-      "instances": 4420,
-      "textures": 14,
+      "bytes": 17194256,
+      "sha256": "eb6ef7337d115f7b74caad485209f12e412f727816353233fc063ffc0dc22fa2",
+      "triangles": 1038892,
+      "instances": 4424,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1123,20 +1475,28 @@
         "buildings": 72,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 4,
+        "water": 4,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 2198,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "ee054725abea2e8e",
+          "lengthM": 352.701,
+          "widthM": 7.5
+        }
       }
     },
     "46": {
       "path": "circuits/atlas/046-cedar-lake-speedway.glb",
-      "bytes": 13858844,
-      "sha256": "78bf67aabacb0ee894e845c733f06d21fb146997ad70bb173306a8e45445ee47",
-      "triangles": 418804,
-      "instances": 1067,
-      "textures": 11,
+      "bytes": 14933096,
+      "sha256": "f7e5094ce26194b5664569b4054c4d80573ff9dfbb5ebcda50d3570e90bf9f9c",
+      "triangles": 439474,
+      "instances": 1068,
+      "textures": 13,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1148,20 +1508,28 @@
         "buildings": 17,
         "grandstands": 5,
         "landmarks": 0,
+        "district": 0,
+        "water": 8,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 523,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "0a53b4e38c0ce3aa",
+          "lengthM": 197.632,
+          "widthM": 6.2
+        }
       }
     },
     "47": {
       "path": "circuits/atlas/047-chicago-street-course.glb",
-      "bytes": 42229948,
-      "sha256": "d0a3f56f1399e7cd94b007fe381b209bb8e5675f0d095128d061260f04d6bb15",
-      "triangles": 1822624,
-      "instances": 7363,
-      "textures": 12,
+      "bytes": 45515072,
+      "sha256": "f29e11a879494f5aa4b58f052a772f871521d7f398562cb6f2333a39ba78e91d",
+      "triangles": 1929701,
+      "instances": 7362,
+      "textures": 18,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1169,24 +1537,32 @@
         "imageUrl": "https://planetarycomputer.microsoft.com/dataset/naip",
         "terrain": "USGS 3DEP LiDAR Point Clouds",
         "sampleM": 0.527,
-        "trees": 3669,
+        "trees": 3662,
         "buildings": 275,
         "grandstands": 14,
         "landmarks": 0,
+        "district": 1814,
+        "water": 18,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 3570,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 3563,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "7b00b5713d0705b5",
+          "lengthM": 514.169,
+          "widthM": 7.5
+        }
       }
     },
     "48": {
       "path": "circuits/atlas/048-circuit-de-barcelona-catalunya.glb",
-      "bytes": 22180896,
-      "sha256": "7ffe7fb4dafc8f0a2bad92d1dbd93516d74359c4fc59b70fbde678b33df3bca6",
-      "triangles": 2200297,
-      "instances": 10046,
-      "textures": 13,
+      "bytes": 23323132,
+      "sha256": "43bc50d6f8988fa35923addfdaf7c2ca1c4510cb97413f2785e84a2d11aff4e5",
+      "triangles": 2221358,
+      "instances": 10043,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1194,24 +1570,32 @@
         "imageUrl": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
         "terrain": "LiDAR territorial de Catalunya",
         "sampleM": 1.016,
-        "trees": 5010,
+        "trees": 5006,
         "buildings": 182,
         "grandstands": 17,
         "landmarks": 1,
+        "district": 115,
+        "water": 6,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 5010,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 5006,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "17174532c60f71ab",
+          "lengthM": 917.67,
+          "widthM": 7.5
+        }
       }
     },
     "49": {
       "path": "circuits/atlas/049-crandon-international-raceway.glb",
-      "bytes": 17406012,
-      "sha256": "76272699005818c417a5005baedd9f85b8738c0a3ef5da89df68600d7a34bddb",
-      "triangles": 1116037,
-      "instances": 5225,
-      "textures": 10,
+      "bytes": 18503564,
+      "sha256": "1e68aebf7ff72b3e48e227880a491fb567e5d3ef0e497933b6346bd1f8bfcff2",
+      "triangles": 1138530,
+      "instances": 5222,
+      "textures": 12,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1219,24 +1603,32 @@
         "imageUrl": "https://planetarycomputer.microsoft.com/dataset/naip",
         "terrain": "NOAA Digital Coast / USGS 3DEP",
         "sampleM": 0.781,
-        "trees": 2603,
+        "trees": 2601,
         "buildings": 47,
         "grandstands": 2,
         "landmarks": 0,
+        "district": 0,
+        "water": 9,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 2600,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 2598,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "ab3cd677dfa2c2d5",
+          "lengthM": 162.139,
+          "widthM": 6.2
+        }
       }
     },
     "50": {
       "path": "circuits/atlas/050-fairbury-speedway.glb",
-      "bytes": 13454644,
-      "sha256": "468e48fbcae5c031931c41464e1fc8d5280722f5b6a9f1e449f84afb4f7c396e",
-      "triangles": 349728,
-      "instances": 848,
-      "textures": 11,
+      "bytes": 14283876,
+      "sha256": "6248bb873f50e1ee677bcff607ba267ff7b09b9e6255a532af3ef90e460f8a79",
+      "triangles": 355397,
+      "instances": 849,
+      "textures": 13,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1248,20 +1640,28 @@
         "buildings": 253,
         "grandstands": 7,
         "landmarks": 0,
+        "district": 0,
+        "water": 5,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 413,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "433e2beadaaaf31a",
+          "lengthM": 175.903,
+          "widthM": 6.2
+        }
       }
     },
     "51": {
       "path": "circuits/atlas/051-hickory-motor-speedway.glb",
-      "bytes": 28807660,
-      "sha256": "c694cf5c1aba5d358f2af69fa2876c3412dbf31c7de87b749039378e43101a64",
-      "triangles": 431119,
-      "instances": 1232,
-      "textures": 11,
+      "bytes": 29683472,
+      "sha256": "bafae040f52c97349089411a1692091dfb432897d9396d3e0c5aeb9aef8c6db9",
+      "triangles": 435372,
+      "instances": 1237,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1273,20 +1673,28 @@
         "buildings": 30,
         "grandstands": 7,
         "landmarks": 0,
+        "district": 19,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 606,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "429f31358f06036f",
+          "lengthM": 190.651,
+          "widthM": 7.5
+        }
       }
     },
     "52": {
       "path": "circuits/atlas/052-hockenheimring.glb",
-      "bytes": 39862720,
-      "sha256": "e6bd4454ad831830f692e83c36150d1791e56a6b404974214ce5a296b0deac23",
-      "triangles": 2199423,
-      "instances": 9886,
-      "textures": 14,
+      "bytes": 41129476,
+      "sha256": "d00ad0f5747221581254ca964e5e9bb7013bb07fe8bfd094dbba211ad0705ac4",
+      "triangles": 2222802,
+      "instances": 9891,
+      "textures": 18,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1298,20 +1706,28 @@
         "buildings": 152,
         "grandstands": 6,
         "landmarks": 4,
+        "district": 214,
+        "water": 10,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 4894,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "9df203c54a692927",
+          "lengthM": 754.864,
+          "widthM": 7.5
+        }
       }
     },
     "53": {
       "path": "circuits/atlas/053-hungaroring.glb",
-      "bytes": 19237676,
-      "sha256": "7e75a7491d354b7641502415412bc97a2f56bf9bc778f9299795d5c7b890a069",
-      "triangles": 1862002,
-      "instances": 8975,
-      "textures": 13,
+      "bytes": 20378444,
+      "sha256": "0ff8ee0544444a8d51cecd55117c23b3b3cc1462bba91a9b3adaeb7bf27a93ff",
+      "triangles": 1882808,
+      "instances": 8979,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1323,45 +1739,61 @@
         "buildings": 103,
         "grandstands": 17,
         "landmarks": 1,
+        "district": 121,
+        "water": 2,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 4222,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "e087d683bb5556cb",
+          "lengthM": 842.377,
+          "widthM": 7.5
+        }
       }
     },
     "54": {
       "path": "circuits/atlas/054-lankebanen-hellrx.glb",
-      "bytes": 15024732,
-      "sha256": "dd0463218593b4b542f82fceade746a01df1845eaffc875622e7a1a7bf1d4a15",
-      "triangles": 645024,
-      "instances": 2202,
-      "textures": 13,
+      "bytes": 16060612,
+      "sha256": "1e5a235499ef83bdcff7ebeb5afeb7959ed791e24da715ed9d7d3ec948ccb522",
+      "triangles": 658234,
+      "instances": 2206,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
         "image": "ESA WorldCover / Sentinel-2 2021",
         "imageUrl": "https://esa-worldcover.org/en/data-access",
-        "terrain": "Kartverket NHM DOM/DTM 1 m",
+        "terrain": "Kartverket · NDH Trondheim-Malvik-Stjørdal 5pkt Midt 2022 · DOM/DTM 0.25 m",
         "sampleM": 4.688,
         "trees": 1092,
         "buildings": 86,
         "grandstands": 0,
         "landmarks": 0,
+        "district": 17,
+        "water": 5,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1092,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "df40efa3da272c52",
+          "lengthM": 206.551,
+          "widthM": 6.2
+        }
       }
     },
     "55": {
       "path": "circuits/atlas/055-mount-washington-auto-road.glb",
-      "bytes": 42862456,
-      "sha256": "a297378ad21bd3a8951e72160211ee36ae6bccc90e80dbf12ef31b8013e638b6",
-      "triangles": 3282380,
-      "instances": 16819,
-      "textures": 10,
+      "bytes": 43228944,
+      "sha256": "60bfb189a221068c30859289cab65b6d2123decb675490ea1aafa6e8469693ac",
+      "triangles": 3285536,
+      "instances": 16821,
+      "textures": 12,
       "maxDeviationM": 0.0003,
       "build": "survey-5",
       "survey": {
@@ -1373,6 +1805,8 @@
         "buildings": 35,
         "grandstands": 0,
         "landmarks": 0,
+        "district": 1,
+        "water": 11,
         "landscapeM": 27100,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
@@ -1382,11 +1816,11 @@
     },
     "57": {
       "path": "circuits/atlas/057-nashville-fairgrounds-speedway.glb",
-      "bytes": 34079160,
-      "sha256": "bdcd03bd2a898b99bc360863a8f2febaa7fcca193fb101109e6b2b0434a64c91",
-      "triangles": 630825,
-      "instances": 1969,
-      "textures": 11,
+      "bytes": 36259572,
+      "sha256": "06ef72161247b233a1446ef15815eb6e089f410c6130b8c9ce0e9f628372a6d0",
+      "triangles": 683431,
+      "instances": 1975,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1398,20 +1832,28 @@
         "buildings": 184,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 1942,
+        "water": 2,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 973,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "38aa4621f6883c8a",
+          "lengthM": 377.626,
+          "widthM": 7.5
+        }
       }
     },
     "58": {
       "path": "circuits/atlas/058-nashville-superspeedway.glb",
-      "bytes": 33998868,
-      "sha256": "08c5291d48d1efd2c21ca753858bf36df14431abcb088b81fdeaecff6643ba0a",
-      "triangles": 471323,
-      "instances": 1004,
-      "textures": 11,
+      "bytes": 35271980,
+      "sha256": "01c947c3ea8b14f4cbb8dfb68df6ec6bd98381f0253313c19eb6fdfca534326d",
+      "triangles": 513218,
+      "instances": 1007,
+      "textures": 13,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1423,20 +1865,28 @@
         "buildings": 16,
         "grandstands": 1,
         "landmarks": 1,
+        "district": 0,
+        "water": 2,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 447,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "49ad5cf674fbc2d3",
+          "lengthM": 1558.2,
+          "widthM": 7.5
+        }
       }
     },
     "59": {
       "path": "circuits/atlas/059-north-wilkesboro-speedway.glb",
-      "bytes": 32574984,
-      "sha256": "8456b6c501995a10fa589336359b5acf7a589112f299ad8b97f96b6ef2fe7b99",
-      "triangles": 612916,
-      "instances": 1837,
-      "textures": 12,
+      "bytes": 33484952,
+      "sha256": "6d9c4db08a72bae87a0767a5213a6bec2942c05ea03b429b87df24c89bfbf42d",
+      "triangles": 623959,
+      "instances": 1840,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1448,20 +1898,28 @@
         "buildings": 57,
         "grandstands": 2,
         "landmarks": 0,
+        "district": 0,
+        "water": 2,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 908,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "8a4aeac4a6e60ad4",
+          "lengthM": 488.336,
+          "widthM": 7.5
+        }
       }
     },
     "60": {
       "path": "circuits/atlas/060-red-bull-ring-spielberg.glb",
-      "bytes": 35727432,
-      "sha256": "a3ea2768ce6121a5b29faa34b5321752f30a606a9f27fdee19dbfc618e940241",
-      "triangles": 2071222,
-      "instances": 9350,
-      "textures": 13,
+      "bytes": 37047980,
+      "sha256": "8aeb8802008133336abbc0ea6367c9af261e16676c1aba5abdc51d9e8eb9e3dd",
+      "triangles": 2099110,
+      "instances": 9342,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1469,24 +1927,32 @@
         "imageUrl": "https://www.landesentwicklung.steiermark.at/cms/ziel/143660187/DE/",
         "terrain": "Land Steiermark – Airborne Laserscanning, Oberflächen- und Geländehöhe 1 m",
         "sampleM": 0.527,
-        "trees": 4663,
+        "trees": 4657,
         "buildings": 83,
         "grandstands": 9,
         "landmarks": 1,
+        "district": 237,
+        "water": 7,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 4658,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 4652,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "3532d839e105811d",
+          "lengthM": 917.75,
+          "widthM": 7.5
+        }
       }
     },
     "61": {
       "path": "circuits/atlas/061-texas-motor-speedway-2009.glb",
-      "bytes": 22648388,
-      "sha256": "4db1194b8525f9caaa30c7f6b4b1617e73a9d345c14bb3a8f33ac08c8a414863",
-      "triangles": 448466,
-      "instances": 146,
-      "textures": 12,
+      "bytes": 23899964,
+      "sha256": "4aff842ced9fd200fa2794de8fa7048d0ddf0f65c1c6e8be503b27f8e005c281",
+      "triangles": 480112,
+      "instances": 149,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1498,20 +1964,28 @@
         "buildings": 57,
         "grandstands": 6,
         "landmarks": 2,
+        "district": 10,
+        "water": 3,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 60,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "9017fa137dfbf399",
+          "lengthM": 927.848,
+          "widthM": 7.5
+        }
       }
     },
     "62": {
       "path": "circuits/atlas/062-weedsport-speedway.glb",
-      "bytes": 13904408,
-      "sha256": "97b78a5f1549737bc42405730bf041ebc2b1708af11a4ad3b032e73f93105c04",
-      "triangles": 429817,
-      "instances": 1193,
-      "textures": 11,
+      "bytes": 14847208,
+      "sha256": "9ac0f40f284448039f18d61765f1983c33edeb3c728f40b4001f9ac488bb5804",
+      "triangles": 438441,
+      "instances": 1197,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1523,20 +1997,28 @@
         "buildings": 35,
         "grandstands": 8,
         "landmarks": 0,
+        "district": 22,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 586,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "055ece447da8acf5",
+          "lengthM": 202.549,
+          "widthM": 6.2
+        }
       }
     },
     "63": {
       "path": "circuits/atlas/063-world-wide-technology-raceway-gateway.glb",
-      "bytes": 19709604,
-      "sha256": "73b281100f9016415aa6eb2a6ad8e35f6ca6f02a594cbf43266ed0ca637430ff",
-      "triangles": 598984,
-      "instances": 1692,
-      "textures": 12,
+      "bytes": 21349176,
+      "sha256": "fc01991ea0cd2e80672c44eca943689fec11806bae7b2fae6ab0c5f1548c1dc6",
+      "triangles": 650638,
+      "instances": 1695,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1544,24 +2026,32 @@
         "imageUrl": "https://planetarycomputer.microsoft.com/dataset/naip",
         "terrain": "USGS 3DEP LiDAR Point Clouds",
         "sampleM": 0.859,
-        "trees": 835,
+        "trees": 834,
         "buildings": 29,
         "grandstands": 2,
         "landmarks": 0,
+        "district": 168,
+        "water": 31,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 835,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 834,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "5e1b2f904d56bf2f",
+          "lengthM": 1332.081,
+          "widthM": 7.5
+        }
       }
     },
     "64": {
       "path": "circuits/atlas/064-lime-rock-park.glb",
-      "bytes": 15399104,
-      "sha256": "234f86e496bf60eb3ac0a8c638ec8ded2824aa9ca5dac2ffe9b7410c1243acb6",
-      "triangles": 1141593,
-      "instances": 5221,
-      "textures": 12,
+      "bytes": 16483764,
+      "sha256": "60e7b6e0d00014b47d6a657ad40faf53d87d8aaef2ef4ee3566ca4c3c77a0c97",
+      "triangles": 1155119,
+      "instances": 5225,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1573,20 +2063,28 @@
         "buildings": 81,
         "grandstands": 0,
         "landmarks": 0,
+        "district": 59,
+        "water": 10,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 2583,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "8500178704a5e940",
+          "lengthM": 407.64,
+          "widthM": 7.5
+        }
       }
     },
     "65": {
       "path": "circuits/atlas/065-lernerville-speedway.glb",
-      "bytes": 15364096,
-      "sha256": "58059074a484cdd46e528604cb8986b577cff2e2d3c64192a6c655ecc3c72487",
-      "triangles": 458688,
-      "instances": 1274,
-      "textures": 11,
+      "bytes": 16193728,
+      "sha256": "87a6c18de8c3bede58e0cf5343607fd3894316c948e6f3ba817278aaab05d5b4",
+      "triangles": 464593,
+      "instances": 1276,
+      "textures": 13,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1598,20 +2096,28 @@
         "buildings": 25,
         "grandstands": 3,
         "landmarks": 0,
+        "district": 0,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 627,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "415dec50baf5cad7",
+          "lengthM": 206.946,
+          "widthM": 6.2
+        }
       }
     },
     "66": {
       "path": "circuits/atlas/066-silverstone-circuit.glb",
-      "bytes": 24886488,
-      "sha256": "80abca7bc9964d00263b99dd5a4c05d843505ed504df30289db0d9cf8b2b5efb",
-      "triangles": 1891902,
-      "instances": 7715,
-      "textures": 14,
+      "bytes": 25978032,
+      "sha256": "ac8c254f6b111086988027859da480e72f2cd44bf8494e86eab16f6ce93d11de",
+      "triangles": 1912056,
+      "instances": 7719,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1623,20 +2129,28 @@
         "buildings": 241,
         "grandstands": 22,
         "landmarks": 2,
+        "district": 44,
+        "water": 20,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 3837,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "0504314a8ac712ec",
+          "lengthM": 958.733,
+          "widthM": 7.5
+        }
       }
     },
     "67": {
       "path": "circuits/atlas/067-firebird-motorsports-park.glb",
-      "bytes": 14081280,
-      "sha256": "6c118a17bc579d09970557c74d8d7af33a845f6941b35685c448b569d46162a4",
-      "triangles": 273131,
-      "instances": 319,
-      "textures": 10,
+      "bytes": 15015148,
+      "sha256": "d26147cdcd75d3f0fb76303e7a7b0130db15e055e73010e01b89cad0b4061a5a",
+      "triangles": 283176,
+      "instances": 335,
+      "textures": 13,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1644,24 +2158,32 @@
         "imageUrl": "https://planetarycomputer.microsoft.com/dataset/naip",
         "terrain": "USGS 3DEP LiDAR Point Clouds",
         "sampleM": 0.703,
-        "trees": 150,
+        "trees": 156,
         "buildings": 27,
         "grandstands": 9,
         "landmarks": 0,
+        "district": 12,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 145,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 146,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "9dbf28cfcc5ff8a8",
+          "lengthM": 325.233,
+          "widthM": 6.2
+        }
       }
     },
     "68": {
       "path": "circuits/atlas/068-wild-west-motorsports-park.glb",
-      "bytes": 16160936,
-      "sha256": "e35cff1e41a3b0385780d3784765493c8ade43120981f391607266186cbb1fcd",
-      "triangles": 268672,
-      "instances": 99,
-      "textures": 9,
+      "bytes": 17160160,
+      "sha256": "6909b464ba4abf0b1ecdbbee17e0c15c317f40e78bee6416f65e64db4442399a",
+      "triangles": 280599,
+      "instances": 103,
+      "textures": 12,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1673,20 +2195,28 @@
         "buildings": 5,
         "grandstands": 2,
         "landmarks": 0,
+        "district": 1,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 19,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "b35419d02cf5ff33",
+          "lengthM": 238.486,
+          "widthM": 6.2
+        }
       }
     },
     "69": {
       "path": "circuits/atlas/069-daytona-international-speedway.glb",
-      "bytes": 41220124,
-      "sha256": "1439d17f5561e3b5ad8df8aecf971e381a029807d70b5605f683227f281087b0",
-      "triangles": 1094662,
-      "instances": 3627,
-      "textures": 13,
+      "bytes": 43027428,
+      "sha256": "8de3c55d031d07f733bf80164a5e7afe2f2848a869b1761bd8a880f01c8456d1",
+      "triangles": 1140109,
+      "instances": 3632,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1698,20 +2228,28 @@
         "buildings": 146,
         "grandstands": 7,
         "landmarks": 8,
+        "district": 861,
+        "water": 39,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1633,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "c2968887cd2797f3",
+          "lengthM": 579.476,
+          "widthM": 7.5
+        }
       }
     },
     "70": {
       "path": "circuits/atlas/070-nurburgring-nordschleife.glb",
-      "bytes": 52884064,
-      "sha256": "fd17cbe41d9db006d419425d5caa435cc8add197145293d13c0243acfe416079",
-      "triangles": 3964504,
-      "instances": 16824,
-      "textures": 14,
+      "bytes": 54421036,
+      "sha256": "de8ccd2d221cae16d0f1abccdd5bae049659dda9a36444a7e911b0a7183475e1",
+      "triangles": 3991427,
+      "instances": 16830,
+      "textures": 17,
       "maxDeviationM": 0.0003,
       "build": "survey-5",
       "survey": {
@@ -1723,20 +2261,28 @@
         "buildings": 565,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 810,
+        "water": 15,
         "landscapeM": 26800,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 8396,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "f7c53dbb7158983e",
+          "lengthM": 358.476,
+          "widthM": 7.5
+        }
       }
     },
     "71": {
       "path": "circuits/atlas/071-indianapolis-motor-speedway.glb",
-      "bytes": 44987244,
-      "sha256": "34758ed6f9e67bff6eb9a9c30d1d9ff430931e850f2eb9e0b019dd59e4322837",
-      "triangles": 1190740,
-      "instances": 3471,
-      "textures": 13,
+      "bytes": 47642536,
+      "sha256": "b5363527552b1eb49d9709a7f208c4180a7e455b45d4190472f0762f3055493c",
+      "triangles": 1285950,
+      "instances": 3463,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1744,24 +2290,32 @@
         "imageUrl": "https://planetarycomputer.microsoft.com/dataset/naip",
         "terrain": "USGS 3DEP LiDAR Point Clouds",
         "sampleM": 0.605,
-        "trees": 1721,
+        "trees": 1715,
         "buildings": 513,
         "grandstands": 25,
         "landmarks": 3,
+        "district": 1950,
+        "water": 11,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 1610,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 1604,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "e993574e6179f670",
+          "lengthM": 1922.863,
+          "widthM": 7.5
+        }
       }
     },
     "72": {
       "path": "circuits/atlas/072-autodromo-internazionale-enzo-e-dino-ferrari.glb",
-      "bytes": 38096776,
-      "sha256": "750f39db5dd1f93d31f453ef2e0e3fe9435953cd51550eeebf94963baf492ab2",
-      "triangles": 2269836,
-      "instances": 10595,
-      "textures": 14,
+      "bytes": 39692164,
+      "sha256": "9a08c134ef577fc278d2014dee1fb1347fedfd54ed5955bb16a43dc4d4a18a60",
+      "triangles": 2305517,
+      "instances": 10600,
+      "textures": 18,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1773,20 +2327,28 @@
         "buildings": 410,
         "grandstands": 13,
         "landmarks": 0,
+        "district": 722,
+        "water": 10,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 5282,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "3877b4037a1bf29e",
+          "lengthM": 832.736,
+          "widthM": 7.5
+        }
       }
     },
     "73": {
       "path": "circuits/atlas/073-tsukuba-circuit.glb",
-      "bytes": 15060660,
-      "sha256": "16deb92a383ec4e1bfdb6a7aa1d5fde84ea1f6e5b5148b5c2ca3e7b51f2b26b1",
-      "triangles": 494861,
-      "instances": 1510,
-      "textures": 11,
+      "bytes": 16163664,
+      "sha256": "2345555c7ccda0803f203f95259c74b84e32426149237a9b624adbd8f1073b25",
+      "triangles": 513978,
+      "instances": 1514,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1798,20 +2360,28 @@
         "buildings": 172,
         "grandstands": 6,
         "landmarks": 0,
+        "district": 5,
+        "water": 4,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 745,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "101d8071f4562c4f",
+          "lengthM": 539.52,
+          "widthM": 7.5
+        }
       }
     },
     "74": {
       "path": "circuits/atlas/074-chili-bowl.glb",
-      "bytes": 14369184,
-      "sha256": "a37e5c4f774e770c1b4c6e496e191c6c54362c84423c61c239a8823169b89d4f",
-      "triangles": 372325,
-      "instances": 706,
-      "textures": 11,
+      "bytes": 16149260,
+      "sha256": "04e629ba25c50ebb789cddf635deff87dbc34255ba0215eaec397e27172e7bee",
+      "triangles": 408890,
+      "instances": 710,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1823,20 +2393,28 @@
         "buildings": 156,
         "grandstands": 14,
         "landmarks": 0,
+        "district": 1592,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 340,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "156ca4377e055bd4",
+          "lengthM": 156.421,
+          "widthM": 6.2
+        }
       }
     },
     "75": {
       "path": "circuits/atlas/075-mount-panorama-circuit.glb",
-      "bytes": 35824868,
-      "sha256": "17519528730c0098e8354ef53a01993a6f248abf228015a654c3198c3b6898e6",
-      "triangles": 1807026,
-      "instances": 8083,
-      "textures": 13,
+      "bytes": 37245864,
+      "sha256": "4445ce9824970a9cb39b74e5abb24af3abc66b478e65dba4c3339fe4a7632e69",
+      "triangles": 1833581,
+      "instances": 8090,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1848,20 +2426,28 @@
         "buildings": 224,
         "grandstands": 6,
         "landmarks": 2,
+        "district": 32,
+        "water": 9,
         "landscapeM": 11900,
         "estimatedCanopyHeights": 3850,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "ff54bc4e5fd28e37",
+          "lengthM": 664.287,
+          "widthM": 7.5
+        }
       }
     },
     "76": {
       "path": "circuits/atlas/076-charlotte-motor-speedway.glb",
-      "bytes": 37275932,
-      "sha256": "deab6801eda3c9365cfce8f97419c8bd7935142a190dd5192efe39dab56a0978",
-      "triangles": 1043653,
-      "instances": 3950,
-      "textures": 12,
+      "bytes": 38284192,
+      "sha256": "25bade7176574ba9bec317a26b299ae08e201e595cff83120c0cd0c149cf197a",
+      "triangles": 1058012,
+      "instances": 3954,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1873,20 +2459,28 @@
         "buildings": 62,
         "grandstands": 5,
         "landmarks": 0,
+        "district": 55,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1961,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "4ca4c31089eaae20",
+          "lengthM": 612.152,
+          "widthM": 7.5
+        }
       }
     },
     "77": {
       "path": "circuits/atlas/077-kokomo-speedway.glb",
-      "bytes": 13635088,
-      "sha256": "241ea2928a47bb291bb0fbd24eca6130164809ebf061eaed00a3856907935c37",
-      "triangles": 301472,
-      "instances": 553,
-      "textures": 11,
+      "bytes": 14519712,
+      "sha256": "4676113931f148cf8383fede52920680935ab50d91d7ee76c18c1dec6839bf67",
+      "triangles": 306486,
+      "instances": 557,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1898,20 +2492,28 @@
         "buildings": 23,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 12,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 203,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "887ed9a83786fb1a",
+          "lengthM": 188.87,
+          "widthM": 6.2
+        }
       }
     },
     "78": {
       "path": "circuits/atlas/078-snetterton-circuit.glb",
-      "bytes": 16652928,
-      "sha256": "e503c427fef638b4638c325ad55ae0c2135fe83094776937ab0214783e4d8b22",
-      "triangles": 702811,
-      "instances": 2385,
-      "textures": 13,
+      "bytes": 17425048,
+      "sha256": "ff5c4ee414780c7a3b7ea22c07436d53ba430f2d928f5203df70ddf68c47ddbb",
+      "triangles": 715555,
+      "instances": 2389,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1923,20 +2525,28 @@
         "buildings": 71,
         "grandstands": 2,
         "landmarks": 0,
+        "district": 21,
+        "water": 0,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1178,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "43a9fc80db104e07",
+          "lengthM": 557.645,
+          "widthM": 7.5
+        }
       }
     },
     "79": {
       "path": "circuits/atlas/079-eldora-speedway.glb",
-      "bytes": 14180000,
-      "sha256": "be48588693e3c4200d0d3dcaff739974026b273d5900aceb6d0e84fad69f90bc",
-      "triangles": 487999,
-      "instances": 1500,
-      "textures": 11,
+      "bytes": 15053996,
+      "sha256": "d7b259e2735d9e54e67dd0c1780ca9cb7c49c08ab7aa97287c659fbf88e41ca4",
+      "triangles": 493524,
+      "instances": 1503,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1948,20 +2558,28 @@
         "buildings": 13,
         "grandstands": 11,
         "landmarks": 0,
+        "district": 6,
+        "water": 6,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 738,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "94cdfc81ece0d61d",
+          "lengthM": 204.316,
+          "widthM": 6.2
+        }
       }
     },
     "80": {
       "path": "circuits/atlas/080-knoxville-raceway.glb",
-      "bytes": 16061476,
-      "sha256": "6bc7e79660a10f6a560bb059cfbb7229858a2ffe91405070edf152de5f8abdb2",
-      "triangles": 567799,
-      "instances": 1837,
-      "textures": 11,
+      "bytes": 17195040,
+      "sha256": "3502c17fe0fd3b2e3846c3067c5da0f784663aca85963e20d58619c68ea6fc5c",
+      "triangles": 584953,
+      "instances": 1835,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1969,24 +2587,32 @@
         "imageUrl": "https://planetarycomputer.microsoft.com/dataset/naip",
         "terrain": "USGS 3DEP LiDAR Point Clouds",
         "sampleM": 0.625,
-        "trees": 908,
+        "trees": 905,
         "buildings": 234,
         "grandstands": 2,
         "landmarks": 0,
+        "district": 147,
+        "water": 5,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 887,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 884,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "aaa64b5fded25016",
+          "lengthM": 209.835,
+          "widthM": 6.2
+        }
       }
     },
     "81": {
       "path": "circuits/atlas/081-circuit-of-the-americas.glb",
-      "bytes": 37756320,
-      "sha256": "dbe555d5b82b4186de76dc4e14ae7328516e7d14f8eca8cd1893eb9b665d40fe",
-      "triangles": 2231876,
-      "instances": 10413,
-      "textures": 13,
+      "bytes": 38962508,
+      "sha256": "6a26924261602e3e15a2cef2496c49fb57b1ab31049f79dba3a7a7b146f22062",
+      "triangles": 2254396,
+      "instances": 10411,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -1994,24 +2620,32 @@
         "imageUrl": "https://planetarycomputer.microsoft.com/dataset/naip",
         "terrain": "USGS 3DEP LiDAR Point Clouds",
         "sampleM": 0.684,
-        "trees": 5193,
+        "trees": 5190,
         "buildings": 135,
         "grandstands": 8,
         "landmarks": 1,
+        "district": 207,
+        "water": 26,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 5142,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 5139,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "bb8f30f40ff713d2",
+          "lengthM": 799.085,
+          "widthM": 7.5
+        }
       }
     },
     "82": {
       "path": "circuits/atlas/082-detroit-grand-prix-at-belle-isle.glb",
-      "bytes": 35891484,
-      "sha256": "d7bc467247bb422399002dcb039008c0bdb6f6d673ca1d706c84f5d88c4d5140",
-      "triangles": 1228767,
-      "instances": 4693,
-      "textures": 12,
+      "bytes": 38101820,
+      "sha256": "d5ed7375ea1b4ca21d21ded50f42bd0884a08b297db6b60f9112d79011cb1eae",
+      "triangles": 1287481,
+      "instances": 4698,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2023,20 +2657,28 @@
         "buildings": 51,
         "grandstands": 2,
         "landmarks": 0,
+        "district": 1566,
+        "water": 13,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 2217,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "e0a453d339203b73",
+          "lengthM": 349.834,
+          "widthM": 7.5
+        }
       }
     },
     "83": {
       "path": "circuits/atlas/083-bristol-motor-speedway.glb",
-      "bytes": 34551892,
-      "sha256": "f49cb0e6553d76394f410dfc23ef1f790585adf935b36a63d85446e2792f0334",
-      "triangles": 524559,
-      "instances": 904,
-      "textures": 12,
+      "bytes": 35541424,
+      "sha256": "365422dd7b5d16f489804ea9bb8170ff64a22505fc389ebba65bdd7837a54591",
+      "triangles": 536762,
+      "instances": 909,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2048,20 +2690,28 @@
         "buildings": 34,
         "grandstands": 4,
         "landmarks": 1,
+        "district": 2,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 408,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "0b9500828a57a406",
+          "lengthM": 512.726,
+          "widthM": 7.5
+        }
       }
     },
     "84": {
       "path": "circuits/atlas/084-myrtle-beach-speedway.glb",
-      "bytes": 15103068,
-      "sha256": "3ddd1dc6c0b337854c6747c2ee9d4e9dd9d5617471938476996d3fd936c51b6a",
-      "triangles": 567480,
-      "instances": 1855,
-      "textures": 11,
+      "bytes": 16331312,
+      "sha256": "6afa951b19541612a72a71170f1d85deefe3ad417abd6a7fc67bde6aff5dfca7",
+      "triangles": 593126,
+      "instances": 1859,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2073,20 +2723,28 @@
         "buildings": 311,
         "grandstands": 7,
         "landmarks": 0,
+        "district": 81,
+        "water": 17,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 917,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "3cecd7b287446231",
+          "lengthM": 255.859,
+          "widthM": 7.5
+        }
       }
     },
     "85": {
       "path": "circuits/atlas/085-pocono-raceway.glb",
-      "bytes": 37075220,
-      "sha256": "7ac2f121b043976a5eaa49223e9ab14e8b4610a8051b0968737d442507124d12",
-      "triangles": 1046552,
-      "instances": 4002,
-      "textures": 12,
+      "bytes": 38089596,
+      "sha256": "841f4d2f7e011d4f6e3af7c4ab0f992ce53aa958cadc9ad5d9521429d0b9e474",
+      "triangles": 1066845,
+      "instances": 4004,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2098,20 +2756,28 @@
         "buildings": 47,
         "grandstands": 3,
         "landmarks": 1,
+        "district": 0,
+        "water": 4,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1965,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "f4250600b31ad5ee",
+          "lengthM": 690.972,
+          "widthM": 7.5
+        }
       }
     },
     "86": {
       "path": "circuits/atlas/086-southern-national-motorsports-park.glb",
-      "bytes": 30018684,
-      "sha256": "55e29be96fdf1bbacb2062e8d267e1b6750a95793ae383de8dfd5cc39923bc76",
-      "triangles": 445847,
-      "instances": 1312,
-      "textures": 11,
+      "bytes": 30930356,
+      "sha256": "2b27bf0236a120285570350a3ae66c52ba6e559d778ff6906705acb90763d7d6",
+      "triangles": 451548,
+      "instances": 1317,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2123,20 +2789,28 @@
         "buildings": 9,
         "grandstands": 2,
         "landmarks": 0,
+        "district": 34,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 646,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "843a541df3cd774f",
+          "lengthM": 201.285,
+          "widthM": 7.5
+        }
       }
     },
     "87": {
       "path": "circuits/atlas/087-circuit-de-spa-francorchamps.glb",
-      "bytes": 41510644,
-      "sha256": "fd61244895694bd685c8b0cd5f07eaf3155929721fcc1821544cda7eb626dc57",
-      "triangles": 3255933,
-      "instances": 15133,
-      "textures": 14,
+      "bytes": 42631008,
+      "sha256": "b8647c8a2c2445e504de9acec95aefbcf5f84ac5da9e8d645141156570768e3e",
+      "triangles": 3275481,
+      "instances": 15137,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2148,20 +2822,28 @@
         "buildings": 165,
         "grandstands": 8,
         "landmarks": 3,
+        "district": 154,
+        "water": 2,
         "landscapeM": 11600,
         "estimatedCanopyHeights": 7542,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "13a138a7c5bce61c",
+          "lengthM": 677.861,
+          "widthM": 7.5
+        }
       }
     },
     "88": {
       "path": "circuits/atlas/088-williams-grove-speedway.glb",
-      "bytes": 15254100,
-      "sha256": "5837289d7c219fc5b40ade0394cebfca515c0f3192461aa155367674820e7a13",
-      "triangles": 540805,
-      "instances": 1807,
-      "textures": 11,
+      "bytes": 16150556,
+      "sha256": "7fd867ae8c112337194038bf46f58502ae55b655680c4399868081175c4d5c5d",
+      "triangles": 546100,
+      "instances": 1810,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2173,20 +2855,28 @@
         "buildings": 61,
         "grandstands": 6,
         "landmarks": 0,
+        "district": 57,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 869,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "1126008c3eb0282b",
+          "lengthM": 222.201,
+          "widthM": 6.2
+        }
       }
     },
     "89": {
       "path": "circuits/atlas/089-talladega-superspeedway.glb",
-      "bytes": 38807364,
-      "sha256": "0038f759cd6c961978c68ade78fd6bc436905b4b9d3b45e517d10024976a72a2",
-      "triangles": 750164,
-      "instances": 1818,
-      "textures": 12,
+      "bytes": 39894460,
+      "sha256": "ac389d3cdb2c642684e0c356e6c05e9bfe47adeb53746472aa3ad12919d6a2b2",
+      "triangles": 769581,
+      "instances": 1822,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2198,20 +2888,28 @@
         "buildings": 68,
         "grandstands": 1,
         "landmarks": 1,
+        "district": 13,
+        "water": 2,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 865,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "f35eb6785d0cf482",
+          "lengthM": 724.115,
+          "widthM": 7.5
+        }
       }
     },
     "90": {
       "path": "circuits/atlas/090-the-bullring-at-lvms.glb",
-      "bytes": 13220824,
-      "sha256": "c4827bf7fa546642ca926c822179fa45df9319eb64a476dbcc74c2330291a4ac",
-      "triangles": 239457,
-      "instances": 126,
-      "textures": 10,
+      "bytes": 13806128,
+      "sha256": "d9df79565093d5fc1124a03955a73be9592a3dcf0eb6a7e0bdcdd0c2f6a21a36",
+      "triangles": 243859,
+      "instances": 128,
+      "textures": 11,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2223,20 +2921,28 @@
         "buildings": 11,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 0,
+        "water": 0,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 53,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "5d6d448348e0f6b3",
+          "lengthM": 207.058,
+          "widthM": 6.2
+        }
       }
     },
     "91": {
       "path": "circuits/atlas/091-volusia-speedway-park.glb",
-      "bytes": 29455136,
-      "sha256": "69247b790b0fea325657208011eb4aed74882eaa22e27de87d16cd4fe9037868",
-      "triangles": 470399,
-      "instances": 1471,
-      "textures": 11,
+      "bytes": 30368384,
+      "sha256": "ac170619e8bdc1322da05e27d4ec65eca5d9dc634c1f4898c543a69c049022e9",
+      "triangles": 478321,
+      "instances": 1474,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2248,20 +2954,28 @@
         "buildings": 13,
         "grandstands": 7,
         "landmarks": 0,
+        "district": 8,
+        "water": 11,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 725,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "e30f77a39a0fdaee",
+          "lengthM": 207.459,
+          "widthM": 6.2
+        }
       }
     },
     "92": {
       "path": "circuits/atlas/092-watkins-glen-international.glb",
-      "bytes": 35497764,
-      "sha256": "2631134336c2ac45310b9bfafa5ec82c9b948ef2bc448bdb6241a3998c315e67",
-      "triangles": 2206859,
-      "instances": 10684,
-      "textures": 12,
+      "bytes": 36558052,
+      "sha256": "a5c9686d8f42bc518ddb0e1865cc883e6ef40385cff9bbcdfcdaf61227e7732d",
+      "triangles": 2224953,
+      "instances": 10688,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2273,20 +2987,28 @@
         "buildings": 70,
         "grandstands": 11,
         "landmarks": 0,
+        "district": 52,
+        "water": 4,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 5138,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "5f14f90af0c1fde6",
+          "lengthM": 732.094,
+          "widthM": 7.5
+        }
       }
     },
     "93": {
       "path": "circuits/atlas/093-autodromo-nazionale-monza.glb",
-      "bytes": 37709780,
-      "sha256": "288b4a2192f0f2e249411fdca02e81cab34bedd46007d4f5b8426e16773310e4",
-      "triangles": 2603640,
-      "instances": 12519,
-      "textures": 13,
+      "bytes": 39275188,
+      "sha256": "65394f0797d2f7ef78d2b8a9b500c7cf7ac155e90741cb101c77d92961243606",
+      "triangles": 2636706,
+      "instances": 12524,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2298,20 +3020,28 @@
         "buildings": 283,
         "grandstands": 45,
         "landmarks": 5,
+        "district": 818,
+        "water": 6,
         "landscapeM": 11900,
         "estimatedCanopyHeights": 6192,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "949237ede54ca92c",
+          "lengthM": 632.672,
+          "widthM": 7.5
+        }
       }
     },
     "94": {
       "path": "circuits/atlas/094-nurburgring-grand-prix-strecke.glb",
-      "bytes": 39733924,
-      "sha256": "2c9878d303ce496ba96fe359a7a918f1577cab7ef2cd84d810f1ce4bc5f2ae2a",
-      "triangles": 2453920,
-      "instances": 11114,
-      "textures": 14,
+      "bytes": 41193496,
+      "sha256": "01840cf8e6cfa68ea4a5c154627d02d86d1a4c600353c9603739f76aef7c1ca2",
+      "triangles": 2451755,
+      "instances": 10918,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2319,24 +3049,32 @@
         "imageUrl": "https://geo4.service24.rlp.de/wms/rp_dop20.fcgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
         "terrain": "LVermGeo Rheinland-Pfalz – DOM1 / DGM1",
         "sampleM": 0.605,
-        "trees": 5543,
+        "trees": 5442,
         "buildings": 135,
         "grandstands": 12,
         "landmarks": 1,
+        "district": 46,
+        "water": 11,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 5534,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 5433,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "e32833c1d9662f17",
+          "lengthM": 877.29,
+          "widthM": 7.5
+        }
       }
     },
     "95": {
       "path": "circuits/atlas/095-autodromo-jose-carlos-pace.glb",
-      "bytes": 37863540,
-      "sha256": "bb39c409f8338daa229f926c262a398228b3e3f8d7a654b008a8e0c61f6a0ca3",
-      "triangles": 1925537,
-      "instances": 8761,
-      "textures": 13,
+      "bytes": 40378048,
+      "sha256": "1e6280804c35dd58728a42b60eac8c813e0d61ba92cc765499700dd341b05f38",
+      "triangles": 1987426,
+      "instances": 8644,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2344,24 +3082,32 @@
         "imageUrl": "https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/geoprodam/api/records/b0046671-e190-46a8-ba1d-19f39c5bf4c8",
         "terrain": "Prefeitura Municipal de São Paulo (PMSP) LiDAR Point Cloud",
         "sampleM": 0.488,
-        "trees": 4369,
+        "trees": 4308,
         "buildings": 2811,
         "grandstands": 3,
         "landmarks": 0,
+        "district": 1505,
+        "water": 5,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 4263,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 4205,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "a91a79a7bced2147",
+          "lengthM": 1257.337,
+          "widthM": 7.5
+        }
       }
     },
     "96": {
       "path": "circuits/atlas/096-limaland-motorsports-park.glb",
-      "bytes": 13086256,
-      "sha256": "1718ae91ca5277d3d34605d782b02420d62441131f7234cb3ac9031bf37adfa2",
-      "triangles": 349070,
-      "instances": 889,
-      "textures": 11,
+      "bytes": 13966604,
+      "sha256": "4b7cd0ac23092b88ebcc5cb7eafe1903bd80ebca4af58fa0bb859cdb3187e9cf",
+      "triangles": 354282,
+      "instances": 892,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2373,20 +3119,28 @@
         "buildings": 52,
         "grandstands": 2,
         "landmarks": 0,
+        "district": 1,
+        "water": 6,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 434,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "19e1f468d1da2501",
+          "lengthM": 188.127,
+          "widthM": 6.2
+        }
       }
     },
     "97": {
       "path": "circuits/atlas/097-michigan-international-speedway.glb",
-      "bytes": 37822360,
-      "sha256": "82e0edb2f0226e040862f72ffd39ea261ec5fe18cb7f1a306cf552f670e70a76",
-      "triangles": 1078659,
-      "instances": 4137,
-      "textures": 12,
+      "bytes": 39039800,
+      "sha256": "5edbb45879a138d41efee163638b4a33bb0c63479ad1576af0502f3e7ca625f2",
+      "triangles": 1114062,
+      "instances": 4140,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2398,20 +3152,28 @@
         "buildings": 44,
         "grandstands": 3,
         "landmarks": 1,
+        "district": 0,
+        "water": 27,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1933,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "11b45e98445aedd1",
+          "lengthM": 749.763,
+          "widthM": 7.5
+        }
       }
     },
     "98": {
       "path": "circuits/atlas/098-circuit-gilles-villeneuve.glb",
-      "bytes": 32464852,
-      "sha256": "7386620e869c6b68417b3eae06437bd9e6bed2c766b900d1728540dd0de82b4b",
-      "triangles": 993467,
-      "instances": 3585,
-      "textures": 13,
+      "bytes": 36741864,
+      "sha256": "e1bc64de34995bb56f94fa5ede7f25d5cb8ca64802563c43cbf82781ce4e36ae",
+      "triangles": 1124353,
+      "instances": 3591,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2419,24 +3181,32 @@
         "imageUrl": "https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947",
         "terrain": "CanElevation LiDAR Point Clouds",
         "sampleM": 0.703,
-        "trees": 1779,
-        "buildings": 73,
+        "trees": 1777,
+        "buildings": 71,
         "grandstands": 7,
         "landmarks": 2,
+        "district": 1849,
+        "water": 11,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 1765,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 1763,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "798d095175ea8d8f",
+          "lengthM": 767.622,
+          "widthM": 7.5
+        }
       }
     },
     "99": {
       "path": "circuits/atlas/099-brands-hatch-circuit.glb",
-      "bytes": 18189256,
-      "sha256": "38bdbf013893476096f4264ece27363fa40c445c9618f80bd45246640e7aaf95",
-      "triangles": 1789840,
-      "instances": 8438,
-      "textures": 14,
+      "bytes": 18905372,
+      "sha256": "dfd4055b9a7c802482e4b9d10be6e347465d9cf65efae2dffa986b51b4753f36",
+      "triangles": 1799242,
+      "instances": 8442,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2448,20 +3218,28 @@
         "buildings": 335,
         "grandstands": 5,
         "landmarks": 0,
+        "district": 48,
+        "water": 0,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 4200,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "b4aa1d1ca8083e44",
+          "lengthM": 518.091,
+          "widthM": 7.5
+        }
       }
     },
     "100": {
       "path": "circuits/atlas/100-silverstone-circuit-2008.glb",
-      "bytes": 24124684,
-      "sha256": "211024971d9ae234b4c7435858d01c2a7e3b3a62da583e70a3ae0a62987bcf9e",
-      "triangles": 1896645,
-      "instances": 7943,
-      "textures": 14,
+      "bytes": 25199608,
+      "sha256": "8c659ed2a025d339648ff002a578819c95af5ff7e5185c49b2327b3ed7938a6d",
+      "triangles": 1915904,
+      "instances": 7947,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2473,20 +3251,28 @@
         "buildings": 242,
         "grandstands": 22,
         "landmarks": 0,
+        "district": 44,
+        "water": 20,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 3955,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "fb54830eeace36c8",
+          "lengthM": 812.428,
+          "widthM": 7.5
+        }
       }
     },
     "101": {
       "path": "circuits/atlas/101-lanier-national-speedway-dirt.glb",
-      "bytes": 13541448,
-      "sha256": "93a1175b97014c81f25a30e31e736bc03672902033ba73f35ddb8d11130acf3b",
-      "triangles": 449825,
-      "instances": 1299,
-      "textures": 11,
+      "bytes": 14481680,
+      "sha256": "55f3b5c1d0d088b9e71a294221df87786360f6c774be3324f9e9e35987ac665d",
+      "triangles": 458160,
+      "instances": 1302,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2498,20 +3284,28 @@
         "buildings": 27,
         "grandstands": 4,
         "landmarks": 0,
+        "district": 47,
+        "water": 3,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 639,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "dbf9e0673720c0d8",
+          "lengthM": 206.206,
+          "widthM": 6.2
+        }
       }
     },
     "102": {
       "path": "circuits/atlas/102-south-boston-speedway.glb",
-      "bytes": 30503008,
-      "sha256": "9fd238c832e8d595b2bfc72ddaa24db69f17973ca424c6636aefd1e1254db0c7",
-      "triangles": 472775,
-      "instances": 1339,
-      "textures": 11,
+      "bytes": 31462020,
+      "sha256": "e828e917837384eb99166d1ec45530efa7060f95b5ddd804df0f44e8833cdbff",
+      "triangles": 485366,
+      "instances": 1342,
+      "textures": 13,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2523,20 +3317,28 @@
         "buildings": 24,
         "grandstands": 7,
         "landmarks": 0,
+        "district": 1,
+        "water": 7,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 659,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "6bfb7259e7dceda9",
+          "lengthM": 318.536,
+          "widthM": 7.5
+        }
       }
     },
     "103": {
       "path": "circuits/atlas/103-the-dirt-track-at-charlotte.glb",
-      "bytes": 32685516,
-      "sha256": "0b9b9c9134d2cf110b204449379bb489a3537df8438e9599a93c8885befed3b7",
-      "triangles": 541202,
-      "instances": 1386,
-      "textures": 11,
+      "bytes": 33559520,
+      "sha256": "7bef0ecdd640fafa37431fa5efe18232d89ad541aa90e13a723481ef405278ec",
+      "triangles": 545801,
+      "instances": 1390,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2548,20 +3350,28 @@
         "buildings": 23,
         "grandstands": 5,
         "landmarks": 0,
+        "district": 4,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 683,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "0ab173f5e18996f2",
+          "lengthM": 205.612,
+          "widthM": 6.2
+        }
       }
     },
     "104": {
       "path": "circuits/atlas/104-kansas-speedway.glb",
-      "bytes": 36022988,
-      "sha256": "f04e64b57a9b29ebdd3b85e51e16caa0761b84a5dc61b421971d3dc3ba3624b1",
-      "triangles": 555742,
-      "instances": 1185,
-      "textures": 11,
+      "bytes": 37101148,
+      "sha256": "fb35265fba8f7fdbe5b60dc44318c9010dc8a016cb92fcf1f552de90d99eb377",
+      "triangles": 575728,
+      "instances": 1189,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2573,20 +3383,28 @@
         "buildings": 79,
         "grandstands": 1,
         "landmarks": 1,
+        "district": 19,
+        "water": 9,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 464,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "6b7d8409b3481179",
+          "lengthM": 717.871,
+          "widthM": 7.5
+        }
       }
     },
     "105": {
       "path": "circuits/atlas/105-phillip-island-circuit.glb",
-      "bytes": 15575304,
-      "sha256": "4908778424644b6a870809295172ad42ac6bcb5f3b4a5b499a2667c4b927f581",
-      "triangles": 1041926,
-      "instances": 4262,
-      "textures": 14,
+      "bytes": 16751624,
+      "sha256": "aa66dafce037a814fca3241192d964cc2695051c5dce5bc4ea1446d94d6c4a94",
+      "triangles": 1067395,
+      "instances": 4258,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2594,24 +3412,32 @@
         "imageUrl": "https://esa-worldcover.org/en/data-access",
         "terrain": null,
         "sampleM": 8.0,
-        "trees": 2117,
+        "trees": 2113,
         "buildings": 43,
         "grandstands": 9,
         "landmarks": 3,
+        "district": 3,
+        "water": 14,
         "landscapeM": 11000,
-        "estimatedCanopyHeights": 1818,
+        "estimatedCanopyHeights": 1814,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "50a9be112c03d851",
+          "lengthM": 760.361,
+          "widthM": 7.5
+        }
       }
     },
     "106": {
       "path": "circuits/atlas/106-suzuka-international-racing-course.glb",
-      "bytes": 25566280,
-      "sha256": "22c7017afdcf0eb62e73d5aa2d7197e3bff3221ee2f72813442d6903fe47842d",
-      "triangles": 1870100,
-      "instances": 7657,
-      "textures": 17,
+      "bytes": 26907104,
+      "sha256": "808ec812353a40d1f9c8b067d151229af5f88d81918eb5c5e9270eaf0e91054f",
+      "triangles": 1900913,
+      "instances": 7649,
+      "textures": 20,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2619,24 +3445,32 @@
         "imageUrl": "https://maps.gsi.go.jp/development/ichiran.html",
         "terrain": "GSI Japan – DEM5A (terrain)",
         "sampleM": 0.976,
-        "trees": 3811,
+        "trees": 3805,
         "buildings": 267,
         "grandstands": 28,
         "landmarks": 2,
+        "district": 139,
+        "water": 22,
         "landscapeM": 11000,
-        "estimatedCanopyHeights": 3806,
+        "estimatedCanopyHeights": 3800,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "d781f9dc6299eab5",
+          "lengthM": 720.067,
+          "widthM": 7.5
+        }
       }
     },
     "107": {
       "path": "circuits/atlas/107-canadian-tire-motorsport-park.glb",
-      "bytes": 32710340,
-      "sha256": "4bf03ece3ce03623c2c13e749132bb390b72ab16d40594459a99dcbb91f1a3f5",
-      "triangles": 1760463,
-      "instances": 8533,
-      "textures": 15,
+      "bytes": 33541712,
+      "sha256": "b0534cf19c265e7e344694295e0f3b1f6bab715edb696c19871519d6564ad4b7",
+      "triangles": 1774217,
+      "instances": 8537,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2648,20 +3482,28 @@
         "buildings": 26,
         "grandstands": 0,
         "landmarks": 2,
+        "district": 11,
+        "water": 0,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 4255,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "bca7bdb49590f6d2",
+          "lengthM": 627.711,
+          "widthM": 7.5
+        }
       }
     },
     "108": {
       "path": "circuits/atlas/108-dover-motor-speedway.glb",
-      "bytes": 20987408,
-      "sha256": "6df912b3237a64098a396f2369c91a472dd5c5fdd4540a3a6b2aad7294c86776",
-      "triangles": 736595,
-      "instances": 2310,
-      "textures": 12,
+      "bytes": 22247236,
+      "sha256": "2873c9c22cf8d7b04ad9f9f5e2582e78d21d68a6d1d17533c952fcc2f5585482",
+      "triangles": 764366,
+      "instances": 2314,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2673,20 +3515,28 @@
         "buildings": 39,
         "grandstands": 4,
         "landmarks": 0,
+        "district": 199,
+        "water": 7,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1130,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "82d721fe27e36762",
+          "lengthM": 712.619,
+          "widthM": 7.5
+        }
       }
     },
     "109": {
       "path": "circuits/atlas/109-sebring-international-raceway.glb",
-      "bytes": 34301712,
-      "sha256": "29ccfc6f2685988889fd1f8884c7e1aa1f0fc1be9427e821c6c68fbc54cd52df",
-      "triangles": 1275855,
-      "instances": 5299,
-      "textures": 13,
+      "bytes": 35406232,
+      "sha256": "d61c30c4043b73c802fb1e14f3d2441ab4526c4ae08199ce6f097b1f2a0671a2",
+      "triangles": 1296548,
+      "instances": 5303,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2698,20 +3548,28 @@
         "buildings": 65,
         "grandstands": 6,
         "landmarks": 0,
+        "district": 9,
+        "water": 7,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 2408,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "8f8f48cf0453ab72",
+          "lengthM": 573.899,
+          "widthM": 7.5
+        }
       }
     },
     "110": {
       "path": "circuits/atlas/110-mobility-resort-motegi.glb",
-      "bytes": 17482672,
-      "sha256": "768f30428158b35c0a86aa48be71e52f986633ac9bd440c8f5ca633ff2e838d6",
-      "triangles": 2136990,
-      "instances": 10389,
-      "textures": 11,
+      "bytes": 18535548,
+      "sha256": "d301808dfd8b64346298a1613fb7af13ecef232a82f8566741b4ce822bbceb4b",
+      "triangles": 2153242,
+      "instances": 10394,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2723,20 +3581,28 @@
         "buildings": 60,
         "grandstands": 4,
         "landmarks": 0,
+        "district": 4,
+        "water": 2,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 5185,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "639b4aeb0aa8e70b",
+          "lengthM": 562.608,
+          "widthM": 7.5
+        }
       }
     },
     "111": {
       "path": "circuits/atlas/111-lucas-oil-indianapolis-raceway-park.glb",
-      "bytes": 17491720,
-      "sha256": "8756d577fcd4a9512228def98e65b876d06ac9dff8e726b879e1d557d6a3157c",
-      "triangles": 362157,
-      "instances": 729,
-      "textures": 11,
+      "bytes": 18552776,
+      "sha256": "21fcda86621d91cf39d377b7465b4a9e8e49e2c0c0e0e5e27d52f92936a10ce6",
+      "triangles": 381095,
+      "instances": 732,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2748,20 +3614,28 @@
         "buildings": 116,
         "grandstands": 3,
         "landmarks": 0,
+        "district": 2,
+        "water": 7,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 239,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "fb773aff8f08d1e3",
+          "lengthM": 569.546,
+          "widthM": 7.5
+        }
       }
     },
     "112": {
       "path": "circuits/atlas/112-darlington-raceway.glb",
-      "bytes": 34476252,
-      "sha256": "b3a780959e8629a83ee3eef3c75fab8a0fd41d79735503fe72d5db68a32cdad7",
-      "triangles": 936016,
-      "instances": 3817,
-      "textures": 11,
+      "bytes": 35639292,
+      "sha256": "fec8d05579c18881ea509c74c87d240b2e8aeada90f345619d2c9f51b295132f",
+      "triangles": 968142,
+      "instances": 3819,
+      "textures": 13,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2773,20 +3647,28 @@
         "buildings": 109,
         "grandstands": 5,
         "landmarks": 0,
+        "district": 0,
+        "water": 4,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1858,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "f467da75d11beadf",
+          "lengthM": 1325.572,
+          "widthM": 7.5
+        }
       }
     },
     "113": {
       "path": "circuits/atlas/113-iowa-speedway.glb",
-      "bytes": 17963972,
-      "sha256": "492cd755e8c2c9f4df41ee58b6edd8fa7f43440b5b750b340ff3810e09ba17ab",
-      "triangles": 309424,
-      "instances": 298,
-      "textures": 12,
+      "bytes": 18970792,
+      "sha256": "66596064abdf2495b546009750d5d1f1fb74e08bdd2e637fea66e3d3c2bb8311",
+      "triangles": 325002,
+      "instances": 302,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2798,20 +3680,28 @@
         "buildings": 26,
         "grandstands": 3,
         "landmarks": 0,
+        "district": 2,
+        "water": 2,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 112,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "76cdec4abf365476",
+          "lengthM": 780.36,
+          "widthM": 7.5
+        }
       }
     },
     "114": {
       "path": "circuits/atlas/114-auto-club-speedway.glb",
-      "bytes": 37023840,
-      "sha256": "2405d0f01efb6e2dda58c3e23dc831e88a1f02c61d1d421dcd64b78cb5094949",
-      "triangles": 785799,
-      "instances": 2193,
-      "textures": 12,
+      "bytes": 38197744,
+      "sha256": "d2b23ff8502988caa2599d28aaf28915d798f02fc37c9dfe6b93644b7c30a66d",
+      "triangles": 813926,
+      "instances": 2197,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2823,20 +3713,28 @@
         "buildings": 52,
         "grandstands": 3,
         "landmarks": 1,
+        "district": 39,
+        "water": 6,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1033,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "21dac1b1f22d1ca4",
+          "lengthM": 1128.179,
+          "widthM": 7.5
+        }
       }
     },
     "115": {
       "path": "circuits/atlas/115-kentucky-speedway.glb",
-      "bytes": 22438964,
-      "sha256": "5324a2c21a352f7ccb88ba768c7c8a9d655567322468290d9c4350128d2fca65",
-      "triangles": 694071,
-      "instances": 1620,
-      "textures": 12,
+      "bytes": 23530800,
+      "sha256": "47b4c10d5e5633f57d0b93f80328b4e905a973f48bf45af01a21007c07b9f744",
+      "triangles": 716220,
+      "instances": 1624,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2848,20 +3746,28 @@
         "buildings": 41,
         "grandstands": 1,
         "landmarks": 1,
+        "district": 5,
+        "water": 4,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 770,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "a18feff99831ea8d",
+          "lengthM": 918.47,
+          "widthM": 7.5
+        }
       }
     },
     "116": {
       "path": "circuits/atlas/116-oran-park-raceway.glb",
-      "bytes": 13229524,
-      "sha256": "94dcc757e8175e22add5a945ec7d6d1d776f2cb8ae050a3dcd8c0923bfb236f6",
-      "triangles": 534935,
-      "instances": 1912,
-      "textures": 15,
+      "bytes": 14184964,
+      "sha256": "33ff873c1caa4c361d7aa6779bce5c08ea7128432d64dc2f28a6d5c7093735fc",
+      "triangles": 549536,
+      "instances": 1914,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2873,20 +3779,28 @@
         "buildings": 10,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 0,
+        "water": 7,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "95a038851323fb7a",
+          "lengthM": 577.402,
+          "widthM": 7.5
+        }
       }
     },
     "117": {
       "path": "circuits/atlas/117-new-smyrna-speedway.glb",
-      "bytes": 30719884,
-      "sha256": "422ce2c94f4f668c9342d34ab59a9eef6db1f8e0fb7ebf25b86c1347b4737d0c",
-      "triangles": 529970,
-      "instances": 1713,
-      "textures": 11,
+      "bytes": 31640996,
+      "sha256": "9c499b57e0792fa4d21808f085d8d373171f635e70a408ef7c70a0e3d3a179d8",
+      "triangles": 537515,
+      "instances": 1717,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2898,20 +3812,28 @@
         "buildings": 13,
         "grandstands": 4,
         "landmarks": 0,
+        "district": 11,
+        "water": 4,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 846,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "a5ee883c881a607a",
+          "lengthM": 262.874,
+          "widthM": 7.5
+        }
       }
     },
     "118": {
       "path": "circuits/atlas/118-donington-park-racing-circuit.glb",
-      "bytes": 18041944,
-      "sha256": "405abe6a6af56af224e78af02826f56a56e7153055b26f613e799b5bb102a1b8",
-      "triangles": 1133827,
-      "instances": 4632,
-      "textures": 14,
+      "bytes": 19316108,
+      "sha256": "10c96ddbbbdb8cc5135449646113248d924f496a35784a3a15fe6b8d23057cf4",
+      "triangles": 1162749,
+      "instances": 4636,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2923,20 +3845,28 @@
         "buildings": 70,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 28,
+        "water": 10,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 2255,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "5b7a5afd180677af",
+          "lengthM": 419.181,
+          "widthM": 7.5
+        }
       }
     },
     "119": {
       "path": "circuits/atlas/119-thompson-speedway-motorsports-park.glb",
-      "bytes": 15336612,
-      "sha256": "06540d1cd2d66ddbca89e00645c517242991c7c6aa55446fa090bdc13d4796e1",
-      "triangles": 565171,
-      "instances": 1857,
-      "textures": 11,
+      "bytes": 16542532,
+      "sha256": "b5cd6f683e018e4a4b8b6be657a87ef8b42b1ddeee284a56fb93a83b9cec2425",
+      "triangles": 594592,
+      "instances": 1861,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2948,20 +3878,28 @@
         "buildings": 34,
         "grandstands": 5,
         "landmarks": 0,
+        "district": 5,
+        "water": 22,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 917,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "d8c609d2504e9b14",
+          "lengthM": 417.282,
+          "widthM": 7.5
+        }
       }
     },
     "120": {
       "path": "circuits/atlas/120-phoenix-raceway.glb",
-      "bytes": 19805976,
-      "sha256": "04776c3e0f655c8f66da08e8b1b3952dc580c703586f074775bf3633e9a0d71d",
-      "triangles": 764732,
-      "instances": 2589,
-      "textures": 11,
+      "bytes": 20953784,
+      "sha256": "4c51762f712f41e365f88a5b513c1ec9af94612830cd787d53cf8d3faae3b9de",
+      "triangles": 790514,
+      "instances": 2593,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2973,20 +3911,28 @@
         "buildings": 42,
         "grandstands": 1,
         "landmarks": 1,
+        "district": 2,
+        "water": 7,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1243,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "67810c571268cdec",
+          "lengthM": 769.02,
+          "widthM": 7.5
+        }
       }
     },
     "121": {
       "path": "circuits/atlas/121-texas-motor-speedway.glb",
-      "bytes": 23756536,
-      "sha256": "b7d0adc329950d9184bd3fcf317be52ff02a893986b7320530089d09db01dc9b",
-      "triangles": 511797,
-      "instances": 447,
-      "textures": 13,
+      "bytes": 24855200,
+      "sha256": "2d6517c92094d0f41f4721a3770391160b7a69d7b885e534d8b2a0ad06eeb88a",
+      "triangles": 531224,
+      "instances": 450,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -2998,20 +3944,28 @@
         "buildings": 61,
         "grandstands": 2,
         "landmarks": 3,
+        "district": 10,
+        "water": 3,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 208,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "d7e1a3ab8c7e3a18",
+          "lengthM": 572.79,
+          "widthM": 7.5
+        }
       }
     },
     "122": {
       "path": "circuits/atlas/122-oulton-park-circuit.glb",
-      "bytes": 16834128,
-      "sha256": "235a242097984a48381db2f015fb033ab4beb4fd9ab67a0eeaf8c62918e1fbf2",
-      "triangles": 1892561,
-      "instances": 9316,
-      "textures": 14,
+      "bytes": 17895700,
+      "sha256": "06ea261a752a6c9acd2f31451f191eb5494b317b647152f0d759cc0df4185238",
+      "triangles": 1908141,
+      "instances": 9312,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3019,24 +3973,32 @@
         "imageUrl": "https://ckan.publishing.service.gov.uk/dataset/national-lidar-programme",
         "terrain": "Environment Agency National LIDAR Programme (England)",
         "sampleM": 1.0,
-        "trees": 4646,
+        "trees": 4642,
         "buildings": 123,
         "grandstands": 3,
         "landmarks": 0,
+        "district": 112,
+        "water": 12,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 4638,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 4634,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "232a4c13bba20b70",
+          "lengthM": 498.36,
+          "widthM": 7.5
+        }
       }
     },
     "123": {
       "path": "circuits/atlas/123-rockingham-speedway.glb",
-      "bytes": 34219392,
-      "sha256": "de0d74c1cd08b535bd8f3f145cc79ca67dc1a31ad5b3e1bea5d179084cd40ccf",
-      "triangles": 742722,
-      "instances": 2683,
-      "textures": 12,
+      "bytes": 35195676,
+      "sha256": "449e2b4e434f4319104edc8906b1b3b720f91830c9f92597348dd95cfb74c118",
+      "triangles": 759892,
+      "instances": 2686,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3048,20 +4010,28 @@
         "buildings": 28,
         "grandstands": 5,
         "landmarks": 0,
+        "district": 0,
+        "water": 1,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1266,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "4dc0d5721c6c1de3",
+          "lengthM": 737.845,
+          "widthM": 7.5
+        }
       }
     },
     "124": {
       "path": "circuits/atlas/124-okayama-international-circuit.glb",
-      "bytes": 17781544,
-      "sha256": "2b6f6cab0a66dafc5a41b58102b668ffe124a77cbfa8bc210b4396573d73ce6c",
-      "triangles": 1730266,
-      "instances": 7978,
-      "textures": 11,
+      "bytes": 18865884,
+      "sha256": "908285d077dc0400025c7c26b0d481533598efb762d54d3e4ff936119c6b25c3",
+      "triangles": 1749116,
+      "instances": 7982,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3073,20 +4043,28 @@
         "buildings": 54,
         "grandstands": 5,
         "landmarks": 0,
+        "district": 3,
+        "water": 3,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 3979,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 0,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "6c7f2ac76fc1ee72",
+          "lengthM": 754.288,
+          "widthM": 7.5
+        }
       }
     },
     "125": {
       "path": "circuits/atlas/125-echopark-speedway-atlanta.glb",
-      "bytes": 36181084,
-      "sha256": "fd46c0ba3f95d57d14ab1b0a6aff78ba141f47171acf535805b94da0f2ee8ee9",
-      "triangles": 764287,
-      "instances": 2305,
-      "textures": 11,
+      "bytes": 37279904,
+      "sha256": "c86b22a2443d6a3e9b73fd818f5f226ce6347d63fb6ecfb5e5bb997943d6fb39",
+      "triangles": 785812,
+      "instances": 2309,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3098,20 +4076,28 @@
         "buildings": 32,
         "grandstands": 5,
         "landmarks": 2,
+        "district": 16,
+        "water": 9,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1090,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "1a606a3a865333b4",
+          "lengthM": 600.356,
+          "widthM": 7.5
+        }
       }
     },
     "126": {
       "path": "circuits/atlas/126-richmond-raceway.glb",
-      "bytes": 33668776,
-      "sha256": "90351f9c752adba781d9c1d8db6016b59ee86cd302dcbb5598ad444b434bc308",
-      "triangles": 609405,
-      "instances": 1866,
-      "textures": 11,
+      "bytes": 35260232,
+      "sha256": "793eca25ce13e34a2437dc98d3a130b9f20567cbee009e8a2a8181312435c190",
+      "triangles": 649240,
+      "instances": 1867,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3119,24 +4105,32 @@
         "imageUrl": "https://planetarycomputer.microsoft.com/dataset/naip",
         "terrain": "NOAA Digital Coast / USGS 3DEP",
         "sampleM": 0.332,
-        "trees": 923,
+        "trees": 921,
         "buildings": 105,
         "grandstands": 6,
         "landmarks": 0,
+        "district": 1098,
+        "water": 0,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 902,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 900,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "b192d3ee140270c7",
+          "lengthM": 586.457,
+          "widthM": 7.5
+        }
       }
     },
     "127": {
       "path": "circuits/atlas/127-las-vegas-motor-speedway.glb",
-      "bytes": 22141096,
-      "sha256": "a8228e28ff58b748d77e47d41e15219105bbf543e9a7af4c5671e14d4b5edfa9",
-      "triangles": 556779,
-      "instances": 867,
-      "textures": 12,
+      "bytes": 22985600,
+      "sha256": "b13abf10fe2d93ed8b0751126c15a4f17de5fb48a39e81cd8c2353ac166e2c70",
+      "triangles": 576174,
+      "instances": 871,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3148,20 +4142,28 @@
         "buildings": 34,
         "grandstands": 3,
         "landmarks": 1,
+        "district": 4,
+        "water": 0,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 325,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "be2b18d9e26cfb78",
+          "lengthM": 839.771,
+          "widthM": 7.5
+        }
       }
     },
     "128": {
       "path": "circuits/atlas/128-martinsville-speedway.glb",
-      "bytes": 33103208,
-      "sha256": "84dabb466384bb1ed35bd70a5fcb74d4c55c7a42a5b100d08b1f51bef5a812a8",
-      "triangles": 639219,
-      "instances": 1802,
-      "textures": 12,
+      "bytes": 34206520,
+      "sha256": "cef31fb23f8d528eaa9822ee1c761a5344c6d95d767a1ed1f7c2c5b8af410d92",
+      "triangles": 658682,
+      "instances": 1807,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3173,20 +4175,28 @@
         "buildings": 42,
         "grandstands": 7,
         "landmarks": 1,
+        "district": 33,
+        "water": 3,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 888,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "1019ff57d231a6db",
+          "lengthM": 511.513,
+          "widthM": 7.5
+        }
       }
     },
     "129": {
       "path": "circuits/atlas/129-new-hampshire-motor-speedway.glb",
-      "bytes": 21826372,
-      "sha256": "e0de50e7cb3b897fb1bed28826cac1bc3f3d269a205db549268966e3e453dcde",
-      "triangles": 960102,
-      "instances": 3624,
-      "textures": 13,
+      "bytes": 22867864,
+      "sha256": "042e811057d8c84689a29633b72b091f92be7003b4689691c0458465cc2db185",
+      "triangles": 977049,
+      "instances": 3628,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3198,20 +4208,28 @@
         "buildings": 44,
         "grandstands": 3,
         "landmarks": 1,
+        "district": 3,
+        "water": 7,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1799,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "c5ed4b20face79ba",
+          "lengthM": 591.345,
+          "widthM": 7.5
+        }
       }
     },
     "130": {
       "path": "circuits/atlas/130-concord-speedway.glb",
-      "bytes": 15153804,
-      "sha256": "2793d041076d3fbf9dd9baecb5e9f507f5cfae30f3a9b24b64963c172c11b10d",
-      "triangles": 507282,
-      "instances": 1503,
-      "textures": 11,
+      "bytes": 16103232,
+      "sha256": "020d8f8d609d8104c310df75208b5772cc19cf3f987c242744f9ad3ad04f8ed7",
+      "triangles": 520058,
+      "instances": 1505,
+      "textures": 13,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3223,20 +4241,28 @@
         "buildings": 25,
         "grandstands": 4,
         "landmarks": 0,
+        "district": 0,
+        "water": 2,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 741,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "f0e3a94ff5236163",
+          "lengthM": 339.706,
+          "widthM": 7.5
+        }
       }
     },
     "131": {
       "path": "circuits/atlas/131-chicagoland-speedway.glb",
-      "bytes": 19494892,
-      "sha256": "22f16dd5cdb1a8ecc477d28d2b3941af1606d61bd8c3533a600a0931598769ca",
-      "triangles": 516816,
-      "instances": 1120,
-      "textures": 12,
+      "bytes": 20576224,
+      "sha256": "cf661f3d6052cabe1f61aec90b8c18768848600dd59369947c06a5c8faadea4c",
+      "triangles": 534768,
+      "instances": 1125,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3248,20 +4274,28 @@
         "buildings": 29,
         "grandstands": 1,
         "landmarks": 1,
+        "district": 7,
+        "water": 5,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 548,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "3971484b1e80ce95",
+          "lengthM": 714.541,
+          "widthM": 7.5
+        }
       }
     },
     "132": {
       "path": "circuits/atlas/132-stafford-motor-speedway.glb",
-      "bytes": 15502500,
-      "sha256": "c48d6edd98a955d103b2cecd8914e1af19336127402b11f2ef5e344aec16849e",
-      "triangles": 564247,
-      "instances": 1799,
-      "textures": 11,
+      "bytes": 16564612,
+      "sha256": "f99c151c3074e60ca0a8e8f4e008b11fdc575d42b346aff527a5a993b9f08ab0",
+      "triangles": 580237,
+      "instances": 1803,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3273,20 +4307,28 @@
         "buildings": 134,
         "grandstands": 4,
         "landmarks": 0,
+        "district": 78,
+        "water": 8,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 889,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "88bb93b157b595d5",
+          "lengthM": 420.853,
+          "widthM": 7.5
+        }
       }
     },
     "133": {
       "path": "circuits/atlas/133-homestead-miami-speedway.glb",
-      "bytes": 37241400,
-      "sha256": "781948533db7127e9be7d8044b88c5e0ce7a01a41ecc65ecb5f82c9ad1e7a619",
-      "triangles": 1236612,
-      "instances": 5226,
-      "textures": 12,
+      "bytes": 38255696,
+      "sha256": "f2a08b93e47ac09667736340578d7ec63747270894b5d4cb502b2e99eea8698e",
+      "triangles": 1255249,
+      "instances": 5228,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3298,20 +4340,28 @@
         "buildings": 66,
         "grandstands": 1,
         "landmarks": 2,
+        "district": 0,
+        "water": 14,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 2599,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "25fa36f981f393e2",
+          "lengthM": 625.608,
+          "widthM": 7.5
+        }
       }
     },
     "134": {
       "path": "circuits/atlas/134-oxford-plains-speedway.glb",
-      "bytes": 29331632,
-      "sha256": "a0a5e4a73df45032a95ff64daa81a1c20f214add085e8715aff245666aa65338",
-      "triangles": 442494,
-      "instances": 1279,
-      "textures": 11,
+      "bytes": 30644268,
+      "sha256": "836067bdc5754def99ca069f102ddb70c081f8d2c4843f1b82671884f8d8ae52",
+      "triangles": 476283,
+      "instances": 1282,
+      "textures": 13,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3323,20 +4373,28 @@
         "buildings": 75,
         "grandstands": 5,
         "landmarks": 0,
+        "district": 0,
+        "water": 6,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 629,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "df44fb31287350a6",
+          "lengthM": 241.542,
+          "widthM": 7.5
+        }
       }
     },
     "135": {
       "path": "circuits/atlas/135-lanier-national-speedway.glb",
-      "bytes": 13299352,
-      "sha256": "d710b7204bad07e31a64c9bebd8b9a854c568d14f90d01774fafc6a2eb219f9f",
-      "triangles": 450805,
-      "instances": 1299,
-      "textures": 11,
+      "bytes": 14246192,
+      "sha256": "ece5a91b648b4b3c5a6e129ea9b16c1142186f7de4c446b690db190333979ebc",
+      "triangles": 459317,
+      "instances": 1303,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3348,20 +4406,28 @@
         "buildings": 27,
         "grandstands": 4,
         "landmarks": 0,
+        "district": 47,
+        "water": 3,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 639,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "dbf9e0673720c0d8",
+          "lengthM": 206.206,
+          "widthM": 6.2
+        }
       }
     },
     "136": {
       "path": "circuits/atlas/136-usa-international-speedway.glb",
-      "bytes": 17173116,
-      "sha256": "5e936f1538f27fe73057999c0f982a79387a4166b73e2c55d1bc79aebd8ac1ac",
-      "triangles": 620242,
-      "instances": 2168,
-      "textures": 12,
+      "bytes": 18482416,
+      "sha256": "594dac0b7b40255abb5fccef59fe5587559a4e2057f2c9a3788b05c604eed93a",
+      "triangles": 662421,
+      "instances": 2172,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3373,20 +4439,28 @@
         "buildings": 11,
         "grandstands": 3,
         "landmarks": 0,
+        "district": 11,
+        "water": 44,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1071,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "8d180e1099a2498d",
+          "lengthM": 409.36,
+          "widthM": 7.5
+        }
       }
     },
     "137": {
       "path": "circuits/atlas/137-irwindale-speedway.glb",
-      "bytes": 14977524,
-      "sha256": "83e6daf5cd404602f3d2bf356f4763bf6231e228d8d25ad8f940bdaca7b01569",
-      "triangles": 341449,
-      "instances": 527,
-      "textures": 11,
+      "bytes": 15915156,
+      "sha256": "56d6a8640557619aab2446c6fc0fb9f758812a80625a32bf47abd02fb8d50de6",
+      "triangles": 349126,
+      "instances": 531,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3398,20 +4472,28 @@
         "buildings": 33,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 8,
+        "water": 5,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 252,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "f9ec67ede39f3f01",
+          "lengthM": 214.748,
+          "widthM": 6.2
+        }
       }
     },
     "138": {
       "path": "circuits/atlas/138-sonoma-raceway.glb",
-      "bytes": 18854172,
-      "sha256": "a7108ca10c3f48d3ac291ddb86b16e6d6be4bf7834462833543ddf783933ae9a",
-      "triangles": 743752,
-      "instances": 2186,
-      "textures": 12,
+      "bytes": 19983316,
+      "sha256": "80ca5e2cd9671e96c773f9a2b83bf859bccc368b3a6e8efe8b58aeab32a7b5bb",
+      "triangles": 767124,
+      "instances": 2190,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3423,20 +4505,28 @@
         "buildings": 35,
         "grandstands": 4,
         "landmarks": 0,
+        "district": 3,
+        "water": 4,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 973,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "3cb8a904e42529d0",
+          "lengthM": 855.372,
+          "widthM": 7.5
+        }
       }
     },
     "139": {
       "path": "circuits/atlas/139-michelin-raceway-road-atlanta.glb",
-      "bytes": 35516964,
-      "sha256": "8268016c9e5d55f4f586aa1d5dc8de91c8fa49a4d0503205b40be8344f38fe19",
-      "triangles": 1845823,
-      "instances": 8834,
-      "textures": 14,
+      "bytes": 36720684,
+      "sha256": "4e5b7b4f65faed7a705438f9f1259faf1d47b7937c2fc162ccbbdd4b1303f3e4",
+      "triangles": 1872222,
+      "instances": 8838,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3448,20 +4538,28 @@
         "buildings": 46,
         "grandstands": 2,
         "landmarks": 0,
+        "district": 91,
+        "water": 8,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 4406,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "f98d640151a5ea3a",
+          "lengthM": 898.995,
+          "widthM": 7.5
+        }
       }
     },
     "140": {
       "path": "circuits/atlas/140-summit-point-motorsports-park.glb",
-      "bytes": 31158828,
-      "sha256": "2c3bdb94f6623ffa29f5517f64d1e2369012c106a83aa29e1d74e5f3563e8497",
-      "triangles": 1465893,
-      "instances": 6956,
-      "textures": 11,
+      "bytes": 32127620,
+      "sha256": "cf5b656ca9fd8566fe58b788872539389fa382e51e71f0c3000fff67ea8cf180",
+      "triangles": 1477805,
+      "instances": 6960,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3473,20 +4571,28 @@
         "buildings": 115,
         "grandstands": 4,
         "landmarks": 0,
+        "district": 6,
+        "water": 2,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 3468,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "e7f370f6596617dd",
+          "lengthM": 556.123,
+          "widthM": 7.5
+        }
       }
     },
     "141": {
       "path": "circuits/atlas/141-barber-motorsports-park.glb",
-      "bytes": 34662360,
-      "sha256": "533addb7023d2c060a9a39aa41f3b38382fa30dc342ee6102babc2c3d3ec4de7",
-      "triangles": 1684969,
-      "instances": 7874,
-      "textures": 13,
+      "bytes": 35982848,
+      "sha256": "2653484cfa07b6a6d7f3f7b70dbe878b39c3eb25d7b1c3ce74f7507e644c7c5d",
+      "triangles": 1712092,
+      "instances": 7878,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3498,20 +4604,28 @@
         "buildings": 19,
         "grandstands": 0,
         "landmarks": 0,
+        "district": 6,
+        "water": 13,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 3926,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "1f500ae0d676ea59",
+          "lengthM": 822.249,
+          "widthM": 7.5
+        }
       }
     },
     "142": {
       "path": "circuits/atlas/142-langley-speedway.glb",
-      "bytes": 28279192,
-      "sha256": "b48bc94bbedbafd7fb354b8ae2bbb10e0e40c6359d60cf355442ef221f20f029",
-      "triangles": 443580,
-      "instances": 1331,
-      "textures": 11,
+      "bytes": 29743960,
+      "sha256": "b0bc31a825719297f370f4a55686d6646805226a02048832c65903583c572a3c",
+      "triangles": 487420,
+      "instances": 1335,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3523,20 +4637,28 @@
         "buildings": 227,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 48,
+        "water": 9,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 655,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "2fd962940c9137d1",
+          "lengthM": 203.655,
+          "widthM": 7.5
+        }
       }
     },
     "143": {
       "path": "circuits/atlas/143-circuit-zolder.glb",
-      "bytes": 33042740,
-      "sha256": "2c83d4c4e0cd29381e5d5234b1231ab35d0d10e4e050269f57ac1b6bbf040e85",
-      "triangles": 1828601,
-      "instances": 8658,
-      "textures": 13,
+      "bytes": 34583796,
+      "sha256": "13dd007b3f39e57fe4de62d9d8f21eeebef6820c538ce0c34a717357b6ba685f",
+      "triangles": 1868713,
+      "instances": 8662,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3548,20 +4670,28 @@
         "buildings": 271,
         "grandstands": 1,
         "landmarks": 0,
+        "district": 638,
+        "water": 31,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 4318,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "ee1dc04616cc50fa",
+          "lengthM": 1008.168,
+          "widthM": 7.5
+        }
       }
     },
     "144": {
       "path": "circuits/atlas/144-five-flags-speedway.glb",
-      "bytes": 30647132,
-      "sha256": "686944057f99c2effc15ad07bdefdf4ca13f6c8257229b4f7ae014be47aac7b3",
-      "triangles": 524603,
-      "instances": 1741,
-      "textures": 11,
+      "bytes": 31684056,
+      "sha256": "8a28f78b44e02aaffe07dfd8503cbd312b44b4fa7315b6fc0d65506707005038",
+      "triangles": 539186,
+      "instances": 1745,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3573,20 +4703,28 @@
         "buildings": 45,
         "grandstands": 4,
         "landmarks": 0,
+        "district": 2,
+        "water": 11,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 860,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "7262ca76471f0e9f",
+          "lengthM": 340.588,
+          "widthM": 7.5
+        }
       }
     },
     "145": {
       "path": "circuits/atlas/145-usa-international-speedway-dirt.glb",
-      "bytes": 18103500,
-      "sha256": "3203905acc389b885d36ed5c1c74522d55a62dae848c65156d311e20052669a7",
-      "triangles": 618545,
-      "instances": 2168,
-      "textures": 12,
+      "bytes": 19385596,
+      "sha256": "389722581c3e86dcc7a72c7571a3a87e631d48886ed5eaf7de6443179a772583",
+      "triangles": 660062,
+      "instances": 2171,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3598,20 +4736,28 @@
         "buildings": 11,
         "grandstands": 3,
         "landmarks": 0,
+        "district": 11,
+        "water": 44,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1070,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "8d180e1099a2498d",
+          "lengthM": 409.36,
+          "widthM": 7.5
+        }
       }
     },
     "146": {
       "path": "circuits/atlas/146-phoenix-raceway-2008.glb",
-      "bytes": 20410416,
-      "sha256": "76c86fe8ea0d933f1108d7c7cec7f5f4ef9383c180808ee20db7d2436971ea60",
-      "triangles": 711396,
-      "instances": 2158,
-      "textures": 12,
+      "bytes": 21728464,
+      "sha256": "fe49854e7ed9e12dd33082362a59b2faec99c5dd735c1ce44d57714e9325ccc7",
+      "triangles": 748832,
+      "instances": 2162,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3623,20 +4769,28 @@
         "buildings": 31,
         "grandstands": 5,
         "landmarks": 0,
+        "district": 2,
+        "water": 7,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1027,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "70d4181081123b92",
+          "lengthM": 877.753,
+          "widthM": 7.5
+        }
       }
     },
     "147": {
       "path": "circuits/atlas/147-daytona-international-speedway-rallycross.glb",
-      "bytes": 34108284,
-      "sha256": "bac8c2ae38c748917c9ebbfb359a62449099a8575a95bc5eb2760b0ce29ae2f4",
-      "triangles": 364195,
-      "instances": 227,
-      "textures": 13,
+      "bytes": 35569780,
+      "sha256": "9bbb6b75758917ef080388917c591a52a04b4f9c55872db9b0c905b125f8fdbc",
+      "triangles": 392963,
+      "instances": 232,
+      "textures": 17,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3648,20 +4802,28 @@
         "buildings": 70,
         "grandstands": 1,
         "landmarks": 8,
+        "district": 593,
+        "water": 16,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 91,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "apron",
+          "hash": "ea16ea3163f9e6bc",
+          "lengthM": 212.772,
+          "widthM": 6.2
+        }
       }
     },
     "149": {
       "path": "circuits/atlas/149-pocono-raceway-2009.glb",
-      "bytes": 21251808,
-      "sha256": "ef1ca922397f4940919ee9b3076c731e00aa1a47df707667f2ff1ce645cf22ee",
-      "triangles": 923118,
-      "instances": 3312,
-      "textures": 12,
+      "bytes": 22265120,
+      "sha256": "8f5498f0fc031cec948d4cc14a6359765bd440adf96bd1aa22d6dcb458908856",
+      "triangles": 943490,
+      "instances": 3314,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3673,20 +4835,28 @@
         "buildings": 47,
         "grandstands": 3,
         "landmarks": 1,
+        "district": 0,
+        "water": 4,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 1638,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "2727925e235324b5",
+          "lengthM": 696.002,
+          "widthM": 7.5
+        }
       }
     },
     "150": {
       "path": "circuits/atlas/150-michigan-international-speedway-2009.glb",
-      "bytes": 22323068,
-      "sha256": "8878df6e98204df7cdb07b9db725d869045f27cb48f6760dc528419696bb6069",
-      "triangles": 777530,
-      "instances": 2201,
-      "textures": 12,
+      "bytes": 23546944,
+      "sha256": "f15a3185ef315f56a76725ae169a8ad0e0faaa891f9f6ddc8d143b109b534344",
+      "triangles": 813196,
+      "instances": 2204,
+      "textures": 14,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3698,20 +4868,28 @@
         "buildings": 43,
         "grandstands": 13,
         "landmarks": 1,
+        "district": 0,
+        "water": 27,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 980,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "a51740c224aad0e3",
+          "lengthM": 760.699,
+          "widthM": 7.5
+        }
       }
     },
     "151": {
       "path": "circuits/atlas/151-long-beach-street-circuit.glb",
-      "bytes": 37547304,
-      "sha256": "77d40c8e565962a6854ec7fecfe1dd74ef098cfe13076ef1a3a9edb687025547",
-      "triangles": 979362,
-      "instances": 2688,
-      "textures": 12,
+      "bytes": 39694576,
+      "sha256": "098135b53974d3321b94270000a2c128018070f5b235fb1b40073ca1e86a2f97",
+      "triangles": 1040071,
+      "instances": 2681,
+      "textures": 16,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3719,24 +4897,32 @@
         "imageUrl": "https://planetarycomputer.microsoft.com/dataset/naip",
         "terrain": "USGS 3DEP LiDAR Point Clouds",
         "sampleM": 0.527,
-        "trees": 1331,
+        "trees": 1325,
         "buildings": 224,
         "grandstands": 13,
         "landmarks": 5,
+        "district": 988,
+        "water": 5,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
-        "laserTreeHeights": 1326,
-        "photogrammetricTreeHeights": 0
+        "laserTreeHeights": 1320,
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "c01a5f9de3611f7e",
+          "lengthM": 564.85,
+          "widthM": 7.5
+        }
       }
     },
     "152": {
       "path": "circuits/atlas/152-new-jersey-motorsports-park.glb",
-      "bytes": 30969884,
-      "sha256": "cef3200d74f70426e4f7d445545ebf684755936901e059ab74697ac065fb0b02",
-      "triangles": 1491138,
-      "instances": 7373,
-      "textures": 12,
+      "bytes": 32059936,
+      "sha256": "d7d493cf1e4f3a77dc4455d2be097b75c33ba4eaed58dcc34cd394cd1b3c6713",
+      "triangles": 1511201,
+      "instances": 7377,
+      "textures": 15,
       "maxDeviationM": 0.0001,
       "build": "survey-5",
       "survey": {
@@ -3748,11 +4934,19 @@
         "buildings": 19,
         "grandstands": 14,
         "landmarks": 0,
+        "district": 2,
+        "water": 7,
         "landscapeM": 11000,
         "estimatedCanopyHeights": 0,
         "municipalTreeHeights": 0,
         "laserTreeHeights": 3482,
-        "photogrammetricTreeHeights": 0
+        "photogrammetricTreeHeights": 0,
+        "pit": {
+          "kind": "survey",
+          "hash": "16d17e6cde39ed99",
+          "lengthM": 476.851,
+          "widthM": 7.5
+        }
       }
     }
   }

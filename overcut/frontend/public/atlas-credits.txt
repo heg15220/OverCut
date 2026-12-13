@@ -40,6 +40,17 @@ https://doi.org/10.5270/ESA-c5d3d65
 Hungaroring terrain and road profile based on © Lechner Knowledge Center.
 DDM25 adapted by OverCut, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 https://data.lechnerkozpont.hu/adatkor/ingyenes-domborzatmodell-25m
+Winton, Australia — relative fall on the start straight, derived from:
+Neumann, T. A., Hancock, D., Robbins, J., Gibbons, A., Lee, J., Brenner, A.,
+Felikson, D., Harbeck, K., Saba, J., Luthcke, S. B., Rebold, T., Reese, A.
+& Sutterley, T. (2025). ATLAS/ICESat-2 L2A Global Geolocated Photon Data,
+ATL03 Version 7. NASA NSIDC DAAC, Boulder, CO, USA. Australian subset,
+accessed 13 December 2026. https://doi.org/10.5067/ATLAS/ATL03.007
+Khalsa, S. J. S., Borsa, A., Nandigam, V. et al. (2020). OpenAltimetry.
+Earth Science Informatics. https://doi.org/10.1007/s12145-020-00520-2
+AUSGeoid2020 © Commonwealth of Australia (Geoscience Australia), CC BY 4.0.
+https://www.ga.gov.au/scientific-topics/positioning-navigation/positioning-australia/geodesy/ahdgm/ausgeoid2020
+NGA EGM2008, public domain. Vertical conversion, filtering and profile by OverCut.
 USGS 3D Elevation Program and The National Map
 https://www.usgs.gov/3d-elevation-program/about-3dep-products-services
 https://registry.opendata.aws/usgs-lidar/
@@ -107,7 +118,11 @@ SOFTWARE.
     https://www.etalab.gouv.fr/licence-ouverte-open-licence/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | bacinger/f1-circuits
+    Service road: registered
+    way/799477739
 
 002  Winchester Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -117,7 +132,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/1062107804
 
 003  Circuit des 24 Heures du Mans
     IGN BD ORTHO | © IGN – BD ORTHO®, France, extraction 2026 | Licence Ouverte Etalab 2.0
@@ -127,7 +146,16 @@ SOFTWARE.
     https://www.etalab.gouv.fr/licence-ouverte-open-licence/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenTrackData
+    Service road: registered
+    way/258179494
+    way/849478718
+    way/354149765
+    way/777192900
+    way/777192901
+    way/257063576
 
 004  Qualcomm Circuit at Naval Base Coronado
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -136,7 +164,10 @@ SOFTWARE.
     https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/1124/index.html
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | approximate
+    Service road: provisional apron
 
 005  St Petersburg Grand Prix
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -145,7 +176,15 @@ SOFTWARE.
     https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9480/index.html
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    https://gpstpete.com/media/attachments/2026/02/09/gpspmap2026-2.pdf
+    https://www.gpstpete.com/media/attachments/2025/02/18/gpspmap2025_v6.pdf
+    https://gpstpete.com/seating-guide
+    USDA NAIP 19 October 2025, fl_m_2708212_sw_17_030_20251019
+    Service road: registered
+    OpenMapTiles/516
 
 006  Adelaide Street Circuit
     ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
@@ -158,7 +197,19 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | approximate
+    Service road: registered
+    way/80333211
+    Adelaide 500 hospitality aerial and HTS description |
+    https://gis.cityofadelaide.com.au/image/rest/services/Aerial_Imagery/AERIAL_2025_05_WGS84_PUBLIC/ImageServer
+    https://meetings.cityofadelaide.com.au/documents/s7150/Representation%20-%20Adelaide%20500.pdf#page=10
+    https://intentsmag.com/2009/08/01/unique-structure-built-for-australian-sporting-event/
+    https://www.iedm.com.au/projects/500-adelaide-v8-supercar-event
+    https://speedcafe.com/adelaide-500-pit-building-put-up-for-sale/
+    https://assets.adelaide500.com.au/app/uploads/2024/09/23143940/VAILO-Adelaide-500-2024-Shared-Hospitality-Brochure-Version-23.09.pdf#page=2
+    https://assets.adelaide500.com.au/app/uploads/2024/11/18110932/3076_WDMStudio_ADL500_2025_ExclusiveCorporatePackages_A4_v3.0.pdf#page=4
 
 007  Miami International Autodrome
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -167,7 +218,11 @@ SOFTWARE.
     https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/10338/index.html
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenTrackData
+    Service road: registered
+    way/1017340352
 
 008  Shell V-Power Motorsports Park at The Bend
     ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
@@ -177,7 +232,18 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/849390381
+    Overture footprint, Motorsport Australia 2022 and ASKIN elevations |
+    https://app-cdn.sportity.com/350b5e5f-3fa1-4653-8487-2a2b92cded75/abe177f3-e989-47ca-a27d-a641504b95f8_01_The%20Bend%20Paddock%20Overview_20221018-3.pdf
+    https://www.rydges.com/accommodation/adelaide-sa/rydges-pit-lane-hotel/wp-content/uploads/sites/53/2020/04/Floor-Plans-Function-Spaces-Rydges-Pit-Lane-Hotel.pdf
+    https://www.cycleonline.com.au/2017/02/06/construction-starts-bends-permanent-pit-building/
+    https://steelselect.com.au/projects/askin-bend-motorsport-park
+    https://www.thebend.com.au/rydges-pit-lane-hotel
+    https://supercars.thebend.com.au/tickets/
 
 009  Autódromo Hermanos Rodriguez
     INEGI – Mapa Base Ortofoto | Fuente: INEGI, Mapa Base Ortofoto. Mosaico recortado y reproyectado de teselas de dos niveles de resolución. Fecha del vuelo no indicada. | Términos de Libre Uso de la Información del INEGI
@@ -189,7 +255,22 @@ SOFTWARE.
     https://www.inegi.org.mx/inegi/terminos.html
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     INEGI México – MDE fotogramétricos de terreno y superficie 1.5 m | OpenStreetMap
+    Fuente: INEGI, Modelos digitales de elevación E14A39C3, 2020, 1.5 m, datos procesados. Overture Maps Foundation and contributors, © OpenStreetMap contributors. Building references from México GP, COMECSO, El Informador, TAAU and Motorsport LATAM. | Términos de Libre Uso de la Información del INEGI (heights), ODbL 1.0 (mapped geometry)
+    https://www.inegi.org.mx/app/geo2/elevacionesmex/
+    https://www.inegi.org.mx/inegi/terminos.html
+    https://www.openstreetmap.org/way/638504647
+    https://www.mexicogp.mx/mediacenter/reinauguracion-del-ahr/
+    https://www.comecso.com/ciencias-sociales-agenda-nacional/cs/article/download/1924/688?inline=1
+    https://www.informador.mx/Deportes/Reconstruccion-del-Hermanos-Rodriguez-a-toda-velocidad-20150717-0122.html
+    https://taau.com.mx/noticias.php
+    https://lat.motorsport.com/f1/news/preparativos-gp-mexico-hospital-covid-formula1-2021/6726677/
+    https://lat.motorsport.com/f1/news/hospital-autodromo-hermanos-rodriguez-agosto-abierto/6626838/
+    Service road: registered
+    way/638504647
+    way/772763791
 
 010  Portland International Raceway
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -199,7 +280,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/118127468
 
 011  The Milwaukee Mile
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -209,7 +294,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/387019122
 
 012  Mid-Ohio Sports Car Course
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -219,7 +308,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenTrackData
+    Service road: registered
+    way/444205379
 
 013  WeatherTech Raceway Laguna Seca
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -229,7 +322,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenTrackData
+    Service road: registered
+    way/109859349
 
 014  Road America
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -239,7 +336,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/110527554
 
 015  Huset’s Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -249,7 +350,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | USDA NAIP 2025
+    Service road: provisional apron
 
 016  Thruxton Circuit
     Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
@@ -261,7 +365,11 @@ SOFTWARE.
     https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2021/1/SU2545
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/168899566
 
 017  Cadwell Park Circuit
     Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
@@ -273,7 +381,11 @@ SOFTWARE.
     https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2019/1/TF2580
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/117976650
 
 018  Circuito de Navarra
     PNOA MA CC BY 4.0 ign.es | PNOA MA CC BY 4.0 scne.es, IGN / CNIG | CC BY 4.0
@@ -283,7 +395,11 @@ SOFTWARE.
     https://geoportal.navarra.es/es/aviso-legal
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/195101700
 
 019  Oswego Speedway
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -293,7 +409,12 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    USDA NAIP ny_m_4307637_nw_18_060_20241004
+    https://www.oswegospeedway.com/downloads/get.aspx?i=722703
 
 020  Sachsenring
     © GeoSN Sachsen DOP-RGB | Quelle: GeoSN, dl-de/by-2-0, Digitale Orthophotos Sachsen (2026) [Daten bearbeitet] | Datenlizenz Deutschland – Namensnennung – Version 2.0
@@ -305,7 +426,11 @@ SOFTWARE.
     https://geocloud.landesvermessung.sachsen.de/public.php/dav/files/JCcXyifaNdLDnxZ/dgm1_33336_5630_2_sn_tiff.zip
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenTrackData
+    Service road: registered
+    way/34402861
 
 021  Algarve International Circuit
     Direção-Geral do Território – Ortofotomapas 2025 | Direção-Geral do Território – Ortofotomapas 2025 | CC BY 4.0
@@ -315,7 +440,11 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | bacinger/f1-circuits
+    Service road: registered
+    way/157790380
 
 022  Millbridge Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -325,7 +454,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 023  Misano World Circuit Marco Simoncelli
     Regione Emilia-Romagna – Ortofoto RER 2023–2024 | Regione Emilia-Romagna, Settore Trasformazione Digitale, Sistemi Informativi e Data Governance, ortofoto RER 2023–2024 RGB, rielaborazione | CC BY 4.0
@@ -340,7 +472,13 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Regione Emilia-Romagna – DTM LiDAR 0.50 m | OpenTrackData
+    Service road: registered
+    way/230354597
+    way/624348305
+    way/624348303
 
 024  Autodromo Internazionale del Mugello
     Regione Toscana – Ortofoto 2021 RGB | Regione Toscana – Ortofoto anno 2021, ripresa luglio–agosto 2021, rielaborazione | CC BY 4.0
@@ -353,7 +491,11 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Regione Toscana – DSM 2021, terreno filtrado | bacinger/f1-circuits
+    Service road: registered
+    way/197788411
 
 025  Slinger Speedway
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -363,7 +505,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 026  Circuit de Lédenon
     IGN BD ORTHO | © IGN – BD ORTHO®, France, extraction 2026 | Licence Ouverte Etalab 2.0
@@ -373,7 +518,11 @@ SOFTWARE.
     https://www.etalab.gouv.fr/licence-ouverte-open-licence/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/494787261
 
 027  Kevin Harvick’s Kern Raceway
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -383,7 +532,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap + USGS National Map / NAIP
+    Service road: provisional apron
 
 028  Circuit Park Zandvoort
     PDOK Beeldmateriaal | Bron: Landelijke Voorziening Beeldmateriaal, Het Waterschapshuis / PDOK – Actueel_ortho25 | CC BY 4.0
@@ -395,7 +547,11 @@ SOFTWARE.
     https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&FORMAT=GEOTIFF&CRS=EPSG:28992&BBOX=96000,489000,97000,490000&WIDTH=2000&HEIGHT=2000
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/38144527
 
 029  MotorLand Aragón
     PNOA MA CC BY 4.0 ign.es | PNOA MA CC BY 4.0 scne.es, IGN / CNIG | CC BY 4.0
@@ -405,7 +561,11 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenTrackData
+    Service road: registered
+    way/230005499
 
 030  Willow Springs Raceway
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -415,7 +575,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    OpenMapTiles/43
 
 031  Circuito de Jerez – Ángel Nieto
     PNOA MA CC BY 4.0 ign.es | PNOA MA CC BY 4.0 scne.es, IGN / CNIG | CC BY 4.0
@@ -426,7 +590,14 @@ SOFTWARE.
     https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/2497138
+    way/80864055
+    way/80993862
+    way/1318772811
 
 032  Virginia International Raceway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -436,7 +607,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/20265833
 
 033  Circuit de Nevers Magny-Cours
     IGN BD ORTHO | © IGN – BD ORTHO®, France, extraction 2026 | Licence Ouverte Etalab 2.0
@@ -446,7 +621,11 @@ SOFTWARE.
     https://www.etalab.gouv.fr/licence-ouverte-open-licence/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/195975305
 
 034  Lincoln Speedway
     USDA NAIP 2022 | USDA National Agriculture Imagery Program (NAIP) 2022 | Public domain, United States
@@ -456,7 +635,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 035  Lucas Oil Speedway
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -466,7 +648,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 036  Motorsport Arena Oschersleben
     © GeoBasis-DE / LVermGeo LSA DOP20 | © GeoBasis-DE / LVermGeo LSA, 2026, dl-de/by-2-0, www.lvermgeo.sachsen-anhalt.de [Daten bearbeitet] | Datenlizenz Deutschland – Namensnennung – Version 2.0
@@ -478,7 +663,11 @@ SOFTWARE.
     https://geodatenportal.sachsen-anhalt.de/ows_WCS_ST_DGM1?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=ST_DGM1&FORMAT=GeoTIFF&CRS=EPSG:25832&BBOX=655000,5766000,656000,5767000&WIDTH=1000&HEIGHT=1000
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/89254337
 
 037  Rudskogen Motorsenter
     ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
@@ -492,7 +681,18 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    © Kartverket, Bilde Østfold 2025, project 6423. Cropped and measured by OverCut. OpenMapTiles / © OpenStreetMap contributors, Overture Maps Foundation and contributors. Bridge history and structural reference from Gatebil, 2014. | CC BY 4.0 (Kartverket DOM), ODbL 1.0 (mapped paths and buildings)
+    https://hoydedata.no/arcgis/rest/services/Prosjekt_DOM/ImageServer
+    https://www.kartverket.no/api-og-data/vilkar-for-bruk
+    https://kartkatalog.geonorge.no/no/metadata/91bd03b1-54b5-4393-9fd0-3c927b4bb608
+    https://gatebil.no/endelig-bro-over-til-kollen/
+    https://gatebil.no/rudskogen2015/
+    Service road: registered
+    OpenMapTiles/47
+    OpenMapTiles/100
 
 038  Fuji International Speedway
     Virtual Shizuoka 2019 LP – orthophotography 20 cm | Virtual Shizuoka, 3D Point Cloud Data was accessed on 2026-12-13 from https://registry.opendata.aws/virtual_shizuoka. © Shizuoka Prefecture / AIGID. Orthomosaic adapted from 2019 LP aerial photos. | CC BY 4.0
@@ -504,7 +704,11 @@ SOFTWARE.
     https://virtual-shizuoka.s3.ap-northeast-1.amazonaws.com/2019/LP/Ground/08/ME/29/08ME2985.zip
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenTrackData
+    Service road: registered
+    way/148621414
 
 039  Port Royal Speedway
     USDA NAIP 2022 | USDA National Agriculture Imagery Program (NAIP) 2022 | Public domain, United States
@@ -514,7 +718,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | USDA NAIP 2022
+    Service road: provisional apron
 
 040  Sandown International Motor Raceway
     ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
@@ -531,7 +738,13 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Vicmap Elevation – Melbourne Metro 1–5 m | OpenStreetMap
+    Service road: registered
+    way/25927062
+    way/770953499
+    way/770953500
 
 041  Winton Motor Raceway
     ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
@@ -541,7 +754,11 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/60238315
 
 042  Federated Auto Parts Raceway at I-55
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -551,7 +768,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 043  LA Coliseum
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -561,7 +781,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | approximate
+    Service road: provisional apron
 
 044  Bark River International Raceway
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -571,7 +794,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 045  Knockhill Racing Circuit
     Scottish Government Phase 5 LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Scottish Government, Scottish Public Sector LiDAR Phase 5, SP Energy Networks / Fugro 2020–2021. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
@@ -583,7 +809,11 @@ SOFTWARE.
     https://srsp-open-data.s3-eu-west-2.amazonaws.com/lidar/phase-5/laz/27700/gridded/NT0693_4PPM_LAS_PHASE5.laz
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/5064300
 
 046  Cedar Lake Speedway
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -593,7 +823,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 047  Chicago Street Course
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -603,7 +836,21 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | approximate
+    https://www.nascarchicago.com/wp-content/uploads/sites/1039/2025/06/05/CHI-25-1288109-2025-CSR-Course-Map-Clubs-1.pdf
+    https://chicago.suntimes.com/live/chicago-nascar-street-race-2023-live-updates-news
+    USDA NAIP 3 August 2025, il_m_4108712_nw_16_060_20250803
+    Service road: registered
+    NASCAR Chicago 2025
+    USDA NAIP 2025
+    https://www.chicagoparkdistrict.com/parks-facilities/clarence-f-buckingham-memorial-fountain
+    https://webapps1.chicago.gov/landmarksweb/web/landmarkdetails.htm?lanId=1257
+    https://www.choosechicago.com/articles/parks-outdoors/buckingham-fountain-in-grant-park/
+    https://www.cbsnews.com/chicago/news/buckingham-fountain-shut-down-maintenance/
+    https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_IL_4County_Cook_2017_LAS_2019/ept.json
+    USDA NAIP 3 August 2025, il_m_4108712_nw_16_060_20250803
 
 048  Circuit de Barcelona-Catalunya
     PNOA MA CC BY 4.0 ign.es | PNOA MA CC BY 4.0 scne.es, IGN / CNIG | CC BY 4.0
@@ -612,7 +859,13 @@ SOFTWARE.
     https://datacloud.icgc.cat/datacloud/lidar-territorial/laz_unzip/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenTrackData
+    Service road: registered
+    way/33742214
+    way/178416729
+    way/178416733
 
 049  Crandon International Raceway
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -621,7 +874,10 @@ SOFTWARE.
     https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/10005/index.html
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
-    USGS 3DEP | OpenStreetMap
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    USGS 3DEP | OpenStreetMap + USGS 3DEP (2017) / NAIP
+    Service road: provisional apron
 
 050  Fairbury Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -631,7 +887,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | USDA NAIP 2025
+    Service road: provisional apron
 
 051  Hickory Motor Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -641,7 +900,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/1356709754
 
 052  HockenheimRing
     © LGL-BW (2026) DOP20 | LGL-BW (2026) Datenlizenz Deutschland – Namensnennung – Version 2.0, www.lgl-bw.de [Daten bearbeitet] | Datenlizenz Deutschland – Namensnennung – Version 2.0
@@ -653,7 +916,11 @@ SOFTWARE.
     https://opengeodata.lgl-bw.de/data/dgm025/dgm025_32_467_5464_2_bw.zip
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenTrackData
+    Service road: registered
+    way/15446020
 
 053  Hungaroring
     Lechner Knowledge Center – Orthoimagery 2025, 2.5 m | Data Source: © Lechner Knowledge Center. Licensed under CC BY 4.0. Orthoimagery 2025, 2.5 m service, cropped and reprojected. | CC BY 4.0
@@ -668,21 +935,32 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Lechner Knowledge Center · DDM25 | bacinger/f1-circuits
+    Service road: registered
+    way/231417580
 
 054  Lånkebanen (HellRX)
     ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
     https://esa-worldcover.org/en/data-access  https://creativecommons.org/licenses/by/4.0/
-    Kartverket NHM DOM/DTM 1 m | © Kartverket | 2026-12-12 | CC BY 4.0
-    https://hoydedata.no/arcgis/rest/services/NHM_DOM_25833/ImageServer
-    https://hoydedata.no/arcgis/rest/services/NHM_DTM_25833/ImageServer
-    https://kartverket.no/api-og-data/vilkar-for-bruk
+    Kartverket · NDH Trondheim-Malvik-Stjørdal 5pkt Midt 2022 · DOM/DTM 0.25 m | © Kartverket, 2022. Cropped, reprojected and aggregated by OverCut. | 2026-12-13 | CC BY 4.0
+    https://hoydedata.no/arcgis/rest/services/Prosjekt_DOM/ImageServer
+    https://hoydedata.no/arcgis/rest/services/Prosjekt_DTM/ImageServer
+    https://www.kartverket.no/api-og-data/vilkar-for-bruk
+    https://kartkatalog.geonorge.no/no/metadata/91bd03b1-54b5-4393-9fd0-3c927b4bb608
     Meta/WRI High Resolution Canopy Height Maps 2024 (satellite prediction) | Meta and World Resources Institute (WRI), 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Cropped and reprojected. Predicted canopy height only. | 2026-12-13 | CC BY 4.0
     https://registry.opendata.aws/dataforgood-fb-forests/
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Kartverket NDH 2022, DOM/DTM
+    https://www.dinfritid.no/reise/2020/12/fart-og-stemning-p%C3%A5-vm-campen
+    https://bilsport.no/hell-rx-mer-en-rallycross/
+    Service road: provisional apron
 
 055  Mount Washington Auto Road
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -692,7 +970,12 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    USDA NAIP, USGS 3DEP
+    https://mt-washington.com/hillclimb/spectator-information/
+    https://mt-washington.com/hillclimb/tickets/
 
 057  Nashville Fairgrounds Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -702,7 +985,13 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    USDA NAIP tn_m_3608658_ne_16_030_20250703
+    USDA NAIP tn_m_3608650_se_16_030_20250703
+    https://assets.starsnationaltour.com/competitors/2025/stars/ASA-Competition-Guide-Nashville-November-9-2025-F.pdf
 
 058  Nashville Superspeedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -712,7 +1001,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/358925177
 
 059  North Wilkesboro Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -722,7 +1015,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/377180179
 
 060  Red Bull Ring – Spielberg
     Land Steiermark – Orthophotos 2022–2024 | Datenquelle: Land Steiermark – data.steiermark.gv.at, Orthophotos 2022–2024, bearbeitet | CC BY 4.0
@@ -732,7 +1029,11 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/289111668
 
 061  Texas Motor Speedway – 2009
     USDA NAIP 2008 | USDA National Agriculture Imagery Program (NAIP) 2008 | Public domain, United States
@@ -742,7 +1043,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap (2012)
+    Service road: registered
+    Orthophoto
 
 062  Weedsport Speedway
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -752,7 +1057,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 063  World Wide Technology Raceway (Gateway)
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -762,7 +1070,13 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/585157405
+    way/585163203
+    way/1112502971
 
 064  Lime Rock Park
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -772,7 +1086,14 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    USDA NAIP, USGS 3DEP
+    https://limerock.com/wp-content/uploads/2022/07/IMSA-Guided-Map-2022-v1.1.pdf#page=1
+    https://limerock.com/faqs/what-should-i-bring-to-the-track/
+    Service road: registered
+    way/35341695
 
 065  Lernerville Speedway
     USDA NAIP 2022 | USDA National Agriculture Imagery Program (NAIP) 2022 | Public domain, United States
@@ -782,7 +1103,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 066  Silverstone Circuit
     Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
@@ -793,7 +1117,11 @@ SOFTWARE.
     https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_vom/2019/1/SP6540
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/227902927
 
 067  Firebird Motorsports Park
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -803,7 +1131,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
-    USGS 3DEP | OpenStreetMap
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    USGS 3DEP | OpenStreetMap + USGS 3DEP (2020) / NAIP
+    Service road: provisional apron
+    USDA NAIP az_m_3311141_SW_12_060_20250607
 
 068  Wild West Motorsports Park
     USDA NAIP 2017 | USDA National Agriculture Imagery Program (NAIP) 2017 | Public domain, United States
@@ -813,7 +1145,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | approximate
+    Service road: provisional apron
 
 069  Daytona International Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -823,7 +1158,12 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/352067003
+    way/198465568
 
 070  Nürburgring Nordschleife
     © GeoBasis-DE / LVermGeoRP DOP20 | ©GeoBasis-DE / LVermGeoRP (2026), dl-de/by-2-0, http://www.lvermgeo.rlp.de [Daten bearbeitet] | Datenlizenz Deutschland – Namensnennung – Version 2.0
@@ -835,7 +1175,26 @@ SOFTWARE.
     https://geobasis-rlp.de/data/dgm1/current/tif/dgm1_32_351_5577_1_rp_2025.tif
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenTrackData
+    ©GeoBasis-DE / LVermGeoRP (2026), dl-de/by-2-0, http://www.lvermgeo.rlp.de [Daten bearbeitet]. Overture Maps Foundation and contributors, © OpenStreetMap contributors. Visual references from Nürburgring Langstrecken-Serie, BMW M and Speed Heads. | dl-de/by-2-0 (DOP20, DOM1 and DGM1), ODbL 1.0 (mapped geometry)
+    https://geo4.service24.rlp.de/wms/rp_dop20.fcgi
+    https://geobasis-rlp.de/data/dom1/current/tif/
+    https://geobasis-rlp.de/data/dgm1/current/tif/
+    https://www.govdata.de/dl-de/by-2-0
+    https://www.nuerburgring-langstrecken-serie.de/language/de/2009/02/27/neue-haupttribuene-bietet-platz-fuer-5000-fans/
+    https://www.bmw-m.com/en/topics/magazine-article-pool/25-jahre-bmw-m-und-nuerburgring.html
+    https://www.speedheads.de/auto-news/nuerburgring-das-drohende-aus-und-die-folgen-0006957.html
+    https://www.cup-tourenwagen-trophy.de/wp-content/uploads/2018/06/Fahrerlager2015.pdf#page=2
+    https://www.mscadenau.de/files/info/2016/01_2016/MSC%20Adenau%20Info%2001_2016.pdf#page=29
+    Service road: registered
+    way/31009257
+    way/32894824
+    way/32894825
+    way/710354617
+    way/199642469
+    way/199642470
 
 071  Indianapolis Motor Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -845,7 +1204,17 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/588780266
+    way/1176980820
+    way/588780264
+    way/588780328
+    way/588780327
+    way/588780338
+    way/588780337
 
 072  Autódromo Internazionale Enzo e Dino Ferrari
     Regione Emilia-Romagna – Ortofoto RER 2022 / 2023–2024 | Regione Emilia-Romagna, Settore Trasformazione Digitale, Sistemi Informativi e Data Governance, ortofoto RER 2022 e 2023–2024 RGB, mosaico rielaborato | CC BY 4.0
@@ -860,7 +1229,11 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Regione Emilia-Romagna – DTM LiDAR 0.50 m | bacinger/f1-circuits
+    Service road: registered
+    way/196368195
 
 073  Tsukuba Circuit
     Geospatial Information Authority of Japan (GSI) – Seamless photo | Source: Geospatial Information Authority of Japan (GSI), 地理院タイル（全国最新写真）を加工して作成 | Public Data License 1.0, Japan
@@ -875,7 +1248,13 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/1577050072
+    way/1577050076
+    way/1577050071
 
 074  Chili Bowl
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -885,7 +1264,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | approximate
+    Service road: provisional apron
 
 075  Mount Panorama Circuit
     NSW Spatial Services – Bathurst ADS Towns 2022 | © State of New South Wales (Department of Customer Service, Spatial Services), Bathurst ADS Towns, 12 February 2022. Adapted from NSW Imagery. Extracted 13 December 2026. | Creative Commons Attribution (NSW Imagery)
@@ -898,7 +1280,15 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     DCS Spatial Services NSW – Bathurst DEM 5 m | OpenTrackData
+    https://assets.ctfassets.net/xd502h20t7lh/62A06gV7jESMipgNMAsyXO/b23940c1ab2bed7266c7b5fa566b2634/SC25-BATH-Track_Map-V3_compressed.pdf#page=2
+    https://www.bathurst.nsw.gov.au/Services/Facilities/Mount-Panorama/Freqently-Asked-Questions
+    https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/export
+    NSW Spatial Services, ADS Towns 12 February 2022. OpenStreetMap contributors via OpenMapTiles.
+    Service road: registered
+    OpenMapTiles/26
 
 076  Charlotte Motor Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -910,7 +1300,14 @@ SOFTWARE.
     https://www.sciencebase.gov/catalog/item/648f0d56d34ef77fcaffb448
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/116034339
+    way/401660631
+    way/1052107105
+    way/401660628
 
 077  Kokomo Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -920,7 +1317,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 078  Snetterton Circuit
     Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
@@ -932,7 +1332,11 @@ SOFTWARE.
     https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2017/1/TM0090
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/145755934
 
 079  Eldora Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -942,7 +1346,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 080  Knoxville Raceway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -952,7 +1359,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 081  Circuit of the Americas
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -962,7 +1372,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | bacinger/f1-circuits
+    Service road: registered
+    way/514836373
 
 082  Detroit Grand Prix at Belle Isle
     USDA NAIP 2020 | USDA National Agriculture Imagery Program (NAIP) 2020 | Public domain, United States
@@ -972,7 +1386,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap (2021)
+    Service road: registered
+    Orthophoto
 
 083  Bristol Motor Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -982,7 +1400,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/378531040
 
 084  Myrtle Beach Speedway
     USDA NAIP 2017 | USDA National Agriculture Imagery Program (NAIP) 2017 | Public domain, United States
@@ -991,7 +1413,11 @@ SOFTWARE.
     https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/4814/index.html
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap (2018)
+    Service road: registered
+    Orthophoto
 
 085  Pocono Raceway
     USDA NAIP 2022 | USDA National Agriculture Imagery Program (NAIP) 2022 | Public domain, United States
@@ -1001,7 +1427,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/563465040
 
 086  Southern National Motorsports Park
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1011,7 +1441,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/922994815
 
 087  Circuit de Spa-Francorchamps
     © SPW Wallonie ORTHO 2024 | Source : Service public de Wallonie (SPW) – Orthophotos 2024 (2026-01-15) | CC BY 4.0
@@ -1021,7 +1455,11 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenTrackData
+    Service road: registered
+    way/323851541
 
 088  Williams Grove Speedway
     USDA NAIP 2022 | USDA National Agriculture Imagery Program (NAIP) 2022 | Public domain, United States
@@ -1031,7 +1469,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 089  Talladega Superspeedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1041,7 +1482,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/116792873
 
 090  The Bullring at LVMS
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -1051,7 +1496,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 091  Volusia Speedway Park
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1061,7 +1509,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 092  Watkins Glen International
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -1071,7 +1522,12 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenTrackData
+    Service road: registered
+    way/20164027
+    way/50289311
 
 093  Autódromo Nazionale Monza
     AgEA – Ortofoto 2024 Lombardia | Fonte: Agenzia per le Erogazioni in Agricoltura (AgEA) / MASAF, Ortofoto AgEA volo 2024, Lombardia, mosaico WMTS ritagliato e riproiettato. | CC BY 4.0
@@ -1081,7 +1537,11 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | bacinger/f1-circuits
+    Service road: registered
+    way/38168747
 
 094  Nürburgring Grand-Prix-Strecke
     © GeoBasis-DE / LVermGeoRP DOP20 | ©GeoBasis-DE / LVermGeoRP (2026), dl-de/by-2-0, http://www.lvermgeo.rlp.de [Daten bearbeitet] | Datenlizenz Deutschland – Namensnennung – Version 2.0
@@ -1093,7 +1553,21 @@ SOFTWARE.
     https://geobasis-rlp.de/data/dgm1/current/tif/dgm1_32_352_5577_1_rp_2025.tif
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    ©GeoBasis-DE / LVermGeoRP (2026), dl-de/by-2-0, http://www.lvermgeo.rlp.de [Daten bearbeitet]. Overture Maps Foundation and contributors, © OpenStreetMap contributors. Visual references from Nürburgring Langstrecken-Serie, BMW M and Speed Heads. | dl-de/by-2-0 (DOP20, DOM1 and DGM1), ODbL 1.0 (mapped geometry)
+    https://geo4.service24.rlp.de/wms/rp_dop20.fcgi
+    https://geobasis-rlp.de/data/dom1/current/tif/
+    https://geobasis-rlp.de/data/dgm1/current/tif/
+    https://www.govdata.de/dl-de/by-2-0
+    https://www.nuerburgring-langstrecken-serie.de/language/de/2009/02/27/neue-haupttribuene-bietet-platz-fuer-5000-fans/
+    https://www.bmw-m.com/en/topics/magazine-article-pool/25-jahre-bmw-m-und-nuerburgring.html
+    https://www.speedheads.de/auto-news/nuerburgring-das-drohende-aus-und-die-folgen-0006957.html
+    https://www.cup-tourenwagen-trophy.de/wp-content/uploads/2018/06/Fahrerlager2015.pdf#page=2
+    https://www.mscadenau.de/files/info/2016/01_2016/MSC%20Adenau%20Info%2001_2016.pdf#page=29
+    Service road: registered
+    way/30815119
 
 095  Autódromo José Carlos Pace
     GeoSampa – PMSP, Ortofoto 2020 RGB (CC BY-SA 4.0) | © Prefeitura do Município de São Paulo (PMSP), GeoSampa – Ortofoto 2020 RGB. The processed raster and adaptations of this imagery remain under CC BY-SA 4.0. | CC BY-SA 4.0
@@ -1103,7 +1577,11 @@ SOFTWARE.
     https://ept-m3dc-pmsp.s3.sa-east-1.amazonaws.com/ept.json
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/33779109
 
 096  Limaland Motorsports Park
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1113,7 +1591,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 097  Michigan International Speedway
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -1123,7 +1604,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/205025116
 
 098  Circuit Gilles Villeneuve
     CanElevation LiDAR RGB 2023–2024, Sentinel-2 inset | Contains information licensed under the Open Government Licence – Canada. Natural Resources Canada / Government of Quebec, CanElevation 2023–2024, reprojected RGB returns. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. | Open Government Licence – Canada + CC BY 4.0
@@ -1134,7 +1619,12 @@ SOFTWARE.
     https://open.canada.ca/en/open-government-licence-canada
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/413000959
+    ['https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947', 'https://open.canada.ca/en/open-government-licence-canada', 'https://www.parcjeandrapeau.com/files/publications/plan_directeur_de_conservation_amenagement_developpement_2020_2030_parc_jean_drapeau_montreal_chapitre_7_plan_de_conservation_et_amenagement.pdf#page=141', 'https://www.parcjeandrapeau.com/files/publications/plan_directeur_de_conservation_amenagement_developpement_2020_2030_parc_jean_drapeau_montreal_chapitre_7_plan_de_conservation_et_amenagement.pdf#page=151', 'https://www.patrimoine-culturel.gouv.qc.ca/detail.do?id=190922&methode=consulter&type=bien', 'https://ville.montreal.qc.ca/pls/portal/docs/page/cons_pat_mtl_fr/media/documents/etude_patrimoniale_sur_les_temoins_materiels_de_lexpo_67.PDF#page=45', 'https://www.parcjeandrapeau.com/en/the-dome-biosphere-history/', 'https://ocpm.qc.ca/sites/default/files/pdf/P94/3.4.5_recherche_documentaire_prealable_ile_notre-dame_20180914.pdf#page=87', 'https://provencherroy.ca/projets/casino-de-montreal'] |
 
 099  Brands Hatch Circuit
     Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
@@ -1146,7 +1636,11 @@ SOFTWARE.
     https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2018/1/TQ5565
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenTrackData
+    Service road: registered
+    way/4906930
 
 100  Silverstone Circuit – 2008
     Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
@@ -1157,7 +1651,11 @@ SOFTWARE.
     https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_vom/2019/1/SP6540
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap (2008/2012)
+    Service road: registered
+    way/227838385
 
 101  Lanier National Speedway – Dirt
     USDA NAIP 2010 | USDA National Agriculture Imagery Program (NAIP) 2010 | Public domain, United States
@@ -1167,7 +1665,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 102  South Boston Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1177,7 +1678,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap + USGS National Map / NAIP
+    Service road: registered
+    OpenMapTiles/7
 
 103  The Dirt Track at Charlotte
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1189,7 +1694,10 @@ SOFTWARE.
     https://www.sciencebase.gov/catalog/item/648f0d74d34ef77fcaffb542
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 104  Kansas Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1199,7 +1707,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/42240617
 
 105  Phillip Island Circuit
     ESA WorldCover / Sentinel-2 2021 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium | CC BY 4.0
@@ -1209,7 +1721,13 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/1436851708
+    way/1436851709
+    way/903048485
 
 106  Suzuka International Racing Course
     Geospatial Information Authority of Japan (GSI) – Seamless photo | Source: Geospatial Information Authority of Japan (GSI), 地理院タイル（全国最新写真）を加工して作成 | Public Data License 1.0, Japan
@@ -1224,7 +1742,11 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/120917578
 
 107  Canadian Tire Motorsport Park
     Contains information licensed under the Open Government Licence – Ontario, imagery 2018–2022 | Contains information licensed under the Open Government Licence – Ontario. Geospatial Ontario imagery 2018–2022. | Open Government Licence – Ontario
@@ -1235,7 +1757,15 @@ SOFTWARE.
     https://open.canada.ca/en/open-government-licence-canada
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenTrackData
+    Ontario imagery, NRCan CanElevation
+    https://www.imsa.com/news/2023/06/30/tourist-guide-canadian-tire-motorsport-park/
+    https://canadiantiremotorsportpark.com/blogs/faq/do-you-have-grandstands-do-you-have-reserved-seating
+    https://deepthrottle.com/Essays/13_mos_day3.shtml
+    Service road: registered
+    way/37059263
 
 108  Dover Motor Speedway
     USDA NAIP 2021 | USDA National Agriculture Imagery Program (NAIP) 2021 | Public domain, United States
@@ -1245,7 +1775,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/395874675
 
 109  Sebring International Raceway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1255,7 +1789,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenTrackData
+    Service road: registered
+    way/1041888710
 
 110  Mobility Resort Motegi
     Geospatial Information Authority of Japan (GSI) – Seamless photo | Source: Geospatial Information Authority of Japan (GSI), 地理院タイル（全国最新写真）を加工して作成 | Public Data License 1.0, Japan
@@ -1270,7 +1808,11 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/229813464
 
 111  Lucas Oil Indianapolis Raceway Park
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1280,7 +1822,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/531132316
 
 112  Darlington Raceway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1290,7 +1836,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/918351834
 
 113  Iowa Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1300,7 +1850,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/920711271
 
 114  Auto Club Speedway
     USDA NAIP 2020 | USDA National Agriculture Imagery Program (NAIP) 2020 | Public domain, United States
@@ -1310,7 +1864,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap (2018)
+    Service road: registered
+    Orthophoto
 
 115  Kentucky Speedway
     USDA NAIP 2020 | USDA National Agriculture Imagery Program (NAIP) 2020 | Public domain, United States
@@ -1320,7 +1878,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/80360935
 
 116  Oran Park Raceway
     USGS Landsat 7 ETM+ 2002-12-01 | Oran Park – Landsat 7 ETM+ imagery, 1 December 2002, courtesy of the U.S. Geological Survey. Collection 1 Tier 1, WRS-2 089/084. Optical 30 m and panchromatic 15 m, combined and adapted by OverCut. | Public domain, United States
@@ -1330,7 +1892,11 @@ SOFTWARE.
     https://data.nsw.gov.au/data/dataset/1-85ca688f5e9c43e28363dda4bbf23d42
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     DCS Spatial Services NSW – 1975, curvas de nivel de 2 m | OpenStreetMap (2008)
+    Service road: registered
+    Oran Park 2005–2008
 
 117  New Smyrna Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1340,7 +1906,12 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    USDA NAIP fl_m_2908164_sw_17_030_20251030
+    https://assets.starsnationaltour.com/competitors/2025/stars/ASA-Competition-Guide-New-Smyrna-February-11-2025-Web.pdf
 
 118  Donington Park Racing Circuit
     Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
@@ -1352,7 +1923,11 @@ SOFTWARE.
     https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2018/1/SK4025
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/90102737
 
 119  Thompson Speedway Motorsports Park
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1362,7 +1937,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/292617564
 
 120  Phoenix Raceway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1372,7 +1951,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/116681635
 
 121  Texas Motor Speedway
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -1382,7 +1965,12 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/104503569
+    way/489425984
 
 122  Oulton Park Circuit
     Environment Agency 1 m LiDAR intensity / ESA WorldCover Sentinel-2 2021 | Contains public sector information licensed under the Open Government Licence v3.0. Environment Agency © Environment Agency copyright and database right 2026. British National Grid transformation via OSTN15 © Ordnance Survey. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Composite of 1 m LiDAR return intensity and 10 m optical imagery. | OGL v3.0 + CC BY 4.0
@@ -1394,7 +1982,11 @@ SOFTWARE.
     https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2021/1/SJ5565
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/721714385
 
 123  Rockingham Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1403,7 +1995,11 @@ SOFTWARE.
     https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/6209/index.html
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap + NOAA / NAIP
+    Service road: registered
+    way/245545519
 
 124  Okayama International Circuit
     Geospatial Information Authority of Japan (GSI) – Seamless photo | Source: Geospatial Information Authority of Japan (GSI), 地理院タイル（全国最新写真）を加工して作成 | Public Data License 1.0, Japan
@@ -1418,7 +2014,11 @@ SOFTWARE.
     https://creativecommons.org/licenses/by/4.0/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/267173063
 
 125  EchoPark Speedway (Atlanta)
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1428,7 +2028,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/288853232
 
 126  Richmond Raceway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1437,7 +2041,11 @@ SOFTWARE.
     https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/14835/index.html
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/452377296
 
 127  Las Vegas Motor Speedway
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -1447,7 +2055,13 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/27545409
+    way/1548033197
+    way/1548033198
 
 128  Martinsville Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1457,7 +2071,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/402168723
 
 129  New Hampshire Motor Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1467,7 +2085,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/78277613
 
 130  Concord Speedway
     USDA NAIP 2016 | USDA National Agriculture Imagery Program (NAIP) 2016 | Public domain, United States
@@ -1478,7 +2100,11 @@ SOFTWARE.
     https://www.sciencebase.gov/catalog/item/648f0e4fd34ef77fcaffbc0c
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap (2018)
+    Service road: registered
+    Orthophoto
 
 131  Chicagoland Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1488,7 +2114,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/33119615
 
 132  Stafford Motor Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1498,7 +2128,12 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    USDA NAIP ct_m_4107206_nw_18_060_20250802
+    https://staffordmotorspeedway.com/2024-oct-4-results/
 
 133  Homestead Miami Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1507,7 +2142,11 @@ SOFTWARE.
     https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/10338/index.html
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/1328685646
 
 134  Oxford Plains Speedway
     USDA NAIP 2023 | USDA National Agriculture Imagery Program (NAIP) 2023 | Public domain, United States
@@ -1516,7 +2155,12 @@ SOFTWARE.
     https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/6264/index.html
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    USDA NAIP me_m_4407053_sw_19_030_20230823_20240103
+    https://oxfordplains.com/oxford-250
 
 135  Lanier National Speedway
     USDA NAIP 2010 | USDA National Agriculture Imagery Program (NAIP) 2010 | Public domain, United States
@@ -1526,7 +2170,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 136  USA International Speedway
     USDA NAIP 2007 | USDA National Agriculture Imagery Program (NAIP) 2007 | Public domain, United States
@@ -1535,7 +2182,11 @@ SOFTWARE.
     https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/71/index.html
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | FDOT (2008)
+    Service road: registered
+    Orthophoto
 
 137  Irwindale Speedway
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -1545,7 +2196,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: provisional apron
 
 138  Sonoma Raceway
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -1555,7 +2209,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/230287120
 
 139  Michelin Raceway Road Atlanta
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1565,7 +2223,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenTrackData
+    Service road: registered
+    way/109915844
 
 140  Summit Point Motorsports Park
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1575,7 +2237,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/572443703
 
 141  Barber Motorsports Park
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1585,7 +2251,14 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    USDA NAIP, USGS 3DEP
+    https://barberracingevents.com/indycar-fan-info/
+    https://barberracingevents.com/wp-content/uploads/2019/01/2019-Indy-Map1.pdf#page=1
+    Service road: registered
+    way/237584789
 
 142  Langley Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1595,7 +2268,12 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    USDA NAIP va_m_3707661_ne_18_030_20250620
+    https://langley-speedway.com/wp-content/uploads/2025/07/2025_WW_Rules_REV1.pdf
 
 143  Circuit Zolder
     © Digitaal Vlaanderen, Orthofotomozaïek winter meest recent | Bron: Digitaal Vlaanderen – Orthofotomozaïek, middenschalig, winteropnamen, kleur, meest recent, Vlaanderen | Open data, Digitaal Vlaanderen
@@ -1607,7 +2285,11 @@ SOFTWARE.
     https://geo.api.vlaanderen.be/dhmv/wcs?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=DHMVII_DTM_1m&FORMAT=GeoTIFF&CRS=EPSG:31370&BBOX=211000,186000,212000,187000&WIDTH=1000&HEIGHT=1000
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     Mapterhorn | OpenStreetMap
+    Service road: registered
+    way/179267542
 
 144  Five Flags Speedway
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1616,7 +2298,15 @@ SOFTWARE.
     https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8680/index.html
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    USDA NAIP fl_m_3008738_nw_16_030_20250928
+    USDA NAIP fl_m_3008738_ne_16_030_20250928
+    USDA NAIP fl_m_3008730_sw_16_030_20250928
+    USDA NAIP fl_m_3008730_se_16_030_20250928
+    https://www.5flagsspeedway.com/downloads/get.aspx?i=1002794
 
 145  USA International Speedway – Dirt
     USDA NAIP 2007 | USDA National Agriculture Imagery Program (NAIP) 2007 | Public domain, United States
@@ -1625,7 +2315,11 @@ SOFTWARE.
     https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/71/index.html
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | approximate
+    Service road: registered
+    Orthophoto
 
 146  Phoenix Raceway – 2008
     USDA NAIP 2010 | USDA National Agriculture Imagery Program (NAIP) 2010 | Public domain, United States
@@ -1635,7 +2329,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap (2012)
+    Service road: registered
+    Orthophoto
 
 147  Daytona International Speedway – Rallycross
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1645,7 +2343,10 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | approximate
+    Service road: provisional apron
 
 149  Pocono Raceway – 2009
     USDA NAIP 2008 | USDA National Agriculture Imagery Program (NAIP) 2008 | Public domain, United States
@@ -1655,7 +2356,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap (2012)
+    Service road: registered
+    way/563465040
 
 150  Michigan International Speedway – 2009
     USDA NAIP 2009 | USDA National Agriculture Imagery Program (NAIP) 2009 | Public domain, United States
@@ -1665,7 +2370,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap (2012)
+    Service road: registered
+    Orthophoto
 
 151  Long Beach Street Circuit
     USDA NAIP 2024 | USDA National Agriculture Imagery Program (NAIP) 2024 | Public domain, United States
@@ -1675,7 +2384,11 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenTrackData
+    Service road: registered
+    Orthophoto
 
 152  New Jersey Motorsports Park
     USDA NAIP 2025 | USDA National Agriculture Imagery Program (NAIP) 2025 | Public domain, United States
@@ -1685,4 +2398,8 @@ SOFTWARE.
     https://registry.opendata.aws/usgs-lidar/
     © ESA WorldCover project 2021 · modified Copernicus Sentinel-2 data + Mapterhorn | https://mapterhorn.com/attribution/
     https://esa-worldcover.org/en/data-access
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
+    https://tiles.openfreemap.org/planet | OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors (ODbL 1.0) | https://opendatacommons.org/licenses/odbl/1-0/
     USGS 3DEP | OpenStreetMap
+    Service road: registered
+    way/97510526

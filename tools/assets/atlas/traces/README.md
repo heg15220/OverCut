@@ -29,6 +29,12 @@ SRS §7.2, RF-3D-02/03 y RNF-05/07. Los ficheros versionados contienen datos en 
 
 Las metas se situaron mediante marcas pintadas, pórticos, edificios de cronometraje o la recta de la grada principal. Cuando no se distinguen, pueden existir varias decenas de metros de incertidumbre longitudinal. En la variante Nordschleife se usa T13. En Lånkebanen se aproxima la meta en la recta sur antes del primer desvío de Joker. Cuando falta un punto en `starts.json` se respeta el origen del trazado o el marcador de su fuente. Los óvalos de stock cars usan el sentido antihorario. Esto también vale para 90, donde la etiqueta OSM de sentido único indica el contrario.
 
+## Referencias de salida y meta
+
+En Crandon (49) el [plano del organizador](https://crandonoffroad.com/wp-content/uploads/2024/03/Crandon-Map-2023.jpeg) sitúa la meta en el punto 7, separado de la salida simultánea. Se midió la pintura transversal en 59 cortes correlacionados de la [ortofoto NAIP del 11 de septiembre de 2024](https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wi_m_4508825_nw_16_060_20240911). La marca estaba 51,31 m antes de la estación cero previa. La escena usa la referencia local X 10,65 m y Z −106,25 m. La delimitación de los bordes tiene una incertidumbre del orden de 1–2 m. El relieve procede de [NOAA Digital Coast y USGS 3DEP](https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/10005/index.html).
+
+En Adelaida (6) se diferencia la parrilla de la línea de cronometraje. La marca de salida queda 26,81 m antes de meta. La revisión de la plataforma de boxes y la de la pista comparten coordenadas y revisión.
+
 ## Corredores de las pistas
 
 `edges.json` contiene 190 pares de bordes medidos en los cuatro óvalos. Cada fila guarda este y sur del borde interior, seguidos de este y sur del exterior, en metros respecto a `origin` (longitud y latitud en WGS84). El vuelo se identifica por su ficha, los límites EPSG:3857 y el SHA-256 del recorte de inspección. En EE. UU. se usaron las imágenes orientadas al norte de `atlas-ortho` para los tres óvalos de tierra y la petición FDOT de 1800 × 1800 px registrada en la ficha para Lakeland. En los accesos se prolonga la alineación de los bordes adyacentes. La lectura de una sombra, de tierra removida o de una barrera oculta conlleva incertidumbre.

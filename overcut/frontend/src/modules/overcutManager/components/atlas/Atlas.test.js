@@ -11,7 +11,7 @@ jest.mock("./atlasData", () => ({
     { id: 90, name: "Hill", country: "CA", kind: "hill", surface: "dirt", available: false },
   ],
   loadSite: jest.fn(),
-}), { virtual: true });
+}));
 
 jest.mock("./AtlasView", () => function TestView({ mode, speed, seek, playing, onProgress, onError }) {
   return (

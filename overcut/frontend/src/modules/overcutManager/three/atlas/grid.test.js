@@ -14,6 +14,16 @@ import { atlasSurface } from "./race";
 
 const cam = broadcast.scriptRig.cams.find(c => c.id === "startEnd");
 
+test("RF-3D-03 §7.2 Adelaide starts 26.81 m before timing, preserving earlier saves", async () => {
+  const race = atlasRace(await loadSite(6));
+  const circuit = circuitFor(race, 2014);
+  expect(gridOf(circuit).startLineM).toBe(-26.81);
+  expect(startLineShareOf(circuit)).toBeCloseTo(1 - 26.81 / circuit.length, 8);
+  const old = circuitFor({ ...race, atlasPit:null }, 2014);
+  expect(gridOf(old).startLineM).toBe(0);
+  expect(gridOf(old).poleM - gridOf(circuit).poleM).toBeCloseTo(26.81, 6);
+});
+
 test.each([[87, 22, 20], [43, 20, 12], [86, 20, 18], [102, 20, 19], [25, 26, 13]])(
   "final rows at site %i use the original paint and the bank under the car",
   async (id, slots, baked) => {

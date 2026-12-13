@@ -1,6 +1,19 @@
 # Calles de boxes del Atlas
 
-## Plan de registro y comprobación
+## Cobertura de este corte
+
+Se han registrado 149 vías de servicio para los recorridos cerrados. En 109 casos hay ejes cartográficos en `ways.json`, siete proceden de [ortofotografía](PHOTO.md) y en Chicago se usa el [plano del evento de 2025](https://www.nascarchicago.com/wp-content/uploads/sites/1039/2025/06/05/CHI-25-1288109-2025-CSR-Course-Map-Clubs-1.pdf) y la ortofoto. Los otros 32 conservan la marca `apron`. Representan una vía provisional sobre una zona despejada cuando falta evidencia suficiente de la ruta exacta de competición. No mezclar revisiones del trazado y de los boxes.
+
+El registro vive en coordenadas métricas de la escena. `registry.py` elige la rama, el lado y el intervalo de garajes. `deck.py` encaja la superficie en la malla y mide la cota en la entrada y la salida. `pack.py` vincula la geometría y los puntos de cronometraje a la revisión del circuito. Desde la raíz, con el Python y las variables de la [guía del Atlas](../README.md), se puede reconstruir el registro antes de compilar.
+
+```powershell
+& $python tools/assets/atlas/pit/registry.py
+& $python tools/assets/atlas/pit/pack.py --review
+```
+
+Consultar los controles de [contacto con el firme](check.md) y [tráfico y servicio](traffic.md). Una trayectoria libre de obstáculos en la malla comprueba la jugabilidad. La documentación de la época determina la confianza geográfica.
+
+## Criterios de registro y comprobación
 
 RF-SIM-10/12, RF-3D-01/02/03/04, RF-CAR-02/03, RNF-02/03/04/05/06/07/08/09 y SRS §7.2.
 

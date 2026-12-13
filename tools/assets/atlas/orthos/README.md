@@ -113,3 +113,9 @@ python atlas/orthos/mexico.py --acquire
 ~~~
 
 Para Spa el servidor provincial ignora las solicitudes parciales. wallonia.py --acquire MNS2013 permite reiniciar la lectura histórica en flujo hasta la última fila útil, con unos 8,7 GB previos a compresión ZIP y sin guardar el resto de Lieja. Precisa contraste con la geometría y los cambios de época antes de su uso. La opción --build solo procesa el par contemporáneo MNT y MNS de 2021–2022, que requiere decenas de GB de transferencia. Ninguna de estas consultas se ejecuta al verificar o cargar el atlas.
+
+## Contrastes regionales
+
+- Sandown usa el [inventario Vicmap Vegetation Tree Urban](https://discover.data.vic.gov.au/dataset/vicmap-vegetation-tree-urban-rest-api) para las posiciones y alturas de 1.518 árboles admitidos. Adelaida conserva 109 mediciones del [inventario municipal](https://data.sa.gov.au/data/dataset/street-trees) y el contraste de sus [curvas de nivel](https://data.sa.gov.au/data/dataset/adelaide-city-countours). Los datos normalizados están en `atlas-city`.
+- En Hungaroring, `ddm25.py` transforma [DDM25 de Lechner](https://data.lechnerkozpont.hu/adatkor/ingyenes-domborzatmodell-25m) en el sistema EOV (EPSG 23700), con muestras en nodos a 25 m. La malla de 5 m interpola esa medición. La atribución CC BY 4.0 se conserva con el recorte.
+- Véanse [Noruega](NORWAY.md) y [altimetría de Australia](../elevation/altimetry/README.md) para las fechas, el alcance y las limitaciones de las fuentes de altura.
