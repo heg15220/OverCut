@@ -264,6 +264,9 @@ def tusk(d,wing,s,half):
 
 
 def frontwing(d):
+    if 2015<=d.year<=2021:
+        from wing15 import front
+        return front(d)
     from hinges import stacked_blade, sample
     y=d.year
     wing=d.part('front_wing',(0,d.wingY-.097,.122))
@@ -755,7 +758,7 @@ def flipup(d,p,s):
 def turning_vanes(d,p,s):
     """Compound sidepod shields and forward turning vanes in the V8 period."""
     paint=d.finish.side(d.form.get('fenceTone','deck'),s)
-    if d.feature('shoulder-fence'):
+    if not 2015<=d.year<=2021 and d.feature('shoulder-fence'):
         start,offset,lift,fold=d.form.get('shoulderFence',[.05,.05,.083,.115])
         outer=d.podHalf+offset
         top=d.podTop+lift
@@ -906,7 +909,10 @@ def flow_devices(d):
     p=d.part('Aero • flow conditioners')
     y=d.year
     for s in SIDES:
-        if d.barge:
+        if 2015<=y<=2021:
+            from side15 import flow
+            flow(d,p,s)
+        elif d.barge:
             start=d.podY+d.form.get('bargeStart',.052)
             end=d.wb-d.form.get('bargeEnd',.436)
             width=d.podHalf

@@ -142,13 +142,14 @@ def bar(b,p,d,c,l,alt):
             b.clear(WHITE)
             bridgestone(b,.566,.515,.531,.448,BLACK)
     elif p=='frontWing':
-        if alt:
-            three_fives(b,.352,.501,.483,.45)
-        else:
-            lucky(b,.223,.53,.25,.664,tilt=9)
+        b.clear(blue if alt else WHITE)
     elif p=='frontFlap':
-        if not alt:
-            letter(b,'LUCKIES',.38,.521,.61,.535,'fast',BLACK)
+        b.clear(blue if alt else WHITE)
+        if alt:
+            three_fives(b,.326,.537,.508,.435)
+        else:
+            lucky(b,.236,.391,.253,.528,tilt=5)
+            letter(b,'AN AMERICAN ORIGINAL',.51,.828,.851,.091,'bold',BLACK)
         return True
     elif p in ('rearWing','flap','rearLogo'):
         b.clear(dark)
@@ -291,8 +292,8 @@ def ferrari(b,p,d,c,l,alt):
         b.rect(.936,.0,1,1,red)
     elif p=='frontFlap':
         b.clear(BLACK)
-        container(b,.651,.497,.404,.83,white)
-        fedex(b,.65,.493,.364,.655,False)
+        container(b,.571,.507,.645,.565,white)
+        fedex(b,.567,.51,.574,.407,False)
         return True
     elif p=='frontEnd':
         tim(b,.435,.584,.718,.536)
@@ -366,10 +367,10 @@ def jordan(b,p,d,c,l,alt):
         mandible(b,d.year,yellow,black)
     elif p=='frontWing':
         b.clear(black)
-        letter(b,'HEDGES' if b.left else 'BENSON',.503,.64,.749,.338,'fast',WHITE)
+        letter(b,'BRIDGESTONE',.456,.687,.667,.128,'fast',WHITE)
     elif p=='frontFlap':
         b.clear(black)
-        letter(b,'BRIDGESTONE',.512,.544,.533,.339,'fast',WHITE)
+        letter(b,'PlayStation',.475,.504,.731,.259,'regular',WHITE)
         return True
     elif p=='frontEnd':
         letter(b,'PEARL',.433,.643,.74,.428,'elegant',black)
@@ -524,9 +525,10 @@ def minardi(b,p,d,c,l,alt):
         letter(b,'BRIDGESTONE',.581,.837,.479,.137,'fast',WHITE)
     elif p=='frontFlap':
         b.clear(ink)
-        b.path([(.319,.777),(.577,.097),(.814,.777),(.75,.777),(.577,.255),(.39,.777)],WHITE)
-        letter(b,'DOIMO',.583,.774,.357,.223,'bold',WHITE)
-        telefonica(b,.569,.148,.258,.143,gold)
+        pin(b,[(side(b,.324,.282),.863),(side(b,.324,-.29),.863),
+               (side(b,.324,-.01),.283),(side(b,.324,.11),.521)],WHITE,.026)
+        letter(b,'RBM',.326,.714,.408,.232,'bold',WHITE)
+        telefonica(b,.294,.137,.329,.127,gold)
         return True
     elif p=='frontEnd':
         telefonica(b,.463,.615,.721,.411,gold)
@@ -666,7 +668,7 @@ def sauber(b,p,d,c,l,alt):
         bulls(b,.497,.649,.308,.389)
         return True
     elif p=='frontEnd':
-        letter(b,'PETRONAS',.431,.61,.702,.267,'black',WHITE)
+        letter(b,'PETRONAS',.454,.764,.708,.196,'black',WHITE)
     elif p=='rearEnd':
         b.clear(teal)
         b.rect(.0,.0,1,.326,blue)

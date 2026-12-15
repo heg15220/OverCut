@@ -1,0 +1,100 @@
+{
+  "2004-bar-006": {
+    "mouth": [152,177,2,11],
+    "span": [49,81,97,100,78,39],
+    "waist": [98,109,120,135],
+    "crest": [20,29,54],
+    "camera": [67,15],
+    "bar": "graphite",
+    "detail": "ojo rojo ovalado bajo un mástil carenado"
+  },
+  "2004-jaguar-r5": {
+    "mouth": [151,161,10,9],
+    "span": [51,77,91,99,100,76],
+    "waist": [103,115,128,141],
+    "crest": [24,32,54],
+    "camera": [52,13],
+    "bar": "lime",
+    "detail": "trapecio verde redondeado con base arqueada"
+  },
+  "2004-jaguar-r5b": {
+    "mouth": [155,160,7,9],
+    "span": [53,78,90,98,100,81],
+    "waist": [101,114,125,139],
+    "crest": [23,31,52],
+    "camera": [55,12],
+    "bar": "graphite",
+    "detail": "entrada ancha con zócalo algo más recto"
+  },
+  "2004-jordan-ej14": {
+    "mouth": [151,168,10,12],
+    "span": [48,76,90,100,92,61],
+    "waist": [107,116,125,138],
+    "crest": [22,33,54],
+    "camera": [61,15],
+    "bar": "black",
+    "detail": "contorno amarillo redondo en su mitad inferior"
+  },
+  "2004-mclaren-mp4-19b": {
+    "mouth": [141,162,12,9],
+    "span": [40,63,81,93,100,87],
+    "waist": [95,108,118,131],
+    "crest": [18,26,41],
+    "camera": [65,20],
+    "rim": "silver",
+    "detail": "triángulo plateado cerrado de poca sección"
+  },
+  "2004-minardi-ps04": {
+    "mouth": [158,158,6,10],
+    "span": [52,78,91,98,100,80],
+    "waist": [110,123,135,141],
+    "crest": [24,34,56],
+    "camera": [56,13],
+    "vane": [164,43,222,107,1,7,0,"accent"],
+    "detail": "arco ancho verde con aletas altas laterales"
+  },
+  "2004-renault-r24b": {
+    "mouth": [161,158,7,11],
+    "span": [54,78,91,98,100,84],
+    "waist": [111,121,129,145],
+    "crest": [20,27,47],
+    "camera": [54,12],
+    "vane": [171,45,208,112,3,1,0,"base"],
+    "detail": "entrada azul baja de esquinas cerradas y labio plano"
+  },
+  "2004-sauber-c23": {
+    "mouth": [164,183,12,11],
+    "span": [44,68,82,95,100,90],
+    "waist": [100,115,128,141],
+    "crest": [22,30,48],
+    "camera": [62,13],
+    "detail": "triángulo amarillo alto sobre fondo recto"
+  },
+  "2004-toyota-tf104": {
+    "mouth": [147,193,11,10],
+    "span": [46,69,84,96,100,80],
+    "waist": [106,120,132,144],
+    "crest": [26,34,51],
+    "camera": [66,11],
+    "rim": "white",
+    "detail": "arco blanco estrecho con radio superior continuo"
+  },
+  "2004-toyota-tf104b": {
+    "mouth": [149,190,13,10],
+    "span": [46,70,85,97,100,84],
+    "waist": [104,118,131,142],
+    "crest": [25,32,50],
+    "camera": [63,12],
+    "rim": "white",
+    "detail": "evolución de labio alto con base algo más plana"
+  },
+  "2004-williams-fw26": {
+    "mouth": [156,176,9,12],
+    "span": [47,71,84,96,100,87],
+    "waist": [101,113,124,142],
+    "crest": [21,29,49],
+    "camera": [65,12],
+    "bar": "black",
+    "detail": "trapecio blanco de radio corto junto a los pies"
+  }
+}

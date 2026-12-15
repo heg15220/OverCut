@@ -6,6 +6,7 @@ The sections within them are visual estimates. The entrances, keel and
 shoulders follow the visible version of the car in research/modern/.
 """
 from math import cos, sin, sqrt, pi
+import floor22
 from surface import SIDES, arc, samples, mix, smooth, ratio, spline
 
 # Visible package: keel treatment, mouth flare, diffuser roof height and
@@ -154,11 +155,15 @@ def skin(d,p,s,package):
     ys={mix(end,reach,t) for t in samples(d.level(48,26,13))}
     ys.update([end,-.252,-.136,0.,.150,.314,.335,.349,.350,.363,.414,.52,.599,.600,
                .72,.767,.895,1.008,1.12,1.29,1.403,1.56,1.751,d.wb-2,d.wb-1.29,reach])
+    if not d.active:
+        ys.update(floor22.edge_stations(d))
     under,top=[],[]
     for y in sorted(y for y in ys if end<=y<=reach):
         if top and y-top[-1][0][1]<.0001:
             continue
         w=plan(d,y)
+        if not d.active:
+            w=floor22.body_edge(d,y,w)
         row=section(d,y,w,package)
         under.append([(s*x,y,d.floorZ+z) for x,z in row])
         # Return around the outside of the wall to avoid intersecting
@@ -183,9 +188,10 @@ def skin(d,p,s,package):
     for i in (0,-1):
         p.grid('carbon',[under[i],top[i]],flip=(i==0)==(s<0))
         p.hose('raw',under[i],.0028,steps=6)
-    return under[-1],top[-1]
+    return under,top[-1]
 
-def entry(d,p,s,package,last):
+def entry(d,p,s,tunnel):
+    last=tunnel[-1]
     # The leading edge curls back from the central bib towards the exposed
     # floor fences. In 2026 the board, mounting foot and leading-edge devices
     # replace the long ducts in front of the sidepods.
@@ -206,37 +212,10 @@ def entry(d,p,s,package,last):
         d.guide['floor'].extend([r[0][1:] for r in upper[1:]])
     p.hose('raw',lips[-1][1:],.0034,steps=6)
     if d.active:
-        # Fixed, thin curved leading edge devices. The external boards with
-        # their own livery are attached at this same datum by modern.bodywork.
-        for j in range(2):
-            rows=[]
-            for u in samples(d.level(14,7,3)):
-                x=.316+.278*u
-                h=d.floorZ+.062+(.032+.007*j)*sin(pi*u)
-                y=d.wb-1.09-.028*j-.006*u
-                rows.append([(s*x,y-.087*v,h+.014*j-.026*v+.009*sin(pi*v)) for v in samples(5)])
-            p.grid('weave',rows,flip=s>0,tile=(1,3))
-            p.grid('carbon',[[(x,y,z-.003) for x,y,z in row] for row in rows],flip=s<0)
-            p.hose('raw',[row[0] for row in rows],.0023,6)
-        return
-    count=3 if d.form.get('fence') else 4
-    for j in range(count):
-        # Four in total including the outer painted scroll if fitted.
-        length=(.671,.722,.608,.734)[j]
-        x0=(.199,.356,.462,.621)[j]
-        y0=d.wb-(.665,.701,.724,.745)[j]
-        rows=[]
-        for u in samples(d.level(19,10,5)):
-            curve=(1.-cos(.87*pi*u))
-            x=x0+(package[4]*.001*(.92+.19*j))*curve*.782
-            y=y0-length*u
-            low=d.floorZ+.028+.023*(1-u)**1.39+.015*sin(pi*u)
-            height=(.118,.161,.182,.239)[j]
-            high=d.floorZ+mix(height,.075,smooth((u-.35)/.65))+.016*sin(pi*u)
-            rows.append([(s*(x+.013*f**2),y-(.074-.013*j)*f**1.41*(1-u),
-                          mix(low,high,f)) for f in (0.,.16,.411,.774,1.)])
-        panel(p,s,rows)
-        p.hose('raw',[row[0] for row in rows],.0034,steps=6)
+        floor22.leading_devices(d,p,s)
+    else:
+        floor22.inner_vanes(d,p,s,tunnel,lips)
+        floor22.outer_fence(d,p,s)
 
 
 def panel(p,s,rows):
@@ -301,29 +280,7 @@ def floor_edge(d,p,s):
             p.grid('carbon',[[(x,y,z-.003) for x,y,z in row] for row in rows],flip=s>0)
             p.hose('raw',[r[-1] for r in rows],.0024,6)
         return
-    # The edge wing starts clear of the wheel and tapers at the diffuser
-    # throat. It follows the real varying floor width, including on the W13.
-    start=.703
-    stop=d.wb-1.709
-    rows=[]
-    for u in samples(d.level(38,18,8)):
-        y=mix(start,stop,u)
-        w=plan(d,y)
-        height=d.floorZ+(.020 if d.year==2022 else .033)+.038*u*u
-        size=.021+.046*(1.-cos(pi*u))*.5
-        row=[(s*(w-size+size*f),y-.033*f*u,height+.01*f+.015*sin(pi*f)*(u-.4))
-             for f in samples(7)]
-        rows.append(row)
-    p.grid('weave',rows,flip=s<0,tile=(1,7))
-    p.grid('carbon',[[(x,y,z-.004) for x,y,z in row] for row in rows],flip=s>0)
-    p.hose('raw',[r[-1] for r in rows],.0025,6)
-    if d.lod!=2:
-        for i in range(6):
-            row=rows[round((len(rows)-1)*(i+.64)/6)]
-            x,y,z=row[2]
-            p.rod('graphite',(x,y,z),(x-s*.017,y-.021,d.floorZ+.014),.0038,steps=6)
-            if not d.lod:
-                p.rod('alloy',(x,y,z-.001),(x,y,z+.002),.0029,steps=7)
+    floor22.edge_wing(d,p,s)
     if d.year>=2023 or d.team in ('red-bull','mclaren'):
         # Short metal skate below the outer entry of the rear tyre cut.
         path=[]
@@ -425,7 +382,7 @@ def modern_floor(d,p):
                  'entryFencesPerSide':0 if d.active else 4}
     for s in SIDES:
         lower,_=skin(d,p,s,package)
-        entry(d,p,s,package,lower)
+        entry(d,p,s,lower)
         if d.active:
             diffuser26(d,p,s,package)
         floor_edge(d,p,s)

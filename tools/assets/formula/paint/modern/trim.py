@@ -85,13 +85,27 @@ def trim(b, part, d, c):
             b.word('FxPro',.5+.349*s,.229,.077,.113,'serif',CARBON,stretch=True)
             b.word('splunk>',.5+.347*s,.492,.102,.136,'bold',CARBON,stretch=True)
             b.word('Estrella Galicia 0,0',.5+.205*s,.235,.114,.078,'serif',CARBON,stretch=True)
+    elif part=='floor' and d.form.get('haloText') and d.team=='mercedes':
+        from paint.modern.arrow_24 import crowdstrike
+        from paint.modern.brackley import star
+        b.aspect=36
+        b.clear(c['halo'])
+        light=d.year==2022
+        ink=CARBON if light else PAPER
+        b.rect(.096,.056,.904,.156,c['accent'])
+        b.rect(0,.866,1,1,CARBON)
+        if light:
+            b.oval(.5,.539,.013,.412,CARBON)
+        star(b,.5,.516,.0197,.634,PAPER,'#989FA6')
+        for s in (-1,1):
+            crowdstrike(b,.5+s*.092,.515,.124,.595,ink)
+            if d.year==2021:
+                b.word(d.form['haloText'],.5+s*.279,.53,.161,.461,'condensed',ink,stretch=True)
+            else:
+                crowdstrike(b,.5+s*.274,.522,.163,.606,ink)
     elif part=='floor' and d.form.get('haloText'):
         b.aspect=.629/.045
         b.clear(c['halo'])
-        if d.team=='mercedes' and d.year in (2021,2022):
-            b.rect(.016,.047,.984,.185,c['accent'])
-            if d.year==2022:
-                b.rect(.016,.878,.984,.999,CARBON)
         if d.form['haloText']=='RAY-BAN':
             from paint.modern.maranello_20 import ray_ban
             ray_ban(b,.498,.469,.262,.758,PAPER)
@@ -136,30 +150,75 @@ def trim(b, part, d, c):
                 b.oval(x,.593,h,h*b.aspect,col)
             b.word('K',x,.593,.038,.099,'regular','#FFDC5F')
             b.word('KEEPER',.543+.059*dsign,.593,.407,.128,'regular','#C3CBD4',stretch=True)
-    elif part=='sill' and d.form.get('fence'):
-        x,width,height,curve,_=d.form['fence']
-        b.aspect=width/height
-        b.clear('#11141A')
-        # A low-intensity carbon edge with an exposed laminated flange.
-        pin(b,arc((0,.91),(.491,.91),(.88,.52),(1,.48)),'#282A2E',.013)
-        pin(b,arc((0,.93),(.491,.93),(.88,.54),(1,.5)),'#090A0E',.011)
-        if d.form.get('fenceText')=='DEWALT':
-            b.word('DEWALT',.644,.393,.392,.172,'black','#EDBD29',stretch=True)
-            for y in (.238,.53):
-                b.rect(.437,y,.851,y+.027,'#EDBD29')
-        elif d.form.get('fenceText')=='MASCOT':
-            b.word('MASCOT',.652,.289,.333,.162,'black',PAPER,stretch=True)
-            b.word('WORKWEAR',.652,.422,.34,.087,'bold',PAPER,stretch=True)
-        elif d.form.get('fenceText'):
-            name=d.form['fenceText']
-            b.word(name,.654,.382,.427,.233,'serif' if name=='Palm Angels' else 'bold',
+    elif part=='sill' and d.venturi and not d.active:
+        from floor22 import profile
+        front,_,h0,h1,*_,end,tilt=profile(d.id)['outer']
+        b.aspect=(end-front)/(max(h0,h1)-27)
+        b.clear('#101317')
+        for j in range(24):
+            u=(j-5)/19
+            pin(b,[(u,0),(u+.36,1)],'#16191D',.006)
+        pin(b,arc((0,.93),(.34,.83),(.48,.25),(.97,.16)),'#202329',.014)
+        pin(b,arc((0,.95),(.34,.85),(.48,.28),(.97,.20)),'#0A0C0D',.012)
+        name=d.form.get('fenceText')
+        sign=-1 if b.left else 1
+        if d.id=='2022-alfa-romeo-c42':
+            b.word('WHISTLEPIG',.569,.447,.295,.073,'serif',PAPER,angle=16,stretch=True)
+            b.word('RYE WHISKEY',.59,.523,.181,.036,'condensed',PAPER,angle=16,stretch=True)
+        elif d.id=='2022-red-bull-rb18':
+            from paint.modern.charging import rauch
+            rauch(b,.713,.595,.352,.437)
+            b.path([(.37,.757),(.391,.716),(.401,.674),(.411,.675),(.435,.626),
+                    (.444,.626),(.451,.607),(.449,.654),(.44,.67),(.432,.66),
+                    (.411,.721),(.399,.723),(.381,.768)],PAPER)
+            pin(b,[(.402,.707),(.403,.679),(.39,.651),(.395,.627)],PAPER,.008)
+            pin(b,[(.43,.642),(.443,.606),(.459,.595)],PAPER,.008)
+        elif name=='DEWALT':
+            b.word(name,.692,.636,.32,.195,'black','#EDBD29',stretch=True)
+            for y in (.481,.752):
+                b.rect(.521,y,.862,y+.027,'#EDBD29')
+        elif name=='MASCOT':
+            b.word('MASCOT',.654,.629,.305,.143,'black',PAPER,stretch=True)
+            b.word('WORKWEAR',.654,.752,.312,.077,'bold',PAPER,stretch=True)
+            if d.year==2023:
+                b.word('SEAGATE',.751,.337,.219,.079,'regular',PAPER,stretch=True)
+                b.word('LYVE Cloud',.751,.403,.199,.052,'bold',PAPER,stretch=True)
+        elif name=='DUPONT':
+            b.oval(.59,.637,.155,.091,PAPER)
+            b.oval(.59,.637,.144,.086,CARBON)
+            b.word(name,.59,.641,.291,.168,'condensed',PAPER,stretch=True)
+            b.word('Microsoft',.814+.022*sign,.293,.156,.065,'regular',PAPER)
+            for j in range(4):
+                x=.814+sign*(-.073+.012*(j%2))
+                y=.262+.035*(j//2)
+                b.rect(x-.005,y,x+.005,y+.029,PAPER)
+        elif name=='VGW PLAY':
+            b.word('VGW',.66-.097*sign,.659,.182,.163,'regular',PAPER,stretch=True)
+            b.word('PLAY',.66+.084*sign,.667,.157,.129,'regular','#C3A26A',stretch=True)
+        elif name=='student.com':
+            b.oval(.804,.428,.035,.114,PAPER)
+            b.oval(.804,.428,.029,.094,CARBON)
+            b.word('S',.804,.427,.048,.166,'bold',PAPER)
+            b.word('STUDENT.COM',.804,.638,.217,.061,'regular',PAPER,stretch=True)
+            # Interlocked mark on the aft end of the VCARB floor.
+            for link in ([(-.054,.05),(-.045,-.05)],[(-.016,.05),(-.007,-.05)],
+                         [(-.05,0),(.022,0)],[(-.011,-.05),(.043,-.05),(.038,.05),(.007,.05)]):
+                pin(b,[(.509+sign*x,.633+y) for x,y in link],PAPER,.025)
+            for i in range(3):
+                pin(b,[(.509+sign*x,.595+i*.039) for x in (.064,.101)],PAPER,.009)
+        elif name:
+            b.word(name,.673,.615,.407,.205,'serif' if name=='Palm Angels' else 'bold',
                    c['accent'] if name=='ASTON MARTIN' else PAPER)
             if name=='signify':
-                direction=-1 if b.left else 1
-                x=.652-.219*direction
-                b.oval(x,.379,.051,.157,PAPER)
-                b.oval(x,.379,.043,.134,CARBON)
-                b.word('S',x,.379,.066,.187,'regular',PAPER)
+                x=.675-.204*sign
+                b.oval(x,.62,.042,.113,PAPER)
+                b.oval(x,.62,.035,.093,CARBON)
+                b.word('S',x,.62,.061,.137,'regular',PAPER)
+            elif name=='ASTON MARTIN':
+                b.word('EPOS',.852,.232,.119,.073,'bold',PAPER,stretch=True)
+            elif name=='virtua':
+                b.oval(.674-.169*sign,.611,.036,.101,PAPER)
+                b.word('V',.674-.169*sign,.614,.041,.134,'black',CARBON)
     else:
         return False
     return True

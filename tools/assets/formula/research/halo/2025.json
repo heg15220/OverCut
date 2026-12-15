@@ -1,0 +1,6 @@
+{
+  "2025-haas-vf-25": {"plan":[278,177,484,2.18,231],"section":[52,49,67,53,944,4],"post":[646,18,91,32],"trim":["lip",348,13,4,"halo"],"finish":{"under":"carbon","shoe":"black"},"seat":[19,19],"views":[0,2,3,6,7],"detail":"Plano superior blanco de muy poca cuerda, extremos en negro hacia los hombros."},
+  "2025-kick-sauber-c45": {"plan":[275,174,481,2.17,227],"section":[53,50,68,54,934,1],"post":[648,18,86,30],"trim":["lip",218,17,6,"carbon"],"finish":{"under":"black","cap":"carbon"},"seat":[21,15],"views":[0,1,2],"detail":"Arco verde, cara superior negra estrecha en los brazos. Borde oscuro elevado en la vuelta delantera."},
+  "2025-mercedes-f1-w16": {"plan":[279,149,483,2.07,235],"section":[57,51,70,56,942,4],"post":[651,19,89,35],"trim":["slot",111,29,14,"carbon"],"finish":{"under":"weave","line":"teal"},"seat":[21,18],"views":[0,1,2],"detail":"Lámina superior larga y separada con hilo turquesa sobre el codo negro. Empalme del soporte ancho."},
+  "2025-racing-bulls-vcarb-02": {"plan":[277,169,479,2.15,227],"section":[54,50,64,55,938,2],"post":[643,18,90,30],"trim":[],"finish":{"shoe":"halo"},"seat":[18,16],"views":[0,1,2],"detail":"Barra blanca muy limpia, contorno curvado, frente de sección uniforme y pie recogido."}
+}

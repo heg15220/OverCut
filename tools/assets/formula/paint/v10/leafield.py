@@ -172,12 +172,12 @@ def sa05(b,p,d,c,l,alt):
         flame(b,.499,.793,.239,.038,red)
     elif p=='frontWing':
         b.clear(white)
-        path(b,[(.0,.0),(.412,.008),(.036,.74)],red)
-        aguri(b,.79,.571,.319,.19,ink)
+        aguri(b,.69,.586,.513,.284,ink)
     elif p=='frontFlap':
-        b.clear(white)
-        path(b,[(0,0),(.753,0),(.573,.317),(.411,.876),(.0,1)],red)
-        aguri(b,.265,.334,.416,.383,white)
+        # On the race wing the red treatment is a separate upper foil
+        # carrying the flame and the name above the white flap.
+        b.clear(red)
+        aguri(b,.464,.463,.726,.459,white)
         return True
     elif p=='rearEnd':
         b.clear(red)

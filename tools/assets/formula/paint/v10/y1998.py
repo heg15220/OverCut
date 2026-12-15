@@ -356,11 +356,15 @@ def minardi(b, p, d, c, l, alt):
         bridgestone(b,.499,.938,.261,.049)
     elif p == 'frontWing':
         b.clear(BLACK)
-        letter(b,'FONDMETAL',.503,.589,.49,.108,'fast',WHITE)
-        letter(b,'BRIDGESTONE',.495,.844,.619,.099,'fast',WHITE)
+        b.oval(.396,.279,.162,.094,'#DF9B21')
+        b.oval(.396,.276,.148,.073,'#F9D850')
+        letter(b,'BRIDGESTONE',.383,.811,.642,.147,'fast',WHITE)
     elif p == 'frontFlap':
         b.clear(silver)
-        letter(b,'Beta',.502,.511,.428,.353,'black',BLACK)
+        # RBM's arched peak is open where the M crosses the right edge.
+        pin(b,[(side(b,.34,.264),.884),(side(b,.34,-.279),.884),
+               (side(b,.34,-.008),.217),(side(b,.34,.117),.513)],BLACK,.027)
+        letter(b,'RBM',.35,.692,.395,.224,'bold',BLACK)
         return True
     elif p == 'frontEnd':
         letter(b,'BRIDGESTONE',.428,.348,.711,.189,'fast',BLACK,WHITE,outline=8)
@@ -623,11 +627,11 @@ def tyrrell(b, p, d, c, l, alt):
         b.path([(.5,.922),(.389,.843),(.615,.852)],'#3E548A')
     elif p == 'frontWing':
         b.clear(black)
-        letter(b,'EUROPEAN',.496,.582,.694,.211,'fast',white)
-        goodyear(b,.485,.82,.487,.094,white)
+        goodyear(b,.494,.526,.724,.191,YELLOW)
     elif p == 'frontFlap':
-        b.clear(white)
-        letter(b,'Safra',.522,.476,.403,.416,'round',BLACK)
+        b.clear(black)
+        letter(b,'EUROPEAN',.513,.418,.797,.289,'fast',white)
+        letter(b,'AVIATION',side(b,.513,.176),.694,.428,.151,'fast',white)
         return True
     elif p == 'frontEnd':
         letter(b,'PIAA',.422,.58,.574,.264,'black',YELLOW)

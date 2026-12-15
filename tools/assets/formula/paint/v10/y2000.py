@@ -58,15 +58,25 @@ def arrows(b,p,d,c,l,alt):
         bridgestone(b,.501,.824,.378,.063,black,white)
         diamond(b,.5,.909,.382,.063,'#BF342B',WHITE)
     elif p=='frontWing':
-        b.clear(black)
-        b.rect(0,.933,1,1,orange)
-        repsol(b,.487,.411,.424,.457)
+        b.clear(orange)
+        path(b,[(0,0),(.188,0),(.355,.39),(1,.42),(1,.91),(.752,.736),
+                (.317,.67),(.058,.54)],black)
+        path(b,[(.085,.464),(.817,.466),(.972,.889),(.204,.899),
+                ((.08,.891),(.012,.566),(.085,.464))],white)
+        b.oval(.254,.683,.064,.148,'#16306B')
+        b.path([(.192,.68),(.267,.598),(.322,.695),(.266,.727)],'#F8A01E')
+        letter(b,'EURO',side(b,.584,-.109),.681,.302,.232,'regular','#173E89')
+        letter(b,'BET',side(b,.584,.152),.681,.221,.226,'black','#173E89')
     elif p=='frontFlap':
         b.clear(black)
-        orange_word(b,.476,.442,.492,.526,orange)
+        b.oval(.342,.273,.17,.192,orange)
+        b.rect(.144,.248,.528,.289,white)
+        path(b,[(.188,.301),((.207,.491),(.456,.521),(.508,.291))],'#D82314')
+        letter(b,'REPSOL',.426,.572,.681,.18,'fast',white)
+        letter(b,'YPF',.326,.795,.364,.184,'fast',white)
         return True
     elif p=='frontEnd':
-        letter(b,'chello',.426,.641,.748,.416,'regular',black)
+        letter(b,'chello',.594,.663,.639,.289,'regular',black)
         b.rect(0,.893,1,1,black)
     elif p=='rearEnd':
         container(b,.46,.092,.749,.089,white)
@@ -355,8 +365,8 @@ def jordan(b,p,d,c,l,alt):
             b.path([(.505+s*.038,.106),(.51+s*.138,.051),(.503+s*.073,.31)],WHITE)
         return True
     elif p=='frontEnd':
-        posthorn(b,.279,.398,.193,.292,black)
-        letter(b,'Deutsche Post',.438,.688,.744,.186,'bold',black)
+        posthorn(b,.128,.425,.146,.26,black)
+        letter(b,'Deutsche Post',.449,.743,.784,.219,'bold',black)
     elif p=='rearEnd':
         container(b,.486,.153,.783,.147,'#243C80')
         letter(b,'brother',.489,.154,.735,.103,'bold',WHITE)
@@ -484,14 +494,15 @@ def minardi(b,p,d,c,l,alt):
                     (.5+.407*k,.957),(.5+.501*k,.761)],blue)
     elif p=='frontWing':
         b.clear(lime)
-        letter(b,'FONDMETAL',.548,.637,.624,.211,'black',ink)
+        letter(b,'BRIDGESTONE',.416,.729,.672,.171,'fast',ink)
         b.rect(0,.917,1,1,ink)
     elif p=='frontFlap':
         b.clear(lime)
-        telefonica(b,.432,.446,.575,.492,blue)
+        container(b,.32,.346,.357,.294,WHITE)
+        letter(b,'FONDMETAL',.319,.349,.314,.161,'fast',RED)
         return True
     elif p=='frontEnd':
-        telefonica(b,.451,.631,.746,.48,blue)
+        telefonica(b,.584,.703,.656,.283,blue)
     elif p=='rearEnd':
         b.clear(lime)
         b.path([(0,0),(1,0),(1,.139),(.447,.046),(.0,.198)],blue)

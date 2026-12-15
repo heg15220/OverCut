@@ -1,0 +1,58 @@
+{
+  "2024-alpine-a524": {
+    "note": "Bare carbon, very straight nose and recessed upper return.",
+    "refs": [0,1,5],
+    "vanes": [[225,642,396,1412],[402,716,578,1556],[562,667,724,1638]],
+    "outer": [613,17,299,277,204,120,77,1652,5],
+    "edge": [707,1708,22,88,31,6,4]
+  },
+  "2024-aston-martin-amr24": {
+    "note": "Long sloping outer cheek and four diagonal strakes at the curled edge.",
+    "refs": [0,1,5],
+    "vanes": [[208,640,375,1480],[423,719,579,1542],[543,674,724,1621]],
+    "outer": [629,-16,277,265,233,164,95,1675,-7],
+    "edge": [717,1706,28,87,32,6,4]
+  },
+  "2024-ferrari-sf-24": {
+    "note": "Large squared black VGW Play face with a low red reflection above.",
+    "refs": [0,1,5],
+    "vanes": [[218,634,381,1453],[406,708,592,1544],[564,634,704,1604]],
+    "outer": [597,12,315,285,235,151,87,1663,-9],
+    "edge": [746,1711,21,84,28,6,3]
+  },
+  "2024-haas-vf-24": {
+    "note": "Scarlet core and almost upright outer guide with white low lettering.",
+    "refs": [0,1,5],
+    "vanes": [[205,644,349,1447],[369,703,568,1574],[545,640,706,1567]],
+    "outer": [601,19,299,270,223,137,80,1609,7],
+    "edge": [738,1725,24,78,27,6,3]
+  },
+  "2024-kick-sauber-c44": {
+    "note": "Low narrow panel with a return at the mouth.",
+    "refs": [0,1,5],
+    "vanes": [[229,641,366,1356],[414,714,588,1553],[556,682,719,1640]],
+    "outer": [619,30,249,262,219,117,78,1599,-4],
+    "edge": [716,1738,24,73,30,5,2]
+  },
+  "2024-mclaren-mcl38": {
+    "note": "Short entry, twin kicks in the forward edge and yellow Dewalt mark.",
+    "refs": [0,1,5],
+    "vanes": [[205,635,378,1393],[385,695,560,1522],[548,650,697,1579]],
+    "outer": [614,20,274,261,218,141,74,1570,5],
+    "edge": [727,1717,20,88,28,6,4]
+  },
+  "2024-mercedes-f1-w15": {
+    "note": "Tall paired outside turning vanes, shallower support behind the ramp.",
+    "refs": [0,1,5],
+    "vanes": [[211,632,385,1462],[380,694,543,1518],[563,624,712,1616]],
+    "outer": [585,32,315,286,235,169,100,1682,-7],
+    "edge": [709,1708,29,83,30,6,5]
+  },
+  "2024-williams-fw46": {
+    "note": "Curved leading lip, PureStream badge and raised forward shelf.",
+    "refs": [0,1,5],
+    "vanes": [[212,637,367,1450],[370,691,571,1572],[544,661,726,1613]],
+    "outer": [607,16,276,268,203,139,82,1620,8],
+    "edge": [728,1712,23,90,31,6,3]
+  }
+}

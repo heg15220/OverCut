@@ -258,8 +258,8 @@ def anniversary(b, part, d, c):
         b.word('9',.5,.713,.48,.106,'fast',white,stretch=True)
         swiss(b,.5,.837,.158,.031)
         b.word('Swiss Premium Partner',.5,.882,.569,.011,'regular',white)
-        b.rect(.437,.926,.563,.952,'#E81F2E')
-        b.word('S',.5,.939,.1,.018,'fast',white,stretch=True)
+        b.rect(.374,.952,.626,.979,'#E81F2E')
+        b.word('S',.5,.965,.17,.018,'fast',white,stretch=True)
     elif part=='frontEnd':
         b.clear(blue)
         b.path([(0,0),(.215,.865),(.021,.89)],gold)

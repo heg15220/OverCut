@@ -8,7 +8,7 @@ from livery import pin
 from paint.modern.lettering import Nib
 from paint.modern.marks import CARBON, PAPER, Spray, arc, icon, row, supplier, wash
 from paint.modern.projection import flank
-from paint.modern.scuderia import GIALLO, VERDE, badge, bank, flame, horse, nose_tip, parcel, pzero, scallop
+from paint.modern.scuderia import GIALLO, VERDE, badge, bank, flame, horse, nose_tip, parcel, pzero, scallop, weichai
 from paint.modern.trim import nose_hardware, two_line
 
 INK='#090B0D'
@@ -208,20 +208,26 @@ def bonnet(b,d):
         b.rect(.437,.929,.563,.974,GIALLO)
         horse(b,.5,.953,.079,.031)
     else:
+        # The number is on the detachable forward panel, ahead of the
+        # S-duct exit. Keep the 360 camera aft of the black chevrons.
         if d.year==2021:
-            mission(b,.5,.157,.438,.08,INK)
-            two_line(b,('MISSION','WINNOW'),.5,.244,.512,.043,INK,'fast','fast',.5)
+            weichai(b,.5,.141,.624,.042,PAPER)
+            mission(b,.5,.332,.625,.135,INK)
         else:
-            b.word('WE RACE AS ONE',.5,.169,.527,.021,'bold',PAPER)
-        nose_hardware(b,.275)
-        number(b,d,.5,.36,.549 if d.year==2021 else .371,.114)
-        scallop(b,.5,.521,.708,.128)
+            b.word('WE RACE AS ONE',.5,.157,.527,.021,'bold',PAPER)
+        nose_hardware(b,.257)
+        nose_hardware(b,.517 if d.year==2021 else .544)
+        if d.year==2021:
+            number(b,d,.5,.591,.733,.082)
+        else:
+            number(b,d,.5,.607,.466,.075)
+        scallop(b,.5,.707,.721,.102)
         if d.year==2020:
-            b.word('HUBLOT',.5,.623,.649,.031,'bold',PAPER,stretch=True)
-        b.word('Kaspersky',.5,.666,.673,.029,'regular',PAPER,stretch=True)
-        pzero(b,.5,.716,.605,.04)
-        b.word('MAHLE',.5,.768,.656,.033,'black',PAPER,stretch=True)
-        nose_tip(b,.838,.969,.902)
+            b.word('HUBLOT',.5,.781,.694,.022,'bold',PAPER,stretch=True)
+        b.word('Kaspersky',.5,.809 if d.year==2020 else .793,.751,.022,'bold',PAPER,stretch=True)
+        pzero(b,.5,.843 if d.year==2020 else .831,.681,.026)
+        b.word('MAHLE',.5,.878 if d.year==2020 else .869,.717,.024,'black',PAPER,stretch=True)
+        nose_tip(b,.933,.999,.921)
 
 
 def panels(b,part,d):
@@ -234,7 +240,7 @@ def panels(b,part,d):
         if launch:
             b.word('MISSIONWINNOW.COM',.486,.609,.834,.137,'bold',INK,stretch=True)
         elif ground:
-            flame(b,.422,.424,.456,.469,PAPER,red)
+            flame(b,.378,.428,.485,.538,PAPER,red)
     elif part=='rearEnd':
         b.clear(second if launch else dark)
         if ground:
@@ -256,15 +262,19 @@ def panels(b,part,d):
     elif part=='frontWing':
         if ground:
             b.clear(dark)
-            b.word('HCLSoftware',.514,.562,.697,.319,'bold',PAPER,stretch=True)
+            b.word('HCLSoftware',.297,.73,.526,.206,'bold',PAPER,stretch=True)
+            aws(b,.329,.127,.517,.146)
+            # The centre opening in the first blade has one small tricolour.
+            for i,ink in enumerate(('#128152',PAPER,red)):
+                b.rect(.835+.05*i,.775,.885+.05*i,.878,ink)
         else:
             b.clear(red)
             b.rect(0,.717,1,1,dark)
     elif part=='frontFlap':
         b.clear(red)
         if ground:
-            b.rect(0,0,1,.413,dark)
-            vpower(b,.543,.704,.498,.256)
+            b.rect(0,0,.063,1,dark)
+            vpower(b,.451,.532,.477,.438)
         else:
             if launch:
                 two_line(b,('MISSION','WINNOW'),.436,.277,.454,.373,INK,'fast','fast',.5)

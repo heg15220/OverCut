@@ -46,6 +46,7 @@ export function expandFormulaCar(id, index = formula) {
   });
   const steering = {
     ...control,
+    ...(row.seating && { eyeM: row.seating.eyeM }),
     status: "measured",
     method: "design",
     centre: row.centre,
@@ -89,7 +90,7 @@ export function expandFormulaCar(id, index = formula) {
     thumb: `thumbs/formula/${season}/${id}.png`,
     metrics: { ...row.metrics, wheelHubs, wheelRadiusM, scaleApplied: 1, wheels: "nodes" },
     tyres: { status: "split", supplier: row.supplier, wheels },
-    cockpit: { status: "measured", rimM: row.cockpit },
+    cockpit: { status: "measured", rimM: row.cockpit, ...(row.seating && { headM: row.seating.headM }) },
     steering,
     steeringNode: steering.node.name,
     flapNodes: row.mounts?.rear ? row.mounts : null,

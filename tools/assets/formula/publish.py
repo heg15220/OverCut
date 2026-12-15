@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import shutil
 from design import HERE, CACHE, DATA, ASSETS, INDEX, research, load
-from series import STUDIO, guard, sha, require_current
+from series import STUDIO, guard, sha, require_current, selection
 
 OUTPUT=HERE.parents[2]/'outputs/OverCut-F1-1988-2026'
 SECONDARY={'1989-first-f189':'prototype','1993-march-cg911c':'study','1995-larrousse-lh95':'study'}
@@ -108,9 +108,42 @@ def rows_for(ids,stage='build',strict=True):
             metrics={k:m[k] for k in ('lengthM','widthM','heightM','wheelbaseM','trackFrontM','trackRearM','noseZ','tailZ')},
             tyres=wheels,controls=controls_id,centre=steer['centre'],screen=steer['screen'],
             cockpit=visuals['cockpit']['rimM'],mounts=visuals['mounts'])
-    digest=hashlib.sha256(json.dumps(manifest,ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:16]
-    manifest['hash']=digest
+        if car['year']>=2018:
+            records[key]['seating']={k:visuals['cockpit'][k] for k in ('headM','eyeM')}
+    manifest['hash']=signature(manifest)
     return manifest,files
+
+
+def signature(manifest):
+    body=dict(manifest,hash='')
+    return hashlib.sha256(json.dumps(body,ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:16]
+
+
+def amend(installed,update):
+    """Update an explicit set of models in a complete local installation.
+
+    Table offsets belong to their own manifest. Re-intern in catalogue
+    order to preserve untouched cars' wheel and steering calibrations,
+    even if a changed record shared either calibration with another.
+    """
+    for doc in (installed,update):
+        if signature(doc)!=doc['hash']:
+            raise ValueError('Formula manifest checksum mismatch')
+    if installed['version']!=update['version'] or installed['legacy']!=update['legacy']:
+        raise ValueError('This installation requires a full publish')
+    eligible=[k for k,car in INDEX.items() if not car['existing'] and car['entered']]
+    if set(installed['cars'])!=set(eligible) or not set(update['cars']).issubset(eligible):
+        raise ValueError('Incompatible catalogue')
+    merged=dict(update,profiles=[],controls=[],cars={})
+    for key in eligible:
+        source=update if key in update['cars'] else installed
+        record=source['cars'][key].copy()
+        for field,array in (('tyres','profiles'),('controls','controls')):
+            row=source[array][record[field]]
+            record[field]=register(merged[array],row)
+        merged['cars'][key]=record
+    merged['hash']=signature(merged)
+    return merged
 
 
 def formatted(manifest):
@@ -125,16 +158,25 @@ def formatted(manifest):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--install',action='store_true',help='Install verified cars into the local game and write the dedicated index')
+    parser.add_argument('--update',nargs='+',help='Limit local installation to these years or chassis IDs')
     parser.add_argument('--stage',choices=['dev','check','build'],default='build')
     args=parser.parse_args()
     ids=[k for k,r in INDEX.items() if not r['existing']]
+    if args.update and not args.install:
+        parser.error('--update needs --install')
     if args.install:
         if args.stage!='build':
             parser.error('Only complete final models may be installed')
         guard()
+        if args.update:
+            ids=selection(args.update)
+            from fleet_check import audit
+            audit(ids,'runtime')
     else:
         ids=[k for k in ids if (CACHE/args.stage/k/'delivery.json').exists()]
     manifest,files=rows_for(ids,args.stage,args.install)
+    if args.update:
+        manifest=amend(load(DATA/'formula-assets.json'),manifest)
     n=len(manifest['cars'])
     if args.install:
         assert n==sum(r['entered'] and not r['existing'] for r in INDEX.values())

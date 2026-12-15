@@ -76,6 +76,9 @@ def nose_ports(p,d,roof,base,root,tip,project):
 
 
 def nose_shell(d):
+    if 2015<=d.year<=2021:
+        from nose15 import nose
+        return nose(d)
     p=d.part('Monocoque • nose')
     ty=d.nose
     big=d.year>=2022
@@ -226,6 +229,8 @@ def nose_shell(d):
             row.append((tip-.001*offset,width*.0005,d.floorZ+.001*lower,
                         d.floorZ+.001*upper,exponent))
     from forebody import fair, crown, angle_table, close_tip
+    if d.venturi:
+        from foreflow import close as close_tip, station, profile
     row=close_tip(d,fair(d,row,root,wb,tip))
     d.guide['nose']=row
     # Top, sides and lower surface have separate UV islands. Join them on the
@@ -236,6 +241,8 @@ def nose_shell(d):
     half_angles=top+flank[1:]+belly[1:]
     d.guide['noseAngles']=half_angles
     def vertex(st,a):
+        if d.venturi:
+            return station(d,st,a)
         y,half,b,t,exp=st
         x,_,h=crown(st,a)
         if 'thumbShoulder' in d.form:
@@ -305,7 +312,10 @@ def nose_shell(d):
     # The right-hand cross section runs clockwise in XZ. Its normal is +Y.
     full=half_angles+[-a for a in half_angles[-2:0:-1]]
     section=lambda st:[vertex(st,a) for a in full]
-    if d.feature('central-inlet-nose','nose-bleed'):
+    if d.venturi and profile(d.id)['cooler'][0]:
+        from foreflow import cooler
+        cooler(d,p,section(row[-1]),full)
+    elif d.feature('central-inlet-nose','nose-bleed'):
         faces=section(row[-1])
         axis=tz-fh*.093
         scale=.75 if d.feature('central-inlet-nose') else .249
@@ -385,7 +395,10 @@ def nose_shell(d):
             if len(slot)>1:
                 p.grid('matte',slot,flip=s<0)
                 p.hose('nose',[r[0] for r in slot],.004,6)
-    if d.lod<2:
+    if d.lod<2 and d.venturi:
+        from paint.modern.nose22 import aerials
+        aerials(d,p,row)
+    elif d.lod<2:
         for i,off in enumerate((.0,) if d.year<1994 else (.043,-.063)):
             yy=mix(root,wb,.35+.32*i)
             st=min(row,key=lambda r:abs(r[0]-yy))
@@ -398,7 +411,10 @@ def nose_shell(d):
             z=at[3]-.002
             p.rod('steel',(0,at[0],z),(0,at[0]-.008,z+.064),.0048,.0028,steps=7)
             p.rod('steel',(0,at[0]-.024,z+.064),(0,at[0]+.098,z+.064),.0027,.00155,steps=7)
-    if d.year>=2000 and d.form.get('noseCameras',True):
+    if d.venturi:
+        from foreflow import cameras
+        cameras(d,p)
+    elif d.year>=2000 and d.form.get('noseCameras',True):
         for s in SIDES:
             st=min(row,key=lambda r:abs(r[0]-(tip-.25)))
             z=mix(st[2],st[3],.55)
@@ -459,7 +475,9 @@ def tub(d):
         if d.lod<2:
             p.hose('velvet',lip,.008,steps=8)
     cushion=.122 if d.venturi else .102
-    p.box('shadow',(0,(front+rear)/2,cushion),(.42,front-rear+.012,.044))
+    # Keep the seat pan between the steps of the narrowed 2015–21 tray.
+    pan=.38 if 2015<=d.year<=2021 else .42
+    p.box('shadow',(0,(front+rear)/2,cushion),(pan,front-rear+.012,.044))
     lift=.027 if d.venturi else 0
     p.box('matte',(0,front-.019,(z+.1+lift)*.5-.011),(min(.443,w*1.65),.033,z-.102-lift),.014)
     p.box('matte',(0,rear+.006,(h+.1)*.5-.027),(.46,.058,h-.108),.014)
@@ -468,13 +486,22 @@ def tub(d):
         # suspension pickups, created after the nose loft (see rolling.py).
         if d.year<2010:
             p.box('carbon',(0,front+.021,.095),(.118,.351,.089),.021)
-        if d.year>=2010:
+        if 2010<=d.year<=2021:
             p.box('carbon',(0,d.wb-.291,.184),(.071,.496,.129),.021)
+        if d.venturi:
+            from floor22 import bib
+            bib(d,d.parts['Floor • plank and diffuser'])
     if d.lod<2 and 2000<=d.year<2022:
         for s in SIDES:
             for i in range(2 if d.year<=2016 else 3):
                 y=front+.186+i*.138
                 path=[(s*.134,y+.077,.239),(s*.14,y+.031,.173),(s*.18,y-.065,.094),(s*.205,y-.116,.076)]
+                if 2015<=d.year<=2021:
+                    # The step narrows in front of the sidepod. Seat the
+                    # rolled return within the laminate over its full radius.
+                    from flanks import tray_z
+                    path=[(x,q,max(z,.008+max(tray_z(d,x+s*dx,q+dy)
+                            for dx in (0.,.004) for dy in (-.004,.004)))) for x,q,z in path]
                 p.grid('carbon',[[pnt,(pnt[0]+s*.035,pnt[1]+.053,pnt[2]+.042)] for pnt in path],flip=s>0)
                 p.hose('carbon',path,.0034,steps=6)
 
@@ -557,6 +584,9 @@ def cowl_inlets(d,p):
 
 
 def roll_hoop(d,p):
+    if 1998<=d.year<=2009:
+        from upper98 import hoop
+        return hoop(d,p)
     y=d.backY
     z=d.backbone
     # No generic chimney on the low turbo-era engine decks.
@@ -776,6 +806,9 @@ def backbone(d):
                 for y,lo,hi,base,w,r,weight in d.form['cowlTrace']]
     # Only strictly increasing sections may enter the spline.
     rows=cowling.sections(d,sorted({round(a[0],5):a for a in points}.values()))
+    if 1998<=d.year<=2009:
+        from upper98 import form_sections
+        rows=form_sections(d,rows)
     # Rise into the tail as the underfloor ramps up. The shoulder and
     # crown are defined by the side trace and keep their original height.
     rows=[(y,max(lo,max(tray_z(d,base*f,y) for f in (0.,.48,.78,.955))+.005),
@@ -804,6 +837,9 @@ def backbone(d):
             dz=peak-d.form['hoop']
             pts=[(y,z+weight*dz) for y,z,weight in d.form['finTrace']]
         pts=cowling.fin(d,pts)
+        if 1998<=d.year<=2009:
+            from upper98 import trim_sail
+            pts=trim_sail(d,pts)
         d.guide['sail']=pts
     # Project onto the real silhouette, avoiding the extreme compression of
     # lettering across the crown and into the sidepod in the orthographic view.
@@ -846,6 +882,9 @@ def backbone(d):
                         u=z/(above if z>=0 else below)
                         return reach*max(0.,1-u*u)**1.744*smooth((.944-t)/.107)
                     profile=[(w+relief(t),t) for w,t in profile]
+            if 1998<=d.year<=2009:
+                from upper98 import transverse
+                profile=transverse(d,(y,lo,hi,base,belly,neck))
             profile=cowling.rib(d,y,lo,hi,profile)
             strip.append([(s*a,y,mix(lo,hi,t)) for a,t in profile])
         if not blister and d.feature('intake-blister'):

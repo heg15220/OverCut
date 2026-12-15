@@ -49,11 +49,6 @@ def sap(b,x,y,w,h):
     b.word('SAP',x-.172*w,y+.039*h,w*.58,h*.652,'black',PAPER,stretch=True)
 
 
-def antifreeze(b,x,y,w,h):
-    b.word('PETRONAS',x,y-.287*h,w*.875,h*.368,'bold',PAPER,stretch=True)
-    b.word('Syntium',x,y+.199*h,w,h*.526,'italic',PAPER,stretch=True)
-
-
 def stars(b,d):
     """Unroll each silver facet onto the flank at its painted size.
 
@@ -170,7 +165,8 @@ def design(b,d):
             b.path(line+low,cyan)
             pin(b,line,'#50E4D7',.0036)
             b.path([(.849,.398),(.951,.353),(1,.327),(1,.407),(.96,.436)],'#16ACAB')
-            b.word('PETRONAS',.739,.614,.326,.103,'bold',PAPER,stretch=True)
+            # Follow the outer flank, short of the deep return underneath the inlet.
+            b.word('PETRONAS',.704,.621,.321,.102,'bold',PAPER,angle=6,stretch=True)
             return
         tv(b,.593,.307,.194,.054)
         b.word('SOLERA',.58,.199,.126,.041,'bold',PAPER,stretch=True)
@@ -254,15 +250,30 @@ def silver(b,part,d,c):
     elif part in ('frontWing','frontFlap'):
         b.clear(INK)
         if part=='frontFlap':
-            b.rect(.096,.006,.144,.99,cyan)
-            antifreeze(b,.535,.389 if latest else .55,.403,.512)
-        elif not latest:
-            tv(b,.559,.643,.408,.29)
+            # The 2024 legality strip carries no lettering. Both marks move
+            # up one element on the launch specification of the W16.
+            u=.186 if latest else .169
+            b.rect(u,0,u+.043,1,cyan)
+            b.word('PETRONAS',.514 if latest else .449,.188 if latest else .486,
+                   .274 if latest else .258,.164,'bold',PAPER,stretch=True)
+            b.word('Syntium',.502 if latest else .412,.49 if latest else .784,
+                   .279 if latest else .262,.214,'italic',PAPER,stretch=True)
+        else:
+            from paint.modern.arrow_19 import ineos
+            if not latest:
+                # The W15 has a claret band on the *inside* of each fence.
+                # Its wordmark and the W16's bare carbon are both legible
+                # from the other side of the car.
+                paint=Spray(b,INK)
+                edge=paint.transition(.115,.118,paint.y)*paint.transition(.243,.236,paint.y)
+                paint.airbrush(CLARET,edge*paint.transition(.047,.557,paint.x))
+                paint.finish()
+                tv(b,.558,.798,.514,.155)
+            ineos(b,.365,.171,.633,.081,fence=True)
     elif part=='frontEnd':
         b.clear(INK)
-        b.word('IWC',.294,.381,.467,.268,'serif',PAPER,stretch=True)
-        b.word('SCHAFFHAUSEN',.292,.561,.402,.056,'regular',PAPER,stretch=True)
-        pin(b,arc((0,.702),(.457,.724),(.554,.884),(.985,.84)),'#404650',.008)
+        b.word('IWC',.294 if latest else .341,.224 if latest else .241,
+               .462,.211 if latest else .227,'serif',PAPER,stretch=True)
     elif part=='rearEnd':
         b.clear(INK)
         s=-1 if b.left else 1

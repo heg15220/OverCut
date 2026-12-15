@@ -1,0 +1,45 @@
+{
+  "2025-haas-vf-25": {
+    "sources": ["3f2ac89525e6f8e4", "1d1bd9ab4b45b863", "c25ea9a378604bfe", "bce6c9e8b06aa12f", "431b1bf2b3b6ecec", "5a67dfc75823f732"],
+    "reading": "VF-25 de presentación. Dos mitades de MoneyGram sobre las hojas superiores rojas. Ribete rojo y cuña blanca alrededor del carbono visible en las esquinas del plano delantero. El rojo de las placas recorre desde arriba el borde delantero, dejando las letras de Haas Tooling sobre blanco.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["@frontWing", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 1], [0, 0.423], [0.423, 0.74], [0.74, 1]],
+    "@frontWing": [99, 956],
+    "@frontFlap": [88, 953],
+    "skew": [0, 0, 0, -5],
+    "rim": "accent"
+  },
+  "2025-kick-sauber-c45": {
+    "sources": ["feb579eaa19c4d32", "503a79fb6dd90fd8", "904e35376418ce86", "1815e66cea42308e", "b52220777a03c6f1"],
+    "reading": "C45 de presentación. WORKWEAR en el plano delantero de carbono y MASCOT, más alto, en el segundo. La tercera y cuarta hoja se pintan de verde en degradado hacia el morro y rematan en carbono junto al lateral. Placa negra, Stake blanco, sin el ribete verde del C44.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["@frontWing", "@frontWing", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 0.46], [0.46, 1], [0, 0.53], [0.53, 1]],
+    "@frontWing": [86, 944],
+    "@frontFlap": [99, 944],
+    "skew": [-11, -9, 4, 0]
+  },
+  "2025-mercedes-f1-w16": {
+    "sources": ["14a8576a2f47eac7", "385f5fd3f2e7ab62", "ac1abbe287e79183", "dfec9bc4acb3924c", "f2a1e36a60ddb893"],
+    "reading": "W16 de presentación. La toma frontal deja la hoja inferior sin el rótulo TeamViewer visible en otra vista cenital de temporada. PETRONAS y Syntium suben a las dos últimas hojas. Franja turquesa más alejada del borde que en el W15 e IWC en el extremo. La cara interior de la placa lleva INEOS sin fondo burdeos.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["@frontWing", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 0.62], [0, 0.31], [0.31, 0.65], [0.65, 1]],
+    "@frontWing": [88, 953],
+    "@frontFlap": [96, 953],
+    "lip": ["white", 0.309, 0.691],
+    "inboard": ["@frontWing", 0.645, 1]
+  },
+  "2025-racing-bulls-vcarb-02": {
+    "sources": ["5849abb6a9beb43e", "45c345b0b2ca4b89", "0ced99f7148c33c4", "f207e943f5fc910a", "e4d33eb5b9ee7576"],
+    "reading": "VCARB 02 de lanzamiento. Cash App blanco y cuadrado verde hacia ambas ruedas, segunda hoja de carbono y HUGO rojo cruzando las dos últimas hojas blancas. En la placa se ven Cash App y el borde azul violáceo hacia fuera, Dynatrace hacia dentro.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["@frontWing", "carbon", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 0.61], [0, 1], [0, 0.518], [0.518, 1]],
+    "@frontWing": [85, 953],
+    "@frontFlap": [83, 951],
+    "inboard": ["@frontWing", 0.655, 1],
+    "rim": "second"
+  }
+}

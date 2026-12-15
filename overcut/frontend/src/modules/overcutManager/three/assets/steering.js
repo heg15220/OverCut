@@ -76,6 +76,10 @@ export const wheelScreenPose = (steering, wheelbaseM, layoutSize, onRim = ON_RIM
  */
 export const driverEyeOf = (steering, wheelbaseM, fromWheel = EYE_FROM_WHEEL) => {
   if (!steering || !Array.isArray(steering.centre) || !Array.isArray(steering.rimM)) return null;
+  // RF-3D-04/05. A fitted halo cockpit supplies the actual visor in the GLB
+  // frame. Raising the wheel must never drag this camera through the bow.
+  const eye = steering.eyeM;
+  if (Array.isArray(eye) && eye.length === 3 && eye.every(Number.isFinite)) return glbPointToCar(eye, wheelbaseM);
   const [x, y, z] = steering.centre;
   const behind = typeof steering.eyeBehindM === "number" ? steering.eyeBehindM : fromWheel.behindM;
   const at = glbPointToCar([x, y + fromWheel.aboveM, z + behind], wheelbaseM);

@@ -157,16 +157,14 @@ def turbo(b, part, d, c):
             pin(b,[(.5+s*.444,0),(.5+s*.469,.305)],'#7CD5D4',.0036)
         petronas(b,.5,.097,.309,.081,cyan)
         b.word('PETRONAS',.5,.161,.558,.029,'black',dark,stretch=True)
-        if w07:
-            b.rect(.257,.266,.743,.272,grey)
-        else:
+        if not w07:
             blackberry(b,.5,.235,.631,.026,dark)
         panel_seams(b,(.331,.513))
         b.word(d.number,.5,.405,.451,.122,'bold','#CD1828','#761522',outline=2,stretch=True)
         b.word('QUALCOMM',.5,.601 if w07 else .685,.675,.021,'regular',dark,stretch=True)
         supplier(b,.5,.665 if w07 else .605,.682,.021,dark)
         primax(b,.5,.757,.65,.061,dark,True)
-        star(b,.5,.896,.513,.097,CARBON,'#747980')
+        star(b,.5,.906,.653,.071,CARBON,'#747980')
     elif part=='sill':
         b.clear(dark if w07 else silver)
         petronas(b,.51,.466,.281,.393,cyan,PAPER)
@@ -356,7 +354,7 @@ def long_car(b, part, d, c):
             primax(b,.5,.757,.663,.059,dark,True)
         panel_seams(b,(.212,.401))
         b.word(d.number,.5,.305,.719,.118,'bold',colour,grey,outline=3,stretch=True)
-        star(b,.5,.906,.579,.108,grey,'#697685')
+        star(b,.5,.918,.697,.069,grey,'#697685')
     else:
         return merc_wing(b,part,silver,grey,cyan,dark,w09,d)
     return True

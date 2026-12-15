@@ -265,7 +265,9 @@ def wings(b,p,d,c):
             elif year==2007:
                 letter(b,'EBBON-DACS',.461,.57,.72,.193,'bold',white)
             else:
-                letter(b,'TOYOTA',.542,.614,.674,.248,'bold',white)
+                # TF106B. The central red keel is continuous under the
+                # pair of white TF logos on the upper surface.
+                pin(b,[(.012,.887),(.981,.879)],'#A41223',.043)
         else:
             b.clear(white)
             b.rect(0,.944,1,1,ink)
@@ -282,8 +284,13 @@ def wings(b,p,d,c):
         if year==2007:
             panasonic(b,.524,.325,.746,.255,blue)
             letter(b,'TOYOTA',.527,.721,.662,.201,'bold',red)
+        elif year==2006:
+            letter(b,'TOYOTA',.425,.773,.575,.236,'bold',red)
         elif year<2008:
-            kddi(b,.495,.293,.483,.394,ink)
+            if year==2004:
+                kddi(b,.384,.295,.468,.378,ink)
+            else:
+                kddi(b,.495,.293,.483,.394,ink)
             letter(b,'TOYOTA',.499,.78,.653,.306,'bold',red)
         elif year==2008:
             panasonic(b,.492,.293,.719,.268,blue)
@@ -294,17 +301,16 @@ def wings(b,p,d,c):
         return True
     elif p=='frontEnd':
         if year==2004:
-            b.clear(red)
-            if d.id.endswith('tf104b'):
-                letter(b,'Travelex',.449,.691,.628,.219,'bold',white)
-                letter(b,'TOYOTA',.437,.371,.577,.144,'bold',white)
-            else:
-                letter(b,'Time Inc.',.449,.69,.653,.238,'serif',white)
-        elif year in (2005,2006):
-            coat,font=(red,white) if year==2005 else (white,ink)
+            coat,font=(white,ink) if b.left else (red,white)
             b.clear(coat)
-            bmc(b,.441,.392,.571,.146,font)
-            letter(b,'Time Inc.',.596,.747,.549,.222,'serif',font)
+            if d.id.endswith('tf104b'):
+                bmc(b,.446,.605,.535,.108,font)
+            letter(b,'Time Inc.',.476,.787,.543,.18,'serif',font)
+        elif year in (2005,2006):
+            coat,font=(white,ink) if b.left else (red,white)
+            b.clear(coat)
+            bmc(b,.435,.521,.593,.135,font)
+            letter(b,'Time Inc.',.452,.768,.584,.193,'serif',font)
         else:
             b.clear(white)
             panasonic(b,.423,.712,.684,.242,blue)

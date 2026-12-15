@@ -1,0 +1,92 @@
+{
+  "2001-arrows-a22": {
+    "mouth": [148,181,5,10],
+    "span": [64,86,94,98,100,86],
+    "waist": [105,121,132,144],
+    "crest": [26,40,57],
+    "camera": [68,17],
+    "detail": "trapecio estrecho con radio superior ancho"
+  },
+  "2001-bar-003": {
+    "mouth": [155,177,10,12],
+    "span": [51,73,87,98,100,76],
+    "waist": [109,123,135,146],
+    "crest": [30,37,52],
+    "camera": [64,11],
+    "foot": "red",
+    "detail": "laterales de labio blanco en curva continua"
+  },
+  "2001-benetton-b201": {
+    "mouth": [144,155,8,11],
+    "span": [49,73,87,96,100,83],
+    "waist": [111,126,141,153],
+    "crest": [34,41,60],
+    "camera": [68,9],
+    "detail": "pórtico azul compacto de base recta"
+  },
+  "2001-jaguar-r2": {
+    "mouth": [156,185,12,9],
+    "span": [46,69,82,96,100,81],
+    "waist": [100,111,127,143],
+    "crest": [26,36,51],
+    "camera": [58,13],
+    "detail": "arco estrecho de hombros bajos"
+  },
+  "2001-jordan-ej11": {
+    "mouth": [152,181,10,11],
+    "span": [45,68,81,94,100,72],
+    "waist": [102,119,134,149],
+    "crest": [28,37,58],
+    "camera": [64,12],
+    "rim": "base",
+    "detail": "triángulo amarillo de base curva"
+  },
+  "2001-mclaren-mp4-16": {
+    "mouth": [156,193,16,11],
+    "span": [42,63,77,91,100,88],
+    "waist": [99,110,126,141],
+    "crest": [24,31,49],
+    "camera": [67,16],
+    "detail": "arco alto con flancos abiertos y talón recto"
+  },
+  "2001-minardi-ps01": {
+    "mouth": [172,166,4,9],
+    "span": [31,56,80,98,100,65],
+    "waist": [116,127,135,149],
+    "crest": [30,39,62],
+    "camera": [57,11],
+    "detail": "punta fina en triángulo bajo y redondeado"
+  },
+  "2001-minardi-ps01b": {
+    "mouth": [174,163,5,9],
+    "span": [34,59,81,99,100,62],
+    "waist": [114,124,133,146],
+    "crest": [31,37,60],
+    "camera": [60,10],
+    "detail": "bóveda corta abombada bajo el mástil"
+  },
+  "2001-prost-ap04": {
+    "mouth": [155,188,15,9],
+    "span": [36,61,79,94,100,84],
+    "waist": [104,117,130,145],
+    "crest": [25,37,53],
+    "camera": [73,13],
+    "detail": "arco estrecho de base plana y borde fino"
+  },
+  "2001-sauber-c20": {
+    "mouth": [153,153,0,12],
+    "span": [55,87,100,86,56,29],
+    "waist": [106,124,138,155],
+    "crest": [34,44,66],
+    "camera": [71,10],
+    "detail": "óvalo redondo centrado en el eje del capó"
+  },
+  "2001-williams-fw23": {
+    "mouth": [155,173,9,12],
+    "span": [45,69,83,94,100,86],
+    "waist": [105,116,130,144],
+    "crest": [27,35,58],
+    "camera": [63,12],
+    "detail": "pórtico alto blanco con pared inferior recta"
+  }
+}

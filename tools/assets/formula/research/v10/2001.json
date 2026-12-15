@@ -36,7 +36,7 @@
       "intake": "square",
       "pod": "rounded",
       "fin": "none",
-      "exhaust": "low"
+      "exhaust": "periscope"
     },
     "special": [
       "pod-winglets"
@@ -160,7 +160,7 @@
       "intake": "oval",
       "pod": "square",
       "fin": "none",
-      "exhaust": "low"
+      "exhaust": "periscope"
     },
     "special": [
       "pod-winglets"
@@ -273,7 +273,7 @@
       "intake": "oval",
       "pod": "rounded",
       "fin": "none",
-      "exhaust": "low"
+      "exhaust": "periscope"
     },
     "special": [
       "pod-winglets"
@@ -659,7 +659,7 @@
       "intake": "triangle",
       "pod": "rounded",
       "fin": "none",
-      "exhaust": "periscope"
+      "exhaust": "low"
     },
     "special": [
       "pod-winglets"

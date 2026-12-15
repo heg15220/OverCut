@@ -328,40 +328,12 @@ def mirrors(d):
                       .012,hint=(1,0,0),oval=.22)
 
 
-def guard(d):
-    p=d.part('Halo')
-    Y,Z=d.headY,d.headZ
-    shift=d.form.get('haloHeight',.137)-.15
-    for s in SIDES:
-        arc_guide=[(-.182,.215,-.029),(-.148,.225,.042),(-.086,.242,.112),
-            (.025,.25,.155),(.17,.234,.177),(.321,.212,.176),
-            (.441,.177,.165),(.535,.097,.154),(.555,.052,.150),(.56,0,.15)]
-        pts=spline(arc_guide,d.level(4,2,1))
-        path=[(s*x,Y+y,Z+z+shift*min(1,(y+.182)/.222)) for y,x,z in pts]
-        coat=d.finish.side('halo',s)
-        radii=[.023+.015*(1-min(1,(y+.182)/.24)) for y,x,z in pts]
-        p.hose(coat,path,radii,steps=d.level(20,12,7),oval=.93)
-        if d.feature('rainbow-halo'):
-            # Six coloured wraps straddling the crest of each side arm.
-            for i,colour in enumerate(('red','orange','amber','green','blue','violet')):
-                band=[]
-                for v in (0.,.5,1.):
-                    f=(len(path)-1)*(.463+.0219*(i+v))
-                    a=int(f)
-                    band.append(tuple(mix(x,y,f-a) for x,y in zip(path[a],path[a+1])))
-                p.hose(colour,band,.0247,steps=d.level(20,12,7),oval=.93)
-        p.bulb('weave',(s*.222,Y-.159,Z-.014),(.055,.078,.042),steps=d.level(20,12,6),shape=.66)
-        if d.lod<2:
-            points=[(x+s*.014,y,z+.024) for x,y,z in path[4:-2]]
-            p.hose('carbon',points,.008,steps=8,oval=.49)
-            p.rod('brushed',(s*.226,Y-.171,Z+.012),(s*.232,Y-.172,Z+.029),.011,.009,8)
-    path=[(0,Y+.63,d.coaming-.021),(0,Y+.611,d.coaming+.011),(0,Y+.592,Z+.035),
-          (0,Y+.572,Z+.122+shift),(0,Y+.561,Z+.148+shift)]
-    p.hose('halo',path,[.054,.039,.032,.034,.048],steps=d.level(20,10,6),oval=.41,hint=(1,0,0))
-    p.bulb('halo',(0,Y+.561,Z+.145+shift),(.036,.039,.028),shape=.82)
 
 
 def cockpit(d):
+    if d.halo:
+        from halo import fit, guard
+        fit(d)
     bucket(d)
     wheel(d)
     mirrors(d)

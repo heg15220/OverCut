@@ -179,6 +179,11 @@ def vf26(b, part, d, c):
     darkred = '#AC141D'
     if part in ('pod','deck','cover','fin'):
         flank(b,part,d,banbury,split=True)
+        if part == 'deck':
+            # Run the red keyline through the channel inside the slots.
+            # The VF-26's downwash would split a side projection in three.
+            b.path([(.222,0),(.415,.763),(.603,.811),(.941,.83),(1,.21),(1,0)],white)
+            pin(b,arc((.235,.008),(.422,.177),(.704,.246),(.843,.068)),red,.044)
     elif part == 'tub':
         b.clear(black)
         b.path([(0,0),(1,0),(1,.087),(.351,.074),(.228,.208),(.169,.602),(0,.58)],white)
@@ -604,9 +609,9 @@ def silverstone(b,d):
         b.word('ASTON MARTIN',.317,.205,.139,.022,'regular',PAPER,angle=8)
         b.word('POWERED BY',.248,.367,.092,.019,'regular',PAPER,stretch=True)
         b.word('Honda',.248,.403,.133,.037,'bold',PAPER,stretch=True)
-        valvoline(b,.426,.329,.154,.037)
-        b.oval(.634,.319,.014,.032,PAPER)
-        b.word('E',.634,.319,.015,.034,'bold','#DA252C')
+        valvoline(b,.278,.457,.138,.035)
+        b.oval(.630,.289,.014,.032,PAPER)
+        b.word('E',.630,.289,.015,.034,'bold','#DA252C')
 
 
 def banbury(b,d):
@@ -616,11 +621,9 @@ def banbury(b,d):
         lower=arc((.285,.813),(.446,.837),(.71,.767),(.943,.534))
         b.path([(0,.711)]+lower+[(1,.483),(1,1),(0,1)],charcoal)
         b.path([(0,0),(.262,0),(.37,.431),(.305,.797),(.197,1),(0,1)],black)
-        b.path([(.202,.25),(.451,.387),(.841,.311),(.51,.443),(.261,.453)],red)
-        pin(b,arc((.194,.263),(.434,.321),(.651,.363),(.857,.293)),black,.014)
-        haas(b,.633,.617,.469,.358,black,slope=.322)
-        b.word('FIX',.892,.45,.052,.078,'narrow',black,stretch=True)
-        b.word('NETWORK',.892,.502,.065,.016,'regular',black,stretch=True)
+        haas(b,.618,.625,.436,.347,black,slope=.305)
+        b.word('FIX',.864,.501,.042,.071,'narrow',black,stretch=True)
+        b.word('NETWORK',.864,.548,.046,.017,'regular',black,stretch=True)
         b.word('COMMSCOPE',.916,.282,.088,.046,'regular',charcoal)
         b.word('ORION180',.896,.225,.083,.039,'fast',black)
         pin(b,arc((.108,.194),(.244,.246),(.522,.178),(.842,.109)),red,.008)

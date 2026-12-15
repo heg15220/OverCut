@@ -1,0 +1,30 @@
+{
+  "2025-haas-vf-25": {
+    "note": "Broad black side face with the white Zoomex stripe.",
+    "refs": [0,1,5],
+    "vanes": [[193,629,355,1420],[387,704,572,1550],[552,673,713,1601]],
+    "outer": [612,23,303,272,216,135,94,1636,6],
+    "edge": [746,1708,18,84,30,6,4]
+  },
+  "2025-kick-sauber-c45": {
+    "note": "Unbranded side, exposed carbon edge and small brushed mounting tabs.",
+    "refs": [0,1,5],
+    "vanes": [[209,634,387,1456],[376,690,551,1512],[552,694,704,1579]],
+    "outer": [633,23,278,275,229,141,89,1667,-3],
+    "edge": [709,1714,27,79,26,6,3]
+  },
+  "2025-mercedes-f1-w16": {
+    "note": "Wide front shoulder, diagonal comb and white Signify roundel.",
+    "refs": [0,1,5],
+    "vanes": [[212,652,376,1446],[409,710,594,1577],[560,611,713,1640]],
+    "outer": [590,18,311,281,239,149,92,1682,-5],
+    "edge": [712,1706,21,85,32,6,5]
+  },
+  "2025-racing-bulls-vcarb-02": {
+    "note": "Outboard group and steep leading edge, HFD and Student.com on the side.",
+    "refs": [0,1,5],
+    "vanes": [[241,651,390,1452],[456,730,602,1562],[571,651,729,1622]],
+    "outer": [591,27,310,285,239,170,102,1681,-9],
+    "edge": [714,1714,26,91,29,6,4]
+  }
+}

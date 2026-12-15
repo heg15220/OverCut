@@ -1,0 +1,44 @@
+{
+  "2026-alpine-a526": {
+    "note": "Short leading blade and a strong step before the long flat tail.",
+    "refs": [0,1,5],
+    "board": [657,1319,383,374,343,186,19],
+    "channels": [1090,1210,3,118,26,28],
+    "brace": [882,356,14]
+  },
+  "2026-aston-martin-amr26": {
+    "note": "Extended black floor foot, green sweep and broad Cognizant panel.",
+    "refs": [0,1,5],
+    "board": [660,1324,397,392,354,201,23],
+    "channels": [1083,1218,2,127,32,31],
+    "brace": [918,348,18]
+  },
+  "2026-haas-vf-26": {
+    "note": "Twin front slots ahead of the white Zoomex wordmark.",
+    "refs": [0,1,5],
+    "board": [656,1335,415,423,376,212,16],
+    "channels": [1082,1219,3,124,39,29],
+    "brace": [914,377,17]
+  },
+  "2026-mclaren-mcl40": {
+    "note": "Tall carbon scroll with papaya mark and rearward roll.",
+    "refs": [0,1,5],
+    "board": [657,1320,434,417,346,180,22],
+    "channels": [1081,1217,3,129,28,35],
+    "brace": [902,371,22]
+  },
+  "2026-racing-bulls-vcarb-03": {
+    "note": "Pierced leading region with several uprights and a long raised heel.",
+    "refs": [0,1,5],
+    "board": [654,1330,409,394,371,205,18],
+    "channels": [1082,1218,2,116,24,32],
+    "brace": [896,364,19]
+  },
+  "2026-williams-fw48": {
+    "note": "Rounded outer top on a straight Keeper panel over a narrow shoe.",
+    "refs": [0,1,5],
+    "board": [655,1311,381,383,351,173,21],
+    "channels": [1083,1213,3,120,27,26],
+    "brace": [892,337,17]
+  }
+}

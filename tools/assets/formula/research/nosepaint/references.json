@@ -1,0 +1,904 @@
+{
+  "chassis": {
+    "2022-alfa-romeo-c42": {
+      "variant": "Zhou 24. Se mantiene la firma diagonal sobre blanco del 24 de carrera. En el coche de presentación aparecía el sello circular. El 77 sólo se usa para contrastar la distribución general.",
+      "sources": [
+        {
+          "view": "plan",
+          "page": "https://www.formula1.com/en/latest/article/tech-tuesday-has-a-philosophy-change-at-alfa-romeo-launched-them-to-the-head.5SaRfHp41soLMyBCF9OiiG",
+          "sha256": "c2ab4410723e12edd39b0d6889ef4410e2cb2844a394130e4366870f035aac9c"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.autosport.com/f1/news/bottas-work-to-do-for-alfa-romeo-after-limited-f1-test-running/8545526/",
+          "sha256": "699f21eb3b7cb944d134d1edfc2160a3a807f036eb5c42774b4a11863aa0909c"
+        },
+        {
+          "view": "front",
+          "page": "https://www.formula1.com/en/latest/article/analysis-why-alfa-romeo-have-gone-bold-with-innovative-c42-design.46SaG3FccMCoEe3vQyJoOg",
+          "sha256": "acf2e9476aa07caf87172f100afe83a1dee0db6499fdf7a7eb1aad5974addc50"
+        },
+        {
+          "view": "front3q",
+          "page": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_070",
+          "sha256": "9a689d2e369f56c136f28b7e39841e359e75c1e4b09d3196b7d00df22bf3b5cd"
+        },
+        {
+          "view": "side",
+          "page": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_067",
+          "sha256": "b9f583f5f9f26734f282c741e7cfd8786d464af1049b9aa5d66738f769aafb52"
+        }
+      ]
+    },
+    "2022-alphatauri-at03": {
+      "variant": "Gasly 10. Doble ribete de la especificación de carrera y patrocinadores del coche blanco y azul de competición. El cenital de Honda aclara la parte baja.",
+      "sources": [
+        {
+          "view": "front",
+          "page": "https://nl.motorsport.com/f1/news/pierre-gasly-punten-mexico-prestaties-vorig-jaar-herhalen/10390945/",
+          "sha256": "5fb58927b8adb29260ca448f17ed1c8442b0becd95df1f509b6123eaf8082411"
+        },
+        {
+          "view": "plan",
+          "page": "https://global.honda/en/F1/machine/2022_AlphaTauriAT03/",
+          "sha256": "83179829d3185489408cf4bd1dd06c34b39a3860623e9344c4de91ddf96ecd92"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.formula1.com/en/latest/article/alphatauri-reveal-their-2022-f1-car-the-at03.4GpOH3Dkx0KqfrzpWobyWk",
+          "sha256": "b1818142758b505db2974f3d1a8817ea134b68a6d922e434edac7b12fd20f7b2"
+        },
+        {
+          "view": "side",
+          "page": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_025",
+          "sha256": "8ea24d2b9b3f6ca77b4879d8a85a3ebdefd7d019716bde488f0dd9cd73de4d0b"
+        },
+        {
+          "view": "side",
+          "page": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_028",
+          "sha256": "a2c68429f127f7ea42abf9537481ad5f788e832d3673dd0fc67a2125a96bc1d7"
+        }
+      ]
+    },
+    "2022-alpine-a522": {
+      "variant": "Alonso 14. Esquema azul, dos tricolores y patrocinadores del coche de presentación. La vista del 31 confirma el material y la ubicación del instrumental. Se descarta el 10 de Gasly que aparecía entre las referencias de 2022.",
+      "sources": [
+        {
+          "view": "plan",
+          "page": "https://www.moniteurautomobile.be/actu-auto/sport-auto/photos--alpine-a522-la-vie-en-rose.html",
+          "sha256": "c8260358836987b96c02a42ec38bd3d08e3d6108e5dbe7f37b0e6666bca594ff"
+        },
+        {
+          "view": "front",
+          "page": "https://www.motorsport.com/f1/news/f1-launch-dates-2022-all/7867639/",
+          "sha256": "8b515994e5752079db2b6dcb410a6704a44e04dd8bea533e158aca2857a9b86f"
+        },
+        {
+          "view": "front",
+          "page": "https://www.the-race.com/formula-1/beyond-alonsos-fire-how-bad-was-alpines-f1-test/",
+          "sha256": "c352e6eac36edeaaf40f9070268a9e720c8fff08a32d5d8a691b1e8d4a2cece0"
+        },
+        {
+          "view": "side",
+          "page": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_038",
+          "sha256": "d0c51886c8d430d096d76b6b8a9f543fa5e045e3c54acdd27e948cfa26bad53a"
+        },
+        {
+          "view": "front3q",
+          "page": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_042",
+          "sha256": "8904d86c96c90aa5b15ba060b3eca39b2c56ff5e2b7a04e75731da5feb5eebdd"
+        }
+      ]
+    },
+    "2022-aston-martin-amr22": {
+      "variant": "Vettel 5 en Barcelona y Bélgica. El mástil metálico con dos tomas queda detrás del 5. Se usan las fotos del 18 para completar la distribución de Peroni y Aramco. El homenaje final de Abu Dabi se excluye.",
+      "sources": [
+        {
+          "view": "front3q",
+          "page": "https://www.planetf1.com/features/explained-aston-martin-red-bull-copy",
+          "sha256": "9a8f7cf5d40bfd0877d161b0b1663c09eca52792880f82fd4a6e30b52087c50f"
+        },
+        {
+          "view": "front3q",
+          "page": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_018",
+          "sha256": "ca6860e59b2fa1e186a05f560f4d8a8fe8f7c36a3c472da77d8370402ee3617c"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.autobild.de/artikel/formel-1-aston-martin-amr22-21213299.html",
+          "sha256": "6b3f8eb22d97f4ded451f0dc64e3bafb8c74c196330c58fd372dcdb59388a7df"
+        },
+        {
+          "view": "front",
+          "page": "https://www.astonmartinf1.com/en-GB/news/Gallery/the-best-snaps-from-super-suzuka",
+          "sha256": "3e42dd132914828dab98be8aa9028c890b9131833498a8ec07fe412ac6989561"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.autosport.com/f1/news/aston-martin-2023-f1-car-will-have-significant-differences/10409331/",
+          "sha256": "537f810568281c7203f8d187b598d2011b61616c59ee3e278b2b43a9fa67b9eb"
+        }
+      ]
+    },
+    "2022-haas-vf-22": {
+      "variant": "Magnussen 20. Configuración anterior a la colocación de MoneyGram en el morro, dorsal rojo perfilado y emblema blanco en carbono. La imagen posterior del 20 sólo se usa para la forma de sus cifras.",
+      "sources": [
+        {
+          "view": "front",
+          "page": "https://www.haasf1team.com/news/mexico-city-grand-prix-qualifying-recap-0",
+          "sha256": "cda5cbb926582401d32af02426c8635a4c68b3c59701108ea412a7b1e0790ddb"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.haasf1team.com/news/spanish-grand-prix-friday-practice-recap-5",
+          "sha256": "6e9b28ab1171fba077f64eb550dad4abd08a382cd0f8004233c4f229abe31e48"
+        },
+        {
+          "view": "front",
+          "page": "https://www.planetf1.com/news/haas-upgrade-both-cars-spa",
+          "sha256": "0e4c62b4dd6895825fb882415746ae9a968819c5a3b5a9e60269fe9aeb9b592f"
+        },
+        {
+          "view": "side",
+          "page": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_052",
+          "sha256": "a7d378b331efc4222dc527afb1d62274a4782d66218b91fb4c87fc2abef6ffa5"
+        },
+        {
+          "view": "front3q",
+          "page": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_055",
+          "sha256": "e904f11b8938791bc683f4c27175a686b17e67fcdaeba4255bbd3c5d2e5e7159"
+        }
+      ]
+    },
+    "2022-mclaren-mcl36": {
+      "variant": "Ricciardo 3 en Imola. Punta celeste, capuchón de carbono y primeros patrocinios. La planta del 4 permite situar el resto de marcas.",
+      "sources": [
+        {
+          "view": "plan",
+          "page": "https://www.formula1.com/en/latest/article/analysis-the-key-feature-on-the-mcl36-that-mclaren-are-hoping-will-give-them.6IaZdMm4KfhJmt9toSxVTO",
+          "sha256": "e34547d97a2076b5a30ed94b5e6e9377cd6d8e7de3318dc1925494f994f4353a"
+        },
+        {
+          "view": "front",
+          "page": "https://www.planetf1.com/news/mclaren-porpoising-fix-easy-copy",
+          "sha256": "b0c1530a2ac5c491430a790390115ebefe4577feb14ea77516974269b2c5ec95"
+        },
+        {
+          "view": "side",
+          "page": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_006",
+          "sha256": "c1363975fe608aeb179dccc62cc571a21c242080cb2300150311043acdebf650"
+        },
+        {
+          "view": "side",
+          "page": "https://www.motorauthority.com/news/1135059_2022-mclaren-mcl36-f1-race-car-revealed",
+          "sha256": "df2b9e89dd75ec973160bffaf065fb50ca42dc68b8e3b7a9e16cf6285f5284b1"
+        },
+        {
+          "view": "front",
+          "page": "https://www.alvolante.it/formula1/news/formula-1-mclaren-presenta-monoposto-2022-376984/foto",
+          "sha256": "e0d6edebe3a08dfb2d6320468ec710ddf2555b8c1c0a4f4c2ff4f6968928755a"
+        },
+        {
+          "view": "front3q",
+          "page": "https://en.wikipedia.org/wiki/McLaren",
+          "sha256": "3fbd9c55c95e42e0f53d383c389cbc10217b7ea3eadf401034f7c76bbc3dce29"
+        }
+      ]
+    },
+    "2022-mercedes-f1-w13": {
+      "variant": "Hamilton 44. En carrera el amarillo ácido reemplaza al negro del 44 de presentación. Emblema centrado en el panel inferior. Se omite la insignia especial de AMG.",
+      "sources": [
+        {
+          "view": "plan",
+          "page": "https://www.formula1.com/en/latest/article/theres-nothing-i-can-do-hamilton-despondent-after-losing-position-in-imola.3wTT5bgetO3fS6I4D3ewwz",
+          "sha256": "0f8b6be084f3842b738ebfafcbb9c7163f33d55eacfddf946e9887eab25c8950"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.planetf1.com/news/damon-hill-mercedes-massive-carrot",
+          "sha256": "7464539b60f868ff65a98a1b842623d6e37e3c6d9a43eca7f8feb00bd3ff7d60"
+        },
+        {
+          "view": "front",
+          "page": "https://fr.motorsport.com/f1/news/hamilton-piloter-mercedes-w13-corvee/10361777/",
+          "sha256": "97446c3eefbe17017f9bb5138088b8714cd37fa2466842204695dcd70aa6c1e8"
+        },
+        {
+          "view": "side",
+          "page": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_077",
+          "sha256": "83957ac5d58701cca8b08c983863befdf73c7402fc655fc0dae5411b3e5429ef"
+        },
+        {
+          "view": "plan",
+          "page": "https://fr.motorsport.com/f1/news/pourquoi-fleches-argent-retour-mercedes/8280707/",
+          "sha256": "4166412a55be6cf72dad1ef0214ad41ca1f4d37c97a5805b535442a9fb407e1d"
+        }
+      ]
+    },
+    "2022-red-bull-rb18": {
+      "variant": "Verstappen 1. Los cenitales del 11 aportan el reparto de patrocinadores y la unión de los toros laterales con el sol amarillo. Se conserva HRC del 1 de carrera. El óvalo inferior es aproximado por falta de detalle.",
+      "sources": [
+        {
+          "view": "front",
+          "page": "https://www.redbull.com/int-en/mexico-f1-grand-prix-2022-race-report",
+          "sha256": "421be31fc250ddf705ae662ea0a3dde6b178a1cb431b723dff02b20ba21404ab"
+        },
+        {
+          "view": "front3q",
+          "page": "https://bleacherreport.com/articles/10036549-max-verstappen-cruises-to-victory-in-2022-spanish-f1-grand-prix",
+          "sha256": "f98633619648e8cee8bb113fa81aace0d1438160460694460a0c061b3f74a154"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.planetf1.com/news/sergio-perez-red-bull-on-top-of-reliability",
+          "sha256": "a3b92556ac8830d1d7895c1ccce736f3ace0972575c06e4c7e352aa98efe5dec"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.autosport.com/f1/news/alfa-romeo-rival-teams-played-games-with-fia-to-raise-f1-weight-limit/10246856/",
+          "sha256": "2f8f2d4ecc0e658128293684dbb23eb53801a08cf326e0eff14bf9130e2443f0"
+        },
+        {
+          "view": "side",
+          "page": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_001",
+          "sha256": "39a892ed818e78638e71b787f0ee9781005d6fe5f4e09fa0fd74b81aee3a8f79"
+        },
+        {
+          "view": "front3q",
+          "page": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_004",
+          "sha256": "cf1d0835282e8018ca65c4e0f670f39a7bab0cef53a488e560fe1640f710bcd1"
+        }
+      ]
+    },
+    "2022-williams-fw44": {
+      "variant": "Latifi 6. El cenital del coche aligerado muestra el corte del carbono y los dos filetes. El 23 ayuda a confirmar proporciones. Se excluye su homenaje.",
+      "sources": [
+        {
+          "view": "plan",
+          "page": "https://www.the-race.com/formula-1/williams-gaining-quite-a-lot-from-reduced-f1-livery/",
+          "sha256": "b7b33be0e609414bdbb231d3be9c120308e0c6367834d8bb07f40505b3a7e9b3"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.autosport.com/f1/news/williams-announces-date-for-f1-2023-livery-unveil-and-season-launch/10419514/",
+          "sha256": "0b7c1391807231012b050bda2008b2a0c4999ef082d6b5429ff4c7a4c451b629"
+        },
+        {
+          "view": "side",
+          "page": "https://www.williamsf1.com/articles/19f72c78-b718-4b1b-a277-156ae5a61968/the-inspiration-behind-the-fw44-livery",
+          "sha256": "09ca868ba4d634cd5608c8ec9f4fc69d2b255a819ca1e4735374ed91029e550a"
+        },
+        {
+          "view": "front",
+          "page": "https://www.f1network.net/main/s107/st203774.htm",
+          "sha256": "121c85f9d10fd351572e1e2194f52237a83c75c69201ec0625ff35e5d5e1e374"
+        },
+        {
+          "view": "side",
+          "page": "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_020",
+          "sha256": "fd2be13f14d5e4824a7fe3eaa494b344018bf00ab404d623332426ad34f9ef62"
+        }
+      ]
+    },
+    "2023-alfa-romeo-c43": {
+      "variant": "Bottas 77. Se toman los detalles de Baréin y la caligrafía de la marca china de los planos de carrera, la cruz y la serpiente de la vista frontal.",
+      "sources": [
+        {
+          "view": "front3q",
+          "page": "https://www.media.stellantis.com/em-en/alfa-romeo/press/2023-bahrain-grand-prix-saturday",
+          "sha256": "86f7b41518a5c8804c501b211013b370a030233407c3c9557c31dcf19a6405d9"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.motorsport.com/f1/news/bottas-alfa-romeo-f1-lack-of-grip-worse-than-fixing-balance/10465400/",
+          "sha256": "648d7ac1d5682ea51494447366e382f165dc2f78c40a75f3c979d4f4f59a1951"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.formula1.com/en/latest/article/first-look-alfa-romeo-show-off-2023-c43-f1-car-with-striking-new-livery.3eyobBgMrif9zCCJat7zTK",
+          "sha256": "28ea2a4bf02f88ec821eef21be392f640e61fd568a20e6cc2063cc35cf19f16b"
+        },
+        {
+          "view": "front3q",
+          "page": "https://www.auto-motor-und-sport.de/formel-1/alfa-romeo-sauber-wunder-zhou-bottas-q3-qualifikation-gp-ungarn-2023/",
+          "sha256": "b4be5f55ce4675c28ed3161c0793e3b9a29f8f298312998cd79090db1726643d"
+        },
+        {
+          "view": "front",
+          "page": "https://www.auto-motor-und-sport.de/formel-1/neuer-alfa-romeo-sauber-c43-f1-saison-2023/",
+          "sha256": "ff1d688b9212a473b832e0e8feb172324f3b83aede82177311f34525e3959a89"
+        }
+      ]
+    },
+    "2023-haas-vf-23": {
+      "variant": "Hülkenberg 27. Morro blanco, punta roja con media luna de carbono, patrocinadores del coche de Abu Dabi.",
+      "sources": [
+        {
+          "view": "plan",
+          "page": "https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-abu-dhabi-2023.6DEyIRVncN2WbgzvsD7UCJ",
+          "sha256": "d13c36319c05ba901ece6a59d9e584cb3b37015ff8aec921394ac4cf86adc909"
+        },
+        {
+          "view": "front",
+          "page": "https://www.autoevolution.com/news/haas-unveils-all-new-black-white-and-red-formula-1-livery-and-audi-must-be-fuming-209575.html",
+          "sha256": "64b86e687da272c8d3282838db517697eb83e0e1d156e1ae1c0bccdbf9910919"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.band.com.br/esportes/automobilismo/formula-1/noticias/f1-2023-haas-objetivo-pontos-16578843",
+          "sha256": "cd418e3a0dc430a43f3f34a1c1d17bb3f265de4872fc230707be1731e4968267"
+        },
+        {
+          "view": "front",
+          "page": "https://nl.motorsport.com/f1/news/haas-update-austin-voortgekomen-uit-ontwikkeling-voor-2024/10523029/",
+          "sha256": "30af3f5818849e4c60318eff04f9e869346c93ff3b209b37486ebe2f10326be1"
+        },
+        {
+          "view": "side",
+          "page": "https://www.motorsport.com/f1/news/the-detail-changes-that-stand-out-on-the-new-haas-f1-2023-car/10430776/",
+          "sha256": "09304649e1162e697f5c0cfdf101a4bbdb4a8dbfb8ae89842938de50c249fb9f"
+        }
+      ]
+    },
+    "2023-williams-fw45": {
+      "variant": "Albon 23. La variante de carrera de la primera foto corresponde al Gulf inferior con Jumeirah y Acronis. Se descartan la banda de patrocinador de otra prueba y la versión con Gulf junto al halo.",
+      "sources": [
+        {
+          "view": "front3q",
+          "page": "https://www.infobae.com/deportes/2023/11/01/el-argentino-franco-colapinto-probara-un-williams-de-formula-1-el-detras-de-escena-del-historico-anuncio/",
+          "sha256": "62f4c9034197a21dcf27e63195d4a5f026e6f0753b58461c4b84108c4a76cc28"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.f1technical.net/forum/viewtopic.php?start=105&t=30905",
+          "sha256": "3a25c5ad5179e197dd7fd41301ccc7623cf373dd56adc74d08a9a99161515a05"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.motorsport.com/f1/news/williams-not-wedded-to-mercedes-for-2026-f1-engine-supply/10448642/",
+          "sha256": "f7f4640e15d3d13c35c545ee5f50f5ff6876aa5cc57fa4eb4b51f471c0e6711e"
+        },
+        {
+          "view": "front",
+          "page": "https://www.williamsf1.com/articles/67ee4e4e-b7b7-423d-9535-6644fa225104/fast-facts-from-the-2023-canadian-grand-prix",
+          "sha256": "e3fabfb296d4354051aad078fbc06f4bdf84160a26a7a608da6f88bdfa47b9d0"
+        },
+        {
+          "view": "front",
+          "page": "https://lat.motorsport.com/f1/news/williams-f1-destaca-colapinto-test-abu-dhabi/10553627/",
+          "sha256": "7607683328c2a15f11c31a2fb606e682425052694028adea829f0758f9f029d2"
+        }
+      ]
+    },
+    "2024-alpine-a524": {
+      "variant": "Gasly 10. Presentación y pruebas en azul. Se aplican el 10 rosa y las marcas de la toma frontal de pruebas. La vista superior permite medir los filetes y la lectura vertical de Alpine.",
+      "sources": [
+        {
+          "view": "front",
+          "page": "https://www.guerinsportivo.it/news/formula1/2024/02/26-7043524/monoposto_formula_1_2024_alpine_williams_racing_bulls_sauber_e_haas",
+          "sha256": "fcccf99c0da838cf4be29129868ec5016736f3ab4d499fbb8b6e80d02cc256dc"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.f1-fansite.com/f1-wallpaper/2024-alpine-a524-f1-car-launch-photos/",
+          "sha256": "2273d9f66192c10d36e061d187dc62999223e9b41f303ec7ea6ec2fb5883f79e"
+        },
+        {
+          "view": "front",
+          "page": "https://de.motorsport.com/f1/news/alpine-a524-ist-komplett-neu-von-vorn-bis-hinten-24020708/3402339/",
+          "sha256": "79a785a9373ec90217a6be85e3e1472cb884d67ed6fc1ccef2d6be56978aa39c"
+        },
+        {
+          "view": "front3q",
+          "page": "https://tr.motorsport.com/f1/news/galeri-alpine-a524/10573410/",
+          "sha256": "daa39ffe69ae6c9dcc9441956a830c74175ea5e4be18bfb2bce3dd0632b30a45"
+        }
+      ]
+    },
+    "2024-aston-martin-amr24": {
+      "variant": "Alonso 14. Esquema de presentación completado con el 14 de la toma oficial de Japón. La posición del dorsal respecto a la sonda se contrasta con el coche de Stroll.",
+      "sources": [
+        {
+          "view": "front3q",
+          "page": "https://www.astonmartinf1.com/en-GB/races/2024-japanese-gp",
+          "sha256": "8d7ffcea038488689d7d69d0dc9007731341332e1bb88bee2642208cd3c7060f"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.astonmartinf1.com/en-GB/news/announcement/aston-martin-aramco-presents-the-amr24",
+          "sha256": "855bb733e14d83827ff0ef53252c9d384004b0ceb0a9b335bb4bf12307f3fd49"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.motor.es/formula-1/analisis-tecnico-aston-martin-amr24-f1-fernando-alonso-2024100305.html",
+          "sha256": "2541d27180257500a777f58666253d2dbf68f228c10422cd598978bcb4cd03e4"
+        },
+        {
+          "view": "plan",
+          "page": "https://lat.motorsport.com/f1/news/f1-aston-martin-cirugia-correctiva-coche-2024-hungria/10636479/",
+          "sha256": "f9eb4e64c42a8e2d60e799a3aa1fcb7c9a1419f921486421ed4729146a8e3d63"
+        },
+        {
+          "view": "front",
+          "page": "https://www.motorsport.com/f1/news/aston-martin-plans-rebound-f1-errors/10575067/",
+          "sha256": "300c8416c0d1febb5ffc5e837bc7dc3d7556da642d251b89ae78836443d7bb16"
+        }
+      ]
+    },
+    "2024-ferrari-sf-24": {
+      "variant": "Leclerc 16 de presentación. La configuración de Imola se utiliza únicamente para ubicar la sonda y separar franjas dorada y blanca. No se introducen placas HP ni el número 55.",
+      "sources": [
+        {
+          "view": "plan",
+          "page": "https://www.as-web.jp/f1/1040965/attachment/asimg_ggnluk9wiaed6_g_2e65cb4df879956",
+          "sha256": "6cafe26082c480078925fcf42b89a28023e6363ec0d8e11c5fa86621625461f8"
+        },
+        {
+          "view": "front",
+          "page": "https://fr.motorsport.com/f1/news/ferrari-presente-f1-2024/10575050/",
+          "sha256": "3eb4443daf97c004f073b2de6ced6f37f72d3e7d3d5f602a92ac9153ab11c70b"
+        },
+        {
+          "view": "front3q",
+          "page": "https://www.autosport.com/f1/news/ferrari-reveals-its-2024-formula-1-car-the-sf-24/10575263/",
+          "sha256": "bec60362163ad252380b91c9f2ece0eaca70bc5dfcf1a088c7640301a3b04428"
+        },
+        {
+          "view": "side",
+          "page": "https://www.autocarindia.com/motor-sports-news/ferrari-2024-f1-racer-revealed-what8217s-new-430674",
+          "sha256": "119fe721b63e1f6dbb9ee7c98aa9d62366f85edb61f63b6ebdaca23c99bb0039"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.formula1.com/en/latest/article/leclerc-praises-performance-of-ferrari-upgrades-as-he-prepares-for-super.2CvdjpeOPVJa9ooUimEOv9",
+          "sha256": "d03721c578e223d45f7dc3cc1155841a8b62e1ec44869693b6cc1acc2419f130"
+        }
+      ]
+    },
+    "2024-haas-vf-24": {
+      "variant": "Magnussen 20. Configuración de pruebas, distintivos blancos sobre negro. Se omiten el homenaje y la marca inferior que aparecen en la toma del 50 de Bearman.",
+      "sources": [
+        {
+          "view": "front",
+          "page": "https://www.autoweek.com/racing/formula-1/g46890922/f1-bahrain-test-photo-gallery-results/",
+          "sha256": "08910a7819df5d1373919c82ced172186c1df63ef814d5ee45c166544658a7d0"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.autoweek.com/racing/formula-1/a46624540/first-look-haas-f1-team-reveals-vf-24-predicts-towards-the-back-of-the-grid-start-to-season/",
+          "sha256": "1c9ae5e18146c62219f72ea7f83ac5ffff8948ff9fedb231da7697fe125c5730"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.formula1.com/en/latest/article/bearman-to-get-latest-fp1-chance-with-haas-in-barcelona-as-komatsu-says.7l5cXHx8dZvBggYVp4EYFx",
+          "sha256": "f126e324faac7d6cae82624b34f72234c201c877bfdff687159759acb0170c0b"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.formula1.com/en/latest/article/in-numbers-who-was-the-fastest-and-who-recorded-the-most-laps-at-bahrains.3V6uHXcEkLPUKKF6M0PNRw",
+          "sha256": "54286ca271a764d4efea1492cd74c179aa5a8f0f05959474fbaa731af064b72e"
+        },
+        {
+          "view": "side",
+          "page": "https://www.raceteq.com/en/articles/2024/03/the-major-formula-1-technical-changes-for-2024",
+          "sha256": "4e1f506d869ecb37c62a9d698e40b0be095c9d3b9116a8ff59c96eb1caee34f1"
+        }
+      ]
+    },
+    "2024-kick-sauber-c44": {
+      "variant": "Zhou 24. Los hombros, el perfil convergente y el bloque terminal K negro sobre verde siguen la toma en pista. El cenital del 77 ayuda a situar los extremos del panel.",
+      "sources": [
+        {
+          "view": "front",
+          "page": "https://www.sportingnews.com/au/formula-1/news/stake-f1-team-kick-sauber-alfa-romeo-name-change-explainer/bd9f1414ca1afed38c7eeaaa",
+          "sha256": "349b12e78b6e3da03fbff3b82aab231554e0be963e0e7fc3427e4213a7028de8"
+        },
+        {
+          "view": "plan",
+          "page": "https://de.motorsport.com/f1/news/valtteri-bottas-und-sauber-mit-hohen-erwartungen-in-die-saison-2024-24020513/3402236/",
+          "sha256": "e59493d910d5817b4b0bb76ca04214335728e55a99fb82ae6928ed0851b5f6fd"
+        },
+        {
+          "view": "front",
+          "page": "https://lat.motorsport.com/f1/news/comparacion-autos-f1-2023-vs-2024-sauber-stake/10574277/",
+          "sha256": "1ceb80d72431dba9aedbf0f4f99c2f7d2b27bfa5197c63a887aa41dad48082fc"
+        },
+        {
+          "view": "side",
+          "page": "https://www.zhou-guanyu.com/en/news/detail/206",
+          "sha256": "d99dbe6d6242508edb548a8a9331c29ffa95fd3c051ce4505b60546c01a31614"
+        },
+        {
+          "view": "plan",
+          "page": "https://especiales.marca.com/motor/formula1/escuderias/2024/kicksauber.html",
+          "sha256": "9dca4da711150d06c635638f227f74be65de7df4f7e7a53b933fb27aa09c1f05"
+        }
+      ]
+    },
+    "2024-mclaren-mcl38": {
+      "variant": "Piastri 81. Franja papaya, punta de carbono y marcas de la librea base. El coche cromado de Austin aporta proporciones de planta, sin incorporar su patrocinio especial.",
+      "sources": [
+        {
+          "view": "front",
+          "page": "https://www.the-race.com/formula-1/gary-anderson-mclaren-verdict-suspension-inlet-mcl38-2024-f1-car/",
+          "sha256": "8e936656373b3d4d811366747daa8cf287185bbc59cd3ff1fa2d0b10112cee50"
+        },
+        {
+          "view": "front3q",
+          "page": "https://www.formula1.com/en/latest/article/its-going-to-be-close-again-mclaren-drivers-expecting-to-be-well-and-truly.5Mig8z4WuY6kT9R8lKoPEH",
+          "sha256": "88581e2946bb19054e584408d55ec3fdb008d94ba434ef7d3190653f204a2d26"
+        },
+        {
+          "view": "front3q",
+          "page": "https://racer.com/2024/02/14/new-mclaren-mcl38-launched-with-a-number-of-innovations",
+          "sha256": "0ac08344067a4f50e56460393bb3cb34468ba0b48cf7346ad272a5da5759891e"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.as-web.jp/f1/1138788",
+          "sha256": "dccf7b3a815ca3c5973c1c709e944c07d640b6e0c5e2689e5c64c66085079469"
+        },
+        {
+          "view": "side",
+          "page": "https://motorsport.uol.com.br/f1/news/f1-saiba-truque-da-mclaren-para-nao-entregar-mudanca-importante-em-novo-carro/10575798/",
+          "sha256": "f5eeced20776b111c6083ba14b947c109f8e56cdf0317088a3302618dbf444b6"
+        }
+      ]
+    },
+    "2024-mercedes-f1-w15": {
+      "variant": "Russell 63. Cartela plateada y filete turquesa, insignia baja. El rótulo alto de INEOS en las vistas de estudio queda en el endplate del lado opuesto.",
+      "sources": [
+        {
+          "view": "front",
+          "page": "https://www.formula1.com/en/latest/article/analysis-mercedes-w15-mistakes-2024-red-bull.7hJUoEL5RGNG1jwhUsEICQ",
+          "sha256": "7deb1c497616e440bee5a76b95299073b6a742a14c587200c875360883d596d8"
+        },
+        {
+          "view": "front",
+          "page": "https://www.gpblog.com/en/news/photos-mercedes-w15-for-2024-f1-season.html",
+          "sha256": "801efe2f19c02b11f456ec743df39bfb7dd0ea0d6a4a8db538ffac6a6e8dd984"
+        },
+        {
+          "view": "side",
+          "page": "https://www.formula1.com/en/latest/article/gallery-every-angle-of-the-new-mercedes-w15-challenger.5tCeyYLld8ReOpck6CXMbD",
+          "sha256": "3d68d6c550a257db2d37802fcc6cc445e0489c668dee57c2a247a9442bb2ebd8"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.autosport.com/f1/news/mercedes-to-run-back-to-back-f1-floor-test-at-monza/10648944/",
+          "sha256": "9d2b74c1444b360c4cf8fcb13b9714b0e8992c0ef16a2ad5f33efa4e59cd07d1"
+        },
+        {
+          "view": "plan",
+          "page": "https://au.motorsport.com/f1/news/mercedes-not-tempted-to-write-off-2025-for-new-rules-headstart/10661075/",
+          "sha256": "1ffb2b9cd25021be02c406f19aac14ff061144f98372880680b2634ae3af57b5"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.f1technical.net/forum/viewtopic.php?start=810&t=31563",
+          "sha256": "d06091f9873644e0fff98e91fc016c9638a11fdaf163016c4d2030bf8d0930e4"
+        }
+      ]
+    },
+    "2024-williams-fw46": {
+      "variant": "Albon 23. Se conserva el número del piloto y se usa el orden de patrocinadores del coche de Baréin. En la variante de Zandvoort se contrasta el filete de la punta, sin añadir los dos patrocinadores del morro de esa prueba.",
+      "sources": [
+        {
+          "view": "plan",
+          "page": "https://www.motorsport.com/f1/news/bahrain-f1-testing-tech-photos-explained-day-2/10578903/",
+          "sha256": "df2058d210a22c832916f4cde43748d85a190a306dbca26d4aa7aaee0d1f3bb7"
+        },
+        {
+          "view": "front",
+          "page": "https://www.formula1.it/news/18318/1/f1-2024-presentazione-williams-fw46-il-video-e-tutte-le-immagini",
+          "sha256": "d208f883e588837c43c56726b5f2113af70f049b1a89f9366c02d3444e12493c"
+        },
+        {
+          "view": "front3q",
+          "page": "https://lat.motorsport.com/f1/news/williams-albon-comisarios-investigacion/10647406/",
+          "sha256": "5897e5a714db14a1ef7cdd8fca5b7fb4ad6526d12b41a6b55433526bc3817d13"
+        },
+        {
+          "view": "side",
+          "page": "https://motorsport.uol.com.br/f1/news/f1-williams-apresenta-o-fw46-seu-carro-de-2024-em-nova-york-veja/10572554/",
+          "sha256": "2331ea26014ad11c2ccc68cdcd8c3e96c761a4056d3fe3a0c75682bc9c5fe0cc"
+        }
+      ]
+    },
+    "2025-haas-vf-25": {
+      "variant": "Ocon 31. El cenital de presentación permite corregir la descripción cromática anterior. Se aprecia el 31 claro sobre el fondo negro.",
+      "sources": [
+        {
+          "view": "plan",
+          "page": "https://www.dazn.com/es-ES/news/motor/presentacion-haas-f1/1gikono7m306lzihjregrudh5",
+          "sha256": "4535da943e9a3551f8a0b007b6fd52f9c54ee39f69b02e46b8073470bceff4c0"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.haasf1team.com/news/bahrain-grand-prix-qualifying-recap-8",
+          "sha256": "5a67dfc75823f7327ddbdfaa56995a562a5ea68939266cdbf482de769ad156e1"
+        },
+        {
+          "view": "front",
+          "page": "https://www.formula1.com/en/latest/article/in-photos-every-2025-f1-car-on-track-during-pre-season-testing-in-bahrain.2pwWZi63q3DCmyoLTiFFgq",
+          "sha256": "c25ea9a378604bfe2c37063a65cafb308c860b339eba9a729e127ee8b1cdb2f3"
+        },
+        {
+          "view": "side",
+          "page": "https://www.formula1.com/en/teams/haas",
+          "sha256": "3f2ac89525e6f8e4dc49ebe6e6e50bc33dd8ad5ebf5d81d8a78e9dc26b297554"
+        }
+      ]
+    },
+    "2025-kick-sauber-c45": {
+      "variant": "Bortoleto 5. La vista lateral de pruebas muestra dos antenas y mástil metálico inclinado. Se conserva Stake en blanco. La configuración de otras carreras cambia de patrocinador.",
+      "sources": [
+        {
+          "view": "front",
+          "page": "https://www.as-web.jp/f1/1181818",
+          "sha256": "503a79fb6dd90fd8829c3b09e42b082fb601a22b681e5752c641675031913018"
+        },
+        {
+          "view": "front",
+          "page": "https://www.the-race.com/formula-1/2025-sauber-before-audi-f1-era-revealed/",
+          "sha256": "9a15c59b878a0e6aa86af8d6c28c22b09b59933882bc364e56ccf6fd74710675"
+        },
+        {
+          "view": "side",
+          "page": "https://www.formula1.com/en/drivers/gabriel-bortoleto",
+          "sha256": "feb579eaa19c4d32917903e8204c50b63fdce1587aa9b4a2b13f8537218ef952"
+        },
+        {
+          "view": "front3q",
+          "page": "https://it.motorsport.com/f1/galleries/asi-es-la-decoracion-del-c45-el-coche-de-sauber-para-la-f1-2025/6398/",
+          "sha256": "904e35376418ce86db727d7982c1fd69024223120855b5d109754bd8c8057625"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.autoevolution.com/news/f1-sauber-returns-to-respectability-as-bortoleto-and-hulkenberg-shine-263032.html",
+          "sha256": "b52220777a03c6f11dbae60f5e0d12ad90624434ff531a00661275219b3c70c4"
+        },
+        {
+          "view": "plan",
+          "page": "https://fansbrands.cz/blogs/news/sokujici-odhaleni-proc-hulkenberg-v-sauberu-zaostava-1",
+          "sha256": "1815e66cea42308edb1550f2ecca421ad85e84eafad9a25227af0f16a1dcfd4e"
+        }
+      ]
+    },
+    "2025-mercedes-f1-w16": {
+      "variant": "Antonelli 12. Dorso plateado más corto y placa frontal con dorsal claro perfilado. La fotografía frontal del 63 confirma el orden de los emblemas. Se usa también el coche de Imola de Antonelli.",
+      "sources": [
+        {
+          "view": "front",
+          "page": "https://es.motorsport.com/f1/news/mercedes-cambios-objetivos-nuevos-w16/10698156/",
+          "sha256": "ac1abbe287e7918364503190fe376e9575cf76afea2cb7b592d4161235f9e08b"
+        },
+        {
+          "view": "front3q",
+          "page": "https://me.motorsport.com/f1/galleries/mercedes-w16-unveil/6577/",
+          "sha256": "385f5fd3f2e7ab62ca0a5f58089cfa9398a5d6a4209ab131ed7539ac6227a0f7"
+        },
+        {
+          "view": "side",
+          "page": "https://swiatwyscigow.pl/aktualnosci/f1/29870/mercedes-amg-prezentuje-nowy-bolid-f1-na-sezon-2025",
+          "sha256": "14a8576a2f47eac742ab17f634aa199913f5ddb855795fdbb715ca2509572832"
+        },
+        {
+          "view": "front3q",
+          "page": "https://www.formula1.com/en/latest/article/gallery-all-the-angles-as-mercedes-launch-their-w16-challenger.W8qUe7aaZM4LdnXwu0VOE",
+          "sha256": "6c50eff1cf64d5cc4ad36733828eab45c12a51f7b324c9a274dccbf4026a6188"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.mercedesamgf1.com/team/location/brackley",
+          "sha256": "f00ead67594d2d760dde07b7ef3364373f3a6556bc4b507643ed06a7f5502020"
+        },
+        {
+          "view": "plan",
+          "page": "https://espanol.motorsport.com/f1/news/f1-mercedes-explica-grandes-problemas-ralentizaron-w16/10786539/",
+          "sha256": "dfec9bc4acb3924c6a554abfc1053ae67c077a17c942f5b9eef4acbbb562f384"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.formula1.com/en/latest/article/russell-identifies-mercedes-main-rivals-at-imola-as-home-hero-antonelli.1iHSuiYRPsHtMie0M2fGWR",
+          "sha256": "c623169b39fbeadc5c7c592975a744f8fc785e1dcc47f9697129941a83e8c7c0"
+        }
+      ]
+    },
+    "2025-racing-bulls-vcarb-02": {
+      "variant": "Hadjar 6. Dos bloques Visa con contraste diferente, distintivo HRC y sol amarillo. La vista del 22 se usa para la caída del toro por el costado.",
+      "sources": [
+        {
+          "view": "plan",
+          "page": "https://www.planetf1.com/features/racing-bulls-vcarb-02-uncovered-more-than-meets-the-eye-for-red-bull-sister-team",
+          "sha256": "e4d33eb5b9ee757693b89bcb4dcb2b4a068e771f342510ad16f0c07237d31c42"
+        },
+        {
+          "view": "front",
+          "page": "https://f1grandprix.motorionline.com/f1-75-live-presentata-la-racing-bulls-vcarb02-foto/",
+          "sha256": "0ced99f7148c33c4e93aa5d062abaca1060d9be4267d325ad1d2550dafb4dc54"
+        },
+        {
+          "view": "front3q",
+          "page": "https://www.si.com/onsi/f1/news/watch-vcarb-tests-2025-challenger-at-imola-with-yuki-tsunoda-01jmf2xkhw9x",
+          "sha256": "f207e943f5fc910af130be9825f99e89c1cb126bb544cd3a5758a48673bd6499"
+        },
+        {
+          "view": "side",
+          "page": "https://it.motorsport.com/f1/news/f1-piola-racing-bulls-vcarb-02-ora-lanima-e-red-bull/10697629/",
+          "sha256": "5849abb6a9beb43eceb645286f85e90e3016893c53b83712e757b05ee3fb0c5e"
+        }
+      ]
+    },
+    "2026-alpine-a526": {
+      "variant": "Colapinto 43. El cenital de las pruebas determina los trazos del 43, el color del dorso y la separación de Arctic Wolf, MSC y eni. Se reproduce la inscripción longitudinal en negro.",
+      "sources": [
+        {
+          "view": "plan",
+          "page": "https://www.0221.com.ar/deportes/la-ilusion-y-optimismo-franco-colapinto-sus-primeras-pruebas-alpine-n122737",
+          "sha256": "b6a0655667f8675dc6d3f4a395fe3e90a28875e775bb868aa1625e3fb93f82e5"
+        },
+        {
+          "view": "front",
+          "page": "https://www.cadena3.com/noticia/australia-2026/colapinto-termino-14-en-australia-russell-gano-y-gasly-sumo-puntos-para-alpine_526981",
+          "sha256": "239a07b5fa2d5251bed4ed46ea67721eb610a1254cfc6c0667da1b5f79cac034"
+        },
+        {
+          "view": "plan",
+          "page": "https://www.motorsport.com/f1/news/why-alpine-is-nervous-about-its-unique-2026-f1-rear-wing-setup/10797363/",
+          "sha256": "bc0cd078a1bbbf0b093101cc1829d8c09885bac80a6679b9192a0c8b353caa26"
+        },
+        {
+          "view": "front",
+          "page": "https://www.as-web.jp/f1/1285606",
+          "sha256": "92fd036500fd95aff1e3c0576aba527225a2907d61a00ba9c599bf246fe70bbc"
+        },
+        {
+          "view": "side",
+          "page": "https://es.motorsport.com/f1/news/alpine-presenta-coche-a526-colores-2026/10792215/",
+          "sha256": "e77bdd191067a2b3ed4a282821708f72bec869efa85a49d5a1d2f6f96916a24e"
+        }
+      ]
+    },
+    "2026-aston-martin-amr26": {
+      "variant": "Stroll 18. El detalle del 14 confirma la letra H del nuevo emblema y la separación de los signos Valvoline y Aston Martin del 18. El pitot nace entre MAADEN y el número.",
+      "sources": [
+        {
+          "view": "plan",
+          "page": "https://www.raceteq.com/articles/2026/02/adrian-newey-on-amr26-f1-car",
+          "sha256": "75bae664777722798b9d2c45d354cc19e2b459a360ac9ceb0a23808c2ad66be2"
+        },
+        {
+          "view": "front",
+          "page": "https://www.formula1.com/en/latest/article/f1-fantasy-strategist-preview-what-you-need-to-know-ahead-of-the-australian.2jUBPzbfbMUyXzxxLETJus",
+          "sha256": "46f5de1c3e12b0bcaabcf74661f8193e9690d0c861cb9c6fd11b9f1a29c08db1"
+        },
+        {
+          "view": "front",
+          "page": "https://www.planetf1.com/features/f1-2026-april-break-red-bull-williams-aston-martin-cadillac",
+          "sha256": "0463109a4429c9aa968c72c5175ea3b9988bb68d707fb9f291a0614151b16e56"
+        },
+        {
+          "view": "front3q",
+          "page": "https://www.motorsport.com/f1/news/this-is-every-2026-formula-1-car-weve-seen/10792662/",
+          "sha256": "9cf0d446a0f1dfe167fa497ff44347a14beace199a32e3e876ddfba72c294b4e"
+        }
+      ]
+    },
+    "2026-haas-vf-26": {
+      "variant": "Bearman 87. Variante de presentación con doble flecha bajo el halo, terminal blanco, perfil inferior rojo y GR sobre el dorsal. La vista del 31 confirma la disposición de la punta.",
+      "sources": [
+        {
+          "view": "plan",
+          "page": "https://au.motorsport.com/f1/galleries/haas-launch-in-photos/11256/",
+          "sha256": "1b799b1bb4417ac3de904ec5133e91434c0b230126d8a81c77b70a29ca632054"
+        },
+        {
+          "view": "front",
+          "page": "https://sport.sky.it/formula-1/2026/01/19/haas-f1-2026-livrea-presentazione-foto",
+          "sha256": "3dc50c65958b3e10d0621c6ef2e9e9eb357a91cd3dc589ef416a51847983b1aa"
+        },
+        {
+          "view": "front",
+          "page": "https://www.guerinsportivo.it/news/formula1/2026/03/02-8657255/monoposto_f1_2026_aston_martin_cadillac_williams_racing_bulls_e_haas/5",
+          "sha256": "3a9e015fcbd2318a6e9582800ddb14e554c222ad6f1ee6f53967bc589caa5184"
+        },
+        {
+          "view": "side",
+          "page": "https://www.autosport.com/f1/galleries/haas-launch-in-photos/11257/",
+          "sha256": "0557514f1d0d8b5fa627c4651831b313c04f8133a5f0b096b47dd5bcc0a7378a"
+        },
+        {
+          "view": "front",
+          "page": "https://fr.motorsport.com/f1/news/haas-presente-monoplace-2026/10791009/",
+          "sha256": "7a1639ed46596e7676225a81176ee42720e3b2611db31da4821519eb7aa4b0ef"
+        }
+      ]
+    },
+    "2026-mclaren-mcl40": {
+      "variant": "Norris 1. Presentación y configuración papaya, punta de carbono con destello y dos bocas de pitot según el costado de estudio.",
+      "sources": [
+        {
+          "view": "plan",
+          "page": "https://racingnews365.com/mclaren-2026-f1-livery-unveiled-first-images",
+          "sha256": "b9ca6afee6d30b589b09b26a635cd167688a9ec3bf6832f6fdd3a87404c045cd"
+        },
+        {
+          "view": "front",
+          "page": "https://formula1-data.com/article/mclaren-unveils-2026-mcl40-livery",
+          "sha256": "133aee6498da630c95586e09ce1c9c915a9e89c4a2ee1e86007df30f518fc2fb"
+        },
+        {
+          "view": "side",
+          "page": "https://www.the-race.com/formula-1/mclaren-f1-2026-livery-mcl40-revealed/",
+          "sha256": "aa00f3b4a67387a7915ab7c892470306943b2424055e7ec5fab699041cec826e"
+        },
+        {
+          "view": "plan",
+          "page": "https://formula1-data.com/article/mclaren-unveils-2026-mcl40-livery",
+          "sha256": "1078ae85f675368ece58253020a8769bbc24bb1139159dd00e92985e36573d7c"
+        },
+        {
+          "view": "front3q",
+          "page": "https://es.motorsport.com/f1/galleries/fotos-presentacion-mclaren-mcl40-2026/11727/",
+          "sha256": "22d418bb5875a2631088dc5391afff2d9721958b2e3746aa5f758f07697c35d7"
+        }
+      ]
+    },
+    "2026-racing-bulls-vcarb-03": {
+      "variant": "Lawson 30. El esquema de presentación incluye la cartela NEFT, visible junto a la horquilla roja y amarilla en la toma del 30. Se omite en otras variantes de ensayo.",
+      "sources": [
+        {
+          "view": "front3q",
+          "page": "https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-china-2026.6hVXOFx0F2xachN46KTtrL",
+          "sha256": "b6edbc9c9d8051bb1b3f07ac7617e0cc886dea34e674f0d1831c039546688b0f"
+        },
+        {
+          "view": "front",
+          "page": "https://www.guerinsportivo.it/news/formula1/2026/03/02-8657255/monoposto_f1_2026_aston_martin_cadillac_williams_racing_bulls_e_haas/4",
+          "sha256": "c03a6058939d517c7f71285a3031301d6e879370e013631e440f693deb37ae8a"
+        },
+        {
+          "view": "plan",
+          "page": "https://fr.motorsport.com/f1/galleries/racing-bulls-livree-2026-photos/11178/",
+          "sha256": "17742e678d7ea6f11313ac4272f8978ef66ecb8d6e368b988216e1f70f825c07"
+        },
+        {
+          "view": "side",
+          "page": "https://www.redbull.com/pl-pl/visa-cash-app-racing-bulls-2026-f1-prezentacja",
+          "sha256": "ffe099858233c4bede9b77ecef0a467e9515a13c9843603bb5b5260ab8783388"
+        }
+      ]
+    },
+    "2026-williams-fw48": {
+      "variant": "Sainz 55. Tomas de Baréin y sesiones de presentación. La versión del 23 confirma los patrocinadores principales y el pitot posterior a BNY.",
+      "sources": [
+        {
+          "view": "plan",
+          "page": "https://www.planetf1.com/features/williams-fw48-bahrain-debut-aero-innovations-2026",
+          "sha256": "4aa08e0aa0a97b0108447baf6bedb29c8122ad19d618c3ded7175e463256a666"
+        },
+        {
+          "view": "plan",
+          "page": "https://ca.sports.yahoo.com/news/williams-finally-hits-track-2026-182819252.html",
+          "sha256": "cdd7d7ef2a9800535ae4aa2c3fa01e3ec169fda8f9feb12af2761bd2c32199f7"
+        },
+        {
+          "view": "front",
+          "page": "https://www.motorsport.com/f1/news/progress-but-no-title-battle-williams-on-f1-2026-ambitions/10795184/",
+          "sha256": "458c51edd5b8d22e999dd5e3a5fa595058a9797c784c3e6b971067c44c482b72"
+        },
+        {
+          "view": "front3q",
+          "page": "https://fr.motorsport.com/f1/news/williams-presente-livree-2026-f1/10794857/",
+          "sha256": "c6514a0062203db8d86f7a04266faad154e529fe8501a2e18380c974ff0387ae"
+        },
+        {
+          "view": "side",
+          "page": "https://www.motorsport.com/f1/news/the-challenges-facing-williams-ahead-of-f1-2026/10794776/",
+          "sha256": "13385cef89b38f8e2ba65a377ca5312d48af59c628a30dd1dc4e88c705f81297"
+        }
+      ]
+    }
+  }
+}

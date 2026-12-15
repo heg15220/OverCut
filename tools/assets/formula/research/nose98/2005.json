@@ -1,0 +1,71 @@
+{
+  "2005-ferrari-f2004m": {
+    "rows": [[-325,409,201,571],[0,349,247,561],[150,331,254,541],[540,282,254,474],[735,244,242,418],[845,221,233,366],[945,206,221,303]],
+    "joint": 159,
+    "wall": [24,31,5,9,3],
+    "blade": [16,21,4,6,0],
+    "end": [241,3.8,1.52],
+    "masts": [[-17,-573,127,-2],[16,-463,146,-7],[-8,-214,89,-4]],
+    "probe": [-188,67,74],
+    "noseBand": "base",
+    "under": "base",
+    "photos": ["28dc76cf8cafc3d180f4","ee80f1814cb9b14a6a57","83ec60ee3bbe4493704f","494fdf70c89f4bf3b866","177f22e313fafe442634","527bc342f885c14422ae"],
+    "note": "F2004M de Sepang. Los costados de la sección roja son muy rectos desde el mamparo hasta la marca de telefonía y rematan en un frente ancho de radio corto. La cubierta superior describe una pendiente progresiva hasta el escudo. Tres varillas finas, sonda adelantada y flancos despejados en la configuración elegida."
+  },
+  "2005-jordan-ej15b": {
+    "rows": [[-325,405,148,598],[0,344,203,564],[150,314,227,536],[495,258,233,461],[652,229,224,393],[762,204,221,348],[862,172,226,304]],
+    "joint": 125,
+    "wall": [30,37,5,10,6],
+    "blade": [28,31,5,8,2],
+    "end": [259,2.52,1.79],
+    "masts": [[9,-534,112,-4],[0,-379,74,-5]],
+    "probe": [-177,51,71],
+    "camera": [475,45,91,127,33,"graphite","blade"],
+    "feed": [65,17,0.833,63],
+    "noseBand": "base",
+    "chin": [143,"base"],
+    "photos": ["17ff1f391013a8d5b002","588ffd33ee8120d72e13","99f53cf0968bff980a3e","5d34bc6c7da8d57ba84f","058d3b06345bb04c4c66"],
+    "note": "EJ15B. La tira oscura enfatiza la inclinación del lateral de la nariz amarilla. Punta más fina que en 2004, con toma ovalada y carenados de cámara oscuros a la altura de los triángulos."
+  },
+  "2005-minardi-ps04b": {
+    "rows": [[-325,396,123,539],[0,335,166,526],[150,306,188,502],[510,232,210,439],[684,199,213,379],[794,183,217,331],[894,155,219,292]],
+    "joint": 140,
+    "wall": [25,29,5,9,-3],
+    "blade": [17,22,4,6,3],
+    "end": [252,2.54,1.67],
+    "masts": [[0,-565,99,-4],[4,-478,143,-8],[9,-169,67,-2]],
+    "probe": [102,54,62],
+    "noseBand": "base",
+    "photos": ["48e9c0ac9df8acf101ed","ae67874b7adeff84eb7d","b40e7a1ad05debfb1b65","244e89175c899e113844","919c06a2cd3a0f61a478"],
+    "note": "PS04B en Malasia. La familia de 2004 conserva el mamparo. El perfil se ajusta al cambio de altura del montaje del ala, con una cara inferior algo más alta junto a los apoyos. La planta oblicua confirma el orden de las tres varillas del centro."
+  },
+  "2005-red-bull-rb1": {
+    "rows": [[-325,402,168,561],[0,342,216,546],[150,309,245,526],[455,241,263,465],[582,219,254,421],[692,201,245,372],[792,167,241,318]],
+    "joint": 127,
+    "wall": [33,36,9,12,5],
+    "blade": [25,32,8,8,3],
+    "end": [274,2.53,1.79],
+    "masts": [[-35,-632,149,-12],[24,-541,121,-10],[2,-98,104,-4]],
+    "probe": [-141,49,64],
+    "feed": [91,33,0.88,46],
+    "pair": [40,22,6],
+    "noseBand": "accent",
+    "chin": [213,"accent"],
+    "photos": ["16adbcba272b51b65295","e8802166128b62a4a973","41326b198499d4369ca1","e23b7b1a3f7ec79a6664","0c321e8a201de4b0bbc5","17ffa4efea6c71d63b12"],
+    "note": "RB1. El primer plano muestra dos bocas perforadas y protegidas por rejillas justo debajo del escudo. Se conserva un tabique de color entre ellas. El volumen amarillo remata en un perfil ascendente por debajo, con el hombro de las patas adelantado."
+  },
+  "2005-toyota-tf105b": {
+    "rows": [[-325,411,150,571],[0,344,216,548],[150,318,232,521],[445,258,232,452],[571,218,219,392],[681,192,204,337],[781,164,208,286]],
+    "joint": 119,
+    "wall": [26,33,5,9,4],
+    "blade": [27,23,4,6,2],
+    "end": [234,2.7,1.58],
+    "masts": [[0,-425,133,-4],[13,-222,78,-3]],
+    "probe": [-115,72,78],
+    "camera": [502,44,106,108,33,"graphite","blade"],
+    "noseBand": "base",
+    "chin": [122,"base"],
+    "photos": ["4365d2cfc909ec70bf5e","244007ff30ed8045537b","4e8bd69651b4cd704e72","f92587c50daef2531919","b7ce97fb0358140935b1","1cf8a2db48f14ee6fbb2"],
+    "note": "TF105B. La foto elevada de los gatos confirma el estrechamiento bajo Esso y la planta redonda de la nariz blanca. Dos cajas oscuras detrás de los apoyos. Las aristas del carenado convergen con la parte alta de los tirantes."
+  }
+}

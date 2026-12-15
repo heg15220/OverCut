@@ -1,0 +1,65 @@
+{
+  "2022-alfa-romeo-c42": {
+    "note": "Sweep drops to the small grey heel behind the Accelleron panel.",
+    "refs": [0,1,5],
+    "vanes": [[218,649,327,1384],[354,691,479,1480],[478,734,608,1523]],
+    "outer": [676,53,243,272,236,133,66,1549,-4],
+    "edge": [758,1765,19,66,21,6,0]
+  },
+  "2022-alphatauri-at03": {
+    "note": "Paired curve and clipped entrance, compact HRC mark.",
+    "refs": [0,1,5],
+    "vanes": [[192,655,301,1353],[333,686,466,1531],[456,723,610,1574]],
+    "outer": [717,27,198,251,202,120,56,1575,5],
+    "edge": [754,1770,23,61,23,5,0]
+  },
+  "2022-alpine-a522": {
+    "note": "High black leading face for Microsoft above the low DuPont lettering.",
+    "refs": [0,1,5],
+    "vanes": [[215,637,331,1460],[377,702,504,1540],[485,731,623,1600]],
+    "outer": [644,48,214,258,229,137,72,1607,7],
+    "edge": [744,1753,17,75,27,6,1]
+  },
+  "2022-aston-martin-amr22": {
+    "note": "Silverstone, large paired outer section and green wash above the sill.",
+    "refs": [0,1,5],
+    "vanes": [[232,650,372,1378],[401,717,530,1510],[552,658,674,1470]],
+    "outer": [632,22,279,267,219,140,75,1612,-9],
+    "edge": [794,1723,25,82,20,5,2]
+  },
+  "2022-haas-vf-22": {
+    "note": "Peaked upper shelf with exposed bright woven edge.",
+    "refs": [0,1,5],
+    "vanes": [[242,647,366,1405],[370,705,507,1495],[473,732,609,1500]],
+    "outer": [696,58,210,270,209,127,68,1584,3],
+    "edge": [726,1801,18,59,24,4,0]
+  },
+  "2022-mclaren-mcl36": {
+    "note": "Launch L-shape in plan, rounded heel and yellow Dewalt box.",
+    "refs": [0,1,5],
+    "vanes": [[218,656,326,1348],[351,691,457,1473],[469,736,603,1588]],
+    "outer": [625,42,255,262,198,105,66,1519,9],
+    "edge": [807,1708,18,92,16,6,1]
+  },
+  "2022-mercedes-f1-w13": {
+    "note": "Bahrain compact inlet. Exposed steep outer ramp and broken return.",
+    "refs": [0,1,5],
+    "vanes": [[185,647,302,1417],[322,684,461,1544],[448,721,582,1497]],
+    "outer": [612,13,302,282,227,135,81,1683,-3],
+    "edge": [705,1724,25,71,22,6,0]
+  },
+  "2022-red-bull-rb18": {
+    "note": "Early paired outer fences and a long black face with the yellow Rauch oval.",
+    "refs": [0,1,5],
+    "vanes": [[236,658,356,1356],[398,710,526,1523],[560,635,709,1535]],
+    "outer": [604,23,297,270,225,164,106,1664,-8],
+    "edge": [719,1710,29,79,31,5,2]
+  },
+  "2022-williams-fw44": {
+    "note": "Protruding leading lip, tall white Virtua mark on the scroll.",
+    "refs": [0,1,5],
+    "vanes": [[195,650,322,1451],[361,691,487,1456],[485,734,630,1592]],
+    "outer": [660,46,242,258,211,133,79,1608,7],
+    "edge": [777,1750,23,64,26,6,0]
+  }
+}

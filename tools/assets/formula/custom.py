@@ -26,6 +26,10 @@ def bodywork(d):
 
 
 def draw(b,part,d,c,l,alternate):
+    if 2022<=d.year<=2026 and part in ('nose','tub'):
+        from paint.modern.nose22 import draw as nose_paint
+        if nose_paint(b,part,d,c,l,alternate):
+            return True
     module=studio(d.year)
     if module and module.draw(b,part,d,c,l,alternate):
         return True

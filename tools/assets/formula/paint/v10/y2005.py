@@ -276,7 +276,7 @@ def minardi(b,p,d,c,l,alt):
     elif p in ('frontWing','frontFlap'):
         b.clear(black)
         if p=='frontFlap':
-            lb_icon(b,.524,.536,.816,.588)
+            lb_icon(b,.491,.706,.856,.395)
             return True
     elif p=='frontEnd':
         lb_icon(b,.468,.626,.747,.293)
@@ -311,6 +311,12 @@ ARTISTS = {
 
 
 def draw(b, part, d, c, l, alternate):
+    if part=='number' and d.id=='2005-jordan-ej15b':
+        b.clear(c['base'])
+        pin(b,[(.348,.258),(.679,.579)],'#C6312C',.109)
+        pin(b,[(.684,.221),(.441,.591)],BLUE,.087)
+        letter(b,'LIBID-X',.515,.709,.636,.109,'black',BLUE)
+        return True
     if part=='number' and d.id=='2005-ferrari-f2004m':
         b.clear(c['base'])
         bridgestone(b,.493,.264,.678,.346,BLACK,WHITE)

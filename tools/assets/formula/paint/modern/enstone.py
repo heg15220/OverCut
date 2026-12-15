@@ -132,8 +132,8 @@ def rs16(b, part, d, c):
         b.word('TOTAL',.5,.531,.529,.042,'bold',dark,stretch=True)
         supplier(b,.5,.597,.616,.039,dark)
         b.word('EMC²',.5,.657,.603,.041,'bold',dark,stretch=True)
-        diamond(b,.5,.859,.378,.122,dark)
-        b.word('R.S.16',.5,.965,.218,.019,'fast',dark,stretch=True)
+        diamond(b,.5,.85,.569,.086,dark)
+        b.word('R.S.16',.5,.921,.264,.017,'fast',dark,stretch=True)
     elif part=='frontEnd':
         b.clear(dark)
         b.word('RENAULT',.457,.413,.721,.235,'bold',white,stretch=True)
@@ -249,20 +249,21 @@ def works(b, part, d, c):
     elif part=='nose':
         b.clear(yellow)
         b.word('RENAULT',.5,.205,1.54,.052,'bold',dark,angle=-90,stretch=True)
-        panel_seams(b,(.387,.511))
-        b.word(d.number,.5,.451,.645,.078,'fast',dark,yellow,outline=5,stretch=True)
+        panel_seams(b,(.387,.483 if early else .511))
+        b.word(d.number,.5,.538 if early else .451,.645,.067 if early else .078,
+               'fast',dark,yellow,outline=5,stretch=True)
         if latest:
             b.word('DP WORLD',.5,.552,.572,.025,'black',dark,stretch=True)
         elif not early:
             b.word('RCI',.5,.552,.345,.034,'bold',dark,stretch=True)
         else:
-            b.word('MAPFRE',.5,.57,.561,.024,'black',dark,stretch=True)
-        windows(b,.5,.63,.577,.026,dark)
+            b.word('MAPFRE',.5,.598,.561,.021,'black',dark,stretch=True)
+        windows(b,.5,.638 if early else .63,.577,.026,dark)
         supplier(b,.5,.681 if early else .594,.583,.031,dark)
         if not early:
             b.word('MAPFRE',.5,.682,.598,.024,'black',dark,stretch=True)
         castrol(b,.5,.747,.552,.039,False)
-        diamond(b,.5,.855,.423,.127,dark)
+        diamond(b,.5,.85,.564 if latest else .58,.072 if latest else .088,dark)
         b.word('R.S.'+str(d.year)[2:],.5,.941,.24,.016,'fast',dark,stretch=True)
         if not early:
             tricolour(b,.5,.955,.149,.046,('#1553A5',white,'#EC2639'))

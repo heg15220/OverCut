@@ -1,0 +1,403 @@
+{
+  "fia": [
+    {
+      "year": 2015,
+      "articles": "3.7",
+      "url": "https://www.fia.com/sites/default/files/regulation/file/1-2015%20TECHNICAL%20REGULATIONS%202014-06-29.pdf"
+    },
+    {
+      "year": 2017,
+      "articles": "3.3",
+      "url": "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf"
+    },
+    {
+      "year": 2019,
+      "articles": "3.3",
+      "url": "https://api.fia.com/sites/default/files/2019_technical_regulations_-_2019-03-12.pdf"
+    },
+    {
+      "year": 2021,
+      "articles": "3.3",
+      "url": "https://www.fia.com/sites/default/files/2021_formula_1_technical_regulations_-_iss_9_-_2021-03-05.pdf"
+    }
+  ],
+  "technical": [
+    {
+      "year": 2015,
+      "url": "https://www.formula1.com/en/latest/article/mercedes-f1-w06-hybrid-revised-front-wing.4AZzxMZzs3zklzZykegwDJ",
+      "note": "W06, China. Sección casi rectangular del canal y apoyo central de la cascada."
+    },
+    {
+      "year": 2015,
+      "url": "https://octanephotos.co.uk/2015/09/03/2015-italian-gp-f1-thursday-setup/",
+      "note": "Octane Photographic, montaje en Monza. E23 en 1400LB5D8074 y 8082, MR03B en 8087 y 8096, C34 en 8099 y STR10 en 8105. Contraste de las aberturas con el ala desmontada."
+    },
+    {
+      "year": 2015,
+      "url": "https://www.f1technical.net/features/20015",
+      "note": "W06. Curvatura bajo el cajón y separación de los elementos."
+    },
+    {
+      "year": 2016,
+      "url": "https://www.formula1.com/en/latest/article/analysis-tech-insights-from-australia.4TLWrjfmAO9zb461LTlVM9",
+      "note": "Melbourne. Dientes en la primera lámina del SF16-H."
+    },
+    {
+      "year": 2016,
+      "url": "https://www.formula1.com/en/latest/article/tech-review-ferraris-and-mclarens-suzuka-updates.3YvjNwmbfCN6kzpQ2uN8Ui",
+      "note": "Suzuka. Contraste de variantes posteriores del SF16-H y del MP4-31 para diferenciar los paquetes."
+    },
+    {
+      "year": 2017,
+      "url": "https://www.f1technical.net/features/21164",
+      "note": "W08. Continuidad del canal del W07 y nueva planta."
+    },
+    {
+      "year": 2017,
+      "url": "https://www.formula1.com/en/latest/article/tech-insight-mercedes-and-ferraris-malaysia-modifications.7eGX1HtYnSMqUusokG0sks",
+      "note": "Malasia. Cambios del SF70H y W08 durante la temporada."
+    },
+    {
+      "year": 2018,
+      "url": "https://www.autosport.com/f1/news/mclarens-latest-tech-experiments-with-its-troubled-2018-f1-car-5297046/5297046/",
+      "note": "MCL33. Distinción del experimento de Austria respecto al paquete de competición."
+    },
+    {
+      "year": 2018,
+      "url": "https://www.formula1.com/en/latest/article/tech-tuesday-a-tale-of-two-front-wings.2j78Mp1BHq2UQEUYaucUKQ",
+      "note": "Comparación de las soluciones de carga de 2018."
+    },
+    {
+      "year": 2019,
+      "url": "https://www.formula1.com/en/latest/article/tech-tuesday-the-wing-designs-winning-out-as-focus-shifts-to-2020.7DZMt4BdH9ddyrlzh92nWz",
+      "note": "C38 frente a las soluciones más cargadas de 2019. Altura de salida junto a la rueda."
+    },
+    {
+      "year": 2019,
+      "url": "https://www.formula1.com/en/latest/article/tech-tuesday-the-tiny-infraction-that-forced-mercedes-front-wing-change-china.1AUhx9sURAJQebUJL5oklP",
+      "note": "W10 en China. Exposición de la esquina de salida y contorno del panel lateral."
+    },
+    {
+      "year": 2020,
+      "url": "https://www.formula1.com/en/latest/article/the-mugello-updates-that-show-racing-points-rp20-is-moving-away-from-its.11VDrrwxkSDiUv1uuk0myZ",
+      "note": "RP20. Cambios de sección de Mugello, que justifican distinguir las fuentes de distintos grandes premios."
+    },
+    {
+      "year": 2020,
+      "url": "https://www.formula1.com/en/latest/article/tech-tuesday-how-mercedes-2020-car-tackles-the-w10s-biggest-weakness.1SoxpsfLIdjVFHbVvRnEIE",
+      "note": "W11. Continuidad de la carga hacia el extremo. Referencia de familia."
+    },
+    {
+      "year": 2021,
+      "url": "https://www.formula1.com/en/latest/article/tech-tuesday-how-alfa-romeo-made-the-biggest-relative-gains-in-2021-with-the.7qR1LDGZFnWs54MJ3EdT3x",
+      "note": "C41 y W12. Comparación de la pala plana de Alfa con la más elevada de Mercedes. Para el retorno del pie se usó la lámina 015-21-ALFA-ROMEO-F de Giorgio Piola."
+    }
+  ],
+  "catalogue": [
+    {
+      "year": 2016,
+      "chassis": "MP4-31",
+      "author": "Dave Love SketchFab",
+      "url": "https://sketchfab.com/3d-models/2016-mclaren-mp431-9ae094da549849659a5964f6a6baf0aa",
+      "provenance": "low",
+      "catalogueAlert": null,
+      "ratio300to700": 0.62
+    },
+    {
+      "year": 2016,
+      "chassis": "RB12",
+      "author": "Dave Love SketchFab",
+      "url": "https://sketchfab.com/3d-models/2016-redbull-rb12-d9b5ce8c5d234deeb9cb57f5029dad57",
+      "provenance": "medium",
+      "catalogueAlert": true,
+      "ratio300to700": 0.52
+    },
+    {
+      "year": 2018,
+      "chassis": "SF71H",
+      "author": "Dave Love SketchFab",
+      "url": "https://sketchfab.com/3d-models/2018-ferrari-sf71h-e54b896bd21f478f8309eecf3726700e",
+      "provenance": "medium",
+      "catalogueAlert": true,
+      "ratio300to700": 0.59
+    },
+    {
+      "year": 2018,
+      "chassis": "RB14",
+      "author": "Dave Bored SketchFab",
+      "url": "https://sketchfab.com/3d-models/2018-redbull-rb14-65e1f548c47247cd932d2c751c413601",
+      "provenance": "medium",
+      "catalogueAlert": true,
+      "ratio300to700": 0.51
+    },
+    {
+      "year": 2018,
+      "chassis": "R.S.18",
+      "author": "Dave Bored SketchFab",
+      "url": "https://sketchfab.com/3d-models/2018-renault-rs18-36ff37c900c8472c98da40a7f7256fc7",
+      "provenance": "medium",
+      "catalogueAlert": true,
+      "ratio300to700": 0.5
+    },
+    {
+      "year": 2019,
+      "chassis": "SF90",
+      "author": "valvetin",
+      "url": "https://sketchfab.com/3d-models/ferrari-f1-2019-1b050bffe4e749b586b4782ee7ff4fd0",
+      "provenance": "low",
+      "catalogueAlert": null,
+      "ratio300to700": 0.7
+    },
+    {
+      "year": 2019,
+      "chassis": "RB15",
+      "author": "Dave Love SketchFab",
+      "url": "https://sketchfab.com/3d-models/2019-redbull-rb15-0658bbd909f840afb8e32274b1e57662",
+      "provenance": "medium",
+      "catalogueAlert": true,
+      "ratio300to700": 0.62
+    },
+    {
+      "year": 2020,
+      "chassis": "F1 W11",
+      "author": "Kevin Love SketchFab",
+      "url": "https://sketchfab.com/3d-models/mercedec-f1-2020-0d97207d829441ba95952598f84e8d63",
+      "provenance": "medium",
+      "catalogueAlert": true,
+      "ratio300to700": 0.7
+    },
+    {
+      "year": 2021,
+      "chassis": "A521",
+      "author": "Abu Saif",
+      "url": "https://sketchfab.com/3d-models/2021-alpine-a521-e0641b0906824717af785eaf96c54d2b",
+      "provenance": "medium",
+      "catalogueAlert": true,
+      "ratio300to700": 0.59
+    },
+    {
+      "year": 2021,
+      "chassis": "MCL35M",
+      "author": "Excalibur",
+      "url": "https://sketchfab.com/3d-models/f1-2021-mclaren-mcl35m-967ecec37468412083c40c62b3d7234d",
+      "provenance": "medium",
+      "catalogueAlert": false,
+      "ratio300to700": 0.63
+    },
+    {
+      "year": 2021,
+      "chassis": "RB16B",
+      "author": "Dave Love SketchFab",
+      "url": "https://sketchfab.com/3d-models/2021-redbull-rb16b-81f071aa2dd04403b0b408c1b0d7b813",
+      "provenance": "medium",
+      "catalogueAlert": true,
+      "ratio300to700": 0.72
+    }
+  ],
+  "publicPreviews": [
+    {
+      "chassis": "2015-ferrari-sf15-t",
+      "title": "SF15-t WIP",
+      "author": "raff19",
+      "url": "https://sketchfab.com/3d-models/none-d40bd836808b4188a50935315496b842"
+    },
+    {
+      "chassis": "2015-lotus-f1-e23",
+      "title": "Lotus F1 E23 Hybrid",
+      "author": "Excalibur",
+      "url": "https://sketchfab.com/3d-models/none-8b7581294e1f49b982cbf4ac6528c75d"
+    },
+    {
+      "chassis": "2015-lotus-f1-e23",
+      "title": "Lotus E23 Barcelona",
+      "author": "Excalibur",
+      "url": "https://sketchfab.com/3d-models/none-d62a7b6392c64f56b278d37d46ac5914"
+    },
+    {
+      "chassis": "2015-mclaren-mp4-30",
+      "title": "McLaren Honda MP4-30",
+      "author": "Excalibur",
+      "url": "https://sketchfab.com/3d-models/none-df88f145a81845e7b6f790dfa645f3a1"
+    },
+    {
+      "chassis": "2015-mclaren-mp4-30",
+      "title": "McLaren Honda MP4-30 , revised livery.",
+      "author": "Excalibur",
+      "url": "https://sketchfab.com/3d-models/none-c4629e63f2c84548838f801eec70e867"
+    },
+    {
+      "chassis": "2015-sauber-c34",
+      "title": "Sauber C34 F1",
+      "author": "LuizZed36",
+      "url": "https://sketchfab.com/3d-models/none-62bc73e015824154b310769e72d70004"
+    },
+    {
+      "chassis": "2015-sauber-c34",
+      "title": "F1 Sauber C34",
+      "author": "Excalibur",
+      "url": "https://sketchfab.com/3d-models/none-3eb5c50258b342209f2d7a6c6987aa86"
+    },
+    {
+      "chassis": "2015-williams-fw37",
+      "title": "fw37",
+      "author": "MattDoesBlender",
+      "url": "https://sketchfab.com/3d-models/none-30e49eea3423401dabd216968dabc260"
+    },
+    {
+      "chassis": "2016-williams-fw38",
+      "title": "F1 Williams FW38",
+      "author": "Excalibur",
+      "url": "https://sketchfab.com/3d-models/none-398c612a1f5b444fad2a4b81908d0126"
+    },
+    {
+      "chassis": "2017-force-india-vjm10",
+      "title": "Force India VJM10",
+      "author": "Raiden",
+      "url": "https://sketchfab.com/3d-models/none-0234c056234048f4aae524b8839ebb94"
+    },
+    {
+      "chassis": "2017-mclaren-mcl32",
+      "title": "McLaren Honda MCL32 F1 2017",
+      "author": "Excalibur",
+      "url": "https://sketchfab.com/3d-models/none-070ab510511c4916ade23c477a766204"
+    },
+    {
+      "chassis": "2017-mercedes-f1-w08",
+      "title": "Mercedes AMG F1 W08 E-Performance",
+      "author": "el4viator",
+      "url": "https://sketchfab.com/3d-models/none-afcf163865c04de2b17562117da9b7bc"
+    },
+    {
+      "chassis": "2017-toro-rosso-str12",
+      "title": "gp_2017_str12",
+      "author": "MattDoesBlender",
+      "url": "https://sketchfab.com/3d-models/none-42c4f2d4f84743b6b7f17a4a3aecd626"
+    },
+    {
+      "chassis": "2018-force-india-vjm11",
+      "title": "VJM11 Force India 2018",
+      "author": "Raiden",
+      "url": "https://sketchfab.com/3d-models/none-f2b43ed3f77a4fb2899d1b5ba9bd8c78"
+    },
+    {
+      "chassis": "2018-haas-vf-18",
+      "title": "F1 Haas 2018",
+      "author": "TV 2",
+      "url": "https://sketchfab.com/3d-models/none-86dc03966a6e46e6970d07ad55a7d19d"
+    },
+    {
+      "chassis": "2018-mclaren-mcl33",
+      "title": "McLaren MCL33 2018",
+      "author": "stoneball",
+      "url": "https://sketchfab.com/3d-models/none-7f317b87de9848cfb13d60651dad14cb"
+    },
+    {
+      "chassis": "2018-sauber-c37",
+      "title": "Sauber C37 Subdivision 2",
+      "author": "Hyperbinary",
+      "url": "https://sketchfab.com/3d-models/none-50b4c09ece274e25bb28aafb246cd5e3"
+    },
+    {
+      "chassis": "2019-renault-rs19",
+      "title": "Formula 1 car - RS19",
+      "author": "oliwerandersson01",
+      "url": "https://sketchfab.com/3d-models/none-711cbe7f1ee84188bbf77a948003a68a"
+    },
+    {
+      "chassis": "2019-renault-rs19",
+      "title": "Renault RS19 2019 27",
+      "author": "iictest07",
+      "url": "https://sketchfab.com/3d-models/none-d79805ed134d48908333fbf90bfb909d"
+    },
+    {
+      "chassis": "2019-toro-rosso-str14",
+      "title": "str14",
+      "author": "MattDoesBlender",
+      "url": "https://sketchfab.com/3d-models/none-6337cd8f3c4b44c694e30e7186d09aef"
+    },
+    {
+      "chassis": "2020-alfa-romeo-c39",
+      "title": "Project:Apex Alfa Romeo C39",
+      "author": "xelA",
+      "url": "https://sketchfab.com/3d-models/none-aebc3e6ae02d49a18edf0198bb03519f"
+    },
+    {
+      "chassis": "2020-alphatauri-at01",
+      "title": "AlphaTauri AT01",
+      "author": "ocolocololin",
+      "url": "https://sketchfab.com/3d-models/none-4a079482c26741f3bffa99a811fb6676"
+    },
+    {
+      "chassis": "2020-ferrari-sf1000",
+      "title": "ferrari sf1000",
+      "author": "MattDoesBlender",
+      "url": "https://sketchfab.com/3d-models/none-7e01572e633f444ba584ee39c2251886"
+    },
+    {
+      "chassis": "2020-haas-vf-20",
+      "title": "haas vf-20",
+      "author": "MattDoesBlender",
+      "url": "https://sketchfab.com/3d-models/none-405629c8b9044ed9a998d436cf1dbef1"
+    },
+    {
+      "chassis": "2020-racing-point-rp20",
+      "title": "RP20 Pink Mercedes",
+      "author": "MattDoesBlender",
+      "url": "https://sketchfab.com/3d-models/none-a300e514677441659f373efe726fe309"
+    },
+    {
+      "chassis": "2020-red-bull-rb16",
+      "title": "red_bull_rb16",
+      "author": "MattDoesBlender",
+      "url": "https://sketchfab.com/3d-models/none-8aec8c47d35d4f6e8d4939590bf40e76"
+    },
+    {
+      "chassis": "2020-renault-rs20",
+      "title": "reanualt r.s.20",
+      "author": "MattDoesBlender",
+      "url": "https://sketchfab.com/3d-models/none-fe79570a654b479d846ad66f71d2b73b"
+    },
+    {
+      "chassis": "2020-williams-fw43",
+      "title": "Rokit Williams Racing FW43",
+      "author": "Excalibur",
+      "url": "https://sketchfab.com/3d-models/none-9817ec9bc406473c8320508e61f3e35c"
+    },
+    {
+      "chassis": "2021-alfa-romeo-c41",
+      "title": "c41",
+      "author": "MattDoesBlender",
+      "url": "https://sketchfab.com/3d-models/none-5ce9d3a5bd494d91b9f1ddd7bef6e44a"
+    },
+    {
+      "chassis": "2021-alphatauri-at02",
+      "title": "at02",
+      "author": "MattDoesBlender",
+      "url": "https://sketchfab.com/3d-models/none-dd43661384d74799951153b81e4b4ddd"
+    },
+    {
+      "chassis": "2021-aston-martin-amr21",
+      "title": "gp_2021_amr21",
+      "author": "MattDoesBlender",
+      "url": "https://sketchfab.com/3d-models/none-feb4a8a669b64fd4bbe358a52e4e9253"
+    },
+    {
+      "chassis": "2021-ferrari-sf21",
+      "title": "SF21",
+      "author": "MattDoesBlender",
+      "url": "https://sketchfab.com/3d-models/none-9b6c0f5ae14a4fbd9e2ce25319055fd5"
+    },
+    {
+      "chassis": "2021-mercedes-f1-w12",
+      "title": "Mercedes AMG F1 W12 E Performance 2021",
+      "author": "3D_LAND",
+      "url": "https://sketchfab.com/3d-models/none-e586353e96384dd6a306db3dd56ae7ea"
+    },
+    {
+      "chassis": "2021-williams-fw43b",
+      "title": "Williams FW43B",
+      "author": "GM25",
+      "url": "https://sketchfab.com/3d-models/none-a2c3e0b054bb4c41bedf3b3e786d29da"
+    }
+  ]
+}

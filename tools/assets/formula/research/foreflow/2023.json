@@ -1,0 +1,47 @@
+{
+  "2023-alfa-romeo-c43": {
+    "note": "C43 · Longer tip introduced in Melbourne, anchored on the first profile. Small-radius red chin, raised inboard load split from the broad outer crest.",
+    "refs": [2,1,5],
+    "cheek": [0.58,0.75,0.73,10,7],
+    "cameras": [244,65,411,2],
+    "cooler": [0,0,0],
+    "lead": [169,171,184,204,220,211,207,215,201,184,171,163],
+    "exit": [269,274,299,328,349,335,329,344,313,282,250,229],
+    "main": [211,199,223,233,34,44,19],
+    "loads": [45,34,32,24,33,38],
+    "gaps": [9,8,9],
+    "studs": [237,462,642,853],
+    "flap": [261,810,6,17],
+    "turn": [34,25,78,71,56,35,10,0]
+  },
+  "2023-haas-vf-23": {
+    "note": "VF-23 · Wide haunches, black lower lip and centre suspension on the second element. The three red planes form a descending shoulder.",
+    "refs": [2,1,5],
+    "cheek": [0.41,0.72,0.6,13,-4],
+    "cameras": [268,60,399,6],
+    "cooler": [0,0,0],
+    "lead": [172,174,185,200,214,220,214,205,198,187,171,165],
+    "exit": [271,279,294,310,337,351,339,322,302,276,250,231],
+    "main": [165,211,254,259,34,46,18],
+    "loads": [44,38,31,28,34,32],
+    "gaps": [11,9,9],
+    "studs": [190,419,688,847],
+    "flap": [228,780,6,36],
+    "turn": [43,24,53,36,27,39,12,0]
+  },
+  "2023-williams-fw45": {
+    "note": "FW45 · Low blue prow with a straight central span and an inboard heel. Mainplane follows a very shallow W before opening at the plate.",
+    "refs": [2,1,5],
+    "cheek": [0.45,0.62,0.57,9,8],
+    "cameras": [301,59,411,5],
+    "cooler": [0,0,0],
+    "lead": [178,179,185,196,198,199,209,211,199,183,168,162],
+    "exit": [277,281,307,339,348,347,348,344,322,285,251,232],
+    "main": [207,195,217,227,36,54,24],
+    "loads": [39,35,34,31,31,38],
+    "gaps": [10,9,8],
+    "studs": [199,436,640,821],
+    "flap": [214,809,7,19],
+    "turn": [30,30,58,49,42,45,9,0]
+  }
+}

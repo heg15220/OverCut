@@ -1,0 +1,89 @@
+{
+  "1999-bar-01": {
+    "mouth": [162,145,8,9],
+    "span": [43,79,100,94,71,37],
+    "waist": [101,114,125,141],
+    "crest": [27,33,55],
+    "camera": [63,10],
+    "foot": "silver",
+    "detail": "óvalo transversal bicolor con pico superior"
+  },
+  "1999-benetton-b199": {
+    "mouth": [155,161,10,12],
+    "span": [42,74,94,100,90,57],
+    "waist": [110,124,142,159],
+    "crest": [32,42,69],
+    "camera": [75,13],
+    "detail": "óvalo superior estrecho, base abombada"
+  },
+  "1999-ferrari-f399": {
+    "mouth": [167,166,4,11],
+    "span": [47,75,88,97,100,85],
+    "waist": [107,119,133,145],
+    "crest": [28,37,61],
+    "camera": [59,18],
+    "foot": "red",
+    "detail": "arco bajo sobre fondo horizontal"
+  },
+  "1999-jordan-199": {
+    "mouth": [141,164,5,10],
+    "span": [47,69,82,94,100,83],
+    "waist": [105,122,136,149],
+    "crest": [32,40,57],
+    "camera": [61,12],
+    "rim": "base",
+    "detail": "entrada vertical de laterales convergentes amarillos"
+  },
+  "1999-mclaren-mp4-14": {
+    "mouth": [167,192,14,10],
+    "span": [39,62,77,92,100,90],
+    "waist": [102,117,132,144],
+    "crest": [25,36,52],
+    "camera": [79,14],
+    "rim": "silver",
+    "detail": "triángulo alto con radio pequeño arriba"
+  },
+  "1999-minardi-m01": {
+    "mouth": [164,185,12,9],
+    "span": [32,55,75,93,100,82],
+    "waist": [109,119,137,151],
+    "crest": [27,37,59],
+    "camera": [68,16],
+    "rim": "base",
+    "detail": "vértice alto y flancos muy abiertos"
+  },
+  "1999-prost-ap02": {
+    "mouth": [162,162,7,10],
+    "span": [53,82,93,99,100,83],
+    "waist": [110,124,140,149],
+    "crest": [30,38,62],
+    "camera": [70,11],
+    "detail": "arco ancho y talón casi plano"
+  },
+  "1999-sauber-c18": {
+    "mouth": [152,165,6,11],
+    "span": [49,78,88,96,100,86],
+    "waist": [106,120,138,150],
+    "crest": [32,44,56],
+    "camera": [65,9],
+    "detail": "contorno azul oscuro de base ancha"
+  },
+  "1999-stewart-sf3": {
+    "mouth": [163,156,1,11],
+    "span": [71,86,91,96,100,90],
+    "waist": [114,134,149,158],
+    "crest": [35,45,69],
+    "camera": [71,15],
+    "foot": "red",
+    "detail": "trapecio alto con laterales casi paralelos"
+  },
+  "1999-williams-fw21": {
+    "mouth": [149,172,8,10],
+    "span": [52,79,93,99,100,83],
+    "waist": [104,117,128,148],
+    "crest": [28,38,56],
+    "camera": [74,12],
+    "rim": "gold",
+    "detail": "arco de labio dorado angosto y zócalo plano"
+  }
+}

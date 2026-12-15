@@ -113,7 +113,7 @@ Reglas:
 
 - Manager · punto de reanudación del 13/12/2026 en `wp/overtake-ai`. El objetivo es que la IA aproveche el coche en vuelta lanzada y que los cambios, la posición y el cronómetro coincidan. Los [resultados y el trabajo pendiente](docs/manager/QUALI-DRIVERS.md#dónde-retomar) incluyen la comparación con 40 curvas de OpenF1. El aviso de repetición con cascos ofrece 15 s reales y se ha corregido la vista desde el casco. La entrega de modelos del Atlas sigue en `atlas-20261213-grand-prix`.
 
-- Manager · monoplazas de F1 · 15/12/2026. Leer el [registro de monoplazas y próximos pasos](docs/manager/MONOPLAZAS-REANUDAR.md). Studio 2, índice `9d7d47f2555a313c`, cubre las 39 temporadas. Hay 378 modelos nuevos instalados, tres estudios fuera de parrilla y 153 originales protegidos. Consultar el informe de medidas y los visores para continuar el contraste de perfiles, alas y tapas motor. Preservar los cascos y mantener en pausa las dos pruebas de boxes.
+- Manager · monoplazas de F1 · 15/12/2026. Al retomar, leer el [último cierre de Studio 3](docs/manager/MONOPLAZAS-REANUDAR.md). La entrega incremental `formula-20261215-2015-2026-studio-3`, índice `9f904e620f4160cf`, actualiza 91 coches de 2015–2026. El usuario quiere la misma calidad para los 93 chasis nuevos de 1998–2009. Tienen trabajo parcial en Blender y conservan la versión jugable Studio 2. Retomar por el F2004M de 2005, los morros, pontones y el conjunto trasero según el registro. Conservar los 153 originales y los cascos. Mantener en pausa las dos pruebas de boxes.
 
 ## Proyecto
 

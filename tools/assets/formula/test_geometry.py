@@ -120,6 +120,109 @@ class Collection(unittest.TestCase):
             self.assertAlmostEqual(target, limit - 1)
             self.assertLessEqual(abs(raw - target), error)
 
+    def test_insert_keeps_cars_sharing_steering_and_wheels_independent(self):
+        from design import DATA, load
+        from publish import amend, signature
+
+        installed = load(DATA/'formula-assets.json')
+        key = '2019-mercedes-f1-w10'
+        self.assertEqual(installed, amend(installed, installed))
+        new_seat = {**installed['controls'][installed['cars'][key]['controls']], 'fixed': 'test'}
+        old_tyres = installed['profiles'][installed['cars'][key]['tyres']]
+        row = dict(installed['cars'][key], controls=0, tyres=0)
+        update = dict(installed, controls=[new_seat], profiles=[old_tyres], cars={key: row})
+        update['hash'] = signature(update)
+        merged = amend(installed, update)
+        self.assertEqual(merged['controls'][merged['cars'][key]['controls']], new_seat)
+        for k, item in installed['cars'].items():
+            for kind, field in (('controls', 'controls'), ('profiles', 'tyres')):
+                if k == key and kind == 'controls':
+                    continue
+                self.assertEqual(merged[kind][merged['cars'][k][field]], installed[kind][item[field]])
+        update['hash'] = 'mismatched'
+        with self.assertRaisesRegex(ValueError, 'checksum'):
+            amend(installed, update)
+
+    def test_individual_halo_geometry_and_seat(self):
+        from halo import fit, profile, profiles
+
+        keys = selection([str(n) for n in range(2018, 2027)])
+        self.assertEqual(len(keys), 61)
+        self.assertEqual(set(keys), {k for n in range(2018, 2027) for k in profiles(n)})
+        signatures = set()
+        for key in keys:
+            with self.subTest(key=key):
+                d = car(key)
+                mount = profile(key)
+                self.assertTrue(mount['detail'])
+                self.assertGreaterEqual(len(set(mount['views'])), 2)
+                for i in mount['views']:
+                    self.assertTrue(d.art['sources'][i]['sha256'])
+                signatures.add(tuple(mount['plan'] + mount['section'] + mount['post']))
+                fixed = d.dashY, d.headY, d.steerY
+                fit(d)
+                seat = d.cockpit.copy()
+                fit(d)
+                self.assertEqual(fixed, (d.dashY, d.headY, d.steerY))
+                self.assertEqual(d.cockpit, seat)
+                head, eye = seat['headM'], seat['eyeM']
+                self.assertGreater(d.rimZ - head[1], .035)
+                self.assertLess(d.rimZ - head[1], .10)
+                self.assertLess(head[1] + .1496, seat['armM'])
+                self.assertAlmostEqual(eye[1] - head[1], .014, places=5)
+                self.assertAlmostEqual(head[2] - eye[2], .080, places=5)
+                self.assertGreaterEqual(head[1] - d.steerZ, .12799)
+        self.assertEqual(len(signatures), len(keys))
+
+    def test_forebody_stations_provenance_and_control_surfaces(self):
+        from foreflow import profile, station, surface_height
+        from research.modern.profile_check import stations
+        from math import pi
+
+        keys = selection(['2022', '2023', '2024', '2025', '2026'])
+        self.assertEqual(len(keys), 30)
+        curves, pivots, short = set(), set(), set()
+        for key in keys:
+            with self.subTest(key=key):
+                d = car(key)
+                fit = profile(key)
+                for i in fit['refs']:
+                    self.assertTrue(d.art['sources'][i]['sha256'])
+                self.assertIn('·', fit['note'])
+                # Allow 58 mm behind and 52 mm ahead of the camera station.
+                self.assertTrue(208 <= fit['cameras'][0] <= 398)
+                tip = d.noseY - d.form['tipSetback']
+                if d.year == 2026:
+                    pivots.add(tuple(fit['bearings']))
+                else:
+                    curves.add((tuple(fit['lead']), tuple(fit['exit'])))
+                    self.assertEqual(len(fit['lead']), 12)
+                    self.assertEqual(len(fit['exit']), 12)
+                    self.assertTrue(all(5 < x < 15 for x in fit['gaps']))
+                    if d.feature('first-slot'):
+                        short.add(key)
+                        self.assertGreater(d.wingY - tip, .11)
+                    else:
+                        self.assertLess(d.wingY - tip, .08)
+                for lod in (0, 1, 2):
+                    d.lod = lod
+                    rings = d.guide['nose'] = stations(d, tip)
+                    self.assertTrue(all(r[0] > q[0] for q, r in zip(rings, rings[1:])))
+                    for row in rings[::4]:
+                        y, w, low, high, _ = row
+                        self.assertAlmostEqual(station(d, row, pi/2)[0], w)
+                        self.assertAlmostEqual(station(d, row, 0.)[2], high)
+                        self.assertAlmostEqual(station(d, row, pi)[2], low)
+                        x, _, z = station(d, row, .84*pi)
+                        self.assertAlmostEqual(surface_height(d, x, y), z, places=7)
+        self.assertEqual((len(curves), len(pivots)), (24, 6))
+        self.assertEqual(short, {
+            '2022-alfa-romeo-c42', '2022-alpine-a522', '2022-aston-martin-amr22',
+            '2022-haas-vf-22', '2022-mclaren-mcl36', '2023-haas-vf-23',
+            '2024-aston-martin-amr24', '2024-ferrari-sf-24', '2024-haas-vf-24',
+            '2024-mclaren-mcl38', '2024-mercedes-f1-w15',
+        })
+
     def test_sources_and_uncertainty(self):
         obj = SimpleNamespace(id='sample')
         obs = dict(sources=['test'], spec={'width': [1800, 0]},

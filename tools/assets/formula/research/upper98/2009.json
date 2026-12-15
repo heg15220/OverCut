@@ -1,0 +1,49 @@
+{
+  "2009-force-india-vjm02": {
+    "mouth": [156,168,8,13],
+    "span": [48,77,92,100,96,71],
+    "waist": [87,103,118,132],
+    "crest": [16,22,46],
+    "camera": [55,17],
+    "detail": "arco blanco ancho frente a aleta dorsal recortada"
+  },
+  "2009-mclaren-mp4-24": {
+    "mouth": [165,147,-5,9],
+    "span": [45,76,93,100,89,62],
+    "waist": [94,113,128,144],
+    "crest": [21,33,58],
+    "camera": [68,13],
+    "rim": "silver",
+    "bar": "black",
+    "finCamera": true,
+    "detail": "entrada baja plateada con borde superior muy curvo"
+  },
+  "2009-red-bull-rb5": {
+    "mouth": [133,164,5,13],
+    "span": [52,83,99,97,74,35],
+    "waist": [88,102,116,130],
+    "crest": [16,22,40],
+    "camera": [66,16],
+    "rim": "accent",
+    "cheek": [198,114,189,129,6,4,0,"graphite"],
+    "detail": "óvalo amarillo muy estrecho con aletas cortas"
+  },
+  "2009-toyota-tf109": {
+    "mouth": [146,188,6,13],
+    "span": [45,71,86,98,100,72],
+    "waist": [92,110,125,139],
+    "crest": [20,26,51],
+    "camera": [69,13],
+    "detail": "entrada alta y blanca de zócalo curvo"
+  },
+  "2009-williams-fw31": {
+    "mouth": [172,165,10,13],
+    "span": [41,69,86,98,100,80],
+    "waist": [93,112,124,139],
+    "crest": [20,33,48],
+    "camera": [63,15],
+    "rim": "white",
+    "cheek": [125,148,128,98,28,-7,0,"second"],
+    "detail": "triángulo blanco ancho con hombros abombados"
+  }
+}

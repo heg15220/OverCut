@@ -17,7 +17,7 @@ from .projection import Sail
 from .y2001 import att
 from .y2003 import (
     bar as bar005, hanjin, hp_flag, mclaren as mp417, r23b, sauber as c22,
-    silver_nose_tip, suisse, williams as fw25,
+    suisse, williams as fw25,
 )
 
 
@@ -77,7 +77,7 @@ def bar(b,p,d,c,l,alt):
         pin(b,[(.213,.86),(.999,.834)],ink,.016)
     elif p=='frontEnd':
         b.clear(ink)
-        letter(b,'LUCKIES',.417,.528,.714,.264,'black',white)
+        letter(b,'LUCKIES',.427,.664,.731,.281,'fast',white)
     elif p=='rearEnd':
         b.clear(ink)
         stack(b,[('MAC',.094,.413,.096,'fast',white),
@@ -210,16 +210,17 @@ def jaguar(b,p,d,c,l,alt):
         hangar(b,.494,.467,.873,.464)
     elif p=='frontWing':
         b.clear(red)
-        letter(b,'neer' if b.left else 'Pio',.594,.738,.703,.279,'fast',white)
+        # A single word crosses the centre of the scarlet primary.
+        letter(b,'Pioneer',1.,.633,1.623,.421,'fast',white)
     elif p=='frontFlap':
         b.clear(white)
-        letter(b,'UGS',.427,.588,.286,.357,'bold',BLUE)
-        path(b,[(.271,.411),(.355,.101),(.331,.387),(.325,.194),(.24,.212)],BLUE)
+        letter(b,'UGS',.421,.675,.351,.353,'bold',BLUE)
+        path(b,[(.174,.467),(.303,.121),(.274,.434),(.257,.231),(.083,.247)],BLUE)
         return True
     elif p=='frontEnd':
         b.clear(white)
-        letter(b,'HSBC',side(b,.421,-.094),.609,.482,.343,'serif',BLACK)
-        hexagon(b,side(b,.429,.273),.611,.243,.281,red)
+        letter(b,'HSBC',side(b,.438,-.119),.697,.488,.313,'serif',BLACK)
+        hexagon(b,side(b,.448,.267),.699,.221,.294,red)
     elif p=='rearEnd':
         b.clear(green)
         container(b,.463,.215,.836,.119,BLUE)
@@ -312,13 +313,12 @@ def jordan(b,p,d,c,l,alt):
         letter(b,'V10',.499,.509,.688,.073,'fast',red,WHITE)
         bridgestone(b,.502,.719,.414,.068,ink,WHITE)
         bib(b,d,.501,.857,.354,.047,'fast',ink)
-        b.oval(.5,.996,.181,.019,black)
     elif p=='frontWing':
         b.clear(ink)
         b.rect(.0,.907,1,1,'#433C35')
     elif p=='frontFlap':
         b.clear(ink)
-        letter(b,'Trust',.583,.472,.473,.571,'bold',WHITE)
+        letter(b,'Trust',.49,.491,.674,.465,'bold',WHITE)
         return True
     elif p=='frontEnd':
         b.clear(yellow)
@@ -375,29 +375,44 @@ def mclaren(b,p,d,c,l,alt):
         b.rect(0,.866,1,1,ink)
     elif p=='tub':
         b.clear(ink)
-        path(b,[(0,0),(1,0),(1,.876),(.782,.413),(.465,.112),(.0,.117)],silver)
-        path(b,[(0,.095),(.485,.083),(.739,.339),(.991,.793)],'#E3E5E8',.027)
-        path(b,[(.706,.482),((.876,.676),(.958,.709),(1,.693)),
-                (1,.995),(.936,.981),(.879,.758)],orange)
+        path(b,[(0,0),(1,0),(1,.086),(.778,.035),(.488,.037),(.196,.105),(0,.14)],silver)
+        path(b,[(.392,.103),(.724,.045),(.91,.093),(.985,.157),
+                (1,.213),(1,.983),(.966,.602),(.837,.219),(.626,.092)],orange)
         letter(b,'SIEMENS',.153,.391,.254,.189,'black',WHITE)
-        letter(b,'SAP',.731,.298,.078,.073,'black',ink)
     elif p=='sill':
         b.clear(black)
         pin(b,[(.003,.94),(.485,.91),(.942,.97)],silver,.029)
     elif p=='nose':
-        gradient(b,'#DBDBDE','#EFEFF2',0,.351)
-        gradient(b,'#EFEFF2','#BCC4CE',.352,.797)
-        silver_nose_tip(b,ink,orange)
-        letter(b,'SIEMENS',.5,.092,.742,.044,'black',ink)
-        west(b,.501,.227,.681,.083)
-        bib(b,d,.5,.386,.526,.082,'regular',ink)
-        mobil(b,.506,.521,.703,.046,ink)
-        path(b,[(.187,.618),(.832,.618),(.559,.686),(.187,.686)],'#18224A')
-        letter(b,'SAP',.437,.653,.354,.044,'black',WHITE)
-        star(b,.501,.811,.58,.076,ink)
+        gradient(b,'#DBDBDE','#F3F4F7',0,.413)
+        gradient(b,'#F3F4F7','#C6C9D3',.413,.928)
+        letter(b,'SIEMENS',.502,.164,.711,.034,'black',ink)
+        west(b,.501,.317,.704,.058)
+        bib(b,d,.5,.468,.553,.052,'regular',ink)
+        letter(b,'SIEMENS',.5,.645,.766,.023,'black',ink)
+        path(b,[(.071,.68),(.919,.68),(.607,.744),(.071,.744)],'#172446')
+        letter(b,'SAP',.416,.712,.527,.032,'black',WHITE)
+        letter(b,'Mobil',.501,.801,.762,.025,'black',ink)
+        container(b,.5,.834,.196,.03,ink)
+        letter(b,'1',.501,.834,.101,.023,'black',WHITE)
+        b.oval(.504,.943,.469,.071,'#282B35')
+        b.oval(.504,.933,.396,.031,'#DDDFE3')
+        b.oval(.504,.933,.357,.028,'#282B35')
+        path(b,[(.504,.903),(.558,.932),(.817,.95),(.504,.937),
+                (.191,.95),(.449,.932)],'#E6E7ED')
+        for s in (-1,1):
+            u=.5+s*.5
+            path(b,[(u,.748),(.5+s*.388,.912),(.5+s*.466,.984),(u,1)],ink)
+        path(b,[(0,.921),((.038,.975),(.869,.991),(1,.921)),(1,1),(0,1)],orange)
+    elif p=='frontWing':
+        b.clear('#14151A')
+        gradient(b,'#282A30','#54565A',.02,.58,False)
+        gradient(b,'#54565A',ink,.58,.91,False)
+        pin(b,[(0,.928),(.993,.936)],'#737883',.019)
     elif p=='frontFlap':
         b.clear('#191A1E')
-        pin(b,[(0,.958),(.993,.948)],'#606671',.036)
+        gradient(b,'#26292F','#91959B',0,.23,False)
+        gradient(b,'#91959B','#191A1E',.23,.846,False)
+        pin(b,[(0,.958),(.993,.948)],'#686B74',.028)
         return True
     elif p=='rearEnd':
         b.clear(black)
@@ -487,11 +502,17 @@ def minardi(b,p,d,c,l,alt):
         b.clear(black)
     elif p=='frontFlap':
         b.clear(white)
-        muermans(b,.462,.501,.603,.649)
+        # Indianapolis and the detailed Belgian GP photographs show the
+        # pale blue field with a nested square rather than a full wordmark.
+        container(b,.242,.566,.294,.636,'#8AD8F4')
+        container(b,.242,.585,.228,.555,WHITE)
+        container(b,.242,.608,.198,.496,'#24376A')
+        letter(b,'T',.243,.605,.155,.39,'serif',white)
         return True
     elif p=='frontEnd':
         b.clear(black)
-        letter(b,'BRIDGESTONE',.414,.674,.728,.199,'fast',white)
+        container(b,.432,.714,.787,.248,white)
+        bridgestone(b,.433,.713,.729,.19,BLACK)
     elif p=='rearEnd':
         b.clear(ink)
         eros(b,.445,.311,.749,.429)
@@ -589,12 +610,13 @@ def renault04(b,p,d,c,l,alt):
         imode(b,.682,.691,.1,.326,yellow)
     elif p=='frontFlap':
         b.clear(blue)
-        swirl(b,.486,.485,.326,.96,white,navy)
+        swirl(b,.314,.377,.294,.694,white,navy)
+        mild(b,.337,.811,.542,.13,navy,white)
         return True
     elif p in ('rearEnd','frontEnd'):
         b.clear(navy)
         if p=='frontEnd':
-            telefonica(b,.427,.552,.658,.398,yellow)
+            telefonica(b,.422,.68,.682,.31,yellow)
         else:
             michelin(b,.451,.114,.77,.1,white)
             pin(b,[(0,.198),(.88,.198)],yellow,.014)
@@ -652,8 +674,12 @@ def sauber(b,p,d,c,l,alt):
         b.oval(u,.932,.067,.011,WHITE)
     elif p=='frontWing':
         b.clear('#172C54')
-        b.rect(0,.102,1,.523,WHITE)
+        b.rect(0,.04,1,.121,WHITE)
         b.rect(0,.906,1,.976,'#4163A4')
+    elif p=='frontFlap':
+        b.clear(WHITE)
+        suisse(b,.322,.603,.413,.57)
+        return True
     elif p=='frontEnd':
         b.clear(teal)
         letter(b,'PETRONAS',.446,.728,.709,.241,'black',WHITE,ink,outline=4)
@@ -693,7 +719,7 @@ def williams(b,p,d,c,l,alt):
     elif p=='tub':
         b.clear(navy)
         path(b,[(.0,.0),(1,.0),(1,1),(.619,.926),(.34,.369),(.122,.084)],steel)
-        path(b,[(.0,.0),(1,.0),(1,.973),(.664,.911),(.394,.331),(.161,.074)],white)
+        path(b,[(.0,.0),(1,.0),(1,1),(.706,1),(.664,.911),(.394,.331),(.161,.074)],white)
         container(b,.166,.418,.312,.258,navy,white,.009)
         u=side(b,.166,-.118)
         b.oval(u,.418,.027,.093,white)
@@ -719,13 +745,21 @@ def williams(b,p,d,c,l,alt):
                         (u,.954+a*.38),(.5+s*.244,.954+a*.38),
                         ((.5+s*.343,.953),(.5+s*.396,.932),(x,.765-a))],k)
         bmw(b,.5,.873,.351,.061)
-        letter(b,'WILLIAMS F1',.5,.975,.315,.014,'bold',navy)
+        letter(b,'WILLIAMS F1',.5,.965,.424,.009,'bold',navy)
     elif p=='fin':
         b.clear(navy)
         path(b,[(.512,0),(1,.0),(1,.213),(.719,.123)],white)
     elif p=='frontWing':
         b.clear(white)
-        hp_flag(b,.548,.635,.472,.443,navy,white)
+        hp_flag(b,.497,.626,.679,.573,navy,white)
+    elif p=='frontFlap':
+        b.clear(navy)
+        letter(b,'Fed',side(b,.483,-.194),.506,.473,.448,'bold',white)
+        letter(b,'Ex',side(b,.483,.241),.505,.385,.454,'bold',navy,white,outline=8)
+        return True
+    elif p=='frontEnd':
+        b.clear(navy)
+        allianz(b,.418,.674,.789,.442,white)
     else:
         return fw25(b,p,d,c,l,alt)
 
@@ -745,9 +779,50 @@ ARTISTS = {
 
 
 def draw(b, part, d, c, l, alternate):
+    if part=='number' and d.id in ('2004-jaguar-r5','2004-jaguar-r5b'):
+        # The fin has the wrap of the green engine cover, leaving this
+        # otherwise unused plate for the little marks on the two uprights.
+        b.clear(c['base'])
+        hangar(b,.488,.463,.729,.507)
+        return True
+    if part=='number' and d.id in ('2004-williams-fw26','2004-toyota-tf104','2004-toyota-tf104b'):
+        _tyre_mark(b,d)
+        return True
     # 2004 engine covers gained a prescribed side area. On the R5, BAR and
     # MP4-19B the painted belt crosses the seam of the dorsal extension.
     if part=='fin' and 'finTrace' in d.form:
         b.clear(c['cover'])
         b,part=Sail(b,d),'cover'
     return paint(ARTISTS, b, part, d, c, l, alternate)
+
+
+def _tyre_mark(b,d):
+    """Small monochrome tyre emblem on the forward support or tusk."""
+    split=d.id=='2004-williams-fw26'
+    b.clear(WHITE)
+    ink='#252831'
+    x,y=(.375,.633) if split else (.489,.462)
+    sx,sy=(.128,.391) if split else (.285,.662)
+    def ring(u,v,w,h):
+        x0,y0=x+u*sx,y+v*sy
+        b.oval(x0,y0,w*sx,h*sy,ink)
+        b.oval(x0,y0,w*sx-.0034,h*sy-.0043,WHITE)
+    for sign in (-1,1):
+        for i in range(5):
+            ring(sign*(.209-.014*i),.207+i*.062,.105,.05)
+        ring(.18*sign,.493,.122,.068)
+    for i in range(5):
+        ring(0,.173-.082*i,.343-.016*i,.079)
+    for sign in (-1,1):
+        for i in range(4):
+            ring(sign*(.42-.037*i),.013-.07*i,.101,.078)
+        ring(sign*.411,.073,.082,.048)
+    ring(0,-.303,.198,.158)
+    for sign in (-1,1):
+        b.oval(x+sign*sx*.059,y-.328*sy,sx*.025,sy*.047,ink)
+    pin(b,[(x-.09*sx,y-.269*sy),(x,y-.231*sy),(x+.09*sx,y-.266*sy)],ink,.004)
+    if split:
+        container(b,.854,.711,.135,.134,WHITE,ink,.0045)
+        pin(b,[(.817,.692),(.89,.692)],ink,.009)
+        pin(b,[(.822,.711),(.884,.711)],ink,.004)
+        pin(b,[(.806,.744),(.9,.744)],ink,.004)

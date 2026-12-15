@@ -1,6 +1,6 @@
 """Original paint masks for the 2006 chassis without existing models."""
 
-from .marks import paint
+from .marks import BLACK, WHITE, bridgestone, paint
 from .cologne import toyota
 from .hinwil import bmw_sauber
 from .leafield import sa05
@@ -14,4 +14,8 @@ ARTISTS = {
 
 
 def draw(b, part, d, c, l, alternate):
+    if part=='number' and d.id=='2006-toyota-tf106b':
+        b.clear(WHITE)
+        bridgestone(b,.512,.513,.654,.608,BLACK)
+        return True
     return paint(ARTISTS, b, part, d, c, l, alternate)

@@ -168,6 +168,55 @@ def winglet(d,p,side,shape,ys,base,span,lip,dive,crest):
                 d.dive_skins.append((cols,.055))
 
 
+def front_carrier(d,wing,s,blade,single):
+    """Sweep a pair of different stays between the sprung nose and fixed
+    front blade. Orient the feet at the actual local blade incidence and
+    terminate the upper roots inside the new underside cross-sections.
+    """
+    from forebody import ring_at
+    from foreflow import profile, surface_height
+    from wings import foil_thickness
+    x0,x1,lead,aft,camber,fillet=[v*.001 for v in profile(d.id)['bearings']]
+    # AMR26 is alone here in sitting on the second element. Its attachment
+    # must stay behind the open central portion of the mainplane.
+    rear=d.tip[0]-aft
+    fore=d.tip[0]-lead
+    gauge,curvature=(.064,.032) if single else (.091,.041)
+    sides=d.level(24,16,10)
+    path=[]
+    for u in samples(d.level(16,9,5)):
+        wall=[]
+        for a in arc(sides,0.,pi*2):
+            chord=(1.-cos(a))*.5
+            v=sin(a)*(.97+.21*cos(a))
+            eta=mix(.205,.874,chord)
+            run=mix(fore,rear,chord)
+            shoulder=ring_at(d,run)[1]
+            # Straight twin supports, swept-out shoulders or integral arch,
+            # as seen in the front and top reference photographs.
+            out=x0+(x1-x0)*smooth((u-.22)/.78)
+            out+=camber*sin(pi*u)*(.48 if d.team=='racing-bulls' else .94)
+            lateral=.004-.0015*chord+fillet*((1-u)**5+2.55*u**5)
+            x=out+v*lateral
+            x=mix(x,min(shoulder*.936,x1)+v*(.005+fillet),u**6)
+            _,y,z,c,h=sample(blade,[s*x])[0]
+            y0=y-c*eta
+            z0=z+h*eta+c*(foil_thickness(eta,gauge)-4*curvature*eta*(1-eta))-.002
+            z1=surface_height(d,min(x,shoulder*.977),run)+.018
+            y=mix(y0,run,.55*u+.45*smooth(u))+.007*sin(pi*u)*(-1 if single else 1)
+            wall.append((s*x,y,mix(z0,z1,u)))
+        path.append(wall)
+    wing.grid('carbon',path,wrap=True,flip=s<0)
+    wing.poly('carbon',path[0][:-1],flip=s>0)
+    wing.poly('graphite',path[-1][:-1],flip=s<0)
+    if d.lod<2:
+        # Distinct heel and two locating washers in the fixed element.
+        wing.hose('raw',path[1][:-1],.00145,steps=6,closed=True)
+        for t in (sides//8,sides//3):
+            x,y,z=path[1][t]
+            wing.rod('graphite',(x,y,z-.003),(x+s*.003,y,z),.0044,steps=8)
+
+
 def front(d):
     """C3.10 wings, section shape defined at the blade; pivots are in metres."""
     tip,centre,hx,fh=d.tip
@@ -302,13 +351,7 @@ def front(d):
                                      'slot':travel,'incidenceRad':round(incidence,6)}
         # The AMR26 is supported at the second element (its first slot runs
         # through the centre), while the other cars land on the mainplane.
-        x=s*min(hx*.704,.079)
-        from forebody import land_pylon, support
-        _,yn,zn,cn,rn=sample(leaves[0] if single else main,[x])[0]
-        camber=(flap_skin if single else fixed_skin)[1]
-        pylon=[(x,yn-cn*f,zn+rn*f-4*cn*camber*f*(1-f)) for f in (.231,.835)]
-        pylon.extend(land_pylon(d,x,v,.014,.014) for v in (tip-.128,tip-.041))
-        support(d,wing,pylon,s,'carbon',.012)
+        front_carrier(d,wing,s,leaves[0] if single else main,single)
         plate=d.part('front_wing_ep_'+edge,(s*sidewall,y0-.382,.188),wing)
         reach,top,extension,kick=END[d.team]
         ystart=min(main[-1][1]+extension,d.wb+1.285-.375*(sidewall+.023))

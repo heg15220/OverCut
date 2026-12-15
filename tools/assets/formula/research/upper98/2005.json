@@ -1,0 +1,46 @@
+{
+  "2005-ferrari-f2004m": {
+    "mouth": [157,186,7,11],
+    "span": [47,73,86,98,100,83],
+    "waist": [98,109,124,142],
+    "crest": [19,29,48],
+    "camera": [59,12],
+    "vane": [241,49,185,118,7,3,0,"base"],
+    "detail": "arco rojo alto de paredes recogidas"
+  },
+  "2005-jordan-ej15b": {
+    "mouth": [162,169,10,10],
+    "span": [45,76,90,100,95,59],
+    "waist": [104,117,131,143],
+    "crest": [24,34,57],
+    "camera": [70,14],
+    "detail": "arco negro de hombro bajo"
+  },
+  "2005-minardi-ps04b": {
+    "mouth": [155,162,4,9],
+    "span": [54,84,99,100,81,42],
+    "waist": [108,121,134,147],
+    "crest": [26,38,62],
+    "camera": [57,10],
+    "rim": "matte",
+    "detail": "óvalo negro de base redondeada"
+  },
+  "2005-red-bull-rb1": {
+    "mouth": [163,151,7,12],
+    "span": [55,76,88,97,100,82],
+    "waist": [100,112,127,141],
+    "crest": [21,29,54],
+    "camera": [55,13],
+    "vane": [179,42,212,106,11,-8,0,"second"],
+    "detail": "entrada amarilla ancha de base casi plana"
+  },
+  "2005-toyota-tf105b": {
+    "mouth": [149,185,11,11],
+    "span": [46,72,87,98,100,78],
+    "waist": [103,112,126,143],
+    "crest": [23,32,52],
+    "camera": [69,14],
+    "rim": "second",
+    "detail": "arco alto rojo de laterales convergentes"
+  }
+}

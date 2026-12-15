@@ -57,69 +57,6 @@ def inner_endplate(d):
         project_trim(panel,'frontEnd','@coverTop',label)
 
 
-def halo_livery(d):
-    if d.form.get('rainbowCrest'):
-        return rainbow_halo(d)
-    # The upper tubes wrap from the shoulder to the front post. Follow their
-    # centreline in Y, tapering to the base colour at each end of the label.
-    from surface import spline
-    shift=d.form.get('haloHeight',.137)-.15
-    guide=spline([(-.182,-.029),(-.148,.042),(-.086,.112),(.025,.155),
-                  (.17,.177),(.321,.176),(.441,.165),(.535,.154),(.555,.15),(.56,.15)],5)
-    def map_face(x,y,z):
-        t=y-d.headY
-        if abs(x)<.122 or not -.115<t<.52:
-            return 0.,.5
-        a,b=next((a,b) for a,b in zip(guide,guide[1:]) if a[0]<=t<=b[0])
-        axis=mix(a[1],b[1],ratio(t,a[0],b[0]))+d.headZ+shift*min(1,(t+.182)/.222)
-        u=ratio(t,-.111,.518)
-        return (u if x>0 else 1-u),sat(.5+(z-axis)/.045)
-    project_trim(d.parts['Halo'],'halo','@floor',map_face)
-
-
-def rainbow_halo(d):
-    """Unroll the MCL35's continuous seven-stripe top, from arm to arm.
-
-    The crest spans a U in plan. Use distance along the curved tube as
-    the texture axis. Polar angle distinguishes the narrow top stripe
-    from the lettering on the outboard face, even through the front bend.
-    """
-    from functools import lru_cache
-    from math import atan2, dist, hypot, tau
-    from surface import spline
-    if d.feature('rainbow-halo'):
-        raise ValueError(f'{d.id} would double-paint the halo')
-    shift=d.form.get('haloHeight',.137)-.15
-    guide=spline([(-.182,.215,-.029),(-.148,.225,.042),(-.086,.242,.112),
-                  (.025,.25,.155),(.17,.234,.177),(.321,.212,.176),
-                  (.441,.177,.165),(.535,.097,.154),(.555,.052,.150),(.56,0,.15)],d.level(4,2,1))
-    path=[(x,d.headY+y,d.headZ+z+shift*min(1,(y+.182)/.222)) for y,x,z in guide]
-    segments=[]
-    total=0.
-    for (x,y,z),other in zip(path,path[1:]):
-        length=dist((x,y,z),other)
-        dx,dy,dz=(q-p for p,q in zip((x,y,z),other))
-        segments.append((x,y,z,dx,dy,dz,total,length))
-        total+=length
-
-    @lru_cache(maxsize=None)
-    def pose(x,y,z):
-        best=float('inf')
-        for a,b,c,i,j,k,s,length in segments:
-            dx,dy,dz=abs(x)-a,y-b,z-c
-            u=sat((dx*i+dy*j+dz*k)/(length*length))
-            rx,ry,rz=dx-u*i,dy-u*j,dz-u*k
-            offset=rx*rx+ry*ry+rz*rz
-            if offset<best:
-                best=offset
-                normal=(rx*j-ry*i)/max(.0001,hypot(i,j))
-                v=.5+atan2(normal,rz)/tau
-                station=.5*(s+u*length)/total
-        if best>.048**2 or station<.047:
-            return 0.,.891
-        return (station if x>0 else 1.-station),v
-
-    project_trim(d.parts['Halo'],'halo','@floor',pose,wrap=True)
 
 
 def inlet_side(d, flank, s):
@@ -162,38 +99,6 @@ def inlet_side(d, flank, s):
             flank.hose('raw',rings[4][:-1],.0018,6,closed=True)
 
 
-def floor_inlet(d,p,s):
-    """Curved outer scroll of the Venturi entrance. No extension into the tyre envelope."""
-    pos,span,top,curve,back=d.form['fence']
-    w=min(d.width/2-.133,d.podHalf+.145)
-    start=d.podY-back
-    rows=[]
-    for f in samples(d.level(28,14,7)):
-        h0=d.floorZ+.013+.101*smooth(f*.88+.12)
-        h1=d.floorZ+.066+(top-.066)*smooth((f-.02)/.626)-.061*smooth((f-.689)/.311)
-        # flanks.floor() already supplies four stationary guide vanes inside
-        # each tunnel, the outermost at .677 m. Keep the whole scroll outside.
-        x=mix(w-.023,max(pos,.707),smooth((f-.077)/.931))
-        y=start+span*f
-        rows.append([(s*(x+.021*t-.012*t*t),y-curve*t*(.541+.459*f),mix(h0,h1,t))
-                     for t in (0.,.24,.61,.914,1.)])
-    thickness=.005
-    inside=[[(x-s*thickness,y,z) for x,y,z in row] for row in rows]
-    upper=max(row[-1][2] for row in rows)
-    def uv(q,u,v):
-        t=ratio(q[1],start,start+span)
-        return (t if s>0 else 1-t),ratio(q[2],d.floorZ+.015,upper)
-    p.grid(d.finish.side('@sill',s),rows,flip=s>0,uv=uv)
-    p.grid('weave',inside,flip=s<0,tile=(1,3))
-    for k in (0,-1):
-        p.grid('raw',[inside[k],rows[k]],flip=(k==0)==(s<0))
-        p.grid('raw',[[row[k] for row in side] for side in (inside,rows)],flip=(k==0)==(s>0))
-    if not d.lod:
-        p.hose('carbon',[r[-1] for r in rows],.0038,6)
-        # Exposed, swept leading tip and two short separator ribs.
-        for k in (14,19):
-            x,y,z=inside[k][1]
-            p.rod('graphite',(x,y,z),(x-s*.109,y+.053,z-.059),.004,.003,6,oval=1.6)
 
 
 def body_slots(d, cowl, s, tree):
@@ -248,79 +153,6 @@ def camera_fairing(d, p):
         p.rod('black',(s*.059,cy,top+.018),(s*.058,cy-.005,top+.025),.004,.003,6)
 
 
-def forward_board(d, p, s):
-    """2026 floor foot, turning panels and a single chassis brace.
-
-    Section C, Appendix 1, §§6–7 and C3.5.5. XF increases rearwards here.
-    Traces are in the same frame as the reference volumes. The trim height
-    and the plan boundary apply before adding the floor-to-track offset.
-    """
-    front,back,lead,fall,bulge,seams=d.form['board26']
-    z=d.floorZ
-    def edge(xf):
-        return .883-.272*max(0.,xf-.815)
-    def cap(xf):
-        return min(.448,.199+(1.35-xf)*4/7)
-    def plate(xf,v):
-        t=ratio(xf,front,back)
-        crest=min(cap(xf),lead-fall*t**1.46)
-        h=mix(.081,crest,v)
-        x=edge(xf)-.005-.011*v-bulge*(1-smooth(t/.221))*(.1+.75*v)
-        return (s*x,d.wb-xf,z+h)
-    shoe=[]
-    for t in samples(d.level(21,12,5)):
-        xf=mix(front-.005,back+.006,t)
-        inner=.653-.021*t
-        x=edge(xf)
-        h=z+.079-.012*smooth(t)
-        shoe.append([(s*inner,d.wb-xf,h+.01),(s*(inner+.02),d.wb-xf,h),
-                     (s*(x-.014),d.wb-xf,h),(s*x,d.wb-xf,h+.006)])
-    under=[[(x,y,h-.007) for x,y,h in row] for row in shoe]
-    p.grid('weave',shoe,flip=s>0,tile=(2,6))
-    p.grid('carbon',under,flip=s<0)
-    for i in (0,-1):
-        p.grid('raw',[[row[i] for row in shoe],[row[i] for row in under]],flip=(s>0)==(i==0))
-        p.grid('carbon',[shoe[i],under[i]],flip=(s<0)==(i==0))
-    # Full-depth root follows the supporting foot. Only the upper strips
-    # split. A small aftward return exposes the leading edge of each blade.
-    breaks=[front]+seams+[back]
-    for i,(a,b) in enumerate(zip(breaks,breaks[1:])):
-        strips=[]
-        for u in samples(d.level(16,10,5)):
-            xf=mix(a,b,u)
-            strip=[]
-            for v in samples(d.level(8,5,3)):
-                gap=(.002*(1-u)**3 if i else .018*(1-u)**5)*v**1.61
-                gap-=(.003 if b!=back else .012)*u**5*v**2
-                x,y,h=plate(xf+gap,v)
-                h-=.011*(1-u)**6*v**5+.004*u**5*v**4
-                if v==0:
-                    h=z+.077-.012*smooth(ratio(xf,front,back))
-                strip.append((x,y,h))
-            strips.append(strip)
-        inner=[[(x-s*.0063,y,h) for x,y,h in row] for row in strips]
-        def board_uv(q,u,v):
-            ahead=ratio(q[1],d.wb-back,d.wb-front)
-            return (ahead if s>0 else 1-ahead),ratio(q[2]-z,.077,lead)
-        p.grid(d.finish.side('@sill',s),strips,flip=s<0,uv=board_uv)
-        p.grid('weave',inner,flip=s>0,tile=(4,2))
-        for j in (0,-1):
-            p.grid('raw',[[q[j] for q in strips],[q[j] for q in inner]],flip=(s>0)==(j==0))
-            p.grid('raw',[strips[j],inner[j]],flip=(s<0)==(j==0))
-        if not d.lod:
-            p.hose('raw',[q[-1] for q in strips],.00193,6)
-            p.hose('graphite',strips[0],.0023,6)
-    anchor=plate(.902,.747)
-    p.rod('carbon',(s*.158,d.wb-.943,.364),anchor,.0108,.0077,
-          steps=d.level(10,7,5),oval=.619,hint=(0,1,0))
-    if d.lod<2:
-        p.bulb('graphite',anchor,(.009,.014,.011),steps=d.level(10,7,5))
-        # The lower ramp folds into the exposed leading edge of the floor.
-        for j in range(3):
-            xf=1.097+.056*j
-            x=edge(xf)
-            p.rod('carbon',(s*.562,d.wb-xf,z+.086),(s*(x-.014),d.wb-xf,z+.074),
-                  .007,.005,steps=6)
 
 
 
@@ -368,9 +200,7 @@ def build(d):
         mirror_livery(d)
     if d.form.get('innerPlateText'):
         inner_endplate(d)
-    if d.halo and d.form.get('haloText'):
-        halo_livery(d)
-    if 'turning21' in d.form:
+    if not 2015<=d.year<=2021 and 'turning21' in d.form:
         from paint.modern.turning import cascade
         for s in SIDES:
             cascade(d,d.parts['Aero • flow conditioners'],s)
@@ -385,10 +215,9 @@ def build(d):
         tree=BVHTree.FromPolygons(cowl.pts,cowl.faces)
     for s in SIDES:
         if d.form.get('board26'):
-            forward_board(d,d.parts['Floor • plank and diffuser'],s)
-        if d.form.get('outerLip') or d.form.get('innerDuct'):
+            from floor22 import board
+            board(d,d.parts['Floor • plank and diffuser'],s)
+        if 'side22' not in d.guide and (d.form.get('outerLip') or d.form.get('innerDuct')):
             inlet_side(d,d.parts['Flanks • radiators'],s)
-        if d.form.get('fence'):
-            floor_inlet(d,d.parts['Floor • plank and diffuser'],s)
         if slots:
             body_slots(d,cowl,s,tree)

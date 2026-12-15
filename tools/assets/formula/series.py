@@ -11,7 +11,7 @@ import sys
 import time
 from design import HERE, CACHE, DATA, ASSETS, INDEX, research, group, load
 
-STUDIO='studio-2'
+STUDIO='studio-3'
 # Only the programs that actually create the source scene or an atlas. Running
 # an audit, changing the gallery or editing the packaging can't stale a render.
 CORE=('build','custom','design','finish','flanks','forms','hinges','instruments','livery','metrology',
@@ -94,12 +94,19 @@ def visual_hash(key,args=None):
     subgroup=HERE/'paint'/group(d['year'])
     from custom import FIRST
     files=[HERE/(mod+'.py') for mod in CORE]
+    if 1998<=d['year']<=2009:
+        files.append(HERE/'upper98.py')
+    if 2015<=d['year']<=2021:
+        files.extend([HERE/'nose15.py',HERE/'wing15.py',HERE/'side15.py'])
+    if d['year']>=2018:
+        from halo import profile
+        files.append(HERE/'halo.py')
     if d['year']==2026:
         files.append(HERE/'aero26.py')
     if d['year']>=2022:
-        files.append(HERE/'undertray.py')
+        files.extend([HERE/'undertray.py',HERE/'foreflow.py',HERE/'floor22.py',HERE/'side22.py'])
     if 2022<=d['year']<=2025:
-        files.extend([HERE/'covers.py',HERE/'aero22.py',HERE/'front22.py'])
+        files.extend([HERE/'covers.py',HERE/'aero22.py',HERE/'front22.py',HERE/'frontpaint.py'])
     if d['year']<=2021:
         files.append(HERE/'rearfoil.py')
     if 2009<=d['year']<=2021:
@@ -107,6 +114,8 @@ def visual_hash(key,args=None):
     if key in FIRST:
         files+=[HERE/'paint/reference.py']
     for path in subgroup.rglob('*.py'):
+        if path.name in ('nose22.py','nosemarks22.py','nosepaint22.py') and d['year']<2022:
+            continue
         if path.name.startswith('y') and path.name!=f"y{d['year']}.py":
             continue
         if path.name=='exposed.py' and 'exposed-engine' not in art.get('special',()):
@@ -114,6 +123,24 @@ def visual_hash(key,args=None):
         files.append(path)
     files+=[HERE/'sections.json',HERE/'envelopes.json',DATA/'balance/driver-figure.json',DATA/'balance/formula-tyres.json',DATA/'balance/tyre-markings.json']
     payload={f.relative_to(HERE.parents[2]).as_posix():sha(f) for f in sorted(files)}
+    if 1998<=d['year']<=2009:
+        from upper98 import profile as upper_profile
+        payload['upper98']=upper_profile(key)
+    if 2015<=d['year']<=2021:
+        payload['nose15']=[load(HERE/'research'/'nose15'/f'{name}.json')[key]
+                           for name in ('sections','mounting')]
+        payload['wing15']=load(HERE/'research'/'wing15'/f"{d['year']}.json")[key]
+        payload['side15']=load(HERE/'research'/'side15'/f"{d['year']}.json")[key]
+    if d['year']>=2018:
+        payload['halo']=profile(key)
+    if d['year']>=2022:
+        from foreflow import profile as fore_profile
+        payload['foreflow']=fore_profile(key)
+        payload['floor22']=load(HERE/'research'/'floor22'/f"{d['year']}.json")[key]
+        payload['side22']=load(HERE/'research'/'side22'/f"{d['year']}.json")[key]
+    if 2022<=d['year']<=2025:
+        palette=HERE/'research'/'frontpaint'/f"{d['year']}.json"
+        payload['frontpaint']=load(palette).get(key) if palette.is_file() else None
     parent=art.get('shape',{}).get('derivedFrom')
     if d['year']>=2011:
         payload['travel']=load(DATA/'balance/cameras.json')['aeroFlaps']

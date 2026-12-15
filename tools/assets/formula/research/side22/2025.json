@@ -1,0 +1,111 @@
+{
+  "2025-haas-vf-25": {
+    "variant": "VF-25 · Ocon, primeras carreras",
+    "design": "La boca ovalada de marzo lleva los dos bordes casi a la misma altura longitudinal. No se aplica el saliente superior del ajuste genérico. Superficie superior convexa y recorte lateral amplio.",
+    "source": ["3f2ac89525e6f8e4","431b1bf2b3b6ecec","c25ea9a378604bfe","bce6c9e8b06aa12f","012878d08334c046","5a67dfc75823f732","1d1bd9ab4b45b863"],
+    "sections": [
+      [106,215,211,267,7,0],
+      [336,252,174,291,15,2],
+      [521,310,142,327,27,6],
+      [734,401,128,399,48,13],
+      [914,503,130,456,75,18],
+      [1096,610,137,502,102,19],
+      [1322,691,153,551,132,22],
+      [1535,748,167,593,147,24],
+      [1715,768,198,625,181,21],
+      [1885,771,230,638,217,14],
+      [2076,765,282,641,237,7],
+      [2201,741,339,629,218,3]
+    ],
+    "profile": [531,146,101,846,0],
+    "inlet": [309,597,452,454,594,583,51,60,8],
+    "plane": [2521,104,8,19],
+    "lip": [55,123,48,31,76],
+    "tones": ["base","base","carbon","second"],
+    "foot": [551,2301,22,44,21]
+  },
+  "2025-kick-sauber-c45": {
+    "variant": "C45 · Bortoleto, pruebas",
+    "design": "Lámina superior adelantada y fina. La pared lateral se recoge casi completamente detrás de esa cresta y deja la cara inferior a la sombra. Hombro de transición larga y poca arista.",
+    "source": ["feb579eaa19c4d32","1815e66cea42308e","503a79fb6dd90fd8","904e35376418ce86","0658b5b7c025ef3f","b52220777a03c6f1","7a6de0ca5d7cd02e"],
+    "sections": [
+      [140,211,204,266,10,0],
+      [315,252,175,303,18,4],
+      [525,319,140,347,31,8],
+      [713,396,124,396,56,19],
+      [919,512,123,436,82,28],
+      [1118,604,128,478,116,43],
+      [1331,683,149,529,148,58],
+      [1516,730,176,573,183,66],
+      [1698,748,207,609,205,58],
+      [1846,755,249,631,216,39],
+      [1953,752,284,634,218,21],
+      [2037,744,338,627,211,11]
+    ],
+    "profile": [401,119,72,836,0],
+    "inlet": [305,641,490,465,597,571,29,39,12],
+    "plane": [2566,161,131,19],
+    "lip": [42,68,31,27,67],
+    "tones": ["base","base","carbon","dark"],
+    "foot": [542,2284,18,46,19]
+  },
+  "2025-mercedes-f1-w16": {
+    "variant": "W16 · Antonelli, presentación",
+    "design": "Canal en dos planos. Una ranura horizontal muy plana recorre el bajo del ala superior y otra sube casi vertical junto al monocasco con un ensanchamiento gradual. Garganta profunda y cintura arqueada con franja turquesa.",
+    "source": ["14a8576a2f47eac7","dfec9bc4acb3924c","ac1abbe287e79183","385f5fd3f2e7ab62","0da715b6a8838b09","f2a1e36a60ddb893"],
+    "sections": [
+      [77,203,222,284,10,0],
+      [322,244,171,301,17,5],
+      [509,277,141,336,29,12],
+      [743,378,126,398,49,26],
+      [936,485,125,441,79,48],
+      [1139,582,133,481,111,63],
+      [1351,676,148,519,147,81],
+      [1542,737,165,561,181,84],
+      [1701,761,192,598,207,68],
+      [1870,770,228,624,223,45],
+      [1956,759,267,629,217,27]
+    ],
+    "profile": [546,92,71,936,0],
+    "inlet": [333,632,503,491,590,578,22,37,8],
+    "plane": [2581,154,129,20],
+    "lip": [78,80,30,27,71],
+    "tones": ["second","second","carbon","carbon"],
+    "foot": [531,2297,19,45,21],
+    "stem": [322,341,13,28,193,507,89,2473],
+    "rim": "dark",
+    "stemTone": "carbon",
+    "wrapDeck": true
+  },
+  "2025-racing-bulls-vcarb-02": {
+    "variant": "VCARB 02 · Hadjar, presentación",
+    "design": "Toma horizontal poco profunda bajo una ceja saliente. Segunda boca muy estrecha junto al monocasco y dos guías cortas detrás del anclaje del espejo. Vista desde arriba con zona media ancha y canal de salida continuo.",
+    "source": ["5849abb6a9beb43e","e4d33eb5b9ee7576","0ced99f7148c33c4","f207e943f5fc910a","6fd948d977eac9a9","45c345b0b2ca4b89"],
+    "sections": [
+      [117,198,214,249,7,0],
+      [298,232,177,278,15,1],
+      [506,292,141,322,25,11],
+      [695,409,122,389,57,23],
+      [921,543,118,458,83,43],
+      [1127,636,126,505,114,61],
+      [1324,701,143,552,143,76],
+      [1547,747,168,588,173,82],
+      [1714,765,201,609,201,71],
+      [1883,768,253,617,227,49],
+      [1985,761,291,623,232,32],
+      [2052,739,334,613,224,13]
+    ],
+    "profile": [459,128,78,909,0],
+    "inlet": [342,657,485,458,582,562,27,46,14],
+    "plane": [2591,159,97,16],
+    "lip": [84,59,32,28,72],
+    "tones": ["base","base","second","dark"],
+    "foot": [575,2257,21,48,18],
+    "stem": [322,338,12,24,201,493,91,2501],
+    "vanes": [
+      [544,2194,24,105,24,7],
+      [576,2174,32,97,32,11]
+    ],
+    "stemTone": "base"
+  }
+}

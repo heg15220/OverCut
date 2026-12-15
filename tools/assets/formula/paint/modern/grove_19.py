@@ -142,15 +142,15 @@ def fw_nose(b,d):
         a.airbrush('#257EE2',f(.023,.411,abs(x-.5))*f(.771,1,y))
         a.airbrush(PAPER,f(.539-.171*y,.167,abs(x-.5))*f(.822,.566,y))
         a.finish()
-        b.word(d.number,.5,.246,.573,.118,'narrow',PAPER,BLACK,outline=7,stretch=True)
-        rokit(b,.5,.369,.69,.048,BLACK)
+        b.word(d.number,.5,.284,.573,.112,'narrow',PAPER,BLACK,outline=7,stretch=True)
+        rokit(b,.5,.384,.69,.044,BLACK)
         tick(b,.5,.454,.336,.079,BLACK)
         b.word('Rexona',.5,.517,.583,.028,'bold',BLACK,stretch=True)
         b.word('Acronis',.5,.577,.675,.029,'regular',BLACK,stretch=True)
         seal(b,.5,.645,.677,.053,BLACK)
         supplier(b,.5,.713,.691,.027,BLACK)
         orlen(b,.5,.79,.692,.079,SKY,BLACK)
-        w_mark(b,.5,.929,.428,.035,PAPER)
+        w_mark(b,.5,.968,.711,.024,PAPER)
     else:
         b.clear(PAPER)
         for s in (-1,1):
@@ -167,13 +167,13 @@ def fw_nose(b,d):
             b.path([(0,.789),(.5,.859),(1,.789),(1,1),(0,1)],PAPER)
         b.rect(0,.896,1,1,BLACK)
         w_mark(b,.5,.827,.236,.031,BLACK if last else PAPER)
-        b.word(d.number,.5,.276,.591,.128,'technical' if last else 'regular',
+        b.word(d.number,.5,.307,.591,.123,'technical' if last else 'regular',
                BLACK if last else PAPER,None if last else NAVY,outline=6,stretch=True)
-        b.word('LAVAZZA',.5,.494,.633,.028,'black',BLACK,stretch=True)
-        seal(b,.5,.693 if last else .562,.699,.057,BLACK)
-        supplier(b,.5,.581 if last else .689,.683,.026,BLACK)
+        b.word('LAVAZZA',.5,.55 if last else .539,.633,.023,'black',BLACK,stretch=True)
+        seal(b,.5,.705 if last else .592,.699,.047,BLACK)
+        supplier(b,.5,.602 if last else .688,.683,.024,BLACK)
         if not last:
-            b.word('Acronis',.5,.635,.675,.025,'regular',BLACK,stretch=True)
+            b.word('Acronis',.5,.647,.675,.021,'regular',BLACK,stretch=True)
             b.rect(.364,.723,.637,.783,NAVY)
             b.word('RBC',.5,.761,.231,.019,'serif',PAPER,stretch=True)
     nose_hardware(b,.407)

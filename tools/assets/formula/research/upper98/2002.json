@@ -1,0 +1,27 @@
+{
+  "2002-arrows-a23": {
+    "mouth": [164,160,6,12],
+    "span": [62,91,99,100,85,51],
+    "waist": [108,124,137,150],
+    "crest": [32,41,64],
+    "camera": [59,15],
+    "detail": "cúpula naranja voluminosa con talón arqueado"
+  },
+  "2002-ferrari-f2001b": {
+    "mouth": [163,174,12,11],
+    "span": [49,80,94,100,95,62],
+    "waist": [109,118,124,139],
+    "crest": [28,32,51],
+    "camera": [56,11],
+    "foot": "base",
+    "detail": "arco ancho rojo y laterales abombados"
+  },
+  "2002-jaguar-r3b": {
+    "mouth": [157,169,6,11],
+    "span": [44,74,89,99,100,74],
+    "waist": [102,115,131,148],
+    "crest": [31,36,56],
+    "camera": [62,10],
+    "detail": "boca verde de vértice redondeado y flancos curvos"
+  }
+}

@@ -110,6 +110,10 @@ def stations(d, tip):
     knots.append(section(d.wb+.150, *s['noseRoot']))
     for delta, *shape in s['noseTrace']:
         knots.append(section(tip-delta/mm, *shape))
+    if d.year>=2022:
+        from foreflow import close
+        d.tip=(tip,d.form['tip'],d.form['tipWidth'],d.form['tipDepth'])
+        return close(d, fair(d, knots, start, d.wb, tip))
     return close_tip(d, fair(d, knots, start, d.wb, tip))
 
 
@@ -121,7 +125,11 @@ def shoulder_edges(d, rows):
     middle = min(range(len(angles)), key=lambda i: abs(angles[i]-math.pi/2))
     bounds = []
     for row in rows:
-        half = [crown(row, a) for a in angles]
+        if d.year>=2022:
+            from foreflow import station
+            half = [station(d,row,a) for a in angles]
+        else:
+            half = [crown(row, a) for a in angles]
         roof = [(abs(x)*1000, (row[3]-z)*1000) for x, _, z in half[:middle+1]]
         floor = [(abs(x)*1000, (z-row[2])*1000) for x, _, z in half[:middle-1:-1]]
         bounds.append((roof, floor))

@@ -103,6 +103,12 @@ def verify_runtime(key,work,files,installed):
         check(len(layer['displacements'])==(3 if INDEX[key]['year']==2026 else
               1 if INDEX[key]['year']>=2011 else 0),'missing dynamic aero')
         check(layer['calls']>0 and layer['triangles']>0,'empty mesh in WebGL')
+        if INDEX[key]['year']>=2018:
+            p=layer['driver']
+            check(p['helmet'] and p['pilot'] and p['arcMm']>0 and p['lineMm']>0 and
+                  p['turnedLineMm']>0,'helmet envelope')
+            check(35<p['lowerMm']<100 and p['gripMm']<1,'seat or steering grip')
+            check({'visor','profile'}<=set(log['views']),'missing halo cockpit views')
     return max(a['hingeDriftMm'] for a in levels)
 
 

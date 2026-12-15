@@ -73,8 +73,8 @@ def arrows(b,p,d,c,l,alt):
         letter(b,'BRIDGESTONE',.506,.779,.627,.17,'fast',black,white,outline=7)
     elif p=='frontFlap':
         b.clear(black)
-        bulls(b,.498,.304,.372,.482)
-        letter(b,'Red Bull',.495,.736,.544,.392,'bold',RED,white,outline=7)
+        bulls(b,.498,.284,.654,.439)
+        letter(b,'Red Bull',.495,.739,.807,.322,'bold',RED,white,outline=7)
         return True
     elif p=='frontEnd':
         b.clear(orange)
@@ -142,12 +142,12 @@ def ferrari(b,p,d,c,l,alt):
     elif p=='frontWing':
         b.clear(white)
         b.rect(0,.888,1,1,red)
-        letter(b,'BRIDGESTONE',.519,.727,.628,.173,'fast',ink)
     elif p=='frontFlap':
         b.clear(white)
-        container(b,.428,.52,.417,.916,red)
-        red_phone(b,.425,.354,.088,.43,red)
-        letter(b,'vodafone',.427,.742,.33,.239,'bold',white)
+        container(b,.478,.247,.486,.46,red)
+        red_phone(b,.477,.155,.095,.217,red)
+        letter(b,'vodafone',.477,.353,.408,.126,'bold',white)
+        letter(b,'BRIDGESTONE',.496,.741,.779,.185,'fast',ink)
         return True
     elif p=='frontEnd':
         letter(b,'vodafone',.425,.669,.717,.242,'bold',white)
@@ -236,7 +236,7 @@ def jaguar(b,p,d,c,l,alt):
         b.rect(.0,.893,1,1,green)
     elif p=='frontFlap':
         b.clear(white)
-        eds(b,.445,.507,.439,.657)
+        eds(b,.486,.527,.713,.735)
         return True
     elif p=='frontEnd':
         b.clear(white)

@@ -1,0 +1,86 @@
+{
+  "1998-arrows-a19": {
+    "mouth": [170,169,4,9],
+    "span": [44,74,94,100,88,53],
+    "waist": [114,126,134,147],
+    "crest": [32,40,63],
+    "camera": [68,13],
+    "detail": "oval alto estrechado arriba, mástil claro inclinado"
+  },
+  "1998-benetton-b198": {
+    "mouth": [153,169,-6,11],
+    "span": [50,80,98,99,77,39],
+    "waist": [107,123,143,149],
+    "crest": [31,39,57],
+    "camera": [84,9],
+    "detail": "perímetro ovoidal con la mitad inferior llena"
+  },
+  "1998-ferrari-f300": {
+    "mouth": [171,170,17,10],
+    "span": [46,72,85,96,100,90],
+    "waist": [104,117,127,143],
+    "crest": [22,32,48],
+    "camera": [48,18],
+    "detail": "arco estrecho de paredes rectas y solera ancha"
+  },
+  "1998-jordan-198": {
+    "mouth": [189,129,-4,10],
+    "span": [59,91,100,87,53,24],
+    "waist": [118,130,147,156],
+    "crest": [36,45,70],
+    "camera": [71,20],
+    "rim": "red",
+    "detail": "elipse transversal roja de labios redondos"
+  },
+  "1998-minardi-m198": {
+    "mouth": [165,150,7,11],
+    "span": [65,93,98,100,85,47],
+    "waist": [113,128,140,151],
+    "crest": [37,47,66],
+    "camera": [66,6],
+    "rim": "white",
+    "foot": "red",
+    "detail": "boca ancha casi rectangular con base arqueada"
+  },
+  "1998-prost-ap01": {
+    "mouth": [180,171,14,9],
+    "span": [37,67,89,100,89,55],
+    "waist": [112,127,137,149],
+    "crest": [32,49,68],
+    "camera": [72,15],
+    "detail": "triángulo de esquinas redondeadas y hombros bajos"
+  },
+  "1998-sauber-c17": {
+    "mouth": [154,172,9,10],
+    "span": [55,84,94,100,96,68],
+    "waist": [108,122,131,142],
+    "crest": [30,39,59],
+    "camera": [73,10],
+    "detail": "base ancha plana, paredes poco abiertas"
+  },
+  "1998-stewart-sf02": {
+    "mouth": [150,175,11,12],
+    "span": [70,86,91,96,100,85],
+    "waist": [119,141,148,156],
+    "crest": [36,49,64],
+    "camera": [58,7],
+    "detail": "trapecio blanco de techo casi plano"
+  },
+  "1998-tyrrell-026": {
+    "mouth": [161,159,3,10],
+    "span": [48,76,92,100,92,71],
+    "waist": [109,122,136,151],
+    "crest": [33,46,61],
+    "camera": [78,17],
+    "rim": "black",
+    "detail": "labio negro en arco estrecho y pie en herradura"
+  },
+  "1998-williams-fw20": {
+    "mouth": [155,167,2,10],
+    "span": [55,86,100,88,59,31],
+    "waist": [111,127,139,155],
+    "crest": [35,48,68],
+    "camera": [67,12],
+    "detail": "boca roja casi circular"
+  }
+}

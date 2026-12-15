@@ -27,14 +27,28 @@ def hawk(b,x,y,w,h,ink):
     ),ink)
 
 
-def orlen(b,x,y,w,h,ink,block=None):
+def orlen(b,x,y,w,h,ink):
     s=-1 if b.left else 1
     hawk(b,x-s*w*.365,y,.257*w,h*.952,ink)
     tx=x+s*w*.141
-    if block:
-        b.rect(tx-.356*w,y-h*.39,tx+.356*w,y+h*.362,block)
-    b.word('ORLEN',tx,y,.624*w if block else .688*w,.513*h if block else .647*h,
-           'black',ink,stretch=True)
+    b.word('ORLEN',tx,y,.688*w,.647*h,'black',ink,stretch=True)
+
+
+def c41_plate(b,red,white):
+    """The white field is shorter than the eagle. Put the bird towards
+    the nose on both cheeks, keeping the lettering readable on either side.
+    """
+    b.clear(red)
+    b.rect(.053,.259,.592,.707,white)
+    b.word('ORLEN',.324,.489,.487,.302,'black',red,stretch=True)
+    icon(b,.797,.506,.292,.583,(
+        ((.006,.412),(.244,.075),(.674,.075),(.819,.225),(.698,.194),
+         (.361,.194),(.305,.264),(.104,.528)),
+        ((.314,.739),(.584,.387),(.734,.316),(.861,.331),(.937,.392),
+         (.973,.510),(.955,.598),(.897,.517),(.809,.494),(.726,.53),
+         (.374,.942),(.302,.856)),
+        ((.388,.232),(.614,.232),(.520,.364),(.444,.336)),
+    ),white)
 
 
 def adler(b,x,y,w,h,ink):
@@ -224,11 +238,13 @@ def wings(b,part,d,red,white,dark):
             b.rect(0,.944,1,1,'#C6C7CC')
         elif y==2022:
             b.clear(white)
-            hawk(b,.459,.368,.326,.277,CRIMSON)
-            b.word('ORLEN',.462,.647,.506,.128,'black',CRIMSON,stretch=True)
+            hawk(b,.417,.283,.347,.319,CRIMSON)
+            b.word('ORLEN',.398,.794,.423,.127,'black',CRIMSON,stretch=True)
+        elif y==2021:
+            c41_plate(b,red,white)
         else:
-            b.clear(white if y==2020 else red)
-            orlen(b,.498,.487,.786,.521,red if y==2020 else white,red if y==2021 else None)
+            b.clear(white)
+            orlen(b,.498,.487,.786,.521,red)
     elif part in ('frontWing','frontFlap'):
         if y==2021:
             wash(b,[(0,white),(.921,'#ECEEF0'),(1,dark)])
@@ -238,7 +254,13 @@ def wings(b,part,d,red,white,dark):
         else:
             b.clear(CARBON)
         if y==2022 and part=='frontFlap':
-            b.word('Accelleron',.547,.425,.503,.202,'italic',white,stretch=True)
+            # The paired rising bars separate the two halves of the word.
+            side=-1 if b.left else 1
+            b.word('Acce',.424-.123*side,.296,.233,.245,'italic',white,stretch=True)
+            b.word('eron',.424+.124*side,.297,.206,.244,'italic',white,stretch=True)
+            for dx in (-.011,.015):
+                x=.424+dx*side
+                pin(b,[(x-.029*side,.469),(x+.032*side,.095)],white,.026)
     elif part=='rearEnd':
         if y==2022:
             b.clear(dark)

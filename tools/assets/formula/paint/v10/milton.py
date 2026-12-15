@@ -290,7 +290,6 @@ def nosepanels(b,p,d,c):
             letter(b,'MAGNETI',.498,.786,.423,.013,'black',navy)
             letter(b,'MARELLI',.498,.8,.412,.012,'black',navy)
             b.oval(.502,.951,.186,.012,'#C9B482')
-            b.oval(.5,.988,.135,.006,BLACK)
             return
         bulls(b,.5,.136,.701,.083)
         letter(b,'Red Bull',.5,.207,.643,.045,'bold',SCARLET,WHITE,outline=6)
@@ -298,6 +297,12 @@ def nosepanels(b,p,d,c):
             michelin(b,.5,.323,.445,.024)
             bib(b,d,.502,.49,.39,.069,'bold',SCARLET,WHITE)
             letter(b,'COSWORTH',.5,.627,.438,.026,'fast',WHITE)
+            # Round nose crest above the two air feeds.
+            b.oval(.5,.95,.318,.017,'#747E92')
+            b.oval(.5,.95,.297,.015,'#CED3DC')
+            bulls(b,.5,.943,.137,.0048)
+            letter(b,'Red Bull',.5,.95,.291,.0046,'bold',SCARLET)
+            letter(b,'RACING',.5,.956,.349,.0045,'fast',navy)
         else:
             letter(b,'RENAULT',.5,.313,.551,.028,'serif',WHITE)
             bridgestone(b,.502,.437,.529,.025,WHITE)
@@ -316,10 +321,9 @@ def wings(b,p,d,c):
             red_word(b,.527,.518,.834,.617,'#DB152A')
     elif p=='frontWing':
         if year==2005:
-            b.clear(SILVER)
-            b.rect(0,.942,1,1,navy)
-            letter(b,'Bull' if b.left else 'Red',.498,.539,.757,.375,
-                   'bold',SCARLET,WHITE,outline=5)
+            b.clear(navy)
+            pin(b,[(0,.948),(.827,.91),(.988,.941)],STEEL,.024)
+            michelin(b,.54,.674,.465,.148)
         elif year==2009:
             b.clear(navy)
             path(b,[(.001,.27),(.654,.186),(.971,.398),(.886,1),(.001,1)],WHITE)
@@ -333,8 +337,10 @@ def wings(b,p,d,c):
     elif p=='frontFlap':
         b.clear(navy)
         if year==2005:
-            b.rect(0,.582,1,1,SILVER)
-            michelin(b,.721,.201,.233,.163)
+            b.clear(SILVER)
+            path(b,[(0,0),(.081,0),(.184,.78),(0,.965)],navy)
+            letter(b,'Bull' if b.left else 'Red',.513,.666,.643,.437,
+                   'bold',SCARLET,WHITE,outline=5)
         elif year==2009:
             for k in range(50):
                 b.rect(0,k/50,1,(k+1)/50,blend('#0A1643','#1C4396',k/49))

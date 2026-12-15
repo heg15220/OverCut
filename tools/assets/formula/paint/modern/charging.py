@@ -78,9 +78,9 @@ def tudor(b, x, y, w, h, ink=RED, field=PAPER):
     ),field)
 
 
-def cash(b, x, y, w, h, ink=CARBON, icon_ink='#01CE49'):
-    direction=-1 if b.left else 1
-    r=min(h*.5/b.aspect,.114*w)
+def cash(b, x, y, w, h, ink=CARBON, icon_ink='#01CE49',outboard=False):
+    direction=-1 if b.left and not outboard else 1
+    r=.101*w if outboard else min(h*.5/b.aspect,.114*w)
     u=x-direction*(w*.5-r)
     b.rect(u-r*.7,y-h*.51,u+r*.7,y+h*.51,icon_ink)
     b.rect(u-r,y-h*.37,u+r,y+h*.37,icon_ink)
@@ -203,10 +203,10 @@ def rb11(b, part, d, c):
         b.word('I N F I N I T I',.501,.09,.599,.022,'regular',PAPER,stretch=True)
         pair(b,.5,.167,.618,.074,red,yellow)
         red_type(b,.5,.229,.619,.038,red,PAPER)
-        b.word('SINGHA',.5,.313,.472,.027,'serif',PAPER,stretch=True)
-        b.oval(.5,.426,.304,.062,PAPER)
-        b.oval(.5,.426,.294,.06,blue)
-        b.word(d.number,.5,.429,.452,.074,'fast',red,PAPER,outline=6,stretch=True)
+        b.word('SINGHA',.5,.281,.472,.021,'serif',PAPER,stretch=True)
+        b.oval(.5,.361,.304,.056,PAPER)
+        b.oval(.5,.361,.294,.054,blue)
+        b.word(d.number,.5,.362,.452,.067,'fast',red,PAPER,outline=6,stretch=True)
         b.rect(.153,.515,.847,.551,red)
         total(b,.5,.533,.606,.022)
         b.word('RENAULT',.5,.588,.662,.029,'bold',PAPER,stretch=True)
@@ -221,7 +221,7 @@ def rb11(b, part, d, c):
             pin(b,wing,PAPER,.004)
         infinity(b,.5,.902,.346,.043,yellow)
         b.path([(0,.99),(.311,.987),(.689,.987),(1,.99),(1,1),(0,1)],navy)
-        panel_seams(b,(.345,.497))
+        panel_seams(b,(.298,.497))
     elif part=='frontEnd':
         b.clear(red)
         b.rect(0,0,1,.127,dark)
@@ -316,7 +316,7 @@ def red_nose(b, d, blue, red, yellow, dark):
     red_type(b,.5,.105,.579,.035,red)
     if y==2022:
         oracle(b,.5,.141,.763,.019)
-    tag(b,.5,.212,.48,.081)
+    tag(b,.5,.164 if y==2020 else .212,.48,.064 if y==2020 else .081)
     panel_seams(b,(.271,.447))
     verstappen(b,.5,.351,.69 if y<2022 else .369,.109,d.number,red)
     if y==2017:
@@ -355,8 +355,12 @@ def red_nose(b, d, blue, red, yellow, dark):
     if y==2017:
         wings(b,.5,.849,.498,.031,yellow,dark)
     elif y==2020:
-        b.word('ASTON MARTIN',.5,.881,.58,.012,'regular',dark)
-    b.oval(.5,.949,.102,.008,dark)
+        b.word('ASTON MARTIN',.5,.852,.647,.016,'regular',dark)
+    # Reserve the central rubber inspection plug on the yellow panel.
+    if y==2022:
+        b.oval(.5,.949,.102,.008,dark)
+    else:
+        b.oval(.5,.912 if y==2017 else .884,.077,.007,dark)
 
 
 def red_flank(b, part, d, blue, red, yellow, dark):
@@ -407,7 +411,7 @@ def red_flank(b, part, d, blue, red, yellow, dark):
         b.path(arc((0,.271),(.314,.659),(.394,.936),(1,.949))+[(1,1),(0,1)],dark)
         if y==2022:
             oracle(b,.585,.446,.519,.219,-.101)
-            row(b,'IBM|SIEMENS',.187,.331,.552,.033)
+            row(b,'IBM|SIEMENS',.158,.303,.552,.033)
             b.word('Tezos',.931,.407,.066,.074,'regular',PAPER)
             pin(b,[(.918,.237),(.918,.349),(.925,.362),(.936,.356),(.94,.324),
                    (.931,.305),(.924,.306),(.936,.261),(.906,.261)],PAPER,.011)
@@ -433,7 +437,9 @@ def red_flank(b, part, d, blue, red, yellow, dark):
             b.word('ASTON MARTIN',.217,.308,.21,.103,'regular',PAPER,stretch=True)
         else:
             bybit(b,.218,.314,.161,.14)
-            rauch(b,.16,.851,.141,.212)
+            # On the RB18 this mark sits on the outboard floor fence.
+            if y!=2022:
+                rauch(b,.16,.851,.141,.212)
         b.path([(.723,.321),(.769,.123),(.914,.034),(1,.011),(1,.735),(.86,.694)],yellow)
         bull(b,.779,.343,.215,.422,red,yellow,-.021)
     elif part=='cockpit':
@@ -461,7 +467,7 @@ def matte(b, part, d, c):
         if y==2020:
             mobil(b,.426,.423,.721,.405,PAPER,True)
         elif y==2022:
-            b.word('ESSO',.371,.249,.576,.19,'black',PAPER,stretch=True)
+            b.word('ESSO',.331,.226,.569,.197,'black',PAPER,stretch=True)
         else:
             b.word('ESSO',.442,.441,.72,.428,'black',PAPER,stretch=True)
     elif part in ('frontWing','frontFlap'):
@@ -469,9 +475,14 @@ def matte(b, part, d, c):
         label='Bull' if b.left else 'Red'
         if y==2022:
             if part=='frontWing':
-                b.word(label,.488,.558,.864,.713,'bold',red,stretch=True)
+                b.word(label,.355,.665,.657,.654,'bold',red,stretch=True)
+                s=-1 if b.left else 1
+                b.word('Claro',.319,.113,.504,.077,'bold',PAPER,stretch=True)
+                for start,end in [((.2,.06),(.19,.012)),((.243,.066),(.315,.021)),
+                                  ((.265,.101),(.345,.099))]:
+                    pin(b,[(.319+s*x,y) for x,y in (start,end)],PAPER,.016)
             else:
-                bybit(b,.503,.383,.377,.386)
+                bybit(b,.453,.399,.462,.408)
         else:
             b.word(label,.506,.122 if part=='frontWing' else .741,.917,
                    1.418 if part=='frontWing' else 1.078,'black',red,stretch=True)

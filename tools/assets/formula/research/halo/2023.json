@@ -1,0 +1,5 @@
+{
+  "2023-alfa-romeo-c43": {"plan":[281,176,485,2.21,225],"section":[52,50,64,54,942,4],"post":[646,18,86,33],"trim":["lip",266,16,5,"matte"],"finish":{"under":"matte"},"seat":[21,17],"views":[0,1,2],"detail":"Cinta en carbono, codos con pequeño labio unido y transición corta sobre los hombros."},
+  "2023-haas-vf-23": {"plan":[279,166,478,2.19,231],"section":[53,50,67,53,948,2],"post":[645,18,91,31],"trim":["lip",194,18,7,"carbon"],"finish":{"under":"carbon","line":"carbon","shoe":"raw"},"seat":[19,24],"views":[1,2,5,6],"detail":"Ribete oscuro sobre el brazo blanco y retorno de carbono continuo hacia la base."},
+  "2023-williams-fw45": {"plan":[275,174,484,2.08,232],"section":[54,51,65,58,939,2],"post":[650,17,101,31],"trim":["lip",330,13,5,"halo"],"finish":{"shoe":"base","under":"matte"},"seat":[21,16],"views":[0,1,2],"detail":"Brazos azules, nervio pequeño que termina antes del codo y pilar con garganta abocinada."}
+}

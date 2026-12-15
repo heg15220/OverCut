@@ -1,0 +1,256 @@
+{
+  "2022-alfa-romeo-c42": {
+    "variant": "C42 · Zhou, Spa",
+    "design": "Toma aplanada con esquinas curvas, mejilla blanca y frente cóncavo bajo el radiador. El hombro se ensancha después de la boca y conserva dos grupos de salidas a cada lado.",
+    "source": ["b9f583f5f9f26734","c2ab4410723e12ed","acf2e9476aa07caf","9a689d2e369f56c1","3b5ba79fc590c3be","699f21eb3b7cb944","a7b9583e8db234b2"],
+    "sections": [
+      [138,224,202,302,9,0],
+      [347,293,174,335,19,3],
+      [523,372,144,377,33,12],
+      [720,479,129,428,45,21],
+      [910,577,127,478,54,24],
+      [1110,636,130,505,61,23],
+      [1340,698,137,558,79,24],
+      [1550,752,152,603,106,35],
+      [1760,770,165,626,137,33],
+      [1935,761,191,629,157,18],
+      [2070,745,239,623,168,8]
+    ],
+    "profile": [567,122,105,719,0],
+    "inlet": [302,664,448,454,595,589,38,53,0],
+    "plane": [2414,112,-12,21],
+    "lip": [44,64,77,29,75],
+    "tones": ["second","second","second","dark"],
+    "foot": [516,2204,26,47,19],
+    "gills": [
+      [1255,1662,7,5,8,55,18,"graphite"],
+      [1824,1991,2,5,8,15,19,"graphite"]
+    ],
+    "panel": "carbon",
+    "inserts": [
+      [1087,1228,5,7,"carbon"],
+      [1683,1789,5,8,"carbon"],
+      [2004,2062,6,8,"carbon"]
+    ]
+  },
+  "2022-alphatauri-at03": {
+    "variant": "AT03 · Gasly, Spa",
+    "design": "Boca casi rectangular de marco blanco. El hombro se prolonga sobre una cuña inferior pronunciada y la rampa cae suavemente hacia una zaga estrecha.",
+    "source": ["8ea24d2b9b3f6ca7","83179829d3185489","5fb58927b8adb292","d11927327d126f94","0c6fa3cade28272a","b1818142758b505d","3b59aff10f4a93d6"],
+    "sections": [
+      [143,202,200,268,12,0],
+      [373,256,166,292,22,3],
+      [521,310,151,318,33,5],
+      [754,366,140,365,45,9],
+      [971,449,136,438,69,18],
+      [1134,562,142,478,81,23],
+      [1325,659,166,517,103,34],
+      [1543,728,211,553,139,32],
+      [1745,755,250,592,154,29],
+      [1989,768,307,617,171,13],
+      [2193,736,352,620,165,4]
+    ],
+    "profile": [471,91,79,718,0],
+    "inlet": [299,630,435,434,592,595,28,30,3],
+    "plane": [2542,107,14,9],
+    "lip": [35,80,40,26,72],
+    "tones": ["base","base","base","second"],
+    "foot": [508,2321,21,48,18],
+    "rim": "second"
+  },
+  "2022-alpine-a522": {
+    "variant": "A522 · Alonso, presentación azul",
+    "design": "Plano de entrada ancho, alto y cortado casi a escuadra, con tornasol azul y rampa trasera breve. La hilera superior en el radiador queda separada de las branquias de la tapa central. Ocho lamas en el hombro y otras cinco que completan las tres ranuras del capó. El panel negro de algunas pruebas de pista corresponde a otra configuración.",
+    "source": ["d0c51886c8d430d0","c8260358836987b9","c352e6eac36edeaa","8904d86c96c90aa5","35ffe139b7cecae1","108270f6f577ccfa"],
+    "sections": [
+      [211,242,196,280,8,0],
+      [404,304,152,300,18,3],
+      [570,348,130,321,25,5],
+      [748,423,128,361,47,9],
+      [935,512,125,438,61,18],
+      [1152,610,137,505,92,26],
+      [1351,679,146,555,114,41],
+      [1553,740,161,610,134,48],
+      [1757,760,179,628,157,37],
+      [1922,759,217,630,177,23],
+      [2125,751,296,626,162,9]
+    ],
+    "profile": [428,108,93,872,0],
+    "inlet": [308,681,435,435,596,595,34,29,4],
+    "plane": [2520,140,30,28],
+    "lip": [49,45,49,26,80],
+    "tones": ["base","base","carbon","dark"],
+    "foot": [519,2266,19,41,20],
+    "gills": [
+      [1518,1995,8,5,8,31,18,"base"]
+    ],
+    "chimney": [858,1198,5,595,709,12,16,10,0,"@cover"]
+  },
+  "2022-aston-martin-amr22": {
+    "variant": "AMR22 · Vettel, posterior a Barcelona",
+    "design": "El flanco ya tiene rampa y garganta inferior. El elemento lateral de impacto conserva un dintel entero sobre la toma. El labio inferior asoma bastante menos que el del RB18. La planta oblicua orienta la cintura. El hueco negro junto al baquet muestra la hilera de lamas cortas. Las salidas transversales largas son de la versión de febrero y marzo.",
+    "source": ["445fa36f60caff5c","537f810568281c72","3e42dd132914828d","ca6860e59b2fa1e1","d5e1c3a8f8cc1efe","ed249156d8ba0a7a"],
+    "sections": [
+      [121,217,206,278,8,0],
+      [332,255,177,308,21,3],
+      [565,300,145,346,35,7],
+      [761,378,134,402,53,15],
+      [975,470,138,436,82,27],
+      [1165,559,158,477,97,46],
+      [1395,669,175,519,144,71],
+      [1606,738,198,563,163,78],
+      [1809,762,226,606,192,42],
+      [1995,764,265,622,211,23],
+      [2164,752,321,624,199,8]
+    ],
+    "profile": [429,83,81,841,0],
+    "inlet": [303,689,450,428,588,583,32,49,8],
+    "plane": [2466,133,-44,27],
+    "lip": [49,46,48,32,79],
+    "tones": ["base","base","base","dark"],
+    "foot": [545,2244,22,41,17],
+    "gills": [
+      [1351,1928,15,5,6,65,21,"dark"]
+    ],
+    "panel": "carbon"
+  },
+  "2022-haas-vf-22": {
+    "variant": "VF-22 · Magnussen, Spa",
+    "design": "Extremo posterior en voladizo. Cubeta amplia con cresta exterior elevada, salida extensa de refrigeración y canal que se abre detrás de la toma. Se conserva la decoración blanca de carrera.",
+    "source": ["a7d378b331efc422","08ba6a33a686fa93","cda5cbb926582401","e904f11b8938791b","f334c04ebbb84721","f87caf1774141855"],
+    "sections": [
+      [99,212,214,287,8,0],
+      [349,294,173,339,24,7],
+      [526,413,165,381,53,20],
+      [685,532,152,424,67,48],
+      [870,618,146,468,75,78],
+      [1040,686,141,510,91,96],
+      [1280,742,136,566,103,109],
+      [1511,765,140,604,117,127],
+      [1713,772,153,631,139,119],
+      [1922,773,197,641,155,76],
+      [2075,755,246,634,161,28],
+      [2191,744,309,625,156,11]
+    ],
+    "profile": [510,89,101,819,0],
+    "inlet": [306,694,438,461,594,579,28,64,6],
+    "plane": [2520,133,28,21],
+    "lip": [47,41,72,35,87],
+    "tones": ["base","base","second","dark"],
+    "foot": [541,2263,23,39,19],
+    "gills": [
+      [1197,1981,14,5,7,72,23,"dark"]
+    ],
+    "panel": "carbon"
+  },
+  "2022-mclaren-mcl36": {
+    "variant": "MCL36 · Ricciardo, Imola",
+    "design": "Hombro corto de la primera parte de 2022. Dintel más adelantado que el borde inferior, gran radio exterior y rápido cierre tras la zona papaya. Se descarta la reforma de Francia.",
+    "source": ["c1363975fe608aeb","e34547d97a2076b5","b0c1530a2ac5c491","3fbd9c55c95e42e0","c2cb092ded9de2ef","df2b9e89dd75ec97","9eccd9c71002d210"],
+    "sections": [
+      [137,221,199,296,13,0],
+      [357,265,169,308,23,5],
+      [550,297,138,339,36,9],
+      [772,352,126,382,45,13],
+      [953,389,126,422,56,17],
+      [1145,458,132,463,69,22],
+      [1321,546,153,504,85,27],
+      [1507,635,175,550,99,26],
+      [1692,707,191,594,112,23],
+      [1915,745,222,621,146,12],
+      [2098,739,253,631,152,7],
+      [2166,718,298,624,143,4]
+    ],
+    "profile": [391,118,101,729,0],
+    "inlet": [302,621,387,402,576,572,38,79,7],
+    "plane": [2594,142,84,12],
+    "lip": [46,81,43,48,83],
+    "tones": ["base","base","carbon","second"],
+    "foot": [486,2291,20,37,18]
+  },
+  "2022-mercedes-f1-w13": {
+    "variant": "W13 · Hamilton, Baréin en adelante",
+    "design": "Entrada vertical de sección triangular, con el extremo superior muy estrecho. El hombro se mete por debajo de la estructura de impacto independiente. La parte baja recupera volumen y deja visible el canal exterior del fondo.",
+    "source": ["83957ac5d58701cc","7464539b60f868ff","97446c3eefbe1701","e78987c0c8615a4d","ee2a24b9c760b8de","0096de6bc73843a1"],
+    "sections": [
+      [158,202,198,269,9,0],
+      [369,243,156,319,11,0],
+      [568,281,139,374,19,0],
+      [773,338,134,428,27,6],
+      [992,419,130,463,42,12],
+      [1176,498,139,502,54,12],
+      [1350,558,147,538,62,11],
+      [1511,583,160,554,59,13],
+      [1684,601,170,563,54,11],
+      [1824,591,185,559,42,8],
+      [1974,557,190,554,36,4],
+      [2102,513,196,551,30,0]
+    ],
+    "profile": [637,65,57,646,113],
+    "inlet": [312,462,224,238,531,525,13,17,94],
+    "plane": [2414,45,54,11],
+    "lip": [43,35,24,24,66],
+    "tones": ["base","base","base","dark"],
+    "foot": null,
+    "gills": [
+      [1462,1878,6,6,9,-35,17,"dark"]
+    ],
+    "panel": "carbon"
+  },
+  "2022-red-bull-rb18": {
+    "variant": "RB18 · Verstappen",
+    "design": "Bandeja inferior larga, dintel muy retrasado y pronunciado vaciado bajo la toma. El lateral sale con rapidez hacia la cresta ancha y vuelve a cerrarse en la cintura.",
+    "source": ["39a892ed818e7863","2f8f2d4ecc0e6581","02027b3483cd113a","cf1d0835282e8018","bc617067dcbec7a4","5734bbb8d46b75ff"],
+    "sections": [
+      [155,210,204,262,9,0],
+      [373,245,169,290,13,4],
+      [523,302,135,341,32,12],
+      [712,389,126,383,51,19],
+      [887,493,122,436,69,28],
+      [1090,591,126,484,99,47],
+      [1291,676,135,538,136,68],
+      [1484,736,149,584,162,82],
+      [1686,764,174,615,196,72],
+      [1855,769,207,624,215,37],
+      [2013,758,241,626,227,17],
+      [2139,748,287,623,205,5]
+    ],
+    "profile": [473,108,78,921,0],
+    "inlet": [305,686,439,436,601,598,26,53,2],
+    "plane": [2450,137,-151,30],
+    "lip": [38,54,26,21,102],
+    "tones": ["base","base","base","dark"],
+    "foot": [545,2259,22,58,19],
+    "cut": 75
+  },
+  "2022-williams-fw44": {
+    "variant": "FW44 · Latifi, Spa",
+    "design": "Evolución estrenada en Silverstone. Cubierta larga frente a la del lanzamiento, soporte de espejo sobre el hombro y labio inferior avanzado. Las lamas de la tapa son independientes.",
+    "source": ["fd2be13f14d5e482","b7b33be0e609414b","121c85f9d10fd351","78143f686102d712","5c1c66653461a29d","09ca868ba4d634cd"],
+    "sections": [
+      [106,215,213,268,11,0],
+      [327,243,177,286,23,3],
+      [545,295,136,328,33,8],
+      [723,368,129,369,46,14],
+      [931,463,133,419,63,23],
+      [1112,545,137,462,87,31],
+      [1325,638,149,527,105,49],
+      [1513,699,167,562,131,45],
+      [1680,742,182,588,157,31],
+      [1872,756,205,613,176,21],
+      [2042,755,251,621,183,12],
+      [2194,734,312,610,165,5]
+    ],
+    "profile": [523,113,89,711,0],
+    "inlet": [301,668,451,448,592,579,31,37,9],
+    "plane": [2497,137,-61,24],
+    "lip": [43,52,61,25,81],
+    "tones": ["second","second","dark","dark"],
+    "foot": [521,2289,21,48,19],
+    "cut": 26,
+    "inserts": [
+      [1466,1513,5,6,"second"],
+      [1561,1611,5,6,"second"]
+    ]
+  }
+}

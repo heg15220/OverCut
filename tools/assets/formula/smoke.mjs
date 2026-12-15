@@ -21,6 +21,17 @@ const option=(flag,otherwise)=>process.argv.includes(flag)?process.argv[process.
 const levels=option('--levels',['hero','lod0','lod1','lod2']);
 const views=option('--views',['hero','eye','back']);
 const installed=process.argv.includes('--installed');
+const withDriver=process.argv.includes('--driver');
+const localData=file=>JSON.parse(fs.readFileSync(path.join(front,'src/modules/overcutManager/data',file),'utf8').replace(/^\uFEFF/,''));
+function testDriver(spec){
+  if(!withDriver||spec.year<2018)return null;
+  const entry=localData('seasons/'+spec.year+'.json').entries.find(
+    e=>e.teamId===spec.teamRef && String(e.carNumber)===String(spec.number));
+  if(!entry)throw Error('Missing season entry '+spec.id);
+  const guide=JSON.parse(fs.readFileSync(path.join(here,'research/modern/'+spec.year+'.json'),'utf8'));
+  const [color,color2]=guide[spec.id].colors;
+  return {driverId:entry.driverId,year:spec.year,team:{id:spec.teamRef,color,color2}};
+}
 const catalog=JSON.parse(fs.readFileSync(path.join(here,'catalog.json'),'utf8'));
 const idsOnDisk=new Set(catalog.filter(x=>x.entered&&!x.existing).map(x=>x.id));
 const ids=process.argv.includes('--all')?catalog.filter(row=>!row.existing).map(row=>row.id):process.argv.slice(3)
@@ -28,6 +39,16 @@ const ids=process.argv.includes('--all')?catalog.filter(row=>!row.existing).map(
   .flatMap(id=>id.length===4?catalog.filter(x=>x.year===+id&&!x.existing).map(x=>x.id):[id]);
 if(!ids.length)throw Error('At least one car required');
 const files=new Map([['/bundle.js',output]]);
+if(withDriver){
+  const helmets=localData('manager-helmets.json');
+  const wear=localData('manager-racewear.json');
+  for(const entry of [...helmets.helmets,...helmets.bodies,...Object.values(wear.bodies).map(lods=>({lods}))]){
+    for(const {file} of entry.lods){
+      if(!/^(?:helmets|driver)\/[a-zA-Z0-9._-]+\.glb$/.test(file))throw Error('Unexpected equipment path '+file);
+      files.set('/manager-assets/'+file,path.join(front,'public/manager-assets',file));
+    }
+  }
+}
 for(const base of ['basis_transcoder.js','basis_transcoder.wasm']){
   files.set('/manager-assets/basis/'+base,path.join(front,'public/manager-assets/basis',base));
 }
@@ -84,8 +105,12 @@ try{
     const delivery=JSON.parse(fs.readFileSync(path.join(dir,'delivery.json')));
     if(spec.id!==id)throw Error('Mismatched geometry');
     const records=[];
+    const driver=testDriver(spec);
+    const activeViews=driver?views:views.filter(v=>
+      !['profile','bow','podium','visor','cockpitHigh','headon','grips'].includes(v));
+    if(!activeViews.length)activeViews.push('hero');
     for(const level of levels){
-      const params={spec,level,views:level===levels[0]?views:['hero'],installed:installed&&idsOnDisk.has(id)};
+      const params={spec,level,driver,views:level===levels[0]?activeViews:['hero'],installed:installed&&idsOnDisk.has(id)};
       const {shots,stat}=await page.evaluate(opts=>window.inspectVehicle(opts),params);
       if(!stat.sha256.startsWith(delivery[level].sha256)||stat.bytes!==delivery[level].bytes)
         throw Error('WebGL loaded different bytes for '+id+' '+level);
@@ -97,7 +122,7 @@ try{
     }
     if(failures.length)throw Error(failures.join('; '));
     fs.writeFileSync(path.join(dir,installed?'webgl-installed.json':'webgl-check.json'),JSON.stringify({
-      files:delivery,records,views
+      files:delivery,records,views:activeViews
     },null,2));
   }
   if(failures.length)throw Error(failures.join('; '));

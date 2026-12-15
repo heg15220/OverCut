@@ -1,0 +1,105 @@
+{
+  "2022-alfa-romeo-c42": {
+    "sources": ["b9f583f5f9f26734", "9a689d2e369f56c1", "acf2e9476aa07caf", "c2ab4410723e12ed", "a7b9583e8db234b2", "699f21eb3b7cb944"],
+    "reading": "C42 de apertura. Carbono, Acce//eron blanco en la hoja superior y punta de placa blanca con águila y ORLEN rojos. La vista de Imola añade Vauld en la segunda hoja. Dejo esa variante fuera del acabado inicial confirmado por la cenital de estudio.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["@frontWing", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 1], [0, 0.21], [0.21, 0.43], [0.43, 1]],
+    "@frontWing": [85, 958],
+    "@frontFlap": [82, 955],
+    "skew": [0, 0, 0, 8],
+    "lip": ["white", 0.28, 0.72]
+  },
+  "2022-alphatauri-at03": {
+    "sources": ["8ea24d2b9b3f6ca7", "d11927327d126f94", "5fb58927b8adb292", "83179829d3185489", "b1818142758b505d", "3b59aff10f4a93d6"],
+    "reading": "AT03 de Spa. ALPHA fina y TAURI gruesa en blanco invierten el fondo claro de presentación. La cenital de carrera conserva FITS BODY a un lado y AND MIND al otro. ZIBA Foods encima de la aleta y dominio web debajo. Epicor con el tricolor italiano en la cara opuesta.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["@frontWing", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 0.584], [0, 0.397], [0.397, 0.727], [0.727, 1]],
+    "@frontWing": [81, 953],
+    "@frontFlap": [94, 951],
+    "inboard": ["@frontWing", 0.637, 1],
+    "lip": ["steel", 0.276, 0.724]
+  },
+  "2022-alpine-a522": {
+    "sources": ["d0c51886c8d430d0", "8904d86c96c90aa5", "c352e6eac36edeaa", "c8260358836987b9", "88e713872ebef580", "108270f6f577ccfa", "78154b1d5d288f61"],
+    "reading": "A522 azul de carrera. Perfiles rosa y logotipo BWT azul con orla blanca sobre carbono visto, lejos del plano azul de presentación. Panel exterior Mandiant por debajo de la aleta y Plug blanco dentro de la placa.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["carbon", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 1], [0, 0.38], [0.38, 0.68], [0.68, 1]],
+    "@frontFlap": [94, 943],
+    "inboard": ["@frontWing", 0, 1],
+    "skew": [0, 0, 1, -2]
+  },
+  "2022-aston-martin-amr22": {
+    "sources": ["445fa36f60caff5c", "ca6860e59b2fa1e1", "3e42dd132914828d", "537f810568281c72", "58acdb8e07360057", "6b3f8eb22d97f4de", "ed249156d8ba0a7a"],
+    "reading": "AMR22 con el acabado posterior a Barcelona. La vista elevada confirma cognizant en el plano delantero con cuña lima y aramco en blanco sobre el tercer elemento. Se conserva la placa BOSS de las fotos de carrera y Peroni 0.0 en su cara interior. La geometría parte del paquete temprano.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["@frontWing", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 0.604], [0, 0.362], [0.362, 0.783], [0.783, 1]],
+    "@frontWing": [79, 958],
+    "@frontFlap": [90, 958],
+    "inboard": ["@frontWing", 0.637, 1],
+    "rim": "accent",
+    "lip": ["steel", 0.335, 0.665],
+    "skew": [-12, 0, 6, 0]
+  },
+  "2022-haas-vf-22": {
+    "sources": ["a7d378b331efc422", "e904f11b8938791b", "cda5cbb926582401", "08ba6a33a686fa93", "6e9b28ab1171fba0", "f87caf1774141855"],
+    "reading": "VF-22 blanco sin Uralkali. Dos logotipos HAAS completos sobre las tres palas rojas. Franja negra bajo la nariz y cinta clara corta en el eje del plano principal. El texto FIA de la toma elevada corresponde a un test, de modo que solo se conserva la cinta. Placa blanca, borde rojo y Haas Tooling.",
+    "centre": ["@frontWing", "carbon"],
+    "coats": ["@frontWing", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 1], [0, 0.409], [0.409, 0.701], [0.701, 1]],
+    "@frontWing": [79, 946],
+    "@frontFlap": [94, 946],
+    "outer": [0, 0.8],
+    "strip": [0.82, 1],
+    "skew": [0, 0, 3, -7]
+  },
+  "2022-mclaren-mcl36": {
+    "sources": ["c1363975fe608aeb", "3fbd9c55c95e42e0", "b0c1530a2ac5c491", "e34547d97a2076b5", "df2b9e89dd75ec97", "fe5638ff776ab3ee"],
+    "reading": "MCL36 en Imola. En la cara de las dos primeras palas papaya, VELO negro. Plano delantero limpio, con retorno al negro antes del morro corto. En la placa se distinguen la firma negra exterior y la blanca interior con flecha, visibles simultáneamente en tres cuartos. Se descarta el logotipo central de la presentación.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["carbon", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 1], [0, 0.396], [0.396, 0.711], [0.711, 1]],
+    "@frontFlap": [93, 956],
+    "inboard": ["@frontWing", 0, 1],
+    "skew": [0, 3, -4, -1]
+  },
+  "2022-mercedes-f1-w13": {
+    "sources": ["83957ac5d58701cc", "e78987c0c8615a4d", "97446c3eefbe1701", "7464539b60f868ff", "0f8b6be084f3842b"],
+    "reading": "W13 de Imola. Fondo plata alrededor de TeamViewer con el borde delantero y la esquina del lateral en carbono. La pala verde se estrecha al volver hacia el eje. PETRONAS arriba, Syntium debajo en tinta oscura, IWC en la cara exterior. INEOS en blanco ocupa el interior burdeos de las placas.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["@frontWing", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 0.62], [0, 0.32], [0.32, 0.68], [0.68, 1]],
+    "@frontWing": [72, 948],
+    "@frontFlap": [88, 948],
+    "skew": [-8, 0, 0, 0],
+    "lip": ["brushed", 0.34, 0.66],
+    "inboard": ["@frontWing", 0.645, 1]
+  },
+  "2022-red-bull-rb18": {
+    "sources": ["39a892ed818e7863", "cf1d0835282e8018", "02027b3483cd113a", "2f8f2d4ecc0e6581", "a3b92556ac8830d1", "5734bbb8d46b75ff"],
+    "reading": "RB18 de carrera. Las letras rojas de Red y Bull atraviesan la primera ranura desde el borde delantero. BYBIT con la I amarilla sobre el par de hojas restantes. ESSO en la cara exterior de esta versión, Claro y las tres rayas en la interior.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["@frontWing", "@frontWing", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 0.346], [0.346, 0.676], [0, 0.575], [0.575, 1]],
+    "@frontWing": [88, 961],
+    "@frontFlap": [89, 958],
+    "inboard": ["@frontWing", 0.706, 1],
+    "lip": ["brushed", 0.176, 0.824]
+  },
+  "2022-williams-fw44": {
+    "sources": ["fd2be13f14d5e482", "78143f686102d712", "121c85f9d10fd351", "b7b33be0e609414b", "0b7c139180723101", "e6a94b77ca7a7a0e", "09ca868ba4d634cd"],
+    "reading": "FW44 de Spa. Filetes rojo exterior y celeste interior que terminan en punta bajo el arco de la nariz. Marca FIA central visible en las dos cenitales. Acronis sobre la aleta y cartucho #CyberFit debajo, sin duplicar la franja celeste del plano en la placa. La cara interior se reserva para Financial Times.",
+    "centre": ["@frontWing", "carbon"],
+    "coats": ["@frontWing", "matte", "matte", "matte"],
+    "rows": [[0, 1], [0, 0.337], [0.337, 0.652], [0.652, 1]],
+    "@frontWing": [74, 954],
+    "outer": [0, 0.8],
+    "strip": [0.82, 1],
+    "lip": ["graphite", 0.29, 0.71],
+    "inboard": ["@frontFlap", 0, 1],
+    "rim": "accent"
+  }
+}

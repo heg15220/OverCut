@@ -1,0 +1,50 @@
+{
+  "2026-alpine-a526": {
+    "note": "A526 · High square blue end under a broad pink cap, two near-vertical supports close to the nose flanks and a very deep valley in the movable planes.",
+    "refs": [2,1,5],
+    "cheek": [0.41,0.63,0.55,6,-5],
+    "cameras": [261,64,419,6],
+    "cooler": [0,0,0],
+    "bearings": [82,75,38,151,8,2]
+  },
+  "2026-aston-martin-amr26": {
+    "note": "AMR26 · Wide, almost square green chisel over the second plane. Thin, oblique rear supports leave the low first profile uninterrupted.",
+    "refs": [2,1,5],
+    "cheek": [0.36,0.54,0.48,10,-8],
+    "cameras": [288,59,414,3],
+    "cooler": [0,0,0],
+    "bearings": [77,97,57,152,11,1]
+  },
+  "2026-haas-vf-26": {
+    "note": "VF-26 · White raised round nose with a small red border. The attachment wraps the outside of the black tip and flares onto the mainplane.",
+    "refs": [1,2,5],
+    "cheek": [0.54,0.67,0.67,11,7],
+    "cameras": [302,51,413,2],
+    "cooler": [0,0,0],
+    "bearings": [108,92,42,158,13,3]
+  },
+  "2026-mclaren-mcl40": {
+    "note": "MCL40 · High-set carbon chin and small oval duct in the lower lip. Two outboard curved supports wrap the flanks, with a central pair of actuators.",
+    "refs": [2,1,5],
+    "cheek": [0.46,0.79,0.69,12,10],
+    "cameras": [242,73,429,2],
+    "cooler": [33,12,0],
+    "bearings": [109,87,46,137,10,2]
+  },
+  "2026-racing-bulls-vcarb-03": {
+    "note": "VCARB 03 · Downturned dark end to the yellow cap, parallels narrow ahead of the actual wing and separate outboard actuators.",
+    "refs": [2,1,5],
+    "cheek": [0.48,0.71,0.64,9,4],
+    "cameras": [270,57,412,3],
+    "cooler": [0,0,0],
+    "bearings": [82,79,31,171,8,2]
+  },
+  "2026-williams-fw48": {
+    "note": "FW48 · Broad flat-topped tip, early turn into steep blue shoulders. Twin swept-back stays and fixed inboard section of the moving wing.",
+    "refs": [0,1,6],
+    "cheek": [0.35,0.63,0.6,6,-7],
+    "cameras": [268,67,415,6],
+    "cooler": [0,0,0],
+    "bearings": [86,100,66,156,9,3]
+  }
+}

@@ -187,6 +187,17 @@ def silver(b, part, d, c):
         b.clear(black)
         if nostrils and not vjm09:
             b.word('INTER',.631,.504,.318,.496,'bold',PAPER,stretch=True)
+        elif not vjm09:
+            # Montreal, early long nose. This spare panel sits on the
+            # central plane below the nose, not on the adjustable blades.
+            b.word('FIA',.351,.296,.071,.074,'fast',PAPER,stretch=True)
+            b.word('ACTION',.519,.296,.241,.077,'black',PAPER,stretch=True)
+            b.word('FOR ROAD SAFETY',.505,.385,.391,.072,'regular',PAPER,stretch=True)
+            b.path(arc((.367,.301),(.119,.329),(.368,.502),(.571,.602))
+                   +[(.503,.622),(.401,.551),(.365,.578),(.327,.56),
+                     (.372,.519),(.291,.513),(.278,.495),(.349,.476)]
+                   +arc((.349,.476),(.241,.411),(.177,.324),(.367,.306)),PAPER)
+            b.path([(.306,.449),(.728,.438),(.721,.448),(.38,.487)],PAPER)
     elif part=='rearEnd':
         b.clear(black)
         quaker(b,.463,.312,.773,.177)
@@ -423,9 +434,9 @@ def pink(b, part, d, c):
             supplier(b,.5,.663,.638,.035,dark)
             quaker(b,.5,.734,.272,.048,dark,False)
         elif y==2018:
-            b.path([(0,.101),(.102,.157),(.884,.172),(1,.056),(1,.264),(0,.264)],PAPER)
-            bwt(b,.5,.209,.752,.071,blue)
-            hype(b,.5,.328,.635,.066,dark)
+            b.path([(0,.14),(.102,.213),(.884,.218),(1,.091),(1,.299),(0,.299)],PAPER)
+            bwt(b,.5,.258,.752,.059,blue)
+            hype(b,.5,.347,.635,.057,dark)
             b.word('URALKALI',.5,.406,.548,.021,'regular',dark,stretch=True)
             pin(b,[(.24,.432),(.76,.432),(.76,.483),(.24,.483),(.24,.432)],dark,.0014)
             b.word('SOFINA',.5,.458,.471,.026,'bold',dark,stretch=True)
@@ -590,12 +601,12 @@ def rp20(b, part, d, c):
         b.clear(field)
         b.word('BOMBARDIER',.5,.063,.583,.027,'bold',dark,stretch=True)
         claro(b,.5,.136,.577,.061,'#A22657')
-        b.word(d.number,.5,.263,.579,.117,'narrow','#BD155F',PAPER,outline=7,stretch=True)
+        b.word(d.number,.5,.349,.625,.112,'narrow','#BD155F',PAPER,outline=7,stretch=True)
         panel_seams(b,(.179,.413))
-        drop(b,.5,.493,.438,.073,blue)
-        bwt(b,.5,.579,.718,.048,blue)
-        jcb(b,.5,.675,.512,.033,False)
-        b.word('telcel',.5,.733,.501,.027,'fast',dark,stretch=True)
+        drop(b,.5,.551,.438,.067,blue)
+        bwt(b,.5,.624,.718,.045,blue)
+        jcb(b,.5,.687,.512,.03,False)
+        b.word('telcel',.5,.738,.501,.027,'fast',dark,stretch=True)
         supplier(b,.5,.786,.641,.03,dark)
         b.rect(.353,.826,.647,.871,dark)
         b.word('K',.5,.844,.238,.027,'italic',field)

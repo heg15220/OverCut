@@ -542,35 +542,13 @@ def camera_mast(d):
 
 
 def barcelona_09(d,s):
-    """RB5, external camera pods, mirror vane and independent outer foil.
+    """RB5, Barcelona-spec independent outer foil.
 
     The upright carrying the foil is set into the main plane, at a station
     defined on the actual blade so its height follows the Y250 transition.
     """
     from wings import foil_thickness, section
     from hinges import sample
-    p=d.part('Monocoque • nose')
-    tip=d.tip[0]
-    root=min(d.guide['nose'],key=lambda r:abs(r[0]-tip+.318))
-    y,w,lo,hi,_=root
-    z=mix(lo,hi,.617)
-    mount=s*(w-.016)
-    end=s*(w+.14)
-    section(p,[(mount,y+.041,z,.087,.013),(s*(w+.048),y+.029,z+.004,.081,.017),
-               (end,y+.024,z+.004,.066,.015)],'graphite','carbon',t=.331,camber=.015,fwd=s<0)
-    p.rod('matte',(end,y-.009,z+.009),(end+s*.004,y-.009,z+.009),.014,
-          steps=d.level(12,9,7),oval=1.99,hint=(0,0,1))
-    if not d.lod:
-        p.rod('glass',(end-s*.026,y+.014,z+.006),(end-s*.026,y+.028,z+.006),
-              .0082,steps=10,oval=.844)
-    # The triangular plates on either side of the inlet are black, not
-    # yellow extensions of the chimney. They sit below the T-camera.
-    q=d.part('Power unit • cowl')
-    h=d.backbone
-    a=d.backY-.096
-    section(q,[(s*.066,a+.042,h-.081,.115,.008),
-               (s*.133,a+.026,h-.086,.103,.015),(s*.204,a+.032,h-.094,.08,.019)],
-            'graphite','carbon',t=.185,camber=.017,fwd=s<0,detail=True)
     # A single, long auxiliary element carries the whole wordmark. There
     # is light between the leading edge and the mainplane below.
     p=d.part('front_wing_ep_'+('r' if s>0 else 'l'))
@@ -603,34 +581,60 @@ def centre_fw26(d):
     FedEx flaps and leaves a passage under the end of the nose. Geometry
     is part of the detachable front wing, including the two dark stays.
     """
-    from wings import front_section, half_span, section
-    from hinges import stacked_blade
+    from wings import section
+    from hinges import sample, stacked_blade
     p=d.part('front_wing')
     front=d.aero_section['front']
-    inner=front['profile'][0]
-    low,high=[leaf[0] for leaf in front['leaves']]
-    x=abs(inner[0])
-    span=half_span(d)
-    # The centre of the primary blade has three stations. Use that
-    # exact piecewise surface for slot height instead of a second spline.
-    y0,z0=front_section(d,0.)
-    y1,z1=front_section(d,.118/span)
-    bed=[]
-    wanted=[]
-    for t in samples(d.level(16,10,6)):
-        a=(2*t-1)*x
-        u=abs(a)/.118
-        y,z=mix(y0,y1,u),mix(z0,z1,u)
-        bed.append((a,y,z,inner[3],inner[4]))
-        crown=(abs(a)/x)**2
-        nose=y-inner[3]+.021
-        aft=high[1]-high[3]+.008*(1.-crown)
-        start=z+inner[4]+.011
-        finish=high[2]+high[4]-.006*(1.-crown)
-        wanted.append((a,nose,start,nose-aft,finish-start))
-    ribs,gaps=stacked_blade(bed,wanted,True,.0108,shapes=((.103,.034),(.059,.017)))
+    if 'grids' in front:
+        low,high=[leaf[0] for leaf in front['leaves']]
+        if low[0]!=high[0]:
+            raise ValueError(f'{d.id} central blade does not meet both flaps')
+        x=abs(low[0])
+        # Carry every actual station of the spoon, in both directions. The
+        # varying chord and rise of the lower element control the central slot.
+        right=[row for row in front['profile'] if 0<=row[0]<=x]
+        cuts=sorted({row[0] for row in right} | {u*x for u in samples(d.level(9,5,3))})
+        side=sample(right,cuts)
+        profiles=[(-u,*row) for u,*row in side[:0:-1]]+[tuple(q) for q in side]
+        bed=[]
+        wanted=[]
+        for a,y,z,c,h in profiles:
+            bed.append((a,y,z,c,h))
+            crown=(abs(a)/x)**2
+            nose=y-c+.017
+            aft=high[1]-high[3]+.008*(1.-crown)
+            start=z+h+.011
+            finish=high[2]+high[4]-.006*(1.-crown)
+            wanted.append((a,nose,start,nose-aft,finish-start))
+        ribs,gaps=stacked_blade(bed,wanted,True,.0108,shapes=((.096,.034),(.059,.017)))
+    else:
+        from wings import front_section, half_span
+        inner=front['profile'][0]
+        low,high=[leaf[0] for leaf in front['leaves']]
+        x=abs(inner[0])
+        span=half_span(d)
+        # The centre of the primary blade has three stations. Use that
+        # exact piecewise surface for slot height instead of a second spline.
+        y0,z0=front_section(d,0.)
+        y1,z1=front_section(d,.118/span)
+        bed=[]
+        wanted=[]
+        for t in samples(d.level(16,10,6)):
+            a=(2*t-1)*x
+            u=abs(a)/.118
+            y,z=mix(y0,y1,u),mix(z0,z1,u)
+            bed.append((a,y,z,inner[3],inner[4]))
+            crown=(abs(a)/x)**2
+            nose=y-inner[3]+.021
+            aft=high[1]-high[3]+.008*(1.-crown)
+            start=z+inner[4]+.011
+            finish=high[2]+high[4]-.006*(1.-crown)
+            wanted.append((a,nose,start,nose-aft,finish-start))
+        ribs,gaps=stacked_blade(bed,wanted,True,.0108,shapes=((.103,.034),(.059,.017)))
     front['centreFlap']=ribs
     front['gapsMm'].append(gaps)
+    n=d.level(7,5,3)
+    front['centreGrid']=(len(p.pts),len(ribs),n,n)
     section(p,ribs,'base','carbon',t=.059,camber=.017,detail=True)
     for sign in SIDES:
         # A thin tapered closure at the transition to the double slot.
@@ -644,8 +648,28 @@ def centre_fw26(d):
         p.hose('raw',[(a,y-c,z+h) for a,y,z,c,h in ribs],.00145,5)
 
 
+def legacy_camera_09(d,s):
+    from wings import section
+    p=d.part('Monocoque • nose')
+    tip=d.tip[0]
+    root=min(d.guide['nose'],key=lambda r:abs(r[0]-tip+.318))
+    y,w,lo,hi,_=root
+    z=mix(lo,hi,.617)
+    mount=s*(w-.016)
+    end=s*(w+.14)
+    section(p,[(mount,y+.041,z,.087,.013),(s*(w+.048),y+.029,z+.004,.081,.017),
+               (end,y+.024,z+.004,.066,.015)],'graphite','carbon',t=.331,camber=.015,fwd=s<0)
+    p.rod('matte',(end,y-.009,z+.009),(end+s*.004,y-.009,z+.009),.014,
+          steps=d.level(12,9,7),oval=1.99,hint=(0,0,1))
+    if not d.lod:
+        p.rod('glass',(end-s*.026,y+.014,z+.006),(end-s*.026,y+.028,z+.006),
+              .0082,steps=10,oval=.844)
+
+
 def build(d):
-    if d.id=='2004-williams-fw26':
+    # The new wing calls its own detailing pass after fitting its tips.
+    legacy='grids' not in d.aero_section['front']
+    if legacy and d.id=='2004-williams-fw26':
         centre_fw26(d)
     if d.form.get('cameraMast'):
         camera_mast(d)
@@ -657,7 +681,8 @@ def build(d):
             turning_board(d,p,s)
             if d.year==2009 or d.team in ('red-bull','toro-rosso') and d.year>=2007:
                 shield(d,p,s)
-            if d.id=='2009-red-bull-rb5':
+            if legacy and d.id=='2009-red-bull-rb5':
+                legacy_camera_09(d,s)
                 barcelona_09(d,s)
     if d.id in ('2006-bmw-sauber-f1-06','2007-bmw-sauber-f1-07','2007-super-aguri-sa07',
                 '2007-honda-ra107','2007-toyota-tf107','2007-renault-r27','2008-toyota-tf108'):

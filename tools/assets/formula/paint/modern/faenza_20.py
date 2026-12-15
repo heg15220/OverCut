@@ -225,8 +225,9 @@ def wings(b,part,d):
             pin(b,[(0,.568),(1,.596)],white,.047)
             pin(b,[(0,.756),(1,.799)],white,.221)
         else:
-            two_line(b,('ZIBA','F O O D S'),.391,.34,.492,.283,white)
-            b.word('zibafoods.com',.37,.717,.542,.079,'regular',white,stretch=True)
+            b.word('ZIBA',.308,.197,.543,.206,'bold',white,stretch=True)
+            b.word('F O O D S',.323,.355,.318,.053,'regular',white,stretch=True)
+            b.word('zibafoods.com',.393,.728,.596,.084,'regular',white,stretch=True)
     elif part=='rearEnd':
         b.clear(navy if y!=2022 else dark)
         if y==2020:
@@ -245,10 +246,21 @@ def wings(b,part,d):
         main=part=='frontWing'
         b.clear(white if y==2020 else dark if y==2022 else navy)
         ink=navy if y==2020 else white
-        if main:
-            legend=('F I T S   B O D Y','A N D   M I N D') if y!=2022 else (
-                'F A S H I O N','M E E T S  F U N C T I O N')
+        if main and y==2022:
+            s=-1 if b.left else 1
+            b.word('A N D' if b.left else 'F I T S',.474-.196*s,.731,.296,.183,
+                   'thin',ink,stretch=True)
+            b.word('M I N D' if b.left else 'B O D Y',.474+.164*s,.731,.376,.187,
+                   'bold',ink,stretch=True)
+            b.word('EPICOR',.323,.136,.544,.068,'bold',ink,stretch=True)
+            for idx,c in enumerate(('#007F54',PAPER,'#CD2D34')):
+                b.rect(idx*.169,.003,(idx+1)*.169,.017,c)
+        elif main:
+            legend=('F I T S   B O D Y','A N D   M I N D')
             b.word(legend[b.left],.527,.568,.847,.278,'bold',ink,stretch=True)
+        elif y==2022:
+            b.word('TAURI' if b.left else 'ALPHA',.48,.495,.811,.753,
+                   'black' if b.left else 'thin',ink,stretch=True)
         else:
             b.word('TAURI' if b.left else 'ALPHA',.503,.494,.834,.671,
                    'black' if b.left else 'thin',ink,stretch=True)

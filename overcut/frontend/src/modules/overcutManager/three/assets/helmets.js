@@ -140,7 +140,12 @@ export const seatFor = ({ year, asset = null, spec = carSpec(year), cockpit = co
   // measurement for the hands. Keep the original head and eye placement.
   const split = steering?.node?.status === "split" ? steering.node : null;
   if (eye || split?.rimM) {
-    const head = eye
+    // The fitted head socket on our halo chassis also drives the body,
+    // shoulders and arm IK. Keep the existing helmet asset and scale.
+    const socket = rim?.headM;
+    const head = Array.isArray(socket) && socket.length === 3 && socket.every(Number.isFinite)
+      ? glbPointToCar(socket, wheelbase)
+      : eye
       ? [eye[0] + FIGURE.seat.headFromEye[0] + dx, seatedY(eye[1] + FIGURE.seat.headFromEye[1]), eye[2]]
       : [spec.head[0] + dx, seatedY(spec.head[1]), 0];
     const centre = glbPointToCar(split?.pivot || steering.centre, wheelbase);

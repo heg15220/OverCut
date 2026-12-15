@@ -7,7 +7,7 @@ the white anniversary roundel from Spa is not part of this Imola trim.
 from livery import pin
 from paint.modern.arrow_24 import crowdstrike
 from paint.modern.brackley import amg, flag, flap_oil, petronas, primax, star
-from paint.modern.marks import PAPER, Spray, arc, icon, wash
+from paint.modern.marks import PAPER, Spray, arc, icon, supplier, wash
 from paint.modern.projection import flank
 from paint.modern.trim import nose_hardware
 
@@ -16,7 +16,7 @@ DARK='#0A0C10'
 ACID='#E4FE26'
 
 
-def ineos(b,x,y,w,h,ink=PAPER):
+def ineos(b,x,y,w,h,ink=PAPER,*,fence=False):
     """Thin IN, geometric ES and two opposing crescents in the O."""
     s=-1 if b.left else 1
     b.word('IN',x-s*.321*w,y,w*.336,h,'serif',ink,stretch=True)
@@ -24,6 +24,10 @@ def ineos(b,x,y,w,h,ink=PAPER):
     b.word('S',x+s*.409*w,y,w*.175,h,'bold',ink,stretch=True)
     outer=arc((.021,.509),(.023,-.163),(.975,-.153),(.979,.509))
     inner=arc((.979,.509),(.786,.129),(.217,.116),(.021,.509))
+    if fence:
+        # Separated crescents inside a thin outline on the small wing marks.
+        outer=arc((.151,.477),(.237,.06),(.745,.096),(.853,.477))
+        inner=arc((.853,.477),(.69,.245),(.308,.232),(.151,.477))
     upper=outer+inner
     hoop=arc((.05,.494),(.04,1.084),(.961,1.15),(.952,.494))
     hoop+=arc((.952,.494),(.959,-.128),(.05,-.077),(.05,.494))
@@ -222,18 +226,20 @@ def nose(b,d):
         ftx(b,.5,.606,.57,.031,DARK)
         b.word('AKKODIS',.5,.659,.504,.023,'bold',DARK,stretch=True)
         crowdstrike(b,.5,.72,.612,.047,DARK)
+        star(b,.5,.872,.494,.081,ink,'#71777C')
     else:
         primax(b,.5,.11,.61,.056,ink,True)
         if y==2019:
-            four(b,.5,.289,.583,.104,DARK,italic=.026)
+            four(b,.5,.36,.698,.098,DARK,italic=.026)
+            petronas(b,.5,.705,.637,.086,'#00B5B1')
         else:
-            four(b,.5,.286,.647,.103,dark,PAPER,.153)
-        petronas(b,.5,.514,.52,.123,'#00B5B1')
-        if y==2021:
-            crowdstrike(b,.5,.636,.596,.044,PAPER)
-        flag(b,.5,.707,.662,.043)
-        b.word('TOMMY HILFIGER',.5,.754,.615,.017,'bold',ink,stretch=True)
-    star(b,.5,.872,.494,.081,ink,'#71777C' if y!=2021 else '#ADB7C4')
+            four(b,.5,.371,.715,.097,dark,PAPER,.153)
+            petronas(b,.5,.639,.611,.084,'#00B5B1')
+            crowdstrike(b,.5,.723,.624,.03,PAPER)
+        flag(b,.5,.795,.716,.036)
+        b.word('TOMMY HILFIGER',.5,.763,.672,.012,'bold',ink,stretch=True)
+        supplier(b,.5,.857,.689,.022,ink)
+        star(b,.5,.931,.715,.062,ink,'#71777C' if y==2019 else '#ADB7C4')
 
 
 def wings(b,part,d):
@@ -241,8 +247,8 @@ def wings(b,part,d):
     metal,_,cyan,dark=d.art['colors']
     if part=='frontEnd':
         b.clear(DARK)
-        x=.404 if y==2022 else .496
-        z=.262 if y==2022 else .465 if y==2021 else .414
+        x=.296 if y==2022 else .496
+        z=.194 if y==2022 else .465 if y==2021 else .414
         b.word('IWC',x,z,.484,.237 if y==2022 else .328,'serif',PAPER,stretch=True)
         if y==2019:
             b.word('SCHAFFHAUSEN',x,z+.27,.535,.088,'regular',PAPER,stretch=True)
@@ -262,10 +268,13 @@ def wings(b,part,d):
                     (.721,'#B2B7BD'),(1,metal)],horizontal=True)
             b.path([(.162,.747),(.727,.831),(1,.964),(1,1),(0,1),(0,.35)],DARK)
         elif y==2022:
-            # The painted scallop stops before the central neutral area.
-            high=arc((.192,.641),(.327,.505),(.629,.35),(.895,.616))
-            low=arc((.895,.616),(.701,.502),(.421,.787),(.192,.641))
-            b.path(high+low,cyan)
+            # Imola. The silver leaf rolls back into raw carbon by the plate.
+            rim=arc((.039,.019),(.148,.246),(.111,.79),(.255,.871))
+            root=arc((.255,.871),(.56,.928),(.947,.895),(1,.788))
+            b.path([(x,.38+.62*y) for x,y in rim+root+[(1,.014)]],metal)
+            tv(b,.514,.754,.519,.194,DARK,metal)
+            b.rect(0,0,1,.277,CLARET)
+            ineos(b,.361,.182,.621,.079,fence=True)
     elif part=='frontFlap':
         b.clear(DARK)
         if y==2019:
@@ -277,8 +286,12 @@ def wings(b,part,d):
                  horizontal=True)
             flap_oil(b,d,.517,.369,PAPER)
         else:
-            b.path([(.164,.291),(.681,.244),(.726,.828),(.442,.872),(.156,.829)],cyan)
-            primax(b,.411,.525,.347,.474,DARK,True)
+            blade=arc((.057,.689),(.307,.753),(.676,.629),(.923,.946))
+            b.path(blade+[(.175,.982),(.081,.909)],cyan)
+            b.path([(.052,.669),(.535,.669),(.567,.309),(.092,.309)],cyan)
+            b.path([(.094,.309),(.554,.309),(.536,.036),(.167,.051)],cyan)
+            b.word('PETRONAS',.341,.208,.332,.123,'bold',DARK,stretch=True)
+            b.word('Syntium',.334,.462,.354,.222,'italic',DARK,stretch=True)
     elif part=='rearWing':
         b.clear(DARK)
         if y!=2022:

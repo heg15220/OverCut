@@ -55,6 +55,8 @@ def floor(d):
     narrow=.285 if d.year<1994 else .244
     start=d.wb-(.393 if d.year>1993 else .533)
     width=min(d.width/2-.133,d.podHalf+(.068 if d.year>=1999 else .023))
+    if 2015<=d.year<=2021:
+        width=.698 if d.year<2017 else .798
     x0=d.width/2-d.tyreR-.068
     bat=d.feature('five-arch-diffuser')
     end_y=d.tailY+.16
@@ -71,8 +73,8 @@ def floor(d):
             if edge and y<=edge[-1][0]:
                 continue
             edge.append((y,w,up))
-        if d.year==2021 and 'floor21' in d.form:
-            from paint.modern.turning import floor_outline
+        if 2015<=d.year<=2021:
+            from side15 import floor_outline
             edge=floor_outline(d,edge)
         else:
             edge=spline(edge,d.level(4,2,1))
@@ -149,21 +151,8 @@ def floor(d):
                 from paint.modern.turning import edge_devices
                 edge_devices(d,p,s,exterior)
             elif d.year>=2017 and d.lod<2:
-                # Notched edge, fences and their stays. These are geometry, not painted lines.
-                y0=.54
-                y1=d.podY-.132
-                path=[[(s*(width-.015),y0+u*(y1-y0),H+.049),
-                       (s*(width+.029),y0+u*(y1-y0),H+.063+.042*u*u)] for u in samples(18)]
-                p.grid('carbon',path,flip=s<0)
-                p.grid('raw',path,flip=s>0)
-                p.hose('weave',[r[-1] for r in path],.0053,6)
-                for j in range(6):
-                    u=(j+.52)/6
-                    y=mix(y0,y1,u)
-                    p.rod('graphite',(s*(width-.052),y,H+.026),(s*(width+.025),y,H+.063+.042*u*u),.004,steps=6)
-                for j in range(6 if d.year<2021 else 3):
-                    y=.416+j*.024
-                    p.box('shadow',(s*(width-.086),y,H+.048),(.122,.012,.006),.002)
+                from side15 import edge_devices
+                edge_devices(d,p,s,exterior)
         else:
             if not bat:
                 for divider in (.44,.89):
@@ -276,6 +265,12 @@ def lower_cell(d,p):
 
 
 def pod_stations(d):
+    if 2022<=d.year<=2026:
+        from side22 import stations
+        return stations(d)
+    if 2015<=d.year<=2021:
+        from side15 import stations
+        return stations(d)
     full=d.podHalf
     height=d.podTop
     bottom=d.floorZ+.042
@@ -356,6 +351,12 @@ def pod_stations(d):
 
 
 def pod_section(d,s,st):
+    if 2022<=d.year<=2026:
+        from side22 import section
+        return section(d,s,st)
+    if 2015<=d.year<=2021:
+        from side15 import section
+        return section(d,s,st)
     if d.form.get('deltaRoof'):
         from paint.classic.bodywork import modena_section
         return modena_section(d,s,st)
@@ -464,6 +465,12 @@ def side_cooling(d,p,s,rings,stations,uv):
 
 def pods(d):
     p=d.part('Flanks • radiators')
+    if 2022<=d.year<=2026:
+        from side22 import sidepods
+        return sidepods(d,p)
+    if 2015<=d.year<=2021:
+        from side15 import pods as build_pods
+        return build_pods(d,p)
     stations=pod_stations(d)
     if d.feature('detached-intakes'):
         stations=[st for st in stations if st[0]<d.podY-.239]

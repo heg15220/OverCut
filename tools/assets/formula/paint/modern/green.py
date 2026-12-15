@@ -93,7 +93,7 @@ def field(b,d):
     else:
         pin(b,[(.027,.239),(.482,.015),(.654,.01)],line,.009)
         b.word('ASTON MARTIN',.481,.167,.247,.057,'regular',PAPER,stretch=True)
-        valvoline(b,.379,.409,.166,.064)
+        valvoline(b,.355,.442,.152,.058)
         b.word(d.number,.165,.306,.093,.092,'fast',PAPER,stretch=True)
         b.word('BOMBARDIER',.612,.062,.105,.032,'condensed',PAPER,stretch=True)
 
@@ -108,13 +108,13 @@ def nose(b,d):
         shine=arc((.5+.421*s,.023),(.5+.413*s,.357),(.5+.472*s,.641),(.5+.488*s,.885))
         pin(b,shine,'#17978B',.0036)
         b.path([(a,.823),(.5+.481*s,.89),(.5+.374*s,.973),(a,.974)],'#043937')
-    b.word(d.number,.5,.296,.414 if d.number=='5' else .603,.109,'fast',PAPER,stretch=True)
+    b.word(d.number,.5,.367 if first else .296,.414 if d.number=='5' else .603,.109,'fast',PAPER,stretch=True)
     nose_hardware(b,.407)
     if first:
-        b.word('BWT',.5,.465,.782,.041,'fast',PAPER,stretch=True)
-        b.word('SentinelOne',.5,.536,.659,.021,'regular',PAPER,stretch=True)
-        b.word('NetApp',.5,.589,.623,.028,'bold',PAPER,stretch=True)
-        supplier(b,.5,.652,.603,.021)
+        b.word('BWT',.5,.539,.766,.038,'fast',PAPER,stretch=True)
+        b.word('SentinelOne',.5,.589,.659,.019,'regular',PAPER,stretch=True)
+        b.word('NetApp',.5,.625,.623,.025,'bold',PAPER,stretch=True)
+        supplier(b,.5,.664,.603,.019)
         jcb(b,.5,.708,.418,.041,False)
         b.word('IFS',.5,.764,.291,.021,'bold',PAPER)
         peroni(b,.5,.823,.609,.056)
@@ -183,11 +183,10 @@ def racing_green(b,part,d,c):
             pin(b,[(0,.85),(.83,.78)],line,.026)
         elif not last:
             b.clear(CARBON)
-            pin(b,arc((0,.019),(.597,.101),(.721,.398),(.907,.859)),line,.073)
-            b.word('BOSS',.333,.368,.421,.178,'black',PAPER,stretch=True)
+            pin(b,arc((0,.032),(.621,.034),(.683,.351),(.944,.881)),line,.053)
+            b.word('BOSS',.317,.25,.441,.164,'black',PAPER,stretch=True)
         else:
             b.clear(CARBON)
-            pin(b,arc((0,.72),(.455,.726),(.739,.589),(1,.63)),'#202323',.013)
     elif part=='rearEnd':
         b.clear(SHADOW if first else dark)
         if last:
@@ -200,13 +199,26 @@ def racing_green(b,part,d,c):
         if first:
             b.word('ASTON MARTIN',.496,.471,.703,.316,'regular',PAPER,stretch=True)
         else:
-            aramco(b,.54,.508,.709,.535)
+            if last:
+                aramco(b,.47,.334,.606,.398)
+            else:
+                aramco(b,.448,.419,.611,.293)
     elif part=='frontWing':
         b.clear(CARBON)
         if first:
             pin(b,[(0,.918),(1,.918)],line,.053)
-        elif d.year==2022:
-            pin(b,[(0,.903),(1,.907)],line,.027)
+        else:
+            # The mainplane occupies the lower part of the tile. The opposite
+            # face of the endplate gets its own sponsor above that window.
+            b.word('cognizant',.399 if last else .407,.702 if last else .677,
+                   .629 if last else .672,.249,'regular',PAPER,stretch=True)
+            if last:
+                b.word('AVA',.256,.065,.398,.066,'regular',PAPER,stretch=True)
+                b.word('TRADE',.256,.122,.401,.038,'bold',PAPER,stretch=True)
+                pin(b,[(.059,.028),(.449,.028)],PAPER,.006)
+            else:
+                b.path([(.028,.826),(.812,.976),(.028,.982)],line)
+                peroni(b,.347,.139,.528,.163)
     elif part=='rearWing':
         b.clear(SHADOW if first else dark)
     elif part=='flap':

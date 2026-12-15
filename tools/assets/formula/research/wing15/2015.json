@@ -1,0 +1,463 @@
+{
+  "2015-ferrari-sf15-t": {
+    "sources": ["2379e413b3ebcb74", "f381c2c2cc5b0ecf", "7122a4a876ccbc7c", "4355721350f5c91e"],
+    "reading": "SF15-T de presentación. El ala blanca se bifurca junto al Y250 y remata en dos labios de puntas desiguales. El plano rojo desciende bajo los soportes del doble cajón blanco. Se conserva el retorno estrecho junto al panel Santander.",
+    "reach": [323, 470, 512, 551, 529],
+    "primary": [114, 146, 181],
+    "incidence": 6,
+    "arch": [704, 39, 89, 12],
+    "starts": [257, 264, 275, 302, 276],
+    "fan": 54,
+    "split": [[31, 23, 19, 17, 10], [34, 25, 17, 14, 10]],
+    "loading": [5, 9, 20, 33, 33],
+    "bridges": [337, 490, 636, 739],
+    "adjuster": 521,
+    "lean": -16,
+    "relief": [575, 49, 14, 9],
+    "trim": [349, 540, 5],
+    "strakes": [537, 590, 643, 690, 723],
+    "racks": [
+      {
+        "span": [564, 0],
+        "foils": 3,
+        "shelf": [35, 215, 176, 262, 24, -3],
+        "wall": [18, 1],
+        "tone": "second",
+        "under": "second",
+        "edge": "carbon",
+        "mark": ["@frontWing", 0.112, 0.554, 0.408, 0.999],
+        "printOn": 1,
+        "arc": [8, -6, -4, 0, 14]
+      },
+      {
+        "span": [496, 560],
+        "foils": 1,
+        "shelf": [103, 110, 188, 234, -24, 8],
+        "wall": [16, 8],
+        "tone": "second",
+        "arc": [-4, -3, 6, 9, 23]
+      }
+    ],
+    "paint": ["base", "base", "base", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "@frontFlap": [287, 660]
+  },
+  "2015-force-india-vjm08": {
+    "sources": ["a172c4ce0f1ba903", "0192ecd600605adf", "ddec1e308d77f525", "ed6656ed3194775d", "6736ba116902f1d0", "a314c1011911f99b"],
+    "reading": "VJM08 inicial de nariz larga. El arco cae a ras de la suela tras un tramo central casi horizontal. La torre interior alta está delante de la inscripción y separada de la cascada exterior de dos pisos. La planta interior se infiere al faltar una cenital calibrada. El detalle de la punta en Montreal identifica la leyenda de seguridad vial en el tramo neutro.",
+    "reach": [331, 427, 483, 529, 525],
+    "primary": [134, 163, 196],
+    "incidence": 7,
+    "arch": [699, 36, 82, 15],
+    "starts": [253, 268, 277, 307, 292],
+    "fan": 60,
+    "split": [[30, 28, 18, 14, 10], [37, 25, 14, 13, 11]],
+    "loading": [6, 11, 20, 31, 32],
+    "bridges": [344, 431, 578, 729],
+    "adjuster": 557,
+    "lean": -9,
+    "relief": [572, 50, 21, 6],
+    "trim": [373, 541, 6],
+    "strakes": [572, 628, 680, 716],
+    "racks": [
+      {
+        "span": [552, 0],
+        "foils": 2,
+        "shelf": [41, 178, 177, 242, 14, 5],
+        "wall": [12, 26],
+        "tone": "dark",
+        "under": "carbon",
+        "edge": "dark",
+        "fins": [682],
+        "arc": [14, -2, -7, 0, 28],
+        "spine": true
+      },
+      {
+        "span": [422, 499],
+        "foils": 1,
+        "shelf": [119, 101, 190, 224, 6, 6],
+        "wall": [15, 43],
+        "tone": "base",
+        "arc": [-8, -7, 11, 0, 32]
+      }
+    ],
+    "paint": ["dark", "dark", "dark", "@frontWing", "@frontWing", "@frontWing"],
+    "@frontWing": [257, 679],
+    "film": {
+      "@frontWing": [0.13, 0.77]
+    },
+    "badge": "@frontFlap"
+  },
+  "2015-force-india-vjm08b": {
+    "sources": ["75d008621cc2637c", "bc16612d2f672707", "53afddc7d9cc0a53", "e969a4e1325b1895"],
+    "reading": "VJM08B de orificios frontales. El cajón se abre hacia fuera, el arco de las ranuras se acentúa cerca de la rueda y el último perfil se descarga tras el letrero INTER. Se distingue del ala inicial por el arco y las aletas interiores.",
+    "reach": [323, 444, 512, 538, 533],
+    "primary": [111, 145, 176],
+    "incidence": 5,
+    "arch": [708, 53, 128, 20],
+    "starts": [264, 253, 286, 311, 294],
+    "fan": 48,
+    "split": [[31, 24, 18, 16, 11], [32, 25, 18, 15, 10]],
+    "loading": [8, 14, 25, 24, 29],
+    "bridges": [369, 501, 640, 749],
+    "adjuster": 572,
+    "lean": -13,
+    "relief": [510, 58, 18, 15],
+    "trim": [314, 498, 6],
+    "strakes": [515, 562, 616, 674, 717],
+    "racks": [
+      {
+        "span": [587, 0],
+        "foils": 3,
+        "shelf": [42, 190, 193, 259, 9, 1],
+        "wall": [9, 9],
+        "tone": "dark",
+        "under": "base",
+        "edge": "carbon",
+        "fins": [671, 719],
+        "arc": [18, 13, 6, 0, 27]
+      }
+    ],
+    "paint": ["dark", "dark", "@frontWing", "@frontWing", "@frontFlap", "@frontFlap"],
+    "@frontFlap": [252, 675],
+    "@frontWing": [238, 668],
+    "screw": "amber",
+    "film": {
+      "@frontWing": [0.252, 0.699]
+    },
+    "sensor": [42, 351, 258],
+    "housing": "graphite"
+  },
+  "2015-lotus-f1-e23": {
+    "sources": ["3fd294d0e56234e8", "6ac5f992ca053c00", "916fb1ac9a465270", "c9f8dcad806c6fc9", "31a3e96c81949585"],
+    "reading": "E23 en estudio. Dos puntas rojas cortadas a distinto radio sobre el perfil negro. El puente PDVSA tiene montantes inclinados, pequeña cuchilla interior y un extremo exterior negro con arco estrecho. El entallado bajo las letras queda en sombra.",
+    "reach": [348, 454, 508, 539, 518],
+    "primary": [119, 152, 188],
+    "incidence": 6,
+    "arch": [671, 58, 101, 17],
+    "starts": [252, 265, 280, 279, 287],
+    "fan": 48,
+    "split": [[31, 27, 19, 13, 10], [29, 27, 21, 14, 9]],
+    "loading": [6, 11, 18, 31, 34],
+    "bridges": [361, 469, 575, 732],
+    "adjuster": 609,
+    "lean": -14,
+    "relief": [567, 43, 9, 7],
+    "trim": [360, 552, 6],
+    "strakes": [530, 592, 650, 702, 728],
+    "racks": [
+      {
+        "span": [563, 0],
+        "foils": 2,
+        "shelf": [49, 214, 178, 249, 11, 8],
+        "wall": [15, 10],
+        "tone": "carbon",
+        "under": "dark",
+        "edge": "base",
+        "arc": [9, -5, -11, 11, 14]
+      },
+      {
+        "span": [473, 558],
+        "foils": 1,
+        "shelf": [88, 132, 174, 223, -4, -1],
+        "wall": [17, 6],
+        "tone": "carbon",
+        "under": "dark",
+        "edge": "base",
+        "arc": [-3, 7, -4, 0, 21]
+      }
+    ],
+    "paint": ["base", "base", "base", "base", "@frontFlap", "@frontFlap"],
+    "@frontFlap": [270, 647]
+  },
+  "2015-marussia-mr03b": {
+    "sources": ["263f69dc530787a7", "d5d45d1768031692", "ca8bc6d93206d54f", "9f4089a32712daa8", "79a0c555bcdd2b80"],
+    "reading": "MR03B en pista. Cuatro perfiles sobre el principal, la pareja superior con un escalón largo y una rampa exterior poco marcada. El extremo negro se apoya en una torre corta, muy atrás respecto de la hoja de ataque. El lateral anaranjado se aprecia mejor en tres cuartos que en la toma del morro.",
+    "reach": [309, 426, 477, 505, 499],
+    "primary": [152, 175, 183],
+    "incidence": 8,
+    "arch": [689, 39, 103, 23],
+    "starts": [267, 281, 307, 279],
+    "fan": 64,
+    "split": [[31, 26, 24, 19], [38, 27, 19, 16]],
+    "loading": [14, 20, 29, 37],
+    "bridges": [345, 482, 592, 717],
+    "adjuster": 535,
+    "lean": -8,
+    "relief": [484, 62, 12, 4],
+    "trim": [349, 569, 4],
+    "strakes": [595, 655, 719],
+    "racks": [
+      {
+        "span": [565, 0],
+        "foils": 2,
+        "shelf": [78, 189, 159, 230, 13, 16],
+        "wall": [11, 8],
+        "tone": "dark",
+        "under": "carbon",
+        "edge": "carbon",
+        "arc": [-6, -7, -3, 0, 7]
+      }
+    ],
+    "stop": 624
+  },
+  "2015-mclaren-mp4-30": {
+    "sources": ["08752c6b6db56dec", "911b1208566c9fb8", "d51850104e06c4d2", "52e1e522d74737ba"],
+    "reading": "MP4-30 con decoración grafito. En la cenital del lanzamiento se ve el crecimiento de cuerda desde los extremos cortos del centro hasta el borde largo y oblicuo por delante del neumático. Se adopta el desarrollo de las imágenes con el lateral CNN y cascada exterior oscura.",
+    "reach": [317, 407, 471, 534, 558],
+    "primary": [119, 147, 177],
+    "incidence": 6,
+    "arch": [679, 57, 99, 19],
+    "starts": [259, 276, 268, 306, 330],
+    "fan": 57,
+    "split": [[29, 24, 20, 17, 10], [34, 26, 17, 13, 10]],
+    "loading": [8, 14, 19, 26, 33],
+    "bridges": [356, 474, 582, 724],
+    "adjuster": 603,
+    "lean": -21,
+    "relief": [355, 47, 14, 4],
+    "trim": [396, 585, 5],
+    "strakes": [557, 597, 649, 694, 732],
+    "racks": [
+      {
+        "span": [572, 0],
+        "foils": 3,
+        "shelf": [30, 194, 163, 253, 17, 6],
+        "wall": [2, 9],
+        "tone": "dark",
+        "under": "carbon",
+        "edge": "dark",
+        "fins": [657],
+        "arc": [13, -11, -7, 26, 34]
+      },
+      {
+        "span": [487, 565],
+        "foils": 1,
+        "shelf": [87, 108, 187, 224, 1, -7],
+        "wall": [25, 19],
+        "tone": "dark",
+        "arc": [12, -5, -4, 11, 26]
+      }
+    ],
+    "plateau": 17
+  },
+  "2015-mercedes-f1-w06": {
+    "sources": ["1d05cbe8c4c9f7e0", "cb93d9e9faee6e5f", "33125a6d5f368b7c", "d9c20b51348366b4"],
+    "reading": "W06 en configuración de túnel ancho. La zona color aluminio termina antes del cajón de carbono. El canal exterior tiene hombros casi cuadrados, cinco cuerpos delante del neumático y canto fuertemente levantado. Se usa el frontal para el reparto de luz y el análisis del GP de China para la sección exterior.",
+    "reach": [320, 454, 509, 544, 557],
+    "primary": [97, 129, 161],
+    "incidence": 7,
+    "arch": [672, 79, 107, 18],
+    "starts": [254, 269, 280, 261, 288],
+    "fan": 57,
+    "split": [[30, 23, 21, 15, 11], [32, 26, 20, 13, 9]],
+    "loading": [7, 10, 16, 30, 37],
+    "bridges": [336, 469, 612, 745],
+    "adjuster": 512,
+    "lean": -12,
+    "relief": [531, 41, 20, 12],
+    "trim": [315, 509, 7],
+    "strakes": [524, 573, 629, 680, 722],
+    "racks": [
+      {
+        "span": [546, 0],
+        "foils": 3,
+        "shelf": [32, 220, 174, 265, 14, 3],
+        "wall": [8, 3],
+        "tone": "dark",
+        "under": "carbon",
+        "edge": "dark",
+        "fins": [641, 702],
+        "arc": [16, -16, -11, 0, 21]
+      },
+      {
+        "span": [452, 539],
+        "foils": 1,
+        "shelf": [122, 118, 184, 233, -6, 9],
+        "wall": [26, 19],
+        "tone": "dark",
+        "arc": [-7, -9, -18, 0, 13]
+      }
+    ],
+    "plateau": 38,
+    "stop": 573,
+    "centre": "base",
+    "paint": ["@frontWing", "base", "@frontFlap", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "@frontFlap": [261, 695],
+    "centreMap": 0.94,
+    "canards": [[221, 142, 179, 161, 26, 8], [228, 135, 202, 182, 21, 6]],
+    "sensor": [47, 351, 258],
+    "housing": "steel"
+  },
+  "2015-red-bull-rb11": {
+    "sources": ["ebe75e6f563901e5", "48680ce562132e3d", "23f38758dfbc3eae", "6ad0e86ebe959064"],
+    "reading": "RB11 con morro bajo, frontal de carrera. Los labios se separan a distintas alturas en el Y250 y el dibujo Red Bull cruza las láminas bajas. La cascada ocupa el último tercio de la semiala, con una aleta más fina por el interior. Queda oculto el número de guías inferiores.",
+    "reach": [316, 416, 476, 551, 569],
+    "primary": [102, 138, 197],
+    "incidence": 5,
+    "arch": [679, 62, 122, 20],
+    "starts": [258, 274, 303, 272, 312],
+    "fan": 66,
+    "split": [[29, 23, 21, 18, 9], [45, 20, 16, 11, 8]],
+    "loading": [7, 11, 22, 25, 35],
+    "bridges": [356, 435, 568, 723],
+    "adjuster": 536,
+    "lean": -19,
+    "relief": [445, 54, 10, 10],
+    "trim": [390, 606, 5],
+    "strakes": [517, 585, 633, 686, 718],
+    "racks": [
+      {
+        "span": [588, 0],
+        "foils": 3,
+        "shelf": [37, 207, 181, 259, -3, -5],
+        "wall": [-10, 9],
+        "tone": "base",
+        "under": "base",
+        "edge": "dark",
+        "fins": [686],
+        "arc": [17, 2, 7, 28, 21]
+      },
+      {
+        "span": [473, 573],
+        "foils": 2,
+        "shelf": [91, 156, 174, 232, -27, 10],
+        "wall": [13, 27],
+        "tone": "base",
+        "under": "carbon",
+        "arc": [14, -4, -9, 23, 26]
+      }
+    ],
+    "plateau": 23,
+    "paint": ["base", "@frontWing", "@frontWing", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "@frontWing": [246, 642],
+    "@frontFlap": [246, 642],
+    "canards": [[198, 146, 118, 137, 21, 12]]
+  },
+  "2015-sauber-c34": {
+    "sources": ["c1ef8aabed4e2d1c", "4683e21175a40ff5", "b7bb563430d3f04e", "246f5b4db637f435"],
+    "reading": "C34 con panel blanco Silanna. Centro blanco estrecho y cuatro cuerpos de salida, la pareja alta blanca. Escalonamiento en X próximo al primer cambio de curvatura. La cascada blanca tiene dos planos paralelos y un tabique alto que reaparece junto a la rueda.",
+    "reach": [344, 436, 470, 522, 535],
+    "primary": [138, 165, 175],
+    "incidence": 8,
+    "arch": [695, 42, 99, 16],
+    "starts": [251, 281, 293, 329],
+    "fan": 54,
+    "split": [[35, 26, 21, 18], [38, 24, 22, 16]],
+    "loading": [12, 17, 34, 37],
+    "bridges": [367, 521, 630, 734],
+    "adjuster": 590,
+    "lean": -11,
+    "relief": [534, 51, 16, 8],
+    "trim": [387, 607, 4],
+    "strakes": [591, 644, 711],
+    "racks": [
+      {
+        "span": [545, 0],
+        "foils": 2,
+        "shelf": [33, 197, 173, 237, 14, 15],
+        "wall": [8, 17],
+        "tone": "accent",
+        "under": "accent",
+        "edge": "dark",
+        "fins": [635],
+        "arc": [13, -8, -7, 0, 16],
+        "spine": true
+      }
+    ],
+    "centre": "accent",
+    "paint": ["@frontWing", "dark", "dark", "@frontFlap", "@frontFlap"],
+    "@frontFlap": [269, 670],
+    "canards": [[142, 254, 112, 149, 32, 14]]
+  },
+  "2015-toro-rosso-str10": {
+    "sources": ["cc051b604e5904c5", "fa23521874442df2", "12d23ab35e82dee7", "3a107b28784566ca"],
+    "reading": "STR10 en pista. Los flaps de la punta se introducen bajo el centro del rótulo y reaparece una guía prominente hacia media luz. Arco exterior de altura moderada con escalón de dos aletas por dentro de la cascada junto al panel SAPINDA.",
+    "reach": [303, 414, 478, 519, 547],
+    "primary": [104, 149, 174],
+    "incidence": 6,
+    "arch": [707, 48, 116, 19],
+    "starts": [259, 270, 285, 308, 294],
+    "fan": 51,
+    "split": [[31, 24, 21, 13, 11], [36, 25, 17, 12, 10]],
+    "loading": [9, 13, 22, 25, 31],
+    "bridges": [350, 477, 618, 743],
+    "adjuster": 548,
+    "lean": -18,
+    "relief": [592, 64, 22, 11],
+    "trim": [378, 560, 5],
+    "strakes": [581, 624, 671, 717],
+    "racks": [
+      {
+        "span": [572, 0],
+        "foils": 3,
+        "shelf": [30, 209, 171, 234, 19, 12],
+        "wall": [-8, 9],
+        "tone": "base",
+        "under": "base",
+        "edge": "dark",
+        "fins": [686],
+        "arc": [11, 5, 4, 28, 21]
+      },
+      {
+        "span": [465, 565],
+        "foils": 2,
+        "shelf": [82, 145, 163, 231, 3, -7],
+        "wall": [20, 23],
+        "tone": "base",
+        "under": "carbon",
+        "arc": [12, -11, -5, 18, 31]
+      }
+    ],
+    "paint": ["base", "@frontWing", "@frontWing", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "@frontWing": [246, 642],
+    "@frontFlap": [246, 642],
+    "canards": [[212, 144, 116, 143, 23, 8]],
+    "sensor": [41, 351, 258],
+    "housing": "brushed"
+  },
+  "2015-williams-fw37": {
+    "sources": ["2a442c2aa835b663", "6bc3e497a748891b", "8f47e1ded7fb59f6", "a81d729608fd098e"],
+    "reading": "FW37. La aleta con Rexona impone un segmento largo hacia el interior. Doble plano en el tramo del neumático, con un deflector de canto alto. El frontal oscuro no resuelve los soportes del fondo. El contorno de la placa se contrasta con su toma lateral y el de fuga, con la superior.",
+    "reach": [335, 444, 515, 537, 544],
+    "primary": [138, 159, 177],
+    "incidence": 7,
+    "arch": [684, 54, 108, 15],
+    "starts": [258, 276, 307, 269, 325],
+    "fan": 66,
+    "split": [[30, 25, 19, 15, 11], [36, 25, 16, 14, 9]],
+    "loading": [10, 14, 20, 25, 31],
+    "bridges": [371, 511, 650, 732],
+    "adjuster": 590,
+    "lean": -17,
+    "relief": [555, 59, 12, 7],
+    "trim": [400, 571, 6],
+    "strakes": [540, 590, 634, 674, 719],
+    "racks": [
+      {
+        "span": [581, 0],
+        "foils": 2,
+        "shelf": [54, 206, 171, 254, 21, -4],
+        "wall": [13, 9],
+        "tone": "matte",
+        "under": "carbon",
+        "edge": "dark",
+        "fins": [662],
+        "arc": [15, -4, 3, 14, 31]
+      },
+      {
+        "span": [500, 571],
+        "foils": 1,
+        "shelf": [71, 113, 193, 241, 0, -12],
+        "wall": [21, 12],
+        "tone": "carbon",
+        "arc": [-5, 4, 0, 0, 24]
+      }
+    ],
+    "plateau": 16,
+    "paint": ["@frontWing", "carbon", "carbon", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "@frontFlap": [241, 624],
+    "film": {
+      "@frontFlap": [0.09, 0.92]
+    }
+  }
+}

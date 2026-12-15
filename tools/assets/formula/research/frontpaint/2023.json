@@ -1,0 +1,35 @@
+{
+  "2023-alfa-romeo-c43": {
+    "sources": ["486e368c883d3323", "86f7b41518a5c880", "ff1d688b9212a473", "648d7ac1d5682ea5", "28ea2a4bf02f88ec"],
+    "reading": "C43 con rotulación de lanzamiento y Baréin sobre el morro largo del modelo. CryptoDATA y su rombo en la hoja superior, Wispr en la inmediata inferior, dos planos limpios y Stake en la placa. La variante sin leyendas de otras carreras se distingue en la vista elevada.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["@frontWing", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 1], [0, 0.26], [0.26, 0.55], [0.55, 1]],
+    "@frontWing": [86, 954],
+    "@frontFlap": [92, 954],
+    "skew": [0, 0, 2, 11]
+  },
+  "2023-haas-vf-23": {
+    "sources": ["09304649e1162e69", "2131fdbdbd96df20", "30af3f5818849e4c", "cd418e3a0dc430a4", "d13c36319c05ba90"],
+    "reading": "VF-23 de la primera parte del año. Money a la izquierda de la foto frontal y Gram a la derecha sobre las tres hojas rojas. En el plano inferior de carbono, filo blanco y símbolo MoneyGram axial documentados en la cenital de presentación. Borde de placa blanco, centro negro y Haas Tooling rojo.",
+    "centre": ["@frontWing", "carbon"],
+    "coats": ["@frontWing", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 1], [0, 0.397], [0.397, 0.717], [0.717, 1]],
+    "@frontWing": [78, 951],
+    "@frontFlap": [74, 951],
+    "outer": [0, 0.8],
+    "strip": [0.82, 1],
+    "rim": "white"
+  },
+  "2023-williams-fw45": {
+    "sources": ["0f65281fc05d078e", "97ea73eedde7f972", "e3fabfb296d43540", "f7f4640e15d3d13c", "3a25c5ad5179e197", "6940e842834630e2", "7607683328c2a15f"],
+    "reading": "FW45 de Albon. Perfil inferior de carbono con cuña azul que pasa a celeste y se estrecha al llegar al centro. Acronis y #CyberFit dentro de un marco blanco sobre la placa. Se conserva libre la superficie del resto de elementos. La cara interior se reserva para Financial Times.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["@frontWing", "matte", "matte", "matte"],
+    "rows": [[0, 1], [0, 0.342], [0.342, 0.666], [0.666, 1]],
+    "@frontWing": [104, 951],
+    "lip": ["steel", 0.32, 0.68],
+    "inboard": ["@frontFlap", 0, 1],
+    "rim": "accent"
+  }
+}

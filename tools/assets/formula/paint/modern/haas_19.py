@@ -193,7 +193,7 @@ def nose(b,d):
     if y==2019:
         u(.079,.909,GOLD)
         u(.125,.82,base)
-        rich_energy(b,.5,.241,.655,.178,True)
+        rich_energy(b,.5,.293,.647,.13,True)
         b.word(d.number,.5,.426,.338,.119,'narrow',GOLD,stretch=True)
         supplier(b,.5,.555,.585,.035,PAPER)
         b.word('JACK & JONES',.5,.648,.531,.023,'black',PAPER,stretch=True)
@@ -204,10 +204,10 @@ def nose(b,d):
         u(.103,.852,base)
         b.path([(.121,0),(.116,.186),(.501,.224),(.885,.186),(.887,0)],second)
         b.path([(.121,.197),(.5,.239),(.874,.197),(.874,.255),(.5,.295),(.121,.255)],accent)
-        b.word(d.number,.5,.436,.504,.101,'black',accent,stretch=True)
-        supplier(b,.5,.542,.544,.037,dark)
-        b.word('JACK & JONES',.5,.628,.51,.025,'black',dark,stretch=True)
-        b.word('WINDSHEAR',.5,.709,.512,.019,'bold',dark,stretch=True)
+        b.word(d.number,.5,.549,.55,.09,'black',accent,stretch=True)
+        supplier(b,.5,.647,.586,.029,dark)
+        b.word('JACK & JONES',.5,.694,.573,.021,'black',dark,stretch=True)
+        b.word('WINDSHEAR',.5,.739,.535,.019,'bold',dark,stretch=True)
     elif y==2021:
         for x,end,col in ((.024,.918,second),(.056,.9,accent),(.091,.882,base)):
             u(x,end,col)
@@ -250,9 +250,9 @@ def wings(b,part,d):
             uralkali(b,.476,.497,.766,.344)
         else:
             b.clear(base)
-            b.path([(0,.8),(.199,.767),(.831,.759),(1,.798),(1,1),(0,1)],red)
-            pin(b,[(0,.777),(.194,.725),(.812,.718),(.998,.769)],dark,.057)
-            tool(b,.366,.346,.413,.303,red)
+            b.path([(0,.786),(.199,.704),(.831,.707),(1,.749),(1,1),(0,1)],red)
+            pin(b,[(0,.769),(.194,.675),(.812,.682),(.998,.705)],dark,.037)
+            tool(b,.404,.304,.477,.324,red)
     elif part=='rearEnd':
         b.clear(dark)
         if y<2021:
@@ -276,13 +276,17 @@ def wings(b,part,d):
             b.rect(0,.639,1,1,accent)
         elif y==2022:
             wash(b,[(0,'#BC1722'),(.343,second),(.781,second),(1,'#BC131D')])
-            stencil(b,.526,.523,.826,.824,base)
+            b.rect(0,0,.062,1,dark)
+            b.rect(.888,0,1,1,dark)
+            stencil(b,.47,.534,.773,.609,base)
     elif part=='frontWing':
         b.clear(dark)
         if y in (2020,2021):
             b.rect(.028,0,1,.283,base)
         elif y==2022:
-            b.rect(.026,0,.987,.252,second)
+            # The rightmost strip of this tile is dedicated to the short
+            # tape on the centre line. The rest is the bare first element.
+            b.rect(.886,.564,.934,.998,'#8E939B')
     elif part=='rearWing':
         b.clear(dark if y<2021 else base)
     elif part=='flap':

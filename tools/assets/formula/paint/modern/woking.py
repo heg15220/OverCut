@@ -143,13 +143,13 @@ def papaya_nose(b, d, orange, blue, dark):
         supplier(b,.5,.921,.401,.018,dark)
     else:
         b.word('Hilton',.5,.664,.322,.014,'serif',dark)
-        b.word('CNBC',.5,.762,.454,.022,'black',dark,stretch=True)
+        b.word('CNBC',.5,.733 if y==2019 else .762,.454,.022,'black',dark,stretch=True)
         if y==2019:
-            b.word('LUBRAX',.5,.804,.563,.024,'fast',dark,stretch=True)
-            sap(b,.5,.848,.446,.036,dark,orange)
+            b.word('LUBRAX',.5,.776,.563,.024,'fast',dark,stretch=True)
+            sap(b,.5,.82,.446,.036,dark,orange)
         else:
             b.word('S P L U N K',.5,.823,.512,.017,'regular',dark)
-        supplier(b,.5,.894,.415,.017,dark)
+        supplier(b,.5,.867 if y==2019 else .894,.415,.017,dark)
 
 
 def mcl33(b, part, d, c):

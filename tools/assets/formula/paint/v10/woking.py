@@ -171,13 +171,29 @@ def forward(b,p,d,c):
         path(b,[(.383,.562),(.501,.562),(.374,.595)],red)
         container(b,.502,.677,.417,.048,ink)
         letter(b,'SAP',.5,.679,.325,.034,'bold',WHITE)
-        letter(b,'Mobil 1',.499,.751,.446,.029,'bold',ink)
-        star(b,.5,.867,.299,.061,ink)
         if early:
+            letter(b,'Mobil 1',.499,.751,.446,.029,'bold',ink)
+            star(b,.5,.867,.299,.061,ink)
             path(b,[(0,.902),(.114,.913),(.516,.945),(.917,.918),(1,.901),(1,1),(0,1)],red)
             container(b,.5,.971,.26,.011,ink)
             for dx in range(-2,3):
                 b.rect(.496+.045*dx,.966,.504+.045*dx,.978,'#68666A')
+        else:
+            # Late MP4-24. Follow the tape around the leading edge. The
+            # aperture and its five bars are geometry in this perspective.
+            letter(b,'Mobil',.5,.752,.531,.023,'black',ink)
+            container(b,.5,.786,.148,.029,ink)
+            letter(b,'1',.5,.786,.074,.021,'black',WHITE)
+            b.oval(.5,.903,.346,.081,ink)
+            b.oval(.5,.908,.229,.026,'#E7EAED')
+            b.oval(.5,.908,.209,.024,ink)
+            path(b,[(.5,.882),(.525,.906),(.684,.921),(.5,.912),
+                    (.316,.921),(.475,.906)],'#ECEFF1')
+            for s in (-1,1):
+                u=.5+s*.5
+                path(b,[(u,.384),(.5+s*.365,.811),(.5+s*.263,.945),
+                        (.5+s*.192,.979),(.5+s*.323,.959),(u,.839)],red)
+            path(b,[(0,.911),((.151,.976),(.849,.976),(1,.911)),(1,1),(0,1)],red)
 
 
 def mclaren(b,p,d,c,l,alt):

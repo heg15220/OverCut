@@ -1,0 +1,23 @@
+{
+  "2023-alfa-romeo-c43": {
+    "note": "Low double inscription and upper League branding. Near upright nose.",
+    "refs": [0,1,5],
+    "vanes": [[206,628,366,1386],[402,714,578,1581],[550,692,688,1531]],
+    "outer": [598,34,297,258,208,156,80,1643,-4],
+    "edge": [744,1715,23,80,29,6,2]
+  },
+  "2023-haas-vf-23": {
+    "note": "Lower Palm Angels panel behind a dark laminated arch.",
+    "refs": [0,1,5],
+    "vanes": [[198,630,353,1462],[347,688,514,1577],[527,705,701,1590]],
+    "outer": [630,14,285,270,233,133,60,1581,3],
+    "edge": [712,1720,21,74,28,5,3]
+  },
+  "2023-williams-fw45": {
+    "note": "Square forward kick and short almost vertical outer edge.",
+    "refs": [0,1,5],
+    "vanes": [[242,645,381,1389],[382,702,557,1527],[520,737,682,1591]],
+    "outer": [623,16,262,279,222,140,67,1568,-5],
+    "edge": [715,1714,19,78,32,6,2]
+  }
+}

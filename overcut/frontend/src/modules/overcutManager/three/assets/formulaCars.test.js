@@ -72,8 +72,23 @@ describe("original single seaters · §7.2", () => {
       const eye = driverEyeOf(steering, wheelbaseM);
       const cockpit = cockpitOf(asset);
       expect(eye.every(Number.isFinite)).toBe(true);
-      expect(eye[1]).toBeGreaterThan(cockpit.rimM);
       const seat = seatFor({ year: season, asset });
+      if (season >= 2018) {
+        expect(cockpit.headM).toEqual(fleet.cars[id].seating.headM);
+        expect(steering.eyeM).toEqual(fleet.cars[id].seating.eyeM);
+        expect(cockpit.rimM - seat.head[1]).toBeGreaterThan(0.035);
+        expect(cockpit.rimM - seat.head[1]).toBeLessThan(0.10);
+        expect(eye[1] - seat.head[1]).toBeCloseTo(0.014, 5);
+        expect(eye[0] - seat.head[0]).toBeCloseTo(0.08, 5);
+        expect(eye[1]).toBeGreaterThan(steering.centre[1] + steering.rimM[1] / 2);
+        expect(eye[2]).toBeCloseTo(0, 5);
+        const raised = { ...steering, centre: steering.centre.map((x, i) => (i === 1 ? x + 0.02 : x)) };
+        expect(driverEyeOf(raised, wheelbaseM)).toEqual(eye);
+      } else {
+        expect(eye[1]).toBeGreaterThan(cockpit.rimM);
+        expect(cockpit.headM).toBeUndefined();
+        expect(steering.eyeM).toBeUndefined();
+      }
       expect(seat.head.every(Number.isFinite)).toBe(true);
       expect(seat.head[1]).toBeLessThan(metrics.heightM);
       expect(asset.wheelNodes).toHaveLength(4);
@@ -88,6 +103,16 @@ describe("original single seaters · §7.2", () => {
       expect(Boolean(asset.flapNodes?.rear)).toBe(season >= 2011);
       expect(asset.flapNodes?.front?.length || 0).toBe(season === 2026 ? 2 : 0);
     }
+  });
+
+  it("uses the original rim measurements when a prior index lacks a headset and eye position", () => {
+    const id = "2024-mclaren-mcl38";
+    const previous = { ...fleet.cars[id] };
+    delete previous.seating;
+    const asset = expandFormulaCar(id, { ...fleet, cars: { [id]: previous } });
+    const seat = seatFor({ year: asset.season, asset });
+    expect(seat.head[1]).toBeCloseTo(asset.cockpit.rimM, 5);
+    expect(driverEyeOf(asset.steering, asset.metrics.wheelbaseM)[1]).toBeGreaterThan(seat.head[1]);
   });
 
   it("assembles wheel, steering, wing damage and active aero pivots without legacy identifiers", () => {

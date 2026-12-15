@@ -1,0 +1,20 @@
+{
+  "2008-toro-rosso-str2b": {
+    "mouth": [151,178,2,14],
+    "span": [52,85,100,93,67,32],
+    "waist": [96,110,125,141],
+    "crest": [21,26,54],
+    "camera": [52,10],
+    "bar": "lime",
+    "detail": "perfil oval rojo sin plano lateral"
+  },
+  "2008-toyota-tf108": {
+    "mouth": [150,181,6,11],
+    "span": [52,79,92,100,97,71],
+    "waist": [94,104,121,137],
+    "crest": [20,29,53],
+    "camera": [62,14],
+    "vane": [166,47,247,114,5,-2,0,"base"],
+    "detail": "arco blanco esbelto con solera curvada"
+  }
+}

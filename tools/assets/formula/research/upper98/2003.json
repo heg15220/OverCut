@@ -1,0 +1,94 @@
+{
+  "2003-bar-005": {
+    "mouth": [161,164,5,10],
+    "span": [54,81,93,100,95,71],
+    "waist": [105,121,132,147],
+    "crest": [30,39,61],
+    "camera": [54,13],
+    "bar": "red",
+    "detail": "arco rojo más ancho en la parte inferior"
+  },
+  "2003-ferrari-f2002b": {
+    "mouth": [160,188,11,11],
+    "span": [41,65,80,94,100,87],
+    "waist": [101,114,126,140],
+    "crest": [23,32,49],
+    "camera": [49,10],
+    "bar": "graphite",
+    "detail": "paredes rojas abiertas sobre línea de base horizontal"
+  },
+  "2003-ferrari-f2003-ga": {
+    "mouth": [161,181,11,10],
+    "span": [43,67,83,96,100,82],
+    "waist": [96,109,118,132],
+    "crest": [22,30,47],
+    "camera": [53,12],
+    "detail": "arco estrecho y faldón ancho, capó recogido"
+  },
+  "2003-jaguar-r4": {
+    "mouth": [165,159,6,9],
+    "span": [62,84,93,99,100,75],
+    "waist": [110,127,136,151],
+    "crest": [35,44,61],
+    "camera": [67,15],
+    "detail": "trapecio bajo de hombros amplios y fondo curvo"
+  },
+  "2003-jordan-ej13": {
+    "mouth": [146,168,4,11],
+    "span": [52,79,96,100,85,43],
+    "waist": [109,125,134,147],
+    "crest": [28,40,56],
+    "camera": [60,14],
+    "detail": "boca alta ovoide y labio interior oscuro"
+  },
+  "2003-mclaren-mp4-17d": {
+    "mouth": [169,145,9,11],
+    "span": [48,81,97,100,92,65],
+    "waist": [103,116,127,139],
+    "crest": [24,33,53],
+    "camera": [62,13],
+    "rim": "silver",
+    "detail": "ojo plateado ancho con zócalo arqueado"
+  },
+  "2003-minardi-ps03": {
+    "mouth": [152,165,7,11],
+    "span": [58,89,100,98,77,45],
+    "waist": [110,126,136,147],
+    "crest": [29,44,64],
+    "camera": [58,8],
+    "detail": "labio negro de óvalo regular y grueso"
+  },
+  "2003-renault-r23b": {
+    "mouth": [165,154,12,10],
+    "span": [47,72,87,97,100,87],
+    "waist": [119,133,145,150],
+    "crest": [26,35,52],
+    "camera": [55,11],
+    "rim": "base",
+    "detail": "boca azul de arco triangular y fondo plano"
+  },
+  "2003-sauber-c22": {
+    "mouth": [151,165,8,11],
+    "span": [50,77,89,99,97,59],
+    "waist": [100,115,131,144],
+    "crest": [25,36,53],
+    "camera": [61,12],
+    "detail": "entrada amarilla con bordes inferiores redondos"
+  },
+  "2003-toyota-tf103": {
+    "mouth": [148,169,10,11],
+    "span": [46,72,85,96,100,83],
+    "waist": [108,116,129,143],
+    "crest": [28,40,57],
+    "camera": [59,10],
+    "detail": "labio blanco en arco con zócalo horizontal"
+  },
+  "2003-williams-fw25": {
+    "mouth": [157,183,15,13],
+    "span": [40,66,81,94,100,89],
+    "waist": [99,112,125,138],
+    "crest": [26,35,48],
+    "camera": [70,14],
+    "detail": "arco blanco esbelto con pie casi cuadrado"
+  }
+}

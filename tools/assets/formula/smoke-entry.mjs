@@ -5,6 +5,7 @@ import { gltfLoader } from 'manager/three/assets/loader.js';
 import { fitLevelCompound, levelFrom, poseFlap } from 'manager/three/assets/assetCar.js';
 import { driverEyeOf } from 'manager/three/assets/steering.js';
 import { formulaFor } from 'manager/three/assets/formulaCars.js';
+import { mountDriver, driverView } from './smoke-driver.mjs';
 
 const canvas=document.querySelector('canvas');
 const renderer=createRenderer(canvas,{shadows:false,tone:'neutral',alpha:true});
@@ -21,7 +22,7 @@ for(const [color,power,x,y,z] of [['#fff6ea',1.1,4,7,5],['#a9c8ff',2.2,-6,3.5,-5
   scene.add(light);
 }
 
-window.inspectVehicle=async ({spec,level,views,installed=false})=>{
+window.inspectVehicle=async ({spec,level,views,installed=false,driver=null})=>{
   const file=spec.id+'.'+level+'.glb';
   const response=await fetch('/cars/'+file);
   if(!response.ok)throw Error('Missing '+file+' (HTTP '+response.status+')');
@@ -32,6 +33,7 @@ window.inspectVehicle=async ({spec,level,views,installed=false})=>{
   const model=await gltfLoader(renderer).parseAsync(data,'');
   const elapsed=performance.now()-started;
   const asset=installed?formulaFor(spec.year,spec.teamRef,spec.id):{...spec,season:spec.year,formulaId:spec.id,steeringNode:'steering_wheel',
+       steering:{...spec.steering,eyeM:spec.cockpit?.eyeM},
        flapNodes:spec.mounts,tyres:{status:'split',wheels:spec.profiles,supplier:spec.supplier}};
   if(installed&&(!asset||asset.formulaId!==spec.id||asset.tyres.supplier!==spec.supplier||
     asset.metrics.wheelbaseM!==spec.metrics.wheelbaseM||asset.steering.fixed!==spec.steering.fixed))
@@ -96,6 +98,7 @@ window.inspectVehicle=async ({spec,level,views,installed=false})=>{
       throw Error('Wrong tread: '+spec.id+' '+treads.length);
   };
   if(spec.supplier)for(const compound of ['wet','inter','hard','medium','soft'])checkFit(compound);
+  const pilot=driver?await mountDriver(car,asset,spec,driver,renderer,level):null;
   const shots={};
   const aim=new THREE.Vector3((-spec.metrics.noseZ-spec.metrics.tailZ-spec.metrics.wheelbaseM)/2,.454,0);
   const length=spec.metrics.lengthM;
@@ -104,7 +107,9 @@ window.inspectVehicle=async ({spec,level,views,installed=false})=>{
     const lens=new THREE.PerspectiveCamera(18,1240/670,.02,100);
     const dir={hero:[.849,.365,.745],front:[.87,.281,-.68],side:[.033,.067,1.35],back:[-.978,.374,-.841],top:[.06,1.167,.134]};
     checkFit(['wet','inter','hard','medium'].includes(view)?view:'soft');
-    if(view==='openfront'||view==='wing'){
+    if(pilot&&driverView(car,pilot,view,lens)){
+      // Fitted helmet, actual visor and the high cockpit camera.
+    }else if(view==='openfront'||view==='wing'){
       const plane=spec.metrics.wheelbaseM/2;
       lens.position.set(plane+2.32,.594,1.441);
       lens.lookAt(plane+.74,.212,0);
@@ -115,7 +120,7 @@ window.inspectVehicle=async ({spec,level,views,installed=false})=>{
       lens.lookAt(plane-.434,.763,0);
       lens.fov=29;
     }else if(view==='eye'){
-      const eye=driverEyeOf(spec.steering,spec.metrics.wheelbaseM);
+      const eye=driverEyeOf(asset.steering,spec.metrics.wheelbaseM);
       lens.position.set(...eye);
       lens.fov=75;
       lens.lookAt(eye[0]+1,eye[1]-.169,0);
@@ -132,7 +137,7 @@ window.inspectVehicle=async ({spec,level,views,installed=false})=>{
     renderer.render(scene,lens);
     shots[view]=canvas.toDataURL('image/png').split(',')[1];
   }
-  const stat={id:spec.id,level,installed,sha256,bytes:data.byteLength,displacements,hingeDriftMm:+drift.toFixed(5),decodeMs:Math.round(elapsed),calls:renderer.info.render.calls,
+  const stat={id:spec.id,level,installed,sha256,bytes:data.byteLength,displacements,driver:pilot?.report,hingeDriftMm:+drift.toFixed(5),decodeMs:Math.round(elapsed),calls:renderer.info.render.calls,
     triangles:renderer.info.render.triangles,compound:car.userData.compoundBands.length};
   if(stat.triangles<3000 || !stat.compound)throw Error('No visible car '+JSON.stringify(stat));
   scene.remove(car);

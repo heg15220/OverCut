@@ -143,17 +143,23 @@ def bulls(b,part,d,c):
     elif part=='frontEnd':
         b.clear(white)
         # Blue piping is heavier over the arch than at the two bottom corners.
-        b.path([(0,0),(1,0),(1,.302),(.75,.146),(.554,.052),(0,.041)],PURPLE)
-        cash(b,.397,.328,.557,.193,dark)
+        b.path([(0,0),(1,0),(1,.83),(.725,.241),(.486,.066),(0,.041)],PURPLE)
+        cash(b,.338,.254,.595,.182,dark)
         b.rect(0,.865,1,1,dark)
     elif part=='frontWing':
         b.clear(CARBON)
-        pin(b,[(0,.083),(.171,.09),(.315,.136),(.766,.179),(.986,.226)],INDIGO,.026)
-        cash(b,.531,.675,.788,.395,white)
+        # Both green squares face the tyre. Only the lettering stays upright.
+        cash(b,.506,.709,.872,.387,white,outboard=True)
+        icon(b,.322,.103,.219,.098,(
+            ((.044,.253),(.471,.016),(.931,.238),(.532,.487)),
+            ((.023,.302),(.376,.498),(.377,.691),(.134,.909),(.029,.828)),
+            ((.622,.497),(.963,.301),(.971,.791),(.539,.997),(.183,.947),(.619,.721)),
+        ),PAPER)
+        b.word('dynatrace',.322,.187,.573,.052,'regular',PAPER,stretch=True)
     elif part=='frontFlap':
         b.clear(CARBON)
-        b.rect(.099,0,1,.756,white)
-        b.word('HUGO',.531,.381,.778,.562,'bold','#CA0A19',stretch=True)
+        b.path([(.119,0),(1,0),(1,1),(.083,1),(.107,.695)],white)
+        b.word('HUGO',.518,.484,.719,.799,'bold','#CA0A19',stretch=True)
     elif part=='rearEnd':
         b.clear(dark)
         junior(b,.464,.346,.321,.32,white)

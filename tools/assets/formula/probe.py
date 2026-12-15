@@ -56,6 +56,68 @@ def underbody(d,clouds):
     return hits
 
 
+def floor_margins(d):
+    """Signed clearances in mm at the built mesh stations. A negative
+    margin means that a plate misses its reference silhouette or the
+    edge slot closed. Sample interpolated sections to catch LOD changes.
+    """
+    def silhouette(rows,begin,end,top,bottom):
+        front=np.array([q[-1] for q in rows])
+        low=np.array([q[0] for q in rows])
+        x=np.linspace(begin,end,151)
+        hi=np.interp(x,d.wb-front[:,1],front[:,2])-d.floorZ
+        lo=np.interp(x,d.wb-low[:,1],low[:,2])-d.floorZ
+        return min(np.min(hi-top(x)),np.min(bottom(x)-lo),
+                   begin-(d.wb-front[0,1]),d.wb-front[-1,1]-end,
+                   begin-(d.wb-low[0,1]),d.wb-low[-1,1]-end)
+    if d.active:
+        rows=d.guide['floorBoard']
+        x,y,z=np.asarray(rows).reshape(-1,3).T
+        xf=d.wb-y
+        outer=.890-.14*np.maximum(0.,xf-.825)/.525
+        inner=.8-.09*np.maximum(0.,xf-.75)/.60
+        roof=np.minimum(.450,.20+(1.35-xf)*4/7)
+        limits={
+            'boardCover':silhouette(rows,.675,1.30,
+                  lambda f:np.interp(f,[.675,1.05,1.30],[.325,.325,.160]),lambda f:.090),
+            'boardWidth':min(np.min(outer-x),np.min(x-.0063-inner)),
+            'boardHeight':min(np.min(d.floorZ+roof-z),np.min(z)-d.floorZ-.070)
+        }
+    else:
+        ramps=d.guide['fences']
+        assert len(ramps)==4
+        # Compare each XZ slice to the adjacent one at the same XF.
+        xf=np.linspace(.56,1.70,241)
+        clear=.8
+        prev=None
+        for ramp in ramps:
+            data=np.array(ramp)
+            x=np.stack([np.interp(xf,d.wb-col[:,1],col[:,0],left=np.nan,right=np.nan)
+                        for col in data.transpose(1,0,2)])
+            if prev is not None:
+                clear=min(clear,float(np.nanmin(x[:,None,:]-prev[None,:,:])))
+            prev=x
+        wing=np.array(d.guide['edgeWing'])
+        foot=np.array([row[-1] for row in d.guide['channels']])
+        xx=wing[:,0,0]
+        span=xx-np.interp(wing[:,0,1],foot[:,1],foot[:,0])
+        # Projection of the forward floor-fence template (§6 of Appendix 1).
+        def top(x):
+            r=(1.45**2+.125**2)/.25
+            return np.minimum(.1+r-np.sqrt(r*r-(2.-x)**2),.060+.390*(1.29-x)/.790)
+        def bottom(x):
+            y=np.interp(x,d.wb-np.asarray(ramps[-1])[:,0,1],np.asarray(ramps[-1])[:,0,0])
+            return .040-.03026*(x-.55)+.0311*y
+        limits={
+            'screen':silhouette(ramps[-1],.76,1.29,top,bottom),
+            'guideSpacing':clear-.010,
+            'edgeSlot':np.min(span)-.005,
+            'edgeWidth':.8-np.max(wing[:,:,0]),
+            'edgeHeight':d.floorZ+.090-np.max(wing[:,:,2])
+        }
+    return {name:round(float(v)*1000,3) for name,v in limits.items()}
+
+
 def projected_side(d):
     """3.7.4. Project only the shell lying in the inner 150 mm band.
     Clip crossing faces at both stations. A union prevents double-counting
@@ -214,6 +276,23 @@ def wing_projection(d):
     out=.999 if d.year==2022 else .997
     metrics['diveplane']=min(x[(y>.532)&(y<.852)].min()-out,.535-y[0],y[-1]-.850)
     metrics['diveplaneRise']=z[0]-z[-1]-.075
+    # At the outer corner the blade thickness turns into the endplate.
+    # Vertical slot distances alone miss intersections between two arches.
+    from mathutils.bvhtree import BVHTree
+    cheek=d.parts['front_wing_ep_r']
+    tips=[]
+    wall=m['wallMm']*.001
+    edge=np.asarray(m['plate'])
+    margin=[]
+    for start,end,seam in m['links']:
+        tips.append(BVHTree.FromPolygons(cheek.pts,cheek.faces[start:end]))
+        for x,y,z in seam:
+            heights=[u+(v-u)*(y-a)/(b-a) for (a,u),(b,v) in zip(edge,np.roll(edge,-1,axis=0))
+                     if min(a,b)<=y<max(a,b)]
+            margin.extend((x-wall+.011,wall-x))
+            margin.append(min(z-min(heights),max(heights)-z) if heights else -.1)
+    metrics['tipSeat']=min(margin)
+    metrics['tipIntersections']=-.001*sum(len(l.overlap(r)) for i,l in enumerate(tips) for r in tips[:i])
     return {key:round(float(value)*1000,3) for key,value in metrics.items()}
 
 
@@ -394,6 +473,11 @@ def measure(key,lod):
     rec['below']=underbody(d,clouds)
     rec['intervals']={k:round(v*1000,2) for k,v in d.tolerance.items()}
     rec['flags']=[]
+    if d.venturi:
+        rec['floorMargins']=floor_margins(d)
+        for field,value in rec['floorMargins'].items():
+            if value<-.05:
+                rec['flags'].append(f'floor {field} {value} mm')
     import cowling
     rec['cover']=cowling.measurements(d)
     if d.year in (2020,2021):

@@ -1,0 +1,105 @@
+{
+  "2007-bmw-sauber-f1-07": {
+    "mouth": [152,193,16,11],
+    "span": [40,61,78,94,100,75],
+    "waist": [94,109,121,134],
+    "crest": [19,26,43],
+    "camera": [65,15],
+    "bar": "graphite",
+    "detail": "triángulo de radio superior más amplio y labio blanco"
+  },
+  "2007-honda-ra107": {
+    "mouth": [150,178,-4,12],
+    "span": [53,87,100,92,68,36],
+    "waist": [96,114,130,146],
+    "crest": [19,25,57],
+    "camera": [53,6],
+    "rim": "second",
+    "vane": [167,36,157,101,12,4,0,"second"],
+    "detail": "óvalo vertical de flancos redondos"
+  },
+  "2007-mclaren-mp4-22": {
+    "mouth": [151,184,14,10],
+    "span": [41,65,81,94,100,76],
+    "waist": [91,103,119,133],
+    "crest": [18,27,42],
+    "camera": [65,19],
+    "rim": "silver",
+    "vane": [197,72,187,94,15,37,106,"carbon"],
+    "finCamera": true,
+    "detail": "triángulo alto con reborde metálico y hombro ligero"
+  },
+  "2007-red-bull-rb3": {
+    "mouth": [155,175,2,15],
+    "span": [54,86,100,93,68,32],
+    "waist": [97,109,125,141],
+    "crest": [21,28,54],
+    "camera": [51,9],
+    "bar": "lime",
+    "vane": [178,50,279,122,10,10,0,"second"],
+    "detail": "aro amarillo grueso y redondo retranqueado"
+  },
+  "2007-renault-r27": {
+    "mouth": [166,171,2,13],
+    "span": [48,78,94,100,95,63],
+    "waist": [108,122,135,151],
+    "crest": [23,33,55],
+    "camera": [60,12],
+    "vane": [159,42,170,114,4,-3,31,"accent"],
+    "detail": "entrada naranja de base curva junto al alerón corto"
+  },
+  "2007-spyker-f8-vii": {
+    "mouth": [153,182,8,9],
+    "span": [47,72,90,100,89,53],
+    "waist": [107,120,135,144],
+    "crest": [25,34,54],
+    "camera": [64,12],
+    "vane": [166,39,281,131,12,4,0,"second"],
+    "detail": "óvalo elevado de cintura estrecha"
+  },
+  "2007-spyker-f8-viib": {
+    "mouth": [149,178,5,10],
+    "span": [47,73,91,100,88,50],
+    "waist": [101,114,128,143],
+    "crest": [24,32,55],
+    "camera": [60,10],
+    "vane": [160,38,274,119,8,0,0,"second"],
+    "detail": "aro metálico en base redondeada"
+  },
+  "2007-super-aguri-sa07": {
+    "mouth": [168,171,5,13],
+    "span": [53,83,96,100,91,65],
+    "waist": [104,116,127,142],
+    "crest": [22,31,56],
+    "camera": [54,11],
+    "vane": [177,46,242,135,6,9,0,"white"],
+    "detail": "arco rojo exterior de radio amplio a media altura"
+  },
+  "2007-toro-rosso-str2": {
+    "mouth": [153,176,2,13],
+    "span": [54,87,100,92,64,31],
+    "waist": [99,109,127,143],
+    "crest": [20,28,52],
+    "camera": [57,10],
+    "vane": [181,56,266,120,14,9,0,"carbon"],
+    "detail": "boca roja oval con apéndice transversal"
+  },
+  "2007-toyota-tf107": {
+    "mouth": [147,187,8,12],
+    "span": [50,75,90,100,97,75],
+    "waist": [93,107,124,139],
+    "crest": [20,30,50],
+    "camera": [67,11],
+    "rim": "red",
+    "detail": "arco rojo y alto de sección estrecha"
+  },
+  "2007-williams-fw29": {
+    "mouth": [175,155,7,12],
+    "span": [42,70,86,99,100,80],
+    "waist": [96,109,122,137],
+    "crest": [22,34,48],
+    "camera": [63,12],
+    "vane": [153,48,210,109,3,1,0,"white"],
+    "detail": "triángulo ancho de labio blanco y techo redondeado"
+  }
+}

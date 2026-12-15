@@ -1,5 +1,6 @@
 """Early VF-23, Sakhir VF-24 and the dramatically different 2025 VF-25."""
 from livery import pin
+from paint.modern.haas_19 import tool
 from paint.modern.kannapolis import crest, square
 from paint.modern.marks import CARBON, PAPER, arc, haas, icon, playngo, usa, wash
 from paint.modern.projection import flank
@@ -183,21 +184,16 @@ def money(b,part,d,c):
     elif part=='frontEnd':
         b.clear(dark)
         if first:
-            pin(b,[(0,.04),(.803,.082),(.985,.818)],white,.06)
+            pin(b,[(0,.043),(.594,.035),(.772,.434),(.989,.962)],white,.046)
         elif last:
-            b.path([(0,.023),(.501,.045),(.894,.868),(0,.867)],white)
-            pin(b,[(0,.038),(.503,.052),(.952,.938)],red,.092)
+            b.path([(0,.024),(.493,.043),(.934,.936),(0,.818)],white)
+            pin(b,[(0,.036),(.514,.049),(.954,.924)],red,.079)
         else:
-            b.path([(0,0),(.927,.036),(.737,.798),(.29,.725),(0,.512)],white)
-            pin(b,[(0,.54),(.29,.758),(.739,.817)],red,.072)
-        wash_line=arc((0,.491),(.196,.516),(.367,.755),(.656,.698))
-        pin(b,wash_line,dark,.061)
-        icon(b,.361,.313,.566,.153,(((.013,.028),(.487,.051),(.48,.188),
-              (.905,.188),(.912,.08),(1,.536),(.851,.995),(.86,.858),
-              (.387,.858),(.389,.75),(.01,.739)),),red)
-        s=-1 if b.left else 1
-        b.word('HAAS',.361-.146*s,.294,.165,.062,'fast',white,stretch=True)
-        b.word('TOOLING',.361+.093*s,.335,.207,.062,'fast',white,stretch=True)
+            lip=arc((0,.602),(.287,.638),(.603,.934),(1,.821))
+            b.path([(0,0),(1,0)]+lip[::-1],white)
+            pin(b,lip,red,.071)
+        tool(b,.307 if last else .358,.249 if last else .276,
+             .465 if last else .543,.182 if last else .2,red)
     elif part=='rearEnd':
         b.clear(charcoal)
         if not first:
@@ -210,14 +206,25 @@ def money(b,part,d,c):
             pin(b,[(0,.287),(.338,.34),(.752,.322)],white,.024)
     elif part=='frontFlap':
         wash(b,[(0,'#AE141F'),(.128,red),(.84,red),(1,'#C21221')])
-        b.rect(0,0,.051,1,dark)
-        b.word('MoneyGram',.537,.474,.845,.544,'italic',white,stretch=True)
+        # A single word across the car, with the nose between y and G.
+        # The descender reaches further down the second element.
+        inner=.891 if first else .915 if last else .867
+        edge=.061 if first else .093 if last else .115
+        b.rect(0,0,edge,1,dark)
+        b.rect(inner,0,1,1,dark)
+        b.word('Gram' if b.left else 'Money',.5*(inner+edge),
+               .488 if b.left else .548,inner-edge-.029,.471 if b.left else .598,
+               'bold',white,stretch=True)
     elif part=='frontWing':
         b.clear(dark)
-        b.rect(.038,0,.957,.197,red)
         if last:
-            pin(b,[(.021,.858),(.711,.899),(.991,.954)],white,.033)
-            pin(b,[(.021,.749),(.712,.801),(.991,.855)],red,.041)
+            # Two tapering wedges, separated by the visible carbon seam.
+            b.path([(.026,.078),(.092,.565),(.753,.902),(.061,.731)],white)
+            b.path([(.027,.691),(.074,.801),(.971,.979),(.048,.93)],red)
+        else:
+            if first:
+                b.rect(0,.906,1,.946,white)
+            transfer(b,.91,.703,.087,.372)
     elif part=='rearWing':
         b.clear(red)
         b.rect(0,.614,1,1,charcoal)

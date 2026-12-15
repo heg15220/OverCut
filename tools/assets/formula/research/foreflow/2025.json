@@ -1,0 +1,62 @@
+{
+  "2025-haas-vf-25": {
+    "note": "VF-25 · Longer white nose on the mainplane. Thin cheek over the high outer separator, wider mainplane retained at the ends.",
+    "refs": [2,1,5],
+    "cheek": [0.51,0.67,0.66,9,6],
+    "cameras": [276,55,405,2],
+    "cooler": [0,0,0],
+    "lead": [169,174,191,209,213,221,215,207,194,178,167,163],
+    "exit": [249,262,277,304,336,348,338,324,309,272,245,232],
+    "main": [214,222,264,273,29,42,18],
+    "loads": [39,36,32,32,33,32],
+    "gaps": [9,9,9],
+    "studs": [162,394,643,869],
+    "flap": [179,765,6,33],
+    "turn": [38,23,46,23,26,31,9,0]
+  },
+  "2025-kick-sauber-c45": {
+    "note": "C45 · Long neon-green teardrop and small chin intake. Broad trough inside the arched outer third, with a polished metal break.",
+    "refs": [1,2,5],
+    "cheek": [0.67,0.83,0.8,11,13],
+    "cameras": [288,69,405,8],
+    "cooler": [34,13,0],
+    "lead": [175,179,188,204,211,200,207,219,206,188,169,162],
+    "exit": [273,277,288,306,315,318,340,355,321,283,250,234],
+    "main": [202,191,225,222,33,47,20],
+    "loads": [41,37,30,30,33,38],
+    "gaps": [8,11,8],
+    "studs": [194,381,619,843],
+    "flap": [208,794,7,32],
+    "turn": [36,27,55,33,30,40,13,0]
+  },
+  "2025-mercedes-f1-w16": {
+    "note": "W16 · Long Bahrain version with a second radius after the silver star. Carbon insert with a grille and a closed underside seating on the mainplane.",
+    "refs": [2,1,5],
+    "cheek": [0.35,0.67,0.52,8,-7],
+    "cameras": [243,65,409,4],
+    "cooler": [33,22,3],
+    "lead": [172,174,184,199,209,211,209,217,206,188,172,166],
+    "exit": [254,267,297,321,327,333,337,353,325,289,252,235],
+    "main": [219,200,241,245,30,46,22],
+    "loads": [38,35,34,37,34,31],
+    "gaps": [10,8,8],
+    "studs": [180,377,619,849],
+    "flap": [216,829,8,36],
+    "turn": [43,22,35,18,14,28,8,0]
+  },
+  "2025-racing-bulls-vcarb-02": {
+    "note": "VCARB 02 · Yellow upper blade tapers to a black keel, with a forward centre and white upper planes sweeping back towards the plates.",
+    "refs": [2,1,5],
+    "cheek": [0.49,0.73,0.68,12,5],
+    "cameras": [310,52,398,2],
+    "cooler": [0,0,0],
+    "lead": [170,173,185,201,208,216,217,210,201,189,173,165],
+    "exit": [249,265,280,303,329,344,347,342,318,283,252,230],
+    "main": [211,204,222,229,27,48,19],
+    "loads": [41,34,32,30,35,37],
+    "gaps": [9,9,9],
+    "studs": [162,392,639,860],
+    "flap": [198,784,7,27],
+    "turn": [40,29,43,30,29,38,9,1]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "2006-bmw-sauber-f1-06": {
+    "mouth": [146,196,21,11],
+    "span": [33,53,73,92,100,82],
+    "waist": [97,113,128,135],
+    "crest": [20,29,41],
+    "camera": [61,19],
+    "bar": "graphite",
+    "detail": "triángulo blanco estrecho con radio muy pequeño arriba"
+  },
+  "2006-super-aguri-sa05": {
+    "mouth": [171,171,11,14],
+    "span": [55,84,97,100,93,66],
+    "waist": [105,121,132,147],
+    "crest": [25,32,60],
+    "camera": [55,12],
+    "vane": [154,33,276,112,4,8,0,"white"],
+    "detail": "boca blanca abombada con labio grueso"
+  },
+  "2006-toyota-tf106b": {
+    "mouth": [155,191,6,11],
+    "span": [47,72,88,99,100,82],
+    "waist": [99,111,126,140],
+    "crest": [21,30,55],
+    "camera": [60,11],
+    "vane": [138,34,239,124,3,1,0,"red"],
+    "detail": "arco rojo alargado y base de radio generoso"
+  }
+}

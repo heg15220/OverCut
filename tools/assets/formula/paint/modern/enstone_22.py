@@ -10,6 +10,46 @@ PINK='#F184BC'
 FRENCH=('#173C9A',PAPER,'#E62634')
 
 
+def plug(b):
+    """Lowercase word connected to the smile inside the 2022 fence."""
+    dx=-1 if b.left else 1
+    for letter,offset,y,width,height in (('p',-.147,.34,.104,.218),
+                                         ('l',-.067,.272,.037,.223),
+                                         ('u',.021,.441,.112,.166),
+                                         ('g',.142,.347,.13,.226)):
+        b.word(letter,.351+offset*dx,y,width,height,'round',PAPER,stretch=True)
+    smile=arc((.186,.331),(.217,.627),(.045,.805),(-.07,.648))
+    pin(b,[(.351+dx*u,v) for u,v in smile],PAPER,.039)
+
+
+def bwt_fade(b):
+    """The white keyline of the leftmost letter grades to pink on the T."""
+    import numpy as np
+    from PIL import Image
+    b.word('BWT',.493,.481,.819,.934,'black','#1735A9',PAPER,outline=14,stretch=True)
+    # Independent of the physical side. A legible word always runs B to T.
+    rgb=np.asarray(b.img,dtype=np.float32)
+    edge=((rgb[:,:,0]-42)/202).clip(0,1)
+    x=np.linspace(0,1,b.w)[None,:]
+    y=np.linspace(0,1,b.h)[:,None]
+    factor=(edge*((x+.28*y-.275)*1.1).clip(0,1))[:,:,None]
+    rgb-=factor*np.array([3,143,45])
+    b.img.paste(Image.fromarray(rgb.clip(0,255).astype('uint8')))
+
+
+def solver(b):
+    direction=-1 if b.left else 1
+    x=.504-.218*direction
+    b.oval(x,.661,.037,.156,PAPER)
+    b.oval(x,.661,.026,.115,CARBON)
+    b.oval(x,.592,.009,.028,PAPER)
+    pin(b,[(x+dx*direction,.661+dy) for dx,dy in
+           [(-.02,.083),(-.004,-.009),(.022,.074)]],PAPER,.019)
+    pin(b,[(x-.029,.61),(x,.66),(x+.029,.61)],PAPER,.018)
+    b.word('businessolver',.504+.044*direction,.667,.425,.216,
+           'regular',PAPER,stretch=True)
+
+
 def mapfre(b,x,y,w,h):
     icon(b,x,y,w,h,(((.042,.006),(.999,.006),(.868,.982),(.045,.982)),),'#D42024')
     b.word('MAPFRE',x,y,w*.712,h*.637,'black',PAPER,stretch=True)
@@ -27,13 +67,14 @@ def a522(b,d):
     if b.layer=='pod':
         b.clear(dark)
         top=arc((.363,.663),(.606,.472),(.763,.354),(1,.437))
+        b.path([(0,0),(1,0)]+top[::-1]+[(.288,.612),(.123,.482),(0,.48)],blue)
         lower=arc((.969,.549),(.815,.763),(.813,.844),(.681,.829))
         b.path(top+lower+[(.398,.807)],pink)
         b.path([(.367,.664),(.418,.674),(.471,.8),(.397,.806)],'#E581B5')
         pin(b,arc((.347,.673),(.651,.445),(.794,.373),(.959,.432)),'#343640',.025)
         bwt(b,.699,.676,.348,.198,BLUE,PAPER)
         change(b,.464,.716,.058,.086)
-        b.word('BINANCE',.708,.844,.104,.029,'bold',PAPER,stretch=True)
+        b.word('BINANCE',.702,.855,.104,.029,'bold',PAPER,stretch=True)
         return
     wash(b,[(0,'#1A8AE1'),(.282,blue),(.477,'#279FE6'),(.58,dark),(.91,dark)])
     b.path([(.039,.27),(.228,.115),(.38,.103),(.201,.225)],PAPER)
@@ -148,23 +189,34 @@ def electric(b,part,d,c):
     elif part=='frontEnd':
         b.clear(CARBON)
         if early:
-            b.word('MANDIANT',.341,.534,.517,.142,'bold',PAPER,stretch=True)
+            b.word('M A N D I A N T',.471,.787,.728,.119,'bold',PAPER,stretch=True)
         else:
-            b.word('m n t n',.328,.576,.314,.087,'bold',PAPER,stretch=True)
-            windows(b,.31,.234,.424,.129,PAPER)
+            direction=-1 if b.left else 1
+            x=.234-.124*direction
+            b.rect(x-.058,.618,x+.058,.775,PAPER)
+            b.word('M',x,.701,.083,.101,'black',CARBON,stretch=True)
+            b.word('mntn',.234+.075*direction,.696,.227,.098,'bold',PAPER,stretch=True)
+            windows(b,.302,.233,.472,.141,PAPER)
+            for j,colour in enumerate(('#EF5122','#7CB831','#02A5EF','#FEBA17')):
+                u=.302+direction*(.051*(2*(j%2)-1)-.403)*.472
+                v=.233+(2*(j//2)-1)*.275*.141
+                b.rect(u-.022,v-.034,u+.022,v+.034,colour)
     elif part=='rearEnd':
         b.clear(CARBON)
         castrol(b,.389,.221,.622,.124)
     elif part=='frontWing':
         b.clear(CARBON)
         if early:
-            b.rect(.029,0,.988,.269,pink)
-            b.rect(.049,.191,.837,.364,blue)
+            plug(b)
+        else:
+            solver(b)
     elif part=='frontFlap':
         b.clear(pink if early else CARBON)
-        if not early:
-            b.path([(.03,.141),(.698,.077),(.955,.371),(.948,.734),(.701,.721),(.217,.892)],pink)
-        bwt(b,.504,.481,.674,.673,BLUE,PAPER if early else '#FDD5ED')
+        if early:
+            b.rect(0,0,.054,1,CARBON)
+            bwt(b,.463,.488,.754,.856,BLUE,PAPER)
+        else:
+            bwt_fade(b)
     elif part=='rearWing':
         b.clear(pink if early else CARBON)
     elif part=='flap':

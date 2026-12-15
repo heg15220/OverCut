@@ -8,7 +8,7 @@ from .jordan import shark01, shark_chin
 from .y2000 import mclaren as mp415
 from .marks import (
     BLACK, BLUE, RED, WHITE, YELLOW, allianz, bib, bmw, bridgestone, bull, bulls,
-    castrol, circle, compaq, container, credit, de_post, diamond, elf, gradient,
+    castrol, circle, compaq, container, credit, d2, de_post, diamond, elf, gradient,
     hexagon, leaper, letter, lucky, marconi, marelli, mastercard,
     michelin, mild, nortel, orange_word, paint, panel_text, path,
     posthorn, sauber_sun, side, silver_flash, stack, star,
@@ -142,8 +142,11 @@ def bar(b,p,d,c,l,alt):
         bridgestone(b,.489,.496,.568,.486,ink)
     elif p=='frontWing':
         b.clear(white)
-        lucky(b,.194,.311,.172,.446,WHITE,tilt=0)
         letter(b,'STRIKE' if b.left else 'LUCKY',.531,.761,.737,.334,'black',ink)
+    elif p=='frontFlap':
+        b.clear(white)
+        lucky(b,.303,.448,.33,.684,WHITE,tilt=0)
+        return True
     elif p=='frontEnd':
         b.clear(white)
         b.rect(0,.68,1,1,ink)
@@ -212,7 +215,8 @@ def benetton(b,p,d,c,l,alt):
         elf(b,.515,.491,.51,.23,white,False)
     elif p=='frontWing':
         b.clear(white)
-        vodafone(b,.519,.716,.672,.251)
+        d2(b,.453,.325,.396,.435)
+        vodafone(b,.46,.761,.671,.219)
     elif p=='frontFlap':
         b.clear(cyan)
         mild(b,.501,.511,.404,.711,ink,white,True)
@@ -301,8 +305,8 @@ def jaguar(b,p,d,c,l,alt):
         att(b,.48,.495,.492,.623,white)
         return True
     elif p=='frontEnd':
-        letter(b,'HSBC',side(b,.443,-.127),.578,.497,.279,'serif',BLACK)
-        hexagon(b,side(b,.443,.277),.58,.224,.321,red)
+        letter(b,'HSBC',side(b,.427,-.127),.676,.497,.241,'serif',BLACK)
+        hexagon(b,side(b,.427,.277),.677,.224,.264,red)
     elif p=='rearEnd':
         b.clear(ink)
         michelin(b,.479,.102,.794,.08,white)
@@ -366,7 +370,7 @@ def jordan(b,p,d,c,l,alt):
         shark_chin(b,black)
     elif p=='frontWing':
         b.clear(black)
-        letter(b,'HEDGES' if b.left else 'BENSON',.473,.592,.749,.273,'fast',WHITE)
+        letter(b,'HEDGES' if b.left else 'BENSON',.487,.634,.854,.362,'fast',WHITE)
     elif p=='frontFlap':
         b.clear(black)
         posthorn(b,.461,.46,.188,.728,WHITE)
@@ -609,7 +613,7 @@ def prost(b,p,d,c,l,alt):
         psn(b,.462,.514,.454,.922)
         return True
     elif p=='frontEnd':
-        letter(b,'acer',.427,.605,.674,.273,'italic',WHITE)
+        letter(b,'acer',.421,.687,.674,.261,'italic',WHITE)
     elif p=='rearEnd':
         container(b,.472,.19,.898,.216,YELLOW)
         letter(b,'DARK DOG',.47,.188,.814,.142,'black',BLACK)
@@ -684,9 +688,10 @@ def sauber(b,p,d,c,l,alt):
     elif p=='frontWing':
         b.clear(blue)
         if not b.left:
-            bib(b,d,.381,.621,.326,.387,'fast',red,WHITE)
+            bib(b,d,.381,.417,.326,.331,'fast',red,WHITE)
         else:
-            bull(b,.409,.608,.246,.317,red,WHITE)
+            bull(b,.409,.429,.246,.317,red,WHITE)
+        letter(b,'TEMENOS',.511,.864,.77,.131,'regular',WHITE)
     elif p=='frontFlap':
         b.clear(WHITE)
         cs_block(b,.476,.515,.439,.786,ink)
@@ -755,8 +760,8 @@ def williams(b,p,d,c,l,alt):
         nortel(b,.486,.495,.667,.692,white)
         return True
     elif p=='frontEnd':
-        diamond(b,.553,.581,.506,.722,white)
-        letter(b,'AGF',.556,.584,.342,.169,'regular',ink)
+        diamond(b,.471,.672,.49,.517,white)
+        letter(b,'AGF',.474,.677,.342,.156,'regular',ink)
     elif p=='rearEnd':
         letter(b,'REUTERS',.455,.132,.687,.076,'bold',white)
         container(b,.441,.31,.802,.139,navy,white,.006)

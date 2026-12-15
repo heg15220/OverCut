@@ -145,7 +145,7 @@ def fw46(b,d):
         pin(b,back[21:],RED,.011)
         komatsu(b,.633,.685,.273,.099)
         # Lead brand sitting between the raised shoulder and front lip.
-        protein(b,.813,.525,.198,.052)
+        protein(b,.782,.527,.185,.054)
         return
     b.path([(0,0),(.857,0),(.759,.105),(.565,.289),(.444,.068),(.112,.263)],dark)
     b.path([(.324,.196),(.475,.061),(.649,.234),(.497,.288)],navy)
@@ -219,11 +219,10 @@ def royal(b,part,d,c):
     elif part=='frontEnd':
         b.clear(CARBON)
         if not latest:
-            b.word('Acronis',.318,.244,.496,.158,'regular',PAPER,stretch=True)
-            b.word('CyberFit',.273,.664,.273,.086,'italic',PAPER,stretch=True)
-            pin(b,arc((0,.39),(.41,.44),(.651,.659),(1,.63)),'#526273',.016)
-        if first:
-            pin(b,[(0,.77),(.888,.79),(1,.744)],AZURE,.023)
+            b.word('Acronis',.315,.239,.504,.151,'regular',PAPER,stretch=True)
+            cap=arc((.119,.599),(.048,.599),(.048,.747),(.119,.747))
+            pin(b,cap+[(.545-u,1.346-v) for u,v in cap]+cap[:1],PAPER,.009)
+            b.word('#CyberFit',.272,.674,.306,.075,'regular',PAPER,stretch=True)
     elif part=='rearEnd':
         b.clear(CARBON)
         if first:
@@ -239,13 +238,31 @@ def royal(b,part,d,c):
         b.clear(CARBON)
         if part=='frontWing':
             if first:
-                b.rect(0,.841,1,.941,AZURE)
-                b.rect(0,.923,1,1,RED)
+                b.path([(0,.656),(.446,.784),(.8,.975),(.8,1),(0,1)],AZURE)
+                b.path([(0,.833),(.489,.915),(.8,.992),(.8,1),(0,1)],RED)
+                b.oval(.907,.798,.033,.128,PAPER)
+                b.word('FIA',.907,.799,.053,.141,'fast',CARBON,stretch=True)
             elif latest:
-                pin(b,[(0,.951),(1,.945)],PAPER,.047)
-                protein(b,.354,.705,.541,.304,False)
+                b.rect(0,.882,1,.945,PAPER)
+                protein(b,.379,.698,.618,.279)
             else:
-                pin(b,[(0,.92),(.796,.92)],AZURE,.023)
+                b.path([(0,.771),(.203,.821),(.538,.921),(1,.996),(0,1)],AZURE)
+                b.path([(0,.761),(.203,.821),(.102,1),(0,1)],blue)
+        elif latest:
+            # The blank outside and the white Dorilton mark on the inside
+            # belong to opposite surfaces of the same endplate.
+            venture(b,.335,.283,.522,.222)
+            for x,y in ((.043,.252),(.207,.441),(.563,.371)):
+                b.oval(x,y,.014,.025,'#C55328')
+        else:
+            side=-1 if b.left else 1
+            x=.316-side*.175
+            b.rect(x-.084,.169,x+.084,.367,PAPER)
+            b.word('FT',x,.264,.141,.113,'serif',CARBON,stretch=True)
+            b.word('F I N A N C I A L',.316+.095*side,.228,.319,.071,
+                   'serif',PAPER,stretch=True)
+            b.word('T I M E S',.316+.031*side,.318,.186,.067,
+                   'serif',PAPER,stretch=True)
     elif part=='rearWing':
         b.clear(CARBON)
     elif part=='flap':

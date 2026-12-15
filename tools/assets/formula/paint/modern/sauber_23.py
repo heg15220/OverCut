@@ -69,7 +69,7 @@ def scudetto(b,d):
     p.airbrush(red,f(border+.003,border-.001,x)*f(.69,.276,y))
     p.airbrush('#DF1630',f(.297,.068,y)*f(.173,.458,x)*f(border+.003,border-.001,x))
     p.finish()
-    alfa(b,.351,.371,.333,.132,PAPER)
+    alfa(b,.306,.351,.276,.117,PAPER)
     milan(b,.447,.176,.093,.149,PAPER)
     quadrifoglio(b,.629,.124,.056,.136)
     b.word(d.number,.202,.253,.088,.083,'fast',PAPER,stretch=True)
@@ -195,26 +195,28 @@ def sauber(b,part,d,c):
         c43_nose(b,d) if alfa_red else kick_nose(b,d)
     elif part=='frontEnd':
         b.clear(dark)
-        stake(b,.348,.337,.466,.331,PAPER,.13)
-        if d.year==2024:
-            pin(b,arc((0,.677),(.38,.624),(.723,.761),(1,.797)),accent,.022)
+        stake(b,.343,.285,.455,.303,PAPER,.13)
     elif part=='rearEnd':
         endplate(b,d)
     elif part=='frontWing':
         b.clear(dark if latest or alfa_red else accent)
         if latest:
-            two_line(b,('MASCOT','WORKWEAR'),.517,.374,.647,.594,PAPER,'black')
-        elif alfa_red:
-            b.word('Whisper',.605,.608,.442,.216,'italic',PAPER,stretch=True)
-        else:
-            b.rect(0,.542,1,.721,dark)
+            b.word('MASCOT',.552,.266,.523,.297,'bold',PAPER,stretch=True)
+            b.word('WORKWEAR',.55,.768,.497,.151,'bold',PAPER,stretch=True)
+        elif not alfa_red:
+            # The slots and underside already give the shadow below each leaf.
+            b.rect(0,.951,1,1,dark)
     elif part=='frontFlap':
         b.clear(dark if alfa_red else accent)
         if alfa_red:
-            b.word('CryptoDATA',.513,.338,.733,.285,'bold',PAPER,stretch=True)
-        elif not latest:
-            b.path([(0,.654),(.343,.651),(.577,.784),(1,.771),(1,.853),
-                    (.557,.877),(.3,.748),(0,.813)],dark)
+            side=-1 if b.left else 1
+            b.word('CryptoDATA',.453-.014*side,.236,.457,.191,'regular',PAPER,stretch=True)
+            icon(b,.453+.234*side,.229,.042,.183,
+                 (((0,.411),(.21,.12),(.763,.12),(1,.411),(.505,.962)),),PAPER)
+            b.word('Wispr',.556,.582,.239,.172,'bold',PAPER,stretch=True)
+        elif latest:
+            wash(b,[(0,dark),(.089,dark),(.105,accent),(.409,accent),
+                    (.838,'#4BDF04'),(.928,'#14671A'),(1,dark)],horizontal=True)
     elif part=='rearWing':
         b.clear(accent if d.year==2024 else dark)
     elif part=='flap':

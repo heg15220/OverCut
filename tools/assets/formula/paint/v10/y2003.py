@@ -162,6 +162,15 @@ def ferrari(b,p,d,c,l,alt):
         scuderia(b,.504,.904,.145,.034)
     elif p=='fin':
         tricolore(b,red)
+    elif p=='frontFlap':
+        # The two half-panels meet under the nose, carrying ONE tyre badge.
+        b.clear(white)
+        container(b,.284,.333,.301,.568,red)
+        red_phone(b,.284,.248,.057,.342,red)
+        letter(b,'vodafone',.284,.49,.263,.173,'bold',white)
+        bridgestone(b,.298,.813,.476,.164,ink)
+        bridgestone(b,1.,.51,.169,.619,ink)
+        return True
     elif p=='frontEnd':
         b.clear(red)
         letter(b,'vodafone',.452,.661,.794,.269,'bold',white)
@@ -226,6 +235,14 @@ def jaguar(b,p,d,c,l,alt):
         b.oval(.507,.865,.139,.028,white)
         b.oval(.507,.865,.123,.024,'#AD283C')
         letter(b,'J',.507,.866,.089,.029,'italic',white)
+    elif p=='frontWing':
+        b.clear(green)
+        container(b,.474,.713,.773,.247,'#294B88',white,.009)
+        michelin(b,.478,.709,.697,.173,white)
+    elif p=='frontFlap':
+        b.clear(white)
+        eds(b,.438,.552,.65,.526)
+        return True
     else:
         return r3b(b,p,d,c,l,alt)
 
@@ -300,7 +317,7 @@ def jordan(b,p,d,c,l,alt):
         return True
     elif p=='frontEnd':
         b.clear(yellow)
-        letter(b,'DAMOVO',.393,.492,.685,.187,'bold',red)
+        letter(b,'DAMOVO',.415,.694,.698,.19,'bold',red)
         pin(b,[(.048,.035),(.301,.121),(.733,.296)],'#D28518',.015)
     elif p=='rearEnd':
         b.clear(black)
@@ -475,7 +492,7 @@ def minardi(b,p,d,c,l,alt):
         b.clear(black)
     elif p=='frontFlap':
         b.clear(white)
-        letter(b,'Muermans',.532,.541,.731,.497,'bold',BLUE)
+        letter(b,'muermans',.465,.74,.72,.23,'fast',ink)
         return True
     elif p=='frontEnd':
         b.clear(black)
@@ -557,7 +574,7 @@ def r23b(b,p,d,c,l,alt):
         bib(b,d,.5,.672,.542,.381,'bold',white)
     elif p=='frontWing':
         b.clear(blue)
-        b.rect(0,.659,1,.847,white)
+        b.rect(0,.156,1,.847,white)
         b.rect(.0,.848,1,1,navy)
     elif p=='frontFlap':
         b.clear(blue)
@@ -642,12 +659,11 @@ def sauber(b,p,d,c,l,alt):
         suisse(b,.5,.913,.398,.052)
     elif p=='frontWing':
         b.clear(blue)
-        b.rect(.0,.0,1,.602,WHITE)
-        credit(b,.483,.422,.516,.153,ink)
-        letter(b,'PETRONAS',.49,.793,.736,.211,'black',WHITE)
+        b.rect(.0,.0,1,.187,WHITE)
+        pin(b,[(0,.733),(1,.733)],'#12253C',.074)
     elif p=='frontFlap':
         b.clear(WHITE)
-        suisse(b,.49,.511,.322,.778)
+        suisse(b,.356,.73,.331,.408)
         return True
     elif p=='frontEnd':
         b.clear(teal)
@@ -722,20 +738,22 @@ def toyota(b,p,d,c,l,alt):
         nose_mark(b,.531,.93,.236,.029)
     elif p=='fin':
         b.clear(white)
-        b.rect(.871,.0,1,1,red)
+        if not b.left:
+            b.rect(.871,.0,1,1,red)
         nose_mark(b,.443,.463,.579,.352)
     elif p=='frontWing':
-        b.clear(red)
-        letter(b,'TOYOTA',.478,.729,.653,.197,'bold',white)
+        # Same two-line Ebbon-Dacs mark as on the TF104 and TF105.
+        from .cologne import wings
+        wings(b,p,d,c)
     elif p=='frontFlap':
         b.clear(white)
-        letter(b,'KDDI',.266,.326,.321,.417,'black',ink)
-        letter(b,'TOYOTA',.492,.74,.671,.278,'bold',red)
+        letter(b,'KDDI',.224,.28,.308,.342,'black',ink)
+        letter(b,'TOYOTA',.351,.727,.539,.25,'bold',red)
         return True
     elif p=='frontEnd':
-        b.clear(red)
-        b.rect(0,.859,1,1,white)
-        letter(b,'Travelex',.406,.618,.71,.242,'bold',white)
+        b.clear(white if b.left else red)
+        b.rect(0,.909,1,1,white if b.left else red)
+        letter(b,'Travelex',.416,.718,.712,.218,'bold',ink if b.left else white)
     elif p=='rearEnd':
         b.clear(red)
         b.rect(0,0,1,.092,ink)

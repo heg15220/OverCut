@@ -141,7 +141,7 @@ def martini(b, part, d, c):
         supplier(b,.5,.54 if y==2015 else .694,.563,.036,NAVY)
         b.word('ORIS',.5,.809,.582,.042,'bold',NAVY,stretch=True)
         b.word('Swiss Watches',.5,.853,.518,.019,'regular',NAVY,stretch=True)
-        w_mark(b,.5,.971,.377,.016)
+        w_mark(b,.5,.965,.564,.022)
     elif part=='rearEnd':
         b.clear(CARBON)
         if newer:

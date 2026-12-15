@@ -20,13 +20,36 @@ def swoosh(b,x,y,w,h,ink):
     icon(b,x,y,w,h,(leading+trailing+inner,),ink)
 
 
+def chevron(b,x,y,w,h,ink):
+    icon(b,x,y,w,h,(
+        ((.073,.966),(.263,.482),(.391,.613)),
+        ((.312,.336),(.425,.165),(.712,.563),(.247,.897),(.119,.975),(.556,.534)),
+        ((.459,.056),(.597,.004),(.984,.533),(.459,.885),(.392,.789),(.816,.499))),ink)
+
+
 def velo(b,x,y,w,h,ink,symbol=True):
     s=-1 if b.left else 1
     if symbol:
-        icon(b,x-s*.417*w,y,.151*w,h,(
-            ((.073,.966),(.263,.482),(.391,.613)),((.312,.336),(.425,.165),(.712,.563),(.247,.897),(.119,.975),(.556,.534)),
-            ((.459,.056),(.597,.004),(.984,.533),(.459,.885),(.392,.789),(.816,.499))),ink)
+        chevron(b,x-s*.417*w,y,.151*w,h,ink)
     b.word('VELO',x+s*w*.091*symbol,y,w*(.794 if symbol else 1.),h*.931,'bold',ink,stretch=True)
+
+
+def inside_fence(b,early):
+    """The two sides of the launch endplate carry different sponsors."""
+    b.clear(BLACK)
+    if early:
+        velo(b,.354,.444,.552,.207,PAPER,False)
+        chevron(b,.354,.229,.127,.154,PAPER)
+        return
+    # Arrow Electronics uses one continuous white circuit, open at both ends.
+    direction=-1 if b.left else 1
+    mark=[(0,1),(.048,.014),(.092,.014),(.151,.996),(.197,.996),
+          (.197,.015),(.257,.015),(.302,.99),(.361,.99),(.361,.014),
+          (.474,.014),(.474,.99),(.587,.99),(.587,.344),(.655,.344),
+          (.655,1),(.717,1),(.717,.014),(.775,.014),(.811,.974),
+          (.851,.974),(.881,.304),(.916,.975),(.96,.975),(1,.024)]
+    pin(b,[(.355+.546*direction*(x-.5),.343+.162*y) for x,y in mark],PAPER,.032)
+    swoosh(b,.321,.171,.132,.066,PAPER)
 
 
 def droid(b,x,y,w,h):
@@ -90,14 +113,14 @@ def mcl38(b,d):
     b.clear(grey)
     if b.layer=='pod':
         b.path([(0,0),(.173,.109),(.545,.797),(.176,.671)],orange)
-        b.path([(.722,.47),(.936,.411),(1,.386),(1,.597),(.809,.672)],orange)
+        b.path([(.716,.47),(.936,.411),(1,.386),(1,.636),(.798,.672)],orange)
         b.path([(.147,.74),(.571,.81),(.984,.653),(1,1),(0,1)],dark)
-        okx(b,.615,.674,.218,.14,white)
-        velo(b,.843,.553,.14,.08,dark,False)
+        okx(b,.616,.667,.201,.137,white)
+        b.word('VELO',.873,.538,.133,.097,'black',dark,stretch=True)
         return
     b.path([(0,0),(.203,.136),(.587,.812),(.227,.617),(0,.584)],orange)
     b.path([(.463,.004),(.579,.112),(.741,.109),(.741,.001)],orange)
-    velo(b,.605,.057,.127,.05,dark,False)
+    velo(b,.584,.061,.113,.052,dark,False)
     browser(b,.476,.207,.282,.112)
     b.word(d.number,.203,.302,.113,.111,'fast',dark,stretch=True)
     dell_name(b,.218,.411,.169,.041,dark)
@@ -219,11 +242,10 @@ def woking(b,part,d,c):
             b.word("Jack Daniel's",.814,.457,.152,.113,'elegant',PAPER,stretch=True)
     elif part=='frontEnd':
         b.clear(dark)
-        b.path([(0,0),(.618,0),(.923,.831),(.092,.707)],orange)
-        velo(b,.314,.368,.513,.219,dark,False)
-        pin(b,arc((0,.526),(.182,.478),(.515,.666),(.954,.755)),grey,.074)
+        b.path([(.026,.037),(.561,.054),(.92,.762),(.031,.647)],orange)
+        velo(b,.339,.298 if early else .262,.526,.18,dark,False)
         if early:
-            swoosh(b,.337,.157,.09,.102,dark)
+            chevron(b,.338,.136,.097,.119,dark)
     elif part=='rearEnd':
         b.clear(dark)
         if early:
@@ -233,14 +255,16 @@ def woking(b,part,d,c):
             dropbox(b,.386,.216,.531,.118,dark)
             workday(b,.224,.474,.223,.073,PAPER,'#E09041')
     elif part=='frontWing':
-        b.clear(dark)
-        if early:
-            b.rect(.053,.151,.848,.376,orange)
+        inside_fence(b,early)
     elif part=='frontFlap':
         b.clear(dark)
-        b.path([(.046,0),(.855,0),(.879,1),(.074,1)],orange)
         if early:
-            velo(b,.497,.456,.562,.577,BLACK)
+            b.path([(.068,.022),(.829,.022),(.859,.982),(.136,.982)],orange)
+            velo(b,.494,.637,.702,.453,BLACK,False)
+        else:
+            b.path([(.047,.017),(.772,.017),(.783,.259),(.088,.259)],orange)
+            b.path([(.079,.302),(.781,.302),(.773,.557),(.068,.557)],orange)
+            b.path([(.063,.612),(.763,.612),(.751,.94),(.112,.94)],orange)
     elif part=='rearWing':
         b.clear(CYAN if early else dark)
     elif part=='flap':

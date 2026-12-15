@@ -1,0 +1,1277 @@
+{
+  "sketchfab": {
+    "2016-mclaren": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2016-mclaren-mp431-9ae094da549849659a5964f6a6baf0aa",
+      "chassis": "MP4-31",
+      "riskRipped": null,
+      "observation": "MP4-31. Corona alta y redondeada al acercarse a media batalla, pared que retrocede pronto. Sirve de contexto para los conductos angulosos de los coches estrechos."
+    },
+    "2016-red-bull": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2016-redbull-rb12-d9b5ce8c5d234deeb9cb57f5029dad57",
+      "chassis": "RB12",
+      "riskRipped": true,
+      "observation": "RB12. Frente a la sección del McLaren, la falda tiene menos retracción en el 42 % de batalla. La pared gira más tarde cerca del 53 %."
+    },
+    "2018-ferrari": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2018-ferrari-sf71h-e54b896bd21f478f8309eecf3726700e",
+      "chassis": "SF71H",
+      "riskRipped": true,
+      "observation": "SF71H. Hombro muy elevado y entrada retrasada respecto al plano de impacto. El tercio delantero mantiene una cintura baja cóncava."
+    },
+    "2018-red-bull": {
+      "author": "Dave Bored SketchFab",
+      "source": "https://sketchfab.com/3d-models/2018-redbull-rb14-65e1f548c47247cd932d2c751c413601",
+      "chassis": "RB14",
+      "riskRipped": true,
+      "observation": "RB14. Flanco inferior ancho en los cortes del 30 y el 42 %, con retirada muy acusada al cambiar de sentido en la zona delantera."
+    },
+    "2018-renault": {
+      "author": "Dave Bored SketchFab",
+      "source": "https://sketchfab.com/3d-models/2018-renault-rs18-36ff37c900c8472c98da40a7f7256fc7",
+      "chassis": "R.S.18",
+      "riskRipped": true,
+      "observation": "R.S.18. Torso elevado con estrechamiento gradual y un hombro convencional. Sirve para contrastar la línea de las entradas bajo el elemento de protección."
+    },
+    "2019-ferrari": {
+      "author": "valvetin",
+      "source": "https://sketchfab.com/3d-models/ferrari-f1-2019-1b050bffe4e749b586b4782ee7ff4fd0",
+      "chassis": "SF90",
+      "riskRipped": null,
+      "observation": "SF90. Perfil de costado bastante plano y menor detalle que las referencias de 2018. Se usó como orientación secundaria del volumen."
+    },
+    "2019-red-bull": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2019-redbull-rb15-0658bbd909f840afb8e32274b1e57662",
+      "chassis": "RB15",
+      "riskRipped": true,
+      "observation": "RB15. Espalda estrecha y lateral inferior convexo en la cintura. El máximo del corte pasa de la parte baja a la parte alta al acercarse a la toma."
+    },
+    "2020-mercedes": {
+      "author": "Kevin Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/mercedec-f1-2020-0d97207d829441ba95952598f84e8d63",
+      "chassis": "F1 W11",
+      "riskRipped": true,
+      "observation": "W11. Encuentro muy afilado con la entrada en torno al 53 % de batalla. Bajo el hombro el flanco comienza a cerrarse antes que en el RB15."
+    },
+    "2021-alpine": {
+      "author": "Abu Saif",
+      "source": "https://sketchfab.com/3d-models/2021-alpine-a521-e0641b0906824717af785eaf96c54d2b",
+      "chassis": "A521",
+      "riskRipped": true,
+      "observation": "A521. Volumen ancho y curvo por encima del estrechamiento, pequeños perfiles superpuestos y placa lateral. La cota del suelo limita la comparación de alturas."
+    },
+    "2021-mclaren": {
+      "author": "Excalibur",
+      "source": "https://sketchfab.com/3d-models/f1-2021-mclaren-mcl35m-967ecec37468412083c40c62b3d7234d",
+      "chassis": "MCL35M",
+      "riskRipped": false,
+      "observation": "MCL35M. Plano superior prolongado y pliegue transversal acusado en el extremo delantero. La salida tiene una panza muy baja."
+    },
+    "2021-red-bull": {
+      "author": "Dave Love SketchFab",
+      "source": "https://sketchfab.com/3d-models/2021-redbull-rb16b-81f071aa2dd04403b0b408c1b0d7b813",
+      "chassis": "RB16B",
+      "riskRipped": true,
+      "observation": "RB16B. Sección voluminosa junto al suelo en la salida. Toma delantera muy alta y compacta con un cambio de pendiente brusco y varias paletas bajas."
+    }
+  },
+  "chassis": {
+    "2015-ferrari-sf15-t": {
+      "view": {
+        "side": "f381c2c2cc5b0ecf",
+        "frontal": "2379e413b3ebcb74",
+        "approach": "4355721350f5c91e",
+        "plan": "7122a4a876ccbc7c"
+      },
+      "technical": [
+        "https://www.autosport.com/f1/news/technical-analysis-ferrari-sf15-t-5104342/5104342/"
+      ],
+      "comparison": [
+        "2016-mclaren",
+        "2016-red-bull"
+      ],
+      "profile": "Pontón ancho hasta media batalla. El borde superior casi horizontal y la toma de lados casi verticales rematan en el arco rojo. El pie del panel lateral queda suspendido sobre el suelo."
+    },
+    "2015-force-india-vjm08": {
+      "view": {
+        "side": "0192ecd600605adf",
+        "frontal": "a172c4ce0f1ba903",
+        "approach": "ddec1e308d77f525",
+        "exit": "e8b1a487b9f3ba00",
+        "secondaryTop": "ed6656ed3194775d"
+      },
+      "technical": [
+        "https://www.racecar-engineering.com/cars/force-india-vjm08/"
+      ],
+      "comparison": [
+        "2016-mclaren",
+        "2016-red-bull"
+      ],
+      "profile": "Primera versión del VJM08. Hombro redondeado y boca grande. Cintura de inflexión larga bajo la línea de Sahara y escudo de perfil estrecho sin el resalto del B."
+    },
+    "2015-force-india-vjm08b": {
+      "view": {
+        "side": "bc16612d2f672707",
+        "frontal": "75d008621cc2637c",
+        "approach": "53afddc7d9cc0a53",
+        "oblique": "feeae11fbee3d6ed",
+        "exit": "ef5ff7b74b595d22"
+      },
+      "technical": [
+        "https://www.motorsportweek.com/2015/07/19/10523/"
+      ],
+      "comparison": [
+        "2016-mclaren",
+        "2016-red-bull"
+      ],
+      "profile": "Revisión B de Silverstone. Menos sección trasera y boca de esquinas cerradas, con quiebre local en el hombro alrededor del extremo de la estructura de impacto."
+    },
+    "2015-lotus-f1-e23": {
+      "view": {
+        "side": "6ac5f992ca053c00",
+        "frontal": "3fd294d0e56234e8",
+        "approach": "916fb1ac9a465270",
+        "oblique": "c9f8dcad806c6fc9",
+        "exit": "7a3ea4ae2e4b9e1b"
+      },
+      "technical": [
+        "https://www.autosport.com/f1/news/formula-1-technical-insight-2015-lotus-e23-5019024/5019024/"
+      ],
+      "comparison": [
+        "2016-mclaren",
+        "2016-red-bull"
+      ],
+      "profile": "Carena voluminosa y casi prismática arriba. Boca ancha de esquinas recogidas y curvatura más marcada junto al suelo. El deflector negro y oro llega al escalón del fondo."
+    },
+    "2015-marussia-mr03b": {
+      "view": {
+        "side": "d5d45d1768031692",
+        "frontal": "263f69dc530787a7",
+        "approach": "ca8bc6d93206d54f",
+        "oblique": "9f4089a32712daa8",
+        "exit": "301cd643cc39ffea"
+      },
+      "technical": [
+        "https://www.motorsportweek.com/2015/07/07/10489/"
+      ],
+      "comparison": [
+        "2016-mclaren",
+        "2016-red-bull"
+      ],
+      "profile": "Revisión azul del MR03B. Conservar su salida alargada, la toma alta de flancos planos, el labio blanco y el deflector negro corto muy vertical."
+    },
+    "2015-mclaren-mp4-30": {
+      "view": {
+        "side": "911b1208566c9fb8",
+        "frontal": "08752c6b6db56dec",
+        "approach": "52e1e522d74737ba",
+        "plan": "d51850104e06c4d2"
+      },
+      "technical": [
+        "https://www.f1technical.net/features/19913"
+      ],
+      "comparison": [
+        "2016-mclaren"
+      ],
+      "profile": "Toma triangular de esquinas generosas, profunda en el borde interior y más somera junto al extremo exterior. El cuerpo pierde sección con rapidez detrás del asiento. La guía oscura sólo cubre el hombro."
+    },
+    "2015-mercedes-f1-w06": {
+      "view": {
+        "side": "cb93d9e9faee6e5f",
+        "frontal": "1d05cbe8c4c9f7e0",
+        "approach": "d9c20b51348366b4",
+        "plan": "33125a6d5f368b7c"
+      },
+      "technical": [
+        "https://www.formula1.com/en/latest/article/mercedes-f1-w06-hybrid-new-sidepod-air-inlet.741LXY6xLadNJDgPprULsb"
+      ],
+      "comparison": [
+        "2016-mclaren",
+        "2016-red-bull"
+      ],
+      "profile": "Referencia de España con el flanco fino bajo el escalón de Petronas. Hombro de coronación alta y vuelta interior bajo el arco, boca de fondo curvo y guía estrecha elevada.",
+      "extra": [
+        {
+          "detail": "sección de la entrada, dibujo de Formula 1",
+          "sha256": "fb270121e696b6db5f5d40dc84ed2a49fb40ea7a0ba9e8523bb01e379afb5c3a",
+          "url": "https://www.formula1.com/en/latest/article/mercedes-f1-w06-hybrid-new-sidepod-air-inlet.741LXY6xLadNJDgPprULsb",
+          "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/manual/Technical/2015%20Piola/5.%20Spain/051-015%20%20MERCEDES%20NEW%20INLET%20ARR.webp"
+        }
+      ]
+    },
+    "2015-red-bull-rb11": {
+      "view": {
+        "side": "48680ce562132e3d",
+        "frontal": "ebe75e6f563901e5",
+        "approach": "23f38758dfbc3eae",
+        "oblique": "636514425918101e",
+        "exit": "c250ace04e0e0247"
+      },
+      "technical": [
+        "https://www.racecar-engineering.com/cars/red-bull-rb11/"
+      ],
+      "comparison": [
+        "2016-red-bull"
+      ],
+      "profile": "Entrada notablemente más pequeña que en el Toro Rosso. Ancho ganado tarde con pared alta y convexa, escalón bajo el radiador justo en la embocadura y retorno muy inclinado detrás."
+    },
+    "2015-sauber-c34": {
+      "view": {
+        "side": "4683e21175a40ff5",
+        "frontal": "c1ef8aabed4e2d1c",
+        "approach": "b7bb563430d3f04e",
+        "oblique": "246f5b4db637f435",
+        "exit": "3f04dd36e0a3b2fe"
+      },
+      "technical": [
+        "https://www.racecar-engineering.com/cars/sauber-c34/"
+      ],
+      "comparison": [
+        "2016-mclaren",
+        "2016-red-bull"
+      ],
+      "profile": "Gran sección de paso circular en el extremo exterior con suelo curvado. Flanco plano bajo el amarillo de Banco do Brasil, con el socavado más intenso casi al llegar al primer tercio del radiador."
+    },
+    "2015-toro-rosso-str10": {
+      "view": {
+        "side": "fa23521874442df2",
+        "frontal": "cc051b604e5904c5",
+        "approach": "12d23ab35e82dee7",
+        "oblique": "3a107b28784566ca",
+        "exit": "cbb0a5c49cb81109"
+      },
+      "technical": [
+        "https://www.f1technical.net/features/19898"
+      ],
+      "comparison": [
+        "2016-red-bull"
+      ],
+      "profile": "Más abertura que en el RB11 de Renault. Aleta envolvente con base retrasada y retorno amplio. Cubierta larga de hombros bajos y subida relativamente tardía al borde de ataque."
+    },
+    "2015-williams-fw37": {
+      "view": {
+        "side": "6bc3e497a748891b",
+        "frontal": "2a442c2aa835b663",
+        "approach": "a81d729608fd098e",
+        "plan": "8f47e1ded7fb59f6"
+      },
+      "technical": [
+        "https://racer.com/2015/01/21/tech-insight-williams-fw37-launch"
+      ],
+      "comparison": [
+        "2016-mclaren"
+      ],
+      "profile": "Toma compacta y somera, con esquina exterior inferior retirada y gran resalte bajo ella. Vuelta muy estrecha en torno al motor, hombro redondeado y deflector blanco de pie suspendido."
+    },
+    "2016-ferrari-sf16-h": {
+      "view": {
+        "side": "a41fc5f12e5b80e7",
+        "frontal": "c20b72caf3f03af2",
+        "approach": "5aef3969d36af958",
+        "plan": "c3cf98b8dff9dd19"
+      },
+      "technical": [
+        "https://www.formula1.com/en/latest/article/analysis-whats-new-on-the-ferrari-sf16-h-.7IZTG9SBPvpQtbLLfBvEdp",
+        "https://www.motorsport.com/f1/news/tech-analysis-f1-s-battleground-in-staying-cool-808882/808882/"
+      ],
+      "comparison": [
+        "2016-mclaren",
+        "2016-red-bull"
+      ],
+      "profile": "Hombro más angosto detrás de la cumbre que en 2015. Plano superior de la aleta lateral enlazado por una curva amplia. Serie de salidas de cubierta a ras de forma casi recta."
+    },
+    "2016-force-india-vjm09": {
+      "view": {
+        "side": "8614e26fba3f8d0d",
+        "frontal": "69e1a4acf8b70e70",
+        "approach": "29fb73a46baac09c",
+        "oblique": "78dc3cdfe56e1bae",
+        "exit": "f4dbf2ed4a713672"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/tech-analysis-f1-s-battleground-in-staying-cool-808882/808882/"
+      ],
+      "comparison": [
+        "2016-mclaren",
+        "2016-red-bull"
+      ],
+      "profile": "Esquinas redondas, plano superior de poca incidencia, caída pronunciada y vientre muy marcado según el panel suelto. El borde interior de la cubierta usa salidas elevadas discretas al lado del habitáculo.",
+      "extra": [
+        {
+          "detail": "panel izquierdo desmontado",
+          "sha256": "6e8566d3ca8002d43d73af39e900b826efbb100f55e78197a053d438fd650c50",
+          "url": "https://us.f1authentics.com/products/sahara-force-india-f1-team-2016-left-hand-sidepod-2",
+          "image": "https://us.f1authentics.com/cdn/shop/files/Sahara_Force_India_2016_Sidepod_LH_1.jpg?v=1744102286&width=2048"
+        }
+      ]
+    },
+    "2016-haas-vf-16": {
+      "view": {
+        "side": "25c317c23a291231",
+        "frontal": "0b7fd033a423d443",
+        "approach": "3a3102a052d6a74a",
+        "plan": "981742b60814aa47"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/tech-analysis-the-15-major-design-features-of-the-haas-f1-car-675078/675078/",
+        "https://www.motorsport.com/f1/news/tech-analysis-f1-s-battleground-in-staying-cool-808882/808882/"
+      ],
+      "comparison": [
+        "2016-mclaren",
+        "2016-red-bull"
+      ],
+      "profile": "Retorno lateral del VF-16 hacia una sola aleta de apoyo. Borde exterior redondeado y boca triangular enmarcada por la curva del escudo. Persiana larga en V, flanco casi vertical en el tren posterior."
+    },
+    "2016-manor-mrt05": {
+      "view": {
+        "side": "41f31468557ce347",
+        "frontal": "9b4b87558aefafe9",
+        "approach": "19f8c719144dd3ab",
+        "plan": "22778e3f0fa70c53"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/bite-size-tech-manor-front-wing-and-bargeboards-826706/826706/",
+        "https://www.motorsport.com/f1/news/tech-analysis-f1-s-battleground-in-staying-cool-808882/808882/"
+      ],
+      "comparison": [
+        "2016-red-bull"
+      ],
+      "profile": "Toma rectangular muy ancha, tres generadores sobre la cubierta lisa. El pontón se estrecha pronto hacia atrás. Retorno oscuro con guía azul y pie elevado."
+    },
+    "2016-mercedes-f1-w07": {
+      "view": {
+        "side": "72703fb8b0defa6f",
+        "frontal": "7408fe6ae8fce59c",
+        "approach": "5502c20d727dd948",
+        "plan": "303a9955de627de3"
+      },
+      "technical": [
+        "https://www.formula1.com/en/latest/article/technical-analysis-slotted-bargeboards-suspension-aero-s-duc.1u5UPvqGprNPY467nUbx1g",
+        "https://www.motorsport.com/f1/news/tech-analysis-f1-s-battleground-in-staying-cool-808882/808882/"
+      ],
+      "comparison": [
+        "2016-mclaren",
+        "2016-red-bull"
+      ],
+      "profile": "Radio amplio sobre el labio, suelo de la boca ascendente hacia fuera y socavado que se mete muy adentro. El deflector delantero está dividido en láminas verticales con pequeñas lengüetas al pie."
+    },
+    "2016-renault-rs16": {
+      "view": {
+        "side": "f8ec464d75bcea1d",
+        "frontal": "846b1987a4c513e2",
+        "approach": "5254f59f10264f50",
+        "oblique": "5254f59f10264f50",
+        "exit": "0179f66f608e1e09"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/tech-analysis-f1-s-battleground-in-staying-cool-808882/808882/"
+      ],
+      "comparison": [
+        "2016-mclaren",
+        "2016-red-bull"
+      ],
+      "profile": "Carena de flanco abombado, apoyo bajo ancho y hombros altos. Mantiene el puente pintado y la pantalla negra del RS16. Panel junto al piloto cerrado, sin persiana lateral."
+    },
+    "2016-sauber-c35": {
+      "view": {
+        "side": "86d89dd026207652",
+        "frontal": "1015220c80410c70",
+        "approach": "c7ec540fb71453f3",
+        "oblique": "d18971379e0338fd",
+        "exit": "94f68f2aad3db806"
+      },
+      "technical": [
+        "https://au.motorsport.com/f1/news/bite-size-tech-sauber-s-new-splitter-bargeboards-and-floor-835712/3000510/",
+        "https://www.motorsport.com/f1/news/tech-analysis-f1-s-battleground-in-staying-cool-808882/808882/"
+      ],
+      "comparison": [
+        "2016-mclaren",
+        "2016-red-bull"
+      ],
+      "profile": "Boca ligeramente más recogida y techo arqueado respecto al C34. Dos grupos de persianas longitudinales de distinta extensión. Representación de la aleta japonesa con talón achaflanado y ranura profunda."
+    },
+    "2016-toro-rosso-str11": {
+      "view": {
+        "side": "1d8a84a510e2f0b9",
+        "frontal": "b6bed5dd6b80ab37",
+        "approach": "7d42daacff64486e",
+        "plan": "881f6a0b9e48ac68"
+      },
+      "technical": [
+        "https://f1i.com/magazine/86813-skin-toro-rosso-str11.html/4",
+        "https://www.motorsport.com/f1/news/tech-analysis-f1-s-battleground-in-staying-cool-808882/808882/"
+      ],
+      "comparison": [
+        "2016-red-bull"
+      ],
+      "profile": "Vaciado muy profundo justo detrás de la toma. El cuello posterior estrecha hacia una plancha baja. El nervio exterior cae en una curva continua y la rejilla longitudinal va inclinada hacia el borde."
+    },
+    "2016-williams-fw38": {
+      "view": {
+        "side": "2b74c73492fad19a",
+        "frontal": "9233204c16909e35",
+        "approach": "62fbbf09e585d65a",
+        "oblique": "0d0070149f26864b",
+        "exit": "6aeeba1a32e04db7"
+      },
+      "technical": [
+        "https://www.racecar-engineering.com/cars/williams-fw38/"
+      ],
+      "comparison": [
+        "2016-mclaren"
+      ],
+      "profile": "Boca más rectangular y grande que en el FW37. Pared exterior con doble curvatura hacia el corte bajo y extremo elevado de la pantalla blanca. Tres pequeñas aletas encima del radiador."
+    },
+    "2017-ferrari-sf70h": {
+      "view": {
+        "side": "3f9505cc179acf97",
+        "frontal": "35712800a3b4335d",
+        "approach": "b641cc249725c240",
+        "plan": "b3b1550e1bd167e9"
+      },
+      "technical": [
+        "https://www.formula1.com/en/latest/article/tech-insight-ferraris-clever-crash-structure-solution.2isdJOibneSawM2Kcs2kg2",
+        "https://www.motorsport.com/f1/news/tech-analysis-understanding-ferrari-s-complex-sidepods-885402/885402/"
+      ],
+      "comparison": [
+        "2018-ferrari"
+      ],
+      "profile": "Toma retrasada debajo del puente superior, con el umbral que cae hacia fuera. Dos conductos auxiliares en la corona, larguero inferior expuesto, caja superior corta y panel rojo independiente con dos cortes. Tabla blanca triangular de la primera parte del año.",
+      "extra": [
+        {
+          "detail": "frontal de presentación",
+          "sha256": "1a284d284ea0e66d6101da5ad5d66e1c9990d4a9d329269f5fb6965c567dc928",
+          "url": "https://www.grandprix247.com/formula-1-news/ferrari-launch-the-sf70h",
+          "image": "https://s3-newsifier.ams3.digitaloceanspaces.com/grandprix247.com/images/2025-11/ferrarisf70h8.jpg"
+        },
+        {
+          "detail": "parte superior en Sochi",
+          "sha256": "261e72a106c371046be5eb1ddcb94b5022520ee430991cf7f51219659b5acbe1",
+          "url": "https://ge.globo.com/motor/formula-1/livio-oricchio/noticia/mercedes-e-rbr-contestam-assoalho-movel-do-sf70h-da-ferrari.ghtml",
+          "image": "https://s2-ge.glbimg.com/CUgAfWNxb5rLJCxgwMpuuUQnJdo%3D/0x0%3A5228x3486/924x0/smart/filters%3Astrip_icc%28%29/s.glbimg.com/es/ge/f/original/2017/04/25/gettyimages-669132222.jpg"
+        },
+        {
+          "detail": "escalón del panel",
+          "sha256": "3cb4f7a4e7f9f94bc8789bd3a2d6d0a9a648d17c539d95451fec6fa739271f30",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2017_03&page=1#2017_03_013",
+          "image": "https://www.cr-images.de/images/2017/2017_03/2017_03_013_2017-03-10_w0900.webp"
+        },
+        {
+          "detail": "perfil y tres cuartos",
+          "sha256": "9157909cf8258e85135787f6891fdb72fa89044e64daa3cdd40208c9f74c1f31",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2017_03&page=1#2017_03_021",
+          "image": "https://www.cr-images.de/images/2017/2017_03/2017_03_021_2017-03-09_w0900.webp"
+        },
+        {
+          "detail": "carenado y apertura",
+          "sha256": "6746759f85e32cbc80150c6da98f869746185a0e44d301c4cfab6dd2894675e6",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2017_03&page=1#2017_03_034",
+          "image": "https://www.cr-images.de/images/2017/2017_03/2017_03_034_2017-03-07_w0900.webp"
+        },
+        {
+          "detail": "dirección del labio",
+          "sha256": "35adc9a1cce81053299b7d6d72fcfff106e03dac9b9d191320009db0284b1a26",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2017_03&page=1#2017_03_035",
+          "image": "https://www.cr-images.de/images/2017/2017_03/2017_03_035_2017-03-07_w0900.webp"
+        }
+      ]
+    },
+    "2017-force-india-vjm10": {
+      "view": {
+        "side": "6bbcc48909ff0272",
+        "frontal": "42f38c7b4cd3bf4d",
+        "approach": "3c96af4de7507edf",
+        "oblique": "ccd63697981ccf90",
+        "exit": "4c4e6f55d93b820c"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/tech-analysis-dissecting-the-new-force-india-vjm10-876213/876213/"
+      ],
+      "comparison": [
+        "2018-renault"
+      ],
+      "profile": "Boca profunda y cuerpo casi hasta el borde del fondo. La pieza negra baja hasta media altura y vuelve hacia dentro. Pequeña hoja anterior y dientes al final de la tabla."
+    },
+    "2017-haas-vf-17": {
+      "view": {
+        "side": "f348736b3722d195",
+        "frontal": "ebc52565c093cc53",
+        "approach": "41c3fbfc6f2fdbce",
+        "plan": "9f7c69c0073988d7"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/tech-analysis-dissecting-the-new-haas-vf17-877441/877441/"
+      ],
+      "comparison": [
+        "2018-ferrari"
+      ],
+      "profile": "Conserva una caja angosta con resalte del larguero y el ala superior sobre el labio. Tirante diagonal de la guía lateral y canard triangular. Perfil principal alto al frente con una única ranura."
+    },
+    "2017-mclaren-mcl32": {
+      "view": {
+        "side": "d0ec3a2f0673237b",
+        "frontal": "38dd21fe241f0408",
+        "approach": "ac0c6b36db51ca8c",
+        "plan": "d51c897258ab4cf5"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/tech-analysis-dissecting-the-new-mclaren-mcl32-877283/877283/"
+      ],
+      "comparison": [
+        "2016-mclaren",
+        "2018-renault"
+      ],
+      "profile": "Planta abombada detrás de la entrada, cuello estrecho y excavación inferior profunda. El perfil se arquea hacia el monocasco y tiene dos cortes altos. El pie recurvado vuelve hacia el divisor."
+    },
+    "2017-mercedes-f1-w08": {
+      "view": {
+        "side": "e86d0369316b3efc",
+        "frontal": "a086d922634c1b57",
+        "approach": "68b47b10d1a9ff16",
+        "plan": "a026c1109bfdb461"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/tech-analysis-dissecting-the-new-mercedes-w08-876602/876602/"
+      ],
+      "comparison": [
+        "2018-renault"
+      ],
+      "profile": "Entrada muy baja en altura sobre un vaciado profundo. Los hombros se aproximan al máximo de anchura y bajan rápidamente a una cintura muy estrecha. Estrías y dos niveles en el pie del perfil delantero."
+    },
+    "2017-red-bull-rb13": {
+      "view": {
+        "side": "d16555a5a9d09b2f",
+        "frontal": "ba63337c6b0a934b",
+        "approach": "001ef396864a1176",
+        "plan": "3770047e79bb1c65"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/tech-analysis-dissecting-the-new-red-bull-rb13-877732/877732/"
+      ],
+      "comparison": [
+        "2016-red-bull",
+        "2018-red-bull"
+      ],
+      "profile": "Una sola guía estrecha con el pie torsionado. Cae el borde superior sobre el extremo exterior del orificio. El arranque del pontón carece de las hileras de generadores de otros rivales."
+    },
+    "2017-renault-rs17": {
+      "view": {
+        "side": "2aae402dc5457151",
+        "frontal": "693e4cfe68b67f7a",
+        "approach": "6ef7c399a93d8bd1",
+        "plan": "ba342dab5dc1c147"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/tech-analysis-dissecting-the-new-renault-rs17-875831/875831/"
+      ],
+      "comparison": [
+        "2018-renault"
+      ],
+      "profile": "La guía amarilla sigue una Z en alzado, inclinada hacia el eje delantero en su tercio inferior. Tres ranuras al pie, dos pequeños generadores sobre el hombro y varios elementos verticales independientes."
+    },
+    "2017-sauber-c36": {
+      "view": {
+        "side": "ef55ac462d2d9081",
+        "frontal": "c34b0d67baff57e1",
+        "approach": "b58c818a41d3b963",
+        "oblique": "2848594b320aff85",
+        "exit": "a88a4eafc0f2aca8"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/tech-analysis-dissecting-the-new-sauber-c36-875456/875456/"
+      ],
+      "comparison": [
+        "2018-ferrari",
+        "2018-renault"
+      ],
+      "profile": "Caja reducida, gran concavidad por debajo de la admisión y arco que apoya en el suelo. Canard exterior a media altura y hoja pequeña curvada delante de la guía principal."
+    },
+    "2017-toro-rosso-str12": {
+      "view": {
+        "side": "4e67e6937d2dfe71",
+        "frontal": "aed7d533c2f49da4",
+        "approach": "d5bf7c0d67dbbcf6",
+        "plan": "9f3cc04a3b9635c1"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/tech-analysis-dissecting-the-toro-rosso-str12-877575/877575/"
+      ],
+      "comparison": [
+        "2018-red-bull",
+        "2018-renault"
+      ],
+      "profile": "Orificio estrecho y abultamiento por debajo de su labio. El hombro desciende hacia el centro del pontón, se levanta en la salida y lleva una sola guía sobre el techo."
+    },
+    "2017-williams-fw40": {
+      "view": {
+        "side": "8f86d9f135be86d9",
+        "frontal": "ac42721b99f5ac40",
+        "approach": "41a29a2502cdea85",
+        "oblique": "788e213852ccc89a",
+        "exit": "f2700719a7904cd8"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/tech-analysis-dissecting-the-new-williams-fw40-874693/874693/"
+      ],
+      "comparison": [
+        "2018-renault"
+      ],
+      "profile": "Entrada estrecha bajo una carcasa exterior del impacto lateral. Tres generadores por lado. El hombro blanco gira cerca de la admisión y baja hacia la parte posterior con un quiebro claro."
+    },
+    "2018-force-india-vjm11": {
+      "view": {
+        "side": "3d5f8175860cae85",
+        "frontal": "794f4e6c3e77ba99",
+        "approach": "fe7e6922788cff27",
+        "oblique": "4be35a6ed677d9b0",
+        "exit": "5d42f2a9092c440d"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/analysis-force-india-attacking-new-melbourne-update-1017931/1397963/"
+      ],
+      "comparison": [
+        "2018-renault"
+      ],
+      "profile": "Configuración de Melbourne. Doble hoja central y elementos verticales más bajos por delante del acondicionador rosa. El borde superior conserva el arco y pierde algo de anchura respecto al VJM10."
+    },
+    "2018-haas-vf-18": {
+      "view": {
+        "side": "270695c8d3ed9628",
+        "frontal": "ee993aa11ecb549a",
+        "approach": "db5bb07d82b47d43",
+        "plan": "53fa6d8fe530c34c"
+      },
+      "technical": [
+        "https://www.motorsportmagazine.com/articles/single-seaters/f1/haas-vf-18-and-its-ferrari-f1-dna/"
+      ],
+      "comparison": [
+        "2018-ferrari"
+      ],
+      "profile": "Entrada superior retrasada respecto a la barra de protección. El hombro y el arco son más cortos que en el VF17. Dos pantallas oscuras escalonadas bajo la guía blanca y cortes en el pie."
+    },
+    "2018-mclaren-mcl33": {
+      "view": {
+        "side": "261236276bd66119",
+        "frontal": "e8388471efeb50eb",
+        "approach": "e3a3b6f2bc69bbaa",
+        "plan": "afbfa3b5e83eb3de"
+      },
+      "technical": [
+        "https://www.motorsportmagazine.com/archive/article/may-2018/82/mclaren-mcl33/"
+      ],
+      "comparison": [
+        "2016-mclaren",
+        "2018-renault"
+      ],
+      "profile": "No lleva el ala transversal desplegada de otros coches de 2018. El pontón naranja se ensancha después de la toma rectangular pequeña y alta. La guía negra sigue una S abierta con tres generadores sobre el hombro.",
+      "extra": [
+        {
+          "detail": "carrocería",
+          "sha256": "40fdabf5391475e7f5b181ed7dee4f8fc1b076cd90c56ab292afe1c9e82b469c",
+          "url": "https://www.petersen.org/vehicle-spotlights/2018-mclaren-mcl33",
+          "image": "https://images.squarespace-cdn.com/content/v1/6598c8e83ff0af0197ff19f9/1724718402179-S4ABNSIGIOFHX6XPBN1S/2018-McLaren-MCL33-38.jpg"
+        },
+        {
+          "detail": "toma",
+          "sha256": "632c6a78e1cb4d4f146969809d6535f97bb2bdbb99dfbdb7fcd8c25939bfac05",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=1#2018_03_019",
+          "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_019_2018-03-07_w0900.webp"
+        },
+        {
+          "detail": "generadores",
+          "sha256": "b958ac7c93be3dffe7d0c1a578fbc17957910c281685b56034c56cb4e1389975",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=2#2018_03_079",
+          "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_079_2018-03-09_w0900.webp"
+        },
+        {
+          "detail": "guía exterior",
+          "sha256": "a29c032e092bbfaeeafbb39f87766e9ccf7688c2328d32e9c5da39b04a661236",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=7#2018_03_306",
+          "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_306_2018-03-09_w0900.webp"
+        }
+      ]
+    },
+    "2018-mercedes-f1-w09": {
+      "view": {
+        "side": "7b74932d244c4264",
+        "frontal": "85cbbe7a731c6191",
+        "approach": "c79b7b34fa3706f2",
+        "oblique": "2cfb2c60af51190c",
+        "exit": "b6710173ba1b7e30"
+      },
+      "technical": [
+        "https://www.formula1.com/en/latest/article/tech-tuesday-the-lowdown-on-mercedes-major-austrian-overhaul.2UQlDcP4piG684gSE4s0e2"
+      ],
+      "comparison": [
+        "2018-renault"
+      ],
+      "profile": "Evolución del W09 con el larguero alto. Toma redondeada exterior, estrecha por debajo. Dos hojas negras junto al arco plateado y aleta longitudinal interior. Cintura adelantada y cola estrecha.",
+      "extra": [
+        {
+          "detail": "deflectores",
+          "sha256": "6ddf98db2fc8b640cbed21b183c91b307dcdfa178dea56a7c48504a5b9d6238a",
+          "url": "https://es.motorsport.com/f1/news/analisis-tecnico-mercedes-w09-1008541/1644302/",
+          "image": "https://cdn-4.motorsport.com/images/mgl/YMVBy5G6/s8/f1-mercedes-amg-f1-w09-lansmani-2018-mercedes-w09-bargeboard-detay.jpg"
+        },
+        {
+          "detail": "carena y entrada",
+          "sha256": "da410b971e7b7b720b39f51b1746ca968b4bf83df182e20388238865a2b6b242",
+          "url": "https://www.f1enestadopuro.com/analisis-tecnico-del-mercedes-w09/",
+          "image": "https://cdn-6.motorsport.com/images/mgl/0oxmD8w2/s8/f1-mercedes-amg-f1-w09-launch-2018-mercedes-amg-f1-w09-sidepod-inlet-detail.jpg"
+        }
+      ]
+    },
+    "2018-sauber-c37": {
+      "view": {
+        "side": "9fd16b834d425a8e",
+        "frontal": "7627cdc9ae2a5c91",
+        "approach": "ddac815bfcab62a4",
+        "oblique": "74465fc621495648",
+        "exit": "1b9a29c9269c136d"
+      },
+      "technical": [
+        "https://www.formula1.com/en/latest/article/tech-insight-sauber-and-ferraris-sidepod-secrets.3l0BDIt2wMySmeMiUigKoe.3l0BDIt2wMySmeMiUigKoe"
+      ],
+      "comparison": [
+        "2018-ferrari"
+      ],
+      "profile": "Dos bocas desiguales superpuestas con el larguero en medio. Puente blanco con retorno redondeado y dos hojas verticales inferiores separadas. Los elementos oscuros ascienden hacia el eje delantero.",
+      "extra": [
+        {
+          "detail": "frontal axial",
+          "sha256": "890d47715cc44e108b6799dd4445ae1ab5e7a4e17ed7064be5726b62521b513b",
+          "url": "https://formula1-data.com/article/f1-car-sauber-c37-2018",
+          "image": "https://formula1-data.com/assets/img/uploads/2018/02/f1-car-sauber-c37-2018-06.jpg"
+        },
+        {
+          "detail": "paletas bajas",
+          "sha256": "36f2876eef14d2090e7442d66aeb98614f9c22546a867a22f3198fc483362e3e",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=3#2018_03_105",
+          "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_105_2018-03-09_w0900.webp"
+        },
+        {
+          "detail": "canal superior y larguero",
+          "sha256": "c6dab918defd5e49b98de1610ad33528c79f9f1a19952a173e06fabc99507a00",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=4#2018_03_161",
+          "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_161_2018-03-07_w0900.webp"
+        },
+        {
+          "detail": "escudo y espejo",
+          "sha256": "36e35b2e405376d7d802c1038126bb5ada2ba85cdf077abeba1ea608441ae880",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=4#2018_03_165",
+          "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_165_2018-03-06_w0900.webp"
+        }
+      ]
+    },
+    "2018-toro-rosso-str13": {
+      "view": {
+        "side": "7cf92027a7f774bc",
+        "frontal": "1af2371ed6e7f1b9",
+        "approach": "f8ec2739f507e310",
+        "oblique": "05b0cdb63abb658a",
+        "exit": "5c0390da331b8208"
+      },
+      "technical": [
+        "https://www.motorsportmagazine.com/archive/article/may-2018/79/toro-rosso-str13/"
+      ],
+      "comparison": [
+        "2018-red-bull",
+        "2018-renault"
+      ],
+      "profile": "Boca excepcionalmente ancha con la estructura lateral separada por debajo. Capuchón rojo, doble hoja violeta, tres dedos en el fondo inmediatamente después de la tabla y un lateral más lleno que en el STR12."
+    },
+    "2018-williams-fw41": {
+      "view": {
+        "side": "e5b958278b2b69d3",
+        "frontal": "b7fcc7e3b4197b7a",
+        "approach": "8136de0094739ae0",
+        "plan": "8e488d60a9bf7597"
+      },
+      "technical": [
+        "https://www.motorsportmagazine.com/archive/article/may-2018/84/williams-fw41/"
+      ],
+      "comparison": [
+        "2018-ferrari",
+        "2018-red-bull"
+      ],
+      "profile": "Boca retrasada en la parte superior, barra de impacto adelantada y un gran perfil longitudinal en el interior. Pantalla corta blanca en el extremo de la cubierta sobre una tabla negra ancha y ranurada.",
+      "extra": [
+        {
+          "detail": "estructura delantera",
+          "sha256": "1df605a0500df398df9fe2f83d9908c05505bab21bf948b8466ae99b0d9a1e05",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=2#2018_03_054",
+          "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_054_2018-03-07_w0900.webp"
+        },
+        {
+          "detail": "guía principal",
+          "sha256": "613b1275e309b8a3551fa32148f30e0d4454ab206a4d3d507ff4b33280642144",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=2#2018_03_056",
+          "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_056_2018-03-06_w0900.webp"
+        },
+        {
+          "detail": "perfiles",
+          "sha256": "9dffc6537136d336880993e4fe297b9750be426fb95d10e3518734f80085b85a",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2018_03&page=3#2018_03_121",
+          "image": "https://www.cr-images.de/images/2018/2018_03/2018_03_121_2018-03-09_w0900.webp"
+        }
+      ]
+    },
+    "2019-alfa-romeo-c38": {
+      "view": {
+        "side": "3394bee5e78c0959",
+        "frontal": "40f2bb03ff2174e9",
+        "approach": "e2ba28fb497a7ea8",
+        "plan": "69e6820163385c87"
+      },
+      "technical": [
+        "https://www.autosport.com/f1/news/toned-down-alfa-still-looks-like-a-midfield-leader-5111771/5111771/"
+      ],
+      "comparison": [
+        "2019-ferrari"
+      ],
+      "profile": "Los pontones blancos del C38 son cortos y compactos detrás de los tres pequeños elementos de entrada. Contrasta el volumen del capó con los laterales recogidos. Tres guías en la esquina del piso y panel inferior separado."
+    },
+    "2019-haas-vf-19": {
+      "view": {
+        "side": "e5db9f65cbd1de42",
+        "frontal": "7a7d1136f9637b3c",
+        "approach": "eb77029e2d57a117",
+        "plan": "464082e9f64dd064"
+      },
+      "technical": [
+        "https://motorsport.tech/formula-1/technical-overview-of-haas-vf19-challenger"
+      ],
+      "comparison": [
+        "2019-ferrari"
+      ],
+      "profile": "Larguero por debajo de la boca alta y una cubierta poco abombada. Grupo de tres perfiles bajos por delante del panel exterior, lamas de ventilación en la base del habitáculo y borde del suelo escalonado."
+    },
+    "2019-mclaren-mcl34": {
+      "view": {
+        "side": "adfbf8773003e6e2",
+        "frontal": "770efc49bc04994a",
+        "approach": "efb387ff06bc36f2",
+        "oblique": "03bcea7ffb163589",
+        "exit": "8de6f01993a02561"
+      },
+      "technical": [
+        "https://www.autosport.com/f1/news/why-first-class-mclaren-contains-hidden-gems-5110589/5110589/"
+      ],
+      "comparison": [
+        "2016-mclaren",
+        "2021-mclaren"
+      ],
+      "profile": "Toma rectangular compacta con un radio de entrada corto, seis generadores sobre el hombro y corte marcado de la carrocería naranja. Pantallas cuadradas negras escalonadas y tabla interior curva."
+    },
+    "2019-mercedes-f1-w10": {
+      "view": {
+        "side": "aa197536ff1fb937",
+        "frontal": "4a5127415da292e1",
+        "approach": "468c2e585e061d9a",
+        "plan": "77a9f34c0eda6c77"
+      },
+      "technical": [
+        "https://www.formula1.com/en/latest/article/why-mercedes-brought-such-a-heavily-revised-car-to-test-2.1LtnfYtp4oLgQVEXOCw4DH"
+      ],
+      "comparison": [
+        "2020-mercedes"
+      ],
+      "profile": "Perfil usado tras las primeras pruebas de 2019. El larguero sigue en la parte alta. La boca queda debajo del arco y la corona desciende hacia una cintura más temprana que en el W09. Dos alas exteriores y doble perfil sobre la tabla."
+    },
+    "2019-racing-point-rp19": {
+      "view": {
+        "side": "35701ac84766c6ad",
+        "frontal": "02f47b16a8ceac72",
+        "approach": "448fa26138841f54",
+        "oblique": "cea3ce4aa304b9ac",
+        "exit": "5679912462582bf3"
+      },
+      "technical": [
+        "https://www.formula1.com/en/latest/article/tech-tuesday-how-racing-points-radical-upgrades-provide-a-mid-season.6mHcI50ibvQ9EuzoRBsLOn",
+        "https://www.motorsport.com/f1/news/aston-martin-mercedes-clone-f1/5672467/"
+      ],
+      "comparison": [
+        "2019-red-bull",
+        "2020-mercedes"
+      ],
+      "profile": "Versión revisada de Hockenheim. Radiador bajo y adelantado, poca concavidad cerca de la boca y máxima retracción de la falda en la cintura trasera. Placa rosa levantada delante de la pantalla JCB."
+    },
+    "2019-renault-rs19": {
+      "view": {
+        "side": "e553178fe7c227e2",
+        "frontal": "5ccb8f4350047e6d",
+        "approach": "dbea2a36701f11d2",
+        "plan": "cc46d734446829be"
+      },
+      "technical": [
+        "https://motorsport.tech/formula-1/renault-ups-the-stakes-with-rs19-as-it-looks-to-break-into-the-big-three"
+      ],
+      "comparison": [
+        "2018-renault"
+      ],
+      "profile": "La barra se sitúa por debajo de la admisión alta. La pantalla en escalones termina en cuatro pies y el borde superior de la tabla se curva hacia el monocasco. La cintura posterior se concentra en el último tercio."
+    },
+    "2019-toro-rosso-str14": {
+      "view": {
+        "side": "4deeae93607624f3",
+        "frontal": "2e4d116438c77a4e",
+        "approach": "1d130ca4e300c168",
+        "plan": "a2b645ddb978f41b"
+      },
+      "technical": [
+        "https://motorsport.tech/formula-1/toro-rosso-str14-technical-analysis"
+      ],
+      "comparison": [
+        "2019-red-bull"
+      ],
+      "profile": "Entrada alta y menos ancha que en el STR13. La pantalla azul forma una T con el puente rojo. Los elementos bajos y el pie de la tabla proceden de las fotografías de pista."
+    },
+    "2019-williams-fw42": {
+      "view": {
+        "side": "09c44429b8e64307",
+        "frontal": "137a20743ad43f0b",
+        "approach": "51c0a3a23ad02069",
+        "oblique": "4d12398dce66f353",
+        "exit": "4ae6befcc04fe77d"
+      },
+      "technical": [
+        "https://www.autosport.com/f1/news/williams-releases-first-images-of-its-2019-f1-design-5283817/5283817/"
+      ],
+      "comparison": [
+        "2019-red-bull",
+        "2020-mercedes"
+      ],
+      "profile": "Mantiene el concepto de admisión por encima del impacto del FW41. Guías más bajas junto a la pantalla de ROKiT y pestaña longitudinal más levantada a lo largo del borde del suelo."
+    },
+    "2020-alfa-romeo-c39": {
+      "view": {
+        "side": "de3d936a7b945e9e",
+        "frontal": "929a3d4f166f0b10",
+        "approach": "e3d8b3e45a67e739",
+        "oblique": "27a3078e91e1447b",
+        "exit": "84c00d64b51118ce"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/gallery-tech-alfa-romeo-c39/4687876/"
+      ],
+      "comparison": [
+        "2019-ferrari",
+        "2020-mercedes"
+      ],
+      "profile": "Carcasa compacta con ligera reducción de altura en la cola. Dos bumeranes sobre la tabla, dos perfiles de persiana y placa exterior blanca con una sección delantera inclinada."
+    },
+    "2020-alphatauri-at01": {
+      "view": {
+        "side": "981befee133503d9",
+        "frontal": "7db0d663291e7380",
+        "approach": "ec1b95802fbbd6f5",
+        "plan": "c92698922bfebdae"
+      },
+      "technical": [
+        "https://www.motorsportweek.com/2020/09/18/technical-insight-analysis-of-the-race-winning-alphatauri-at01/"
+      ],
+      "comparison": [
+        "2019-red-bull",
+        "2021-red-bull"
+      ],
+      "profile": "Toma convencional alta de esquina redondeada y techo blanco. Hojas rectas superpuestas a la salida del primer pilar, panel inferior en L y corte estrecho posterior. La entrada no reproduce la sección del RB15."
+    },
+    "2020-ferrari-sf1000": {
+      "view": {
+        "side": "0686d82daf2587e4",
+        "frontal": "23169c66d493d5b2",
+        "approach": "b74a8535926282ab",
+        "oblique": "2184edf55e916e0b",
+        "exit": "27302b5401875911"
+      },
+      "technical": [
+        "https://www.the-race.com/formula-1/gary-andersons-verdict-on-ferraris-evolutionary-2020-car/"
+      ],
+      "comparison": [
+        "2019-ferrari",
+        "2020-mercedes"
+      ],
+      "profile": "Se ahueca la parte delantera bajo la boca alta y se llena el pie del cuerpo hacia atrás. La pantalla cuadrada roja acaba por debajo del techo, con una segunda lámina de carbono, doble bumerán y cuatro perfiles horizontales."
+    },
+    "2020-haas-vf-20": {
+      "view": {
+        "side": "06b605792111339d",
+        "frontal": "0b0f75eff40869e3",
+        "approach": "c84235923f6d4520",
+        "plan": "e57c93d930bbb694"
+      },
+      "technical": [
+        "https://lat.motorsport.com/f1/news/analisis-adn-nuevo-haas-vf20-/4681345/"
+      ],
+      "comparison": [
+        "2019-ferrari"
+      ],
+      "profile": "Panel blanco vertical con bandera, pequeño escalón horizontal blanco delantero y persianas negras bajas. La zona de entrada conserva la arquitectura alta del VF19. Hilera longitudinal de salidas junto a la bañera."
+    },
+    "2020-mclaren-mcl35": {
+      "view": {
+        "side": "6575b5beec48c31a",
+        "frontal": "d783a5a56c8c8097",
+        "approach": "7bae054b7f464b5e",
+        "plan": "486512cc48d58b52"
+      },
+      "technical": [
+        "https://au.motorsport.com/f1/news/the-car-changes-that-have-helped-mclaren-shine-in-2020/4871585/"
+      ],
+      "comparison": [
+        "2021-mclaren"
+      ],
+      "profile": "Pertenece al MCL35 de Renault. La toma es pequeña y la zona superior se estrecha pronto. Cubierta naranja alta, pieza vertical negra casi recta y doble bumerán delante de la base con persianas."
+    },
+    "2020-racing-point-rp20": {
+      "view": {
+        "side": "93483018053fb16b",
+        "frontal": "957300d3693d3214",
+        "approach": "cc218af5e0f07e18",
+        "plan": "e2aa11d9a287e0e1"
+      },
+      "technical": [
+        "https://www.formula1.com/en/latest/article/the-mugello-updates-that-show-racing-points-rp20-is-moving-away-from-its.11VDrrwxkSDiUv1uuk0myZ.11VDrrwxkSDiUv1uuk0myZ"
+      ],
+      "comparison": [
+        "2020-mercedes"
+      ],
+      "profile": "La toma sigue por debajo del impacto alto de su propio monocasco. La versión de Mugello baja el hombro con una rampa pronunciada hacia la cintura posterior. Tres perfiles rosas entre dos hojas y pilar blanco."
+    },
+    "2020-red-bull-rb16": {
+      "view": {
+        "side": "18d111648a2cdad8",
+        "frontal": "5bffe6851e9bf382",
+        "approach": "a4201869a38ca86e",
+        "plan": "3fcf13cc373b7768"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/red-bull-hidden-technical-secrets-rb16/4686671/"
+      ],
+      "comparison": [
+        "2019-red-bull",
+        "2021-red-bull"
+      ],
+      "profile": "El cuerpo conserva una zona baja muy llena detrás del asiento y se recoge abruptamente bajo la boca alta y pequeña. Canto inferior oblicuo, hoja exterior y seis niveles de perfiles de derivación.",
+      "extra": [
+        {
+          "detail": "presentación",
+          "sha256": "3344bfd4de9892c2327444c07d4db08628a6a4b33fee22018014012b148c39a6",
+          "url": "https://www.motorsport-magazin.com/formel1/news-261317-red-bull-praesentiert-rb16-fuer-die-formel-1-saison-2020-max-verstappen-alex-albon-launch-f1/",
+          "image": "https://images.motorsport-magazin.com/images/960/540/q_80/0938254.jpg"
+        },
+        {
+          "detail": "anchura a la salida",
+          "sha256": "aee1c55cfb0f24d67a532d97806116b952064d7d5bc2e8e7229be932b43a7e9b",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=5#2020_13_233",
+          "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_233_2020-02-27_w0900.webp"
+        }
+      ]
+    },
+    "2020-renault-rs20": {
+      "view": {
+        "side": "ae86808eb673f275",
+        "frontal": "4bf7cf9a26458dc0",
+        "approach": "9205eab4be9fa92a",
+        "plan": "bcb3960d61412db1"
+      },
+      "technical": [
+        "https://www.actualidadmotor.com/renault-rs20-f1-2020-analisis-tecnico/"
+      ],
+      "comparison": [
+        "2018-renault",
+        "2021-alpine"
+      ],
+      "profile": "Se reduce la abertura de Renault y se eleva el labio inferior. La planta conserva una cintura estrecha y la sección superior recoge el aire sobre los hombros. Cuatro perfiles, doble techo y soportes cortos detrás del eje delantero."
+    },
+    "2020-williams-fw43": {
+      "view": {
+        "side": "020513b0395bd497",
+        "frontal": "46b32a78a6b49509",
+        "approach": "8367e4958dd525eb",
+        "plan": "688e77c8a5d96cc4"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/williams-tech-insight-new-fw34/4687674/"
+      ],
+      "comparison": [
+        "2020-mercedes",
+        "2021-mclaren"
+      ],
+      "profile": "La rampa del FW43 baja mucho más deprisa que la del FW42. La guía suspendida vuelve por debajo del hombro. El extremo inferior del panel se divide en tres y queda delante una L independiente sobre el bumerán."
+    },
+    "2021-alfa-romeo-c41": {
+      "view": {
+        "side": "4b4e61b099bd329f",
+        "frontal": "30da13f9dad56c17",
+        "approach": "0a1044a9a30bb6f5",
+        "plan": "9b1b35eab71a78ce"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/alfa-haas-williams-f1-tech/7009788/"
+      ],
+      "comparison": [
+        "2019-ferrari",
+        "2021-alpine"
+      ],
+      "profile": "La admisión alta se integra en el hombro rojo. La guía blanca lleva una segunda hoja corta hacia delante y se prolonga en un conjunto de cuatro perfiles. Bumeranes superpuestos con cortes y tabla interior muy segmentada."
+    },
+    "2021-alphatauri-at02": {
+      "view": {
+        "side": "d4c1837b8f8a71ca",
+        "frontal": "90e60b3762363b9b",
+        "approach": "6836936b66467d4d",
+        "plan": "c660a44307398f61"
+      },
+      "technical": [
+        "https://www.the-race.com/formula-1/gary-andersons-verdict-on-alphatauris-2021-design-changes/",
+        "https://www.formula1.com/en/latest/article/rapid-reaction-our-first-tech-take-on-alphatauris-2021-at02.6CgzbjWjxpKyDZeTwn2L0w"
+      ],
+      "comparison": [
+        "2021-red-bull"
+      ],
+      "profile": "El tubo transversal se separa de la guía exterior a diferencia del AT01. El apoyo central se retuerce y la rampa posterior se ensancha. Perfil bajo de cuatro lamas blancas delante de la pieza ICM."
+    },
+    "2021-aston-martin-amr21": {
+      "view": {
+        "side": "7ff20f977cbd5230",
+        "frontal": "e955ab4b6a772994",
+        "approach": "ef685411c3efd439",
+        "plan": "b704bf942415582f"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/aston-martin-mercedes-clone-f1/5672467/"
+      ],
+      "comparison": [
+        "2020-mercedes"
+      ],
+      "profile": "Retorno al impacto bajo con una boca elevada. Hombro más redondo que en el Mercedes W12. Se separan guía vertical y lámina superior de carbono, que vuelve hacia dentro en forma de gancho."
+    },
+    "2021-ferrari-sf21": {
+      "view": {
+        "side": "d9815b73fb2e0400",
+        "frontal": "3815a6c4c5cb060a",
+        "approach": "8b254638ba00c4ef",
+        "plan": "f6f6c2e7c07c3fee"
+      },
+      "technical": [
+        "https://www.motorsportweek.com/2021/03/11/technical-insight-ferraris-new-sf21-and-its-secrets/"
+      ],
+      "comparison": [
+        "2019-ferrari",
+        "2021-mclaren"
+      ],
+      "profile": "Inclinación del radiador hacia el interior. Toma alta con estructura inferior y deflector exterior de dos alturas. Pequeñas aletas rojas sobre el extremo exterior del puente, cinco bandas y boomerang en la parte baja.",
+      "extra": [
+        {
+          "detail": "frontal",
+          "sha256": "52d8a52d2470c841493847392d5de6f35864d9a330cbf65a4b17cee588c6b518",
+          "url": "https://www.formula1.com/en/latest/article/first-look-ferrari-unveil-hotly-anticipated-sf21-with-splash-of-green-on.5ubReuuvkubyzgSfmUmex1",
+          "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2021preseason/FerrariLaunch/SF21-Fronte.webp"
+        },
+        {
+          "detail": "presentación",
+          "sha256": "64545c1375d5fee1894d3805ceb517525dcbd5183d3bfd3bf94ff1f5a3438cb5",
+          "url": "https://rossoautomobili.com/blogs/magazine/ferrari-s-new-f1-challenger-the-sf21",
+          "image": "https://cdn.shopify.com/s/files/1/0035/9877/8435/files/2021_Ferrari_SF21_3_2048x2048.jpg?v=1615401599"
+        },
+        {
+          "detail": "toma y tirante",
+          "sha256": "04a236ee05bc12d6dee08504fdb8d1d08cb612e987c1304ee17f7e70c19972a2",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2021_21&page=2#2021_21_076",
+          "image": "https://www.cr-images.de/images/2021/2021_21/2021_21_076_2021-08-28_w0900.webp"
+        },
+        {
+          "detail": "ala del pontón",
+          "sha256": "102b302dca3a8e2b5e440cd7f78f68c23cf74c5a5eede36135cd882194df344c",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2021_21&page=3#2021_21_138",
+          "image": "https://www.cr-images.de/images/2021/2021_21/2021_21_138_2021-08-27_w0900.webp"
+        }
+      ]
+    },
+    "2021-haas-vf-21": {
+      "view": {
+        "side": "ee4f58aabf9dd215",
+        "frontal": "8f645084fcbf0107",
+        "approach": "5c9832a4648600de",
+        "plan": "308b198afc36d384"
+      },
+      "technical": [
+        "https://www.motorsport.com/f1/news/alfa-haas-williams-f1-tech/7009788/"
+      ],
+      "comparison": [
+        "2019-ferrari",
+        "2021-alpine"
+      ],
+      "profile": "Mantiene gran parte del VF20. El hombro desciende a un ritmo similar y la guía de 1&1 termina en un ala blanca en L. Las salidas intercambiables se representan en configuración de enfriamiento intermedio."
+    },
+    "2021-mercedes-f1-w12": {
+      "view": {
+        "side": "3f78ed98555db84e",
+        "frontal": "493f409b0f0f53fe",
+        "approach": "e20105ea44c89f3b",
+        "plan": "24029fc88e803645"
+      },
+      "technical": [
+        "https://www.motorsportweek.com/2021/03/03/technical-insight-a-complete-analysis-of-the-launch-spec-mercedes-w12/"
+      ],
+      "comparison": [
+        "2020-mercedes"
+      ],
+      "profile": "Borde inferior del orificio ascendente hacia fuera, larguero oscuro y estrecha cintura a la altura de la caja de cambios. Pantalla vertical PETRONAS, cinco perfiles y pie curvo en el extremo delantero.",
+      "extra": [
+        {
+          "detail": "presentación",
+          "sha256": "19c15aeb489fde3fa0ba9d8645acba664584af7c33ea183fba573cb42227fc1b",
+          "url": "https://www.autoweek.com/racing/formula-1/a35696469/lewis-hamilton-2021-launch-mercedes-f1/",
+          "image": "https://hips.hearstapps.com/hmg-prod/images/merc3-1614700941.jpg"
+        },
+        {
+          "detail": "perfiles laterales",
+          "sha256": "401c7b01cc9d51a730267304d3dc044bee361267a3b0800ebf364d7893c0cbfc",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2021_21&page=3#2021_21_121",
+          "image": "https://www.cr-images.de/images/2021/2021_21/2021_21_121_2021-08-27_w0900.webp"
+        },
+        {
+          "detail": "placa de Petronas",
+          "sha256": "26cfed017fd6c1a782d8680dbe425f32fc4a7d5c8050579f60c8314bb8c077a5",
+          "url": "https://www.cr-images.de/events_gallery.php?event=2021_21&page=4#2021_21_156",
+          "image": "https://www.cr-images.de/images/2021/2021_21/2021_21_156_2021-08-27_w0900.webp"
+        }
+      ]
+    },
+    "2021-williams-fw43b": {
+      "view": {
+        "side": "ef8211bf7f605f75",
+        "frontal": "29bc2fff881e8db7",
+        "approach": "fba1c45de9be2580",
+        "plan": "2ea9463afbe9c6bd"
+      },
+      "technical": [
+        "https://motorsport.tech/formula-1/williams-fw43b-technical-analysis-with-craig-scarborough"
+      ],
+      "comparison": [
+        "2021-mclaren",
+        "2021-red-bull"
+      ],
+      "profile": "Pontones estrechos, rampa profunda y pieza delantera azul que envuelve el extremo de la viga en L. Queda por encima del banco de lamas oscuras. Pluma dentada sobre la tabla y dos perfiles colgantes bajo el bumerán.",
+      "extra": [
+        {
+          "detail": "deflector evolucionado",
+          "sha256": "0e92b842654361ddf5803a64565a4a9bc481f852c5df2ba0a3297d8abade79bb",
+          "url": "https://nl.motorsport.com/f1/news/williams-aangepaste-bargeboards-baku-windgevoeligheid/6561029/",
+          "image": "https://cdn-9.motorsport.com/images/amp/6zQVXdaY/s1000/george-russell-williams-fw43b-.webp"
+        },
+        {
+          "detail": "Austria",
+          "sha256": "ba2e6c4a133e41adbd14714b3ff8df596cecee814025e4239c755847db7cfc3a",
+          "url": "https://en.wikipedia.org/wiki/Formula_One_sponsorship_liveries",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/0/07/FIA_F1_Austria_2021_Nr._6_Latifi.jpg"
+        }
+      ]
+    }
+  }
+}

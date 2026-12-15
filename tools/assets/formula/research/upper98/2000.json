@@ -1,0 +1,92 @@
+{
+  "2000-arrows-a21": {
+    "mouth": [157,181,6,11],
+    "span": [67,86,91,96,100,89],
+    "waist": [109,126,134,144],
+    "crest": [32,41,59],
+    "camera": [63,13],
+    "detail": "trapecio naranja alto, techo achatado"
+  },
+  "2000-bar-002": {
+    "mouth": [157,149,0,11],
+    "span": [56,88,100,88,56,27],
+    "waist": [112,122,138,150],
+    "crest": [31,39,61],
+    "camera": [74,9],
+    "rim": "white",
+    "detail": "aro blanco redondo y borde grueso"
+  },
+  "2000-benetton-b200": {
+    "mouth": [132,147,12,10],
+    "span": [46,77,93,100,90,55],
+    "waist": [107,120,132,148],
+    "crest": [28,40,56],
+    "camera": [68,14],
+    "detail": "pequeña boca azul de copa redondeada"
+  },
+  "2000-jaguar-r1": {
+    "mouth": [146,182,9,10],
+    "span": [49,71,83,94,100,83],
+    "waist": [108,118,130,146],
+    "crest": [29,34,49],
+    "camera": [60,17],
+    "rim": "base",
+    "detail": "trapecio esbelto verde de esquinas cerradas"
+  },
+  "2000-jordan-ej10": {
+    "mouth": [158,182,17,10],
+    "span": [24,46,68,89,100,94],
+    "waist": [102,113,128,144],
+    "crest": [26,33,46],
+    "camera": [55,13],
+    "detail": "lados casi rectos desde vértice estrecho hasta la base"
+  },
+  "2000-jordan-ej10b": {
+    "mouth": [165,186,14,9],
+    "span": [25,48,69,91,100,86],
+    "waist": [104,117,132,147],
+    "crest": [27,32,48],
+    "camera": [51,12],
+    "detail": "punta baja amarilla y base ensanchada"
+  },
+  "2000-mclaren-mp4-15": {
+    "mouth": [166,188,14,10],
+    "span": [40,66,83,97,100,83],
+    "waist": [99,114,125,142],
+    "crest": [25,37,52],
+    "camera": [74,15],
+    "detail": "triángulo plateado de techo curvo y amplio radio al pie"
+  },
+  "2000-minardi-m02": {
+    "mouth": [169,188,14,10],
+    "span": [39,64,79,94,100,78],
+    "waist": [103,116,132,148],
+    "crest": [30,39,57],
+    "camera": [56,8],
+    "detail": "vértice redondeado y falda inclinada"
+  },
+  "2000-prost-ap03": {
+    "mouth": [163,174,8,9],
+    "span": [51,80,90,98,100,79],
+    "waist": [110,128,135,143],
+    "crest": [28,42,57],
+    "camera": [70,11],
+    "detail": "arco azul ancho sobre zócalo recto"
+  },
+  "2000-sauber-c19": {
+    "mouth": [145,179,12,10],
+    "span": [41,70,84,96,100,81],
+    "waist": [104,117,131,143],
+    "crest": [28,38,55],
+    "camera": [60,14],
+    "detail": "laterales altos y oscuros con remate redondeado"
+  },
+  "2000-williams-fw22": {
+    "mouth": [166,162,9,12],
+    "span": [48,74,88,98,100,86],
+    "waist": [108,122,137,149],
+    "crest": [31,42,60],
+    "camera": [66,10],
+    "detail": "contorno blanco de esquinas anchas al pie"
+  }
+}

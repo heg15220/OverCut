@@ -1,0 +1,88 @@
+{
+  "2023-alfa-romeo-c43": {
+    "variant": "C43 · Bottas, presentación",
+    "design": "Boca de gran anchura y poca altura frente al C42. La hilera oscura se hunde en el hombro y la roja más retrasada sube por el capó, separada del pontón. El frente deja una garganta de mayor altura que en 2022.",
+    "source": ["486e368c883d3323","28ea2a4bf02f88ec","ff1d688b9212a473","86f7b41518a5c880","2d58b6816bd74434"],
+    "sections": [
+      [139,209,204,266,8,0],
+      [334,257,174,308,13,2],
+      [538,306,138,341,31,9],
+      [735,406,129,390,49,18],
+      [927,522,131,447,76,23],
+      [1116,604,138,494,99,35],
+      [1320,679,149,545,126,56],
+      [1516,742,166,594,148,63],
+      [1726,767,197,628,173,54],
+      [1894,765,227,635,196,26],
+      [2066,751,258,640,201,14],
+      [2172,737,293,635,187,6]
+    ],
+    "profile": [460,105,87,754,0],
+    "inlet": [305,686,483,459,601,594,28,44,3],
+    "plane": [2474,133,-47,27],
+    "lip": [46,46,57,29,79],
+    "tones": ["base","second","second","dark"],
+    "foot": [522,2254,21,45,19],
+    "cut": 44,
+    "gills": [
+      [1478,1993,9,6,8,79,16,"second"]
+    ],
+    "chimney": [1057,1332,8,603,707,9,13,16,5,"@cover"]
+  },
+  "2023-haas-vf-23": {
+    "variant": "VF-23 · Hülkenberg, antes de Austin",
+    "design": "Envolvente alta tipo cubeta con ranura ancha, de radios distintos en borde exterior e interior. La amplia banda de lamas se hunde en el canal y el voladizo posterior queda separado del fondo.",
+    "source": ["09304649e1162e69","cd418e3a0dc430a4","30af3f5818849e4c","2131fdbdbd96df20","fbfd73d989591f96"],
+    "sections": [
+      [114,219,207,297,7,0],
+      [314,268,177,351,22,6],
+      [523,366,150,387,34,17],
+      [686,479,142,428,56,39],
+      [869,576,142,471,71,68],
+      [1053,653,143,517,89,85],
+      [1275,711,148,570,107,101],
+      [1466,753,152,602,114,118],
+      [1648,768,173,628,125,124],
+      [1826,771,200,637,134,91],
+      [1964,763,243,640,156,55],
+      [2140,741,313,632,164,9]
+    ],
+    "profile": [536,76,91,850,0],
+    "inlet": [312,683,461,461,598,594,29,47,5],
+    "plane": [2474,117,-26,20],
+    "lip": [56,56,53,30,73],
+    "tones": ["second","base","base","dark"],
+    "foot": [545,2274,20,45,17],
+    "cut": 34,
+    "gills": [
+      [1140,1952,11,5,7,84,20,"dark"]
+    ],
+    "panel": "carbon"
+  },
+  "2023-williams-fw45": {
+    "variant": "FW45 · Albon",
+    "design": "Boca de labio inferior curvo y poco volumen bajo el radiador. Transición larga desde el hombro al difusor y una joroba separada, más alta, en la tapa del motor. El cenital de boxes es oblicuo.",
+    "source": ["0f65281fc05d078e","f7f4640e15d3d13c","e3fabfb296d43540","97ea73eedde7f972","7470caf8d4c69e7e","3a25c5ad5179e197","6940e842834630e2","7607683328c2a15f"],
+    "sections": [
+      [116,218,206,270,11,0],
+      [316,260,175,287,26,2],
+      [493,306,146,318,35,7],
+      [712,395,124,376,58,14],
+      [930,502,127,446,79,22],
+      [1135,596,131,506,105,29],
+      [1355,678,149,552,137,45],
+      [1542,722,172,586,165,56],
+      [1756,752,213,618,190,43],
+      [1952,768,255,623,203,26],
+      [2124,764,306,629,219,14],
+      [2214,748,339,621,197,5]
+    ],
+    "profile": [544,114,85,856,0],
+    "inlet": [307,678,467,461,599,588,34,48,2],
+    "plane": [2526,128,-83,19],
+    "lip": [53,57,32,31,85],
+    "tones": ["second","second","base","dark"],
+    "foot": [551,2301,22,49,18],
+    "cut": 77
+  }
+}

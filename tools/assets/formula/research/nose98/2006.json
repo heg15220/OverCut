@@ -1,0 +1,45 @@
+{
+  "2006-bmw-sauber-f1-06": {
+    "rows": [[-325,375,144,552],[0,318,196,521],[150,304,213,500],[510,238,203,421],[680,205,185,360],[790,185,181,318],[890,157,187,265]],
+    "joint": 107,
+    "wall": [25,38,5,9,5],
+    "blade": [23,22,6,6,-3],
+    "end": [217,2.49,1.71],
+    "masts": [[-12,-663,146,-4],[18,-506,115,-3]],
+    "blades": [[0,98,98,22,9,"base",1]],
+    "camera": [603,48,105,117,34,"graphite","case"],
+    "noseBand": "base",
+    "chin": [114,"base"],
+    "photos": ["559506c81663bd4390cd","fa28d27dad54d79b605b","fabebf1f6a474acfad7f","4fea5d41f3a46d0f56a4","8962fa1cbbf0e5af4fc4","7d61c51cabb112df4592"],
+    "note": "F1.06. La vista superior de estudio define los radios de la sección blanca y la fuerte convergencia de las líneas azules hacia la punta. En la variante de pista hay dos soportes oscuros y una sonda clara ligeramente adelantada."
+  },
+  "2006-super-aguri-sa05": {
+    "rows": [[-325,398,164,559],[0,327,216,546],[150,312,241,533],[545,248,250,470],[747,215,233,391],[857,198,222,338],[957,166,216,292]],
+    "joint": 154,
+    "wall": [30,38,5,11,7],
+    "blade": [24,24,4,7,3],
+    "end": [248,2.88,1.7],
+    "masts": [[4,-636,91,-8],[37,-349,88,-3]],
+    "blades": [[-3,-195,131,32,9,"base",1]],
+    "camera": [682,53,113,99,36,"graphite","case"],
+    "noseBand": "base",
+    "chin": [112,"base"],
+    "photos": ["ef880a3d8475bdd04a68","17ee0f08a2d12fe1b440","810355031cefc0c30b4e","99bc6758e5a2821793c5","347959f15c99398ca58a","759a73148122af0ec0e6"],
+    "note": "SA05. El blanco de la punta vuelve sobre la zona de los montantes que se abren. La vista elevada del coche parado permite conservar la nariz ancha en la primera mitad, con el mismo origen que el A23. En carrera se añaden dos carcasas negras de televisión."
+  },
+  "2006-toyota-tf106b": {
+    "rows": [[-325,423,164,581],[0,357,223,549],[150,328,237,528],[470,264,246,444],[612,228,239,395],[722,206,236,352],[822,178,238,313]],
+    "joint": 133,
+    "wall": [29,31,9,11,1],
+    "blade": [24,23,6,6,-2],
+    "end": [265,2.87,1.68],
+    "masts": [[-14,-617,98,-2],[2,-459,71,-4],[12,-152,125,-8]],
+    "probe": [-112,54,63],
+    "spines": [16,0.893,-521,-190,69,235],
+    "camera": [538,37,132,128,38,"base","foil"],
+    "noseBand": "base",
+    "chin": [155,"base"],
+    "photos": ["6d32e5b81061babb9701","97844e8b23c091a7497a","5cc236c091b17bd4ca65","07e4f67001119cc7d5a0","37aa8f0e3158d79b42bd","50961a38263ec0668cd1"],
+    "note": "TF106B. Dos hombros rojos rodean los anclajes superiores de la suspensión. La superficie se aplana en la parte clara de Esso. El modelo de competición lleva dos cámaras blancas anchas de base curvada."
+  }
+}

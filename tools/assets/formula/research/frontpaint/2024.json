@@ -1,0 +1,90 @@
+{
+  "2024-alpine-a524": {
+    "sources": ["3d438b8ac33e2060", "daa39ffe69ae6c9d", "79a785a9373ec902", "2273d9f66192c10d", "61487d0acbc748f5", "fcccf99c0da838cf"],
+    "reading": "A524 de presentación. BWT tiene una orla de blanco a magenta sobre el carbono en lugar del campo rosa del A522. En la primera hoja se lee businessolver. Microsoft con su símbolo en color por encima de la aleta y mntn en blanco por debajo.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["@frontWing", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 1], [0, 0.363], [0.363, 0.675], [0.675, 1]],
+    "@frontWing": [96, 942],
+    "@frontFlap": [106, 942]
+  },
+  "2024-aston-martin-amr24": {
+    "sources": ["1f640c327daa8267", "630c49ed8d2fb14c", "300c8416c0d1febb", "2541d27180257500", "855bb733e14d8382", "8cb03f5e201d5595"],
+    "reading": "AMR24 de presentación. Las dos hojas altas parten en dos el nombre aramco por la ranura. La hoja inferior lleva cognizant sin franja lima. En la placa, exterior de carbono y AvaTrade interior.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["@frontWing", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 0.59], [0, 0.354], [0.354, 0.665], [0.665, 1]],
+    "@frontWing": [92, 956],
+    "@frontFlap": [96, 951],
+    "inboard": ["@frontWing", 0.621, 1]
+  },
+  "2024-ferrari-sf-24": {
+    "sources": ["119fe721b63e1f6d", "bec60362163ad252", "3eb4443daf97c004", "6cafe26082c48007", "d03721c578e223d4"],
+    "reading": "SF-24 anterior a HP. HCLSoftware y tricolor sobre el plano de carbono, Shell V-Power solo sobre la segunda hoja roja. Las dos superiores siguen en carbono. La aleta cruza el símbolo de Santander como en la vista lateral. La cara interior es negra y lleva AWS en blanco.",
+    "centre": ["@frontWing", "base"],
+    "coats": ["@frontWing", "@frontFlap", "carbon", "carbon"],
+    "rows": [[0, 0.601], [0, 1], [0, 1], [0, 1]],
+    "@frontWing": [83, 951],
+    "@frontFlap": [82, 948],
+    "inboard": ["@frontWing", 0.638, 1],
+    "outer": [0, 0.8],
+    "strip": [0.82, 1],
+    "rim": "white",
+    "skew": [-3, 3, 0, 0]
+  },
+  "2024-haas-vf-24": {
+    "sources": ["4e1f506d869ecb37", "1a76be07296b0706", "08910a7819df5d13", "1c9ae5e18146c622", "54286ca271a764d4", "f24bc54a00a9c97e"],
+    "reading": "VF-24 de pruebas anterior a Austin. La palabra MoneyGram se divide en dos sobre las hojas rojas y los extremos se estrechan antes de llegar al lateral. El círculo del patrocinador aparece aislado en el centro del primer plano de carbono. Placa blanca con borde inferior rojo y Haas Tooling.",
+    "centre": ["@frontWing", "carbon"],
+    "coats": ["@frontWing", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 1], [0, 0.404], [0.404, 0.708], [0.708, 1]],
+    "@frontWing": [86, 954],
+    "@frontFlap": [82, 946],
+    "outer": [0, 0.8],
+    "strip": [0.82, 1]
+  },
+  "2024-kick-sauber-c44": {
+    "sources": ["d99dbe6d6242508e", "152b40ed1564e110", "349b12e78b6e3da0", "fd0bef6e34af46eb", "e59493d910d5817b"],
+    "reading": "C44 de Baréin. La cenital y el coche expuesto muestran las cuatro hojas verdes hasta el morro. Los surcos oscuros de la vista frontal corresponden a las ranuras y al carbono de los retornos. Placa oscura, filete oblicuo verde y Stake blanco.",
+    "centre": ["second", "second"],
+    "coats": ["@frontWing", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 1], [0, 0.33], [0.33, 0.68], [0.68, 1]],
+    "@frontWing": [88, 945],
+    "@frontFlap": [95, 945],
+    "lip": ["second", 0.036, 0.964]
+  },
+  "2024-mclaren-mcl38": {
+    "sources": ["f5eeced20776b111", "0ac08344067a4f50", "8e936656373b3d4d", "00eb5a5574788168", "dccf7b3a815ca3c5", "ead1b5dbfde8269d"],
+    "reading": "MCL38 de presentación. Tres recuadros papaya lisos, cada uno de longitud diferente, y carbono sin inscripción en el plano delantero. VELO negro sobre papaya hacia fuera, ARROW blanco sobre negro hacia la rueda opuesta. Se excluyen el frente rotulado y la placa Vuse de la vista elevada.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["carbon", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 1], [0, 0.411], [0.411, 0.72], [0.72, 1]],
+    "@frontFlap": [87, 951],
+    "inboard": ["@frontWing", 0, 1]
+  },
+  "2024-mercedes-f1-w15": {
+    "sources": ["3d68d6c550a257db", "287c61c6954d6cb0", "7deb1c497616e440", "1ffb2b9cd25021be", "e928be3194053cf7"],
+    "reading": "W15 inicial, antes del cambio de Mónaco. TeamViewer bajo el morro en la primera hoja. Syntium más hacia fuera que PETRONAS, repartidos entre la segunda y la tercera. La cuarta, incluida la varilla interior, queda libre salvo el filete turquesa. IWC blanco en la placa. En la cara de la placa que mira al morro, INEOS en blanco y una banda de burdeos que se funde con el carbono.",
+    "centre": ["carbon", "carbon"],
+    "coats": ["@frontWing", "@frontFlap", "@frontFlap", "@frontFlap"],
+    "rows": [[0, 0.62], [0, 0.38], [0.38, 0.69], [0.69, 1]],
+    "@frontWing": [82, 955],
+    "@frontFlap": [94, 955],
+    "skew": [-18, 0, 0, 0],
+    "inboard": ["@frontWing", 0.645, 1]
+  },
+  "2024-williams-fw46": {
+    "sources": ["2331ea26014ad11c", "5897e5a714db14a1", "d208f883e588837c", "df2058d210a22c83", "4992820d47c55dc9"],
+    "reading": "FW46 de Baréin. La línea blanca sigue el borde delantero sin interrupción por debajo del morro. MYPROTEIN y doble símbolo naranja cerca de cada extremo del plano inferior. Quedan libres las tres hojas superiores y el costado exterior, salvo el canto de la aleta. Dentro de la placa figura Dorilton Ventures.",
+    "centre": ["@frontWing", "carbon"],
+    "coats": ["@frontWing", "matte", "matte", "matte"],
+    "rows": [[0, 1], [0, 0.341], [0.341, 0.64], [0.64, 1]],
+    "@frontWing": [91, 949],
+    "outer": [0, 0.8],
+    "strip": [0.82, 1],
+    "lip": ["white", 0.27, 0.73],
+    "skew": [-6, 0, 0, 0],
+    "inboard": ["@frontFlap", 0, 1],
+    "rim": "white"
+  }
+}
