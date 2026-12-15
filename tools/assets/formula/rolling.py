@@ -2,48 +2,60 @@
 import math
 from math import sin, cos, pi, tau
 from surface import Part, SIDES, arc, mix, sat
+from design import TYRES, MARKINGS
 
 
 def tyre(d,wheel,key,at,w,r,s):
     t=d.part('tyre_'+key[6:],at,wheel)
     n=d.level(96,56,28)
     h=w*.5
-    rim=d.rim+.008
-    shoulder=.8 if d.year<1998 else .833
-    curve=[(rim-.011,.864), (rim-.005,.948), (rim,.982),
-           (mix(rim,r,.055),.988),(mix(rim,r,.14),.98),
+    rim=d.lipRadius-.0045
+    front=key.startswith('wheel_f')
+    seat=d.rim_width['F' if front else 'R']/w
+    nominal=d.nominalF if front else d.nominalR
+    shoulder=min(.921,nominal/w) if nominal else (.812 if front else .86)
+    curve=[(rim-.011,seat-.085), (rim-.005,seat-.018), (rim,min(.99,seat+.012)),
+           (mix(rim,r,.055),min(.994,seat+.021)),(mix(rim,r,.14),.98),
            (mix(rim,r,.25),.992),(mix(rim,r,.45),1),
            (mix(rim,r,.68),.998),(mix(rim,r,.81),.989),
-           (mix(rim,r,.886),.972),(mix(rim,r,.943),.941),
-           (mix(rim,r,.975),.898),(r-.0019,shoulder)]
+           (mix(rim,r,.886),mix(1,shoulder,.15)),(mix(rim,r,.943),mix(1,shoulder,.32)),
+           (mix(rim,r,.975),mix(1,shoulder,.56)),(r-.0019,shoulder)]
     d.profiles[key]={'radiusM':round(r,5),'rimM':round(rim,5),'centreM':[0,0,0],
                      'profile':[[round(rad,5),round(k*h,5),round(k*h,5)] for rad,k in curve[2:]]}
     if d.lod==1:
         curve=[curve[j] for j in (0,2,4,6,8,10,12)]
     if d.lod==2:
         curve=[curve[j] for j in (0,6,9,12)]
+    def lettering(p,side):
+        y,z=p[1]-at[1],p[2]-at[2]
+        rho=math.hypot(y,z)
+        inner=MARKINGS['sidewall']['rimShare']
+        canvas=inner+(1-inner)*sat((rho-rim)/(r-rim-.0019))
+        return (.5+.5*side*y*canvas/rho,.5+.5*z*canvas/rho)
     for side in SIDES:
         sec=[(side*k*h,rad) for rad,k in curve]
         t.lathe('@tyre',at,sec,n,flip=(side>0),
-                uv=lambda p,u,v:(.5+(p[1]-at[1])*side/(2*r),.5+(p[2]-at[2])/(2*r)),
+                uv=lambda p,u,v:lettering(p,side),
                 shade=lambda p,u,v:.72+.28*sat(v*3))
         if not d.lod:
             for i in (.13,.735,.81):
                 rad=mix(rim,r,i)
-                offset=min(curve,key=lambda q:abs(q[0]-rad))[1]*h
+                offset=min(h-.00106,min(curve,key=lambda q:abs(q[0]-rad))[1]*h)
                 t.torus('sidewall',(at[0]+side*offset,at[1],at[2]),rad,.00105,n,4)
-    grooves=0 if not d.grooves else 3 if d.year==1998 and key.startswith('wheel_f') else 4
+    pattern=TYRES['grooves']
+    grooves=0 if not d.grooves else pattern['frontFirst'] if d.year==pattern['from'] and key.startswith('wheel_f') else pattern['count']
     section=[(-shoulder*h,r-.0019)]
     if grooves and d.lod<2:
         for i in range(grooves):
-            x=(i-(grooves-1)/2)*.05
+            x=(i-(grooves-1)/2)*pattern['pitchM']
             section.extend([(x-.009,r),(x-.007,r-.0005),(x-.005,r-.0045),
                             (x+.005,r-.0045),(x+.007,r-.0005),(x+.009,r)])
     else:
         section.extend([(-.51*h,r),(0,r),(.51*h,r)] if d.lod<2 else [(0,r)])
     section.append((shoulder*h,r-.0019))
-    t.lathe('slick',at,section,n,shade=lambda p,u,v:.38+.62*sat(((p[1]-at[1])**2+(p[2]-r)**2-r*r+.0025)/.0025)
-            if grooves else 1, tile=(5,1))
+    # Width-parametrized UVs keep the wear bands straight through the channels.
+    t.lathe('slick',at,section,n,shade=lambda p,u,v:.33+.67*sat((math.hypot(p[1]-at[1],p[2]-r)-r+.0045)/.0045)
+            if grooves else 1, tile=(4,1),uv=lambda p,u,v:(u,.5+.5*(p[0]-at[0])/(shoulder*h)))
     # Seal the tyre at the bead so the inside of a detached wheel reads correctly.
     t.lathe('shadow',at,[(.864*h,rim-.011),(-.864*h,rim-.011)],n)
 
@@ -57,6 +69,9 @@ def fairing(d,fixed,at,outer,s,treatment):
     x,y,z=at
     rr=d.rim
     plate=d.form.get('shroudTone','graphite')
+    # The brake shroud wraps the lip, inside the sidewall's outermost
+    # section. Include the pipe outlet and its fasteners in that envelope.
+    outer=s*(abs(outer)-.003)/1.028
     width=.927 if treatment=='slit' else 1.49 if treatment=='scoop' else 1.191
     angle=-1.98 if treatment=='slit' else -2.37 if treatment=='scoop' else -1.675
     start=angle+width*.5
@@ -68,7 +83,19 @@ def fairing(d,fixed,at,outer,s,treatment):
     prof=[(.974,rr-.004),(1.016,rr+.001),(1.028,rr-.006),(1.026,rr-.037),
           (1.001,rr-.060),(.981,.073),(.969,.068),(.957,.069),(.952,rr-.01)]
     skin=course(prof)
-    fixed.grid(plate,skin[:7],flip=s<0)
+    if d.form.get('shroudPatch'):
+        # A fixed sticker can be read at every wheel angle (e.g. FW31).
+        # Project onto the existing carbon shell. Clamp the lower, unmarked
+        # section to the background to avoid painting the opening or spokes.
+        patch=d.form['shroudPatch']
+        if patch=='@rearLogo' and (d.form.get('rearAux') or
+                                   any(d.form.get(k)==patch for k in ('bridgeTone','cascadeTone'))):
+            raise ValueError(f'{d.id}: shroud shares a wing graphic')
+        fixed.grid(d.finish.side(patch,s),skin[:7],flip=s<0,
+                   uv=lambda q,u,v:(.5+s*(q[1]-y)/(.006+2*rr),
+                                  max(0.,min(1.,(q[2]-z-.061)/(rr-.058)))))
+    else:
+        fixed.grid(plate,skin[:7],flip=s<0)
     fixed.grid('carbon',skin[6:]+[skin[0]],flip=s<0)
     for k in (0,-1):
         fixed.poly('carbon',[r[k] for r in skin],flip=(k==0)==(s<0))
@@ -83,9 +110,9 @@ def fairing(d,fixed,at,outer,s,treatment):
             u=i/9
             a=mix(angle-width*.52,angle+width*.52,u)
             r=mix(.141,.093,u)
-            px,py,pz=pos(1.015,r,a)
-            path.append([(px,py,pz),(px+s*.023,py+.011,pz+.014),
-                         (px+s*.025,py+.019,pz+.014),(px-s*.004,py+.016,pz-.004)])
+            px,py,pz=pos(.910,r,a)
+            path.append([(px,py,pz),(x+outer*1.004,py+.011,pz+.014),
+                         (x+outer*1.021,py+.019,pz+.014),(px-s*.003,py+.016,pz-.004)])
         fixed.grid('carbon',[q+[q[0]] for q in path],wrap=True,flip=s<0)
     if d.lod==0:
         for a in (0,1.33,2.899):
@@ -102,24 +129,62 @@ def corner(d,key,at,w,r):
     hub=d.part(key,at)
     tyre(d,hub,key,at,w,r,s)
     outer=w*.5*s
-    rr=d.rim
+    rr=d.lipRadius-.014
+    # The widest point of an inflated sidewall is outboard of the bead.
+    # Position both rolled flanges at the specified full rim width.
+    suffix='F' if front else 'R'
+    width=d.rim_width[suffix]
     n=d.level(80,40,24)
-    flanged=d.art.get('paint',{}).get('rim','black')
-    edge=d.form.get('rimEdge','silver' if d.year<2000 or flanged in ('gold','silver','white') else 'graphite')
+    def option(key,default):
+        value=d.form.get(key,default)
+        return value if front else d.form.get('rear'+key[0].upper()+key[1:],value)
     green=d.feature('green-rims') or (d.feature('green-front-rims') and front)
-    if green: edge='green'
-    rim=d.finish.side(d.form.get('hubTone','white' if d.feature('white-rims') else 'rim'),s)
+    finish=option('hubTone','white' if d.feature('white-rims') else 'rim')
+    rim=d.finish.side(finish,s)
+    stripe='green' if green else option('rimEdge',finish)
+    pin=option('rimPin',None)
     # Rolled rim with an outer lip, bead seat and concave barrel.
     def ring(mat,rows,smooth=True):
         hub.lathe(mat,at,[(s*l*w/2,radius) for l,radius in rows],n,flip=s<0,smooth=smooth)
-    ring(rim,[(-.95,rr+.011),(-.97,rr),(-.92,rr-.011),(-.46,rr-.012),(-.38,rr-.018),(.25,rr-.018),
-              (.49,rr-.017),(.75,rr-.013),(.934,rr-.009),(.962,rr),(.956,rr+.014)][::-1])
-    if d.lod<2:
-        for side in SIDES:
-            hub.torus(edge,(x+outer*side*.958,y,z),rr+.006,.0053 if green else .0044,n,6)
-            hub.torus('graphite',(x+outer*side*.947,y,z),rr-.003,.0022,n,4)
-        if 'rimPin' in d.form:
-            hub.torus(d.form['rimPin'],(x+outer*.949,y,z),rr-.008,.0029,n,6)
+    # C10.7.2. The 2026 disc faces an 8.5 mm outer lip. The inner lip
+    # is 10.5 mm. Keep the centre of the tyre and its beads fixed and move
+    # only the actual flanges. Widths here are normalised by the half section.
+    bias=.002 if d.active else 0.
+    inboard=(width+bias)/w
+    outboard=(width-bias)/w
+    bead=d.bead[suffix]/w
+    start=len(hub.pts)
+    # The enamel is part of the outward-facing flange. Its predecessor,
+    # a torus set behind a solid land, was invisible from outside the rim.
+    # Split the radial section, preserving both the measured width and OD.
+    # Column tangent x decreasing radius gives the axial outward normal.
+    for side in SIDES:
+        seat=outboard if side>0 else inboard
+        def roll(mat,profile):
+            hub.lathe(mat,at,[(side*s*u*w*.5,v+rr) for u,v in profile],n,flip=side*s<0)
+        lip=seat-.0028/w
+        edge=d.finish.side(stripe,s) if side>0 else rim
+        mark=d.finish.side(pin,s) if side>0 and pin else rim
+        a=.0018 if green else .0035
+        b=.0124 if green else .0114
+        if d.active:
+            # Nominal 462.5/463 mm seat diameters under the 496 mm lip.
+            mount=[(bead-.093,-.009),(bead-.076,-.0032),
+                   (bead-.054,-.00275),(bead,-.00250)]
+        else:
+            mount=[(bead-.093,-.009),(bead-.052,.002),(bead,.003)]
+        if d.lod<2:
+            roll(rim,mount+[(bead,.012),((bead+lip)*.5,.014),(lip,.014),
+                      (seat-.0008/w,.01345),(seat,b)])
+        else:
+            roll(rim,[mount[0],mount[-1],(bead,.012),(lip,.014),(seat,b)])
+        roll(edge,[(seat,b),(seat,a)])
+        roll(rim,[(seat,a),(seat,0),(seat-.009,-.0028)])
+        roll(mark,[(seat-.009,-.0028),(seat-.026,-.0079)])
+        roll(rim,[(seat-.026,-.0079),(seat-.041,-.011)])
+    d.guide.setdefault('rims',{})[key]=(start,len(hub.pts))
+    ring(rim,[(-inboard+.041,rr-.011),(-.46,rr-.012),(-.38,rr-.018),(.25,rr-.018),
+              (.49,rr-.017),(.75,rr-.013),(outboard-.041,rr-.011)][::-1])
     ring('matte',[(-.64,.029),(-.64,rr-.011),(-.57,rr-.011),(-.57,.029)],False)
     cap=d.covers or (2006<=d.year<=2009 and d.feature('disc-covers','wheel-covers','wheel-fairings','disc-cover'))
     if front and d.form.get('brakeShroud'):
@@ -127,9 +192,9 @@ def corner(d,key,at,w,r):
     if not front and 'rearShroud' in d.form:
         # Earlier partial ring fixes to the rear rim itself.
         inner=d.form['rearShroud']
-        ring('carbon',[(.947,rr),(.998,rr+.002),(1.019,rr-.005),(1.018,rr-.025),
-                       (.996,inner+.006),(.987,inner),(.969,inner),(.946,inner+.004)])
-        if not d.lod:hub.torus('graphite',(x+outer*.988,y,z),inner+.003,.0024,n,6)
+        ring('carbon',[(.935,rr),(.978,rr+.002),(.998,rr-.005),(.997,rr-.025),
+                       (.983,inner+.006),(.978,inner),(.959,inner),(.936,inner+.004)])
+        if not d.lod:hub.torus('graphite',(x+outer*.976,y,z),inner+.003,.0024,n,6)
     if d.active:
         # 2026 C10.7.5 annular outboard disc. The centre remains open, unlike
         # the previous wheel covers. Keep the markings clear of the Pirelli UV.
@@ -148,10 +213,18 @@ def corner(d,key,at,w,r):
     boss=.064 if d.large_rims else .048
     lip=.79 if d.year>=1999 else .72
     if cap:
+        from covers import cover_uv
         cover_r=rr+.004
-        hub.lathe('@wheelCover',at,[(outer*k,rad) for k,rad in [(.98,cover_r), (1.,rr*.95),(1.003,rr*.83),
-                    (.982,rr*.73),(.937,rr*.49),(.91,boss*.97)]],n,flip=s<0,
-                  uv=lambda p,u,v:(.5+(p[1]-y)*s/(2*cover_r),.5+(p[2]-z)/(2*cover_r)))
+        # A dished double shoulder and a recessed centre leave the hardware
+        # exposed. The rear cover can carry its own artwork on the same atlas.
+        relief=[(.963,cover_r),(.997,rr*.965),(1.,rr*.944),(.991,rr*.923),(.986,rr*.884),
+                (.985,rr*.842),(.973,rr*.822),(.971,rr*.786),(.983,rr*.764),
+                (.978,rr*.733),(.948,rr*.514),(.92,boss*1.438),(.89,boss*1.31),
+                (.899,boss*1.168),(.91,boss*1.105),(.898,boss*.97)]
+        if d.lod or not d.covers:
+            relief=[relief[j] for j in (0,2,5,9,10,15)]
+        hub.lathe('@wheelCover',at,[(outer*k,rad) for k,rad in relief],n,flip=s<0,
+                  uv=lambda p,u,v:cover_uv(d,front,.5+(p[1]-y)*s/(2*cover_r),.5+(p[2]-z)/(2*cover_r)))
         if not d.lod:
             ring('graphite',[(.92,boss),(.79,boss),(.79,boss*.72)])
     elif d.lod<2:
@@ -162,8 +235,8 @@ def corner(d,key,at,w,r):
             rays=8
         if d.active:
             rays=10
-        rays=d.form.get('spokes',rays)
-        spokes=2 if d.form.get('forkedSpokes',d.year>=1999) and not d.lod else 1
+        rays=option('spokes',rays)
+        spokes=2 if option('forkedSpokes',d.year>=1999) and not d.lod else 1
         rainbow=['red','amber','gold','green','teal','blue','blueSteel','red','amber','green']
         for k in range(rays):
             a=tau*k/rays
@@ -206,7 +279,7 @@ def corner(d,key,at,w,r):
             yy,zz=y+cos(ang)*.035,z+sin(ang)*.035
             hub.rod('graphite',(x+face+s*.003,yy,zz),(x+face+s*.018,yy,zz),.0025,steps=5)
         hub.rod('amber',(x+face+s*.026,y-.018,z+.007),(x+face+s*.026,y+.014,z+.017),.0014,steps=6)
-        hub.rod('steel',(x+outer*.9,y-rr*.905,z),(x+outer*1.022,y-rr*.905,z),.0032,steps=8)
+        hub.rod('steel',(x+outer*.9,y-rr*.905,z),(x+outer*.997,y-rr*.905,z),.0032,steps=8)
     if d.lod==2:
         return
     # Brake discs turn with the shaft. Caliper, duct and pickup points stay on the upright.
@@ -261,12 +334,34 @@ def corner(d,key,at,w,r):
         brake.hose('carbon',rows[-1],.004,steps=6)
 
 
+def halfshaft(d,p,s,inner,z,lowline):
+    """Keep the boots, clips and both CV cups on the axle line."""
+    root=.091 if lowline else .072
+    z0=.224 if lowline else z
+    slope=(z-z0)/(inner-root)
+    def at(x):
+        return (s*x,0,z0+(x-root)*slope)
+    p.rod('steel',at(root),at(inner),.022,.019,steps=d.level(16,8,5))
+    for end in (.155,inner-.034):
+        p.rod('raw',at(end-.044),at(end+.036),.042,.029,steps=d.level(16,8,6))
+        if not d.lod:
+            for j in range(5):
+                u=end-.031+j*.012
+                radius=.039-j*.002
+                if lowline:
+                    p.rod('matte',at(u-.0024),at(u+.0024),radius+.003,steps=16)
+                else:
+                    p.torus('matte',at(u),radius,.0028,16,5)
+
+
 def wishbones(d):
+    from flanks import tray_z
     p=d.part('suspension')
     for key,(at,w,r) in d.wheels.items():
         x,y,z=at
         s=-1 if x<0 else 1
         f=key.startswith('wheel_f')
+        lowline=not f and d.id=='2011-williams-fw33'
         fork=.242 if f else .131
         if d.old and d.early_chassis:
             fork=.215 if f else .155
@@ -276,12 +371,19 @@ def wishbones(d):
             if d.feature('high-wishbone'):
                 top+=.053
         else:
-            low=.18
+            # Keep the lower links above the exit of the floor. The
+            # steering front assembly is dimensioned separately above.
+            low=.316 if d.active else .290 if d.venturi else .242 if d.year>=2009 else .19
             top=d.form.get('rearPickUp',.403 if d.feature('low-gearbox') else .45)
         inner=abs(x)-w/2-.022
         def pickup(fy,hx,ht):
             if not f or 'nose' not in d.guide:
                 # Uprights on the transmission or on the rear cowl.
+                if not f and ht<.32:
+                    # The pivot pin extends through the inboard part of the
+                    # gearbox. On a raised diffuser the centre of that pin,
+                    # not its outboard clevis, is the limiting section.
+                    ht=max(ht,max(tray_z(d,t*hx,fy-.016) for t in (0.,.5,1.))+.029)
                 if not f and ht>.366 and fy<.01:
                     hx=min(hx,.112)
                     ht=min(ht,d.form.get('rearPickUp',.386))
@@ -338,7 +440,18 @@ def wishbones(d):
                 p.rod('weave',(s*.151,y-.152,.21),(s*.015,y+.149,.195),.022,.025,oval=.461,steps=12)
         for upper in (False,True):
             hh=top if upper else low
-            outer=(s*inner,y+(.006 if upper else -.006),z+(.12 if upper else -.096))
+            offset=-.071 if not f and d.venturi else -.096
+            outer=(s*inner,y+(.006 if upper else -.006),z+(.12 if upper else offset))
+            if lowline and upper:
+                # Integrated Z link. The outer return replaces the separate
+                # toe rod while the rear leg bolts to the central pillar.
+                forward=(s*inner,.068,z+.109)
+                aft=(s*inner,-.066,z+.106)
+                arm((s*.040,-.115,.426),aft,.029)
+                arm((s*.108,.282,.431),forward,.027)
+                p.rod('carbon',aft,forward,.025,.02,hint=(0,0,1),oval=.41)
+                p.rod('carbon',(s*.040,-.115,.426),forward,.018,.014,hint=(0,0,1),oval=.37)
+                continue
             a=y+(.184 if f else .28)
             b=y-(.34 if f else .188)
             if d.feature('transverse-box') and not f:
@@ -353,17 +466,14 @@ def wishbones(d):
                 arm(anchor,outer,rad)
                 if not f:
                     p.rod('carbon',(0,fy,anchor[2]),anchor,.024,.016,steps=7)
-        pull=d.feature('pullrod-front') if f else d.feature('pullrod-rear') or (d.year>=2011 and not d.feature('pushrod-rear'))
+        pull=d.feature('pullrod-front') if f else d.feature('pullrod-rear') or (
+            d.year>=2011 and not d.feature('pushrod-rear','central-exhaust'))
         arm(pickup(y-.066,fork-.036,low-.04 if pull else top+.021),
             (s*inner,y-.044,z+(.099 if pull else -.08)),.019,d.form.get('linkTone') if f else None)
-        arm(pickup(y+.097,.139,low+.093),(s*inner,y+.085,z+.03),.013)
+        if not lowline:
+            arm(pickup(y+.097,.139,low+.093),(s*inner,y+.085,z+.03),.013)
         if not f:
-            p.rod('steel',(s*.072,y,z),(s*inner,y,z),.022,.019,steps=d.level(16,8,5))
-            for end in (.155,inner-.034):
-                p.rod('raw',(s*(end-.044),y,z),(s*(end+.036),y,z),.042,.029,steps=d.level(16,8,6))
-                if not d.lod:
-                    for j in range(5):
-                        p.torus('matte',(s*(end-.031+j*.012),y,z),.039-j*.002,.0028,16,5)
+            halfshaft(d,p,s,inner,z,lowline)
         if d.lod==0:
             p.hose('rubber',[pickup(y-.056,fork,low),(s*.35,y-.077,low+.01),(s*inner,y-.089,z-.044)],.0046,6)
             p.rod('raw',pickup(y-.145,fork,low),(s*inner,y-.037,z-.033),.004,steps=5)

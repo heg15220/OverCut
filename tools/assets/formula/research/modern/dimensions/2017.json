@@ -1,0 +1,4147 @@
+{
+  "2017-ferrari-sf70h": {
+    "sources": [
+      "https://press.pirelli.com/pirelli-reveals-2017-tyres-in-monte-carlo/",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf",
+      "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+      "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=1#2017_03_033",
+      "https://f1-gate.com/ferrari/sf70h_34969.html",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf#page=96",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf#page=71",
+      "https://www.f1technical.net/f1db/cars/1050/ferrari-sf70h",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=1#2017_03_014"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        670,
+        0
+      ],
+      "diamR": [
+        670,
+        0
+      ],
+      "trackFront": [
+        1600,
+        8
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3594,
+        55,
+        3
+      ],
+      "plateAft": [
+        575,
+        80,
+        4
+      ],
+      "height": [
+        1120,
+        80,
+        4
+      ],
+      "topR": [
+        905,
+        80,
+        4
+      ],
+      "front": [
+        1180,
+        140,
+        5
+      ],
+      "wingF": [
+        1765,
+        85,
+        5
+      ],
+      "wingR": [
+        985,
+        80,
+        5
+      ],
+      "trackRear": [
+        1560,
+        90,
+        5
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "3f9505cc179acf97",
+        "source": 4,
+        "width": 1200,
+        "front": [
+          305.8,
+          359.4,
+          66.7
+        ],
+        "rear": [
+          1018.6,
+          358.3,
+          69.2
+        ],
+        "nose": [
+          44,
+          395
+        ],
+        "tail": [
+          1137,
+          242
+        ],
+        "roof": [
+          660,
+          188
+        ],
+        "wingTop": [
+          1056,
+          222
+        ],
+        "plate": [
+          [
+            202,
+            375
+          ],
+          [
+            201,
+            390
+          ],
+          [
+            194,
+            398
+          ],
+          [
+            176,
+            400
+          ],
+          [
+            101,
+            408
+          ],
+          [
+            81,
+            402
+          ],
+          [
+            71,
+            385
+          ],
+          [
+            70,
+            372
+          ],
+          [
+            81,
+            370
+          ],
+          [
+            108,
+            369
+          ],
+          [
+            136,
+            373
+          ]
+        ],
+        "backPlate": [
+          [
+            1137,
+            243
+          ],
+          [
+            1106,
+            245
+          ],
+          [
+            1093,
+            235
+          ],
+          [
+            1073,
+            231
+          ],
+          [
+            1061,
+            223
+          ],
+          [
+            1005,
+            226
+          ],
+          [
+            989,
+            267
+          ],
+          [
+            976,
+            286
+          ],
+          [
+            1022,
+            311
+          ],
+          [
+            1057,
+            337
+          ],
+          [
+            1100,
+            345
+          ],
+          [
+            1105,
+            310
+          ]
+        ],
+        "farFront": [
+          260,
+          337
+        ],
+        "wingDepth": 0.795,
+        "upperSkin": [
+          [
+            642,
+            207
+          ],
+          [
+            794,
+            207
+          ],
+          [
+            971,
+            198
+          ],
+          [
+            995,
+            205
+          ],
+          [
+            969,
+            270
+          ],
+          [
+            976,
+            291
+          ],
+          [
+            836,
+            256
+          ],
+          [
+            778,
+            212
+          ]
+        ],
+        "shoulder": [
+          [
+            525,
+            290
+          ],
+          [
+            568,
+            272
+          ],
+          [
+            644,
+            269
+          ],
+          [
+            762,
+            293
+          ],
+          [
+            915,
+            307
+          ]
+        ],
+        "error": 1.28,
+        "skip": [
+          "wheelbase",
+          "rear"
+        ],
+        "plateAft": [
+          1137,
+          242
+        ],
+        "reviewFront": "side",
+        "frontDepth": 0.5,
+        "drawingReview": {
+          "source": 6,
+          "drawing": 7
+        }
+      },
+      "plan": {
+        "sha256Prefix": "b3b1550e1bd167e9",
+        "source": 5,
+        "width": 820,
+        "front": [
+          206,
+          187
+        ],
+        "rear": [
+          660,
+          188
+        ],
+        "diameterF": [
+          [
+            162,
+            86
+          ],
+          [
+            250,
+            86
+          ]
+        ],
+        "diameterR": [
+          [
+            616,
+            84
+          ],
+          [
+            705,
+            84
+          ]
+        ],
+        "wingF": [
+          [
+            110,
+            75
+          ],
+          [
+            110,
+            298
+          ]
+        ],
+        "wingR": [
+          [
+            737,
+            123
+          ],
+          [
+            737,
+            254
+          ]
+        ],
+        "local": {
+          "wingR": "R"
+        },
+        "frontTip": [
+          68,
+          185
+        ],
+        "error": 1.26
+      },
+      "trailing": {
+        "sha256Prefix": "3493b17fa716c9d3",
+        "source": 9,
+        "width": 700
+      }
+    },
+    "note": "Barcelona test car. Inner sidepod crash structures lie well forward of the abbreviated radiator lips. Triangular white fin with green and red upper slivers. The two visible ends of the front plane establish the swept centreline and the outer shoe. Wheelbase from the 2017 column of the published comparative analysis. Uncertainty is the modeller’s estimate. The first side reading projects past the centreline because the visible hub is on the near side. Correct it by half the observed far-wheel displacement. The tips of the raised rear blade appear slightly enlarged in the high camera. A tyre crown in plan sits closer to the lens than the outer lip of the central section, making an uncorrected axle-to-blade estimate short. Keep both sets of measured points and include their disagreement in the camera uncertainty. Treat the drawing 7 centre as a separate geometric constraint. F1Technical lists a 1600 mm front track. Its round 1550 mm rear value is nominal because the fitted section and the period overall width limit conflict by a few millimetres.",
+    "noseGuide": {
+      "regulation": 7,
+      "article": "15.4.3",
+      "photos": [
+        "3f9505cc179acf97",
+        "35712800a3b4335d",
+        "b3b1550e1bd167e9"
+      ],
+      "note": "At the end of the white and green centre stripe a short red tab stands clear of the leading radius. The high outboard arch returns to thin red mounts."
+    },
+    "nominal": {
+      "trackRear": [
+        1550,
+        8
+      ]
+    },
+    "trackEvidence": {
+      "trackRear": [
+        {
+          "anchor": "plan",
+          "axis": "plan",
+          "centres": [
+            [
+              660.9,
+              84.4
+            ],
+            [
+              660.9,
+              290.1
+            ]
+          ],
+          "error": 1.13
+        },
+        {
+          "anchor": "trailing",
+          "segments": [
+            [
+              [
+                167,
+                248
+              ],
+              [
+                167,
+                382
+              ]
+            ],
+            [
+              [
+                483,
+                246
+              ],
+              [
+                483,
+                382
+              ]
+            ]
+          ],
+          "error": 1.16
+        }
+      ]
+    },
+    "loftGuide": {
+      "photos": [
+        "3f9505cc179acf97",
+        "b3b1550e1bd167e9"
+      ],
+      "comparison": "https://www.racefans.net/2017/02/24/sf70h-technical-analysis-of-ferraris-new-2017-car/",
+      "note": "Trace the broad red face under the twin probes, keeping the white tab distinctly narrower. The upper half of the rear sail is almost horizontal over the concave white panel, while the actual cowl beneath has a round shoulder below the shield.",
+      "xaAheadMm": 93
+    }
+  },
+  "2017-force-india-vjm10": {
+    "sources": [
+      "https://press.pirelli.com/pirelli-reveals-2017-tyres-in-monte-carlo/",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf",
+      "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+      "https://www.f1-fansite.com/f1-cars/sahara-force-india-vjm10-specifications-information/",
+      "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+      "https://www.autosport.com/f1/news/force-india-overdelivering-in-f1-2017-perez-believes-5016565/5016565/",
+      "https://www.motorsport.com/f1/news/force-india-one-name-change-mallya-930771/930771/",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=2#2017_03_051",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf#page=71"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        670,
+        0
+      ],
+      "diamR": [
+        670,
+        0
+      ],
+      "trackFront": [
+        1600,
+        3
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3691,
+        94,
+        4
+      ],
+      "front": [
+        1200,
+        60,
+        5
+      ],
+      "plateAft": [
+        645,
+        85,
+        5
+      ],
+      "topR": [
+        920,
+        135,
+        5
+      ],
+      "wingF": [
+        1780,
+        105,
+        6
+      ],
+      "wingR": [
+        955,
+        80,
+        7
+      ],
+      "trackRear": [
+        1575,
+        95,
+        7
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "6bbcc48909ff0272",
+        "source": 5,
+        "width": 1200,
+        "front": [
+          884.1,
+          526.3,
+          63.3
+        ],
+        "rear": [
+          166.6,
+          492.8,
+          62.2
+        ],
+        "nose": [
+          1121,
+          578
+        ],
+        "tail": [
+          49,
+          373
+        ],
+        "roof": [
+          537,
+          351
+        ],
+        "wingTop": [
+          122,
+          371
+        ],
+        "plate": [
+          [
+            988,
+            544
+          ],
+          [
+            995,
+            558
+          ],
+          [
+            1004,
+            566
+          ],
+          [
+            1062,
+            578
+          ],
+          [
+            1077,
+            576
+          ],
+          [
+            1080,
+            554
+          ],
+          [
+            1077,
+            551
+          ],
+          [
+            1068,
+            568
+          ],
+          [
+            1050,
+            564
+          ],
+          [
+            1053,
+            547
+          ],
+          [
+            1026,
+            546
+          ]
+        ],
+        "backPlate": [
+          [
+            49,
+            373
+          ],
+          [
+            75,
+            376
+          ],
+          [
+            76,
+            372
+          ],
+          [
+            169,
+            375
+          ],
+          [
+            179,
+            396
+          ],
+          [
+            201,
+            416
+          ],
+          [
+            208,
+            443
+          ],
+          [
+            232,
+            470
+          ],
+          [
+            160,
+            479
+          ],
+          [
+            77,
+            485
+          ],
+          [
+            67,
+            480
+          ],
+          [
+            67,
+            455
+          ],
+          [
+            76,
+            451
+          ]
+        ],
+        "farFront": [
+          902,
+          522
+        ],
+        "wingDepth": 0.261,
+        "upperSkin": [
+          [
+            551,
+            377
+          ],
+          [
+            423,
+            367
+          ],
+          [
+            302,
+            356
+          ],
+          [
+            200,
+            351
+          ],
+          [
+            203,
+            429
+          ],
+          [
+            252,
+            452
+          ]
+        ],
+        "shoulder": [
+          [
+            618,
+            453
+          ],
+          [
+            544,
+            449
+          ],
+          [
+            394,
+            478
+          ],
+          [
+            338,
+            486
+          ]
+        ],
+        "error": 1.3,
+        "skip": [
+          "wheelbase",
+          "rear",
+          "height"
+        ],
+        "plateAft": [
+          49,
+          373
+        ],
+        "stepLine": [
+          [
+            645,
+            569
+          ],
+          [
+            322,
+            542
+          ]
+        ],
+        "setup": {
+          "byStep": true,
+          "source": 1,
+          "stepHeight": 50,
+          "floor": 46,
+          "depth": 0.04,
+          "error": 108
+        }
+      },
+      "frontal": {
+        "sha256Prefix": "42f38c7b4cd3bf4d",
+        "source": 6,
+        "width": 750,
+        "byTrack": true,
+        "near": [
+          [
+            141,
+            329
+          ],
+          [
+            602,
+            329
+          ]
+        ],
+        "far": [
+          [
+            151,
+            207
+          ],
+          [
+            568,
+            207
+          ]
+        ],
+        "span": [
+          [
+            113,
+            353
+          ],
+          [
+            635,
+            353
+          ]
+        ],
+        "ahead": 875,
+        "trackError": 51,
+        "error": 1.26
+      },
+      "trailing": {
+        "sha256Prefix": "1f055104cbf3f6fd",
+        "source": 7,
+        "width": 750,
+        "byTrack": true,
+        "near": [
+          [
+            163,
+            343
+          ],
+          [
+            542,
+            342
+          ]
+        ],
+        "far": [
+          [
+            142,
+            168
+          ],
+          [
+            513,
+            168
+          ]
+        ],
+        "span": [
+          [
+            235,
+            221
+          ],
+          [
+            470,
+            221
+          ]
+        ],
+        "ahead": 485,
+        "trackError": 46,
+        "error": 1.32
+      }
+    },
+    "note": "Pink racing version. The trailing edge of the swept rear end plate has a tall outer step and a recessed lower return. The top of the fin is almost level once rotated to the axle centreline. The dark lower edge obscures the exact rear of the floor. Wheelbase from the 2017 column of the published comparative analysis. Uncertainty is the modeller’s estimate. The car is heavily raked. The apparent height of the wing in the unlevelled image is unrepresentative of the static car. The 1,550 mm rear track is repeated on several comparison sheets. With even a 455 mm mounted section it would give a width of 2,005 mm. Treat it as a rounded reference and derive the actual setting from the mounted section and overall width. A separate line through the visible stepped floor, 50 mm above the reference plane, gives a levelled estimate of the upper wing above the road. It includes a 46 mm model ride height and an allowance for tilt, shadows and the choice of floor edge. Use a straight-on view of the pink #31 at Silverstone for the front span. The sensor rig on the pink Bahrain car masks the left rear tread. Use the clear Barcelona view of the silver test car for overall rear width only, with extra allowance for the package change.",
+    "nominal": {
+      "trackRear": [
+        1550,
+        3
+      ]
+    },
+    "noseGuide": {
+      "regulation": 8,
+      "article": "15.4.3",
+      "photos": [
+        "6bbcc48909ff0272",
+        "42f38c7b4cd3bf4d"
+      ],
+      "note": "The paired upper slots run back along the pink shoulders. The central tip is much narrower and the top profile steps above the front suspension."
+    },
+    "trackEvidence": {
+      "trackRear": [
+        {
+          "anchor": "trailing",
+          "segments": [
+            [
+              [
+                165,
+                264.6
+              ],
+              [
+                165,
+                423.2
+              ]
+            ],
+            [
+              [
+                541.1,
+                261.4
+              ],
+              [
+                541.1,
+                423.2
+              ]
+            ]
+          ],
+          "error": 1.28
+        }
+      ]
+    },
+    "loftGuide": {
+      "photos": [
+        "6bbcc48909ff0272",
+        "42f38c7b4cd3bf4d",
+        "ccd63697981ccf90"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/force-india-reveal-their-2017-f1-car.6Q8CifkzK04SiiMS8SMy46",
+      "note": "Preserve the visible drop under the pink shoulder just ahead of the front-axle datum. The tyre hides its exact abscissa in side view, so use the overhead shoulder, the nose openings and other views to estimate the step. The BWT backing carries a long straight upper edge.",
+      "xaAheadMm": 89
+    }
+  },
+  "2017-haas-vf-17": {
+    "sources": [
+      "https://press.pirelli.com/pirelli-reveals-2017-tyres-in-monte-carlo/",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf",
+      "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+      "https://www.f1technical.net/f1db/cars/1042/haas-vf-17",
+      "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=2#2017_03_094",
+      "https://www.salracing.com/story/2017/2/the-haas-vf-17",
+      "https://www.newindianexpress.com/sport/other/2017/Feb/27/haas-unveils-new-car-for-its-second-season-in-f1-1575171.html",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf#page=71",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=2#2017_03_091"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        670,
+        0
+      ],
+      "diamR": [
+        670,
+        0
+      ],
+      "trackFront": [
+        1600,
+        3
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3594,
+        94,
+        4
+      ],
+      "front": [
+        1220,
+        65,
+        5
+      ],
+      "plateAft": [
+        635,
+        85,
+        5
+      ],
+      "height": [
+        1100,
+        85,
+        5
+      ],
+      "topR": [
+        860,
+        85,
+        5
+      ],
+      "wingR": [
+        930,
+        110,
+        6
+      ],
+      "wingF": [
+        1760,
+        110,
+        7
+      ],
+      "trackRear": [
+        1555,
+        85,
+        9
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "f348736b3722d195",
+        "source": 5,
+        "width": 1200,
+        "front": [
+          869.7,
+          365.5,
+          68.9
+        ],
+        "rear": [
+          174.1,
+          366.6,
+          66.4
+        ],
+        "nose": [
+          1118,
+          380
+        ],
+        "tail": [
+          56,
+          264
+        ],
+        "roof": [
+          521,
+          191
+        ],
+        "wingTop": [
+          130,
+          231
+        ],
+        "plate": [
+          [
+            977,
+            402
+          ],
+          [
+            965,
+            378
+          ],
+          [
+            985,
+            375
+          ],
+          [
+            1069,
+            372
+          ],
+          [
+            1082,
+            370
+          ],
+          [
+            1083,
+            395
+          ],
+          [
+            1068,
+            408
+          ],
+          [
+            984,
+            409
+          ]
+        ],
+        "backPlate": [
+          [
+            56,
+            264
+          ],
+          [
+            81,
+            264
+          ],
+          [
+            86,
+            262
+          ],
+          [
+            82,
+            250
+          ],
+          [
+            115,
+            246
+          ],
+          [
+            127,
+            232
+          ],
+          [
+            185,
+            232
+          ],
+          [
+            202,
+            278
+          ],
+          [
+            211,
+            313
+          ],
+          [
+            177,
+            351
+          ],
+          [
+            93,
+            353
+          ],
+          [
+            91,
+            331
+          ]
+        ],
+        "farFront": [
+          905,
+          324
+        ],
+        "wingDepth": 0.793,
+        "upperSkin": [
+          [
+            542,
+            216
+          ],
+          [
+            282,
+            216
+          ],
+          [
+            192,
+            215
+          ],
+          [
+            192,
+            238
+          ],
+          [
+            263,
+            252
+          ],
+          [
+            275,
+            274
+          ],
+          [
+            211,
+            298
+          ],
+          [
+            284,
+            295
+          ]
+        ],
+        "shoulder": [
+          [
+            629,
+            303
+          ],
+          [
+            549,
+            304
+          ],
+          [
+            435,
+            324
+          ],
+          [
+            337,
+            338
+          ]
+        ],
+        "error": 1.33,
+        "skip": [
+          "wheelbase",
+          "rear"
+        ],
+        "plateAft": [
+          56,
+          264
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "9f7c69c0073988d7",
+        "source": 6,
+        "width": 820,
+        "front": [
+          555,
+          275
+        ],
+        "rear": [
+          142,
+          275
+        ],
+        "diameterF": [
+          [
+            499,
+            138
+          ],
+          [
+            612,
+            138
+          ]
+        ],
+        "diameterR": [
+          [
+            100,
+            177
+          ],
+          [
+            185,
+            177
+          ]
+        ],
+        "wingR": [
+          [
+            71,
+            218
+          ],
+          [
+            71,
+            336
+          ]
+        ],
+        "local": {
+          "wingR": "R"
+        },
+        "centreTip": [
+          776,
+          275
+        ],
+        "error": 1.82,
+        "spanF": [
+          [
+            738,
+            114
+          ],
+          [
+            738,
+            434
+          ]
+        ]
+      },
+      "frontal": {
+        "sha256Prefix": "ebc52565c093cc53",
+        "source": 7,
+        "width": 750,
+        "byTrack": true,
+        "near": [
+          [
+            151,
+            298
+          ],
+          [
+            661,
+            298
+          ]
+        ],
+        "far": [
+          [
+            115,
+            262
+          ],
+          [
+            566,
+            262
+          ]
+        ],
+        "span": [
+          [
+            135,
+            366
+          ],
+          [
+            710,
+            366
+          ]
+        ],
+        "ahead": 886,
+        "trackError": 55,
+        "error": 1.3
+      },
+      "trailing": {
+        "sha256Prefix": "0f994dab73eb1138",
+        "source": 9,
+        "width": 700
+      }
+    },
+    "note": "Grey and red Barcelona shakedown. The angular cut-out near the tail of the fin swings up to the T wing and down towards the rear suspension. Side view gives a better trace of the staggered upper rear slots than the launch studio front view. Wheelbase from the 2017 column of the published comparative analysis. Uncertainty is the modeller’s estimate. The top view is a short-lens perspective render with different near and far wheel scales. Keep its rear span as a local, high-uncertainty estimate. The apparent front span of 1895 mm exceeds the legal envelope and is discarded. The 1,550 mm rear track is repeated on several comparison sheets. With even a 455 mm mounted section it would give a width of 2,005 mm. Treat it as a rounded reference and derive the actual setting from the mounted section and overall width. Measure the Barcelona shakedown front spar at the endplate feet. The rear shoulders are partly hidden by the wide slicks, so allow a large uncertainty in the optical transfer.",
+    "nominal": {
+      "trackRear": [
+        1550,
+        3
+      ]
+    },
+    "noseGuide": {
+      "regulation": 8,
+      "article": "15.4.3",
+      "photos": [
+        "f348736b3722d195",
+        "ebc52565c093cc53",
+        "9f7c69c0073988d7"
+      ],
+      "note": "Small red terminal below the white H. Abrupt width change where the outer struts depart from the body."
+    },
+    "trackEvidence": {
+      "trackRear": [
+        {
+          "anchor": "trailing",
+          "segments": [
+            [
+              [
+                199,
+                251
+              ],
+              [
+                199,
+                380
+              ]
+            ],
+            [
+              [
+                498,
+                252
+              ],
+              [
+                498,
+                381
+              ]
+            ]
+          ],
+          "error": 1.13
+        }
+      ]
+    },
+    "loftGuide": {
+      "photos": [
+        "f348736b3722d195",
+        "9f7c69c0073988d7",
+        "ebc52565c093cc53"
+      ],
+      "comparison": "https://www.motorsport.com/f1/news/tech-analysis-dissecting-the-new-haas-vf17-877441/877441/",
+      "note": "The black hood has parallel red rails and a narrow grey attachment. Follow the fine step under the white tip rather than the top of the endplate. Retain the deeply split, angular shark fin above the long black engine haunch.",
+      "xaAheadMm": 81
+    }
+  },
+  "2017-mclaren-mcl32": {
+    "sources": [
+      "https://press.pirelli.com/pirelli-reveals-2017-tyres-in-monte-carlo/",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf",
+      "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+      "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=3#2017_03_149",
+      "https://www.topgear.com/car-news/motorsport/what-do-you-think-mclarens-2017-formula-one-car",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf#page=71",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=3#2017_03_129"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        670,
+        0
+      ],
+      "diamR": [
+        670,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3584,
+        94,
+        3
+      ],
+      "front": [
+        1150,
+        60,
+        4
+      ],
+      "plateAft": [
+        685,
+        85,
+        4
+      ],
+      "height": [
+        1110,
+        80,
+        4
+      ],
+      "topR": [
+        890,
+        85,
+        4
+      ],
+      "wingF": [
+        1795,
+        105,
+        5
+      ],
+      "wingR": [
+        970,
+        90,
+        5
+      ],
+      "trackFront": [
+        1595,
+        95,
+        5
+      ],
+      "trackRear": [
+        1555,
+        90,
+        7
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "d0ec3a2f0673237b",
+        "source": 4,
+        "width": 1200,
+        "front": [
+          874.8,
+          355.6,
+          65.2
+        ],
+        "rear": [
+          212.6,
+          353.6,
+          63.6
+        ],
+        "nose": [
+          1094,
+          375
+        ],
+        "tail": [
+          90,
+          238
+        ],
+        "roof": [
+          524,
+          186
+        ],
+        "wingTop": [
+          180,
+          218
+        ],
+        "plate": [
+          [
+            962,
+            371
+          ],
+          [
+            964,
+            359
+          ],
+          [
+            1005,
+            355
+          ],
+          [
+            1061,
+            357
+          ],
+          [
+            1071,
+            360
+          ],
+          [
+            1072,
+            389
+          ],
+          [
+            1062,
+            402
+          ],
+          [
+            1005,
+            394
+          ],
+          [
+            972,
+            387
+          ]
+        ],
+        "backPlate": [
+          [
+            90,
+            238
+          ],
+          [
+            121,
+            245
+          ],
+          [
+            116,
+            218
+          ],
+          [
+            141,
+            225
+          ],
+          [
+            149,
+            218
+          ],
+          [
+            203,
+            219
+          ],
+          [
+            220,
+            260
+          ],
+          [
+            235,
+            300
+          ],
+          [
+            186,
+            331
+          ],
+          [
+            124,
+            335
+          ],
+          [
+            118,
+            308
+          ]
+        ],
+        "farFront": [
+          868,
+          316
+        ],
+        "wingDepth": 0.793,
+        "upperSkin": [
+          [
+            554,
+            212
+          ],
+          [
+            431,
+            206
+          ],
+          [
+            232,
+            203
+          ],
+          [
+            234,
+            236
+          ],
+          [
+            247,
+            269
+          ],
+          [
+            251,
+            299
+          ],
+          [
+            288,
+            337
+          ]
+        ],
+        "shoulder": [
+          [
+            633,
+            297
+          ],
+          [
+            573,
+            298
+          ],
+          [
+            473,
+            312
+          ],
+          [
+            356,
+            340
+          ],
+          [
+            299,
+            354
+          ]
+        ],
+        "error": 1.31,
+        "skip": [
+          "wheelbase",
+          "rear"
+        ],
+        "plateAft": [
+          90,
+          238
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "d51c897258ab4cf5",
+        "source": 5,
+        "width": 820,
+        "front": [
+          597,
+          228
+        ],
+        "rear": [
+          144,
+          228
+        ],
+        "diameterF": [
+          [
+            545,
+            103
+          ],
+          [
+            650,
+            103
+          ]
+        ],
+        "diameterR": [
+          [
+            99,
+            118
+          ],
+          [
+            189,
+            118
+          ]
+        ],
+        "wingF": [
+          [
+            753,
+            88
+          ],
+          [
+            753,
+            369
+          ]
+        ],
+        "wingR": [
+          [
+            66,
+            161
+          ],
+          [
+            66,
+            291
+          ]
+        ],
+        "local": {
+          "wingF": "F",
+          "wingR": "R"
+        },
+        "centreTip": [
+          791,
+          228
+        ],
+        "error": 1.51
+      },
+      "trailing": {
+        "sha256Prefix": "88949f28cffc3e9a",
+        "source": 7,
+        "width": 700
+      }
+    },
+    "note": "Launch McLaren with full-height black and orange fin and an inset sponsor panel in white. The forward flap end has a long undercut. Treat the estimated upper wing height as an elevated trackside view. Wheelbase from the 2017 column of the published comparative analysis. Uncertainty is the modeller’s estimate. The top launch view has a marked near/far size difference. Use only its local span estimates and the measured sweep.",
+    "noseGuide": {
+      "regulation": 6,
+      "article": "15.4.3",
+      "photos": [
+        "d0ec3a2f0673237b",
+        "38dd21fe241f0408",
+        "d51c897258ab4cf5"
+      ],
+      "note": "Short orange central projection beneath Honda. Distinct notches behind it on both sides. Slotted outer pylons join the dark neutral plane."
+    },
+    "trackEvidence": {
+      "trackFront": [
+        {
+          "anchor": "plan",
+          "axis": "plan",
+          "centres": [
+            [
+              597.3,
+              104
+            ],
+            [
+              597.3,
+              353.7
+            ]
+          ],
+          "error": 1.26
+        }
+      ],
+      "trackRear": [
+        {
+          "anchor": "trailing",
+          "segments": [
+            [
+              [
+                155,
+                238
+              ],
+              [
+                155,
+                377
+              ]
+            ],
+            [
+              [
+                484,
+                240
+              ],
+              [
+                484,
+                380
+              ]
+            ]
+          ],
+          "error": 1.14
+        },
+        {
+          "anchor": "plan",
+          "axis": "plan",
+          "centres": [
+            [
+              144.4,
+              123.6
+            ],
+            [
+              144.4,
+              326.8
+            ]
+          ],
+          "error": 1.51
+        }
+      ]
+    },
+    "loftGuide": {
+      "photos": [
+        "d0ec3a2f0673237b",
+        "d51c897258ab4cf5"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/tech-insight-mclarens-china-t-wing.S9aIVKp1KuOAuuOq2oUIM",
+      "note": "The narrow papaya rails edge the 14 and Chandon lettering. The small crest descends cleanly from the black shoulder. Below the tall black fin, narrow the cooling shoulders sharply to match the channel inside the orange sidepods.",
+      "xaAheadMm": 83
+    }
+  },
+  "2017-mercedes-f1-w08": {
+    "sources": [
+      "https://press.pirelli.com/pirelli-reveals-2017-tyres-in-monte-carlo/",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf",
+      "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+      "https://motorinolimits.com/wp-content/uploads/2017/02/Mercedes-W08.pdf#page=1",
+      "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=4#2017_03_183",
+      "https://www.formula1.com/en/latest/article/2017-mercedes-breaks-cover-at-silverstone.3QbgcfwQUU8yY88assSCYk",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=4#2017_03_162",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=4#2017_03_174",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf#page=71"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        670,
+        0
+      ],
+      "diamR": [
+        670,
+        0
+      ],
+      "width": [
+        2000,
+        3
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3760,
+        94,
+        4
+      ],
+      "front": [
+        1210,
+        55,
+        5
+      ],
+      "plateAft": [
+        675,
+        80,
+        5
+      ],
+      "height": [
+        1110,
+        75,
+        5
+      ],
+      "topR": [
+        860,
+        75,
+        5
+      ],
+      "wingR": [
+        960,
+        50,
+        7
+      ],
+      "wingF": [
+        1730,
+        75,
+        8
+      ],
+      "trackFront": [
+        1625,
+        105,
+        8
+      ],
+      "trackRear": [
+        1525,
+        95,
+        7
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "e86d0369316b3efc",
+        "source": 5,
+        "width": 1200,
+        "front": [
+          900,
+          328.1,
+          64.1
+        ],
+        "rear": [
+          196.9,
+          330.8,
+          65.3
+        ],
+        "nose": [
+          1121,
+          354
+        ],
+        "tail": [
+          67,
+          226
+        ],
+        "roof": [
+          534,
+          170
+        ],
+        "wingTop": [
+          132,
+          212
+        ],
+        "plate": [
+          [
+            991,
+            340
+          ],
+          [
+            1001,
+            337
+          ],
+          [
+            1074,
+            333
+          ],
+          [
+            1096,
+            333
+          ],
+          [
+            1104,
+            338
+          ],
+          [
+            1101,
+            362
+          ],
+          [
+            1094,
+            368
+          ],
+          [
+            1014,
+            368
+          ],
+          [
+            1002,
+            363
+          ]
+        ],
+        "backPlate": [
+          [
+            67,
+            227
+          ],
+          [
+            76,
+            225
+          ],
+          [
+            73,
+            214
+          ],
+          [
+            93,
+            217
+          ],
+          [
+            104,
+            222
+          ],
+          [
+            110,
+            213
+          ],
+          [
+            166,
+            212
+          ],
+          [
+            179,
+            244
+          ],
+          [
+            195,
+            252
+          ],
+          [
+            204,
+            273
+          ],
+          [
+            170,
+            326
+          ],
+          [
+            77,
+            325
+          ],
+          [
+            77,
+            302
+          ],
+          [
+            99,
+            299
+          ]
+        ],
+        "farFront": [
+          897,
+          308
+        ],
+        "wingDepth": 0.795,
+        "upperSkin": [
+          [
+            541,
+            192
+          ],
+          [
+            405,
+            191
+          ],
+          [
+            276,
+            191
+          ],
+          [
+            277,
+            198
+          ],
+          [
+            297,
+            223
+          ],
+          [
+            296,
+            230
+          ],
+          [
+            283,
+            236
+          ],
+          [
+            234,
+            252
+          ]
+        ],
+        "shoulder": [
+          [
+            644,
+            268
+          ],
+          [
+            592,
+            266
+          ],
+          [
+            454,
+            291
+          ],
+          [
+            352,
+            307
+          ],
+          [
+            295,
+            326
+          ]
+        ],
+        "error": 1.23,
+        "skip": [
+          "wheelbase",
+          "rear"
+        ],
+        "plateAft": [
+          67,
+          226
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "a026c1109bfdb461",
+        "source": 6,
+        "width": 820,
+        "front": [
+          632,
+          223
+        ],
+        "rear": [
+          129,
+          215
+        ],
+        "diameterF": [
+          [
+            595,
+            108
+          ],
+          [
+            698,
+            108
+          ]
+        ],
+        "diameterR": [
+          [
+            100,
+            107
+          ],
+          [
+            196,
+            107
+          ]
+        ],
+        "spanF": [
+          [
+            785,
+            113
+          ],
+          [
+            778,
+            350
+          ]
+        ],
+        "centreTip": [
+          800,
+          227
+        ],
+        "error": 1.62
+      },
+      "trailing": {
+        "sha256Prefix": "6d934bea4bf230ac",
+        "source": 7,
+        "width": 543,
+        "near": [
+          [
+            86,
+            245
+          ],
+          [
+            391,
+            245
+          ]
+        ],
+        "far": [
+          [
+            101,
+            137
+          ],
+          [
+            393,
+            137
+          ]
+        ],
+        "span": [
+          [
+            162,
+            177
+          ],
+          [
+            309,
+            177
+          ]
+        ],
+        "ahead": 436,
+        "error": 1.29
+      },
+      "frontal": {
+        "sha256Prefix": "a086d922634c1b57",
+        "source": 8,
+        "width": 750,
+        "near": [
+          [
+            218,
+            244
+          ],
+          [
+            637,
+            236
+          ]
+        ],
+        "far": [
+          [
+            244,
+            190
+          ],
+          [
+            628,
+            184
+          ]
+        ],
+        "span": [
+          [
+            245,
+            299
+          ],
+          [
+            615,
+            292
+          ]
+        ],
+        "ahead": 897,
+        "error": 1.42
+      }
+    },
+    "note": "Barcelona W08, intermediate sail on the long spine. Scalloped rear edge, separate T-wing on a slim stalk, no tall fin at the rear suspension. The two-track comparison quotes the long wheelbase. The official document only gives a lower bound for length. Wheelbase from the 2017 column of the published comparative analysis. Uncertainty is the modeller’s estimate. The rear shot supports a direct width check. Camera angle compresses the track in the angled overhead shot. Use the car width in the Barcelona front view. The slight slope across the front plane matches the angle of the treads. The shadow beneath the starboard tyre is excluded from the ruler.",
+    "noseGuide": {
+      "regulation": 9,
+      "article": "15.4.3",
+      "photos": [
+        "e86d0369316b3efc",
+        "a086d922634c1b57",
+        "a026c1109bfdb461"
+      ],
+      "note": "Very short silver point with the star well forward. Narrow channel underneath and an exposed curved mainplane."
+    },
+    "trackEvidence": {
+      "trackFront": [
+        {
+          "anchor": "frontal",
+          "segments": [
+            [
+              [
+                263.4,
+                176.8
+              ],
+              [
+                263.4,
+                312.2
+              ]
+            ],
+            [
+              [
+                590.2,
+                168.3
+              ],
+              [
+                590.2,
+                302.4
+              ]
+            ]
+          ],
+          "error": 1.39
+        }
+      ],
+      "trackRear": [
+        {
+          "anchor": "trailing",
+          "segments": [
+            [
+              [
+                122.6,
+                189.3
+              ],
+              [
+                122.6,
+                289.3
+              ]
+            ],
+            [
+              [
+                353,
+                187.7
+              ],
+              [
+                353,
+                290.1
+              ]
+            ]
+          ],
+          "error": 1.15
+        }
+      ]
+    },
+    "loftGuide": {
+      "photos": [
+        "e86d0369316b3efc",
+        "a026c1109bfdb461",
+        "a086d922634c1b57"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/gallery-how-the-2017-mercedes-compares-to-last-years-car.1IN0mmg6Bm4IGiG8QOgGQi",
+      "note": "The long silver upper body breaks into narrower, nearly parallel shoulders beyond the 44. Guide the underside low alongside the cyan edge. The light fin has a shorter, angular trailing cut over the compact silver shoulder.",
+      "xaAheadMm": 54
+    }
+  },
+  "2017-red-bull-rb13": {
+    "sources": [
+      "https://press.pirelli.com/pirelli-reveals-2017-tyres-in-monte-carlo/",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf",
+      "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+      "https://www.f1technical.net/f1db/cars/1044/red-bull-rb13",
+      "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=5#2017_03_212",
+      "https://au.motorsport.com/f1/news/tech-gallery-red-bull-rb13-990820/1384560/",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf#page=71",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=5#2017_03_225"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        670,
+        0
+      ],
+      "diamR": [
+        670,
+        0
+      ],
+      "trackFront": [
+        1600,
+        3
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3557,
+        116,
+        4
+      ],
+      "plateAft": [
+        575,
+        80,
+        5
+      ],
+      "height": [
+        1115,
+        80,
+        5
+      ],
+      "topR": [
+        880,
+        80,
+        5
+      ],
+      "front": [
+        1125,
+        90,
+        6
+      ],
+      "wingF": [
+        1805,
+        110,
+        6
+      ],
+      "wingR": [
+        950,
+        85,
+        6
+      ],
+      "trackRear": [
+        1555,
+        85,
+        8
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "d16555a5a9d09b2f",
+        "source": 5,
+        "width": 1200,
+        "front": [
+          286.3,
+          457.3,
+          73.7
+        ],
+        "rear": [
+          1042.2,
+          462.5,
+          77.1
+        ],
+        "nose": [
+          31,
+          483
+        ],
+        "tail": [
+          1172,
+          337
+        ],
+        "roof": [
+          669,
+          265
+        ],
+        "wingTop": [
+          1102,
+          306
+        ],
+        "plate": [
+          [
+            187,
+            504
+          ],
+          [
+            184,
+            472
+          ],
+          [
+            171,
+            469
+          ],
+          [
+            140,
+            468
+          ],
+          [
+            57,
+            462
+          ],
+          [
+            53,
+            476
+          ],
+          [
+            60,
+            507
+          ],
+          [
+            177,
+            510
+          ]
+        ],
+        "backPlate": [
+          [
+            1172,
+            337
+          ],
+          [
+            1148,
+            337
+          ],
+          [
+            1140,
+            322
+          ],
+          [
+            1143,
+            316
+          ],
+          [
+            1121,
+            316
+          ],
+          [
+            1106,
+            305
+          ],
+          [
+            1041,
+            305
+          ],
+          [
+            1014,
+            373
+          ],
+          [
+            1042,
+            406
+          ],
+          [
+            1096,
+            450
+          ],
+          [
+            1141,
+            429
+          ],
+          [
+            1142,
+            402
+          ]
+        ],
+        "farFront": [
+          271,
+          420
+        ],
+        "wingDepth": 0.795,
+        "upperSkin": [
+          [
+            651,
+            288
+          ],
+          [
+            773,
+            287
+          ],
+          [
+            1015,
+            284
+          ],
+          [
+            1016,
+            339
+          ],
+          [
+            1000,
+            367
+          ]
+        ],
+        "shoulder": [
+          [
+            526,
+            379
+          ],
+          [
+            633,
+            366
+          ],
+          [
+            767,
+            390
+          ],
+          [
+            884,
+            399
+          ],
+          [
+            932,
+            407
+          ]
+        ],
+        "error": 1.28,
+        "skip": [
+          "wheelbase",
+          "rear"
+        ],
+        "plateAft": [
+          1172,
+          337
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "3770047e79bb1c65",
+        "source": 6,
+        "width": 820,
+        "front": [
+          189,
+          279
+        ],
+        "rear": [
+          697,
+          282
+        ],
+        "diameterF": [
+          [
+            150,
+            151
+          ],
+          [
+            249,
+            151
+          ]
+        ],
+        "diameterR": [
+          [
+            659,
+            157
+          ],
+          [
+            761,
+            157
+          ]
+        ],
+        "frontTip": [
+          28,
+          274
+        ],
+        "wingF": [
+          [
+            47,
+            148
+          ],
+          [
+            47,
+            415
+          ]
+        ],
+        "wingR": [
+          [
+            747,
+            181
+          ],
+          [
+            747,
+            326
+          ]
+        ],
+        "error": 1.42,
+        "local": {
+          "wingF": "F",
+          "wingR": "R"
+        }
+      },
+      "trailing": {
+        "sha256Prefix": "e9f64f837770a657",
+        "source": 8,
+        "width": 700
+      }
+    },
+    "note": "Barcelona test package with the duct at the nose tip and a straight spine. The tall dark trailing edge of the fin is interrupted near the rear axle, unlike the Renault scallop. The tail lamp cannot be identified through the wheel. Wheelbase from the 2017 column of the published comparative analysis. Uncertainty is the modeller’s estimate. Use the plan to separate the black mainplane from the yellow nose with its through-duct. The upper side of both tyre arcs is partly in shadow in profile. The 1,550 mm rear track is repeated on several comparison sheets. With even a 455 mm mounted section it would give a width of 2,005 mm. Treat it as a rounded reference and derive the actual setting from the mounted section and overall width.",
+    "nominal": {
+      "trackRear": [
+        1550,
+        3
+      ]
+    },
+    "noseGuide": {
+      "regulation": 7,
+      "article": "15.4.3",
+      "photos": [
+        "d16555a5a9d09b2f",
+        "ba63337c6b0a934b",
+        "3770047e79bb1c65"
+      ],
+      "note": "Central duct in the truncated yellow cap and an almost square shoulder. The plan shows distinct carbon wings on each side of the opening."
+    },
+    "trackEvidence": {
+      "trackRear": [
+        {
+          "anchor": "trailing",
+          "segments": [
+            [
+              [
+                179,
+                245
+              ],
+              [
+                179,
+                379
+              ]
+            ],
+            [
+              [
+                492,
+                246
+              ],
+              [
+                492,
+                382
+              ]
+            ]
+          ],
+          "error": 1.12
+        }
+      ]
+    },
+    "loftGuide": {
+      "photos": [
+        "d16555a5a9d09b2f",
+        "3770047e79bb1c65"
+      ],
+      "comparison": "https://au.motorsport.com/f1/news/tech-gallery-red-bull-rb13-990820/1384560/",
+      "note": "Keep the broad yellow end and the separate central bore seen from the wing. Red Bull uses a lower underside through the axle than the similar Ferrari width. Carry the upper edge straight over the red bull to the fine dark outlet.",
+      "xaAheadMm": 74
+    }
+  },
+  "2017-renault-rs17": {
+    "sources": [
+      "https://press.pirelli.com/pirelli-reveals-2017-tyres-in-monte-carlo/",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf",
+      "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+      "https://www.f1-fansite.com/f1-cars/renault-sport-r-s-17-specifications-information/",
+      "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=5#2017_03_238",
+      "https://www.as-web.jp/f1/92581/attachment/_asimg_4-13_58ac5f842d2eb",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=5#2017_03_244",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf#page=96",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf#page=71"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        670,
+        0
+      ],
+      "diamR": [
+        670,
+        0
+      ],
+      "trackFront": [
+        1600,
+        3
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3630,
+        55,
+        4
+      ],
+      "plateAft": [
+        595,
+        85,
+        5
+      ],
+      "height": [
+        1115,
+        80,
+        5
+      ],
+      "topR": [
+        915,
+        80,
+        5
+      ],
+      "front": [
+        1145,
+        140,
+        6
+      ],
+      "wingF": [
+        1720,
+        80,
+        6
+      ],
+      "wingR": [
+        975,
+        75,
+        7
+      ],
+      "trackRear": [
+        1545,
+        90,
+        7
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "2aae402dc5457151",
+        "source": 5,
+        "width": 1200,
+        "front": [
+          328.7,
+          402.4,
+          61.1
+        ],
+        "rear": [
+          995.2,
+          399,
+          62.2
+        ],
+        "nose": [
+          88,
+          449
+        ],
+        "tail": [
+          1106,
+          295
+        ],
+        "roof": [
+          656,
+          256
+        ],
+        "wingTop": [
+          1068,
+          290
+        ],
+        "plate": [
+          [
+            241,
+            450
+          ],
+          [
+            239,
+            426
+          ],
+          [
+            232,
+            420
+          ],
+          [
+            127,
+            420
+          ],
+          [
+            117,
+            428
+          ],
+          [
+            117,
+            450
+          ],
+          [
+            142,
+            455
+          ],
+          [
+            176,
+            457
+          ]
+        ],
+        "backPlate": [
+          [
+            1106,
+            295
+          ],
+          [
+            1080,
+            306
+          ],
+          [
+            1084,
+            290
+          ],
+          [
+            983,
+            294
+          ],
+          [
+            949,
+            334
+          ],
+          [
+            940,
+            382
+          ],
+          [
+            983,
+            416
+          ],
+          [
+            1049,
+            402
+          ],
+          [
+            1073,
+            396
+          ],
+          [
+            1073,
+            369
+          ]
+        ],
+        "farFront": [
+          285,
+          400
+        ],
+        "wingDepth": 0.257,
+        "upperSkin": [
+          [
+            655,
+            275
+          ],
+          [
+            962,
+            263
+          ],
+          [
+            947,
+            274
+          ],
+          [
+            934,
+            289
+          ],
+          [
+            929,
+            302
+          ],
+          [
+            931,
+            312
+          ],
+          [
+            939,
+            320
+          ],
+          [
+            951,
+            328
+          ],
+          [
+            951,
+            359
+          ]
+        ],
+        "shoulder": [
+          [
+            601,
+            345
+          ],
+          [
+            707,
+            353
+          ],
+          [
+            899,
+            386
+          ],
+          [
+            949,
+            396
+          ]
+        ],
+        "error": 1.29,
+        "skip": [
+          "wheelbase",
+          "rear"
+        ],
+        "plateAft": [
+          1106,
+          295
+        ],
+        "reviewFront": "side",
+        "frontDepth": 0.5,
+        "drawingReview": {
+          "source": 8,
+          "drawing": 7
+        }
+      },
+      "plan": {
+        "sha256Prefix": "ba342dab5dc1c147",
+        "source": 6,
+        "width": 820,
+        "front": [
+          167,
+          284
+        ],
+        "rear": [
+          676,
+          289
+        ],
+        "diameterF": [
+          [
+            120,
+            171
+          ],
+          [
+            215,
+            171
+          ]
+        ],
+        "diameterR": [
+          [
+            630,
+            174
+          ],
+          [
+            723,
+            174
+          ]
+        ],
+        "frontTip": [
+          18,
+          283
+        ],
+        "wingF": [
+          [
+            52,
+            165
+          ],
+          [
+            52,
+            406
+          ]
+        ],
+        "spanR": [
+          [
+            770,
+            215
+          ],
+          [
+            770,
+            361
+          ]
+        ],
+        "error": 1.38
+      },
+      "trailing": {
+        "sha256Prefix": "a6637a27960ccd8d",
+        "source": 7,
+        "width": 750,
+        "byTrack": true,
+        "near": [
+          [
+            185,
+            339
+          ],
+          [
+            535,
+            344
+          ]
+        ],
+        "far": [
+          [
+            200,
+            176
+          ],
+          [
+            552,
+            181
+          ]
+        ],
+        "span": [
+          [
+            246,
+            228
+          ],
+          [
+            467,
+            229
+          ]
+        ],
+        "ahead": 476,
+        "trackError": 48,
+        "error": 1.19
+      }
+    },
+    "note": "Barcelona black and yellow car. Deeply concave rear edge to the spine. The upturned angular upper plate corner is distinct from the bridged top of the Haas. The longitudinal axle projection indicates a near-side view. Wheelbase from the 2017 column of the published comparative analysis. Uncertainty is the modeller’s estimate. Compare the overhead centre to the central tip just ahead of both wing shoes, using the far tyre to estimate the lateral shift. The rear blade enlarges relative to the contact patches in plan. The 1,550 mm rear track is repeated on several comparison sheets. With even a 455 mm mounted section it would give a width of 2,005 mm. Treat it as a rounded reference and derive the actual setting from the mounted section and overall width. Use the Barcelona rear view for lateral scale rather than the foreshortened plan blade. The right edge of the endplate lies just outside the yellow overprint. A tyre crown in plan sits closer to the lens than the outer lip of the central section, making an uncorrected axle-to-blade estimate short. Keep both sets of measured points and include their disagreement in the camera uncertainty. Treat the drawing 7 centre as a separate geometric constraint.",
+    "nominal": {
+      "trackRear": [
+        1550,
+        3
+      ]
+    },
+    "noseGuide": {
+      "regulation": 9,
+      "article": "15.4.3",
+      "photos": [
+        "2aae402dc5457151",
+        "693e4cfe68b67f7a",
+        "ba342dab5dc1c147"
+      ],
+      "note": "Yellow rectangular tab projecting below the diamond. Small rounded corners at the front and sharp steps to the black backs of the mounts."
+    },
+    "trackEvidence": {
+      "trackRear": [
+        {
+          "anchor": "trailing",
+          "segments": [
+            [
+              [
+                185.4,
+                265.7
+              ],
+              [
+                185.4,
+                414.6
+              ]
+            ],
+            [
+              [
+                534.6,
+                267.9
+              ],
+              [
+                534.6,
+                422.1
+              ]
+            ]
+          ],
+          "error": 1.18
+        }
+      ]
+    },
+    "loftGuide": {
+      "photos": [
+        "2aae402dc5457151",
+        "ba342dab5dc1c147"
+      ],
+      "comparison": "https://au.motorsport.com/f1/news/tech-analysis-dissecting-the-new-renault-rs17-875831/3015773/",
+      "note": "The black face surrounds a central field of yellow that stays broad through the lozenge before narrowing. Lower the upper diagonal to the exposed yellow edge in the side shot. Preserve the round cut immediately behind the R.S. panel.",
+      "xaAheadMm": 85
+    }
+  },
+  "2017-sauber-c36": {
+    "sources": [
+      "https://press.pirelli.com/pirelli-reveals-2017-tyres-in-monte-carlo/",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf",
+      "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+      "https://www.f1technical.net/f1db/cars/1048/sauber-c36",
+      "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=6#2017_03_276",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=6#2017_03_274",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=6#2017_03_280",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf#page=96",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf#page=71"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        670,
+        0
+      ],
+      "diamR": [
+        670,
+        0
+      ],
+      "trackFront": [
+        1615,
+        3
+      ],
+      "trackRear": [
+        1530,
+        3
+      ],
+      "width": [
+        2000,
+        3
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3550,
+        55,
+        4
+      ],
+      "plateAft": [
+        695,
+        80,
+        5
+      ],
+      "height": [
+        1120,
+        75,
+        5
+      ],
+      "topR": [
+        895,
+        75,
+        5
+      ],
+      "wingF": [
+        1760,
+        70,
+        7
+      ],
+      "wingR": [
+        945,
+        50,
+        6
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "ef55ac462d2d9081",
+        "source": 5,
+        "width": 1200,
+        "front": [
+          901.5,
+          331,
+          66.1
+        ],
+        "rear": [
+          202.9,
+          335,
+          66
+        ],
+        "nose": [
+          1133,
+          361
+        ],
+        "tail": [
+          66,
+          223
+        ],
+        "roof": [
+          522,
+          166
+        ],
+        "wingTop": [
+          163,
+          206
+        ],
+        "plate": [
+          [
+            1002,
+            380
+          ],
+          [
+            995,
+            351
+          ],
+          [
+            1008,
+            342
+          ],
+          [
+            1108,
+            343
+          ],
+          [
+            1105,
+            382
+          ],
+          [
+            1062,
+            383
+          ]
+        ],
+        "backPlate": [
+          [
+            66,
+            223
+          ],
+          [
+            79,
+            225
+          ],
+          [
+            70,
+            211
+          ],
+          [
+            103,
+            221
+          ],
+          [
+            106,
+            207
+          ],
+          [
+            167,
+            207
+          ],
+          [
+            182,
+            241
+          ],
+          [
+            213,
+            261
+          ],
+          [
+            177,
+            308
+          ],
+          [
+            151,
+            335
+          ],
+          [
+            115,
+            333
+          ],
+          [
+            102,
+            316
+          ],
+          [
+            96,
+            293
+          ]
+        ],
+        "farFront": [
+          895,
+          307
+        ],
+        "wingDepth": 0.782,
+        "upperSkin": [
+          [
+            528,
+            188
+          ],
+          [
+            206,
+            181
+          ],
+          [
+            209,
+            188
+          ],
+          [
+            216,
+            196
+          ],
+          [
+            249,
+            204
+          ],
+          [
+            261,
+            211
+          ],
+          [
+            263,
+            222
+          ],
+          [
+            259,
+            231
+          ],
+          [
+            242,
+            246
+          ],
+          [
+            218,
+            257
+          ]
+        ],
+        "shoulder": [
+          [
+            623,
+            266
+          ],
+          [
+            536,
+            271
+          ],
+          [
+            459,
+            284
+          ],
+          [
+            346,
+            297
+          ],
+          [
+            302,
+            303
+          ]
+        ],
+        "error": 1.26,
+        "skip": [
+          "wheelbase",
+          "rear",
+          "front"
+        ],
+        "plateAft": [
+          66,
+          223
+        ],
+        "lengthReview": {
+          "source": 8,
+          "drawing": 7,
+          "article": "14.5",
+          "rainLightMinimum": 595
+        }
+      },
+      "trailing": {
+        "sha256Prefix": "3bdc19d3d50e57ea",
+        "source": 6,
+        "width": 543,
+        "near": [
+          [
+            88,
+            244
+          ],
+          [
+            418,
+            245
+          ]
+        ],
+        "far": [
+          [
+            108,
+            128
+          ],
+          [
+            424,
+            129
+          ]
+        ],
+        "span": [
+          [
+            171,
+            164
+          ],
+          [
+            328,
+            164
+          ]
+        ],
+        "ahead": 440,
+        "error": 1.36
+      },
+      "frontal": {
+        "sha256Prefix": "c34b0d67baff57e1",
+        "source": 7,
+        "width": 543,
+        "near": [
+          [
+            129,
+            217
+          ],
+          [
+            470,
+            217
+          ]
+        ],
+        "far": [
+          [
+            106,
+            145
+          ],
+          [
+            426,
+            145
+          ]
+        ],
+        "span": [
+          [
+            151,
+            239
+          ],
+          [
+            456,
+            239
+          ]
+        ],
+        "ahead": 936,
+        "error": 1.36
+      }
+    },
+    "note": "Sauber launch colours. Golden divider at the shoulder and a pronounced reverse S cut in the fin. The outer panel leans in at its top front corner. The central tail of the impact structure is visible beyond its intersection with the tyre. Published length and the reported wheelbase conflict with the projected nose and tail. Wheelbase from the 2017 column of the published comparative analysis. Uncertainty is the modeller’s estimate. The published catalogue length and the leading shoe in the Barcelona test image represent conflicting observations. At the central wheelbase estimate (3550 mm), the FIA drawing 7 centre section (1187.8 mm) and article 14.5 rear light minimum (595 mm) would require at least 5332.8 mm, 190 mm more than the published 5143 mm. That gap exceeds the allowance on wheelbase. Keep the published length as nominal without inferring which end the source measured.",
+    "nominal": {
+      "length": [
+        5143,
+        3
+      ]
+    },
+    "noseGuide": {
+      "regulation": 9,
+      "article": "15.4.3",
+      "photos": [
+        "ef55ac462d2d9081",
+        "c34b0d67baff57e1"
+      ],
+      "note": "Broad blue and gold shoulders tapering around a short blue centre bearing the small white and red mark."
+    },
+    "loftGuide": {
+      "photos": [
+        "ef55ac462d2d9081",
+        "c34b0d67baff57e1",
+        "2848594b320aff85"
+      ],
+      "comparison": "https://www.f1technical.net/features/21157",
+      "note": "Use the broad white-edged blue strip and 94 in the oblique plan view. Distinguish the projection at the front from the dark neutral section. Keep the rounded concave tail of the fin over the comparatively deep blue cover.",
+      "xaAheadMm": 79
+    }
+  },
+  "2017-toro-rosso-str12": {
+    "sources": [
+      "https://press.pirelli.com/pirelli-reveals-2017-tyres-in-monte-carlo/",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf",
+      "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+      "https://www.f1-fansite.com/f1-cars/toro-rosso-str12-specifications-information/",
+      "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=7#2017_03_309",
+      "https://www.formula1.com/en/latest/article/red-bull-seat-my-only-ambition-sainz-q-and-a.2Rh584MuIUIQ2saCsci6gQ",
+      "https://www.formula1.com/en/latest/article/gallery-post-race-testing-in-bahrain.1lPeycpxRO40wqM4gYsyQI",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=7#2017_03_324",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf#page=71"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        670,
+        0
+      ],
+      "diamR": [
+        670,
+        0
+      ],
+      "trackFront": [
+        1600,
+        3
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3549,
+        55,
+        4
+      ],
+      "plateAft": [
+        565,
+        80,
+        5
+      ],
+      "height": [
+        1110,
+        75,
+        5
+      ],
+      "topR": [
+        890,
+        75,
+        5
+      ],
+      "front": [
+        1195,
+        90,
+        6
+      ],
+      "wingF": [
+        1755,
+        110,
+        7
+      ],
+      "wingR": [
+        975,
+        75,
+        8
+      ],
+      "trackRear": [
+        1560,
+        85,
+        8
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "4e67e6937d2dfe71",
+        "source": 5,
+        "width": 1200,
+        "front": [
+          325,
+          353.7,
+          66.3
+        ],
+        "rear": [
+          1013.4,
+          352.8,
+          66.6
+        ],
+        "nose": [
+          75,
+          387
+        ],
+        "tail": [
+          1123,
+          246
+        ],
+        "roof": [
+          667,
+          189
+        ],
+        "wingTop": [
+          1048,
+          225
+        ],
+        "plate": [
+          [
+            235,
+            392
+          ],
+          [
+            236,
+            366
+          ],
+          [
+            224,
+            362
+          ],
+          [
+            126,
+            362
+          ],
+          [
+            117,
+            370
+          ],
+          [
+            124,
+            398
+          ],
+          [
+            134,
+            403
+          ],
+          [
+            216,
+            400
+          ]
+        ],
+        "backPlate": [
+          [
+            1123,
+            246
+          ],
+          [
+            1094,
+            246
+          ],
+          [
+            1084,
+            235
+          ],
+          [
+            1049,
+            225
+          ],
+          [
+            1024,
+            236
+          ],
+          [
+            1007,
+            286
+          ],
+          [
+            978,
+            296
+          ],
+          [
+            984,
+            326
+          ],
+          [
+            1037,
+            346
+          ],
+          [
+            1091,
+            334
+          ],
+          [
+            1091,
+            316
+          ]
+        ],
+        "farFront": [
+          281,
+          332
+        ],
+        "wingDepth": 0.786,
+        "upperSkin": [
+          [
+            648,
+            208
+          ],
+          [
+            974,
+            204
+          ],
+          [
+            970,
+            216
+          ],
+          [
+            952,
+            226
+          ],
+          [
+            943,
+            239
+          ],
+          [
+            943,
+            255
+          ],
+          [
+            949,
+            269
+          ],
+          [
+            962,
+            275
+          ]
+        ],
+        "shoulder": [
+          [
+            560,
+            287
+          ],
+          [
+            635,
+            277
+          ],
+          [
+            785,
+            289
+          ],
+          [
+            944,
+            318
+          ]
+        ],
+        "error": 1.26,
+        "skip": [
+          "wheelbase",
+          "rear"
+        ],
+        "plateAft": [
+          1123,
+          246
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "9f3cc04a3b9635c1",
+        "source": 6,
+        "width": 820,
+        "front": [
+          615,
+          202
+        ],
+        "rear": [
+          130,
+          203
+        ],
+        "diameterF": [
+          [
+            570,
+            103
+          ],
+          [
+            661,
+            103
+          ]
+        ],
+        "diameterR": [
+          [
+            95,
+            102
+          ],
+          [
+            185,
+            102
+          ]
+        ],
+        "frontTip": [
+          778,
+          215
+        ],
+        "spanF": [
+          [
+            751,
+            111
+          ],
+          [
+            754,
+            304
+          ]
+        ],
+        "error": 1.47
+      },
+      "frontal": {
+        "sha256Prefix": "aed7d533c2f49da4",
+        "source": 7,
+        "width": 750,
+        "byTrack": true,
+        "near": [
+          [
+            146,
+            272
+          ],
+          [
+            603,
+            259
+          ]
+        ],
+        "far": [
+          [
+            198,
+            161
+          ],
+          [
+            604,
+            155
+          ]
+        ],
+        "span": [
+          [
+            109,
+            296
+          ],
+          [
+            622,
+            280
+          ]
+        ],
+        "ahead": 883,
+        "trackError": 56,
+        "error": 1.25
+      },
+      "trailing": {
+        "sha256Prefix": "12ba69e0c4609172",
+        "source": 8,
+        "width": 750,
+        "byTrack": true,
+        "near": [
+          [
+            191,
+            335
+          ],
+          [
+            534,
+            338
+          ]
+        ],
+        "far": [
+          [
+            178,
+            180
+          ],
+          [
+            525,
+            181
+          ]
+        ],
+        "span": [
+          [
+            254,
+            229
+          ],
+          [
+            470,
+            229
+          ]
+        ],
+        "ahead": 478,
+        "trackError": 48,
+        "error": 1.17
+      }
+    },
+    "note": "Blue metallic STR12. Thin white line at the waist of the shark fin and a deep rounded scallop but no extended vertical wall. Photograph shows a waisted front shoe ending well outside the main attack edge. Wheelbase from the 2017 column of the published comparative analysis. Uncertainty is the modeller’s estimate. Check the nose tip against the overhead photograph, whose wing edges are compressed laterally. The 1,550 mm rear track is repeated on several comparison sheets. With even a 455 mm mounted section it would give a width of 2,005 mm. Treat it as a rounded reference and derive the actual setting from the mounted section and overall width. Measure the red lateral tips in the Bahrain test view and the upper blade in the rear Barcelona shot. Allow extra uncertainty on the front where the hidden rear shoulder and steered slick enlarge the optical error.",
+    "nominal": {
+      "trackRear": [
+        1550,
+        3
+      ]
+    },
+    "noseGuide": {
+      "regulation": 9,
+      "article": "15.4.3",
+      "photos": [
+        "4e67e6937d2dfe71",
+        "aed7d533c2f49da4",
+        "9f3cc04a3b9635c1"
+      ],
+      "note": "Long narrow blue taper terminating in a rounded lip. The red middle of the delta remains visible ahead of the small projected nose."
+    },
+    "trackEvidence": {
+      "trackRear": [
+        {
+          "anchor": "trailing",
+          "segments": [
+            [
+              [
+                190.7,
+                261.4
+              ],
+              [
+                190.7,
+                408.2
+              ]
+            ],
+            [
+              [
+                532.5,
+                264.6
+              ],
+              [
+                532.5,
+                411.4
+              ]
+            ]
+          ],
+          "error": 1.17
+        }
+      ]
+    },
+    "loftGuide": {
+      "photos": [
+        "4e67e6937d2dfe71",
+        "9f3cc04a3b9635c1",
+        "aed7d533c2f49da4"
+      ],
+      "comparison": "https://au.motorsport.com/f1/news/tech-gallery-how-the-toro-rosso-str12-evolved-throughout-2017-989619/1383961/",
+      "note": "The overhead shot foreshortens the left side but confirms the narrow blue bridge in front of 55. Retain the soft shoulder around the red band and the long silver bull on a scalloped sail.",
+      "xaAheadMm": 64
+    }
+  },
+  "2017-williams-fw40": {
+    "sources": [
+      "https://press.pirelli.com/pirelli-reveals-2017-tyres-in-monte-carlo/",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf",
+      "https://www.gptoday.net/nl/nieuws/f1/223348/mercedes-w08-auto-met-langste-wielbasis-in-2017",
+      "https://www.f1technical.net/f1db/cars/1046/williams-fw40",
+      "https://www.formulapassion.it/motorsport/formula-1/f1-passo-vetture-confronto-fra-2016-2017",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=8#2017_03_364",
+      "https://www.autoweek.com/racing/formula-1/a1825246/williams-f1-defends-lance-strolls-private-testing-program/",
+      "https://www.cr-images.de/events_gallery.php?event=2017_03&page=8#2017_03_363",
+      "https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf#page=71"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        670,
+        0
+      ],
+      "diamR": [
+        670,
+        0
+      ],
+      "trackFront": [
+        1600,
+        3
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3545,
+        55,
+        4
+      ],
+      "front": [
+        1190,
+        55,
+        5
+      ],
+      "plateAft": [
+        655,
+        80,
+        5
+      ],
+      "height": [
+        1135,
+        75,
+        5
+      ],
+      "topR": [
+        905,
+        75,
+        5
+      ],
+      "wingF": [
+        1735,
+        125,
+        6
+      ],
+      "wingR": [
+        985,
+        80,
+        7
+      ],
+      "trackRear": [
+        1540,
+        80,
+        7
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "8f86d9f135be86d9",
+        "source": 5,
+        "width": 1200,
+        "front": [
+          876.6,
+          329.4,
+          63.3
+        ],
+        "rear": [
+          210.4,
+          329.6,
+          63.3
+        ],
+        "nose": [
+          1100,
+          360
+        ],
+        "tail": [
+          87,
+          226
+        ],
+        "roof": [
+          527,
+          167
+        ],
+        "wingTop": [
+          173,
+          203
+        ],
+        "plate": [
+          [
+            964,
+            370
+          ],
+          [
+            964,
+            339
+          ],
+          [
+            992,
+            337
+          ],
+          [
+            1063,
+            337
+          ],
+          [
+            1080,
+            341
+          ],
+          [
+            1078,
+            371
+          ],
+          [
+            1065,
+            378
+          ],
+          [
+            988,
+            375
+          ]
+        ],
+        "backPlate": [
+          [
+            87,
+            226
+          ],
+          [
+            101,
+            226
+          ],
+          [
+            95,
+            214
+          ],
+          [
+            123,
+            214
+          ],
+          [
+            127,
+            203
+          ],
+          [
+            185,
+            203
+          ],
+          [
+            202,
+            235
+          ],
+          [
+            208,
+            268
+          ],
+          [
+            163,
+            303
+          ],
+          [
+            129,
+            322
+          ],
+          [
+            116,
+            294
+          ]
+        ],
+        "farFront": [
+          876,
+          306
+        ],
+        "wingDepth": 0.793,
+        "upperSkin": [
+          [
+            547,
+            189
+          ],
+          [
+            342,
+            185
+          ],
+          [
+            220,
+            182
+          ],
+          [
+            223,
+            192
+          ],
+          [
+            224,
+            232
+          ],
+          [
+            221,
+            242
+          ],
+          [
+            226,
+            262
+          ]
+        ],
+        "shoulder": [
+          [
+            627,
+            264
+          ],
+          [
+            515,
+            262
+          ],
+          [
+            440,
+            273
+          ],
+          [
+            330,
+            294
+          ],
+          [
+            278,
+            304
+          ]
+        ],
+        "error": 1.26,
+        "skip": [
+          "wheelbase",
+          "rear"
+        ],
+        "plateAft": [
+          87,
+          226
+        ]
+      },
+      "frontal": {
+        "sha256Prefix": "ac42721b99f5ac40",
+        "source": 6,
+        "width": 750,
+        "vertical": [
+          [
+            [
+              160,
+              178
+            ],
+            [
+              155,
+              374
+            ]
+          ],
+          [
+            [
+              594,
+              170
+            ],
+            [
+              599,
+              365
+            ]
+          ]
+        ],
+        "span": [
+          [
+            126,
+            350
+          ],
+          [
+            632,
+            347
+          ]
+        ],
+        "error": 1.37
+      },
+      "trailing": {
+        "sha256Prefix": "78763317b98852de",
+        "source": 7,
+        "width": 750,
+        "byTrack": true,
+        "near": [
+          [
+            194,
+            330
+          ],
+          [
+            519,
+            338
+          ]
+        ],
+        "far": [
+          [
+            177,
+            184
+          ],
+          [
+            507,
+            187
+          ]
+        ],
+        "span": [
+          [
+            254,
+            227
+          ],
+          [
+            461,
+            227
+          ]
+        ],
+        "ahead": 493,
+        "trackError": 51,
+        "error": 1.18
+      }
+    },
+    "note": "Williams launch/test profile. Nearly square leading section to the rear endplate above the tyre, low rear mounting return, and a short vertical cut at the back of the solid white fin. The plane of the nose tip lies behind the centre of the swept wing. Wheelbase from the 2017 column of the published comparative analysis. Uncertainty is the modeller’s estimate. The quoted width is a class limit and is not used as a measurement. The 1,550 mm rear track is repeated on several comparison sheets. With even a 455 mm mounted section it would give a width of 2,005 mm. Treat it as a rounded reference and derive the actual setting from the mounted section and overall width. The Stroll head-on photograph touches the ground margin at left and the starboard outboard fence overlaps the tyre. Use the long-lens tyre height with extra margin for these two details. The rear measurement uses the more complete Barcelona test view.",
+    "nominal": {
+      "trackRear": [
+        1550,
+        3
+      ]
+    },
+    "noseGuide": {
+      "regulation": 8,
+      "article": "15.4.3",
+      "photos": [
+        "8f86d9f135be86d9",
+        "ac42721b99f5ac40"
+      ],
+      "note": "Shoulders with wide openings and a rounded central W tab. Thin white supports return to the inboard mainplane."
+    },
+    "trackEvidence": {
+      "trackRear": [
+        {
+          "anchor": "trailing",
+          "segments": [
+            [
+              [
+                193.9,
+                260.4
+              ],
+              [
+                193.9,
+                401.8
+              ]
+            ],
+            [
+              [
+                518.6,
+                265.7
+              ],
+              [
+                518.6,
+                407.1
+              ]
+            ]
+          ],
+          "error": 1.14
+        }
+      ]
+    },
+    "loftGuide": {
+      "photos": [
+        "8f86d9f135be86d9",
+        "ac42721b99f5ac40",
+        "788e213852ccc89a"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/williams-officially-unveil-the-fw40.2xm0pSnUuwkee0eWKG6qSy",
+      "note": "Keep the wide white nose and the Martini rails above the line of the pylons. The raised upper shoulder breaks near the wheel and flows down to a very short tongue. The fin carries the stripe aft with little rounding of the trailing corner.",
+      "xaAheadMm": 89
+    }
+  }
+}

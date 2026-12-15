@@ -20,7 +20,10 @@
       "rearEnd": "dark",
       "mirror": "dark",
       "halo": "dark",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true,
+      "frontFlap": "dark",
+      "flapRear": "white"
     },
     "labels": {
       "side": "Stake",
@@ -149,8 +152,25 @@
         "url": "https://www.formula1.com/en/latest/article/explainer-whats-the-difference-between-pull-rod-and-push-rod-suspension.1I3wL4LEL0nQZbKZbx1Dhz",
         "views": [],
         "note": "Suspensión de carrera por empujador en ambos ejes, confirmada en Australia."
+      },
+      {
+        "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/where-2023-alfa-romeo-f1-car-has-borrowed-from-rivals-c43-aero-analysis/",
+        "views": []
       }
-    ]
+    ],
+    "profileGuide": {
+      "width": 800,
+      "sha256Prefix": "486e368c883d3323",
+      "front": [
+        621,
+        266
+      ],
+      "rear": [
+        126,
+        267
+      ],
+      "tyreRadiusPx": 48
+    }
   },
   "2023-haas-vf-23": {
     "colors": [
@@ -167,13 +187,16 @@
       "pod": "base",
       "cover": "base",
       "fin": "base",
-      "frontWing": "accent",
+      "frontWing": "dark",
       "rearWing": "accent",
       "frontEnd": "dark",
       "rearEnd": "dark",
       "mirror": "dark",
       "halo": "second",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true,
+      "frontFlap": "accent",
+      "flapRear": "base"
     },
     "labels": {
       "side": "HAAS",
@@ -287,8 +310,25 @@
         "url": "https://www.formula1.com/en/latest/article/tech-tuesday-inside-haass-major-upgrade-and-how-it-will-help-guide-the.7ywcXOKWX0qbqpkuyUnje",
         "views": [],
         "note": "Revisión posterior del concepto en Austin."
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/f1-tech-review-haas-placed-last/10561130/",
+        "views": []
       }
-    ]
+    ],
+    "profileGuide": {
+      "width": 800,
+      "sha256Prefix": "09304649e1162e69",
+      "front": [
+        630,
+        351
+      ],
+      "rear": [
+        102,
+        380
+      ],
+      "tyreRadiusPx": 54
+    }
   },
   "2023-williams-fw45": {
     "colors": [
@@ -311,7 +351,10 @@
       "rearEnd": "dark",
       "mirror": "dark",
       "halo": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true,
+      "frontFlap": "dark",
+      "flapRear": "#372369"
     },
     "labels": {
       "side": "Dorilton.",
@@ -443,6 +486,19 @@
         "views": [],
         "note": "Configuración de suspensión en Australia."
       }
-    ]
+    ],
+    "profileGuide": {
+      "width": 800,
+      "sha256Prefix": "0f65281fc05d078e",
+      "front": [
+        638,
+        285
+      ],
+      "rear": [
+        107,
+        288
+      ],
+      "tyreRadiusPx": 54
+    }
   }
 }

@@ -15,12 +15,13 @@
       "cover": "base",
       "fin": "dark",
       "frontWing": "second",
-      "rearWing": "second",
+      "rearWing": "carbon",
       "frontEnd": "second",
       "rearEnd": "second",
       "mirror": "dark",
       "halo": "second",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "BWT",
@@ -137,12 +138,13 @@
       "cover": "base",
       "fin": "dark",
       "frontWing": "carbon",
-      "rearWing": "#09A5D1",
+      "rearWing": "carbon",
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "base",
       "halo": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "aramco",
@@ -255,12 +257,13 @@
       "cover": "base",
       "fin": "base",
       "frontWing": "base",
-      "rearWing": "second",
+      "rearWing": "base",
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "dark",
       "halo": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "HAAS",
@@ -382,12 +385,13 @@
       "cover": "second",
       "fin": "base",
       "frontWing": "second",
-      "rearWing": "base",
+      "rearWing": "dark",
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "dark",
       "halo": "dark",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "OKX",
@@ -507,12 +511,13 @@
       "cover": "base",
       "fin": "#173789",
       "frontWing": "base",
-      "rearWing": "base",
+      "rearWing": "dark",
       "frontEnd": "base",
       "rearEnd": "second",
       "mirror": "dark",
       "halo": "dark",
-      "rim": "base"
+      "rim": "base",
+      "spanFlaps": true
     },
     "labels": {
       "side": "VISA",
@@ -607,23 +612,24 @@
       "nose": "base",
       "top": "base",
       "tub": "dark",
-      "pod": "second",
+      "pod": "#718099",
       "cover": "base",
       "fin": "base",
       "frontWing": "dark",
-      "rearWing": "dark",
+      "rearWing": "base",
       "frontEnd": "dark",
       "rearEnd": "base",
       "mirror": "accent",
       "halo": "dark",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "KOMATSU",
       "cover": "ATLASSIAN",
       "nose": "Gulf",
-      "rear": "ATLASSIAN",
-      "front": "Barclays",
+      "rear": "BARCLAYS",
+      "front": "ATLASSIAN",
       "endplate": "KOMATSU",
       "cockpit": "Stephens"
     },

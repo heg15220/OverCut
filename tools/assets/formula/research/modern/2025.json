@@ -14,13 +14,16 @@
       "pod": "base",
       "cover": "second",
       "fin": "second",
-      "frontWing": "accent",
+      "frontWing": "dark",
       "rearWing": "accent",
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "dark",
       "halo": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true,
+      "frontFlap": "accent",
+      "flapRear": "base"
     },
     "labels": {
       "side": "HAAS",
@@ -115,7 +118,20 @@
         "views": [],
         "note": "Formula 1 examina el socavado más profundo y confirma la suspensión delantera de empujadores."
       }
-    ]
+    ],
+    "profileGuide": {
+      "width": 800,
+      "sha256Prefix": "3f2ac89525e6f8e4",
+      "front": [
+        601,
+        123
+      ],
+      "rear": [
+        83,
+        124
+      ],
+      "tyreRadiusPx": 52
+    }
   },
   "2025-kick-sauber-c45": {
     "colors": [
@@ -128,7 +144,7 @@
     "paint": {
       "nose": "second",
       "top": "second",
-      "tub": "second",
+      "tub": "base",
       "pod": "base",
       "cover": "base",
       "fin": "base",
@@ -138,7 +154,10 @@
       "rearEnd": "dark",
       "mirror": "dark",
       "halo": "second",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true,
+      "frontFlap": "second",
+      "flapRear": "base"
     },
     "labels": {
       "side": "Stake",
@@ -234,8 +253,25 @@
         "url": "https://www.formula1.com/en/latest/article/tech-analysis-how-sauber-combined-evolution-and-revolution-with-their-c45.1AcdOqm1pIy0xA6Bvb2RmO",
         "views": [],
         "note": "Comparación C44 y C45. Tirantes delanteros y traseros y mayor cota del hombro del pontón."
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/analysis-modest-developments-on-saubers-c45-hint-at-heavy-audi-2026-focus/10698574/",
+        "views": []
       }
-    ]
+    ],
+    "profileGuide": {
+      "width": 800,
+      "sha256Prefix": "feb579eaa19c4d32",
+      "front": [
+        185,
+        287
+      ],
+      "rear": [
+        672,
+        287
+      ],
+      "tyreRadiusPx": 49
+    }
   },
   "2025-mercedes-f1-w16": {
     "colors": [
@@ -256,9 +292,12 @@
       "rearWing": "dark",
       "frontEnd": "dark",
       "rearEnd": "dark",
-      "mirror": "accent",
+      "mirror": "dark",
       "halo": "dark",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true,
+      "frontFlap": "dark",
+      "flapRear": "dark"
     },
     "labels": {
       "side": "PETRONAS",
@@ -279,7 +318,8 @@
     "special": [
       "pushrod-front",
       "pushrod-rear",
-      "star-field"
+      "star-field",
+      "overbite-inlet"
     ],
     "notes": "W16 de presentación. La superficie superior plateada del morro estrecho se funde con el monocasco. La punta negra baja al plano principal del alerón y las franjas turquesa cierran los flaps a ambos lados. Sobre las bocas se alza un labio plateado con dos acentos turquesa en los extremos. Socavado continuo bajo el pontón, silueta de ola negra y franja verde agua descendente. El capó se oscurece hacia una constelación plateada. Dorsal 12 en contorno fino. La toma alta tiene dos tabiques interiores y la cara posterior del alerón dice CROWDSTRIKE. Vista superior de pista ligeramente oblicua.",
     "number": "12",
@@ -350,8 +390,29 @@
         "url": "https://www.formula1.com/en/latest/article/tech-analysis-how-mercedes-have-targeted-their-key-weaknesses-through-the.01qX10KtcigWQeyCCLAYvm",
         "views": [],
         "note": "Comparación del ala frontal, morro y bajos del pontón de lanzamiento con el W15."
+      },
+      {
+        "url": "https://racingnews365.com/the-striking-secrets-of-the-mercedes-w16-revealed",
+        "views": []
+      },
+      {
+        "url": "https://www.planetf1.com/features/mercedes-w16-technical-analysis-f1-2025",
+        "views": []
       }
-    ]
+    ],
+    "profileGuide": {
+      "width": 800,
+      "sha256Prefix": "14a8576a2f47eac7",
+      "front": [
+        207,
+        312
+      ],
+      "rear": [
+        657,
+        312
+      ],
+      "tyreRadiusPx": 46
+    }
   },
   "2025-racing-bulls-vcarb-02": {
     "colors": [
@@ -367,14 +428,17 @@
       "tub": "base",
       "pod": "base",
       "cover": "base",
-      "fin": "second",
-      "frontWing": "base",
+      "fin": "base",
+      "frontWing": "dark",
       "rearWing": "base",
       "frontEnd": "base",
       "rearEnd": "dark",
-      "mirror": "dark",
+      "mirror": "second",
       "halo": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true,
+      "frontFlap": "base",
+      "flapRear": "dark"
     },
     "labels": {
       "side": "VISA",
@@ -441,9 +505,9 @@
         ]
       },
       {
-        "url": "https://www.autosport.com/f1/galleries/bahrain-pre-season-testing-day-3-in-photos/11805/",
-        "image": "https://cdn-2.motorsport.com/images/mgl/0rVxwBq0/s1100/liam-lawson-racing-bulls.jpg",
-        "sha256": "43d87bc0d9b120ec3a8d6a21a5f5e13ea739e82959e5d19b6cfc76e45a88e4de",
+        "url": "https://www.autosport.com/f1/news/drs-ineffective-at-monza-and-baku-in-f1-2025/10762047/",
+        "image": "https://cdn-1.motorsport.com/images/amp/0mbBnpq2/s1000/liam-lawson-racing-bulls-team.jpg",
+        "sha256": "195941d1d95525e97b80bf9942b70dab045360424ea9650f70d1cbc6b9154b81",
         "views": [
           "rear"
         ]
@@ -467,6 +531,19 @@
         "views": [],
         "note": "Especificaciones del VCARB 02 publicadas por Honda."
       }
-    ]
+    ],
+    "profileGuide": {
+      "width": 800,
+      "sha256Prefix": "5849abb6a9beb43e",
+      "front": [
+        617,
+        299
+      ],
+      "rear": [
+        121,
+        299
+      ],
+      "tyreRadiusPx": 50
+    }
   }
 }

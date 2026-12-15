@@ -1,0 +1,358 @@
+{
+  "1990-ags-jh24": {
+    "sources": ["https://en.wikipedia.org/wiki/AGS_JH24",
+                "https://auto.vercity.ru/gallery/automobiles/ags/1989/ags_jh24/",
+                "https://www.flickr.com/photos/dprezat/6302653685/"],
+    "spec": {"wheelbase":[2794,0],"trackFront":[1803,0],"trackRear":[1695,0],"length":[4350,0],"width":[2098,0],"height":[1080,0]},
+    "photo": {"front":[930,90,1],"rear":[510,90,1],"topR":[980,80,1],"roof":[1000,95,1],"wingF":[1490,165,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://auto.vercity.ru/gallery/img/automobiles/AGS/1989%20AGS%20JH24/900x/1593537765.jpg","frame":[900,589],"grid":[800,175],"hubs":[290,225,725,199],"nearMinusFar":[92,37],"frontPlate":[150,248,205],"rearPlate":[733,778,79],"tip":[96,253],"rollY":85,"tracks":[1803,1695],"spans":[1480,1000],"sections":[295,410],"diameters":[637,657],"retain":{"front":90,"rear":90,"topR":80,"roof":95},"roll":[449,85]},
+      "transverse": {"source":2,"src":"https://live.staticflickr.com/65535/6302653685_1976d842ec_n.jpg","frame":[320,214],"grid":[800,44],"axle":[[187,169],[221,315]],"track":1803,"frontPlate":[[56,215],[79,337]],"retain":{"wingF":165}}
+    },
+    "note": "Perfil de Brasil. Se excluye la imagen atribuida a Phoenix que muestra el JH25B blanco de 1991. La proyección de la pieza delantera usa ambos bujes y las placas del coche negro de exhibición, dorsal 17. El reglaje y la perspectiva son inciertos."
+  },
+  "1990-ags-jh25": {
+    "sources": ["https://lapledger.org/cars/ags-jh25",
+                "https://www.flyinglap.com.br/ags-jh25/",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=1",
+                "https://www.f1technical.net/f1db/cars/655/ags-jh25"],
+    "spec": {"wheelbase":[2881,0],"trackFront":[1780,1],"trackRear":[1650,1],"rimF":[304.8,1],"rimR":[406.4,1]},
+    "photo": {"front":[950,70,2],"rear":[580,70,2],"topR":[985,75,2],"roof":[980,80,2],"wingF":[1455,80,3],"wingR":[1055,90,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_016_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1990_01_016","hubs":[218,166,660,180],"nearMinusFar":[22,47],"frontPlate":[76,174,145],"rearPlate":[691,743,69],"tip":[60,163],"rollY":46,"tracks":[1780,1650],"spans":[1480,1000],"sections":[321,428],"diameters":[637,657],"retain":{"front":70,"rear":70,"topR":75,"roof":80},"roll":[419,46]},
+      "front": {"source":3,"src":"https://f1tcdn.net/f1db/cars/images/1990/agsjh25.jpg","frame":[283,128],"grid":[500,12],"hubs":[46,377,138,426],"frontPlate":[61,337],"rearPlate":[191,374],"tracks":[1780,1650],"scaleBase":2881,"retain":{"wingF":80,"wingR":90}}
+    },
+    "note": "Batalla de Lap Ledger. Se conserva separado del JH25B. FlyingLap propone una batalla de 2870 mm. Se conserva la de 2881 mm de la fuente de chasis elegida. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1990-arrows-a11": {
+    "sources": ["https://www.flyinglap.com.br/arrows-a11/",
+                "https://www.officinacaira.com/inventory/arrows-a11-01",
+                "https://www.photo-finish.co.uk/product-page/phoenix-gp-downtown-street-circuit-phoenix-arizona-usa-1990-arrows-01"],
+    "spec": {"wheelbase":[2844.8,0],"trackFront":[1803,0],"trackRear":[1676,0],"rimF":[279.4,0],"rimR":[414.02,0]},
+    "photo": {"front":[885,70,1],"rear":[505,70,1],"topR":[900,70,1],"roof":[960,75,1],"wingF":[1495,65,2],"wingR":[1000,70,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.officinacaira.com/content/2-inventory/17-arrows-a11-01/01704e09i10_s1_r9.jpg","frame":[1280,853],"grid":[800,186],"hubs":[181,195,660,187],"nearMinusFar":[-42,29],"frontPlate":[39,134,202],"rearPlate":[688,757,80],"tip":[66,204],"rollY":67,"tracks":[1803,1676],"spans":[1480,1000],"sections":[302,430],"diameters":[637,657],"retain":{"front":70,"rear":70,"topR":70,"roof":75},"roll":[405,67]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_3e6e465c29114a9d8bbc08ab8eaae632~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,68],"hubs":[115,399,106,354],"frontPlate":[145,385],"rearPlate":[153,300],"tracks":[1803,1676],"scaleBase":2844.8,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "Perfil del chasis conservado A11-01 con publicidad Footwork. La vista de pista en Phoenix contrasta la envergadura frontal. La restauración podría diferir en apéndices. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1990-arrows-a11b": {
+    "sources": ["https://www.flyinglap.com.br/arrows-a11b/",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=1",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/arrows/1132"],
+    "spec": {"wheelbase":[2921,0],"trackFront":[1803,0],"trackRear":[1651,0],"rimF":[279.4,0],"rimR":[406.4,0]},
+    "photo": {"front":[790,80,1],"rear":[605,80,1],"topR":[975,75,1],"roof":[990,80,1],"wingF":[1550,70,2],"wingR":[1035,75,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_019_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,170],"sample":"1990_01_019","hubs":[227,125,592,132],"nearMinusFar":[32,19],"frontPlate":[123,186,121],"rearPlate":[595,659,46],"tip":[114,136],"rollY":33,"tracks":[1803,1651],"spans":[1480,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":80,"rear":80,"topR":75,"roof":80},"roll":[385,33]},
+      "front": {"source":2,"src":"https://cdn-01.schlegelmilch.ch/full/e/3/a/1/e3a10b69ec98497085a6796694a7c882.jpg","frame":[908,601],"grid":[500,99],"sample":"90FR-B183","hubs":[61,305,30,242],"frontPlate":[87,300],"rearPlate":[66,198],"tracks":[1803,1651],"scaleBase":2921,"retain":{"wingF":70,"wingR":75}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1990-benetton-b189b": {
+    "sources": ["https://www.photo-finish.co.uk/product-page/phoenix-gp-downtown-street-circuit-phoenix-arizona-usa-1990-benetton",
+                "https://www.gettyimages.com.au/detail/news-photo/nelson-piquet-benetton-b189b-ford-drives-along-the-pitlane-news-photo/2159439100",
+                "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/alessandro-nannini-benetton-ford-b189b-grand-prix-of-foto-jornal%C3%ADstica/886706732",
+                "https://www.flyinglap.com.br/benetton-b189b/",
+                "https://cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf#page=2",
+                "https://www.flyinglap.com.br/benetton-b189/",
+                "https://www.p300.it/f1-benetton-il-telaio-08-della-b189-esposta-allarchivio-storico/",
+                "https://it.wikipedia.org/wiki/Benetton_B189"],
+    "spec": {"rimF":[304.8,3],"rimR":[406.4,3]},
+    "derived": {"wheelbase":[2690,180,4]},
+    "derivation": {"wheelbase":[[2690,4]]},
+    "nominal": {"wheelbase":[2851,3],"trackFront":[1818,3],"trackRear":[1683,3]},
+    "photo": {"wingF":[1465,110,0],"topR":[965,115,2],"trackFront":[1750,95,0],"wingR":[1010,110,2],"trackRear":[1610,120,2]},
+    "traces": {
+      "front": {"source":0,"src":"https://static.wixstatic.com/media/ded830_4eea7ff027e949a9ba7b9134ba85c56a~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,74],"hubs":[149,427,174,423],"frontPlate":[169,404],"rearPlate":[226,373],"tracks":[1750,1610],"scaleBase":2690,"retain":{"wingF":110}},
+      "axial": {"source":2,"src":"https://media.gettyimages.com/id/886706732/pt/foto/alessandro-nannini-benetton-ford-b189b-grand-prix-of-the-united-states-phoenix-street-circuit.jpg?s=594x594&w=0&k=20&c=JRLSLPHhN4TEAAwuXomYh0PxndeqUN6tsM2KrlYjNmc=","frame":[594,397],"grid":[770,118],"tracks":[1750,1610],"groundRear":[[139,364],[656,341]],"peak":[411,41],"retain":{"topR":115}},
+      "trackFront": {"source":0,"src":"https://static.wixstatic.com/media/ded830_4eea7ff027e949a9ba7b9134ba85c56a~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[770,82],"tyres":[[229,162,316],[658,170,325]],"diameter":637,"deflection":7,"retain":{"trackFront":95}},
+      "tail": {"source":2,"src":"https://media.gettyimages.com/id/886706732/pt/foto/alessandro-nannini-benetton-ford-b189b-grand-prix-of-the-united-states-phoenix-street-circuit.jpg?s=594x594&w=0&k=20&c=JRLSLPHhN4TEAAwuXomYh0PxndeqUN6tsM2KrlYjNmc=","frame":[594,397],"grid":[770,118],"hubs":[0,0,139,656],"frontPlate":[0,0],"rearPlate":[249,571],"tracks":[1750,1610],"scaleBase":2690,"retain":{"wingR":110}},
+      "trackRear": {"source":2,"src":"https://media.gettyimages.com/id/886706732/pt/foto/alessandro-nannini-benetton-ford-b189b-grand-prix-of-the-united-states-phoenix-street-circuit.jpg?s=594x594&w=0&k=20&c=JRLSLPHhN4TEAAwuXomYh0PxndeqUN6tsM2KrlYjNmc=","frame":[594,397],"grid":[770,118],"tyres":[[139,155,364],[656,132,341]],"diameter":657,"deflection":7,"retain":{"trackRear":120}}
+    },
+    "note": "La relación de chasis de FlyingLap sitúa el n.º 5 de Pirro de 1989 en las dos primeras carreras de Piquet de 1990. P300 identifica el n.º 8 de Nannini como B189 de 1990. Se estima la batalla por continuidad del n.º 5. CSCRA registra 84,06 mm a 1:32 para el B189 y el redondeo de 2689,92 mm coincide con la ficha conjunta italiana. FlyingLap repite 2851 mm y ambas vías en las fichas del B189 y del B189B. El margen de 180 mm engloba esa diferencia de 161 mm y la posibilidad de cambios de suspensión. Las vías medidas en Phoenix concuerdan con las alternativas dentro del margen, con incertidumbre por la lluvia en la vista trasera. Se registran las llantas de 12 y 16 pulgadas del B189B y se estima la sección delantera con espacio para la pestaña."
+  },
+  "1990-brabham-bt58": {
+    "sources": ["https://en.wikipedia.org/wiki/Brabham_BT58",
+                "https://www.flyinglap.com.br/brabham-bt58/",
+                "https://www.photo-finish.co.uk/product-page/phoenix-gp-downtown-street-circuit-phoenix-arizona-usa-1990-brabham-03",
+                "https://www.photo-finish.co.uk/product-page/phoenix-gp-downtown-street-circuit-phoenix-arizona-usa-1990-brabham-02"],
+    "spec": {"wheelbase":[2794,0],"trackFront":[1803,0],"trackRear":[1676,0],"rimF":[304.8,1],"rimR":[414.02,1]},
+    "photo": {"front":[925,110,2],"rear":[475,110,2],"topR":[950,105,2],"roof":[940,120,2],"wingF":[1490,65,3],"wingR":[960,70,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://static.wixstatic.com/media/ded830_946b8994521549c6b9970ac4ae642b7b~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[800,160],"hubs":[252,234,701,205],"nearMinusFar":[98,68],"frontPlate":[90,186,218],"rearPlate":[700,750,79],"tip":[50,229],"rollY":84,"tracks":[1803,1676],"spans":[1480,1000],"sections":[321,430],"diameters":[637,657],"retain":{"front":110,"rear":110,"topR":105,"roof":120},"roll":[419,84]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_1dd641ef0d8b4f6fafed326f8e273946~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,74],"hubs":[125,407,134,382],"frontPlate":[150,387],"rearPlate":[185,326],"tracks":[1803,1676],"scaleBase":2794,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "FlyingLap propone una batalla de 2806 mm. Se conserva la de 2794 mm de la fuente de chasis elegida. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1990-brabham-bt59": {
+    "sources": ["https://fr.wikipedia.org/wiki/Brabham_BT59",
+                "https://www.flyinglap.com.br/brabham-bt59/",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=1",
+                "https://www.motorsportmagazine.com/articles/single-seaters/f1/david-brabhams-eponymous-bt52-f1-car-goes-up-for-sale/"],
+    "spec": {"wheelbase":[2921,0],"trackFront":[1803,0],"trackRear":[1701,0],"rimF":[304.8,1],"rimR":[406.4,1]},
+    "photo": {"front":[840,90,2],"rear":[585,70,2],"topR":[990,65,2],"roof":[975,70,2],"wingF":[1520,55,3],"wingR":[975,60,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_031_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,132],"sample":"1990_01_031","hubs":[221,189,597,190],"nearMinusFar":[-5,16],"frontPlate":[114,183,170],"rearPlate":[626,674,100],"tip":[0,0],"rollY":96,"tracks":[1803,1701],"spans":[1480,1000],"sections":[321,428],"diameters":[637,657],"retain":{"front":90,"rear":70,"topR":65,"roof":70},"roll":[391,96]},
+      "front": {"source":3,"src":"https://motorsportmagazine.b-cdn.net/wp-content/uploads/2022/08/1990-Brabham-BT59-B-800x450.jpg","frame":[800,450],"grid":[500,64],"hubs":[64,419,115,436],"frontPlate":[82,385],"rearPlate":[190,373],"tracks":[1803,1701],"scaleBase":2921,"retain":{"wingF":55,"wingR":60}}
+    },
+    "note": "La ficha inglesa expresa medidas métricas como si fuesen pulgadas. Se usa la francesa. FlyingLap propone una batalla de 2895 mm. Se conserva la de 2921 mm de la fuente de chasis elegida. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1990-coloni-c3b": {
+    "sources": ["https://www.docdroid.net/file/download/pWhmJAy/autosprint-1990-2-pdf.pdf#page=13",
+                "https://www.flyinglap.com.br/coloni-c3b/",
+                "https://espirituracer.com/reportajes/cuando-koenigsegg-quiso-instalar-un-motor-de-formula-1-en-su-primer-modelo/",
+                "https://www.as-web.jp/past/%E5%B9%BB%E3%81%AEf1%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%B3%E3%80%81%E3%81%84%E3%81%99%E3%82%9E%E8%A3%BDp799we%E3%81%AE%E8%83%8C%E6%99%AF/attachment/_asimg_archive_68873_01_5a77bf7cb9f71"],
+    "spec": {"wheelbase":[2890,0],"trackFront":[1810,0],"trackRear":[1660,0],"rimF":[292.1,1],"rimR":[412.75,1]},
+    "photo": {"front":[925,60,2],"rear":[550,60,2],"topR":[945,65,2],"roof":[945,70,2],"wingF":[1475,65,3],"wingR":[1010,70,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://espirituracer.com/archivos/2017/11/Coloni-C3B-1990-01.webp","frame":[1920,934],"grid":[800,72],"hubs":[170,174,685,165],"nearMinusFar":[-1,46],"frontPlate":[20,125,159],"rearPlate":[711,783,41],"tip":[6,182],"rollY":34,"tracks":[1810,1660],"spans":[1480,1000],"sections":[308,429],"diameters":[637,657],"retain":{"front":60,"rear":60,"topR":65,"roof":70},"roll":[404,34]},
+      "front": {"source":3,"src":"https://cdn-image.as-web.jp/2018/02/05112044/archive_68873_01.jpg","frame":[640,427],"grid":[500,67],"hubs":[106,384,127,366],"frontPlate":[129,360],"rearPlate":[174,318],"tracks":[1810,1660],"scaleBase":2890,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "Autosprint 2/1990, ficha y dibujos de presentación del C3 B Subaru. Prima sobre las fichas que agrupan las tres motorizaciones. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1990-coloni-c3c": {
+    "sources": ["https://www.flyinglap.com.br/coloni-c3c/",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=1",
+                "https://www.photo-finish.co.uk/product-page/portuguese-gp-estoril-portugal-1990-bertrand-gachot-coloni-coloni-02"],
+    "spec": {"wheelbase":[2850,0],"trackFront":[1810,0],"trackRear":[1670,0]},
+    "photo": {"front":[945,75,1],"rear":[575,75,1],"topR":[1015,75,1],"roof":[990,80,1],"wingF":[1500,65,2],"wingR":[1055,70,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_034_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1990_01_034","hubs":[250,188,649,186],"nearMinusFar":[20,38],"frontPlate":[128,209,180],"rearPlate":[664,724,79],"tip":[107,198],"rollY":73,"tracks":[1810,1670],"spans":[1480,1000],"sections":[295,410],"diameters":[637,657],"retain":{"front":75,"rear":75,"topR":75,"roof":80},"roll":[438,73]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_d96f1ee98e0b4acf9380b85257d34969~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,74],"hubs":[106,417,195,461],"frontPlate":[114,378],"rearPlate":[248,414],"tracks":[1810,1670],"scaleBase":2850,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1990-dallara-f190": {
+    "sources": ["https://en.wikipedia.org/wiki/Dallara_F190",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=1",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1990-andrea-de-cesari-dallara-02",
+                "https://porschecarshistory.com/wp-content/old/lib/magazines/formula/2003/2003_02.pdf#page=36"],
+    "spec": {"wheelbase":[2898,0],"trackFront":[1816,0],"trackRear":[1686,0]},
+    "photo": {"front":[855,70,1],"rear":[580,70,1],"topR":[965,65,1],"roof":[970,70,1],"wingF":[1365,65,2],"wingR":[1020,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_027_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,143],"sample":"1990_01_027","hubs":[222,165,599,169],"nearMinusFar":[-6,15],"frontPlate":[112,186,173],"rearPlate":[614,676,82],"tip":[114,171],"rollY":74,"tracks":[1816,1686],"spans":[1480,1000],"sections":[295,410],"diameters":[637,657],"retain":{"front":70,"rear":70,"topR":65,"roof":70},"roll":[408,74]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_5db98cc4a2fc42539dbb50e72eb7a928~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,71],"hubs":[90,459,100,407],"frontPlate":[137,424],"rearPlate":[160,343],"tracks":[1816,1686],"scaleBase":2898,"retain":{"wingF":65,"wingR":65}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje. La tabla retrospectiva de Scuderia Italia coincide en batalla y vías."
+  },
+  "1990-eurobrun-er189b": {
+    "sources": ["https://fr.wikipedia.org/wiki/Eurobrun_ER189B",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=1",
+                "https://www.photo-finish.co.uk/product-page/phoenix-gp-downtown-street-circuit-phoenix-arizona-usa-1990-brun-05"],
+    "spec": {"wheelbase":[2905,0],"trackFront":[1810,0],"trackRear":[1688,0]},
+    "photo": {"front":[1025,85,1],"rear":[570,85,1],"topR":[990,80,1],"roof":[975,90,1],"wingF":[1455,80,2],"wingR":[1005,85,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_036_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,138],"sample":"1990_01_036","hubs":[257,169,654,160],"nearMinusFar":[54,34],"frontPlate":[130,208,151],"rearPlate":[674,717,57],"tip":[88,182],"rollY":56,"tracks":[1810,1688],"spans":[1480,1000],"sections":[295,410],"diameters":[637,657],"retain":{"front":85,"rear":85,"topR":80,"roof":90},"roll":[426,56]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_32da7603225c489e9bbceff60bc60abd~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,51],"hubs":[173,448,201,419],"frontPlate":[194,427],"rearPlate":[248,375],"tracks":[1810,1688],"scaleBase":2905,"retain":{"wingF":80,"wingR":85}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1990-ferrari-641": {
+    "sources": ["https://mitorosso.com/641-and-6412/",
+                "https://www.flyinglap.com.br/ferrari-641/",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=1",
+                "https://www.topgear.com/car-news/classic/top-gears-coolest-racing-cars-ferrari-641"],
+    "spec": {"wheelbase":[2830,0],"trackFront":[1800,0],"trackRear":[1675,0],"length":[4400,0],"width":[2130,0],"height":[1004,0],"rimF":[298.45,1],"rimR":[414.02,1]},
+    "photo": {"front":[935,75,2],"rear":[590,75,2],"topR":[985,75,2],"roof":[995,80,2],"wingF":[1490,65,3],"wingR":[1010,70,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_038_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,154],"sample":"1990_01_038","hubs":[230,146,638,141],"nearMinusFar":[35,33],"frontPlate":[102,177,149],"rearPlate":[651,713,35],"tip":[76,157],"rollY":28,"tracks":[1800,1675],"spans":[1480,1000],"sections":[314,428],"diameters":[637,657],"retain":{"front":75,"rear":75,"topR":75,"roof":80},"roll":[415,28]},
+      "front": {"source":3,"src":"https://www.topgear.com/sites/default/files/images/news-article/carousel/2016/02/e3d54cb2bdec82bc7f231402def80d55/95909.jpg","frame":[3877,2181],"grid":[500,39],"hubs":[72,384,153,420],"frontPlate":[85,350],"rearPlate":[210,369],"tracks":[1800,1675],"scaleBase":2830,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "Mitorosso da 2830 mm para la familia de 1990. Otras fichas publican valores distintos en función de versión y fecha. FlyingLap propone una batalla de 2880 mm. Se conserva la de 2830 mm de la fuente de chasis elegida. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1990-leyton-house-cg901": {
+    "sources": ["https://www.flyinglap.com.br/leyton-house-cg901/",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=1"],
+    "spec": {"wheelbase":[2889,0],"trackFront":[1810,0],"trackRear":[1727,0],"rimF":[298.45,0],"rimR":[414.02,0]},
+    "photo": {"front":[720,80,1],"rear":[550,80,1],"topR":[950,70,1],"roof":[960,80,1],"wingF":[1400,110,1]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_043_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,127],"sample":"1990_01_043","hubs":[224,181,598,186],"nearMinusFar":[37,17],"frontPlate":[125,184,187],"rearPlate":[607,658,100],"tip":[124,194],"rollY":90,"tracks":[1810,1727],"spans":[1480,1000],"sections":[314,428],"diameters":[637,657],"retain":{"front":80,"rear":80,"topR":70,"roof":80},"roll":[394,90]},
+      "front": {"source":1,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_041_1990-08-12_w0900.webp","frame":[900,600],"grid":[500,73],"sample":"1990_01_041","hubs":[184,299,200,302],"frontPlate":[199,290],"rearPlate":[223,288],"tracks":[1810,1727],"scaleBase":2889,"retain":{"wingF":110}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1990-life-l190": {
+    "sources": ["https://www.ultimatecarpage.com/spec/6027/Life-L190.html",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=1",
+                "https://commons.wikimedia.org/wiki/File:1990_Life_190.jpg",
+                "https://www.photo-finish.co.uk/product-page/brazilian-gp-1990-gary-brabham-life-l189-190-%C2%A9-formula-one-p-life"],
+    "spec": {"wheelbase":[2750,0],"trackFront":[1806,0],"trackRear":[1676,0]},
+    "nominal": {"length":[4040,0]},
+    "photo": {"front":[930,90,1],"rear":[570,75,1],"topR":[1010,75,1],"roof":[990,80,1],"wingF":[1480,90,2],"wingR":[1050,100,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_045_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,159],"sample":"1990_01_045","hubs":[259,147,647,152],"nearMinusFar":[33,32],"frontPlate":[128,209,148],"rearPlate":[661,718,47],"tip":[110,154],"rollY":37,"tracks":[1806,1676],"spans":[1480,1000],"sections":[295,410],"diameters":[637,657],"retain":{"front":90,"rear":75,"topR":75,"roof":80},"roll":[433,37]},
+      "front": {"source":2,"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/1990_Life_190.jpg/250px-1990_Life_190.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail","frame":[250,167],"grid":[500,67],"hubs":[100,430,86,363],"frontPlate":[137,416],"rearPlate":[134,305],"tracks":[1806,1676],"scaleBase":2750,"retain":{"wingF":90,"wingR":100}}
+    },
+    "note": "Las medidas de Life L190 no se atribuyen al FIRST. La longitud publicada de 4040 mm deja 720 mm delante al fijar el voladizo trasero observado. Las fotos de Brasil y Hungría muestran una punta bastante más adelantada. En la de Brasil, con 500 px de ancho, centros próximos a x 142 y 426, desfase de ruedas delanteras de 58 px y punta en x 14, la proyección da unos 940 mm. Se conservan la batalla y ambas vías publicadas y se estiman los dos voladizos en Hungría."
+  },
+  "1990-ligier-js33b": {
+    "sources": ["https://www.flyinglap.com.br/ligier-js33b/",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=1",
+                "https://fr.motorsport.com/f1/news/pilotes-plus-gp-sans-podium/10795507/"],
+    "spec": {"wheelbase":[2850,0],"trackFront":[1800,0],"trackRear":[1600,0],"rimF":[292.1,0],"rimR":[412.75,0]},
+    "photo": {"front":[950,75,1],"rear":[590,75,1],"topR":[1000,75,1],"roof":[1000,85,1],"wingF":[1535,55,2],"wingR":[960,55,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_048_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1990_01_048","hubs":[249,158,641,151],"nearMinusFar":[27,38],"frontPlate":[114,199,161],"rearPlate":[655,715,47],"tip":[108,163],"rollY":41,"tracks":[1800,1600],"spans":[1480,1000],"sections":[308,429],"diameters":[637,657],"retain":{"front":75,"rear":75,"topR":75,"roof":85},"roll":[436,41]},
+      "front": {"source":2,"src":"https://cdn.motorsport.com/images/mgl/0ZRnZx80/s1000/philippe-alliot-ligier-js33c-f-1.jpg","frame":[1000,674],"grid":[500,72],"hubs":[60,414,61,369],"frontPlate":[88,392],"rearPlate":[122,306],"tracks":[1800,1600],"scaleBase":2850,"retain":{"wingF":55,"wingR":55}}
+    },
+    "note": "La ficha de FlyingLap identifica el sufijo B. La ficha inglesa hereda las vías invertidas del JS33. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1990-lola-lc89b": {
+    "sources": ["https://www.photo-finish.co.uk/product-page/phoenix-gp-downtown-street-circuit-phoenix-arizona-usa-1990-lola-04",
+                "https://www.photo-finish.co.uk/product-page/phoenix-gp-downtown-street-circuit-phoenix-arizona-usa-1990-lola-02",
+                "https://www.photo-finish.co.uk/product-page/phoenix-gp-downtown-street-circuit-phoenix-arizona-usa-1990-lola-01"],
+    "spec": {},
+    "photo": {"wheelbase":[2710,240,0],"front":[785,160,0],"rear":[535,160,0],"topR":[935,150,0],"roof":[920,165,0],"wingF":[1360,110,1],"wingR":[975,110,1],"trackFront":[1720,95,2],"trackRear":[1620,115,2]},
+    "traces": {
+      "side": {"source":0,"src":"https://static.wixstatic.com/media/ded830_9aab400048f645cb976ee09d4484299f~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[800,218],"hubs":[264,201,729,164],"nearMinusFar":[93,71],"frontPlate":[116,214,198],"rearPlate":[727,795,32],"tip":[83,206],"rollY":41,"tracks":[1720,1620],"spans":[1480,1000],"sections":[295,410],"diameters":[637,657],"diametersPx":[109,117],"retain":{"wheelbase":240,"front":160,"rear":160,"topR":150,"roof":165},"roll":[461,41]},
+      "front": {"source":1,"src":"https://static.wixstatic.com/media/ded830_73b0eeb607c54618a1949bff82e00ac2~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,84],"hubs":[104,425,140,404],"frontPlate":[130,396],"rearPlate":[198,354],"tracks":[1720,1620],"scaleBase":2710,"retain":{"wingF":110,"wingR":110}},
+      "trackFront": {"source":2,"src":"https://static.wixstatic.com/media/ded830_0fbefa8a1a404e52a9e144530e5253b0~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[770,77],"tyres":[[209,131,292],[648,139,300]],"diameter":637,"deflection":7,"retain":{"trackFront":95}},
+      "trackRear": {"source":2,"src":"https://static.wixstatic.com/media/ded830_0fbefa8a1a404e52a9e144530e5253b0~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[770,77],"tyres":[[271,51,206],[657,59,214]],"diameter":657,"deflection":7,"retain":{"trackRear":115}}
+    },
+    "note": "La imagen de Phoenix presenta escorzo y una elevación acusada. Se estima la batalla con los diámetros y la separación de las ruedas. El LC89B se mantiene separado del LC90. Las vías se estiman con las alturas aparentes de las ruedas y los diámetros orientativos de época."
+  },
+  "1990-lola-lc90": {
+    "sources": ["https://en.wikipedia.org/wiki/Lola_LC90",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=2",
+                "https://www.lolaheritage.co.uk/type_numbers/t90-30/t90-30.html"],
+    "spec": {"wheelbase":[2850,0],"trackFront":[1810,0],"trackRear":[1620,0]},
+    "photo": {"front":[855,80,1],"rear":[560,80,1],"topR":[980,70,1],"roof":[975,75,1],"wingF":[1550,55,2],"wingR":[975,55,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_051_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1990_01_051","hubs":[226,171,623,165],"nearMinusFar":[38,13],"frontPlate":[117,181,168],"rearPlate":[632,691,68],"tip":[86,190],"rollY":69,"tracks":[1810,1620],"spans":[1480,1000],"sections":[295,410],"diameters":[637,657],"retain":{"front":80,"rear":80,"topR":70,"roof":75},"roll":[397,69]},
+      "front": {"source":2,"src":"https://www.lolaheritage.co.uk/type_numbers/t90-30/images/06.jpg","frame":[1920,1200],"grid":[500,52],"hubs":[56,404,132,443],"frontPlate":[72,370],"rearPlate":[204,391],"tracks":[1810,1620],"scaleBase":2850,"retain":{"wingF":55,"wingR":55}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1990-lotus-102": {
+    "sources": ["https://www.flyinglap.com.br/lotus-102/",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=2",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/lotus/1152"],
+    "spec": {"wheelbase":[2950,0],"trackFront":[1800,0],"trackRear":[1650,0],"rimF":[292.1,0],"rimR":[414.02,0]},
+    "photo": {"front":[885,70,1],"rear":[585,70,1],"topR":[970,65,1],"roof":[970,70,1],"wingF":[1490,60,2],"wingR":[990,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_056_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,132],"sample":"1990_01_056","hubs":[222,166,610,170],"nearMinusFar":[8,15],"frontPlate":[104,177,169],"rearPlate":[620,685,82],"tip":[110,171],"rollY":74,"tracks":[1800,1650],"spans":[1480,1000],"sections":[308,430],"diameters":[637,657],"retain":{"front":70,"rear":70,"topR":65,"roof":70},"roll":[393,74]},
+      "front": {"source":2,"src":"https://cdn-02.schlegelmilch.ch/full/4/4/9/2/44928cb97d4d0cb76f4f7f0c07b85b1e.jpg","frame":[908,603],"grid":[500,73],"sample":"90IT-B173","hubs":[98,409,143,413],"frontPlate":[115,377],"rearPlate":[203,364],"tracks":[1800,1650],"scaleBase":2950,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1990-mclaren-mp4-5b": {
+    "sources": ["https://global.honda/en/F1/machine/1990_McLarenHondaMP45B/",
+                "https://www.flyinglap.com.br/mclaren-mp45b/",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=2",
+                "https://global.honda/jp/senna/gallery/1990/",
+                "https://www.mikipress.com/wp/wp-content/uploads/2024/04/812.pdf#page=9"],
+    "spec": {"wheelbase":[2940,0],"trackFront":[1800,0],"trackRear":[1660,0],"length":[4470,0],"width":[2133,0],"height":[965,0],"rimF":[304.8,1],"rimR":[414.02,1]},
+    "photo": {"front":[965,85,2],"rear":[605,85,2],"topR":[965,70,2],"roof":[980,85,2],"wingF":[1490,65,3],"wingR":[995,65,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_058_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,159],"sample":"1990_01_058","hubs":[231,162,630,166],"nearMinusFar":[47,19],"frontPlate":[102,185,171],"rearPlate":[628,699,73],"tip":[75,182],"rollY":62,"tracks":[1800,1660],"spans":[1480,1000],"sections":[302,430],"diameters":[637,657],"retain":{"front":85,"rear":85,"topR":70,"roof":85},"roll":[403,62]},
+      "front": {"source":3,"src":"https://global.honda/jp/senna/gallery/1990/img/7.jpg","frame":[710,474],"grid":[500,47],"hubs":[100,422,155,431],"frontPlate":[115,387],"rearPlate":[216,380],"tracks":[1800,1660],"scaleBase":2940,"retain":{"wingF":65,"wingR":65}}
+    },
+    "note": "La ficha de Honda distingue las vías del MP4/5B de las del MP4/5. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación. Se respetan las medidas del fabricante frente a los 4535 × 2130 × 995 mm de la ficha de Miki Press."
+  },
+  "1990-minardi-m189": {
+    "sources": ["https://www.flyinglap.com.br/minardi-m189/",
+                "https://es.motorsport.com/f1/news/equipos-pilotos-temporada-1990-formula1/4757623/",
+                "https://www.photo-finish.co.uk/product-page/phoenix-gp-downtown-street-circuit-phoenix-arizona-usa-1990-minardi-01"],
+    "spec": {"wheelbase":[2927,0],"trackFront":[1800,0],"trackRear":[1640,0],"rimF":[304.8,0],"rimR":[412.75,0]},
+    "photo": {"rear":[515,85,1],"wingF":[1430,70,2],"wingR":[1035,80,2],"topR":[995,95,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://cdn-3.motorsport.com/images/amp/YP3W4K82/s1000/paolo-barilla-minardi-m189-for.jpg","frame":[800,533],"grid":[800,138],"hubs":[144,222,636,261],"nearMinusFar":[-71,184],"frontPlate":[25,96,197],"rearPlate":[659,742,134],"tip":[63,137],"rollY":52,"tracks":[1800,1640],"spans":[1480,1000],"sections":[321,429],"diameters":[637,657],"retain":{"rear":85},"roll":[386,52]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_c872be6f2287496181181f29d8d899b3~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,335],"grid":[500,74],"hubs":[76,379,109,349],"frontPlate":[103,355],"rearPlate":[157,306],"tracks":[1800,1640],"scaleBase":2927,"retain":{"wingF":70,"wingR":80}},
+      "axial": {"source":2,"src":"https://static.wixstatic.com/media/ded830_c872be6f2287496181181f29d8d899b3~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,335],"grid":[800,72],"tracks":[1800,1640],"peak":[370,98],"groundRear":[[175,331],[564,337]],"retain":{"topR":95},"groundFront":[[121,363],[608,368]],"scaleBase":2927,"plateAft":515}
+    },
+    "note": "M189 en la temporada de apertura de 1990. La vista alta aumenta la incertidumbre de la escala vertical. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación. Altura del ala estimada por la proyección frontal. Se prolonga la perspectiva hasta la placa desde los centros de huella, parcialmente ocultos."
+  },
+  "1990-minardi-m190": {
+    "sources": ["https://www.flyinglap.com.br/minardi-m190/",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=2",
+                "https://www.the-race.com/formula-1/every-minardi-f1-driver-ranked/"],
+    "spec": {"wheelbase":[2940,0],"trackFront":[1800,0],"trackRear":[1640,0],"rimF":[304.8,0],"rimR":[406.4,0]},
+    "photo": {"front":[790,85,1],"rear":[580,85,1],"topR":[1035,70,1],"roof":[970,85,1],"wingF":[1330,95,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_062_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,127],"sample":"1990_01_062","hubs":[226,181,622,179],"nearMinusFar":[56,10],"frontPlate":[110,179,197],"rearPlate":[621,685,78],"tip":[90,207],"rollY":85,"tracks":[1800,1640],"spans":[1480,1000],"sections":[321,428],"diameters":[637,657],"retain":{"front":85,"rear":85,"topR":70,"roof":85},"roll":[389,85]},
+      "front": {"source":2,"src":"https://storage.googleapis.com/the-race-com.appspot.com/1/2020/10/XPB_1027296_HiRes-1536x1024.jpg","frame":[1536,1024],"grid":[500,76],"hubs":[83,454,180,418],"frontPlate":[114,425],"rearPlate":[0,0],"tracks":[1800,1640],"scaleBase":2940,"retain":{"wingF":95}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1990-onyx-ore-1": {
+    "sources": ["https://www.flyinglap.com.br/onyx-ore-1/",
+                "https://www.photo-finish.co.uk/product-page/testing-pre-season-jerez-spain-1990-jj-lehto-onyx-ore-1-onyx-05-1"],
+    "spec": {"wheelbase":[2819,0],"trackFront":[1816,0],"trackRear":[1676,0]},
+    "photo": {"wingF":[1645,210,1],"topR":[945,165,1]},
+    "traces": {
+      "front": {"source":1,"src":"https://static.wixstatic.com/media/ded830_b2842fc09c8c49159f0314eedf77a3f2~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,101],"hubs":[171,385,117,269],"frontPlate":[198,411],"rearPlate":[0,0],"tracks":[1816,1676],"scaleBase":2819,"retain":{"wingF":210}},
+      "axial": {"source":1,"src":"https://static.wixstatic.com/media/ded830_b2842fc09c8c49159f0314eedf77a3f2~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[800,76],"tracks":[1816,1676],"peak":[305,140],"groundRear":[[171,307],[433,288]],"retain":{"topR":165},"groundFront":[[262,404],[621,373]],"scaleBase":2819,"plateAft":543}
+    },
+    "note": "En el ensayo de Jerez se distinguen los dos extremos del alerón delantero. La rueda delantera izquierda está parcialmente oculta. Se conserva una incertidumbre grande y se descarta la imagen de 1989 como dato de las alas. Altura del ala estimada por la proyección frontal. Se prolonga la perspectiva hasta la placa desde los centros de huella, parcialmente ocultos."
+  },
+  "1990-onyx-ore-1b": {
+    "sources": ["https://www.flyinglap.com.br/onyx-ore-1-90/",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=2",
+                "https://www.formulapassion.it/automoto/mondoauto/monteverdi-costruttori-perduti-fissore-svizzera-hai-650-f1"],
+    "spec": {"wheelbase":[2819,0],"trackFront":[1816,0],"trackRear":[1676,0]},
+    "photo": {"front":[855,70,1],"rear":[585,70,1],"topR":[1000,65,1],"roof":[955,70,1],"wingF":[1535,80,2],"wingR":[995,90,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_067_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,159],"sample":"1990_01_067","hubs":[228,155,619,156],"nearMinusFar":[9,15],"frontPlate":[108,186,151],"rearPlate":[624,698,58],"tip":[110,172],"rollY":59,"tracks":[1816,1676],"spans":[1480,1000],"sections":[295,410],"diameters":[637,657],"retain":{"front":70,"rear":70,"topR":65,"roof":70},"roll":[427,59]},
+      "front": {"source":2,"src":"https://storage.googleapis.com/fp-media/1/2020/12/XPB_Onyx_1990.jpg","frame":[666,443],"grid":[500,76],"hubs":[150,346,198,365],"frontPlate":[155,325],"rearPlate":[234,332],"tracks":[1816,1676],"scaleBase":2819,"retain":{"wingF":80,"wingR":90}}
+    },
+    "note": "Ficha Onyx ORE-1/90. La identificación ORE-1B, ORE-1/90 u ORE-2 cambia según el registro."
+  },
+  "1990-osella-fa1m": {
+    "sources": ["https://fr.wikipedia.org/wiki/Osella_FA1M",
+                "https://fondmetal.com/en/auto-f1/fa1m/",
+                "https://www.photo-finish.co.uk/product-page/phoenix-gp-downtown-street-circuit-phoenix-arizona-usa-1990-osella"],
+    "spec": {"wheelbase":[2850,0],"trackFront":[1800,0],"trackRear":[1680,0]},
+    "photo": {"front":[1000,130,1],"rear":[630,130,1],"topR":[1025,95,1],"wingF":[1480,95,2],"wingR":[950,105,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://fondmetal.com/wp-content/uploads/2025/07/fa1m-3-1024x683.webp","frame":[1024,683],"grid":[800,133],"hubs":[280,176,537,174],"nearMinusFar":[81,4],"frontPlate":[200,245,184],"rearPlate":[535,571,103],"tip":[146,202],"rollY":104,"tracks":[1800,1680],"spans":[1480,1000],"sections":[295,410],"diameters":[637,657],"retain":{"front":130,"rear":130,"topR":95},"roll":[372,104]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_ee81c3c49ea94689ba8bcc4e237338b4~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,91],"hubs":[63,442,0,0],"frontPlate":[103,421],"rearPlate":[141,326],"tracks":[1800,1680],"scaleBase":2850,"retain":{"wingF":95,"wingR":105}}
+    },
+    "note": "La fotografía de Fondmetal identifica el FA1M de Phoenix. La exposición oscura y la perspectiva degradan la medida de los bujes."
+  },
+  "1990-osella-fa1me": {
+    "sources": ["https://fr.wikipedia.org/wiki/Osella_FA1M-E",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=2",
+                "https://www.photo-finish.co.uk/product-page/italian-grand-prix-autodromo-monza-italy-1990-olivier-gr-osella-01"],
+    "spec": {"wheelbase":[2850,0],"trackFront":[1800,0],"trackRear":[1680,0]},
+    "photo": {"front":[865,90,1],"rear":[610,90,1],"topR":[965,80,1],"roof":[995,90,1],"wingF":[1405,60,2],"wingR":[1015,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_068_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1990_01_068","hubs":[249,166,638,151],"nearMinusFar":[59,32],"frontPlate":[141,201,161],"rearPlate":[656,705,50],"tip":[99,174],"rollY":48,"tracks":[1800,1680],"spans":[1480,1000],"sections":[295,410],"diameters":[637,657],"retain":{"front":90,"rear":90,"topR":80,"roof":90},"roll":[416,48]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_3bb58f684a334092bf845cd2eb673e2e~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,64],"hubs":[105,445,108,401],"frontPlate":[144,416],"rearPlate":[165,340],"tracks":[1800,1680],"scaleBase":2850,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1990-tyrrell-018": {
+    "sources": ["https://www.flyinglap.com.br/tyrrell-018/",
+                "https://www.cr-images.de/events_gallery.php?event=1989_01&page=2",
+                "https://www.photo-finish.co.uk/product-page/phoenix-gp-downtown-street-circuit-phoenix-arizona-usa-1990-tyrrell-01"],
+    "spec": {"wheelbase":[2920,0],"trackFront":[1808,0],"trackRear":[1670,0],"rimF":[304.8,0],"rimR":[414.02,0]},
+    "photo": {"front":[955,110,1],"rear":[600,110,1],"topR":[940,100,1],"roof":[985,110,1],"wingF":[1520,80,2],"wingR":[1015,90,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1989/1989_01/1989_01_054_1989-08-13_w0900.webp","frame":[900,600],"grid":[800,138],"sample":"1989_01_054","hubs":[313,209,626,203],"nearMinusFar":[23,30],"frontPlate":[215,276,187],"rearPlate":[639,684,128],"tip":[198,205],"rollY":119,"tracks":[1808,1670],"spans":[1480,1000],"sections":[321,430],"diameters":[631,660],"retain":{"front":110,"rear":110,"topR":100,"roof":110},"roll":[450,119]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_5dcb43926a204bd4a1324e31be03e1ba~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,114],"hubs":[188,413,217,399],"frontPlate":[201,398],"rearPlate":[252,361],"tracks":[1808,1670],"scaleBase":2920,"retain":{"wingF":80,"wingR":90}}
+    },
+    "note": "El lateral del 018 de Hungría 1989 sirve como aproximación longitudinal del mismo chasis. Se amplían los márgenes porque cambia el reglaje. El frontal de Phoenix de 1990 permite distinguir la punta baja unida al ala de la del 019. Se excluye la vista de perfil titulada 019 en Motor Sport. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1990-tyrrell-019": {
+    "sources": ["https://www.flyinglap.com.br/tyrrell-019/",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/tyrrell/1172"],
+    "spec": {"wheelbase":[2980,0],"trackFront":[1800,0],"trackRear":[1600,0],"rimF":[304.8,0],"rimR":[406.4,0]},
+    "photo": {"front":[990,65,1],"rear":[555,65,1],"topR":[990,55,1],"roof":[985,60,1],"wingF":[1535,60,1],"wingR":[910,65,1]},
+    "traces": {
+      "side": {"source":1,"src":"https://cdn-00.schlegelmilch.ch/full/5/3/f/f/53ff5faf4782547bbad19082b174abb5.jpg","frame":[908,603],"grid":[800,169],"sample":"90SM-A192","hubs":[625,192,147,207],"nearMinusFar":[12,3],"frontPlate":[779,675,186],"rearPlate":[100,55,102],"tip":[777,191],"rollY":90,"tracks":[1800,1600],"spans":[1480,1000],"sections":[321,428],"diameters":[637,657],"retain":{"front":65,"rear":65,"topR":55,"roof":60},"roll":[403,90]},
+      "front": {"source":1,"src":"https://cdn-00.schlegelmilch.ch/full/c/8/5/4/c85409e154aeaddb2808cbde32c2060d.jpg","frame":[908,574],"grid":[500,54],"sample":"90MC-A166","hubs":[77,365,130,380],"frontPlate":[92,339],"rearPlate":[184,326],"tracks":[1800,1600],"scaleBase":2980,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1990-williams-fw13b": {
+    "sources": ["https://www.flyinglap.com.br/williams-fw13b/",
+                "https://www.cr-images.de/events_gallery.php?event=1990_01&page=2"],
+    "spec": {"wheelbase":[2921,0],"trackFront":[1803,0],"trackRear":[1676,0],"rimF":[317.5,0],"rimR":[414.02,0]},
+    "photo": {"front":[805,90,1],"rear":[555,90,1],"topR":[985,75,1],"roof":[990,85,1],"wingF":[1425,140,1]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_074_1990-08-12_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1990_01_074","hubs":[252,148,612,147],"nearMinusFar":[51,9],"frontPlate":[152,215,150],"rearPlate":[623,666,61],"tip":[125,162],"rollY":58,"tracks":[1803,1676],"spans":[1480,1000],"sections":[334,430],"diameters":[637,657],"retain":{"front":90,"rear":90,"topR":75,"roof":85},"roll":[392,58]},
+      "front": {"source":1,"src":"https://www.cr-images.de/images/1990/1990_01/1990_01_073_1990-08-12_w0900.webp","frame":[900,600],"grid":[500,73],"sample":"1990_01_073","hubs":[250,333,266,338],"frontPlate":[254,321],"rearPlate":[278,326],"tracks":[1803,1676],"scaleBase":2921,"retain":{"wingF":140}}
+    },
+    "note": "Las fotos de exposición con objetivo corto solo se usan para la forma. Se buscaron tomas de carrera para contrastar la envergadura. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  }
+}

@@ -7,6 +7,7 @@
     "shape": {"nose":"low","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.97,"lengthM":4.4955,"widthM":1.995},
     "special": ["bargeboards","rear-deck-vents"],
     "notes": "412 T1B a partir de Francia. Se reconocen los pontones retrasados y de entrada más recta, el hueco de salida por debajo del rótulo Marlboro y las aletas verticales bajas delante del radiador. Ruedas con centros de malla dorados, alas negras con pequeñas áreas de color amarillo, dorsal blanco y lateral del morro libre de franjas. Pioneer se sitúa detrás de Agip en esta evolución.",
+    "number": "27",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1994_04&page=1","views":["side","front3q"],"samples":[{"views":["side"],"id":"1994_04_003"},{"views":["front3q"],"id":"1994_04_004"}],"note":"Monza. Forma y posición de la entrada y del deflector, con la salida vertical detrás del cockpit."},
       {"url":"https://www.f1technical.net/f1db/cars/749/ferrari-412t1b","views":["front3q"],"samples":[{"views":["front3q"],"image":"https://f1tcdn.net/f1db/cars/images/1994/Ferrari-412T1B.jpg"}]},
@@ -26,10 +27,11 @@
     "colors": ["#F9F9F7","#214496","#D23439","#18202D"],
     "pattern": "blocks",
     "paint": {"nose":"second","top":"second","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"second","rearWing":"base","frontEnd":"second","rearEnd":"base","mirror":"base","rim":"black"},
-    "labels": {"side":"matrix design","cover":"Lee Cooper","nose":"Ford","rear":"","front":"Unit","endplate":"BP","cockpit":"ULIVETO"},
+    "labels": {"side":"matrix design","cover":"GLOBE · SALMILANO","nose":"Ford","rear":"","front":"Unit","endplate":"CABERG","cockpit":"ULIVETO"},
     "shape": {"nose":"raised","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.921},
     "special": ["bargeboards"],
-    "notes": "FA15 de Mónaco y Silverstone. Mosaico de rombos y cuadrados girados de tamaño decreciente. Frontal azul, base blanca, flaps rojos con campos blancos y una figura amarilla aislada en el lateral del radiador. Cinta verde de Uliveto y capó con damero rojo bajo la toma. El alerón trasero blanco muestra rombos azules y rojos. Algunas marcas variaron por carrera.",
+    "notes": "FA15 de Monza. Mosaico de rombos y cuadrados girados de tamaño decreciente. Frontal azul, base blanca y flaps rojos con campos blancos. Los rombos amarillos identifican Matrix Design en el radiador. Las cintas verdes de Uliveto y el damero rojo bajo la toma se prolongan en el capó, donde las marcas variaron por carrera. El alerón trasero blanco muestra rombos azules y rojos.",
+    "edition": "Christian Fittipaldi, número 9 de Monza. En las imágenes 1994_04_005 y 006 de Carsten Riede se reconocen la pieza Globe Communications roja, la cartela Salmilano y la inscripción Caberg. El rombo de Lee Cooper se mantiene sobre el deflector.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1994_04&page=1","views":["front3q","side"],"samples":[{"views":["front3q"],"id":"1994_04_005"},{"views":["side"],"id":"1994_04_006"}],"note":"Aspecto en Monza. Geometría del mosaico del pontón, dorsal 9 y logo de Lee Cooper."},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/footwork/1143","views":["front3q"],"samples":[{"views":["front3q"],"id":"94CA-C062","image":"https://cdn-01.schlegelmilch.ch/full/7/1/2/b/712b4639e420ea21eb7d11541b8f6967.jpg"}]},
@@ -55,13 +57,14 @@
     ]
   },
   "1994-jordan-194": {
-    "colors": ["#222957","#79C5D1","#BD2637","#101722"],
+    "colors": ["#332867","#88BFC2","#B3293C","#12121F"],
     "pattern": "waves",
     "paint": {"nose":"base","top":"accent","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
     "labels": {"side":"ARISCO","cover":"SASOL","nose":"SASOL","rear":"SASOL","front":"FASTAR","endplate":"UNIPART","cockpit":"UNIPART"},
     "shape": {"nose":"low","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.95},
     "special": ["arched-front-wing","bargeboards"],
     "notes": "Jordan 194 de rojo y azul marino, con la nariz prolongada hasta la cresta del plano azul celeste y el filete blanco alrededor de la mancha roja del frontal. Flancos blancos con Arisco en rojo bajo dos ondas, una turquesa y otra azul oscuro. La pared lateral deja una toma poligonal por detrás de los deflectores verdes. Franja de color rojo en el remate de la toma oval y número grande en las derivas azules.",
+    "edition": "Jordan 194 de 1994 con panel Arisco y faldón S.T.M. en la configuración de Monza. La zona nasal conserva el dorsal 14.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1994_04&page=1","views":["side","front3q"],"samples":[{"views":["side"],"id":"1994_04_007"},{"views":["front3q"],"id":"1994_04_008"},{"views":["side"],"id":"1994_04_009"},{"views":["front3q"],"id":"1994_04_010"}],"note":"Monza. Corte de la tapa del motor y cambios de color en la zona de Arisco."},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/jordan/1148","views":["front"],"note":"Paso por el piano en Monza, fondo y sección frontal del ala visibles.","samples":[{"views":["front"],"id":"94IT-B056-A3","image":"https://cdn-01.schlegelmilch.ch/full/2/8/6/f/286f2a591cbcc632cea80e030fe2b465.jpg"},{"views":["front"],"id":"94MC-B127","image":"https://cdn-00.schlegelmilch.ch/full/1/3/b/b/13bb4a749b98dbc8062e96783271747e.jpg"}]},
@@ -94,6 +97,7 @@
     "special": ["bargeboards"],
     "notes": "LH94, versión Tourtel de Monza. El motor Ford da lugar a una cubierta que cae pronto hacia la caja. Nariz y cola azul violeta con parte superior en verde botella, separadas por un ángulo amarillo que se repite detrás de la toma. Tourtel en blanco con el recuadro de Zanussi por encima y Gauloises sobre azul. En Mónaco se usó una librea Kronenbourg blanca y roja distinta.",
     "number": "20",
+    "edition": "Versión de Monza, panel blanco con número azul y los tonos verde, azul y amarillo de Tourtel.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1994_04&page=1","views":["front3q","side"],"samples":[{"views":["front3q"],"id":"1994_04_011"},{"views":["side"],"id":"1994_04_012"},{"views":["side"],"id":"1994_04_013"}],"note":"Monza, dorsal 20 verde y azul, deflector centrado entre el radiador y la rueda anterior."},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/larrousse/1149","views":["side","front3q","front"],"samples":[{"views":["side"],"id":"94HU-C055","image":"https://cdn-00.schlegelmilch.ch/full/7/b/6/d/7b6d85f3645834a8049527826a3730dc.jpg"},{"views":["front3q"],"id":"94BR-C071","image":"https://cdn-02.schlegelmilch.ch/full/e/b/2/1/eb2106554d59be3752ddcedb9a8d2cbb.jpg"},{"views":["front"],"id":"94IT-B150","image":"https://cdn-00.schlegelmilch.ch/full/3/5/8/f/358f58e90db78234e14645795cf6481c.jpg"},{"views":["front"],"id":"94MC-C156","image":"https://cdn-00.schlegelmilch.ch/full/5/0/2/f/502fb2c2825032d7ec273756fa143029.jpg"}],"note":"Versión Kronenbourg en Mónaco. Misma geometría básica, otra decoración."},
@@ -172,6 +176,7 @@
     "shape": {"nose":"low","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.95},
     "special": ["bargeboards","arched-front-wing"],
     "notes": "109 de Monza con toma alta de canto prácticamente vertical y cubierta blanca sobre el dorso negro de los pontones. Rótulos Shionogi y Loctite superpuestos en rojo, franja amarilla de cintura, bloque Tommy y LATI azul sobre el lateral. El morro es más compacto que el del 107C, con aletas negras por delante de la entrada. En las variantes finales cambia la rotulación de los flancos.",
+    "edition": "Herbert 11. La culata y la caja de aire siguen las imágenes de Monza. El panel del pontón conserva LATI, que varía en las últimas salidas.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1994_04&page=1","views":["side","front3q"],"note":"Monza, dorsal 11. LATI y Tommy en el lateral del pontón.","samples":[{"views":["side"],"id":"1994_04_016"},{"views":["front3q"],"id":"1994_04_017"}]},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/lotus/1152","views":["front3q","top","rear3q","front"],"note":"Frontal oblicuo de Monza con las líneas de oro y blanco del morro.","samples":[{"views":["front3q","top"],"id":"94BE-B197","image":"https://cdn-00.schlegelmilch.ch/full/c/f/e/e/cfeeeaff0120fb16274e9bbe17e45916.jpg"},{"views":["front3q"],"id":"94PA-B142","image":"https://cdn-00.schlegelmilch.ch/full/3/1/d/8/31d875e5e6c9d0a7cead071a8cab270c.jpg"},{"views":["rear3q"],"id":"94PT-C041","image":"https://cdn-02.schlegelmilch.ch/full/7/e/0/b/7e0b5f734d11efa97091c6eb8f64833a.jpg"},{"views":["front3q"],"id":"94PT-C039","image":"https://cdn-00.schlegelmilch.ch/full/e/5/b/9/e5b9283afb027558d899cb069a57227f.jpg"},{"views":["front"],"id":"94BE-B196","image":"https://cdn-01.schlegelmilch.ch/full/9/f/5/9/9f59e63a58efbdc77f13d3df2556ae6c.jpg"},{"views":["front"],"id":"94DE-D195","image":"https://cdn-01.schlegelmilch.ch/full/4/2/a/c/42ac6559283f28c03a8640b110facebc.jpg"},{"views":["front3q","top"],"id":"94IT-B116","image":"https://cdn-01.schlegelmilch.ch/full/6/5/7/d/657ddc23fe16bfc65fd9fa16971a501b.jpg"}]},
@@ -191,11 +196,13 @@
   "1994-mclaren-mp4-9": {
     "colors": ["#F9F9F5","#FE402C","#F3C728","#14191C"],
     "pattern": "chevron",
-    "paint": {"nose":"base","top":"second","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
+    "paint": {"nose":"base","top":"second","tub":"second","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
     "labels": {"side":"Shell","cover":"Marlboro","nose":"PEUGEOT","rear":"Marlboro","front":"GOODYEAR","endplate":"CAMOZZI","cockpit":"PEUGEOT"},
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.845},
     "special": ["bargeboards"],
     "notes": "MP4/9 con el V10 Peugeot. Frontal de sección muy estrecha y baja, emblema del león sobre Shell y el dorsal rojo. El primer chevrón rojo fluorescente abarca el monocasco delante del parabrisas. El segundo nace tras la gran abertura recta del pontón y llega a la caja. La tapa central blanca conserva Marlboro en negro sobre Peugeot, y las placas rojas posteriores llevan el recuadro diagonal de Camozzi.",
+    "number": "8",
+    "edition": "Dorsal 8 de Häkkinen según las tomas de perfil. Se usa el frontal de Brundle para la colocación del león.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1994_04&page=1","views":["side","front3q"],"samples":[{"views":["side"],"id":"1994_04_018"},{"views":["side"],"id":"1994_04_019"},{"views":["front3q"],"id":"1994_04_020"},{"views":["side"],"id":"1994_04_021"}],"note":"Dorsal 8 en Monza. Relación de los dos paños rojos y altura de la tapa."},
       {"url":"https://commons.wikimedia.org/wiki/File:Mclaren_and_Williams_pits_at_the_1994_British_Grand_Prix_(31697631894).jpg","views":["detail"],"samples":[{"views":["detail"],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Mclaren_and_Williams_pits_at_the_1994_British_Grand_Prix_%2831697631894%29.jpg/250px-Mclaren_and_Williams_pits_at_the_1994_British_Grand_Prix_%2831697631894%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
@@ -249,6 +256,7 @@
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.806},
     "special": ["bargeboards"],
     "notes": "M194 de Monza. El morro azul marino se afila hacia la punta encintada en naranja, junto a dos flaps de ese color sobre una pala negra de poca curvatura. La pantalla lateral blanca es larga y va separada del pontón. Toma de motor de color naranja Beta sobre una banda blanca con el grafismo de Ape. El paño Lucchini entre la toma y la placa de Agip es azul intenso.",
+    "edition": "M194 con plano trasero naranja de Valleverde y frente de RBM elegido por su documentación en planta. El ala también se vio con Bossini.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1994_04&page=1","views":["side"],"note":"Dorsal 24. APE y Beta en el carenado y escudo Lucchini sobre azul más saturado.","samples":[{"views":["side"],"id":"1994_04_022"},{"views":["side"],"id":"1994_04_023"}]},
       {"url":"https://commons.wikimedia.org/wiki/File:IMGP9984_(52339097929).jpg","views":["front3q"],"samples":[{"views":["front3q"],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/IMGP9984_%2852339097929%29.jpg/250px-IMGP9984_%2852339097929%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
@@ -275,13 +283,14 @@
     ]
   },
   "1994-pacific-pr01": {
-    "colors": ["#BBC1CA","#225388","#D62B90","#131B29"],
+    "colors": ["#ADB3B8","#385792","#DB348F","#111827"],
     "pattern": "waves",
     "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
     "labels": {"side":"URSUS ICELAND","cover":"Pacific","nose":"Pacific","rear":"","front":"SYSTRAN","endplate":"IGOL","cockpit":""},
     "shape": {"nose":"high","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.9},
     "special": ["twin-front-pylons","bargeboards"],
     "notes": "PR01 en acabado aluminio satinado, con crestas fucsias y azul marino en el dorso y onda azul a media altura. Morro alto muy recto por delante, unido al plano inferior por dos aletas plateadas paralelas de sección gruesa. La entrada de aire superior mantiene un perfil triangular lateral largo. Panel Ursus blanco y letras rojas en el dorsal 33, azules en el 34. En las primeras carreras los laterales llevan la onda azul sin Ursus.",
+    "edition": "Dorsal 33 en la variante Ursus roja y Tapmiser. La construcción estriada de la placa se reserva para el PR02.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1994_04&page=1","views":["front3q","rear3q"],"note":"Dorsal 34 y derivas de la zaga. Ursus en azul.","samples":[{"views":["front3q"],"id":"1994_04_024"},{"views":["rear3q"],"id":"1994_04_025"}]},
       {"url":"https://commons.wikimedia.org/wiki/File:Bertrand_Gachot_-_Pacific_PR01_at_the_1994_British_Grand_Prix_(32388924522).jpg","views":["side"],"samples":[{"views":["side"],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Bertrand_Gachot_-_Pacific_PR01_at_the_1994_British_Grand_Prix_%2832388924522%29.jpg/250px-Bertrand_Gachot_-_Pacific_PR01_at_the_1994_British_Grand_Prix_%2832388924522%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
@@ -310,6 +319,7 @@
     "shape": {"nose":"low","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.93},
     "special": ["arched-front-wing","bargeboards"],
     "notes": "C13 desde la entrada de Tissot. Azul grafito casi negro con un degradado formado por puntos plateados en los pontones y los deflectores. Gran cruz blanca sobre cuadrado rojo junto a Tissot en el capó y mancha roja en la zona de máxima densidad del moteado. Alas en negro con cresta central, remates Harvard blancos con número oscuro y pequeña inscripción Mercedes-Benz. La versión Broker de principio de temporada no lleva el mismo punteado.",
+    "edition": "Versión Tissot posterior a la etapa Broker. Para la nariz se consulta también la vista frontal a principios de temporada y se elimina la decoración anterior.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1994_04&page=1","views":["side","front3q"],"samples":[{"views":["side"],"id":"1994_04_026"},{"views":["front3q"],"id":"1994_04_027"},{"views":["side"],"id":"1994_04_028"}],"note":"Dorsal 30 en Monza. Diámetros y separación de los puntos claros en el lateral."},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/sauber/1165","views":["detail","top"],"note":"Planta de Imola. Proporciones del dorso antes de incorporar Tissot.","samples":[{"views":["detail"],"id":"94CA-D148","image":"https://cdn-02.schlegelmilch.ch/full/b/3/3/6/b336fc757f718d2d3d1137de5bb14324.jpg"},{"views":["top"],"id":"94SM-C102","image":"https://cdn-00.schlegelmilch.ch/full/d/7/2/c/d72c3274f1c6775bc93ce057b40a2a6f.jpg"}]},
@@ -339,6 +349,7 @@
     "special": ["bargeboards"],
     "notes": "S941 de David Brabham en la segunda mitad de la temporada. Violeta satinado sobre negro, espejos celestes y ala baja lisa de extremos violetas. El carenado del motor pasa de rojo a blanco según la carrera, con la M de MTV azul clara a gran tamaño. La base del flanco negro lleva Russell Athletic y Barbara delante del recorte de salida. El dorsal 32 de Imola se usa exclusivamente como guía de forma para la versión inicial.",
     "number": "31",
+    "edition": "Dorsal 31, segunda mitad del año. El fondo tras el rótulo grande de MTV es violeta. No se asigna esta rotulación a Imola.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1994_04&page=1","views":["side","front3q"],"samples":[{"views":["side"],"id":"1994_04_029"},{"views":["front3q"],"id":"1994_04_030"}],"note":"Monza. Disposición de los pequeños patrocinadores y pintura blanca en la parte superior de la toma."},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/simtek/1167","views":["top","detail","front","side","front3q"],"samples":[{"views":["top","detail"],"id":"94EU-C182","image":"https://cdn-02.schlegelmilch.ch/full/6/e/6/2/6e62be47bb57235b3ded171b300bb713.jpg"},{"views":["front"],"id":"94ES-C181","image":"https://cdn-01.schlegelmilch.ch/full/b/c/9/5/bc954eb4122e71b6b1d822d22859fd01.jpg"},{"views":["side"],"id":"94BR-C059","image":"https://cdn-00.schlegelmilch.ch/full/e/3/b/6/e3b6b3ca5ed13d6bef79eac133e48c81.jpg"},{"views":["front3q","top"],"id":"94BE-B186","image":"https://cdn-02.schlegelmilch.ch/full/e/6/1/9/e619cb914166eba30afd1d838b2bee1b.jpg"}],"note":"Perfil elevado de Spa. Se aprecia el remate curvo de la tapa."},
@@ -392,9 +403,9 @@
     ]
   },
   "1994-williams-fw16": {
-    "colors": ["#1A2F62","#F7F7F1","#C6A45E","#10141F"],
+    "colors": ["#102F77","#F9F9F6","#BD973F","#B52529"],
     "pattern": "diagonal",
-    "paint": {"nose":"base","top":"base","tub":"second","pod":"base","cover":"second","fin":"second","frontWing":"second","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
+    "paint": {"nose":"base","top":"second","tub":"base","pod":"base","cover":"second","fin":"second","frontWing":"second","rearWing":"carbon","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black","airboxTone":"white"},
     "labels": {"side":"Rothmans","cover":"Rothmans","nose":"elf","rear":"Rothmans","front":"Rothmans","endplate":"GOODYEAR","cockpit":"RENAULT"},
     "shape": {"nose":"raised","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.92},
     "special": ["arched-front-wing","bargeboards"],
@@ -421,14 +432,15 @@
     ]
   },
   "1994-williams-fw16b": {
-    "colors": ["#242F63","#F7F6F1","#CAA14D","#141B24"],
+    "colors": ["#102F77","#F9F9F6","#BD973F","#B52529"],
     "pattern": "diagonal",
-    "paint": {"nose":"base","top":"base","tub":"second","pod":"base","cover":"second","fin":"second","frontWing":"second","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
+    "paint": {"nose":"base","top":"second","tub":"base","pod":"base","cover":"second","fin":"second","frontWing":"second","rearWing":"carbon","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black","airboxTone":"white"},
     "labels": {"side":"Rothmans","cover":"Rothmans","nose":"elf","rear":"Rothmans","front":"Rothmans","endplate":"GOODYEAR","cockpit":"RENAULT"},
     "shape": {"nose":"raised","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.92},
     "special": ["arched-front-wing","bargeboards"],
-    "notes": "FW16B a partir de Alemania. El rediseño acorta los pontones y deja más espacio a la vista entre el deflector azul y el borde delantero de las tomas. Las diagonales roja y dorada pasan por detrás del nombre Rothmans y vuelven sobre blanco. Placa trasera de fondo blanco, aleta de entrada de aire superior recortada, asta de televisión en color contrastado y labio frontal en blanco sobre la fibra oscura. La planta de la versión tardía se aproxima con el coche de Mansell.",
+    "notes": "FW16B a partir de Alemania. El rediseño acorta los pontones y deja más espacio a la vista entre el deflector azul y el borde delantero de las tomas. Las diagonales roja y dorada pasan por detrás del nombre Rothmans y vuelven sobre blanco. Placa trasera de fondo blanco, aleta de entrada de aire superior recortada y labio frontal en blanco sobre la fibra oscura. La planta de la versión tardía se aproxima con el coche de Mansell.",
     "number": "0",
+    "edition": "Hill con el 0 en Monza. Sin asta de cámara en esta toma.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1994_04&page=1","views":["side","front3q"],"samples":[{"views":["side"],"id":"1994_04_034"},{"views":["side"],"id":"1994_04_035"},{"views":["side"],"id":"1994_04_036"},{"views":["front3q"],"id":"1994_04_037"}],"note":"Misma configuración en el dorsal 0 de Hill."},
       {"url":"https://en.wikipedia.org/wiki/Williams_FW16","views":["front3q"],"samples":[{"views":["front3q"],"image":"https://upload.wikimedia.org/wikipedia/commons/5/55/1994Williams-RenaultFW16B.jpg"}]},

@@ -4,12 +4,13 @@ import math
 from mathutils import Vector
 
 LOOKS={
-    'hero': (.71,.84,.326), 'front':(0,1,.095), 'rear':(0,-1,.082),
+    'hero': (.71,.84,.326), 'front':(0,1,.0), 'rear':(0,-1,.0),
     'side':(1,0,0), 'left':(-1,0,0), 'top':(0,0,1), 'under':(0,0,-1),
     'back':(-.67,-.88,.367), 'over':(-.57,.824,.892), 'three':(.78,.68,.233),
     'wheel':(.63,.86,.27), 'cockpit':(.22,-.4,.74),
     'snout':(.98,.295,.141), 'engine':(-.629,-.981,.348),
-    'radiator':(.608,.798,.381), 'gearbox':(.321,-1.,-.109)
+    'radiator':(.608,.798,.381), 'gearbox':(.321,-1.,-.109),
+    'frontwing':(-.54,.932,.368), 'rearwing':(.737,-1.,.276)
 }
 
 
@@ -77,6 +78,8 @@ def setup(d,gpu=True):
     softbox('04 • bounce',(-2.,4.7,1.3),(2,3),200,(1,.995,.983))
     softbox('05 • long reflection',(4.,-1.,1.4),(4,.55),260,(.776,.851,1))
     softbox('06 • cockpit',(0,d.headY-.105-at[1],1.22),(1.2,.92),26,(.824,.904,1))
+    softbox('07 • lower bounce',(1.4,-1.7,-2.36),(4.1,1.4),0,(.933,.948,1))
+    softbox('08 • floor strip',(-1.75,1.2,-2.21),(1.2,5.1),0,(.953,.937,.915))
     cam=bpy.data.objects.new('Inspection camera',bpy.data.cameras.new('Studio'))
     studio.objects.link(cam)
     scene.camera=cam
@@ -90,7 +93,14 @@ def frame(scene,d,view='hero',width=1440,height=810):
     cam.data.lens=72
     vec=Vector(LOOKS[view]).normalized()
     centre=Vector((0,(d.noseY+d.tailY)*.5,.51))
+    # A horizontal camera on the nose axis sees the tail softbox mirrored
+    # at near-grazing incidence, especially on silver and on exposed carbon.
+    # A flag in its reflection path preserves the fill for the rest of the
+    # car, the side highlights and the actual production paint response.
+    bpy.data.objects['03 • tail'].visible_glossy=(view!='front')
     bpy.data.lights['06 • cockpit'].energy=62 if view=='cockpit' else 17
+    bpy.data.lights['07 • lower bounce'].energy={'under':465,'gearbox':232,'rear':75}.get(view,0)
+    bpy.data.lights['08 • floor strip'].energy={'under':385,'gearbox':127}.get(view,0)
     if view=='cockpit':
         centre=Vector((0,d.steerY-.185,d.rimZ+.01))
     if view=='wheel':
@@ -103,12 +113,17 @@ def frame(scene,d,view='hero',width=1440,height=810):
         centre=Vector((d.podHalf*.743,d.podY-.108,.438))
     if view=='gearbox':
         centre=Vector((0,d.tailY+.274,.309))
+    if view=='frontwing':
+        centre=Vector((0,d.wingY-.283,.224))
+    if view=='rearwing':
+        centre=Vector((0,-.353,d.topR-.219))
     cam.data.type='ORTHO' if view in ('side','left','top','under','front','rear') else 'PERSP'
     cam.data.sensor_fit='HORIZONTAL'
     cam.rotation_euler=(-vec).to_track_quat('-Z','Y').to_euler()
     if view in ('top','under'):
         cam.rotation_euler=(0 if view=='top' else math.pi,0,math.pi/2)
     distance={'wheel':2.85,'cockpit':2.85,'snout':2.43,'radiator':2.68,'engine':4.17,'gearbox':3.88}
+    distance.update(frontwing=d.wingF*2.35,rearwing=d.wingR*2.92)
     cam.location=centre+vec*distance.get(view,10.5)
     cam.data.ortho_scale=5.8
     cam.data.shift_x=cam.data.shift_y=0
@@ -142,7 +157,7 @@ def frame(scene,d,view='hero',width=1440,height=810):
 
 
 def render(scene,d,out,view='hero',width=1440,samples=12):
-    height=round(width*(.5625 if view in ('hero','three','over','back','wheel','cockpit','snout','engine','radiator','gearbox') else
+    height=round(width*(.5625 if view in ('hero','three','over','back','wheel','cockpit','snout','engine','radiator','gearbox','frontwing','rearwing') else
                         .305 if view in ('side','left') else .512 if view in ('top','under') else .67))
     frame(scene,d,view,width,height)
     scene.cycles.samples=samples

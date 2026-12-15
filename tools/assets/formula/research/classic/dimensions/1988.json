@@ -1,0 +1,269 @@
+{
+  "1988-ags-jh23": {
+    "sources": ["https://en.wikipedia.org/wiki/AGS_JH23",
+                "https://www.flyinglap.com.br/ags-jh23/",
+                "https://www.f1technical.net/f1db/cars/608/ags-jh23",
+                "https://shibatetsu.seesaa.net/article/2018-11-21.html",
+                "https://racecarsdirect.com/Advert/Details/86880/ags-formula-one-car-jh23-ex-streiff",
+                "https://cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf",
+                "https://www.lapledger.org/cars/ags-jh23",
+                "https://fr.wikipedia.org/wiki/AGS_JH23",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/ags/1128"],
+    "spec": {"wheelbase":[2680,0],"trackFront":[1710,0],"trackRear":[1640,0],"length":[4280,0],"height":[999,0],"rimF":[292.1,1],"rimR":[406.4,1]},
+    "photo": {"rear":[500,160,2],"topR":[1010,120,2],"wingF":[1470,125,8]},
+    "traces": {
+      "side": {"source":2,"src":"https://f1tcdn.net/f1db/cars/images/1988/AGS-JH23.jpg","frame":[289,86],"grid":[800,-31],"hubs":[296,191,744,190],"nearMinusFar":[151,4],"frontPlate":[66,177,204],"rearPlate":[694,784,62],"tip":[87,213],"rollY":57,"tracks":[1710,1640],"spans":[1500,1000],"sections":[308,428],"diameters":[631,660],"retain":{"rear":160,"topR":120},"roll":[430,57]},
+      "front": {"source":3,"src":"https://shibatetsu.up.seesaa.net/_imagesblog_135shibatetsu/DEL_15_AGSE38080JH23_IMG_7411.jpg","frame":[576,404],"grid":[500,80],"sample":"3C 1988","hubs":[107,402,0,0],"frontPlate":[94,414],"rearPlate":[0,0],"tracks":[1710,1640],"scaleBase":2680,"retain":{}},
+      "tail": {"source":4,"src":"https://racecarsdirect.com/content/UserImages/86880/485599.jpg?v=0","frame":[1140,855],"grid":[500,62],"hubs":[64,316,84,385],"frontPlate":[0,0],"rearPlate":[110,363],"tracks":[1710,1640],"scaleBase":2680,"retain":{}},
+      "footprint": {"source":8,"src":"https://cdn-00.schlegelmilch.ch/full/e/c/8/a/ec8aa24ac4b7d5928521c6ca1b620369.jpg","frame":[908,606],"grid":[800,-34],"contacts":[[184,356],[299,512],[524,208],[641,346]],"tracks":[1710,1640],"frontPlate":[[83,410],[178,548]],"retain":{"wingF":125}}
+    },
+    "note": "Las vías y batalla publicadas no coinciden con la tabla CSCRA. Se descarta la anchura declarada de 2134 mm por su incompatibilidad con las vías y se conserva la batalla de 2680 mm que coinciden en dar las dos fichas y Lap Ledger. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación. Anchura delantera estimada por homografía de los apoyos de las cuatro ruedas."
+  },
+  "1988-arrows-a10b": {
+    "sources": ["https://fr.wikipedia.org/wiki/Arrows_A10B",
+                "https://www.flyinglap.com.br/arrows-a10b/",
+                "https://www.cr-images.de/events_gallery.php?event=1988_01&page=1",
+                "https://www.f1technical.net/f1db/cars/609/arrows-a10b"],
+    "spec": {"wheelbase":[2743,0],"trackFront":[1803,0],"trackRear":[1625,0],"rimF":[297.18,1],"rimR":[414.02,1]},
+    "photo": {"front":[945,95,2],"rear":[550,95,2],"topR":[1060,80,2],"roof":[985,95,2],"wingF":[1515,130,3],"wingR":[1045,140,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1988/1988_01/1988_01_010_1988-08-07_w0900.webp","frame":[900,600],"grid":[800,116],"sample":"1988_01_010","hubs":[277,197,707,184],"nearMinusFar":[102,29],"frontPlate":[122,222,205],"rearPlate":[696,766,53],"tip":[73,222],"rollY":67,"tracks":[1803,1625],"spans":[1480,1000],"sections":[313,430],"diameters":[631,660],"retain":{"front":95,"rear":95,"topR":80,"roof":95},"roll":[406,67]},
+      "front": {"source":3,"src":"https://f1tcdn.net/f1db/cars/images/1988/Arrows-A10B.jpg","frame":[206,114],"grid":[500,28],"hubs":[70,433,0,0],"frontPlate":[113,425],"rearPlate":[131,326],"tracks":[1803,1625],"scaleBase":2743,"retain":{"wingF":130,"wingR":140}}
+    },
+    "note": "La transcripción francesa da una batalla de 2743 mm frente a 2730,4 de FlyingLap. La discrepancia no queda resuelta con el perfil. FlyingLap propone una batalla de 2730.4 mm. Se conserva la de 2743 mm de la fuente de chasis elegida. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1988-benetton-b188": {
+    "sources": ["https://cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf",
+                "https://www.flyinglap.com.br/benetton-b188/",
+                "https://www.officinacaira.com/inventory/benetton-b188-01",
+                "https://www.sportal.it/motori/formula1/la-formula-1-piu-variopinta-di-sempre-foto"],
+    "spec": {"wheelbase":[2690,0],"trackFront":[1816,0],"trackRear":[1682,0],"rimF":[304.8,1],"rimR":[406.4,1]},
+    "photo": {"front":[865,70,2],"rear":[390,70,2],"topR":[915,65,2],"roof":[905,75,2],"wingF":[1465,60,3],"wingR":[1035,65,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.officinacaira.com/content/2-inventory/12-benetton-b188-01/01516e07i10_s1_r9.jpg","frame":[1280,853],"grid":[800,212],"hubs":[191,165,677,159],"nearMinusFar":[-39,31],"frontPlate":[41,150,178],"rearPlate":[658,758,43],"tip":[68,173],"rollY":39,"tracks":[1816,1682],"spans":[1480,1000],"sections":[321,428],"diameters":[631,660],"retain":{"front":70,"rear":70,"topR":65,"roof":75},"roll":[416,39]},
+      "front": {"source":3,"src":"https://foto.sportal.it/2024-04/la-formula-1-pi-variopinta-di-sempre-foto_1252295Photogallery.jpg","frame":[1920,1080],"grid":[500,56],"hubs":[66,434,69,383],"frontPlate":[108,413],"rearPlate":[125,316],"tracks":[1816,1682],"scaleBase":2690,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "CSCRA a escala 1:32, conversión al milímetro más próximo. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1988-coloni-fc188": {
+    "sources": ["https://cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf",
+                "https://www.flyinglap.com.br/coloni-fc188/",
+                "https://www.f1technical.net/f1db/cars/611/coloni-fc188-c2",
+                "https://www.photo-finish.co.uk/product-page/brazilian-gp-rio-de-janeiro-brazil-1988-gabriele-tarquini-c-coloni-01"],
+    "spec": {"wheelbase":[2820,0],"trackFront":[1790,0],"trackRear":[1650,0],"rimF":[292.1,1],"rimR":[412.75,1]},
+    "photo": {"front":[905,185,2],"rear":[515,185,2],"topR":[1000,135,2],"wingF":[1480,65,3],"wingR":[1015,70,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://f1tcdn.net/f1db/cars/images/1988/Coloni-FC188.jpg","frame":[248,79],"grid":[800,-22],"hubs":[294,209,742,182],"nearMinusFar":[166,4],"frontPlate":[130,226,212],"rearPlate":[699,778,57],"tip":[60,246],"rollY":70,"tracks":[1790,1650],"spans":[1480,1000],"sections":[308,429],"diameters":[631,660],"retain":{"front":185,"rear":185,"topR":135},"roll":[402,70]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_bc623ae1775a47dcb79c60062e2c5bab~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,94],"hubs":[147,417,204,437],"frontPlate":[164,392],"rearPlate":[246,388],"tracks":[1790,1650],"scaleBase":2820,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "CSCRA a escala 1:32, conversión al milímetro más próximo. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1988-coloni-fc188b": {
+    "sources": ["https://www.flyinglap.com.br/coloni-fc188b/",
+                "https://www.photo-finish.co.uk/product-page/portuguese-gp-estoril-portugal-1988-gabriele-tarquini-colon-coloni-01",
+                "https://www.photo-finish.co.uk/product-page/italian-grand-prix-monza-italy-1988-gabriele-tarquini-co-coloni-02",
+                "https://cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf",
+                "https://de.wikipedia.org/wiki/Coloni_FC188B"],
+    "spec": {"trackFront":[1790,0],"trackRear":[1650,0],"rimF":[292.1,0],"rimR":[412.75,0]},
+    "photo": {"wheelbase":[2770,235,1],"front":[960,175,1],"rear":[445,155,1],"topR":[935,130,1],"roof":[985,140,1],"wingF":[1490,75,2],"wingR":[1010,80,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_44577b75b30e408e92fb3c341ac612e8~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[800,202],"hubs":[522,178,132,185],"nearMinusFar":[-43,4],"frontPlate":[664,568,153],"rearPlate":[146,81,98],"tip":[0,0],"rollY":83,"tracks":[1790,1650],"spans":[1480,1000],"sections":[308,429],"diameters":[631,660],"diametersPx":[88,96],"retain":{"wheelbase":235,"front":175,"rear":155,"topR":130,"roof":140},"roll":[368,83]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_4573bdf746de4a5baa131082ab4c6f4a~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,94],"hubs":[220,446,236,429],"frontPlate":[237,430],"rearPlate":[275,392],"tracks":[1790,1650],"scaleBase":2770,"retain":{"wingF":75,"wingR":80}}
+    },
+    "note": "FlyingLap identifica las vías y llantas de la variante B. El archivo alemán documenta que mantiene chasis y suspensión del FC188. La batalla fotográfica es compatible con los 2820 mm de CSCRA para el FC188, sin atribuirlos como cota publicada del B. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1988-dallara-3087": {
+    "sources": ["https://www.photo-finish.co.uk/product-page/brazilian-gp-rio-de-janeiro-brazil-1988-alex-caffi-dellara-dallara-02",
+                "https://www.photo-finish.co.uk/product-page/brazilian-gp-rio-de-janeiro-brazil-1988-alex-caffi-dellara-dallara-01"],
+    "spec": {},
+    "photo": {"wheelbase":[2610,230,0],"front":[855,160,0],"rear":[485,160,0],"topR":[920,135,0],"roof":[960,145,0],"wingF":[1455,110,1],"wingR":[975,115,1],"trackFront":[1735,95,1],"trackRear":[1600,150,1]},
+    "traces": {
+      "side": {"source":0,"src":"https://static.wixstatic.com/media/ded830_0a64ef4c26d84202b263e4f368df0a17~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[800,218],"hubs":[568,179,158,178],"nearMinusFar":[-66,20],"frontPlate":[700,624,176],"rearPlate":[177,100,77],"tip":[738,198],"rollY":64,"tracks":[1735,1600],"spans":[1393,951],"sections":[295,405],"diameters":[631,660],"diametersPx":[101,106],"retain":{"wheelbase":230,"front":160,"rear":160,"topR":135,"roof":145},"roll":[402,64]},
+      "front": {"source":1,"src":"https://static.wixstatic.com/media/ded830_a5f5965f6a434d00ad5b3e02c801b810~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,64],"hubs":[144,449,172,406],"frontPlate":[160,434],"rearPlate":[219,358],"tracks":[1735,1600],"scaleBase":2610,"retain":{"wingF":110,"wingR":115}},
+      "trackFront": {"source":1,"src":"https://static.wixstatic.com/media/ded830_a5f5965f6a434d00ad5b3e02c801b810~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[770,97],"tyres":[[221,126,295],[691,134,303]],"diameter":631,"deflection":7,"retain":{"trackFront":95}},
+      "trackRear": {"source":1,"src":"https://static.wixstatic.com/media/ded830_a5f5965f6a434d00ad5b3e02c801b810~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[770,97],"tyres":[[246,117,277],[638,123,283]],"diameter":660,"deflection":7,"retain":{"trackRear":150}}
+    },
+    "note": "El 3087 de F3000 adaptado en Brasil se trata aparte del F188. La huella trasera queda parcialmente oculta. Se prolonga la silueta detrás del tren delantero y se amplía el margen de la vía trasera."
+  },
+  "1988-dallara-f188": {
+    "sources": ["https://cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf",
+                "https://www.flyinglap.com.br/dallara-f188/",
+                "https://www.photo-finish.co.uk/product-page/italian-grand-prix-monza-italy-1988-alex-caffi-dellara-f-dallara-02",
+                "https://www.cr-images.de/events_gallery.php?event=1988_01&page=1",
+                "https://porschecarshistory.com/wp-content/old/lib/magazines/formula/2003/2003_02.pdf#page=36"],
+    "spec": {"wheelbase":[2880,0],"trackFront":[1792,0],"trackRear":[1672,0],"rimF":[292.1,1],"rimR":[414.02,1]},
+    "photo": {"front":[1075,205,2],"rear":[515,205,2],"topR":[990,145,2],"wingF":[1345,85,3],"wingR":[1040,90,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://static.wixstatic.com/media/ded830_af76aaa453164f3ba2a47e80a61114f5~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[800,234],"hubs":[379,207,608,190],"nearMinusFar":[117,8],"frontPlate":[275,337,204],"rearPlate":[582,616,121],"tip":[236,226],"rollY":132,"tracks":[1792,1672],"spans":[1480,1000],"sections":[308,430],"diameters":[631,660],"retain":{"front":205,"rear":205,"topR":145},"roll":[428,132]},
+      "front": {"source":3,"src":"https://www.cr-images.de/images/1988/1988_01/1988_01_022_1988-08-07_w0900.webp","frame":[900,600],"grid":[500,63],"sample":"1988_01_022","hubs":[149,305,188,333],"frontPlate":[163,280],"rearPlate":[220,310],"tracks":[1792,1672],"scaleBase":2880,"retain":{"wingF":85,"wingR":90}}
+    },
+    "note": "CSCRA a escala 1:32, conversión al milímetro más próximo. FlyingLap propone una batalla de 2870.1 mm. Se conserva la de 2880 mm de la fuente de chasis elegida. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación. La tabla retrospectiva de Scuderia Italia coincide en batalla y vías."
+  },
+  "1988-eurobrun-er188": {
+    "sources": ["https://fr.wikipedia.org/wiki/Eurobrun_ER188",
+                "https://www.photo-finish.co.uk/product-page/brazilian-gp-rio-de-janeiro-brazil-1988-oscar-larrauri-euro-brun-02",
+                "https://commons.wikimedia.org/wiki/File:1988_GP_Imola_Stefano_Modena_Eurobrun.jpg"],
+    "spec": {"wheelbase":[2740,0],"trackFront":[1810,0],"trackRear":[1670,0]},
+    "photo": {"front":[1125,150,1],"rear":[525,150,1],"topR":[995,115,1],"wingF":[1365,100,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_68f87b79e37d49eaa37914e521e4f9c4~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[800,187],"hubs":[434,243,104,239],"nearMinusFar":[-128,21],"frontPlate":[575,500,227],"rearPlate":[153,76,141],"tip":[639,263],"rollY":126,"tracks":[1810,1670],"spans":[1480,1000],"sections":[295,405],"diameters":[631,660],"retain":{"front":150,"rear":150,"topR":115},"roll":[351,126]},
+      "front": {"source":2,"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/1988_GP_Imola_Stefano_Modena_Eurobrun.jpg/250px-1988_GP_Imola_Stefano_Modena_Eurobrun.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail","frame":[250,165],"grid":[500,88],"hubs":[60,441,109,390],"frontPlate":[89,400],"rearPlate":[151,350],"tracks":[1810,1670],"scaleBase":2740,"retain":{"wingF":100}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1988-ferrari-f1-87-88c": {
+    "sources": ["https://www.f1technical.net/f1db/cars/615/ferrari-f1-87-88",
+                "https://www.cr-images.de/events_gallery.php?event=1988_01&page=1",
+                "https://www.tomhartleyjnr.com/car/previously-sold/1988/ferrari/f1-87-88c/ferrari-f1-87-88c/"],
+    "spec": {"wheelbase":[2800,0],"trackFront":[1791,0],"trackRear":[1673,0],"length":[4280,0],"width":[2120,0],"height":[1000,0],"diamF":[635,0],"diamR":[660.4,0]},
+    "photo": {"front":[905,85,1],"rear":[530,85,1],"topR":[965,70,1],"roof":[925,80,1],"wingF":[1465,80,2],"wingR":[1005,90,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1988/1988_01/1988_01_038_1988-08-07_w0900.webp","frame":[900,600],"grid":[800,154],"sample":"1988_01_038","hubs":[241,197,710,176],"nearMinusFar":[85,11],"frontPlate":[80,177,208],"rearPlate":[700,775,59],"tip":[44,227],"rollY":79,"tracks":[1791,1673],"spans":[1480,1000],"sections":[295,405],"diameters":[635,660.4],"retain":{"front":85,"rear":85,"topR":70,"roof":80},"roll":[392,79]},
+      "front": {"source":2,"src":"https://www.tomhartleyjnr.com/wp-content/uploads/2025/03/Ferrari-F1-87-006.jpg","frame":[3000,2250],"grid":[500,122],"hubs":[95,412,131,366],"frontPlate":[115,396],"rearPlate":[181,318],"tracks":[1791,1673],"scaleBase":2800,"retain":{"wingF":80,"wingR":90}}
+    },
+    "note": "Diámetros nominales de 25 y 26 pulgadas a 25,4 mm. La anchura indicada en el neumático identifica la banda, por lo que se conserva la sección de la cubierta del juego."
+  },
+  "1988-ligier-js31": {
+    "sources": ["https://cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf",
+                "https://www.poleposition.ca/actualite/2022/04/25/retro-1988-la-catastrophique-ligier-js31-a-quatre-reservoirs-dessence/",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/racing-years/879/1980s/838/1988/22",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/ligier/1150"],
+    "spec": {"wheelbase":[2865,0],"trackFront":[1790,0],"trackRear":[1662,0]},
+    "photo": {"front":[925,80,1],"rear":[540,60,1],"topR":[965,55,1],"roof":[890,60,1],"wingR":[1085,105,2],"wingF":[1535,140,3]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.poleposition.ca/actualites/images/thumbs/la-catastrophique-ligier-js31-a-quatre-reservoirs-dessence-de-1988.jpg","frame":[850,559],"grid":[800,176],"hubs":[620,192,123,206],"nearMinusFar":[13,0],"frontPlate":[778,677,169],"rearPlate":[100,26,98],"tip":[0,0],"rollY":98,"tracks":[1790,1662],"spans":[1480,1000],"sections":[295,405],"diameters":[631,660],"retain":{"front":80,"rear":60,"topR":55,"roof":60},"roll":[404,98]},
+      "front": {"source":2,"src":"https://cdn-00.schlegelmilch.ch/full/e/c/1/0/ec100ec4cd74fc8dddca7b270aaccf3b.jpg","frame":[908,605],"grid":[500,93],"sample":"88BE-B166","hubs":[132,327,241,393],"frontPlate":[122,306],"rearPlate":[288,385],"tracks":[1790,1662],"scaleBase":2865,"retain":{"wingR":105}},
+      "footprint": {"source":3,"src":"https://cdn-00.schlegelmilch.ch/full/1/2/e/0/12e0c0a56a9393d472f68c8bca1a1464.jpg","frame":[908,613],"grid":[800,-31],"contacts":[[133,344],[232,534],[520,212],[634,375]],"tracks":[1790,1662],"frontPlate":[[29,387],[104,554]],"retain":{"wingF":140}}
+    },
+    "note": "CSCRA a escala 1:32, conversión al milímetro más próximo. CSCRA y la entrada inglesa coinciden en 2865 mm. La entrada francesa difiere. Anchura delantera estimada por homografía de los apoyos de las cuatro ruedas."
+  },
+  "1988-lola-lc88": {
+    "sources": ["https://cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1988-yannick-dalmas-l-lola-06",
+                "https://br.pinterest.com/pin/527061962615577259/",
+                "https://www.cr-images.de/events_gallery.php?event=1988_01&page=2"],
+    "spec": {"wheelbase":[2700,0],"trackFront":[1714,0],"trackRear":[1600,0]},
+    "photo": {"front":[830,90,1],"roof":[960,105,1],"wingF":[1490,60,2],"wingR":[1035,60,2],"topR":[1010,85,3]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_c91ee9875661442597ae787f87a30a05~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[800,176],"hubs":[281,236,713,223],"nearMinusFar":[-24,74],"frontPlate":[152,225,226],"rearPlate":[692,766,85],"tip":[179,212],"rollY":90,"tracks":[1714,1600],"spans":[1480,1000],"sections":[295,405],"diameters":[631,660],"retain":{"front":90,"roof":105},"roll":[473,90]},
+      "front": {"source":2,"src":"https://i.pinimg.com/736x/a9/a9/e2/a9a9e23fc795dea140548b7966a7f4dc--pierre-henri-fast-cars.jpg","frame":[736,399],"grid":[500,26],"hubs":[91,430,73,370],"frontPlate":[124,425],"rearPlate":[126,316],"tracks":[1714,1600],"scaleBase":2700,"retain":{"wingF":60,"wingR":60}},
+      "sideHeight": {"source":3,"src":"https://www.cr-images.de/images/1988/1988_01/1988_01_054_1988-08-07_w0900.webp","frame":[900,600],"grid":[800,169],"hubs":[201,189,650,178],"nearMinusFar":[45,30],"rearPlate":[0,734,53],"tracks":[1714,1600],"spans":[1480,1000],"sections":[295,405],"diameters":[631,660],"retain":{"topR":85}}
+    },
+    "note": "CSCRA a escala 1:32, conversión al milímetro más próximo. La batalla de 2700 mm en CSCRA difiere de los 2692,3 mm de FlyingLap. Se emplea un segundo perfil con menos distorsión para la cota superior del ala trasera."
+  },
+  "1988-lotus-100t": {
+    "sources": ["https://global.honda/en/F1/machine/1988_LotusHonda100T/",
+                "https://www.flyinglap.com.br/lotus-100t/",
+                "https://www.cr-images.de/events_gallery.php?event=1988_01&page=2",
+                "https://www.as-web.jp/f1/52537",
+                "https://en.wikipedia.org/wiki/Formula_One_sponsorship_liveries",
+                "https://www.pinterest.com/pin/440649144768371739/"],
+    "spec": {"wheelbase":[2775,0],"trackFront":[1800,0],"trackRear":[1650,0],"rimF":[292.1,1],"rimR":[414.02,1]},
+    "photo": {"front":[865,95,2],"rear":[625,95,2],"topR":[955,80,2],"roof":[925,95,2],"wingF":[1445,135,5]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1988/1988_01/1988_01_059_1988-08-07_w0900.webp","frame":[900,600],"grid":[800,143],"sample":"1988_01_059","hubs":[248,216,709,212],"nearMinusFar":[111,33],"frontPlate":[90,184,197],"rearPlate":[701,782,92],"tip":[44,237],"rollY":90,"tracks":[1800,1650],"spans":[1500,1000],"sections":[308,430],"diameters":[631,660],"retain":{"front":95,"rear":95,"topR":80,"roof":95},"roll":[414,90]},
+      "front": {"source":3,"src":"https://cdn-image.as-web.jp/2016/10/03132219/13435-1280x854.jpg","frame":[1280,854],"grid":[500,100],"sample":"1E 1988","hubs":[147,421,66,302],"frontPlate":[182,428],"rearPlate":[0,0],"tracks":[1800,1650],"scaleBase":2775,"retain":{}},
+      "tail": {"source":4,"src":"https://upload.wikimedia.org/wikipedia/commons/9/9e/Lotus_100T_front_view_Honda_Collection_Hall.jpg","frame":[1280,1002],"grid":[500,86],"hubs":[51,449,0,0],"frontPlate":[61,453],"rearPlate":[0,0],"tracks":[1800,1650],"scaleBase":2775,"retain":{}},
+      "footprint": {"source":5,"src":"https://i.pinimg.com/736x/42/bb/23/42bb238499bcad9f381842308e2363d3.jpg","frame":[736,662],"grid":[800,48],"contacts":[[152,470],[662,491],[253,281],[665,286]],"tracks":[1800,1650],"frontPlate":[[174,548],[605,560]],"retain":{"wingF":135}}
+    },
+    "note": "Ficha de Honda para el 100T. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación. Anchura delantera estimada por homografía de los apoyos de las cuatro ruedas."
+  },
+  "1988-march-881": {
+    "sources": ["https://www.flyinglap.com.br/march-881/",
+                "https://www.cr-images.de/events_gallery.php?event=1988_01&page=2",
+                "https://www.iconicauctioneers.com/1988-march-leyton-house-rec11035-2-hendon-0322"],
+    "spec": {"wheelbase":[2854.9,0],"trackFront":[1778,0],"trackRear":[1676,0],"rimF":[292.1,0],"rimR":[414.02,0]},
+    "photo": {"front":[815,90,1],"rear":[660,90,1],"topR":[1000,80,1],"roof":[995,95,1],"wingF":[1435,90,2],"wingR":[1010,105,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1988/1988_01/1988_01_070_1988-08-07_w0900.webp","frame":[900,600],"grid":[800,111],"sample":"1988_01_070","hubs":[133,175,611,194],"nearMinusFar":[-104,37],"frontPlate":[13,96,177],"rearPlate":[674,751,71],"tip":[59,170],"rollY":47,"tracks":[1778,1676],"spans":[1480,1000],"sections":[308,430],"diameters":[631,660],"retain":{"front":90,"rear":90,"topR":80,"roof":95},"roll":[410,47]},
+      "front": {"source":2,"src":"https://am-s3-bucket-assets.s3.eu-west-2.amazonaws.com/silverstone/prod/lot_images/large/rec11035-2/rec11035-2_4.jpg?dummy=1772482718","frame":[650,433],"grid":[500,56],"hubs":[82,418,136,365],"frontPlate":[97,403],"rearPlate":[185,318],"tracks":[1778,1676],"scaleBase":2854.9,"retain":{"wingF":90,"wingR":105}}
+    },
+    "note": "FlyingLap da 2854,9 mm y CSCRA 2850 mm. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1988-minardi-m188": {
+    "sources": ["https://en.wikipedia.org/wiki/Minardi_M188",
+                "https://www.cr-images.de/events_gallery.php?event=1988_01&page=2"],
+    "spec": {"wheelbase":[2690,0],"trackFront":[1812,0],"trackRear":[1661,0]},
+    "photo": {"front":[775,105,1],"rear":[560,85,1],"topR":[980,75,1],"roof":[990,90,1],"wingF":[1475,80,1],"wingR":[1035,85,1]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1988/1988_01/1988_01_086_1988-08-07_w0900.webp","frame":[900,600],"grid":[800,127],"sample":"1988_01_086","hubs":[139,176,628,188],"nearMinusFar":[-95,40],"frontPlate":[14,100,179],"rearPlate":[671,755,58],"tip":[0,0],"rollY":36,"tracks":[1812,1661],"spans":[1480,1000],"sections":[295,405],"diameters":[631,660],"retain":{"front":105,"rear":85,"topR":75,"roof":90},"roll":[429,36]},
+      "front": {"source":1,"src":"https://www.cr-images.de/images/1988/1988_01/1988_01_087_1988-08-07_w0900.webp","frame":[900,600],"grid":[500,56],"sample":"1988_01_087","hubs":[160,359,178,351],"frontPlate":[177,342],"rearPlate":[216,323],"tracks":[1812,1661],"scaleBase":2690,"retain":{"wingF":80,"wingR":85}}
+    },
+    "note": "La ficha francesa confirma las medidas de la inglesa. CSCRA discrepa y arroja 2670 mm de batalla."
+  },
+  "1988-osella-fa1i": {
+    "sources": ["https://www.legaragedetony.fr/Ecuries/Osella/009_Osella_FA1I.html",
+                "https://www.flyinglap.com.br/osella-fa1i/",
+                "https://www.photo-finish.co.uk/product-page/brazilian-gp-rio-de-janeiro-brazil-1988-nicola-larini-ossel-ossela-02",
+                "https://www.photo-finish.co.uk/product-page/brazilian-gp-rio-de-janeiro-brazil-1988-nicola-larini-ossel-ossela-01"],
+    "spec": {"wheelbase":[2850,0],"trackFront":[1800,1],"trackRear":[1670,1],"rimF":[292.1,1],"rimR":[406.4,1]},
+    "photo": {"front":[1000,125,2],"rear":[505,125,2],"topR":[960,100,2],"roof":[980,115,2],"wingF":[1480,65,3],"wingR":[990,65,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://static.wixstatic.com/media/ded830_db1dc545926e4c24a373068e3d5cf9d8~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[800,208],"hubs":[539,197,125,205],"nearMinusFar":[-104,29],"frontPlate":[701,603,170],"rearPlate":[145,81,100],"tip":[736,215],"rollY":81,"tracks":[1800,1670],"spans":[1480,1000],"sections":[308,428],"diameters":[631,660],"retain":{"front":125,"rear":125,"topR":100,"roof":115},"roll":[424,81]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_13bb0b43155c4026a5e89317972ece08~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,54],"hubs":[73,380,121,386],"frontPlate":[99,357],"rearPlate":[179,335],"tracks":[1800,1670],"scaleBase":2850,"retain":{"wingF":65,"wingR":65}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1988-osella-fa1l": {
+    "sources": ["https://cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/osella/1160",
+                "https://www.photo-finish.co.uk/product-page/mexican-gp-mexico-city-1988-nicola-larini-ossela-fa11-%C2%A9-for-ossela-03"],
+    "spec": {"wheelbase":[2776,0],"trackFront":[1800,0],"trackRear":[1672,0]},
+    "photo": {"front":[955,85,1],"rear":[595,65,1],"topR":[1005,55,1],"roof":[925,65,1],"wingF":[1445,85,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://cdn-01.schlegelmilch.ch/full/a/a/8/0/aa800f896ad86ac0407e90d0adf1f253.jpg","frame":[908,614],"grid":[800,202],"sample":"88GB-B171","hubs":[617,170,135,174],"nearMinusFar":[-27,6],"frontPlate":[787,676,161],"rearPlate":[111,39,55],"tip":[0,0],"rollY":62,"tracks":[1800,1672],"spans":[1480,1000],"sections":[295,405],"diameters":[631,660],"retain":{"front":85,"rear":65,"topR":55,"roof":65},"roll":[438,62]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_8f96a643f4f14123a1d28e6688cceecd~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,87],"hubs":[179,384,200,369],"frontPlate":[195,366],"rearPlate":[224,347],"tracks":[1800,1672],"scaleBase":2776,"retain":{"wingF":85}}
+    },
+    "note": "CSCRA a escala 1:32, conversión al milímetro más próximo. La página de FlyingLap difiere en 4 mm de batalla respecto a CSCRA."
+  },
+  "1988-rial-arc1": {
+    "sources": ["https://cscra.co.uk/ewExternalFiles/Grand%20Prix%20Car%20Dimensions%20140622-1.pdf",
+                "https://www.flyinglap.com.br/rial-arc1/",
+                "https://www.ascottcollection.com/rial-arc1-gb",
+                "https://www.f1technical.net/f1db/cars/623/rial-arc01"],
+    "spec": {"wheelbase":[2800,0],"trackFront":[1800,0],"trackRear":[1600,0],"rimF":[304.8,1],"rimR":[388.62,1]},
+    "photo": {"front":[730,100,2],"rear":[495,80,2],"topR":[965,70,2],"roof":[865,75,2],"wingF":[1540,140,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://static.wixstatic.com/media/b5ed70_3413efb9f16f44c3a3f81e5a6ddb82f3~mv2.png/v1/fill/w_640%2Ch_400%2Cal_c%2Cq_85%2Cusm_2.00_1.00_0.00%2Cenc_avif%2Cquality_auto/b5ed70_3413efb9f16f44c3a3f81e5a6ddb82f3~mv2.png","frame":[640,400],"grid":[800,185],"sample":"1D 1988","hubs":[234,187,643,166],"nearMinusFar":[-17,13],"frontPlate":[130,200,191],"rearPlate":[653,720,65],"tip":[0,0],"rollY":90,"tracks":[1800,1600],"spans":[1480,1000],"sections":[321,428],"diameters":[631,660],"retain":{"front":100,"rear":80,"topR":70,"roof":75},"roll":[427,90]},
+      "front": {"source":3,"src":"https://f1tcdn.net/f1db/cars/images/1988/Rial-ARC-01.jpg","frame":[283,96],"grid":[500,-23],"hubs":[227,448,0,0],"frontPlate":[281,474],"rearPlate":[49,188],"tracks":[1800,1600],"scaleBase":2800,"retain":{"wingF":140}}
+    },
+    "note": "CSCRA a escala 1:32, conversión al milímetro más próximo. FlyingLap propone una batalla de 2840 mm. Se conserva la de 2800 mm de la fuente de chasis elegida. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1988-tyrrell-017": {
+    "sources": ["https://www.flyinglap.com.br/tyrrell-017/",
+                "https://www.cr-images.de/events_gallery.php?event=1988_01&page=2",
+                "https://www.classic-trader.com/it/automobili/listing/tyrrell/017/017/1988/452785"],
+    "spec": {"wheelbase":[2895.5,0],"trackFront":[1727.2,0],"trackRear":[1600.2,0],"rimF":[304.8,0],"rimR":[414.02,0]},
+    "photo": {"front":[920,95,1],"rear":[585,75,1],"topR":[985,75,1],"roof":[950,85,1],"wingF":[1355,65,2],"wingR":[1000,70,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1988/1988_01/1988_01_095_1988-08-07_w0900.webp","frame":[900,600],"grid":[800,127],"sample":"1988_01_095","hubs":[153,147,651,147],"nearMinusFar":[-61,43],"frontPlate":[4,113,115],"rearPlate":[680,768,21],"tip":[0,0],"rollY":14,"tracks":[1727.2,1600.2],"spans":[1480,1000],"sections":[321,430],"diameters":[631,660],"retain":{"front":95,"rear":75,"topR":75,"roof":85},"roll":[426,14]},
+      "front": {"source":2,"src":"https://cdn.classic-trader.com/I/images/960_720/vehicle_ad_standard_image_30eb678530670048945d79ac7384b715.jpg","frame":[900,600],"grid":[500,83],"hubs":[63,405,88,365],"frontPlate":[100,380],"rearPlate":[136,306],"tracks":[1727.2,1600.2],"scaleBase":2895.5,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "FlyingLap conserva decimales en los valores métricos. No implica esa precisión en la malla. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1988-williams-fw12": {
+    "sources": ["https://en.wikipedia.org/wiki/Williams_FW12",
+                "https://www.flyinglap.com.br/williams-fw12/",
+                "https://www.photo-finish.co.uk/product-page/italian-grand-prix-autodromo-monza-italy-1988-riccardo-pa-williams",
+                "https://www.cr-images.de/events_gallery.php?event=1988_01&page=2"],
+    "spec": {"wheelbase":[2743,0],"trackFront":[1803,0],"trackRear":[1676,0],"rimF":[292.1,1],"rimR":[414.02,1]},
+    "photo": {"front":[810,100,2],"rear":[535,100,2],"topR":[960,85,2],"roof":[925,95,2],"wingF":[1500,80,3],"wingR":[1035,90,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://static.wixstatic.com/media/ded830_feff0b672649435dbcd679a8d46009dc~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[800,187],"hubs":[249,208,696,197],"nearMinusFar":[76,16],"frontPlate":[112,193,191],"rearPlate":[687,762,85],"tip":[76,229],"rollY":93,"tracks":[1803,1676],"spans":[1480,1000],"sections":[308,430],"diameters":[631,660],"retain":{"front":100,"rear":100,"topR":85,"roof":95},"roll":[427,93]},
+      "front": {"source":3,"src":"https://www.cr-images.de/images/1988/1988_01/1988_01_100_1988-08-07_w0900.webp","frame":[900,600],"grid":[500,96],"sample":"1988_01_100","hubs":[171,351,175,335],"frontPlate":[187,339],"rearPlate":[205,303],"tracks":[1803,1676],"scaleBase":2743,"retain":{"wingF":80,"wingR":90}}
+    },
+    "note": "Se toma la línea de 1988 del cuadro FW12. La batalla cambió para 1989. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1988-zakspeed-881": {
+    "sources": ["https://en.wikipedia.org/wiki/Zakspeed_881",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/zakspeed/1175",
+                "https://www.photo-finish.co.uk/product-page/australian-gp-adelaide-south-australia-1988-bernd-schneide-zakspeed-01"],
+    "spec": {"wheelbase":[2830,0],"trackFront":[1810,0],"trackRear":[1617,0]},
+    "photo": {"front":[965,70,1],"rear":[555,70,1],"topR":[1040,65,1],"roof":[1000,75,1],"wingF":[1450,70,2],"wingR":[1050,75,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://cdn-02.schlegelmilch.ch/full/9/0/4/5/90459892e6b849f573b2501ec4941c42.jpg","frame":[908,612],"grid":[800,195],"sample":"88FR-B137","hubs":[579,221,135,229],"nearMinusFar":[-20,26],"frontPlate":[734,630,192],"rearPlate":[112,53,112],"tip":[741,221],"rollY":103,"tracks":[1810,1617],"spans":[1480,1000],"sections":[295,405],"diameters":[631,660],"retain":{"front":70,"rear":70,"topR":65,"roof":75},"roll":[415,103]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_cc9613604add419fbf8834c3451b6784~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,101],"hubs":[71,409,94,353],"frontPlate":[106,391],"rearPlate":[135,300],"tracks":[1810,1617],"scaleBase":2830,"retain":{"wingF":70,"wingR":75}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  }
+}

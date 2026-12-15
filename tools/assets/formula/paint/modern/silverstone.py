@@ -83,11 +83,11 @@ def silver(b, part, d, c):
         lower=arc((-.012,.557),(.358,.734),(.785,1.018),(.997,.607))
         b.path(lower+[(1,1),(0,1)],black)
         pin(b,[(x,v+.038) for x,v in lower],green,.047 if vjm09 else .033)
-        b.word('SAHARA',.731,.387,.396,.247,'black',black,angle=10,stretch=True)
-        b.word('Forceindia',.714,.587,.29,.097,'fast',black,angle=10,stretch=True)
+        b.word('SAHARA',.713,.383,.387,.239,'black',black,angle=10,stretch=True)
+        b.word('Forceindia',.703,.573,.29,.097,'fast',black,angle=10,stretch=True)
         for k in range(2):
-            x=.924 if b.left else .487
-            y=(.134 if b.left else .383)+.06*k
+            x=.901 if b.left else .456
+            y=(.171 if b.left else .399)+.056*k
             b.path([(x,y),(x+.053,y-.024),(x+.035,y+.021),(x,y+.025)],black)
         b.rect(.215,.474,.342,.567,black)
         b.word('UNIVA',.278,.522,.107,.041,'regular',PAPER,stretch=True)
@@ -110,17 +110,22 @@ def silver(b, part, d, c):
         for k in range(5):
             pin(b,[(.321,.362+k*.031),(.351,.362+k*.031)],PAPER,.011)
     elif part=='cover':
-        wash(b,[(0,'#1B2024'),(.314,anthracite),(.781,black),(1,anthracite)])
+        wash(b,[(0,'#13161A'),(.314,'#101318'),(.781,black),(1,'#111419')])
         united(b,.893,.384,.069,.225)
         b.word('NEC',.697,.384,.251,.213,'bold',PAPER,stretch=True)
         kingfisher(b,.463,.705,.263,.237,framed=True)
+        if vjm09 or nostrils:
+            claro(b,.676,.82,.133,.119,PAPER)
         b.oval(.836,.831,.027,.093,PAPER)
         b.word('E',.836,.831,.032,.136,'bold','#D92842')
     elif part=='fin':
         b.clear(black)
     elif part=='cockpit':
         b.clear(anthracite)
-        b.path([(.331,.898),(.951,.871),(1,.805),(1,1),(.581,.983)],orange)
+        # Below the shoulder the cockpit samples its last visible row.
+        # Close the stripe before that row so it cannot flood the skirt.
+        pin(b,arc((.314,.889),(.553,.872),(.843,.873),(1,.803)),orange,.052)
+        b.rect(0,.944,1,1,black)
         if vjm09:
             b.word('INTER',.233,.498,.133,.123,'bold',PAPER)
             icon(b,.233,.296,.057,.168,(((0,.497),(.457,.019),(.466,.938)),
@@ -175,7 +180,7 @@ def silver(b, part, d, c):
             challenge(b,.451,.471,.722,.526,PAPER)
     elif part=='frontWing':
         b.clear(black)
-        kingfisher(b,.612,.426,.656,.283)
+        kingfisher(b,.608,.532,.579,.254)
         if not nostrils:
             b.word('INTER',.558,.824,.253,.091,'bold',PAPER)
     elif part=='frontFlap':
@@ -246,11 +251,92 @@ def hype(b, x, y, w, h, ink):
     b.word('ENERGY DRINKS',x,y+.326*h,.941*w,.233*h,'black',ink,stretch=True)
 
 
+def vjm11_side(b,d):
+    """2018 test version. The descending band crosses the dorsal seam."""
+    pink,blue,raspberry,dark=d.art['colors']
+    grey='#ACACB9'
+    b.clear(pink)
+    if b.layer=='cowl':
+        b.path([(.026,.609),(.442,.048),(.547,.002),(.371,.348),(.149,.664)],raspberry)
+        edge=arc((.027,.477),(.237,.383),(.449,.191),(.583,-.027))
+        b.path([(-.03,-.061),(-.03,.473)]+edge,grey)
+        b.path([(-.03,-.051),(-.02,.377)]+[(x,y-.059) for x,y in edge],PAPER)
+        # Leave room between the number and the BWT title as it slopes
+        # across the fin in the opposite direction to the lower lettering.
+        bwt(b,.362,.151,.164,.112,blue,angle=19)
+        b.word(d.number,.228,.269,.069,.113,'narrow',raspberry,angle=18,stretch=True)
+        b.word('NEC',.584,.193,.161,.081,'bold',dark,stretch=True)
+        b.word('HYPE',.712,.088,.096,.053,'black',dark,stretch=True)
+        kingfisher(b,.518,.382,.181,.087,dark,True)
+        b.word('W66',.379,.509,.101,.047,'bold',dark,stretch=True)
+        b.oval(.71,.291,.022,.048,PAPER)
+        b.word('E',.71,.289,.029,.047,'bold',raspberry)
+        return
+    b.path([(.087,.308),(.377,.29),(.203,.623),(.117,.759)],raspberry)
+    b.path([(.09,.313),(.305,.288),(.144,.641),(.063,.712)],grey)
+    curve=arc((.031,.616),(.457,.677),(.548,.926),(1.052,.788))
+    b.path(curve+[(1,1),(0,1)],PAPER)
+    b.path([(x,y+.055) for x,y in curve]+[(1,1),(0,1)],dark)
+    row(b,'BARBADOS|JMX|UNIVA',.232,.482,.684,.029,dark)
+    drop_type(b,.683,.665,.406,.219,blue)
+
+
+def rp19_side(b,d):
+    """Pérez at the second test. White waist, deep blue cover and rose edge.
+
+    A wrap crosses the folded shoulder of the pod. Lay the two halves on
+    one upright grid. Along the outermost fold the white base of the drop
+    and the cropped lower bevel of the T remain visible in profile.
+    """
+    from paint.modern.marks import Spray
+    pink,blue,magenta,dark=d.art['colors']
+    air=Spray(b,pink)
+    x,v,t=air.x,air.y,air.transition
+    if b.layer=='cowl':
+        air.airbrush(blue,t(.531,.473,v))
+        air.airbrush('#11174B',.91*t(.04,.51,v))
+        air.airbrush('#243179',.65*t(.302,.034,v)*t(.161,.804,x))
+        air.finish()
+        edge=arc((.018,.142),(.274,.093),(.547,-.103),(.823,.236))
+        b.path(edge+[(1.023,.204),(.972,-.031),(.119,-.039)],pink)
+        pin(b,edge,PAPER,.009)
+        foot=arc((.069,.522),(.307,.523),(.507,.437),(.796,.287))
+        b.path(foot+[(.89,.668),(.162,.632)],PAPER)
+        b.path([(a,w+.061) for a,w in foot]+[(.887,.662),(.111,.666)],pink)
+        sportpesa(b,.544,.189,.315,.112)
+        b.word(d.number,.196,.309,.077,.186,'narrow','#D6125C',PAPER,
+               angle=15,outline=8,stretch=True)
+        b.word('BOMBARDIER',.774,.056,.123,.039,'bold',dark,stretch=True)
+        b.oval(.694,.277,.024,.044,PAPER)
+        b.word('E',.694,.277,.034,.054,'bold',magenta)
+        claro(b,.618,.381,.097,.045,'#B42256')
+        return
+    slope=.397+.128*(1-x)
+    floor=.914-.273*(x-.758)**2
+    air.airbrush(PAPER,t(slope-.036,slope,v)*t(slope+.164,slope+.074,v))
+    air.airbrush('#FDEBF4',t(.581,.942,v))
+    air.airbrush(PAPER,t(floor-.151,floor-.099,v))
+    air.airbrush(dark,t(floor-.023,floor+.031,v))
+    air.finish()
+    # Broad magenta arrow over the intake and dark grey diagonal return.
+    outer=arc((.801,.39),(.917,.418),(.804,.61),(.997,.902))
+    inner=arc((.833,.904),(.846,.728),(.779,.594),(.706,.414))
+    b.path(outer+[(.997,.957),(.833,.904)]+inner,magenta)
+    b.path([(.91,.679),(.757,.949),(.898,.944),(.999,.815),(.949,.734)],'#6E737E')
+    b.path([(.958,.809),(.819,.893),(.88,.9),(.981,.882)],PAPER)
+    drop_type(b,.606,.723,.423,.244,blue)
+    b.word('Acronis',.235,.536,.094,.049,'regular',dark,stretch=True)
+    b.word('UNIVA',.227,.613,.077,.044,'regular',dark,stretch=True)
+
+
 def pink_side(b, part, d):
     pink,blue,magenta,dark=d.art['colors']
     chrome='#A6A9B6'
     y=d.year
-    if y==2017 and part=='pod':
+    if y>=2018:
+        from paint.modern.projection import flank
+        return flank(b,part,d,rp19_side if y==2019 else vjm11_side,split=True)
+    if part=='pod':
         # The red horseshoe gathers the silver lines around the last of the bubbles.
         b.clear(pink)
         edge=arc((.956,-.021),(.599,.026),(.243,.147),(.243,.404))
@@ -265,70 +351,24 @@ def pink_side(b, part, d):
         b.word('FXTM',.166,.513,.139,.109,'bold',PAPER,stretch=True)
         row(b,'BARBADOS|JMX|BLUE MARLIN',.576,.896,.799,.052)
         united(b,.946,.279,.072,.191,dark)
-    elif part=='pod':
-        b.clear(pink)
-        b.path(arc((0,.313),(.31,.361),(.72,.782),(1,.49))+[(1,1),(0,1)],PAPER)
-        b.path(arc((0,.446),(.304,.431),(.52,.953),(1,.827))+[(1,1),(0,1)],dark)
-        if y==2018:
-            b.path([(.026,0),(.225,0),(.148,.378),(.069,.482)],magenta)
-            row(b,'BARBADOS|JMX|UNIVA',.199,.443,.411,.04,dark)
-            drop_type(b,.692,.437,.472,.399,blue)
-        else:
-            edge=arc((.726,-.031),(.842,.158),(.784,.544),(1.026,.659))
-            b.path(edge+[(1,.723),(.826,.683),(.703,.373),(.679,.173)],magenta)
-            drop_type(b,.569,.451,.48,.384,blue)
-            b.word('Acronis',.229,.239,.123,.068,'regular',dark,stretch=True)
-            b.word('UNIVA',.229,.322,.111,.056,'regular',dark)
     elif part=='deck':
         b.clear(pink)
-        if y==2017:
-            b.path([(.082,.083),(.717,.039),(.209,.112)],magenta)
-            bubbles(b,pink,chrome)
-            b.word('infinitum',.884,.479,.173,.084,'regular',PAPER)
-        elif y==2018:
-            b.path([(.094,0),(.45,0),(.172,1),(.06,1)],magenta)
-            b.path([(.086,0),(.324,0),(.005,.955)],chrome)
-            b.word('W66',.307,.502,.123,.103,'bold',dark,stretch=True)
-        else:
-            b.path([(.462,0),(1,0),(1,.253),(.52,.167)],PAPER)
-            claro(b,.608,.096,.137,.126,'#B62350')
-            b.word('NEC',.852,.123,.153,.144,'bold',blue,stretch=True)
-            b.path([(.987,.21),(.986,.407),(.82,1),(.68,1)],magenta)
+        b.path([(.082,.083),(.717,.039),(.209,.112)],magenta)
+        bubbles(b,pink,chrome)
+        b.word('infinitum',.884,.479,.173,.084,'regular',PAPER)
     else:
         if part=='fin':
             b=Fin(b,d)
-        if y==2017:
-            b.clear(pink)
-            for x1,tint in ((.527,magenta),(.459,chrome),(.37,pink)):
-                shape=arc((-.276,.052),(x1,.107),(x1,.311),(.273,.558))
-                shape+=arc((.273,.558),(.122,.749),(-.194,.879),(-.301,.926))
-                b.path(shape,tint)
-            drop_type(b,.041,.407,.338,.317,blue)
-            b.word('W66.COM',.213,.889,.143,.044,'regular',dark,stretch=True)
-            kingfisher(b,.476,.778,.218,.193,dark,True)
-            b.word('NEC',.699,.532,.211,.157,'fast',dark,stretch=True)
-            b.word('HYPE',.867,.213,.133,.119,'fast',dark,stretch=True)
-        elif y==2018:
-            b.clear(pink)
-            b.path([(-.226,.819),(.099,.776),(.541,.501),(.667,-.02),(.847,.016),
-                    (.722,.412),(.327,.851),(.149,1),(-.226,1)],magenta)
-            b.path([(-.22,0),(.736,0),(.292,.673),(-.221,.954)],chrome)
-            b.path([(-.243,0),(.716,-.019),(.273,.608),(-.209,.889)],PAPER)
-            b.word('NEC',.678,.467,.218,.159,'bold',dark,stretch=True)
-            b.word('HYPE',.862,.216,.139,.107,'black',dark,stretch=True)
-            kingfisher(b,.546,.858,.216,.193,dark,True)
-            bwt(b,.368,.355,.239,.22,blue,angle=12)
-            b.word(d.number,.195,.493,.082,.21,'narrow',magenta,angle=11,stretch=True)
-        else:
-            b.clear(blue)
-            b.path([(-.2,.444),(.383,.073),(.968,.052),(1,.153),
-                    (.546,.133),(.146,.33),(-.193,.497)],pink)
-            b.path([(0,.944),(.355,.891),(.886,.797),(.955,.833),(1,1),(0,1)],pink)
-            b.path([(.69,.028),(1,.016),(1,.336),(.909,.362)],pink)
-            sportpesa(b,.614,.455,.352,.181)
-            b.word('Racing',.656,.668,.194,.118,'bold',PAPER,stretch=True)
-            b.word(d.number,.191,.58,.104,.239,'narrow',magenta,PAPER,angle=12,outline=8,stretch=True)
-            b.word('BOMBARDIER',.882,.148,.118,.049,'bold',dark)
+        b.clear(pink)
+        for x1,tint in ((.527,magenta),(.459,chrome),(.37,pink)):
+            shape=arc((-.276,.052),(x1,.107),(x1,.311),(.273,.558))
+            shape+=arc((.273,.558),(.122,.749),(-.194,.879),(-.301,.926))
+            b.path(shape,tint)
+        drop_type(b,.041,.407,.338,.317,blue)
+        b.word('W66.COM',.213,.889,.143,.044,'regular',dark,stretch=True)
+        kingfisher(b,.476,.778,.218,.193,dark,True)
+        b.word('NEC',.699,.532,.211,.157,'fast',dark,stretch=True)
+        b.word('HYPE',.867,.213,.133,.119,'fast',dark,stretch=True)
         b.oval(.856,.724,.028,.074,PAPER)
         b.word('E',.856,.724,.036,.089,'bold',magenta)
 
@@ -343,7 +383,8 @@ def pink(b, part, d, c):
         b.path([(0,.076),(.795,.079),(1,.182),(1,0),(0,0)],dark if y==2017 else PAPER)
         if y==2019:
             b.path([(-.02,.216),(.976,.201),(.873,.463),(-.01,.645)],PAPER)
-            b.word('NEC',.242,.388,.261,.146,'bold',blue,stretch=True)
+            b.word('NEC',.308,.355,.193,.125,'bold',blue,stretch=True)
+            claro(b,.079,.454,.128,.088,'#AD2450')
         else:
             claro(b,.244,.367,.231,.176,dark)
             if y==2018:
@@ -366,7 +407,8 @@ def pink(b, part, d, c):
             for v in (.345,.399):
                 b.path([(.157-s*.121,v),(.157-s*.143,v),(.157-s*.137,v+.033),(.157-s*.116,v+.033)],dark)
         else:
-            b.path([(.194,.545),(.358,.804),(.176,.451),(.119,.259)],magenta)
+            b.path([(.194,.545),(.311,.627),(.176,.451),(.134,.313)],magenta)
+            pin(b,arc((0,.15),(.505,.156),(.587,.217),(.894,.249)),'#919197',.038)
             b.word('HACKETT',.064,.574,.089,.059,'regular',dark)
     elif part=='nose':
         b.clear(field)
@@ -396,7 +438,7 @@ def pink(b, part, d, c):
             bwt(b,.5,.139,.757,.069,blue)
             sportpesa(b,.5,.277,.725,.037,blue)
             b.word('NEC',.5,.343,.524,.044,'bold',blue,stretch=True)
-            b.word('infinitum',.5,.403,.516,.024,'regular',dark,stretch=True)
+            b.word('infinitum',.5,.403,.611,.024,'regular',dark,stretch=True)
             b.word('HACKETT',.5,.462,.458,.03,'serif',dark,stretch=True)
             b.word(d.number,.5,.579,.396,.092,'narrow',magenta,PAPER,outline=6,stretch=True)
             supplier(b,.5,.689,.578,.03,PAPER)
@@ -419,13 +461,16 @@ def pink(b, part, d, c):
                 b.path([(0,0),(1,0),(.744,.406),(.127,.741)],field)
                 bwt(b,.486,.404,.52,.256,blue)
             else:
-                drop_type(b,.412,.398,.708,.393,blue)
+                bwt(b,.439,.415,.762,.454,blue)
     elif part in ('frontWing','frontFlap'):
         b.clear(field)
         if y==2019:
-            b.path([(.081,.056),(.857,0),(.942,.782),(.763,.949),(.067,.783)],blue)
             if part=='frontFlap':
-                b.word('Pesa' if b.left else 'Sport',.494,.41,.619,.461,'bold',PAPER,stretch=True)
+                b.path([(.091,0),(.716,-.019),(.964,.841),(.963,1),(.083,1)],blue)
+                b.word('Pesa' if b.left else 'Sport',.446,.462,.622,.621,'bold',PAPER,stretch=True)
+                b.path([(0,0),(.074,0),(.117,1),(0,1)],magenta)
+            else:
+                b.path([(.027,0),(.944,0),(.778,.221),(.131,.311)],magenta)
         else:
             b.path([(.691,.073),(1,0),(1,1),(.853,.798)],dark)
             if part=='frontFlap':
@@ -448,12 +493,21 @@ def pink(b, part, d, c):
             b.word('1140' if y==2018 else 'infinitum',.62,.718,.414,.056,'bold',PAPER)
     elif part in ('flap','flapRear','rearWing'):
         if part=='flapRear':
-            if y<2019:
+            if y==2018:
+                # Barcelona test. Pink shoulders frame the BWT title over
+                # a separate black Kingfisher band on the trailing face.
+                b.clear(dark)
+                b.rect(0,0,1,.514,PAPER)
+                b.path([(0,.513),(.102,.513),(.301,0),(0,0)],field)
+                b.path([(1,.513),(.896,.513),(.703,0),(1,0)],field)
+                bwt(b,.5,.256,.328,.412,blue)
+                kingfisher(b,.495,.789,.785,.319)
+            elif y<2019:
                 b.clear(dark)
                 kingfisher(b,.479,.478,.797,.759)
             else:
                 b.clear(PAPER)
-                bwt(b,.5,.484,.694,.776,blue)
+                bwt(b,.5,.538,.793,.843,blue)
         elif y==2017:
             b.clear(dark)
             b.word('JOHNNIE' if part=='flap' else 'WALKER',.501,.429,.827,.589,'serif',PAPER,stretch=True)
@@ -529,8 +583,9 @@ def rp20(b, part, d, c):
         b.word('Claro',.187,.449,.11,.087,'regular',PAPER,stretch=True)
     elif part=='sill':
         b.clear(dark)
-        b.path([(0,.014),(.298,.051),(.303,.901),(.013,.93)],PAPER)
-        jcb(b,.157,.316,.231,.111)
+        if not d.form.get('vaneGraphic'):
+            b.path([(0,.014),(.298,.051),(.303,.901),(.013,.93)],PAPER)
+            jcb(b,.157,.316,.231,.111)
     elif part=='nose':
         b.clear(field)
         b.word('BOMBARDIER',.5,.063,.583,.027,'bold',dark,stretch=True)
@@ -566,7 +621,7 @@ def rp20(b, part, d, c):
     elif part in ('flap','flapRear','rearWing'):
         b.clear(PAPER)
         if part=='flapRear':
-            bwt(b,.492,.486,.713,.751,blue)
+            bwt(b,.5,.536,.789,.837,blue)
         else:
             bwt(b,.5,.917 if part=='flap' else .025,.771,1.482,blue)
     else:

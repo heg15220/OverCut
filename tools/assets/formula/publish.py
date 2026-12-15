@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import shutil
 from design import HERE, CACHE, DATA, ASSETS, INDEX, research, load
-from series import guard, sha
+from series import STUDIO, guard, sha, require_current
 
 OUTPUT=HERE.parents[2]/'outputs/OverCut-F1-1988-2026'
 SECONDARY={'1989-first-f189':'prototype','1993-march-cg911c':'study','1995-larrousse-lh95':'study'}
@@ -56,7 +56,7 @@ def rows_for(ids,stage='build',strict=True):
     profiles=[]
     controls=[]
     records={}
-    manifest=dict(version=1,hash='',profiles=profiles,controls=controls,cars=records,legacy={})
+    manifest=dict(version=1,edition=STUDIO,hash='',profiles=profiles,controls=controls,cars=records,legacy={})
     files=[]
     for key,car in INDEX.items():
         if car['existing']:
@@ -72,12 +72,9 @@ def rows_for(ids,stage='build',strict=True):
         if visuals['id']!=key:
             raise RuntimeError(f'Mismatched build: {key}')
         if strict:
-            if load(work/'source.json')['inputs']!=load(work/'compressed.json')['inputs']:
-                raise RuntimeError('Stale pack: '+key)
-            if sha(work/(key+'.blend'))!=load(work/'source.json')['blend']:
+            stamp=require_current(key,work)
+            if sha(work/(key+'.blend'))!=stamp['blend']:
                 raise RuntimeError('Source file changed: '+key)
-            if load(work/'compressed.json')['pack']!=sha(HERE/'pack.mjs'):
-                raise RuntimeError('Changed compressor: '+key)
             if not art.get('sources'):
                 raise RuntimeError('Missing source metadata: '+key)
             if hashlib.sha256(json.dumps(art,sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:16]!=visuals['artworkHash']:
@@ -101,13 +98,13 @@ def rows_for(ids,stage='build',strict=True):
             assert key in SECONDARY
             continue
         steer=visuals['steering']
-        controls_id=register(controls,{k:steer[k] for k in ('normal','up','rimM','lcdM','eyeBehindM')})
+        controls_id=register(controls,{k:steer[k] for k in ('normal','up','rimM','lcdM','eyeBehindM','fixed') if k in steer})
         slots=visuals['profiles']
         assert slots['wheel_fl']==slots['wheel_fr'] and slots['wheel_rl']==slots['wheel_rr']
         wheels=register(profiles,[slots['wheel_fl'],slots['wheel_rl']])
         m=visuals['metrics']
         records[key]=dict(team=car['teamRef'],chassis=art.get('displayChassis',car['chassis']),
-            primary=key in primary,number=visuals['number'],files=editions,
+            primary=key in primary,number=visuals['number'],files=editions,supplier=car['tyres'][0],
             metrics={k:m[k] for k in ('lengthM','widthM','heightM','wheelbaseM','trackFrontM','trackRearM','noseZ','tailZ')},
             tyres=wheels,controls=controls_id,centre=steer['centre'],screen=steer['screen'],
             cockpit=visuals['cockpit']['rimM'],mounts=visuals['mounts'])

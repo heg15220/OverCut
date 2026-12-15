@@ -92,6 +92,34 @@ class Part:
         self.sm = []
         self.slots = {}
         self.tint = []
+        self.skin_ranges = []
+
+    def continuous(self, start):
+        """Join only the specified outer skins. UVs live on loops, not vertices."""
+        self.skin_ranges.append((start,len(self.pts)))
+
+    def join_skin(self):
+        # A UV island boundary on a compound curve is not a hard crease.
+        # Keep separate normals on seams, fasteners, ducts and panel returns.
+        if not self.skin_ranges:
+            return
+        import numpy as np
+        points=np.asarray(self.pts)
+        keys=np.rint(points*1e8).astype(np.int64)
+        index=np.arange(len(points))
+        keep=np.ones(len(points),dtype=bool)
+        coords={}
+        for start,end in self.skin_ranges:
+            for i in range(start,end):
+                j=coords.setdefault(keys[i].tobytes(),i)
+                if j!=i:
+                    index[i]=j
+                    keep[i]=False
+        remap=(np.cumsum(keep)[index]-1).tolist()
+        self.faces=[tuple(remap[i] for i in f) for f in self.faces]
+        self.pts=[pt for pt,k in zip(self.pts,keep) if k]
+        self.tint=[c for c,k in zip(self.tint,keep) if k]
+        self.skin_ranges.clear()
 
     def surface(self, mat):
         key = self.build.finish.surface(mat)
@@ -242,6 +270,7 @@ class Part:
     def realise(self, parent=None):
         """Populate Blender data directly, keeping the UVs and mechanical origins explicit."""
         if self.faces:
+            self.join_skin()
             mesh = bpy.data.meshes.new(self.name)
             coords=np.asarray(self.pts,dtype='f')-np.asarray(self.centre,dtype='f')
             if not np.isfinite(coords).all():

@@ -511,7 +511,7 @@
       "shark",
       "pod-winglets"
     ],
-    "notes": "La decoración del EJ11 sustituye la avispa por un tiburón amarillo con dientes blancos triangulares sobre boca roja y negra. Morro fino y aireado, pilares negros de perfil curvo y alerón con centro muy bajo. Deutsche Post sobre la toma y franja Honda roja debajo. La batalla publicada supera tres metros sin cifra exacta. Batalla aproximada, 473/100 px en el perfil del EJ11 de Spa.",
+    "notes": "La decoración del EJ11 sustituye la avispa por un tiburón amarillo con dientes blancos triangulares sobre boca roja y negra. Morro fino y aireado, pilares negros de perfil curvo y alerón con centro muy bajo. Deutsche Post sobre la toma y franja Honda roja debajo. La batalla publicada supera tres metros sin cifra exacta. Batalla aproximada, 473/100 px en el perfil del EJ11 de Spa. Se identifican las dos hileras de dientes que se juntan en la parte alta del morro, la diagonal clara sobre el pilar y el pequeño plano amarillo de imation delante de la rueda trasera.",
     "wheelbaseEstimateM": 3.1,
     "sources": [
       {
@@ -931,7 +931,7 @@
     "special": [
       "pod-winglets"
     ],
-    "notes": "Spa-Francorchamps. Recoge la caja de cambios revisada, la cola más compacta y los 28 mm menos de distancia entre ejes que documenta Minardi. MAGNUM amarillo en la tapa del motor de los coches de Alonso y Marques sobre el negro. La vista superior y el difusor se apoyan en el PS01 por continuidad de volúmenes. Batalla aproximada, batalla estimada del PS01 menos 28 mm, compatible con unos 466/102 px en el PS01B.",
+    "notes": "Spa-Francorchamps. Recoge la caja de cambios revisada, la cola más compacta y los 28 mm menos de distancia entre ejes que documenta Minardi. MAGNUM amarillo en la tapa del motor de los coches de Alonso y Marques sobre el negro. La vista superior y el difusor se apoyan en el PS01 por continuidad de volúmenes. Batalla aproximada, batalla estimada del PS01 menos 28 mm, compatible con unos 466/102 px en el PS01B. Se toma como referencia de pintura el dorsal 21, documentado en el detalle del lateral en Spa.",
     "wheelbaseEstimateM": 2.972,
     "sources": [
       {
@@ -1027,7 +1027,8 @@
         "views": [],
         "note": "Minardi confirma la reducción de 28 mm en la batalla de la versión B."
       }
-    ]
+    ],
+    "number": "21"
   },
   "2001-prost-ap04": {
     "colors": [
@@ -1182,7 +1183,7 @@
       "rear": "CREDIT SUISSE",
       "front": "CREDIT SUISSE",
       "endplate": "PETRONAS",
-      "cockpit": "21.net"
+      "cockpit": "21i net"
     },
     "shape": {
       "nose": "high",
@@ -1195,7 +1196,7 @@
       "twin-keel",
       "pod-winglets"
     ],
-    "notes": "Desarrollo de la doble quilla del C19. Nariz muy fina blanca sobre el perfil central hundido del alerón blanco y azul. Entrada superior circular, flanco azul metalizado con panel turquesa y flecha clara en la parte alta. CREDIT SUISSE sustituye a Parmalat. Cuerpo de pontón sinuoso terminado en un estrechamiento delante de las ruedas traseras.",
+    "notes": "Desarrollo de la doble quilla del C19. Nariz muy fina blanca sobre el perfil central hundido del alerón blanco y azul. Entrada superior circular, flanco azul metalizado con panel turquesa y flecha clara en la parte alta. CREDIT SUISSE sustituye a Parmalat. Cuerpo de pontón sinuoso terminado en un estrechamiento delante de las ruedas traseras. Rótulo cspb.com en el hombro del pontón. El emblema suizo con corona amarilla acompaña la hoja adelantada.",
     "wheelbaseM": 3.04,
     "sources": [
       {

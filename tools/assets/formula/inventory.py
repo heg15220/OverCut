@@ -53,6 +53,10 @@ def export():
                      from season_entrant_tyre_manufacturer where year=? and constructor_id=? order by 1''', (year, team))]
         engines = [row[0] for row in db.execute('''select distinct e.full_name from season_entrant_engine se
                      join engine e on e.id=se.engine_id where year=? and se.constructor_id=? order by 1''', (year, team))]
+        # A season entry does not identify the engine of the one-off F3000
+        # chassis at Rio. Keep the DFZ on the F188. See research/classic.
+        if (year, chassis_id) == (1988, 'dallara-3087'):
+            engines = ['Ford Cosworth DFV 3.0 V8']
         numbers = roster[year, team]
         models.append(dict(id=f'{year}-{chassis_id}', year=year, teamRef=team, team=name, chassisId=chassis_id,
                            chassis=chassis, tyres=tyres, engines=engines, numbers=numbers,

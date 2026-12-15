@@ -1,0 +1,705 @@
+{
+  "1988-ags-jh23": {
+    "limit": "Las ruedas ocultan parte del morro. La deriva y el fondo de la pista mojada impiden medir el extremo inferior.",
+    "sources": [
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/hungarian-grand-prix-budapest-hungary-1988-philippe-streif-ags-02",
+        "image": "https://static.wixstatic.com/media/ded830_f2f51a4f2c63403097152dfee24a7967~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "side",
+        "note": "Hungría, Streiff, dorsal 14. El punto alto de la carrocería junto al parabrisas queda por delante del casco. El arco de tubo y la caja negra del filtro sobresalen por separado de la cubierta baja.",
+        "grid": {
+          "sizePx": [
+            500,
+            329
+          ],
+          "wheelCentersPx": [
+            [
+              71,
+              227
+            ],
+            [
+              107,
+              211
+            ],
+            [
+              382,
+              233
+            ],
+            [
+              391,
+              213
+            ]
+          ],
+          "landmarksPx": {
+            "roll": [
+              238,
+              144
+            ],
+            "filter": [
+              150,
+              177
+            ],
+            "noseMid": [
+              340,
+              184
+            ],
+            "tip": [
+              481,
+              247
+            ]
+          }
+        }
+      },
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/hungarian-grand-prix-budapest-hungary-1988-philippe-streif-ags-01",
+        "image": "https://static.wixstatic.com/media/ded830_729406615a0c46628a2d47bae59ab9e7~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "front3q",
+        "note": "Mismo coche en Budapest. La banda naranja sigue el bisel central de la nariz hasta el plano negro del alerón. El resalte junto al habitáculo no continúa horizontalmente hasta el eje."
+      }
+    ]
+  },
+  "1988-coloni-fc188": {
+    "limit": "La cubierta de admisión puede cambiar entre sesiones. La foto de México solo valida la versión abierta.",
+    "sources": [
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/mexican-gp-mexico-city-1988-gabriele-tarquini-coloni-fc188-coloni-01",
+        "image": "https://static.wixstatic.com/media/ded830_094e6d1aaea743a7927f074bb623c0f1~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "side",
+        "note": "México, Tarquini, dorsal 31. El filtro negro corona cuatro conductos visibles en este flanco. El morro cae desde el pequeño deflector ante el casco, con pendiente más suave hacia el ala.",
+        "grid": {
+          "sizePx": [
+            500,
+            329
+          ],
+          "wheelCentersPx": [
+            [
+              78,
+              229
+            ],
+            [
+              109,
+              196
+            ],
+            [
+              346,
+              223
+            ],
+            [
+              364,
+              186
+            ]
+          ],
+          "landmarksPx": {
+            "roll": [
+              231,
+              143
+            ],
+            "filter": [
+              151,
+              176
+            ],
+            "noseMid": [
+              389,
+              198
+            ],
+            "tip": [
+              441,
+              220
+            ]
+          }
+        }
+      },
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1988-gabriele-tarquin-coloni-03",
+        "image": "https://static.wixstatic.com/media/ded830_91ab0f2038564c369d44daee141c0b2b~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "front",
+        "note": "Mónaco, mismo dorsal. El arco queda libre por encima del casco. La nariz se estrecha entre las ruedas y baja hasta el borde inferior del ala amarilla."
+      }
+    ]
+  },
+  "1988-dallara-f188": {
+    "limit": "Evitar la silueta del 3087 de Brasil. El escorzo y la deriva negra de la foto elevada de Mónaco ocultan el extremo de la nariz. El remate se interpreta en la vista baja.",
+    "sources": [
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1988-alex-caffi-della-dallara-03",
+        "image": "https://static.wixstatic.com/media/ded830_2761c67a511d4c28b95ebbf71608738c~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "top3q",
+        "note": "Mónaco, Caffi, dorsal 36. El montante carenado forma un triángulo. A continuación se distingue una entrada muy baja que sobresale del capó trasero."
+      },
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1988-alex-caffi-della-dallara-05",
+        "image": "https://static.wixstatic.com/media/ded830_80d44e1f35184c98b5189e85f18845f0~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "front3q",
+        "note": "Mónaco, toma a la altura de los ejes. La nariz roja se afina y dobla hacia abajo por delante del plano negro. La abertura detrás del montante deja ver metal en el interior."
+      },
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/spanish-grand-prix-jerez-spain-1988-alex-caffi-dellara-fo-dallara-02",
+        "image": "https://static.wixstatic.com/media/ded830_ea018eb335084264b31acc677dc04174~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "side",
+        "note": "Jerez. El mismo dorsal aparece con trompetas y filtro vistos y ranura horizontal en el costado del motor. El cambio de configuración explica la diferencia con Mónaco."
+      }
+    ]
+  },
+  "1988-eurobrun-er188": {
+    "limit": "El neumático tapa la parte central del descenso y una deriva oculta la punta en ambas vistas laterales.",
+    "sources": [
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/canadian-grand-prix-montreal-1988-stefano-modena-euro-brun-brun-02",
+        "image": "https://static.wixstatic.com/media/ded830_f6b4577743b442e09dfcc45770d612dd~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "side",
+        "note": "Canadá, Modena, dorsal 33. Se distingue el arco negro sobre el capó blanco casi plano. El carenado ante el casco forma un pico corto y desciende inmediatamente.",
+        "grid": {
+          "sizePx": [
+            500,
+            329
+          ],
+          "wheelCentersPx": [
+            [
+              108,
+              270
+            ],
+            [
+              142,
+              244
+            ],
+            [
+              357,
+              265
+            ],
+            [
+              349,
+              239
+            ]
+          ],
+          "landmarksPx": {
+            "roll": [
+              252,
+              189
+            ],
+            "cover": [
+              182,
+              217
+            ],
+            "noseMid": [
+              331,
+              224
+            ],
+            "tip": [
+              433,
+              263
+            ]
+          }
+        }
+      },
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/french-gp-circuit-paul-ricard-1988-stefano-modena-euro-brun-brun-02",
+        "image": "https://static.wixstatic.com/media/ded830_7ecf0424d50d42edb0314dff044ef239~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "side",
+        "note": "Paul Ricard. El capó se inclina muy poco en la parte próxima al casco antes de bajar hacia el eje trasero. El corte en la parte baja del pontón se ve de perfil."
+      },
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/french-gp-circuit-paul-ricard-1988-stefano-modena-euro-brun-brun-01",
+        "image": "https://static.wixstatic.com/media/ded830_32167f0648ec41d295de548c8ba48de0~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "front",
+        "note": "Francia. El arco queda abierto. La transición del morro ancho a la punta redondeada termina sobre el centro del ala."
+      }
+    ]
+  },
+  "1988-osella-fa1i": {
+    "limit": "Sin otro lateral inequívoco de la cubierta de Brasil. Mantener las dos vistas de Río de la ficha anual.",
+    "sources": [
+      {
+        "kind": "record",
+        "url": "https://www.flyinglap.com.br/osella-fa1i-88/",
+        "view": "none",
+        "note": "El registro del FA1I de 1988 cita una inscripción de Nicola Larini en Brasil con el 21 y el chasis 01. El mismo dorsal en pruebas posteriores no identifica esta variante."
+      }
+    ]
+  },
+  "1989-tyrrell-017b": {
+    "limit": "El reportaje de temporada permite atribuir la foto al 017B con probabilidad, pero falta la fecha del negativo. La vista oblicua tiene muy poca resolución. La presencia y posición del rótulo Tyrrell en los pontones de cada sesión siguen abiertas.",
+    "sources": [
+      {
+        "kind": "photo",
+        "url": "https://f1since81.wordpress.com/2017/03/13/tyrrell-ford-7/",
+        "image": "https://f1since81.wordpress.com/wp-content/uploads/2017/03/119.jpg?w=636&h=248",
+        "view": "top3q",
+        "note": "Alboreto, dorsal 4. Dos marcas blancas transversales en el morro, pontón oscuro sin letras discernibles, banda Goodyear en el alerón trasero. El capó se estrecha detrás de la toma. Quedan a la vista parte de la transmisión y la suspensión.",
+        "grid": {
+          "sourceSizePx": [
+            400,
+            156
+          ],
+          "sizePx": [
+            1200,
+            468
+          ],
+          "wheelCentersPx": [
+            [
+              110,
+              323
+            ],
+            [
+              263,
+              161
+            ],
+            [
+              811,
+              387
+            ],
+            [
+              961,
+              197
+            ]
+          ],
+          "landmarksPx": {
+            "roll": [
+              554,
+              98
+            ],
+            "cover": [
+              370,
+              145
+            ],
+            "noseMid": [
+              990,
+              272
+            ],
+            "tip": [
+              1125,
+              336
+            ]
+          }
+        },
+        "projection": {
+          "dims": [
+            2895,
+            1808,
+            1670,
+            321,
+            430,
+            308,
+            323
+          ],
+          "cam": [
+            0.374988,
+            0.405765,
+            -0.075967,
+            0.252624,
+            -1529.76067,
+            232.567241,
+            1.632922
+          ],
+          "rms": 2.1,
+          "axis": {
+            "roll": [
+              1509,
+              954
+            ],
+            "cover": [
+              719,
+              693
+            ],
+            "noseMid": [
+              3267,
+              355
+            ],
+            "tip": [
+              3805,
+              128
+            ]
+          }
+        }
+      },
+      {
+        "kind": "record",
+        "url": "https://www.flyinglap.com.br/tyrrell-017b/",
+        "view": "none",
+        "note": "La ficha registra el 017B de Palmer con el 3 en Imola. La ilustración lateral ayuda a distinguir el flanco oscuro, pero carece de escala fotográfica."
+      },
+      {
+        "kind": "excluded",
+        "url": "https://www.photo-finish.co.uk/product-page/san-marino-grand-prix-imola-italy-1989-jonathan-palmer-t-tyrrell-02",
+        "view": "side",
+        "note": "Palmer en Imola con letras Tyrrell blancas grandes. En este fin de semana hubo cambio de modelo al 018. El dorsal y el gran premio por sí solos no bastan para atribuir este flanco al 017B.",
+        "image": "https://static.wixstatic.com/media/ded830_348fcf30e853435f95b631fb0edada85~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"
+      }
+    ]
+  },
+  "1989-williams-fw13": {
+    "limit": "Usar solo los grandes premios con FW13 identificado. El FW12C compitió en el mismo año y difiere en la forma de la toma.",
+    "sources": [
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/japanese-grand-prix-suzuka-circuit-japan-1989-riccardo-p-williams-03",
+        "image": "https://static.wixstatic.com/media/ded830_6a992292d8804304ae8a1d30302ae934~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "side",
+        "note": "Suzuka, Patrese, dorsal 6. La toma amarilla sobresale en voladizo por encima del casco y la cubierta desciende hacia el borde alto del pontón. Cambio de pendiente azul junto al eje delantero.",
+        "grid": {
+          "sizePx": [
+            500,
+            329
+          ],
+          "wheelCentersPx": [
+            [
+              82,
+              266
+            ],
+            [
+              133,
+              249
+            ],
+            [
+              356,
+              265
+            ],
+            [
+              396,
+              245
+            ]
+          ],
+          "landmarksPx": {
+            "inlet": [
+              247,
+              192
+            ],
+            "cover": [
+              181,
+              210
+            ],
+            "noseMid": [
+              413,
+              246
+            ],
+            "tip": [
+              445,
+              273
+            ]
+          }
+        }
+      },
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/portuguese-gp-estoril-portugal-1989-thierry-boutsen-william-williams-02",
+        "image": "https://static.wixstatic.com/media/ded830_c7089c22d9dd48b4b4f2936f377ec001~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "front3q",
+        "note": "Estoril, Boutsen, dorsal 5. Boca ovalada y ancha con reborde amarillo, morro azul de remate angosto que llega al plano negro del alerón."
+      }
+    ]
+  },
+  "1990-benetton-b189b": {
+    "limit": "La única nueva toma directa del B189B es frontal. El perfil del B189 anterior permite comparar la solución de admisión, sin resolver la batalla exacta del B189B ni los cambios de color por carrera.",
+    "sources": [
+      {
+        "kind": "photo",
+        "url": "https://gpto25.gptotal.com.br/foto-legendas-os-f1-de-piquet-final/",
+        "image": "https://gpto25.gptotal.com.br/wp-content/uploads/2023/08/images_benetton_b189_1990_1_b.jpg",
+        "view": "front",
+        "note": "Piquet, dorsal 20 de 1990. Arco verde estrecho sobre el casco, labios plateados sobre las tomas rojas y punta verde redondeada. La cara visible de una placa lateral delantera es amarilla. El plano principal es oscuro."
+      },
+      {
+        "kind": "related",
+        "url": "https://www.photo-finish.co.uk/product-page/testing-estoril-portugal-1989-nelson-piquet-benettton-b189-benetton-05",
+        "image": "https://static.wixstatic.com/media/ded830_58f3484f5a1c47629441aa48d04ef1c2~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "top3q",
+        "note": "Piquet en las pruebas de Estoril de 1989. Contraste del arco verde y de la disposición de los conductos sobre los pontones. El coche fotografiado aún lleva Gillette y Gancia."
+      },
+      {
+        "kind": "related",
+        "url": "https://www.unracedf1.com/formula-one-testing-1990-overview/",
+        "image": "https://www.unracedf1.com/wp-content/uploads/2021/07/MikaHakkinen_BenettonB189_Silverstone-1024x670.jpg",
+        "view": "side",
+        "note": "Häkkinen en Silverstone. La fotografía identifica un B189 de pruebas con la especificación visual anterior. Útil para ver la corta distancia entre la tapa baja y el arco desde el lado. La placa Gancia tapa la punta del morro. La corona de la rueda más próxima está en la fila 430 detrás y en la 441 delante. La distancia al centro de cada llanta permite contrastar la escala.",
+        "grid": {
+          "sizePx": [
+            1024,
+            670
+          ],
+          "wheelCentersPx": [
+            [
+              249,
+              493
+            ],
+            null,
+            [
+              768,
+              501
+            ],
+            null
+          ],
+          "landmarksPx": {
+            "roll": [
+              499,
+              367
+            ],
+            "cover": [
+              406,
+              425
+            ],
+            "noseMid": [
+              664,
+              434
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "1990-life-l190": {
+    "limit": "Configuración W12. Evitar la cubierta modificada para el Judd de final de año.",
+    "sources": [
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/brazilian-gp-1990-gary-brabham-life-l189-190-%C2%A9-formula-one-p-life",
+        "image": "https://static.wixstatic.com/media/ded830_ab29d240be15489faa524eadb871c4a1~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "side",
+        "note": "Interlagos, Gary Brabham, dorsal 39. Toma estrecha sobre la cubierta abultada. La recta larga del morro sale del borde del parabrisas y termina en un pequeño radio bajo. Se vuelve a marcar el lateral de la ficha anual para cotejarlo con Mónaco.",
+        "grid": {
+          "sizePx": [
+            500,
+            347
+          ],
+          "wheelCentersPx": [
+            [
+              431,
+              244
+            ],
+            [
+              350,
+              214
+            ],
+            [
+              145,
+              255
+            ],
+            [
+              87,
+              219
+            ]
+          ],
+          "landmarksPx": {
+            "inlet": [
+              247,
+              161
+            ],
+            "cover": [
+              318,
+              193
+            ],
+            "noseMid": [
+              82,
+              235
+            ],
+            "tip": [
+              15,
+              265
+            ]
+          }
+        }
+      },
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1990-bruno-giacomelli-life",
+        "image": "https://static.wixstatic.com/media/ded830_5465ea0c2ff14de9acf6dc27080a4aa2~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "front",
+        "note": "Mónaco, Giacomelli. Se ve el hueco oscuro sobre el piloto y el estrechamiento progresivo desde el 39 hasta el encuentro con el alerón."
+      }
+    ]
+  },
+  "1990-minardi-m189": {
+    "limit": "El ángulo impide medir la sección real del conducto y la caída detrás de la toma. Las dos publicaciones pueden reutilizar material de la misma sesión.",
+    "sources": [
+      {
+        "kind": "photo",
+        "url": "https://f1since81.wordpress.com/2017/04/12/minardi-ford-3/",
+        "image": "https://i0.wp.com/cdn.images.autosport.com/editorial/1455192958.jpg",
+        "view": "front3q",
+        "note": "Martini en Phoenix. Borde de ataque blanco curvado sobre la entrada alta. Flanco azul oscuro de caída prolongada y deriva delantera negra. Se aprecia el pequeño radio final de la nariz amarilla."
+      },
+      {
+        "kind": "photo",
+        "url": "https://www.formel1.de/news/news/2016-02-14/minardi-der-underdog-aus-der-ersten-reihe",
+        "image": "https://www.formel1.de/public/news/tt/zoom/160315.webp",
+        "view": "front3q",
+        "note": "Phoenix, dorsal 23. La parte de arriba del morro es amarilla desde la cabina. El borde inferior oscuro del conjunto se distingue contra el asfalto."
+      }
+    ]
+  },
+  "1990-onyx-ore-1": {
+    "limit": "Las tomas de Jerez de la ficha anual anclan el dorsal y los colores del coche de Lehto. La continuidad del chasis 5 entre Portugal y Brasil justifica cotejar perfiles de 1989. Se desconoce el número de chasis usado en cada jornada del test de Jerez y no se puede deducir de la coincidencia del dorsal.",
+    "sources": [
+      {
+        "kind": "record",
+        "url": "https://www.gettyimages.co.uk/detail/news-photo/jj-lehto-of-finland-aboard-the-monteverdi-onyx-formula-one-news-photo/600967441",
+        "view": "none",
+        "note": "El pie de foto del archivo 600967441 sitúa a Lehto en un ORE-1 en Jerez el 1 de febrero de 1990. Solo se usa la referencia de catálogo."
+      },
+      {
+        "kind": "record",
+        "url": "https://www.unracedf1.com/formula-one-testing-1990-overview/",
+        "view": "none",
+        "note": "En la relación de pruebas de 1990 aparecen el ORE-1 y el ORE-1B asociados a Lehto. No basta con el nombre del piloto para fechar una especificación."
+      },
+      {
+        "kind": "record",
+        "url": "https://www.flyinglap.com.br/onyx-ore-1/",
+        "view": "none",
+        "note": "Portugal 1989. Johansson figura tercero con el dorsal 36 en el chasis 5."
+      },
+      {
+        "kind": "record",
+        "url": "https://www.flyinglap.com.br/onyx-ore-1-90/",
+        "view": "none",
+        "note": "Brasil 1990. Lehto figura como no clasificado con el dorsal 36 en el chasis 5."
+      },
+      {
+        "kind": "related",
+        "url": "https://www.photo-finish.co.uk/product-page/portuguese-gp-estoril-portugal-1989-stefan-johansson-onyx-o-onyx-03",
+        "image": "https://static.wixstatic.com/media/ded830_bd1b191dba25439585609f2cc700242a~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "front3q",
+        "note": "Estoril, Johansson en 1989. El capó corto cae hasta el comienzo del pontón. Se ve el descenso continuo del morro hacia un plano azul con banda rosa.",
+        "grid": {
+          "sizePx": [
+            500,
+            329
+          ],
+          "wheelCentersPx": [
+            [
+              59,
+              231
+            ],
+            [
+              155,
+              184
+            ],
+            [
+              273,
+              242
+            ],
+            [
+              354,
+              212
+            ]
+          ],
+          "landmarksPx": {
+            "inlet": [
+              214,
+              157
+            ],
+            "cover": [
+              172,
+              181
+            ],
+            "noseMid": [
+              329,
+              215
+            ],
+            "tip": [
+              383,
+              247
+            ]
+          }
+        }
+      },
+      {
+        "kind": "related",
+        "url": "https://www.photo-finish.co.uk/product-page/portuguese-gp-estoril-portugal-1989-stefan-johansson-onyx-o-onyx-01",
+        "image": "https://static.wixstatic.com/media/ded830_cd39f53de0a84378b9ab208ae4118d0a~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "front",
+        "note": "Estoril, mismo dorsal 36. La abertura alta queda entre las ruedas traseras en proyección frontal. El perfil blanco de Moneytron se estrecha al acercarse a la cifra del morro."
+      },
+      {
+        "kind": "related",
+        "url": "https://www.photo-finish.co.uk/product-page/spanish-grand-prix-jerez-spain-1989-j-j-lehto-onyx-ore-1-onyx-02",
+        "image": "https://static.wixstatic.com/media/ded830_696f835aed2a4f8c9f1400ecc2efd708~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "front3q",
+        "note": "Jerez en 1989, Lehto con el 37. Boca estrecha, caída del morro al ala y canto curvo de la deriva. Los rótulos Neste y Nokia Data corresponden a esta fecha."
+      },
+      {
+        "kind": "excluded",
+        "url": "https://f1since81.wordpress.com/2017/04/14/onyx-ford-2/",
+        "view": "front",
+        "note": "El número 35 con detalles verdes de Monteverdi no corresponde a la decoración rosa de Lehto en las pruebas.",
+        "image": "https://s-media-cache-ak0.pinimg.com/736x/b8/e5/99/b8e599adb0e89423c06dea1dc5bb2256.jpg"
+      }
+    ]
+  },
+  "1993-lotus-107b": {
+    "limit": "El plano central del alerón y la nariz se solapan en la vista lateral. La posición del empalme se aprecia mejor de frente.",
+    "sources": [
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/european-grand-prix-donnington-park-england-1993-johnny-he-lotus",
+        "image": "https://static.wixstatic.com/media/ded830_ce06c79cbb3148f38345b34bda3bf829~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "side",
+        "note": "Donington, Herbert, dorsal 12. La toma se adelanta por arriba y la cubierta verde se aplana al llegar al eje posterior. La nariz baja con mayor pendiente después de la rueda delantera.",
+        "grid": {
+          "sizePx": [
+            500,
+            328
+          ],
+          "wheelCentersPx": [
+            [
+              430,
+              258
+            ],
+            [
+              405,
+              247
+            ],
+            [
+              182,
+              264
+            ],
+            [
+              171,
+              245
+            ]
+          ],
+          "landmarksPx": {
+            "inlet": [
+              286,
+              198
+            ],
+            "cover": [
+              358,
+              215
+            ],
+            "noseMid": [
+              137,
+              252
+            ],
+            "tip": [
+              101,
+              273
+            ]
+          }
+        }
+      },
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/san-marino-grand-prix-imola-italy-1993-johnny-herbert-lo-lotus-01",
+        "image": "https://static.wixstatic.com/media/ded830_e5dca1e2b70045ff8a9e9dc965a7c20a~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "front",
+        "note": "Imola. El plano central amarillo forma un arco bajo la nariz, con los laterales del ala más bajos que el centro."
+      },
+      {
+        "kind": "photo",
+        "url": "https://www.photo-finish.co.uk/product-page/hungarian-grand-prix-budapest-hungary-1993-johnny-herbert-lotus-02",
+        "image": "https://static.wixstatic.com/media/ded830_ae34d61956ab4480ae78a6601f922884~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+        "view": "front3q",
+        "note": "Hungría. El borde delantero de la toma verde se curva sobre el casco y el dorso pierde altura de forma progresiva sobre el rótulo Castrol."
+      }
+    ]
+  }
+}

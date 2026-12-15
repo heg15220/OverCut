@@ -1,0 +1,232 @@
+"""RF-3D-01/02/04/05/06 and RNF-02/03/04, SRS §7.2–7.3, ADR-001.
+
+Checks that run with Blender's Python *without* starting Blender or reading
+large assets. The three actual meshes and four deliveries are measured by
+probe.py, pack.mjs and fleet_check.py after export.
+"""
+from collections import Counter
+import json
+from types import SimpleNamespace
+import unittest
+
+from cowling import Envelope, interpolate
+from design import Design, INDEX, research
+from fleet_check import check_cover, inspect_delivery, rules
+from forebody import fair
+from forms import files
+from metrology import ENVELOPES, dimensions
+from publish import SECONDARY, primaries
+from series import selection
+
+
+def car(key):
+    return Design(INDEX[key], research(INDEX[key]))
+
+
+class Collection(unittest.TestCase):
+    def test_inventory(self):
+        new = set(selection(['all']))
+        original = {key for key, row in INDEX.items() if row['existing']}
+        entries = {key for key, row in INDEX.items() if row['entered']}
+        self.assertEqual(len(entries), 531)
+        self.assertEqual(len(original), 153)
+        self.assertEqual(len(new & entries), 378)
+        self.assertEqual(new - entries, set(SECONDARY))
+        self.assertFalse(original & new)
+        self.assertEqual(new, set(files()))
+        self.assertEqual({INDEX[k]['year'] for k in entries}, set(range(1988, 2027)))
+        active = primaries()
+        pair = lambda k: (INDEX[k]['year'], INDEX[k]['teamRef'])
+        self.assertTrue(active <= entries)
+        self.assertEqual(Counter(map(pair, active)), Counter(set(map(pair, entries))))
+
+    def test_stations_and_distinct_profiles(self):
+        shapes = files()
+        for field in ('noseTrace', 'noseRoot', 'chassisLoft', 'cowlTrace'):
+            self.assertEqual(len({json.dumps(f[field]) for f in shapes.values()}), len(shapes), field)
+        for key, form in shapes.items():
+            with self.subTest(key=key):
+                loft = form['chassisLoft']
+                self.assertEqual(loft[-1][0], 1)
+                self.assertGreater(loft[0][0], 0)
+                nose = form['noseTrace']
+                self.assertTrue({0, 50, 150} <= {p[0] for p in nose})
+                self.assertEqual(nose[-1][0], 0)
+                for seq in (loft, nose[::-1], form['cowlTrace']):
+                    self.assertTrue(all(b[0] > a[0] for a, b in zip(seq, seq[1:])))
+                for _, w, z0, z1, power in loft + nose:
+                    self.assertTrue(w > 0 and z1 > z0 and 0.14 < power < 1.6)
+                for _, base, crest, half, *_ in form['cowlTrace']:
+                    self.assertGreater(crest, base)
+                    self.assertGreater(half, 0)
+
+    def test_one_construction_rule_per_year(self):
+        for year in range(1988, 2027):
+            for table, columns in [('rows', 'columns'), ('wheels', 'wheelColumns')]:
+                rows = [r for r in ENVELOPES[table] if r[0] <= year <= r[1]]
+                self.assertEqual(len(rows), 1, (table, year))
+                self.assertEqual(len(rows[0]), len(ENVELOPES[columns]))
+        for year, width in [(1992, 2150), (1993, 2000), (1998, 1800),
+                            (2017, 2000), (2025, 2000), (2026, 1900)]:
+            self.assertEqual(rules(year)['width'], width)
+        self.assertEqual(ENVELOPES['maxWheelbase'], {
+            '2022': 3600, '2023': 3600, '2024': 3600, '2025': 3600, '2026': 3400,
+        })
+
+    def test_chassis_specific_evidence(self):
+        # The F3000 adaptation in Brazil had a different engine to the F188.
+        self.assertIn('DFV 3.0', car('1988-dallara-3087').engine)
+        self.assertIn('DFZ 3.5', car('1988-dallara-f188').engine)
+        self.assertAlmostEqual(car('1990-benetton-b189b').wb, 2.690)
+        self.assertAlmostEqual(car('1995-ferrari-412t2').floorZ, .030)
+        for key, length in [('2002-arrows-a23', 4.520), ('2005-ferrari-f2004m', 4.545)]:
+            model = car(key)
+            self.assertEqual(model.evidence_type['length'], 'spec')
+            self.assertAlmostEqual(model.measurements['length'], length)
+            self.assertAlmostEqual(model.noseY - model.tailY, length, places=4)
+
+    def test_mercedes_carryover_does_not_duplicate_bodywork(self):
+        from research.modern.profile_check import measure
+        from design import HERE, load
+
+        # Mark Hughes' comparison of the two cars documents common hard
+        # points. The actual value is still an estimate from photographs.
+        a, b = map(car, ('2024-mercedes-f1-w15', '2025-mercedes-f1-w16'))
+        self.assertEqual((a.wb, a.dashY, a.headY), (b.wb, b.dashY, b.headY))
+        for field in ('noseTrace', 'chassisLoft', 'cowlTrace'):
+            self.assertNotEqual(a.form[field], b.form[field])
+        for d in (a, b):
+            entry = load(HERE / f'research/modern/dimensions/{d.year}.json')[d.id]
+            value, error, _ = entry['photo']['wheelbase']
+            self.assertLessEqual(abs(value - 1000 * d.wb), error)
+            self.assertEqual(d.evidence_type['wheelbase'], 'derived')
+            self.assertGreater(d.tolerance['wheelbase'], 0)
+            # Repositioning the cockpit changes the stations on the front tub.
+            gaps = measure(d, entry['loftGuide'], mesh=False)
+            self.assertGreaterEqual(gaps['corners'][0], 0, (d.id, gaps))
+
+    def test_wing_allowance_preserves_original_reading(self):
+        from design import group
+        from metrology import evidence
+
+        for key, wing, limit in [('2001-sauber-c20', 'wingF', 1400),
+                                 ('2020-haas-vf-20', 'wingR', 1050)]:
+            d = car(key)
+            source = evidence(key, group(d.year), d.year)
+            raw, error, _ = source['photo'][wing]
+            target = 1000 * d.measurements[wing]
+            self.assertEqual(d.evidence_type[wing], 'derived')
+            self.assertGreater(raw, limit)
+            self.assertAlmostEqual(target, limit - 1)
+            self.assertLessEqual(abs(raw - target), error)
+
+    def test_sources_and_uncertainty(self):
+        obj = SimpleNamespace(id='sample')
+        obs = dict(sources=['test'], spec={'width': [1800, 0]},
+                   photo={'width': [1790, 15, 0], 'wheelbase': [3000, 42, 0]})
+        dimensions(obj, obs)
+        self.assertEqual(obj.evidence_type, dict(width='spec', wheelbase='photo'))
+        self.assertEqual(obj.measurements, dict(width=1.8, wheelbase=3.0))
+        self.assertAlmostEqual(obj.tolerance['wheelbase'], .042)
+        with self.assertRaisesRegex(ValueError, 'source index'):
+            dimensions(obj, {**obs, 'spec': {'width': [1800, -1]}})
+        with self.assertRaisesRegex(ValueError, 'implausible'):
+            dimensions(obj, {**obs, 'photo': {'wheelbase': [3000, 0, 0]}})
+        with self.assertRaisesRegex(ValueError, 'inconsistent derivation'):
+            dimensions(obj, {**obs, 'derived': {'length': [4500, 50, 0]},
+                             'derivation': {'length': [[3000, 0], [1000, 0]]}})
+
+
+class Curves(unittest.TestCase):
+    def test_unequal_intervals_flat_and_sharp_steps(self):
+        # The closest stations are just one millimetre apart.
+        rows = [(.0, .45, .2), (.199, .55, .28), (.200, .720, .28),
+                (.205, .720, .28), (.7, .969, .15), (1.15, .81, .10)]
+        output = interpolate(rows, 20, extra=[.325])
+        self.assertIn(.325, {p[0] for p in output})
+        for row in rows:
+            self.assertIn(row, output)
+        for a, b in zip(rows, rows[1:]):
+            for x, *fields in output:
+                if a[0] <= x <= b[0]:
+                    for v, p, q in zip(fields, a[1:], b[1:], strict=True):
+                        self.assertTrue(min(p, q) - 1e-10 <= v <= max(p, q) + 1e-10)
+        with self.assertRaisesRegex(ValueError, 'Non-monotone'):
+            interpolate(rows + rows[-1:], 2)
+
+    def test_forebody_station_retention_at_all_lods(self):
+        model = SimpleNamespace(id='tub', floorZ=.045, guide={},
+                                form={'chassisLoft': [[.5, 400, 180, 555, .38], [1, 320, 220, 520, .44]]})
+        root = (1.65, .225, .225, .645, .42)
+        end = (4.15, .045, .211, .240, .82)
+        for lod in range(3):
+            model.lod = lod
+            model.level = lambda *levels: levels[model.lod]
+            result = fair(model, [root, end], root[0], 3.4, end[0])
+            self.assertEqual(result[0], root)
+            self.assertEqual(result[-1], end)
+            station = next(p for p in result if p[0] == 3.4)
+            self.assertAlmostEqual(station[1], .160)
+            self.assertAlmostEqual(station[3], .565)
+            self.assertTrue(all(q[0] > p[0] for p, q in zip(result, result[1:])))
+        model.form['chassisLoft'][-1][0] = .999
+        with self.assertRaisesRegex(ValueError, 'cockpit stations'):
+            fair(model, [root, end], root[0], 3.4, end[0])
+
+    def test_cover_uses_reference_plane_and_season_specific_shoulders(self):
+        def envelope(year, floor=.046):
+            return Envelope(SimpleNamespace(year=year, floorZ=floor, backY=1.87))
+        for year in (2004, 2019, 2020, 2022, 2023, 2025, 2026):
+            a, b = envelope(year), envelope(year, .030)
+            for x in a.stations:
+                self.assertLessEqual(a.minimum(x), a.maximum(x))
+                self.assertAlmostEqual(a.maximum(x) - b.maximum(x), .016)
+        self.assertGreater(envelope(2020).minimum(.25), envelope(2019).minimum(.25))
+        self.assertGreater(envelope(2026).minimum(.15), envelope(2025).minimum(.15))
+        self.assertEqual(envelope(1994).stations, ())
+
+
+class CompressedGeometry(unittest.TestCase):
+    def test_extra_projection_is_independent_of_build_cover(self):
+        envelope = dict(length=1810, margins={'side': -.04, 'roof': .04})
+        probes = [dict(lod=n, cover=dict(envelope, projectedAreaMm2=44998.488)) for n in range(3)]
+        check_cover(2020, probes, envelope)
+        self.assertIn('projectedAreaMm2', probes[0]['cover'])
+        with self.assertRaisesRegex(ValueError, 'cover changed'):
+            check_cover(2021, probes, dict(envelope, length=1811))
+        for area in (44990, 45100):
+            probes[-1]['cover']['projectedAreaMm2'] = area
+            with self.assertRaisesRegex(ValueError, 'projection LOD2'):
+                check_cover(2020, probes, envelope)
+
+    def exercise(self, *, nose=.04, contact=.05, side=940, wb=3400, width=1900,
+                 delta=0, drift=0):
+        measures = dict(width=width, length=wb + 1950 + delta, height=1090, wheelbase=wb,
+                        trackFront=1530, trackRear=1470, front=1190, rear=760,
+                        wingF=1800, wingR=1140, topR=902, tyreF=325, tyreR=415,
+                        diamF=700, diamR=710)
+        lateral = [-side, side]
+        shape = dict(built={**measures, 'wingF': 1800 + drift}, lod=0, lateralMm=lateral)
+        box = dict(warnings=0, triangles=124030, primitives=28,
+                   dimensions=dict(contactMm=contact, witnessErrorMm=.02,
+                                   values=measures, lateralMm=lateral),
+                   profiles={name: dict(points=200, rmsMm=.015, maxMm=error)
+                             for name, error in [('nose', nose), ('cowl', .07)]})
+        return inspect_delivery(box, shape, rules(2026), 2026)
+
+    def test_body_plane_is_not_a_tyre_boundary(self):
+        self.assertEqual(self.exercise(width=1912)['width'], 1912)
+        with self.assertRaisesRegex(ValueError, 'body lateral'):
+            self.exercise(side=951)
+
+    def test_damaged_delivery_cannot_pass(self):
+        for message, changes in [('nose profile', dict(nose=.22)), ('tyre contact', dict(contact=-.3)),
+                                 ('wheelbase', dict(wb=3401)), ('length sum', dict(delta=2)),
+                                 ('wingF LOD0', dict(drift=.42))]:
+            with self.subTest(message=message):
+                with self.assertRaisesRegex(ValueError, message):
+                    self.exercise(**changes)
+
+
+if __name__ == '__main__':
+    unittest.main()

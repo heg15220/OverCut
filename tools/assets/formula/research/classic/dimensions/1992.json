@@ -1,0 +1,293 @@
+{
+  "1992-andrea-moda-c4b": {
+    "sources": ["https://en.wikipedia.org/wiki/Andrea_Moda_C4B",
+                "https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1992-alex-caffi-andrea-moda-%C2%A9-formu-andrea-01",
+                "https://f1since81.wordpress.com/2017/09/20/andrea-moda-judd/"],
+    "spec": {"wheelbase":[2850,0],"trackFront":[1810,0],"trackRear":[1670,0]},
+    "photo": {"front":[785,90,1],"rear":[440,90,1],"topR":[950,85,1],"roof":[940,95,1],"wingF":[1420,80,2],"wingR":[980,85,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_35bd5b7997094ff59509f4b2b74ed735~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[800,176],"hubs":[629,204,115,203],"nearMinusFar":[-26,58],"frontPlate":[769,685,191],"rearPlate":[114,43,75],"tip":[785,190],"rollY":61,"tracks":[1810,1670],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":90,"rear":90,"topR":85,"roof":95},"roll":[406,61]},
+      "front": {"source":2,"src":"https://oneimagef1.wordpress.com/wp-content/uploads/2013/10/9234caffic4saf04.jpg","frame":[1028,602],"grid":[500,57],"hubs":[154,329,60,226],"frontPlate":[199,338],"rearPlate":[78,175],"tracks":[1810,1670],"scaleBase":2850,"retain":{"wingF":80,"wingR":85}}
+    },
+    "note": "Se aíslan las imágenes del C4B con el dorsal 34 y el patrocinio ELD en Kyalami. No se usó el S921 como patrón."
+  },
+  "1992-andrea-moda-s921": {
+    "sources": ["https://en.wikipedia.org/wiki/Andrea_Moda_S921",
+                "https://www.flyinglap.com.br/andrea-moda-s921/",
+                "https://www.cr-images.de/events_gallery.php?event=1992_03&page=1",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/andrea%20moda/1131",
+                "https://www.photo-finish.co.uk/product-page/hungarian-grand-prix-budapest-hungary-1992-roberto-moreno-andrea-03"],
+    "spec": {"wheelbase":[2850,0],"trackFront":[1810,0],"trackRear":[1670,0],"rimF":[304.8,1],"rimR":[414.02,1]},
+    "photo": {"front":[900,75,2],"rear":[450,75,2],"topR":[995,70,2],"roof":[995,80,2],"wingR":[1025,70,3],"wingF":[1410,95,4]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1992/1992_03/1992_03_030_1992-08-16_w0900.webp","frame":[900,600],"grid":[800,127],"sample":"1992_03_030","hubs":[231,179,637,161],"nearMinusFar":[30,26],"frontPlate":[97,187,169],"rearPlate":[647,693,55],"tip":[95,186],"rollY":60,"tracks":[1810,1670],"spans":[1400,1000],"sections":[321,430],"diameters":[637,657],"retain":{"front":75,"rear":75,"topR":70,"roof":80},"roll":[412,60]},
+      "front": {"source":3,"src":"https://cdn-02.schlegelmilch.ch/full/c/4/6/0/c460ff4ca213725785c8be6422793eba.jpg","frame":[908,607],"grid":[500,97],"sample":"92HU-C073","hubs":[89,355,116,346],"frontPlate":[111,335],"rearPlate":[155,295],"tracks":[1810,1670],"scaleBase":2850,"retain":{"wingR":70}},
+      "frontSpan": {"source":4,"src":"https://static.wixstatic.com/media/ded830_3ccbb159f0784c5d8a7340e7e7b34122~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,120],"tracks":[1810,1670],"hubs":[153,573,268,646],"frontPlate":[168,498],"rearPlate":[0,0],"scaleBase":2850,"retain":{"wingF":95}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1992-benetton-b191b": {
+    "sources": ["https://www.flyinglap.com.br/benetton-b191b/",
+                "https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1992-martin-brundle-benetton-b192-benetton-01-1",
+                "https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1992-michael-schumacher-benetton-b-benetton-01"],
+    "spec": {"wheelbase":[2880,0],"trackFront":[1818,0],"trackRear":[1720,0],"rimF":[285.75,0],"rimR":[387.35,0]},
+    "photo": {"front":[1010,100,1],"rear":[470,100,1],"topR":[955,95,1],"roof":[1000,100,1],"wingF":[1460,65,2],"wingR":[1020,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_aeef44c4593e4a3aa788328b714d3e09~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,160],"hubs":[584,260,141,255],"nearMinusFar":[-36,52],"frontPlate":[734,630,248],"rearPlate":[137,79,143],"tip":[759,234],"rollY":125,"tracks":[1818,1720],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":100,"rear":100,"topR":95,"roof":100},"roll":[393,125]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_ad9d4c9825064528bf257998302f8618~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,74],"hubs":[91,371,108,364],"frontPlate":[113,340],"rearPlate":[162,313],"tracks":[1818,1720],"scaleBase":2880,"retain":{"wingF":65,"wingR":65}}
+    },
+    "note": "Se toma la configuración anterior al B192 fotografiada en Kyalami. El archivo utiliza B192 en el título, pero el B192 aún no había debutado."
+  },
+  "1992-benetton-b192": {
+    "sources": ["https://fr.wikipedia.org/wiki/Benetton_B192",
+                "https://www.cr-images.de/events_gallery.php?event=1992_03&page=1",
+                "https://sports.yahoo.com/articles/michael-schumachers-first-race-winning-110640976.html"],
+    "spec": {"wheelbase":[2880,0],"trackFront":[1816,0],"trackRear":[1710,0]},
+    "photo": {"front":[1020,80,1],"rear":[495,80,1],"topR":[1010,75,1],"roof":[1015,85,1],"wingF":[1375,85,2],"wingR":[1035,95,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1992/1992_03/1992_03_035_1992-08-16_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1992_03_035","hubs":[255,183,646,173],"nearMinusFar":[35,33],"frontPlate":[120,218,175],"rearPlate":[652,703,69],"tip":[98,154],"rollY":66,"tracks":[1816,1710],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":80,"rear":80,"topR":75,"roof":85},"roll":[417,66]},
+      "front": {"source":2,"src":"https://s.yimg.com/os/en/motorsport_articles_445/e7a3d80ba7ec1b9ced67679ca916f7c5","frame":[1200,799],"grid":[500,60],"sample":"1E 1992","hubs":[83,413,132,369],"frontPlate":[112,387],"rearPlate":[181,320],"tracks":[1816,1710],"scaleBase":2880,"retain":{"wingF":85,"wingR":95}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1992-brabham-bt60b": {
+    "sources": ["https://www.flyinglap.com.br/brabham-bt60b/",
+                "https://www.cr-images.de/events_gallery.php?event=1992_03&page=1",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/brabham/1137"],
+    "spec": {"wheelbase":[2964,0],"trackFront":[1803,0],"trackRear":[1676,0]},
+    "photo": {"front":[990,75,1],"rear":[460,75,1],"topR":[965,70,1],"roof":[1005,80,1],"wingF":[1445,65,2],"wingR":[950,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1992/1992_03/1992_03_039_1992-08-16_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1992_03_039","hubs":[241,155,650,139],"nearMinusFar":[29,28],"frontPlate":[99,205,145],"rearPlate":[649,705,40],"tip":[95,142],"rollY":38,"tracks":[1803,1676],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":75,"rear":75,"topR":70,"roof":80},"roll":[423,38]},
+      "front": {"source":2,"src":"https://cdn-01.schlegelmilch.ch/full/c/6/2/3/c6235bbe0b5688760ac06b478c8ca50c.jpg","frame":[908,598],"grid":[500,87],"sample":"92CA-D150","hubs":[120,405,184,436],"frontPlate":[133,365],"rearPlate":[249,391],"tracks":[1803,1676],"scaleBase":2964,"retain":{"wingF":65,"wingR":65}}
+    },
+    "note": "Se conserva la ficha de FlyingLap del BT60B. La transcripción francesa da 2940 mm y una vía trasera de 1550 mm."
+  },
+  "1992-dallara-f192": {
+    "sources": ["https://en.wikipedia.org/wiki/Dallara_F192",
+                "https://www.cr-images.de/events_gallery.php?event=1992_03&page=1",
+                "https://www.goodwood.com/grr/f1/video-massage-your-ears-with-a-ferrari-f1-v12/",
+                "https://porschecarshistory.com/wp-content/old/lib/magazines/AMS/92/ams-92-03.pdf#page=38",
+                "https://auta5p.eu/vystavy/auto_moto_bologna_2024/bologna_215.php",
+                "https://porschecarshistory.com/wp-content/old/lib/magazines/formula/2003/2003_02.pdf#page=36"],
+    "spec": {"wheelbase":[2960,3],"trackFront":[1817,3],"trackRear":[1676,3]},
+    "photo": {"front":[970,80,1],"rear":[455,80,1],"topR":[955,75,1],"roof":[915,85,1],"wingF":[1415,60,2],"wingR":[1045,60,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1992/1992_03/1992_03_038_1992-08-16_w0900.webp","frame":[900,600],"grid":[800,180],"sample":"1992_03_038","hubs":[247,161,650,140],"nearMinusFar":[42,36],"frontPlate":[107,203,172],"rearPlate":[654,700,41],"tip":[102,159],"rollY":51,"tracks":[1817,1676],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":80,"rear":80,"topR":75,"roof":85},"roll":[416,51]},
+      "front": {"source":2,"src":"https://www.goodwood.com/globalassets/.road--racing/race/historic/2021/4-april/video/f1-1992-bms-dallara-192-ferrari-v12-video-goodwood-06042021.jpg?height=450&rxy=0.5%2C0.5&width=800","frame":[800,450],"grid":[500,11],"sample":"3D 1992","hubs":[66,430,95,401],"frontPlate":[101,393],"rearPlate":[152,341],"tracks":[1817,1676],"scaleBase":2960,"retain":{"wingF":60,"wingR":60}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje. Auto motor und sport y el ejemplar de Bolonia coinciden. La retrospectiva de Scuderia Italia repite la batalla y vía delantera de 1991. Se descartan los 1616 mm de vía trasera en la ficha inglesa."
+  },
+  "1992-ferrari-f92a": {
+    "sources": ["https://fr.wikipedia.org/wiki/Ferrari_F92A",
+                "https://www.flyinglap.com.br/ferrari-f92a/",
+                "https://www.cr-images.de/events_gallery.php?event=1992_03&page=1",
+                "https://mobila-carlife.jp/motorsports/462610/"],
+    "spec": {"wheelbase":[2935,0],"trackFront":[1810,0],"trackRear":[1678,0],"length":[4350,0],"width":[2135,0],"height":[978,0],"rimF":[304.8,1],"rimR":[381.0,1]},
+    "photo": {"front":[1025,90,2],"rear":[435,90,2],"topR":[990,80,2],"roof":[1020,90,2],"wingF":[1385,60,3],"wingR":[1010,60,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1992/1992_03/1992_03_045_1992-08-16_w0900.webp","frame":[900,600],"grid":[800,132],"sample":"1992_03_045","hubs":[281,171,640,144],"nearMinusFar":[51,24],"frontPlate":[158,235,167],"rearPlate":[626,679,51],"tip":[128,176],"rollY":59,"tracks":[1810,1678],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":90,"rear":90,"topR":80,"roof":90},"roll":[436,59]},
+      "front": {"source":3,"src":"https://mobila-carlife.jp/article_objects/motorsports/images/amp/YP3W3W82/s1200/jean-alesi-ferrari-f92a_l.jpg.webp","frame":[1600,1061],"grid":[500,49],"hubs":[60,437,103,431],"frontPlate":[98,392],"rearPlate":[169,365],"tracks":[1810,1678],"scaleBase":2935,"retain":{"wingF":60,"wingR":60}}
+    },
+    "note": "El cuadro francés separa la batalla del F92A de la del F92AT. Las publicaciones secundarias no son unánimes. FlyingLap propone una batalla de 2920 mm. Se conserva la de 2935 mm de la fuente de chasis elegida."
+  },
+  "1992-ferrari-f92at": {
+    "sources": ["https://www.ultimatecarpage.com/spec/8894/Ferrari-F92-AT.html",
+                "https://www.flyinglap.com.br/ferrari-f92at/",
+                "https://www.photo-finish.co.uk/product-page/japanese-grand-prix-suzuka-circuit-japan-1992-jean-alesi-ferrari-01",
+                "https://www.photo-finish.co.uk/product-page/australian-gp-adelaide-south-australia-1992-jean-alesi-fer-ferrari"],
+    "spec": {"wheelbase":[2925,0],"trackFront":[1810,0],"trackRear":[1678,0],"rimF":[304.8,1],"rimR":[381.0,1]},
+    "photo": {"front":[1015,95,2],"rear":[475,95,2],"topR":[975,105,2],"wingF":[1440,70,3],"wingR":[975,70,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://static.wixstatic.com/media/ded830_88012cae082549228cabd9fe4ce643e2~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,107],"hubs":[603,205,168,216],"nearMinusFar":[-7,93],"frontPlate":[752,660,185],"rearPlate":[161,99,100],"tip":[758,167],"rollY":68,"tracks":[1810,1678],"spans":[1400,1000],"sections":[321,428],"diameters":[637,657],"retain":{"front":95,"rear":95,"topR":105},"roll":[398,68]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_a31e669cc0ae40beb596607bfb9e2f2f~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,120],"hubs":[130,378,193,413],"frontPlate":[151,351],"rearPlate":[244,371],"tracks":[1810,1678],"scaleBase":2925,"retain":{"wingF":70,"wingR":70}}
+    },
+    "note": "El F92AT transversal tiene una ficha propia en Ultimatecarpage. Longitud y altura de la primera versión no se transfieren. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1992-fondmetal-gr01": {
+    "sources": ["https://www.flyinglap.com.br/fondmetal-gr01/",
+                "https://fondmetal.com/en/auto-f1/gr01/",
+                "https://www.photo-finish.co.uk/product-page/brazilian-gp-interlagos-sao-paulo-brazil-1992-gabriele-tarq-fondmetal-01"],
+    "spec": {"wheelbase":[2875,0],"trackFront":[1800,0],"trackRear":[1680,0]},
+    "photo": {"front":[910,75,1],"rear":[430,75,1],"topR":[990,65,1],"roof":[985,70,1],"wingF":[1435,60,2],"wingR":[1015,60,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://fondmetal.com/wp-content/uploads/2025/09/gr01-2-1024x683.webp","frame":[1024,683],"grid":[800,181],"hubs":[568,136,89,136],"nearMinusFar":[-47,12],"frontPlate":[719,624,136],"rearPlate":[80,31,20],"tip":[745,159],"rollY":17,"tracks":[1800,1680],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":75,"rear":75,"topR":65,"roof":70},"roll":[379,17]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_3665f319a5f34c3bbcd9c166259d0ea8~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,38],"hubs":[93,447,127,439],"frontPlate":[124,411],"rearPlate":[194,381],"tracks":[1800,1680],"scaleBase":2875,"retain":{"wingF":60,"wingR":60}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1992-fondmetal-gr02": {
+    "sources": ["https://www.flyinglap.com.br/fondmetal-gr02/",
+                "https://www.cr-images.de/events_gallery.php?event=1992_03&page=2",
+                "https://www.photo-finish.co.uk/product-page/french-grand-prix-magny-cours-france-1992-gabriele-tarqu-fondmetal-01",
+                "https://www.cr-images.de/events_gallery.php?event=1992_03&page=1"],
+    "spec": {"wheelbase":[2835,0],"trackFront":[1808,0],"trackRear":[1680,0]},
+    "photo": {"front":[960,70,1],"rear":[445,70,1],"topR":[1020,70,1],"wingF":[1380,110,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1992/1992_03/1992_03_051_1992-08-16_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1992_03_051","hubs":[226,157,640,150],"nearMinusFar":[15,34],"frontPlate":[83,180,147],"rearPlate":[650,701,38],"tip":[94,147],"rollY":37,"tracks":[1808,1680],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":70,"rear":70,"topR":70},"roll":[423,37]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_894d062936c04951b7247b894ba4753b~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[328,500],"grid":[500,401],"hubs":[101,438,0,0],"frontPlate":[149,412],"rearPlate":[0,0],"tracks":[1808,1680],"scaleBase":2835,"retain":{"wingF":110}},
+      "tail": {"source":3,"src":"https://www.cr-images.de/images/1992/1992_03/1992_03_048_1992-08-16_w0900.webp","frame":[900,600],"grid":[500,63],"sample":"1992_03_048","hubs":[143,302,90,366],"frontPlate":[0,0],"rearPlate":[133,330],"tracks":[1808,1680],"scaleBase":2835,"retain":{}}
+    },
+    "note": "Se usa la ficha específica de FlyingLap. Otras bases repiten la batalla del GR01. El ancho posterior se contrasta en boxes desde atrás."
+  },
+  "1992-footwork-fa13": {
+    "sources": ["https://www.flyinglap.com.br/footwork-fa13/",
+                "https://www.cr-images.de/events_gallery.php?event=1992_03&page=2",
+                "https://www.as-web.jp/f1/1304179/attachment/xpb_1026908_hires",
+                "https://porschecarshistory.com/wp-content/old/lib/magazines/AMS/92/ams-92-03.pdf#page=38",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/racing-years/879/1990s/839/1992/10"],
+    "spec": {"wheelbase":[2946,3],"trackFront":[1816,3],"trackRear":[1676,3],"length":[4445,3]},
+    "photo": {"front":[995,85,1],"rear":[465,85,1],"topR":[905,80,1],"roof":[950,85,1],"wingR":[1015,65,2],"wingF":[1430,110,4]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1992/1992_03/1992_03_055_1992-08-16_w0900.webp","frame":[900,600],"grid":[800,154],"sample":"1992_03_055","hubs":[261,174,611,161],"nearMinusFar":[32,28],"frontPlate":[137,225,157],"rearPlate":[614,657,82],"tip":[135,183],"rollY":78,"tracks":[1816,1676],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":85,"rear":85,"topR":80,"roof":85},"roll":[416,78]},
+      "front": {"source":2,"src":"https://cdn-image.as-web.jp/2026/04/01110506/XPB_1026908_HiRes.jpg","frame":[1280,854],"grid":[500,40],"hubs":[78,427,121,415],"frontPlate":[109,400],"rearPlate":[179,355],"tracks":[1816,1676],"scaleBase":2946,"retain":{"wingR":65}},
+      "transverse": {"source":4,"src":"https://cdn-00.schlegelmilch.ch/full/b/b/4/e/bb4e270ca73b109696a2aad7e561f33c.jpg","frame":[908,590],"grid":[800,97],"axle":[[246,177],[362,318]],"track":1816,"frontPlate":[[145,269],[235,381]],"retain":{"wingF":110}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje. Se utiliza la proyección transversal completa de las puntas del ala sobre el eje delantero en vista superior oblicua."
+  },
+  "1992-jordan-192": {
+    "sources": ["https://fr.wikipedia.org/wiki/Jordan_192",
+                "https://www.flyinglap.com.br/jordan-192/",
+                "https://www.cr-images.de/events_gallery.php?event=1992_03&page=2",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/jordan/1148",
+                "https://global.yamaha-motor.com/showroom/cp/collection/am_jordan192/"],
+    "spec": {"wheelbase":[2923,0],"trackFront":[1800,0],"trackRear":[1680,0],"rimF":[317.5,1],"rimR":[381.0,1],"length":[4425,4],"height":[1000,4]},
+    "photo": {"front":[975,75,2],"rear":[445,75,2],"topR":[1010,70,2],"roof":[990,80,2],"wingF":[1425,75,3],"wingR":[990,80,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1992/1992_03/1992_03_062_1992-08-16_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1992_03_062","hubs":[235,167,639,156],"nearMinusFar":[27,24],"frontPlate":[95,199,139],"rearPlate":[651,693,53],"tip":[99,190],"rollY":56,"tracks":[1800,1680],"spans":[1400,1000],"sections":[334,428],"diameters":[637,657],"retain":{"front":75,"rear":75,"topR":70,"roof":80},"roll":[406,56]},
+      "front": {"source":3,"src":"https://cdn-01.schlegelmilch.ch/full/6/d/c/b/6dcb415599bb0f9e18d565cf8f2e3f81.jpg","frame":[908,604],"grid":[500,90],"sample":"92GB-B177-A6","hubs":[142,339,171,350],"frontPlate":[157,314],"rearPlate":[210,315],"tracks":[1800,1680],"scaleBase":2923,"retain":{"wingF":75,"wingR":80}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1992-ligier-js37": {
+    "sources": ["https://www.flyinglap.com.br/ligier-js37/",
+                "https://www.cr-images.de/events_gallery.php?event=1992_03&page=2",
+                "https://www.pinterest.com/pin/581527370613691439/"],
+    "spec": {"wheelbase":[2880,0],"trackFront":[1800,0],"trackRear":[1680,0],"rimF":[279.4,0]},
+    "nominal": {"rimR":[457.2,0]},
+    "photo": {"front":[870,80,1],"rear":[455,80,1],"topR":[1005,75,1],"roof":[1000,85,1],"wingF":[1410,65,2],"wingR":[1035,70,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1992/1992_03/1992_03_068_1992-08-16_w0900.webp","frame":[900,600],"grid":[800,154],"sample":"1992_03_068","hubs":[252,192,645,176],"nearMinusFar":[42,32],"frontPlate":[126,222,181],"rearPlate":[638,695,71],"tip":[120,193],"rollY":74,"tracks":[1800,1680],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":80,"rear":80,"topR":75,"roof":85},"roll":[415,74]},
+      "front": {"source":2,"src":"https://i.pinimg.com/originals/93/c0/c0/93c0c07ebaefc3f45fb05689f87ab71a.jpg","frame":[1200,851],"grid":[500,89],"hubs":[113,418,167,426],"frontPlate":[132,378],"rearPlate":[235,393],"tracks":[1800,1680],"scaleBase":2880,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "La vía delantera aparece como trasera en la tabla inglesa. Se usa la ficha de FlyingLap para el JS37, con discrepancia sobre batalla. La anchura trasera de 18 pulgadas nombrada como llanta no deja margen para las pestañas y flancos de la rueda completa. Conservarla solo en nominal evita exceder la anchura disponible."
+  },
+  "1992-lotus-102d": {
+    "sources": ["https://fr.wikipedia.org/wiki/Lotus_102D",
+                "https://www.flyinglap.com.br/lotus-102d/",
+                "https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1992-mika-hakkinen-lotus-102d-%C2%A9-fo-lotus-02-1",
+                "https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1992-johnny-herbert-lotus-107-%C2%A9-fo-lotus-03-2"],
+    "spec": {"wheelbase":[2950,0],"trackFront":[1800,0],"trackRear":[1650,0],"rimF":[292.1,1],"rimR":[414.02,1]},
+    "photo": {"front":[870,90,2],"rear":[430,90,2],"topR":[955,85,2],"roof":[970,95,2],"wingF":[1400,60,3],"wingR":[1005,65,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://static.wixstatic.com/media/ded830_9c55b4c650764ebebb1917f1227eb40b~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,176],"hubs":[605,198,134,200],"nearMinusFar":[-7,52],"frontPlate":[745,650,216],"rearPlate":[124,67,86],"tip":[737,197],"rollY":68,"tracks":[1800,1650],"spans":[1400,1000],"sections":[308,430],"diameters":[637,657],"retain":{"front":90,"rear":90,"topR":85,"roof":95},"roll":[400,68]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_38d0d4a9d6384f068558fd076d265e0c~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,47],"hubs":[113,417,84,350],"frontPlate":[152,392],"rearPlate":[138,299],"tracks":[1800,1650],"scaleBase":2950,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1992-lotus-107": {
+    "sources": ["https://newikis.com/ja/%E3%83%AD%E3%83%BC%E3%82%BF%E3%82%B9%E3%83%BB107",
+                "https://www.flyinglap.com.br/lotus-107/",
+                "https://www.cr-images.de/events_gallery.php?event=1992_03&page=2",
+                "https://www.as-web.jp/f1/590401/attachment/039738f1409d5a9939b235d543b9db93"],
+    "spec": {"wheelbase":[2900,0],"trackFront":[1800,0],"trackRear":[1650,0],"length":[4360,0],"rimF":[292.1,1],"rimR":[414.02,1]},
+    "photo": {"front":[990,85,2],"rear":[485,85,2],"topR":[985,75,2],"roof":[1035,90,2],"wingF":[1435,70,3],"wingR":[1000,75,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1992/1992_03/1992_03_074_1992-08-16_w0900.webp","frame":[900,600],"grid":[800,159],"sample":"1992_03_074","hubs":[281,161,662,146],"nearMinusFar":[53,24],"frontPlate":[141,232,156],"rearPlate":[663,711,49],"tip":[128,169],"rollY":46,"tracks":[1800,1650],"spans":[1400,1000],"sections":[308,430],"diameters":[637,657],"retain":{"front":85,"rear":85,"topR":75,"roof":90},"roll":[437,46]},
+      "front": {"source":3,"src":"https://cdn-image.as-web.jp/2020/06/08120530/3ada0055e23fe76362f50521a824abae.jpg","frame":[1280,854],"grid":[500,84],"sample":"1E 1992","hubs":[134,345,184,374],"frontPlate":[143,312],"rearPlate":[226,341],"tracks":[1800,1650],"scaleBase":2900,"retain":{"wingF":70,"wingR":75}}
+    },
+    "note": "Tabla japonesa por versión con bibliografía del Formula Perfect Manual 107/107B, ISBN 9784499226196. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1992-march-cg911b": {
+    "sources": ["https://en.wikipedia.org/wiki/March_CG911B",
+                "https://www.flyinglap.com.br/march-cg911b/",
+                "https://www.cr-images.de/events_gallery.php?event=1992_03&page=2",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1992-paul-belmondo-ma-march-01"],
+    "spec": {"wheelbase":[2790,0],"trackFront":[1780,0],"trackRear":[1650,0],"rimF":[292.1,1],"rimR":[419.1,1]},
+    "photo": {"front":[965,85,2],"rear":[455,85,2],"topR":[930,80,2],"roof":[980,90,2],"wingF":[1470,80,3],"wingR":[995,85,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1992/1992_03/1992_03_078_1992-08-16_w0900.webp","frame":[900,600],"grid":[800,143],"sample":"1992_03_078","hubs":[256,139,613,130],"nearMinusFar":[44,31],"frontPlate":[125,219,135],"rearPlate":[606,659,42],"tip":[113,145],"rollY":33,"tracks":[1780,1650],"spans":[1400,1000],"sections":[308,435],"diameters":[637,657],"retain":{"front":85,"rear":85,"topR":80,"roof":90},"roll":[410,33]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_b0e20a76132e4e5a866296bed0eaad26~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,80],"hubs":[161,384,155,340],"frontPlate":[182,373],"rearPlate":[192,302],"tracks":[1780,1650],"scaleBase":2790,"retain":{"wingF":80,"wingR":85}}
+    },
+    "note": "FlyingLap propone una batalla de 2863 mm. Se conserva la de 2790 mm de la fuente de chasis elegida. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1992-mclaren-mp4-6b": {
+    "sources": ["https://www.flyinglap.com.br/mclaren-mp46b/",
+                "https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1992-ayrton-senna-mclaren-mp4-6-©-mclaren-08",
+                "https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1992-ayrton-senna-mclaren-mp4-6-©-mclaren-04"],
+    "spec": {"rimF":[298.45,0],"rimR":[414.02,0]},
+    "photo": {"wheelbase":[2890,285,1],"front":[1005,180,1],"rear":[450,180,1],"topR":[930,155,1],"roof":[975,170,1],"wingF":[1400,110,2],"wingR":[1040,110,2],"trackFront":[1780,105,2],"trackRear":[1660,100,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_aead54d4eae84028a69c9cb46a713a5a~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,170],"hubs":[546,182,124,163],"nearMinusFar":[-98,53],"frontPlate":[710,601,161],"rearPlate":[144,86,54],"tip":[735,179],"rollY":46,"tracks":[1780,1660],"spans":[1400,1000],"sections":[314,430],"diameters":[637,657],"diametersPx":[96,101],"retain":{"wheelbase":285,"front":180,"rear":180,"topR":155,"roof":170},"roll":[392,46]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_0b03b66127124f409b3180d54f6c888e~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,74],"hubs":[113,410,53,322],"frontPlate":[166,402],"rearPlate":[100,268],"tracks":[1780,1660],"scaleBase":2890,"retain":{"wingF":110,"wingR":110}},
+      "trackFront": {"source":2,"src":"https://static.wixstatic.com/media/ded830_0b03b66127124f409b3180d54f6c888e~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[770,71],"tyres":[[179,173,333],[633,177,338]],"diameter":637,"deflection":7,"retain":{"trackFront":105}},
+      "trackRear": {"source":2,"src":"https://static.wixstatic.com/media/ded830_0b03b66127124f409b3180d54f6c888e~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[770,71],"tyres":[[85,150,310],[494,153,313]],"diameter":657,"deflection":7,"retain":{"trackRear":100}}
+    },
+    "note": "Se ha usado la vista lateral de Senna en Kyalami para estimar la batalla por diámetros. La incertidumbre del escorzo impide usarla como cota de fábrica. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación. Las vías se estiman con las alturas aparentes de las ruedas y los diámetros orientativos de época."
+  },
+  "1992-mclaren-mp4-7a": {
+    "sources": ["https://global.honda/en/F1/machine/1992_McLarenHondaMP47A/",
+                "https://www.flyinglap.com.br/mclaren-mp47a/",
+                "https://www.cr-images.de/events_gallery.php?event=1992_03&page=2",
+                "https://www.mouse-motors.com/cars/sold/1992-mclaren-mp47-4/1091"],
+    "spec": {"wheelbase":[2974,0],"trackFront":[1824,0],"trackRear":[1669,0],"length":[4496,0],"width":[2120,0],"height":[990,0],"rimR":[414.02,1]},
+    "nominal": {"rimF":[304.8,1]},
+    "photo": {"front":[1000,85,2],"rear":[495,85,2],"topR":[995,80,2],"roof":[930,90,2],"wingF":[1430,150,3],"wingR":[1045,190,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1992/1992_03/1992_03_081_1992-08-16_w0900.webp","frame":[900,600],"grid":[800,170],"sample":"1992_03_081","hubs":[283,159,629,149],"nearMinusFar":[35,26],"frontPlate":[160,251,154],"rearPlate":[623,677,62],"tip":[167,156],"rollY":69,"tracks":[1824,1669],"spans":[1400,1000],"sections":[302,430],"diameters":[637,657],"retain":{"front":85,"rear":85,"topR":80,"roof":90},"roll":[439,69]},
+      "front": {"source":3,"src":"https://www.mouse-motors.com/blobs/Images/Cars/1091/9819bb9b-93ec-43a2-be9b-1f68f78b5e96.jpg?format=webp&height=1333&width=2000","frame":[2000,1333],"grid":[500,83],"hubs":[151,348,198,301],"frontPlate":[152,348],"rearPlate":[220,281],"tracks":[1824,1669],"scaleBase":2974,"retain":{"wingF":150,"wingR":190}}
+    },
+    "note": "Ficha de Honda de 1992. Se han priorizado sus 2974 mm frente a los 2960 mm de la transcripción francesa. La anchura delantera de 12 pulgadas nombrada como llanta no deja margen para las pestañas y flancos de la rueda completa. Conservarla solo en nominal evita exceder la anchura disponible. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1992-minardi-m191b": {
+    "sources": ["https://fr.wikipedia.org/wiki/Minardi_M191B",
+                "https://www.flyinglap.com.br/minardi-m191b/",
+                "https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1992-christian-fittipaldi-minardi-minardi-01",
+                "https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1992-christian-fittipaldi-minardi-minardi-02"],
+    "spec": {"wheelbase":[2990,0],"trackFront":[1800,0],"trackRear":[1640,0],"rimF":[292.1,1],"rimR":[414.02,1]},
+    "photo": {"front":[805,115,2],"rear":[440,115,2],"topR":[935,100,2],"roof":[985,115,2],"wingF":[1455,60,3],"wingR":[1030,65,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://static.wixstatic.com/media/ded830_267f89c9045344fdba985a0a48dd89a8~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,165],"hubs":[568,192,123,187],"nearMinusFar":[-65,54],"frontPlate":[700,615,200],"rearPlate":[126,75,80],"tip":[722,198],"rollY":61,"tracks":[1800,1640],"spans":[1400,1000],"sections":[308,430],"diameters":[637,657],"retain":{"front":115,"rear":115,"topR":100,"roof":115},"roll":[395,61]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_3fa4faa9cb0a46f69cdbaa7ee9810831~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,70],"hubs":[137,439,100,364],"frontPlate":[173,420],"rearPlate":[150,315],"tracks":[1800,1640],"scaleBase":2990,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "Se han separado las fotografías de Kyalami de las del M192, incluida la configuración de los alerones. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1992-minardi-m192": {
+    "sources": ["https://www.flyinglap.com.br/minardi-m192/",
+                "https://www.cr-images.de/events_gallery.php?event=1992_03&page=2",
+                "https://www.as-web.jp/f1/805114/attachment/asimg_1992canaca-morbidelli-minardim192-xpb1_66625a27d861d92"],
+    "spec": {"wheelbase":[2940,0],"trackFront":[1800,0],"trackRear":[1680,0]},
+    "photo": {"front":[1000,80,1],"rear":[480,80,1],"topR":[930,75,1],"roof":[950,85,1],"wingF":[1410,65,2],"wingR":[1005,70,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1992/1992_03/1992_03_088_1992-08-16_w0900.webp","frame":[900,600],"grid":[800,186],"sample":"1992_03_088","hubs":[230,137,632,132],"nearMinusFar":[30,34],"frontPlate":[89,184,132],"rearPlate":[625,689,39],"tip":[77,137],"rollY":30,"tracks":[1800,1680],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":80,"rear":80,"topR":75,"roof":85},"roll":[409,30]},
+      "front": {"source":2,"src":"https://cdn-image.as-web.jp/2022/04/16112009/asimg_1992Canaca-Morbidelli-MinardiM192-XPB1_66625a27d861d92-1280x861.jpg","frame":[1280,861],"grid":[500,82],"hubs":[69,408,100,385],"frontPlate":[104,378],"rearPlate":[161,329],"tracks":[1800,1680],"scaleBase":2940,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1992-tyrrell-020b": {
+    "sources": ["https://www.flyinglap.com.br/tyrrell-020b/",
+                "https://www.cr-images.de/events_gallery.php?event=1992_03&page=2",
+                "https://www.photo-finish.co.uk/product-page/australian-gp-adelaide-south-australia-1992-andrea-de-cesa-tyrrell",
+                "https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1992-andrea-de-cesaris-tyrrell-020-tyrrell-01"],
+    "spec": {"wheelbase":[2946,0],"trackFront":[1803,0],"trackRear":[1676,0],"rimF":[304.8,0],"rimR":[414.02,0]},
+    "photo": {"front":[995,80,1],"rear":[480,80,1],"topR":[945,75,1],"roof":[1030,85,1],"wingR":[995,70,2],"wingF":[1365,90,3]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1992/1992_03/1992_03_095_1992-08-16_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1992_03_095","hubs":[261,167,634,155],"nearMinusFar":[28,31],"frontPlate":[137,226,171],"rearPlate":[623,687,66],"tip":[120,161],"rollY":55,"tracks":[1803,1676],"spans":[1400,1000],"sections":[321,430],"diameters":[637,657],"retain":{"front":80,"rear":80,"topR":75,"roof":85},"roll":[427,55]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_1b6d87e32eb644028b10d874077225fd~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,74],"hubs":[87,329,80,298],"frontPlate":[113,312],"rearPlate":[123,252],"tracks":[1803,1676],"scaleBase":2946,"retain":{"wingR":70}},
+      "frontSpan": {"source":3,"src":"https://static.wixstatic.com/media/ded830_b28981fae2a74ebea4f1fecf9b81cd90~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,146],"tracks":[1803,1676],"hubs":[137,636,0,0],"frontPlate":[200,586],"rearPlate":[0,0],"scaleBase":2946,"retain":{"wingF":90}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1992-venturi-lc92": {
+    "sources": ["https://en.wikipedia.org/wiki/Venturi_LC92",
+                "https://www.flyinglap.com.br/venturi-lc92/",
+                "https://www.cr-images.de/events_gallery.php?event=1992_03&page=3",
+                "https://www.photo-finish.co.uk/product-page/australian-gp-adelaide-south-australia-1992-bertrand-gacho-venturi-02"],
+    "spec": {"wheelbase":[2890,0],"trackFront":[1800,0],"trackRear":[1680,0],"rimF":[292.1,1],"rimR":[412.75,1]},
+    "photo": {"front":[930,85,2],"rear":[500,85,2],"topR":[1030,80,2],"roof":[1005,90,2],"wingF":[1425,65,3],"wingR":[1030,70,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1992/1992_03/1992_03_103_1992-08-16_w0900.webp","frame":[900,600],"grid":[800,170],"sample":"1992_03_103","hubs":[260,166,644,157],"nearMinusFar":[51,35],"frontPlate":[141,222,169],"rearPlate":[651,696,51],"tip":[109,157],"rollY":51,"tracks":[1800,1680],"spans":[1400,1000],"sections":[308,429],"diameters":[637,657],"retain":{"front":85,"rear":85,"topR":80,"roof":90},"roll":[410,51]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_ecce3b8686d849c0b579cff46b40f99a~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,74],"hubs":[136,404,221,460],"frontPlate":[146,361],"rearPlate":[276,422],"tracks":[1800,1680],"scaleBase":2890,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "FlyingLap propone una batalla de 2984 mm. Se conserva la de 2890 mm de la fuente de chasis elegida. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  }
+}

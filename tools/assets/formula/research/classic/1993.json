@@ -29,6 +29,8 @@
     "shape": {"nose":"high","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.88},
     "special": ["twin-front-pylons","bargeboards"],
     "notes": "B193B de Spa. Verde de tono medio que asciende hacia la base de la tapa amarilla del motor, pliegue azul en el morro y planos delanteros amarillos bajo las dos pilastras. Par de deflectores verdes delante de los pontones, con la marca roja de caramelos Sula. A diferencia del primer B193, el rótulo del flanco rota entre varios productos del grupo Benetton. Se prioriza Nordica para el ejemplar de Bélgica.",
+    "number": "6",
+    "edition": "Patrese, dorsal 6, Spa. La ficha de Riede de aquella carrera documenta el pontón Nordica. Se toma la trasera de un coche conservado para la inscripción inferior.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1993_01&page=1","views":["rear3q","detail","rear","front3q","top"],"samples":[{"views":["rear3q","detail"],"id":"1993_01_001"},{"views":["rear"],"id":"1993_01_002"},{"views":["rear3q","detail"],"id":"1993_01_003"},{"views":["front3q","top"],"id":"1993_01_004"},{"views":["front3q"],"id":"1993_01_005"}],"note":"Spa, rótulo Nordica sobre fondo verde y planos amarillos."},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/benetton/1135","views":["side","front3q"],"samples":[{"views":["side"],"id":"93CA-A138","image":"https://cdn-01.schlegelmilch.ch/full/3/c/4/a/3c4a5914d014abda214d87fc902d87db.jpg"},{"views":["side"],"id":"93ES-B106","image":"https://cdn-02.schlegelmilch.ch/full/c/0/8/1/c081e967c607f733e368a52a2c442fa7.jpg"},{"views":["front3q"],"id":"93EU-B114","image":"https://cdn-00.schlegelmilch.ch/full/3/6/a/1/36a105ed1cb906bdc00d602fbaa3fd46.jpg"}],"note":"Primer B193B en Donington con las letras de Benetton Sportsystem de las pruebas precedentes."},
@@ -62,6 +64,7 @@
     "shape": {"nose":"low","intake":"triangle","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.93},
     "special": ["vertical-side-inlets"],
     "notes": "F93A de alerones de carbono y morro rojo bajo, truncado justo por encima del plano negro, con dorsal blanco grande. El blanco de la base de la tapa del motor se une al reborde blanco y negro de la cabina. Flanco rojo muy curvo, toma del pontón rectangular de esquinas redondeadas, ranura trasera negra y remate de pequeñas serraciones sobre la caja. Agip y Pioneer en la base de los pontones.",
+    "number": "27",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1993_01&page=1","views":["rear","detail","side","front3q","top"],"note":"Capó y pontones en el suelo del garaje. Ranura lateral y dientes de remate.","samples":[{"views":["rear","detail"],"id":"1993_01_007"},{"views":["detail"],"id":"1993_01_008"},{"views":["detail"],"id":"1993_01_009"},{"views":["rear","detail"],"id":"1993_01_010"},{"views":["side","detail"],"id":"1993_01_011"},{"views":["front3q","top"],"id":"1993_01_012"},{"views":["side"],"id":"1993_01_013"}]},
       {"url":"https://www.f1technical.net/f1db/cars/732/ferrari-f93a","views":["side"],"samples":[{"views":["side"],"image":"https://f1tcdn.net/f1db/cars/images/1993/Ferrari-2.jpg"}]},
@@ -107,8 +110,9 @@
     "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
     "labels": {"side":"TOSHIBA","cover":"Footwork","nose":"BP","rear":"JAPAN","front":"Footwork","endplate":"Footwork","cockpit":""},
     "shape": {"nose":"raised","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.946},
-    "special": ["arched-front-wing"],
-    "notes": "FA14 posterior a Interlagos. La sección de la nariz se aplana y el ala presenta una elevación central muy suave, con pala blanca y flaps rojos. Carenado central de borde rojo alrededor de la toma oval. Barras oblicuas rojas que descienden de atrás hacia delante sobre los costados blancos. La salida rectangular queda detrás de la última banda. Placa posterior blanca con la huella roja de Footwork encima del número.",
+    "special": ["twin-front-pylons"],
+    "notes": "FA14 posterior a Interlagos. Dos soportes delgados y oscuros separan la nariz aplanada de la pala blanca, de curvatura central muy suave y flaps rojos. La frontal del dorsal 9 permite distinguirlos de la quilla del FA13B. Carenado central de borde rojo alrededor de la toma oval. Barras oblicuas rojas que descienden de atrás hacia delante sobre los costados blancos. La salida rectangular queda detrás de la última banda. Placa posterior blanca con la huella roja de Footwork encima del número.",
+    "edition": "FA14 del dorsal 9. La placa trasera prolongada sobre la rueda se deja sin vinilo delante de la huella y del número.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1993_01&page=1","views":["detail","rear3q","rear","front3q","top"],"note":"Configuración mecánica posterior en el box de Spa.","samples":[{"views":["detail"],"id":"1993_01_015"},{"views":["rear3q","detail"],"id":"1993_01_016"},{"views":["rear3q","detail"],"id":"1993_01_017"},{"views":["rear","detail"],"id":"1993_01_018"},{"views":["detail"],"id":"1993_01_019"},{"views":["front3q","top"],"id":"1993_01_020"}]},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/footwork/1143","views":["front3q","side"],"note":"Spa, dorsal 10 con JAPAN en el plano superior.","samples":[{"views":["front3q"],"id":"93BE-B103","image":"https://cdn-01.schlegelmilch.ch/full/5/d/5/b/5d5b9e084aabe3f2e7636d715499d5b7.jpg"},{"views":["side"],"id":"93CA-C054-A3","image":"https://cdn-01.schlegelmilch.ch/full/4/6/2/d/462d8cf82526b742591010779425c466.jpg"}]},
@@ -165,6 +169,7 @@
     "shape": {"nose":"low","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.94},
     "special": ["high-arched-airbox"],
     "notes": "LH93 a partir del LC92. Nariz muy baja de dorso amarillo en cuña sobre azul oscuro, plano principal casi recto y flaps rojos. En el flanco, pilar rojo con F7 y hombro azul marcado por una serie de pequeñas franjas blancas. La tapa amarilla lleva una cinta verde de Central Park entre el borde posterior de la toma y el rótulo Chrysler. Placas traseras pequeñas azules sobre fondo negro y plano superior amarillo.",
+    "edition": "El F7 de la toma posterior se incorpora sin mezclar el amarillo completo del plano delantero de presentación.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1993_01&page=1","views":["rear3q","detail","rear","front3q","top"],"samples":[{"views":["rear3q","detail"],"id":"1993_01_027"},{"views":["detail"],"id":"1993_01_028"},{"views":["rear"],"id":"1993_01_029"},{"views":["front3q","top"],"id":"1993_01_030"},{"views":["front3q"],"id":"1993_01_031"}],"note":"Vista alta del flanco derecho y de la transición de color en la nariz."},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/larrousse/1149","views":["side","front"],"note":"Brasil. Placas delanteras rojas en lugar de amarillas.","samples":[{"views":["side"],"id":"93BR-B084","image":"https://cdn-00.schlegelmilch.ch/full/e/1/2/3/e1230fcdd767369cc1705af57c2eff41.jpg"},{"views":["side"],"id":"93ES-C011","image":"https://cdn-02.schlegelmilch.ch/full/7/1/5/d/715d2331fe16b566715b71ec1c4a8d63.jpg"},{"views":["side"],"id":"93GB-B014","image":"https://cdn-01.schlegelmilch.ch/full/7/8/f/5/78f564bb7125bd030b9981f578d5b198.jpg"},{"views":["front"],"id":"93PT-C196-A4","image":"https://cdn-02.schlegelmilch.ch/full/2/7/5/3/27533d89313e5a20deeea55d000abc8a.jpg"},{"views":["front"],"id":"93DE-B134-A6","image":"https://cdn-02.schlegelmilch.ch/full/1/6/e/0/16e07fedb00bef091236ee5bcbf381a5.jpg"}]},
@@ -195,6 +200,7 @@
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.995},
     "special": ["rear-deck-vents"],
     "notes": "JS39, de morro triangular con punta baja, frontal de sección curva y grandes entradas rectas en azul francés. La línea blanca que recorre la quilla se repite en los flaps y en el panel inferior de los pontones. Una línea roja delgada bordea el recuadro de Gitanes. Letras blancas de Renault en el capó, planos de ala negros y placa posterior negra con dorsal y elf en blanco. La versión especial de Hugo Pratt no es la referencia de la temporada.",
+    "edition": "Se toman los colores habituales de 1993, sin combinar la decoración especial de las últimas carreras con el vinilo estándar.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1993_01&page=1","views":["detail","rear","rear3q","front3q","top"],"note":"Suspensión posterior, sin cubierta de motor.","samples":[{"views":["detail"],"id":"1993_01_032"},{"views":["detail"],"id":"1993_01_033"},{"views":["detail"],"id":"1993_01_034"},{"views":["rear","detail"],"id":"1993_01_035"},{"views":["rear3q","detail"],"id":"1993_01_036"},{"views":["front3q","top"],"id":"1993_01_037"}]},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/ligier/1150","views":["detail","front3q"],"samples":[{"views":["detail"],"id":"93ES-N001","image":"https://cdn-01.schlegelmilch.ch/full/e/9/7/5/e97505d026e41208c5e641ffeccaf798.jpg"},{"views":["front3q"],"id":"93PT-B108-A5","image":"https://cdn-02.schlegelmilch.ch/full/7/c/1/3/7c13067602d074869d24c6570d1753fb.jpg"}]},
@@ -222,6 +228,7 @@
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.975},
     "special": ["rear-deck-vents"],
     "notes": "T93/30 de BMS Scuderia Italia. La transición de rojo a blanco se dibuja como un dentado de sierra con orla amarilla en el morro, la entrada lateral y la tapa del motor. El contorno de la toma oval es blanco. El pontón lleva Lucchini en blanco delante de Agip. Labio delantero rojo a ras de la pista y flaps casi rectos con una pequeña cuña amarilla cerca de la suspensión.",
+    "edition": "Alboreto 21. El capó sigue la versión Chesterfield. La cartela de Bossini está tomada de la configuración hermana del dorsal 22.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1993_01&page=1","views":["rear3q","front","front3q","top"],"note":"Parte posterior en el box. La dominante de color cálida se contrasta con las fotos exteriores.","samples":[{"views":["rear3q"],"id":"1993_01_038"},{"views":["front"],"id":"1993_01_039"},{"views":["front3q","top"],"id":"1993_01_040"}]},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/lola/1151","views":["cockpit"],"samples":[{"views":["cockpit"],"id":"93SA-D114-A3","image":"https://cdn-02.schlegelmilch.ch/full/3/c/7/b/3c7b44d89edb92aa8c1b66cff4adbf28.jpg"}]},
@@ -273,6 +280,7 @@
     "notes": "Estudio hipotético fuera de parrilla, basado en las proporciones del CG911B. Las búsquedas de March CG911C, Lammers, Gounon y Kyalami 1993 no permiten identificar imágenes fiables del C. La documentación sobre los coches retenidos en Johannesburgo tampoco confirma la decoración. El turquesa se toma como guía del B, sin dorsal, logotipos ni interpretación del proyecto M93.",
     "confidence": "hypothetical",
     "wheelbaseEstimateM": 2.79,
+    "edition": "Estudio en un solo tono. La fuente de Evro Publishing documenta la adaptación sobre chasis anteriores. Sin evidencia de los patrocinadores ni de la forma exacta del CG911C.",
     "sources": [
       {"url":"https://www.unracedf1.com/march-cg911c-march-m93-march-921/","views":[],"note":"Historia del proyecto y ausencia de evidencia fotográfica fiable del C."},
       {"url":"https://rmsothebys.com/auctions/tv16/lots/r1094-1991-march-cg911b-formula-1/","views":[],"note":"Solo referencia indirecta. Vistas elevadas del CG911B-05 sin decoración, con los laterales y las aletas del fondo descubiertos."},
@@ -320,6 +328,7 @@
     "special": ["rear-deck-vents"],
     "notes": "C12 de Mónaco con pintura grafito brillante, muy oscura, y una inscripción blanca discreta de Mercedes-Benz. La nariz baja toca una pala blanca de contorno en V. Ambas alas blancas comparten placas negras, las posteriores con Liqui Moly y número grande. Los pequeños espejos rojos del dorsal 30 contrastan con los amarillos del 29. En Spa se añadiría Lighthouse encima de la inscripción del capó.",
     "number": "30",
+    "edition": "Wendlinger 30, Mónaco. Espejos rojos, sin Lighthouse.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1993_01&page=2","views":["detail","rear3q","rear","front3q","top"],"samples":[{"views":["detail"],"id":"1993_01_059"},{"views":["rear3q","detail"],"id":"1993_01_060"},{"views":["rear"],"id":"1993_01_061"},{"views":["front3q","top"],"id":"1993_01_063"}],"note":"Admisión y unión al cambio a la vista en la versión con Lighthouse."},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/sauber/1165","views":["detail","side"],"samples":[{"views":["detail"],"id":"93MC-B054","image":"https://cdn-01.schlegelmilch.ch/full/a/1/6/4/a16471556c89deac830da80040927d89.jpg"},{"views":["detail"],"id":"93MC-F046","image":"https://cdn-02.schlegelmilch.ch/full/3/3/6/e/336e623a0b7380ea2a803f76c1773a84.jpg"},{"views":["side"],"id":"93SA-A136-A5","image":"https://cdn-02.schlegelmilch.ch/full/7/3/1/2/73128a568ae19ed25b282f395acb9b8b.jpg"},{"views":["side"],"id":"93BR-B030","image":"https://cdn-01.schlegelmilch.ch/full/8/2/d/8/82d87997fe789eae186bbadf533c8eb3.jpg"}],"note":"Brasil. Retrovisor amarillo del segundo juego de decoración."},
@@ -351,6 +360,7 @@
     "special": ["anhedral-wing"],
     "notes": "020C de Mónaco, con la banda blanca circunscrita a la base del capó. El azul oscuro recubre todo el morro y los dos hombros hasta el cockpit, con un labio blanco fino por debajo y dorsal 4 blanco. Calbee y Yamaha entre la cubierta roja y la base de color azul. La cresta del ala delantera es muy acusada y el borde exterior blanco forma una V en torno al morro. Zaga y conductos internos aproximados.",
     "number": "4",
+    "edition": "Dorsal 4 de De Cesaris en Mónaco. El límite de la tapa corta la banda antes del cockpit, a diferencia del 021.",
     "sources": [
       {"url":"https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1993-andrea-de-cesari-tyrrell-06","views":["front"],"note":"Mónaco, coche de Katayama con pequeño filete claro bajo el morro.","samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_cac3686d27844e81bbfb4953dc5a1173~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1993-andrea-de-cesari-tyrrell-05","views":["front3q"],"samples":[{"views":["front3q"],"image":"https://static.wixstatic.com/media/ded830_98157d78bf7048caa7d7287b175a2a1f~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
@@ -371,6 +381,7 @@
     "shape": {"nose":"raised","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.9},
     "special": ["anhedral-wing"],
     "notes": "021 de Spa, con la banda blanca del carenado prolongada sobre el cockpit en forma de U casi hasta el morro. La transición azul curva sustituye el borde más recto del 020C. Área de radiadores estrechada en la mitad posterior. El ala delantera conserva la cresta invertida y los flaps rojos Cabin. En esta versión el nombre del constructor se muestra en blanco sobre el plano posterior negro.",
+    "edition": "021 del dorsal 3 con Tyrrell en los pontones. La decoración con Club Angle en los laterales corresponde a otras carreras.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1993_01&page=2","views":["detail","rear3q","front3q","top"],"samples":[{"views":["detail"],"id":"1993_01_064"},{"views":["rear3q","detail"],"id":"1993_01_065"},{"views":["rear3q","detail"],"id":"1993_01_066"},{"views":["detail"],"id":"1993_01_067"},{"views":["detail"],"id":"1993_01_068"},{"views":["rear3q"],"id":"1993_01_069"},{"views":["front3q","top"],"id":"1993_01_071"},{"views":["front3q"],"id":"1993_01_072"}],"note":"Spa, dorsal 4 desde la tribuna con el contorno del cockpit."},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/tyrrell/1172","views":["front3q","detail"],"samples":[{"views":["front3q"],"id":"93IT-B116","image":"https://cdn-00.schlegelmilch.ch/full/e/7/5/f/e75f57f5f91a543b559035f6e45dd27a.jpg"},{"views":["detail"],"id":"93GB-B019","image":"https://cdn-02.schlegelmilch.ch/full/c/6/d/6/c6d63afe3e59a3107d0edeb81fffeb62.jpg"}]},
@@ -384,9 +395,9 @@
     ]
   },
   "1993-williams-fw15c": {
-    "colors": ["#21396B","#F9F9F4","#F1BF32","#101722"],
+    "colors": ["#102E6C","#F9F9F6","#F4B100","#0C1422"],
     "pattern": "belt",
-    "paint": {"nose":"base","top":"accent","tub":"base","pod":"second","cover":"accent","fin":"accent","frontWing":"white","rearWing":"second","frontEnd":"base","rearEnd":"base","mirror":"accent","rim":"black"},
+    "paint": {"nose":"base","top":"cover","tub":"base","pod":"second","cover":"accent","fin":"accent","frontWing":"base","rearWing":"carbon","frontEnd":"base","rearEnd":"base","mirror":"accent","rim":"black","airboxTone":"cover"},
     "labels": {"side":"Canon","cover":"Camel","nose":"elf","rear":"Canon","front":"Canon","endplate":"SEGA","cockpit":"RENAULT"},
     "shape": {"nose":"raised","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.921},
     "special": ["arched-front-wing"],

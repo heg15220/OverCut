@@ -2,11 +2,13 @@
   "1995-benetton-b195": {
     "colors": ["#4098CC","#16396A","#F6DB27","#0D1D33"],
     "pattern": "sweep",
-    "paint": {"nose":"base","top":"white","tub":"base","pod":"accent","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"second","rearEnd":"base","mirror":"base","rim":"silver"},
+    "paint": {"nose":"base","top":"white","tub":"base","pod":"accent","cover":"base","fin":"base","frontWing":"white","rearWing":"second","frontEnd":"second","rearEnd":"second","mirror":"second","rim":"silver","deck":"second"},
     "labels": {"side":"Bitburger","cover":"MILD SEVEN","nose":"MILD SEVEN","rear":"MILD SEVEN","front":"MILD SEVEN","endplate":"BENETTON","cockpit":"Kickers"},
     "shape": {"nose":"high","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.88},
     "special": ["twin-front-pylons","bargeboards"],
     "notes": "B195 con V10 Renault. Capó azul cielo sobre el borde azul medianoche y banda superior de patrocinadores blanca. El panel amarillo de Bitburger llena el pontón delante de la rueda trasera. Grandes deflectores azul celeste con placa blanca Renault y dos pilastras casi verticales suspenden el morro alto. Franja roja en el extremo de la punta, cara delantera azul claro del alerón y centro de las llantas en aluminio.",
+    "number": "1",
+    "edition": "Variante azul y amarilla del dorsal 1. Se usa el rotulado Bitburger que figura en la documentación de carrera, con referencias de ambos pilotos para las caras menos accesibles.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1995_06&page=1","views":["front3q","top","front","side"],"samples":[{"views":["front3q"],"id":"1995_06_001"},{"views":["front3q","top"],"id":"1995_06_002"},{"views":["front"],"id":"1995_06_003"},{"views":["side"],"id":"1995_06_004"}],"note":"Perfil de referencia. El puente claro y el blanco del deflector rodean a Renault por dos veces."},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/benetton/1135","views":["rear","side","front","rear3q","detail"],"samples":[{"views":["rear"],"id":"95PT-Test_X003","image":"https://cdn-02.schlegelmilch.ch/full/f/a/1/5/fa1564a901b10beaa746abb89c5c6418.jpg"},{"views":["side"],"id":"95BR-A028","image":"https://cdn-01.schlegelmilch.ch/full/b/e/3/6/be362ddda288137e53d718678c33b3f9.jpg"},{"views":["rear"],"id":"95AR-D150","image":"https://cdn-02.schlegelmilch.ch/full/7/1/3/b/713bff04f4ef690759f996d034d26882.jpg"},{"views":["front"],"id":"95AR-D132","image":"https://cdn-01.schlegelmilch.ch/full/c/a/f/3/caf328a2dae75a9964ab7b8c148c631b.jpg"},{"views":["rear3q"],"id":"95AR-B135","image":"https://cdn-01.schlegelmilch.ch/full/5/5/0/5/55058c205236476d9f968e637781185a.jpg"},{"views":["side"],"id":"95BR-A013","image":"https://cdn-01.schlegelmilch.ch/full/8/0/0/0/8000c7d53ce6579145fe8f115aacc1a0.jpg"},{"views":["detail"],"id":"95BE-A160","image":"https://cdn-01.schlegelmilch.ch/full/b/b/f/3/bbf3b6f244e0c50b98fbf9bb368ee1e5.jpg"}],"note":"Vista trasera en Argentina con el rótulo de Mild Seven."},
@@ -40,6 +42,7 @@
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.915},
     "special": ["rear-deck-vents"],
     "notes": "Último Ferrari V12 de la serie. La nariz baja integrada en el plano delantero se curva hacia la pista. Los radiadores presentan un contorno muy cuadrado y una pestaña horizontal proyectada hacia el borde del cockpit. Fondo rojo uniforme, entradas altas y agudas, placas negras con filetes amarillos y dorsal blanco en el morro. Pioneer por detrás de Agip en el hombro lateral. Abertura grande en la zaga bajo el alerón.",
+    "number": "27",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1995_06&page=1","views":["front3q","side","cockpit","detail","top"],"samples":[{"views":["front3q"],"id":"1995_06_005"},{"views":["side"],"id":"1995_06_006"},{"views":["cockpit","detail"],"id":"1995_06_007"},{"views":["front3q","top"],"id":"1995_06_008"}],"note":"Escotadura de la cabina, elevación del borde del pontón y boca de la caja de aire."},
       {"url":"https://commons.wikimedia.org/wiki/File:Ferrari_412T2_2008_Goodwood.jpg","views":["side"],"samples":[{"views":["side"],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Ferrari_412T2_2008_Goodwood.jpg/250px-Ferrari_412T2_2008_Goodwood.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
@@ -74,6 +77,7 @@
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.92},
     "special": ["bargeboards"],
     "notes": "FA16 de Spa, con la segunda disposición de colores de 1995. El morro y la pala delantera son rojos con marca amarilla Hype. Acabado blanco sobre los radiadores, diamantes rojos de distinto tamaño en las uniones y rótulo Unimat en negro. Toma de motor azul oscuro sobre un trapecio blanco, zaga azul y roja y grandes carteles en los dos deflectores delanteros blancos. En las primeras pruebas se invirtieron el azul y el rojo de la admisión.",
+    "edition": "Papis 9, configuración de Spa de la segunda parte de la temporada. La trasera azul y el diamante rojo se separan de los colores de presentación. La R del deflector es compatible con el suministrador Ricardo. Se omite la línea superior ilegible.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1995_06&page=1","views":["front3q","top","side"],"samples":[{"views":["front3q"],"id":"1995_06_009"},{"views":["front3q","top"],"id":"1995_06_010"},{"views":["side"],"id":"1995_06_011"},{"views":["side"],"id":"1995_06_012"}],"note":"Toma alta de Spa con morro rojo y parte trasera azul de Hype."},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/footwork/1143","views":["side"],"samples":[{"views":["side"],"id":"95ES-B012","image":"https://cdn-00.schlegelmilch.ch/full/0/f/8/c/0f8c763d523948ad0fbdf12f49e13a88.jpg"}]},
@@ -110,6 +114,7 @@
     "shape": {"nose":"raised","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.95},
     "special": ["twin-front-pylons","bargeboards"],
     "notes": "FG01 de segunda mitad de 1995. Amarillo limón con llantas verde vivo, flancos rectos azul marino y Arisco en blanco y rojo sobre las placas delanteras laterales. El ancho morro amarillo termina por encima de dos pequeñas pilastras muy juntas y un plano delantero recto con flaps azules. La toma oval se cierra con una cresta blanca y cinta azul. Se diferencia de la versión inicial sin caja de aire y con pala arqueada.",
+    "edition": "Diniz 21 con el morro elevado de las últimas salidas. Se evita mezclar la trompa baja con los deflectores de la actualización.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1995_06&page=1","views":["cockpit","front3q","detail","top"],"samples":[{"views":["cockpit"],"id":"1995_06_013"},{"views":["front3q"],"id":"1995_06_014"},{"views":["detail"],"id":"1995_06_015"},{"views":["front3q","top"],"id":"1995_06_016"}],"note":"Rótulos del lateral en Spa y escalón del arranque del pontón."},
       {"url":"https://commons.wikimedia.org/wiki/File:1996_San_Marino_Andrea_Montermini.jpg","views":["front3q"],"samples":[{"views":["front3q"],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/1996_San_Marino_Andrea_Montermini.jpg/250px-1996_San_Marino_Andrea_Montermini.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
@@ -139,6 +144,7 @@
     "shape": {"nose":"low","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.95},
     "special": ["bargeboards","arched-front-wing"],
     "notes": "Jordan 195 con motor Peugeot. Franja superior blanca desde la punta hasta el borde del cockpit, siguiendo el vértice de las alas. Los laterales azul profundo de la base de la toma se funden en verde petróleo y terminan en la franja blanca curvada de Beta. Coronación de la toma en rojo Total y línea blanca con Serra. El filo amarillo del alerón anterior recorre toda la anchura, con flaps rojos y aletas verdes.",
+    "edition": "Barrichello 14, Spa. La cámara posterior inclinada se reproduce sobre la toma. El rótulo cursivo del habitáculo se interpreta como Vitsan por su forma en el detalle 1995_06_018. La banda inferior recoge Scania, Control Techniques y Unipart.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1995_06&page=1","views":["side","cockpit","detail","front3q"],"note":"Spa. Forma del tapizado blanco de las tapas de cabina y del deflector delantero.","samples":[{"views":["side"],"id":"1995_06_017"},{"views":["cockpit"],"id":"1995_06_018"},{"views":["detail"],"id":"1995_06_019"},{"views":["front3q"],"id":"1995_06_020"}]},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/jordan/1148","views":["side","detail","front3q","top","front"],"samples":[{"views":["side"],"id":"95BR-B152","image":"https://cdn-00.schlegelmilch.ch/full/c/6/2/d/c62dc4be02216986f9d38c66de1dd004.jpg"},{"views":["side"],"id":"95FR-G117","image":"https://cdn-02.schlegelmilch.ch/full/5/0/3/b/503b92d411a8867efe393eff5a0b0d92.jpg"},{"views":["detail"],"id":"95BR-F006","image":"https://cdn-01.schlegelmilch.ch/full/8/7/2/9/872968db404f50ec3592cfdd51e962d8.jpg"},{"views":["front3q","top"],"id":"95IT-D142","image":"https://cdn-01.schlegelmilch.ch/full/3/f/7/9/3f799f569e5fe3bc75139562d8f2bd66.jpg"},{"views":["front"],"id":"95FR-D112","image":"https://cdn-02.schlegelmilch.ch/full/9/3/d/3/93d342f0f9f3f0bbb38344e8d0890360.jpg"},{"views":["side"],"id":"95BR-B161","image":"https://cdn-00.schlegelmilch.ch/full/e/4/8/b/e48ba6a7e4266fecfbdb3f6630dd3da2.jpg"}],"note":"Entrada al box de Monza. Geometría central del ala y distribución del color amarillo."},
@@ -176,6 +182,7 @@
     "special": [],
     "notes": "Estudio volumétrico hipotético en gris sin emblemas, pilotos ni dorsal. La búsqueda de Larrousse LH95 y de la posible colaboración con DAMS no permite confirmar ni siquiera un chasis terminado. Las imágenes de un monocasco negro asociado al intento de fusión corresponden al DAMS GD-01 y no se usan como vistas del Larrousse. Las formas y la paleta se proponen únicamente para un anexo fuera del juego.",
     "confidence": "hypothetical",
+    "edition": "Estudio gris. El archivo independiente de Larrousse describe el proyecto como no construido. No se asigna una decoración de carrera hipotética.",
     "sources": [
       {"url":"https://www.unracedf1.com/larrousse-last-months-as-team/","views":[],"note":"Cronología del programa y de las conversaciones con DAMS. El autor no encuentra pruebas de que se fabricara el LH95."},
       {"url":"https://www.autosport.com/f1/news/how-larrousses-demise-30-years-ago-foreshadowed-french-involvement-in-f1/10695855/","views":[],"note":"Autosport sitúa la ruptura antes de la entrega de los planos."},
@@ -190,6 +197,7 @@
     "shape": {"nose":"high","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.935},
     "special": ["twin-front-pylons","bargeboards"],
     "notes": "JS41 de Spa, azul eléctrico profundo con entradas de aire muy altas y apoyos delanteros verticales estrechos. A la mitad de los laterales del capó aparece una pequeña cuña blanca de Mugen Honda. El emblema dorado junto a Gitanes se repite en los dos niveles de las alas y en los pontones. Speedy en rojo sobre el deflector azul. Llantas doradas y parte inferior de la placa delantera Kickers en rojo.",
+    "edition": "Brundle 25, Spa. Speedy en los deflectores y bajo el rombo, Kickers sobre el borde rojo delantero y el motor V10 sobre el trapecio blanco de la cubierta.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1995_06&page=1","views":["side","front3q","top"],"note":"Planta oblicua. Frente alto y estrecho y curvatura de la tapa.","samples":[{"views":["side"],"id":"1995_06_021"},{"views":["front3q","top"],"id":"1995_06_022"},{"views":["front3q"],"id":"1995_06_023"},{"views":["front3q"],"id":"1995_06_024"}]},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/ligier/1150","views":["side","front3q","front"],"samples":[{"views":["side"],"id":"95BR-B129","image":"https://cdn-00.schlegelmilch.ch/full/1/e/7/e/1e7e629fda0385ad299eac8c5139b153.jpg"},{"views":["side"],"id":"95BR-B124","image":"https://cdn-02.schlegelmilch.ch/full/c/1/1/2/c11264b76511489a622a36d7cc9236e6.jpg"},{"views":["front3q"],"id":"95ES-B002","image":"https://cdn-01.schlegelmilch.ch/full/e/2/c/3/e2c3fedafd25abf61af4a9b62bf8e03a.jpg"},{"views":["front"],"id":"95FR-E067","image":"https://cdn-01.schlegelmilch.ch/full/a/a/5/d/aa5dbb27c09c338d92b218bcefb0cfcc.jpg"},{"views":["front3q"],"id":"95IT-B147","image":"https://cdn-00.schlegelmilch.ch/full/1/d/1/6/1d16ae40d82d32e417a3fbe18e51beed.jpg"}]},
@@ -217,11 +225,13 @@
   "1995-mclaren-mp4-10": {
     "colors": ["#F9F9F6","#FF3627","#13151B","#101620"],
     "pattern": "chevron",
-    "paint": {"nose":"base","top":"second","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
+    "paint": {"nose":"base","top":"second","tub":"second","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
     "labels": {"side":"Mobil 1","cover":"Marlboro","nose":"Mobil 1","rear":"Marlboro","front":"GOODYEAR","endplate":"ABAC","cockpit":"Mercedes-Benz"},
     "shape": {"nose":"high","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.86},
     "special": ["twin-front-pylons","bargeboards","mid-wing"],
     "notes": "MP4/10 de las dos primeras pruebas del año. Pequeña ala horizontal adicional de color rojo y blanco sobre la toma de aire. Morro hueco de extremos planos y dos soportes muy próximos sobre el ala blanca. La cabina es más estrecha que la del B y el conducto del motor mantiene poca altura hasta la base del alerón adicional. Chevrones rojos en torno al cockpit y por detrás de Mobil 1, con Mercedes-Benz en negro bajo Marlboro.",
+    "number": "8",
+    "edition": "Dorsal 8 de Häkkinen con ala transversal. Configuración de Brasil, antes de introducir el chasis B.",
     "sources": [
       {"url":"https://www.photo-finish.co.uk/product-page/argentine-grand-prix-buenos-aires-argentina-1995-mika-ha-mclaren-02","views":["front"],"note":"Buenos Aires. El ala adicional con el nombre del patrocinador es claramente visible por encima de la toma central.","samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_3a613b9c2a0646e3a025fd692b4d019c~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/brazilian-gp-interlagos-sao-paulo-brazil-1995-mika-hakkinen-mclaren","views":["side"],"note":"Interlagos, dorsal 8. Recorrido de los cheurones y altura real del morro.","samples":[{"views":["side"],"image":"https://static.wixstatic.com/media/ded830_db7c3b99401a41209645c782e0eb9759~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
@@ -241,12 +251,14 @@
   "1995-mclaren-mp4-10b": {
     "colors": ["#FAF9F5","#FC382D","#15171A","#0D1119"],
     "pattern": "chevron",
-    "paint": {"nose":"base","top":"second","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
+    "paint": {"nose":"base","top":"second","tub":"second","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
     "labels": {"side":"Mobil 1","cover":"Marlboro","nose":"Mobil 1","rear":"Marlboro","front":"GOODYEAR","endplate":"ABAC","cockpit":"Mercedes-Benz"},
     "shape": {"nose":"high","intake":"oval","pod":"square","fin":"none","exhaust":"low"},
     "special": ["twin-front-pylons","bargeboards","vertical-side-inlets"],
     "notes": "MP4/10B de Spa. Habitáculo ensanchado, túnel lateral en la parte roja tras Mobil 1 y doble apoyo vertical del morro. Con esta carga aerodinámica no se monta la aleta sobre la admisión vista en Mónaco. Carteles en negro y rojo, pequeño escudo Courtaulds en los deflectores blancos y zona de Mercedes-Benz debajo de Marlboro sin rastros de Peugeot. Ruedas y llantas negras.",
     "wheelbaseEstimateM": 2.86,
+    "number": "7",
+    "edition": "Dorsal 7 de Blundell. Vista de ala trasera estimada en las tomas de menor resolución.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1995_06&page=1","views":["front3q","side","cockpit"],"samples":[{"views":["front3q"],"id":"1995_06_025"},{"views":["side"],"id":"1995_06_026"},{"views":["front3q"],"id":"1995_06_027"},{"views":["front3q"],"id":"1995_06_028"},{"views":["cockpit"],"id":"1995_06_029"}],"note":"Coche número 8 de Häkkinen en Spa. Cámara de televisión, abertura y anclaje de los espejos."},
       {"url":"https://commons.wikimedia.org/wiki/File:McLaren_Formula_One_Cars_(25778343418).jpg","views":["front3q"],"samples":[{"views":["front3q"],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/McLaren_Formula_One_Cars_%2825778343418%29.jpg/250px-McLaren_Formula_One_Cars_%2825778343418%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
@@ -274,13 +286,15 @@
   "1995-mclaren-mp4-10c": {
     "colors": ["#F7F9F5","#FB392C","#1B191F","#0D131C"],
     "pattern": "chevron",
-    "paint": {"nose":"base","top":"second","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
+    "paint": {"nose":"base","top":"second","tub":"second","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
     "labels": {"side":"Mobil 1","cover":"Marlboro","nose":"Mobil 1","rear":"Marlboro","front":"GOODYEAR","endplate":"ABAC","cockpit":"Mercedes-Benz"},
     "shape": {"nose":"high","intake":"oval","pod":"square","fin":"none","exhaust":"low"},
     "special": ["twin-front-pylons","bargeboards","extra-diffuser-strakes"],
     "notes": "MP4/10C del dorsal 7 en Estoril. Sin aleta encima de la toma, rojo del segundo chevrón adelantado para acompañar el estrechamiento de la cola y las entradas de refrigeración. La revisión comprende la parte posterior de los pontones, la caja y los brazos de suspensión, con un par de láminas añadidas a cada lado del difusor. Se usa el perfil de Blundell y se conserva la escala estimada del B. El detalle del fondo no es visible en las tomas de carrera.",
     "confidence": "partial",
     "wheelbaseEstimateM": 2.86,
+    "number": "7",
+    "edition": "Dorsal 7 de Blundell. Vista de ala trasera estimada en las tomas de menor resolución.",
     "sources": [
       {"url":"https://www.photo-finish.co.uk/product-page/portuguese-gp-estoril-portugal-1995-mark-blundell-mclaren-m-mclaren-01","views":["front"],"note":"Estoril, dorsal 7. Pala blanca, chevrones exteriores y caja sin ala adicional.","samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_f605a5ac42844787aa9562807170f217~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/portuguese-gp-estoril-portugal-1995-mark-blundell-mclaren-m-mclaren-02","views":["side"],"note":"Blundell, lateral derecho en Portugal. Cuerpo trasero y límite del patrocinio.","samples":[{"views":["side"],"image":"https://static.wixstatic.com/media/ded830_5bb7e41443904c708e0fd662a0cbc4c3~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
@@ -357,6 +371,7 @@
     "shape": {"nose":"raised","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.92},
     "special": [],
     "notes": "Sauber C14 en azul muy oscuro de apariencia violácea, punta por encima del plano principal blanco y alas marcadas por Red Bull y Petronas. La marca del patrocinador recorre el pontón en rojo con orla blanca. Encima, el toro rojo ante un disco amarillo toca la boca del conducto de admisión y deja un espacio para el óvalo Ford. Diferentes colores de espejos, amarillo para el coche de Frentzen en Spa.",
+    "edition": "Frentzen 29, Spa. La figura del capó se dibuja orientada hacia el borde de la toma en las dos caras.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1995_06&page=1","views":["front3q","side","cockpit","rear3q"],"samples":[{"views":["front3q"],"id":"1995_06_038"},{"views":["side"],"id":"1995_06_039"},{"views":["cockpit"],"id":"1995_06_040"},{"views":["rear3q"],"id":"1995_06_041"},{"views":["front3q"],"id":"1995_06_042"}],"note":"Spa, configuración de la zaga del dorsal 30."},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/sauber/1165","views":["front3q","rear3q","top","side"],"samples":[{"views":["front3q"],"id":"95ES-D106","image":"https://cdn-02.schlegelmilch.ch/full/2/b/6/0/2b6026a647db146ea74bf55ce1c825a3.jpg"},{"views":["front3q"],"id":"95AR-C156","image":"https://cdn-01.schlegelmilch.ch/full/3/8/3/1/38312c72e5ec275608bca5efc6f7109d.jpg"},{"views":["front3q"],"id":"95IT-C188","image":"https://cdn-01.schlegelmilch.ch/full/5/4/3/2/54327e6a26e18e32ab9bdce7961ed75c.jpg"},{"views":["rear3q","top"],"id":"95EU-B061","image":"https://cdn-02.schlegelmilch.ch/full/2/b/8/a/2b8a4f32ab20cfac85dde06f2b4e1c9a.jpg"},{"views":["side"],"id":"95DE-C014","image":"https://cdn-01.schlegelmilch.ch/full/3/2/d/5/32d542ef8e5147354d581718d8d49835.jpg"}],"note":"Monza. Módulos aerodinámicos y morro levantado sin deflectores verticales grandes."},
@@ -384,13 +399,14 @@
     ]
   },
   "1995-simtek-s951": {
-    "colors": ["#5B4D97","#28234A","#75D3E5","#101625"],
+    "colors": ["#48437F","#272257","#36B6C0","#101625"],
     "pattern": "sweep",
     "paint": {"nose":"base","top":"base","tub":"second","pod":"base","cover":"base","fin":"base","frontWing":"carbon","rearWing":"carbon","frontEnd":"base","rearEnd":"base","mirror":"accent","rim":"black"},
     "labels": {"side":"MTV","cover":"TENORAS","nose":"MTV","rear":"BARBARA","front":"BARBARA","endplate":"BRAKES","cockpit":""},
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.8},
     "special": ["bargeboards","arched-front-wing"],
     "notes": "S951 con el dorsal 11 de Simtek, morro muy alargado y bajo hasta el centro de un ala de carbono negro con pequeños detalles dorados. Sobre el violeta medio destaca la tapa blanca de la toma oval y una cinta más clara que se curva detrás de los radiadores hasta el difusor. Logotipos MTV, espejos color menta y grandes carteles de Barbara en amarillo sobre negro en la versión de Montecarlo.",
+    "edition": "Se representa el dorsal 11 con el panel XTC y las dos figuras MTV basándose en las tomas de comienzos de 1995.",
     "sources": [
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/simtek/1167","views":["front","front3q","top","detail","side"],"samples":[{"views":["front"],"id":"95MC-D185","image":"https://cdn-00.schlegelmilch.ch/full/e/6/5/c/e65c5094dae6609e6d0f2babb284069a.jpg"},{"views":["front3q","top"],"id":"95MC-D186","image":"https://cdn-00.schlegelmilch.ch/full/0/7/d/4/07d431da219cf02352d4a4e8fa00e23e.jpg"},{"views":["detail"],"id":"95AR-C192","image":"https://cdn-01.schlegelmilch.ch/full/b/f/b/9/bfb9d01e65769f28a79b8638e584f1f8.jpg"},{"views":["side"],"id":"95ES-B025","image":"https://cdn-01.schlegelmilch.ch/full/7/1/7/5/7175a42dfe0c81e5017f03ea50041f9e.jpg"}],"note":"Dorsal 11 en Mónaco. Vista superior izquierda útil para los dos tonos de violeta y los escapes."},
       {"url":"https://commons.wikimedia.org/wiki/File:F1_category_at_the_2026_Adelaide_Motorsport_Festival_(028A7063).jpg","views":["rear3q"],"note":"Zaga en tres cuartos. Unión del cuerpo con la caja de cambios.","samples":[{"views":["rear3q"],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/F1_category_at_the_2026_Adelaide_Motorsport_Festival_%28028A7063%29.jpg/250px-F1_category_at_the_2026_Adelaide_Motorsport_Festival_%28028A7063%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
@@ -427,6 +443,7 @@
     "shape": {"nose":"low","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.89},
     "special": ["bargeboards"],
     "notes": "023 Yamaha de 1995. El largo morro de hormiguero desciende entre dos superficies blancas independientes con pestaña de carbono. El azul de la cubierta delantera continúa hasta la tapa del motor y allí asciende hacia la toma sobre el arco. Un creciente azul celeste bajo el cockpit aligera la frontera blanca. Letras de Nokia sobre los radiadores en su parte delantera y con gran inclinación sobre el capó, Club Angle en los deflectores.",
+    "edition": "Dorsal 3 con banda Nokia oblicua, Club Angle en el pontón y Mild Seven junto a la visera. La rotulación pequeña de los deflectores se interpreta de las vistas de Spa.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1995_06&page=1","views":["front3q","side"],"samples":[{"views":["front3q"],"id":"1995_06_043"},{"views":["side"],"id":"1995_06_044"},{"views":["side"],"id":"1995_06_045"}],"note":"Dorsal 4 en Spa. Perfil derecho de la boca y curva del azul alrededor del habitáculo."},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/tyrrell/1172","views":["front3q","top","rear3q","side","front"],"samples":[{"views":["front3q","top"],"id":"95MC-D105","image":"https://cdn-00.schlegelmilch.ch/full/8/1/4/e/814ea45307753d37c3088dbb9d12d861.jpg"},{"views":["rear3q","top"],"id":"95MC-D103","image":"https://cdn-00.schlegelmilch.ch/full/3/d/a/e/3dae953740d6db798d30dda7728126c6.jpg"},{"views":["side"],"id":"95ES-B027","image":"https://cdn-01.schlegelmilch.ch/full/1/8/d/b/18dbfe33c9231e1f51a877cdeaceabfc.jpg"},{"views":["front3q"],"id":"95MC-D127-A4","image":"https://cdn-02.schlegelmilch.ch/full/9/0/5/f/905f6a9c9a81989f1a8be0ba53ccb216.jpg"},{"views":["front"],"id":"95HU-C004","image":"https://cdn-01.schlegelmilch.ch/full/1/b/2/6/1b26df1e86be7e3fe885f0902a10ed9e.jpg"}],"note":"Hungría. Estrechamiento rápido de los radiadores y encuentro del morro con el ala."},
@@ -453,9 +470,9 @@
     ]
   },
   "1995-williams-fw17": {
-    "colors": ["#153078","#F8F8F3","#BB952F","#BA2035"],
+    "colors": ["#102F77","#F9F9F6","#BD973F","#B52529"],
     "pattern": "sweep",
-    "paint": {"nose":"base","top":"second","tub":"second","pod":"base","cover":"second","fin":"second","frontWing":"second","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
+    "paint": {"nose":"base","top":"second","tub":"base","pod":"base","cover":"second","fin":"second","frontWing":"second","rearWing":"carbon","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black","airboxTone":"white"},
     "labels": {"side":"Rothmans","cover":"Rothmans","nose":"elf","rear":"Rothmans","front":"SANYO","endplate":"Segafredo","cockpit":"elf"},
     "shape": {"nose":"raised","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.89},
     "special": ["bargeboards"],
@@ -479,9 +496,9 @@
     ]
   },
   "1995-williams-fw17b": {
-    "colors": ["#153078","#F8F8F3","#BB952F","#BA2035"],
+    "colors": ["#102F77","#F9F9F6","#BD973F","#B52529"],
     "pattern": "sweep",
-    "paint": {"nose":"base","top":"second","tub":"second","pod":"base","cover":"second","fin":"second","frontWing":"second","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
+    "paint": {"nose":"base","top":"second","tub":"base","pod":"base","cover":"second","fin":"second","frontWing":"second","rearWing":"carbon","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black","airboxTone":"white"},
     "labels": {"side":"Rothmans","cover":"Rothmans","nose":"elf","rear":"Rothmans","front":"SANYO","endplate":"Segafredo","cockpit":"elf"},
     "shape": {"nose":"raised","intake":"oval","pod":"square","fin":"none","exhaust":"low"},
     "special": ["bargeboards","raised-diffuser"],

@@ -33,7 +33,7 @@
 
 import * as THREE from "three";
 import { carSpec } from "../carBody";
-import { aeroFlapsFor, flapEase, frontFlapAngle, rearFlapAngle } from "../aeroFlaps";
+import { AERO_FLAPS, aeroFlapsFor, flapEase, frontFlapAngle, rearFlapAngle } from "../aeroFlaps";
 import { LOD_DISTANCES } from "./manifest";
 import { loadGltf } from "./loader";
 import { anisotropyFor } from "../studio";
@@ -46,6 +46,8 @@ import { hideGlbDriver } from "./helmets";
 import { carFlapsOf, flapNodesFrom, noDerivatives } from "./carFlaps";
 import { applyDamage, restOf } from "../fx/carDamage";
 import { tyreProfileOf } from "./carTyres";
+import { fitTread, paintGrooveOffset } from "./formulaTread";
+import PERIOD from "../../data/balance/formula-tyres.json";
 import { measureProfile, profileSurface } from "../tyreSidewall";
 import { applySuspension } from "../suspension";
 import cameraData from "../../data/balance/cameras.json";
@@ -91,6 +93,7 @@ const TREAD_MATERIAL = /tread/i;
 export const plainTyreSidewalls = (node) => {
   node.traverse((child) => {
     if (!child.isMesh || !child.material || Array.isArray(child.material)) return;
+    if (child.material.userData?.periodSidewall) return;
     const name = child.material.name || "";
     if (!TYRE_MATERIAL.test(name) || TREAD_MATERIAL.test(name)) return;
     const colour = TYRE_MARKINGS_RUBBER;
@@ -117,7 +120,7 @@ const grooveGeometries = new Map();
  * carBody.js carSpec). Children of the wheel node, so they spin, steer and leave the car with the wheel at a stop.
  * Returns the meshes, hidden until a compound is fitted (none for a node without geometry).
  */
-export const compoundBandsOf = (node, year = 2024, profile = null) => {
+export const compoundBandsOf = (node, year = 2024, profile = null, nativeWall = null) => {
   let measured = null;
   if (profile && Array.isArray(profile.rows) && profile.rows.length >= 2) {
     measured = { axis: "x", centre: profile.centre || [0, 0, 0], rows: profile.rows, radius: profile.radius || profile.rows[profile.rows.length - 1][0], source: "pipeline" };
@@ -129,7 +132,10 @@ export const compoundBandsOf = (node, year = 2024, profile = null) => {
   }
   if (!measured) return [];
   const { axis, centre, rows, radius } = measured;
-  const bands = [-1, 1].map((side) => {
+  // The new separated mesh carries matching UVs on both faces. Use those
+  // directly instead of drawing over the rubber with two more shells.
+  if (nativeWall) nativeWall.userData.profileSource = measured.source;
+  const bands = nativeWall ? [nativeWall] : [-1, 1].map((side) => {
     const band = new THREE.Mesh(profileSurface(rows, side, { centre, axis }));
     band.name = "compound-band";
     band.userData.side = side;
@@ -145,10 +151,15 @@ export const compoundBandsOf = (node, year = 2024, profile = null) => {
     // The tread's width: between the two faces' shoulders (the profile's outermost row).
     const last = rows[rows.length - 1];
     const width = last[1] + last[2];
-    const offset = -last[1] + (width * Math.min(era.grooveIndex, era.grooveCount)) / (era.grooveCount + 1);
-    const key = `${axis}|${radius.toFixed(4)}|${Math.min(0.014, width * 0.05).toFixed(4)}`;
+    const offset = nativeWall ? paintGrooveOffset(node, era) : -last[1] + (width * Math.min(era.grooveIndex, era.grooveCount)) / (era.grooveCount + 1);
+    // Keep the stripe down inside the second channel from the inboard edge.
+    const detailed = nativeWall?.material.userData.recessed;
+    const ringRadius = detailed ? radius - PERIOD.grooves.depthM + 0.0007 : radius * 1.002;
+    const ringWidth = nativeWall ? PERIOD.grooves.widthM * 0.69 : Math.min(0.014, width * 0.05);
+    const key = [axis, ringRadius, ringWidth].join("|");
     if (!grooveGeometries.has(key)) {
-      const ring = new THREE.CylinderGeometry(radius * 1.002, radius * 1.002, Math.min(0.014, width * 0.05), 48, 1, true);
+      const ring = new THREE.CylinderGeometry(ringRadius, ringRadius, ringWidth, nativeWall ? 96 : 48, 1, true);
+      ring.userData.shared = true;
       if (axis === "x") ring.rotateZ(Math.PI / 2);
       else if (axis === "z") ring.rotateX(Math.PI / 2);
       grooveGeometries.set(key, ring);
@@ -244,7 +255,19 @@ export const levelFrom = (gltf, asset, renderer = null) => {
   // rim under our red soft ring).
   Object.values(wheels).forEach((node) => plainTyreSidewalls(node));
   // The marking follows the sidewall the pipeline measured (data/car-tyres.json), else one measured here.
-  holder.userData.compoundBands = Object.entries(wheels).flatMap(([name, node]) => compoundBandsOf(node, asset?.season ?? 2024, tyreProfileOf(asset, name)));
+  holder.userData.treads = [];
+  holder.userData.compoundBands = Object.entries(wheels).flatMap(([name, node]) => {
+    const profile = tyreProfileOf(asset, name);
+    let wall = null;
+    if (asset?.formulaId && profile) {
+      node.traverse((child) => {
+        const flags = child.material?.userData;
+        if (flags?.periodSidewall) wall = child;
+        if (flags?.periodTread) holder.userData.treads.push({ node, dry: child, profile });
+      });
+    }
+    return compoundBandsOf(node, asset?.season ?? 2024, profile, wall);
+  });
   // RF-3D-05 / RF-SIM-01: the steering wheel split into its own node by the pipeline (data/car-steering.json node,
   // tools/assets/blender/split_steering.py): turned about its local Z (the column) from its rest rotation.
   const steer = asset?.steeringNode && scene.getObjectByName(asset.steeringNode);
@@ -294,10 +317,54 @@ export const flapNodesOf = (scene, asset) => {
       const node = scene.getObjectByName(entry.node);
       if (!node) return null;
       const axis = entry.axis === "y" || entry.axis === "z" ? entry.axis : "x";
-      return { node, axis, sign: entry.sign === -1 ? -1 : 1, part: entry.part, maxAngle: entry.maxAngle, rest: node.rotation[axis] };
+      // Blender's travel uses both chord lines and the actual closed gap.
+      // Models without it keep the per-era fallback.
+      const calibrated = asset.formulaId && Number.isFinite(entry.angleRad) && entry.angleRad > 0;
+      const maxAngle = calibrated ? Math.min(AERO_FLAPS.maxRearAngleRad, entry.angleRad) : entry.maxAngle;
+      const flap = { node, axis, sign: entry.sign === -1 ? -1 : 1, part: entry.part, maxAngle, rest: node.rotation[axis] };
+      const hinge = entry.hinge;
+      if (calibrated && entry.part === "front" && Array.isArray(hinge) && hinge.length === 3 && hinge.every(Number.isFinite)) {
+        const direction = new THREE.Vector3().fromArray(hinge);
+        if (direction.lengthSq() > 0) {
+          flap.direction = direction.normalize();
+          flap.restQ = node.quaternion.clone();
+          flap.turnQ = new THREE.Quaternion();
+        }
+      }
+      return flap;
     })
     .filter(Boolean);
 };
+
+/** Absolute rotation about the two bearing centres. Reuse the same quaternions every frame. */
+export const poseFlap = (flap, share) => {
+  const radians = flap.sign * flap.maxAngle * flapEase(share);
+  if (flap.direction) {
+    flap.turnQ.setFromAxisAngle(flap.direction, radians);
+    flap.node.quaternion.copy(flap.restQ).multiply(flap.turnQ);
+  } else {
+    flap.node.rotation[flap.axis] = flap.rest + radians;
+  }
+};
+
+/** RF-SIM-03. Both streamed race LODs and the showroom use the same fitting. */
+export function fitLevelCompound(level, asset, year, compound) {
+  const supplier = asset?.tyres?.supplier;
+  if (compound == null && !supplier) return;
+  const fitted = compound ?? "dry";
+  const material = compoundBandMaterial(fitted, year, true, supplier);
+  const paint = tyreMarkingOf(fitted, year).groove;
+  for (const ring of level.userData.compoundBands || []) {
+    if (ring.userData.groove) {
+      ring.visible = Boolean(paint);
+      if (paint) ring.material = groovePaintMaterial(paint);
+    } else {
+      ring.material = material;
+      ring.visible = true;
+    }
+  }
+  for (const tread of level.userData.treads || []) fitTread(tread, fitted);
+}
 
 /**
  * A car object that shows `placeholder` (the procedural car) until the GLB
@@ -323,18 +390,7 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
   let fitted = placeholder.userData.compound ?? null;
   const paintPlaceholder = placeholder.userData.setCompound || (() => {});
   const paintLevel = (level) => {
-    if (fitted === null) return;
-    const material = compoundBandMaterial(fitted, year, true);
-    const paint = tyreMarkingOf(fitted, year).groove;
-    (level.userData.compoundBands || []).forEach((ring) => {
-      if (ring.userData.groove) {
-        ring.visible = Boolean(paint);
-        if (paint) ring.material = groovePaintMaterial(paint);
-        return;
-      }
-      ring.material = material;
-      ring.visible = true;
-    });
+    fitLevelCompound(level, asset, year, fitted);
     // Development only: what each GLB car paints, for browser checks (window.__ocTyreDebug).
     if (process.env.NODE_ENV === "development" && typeof window !== "undefined") {
       window.__ocTyreDebug = window.__ocTyreDebug || {};
@@ -368,7 +424,9 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
   const steerPivot = steerFrame ? createWheelPivot(steerFrame) : null;
   if (steerPivot) car.add(steerPivot);
   const screenPose = layout ? wheelScreenPose(steering, half * 2, layout.size || WHEEL_DISPLAY.size) : null;
-  attachWheelDisplay(car, { ...spec, ...car.userData.spec, year }, WHEEL_DISPLAY.assetOffset || WHEEL_DISPLAY.offset, screenPose, screenPose ? steerPivot : null);
+  // Dash-mounted instruments (e.g. the FW45) stay in the cockpit when
+  // the driver turns the wheel. The column and both hands still rotate.
+  attachWheelDisplay(car, { ...spec, ...car.userData.spec, year }, WHEEL_DISPLAY.assetOffset || WHEEL_DISPLAY.offset, screenPose, screenPose && !steering?.fixed ? steerPivot : null);
   const glbDisplay = car.userData.setDisplay;
   if (glbDisplay) car.userData.setDisplay = (frame) => (lod.visible ? glbDisplay(frame) : placeholder.userData.setDisplay?.(frame));
   // The driver's eye on the measured wheel (RF-3D-04; cameras.json driverEye): the driver-eye onboards ride
@@ -453,7 +511,7 @@ export const createAssetCar = ({ asset, placeholder, renderer, year, closeUp = f
       const nodes = levels[k].userData.flapNodes;
       for (let j = 0; j < nodes.length; j += 1) {
         const flap = nodes[j];
-        flap.node.rotation[flap.axis] = flap.rest + flap.sign * flap.maxAngle * flapEase(flap.part === "rear" ? rear : front);
+        poseFlap(flap, flap.part === "rear" ? rear : front);
       }
     }
   };

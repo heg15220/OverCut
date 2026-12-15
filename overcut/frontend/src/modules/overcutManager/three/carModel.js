@@ -36,6 +36,7 @@ import { bodyGeometry, carSpec, eraOf, markings } from "./carBody";
 import { flapEase } from "./aeroFlaps";
 import cameraData from "../data/balance/cameras.json";
 import TYRE_MARKINGS from "../data/balance/tyre-markings.json";
+import { drawPeriodTyre, periodTyre } from "./periodTyres";
 import { sidewallUvs } from "./tyreSidewall";
 import { createWheelPivot, wheelFrameOf } from "./steeringRig";
 import { CANVAS as WHEEL_CANVAS, drawWheelDisplay, gearText, wheelLayoutFor } from "./wheelDisplay";
@@ -371,10 +372,12 @@ export const drawSidewall = (g, size, marking, texts, opaque) => {
  * cars' marking surface that also hides whatever the model brings drawn in; it is drawn on both sides (the surface's
  * winding depends on the measured profile).
  */
-const bandMaterial = (compound, year = 2024, opaque = false) => {
-  const marking = tyreMarkingOf(compound, year);
-  const texts = sidewallLabelsOf(year);
-  const key = `${texts.join("/")}|${marking.letters}|${marking.band || "-"}|${opaque ? "opaque" : "clear"}`;
+const bandMaterial = (compound, year = 2024, opaque = false, supplier) => {
+  const era = tyreMarkingOf(compound, year);
+  const edition = opaque && supplier ? periodTyre(supplier, year, compound, era) : null;
+  const marking = edition || era;
+  const texts = edition?.labels || sidewallLabelsOf(year);
+  const key = edition?.key || `${texts.join("/")}|${marking.letters}|${marking.band || "-"}|${opaque ? "opaque" : "clear"}`;
   if (bandMaterials.has(key)) return bandMaterials.get(key);
   let material;
   const canvas = typeof document === "undefined" ? null : document.createElement("canvas");
@@ -389,7 +392,8 @@ const bandMaterial = (compound, year = 2024, opaque = false) => {
     const size = TYRE_MARKINGS.sidewall.canvasPx;
     canvas.width = size;
     canvas.height = size;
-    drawSidewall(g, size, marking, texts, opaque);
+    if (edition) drawPeriodTyre(g, size, edition);
+    else drawSidewall(g, size, marking, texts, opaque);
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = 4;
@@ -404,7 +408,7 @@ const bandMaterial = (compound, year = 2024, opaque = false) => {
 };
 
 /** The sidewall marking of `compound` in `year` (shared material); `opaque` for the GLB cars' own wheels (assetCar.js). */
-export const compoundBandMaterial = (compound, year, opaque = false) => bandMaterial(compound, year, opaque);
+export const compoundBandMaterial = (compound, year, opaque = false, supplier) => bandMaterial(compound, year, opaque, supplier);
 
 /** The paint of a marked groove (2007-08), one shared material per colour. */
 const grooveMaterials = new Map();

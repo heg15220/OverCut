@@ -1,10 +1,7 @@
 """Generate a standalone local index. No web fonts, hotlinked artwork or tracking."""
 import html
-import json
 from bundles import INDEX, OUTPUT, WORK, IDS, atomic
 from design import research, load
-from forms import files
-from collections import Counter
 
 def card(key):
     r=INDEX[key]
@@ -20,6 +17,7 @@ def card(key):
     n=meta['triangles']
     if isinstance(n,dict): n=next(iter(n.values()))
     if isinstance(n,list): n=n[0]
+    d=meta['dimensions']['built']
     links=[]
     for s in art.get('sources',[]):
         url=s.get('url','')
@@ -29,6 +27,8 @@ def card(key):
 <header><b>{r['year']}</b><span>{kind} · {int(n):,} triángulos</span></header>
 <a class="shot" href="{folder}hero.png"><img alt="{team} {chassis}" width="640" height="360" loading="lazy" src="{folder}hero.png"></a>
 <h2>{team} <strong>{chassis}</strong></h2>
+<p>{d['length']:.0f} × {d['width']:.0f} mm · Batalla {d['wheelbase']:.0f} mm</p>
+<div class="more"><a href="medidas.html#{key}">Comparar a escala</a><a href="comparar.html#{key}">Antes y después</a></div>
 <nav><a href="{folder}{key}.glb" download>Modelo GLB ↓</a><a href="{folder}{key}.blend" download>Blender ↓</a></nav>
 <details><summary>Ficha y referencias</summary><p>{html.escape(art.get('notes',''))}</p><p>{refs}</p></details></article>"""
 
@@ -47,9 +47,13 @@ header{justify-content:space-between;font-size:13px}header b{font-size:17px}img{
 h2{font-size:21px;margin:.3em 0 .7em;line-height:1.15}a{color:white;text-decoration:none}a:hover{text-decoration:underline}
 nav a:first-child{background:#ffcb00;color:#111;font-weight:700;border-color:#ffcb00}
 details{margin-top:15px;font-size:14px}summary{cursor:pointer}details a{display:inline-block;padding:6px;color:#ffcc00}
-</style><i>OVERCUT / MANAGER</i><h1>Monoplazas 1988–2026</h1>
-<p>Primera edición de revisión · 378 incorporaciones, un prototipo y dos estudios. Los 153 coches ya instalados se conservan aparte.<br>
-El acabado varía entre modelos. Las fichas describen las referencias de diseño. Algunas medidas y decoraciones son aproximadas.</p>
+article p{font-variant-numeric:tabular-nums;margin:8px 0}
+.more{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:12px 0 16px}
+.more a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#788698}
+nav a:hover,.more a:hover{border-color:#ffcb00;text-decoration-color:#ffcb00}
+</style><header><i>OVERCUT / MANAGER &nbsp; · &nbsp; STUDIO 2</i><nav><a href="medidas.html">Comparar a escala</a><a href="comparar.html">Antes y después</a></nav></header><h1>Monoplazas 1988–2026</h1>
+<p>378 coches de competición, un prototipo y dos estudios. Los 153 coches originales del Manager se conservan aparte.<br>
+Las fichas distinguen las medidas publicadas de las reconstruidas a partir de imágenes. Algunos detalles de las decoraciones son aproximados.</p>
 <form onsubmit="return false"><input type="search" id="q" placeholder="Equipo o chasis" aria-label="Buscar">
 <select id="yr" aria-label="Temporada"><option value="">Todas las temporadas</option>YEARS<option>Estudios</option></select><b id="total">381 modelos</b></form>
 <main>CARDS</main><script>

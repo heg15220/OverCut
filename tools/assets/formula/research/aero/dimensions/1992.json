@@ -1,0 +1,91 @@
+{
+  "1992-fondmetal-gr02": {
+    "sources": [
+      "https://www.officinacaira.com/inventory/fondmetal-gr02-03",
+      "https://www.cr-images.de/events_gallery.php?event=1992_03&page=1"
+    ],
+    "photo": {
+      "wingR": [
+        960,
+        95,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "f63f26f67ac4f12702f22e05bb18263479099ab099f8ac89c8b4ca957391772d",
+        "view": "rear",
+        "frame": [
+          620,
+          360
+        ],
+        "front": [
+          221,
+          219,
+          385,
+          219
+        ],
+        "rear": [
+          218,
+          271,
+          429,
+          265
+        ],
+        "edges": [
+          261,
+          190,
+          392,
+          189
+        ],
+        "basisMm": {
+          "wheelbase": 2835,
+          "trackFront": 1808,
+          "trackRear": 1680,
+          "rear": 445,
+          "topR": 1020,
+          "hubR": 330
+        },
+        "allowance": 75,
+        "note": "GR02-03, vista en el eje. Las cubiertas se han sustituido en la unidad conservada."
+      },
+      {
+        "source": 1,
+        "sha256": "9b122f64b8bdf3c1ed96f72348e55dbfb02fe3b023a27ebc16a6818a8522b54a",
+        "view": "rear",
+        "frame": [
+          648,
+          376
+        ],
+        "front": [
+          198,
+          144,
+          384,
+          141
+        ],
+        "rear": [
+          140,
+          241,
+          460,
+          235
+        ],
+        "edges": [
+          191,
+          129,
+          414,
+          127
+        ],
+        "basisMm": {
+          "wheelbase": 2835,
+          "trackFront": 1808,
+          "trackRear": 1680,
+          "rear": 445,
+          "topR": 1020,
+          "hubR": 330
+        },
+        "allowance": 95,
+        "note": "Configuración de época en boxes. Franja inferior y plano alto en negro. Toma a la altura de los mecánicos."
+      }
+    ]
+  }
+}

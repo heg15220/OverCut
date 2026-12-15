@@ -132,42 +132,34 @@ def mandible(b,year,yellow,black):
 
 
 def shark01(b,yellow,black):
-    """EJ11 jaw. Both serrated edges converge at the suspension end of the snout."""
+    """EJ11. Two distinct tooth rows meet at the back of a triangular jaw."""
     b.clear(yellow)
-    path(b,[(.487,.067),((.61,.12),(.881,.211),(1,.351)),
-            (1,.977),(.643,1),(.561,.649),(.6,.586),(.551,.322)],black)
-    # Keep the throat dark at the hinge. Ribbons fan out as the mouth opens.
+    path(b,[(.531,.054),((.672,.042),(.867,.149),(1,.233)),
+            (1,1),(.641,1),(.603,.713),(.593,.376)],black)
     def upper(f):
-        return .063+.184*f+.041*f*f
+        return .584+.361*f, .07+.574*f+.117*f*f
     def lower(f):
-        return .103+1.179*f-.267*f*f
-    def px(f):
-        return .554+.397*f
-    for j in range(45):
-        a,beta=j/45,(j+1)/45
-        col=blend('#3D131F','#C72028',min(1,a*1.35))
-        b.path([(px(a),upper(a)),(px(beta),upper(beta)),(px(beta),lower(beta)),
-                (px(a),lower(a))],col)
-    path(b,[(.594,.181),((.678,.302),(.827,.765),(.95,.779)),
-            ((.85,.781),(.728,.521),(.594,.181))],'#731624')
-    for s,n in ((1,12),(-1,10)):
+        return .584+.096*f-.027*sin(pi*f), .07+.837*f
+    for j in range(56):
+        a,beta=j/56,(j+1)/56
+        col=blend('#471420','#B51924',a)
+        b.path([upper(a),upper(beta),lower(beta),lower(a)],col)
+    path(b,[(.681,.742),((.723,.662),(.869,.731),(.91,.781)),
+            ((.833,.732),(.701,.737),(.681,.742))],'#781C21')
+    for s,n in ((1,11),(-1,9)):
         for j in range(n):
             f=(j+.017)/n
             g=(j+.944)/n
             v=upper if s==1 else lower
-            # Rake both rows towards the throat rather than repeating symmetric triangles.
-            a=px(f),v(f)
-            c=px(g),v(g)
-            tip=px(f+.033/n-.019*f),v(g)+s*(.037+.224*f)
-            b.path([a,c,tip],black)
-            inset=(a[0]+.002,a[1]+.004*s)
-            b.path([inset,(c[0]-.002,c[1]),(tip[0]+.003,tip[1]-.008*s)],WHITE)
-            b.path([a,(c[0]-.006,c[1]),(tip[0]+.011,tip[1]-.059*s)],'#D8D9DD')
+            a,c=v(f),v(g)
+            tip=(a[0]-.021*f,c[1]+.114*f) if s>0 else (c[0]+.072*f,a[1]+.002)
+            b.path([a,c,tip],'#D5D5DC')
+            b.path([a,(a[0]*.39+c[0]*.61,a[1]*.39+c[1]*.61),tip],WHITE)
     path(b,[(.523,.046),((.724,.053),(.972,.209),(1,.214)),
             (1,0),(.536,0)],black)
     path(b,[(.544,.022),((.709,.031),(.874,.096),(1,.129)),
             (1,0),(.536,0)],yellow)
-    b.path([(.862,.839),(.958,.73),(.914,.983),(.877,.97)],WHITE)
+    b.path([(.881,.815),(.955,.745),(.914,.982),(.853,.997)],WHITE)
     for k in range(4):
         u=.399+.028*k
         path(b,[(u,.073),((u+.003,.196),(u+.038,.382),(u+.041,.548)),
@@ -178,5 +170,5 @@ def shark01(b,yellow,black):
 def shark_chin(b,black):
     """Light blade continuing below the last three teeth onto the support."""
     b.clear(black)
-    b.path([(.047,.326),(.046,.559),(.822,.049),(.951,0),(.692,0)],'#9EA7B1')
-    b.path([(.059,.313),(.057,.444),(.754,.043),(.872,.0),(.653,.0)],WHITE)
+    b.path([(.009,.584),(.004,.916),(.887,.049),(.983,0),(.582,0)],'#9EA7B1')
+    b.path([(.009,.586),(.004,.836),(.824,.047),(.926,.0),(.58,.0)],WHITE)

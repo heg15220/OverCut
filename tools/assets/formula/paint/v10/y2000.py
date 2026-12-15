@@ -9,7 +9,7 @@ from .jordan import hornet_late, mandible
 from .marks import (
     BLACK, BLUE, RED, WHITE, YELLOW, agip, allianz, bib, bic, bmw, bridgestone, bull, bulls,
     castrol, circle, compaq, container, d2, de_post, diamond, gradient, hexagon,
-    honda, hsbc, korean, leaper, letter, lucky, marelli, mastercard, mild,
+    honda, korean, leaper, letter, lucky, marconi, marelli, mastercard, mild,
     mobil, nortel, orange_word, paint, panel_text, path, posthorn, repsol, sauber_sun,
     side, silver_flash, stack, star, teleglobe, telefonica, west, zepter,
 )
@@ -19,7 +19,7 @@ def arrows(b,p,d,c,l,alt):
     """A21. Sharp demarcation on the top surface, full black flanks and orange floor."""
     orange,black,white=c['base'],c['second'],c['accent']
     if p=='pod':
-        orange_word(b,.64,.501,.487,.484,orange)
+        orange_word(b,.635,.502,.503,.529,orange)
         ribbon(b,lambda x:.857+.042*sin(pi*x),0,.043,orange)
         letter(b,'TOM WALKINSHAW RACING',.479,.931,.256,.059,'fast',white)
     elif p=='deck':
@@ -29,25 +29,25 @@ def arrows(b,p,d,c,l,alt):
         letter(b,'orange',.827,.572,.207,.134,'bold',white)
     elif p=='cover':
         path(b,[(0,.578),(.778,.581),(1,.598),(1,.881),(.0,.844)],black)
-        letter(b,'REPSOL YPF',.616,.721,.551,.176,'fast',white)
-        letter(b,'chello',.682,.408,.344,.181,'italic',black,white)
-        b.oval(side(b,.682,.145),.42,.007,.022,white)
+        letter(b,'REPSOL YPF',.551,.721,.609,.18,'fast',white)
+        letter(b,'chello',.661,.408,.383,.216,'italic',black,white)
+        b.oval(side(b,.661,.167),.416,.009,.022,white)
     elif p=='cockpit':
         b.clear(black)
         b.rect(.277,.668,1,1,orange)
         letter(b,'orange',.626,.836,.239,.167,'bold',white)
     elif p=='sill':
         b.clear(black)
-        path(b,[(.049,.101),(.649,.122),((.852,.149),(.854,.486),(.686,.528)),
-                (.052,.512),((.16,.396),(.129,.22),(.049,.101))],white,.017)
-        letter(b,'EURO',side(b,.43,-.14),.313,.288,.154,'regular',white)
-        letter(b,'BET',side(b,.427,.155),.313,.264,.155,'black',white)
+        path(b,[(.054,.077),(.763,.089),((.952,.121),(.964,.49),(.796,.552)),
+                (.058,.532),((.16,.396),(.129,.22),(.054,.077))],white,.017)
+        letter(b,'EURO',side(b,.47,-.146),.309,.364,.194,'regular',white)
+        letter(b,'BET',side(b,.47,.193),.309,.289,.195,'black',white)
         b.rect(0,.745,1,1,orange)
         letter(b,'BRIDGESTONE',.257,.861,.416,.072,'fast',black,white)
         marelli(b,.742,.851,.267,.137,black)
     elif p=='tub':
         path(b,[(0,0),(1,0),(1,.838),(.755,.781),(.576,.173),(.245,.069),(0,.066)],orange)
-        letter(b,'LOST BOYS',.814,.457,.172,.143,'black',white)
+        letter(b,'LOST BOYS',.803,.443,.222,.178,'black',white,black)
         pin(b,[(.671,.794),(.889,.823),(.958,.698)],black,.023)
     elif p=='nose':
         letter(b,'chello',.262,.222,1.31,.064,'italic',black,angle=90)
@@ -85,15 +85,15 @@ def bar(b,p,d,c,l,alt):
     """BAR 002. Unbroken white, silver shoulder, white-on-red target and black lettering."""
     white,red,gold,ink=c['base'],c['second'],c['accent'],c['dark']
     if p=='pod':
-        lucky(b,.746,.511,.285,1.049,WHITE,tilt=-15)
+        lucky(b,.746,.51,.288,1.056,WHITE,tilt=-15)
         letter(b,'BRIDGESTONE',.474,.919,.149,.063,'fast',ink,white)
     elif p=='deck':
         gradient(b,'#DCDFDF',white,.0,.371)
         letter(b,'LUCKY STRIKE',.582,.494,.526,.126,'black',ink)
         lucky(b,.746,1.075,.284,.657,WHITE,tilt=-15)
     elif p=='cover':
-        teleglobe(b,.634,.466,.419,.171,ink)
-        honda(b,.545,.755,.369,.126,ink)
+        teleglobe(b,.641,.487,.437,.185,ink)
+        honda(b,.519,.769,.392,.147,ink)
         path(b,[(.72,.071),(.956,.079),(.937,.165),(.763,.169)],'#D6D9E5')
         letter(b,'555',.861,.113,.139,.066,'fast',BLUE)
         stack(b,[('WORLD',.198,.114,.038,'bold',ink),
@@ -104,7 +104,13 @@ def bar(b,p,d,c,l,alt):
         container(b,.218,.776,.191,.086,'#D22232')
         letter(b,'World Online',.212,.777,.158,.076,'fast',white)
     elif p=='sill':
-        path(b,[(0,0),(.137,.088),(.112,.702),(.528,.734),(.471,.836),(.0,.838)],ink)
+        b.clear(white)
+        container(b,.684,.383,.521,.183,'#B2252B')
+        container(b,.815,.383,.259,.183,ink)
+        b.oval(.684,.383,.072,.15,'#B2252B')
+        b.oval(.684,.383,.062,.137,ink)
+        b.oval(.684,.383,.053,.114,'#D33335')
+        letter(b,'World Online',.684,.383,.48,.107,'bold',WHITE)
         b.rect(0,.926,1,1,'#C2C5CA')
     elif p=='tub':
         letter(b,'SEMA',side(b,.796,-.066),.401,.062,.105,'serif',ink)
@@ -148,12 +154,9 @@ def benetton(b,p,d,c,l,alt):
     """B200, D2 period. Marconi on blue, overlaid with a thin cream underline."""
     cyan,blue,white,ink=c['base'],c['second'],c['accent'],c['dark']
     if p=='pod':
-        gradient(b,cyan,blue,.193,.758)
+        gradient(b,cyan,blue,.147,.611)
         path(b,[(.0,.0),(.42,.122),(.279,.513),(.34,.867),(.0,.846)],ink)
-        letter(b,'M',side(b,.658,-.181),.413,.155,.388,'italic',white,ink,outline=8)
-        letter(b,'arconi',side(b,.658,.068),.479,.357,.251,'bold',white,ink,outline=8)
-        pin(b,[(.437,.663),(.911,.663)],ink,.058)
-        pin(b,[(.437,.653),(.911,.653)],white,.028)
+        marconi(b,.664,.438,.493,.528,white,ink)
         container(b,.351,.731,.131,.106,'#218554')
         letter(b,'BENETTON',.351,.731,.114,.044,'bold',white)
         letter(b,'BRIDGESTONE',.728,.876,.212,.077,'fast',white)
@@ -163,7 +166,7 @@ def benetton(b,p,d,c,l,alt):
         b.mark('Marconi',.712,.671,.219,.119)
     elif p=='cover':
         gradient(b,'#2283BA','#48B9E4',.015,.679)
-        mild(b,.624,.445,.527,.236,ink,white,slope=14)
+        letter(b,'MILD SEVEN',.617,.447,.584,.263,'bold',white,ink,14,7)
         container(b,.718,.726,.147,.079,white)
         letter(b,'WÜRTH',.716,.723,.133,.056,'bold',ink)
         d2(b,.56,.726,.112,.085,False)
@@ -172,8 +175,8 @@ def benetton(b,p,d,c,l,alt):
         b.rect(.04,.788,1,1,blue)
     elif p=='sill':
         b.clear(blue)
-        agip(b,.138,.244,.203,.27)
-        korean(b,.555,.537,.514,.307,white)
+        agip(b,.151,.239,.226,.277)
+        korean(b,.576,.537,.599,.409,white)
         b.oval(.165,.802,.089,.056,white)
         letter(b,'OMB',.167,.802,.131,.069,'bold',ink)
     elif p=='tub':
@@ -217,8 +220,9 @@ def jaguar(b,p,d,c,l,alt):
     if p=='pod':
         path(b,[(0,0),(.267,0),(.421,.179),(1,.159),(1,.187),(.215,.38),(.0,.371)],red)
         path(b,[(0,0),(1,0),(1,.157),(.607,.18),(.357,.23),(.22,.422),(.0,.429)],green)
-        letter(b,'HSBC',.599,.541,.33,.417,'serif',BLACK)
-        hexagon(b,.855,.544,.154,.398,red)
+        letter(b,'HSBC',.576,.553,.349,.426,'serif',BLACK)
+        hexagon(b,.854,.556,.181,.415,red)
+        bib(b,d,.341,.384,.078,.267,'regular',BLACK)
         pin(b,[(.11,.817),(.35,.839),(.73,.867)],ink,.016)
         letter(b,'DHL',.665,.089,.147,.079,'fast',white)
         b.mark('hp',.823,.089,.079,.12)
@@ -231,22 +235,19 @@ def jaguar(b,p,d,c,l,alt):
         pin(b,[(.08,.031),(.381,.188),(.543,.119)],white,.018)
     elif p=='cover':
         gradient(b,'#134C34','#337A50',.1,.792)
-        leaper(b,.115,.033,.813,.817)
-        letter(b,'JAGUAR',.721,.794,.303,.138,'serif',white)
+        leaper(b,.155,.129,.756,.669)
+        letter(b,'JAGUAR',.689,.788,.329,.152,'serif',white)
     elif p=='cockpit':
-        letter(b,'WORLDCOM',.665,.711,.336,.227,'italic',white)
-        b.path([(.52,.571),(.558,.533),(.587,.582),(.649,.611),(.559,.61)],white)
+        letter(b,'WORLDCOM',.78,.642,.375,.148,'italic',white)
+        b.path([(.589,.526),(.606,.476),(.624,.516),(.717,.532),(.622,.546)],white)
     elif p=='sill':
         b.clear(green)
-        path(b,[(.0,.049),(.809,.117),(.972,.151),(.0,.853)],white)
-        pin(b,[(.0,.046),(.718,.106),(.985,.157)],red,.025)
-        bib(b,d,.205,.317,.194,.238,'regular',ink)
-        letter(b,'BECK’S',.562,.608,.616,.178,'black',white,ink)
-        letter(b,'BECK’S',.223,.856,.317,.071,'bold',white)
+        letter(b,'BECK’S',.694,.467,.502,.185,'black',white,ink)
+        letter(b,'BECK’S',.224,.828,.216,.063,'bold',white)
     elif p=='tub':
-        path(b,[(.36,.511),(.685,.351),(.755,.295),
-                ((.845,.277),(.931,.447),(1,.668)),(1,1),(.378,1)],white)
-        path(b,[(.36,.511),(.685,.351),(.755,.295),
+        path(b,[(0,.279),(.363,.397),(.685,.351),(.755,.295),
+                ((.845,.277),(.931,.447),(1,.668)),(1,1),(0,1)],white)
+        path(b,[(0,.279),(.363,.397),(.685,.351),(.755,.295),
                 ((.845,.277),(.931,.447),(1,.668))],red,.014)
         letter(b,'LEAR',.806,.597,.105,.122,'bold',BLACK)
         circle(b,side(b,.806,-.069),.597,.073,red)
@@ -272,7 +273,8 @@ def jaguar(b,p,d,c,l,alt):
         letter(b,'DHL',.518,.452,.373,.465,'fast',red)
         return True
     elif p=='frontEnd':
-        hsbc(b,.431,.561,.731,.302,BLACK,True)
+        letter(b,'HSBC',side(b,.439,-.135),.579,.516,.306,'serif',BLACK)
+        hexagon(b,side(b,.439,.271),.579,.223,.348,red)
     elif p=='rearEnd':
         letter(b,'BRIDGESTONE',.471,.118,.838,.062,'fast',ink,white)
         for k in range(3):
@@ -295,15 +297,15 @@ def jordan(b,p,d,c,l,alt):
     yellow,black=c['base'],c['second']
     late=d.id.endswith('ej10b')
     if p=='pod':
-        path(b,[(0,.0),(.599,.0),(.535,.41),(.42,.79),(.129,.852),(.0,.628)],yellow)
+        path(b,[(0,.0),(.551,.0),(.501,.41),(.404,.79),(.129,.852),(.0,.628)],yellow)
         for i in range(3):
-            u=.307+i*.078
+            u=.248+i*.078
             path(b,[(u,.0),(u+.038,.0),(u+.066,.25),
                     ((u+.108,.464),(u+.043,.627),(u-.004,.739)),
                     ((u+.044,.489),(u+.069,.288),(u,.0))],black)
         b.rect(0,.828,1,1,black)
-        stack(b,[('BENSON &',.311,.439,.254,'fast',WHITE),
-                 ('HEDGES',.602,.401,.224,'fast',WHITE)],x=.699)
+        stack(b,[('BENSON &',.31,.473,.248,'fast',WHITE),
+                 ('HEDGES',.598,.454,.236,'fast',WHITE)],x=.69)
         letter(b,'F1jordan.com',.639 if late else .579,.907,.244,.065,'fast',yellow)
         letter(b,'PURAC' if late else 'Anglian Water',.804,.909,.144,.057,'bold',yellow)
         letter(b,'Pilsner Urquell',.409,.904,.156,.068,'italic',yellow)
@@ -317,18 +319,18 @@ def jordan(b,p,d,c,l,alt):
         letter(b,'MUGEN',.682,.777,.141,.075,'fast',WHITE)
         letter(b,'HONDA',.449,.777,.157,.075,'bold',WHITE)
         letter(b,'H',.563,.774,.049,.093,'black',WHITE)
-        posthorn(b,.779,.329,.288,.519,black)
-        mastercard(b,.483,.523,.162,.137)
-    elif p=='cockpit':
-        posthorn(b,.489,.559,.183,.284,black)
-        letter(b,'PEARL',.731,.683,.133,.107,'serif',black)
-    elif p=='sill':
+        posthorn(b,.754,.352,.289,.497,black)
+        mastercard(b,.478,.548,.161,.141)
+    elif p=='coverTop':
         b.clear(yellow)
-        de_post(b,.326,.438,.551,.686,black)
-        b.rect(0,.917,1,1,black)
+        zepter(b,.422,.298,.631,.234,black)
+    elif p=='cockpit':
+        # Painted on the tub itself. The inlet has no protruding board here.
+        de_post(b,.793 if late else .821,.531,.369 if late else .331,.644,black)
+        letter(b,'PEARL',.445,.282,.112,.057,'serif',black)
     elif p=='tub':
         hornet_late(b,d.year,yellow,black)
-        mastercard(b,.156,.307,.177,.347)
+        mastercard(b,.126,.316,.187,.435)
         b.rect(.0,.849,.385,1,black)
         b.path([(.277,.288),(.354,.332),(.301,.378),(.396,.409),(.275,.528)],black)
     elif p=='nose':
@@ -374,8 +376,8 @@ def mclaren(b,p,d,c,l,alt):
     silver,black,red,ink=c['base'],c['second'],c['accent'],c['dark']
     if p=='pod':
         b.clear(ink)
-        silver_flash(b,.64,.487,.792,.922,ink,WHITE,.232)
-        west(b,.698,.46,.378,.453)
+        silver_flash(b,.622,.489,.786,1.068,ink,WHITE,.173)
+        west(b,.666,.469,.403,.499)
         letter(b,'McLaren.com',.311,.191,.164,.073,'bold',WHITE)
         path(b,[(.021,.336),(.329,.621),(.72,.958),(.92,.887)],'#545A6A',.02)
     elif p=='deck':
@@ -400,9 +402,9 @@ def mclaren(b,p,d,c,l,alt):
         pin(b,[(.0,.986),(.476,.831),(.728,.843),(1,.866)],ink,.069)
     elif p=='sill':
         b.clear(ink)
-        stack(b,[('COMPUTER',.385,.515,.103,'fast',WHITE),
-                 ('ASSOCIATES',.502,.526,.104,'fast',WHITE)],x=.368)
-        bib(b,d,.764,.464,.274,.261,'bold',WHITE)
+        stack(b,[('COMPUTER',.386,.511,.121,'fast',WHITE),
+                 ('ASSOCIATES',.529,.524,.116,'fast',WHITE)],x=.368)
+        bib(b,d,.773,.463,.259,.296,'bold',WHITE)
         pin(b,[(.491,.053),(.722,.22),(.852,.431)],silver,.014)
     elif p=='rearEnd':
         stack(b,[('SCHÜCO',.089,.769,.084,'bold',WHITE),
@@ -430,11 +432,11 @@ def minardi(b,p,d,c,l,alt):
         path(b,[(0,.621),(.293,.468),(.186,.526),(.461,.629),(.559,.565),(.738,.651),
                 (1,.538),(.901,.638),(.467,.681),(.1,.71)],silver)
         b.rect(0,.841,1,1,ink)
-        letter(b,'WWW.MINARDI.IT',.741,.126,.369,.109,'black',ink)
-        letter(b,'GP 250',.825,.298,.208,.152,'fast',ink)
+        letter(b,'WWW.MINARDI.IT',.739,.129,.407,.115,'black',ink)
+        letter(b,'GP 250',.771,.309,.276,.157,'fast',ink)
         bib(b,d,.433,.53,.127,.175,'bold',ink)
-        letter(b,'DOIMO',.717,.762,.165,.118,'black',ink)
-        letter(b,'FOX',.548,.75,.098,.116,'black',RED)
+        letter(b,'DOIMO',.689,.764,.176,.117,'black',ink)
+        letter(b,'FOX',.529,.761,.103,.119,'black',RED)
         letter(b,'Cimatron',.751,.911,.139,.069,'italic',WHITE)
     elif p=='deck':
         gradient(b,lime,'#EDF450',.0,.481)
@@ -443,7 +445,7 @@ def minardi(b,p,d,c,l,alt):
         path(b,[(.132,.184),(.42,.514),(.639,.647),(.534,.649),
                 (.891,.903),(.483,.743)],blue)
     elif p=='cover':
-        telefonica(b,.644,.409,.556,.267,blue,slope=14)
+        telefonica(b,.639,.432,.586,.297,blue,slope=16)
         letter(b,'FONDMETAL',.809,.757,.235,.093,'black',ink)
         circle(b,.791,.578,.052,WHITE)
         letter(b,'E',.791,.58,.033,.072,'black',RED)
@@ -529,28 +531,28 @@ def prost(b,p,d,c,l,alt):
         gradient(b,blue,navy,.126,.799)
         b.rect(0,.769,1,1,ink)
         pin(b,[(.213,.199),(.596,.326),(.906,.223)],'#3A5094',.025)
-        yahoo(b,.702,.433,.478,.363,gold)
+        yahoo(b,.671,.431,.509,.373,gold)
         letter(b,'www.prostgp.com',.649,.876,.411,.077,'italic',WHITE)
     elif p=='deck':
         gradient(b,'#2355A1',blue,.0,.811)
         ribbon(b,lambda x: .394+.289*x,0,.026,'#452E89')
     elif p=='cover':
         gradient(b,'#1A3171','#1260A3',.103,.821)
-        letter(b,'GAULOISES',.631,.472,.579,.195,'serif',WHITE,angle=14)
+        letter(b,'GAULOISES',.61,.451,.586,.228,'serif',WHITE,angle=14)
         letter(b,'PEUGEOT',.695,.78,.286,.117,'bold',WHITE)
         container(b,.717,.626,.174,.094,RED)
         letter(b,'TOTAL',.717,.629,.14,.059,'bold',WHITE)
     elif p=='cockpit':
-        yahoo(b,.467,.611,.217,.132,gold)
-        bic(b,.804,.763,.196,.18)
+        yahoo(b,.397,.482,.207,.114,gold)
+        bic(b,.824,.664,.269,.221)
     elif p=='sill':
         b.clear(navy)
         b.path([(.702,.239),(.792,.32),(.792,.467),(.766,.424),
                 (.767,.37),(.741,.369),(.751,.547),(.701,.515)],'#DA302D')
         b.oval(.673,.551,.128,.037,'#F9CA20')
         b.oval(.686,.591,.107,.029,'#158D87')
-        container(b,.475,.76,.689,.162,WHITE)
-        letter(b,'PlayStation',.475,.762,.634,.116,'regular',ink)
+        container(b,.551,.749,.571,.162,WHITE)
+        letter(b,'PlayStation',.551,.749,.524,.123,'regular',ink)
     elif p=='tub':
         gradient(b,blue,navy,.085,.836)
         letter(b,'AGFA',.165,.226,.139,.147,'bold',WHITE)
@@ -586,7 +588,7 @@ def prost(b,p,d,c,l,alt):
 
 
 def sauber(b,p,d,c,l,alt):
-    """C19. Tall turquoise intake shoulder, yellow cockpit rim and red number on yellow."""
+    """C19. Tall turquoise intake shoulder and red number on yellow."""
     blue,teal,yellow,ink=c['base'],c['second'],c['accent'],c['dark']
     red='#BD2632'
     if p=='pod':
@@ -595,7 +597,7 @@ def sauber(b,p,d,c,l,alt):
                 (1,1),(.291,.864),(.0,.603)],teal)
         pin(b,[(.286,.201),(.80,.324),(.992,.279)],'#1A597B',.014)
         letter(b,'MALAYSIA',.79,.187,.273,.132,'bold',red,WHITE,outline=5)
-        letter(b,'PETRONAS',.651,.638,.541,.338,'black',WHITE,ink,outline=4)
+        letter(b,'PETRONAS',.632,.621,.597,.353,'black',WHITE,ink,outline=4)
     elif p=='deck':
         b.clear(blue)
         path(b,[(.0,.224),(.506,.29),(.789,.415),(.391,.399),(.0,.747)],teal)
@@ -605,16 +607,15 @@ def sauber(b,p,d,c,l,alt):
         sauber_sun(b,.799,.352,.296,.546)
         letter(b,'Red Bull',.677,.733,.391,.219,'bold',red,WHITE,outline=8)
     elif p=='cockpit':
-        path(b,[(0,0),(.923,0),(.759,.203),(.32,.213),(.157,.48),(0,.39)],yellow)
-        letter(b,'Fly.com',.814,.759,.186,.121,'regular',WHITE)
+        letter(b,'fkg.com',.838,.434,.236,.093,'regular',WHITE)
     elif p=='sill':
         b.clear(blue)
-        letter(b,'parmalat',.429,.374,.702,.213,'bold',WHITE)
-        letter(b,'MANNESMANN',.575,.543,.441,.06,'bold',WHITE)
+        letter(b,'BRIDGESTONE',.738,.574,.38,.064,'fast',WHITE)
         path(b,[(.0,.937),(.306,.621),(.995,.717),(1,1),(0,1)],teal)
-        letter(b,'BRIDGESTONE',.429,.848,.472,.061,'fast',ink,WHITE)
+        letter(b,'BRIDGESTONE',.46,.825,.388,.055,'fast',ink,WHITE)
     elif p=='tub':
         gradient(b,'#254890',ink,.02,.832)
+        letter(b,'parmalat',.11,.289,.211,.207,'bold',WHITE)
         b.oval(1,.469,.118,.582,yellow)
         bull(b,.858,.574,.134,.521,fill=red,outline=.035)
     elif p=='nose':
@@ -662,7 +663,7 @@ def williams(b,p,d,c,l,alt):
                 (.772,.871),(.348,.81),(.0,.602)],navy)
         path(b,[(.0,.228),(.39,.227),((.531,.33),(.462,.613),(.323,.65)),(.0,.666)],white)
         bib(b,d,.347,.449,.141,.201,'bold',ink)
-        compaq(b,.689,.522,.487,.369,white)
+        compaq(b,.685,.522,.506,.382,white)
         pin(b,[(.153,.713),(.323,.78),(.776,.914),(.993,.889)],navy,.02)
     elif p=='deck':
         b.clear(white)
@@ -677,12 +678,12 @@ def williams(b,p,d,c,l,alt):
         letter(b,'BMW Power',.628,.735,.356,.128,'fast',ink)
         letter(b,'11880',.862,.117,.148,.085,'bold',ink)
     elif p=='cockpit':
-        letter(b,'VELTINS',.456,.534,.319,.209,'narrow',ink)
+        letter(b,'VELTINS',.432,.405,.306,.16,'narrow',ink)
     elif p=='sill':
         b.clear(white)
         path(b,[(.0,.173),(.427,.174),(1,.31),(1,.658),(.617,.511),(.0,.59)],navy)
-        letter(b,'Castrol',.487,.35,.557,.149,'fast',white)
-        castrol(b,.118,.337,.178,.208)
+        letter(b,'Castrol',side(b,.442,.105),.373,.524,.188,'fast',white)
+        castrol(b,side(b,.442,-.266),.373,.169,.217)
         pin(b,[(.0,.63),(.499,.553),(.92,.678)],silver,.017)
     elif p=='tub':
         path(b,[(.0,.388),(.819,.441),((.91,.413),(.812,.198),(.654,.011)),

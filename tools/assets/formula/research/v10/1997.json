@@ -1015,7 +1015,7 @@
       "x-wings",
       "single-pylon"
     ],
-    "notes": "Versión de alta carga de Mónaco. Dos pequeños planos con extremos rojos, por encima de los pontones a la altura de la toma, sostenidos por varillas diagonales. Alerón delantero sujeto por un pilar central. Laterales blancos sobre zócalo negro, sin las torres en los grandes premios de baja carga.",
+    "notes": "Versión de alta carga de Mónaco. Dos pequeños planos con extremos rojos, por encima de los pontones a la altura de la toma, sostenidos por varillas diagonales. Alerón delantero sujeto por un pilar central. Laterales blancos sobre zócalo negro, sin las torres en los grandes premios de baja carga. Carvico en la cara del deflector. En la torre del coche de Salo de Mónaco la franja roja está en el perfil y las derivas son blancas.",
     "wheelbaseM": 2.99,
     "sources": [
       {
@@ -1135,6 +1135,11 @@
         "url": "https://fr.wikipedia.org/wiki/Tyrrell_025",
         "views": [],
         "note": "Referencia de batalla."
+      },
+      {
+        "url": "https://chicanef1.com/indiv.pl?name=Tyrrell+025&type=M",
+        "views": [],
+        "note": "Patrocinadores del 025 de 1997. Carvico en el deflector."
       }
     ]
   }

@@ -24,6 +24,15 @@ def _shoulder(d, b, canvas, low, high):
     axis=np.linspace(start,d.podY,b.w,dtype=np.float32)
     # First interpolate along the car, then across the eight non-uniform heights.
     levels=np.array([np.interp(axis,row[:,1],row[:,2]) for row in knots.transpose(1,0,2)])
+    if d.venturi or d.form.get('flattenDeck'):
+        # A purely vertical projection through the deep 2022+ shoulder valleys
+        # prints the side word three times (outer face, inner wall, second lip).
+        # Unwrap once along the section instead, with a shallower scale for the
+        # almost horizontal inner deck. Its junction with the flank stays exact.
+        spans=np.array([np.interp(axis,row[:,1],row[:,0]) for row in knots.transpose(1,0,2)])
+        delta=np.hypot(np.diff(spans,axis=0),np.diff(levels,axis=0))
+        arc=np.cumsum(delta[::-1],axis=0)[::-1]
+        levels[:-1]=levels[-1]+arc*(.54+.34*np.exp(-arc/.083))
     rows=np.linspace(0,7,b.h,dtype=np.float32)[:,None]
     ix=np.minimum(rows.astype(np.int32),6)
     point=levels[ix[:,0]]*(1.-(rows-ix))+levels[ix[:,0]+1]*(rows-ix)
@@ -39,14 +48,23 @@ def _shoulder(d, b, canvas, low, high):
     b.img.paste(Image.fromarray(a.clip(0,255).astype('uint8')))
 
 
-def flank(b, part, d, draw):
+def flank(b, part, d, draw, *, split=False):
     """Project a broad side mark to four UV charts. x runs from rear axle to radiator."""
     low=d.floorZ+.042
     peak=d.backbone
     high=peak+.004
     aspect=d.podY/(high-low)
-    canvas=Brush(Image.new('RGB',(round(786*aspect),786)),b.left,aspect)
-    draw(canvas,d)
+    # One layout is unwrapped onto four charts. Keep one canvas per side
+    # while building this design only. A 2K flank preserves the thin keylines.
+    cache=d.__dict__.setdefault('_flank_art',{})
+    layer='cowl' if part in ('fin','cover') else 'pod'
+    token=(draw,b.left,layer if d.venturi or split else 'full')
+    if token not in cache:
+        canvas=Brush(Image.new('RGB',(round(896*aspect),896)),b.left,aspect)
+        canvas.layer=layer
+        draw(canvas,d)
+        cache[token]=canvas
+    canvas=cache[token]
     if part=='deck':
         _shoulder(d,b,canvas,low,high)
         return
@@ -63,11 +81,12 @@ def flank(b, part, d, draw):
         sill=d.art.get('paint',{}).get('uvCowlSill',default)
     elif part=='fin':
         full=d.fin=='full'
-        start=d.form.get('sailY',d.tailY+.272 if full and d.year==2017 else .075 if full else d.backY*.23)
+        end=d.form.get('sailY',d.tailY+.272 if full and d.year==2017 else .075 if full else d.backY*.23)
+        start=d.form.get('uvFinTail',end)
         stop=d.backY-.139
         edge=d.form.get('sailZ',peak-.054 if full else peak-.126 if d.fin=='cut' else peak-.267)
         top=max(edge+.019,peak)
-        sill=edge-.341
+        sill=d.form.get('uvFinSill',edge-.341)
     else:
         raise ValueError(f'Unsupported continuous body panel {part}')
     if b.left:

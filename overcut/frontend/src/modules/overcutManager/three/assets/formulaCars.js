@@ -88,7 +88,7 @@ export function expandFormulaCar(id, index = formula) {
     hero: { ...files[3], textureSize: index.edition === "preview-1" ? [2048, 2048] : [4096, 4096] },
     thumb: `thumbs/formula/${season}/${id}.png`,
     metrics: { ...row.metrics, wheelHubs, wheelRadiusM, scaleApplied: 1, wheels: "nodes" },
-    tyres: { status: "split", wheels },
+    tyres: { status: "split", supplier: row.supplier, wheels },
     cockpit: { status: "measured", rimM: row.cockpit },
     steering,
     steeringNode: steering.node.name,

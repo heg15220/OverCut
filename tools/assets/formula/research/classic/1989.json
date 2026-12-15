@@ -38,7 +38,11 @@
       {"url":"https://auto.vercity.ru/gallery/automobiles/ags/1989/ags_jh24/","views":[],"note":"Evolución de la temporada siguiente con dorsal 17. Solo orienta el contorno.","samples":[{"views":[],"image":"https://auto.vercity.ru/gallery/img/automobiles/AGS/1989%20AGS%20JH24/900x/1593537765.jpg"}]},
       {"url":"https://commons.wikimedia.org/wiki/File:AGS_JH24_at_the_2025_Italian_Grand_Prix.jpg","views":[],"note":"Ejemplar de exhibición de la versión ulterior.","samples":[{"views":[],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/AGS_JH24_at_the_2025_Italian_Grand_Prix.jpg/250px-AGS_JH24_at_the_2025_Italian_Grand_Prix.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
       {"url":"https://en.wikipedia.org/wiki/AGS_JH24","views":[],"note":"Ficha técnica de referencia, batalla, anchura, longitud."},
-      {"url":"https://gprejects.com/2019/06/23/the-saga-of-ags-partie-s-sans-henri-sans-garage-sans-avenir/","views":[],"note":"Documenta la toma que podía instalarse sobre ambos modelos y los pontones de la segunda versión."}
+      {"url":"https://gprejects.com/2019/06/23/the-saga-of-ags-partie-s-sans-henri-sans-garage-sans-avenir/","views":[],"note":"Documenta la toma que podía instalarse sobre ambos modelos y los pontones de la segunda versión."},
+      {"url":"https://www.flickr.com/photos/156479492@N05/52508668038/","views":["front"],"note":"JH24 de Dalmas conservado. Forma de la toma y medici?n de la envergadura delantera a partir del trapecio de apoyos.","samples":[{"views":["front"],"image":"https://live.staticflickr.com/65535/52508668038_930dae5357_w.jpg"}]},
+      {"url":"https://www.flickr.com/photos/51638676@N03/14523928847/","views":["front3q"],"note":"Dorsal 41 en pista. ?valo alto de admisi?n, filete p?lido junto al canto de la placa y laterales Faure.","samples":[{"views":["front3q"],"image":"https://live.staticflickr.com/3899/14523928847_14cf5a4109_n.jpg"}]},
+      {"url":"https://www.flickr.com/photos/10180314@N06/52537511397/","views":["front"],"note":"Segundo contraste de la perspectiva del delantero. Coche de exposici?n.","samples":[{"views":["front"],"image":"https://live.staticflickr.com/65535/52537511397_a893a6b7f6_m.jpg"}]},
+      {"url":"https://www.flickr.com/photos/51638676@N03/14730249233/","views":["side"],"note":"Detalle de los logotipos mta, Camel, Faure y n?mero 40 de Tarquini.","samples":[{"views":["side"],"image":"https://live.staticflickr.com/2908/14730249233_4ac3d3d437_w.jpg"}]}
     ]
   },
   "1989-arrows-a11": {
@@ -260,6 +264,7 @@
     "notes": "Prototipo FIRST 189 de Gabriele Tarquini en Bolonia, diciembre de 1988, destinado a la temporada 1989. El 9 blanco está en la punta y en las derivas traseras azul noche. Cuña amarilla alta sobre pontones con franja blanca, palabra SARE blanca sobre azul oscuro, ambos planos blancos y llantas de aluminio. Las pruebas en garaje muestran el V8 Judd descubierto por detrás de los pontones.",
     "confidence": "partial",
     "number": "9",
+    "edition": "Bolonia 1988, configuración SARE en pista con dorso amarillo carenado. Se descarta el Judd abierto fotografiado en el garaje.",
     "sources": [
       {"url":"https://www.girardoarchive.com/item/en/1/912595/Motor%2BShow%2BFormula%2BOne%2BIndoor%2BTrophy%2BBologna%2B%28ITA%29%2B07-08%2B12%2B1988","views":["front3q","front","rear3q","side"],"note":"El archivo Girardo lo titula First 188 Judd en la prueba de Bolonia. Muestras 912594, 912592 y 912591.","samples":[{"views":["front3q"],"id":"912594"},{"views":["front"],"id":"912592"},{"views":["rear3q","side"],"id":"912591"}]},
       {"url":"https://www.unracedf1.com/unraced-projects-of-the-1989-season/","views":["front3q"],"note":"Fotografía de la fase de pruebas en el artículo sobre proyectos de 1989.","samples":[{"views":["front3q"],"image":"https://www.unracedf1.com/wp-content/uploads/2020/11/FirstTest.jpg"}]}
@@ -292,17 +297,19 @@
     "colors": ["#142338","#D3292F","#F6D038","#101521"],
     "pattern": "belt",
     "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"second","fin":"accent","frontWing":"base","rearWing":"dark","frontEnd":"dark","rearEnd":"accent","mirror":"base","rim":"black"},
-    "labels": {"side":"BP","cover":"Lamborghini","nose":"ADIA","rear":"","front":"","endplate":"VIEL","cockpit":"RHÔNE-POULENC"},
+    "labels": {"side":"HECHTER","cover":"BP","nose":"ADIA","rear":"RHÔNE-POULENC","front":"","endplate":"VIEL","cockpit":"ELKRON"},
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low"},
     "special": ["exposed-engine"],
     "notes": "Coche de Alliot. Adaptación del LC88 al V12 Lamborghini para Brasil. Toma amarilla Camel, capó mucho más corto que el motor con la parte posterior visible junto a las ruedas. Pontones azul noche conservan las líneas rectas del coche de Dalmas de 1988, franja roja al costado del habitáculo y placa delantera afilada. Las vistas fiables de esta versión de una carrera son escasas.",
     "confidence": "partial",
     "number": "30",
+    "edition": "Río de Janeiro, Brasil, marzo de 1989. Frontal de carrera, filetes rojos y blancos, Elkron en el costado, BP tras el piloto y tapa recortada del Lamborghini. La orientación de la cara posterior del ala y de algunos patrocinadores pequeños es aproximada.",
     "sources": [
       {"url":"https://www.pinterest.com/pin/440649144768389853/","views":["side"],"note":"Distribución de color y parte trasera abierta en Brasil. La descripción de búsqueda la confunde con el LC89.","samples":[{"views":["side"],"image":"https://i.pinimg.com/originals/fb/e8/67/fbe867a745f395717f5d28e0b174673a.jpg"}]},
       {"url":"https://www.lolaheritage.co.uk/type_numbers/t88-30/t88-30.html","views":[],"note":"Frontal del LC88 en el archivo de Lola. Sirve de base geométrica y corresponde al año anterior.","samples":[{"views":[],"image":"https://www.lolaheritage.co.uk/type_numbers/t88-30/images/02.jpg"}]},
       {"url":"https://www.lolaheritage.co.uk/type_numbers/t89-30/t89-30.html","views":[],"note":"El archivo del constructor sitúa el V12 Lamborghini en el LC88B al inicio de 1989."},
-      {"url":"https://www.gettyimages.co.uk/detail/news-photo/brazilian-grand-prix-jacarepagua-rio-de-janeiro-brazil-24-news-photo/2229457425","views":[],"note":"El pie de foto de LAT confirma a Alliot con el LC88B en Río. Sin acceso a la copia para verificar el ángulo."}
+      {"url":"https://www.gettyimages.co.uk/detail/news-photo/brazilian-grand-prix-jacarepagua-rio-de-janeiro-brazil-24-news-photo/2229457425","views":["front"],"note":"LAT 89 BRA 31. Morro, alerones, doble filete y emplazamiento de BP, Seine-Maritime, ADIA y dorsal del coche de R?o.","samples":[{"views":["front"],"image":"https://media.gettyimages.com/id/2229457425/photo/1989-brazilian-grand-prix.jpg?s=594x594&w=gi&k=20&c=JNkZHybJfu-wqxp8dKRemBMv5qq1NyWRXN18m7zXt5U="}]},
+      {"url":"https://www.gettyimages.com.au/detail/news-photo/philippe-alliot-from-france-drives-the-larrousse-calmels-news-photo/1491227949","views":["side"],"note":"Alliot en Brasil con el 30 de carrera. Elkron, BP, Hechter y Seine-Maritime en el cap?, salida del V12 en la parte posterior.","samples":[{"views":["side"],"image":"https://media.gettyimages.com/id/1491227949/photo/f1-grand-prix-of-brazil.jpg?s=594x594&w=0&k=20&c=v-EHlooG1S38qLm6Lr0Po-DsNhpmI0vk1yIOs3O01L8="}]}
     ]
   },
   "1989-lola-lc89": {
@@ -513,7 +520,7 @@
     ]
   },
   "1989-rial-arc2": {
-    "colors": ["#1C4F9B","#F7F7F1","#F1D242","#0F141D"],
+    "colors": ["#173B70","#F7F7F1","#F1D242","#0F141D"],
     "pattern": "belt",
     "paint": {"nose":"base","top":"base","tub":"base","pod":"second","cover":"base","fin":"base","frontWing":"carbon","rearWing":"carbon","frontEnd":"carbon","rearEnd":"carbon","mirror":"base","rim":"black"},
     "labels": {"side":"","cover":"rial","nose":"rial","rear":"rial","front":"rial","endplate":"GOODYEAR","cockpit":"Marlboro"},
@@ -532,24 +539,28 @@
       {"url":"https://www.ascottcollection.com/rial-arc2-01","views":["front"],"samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/b5ed70_d8f8e234446843e298e9143543fa2092~mv2.png/v1/fill/w_915%2Ch_514%2Cal_c/b5ed70_d8f8e234446843e298e9143543fa2092~mv2.png"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/spanish-grand-prix-jerez-spain-1989-gregor-foitek-rial-ar-rial-02","views":["side"],"samples":[{"views":["side"],"image":"https://static.wixstatic.com/media/ded830_495cbcc450b74738a579c050780513a2~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/spanish-grand-prix-jerez-spain-1989-gregor-foitek-rial-ar-rial-01","views":["side"],"samples":[{"views":["side"],"image":"https://static.wixstatic.com/media/ded830_e122bcda96d24aa286be64ebdb3ee808~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
-      {"url":"https://en.wikipedia.org/wiki/Rial_ARC2","views":[],"note":"Ficha técnica de referencia, batalla."}
+      {"url":"https://en.wikipedia.org/wiki/Rial_ARC2","views":[],"note":"Ficha técnica de referencia, batalla."},
+      {"url":"https://junkokoshino.com/en/about/","views":[],"note":"La propia firma confirma su relaci?n con Rial Ford en 1989. Detalle de las placas delanteras de Hungr?a, Mr.JUNKO y Junko Koshino en dos l?neas."}
     ]
   },
   "1989-tyrrell-017b": {
     "colors": ["#14274A","#F6F4ED","#D1D5DD","#0C1118"],
     "pattern": "solid",
     "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"carbon","rearWing":"carbon","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
-    "labels": {"side":"Tyrrell","cover":"","nose":"","rear":"","front":"GOODYEAR","endplate":"","cockpit":""},
+    "labels": {"side":"Tyrrell","cover":"","nose":"Tyrrell","rear":"","front":"","endplate":"","cockpit":""},
     "shape": {"nose":"narrow","intake":"oval","pod":"square","fin":"none","exhaust":"low"},
     "special": ["high-arched-airbox"],
-    "notes": "Evolución interina del 017. Pintura azul noche muy oscura y escasísima rotulación, dos franjas blancas transversales junto al número y un capó posterior estrecho bajo el que se ve la mecánica. La vista superior es específica de Brasil. Se usa el coche del año anterior solamente para completar la forma de frontal y zaga. El rótulo de Tyrrell en los laterales es aproximado por falta de un perfil contrastado.",
+    "notes": "Evolución interina del 017. Pintura azul noche muy oscura, capó posterior estrecho y mecánica parcialmente expuesta. Las dos inscripciones transversales y el dorsal de la frontal de Alboreto concuerdan con la planta del 017B. Identificación del negativo probable. El rótulo lateral y el dorso del ala son interpretaciones por falta de un perfil contrastado.",
     "confidence": "partial",
     "number": "4",
     "sources": [
       {"url":"https://www.f1technical.net/f1db/cars/650/tyrrell-017b","views":["top"],"note":"Vista en planta del coche número 4.","samples":[{"views":["top"],"image":"https://f1tcdn.net/f1db/cars/images/1989/Tyrrell-017B.jpg"}]},
       {"url":"https://commons.wikimedia.org/wiki/File:EMS_2023,_Essen_(P1160461_bearb_Sp).jpg","views":[],"note":"Configuración 017 anterior con patrocinadores de 1988, sin trasladar la librea.","samples":[{"views":[],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/EMS_2023%2C_Essen_%28P1160461_bearb_Sp%29.jpg/250px-EMS_2023%2C_Essen_%28P1160461_bearb_Sp%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
       {"url":"https://exclusivecarregistry.com/details/tyrrell/017/83089","views":[],"note":"Zaga del 017 de base, anterior a esta evolución.","samples":[{"views":[],"image":"https://exclusivecarregistry.com/images/cars/preview/thumb_83089.jpg"}]},
-      {"url":"https://www.classic-trader.com/it/automobili/listing/tyrrell/017/017/1988/452785","views":[],"note":"Frontal del 017 de base.","samples":[{"views":[],"image":"https://cdn.classic-trader.com/I/images/960_720/vehicle_ad_standard_image_f1c84c9e75616c18d4edc23825f4c6aa.jpg"}]}
+      {"url":"https://www.classic-trader.com/it/automobili/listing/tyrrell/017/017/1988/452785","views":[],"note":"Frontal del 017 de base.","samples":[{"views":[],"image":"https://cdn.classic-trader.com/I/images/960_720/vehicle_ad_standard_image_f1c84c9e75616c18d4edc23825f4c6aa.jpg"}]},
+      {"url":"https://www.carswp.com/images-tyrrell-017b-1989-62208.htm","views":["front"],"note":"Dorsal 4, rotulado 017B por CarsWP. Emplazamiento de Goodyear, Tyrrell y el dorsal. Imagen compatible con R?o, sin metadatos de la prueba.","samples":[{"views":["front"],"image":"https://img.carswp.com/tyrrell/017/images_tyrrell_017_1989_1.jpg"}]},
+      {"url":"https://www.evropublishing.com/en-us/products/formula-1-car-by-car-1980-89","views":[],"note":"Referencias a los dos 017B en R?o, al 017B de Palmer durante la clasificaci?n de Imola y al uso del 018 por Alboreto en esa prueba."},
+      {"url":"https://www.statsf1.com/en/1989/bresil/tour-par-tour.aspx","views":[],"note":"El orden Alboreto, Brundle y De Cesaris en las vueltas 16 a 18 es compatible con los colores y cascos del fondo de la frontal. Indicio indirecto, sin dar por identificada una vuelta concreta."}
     ]
   },
   "1989-tyrrell-018": {
@@ -622,6 +633,7 @@
     "special": ["high-arched-airbox"],
     "notes": "Zakspeed 891 Yamaha de Suzuki en Hungría. Cuña roja central y zócalo rojo en los pontones por debajo de un capó blanco largo, con entrada vertical muy redondeada y West en el centro. Placas traseras negras, número blanco sobre Pirelli. Alerón delantero oscuro con pequeñas marcas a los lados. El texto Fast sustituye a West según el país.",
     "number": "35",
+    "edition": "Zakspeed 891, dorsal 35. El plano cenital del archivo de autosport web muestra el corte oblicuo de la salida de los radiadores tras los hombros y la caída progresiva del carenado blanco hasta la caja de cambios.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1989_01&page=2","views":["side"],"samples":[{"views":["side"],"id":"1989_01_058"},{"views":["side"],"id":"1989_01_059"}]},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/zakspeed/1175","views":["detail","side","front3q","cockpit"],"note":"Zona del salpicadero en Brasil.","samples":[{"views":["detail"],"id":"89BR-D131","image":"https://cdn-02.schlegelmilch.ch/full/5/e/f/a/5efab96ea95f0471a308fe7fdb625257.jpg"},{"views":["side"],"id":"89HU-C121","image":"https://cdn-02.schlegelmilch.ch/full/3/7/5/c/375cd8f3caadace9458c4575c482e4be.jpg"},{"views":["front3q"],"id":"89BR-B164","image":"https://cdn-00.schlegelmilch.ch/full/6/0/6/2/6062f3e8680e6c95ad1f70e598d01805.jpg"},{"views":["front3q"],"id":"89HU-C118","image":"https://cdn-01.schlegelmilch.ch/full/e/c/b/6/ecb6e916c12c4bf9e7da8a0dc35dd1c3.jpg"},{"views":["cockpit"],"id":"89BR-D110","image":"https://cdn-02.schlegelmilch.ch/full/9/c/0/f/9c0f8028f65bf8397c832a19229d0cfc.jpg"},{"views":["detail"],"id":"89SM-C166","image":"https://cdn-02.schlegelmilch.ch/full/4/a/7/2/4a7213fe371e3bff638c53c28cdcb078.jpg"}]},

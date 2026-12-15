@@ -26,7 +26,7 @@ def arrows(b, p, d, c, l, alt):
     elif p == 'deck':
         ribbon(b,lambda x: .936-.046*sin(x*pi),0,.027,steel)
     elif p == 'cover':
-        letter(b,'DANKA',.645,.605,.431,.225,'fast',WHITE,WHITE,outline=3)
+        letter(b,'DANKA',.633,.609,.514,.264,'fast',WHITE,WHITE,outline=3)
         letter(b,'ixion',.809,.192,.172,.143,'thin',WHITE)
         b.oval(.904,.407,.039,.079,WHITE)
         letter(b,'E',.903,.403,.043,.09,'black',red)
@@ -34,7 +34,7 @@ def arrows(b, p, d, c, l, alt):
         ribbon(b,lambda x:.064+.179*sin(pi*x),0,.039,'#B3BAC3')
         letter(b,'DANKA',.782,.656,.237,.129,'fast',WHITE)
     elif p == 'sill':
-        letter(b,'parmalat',.433,.378,.762,.319,'bold',WHITE)
+        letter(b,'parmalat',.469,.385,.884,.347,'bold',WHITE)
         letter(b,'TWR',.362,.766,.256,.139,'fast',WHITE)
     elif p == 'tub':
         letter(b,'parmalat',.118,.189,.136,.122,'bold',WHITE)
@@ -98,7 +98,7 @@ def benetton(b, p, d, c, l, alt):
         agip(b,.259,.567,.211,.192)
     elif p == 'sill':
         b.clear(white)
-        korean(b,.462,.341,.693,.411)
+        korean(b,.475,.341,.793,.436)
         path(b,[(0,.744),(.625,.615),(1,.673),(1,1),(0,1)],red)
         letter(b,'AKAI',.391,.791,.569,.183,'serif',white)
     elif p == 'tub':
@@ -150,16 +150,16 @@ def ferrari(b, p, d, c, l, alt):
     """F300 with the white cigarette packet on the red cowl and red endplates."""
     red,white,gold,ink = c['base'],c['second'],c['accent'],c['dark']
     if p == 'pod':
-        shell(b,.779,.438,.164,.696,None)
-        letter(b,'Asprey',.493,.386,.239,.271,'serif',white)
+        shell(b,.767,.464,.185,.704,None)
+        letter(b,'Asprey',.484,.411,.253,.276,'serif',white)
         letter(b,'SKF',.373,.799,.087,.089,'black',white)
     elif p == 'deck':
         letter(b,'Asprey',.815,.716,.187,.117,'serif',white)
     elif p == 'cover':
-        path(b,[(.35,.485),(.478,.407),(.801,.431),(.901,.479),
-                (.9,.813),(.363,.813)],white)
-        b.path([(.354,.477),(.727,.447),(.899,.463),(.898,.578),(.657,.491),(.358,.567)],red)
-        letter(b,'Marlboro',.642,.664,.451,.203,'serif',ink)
+        path(b,[(.324,.481),(.473,.381),(.804,.371),(.929,.402),
+                (.927,.849),(.326,.849)],white)
+        b.path([(.322,.465),(.727,.33),(.93,.386),(.931,.594),(.641,.42),(.322,.588)],red)
+        letter(b,'Marlboro',.602,.661,.472,.232,'serif',ink)
         tic_tac(b,.865,.235,.101,.153)
     elif p == 'cockpit':
         packet(b,.593,.501,.335,.317,red)
@@ -218,17 +218,21 @@ def jordan(b, p, d, c, l, alt):
         path(b,[(0,0),(.456,0),(.386,.099),(.441,.113),(.366,.426),
                 (.366,.335),(.346,.731),(.108,.519),(0,.506)],yellow)
         path(b,[(.88,0),(1,0),(1,.81),(.943,.539),(.973,.567)],yellow)
-        stack(b,[('BENSON',.279,.448,.271,'fast',WHITE),
-                 ('HEDGES',.591,.465,.271,'fast',WHITE)],x=.673)
+        letter(b,'BENSON',side(b,.645,-.037),.281,.414,.255,'fast',WHITE)
+        letter(b,'&',side(b,.645,.219),.326,.054,.143,'fast',WHITE)
+        letter(b,'HEDGES',side(b,.62,-.016),.581,.438,.262,'fast',WHITE)
         goodyear(b,.555,.823,.214,.067,yellow)
         letter(b,'DELPHI',.765,.822,.135,.071,'bold',yellow)
-        letter(b,'GateZ',.276,.311,.176,.136,'bold',black)
+        for i in range(3):
+            x=.174+.052*i
+            b.path([(x,.412),(x+.062,.269),(x+.069,.245),(x+.022,.575),
+                    (x+.012,.594)],black)
     elif p == 'deck':
         b.clear(yellow)
         path(b,[(.317,.696),(.413,.71),(.422,.588),(.563,.756),
                 (.539,.654),(.676,.765),(.637,.674),(.911,.789),
                 (.851,.757),(.988,1),(.41,1)],black)
-        letter(b,'GateZ',.862,.497,.151,.078,'bold',black)
+        letter(b,'GdeZ',.862,.497,.151,.078,'bold',black)
     elif p == 'cover':
         path(b,[(.629,0),(1,0),(1,.296),(.758,.269)],'#EA4F19')
         mastercard(b,.814,.171,.224,.193)
@@ -238,9 +242,11 @@ def jordan(b, p, d, c, l, alt):
         letter(b,'HONDA',.782,.801,.117,.063,'fast',WHITE)
         letter(b,'REPSOL',.464,.771,.184,.096,'bold',WHITE)
     elif p == 'coverTop':
-        b.rect(.749,0,1,1,'#F16D2D')
+        # The outboard winglet cheek is triangular, with a much deeper heel.
+        b.clear(yellow)
+        letter(b,'GdeZ',.361,.297,.605,.302,'black',black)
     elif p == 'cockpit':
-        letter(b,'GateZ',.862,.699,.125,.129,'bold',black)
+        letter(b,'GdeZ',.862,.699,.125,.129,'bold',black)
         letter(b,'BENSON & HEDGES',.447,.548,.469,.118,'fast',black)
     elif p == 'sill':
         b.clear(yellow)
@@ -278,7 +284,7 @@ def jordan(b, p, d, c, l, alt):
     elif p == 'frontEnd':
         letter(b,'s.Oliver',.443,.624,.739,.47,'elegant',black)
     elif p == 'rearEnd':
-        letter(b,'GateZ',.478,.073,.626,.08,'bold',black)
+        letter(b,'GdeZ',.478,.073,.626,.08,'bold',black)
         letter(b,'REPSOL',.457,.197,.741,.082,'black',black)
         bib(b,d,.496,.398,.487,.202,'fast',black)
         letter(b,'s.Oliver',.445,.616,.732,.103,'elegant',black)
@@ -293,11 +299,11 @@ def minardi(b, p, d, c, l, alt):
     """Silver upper body and dark violet pods of the M198."""
     silver,blue,red = c['base'],c['second'],c['accent']
     if p == 'pod':
-        b.oval(.643,.39,.218,.268,WHITE)
-        b.oval(.643,.389,.211,.25,'#912221')
-        letter(b,'ROCES',.642,.352,.354,.197,'fast',WHITE)
-        letter(b,'INLINE SKATES',.64,.52,.267,.052,'bold',WHITE)
-        letter(b,'FONDMETAL',.626,.779,.258,.081,'bold',WHITE)
+        b.oval(.629,.392,.236,.289,WHITE)
+        b.oval(.629,.391,.226,.261,'#A62127')
+        letter(b,'ROCES',.628,.365,.391,.222,'fast',WHITE)
+        letter(b,'INLINE SKATES',.625,.531,.259,.05,'bold',WHITE)
+        letter(b,'FONDMETAL',.622,.769,.313,.094,'black',WHITE)
         letter(b,'Cimatron   Beta    BIAS',.648,.875,.504,.071,'italic',WHITE)
         b.path([(0,.228),(.224,.106),(.169,.491),(.215,.566),(.052,.956),(0,.925)],BLUE)
     elif p == 'deck':
@@ -433,7 +439,7 @@ def prost(b, p, d, c, l, alt):
 
 
 def sauber(b, p, d, c, l, alt):
-    """C17 with a sweeping cyan side stripe and a yellow head surround."""
+    """Imola C17. Red cockpit bolsters between the two turquoise blades."""
     blue,teal,yellow = c['base'],c['second'],c['accent']
     red='#BD2632'
     if p == 'pod':
@@ -441,7 +447,7 @@ def sauber(b, p, d, c, l, alt):
         path(b,[(0,.161),(.623,.094),(1,.061),(1,.537),
                 ((.701,.602),(.404,.906),(.263,.814)),(0,.27)],teal)
         path(b,[(0,.616),(.43,.895),(.815,.665),(.678,.94),(.421,.939)],'#1A7588')
-        petronas(b,.647,.365,.519,.299,BLACK,logo=False)
+        letter(b,'PETRONAS',.621,.392,.547,.284,'black',BLACK,WHITE,outline=5)
         goodyear(b,.823,.859,.233,.084)
     elif p == 'deck':
         b.clear(blue)
@@ -452,7 +458,7 @@ def sauber(b, p, d, c, l, alt):
         sauber_sun(b,.799,.352,.296,.546)
         letter(b,'Red Bull',.677,.733,.391,.219,'bold',red,WHITE,outline=8)
     elif p == 'cockpit':
-        path(b,[(0,0),(.823,0),(.731,.503),(.212,.496),(.083,.723),(0,.643)],yellow)
+        path(b,[(0,0),(.823,0),(.731,.503),(.212,.496),(.083,.723),(0,.643)],red)
         ribbon(b,lambda x:.684+.074*sin(x*pi),0,.054,teal)
         letter(b,'PETRONAS',.776,.463,.151,.078,'bold',WHITE)
     elif p == 'sill':
@@ -513,14 +519,17 @@ def stewart(b, p, d, c, l, alt):
         tartan(b,lambda t:(.351+.47*t,.112+.568*t),.103,12)
         b.mark('Ford',.584,.26,.159,.119)
     elif p == 'cover':
-        b.mark('Ford',.694,.409,.381,.264)
-        tartan(b,lambda t:(.438+.187*t,.427+.529*t),.148,8)
+        b.oval(.699,.445,.209,.191,'#12367A')
+        b.oval(.699,.445,.195,.181,white)
+        b.oval(.699,.445,.186,.166,'#12367A')
+        letter(b,'Ford',.698,.439,.267,.211,'elegant',white)
+        tartan(b,lambda t:(.414+.143*t,.406+.593*t),.159,8)
         hp_early(b,.298,.839,.193,.089,blue)
     elif p == 'cockpit':
         b.mark('Ford',.379,.713,.171,.129)
         tartan(b,lambda t:(t*.203,.733+.267*t),.134,5)
     elif p == 'tub':
-        tartan(b,lambda t:(.697+.041*t,t),.196,6)
+        tartan(b,lambda t:(.697+.041*t,t),.233,7)
         tartan(b,lambda t:(.054+.123*t,.269+.744*t),.257,8)
         texaco(b,.261,.227,.043,.202)
         letter(b,'TEXACO',.175,.161,.117,.088,'bold',BLACK)
@@ -653,7 +662,7 @@ def williams(b, p, d, c, l, alt):
     red,white,gold,ink = c['base'],c['second'],c['accent'],c['dark']
     if p == 'pod':
         path(b,[(0,.086),(.178,.152),(.397,.65),(.508,.928),(.262,.841),(0,.653)],'#841620')
-        winfield(b,.596,.441,.611,.448)
+        winfield(b,.624,.437,.647,.516)
         b.rect(.343,.84,.859,.861,'#6C1517')
     elif p == 'deck':
         path(b,[(0,.435),((.29,.155),(.355,.422),(.546,.531)),
@@ -663,16 +672,16 @@ def williams(b, p, d, c, l, alt):
         letter(b,'Castrol',.757,.817,.159,.102,'fast',white)
     elif p == 'cover':
         b.clear(red)
-        path(b,[(.238,.792),(.73,.272),(.923,.314),(.829,.839)],gold)
-        path(b,[(.253,.787),(.733,.296),(.914,.332),(.819,.812)],white)
-        letter(b,'VELTINS',.652,.607,.358,.243,'narrow',BLACK)
+        path(b,[(.177,.826),(.686,.272),(.936,.292),(.873,.862)],gold)
+        path(b,[(.19,.816),(.692,.298),(.925,.317),(.86,.836)],WHITE)
+        letter(b,'VELTINS',.643,.616,.409,.281,'narrow',BLACK)
         winfield(b,.817,.149,.206,.099)
         goodyear(b,.349,.904,.161,.055,gold)
     elif p == 'coverTop':
         b.clear(red)
     elif p == 'cockpit':
         b.path([(.22,.241),(1,.394),(1,.913),(.292,.838)],white)
-        letter(b,'Castrol',.606,.571,.377,.257,'fast',red)
+        letter(b,'Castrol',.583,.593,.406,.277,'italic',red)
         castrol(b,.884,.598,.132,.344)
         winfield(b,.19,.427,.134,.079)
     elif p == 'sill':

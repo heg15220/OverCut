@@ -20,7 +20,10 @@
       "rearEnd": "second",
       "mirror": "dark",
       "halo": "second",
-      "rim": "dark"
+      "rim": "matte",
+      "uvCowlSill": 0.267,
+      "spanFlaps": true,
+      "sill": "base"
     },
     "labels": {
       "side": "ORLEN",
@@ -176,7 +179,10 @@
       "rearEnd": "base",
       "mirror": "base",
       "halo": "base",
-      "rim": "silver"
+      "rim": "steel",
+      "spanFlaps": true,
+      "uvCowlSill": 0.27,
+      "sill": "base"
     },
     "labels": {
       "side": "ALPHATAURI",
@@ -278,6 +284,22 @@
         ]
       },
       {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2021_21&page=2#2021_21_092",
+        "image": "https://www.cr-images.de/images/2021/2021_21/2021_21_092_2021-08-27_w0900.webp",
+        "sha256": "33f64c6dc5e86dbd04249e1d7e362f1c17d54df1d73e7a1d9e632667e3401f06",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://honda.racing/f1/post/e-technology",
+        "image": "https://cdn.honda.racing/production/11329/conversions/AT02_still_0001_OK_T-medium.jpg",
+        "sha256": "af71d408cd1980f02848cfc5df8ac6d7e4553f9aa8c2d15ed38dc959e2aef861",
+        "views": [
+          "side"
+        ]
+      },
+      {
         "url": "https://global.honda/en/F1/machine/2021_AlphaTauriAT02/",
         "views": [],
         "note": "Honda describe la nariz afinada y la suspensión."
@@ -311,7 +333,10 @@
       "rearEnd": "second",
       "mirror": "dark",
       "halo": "base",
-      "rim": "dark"
+      "rim": "matte",
+      "spanFlaps": true,
+      "frontFlap": "base",
+      "flapRear": "dark"
     },
     "labels": {
       "side": "Cognizant",
@@ -421,6 +446,22 @@
         ]
       },
       {
+        "url": "https://espanol.motorsport.com/f1/news/12-meses-aston-martin-decidir-decoracion-formula1/5563251/",
+        "image": "https://cdn-2.motorsport.com/images/amp/YEQArVLY/s1000/aston-martin-amr21-1.jpg",
+        "sha256": "e97ec62e30b895577267dd44ef83ec4b59f138eca94d5cf8debd891c64c4a4ec",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2021_21&page=2#2021_21_085",
+        "image": "https://www.cr-images.de/images/2021/2021_21/2021_21_085_2021-08-27_w0900.webp",
+        "sha256": "2117077de0c21a91472d0092e2a2c95153b884e365607bc3df81f91bc8d91982",
+        "views": [
+          "side"
+        ]
+      },
+      {
         "url": "https://www.formula1.com/en/latest/article/rapid-reaction-why-aston-martins-amr21-looks-like-the-most-evolved-2021-car.6OMmxyZTcj4DK58gzo3igX",
         "views": [],
         "note": "Nuevas bocas de los radiadores, hombros abultados y suspensión trasera del W11."
@@ -454,7 +495,11 @@
       "rearEnd": "second",
       "mirror": "base",
       "halo": "carbon",
-      "rim": "silver"
+      "rim": "graphite",
+      "spanFlaps": true,
+      "uvCowlSill": 0.251,
+      "flapRear": "dark",
+      "sill": "dark"
     },
     "labels": {
       "side": "Shell",
@@ -566,6 +611,30 @@
         ]
       },
       {
+        "url": "https://www.f1technical.net/forum/viewtopic.php?p=965806",
+        "image": "https://pbs.twimg.com/media/EzVox91VcAMYT--?format=jpg&name=4096x4096",
+        "sha256": "f6f6c2e7c07c3feecdbb94d38c6b06b19c4673fae4ce13c275739748306a4c52",
+        "views": [
+          "top"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/first-look-ferrari-unveil-hotly-anticipated-sf21-with-splash-of-green-on.5ubReuuvkubyzgSfmUmex1",
+        "image": "https://media.formula1.com/image/upload/f_auto%2Cc_limit%2Cw_1440%2Cq_auto/f_auto%2Cc_fill%2Cq_auto%2Cw_1320%2Cg_faces%2Car_16%3A9/content/dam/fom-website/manual/Misc/2021preseason/FerrariLaunch/side1",
+        "sha256": "43a8175290602c89602ef9e12ad8b04a1351b8ca77003b9a7cdb84756948c9d9",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2021_21&page=3#2021_21_140",
+        "image": "https://www.cr-images.de/images/2021/2021_21/2021_21_140_2021-08-27_w0900.webp",
+        "sha256": "2251eb8dde72ad71c621456b634c19b0e02e6b8fffbaf7c9db821ae54fcb1008",
+        "views": [
+          "side"
+        ]
+      },
+      {
         "url": "https://www.motor.es/formula-1/analisis-tecnico-ferrari-sf21-f1-202176108.html",
         "views": [],
         "note": "Pilares separados, aletines, entradas y diferencias de los cuernos frente al SF1000."
@@ -604,7 +673,10 @@
       "rearEnd": "base",
       "mirror": "dark",
       "halo": "base",
-      "rim": "silver"
+      "rim": "graphite",
+      "uvCowlSill": 0.267,
+      "spanFlaps": true,
+      "sill": "base"
     },
     "labels": {
       "side": "HAAS",
@@ -712,6 +784,22 @@
         ]
       },
       {
+        "url": "https://www.haasf1team.com/news/uralkali-announced-haas-f1-team-title-partner",
+        "image": "https://cdn.haasf1team.com/s3fs-public/2021-03/web_full_0.jpg?VersionId=vScLjryafRxOu_ZDbAW0uFwa2b2KSG6.",
+        "sha256": "5f4a656d12c7c939d3d6c8aa888a72eb07d7eb427b335588721738e05a7a580f",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2021_21&page=1#2021_21_040",
+        "image": "https://www.cr-images.de/images/2021/2021_21/2021_21_040_2021-08-27_w0900.webp",
+        "sha256": "31db78f66d717008885e0e78c37e39f113d8ec930259bffb76eea7cea658fe71",
+        "views": [
+          "side"
+        ]
+      },
+      {
         "url": "https://www.autosport.com/f1/news/haas-unveils-new-additions-for-2021-f1-car/5693573/?nrt=54",
         "views": [],
         "note": "Piso con curvatura final y nervio para el nuevo deflector."
@@ -727,7 +815,7 @@
   "2021-mercedes-f1-w12": {
     "colors": [
       "#10141B",
-      "#9EA5AD",
+      "#8D1931",
       "#05C8C5",
       "#080B10"
     ],
@@ -738,23 +826,26 @@
       "tub": "base",
       "pod": "base",
       "cover": "base",
-      "fin": "second",
+      "fin": "#9EA5AD",
       "frontWing": "dark",
-      "rearWing": "accent",
+      "rearWing": "dark",
       "frontEnd": "dark",
       "rearEnd": "dark",
-      "mirror": "accent",
+      "mirror": "#14191C",
       "halo": "base",
-      "rim": "dark"
+      "rim": "matte",
+      "uvCowlSill": 0.267,
+      "spanFlaps": true,
+      "sill": "dark"
     },
     "labels": {
       "side": "PETRONAS",
-      "cover": "TeamViewer",
+      "cover": "AMG",
       "nose": "PETRONAS SYNTIUM",
-      "rear": "INEOS",
+      "rear": "INEOS Hygienics",
       "front": "PETRONAS SYNTIUM",
       "endplate": "EPSON",
-      "cockpit": "AMG"
+      "cockpit": "AMD"
     },
     "shape": {
       "nose": "narrow",
@@ -772,7 +863,7 @@
       "pullrod-rear",
       "amg-field"
     ],
-    "notes": "W12 de Hamilton. Perfil con nariz estrecha y redondeada, pontón de caída muy abrupta y protuberancia marcada bajo TeamViewer. Los triángulos traseros retrasados dejan más espacio al difusor. Carrocería negra, aleta de un gris metalizado con retícula de AMG blancos, marca roja aislada junto al arco y dorsal con contorno directamente sobre el patrón. Entrada dividida de color burdeos INEOS con borde rojo oscuro y halo negro con franja turquesa en lo alto. Filete gris sobre la curva lateral turquesa y anillos de llanta a juego. PETRONAS sobre el turquesa frontal y al dorso INEOS blanco flanqueado por dos símbolos sobre negro.",
+    "notes": "Mercedes W12 de presentación, dorsal 44. Las tomas 8 y 9 de Car and Driver permiten situar el relieve del plénum, el logotipo inclinado y el capó, sin la marca TeamViewer de los grandes premios posteriores. Se conserva el corte en Z y las ondulaciones del fondo vistos en la pista, dado que el equipo ocultó el detalle aerodinámico del fondo en el lanzamiento. Carril turquesa a ambos lados de la toma, filete plateado inferior con borde negro, halo con lema Accelerate 25 y rejilla AMG en degradado. Las cifras del volante, alturas de marcha y alerones de carrera cambian de una sesión a otra.",
     "number": "44",
     "sources": [
       {
@@ -864,6 +955,64 @@
         ]
       },
       {
+        "url": "https://www.formula1.com/en/latest/article/rapid-reaction-mercedes-show-off-new-w12-car-but-what-are-they-hiding-and.1lApDu9S1CO5SASyfhcdwu",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2021preseason/Mercedes2021Launch/f1w12_launchcar_210225_77_P2.1.webp",
+        "sha256": "d8c51e3d33f3f154941f338756d358d0b6c6ff9b9bef02741116f66c0d5d9319",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/first-look-mercedes-retain-black-livery-as-they-unveil-hamilton-and-bottas.4WeK7XYYLYYxGGWViHMpOb",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2021preseason/Mercedes2021Launch/M256852.webp",
+        "sha256": "314d4cb4f4ecf0755abff281d6c01b01f39b10be10f1591a1c17634397745bfd",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2021_21&page=4#2021_21_157",
+        "image": "https://www.cr-images.de/images/2021/2021_21/2021_21_157_2021-08-27_w0900.webp",
+        "sha256": "8f16eaf5b26da49fdd2da3f35ada1c317a8197e07392d4f097af726d897f1361",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/fp1-bottas-leads-verstappen-in-damp-first-practice-session-for-the-belgian.4AAYCagwwFG39PHXMkd7Uj",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000001/content/dam/fom-website/sutton/2021/Belgium/Friday/1336648452.webp",
+        "sha256": "c7a641b4b9235484d40529b672990df38b256fb8df0230ca2869043e55907f63",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/were-just-slow-hamilton-and-bottas-scratching-their-heads-over-mercedes-pace.5YGRKU8MkXiRF8ZSb3jUr6",
+        "image": "https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/manual/Misc/2021manual/2021BakuManualAdds/Friday/GettyImages-1321706013.webp",
+        "sha256": "493f409b0f0f53fea73e29261c3c0a59e2e9c5f5b173e64fbdac841861231961",
+        "views": [
+          "front"
+        ]
+      },
+      {
+        "url": "https://www.caranddriver.com/es/formula-1/a35692569/f1-mercedes-w12-presentacion/",
+        "image": "https://hips.hearstapps.com/hmg-prod/images/mercedes-w12-08-1614682042.jpg",
+        "sha256": "6aa952c6e2e5493446d5ee2575a479b5bc10069879b635a8a52e6cd08448f864",
+        "views": [
+          "rear3q",
+          "detail"
+        ]
+      },
+      {
+        "url": "https://www.caranddriver.com/es/formula-1/a35692569/f1-mercedes-w12-presentacion/",
+        "image": "https://hips.hearstapps.com/hmg-prod/images/mercedes-w12-09-1614682041.jpg",
+        "sha256": "0cb89dfde900ca7aabf341105d6ab7d1112a699b82aa3a2d35b77351c4ab1802",
+        "views": [
+          "front3q",
+          "detail"
+        ]
+      },
+      {
         "url": "https://www.formula1.com/en/latest/article/tech-tuesday-the-key-developments-that-helped-mercedes-win-their-8th.bv6LQW84LO3nkCgH7tBNT",
         "views": [],
         "note": "Evolución de la suspensión y del área del difusor en el coche campeón de constructores."
@@ -897,7 +1046,10 @@
       "rearEnd": "dark",
       "mirror": "base",
       "halo": "dark",
-      "rim": "dark"
+      "rim": "matte",
+      "spanFlaps": true,
+      "frontFlap": "white",
+      "flapRear": "dark"
     },
     "labels": {
       "side": "Dorilton.",
@@ -1024,6 +1176,22 @@
         ]
       },
       {
+        "url": "https://www.auto-motor-und-sport.de/formel-1/neuer-williams-fw43b-f1-saison-2021-russell-latifi/",
+        "image": "https://imgr1.auto-motor-und-sport.de/Williams-FW43B-Neue-Lackierung-Formel-1-2021-169FullWidth-f7d34522-1772649.jpg",
+        "sha256": "700eec1a33ad820769d2b6dd80861c2afa06b4b210acdbb930f9c039d03df63f",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2021_21&page=3#2021_21_146",
+        "image": "https://www.cr-images.de/images/2021/2021_21/2021_21_146_2021-08-27_w0900.webp",
+        "sha256": "ed3ca2a57110c721d6455fa4ff4e34b0c0056120246af2ae8f0058836cc2d261",
+        "views": [
+          "side"
+        ]
+      },
+      {
         "url": "https://www.formula1.com/en/latest/article/rapid-reaction-what-technical-changes-have-williams-made-under-the-fw43bs.5WczBCkJ7SjNklbmqkOVfC",
         "views": [],
         "note": "Morro ancho de 2020, nuevo volumen de la cubierta del motor y cambios en las rampas."
@@ -1032,6 +1200,11 @@
         "url": "https://www.ultimatecarpage.com/spec/8101/Williams-FW43B-Mercedes.html",
         "views": [],
         "note": "Distribución de las suspensiones."
+      },
+      {
+        "url": "https://motorsport.tech/formula-1/williams-fw43b-technical-analysis-with-craig-scarborough",
+        "views": [],
+        "note": "Perfil ampliado del FW43B y apéndices de dirección."
       }
     ],
     "wheelbaseEstimateM": 3.65

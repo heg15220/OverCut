@@ -1,0 +1,294 @@
+{
+  "1988-ags-jh23": {
+    "sources": [
+      "https://racecarsdirect.com/Advert/Details/86880/ags-formula-one-car-jh23-ex-streiff"
+    ],
+    "photo": {
+      "wingR": [
+        915,
+        135,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "d8084bb8570920b9f678a5fac12824bf3b85910dde65be518c0253fb19a09a5c",
+        "view": "rear",
+        "frame": [
+          620,
+          360
+        ],
+        "front": [
+          234,
+          76,
+          375,
+          89
+        ],
+        "rear": [
+          151,
+          181,
+          435,
+          192
+        ],
+        "edges": [
+          176,
+          103,
+          418,
+          117
+        ],
+        "basisMm": {
+          "wheelbase": 2680,
+          "trackFront": 1710,
+          "trackRear": 1640,
+          "rear": 500,
+          "topR": 1010,
+          "hubR": 330
+        },
+        "allowance": 135,
+        "note": "JH23 ex Streiff. Guardar margen por la perspectiva corta del taller y las cubiertas del coche conservado."
+      }
+    ]
+  },
+  "1988-eurobrun-er188": {
+    "sources": [
+      "https://www.officinacaira.com/inventory/eurobrun-er188-01"
+    ],
+    "photo": {
+      "wingR": [
+        980,
+        65,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "f8a62d9b290c178fde81e2cef61c5407354037978663816f76bccdb51438865d",
+        "view": "rear",
+        "frame": [
+          620,
+          360
+        ],
+        "front": [
+          228,
+          217,
+          393,
+          215
+        ],
+        "rear": [
+          207,
+          264,
+          414,
+          262
+        ],
+        "edges": [
+          245,
+          190,
+          377,
+          190
+        ],
+        "basisMm": {
+          "wheelbase": 2740,
+          "trackFront": 1810,
+          "trackRear": 1670,
+          "rear": 525,
+          "topR": 995,
+          "hubR": 330
+        },
+        "allowance": 65,
+        "note": "ER188-01 conservado. La referencia de escala es la vía. La decoración amarilla pertenece a otra etapa."
+      }
+    ]
+  },
+  "1988-lotus-100t": {
+    "sources": [
+      "https://commons.wikimedia.org/wiki/File:Lotus_100T_front_view_Honda_Collection_Hall.jpg",
+      "https://exclusivecarregistry.com/details/lotus/100t/96942"
+    ],
+    "photo": {
+      "wingR": [
+        1060,
+        110,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "a526f640808edd176dcab868746861755d926946af789851f037afbefb63d9ee",
+        "view": "front",
+        "frame": [
+          620,
+          360
+        ],
+        "front": [
+          133,
+          190,
+          488,
+          190
+        ],
+        "rear": [
+          222,
+          83,
+          387,
+          83
+        ],
+        "edges": [
+          254,
+          1,
+          356,
+          1
+        ],
+        "basisMm": {
+          "wheelbase": 2775,
+          "trackFront": 1800,
+          "trackRear": 1650,
+          "rear": 625,
+          "topR": 955,
+          "hubR": 330
+        },
+        "allowance": 110,
+        "note": "Colección Honda, dorsal 2. Bordes exteriores de la cara visible del plano, proyección elevada."
+      },
+      {
+        "source": 1,
+        "sha256": "fc9444998d9bafd9d624def9eb5bf0e8ecae482d3f814f33207a99cd36dbce86",
+        "view": "front",
+        "frame": [
+          648,
+          376
+        ],
+        "front": [
+          97,
+          223,
+          493,
+          235
+        ],
+        "rear": [
+          176,
+          154,
+          511,
+          164
+        ],
+        "edges": [
+          248,
+          13,
+          454,
+          16
+        ],
+        "basisMm": {
+          "wheelbase": 2775,
+          "trackFront": 1800,
+          "trackRear": 1650,
+          "rear": 625,
+          "topR": 955,
+          "hubR": 330
+        },
+        "allowance": 70,
+        "note": "Dorsal 2 al sol, cámara elevada. La vista se ha cotejado con el 100T del museo Honda."
+      }
+    ]
+  },
+  "1988-osella-fa1l": {
+    "sources": [
+      "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1988-nicola-larini-os-ossela-02"
+    ],
+    "photo": {
+      "wingR": [
+        1000,
+        115,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "aa90fe2f2ce1d07505518b1fe7f843efe3953339408225bc631b3a221e0edee9",
+        "view": "front",
+        "frame": [
+          620,
+          360
+        ],
+        "front": [
+          88,
+          245,
+          409,
+          249
+        ],
+        "rear": [
+          164,
+          205,
+          426,
+          212
+        ],
+        "edges": [
+          224,
+          107,
+          377,
+          110
+        ],
+        "basisMm": {
+          "wheelbase": 2776,
+          "trackFront": 1800,
+          "trackRear": 1672,
+          "rear": 595,
+          "topR": 1005,
+          "hubR": 330
+        },
+        "allowance": 115,
+        "note": "Larini, Mónaco 1988, dorsal 21. El FA1I de Brasil no se usa como referencia."
+      }
+    ]
+  },
+  "1988-rial-arc1": {
+    "sources": [
+      "https://schlegelmilch.ch/gallery/motor-racing/880/racing-years/879/1980s/838/1988/22"
+    ],
+    "photo": {
+      "wingR": [
+        985,
+        130,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "07d70b98d6abb7b32984a797804dced3fd20641462373fa96685e20775d45512",
+        "view": "distant",
+        "frame": [
+          585,
+          339
+        ],
+        "front": [
+          193,
+          279,
+          315,
+          277
+        ],
+        "rear": [
+          241,
+          273,
+          350,
+          271
+        ],
+        "edges": [
+          274,
+          226,
+          341,
+          226
+        ],
+        "basisMm": {
+          "wheelbase": 2800,
+          "trackFront": 1800,
+          "trackRear": 1600,
+          "rear": 495,
+          "topR": 965
+        },
+        "allowance": 130,
+        "note": "Rial de De Cesaris en el grupo. La rueda izquierda se solapa con el coche azul contiguo. Longitud focal aparente grande."
+      }
+    ]
+  }
+}

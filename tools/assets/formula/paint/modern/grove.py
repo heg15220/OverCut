@@ -124,7 +124,7 @@ def martini(b, part, d, c):
             stripes(b,arc((-.01,.5+side*.366,.088),(.216,.5+side*.297,.09),
                           (.475,.5+side*.312,.088),(.874,.5+side*.553,.043)),True)
         panel_seams(b,(.205,.773))
-        b.word(d.number,.5,.317,.406,.079,'black' if newer else 'regular',NAVY,stretch=True)
+        b.word(d.number,.5,.36,.451,.084,'black' if newer else 'bold',NAVY,stretch=True)
         if y==2018:
             tick(b,.5,.437,.242,.051)
             b.word('Rexona',.5,.504,.449,.03,'narrow',NAVY,stretch=True)
@@ -141,7 +141,7 @@ def martini(b, part, d, c):
         supplier(b,.5,.54 if y==2015 else .694,.563,.036,NAVY)
         b.word('ORIS',.5,.809,.582,.042,'bold',NAVY,stretch=True)
         b.word('Swiss Watches',.5,.853,.518,.019,'regular',NAVY,stretch=True)
-        w_mark(b,.5,.93,.188,.024)
+        w_mark(b,.5,.971,.377,.016)
     elif part=='rearEnd':
         b.clear(CARBON)
         if newer:
@@ -160,7 +160,8 @@ def martini(b, part, d, c):
     elif part in ('frontWing','frontFlap'):
         b.clear(CARBON)
         if part=='frontFlap' and y<2018:
-            rexona(b,.376,.468,.535,.647,PAPER)
+            # The little outer cascade otherwise masks the final letters.
+            rexona(b,.563,.447,.489,.59,PAPER)
     elif part=='rearWing':
         b.clear(PAPER)
         stripes(b,[(0,.5,.43),(1,.5,.43)],True)

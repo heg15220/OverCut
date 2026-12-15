@@ -41,13 +41,12 @@ def hilton(b, x, y, w, h, ink=PAPER):
 def mcl32(b, part, d, c):
     orange,grey,white,dark=d.art['colors']
     if part in ('fin','cover'):
-        if part=='fin':
-            b=Fin(b,d)
+        b=side_panel(b,part,d)
         b.clear(orange)
-        edge=arc((.068,-.04),(.826,.043),(.887,.408),(.339,.94))
-        edge+=arc((.339,.94),(.216,1.055),(.084,1.057),(-.041,1.087))
-        b.path(edge+[(-.512,1.09),(-.512,-.04)],grey)
-        pin(b,edge,white,.056)
+        edge=arc((.068,-.04),(.826,.043),(.887,.408),(.334,.974))
+        edge+=arc((.334,.974),(.213,1.106),(.054,1.214),(-.076,1.318))
+        b.path(edge+[(-.512,1.319),(-.512,-.04)],grey)
+        pin(b,edge,white,.039)
         chandon(b,.14,.303,.332,.193)
         b.word('HONDA',.158,.483,.299,.123,'serif',white,stretch=True)
         b.word('HYBRID',.199,.591,.114,.048,'fast',white,stretch=True)
@@ -57,8 +56,8 @@ def mcl32(b, part, d, c):
         seam=arc((.026,.659),(.388,.481),(.598,.122),(1.04,-.006))
         b.path(seam+[(1,0),(0,0)],orange)
         pin(b,seam,white,.017)
-        b.path(arc((.216,.709),(.414,.746),(.641,.627),(.886,.593))+
-               arc((.886,.593),(.824,.977),(.68,.918),(.216,.709)),white)
+        b.path(arc((.187,.681),(.407,.722),(.641,.58),(.882,.503))+
+               arc((.882,.503),(.804,.958),(.705,.934),(.187,.681)),white)
     elif part=='deck':
         b.clear(orange)
         seam=arc((.047,.298),(.167,1.23),(.677,1.206),(.984,.456))
@@ -129,7 +128,7 @@ def papaya_nose(b, d, orange, blue, dark):
     y=d.year
     b.clear(orange)
     if y>=2019:
-        edge=arc((0,.914),(.33,.922),(.621,.953),(.993,.904))
+        edge=arc((0,.903),(.33,.922),(.621,.942),(1,.903))
         b.path(edge+[(1,1),(0,1)],dark)
     panel_seams(b,(.311,.693))
     b.word(d.number,.5,.398,.633 if y==2018 else .396,.088,'fast',blue if y<2020 else '#694524',stretch=True)
@@ -166,11 +165,10 @@ def mcl33(b, part, d, c):
     elif part=='pod':
         b.clear(orange)
         b.path(arc((0,.447),(.306,.776),(.828,.908),(1.056,.871))+[(1,1),(0,1)],dark)
-        dell_name(b,.429,.576,.309,.113,dark)
-        b.word('RENAULT',.273,.507,.169,.071,'bold',dark,stretch=True)
+        dell_name(b,.481,.624,.264,.098,dark)
     elif part=='deck':
         b.clear(orange)
-        b.word('RENAULT',.159,.244,.193,.085,'bold',dark,angle=-6,stretch=True)
+        b.word('RENAULT',.189,.591,.176,.119,'bold',dark,angle=-6,stretch=True)
         pin(b,arc((.193,.171),(.472,.076),(.584,.129),(.766,.159)),'#FFB145',.011)
     elif part=='cockpit':
         b.clear(orange)
@@ -259,14 +257,17 @@ def speed_lines(b, points, tints, rise):
 def rainbow(b, blue, dark):
     p=Spray(b,dark)
     x,y,f=p.x,p.y,p.transition
-    p.airbrush(blue,f(.263,.4,x+.11*(y-.525)))
+    p.airbrush(blue,f(.338,.401,x-.184*(y-.525)))
     p.airbrush('#298EE6',f(.414,.744,x)*f(.524,.149,abs(y-.526)))
     p.airbrush(dark,f(.125,.033,y+.362*x))
     p.airbrush(dark,f(.77,.94,y+.072*(1.-x)))
     p.finish()
     tints=['#DC4634','#F2710F','#FFAF24','#FFDA2A','#B3C53C','#2CBB67','#15B9D2','#2074DC',
            '#503BD8','#9B3CD2','#CA37AE','#EF49AB']
-    speed_lines(b,[(.532-.016*j,.197+.049*j,.183+(j%3)*.033) for j in range(12)],tints,.005)
+    for j,tint in enumerate(tints):
+        x,y=.473-.014*j,.136+.049*j
+        b.path([(x,y),(x-.112,y+.013),(x-.193-(j%3)*.013,y+.044),
+                (x-.101,y+.052),(x-.029,y+.039)],tint)
 
 
 def papaya(b, part, d, c):
@@ -303,12 +304,23 @@ def papaya(b, part, d, c):
         if spectrum:
             pin(b,[(.219,.424),(.826,.187)],'#F88C21',.013)
             b.word('CNBC',.806,.592,.082,.08,'black',dark)
-            b.path(arc((.007,.364),(.218,.581),(.81,1.091),(1,.951))+[(1,1),(0,1)],dark)
+            # Only the outermost rolled shoulder turns blue in plan. Let
+            # the band disappear in front of the opening leading lip.
+            seam=arc((.006,.39),(.218,.545),(.56,.673),(.964,.896))
+            b.path(seam+[(1,.969),(1,1),(0,1)],blue)
+            b.path(arc((.004,.393),(.226,.608),(.26,.658),(.379,1))+[(0,1)],dark)
+            pin(b,seam,'#115DC3',.013)
         else:
-            b.path([(-.07,0),(.406,0),(.463,.276),(.428,.571),(0,.626)],blue)
-            b.path([(.458,.259),(.513,.479),(.414,.483)],blue)
-            b.path([(.401,.001),(.356,.234),(.456,.237)],orange)
-            pin(b,[(.231,.407),(.404,.406)],'#162D7C',.006)
+            # The blue reaches the outer sill aft of the pod. Use successive
+            # triangular cutouts rather than a straight seam against papaya.
+            b.path([(-.07,0),(.463,0),(.419,.23),(.503,.47),(.423,.47),
+                    (.462,.71),(.399,1),(0,1)],blue)
+            b.path([(.465,.23),(.54,.232),(.506,.434)],blue)
+            b.path([(.395,.466),(.365,.711),(.437,.709)],orange)
+            b.path([(.484,.549),(.523,.736),(.457,.736)],blue)
+            b.path([(.388,.068),(.356,.234),(.426,.237)],orange)
+            pin(b,[(.231,.407),(.347,.406)],'#162D7C',.006)
+            b.word('PETROBRAS',.217,.752,.276,.119,'fast',white,stretch=True)
             b.word('RICHARD MILLE',.939,.498,.175,.057,'bold',dark,angle=88,stretch=True)
     elif part=='pod':
         if spectrum:
@@ -332,11 +344,12 @@ def papaya(b, part, d, c):
         b.path(arc((0,.81),(.27,.817),(.641,.764),(1,.736))+[(1,1),(0,1)],dark)
         tomorrow(b,.232,.419,.173,.337,dark)
         b.word('RICHARD MILLE',.411,.207,.165,.074,'bold',dark,stretch=True)
+        b.path([(.903,0),(1,0),(1,1),(.932,1)],dark)
         if spectrum:
             b.word('Coca-Cola',.38,.512,.083,.086,'elegant',dark)
     elif part=='sill':
         b.clear(dark)
-        if spectrum:
+        if spectrum and not d.form.get('vaneGraphic'):
             estrella(b,.174,.339,.183,.273)
     elif part=='nose':
         papaya_nose(b,d,orange,blue,dark)
@@ -345,7 +358,8 @@ def papaya(b, part, d, c):
     elif part=='frontEnd':
         b.clear(dark)
         b.path([(.084,.202),(.857,.212),(.896,.884),(.096,.868)],blue)
-        tomorrow(b,.441,.535,.578,.532,white)
+        if not spectrum:
+            tomorrow(b,.441,.535,.578,.532,white)
     elif part in ('frontWing','frontFlap'):
         if part=='frontWing':
             b.clear(dark)

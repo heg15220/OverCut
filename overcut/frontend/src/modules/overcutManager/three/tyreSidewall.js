@@ -75,6 +75,7 @@ export const profileSurface = (rows, side, { centre = [0, 0, 0], axis = "x", off
   const up = axis === "y" ? "z" : "y";
   sidewallUvs(geometry, { axis, up, side, rimR: rows[0][0], outerR: rows[rows.length - 1][0], centre });
   geometry.userData.sidewall = { side, axis, rimR: rows[0][0], outerR: rows[rows.length - 1][0] };
+  geometry.userData.shared = true;
   surfaces.set(key, geometry);
   return geometry;
 };

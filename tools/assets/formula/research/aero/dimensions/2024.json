@@ -1,0 +1,1015 @@
+{
+  "2024-alpine-a524": {
+    "sources": [
+      "https://de.motorsport.com/f1/news/alpine-a524-ist-komplett-neu-von-vorn-bis-hinten-24020708/3402339/",
+      "https://www.autosport.com/f1/news/renault-launches-study-on-future-of-viry-engine-facility-amid-f1-project-review/10637924/",
+      "https://www.f1-fansite.com/f1-wallpaper/2024-alpine-a524-f1-car-launch-photos/"
+    ],
+    "photo": {
+      "wingR": [
+        1210,
+        60,
+        1
+      ],
+      "trackFront": [
+        1595,
+        70,
+        2
+      ],
+      "trackRear": [
+        1530,
+        71,
+        1
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Axle outside estimate in mm, not tread width. Pixel distances at the tyres and foil tips. Extra pairs use the stated projection, including the vertical rear tyre for topR. No perspective rectification. Sourced constraints supersede conflicting images.",
+      "breadthMm": [
+        1997,
+        1977
+      ],
+      "frontRef": [
+        0,
+        "79a785a9373ec902"
+      ],
+      "rearRef": [
+        1,
+        "042925ceea82a9c5"
+      ],
+      "tyreSpanPx": [
+        545,
+        388
+      ],
+      "projectedSpanPx": [
+        571,
+        237
+      ],
+      "rearTyreHeightPx": 139,
+      "rearProjectedHeightPx": 178
+    },
+    "note": "Rear photographed across kerb, which hides the inboard edge of the contact patch. Side crown preferred.",
+    "rearProfile": {
+      "rearFramePx": [
+        45,
+        20,
+        20
+      ],
+      "centreMm": 222,
+      "flapMm": 97,
+      "bowlMm": 96,
+      "ramp": [
+        0.31,
+        0.89
+      ]
+    },
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          2,
+          "2273d9f66192c10d"
+        ],
+        "view": "plan",
+        "spanPx": [
+          145,
+          0
+        ],
+        "wheelbasePx": 327,
+        "wheelbaseMm": 3600
+      },
+      "trackRear": {
+        "ref": [
+          1,
+          "042925ceea82a9c5"
+        ],
+        "view": "race",
+        "spanPx": [
+          296,
+          0
+        ],
+        "diametersPx": [
+          137,
+          139
+        ],
+        "projectedDiameterMm": 713
+      }
+    }
+  },
+  "2024-aston-martin-amr24": {
+    "sources": [
+      "https://www.motorsport.com/f1/news/aston-martin-plans-rebound-f1-errors/10575067/",
+      "https://www.autocarindia.com/motor-sports-news/aston-martin-2024-f1-challenger-revealed-what8217s-new-430654",
+      "https://www.motor.es/formula-1/analisis-tecnico-aston-martin-amr24-f1-fernando-alonso-2024100305.html",
+      "https://www.f1technical.net/forum/viewtopic.php?start=120&t=31557"
+    ],
+    "photo": {
+      "wingF": [
+        1925,
+        95,
+        2
+      ],
+      "wingR": [
+        1225,
+        60,
+        3
+      ],
+      "topR": [
+        970,
+        70,
+        3
+      ],
+      "trackFront": [
+        1575,
+        60,
+        2
+      ],
+      "trackRear": [
+        1550,
+        59,
+        3
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Axle outside estimate in mm, not tread width. Pixel distances at the tyres and foil tips. Extra pairs use the stated projection, including the vertical rear tyre for topR. No perspective rectification. Sourced constraints supersede conflicting images.",
+      "breadthMm": [
+        1997,
+        1977
+      ],
+      "frontRef": [
+        0,
+        "300c8416c0d1febb"
+      ],
+      "rearRef": [
+        1,
+        "6c8a1841c63f54e5"
+      ],
+      "tyreSpanPx": [
+        496,
+        461
+      ],
+      "projectedSpanPx": [
+        554,
+        331
+      ],
+      "rearTyreHeightPx": 154,
+      "rearProjectedHeightPx": 187,
+      "supplement": {
+        "wingF": [
+          {
+            "ref": [
+              2,
+              "2541d27180257500"
+            ],
+            "view": "plan",
+            "dimensionPx": [
+              198,
+              191
+            ]
+          }
+        ],
+        "wingR": [
+          {
+            "ref": [
+              3,
+              "ebb3d59afa568013"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              422,
+              261
+            ]
+          }
+        ],
+        "topR": [
+          {
+            "ref": [
+              3,
+              "ebb3d59afa568013"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              150,
+              202
+            ]
+          }
+        ]
+      }
+    },
+    "note": "Press photos have pronounced perspective. Correct with the far wheels or prefer a race shot.",
+    "rearProfile": {
+      "rearFramePx": [
+        29,
+        23,
+        20
+      ],
+      "centreMm": 178,
+      "flapMm": 116,
+      "bowlMm": 43,
+      "ramp": [
+        0.42,
+        0.9
+      ]
+    },
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          2,
+          "2541d27180257500"
+        ],
+        "view": "plan",
+        "spanPx": [
+          155,
+          0
+        ],
+        "wheelbasePx": 349,
+        "wheelbaseMm": 3550
+      },
+      "trackRear": {
+        "ref": [
+          3,
+          "ebb3d59afa568013"
+        ],
+        "view": "race",
+        "spanPx": [
+          324,
+          0
+        ],
+        "diametersPx": [
+          148,
+          150
+        ],
+        "projectedDiameterMm": 713
+      }
+    }
+  },
+  "2024-ferrari-sf-24": {
+    "sources": [
+      "https://fr.motorsport.com/f1/news/ferrari-presente-f1-2024/10575050/",
+      "https://es.motorsport.com/f1/news/fotos-nuevo-coche-ferrari-sf24-detalles/10575159/",
+      "https://it.motorsport.com/f1/news/f1-ferrari-ecco-i-motivi-per-cui-newey-andra-allaston-martin/10651100/",
+      "https://www.as-web.jp/f1/1040965/attachment/asimg_ggnluk9wiaed6_g_2e65cb4df879956"
+    ],
+    "photo": {
+      "wingR": [
+        1215,
+        80,
+        2
+      ],
+      "topR": [
+        950,
+        70,
+        2
+      ],
+      "trackFront": [
+        1590,
+        48,
+        3
+      ],
+      "trackRear": [
+        1580,
+        68,
+        2
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Axle outside estimate in mm, not tread width. Pixel distances at the tyres and foil tips. Extra pairs use the stated projection, including the vertical rear tyre for topR. No perspective rectification. Sourced constraints supersede conflicting images.",
+      "breadthMm": [
+        1997,
+        1977
+      ],
+      "frontRef": [
+        0,
+        "3eb4443daf97c004"
+      ],
+      "rearRef": [
+        1,
+        "e10b798fb389e836"
+      ],
+      "tyreSpanPx": [
+        467,
+        373
+      ],
+      "projectedSpanPx": [
+        575,
+        256
+      ],
+      "rearTyreHeightPx": 125,
+      "rearProjectedHeightPx": 179,
+      "supplement": {
+        "wingR": [
+          {
+            "ref": [
+              2,
+              "31c2498c3ba84ffa"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              530,
+              326
+            ]
+          }
+        ],
+        "topR": [
+          {
+            "ref": [
+              2,
+              "31c2498c3ba84ffa"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              186,
+              246
+            ]
+          }
+        ]
+      }
+    },
+    "note": "Close press shots. Strong perspective at the outside skirts, rear view is very dark.",
+    "rearProfile": {
+      "rearFramePx": [
+        48,
+        29,
+        30
+      ],
+      "centreMm": 214,
+      "flapMm": 124,
+      "bowlMm": 71,
+      "ramp": [
+        0.34,
+        0.88
+      ]
+    },
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          3,
+          "6cafe26082c48007"
+        ],
+        "view": "plan",
+        "spanPx": [
+          175,
+          0
+        ],
+        "wheelbasePx": 395,
+        "wheelbaseMm": 3590
+      },
+      "trackRear": {
+        "ref": [
+          2,
+          "31c2498c3ba84ffa"
+        ],
+        "view": "race",
+        "spanPx": [
+          409,
+          0
+        ],
+        "diametersPx": [
+          183,
+          186
+        ],
+        "projectedDiameterMm": 713
+      }
+    }
+  },
+  "2024-haas-vf-24": {
+    "sources": [
+      "https://www.autoweek.com/racing/formula-1/g46890922/f1-bahrain-test-photo-gallery-results/",
+      "https://www.motorsportgp.pl/moneygram-haas-f1-team-prezentuje-bolid-vf-24-na-sezon-2024"
+    ],
+    "photo": {
+      "wingF": [
+        1980,
+        75,
+        0
+      ],
+      "wingR": [
+        1270,
+        80,
+        1
+      ],
+      "topR": [
+        970,
+        70,
+        1
+      ],
+      "trackFront": [
+        1575,
+        75,
+        0
+      ],
+      "trackRear": [
+        1520,
+        50,
+        1
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Axle outside estimate in mm, not tread width. Pixel distances at the tyres and foil tips. Extra pairs use the stated projection, including the vertical rear tyre for topR. No perspective rectification. Sourced constraints supersede conflicting images.",
+      "breadthMm": [
+        1997,
+        1977
+      ],
+      "frontRef": [
+        0,
+        "08910a7819df5d13"
+      ],
+      "rearRef": [
+        1,
+        "9591f12b85e189a1"
+      ],
+      "tyreSpanPx": [
+        530,
+        552
+      ],
+      "projectedSpanPx": [
+        526,
+        355
+      ],
+      "rearTyreHeightPx": 200,
+      "rearProjectedHeightPx": 270
+    },
+    "note": "Race front view, straight rear bench shot. Recheck apparent width against the limit.",
+    "rearProfile": {
+      "rearFramePx": [
+        62,
+        34,
+        42
+      ],
+      "centreMm": 211,
+      "flapMm": 113,
+      "bowlMm": 67,
+      "ramp": [
+        0.46,
+        0.88
+      ]
+    },
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          0,
+          "08910a7819df5d13"
+        ],
+        "view": "race",
+        "spanPx": [
+          419,
+          0
+        ],
+        "diametersPx": [
+          189,
+          190
+        ],
+        "projectedDiameterMm": 713
+      },
+      "trackRear": {
+        "ref": [
+          1,
+          "9591f12b85e189a1"
+        ],
+        "view": "display",
+        "spanPx": [
+          421,
+          0
+        ],
+        "diametersPx": [
+          199,
+          200
+        ],
+        "projectedDiameterMm": 720
+      }
+    }
+  },
+  "2024-kick-sauber-c44": {
+    "sources": [
+      "https://www.sportingnews.com/au/formula-1/news/stake-f1-team-kick-sauber-alfa-romeo-name-change-explainer/bd9f1414ca1afed38c7eeaaa",
+      "https://www.formula1.com/en/latest/article/what-the-teams-said-friday-in-hungary-2024.5L03XkP7mWuV3OUVbsnUgH"
+    ],
+    "photo": {
+      "wingF": [
+        1990,
+        75,
+        0
+      ],
+      "topR": [
+        965,
+        70,
+        1
+      ],
+      "trackFront": [
+        1585,
+        85,
+        0
+      ],
+      "trackRear": [
+        1590,
+        80,
+        1
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Axle outside estimate in mm, not tread width. Pixel distances at the tyres and foil tips. Extra pairs use the stated projection, including the vertical rear tyre for topR. No perspective rectification. Sourced constraints supersede conflicting images.",
+      "breadthMm": [
+        1997,
+        1977
+      ],
+      "frontRef": [
+        0,
+        "349b12e78b6e3da0"
+      ],
+      "rearRef": [
+        1,
+        "9b95e53b81dfeba4"
+      ],
+      "tyreSpanPx": [
+        457,
+        433
+      ],
+      "projectedSpanPx": [
+        455,
+        256
+      ],
+      "rearTyreHeightPx": 145,
+      "rearProjectedHeightPx": 194
+    },
+    "note": "Rear race shot, sparks below the centreline. Use the clean left tyre for the height.",
+    "rearProfile": {
+      "rearFramePx": [
+        49,
+        29,
+        28
+      ],
+      "centreMm": 221,
+      "flapMm": 127,
+      "bowlMm": 83,
+      "ramp": [
+        0.51,
+        0.85
+      ]
+    },
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          0,
+          "349b12e78b6e3da0"
+        ],
+        "view": "race",
+        "spanPx": [
+          359,
+          0
+        ],
+        "diametersPx": [
+          161,
+          162
+        ],
+        "projectedDiameterMm": 713
+      },
+      "trackRear": {
+        "ref": [
+          1,
+          "9b95e53b81dfeba4"
+        ],
+        "view": "race",
+        "spanPx": [
+          321,
+          0
+        ],
+        "diametersPx": [
+          145,
+          143
+        ],
+        "projectedDiameterMm": 713
+      }
+    }
+  },
+  "2024-mclaren-mcl38": {
+    "sources": [
+      "https://www.the-race.com/formula-1/gary-anderson-mclaren-verdict-suspension-inlet-mcl38-2024-f1-car/",
+      "https://www.autosport.com/f1/news/ferrari-mclaren-rear-wing-legality-was-black-and-white-matter/10656176/",
+      "https://www.autosport.com/f1/news/mclaren-says-it-is-not-only-f1-team-under-scrutiny-for-flexing-rear-wing/10656010/"
+    ],
+    "photo": {
+      "wingF": [
+        1990,
+        75,
+        2
+      ],
+      "wingR": [
+        1220,
+        60,
+        1
+      ],
+      "topR": [
+        950,
+        70,
+        1
+      ],
+      "trackFront": [
+        1620,
+        77,
+        2
+      ],
+      "trackRear": [
+        1535,
+        64,
+        1
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Axle outside estimate in mm, not tread width. Pixel distances at the tyres and foil tips. Extra pairs use the stated projection, including the vertical rear tyre for topR. No perspective rectification. Sourced constraints supersede conflicting images.",
+      "breadthMm": [
+        1997,
+        1977
+      ],
+      "frontRef": [
+        0,
+        "8e936656373b3d4d"
+      ],
+      "rearRef": [
+        1,
+        "e05e11a9115195bf"
+      ],
+      "tyreSpanPx": [
+        500,
+        482
+      ],
+      "projectedSpanPx": [
+        554,
+        298
+      ],
+      "rearTyreHeightPx": 173,
+      "rearProjectedHeightPx": 228,
+      "supplement": {
+        "wingF": [
+          {
+            "ref": [
+              2,
+              "4d19565016d3c757"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              442,
+              440
+            ]
+          }
+        ]
+      }
+    },
+    "note": "Garage front photograph has a very short focal distance. Rear shot at near-ground level with mild roll.",
+    "rearProfile": {
+      "rearFramePx": [
+        53,
+        30,
+        36
+      ],
+      "centreMm": 214,
+      "flapMm": 117,
+      "bowlMm": 65,
+      "ramp": [
+        0.4,
+        0.89
+      ]
+    },
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          2,
+          "4d19565016d3c757"
+        ],
+        "view": "race",
+        "spanPx": [
+          348,
+          0
+        ],
+        "diametersPx": [
+          152,
+          154
+        ],
+        "projectedDiameterMm": 713
+      },
+      "trackRear": {
+        "ref": [
+          1,
+          "e05e11a9115195bf"
+        ],
+        "view": "race",
+        "spanPx": [
+          369,
+          0
+        ],
+        "diametersPx": [
+          169,
+          174
+        ],
+        "projectedDiameterMm": 713
+      }
+    }
+  },
+  "2024-mercedes-f1-w15": {
+    "sources": [
+      "https://www.formula1.com/en/latest/article/analysis-mercedes-w15-mistakes-2024-red-bull.7hJUoEL5RGNG1jwhUsEICQ",
+      "https://it.motorsport.com/f1/news/f1-mercedes-w16-focus-sul-posteriore-per-una-miglior-gestione-gomma/10689907/",
+      "https://racer.com/2024/07/26/technical-updates-2024-belgian-grand-prix",
+      "https://www.motorsport.com/f1/news/mercedes-set-for-spanish-gp-floor-upgrade-after-new-f1-front-wing-success/10622057/"
+    ],
+    "photo": {
+      "wingF": [
+        2025,
+        75,
+        2
+      ],
+      "wingR": [
+        1215,
+        60,
+        1
+      ],
+      "topR": [
+        985,
+        70,
+        1
+      ],
+      "trackFront": [
+        1595,
+        57,
+        2
+      ],
+      "trackRear": [
+        1525,
+        65,
+        1
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Axle outside estimate in mm, not tread width. Pixel distances at the tyres and foil tips. Extra pairs use the stated projection, including the vertical rear tyre for topR. No perspective rectification. Sourced constraints supersede conflicting images.",
+      "breadthMm": [
+        1997,
+        1977
+      ],
+      "frontRef": [
+        0,
+        "7deb1c497616e440"
+      ],
+      "rearRef": [
+        1,
+        "7db4cf1887c24a2c"
+      ],
+      "tyreSpanPx": [
+        310,
+        494
+      ],
+      "projectedSpanPx": [
+        333,
+        304
+      ],
+      "rearTyreHeightPx": 178,
+      "rearProjectedHeightPx": 244,
+      "supplement": {
+        "wingF": [
+          {
+            "ref": [
+              2,
+              "c04ba8065c293546"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              515,
+              525
+            ]
+          },
+          {
+            "ref": [
+              3,
+              "197a241626e3c34d"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              374,
+              378
+            ]
+          }
+        ]
+      }
+    },
+    "note": "Press image has dark shoulders. Rear race shot lower edge close to crop.",
+    "rearProfile": {
+      "rearFramePx": [
+        59,
+        36,
+        34
+      ],
+      "centreMm": 224,
+      "flapMm": 127,
+      "bowlMm": 92,
+      "ramp": [
+        0.31,
+        0.84
+      ]
+    },
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          2,
+          "c04ba8065c293546"
+        ],
+        "view": "race",
+        "spanPx": [
+          413,
+          0
+        ],
+        "diametersPx": [
+          185,
+          184
+        ],
+        "projectedDiameterMm": 713
+      },
+      "trackRear": {
+        "ref": [
+          1,
+          "7db4cf1887c24a2c"
+        ],
+        "view": "race",
+        "spanPx": [
+          378,
+          0
+        ],
+        "diametersPx": [
+          179,
+          174
+        ],
+        "projectedDiameterMm": 713
+      }
+    }
+  },
+  "2024-williams-fw46": {
+    "sources": [
+      "https://www.formula1.it/news/18318/1/f1-2024-presentazione-williams-fw46-il-video-e-tutte-le-immagini",
+      "https://www.williamsf1.com/videos/28d95d0b-2323-4b37-933c-82165c64ec79/watch-behind-the-scenes-of-our-fw46-shoot-day",
+      "https://fr.motorsport.com/f1/news/williams-apporte-grosse-evolution-zandvoort/10646377/",
+      "https://www.formula1.com/en/latest/article/gallery-f1-drivers-take-to-the-track-for-the-final-time-in-2024-for-the-abu.1jyCPdPGtX39OeCqbW1Fxn"
+    ],
+    "photo": {
+      "wingF": [
+        2015,
+        75,
+        2
+      ],
+      "wingR": [
+        1190,
+        80,
+        1
+      ],
+      "topR": [
+        980,
+        85,
+        1
+      ],
+      "trackFront": [
+        1580,
+        63,
+        2
+      ],
+      "trackRear": [
+        1570,
+        91,
+        1
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Axle outside estimate in mm, not tread width. Pixel distances at the tyres and foil tips. Extra pairs use the stated projection, including the vertical rear tyre for topR. No perspective rectification. Sourced constraints supersede conflicting images.",
+      "breadthMm": [
+        1997,
+        1977
+      ],
+      "frontRef": [
+        0,
+        "d208f883e588837c"
+      ],
+      "rearRef": [
+        1,
+        "fa20091938587f01"
+      ],
+      "tyreSpanPx": [
+        450,
+        336
+      ],
+      "projectedSpanPx": [
+        516,
+        202
+      ],
+      "rearTyreHeightPx": 116,
+      "rearProjectedHeightPx": 158,
+      "supplement": {
+        "wingF": [
+          {
+            "ref": [
+              2,
+              "7aa5a886ec74fd74"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              505,
+              513
+            ]
+          },
+          {
+            "ref": [
+              3,
+              "71e80adfe6b1635a"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              469,
+              471
+            ]
+          }
+        ]
+      }
+    },
+    "note": "Launch rear tyres much smaller than the fronts, so correct the apparent front span. Race rear reveals slight camber.",
+    "rearProfile": {
+      "rearFramePx": [
+        35,
+        21,
+        24
+      ],
+      "centreMm": 211,
+      "flapMm": 123,
+      "bowlMm": 55,
+      "ramp": [
+        0.52,
+        0.9
+      ]
+    },
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          2,
+          "7aa5a886ec74fd74"
+        ],
+        "view": "race",
+        "spanPx": [
+          403,
+          0
+        ],
+        "diametersPx": [
+          182,
+          182
+        ],
+        "projectedDiameterMm": 713
+      },
+      "trackRear": {
+        "ref": [
+          1,
+          "fa20091938587f01"
+        ],
+        "view": "race",
+        "spanPx": [
+          252,
+          -11
+        ],
+        "diametersPx": [
+          114,
+          115
+        ],
+        "projectedDiameterMm": 713
+      }
+    }
+  }
+}

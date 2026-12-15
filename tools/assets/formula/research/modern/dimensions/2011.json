@@ -1,0 +1,935 @@
+{
+  "2011-virgin-mvr-02": {
+    "sources": [
+      "https://www.pirelli.com/global/en-ww/race/racingspot/formula-1/f1-goes-wide-50488/",
+      "https://argent.fia.com/web/fia-public.nsf/2B2B158DE64879C7C12578C0004B1DF6/%24FILE/2011_F1__TECHNICAL_REGULATIONS_30-06-2011.pdf",
+      "https://www.f1technical.net/f1db/cars/979/virgin-racing-mvr-02",
+      "https://www.formula1.it/scuderia/122/marussia-virgin-racing",
+      "https://petrolicious.com/blogs/articles/this-tdf-1-is-a-genuine-f1-car-and-it-can-be-yours-for-195-million",
+      "https://www.autoevolution.com/news/ring-automotive-partners-with-marussia-virgin-racing-f1-team-35849.html",
+      "https://www.cr-images.de/events_gallery.php?event=2011_11&page=3#2011_11_118"
+    ],
+    "spec": {
+      "nominalF": [
+        245,
+        0
+      ],
+      "nominalR": [
+        325,
+        0
+      ],
+      "diamF": [
+        660,
+        0
+      ],
+      "diamR": [
+        660,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3300,
+        117,
+        2
+      ],
+      "width": [
+        1800,
+        35,
+        2
+      ],
+      "height": [
+        1120,
+        85,
+        3
+      ],
+      "wingF": [
+        1825,
+        135,
+        5
+      ],
+      "wingR": [
+        745,
+        35,
+        6
+      ],
+      "topR": [
+        1025,
+        80,
+        3
+      ],
+      "trackFront": [
+        1430,
+        90,
+        4
+      ],
+      "trackRear": [
+        1415,
+        85,
+        4
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "df6cd2b3ed299b94",
+        "source": 3,
+        "width": 1200,
+        "front": [
+          293.3,
+          497.2,
+          64.9
+        ],
+        "rear": [
+          991.1,
+          502.9,
+          65.9
+        ],
+        "nose": [
+          94.2,
+          480
+        ],
+        "tail": [
+          1098.7,
+          384
+        ],
+        "roof": [
+          667,
+          346
+        ],
+        "wingTop": [
+          1031,
+          361.8
+        ],
+        "skip": [
+          "wheelbase",
+          "rear",
+          "front",
+          "plateAft"
+        ],
+        "plate": [
+          [
+            202,
+            544
+          ],
+          [
+            202,
+            509
+          ],
+          [
+            181,
+            502
+          ],
+          [
+            151,
+            501
+          ],
+          [
+            117,
+            501
+          ],
+          [
+            92,
+            502
+          ],
+          [
+            91,
+            512
+          ],
+          [
+            91,
+            539
+          ],
+          [
+            89,
+            544
+          ]
+        ],
+        "backPlate": [
+          [
+            1089,
+            507
+          ],
+          [
+            1089,
+            488
+          ],
+          [
+            1098,
+            488
+          ],
+          [
+            1098,
+            383
+          ],
+          [
+            1068,
+            383
+          ],
+          [
+            1046,
+            361
+          ],
+          [
+            975,
+            361
+          ],
+          [
+            968,
+            364
+          ],
+          [
+            968,
+            413
+          ],
+          [
+            974,
+            427
+          ],
+          [
+            965,
+            489
+          ],
+          [
+            963,
+            501
+          ],
+          [
+            988,
+            507
+          ]
+        ],
+        "upperSkin": [
+          [
+            648,
+            366
+          ],
+          [
+            775,
+            369
+          ],
+          [
+            807,
+            376
+          ],
+          [
+            896,
+            411
+          ],
+          [
+            957,
+            439
+          ]
+        ],
+        "shoulder": [
+          [
+            565,
+            477
+          ],
+          [
+            581,
+            453
+          ],
+          [
+            618,
+            443
+          ],
+          [
+            658,
+            446
+          ],
+          [
+            743,
+            461
+          ],
+          [
+            862,
+            496
+          ]
+        ],
+        "error": 1.13,
+        "plateAft": [
+          1098.7,
+          384
+        ],
+        "plateError": 95,
+        "stepLine": [
+          [
+            502,
+            550
+          ],
+          [
+            867,
+            548
+          ]
+        ],
+        "setup": {
+          "byStep": true,
+          "source": 1,
+          "stepHeight": 50,
+          "floor": 46,
+          "depth": 0.04,
+          "error": 67
+        }
+      },
+      "plan": {
+        "sha256Prefix": "56c581a87236ca7b",
+        "source": 4,
+        "width": 840,
+        "front": [
+          587,
+          228
+        ],
+        "rear": [
+          134,
+          228
+        ],
+        "diameterF": [
+          [
+            543,
+            130
+          ],
+          [
+            631,
+            130
+          ]
+        ],
+        "diameterR": [
+          [
+            89,
+            327
+          ],
+          [
+            179,
+            327
+          ]
+        ],
+        "error": 1.41
+      },
+      "frontal": {
+        "sha256Prefix": "c8281232e09c1b5d",
+        "source": 5,
+        "width": 960,
+        "near": [
+          [
+            174,
+            421
+          ],
+          [
+            784,
+            421
+          ]
+        ],
+        "far": [
+          [
+            296,
+            266
+          ],
+          [
+            661,
+            266
+          ]
+        ],
+        "span": [
+          [
+            112,
+            551
+          ],
+          [
+            845,
+            551
+          ]
+        ],
+        "ahead": 773,
+        "error": 1.22
+      },
+      "trailing": {
+        "sha256Prefix": "3088e7ceb4334dda",
+        "source": 6,
+        "width": 960,
+        "near": [
+          [
+            240,
+            404
+          ],
+          [
+            736,
+            404
+          ]
+        ],
+        "far": [
+          [
+            278,
+            256
+          ],
+          [
+            751,
+            256
+          ]
+        ],
+        "span": [
+          [
+            377,
+            251
+          ],
+          [
+            583,
+            251
+          ]
+        ],
+        "ahead": 448,
+        "error": 1.39
+      }
+    },
+    "note": "MVR-02 at launch. F1technical quotes approximate length 5200, wheelbase 3300, width 1800 and height 950 mm. The sum of both overhangs implied by the approximate length exceeds the permitted envelope by 100 mm. Retain the approximate axle spacing and width only. The camera-inclusive silhouette is taller than the quoted body height. The overhead TDF image shows a converted chassis. Its hub chord gives a secondary optical check, not an aerodynamic measurement. The 2011 foreground wheel hides the rear axle centreline extremity. Use internal front and rear design stations instead of its foreshortened side-view projections. The camera height is measured in the studio view. In this oblique view the relative position of the plate to the axle cannot be resolved reliably, so its trailing point remains an anchor only. A separate line through the visible stepped floor, 50 mm above the reference plane, gives a levelled estimate of the upper wing above the road. It includes a 46 mm model ride height and an allowance for tilt, shadows and the choice of floor edge.",
+    "trackEvidence": {
+      "trackFront": [
+        {
+          "anchor": "plan",
+          "axis": "plan",
+          "centres": [
+            [
+              585.5,
+              130.4
+            ],
+            [
+              585.5,
+              324.7
+            ]
+          ],
+          "error": 1.08
+        },
+        {
+          "anchor": "frontal",
+          "segments": [
+            [
+              [
+                235.7,
+                293.5
+              ],
+              [
+                235.7,
+                524.5
+              ]
+            ],
+            [
+              [
+                721.2,
+                293.5
+              ],
+              [
+                721.2,
+                524.5
+              ]
+            ]
+          ],
+          "error": 1.81
+        }
+      ],
+      "trackRear": [
+        {
+          "anchor": "plan",
+          "axis": "plan",
+          "centres": [
+            [
+              132.9,
+              130.4
+            ],
+            [
+              132.9,
+              326
+            ]
+          ],
+          "error": 1.1
+        },
+        {
+          "anchor": "trailing",
+          "segments": [
+            [
+              [
+                290.3,
+                315.3
+              ],
+              [
+                290.3,
+                496.4
+              ]
+            ],
+            [
+              [
+                677.5,
+                310.6
+              ],
+              [
+                677.5,
+                494.8
+              ]
+            ]
+          ],
+          "error": 1.28
+        }
+      ]
+    },
+    "loftGuide": {
+      "photos": [
+        "df6cd2b3ed299b94",
+        "56c581a87236ca7b",
+        "c8281232e09c1b5d"
+      ],
+      "comparison": "https://www.f1technical.net/f1db/cars/979/virgin-racing-mvr-02",
+      "note": "The low red side under the black upper deck ends in a long, softly rounded white cap. The profiled studio view is oblique to the wheel line. Use the high overhead image to confirm that the tip projects ahead of the neutral plane. The red sail follows the bent shoulder above Marussia.",
+      "xaAheadMm": 104
+    }
+  },
+  "2011-williams-fw33": {
+    "sources": [
+      "https://www.pirelli.com/global/en-ww/race/racingspot/formula-1/f1-goes-wide-50488/",
+      "https://argent.fia.com/web/fia-public.nsf/2B2B158DE64879C7C12578C0004B1DF6/%24FILE/2011_F1__TECHNICAL_REGULATIONS_30-06-2011.pdf",
+      "https://www.ausmotive.com/2011/02/01/williams-unveils-2011-f1-car.html",
+      "https://www.officinacaira.com/inventory/williams-fw33-02",
+      "https://www.salracing.com/f1-cars-for-sale/2025/2/2011-williams-fw33-02"
+    ],
+    "spec": {
+      "nominalF": [
+        245,
+        0
+      ],
+      "nominalR": [
+        325,
+        0
+      ],
+      "diamF": [
+        660,
+        0
+      ],
+      "diamR": [
+        660,
+        0
+      ],
+      "length": [
+        5000,
+        2
+      ],
+      "wheelbase": [
+        3300,
+        2
+      ],
+      "width": [
+        1800,
+        2
+      ],
+      "tyreF": [
+        325,
+        2
+      ],
+      "tyreR": [
+        375,
+        2
+      ]
+    },
+    "photo": {
+      "height": [
+        1060,
+        105,
+        3
+      ],
+      "wingF": [
+        1770,
+        120,
+        3
+      ],
+      "wingR": [
+        745,
+        65,
+        4
+      ],
+      "topR": [
+        1010,
+        105,
+        3
+      ],
+      "trackFront": [
+        1435,
+        105,
+        3
+      ],
+      "trackRear": [
+        1480,
+        100,
+        4
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "96cab09c18281c75",
+        "source": 3,
+        "width": 1200,
+        "front": [
+          258.8,
+          569.2,
+          72.1
+        ],
+        "rear": [
+          1006.8,
+          564.5,
+          73.4
+        ],
+        "nose": [
+          57.5,
+          579
+        ],
+        "tail": [
+          1108,
+          411
+        ],
+        "roof": [
+          652,
+          390.5
+        ],
+        "wingTop": [
+          976,
+          394.5
+        ],
+        "plate": [
+          [
+            146,
+            620
+          ],
+          [
+            146,
+            585
+          ],
+          [
+            138,
+            578
+          ],
+          [
+            116,
+            576
+          ],
+          [
+            78,
+            579
+          ],
+          [
+            59,
+            579
+          ],
+          [
+            58,
+            591
+          ],
+          [
+            58,
+            619
+          ],
+          [
+            61,
+            623
+          ]
+        ],
+        "backPlate": [
+          [
+            1108,
+            405
+          ],
+          [
+            1107,
+            522
+          ],
+          [
+            1101,
+            539
+          ],
+          [
+            1091,
+            546
+          ],
+          [
+            1045,
+            574
+          ],
+          [
+            1005,
+            579
+          ],
+          [
+            983,
+            578
+          ],
+          [
+            955,
+            515
+          ],
+          [
+            952,
+            453
+          ],
+          [
+            954,
+            429
+          ],
+          [
+            954,
+            399
+          ],
+          [
+            960,
+            395
+          ],
+          [
+            1008,
+            395
+          ],
+          [
+            1011,
+            402
+          ],
+          [
+            1062,
+            403
+          ],
+          [
+            1068,
+            408
+          ],
+          [
+            1068,
+            421
+          ],
+          [
+            1080,
+            419
+          ],
+          [
+            1099,
+            406
+          ]
+        ],
+        "upperSkin": [
+          [
+            629,
+            409
+          ],
+          [
+            710,
+            409
+          ],
+          [
+            770,
+            407
+          ],
+          [
+            795,
+            416
+          ],
+          [
+            875,
+            449
+          ],
+          [
+            951,
+            477
+          ]
+        ],
+        "shoulder": [
+          [
+            548,
+            499
+          ],
+          [
+            590,
+            491
+          ],
+          [
+            628,
+            496
+          ],
+          [
+            720,
+            514
+          ],
+          [
+            803,
+            547
+          ],
+          [
+            875,
+            559
+          ]
+        ],
+        "error": 1.57,
+        "skip": [
+          "rear",
+          "front",
+          "plateAft"
+        ],
+        "plateAft": [
+          1108,
+          411
+        ],
+        "plateError": 84,
+        "stepLine": [
+          [
+            538,
+            606
+          ],
+          [
+            838,
+            600
+          ]
+        ],
+        "setup": {
+          "byStep": true,
+          "source": 1,
+          "stepHeight": 50,
+          "floor": 46,
+          "depth": 0.04,
+          "error": 82
+        }
+      },
+      "frontal": {
+        "sha256Prefix": "c0bc5f9253eae2dd",
+        "source": 3,
+        "width": 960,
+        "near": [
+          [
+            323,
+            490
+          ],
+          [
+            670,
+            490
+          ]
+        ],
+        "far": [
+          [
+            356,
+            399
+          ],
+          [
+            596,
+            399
+          ]
+        ],
+        "span": [
+          [
+            311,
+            552
+          ],
+          [
+            692,
+            548
+          ]
+        ],
+        "ahead": 765,
+        "error": 1.43
+      },
+      "trailing": {
+        "sha256Prefix": "90965cef1b5dfece",
+        "source": 4,
+        "width": 960,
+        "near": [
+          [
+            299,
+            473
+          ],
+          [
+            664,
+            473
+          ]
+        ],
+        "far": [
+          [
+            351,
+            413
+          ],
+          [
+            597,
+            413
+          ]
+        ],
+        "span": [
+          [
+            400,
+            362
+          ],
+          [
+            562,
+            362
+          ]
+        ],
+        "ahead": 476,
+        "error": 1.25
+      }
+    },
+    "note": "Williams launch dimensions. The stated height of 950 mm uses a different datum to the camera-inclusive outline, so it is preserved here as context. The launch tyre widths are complete sections, separate from the nominal Pirelli tread codes. The car on display has more oblique perspective than a drawing. Use the published length and wheelbase to close the two overhangs and the upper triangular cut-out in the outer rear plate only on this FW33. The fore and aft extents both fall short in the studio projection and the high wing is seen above the rear wheel at an oblique angle. Use internal design stations to apportion the published length. In this oblique view the relative position of the plate to the axle cannot be resolved reliably, so its trailing point remains an anchor only. A separate line through the visible stepped floor, 50 mm above the reference plane, gives a levelled estimate of the upper wing above the road. It includes a 46 mm model ride height and an allowance for tilt, shadows and the choice of floor edge.",
+    "trackEvidence": {
+      "trackFront": [
+        {
+          "anchor": "frontal",
+          "segments": [
+            [
+              [
+                357.5,
+                412.1
+              ],
+              [
+                357.5,
+                537
+              ]
+            ],
+            [
+              [
+                629.1,
+                410.5
+              ],
+              [
+                629.1,
+                535.4
+              ]
+            ]
+          ],
+          "error": 1.53
+        }
+      ],
+      "trackRear": [
+        {
+          "anchor": "trailing",
+          "segments": [
+            [
+              [
+                337.2,
+                421.5
+              ],
+              [
+                337.2,
+                549.5
+              ]
+            ],
+            [
+              [
+                624.4,
+                418.3
+              ],
+              [
+                624.4,
+                546.3
+              ]
+            ]
+          ],
+          "error": 1.39
+        }
+      ]
+    },
+    "loftGuide": {
+      "photos": [
+        "96cab09c18281c75",
+        "c0bc5f9253eae2dd",
+        "8a7830b86e3306c2"
+      ],
+      "comparison": "https://www.f1technical.net/news/15894",
+      "note": "The raised dark front has fine paired ridges under the white rails and a shallow rounded beak, distinct from the MVR-02. Preserve the slender shoulders over the exceptionally small rear assembly. The published length and wheelbase constrain the two overhangs better than the oblique display photograph.",
+      "xaAheadMm": 131
+    }
+  }
+}

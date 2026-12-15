@@ -19,7 +19,8 @@
       "frontEnd": "base",
       "rearEnd": "white",
       "mirror": "second",
-      "rim": "silver"
+      "rim": "silver",
+      "spanFlaps": true
     },
     "labels": {
       "side": "PETRONAS",
@@ -43,7 +44,7 @@
       "chimney",
       "pod-winglets"
     ],
-    "notes": "BMW Sauber F1.07. Morro blanco más fino en planta con sobreimpresión azul oscuro y rojo en forma de U al llegar a la punta. Palas blancas del alerón delantero con texto azul, perfiles curvados y dos ranuras centrales. Toma triangular, aletas verticales, conductos laterales y borde azul metalizado de los pontones. La zona de SYNTIUM ahora es blanca. El blanco de la tapa desciende hacia la rueda trasera. La suspensión delantera prescinde de quilla.",
+    "notes": "BMW Sauber F1.07. Morro blanco más fino en planta con sobreimpresión azul oscuro y rojo en forma de U al llegar a la punta. Palas blancas del alerón delantero con texto azul, perfiles curvados y dos ranuras centrales. Toma triangular, aletas verticales, conductos laterales y borde azul metalizado de los pontones. La zona de SYNTIUM ahora es blanca. El blanco de la tapa desciende hacia la rueda trasera. La suspensión delantera prescinde de quilla. Se elige la cara posterior del alerón de Heidfeld en Spa, contrastada con el equipo.",
     "wheelbaseM": 3.11,
     "sources": [
       {
@@ -147,6 +148,11 @@
         "url": "https://www.f1technical.net/development/20465/2006-adaptation-of-the-zero-keel",
         "views": [],
         "note": "Evolución de la suspensión delantera sin quilla."
+      },
+      {
+        "url": "https://www.press.bmwgroup.com/usa/article/detail/T0021582EN_US/bmw-sauber-f1-team-belgian-grand-prix-practice-friday-9-14-07?language=en_US",
+        "views": [],
+        "note": "BMW Sauber confirma dynamic-drive.com en los alerones de Spa."
       }
     ]
   },
@@ -170,7 +176,8 @@
       "frontEnd": "base",
       "rearEnd": "black",
       "mirror": "base",
-      "rim": "silver"
+      "rim": "silver",
+      "spanFlaps": true
     },
     "labels": {
       "nose": "HONDA",
@@ -190,8 +197,8 @@
       "chimney",
       "pod-winglets"
     ],
-    "notes": "Honda RA107 Earth Car. El planeta ocupa la carrocería, con mares azul oscuro, masas continentales verdosas y ocre, nubes y transición a cian en la toma. El negro se extiende hacia el alerón posterior con myearthdream.com y los dorsales blancos en las placas. Morro estrecho y puntiagudo con leve hendidura central, emblema Honda y número. La fotografía cenital de presentación complementa las imágenes de pista. La suspensión delantera prescinde de quilla.",
-    "wheelbaseM": 3.15,
+    "notes": "Honda RA107 Earth Car. El planeta ocupa la carrocería, con mares azul oscuro, masas continentales verdosas y ocre, nubes y transición a cian en la toma. El negro se extiende hacia el alerón posterior con myearthdream.com y los dorsales blancos en las placas. Morro estrecho y puntiagudo con leve hendidura central, emblema Honda y número. La fotografía cenital de presentación complementa las imágenes de pista. La suspensión delantera prescinde de quilla. Los continentes usan costa Natural Earth Land 1:110m de dominio público. La proyección, vegetación, nubes y borde atmosférico son una interpretación original de su aspecto. Los microtrazos evocan las firmas sin reproducir datos personales. Se conserva la configuración de Spa de la toma cenital amarilla y el número 8. Para la batalla prevalece la tabla de ingeniería de Honda frente a las cifras redondeadas.",
+    "wheelbaseM": 3.165,
     "sources": [
       {
         "url": "https://www.cr-images.de/events_gallery.php?event=2007_14&page=1#2007_14_010",
@@ -297,8 +304,16 @@
         "url": "https://www.f1technical.net/development/20465/2006-adaptation-of-the-zero-keel",
         "views": [],
         "note": "Evolución de la suspensión delantera sin quilla."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2007_24&page=1#2007_24_028",
+        "views": [
+          "side"
+        ],
+        "note": "Spa, dorsal 8, cámara amarillo lima y placa negra con cifra blanca."
       }
-    ]
+    ],
+    "number": "8"
   },
   "2007-mclaren-mp4-22": {
     "colors": [
@@ -315,12 +330,13 @@
       "pod": "second",
       "cover": "base",
       "fin": "base",
-      "frontWing": "second",
+      "frontWing": "base",
       "rearWing": "second",
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "vodafone",
@@ -345,7 +361,7 @@
       "mid-wing",
       "pod-winglets"
     ],
-    "notes": "McLaren MP4-22 de la segunda parte de 2007. Acabado cromo con áreas en rojo fluorescente y negro. Franja curva roja muy fina a lo largo del morro, disco Vodafone en reserva cromada sobre pontón rojo y arco oscuro en torno al lateral de la entrada. El puente plateado une los extremos del ala y sobrevuela el morro sin apoyarse en la punta. Perfil superior del carenado en rojo y soporte de cámara negro. Inscripciones de SAP, Mobil 1 y Bridgestone bajo el dorsal. La suspensión delantera prescinde de quilla.",
+    "notes": "McLaren MP4-22 de la segunda parte de 2007. Acabado cromo con áreas en rojo fluorescente y negro. Franja curva roja muy fina a lo largo del morro, disco Vodafone en reserva cromada sobre pontón rojo y arco oscuro en torno al lateral de la entrada. El puente plateado une los extremos del ala y sobrevuela el morro sin apoyarse en la punta. Perfil superior del carenado en rojo y soporte de cámara negro. Inscripciones de SAP, Mobil 1 y Bridgestone bajo el dorsal. La suspensión delantera prescinde de quilla. En el detalle frontal del n.º 2 en Spa se aprecian el perfil suspendido con garganta estrecha y ensanchamientos acusados hacia los extremos, patines exteriores en cuña, pletinas rojas, cinta roja de la toma baja y las dos hojas Vodafone sobre el borde de entrada cromado de Bridgestone.",
     "wheelbaseM": 3.1,
     "sources": [
       {
@@ -463,7 +479,8 @@
         "views": [],
         "note": "Evolución de la suspensión delantera sin quilla."
       }
-    ]
+    ],
+    "number": "2"
   },
   "2007-red-bull-rb3": {
     "colors": [
@@ -485,7 +502,8 @@
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "Red Bull",
@@ -606,6 +624,11 @@
         "url": "https://www.autosport.com/general/news/tech-analysis-red-bull-rb3-5077371/5077371/",
         "views": [],
         "note": "Posición de los anclajes respecto a los deflectores y forma del morro."
+      },
+      {
+        "url": "https://www.f1technical.net/news/4764",
+        "views": [],
+        "note": "Presentación con decoración de 2007, diferenciada del azul de rodaje."
       }
     ]
   },
@@ -629,7 +652,8 @@
       "frontEnd": "dark",
       "rearEnd": "dark",
       "mirror": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "ING",
@@ -653,7 +677,7 @@
       "chimney",
       "mid-wing"
     ],
-    "notes": "R27 blanco, amarillo y naranja con ribetes azul marino. El amarillo se concentra en el morro y la zona superior del monocasco. Un óvalo blanco rodea el logotipo azul de ING y el león naranja en cada pontón. Zaga naranja con flaps recortados y placa azul. Los retrovisores forman parte de las aletas sobre los hombros laterales. El anclaje en V bajo el monocasco continúa la geometría del R26.",
+    "notes": "R27 blanco, amarillo y naranja con ribetes azul marino. El amarillo se concentra en el morro y la zona superior del monocasco. Un óvalo blanco rodea el logotipo azul de ING y el león naranja en cada pontón. Zaga naranja con flaps recortados y placa azul. Los retrovisores forman parte de las aletas sobre los hombros laterales. El anclaje en V bajo el monocasco continúa la geometría del R26. La aleta que envuelve la toma frontal del radiador lleva el león y las letras de ING. La cámara y el dorsal siguen el 3 de la toma frontal de Monza.",
     "wheelbaseM": 3.1,
     "widthM": 1.8,
     "sources": [
@@ -764,7 +788,8 @@
       "frontEnd": "second",
       "rearEnd": "base",
       "mirror": "second",
-      "rim": "black"
+      "rim": "black",
+      "spanFlaps": true
     },
     "labels": {
       "side": "ALDAR",
@@ -788,7 +813,7 @@
       "pod-winglets",
       "mid-wing"
     ],
-    "notes": "F8-VII de la primera parte del campeonato. Naranja de competición revisado, con una banda gris grafito desde los hombros del pontón hasta la mitad del morro, parche verde de SUPERFUND delante de MEDION y gran reserva naranja para ALDAR ABU DHABI. Llantas negras. Perfil exterior del alerón delantero oscuro con Exact en blanco. La zaga de Magny-Cours fija la versión anterior al B.",
+    "notes": "F8-VII de la primera parte del campeonato. Naranja de competición revisado, con una banda gris grafito desde los hombros del pontón hasta la mitad del morro, parche verde de SUPERFUND delante de MEDION y gran reserva naranja para ALDAR ABU DHABI. Llantas negras. Perfil exterior del alerón delantero oscuro con Exact en blanco. La zaga de Magny-Cours fija la versión anterior al B. La cara exterior naranja muestra McGregor y MEDION sobre la dirección web. El reclamo negro de rhino’s corresponde al interior de la placa opuesta.",
     "wheelbaseM": 3,
     "sources": [
       {
@@ -911,7 +936,8 @@
       "frontEnd": "second",
       "rearEnd": "base",
       "mirror": "second",
-      "rim": "black"
+      "rim": "black",
+      "spanFlaps": true
     },
     "labels": {
       "side": "ALDAR",
@@ -935,7 +961,7 @@
       "pod-winglets",
       "mid-wing"
     ],
-    "notes": "F8-VIIB de Monza en adelante. Borde curvado superior de la placa delantera y pequeña protuberancia tubular en la aleta del morro para la cámara. Pontones con canal inferior más profundo, tramo frontal gris alrededor del conducto y salida roja naranja despejada. El gradiente plateado de la toma lleva LeasePlan y el frontal de los pontones conserva el óvalo naranja de ALDAR. Se utilizan las tomas de Spa para la configuración de carga elevada.",
+    "notes": "F8-VIIB de Monza en adelante. Borde curvado superior de la placa delantera y pequeña protuberancia tubular en la aleta del morro para la cámara. Pontones con canal inferior más profundo, tramo frontal gris alrededor del conducto y salida roja naranja despejada. El gradiente plateado de la toma lleva LeasePlan y el frontal de los pontones conserva el óvalo naranja de ALDAR. Se utilizan las tomas de Spa para la configuración de carga elevada. Se distingue la publicidad de Trust debajo de medion.com. El fondo exterior de las derivas es naranja.",
     "wheelbaseM": 3,
     "sources": [
       {
@@ -1071,7 +1097,8 @@
       "frontEnd": "second",
       "rearEnd": "second",
       "mirror": "second",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "SS UNITED",
@@ -1201,6 +1228,11 @@
         "url": "https://fr.wikipedia.org/wiki/Super_Aguri_SA07",
         "views": [],
         "note": "Referencia de batalla, longitud, anchura."
+      },
+      {
+        "url": "https://www.pitpass.com/30727/Super-Aguri-unveils-SA07-with-pictures",
+        "views": [],
+        "note": "Presentación del SA07 en Melbourne."
       }
     ]
   },
@@ -1224,7 +1256,8 @@
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "Bridgestone",
@@ -1247,7 +1280,7 @@
       "chimney",
       "pod-winglets"
     ],
-    "notes": "STR2. Morro curvado con remate dorado, cuerpo azul noche y grandes cuernos azul claro en perspectiva. La cabeza de toro roja a pinceladas blancas recorre el pontón y la cubierta del Ferrari V8 hasta la entrada superior roja. Línea roja estilizada sobre las placas traseras. Letras blancas sobre la cara delantera del ala trasera. Fondo con la inscripción Scuderia Toro Rosso. Batalla aproximada desde los perfiles, con 430/93 px en el coche en pista, 325/69 px en Jerez y la referencia del RB3.",
+    "notes": "STR2. Morro curvado con remate dorado, cuerpo azul noche y grandes cuernos azul claro en perspectiva. La cabeza de toro roja a pinceladas blancas recorre el pontón y la cubierta del Ferrari V8 hasta la entrada superior roja. Línea roja estilizada sobre las placas traseras. Letras blancas sobre la cara delantera del ala trasera. Fondo con la inscripción Scuderia Toro Rosso. Batalla aproximada desde los perfiles, con 430/93 px en el coche en pista, 325/69 px en Jerez y la referencia del RB3. Se ha dibujado el rostro a mano por zonas de la carrocería. Se omite la rotulación pequeña cuando resulta ilegible. El remate del ala varió entre presentaciones y carreras.",
     "wheelbaseEstimateM": 3.1,
     "sources": [
       {
@@ -1365,19 +1398,20 @@
       "pod": "base",
       "cover": "base",
       "fin": "base",
-      "frontWing": "base",
+      "frontWing": "second",
       "rearWing": "base",
       "frontEnd": "base",
       "rearEnd": "second",
       "mirror": "second",
-      "rim": "silver"
+      "rim": "silver",
+      "spanFlaps": true
     },
     "labels": {
       "side": "Panasonic",
       "cover": "DENSO",
       "nose": "TOYOTA",
       "rear": "Panasonic",
-      "front": "TOYOTA",
+      "front": "EBBON-DACS",
       "endplate": "KDDI",
       "cockpit": "FLY KINGFISHER"
     },
@@ -1394,7 +1428,7 @@
       "pod-winglets",
       "mid-wing"
     ],
-    "notes": "TF107. Monocasco más alto que el del TF106B y ligera ondulación central del alerón delantero. Entradas negras de hombros rectos y reborde delgado en rojo. Pinceladas oblicuas de corte irregular alrededor del cockpit, sobre el morro y el arco. Kingfisher ocupa el nervio lateral rojo y la parte alta de los pontones. En el cubremotor aparecen DENSO y TOYOTA. Panasonic azul rotulado sobre blanco en el faldón y el ala trasera. Placas traseras en rojo con banda blanca diagonal para KDDI.",
+    "notes": "TF107. Monocasco más alto que el del TF106B y ligera ondulación central del alerón delantero. Entradas negras de hombros rectos y reborde delgado en rojo. Pinceladas oblicuas de corte irregular alrededor del cockpit, sobre el morro y el arco. Kingfisher ocupa el nervio lateral rojo y la parte alta de los pontones. En el cubremotor aparecen DENSO y TOYOTA. Panasonic azul rotulado sobre blanco en el faldón y el ala trasera. Placas traseras en rojo con banda blanca diagonal para KDDI. Se toma la configuración frontal de Monza con plano principal rojo EBBON-DACS, hojas blancas Panasonic y TOYOTA, deriva blanca Time Inc., patín ancho y escasa incidencia. No se monta el puente de Magny-Cours.",
     "lengthM": 4.53,
     "widthM": 1.8,
     "wheelbaseM": 3.09,
@@ -1534,14 +1568,15 @@
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "lenovo",
       "cover": "RBS",
       "nose": "Bridgestone",
       "rear": "lenovo",
-      "front": "RBS",
+      "front": "at&t",
       "endplate": "at&t",
       "cockpit": "PETROBRAS"
     },
@@ -1558,7 +1593,7 @@
       "chimney",
       "pod-winglets"
     ],
-    "notes": "FW29 con puente delantero arqueado y zaga oscura. Conjunto azul marino satinado con banda superior ancha blanca desde el morro hasta el cockpit, reborde celeste sobre la tapa, toma blanca y RBS con su flor de ocho brazos sobre el lateral. Hombro azul oscuro con lenovo en blanco y PETROBRAS LUBRAX en el monocasco. Deflector blanco airasia y placas delanteras ORIS. Quilla eliminada y grandes chimeneas. Se utiliza attwilliams.com en el reverso del alerón.",
+    "notes": "FW29 con puente delantero arqueado y zaga oscura. Conjunto azul marino satinado con banda superior ancha blanca desde el morro hasta el cockpit, reborde celeste sobre la tapa, toma blanca y RBS con su flor de ocho brazos sobre el lateral. Hombro azul oscuro con lenovo en blanco y PETROBRAS LUBRAX en el monocasco. Deflector blanco airasia y placas delanteras ORIS. Quilla eliminada y grandes chimeneas. Se utiliza attwilliams.com en el reverso del alerón. En el frontal de Monza se distingue un arco central muy fino por encima de la nariz. El logotipo de at&t está en cada extremo del puente y las dos zapatas se enrollan hacia fuera en el borde inferior de las derivas.",
     "wheelbaseM": 3.1,
     "sources": [
       {
@@ -1709,6 +1744,7 @@
         "views": [],
         "note": "Suspensión, canal inferior y placas laterales."
       }
-    ]
+    ],
+    "number": "17"
   }
 }

@@ -20,7 +20,7 @@ from paint.classic.partners import (faure, lm, camel_panel, pirelli, ags_badge,
                                     scm, simod, moneytron, sirena, xp, parcels,
                                     yamaha, toshiba, elf)
 from paint.classic.y1988 import (benetton_knot, sisley, himont, fineco, facom,
-                                 haute_normandie)
+                                 haute_normandie, elkron)
 
 
 def draw(b, part, d, c, labels, alternate):
@@ -36,15 +36,15 @@ def ags89(b,p,d,c):
     if p=='pod':
         x=.548 if open_roll else .51
         faure(b,x,.541,.205 if open_roll else .244,.444,navy)
-        number(b,d.number,.909 if open_roll else .797,.536,.099,.321,white,'serif')
+        number(b,d.number,.894 if open_roll else .797,.536,.112,.345,white,'serif')
         pin(b,[(.034,.857),(.37,.893),(.839,.883),(1,.843)],'#243248',.017)
     elif p=='cover':
         if open_roll:
-            camel_panel(b,.704,.581,.226,.211,navy,yellow)
+            camel_panel(b,.686,.621,.254,.258,navy,yellow)
             b.oval(.439,.275,.104,.074,dark)
             b.rect(.333,.275,.563,.326,dark)
         else:
-            camel_panel(b,.773,.607,.273,.214,navy,yellow)
+            camel_panel(b,.769,.631,.296,.217,navy,yellow)
             b.word('RACING',.412,.79,.087,.033,'fast',white)
     elif p=='cockpit':
         if open_roll:
@@ -52,7 +52,7 @@ def ags89(b,p,d,c):
             b.rect(.263,.305,.436,.379,RED)
             b.word('mta',.293,.484,.194,.079,'bold',navy)
         else:
-            b.word('mta',.292,.548,.224,.117,'bold',white,stretch=True)
+            b.word('mta',.292,.548,.212,.118,'bold','#D17038',stretch=True)
             b.word('G. TARQUINI',.326,.337,.215,.062,'bold',white)
             flag(b,.173,.337,.057,.079,['#219A63',white,RED])
     elif p=='tub':
@@ -68,7 +68,7 @@ def ags89(b,p,d,c):
         if open_roll:
             lm(b,.498,.257,.773,.132)
         else:
-            b.word('mta',.497,.256,.532,.063,'bold',white)
+            b.word('mta',.497,.256,.522,.063,'bold',white,stretch=True)
         b.rect(.201,.485,.779,.492,dark)
         number(b,d.number,.501,.716,.726,.098,dark,'serif')
         ags_badge(b,.5,.92,.149,.029)
@@ -85,9 +85,7 @@ def ags89(b,p,d,c):
     elif p=='frontWing':
         b.clear(dark)
     elif p=='frontFlap':
-        b.clear(dark)
-        if not open_roll:
-            gy(b,.502,.503,.597,.342,white)
+        b.clear(dark if open_roll else navy)
         return True
     elif p in ('flap','flapRear','rearWing'):
         b.clear(dark)
@@ -107,7 +105,7 @@ def a11(b,p,d,c):
         b.rect(.243,.494,.991,.514,'#AD5A68')
         b.rect(.177,.931,.995,.979,'#371720')
     elif p=='cover':
-        usfg(b,.686,.565,.412,.378,wine)
+        usfg(b,.649,.588,.459,.386,wine)
         mobil(b,.792,.313,.202,.081,True,blue)
         ford(b,.828,.191,.141,.066)
         b.path([(0,.707),(.056,.667),(.191,.65),(.201,.694),
@@ -200,10 +198,10 @@ def benetton89(b,p,d,c):
         b.path([(.577,1),(.871,.857),(1,.851),(1,1)],red)
         if hb:
             ford(b,.468,.47,.142,.173)
-            mobil(b,.673,.534,.242,.163,True)
+            mobil(b,.672,.603,.254,.189,True)
             camel_type(b,.758,.35,.122,.073)
         else:
-            mobil(b,.746,.48,.272,.219,True)
+            mobil(b,.71,.546,.269,.216,True)
             ford(b,.498,.456,.164,.174)
     elif p=='fin':
         b.clear(yellow)
@@ -216,7 +214,7 @@ def benetton89(b,p,d,c):
         b.path([(0,.819),(.491,.98),(.548,1),(0,1)],red)
         b.word('benetton',.573,.462,.744,.246,'regular',IVORY,stretch=True)
     elif p=='tub':
-        sanyo(b,.108,.694,.16,.149)
+        sanyo(b,.093,.611,.162,.178)
         b.rect(.537,0,.643,1,red)
         b.oval(.594,.378,.037,.138,IVORY)
         b.oval(.591,.377,.027,.103,red)
@@ -280,7 +278,7 @@ def bt58(b,p,d,c):
     if p=='pod':
         b.clear(blue)
         b.path([(0,.01),(.274,.006),(.161,.25),(.074,.343),(0,.393)],white)
-        bioptron(b,.623,.493,.564,.384)
+        bioptron(b,.637,.492,.581,.421)
     elif p=='deck':
         b.clear(white)
         b.path([(.017,.562),(.221,.629),(.521,.947),(.935,.945),
@@ -289,7 +287,7 @@ def bt58(b,p,d,c):
         b.clear(white)
         b.path([(0,.008),(.132,.008),(.19,.427),(.181,.599),(.057,.817),
                 (0,.991)],blue)
-        b.word('Nippon Shinpan',.631,.574,.502,.113,'serif',blue,stretch=True)
+        b.word('Nippon Shinpan',.593,.574,.547,.128,'serif',blue,stretch=True)
         b.rect(.426,.858,.749,.905,black)
         pin(b,[(.409,.85),(.773,.842)],'#B4B7BD',.013)
     elif p=='cockpit':
@@ -342,7 +340,7 @@ def c3(b,p,d,c):
     if p=='pod':
         b.clear(blue)
         b.path([(0,0),(.715,0),(.311,.056),(0,.12)],yellow)
-        b.word('MAGNABOSCO',.391,.338,.228,.106,'bold',white,stretch=True)
+        b.word('MAGNABOSCO',.34,.539,.234,.119,'bold',white,stretch=True)
     elif p=='deck':
         b.clear(blue)
         b.path([(0,0),(.728,0),(.462,.58),(.251,.747),(.141,1),(0,1)],yellow)
@@ -382,7 +380,7 @@ def c3(b,p,d,c):
         b.oval(.504,.932,.116,.016,yellow)
     elif p=='frontEnd':
         b.clear(black)
-        b.word('BIMO',.374,.703,.537,.297,'serif',white,stretch=True)
+        b.word('BIMO',.411,.734,.528,.242,'serif',white,stretch=True)
     elif p in ('frontWing','frontFlap'):
         b.clear('#D8D9D4')
         b.rect(0,.841,1,.897,'#F1F2EF')
@@ -473,12 +471,12 @@ def f189(b,p,d,c):
                 (.968,.798),(.228,.865)],white)
         red_peak(b,.527,.664,.101,.163)
         red_peak(b,.866,.637,.09,.171)
-        b.word('Marlboro',.698,.676,.241,.124,'serif',ink,stretch=True)
+        b.word('Marlboro',.705,.669,.248,.137,'serif',ink,stretch=True)
         nikols(b,.8,.354,.189,.135)
         b.word('A. CAFFI',.854,.904,.156,.033,'fast',white)
         flag(b,.738,.904,.042,.044,['#1C7F39',white,red])
     elif p=='tub':
-        b.word('FIN-ECO',.109,.75,.19,.114,'bold',white,stretch=True)
+        b.word('FIN-ECO',.097,.701,.174,.159,'bold',white,stretch=True)
         b.path([(.006,.81),(.029,.701),(.029,.79)],'#B9CDDE')
         b.oval(.207,.675,.01,.036,white)
     elif p=='cockpit':
@@ -518,7 +516,6 @@ def f189(b,p,d,c):
         marlboro(b,.495,.503,.601,.653)
     elif p in ('rearWing','rearLogo'):
         b.clear(white)
-        marlboro(b,.495,.503,.601,.653)
         b.rect(0,.889,1,1,black)
 
 
@@ -574,14 +571,15 @@ def er189(b,p,d,c):
     orange,ink,white,black=d.art['colors']
     if p=='pod':
         b.clear(orange)
-        jagermeister(b,.373,.51,.352,.435)
-        stag(b,.871,.485,.122,.481)
+        jagermeister(b,.365,.507,.388,.497)
+        stag(b,.858,.486,.131,.542)
         b.rect(.01,.868,.973,.923,'#D9431C')
     elif p=='deck':
         b.clear(orange)
         b.path([(.91,.853),(.942,.501),(.997,.31),(.987,.827)],'#DB471E')
     elif p=='cover':
-        lista(b,.543,.594,.157,.081,ink)
+        lista(b,.574,.578,.169,.087,ink)
+        number(b,d.number,.263,.775,.111,.157,ink,'fast')
         breaker(b,.862,.58,.051,.089)
         b.oval(.765,.583,.016,.027,'#BB212B')
         b.word('E',.765,.581,.023,.039,'bold',white)
@@ -628,7 +626,7 @@ def f640(b,p,d,c):
         ferrari_shield(b,.5,.456,.706,.555)
         longines(b,.5,.809,.853,.147,white)
     elif p=='cover':
-        fiat(b,.517,.674,.229,.132)
+        fiat(b,.485,.663,.281,.151)
         b.rect(.715,.615,.891,.771,white)
         red_peak(b,.8,.646,.118,.053)
         b.word('Marlboro',.799,.723,.158,.067,'serif',black,stretch=True)
@@ -692,15 +690,15 @@ def first(b,p,d,c):
         b.path([(0,0),(1,0),(1,.406),(.699,.332),(.287,.439),(0,.5)],white)
         b.path([(.339,.407),(.389,.195),(.851,.141),(.914,.237),(.903,.715),
                 (.779,.91),(.421,.939)],'#08182E')
-        sare(b,.63,.561,.465,.52,white)
+        sare(b,.639,.611,.499,.571,white)
         b.word('FIRST',.286,.249,.121,.073,'bold',blue)
     elif p=='deck':
         b.clear(yellow)
         b.path([(0,.816),(.626,.744),(1,.787),(1,1),(0,1)],white)
     elif p=='cover':
         b.clear(yellow)
-        b.path([(0,0),(.264,.209),(.574,.503),(.968,.455),(1,.578),
-                (1,.678),(.626,.639),(.221,.408),(0,.397)],blue)
+        b.path([(0,0),(.302,.281),(.623,.433),(.968,.388),(1,.478),
+                (1,.649),(.626,.608),(.208,.403),(0,.392)],blue)
         b.oval(.594,.742,.025,.052,blue)
     elif p=='fin':
         b.clear(yellow)
@@ -710,7 +708,7 @@ def first(b,p,d,c):
     elif p=='cockpit':
         b.clear(blue)
         b.path([(0,.609),(.589,.655),(1,.593),(1,1),(0,1)],yellow)
-        b.word('Tarquini',.308,.45,.391,.163,'italic',white,stretch=True)
+        b.word('Tarquini',.327,.445,.393,.171,'italic',white,stretch=True)
         flag(b,.566,.494,.083,.086,['#258B48',white,RED])
     elif p=='tub':
         b.clear(yellow)
@@ -748,7 +746,7 @@ def js33(b,p,d,c):
         pin(b,[(.025,.132),(.58,.064),(.898,.069),(1,.107)],'#366AB1',.014)
     elif p=='cover':
         dancer(b,.664,.412,.153,.236)
-        gitanes(b,.658,.724,.511,.197)
+        gitanes(b,.633,.712,.552,.221)
         b.word('R. Arnoux',.875,.515,.103,.038,'italic',white)
         flag(b,.941,.513,.024,.044,[BLUE,white,RED])
     elif p=='cockpit':
@@ -770,7 +768,7 @@ def js33(b,p,d,c):
         b.clear(INK)
     elif p=='frontFlap':
         b.clear(blue)
-        gitanes(b,.485,.516,.79,.611)
+        gitanes(b,.496,.516,.654,.593)
         return True
     elif p=='frontEnd':
         b.clear(blue)
@@ -799,30 +797,33 @@ def larrousse_plate(b,n,base,number_color):
 
 def lc88b(b,p,d,c):
     # El V12 de Alliot queda al aire detrás de la corta toma amarilla.
-    # Distribución frontal aproximada a partir del LC88 y la foto de Río.
+    # LAT 89 BRA 31 y 1491227949. La decoración de carrera de Río
+    # sustituye las bandas de Rhône-Poulenc de las pruebas por Elkron.
     navy,red,yellow,black=d.art['colors']
     white=IVORY
     if p=='pod':
         b.clear(navy)
-        bp(b,.811,.519,.176,.481)
-        b.word('UNISYS',.246,.366,.16,.091,'fast',white)
-        b.word('brembo',.248,.528,.12,.082,'round',white)
-        b.word('O.Z.',.243,.692,.081,.089,'bold',white)
-        b.path([(.399,.286),(.601,.175),(.648,.744),(.458,.813)],'#101829')
+        b.word('HECHTER',.878,.294,.191,.098,'bold',white,stretch=True)
+        pin(b,[(.76,.188),(.778,.29)],RED,.016)
+        b.word('UNISYS',.221,.362,.205,.091,'fast',white)
+        b.word('brembo',.215,.528,.166,.082,'round',white)
+        b.word('O.Z.',.192,.692,.091,.089,'bold',white)
     elif p=='cover':
         b.clear(red)
         b.path([(0,0),(1,0),(1,.516),(.66,.381),(.263,.165)],yellow)
-        camel_type(b,.819,.298,.257,.117,navy)
-        camel(b,.854,.179,.095,.105,navy)
-        b.word('CHRYSLER',.691,.635,.393,.089,'bold',white,stretch=True)
-        b.word('Lamborghini',.657,.772,.511,.104,'italic',white,stretch=True)
-        pin(b,[(0,.86),(.781,.861),(1,.869)],white,.024)
+        camel_type(b,.825,.331,.214,.105,navy)
+        camel(b,.836,.206,.084,.085,navy)
+        pin(b,[(.655,.792),(.842,.678),(1,.637)],white,.022)
+        bp(b,.872,.679,.152,.298)
+        b.word('SEINE',.716,.827,.083,.045,'bold',white,stretch=True)
+        b.word('MARITIME',.715,.89,.108,.042,'bold',white,stretch=True)
+        b.rect(0,0,.656,1,'#262930')
     elif p=='cockpit':
         b.clear(red)
         b.path([(0,0),(1,0),(1,.381),(.431,.306),(0,.217)],navy)
         pin(b,[(0,.144),(.763,.227),(1,.287)],yellow,.119)
         pin(b,[(0,.224),(.776,.306),(1,.382)],white,.014)
-        rhone(b,.566,.536,.749,.126)
+        elkron(b,.566,.536,.773,.208)
         pin(b,[(0,.822),(1,.812)],white,.022)
     elif p=='tub':
         b.clear(navy)
@@ -838,12 +839,13 @@ def lc88b(b,p,d,c):
         for sign in (-1,1):
             pin(b,[(.5+sign*.477,0),(.5+sign*.48,.583),(.5+sign*.421,.894),
                    (.5+sign*.213,.971),(.5,.982)],white,.004)
-        rhone(b,.5,.207,.804,.048)
-        b.word('ADIA',.501,.336,.758,.063,'fast',yellow,stretch=True)
-        bp(b,.497,.467,.574,.154)
+        bp(b,.497,.244,.648,.151)
+        b.word('SEINE',.5,.367,.422,.033,'bold',white)
+        b.word('MARITIME',.501,.413,.63,.039,'bold',white)
+        b.word('ADIA',.501,.509,.747,.068,'fast',yellow,stretch=True)
         number(b,d.number,.5,.676,.649,.105,red,'fast',white,6)
-        b.word('SEINE',.5,.787,.516,.041,'bold',white)
-        b.word('MARITIME',.501,.837,.681,.038,'bold',white)
+        rhone(b,.5,.805,.711,.058)
+        b.oval(.5,.906,.079,.011,yellow)
         b.path([(0,.931),(.5,.974),(1,.931),(1,1),(0,1)],red)
     elif p=='frontEnd':
         b.clear(navy)
@@ -856,7 +858,13 @@ def lc88b(b,p,d,c):
         return True
     elif p=='rearEnd':
         larrousse_plate(b,d.number,red,navy)
-    elif p in ('rearWing','flap','flapRear'):
+    elif p=='flap':
+        b.clear(white)
+        b.rect(.175,.025,.825,.967,navy)
+        rhone(b,.5,.483,.612,.598)
+        for x in (.089,.911):
+            bp(b,x,.482,.122,.704)
+    elif p in ('rearWing','flapRear'):
         b.clear(black)
 
 
@@ -939,7 +947,7 @@ def lotus101(b,p,d,c):
     if p=='pod':
         b.word('EPSON',.623,.502,.503,.361,'bold',navy,stretch=True)
     elif p=='cover':
-        camel_type(b,.632,.443,.601,.193,navy)
+        camel_type(b,.593,.491,.556,.223,navy)
         camel(b,.646,.693,.193,.195,navy)
         pin(b,[(.522,.814),(.625,.806),(.783,.812)],navy,.009)
         gy(b,.295,.813,.174,.057,navy)
@@ -947,7 +955,7 @@ def lotus101(b,p,d,c):
         b.oval(.904,.421,.016,.027,RED)
         b.word('E',.903,.423,.02,.031,'bold',white)
     elif p=='cockpit':
-        b.word('PIAA',.345,.471,.417,.168,'black',navy,stretch=True)
+        b.word('PIAA',.267,.484,.359,.176,'black',navy,stretch=True)
         b.word('N. PIQUET',.127,.356,.173,.051,'bold',navy)
         b.oval(.267,.355,.029,.039,'#1B7640')
         b.oval(.267,.355,.014,.021,yellow)
@@ -1153,8 +1161,8 @@ def m188b(b,p,d,c):
         flag(b,.197,.345,.056,.084,[RED,yellow,RED],False)
     elif p=='tub':
         b.clear(navy)
-        b.word('Sime',.13,.492,.14,.159,'round',white)
-        oval(b,'ABC',.136,.773,.109,.123,white,black)
+        b.word('Sime',.077,.492,.118,.098,'round',white,stretch=True)
+        oval(b,'ABC',.08,.706,.109,.105,white,black)
         b.rect(.013,.941,.791,.973,yellow)
     elif p=='nose':
         b.clear(navy)
@@ -1339,7 +1347,7 @@ def fa1m(b,p,d,c):
     if p=='pod':
         b.clear(white)
         b.path([(0,.791),(.791,.843),(.935,.807),(1,.768),(1,1),(0,1)],red)
-        b.word('arpo',.303,.442,.167,.137,'round','#8D2428',stretch=True)
+        b.word('arpo',.313,.463,.219,.182,'round','#8D2428',stretch=True)
         b.word('MACCHINE UTENSILI',.307,.594,.161,.051,'bold',black)
         b.rect(.913,.296,.984,.785,black)
         for k in range(6):
@@ -1411,7 +1419,14 @@ def arc2(b,p,d,c):
     pale='#3970AF'
     if p=='pod':
         b.clear(white)
-        b.path([(0,.784),(.273,.914),(.916,.837),(1,.789),(1,1),(0,1)],blue)
+        b.path([(0,.871),(.273,.931),(.916,.889),(1,.827),(1,1),(0,1)],blue)
+        # El pequeño rombo se aprecia en el flanco del 39 en Hungría.
+        q=Patch(b,.346,.469,.139,.584)
+        q.path([(.5,.015),(.975,.479),(.504,.974),(.021,.477),(.5,.015)],blue,.021)
+        q.path([(.218,.527),(.255,.352),(.387,.419),(.438,.366),(.572,.358),
+                (.638,.447),(.747,.339),(.788,.516),(.655,.486),(.551,.54),
+                (.397,.524),(.299,.467)],black)
+        q.path([(.354,.645),(.451,.589),(.653,.623),(.604,.696),(.436,.69)],blue)
     elif p=='deck':
         b.clear(white)
         b.path([(0,0),(.583,0),(.462,.071),(.066,.32)],blue)
@@ -1421,17 +1436,18 @@ def arc2(b,p,d,c):
                 (1,.477),(.507,.393),(.012,.231)],pale)
         b.path([(.161,.38),(.253,.346),(1,.352),(1,.554),
                 (.286,.519),(.162,.485)],white)
-        marlboro(b,.746,.431,.359,.147)
-        rial(b,.727,.701,.435,.229,yellow)
-        five(b,.823,.21,.117,.141,BLUE)
+        marlboro(b,.767,.455,.289,.118)
+        rial(b,.664,.688,.422,.262,yellow)
+        five(b,.851,.256,.072,.118,BLUE)
     elif p=='cockpit':
         b.clear(blue)
         b.path([(0,0),(1,0),(1,.299),(.846,.476),(0,.476)],white)
     elif p=='tub':
         b.clear(blue)
-        b.word('BEHR',.109,.758,.095,.07,'bold',white)
-        b.word('MAGNETI',.119,.533,.124,.047,'regular',white)
-        b.word('MARELLI',.119,.597,.124,.047,'regular',white)
+        b.word('STEINBOCK',.116,.526,.13,.048,'narrow',white,stretch=True)
+        b.word('BOSS',.116,.596,.118,.074,'black',white,stretch=True)
+        b.word('BEHR',.115,.692,.126,.069,'bold',white,stretch=True)
+        pin(b,[(.055,.758),(.19,.758)],yellow,.009)
     elif p=='nose':
         b.clear(blue)
         b.path([(0,0),(1,0),(1,.106),(.719,.149),(.297,.149),(0,.106)],white)
@@ -1440,7 +1456,11 @@ def arc2(b,p,d,c):
         five(b,.499,.519,.481,.106,BLUE)
         number(b,d.number,.498,.72,.687,.112,yellow,'narrow')
         oval(b,'STP',.498,.873,.413,.059,'#B31B32',white,'narrow',white)
-    elif p in ('frontEnd','frontWing'):
+    elif p=='frontEnd':
+        b.clear(black)
+        b.word('Mr.JUNKO',.448,.756,.768,.157,'fast',white,stretch=True)
+        b.word('JUNKO KOSHINO',.445,.865,.474,.048,'black',white,stretch=True)
+    elif p=='frontWing':
         b.clear(black)
     elif p=='rearEnd':
         b.clear(black)
@@ -1453,8 +1473,8 @@ def arc2(b,p,d,c):
 
 
 def tyrrell017b(b,p,d,c):
-    # Única geometría de inicio de temporada. Las bandas y el dorsal son
-    # de la toma cenital en Río. El pequeño nombre lateral es estimativo.
+    # La frontal de Alboreto permite leer las dos firmas que apenas
+    # se distinguen en la vista aérea. El nombre lateral es estimativo.
     navy,white,grey,black=d.art['colors']
     if p=='pod':
         b.clear(navy)
@@ -1466,14 +1486,14 @@ def tyrrell017b(b,p,d,c):
         b.clear(navy)
     elif p=='nose':
         b.clear(navy)
-        b.rect(.079,.487,.921,.512,grey)
-        b.rect(.111,.686,.889,.717,white)
-        number(b,d.number,.509,.833,.947,.137,white,'black')
+        gy(b,.5,.5,.766,.032,grey)
+        b.word('Tyrrell',.5,.659,.857,.052,'fast',white,stretch=True)
+        number(b,d.number,.503,.806,.866,.126,white,'fast')
     elif p=='frontWing':
         b.clear(black)
-        b.rect(.053,.081,.966,.322,white)
+        b.rect(.053,.081,.966,.159,'#6B7176')
     elif p=='frontFlap':
-        b.clear(white)
+        b.clear('#BDC1C3')
         return True
     elif p=='rearEnd':
         b.clear(navy)
@@ -1494,7 +1514,7 @@ def tyrrell018(b,p,d,c):
     elif p=='cover':
         b.clear(yellow)
         b.path([(0,0),(.07,0),(.132,.364),(.149,.65),(.172,.975),(0,1)],navy)
-        camel_type(b,.593,.501,.611,.201,navy)
+        camel_type(b,.59,.497,.626,.213,navy)
         b.word('RACING SERVICE',.613,.761,.371,.097,'serif',navy,stretch=True)
         b.word('Alesi',.875,.768,.093,.041,'serif',navy)
         pin(b,[(.039,.952),(.568,.939),(.957,.948)],navy,.013)
@@ -1550,7 +1570,7 @@ def williams89(b,p,d,c):
         b.clear(yellow)
         b.path([(0,.368),(.289,.426),(.638,.492),(1,.532),(1,1),(0,1)],navy)
         b.word('RENAULT',.502,.688,.391,.181,'serif',white,stretch=True)
-        elf(b,.85,.711,.191,.213,white)
+        elf(b,.838,.707,.205,.243,white)
         gy(b,.461,.383,.207,.061,navy)
         if later:
             ici(b,.795,.211,.157,.21)
@@ -1562,7 +1582,6 @@ def williams89(b,p,d,c):
         b.clear(white)
         b.rect(0,0,1,.324,yellow)
         b.rect(0,.324,1,.701,navy)
-        elf(b,.217,.491,.278,.219,white)
         b.word('Thierry Boutsen',.759,.203,.248,.057,'regular',navy)
         flag(b,.578,.202,.047,.061,[black,yellow,RED])
     elif p=='tub':
@@ -1625,7 +1644,7 @@ def zk891(b,p,d,c):
     elif p=='cover':
         b.clear(white)
         b.path([(0,.839),(.415,.887),(.912,.846),(1,.812),(1,1),(0,1)],red)
-        west(b,.737,.614,.322,.269)
+        west(b,.712,.614,.359,.269)
         pin(b,[(.598,.753),(.867,.518)],red,.009)
         yamaha(b,.369,.688,.203,.098,black)
         toshiba(b,.776,.306,.156,.061,black)
@@ -1645,16 +1664,16 @@ def zk891(b,p,d,c):
     elif p=='tub':
         b.clear(red)
         b.path([(0,.098),(.537,.242),(.298,.25),(0,.317)],white)
-        castrol(b,.104,.53,.161,.136)
-        box(b,'NGK',.053,.702,.059,.109,white,black,'bold')
-        fondmetal(b,.166,.703,.147,.108)
+        castrol(b,.079,.487,.141,.15)
+        box(b,'NGK',.034,.641,.056,.12,white,black,'bold')
+        fondmetal(b,.137,.642,.143,.119)
     elif p=='nose':
         b.clear(red)
         b.rect(.216,.081,.779,.137,'#F4BC35')
         b.word('TOSHIBA',.503,.111,.504,.024,'narrow',black)
         b.path([(0,.23),(.231,.231),(.5,.253),(.882,.222),(1,.187),
                 (1,.452),(.788,.504),(.499,.562),(.225,.494),(0,.447)],white)
-        west(b,.504,.382,.848,.136)
+        west(b,.504,.381,.779,.124)
         pin(b,[(.141,.459),(.879,.322)],red,.006)
         castrol(b,.496,.609,.758,.051)
         number(b,d.number,.499,.734,.763,.116,white,'black')

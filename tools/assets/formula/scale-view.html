@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OverCut · Medidas de los monoplazas</title>
+<style>
+:root{color-scheme:dark;--a:#ffcb05;--b:#66def0;--hair:#30363f;--muted:#a9b5c3;--paper:#f0f3f6}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0e12;color:var(--paper);font:15px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1552px,95vw);margin:0 auto 4rem}
+header,.switches,.identity,.mode,.bar,.stamp,.slot,.links{display:flex;align-items:center;gap:12px}
+header{height:64px;border-bottom:1px solid var(--hair);justify-content:space-between}
+.identity{font-weight:750;letter-spacing:1.6px;font-size:12px;text-transform:uppercase}
+.identity img{width:40px;height:40px;object-fit:contain}
+.identity span{border-left:1px solid #53606d;padding-left:17px}
+.links,.stamp{color:var(--muted);font-size:14px}
+a{color:var(--paper);text-decoration-color:#6e7885;text-underline-offset:4px}
+a:hover,a:focus{color:var(--a)}
+h1{font-size:clamp(25px,3.8vw,46px);letter-spacing:-.05em;line-height:1.05;margin:27px 0}
+h2{font-size:20px;letter-spacing:-.4px;margin:0 0 15px}
+.bar{justify-content:space-between;flex-wrap:wrap}
+.switches{gap:16px;flex-wrap:wrap}
+button,select{appearance:none;min-height:40px;border:1px solid var(--hair);border-radius:5px;font:inherit;color:inherit;background:#171d24;cursor:pointer;padding:7px 12px;min-width:0}
+select{appearance:auto;max-width:100%;text-overflow:ellipsis}
+button:hover,select:hover{border-color:var(--muted)}
+button[aria-pressed=true]{color:#111;background:var(--a);border-color:var(--a);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
+.slot{flex:1;min-width:min(370px,100%);gap:7px}
+.slot select+select{flex:1;font-weight:650}
+.mark{font:italic 800 17px/40px Arial,sans-serif;display:inline-block;width:36px;text-align:center;flex:none;color:#101419;background:var(--a);clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+.slot:last-child .mark{background:var(--b)}
+#swap{font-size:22px;height:40px;line-height:20px}
+.mode{flex-wrap:wrap;gap:5px;margin:20px 0 9px}
+.mode button{border:0;min-height:36px}
+.mode button:not([aria-pressed=true]){background:transparent}
+.mode button:hover{box-shadow:inset 0 -2px var(--a)}
+.mix{margin-left:auto;display:flex;align-items:center;gap:10px}
+input{accent-color:var(--a)}
+#overlay{width:16px;height:16px}
+#opacity{width:99px}
+.stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+figure{margin:0;min-width:0;position:relative;background:radial-gradient(ellipse at 50% 70%,#2c3540,#141920 80%);box-shadow:inset 0 0 0 1px var(--hair);overflow:hidden}
+figcaption{display:flex;align-items:baseline;gap:10px;padding:12px 17px;color:var(--a);font-size:16px;font-weight:680;flex-wrap:wrap}
+figcaption small{color:#d4dce4;font-size:13px;font-weight:500;letter-spacing:.1px}
+figure+figure figcaption{color:var(--b)}
+figure img{display:block;width:100%;object-fit:contain;background:none;max-height:58vh}
+figure svg{width:100%;display:block}
+#both{grid-column:1/-1}
+#both svg{margin:0 auto;max-height:57vh}
+.gridlines{stroke:#dbe4ed;stroke-opacity:.126;stroke-width:3}
+.guide{stroke:currentColor;stroke-width:6;stroke-dasharray:30 18}
+.gridtext{font:600 114px "Segoe UI",sans-serif;fill:currentColor}
+.blocks{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;margin:23px 0 13px}
+aside,p{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+td,th{padding:9px 5px;text-align:right;border-bottom:1px solid var(--hair)}
+th{font-weight:600}
+th:first-child{text-align:left;width:32%}
+th:last-child{width:14%;white-space:nowrap}
+td small{overflow-wrap:anywhere;line-height:1.35}
+thead th{color:#a7b3bd;font-size:13px}
+th:nth-child(2){color:var(--a)}
+th:nth-child(3){color:var(--b)}
+td small{display:block;font-size:12px;color:#b1bfcc}
+td small a{color:inherit}
+.delta{color:#b4bfcd}
+#curve{display:block;width:100%;background:#12171f;border:1px solid var(--hair)}
+#guide{margin:.75rem 0 0}
+.rule{border-left:3px solid var(--a);padding-left:12px}
+.rule+.rule{border-color:var(--b)}
+[hidden]{display:none!important}
+@media(max-width:930px){
+ .stage,.blocks{grid-template-columns:1fr}
+ .mix{margin-left:0}
+ .switches{display:grid;grid-template-columns:1fr 54px}
+ .slot{min-width:0}
+ .slot:last-child{grid-row:2}
+ #swap{grid-column:2;grid-row:1/3;height:100%}
+ .stamp{display:none}
+}
+@media(max-width:600px){
+ body{font-size:14px}header{height:54px}.identity span{display:none}
+ .identity img{width:36px}.mode{gap:0}.mode button{padding:5px 8px}
+ .mix{width:100%;margin-top:7px}
+ .switches{grid-template-columns:minmax(0,1fr) 40px;gap:8px}
+ .slot select{padding:6px 4px;max-width:100%}
+ .mark{width:27px}#swap{padding:4px}
+ figcaption{font-size:14px;padding:9px 10px 0;gap:6px}
+ td small{font-size:11px}td,th{font-size:12px;padding:7px 3px}
+}
+</style>
+</head>
+<body><main>
+<header>
+<div class="identity"><img src="../../overcut/frontend/public/LogoOverCut.png" alt="OverCut"><span>Manager &nbsp; / &nbsp; Modelos 3D</span></div>
+<nav class="links"><a href="index.html">Catálogo</a><a href="comparar.html" id="changes">Antes y después</a></nav>
+</header>
+<div class="bar"><h1>Monoplazas a escala</h1><span id="status" class="stamp"></span></div>
+<div class="switches">
+<div class="slot"><span class="mark">A</span><select id="yearA" aria-label="Temporada A"></select><select id="a" aria-label="Chasis A"></select></div>
+<button id="swap" aria-label="Intercambiar coches" title="Intercambiar coches">⇄</button>
+<div class="slot"><span class="mark">B</span><select id="yearB" aria-label="Temporada B"></select><select id="b" aria-label="Chasis B"></select></div>
+</div>
+<nav class="mode" id="tabs" aria-label="Vistas">
+<div class="mix"><label><input type="checkbox" id="overlay"> Superponer</label><input id="opacity" aria-label="Mezcla de los dos coches" type="range" min="0" max="100" value="50" disabled></div>
+</nav>
+<div class="stage">
+<figure><figcaption></figcaption><div></div></figure>
+<figure><figcaption></figcaption><div></div></figure>
+<figure id="both" hidden><figcaption></figcaption><div></div></figure>
+</div>
+<aside id="guide"></aside>
+<div class="blocks">
+<section><h2>Dimensiones de las mallas</h2>
+<table><thead><tr><th>Milímetros</th><th>A</th><th>B</th><th>B − A</th></tr></thead><tbody id="metrics"></tbody></table>
+<p>Las fichas publicadas y las estimaciones visuales con margen se distinguen bajo cada medida. «Nominal sin imponer» indica que la referencia usa otro plano de medición o discrepa de otras fuentes. Los enlaces llevan a las fuentes disponibles.</p></section>
+<section>
+<h2>Perfil de la tapa motor</h2>
+<svg id="curve" role="img" aria-label="Altura de la tapa motor en seis secciones a partir del eje trasero" viewBox="0 0 560 240"></svg>
+<p>Altura de la piel central desde el suelo en secciones separadas 250 mm. El eje trasero marca el cero. La aleta, el arco de seguridad y la cámara pueden elevar la silueta por encima de esta curva.</p>
+<table><thead><tr><th>Tapa en mm</th><th>A</th><th>B</th><th>B − A</th></tr></thead><tbody id="cowl"></tbody></table>
+<p>El ancho del hombro se toma al 65 % de la altura de cada sección. El extremo superior incluye la aleta y excluye la cámara. <span id="exposed"></span></p>
+<h2>Referencias de la temporada</h2>
+<p id="limitsA" class="rule"></p>
+<p id="limitsB" class="rule"></p>
+<p>El largo resulta de sumar la batalla y los dos voladizos. Las cotas orientan la reconstrucción visual. <a href="../../tools/assets/formula/research/aero/README.md">Criterios y reglamentos</a></p>
+</section>
+</div>
+</main>
+<script>
+const vehicles=/*VEHICLES*/[];
+const $=id=>document.getElementById(id);
+const loc='../../tools/assets/.cache/formula/build/';
+const byId=new Map(vehicles.map(o=>[o.id,o]));
+const [first,second,tab]=location.hash.slice(1).split(',');
+const views={side:'Perfil',top:'Planta',front:'Frente',engine:'Tapa motor',snout:'Morro',frontwing:'Ala delantera',rearwing:'Ala trasera',cockpit:'Habitáculo',hero:'Perspectiva'};
+let view=Object.hasOwn(views,tab)?tab:'side';
+const svg=(kind,obj={},t=null)=>{
+  const el=document.createElementNS('http://www.w3.org/2000/svg',kind);
+  for(const [k,v] of Object.entries(obj))el.setAttribute(k,v);
+  if(t!==null)el.textContent=t;
+  return el;
+};
+const caption=c=>c.year+' · '+c.team+' '+c.name;
+const mm=n=>Math.round(n).toLocaleString('es-ES');
+const tone=i=>i?'#66def0':'#ffcb05';
+const picked=()=>[$('a'),$('b')].map(s=>byId.get(s.value));
+function select(id,c){
+  const yr=$('year'+id.toUpperCase()),target=$(id);
+  yr.value=String(c.year);
+  target.replaceChildren(...vehicles.filter(t=>t.year===c.year).map(t=>
+    new Option(t.team+' '+t.name+(t.entry?'':' · Archivo'),t.id)));
+  target.value=c.id;
+}
+for(const id of ['a','b']){
+  const year=$('year'+id.toUpperCase());
+  for(const n of new Set(vehicles.map(c=>c.year)))year.add(new Option(n,n));
+  year.onchange=()=>{select(id,vehicles.find(c=>c.year===Number(year.value)));show()};
+  $(id).onchange=show;
+}
+select('a',byId.get(first)||byId.get('2005-ferrari-f2004m')||vehicles[0]);
+select('b',byId.get(second)||byId.get('2026-williams-fw48')||vehicles.at(-1));
+if($('a').value===$('b').value)select('b',vehicles.find(c=>c.id!==$('a').value));
+$('status').textContent=vehicles.length+' modelos disponibles';
+for(const [id,title] of Object.entries(views)){
+  const b=document.createElement('button');
+  b.textContent=title;
+  b.dataset.mode=id;
+  b.onclick=()=>{view=id;show()};
+  $('tabs').insertBefore(b,$('tabs').lastElementChild);
+}
+$('swap').onclick=()=>{const [a,b]=picked();select('a',b);select('b',a);show()};
+$('overlay').onchange=show;
+$('opacity').oninput=frames;
+function frames(){
+  const cars=picked(),merged=$('overlay').checked&&!$('overlay').disabled;
+  const figures=document.querySelectorAll('figure'),edge=view==='front',top=view==='top';
+  const w=edge?3200:6340,h=edge?1650:top?2530:1770;
+  const axis=1110;
+  const floor=h-243;
+  const point=key=>loc+key+'/'+view+'.png';
+  figures.forEach((f,i)=>{
+    const mix=i===2;
+    f.hidden=mix!==merged;
+    const label=f.querySelector('figcaption'),canvas=f.querySelector('div');
+    canvas.replaceChildren();
+    if(f.hidden)return;
+    const items=mix?cars:[cars[i]];
+    label.textContent=mix?'A + B':caption(items[0]);
+    const note=document.createElement('small');
+    if(mix)note.textContent=caption(cars[0])+'   /   '+caption(cars[1]);
+    else note.textContent=mm(items[0].mm.length)+' × '+mm(items[0].mm.width)+' mm';
+    label.append(note);
+    if($('overlay').disabled){
+      const large=document.createElement('a'),img=document.createElement('img');
+      large.href=img.src=point(items[0].id);
+      large.target='_blank';
+      img.alt=caption(items[0])+' · '+views[view];
+      large.append(img);
+      canvas.append(large);
+      return;
+    }
+    const plot=svg('svg',{viewBox:'0 0 '+w+' '+h,role:'img','aria-label':label.textContent+' · '+views[view]});
+    const origin=edge?w/2:axis;
+    for(let x=origin-500*Math.floor(origin/500);x<w;x+=500)
+      plot.append(svg('line',{x1:x,x2:x,y1:0,y2:h,class:'gridlines'}));
+    for(let y=top?h/2-1000:floor-1500;y<h;y+=500)
+      plot.append(svg('line',{x1:0,x2:w,y1:y,y2:y,class:'gridlines'}));
+    for(const [j,c] of items.entries()){
+      const idx=mix?j:i,m=c.mm;
+      const aspect=c.aspect[view];
+      const horizontal=edge?m.width:m.length;
+      const vertical=top?m.width:m.height;
+      const span=Math.max(horizontal,vertical/aspect)*1.087;
+      const cx=edge?w/2:axis-m.rear+m.length/2,cy=top?h/2:floor-m.height/2;
+      const opacity=mix?(idx?1-$('opacity').value/100:$('opacity').value/100):1;
+      plot.append(svg('image',{href:point(c.id),x:cx-span/2,y:cy-span*aspect/2,
+        width:span,height:span*aspect,preserveAspectRatio:'none',opacity}));
+    }
+    items.forEach((c,j)=>{
+      const idx=mix?j:i,m=c.mm;
+      const guides=svg('g',{color:tone(idx),opacity:mix?.76:.85});
+      const stations=edge?[origin-m.width/2,origin+m.width/2]:[origin,origin+m.wheelbase];
+      for(const x of stations)guides.append(svg('line',{x1:x,y1:103,x2:x,y2:h-123,class:'guide'}));
+      if(!mix){
+        const label=edge?mm(m.width)+' mm':mm(m.wheelbase)+' mm';
+        const [left,right]=stations,mid=(left+right)/2;
+        const lineEdge=edge?330:486;
+        for(const [x1,x2] of [[left,mid-lineEdge],[mid+lineEdge,right]])
+          guides.append(svg('line',{x1,x2,y1:h-120,y2:h-120,stroke:'currentColor','stroke-width':5}));
+        guides.append(svg('text',{x:mid,y:h-89,'text-anchor':'middle',class:'gridtext'},label));
+      }
+      plot.append(guides);
+    });
+    canvas.append(plot);
+  });
+}
+function values(id,rows){
+  const div=$(id),cars=picked();div.replaceChildren();
+  for(const [title,read,key] of rows){
+    const tr=document.createElement('tr'),th=document.createElement('th');
+    th.scope='row';th.textContent=title;tr.append(th);
+    const [a,b]=cars.map(c=>{
+      const n=read(c),td=document.createElement('td');
+      td.textContent=mm(n);
+      const ref=c.source[key];
+      if(ref){
+        const foot=document.createElement('small'),source=document.createElement(ref.source?'a':'span');
+        if(ref.source){source.href=ref.source;source.target='_blank';source.rel='noopener noreferrer'}
+        source.textContent=ref.name+(ref.margin?' ±'+ref.margin:(ref.name==='nominal sin imponer'?' · '+mm(ref.target):''));
+        if(ref.target!=null)source.title='Cota de referencia de '+mm(ref.target)+' mm';
+        foot.append(source);td.append(foot);
+        if(ref.alternate!=null){
+          const note=document.createElement('small'),link=document.createElement(ref.alternateUrl?'a':'span');
+          if(ref.alternateUrl){link.href=ref.alternateUrl;link.target='_blank';link.rel='noopener noreferrer'}
+          link.textContent='otra ficha · '+mm(ref.alternate);
+          note.append(link);td.append(note);
+        }
+      }
+      tr.append(td);return n;
+    });
+    const td=document.createElement('td'),delta=Math.round(b)-Math.round(a);
+    td.className='delta';
+    td.textContent=(delta>0?'+':'')+mm(delta);
+    tr.append(td);div.append(tr);
+  }
+}
+function graph(){
+  const chart=$('curve');
+  const x=y=>54+.373*y,z=h=>202-.155*h;
+  chart.replaceChildren();
+  for(const n of [0,250,500,750,1000]){
+    chart.append(svg('line',{x1:54,x2:521,y1:z(n),y2:z(n),stroke:'#353f4a'}));
+    chart.append(svg('text',{x:41,y:z(n)+4,'text-anchor':'end',fill:'#b1bdcd','font-size':12},n));
+  }
+  for(const n of [0,250,500,750,1000,1250])
+    chart.append(svg('text',{x:x(n),y:223,'text-anchor':'middle',fill:'#b1bdcd','font-size':12},n));
+  picked().forEach((c,i)=>{
+    const pts=c.cover.sections.filter(([y])=>y<=1250);
+    chart.append(svg('polyline',{points:pts.map(([y,h])=>x(y)+','+z(h)).join(' '),
+      fill:'none',stroke:tone(i),'stroke-width':2.75,'stroke-linejoin':'round'}));
+    for(const [y,h] of pts){
+      const dot=svg('circle',{cx:x(y),cy:z(h),r:4.7,fill:tone(i),stroke:'#12171f'});
+      dot.append(svg('title',{},caption(c)+' · '+mm(h)+' mm a '+y+' mm del eje trasero'));
+      chart.append(dot);
+    }
+    chart.append(svg('text',{x:55+244*i,y:19,fill:tone(i),'font-size':13},
+      (i?'B':'A')+'  '+c.year+'  '+c.name));
+  });
+}
+function show(){
+  const ortho=['top','front','side'].includes(view);
+  $('overlay').disabled=!ortho;
+  $('opacity').disabled=!ortho||!$('overlay').checked;
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===view)));
+  const [a,b]=picked();
+  $('changes').href='comparar.html#'+a.id;
+  $('guide').textContent=ortho?
+    (view==='front'?'Misma escala y línea de suelo. Las guías indican el ancho con ruedas.':
+    'Misma escala y eje trasero común. Las guías indican los centros de los ejes.')+' Cada división equivale a 500 mm.':
+    'Vista de detalle con encuadre individual. Pulsa una imagen para verla a tamaño completo.';
+  frames();graph();
+  values('metrics',[
+    ['Largo total',c=>c.mm.length,'length'],['Ancho con ruedas',c=>c.mm.width,'width'],
+    ['Altura total',c=>c.mm.height],['Batalla',c=>c.mm.wheelbase,'wheelbase'],
+    ['Vía delantera',c=>c.mm.trackFront,'trackFront'],['Vía trasera',c=>c.mm.trackRear,'trackRear'],
+    ['Voladizo delantero',c=>c.mm.front,'front'],['Voladizo trasero',c=>c.mm.rear,'rear'],
+    ['Ala delantera',c=>c.mm.wingF,'wingF'],['Ala trasera',c=>c.mm.wingR,'wingR'],
+    ['Neumático delantero · ancho',c=>c.mm.tyreF,'tyreF'],['Neumático trasero · ancho',c=>c.mm.tyreR,'tyreR'],
+    ['Diámetro delantero',c=>c.mm.diamF,'diamF'],['Diámetro trasero',c=>c.mm.diamR,'diamR']
+  ]);
+  values('cowl',[
+    ['Largo de la cubierta',c=>c.cover.length],['Ancho máximo',c=>c.cover.maxWidth],
+    ['Extremo superior',c=>c.cover.peak],...[250,750,1250].map(y=>
+      ['Hombro a '+mm(y),c=>c.cover.sections.find(p=>p[0]===y)[2]])
+  ]);
+  for(const [letter,car] of [['A',a],['B',b]]){
+    const ref=car.year<2011?'con ruedas completas':car.year<2022?'sin neumáticos, con llantas':'sin neumáticos ni llantas';
+    $('limits'+letter).textContent=letter+' · '+car.year+' · Ancho máximo de '+mm(car.widthLimit)+' mm '+ref+'.'+
+      (car.wbLimit?' Batalla máxima de '+mm(car.wbLimit)+' mm.':'');
+  }
+  $('exposed').textContent=a.exposed||b.exposed?'En los motores descubiertos se mide la espina central bajo las admisiones.':'';
+  history.replaceState(null,'','#'+[a.id,b.id,view].join(','));
+}
+show();
+</script>
+</body></html>

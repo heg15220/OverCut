@@ -11,16 +11,20 @@
       "nose": "second",
       "top": "base",
       "tub": "base",
-      "pod": "accent",
+      "pod": "base",
       "cover": "base",
-      "fin": "second",
-      "frontWing": "accent",
+      "fin": "base",
+      "frontWing": "dark",
       "rearWing": "accent",
       "frontEnd": "dark",
       "rearEnd": "dark",
       "mirror": "base",
       "halo": "dark",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true,
+      "frontFlap": "accent",
+      "flapRear": "dark",
+      "deck": "base"
     },
     "labels": {
       "side": "BWT",
@@ -114,7 +118,20 @@
         "views": [],
         "note": "Cambio de volumen bajo los pontones y geometría de suspensión posterior."
       }
-    ]
+    ],
+    "profileGuide": {
+      "width": 800,
+      "sha256Prefix": "3d438b8ac33e2060",
+      "front": [
+        210,
+        236
+      ],
+      "rear": [
+        658,
+        236
+      ],
+      "tyreRadiusPx": 45
+    }
   },
   "2024-aston-martin-amr24": {
     "colors": [
@@ -137,7 +154,10 @@
       "rearEnd": "dark",
       "mirror": "dark",
       "halo": "dark",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true,
+      "frontFlap": "dark",
+      "flapRear": "dark"
     },
     "labels": {
       "side": "aramco",
@@ -241,8 +261,25 @@
         "url": "https://www.formula1.com/en/latest/article/tech-analysis-the-three-key-stand-out-visible-changes-on-aston-martins-amr24.3k5vuToVYlpM6UsmnTda3Z",
         "views": [],
         "note": "Unión del morro al ala, bandeja de entrada lateral y empujadores en ambos ejes."
+      },
+      {
+        "url": "https://www.astonmartinf1.com/en-GB/AMR24",
+        "views": []
       }
-    ]
+    ],
+    "profileGuide": {
+      "width": 800,
+      "sha256Prefix": "1f640c327daa8267",
+      "front": [
+        177,
+        267
+      ],
+      "rear": [
+        666,
+        267
+      ],
+      "tyreRadiusPx": 50
+    }
   },
   "2024-ferrari-sf-24": {
     "colors": [
@@ -259,13 +296,16 @@
       "pod": "base",
       "cover": "base",
       "fin": "base",
-      "frontWing": "base",
+      "frontWing": "dark",
       "rearWing": "dark",
       "frontEnd": "dark",
       "rearEnd": "dark",
       "mirror": "base",
       "halo": "base",
-      "rim": "base"
+      "rim": "base",
+      "spanFlaps": true,
+      "frontFlap": "base",
+      "flapRear": "dark"
     },
     "labels": {
       "side": "Shell",
@@ -354,7 +394,20 @@
         "views": [],
         "note": "Forma del morro, labio inferior, rampas de pontón y esquema de suspensión."
       }
-    ]
+    ],
+    "profileGuide": {
+      "width": 800,
+      "sha256Prefix": "119fe721b63e1f6d",
+      "front": [
+        619,
+        319
+      ],
+      "rear": [
+        128,
+        321
+      ],
+      "tyreRadiusPx": 49
+    }
   },
   "2024-haas-vf-24": {
     "colors": [
@@ -371,13 +424,16 @@
       "pod": "base",
       "cover": "base",
       "fin": "base",
-      "frontWing": "accent",
+      "frontWing": "dark",
       "rearWing": "accent",
       "frontEnd": "second",
-      "rearEnd": "second",
+      "rearEnd": "base",
       "mirror": "dark",
       "halo": "second",
-      "rim": "dark"
+      "rim": "dark",
+      "frontFlap": "accent",
+      "spanFlaps": true,
+      "flapRear": "base"
     },
     "labels": {
       "side": "HAAS",
@@ -400,8 +456,8 @@
       "pullrod-rear",
       "cooling-louvres"
     ],
-    "notes": "VF-24 de pruebas. El pontón es negro y el gran HAAS blanco queda bajo una fina línea angular. El borde del morro rodea en blanco el panel oscuro con dorsal 27. Cerca del halo blanco, una segunda línea roja cierra la placa del chasis. Las entradas, altas y rectangulares, se suavizan hacia los extremos y dejan mucho espacio libre al inicio del suelo. Aletas de refrigeración inclinadas tras el emblema redondo de MoneyGram. Ala delantera roja sobre base de carbono, placas blancas con ribete rojo. El anverso del ala trasera es rojo y el reverso negro.",
-    "number": "27",
+    "notes": "VF-24 de pruebas. El pontón es negro y el gran HAAS blanco queda bajo una fina línea angular. El borde del morro rodea en blanco el panel oscuro con dorsal 20 de Magnussen. Cerca del halo blanco, una segunda línea roja cierra la placa del chasis. Las entradas, altas y rectangulares, se suavizan hacia los extremos y dejan mucho espacio libre al inicio del suelo. Aletas de refrigeración inclinadas tras el emblema redondo de MoneyGram. Ala delantera roja sobre base de carbono, placas blancas con ribete rojo. El anverso del ala trasera es rojo y el reverso negro.",
+    "number": "20",
     "sources": [
       {
         "url": "https://www.raceteq.com/en/articles/2024/03/the-major-formula-1-technical-changes-for-2024",
@@ -473,7 +529,20 @@
         "views": [],
         "note": "Reubicación de radiadores, vaciado de la parte anterior del pontón y suspensiones Ferrari."
       }
-    ]
+    ],
+    "profileGuide": {
+      "width": 800,
+      "sha256Prefix": "4e1f506d869ecb37",
+      "front": [
+        229,
+        406
+      ],
+      "rear": [
+        696,
+        400
+      ],
+      "tyreRadiusPx": 53
+    }
   },
   "2024-kick-sauber-c44": {
     "colors": [
@@ -491,12 +560,15 @@
       "cover": "second",
       "fin": "base",
       "frontWing": "second",
-      "rearWing": "second",
+      "rearWing": "base",
       "frontEnd": "base",
       "rearEnd": "second",
       "mirror": "base",
       "halo": "dark",
-      "rim": "second"
+      "rim": "second",
+      "spanFlaps": true,
+      "frontFlap": "second",
+      "flapRear": "second"
     },
     "labels": {
       "side": "Stake",
@@ -594,7 +666,20 @@
         "views": [],
         "note": "Suspensión de tirante con brazo superior elevado y nueva rampa de pontón."
       }
-    ]
+    ],
+    "profileGuide": {
+      "width": 800,
+      "sha256Prefix": "d99dbe6d6242508e",
+      "front": [
+        201,
+        451
+      ],
+      "rear": [
+        619,
+        448
+      ],
+      "tyreRadiusPx": 42
+    }
   },
   "2024-mclaren-mcl38": {
     "colors": [
@@ -610,14 +695,17 @@
       "tub": "second",
       "pod": "second",
       "cover": "second",
-      "fin": "base",
-      "frontWing": "base",
+      "fin": "second",
+      "frontWing": "second",
       "rearWing": "base",
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "dark",
-      "halo": "dark",
-      "rim": "dark"
+      "halo": "base",
+      "rim": "dark",
+      "spanFlaps": true,
+      "frontFlap": "base",
+      "flapRear": "second"
     },
     "labels": {
       "side": "OKX",
@@ -714,8 +802,30 @@
         "url": "https://www.formula1.com/en/latest/article/tech-analysis-how-mclaren-have-taken-their-impressive-2023-updates-to.59n4myEjqhTai8yadbAMBs",
         "views": [],
         "note": "Estructura lateral expuesta sobre las entradas y cambio de geometría en los brazos superiores."
+      },
+      {
+        "url": "https://www.mclaren.com/racing/formula-1/2024/mclaren-mcl38-technical-specification/",
+        "views": []
+      },
+      {
+        "url": "https://www.planetf1.com/news/gallery-mclaren-mcl38-f1-2024-launch",
+        "views": [],
+        "note": "Paños y tomas en los perfiles de presentación."
       }
-    ]
+    ],
+    "profileGuide": {
+      "width": 800,
+      "sha256Prefix": "f5eeced20776b111",
+      "front": [
+        627,
+        265
+      ],
+      "rear": [
+        131,
+        266
+      ],
+      "tyreRadiusPx": 50
+    }
   },
   "2024-mercedes-f1-w15": {
     "colors": [
@@ -736,9 +846,12 @@
       "rearWing": "dark",
       "frontEnd": "dark",
       "rearEnd": "dark",
-      "mirror": "accent",
+      "mirror": "dark",
       "halo": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true,
+      "frontFlap": "dark",
+      "flapRear": "#761528"
     },
     "labels": {
       "side": "PETRONAS",
@@ -831,8 +944,25 @@
         "url": "https://www.formula1.com/en/latest/article/tech-analysis-how-mercedes-have-targeted-their-key-weaknesses-through-the.01qX10KtcigWQeyCCLAYvm",
         "views": [],
         "note": "Comparación del anclaje del ala de 2024 con su sucesor."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-weekly-the-novel-built-in-adjustment-on-mercedes-w15-that-they-can-tune.3wqHGqdMkCYjh3tqYS0vV5",
+        "views": []
       }
-    ]
+    ],
+    "profileGuide": {
+      "width": 800,
+      "sha256Prefix": "3d68d6c550a257db",
+      "front": [
+        214,
+        261
+      ],
+      "rear": [
+        663,
+        261
+      ],
+      "tyreRadiusPx": 45
+    }
   },
   "2024-williams-fw46": {
     "colors": [
@@ -846,7 +976,7 @@
       "nose": "second",
       "top": "second",
       "tub": "base",
-      "pod": "second",
+      "pod": "base",
       "cover": "base",
       "fin": "base",
       "frontWing": "dark",
@@ -855,7 +985,10 @@
       "rearEnd": "second",
       "mirror": "dark",
       "halo": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true,
+      "frontFlap": "dark",
+      "flapRear": "#36246C"
     },
     "labels": {
       "side": "KOMATSU",
@@ -947,7 +1080,24 @@
         "url": "https://www.motorsport.com/f1/news/williams-f1-maiden-test-car-details/10577918/",
         "views": [],
         "note": "Comparativa entre coche de presentación y primera salida de ensayo."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-weekly-inside-williams-significant-aerodynamic-upgrade-with-a-second.2SL2uVKwD08epFNGYWzhHZ",
+        "views": []
       }
-    ]
+    ],
+    "profileGuide": {
+      "width": 800,
+      "sha256Prefix": "2331ea26014ad11c",
+      "front": [
+        187,
+        301
+      ],
+      "rear": [
+        657,
+        301
+      ],
+      "tyreRadiusPx": 48
+    }
   }
 }

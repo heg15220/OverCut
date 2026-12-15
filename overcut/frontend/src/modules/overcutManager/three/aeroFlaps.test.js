@@ -12,7 +12,7 @@ import cameraData from "../data/balance/cameras.json";
 import cameraSchema from "../engine/packs/schema/cameras.schema.json";
 import { AERO_FLAPS, aeroFlapsFor, flapEase, flapStep, frontFlapAngle, rearFlapAngle, targetOf } from "./aeroFlaps";
 import { bodyGeometry, carSpec } from "./carBody";
-import { flapNodesOf } from "./assets/assetCar";
+import { flapNodesOf, poseFlap } from "./assets/assetCar";
 import { wingsAt } from "../components/raceClock";
 
 jest.mock("./assets/loader", () => ({ loadGltf: jest.fn(() => new Promise(() => {})) }));
@@ -35,6 +35,9 @@ describe("aeroFlaps data (RNF-07, SRS §6.2)", () => {
     expect(row.kind).toBe("activeAero");
     expect(frontFlapAngle(row)).toBeGreaterThan(0);
     expect(aeroFlapsFor(2012).rear.gapMm).toBe(50);
+    expect(aeroFlapsFor(2013).rear.gapMm).toBe(50);
+    expect(aeroFlapsFor(2014).rear.gapMm).toBe(65);
+    expect(aeroFlapsFor(2018).rear.gapMm).toBe(65);
     expect(aeroFlapsFor(2019).rear.gapMm).toBe(85);
   });
 });
@@ -171,6 +174,44 @@ describe("HUD-PIT HP-3 §4.6 test 1 and 3: car-flaps.json into levelFrom, setAer
   };
   const nodesOf = (holder) => holder.userData.flapNodes.map((flap) => [flap.part, flap.node.name]);
 
+  test("a measured front hinge keeps both bearings fixed through repeated direction changes", () => {
+    const { scene } = gltfWith("left", "right", "aft");
+    const rest = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), 0.18);
+    scene.getObjectByName("left").quaternion.copy(rest);
+    const pair = ["left", "right"].map((node, i) => ({
+      node, angleRad: 0.127, hinge: [1, i ? 0.085 : -0.085, i ? 0.127 : -0.127],
+    }));
+    const [rear, left, right] = flapNodesOf(scene, {
+      season: 2026, formulaId: "test", flapNodes: { front: pair, rear: { node: "aft", angleRad: 0.228 } },
+    });
+    expect(rear.maxAngle).toBeCloseTo(0.228, 6);
+    for (const flap of [left, right]) {
+      const initial = flap.node.quaternion.clone();
+      const point = flap.direction.clone().multiplyScalar(0.217);
+      const centre = point.clone().applyQuaternion(initial);
+      for (let i = 0; i < 10; i += 1) {
+        poseFlap(flap, 1);
+        expect(flap.node.quaternion.angleTo(initial)).toBeCloseTo(0.127, 6);
+        expect(point.clone().applyQuaternion(flap.node.quaternion).distanceTo(centre)).toBeLessThan(1e-10);
+        poseFlap(flap, 0);
+        expect(flap.node.quaternion.equals(initial)).toBe(true);
+      }
+    }
+  });
+
+  test("invalid or uncalibrated hinges fall back to the season without NaNs", () => {
+    const { scene } = gltfWith("left", "aft");
+    const [rear, front] = flapNodesOf(scene, {
+      season: 2026, formulaId: "test", flapNodes: {
+        front: [{ node: "left", angleRad: NaN, hinge: [0, 0, 0] }], rear: { node: "aft", angleRad: 2 },
+      },
+    });
+    expect(rear.maxAngle).toBe(AERO_FLAPS.maxRearAngleRad);
+    expect(front.direction).toBeUndefined();
+    poseFlap(front, 1);
+    expect(front.node.rotation.x).toBeCloseTo(frontFlapAngle(aeroFlapsFor(2026)), 8);
+  });
+
   test("a split row fills flapNodes in levelFrom (rear with the measured chord); fallback or no row, none", () => {
     // eslint-disable-next-line global-require
     const { levelFrom } = require("./assets/assetCar");
@@ -211,8 +252,16 @@ describe("HUD-PIT HP-3 §4.6 test 1 and 3: car-flaps.json into levelFrom, setAer
     const source = fs.readFileSync(path.join(__dirname, "assets", "assetCar.js"), "utf8");
     const whole = source.slice(source.indexOf("car.userData.setAero ="), source.indexOf("const swapIn"));
     const body = whole.slice(whole.indexOf("{") + 1);
-    expect(body).toMatch(/flap\.node\.rotation\[flap\.axis\] = flap\.rest \+ flap\.sign \* flap\.maxAngle \* flapEase/);
-    expect(body).not.toMatch(/new THREE|\[\.\.\.|\.map\(|\.filter\(|=> \{/);
+    expect(body).toContain('poseFlap(flap, flap.part === "rear" ? rear : front)');
+    const pose = source.slice(source.indexOf("export const poseFlap =")).split("\n};")[0].split("=> {")[1];
+    expect(pose).toMatch(/flap\.sign \* flap\.maxAngle \* flapEase/);
+    expect(pose).toMatch(/flap\.node\.rotation\[flap\.axis\] = flap\.rest \+ radians/);
+    expect(body + pose).not.toMatch(/new THREE|\[\.\.\.|\.map\(|\.filter\(|=> \{|\.clone\(/);
+    const flap = { node: new THREE.Object3D(), axis: "x", rest: 0.21, sign: -1, maxAngle: 0.32 };
+    for (const fraction of [0, 0.33, 1, 0.75, 0]) {
+      poseFlap(flap, fraction);
+      expect(flap.node.rotation.x).toBeCloseTo(0.21 - 0.32 * flapEase(fraction), 10);
+    }
     expect(typeof createAssetCar).toBe("function");
   });
 });

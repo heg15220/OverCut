@@ -20,7 +20,10 @@
       "rearEnd": "second",
       "mirror": "dark",
       "halo": "second",
-      "rim": "dark"
+      "rim": "matte",
+      "uvCowlSill": 0.267,
+      "spanFlaps": true,
+      "sill": "base"
     },
     "labels": {
       "side": "ORLEN",
@@ -176,7 +179,10 @@
       "rearEnd": "second",
       "mirror": "base",
       "halo": "second",
-      "rim": "silver"
+      "rim": "graphite",
+      "spanFlaps": true,
+      "uvCowlSill": 0.241,
+      "sill": "dark"
     },
     "labels": {
       "side": "HONDA HYBRID",
@@ -318,7 +324,11 @@
       "rearEnd": "base",
       "mirror": "base",
       "halo": "carbon",
-      "rim": "silver"
+      "rim": "steel",
+      "spanFlaps": true,
+      "uvCowlSill": 0.257,
+      "flapRear": "dark",
+      "sill": "dark"
     },
     "labels": {
       "side": "Shell",
@@ -446,6 +456,15 @@
         ]
       },
       {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_05&page=1#2020_05_007",
+        "image": "https://www.cr-images.de/images/2020/2020_05/2020_05_007_2020-02-21_w0900.webp",
+        "sha256": "7572a084c7fb55fbf3e3e80acf307c227fe8bce14caee7012bea0e05864d1ef8",
+        "views": [
+          "rear",
+          "rear3q"
+        ]
+      },
+      {
         "url": "https://sport.sky.it/formula-1/2020/02/11/ferrari-2020-f1-analisi-tecnica",
         "views": [],
         "note": "Dos apéndices laterales de la toma, conducto en S y perfiles de unión del morro."
@@ -459,6 +478,11 @@
         "url": "https://www.f1technical.net/f1db/cars/1074/ferrari-sf1000",
         "views": [],
         "note": "Configuración de la suspensión."
+      },
+      {
+        "url": "https://www.formulapassion.it/motorsport/formula-1/f1-team/ferrari-sf1000-senza-lo-sponsor-cinese-weichai-arriva-radiobook-mission-winnow",
+        "views": [],
+        "note": "Austrian GP change of the radiator vane from Weichai to Radiobook. Compare the cockpit photograph."
       }
     ],
     "wheelbaseEstimateM": 3.65
@@ -484,7 +508,10 @@
       "rearEnd": "dark",
       "mirror": "accent",
       "halo": "carbon",
-      "rim": "silver"
+      "rim": "steel",
+      "uvCowlSill": 0.267,
+      "spanFlaps": true,
+      "sill": "base"
     },
     "labels": {
       "side": "HAAS",
@@ -632,7 +659,7 @@
       "rearEnd": "dark",
       "mirror": "dark",
       "halo": "base",
-      "rim": "dark",
+      "rim": "matte",
       "sill": "dark",
       "spanFlaps": true,
       "uvCowlSill": 0.282
@@ -790,7 +817,7 @@
       "rearEnd": "silver",
       "mirror": "black",
       "halo": "white",
-      "rim": "dark",
+      "rim": "black",
       "sill": "dark",
       "spanFlaps": true
     },
@@ -947,7 +974,7 @@
       "rearEnd": "second",
       "mirror": "dark",
       "halo": "base",
-      "rim": "silver",
+      "rim": "graphite",
       "sill": "dark",
       "spanFlaps": true,
       "uvCowlSill": 0.282
@@ -1061,6 +1088,38 @@
         ]
       },
       {
+        "url": "https://www.motorsport.com/f1/news/red-bull-high-rake-concept-marko/4862450/",
+        "image": "https://cdn-7.motorsport.com/images/amp/0ZRBxvR0/s6/formula-1-70th-anniversary-gp--2.jpg",
+        "sha256": "29a7a1e2703b91b218f4a6ac850c86b1c176fa3c8089527bdbe563d6648ce304",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_129",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_129_2020-02-26_w0900.webp",
+        "sha256": "9ae5b48971d348a071da0efcf0a859a5215a2c91866579ab87adc51e1104447e",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=3#2020_13_130",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_130_2020-02-27_w0900.webp",
+        "sha256": "bc64c97853d758427dd8f49887f34495febd6e020628a19bf7f36a0d9377fc3f",
+        "views": [
+          "side"
+        ]
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2020_13&page=7#2020_13_306",
+        "image": "https://www.cr-images.de/images/2020/2020_13/2020_13_306_2020-02-26_w0900.webp",
+        "sha256": "32b8c40de2da26190356ee791a76ea863eaab6c7ab556a8a006e57c45fe0df59",
+        "views": [
+          "side"
+        ]
+      },
+      {
         "url": "https://www.formula1.com/en/latest/article/rapid-reaction-our-first-take-on-red-bulls-rb16.4Z50n2DYFGTUgZDU3RwkUz",
         "views": [],
         "note": "Geometría del extremo del ala delantera y entrada del morro."
@@ -1099,7 +1158,7 @@
       "rearEnd": "dark",
       "mirror": "dark",
       "halo": "dark",
-      "rim": "dark",
+      "rim": "black",
       "sill": "dark"
     },
     "labels": {
@@ -1265,7 +1324,10 @@
       "rearEnd": "base",
       "mirror": "base",
       "halo": "base",
-      "rim": "dark"
+      "rim": "black",
+      "spanFlaps": true,
+      "frontFlap": "dark",
+      "flapRear": "dark"
     },
     "labels": {
       "side": "SOFINA",
@@ -1399,6 +1461,11 @@
         "url": "https://www.ultimatecarpage.com/spec/7846/Williams-FW43-Mercedes.html",
         "views": [],
         "note": "Suspensión por empujador delantero y tirante trasero."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/first-look-williams-reveal-striking-new-livery-ahead-of-2020-season-opener.4EiLjnHqlMgA4VCbteqVDx",
+        "views": [],
+        "note": "Decoración blanca y azul actualizada antes de Austria."
       }
     ],
     "wheelbaseEstimateM": 3.65

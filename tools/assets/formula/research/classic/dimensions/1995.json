@@ -1,0 +1,227 @@
+{
+  "1995-benetton-b195": {
+    "sources": ["https://fr.wikipedia.org/wiki/Benetton_B195",
+                "https://www.flyinglap.com.br/benetton-b195/",
+                "https://www.cr-images.de/events_gallery.php?event=1995_06&page=1",
+                "https://www.photo-finish.co.uk/product-page/argentine-grand-prix-buenos-aires-argentina-1995-johnny-benetton",
+                "https://auta5p.eu/muzea/atm_sinsheim_2016/sinsheim_080.php",
+                "https://ja.wikipedia.org/wiki/ベネトン・B195"],
+    "spec": {"wheelbase":[2880,0],"trackFront":[1690,0],"trackRear":[1618,0],"rimF":[292.1,1],"rimR":[347.98,1],"length":[4500,5]},
+    "photo": {"front":[1110,80,2],"rear":[460,80,2],"topR":[820,70,2],"roof":[1010,80,2],"wingF":[1425,60,3],"wingR":[1040,65,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1995/1995_06/1995_06_004_1995-08-27_w0900.webp","frame":[900,600],"grid":[800,154],"sample":"1995_06_004","hubs":[559,180,119,144],"nearMinusFar":[-43,25],"frontPlate":[705,622,192],"rearPlate":[112,60,56],"tip":[752,165],"rollY":44,"tracks":[1690,1618],"spans":[1400,1000],"sections":[308,375],"diameters":[645,655],"retain":{"front":80,"rear":80,"topR":70,"roof":80},"roll":[365,44]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_b4b3bbbd67c34fa6a857662b43e318d6~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,67],"hubs":[98,435,101,400],"frontPlate":[125,416],"rearPlate":[160,350],"tracks":[1690,1618],"scaleBase":2880,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación. El ejemplar de Sinsheim confirma batalla y vías. La longitud procede de la ficha japonesa."
+  },
+  "1995-ferrari-412t2": {
+    "sources": ["https://www.f1technical.net/f1db/cars/766/ferrari-412t2",
+                "https://www.flyinglap.com.br/ferrari-412t2/",
+                "https://espirituracer.com/noticias/motor-v12-ferrari-formula-1-en-venta/",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1995-jean-alesi-ferra-ferrari-03",
+                "https://mitorosso.com/412-t2/",
+                "https://www.ultimatecarpage.com/spec/187/Ferrari-412-T2.html",
+                "https://historicdb.fia.com/sites/default/files/regulations/1728484024/formula_one_techical_regulations_1995.pdf#page=6"],
+    "spec": {"wheelbase":[2915,0],"trackFront":[1690,0],"trackRear":[1605,0],"length":[4380,0],"width":[1995,0],"height":[980,0],"rimR":[347.98,1]},
+    "nominal": {"rimF":[304.8,1]},
+    "photo": {"front":[885,85,2],"rear":[480,60,2],"topR":[840,55,2],"roof":[1005,60,2],"wingF":[1390,65,3],"wingR":[1040,65,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://espirituracer.com/archivos/2019/08/ferrari-412-t2-jean-alesi.jpg","frame":[1920,1260],"grid":[800,228],"hubs":[620,174,94,160],"nearMinusFar":[-10,3],"frontPlate":[781,683,181],"rearPlate":[76,10,63],"tip":[782,202],"rollY":42,"tracks":[1690,1605],"spans":[1400,1000],"sections":[299,375],"diameters":[645,655],"retain":{"front":85,"rear":60,"topR":55,"roof":60},"roll":[366,42]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_86d98150d1fb48469bfbe40181522afd~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,329],"grid":[500,38],"hubs":[57,397,94,384],"frontPlate":[76,365],"rearPlate":[149,334],"tracks":[1690,1605],"scaleBase":2915,"retain":{"wingF":65,"wingR":65}}
+    },
+    "note": "Los 4380 mm de longitud de F1technical y Mitorosso prevalecen frente al perfil de Alesi. La suma de los dos voladizos de esa toma queda unos 100 mm por debajo de lo que implican la batalla y la longitud, por lo que se ponderan ambos salientes con sus márgenes y se conserva la longitud publicada. FlyingLap propone una batalla de 2930 mm. Se conserva la de 2915 mm de la fuente de chasis elegida. La anchura delantera de 12 pulgadas nombrada como llanta no deja margen para las pestañas y flancos de la rueda completa. Conservarla solo en nominal evita exceder la anchura disponible. La altura publicada de 980 mm aparece también en Mitorosso y Ultimatecarpage sin indicar plano, carga ni reglaje. Con un despeje estático estimado de 30 mm al plano de referencia, el cuerpo de 950 mm alcanza la cota publicada y queda dentro del margen de la foto de Alesi. Se comprueba la diagonal de 940 mm del art. 3.15.1 y el límite de altura de carrocería del art. 3.6."
+  },
+  "1995-footwork-fa16": {
+    "sources": ["https://fr.wikipedia.org/wiki/Footwork_FA16",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/footwork/1143",
+                "https://www.formule1.nl/nieuws/startnummer-10-inoue-japanse-cultheld/"],
+    "spec": {"wheelbase":[2920,0],"trackFront":[1670,0],"trackRear":[1600,0]},
+    "photo": {"front":[1095,70,1],"rear":[460,70,1],"topR":[845,65,1],"roof":[995,70,1],"wingF":[1435,60,2],"wingR":[975,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://cdn-00.schlegelmilch.ch/full/0/f/8/c/0f8c763d523948ad0fbdf12f49e13a88.jpg","frame":[908,604],"grid":[800,164],"sample":"95ES-B012","hubs":[247,222,665,200],"nearMinusFar":[11,19],"frontPlate":[117,195,223],"rearPlate":[677,728,117],"tip":[84,230],"rollY":103,"tracks":[1670,1600],"spans":[1400,1000],"sections":[299,375],"diameters":[645,655],"retain":{"front":70,"rear":70,"topR":65,"roof":70},"roll":[468,103]},
+      "front": {"source":2,"src":"https://www.formule1.nl/app/uploads/2025/01/1017677282-COL-19951022-FOOTWORK_95_024-845x450.jpg","frame":[845,450],"grid":[500,2],"hubs":[91,377,159,421],"frontPlate":[100,349],"rearPlate":[212,371],"tracks":[1670,1600],"scaleBase":2920,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1995-forti-fg01": {
+    "sources": ["https://en.wikipedia.org/wiki/Forti_FG01",
+                "https://www.photo-finish.co.uk/product-page/pacific-grand-prix-ti-circuit-aida-japan-1995-pedro-diniz-f-forti-02",
+                "https://www.photo-finish.co.uk/product-page/japanese-grand-prix-suzuka-circuit-japan-1995-pedro-diniz-forti-01"],
+    "spec": {"wheelbase":[2950,0],"trackFront":[1700,0],"trackRear":[1600,0]},
+    "photo": {"front":[1025,100,1],"rear":[360,100,1],"topR":[850,90,1],"roof":[980,100,1],"wingR":[995,60,2],"wingF":[1365,95,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_fadc4ccaa326400e845f0b25d1b94a1b~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,149],"hubs":[561,173,109,180],"nearMinusFar":[-30,47],"frontPlate":[719,625,175],"rearPlate":[111,62,88],"tip":[734,151],"rollY":50,"tracks":[1700,1600],"spans":[1400,1000],"sections":[299,375],"diameters":[645,655],"retain":{"front":100,"rear":100,"topR":90,"roof":100},"roll":[358,50]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_8bb94b17e517410c95a314e17b11cb6b~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,38],"hubs":[111,443,66,367],"frontPlate":[146,436],"rearPlate":[113,299],"tracks":[1700,1600],"scaleBase":2950,"retain":{"wingR":60}},
+      "frontSpan": {"source":2,"src":"https://static.wixstatic.com/media/ded830_8bb94b17e517410c95a314e17b11cb6b~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,110],"tracks":[1700,1600],"hubs":[178,713,106,587],"frontPlate":[264,700],"rearPlate":[0,0],"scaleBase":2950,"retain":{"wingF":95}}
+    },
+    "note": "La tabla inglesa y la francesa discrepan en la batalla y la vía anterior."
+  },
+  "1995-jordan-195": {
+    "sources": ["https://www.flyinglap.com.br/jordan-195/",
+                "https://www.cr-images.de/events_gallery.php?event=1995_06&page=1",
+                "https://motorsport.uol.com.br/f1/news/de-senna-piquet-e-emerson-na-era-de-ouro-a-crise-de-pilotos-relembre-a-historia-do-brasil-nos-mil-g/4367271/"],
+    "spec": {"wheelbase":[2950,0],"trackFront":[1700,0],"trackRear":[1618,0],"rimF":[292.1,0],"rimR":[347.98,0]},
+    "photo": {"front":[1055,70,1],"rear":[425,70,1],"topR":[825,65,1],"roof":[1090,70,1],"wingF":[1425,65,2],"wingR":[1025,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1995/1995_06/1995_06_017_1995-08-27_w0900.webp","frame":[900,600],"grid":[800,138],"sample":"1995_06_017","hubs":[536,164,82,151],"nearMinusFar":[-24,13],"frontPlate":[677,590,174],"rearPlate":[75,23,68],"tip":[711,192],"rollY":51,"tracks":[1700,1618],"spans":[1400,1000],"sections":[299,375],"diameters":[645,655],"retain":{"front":70,"rear":70,"topR":65,"roof":70},"roll":[307,51],"camera":[324,32]},
+      "front": {"source":2,"src":"https://cdn-1.motorsport.com/images/mgl/Y9ojR9L0/s8/f1-german-gp-1995-rubens-barrichello-jordan-195-peugeot.jpg","frame":[800,533],"grid":[500,80],"hubs":[65,360,149,410],"frontPlate":[65,318],"rearPlate":[201,365],"tracks":[1700,1618],"scaleBase":2950,"retain":{"wingF":65,"wingR":65}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1995-larrousse-lh95": {
+    "sources": ["https://www.larroussef1.com/les-voitures/lh95"],
+    "spec": {},
+    "photo": {},
+    "note": "Estudio teórico. La historia de Larrousse documenta el proyecto sin constancia de chasis terminado. No se trasladan las medidas del LH94."
+  },
+  "1995-ligier-js41": {
+    "sources": ["https://fr.wikipedia.org/wiki/Ligier_JS41",
+                "https://www.cr-images.de/events_gallery.php?event=1995_06&page=1",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/ligier/1150"],
+    "spec": {"wheelbase":[2935,0],"trackFront":[1693,0],"trackRear":[1608,0]},
+    "photo": {"front":[1230,130,1],"rear":[475,110,1],"topR":[875,85,1],"wingF":[1430,65,2],"wingR":[1005,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1995/1995_06/1995_06_021_1995-08-27_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1995_06_021","hubs":[506,138,101,132],"nearMinusFar":[-115,15],"frontPlate":[661,576,149],"rearPlate":[145,66,44],"tip":[738,118],"rollY":31,"tracks":[1693,1608],"spans":[1400,1000],"sections":[299,375],"diameters":[645,655],"retain":{"front":130,"rear":110,"topR":85},"roll":[367,31]},
+      "front": {"source":2,"src":"https://cdn-01.schlegelmilch.ch/full/a/a/5/d/aa5dbb27c09c338d92b218bcefb0cfcc.jpg","frame":[908,587],"grid":[500,58],"sample":"95FR-E067","hubs":[121,407,145,401],"frontPlate":[139,385],"rearPlate":[195,354],"tracks":[1693,1608],"scaleBase":2935,"retain":{"wingF":65,"wingR":65}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1995-mclaren-mp4-10": {
+    "sources": ["https://www.ultimatecarpage.com/spec/353/McLaren-MP4-10.html",
+                "https://www.flyinglap.com.br/mclaren-mp410/",
+                "https://www.photo-finish.co.uk/product-page/brazilian-gp-interlagos-sao-paulo-brazil-1995-mika-hakkinen-mclaren",
+                "https://www.photo-finish.co.uk/product-page/argentine-grand-prix-buenos-aires-argentina-1995-mika-ha-mclaren-02",
+                "https://www.statsf1.com/en/mclaren/grand-prix-1995.aspx"],
+    "spec": {"wheelbase":[2925,0],"trackFront":[1690,0],"trackRear":[1605,0],"length":[4625,0],"width":[2000,0],"rimF":[298.45,1],"rimR":[347.98,1]},
+    "photo": {"front":[1150,80,2],"rear":[470,80,2],"topR":[830,90,2],"roof":[980,100,2],"wingF":[1455,60,3],"wingR":[980,60,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://static.wixstatic.com/media/ded830_db7c3b99401a41209645c782e0eb9759~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,165],"hubs":[207,213,693,204],"nearMinusFar":[-8,68],"frontPlate":[64,154,209],"rearPlate":[715,773,102],"tip":[20,166],"rollY":65,"tracks":[1690,1605],"spans":[1400,1000],"sections":[299,375],"diameters":[645,655],"retain":{"front":80,"rear":80,"topR":90,"roof":100},"roll":[445,65]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_3a613b9c2a0646e3a025fd692b4d019c~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,47],"hubs":[134,443,100,380],"frontPlate":[169,439],"rearPlate":[157,327],"tracks":[1690,1605],"scaleBase":2925,"retain":{"wingF":60,"wingR":60}}
+    },
+    "note": "La ficha de Ultimatecarpage identifica MP4/10. Las variantes B y C se tratan por separado."
+  },
+  "1995-mclaren-mp4-10b": {
+    "sources": ["https://www.flyinglap.com.br/mclaren-mp410b/",
+                "https://www.cr-images.de/events_gallery.php?event=1995_06&page=1",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1995-mika-hakkinen-mc-mclaren-04",
+                "https://www.ultimatecarpage.com/spec/353/McLaren-MP4-10.html",
+                "https://www.statsf1.com/en/mclaren/grand-prix-1995.aspx"],
+    "spec": {"wheelbase":[2925,0],"trackFront":[1690,0],"trackRear":[1605,0],"rimR":[347.98,0]},
+    "nominal": {"rimF":[298.45,0]},
+    "photo": {"front":[1105,75,1],"rear":[430,75,1],"topR":[830,60,1],"roof":[980,70,1],"wingF":[1430,60,2],"wingR":[1000,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1995/1995_06/1995_06_026_1995-08-27_w0900.webp","frame":[900,600],"grid":[800,132],"sample":"1995_06_026","hubs":[562,206,103,183],"nearMinusFar":[-31,10],"frontPlate":[704,616,210],"rearPlate":[99,44,97],"tip":[752,194],"rollY":86,"tracks":[1690,1605],"spans":[1400,1000],"sections":[299,375],"diameters":[645,655],"diametersPx":[99,102],"retain":{"front":75,"rear":75,"topR":60,"roof":70},"roll":[353,86]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_93e0749c825940aa8e993a97a35b4df8~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,64],"hubs":[70,400,106,397],"frontPlate":[90,376],"rearPlate":[160,340],"tracks":[1690,1605],"scaleBase":2925,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "Se usan las vistas de Spa y Mónaco de la versión B. FlyingLap especifica por variante la batalla y las vías. La ficha de prensa del MP4/10 coincide en esas tres medidas, sin trasladar la longitud de la versión inicial. La anchura delantera de 11.75 pulgadas nombrada como llanta no deja margen para las pestañas y flancos de la rueda completa. Conservarla solo en nominal evita exceder la anchura disponible."
+  },
+  "1995-mclaren-mp4-10c": {
+    "sources": ["https://www.photo-finish.co.uk/product-page/portuguese-gp-estoril-portugal-1995-mark-blundell-mclaren-m-mclaren-02",
+                "https://www.photo-finish.co.uk/product-page/portuguese-gp-estoril-portugal-1995-mark-blundell-mclaren-m-mclaren-01",
+                "https://www.statsf1.com/en/mclaren/grand-prix-1995.aspx",
+                "https://www.grandprix.com/races/portuguese-gp-1995.html",
+                "https://www.statsf1.com/en/mclaren-mp4-10c.aspx"],
+    "spec": {},
+    "photo": {"wheelbase":[2900,300,0],"front":[1240,185,0],"rear":[390,185,0],"topR":[830,150,0],"roof":[985,165,0],"wingF":[1390,110,1],"wingR":[985,110,1],"trackFront":[1650,120,1],"trackRear":[1555,110,1]},
+    "traces": {
+      "side": {"source":0,"src":"https://static.wixstatic.com/media/ded830_5bb7e41443904c708e0fd662a0cbc4c3~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,207],"hubs":[508,216,150,212],"nearMinusFar":[-81,7],"frontPlate":[635,562,221],"rearPlate":[161,123,143],"tip":[705,202],"rollY":123,"tracks":[1650,1555],"spans":[1400,1000],"sections":[299,375],"diameters":[645,655],"diametersPx":[85,86],"retain":{"wheelbase":300,"front":185,"rear":185,"topR":150,"roof":165},"roll":[373,123]},
+      "front": {"source":1,"src":"https://static.wixstatic.com/media/ded830_f605a5ac42844787aa9562807170f217~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,2],"hubs":[79,391,52,333],"frontPlate":[111,377],"rearPlate":[100,277],"tracks":[1650,1555],"scaleBase":2900,"retain":{"wingF":110,"wingR":110}},
+      "trackFront": {"source":1,"src":"https://static.wixstatic.com/media/ded830_f605a5ac42844787aa9562807170f217~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[770,66],"tyres":[[122,53,242],[605,87,272]],"diameter":645,"deflection":7,"retain":{"trackFront":120}},
+      "trackRear": {"source":1,"src":"https://static.wixstatic.com/media/ded830_f605a5ac42844787aa9562807170f217~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[770,66],"tyres":[[75,24,201],[499,56,233]],"diameter":655,"deflection":7,"retain":{"trackRear":110}}
+    },
+    "note": "Blundell en Estoril, donde se ensayaron distintas combinaciones de componentes B y C. La incertidumbre de la batalla estimada por diámetros es considerable. La foto no permite determinar el conjunto de caja, suspensión y fondo empleado. Las vías se estiman con las alturas aparentes de las ruedas y los diámetros orientativos de época."
+  },
+  "1995-minardi-m195": {
+    "sources": ["https://www.flyinglap.com.br/minardi-m195/",
+                "https://commons.wikimedia.org/wiki/File:Luca_Badoer_1995_Britain.jpg",
+                "https://exclusivecarregistry.com/details/minardi/m195/103934"],
+    "spec": {"wheelbase":[2840,0],"trackFront":[1686,0],"trackRear":[1620,0]},
+    "photo": {"front":[1060,210,1],"rear":[470,190,1],"topR":[865,150,1],"wingF":[1350,65,2],"wingR":[1040,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Luca_Badoer_1995_Britain.jpg/250px-Luca_Badoer_1995_Britain.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail","frame":[250,113],"grid":[800,56],"hubs":[295,197,700,181],"nearMinusFar":[133,32],"frontPlate":[148,228,219],"rearPlate":[686,731,85],"tip":[72,215],"rollY":69,"tracks":[1686,1620],"spans":[1400,1000],"sections":[299,375],"diameters":[645,655],"retain":{"front":210,"rear":190,"topR":150},"roll":[438,69]},
+      "front": {"source":2,"src":"https://exclusivecarregistry.com/images/cars/preview/thumb_103933.jpg","frame":[922,691],"grid":[500,89],"hubs":[47,356,32,306],"frontPlate":[80,334],"rearPlate":[84,258],"tracks":[1686,1620],"scaleBase":2840,"retain":{"wingF":65,"wingR":65}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1995-pacific-pr02": {
+    "sources": ["https://www.flyinglap.com.br/pacific-pr02/",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/pacific/1161",
+                "https://www.photo-finish.co.uk/product-page/brazilian-gp-interlagos-sao-paulo-brazil-1995-bertrand-gach-pacific-02"],
+    "spec": {"wheelbase":[2877,0],"trackFront":[1688,0],"trackRear":[1600,0],"rimF":[292.1,0],"rimR":[347.98,0]},
+    "photo": {"front":[960,70,1],"rear":[520,70,1],"topR":[840,65,1],"roof":[1005,70,1],"wingR":[1000,60,1],"wingF":[1425,90,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://cdn-02.schlegelmilch.ch/full/1/9/3/c/193c03a39026026eef2cb27095c60ef5.jpg","frame":[908,590],"grid":[800,172],"sample":"95ES-B057-A3","hubs":[216,176,639,162],"nearMinusFar":[25,12],"frontPlate":[86,165,180],"rearPlate":[663,709,80],"tip":[61,197],"rollY":61,"tracks":[1688,1600],"spans":[1400,1000],"sections":[308,375],"diameters":[645,655],"retain":{"front":70,"rear":70,"topR":65,"roof":70},"roll":[437,61]},
+      "front": {"source":1,"src":"https://cdn-00.schlegelmilch.ch/full/e/3/b/7/e3b7cde94100f4228347eb89dbdfd685.jpg","frame":[908,594],"grid":[500,80],"sample":"95FR-E033","hubs":[79,414,129,433],"frontPlate":[91,387],"rearPlate":[185,374],"tracks":[1688,1600],"scaleBase":2877,"retain":{"wingR":60}},
+      "frontSpan": {"source":2,"src":"https://static.wixstatic.com/media/ded830_5d10d759a39a49779c7a83a599cf0d82~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,146],"tracks":[1688,1600],"hubs":[209,713,258,733],"frontPlate":[237,663],"rearPlate":[0,0],"scaleBase":2877,"retain":{"wingF":90}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1995-sauber-c14": {
+    "sources": ["https://www.flyinglap.com.br/sauber-c14/",
+                "https://www.terra.com.br/esportes/automobilismo/formula1/f1-100-vezes-red-bull-o-sonho-criou-asas-e-segue-voando%2Cdfeb0a4c314679953aaa07420d058dbdqrj4ks2m.html",
+                "https://de.motorsport.com/f1/news/fotostrecke-alle-formel-1-autos-von-sauber-seit-1993/4327008/"],
+    "spec": {"wheelbase":[2920,0],"trackFront":[1680,0],"trackRear":[1610,0],"rimF":[292.1,0],"rimR":[347.98,0]},
+    "photo": {"front":[1190,115,1],"rear":[480,115,1],"topR":[820,80,1],"wingF":[1425,55,2],"wingR":[995,55,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://p2.trrsf.com/image/fget/cf/774/0/images.terra.com/2023/06/21/sauber-c14-1iunoloyi0rhs.jpg","frame":[774,475],"grid":[800,159],"hubs":[478,207,114,204],"nearMinusFar":[-99,4],"frontPlate":[606,538,212],"rearPlate":[129,81,135],"tip":[680,201],"rollY":115,"tracks":[1680,1610],"spans":[1400,1000],"sections":[308,375],"diameters":[645,655],"retain":{"front":115,"rear":115,"topR":80},"roll":[339,115]},
+      "front": {"source":2,"src":"https://cdn-6.motorsport.com/images/mgl/YKKv1rDY/s700/f1-italian-gp-1995-jean-christophe-boullion-sauber-c14-ford.jpg","frame":[700,466],"grid":[500,66],"hubs":[85,430,64,382],"frontPlate":[119,415],"rearPlate":[126,322],"tracks":[1680,1610],"scaleBase":2920,"retain":{"wingF":55,"wingR":55}}
+    },
+    "note": "FlyingLap y la entrada inglesa coinciden en la batalla y las vías. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1995-simtek-s951": {
+    "sources": ["https://fr.wikipedia.org/wiki/Simtek_S951",
+                "https://www.flyinglap.com.br/simtek-s951/",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/simtek/1167",
+                "https://commons.wikimedia.org/wiki/File:Simtek_S951_at_the_2026_Adelaide_Motorsport_Festival_(028A6823).jpg"],
+    "spec": {"wheelbase":[2800,0],"trackFront":[1700,0],"trackRear":[1610,0],"rimF":[292.1,1],"rimR":[347.98,1]},
+    "photo": {"front":[955,65,2],"rear":[450,65,2],"topR":[810,60,2],"roof":[950,70,2],"wingF":[1410,95,3],"wingR":[1005,105,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://cdn-01.schlegelmilch.ch/full/7/1/7/5/7175a42dfe0c81e5017f03ea50041f9e.jpg","frame":[908,605],"grid":[800,186],"sample":"95ES-B025","hubs":[225,175,641,168],"nearMinusFar":[10,16],"frontPlate":[97,174,172],"rearPlate":[659,705,90],"tip":[78,185],"rollY":69,"tracks":[1700,1610],"spans":[1400,1000],"sections":[299,375],"diameters":[645,655],"retain":{"front":65,"rear":65,"topR":60,"roof":70},"roll":[426,69]},
+      "front": {"source":3,"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Simtek_S951_at_the_2026_Adelaide_Motorsport_Festival_%28028A6823%29.jpg/250px-Simtek_S951_at_the_2026_Adelaide_Motorsport_Festival_%28028A6823%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail","frame":[250,167],"grid":[500,64],"hubs":[107,382,72,319],"frontPlate":[138,370],"rearPlate":[126,279],"tracks":[1700,1610],"scaleBase":2800,"retain":{"wingF":95,"wingR":105}}
+    },
+    "note": "Perfil de competición. Envergaduras contrastadas con la vista frontal del S951 preservado."
+  },
+  "1995-tyrrell-023": {
+    "sources": ["https://fr.wikipedia.org/wiki/Tyrrell_023",
+                "https://www.flyinglap.com.br/tyrrell-023/",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/tyrrell/1172",
+                "https://www.officinacaira.com/inventory/tyrrell-023-05"],
+    "spec": {"wheelbase":[2890,0],"trackFront":[1700,0],"trackRear":[1610,0],"rimF":[279.4,1],"rimR":[342.9,1]},
+    "photo": {"front":[950,70,2],"rear":[480,70,2],"topR":[845,65,2],"roof":[1020,75,2],"wingF":[1395,105,3],"wingR":[980,125,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://cdn-01.schlegelmilch.ch/full/1/8/d/b/18dbfe33c9231e1f51a877cdeaceabfc.jpg","frame":[908,594],"grid":[800,164],"sample":"95ES-B027","hubs":[181,161,628,150],"nearMinusFar":[21,24],"frontPlate":[40,122,165],"rearPlate":[649,697,61],"tip":[23,177],"rollY":34,"tracks":[1700,1610],"spans":[1400,1000],"sections":[299,375],"diameters":[645,655],"retain":{"front":70,"rear":70,"topR":65,"roof":75},"roll":[393,34]},
+      "front": {"source":3,"src":"https://www.officinacaira.com/content/2-inventory/28-tyrrell-023-05/01518e09i10_s1_r36.jpg","frame":[1280,853],"grid":[500,100],"hubs":[160,349,184,318],"frontPlate":[170,342],"rearPlate":[211,290],"tracks":[1700,1610],"scaleBase":2890,"retain":{"wingF":105,"wingR":125}}
+    },
+    "note": "La vía de 2000 mm publicada por FlyingLap en ambos ejes parece confundir la anchura total y la distancia entre centros."
+  },
+  "1995-williams-fw17": {
+    "sources": ["https://www.flyinglap.com.br/williams-fw17/",
+                "https://www.photo-finish.co.uk/product-page/argentine-grand-prix-buenos-aires-argentina-1995-david-c-williams-02",
+                "https://www.photo-finish.co.uk/product-page/french-grand-prix-magny-cours-france-1995-damon-hill-wil-williams-09",
+                "https://www.vehicle.city.hiroshima.jp/hyperbook_web/model/detail?id=31136",
+                "https://ja.wikipedia.org/wiki/ウィリアムズ・FW17"],
+    "spec": {"wheelbase":[2920,0],"rimF":[292.1,0],"rimR":[347.98,0],"trackFront":[1670,3],"trackRear":[1600,3]},
+    "nominal": {"length":[4150,4]},
+    "photo": {"front":[1015,100,1],"rear":[415,100,1],"topR":[860,85,1],"roof":[970,95,1],"wingF":[1365,95,2],"wingR":[1030,100,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_a389e84ea04e40f2a3cd3da4fc87c7ac~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,165],"hubs":[288,225,702,215],"nearMinusFar":[41,16],"frontPlate":[151,232,224],"rearPlate":[706,750,132],"tip":[122,207],"rollY":118,"tracks":[1670,1600],"spans":[1400,1000],"sections":[308,375],"diameters":[645,655],"retain":{"front":100,"rear":100,"topR":85,"roof":95},"roll":[483,118]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_24189e96564e4b128712d9b0c1da84af~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,11],"hubs":[109,422,155,419],"frontPlate":[128,394],"rearPlate":[204,371],"tracks":[1670,1600],"scaleBase":2920,"retain":{"wingF":95,"wingR":100}}
+    },
+    "note": "La ficha específica de FlyingLap indica 2920 mm frente a 2890 mm en la transcripción francesa. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación. Se retienen las vías del archivo de Hiroshima. La longitud de 4150 mm figura también allí como batalla, lo cual es incoherente. Se conserva como nominal por su diferencia con el perfil."
+  },
+  "1995-williams-fw17b": {
+    "sources": ["https://www.flyinglap.com.br/williams-fw17b/",
+                "https://www.photo-finish.co.uk/product-page/pacific-grand-prix-ti-circuit-aida-japan-1995-damon-hill-wi-williams-12",
+                "https://www.photo-finish.co.uk/product-page/pacific-grand-prix-ti-circuit-aida-japan-1995-david-coultha-williams-06",
+                "https://porschecarshistory.com/wp-content/old/lib/magazines/autosport/1995/AS07.09.95.pdf#page=8"],
+    "spec": {"wheelbase":[2920,0]},
+    "photo": {"front":[1040,90,1],"rear":[480,90,1],"topR":[870,100,1],"roof":[955,110,1],"wingF":[1360,110,2],"wingR":[980,110,2],"trackFront":[1635,95,2],"trackRear":[1600,130,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_fa34ef1c56fe4bc196bb91ed5cc655bb~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,154],"hubs":[246,170,708,164],"nearMinusFar":[30,76],"frontPlate":[94,185,174],"rearPlate":[723,776,58],"tip":[65,130],"rollY":27,"tracks":[1635,1600],"spans":[1400,1000],"sections":[299,375],"diameters":[645,655],"retain":{"front":90,"rear":90,"topR":100,"roof":110},"roll":[483,27]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_25110c0a5ce84b2cabd2750019fa17bf~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,34],"hubs":[140,455,130,423],"frontPlate":[176,442],"rearPlate":[187,365],"tracks":[1635,1600],"scaleBase":2920,"retain":{"wingF":110,"wingR":110}},
+      "trackFront": {"source":2,"src":"https://static.wixstatic.com/media/ded830_25110c0a5ce84b2cabd2750019fa17bf~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[770,71],"tyres":[[221,120,308],[700,124,310]],"diameter":645,"deflection":7,"retain":{"trackFront":95}},
+      "trackRear": {"source":2,"src":"https://static.wixstatic.com/media/ded830_25110c0a5ce84b2cabd2750019fa17bf~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[770,71],"tyres":[[218,74,249],[650,75,250]],"diameter":655,"deflection":7,"retain":{"trackRear":130}}
+    },
+    "note": "La ficha del FW17B da una batalla de 2920 mm. Las vías no se publican allí. Se separa la carrocería estrenada en Estoril del conjunto anterior, usando los encuadres de Aida. La huella trasera queda parcialmente oculta. Se prolonga la silueta detrás del tren delantero y se amplía el margen de la vía trasera."
+  }
+}

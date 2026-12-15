@@ -2,7 +2,8 @@
 Reference photographs, chassis descriptions and event variants live in research/modern/2026.json.
 """
 from livery import pin
-from paint.modern.dorsal import Fin
+from paint.modern.projection import flank
+from paint.modern.trim import trim
 from paint.modern.charging import bull, cash, ford, mobil, pair, red_type, tudor
 from paint.modern.marks import (CARBON, PAPER, alpine, arc, arrow, bwt, eni, icon,
                                 haas, ic, msc, panel_seams, playngo, row, stag, supplier,
@@ -11,61 +12,32 @@ from paint.modern.marks import (CARBON, PAPER, alpine, arc, arrow, bwt, eni, ico
 
 
 def draw(b, part, d, c, l, alternate):
+    if trim(b,part,d,c):
+        return True
     painter = {
         'alpine': a526,
         'aston-martin': amr26,
         'haas': vf26,
         'mclaren': mcl40,
         'racing-bulls': vcarb03,
+        'williams': fw48,
     }.get(d.team)
-    return painter(b, part, d, c) if painter else False
+    if not painter or not painter(b,part,d,c):
+        return False
+    if part=='cockpit':
+        # The safety cell continues down to the underside ahead of the
+        # radiators. Do not smear the last coloured texel down the bulkhead.
+        b.path([(0,.864),(.311,.851),(.595,.77),(.861,.686),(1,.744),
+                (1,1),(0,1)],'#0C0D10')
+    return True
 
 
 def a526(b, part, d, c):
     blue, pink, light, dark = d.art['colors']
     ink, cobalt = '#081636', '#03286E'
     rose = '#FC5BB0'
-    if part == 'pod':
-        wash(b,[(0,'#176CCD'),(.36,'#074FA8'),(.64,'#051E4B'),(.88,dark)])
-        b.path(arc((.04,.63),(.3,.812),(.64,.925),(.958,.422))+[(1,1),(0,1)],CARBON)
-        bwt(b,.571,.469,.38,.351,rose,ink,angle=4)
-        msc(b,.876,.31,.173,.144,light,blue)
-        b.word('Delphi',.604,.683,.109,.063,'bold',light,stretch=True)
-        row(b,'MISSION|TRAK RACER|JAAQ',.318,.54,.697,.048)
-        b.word('ADA',.208,.674,.079,.063,'serif',light)
-        b.word('COSMETICS',.208,.718,.068,.025,'regular',light)
-        b.oval(.3,.487,.014,.042,rose)
-        b.word('CHANGE',.3,.565,.078,.049,'black',light)
-        b.word('WORLD',.3,.61,.063,.036,'bold',light)
-        b.word('businessolver',.192,.846,.113,.039,'bold',light)
-    elif part == 'deck':
-        wash(b,[(.06,ink),(.39,cobalt),(.74,'#0966BC'),(1,blue)])
-        seam=arc((.012,.507),(.36,.712),(.577,.425),(.804,.014))
-        b.path([(0,0),(.804,0)]+seam[::-1],CARBON)
-        pin(b,seam,'#202D44',.012)
-        b.word('CATO',.922,.573,.101,.099,'regular',light)
-    elif part in ('cover','fin'):
-        if part == 'fin':
-            b=Fin(b,d)
-            b.clear(ink)
-        else:
-            wash(b,[(0,cobalt),(.61,blue),(.94,'#043079')])
-        edge=[(.94,.018),(.82,.011),(.5,.244),(.365,.387),(.246,.556),(.1,.721),(0,.797)]
-        b.path([(0,0)]+edge,ink)
-        b.path([(-.18,0),(.364,0),(.178,.699),(.093,1),(-.18,1)],CARBON)
-        b.word(d.number,.095,.597,.158,.164,'bold',light,angle=8,stretch=True)
-        band=[(.063,.959),(.233,.624),(.442,.724),(.559,.997),(.278,.984)]
-        b.path(band,rose)
-        # White angular insignia on the diagonal pink buttress.
-        alpine(b,.299,.833,.221,.243,light)
-        eni(b,.641,.46,.351,.239,light)
-        b.word('avature',.764,.854,.181,.076,'round',light)
-        b.word('MODO',.917,.802,.085,.043,'bold',light)
-        b.word('CASINO',.917,.855,.091,.042,'bold',light)
-        b.oval(.851,.691,.022,.066,rose)
-        b.oval(.851,.691,.019,.056,cobalt)
-        b.word('E',.851,.691,.022,.073,'bold',rose)
-        alpine(b,.872,.177,.058,.094,light)
+    if part in ('pod','deck','cover','fin'):
+        flank(b,part,d,enstone,split=True)
     elif part == 'cockpit':
         wash(b,[(0,'#0061B3'),(.66,blue),(1,cobalt)])
         b.word('MOBILIZE',.234,.306,.138,.136,'bold',light)
@@ -133,62 +105,8 @@ def a526(b, part, d, c):
 def amr26(b, part, d, c):
     green, charcoal, lime, dark = d.art['colors']
     mint, teal, signal = '#048B7E', '#004742', '#E4F533'
-    if part == 'pod':
-        wash(b,[(0,'#262D34'),(.48,charcoal),(.89,dark)])
-        b.path([(0,0),(1,0),(1,.406),(.87,.435),(.793,.272),
-                (.29,.371),(.176,.478),(.031,.465)],green)
-        b.path([(0,.935),(.869,.87),(1,.682),(1,1),(0,1)],teal)
-        pin(b,arc((.574,.909),(.733,.917),(.822,.845),(.951,.73)),lime,.011)
-        for i in range(24):
-            u=.388+i*.0149
-            y=.344-.132*(u-.388)
-            m=.124+.848*((i+1)/24)**1.39
-            for j in range(3):
-                v=y-.026*j
-                x=u+.0075*(j%2)
-                b.path([(x-.009*m,v+.012*m),(x,v-.016*m),(x+.009*m,v+.012*m)],signal)
-        b.word('aramco',.566,.461,.396,.211,'round',PAPER,angle=3,stretch=True)
-        b.word('BOSS',.868,.316,.145,.12,'black',PAPER)
-        b.word('aramco',.233,.471,.106,.039,'bold',PAPER)
-        b.word('PROFORCE',.235,.535,.159,.059,'regular',PAPER)
-        b.word('+',.322,.514,.017,.05,'bold','#00A8E9')
-        row(b,'ELEMIS|public.com|UKG|MAREL|HRC|Peroni',.253,.721,.662,.043)
-    elif part == 'deck':
-        wash(b,[(0,teal),(.427,mint),(.98,green)])
-        boundary = arc((.205,.842),(.333,.741),(.637,.273),(.723,.54))
-        b.path([(0,1),(.029,.883)]+boundary+[(.816,1)],charcoal)
-        # Interleaved triangles form the halftone on the turned-down shoulder.
-        for j in range(5):
-            for i in range(19):
-                x=.395+i*.0187+.01*(j%2)
-                y=.726+j*.052-.607*(x-.395)
-                if x>.735+(y-.61)*.264:
-                    continue
-                m=.104+.906*((i+1)/19)**1.39
-                h=.049*m
-                a=.0137*m
-                b.path([(x-a,y+h*.34),(x,y-h*.79),(x+a,y+h*.34)],signal)
-                b.path([(x,y+h*.38),(x+2*a,y+h*.38),(x+a,y+h*1.41)],lime)
-        b.word('MAADEN',.836,.452,.184,.092,'bold',PAPER)
-        b.word('BOSS',.933,.694,.085,.076,'bold',PAPER)
-    elif part == 'cover':
-        wash(b,[(0,teal),(.48,green),(.871,mint),(1,green)])
-        b.path([(0,.087),(.598,0),(.782,.253),(.924,.303),(1,.329),(1,0),(0,0)],dark)
-        b.path([(.7,0),(1,0),(1,.328),(.812,.301)],CARBON)
-        b.word('CW  CoreWeave',.809,.209,.198,.064,'bold',PAPER)
-        b.word('MAADEN',.687,.522,.312,.107,'bold',PAPER,stretch=True)
-        icon(b,.701,.388,.096,.119,(
-             ((0,.91),(.248,.08),(.415,.08),(.175,.91)),
-             ((.313,.899),(.558,.08),(.743,.08),(.981,.899),(.766,.899),(.649,.406),(.542,.899)),
-        ),PAPER)
-        b.word('Powered by',.259,.736,.146,.057,'regular',PAPER)
-        b.word('Honda',.259,.824,.188,.083,'bold',PAPER,stretch=True)
-        valvoline(b,.482,.832,.204,.088)
-        b.oval(.899,.659,.023,.078,PAPER)
-        b.word('E',.899,.661,.027,.085,'bold','#DA252C')
-    elif part == 'fin':
-        wash(b,[(0,'#062522'),(.714,teal)],horizontal=True)
-        pin(b,[(0,.289),(.461,.101),(.941,.032)],'#2B9482',.009)
+    if part in ('pod','deck','cover','fin'):
+        flank(b,part,d,silverstone,split=True)
     elif part == 'cockpit':
         wash(b,[(0,teal),(.74,green),(1,'#064E45')])
         valvoline(b,.208,.346,.084,.331,stacked=True)
@@ -221,8 +139,8 @@ def amr26(b, part, d, c):
     elif part == 'frontEnd':
         wash(b,[(.03,'#01534C'),(.452,green),(.967,teal)])
         b.path([(0,.9),(.728,.892),(1,.924),(1,1),(0,1)],CARBON)
-        stag(b,.453,.361,.397)
-        b.word('GLENFIDDICH',.456,.684,.721,.148,'regular',PAPER,stretch=True)
+        stag(b,.371,.342,.314)
+        b.word('GLENFIDDICH',.391,.602,.524,.122,'regular',PAPER,stretch=True)
     elif part == 'frontWing':
         b.clear(CARBON)
         b.word('cognizant',.505,.521,.774,.357,'regular',PAPER,stretch=True)
@@ -259,36 +177,8 @@ def gr(b, x, y, w, h, black, red):
 def vf26(b, part, d, c):
     white, red, charcoal, black = d.art['colors']
     darkred = '#AC141D'
-    if part == 'pod':
-        lower=arc((.048,.736),(.53,.935),(.687,.854),(.998,.604))
-        b.path(lower+[(1,1),(0,1)],charcoal)
-        b.path([(0,0),(.218,0),(.143,.467),(.228,.919),(.166,1),(0,1)],black)
-        b.path([(0,.033),(.311,.07),(.523,.076),(.755,.03),(.274,.166),(.114,.129)],red)
-        pin(b,[(.069,.019),(.31,.062),(.749,.02)],black,.027)
-        haas(b,.506,.448,.615,.513,black,slope=.221)
-        b.word('FIX',.884,.269,.093,.173,'narrow',black,stretch=True)
-        b.word('NETWORK',.884,.382,.092,.032,'regular',black,stretch=True)
-    elif part == 'deck':
-        b.clear(white)
-        b.path([(0,0),(.379,0),(.217,.109),(.026,.106)],black)
-        pin(b,arc((0,.061),(.286,.082),(.638,.157),(.839,.019)),red,.017)
-        b.path([(0,.482),(.225,.732),(.379,.825),(.822,.961),(.188,.913),(0,.816)],red)
-        b.path([(0,.587),(.29,.881),(.122,.869),(0,.758)],black)
-        b.path([(.079,.411),(.273,.601),(.213,.419),(.074,.236)],black)
-        b.word('COMMSCOPE',.924,.471,.098,.088,'regular',charcoal)
-        b.word('ORION180',.913,.283,.113,.09,'fast',black)
-    elif part in ('cover','fin'):
-        if part == 'fin':
-            b=Fin(b,d)
-        b.clear(white)
-        b.path([(.711,0),(1,0),(1,.419),(.79,.391),(.754,.323)],red)
-        b.word('RUCKUS',.819,.218,.134,.069,'bold',white,stretch=True)
-        gr(b,.424,.589,.698,.473,black,red)
-        b.oval(.814,.594,.016,.045,red)
-        b.oval(.814,.594,.014,.038,white)
-        b.word('E',.814,.594,.019,.058,'bold',red)
-        b.path([(-.18,.844),(.299,.908),(.818,.975),(.958,.957),(.243,.993),(-.18,.977)],red)
-        pin(b,arc((-.12,.833),(.36,.883),(.686,.988),(.968,.944)),black,.016)
+    if part in ('pod','deck','cover','fin'):
+        flank(b,part,d,banbury,split=True)
     elif part == 'tub':
         b.clear(black)
         b.path([(0,0),(1,0),(1,.087),(.351,.074),(.228,.208),(.169,.602),(0,.58)],white)
@@ -342,8 +232,8 @@ def vf26(b, part, d, c):
         b.path([(0,0),(.204,0),(.267,.422),(.106,1),(0,1)],black)
         b.path([(0,.256),(.204,.579),(.021,.829)],red)
         b.path([(.183,1),(.674,.906),(.932,.817),(1,.884),(1,1)],black)
-        b.word('HaasTooling',.549,.589,.554,.165,'fast',darkred,stretch=True)
-        b.path([(.73,.692),(.921,.644),(.872,.701),(.881,.752)],red)
+        b.word('HaasTooling',.45,.541,.394,.149,'fast',darkred,stretch=True)
+        b.path([(.621,.631),(.768,.594),(.721,.65),(.737,.709)],red)
     elif part == 'frontWing':
         b.clear(black)
         b.path([(0,.921),(1,.762),(1,1),(0,1)],white)
@@ -352,8 +242,13 @@ def vf26(b, part, d, c):
         b.word('Trading Edge',.679,.542,.252,.129,'regular',white)
     elif part == 'frontFlap':
         b.clear(white)
-        gr(b,.5,.487,.797,.778,black,red)
-        b.rect(0,.017,1,.046,black)
+        # Unequal wedges on the two active leaves. No large GR along the
+        # leading face, which is white with a swept red and black line.
+        b.path([(0,0),(.641,.49),(.889,.624),(1,.713),(1,.91),(.743,.824),(.324,.686),(0,.223)],red)
+        b.path([(0,.075),(.402,.395),(.462,.455),(.301,.39),(.034,.719),(0,.804)],black)
+        b.path([(.347,0),(.661,.162),(.747,.283),(.556,.253),(.337,.102)],black)
+        b.path([(.27,0),(.566,.223),(.379,.445),(.301,.381),(.422,.253),(.186,0)],red)
+        b.rect(0,.005,1,.039,black)
     elif part == 'rearEnd':
         b.clear(white)
         pin(b,[(.03,.024),(.978,.024)],charcoal,.024)
@@ -386,38 +281,8 @@ def vf26(b, part, d, c):
 def mcl40(b, part, d, c):
     orange, grey, cyan, dark = d.art['colors']
     teal = '#006975'
-    if part == 'pod':
-        wash(b,[(0,grey),(.782,dark)])
-        b.path([(0,0),(.128,.016),(.396,.741),(.263,.707),(.168,.621),(0,.814)],orange)
-        b.path([(.598,0),(1,0),(1,.491),(.753,.532)],orange)
-        b.path([(0,.736),(.406,.843),(.803,.545),(1,.447),(1,1),(0,1)],CARBON)
-        mastercard(b,.405,.529,.134,.243)
-        okx(b,.589,.441,.146,.137,PAPER)
-        b.word('VELO',.823,.336,.149,.143,'black',dark,angle=7,stretch=True)
-        b.word('Team',.935,.621,.043,.045,'bold',PAPER)
-        b.word('Bahrain',.935,.664,.076,.039,'regular',PAPER)
-    elif part == 'deck':
-        b.clear(dark)
-        b.path([(0,0),(.122,0),(.047,.425),(.294,.897),(.227,.883),(0,.671)],orange)
-        b.path([(.678,.022),(.748,.031),(.884,.263),(.954,.659),(1,.706),
-                (1,1),(.814,1),(.77,.924),(.875,.783),(.839,.362)],orange)
-        pin(b,arc((.202,.627),(.45,.917),(.811,.746),(.836,.352)),'#44444B',.022)
-        b.word('FxPro',.908,.844,.089,.061,'regular',dark)
-    elif part in ('cover','fin'):
-        if part == 'fin':
-            b=Fin(b,d)
-        b.clear(grey)
-        b.path([(-.18,0),(-.118,0),(.476,.996),(-.18,.996)],orange)
-        b.path([(.532,0),(1,0),(1,1),(.883,1),(.711,.554)],orange)
-        b.path([(.501,0),(1,0),(1,.272),(.773,.289),(.619,.211)],teal)
-        b.word('allwyn',.776,.158,.181,.077,'round',PAPER,stretch=True)
-        b.word('Gemini',.586,.578,.309,.163,'regular',PAPER,stretch=True)
-        spark(b,.378,.604,.102,.267)
-        dell(b,.19,.838,.172,.143,dark)
-        cisco(b,.881,.812,.103,.127,dark)
-        b.oval(.857,.418,.026,.067,'#874521')
-        b.oval(.857,.418,.023,.056,orange)
-        b.word('E',.857,.413,.023,.077,'bold','#89441F')
+    if part in ('pod','deck','cover','fin'):
+        flank(b,part,d,woking,split=True)
     elif part == 'cockpit':
         b.clear(dark)
         b.path([(0,.228),(.17,.519),(.375,.377),(.817,.319),(1,.551),(1,1),(0,1)],orange)
@@ -455,13 +320,13 @@ def mcl40(b, part, d, c):
         arrow(b,.5,.918,.446,.053,orange)
     elif part == 'frontEnd':
         b.clear(dark)
-        b.path([(0,0),(1,0),(1,.806),(.404,.82),(.189,.391)],orange)
-        workday(b,.668,.553,.455,.299,dark,dark)
+        b.path([(0,0),(1,0),(1,.744),(.262,.771),(.052,.263)],orange)
+        workday(b,.356,.401,.274,.197,dark,dark)
         pin(b,[(.178,.86),(.57,.884),(.944,.858)],'#55402A',.02)
     elif part == 'frontWing':
         b.clear(dark)
-        b.path([(.043,.506),(.87,.098),(.971,.114),(.923,.979),(.066,.937)],orange)
-        b.word('ONEflight',.507,.592,.687,.276,'regular',dark,angle=5,stretch=True)
+        b.path([(.151,.321),(.766,.221),(.895,.226),(.867,.646),(.203,.755)],orange)
+        b.word('ONEflight',.494,.474,.497,.216,'regular',dark,angle=4,stretch=True)
     elif part == 'frontFlap':
         b.clear(CARBON)
         mastercard(b,.441,.506,.241,.835)
@@ -480,8 +345,7 @@ def mcl40(b, part, d, c):
             okx(b,x,.494,.249,.519,dark)
     elif part == 'flapRear':
         b.clear(CARBON)
-        b.word('McLaren',.48,.412,.631,.437,'fast',PAPER,stretch=True)
-        arrow(b,.814,.243,.117,.226,orange)
+        b.word('ETIHAD',.5,.436,.723,.634,'technical','#CFBE9A',stretch=True)
     else:
         return False
     return True
@@ -490,43 +354,8 @@ def mcl40(b, part, d, c):
 def vcarb03(b, part, d, c):
     white, blue, yellow, dark = d.art['colors']
     red, electric, cash_green = '#ED0C23', '#0C328D', '#01CB42'
-    if part == 'pod':
-        wash(b,[(0,CARBON),(.41,dark),(.731,'#0B1221'),(1,dark)])
-        b.path([(.007,.031),(.861,0),(1,.159),(.702,.635),(.262,.937),(.019,.69)],blue)
-        pin(b,arc((.084,.283),(.156,.286),(.42,.293),(.684,.086)),electric,.03)
-        # Long white teardrop, descending to the centre of the floor at the rear.
-        top = arc((.167,.694),(.293,.269),(.786,.211),(.869,.006))
-        bottom = arc((.843,.489),(.682,.878),(.323,.884),(.167,.694))
-        b.path(top+[(.856,0),(.991,0),(.987,.186)]+bottom,white)
-        b.word('VISA',.529,.497,.424,.328,'fast',blue,angle=11,stretch=True)
-        pin(b,arc((0,.63),(.081,.618),(.101,.527),(.146,.429)),electric,.029)
-        b.path([(.891,.48),(.971,.39),(1,.499),(1,.603)],dark)
-    elif part == 'deck':
-        b.clear(white)
-        b.path([(0,0),(.591,0),(.35,.677),(.169,.891),(0,1)],blue)
-        b.path([(0,.236),(.078,.132),(.235,.17),(.576,.032),(.288,.192),(.04,.523)],CARBON)
-        pin(b,arc((.067,.862),(.172,.69),(.243,.695),(.337,.587)),electric,.061)
-        b.path([(.778,.983),(.966,.716),(1,.427),(1,1)],blue)
-        b.word('CONFLUENT',.691,.568,.244,.09,'regular',dark,stretch=True)
-        b.oval(.844,.568,.017,.067,dark)
-        b.oval(.844,.568,.014,.056,white)
-        b.oval(.844,.568,.006,.029,dark)
-        b.word('NordVPN',.866,.419,.107,.049,'bold',dark)
-    elif part in ('cover','fin'):
-        if part == 'fin':
-            b=Fin(b,d)
-        b.clear(white)
-        b.path([(-.18,0),(.794,0),(.526,.197),(.196,.498),(-.097,.809),(-.18,.843)],dark)
-        b.path(arc((-.12,.571),(.261,.841),(.342,.999),(.878,.996))+[(.864,1),(-.18,1)],blue)
-        pin(b,arc((-.041,.757),(.14,.703),(.394,.991),(.438,.993)),electric,.042)
-        b.oval(.832,.289,.295,.468,yellow)
-        b.rect(.862,0,1,.538,yellow)
-        bull(b,.529,.441,.611,.443,red,yellow,slope=.511)
-        red_type(b,.524,.805,.297,.149,red)
-        b.word('VISA',.856,.855,.085,.051,'fast',blue)
-        b.word(d.number,.093,.58,.178,.184,'fast',red,PAPER,outline=8,stretch=True)
-        ford(b,.172,.879,.127,.097,blue)
-        b.word('RACING',.172,.958,.126,.041,'fast',white,stretch=True)
+    if part in ('pod','deck','cover','fin'):
+        flank(b,part,d,faenza,split=True)
     elif part == 'cockpit':
         b.clear(white)
         b.path([(0,0),(.759,0),(.414,.12),(.076,.224)],blue)
@@ -578,7 +407,7 @@ def vcarb03(b, part, d, c):
         b.clear(white)
         b.path([(0,0),(1,0),(1,.316),(.715,.169),(0,.123)],blue)
         b.path([(0,.83),(.448,.852),(1,.806),(1,1),(0,1)],dark)
-        b.word('Cash App',.492,.484,.694,.218,'bold',dark,stretch=True)
+        b.word('Cash App',.343,.364,.434,.142,'bold',dark,stretch=True)
     elif part == 'frontWing':
         b.clear(CARBON)
         b.path([(0,.01),(.982,0),(.941,.48),(.026,.38)],white)
@@ -610,3 +439,309 @@ def vcarb03(b, part, d, c):
     else:
         return False
     return True
+
+
+def fw48(b,part,d,c):
+    from paint.modern.grove_22 import gulf,komatsu
+    from paint.modern.grove import w_mark
+    blue,white,cyan,carbon=d.art['colors']
+    navy='#09195D'
+    if part in ('pod','deck','cover','fin'):
+        flank(b,part,d,grove,split=True)
+    elif part=='tub':
+        b.clear(carbon)
+        b.path([(0,0),(1,0),(1,.233),(.612,.141),(.164,.089),(0,.148)],blue)
+        pin(b,arc((0,.086),(.379,.131),(.814,.095),(1,.343)),cyan,.007)
+        b.word('Stephens',.131,.331,.174,.139,'elegant','#D2D7E1')
+        b.word('brillio',.114,.122,.082,.054,'regular',white)
+        b.word('betway',.754,.49,.117,.128,'bold',white)
+        b.word('FX',.69,.314,.047,.115,'fast',white)
+    elif part=='nose':
+        wash(b,[(0,navy),(.352,'#18459B'),(.691,blue),(1,'#0E429D')])
+        for s in (-1,1):
+            b.path([(.5+s*.451,0),(.5+s*.50,0),(.5+s*.50,1),(.5+s*.395,.918)],navy)
+            pin(b,[(.5+s*.456,.064),(.5+s*.449,.682),(.5+s*.383,.913),(.5,.963)],cyan,.0026)
+        atlassian(b,.5,.195,.407,.057,white)
+        b.word('ATLASSIAN',.5,.251,.626,.024,'bold',white,stretch=True)
+        b.word('BARCLAYS',.5,.321,.642,.032,'serif',white,stretch=True)
+        b.word(d.number,.5,.412,.544,.104,'fast',white,stretch=True)
+        gulf(b,.5,.511,.315,.058)
+        panel_seams(b,(.35,.554))
+        b.word('KOMATSU',.5,.584,.718,.022,'black',white,stretch=True)
+        b.word('betway',.5,.625,.482,.023,'bold',white,stretch=True)
+        b.word('brillio',.5,.683,.446,.022,'regular',white,stretch=True)
+        b.word('V A S T',.542,.734,.316,.016,'regular',white,stretch=True)
+        pin(b,[(.246,.725),(.329,.725),(.281,.744),(.246,.725),(.302,.725),(.278,.734)],white,.0017)
+        b.word('KEEPER',.553,.785,.395,.016,'bold',white,stretch=True)
+        b.oval(.294,.785,.041,.008,white)
+        b.oval(.294,.785,.031,.006,navy)
+        b.word('K',.294,.785,.042,.007,'bold',white,stretch=True)
+        supplier(b,.5,.845,.566,.018)
+        w_mark(b,.5,.921,.318,.023,white)
+        lip=arc((.031,.843),(.039,.958),(.067,.961),(.5,.961))
+        lip+=[(1-x,y) for x,y in reversed(lip)]
+        pin(b,lip,'#BC7446',.007)
+        pin(b,[(x,y-.004) for x,y in lip],white,.002)
+    elif part=='cockpit':
+        wash(b,[(0,navy),(.418,blue),(.817,'#1B88D7')])
+        # Claude is on the narrow rim ahead of Kraken on the cowl.
+        b.word('Claude',.198,.369,.251,.159,'serif',white,stretch=True)
+        for u,v in ((.035,.056),(.045,0),(.026,-.074),(-.009,.064)):
+            pin(b,[(.046-u*.48,.369-v*.64),(.046+u*.48,.369+v*.64)],'#EF8961',.011)
+    elif part=='frontEnd':
+        b.clear(carbon)
+        b.word('betway',.39,.435,.352,.141,'bold',white,stretch=True)
+        b.word('JACKPOT CITY',.393,.598,.452,.087,'regular',white,stretch=True)
+        pin(b,[(0,.87),(.677,.91),(1,.791)],navy,.021)
+    elif part=='frontWing':
+        b.clear(carbon)
+        pin(b,[(.105,.973),(.447,.939),(.795,.942),(.973,.961)],'#8E9BB9',.016)
+    elif part=='frontFlap':
+        b.clear(carbon)
+        atlassian(b,.554,.298,.186,.348,white)
+        b.word('ATLASSIAN',.519,.754,.599,.211,'bold',white,stretch=True)
+    elif part=='rearEnd':
+        wash(b,[(0,'#1C52A7'),(.49,blue),(.729,navy)])
+        b.path([(0,.347),(.999,.298),(1,1),(0,1)],white)
+        komatsu(b,.462,.171,.798,.143)
+    elif part=='rearWing':
+        b.clear(carbon)
+        b.rect(0,.945,1,1,navy)
+    elif part=='flap':
+        b.clear(carbon)
+        b.word('ATLASSIAN',.503,.494,.862,.645,'bold',white,stretch=True)
+    elif part=='flapRear':
+        wash(b,[(0,'#087BCE'),(.576,'#1554AF'),(1,blue)])
+        b.word('BARCLAYS',.517,.475,.72,.524,'serif',white,stretch=True)
+        b.oval(.106,.481,.033,.194,white)
+        b.oval(.115,.453,.02,.15,blue)
+    else:
+        return False
+    return True
+
+
+def enstone(b,d):
+    blue,pink,light,dark=d.art['colors']
+    ink,rose='#071A46','#FC65B5'
+    if b.layer=='pod':
+        wash(b,[(0,ink),(.24,'#07387F'),(.42,'#0876CB'),(.63,'#004DA8'),(.795,'#031A4B'),(1,dark)])
+        heel=arc((.168,.631),(.198,.682),(.541,.794),(.698,.757))
+        heel+=arc((.698,.757),(.789,.743),(.83,.477),(.983,.501))
+        b.path(heel+[(1,1),(0,1)],CARBON)
+        pin(b,heel,'#142B52',.006)
+        bwt(b,.611,.603,.304,.214,rose,ink,angle=2)
+        msc(b,.861,.496,.13,.083,light,blue)
+        b.word('Delphi',.604,.797,.093,.044,'bold',light,stretch=True)
+        row(b,'MISSION|TRAK RACER|JAAQ',.331,.537,.772,.023)
+        b.word('ADA',.337,.662,.069,.043,'serif',light)
+        b.word('COSMETICS',.337,.699,.063,.021,'regular',light)
+        b.oval(.415,.599,.009,.018,rose)
+        b.word('CHANGE',.415,.641,.057,.024,'black',light)
+        b.word('WORLD',.415,.666,.048,.022,'bold',light)
+        b.word('businessolver',.389,.735,.081,.017,'bold',light)
+        b.word('CATO',.894,.302,.084,.061,'regular',light)
+    else:
+        wash(b,[(0,ink),(.31,blue),(.53,'#034D9B'),(.643,'#09233F'),(.876,CARBON)])
+        line=arc((.108,.447),(.349,.263),(.484,.099),(.594,.008))
+        b.path([(0,0),(.594,0)]+line[::-1]+[(0,.495)],ink)
+        b.path([(0,.246),(.24,.134),(.183,.466),(.101,.68),(0,.783)],CARBON)
+        b.word(d.number,.201,.272,.076,.064,'bold',light,angle=8,stretch=True)
+        b.path([(.137,.453),(.269,.297),(.358,.376),(.431,.527),(.264,.51)],rose)
+        alpine(b,.265,.42,.134,.173,light)
+        eni(b,.474,.208,.195,.121,light)
+        b.word('avature',.535,.355,.101,.034,'round',light,stretch=True)
+        b.word('MODO',.638,.334,.041,.018,'bold',light)
+        b.word('CASINO',.638,.356,.049,.017,'bold',light)
+        b.oval(.592,.283,.01,.025,rose)
+        b.oval(.592,.283,.008,.021,ink)
+        b.word('E',.592,.283,.009,.026,'bold',rose)
+        alpine(b,.626,.051,.041,.059,light)
+
+
+def silverstone(b,d):
+    green,charcoal,lime,dark=d.art['colors']
+    teal,mint,signal='#004841','#069890','#E4F533'
+    if b.layer=='pod':
+        wash(b,[(0,teal),(.219,mint),(.352,'#17978F'),(.51,green),(.624,teal)])
+        edge=arc((.16,.486),(.23,.438),(.357,.554),(.508,.51))
+        edge+=arc((.508,.51),(.718,.474),(.76,.415),(.792,.513))
+        b.path([(0,.48)]+edge+[(.84,.591),(.932,.502),(1,.527),(1,1),(0,1)],charcoal)
+        pin(b,edge,'#567F80',.005)
+        # Interleaved rows of increasingly large triangular flakes.
+        for j in range(5):
+            for i in range(30):
+                u=.401+i*.0127+.0064*(j%2)
+                v=.499-.099*(u-.401)-.023*j
+                if u>.765+(v-.41)*.28:
+                    continue
+                m=.123+.881*((i+1)/30)**1.39
+                h=.0202*m
+                a=.0061*m
+                b.path([(u-a,v+h*.34),(u,v-h*.79),(u+a,v+h*.34)],signal)
+                b.path([(u,v+h*.38),(u+2*a,v+h*.38),(u+a,v+h*1.41)],lime)
+        pin(b,arc((.534,.857),(.711,.78),(.774,.74),(.953,.692)),lime,.006)
+        b.path([(.026,.756),(.427,.813),(.777,.798),(1,.676),(1,1),(0,1)],dark)
+        b.word('aramco',.586,.598,.353,.137,'round',PAPER,angle=4,stretch=True)
+        b.word('BOSS',.853,.54,.093,.059,'black',PAPER,stretch=True)
+        b.word('aramco',.311,.576,.06,.02,'bold',PAPER)
+        b.word('PROFORCE',.319,.619,.13,.04,'regular',PAPER,stretch=True)
+        b.word('+',.391,.601,.015,.037,'bold','#00A8E9')
+        row(b,'ELEMIS|public.com|UKG|MAREL|HRC|Peroni',.29,.707,.775,.023)
+        b.word('MAADEN',.856,.249,.107,.041,'bold',PAPER)
+        b.word('BOSS',.898,.344,.084,.047,'bold',PAPER)
+    else:
+        wash(b,[(0,teal),(.22,green),(.407,mint),(.537,green),(.736,teal)])
+        line=arc((.066,.393),(.329,.221),(.455,.016),(.564,.017))
+        b.path([(0,0),(.572,0)]+line[::-1]+[(0,.414)],'#041B1A')
+        pin(b,line,'#11645C',.006)
+        b.path([(.502,0),(.748,0),(.747,.161),(.654,.193),(.531,.103)],CARBON)
+        b.word('CW  CoreWeave',.609,.074,.148,.037,'bold',PAPER,stretch=True)
+        b.word('MAADEN',.459,.205,.171,.051,'bold',PAPER,stretch=True)
+        icon(b,.461,.146,.069,.049,(
+            ((0,.91),(.248,.08),(.415,.08),(.175,.91)),
+            ((.313,.899),(.558,.08),(.743,.08),(.981,.899),(.766,.899),(.649,.406),(.542,.899)),
+        ),PAPER)
+        b.word('ASTON MARTIN',.317,.205,.139,.022,'regular',PAPER,angle=8)
+        b.word('POWERED BY',.248,.367,.092,.019,'regular',PAPER,stretch=True)
+        b.word('Honda',.248,.403,.133,.037,'bold',PAPER,stretch=True)
+        valvoline(b,.426,.329,.154,.037)
+        b.oval(.634,.319,.014,.032,PAPER)
+        b.word('E',.634,.319,.015,.034,'bold','#DA252C')
+
+
+def banbury(b,d):
+    white,red,charcoal,black=d.art['colors']
+    b.clear(white)
+    if b.layer=='pod':
+        lower=arc((.285,.813),(.446,.837),(.71,.767),(.943,.534))
+        b.path([(0,.711)]+lower+[(1,.483),(1,1),(0,1)],charcoal)
+        b.path([(0,0),(.262,0),(.37,.431),(.305,.797),(.197,1),(0,1)],black)
+        b.path([(.202,.25),(.451,.387),(.841,.311),(.51,.443),(.261,.453)],red)
+        pin(b,arc((.194,.263),(.434,.321),(.651,.363),(.857,.293)),black,.014)
+        haas(b,.633,.617,.469,.358,black,slope=.322)
+        b.word('FIX',.892,.45,.052,.078,'narrow',black,stretch=True)
+        b.word('NETWORK',.892,.502,.065,.016,'regular',black,stretch=True)
+        b.word('COMMSCOPE',.916,.282,.088,.046,'regular',charcoal)
+        b.word('ORION180',.896,.225,.083,.039,'fast',black)
+        pin(b,arc((.108,.194),(.244,.246),(.522,.178),(.842,.109)),red,.008)
+    else:
+        b.path([(.514,0),(.75,0),(.69,.163),(.598,.176),(.577,.119)],red)
+        b.word('RUCKUS',.574,.054,.084,.036,'bold',white,stretch=True)
+        gr(b,.346,.225,.377,.269,black,red)
+        b.oval(.575,.222,.011,.024,red)
+        b.oval(.575,.222,.009,.02,white)
+        b.word('E',.575,.221,.012,.026,'bold',red)
+        b.path([(0,.389),(.266,.474),(.723,.365),(.719,.406),(.321,.523),(.104,.528)],red)
+        pin(b,arc((.141,.405),(.362,.452),(.53,.387),(.75,.337)),black,.009)
+        b.path([(0,.454),(.245,.498),(.377,.622),(.271,1),(0,1)],black)
+
+
+def woking(b,d):
+    orange,grey,cyan,dark=d.art['colors']
+    if b.layer=='pod':
+        wash(b,[(0,dark),(.32,grey),(.612,'#151820'),(.876,dark)])
+        b.path([(0,.11),(.282,.313),(.597,.841),(.484,.736),(.347,.691),(0,.797)],orange)
+        b.path([(.573,.044),(.821,.327),(1,.376),(1,.56),(.835,.585),(.76,.423)],orange)
+        b.path([(0,.721),(.274,.879),(.443,.792),(.633,.756),(.823,.606),(.969,.53),
+                (1,.533),(1,1),(0,1)],CARBON)
+        pin(b,arc((.138,.551),(.424,.473),(.679,.435),(.861,.328)),'#525357',.004)
+        mastercard(b,.602,.682,.084,.118)
+        okx(b,.735,.589,.113,.082,PAPER)
+        b.word('VELO',.853,.503,.109,.072,'black',dark,angle=7,stretch=True)
+        b.word('Team',.897,.565,.034,.018,'bold',PAPER)
+        b.word('Bahrain',.897,.586,.064,.019,'regular',PAPER)
+        b.word('FxPro',.876,.347,.085,.038,'regular',dark)
+    else:
+        b.clear(grey)
+        b.path([(0,0),(.067,0),(.464,.604),(.29,.571),(.189,.553),(0,.724)],orange)
+        b.path([(.417,0),(.744,0),(.74,.455),(.649,.383),(.519,.165)],orange)
+        b.path([(.375,0),(.758,0),(.758,.137),(.582,.143),(.484,.104)],'#006D76')
+        b.word('allwyn',.592,.081,.099,.039,'round',PAPER,stretch=True)
+        b.word('Gemini',.424,.234,.189,.089,'regular',PAPER,stretch=True)
+        spark(b,.294,.261,.064,.139)
+        dell(b,.244,.421,.11,.072,dark)
+        cisco(b,.665,.361,.066,.056,dark)
+        b.oval(.589,.208,.015,.048,'#914720')
+        b.oval(.589,.208,.013,.043,orange)
+        b.word('E',.589,.204,.014,.034,'bold','#89441F')
+
+
+def faenza(b,d):
+    white,blue,yellow,dark=d.art['colors']
+    red,electric='#ED0C23','#0C328D'
+    if b.layer=='pod':
+        wash(b,[(0,CARBON),(.41,dark),(.731,'#0B1221'),(1,dark)])
+        b.path([(.033,.023),(.944,0),(1,.319),(.792,.621),(.43,.861),(.111,.725)],blue)
+        pin(b,arc((.241,.351),(.497,.318),(.707,.357),(.779,.306)),electric,.029)
+        b.path([(.502,.088),(.962,.056),(1,.391),(.947,.563),(.763,.481),(.61,.361),(.501,.296)],white)
+        ab=arc((.35,.747),(.451,.481),(.765,.526),(.916,.401))
+        bc=arc((.895,.462),(.899,.581),(.816,.626),(.776,.73))
+        ca=arc((.776,.73),(.682,.837),(.417,.841),(.35,.747))
+        b.path(ab+bc+ca,white)
+        b.word('VISA',.628,.679,.277,.168,'fast',blue,angle=11,stretch=True)
+        pin(b,arc((.142,.629),(.223,.621),(.301,.527),(.347,.445)),electric,.018)
+        b.path([(.893,.51),(.977,.409),(1,.462),(1,.597)],dark)
+        b.word('CONFLUENT',.743,.298,.192,.042,'regular',dark,stretch=True)
+        b.oval(.859,.301,.014,.033,dark)
+        b.oval(.859,.301,.011,.025,white)
+        b.oval(.859,.301,.005,.013,dark)
+        b.word('NordVPN',.857,.197,.09,.024,'bold',dark)
+    else:
+        b.clear(white)
+        b.path([(0,0),(.479,0),(.343,.135),(.182,.317),(.034,.371),(0,.361)],dark)
+        b.path(arc((.007,.161),(.244,.43),(.381,.47),(.726,.513))+[(.724,1),(0,1)],blue)
+        pin(b,arc((.081,.383),(.123,.405),(.281,.542),(.357,.578)),electric,.025)
+        b.oval(.649,.146,.167,.224,yellow)
+        b.rect(.61,0,.751,.263,yellow)
+        bull(b,.465,.17,.351,.221,red,yellow,slope=.408)
+        red_type(b,.434,.338,.163,.077,red)
+        b.word('VISA',.651,.363,.067,.027,'fast',blue)
+        b.word(d.number,.214,.228,.115,.098,'fast',red,PAPER,outline=8,stretch=True)
+        ford(b,.252,.504,.092,.077,blue)
+        b.word('RACING',.252,.56,.091,.022,'fast',white,stretch=True)
+
+
+def grove(b,d):
+    from paint.modern.grove_22 import gulf
+    from paint.modern.grove import w_mark
+    blue,white,cyan,carbon=d.art['colors']
+    navy='#09195D'
+    if b.layer=='pod':
+        wash(b,[(0,blue),(.296,blue),(.39,'#2171C3'),(.513,navy),(.815,carbon)])
+        wave=arc((.188,.493),(.392,.332),(.608,.359),(.957,.401))
+        b.path(wave+[(1,.332),(1,.567),(.803,.614),(.623,.698),(.419,.615)],cyan)
+        pin(b,wave,'#0C3C87',.012)
+        high=arc((.209,.756),(.223,.46),(.421,.407),(.785,.622))
+        low=arc((.785,.622),(.605,.767),(.406,.831),(.209,.756))
+        b.path(high+low,white)
+        pin(b,high,'#0C3365',.009)
+        b.word('KOMATSU',.493,.672,.286,.103,'black',navy,stretch=True)
+        b.word('BARCLAYS',.798,.489,.194,.069,'serif',white,stretch=True)
+        b.oval(.672,.492,.014,.042,white)
+        b.oval(.677,.486,.009,.031,cyan)
+    else:
+        wash(b,[(0,navy),(.314,'#0D3882'),(.492,blue),(.786,navy)])
+        b.path([(.452,0),(.774,0),(.708,.21),(.622,.197),(.473,.23)],carbon)
+        b.rect(.619,0,.74,.177,'#C77C4B')
+        b.word('DURACELL',.546,.083,.123,.039,'black',white,stretch=True)
+        # The blue light streaks turn into the upper pinstripe behind
+        # the battery. Keep the main wordmark between the two keylines.
+        blade=arc((.089,.289),(.197,.196),(.339,.048),(.459,.033))
+        pin(b,blade,'#318ECB',.012)
+        pin(b,[(u,v+.031) for u,v in blade],'#80C8F6',.008)
+        pin(b,arc((.308,.178),(.419,.213),(.487,.204),(.533,.216)),'#BCE1F7',.011)
+        pin(b,arc((.305,.23),(.403,.241),(.529,.228),(.631,.246)),'#589FE0',.016)
+        b.word('ATLASSIAN',.363,.333,.286,.093,'bold',white,stretch=True)
+        atlassian(b,.36,.176,.107,.144,white)
+        b.word('kraken',.568,.325,.092,.044,'bold',white,stretch=True)
+        pin(b,[(.065,.178),(.149,.177)],'#8DB4E6',.004)
+        w_mark(b,.108,.217,.049,.043,'#92B3DE')
+        pin(b,arc((.171,.496),(.264,.419),(.434,.451),(.692,.418)),cyan,.005)
+        gulf(b,.236,.541,.052,.113)
+
+
+def atlassian(b,x,y,w,h,ink):
+    icon(b,x,y,w,h,(
+        ((.03,.957),(.229,.429),(.294,.385),(.365,.457),(.566,.957)),
+        ((.33,.253),(.452,.022),(.533,.022),(.97,.957),(.669,.957)),
+    ),ink)

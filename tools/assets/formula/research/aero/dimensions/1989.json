@@ -1,0 +1,640 @@
+{
+  "1989-ags-jh24": {
+    "sources": [
+      "https://www.flickr.com/photos/156479492@N05/52508668038/",
+      "https://www.flickr.com/photos/10180314@N06/52537511397/"
+    ],
+    "photo": {
+      "wingR": [
+        1015,
+        100,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "67906cd351e3f99b261ce93281e4715b8399b3d59a110b5311a68364fbce6ef1",
+        "view": "front",
+        "frame": [
+          585,
+          339
+        ],
+        "front": [
+          139,
+          187,
+          412,
+          195
+        ],
+        "rear": [
+          212,
+          96,
+          345,
+          99
+        ],
+        "edges": [
+          241,
+          38,
+          318,
+          39
+        ],
+        "basisMm": {
+          "wheelbase": 2794,
+          "trackFront": 1803,
+          "trackRear": 1695,
+          "rear": 550,
+          "topR": 985,
+          "hubR": 330
+        },
+        "allowance": 95,
+        "note": "JH24 de Dalmas conservado. El borde de la aleta y las ruedas traseras se ven a ambos lados de la toma oval."
+      },
+      {
+        "source": 1,
+        "sha256": "fe9fe2d7218dda02a266201dcf1d97a53a398cbbbf29cad3b961d006a98483fd",
+        "view": "front",
+        "frame": [
+          585,
+          339
+        ],
+        "front": [
+          167,
+          217,
+          420,
+          217
+        ],
+        "rear": [
+          236,
+          140,
+          369,
+          141
+        ],
+        "edges": [
+          267,
+          87,
+          341,
+          87
+        ],
+        "basisMm": {
+          "wheelbase": 2794,
+          "trackFront": 1803,
+          "trackRear": 1695,
+          "rear": 550,
+          "topR": 985,
+          "hubR": 330
+        },
+        "allowance": 100,
+        "note": "Segunda toma frontal del ejemplar con Faure. Aberturas de radiador en los dos extremos del pontón."
+      }
+    ]
+  },
+  "1989-arrows-a11": {
+    "sources": [
+      "https://www.salracing.com/f1-cars-for-sale/2025/1/1989-arrows-a11-04",
+      "https://www.officinacaira.com/inventory/arrows-a11-02"
+    ],
+    "photo": {
+      "wingR": [
+        980,
+        65,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "afb883889f5956fcb09079fdc0d97d7f8c768de1bf9ad790748bb20b290df6c2",
+        "view": "rear",
+        "frame": [
+          620,
+          360
+        ],
+        "front": [
+          216,
+          223,
+          384,
+          221
+        ],
+        "rear": [
+          198,
+          269,
+          411,
+          266
+        ],
+        "edges": [
+          237,
+          185,
+          373,
+          184
+        ],
+        "basisMm": {
+          "wheelbase": 2844.8,
+          "trackFront": 1803,
+          "trackRear": 1676,
+          "rear": 600,
+          "topR": 990,
+          "hubR": 330
+        },
+        "allowance": 65,
+        "note": "A11-04 conservado, parte superior del plano alto entre las dos placas."
+      },
+      {
+        "source": 1,
+        "sha256": "a7b58af3a26a10addd3b138060811e6aa6d803787742bf2a51a20ec72be322d6",
+        "view": "rear",
+        "frame": [
+          620,
+          360
+        ],
+        "front": [
+          230,
+          222,
+          394,
+          222
+        ],
+        "rear": [
+          201,
+          270,
+          408,
+          269
+        ],
+        "edges": [
+          236,
+          196,
+          368,
+          195
+        ],
+        "basisMm": {
+          "wheelbase": 2844.8,
+          "trackFront": 1803,
+          "trackRear": 1676,
+          "rear": 600,
+          "topR": 990,
+          "hubR": 330
+        },
+        "allowance": 65,
+        "note": "Segunda unidad, A11-02. Rotulación USF&G sobre el flap."
+      }
+    ]
+  },
+  "1989-brabham-bt58": {
+    "sources": [
+      "https://www.photo-finish.co.uk/product-page/australian-gp-adelaide-south-australia-1989-stefano-modena-brabham-4",
+      "https://www.the-race.com/formula-1/the-best-underdog-f1-qualifying-laps-at-monaco/"
+    ],
+    "photo": {
+      "wingR": [
+        1005,
+        105,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "3ad5f2ee789ac2a11d84a5a3a9b5ebb31c7a5f9f4e30c75be28738922f0d944d",
+        "view": "distant",
+        "frame": [
+          585,
+          339
+        ],
+        "front": [
+          168,
+          187,
+          491,
+          183
+        ],
+        "rear": [
+          173,
+          171,
+          457,
+          169
+        ],
+        "edges": [
+          228,
+          45,
+          397,
+          45
+        ],
+        "basisMm": {
+          "wheelbase": 2794,
+          "trackFront": 1803,
+          "trackRear": 1676,
+          "rear": 535,
+          "topR": 1005
+        },
+        "allowance": 95,
+        "note": "Modena en Adelaida, dorsal 8. Borde de la hoja de arriba en la configuración con Nippon Shinpan."
+      },
+      {
+        "source": 1,
+        "sha256": "39149e8c2d55d857150affd4c65371ca80f9ddaaa6aaf9a433e8520d54575239",
+        "view": "distant",
+        "frame": [
+          585,
+          339
+        ],
+        "front": [
+          92,
+          260,
+          500,
+          260
+        ],
+        "rear": [
+          157,
+          211,
+          493,
+          209
+        ],
+        "edges": [
+          227,
+          84,
+          431,
+          84
+        ],
+        "basisMm": {
+          "wheelbase": 2794,
+          "trackFront": 1803,
+          "trackRear": 1676,
+          "rear": 535,
+          "topR": 1005
+        },
+        "allowance": 105,
+        "note": "Dorsal 7 de Mónaco. Las dos caras de la placa llevan GIOPTRON. Se aprecia solapamiento entre ruedas."
+      }
+    ]
+  },
+  "1989-coloni-c3": {
+    "sources": [
+      "https://ge.globo.com/motor/formula-1/blogs/f1-memoria/post/2020/10/14/dez-mais-os-pilotos-que-nunca-conseguiram-se-classificar-para-uma-corrida-de-formula-1.ghtml"
+    ],
+    "photo": {
+      "wingR": [
+        1060,
+        130,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "00c2cc0b50549e27c2a420ae98e3430bd1ab983776bdd614afb6639d7d396b15",
+        "view": "distant",
+        "frame": [
+          588,
+          341
+        ],
+        "front": [
+          161,
+          256,
+          504,
+          274
+        ],
+        "rear": [
+          93,
+          228,
+          390,
+          248
+        ],
+        "edges": [
+          140,
+          112,
+          330,
+          123
+        ],
+        "basisMm": {
+          "wheelbase": 2800,
+          "trackFront": 1810,
+          "trackRear": 1660,
+          "rear": 555,
+          "topR": 995
+        },
+        "allowance": 130,
+        "note": "Bertaggia, España. Toma del C3 de final de temporada, diferente del FC188B amarillo de Brasil."
+      }
+    ]
+  },
+  "1989-lola-lc88b": {
+    "sources": [
+      "https://www.gettyimages.co.uk/detail/news-photo/brazilian-grand-prix-jacarepagua-rio-de-janeiro-brazil-24-news-photo/2229457425"
+    ],
+    "photo": {
+      "wingR": [
+        985,
+        125,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "4864f965299268d635cb63c0ab13a5a671d1c873186e1f6fbafb942709b40c7d",
+        "view": "diameter",
+        "frame": [
+          825,
+          478
+        ],
+        "front": [
+          327,
+          407,
+          509,
+          412
+        ],
+        "rear": [
+          313,
+          396,
+          484,
+          405
+        ],
+        "edges": [
+          350,
+          329,
+          452,
+          337
+        ],
+        "basisMm": {
+          "guideDiameter": 660
+        },
+        "allowance": 125,
+        "note": "LAT 89 BRA 31, Jacarepaguá, dorsal 30. Alerón proporcionado a los diámetros visibles de las dos gomas traseras. Se aproxima el diámetro por la guía de la época de 660 mm. Sin cota publicada de vía para el LC88B.",
+        "rearTyresPx": [
+          69,
+          68
+        ]
+      }
+    ]
+  },
+  "1989-lotus-101": {
+    "sources": [
+      "https://schlegelmilch.ch/gallery/motor-racing/880/racing-years/879/1980s/838/1989/41",
+      "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/lotus/1152"
+    ],
+    "photo": {
+      "wingR": [
+        1035,
+        85,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "aabdb2d6efb2a8c6d9d3bb1a54187a4d0eed60a2e343bf7d1b219f0f28701a14",
+        "view": "distant",
+        "frame": [
+          620,
+          360
+        ],
+        "front": [
+          219,
+          224,
+          398,
+          215
+        ],
+        "rear": [
+          246,
+          228,
+          416,
+          218
+        ],
+        "edges": [
+          277,
+          159,
+          385,
+          153
+        ],
+        "basisMm": {
+          "wheelbase": 2900,
+          "trackFront": 1800,
+          "trackRear": 1650,
+          "rear": 575,
+          "topR": 1020
+        },
+        "allowance": 85,
+        "note": "89SM-B162. Piquet de espaldas en Imola. Escala de teleobjetivo, leve balanceo hacia la izquierda."
+      },
+      {
+        "source": 1,
+        "sha256": "6b7e7d85d2744dceb38255aa48097904962b5038142d3b56c253b71132e573ee",
+        "view": "front",
+        "frame": [
+          580,
+          336
+        ],
+        "front": [
+          139,
+          240,
+          322,
+          240
+        ],
+        "rear": [
+          198,
+          139,
+          360,
+          139
+        ],
+        "edges": [
+          233,
+          56,
+          333,
+          56
+        ],
+        "basisMm": {
+          "wheelbase": 2900,
+          "trackFront": 1800,
+          "trackRear": 1650,
+          "rear": 575,
+          "topR": 1020,
+          "hubR": 330
+        },
+        "allowance": 80,
+        "note": "Toma elevada de Nakajima en Mónaco. El borde de la aleta está por encima de las ruedas."
+      }
+    ]
+  },
+  "1989-rial-arc2": {
+    "sources": [
+      "https://racecarsdirect.com/Advert/Details/151730/1989-rial-arc2"
+    ],
+    "photo": {
+      "wingR": [
+        1055,
+        130,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "cf94d2b9ea3fb91e1adb70647d63b1bca6c93ee7a8c81cd7c05edc4e81902773",
+        "view": "rear",
+        "frame": [
+          620,
+          360
+        ],
+        "front": [
+          202,
+          94,
+          416,
+          95
+        ],
+        "rear": [
+          139,
+          235,
+          461,
+          236
+        ],
+        "edges": [
+          160,
+          133,
+          425,
+          133
+        ],
+        "basisMm": {
+          "wheelbase": 2800,
+          "trackFront": 1800,
+          "trackRear": 1600,
+          "rear": 570,
+          "topR": 960,
+          "hubR": 330
+        },
+        "allowance": 130,
+        "note": "Unidad conservada del ARC2, sol directo. Gran diferencia de escala entre los dos ejes."
+      }
+    ]
+  },
+  "1989-tyrrell-017b": {
+    "sources": [
+      "https://www.f1technical.net/f1db/cars/650/tyrrell-017b",
+      "https://www.carswp.com/images-tyrrell-017b-1989-62208.htm"
+    ],
+    "photo": {
+      "wingR": [
+        1045,
+        160,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "e80838d410b4ce345dd2c8c7e9a46a82ef79822dd22c573d886e63411b6a0959",
+        "view": "distant",
+        "frame": [
+          866,
+          502
+        ],
+        "front": [
+          679,
+          149,
+          633,
+          452
+        ],
+        "rear": [
+          160,
+          114,
+          129,
+          389
+        ],
+        "edges": [
+          41,
+          131,
+          34,
+          306
+        ],
+        "basisMm": {
+          "wheelbase": 2895,
+          "trackFront": 1808,
+          "trackRear": 1670,
+          "topR": 945
+        },
+        "allowance": 160,
+        "note": "Dorsal 4 azul sin patrocinio, planta. Se distinguen las puntas de las dos placas junto al margen izquierdo. Incertidumbre por corte y bajo número de píxeles."
+      },
+      {
+        "source": 1,
+        "sha256": "e348e19eba35fae36e0728f7b88bd3ddea34eacc7ae64ecea696350001f5b80a",
+        "view": "distant",
+        "frame": [
+          865,
+          502
+        ],
+        "front": [
+          239,
+          397,
+          586,
+          392
+        ],
+        "rear": [
+          337,
+          389,
+          650,
+          384
+        ],
+        "edges": [
+          407,
+          271,
+          600,
+          268
+        ],
+        "basisMm": {
+          "wheelbase": 2895,
+          "trackFront": 1808,
+          "trackRear": 1670,
+          "topR": 945
+        },
+        "allowance": 104,
+        "note": "Segunda toma con teleobjetivo del dorsal 4. Sobre el arco, las dos placas del ala son visibles de extremo a extremo. La rueda trasera derecha de la imagen aparece parcialmente detrás de la delantera."
+      }
+    ]
+  },
+  "1989-williams-fw13": {
+    "sources": [
+      "https://www.f1technical.net/f1db/cars/653/williams-fw13"
+    ],
+    "photo": {
+      "wingR": [
+        950,
+        135,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "6a0c3488b66b2b4d39e721df4161b82e2d9bf2f945b25e1b3a5473c655c31821",
+        "view": "distant",
+        "frame": [
+          588,
+          341
+        ],
+        "front": [
+          131,
+          203,
+          522,
+          209
+        ],
+        "rear": [
+          76,
+          159,
+          460,
+          160
+        ],
+        "edges": [
+          129,
+          38,
+          347,
+          45
+        ],
+        "basisMm": {
+          "wheelbase": 2921,
+          "trackFront": 1803,
+          "trackRear": 1676,
+          "topR": 995
+        },
+        "allowance": 135,
+        "note": "FW13, dorsal 5. Rotulación Canon parcialmente tapada por la toma horizontal. Parte superior de las dos placas."
+      }
+    ]
+  }
+}

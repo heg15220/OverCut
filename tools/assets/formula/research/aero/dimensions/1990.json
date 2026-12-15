@@ -1,0 +1,323 @@
+{
+  "1990-ags-jh24": {
+    "sources": [
+      "https://auto.vercity.ru/gallery/automobiles/ags/1989/ags_jh24/"
+    ],
+    "photo": {
+      "wingR": [
+        1050,
+        160,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "345371935c5080e3a05b29780872f4296567ffd2bf7ea8dbb4292c889e7bbda5",
+        "view": "distant",
+        "frame": [
+          866,
+          502
+        ],
+        "front": [
+          231,
+          350,
+          326,
+          385
+        ],
+        "rear": [
+          634,
+          321,
+          735,
+          359
+        ],
+        "edges": [
+          687,
+          229,
+          751,
+          248
+        ],
+        "basisMm": {
+          "wheelbase": 2794,
+          "trackFront": 1803,
+          "trackRear": 1695,
+          "rear": 510,
+          "topR": 980
+        },
+        "allowance": 160,
+        "note": "Interlagos. Distancia entre los vértices equivalentes del ala en escorzo. La rueda lejana queda en parte tras la carrocería."
+      }
+    ]
+  },
+  "1990-leyton-house-cg901": {
+    "sources": [
+      "https://www.motorsportmagazine.com/articles/single-seaters/f1/swedish-rockstar-restores-neweys-breakthrough-leyton-house-f1-car/",
+      "https://exclusivecarregistry.com/details/leyton-house/cg901/95386"
+    ],
+    "photo": {
+      "wingR": [
+        1055,
+        85,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "16266b09ff3b444fdd560360a80c944f556c24d5395d43b95fb122e104e193b6",
+        "view": "distant",
+        "frame": [
+          588,
+          341
+        ],
+        "front": [
+          57,
+          223,
+          515,
+          226
+        ],
+        "rear": [
+          89,
+          190,
+          490,
+          197
+        ],
+        "edges": [
+          175,
+          43,
+          418,
+          45
+        ],
+        "basisMm": {
+          "wheelbase": 2889,
+          "trackFront": 1810,
+          "trackRear": 1727,
+          "rear": 550,
+          "topR": 950
+        },
+        "allowance": 85,
+        "note": "CG901 conservado. Leyton House y logotipos BP. La pintura de referencia es la de pista."
+      },
+      {
+        "source": 1,
+        "sha256": "8aae08b67e713dafc017ef01fab15a8ebbd969b1b2d4b650e2aaba4fe771f098",
+        "view": "front",
+        "frame": [
+          588,
+          341
+        ],
+        "front": [
+          138,
+          215,
+          458,
+          223
+        ],
+        "rear": [
+          137,
+          176,
+          411,
+          184
+        ],
+        "edges": [
+          192,
+          61,
+          358,
+          67
+        ],
+        "basisMm": {
+          "wheelbase": 2889,
+          "trackFront": 1810,
+          "trackRear": 1727,
+          "rear": 550,
+          "topR": 950,
+          "hubR": 330
+        },
+        "allowance": 85,
+        "note": "Segunda vista de la misma familia de chasis. Comprobar la anchura frente a la del eje de atrás."
+      }
+    ]
+  },
+  "1990-minardi-m190": {
+    "sources": [
+      "https://commons.wikimedia.org/wiki/File:Minardi_M190_(rear_view-2).jpg",
+      "https://www.the-race.com/formula-1/every-minardi-f1-driver-ranked/"
+    ],
+    "photo": {
+      "wingR": [
+        980,
+        90,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "3cf31b2ad56ca9bac4633fde15e2ea198c3ae1beeffea8c0a41c16cab9ab9f68",
+        "view": "rear",
+        "frame": [
+          620,
+          360
+        ],
+        "front": [
+          202,
+          111,
+          414,
+          111
+        ],
+        "rear": [
+          123,
+          251,
+          494,
+          252
+        ],
+        "edges": [
+          164,
+          131,
+          453,
+          131
+        ],
+        "basisMm": {
+          "wheelbase": 2940,
+          "trackFront": 1800,
+          "trackRear": 1640,
+          "rear": 580,
+          "topR": 1035,
+          "hubR": 330
+        },
+        "allowance": 90,
+        "note": "M190 de museo sin espejo ni casco. Fuerte divergencia de las ruedas en la parte próxima a cámara."
+      },
+      {
+        "source": 1,
+        "sha256": "ac7e82f44a705e1ac97e30e6b1abbcb9e9d7a5a348964a328a73964cd30a171e",
+        "view": "distant",
+        "frame": [
+          648,
+          376
+        ],
+        "front": [
+          139,
+          169,
+          553,
+          192
+        ],
+        "rear": [
+          185,
+          146,
+          517,
+          156
+        ],
+        "edges": [
+          254,
+          17,
+          458,
+          22
+        ],
+        "basisMm": {
+          "wheelbase": 2940,
+          "trackFront": 1800,
+          "trackRear": 1640,
+          "rear": 580,
+          "topR": 1035
+        },
+        "allowance": 85,
+        "note": "Dorsal 24. Configuración de pista, vista frontal de las dos placas laterales."
+      }
+    ]
+  },
+  "1990-onyx-ore-1": {
+    "sources": [
+      "https://www.photo-finish.co.uk/product-page/testing-pre-season-jerez-spain-1990-jj-lehto-onyx-ore-1-onyx-04"
+    ],
+    "photo": {
+      "wingR": [
+        1050,
+        132,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "cdee7f458a416402d7096bdb1f372bde15f9e50b2304742444004bf994d0bd59",
+        "view": "inner",
+        "frame": [
+          865,
+          502
+        ],
+        "front": [],
+        "rear": [
+          99,
+          239,
+          673,
+          211
+        ],
+        "edges": [
+          141,
+          52,
+          623,
+          23
+        ],
+        "basisMm": {
+          "wheelbase": 2819,
+          "trackFront": 1816,
+          "trackRear": 1676,
+          "topR": 945,
+          "guideSection": 428
+        },
+        "allowance": 132,
+        "note": "Ensayo de Jerez. El encuadre de Lehto permite trazar las dos placas respecto a los hombros interiores de las ruedas traseras. Se usa una sección orientativa de 428 mm y una tolerancia amplia por la perspectiva entre el eje y el ala. El primer plano corta las ruedas delanteras."
+      }
+    ]
+  },
+  "1990-williams-fw13b": {
+    "sources": [
+      "https://www.photo-finish.co.uk/product-page/italian-grand-prix-autodromo-monza-italy-1990-thierry-bo-williams-04"
+    ],
+    "photo": {
+      "wingR": [
+        1015,
+        115,
+        0
+      ]
+    },
+    "rearSpan": [
+      {
+        "source": 0,
+        "sha256": "2bc33db146ddea90298c1d49a06c429c1c3469a04c4859891fb63b1551766f4b",
+        "view": "distant",
+        "frame": [
+          620,
+          360
+        ],
+        "front": [
+          146,
+          212,
+          470,
+          222
+        ],
+        "rear": [
+          219,
+          201,
+          510,
+          211
+        ],
+        "edges": [
+          289,
+          88,
+          465,
+          94
+        ],
+        "basisMm": {
+          "wheelbase": 2921,
+          "trackFront": 1803,
+          "trackRear": 1676,
+          "rear": 555,
+          "topR": 985
+        },
+        "allowance": 115,
+        "note": "Boutsen en Monza. Ala de poca incidencia y toma transversal en el capó, ojos de la suspensión visibles."
+      }
+    ]
+  }
+}

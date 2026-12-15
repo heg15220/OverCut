@@ -1,0 +1,46 @@
+{
+  "2019-renault-rs19": {
+    "sources": [
+      "https://www.cr-images.de/events_gallery.php?event=2019_04&page=5#2019_04_222"
+    ],
+    "tipCheck": {
+      "sha256": "5ccb8f4350047e6d6d31052219bed7e33e786fe4212ac9182a36f8449fd9e03e",
+      "frame": [
+        551,
+        287
+      ],
+      "feetPx": [
+        192,
+        446
+      ],
+      "outsidePx": [
+        193,
+        443
+      ],
+      "allowance": 80,
+      "note": "Segunda lectura frontal del extremo curvado del patín respecto a los hombros delanteros. Tolerancia ampliada por perspectiva y deformación."
+    }
+  },
+  "2019-toro-rosso-str14": {
+    "sources": [
+      "https://www.cr-images.de/events_gallery.php?event=2019_04&page=5#2019_04_228"
+    ],
+    "tipCheck": {
+      "sha256": "2e4d116438c77a4e7ff374267885151fb3d60beb29379e92bda5495bcb3cf585",
+      "frame": [
+        551,
+        287
+      ],
+      "feetPx": [
+        188,
+        450
+      ],
+      "outsidePx": [
+        188,
+        448
+      ],
+      "allowance": 80,
+      "note": "Segunda lectura frontal del extremo curvado del patín respecto a los hombros delanteros. Tolerancia ampliada por perspectiva y deformación."
+    }
+  }
+}

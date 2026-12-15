@@ -45,6 +45,8 @@
     ],
     "notes": "Quilla doble de sección grande y abertura central muy marcada. En el A23 el alerón delantero se curva hacia el suelo entre dos puntales naranja. Perfil negro elevado en los costados del morro, dos entradas angulosas en los pontones y placa de carga delantera alta y corta. Aros de las llantas naranjas. En Francia se ve la distribución del texto sobre el lateral.",
     "wheelbaseM": 3.08,
+    "lengthM": 4.52,
+    "widthM": 1.8,
     "sources": [
       {
         "url": "https://www.autosport.com/general/news/2002-french-gp-ii-4969550/4969550/",
@@ -122,6 +124,11 @@
         "url": "https://www.f1technical.net/f1db/cars/852/arrows-a23",
         "views": [],
         "note": "Explicación del montaje de la suspensión delantera."
+      },
+      {
+        "url": "https://www.forix.com/8w/6thgear/f102.html",
+        "views": [],
+        "note": "6th Gear. Inventario de patrocinadores y socios de Arrows en 2002, incluido Lost Boys."
       }
     ]
   },
@@ -168,7 +175,7 @@
     "special": [
       "pod-winglets"
     ],
-    "notes": "F2001B de las primeras pruebas de 2002. Morro curvado con caída muy marcada, pilones cortos, entrada triangular y pontón de hombro alto del F2001. La librea ya lleva el gran anillo blanco de Vodafone sobre rojo y el panel blanco en el deflector. Dimensiones de referencia del F2001, sin utilizar la geometría del posterior F2002.",
+    "notes": "F2001B de las primeras pruebas de 2002. Morro curvado con caída muy marcada, pilones cortos, entrada triangular y pontón de hombro alto del F2001. La librea ya lleva el gran anillo blanco de Vodafone sobre rojo y el panel blanco en el deflector. Dimensiones de referencia del F2001, sin utilizar la geometría del posterior F2002. El deflector blanco sube en curva desde la boca del radiador hasta poco antes de la rueda, con un fino trazo rojo en el extremo inferior.",
     "wheelbaseM": 3.01,
     "lengthM": 4.445,
     "widthM": 1.796,
@@ -294,7 +301,7 @@
       "triple-keel",
       "pod-winglets"
     ],
-    "notes": "Evolución estrenada en Silverstone. Revisados el plano delantero, los deflectores, el suelo y el carenado del motor. El deflector lateral mantiene la insignia diagonal de Beck’s y el pontón lleva una pastilla blanca con filete rojo. Las tomas en pista fijan la variante y la unidad R3 de colección sirve como guía de la zona del difusor. Se conserva la disposición delantera de tres quillas del R3.",
+    "notes": "Evolución estrenada en Silverstone. Revisados el plano delantero, los deflectores, el suelo y el carenado del motor. El deflector lateral mantiene la insignia diagonal de Beck’s y el pontón lleva una pastilla blanca con filete rojo. Las tomas en pista fijan la variante y la unidad R3 de colección sirve como guía de la zona del difusor. Se conserva la disposición delantera de tres quillas del R3. La punta cae hasta poco más de media rueda frente al borde del deflector, tomando el eje del perfil próximo de Spa como referencia.",
     "wheelbaseM": 3.19,
     "sources": [
       {

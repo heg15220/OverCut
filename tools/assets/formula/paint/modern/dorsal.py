@@ -15,8 +15,9 @@ class Fin:
                        else .075 if full else x*.23)
         upper=d.form.get('sailZ',peak-.054 if full else peak-.126 if d.fin=='cut' else peak-.267)
         crown=max(upper+.019,peak)
+        end=d.form.get('uvFinTail',end)
         length=x-.139-end
-        height=crown-upper+.341
+        height=crown-d.form.get('uvFinSill',upper-.341)
         sill=min(d.podTop-.031,peak-.162)
         self.brush=brush
         self.left=brush.left

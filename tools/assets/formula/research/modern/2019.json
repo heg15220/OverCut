@@ -20,7 +20,10 @@
       "rearEnd": "second",
       "mirror": "dark",
       "halo": "second",
-      "rim": "dark"
+      "rim": "matte",
+      "uvCowlSill": 0.267,
+      "spanFlaps": true,
+      "sill": "base"
     },
     "labels": {
       "side": "",
@@ -174,7 +177,10 @@
       "rearEnd": "dark",
       "mirror": "second",
       "halo": "carbon",
-      "rim": "silver"
+      "rim": "alloy",
+      "uvCowlSill": 0.267,
+      "spanFlaps": true,
+      "sill": "dark"
     },
     "labels": {
       "side": "HAAS",
@@ -326,7 +332,7 @@
       "rearEnd": "second",
       "mirror": "dark",
       "halo": "dark",
-      "rim": "dark",
+      "rim": "black",
       "sill": "dark",
       "spanFlaps": true,
       "uvCowlSill": 0.282
@@ -485,18 +491,21 @@
       "cover": "second",
       "fin": "second",
       "frontWing": "base",
-      "rearWing": "accent",
+      "rearWing": "dark",
       "frontEnd": "dark",
       "rearEnd": "dark",
       "mirror": "accent",
       "halo": "base",
-      "rim": "dark"
+      "rim": "matte",
+      "uvCowlSill": 0.267,
+      "spanFlaps": true,
+      "sill": "dark"
     },
     "labels": {
       "side": "PETRONAS",
       "cover": "Qualcomm",
       "nose": "TOMMY HILFIGER",
-      "rear": "PETRONAS",
+      "rear": "",
       "front": "PETRONAS SYNTIUM",
       "endplate": "EPSON",
       "cockpit": "AMG"
@@ -647,8 +656,9 @@
       "rearEnd": "second",
       "mirror": "silver",
       "halo": "white",
-      "rim": "dark",
-      "sill": "dark"
+      "rim": "black",
+      "sill": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "BWT",
@@ -803,7 +813,7 @@
       "rearEnd": "dark",
       "mirror": "dark",
       "halo": "dark",
-      "rim": "dark",
+      "rim": "matte",
       "sill": "dark"
     },
     "labels": {
@@ -955,7 +965,7 @@
       "rearEnd": "accent",
       "mirror": "base",
       "halo": "base",
-      "rim": "silver",
+      "rim": "steel",
       "sill": "base",
       "spanFlaps": true,
       "uvCowlSill": 0.282
@@ -1110,7 +1120,10 @@
       "rearEnd": "dark",
       "mirror": "dark",
       "halo": "base",
-      "rim": "dark"
+      "rim": "black",
+      "spanFlaps": true,
+      "frontFlap": "second",
+      "flapRear": "dark"
     },
     "labels": {
       "side": "Rexona",
@@ -1242,6 +1255,11 @@
         "url": "https://formula1-data.com/article/f1-wheelbase-and-rake-2019",
         "views": [],
         "note": "Estimación de la distancia entre ejes a partir de las mediciones publicadas de 2019. No es una cota oficial."
+      },
+      {
+        "url": "https://www.motorsport.com/f1/news/williams-bargeboard-package-silverstone-updates/4492508/",
+        "views": [],
+        "note": "Nuevo paquete de deflectores en Silverstone. Solo se usa para contrastar la configuración anterior."
       }
     ]
   }

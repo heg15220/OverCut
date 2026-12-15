@@ -35,7 +35,11 @@ function validate(rec) {
   for (const [k,c] of Object.entries(rec.paint)) {
     if (k==='spanFlaps') assert.equal(typeof c,'boolean');
     else if (k==='uvCowlSill') assert.ok(Number.isFinite(c)&&c>0&&c<.776);
-    else assert.ok(colour.test(c)||'base second accent dark carbon silver white black gold'.split(' ').includes(c),k+' '+c);
+    else {
+      const standard = 'base second accent dark carbon silver white black gold'.split(' ');
+      const rim = 'alloy brushed graphite steel matte'.split(' ');
+      assert.ok(colour.test(c)||standard.includes(c)||(k==='rim'&&rim.includes(c)),k+' '+c);
+    }
   }
   for (const label of Object.values(rec.labels)) assert.equal(typeof label,'string');
   for (const [k,v] of Object.entries(rec.shape)) assert.ok(fields[k]?.split(' ').includes(v) || (k.endsWith('M') && Number.isFinite(v)),k+' '+v);
@@ -70,6 +74,7 @@ function save(id,rec){
 const required = catalog.filter(c=>c.year>=2010&&!c.existing);
 if (process.argv.includes('--audit')) {
   const totals=Object.fromEntries(Object.values(views).map(k=>[k,0]));
+  const hashes=new Map();
   let images=0;
   const missing=[];
   for (const {id,year} of required) {
@@ -77,9 +82,19 @@ if (process.argv.includes('--audit')) {
     if (!rec){missing.push(id);continue;}
     const found=validate(rec);
     for (const v of found) totals[v]++;
-    images+=rec.sources.filter(s=>s.image).length;
+    for (const {image,sha256} of rec.sources) {
+      if (!image) continue;
+      images++;
+      // Comparison shots can legitimately include two cars. Flag a reused
+      // photograph so a view from another year is not counted silently.
+      if (hashes.has(sha256)) {
+        console.warn('Check shared image',sha256.slice(0,16),hashes.get(sha256),id);
+      } else {
+        hashes.set(sha256,id);
+      }
+    }
   }
-  console.log({records:required.length-missing.length,images,totals,missing});
+  console.log({records:required.length-missing.length,images,uniqueImages:hashes.size,totals,missing});
   if(missing.length)process.exitCode=1;
 } else {
   for(const entry of [JSON.parse(fs.readFileSync(0,'utf8'))].flat()){

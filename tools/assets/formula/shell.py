@@ -1,5 +1,6 @@
 """Parametric rolling chassis. Surfaces use each car's own frame stations, not an affine reskin."""
 from math import cos, sin, pi, tau, sqrt
+from bisect import bisect_right
 from surface import SIDES, samples, arc, mix, smooth, ratio, signed, spline, sat
 
 
@@ -22,7 +23,7 @@ def front_height(d):
     return .556 if d.active else .571
 
 
-def nose_ports(p,d,roof,base,root,tip):
+def nose_ports(p,d,roof,base,root,tip,project):
     """Make actual passages from the top skin down through the nose. The
     front and bottom holes lie at different stations so the ducts turn aft."""
     count=(len(roof[0])-1)//2
@@ -41,7 +42,7 @@ def nose_ports(p,d,roof,base,root,tip):
         def patch(ys,xx):
             low,high=xx
             def decal(pt,u,v):
-                return (1.-mix(low,high,u)/(count*2),ratio(pt[1],tip,root))
+                return project(pt,1.-mix(low,high,u)/(count*2))
             if label=='@nose':
                 p.grid(label,[row[low:high+1] for row in ys],uv=decal)
             else:
@@ -92,7 +93,7 @@ def nose_shell(d):
         off=.042
     if d.feature('walrus'):
         off=.427
-    tip=d.noseY-d.form.get('tipSetback',off)
+    tip=(d.wingY if d.feature('walrus') else d.noseY)-d.form.get('tipSetback',off)
     bend=root+(wb-root)*.61
     hx=.11
     if historic:
@@ -118,10 +119,11 @@ def nose_shell(d):
         tz=.209
     hx=d.form.get('tipWidth',hx*(.86 if early or d.venturi else .935))
     tz=d.form.get('tip',tz-(.017 if early else .018 if high else 0))
-    c=.263 if d.old else .284
+    c=d.form.get('scuttleWidth',526 if d.old else 568)*.0005
     # y, half beam, bottom, crown and superellipse exponent
     beam=d.form.get('noseBeam',.185 if early else .20 if d.year<1994 else .198 if not d.venturi else .164)
-    row=[(root,c,.099,z0,.51),(mix(root,bend,.32),c-.021,.154 if not early else .087,
+    sill=d.floorZ+.001*d.form['scuttleBottom'] if 'scuttleBottom' in d.form else .099
+    row=[(root,c,sill,z0,.51),(mix(root,bend,.32),c-.021,.154 if not early else .087,
                                 z0-.014,.52),(bend,mix(c,beam,.708),.259 if high else .175 if not early else .085,
                                                mix(z0,anch,.54),.58)]
     low=.301 if high else .208 if not early else .074
@@ -136,7 +138,16 @@ def nose_shell(d):
             (mix(root,wb,.521),mix(c,beam,.561),low*.97,mix(crest,anch,.387),.495)]
     row.append((wb-.16,beam+.012,low*.951,anch+(.052 if early else .016),.534))
     row.append((wb,beam,low,anch,.564))
-    if ty=='stepped':
+    if 'stepTrace' in d.form:
+        # A local step before the prescribed section at XF+150. Store
+        # offsets from XF and full widths in mm, like chassisLoft.
+        steps=d.form['stepTrace']
+        if (not steps or steps[0][0]<1 or steps[-1][0]>140 or
+                any(b[0]-a[0]<1 for a,b in zip(steps,steps[1:]))):
+            raise ValueError(f'{d.id} invalid XF step stations')
+        row.extend((wb+y*.001,w*.0005,d.floorZ+b*.001,d.floorZ+t*.001,k)
+                   for y,w,b,t,k in steps)
+    elif ty=='stepped':
         step=wb+.048
         row.extend([(step,.203,low+.02,anch-.002,.58),
                     (step+.026,.198,low+.025,anch-.062,.61),(step+.087,.192,low+.032,anch-.07,.624)])
@@ -197,16 +208,46 @@ def nose_shell(d):
         # Rounder transverse section, fading out on the way back to the tub.
         row=[(y,w,b,t,mix(a,d.form['roundNose'],smooth((y-root)/(wb-root))))
              for y,w,b,t,a in row]
-    row=spline(sorted(row),d.level(4,2,1))
+    if 'noseTrace' in d.form:
+        # 2015–21, measured Z from the reference plane. Keep the 50 and
+        # 150 mm shoulders exact even at distance. The first section is
+        # relative to XF, the D-D and E-E sections relative to the tip.
+        # Their width is the complete cross-section, not a half-beam.
+        forward=d.form['noseTrace']
+        if (forward[-1][0]!=0 or not {50,150}.issubset({a[0] for a in forward}) or
+                any(a[0]<=b[0] for a,b in zip(forward,forward[1:])) or
+                tip-.001*forward[0][0]<=wb+.150):
+            raise ValueError(f'{d.id} invalid nose stations')
+        row=[st for st in row if st[0]<=wb+.140]
+        width,lower,upper,exponent=d.form['noseRoot']
+        row.append((wb+.150,width*.0005,d.floorZ+.001*lower,
+                    d.floorZ+.001*upper,exponent))
+        for offset,width,lower,upper,exponent in forward:
+            row.append((tip-.001*offset,width*.0005,d.floorZ+.001*lower,
+                        d.floorZ+.001*upper,exponent))
+    from forebody import fair, crown, angle_table, close_tip
+    row=close_tip(d,fair(d,row,root,wb,tip))
     d.guide['nose']=row
     # Top, sides and lower surface have separate UV islands. Join them on the
     # shoulders of the tub. This keeps the writing perpendicular at a low camera angle.
-    wcount=d.level(16,10,5)
+    wcount=d.level(18,10,6)
     topangle=pi*.238 if not early else pi*.28
+    top,flank,belly=angle_table(wcount,topangle,d.feature('nostril-nose'))
+    half_angles=top+flank[1:]+belly[1:]
+    d.guide['noseAngles']=half_angles
     def vertex(st,a):
         y,half,b,t,exp=st
-        x=half*signed(sin(a),exp)
-        h=mix(b,t,.5+.5*signed(cos(a),exp))
+        x,_,h=crown(st,a)
+        if 'thumbShoulder' in d.form:
+            # The central tab extends below the shoulders that join the
+            # pylons. Return to the unmodified stock sections at D-D,
+            # before E-E and at the actual pylon landing. This raises the
+            # cheek only, keeping a flow channel on each side of the tab.
+            inner,lift,edge=d.form['thumbShoulder']
+            dist=tip-y
+            span=smooth((dist-.050)/.034)*smooth((edge-dist)/.032)
+            side=smooth((abs(x)-inner)/.022)
+            h+=span*side*lift*(1.-.887*(h-b)/(t-b))
         if d.feature('nose-ridges') and cos(a)>.34:
             # A broad V section viewed from the front. Blend into the existing
             # shoulder at the removable nose joint and the raised cockpit rim.
@@ -215,22 +256,38 @@ def nose_shell(d):
             ridge=max(0.,1.-abs(abs(x)/half-.685)*3.211)**1.409
             h+=d.form.get('ridgeHeight',.039)*span*(ridge-.197*lane)
         return (x,y,h)
-    roof=[[vertex(st,a) for a in arc(wcount*2,-topangle,topangle)] for st in row]
-    underside=[[vertex(st,a) for a in arc(wcount*2 if d.feature('nostril-nose') else wcount,pi*.76,pi*1.24)] for st in row]
+    roof=[[vertex(st,a) for a in [-a for a in top[:0:-1]]+top] for st in row]
+    # Project in plan on each measured shoulder, including where the
+    # texture continues over a duct. Angular UVs over a superellipse
+    # stretch the centre of numerals and wordmarks and pinch the edges.
+    stations=[r[-1][1] for r in roof]
+    breadth=[r[-1][0] for r in roof]
+    def project(point,angular):
+        x,y,_=point
+        if d.form.get('roofProjection',True):
+            i=min(len(stations)-2,max(0,bisect_right(stations,y)-1))
+            half=mix(breadth[i],breadth[i+1],ratio(y,stations[i],stations[i+1]))
+            angular=sat(.5-.5*x/max(1e-6,half))
+        return angular,ratio(y,tip,root)
+    underside=[[vertex(st,a) for a in belly+[-a for a in belly[-2::-1]]] for st in row]
+    skin_start=len(p.pts)
     if d.feature('nostril-nose'):
-        nose_ports(p,d,roof,underside,root,tip)
+        nose_ports(p,d,roof,underside,root,tip,project)
     elif d.finish.asymmetric:
         for s in SIDES:
             patch=[r[:wcount+1] if s<0 else r[wcount:] for r in roof]
-            p.grid(d.finish.side('@nose',s),patch,uv=lambda v,u,t:(1-u*.5 if s<0 else .5-u*.5,ratio(v[1],tip,root)))
+            p.grid(d.finish.side('@nose',s),patch,uv=lambda v,u,t:project(v,1-u*.5 if s<0 else .5-u*.5))
     else:
-        p.grid('@nose',roof,uv=lambda v,u,t:(1-u,ratio(v[1],tip,root)))
+        p.grid('@nose',roof,uv=lambda v,u,t:project(v,1-u))
+    p.continuous(skin_start)
     for s in SIDES:
-        angles=arc(wcount,s*topangle,s*pi*.76)
+        angles=[s*a for a in flank]
+        skin_start=len(p.pts)
         side=[[vertex(st,a) for a in angles] for st in row]
         p.grid(d.finish.side('@tub',s),side,flip=s<0,
                uv=lambda v,u,t:(ratio(v[1],root,tip) if s>0 else ratio(v[1],tip,root),1-u),
                shade=lambda p,u,v:1-.23*u*u)
+        p.continuous(skin_start)
         if d.lod==0:
             # Removable nose seam, fasteners, radio aerial and timing loop.
             for yi in (wb-.121,wb+.039):
@@ -242,9 +299,12 @@ def nose_shell(d):
                     x,y,z=vertex(st,s*angle)
                     p.rod('alloy',(x-.003*s,y,z-.003),(x+.002*s,y,z+.002),.0042,steps=8)
     if not d.feature('nostril-nose'):
+        skin_start=len(p.pts)
         p.grid('weave',underside,tile=(4,13),shade=lambda *a:.65)
+        p.continuous(skin_start)
     # The right-hand cross section runs clockwise in XZ. Its normal is +Y.
-    section=lambda st:[vertex(st,a) for a in arc(2*wcount,0,tau)[:-1]]
+    full=half_angles+[-a for a in half_angles[-2:0:-1]]
+    section=lambda st:[vertex(st,a) for a in full]
     if d.feature('central-inlet-nose','nose-bleed'):
         faces=section(row[-1])
         axis=tz-fh*.093
@@ -259,9 +319,19 @@ def nose_shell(d):
         p.poly('shadow',lip[-1][:-1])
         if d.feature('central-inlet-nose') and not d.lod:
             p.box('carbon',(0,tip-.029,axis),(.003,.051,fh*.488),.001)
-    else:
+    elif d.feature('walrus'):
         p.poly('nose',section(row[-1]))
-    p.poly('matte',section(row[0]),True)
+    else:
+        # A painted, smooth pole shares the last ring of the three UV charts.
+        # A flat, separately shaded polygon here looked like a button on the tip.
+        start=len(p.pts)
+        edge=section(row[-1])
+        pole=(0.,tip,(row[-1][2]+row[-1][3])*.5)
+        for a,b in zip(edge,edge[1:]+edge[:1]):
+            side=1 if a[0]+b[0]>0 else -1
+            p.poly(d.finish.side('@nose',side),[a,b,pole],uvs=[(.5,0.)]*3)
+            p.sm[-1]=True
+        p.continuous(start)
     if d.feature('s-duct','naca-pair'):
         def plane(y,a):
             i=next((i for i in range(len(row)-1) if row[i+1][0]>y),len(row)-2)
@@ -299,7 +369,7 @@ def nose_shell(d):
             panels.append(path)
         p.grid('shadow',[r[:3] for r in panels],flip=True)
         p.grid('@nose',[r[2:] for r in panels],flip=True,
-               uv=lambda v,u,t:(.5-(t-.5)*d.form.get('ductAngle',.489)/topangle,ratio(v[1],tip,root)))
+               uv=lambda v,u,t:project(v,.5-(t-.5)*d.form.get('ductAngle',.489)/topangle))
         p.hose('raw',[r[2] for r in panels],.00124,steps=6)
     if d.feature('nose-spacer'):
         for target in (wb-.153,wb-.091):
@@ -323,12 +393,12 @@ def nose_shell(d):
             tipZ=z+(.089 if d.year<1994 else .18 if i==0 else .106)
             p.rod('black',(off,yy,z),(off,yy,z+.022),.013,.009,steps=9)
             p.rod('raw',(off,yy,z+.02),(off,yy-.017,tipZ),.0025,.0016,steps=6)
-        if d.year>1993:
+        if d.year>1993 and d.form.get('pitot',True):
             at=min(row,key=lambda r:abs(r[0]-(wb+.298)))
             z=at[3]-.002
             p.rod('steel',(0,at[0],z),(0,at[0]-.008,z+.064),.0048,.0028,steps=7)
             p.rod('steel',(0,at[0]-.024,z+.064),(0,at[0]+.098,z+.064),.0027,.00155,steps=7)
-    if d.year>=2000:
+    if d.year>=2000 and d.form.get('noseCameras',True):
         for s in SIDES:
             st=min(row,key=lambda r:abs(r[0]-(tip-.25)))
             z=mix(st[2],st[3],.55)
@@ -346,10 +416,13 @@ def nose_shell(d):
 
 
 def tub(d):
+    from flanks import land
+    from forebody import scuttle
     p=d.part('Monocoque • safety cell')
+    skin=d.part('Monocoque • nose')
     rear=d.backY
     front=d.dashY
-    w=.263 if d.old else .284
+    w=d.form.get('scuttleWidth',526 if d.old else 568)*.0005
     # Rear section transitions into both head pads. The rising cockpit sides are
     # continuous with the upper lip; leave a real opening all the way to the seat.
     z=d.coaming
@@ -359,7 +432,7 @@ def tub(d):
            (d.headY+.107,.304,.083,h,.178),(d.headY+.273,.304,.086,mix(h,z,.72),.193),
            (front-.126,w+.016,.092,z+.009,.193),(front-.071,w+.009,.092,z+.007,.167),
            (front-.042,w+.003,.096,z+.004,.127),(front-.027,w,.099,z+.002,.061),
-           (front-.016,w,.099,z+.002,.018),(front+.018,w-.009,.106,z-.014,.002)]
+           (front-.023,w,.099,z,.002)]
     if 'cabinHalf' in d.form:
         width=d.form['cabinHalf']
         guide=[(y,w+(width-.193)*gap/.193,b,t,gap*width/.193) for y,w,b,t,gap in guide]
@@ -370,25 +443,25 @@ def tub(d):
             section=[(s*x,y,zz) for x,zz in ((gap,t-.018),(gap+.012,t-.006),(gap+.023,t),
                          (mix(gap,half,.61),t-.0006),(half-.031,t-.009),(half-.009,t-.027),(half,t-.064),
                          (half-.003,mix(t,b,.61)),(.94*half,b+.059),(.866*half,b+.017),(.75*half,b),(0,b))]
-            m=smooth((y-front+.088)/.071)
-            # Blend directly into the nose's superelliptical section. Last ring
-            # terminates inside the nose to eliminate the old daylight at the scuttle.
-            if m:
-                angles=(.001,.032,.085,.401,.687,.855,1.019,1.67,2.139,2.502,2.744,pi)
-                section=[(mix(x,s*half*signed(sin(a),.51),m),y,
-                    mix(zz,mix(b,t,.5+.5*signed(cos(a),.51)),m)) for (x,y,zz),a in zip(section,angles)]
-            rows.append(section)
+            section=scuttle(d,section,s,y)
+            rows.append(land(d,section))
             if gap>.024:
-                lip.append((s*(gap+.002),y,t-.013))
+                x,_,end=section[0]
+                lip.append((x+s*.002,y,end+.005))
             inside.append([(s*x,y,zz) for x,zz in ((.05,b+.023),(gap*.965,b+.066),(gap*.964,t-.045))]+section[:1])
-        p.grid(d.finish.side('@cockpit',s),rows,flip=s<0,
+        skin_start=len(skin.pts)
+        skin.grid(d.finish.side('@cockpit',s),rows,flip=s<0,
                uv=lambda q,u,v:(ratio(q[1],rear,front) if s>0 else ratio(q[1],front,rear),
-                   ratio(q[2],min(h-.151,d.podTop-.012),h+.009)),shade=lambda p,u,v:1-.35*u*u)
+                   ratio(q[2],d.form.get('uvCockpitSill',min(h-.151,d.podTop-.012)),h+.009)),
+               shade=lambda p,u,v:1-.35*u*u)
+        skin.continuous(skin_start)
         p.grid('weave',inside,flip=s<0,tile=(3.6,7),shade=lambda p,u,v:.12+.88*u*u)
         if d.lod<2:
             p.hose('velvet',lip,.008,steps=8)
-    p.box('shadow',(0,(front+rear)/2,.102),(.42,front-rear+.012,.044))
-    p.box('matte',(0,front-.019,(z+.1)*.5-.011),(.443,.033,z-.102),.014)
+    cushion=.122 if d.venturi else .102
+    p.box('shadow',(0,(front+rear)/2,cushion),(.42,front-rear+.012,.044))
+    lift=.027 if d.venturi else 0
+    p.box('matte',(0,front-.019,(z+.1+lift)*.5-.011),(min(.443,w*1.65),.033,z-.102-lift),.014)
     p.box('matte',(0,rear+.006,(h+.1)*.5-.027),(.46,.058,h-.108),.014)
     if not d.old:
         # Splitter below the driver's legs. The keel itself uses the actual
@@ -397,7 +470,7 @@ def tub(d):
             p.box('carbon',(0,front+.021,.095),(.118,.351,.089),.021)
         if d.year>=2010:
             p.box('carbon',(0,d.wb-.291,.184),(.071,.496,.129),.021)
-    if d.lod<2 and d.year>=2000:
+    if d.lod<2 and 2000<=d.year<2022:
         for s in SIDES:
             for i in range(2 if d.year<=2016 else 3):
                 y=front+.186+i*.138
@@ -418,6 +491,8 @@ def cooling_mouth(p,d,centre,wr,hr,style,face,shell='cover'):
     x,y,z=centre
     n=d.level(36,20,10)
     exponent=.58 if style in ('square','split') else .87 if style=='oval' else 1.
+    if face=='duct' and abs(x)<.001:
+        exponent=d.form.get('intakeRound',exponent)
     def ring(frac,dist):
         points=[]
         for a in arc(n):
@@ -427,7 +502,17 @@ def cooling_mouth(p,d,centre,wr,hr,style,face,shell='cover'):
                 v=.95*v-.15*u*u
             points.append((x+u*wr*frac,y+dist+v*.011,z+v*hr*frac))
         return points
-    lips=[ring(f,h) for f,h in [(1.13,-.134),(1.035,-.038),(1.,-.009),(.968,.001),(.89,.0045),(.846,0)]]
+    # Keep the trailing ring seated on the cowl even when the airbox
+    # projects above the driver. This includes the paired and stacked ducts.
+    seat=-.134
+    if face=='duct' and shell!='pod':
+        seat-=max(0.,d.form.get('intakeLead',0.))
+    lips=[ring(f,h) for f,h in [(1.13,seat),(1.035,-.038),(1.,-.009),(.968,.001),(.89,.0045),(.846,0)]]
+    if face=='duct' and shell!='pod':
+        if abs(x)<.001 and not d.feature('stacked-airbox'):
+            from cowling import fair_intake
+            lips=fair_intake(d,lips)
+        d.guide.setdefault('intakeRings',[]).append(lips)
     if d.finish.asymmetric and abs(x)<.001:
         p.grid('cover+',[ring[:n//2+1] for ring in lips])
         p.grid('second',[ring[n//2:] for ring in lips])
@@ -594,29 +679,37 @@ def roll_hoop(d,p):
         for s in SIDES:
             cooling_mouth(p,d,(s*(rx+.037),y-.062,z-.121),.046,.043,'oval','shadow','cover')
     y-=d.form.get('intakeLead',0)
-    if d.form.get('cameraStem') and d.year<1998:
+    if d.form.get('cameraStem') and d.year<1998 and not d.form.get('cameraMast'):
         # Upright single camera on the early cars, before the horizontal T-pod.
-        height=d.form['cameraStem']
-        p.box('cover',(0,y-.089,z+height*.31),(.039,.118,height+.044),.012)
+        height=getattr(d,'mast',d.form['cameraStem'])
+        offset=len(p.pts)
+        p.box('cover',(0,y-.089,z+height*.5-.036),(.039,.118,height+.044),.012)
         p.box('graphite',(0,y-.074,z+height-.009),(.045,.127,.047),.012)
         p.rod('visor',(0,y-.018,z+height-.009),(0,y-.002,z+height-.009),.014,steps=14)
+        d.camera_range=(p.name,offset,len(p.pts))
     if d.year>=1998:
         # Camera mount, fairing, optical barrel, retaining screws.
         cy=y-d.form.get('cameraY',.092)
-        cz=z+d.form.get('camHeight',.064)
-        p.box('carbon',(0,cy,(z-.025+cz)*.5),(.041,.072,cz-z+.039),.009)
-        p.box('black',(0,cy,cz),(.25 if d.year>=2000 else .144,.068,.045),.014)
+        cz=z+d.camera_height
+        p.box(d.form.get('cameraFoot','carbon'),(0,cy,(z-.025+cz)*.5),(.041,.072,cz-z+.039),.009)
+        tone=d.form.get('cameraTone')
+        height=d.form.get('cameraThickness',.051)
+        width=d.form.get('cameraWidth',.25 if d.year>=2000 else .144)
+        scale=min(1.,height/.051)
+        p.box(tone or 'black',(0,cy,cz),(width,.068,height-.006),min(.014,height*.326))
         for s in SIDES:
-            xx=s*(.103 if d.year>=2000 else .058)
-            p.box('matte',(xx,cy-.001,cz-.001),(.048,.074,.051),.009)
-            p.rod('steel',(xx,cy+.026,cz),(xx,cy+.044,cz),.014,.011,steps=12)
-            p.rod('visor',(xx,cy+.04,cz),(xx,cy+.048,cz),.008,steps=10)
+            xx=s*(width*.5-(.022 if d.year>=2000 else .014))
+            p.box(tone or 'matte',(xx,cy-.001,cz-.001),(.048,.074,height),.009*scale)
+            p.rod('steel',(xx,cy+.026,cz),(xx,cy+.044,cz),.014*scale,.011*scale,steps=12)
+            p.rod('visor',(xx,cy+.04,cz),(xx,cy+.048,cz),.008*scale,steps=10)
         if not d.lod:
             for j in range(5):
-                p.box('graphite',(-.015+j*.0068,cy,cz+.023),(.004,.045,.003))
+                p.box('graphite',(-.015+j*.0068,cy,cz+height*.5-.0025),(.004,.045,.003))
 
 
 def backbone(d):
+    from flanks import tray_z
+    import cowling
     p=d.part('Power unit • cowl')
     x=d.backY
     peak=d.backbone if not d.open_hoop else d.form.get('deck',d.coaming-.043)
@@ -666,63 +759,29 @@ def backbone(d):
                  w+.061*smooth((y-.21)/.25),r+.052*smooth((y-.24)/.28)) for y,lo,hi,base,w,r in points]
     if d.feature('short-airbox','stub-tail'):
         k=x*d.form.get('truncation',.45)
-        h=peak-(.416 if d.feature('exposed-engine') else .27)
+        # A Kamm tail shortens the existing ramp. Starting that cut at a fixed
+        # distance from the *intake* peak used to add a pointed second peak.
+        a,b=next((a,b) for a,b in zip(sorted(points),sorted(points)[1:]) if a[0]<=k<b[0])
+        crown=min(peak-.101,mix(a[2],b[2],ratio(k,a[0],b[0])),b[2])
+        h=min(peak-(.416 if d.feature('exposed-engine') else .27),crown-.041)
+        points=[row for row in points if row[0]<k-.024 or row[0]>k+.001]
         points=[(y,lo,min(hi,h) if y<k else hi,base,belly,r) for y,lo,hi,base,belly,r in points]
-        points.extend([(k-.023,.084,h-.022,.255,.145,.076),(k,.084,peak-.101,.259,.175,.094)])
+        points.extend([(k-.023,.084,h,.255,.145,.076),(k,.084,crown,.259,.175,.094)])
+    # Optional measured stations share the same height correction as the
+    # roll-hoop. The tail and exhaust datum remain fixed when a camera height
+    # is fitted, while the last stations around the inlet move with the hoop.
+    if 'cowlTrace' in d.form:
+        dz=peak-d.form['hoop']
+        points=[(y,lo,hi+weight*dz,base,w,r)
+                for y,lo,hi,base,w,r,weight in d.form['cowlTrace']]
     # Only strictly increasing sections may enter the spline.
-    rows=spline(sorted({round(a[0],5):a for a in points}.values()),d.level(5,3,1))
+    rows=cowling.sections(d,sorted({round(a[0],5):a for a in points}.values()))
+    # Rise into the tail as the underfloor ramps up. The shoulder and
+    # crown are defined by the side trace and keep their original height.
+    rows=[(y,max(lo,max(tray_z(d,base*f,y) for f in (0.,.48,.78,.955))+.005),
+           hi,base,belly,neck) for y,lo,hi,base,belly,neck in rows]
     d.guide['cowl']=rows
-    # Project onto the real silhouette, avoiding the extreme compression of
-    # lettering across the crown and into the sidepod in the orthographic view.
-    def cover_uv(v,u,t):
-        f=ratio(v[1],x*.125,x)
-        default=d.form.get('uvCowlSill',min(d.podTop-.031,peak-.162))
-        z=ratio(v[2],d.art.get('paint',{}).get('uvCowlSill',default),peak+.004)
-        if d.open_hoop:
-            # Low decks have very little area in side projection. Use the actual
-            # arc of the cowling to avoid projecting half a word over its crown.
-            z=1-sat(u*1.693)
-        return (f if s>0 else 1-f,z)
-    for s in SIDES:
-        strip=[]
-        for y,lo,hi,base,belly,neck in rows:
-            profile=[(0,1),(neck*.53,.993),(neck*.84,.97),(neck,.93),
-                     (mix(neck,belly,.23),.794),(belly*.86,.671),(belly,.549),
-                     (mix(belly,base,.31),.476),(base*.984,.342),(base,.205),(.922*base,.043),
-                     (.744*base,0),(0,0)]
-            strip.append([(s*a,y,mix(lo,hi,t)) for a,t in profile])
-        if d.feature('intake-blister'):
-            # Packaging behind the 2021 Mercedes intake creates a shoulder,
-            # visible on both flanks directly below the plenum. Deform the
-            # surface itself so the artwork wraps the bulge without a seam.
-            for path in strip:
-                for i,(xx,yy,zz) in enumerate(path):
-                    gain=smooth((yy-.427)/.361)*smooth((x-.155-yy)/.379)
-                    offset=max(0,1-abs((zz-.613-.107*(yy-.751))/.124)**2)**1.813
-                    path[i]=(xx+s*.057*offset*gain,yy,zz)
-        def skin(section):
-            p.grid(d.finish.side('@cover',s),section,flip=s<0,uv=cover_uv,
-                   shade=lambda p,u,v:1-.56*smooth((u-.35)/.56))
-        if d.feature('relief-window'):
-            a,b=d.form.get('window',[.248,.361])
-            i,j=[min(range(len(rows)),key=lambda k:abs(rows[k][0]-v*x)) for v in (a,b)]
-            j=min(len(rows)-1,max(i+1,j))
-            skin(strip[:i+1])
-            skin(strip[j:])
-            skin([r[:4] for r in strip[i:j+1]])
-            skin([r[5:] for r in strip[i:j+1]])
-            for h in (3,4):
-                p.grid('weave',[[r[h],(0,r[h][1],r[h][2])] for r in strip[i:j+1]],flip=(s>0)==(h==4))
-                if not d.lod:
-                    p.hose('raw',[r[h] for r in strip[i:j+1]],.0024,6)
-            for k in (i,j):
-                p.grid('matte',[strip[k][3:5],[(0,yy,z) for xx,yy,z in strip[k][3:5]]],flip=(s>0)==(k==j))
-        else:
-            skin(strip)
-        p.poly('cover',strip[-1],flip=s<0)
-        p.poly('graphite',strip[0],flip=s>0)
-        if not d.lod:
-            p.hose('raw',[station[6] for station in strip[2:]],.00136,5)
+    pts=[]
     if d.fin!='none' and not d.open_hoop:
         full=d.fin=='full'
         end_y=d.form.get('sailY',d.tailY+.272 if full and d.year in (2008,2009,2010,2017) else .075 if full else x*.23)
@@ -741,14 +800,104 @@ def backbone(d):
         if d.form.get('coverPlate'):
             pts=[(x-.102,peak-.026),(x-.201,peak-.014),(end_y,upper),(end_y-.106,upper-.073),
                   (.631,.686),(1.239,.612),(x-.144,.733)]
+        if 'finTrace' in d.form:
+            dz=peak-d.form['hoop']
+            pts=[(y,z+weight*dz) for y,z,weight in d.form['finTrace']]
+        pts=cowling.fin(d,pts)
+        d.guide['sail']=pts
+    # Project onto the real silhouette, avoiding the extreme compression of
+    # lettering across the crown and into the sidepod in the orthographic view.
+    def cover_uv(v,u,t):
+        f=ratio(v[1],x*.125,x)
+        default=d.form.get('uvCowlSill',min(d.podTop-.031,peak-.162))
+        z=ratio(v[2],d.art.get('paint',{}).get('uvCowlSill',default),peak+.004)
+        if d.open_hoop:
+            # Low decks have very little area in side projection. Use the actual
+            # arc of the cowling to avoid projecting half a word over its crown.
+            z=1-sat(u*1.693)
+        return (f if s>0 else 1-f,z)
+    # Local, measured relief below the intake. Subdivide only the shoulder
+    # band, preserving the original sill, crown and UV coordinates.
+    blister=d.form.get('plenumTrace')
+    if blister:
+        trace=spline(blister,d.level(4,3,2))
+        stations=[row[0] for row in trace]
+        density=d.level(5,3,2)
+    for s in SIDES:
+        strip=[]
+        for y,lo,hi,base,belly,neck in rows:
+            profile=[(0,1),(neck*.53,.993),(neck*.84,.97),(neck,.93),
+                     (mix(neck,belly,.23),.794),(belly*.86,.671),(belly,.549),
+                     (mix(belly,base,.31),.476),(base*.984,.342),(base,.205),(.922*base,.043),
+                     (.744*base,0),(0,0)]
+            if blister:
+                # The upper and lower fillets have different radii. Keeping
+                # them in the cover skin avoids a duplicate surface over AMG.
+                sub=[(mix(a,b,u/density),mix(t,v,u/density))
+                     for (a,t),(b,v) in zip(profile[3:8],profile[4:9]) for u in range(density)]
+                profile=profile[:3]+sub+profile[8:]
+                if trace[0][0]<y<trace[-1][0]:
+                    j=bisect_right(stations,y)
+                    a,b=trace[j-1],trace[j]
+                    f=ratio(y,a[0],b[0])
+                    crest,reach,above,below=[mix(m,n,f) for m,n in zip(a[1:],b[1:])]
+                    def relief(t):
+                        z=mix(lo,hi,t)-crest
+                        u=z/(above if z>=0 else below)
+                        return reach*max(0.,1-u*u)**1.744*smooth((.944-t)/.107)
+                    profile=[(w+relief(t),t) for w,t in profile]
+            profile=cowling.rib(d,y,lo,hi,profile)
+            strip.append([(s*a,y,mix(lo,hi,t)) for a,t in profile])
+        if not blister and d.feature('intake-blister'):
+            # Packaging behind the 2021 Mercedes intake creates a shoulder,
+            # visible on both flanks directly below the plenum. Deform the
+            # surface itself so the artwork wraps the bulge without a seam.
+            for path in strip:
+                for i,(xx,yy,zz) in enumerate(path):
+                    gain=smooth((yy-.427)/.361)*smooth((x-.155-yy)/.379)
+                    offset=max(0,1-abs((zz-.613-.107*(yy-.751))/.124)**2)**1.813
+                    path[i]=(xx+s*.057*offset*gain*smooth(abs(xx)/.095),yy,zz)
+        if pts:
+            strip=cowling.fillet(d,strip,pts)
+        def skin(section):
+            first=len(p.pts)
+            p.grid(d.finish.side('@cover',s),section,flip=s<0,uv=cover_uv,
+                   shade=lambda p,u,v:1-.56*smooth((u-.35)/.56))
+            p.continuous(first)
+        if d.feature('relief-window'):
+            a,b=d.form.get('window',[.248,.361])
+            i,j=[min(range(len(rows)),key=lambda k:abs(rows[k][0]-v*x)) for v in (a,b)]
+            j=min(len(rows)-1,max(i+1,j))
+            skin(strip[:i+1])
+            skin(strip[j:])
+            skin([r[:4] for r in strip[i:j+1]])
+            skin([r[5:] for r in strip[i:j+1]])
+            for h in (3,4):
+                p.grid('weave',[[r[h],(0,r[h][1],r[h][2])] for r in strip[i:j+1]],flip=(s>0)==(h==4))
+                if not d.lod:
+                    p.hose('raw',[r[h] for r in strip[i:j+1]],.0024,6)
+            for k in (i,j):
+                p.grid('matte',[strip[k][3:5],[(0,yy,z) for xx,yy,z in strip[k][3:5]]],flip=(s>0)==(k==j))
+        else:
+            skin(strip)
+        p.poly('cover',strip[-1],flip=s<0)
+        p.poly('graphite',strip[0],flip=s>0)
+        if s>0:
+            d.guide['coverSkin']=strip
+        if not d.lod:
+            seam=(3+3*density)*2 if blister else 6 if d.feature('relief-window') else 18
+            if pts:
+                seam+=3
+            p.hose('raw',[station[seam] for station in strip[2:]],.00136,5)
+    if pts:
+        tail=d.form.get('uvFinTail',end_y)
+        sill=d.form.get('uvFinSill',upper-.341)
         for s in SIDES:
             pts3=[(.006*s,y,z) for y,z in pts]
-            tu=[(ratio(y,end_y,x-.139) if s>0 else ratio(y,x-.139,end_y),
-                ratio(z,upper-.341,max(upper+.019,peak))) for y,z in pts]
+            tu=[(ratio(y,tail,x-.139) if s>0 else ratio(y,x-.139,tail),
+                ratio(z,sill,max(upper+.019,peak))) for y,z in pts]
             p.poly(d.finish.side('@fin',s),pts3,flip=s<0,uvs=tu)
         p.grid('fin', [[(s*.006,y,z) for y,z in pts+[pts[0]]] for s in SIDES],wrap=True,smooth=False)
-        if not d.lod:
-            p.hose('fin',[(0,y,z) for y,z in pts[:5]],.0062,7)
     roll_hoop(d,p)
     cowl_inlets(d,p)
     if d.feature('tail-strakes'):
@@ -770,8 +919,9 @@ def backbone(d):
 
 
 def shell(d):
-    tub(d)
+    from flanks import flanks, floor
+    floor(d)
     nose_shell(d)
+    tub(d)
     backbone(d)
-    from flanks import flanks
     flanks(d)

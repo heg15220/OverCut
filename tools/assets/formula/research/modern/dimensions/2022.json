@@ -1,0 +1,2128 @@
+{
+  "2022-alfa-romeo-c42": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2022_formula_1_technical_regulations_-_issue_12_-_2022-06-29.pdf",
+      "https://www.formula1.com/en/latest/article/analysis-why-alfa-romeo-have-gone-bold-with-innovative-c42-design.46SaG3FccMCoEe3vQyJoOg",
+      "https://www.the-race.com/formula-1/why-f1-2022s-shortest-car-had-a-ferrari-esque-season/",
+      "https://www.formula1.com/en/latest/article/tech-tuesday-has-a-philosophy-change-at-alfa-romeo-launched-them-to-the-head.5SaRfHp41soLMyBCF9OiiG",
+      "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_067"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ],
+      "wheelbase": [
+        3500,
+        3
+      ]
+    },
+    "photo": {
+      "height": [
+        1125,
+        60,
+        2
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "a7b9583e8db234b2",
+        "source": 2,
+        "width": 1060,
+        "front": [
+          189,
+          358.3,
+          69.8
+        ],
+        "rear": [
+          939,
+          359.4,
+          71.5
+        ],
+        "nose": [
+          1,
+          390
+        ],
+        "tail": [
+          1033,
+          267
+        ],
+        "roof": [
+          599,
+          209
+        ],
+        "wingTop": [
+          1028,
+          226
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR"
+        ],
+        "error": 1.3,
+        "rearWingEdge": [
+          1033,
+          267
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "c2ab4410723e12ed",
+        "source": 4,
+        "width": 840,
+        "front": [
+          644,
+          258
+        ],
+        "rear": [
+          121,
+          251
+        ],
+        "diameterF": [
+          [
+            589,
+            142
+          ],
+          [
+            693,
+            142
+          ]
+        ],
+        "diameterR": [
+          [
+            66.5,
+            143
+          ],
+          [
+            177,
+            143
+          ]
+        ],
+        "frontOutline": [
+          [
+            820,
+            257
+          ],
+          [
+            769,
+            124
+          ],
+          [
+            703,
+            124
+          ],
+          [
+            711,
+            395
+          ],
+          [
+            778,
+            393
+          ]
+        ],
+        "rearOutline": [
+          [
+            21,
+            150
+          ],
+          [
+            100,
+            156
+          ],
+          [
+            100,
+            330
+          ],
+          [
+            21,
+            335
+          ]
+        ],
+        "error": 1.28
+      },
+      "runner": {
+        "sha256Prefix": "b9f583f5f9f26734",
+        "source": 5,
+        "width": 1200,
+        "front": [
+          922.6,
+          345.3,
+          75.4
+        ],
+        "rear": [
+          200.5,
+          337.3,
+          79.7
+        ],
+        "nose": [
+          1153,
+          358
+        ],
+        "tail": [
+          56,
+          299
+        ],
+        "roof": [
+          531,
+          158.7
+        ],
+        "wingTop": [
+          102,
+          171
+        ],
+        "plate": [
+          [
+            1022,
+            381
+          ],
+          [
+            1024,
+            322
+          ],
+          [
+            1087,
+            322
+          ],
+          [
+            1092,
+            323
+          ],
+          [
+            1100,
+            334
+          ],
+          [
+            1117,
+            374
+          ],
+          [
+            1119,
+            381
+          ],
+          [
+            1035,
+            380
+          ]
+        ],
+        "rearWingEdge": [
+          56,
+          299
+        ]
+      }
+    },
+    "note": "The Race reports 3500 mm and Formula 1 describes the chassis as just over 3500 mm. The inclined side view captures the ORLEN plate with a much straighter upper edge than the later Stake car. Only the nose contour is used from the foreshortened plan. The perpendicular profile checks camera height; race image retained for the fitted front panel. Both profiles have foreshortened extremities. The launch image is stretched along the car, so prefer the independent overhead for the axle cross-check.",
+    "loftGuide": {
+      "photos": [
+        "a7b9583e8db234b2",
+        "c2ab4410723e12ed"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/analysis-why-alfa-romeo-have-gone-bold-with-innovative-c42-design.46SaG3FccMCoEe3vQyJoOg",
+      "note": "Short red nose with white insert across the shoulders. The separate centre of the main wing remains visible in front of the second-element support. A wide red engine shoulder runs into a compact tail. The white rear number sits on the thin upper extension, outboard of the flow from the split blade airbox.",
+      "xaAheadMm": 88
+    }
+  },
+  "2022-alphatauri-at03": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2022_formula_1_technical_regulations_-_issue_12_-_2022-06-29.pdf",
+      "https://www.formula1.com/en/latest/article/analysis-what-we-learned-from-a-first-look-at-the-brand-new-alfa-romeo-c43.3IfC6XTlRn8Mee41Nu9295",
+      "https://es.motorsport.com/f1/news/comparacion-alphatauri-at03-2022-vs-2021/8165111/",
+      "https://global.honda/en/F1/machine/2022_AlphaTauriAT03/",
+      "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_025"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ],
+      "wheelbase": [
+        3600,
+        2
+      ]
+    },
+    "photo": {
+      "height": [
+        1115,
+        55,
+        3
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "3b59aff10f4a93d6",
+        "source": 3,
+        "width": 1060,
+        "front": [
+          829.9,
+          384.4,
+          68.6
+        ],
+        "rear": [
+          122.5,
+          385,
+          68.8
+        ],
+        "nose": [
+          1026,
+          410
+        ],
+        "tail": [
+          19,
+          265
+        ],
+        "roof": [
+          459,
+          241
+        ],
+        "wingTop": [
+          54,
+          256
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR"
+        ],
+        "error": 1.3,
+        "rearWingEdge": [
+          19,
+          265
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "83179829d3185489",
+        "source": 4,
+        "width": 840,
+        "front": [
+          602,
+          353
+        ],
+        "rear": [
+          145,
+          344
+        ],
+        "diameterF": [
+          [
+            553,
+            256
+          ],
+          [
+            645,
+            256
+          ]
+        ],
+        "diameterR": [
+          [
+            101,
+            250
+          ],
+          [
+            194,
+            250
+          ]
+        ],
+        "frontOutline": [
+          [
+            770,
+            355
+          ],
+          [
+            706,
+            231
+          ],
+          [
+            658,
+            231
+          ],
+          [
+            661,
+            463
+          ],
+          [
+            740,
+            471
+          ]
+        ],
+        "rearOutline": [
+          [
+            58,
+            245
+          ],
+          [
+            127,
+            247
+          ],
+          [
+            124,
+            394
+          ],
+          [
+            66,
+            391
+          ]
+        ],
+        "error": 1.28
+      },
+      "runner": {
+        "sha256Prefix": "8ea24d2b9b3f6ca7",
+        "source": 5,
+        "width": 1200,
+        "front": [
+          895,
+          482.6,
+          75.8
+        ],
+        "rear": [
+          172.9,
+          465,
+          75.5
+        ],
+        "nose": [
+          1172,
+          497
+        ],
+        "tail": [
+          55,
+          359
+        ],
+        "roof": [
+          523,
+          299
+        ],
+        "wingTop": [
+          110,
+          316
+        ],
+        "plate": [
+          [
+            1000,
+            538
+          ],
+          [
+            999,
+            456
+          ],
+          [
+            1059,
+            459
+          ],
+          [
+            1071,
+            463
+          ],
+          [
+            1088,
+            490
+          ],
+          [
+            1100,
+            526
+          ],
+          [
+            1103,
+            541
+          ],
+          [
+            1045,
+            540
+          ]
+        ],
+        "rearWingEdge": [
+          55,
+          359
+        ]
+      }
+    },
+    "note": "The white and navy car is the running configuration. The centre of the AlphaTauri plate tallies with a distinctly square rear edge and an inclined leading edge. Honda overhead reference shows the broad central nose flat. Formula 1 identifies Alfa alone as the short chassis in 2022, giving the other cars the full FIA 3.4.2 wheelbase. The perpendicular profile checks camera height; race image retained for the fitted front panel. Both profiles have foreshortened extremities.",
+    "loftGuide": {
+      "photos": [
+        "3b59aff10f4a93d6",
+        "83179829d3185489"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/analysis-the-fascinating-design-features-and-red-bull-cues-on-alphatauris.keFqhDDge7dEISXYIsvLk",
+      "note": "Dark blue nose with white edge lines turning into a tight rounded tip. The nose remains substantially narrower below the suspension than directly at the broad number. An abrupt turn behind 22 ends the sail independently from the body swelling under the large graphic. Studio shot and Tsunoda?s upper surface help with the structure on Gasly?s car.",
+      "xaAheadMm": 73
+    }
+  },
+  "2022-alpine-a522": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2022_formula_1_technical_regulations_-_issue_12_-_2022-06-29.pdf",
+      "https://www.formula1.com/en/latest/article/analysis-what-we-learned-from-a-first-look-at-the-brand-new-alfa-romeo-c43.3IfC6XTlRn8Mee41Nu9295",
+      "https://www.the-race.com/formula-1/alpine-eyes-adding-rivals-best-designs-to-its-load-of-upgrades/",
+      "https://www.moniteurautomobile.be/actu-auto/sport-auto/photos--alpine-a522-la-vie-en-rose.html",
+      "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_038"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ],
+      "wheelbase": [
+        3600,
+        2
+      ]
+    },
+    "photo": {
+      "height": [
+        1140,
+        60,
+        3
+      ],
+      "wingF": [
+        1970,
+        80,
+        4
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "108270f6f577ccfa",
+        "source": 3,
+        "width": 1060,
+        "front": [
+          216.7,
+          394.5,
+          67.1
+        ],
+        "rear": [
+          898,
+          394.7,
+          68.4
+        ],
+        "nose": [
+          32,
+          435
+        ],
+        "tail": [
+          999,
+          293
+        ],
+        "roof": [
+          559,
+          248
+        ],
+        "wingTop": [
+          975,
+          268
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR"
+        ],
+        "error": 1.3,
+        "rearWingEdge": [
+          999,
+          293
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "c8260358836987b9",
+        "source": 4,
+        "width": 840,
+        "front": [
+          201,
+          287
+        ],
+        "rear": [
+          685,
+          285
+        ],
+        "diameterF": [
+          [
+            151,
+            179
+          ],
+          [
+            249,
+            179
+          ]
+        ],
+        "diameterR": [
+          [
+            634,
+            177
+          ],
+          [
+            735,
+            177
+          ]
+        ],
+        "wingF": [
+          [
+            110,
+            155
+          ],
+          [
+            110,
+            420
+          ]
+        ],
+        "frontOutline": [
+          [
+            38,
+            287
+          ],
+          [
+            79,
+            159
+          ],
+          [
+            143,
+            158
+          ],
+          [
+            149,
+            411
+          ],
+          [
+            84,
+            418
+          ]
+        ],
+        "rearOutline": [
+          [
+            724,
+            202
+          ],
+          [
+            798,
+            196
+          ],
+          [
+            798,
+            372
+          ],
+          [
+            724,
+            367
+          ]
+        ],
+        "error": 1.28
+      },
+      "runner": {
+        "sha256Prefix": "d0c51886c8d430d0",
+        "source": 5,
+        "width": 1200,
+        "front": [
+          907.3,
+          328.1,
+          74.9
+        ],
+        "rear": [
+          186.2,
+          319.2,
+          76.4
+        ],
+        "nose": [
+          1155,
+          345
+        ],
+        "tail": [
+          59,
+          207
+        ],
+        "roof": [
+          549,
+          143.5
+        ],
+        "wingTop": [
+          108,
+          157
+        ],
+        "plate": [
+          [
+            1008,
+            371
+          ],
+          [
+            1018,
+            302
+          ],
+          [
+            1048,
+            306
+          ],
+          [
+            1076,
+            320
+          ],
+          [
+            1098,
+            347
+          ],
+          [
+            1110,
+            369
+          ],
+          [
+            1108,
+            374
+          ],
+          [
+            1043,
+            374
+          ]
+        ],
+        "rearWingEdge": [
+          59,
+          207
+        ]
+      }
+    },
+    "note": "The rear edge of the forward plate carries the Mandiant wordmark below a dark strip. The strong pink on the side of the nose is part of the endplate kick-up. The early blue launch car confirms the short front tip over the first wing leaf. Formula 1 identifies Alfa alone as the short chassis in 2022, giving the other cars the full FIA 3.4.2 wheelbase. The perpendicular profile checks camera height; race image retained for the fitted front panel. Both profiles have foreshortened extremities.",
+    "loftGuide": {
+      "photos": [
+        "108270f6f577ccfa",
+        "c8260358836987b9"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/analysis-have-alpine-discovered-an-aerodynamic-sweet-spot-with-distinctive.3dOMxn9vVxEdnZGuUOqup5",
+      "note": "Blue nose curves from a simple, broad shoulder at the 14 into a softer pointed roundel ahead of Huawei. The leading flap remains independent. The rising edge of the wide cooling outlets flanks the taller blue crest and its steep step at the rear. The oblique presentation view hides the central DRS pod.",
+      "xaAheadMm": 71
+    }
+  },
+  "2022-aston-martin-amr22": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2022_formula_1_technical_regulations_-_issue_12_-_2022-06-29.pdf",
+      "https://www.formula1.com/en/latest/article/analysis-what-we-learned-from-a-first-look-at-the-brand-new-alfa-romeo-c43.3IfC6XTlRn8Mee41Nu9295",
+      "https://www.astonmartinf1.com/en-GB/news/announcement/amf1-launches-amr22-at-aston-martin-hq",
+      "https://www.autosport.com/f1/news/aston-martin-2023-f1-car-will-have-significant-differences/10409331/",
+      "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_016"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ],
+      "wheelbase": [
+        3600,
+        2
+      ]
+    },
+    "photo": {
+      "height": [
+        1100,
+        60,
+        3
+      ],
+      "topR": [
+        955,
+        55,
+        3
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "58acdb8e07360057",
+        "source": 3,
+        "width": 1060,
+        "front": [
+          242.3,
+          270.8,
+          66.3
+        ],
+        "rear": [
+          889.7,
+          271.5,
+          67.8
+        ],
+        "nose": [
+          31,
+          290
+        ],
+        "tail": [
+          999,
+          176
+        ],
+        "roof": [
+          580,
+          133
+        ],
+        "wingTop": [
+          975,
+          159
+        ],
+        "skip": [
+          "front",
+          "rear"
+        ],
+        "error": 1.3,
+        "rearWingEdge": [
+          999,
+          176
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "537f810568281c72",
+        "source": 4,
+        "width": 840,
+        "front": [
+          605,
+          251
+        ],
+        "rear": [
+          168,
+          278
+        ],
+        "diameterF": [
+          [
+            581,
+            322
+          ],
+          [
+            667,
+            315
+          ]
+        ],
+        "diameterR": [
+          [
+            133,
+            348
+          ],
+          [
+            221,
+            340
+          ]
+        ],
+        "frontOutline": [
+          [
+            750,
+            250
+          ],
+          [
+            685,
+            163
+          ],
+          [
+            641,
+            157
+          ],
+          [
+            683,
+            356
+          ],
+          [
+            734,
+            350
+          ]
+        ],
+        "rearOutline": [
+          [
+            76,
+            183
+          ],
+          [
+            148,
+            189
+          ],
+          [
+            150,
+            307
+          ],
+          [
+            85,
+            310
+          ]
+        ],
+        "error": 1.28
+      },
+      "runner": {
+        "sha256Prefix": "445fa36f60caff5c",
+        "source": 5,
+        "width": 1200,
+        "front": [
+          900,
+          370.1,
+          76
+        ],
+        "rear": [
+          191.8,
+          359.4,
+          79
+        ],
+        "nose": [
+          1143,
+          357
+        ],
+        "tail": [
+          66,
+          245
+        ],
+        "roof": [
+          534,
+          176
+        ],
+        "wingTop": [
+          115,
+          186
+        ],
+        "plate": [
+          [
+            997,
+            409
+          ],
+          [
+            1000,
+            344
+          ],
+          [
+            1038,
+            347
+          ],
+          [
+            1055,
+            352
+          ],
+          [
+            1068,
+            363
+          ],
+          [
+            1093,
+            407
+          ],
+          [
+            1090,
+            410
+          ]
+        ],
+        "rearWingEdge": [
+          66,
+          245
+        ]
+      }
+    },
+    "note": "The BOSS panel and sweeping green-and-lime lower line identify the assembled wing. The slanted aerial shows the front elements turn inward almost at the nose. The TV camera protrudes behind the air intake. Formula 1 identifies Alfa alone as the short chassis in 2022, giving the other cars the full FIA 3.4.2 wheelbase. The perpendicular profile checks camera height; race image retained for the fitted front panel. Both profiles have foreshortened extremities.",
+    "loftGuide": {
+      "photos": [
+        "58acdb8e07360057",
+        "537f810568281c72"
+      ],
+      "comparison": "https://www.astonmartinf1.com/en-GB/news/announcement/amf1-launches-amr22-at-aston-martin-hq",
+      "note": "Moderate setback, with lime band on the dark underside diving into the leading plane away from the raised upper blade. The broad launch shoulders and nearly horizontal gill bank in the side shot are an earlier arrangement. For the post-Barcelona shape use the sharper upper slab and the falling lower rear pack in the additional race photographs.",
+      "xaAheadMm": 83
+    }
+  },
+  "2022-haas-vf-22": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2022_formula_1_technical_regulations_-_issue_12_-_2022-06-29.pdf",
+      "https://www.formula1.com/en/latest/article/analysis-what-we-learned-from-a-first-look-at-the-brand-new-alfa-romeo-c43.3IfC6XTlRn8Mee41Nu9295",
+      "https://www.motorsport.com/f1/news/haas-good-interest-sponsors-fill-big-hole-uralkali/9041212/",
+      "https://www.planetf1.com/news/sponsors-partners-queuing-up-at-haas",
+      "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_052"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ],
+      "wheelbase": [
+        3600,
+        2
+      ]
+    },
+    "photo": {
+      "height": [
+        1150,
+        60,
+        3
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "f87caf1774141855",
+        "source": 3,
+        "width": 1060,
+        "front": [
+          781,
+          464.3,
+          65.8
+        ],
+        "rear": [
+          135,
+          449.4,
+          65
+        ],
+        "nose": [
+          1018,
+          497
+        ],
+        "tail": [
+          29,
+          360
+        ],
+        "roof": [
+          470,
+          313.8
+        ],
+        "wingTop": [
+          52,
+          335.5
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR"
+        ],
+        "error": 1.3,
+        "rearWingEdge": [
+          29,
+          360
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "08ba6a33a686fa93",
+        "source": 4,
+        "width": 840,
+        "front": [
+          611,
+          231
+        ],
+        "rear": [
+          147,
+          235
+        ],
+        "diameterF": [
+          [
+            566,
+            119
+          ],
+          [
+            666,
+            119
+          ]
+        ],
+        "diameterR": [
+          [
+            101,
+            142
+          ],
+          [
+            201,
+            142
+          ]
+        ],
+        "frontOutline": [
+          [
+            801,
+            242
+          ],
+          [
+            747,
+            100
+          ],
+          [
+            687,
+            101
+          ],
+          [
+            676,
+            370
+          ],
+          [
+            746,
+            367
+          ]
+        ],
+        "rearOutline": [
+          [
+            49,
+            150
+          ],
+          [
+            105,
+            153
+          ],
+          [
+            99,
+            308
+          ],
+          [
+            40,
+            312
+          ]
+        ],
+        "error": 1.28
+      },
+      "runner": {
+        "sha256Prefix": "a7d378b331efc422",
+        "source": 5,
+        "width": 1200,
+        "front": [
+          923.1,
+          350.9,
+          79.2
+        ],
+        "rear": [
+          194,
+          351.7,
+          83.8
+        ],
+        "nose": [
+          1154,
+          337
+        ],
+        "tail": [
+          61,
+          236
+        ],
+        "roof": [
+          533,
+          155.3
+        ],
+        "wingTop": [
+          95,
+          166
+        ],
+        "plate": [
+          [
+            1021,
+            384
+          ],
+          [
+            1026,
+            324
+          ],
+          [
+            1076,
+            325
+          ],
+          [
+            1083,
+            328
+          ],
+          [
+            1091,
+            341
+          ],
+          [
+            1104,
+            371
+          ],
+          [
+            1118,
+            383
+          ],
+          [
+            1041,
+            386
+          ]
+        ],
+        "rearWingEdge": [
+          61,
+          236
+        ]
+      }
+    },
+    "note": "Outer front plate from the white, red and carbon race car; the factory Haas wing footprint is seen separately overhead. Downward-looking side camera puts the opposite front plate well above the near plate. Formula 1 identifies Alfa alone as the short chassis in 2022, giving the other cars the full FIA 3.4.2 wheelbase. The perpendicular profile checks camera height; race image retained for the fitted front panel. Both profiles have foreshortened extremities. The overhead tyre diameter is skewed by the viewing angle; it is not the selected calibration.",
+    "loftGuide": {
+      "photos": [
+        "f87caf1774141855",
+        "08ba6a33a686fa93"
+      ],
+      "comparison": "https://www.autosport.com/f1/news/the-details-that-set-haass-real-f1-2022-car-apart/8373580/",
+      "note": "Broad white upper nose and straight shoulders where the red band follows the side lip. Generous radius at the end of the white field in front of the lettering. The small red blade steps up aft of the black line over the number. A short shoulder rolls from the triangular intake onto broad sculpted flanks.",
+      "xaAheadMm": 83
+    }
+  },
+  "2022-mclaren-mcl36": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2022_formula_1_technical_regulations_-_issue_12_-_2022-06-29.pdf",
+      "https://www.formula1.com/en/latest/article/analysis-what-we-learned-from-a-first-look-at-the-brand-new-alfa-romeo-c43.3IfC6XTlRn8Mee41Nu9295",
+      "https://www.motorauthority.com/news/1135059_2022-mclaren-mcl36-f1-race-car-revealed",
+      "https://www.formula1.com/en/latest/article/analysis-the-key-feature-on-the-mcl36-that-mclaren-are-hoping-will-give-them.6IaZdMm4KfhJmt9toSxVTO",
+      "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_006"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ],
+      "wheelbase": [
+        3600,
+        2
+      ]
+    },
+    "photo": {
+      "height": [
+        1140,
+        65,
+        3
+      ],
+      "wingF": [
+        1975,
+        90,
+        4
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "df2b9e89dd75ec97",
+        "source": 3,
+        "width": 1060,
+        "front": [
+          800.9,
+          343.6,
+          59.5
+        ],
+        "rear": [
+          177,
+          346,
+          60.9
+        ],
+        "nose": [
+          993,
+          375
+        ],
+        "tail": [
+          79,
+          258
+        ],
+        "roof": [
+          463,
+          214.4
+        ],
+        "wingTop": [
+          100,
+          236
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR"
+        ],
+        "error": 1.3,
+        "rearWingEdge": [
+          79,
+          258
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "e34547d97a2076b5",
+        "source": 4,
+        "width": 840,
+        "front": [
+          627,
+          237
+        ],
+        "rear": [
+          169,
+          237
+        ],
+        "diameterF": [
+          [
+            581,
+            130
+          ],
+          [
+            672,
+            130
+          ]
+        ],
+        "diameterR": [
+          [
+            123,
+            133
+          ],
+          [
+            217,
+            133
+          ]
+        ],
+        "wingF": [
+          [
+            702,
+            111
+          ],
+          [
+            702,
+            362
+          ]
+        ],
+        "frontOutline": [
+          [
+            778,
+            237
+          ],
+          [
+            736,
+            111
+          ],
+          [
+            677,
+            111
+          ],
+          [
+            677,
+            362
+          ],
+          [
+            736,
+            362
+          ]
+        ],
+        "rearOutline": [
+          [
+            60,
+            153
+          ],
+          [
+            131,
+            160
+          ],
+          [
+            131,
+            314
+          ],
+          [
+            60,
+            321
+          ]
+        ],
+        "error": 1.28
+      },
+      "runner": {
+        "sha256Prefix": "c1363975fe608aeb",
+        "source": 5,
+        "width": 1200,
+        "front": [
+          914.8,
+          369.6,
+          76.4
+        ],
+        "rear": [
+          196.8,
+          360.5,
+          79.5
+        ],
+        "nose": [
+          1142,
+          376
+        ],
+        "tail": [
+          68,
+          250
+        ],
+        "roof": [
+          520,
+          180.8
+        ],
+        "wingTop": [
+          109,
+          194.7
+        ],
+        "plate": [
+          [
+            1016,
+            397
+          ],
+          [
+            1018,
+            346
+          ],
+          [
+            1076,
+            346
+          ],
+          [
+            1085,
+            350
+          ],
+          [
+            1100,
+            375
+          ],
+          [
+            1110,
+            404
+          ],
+          [
+            1061,
+            402
+          ]
+        ],
+        "rearWingEdge": [
+          68,
+          250
+        ]
+      }
+    },
+    "note": "The orange endplate under the large carbon return slopes above the sponsor monogram. The launch wing, photographed overhead, is used to establish the four-element footprint. Sponsor layout follows the separate Imola reference. Formula 1 identifies Alfa alone as the short chassis in 2022, giving the other cars the full FIA 3.4.2 wheelbase. The perpendicular profile checks camera height; race image retained for the fitted front panel. Both profiles have foreshortened extremities.",
+    "loftGuide": {
+      "photos": [
+        "df2b9e89dd75ec97",
+        "e34547d97a2076b5"
+      ],
+      "comparison": "https://www.mclaren.com/racing/formula-1/2022/car-launch/mclaren-mcl36-technical-specification/",
+      "note": "The top view shows a short rounded end and a clear slot in front of the nose. The blue strip turns around the lower edge. The upper papaya ridge in launch photographs thickens gradually towards the airbox, with a second change in slope above the number. Race colours take precedence over presentation colours.",
+      "xaAheadMm": 66
+    }
+  },
+  "2022-mercedes-f1-w13": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2022_formula_1_technical_regulations_-_issue_12_-_2022-06-29.pdf",
+      "https://www.formula1.com/en/latest/article/analysis-what-we-learned-from-a-first-look-at-the-brand-new-alfa-romeo-c43.3IfC6XTlRn8Mee41Nu9295",
+      "https://www.cr-images.de/events_gallery.php?event=2022_36&page=2#2022_36_077",
+      "https://www.planetf1.com/news/damon-hill-mercedes-massive-carrot"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ],
+      "wheelbase": [
+        3600,
+        2
+      ]
+    },
+    "photo": {},
+    "anchors": {
+      "side": {
+        "sha256Prefix": "83957ac5d58701cc",
+        "source": 3,
+        "width": 1200,
+        "front": [
+          905,
+          346.2,
+          77.4
+        ],
+        "rear": [
+          181.9,
+          334.8,
+          79.3
+        ],
+        "nose": [
+          1161,
+          340
+        ],
+        "tail": [
+          54,
+          198
+        ],
+        "roof": [
+          552,
+          149.7
+        ],
+        "wingTop": [
+          109,
+          156
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR",
+          "height"
+        ],
+        "plate": [
+          [
+            1008,
+            390
+          ],
+          [
+            1006,
+            318
+          ],
+          [
+            1045,
+            319
+          ],
+          [
+            1060,
+            325
+          ],
+          [
+            1082,
+            348
+          ],
+          [
+            1106,
+            382
+          ],
+          [
+            1106,
+            387
+          ],
+          [
+            1060,
+            389
+          ]
+        ],
+        "rearWingEdge": [
+          54,
+          198
+        ],
+        "error": 1.5
+      },
+      "plan": {
+        "sha256Prefix": "7464539b60f868ff",
+        "source": 4,
+        "width": 840,
+        "front": [
+          542,
+          236
+        ],
+        "rear": [
+          209,
+          194
+        ],
+        "diameterF": [
+          [
+            516,
+            159
+          ],
+          [
+            585,
+            169
+          ]
+        ],
+        "diameterR": [
+          [
+            182,
+            119
+          ],
+          [
+            249,
+            128
+          ]
+        ],
+        "frontOutline": [
+          [
+            666,
+            254
+          ],
+          [
+            645,
+            176
+          ],
+          [
+            600,
+            160
+          ],
+          [
+            578,
+            328
+          ],
+          [
+            626,
+            335
+          ]
+        ],
+        "rearOutline": [
+          [
+            145,
+            126
+          ],
+          [
+            184,
+            133
+          ],
+          [
+            175,
+            234
+          ],
+          [
+            128,
+            237
+          ]
+        ],
+        "error": 1.28
+      }
+    },
+    "note": "The near endplate has a low IWC legend and a dark cutout at the bottom. Much of the silver shoulder above is the nose, not a full-height white endplate. The plan view locates the strikingly narrow radiator ducts. Formula 1 identifies Alfa alone as the short chassis in 2022, giving the other cars the full FIA 3.4.2 wheelbase. The rear light is not resolved and the side angle elevates the far wing and camera.",
+    "loftGuide": {
+      "photos": [
+        "83957ac5d58701cc",
+        "7464539b60f868ff"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/analysis-delving-into-the-details-on-the-new-for-2022-mercedes-w13.5Fu1Lt4LfA8RuR8Y69tPtR",
+      "note": "Narrow silver end with a protracted downstroke to the first element. The side photograph is from above, showing the underside side edge in plan. Use the actual low-sidepod silhouette for the substantial rounded haunch below the narrow maroon intake. The earlier, broader configuration is retained only to compare the nose and upper core.",
+      "xaAheadMm": 79
+    }
+  },
+  "2022-red-bull-rb18": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2022_formula_1_technical_regulations_-_issue_12_-_2022-06-29.pdf",
+      "https://www.formula1.com/en/latest/article/analysis-what-we-learned-from-a-first-look-at-the-brand-new-alfa-romeo-c43.3IfC6XTlRn8Mee41Nu9295",
+      "https://www.formula1.com/en/latest/article/tech-tuesday-which-teams-have-found-a-solution-to-porpoising-ahead-of-the.645e6AosNKxsT4wU3Mmhkt",
+      "https://www.autosport.com/f1/news/alfa-romeo-rival-teams-played-games-with-fia-to-raise-f1-weight-limit/10246856/",
+      "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_001"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ],
+      "wheelbase": [
+        3600,
+        2
+      ]
+    },
+    "photo": {
+      "wingF": [
+        1975,
+        90,
+        4
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "5734bbb8d46b75ff",
+        "source": 3,
+        "width": 1060,
+        "front": [
+          798,
+          332.7,
+          68.7
+        ],
+        "rear": [
+          135.2,
+          365.5,
+          71
+        ],
+        "nose": [
+          1028,
+          315
+        ],
+        "tail": [
+          14,
+          267
+        ],
+        "roof": [
+          433,
+          170
+        ],
+        "wingTop": [
+          51,
+          196
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR",
+          "height"
+        ],
+        "error": 1.3,
+        "rearWingEdge": [
+          14,
+          267
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "2f8f2d4ecc0e6581",
+        "source": 4,
+        "width": 840,
+        "front": [
+          630,
+          285
+        ],
+        "rear": [
+          156,
+          290
+        ],
+        "diameterF": [
+          [
+            579,
+            172
+          ],
+          [
+            671.5,
+            172
+          ]
+        ],
+        "diameterR": [
+          [
+            107,
+            180
+          ],
+          [
+            202,
+            180
+          ]
+        ],
+        "wingF": [
+          [
+            718,
+            158
+          ],
+          [
+            718,
+            418
+          ]
+        ],
+        "frontOutline": [
+          [
+            797,
+            283
+          ],
+          [
+            748,
+            160
+          ],
+          [
+            683,
+            156
+          ],
+          [
+            695,
+            416
+          ],
+          [
+            758,
+            411
+          ]
+        ],
+        "rearOutline": [
+          [
+            60,
+            201
+          ],
+          [
+            132,
+            199
+          ],
+          [
+            136,
+            360
+          ],
+          [
+            61,
+            365
+          ]
+        ],
+        "error": 1.28
+      },
+      "runner": {
+        "sha256Prefix": "39a892ed818e7863",
+        "source": 5,
+        "width": 1200,
+        "front": [
+          888.5,
+          358.7,
+          74
+        ],
+        "rear": [
+          185.6,
+          349.6,
+          76.7
+        ],
+        "nose": [
+          1141,
+          368
+        ],
+        "tail": [
+          64,
+          243
+        ],
+        "roof": [
+          509,
+          175.8
+        ],
+        "wingTop": [
+          115,
+          192
+        ],
+        "plate": [
+          [
+            991,
+            398
+          ],
+          [
+            990,
+            334
+          ],
+          [
+            1027,
+            334
+          ],
+          [
+            1053,
+            351
+          ],
+          [
+            1074,
+            369
+          ],
+          [
+            1086,
+            391
+          ],
+          [
+            1089,
+            401
+          ],
+          [
+            1030,
+            402
+          ]
+        ],
+        "rearWingEdge": [
+          64,
+          243
+        ]
+      }
+    },
+    "note": "The initial nose blends into the first flap above the Esso panel. Outer tip silhouette drops quickly toward the pink underside. The oblique airborne view also shows the hanging cooling shelf and sharply kicked floor before the rear tyre. Formula 1 identifies Alfa alone as the short chassis in 2022, giving the other cars the full FIA 3.4.2 wheelbase. The second view cuts off the camera; race image retained for the fitted front panel. Both profiles have foreshortened extremities.",
+    "loftGuide": {
+      "photos": [
+        "5734bbb8d46b75ff",
+        "2f8f2d4ecc0e6581"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/analysis-the-fascinating-features-on-show-as-red-bulls-proper-rb18-is.3iOdNQByTPdKLgMp5K3hwC",
+      "note": "Yellow tip, small central duct area and a broad shoulder where the bull heads face away from the upper nose. The race side view is high above the hub line, so the apparent steepness is not a datum. The cover has a narrow high spine and the lower side shoulders pull in early above the long downwash ramps.",
+      "xaAheadMm": 68
+    }
+  },
+  "2022-williams-fw44": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2022_formula_1_technical_regulations_-_issue_12_-_2022-06-29.pdf",
+      "https://www.formula1.com/en/latest/article/analysis-what-we-learned-from-a-first-look-at-the-brand-new-alfa-romeo-c43.3IfC6XTlRn8Mee41Nu9295",
+      "https://www.williamsf1.com/articles/19f72c78-b718-4b1b-a277-156ae5a61968/the-inspiration-behind-the-fw44-livery",
+      "https://www.the-race.com/formula-1/williams-gaining-quite-a-lot-from-reduced-f1-livery/",
+      "https://www.cr-images.de/events_gallery.php?event=2022_36&page=1#2022_36_020"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ],
+      "wheelbase": [
+        3600,
+        2
+      ]
+    },
+    "photo": {
+      "height": [
+        1165,
+        60,
+        3
+      ],
+      "wingF": [
+        1990,
+        80,
+        4
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "09ca868ba4d634cd",
+        "source": 3,
+        "width": 1060,
+        "front": [
+          280,
+          438.4,
+          67.5
+        ],
+        "rear": [
+          930,
+          452.9,
+          66.5
+        ],
+        "nose": [
+          15,
+          460
+        ],
+        "tail": [
+          1045,
+          363
+        ],
+        "roof": [
+          603,
+          296
+        ],
+        "wingTop": [
+          969,
+          334
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR"
+        ],
+        "error": 1.3,
+        "rearWingEdge": [
+          1045,
+          363
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "b7b33be0e609414b",
+        "source": 4,
+        "width": 840,
+        "front": [
+          613,
+          239
+        ],
+        "rear": [
+          132,
+          253
+        ],
+        "diameterF": [
+          [
+            561,
+            123
+          ],
+          [
+            658,
+            120
+          ]
+        ],
+        "diameterR": [
+          [
+            83,
+            143
+          ],
+          [
+            180,
+            140
+          ]
+        ],
+        "wingF": [
+          [
+            724,
+            99.5
+          ],
+          [
+            724,
+            365.5
+          ]
+        ],
+        "frontOutline": [
+          [
+            796,
+            229
+          ],
+          [
+            744,
+            99
+          ],
+          [
+            676,
+            99
+          ],
+          [
+            685,
+            364
+          ],
+          [
+            755,
+            362
+          ]
+        ],
+        "rearOutline": [
+          [
+            29,
+            168
+          ],
+          [
+            101,
+            171
+          ],
+          [
+            105,
+            325
+          ],
+          [
+            29,
+            329
+          ]
+        ],
+        "error": 1.28
+      },
+      "runner": {
+        "sha256Prefix": "fd2be13f14d5e482",
+        "source": 5,
+        "width": 1200,
+        "front": [
+          925.8,
+          374.4,
+          77.6
+        ],
+        "rear": [
+          193.1,
+          370.6,
+          82.5
+        ],
+        "nose": [
+          1159,
+          374
+        ],
+        "tail": [
+          57,
+          252
+        ],
+        "roof": [
+          530,
+          177.1
+        ],
+        "wingTop": [
+          97,
+          188
+        ],
+        "plate": [
+          [
+            1022,
+            414
+          ],
+          [
+            1029,
+            350
+          ],
+          [
+            1069,
+            351
+          ],
+          [
+            1088,
+            359
+          ],
+          [
+            1110,
+            381
+          ],
+          [
+            1125,
+            404
+          ],
+          [
+            1125,
+            413
+          ],
+          [
+            1112,
+            418
+          ]
+        ],
+        "rearWingEdge": [
+          57,
+          252
+        ]
+      }
+    },
+    "note": "Navy side plate with the lower Coachbuilt lozenge. Its curved upper edge rises inboard behind the winglette. The plan view confirms the two narrow contrasting pinstripes and the long, flat centre blade. Formula 1 identifies Alfa alone as the short chassis in 2022, giving the other cars the full FIA 3.4.2 wheelbase. The perpendicular profile checks camera height; race image retained for the fitted front panel. Both profiles have foreshortened extremities.",
+    "loftGuide": {
+      "photos": [
+        "09ca868ba4d634cd",
+        "b7b33be0e609414b"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/analysis-williams-forge-their-own-path-with-fw44-design.5u6wJFgUpltHBHl479PX0d",
+      "note": "Dark launch cover ends in a large copper-edged inlet. The high ridgeline remains visible at Spa, but with a longer ramp below it. The V ahead of the driver follows a slightly convex nose as seen from above. Its lower blue lip narrows before the black end, leaving the leading plane visible on either side.",
+      "xaAheadMm": 91
+    }
+  }
+}

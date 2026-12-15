@@ -37,7 +37,7 @@ def draw(b, part, d, c, labels, alternate):
 
 def ags90(b,p,d,c):
     # Tarquini. Interrogante dorado de Brasil en el JH24 y decoración Lapidus
-    # de Hungría en el JH25. El JH24 de Phoenix aún iba blanco y azul.
+    # de Hungría en el JH25. La foto blanca y azul de Phoenix es de 1991.
     early=d.id.endswith('24')
     black,second,accent,coal=d.art['colors']
     gold=second if early else accent
@@ -45,7 +45,7 @@ def ags90(b,p,d,c):
     if p=='pod':
         b.clear(black)
         if early:
-            b.word('TED  LAPIDUS',.489,.487,.302,.163,'bold',gold,stretch=True)
+            b.word('TED  LAPIDUS',.445,.511,.373,.199,'bold',gold,stretch=True)
             b.path([(.671,.358),(.797,.329),(.816,.662),(.681,.677)],coal)
             for k in range(10):
                 x=.683+.0123*k
@@ -53,13 +53,13 @@ def ags90(b,p,d,c):
         else:
             b.rect(.106,.722,.731,.779,silver)
             b.rect(.916,.717,.997,.771,silver)
-            b.word('LAPIDUS',.486,.539,.414,.255,'black',gold,stretch=True)
+            b.word('LAPIDUS',.472,.539,.479,.278,'black',gold,stretch=True)
         number(b,d.number,.867 if early else .816,.542,.095,.34,gold,'narrow')
     elif p=='cover':
         if early:
             # La curva empieza cerca de la entrada, con el punto al pie
             # de la toma. El pequeño trazo horizontal se corta a la izquierda.
-            b.word('?',.772,.537,.253,.789,'serif',gold,stretch=True)
+            b.word('?',.777,.533,.269,.832,'serif',gold,stretch=True)
         else:
             b.path([(0,.942),(.317,.811),(.643,.75),(1,.739),(1,1),(0,1)],silver)
             pin(b,[(.24,.865),(.589,.779),(1,.759)],'#BEC5CC',.009)
@@ -84,12 +84,11 @@ def ags90(b,p,d,c):
             pin(b,[(.5+side*.492,.009),(.5+side*.488,.658),(.5+side*.412,.87),
                    (.5+side*.249,.965),(.501,.988)],gold if early else silver,
                 .005 if early else .016)
-        if early:
-            b.word('TED LAPIDUS',.494,.321,2.52,.066,'bold',gold,angle=-90,stretch=True)
-        else:
-            for i,ch in enumerate('LAPIDUS'):
-                b.word(ch,.498,.078+.081*i,.121 if ch=='I' else .506,.064,
-                       'black',gold,stretch=True)
+        # El dorsal 17 conservado y la toma de pista muestran el nombre
+        # compuesto de arriba abajo en la cubierta, letra por letra.
+        for i,ch in enumerate('LAPIDUS'):
+            b.word(ch,.498,.078+.081*i,.121 if ch=='I' else .506,.064,
+                   'bold' if early else 'black',gold,stretch=True)
         number(b,d.number,.498,.722,.665,.1,gold,'black')
         b.word('AGS',.502,.89,.379,.029,'fast',gold)
     elif p in ('frontWing','rearWing','flap','flapRear'):
@@ -128,7 +127,7 @@ def arrows90(b,p,d,c):
     white,red,navy,black=d.art['colors']
     if p=='pod':
         b.clear(white)
-        usfg(b,.713 if late else .727,.54,.272,.531,navy)
+        usfg(b,.702 if late else .709,.536,.294,.571,navy)
         b.word('DAIKIN',.488,.787,.106,.064,'bold',black)
         b.word('Gem',.371,.778,.078,.073,'italic',navy)
         pin(b,[(.242,.924),(.655,.926),(.993,.922)],'#D7DADF',.011)
@@ -144,9 +143,9 @@ def arrows90(b,p,d,c):
             b.word('GEARBOX',.817,.298,.188,.051,'bold',black,stretch=True)
             b.word('M. Alboreto',.821,.484,.148,.037,'italic',black)
             flag(b,.911,.481,.024,.037,['#24804D',white,red])
-            footwork(b,.642,.704,.551,.321,red)
+            footwork(b,.639,.695,.598,.337,red)
         else:
-            footwork(b,.641,.76,.533,.253,red)
+            footwork(b,.632,.731,.57,.292,red)
             b.word('M. ALBORETO',.813,.508,.149,.032,'bold',black)
             flag(b,.919,.504,.031,.034,['#24804D',white,red])
     elif p=='cockpit':
@@ -253,7 +252,7 @@ def b189b(b,p,d,c):
         benetton_word(b,.583,.431,.703,.284)
     elif p=='tub':
         b.clear(green)
-        sanyo(b,.1,.521,.177,.116)
+        sanyo(b,.092,.524,.158,.146)
         b.rect(.949,.787,.999,.843,'#59A976')
     elif p=='nose':
         b.clear(green)
@@ -279,7 +278,12 @@ def b189b(b,p,d,c):
         oval(b,'R',.193,.774,.206,.139,IVORY,red,'serif')
     elif p in ('flap','flapRear'):
         b.clear(black)
-        benetton_word(b,.498,.489,.534,.839)
+        if p=='flap':
+            benetton_word(b,.498,.489,.534,.839)
+        else:
+            benetton_word(b,.277,.408,.252,.602)
+            b.word('POWERED BY',.531,.434,.183,.279,'italic',IVORY,stretch=True)
+            ford(b,.759,.401,.208,.519)
 
 
 def brabham90(b,p,d,c):
@@ -295,7 +299,7 @@ def brabham90(b,p,d,c):
                     (1,.126),(1,0),(0,0)],white)
             b.path([(0,.876),(.57,.846),(.908,.871),(1,.851),(1,1),(0,1)],white)
         else:
-            number(b,d.number,.747,.533,.205,.501,white,'fast')
+            number(b,d.number,.74,.528,.204,.545,white,'fast')
             b.rect(.006,.051,.994,.076,coal)
     elif p=='deck':
         b.clear(white)
@@ -516,14 +520,14 @@ def f190(b,p,d,c):
             red_peak(b,x,.525,.122,.147,red)
         b.word('Marlboro',.632,.535,.337,.148,'serif',black,stretch=True)
         carta_si(b,.811,.264,.216,.126,white)
-        brooksfield(b,.507,.785,.321,.206)
+        brooksfield(b,.493,.788,.373,.197)
     elif p=='cockpit':
         b.clear(red)
         b.word('E. Pirro',.292,.476,.201,.057,'italic',white)
         flag(b,.148,.477,.061,.084,['#1A8153',white,red])
     elif p=='tub':
         b.clear(red)
-        fineco_inline(b,.112,.761,.21,.157)
+        fineco_inline(b,.104,.716,.178,.174)
     elif p=='nose':
         b.clear(red)
         b.path([(.023,0),(.966,0),(.906,.118),(.499,.292),(.056,.118)],white)
@@ -537,7 +541,18 @@ def f190(b,p,d,c):
         flag(b,.504,.933,.267,.018,['#168452',white,red])
     elif p=='frontEnd':
         b.clear(red)
-        b.path([(.006,.607),(.76,.613),(.922,.741),(.961,.902),(0,.906)],white)
+        b.path([(.006,.571),(.762,.587),(.922,.743),(.961,.921),(0,.933)],white)
+        # Rótulo caligráfico oscuro de Budapest únicamente. Los caracteres de
+        # la segunda mitad se confunden en las dos fotografías laterales.
+        q=Patch(b,.394,.757,.578,.169)
+        q.path([(.02,.49),(.13,.21),(.31,.07),(.37,.13),(.36,.2),(.27,.192),(.123,.308)],black)
+        q.path([(.231,.127),(.298,.093),(.114,.851),(.023,.893),(.041,.831),(.096,.79)],black)
+        q.path([(.093,.687),(.357,.392),(.299,.532)],black)
+        for k in range(6):
+            x=.208+.116*k
+            q.path([(x,.859),(x+.061,.458 if k!=2 else .119),(x+.105,.417),
+                    (x+.058,.749),(x+.119,.579),(x+.079,.791)],black)
+        q.path([(.83,.807),(.963,.089),(.999,.039),(.912,.831)],black)
     elif p=='frontWing':
         b.clear(black)
         pirelli(b,.496,.716,.767,.27,white)
@@ -764,8 +779,8 @@ def albini(b,x,y,w,h,ink,one=False):
 
 
 def life(b,p,d,c):
-    # L190 de Giacomelli, con el W12. Las dos publicaciones de Albini en la
-    # zaga son distintas: negativo en el flap, bloque amarillo debajo.
+    # L190 de Giacomelli con el W12. La toma en el pit lane muestra
+    # sendos rótulos dorados de Albini sobre los dos planos negros.
     red,gold,white,coal=d.art['colors']
     if p=='pod':
         b.clear(red)
@@ -779,17 +794,21 @@ def life(b,p,d,c):
         box(b,'Beta',.231,.491,.119,.181,white,coal,'bold')
     elif p=='cover':
         b.clear(red)
-        q=Patch(b,.592,.687,.381,.237)
+        q=Patch(b,.598,.614,.431,.237)
         q.type('LiFe',.205,.359,.399,.604,'serif',white)
         q.rect(.426,.359,.514,.439,white)
         q.type('PiC',.768,.407,.447,.661,'black',white)
-        q.type('RACING ENGINES',.507,.891,.766,.107,'bold',white)
-        breaker(b,.872,.261,.115,.267)
-        b.word('B. Giacomelli',.797,.438,.16,.039,'italic',white)
+        flag(b,*q.point(.081,.838),.039,.034,['#207440',white,red])
+        q.type('ITALY',.229,.837,.157,.111,'bold',white)
+        q.rect(.648,.744,.758,.916,white)
+        q.rect(.652,.753,.754,.903,red)
+        q.oval(.678,.811,.012,.021,gold)
+        q.type('U.S.S.R.',.871,.831,.186,.121,'bold',white)
+        b.word('B. Giacomelli',.849,.272,.187,.041,'italic',white)
     elif p in ('cockpit','tub'):
         if p=='cockpit':
-            b.word('MIKROLIFT',.398,.501,.463,.073,'serif',white,stretch=True)
-            b.word('ITALIA',.401,.571,.167,.031,'bold',white)
+            b.word('NECTOVET',.412,.508,.454,.104,'italic',white,stretch=True)
+            b.word('PARMA',.411,.597,.163,.033,'bold',white)
         else:
             b.rect(0,.882,.233,.989,'#A42625')
             gy(b,.117,.928,.194,.051,white)
@@ -821,8 +840,9 @@ def life(b,p,d,c):
         gy(b,.523,.387,.735,.078,white)
         number(b,d.number,.482,.582,.583,.249,white,'narrow')
     elif p in ('flap','flapRear','rearLogo'):
-        b.clear(coal if p!='rearLogo' else gold)
-        albini(b,.492,.513,.914,.473,gold if p!='rearLogo' else coal,True)
+        b.clear(coal)
+        albini(b,.492,.513,.978 if p=='rearLogo' else .914,
+               .779 if p=='rearLogo' else .639,gold,True)
 
 
 def js33b(b,p,d,c):
@@ -859,7 +879,7 @@ def js33b(b,p,d,c):
         b.rect(.033,.657,.168,.971,red)
     elif p=='frontFlap':
         b.clear(blue)
-        gitanes(b,.484,.544,.811,.638)
+        gitanes(b,.492,.544,.652,.638)
         return True
     elif p=='frontEnd':
         b.clear(blue)
@@ -892,7 +912,7 @@ def larrousse90(b,p,d,c):
     digits=yellow if early else '#51DE52'
     if p=='pod':
         b.clear(navy)
-        b.word('E S P O',.439,.463,.279,.217,'fast',IVORY,stretch=True)
+        b.word('ESPO',.434,.463,.272,.291,'black',IVORY,stretch=True)
         b.word('Communications',.44,.68,.279,.102,'italic',IVORY,stretch=True)
         if early:
             b.rect(.071,.844,.999,.921,red)
@@ -994,8 +1014,8 @@ def lotus102(b,p,d,c):
         pin(b,[(.121,.897),(.369,.844),(.699,.878),(.942,.829)],'#D09E2A',.014)
     elif p=='cover':
         b.clear(yellow)
-        camel_type(b,.666,.443,.555,.192,navy)
-        camel(b,.663,.704,.189,.203,navy)
+        camel_type(b,.633,.461,.576,.223,navy)
+        camel(b,.636,.713,.152,.173,navy)
         b.rect(.508,.817,.795,.829,navy)
         gy(b,.31,.681,.191,.057,navy)
         lamborghini_chrysler(b,.328,.849,.203,.127,navy)
@@ -1130,10 +1150,10 @@ def minardi90(b,p,d,c):
         b.path([(.814+shift,0),(1,0),(1,1),(.678+shift,1)],white)
         scm(b,.535+shift,.465,.312,.512,white)
         b.word('Woodworking Machinery',.53+shift,.782,.236,.057,'regular',white,stretch=True)
-        b.word('PENTAX',.263,.491,.141,.112,'serif',coal,stretch=True)
-        b.word('Resta',.261,.727,.178,.166,'italic',coal,stretch=True)
+        b.word('PENTAX',.258,.487,.139,.104,'serif',coal,stretch=True)
+        b.word('Resta',.256,.727,.153,.151,'italic',coal,stretch=True)
         b.word('BORMIG',.339,.267,.098,.067,'bold',navy)
-        scaini(b,.874+shift,.489,.16,.193,navy)
+        scaini(b,.853+shift,.471,.152,.218,navy)
     elif p=='deck':
         b.clear(navy)
         b.path([(.01,0),(.247,0),(.291,.441),(.414+shift,1),(0,1)],yellow)
@@ -1223,12 +1243,12 @@ def onyx90(b,p,d,c):
         if monte:
             pin(b,[(.261,.501),(.819,.543),(.993,.551)],trim,.012)
         else:
-            moneytron(b,.647,.699,.602,.149,white)
-            pin(b,[(.314,.813),(.641,.838),(.97,.838)],trim,.013)
+            moneytron(b,.565,.682,.568,.169,white)
+            pin(b,[(.281,.794),(.601,.808),(.874,.808)],trim,.013)
     elif p=='cockpit':
         b.clear(blue)
         if monte:
-            montemuseum(b,.429,.449,.824,.291,white)
+            montemuseum(b,.455,.493,.827,.358,white)
         else:
             b.path([(.572,0),(1,0),(1,.206),(.794,.112)],trim)
     elif p=='tub':
@@ -1296,7 +1316,7 @@ def osella90(b,p,d,c):
             b.word('I.M.I.',.462,.458,.271,.266,'black',coal,stretch=True)
             scaini(b,.903,.211,.151,.093,navy)
         else:
-            b.word('arpo',.338,.502,.221,.196,'round',IVORY,stretch=True)
+            b.word('arpo',.341,.502,.251,.211,'round',IVORY,stretch=True)
             b.word('MACCHINE UTENSILI',.346,.692,.229,.054,'bold',IVORY)
         for k,sub in enumerate(('I.M.I.','O.Z.', 'TEKNO', 'IMES', 'brembo')):
             b.word(sub,.327+k*.134,.893,.108,.073,'bold',IVORY,stretch=True)
@@ -1315,7 +1335,7 @@ def osella90(b,p,d,c):
         q.rect(0,0,1,1,IVORY)
         sirena(b,.822,.217,.293,.123)
         spal(b,.785,.422,.346,.143,red)
-        b.word('FONDMETAL',.641,.719,.619,.197,'black',IVORY,stretch=True)
+        b.word('FONDMETAL',.618,.719,.626,.219,'black',IVORY,stretch=True)
         b.oval(.287,.708,.026,.037,red)
     elif p=='cockpit':
         b.clear(navy)
@@ -1387,15 +1407,15 @@ def tyrrell90(b,p,d,c):
                 (.288,.455),(.121,.313)],'#1C3C6C')
     elif p=='cover':
         b.clear(white)
-        b.path([(0,.457),(.257,.587),(.597,.607),(.798,.548),
-                (1,.557),(1,1),(0,1)],navy)
-        b.path([(0,0),(1,0),(1,.233),(.687,.191),(.559,.121)],navy)
-        b.word('PIAA',.829,.121,.189,.083,'black',white,stretch=True)
+        b.path([(0,.52),(.257,.564),(.597,.592),(.798,.598),
+                (1,.622),(1,1),(0,1)],navy)
+        b.path([(0,0),(1,0),(1,.229),(.683,.201),(.513,.105)],navy)
+        b.word('PIAA',.817,.123,.23,.112,'black',white,stretch=True)
         breaker(b,.925,.333,.04,.113)
         b.word('S. NAKAJIMA',.785,.268,.194,.036,'regular',navy)
     elif p=='cockpit':
         b.clear(navy)
-        b.word('EPSON',.586,.473,.705,.256,'bold',white,stretch=True)
+        b.word('EPSON',.493,.522,.73,.265,'bold',white,stretch=True)
         b.rect(0,.734,1,.998,white)
     elif p=='tub':
         b.clear(white)
@@ -1441,7 +1461,7 @@ def fw13b(b,p,d,c):
         b.path([(.682,.003),(.754,.078),(.751,.267),(.746,.8),
                 (.689,.968),(1,1),(1,0)],blue)
         canon(b,.466,.507,.439,.357)
-        labatt(b,.856,.511,.234,.489)
+        labatt(b,.859,.5,.221,.516)
         b.rect(.337,.936,.975,1,coal)
     elif p=='deck':
         b.clear(white)
@@ -1451,7 +1471,7 @@ def fw13b(b,p,d,c):
         b.clear(yellow)
         b.path([(0,.413),(.331,.451),(.594,.526),(1,.588),(1,1),(0,1)],blue)
         b.word('RENAULT',.494,.767,.398,.157,'serif',white,stretch=True)
-        elf(b,.843,.778,.182,.182,white)
+        elf(b,.836,.769,.203,.216,white)
         ici(b,.788,.241,.166,.208)
         b.word('Tactel',.787,.443,.212,.08,'regular',blue,stretch=True)
         gy(b,.431,.394,.174,.039,blue)

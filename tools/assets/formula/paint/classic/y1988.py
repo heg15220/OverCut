@@ -1,7 +1,7 @@
 """Campeonato de 1988, turbo y atmosférico. Una decoración por chasis.
 
 Las notas y las vistas de cada variante se conservan en research/classic/1988.json.
-El JH23 lo gestiona paint.reference.
+El JH23 conserva el arco descubierto de 1988, anterior al carenado del JH23B.
 """
 from livery import pin, ribbon
 from paint.classic.marks import (paint_season, IVORY, INK, BLUE, RED, Patch, flag,
@@ -89,7 +89,9 @@ def a10b(b,p,d,c):
         pin(b,[(.204,1),(.948,.338)],black,.012)
         b.word('CAMOZZI',.51,.522,1.311,.168,'black',black,angle=52,stretch=True)
         number(b,d.number,.199,.228,.298,.25,claret,'narrow')
-    elif p in ('flap','flapRear','rearWing'):
+    elif p=='rearWing':
+        b.clear(ivory)
+    elif p in ('flap','flapRear'):
         b.clear(ivory)
         b.word('USF&G',.5,.486,.618,.816,'narrow',claret,stretch=True)
 
@@ -257,7 +259,7 @@ def fc188(b,p,d,c):
         return True
     elif p=='frontEnd':
         if monza:
-            b.clear(black)
+            b.clear(yellow)
         else:
             b.rect(.073,.264,.169,.557,'#AB2828')
             b.word('LPR',.121,.413,.085,.117,'bold',IVORY)
@@ -282,6 +284,14 @@ def d3087(b,p,d,c):
         number(b,d.number,.503,.631,.679,.124,white,'fast')
         b.rect(.363,.738,.641,.746,white)
         b.rect(.409,.776,.593,.783,white)
+    elif p=='cover':
+        # El DFZ queda a la vista. Acabado negro del bloque y del cambio.
+        b.rect(0,0,.756,1,'#202229')
+    elif p=='frontEnd':
+        # Placa de duraluminio sin pintar en Jacarepaguá.
+        b.clear('#989593')
+        for k in range(7):
+            b.rect(.02,.847+.018*k,.988,.852+.018*k,'#817E7D')
     elif p=='rearEnd':
         number(b,d.number,.426,.448,.687,.268,white,'fast')
         b.oval(.414,.242,.067,.028,white)
@@ -367,13 +377,17 @@ def er188(b,p,d,c):
     # aletas. Las fotos del segundo sirven para perfilar el tren delantero.
     white,black,red,_=d.art['colors']
     if p=='pod':
-        number(b,d.number,.444,.353,.145,.318,black,'narrow')
-        rhen(b,.439,.656,.137,.188)
+        number(b,d.number,.592,.432,.151,.621,black,'narrow')
+        rhen(b,.59,.854,.132,.141)
         for k in range(3):
             b.rect(.923,.314+.118*k,.997,.398+.118*k,red)
-        pin(b,[(.174,.854),(.571,.854)],'#29282A',.016)
+        pin(b,[(.174,.937),(.522,.937)],'#29282A',.012)
     elif p=='cover':
-        b.word('TOMMASINI',.471,.509,.444,.261,'condensed',black,stretch=True)
+        for i in range(4):
+            x=.223+i*.123
+            b.rect(x,.026,x+.114,.239,black)
+            b.rect(x+.006,.253,x+.113,.291,black)
+        b.word('TOMMASINI',.471,.504,.523,.23,'condensed',black,stretch=True)
         b.word('BELLE CONFEZIONI',.461,.713,.221,.067,'bold',black,stretch=True)
         for i in range(2):
             b.oval(.324+.271*i,.715,.007,.018,red)
@@ -481,14 +495,14 @@ def js31(b,p,d,c):
     # pintan sólo en el borde alto, dejando libre la cara completa.
     blue,white,red,navy=d.art['colors']
     if p=='cover':
-        dancer(b,.733,.547,.113,.349)
-        gitanes(b,.436,.553,.442,.29)
+        for n in range(4):
+            dancer(b,.262+.158*n,.525,.124,.311)
         for t,ink in ((0,white),(.031,red)):
             pin(b,[(.983,.766+t),(.313,.767+t),(.11,.751+t),(.012,.719+t)],ink,.016)
     elif p=='fin':
         dancer(b,.636,.656,.283,.479)
     elif p=='cockpit':
-        loto(b,.595,.507,.718,.322)
+        loto(b,.519,.477,.924,.355)
         pin(b,[(0,.803),(1,.803)],white,.016)
         pin(b,[(0,.837),(1,.837)],red,.016)
     elif p=='tub':
@@ -511,7 +525,7 @@ def js31(b,p,d,c):
         b.clear(INK)
     elif p=='frontFlap':
         b.clear(blue)
-        gitanes(b,.517,.469,.781,.605)
+        gitanes(b,.494,.469,.638,.604)
         return True
     elif p=='rearEnd':
         number(b,d.number,.503,.202,.463,.198,white,'black')
@@ -653,7 +667,7 @@ def lotus100(b,p,d,c):
     elif p=='deck':
         gy(b,.939,.483,.088,.061,navy)
     elif p=='cockpit':
-        camel_type(b,.41,.461,.738,.232,navy)
+        camel_type(b,.452,.457,.802,.301,navy)
         b.word('COURTAULDS',.227,.281,.322,.036,'serif',navy)
     elif p=='tub':
         camel(b,.106,.251,.126,.283,navy)
@@ -709,7 +723,7 @@ def m881(b,p,d,c):
         b.path([(.771,.663),(.76,.585),(.792,.603),(.799,.672)],ink)
         pin(b,[(.664,.857),(.946,.864)],IVORY,.018)
     elif p=='cockpit':
-        leyton(b,.51,.464,.653,.177)
+        leyton(b,.52,.464,.626,.176)
         b.word('M. GUGELMIN',.276,.292,.193,.047,'bold',IVORY)
     elif p=='tub':
         q=Patch(b,.121,.738,.21,.168)
@@ -860,7 +874,7 @@ def osella(b,p,d,c):
         b.path([(0,0),(1,0),(1,.376),(.586,.369),(.221,.458),(0,.492)],yellow)
         if rio:
             b.path([(.427,0),(.686,0),(.657,.376),(.415,.399)],INK)
-        stievani(b,.662,.563,.293,.239,logo)
+        stievani(b,.669,.575,.346,.262,logo)
         tardito(b,.324,.601,.181,.164,logo)
         if not rio:
             b.oval(.466,.676,.044,.089,yellow)
@@ -868,7 +882,7 @@ def osella(b,p,d,c):
     elif p=='cockpit':
         b.clear(base)
         b.path([(0,0),(1,0),(1,.389),(.3,.37),(0,.292)],yellow)
-        rosa(b,.689,.582,.577,.363,'#C02032' if not rio else '#D7733B')
+        rosa(b,.673,.579,.531,.346,'#C02032' if not rio else '#D7733B')
         b.word('N. LARINI',.217,.477,.237,.077,'fast',logo)
         flag(b,.353,.474,.048,.077,['#177538',IVORY,RED])
     elif p=='tub':
@@ -883,14 +897,14 @@ def osella(b,p,d,c):
             b.clear(base)
             b.path([(0,0),(1,0),(1,.249),(.5,.376),(0,.249)],yellow)
             b.path([(.333,.363),(.502,.322),(.669,.363)],carbon)
-            stievani(b,.499,.196,.815,.061,carbon)
+            stievani(b,.499,.196,.726,.061,carbon)
             rosa(b,.498,.473,.611,.085,'#D6733A')
             b.rect(.141,.906,.859,1,'#91A1AF')
         else:
-            stievani(b,.5,.122,.81,.062,IVORY)
+            stievani(b,.5,.122,.726,.062,IVORY)
             b.word('arpo',.5,.253,.509,.046,'round',IVORY,stretch=True)
             b.word('FONDMETAL',.5,.388,.716,.036,'fast',IVORY)
-            rosa(b,.497,.5,.591,.069,'#B42229')
+            rosa(b,.497,.466,.591,.069,'#B42229')
         number(b,d.number,.499,.673,.581,.114,carbon if rio else IVORY,'black')
         agip(b,.501,.82,.345,.09)
         b.oval(.5,.936,.078,.013,yellow)
@@ -984,19 +998,19 @@ def tyrrell017(b,p,d,c):
     # Palmer en Hungría, incluyendo la cara posterior del plano de carga.
     black,yellow,white,_=d.art['colors']
     if p=='pod':
-        b.word('COURTAULDS',.46,.536,.473,.269,'regular',white,stretch=True)
-        b.word('International',.781,.756,.174,.068,'regular',white)
-        b.oval(.893,.764,.013,.047,RED)
-        q=Patch(b,.947,.491,.096,.419)
+        b.word('COURTAULDS',.475,.546,.542,.319,'regular',white,stretch=True)
+        b.word('International',.819,.801,.148,.055,'regular',white,stretch=True)
+        b.oval(.91,.802,.011,.04,RED)
+        q=Patch(b,.9,.49,.108,.468)
         q.path([(0,.37),(.193,.231),(.443,.257),(.42,.102),(.906,.041),
                 (.764,.22),(.873,.483),(.643,.417),(.956,.837),
                 (.804,.926),(.469,.572),(.271,.529),(.336,.441)],white)
     elif p=='cover':
         b.path([(.453,0),(1,0),(1,.315),(.527,.315),(.614,.179)],yellow)
-        camel_type(b,.872,.158,.143,.081,black)
-        camel(b,.876,.259,.07,.111,black)
+        camel_type(b,.851,.167,.119,.071,black)
+        camel(b,.854,.26,.062,.088,black)
     elif p=='cockpit':
-        b.word('CAVENDISH FINANCE',.532,.662,.668,.136,'bold',white,stretch=True)
+        b.word('CAVENDISH FINANCE',.491,.638,.611,.136,'bold',white,stretch=True)
         pin(b,[(.243,.554),(.967,.554)],white,.011)
         pin(b,[(.119,.783),(.817,.783)],white,.014)
     elif p=='tub':
@@ -1033,7 +1047,7 @@ def fw12(b,p,d,c):
     # filete que separa capó y hombros. La punta conserva el azul.
     white,yellow,navy,black=d.art['colors']
     if p=='pod':
-        canon(b,.647,.566,.486,.361)
+        canon(b,.621,.566,.522,.361)
         pin(b,[(.181,.952),(.977,.951)],black,.014)
     elif p=='deck':
         b.word('ICI',.887,.212,.077,.061,'bold',navy)
@@ -1050,7 +1064,7 @@ def fw12(b,p,d,c):
         b.rect(0,0,1,.323,yellow)
         b.rect(0,.31,1,.713,navy)
         b.rect(.223,.278,.934,.751,white)
-        mobil(b,.584,.531,.598,.279,True,navy)
+        mobil(b,.485,.461,.511,.263,True,navy)
     elif p=='tub':
         b.clear(white)
         b.path([(0,0),(1,0),(1,.863),(.735,.513),(.263,.172),(0,.152)],navy)
@@ -1112,7 +1126,7 @@ def zk881(b,p,d,c):
         b.clear(white)
         b.path([(0,0),(1,0),(1,.258),(.689,.332),(.379,.281),(0,.257)],red)
         b.rect(0,.855,1,1,red)
-        west(b,.247,.529,.424,.302)
+        west(b,.259,.537,.468,.302)
         b.word('SONAX',.715,.591,.352,.173,'black',red,stretch=True)
         b.word('P. GHINZANI',.267,.336,.177,.063,'bold',black)
     elif p=='tub':
@@ -1125,14 +1139,14 @@ def zk881(b,p,d,c):
         b.clear(red)
         b.path([(0,.105),(.167,.209),(.5,.223),(.812,.209),(1,.107),
                 (1,.442),(.818,.504),(.5,.539),(.164,.498),(0,.445)],white)
-        west(b,.495,.366,.856,.133)
+        west(b,.495,.419,.715,.110)
         castrol(b,.503,.631,.729,.079)
         b.path([(.4,.723),(.5,.755),(.61,.723)],black)
         number(b,d.number,.496,.842,.743,.113,white,'black')
     elif p=='frontEnd':
         b.clear(white)
-        b.path([(.266,.116),(.559,.452),(.265,.833),(.084,.496)],'#D5A328')
-        b.word('EMB',.29,.49,.314,.211,'narrow',black,stretch=True)
+        b.path([(.352,.244),(.618,.558),(.344,.863),(.145,.568)],'#D5A328')
+        b.word('EMB',.365,.565,.284,.194,'narrow',black,stretch=True)
         b.word('O+S',.14,.824,.158,.089,'bold',black)
         b.word('GmbH',.276,.862,.11,.053,'regular',black)
     elif p=='frontFlap':
@@ -1154,7 +1168,69 @@ def zk881(b,p,d,c):
         b.clear(red)
 
 
+def jh23(b,p,d,c):
+    navy,gold,cream,ink=d.art['colors']
+    if p=='pod':
+        b.clear(navy)
+        b.rect(.059,.122,.991,.139,gold)
+        b.word('FINANCIÈRE',.508,.389,.297,.122,'serif',gold,stretch=True)
+        b.rect(.356,.474,.66,.486,gold)
+        b.word('ROBUR',.508,.63,.301,.265,'serif',gold,stretch=True)
+        number(b,'14',.899,.519,.102,.382,gold,'narrow')
+        b.rect(.048,.952,1,.977,ink)
+    elif p=='deck':
+        b.clear(navy)
+        pin(b,[(.223,.756),(.475,.896),(.77,.915),(.975,.896)],gold,.017)
+        b.rect(.885,.309,.99,.662,gold)
+        b.word('elf',.939,.49,.088,.166,'black',navy,stretch=True)
+        b.rect(.489,.296,.627,.372,cream)
+        b.word('AGS',.557,.331,.091,.052,'fast',ink,stretch=True)
+    elif p=='cover':
+        b.clear(navy)
+        # Extremo del resalte lateral de la tapa baja.
+        b.rect(.814,.199,.939,.786,gold)
+        b.oval(.817,.492,.043,.294,gold)
+        b.oval(.939,.492,.034,.294,gold)
+        b.rect(.805,.39,.949,.594,cream)
+        b.word('BOUYGUES',.877,.491,.137,.134,'black',ink,stretch=True)
+    elif p=='cockpit':
+        flag(b,.111,.454,.047,.061,['#164786',cream,RED])
+        b.word('P. STREIFF',.241,.447,.177,.066,'fast',cream,stretch=True)
+    elif p=='tub':
+        pin(b,[(0,.104),(.368,.152),(.839,.289),(1,.399)],gold,.01)
+        oval(b,'T.A.T.',.092,.437,.134,.247,cream,ink,'black',gold)
+        b.word('Turbo EXPRESS',.092,.638,.132,.081,'fast',cream,stretch=True)
+        b.word('ROB U R',.097,.803,.095,.073,'serif',gold,stretch=True)
+    elif p=='nose':
+        b.clear(navy)
+        b.oval(.5,.103,.288,.046,gold)
+        b.word('DUNLOP',.5,.099,.457,.037,'fast',cream,stretch=True)
+        b.path([(.092,.251),(.129,.203),(.236,.176),(.764,.176),(.871,.203),(.908,.251),
+                (.848,.845),(.768,.933),(.5,.977),(.232,.933),(.152,.845)],gold)
+        b.word('elf',.502,.626,.618,.099,'black',navy,stretch=True)
+        number(b,'14',.498,.823,.618,.099,navy)
+        b.oval(.495,.972,.091,.009,RED)
+    elif p=='frontEnd':
+        b.word('TENNEH',.434,.547,.458,.171,'narrow',gold,stretch=True)
+        b.word('FORD COSWORTH',.502,.764,.623,.082,'fast',gold,stretch=True)
+        b.rect(.029,.901,.994,.928,gold)
+    elif p=='frontWing':
+        b.rect(0,.098,1,.122,gold)
+    elif p=='frontFlap':
+        b.clear(navy)
+        b.word('Turbo EXPRESS',.506,.546,.673,.326,'fast',gold,stretch=True)
+        return True
+    elif p in ('flap','flapRear'):
+        b.clear(navy)
+        box(b,'BOUYGUES',.5,.496,.916,.738,cream,ink,'black',.039)
+    elif p=='rearEnd':
+        b.clear(ink)
+        box(b,'elf',.568,.433,.607,.233,gold,navy,'black')
+        number(b,'14',.631,.72,.298,.153,gold)
+
+
 HANDLERS = {
+    '1988-ags-jh23': jh23,
     '1988-tyrrell-017': tyrrell017,
     '1988-williams-fw12': fw12,
     '1988-zakspeed-881': zk881,

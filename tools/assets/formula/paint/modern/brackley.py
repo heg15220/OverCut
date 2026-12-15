@@ -63,6 +63,13 @@ def primax(b, x, y, w, h, ink=CARBON, oil=False):
     b.word('SYNTIUM' if oil else 'PRIMAX',x,y+h*.22,w,h*.48,'fast',ink,stretch=True)
 
 
+def flap_oil(b, d, x, w, ink, first=0):
+    """Keep the two lines inside separate flaps, clear of the slot lips."""
+    n=d.form['flaps']
+    b.word('PETRONAS',x,(first+.478)/n,w*.967,.531/n,'bold',ink,stretch=True)
+    b.word('SYNTIUM',x,(first+1.482)/n,w,.607/n,'fast',ink,stretch=True)
+
+
 def turquoise(b, silver, grey, cyan, dark, w07):
     """The W06 has two overlapping teal ribbons. W07 fades directly into the floor."""
     p=Spray(b,silver)
@@ -137,7 +144,7 @@ def turbo(b, part, d, c):
         if w07:
             wash(b,[(0,'#D2DBDE'),(.347,silver),(.731,grey),(.862,dark)])
             edge=arc((0,.389),(.146,.492),(.291,.413),(.431,.48))
-            b.path(edge+[(.249,.587),(0,.582)],cyan)
+            b.path(edge+[(.249,.507),(0,.501)],cyan)
             pin(b,edge,grey,.011)
         else:
             wash(b,[(0,'#D2D7DB'),(.423,silver),(.819,'#959CA4'),(1,grey)])
@@ -178,7 +185,10 @@ def turbo(b, part, d, c):
     elif part=='frontFlap':
         b.clear(silver)
         b.path([(0,0),(.286,0),(.392,1),(0,1)],dark)
-        primax(b,.677,.484,.443,.791,dark,True)
+        if w07:
+            flap_oil(b,d,.657,.389,dark)
+        else:
+            b.word('PETRONAS',.557,.103,.288,.109,'black',dark,stretch=True)
     elif part=='rearEnd':
         b.clear(dark if w07 else silver)
         if not w07:
@@ -186,7 +196,7 @@ def turbo(b, part, d, c):
             pin(b,edge,'#8D959E',.023)
         b.word('EPSON',.556,.295,.496,.101,'bold',PAPER if w07 else dark,stretch=True)
     elif part=='rearWing':
-        wash(b,[(0,'#06424C'),(.383,'#0B8B8E'),(.639,cyan),(.884,silver),(1,dark)])
+        wash(b,[(0,'#161D21'),(.383,'#262D32'),(.653,'#394247'),(.86,'#62686B'),(1,dark)])
     elif part=='flap':
         wash(b,[(0,'#009B9B'),(.529,cyan),(1,'#079BA5')])
         b.word('PETRONAS',.5,.482,.907,.651,'bold',PAPER,stretch=True)
@@ -238,7 +248,7 @@ def streamlines(b, silver, grey, cyan, dark, w09):
         pin(b,arc((.332,.78),(.666,.804),(.786,.531),(1,.466)),cyan,.007)
 
 
-def merc_wing(b, part, silver, grey, cyan, dark, w09):
+def merc_wing(b, part, silver, grey, cyan, dark, w09, d):
     if part=='frontEnd':
         b.clear(dark)
         pin(b,[(.128,.776),(.393,.834),(.718,.728),(.916,.608)],'#454952',.018)
@@ -248,7 +258,7 @@ def merc_wing(b, part, silver, grey, cyan, dark, w09):
             x=.244+.051*k
             pin(b,arc((x,-.021),(x+.078,.272),(x+.083,.685),(x+.012,1.012)),tint,.017)
         if part=='frontFlap':
-            primax(b,.734,.285,.379,.465,dark,True)
+            flap_oil(b,d,.713,.362,dark)
             pin(b,[(0,.876),(.633,.882),(.871,.897),(.99,.901)],grey,.027)
     elif part=='rearEnd':
         wash(b,[(0,'#2E333C'),(.347,dark),(.936,CARBON)])
@@ -263,7 +273,10 @@ def merc_wing(b, part, silver, grey, cyan, dark, w09):
                 pin(b,[(x,0),(x+.005,.505),(x+.017,.944)],cyan,.047)
             pin(b,[(0,.831),(.401,.906),(.761,.907),(1,.836)],'#303A43',.249)
     elif part=='flapRear':
-        wash(b,[(0,'#41474E'),(.362,CARBON),(.713,dark),(.996,'#2D3138')])
+        if w09:
+            wash(b,[(0,'#C2CBD1'),(.137,'#D6DEE4'),(.636,'#AEB8C2'),(.996,'#889299')])
+        else:
+            wash(b,[(0,'#41474E'),(.362,CARBON),(.713,dark),(.996,'#2D3138')])
     else:
         return False
     return True
@@ -345,5 +358,5 @@ def long_car(b, part, d, c):
         b.word(d.number,.5,.305,.719,.118,'bold',colour,grey,outline=3,stretch=True)
         star(b,.5,.906,.579,.108,grey,'#697685')
     else:
-        return merc_wing(b,part,silver,grey,cyan,dark,w09)
+        return merc_wing(b,part,silver,grey,cyan,dark,w09,d)
     return True

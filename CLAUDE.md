@@ -113,6 +113,8 @@ Reglas:
 
 - Manager · punto de reanudación del 13/12/2026 en `wp/overtake-ai`. El objetivo es que la IA aproveche el coche en vuelta lanzada y que los cambios, la posición y el cronómetro coincidan. Los [resultados y el trabajo pendiente](docs/manager/QUALI-DRIVERS.md#dónde-retomar) incluyen la comparación con 40 curvas de OpenF1. El aviso de repetición con cascos ofrece 15 s reales y se ha corregido la vista desde el casco. La entrega de modelos del Atlas sigue en `atlas-20261213-grand-prix`.
 
+- Manager · monoplazas de F1 · 15/12/2026. Leer el [registro de monoplazas y próximos pasos](docs/manager/MONOPLAZAS-REANUDAR.md). Studio 2, índice `9d7d47f2555a313c`, cubre las 39 temporadas. Hay 378 modelos nuevos instalados, tres estudios fuera de parrilla y 153 originales protegidos. Consultar el informe de medidas y los visores para continuar el contraste de perfiles, alas y tapas motor. Preservar los cascos y mantener en pausa las dos pruebas de boxes.
+
 ## Proyecto
 
 - Backend: Java 17, Spring Boot 3.1 (Maven multi-módulo: `f1Hub`, `overcut`, `overcutPredictions`). `mvn spring-boot:run` en `overcut` (puerto 8080).

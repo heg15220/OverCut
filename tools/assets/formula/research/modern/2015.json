@@ -20,7 +20,8 @@
       "rearEnd": "base",
       "mirror": "base",
       "rim": "silver",
-      "sill": "second"
+      "sill": "second",
+      "spanFlaps": true
     },
     "labels": {
       "side": "Shell",
@@ -144,8 +145,9 @@
       "frontEnd": "dark",
       "rearEnd": "base",
       "mirror": "dark",
-      "rim": "dark",
-      "sill": "dark"
+      "rim": "matte",
+      "sill": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "SAHARA",
@@ -327,8 +329,9 @@
       "frontEnd": "dark",
       "rearEnd": "base",
       "mirror": "dark",
-      "rim": "dark",
-      "sill": "dark"
+      "rim": "matte",
+      "sill": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "SAHARA",
@@ -469,6 +472,14 @@
         ]
       },
       {
+        "url": "https://www.team-bhp.com/forum/intl-motorsport/169459-2015-formula-1-usa-gp-austin-cota.html",
+        "image": "https://www.team-bhp.com/forum/attachments/intl-motorsport/1430366d1445652342-2015-formula-1-usa-gp-austin-cota-image15.img.1536.medium.jpg",
+        "sha256": "e940e6861ac09cc649c22e02e1cd849c49d7530dc886bc1ec4cfa28f54aea2b7",
+        "views": [
+          "rear"
+        ]
+      },
+      {
         "url": "https://www.formula1.com/en/latest/article/force-india-vjm08-nosecone-nostrils.2JW8nb2nQDpW7Y9BbMIcsL",
         "views": [],
         "note": "Origen de los dos conductos de la nariz y conducto en S."
@@ -501,7 +512,8 @@
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "accent",
-      "rim": "gold"
+      "rim": "#9B7446",
+      "spanFlaps": true
     },
     "labels": {
       "side": "EMC²",
@@ -627,7 +639,8 @@
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "second",
-      "rim": "silver"
+      "rim": "steel",
+      "spanFlaps": true
     },
     "labels": {
       "side": "FLEX-BOX",
@@ -798,6 +811,14 @@
         ]
       },
       {
+        "url": "https://www.motorsport.com/f1/news/is-manor-back-on-the-right-track-at-last/549602/",
+        "image": "https://cdn-8.motorsport.com/static/img/amp/500000/540000/549000/549600/549602/s6_229058/f1-malaysian-gp-2015-roberto-merhi-manor-f1-team.jpg",
+        "sha256": "263f69dc530787a7899574335dd9b262c03e7a6999be4f7d2a01d06c2ec98bfd",
+        "views": [
+          "front"
+        ]
+      },
+      {
         "url": "https://www.motorsport.com/f1/news/tech-analysis-how-manor-concessions-helped-mercedes-build-a-winner-828955/828955/",
         "views": [],
         "note": "La revisión de Motorsport identifica la pieza que adapta el monocasco del MR03 a la normativa de 2015."
@@ -825,7 +846,8 @@
       "frontEnd": "dark",
       "rearEnd": "dark",
       "mirror": "accent",
-      "rim": "dark"
+      "rim": "black",
+      "spanFlaps": true
     },
     "labels": {
       "side": "",
@@ -949,8 +971,9 @@
       "frontEnd": "dark",
       "rearEnd": "base",
       "mirror": "base",
-      "rim": "silver",
-      "sill": "base"
+      "rim": "alloy",
+      "sill": "base",
+      "spanFlaps": true
     },
     "labels": {
       "side": "PETRONAS",
@@ -1075,8 +1098,9 @@
       "frontEnd": "#EF2131",
       "rearEnd": "#EF2131",
       "mirror": "base",
-      "rim": "silver",
-      "sill": "second"
+      "rim": "graphite",
+      "sill": "second",
+      "spanFlaps": true
     },
     "labels": {
       "side": "INFINITI",
@@ -1176,6 +1200,14 @@
         ]
       },
       {
+        "url": "https://www.formula1.com/en/latest/article/qualifying-analysis-red-bull-resurgent-in-hungary.15VPK9y7bal4TWYLqgMbK8",
+        "image": "https://media.formula1.com/image/upload/c_fit%2Cw_3200%2Ch_1800/q_auto/v1740000001/content/dam/fom-website/sutton/2015/Hungary/Saturday/dcc1525jy453.webp",
+        "sha256": "ebe75e6f563901e51243fa110fb2037aeb36b2f337037eda1092629828032564",
+        "views": [
+          "front"
+        ]
+      },
+      {
         "url": "https://www.autosport.com/f1/news/technical-analysis-red-bull-rb11-5104347/5104347/",
         "views": [],
         "note": "Análisis de los pilones, conducto en S, geometría de suspensión e intercambiadores."
@@ -1203,7 +1235,8 @@
       "frontEnd": "accent",
       "rearEnd": "accent",
       "mirror": "second",
-      "rim": "silver"
+      "rim": "silver",
+      "spanFlaps": true
     },
     "labels": {
       "side": "Banco do Brasil",
@@ -1327,7 +1360,8 @@
       "frontEnd": "dark",
       "rearEnd": "second",
       "mirror": "base",
-      "rim": "gold"
+      "rim": "#776246",
+      "spanFlaps": true
     },
     "labels": {
       "side": "Red Bull",
@@ -1449,7 +1483,8 @@
       "frontEnd": "carbon",
       "rearEnd": "dark",
       "mirror": "base",
-      "rim": "dark"
+      "rim": "black",
+      "spanFlaps": true
     },
     "labels": {
       "side": "Rexona",
@@ -1547,6 +1582,14 @@
         "sha256": "6bc3e497a748891b81ee99997d63f161f16325555a5b2e5e253de658d1921be1",
         "views": [
           "side"
+        ]
+      },
+      {
+        "url": "https://f1-gate.com/f1car/f1_26197.html",
+        "image": "https://f1-gate.com/media/2015/20150202-williams_fw37.jpg",
+        "sha256": "2a442c2aa835b663f43714f3c62110ac06ace9fc69e50bab1007b795b9ef8e16",
+        "views": [
+          "front"
         ]
       },
       {

@@ -241,9 +241,9 @@ def chrome(b, part, d, c):
         p.airbrush(dark,t(.618,1.023,z))
         p.airbrush('#112064',t(.48,.059,x))
         p.finish()
-        bull(b,.577,.427,.647,.806,silver,'#182265',.343)
+        bull(b,.568,.431,.702 if y==2017 else .647,.806,silver,'#182265',.343)
         if y==2017:
-            b.path([(.302,1.184),(.759,.938),(1,.914),(1,1.106),(.633,1.209)],red)
+            b.path([(.242,1.183),(.759,.907),(1,.874),(1,1.156),(.633,1.236)],red)
         else:
             b.path([(.271,1.183),(.31,.961),(.726,.956),(1,.916),(1,1.083),(.633,1.226)],red)
             b.word('HONDA',.507,1.088,.312,.109,'serif',PAPER,angle=2,stretch=True)
@@ -265,7 +265,7 @@ def chrome(b, part, d, c):
             b.word('HYBRID',.51,.683,.109,.053,'fast',PAPER,stretch=True)
     elif part=='pod':
         wash(b,[(0,blue),(.307,'#1D2D8F'),(.703,dark),(.914,CARBON)])
-        red_type(b,.658,.551,.542,.613,silver,angle=4)
+        red_type(b,.648,.534,.553,.546,silver,angle=3)
     elif part=='cockpit':
         wash(b,[(0,blue),(.841,dark)])
         if y==2019:
@@ -314,8 +314,12 @@ def chrome(b, part, d, c):
         red_type(b,.468,.444,.818,.446,PAPER)
     elif part in ('frontWing','frontFlap'):
         wash(b,[(0,dark),(.312,blue),(.556,'#334DC8'),(.814,blue),(.947,dark)])
-        b.word('Bull' if b.left else 'Red',.478,.073 if part=='frontWing' else .643,
-               .803,1.49 if part=='frontWing' else 1.117,'bold',silver,stretch=True)
+        if y==2019:
+            b.word('Bull' if b.left else 'Red',.462,.061 if part=='frontWing' else .88,
+                   .739,1.078 if part=='frontWing' else 1.222,'bold',silver,stretch=True)
+        else:
+            b.word('Bull' if b.left else 'Red',.478,.073 if part=='frontWing' else .643,
+                   .803,1.49 if part=='frontWing' else 1.117,'bold',silver,stretch=True)
         b.path([(.908,.211),(.964,.011),(1,0),(1,1),(.932,1)],red)
     elif part=='rearEnd':
         cola_plate(b,red,blue,silver,dark,y)

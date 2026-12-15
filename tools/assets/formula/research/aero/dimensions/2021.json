@@ -1,0 +1,112 @@
+{
+  "2021-alfa-romeo-c41": {
+    "sources": [
+      "https://www.autoweek.com/racing/formula-1/a38470736/f1-history-set-kimi-raikkonen-post-formula-1-plan/"
+    ],
+    "tipCheck": {
+      "sha256": "0102cac212a1270a5b745a324e8e150b62acde6d21747fd78c146fa238ddf5df",
+      "frame": [
+        551,
+        287
+      ],
+      "feetPx": [
+        138,
+        493
+      ],
+      "outsidePx": [
+        139,
+        482
+      ],
+      "allowance": 78,
+      "note": "Segunda lectura frontal del extremo curvado del patín respecto a los hombros delanteros. Tolerancia ampliada por perspectiva y deformación."
+    }
+  },
+  "2021-alphatauri-at02": {
+    "sources": [
+      "https://www.formula1.com/en/latest/article/tsunoda-eyeing-second-q3-appearance-after-stellar-friday-showing-for.5PFRwumy9E5KbKdd5bc4Y7"
+    ],
+    "tipCheck": {
+      "sha256": "90e60b3762363b9b9a26aefcc9f80e4c5420aa361d20ea47b5fc5dc6a5f6804a",
+      "frame": [
+        551,
+        287
+      ],
+      "feetPx": [
+        42,
+        510
+      ],
+      "outsidePx": [
+        44,
+        505
+      ],
+      "allowance": 62,
+      "note": "Segunda lectura frontal del extremo curvado del patín respecto a los hombros delanteros. Tolerancia ampliada por perspectiva y deformación."
+    }
+  },
+  "2021-aston-martin-amr21": {
+    "sources": [
+      "https://www.formula1.com/en/latest/article/see-vettel-on-track-for-aston-martin-for-the-first-time-as-he-and-stroll.4TnKesGOHK06D3sU0dYD9X"
+    ],
+    "tipCheck": {
+      "sha256": "e955ab4b6a77299478194266d629aa4e8c98dd1bfc8ef58e7000595359665b5d",
+      "frame": [
+        551,
+        287
+      ],
+      "feetPx": [
+        72,
+        479
+      ],
+      "outsidePx": [
+        73,
+        477
+      ],
+      "allowance": 76,
+      "note": "Segunda lectura frontal del extremo curvado del patín respecto a los hombros delanteros. Tolerancia ampliada por perspectiva y deformación."
+    }
+  },
+  "2021-mercedes-f1-w12": {
+    "sources": [
+      "https://www.formula1.com/en/latest/article/hamilton-leads-verstappen-in-opening-turkish-grand-prix-practice-session.33J4o1M2siygEEjvZrCopq"
+    ],
+    "tipCheck": {
+      "sha256": "c0b008b424aefb7066e442e40bef1b4ab79f1d18a143ced03b70546ac4250e80",
+      "frame": [
+        551,
+        287
+      ],
+      "feetPx": [
+        106,
+        454
+      ],
+      "outsidePx": [
+        113,
+        458
+      ],
+      "allowance": 64,
+      "note": "Segunda lectura frontal del extremo curvado del patín respecto a los hombros delanteros. Tolerancia ampliada por perspectiva y deformación."
+    }
+  },
+  "2021-williams-fw43b": {
+    "sources": [
+      "https://www.autosport.com/f1/news/russell-reveals-the-mercedes-mindset-hes-brought-back-to-williams/5846492/"
+    ],
+    "tipCheck": {
+      "sha256": "29bc2fff881e8db71222aa6033ddf114e614cf063f84a21a31a348a2c8ed1fe8",
+      "frame": [
+        551,
+        287
+      ],
+      "feetPx": [
+        129,
+        464
+      ],
+      "outsidePx": [
+        127,
+        461
+      ],
+      "allowance": 64,
+      "note": "Segunda lectura frontal del extremo curvado del patín respecto a los hombros delanteros. Tolerancia ampliada por perspectiva y deformación."
+    }
+  }
+}

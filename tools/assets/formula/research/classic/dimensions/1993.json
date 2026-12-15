@@ -1,0 +1,204 @@
+{
+  "1993-benetton-b193": {
+    "sources": ["https://en.wikipedia.org/wiki/Benetton_B193",
+                "https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1993-michael-schumacher-benetton-b-benetton-01",
+                "https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1993-riccardo-patrese-benetton-b19-benetton-02",
+                "https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1993-riccardo-patrese-benetton-b19-benetton-01"],
+    "spec": {"wheelbase":[2880,0],"trackFront":[1690,0],"trackRear":[1618,0]},
+    "photo": {"front":[1035,120,1],"rear":[555,120,1],"topR":[945,100,1],"roof":[1015,120,1],"wingR":[1020,60,2],"wingF":[1345,105,3]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_9f85db88a4c0412ab84815d852ce723f~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,144],"hubs":[273,197,698,166],"nearMinusFar":[106,38],"frontPlate":[125,219,205],"rearPlate":[691,751,54],"tip":[63,171],"rollY":56,"tracks":[1690,1618],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":120,"rear":120,"topR":100,"roof":120},"roll":[417,56]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_7e7bdd318b0f4719b030bf045b4727bb~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,67],"hubs":[119,405,59,332],"frontPlate":[158,405],"rearPlate":[104,276],"tracks":[1690,1618],"scaleBase":2880,"retain":{"wingR":60}},
+      "frontSpan": {"source":3,"src":"https://static.wixstatic.com/media/ded830_23c17d69b3e64931af0e1f831f1578f7~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,141],"tracks":[1690,1618],"hubs":[211,695,138,523],"frontPlate":[274,684],"rearPlate":[0,0],"scaleBase":2880,"retain":{"wingF":105}}
+    },
+    "note": "Se usa el coche de Kyalami, previo al estreno de la especificación B."
+  },
+  "1993-benetton-b193b": {
+    "sources": ["https://en.wikipedia.org/wiki/Benetton_B193B",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/benetton/1135",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1993-riccardo-patrese-benetton-04"],
+    "spec": {"wheelbase":[2880,0],"trackFront":[1690,0],"trackRear":[1618,0]},
+    "photo": {"front":[1000,65,1],"rear":[450,65,1],"topR":[920,55,1],"roof":[980,60,1],"wingF":[1400,60,2],"wingR":[1015,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://cdn-01.schlegelmilch.ch/full/3/c/4/a/3c4a5914d014abda214d87fc902d87db.jpg","frame":[908,584],"grid":[800,149],"sample":"93CA-A138","hubs":[259,195,676,181],"nearMinusFar":[-3,1],"frontPlate":[133,220,202],"rearPlate":[688,742,92],"tip":[116,188],"rollY":92,"tracks":[1690,1618],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":65,"rear":65,"topR":55,"roof":60},"roll":[447,92]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_185660f545cd43f5a8be99f7ae2ae382~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,24],"hubs":[81,416,110,403],"frontPlate":[103,388],"rearPlate":[168,350],"tracks":[1690,1618],"scaleBase":2880,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1993-ferrari-f93a": {
+    "sources": ["https://archivio.unita.news/assets/derived/1992/12/28/issue_full.pdf#page=22",
+                "https://www.flyinglap.com.br/ferrari-f93a/",
+                "https://www.f1technical.net/f1db/cars/732/ferrari-f93a",
+                "https://www.ferrari.com/en-EN/formula1/year-1993"],
+    "spec": {"wheelbase":[2930,0],"trackFront":[1690,0],"trackRear":[1605,0],"length":[4350,0],"width":[1995,0],"height":[995,0],"rimF":[292.1,1]},
+    "nominal": {"rimR":[381.0,1]},
+    "photo": {"front":[1025,110,2],"rear":[445,110,2],"topR":[975,95,2],"wingF":[1410,60,3],"wingR":[960,65,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://f1tcdn.net/f1db/cars/images/1993/Ferrari-2.jpg","frame":[283,95],"grid":[800,25],"hubs":[204,174,698,163],"nearMinusFar":[0,0],"frontPlate":[52,166,171],"rearPlate":[700,773,51],"tip":[31,193],"rollY":46,"tracks":[1690,1605],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":110,"rear":110,"topR":95},"roll":[416,46]},
+      "front": {"source":3,"src":"https://cdn.ferrari.com/cms/network/media/img/resize/5e33fa3d0bd18308db1a85e3-ferrari-scuderia-1993-alesi-f93a-share?width=1080","frame":[1080,565],"grid":[500,3],"hubs":[107,461,137,446],"frontPlate":[130,433],"rearPlate":[204,387],"tracks":[1690,1605],"scaleBase":2930,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "Ficha de presentación de L’Unità del 28 de diciembre de 1992. La anchura trasera de 15 pulgadas nombrada como llanta no deja margen para las pestañas y flancos de la rueda completa. Conservarla solo en nominal evita exceder la anchura disponible."
+  },
+  "1993-footwork-fa13b": {
+    "sources": ["https://www.flyinglap.com.br/footwork-fa13b/",
+                "https://www.photo-finish.co.uk/product-page/brazilian-gp-interlagos-sao-paulo-brazil-1993-derek-warwick-footwork",
+                "https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1993-aguri-suzuki-footwork-fa13b-%C2%A9-footwork-01"],
+    "spec": {"wheelbase":[2946,0],"rimF":[279.4,0],"rimR":[349.25,0]},
+    "photo": {"rear":[395,85,1],"topR":[910,75,1],"roof":[935,80,1],"wingF":[1390,110,2],"wingR":[1045,110,2],"trackFront":[1635,115,2],"trackRear":[1590,110,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_e91662f655164e9bbcd8d40992555dda~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,176],"hubs":[578,185,135,180],"nearMinusFar":[9,-3],"frontPlate":[737,625,175],"rearPlate":[118,73,92],"tip":[705,204],"rollY":91,"tracks":[1635,1590],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"rear":85,"topR":75,"roof":80},"roll":[374,91]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_1377aaa4f3d2486ba43f9ff202a613f5~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,70],"hubs":[170,435,107,367],"frontPlate":[207,435],"rearPlate":[145,315],"tracks":[1635,1590],"scaleBase":2946,"retain":{"wingF":110,"wingR":110}},
+      "trackFront": {"source":2,"src":"https://static.wixstatic.com/media/ded830_1377aaa4f3d2486ba43f9ff202a613f5~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[770,71],"tyres":[[261,188,343],[668,184,345]],"diameter":641,"deflection":7,"retain":{"trackFront":115}},
+      "trackRear": {"source":2,"src":"https://static.wixstatic.com/media/ded830_1377aaa4f3d2486ba43f9ff202a613f5~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[770,71],"tyres":[[165,169,326],[550,174,331]],"diameter":656,"deflection":7,"retain":{"trackRear":110}}
+    },
+    "note": "Se conserva la batalla. Las vías que repite la ficha de 1992 se descartan por el cambio de anchura de 1993. La cresta de Interlagos tapa parte del alerón delantero, por lo que su extremo se excluye del voladizo medido. Las vías se estiman con las alturas aparentes de las ruedas y los diámetros orientativos de época."
+  },
+  "1993-footwork-fa14": {
+    "sources": ["https://www.flyinglap.com.br/footwork-fa14/",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/footwork/1143",
+                "https://www.autosport.com/f1/news/archive-how-a-standout-test-launched-the-verstappen-name-into-f1/6532601/"],
+    "spec": {"wheelbase":[2946,0],"trackFront":[1676,0],"trackRear":[1600,0],"rimF":[279.4,0],"rimR":[349.25,0]},
+    "photo": {"front":[880,65,1],"rear":[460,65,1],"topR":[955,55,1],"roof":[975,60,1],"wingF":[1425,60,2],"wingR":[1000,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://cdn-01.schlegelmilch.ch/full/4/6/2/d/462d8cf82526b742591010779425c466.jpg","frame":[908,601],"grid":[800,147],"sample":"93CA-C054-A3","hubs":[225,183,640,178],"nearMinusFar":[0,0],"frontPlate":[101,181,180],"rearPlate":[593,705,88],"tip":[104,188],"rollY":88,"tracks":[1676,1600],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":65,"rear":65,"topR":55,"roof":60},"roll":[420,88]},
+      "front": {"source":2,"src":"https://cdn-1.motorsport.com/static/img/news/undefined-1622805484893.jpg","frame":[1840,1226],"grid":[500,76],"hubs":[98,375,84,338],"frontPlate":[124,362],"rearPlate":[129,287],"tracks":[1676,1600],"scaleBase":2946,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "El gran saliente anterior de las derivas traseras forma parte del contorno del soporte. No se aplica esa profundidad a todos los planos."
+  },
+  "1993-jordan-193": {
+    "sources": ["https://en.wikipedia.org/wiki/Jordan_193",
+                "https://www.flyinglap.com.br/jordan-193/",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/jordan/1148"],
+    "spec": {"wheelbase":[2805,0],"trackFront":[1690,0],"trackRear":[1610,0],"rimR":[347.98,1]},
+    "nominal": {"rimF":[299.72,1]},
+    "photo": {"front":[985,60,2],"rear":[450,60,2],"topR":[980,55,2],"roof":[1010,60,2],"wingF":[1420,60,2],"wingR":[1000,60,2]},
+    "traces": {
+      "side": {"source":2,"src":"https://cdn-00.schlegelmilch.ch/full/0/4/b/8/04b8db0b41d90ecb7227bf34e72b2a34.jpg","frame":[908,597],"grid":[800,171],"sample":"93FR-D115","hubs":[568,171,119,163],"nearMinusFar":[0,4],"frontPlate":[726,627,185],"rearPlate":[97,47,55],"tip":[720,177],"rollY":54,"tracks":[1690,1610],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":60,"rear":60,"topR":55,"roof":60},"roll":[367,54]},
+      "front": {"source":2,"src":"https://cdn-01.schlegelmilch.ch/full/d/c/c/e/dccebfe8885068276698f6ebf26371d6.jpg","frame":[908,597],"grid":[500,81],"sample":"93DE-B150","hubs":[92,365,54,309],"frontPlate":[127,358],"rearPlate":[93,251],"tracks":[1690,1610],"scaleBase":2805,"retain":{"wingF":60,"wingR":60}}
+    },
+    "note": "La anchura delantera de 11.8 pulgadas nombrada como llanta no deja margen para las pestañas y flancos de la rueda completa. Conservarla solo en nominal evita exceder la anchura disponible."
+  },
+  "1993-larrousse-lh93": {
+    "sources": ["https://en.wikipedia.org/wiki/Larrousse_LH93",
+                "https://www.flyinglap.com.br/larrousse-lh93/",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/larrousse/1149"],
+    "spec": {"wheelbase":[2940,0],"trackFront":[1692,0],"trackRear":[1618,0],"rimF":[279.4,1],"rimR":[347.98,1]},
+    "photo": {"front":[960,65,2],"rear":[500,65,2],"topR":[950,55,2],"roof":[1005,60,2],"wingF":[1370,65,2],"wingR":[1015,70,2]},
+    "traces": {
+      "side": {"source":2,"src":"https://cdn-01.schlegelmilch.ch/full/7/8/f/5/78f564bb7125bd030b9981f578d5b198.jpg","frame":[908,597],"grid":[800,139],"sample":"93GB-B014","hubs":[609,99,198,119],"nearMinusFar":[0,0],"frontPlate":[739,650,94],"rearPlate":[193,128,35],"tip":[743,104],"rollY":12,"tracks":[1692,1618],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":65,"rear":65,"topR":55,"roof":60},"roll":[426,12]},
+      "front": {"source":2,"src":"https://cdn-02.schlegelmilch.ch/full/1/6/e/0/16e07fedb00bef091236ee5bcbf381a5.jpg","frame":[908,606],"grid":[500,77],"sample":"93DE-B134-A6","hubs":[101,369,118,355],"frontPlate":[123,345],"rearPlate":[160,307],"tracks":[1692,1618],"scaleBase":2940,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "FlyingLap propone una batalla de 2920 mm. Se conserva la de 2940 mm de la fuente de chasis elegida."
+  },
+  "1993-ligier-js39": {
+    "sources": ["https://en.wikipedia.org/wiki/Ligier_JS39",
+                "https://www.autosport.com/f1/news/top-10-ligier-f1-drivers-ranked-boutsen-pironi-laffite-and-more/10360927/",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1993-martin-brundle-l-ligier-03"],
+    "spec": {"wheelbase":[2995,0],"trackFront":[1690,0],"trackRear":[1600,0]},
+    "photo": {"front":[885,65,1],"rear":[470,65,1],"topR":[970,60,1],"roof":[990,65,1],"wingF":[1405,60,2],"wingR":[995,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://cdn-1.motorsport.com/images/amp/YpNyBWg0/s1000/mark-blundell-ligier-js39-rena.jpg","frame":[1000,667],"grid":[800,154],"hubs":[613,169,180,145],"nearMinusFar":[5,15],"frontPlate":[740,661,174],"rearPlate":[164,111,44],"tip":[729,184],"rollY":52,"tracks":[1690,1600],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":65,"rear":65,"topR":60,"roof":65},"roll":[404,52]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_f1eb137662ae41ac98dec3f2375c6b75~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,28],"hubs":[83,421,112,407],"frontPlate":[105,393],"rearPlate":[168,350],"tracks":[1690,1600],"scaleBase":2995,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "Las fichas francesa e inglesa coinciden. La batalla publicada por FlyingLap difiere."
+  },
+  "1993-lola-t93-30": {
+    "sources": ["https://en.wikipedia.org/wiki/Lola_T93/30",
+                "https://www.pinterest.com/pin/493073859196861260/",
+                "https://www.cr-images.de/events_gallery.php?event=1993_01&page=1",
+                "https://porschecarshistory.com/wp-content/old/lib/magazines/formula/2003/2003_02.pdf#page=36"],
+    "spec": {"wheelbase":[2975,0],"trackFront":[1690,0],"trackRear":[1610,0]},
+    "photo": {"front":[890,105,1],"rear":[520,105,1],"topR":[940,85,1],"roof":[995,100,1],"wingF":[1365,130,2],"wingR":[1050,165,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://i.pinimg.com/736x/fd/41/f9/fd41f934e4a43dbcb49a8e25aa1531b8--italia-chesterfield.jpg","frame":[640,399],"grid":[800,55],"hubs":[266,174,733,165],"nearMinusFar":[103,20],"frontPlate":[110,221,193],"rearPlate":[730,787,56],"tip":[72,197],"rollY":47,"tracks":[1690,1610],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":105,"rear":105,"topR":85,"roof":100},"roll":[432,47]},
+      "front": {"source":2,"src":"https://www.cr-images.de/images/1993/1993_01/1993_01_039_1993-08-29_w0900.webp","frame":[900,600],"grid":[500,70],"sample":"1993_01_039","hubs":[166,305,191,282],"frontPlate":[164,293],"rearPlate":[225,282],"tracks":[1690,1610],"scaleBase":2975,"retain":{"wingF":130,"wingR":165}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje. La tabla retrospectiva de Scuderia Italia coincide en batalla y vías."
+  },
+  "1993-lotus-107b": {
+    "sources": ["https://newikis.com/ja/%E3%83%AD%E3%83%BC%E3%82%BF%E3%82%B9%E3%83%BB107",
+                "https://www.photo-finish.co.uk/product-page/british-grand-prix-silverstone-england-1993-alessandro-z-lotus-02",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1993-alessandro-zanar-lotus-01"],
+    "spec": {"wheelbase":[2900,0],"trackFront":[1650,0],"trackRear":[1520,0],"length":[4260,0]},
+    "photo": {"front":[840,150,1],"rear":[460,150,1],"topR":[915,105,1],"wingF":[1390,65,2],"wingR":[1015,70,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_7cb97b31012546529fe80013c870677d~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,176],"hubs":[526,143,163,156],"nearMinusFar":[-127,5],"frontPlate":[651,571,132],"rearPlate":[220,137,70],"tip":[700,163],"rollY":51,"tracks":[1650,1520],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":150,"rear":150,"topR":105},"roll":[421,51]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_d1a6b003600b4b83b20385625ce53239~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,70],"hubs":[126,439,139,399],"frontPlate":[151,423],"rearPlate":[185,356],"tracks":[1650,1520],"scaleBase":2900,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "Tabla japonesa específica del 107B. La vía trasera de 1520 mm es particularmente estrecha y se considera un dato secundario."
+  },
+  "1993-march-cg911c": {
+    "sources": ["https://www.evropublishing.com/en-us/products/formula-1-car-by-car-1990-99"],
+    "spec": {},
+    "photo": {},
+    "note": "Estudio de archivo. No se identificó un conjunto de cotas o vistas fiable del CG911C completo. Los datos del CG911B no se consideran mediciones del proyecto."
+  },
+  "1993-minardi-m193": {
+    "sources": ["https://www.flyinglap.com.br/minardi-m193/",
+                "https://www.photo-finish.co.uk/product-page/british-grand-prix-silverstone-england-1993-pierluigi-ma-minardi",
+                "https://www.formulapassion.it/motorsport/formula-1/christian-fittipaldi-f1-rimpianto-andato-via-troppo-presto-minardi-footwork-monza-1993"],
+    "spec": {"wheelbase":[2806,0],"trackFront":[1678,0],"trackRear":[1600,0],"rimF":[279.4,0],"rimR":[335.28,0]},
+    "photo": {"front":[885,115,1],"rear":[460,115,1],"topR":[915,90,1],"roof":[950,105,1],"wingF":[1420,65,2],"wingR":[1040,70,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_f66c66f8de144046bde285f8cc310170~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,228],"hubs":[551,179,136,185],"nearMinusFar":[-94,3],"frontPlate":[697,609,180],"rearPlate":[154,93,92],"tip":[727,201],"rollY":80,"tracks":[1678,1600],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":115,"rear":115,"topR":90,"roof":105},"roll":[396,80]},
+      "front": {"source":2,"src":"https://storage.googleapis.com/fp-media/1/2020/06/XPB-Christian-Fittipaldi-Minardi-F1-1993.jpg","frame":[900,600],"grid":[500,73],"hubs":[141,409,94,334],"frontPlate":[172,403],"rearPlate":[131,286],"tracks":[1678,1600],"scaleBase":2806,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1993-sauber-c12": {
+    "sources": ["https://en.wikipedia.org/wiki/Sauber_C12",
+                "https://www.flyinglap.com.br/sauber-c12/",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/sauber/1165",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1993-j-j-lehto-saub-sauber-02",
+                "https://auta5p.eu/muzea/autobau_romanshorn_2019/autobau_092.php"],
+    "spec": {"wheelbase":[2930,0],"trackFront":[1690,0],"trackRear":[1610,0],"rimF":[292.1,1],"rimR":[347.98,1]},
+    "photo": {"front":[910,75,2],"rear":[470,75,2],"topR":[950,65,2],"roof":[905,75,2],"wingF":[1425,60,3],"wingR":[990,60,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://cdn-02.schlegelmilch.ch/full/7/3/1/2/73128a568ae19ed25b282f395acb9b8b.jpg","frame":[908,605],"grid":[800,164],"sample":"93SA-A136-A5","hubs":[600,172,166,193],"nearMinusFar":[29,18],"frontPlate":[726,633,175],"rearPlate":[146,89,99],"tip":[719,184],"rollY":85,"tracks":[1690,1610],"spans":[1400,1000],"sections":[308,375],"diameters":[641,656],"retain":{"front":75,"rear":75,"topR":65,"roof":75},"roll":[387,85]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_feea7c9f3e194638b2774bdd505c161c~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,44],"hubs":[111,451,125,427],"frontPlate":[134,427],"rearPlate":[184,368],"tracks":[1690,1610],"scaleBase":2930,"retain":{"wingF":60,"wingR":60}}
+    },
+    "note": "FlyingLap propone una batalla de 2920 mm. Se conserva la de 2930 mm de la fuente de chasis elegida. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación. El ejemplar de Romanshorn confirma batalla y vías."
+  },
+  "1993-tyrrell-020c": {
+    "sources": ["https://fr.wikipedia.org/wiki/Tyrrell_020C",
+                "https://www.flyinglap.com.br/tyrrell-020c/",
+                "https://www.photo-finish.co.uk/product-page/san-marino-grand-prix-imola-italy-1993-andrea-de-cesaris-tyrrell-01",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1993-andrea-de-cesari-tyrrell-06"],
+    "spec": {"wheelbase":[2946,0],"rimF":[304.8,1],"rimR":[347.98,1]},
+    "photo": {"front":[1060,105,2],"rear":[390,105,2],"topR":[895,90,2],"roof":[885,100,2],"wingF":[1350,110,3],"wingR":[1015,110,3],"trackFront":[1645,100,3],"trackRear":[1585,155,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://static.wixstatic.com/media/ded830_07db226631fb4de799b5f41a2566633f~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,181],"hubs":[550,194,117,194],"nearMinusFar":[-59,17],"frontPlate":[705,611,204],"rearPlate":[127,75,103],"tip":[738,214],"rollY":99,"tracks":[1645,1585],"spans":[1400,1000],"sections":[321,375],"diameters":[641,656],"retain":{"front":105,"rear":105,"topR":90,"roof":100},"roll":[396,99]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_cac3686d27844e81bbfb4953dc5a1173~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,34],"hubs":[91,426,131,416],"frontPlate":[111,397],"rearPlate":[188,368],"tracks":[1645,1585],"scaleBase":2946,"retain":{"wingF":110,"wingR":110}},
+      "trackFront": {"source":3,"src":"https://static.wixstatic.com/media/ded830_cac3686d27844e81bbfb4953dc5a1173~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[770,66],"tyres":[[140,119,319],[657,117,315]],"diameter":641,"deflection":7,"retain":{"trackFront":100}},
+      "trackRear": {"source":3,"src":"https://static.wixstatic.com/media/ded830_cac3686d27844e81bbfb4953dc5a1173~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[770,66],"tyres":[[202,78,261],[649,76,259]],"diameter":656,"deflection":7,"retain":{"trackRear":155}}
+    },
+    "note": "Vías de 1992 incompatibles con la anchura de 1993. Se mantiene la cota de garganta que sí cabe en el neumático. En Imola el rasante oculta parcialmente el borde inferior del alerón. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación. La huella trasera queda parcialmente oculta. Se prolonga la silueta detrás del tren delantero y se amplía el margen de la vía trasera."
+  },
+  "1993-tyrrell-021": {
+    "sources": ["https://fr.wikipedia.org/wiki/Tyrrell_021",
+                "https://www.flyinglap.com.br/tyrrell-021/",
+                "https://www.photo-finish.co.uk/product-page/hungarian-grand-prix-budapest-hungary-1993-ukyo-katayama-t-tyrrell-01",
+                "https://www.photo-finish.co.uk/product-page/belgium-grand-prix-spa-francorchamps-belgium-1993-ukyo-ka-tyrrell"],
+    "spec": {"wheelbase":[2900,0],"trackFront":[1695,0],"trackRear":[1610,0],"rimF":[279.4,1],"rimR":[347.98,1]},
+    "photo": {"front":[1145,130,2],"rear":[365,130,2],"topR":[895,100,2],"roof":[980,115,2],"wingR":[1050,65,3],"wingF":[1425,90,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://static.wixstatic.com/media/ded830_27b3fdb3fc5e4321b20c90c53a8d64c1~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,186],"hubs":[510,216,147,214],"nearMinusFar":[-84,9],"frontPlate":[645,558,218],"rearPlate":[169,124,135],"tip":[699,239],"rollY":122,"tracks":[1695,1610],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":130,"rear":130,"topR":100,"roof":115},"roll":[392,122]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_f5603c33cd5041078f3c64f158f0f795~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,67],"hubs":[111,423,68,345],"frontPlate":[147,426],"rearPlate":[111,290],"tracks":[1695,1610],"scaleBase":2900,"retain":{"wingR":65}},
+      "frontSpan": {"source":3,"src":"https://static.wixstatic.com/media/ded830_f5603c33cd5041078f3c64f158f0f795~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,116],"tracks":[1695,1610],"hubs":[175,680,103,549],"frontPlate":[250,684],"rearPlate":[0,0],"scaleBase":2900,"retain":{"wingF":90}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1993-williams-fw15c": {
+    "sources": ["https://www.flyinglap.com.br/williams-fw15c/",
+                "https://commons.wikimedia.org/wiki/File%3ADamon_Hill_-_Williams_FW15C_at_the_1993_British_Grand_Prix_%2833557427941%29.jpg",
+                "https://www.formulapassion.it/motorsport/storia/williams-scienza-sospensioni-attive-prima-parte-formula1-f1-fw15c-prost-tecnica",
+                "https://miyabikun.blog.jp/archives/1063774835.html"],
+    "spec": {"wheelbase":[2921,0],"trackFront":[1670,0],"trackRear":[1600,0],"rimF":[292.1,0],"rimR":[347.98,0],"length":[4250,3],"width":[2000,3]},
+    "photo": {"front":[890,95,1],"rear":[465,95,1],"topR":[935,75,1],"roof":[970,90,1],"wingF":[1385,60,2],"wingR":[1040,60,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://upload.wikimedia.org/wikipedia/commons/b/b0/Damon_Hill_-_Williams_FW15C_at_the_1993_British_Grand_Prix_%2833557427941%29.jpg","frame":[2528,1684],"grid":[800,244],"hubs":[538,198,92,209],"nearMinusFar":[-87,13],"frontPlate":[688,600,200],"rearPlate":[91,44,109],"tip":[707,215],"rollY":91,"tracks":[1670,1600],"spans":[1400,1000],"sections":[308,375],"diameters":[641,656],"retain":{"front":95,"rear":95,"topR":75,"roof":90},"roll":[364,91]},
+      "front": {"source":2,"src":"https://storage.googleapis.com/fp-media/1/2020/05/XPB_1033469_HiRes.jpg","frame":[666,443],"grid":[500,96],"hubs":[69,414,143,453],"frontPlate":[81,373],"rearPlate":[197,397],"tracks":[1670,1600],"scaleBase":2921,"retain":{"wingF":60,"wingR":60}}
+    },
+    "note": "Se ha preferido el perfil del coche de Hill en Silverstone. La vista del museo se emplea como referencia de detalles. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación. Las cotas exteriores proceden de una ficha japonesa secundaria."
+  }
+}

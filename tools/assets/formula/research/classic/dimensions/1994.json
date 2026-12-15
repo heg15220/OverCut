@@ -1,0 +1,213 @@
+{
+  "1994-ferrari-412t1b": {
+    "sources": ["https://www.f1technical.net/f1db/cars/749/ferrari-412t1b",
+                "https://jimbarclay.nz/wp-content/uploads/NZFMR2014-Page-5657-1994-Ferrari-412T1-F1.pdf#page=2",
+                "https://www.cr-images.de/events_gallery.php?event=1994_04&page=1",
+                "https://www.photo-finish.co.uk/product-page/australian-gp-adelaide-south-australia-1994-jean-alesi-fer-ferrari-03"],
+    "spec": {"trackFront":[1690,0],"trackRear":[1605,0],"length":[4495.5,0],"width":[1995,0],"height":[995,0],"wheelbase":[2970,1]},
+    "photo": {"front":[985,70,2],"rear":[465,70,2],"topR":[940,70,2],"roof":[1010,75,2],"wingF":[1375,75,3],"wingR":[1010,80,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1994/1994_04/1994_04_003_1994-09-11_w0900.webp","frame":[900,600],"grid":[800,159],"sample":"1994_04_003","hubs":[220,157,688,162],"nearMinusFar":[20,34],"frontPlate":[78,170,149],"rearPlate":[703,756,57],"tip":[54,138],"rollY":32,"tracks":[1690,1605],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":70,"rear":70,"topR":70,"roof":75},"roll":[424,32]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_8feb49748daf45cfadc329c17a5fa573~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,80],"hubs":[134,391,153,369],"frontPlate":[157,374],"rearPlate":[194,328],"tracks":[1690,1605],"scaleBase":2970,"retain":{"wingF":75,"wingR":80}}
+    },
+    "note": "F1technical identifica la variante B. La batalla procede de la ficha técnica conjunta de Jim Barclay para NZFMR 2014. Otras fichas proponen 2950 mm."
+  },
+  "1994-footwork-fa15": {
+    "sources": ["https://www.flyinglap.com.br/footwork-fa15/",
+                "https://www.photo-finish.co.uk/product-page/british-grand-prix-silverstone-england-1994-christian-fi-footwork",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1994-gianni-morbidell-footwork-03"],
+    "spec": {"wheelbase":[2921,0],"trackFront":[1676,0],"trackRear":[1600,0],"rimF":[279.4,0],"rimR":[340.36,0]},
+    "photo": {"front":[1045,120,1],"rear":[455,120,1],"topR":[920,95,1],"roof":[955,110,1],"wingF":[1435,65,2],"wingR":[1020,70,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_e994332349da4416b227ed9d70581c64~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,154],"hubs":[281,193,637,187],"nearMinusFar":[58,8],"frontPlate":[165,235,198],"rearPlate":[639,677,109],"tip":[122,201],"rollY":106,"tracks":[1676,1600],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":120,"rear":120,"topR":95,"roof":110},"roll":[432,106]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_1e17a22bbcbe4207bde69a9b03410e2b~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,77],"hubs":[127,415,111,363],"frontPlate":[156,409],"rearPlate":[158,317],"tracks":[1676,1600],"scaleBase":2921,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1994-jordan-194": {
+    "sources": ["https://www.f1technical.net/f1db/cars/751/jordan-194",
+                "https://www.flyinglap.com.br/jordan-194/",
+                "https://www.cr-images.de/events_gallery.php?event=1994_04&page=1",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/jordan/1148"],
+    "spec": {"wheelbase":[2950,0],"trackFront":[1698,0],"trackRear":[1618,0],"rimF":[292.1,1],"rimR":[347.98,1]},
+    "photo": {"front":[990,85,2],"rear":[485,85,2],"topR":[900,75,2],"roof":[990,90,2],"wingF":[1425,75,3],"wingR":[965,85,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1994/1994_04/1994_04_009_1994-09-11_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1994_04_009","hubs":[246,164,707,152],"nearMinusFar":[67,34],"frontPlate":[89,179,170],"rearPlate":[720,765,49],"tip":[55,175],"rollY":34,"tracks":[1698,1618],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":85,"rear":85,"topR":75,"roof":90},"roll":[403,34]},
+      "front": {"source":3,"src":"https://cdn-00.schlegelmilch.ch/full/1/3/b/b/13bb4a749b98dbc8062e96783271747e.jpg","frame":[908,604],"grid":[500,86],"sample":"94MC-B127","hubs":[151,345,173,347],"frontPlate":[158,324],"rearPlate":[222,325],"tracks":[1698,1618],"scaleBase":2950,"retain":{"wingF":75,"wingR":85}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1994-larrousse-lh94": {
+    "sources": ["https://fr.wikipedia.org/wiki/Larrousse_LH94",
+                "https://www.flyinglap.com.br/larrousse-lh94/",
+                "https://www.cr-images.de/events_gallery.php?event=1994_04&page=1",
+                "https://www.photo-finish.co.uk/product-page/european-grand-prix-jerez-spain-1994-erik-comas-larrousse-larousse-01",
+                "https://ja.wikipedia.org/wiki/ラルース・LH94"],
+    "spec": {"wheelbase":[2940,0],"trackFront":[1692,0],"trackRear":[1618,0],"rimF":[292.1,1],"rimR":[347.98,1],"length":[4400,4],"width":[2000,4]},
+    "photo": {"front":[955,105,2],"rear":[500,105,2],"topR":[935,85,2],"roof":[1005,105,2],"wingF":[1405,70,3],"wingR":[1030,70,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1994/1994_04/1994_04_013_1994-09-11_w0900.webp","frame":[900,600],"grid":[800,159],"sample":"1994_04_013","hubs":[273,157,694,146],"nearMinusFar":[106,29],"frontPlate":[128,209,168],"rearPlate":[693,737,43],"tip":[79,161],"rollY":32,"tracks":[1692,1618],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":105,"rear":105,"topR":85,"roof":105},"roll":[408,32]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_a8a1b3164c6a4bd9865493b0d3109b97~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,77],"hubs":[151,407,91,319],"frontPlate":[189,406],"rearPlate":[139,283],"tracks":[1692,1618],"scaleBase":2940,"retain":{"wingF":70,"wingR":70}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje. Las cotas exteriores proceden de la ficha japonesa. Se retiene la batalla de la francesa, 6 mm menor."
+  },
+  "1994-ligier-js39b": {
+    "sources": ["https://en.wikipedia.org/wiki/Ligier_JS39B",
+                "https://www.flyinglap.com.br/ligier-js39b/",
+                "https://www.cr-images.de/events_gallery.php?event=1994_04&page=1",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1994-eric-comas-ligie-ligier"],
+    "spec": {"wheelbase":[2995,0],"trackFront":[1690,0],"trackRear":[1600,0],"rimF":[292.1,1],"rimR":[347.98,1]},
+    "photo": {"front":[915,65,2],"rear":[485,65,2],"topR":[965,65,2],"roof":[980,70,2],"wingF":[1400,65,3],"wingR":[1010,65,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1994/1994_04/1994_04_015_1994-09-11_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1994_04_015","hubs":[176,148,677,155],"nearMinusFar":[-12,30],"frontPlate":[25,119,133],"rearPlate":[710,761,41],"tip":[33,152],"rollY":25,"tracks":[1690,1600],"spans":[1400,1000],"sections":[308,375],"diameters":[641,656],"retain":{"front":65,"rear":65,"topR":65,"roof":70},"roll":[414,25]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_239d3c10c01147fd88bed49cb6fb30c7~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,70],"hubs":[80,385,69,337],"frontPlate":[111,369],"rearPlate":[124,292],"tracks":[1690,1600],"scaleBase":2995,"retain":{"wingF":65,"wingR":65}}
+    },
+    "note": "FlyingLap propone una batalla de 2935 mm. Se conserva la de 2995 mm de la fuente de chasis elegida. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1994-lotus-107c": {
+    "sources": ["https://newikis.com/ja/%E3%83%AD%E3%83%BC%E3%82%BF%E3%82%B9%E3%83%BB107",
+                "https://www.photo-finish.co.uk/product-page/brazilian-gp-interlagos-sao-paulo-brazil-1994-pedro-lamy-lo-lotus-01",
+                "https://www.photo-finish.co.uk/product-page/brazilian-gp-interlagos-sao-paulo-brazil-1994-pedro-lamy-lo-lotus-02",
+                "https://www.snowmoose.com/LotusCars/TeamLotus/Cars/TLType107C.html",
+                "https://global.honda/en/technical-review/PDF/F1-SP2/F1-SP_4e.pdf#page=4"],
+    "spec": {"wheelbase":[2950,3],"trackFront":[1650,3],"trackRear":[1600,3],"length":[4310,3],"height":[1000,3],"rimF":[279.4,3],"rimR":[347.98,3]},
+    "nominal": {"width":[2000,3]},
+    "photo": {"front":[845,95,1],"rear":[460,95,1],"topR":[870,100,1],"roof":[925,110,1],"wingF":[1370,70,2],"wingR":[1050,75,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_1cab770108064ced99eb161c23483613~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,144],"hubs":[225,217,716,187],"nearMinusFar":[54,71],"frontPlate":[76,177,212],"rearPlate":[723,778,74],"tip":[66,209],"rollY":66,"tracks":[1650,1600],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":95,"rear":95,"topR":100,"roof":110},"roll":[429,66]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_0753c0f31576480b982f929b9bca3ff1~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,67],"hubs":[93,345,85,308],"frontPlate":[115,330],"rearPlate":[125,270],"tracks":[1650,1600],"scaleBase":2950,"retain":{"wingF":70,"wingR":75}}
+    },
+    "note": "La ficha de Lotus 107C y el cuadro japonés coinciden. Los 200 cm de anchura se registran como nominales. Con las vías declaradas, el ancho de llanta de 11 pulgadas delante y 13,7 detrás y un máximo reglamentario de 15 pulgadas, faltan datos sobre el perfil real del neumático para justificar 2 m exactos. La garganta de la llanta se convierte en milímetros sin tratarla como sección de goma."
+  },
+  "1994-lotus-109": {
+    "sources": ["https://en.wikipedia.org/wiki/Lotus_109",
+                "https://www.flyinglap.com.br/lotus-109/",
+                "https://www.cr-images.de/events_gallery.php?event=1994_04&page=1",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/lotus/1152"],
+    "spec": {"wheelbase":[2950,0],"trackFront":[1650,0],"trackRear":[1600,0],"rimF":[292.1,1],"rimR":[347.98,1]},
+    "photo": {"front":[880,90,2],"rear":[490,90,2],"topR":[960,75,2],"roof":[1010,90,2],"wingF":[1395,60,3],"wingR":[990,65,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1994/1994_04/1994_04_016_1994-09-11_w0900.webp","frame":[900,600],"grid":[800,180],"sample":"1994_04_016","hubs":[239,159,671,164],"nearMinusFar":[72,26],"frontPlate":[99,180,147],"rearPlate":[671,723,61],"tip":[80,165],"rollY":42,"tracks":[1650,1600],"spans":[1400,1000],"sections":[308,375],"diameters":[641,656],"retain":{"front":90,"rear":90,"topR":75,"roof":90},"roll":[396,42]},
+      "front": {"source":3,"src":"https://cdn-01.schlegelmilch.ch/full/4/2/a/c/42ac6559283f28c03a8640b110facebc.jpg","frame":[908,585],"grid":[500,64],"sample":"94DE-D195","hubs":[94,356,80,325],"frontPlate":[120,344],"rearPlate":[118,269],"tracks":[1650,1600],"scaleBase":2950,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "FlyingLap propone una batalla de 2995 mm. Se conserva la de 2950 mm de la fuente de chasis elegida. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1994-mclaren-mp4-9": {
+    "sources": ["https://en.wikipedia.org/wiki/McLaren_MP4/9",
+                "https://www.flyinglap.com.br/mclaren-mp49/",
+                "https://www.cr-images.de/events_gallery.php?event=1994_04&page=1",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1994-mika-hakkinen-mc-mclaren-03",
+                "https://auta5p.eu/muzea/tm_speyer_2016/speyer_071.php"],
+    "spec": {"wheelbase":[2845,0],"trackFront":[1690,0],"trackRear":[1615,0],"rimR":[347.98,1]},
+    "nominal": {"rimF":[298.45,1]},
+    "photo": {"front":[895,65,2],"rear":[460,65,2],"topR":[890,65,2],"roof":[945,75,2],"wingF":[1425,60,3],"wingR":[1035,65,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1994/1994_04/1994_04_018_1994-09-11_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1994_04_018","hubs":[206,157,702,153],"nearMinusFar":[29,31],"frontPlate":[56,147,141],"rearPlate":[720,774,45],"tip":[34,170],"rollY":29,"tracks":[1690,1615],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":65,"rear":65,"topR":65,"roof":75},"roll":[431,29]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_d0b61375766e473e95108418524c6bbc~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,67],"hubs":[66,387,53,339],"frontPlate":[97,374],"rearPlate":[103,285],"tracks":[1690,1615],"scaleBase":2845,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "FlyingLap propone una batalla de 2985 mm. Se conserva la de 2845 mm de la fuente de chasis elegida. La anchura delantera de 11.75 pulgadas nombrada como llanta no deja margen para las pestañas y flancos de la rueda completa. Conservarla solo en nominal evita exceder la anchura disponible. El ejemplar de Espira confirma batalla y vías."
+  },
+  "1994-minardi-m193b": {
+    "sources": ["https://en.wikipedia.org/wiki/Minardi_M193B",
+                "https://www.photo-finish.co.uk/product-page/san-marino-grand-prix-imola-italy-1994-pierluigi-martini-minardi-01",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1994-michele-alboreto-minardi-04"],
+    "spec": {"wheelbase":[2806,0],"trackFront":[1678,0],"trackRear":[1600,0]},
+    "photo": {"front":[1005,135,1],"topR":[940,100,1],"roof":[1015,120,1],"wingF":[1375,60,2],"wingR":[1005,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_39c989e2b647482a83fb963cb51a2886~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,186],"hubs":[492,219,153,209],"nearMinusFar":[-85,6],"frontPlate":[627,546,224],"rearPlate":[166,134,127],"tip":[654,239],"rollY":122,"tracks":[1678,1600],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":135,"topR":100,"roof":120},"roll":[385,122]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_4d0f9f3404f74d8aa4edafddf05baa28~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,77],"hubs":[67,393,91,376],"frontPlate":[95,370],"rearPlate":[143,320],"tracks":[1678,1600],"scaleBase":2806,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1994-minardi-m194": {
+    "sources": ["https://www.flyinglap.com.br/minardi-m194/",
+                "https://www.cr-images.de/events_gallery.php?event=1994_04&page=1",
+                "https://www.samhancock.com/cars-for-sale/1994-minardi-m194-ford"],
+    "spec": {"wheelbase":[2880,0],"trackFront":[1678,0],"trackRear":[1600,0],"rimF":[279.4,0],"rimR":[347.98,0]},
+    "photo": {"front":[850,85,1],"rear":[420,85,1],"topR":[925,75,1],"roof":[1000,85,1],"wingF":[1385,80,2],"wingR":[985,85,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1994/1994_04/1994_04_022_1994-09-11_w0900.webp","frame":[900,600],"grid":[800,132],"sample":"1994_04_022","hubs":[236,198,701,178],"nearMinusFar":[68,27],"frontPlate":[88,177,186],"rearPlate":[698,751,69],"tip":[67,210],"rollY":63,"tracks":[1678,1600],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":85,"rear":85,"topR":75,"roof":85},"roll":[414,63]},
+      "front": {"source":2,"src":"https://images.squarespace-cdn.com/content/v1/5e66db3804d86850e1f8d402/1646393668196-WUAALEW0VRBE7358NQLQ/DSC_7505-edited.jpg","frame":[2500,1667],"grid":[500,76],"hubs":[113,392,139,360],"frontPlate":[132,377],"rearPlate":[182,315],"tracks":[1678,1600],"scaleBase":2880,"retain":{"wingF":80,"wingR":85}}
+    },
+    "note": "La ficha de FlyingLap da 2880 mm de batalla. El archivo de maquetas repite los 2806 mm del M193B."
+  },
+  "1994-pacific-pr01": {
+    "sources": ["https://fr.wikipedia.org/wiki/Pacific_PR01",
+                "https://www.flyinglap.com.br/pacific-pr01/",
+                "https://www.photo-finish.co.uk/product-page/san-marino-grand-prix-imola-italy-1994-paul-belmondo-pac-pacific-02",
+                "https://www.photo-finish.co.uk/product-page/san-marino-grand-prix-imola-italy-1994-bertrand-gachot-p-pacific-03"],
+    "spec": {"wheelbase":[2900,0],"trackFront":[1625,1],"trackRear":[1574,1],"rimF":[279.4,1],"rimR":[355.6,1]},
+    "photo": {"front":[1040,95,2],"rear":[435,95,2],"topR":[895,80,2],"roof":[960,90,2],"wingF":[1335,65,3],"wingR":[970,70,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://static.wixstatic.com/media/ded830_62e1c7c3fad8444aa523b82c24086f94~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,181],"hubs":[231,114,604,111],"nearMinusFar":[14,2],"frontPlate":[114,187,124],"rearPlate":[617,656,36],"tip":[90,107],"rollY":29,"tracks":[1625,1574],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":95,"rear":95,"topR":80,"roof":90},"roll":[395,29]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_122e12e55fbe43af9e2918081e2cf03a~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,327],"grid":[500,89],"hubs":[88,338,83,309],"frontPlate":[112,322],"rearPlate":[121,259],"tracks":[1625,1574],"scaleBase":2900,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "Las vías de 1990 y 1995 mm de la transcripción francesa son incompatibles con la anchura permitida. Se usan las vías del PR01 de FlyingLap y se mantiene la batalla francesa. La diferencia entre ambas fuentes requiere una ficha de fábrica. FlyingLap propone una batalla de 2768 mm. Se conserva la de 2900 mm de la fuente de chasis elegida."
+  },
+  "1994-sauber-c13": {
+    "sources": ["https://fr.wikipedia.org/wiki/Sauber_C13",
+                "https://www.flyinglap.com.br/sauber-c13/",
+                "https://www.cr-images.de/events_gallery.php?event=1994_04&page=1",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1994-karl-wendlinger-sauber-01"],
+    "spec": {"wheelbase":[2930,0],"trackFront":[1680,0],"trackRear":[1600,0],"rimF":[292.1,1],"rimR":[347.98,1]},
+    "photo": {"front":[885,80,2],"rear":[450,80,2],"topR":[900,70,2],"roof":[980,80,2],"wingF":[1380,60,3],"wingR":[985,65,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1994/1994_04/1994_04_028_1994-09-11_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1994_04_028","hubs":[224,144,685,143],"nearMinusFar":[57,21],"frontPlate":[77,163,137],"rearPlate":[683,741,45],"tip":[54,156],"rollY":26,"tracks":[1680,1600],"spans":[1400,1000],"sections":[308,375],"diameters":[641,656],"retain":{"front":80,"rear":80,"topR":70,"roof":80},"roll":[402,26]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_75c0bc6724c246849d49060ccc574352~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,74],"hubs":[34,359,54,338],"frontPlate":[60,334],"rearPlate":[109,282],"tracks":[1680,1600],"scaleBase":2930,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1994-simtek-s941": {
+    "sources": ["https://fr.wikipedia.org/wiki/Simtek_S941",
+                "https://www.flyinglap.com.br/simtek-s941/",
+                "https://www.cr-images.de/events_gallery.php?event=1994_04&page=1",
+                "https://www.photo-finish.co.uk/product-page/australian-gp-adelaide-south-australia-1994-domenico-schia-simtek"],
+    "spec": {"wheelbase":[2880,0],"trackFront":[1698,0],"trackRear":[1600,0],"rimF":[292.1,1],"rimR":[347.98,1]},
+    "photo": {"front":[880,110,2],"rear":[450,110,2],"topR":[905,90,2],"wingF":[1450,60,3],"wingR":[995,60,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1994/1994_04/1994_04_029_1994-09-11_w0900.webp","frame":[900,600],"grid":[800,180],"sample":"1994_04_029","hubs":[282,166,698,151],"nearMinusFar":[126,36],"frontPlate":[134,213,155],"rearPlate":[681,730,48],"tip":[88,181],"rollY":33,"tracks":[1698,1600],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":110,"rear":110,"topR":90},"roll":[438,33]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_f6b9c42746aa4ff1bb9db2e89e7b7e29~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,77],"hubs":[100,379,164,423],"frontPlate":[105,344],"rearPlate":[219,380],"tracks":[1698,1600],"scaleBase":2880,"retain":{"wingF":60,"wingR":60}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1994-tyrrell-022": {
+    "sources": ["https://en.wikipedia.org/wiki/Tyrrell_022",
+                "https://www.flyinglap.com.br/tyrrell-022/",
+                "https://www.cr-images.de/events_gallery.php?event=1994_04&page=1",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1994-ukyo-katayama-ty-tyrrell-03"],
+    "spec": {"wheelbase":[2900,0],"trackFront":[1698,0],"trackRear":[1610,0],"rimF":[279.4,1]},
+    "nominal": {"rimR":[381.0,1]},
+    "photo": {"front":[940,60,2],"rear":[465,60,2],"topR":[945,65,2],"roof":[995,70,2],"wingF":[1430,65,3],"wingR":[1035,65,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1994/1994_04/1994_04_032_1994-09-11_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1994_04_032","hubs":[187,169,686,183],"nearMinusFar":[-11,31],"frontPlate":[39,130,153],"rearPlate":[710,769,70],"tip":[31,167],"rollY":43,"tracks":[1698,1610],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":60,"rear":60,"topR":65,"roof":70},"roll":[424,43]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_8584e69bc5fb4cad9faea5879f2f1f6a~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,44],"hubs":[72,377,75,342],"frontPlate":[99,362],"rearPlate":[121,291],"tracks":[1698,1610],"scaleBase":2900,"retain":{"wingF":65,"wingR":65}}
+    },
+    "note": "La anchura trasera de 15 pulgadas nombrada como llanta no deja margen para las pestañas y flancos de la rueda completa. Conservarla solo en nominal evita exceder la anchura disponible."
+  },
+  "1994-williams-fw16": {
+    "sources": ["https://en.wikipedia.org/wiki/Williams_FW16",
+                "https://www.flyinglap.com.br/williams-fw16/",
+                "https://www.snaplap.net/williams-fw16/",
+                "https://www.auto.cz/williams-fw16-1994-konstruktersky-titul-zkalila-smrt-153067"],
+    "spec": {"wheelbase":[2920,0],"trackFront":[1670,0],"trackRear":[1590,0],"rimR":[347.98,1]},
+    "photo": {"front":[875,60,2],"rear":[470,60,2],"topR":[895,55,2],"roof":[960,60,2],"wingF":[1345,60,3],"wingR":[1045,65,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.snaplap.net/wp-content/uploads/2017/04/williams-fw16-side.jpg","frame":[750,500],"grid":[800,42],"hubs":[195,189,673,186],"nearMinusFar":[0,2],"frontPlate":[52,146,192],"rearPlate":[695,750,91],"tip":[56,216],"rollY":81,"tracks":[1670,1590],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":60,"rear":60,"topR":55,"roof":60},"roll":[422,81]},
+      "front": {"source":3,"src":"https://1884403144.rsc.cdn77.org/foto/williams-fw16-1994-formule1/MTIwMHg2NzUvZmlsdGVyczpub191cHNjYWxlKDEpL2ltZw/9100735.jpg?e=0&st=xivasRpQ4BYNQOPtGG-vIRxBkSMOew65clqOweudyzI&ts=1600812000&v=0","frame":[1200,675],"grid":[500,47],"hubs":[65,432,104,421],"frontPlate":[85,390],"rearPlate":[163,369],"tracks":[1670,1590],"scaleBase":2920,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "Se conserva la cifra de las fichas inglesa y francesa. FlyingLap atribuye otra batalla al FW16 inicial. Se usa la configuración inicial del coche número 2. FlyingLap propone una batalla de 2950 mm. Se conserva la de 2920 mm de la fuente de chasis elegida. Hay dos anchos de garganta delantera publicados en la misma ficha (11 y 11,5 pulgadas). Sin identificación de la carrera se conserva la guía."
+  },
+  "1994-williams-fw16b": {
+    "sources": ["https://en.wikipedia.org/wiki/Williams_FW16B",
+                "https://www.flyinglap.com.br/williams-fw16b/",
+                "https://www.cr-images.de/events_gallery.php?event=1994_04&page=1",
+                "https://www.photo-finish.co.uk/product-page/australian-gp-adelaide-1994-nigel-mansell-williams-fw16-%C2%A9-fo-williams"],
+    "spec": {"wheelbase":[2920,0],"trackFront":[1670,0],"trackRear":[1590,0],"rimR":[347.98,1]},
+    "photo": {"front":[855,80,2],"rear":[480,80,2],"topR":[915,75,2],"roof":[960,85,2],"wingF":[1375,70,3],"wingR":[980,75,3]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1994/1994_04/1994_04_036_1994-09-11_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1994_04_036","hubs":[234,168,701,161],"nearMinusFar":[61,34],"frontPlate":[88,176,172],"rearPlate":[712,762,55],"tip":[65,181],"rollY":42,"tracks":[1670,1590],"spans":[1400,1000],"sections":[299,375],"diameters":[641,656],"retain":{"front":80,"rear":80,"topR":75,"roof":85},"roll":[430,42]},
+      "front": {"source":3,"src":"https://static.wixstatic.com/media/ded830_9570708b5b884dba925643fa67312ef2~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,327],"grid":[500,73],"hubs":[144,413,172,404],"frontPlate":[166,394],"rearPlate":[217,358],"tracks":[1670,1590],"scaleBase":2920,"retain":{"wingF":70,"wingR":75}}
+    },
+    "note": "Las cotas de esta variante constan en la ficha conjunta FW16/FW16B. El paquete aerodinámico se estima a partir de las fotos de la segunda parte del año. Hay dos anchos de garganta delantera publicados en la misma ficha (11 y 11,5 pulgadas). Sin identificación de la carrera se conserva la guía."
+  }
+}

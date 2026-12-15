@@ -2,11 +2,13 @@
   "1991-ags-jh25b": {
     "colors": ["#F8F8F6","#202E52","#F9CA42","#0E111B"],
     "pattern": "stripes",
-    "paint": {"nose":"base","top":"second","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"carbon","rearWing":"carbon","frontEnd":"carbon","rearEnd":"dark","mirror":"base","rim":"black"},
+    "paint": {"nose":"base","top":"second","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"carbon","rearWing":"carbon","frontEnd":"carbon","rearEnd":"carbon","mirror":"second","rim":"black"},
     "labels": {"side":"FAURE","cover":"meta","nose":"elf","rear":"","front":"","endplate":"GOODYEAR","cockpit":""},
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.881,"lengthM":4.472},
     "special": ["short-airbox"],
     "notes": "Decoración blanca de la primera parte del año con dos trazos azul marino a cada lado. Una línea oblicua sigue el flanco desde el dorsal y otra cruza el lomo del morro. Los pontones tienen labios casi rectangulares y la tapa del motor acaba en cuña. El ala delantera es negra. La versión usada en Hungría ya presenta los colores vivos que hereda el JH27.",
+    "number": "18",
+    "edition": "Dorsal 18, variante blanca y azul de comienzos de temporada con S. Johansson. Posición de los rótulos pequeños estimada.",
     "sources": [
       {"url":"https://www.f1technical.net/f1db/cars/679/ags-jh25b","views":["side"],"samples":[{"views":["side"],"image":"https://f1tcdn.net/f1db/cars/images/1991/agsjh25b.jpg"}]},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/ags/1128","views":["front3q","top","cockpit"],"note":"Mónaco, vista alta de la decoración blanca de inicio de temporada.","samples":[{"views":["front3q","top"],"id":"91MC-E068","image":"https://cdn-02.schlegelmilch.ch/full/b/d/9/d/bd9df947e450fd2f817e94f454e13182.jpg"},{"views":["cockpit"],"id":"91GB-D128","image":"https://cdn-01.schlegelmilch.ch/full/c/6/1/4/c6144fb3a33e16d71286da98a3bca4dd.jpg"}]},
@@ -22,12 +24,14 @@
   "1991-ags-jh27": {
     "colors": ["#10255D","#167FC4","#F6C82B","#12151B"],
     "pattern": "sweep",
-    "paint": {"nose":"second","top":"second","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"carbon","rearWing":"carbon","frontEnd":"#AE2A2F","rearEnd":"base","mirror":"base","rim":"black"},
+    "paint": {"nose":"second","top":"second","tub":"second","pod":"base","cover":"base","fin":"base","frontWing":"carbon","rearWing":"carbon","frontEnd":"carbon","rearEnd":"carbon","mirror":"base","rim":"black"},
     "labels": {"side":"PAOLO FIORI","cover":"FILLING","nose":"elf","rear":"","front":"","endplate":"GOODYEAR","cockpit":"mta"},
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.9},
     "special": ["high-arched-airbox"],
     "notes": "Morro ancho de sección redondeada en azul claro, capó y base del pontón en azul marino. Una curva roja, naranja y amarilla sale de la toma oval elevada, rodea el cockpit y baja hacia la placa delantera. El ala es negra con extensiones cortas. Sobre el capó, letras blancas de Filling y MTA. La rotulación pequeña y la zona posterior se estiman.",
     "confidence": "partial",
+    "number": "17",
+    "edition": "Dorsal 17 de G. Tarquini, endplates negros y cinta amarilla alrededor de la toma. La tipografía de la parte inferior se interpreta.",
     "sources": [
       {"url":"https://www.photo-finish.co.uk/product-page/portuguese-gp-estoril-1991-gabriele-tarquini-ags-jh26-%C2%A9-for-ags-02","views":["front"],"note":"En Estoril los dorsales 17 y 18 presentan las líneas del JH27. El archivo los cataloga como JH26.","samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_ff25d60c4f1b4c9aaead95a9e57e889e~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/portuguese-gp-estoril-1991-gabriele-tarquini-ags-jh26-%C2%A9-for-ags-01","views":["front3q"],"samples":[{"views":["front3q"],"image":"https://static.wixstatic.com/media/ded830_b3d0e821627b460d9264f66fd1d9d1af~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
@@ -46,6 +50,8 @@
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.87},
     "special": ["high-arched-airbox"],
     "notes": "B190B de las dos primeras carreras. Punta verde enrasada con el ala amarilla. Flaps blancos con Sanyo rojo. El hueco superior, de borde amarillo, deja debajo una segunda abertura pequeña. Los pontones azules llevan Autopolis y debajo de la tapa amarilla destaca la banda Mobil 1. Se usa la geometría del B190B de morro bajo, anterior al puente del B191.",
+    "number": "19",
+    "edition": "Número 19 de Nelson Piquet. Las vistas de época se prefieren a las réplicas para resolver la placa de Autopolis y la fila de adhesivos de la nariz.",
     "sources": [
       {"url":"https://commons.wikimedia.org/wiki/File:Benetton_Ford_Schumacher.jpg","views":["front3q"],"note":"Coche de exposición como referencia de las proporciones. La decoración cambia según el ejemplar.","samples":[{"views":["front3q"],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Benetton_Ford_Schumacher.jpg/250px-Benetton_Ford_Schumacher.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
       {"url":"https://commons.wikimedia.org/wiki/File:Roberto_Moreno_1991_USA.jpg","views":["cockpit"],"samples":[{"views":["cockpit"],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Roberto_Moreno_1991_USA.jpg/250px-Roberto_Moreno_1991_USA.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
@@ -68,6 +74,7 @@
     "shape": {"nose":"high","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.88},
     "special": ["twin-front-pylons"],
     "notes": "B191 en azul y amarillo de 1991. Nariz elevada de sección redondeada, punta verde con triángulo amarillo y dos soportes envolventes. Entre el pico y el alerón se abre un vano nítido. El dorsal 19 va sobre el morro y las placas azul oscuro. Cubierta larga con Camel, estrechamiento progresivo y salidas laterales de refrigeración.",
+    "edition": "Número 19 de Piquet. El rótulo central se sitúa detrás de la salida de aire rectangular. La arista de encuentro de los pilares se estima desde el frontal.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1991_01&page=1","views":["rear3q","side","front3q"],"samples":[{"views":["rear3q"],"id":"1991_01_013"},{"views":["side"],"id":"1991_01_014"},{"views":["rear3q"],"id":"1991_01_015"},{"views":["front3q"],"id":"1991_01_016"},{"views":["side"],"id":"1991_01_017"},{"views":["front3q"],"id":"1991_01_018"}]},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/benetton/1135","views":["side","rear","front","rear3q","front3q"],"samples":[{"views":["side"],"id":"91ES-B011","image":"https://cdn-02.schlegelmilch.ch/full/d/6/6/9/d6695c92d699eaae8d200e024a7b19ff.jpg"},{"views":["side"],"id":"91ES-A191","image":"https://cdn-00.schlegelmilch.ch/full/6/a/b/2/6ab2b91d96c89e8b2ff94a115c0b6f84.jpg"},{"views":["rear"],"id":"91AU-C092","image":"https://cdn-02.schlegelmilch.ch/full/e/7/5/3/e7531dd8093d881f0691400b21f37aa3.jpg"},{"views":["front"],"id":"91AU-B080","image":"https://cdn-02.schlegelmilch.ch/full/e/b/2/0/eb20093ef86b1b620aa89eaf42efafa2.jpg"},{"views":["rear3q"],"id":"91AU-B084","image":"https://cdn-00.schlegelmilch.ch/full/3/d/c/e/3dcedbd63daeb5244b3e5bb677ad5555.jpg"},{"views":["front3q"],"id":"91BE-A116","image":"https://cdn-01.schlegelmilch.ch/full/c/7/0/c/c70cb1939743c7a17e3d32fce348a6a0.jpg"}],"note":"Frontal de Adelaida, con la abertura bajo el morro."},
@@ -87,11 +94,12 @@
     "colors": ["#142441","#F9FAF6","#B7232D","#0F141D"],
     "pattern": "belt",
     "paint": {"nose":"base","top":"second","tub":"base","pod":"accent","cover":"base","fin":"base","frontWing":"second","rearWing":"base","frontEnd":"carbon","rearEnd":"base","mirror":"base","rim":"black"},
-    "labels": {"side":"","cover":"MITSUKOSHI","nose":"BP","rear":"PIRELLI","front":"SUMITOMO MARINE","endplate":"AOBA","cockpit":"YAMAHA"},
+    "labels": {"side":"Carvico","cover":"MITSUKOSHI","nose":"BP","rear":"PIRELLI","front":"SUMITOMO MARINE","endplate":"AOBA","cockpit":"YAMAHA"},
     "shape": {"nose":"narrow","intake":"oval","pod":"square","fin":"none","exhaust":"low"},
     "special": ["short-airbox"],
     "notes": "BT59Y de los dos primeros grandes premios, no confundir con el coche azul y blanco de Imola. Toda la pared del pontón va en rojo con el dorsal blanco y una estrecha banda blanca que se prolonga bajo el rótulo de Mitsukoshi. Centro blanco del monocasco con punta azul y chevrón rojo. El ala delantera es blanca y la trasera azul muy oscuro con Pirelli.",
     "number": "8",
+    "edition": "Mark Blundell, Interlagos. Carvico en el pontón rojo, AOBA y Autobacs en las placas del alerón trasero.",
     "sources": [
       {"url":"https://www.photo-finish.co.uk/product-page/brazilian-gp-sao-paulo-brazil-1991-mark-blundell-brabham-bt-brabham-02","views":["side"],"note":"Interlagos, dorsal 8, confirmación de la elevación del capó y el costado rojo.","samples":[{"views":["side"],"image":"https://static.wixstatic.com/media/ded830_239d8edede754fe2a8cf287e57337ed4~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/usa-gp-phoenix-arizona-usa-1991-mark-blundell-brabham-bt59y-brabham-02","views":["front"],"note":"Phoenix de frente. El filete rojo sigue el contorno del morro entre blanco y azul.","samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_2514d4b570dc403fba5c92258e769c29~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
@@ -110,6 +118,7 @@
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.946},
     "special": ["wide-airbox"],
     "notes": "El BT60Y presenta un anillo de toma oval en voladizo blanco sobre un capó azul oscuro. El morro combina cara alta azul, lados blancos y dos flaps blancos. La cara superior de cada pontón forma una plataforma blanca que termina muy atrás. Pequeña cuña en el extremo de la tapa, con Yamaha sobre la salida de aire y placa trasera azul muy oscura.",
+    "edition": "Dorsal 7 de Brundle. Se toma la pared lateral lisa del BT60Y sin rótulos grandes del pontón. Las placas con los patrocinadores menores y el plano delantero también se ven en el coche 8.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1991_01&page=1","views":["side","rear3q"],"samples":[{"views":["side"],"id":"1991_01_022"},{"views":["rear3q"],"id":"1991_01_023"},{"views":["side"],"id":"1991_01_024"}]},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/brabham/1137","views":["side","front","top","front3q"],"samples":[{"views":["side"],"id":"91HU-D099","image":"https://cdn-00.schlegelmilch.ch/full/3/d/7/b/3d7ba6e27c37f50396fb1929f5b42c7d.jpg"},{"views":["front","top"],"id":"91GB-D132","image":"https://cdn-02.schlegelmilch.ch/full/c/c/d/b/ccdb8cecb5626c149d648c47cf2f117c.jpg"},{"views":["front"],"id":"91BE-B086","image":"https://cdn-00.schlegelmilch.ch/full/8/b/6/4/8b6402c76d1d4613a4c1582fdd94ee69.jpg"},{"views":["front3q"],"id":"91IT-B122","image":"https://cdn-00.schlegelmilch.ch/full/e/3/1/0/e310d9652a5366d5f52ab4486167a1e4.jpg"}],"note":"Silverstone desde arriba, detalle de la carrocería delantera."},
@@ -131,6 +140,7 @@
     "shape": {"nose":"low","intake":"square","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.85},
     "special": ["short-airbox"],
     "notes": "Monocasco gris oscuro en la parte alta y pontones rectos completamente blancos. La tapa detrás del piloto es azul cielo, con una cuña blanca inclinada y toma rectangular. El número 31 va sobre placas blancas de Galp. El perfil cambia muy poco entre Brasil y Hungría, salvo por el rotulado y la abertura de ventilación rectangular.",
+    "edition": "Dorsal 31, P. Chaves. Se toma la versión con abertura lateral de Hungría como guía del perfil.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1991_01&page=1","views":["side"],"samples":[{"views":["side"],"id":"1991_01_026"}]},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/coloni/1139","views":["side"],"note":"Hungría, con prima en la cubierta y una ranura lateral.","samples":[{"views":["side"],"id":"91BR-D132","image":"https://cdn-01.schlegelmilch.ch/full/e/a/f/d/eafde28f218bc43a4919877af97d2401.jpg"},{"views":["side"],"id":"91HU-C091-A4","image":"https://cdn-02.schlegelmilch.ch/full/a/c/a/1/aca13c8cbedbc1c00cbe46181b0c55a2.jpg"}]},
@@ -148,6 +158,7 @@
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.95},
     "special": ["high-arched-airbox"],
     "notes": "Carrocería roja con el rótulo Marlboro en una cuña blanca lateral que se afila hacia atrás. La entrada oval alta tiene un borde ancho y el pontón desciende por encima de los brazos traseros. Lucchini y Agip en el mismo panel lateral, Cartasì debajo de Marlboro y número blanco sobre el morro. El plano posterior lleva FIN-ECO.",
+    "edition": "Pirro 21. El recuadro LUSFINA del endplate delantero se toma de la vista del Dallara en carrera y se combina con la vista aérea de lluvia.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1991_01&page=1","views":["side","front3q"],"samples":[{"views":["side"],"id":"1991_01_019"},{"views":["front3q"],"id":"1991_01_020"},{"views":["side"],"id":"1991_01_021"}]},
       {"url":"https://commons.wikimedia.org/wiki/File:Dallara_191_-_Brands_Hatch_2018_(2).jpg","views":["front"],"samples":[{"views":["front"],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Dallara_191_-_Brands_Hatch_2018_%282%29.jpg/250px-Dallara_191_-_Brands_Hatch_2018_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
@@ -175,6 +186,7 @@
     "shape": {"nose":"long","intake":"oval","pod":"bathtub","fin":"none","exhaust":"low","wheelbaseM":2.83,"widthM":2.13,"lengthM":4.4},
     "special": ["sculpted-sidepods"],
     "notes": "642 inicial de Phoenix, con los pontones de desarrollo curvo de la familia 640. Morro ancho y redondeado al ras del plano principal. El ala delantera y sus placas crecen respecto al 641, y los logotipos de Goodyear ocupan las superficies de carbono. Número 27 blanco, texto Weber en la punta, emblemas Agip y Pioneer en el lateral inferior.",
+    "number": "27",
     "sources": [
       {"url":"https://www.formula1.com/en/latest/article/10-f1-cars-we-wish-were-as-quick-as-they-looked.3PAUmhVViZxIMBQw0pEMIS","views":["side","front"],"note":"GP de los Estados Unidos. Prost de perfil y Alesi de frente en la misma galería.","samples":[{"views":["side"],"image":"https://media.formula1.com/image/upload/c_fit,w_3200,h_1800/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2021preseason/carsnotfast/GettyImages-117223446.webp"},{"views":["front"],"image":"https://media.formula1.com/image/upload/c_fit,w_3200,h_1800/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2021preseason/carsnotfast/GettyImages-137654266.webp"}]},
       {"url":"https://commons.wikimedia.org/wiki/File:1991_Ferrari_642_F1_noBG.jpg","views":["front3q"],"samples":[{"views":["front3q"],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/1991_Ferrari_642_F1_noBG.jpg/250px-1991_Ferrari_642_F1_noBG.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
@@ -197,6 +209,7 @@
     "special": ["revised-airbox"],
     "notes": "642/2, revisión de la primera mitad de 1991. Entradas y esquinas de los pontones más cuadradas, toma del motor de labio alto, flaps delanteros y difusor revisados a partir de Imola. Conserva la nariz larga casi horizontal con el número y los patrocinios del 642. Algunas fotos fechadas en Brasil ya llevan el sufijo /2. Se aproxima el detalle de las superficies internas con el coche superviviente.",
     "confidence": "partial",
+    "number": "27",
     "sources": [
       {"url":"https://www.formula1.com/en/latest/article/10-f1-cars-we-wish-were-as-quick-as-they-looked.3PAUmhVViZxIMBQw0pEMIS","views":["rear3q","front","detail"],"samples":[{"views":["rear3q"],"image":"https://media.formula1.com/image/upload/c_fit,w_3200,h_1800/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2021preseason/carsnotfast/GettyImages-152067768.webp"},{"views":["front"],"image":"https://media.formula1.com/image/upload/c_fit,w_3200,h_1800/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2021preseason/carsnotfast/GettyImages-859844138.webp"},{"views":["detail"],"image":"https://media.formula1.com/image/upload/c_fit,w_3200,h_1800/q_auto/v1740000001/content/dam/fom-website/manual/Misc/2021preseason/carsnotfast/GettyImages-936117598.webp"}],"note":"Fórmula 1 identifica como 642/2 la pieza desmontada en Brasil. La imagen del GP de Canadá ayuda a situar las tomas."},
       {"url":"https://www.salracing.com/story/2026/4/1991-ferrari-642","views":["front3q","side","rear3q","rear","cockpit","detail","top"],"samples":[{"views":["front3q"],"image":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1775138715992-30CDG00W9NQJVAFTV87F/1991-Ferrari-642_1437135.jpg"},{"views":["side"],"image":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1775138720224-39D11XKZKGE0VPNVOP3L/1991-Ferrari-642_1437139.jpg"},{"views":["rear3q"],"image":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1775138716648-GBVDS1SGPTKDD3OERU4W/1991-Ferrari-642_1437136.jpg"},{"views":["rear"],"image":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1775138725577-MAAGGL1KMJB7S9K0H7H7/1991-Ferrari-642_1437142.jpg"},{"views":["cockpit"],"image":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1775138718471-MONV3LOAA8J867YVJG1J/1991-Ferrari-642_1437138.jpg"},{"views":["detail"],"image":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1775138721075-2W1YY14QZH25ZLAESMAY/1991-Ferrari-642_1437140.jpg"},{"views":["cockpit"],"image":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1775138728291-282OXOEZ5BBIODC9BDC2/1991-Ferrari-642_1437144.jpg"},{"views":["cockpit"],"image":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1775138729356-B516XQ6KMERZFNNP7GQ5/1991-Ferrari-642_1437145.jpg"},{"views":["detail"],"image":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1775138731509-ZTCEMBMWXTQ07N3QTBRN/1991-Ferrari-642_1437147.jpg"},{"views":["detail"],"image":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1775138734831-XLRHHLB38UEU8IERBXZ2/1991-Ferrari-642_1437154.jpg"},{"views":["detail"],"image":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1775138736820-B2I91WH6HOREBG0Z4HYC/1991-Ferrari-642_1437155.jpg"},{"views":["top","detail"],"image":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1775138739586-ABPODKW96OBDF58D7W5X/1991-Ferrari-642_1437157.jpg"},{"views":["top","detail"],"image":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1775138740593-0PF4QAEXQW9YP85LOSJM/1991-Ferrari-642_1437162.jpg"},{"views":["detail"],"image":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1775138743465-HTQIIBRN62F7ZABBDMSD/1991-Ferrari-642_1437165.jpg"},{"views":["detail"],"image":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1775138744904-ATOP29S2U7U5KC6NTC8P/1991-Ferrari-642_1437168.jpg"},{"views":["detail"],"image":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1775138748818-INMP1ZX9CDA3DCCC1TXY/1991-Ferrari-642_1437171.jpg"}],"note":"Vistas de la unidad conservada con la configuración de exhibición."},
@@ -212,6 +225,7 @@
     "shape": {"nose":"long","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.881,"widthM":2.13,"lengthM":4.4},
     "special": ["high-arched-airbox"],
     "notes": "643, segunda mitad de temporada. La parte superior del morro se arquea desde el cockpit y baja en curva pronunciada hasta la punta. El hombro delantero es más geométrico y los pontones toman una sección rectangular de borde alto. Pioneer, Agip y FIAT en paneles independientes. Bajo el ala trasera asoman las cuatro bocas de escape y la luz roja sobre la caja.",
+    "number": "27",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1991_01&page=1","views":["detail","side"],"samples":[{"views":["detail"],"id":"1991_01_027"},{"views":["detail"],"id":"1991_01_029"},{"views":["side"],"id":"1991_01_030"},{"views":["side"],"id":"1991_01_031"}],"note":"Configuración de Hungría, útil para distinguir la curva del morro de la del 642."},
       {"url":"https://www.f1technical.net/f1db/cars/688/ferrari-643-f1-91","views":["side"],"samples":[{"views":["side"],"image":"https://f1tcdn.net/f1db/cars/images/1991/Ferrari-643.jpg"}]},
@@ -264,6 +278,7 @@
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low"},
     "special": ["high-arched-airbox"],
     "notes": "A11C adaptado al V12 Porsche. Punta blanca baja y continua con el plano principal, lados con gran franja roja y grafismo geométrico blanco. Bajo el rótulo de Footwork rojo hay una tapa de radiador rectangular. Letras negras de Porsche sobre blanco en el borde alto del capó. La placa trasera presenta Camozzi en diagonal y un número rojo.",
+    "edition": "Alboreto 9. La cinta ocupa el lateral del cockpit y la franja del monocasco. Se respeta el plano auxiliar negro Blaupunkt de la zaga observada.",
     "sources": [
       {"url":"https://www.photo-finish.co.uk/product-page/usa-gp-phoenix-arizona-usa-1991-michele-alboreto-footwork-f-footwork","views":["front"],"samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_c1860a13f9dc43e689939069cb5a07fd~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/usa-gp-phoenix-arizona-usa-1991-alex-caffi-footwork-fa12-%C2%A9-footwork-02","views":["front"],"samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_7037a50e48ec43bea6e8ff1ed15ad58f~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
@@ -322,6 +337,7 @@
     "shape": {"nose":"narrow","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.79},
     "special": ["sculpted-sidepods"],
     "notes": "CG911 con Ilmor. Carrocería aguamarina clara, punta verde con BP, una segunda zona verde en la toma estrecha y placas traseras turquesa. Los pontones destacan en planta por sus entradas adelantadas y la muesca lateral hacia el eje trasero. En el flanco, un rebaje oscuro abraza el comienzo del rótulo. El plano delantero negro cambia de inscripción entre carreras.",
+    "edition": "Gugelmin 15. Se toma la pared lisa de la tapa en verde de las fotos de carrera. El rótulo trasero y los dorsales se apoyan en el coche conservado.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1991_01&page=1","views":["side","detail","rear3q"],"samples":[{"views":["side"],"id":"1991_01_044"},{"views":["detail"],"id":"1991_01_045"},{"views":["side"],"id":"1991_01_046"},{"views":["rear3q"],"id":"1991_01_047"}],"note":"Perfil y zaga de Budapest con el motor Ilmor."},
       {"url":"https://www.as-web.jp/f1/1220827/attachment/0518_008","views":["front","top"],"samples":[{"views":["front"],"image":"https://cdn-image.as-web.jp/2025/06/12120924/01_Rd.1_USA_.jpg"},{"views":["top"],"image":"https://cdn-image.as-web.jp/2025/06/12120931/0522_002.jpg"}],"note":"Vista superior para el arranque en ángulo de los radiadores."},
@@ -383,6 +399,7 @@
     "shape": {"nose":"narrow","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.85},
     "special": ["high-arched-airbox"],
     "notes": "LC91 de motor Ford a comienzos de temporada. Cuña roja desde el cockpit que acaba en una punta verde y amarilla. Flaps delanteros amarillos de borde verde, placa anterior roja de Unisys y ala trasera azul oscura. El capó lleva una franja roja bajo el rótulo Toshiba. La inscripción Venturi es posterior y se sustituyó de nuevo por Villas del Sole en España.",
+    "edition": "Versión inicial sin rótulos extensos en las paredes. La punta en forma de V y el recuadro verde delantero siguen las vistas de Mónaco.",
     "sources": [
       {"url":"https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1991-eric-barnard-lar-lola-02","views":["front3q"],"samples":[{"views":["front3q"],"image":"https://static.wixstatic.com/media/ded830_e7d3926f62ee467583d90845af608da3~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1991-aguri-suzuki-lar-lola-02","views":["front"],"samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_d4ba97dab1cf406d993fb6820b89f387~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
@@ -404,6 +421,7 @@
     "shape": {"nose":"narrow","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.95},
     "special": ["rear-deck-vents"],
     "notes": "102B con motor Judd. Esquema de primeras carreras en blanco roto, con punta verde inglés, filete dorado y franja verde en la tapa de los radiadores. El amarillo destaca en los números sobre verde o negro. Placa delantera con Tamiya, cartela BP sobre la punta y alerón trasero alto. Más adelante la caja de aire blanca recibe nuevos patrocinadores.",
+    "edition": "102B de principios de año. Las guías de pintura del kit se usan como comprobación del trazado, sin reproducir sus artes.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1991_01&page=2","views":["detail","side","rear3q"],"samples":[{"views":["detail"],"id":"1991_01_056"},{"views":["side"],"id":"1991_01_057"},{"views":["rear3q"],"id":"1991_01_060"},{"views":["side"],"id":"1991_01_061"}],"note":"En Hungría aparecen otros patrocinadores sobre el capó, con las tapas en blanco."},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/lotus/1152","views":["side","detail","cockpit","front3q","top","rear","front"],"samples":[{"views":["side"],"id":"91DE-C012","image":"https://cdn-00.schlegelmilch.ch/full/6/4/e/e/64ee802e8532534c4e82afe9c7204bc0.jpg"},{"views":["detail"],"id":"91CA-E050","image":"https://cdn-01.schlegelmilch.ch/full/b/5/7/6/b5767dadbfc5fb2446d865b154718a60.jpg"},{"views":["cockpit"],"id":"91PT-C200","image":"https://cdn-01.schlegelmilch.ch/full/f/1/d/b/f1dbd84ae1794500f8a58b0929d08018.jpg"},{"views":["detail"],"id":"91GB-D148","image":"https://cdn-01.schlegelmilch.ch/full/d/f/5/a/df5a2d6caf461e28db610eae2f2f79c5.jpg"},{"views":["front3q","top"],"id":"91IT-C004","image":"https://cdn-02.schlegelmilch.ch/full/3/c/3/3/3c3394b1133afde7197102c2a0d2a93a.jpg"},{"views":["side"],"id":"91BR-D076","image":"https://cdn-02.schlegelmilch.ch/full/9/f/3/a/9f3a993349de1e6ccca09cb8940cf109.jpg"},{"views":["rear"],"id":"91MC-D071","image":"https://cdn-02.schlegelmilch.ch/full/b/7/0/e/b70e838c02d42d915d92a2eea098965d.jpg"},{"views":["front"],"id":"91BE-B063","image":"https://cdn-02.schlegelmilch.ch/full/7/c/8/a/7c8abbb491279337400c18f2f74b7124.jpg"}],"note":"Brasil, el primer esquema de la temporada."},
@@ -447,6 +465,7 @@
     "special": ["delta-sidepods"],
     "notes": "Modena 291 con V12 Lamborghini, en azul índigo metalizado. La parte superior de los pontones es un ala triangular que se abre en diagonal desde el puesto de conducción. La cara inferior se curva hacia dentro dejando el radiador a la vista y un reborde de suelo rojo. Cartela amarilla de Grana Padano, número blanco en el pico y rótulo blanco de Victors en el ala negra.",
     "wheelbaseEstimateM": 2.915,
+    "edition": "Lamborghini 291 en Mónaco, dorsal 34. El corte en arco y los marcos divididos del radiador se cotejan con perfiles del coche conservado.",
     "sources": [
       {"url":"https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1991-nicola-larini-mo-modena-01","views":["front"],"samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_ae903e6201b24acf9c68117d6d435d0d~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1991-eric-van-de-poel-modena-02","views":["front"],"samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_5da4e8553ae040eb9e7d9f7ee1c96868~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
@@ -495,9 +514,9 @@
     ]
   },
   "1991-williams-fw14": {
-    "colors": ["#F8F9F4","#F4C637","#183864","#101824"],
+    "colors": ["#F9F9F6","#F4B100","#102E6C","#0C1422"],
     "pattern": "belt",
-    "paint": {"nose":"accent","top":"second","tub":"base","pod":"base","cover":"second","fin":"second","frontWing":"carbon","rearWing":"base","frontEnd":"accent","rearEnd":"accent","mirror":"second","rim":"black"},
+    "paint": {"nose":"accent","top":"cover","tub":"accent","pod":"base","cover":"second","fin":"second","frontWing":"carbon","rearWing":"carbon","frontEnd":"accent","rearEnd":"accent","mirror":"second","rim":"black","airboxTone":"cover"},
     "labels": {"side":"Canon","cover":"RENAULT","nose":"elf","rear":"Canon","front":"Canon","endplate":"Labatt’s","cockpit":"Camel"},
     "shape": {"nose":"long","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.817},
     "special": ["high-arched-airbox"],

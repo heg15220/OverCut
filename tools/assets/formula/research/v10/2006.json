@@ -18,8 +18,9 @@
       "rearWing": "second",
       "frontEnd": "base",
       "rearEnd": "white",
-      "mirror": "base",
-      "rim": "black"
+      "mirror": "second",
+      "rim": "black",
+      "spanFlaps": true
     },
     "labels": {
       "side": "PETRONAS",
@@ -143,6 +144,11 @@
         "url": "https://www.f1technical.net/development/20465/2006-adaptation-of-the-zero-keel",
         "views": [],
         "note": "Evolución de la suspensión delantera sin quilla."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:BMW_Sauber_F1.06_-_rear_wing_001.JPG",
+        "views": [],
+        "note": "Alerón posterior de exposición, con suplemento de museo diferenciado de la decoración en pista."
       }
     ]
   },
@@ -166,7 +172,8 @@
       "frontEnd": "second",
       "rearEnd": "dark",
       "mirror": "base",
-      "rim": "black"
+      "rim": "black",
+      "spanFlaps": true
     },
     "labels": {
       "side": "SUPER AGURI",
@@ -181,14 +188,14 @@
       "nose": "high",
       "intake": "oval",
       "pod": "square",
-      "fin": "none",
+      "fin": "small",
       "exhaust": "periscope"
     },
     "special": [
       "twin-keel",
       "pod-winglets"
     ],
-    "notes": "SA05 basado en el Arrows A23, con doble quilla, pilones más cortos y nueva sección de pontón para el V8 Honda. Toma superior de borde blanco, motor con nueva tapa y ala trasera de dos planos. Fondo blanco, franja roja fina sobre la cara superior del morro y un gran trazo curvo en las tomas de aire. Marca de Super Aguri en negro delante. Rotulación japonesa del lateral en las primeras carreras. Se evita mezclar el posterior SA06.",
+    "notes": "SA05 basado en el Arrows A23, con doble quilla, pilones más cortos y nueva sección de pontón para el V8 Honda. Toma superior de borde blanco, motor con nueva tapa y ala trasera de dos planos. Fondo blanco, franja roja fina sobre la cara superior del morro y un gran trazo curvo en las tomas de aire. Marca de Super Aguri en negro delante. Rotulación japonesa del lateral en las primeras carreras. Se evita mezclar el posterior SA06. La cartela sobre TAKATA reproduce 朝日ソーラー, Asahi Solar, según la pieza de competición y el inventario de patrocinadores del SA05.",
     "wheelbaseM": 3.1,
     "sources": [
       {
@@ -276,6 +283,16 @@
         "url": "https://www.f1technical.net/development/20448/super-aguris-twin-keel",
         "views": [],
         "note": "Continuidad del montaje de dos quillas."
+      },
+      {
+        "url": "https://www.chicanef1.com/indiv.pl?name=Super+Aguri+SA05&type=M",
+        "views": [],
+        "note": "Relación de patrocinadores del SA05, entre ellos Aderans (アデランス)."
+      },
+      {
+        "url": "https://www.gp-collection.com/products/detail/6100",
+        "views": [],
+        "note": "SA05 Race Used Barge Boards, referencia de la cartela 朝日ソーラー sobre el panel lateral."
       }
     ]
   },
@@ -323,7 +340,7 @@
       "chimney",
       "pod-winglets"
     ],
-    "notes": "TF106B desde Mónaco. Monocasco optimizado para el montaje directo de la suspensión y dos abultamientos en la sección frontal para los balancines. La batalla se conserva pese al V8 de menor longitud. Aletas de hombro alargadas y tapa alta blanca, con el borde de la toma en rojo vivo. Las pinceladas nacen en la zona del habitáculo y se extienden delante de los pontones. Time Inc. aparece en el lateral del alerón delantero. La planta se estima con los ángulos picados de Barcelona, sin extrapolar la del TF104.",
+    "notes": "TF106B desde Mónaco. Monocasco optimizado para el montaje directo de la suspensión y dos abultamientos en la sección frontal para los balancines. La batalla se conserva pese al V8 de menor longitud. Aletas de hombro alargadas y tapa alta blanca, con el borde de la toma en rojo vivo. Las pinceladas nacen en la zona del habitáculo y se extienden delante de los pontones. Time Inc. aparece en el lateral del alerón delantero. La planta se estima con los ángulos picados de Barcelona, sin extrapolar la del TF104. La placa blanca de Barcelona reordena los rótulos bmcsoftware y Time Inc. del TF105B y añade ranuras junto al borde delantero.",
     "lengthM": 4.53,
     "wheelbaseM": 3.09,
     "sources": [

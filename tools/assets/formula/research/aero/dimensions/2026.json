@@ -1,0 +1,666 @@
+{
+  "2026-alpine-a526": {
+    "sources": [
+      "https://www.cadena3.com/noticia/australia-2026/colapinto-termino-14-en-australia-russell-gano-y-gasly-sumo-puntos-para-alpine_526981",
+      "https://fr.motorsport.com/f1/news/pourquoi-aileron-alpine-nerfs-epreuve/10797387/",
+      "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_car_presentation_submissions.pdf",
+      "https://f1ingenerale.com/en/f1/f1-tech-innovations-in-active-aerodynamics-and-actuators-comparing-team-challenges-and-solutions/",
+      "https://www.autosport.com/f1/news/the-tech-battlegrounds-of-f1s-new-age/10802092/",
+      "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf",
+      "https://www.formule1fr.com/news/alpine-aileron-arriere-inverse-pari-risque-f1-2026"
+    ],
+    "photo": {
+      "wingF": [
+        1840,
+        85,
+        0
+      ],
+      "wingR": [
+        1150,
+        55,
+        6
+      ],
+      "topR": [
+        955,
+        65,
+        6
+      ],
+      "trackFront": [
+        1525,
+        70,
+        0
+      ],
+      "trackRear": [
+        1460,
+        62,
+        6
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Horizontal or vertical distances only. Width scaled to nominal or side-extrapolated breadth. Height scaled to 710 mm rear tyre. Allows for lens, yaw and roll. The bounds in envelopes.json also apply.",
+      "nominalMm": 1900,
+      "frontRef": "239a07b5fa2d5251",
+      "rearRef": "115a3cd6cd2b6d77",
+      "tyreSpanPx": [
+        493,
+        402
+      ],
+      "projectedSpanPx": [
+        478,
+        252
+      ],
+      "separatorSpanPx": 355,
+      "rearTyreHeightPx": 143,
+      "rearProjectedHeightPx": 186,
+      "supplement": {
+        "wingR": [
+          {
+            "ref": [
+              6,
+              "66263b403e655d01"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              642,
+              393
+            ],
+            "scaleMm": 1880
+          }
+        ],
+        "topR": [
+          {
+            "ref": [
+              6,
+              "66263b403e655d01"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              234,
+              314
+            ],
+            "scaleMm": 710
+          }
+        ]
+      }
+    },
+    "note": "Paired pink flashes and a long flat outer shoe with a rounded upward return. The first rear view is yawed and partially obscured. Use the independent on-axis rear view with both lights visible.",
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          0,
+          "239a07b5fa2d5251"
+        ],
+        "view": "race",
+        "spanPx": [
+          397,
+          0
+        ],
+        "diametersPx": [
+          181,
+          183
+        ],
+        "projectedDiameterMm": 698
+      },
+      "trackRear": {
+        "ref": [
+          6,
+          "66263b403e655d01"
+        ],
+        "view": "race",
+        "spanPx": [
+          494,
+          0
+        ],
+        "diametersPx": [
+          238,
+          238
+        ],
+        "projectedDiameterMm": 703
+      }
+    }
+  },
+  "2026-aston-martin-amr26": {
+    "sources": [
+      "https://www.formula1.com/en/latest/article/f1-fantasy-strategist-preview-what-you-need-to-know-ahead-of-the-australian.2jUBPzbfbMUyXzxxLETJus",
+      "https://www.gpblog.com/en/breaking-news/aston-martin-driver-prompts-first-red-flag-of-afternoon-session-in-bahrain",
+      "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_car_presentation_submissions.pdf",
+      "https://f1ingenerale.com/en/f1/f1-tech-innovations-in-active-aerodynamics-and-actuators-comparing-team-challenges-and-solutions/",
+      "https://www.autosport.com/f1/news/the-tech-battlegrounds-of-f1s-new-age/10802092/",
+      "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf"
+    ],
+    "photo": {
+      "wingF": [
+        1795,
+        85,
+        0
+      ],
+      "wingR": [
+        1160,
+        65,
+        1
+      ],
+      "topR": [
+        975,
+        100,
+        1
+      ],
+      "trackFront": [
+        1485,
+        78,
+        0
+      ],
+      "trackRear": [
+        1430,
+        88,
+        1
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Horizontal or vertical distances only. Width scaled to nominal or side-extrapolated breadth. Height scaled to 710 mm rear tyre. Allows for lens, yaw and roll. The bounds in envelopes.json also apply.",
+      "nominalMm": 1900,
+      "frontRef": "46f5de1c3e12b0bc",
+      "rearRef": "f7f5c8bac8e41de3",
+      "tyreSpanPx": [
+        441,
+        486
+      ],
+      "projectedSpanPx": [
+        417,
+        297
+      ],
+      "separatorSpanPx": 307,
+      "rearTyreHeightPx": 178,
+      "rearProjectedHeightPx": 244
+    },
+    "note": "Open channel below the side blade. The centre supports are mounted on plane two. The upper leaf alone moves. The pair of rear flaps pivots above a supporting mainplane.",
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          0,
+          "46f5de1c3e12b0bc"
+        ],
+        "view": "race",
+        "spanPx": [
+          342,
+          0
+        ],
+        "diametersPx": [
+          160,
+          161
+        ],
+        "projectedDiameterMm": 698
+      },
+      "trackRear": {
+        "ref": [
+          1,
+          "f7f5c8bac8e41de3"
+        ],
+        "view": "race",
+        "spanPx": [
+          359,
+          14
+        ],
+        "diametersPx": [
+          179,
+          174
+        ],
+        "projectedDiameterMm": 703
+      }
+    }
+  },
+  "2026-haas-vf-26": {
+    "sources": [
+      "https://fr.motorsport.com/f1/news/haas-presente-monoplace-2026/10791009/",
+      "https://it.motorsport.com/f1/news/f1-haas-in-sinergia-con-ferrari-sulla-vf-26-appare-lo-scarico-soffiato/10804583/",
+      "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_car_presentation_submissions.pdf",
+      "https://f1ingenerale.com/en/f1/f1-tech-innovations-in-active-aerodynamics-and-actuators-comparing-team-challenges-and-solutions/",
+      "https://www.autosport.com/f1/news/the-tech-battlegrounds-of-f1s-new-age/10802092/",
+      "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf"
+    ],
+    "photo": {
+      "wingF": [
+        1755,
+        80,
+        0
+      ],
+      "wingR": [
+        1145,
+        50,
+        1
+      ],
+      "topR": [
+        910,
+        55,
+        1
+      ],
+      "trackFront": [
+        1510,
+        67,
+        0
+      ],
+      "trackRear": [
+        1450,
+        63,
+        1
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Horizontal or vertical distances only. Width scaled to nominal or side-extrapolated breadth. Height scaled to 710 mm rear tyre. Allows for lens, yaw and roll. The bounds in envelopes.json also apply.",
+      "nominalMm": 1900,
+      "frontRef": "7a1639ed46596e76",
+      "rearRef": "083996839f564fe9",
+      "tyreSpanPx": [
+        556,
+        542
+      ],
+      "projectedSpanPx": [
+        513,
+        327
+      ],
+      "separatorSpanPx": 387,
+      "rearTyreHeightPx": 198,
+      "rearProjectedHeightPx": 254
+    },
+    "note": "VF-26 at presentation. The inboard cheek is red. The high vane is above a stepped foot and the centre actuator works both leaves. A low-camber mainplane carries a two-piece rear flap.",
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          0,
+          "7a1639ed46596e76"
+        ],
+        "view": "display",
+        "spanPx": [
+          433,
+          0
+        ],
+        "diametersPx": [
+          202,
+          202
+        ],
+        "projectedDiameterMm": 705
+      },
+      "trackRear": {
+        "ref": [
+          1,
+          "083996839f564fe9"
+        ],
+        "view": "race",
+        "spanPx": [
+          412,
+          0
+        ],
+        "diametersPx": [
+          197,
+          202
+        ],
+        "projectedDiameterMm": 703
+      }
+    }
+  },
+  "2026-mclaren-mcl40": {
+    "sources": [
+      "https://formula1-data.com/article/mclaren-unveils-2026-mcl40-livery",
+      "https://tr.motorsport.com/f1/news/mclaren-avusturya-gpde-macarena-kanadini-neden-kullanmadi/10833814/",
+      "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_car_presentation_submissions.pdf",
+      "https://f1ingenerale.com/en/f1/f1-tech-innovations-in-active-aerodynamics-and-actuators-comparing-team-challenges-and-solutions/",
+      "https://www.autosport.com/f1/news/the-tech-battlegrounds-of-f1s-new-age/10802092/",
+      "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf",
+      "https://racingnews365.com/mclaren-2026-f1-livery-unveiled-first-images"
+    ],
+    "photo": {
+      "wingR": [
+        1155,
+        65,
+        1
+      ],
+      "topR": [
+        950,
+        80,
+        1
+      ],
+      "wingF": [
+        1735,
+        85,
+        6
+      ],
+      "trackFront": [
+        1555,
+        78,
+        6
+      ],
+      "trackRear": [
+        1415,
+        81,
+        1
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Horizontal or vertical distances only. Width scaled to nominal or side-extrapolated breadth. Height scaled to 710 mm rear tyre. Allows for lens, yaw and roll. The bounds in envelopes.json also apply.",
+      "nominalMm": 1900,
+      "frontRef": "133aee6498da630c",
+      "rearRef": "dcb55477b8c39a8e",
+      "tyreSpanPx": [
+        490,
+        524
+      ],
+      "projectedSpanPx": [
+        518,
+        319
+      ],
+      "separatorSpanPx": 392,
+      "rearTyreHeightPx": 191,
+      "rearProjectedHeightPx": 255,
+      "supplement": {
+        "wingF": [
+          {
+            "ref": [
+              6,
+              "b9ca6afee6d30b58"
+            ],
+            "view": "plan",
+            "dimensionPx": [
+              205,
+              187
+            ],
+            "scaleMm": 1900
+          }
+        ]
+      }
+    },
+    "note": "Launch configuration. Close front view magnifies the footplate. The two central actuators sit between the pylons. Low round arch at the shoe. Rear reference is from the race version.",
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          6,
+          "b9ca6afee6d30b58"
+        ],
+        "view": "plan",
+        "spanPx": [
+          163,
+          0
+        ],
+        "wheelbasePx": 351,
+        "wheelbaseMm": 3350
+      },
+      "trackRear": {
+        "ref": [
+          1,
+          "dcb55477b8c39a8e"
+        ],
+        "view": "race",
+        "spanPx": [
+          387,
+          18
+        ],
+        "diametersPx": [
+          191,
+          194
+        ],
+        "projectedDiameterMm": 703
+      }
+    }
+  },
+  "2026-racing-bulls-vcarb-03": {
+    "sources": [
+      "https://www.guerinsportivo.it/news/formula1/2026/03/02-8657255/monoposto_f1_2026_aston_martin_cadillac_williams_racing_bulls_e_haas/4",
+      "https://www.autosport.com/f1/galleries/bahrain-pre-season-testing-day-3-in-photos/11805/",
+      "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_car_presentation_submissions.pdf",
+      "https://f1ingenerale.com/en/f1/f1-tech-innovations-in-active-aerodynamics-and-actuators-comparing-team-challenges-and-solutions/",
+      "https://www.autosport.com/f1/news/the-tech-battlegrounds-of-f1s-new-age/10802092/",
+      "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf",
+      "https://fr.motorsport.com/f1/galleries/racing-bulls-livree-2026-photos/11178/",
+      "https://www.formula1.com/en/latest/article/first-look-racing-bulls-showcase-2026-livery-at-launch-event-in-detroit.ObKtbPEmmdtrnfMHw34pd"
+    ],
+    "photo": {
+      "wingR": [
+        1155,
+        65,
+        1
+      ],
+      "topR": [
+        965,
+        80,
+        1
+      ],
+      "wingF": [
+        1805,
+        75,
+        6
+      ],
+      "trackFront": [
+        1530,
+        75,
+        7
+      ],
+      "trackRear": [
+        1440,
+        59,
+        1
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Horizontal or vertical distances only. Width scaled to nominal or side-extrapolated breadth. Height scaled to 710 mm rear tyre. Allows for lens, yaw and roll. The bounds in envelopes.json also apply.",
+      "nominalMm": 1885,
+      "frontRef": "c03a6058939d517c",
+      "rearRef": "43d87bc0d9b120ec",
+      "tyreSpanPx": [
+        656,
+        475
+      ],
+      "projectedSpanPx": [
+        618,
+        291
+      ],
+      "separatorSpanPx": 428,
+      "rearTyreHeightPx": 177,
+      "rearProjectedHeightPx": 240,
+      "supplement": {
+        "wingF": [
+          {
+            "ref": [
+              6,
+              "17742e678d7ea6f1"
+            ],
+            "view": "plan",
+            "dimensionPx": [
+              200,
+              190
+            ],
+            "scaleMm": 1900
+          }
+        ]
+      }
+    },
+    "note": "Right foot partly clipped. Centre remains fixed and both side actuators drive two elements. Rear centre brake light and the lights on the endplates are visible.",
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          7,
+          "9e972bff66d2a2d3"
+        ],
+        "view": "plan",
+        "spanPx": [
+          144,
+          0
+        ],
+        "wheelbasePx": 316,
+        "wheelbaseMm": 3360
+      },
+      "trackRear": {
+        "ref": [
+          1,
+          "43d87bc0d9b120ec"
+        ],
+        "view": "race",
+        "spanPx": [
+          362,
+          0
+        ],
+        "diametersPx": [
+          177,
+          177
+        ],
+        "projectedDiameterMm": 703
+      }
+    }
+  },
+  "2026-williams-fw48": {
+    "sources": [
+      "https://www.motorsport.com/f1/news/progress-but-no-title-battle-williams-on-f1-2026-ambitions/10795184/",
+      "https://www.motorsport.com/f1/news/f1-williams-admits-to-recharging-batteries-by-burning-fuel/10795251/",
+      "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_car_presentation_submissions.pdf",
+      "https://f1ingenerale.com/en/f1/f1-tech-innovations-in-active-aerodynamics-and-actuators-comparing-team-challenges-and-solutions/",
+      "https://www.autosport.com/f1/news/the-tech-battlegrounds-of-f1s-new-age/10802092/",
+      "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf",
+      "https://www.motor.es/formula-1/descubierto-f1-williams-fw48-sainz-albon-2026112362.html",
+      "https://www.motorsport.com/f1/news/the-challenges-facing-williams-ahead-of-f1-2026/10794776/"
+    ],
+    "photo": {
+      "wingF": [
+        1870,
+        100,
+        6
+      ],
+      "wingR": [
+        1170,
+        65,
+        6
+      ],
+      "topR": [
+        945,
+        65,
+        7
+      ],
+      "trackFront": [
+        1480,
+        64,
+        6
+      ],
+      "trackRear": [
+        1445,
+        64,
+        6
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Horizontal or vertical distances only. Width scaled to nominal or side-extrapolated breadth. Height scaled to 710 mm rear tyre. Allows for lens, yaw and roll. The bounds in envelopes.json also apply.",
+      "nominalMm": 1900,
+      "frontRef": "458c51edd5b8d22e",
+      "rearRef": "5f6f9409c9cdd4f6",
+      "tyreSpanPx": [
+        448,
+        516
+      ],
+      "projectedSpanPx": [
+        556,
+        338
+      ],
+      "separatorSpanPx": 430,
+      "rearTyreHeightPx": 190,
+      "rearProjectedHeightPx": 285,
+      "supplement": {
+        "wingF": [
+          {
+            "ref": [
+              6,
+              "8d2dd842942f0bc7"
+            ],
+            "view": "plan",
+            "dimensionPx": [
+              206,
+              203
+            ],
+            "scaleMm": 1900
+          }
+        ],
+        "wingR": [
+          {
+            "ref": [
+              6,
+              "8d2dd842942f0bc7"
+            ],
+            "view": "plan",
+            "dimensionPx": [
+              212,
+              132
+            ],
+            "scaleMm": 1880
+          }
+        ],
+        "topR": [
+          {
+            "ref": [
+              7,
+              "13385cef89b38f8e"
+            ],
+            "view": "profile",
+            "dimensionPx": [
+              382,
+              106
+            ],
+            "scaleMm": 3400
+          }
+        ]
+      }
+    },
+    "note": "The two studio perspectives exaggerate the near wing. Use the plan for both spans and scale the crown to the estimated 3400 mm wheelbase in profile. High inner kick under rolled return. Fixed centre with a nose actuator.",
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          6,
+          "8d2dd842942f0bc7"
+        ],
+        "view": "plan",
+        "spanPx": [
+          173,
+          0
+        ],
+        "wheelbasePx": 397,
+        "wheelbaseMm": 3400
+      },
+      "trackRear": {
+        "ref": [
+          6,
+          "8d2dd842942f0bc7"
+        ],
+        "view": "plan",
+        "spanPx": [
+          169,
+          0
+        ],
+        "wheelbasePx": 397,
+        "wheelbaseMm": 3400
+      }
+    }
+  }
+}

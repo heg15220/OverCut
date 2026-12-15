@@ -412,7 +412,7 @@
       "x-wings",
       "pod-winglets"
     ],
-    "notes": "Gran Premio de San Marino. La primera avispa con ojos rojos ocupa el morro y lleva franjas negras sobre amarillo. Toma achatada con borde naranja, torres amarillas altas a cada lado y dos pequeños planos detrás de los pontones. Las fotos de España y Spa permiten identificar el dorso y la nariz sin torres.",
+    "notes": "Gran Premio de San Marino. La primera avispa con ojos rojos ocupa el morro y lleva franjas negras sobre amarillo. Toma achatada con borde naranja, torres amarillas altas a cada lado y dos pequeños planos detrás de los pontones. Las fotos de España y Spa permiten identificar el dorso y la nariz sin torres. En el perfil de Imola se lee GdeZ en el lateral amarillo de la aleta delante de la rueda trasera.",
     "wheelbaseM": 2.9,
     "lengthM": 4.4,
     "sources": [
@@ -770,7 +770,7 @@
       "rearWing": "second",
       "frontEnd": "second",
       "rearEnd": "second",
-      "mirror": "accent",
+      "mirror": "#BD2632",
       "rim": "silver",
       "pylon": true
     },
@@ -794,7 +794,7 @@
       "x-wings",
       "pod-winglets"
     ],
-    "notes": "Imola. Entrada de aire amarilla con los toros rojos y cruz de aletas turquesa sobre soportes dobles azules. Morro de punta amarilla, grandes letras rojas en el ala delantera azul. Cintas turquesa en los laterales y lomo del pontón. La versión conservada permite ver el mando y el difusor.",
+    "notes": "Imola. Marco de la cabeza y espejos rojos, entrada azul rodeada por el disco amarillo del toro. Dos planos turquesa sobre soportes dobles azules. Morro de punta amarilla y grandes letras rojas en el ala delantera azul. Cintas turquesa en los laterales y lomo del pontón. La versión conservada permite ver el mando y el difusor.",
     "wheelbaseM": 2.92,
     "sources": [
       {

@@ -1,0 +1,1543 @@
+{
+  "2026-alpine-a526": {
+    "sources": [
+      "https://www.mercedesamgf1.com/news/what-are-the-tyre-options-for-the-2026-monaco-gp",
+      "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf",
+      "https://es.motorsport.com/f1/news/alpine-presenta-coche-a526-colores-2026/10792215/",
+      "https://www.motorsport.com/f1/news/why-alpine-is-nervous-about-its-unique-2026-f1-rear-wing-setup/10797363/"
+    ],
+    "spec": {
+      "nominalF": [
+        280,
+        0
+      ],
+      "nominalR": [
+        375,
+        0
+      ],
+      "diamF": [
+        705,
+        0
+      ],
+      "diamR": [
+        710,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3385,
+        100,
+        2
+      ],
+      "height": [
+        1145,
+        55,
+        2
+      ],
+      "front": [
+        1240,
+        165,
+        3
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "e77bdd191067a2b3",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          252.5,
+          473.5,
+          79.7
+        ],
+        "rear": [
+          1014.3,
+          473.6,
+          79.5
+        ],
+        "nose": [
+          45,
+          526
+        ],
+        "tail": [
+          1164.5,
+          343
+        ],
+        "roof": [
+          693,
+          295.4
+        ],
+        "wingTop": [
+          1161,
+          339
+        ],
+        "skip": [
+          "topR",
+          "rear"
+        ],
+        "error": 1.28,
+        "rearWingEdge": [
+          1164.5,
+          343
+        ],
+        "upperSkin": [
+          [
+            667,
+            327
+          ],
+          [
+            752,
+            330
+          ],
+          [
+            896,
+            368
+          ],
+          [
+            951,
+            369
+          ],
+          [
+            951,
+            414
+          ]
+        ],
+        "shoulder": [
+          [
+            499,
+            401
+          ],
+          [
+            651,
+            401
+          ],
+          [
+            771,
+            413
+          ],
+          [
+            879,
+            447
+          ],
+          [
+            896,
+            482
+          ]
+        ],
+        "floorBoard": [
+          [
+            405,
+            443
+          ],
+          [
+            405,
+            521
+          ],
+          [
+            535,
+            517
+          ],
+          [
+            533,
+            487
+          ]
+        ],
+        "marks": {
+          "43": [
+            921,
+            377,
+            42,
+            18
+          ],
+          "bwt": [
+            703,
+            439,
+            162,
+            52
+          ],
+          "msc": [
+            551,
+            421,
+            81,
+            20
+          ],
+          "delphi": [
+            715,
+            502,
+            45,
+            11
+          ],
+          "eni": [
+            774,
+            365,
+            99,
+            30
+          ],
+          "alpine": [
+            884,
+            409,
+            71,
+            35
+          ]
+        }
+      },
+      "plan": {
+        "sha256Prefix": "bc0cd078a1bbbf0b",
+        "source": 3,
+        "width": 960,
+        "front": [
+          709,
+          205
+        ],
+        "rear": [
+          163,
+          205
+        ],
+        "frontOutline": [
+          [
+            805,
+            143
+          ],
+          [
+            863,
+            146
+          ],
+          [
+            909,
+            249
+          ],
+          [
+            871,
+            327
+          ],
+          [
+            799,
+            325
+          ]
+        ],
+        "rearOutline": [
+          [
+            51,
+            121
+          ],
+          [
+            142,
+            122
+          ],
+          [
+            110,
+            272
+          ],
+          [
+            23,
+            272
+          ]
+        ],
+        "frontTip": [
+          909,
+          250
+        ],
+        "frontError": 2.96
+      }
+    },
+    "note": "Studio presentation. The slight yaw hides the far front shoe. The horizontal fin extension over the axle belongs to the launch version. The rear impact light is hidden in the side elevation, so the wing alone is not used as overall length. Use the plan view nose tip along the axle chord. At the studio lens angle the side view brings the endplate closer than the central nose. The XF limits of Appendix 1 §21 to §26 serve as a check, never as measured lengths.",
+    "loftGuide": {
+      "photos": [
+        "e77bdd191067a2b3",
+        "bc0cd078a1bbbf0b"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/gallery-see-all-the-angles-of-alpines-2026-f1-car.29Ovl5O6FJcTNQgwE4Fuwx",
+      "note": "The pink band follows a thin shoulder which tightens into a round chin just back from the leading edge. The camera looks down on the BWT plane and foreshortens the tip. Retain the high rear cooling duct under the long blue shoulder. Team presentation and running bodywork differ at the rear.",
+      "xaAheadMm": 88
+    }
+  },
+  "2026-aston-martin-amr26": {
+    "sources": [
+      "https://www.mercedesamgf1.com/news/what-are-the-tyre-options-for-the-2026-monaco-gp",
+      "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf",
+      "https://sports.yahoo.com/articles/aston-martin-reveals-f1-2026-194638116.html",
+      "https://www.raceteq.com/articles/2026/02/adrian-newey-on-amr26-f1-car"
+    ],
+    "spec": {
+      "nominalF": [
+        280,
+        0
+      ],
+      "nominalR": [
+        375,
+        0
+      ],
+      "diamF": [
+        705,
+        0
+      ],
+      "diamR": [
+        710,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3350,
+        100,
+        2
+      ],
+      "height": [
+        1095,
+        50,
+        2
+      ],
+      "front": [
+        1210,
+        140,
+        3
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "92afedd608e065a3",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          250,
+          465.8,
+          78.5
+        ],
+        "rear": [
+          1000,
+          470,
+          80
+        ],
+        "nose": [
+          31,
+          498
+        ],
+        "tail": [
+          1153.5,
+          344
+        ],
+        "roof": [
+          663,
+          302
+        ],
+        "wingTop": [
+          1045,
+          334
+        ],
+        "skip": [
+          "topR",
+          "rear"
+        ],
+        "error": 1.22,
+        "rearWingEdge": [
+          1153.5,
+          344
+        ],
+        "upperSkin": [
+          [
+            647,
+            327
+          ],
+          [
+            760,
+            331
+          ],
+          [
+            862,
+            345
+          ],
+          [
+            952,
+            356
+          ],
+          [
+            968,
+            399
+          ]
+        ],
+        "shoulder": [
+          [
+            497,
+            394
+          ],
+          [
+            618,
+            400
+          ],
+          [
+            776,
+            399
+          ],
+          [
+            892,
+            417
+          ],
+          [
+            961,
+            431
+          ]
+        ],
+        "floorBoard": [
+          [
+            397,
+            451
+          ],
+          [
+            397,
+            524
+          ],
+          [
+            537,
+            520
+          ],
+          [
+            542,
+            508
+          ]
+        ],
+        "marks": {
+          "aramco": [
+            706,
+            445,
+            178,
+            33
+          ],
+          "boss": [
+            554,
+            434,
+            47,
+            12
+          ],
+          "honda": [
+            881,
+            418,
+            84,
+            11
+          ],
+          "val": [
+            780,
+            421,
+            84,
+            10
+          ],
+          "maaden": [
+            772,
+            360,
+            87,
+            11
+          ],
+          "core": [
+            696,
+            334,
+            77,
+            12
+          ]
+        }
+      },
+      "plan": {
+        "sha256Prefix": "75bae66477772279",
+        "source": 3,
+        "width": 960,
+        "front": [
+          714,
+          180
+        ],
+        "rear": [
+          151,
+          180
+        ],
+        "frontOutline": [
+          [
+            778,
+            109
+          ],
+          [
+            848,
+            107
+          ],
+          [
+            916,
+            194
+          ],
+          [
+            863,
+            277
+          ],
+          [
+            782,
+            279
+          ]
+        ],
+        "rearOutline": [
+          [
+            25,
+            65
+          ],
+          [
+            116,
+            65
+          ],
+          [
+            112,
+            222
+          ],
+          [
+            13,
+            233
+          ]
+        ],
+        "frontTip": [
+          917,
+          192
+        ],
+        "frontError": 2.51
+      }
+    },
+    "note": "The car nose points slightly toward camera, front axle edge gauged from the nearest tyre. The lower rear suspension pick-up and the black cowl are separate surfaces. The rear impact light is hidden in the side elevation, so the wing alone is not used as overall length. Use the plan view nose tip along the axle chord. At the studio lens angle the side view brings the endplate closer than the central nose. The XF limits of Appendix 1 §21 to §26 serve as a check, never as measured lengths.",
+    "loftGuide": {
+      "photos": [
+        "92afedd608e065a3",
+        "75bae66477772279"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/tech-analysis-why-adrian-neweys-first-aston-martin-design-has-caused-a-stir.57Gu2EU7z7Bo6fWUF9qRwc",
+      "note": "Fuller and lower green cross-section with a squared upper edge through the 18. The central tip meets the main profile. The narrow roll inlet contrasts with the broad stepped haunches below the spine. Raised rear wishbones and the gill strip on the outer cowling leave some of the lower contour hidden.",
+      "xaAheadMm": 125
+    }
+  },
+  "2026-haas-vf-26": {
+    "sources": [
+      "https://www.mercedesamgf1.com/news/what-are-the-tyre-options-for-the-2026-monaco-gp",
+      "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf",
+      "https://www.haasf1team.com/season/machine/vf-26",
+      "https://www.autosport.com/f1/galleries/haas-launch-in-photos/11257/",
+      "https://motorsport.nextgen-auto.com/fr/formule-1/photos/photos-presentation-de-la-haas-f1-vf-26%2C205486.html"
+    ],
+    "spec": {
+      "nominalF": [
+        280,
+        0
+      ],
+      "nominalR": [
+        375,
+        0
+      ],
+      "diamF": [
+        705,
+        0
+      ],
+      "diamR": [
+        710,
+        0
+      ],
+      "width": [
+        1900,
+        2
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3370,
+        90,
+        3
+      ],
+      "height": [
+        1140,
+        45,
+        3
+      ],
+      "front": [
+        1260,
+        90,
+        4
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "0557514f1d0d8b5f",
+        "source": 3,
+        "width": 1200,
+        "front": [
+          285.7,
+          439.6,
+          77.4
+        ],
+        "rear": [
+          1018.6,
+          438.4,
+          76.4
+        ],
+        "nose": [
+          38,
+          458
+        ],
+        "tail": [
+          1161,
+          326
+        ],
+        "roof": [
+          692,
+          268
+        ],
+        "wingTop": [
+          1041,
+          294
+        ],
+        "skip": [
+          "topR",
+          "rear"
+        ],
+        "rearWingEdge": [
+          1161,
+          326
+        ],
+        "upperSkin": [
+          [
+            661,
+            296
+          ],
+          [
+            790,
+            297
+          ],
+          [
+            880,
+            310
+          ],
+          [
+            960,
+            321
+          ],
+          [
+            977,
+            369
+          ]
+        ],
+        "shoulder": [
+          [
+            483,
+            364
+          ],
+          [
+            608,
+            367
+          ],
+          [
+            801,
+            393
+          ],
+          [
+            851,
+            423
+          ],
+          [
+            824,
+            474
+          ]
+        ],
+        "floorBoard": [
+          [
+            424,
+            402
+          ],
+          [
+            424,
+            483
+          ],
+          [
+            573,
+            486
+          ],
+          [
+            570,
+            462
+          ]
+        ],
+        "marks": {
+          "haas": [
+            696,
+            422,
+            238,
+            76
+          ],
+          "fix": [
+            546,
+            385,
+            29,
+            18
+          ],
+          "gr": [
+            856,
+            337,
+            206,
+            64
+          ],
+          "ruck": [
+            709,
+            300,
+            58,
+            8
+          ]
+        }
+      },
+      "plan": {
+        "sha256Prefix": "8c100742afdfc205",
+        "source": 4,
+        "width": 960,
+        "front": [
+          246,
+          316
+        ],
+        "rear": [
+          780,
+          316
+        ],
+        "frontOutline": [
+          [
+            46,
+            315
+          ],
+          [
+            88,
+            215
+          ],
+          [
+            190,
+            215
+          ],
+          [
+            190,
+            415
+          ],
+          [
+            88,
+            415
+          ]
+        ],
+        "rearOutline": [
+          [
+            821,
+            228
+          ],
+          [
+            900,
+            228
+          ],
+          [
+            900,
+            406
+          ],
+          [
+            821,
+            406
+          ]
+        ],
+        "frontTip": [
+          46,
+          316
+        ],
+        "frontError": 1.53
+      }
+    },
+    "note": "Haas factory sheet supplies the overall width. Nose overhang ends at the painted tip, ahead of the white endplate. The plan has broad demonstration tyres. Their transverse dimensions are excluded. The rear impact light overlaps the upper wing in projection, so the wing alone is not used as overall length. Use the plan view nose tip along the axle chord. At the studio lens angle the side view brings the endplate closer than the central nose. The XF limits of Appendix 1 §21 to §26 serve as a check, never as measured lengths. Foreshortening at the tyre centres places the optical estimate slightly beyond the maximum. Keep the unadjusted reading here, with the appropriate tolerance. The model respects the maximum.",
+    "loftGuide": {
+      "photos": [
+        "0557514f1d0d8b5f",
+        "8c100742afdfc205"
+      ],
+      "comparison": "https://racingnews365.com/haas-surprises-with-slightly-different-2026-f1-car",
+      "note": "Straight, light-coloured nose roof above an undercut red lower lip with a progressively flatter, wider upper shoulder at the number. Large, lateral cooling blisters beneath the white shoulder line mark where the red chevron passes under the rear blade.",
+      "xaAheadMm": 108
+    }
+  },
+  "2026-mclaren-mcl40": {
+    "sources": [
+      "https://www.mercedesamgf1.com/news/what-are-the-tyre-options-for-the-2026-monaco-gp",
+      "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf",
+      "https://www.the-race.com/formula-1/mclaren-f1-2026-livery-mcl40-revealed/",
+      "https://racingnews365.com/mclaren-2026-f1-livery-unveiled-first-images"
+    ],
+    "spec": {
+      "nominalF": [
+        280,
+        0
+      ],
+      "nominalR": [
+        375,
+        0
+      ],
+      "diamF": [
+        705,
+        0
+      ],
+      "diamR": [
+        710,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3350,
+        90,
+        2
+      ],
+      "height": [
+        1150,
+        45,
+        2
+      ],
+      "front": [
+        1280,
+        105,
+        3
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "aa00f3b4a67387a7",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          880.1,
+          424.4,
+          63.9
+        ],
+        "rear": [
+          274.8,
+          423.7,
+          63.9
+        ],
+        "nose": [
+          1090,
+          444
+        ],
+        "tail": [
+          145,
+          312
+        ],
+        "roof": [
+          550,
+          280
+        ],
+        "wingTop": [
+          233,
+          302
+        ],
+        "skip": [
+          "topR",
+          "rear"
+        ],
+        "rearWingEdge": [
+          145,
+          312
+        ],
+        "upperSkin": [
+          [
+            565,
+            303
+          ],
+          [
+            471,
+            303
+          ],
+          [
+            303,
+            329
+          ],
+          [
+            303,
+            374
+          ]
+        ],
+        "shoulder": [
+          [
+            672,
+            368
+          ],
+          [
+            611,
+            368
+          ],
+          [
+            524,
+            402
+          ],
+          [
+            455,
+            415
+          ],
+          [
+            373,
+            445
+          ]
+        ],
+        "floorBoard": [
+          [
+            756,
+            382
+          ],
+          [
+            756,
+            469
+          ],
+          [
+            645,
+            469
+          ],
+          [
+            646,
+            433
+          ]
+        ],
+        "marks": {
+          "okx": [
+            580,
+            399,
+            48,
+            17
+          ],
+          "velo": [
+            629,
+            383,
+            51,
+            13
+          ],
+          "master": [
+            524,
+            413,
+            39,
+            22
+          ],
+          "cisco": [
+            582,
+            361,
+            34,
+            13
+          ],
+          "gemini": [
+            447,
+            342,
+            83,
+            15
+          ],
+          "dell": [
+            383,
+            377,
+            39,
+            15
+          ],
+          "all": [
+            532,
+            311,
+            57,
+            9
+          ]
+        }
+      },
+      "plan": {
+        "sha256Prefix": "b9ca6afee6d30b58",
+        "source": 3,
+        "width": 960,
+        "front": [
+          711,
+          270
+        ],
+        "rear": [
+          229,
+          270
+        ],
+        "frontOutline": [
+          [
+            895,
+            270
+          ],
+          [
+            849,
+            184
+          ],
+          [
+            839,
+            142
+          ],
+          [
+            764,
+            141
+          ],
+          [
+            764,
+            399
+          ],
+          [
+            839,
+            398
+          ],
+          [
+            849,
+            357
+          ]
+        ],
+        "rearOutline": [
+          [
+            85,
+            177
+          ],
+          [
+            179,
+            177
+          ],
+          [
+            179,
+            362
+          ],
+          [
+            85,
+            362
+          ]
+        ],
+        "frontTip": [
+          895,
+          270
+        ],
+        "frontError": 1.75
+      }
+    },
+    "note": "Launch MCL40. Low leading edge, raised nose tip and exposed wheel hubs. The plan rendering has perspective at the extreme tips so width is not constrained by it. The rear impact light overlaps the upper wing in projection, so the wing alone is not used as overall length. Use the plan view nose tip along the axle chord. At the studio lens angle the side view brings the endplate closer than the central nose. The XF limits of Appendix 1 §21 to §26 serve as a check, never as measured lengths. Foreshortening at the tyre centres places the optical estimate slightly beyond the maximum. Keep the unadjusted reading here, with the appropriate tolerance. The model respects the maximum.",
+    "loftGuide": {
+      "photos": [
+        "aa00f3b4a67387a7",
+        "b9ca6afee6d30b58"
+      ],
+      "comparison": "https://www.mclaren.com/racing/formula-1/2026/mcl40-launch/",
+      "note": "Smooth orange sweep above the driver?s knees, a slight shoulder change near the axle and a small black upturn under the end. The plan view shows a fairly long black patch after the papaya wedge. The narrow top of the engine cover runs under a tall triangular fin and almost straight trailing edge.",
+      "xaAheadMm": 127
+    }
+  },
+  "2026-racing-bulls-vcarb-03": {
+    "sources": [
+      "https://www.mercedesamgf1.com/news/what-are-the-tyre-options-for-the-2026-monaco-gp",
+      "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf",
+      "https://www.redbull.com/pl-pl/visa-cash-app-racing-bulls-2026-f1-prezentacja",
+      "https://fr.motorsport.com/f1/galleries/racing-bulls-livree-2026-photos/11178/"
+    ],
+    "spec": {
+      "nominalF": [
+        280,
+        0
+      ],
+      "nominalR": [
+        375,
+        0
+      ],
+      "diamF": [
+        705,
+        0
+      ],
+      "diamR": [
+        710,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3360,
+        105,
+        2
+      ],
+      "height": [
+        1145,
+        50,
+        2
+      ],
+      "front": [
+        1195,
+        70,
+        3
+      ],
+      "width": [
+        1885,
+        65,
+        3
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "ffe099858233c4be",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          288.8,
+          375.8,
+          69.9
+        ],
+        "rear": [
+          960.6,
+          375.7,
+          71.5
+        ],
+        "nose": [
+          86,
+          405
+        ],
+        "tail": [
+          1095,
+          254
+        ],
+        "roof": [
+          664,
+          217
+        ],
+        "wingTop": [
+          990,
+          240
+        ],
+        "skip": [
+          "topR",
+          "rear"
+        ],
+        "error": 1.15,
+        "rearWingEdge": [
+          1095,
+          254
+        ],
+        "upperSkin": [
+          [
+            632,
+            238
+          ],
+          [
+            749,
+            240
+          ],
+          [
+            852,
+            255
+          ],
+          [
+            903,
+            265
+          ],
+          [
+            917,
+            297
+          ]
+        ],
+        "shoulder": [
+          [
+            483,
+            309
+          ],
+          [
+            572,
+            313
+          ],
+          [
+            636,
+            333
+          ],
+          [
+            776,
+            366
+          ],
+          [
+            797,
+            395
+          ]
+        ],
+        "floorBoard": [
+          [
+            421,
+            360
+          ],
+          [
+            421,
+            428
+          ],
+          [
+            554,
+            426
+          ],
+          [
+            553,
+            399
+          ]
+        ],
+        "marks": {
+          "VISA": [
+            675,
+            372,
+            124,
+            44
+          ],
+          "bull": [
+            747,
+            261,
+            175,
+            53
+          ],
+          "redbull": [
+            768,
+            305,
+            72,
+            17
+          ],
+          "num": [
+            871,
+            277,
+            59,
+            23
+          ],
+          "ford": [
+            831,
+            337,
+            47,
+            15
+          ]
+        }
+      },
+      "plan": {
+        "sha256Prefix": "17742e678d7ea6f1",
+        "source": 3,
+        "width": 960,
+        "front": [
+          219,
+          329
+        ],
+        "rear": [
+          814,
+          329
+        ],
+        "frontOutline": [
+          [
+            7,
+            329
+          ],
+          [
+            56,
+            175
+          ],
+          [
+            153,
+            175
+          ],
+          [
+            153,
+            484
+          ],
+          [
+            56,
+            484
+          ]
+        ],
+        "rearOutline": [
+          [
+            850,
+            227
+          ],
+          [
+            950,
+            227
+          ],
+          [
+            950,
+            431
+          ],
+          [
+            850,
+            431
+          ]
+        ],
+        "breadth": [
+          [
+            812,
+            162
+          ],
+          [
+            812,
+            496
+          ]
+        ],
+        "error": 1.15,
+        "frontTip": [
+          7,
+          329
+        ],
+        "frontError": 1.21
+      }
+    },
+    "note": "Launch show car. The overhanging centre blade is the first point ahead of the red-and-yellow nose. Photographic perspective of the cross-section contributes to the axle uncertainty. The rear impact light is hidden in the side elevation, so the wing alone is not used as overall length. Use the plan view nose tip along the axle chord. At the studio lens angle the side view brings the endplate closer than the central nose. The XF limits of Appendix 1 §21 to §26 serve as a check, never as measured lengths.",
+    "loftGuide": {
+      "photos": [
+        "ffe099858233c4be",
+        "17742e678d7ea6f1"
+      ],
+      "comparison": "https://www.planetf1.com/features/racing-bulls-vcarb03-demo-f1-2026-details",
+      "note": "Numbers occupy the narrow spine before the distinctly rounded yellow end. The white shoulders transition into the dark flanks without a step at the front suspension. Large yellow airbox and broad white engine shoulder run beneath the dark dorsal line. Plan and side are different camera elevations.",
+      "xaAheadMm": 117
+    }
+  },
+  "2026-williams-fw48": {
+    "sources": [
+      "https://www.mercedesamgf1.com/news/what-are-the-tyre-options-for-the-2026-monaco-gp",
+      "https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf",
+      "https://www.motorsport.com/f1/news/the-challenges-facing-williams-ahead-of-f1-2026/10794776/",
+      "https://ca.sports.yahoo.com/news/williams-finally-hits-track-2026-182819252.html"
+    ],
+    "spec": {
+      "nominalF": [
+        280,
+        0
+      ],
+      "nominalR": [
+        375,
+        0
+      ],
+      "diamF": [
+        705,
+        0
+      ],
+      "diamR": [
+        710,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3400,
+        85,
+        2
+      ],
+      "height": [
+        1135,
+        45,
+        2
+      ],
+      "front": [
+        1225,
+        70,
+        3
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "13385cef89b38f8e",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          257.4,
+          477.4,
+          79.4
+        ],
+        "rear": [
+          1025,
+          477.5,
+          80.4
+        ],
+        "nose": [
+          29,
+          520
+        ],
+        "tail": [
+          1167,
+          342
+        ],
+        "roof": [
+          700,
+          301
+        ],
+        "wingTop": [
+          1159,
+          338
+        ],
+        "skip": [
+          "topR",
+          "width",
+          "rear"
+        ],
+        "error": 1.15,
+        "rearWingEdge": [
+          1167,
+          342
+        ],
+        "upperSkin": [
+          [
+            666,
+            329
+          ],
+          [
+            755,
+            331
+          ],
+          [
+            877,
+            368
+          ],
+          [
+            949,
+            368
+          ],
+          [
+            959,
+            403
+          ]
+        ],
+        "shoulder": [
+          [
+            497,
+            416
+          ],
+          [
+            624,
+            412
+          ],
+          [
+            756,
+            431
+          ],
+          [
+            845,
+            443
+          ],
+          [
+            900,
+            478
+          ]
+        ],
+        "floorBoard": [
+          [
+            405,
+            471
+          ],
+          [
+            405,
+            531
+          ],
+          [
+            545,
+            529
+          ],
+          [
+            545,
+            503
+          ]
+        ],
+        "marks": {
+          "KOMATSU": [
+            779,
+            469,
+            154,
+            23
+          ],
+          "barclays": [
+            601,
+            435,
+            131,
+            18
+          ],
+          "atl": [
+            826,
+            402,
+            161,
+            22
+          ],
+          "gulf": [
+            900,
+            444,
+            28,
+            26
+          ],
+          "duracell": [
+            743,
+            345,
+            58,
+            8
+          ],
+          "claude": [
+            641,
+            403,
+            43,
+            9
+          ]
+        }
+      },
+      "plan": {
+        "sha256Prefix": "cdd7d7ef2a980053",
+        "source": 3,
+        "width": 960,
+        "front": [
+          242,
+          282
+        ],
+        "rear": [
+          788,
+          282
+        ],
+        "frontOutline": [
+          [
+            45,
+            282
+          ],
+          [
+            88,
+            140
+          ],
+          [
+            175,
+            140
+          ],
+          [
+            175,
+            424
+          ],
+          [
+            88,
+            424
+          ]
+        ],
+        "rearOutline": [
+          [
+            817,
+            191
+          ],
+          [
+            914,
+            191
+          ],
+          [
+            914,
+            375
+          ],
+          [
+            817,
+            375
+          ]
+        ],
+        "breadth": [
+          [
+            788,
+            135
+          ],
+          [
+            788,
+            429
+          ]
+        ],
+        "error": 1.08,
+        "frontTip": [
+          45,
+          282
+        ],
+        "frontError": 1.26
+      }
+    },
+    "note": "FW48 presentation. Nose reaches beyond the endplate. The separate overhead view locates the narrow throat, triangular floor inlet and outboard active-wing fins. The shortened apparent track in the angled overhead is excluded. The rear impact light is hidden in the side elevation, so the wing alone is not used as overall length. Use the plan view nose tip along the axle chord. At the studio lens angle the side view brings the endplate closer than the central nose. The XF limits of Appendix 1 §21 to §26 serve as a check, never as measured lengths.",
+    "loftGuide": {
+      "photos": [
+        "13385cef89b38f8e",
+        "cdd7d7ef2a980053"
+      ],
+      "comparison": "https://somersf1.substack.com/p/williams-fw48-first-look",
+      "note": "Low blue shoulder. The width is maintained through the three pale stripes and falls towards a rounded blue tip. The silver edge and the under-wing slot read as separate parts. The floor view is oblique. The crown falls quickly below the long upper sail towards the rear, with a much wider blue lateral fairing.",
+      "xaAheadMm": 73
+    }
+  }
+}

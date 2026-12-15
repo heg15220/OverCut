@@ -58,6 +58,20 @@ function references(car) {
 
 const [stage,selection,views,w0='430',...spec]=process.argv.slice(2);
 const width=+w0,height=Math.round(width*.56);
+// Optional measurement overlay for the private contact sheet. Coordinates
+// refer to the image including its letterbox, excluding the title strip.
+function ruler(w,h) {
+  let svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">';
+  for(let k=0;k<Math.max(w,h);k+=10) {
+    const strong=k%50===0;
+    svg+='<path stroke="#22ddee" stroke-width="1" opacity="'+(strong?.50:.13)+'" d="M'+k+'.5 0v'+h+' M0 '+k+'.5h'+w+'"/>';
+    if(strong&&k)for(const [x,y] of [[k+1,13],[k+1,h-4],[3,k-1],[w-24,k-1]]) {
+      svg+='<text x="'+x+'" y="'+y+'" font-size="12" font-family="Arial" fill="#ffffff" stroke="#010513" stroke-width="2.2" paint-order="stroke">'+k+'</text>';
+    }
+  }
+  return Buffer.from(svg+'</svg>');
+}
+const gauge=process.env.FORMULA_GAUGE?ruler(width-3,height-23):null;
 const list=selection==='all'?cars.filter(c=>!c.existing):selection.split(',').flatMap(s=>cars.filter(c=>!c.existing&&(c.id===s||c.year===Number(s))));
 const columns=views.split(',');
 const background='#222935';
@@ -70,17 +84,30 @@ for(const car of list) {
   let used=new Set();
   for(const [i,v] of columns.entries()){
     const top=height*j,left=width*i;
-    let file=cache+'/'+stage+'/'+car.id+'/'+v+'.png';
-    if(v[0]==='@'){
-      const options=v.slice(1).split('+');
-      const match=options.map(k=>refs.find((f,n)=>!used.has(n)&&(k===''||String(n)===k||f.views?.includes(k)))).find(Boolean);
-      file=match?.file;
+    // Viewport in fractions of the source. Inspect lettering and hubs at
+    // original resolution without baking a crop into the reference library.
+    const [view,rect]=v.split('|');
+    let file=cache+'/'+stage+'/'+car.id+'/'+view+'.png';
+    if(view[0]==='@'){
+      const options=view.slice(1).split('+');
+      const match=options.map(k=>refs.find((f,n)=>String(n)===k||(!used.has(n)&&(k===''||f.views?.includes(k))))).find(Boolean);
+      file=/^@m\d+$/.test(view)?cache+'/references/modern/'+car.id+'/'+view.slice(2)+'.photo':match?.file;
+      if(/^@cache-[a-zA-Z0-9]+-\d+$/.test(view))file=cache+'/'+view.slice(7)+'.photo';
+      if(/^@ref-[a-zA-Z0-9-]+$/.test(view))file=cache+'/'+view.slice(1)+'.jpg';
       if(match) used.add(refs.indexOf(match));
     }
     if(!file || !fs.existsSync(file))continue;
     try {
-      const shot=await sharp(file).resize(width-3,height-23,{fit:'contain',background}).flatten({background}).png().toBuffer();
+      const photo=sharp(file);
+      if(rect){
+        const [u,v,w,h]=rect.split(':').map(Number);
+        const {width:X,height:Y}=await photo.metadata();
+        const x=Math.max(0,Math.floor((u-w/2)*X)),y=Math.max(0,Math.floor((v-h/2)*Y));
+        photo.extract({left:x,top:y,width:Math.min(X-x,Math.ceil(w*X)),height:Math.min(Y-y,Math.ceil(h*Y))});
+      }
+      const shot=await photo.resize(width-3,height-23,{fit:'contain',background}).flatten({background}).png().toBuffer();
       blocks.push({input:shot,top:top+20,left});
+      if(gauge)blocks.push({input:gauge,top:top+20,left});
       count++;
     }catch{continue}
   }

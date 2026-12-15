@@ -10,9 +10,12 @@ from paint.modern.brackley import turbo
 from paint.modern.silverstone import silver
 from paint.modern.marks import CARBON, PAPER, arc, icon, panel_seams, row, supplier, wash
 from paint.modern.scuderia import hybrid
+from paint.modern.trim import trim
 
 
 def draw(b, part, d, c, l, alternate):
+    if trim(b,part,d,c):
+        return True
     painter = {
         'ferrari': hybrid,
         'force-india': silver,

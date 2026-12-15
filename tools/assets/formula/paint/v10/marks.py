@@ -98,6 +98,10 @@ def goodyear(b, x, y, w, h, ink=WHITE):
 
 
 def bridgestone(b, x, y, w, h, ink=BLACK, edge=None):
+    # Full logotype on long strips. The square symbol stands alone on the nose.
+    if w*b.aspect > 3.5*h:
+        letter(b, 'RIDGESTONE', side(b,x,.057*w), y, .886*w, .916*h, 'fast', ink, edge, outline=3)
+        x, w = side(b,x,-.445*w), .112*w
     letter(b, 'B', x, y, w, h, 'fast', ink, edge, outline=6)
     b.path([(side(b,x,-.453*w),y-h*.476), (side(b,x,+.064*w),y-h*.476),
             (side(b,x,-.512*w),y+h*.061)], '#E52B29')
@@ -203,6 +207,28 @@ def mild(b, x, y, w, h, bg='#163059', fg=WHITE, split=False, slope=0):
     else:
         letter(b,'MILD',x,y-.255*h,w*.78,h*.446,'serif',fg,bg,slope,8)
         letter(b,'SEVEN',x,y+.253*h,w,h*.449,'serif',fg,bg,slope,8)
+
+
+def marconi(b,x,y,w,h,ink=WHITE,edge=None):
+    """The B200/B201 signature has an independent, three-stroke capital.
+
+    The curved M is drawn in reading order. Its slanted underline terminates
+    flush with the i. The darker edging is only present on the earlier car.
+    """
+    def at(i,j):
+        return (side(b,x,w*(i-.5)),y+h*(j-.5))
+    for shade,scale in ((edge,.154),(ink,.084)):
+        if not shade:
+            continue
+        path(b,[at(.033,.326),(at(.081,.182),at(.206,-.049),at(.256,.066)),
+                (at(.309,.206),at(.083,.549),at(.003,.901)),
+                (at(.091,.564),at(.263,.176),at(.328,.146)),
+                (at(.361,.128),at(.291,.354),at(.17,.759)),
+                (at(.292,.491),at(.339,.36),at(.368,.343)),
+                (at(.393,.329),at(.216,.954),at(.323,.752))],shade,h*scale)
+        path(b,[at(.018,.902),at(.986,.921)],shade,h*scale)
+    letter(b,'arconi',side(b,x,.176*w),y+.078*h,.625*w,.487*h,'narrow',
+           ink,edge,outline=8)
 
 
 def total(b,x,y,w,h,ink=WHITE,bg=RED):

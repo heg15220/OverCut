@@ -1,0 +1,122 @@
+"""Private in-workspace A/B contact viewer. Keep the two render caches separate."""
+import json
+from design import CACHE, HERE, INDEX, research
+from reference_views import POSES
+
+OUTPUT=HERE.parents[2]/'outputs/OverCut-F1-1988-2026'
+OLD=CACHE/'check'
+CURRENT=CACHE/'build'
+STANDARD=('hero','side','left','front','rear','top','back','wheel','frontwing','rearwing',
+          'cockpit','snout','engine','radiator','gearbox','under')
+
+HTML="""<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OverCut · Comparador de monoplazas</title>
+<style>
+*{box-sizing:border-box}body{max-width:1640px;padding:2vw 3vw;margin:auto;background:#0c0e12;color:#f8fafc;font:16px/1.45 'Segoe UI',sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+b{color:#ffc800;font-size:15px;font-weight:900;font-style:italic;letter-spacing:1px}
+header{justify-content:space-between}small,footer,aside{color:#b4beca}
+h1{font-size:clamp(23px,3.8vw,52px);line-height:1.04;margin:.48em 0;letter-spacing:-.04em}
+button,select,a{border-radius:4px;padding:.54em .85em;background:#1e242e;color:#eef6ff;font:inherit;border:1px solid #444d5b;cursor:pointer;text-decoration:none}
+button:hover,a:hover{border-color:#ffc800}select{max-width:100%;font-weight:600}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+figure{margin:0;position:relative;background:radial-gradient(ellipse at 60% 40%,#303945,#181d24);border-top:2px solid #687481;min-width:0}
+figure:last-child{border-color:#ffc800}figcaption{padding:10px 14px;font-weight:700}
+figure:last-child figcaption{color:#ffc800}img{width:100%;height:auto;max-height:62vh;object-fit:contain;display:block}
+figure a{display:block;border:0;background:none;cursor:zoom-in;padding:0 10px 14px}
+footer a{color:white}footer a:last-of-type{background:#ffc800;color:#111;font-weight:700}
+aside{font-size:14px;margin:18px 0}main{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}main button{font-size:14px}
+button[aria-pressed=true]{color:#111;background:#ffc800;border-color:#ffc800}
+[hidden]{display:none!important}.single{grid-template-columns:1fr}
+@media(max-width:850px){section{grid-template-columns:1fr}img{max-height:38vh}nav{gap:6px}select{max-width:calc(100% - 112px)}}
+@media(max-width:540px){main{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-color:#ffc800 #1e242e}main button{white-space:nowrap}h1{font-size:21px}}
+</style>
+<header><b>OVERCUT &nbsp; / &nbsp; MANAGER</b><small id="status"></small><nav><a href="index.html">Catálogo</a><a id="measure" href="medidas.html">Comparar a escala</a></nav></header>
+<h1 id="name"></h1>
+<nav><button id="prev" aria-label="Anterior">←</button><select id="cars" aria-label="Monoplaza"></select><button id="next" aria-label="Siguiente">→</button></nav>
+<main id="tabs"></main>
+<aside id="matched" hidden>Ángulo ajustado a la fotografía de referencia. Se ha fijado la misma cámara en ambas escenas. Para medir, abre la comparación a escala.</aside>
+<section id="frames">
+<figure id="prevFrame"><figcaption>Edición anterior</figcaption><a id="old" target="_blank"><img alt="Render anterior"></a></figure>
+<figure><figcaption>Studio 2 · Modelo actualizado</figcaption><a id="new" target="_blank"><img alt="Render de la reconstrucción"></a></figure>
+</section>
+<footer><span id="spec"></span><a id="blend" download>Blender ↓</a><a id="glb" download>GLB ↓</a></footer>
+<aside>Selecciona una vista o abre la imagen a tamaño completo. Las flechas del teclado cambian de coche.
+Las vistas estándar se ajustan a cada coche. Las de referencia conservan el encuadre entre ambas ediciones.
+Las medidas corresponden a la malla. Algunas cotas se han estimado a partir de fotografías.</aside>
+<script>
+const data=PAYLOAD;
+const $=id=>document.getElementById(id);
+const root='../../tools/assets/.cache/formula/';
+const select=$('cars');
+const views={hero:'Perspectiva',side:'Perfil',left:'Izquierda',front:'Frente',rear:'Trasera',top:'Planta',back:'Tres cuartos',wheel:'Rueda',frontwing:'Ala delantera',rearwing:'Ala trasera',cockpit:'Habitáculo',snout:'Morro',engine:'Tapa motor',radiator:'Pontón',gearbox:'Difusor',under:'Fondo'};
+Object.assign(views,{'match-f2004m':'Referencia · Ferrari','match-rb5':'Referencia · Montmeló',
+  'match-w12f':'Referencia · Frontal','match-w12r':'Referencia · Zaga'});
+for(const c of data)select.add(new Option(c.label,c.id));
+const [initial,angle]=location.hash.slice(1).split(',');
+let view=Object.hasOwn(views,angle)?angle:'hero';
+function show(){
+  const c=data[select.selectedIndex],v=c.shots;
+  if(!v[view])view='hero';
+  $('name').textContent=c.label;
+  $('status').textContent='COMPARADOR   /   '+String(select.selectedIndex+1).padStart(3,'0')+'  DE  '+data.length;
+  $('tabs').replaceChildren();
+  for(const [key,name] of Object.entries(views))if(v[key]){
+    const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',String(key===view));
+    b.onclick=()=>{view=key;show();$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true})};$('tabs').append(b);
+  }
+  const active=$('tabs').querySelector('[aria-pressed=true]');
+  if(active)$('tabs').scrollLeft=active.offsetLeft-$('tabs').offsetLeft-16;
+  $('matched').hidden=!view.startsWith('match-');
+  $('prevFrame').hidden=v[view]<2;$('frames').classList.toggle('single',v[view]<2);
+  for(const [id,stage] of [['old','check'],['new','build']]){
+    if(id==='old'&&v[view]<2)continue;
+    const link=$(id);link.href=root+stage+'/'+c.id+'/'+view+'.png';link.firstElementChild.src=link.href;
+  }
+  const folder=root+'build/'+c.id+'/';
+  $('blend').href=folder+c.id+'.blend';$('blend').hidden=!c.blend;
+  $('glb').href=folder+'web/'+c.id+'.hero.glb';$('glb').hidden=!c.glb;
+  $('spec').textContent=c.info;
+  $('measure').href='medidas.html#'+c.id;
+  history.replaceState(null,'','#'+c.id+(view==='hero'?'':','+view));
+}
+function step(n){select.selectedIndex=(select.selectedIndex+n+data.length)%data.length;show()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);select.onchange=show;
+document.addEventListener('keydown',e=>{if(e.target===select)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+select.value=initial;if(select.selectedIndex<0)select.value='2005-ferrari-f2004m';if(select.selectedIndex<0)select.selectedIndex=0;
+show();
+</script></html>"""
+
+
+def render():
+    data=[]
+    for k,row in sorted(INDEX.items()):
+        cur=CURRENT/k
+        if row['existing'] or not (cur/'hero.png').exists():
+            continue
+        art=research(row)
+        values=json.loads((cur/'geometry.json').read_text('utf-8')).get('dimensions',{}).get('built',{})
+        created=(cur/(k+'.blend')).stat().st_mtime
+        names=list(STANDARD)+['match-'+name for name,pose in POSES.items() if pose.chassis==k]
+        shots={name:1+int((OLD/k/(name+'.png')).is_file()) for name in names
+               if (cur/(name+'.png')).is_file() and (cur/(name+'.png')).stat().st_mtime>=created}
+        if 'hero' not in shots:
+            continue
+        spec='  ·  '.join(f'{name} {values[q]:.0f} mm' for q,name in
+                        [('length','Largo'),('width','Ancho'),('height','Alto'),('wheelbase','Batalla'),
+                         ('wingF','Ala delantera'),('wingR','Ala trasera')] if q in values)
+        label=f"{row['year']}   {row['team']} {art.get('displayChassis',row['chassis'])}"
+        data.append(dict(id=k,label=label,shots=shots,info=spec,
+                         blend=(cur/(k+'.blend')).is_file(),
+                         glb=(cur/'web'/(k+'.hero.glb')).is_file() and (cur/'delivery.json').is_file()
+                         and (cur/'delivery.json').stat().st_mtime>(cur/'geometry.json').stat().st_mtime))
+    if not data:
+        raise ValueError('No finished renders')
+    OUTPUT.mkdir(exist_ok=True,parents=True)
+    (OUTPUT/'comparar.html').write_text(HTML.replace('PAYLOAD',json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')),'utf-8')
+    print(len(data),'cars,',sum(c['glb'] for c in data),'with compact GLB')
+
+
+if __name__=='__main__':
+    render()

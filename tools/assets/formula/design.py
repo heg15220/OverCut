@@ -17,6 +17,8 @@ def load(file):
 INDEX = {x['id']: x for x in load(HERE/'catalog.json')}
 SECTIONS = load(HERE/'sections.json')
 FIGURE = load(DATA / 'balance/driver-figure.json')['seat']
+TYRES = load(DATA / 'balance/formula-tyres.json')
+MARKINGS = load(DATA / 'balance/tyre-markings.json')
 
 
 def group(year):
@@ -39,6 +41,7 @@ class Design:
         self.row=row
         self.id=row['id']
         self.art=artwork
+        self.drawn_panels=[]
         self.paint_flap=False
         self.form=form=shape_of(self.id)
         self.year=y=row['year']
@@ -50,8 +53,9 @@ class Design:
         self.halo=y>=2018
         self.venturi=y>=2022
         self.active=y==2026
-        self.drs=y>=2011
-        self.grooves=1998<=y<=2008
+        self.drs=2011<=y<=2025
+        self.grooves=TYRES['grooves']['from']<=y<=TYRES['grooves']['to']
+        self.sidewall=next(r for r in TYRES['editions'] if r['supplier']==self.tyre and r['from']<=y<=r['to'])
         self.large_rims=y>=2022
         self.covers=2022<=y<=2025
         self.old=y<=1995
@@ -108,25 +112,17 @@ class Design:
         self.width=dimension('widthM',self.width-.22,self.width,self.width+.09)
         over=self.front+self.rear
         length=dimension('lengthM',self.wb+over-.42,None,self.wb+over+.33)
-        # With both catalogue length and axle spacing available, use the photograph
-        # for the front/rear split only. Include the endplate shoe, protruding nose
-        # and lamp in that measurement. No deformation of the rolling chassis.
-        self.front=form.get('front',self.front-(.053 if y>=2022 else .0))
-        self.rear=form.get('rear',self.rear)
-        if length:
-            ahead=.007 if y<=1994 else 0
-            if self.feature('anhedral-wing','arched-front-wing'):
-                ahead=-.012
-            ahead=max(ahead,-form.get('tipSetback',1.))
-            behind=.0405 if y>=2017 else .0235
-            remaining=length-self.wb-ahead-behind
-            share=self.front/(self.front+self.rear)
-            self.front=remaining*share
-            self.rear=remaining-self.front
-        self.wingF=form.get('wingF',self.wingF)
-        self.wingR=form.get('wingR',self.wingR)
-        self.topR=form.get('topR',self.topR)
+        self.floorZ=.046 if y>=1995 else .040
+        from metrology import evidence, hard_points
+        hard_points(self,evidence(self.id,group(y),y),length)
+        self.topR=self.targets['topR']
         self.backbone=form.get('hoop',self.backbone-(.06 if y>=2010 else .015 if y>=1998 else 0))
+        if y>=1995:
+            # The TV camera has a separate mast. Never inflate the cover
+            # to meet the overall height of an antenna or a camera housing.
+            self.hoop_range=(self.floorZ+(.947 if y<=2003 else .935 if y<=2021 else .955),
+                             self.floorZ+(.950 if y<=2021 else .970))
+            self.backbone=bounded(self.hoop_range[0],self.backbone,self.hoop_range[1])
         self.coaming=form.get('coaming',self.coaming-(.085 if y>=2014 else .06 if y>1995 else .026))
         self.headHeight=form.get('headHeight',self.headHeight-(.065 if y>=2017 else .034 if y>=2009 else 0))
         self.noseY=self.wb+self.front
@@ -134,12 +130,13 @@ class Design:
         self.radF=self.diamF/2
         self.radR=self.diamR/2
         self.rim=.2286 if self.large_rims else .1651
+        self.lipRadius=(self.wheel_rules['lipDiameter'] or 358)*.0005
         self.wheels={}
         for axle in ('f','r'):
             f=axle=='f'
             tw=self.tyreF if f else self.tyreR
             radius=self.radF if f else self.radR
-            track=self.width-tw-(.005 if f else .025)
+            track=self.axles[0 if f else 1]
             for s in (-1,1):
                 key='wheel_'+axle+('l' if s<0 else 'r')
                 self.wheels[key]=((s*track/2,self.wb if f else 0,radius),tw,radius)
@@ -154,7 +151,6 @@ class Design:
         self.dashY=self.steerY+.131
         self.podY=form.get('intakeY',self.headY+(.38 if self.old else .41 if y<2004 else .324 if y<2017 else .287 if y<2022 else .347))
         self.podHalf=form.get('podHalf',self.podWidth/2)
-        self.floorZ=.046 if y>=1995 else .040
         self.podTop=form.get('shoulder',self.coaming-(.107 if self.old else .112 if y<2009 else .066 if y<2017 else .052))
         self.peakPosition=form.get('peakPosition',.245 if y>=2008 else .118 if not self.old else .095)
         self.guide={}
@@ -164,6 +160,25 @@ class Design:
         self.engine=row['engines'][0] if row['engines'] else ''
         self.turbo='turbo' in self.engine.lower() or self.engine.endswith(' T') or y>=2014
         self.rake=.018 if 2009<=y<2022 else .006 if y>=1995 else .002
+
+    @property
+    def camera_height(self):
+        return self.form.get('camHeight',.064)+getattr(self,'camera_trim',0.)
+
+    @property
+    def wingY(self):
+        # The central crash nose may extend past the outer wing box. A datum
+        # shared by the two used to push the endplates forward with the nose.
+        if 2009<=self.year<=2021:
+            from frontdatum import edge
+            return self.wb+edge(self.year,0.)
+        extension=self.bounds['outerFront']
+        if extension is None or extension>=self.bounds['front']:
+            return self.noseY
+        margin=.071 if self.feature('chin-wing') else .007 if self.year<1995 else .001
+        if self.year<1995 and self.feature('arched-front-wing','anhedral-wing'):
+            margin=-.012
+        return min(self.noseY,self.wb+extension*.001-margin)
 
     def feature(self,*names):
         return bool(self.special.intersection(names))

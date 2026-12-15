@@ -8,15 +8,15 @@
     ],
     "pattern": "diagonal",
     "paint": {
-      "nose": "#5DBEE4",
+      "nose": "#89CAF5",
       "top": "base",
       "tub": "base",
-      "pod": "accent",
+      "pod": "second",
       "cover": "second",
       "fin": "second",
       "frontWing": "white",
       "rearWing": "dark",
-      "frontEnd": "second",
+      "frontEnd": "dark",
       "rearEnd": "dark",
       "mirror": "white",
       "rim": "silver"
@@ -130,7 +130,8 @@
         "note": "Referencia de batalla."
       }
     ],
-    "wheelbaseM": 2.99
+    "wheelbaseM": 2.99,
+    "number": "3"
   },
   "1996-ferrari-f310": {
     "colors": [

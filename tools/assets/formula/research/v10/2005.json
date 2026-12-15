@@ -19,7 +19,8 @@
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "base",
-      "rim": "silver"
+      "rim": "silver",
+      "spanFlaps": true
     },
     "labels": {
       "side": "vodafone",
@@ -44,7 +45,7 @@
       "shark-gills",
       "pod-winglets"
     ],
-    "notes": "F2004M de Australia y Malasia. Conserva los pontones estrechos del F2004 y monta un plano pequeño justo delante del centro del ala anterior elevada. Morro con vientre pronunciado. Alerón posterior reposicionado y plano intermedio de menor envergadura por delante. El círculo de Vodafone se recorta en la entrada lateral, con Shell hacia delante. Las fotos del F2004 padre se usan sólo para la planta del habitáculo y las masas de la cubierta, ajustando las alas de 2005.",
+    "notes": "F2004M de Australia y Malasia. Conserva los pontones estrechos del F2004 y monta un plano pequeño justo delante del centro del ala anterior elevada. Morro con vientre pronunciado. Alerón posterior reposicionado y plano intermedio de menor envergadura por delante. El círculo de Vodafone se recorta en la entrada lateral, con Shell hacia delante. Las fotos del F2004 padre se usan sólo para la planta del habitáculo y las masas de la cubierta, ajustando las alas de 2005. En Sepang se distingue una aleta central corta por delante del plano principal. Ocupa unos 32 px de los 116 del conjunto en la vista frontal de Schumacher (Getty 2232134788), estimación de 396 mm con margen de unos 50 mm. Se conservan las dos ranuras del ala principal y los soportes del perfil inferior en rojo. Para las superficies del morro y las tomas se ha cotejado también la foto de Mark Thompson del test de Catalunya de enero de 2005 suministrada por el usuario. En Barcelona se probaban dos paquetes, incluido el alerón anterior del F2004. En el modelo se conservan el ala de carrera de 2005, la barbilla y los adhesivos de la especificación de Sepang, con FIAT en el remate frente al neumático trasero y V-Power en el alerón.",
     "wheelbaseM": 3.05,
     "sources": [
       {
@@ -118,6 +119,16 @@
         "url": "https://www.autosport.com/general/news/technical-review-australia-2005-5076245/5076245/",
         "views": [],
         "note": "Presencia del F2004M en Australia."
+      },
+      {
+        "url": "https://atlasf1.autosport.com/2005/feb09/scarborough.html",
+        "views": [],
+        "note": "Craig Scarborough describe la ranura anterior del apéndice y los tres elementos del F2004M."
+      },
+      {
+        "url": "https://www.autosport.com/f1/news/barc-1-schuey-fastest-4998320/4998320/",
+        "views": [],
+        "note": "El equipo alternó configuraciones de alerones y suelo en Catalunya. Se evita mezclar el alerón de pruebas con el del coche de competición de 2005."
       }
     ]
   },
@@ -163,7 +174,7 @@
       "pod-winglets",
       "chimney"
     ],
-    "notes": "EJ15B estrenado en Monza. Se toma la decoración de Spa, con la palabra BE ON EDGE en negro sobre amarillo y en blanco sobre el plano posterior negro. TATA queda en la parte alta del arco negro. Las letras desaparecen en las zonas recortadas de los pontones. Alerón anterior con flap unido a la placa lateral y dos aletines en la proa. Capó posterior recortado y con pequeño soporte vertical. La trasera directa de Suzuka muestra otra rotulación.",
+    "notes": "EJ15B estrenado en Monza. Se toma la decoración de Spa, con la palabra BE ON EDGE en negro sobre amarillo y en blanco sobre el plano posterior negro. TATA queda en la parte alta del arco negro. Las letras desaparecen en las zonas recortadas de los pontones. Alerón anterior con flap unido a la placa lateral y dos aletines en la proa. Capó posterior recortado y con pequeño soporte vertical. La trasera directa de Suzuka muestra otra rotulación. Se distingue la zaga de Spa de la decoración Sobranie de las siguientes carreras. Los logotipos secundarios se simplifican.",
     "wheelbaseM": 3,
     "sources": [
       {
@@ -266,8 +277,9 @@
       "rearWing": "base",
       "frontEnd": "dark",
       "rearEnd": "base",
-      "mirror": "base",
-      "rim": "silver"
+      "mirror": "white",
+      "rim": "silver",
+      "spanFlaps": true
     },
     "labels": {
       "side": "OzJet",
@@ -380,6 +392,11 @@
             ]
           }
         ]
+      },
+      {
+        "url": "https://www.minardi.it/en/cars-and-drivers-of-minardis-history/",
+        "views": [],
+        "note": "Registro de chasis e inscripciones del equipo para distinguir el PS04B del PS05."
       }
     ],
     "missingViews": [
@@ -430,7 +447,7 @@
       "pod-winglets",
       "chimney"
     ],
-    "notes": "RB1 azul noche metálico. El morro lleva un círculo amarillo curvo con el toro hacia delante y perfil rojo y plata a ambos lados hasta el puesto de conducción. Gran toro rojo en la tapa del motor que sale del disco amarillo en el arco. El deflector plateado con HANGAR-7 no invade el rótulo principal rojo con contorno blanco. Las chimeneas están unidas a las aletas y sostenidas mediante tirantes. La estimación de la batalla se basa en el perfil lateral, unos 446 px entre ejes y 95 px de diámetro de rueda.",
+    "notes": "RB1 azul noche metálico. El morro lleva un círculo amarillo curvo con el toro hacia delante y perfil rojo y plata a ambos lados hasta el puesto de conducción. Gran toro rojo en la tapa del motor que sale del disco amarillo en el arco. El deflector plateado con HANGAR-7 no invade el rótulo principal rojo con contorno blanco. Las chimeneas están unidas a las aletas y sostenidas mediante tirantes. La estimación de la batalla se basa en el perfil lateral, unos 446 px entre ejes y 95 px de diámetro de rueda. Se distingue el RB1 de las versiones posteriores por el ala en plata, el capó metalizado y la banda de Hangar-7.",
     "wheelbaseEstimateM": 3.08,
     "sources": [
       {
@@ -515,6 +532,11 @@
         "url": "https://www.atlasf1.com/2005/feb09/redbull-scarborough.html",
         "views": [],
         "note": "Deflectores y disposición de la refrigeración."
+      },
+      {
+        "url": "https://www.pitpass.com/23450/Red-Bull-unveils-the-RB1-with-pictures",
+        "views": [],
+        "note": "Presentación del RB1 en Jerez y contexto de la primera carrocería."
       }
     ]
   },
@@ -561,7 +583,7 @@
       "chimney",
       "pod-winglets"
     ],
-    "notes": "Evolución TF105B de Japón y China. Suspensión delantera sin quilla, plano central del alerón frontal muy curvado con palas blancas KDDI TOYOTA y franja inferior roja, pontones de entrada recortada con un amplio canal rojo inferior, aletas altas y salida de escape carenada. Laterales inferiores en rojo más intenso. La toma superior documenta la proa, el resto de la planta se infiere de las fotografías en carrera.",
+    "notes": "Evolución TF105B de Japón y China. Suspensión delantera sin quilla, plano central del alerón frontal muy curvado con palas blancas KDDI TOYOTA y franja inferior roja, pontones de entrada recortada con un amplio canal rojo inferior, aletas altas y salida de escape carenada. Laterales inferiores en rojo más intenso. La toma superior documenta la proa, el resto de la planta se infiere de las fotografías en carrera. La placa roja de Shanghái combina el rombo con el rótulo bmcsoftware y, abajo, Time Inc. La configuración blanca de los ensayos no se usó como decoración de carrera.",
     "wheelbaseM": 3.09,
     "sources": [
       {
@@ -665,6 +687,11 @@
         "url": "https://www.autosport.com/general/news/2006-monaco-gp-technical-review-5076978/5076978/",
         "views": [],
         "note": "Suspensión sin quilla ensayada en competición en 2005."
+      },
+      {
+        "url": "https://www.chicanef1.com/indiv.pl?name=Toyota+TF105B&type=M",
+        "views": [],
+        "note": "Patrocinios BMC Software y Time Inc. en los dos últimos grandes premios."
       }
     ],
     "missingViews": [

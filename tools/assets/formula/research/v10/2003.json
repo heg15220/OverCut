@@ -1360,7 +1360,7 @@
       "nose": "raised",
       "intake": "triangle",
       "pod": "square",
-      "fin": "small",
+      "fin": "none",
       "exhaust": "periscope"
     },
     "special": [

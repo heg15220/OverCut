@@ -14,7 +14,9 @@
       {"url":"https://www.f1technical.net/f1db/cars/945/andrea-moda-c4b","views":["front3q"],"note":"Referencia de la disposición frontal de las cartelas.","samples":[{"views":["front3q"],"image":"https://f1tcdn.net/f1db/cars/images/1992/andreamoda-c4b.jpg"}]},
       {"url":"https://www.sportbible.com/f1/formula-1-arrest-fia-belgian-grand-prix-649383-20250626","views":["rear"],"note":"Vista del plano posterior y la caja. Se toma como referencia secundaria por no verse el dorsal.","samples":[{"views":["rear"],"image":"https://images.ladbible.com/resize?fit=contain&gravity=auto&quality=70&type=webp&url=https%3A%2F%2Fimages.ladbiblegroup.com%2Fv3%2Fassets%2Fblta90d05ad41a54a71%2Fblt79229e15b900462d%2F685d2a3b2eb63d7730836d50%2FGettyImages-113244522.jpg&width=3840"}]},
       {"url":"https://f1since81.wordpress.com/2017/09/20/andrea-moda-judd/","views":["front3q"],"samples":[{"views":["front3q"],"image":"https://oneimagef1.wordpress.com/wp-content/uploads/2013/10/9234caffic4saf04.jpg"}]},
-      {"url":"https://en.wikipedia.org/wiki/Andrea_Moda_C4B","views":[],"note":"Ficha técnica de referencia, batalla."}
+      {"url":"https://en.wikipedia.org/wiki/Andrea_Moda_C4B","views":[],"note":"Ficha técnica de referencia, batalla."},
+      {"url":"https://commons.wikimedia.org/wiki/File:Coloni_C4B_Andrea_Moda_Caffi.jpg","views":[],"note":"Esquema de un aficionado, consultado s?lo para leer las marcas Biesse, FAAM, Dribbling y BOSBY visibles en las fotos del coche.","samples":[{"views":[],"image":"https://upload.wikimedia.org/wikipedia/commons/1/1c/Coloni_C4B_Andrea_Moda_Caffi.jpg"}]},
+      {"url":"https://www.faggiolatipumps.info/docu/Miscelatori.pdf#page=74","views":[],"note":"La denominaci?n del fabricante de Macerata concuerda con el final visible de la inscripci?n del flap. Lectura probable."}
     ]
   },
   "1992-andrea-moda-s921": {
@@ -25,6 +27,8 @@
     "shape": {"nose":"narrow","intake":"triangle","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.85},
     "special": ["high-arched-airbox"],
     "notes": "S921 de Roberto Moreno. Morro fino y largo con punto de apoyo central bajo la punta y dos pequeños parches rojos en las esquinas del plano delantero. Caja de aire alta, triangular y de borde fino. La tapa lateral negra lleva las letras de Regione Marche en franjas estrechas, la placa posterior el 34 y el lateral la palabra ANDREA. Los rótulos aparecen en distintas combinaciones según la carrera.",
+    "number": "34",
+    "edition": "Se combina el frontal de Mónaco con la identificación lateral de Hungría. No se asigna a un GP concreto.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1992_03&page=1","views":["detail","front3q","side"],"samples":[{"views":["detail"],"id":"1992_03_027"},{"views":["front3q"],"id":"1992_03_028"},{"views":["side"],"id":"1992_03_029"},{"views":["side"],"id":"1992_03_030"}],"note":"Hungría. Referencia del nombre en el pontón y la etiqueta regional."},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/andrea%20moda/1131","views":["detail","front"],"samples":[{"views":["detail"],"id":"92SM-B158","image":"https://cdn-00.schlegelmilch.ch/full/d/8/1/4/d8144b7ede896d5df51506b8b9305096.jpg"},{"views":["front"],"id":"92MC-E193","image":"https://cdn-02.schlegelmilch.ch/full/f/3/6/b/f36be364badd7ed904623584b882f64f.jpg"},{"views":["front"],"id":"92HU-C073","image":"https://cdn-02.schlegelmilch.ch/full/c/4/6/0/c460ff4ca213725785c8be6422793eba.jpg"}],"note":"Mónaco, frontal del coche que llegó a clasificarse."},
@@ -44,11 +48,13 @@
   "1992-benetton-b191b": {
     "colors": ["#F6C538","#183E7A","#108849","#151923"],
     "pattern": "blocks",
-    "paint": {"nose":"accent","top":"base","tub":"base","pod":"second","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
+    "paint": {"nose":"accent","top":"base","tub":"base","pod":"second","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black","pylon":"base"},
     "labels": {"side":"UNITED COLORS OF BENETTON","cover":"Camel","nose":"Ford","rear":"Camel","front":"SANYO","endplate":"SANYO","cockpit":"Mobil 1"},
     "shape": {"nose":"high","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","wheelbaseM":2.88},
     "special": ["twin-front-pylons"],
     "notes": "B191B de las primeras pruebas. El puente amarillo del morro mantiene el centro libre, con laterales verdes y banda azul. Los pontones azules llevan un nudo multicolor junto al rectángulo verde de Benetton. El ala delantera combina amarillo y blanco con Sanyo. El plano trasero y las placas pasan a amarillo, con Camel y Sanyo respectivamente.",
+    "number": "19",
+    "edition": "Dorsal 19 de Michael Schumacher en las primeras carreras de 1992. Se han cotejado Kyalami e Interlagos para el puente delantero, el triángulo de la placa posterior y los patrocinadores del monocasco. USEN 440 corresponde a Interlagos.",
     "sources": [
       {"url":"https://www.photo-finish.co.uk/product-page/brazilian-gp-interlagos-sao-paulo-brazil-1992-michael-schum-benetton-03","views":["side"],"samples":[{"views":["side"],"image":"https://static.wixstatic.com/media/ded830_5d37f0f170214f12ad87d180b3c0d509~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/brazilian-gp-interlagos-sao-paulo-brazil-1992-martin-brundl-benetton-02-1","views":["front3q"],"note":"Brundle en Brasil. Se ve el perfil elevado del morro y su cara baja.","samples":[{"views":["front3q"],"image":"https://static.wixstatic.com/media/ded830_90dfb1273a3043329deb604c9cabcb8c~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
@@ -59,7 +65,10 @@
       {"url":"https://petrolicious.com/blogs/articles/this-is-the-car-that-secured-michael-schumachers-first-f1-podium","views":["front3q"],"samples":[{"views":["front3q"],"image":"https://cdn.shopify.com/s/files/1/0905/5702/2506/files/Benetton-B191B.-Michael-Schumacher-3.jpg?v=1739260503"}]},
       {"url":"https://jp.motorsport.com/f1/news/f1-2020-nostalgia-beaty-F1-benetton-B191B/4624450/","views":["front"],"note":"Coche preservado. Las aperturas inferiores de los puntales se distinguen en la vista frontal.","samples":[{"views":["front"],"image":"https://cdn-1.motorsport.com/images/amp/25eEz1n2/s6/formula-1-michael-schumacher-b-2.jpg"}]},
       {"url":"https://www.autoweek.com/car-life/events/g1778151/gallery-1991-1992-benetton-ford-b191-191b/","views":["rear"],"samples":[{"views":["rear"],"image":"https://hips.hearstapps.com/autoweek/assets/s3fs-public/b-2_11.jpg?resize=980%3A%2A"}]},
-      {"url":"https://en.wikipedia.org/wiki/Benetton_B191B","views":[],"note":"Ficha técnica de referencia, batalla."}
+      {"url":"https://en.wikipedia.org/wiki/Benetton_B191B","views":[],"note":"Ficha técnica de referencia, batalla."},
+      {"url":"https://www.photo-finish.co.uk/product-page/brazilian-gp-interlagos-sao-paulo-brazil-1992-michael-schum-benetton-05","views":["side","front3q"],"note":"Schumacher en Brasil. U y SEN en dos cuerpos, 440 debajo, Reporter bajo Sanyo y las letras Lpr en el soporte.","samples":[{"views":["side","front3q"],"image":"https://static.wixstatic.com/media/ded830_9cfaaa1053af43d28afa3a9b1c4690df~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
+      {"url":"https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1992-michael-schumacher-benetton-b-benetton-03","views":["side"],"note":"Kyalami. Puente en amarillo con Lpr, nudo junto al hueco lateral azul y Reporter en la placa posterior.","samples":[{"views":["side"],"image":"https://static.wixstatic.com/media/ded830_112f3ea837914ced9185ebd38c9b6b2f~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
+      {"url":"https://chicanef1.com/indiv.pl?name=Benetton&type=C","views":[],"note":"Lista de firmas asociadas al constructor para cotejar LPR, Reporter y USEN 440."}
     ]
   },
   "1992-benetton-b192": {
@@ -89,11 +98,12 @@
     "colors": ["#D92780","#4097C9","#F6F6F4","#213668"],
     "pattern": "blocks",
     "paint": {"nose":"base","top":"base","tub":"dark","pod":"second","cover":"dark","fin":"dark","frontWing":"base","rearWing":"accent","frontEnd":"base","rearEnd":"accent","mirror":"base","rim":"black"},
-    "labels": {"side":"YAESU","cover":"GalleyMatrix","nose":"","rear":"","front":"BMS PROMOTIONS","endplate":"MotorSport","cockpit":""},
+    "labels": {"side":"YAESU","cover":"GalleyMatrix","nose":"","rear":"","front":"D.M. PROMOTIONS","endplate":"MotorSport","cockpit":""},
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.94},
     "special": ["short-airbox"],
     "notes": "BT60B en la decoración magenta de Damon Hill en Silverstone. El morro y las placas delanteras son rosas, con una curva que remonta el borde del cockpit y la toma. El flanco y la tapa del motor combinan azul cielo y azul violáceo, con YAESU en blanco. La placa trasera blanca lleva un 8 azul. Se diferencia del esquema anterior blanco y azul de Canadá.",
     "number": "8",
+    "edition": "El perfil rosa y azul corresponde a Hill. Para los planos ocultos se ha tomado como referencia de forma la primera versión en blanco y negro.",
     "sources": [
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/brabham/1137","views":["side","front","front3q"],"note":"Sólo para la forma en la pintura anterior de Canadá.","samples":[{"views":["side"],"id":"92GB-B198","image":"https://cdn-00.schlegelmilch.ch/full/8/e/1/9/8e1950d3a738d700acd0a414e9de1bb9.jpg"},{"views":["side"],"id":"92CA-D149","image":"https://cdn-00.schlegelmilch.ch/full/f/1/5/3/f153099fac1e04bbe1a5ce83d819444f.jpg"},{"views":["front"],"id":"92CA-D150","image":"https://cdn-01.schlegelmilch.ch/full/c/6/2/3/c6235bbe0b5688760ac06b478c8ca50c.jpg"},{"views":["front"],"id":"92MC-E188","image":"https://cdn-01.schlegelmilch.ch/full/b/2/e/a/b2ead5cce5df275e7a2baa61556a4462.jpg"},{"views":["front3q"],"id":"92MX-C034","image":"https://cdn-01.schlegelmilch.ch/full/d/3/2/e/d32e3339e75e66f0d4086f8705878725.jpg"}]},
       {"url":"https://www.cr-images.de/events_gallery.php?event=1992_03&page=1","views":["side"],"note":"En Hungría aparecen el cartel de Genet y el sello BP.","samples":[{"views":["side"],"id":"1992_03_039"}]},
@@ -114,6 +124,7 @@
     "shape": {"nose":"narrow","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.96},
     "special": ["high-arched-airbox"],
     "notes": "Dallara con motor Ferrari. Nariz larga, pequeña plataforma escalonada en el borde del radiador y capó que mantiene un lomo alto hasta el eje posterior. Larguísima cuña blanca lateral de Marlboro. El rótulo de Lucchini ocupa todo el pontón. Número rojo y Camozzi en diagonal sobre la placa blanca, bajo el sello amarillo de Agip. Los planos principales son negros.",
+    "edition": "Lehto 21. Se respeta la gráfica de la placa de carrera, incluida la diagonal CAMOZZI sobre blanco. La placa delantera se interpreta con una rotulación de época por falta de legibilidad.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1992_03&page=1","views":["rear3q","side"],"note":"Zaga durante la preparación del coche de Lehto. Se ve la contracara del alerón y la placa.","samples":[{"views":["rear3q"],"id":"1992_03_036"},{"views":["side"],"id":"1992_03_037"},{"views":["side"],"id":"1992_03_038"}]},
       {"url":"https://commons.wikimedia.org/wiki/File:DALLARA_F192_1992_RETROMOBILE_2026_(55225548170).jpg","views":["front3q"],"samples":[{"views":["front3q"],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/DALLARA_F192_1992_RETROMOBILE_2026_%2855225548170%29.jpg/250px-DALLARA_F192_1992_RETROMOBILE_2026_%2855225548170%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
@@ -136,6 +147,7 @@
     "shape": {"nose":"raised","intake":"triangle","pod":"undercut","fin":"none","exhaust":"low","wheelbaseM":2.935,"widthM":2.135,"lengthM":4.35},
     "special": ["double-floor","detached-intakes"],
     "notes": "F92A original. Dos bocas altas y ovales de radiador se despegan del monocasco. Los pontones se elevan sobre una segunda superficie que deja canales abiertos entre ambos pisos. Nariz larga de pendiente continua, tomada por dos apoyos muy finos al alerón negro. Pioneer y Agip a baja altura, placas de FIAT inclinadas, dorsal blanco y escudos en el lateral del cockpit.",
+    "number": "27",
     "sources": [
       {"url":"https://www.photo-finish.co.uk/product-page/spanish-gp-1992-jean-alesi-ferrari-f92a-%C2%A9-formula-one-pictur-ferrari","views":["front3q"],"samples":[{"views":["front3q"],"image":"https://static.wixstatic.com/media/ded830_30b26ff4692c473cb7ea9f30a5bde2e0~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.cr-images.de/events_gallery.php?event=1992_03&page=1","views":["detail","front3q","front","rear3q","side"],"samples":[{"views":["detail"],"id":"1992_03_040"},{"views":["front3q"],"id":"1992_03_041"},{"views":["front"],"id":"1992_03_042"},{"views":["rear3q","detail"],"id":"1992_03_043"},{"views":["side"],"id":"1992_03_044"},{"views":["side"],"id":"1992_03_045"}],"note":"Garaje de Budapest, referencia de las entradas elípticas y el doble fondo."},
@@ -159,6 +171,7 @@
     "shape": {"nose":"raised","intake":"oval","pod":"undercut","fin":"none","exhaust":"low"},
     "special": ["double-floor","detached-intakes","short-upper-floor","enlarged-airbox"],
     "notes": "F92AT de las pruebas finales de 1992. Caja transversal, puntos de suspensión posterior revisados, conducto superior de más volumen y piso superior acortado, manteniendo las bocas verticales separadas del monocasco. La tapa desciende sin aleta hasta la zona de los escapes. Se toma como referencia Suzuka, con el rótulo FIAT alto y los sellos de Agip sobre el pontón y la placa negra.",
+    "number": "27",
     "sources": [
       {"url":"https://www.photo-finish.co.uk/product-page/australian-gp-adelaide-south-australia-1992-jean-alesi-fer-ferrari","views":["front"],"note":"Alesi en Adelaida de frente.","samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_a31e669cc0ae40beb596607bfb9e2f2f~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/italian-grand-prix-monza-italy-1992-ivan-capelli-ferrari-ferrari-03","views":["front3q"],"note":"Vista oblicua en Monza. El 27 y el 28 ya utilizaban la revisión AT.","samples":[{"views":["front3q"],"image":"https://static.wixstatic.com/media/ded830_fb6e1de836894e6985fdf8f8757cc36a~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
@@ -173,10 +186,11 @@
     "colors": ["#12203B","#E3E3DB","#C93235","#10161B"],
     "pattern": "diagonal",
     "paint": {"nose":"accent","top":"base","tub":"base","pod":"second","cover":"base","fin":"base","frontWing":"carbon","rearWing":"carbon","frontEnd":"#F1CE37","rearEnd":"#F1CE37","mirror":"base","rim":"black"},
-    "labels": {"side":"","cover":"FONDMETAL","nose":"Agip","rear":"FONDMETAL","front":"GOODYEAR","endplate":"OZ","cockpit":"FORNARETTI"},
+    "labels": {"side":"","cover":"FONDMETAL","nose":"Agip","rear":"FONDMETAL","front":"GOODYEAR","endplate":"CO.IND","cockpit":"FOPPAPEDRETTI"},
     "shape": {"nose":"low","intake":"triangle","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.875},
     "special": ["high-arched-airbox"],
     "notes": "GR01. Morro azul marino rematado en rojo vivo con dorsal blanco, alerón negro y placas amarillas. Sección central del pontón plata suave con ranura rectangular. Una gran diagonal roja tiñe todo el frente y llega hasta la tapa, con el distintivo Fondmetal en la parte azul. La caja de aire es alta. En el GP de Mónaco lleva un panel rojo superior.",
+    "edition": "GR01 de Tarquini, con la envolvente roja superior de Mónaco. Composición del pontón y del rótulo de la tapa del motor según las fotografías de 1992.",
     "sources": [
       {"url":"https://fondmetal.com/en/auto-f1/gr01/","views":["front3q","side","cockpit"],"samples":[{"views":["front3q"],"image":"https://fondmetal.com/wp-content/uploads/2025/09/gr01-0.webp"},{"views":["front3q"],"image":"https://fondmetal.com/wp-content/uploads/2025/09/gr01-1-1024x683.webp"},{"views":["side"],"image":"https://fondmetal.com/wp-content/uploads/2025/09/gr01-2-1024x683.webp"},{"views":["cockpit"],"image":"https://fondmetal.com/wp-content/uploads/2025/09/gr01-3-1024x683.webp"}],"note":"La galería oficial muestra el panel rojo superior y los cantos amarillos de las alas."},
       {"url":"https://www.photo-finish.co.uk/product-page/brazilian-gp-interlagos-sao-paulo-brazil-1992-andrea-chiesa-fondmetal-01","views":["front"],"samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_98829a4683c549408f2bccc266716cd5~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
@@ -194,10 +208,11 @@
     "colors": ["#12213F","#E0E1DF","#D02931","#0E141B"],
     "pattern": "blocks",
     "paint": {"nose":"accent","top":"base","tub":"base","pod":"second","cover":"accent","fin":"accent","frontWing":"carbon","rearWing":"carbon","frontEnd":"carbon","rearEnd":"carbon","mirror":"base","rim":"black"},
-    "labels": {"side":"Lease Plan","cover":"FONDMETAL","nose":"Agip","rear":"FONDMETAL","front":"GOODYEAR","endplate":"Agip","cockpit":"FORNARETTI"},
+    "labels": {"side":"Lease Plan","cover":"FONDMETAL","nose":"Agip","rear":"FONDMETAL","front":"GOODYEAR","endplate":"Agip","cockpit":"FOPPAPEDRETTI"},
     "shape": {"nose":"narrow","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.875},
     "special": ["high-arched-airbox"],
     "notes": "GR02 de mitad de temporada. Tapa horizontal de los pontones roja, con borde curvo fino que baja en diagonal al panel lateral plateado. Punta del morro estrecha y roja, planos de fibra negra y flaps rojos. La nueva placa trasera negra lleva Agip sobre el número. En Hungría aparecen las letras de Lease Plan.",
+    "edition": "Dorsal 14. Toma de Hungría como guía del vinilo Lease Plan. Se conserva la placa posterior de carbono de las últimas carreras.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1992_03&page=1","views":["front3q","detail","rear","side"],"samples":[{"views":["front3q","detail"],"id":"1992_03_047"},{"views":["rear"],"id":"1992_03_048"},{"views":["front3q"],"id":"1992_03_049"},{"views":["side"],"id":"1992_03_050"}],"note":"Ejes de suspensión, soportes del ala y salida de los canales de fondo."},
       {"url":"https://www.cr-images.de/events_gallery.php?event=1992_03&page=2","views":["side"],"samples":[{"views":["side"],"id":"1992_03_051"},{"views":["side"],"id":"1992_03_052"}]},
@@ -215,7 +230,7 @@
     "colors": ["#F8F9F7","#D1262D","#087750","#11141B"],
     "pattern": "diagonal",
     "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"accent","frontWing":"base","rearWing":"base","frontEnd":"white","rearEnd":"base","mirror":"base","rim":"black"},
-    "labels": {"side":"","cover":"Footwork","nose":"BP","rear":"TOSHIBA","front":"MUGEN","endplate":"Agip","cockpit":"TOSHIBA"},
+    "labels": {"side":"","cover":"Footwork","nose":"BP","rear":"TOSHIBA","front":"MUGEN","endplate":"Footwork","cockpit":"TOSHIBA"},
     "shape": {"nose":"raised","intake":"oval","pod":"square","fin":"none","exhaust":"low"},
     "special": ["arched-front-wing"],
     "notes": "FA13 de Mugen Honda. Frente con centro en arco que prolonga las paredes bajas del morro. Los dos planos llevan zonas rojas y una pequeña cartela verde sobre blanco. Tres grandes bandas rojas consecutivas en diagonal dan continuidad al bajo del monocasco, el pontón y la cubierta. Palabra Footwork en negro sobre blanco, BP en la cola y Toshiba en la parte alta del ala posterior.",
@@ -249,7 +264,7 @@
   "1992-ligier-js37": {
     "colors": ["#1B5392","#F8F9F4","#D73730","#101720"],
     "pattern": "belt",
-    "paint": {"nose":"base","top":"base","tub":"base","pod":"second","cover":"base","fin":"base","frontWing":"carbon","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"second","cover":"base","fin":"base","frontWing":"carbon","rearWing":"carbon","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
     "labels": {"side":"GITANES BLONDES","cover":"elf","nose":"elf","rear":"GITANES BLONDES","front":"GITANES","endplate":"elf","cockpit":"RENAULT"},
     "shape": {"nose":"raised","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.9},
     "special": ["arched-front-wing"],
@@ -272,10 +287,11 @@
     "colors": ["#104333","#F2CE37","#188152","#121A1F"],
     "pattern": "belt",
     "paint": {"nose":"base","top":"base","tub":"base","pod":"second","cover":"base","fin":"base","frontWing":"carbon","rearWing":"white","frontEnd":"carbon","rearEnd":"carbon","mirror":"base","rim":"black"},
-    "labels": {"side":"TOMMY HILFIGER","cover":"KOMATSU","nose":"BP","rear":"HITACHI","front":"GOODYEAR","endplate":"Nichibutsu","cockpit":"Shell"},
+    "labels": {"side":"TOMMY HILFIGER","cover":"KOMATSU","nose":"BP","rear":"HITACHI","front":"TAMIYA","endplate":"Nichibutsu","cockpit":"SHIONOGI"},
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.95},
     "special": ["high-arched-airbox"],
     "notes": "Última evolución del 102, con el V8 Ford en lugar del Judd. Morro verde de punta ancha a ras del plano principal. El amarillo baja desde la cabina hasta la mitad de los pontones y deja abajo una franja achatada verde y negra. Una banda blanca corta la base del carenado. Los planos delanteros son negros, las placas llevan Nichibutsu en amarillo y el alerón trasero tiene la leyenda Hitachi roja sobre blanco.",
+    "edition": "102D de Häkkinen, dorsal 11. Colocación de Shionogi y la doble leyenda de Hitachi en Imola, con la disposición de auxiliares del costado de Interlagos. Los pequeños adhesivos varían por carrera.",
     "sources": [
       {"url":"https://www.photo-finish.co.uk/product-page/brazilian-gp-interlagos-sao-paulo-brazil-1992-johnny-herber-lotus-05-2","views":["side"],"samples":[{"views":["side"],"image":"https://static.wixstatic.com/media/ded830_939bde9dd9794ee5b8a5ed1df58cc493~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/brazilian-gp-interlagos-sao-paulo-brazil-1992-mika-hakkinen-lotus-01-1","views":["front"],"samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_d2bce75321024168999dee4705c91875~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
@@ -286,7 +302,8 @@
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/lotus/1152","views":["side","front","front3q","detail"],"samples":[{"views":["side"],"id":"92SA-B072","image":"https://cdn-02.schlegelmilch.ch/full/e/c/3/5/ec35a78b444e8477cebc790c6166e48b.jpg"},{"views":["front"],"id":"92ES-B180","image":"https://cdn-00.schlegelmilch.ch/full/a/c/6/4/ac64ac2a17d1e253b81d2ad2b8b113ee.jpg"},{"views":["front3q"],"id":"92ES-D076","image":"https://cdn-01.schlegelmilch.ch/full/4/f/5/c/4f5c49044141569098745210d7bc4629.jpg"},{"views":["detail"],"id":"92SM-B127","image":"https://cdn-00.schlegelmilch.ch/full/b/e/8/c/be8c1f3065f83f13307230d97f806a25.jpg"},{"views":["front3q"],"id":"92SA-B069","image":"https://cdn-00.schlegelmilch.ch/full/0/5/2/1/052174cc77bff17e0bfe03151c334ed2.jpg"}],"note":"Detalle del contacto del fondo con el asfalto. La foto está movida y se usa solo para esa referencia."},
       {"url":"https://www.f1technical.net/f1db/cars/717/lotus-102d","views":["side"],"samples":[{"views":["side"],"image":"https://f1tcdn.net/f1db/cars/images/1992/Lotus-102D.jpg"}]},
       {"url":"https://www.motorsportmagazine.com/history/f1/great-racing-cars-1992-lotus-107","views":["front"],"samples":[{"views":["front"],"image":"https://msmproduction.s3-eu-west-1.amazonaws.com/s3fs-public/history/Lotus-107.jpg"}]},
-      {"url":"https://fr.wikipedia.org/wiki/Lotus_102D","views":[],"note":"Ficha técnica de referencia, batalla."}
+      {"url":"https://fr.wikipedia.org/wiki/Lotus_102D","views":[],"note":"Ficha técnica de referencia, batalla."},
+      {"url":"https://www.wwwm.ms-plus.com/64115","views":[],"note":"Inventario del juego de calcas. Permite cotejar la lectura de FN Frazer-Nash, Shionogi y Nichibutsu con las fotos, sin utilizar sus artes."}
     ]
   },
   "1992-lotus-107": {
@@ -314,6 +331,7 @@
     "special": ["rear-deck-vents"],
     "notes": "CG911B de Mónaco, en turquesa casi liso, con IBA en azul, anchos paneles del pontón, canal lateral rectangular y cola alta de caída abrupta detrás de la toma de aire. El ala delantera es negra con números blancos en las dos palas y la placa trasera es turquesa con el dorsal en negro. Los rótulos extensos de la segunda mitad de la temporada no aparecen en Montecarlo.",
     "number": "17",
+    "edition": "Paul Belmondo en la variante IBA sin franja azul inferior. El perfil de la NACA se contrasta con el coche de Wendlinger.",
     "sources": [
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/march/1154","views":["front3q","top","cockpit","detail"],"note":"Segundo punto de vista superior del dorsal 16.","samples":[{"views":["front3q","top"],"id":"92MC-E024","image":"https://cdn-02.schlegelmilch.ch/full/3/a/8/b/3a8b5b1f1bcba410e19ef2b910ef57f4.jpg"},{"views":["cockpit"],"id":"92SA-E058","image":"https://cdn-02.schlegelmilch.ch/full/3/d/2/f/3d2f72d09a1d83e293206a76a7248939.jpg"},{"views":["front3q","top"],"id":"92MC-E013","image":"https://cdn-02.schlegelmilch.ch/full/4/c/f/f/4cff4b25441ba0b4b71565bad24f89be.jpg"},{"views":["detail"],"id":"92MC-G095","image":"https://cdn-00.schlegelmilch.ch/full/d/8/6/5/d865ee99ae7cd5286271f2e44e6d8c56.jpg"}]},
       {"url":"https://commons.wikimedia.org/wiki/File:Andrea_Chiesa_1992_Monaco.jpg","views":["rear3q"],"samples":[{"views":["rear3q"],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Andrea_Chiesa_1992_Monaco.jpg/250px-Andrea_Chiesa_1992_Monaco.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
@@ -331,12 +349,14 @@
   "1992-mclaren-mp4-6b": {
     "colors": ["#F8F9F4","#FA392D","#F1CE2D","#101316"],
     "pattern": "chevron",
-    "paint": {"nose":"base","top":"second","tub":"base","pod":"base","cover":"base","fin":"second","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
+    "paint": {"nose":"base","top":"second","tub":"second","pod":"base","cover":"base","fin":"second","frontWing":"base","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
     "labels": {"side":"Shell","cover":"Marlboro","nose":"HONDA","rear":"Marlboro","front":"Shell","endplate":"COURTAULDS","cockpit":"Marlboro"},
     "shape": {"nose":"low","intake":"oval","pod":"rounded","fin":"none","exhaust":"low"},
     "special": ["high-arched-airbox"],
     "notes": "MP4/6B de Sudáfrica y México, con V12 y cabina de borde bermellón. Nariz larga, puntiaguda y blanca sobre el plano anterior, flaps exteriores con el logotipo de Shell y gran dorsal rojo bajo la H de Honda. El capó dibuja una V sobre la cola roja y la palabra Marlboro se repite en los dos costados. Las medidas del MP4/6 de 1991 solo orientan la escala del B.",
     "wheelbaseEstimateM": 2.97,
+    "number": "1",
+    "edition": "Dorsal 1 de Ayrton Senna. La vista del número 2 se utiliza para las zonas de carga coincidentes.",
     "sources": [
       {"url":"https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1992-ayrton-senna-mclaren-mp4-6-%C2%A9-mclaren-03","views":["cockpit"],"samples":[{"views":["cockpit"],"image":"https://static.wixstatic.com/media/ded830_1054dc8367fd4cb0a6dc723f6f0fbb75~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/south-african-gp-kyalami-1992-gerhard-berger-mclaren-mp4-7-mclaren-02","views":["front"],"note":"Berger en Kyalami. Vista frontal con la nariz completamente blanca y dorsal rojo.","samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_22a81c95795643118d3b211db1cc77b8~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
@@ -355,11 +375,13 @@
   "1992-mclaren-mp4-7a": {
     "colors": ["#FBFAF7","#FF3528","#F4CF31","#0E131A"],
     "pattern": "chevron",
-    "paint": {"nose":"base","top":"second","tub":"base","pod":"base","cover":"base","fin":"second","frontWing":"base","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
+    "paint": {"nose":"base","top":"second","tub":"second","pod":"base","cover":"base","fin":"second","frontWing":"base","rearWing":"second","frontEnd":"base","rearEnd":"second","mirror":"base","rim":"black"},
     "labels": {"side":"Shell","cover":"Marlboro","nose":"HONDA","rear":"Marlboro","front":"Shell","endplate":"COURTAULDS","cockpit":"HONDA"},
     "shape": {"nose":"low","intake":"oval","pod":"rounded","fin":"none","exhaust":"low","lengthM":4.496,"widthM":2.12,"wheelbaseM":2.974},
     "special": ["vertical-side-inlets"],
     "notes": "MP4/7A con morro bajo, zona central de la pala blanca y pequeño dintel elevado. El borde delantero del cockpit es rojo fluorescente y nace sobre el emblema de Honda. Toma del V12 más alta, resalto rectangular negro en el flanco detrás de Shell y chevrón rojo que cubre la cola y la cara exterior de las derivas traseras. Los planos posteriores menores van en rojo y el superior en blanco con Marlboro negro.",
+    "number": "1",
+    "edition": "Dorsal 1 de Ayrton Senna. La vista del número 2 se utiliza para las zonas de carga coincidentes.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1992_03&page=2","views":["side","detail","front3q"],"samples":[{"views":["side"],"id":"1992_03_079"},{"views":["detail"],"id":"1992_03_080"},{"views":["side"],"id":"1992_03_081"},{"views":["front3q"],"id":"1992_03_082"},{"views":["side"],"id":"1992_03_084"},{"views":["side"],"id":"1992_03_085"}]},
       {"url":"https://www.f1technical.net/f1db/cars/722/mclaren-mp4-7a","views":["side"],"samples":[{"views":["side"],"image":"https://f1tcdn.net/f1db/cars/images/1992/mclaren-mp4-7a.jpg"}]},
@@ -383,6 +405,7 @@
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.99},
     "special": ["high-arched-airbox"],
     "notes": "M191B o M191L del inicio de temporada, con el V12 Lamborghini. La aplastada punta azul muy oscura casi toca el ala de borde recto. El dorso lleva número amarillo y flaps amarillos sobre negro. La mitad posterior de la cubierta se corta en blanco y luego amarillo, bajo SABIEM. IBE se sitúa delante de la toma cuadrada del pontón.",
+    "edition": "M191B con V12 Lamborghini, también denominado M191L en algunos archivos. No se transplanta el amarillo del ala del M192.",
     "sources": [
       {"url":"https://www.photo-finish.co.uk/product-page/brazilian-gp-interlagos-sao-paulo-brazil-1992-gianni-morbid-minardi-01","views":["side"],"samples":[{"views":["side"],"image":"https://static.wixstatic.com/media/ded830_658675cb5b514b268fe33b670c3de493~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/brazilian-gp-interlagos-sao-paulo-brazil-1992-gianni-morbid-minardi-03","views":["front"],"note":"Brasil, dorsal 24. Configuración anterior al ala arqueada del M192.","samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_9bb83f3062034595bebde98da8019f6b~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
@@ -430,6 +453,7 @@
     "special": ["anhedral-wing"],
     "notes": "020B con motor Ilmor. La banda blanca que nace en la punta del morro deja una quilla azul y se prolonga hasta la cola, por encima de los pontones azul tinta. Calbee y Rubicon sobre esa banda, Tyrrell en blanco en la toma oval y Club Angle en dos líneas junto a la entrada. El centro del ala delantera dibuja un arco agudo y las placas blancas rematan los extremos.",
     "wheelbaseEstimateM": 2.946,
+    "edition": "Composición Ilmor de 1992. Dorsal 3 con franja blanca, panel Calbee y Club Angle. El detalle de la zona trasera se obtiene del perfil del 4.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1992_03&page=2","views":["front3q","detail","front","rear3q","side"],"samples":[{"views":["front3q"],"id":"1992_03_091"},{"views":["detail"],"id":"1992_03_092"},{"views":["front"],"id":"1992_03_093"},{"views":["rear3q"],"id":"1992_03_094"},{"views":["side"],"id":"1992_03_095"},{"views":["side"],"id":"1992_03_096"}],"note":"Hungría. Relaciones entre el bloque tipográfico y el dorsal."},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/tyrrell/1172","views":["detail"],"note":"Detalle de la instalación Ilmor en Kyalami.","samples":[{"views":["detail"],"id":"92SA-E037","image":"https://cdn-02.schlegelmilch.ch/full/9/4/b/0/94b04066c77d41c4a49877c1d9e86f52.jpg"}]},

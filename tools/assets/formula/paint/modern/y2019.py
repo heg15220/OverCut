@@ -1,17 +1,29 @@
-"""Body graphics based on the photographs in research/modern/2019.json."""
-from livery import pin
-from paint.modern.faenza import chrome
-from paint.modern.woking import papaya
-from paint.modern.silverstone import pink
-from paint.modern.marks import CARBON, PAPER, arc, icon, panel_seams, row, supplier, wash
+"""UV layouts keyed to the selected configurations in research/modern/2019.json."""
+from paint.modern.arese import racing
+from paint.modern.arrow_19 import silverarrows
 from paint.modern.enstone import works
+from paint.modern.faenza import chrome
+from paint.modern.grove_19 import transitional
+from paint.modern.haas_19 import rich
+from paint.modern.silverstone import pink
+from paint.modern.woking import papaya
+from paint.modern.trim import trim
+
+
+PAINTERS = {
+    'renault': works,
+    'racing-point': pink,
+    'mclaren': papaya,
+    'toro-rosso': chrome,
+    'williams': transitional,
+    'alfa-romeo': racing,
+    'haas': rich,
+    'mercedes': silverarrows,
+}
 
 
 def draw(b, part, d, c, l, alternate):
-    painter = {
-        'renault': works,
-        'racing-point': pink,
-        'mclaren': papaya,
-        'toro-rosso': chrome,
-    }.get(d.team)
+    if trim(b, part, d, c):
+        return True
+    painter = PAINTERS.get(d.team)
     return painter(b, part, d, c) if painter else False

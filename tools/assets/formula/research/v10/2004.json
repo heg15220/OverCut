@@ -43,7 +43,7 @@
       "chimney",
       "pod-winglets"
     ],
-    "notes": "BAR 006. Morro blanco alto de caída suave y alerón negro curvado con dos montantes claros. Pontón de hombro plano y caja de aire alta con franja dorada en diagonal por detrás. Una delgada cinta roja llega a la caja desde los laterales del habitáculo. El disco Lucky Strike va sobre la cara del pontón. Plano medio por delante del alerón posterior y tres aletas laterales junto a los escapes.",
+    "notes": "BAR 006. Morro blanco alto de caída suave y alerón negro curvado con dos montantes claros. Pontón de hombro plano y caja de aire alta con franja dorada en diagonal por detrás. Una delgada cinta roja llega a la caja desde los laterales del habitáculo. El disco Lucky Strike va sobre la cara del pontón. Plano medio por delante del alerón posterior y tres aletas laterales junto a los escapes. Se toma el disco y las franjas laterales de Spa. La abertura exacta de las chimeneas se aproxima en la vista lateral.",
     "wheelbaseM": 3.14,
     "sources": [
       {
@@ -181,8 +181,10 @@
       "pod-winglets",
       "chimney"
     ],
-    "notes": "El R5 tiene entrada frontal de pontón alta retrasada y cintura trasera muy baja. Carenado del motor con corte vertical en el eje posterior. Mantiene una quilla central. El jaguar blanco atraviesa la tapa del motor verde metálico. Grandes rombos HSBC en rojo y blanco quedan bajo la línea verde, AT&T al lado de la entrada, espejos rojos. Los flaps frontales son blancos y el borde delantero, rojo. Batalla aproximada, 291/61 px en el perfil de Silverstone y 174/37 en un segundo perfil.",
-    "wheelbaseEstimateM": 3.11,
+    "notes": "El R5 tiene entrada frontal de pontón alta retrasada y cintura trasera muy baja. Carenado del motor con corte vertical en el eje posterior. Mantiene una quilla central. El jaguar blanco atraviesa la tapa del motor verde metálico. Grandes rombos HSBC en rojo y blanco quedan bajo la línea verde, AT&T al lado de la entrada, espejos rojos. Los flaps frontales son blancos y el borde delantero, rojo. Se contrasta la batalla de catálogo con los perfiles de Silverstone y de la segunda toma.",
+    "wheelbaseM": 3.096,
+    "lengthM": 4.528,
+    "widthM": 1.8,
     "sources": [
       {
         "url": "https://www.cr-images.de/events_gallery.php?event=2004_10&page=1#2004_10_035",
@@ -317,7 +319,7 @@
       "chimney"
     ],
     "notes": "R5B-06 de Christian Klien en Shanghái. Monocasco más ligero y rígido con el centro de gravedad más bajo. No se alarga la batalla. Se conservan las superficies externas del R5, con pequeñas modificaciones de los soportes del perfil lateral. La cámara desde arriba de Malasia se usa sólo para completar la distribución de origen. Klien condujo esta unidad en China y Webber en Japón. Batalla aproximada, se conserva la aproximación del R5 al no constar un cambio de batalla. Se conserva el dorsal 15 de Klien, con 滙豐 junto al cockpit y 捷豹 en el deflector.",
-    "wheelbaseEstimateM": 3.11,
+    "wheelbaseEstimateM": 3.096,
     "sources": [
       {
         "url": "https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/christian-klien-jaguar-r5b-formula-one-world-foto-jornal%C3%ADstica/2179564228",
@@ -390,7 +392,8 @@
         "views": [],
         "note": "Asignación de la unidad 06 a Klien y Webber."
       }
-    ]
+    ],
+    "number": "15"
   },
   "2004-jordan-ej14": {
     "colors": [
@@ -411,7 +414,7 @@
       "rearWing": "dark",
       "frontEnd": "base",
       "rearEnd": "base",
-      "mirror": "base",
+      "mirror": "dark",
       "rim": "silver"
     },
     "labels": {
@@ -433,7 +436,7 @@
     "special": [
       "pod-winglets"
     ],
-    "notes": "EJ14 de Spa con el símbolo azul turquesa y verde en la tapa del motor, Trust en los laterales negros y un óvalo rojo Jordan en el monocasco. La proa ancha y poco arqueada termina en dos montantes amarillos muy finos por encima de un alerón negro. De vuelta a quilla simple. Se conservan los pequeños flaps que aparecen a la altura de los hombros y los laterales que nacen sobre el suelo. El mensaje de Child Focus distingue la rotulación de Spa. Batalla aproximada, 370/80 px en el perfil del Jordan.",
+    "notes": "EJ14 de Spa con el símbolo azul turquesa y verde en la tapa del motor, Trust en los laterales negros y un óvalo rojo Jordan en el monocasco. La proa ancha y poco arqueada termina en dos montantes amarillos muy finos por encima de un alerón negro. De vuelta a quilla simple. Se conservan los pequeños flaps que aparecen a la altura de los hombros y los laterales que nacen sobre el suelo. El mensaje de Child Focus distingue la rotulación de Spa. Batalla aproximada, 370/80 px en el perfil del Jordan. Se priorizan el perfil de Spa y la vista de tres cuartos. La secuencia de pequeños rótulos de la proa se completa con la vista frontal de la presentación y la de la última parte del año. El detalle RAND Worldwide del aletín se contrasta con la foto del viernes en Spa y el anuncio del acuerdo anterior a Imola.",
     "wheelbaseEstimateM": 3.04,
     "sources": [
       {
@@ -514,6 +517,11 @@
         "url": "https://atlasf1.autosport.com/2004/feb11/scarborough.html",
         "views": [],
         "note": "Análisis del diseño del EJ14."
+      },
+      {
+        "url": "https://au.motorsport.com/f1/news/technical-partnership-for-jordan-and-rand/1128807/",
+        "views": [],
+        "note": "Acuerdo con RAND Worldwide, abril de 2004."
       }
     ]
   },
@@ -560,7 +568,7 @@
       "chimney",
       "pod-winglets"
     ],
-    "notes": "MP4-19B a partir de Francia. Morro bajo, muy delgado y puntiagudo que acaba con el pequeño trazo naranja. Monocasco de contorno revisado y capó de motor más alto, con la trasera mucho más apretada alrededor de los escapes. El ribete rojo recorre la división entre el negro y el aluminio. Cápsula West bajo la inscripción de Siemens. La vista superior de Monza se usa para la planta.",
+    "notes": "MP4-19B a partir de Francia. Morro bajo, muy delgado y puntiagudo que acaba con el pequeño trazo naranja. Monocasco de contorno revisado y capó de motor más alto, con la trasera mucho más apretada alrededor de los escapes. El ribete rojo recorre la división entre el negro y el aluminio. Cápsula West bajo la inscripción de Siemens. La vista superior de Monza se usa para la planta. Se representa el dorsal 5 de Coulthard en Italia y la variante West de competición en los pontones. El frontal y la tapa se contrastan con la toma de arriba.",
     "wheelbaseM": 3.1,
     "sources": [
       {
@@ -699,7 +707,7 @@
       "frontEnd": "dark",
       "rearEnd": "dark",
       "mirror": "base",
-      "rim": "silver"
+      "rim": "black"
     },
     "labels": {
       "side": "CONNECT",
@@ -721,7 +729,7 @@
       "mid-wing",
       "pod-winglets"
     ],
-    "notes": "PS04B de competición con los dorsales 20 y 21, documentado en Spa y Monza. El PS04 basado en el A23 se limitó a pruebas. Para el curso 2004 se usó la evolución del PS03 con Cosworth CR-3L y los perfiles intermedios en la cubierta de motor. Variante de fin de verano. Base y morro negros con lomo blanco y filete rojo, pontones blancos con CONNECT y tapa verde con SUPERFUND. En Silverstone, Wilux.",
+    "notes": "PS04B de competición con los dorsales 20 y 21, documentado en Spa y Monza. El PS04 basado en el A23 se limitó a pruebas. Para el curso 2004 se usó la evolución del PS03 con Cosworth CR-3L y los perfiles intermedios en la cubierta de motor. Variante de fin de verano. Base y morro negros con lomo blanco y filete rojo, pontones blancos con CONNECT y tapa verde con SUPERFUND. En Silverstone, Wilux. Se escoge la variante de Spa con CONNECT y el borde oscuro bajo la inscripción. Se omite la variante Wilux.",
     "displayChassis": "PS04B",
     "wheelbaseM": 3.097,
     "sources": [
@@ -851,7 +859,7 @@
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "dark",
-      "rim": "silver"
+      "rim": "black"
     },
     "labels": {
       "side": "MILD SEVEN",
@@ -875,7 +883,7 @@
       "shark-gills",
       "pod-winglets"
     ],
-    "notes": "R24B, versión de Imola en adelante con revisión de motor. Se conserva la batalla y el aspecto general del R24. Los pontones tienen doble curvatura, con branquias inclinadas y escape abierto delante de la aleta. Se incluye el pequeño plano intermedio de la tapa del motor de los coches de Spa. Morro amarillo con filete azul oscuro, círculo blanco MILD SEVEN sobre azul, elf al costado del monocasco. TEAM SPIRIT en las pruebas con restricciones.",
+    "notes": "R24B, versión de Imola en adelante con revisión de motor. Se conserva la batalla y el aspecto general del R24. Los pontones tienen doble curvatura, con branquias inclinadas y escape abierto delante de la aleta. Se incluye el pequeño plano intermedio de la tapa del motor de los coches de Spa. Morro amarillo con filete azul oscuro, círculo blanco MILD SEVEN sobre azul, elf al costado del monocasco. TEAM SPIRIT en las pruebas con restricciones. Decoración de Spa con la onda de la marca en la zona superior del pontón. Se distingue la cara frontal de Telefónica y la trasera azul del alerón.",
     "wheelbaseM": 3.1,
     "lengthM": 4.6,
     "widthM": 1.8,
@@ -1011,7 +1019,7 @@
       "pod-winglets",
       "shark-gills"
     ],
-    "notes": "C23 con quilla central y radiadores plegados. El capó azul lleva dos toros rojos bajo la entrada amarilla, los hombros son turquesa y la pincelada verde se ensancha hacia la entrada del pontón. Pastilla amarillo dorado para el sello MTS y pequeños retrovisores naranja. El morro y las palas blancas llevan CREDIT SUISSE azul y rojo. Llantas muy oscuras con borde de metal pulido.",
+    "notes": "C23 con quilla central y radiadores plegados. El capó azul lleva dos toros rojos bajo la entrada amarilla, los hombros son turquesa y la pincelada verde se ensancha hacia la entrada del pontón. Pastilla amarillo dorado para el sello MTS y pequeños retrovisores naranja. El morro y las palas blancas llevan CREDIT SUISSE azul y rojo. Llantas muy oscuras con borde de metal pulido. Se cruzan el perfil de carrera y el frontal de presentación para separar el tono rojo de las letras bajo el borde delantero.",
     "wheelbaseM": 3.12,
     "sources": [
       {
@@ -1145,7 +1153,7 @@
       "pod": "base",
       "cover": "base",
       "fin": "base",
-      "frontWing": "white",
+      "frontWing": "second",
       "rearWing": "base",
       "frontEnd": "second",
       "rearEnd": "white",
@@ -1296,6 +1304,11 @@
         "url": "https://www.fedef1.com/news/f1n_jan04.html",
         "views": [],
         "note": "Longitud total y batalla en la ficha Toyota de enero."
+      },
+      {
+        "url": "https://formule1nieuws.nl/nieuws/ebbon-dacs-sponsort-toyota/",
+        "views": [],
+        "note": "Contexto del patrocinio de Ebbon Dacs. La identificación se contrasta con la foto de detalle del plano rojo bajo KDDI."
       }
     ]
   },
@@ -1314,7 +1327,7 @@
       "pod": "base",
       "cover": "base",
       "fin": "base",
-      "frontWing": "white",
+      "frontWing": "second",
       "rearWing": "base",
       "frontEnd": "second",
       "rearEnd": "white",
@@ -1483,7 +1496,7 @@
       "pod": "base",
       "cover": "base",
       "fin": "second",
-      "frontWing": "base",
+      "frontWing": "white",
       "rearWing": "second",
       "frontEnd": "base",
       "rearEnd": "second",
@@ -1622,6 +1635,11 @@
         "url": "https://atlasf1.autosport.com/2004/nov03/scarborough.html",
         "views": [],
         "note": "Anclajes y comportamiento del conjunto de dos colmillos."
+      },
+      {
+        "url": "https://www.f1technical.net/f1db/cars/881/williams-fw26",
+        "views": [],
+        "note": "Se distingue la variante de colmillos de la de morro convencional de final de temporada."
       }
     ]
   }

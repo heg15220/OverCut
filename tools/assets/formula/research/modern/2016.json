@@ -19,8 +19,9 @@
       "frontEnd": "second",
       "rearEnd": "base",
       "mirror": "base",
-      "rim": "silver",
-      "sill": "second"
+      "rim": "steel",
+      "sill": "second",
+      "spanFlaps": true
     },
     "labels": {
       "side": "Shell",
@@ -154,8 +155,9 @@
       "frontEnd": "dark",
       "rearEnd": "base",
       "mirror": "dark",
-      "rim": "dark",
-      "sill": "dark"
+      "rim": "matte",
+      "sill": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "SAHARA",
@@ -287,7 +289,8 @@
       "frontEnd": "accent",
       "rearEnd": "accent",
       "mirror": "base",
-      "rim": "silver"
+      "rim": "brushed",
+      "spanFlaps": true
     },
     "labels": {
       "side": "HAAS",
@@ -422,7 +425,8 @@
       "frontEnd": "base",
       "rearEnd": "dark",
       "mirror": "accent",
-      "rim": "silver"
+      "rim": "graphite",
+      "spanFlaps": true
     },
     "labels": {
       "side": "",
@@ -547,8 +551,9 @@
       "frontEnd": "carbon",
       "rearEnd": "dark",
       "mirror": "base",
-      "rim": "silver",
-      "sill": "dark"
+      "rim": "graphite",
+      "sill": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "PETRONAS",
@@ -647,6 +652,14 @@
         ]
       },
       {
+        "url": "https://www.car.blog.br/2016/10/f-1-rosberg-proximo-do-titulo-mercedes.html",
+        "image": "https://2.bp.blogspot.com/-vlYDXpEXKl8/V_pgiZtCdLI/AAAAAAACdhc/cD2NBNKzyn4KCiZo7-29dAiAOfh2fNHFACLcB/s1600/Nico-Rosberg-Japan-2016.jpg",
+        "sha256": "7fd392ca3f69ac963545f9ca3c3b6d99a5552f65e1a8d0eced094bfd7574096b",
+        "views": [
+          "front"
+        ]
+      },
+      {
         "url": "https://www.autosport.com/f1/news/technical-analysis-mercedes-w07-5105195/5105195/",
         "views": [],
         "note": "Geometría del arco, distribución interna de la toma y estrechamiento de las entradas laterales."
@@ -693,7 +706,8 @@
       "frontEnd": "dark",
       "rearEnd": "dark",
       "mirror": "dark",
-      "rim": "dark"
+      "rim": "black",
+      "spanFlaps": true
     },
     "labels": {
       "side": "RENAULT",
@@ -803,6 +817,15 @@
         ]
       },
       {
+        "url": "https://www.f1technical.net/gallery/2016/barcelona-test-25feb/IMG_4595",
+        "image": "https://f1tcdn.net/gallery/var/resizes/2016/barcelona-test-25feb/IMG_4595.JPG",
+        "sha256": "169505c9e951a82f989a76c75ff0b88321f411f2e329b822c9edd5b5dc158b64",
+        "views": [
+          "rear",
+          "rear3q"
+        ]
+      },
+      {
         "url": "https://www.racecar-engineering.com/cars/renault-rs16/",
         "views": [],
         "note": "Cambio de morro para Melbourne, entradas auxiliares y modificación posterior de los pontones."
@@ -844,8 +867,9 @@
       "frontEnd": "accent",
       "rearEnd": "accent",
       "mirror": "second",
-      "rim": "silver",
-      "sill": "accent"
+      "rim": "alloy",
+      "sill": "accent",
+      "spanFlaps": true
     },
     "labels": {
       "side": "Banco do Brasil",
@@ -979,7 +1003,8 @@
       "frontEnd": "carbon",
       "rearEnd": "base",
       "mirror": "base",
-      "rim": "dark"
+      "rim": "matte",
+      "spanFlaps": true
     },
     "labels": {
       "side": "Red Bull",
@@ -1125,7 +1150,8 @@
       "frontEnd": "carbon",
       "rearEnd": "dark",
       "mirror": "base",
-      "rim": "dark"
+      "rim": "matte",
+      "spanFlaps": true
     },
     "labels": {
       "side": "Rexona",

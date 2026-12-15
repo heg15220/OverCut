@@ -11,6 +11,16 @@ import sys
 import time
 from design import HERE, CACHE, DATA, ASSETS, INDEX, research, group, load
 
+STUDIO='studio-2'
+# Only the programs that actually create the source scene or an atlas. Running
+# an audit, changing the gallery or editing the packaging can't stale a render.
+CORE=('build','custom','design','finish','flanks','forms','hinges','instruments','livery','metrology',
+      'occlusion','pit','rolling','rubber','shell','studio','surface','wings','frontdatum','forebody','cowling')
+
+
+def settings(args):
+    return {k:getattr(args,k) for k in ('ao','pixels','samples','views')}
+
 
 def sha(path):
     with path.open('rb') as f:
@@ -74,25 +84,42 @@ def environment():
     return env
 
 
-def visual_hash(key,args):
+def visual_hash(key,args=None):
     from forms import shape_of
+    from metrology import evidence
     d=INDEX[key]
     art=research(d)
     if not art:
         raise ValueError('Missing research for '+key)
     subgroup=HERE/'paint'/group(d['year'])
     from custom import FIRST
-    files=[f for f in HERE.glob('*.py') if f.name not in
-            ('series.py','inventory.py','benchmark.py','publish.py','audit.py','report.py','gallery.py')]
+    files=[HERE/(mod+'.py') for mod in CORE]
+    if d['year']==2026:
+        files.append(HERE/'aero26.py')
+    if d['year']>=2022:
+        files.append(HERE/'undertray.py')
+    if 2022<=d['year']<=2025:
+        files.extend([HERE/'covers.py',HERE/'aero22.py',HERE/'front22.py'])
+    if d['year']<=2021:
+        files.append(HERE/'rearfoil.py')
+    if 2009<=d['year']<=2021:
+        files.append(HERE/'frontfence.py')
     if key in FIRST:
         files+=[HERE/'paint/reference.py']
-    else:
-        files+=[p for p in subgroup.rglob('*.py') if not p.name.startswith('y') or p.name==f"y{d['year']}.py"]
-    files+=[HERE/'sections.json',DATA/'balance/driver-figure.json']
-    payload={str(f.name):sha(f) for f in sorted(files)}
+    for path in subgroup.rglob('*.py'):
+        if path.name.startswith('y') and path.name!=f"y{d['year']}.py":
+            continue
+        if path.name=='exposed.py' and 'exposed-engine' not in art.get('special',()):
+            continue
+        files.append(path)
+    files+=[HERE/'sections.json',HERE/'envelopes.json',DATA/'balance/driver-figure.json',DATA/'balance/formula-tyres.json',DATA/'balance/tyre-markings.json']
+    payload={f.relative_to(HERE.parents[2]).as_posix():sha(f) for f in sorted(files)}
     parent=art.get('shape',{}).get('derivedFrom')
-    payload.update(row=d,research=art,form=shape_of(key),ao=args.ao,pixels=args.pixels,samples=args.samples,
-                   parent=research(INDEX[parent]) if parent else None,views=args.views)
+    if d['year']>=2011:
+        payload['travel']=load(DATA/'balance/cameras.json')['aeroFlaps']
+    payload.update(row=d,research=art,form=shape_of(key),edition=STUDIO,
+                   dimensions=evidence(key,group(d['year']),d['year']),
+                   parent=research(INDEX[parent]) if parent else None,**(settings(args) if args else {}))
     return hashlib.sha256(json.dumps(payload,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
 
 
@@ -107,6 +134,15 @@ def verify_render(key,work,args):
     if min(r['triangles'].values())<4000 or r['triangles']['0']<90000:
         raise ValueError(key+' unexpected mesh density')
     return sha(src)
+
+
+def require_current(key,work,packed=True):
+    stamp=load(work/'source.json')
+    if 'render' not in stamp or stamp['inputs']!=visual_hash(key,argparse.Namespace(**stamp['render'])):
+        raise RuntimeError(f'Stale Blender inputs for {key}. Rebuild from source.')
+    if packed and load(work/'compressed.json')!=dict(inputs=stamp['inputs'],pack=sha(HERE/'pack.mjs')):
+        raise RuntimeError(f'Stale package for {key}. Re-run --pack-only.')
+    return stamp
 
 
 def main():
@@ -125,6 +161,7 @@ def main():
     parser.add_argument('--workers',type=int,choices=[1,2,3],default=2)
     parser.add_argument('--force',action='store_true')
     parser.add_argument('--guard',action='store_true')
+    parser.add_argument('--verify',action='store_true',help='Check current design, render, pack and blend hashes without rebuilding')
     args=parser.parse_args()
     logdir=CACHE/'logs'
     logdir.mkdir(parents=True,exist_ok=True)
@@ -139,6 +176,22 @@ def main():
     if shutil.disk_usage(CACHE).free<4500000000:
         raise RuntimeError('Less than 4.5 GB free')
     base=CACHE/args.stage
+    if args.batch<1:
+        parser.error('Batch size must be positive')
+    if args.verify:
+        errors=[]
+        for key in queue:
+            try:
+                work=base/key
+                stamp=require_current(key,work)
+                if verify_render(key,work,argparse.Namespace(**stamp['render']))!=stamp['blend']:
+                    raise ValueError(f'Blend checksum {key}')
+            except (OSError,ValueError,RuntimeError,KeyError) as error:
+                errors.append(str(error))
+        if errors:
+            raise RuntimeError(f'{len(errors)} pending: '+', '.join(errors))
+        print(f'{len(queue)} source, scene and packing signatures verified.')
+        return
     opts=environment()
     packhash=sha(HERE/'pack.mjs')
     packjobs=[]
@@ -159,7 +212,10 @@ def main():
         all_bytes=sum(x['bytes'] for x in load(work/'delivery.json').values())
         store(work/'compressed.json',dict(inputs=sig,pack=packhash))
         print(f'Packed {key} {all_bytes/1e6:.2f} MB with showroom',flush=True)
-    fresh={key:visual_hash(key,args) for key in queue}
+    if args.pack_only:
+        fresh={key:require_current(key,base/key,packed=False)['inputs'] for key in queue}
+    else:
+        fresh={key:visual_hash(key,args) for key in queue}
     def needed(key):
         stamp=base/key/'source.json'
         return args.force or not stamp.is_file() or load(stamp)['inputs']!=fresh[key]
@@ -178,7 +234,7 @@ def main():
                          '--pixels',str(args.pixels)],log)
                 for key in todo:
                     proof=verify_render(key,base/key,args)
-                    store(base/key/'source.json',dict(inputs=fresh[key],blend=proof))
+                    store(base/key/'source.json',dict(inputs=fresh[key],blend=proof,render=settings(args)))
             if args.pack or args.pack_only:
                 for key in batch:
                     stamp=base/key/'compressed.json'
@@ -190,6 +246,8 @@ def main():
             print(f'Group {i+1}/{len(batches)} sources checked. {time.monotonic()-start:.1f} s',flush=True)
         for job in packjobs:
             job.result()
+    if args.guard:
+        guard()
     print(f'Done {len(queue)} cars. {time.monotonic()-start:.1f} s',flush=True)
 
 

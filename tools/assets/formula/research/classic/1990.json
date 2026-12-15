@@ -3,16 +3,22 @@
     "colors": ["#171922","#E5B749","#F4F4EF","#0A0D11"],
     "pattern": "pinstripe",
     "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"carbon","rearWing":"carbon","frontEnd":"base","rearEnd":"carbon","mirror":"base","rim":"black"},
-    "labels": {"side":"TED LAPIDUS","cover":"?","nose":"","rear":"LAPIDUS","front":"","endplate":"GOODYEAR","cockpit":""},
+    "labels": {"side":"TED LAPIDUS","cover":"?","nose":"LAPIDUS","rear":"LAPIDUS","front":"","endplate":"GOODYEAR","cockpit":""},
     "shape": {"nose":"low","intake":"oval","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.794,"widthM":2.098,"lengthM":4.35},
     "special": ["short-airbox"],
-    "notes": "Configuración de Brasil 1990, dorsal 17. El morro, largo y bajo, tiene el labio dorado y un filete fino junto a los flancos negros. El número va en oro y el rótulo claro ocupa el pontón recto. Un gran signo de interrogación dorado ocupa el lateral de la toma oval. La zaga se aproxima con la versión de 1989. El mismo coche aparece en Phoenix de blanco con bandas azules y Faure.",
+    "notes": "Configuración de Brasil 1990, dorsal 17. El morro, largo y bajo, tiene el labio dorado y un filete fino junto a los flancos negros. El número va en oro y el rótulo claro ocupa el pontón recto. Un gran signo de interrogación dorado ocupa el lateral de la toma, que parece más ancha que en el JH25B. Se ha usado la vista frontal del coche conservado con prudencia, pues las dimensiones de la abertura y algunos rótulos parecen distintos.",
     "confidence": "partial",
     "sources": [
       {"url":"https://auto.vercity.ru/gallery/automobiles/ags/1989/ags_jh24/","views":["front3q"],"note":"Interlagos, dorsal 17 en negro y oro.","samples":[{"views":["front3q"],"image":"https://auto.vercity.ru/gallery/img/automobiles/AGS/1989%20AGS%20JH24/900x/1593537765.jpg"}]},
       {"url":"https://jp.pinterest.com/pin/648096202622433279/","views":["side"],"note":"Patrocinio y dorsal de 1989. Sólo referencia de perfil del mismo chasis antes del cambio de temporada.","samples":[{"views":["side"],"image":"https://i.pinimg.com/564x/94/35/1d/94351de2876b5fece4d2acb12c7d7247.jpg"}]},
-      {"url":"https://www.photo-finish.co.uk/product-page/usa-gp-phoenix-arizona-usa-1990-gabriele-tarquini-ags-jh26-ags","views":["front3q"],"note":"Tarquini en Phoenix. El archivo nombra JH26 por error. La pintura y la carrocería corresponden al JH24 de 1990.","samples":[{"views":["front3q"],"image":"https://static.wixstatic.com/media/ded830_35180484a1dd41dfbf228a20e8e1e9da~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
-      {"url":"https://en.wikipedia.org/wiki/AGS_JH24","views":[],"note":"Ficha técnica de referencia, batalla, anchura, longitud."}
+      {"url":"https://www.photo-finish.co.uk/product-page/usa-gp-phoenix-arizona-usa-1990-gabriele-tarquini-ags-jh26-ags","views":[],"note":"Descartada para pintura y medidas. El dorsal 17 blanco y azul asimétrico y su toma oval corresponden al JH25B de 1991, pese al pie de foto del archivo."},
+      {"url":"https://theliveryblog.wordpress.com/2018/06/29/livery-of-the-day-ags-jh25b-jh27/","views":[],"note":"Contraste de versión para excluir el JH25B de 1991."},
+      {"url":"https://en.wikipedia.org/wiki/AGS_JH24","views":[],"note":"Ficha técnica de referencia, batalla, anchura, longitud."},
+      {"url":"https://www.flickr.com/photos/dprezat/6302653685/","views":["top","front3q"],"note":"Vista elevada del dorsal 17 conservado. Extremos del aler?n y ejes para la comprobaci?n de la escala.","samples":[{"views":["top","front3q"],"image":"https://live.staticflickr.com/65535/6302653685_1976d842ec_n.jpg"}]},
+      {"url":"https://www.flickr.com/photos/152930510@N02/55464109601/","views":["rear3q"],"note":"Dorsal 17 hist?rico en exhibici?n. Zaga y acabado dorado sobre negro.","samples":[{"views":["rear3q"],"image":"https://live.staticflickr.com/65535/55464109601_5f8114ac5d_n.jpg"}]},
+      {"url":"https://www.flickr.com/photos/152930510@N02/55464231418/","views":["front3q"],"note":"Coche en exhibici?n. Remate de los pontones y bordes de ataque.","samples":[{"views":["front3q"],"image":"https://live.staticflickr.com/65535/55464231418_c18e0934c9_w.jpg"}]},
+      {"url":"https://www.flickr.com/photos/tautaudu02/53583137192/","views":["front3q"],"note":"Frontal del 17 conservado, rotulaci?n vertical Lapidus y monograma de la punta. La geometr?a de la toma parece algo distinta a la de Interlagos.","samples":[{"views":["front3q"],"image":"https://live.staticflickr.com/65535/53583137192_576fbd429d_w.jpg"}]},
+      {"url":"https://www.flickr.com/photos/51638676@N03/14523707060/","views":["side"],"note":"Toma brasile?a con el signo de interrogaci?n, el 17 y la banda TED LAPIDUS de temporada.","samples":[{"views":["side"],"image":"https://live.staticflickr.com/3906/14523707060_c4f4cb1d2d_n.jpg"}]}
     ]
   },
   "1990-ags-jh25": {
@@ -92,7 +98,9 @@
       {"url":"https://www.gettyimages.com.au/detail/news-photo/nelson-piquet-benetton-b189b-ford-drives-along-the-pitlane-news-photo/2159439100","views":["front3q"],"note":"Dorsal 20 en Phoenix con la decoración de 1990.","samples":[{"views":["front3q"],"id":"2159439100"}]},
       {"url":"https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/benetton/1135","views":["rear3q","detail"],"note":"Brasil, dorsal 19, vista de la trasera y del motor Ford desmontada la carrocería.","samples":[{"views":["rear3q","detail"],"id":"90BR-C190","image":"https://cdn-00.schlegelmilch.ch/full/f/0/7/7/f077ce65df832bd96274d40bef21f8c4.jpg"}]},
       {"url":"https://exclusivecarregistry.com/details/benetton/b189/85246","views":[],"note":"Morro de 1989 con patrocinadores distintos. Se usa solo para proporciones de la base B189.","samples":[{"views":[],"image":"https://exclusivecarregistry.com/images/cars/preview/thumb_85246.jpg"}]},
-      {"url":"https://ge.globo.com/motor/formula-1/blogs/f1-memoria/post/2020/03/10/voce-sabia-pequenina-minardi-ja-conseguiu-lugar-na-primeira-fila-na-formula-1-em-1990.ghtml","views":["front3q"],"note":"Piquet en Phoenix, detalle de la aleta y del rótulo de Mobil sobre la tapa del radiador."}
+      {"url":"https://ge.globo.com/motor/formula-1/blogs/f1-memoria/post/2020/03/10/voce-sabia-pequenina-minardi-ja-conseguiu-lugar-na-primeira-fila-na-formula-1-em-1990.ghtml","views":["front3q"],"note":"Piquet en Phoenix, detalle de la aleta y del rótulo de Mobil sobre la tapa del radiador."},
+      {"url":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/alessandro-nannini-benetton-ford-b189b-grand-prix-of-foto-jornal%C3%ADstica/886706732","views":["rear"],"note":"Nannini bajo la lluvia de Phoenix. Identifica el grupo de texto con Ford en la cara opuesta, los dos pilares cortos y la luz de lluvia rectangular.","samples":[{"views":["rear"],"image":"https://media.gettyimages.com/id/886706732/pt/foto/alessandro-nannini-benetton-ford-b189b-grand-prix-of-the-united-states-phoenix-street-circuit.jpg?s=594x594&w=0&k=20&c=JRLSLPHhN4TEAAwuXomYh0PxndeqUN6tsM2KrlYjNmc="}]},
+      {"url":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/alessandro-nannini-benetton-ford-b189b-grand-prix-of-foto-jornal%C3%ADstica/886706708","views":["front3q"],"note":"El dorsal 19 en Phoenix. Morro con Sanyo en el lateral y soporte de espejo en verde.","samples":[{"views":["front3q"],"image":"https://media.gettyimages.com/id/886706708/pt/foto/alessandro-nannini-benetton-ford-b189b-grand-prix-of-the-united-states-phoenix-street-circuit.jpg?s=594x594&w=0&k=20&c=Lfc4t6I0wP8T1F2yRhJAzgJXgkfOn62xGqS5nDjMcW8="}]}
     ]
   },
   "1990-brabham-bt58": {
@@ -152,7 +160,7 @@
     ]
   },
   "1990-coloni-c3c": {
-    "colors": ["#DDF428","#181C21","#E12B30","#0D1016"],
+    "colors": ["#D4EB41","#181C21","#E12B30","#0D1016"],
     "pattern": "solid",
     "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"carbon","rearWing":"carbon","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
     "labels": {"side":"","cover":"Magnabosco","nose":"Agip","rear":"","front":"GOODYEAR","endplate":"Agip","cockpit":""},
@@ -266,6 +274,7 @@
     "shape": {"nose":"narrow","intake":"oval","pod":"square","fin":"none","exhaust":"low"},
     "special": ["w12-bulge","short-airbox"],
     "notes": "L190 con motor W12. Morro delgado y prolongado de origen FIRST. El capó se abomba inmediatamente detrás del arco cerrado con una boca pequeña. Pontones rectos muy cortos y hombros altos para el bloque de tres bancadas. Letras blancas sobre rojo oscuro, alas negras rotuladas en amarillo y número 39.",
+    "edition": "Bruno Giacomelli con la tapa del W12, PiC Italia y U.R.S.S. bajo el logotipo. Vista de perfil de Motorsport.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1990_01&page=1","views":["side"],"note":"Perfil del coche aún con motor Life.","samples":[{"views":["side"],"id":"1990_01_045"}]},
       {"url":"https://commons.wikimedia.org/wiki/File:1990_Life_190.jpg","views":["front"],"samples":[{"views":["front"],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/1990_Life_190.jpg/250px-1990_Life_190.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
@@ -452,7 +461,7 @@
       {"url":"https://www.pinterest.com/pin/429671620674160597/","views":[],"note":"Lateral con Nokia de Johansson en la temporada anterior. Los rótulos faltantes del ORE-1 de pruebas se estiman con esta imagen.","samples":[{"views":[],"image":"https://i.pinimg.com/originals/a2/da/1a/a2da1a56d8772d8b11cdcfac9b99bb40.jpg"}]},
       {"url":"https://nl.pinterest.com/robinthehoodedman/onyx-f1-monteverdi/","views":[],"note":"Distribución de color de 1989. Sólo referencia indirecta del mismo chasis antes de Jerez.","samples":[{"views":[],"image":"https://i.pinimg.com/originals/38/33/2a/38332a7c25225db1d8ed0355e3ff224e.jpg"}]},
       {"url":"https://www.formula1.com/en/latest/article/david-tremayne-on-the-5-most-bizarre-f1-car-launches-hes-seen.6EpESfxyT1cLxulW5afX1B","views":[],"note":"Frontal alto del dorsal 36 de Johansson de 1989. Sólo referencia de proporciones.","samples":[{"views":[],"image":"https://media.formula1.com/image/upload/c_lfill%2Cw_3392/q_auto/v1740000000/content/dam/fom-website/manual/Misc/Pink/89_POR27.webp"}]},
-      {"url":"https://www.photo-finish.co.uk/product-page/testing-pre-season-jerez-spain-1990-jj-lehto-onyx-ore-1-onyx-04","views":["cockpit"],"note":"Primeros ensayos de la temporada, casco y cabina de Lehto.","samples":[{"views":["cockpit"],"image":"https://static.wixstatic.com/media/ded830_1980cb1de299492fb65e2ff494934d8b~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
+      {"url":"https://www.photo-finish.co.uk/product-page/testing-pre-season-jerez-spain-1990-jj-lehto-onyx-ore-1-onyx-04","views":["cockpit","detail"],"note":"Jerez, primeros entrenamientos de Lehto. Se ve el borde interior de las ruedas traseras, adem?s de las dos placas del ala y la viga inferior por detr?s del casco.","samples":[{"views":["cockpit","detail"],"image":"https://static.wixstatic.com/media/ded830_1980cb1de299492fb65e2ff494934d8b~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/testing-pre-season-jerez-spain-1990-jj-lehto-onyx-ore-1-onyx-01","views":["cockpit"],"samples":[{"views":["cockpit"],"image":"https://static.wixstatic.com/media/ded830_f035c84e06f342ee842d1cbe62aafdd7~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/testing-pre-season-jerez-spain-1990-jj-lehto-onyx-ore-1-onyx-05-1","views":["front3q"],"note":"Jerez, JJ Lehto con el dorsal 36. Cartela Moneytron sobre blanco y rosa entre ambas ruedas.","samples":[{"views":["front3q"],"image":"https://static.wixstatic.com/media/ded830_b2842fc09c8c49159f0314eedf77a3f2~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/testing-pre-season-jerez-spain-1990-jj-lehto-onyx-ore-1-onyx-02","views":["detail"],"note":"Motor expuesto en los entrenamientos de pretemporada.","samples":[{"views":["detail"],"image":"https://static.wixstatic.com/media/ded830_a07a0c2e108a415ab1ac1deebc86b628~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
@@ -490,7 +499,7 @@
     ]
   },
   "1990-osella-fa1m": {
-    "colors": ["#C5322C","#172133","#F38341","#10131A"],
+    "colors": ["#C5322C","#172133","#E15A23","#10131A"],
     "pattern": "belt",
     "paint": {"nose":"base","top":"second","tub":"base","pod":"accent","cover":"base","fin":"base","frontWing":"carbon","rearWing":"carbon","frontEnd":"carbon","rearEnd":"carbon","mirror":"base","rim":"black"},
     "labels": {"side":"I.M.I.","cover":"FONDMETAL","nose":"Agip","rear":"FONDMETAL","front":"PIRELLI","endplate":"ROSA","cockpit":"SIRENA"},
@@ -505,7 +514,7 @@
     ]
   },
   "1990-osella-fa1me": {
-    "colors": ["#DB6E31","#17273A","#DD302B","#11151C"],
+    "colors": ["#C56330","#17273A","#DD302B","#11151C"],
     "pattern": "belt",
     "paint": {"nose":"base","top":"second","tub":"base","pod":"base","cover":"accent","fin":"accent","frontWing":"carbon","rearWing":"carbon","frontEnd":"carbon","rearEnd":"carbon","mirror":"base","rim":"black"},
     "labels": {"side":"arpo","cover":"FONDMETAL","nose":"Agip","rear":"FONDMETAL","front":"PIRELLI","endplate":"ROSA","cockpit":"SPAL"},
@@ -544,8 +553,8 @@
       {"url":"https://www.photo-finish.co.uk/product-page/phoenix-gp-downtown-street-circuit-phoenix-arizona-usa-1990-tyrrell-02","views":["front"],"samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_b78b420c53164744b289dbedfb2fcc18~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.photo-finish.co.uk/product-page/phoenix-gp-downtown-street-circuit-phoenix-arizona-usa-1990-tyrrell-01","views":["front"],"samples":[{"views":["front"],"image":"https://static.wixstatic.com/media/ded830_5dcb43926a204bd4a1324e31be03e1ba~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.pinterest.com/pin/440649144784634199/","views":["front3q","top"],"note":"Vista en tres cuartos desde arriba de la toma baja, el frontal y la cara interna del cockpit.","samples":[{"views":["front3q","top"],"image":"https://i.pinimg.com/originals/36/bb/3d/36bb3d6985770ba9b85e03c9e913c93b.jpg"}]},
-      {"url":"https://www.motorsportmagazine.com/archive/article/june-2021/90/now-thats-what-i-call-f1-1990s-the-underrated-cars/","views":["side"],"samples":[{"views":["side"],"image":"https://motorsportmagazine.b-cdn.net/wp-content/uploads/2021/04/Tyrrell-019-of-Jean-Alesi.jpg"}]},
-      {"url":"https://www.photo-finish.co.uk/product-page/testing-jerez-spain-1990-jean-alesi-tyrrell-019-%C2%A9-formula-tyrrell-02","views":["side"],"note":"Jerez, perfil de Alesi con la punta y el alerón del 018. El título del archivo nombra 019, pero el morro aún no está elevado.","samples":[{"views":["side"],"image":"https://static.wixstatic.com/media/ded830_b639801311b54cbc818abe8f4cd2dc7b~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
+      {"url":"https://www.cr-images.de/events_gallery.php?event=1989_01&page=2","views":["side"],"note":"El mismo chasis 018 en 1989 aporta el perfil lateral. Decoración y frontal según Phoenix 1990.","samples":[{"views":["side"],"id":"1989_01_054"}]},
+      {"url":"https://www.photo-finish.co.uk/product-page/testing-jerez-spain-1990-jean-alesi-tyrrell-019-%C2%A9-formula-tyrrell-02","views":["side"],"note":"Jerez, toma de identificación incierta. Se excluye del trazado y del acabado.","samples":[{"views":["side"],"image":"https://static.wixstatic.com/media/ded830_b639801311b54cbc818abe8f4cd2dc7b~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"}]},
       {"url":"https://www.legaragedetony.fr/Ecuries/Tyrrell/019_Tyrrell_018.html","views":[],"note":"Batalla estimada a partir de la ficha histórica del coche real en esta página de coleccionismo. La miniatura se excluye como referencia visual."}
     ]
   },

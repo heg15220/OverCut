@@ -8,19 +8,28 @@ FIRST={'1988-ags-jh23','1996-benetton-b196','2011-virgin-mvr-02','2026-williams-
 
 @lru_cache(maxsize=42)
 def studio(year):
-    filename=f'paint.{group(year)}.y{year}'
+    return optional(f'paint.{group(year)}.y{year}')
+
+
+def optional(filename):
     try:
         return importlib.import_module(filename)
     except ModuleNotFoundError as ex:
-        if not filename.startswith(ex.name):
+        if filename!=ex.name and not filename.startswith(ex.name+'.'):
             raise
 
 
-def draw(b,part,d,c,l,alternate):
-    from paint.reference import reference
-    if d.id in FIRST:
-        return reference(b,part,d,c,l,alternate)
-    module=studio(d.year)
+def bodywork(d):
+    module=optional(f'paint.{group(d.year)}.bodywork')
     if module:
-        return module.draw(b,part,d,c,l,alternate)
+        module.build(d)
+
+
+def draw(b,part,d,c,l,alternate):
+    module=studio(d.year)
+    if module and module.draw(b,part,d,c,l,alternate):
+        return True
+    if d.id in FIRST:
+        from paint.reference import reference
+        return reference(b,part,d,c,l,alternate)
     return False

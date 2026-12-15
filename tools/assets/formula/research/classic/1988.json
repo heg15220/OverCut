@@ -1,12 +1,13 @@
 {
   "1988-ags-jh23": {
-    "colors": ["#0F1C3C","#F8A02F","#FCF4E0","#10141F"],
+    "colors": ["#081738","#F99D2E","#FFF7E9","#10151F"],
     "pattern": "spine",
-    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
+    "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"base","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"dark","mirror":"base","rim":"black"},
     "labels": {"side":"FINANCIÈRE ROBUR","cover":"BOUYGUES","nose":"elf","rear":"BOUYGUES","front":"Turbo EXPRESS","endplate":"elf","cockpit":"T.A.T."},
     "shape": {"nose":"low","intake":"none","pod":"square","fin":"none","exhaust":"low","wheelbaseM":2.68,"widthM":2.134,"lengthM":4.28},
     "special": ["open-roll-hoop","shoulder-scoops"],
     "notes": "Streiff en Hungría, dorsal 14. Franja naranja ahusada sobre el morro, pontones de cara casi vertical y pequeñas tomas ovaladas a ambos lados del arco metálico triangular. Tapa a la altura de los hombros y llantas de garganta pulida. Algunas restauraciones llevan la tapa alta del JH23B. La foto de Silverstone permite distinguir la versión de 1988.",
+    "edition": "Dorsal 14 de Philippe Streiff. Se combina la disposición lateral de Hungría con las vistas de Silverstone. Marcas menores interpretadas a escala.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1988_01&page=1","views":["side","front","detail","rear3q"],"note":"Hungría, Carsten Riede. Los planos sin ruedas muestran las conexiones al monocasco.","samples":[{"views":["side"],"id":"1988_01_001"},{"views":["front","detail"],"id":"1988_01_003"},{"views":["rear3q","detail"],"id":"1988_01_004"},{"views":["detail"],"id":"1988_01_005"},{"views":["rear3q"],"id":"1988_01_007"}]},
       {"url":"https://commons.wikimedia.org/wiki/File:AGS_JH23_Formula_1_Car_a.jpg","views":["front3q"],"samples":[{"views":["front3q"],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/AGS_JH23_Formula_1_Car_a.jpg/250px-AGS_JH23_Formula_1_Car_a.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
@@ -121,6 +122,7 @@
     "special": ["open-roll-hoop","exposed-engine"],
     "notes": "Adaptación de F3000 para Alex Caffi en Brasil. Pontones rojos muy cortos con escalón superior, admisión vertical descubierta en dos bancadas, colectores vistos y larguísimo plano trasero oscuro. Sin grandes patrocinadores, llantas con centro rojo, dorsal blanco en el hocico y las derivas negras.",
     "confidence": "partial",
+    "edition": "Jacarepaguá. Parte trasera descubierta y arco rojo del chasis de Fórmula 3000 con DFZ.",
     "sources": [
       {"url":"https://www.autosport.com/f1/news/how-a-fine-avoidance-exercise-created-a-forgotten-piece-of-f1-history/10683061/","views":["side"],"note":"Preclasificación en Jacarepaguá, fotografía de Motorsport Images.","samples":[{"views":["side"],"image":"https://cdn.motorsport.com/images/mgl/6D1JZ8J0/s1000/teh0414oc33.jpg"}]},
       {"url":"https://www.gettyimages.com.br/detail/foto-jornal%C3%ADstica/italian-racing-driver-alex-caffi-drives-the-scuderia-foto-jornal%C3%ADstica/794405683","views":["front3q"],"note":"Vista de Bob Thomas para Getty Images.","samples":[{"views":["front3q"],"image":"https://media.gettyimages.com/id/794405683/pt/foto/italian-racing-driver-alex-caffi-drives-the-scuderia-italia-dallara-3087-cosworth-v8-during.jpg?s=594x594&w=gi&k=20&c=2OKIJEEtuMamIUCPK23GXnsssWmi7YqvfOywckyXzlw="}]},
@@ -158,6 +160,7 @@
     "special": ["open-roll-hoop","rear-deck-vents"],
     "notes": "Decoración del coche de Modena en Budapest con morro blanco, superficies aerodinámicas negras y dorsales negros en el arranque del pontón. Tapa baja con dos hileras de ventilación y arco antivuelco sin cubrir. El ER188 con amarillo de exhibición no se usa como referencia de pintura.",
     "number": "33",
+    "edition": "Stefano Modena con el dorsal 33 y cubremotor Tommasini. Branquias y salida de radiador en el costado.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1988_01&page=1","views":["detail","front3q","cockpit","front","rear3q","side"],"samples":[{"views":["detail"],"id":"1988_01_026"},{"views":["front3q","cockpit"],"id":"1988_01_027"},{"views":["front"],"id":"1988_01_028"},{"views":["rear3q"],"id":"1988_01_029"},{"views":["front"],"id":"1988_01_030"},{"views":["front3q"],"id":"1988_01_031"},{"views":["rear3q"],"id":"1988_01_032"},{"views":["side"],"id":"1988_01_033"}],"note":"El dorsal 33 visto durante el Gran Premio de Hungría, con llantas rojas y rhen en los extremos de ala."},
       {"url":"https://commons.wikimedia.org/wiki/File:1988_GP_Imola_Stefano_Modena_Eurobrun.jpg","views":["front"],"samples":[{"views":["front"],"image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/1988_GP_Imola_Stefano_Modena_Eurobrun.jpg/250px-1988_GP_Imola_Stefano_Modena_Eurobrun.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail"}]},
@@ -204,6 +207,7 @@
     "special": ["faired-hoop","exposed-radiators"],
     "notes": "Configuración de Hungría. Frente bajo con placas laterales en punta, dorso estrecho y zaga larga de superficie muy plana. Los dos radiadores verticales quedan visibles bajo los hombros azules. Loto en blanco y rojo y bailarina de Gitanes. Una fuente da 2,865 m de batalla y otra 2,743 m. Se conserva la primera como estimación.",
     "confidence": "partial",
+    "edition": "Hungría, cuatro bailarinas en el costado del capó. Radiadores y colectores expuestos.",
     "sources": [
       {"url":"https://www.cr-images.de/events_gallery.php?event=1988_01&page=1","views":["rear3q","side","detail","front3q","rear"],"samples":[{"views":["rear3q"],"id":"1988_01_041"},{"views":["side","detail"],"id":"1988_01_042"},{"views":["detail"],"id":"1988_01_045"},{"views":["front3q","detail"],"id":"1988_01_046"},{"views":["rear"],"id":"1988_01_047"},{"views":["front3q"],"id":"1988_01_048"},{"views":["side"],"id":"1988_01_050"}]},
       {"url":"https://www.poleposition.ca/actualite/2022/04/25/retro-1988-la-catastrophique-ligier-js31-a-quatre-reservoirs-dessence/","views":["side"],"samples":[{"views":["side"],"image":"https://www.poleposition.ca/actualites/images/thumbs/la-catastrophique-ligier-js31-a-quatre-reservoirs-dessence-de-1988.jpg"}]},
@@ -366,7 +370,7 @@
     "pattern": "blocks",
     "paint": {"nose":"base","top":"base","tub":"base","pod":"base","cover":"base","fin":"second","frontWing":"base","rearWing":"base","frontEnd":"base","rearEnd":"base","mirror":"base","rim":"black"},
     "labels": {"side":"COURTAULDS","cover":"CAMEL","nose":"CAMEL","rear":"CAVENDISH","front":"GOODYEAR","endplate":"Data General","cockpit":"CAVENDISH FINANCE"},
-    "shape": {"nose":"narrow","intake":"oval","pod":"square","fin":"none","exhaust":"low"},
+    "shape": {"nose":"narrow","intake":"triangle","pod":"square","fin":"none","exhaust":"low"},
     "special": ["high-arched-airbox"],
     "notes": "Negro brillante con un rectángulo amarillo Camel en el morro y otro envolviendo la boca superior. Cubierta larga curvada en la parte trasera, pontones de esquina delantera casi vertical, morro muy agudo que deja asomar el labio por delante del ala. Courtaulds bajo en el lateral y Data General sobre los dos juegos de placas.",
     "sources": [

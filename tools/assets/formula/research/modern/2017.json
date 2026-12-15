@@ -19,8 +19,9 @@
       "frontEnd": "second",
       "rearEnd": "second",
       "mirror": "base",
-      "rim": "silver",
-      "sill": "second"
+      "rim": "graphite",
+      "sill": "second",
+      "spanFlaps": true
     },
     "labels": {
       "side": "Shell",
@@ -177,8 +178,9 @@
       "frontEnd": "base",
       "rearEnd": "dark",
       "mirror": "dark",
-      "rim": "dark",
-      "sill": "dark"
+      "rim": "black",
+      "sill": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "BWT",
@@ -337,7 +339,8 @@
       "frontEnd": "accent",
       "rearEnd": "accent",
       "mirror": "base",
-      "rim": "silver"
+      "rim": "brushed",
+      "spanFlaps": true
     },
     "labels": {
       "side": "HAAS",
@@ -499,8 +502,10 @@
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "base",
-      "rim": "dark",
-      "sill": "dark"
+      "rim": "black",
+      "sill": "dark",
+      "spanFlaps": true,
+      "uvCowlSill": 0.281
     },
     "labels": {
       "side": "",
@@ -642,7 +647,7 @@
       "frontEnd": "carbon",
       "rearEnd": "dark",
       "mirror": "accent",
-      "rim": "silver",
+      "rim": "graphite",
       "sill": "dark",
       "spanFlaps": true
     },
@@ -787,7 +792,7 @@
       "frontEnd": "dark",
       "rearEnd": "dark",
       "mirror": "base",
-      "rim": "dark",
+      "rim": "graphite",
       "sill": "dark",
       "spanFlaps": true,
       "uvCowlSill": 0.282
@@ -947,8 +952,9 @@
       "frontEnd": "dark",
       "rearEnd": "second",
       "mirror": "base",
-      "rim": "dark",
-      "sill": "dark"
+      "rim": "black",
+      "sill": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "RENAULT",
@@ -1091,7 +1097,7 @@
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "accent",
-      "rim": "silver",
+      "rim": "brushed",
       "sill": "base",
       "spanFlaps": true
     },
@@ -1252,7 +1258,7 @@
       "frontEnd": "accent",
       "rearEnd": "accent",
       "mirror": "accent",
-      "rim": "silver",
+      "rim": "steel",
       "sill": "base",
       "spanFlaps": true,
       "uvCowlSill": 0.282
@@ -1402,7 +1408,8 @@
       "frontEnd": "carbon",
       "rearEnd": "dark",
       "mirror": "base",
-      "rim": "dark"
+      "rim": "black",
+      "spanFlaps": true
     },
     "labels": {
       "side": "Rexona",

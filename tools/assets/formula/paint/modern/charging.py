@@ -20,9 +20,9 @@ def bull(b, x, y, w, h, fill=RED, line=YELLOW, slope=.0):
         if line:
             b.path(shape(poly),line)
     # Whip tail turns back into a pointed tuft above the haunch.
-    paint([(.294,.312),(.239,.305),(.147,.256),(.097,.168),(.086,.098),(.111,.069),
+    paint([(.357,.292),(.239,.305),(.147,.256),(.097,.168),(.086,.098),(.111,.069),
            (.164,.084),(.169,.117),(.197,.068),(.135,.013),(.069,.034),(.047,.095),
-           (.066,.212),(.107,.279),(.243,.378)])
+           (.066,.212),(.107,.279),(.296,.398)])
     # Far legs, visible just beyond the folded limbs.
     paint([(.388,.431),(.281,.452),(.192,.611),(.097,.697),(.044,.751),(.017,.865),
            (.072,.857),(.11,.79),(.268,.671),(.443,.594)])
@@ -97,16 +97,21 @@ def ford(b, x, y, w, h, box='#0C2454'):
     b.word('Ford',x,y,w*.737,h*.695,'elegant',PAPER,stretch=True)
 
 
-def mobil(b, x, y, w, h, ink, one=False):
+def mobil(b, x, y, w, h, ink, one=False, reversed_out=False):
     """Use a separate red o on either side while the type always reads left to right."""
     direction=-1 if b.left else 1
     a=x-direction*w*.5
     for ch,u,v in (('M',.0,.243),('o',.261,.459),('b',.473,.665),
                    ('i',.681,.756),('l',.775,.828)):
         b.word(ch,a+direction*w*(u+v)/2,y+(.124*h if ch=='o' else 0),w*(v-u),h*(.704 if ch=='o' else 1),
-               'bold',RED if ch=='o' else ink,stretch=True)
+               'bold',RED if ch=='o' and not reversed_out else ink,stretch=True)
     if one:
-        b.word('1',x+direction*w*.422,y,w*.129,h,'black',ink,stretch=True)
+        centre=x+direction*w*.422
+        if reversed_out:
+            b.rect(centre-w*.079,y-h*.501,centre+w*.079,y+h*.501,ink)
+            b.rect(centre-w*.069,y-h*.44,centre+w*.069,y+h*.44,'#D92438')
+        b.word('1',centre,y,w*(.094 if reversed_out else .129),
+               h*(.75 if reversed_out else 1.),'black',ink,stretch=True)
 
 
 def infinity(b, x, y, w, h, field='#431B5C', lead=PAPER):
@@ -132,14 +137,12 @@ def rauch(b, x, y, w, h):
 
 
 def splitfront(b, part, blue, red=RED):
-    if part=='frontWing':
-        b.clear(blue)
-        text='Bull' if b.left else 'Red'
-        b.word(text,.526,.496,.797,.673,'black',red,PAPER,angle=-9,outline=8,stretch=True)
-    else:
-        b.clear(blue)
-        b.path([(.287,0),(.513,0),(.602,1),(.401,1)],PAPER)
-        b.path([(.321,0),(.443,0),(.554,1),(.452,1)],red)
+    # The white-edged characters straddle the mainplane and the upper
+    # elements. The upper and lower halves meet at .475 of a glyph.
+    b.clear(blue)
+    main=part=='frontWing'
+    b.word('Bull' if b.left else 'Red',.562,.036 if main else .966,
+           .784,1.539 if main else 1.362,'black',red,PAPER,outline=10,stretch=True)
 
 
 def rb11(b, part, d, c):
@@ -217,7 +220,7 @@ def rb11(b, part, d, c):
             b.path(wing,red)
             pin(b,wing,PAPER,.004)
         infinity(b,.5,.902,.346,.043,yellow)
-        b.oval(.5,.965,.102,.008,navy)
+        b.path([(0,.99),(.311,.987),(.689,.987),(1,.99),(1,1),(0,1)],navy)
         panel_seams(b,(.345,.497))
     elif part=='frontEnd':
         b.clear(red)
@@ -382,9 +385,9 @@ def red_flank(b, part, d, blue, red, yellow, dark):
                 b.word('HYBRID',.252,1.134,.148,.061,'fast',PAPER,stretch=True)
                 pin(b,arc((.512,1.087),(.729,1.123),(.899,1.018),(1,.958)),red,.041)
             else:
-                bull(b,.591,.441,.693,.771,red,yellow,.344)
-                verstappen(b,.13,.716,.107,.301,d.number,red)
-                red_type(b,.452,1.107,.354,.266,red)
+                bull(b,.585,.455,.751,.803,red,yellow,.302)
+                verstappen(b,.124,.685,.091,.277,d.number,red)
+                red_type(b,.409,1.047,.397,.312,red)
                 b.word('HRC',.097,1.001,.134,.102,'fast',PAPER,stretch=True)
                 pin(b,arc((.67,1.22),(.839,1.071),(.956,1.008),(1,.977)),red,.036)
         b.rect(.922,0,1,.508,yellow)
@@ -403,11 +406,16 @@ def red_flank(b, part, d, blue, red, yellow, dark):
         b.clear(blue)
         b.path(arc((0,.271),(.314,.659),(.394,.936),(1,.949))+[(1,1),(0,1)],dark)
         if y==2022:
-            oracle(b,.609,.562,.461,.188,-.127)
+            oracle(b,.585,.446,.519,.219,-.101)
             row(b,'IBM|SIEMENS',.187,.331,.552,.033)
-            b.word('Tezos',.961,.496,.066,.094,'regular',PAPER)
+            b.word('Tezos',.931,.407,.066,.074,'regular',PAPER)
+            pin(b,[(.918,.237),(.918,.349),(.925,.362),(.936,.356),(.94,.324),
+                   (.931,.305),(.924,.306),(.936,.261),(.906,.261)],PAPER,.011)
         else:
-            red_type(b,.626,.572,.564 if y==2017 else .557,.53,red,angle=4)
+            if y==2017:
+                red_type(b,.614,.531,.606,.566,red,angle=2)
+            else:
+                red_type(b,.626,.572,.557,.53,red,angle=4)
             row(b,'IBM|SIEMENS',.157,.316,.596,.039)
             if y==2020:
                 b.word('myWorld',.964,.537,.066,.046,'regular',PAPER)
@@ -452,9 +460,10 @@ def matte(b, part, d, c):
         b.clear(blue if y==2020 else dark)
         if y==2020:
             mobil(b,.426,.423,.721,.405,PAPER,True)
+        elif y==2022:
+            b.word('ESSO',.371,.249,.576,.19,'black',PAPER,stretch=True)
         else:
-            b.word('ESSO',.442,.441,.72 if y==2017 else .611,.428 if y==2017 else .319,
-                   'black',PAPER,stretch=True)
+            b.word('ESSO',.442,.441,.72,.428,'black',PAPER,stretch=True)
     elif part in ('frontWing','frontFlap'):
         b.clear(blue if y<2022 else dark)
         label='Bull' if b.left else 'Red'
@@ -477,23 +486,28 @@ def matte(b, part, d, c):
             att(b,.458,.123,.451,.104)
             b.word('ESSO',.44,.348,.616,.151,'black',PAPER,stretch=True)
         else:
-            b.path([(.039,.201),(.816,.185),(.771,.403),(.089,.386)],red)
-            b.word('Mobil 1',.422,.295,.595,.109,'bold',PAPER,stretch=True)
-            b.word('Tezos',.428,.499,.322,.102,'regular',PAPER,stretch=True)
+            b.path([(.037,.135),(.834,.135),(.814,.415),(.064,.418)],red)
+            mobil(b,.424,.275,.675,.132,PAPER,True,True)
+            step=-1 if b.left else 1
+            x=.377-step*.192
+            b.word('Tezos',.377+step*.059,.543,.343,.088,'regular',PAPER,stretch=True)
+            pin(b,[(x+step*u,v) for u,v in ((-.026,.476),(-.026,.573),(-.009,.589),
+                       (.021,.583),(.032,.548),(.009,.531),(-.006,.532),(.017,.499),(-.055,.499))],PAPER,.011)
+    elif y==2020 and part=='rearLogo':
+        b.clear(dark)
+        b.word('ASTON MARTIN',.5,.51,.881,.682,'regular',PAPER,stretch=True)
     elif part in ('flap','flapRear','rearWing'):
         b.clear(blue if y==2017 else dark)
         if y==2017 and part=='flap':
             red_type(b,.5,.469,.872,.833,red)
         elif y==2017 and part=='flapRear':
             pair(b,.5,.587,.953,1.257,red,yellow)
-        elif y==2020 and part=='flap':
+        elif y==2020 and part in ('flap','flapRear'):
             wings(b,.5,.479,.937,.991,dark)
-        elif y==2020 and part=='flapRear':
-            b.word('ASTON MARTIN',.5,.486,.888,.606,'regular',PAPER,stretch=True)
         elif y==2022 and part=='flap':
             bybit(b,.5,.48,.764,.839)
         elif y==2022 and part=='flapRear':
-            oracle(b,.5,.463,.787,.591)
+            oracle(b,.501,.506,.823,.693)
     else:
         return False
     return True

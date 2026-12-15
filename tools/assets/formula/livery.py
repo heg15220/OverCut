@@ -54,7 +54,8 @@ SWATCH={
     'glass':('#a3b8c2',.06,1.), 'lcd':('#161e23',.21,.57),
     'ceramic':('#cfccbb',.51,.18), 'tape':('#e2e4df',.59,.05),
     'suede':('#745341',.94,.0),'scarlet':('#af1726',.811,.01),
-    'orange':('#ef6021',.31,.1),'violet':('#6b44b8',.29,.12)
+    'orange':('#ef6021',.31,.1),'violet':('#6b44b8',.29,.12),
+    'lime':('#d7f92c',.48,.06)
 }
 FONTS=Path(os.environ.get('WINDIR','C:/Windows'))/'Fonts'
 FONT_FILES={'regular':'arial.ttf','bold':'arialbd.ttf','black':'ariblk.ttf',
@@ -293,6 +294,10 @@ def wheel_art(b,d,cover):
         if d.active:
             disc_art(b,d,ring)
             return
+        if d.covers:
+            from covers import covers
+            covers(b,d)
+            return
         rim=d.art.get('paint',{}).get('rim','black')
         ring(.485,.021,'#2c3037')
         ring(.467,.006,'#55585e')
@@ -304,50 +309,8 @@ def wheel_art(b,d,cover):
             a=math.pi*i/12
             b.oval(.5+.39*math.sin(a),.5+.39*math.cos(a),.006,.006,'#323334')
         return
-    outer=.49
-    modern=y>=2022
-    inner=.323 if modern else .265
-    for r,col in ((outer,'#28292b'),(outer-.017,'#303034'),(inner,'#0d0e10'),(inner+.013,'#2a2a2e')):
-        ring(r,.003,col)
-    if d.tyre=='pirelli':
-        text='PIRELLI'
-        other='P ZERO' if y>=2011 else text
-        ink=('#edece7' if y>=2026 else '#eed048') if y>=2011 else '#fff9e8'
-        if 2011<=y<2026:
-            ring(outer-.024,.009,ink)
-            ring(inner+.021,.009,ink)
-        arcs=67
-    elif d.tyre=='goodyear':
-        text='GOODYEAR'
-        other='EAGLE'
-        ink='#f2d854' if 1989<=y<=1998 else '#eeeddd'
-        arcs=89
-    else:
-        text=d.tyre.upper().replace('-',' ')
-        other='POTENZA' if d.tyre=='bridgestone' else text
-        ink='#f3f0e2'
-        arcs=113
-    rad=(inner+outer)/2
-    cap=.069 if modern else .105
-    b.arc_letters(text,-arcs/2,arcs/2,rad,cap,ink,'fast' if y<2011 else 'black')
-    b.arc_letters(other,180-arcs*.44,180+arcs*.44,rad,cap,ink,'fast')
-    if d.active:
-        # 2026 sidewalls use alternating chequered arcs, not solid compound rings.
-        for delta in (0,180):
-            for j in range(16):
-                a=delta+46+5.46*j
-                inner=rad-.0185 if j%2==0 else rad
-                annulus(b,inner,inner+.0188,a,a+5.31,ink)
-        annulus(b,rad+.035,rad+.041,-33.5,33.5,ink)
-        return
-    for s in (-1,1):
-        for r in (.005,.002):
-            b.oval(.5+rad*s,.5,r,r,'#9b9d92' if r>.003 else '#353631')
-        for j in range(28):
-            x=.5+rad*s
-            z=.49+.052+j*.0017
-            b.rect(x-.014,z,x+.014,z+.001,'#a5a69c' if j%5!=1 else '#29282c')
-    b.arc_letters('F1   '+str(d.year)+'   RACING',53,80,rad-.018,.015,'#626267','technical')
+    from rubber import tyre_art
+    tyre_art(b,d)
 
 
 def region_colors(d,alternate=False):
@@ -576,13 +539,17 @@ def graphic(b,part,d,pat,c,labels,alternate):
         if pat in ('sweep','wedge','diagonal','chevron','stripes'):
             b.path([(0,.92),(.85,.915),(1,.54),(1,1),(0,1)],other)
         b.mark(labels.get('front'),.531,.46,.613,.536)
-    elif part in ('flap','flapRear','rearWing','rearLogo'):
+    elif part in ('flap','flapRear','rearWing'):
         if pat=='stripes':
             b.rect(0,.9,1,.984,other)
         if part!='rearWing':
             b.mark(labels.get('rearBack' if part=='flapRear' else 'rear',labels.get('rear')),.5,.465,.827,.708)
         elif labels.get('lowerWing'):
             b.mark(labels.get('lowerWing'),.5,.46,.757,.66)
+    elif part=='rearLogo':
+        # Rear-facing auxiliary blades are usually left unlettered.
+        # Application of a second wordmark is a per-chassis decision.
+        return
     elif part=='rearEnd':
         if pat in ('chevron','diagonal','sweep','wedge'):
             b.path([(0,.72),(.91,1),(0,1)],other)
@@ -596,18 +563,11 @@ def graphic(b,part,d,pat,c,labels,alternate):
     elif part=='number':
         b.word(d.number,.5,.5,.94,.825,'fast',contrast(bg),bg)
     elif part=='dash':
-        b.rect(.012,.02,.988,.98,'#111821')
-        b.word('N',.5,.486,.283,.63,'technical','#9ad490')
-        b.word('000',.195,.25,.25,.239,'technical','#eeeeec')
-        b.word('BRAKE',.22,.62,.289,.13,'technical','#80adbe')
-        b.word('PIT',.816,.65,.235,.216,'technical','#ffbd5b')
-        for k in range(8):
-            b.rect(.708+k*.031,.179,.726+k*.031,.4,'#c7e68b' if k<5 else '#404347')
+        from instruments import digital
+        digital(b,d)
     elif part=='placard':
-        b.rect(.021,.048,.979,.952,'#18191d')
-        b.word(d.row['team'].upper(),.50,.237,.819,.183,'fast','#ecece9')
-        b.word(d.row['chassis'],.50,.506,.815,.215,'technical','#ecece9')
-        b.word(str(y),.5,.763,.518,.147,'technical','#c9cbc9')
+        from instruments import legends
+        legends(b,d)
     if team=='bar' and y==1999 and part=='nose':
         b.rect(.469,0,.531,1,'#59595d')
         for i in range(80):
@@ -629,19 +589,68 @@ def cell(n):
     return 1560+(n%10)*48,1660+(n//10)*48
 
 
+def paint_response(d,rgb,panel=None):
+    """Approximate the clear coat from the painted regions, not the whole car.
+
+    Preserve dielectric decals and unpainted black panels on metallic colours.
+    A smooth threshold keeps filtered antialiased edges from becoming bright
+    silver outlines. This affects specular response, never the printed colours.
+    """
+    r,g,b=rgb.astype(np.float32).transpose(2,0,1)
+    high=np.maximum(np.maximum(r,g),b)
+    low=np.minimum(np.minimum(r,g),b)
+    def ramp(x,start,end):
+        return np.clip((x-start)/(end-start),0,1)
+    y,t=d.year,d.team
+    satin=((t=='red-bull' and y>=2016) or (t=='ferrari' and 2019<=y<2026) or
+           (t=='mclaren' and y>=2019) or (t in ('alpine','haas','racing-bulls','kick-sauber') and y>=2022))
+    metal=np.full_like(high,18 if not satin else 14)
+    rough=np.full_like(high,(112 if t=='red-bull' else 103) if satin else 70 if y<2014 else 77)
+    def layer(alpha,gloss,flake):
+        rough[:]+=(gloss-rough)*alpha
+        metal[:]+=(flake-metal)*alpha
+    # Reflective silver sides on the West and later chrome McLarens. Mercedes
+    # retains a softer metallic sheen, with dark carbon towards the floor.
+    if (t=='mclaren' and 1997<=y<=2015) or t=='mercedes' or (t=='toro-rosso' and y>=2017):
+        silver=ramp(low,53,112)*ramp(low,244,218)*ramp(high-low,44,20)
+        if t=='mclaren' and y>=2006:
+            layer(silver,46,192)
+        else:
+            layer(silver,59 if t=='mercedes' else 62,137)
+    if t in ('jaguar','aston-martin'):
+        green=ramp(g-r,14,55)*ramp(g,43,82)*ramp(g,202,158)*ramp(g-b,-12,4)
+        layer(green,61 if t=='aston-martin' else 65,88 if t=='aston-martin' else 78)
+    if t in ('prost','sauber','toro-rosso','simtek') or (t=='red-bull' and y<2016):
+        blue=ramp(b-r,15,51)*ramp(b-g,4,36)
+        layer(blue,62,90 if t=='toro-rosso' and y>=2017 else 62)
+    if t=='jordan' and y==1996:
+        layer(ramp(r-b,45,65)*ramp(g,83,135)*ramp(b,60,80),60,118)
+    # Clear-cut, uncoated areas of the 2022+ cars. Keep a little specular rolloff
+    # on the exposed composite panels and around the ducts.
+    if y>=2022:
+        layer(ramp(high,49,22)*ramp(high-low,23,10),128,35)
+    layer(ramp(low,215,243),86 if satin else 76,11)
+    if panel:
+        # Alter the finish locally without repainting a livery or changing
+        # the reflectance of the remaining panels. A thin satin finish on
+        # the nose helps the fine marks survive grazing views in the game.
+        minimum=d.form.get('roughnessMin',{}).get(panel)
+        if minimum is None and panel=='nose' and t=='mercedes':
+            minimum=.334 if y>=2020 else .307
+        if minimum is not None:
+            if not .13<=minimum<=.73:
+                raise ValueError(f'{d.id} unreasonable finish for {panel}')
+            np.maximum(rough,minimum*255,out=rough)
+    return np.stack((np.full_like(low,255),rough,metal),-1).astype('uint8')
+
+
 def atlas(d,path,alternate=False):
     a={**d.art,**d.art.get('right',{})} if alternate else d.art
     colors=region_colors(d,alternate)
     pattern=a.get('pattern','solid')
     labels={**d.art.get('labels',{}),**a.get('labels',{})}
     atlas=Image.new('RGB',(2048*SCALE,2048*SCALE),'#161719')
-    # Modern satin finishes, earlier lacquer. Keep the albedo independent
-    # of the lighting environment and avoid chrome across every livery.
-    satin=d.year>=2017 and d.team in ('red-bull','ferrari','mclaren','alpine','haas','racing-bulls')
-    chrome=((d.team=='mclaren' and 2006<=d.year<=2015) or d.team=='mercedes' or
-            (d.team=='toro-rosso' and d.year>=2017))
-    enamel=(255,103 if satin else 82,37)
-    orm=Image.new('RGB',(2048,2048),enamel)
+    orm=Image.new('RGB',(2048,2048),(255,84,21))
     mask=ImageDraw.Draw(orm)
     from custom import draw
     ratios=panel_aspects(d)
@@ -653,6 +662,8 @@ def atlas(d,path,alternate=False):
         part=Image.new('RGB',(w,h),colors[k])
         brush=Brush(part,left,ratios.get(k))
         painted=draw(brush,k,d,colors,labels,alternate)
+        if painted:
+            d.drawn_panels.append(region+('+' if alternate else ''))
         if k=='frontFlap':
             if painted:d.paint_flap=True
         elif not painted:
@@ -662,17 +673,9 @@ def atlas(d,path,alternate=False):
         if k in ('tyre','wheelCover','dash','placard'):
             rough,metal={'tyre':(182,4),'wheelCover':(90,147),'dash':(56,73),'placard':(122,72)}[k]
             mask.rectangle([x,y,x1,y1],(255,rough,metal))
-        elif chrome:
-            # Silver paint is conductive. Keep colour graphics, the dark
-            # graphite panels and white type on their own clear-coat finish.
-            rgb=np.asarray(expanded.resize((x1-x,y1-y),Image.Resampling.BOX),dtype=np.int16)
-            high=rgb.max(axis=2)
-            low=rgb.min(axis=2)
-            sheen=(np.clip((low-55)/59,0,1)*np.clip((245-low)/20,0,1)*
-                   np.clip((42-high+low)/19,0,1))
-            intensity=147 if d.team=='mclaren' else 112
-            channels=np.stack((np.full_like(low,255),82-sheen*29,37+sheen*intensity),axis=-1)
-            orm.paste(Image.fromarray(channels.astype(np.uint8)),(x,y))
+        else:
+            rgb=np.asarray(expanded.resize((x1-x,y1-y),Image.Resampling.BOX))
+            orm.paste(Image.fromarray(paint_response(d,rgb,k)),(x,y))
     draw=ImageDraw.Draw(atlas)
     tiles={}
     for i,(k,color) in enumerate(colors.items()):
@@ -680,15 +683,16 @@ def atlas(d,path,alternate=False):
         if x+48>2048 or y+48>2048:
             raise ValueError('Palette overflow')
         draw.rectangle((x*SCALE,y*SCALE,(x+48)*SCALE,(y+48)*SCALE),fill=color)
-        _,rough,metal=SWATCH.get(k,(None,enamel[1]/255,enamel[2]/255))
-        if chrome and k not in SWATCH:
-            rgb=ImageColor.getrgb(color)
-            if min(rgb)>=110 and max(rgb)<247 and max(rgb)-min(rgb)<38:
-                rough,metal=.212,.716 if d.team=='mclaren' else .567
-        mask.rectangle((x,y,x+48,y+48),fill=(255,int(rough*255),int(metal*255)))
+        if k in SWATCH:
+            _,rough,metal=SWATCH[k]
+            value=(255,int(rough*255),int(metal*255))
+        else:
+            single=np.array(ImageColor.getrgb(color)[:3]).reshape((1,1,3))
+            value=tuple(int(c) for c in paint_response(d,single)[0,0])
+        mask.rectangle((x,y,x+48,y+48),fill=value)
         tiles[k]=((x+24)/2048,1-(y+24)/2048)
     atlas.save(path/'coachwork.png',compress_level=2)
-    orm.resize((1024,1024) if chrome else (512,512),Image.Resampling.BOX).save(path/'finish.png')
+    orm.resize((1024,1024),Image.Resampling.BOX).save(path/'finish.png',compress_level=2)
     return tiles
 
 
@@ -709,4 +713,4 @@ def panel_aspects(d):
             'frontFlap':(d.wingF/2-.244)/.268 if d.art.get('paint',{}).get('spanFlaps') else
                         3.93 if d.year<1997 else 5.38 if d.year<2009 else 7.72 if not d.active else 6.05,
             'rearWing':d.wingR/.239, 'flap':d.wingR/.19,'flapRear':d.wingR/.19,
-            'rearLogo':d.wingR/.207,'headrest':3.79}
+            'rearLogo':d.wingR/.207,'headrest':3.79,'placard':1.50,'dash':2.17}

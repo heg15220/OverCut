@@ -11,9 +11,12 @@ from paint.modern.kannapolis import first
 from paint.modern.grove import martini
 from paint.modern.marks import CARBON, PAPER, arc, icon, panel_seams, row, supplier, wash
 from paint.modern.scuderia import hybrid
+from paint.modern.trim import trim
 
 
 def draw(b, part, d, c, l, alternate):
+    if trim(b,part,d,c):
+        return True
     painter = {
         'ferrari': hybrid,
         'williams': martini,

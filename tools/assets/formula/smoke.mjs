@@ -20,7 +20,12 @@ const output=path.join(folder,'bundle.js');
 const option=(flag,otherwise)=>process.argv.includes(flag)?process.argv[process.argv.indexOf(flag)+1].split(','):otherwise;
 const levels=option('--levels',['hero','lod0','lod1','lod2']);
 const views=option('--views',['hero','eye','back']);
-const ids=process.argv.slice(3).filter(id=>/^\d{4}-[a-z0-9-]+$/.test(id));
+const installed=process.argv.includes('--installed');
+const catalog=JSON.parse(fs.readFileSync(path.join(here,'catalog.json'),'utf8'));
+const idsOnDisk=new Set(catalog.filter(x=>x.entered&&!x.existing).map(x=>x.id));
+const ids=process.argv.includes('--all')?catalog.filter(row=>!row.existing).map(row=>row.id):process.argv.slice(3)
+  .filter(id=>/^\d{4}(-[a-z0-9-]+)?$/.test(id))
+  .flatMap(id=>id.length===4?catalog.filter(x=>x.year===+id&&!x.existing).map(x=>x.id):[id]);
 if(!ids.length)throw Error('At least one car required');
 const files=new Map([['/bundle.js',output]]);
 for(const base of ['basis_transcoder.js','basis_transcoder.wasm']){
@@ -29,7 +34,10 @@ for(const base of ['basis_transcoder.js','basis_transcoder.wasm']){
 for(const id of ids)for(const level of levels){
   if(!/^(?:hero|lod[012])$/.test(level))throw Error('Level');
   const name=id+'.'+level+'.glb';
-  files.set('/cars/'+name,path.join(cache,stage,id,'web',name));
+  const file=installed&&idsOnDisk.has(id)?
+    path.join(front,'public/manager-assets/cars/formula',id.slice(0,4),name):path.join(cache,stage,id,'web',name);
+  if(!fs.existsSync(file))throw Error('Finish packing '+name+' before testing it');
+  files.set('/cars/'+name,file);
 }
 const bundler=webpack({
   context:front,mode:'development',devtool:false,entry:path.join(here,'smoke-entry.mjs'),
@@ -63,21 +71,34 @@ try{
   const page=await browser.newPage({viewport:{width:1240,height:670}});
   const failures=[];
   page.on('pageerror',err=>{console.error(err.message);failures.push(err.message)});
-  page.on('console',msg=>{if(msg.type()==='error')console.error(msg.text().slice(0,550))});
+  page.on('console',msg=>{if(msg.type()==='error'){console.error(msg.text().slice(0,550));failures.push(msg.text())}});
   await page.goto('http://127.0.0.1:'+server.address().port+'/');
   await page.waitForFunction(()=>window.inspectVehicle!==undefined,undefined,{timeout:10000});
-  for (const id of ids) {
+  for (const [i,id] of ids.entries()) {
+    if(i>0&&i%12===0){
+      await page.reload();
+      await page.waitForFunction(()=>window.inspectVehicle!==undefined,undefined,{timeout:15000});
+    }
     const dir=path.join(cache,stage,id);
     const spec=JSON.parse(fs.readFileSync(path.join(dir,'geometry.json')));
+    const delivery=JSON.parse(fs.readFileSync(path.join(dir,'delivery.json')));
     if(spec.id!==id)throw Error('Mismatched geometry');
+    const records=[];
     for(const level of levels){
-      const params={spec,level,views:level===levels[0]?views:['hero']};
+      const params={spec,level,views:level===levels[0]?views:['hero'],installed:installed&&idsOnDisk.has(id)};
       const {shots,stat}=await page.evaluate(opts=>window.inspectVehicle(opts),params);
+      if(!stat.sha256.startsWith(delivery[level].sha256)||stat.bytes!==delivery[level].bytes)
+        throw Error('WebGL loaded different bytes for '+id+' '+level);
       for(const [name,data] of Object.entries(shots)){
         fs.writeFileSync(path.join(dir,'webgl-'+level+'-'+name+'.png'),Buffer.from(data,'base64'));
       }
       console.log(JSON.stringify(stat));
+      records.push(stat);
     }
+    if(failures.length)throw Error(failures.join('; '));
+    fs.writeFileSync(path.join(dir,installed?'webgl-installed.json':'webgl-check.json'),JSON.stringify({
+      files:delivery,records,views
+    },null,2));
   }
   if(failures.length)throw Error(failures.join('; '));
 }finally{

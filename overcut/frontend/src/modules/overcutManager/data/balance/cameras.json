@@ -173,7 +173,7 @@
     "garage": { "ahead": 9, "up": 2.4, "lookUp": 0.6, "fovDeg": 45, "status": "current", "source": "previous (Race3D.js, plano del coche en su garaje)" }
   },
   "aeroFlaps": {
-    "$comment": "RF-3D-02/04/05, RF-SIM-05/08, SRS §6.2: alerones móviles de la vista 3D (three/aeroFlaps.js, three/carBody.js, three/carModel.js, three/Race3D.js). La aleta superior trasera gira sobre su borde de salida y su borde de ataque sube hasta el hueco reglamentario (gapMm), con el ángulo asin(hueco/cuerda de la aleta del modelo). 2026: aero activa, aleta trasera y aletas delanteras. Antes de 2011 no hay fila: el alerón es una pieza. Lo que se abre lo dice el motor en cada coche del snapshot (wingOpen, frontWingOpen 0..1); sin ellos, cerrado.",
+    "$comment": "RF-3D-02/04/05, RF-SIM-05/08, SRS §6.2. Los GLB de Blender con apertura calibrada usan su bisagra y la separación entre superficies. En los demás se aproxima el giro por asin(hueco/cuerda). El motor manda wingOpen y frontWingOpen de 0 a 1. Antes de 2011 las piezas permanecen fijas.",
     "openSec": 0.35,
     "closeSec": 0.25,
     "timingStatus": "pending",
@@ -182,9 +182,10 @@
     "maxRearAngleStatus": "pending",
     "maxRearAngleSource": "HUD-PIT HP-3 (§4.6 test 2: ángulo máximo < 25°), NV: tope del giro del flap trasero. Las cuerdas medidas en los GLB (data/car-flaps.json, 0,08-0,44 m) y la del elemento superior del procedural de 2026 son más cortas que la real en muchos modelos y asin(hueco/cuerda) pasaría de 25° (hasta 67°); con el tope el borde de ataque sube cuerda·sin(0,43) en vez del hueco reglamentario. Por verificar con imágenes de TV del giro real del flap.",
     "byEra": [
-      { "from": 2011, "to": 2018, "kind": "drs", "rear": { "gapMm": 50 }, "front": null, "status": "pending", "source": "FIA Formula One Technical Regulations 2011, art. 3.18 (hueco máximo de 50 mm entre los elementos del alerón trasero con el DRS abierto); pending citar el apartado exacto" },
-      { "from": 2019, "to": 2025, "kind": "drs", "rear": { "gapMm": 85 }, "front": null, "status": "pending", "source": "FIA Formula One Technical Regulations 2019 (el hueco del DRS sube a 85 mm con el alerón trasero más ancho); pending citar el artículo exacto" },
-      { "from": 2026, "to": 2100, "kind": "activeAero", "rear": { "gapMm": 85 }, "front": { "angleRad": 0.14 }, "status": "pending", "source": "NV: aero activa de 2026 (aletas trasera y delanteras se aplanan en recta, SRS §6.2); hueco trasero y giro delantero sin verificar contra el reglamento técnico FIA 2026" }
+      { "from": 2011, "to": 2013, "kind": "drs", "rear": { "gapMm": 50 }, "front": null, "status": "sourced", "source": "FIA Formula One Technical Regulations 2011 y 2013, art. 3.10.2. Separación máxima con DRS de 50 mm. https://argent.fia.com/web/fia-public.nsf/2B2B158DE64879C7C12578C0004B1DF6/%24FILE/2011_F1__TECHNICAL_REGULATIONS_30-06-2011.pdf#page=12" },
+      { "from": 2014, "to": 2018, "kind": "drs", "rear": { "gapMm": 65 }, "front": null, "status": "sourced", "source": "Formula 1, cambio a 65 mm en 2014. FIA 2015 art. 3.10.1 y 2017 art. 3.6.3. https://www.formula1.com/en/latest/article/a-racing-revolution-understanding-2014s-technical-regulations.1bTbN3OAEksY00PVE62KvC.1bTbN3OAEksY00PVE62KvC https://www.fia.com/sites/default/files/2017_technical_regulations_2017-03-09_1.pdf#page=23" },
+      { "from": 2019, "to": 2025, "kind": "drs", "rear": { "gapMm": 85 }, "front": null, "status": "sourced", "source": "FIA 2019, art. 3.6.3 y 2024, art. 3.15.15, separación máxima de 85 mm con DRS. https://api.fia.com/sites/default/files/2019_technical_regulations_-_2019-03-12.pdf#page=26 https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf#page=44" },
+      { "from": 2026, "to": 2100, "kind": "activeAero", "rear": { "gapMm": 85 }, "front": { "angleRad": 0.14 }, "status": "pending", "source": "FIA C3.10.10 y C3.11.6. Dos posiciones con reducción de incidencia. Los GLB calibrados giran alrededor de sus apoyos. Los 85 mm y 0,14 rad son solo valores visuales de reserva para vehículos sin cota de giro. https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf#page=35" }
     ]
   },
   "driverEye": {

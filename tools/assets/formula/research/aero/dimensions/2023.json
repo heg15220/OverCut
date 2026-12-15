@@ -1,0 +1,418 @@
+{
+  "2023-alfa-romeo-c43": {
+    "sources": [
+      "https://www.auto-motor-und-sport.de/formel-1/neuer-alfa-romeo-sauber-c43-f1-saison-2023/",
+      "https://www.motorsport.com/f1/news/f1-tech-review-alfa-romeo-slide/10561345/",
+      "https://www.formula1.com/en/latest/article/seidl-sets-clear-long-term-goals-for-sauber-as-he-bids-to-make-team.2PoAJFWjn5Qonm5ixePdPl",
+      "https://www.formula1.com/en/latest/article/first-look-alfa-romeo-show-off-2023-c43-f1-car-with-striking-new-livery.3eyobBgMrif9zCCJat7zTK"
+    ],
+    "photo": {
+      "wingR": [
+        1195,
+        80,
+        2
+      ],
+      "topR": [
+        995,
+        85,
+        2
+      ],
+      "trackFront": [
+        1575,
+        47,
+        3
+      ],
+      "trackRear": [
+        1545,
+        88,
+        2
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Axle outside estimate in mm, not tread width. Pixel distances at the tyres and foil tips. Extra pairs use the stated projection, including the vertical rear tyre for topR. No perspective rectification. Sourced constraints supersede conflicting images.",
+      "breadthMm": [
+        1997,
+        1977
+      ],
+      "frontRef": [
+        0,
+        "ff1d688b9212a473"
+      ],
+      "rearRef": [
+        1,
+        "f674cdac590bf9b0"
+      ],
+      "tyreSpanPx": [
+        548,
+        576
+      ],
+      "projectedSpanPx": [
+        573,
+        455
+      ],
+      "rearTyreHeightPx": 197,
+      "rearProjectedHeightPx": 234,
+      "supplement": {
+        "wingR": [
+          {
+            "ref": [
+              2,
+              "de82c6a95c0684c6"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              420,
+              254
+            ]
+          }
+        ],
+        "topR": [
+          {
+            "ref": [
+              2,
+              "de82c6a95c0684c6"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              146,
+              202
+            ]
+          }
+        ]
+      }
+    },
+    "note": "Use plan for rear span and profile for crown. The wide-angle garage shot exaggerates span.",
+    "rearProfile": {
+      "rearFramePx": [
+        44,
+        34,
+        32
+      ],
+      "centreMm": 186,
+      "flapMm": 114,
+      "bowlMm": 49,
+      "ramp": [
+        0.55,
+        0.88
+      ]
+    },
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          3,
+          "28ea2a4bf02f88ec"
+        ],
+        "view": "plan",
+        "spanPx": [
+          183,
+          0
+        ],
+        "wheelbasePx": 414,
+        "wheelbaseMm": 3565
+      },
+      "trackRear": {
+        "ref": [
+          2,
+          "de82c6a95c0684c6"
+        ],
+        "view": "race",
+        "spanPx": [
+          316,
+          -22
+        ],
+        "diametersPx": [
+          146,
+          146
+        ],
+        "projectedDiameterMm": 713
+      }
+    }
+  },
+  "2023-haas-vf-23": {
+    "sources": [
+      "https://nl.motorsport.com/f1/news/haas-update-austin-voortgekomen-uit-ontwikkeling-voor-2024/10523029/",
+      "https://lat.motorsport.com/f1/news/analisis-tecnico-f1-2023-haas/10561149/",
+      "https://www.the-race.com/formula-1/what-is-the-ata-f1s-qualifying-format-tweak-explained/"
+    ],
+    "photo": {
+      "wingF": [
+        2010,
+        75,
+        0
+      ],
+      "wingR": [
+        1205,
+        60,
+        2
+      ],
+      "topR": [
+        990,
+        85,
+        2
+      ],
+      "trackFront": [
+        1555,
+        89,
+        0
+      ],
+      "trackRear": [
+        1520,
+        71,
+        2
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Axle outside estimate in mm, not tread width. Pixel distances at the tyres and foil tips. Extra pairs use the stated projection, including the vertical rear tyre for topR. No perspective rectification. Sourced constraints supersede conflicting images.",
+      "breadthMm": [
+        2000,
+        1980
+      ],
+      "frontRef": [
+        0,
+        "30af3f5818849e4c"
+      ],
+      "rearRef": [
+        1,
+        "bb053b6ef0f08b67"
+      ],
+      "tyreSpanPx": [
+        423,
+        null
+      ],
+      "projectedSpanPx": [
+        425,
+        372
+      ],
+      "rearTyreHeightPx": null,
+      "rearProjectedHeightPx": null,
+      "supplement": {
+        "wingR": [
+          {
+            "ref": [
+              2,
+              "6e7231227b121429"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              443,
+              270
+            ]
+          }
+        ],
+        "topR": [
+          {
+            "ref": [
+              2,
+              "6e7231227b121429"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              156,
+              214
+            ]
+          }
+        ]
+      }
+    },
+    "note": "Right pit tyre partly blocked by a mechanic and diameters differ. Do not use the uncorrected three-quarter view.",
+    "rearProfile": {
+      "rearFramePx": [
+        50,
+        34,
+        34
+      ],
+      "centreMm": 194,
+      "flapMm": 120,
+      "bowlMm": 56,
+      "ramp": [
+        0.48,
+        0.9
+      ]
+    },
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          0,
+          "30af3f5818849e4c"
+        ],
+        "view": "race",
+        "spanPx": [
+          335,
+          0
+        ],
+        "diametersPx": [
+          157,
+          150
+        ],
+        "projectedDiameterMm": 713
+      },
+      "trackRear": {
+        "ref": [
+          2,
+          "6e7231227b121429"
+        ],
+        "view": "race",
+        "spanPx": [
+          334,
+          0
+        ],
+        "diametersPx": [
+          155,
+          158
+        ],
+        "projectedDiameterMm": 713
+      }
+    }
+  },
+  "2023-williams-fw45": {
+    "sources": [
+      "https://lat.motorsport.com/f1/news/williams-f1-destaca-colapinto-test-abu-dhabi/10553627/",
+      "https://motorsportsace.com/2023/06/19/10-things-we-learned-at-the-2023-f1-canadian-grand-prix/",
+      "https://www.the-race.com/formula-1/what-williamss-nadir-really-says-about-its-2023-f1-form/"
+    ],
+    "photo": {
+      "wingF": [
+        2010,
+        75,
+        0
+      ],
+      "wingR": [
+        1235,
+        60,
+        2
+      ],
+      "topR": [
+        995,
+        85,
+        2
+      ],
+      "trackFront": [
+        1620,
+        68,
+        0
+      ],
+      "trackRear": [
+        1535,
+        77,
+        2
+      ]
+    },
+    "projection": {
+      "sampling": "Full frame fitted to 739 x 393 px. Axle outside estimate in mm, not tread width. Pixel distances at the tyres and foil tips. Extra pairs use the stated projection, including the vertical rear tyre for topR. No perspective rectification. Sourced constraints supersede conflicting images.",
+      "breadthMm": [
+        2000,
+        1980
+      ],
+      "frontRef": [
+        0,
+        "7607683328c2a15f"
+      ],
+      "rearRef": [
+        1,
+        "6487ca20534f2869"
+      ],
+      "tyreSpanPx": [
+        447,
+        474
+      ],
+      "projectedSpanPx": [
+        449,
+        333
+      ],
+      "rearTyreHeightPx": 158,
+      "rearProjectedHeightPx": 198,
+      "supplement": {
+        "wingR": [
+          {
+            "ref": [
+              2,
+              "339708ff2ccec97d"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              423,
+              264
+            ]
+          }
+        ],
+        "topR": [
+          {
+            "ref": [
+              2,
+              "339708ff2ccec97d"
+            ],
+            "view": "race",
+            "dimensionPx": [
+              148,
+              205
+            ]
+          }
+        ]
+      }
+    },
+    "note": "Strong garage perspective. Rear span/height from other angles.",
+    "rearProfile": {
+      "rearFramePx": [
+        36,
+        27,
+        24
+      ],
+      "centreMm": 181,
+      "flapMm": 114,
+      "bowlMm": 47,
+      "ramp": [
+        0.51,
+        0.91
+      ]
+    },
+    "trackReadings": {
+      "frame": [
+        739,
+        393
+      ],
+      "method": "Distance between the wheel centres at half height on each axle. In plan the lateral distance is scaled against the axle spacing, otherwise the two local tyre diameters set scale. Race shots allow 7 mm of contact deflection, a visual estimate. Errors include angle, suspension, tyre bulge and perspective. The cropped A522 rear view uses the two inboard edges and an estimated section.",
+      "trackFront": {
+        "ref": [
+          0,
+          "7607683328c2a15f"
+        ],
+        "view": "race",
+        "spanPx": [
+          359,
+          0
+        ],
+        "diametersPx": [
+          157,
+          159
+        ],
+        "projectedDiameterMm": 713
+      },
+      "trackRear": {
+        "ref": [
+          2,
+          "339708ff2ccec97d"
+        ],
+        "view": "race",
+        "spanPx": [
+          321,
+          0
+        ],
+        "diametersPx": [
+          148,
+          150
+        ],
+        "projectedDiameterMm": 713
+      }
+    }
+  }
+}

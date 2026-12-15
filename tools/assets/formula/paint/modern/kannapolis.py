@@ -156,8 +156,12 @@ def first(b, part, d, c):
             b.path([(0,.113),(.358,.136),(.446,.276),(.69,.276),(.798,.48),(.103,.48)],red)
             pin(b,[(.108,.484),(.803,.484),(.711,.269)],'#A0151E',.011)
     elif part in ('flap','rearWing'):
-        b.clear(red if y<2018 else dark)
+        b.clear(red if y==2016 and part=='flap' else dark)
         if part=='flap':
+            if y==2017:
+                # The thin flash runs behind the outlined logotype, with
+                # carbon visible above and below it on the launch wing.
+                b.rect(0,.325,1,.565,red)
             if y!=2018:
                 haas(b,.5,.472,.922,.963,dark)
             haas(b,.5,.472,.894,.888,PAPER)

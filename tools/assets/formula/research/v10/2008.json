@@ -19,7 +19,8 @@
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "Bridgestone",
@@ -44,7 +45,7 @@
       "chimney",
       "pod-winglets"
     ],
-    "notes": "STR2B del inicio de 2008, antes de la introducción del STR3 en Mónaco. El reposacabezas es más alto y la suspensión delantera se modifica en los ensayos de Barcelona. Mantiene el gran toro rojo a pinceladas blancas sobre el azul oscuro del STR2, cuernos azules y la punta dorada. La base del arco se estrecha en las hendiduras para refrigeración. La toma elevada posterior y dos delanteras sobre el circuito de Barcelona fijan la planta parcial. Batalla aproximada del STR2 contrastada con el perfil del Bourdais de pruebas, unos 391 px entre ejes por 82 de rueda.",
+    "notes": "STR2B del inicio de 2008, antes de la introducción del STR3 en Mónaco. El reposacabezas es más alto y la suspensión delantera se modifica en los ensayos de Barcelona. Mantiene el gran toro rojo a pinceladas blancas sobre el azul oscuro del STR2, cuernos azules y la punta dorada. La base del arco se estrecha en las hendiduras para refrigeración. La toma elevada posterior y dos delanteras sobre el circuito de Barcelona fijan la planta parcial. Batalla aproximada del STR2 contrastada con el perfil del Bourdais de pruebas, unos 391 px entre ejes por 82 de rueda. La inscripción fina al pie del endplate trasero se representa con trazos, al no ser legible la firma de la foto. El nombre y el dorsal corresponden a Bourdais en el STR2B de 2008. Se conserva la cifra 14, pero la carrocería se comparte en el juego y no imprime ningún apellido. En el frontal de Barcelona se distingue el puente de trazo plano, con Red Bull en blanco y rojo sobre las palas oscuras y un segundo labio corto en los extremos. Se conserva el filete de llanta en dorado y la T amarilla de esa vista.",
     "wheelbaseEstimateM": 3.1,
     "sources": [
       {
@@ -139,6 +140,19 @@
         "url": "https://en.wikipedia.org/wiki/Toro_Rosso_STR2",
         "views": [],
         "note": "Evoluciones del chasis para 2008, reposacabezas y suspensión."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery_shortcut.php?event=2008_02&page=1&shortcut=toro+rosso",
+        "views": [],
+        "note": "Ensayos de pretemporada en Barcelona."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2008_02&page=4#2008_02_183",
+        "views": [
+          "front",
+          "front3q"
+        ],
+        "note": "Barcelona 2008. Toma casi frontal con puente, garras laterales, arco de la toma y puntera oro."
       }
     ]
   },
@@ -162,7 +176,8 @@
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "base",
-      "rim": "silver"
+      "rim": "silver",
+      "spanFlaps": true
     },
     "labels": {
       "side": "Panasonic",
@@ -185,7 +200,7 @@
       "chimney",
       "pod-winglets"
     ],
-    "notes": "TF108 de inicio de temporada, antes de la aleta prolongada. El frontal se aplana y ensancha sobre el plano principal de borde ondulado. Deflectores que descienden de los hombros y grandes canalizaciones blancas bajo el volumen rojo. Los trazos rojos en la zona delantera son irregulares y se cortan antes de la antena. Plano superior y laterales de alerón blanco, Panasonic en azul, DENSO y TOYOTA en rojo. Las últimas vistas muestran la ampliación de la aleta a lo largo del campeonato. El equipo confirma un cambio de batalla. Se estima en 3,14 m desde la longitud oficial, por proporciones de 502/738 y 527/782 px en dos vistas de perfil.",
+    "notes": "TF108 de inicio de temporada, antes de la aleta prolongada. El frontal se aplana y ensancha sobre el plano principal de borde ondulado. Deflectores que descienden de los hombros y grandes canalizaciones blancas bajo el volumen rojo. Los trazos rojos en la zona delantera son irregulares y se cortan antes de la antena. Plano superior y laterales de alerón blanco, Panasonic en azul, DENSO y TOYOTA en rojo. Las últimas vistas muestran la ampliación de la aleta a lo largo del campeonato. El equipo confirma un cambio de batalla. Se estima en 3,14 m desde la longitud oficial, por proporciones de 502/738 y 527/782 px en dos vistas de perfil. La variante de Barcelona lleva puente completo por sobre el morro con el centro muy estrecho y el retorno doble en la base de las derivas. KDDI y la B de Bridgestone se distinguen sobre el rojo sin dorsal de competición en ese panel concreto.",
     "lengthM": 4.636,
     "widthM": 1.8,
     "wheelbaseEstimateM": 3.14,

@@ -48,18 +48,20 @@ def secondary_diffuser(d,p,s,end,lower):
 
 def floor(d):
     p=d.part('Floor • plank and diffuser')
+    if d.venturi:
+        from undertray import modern_floor
+        return modern_floor(d,p)
     H=d.floorZ
     narrow=.285 if d.year<1994 else .244
     start=d.wb-(.393 if d.year>1993 else .533)
-    width=min(d.width/2-.133,d.podHalf+(.145 if d.venturi else .068 if d.year>=1999 else .023))
+    width=min(d.width/2-.133,d.podHalf+(.068 if d.year>=1999 else .023))
     x0=d.width/2-d.tyreR-.068
     bat=d.feature('five-arch-diffuser')
     end_y=d.tailY+.16
-    # Ground effect tunnels start at the kick-line of the floor. The modelled edges
-    # return into the throat, with a different diffuser angle for each generation.
+    # Flat or stepped floor with the diffuser beginning at the kick line.
     for s in SIDES:
         edge=[]
-        for y,w,up in ((d.tailY+.16,x0-.05,.182 if d.venturi else .133),
+        for y,w,up in ((d.tailY+.16,x0-.05,.133),
                        (-.146,x0,.098),(0,x0,.056),(.168,x0,.024),
                        (.285,x0+.044,.012),(.38,width-.03,.001),
                        (.436,width,0),(.60,width-.009,0),
@@ -69,19 +71,15 @@ def floor(d):
             if edge and y<=edge[-1][0]:
                 continue
             edge.append((y,w,up))
-        edge=spline(edge,d.level(4,2,1))
+        if d.year==2021 and 'floor21' in d.form:
+            from paint.modern.turning import floor_outline
+            edge=floor_outline(d,edge)
+        else:
+            edge=spline(edge,d.level(4,2,1))
         exterior,under=[],[]
         for y,w,kick in edge:
             vert=H+kick+d.rake*max(.0,d.wb*.74-y)
-            # Ground-effect channels curve in two directions, with a raised outboard shoulder.
-            arch=0
-            if d.venturi:
-                arch=.029+.088*smooth((y-d.podY+.424)/.587)+.031*smooth((.5-y)/.6)
-            if y>start-.14:
-                arch*=sat((start+.074-y)/.214)
-            shape=[(0,vert),(min(.33*w,max(.242*w,.147)),vert),(min(.361*w,max(.301*w,.152)),vert+.001),(.39*w,vert+arch*.48),
-                   (.516*w,vert+arch*.82),(.69*w,vert+arch),(.816*w,vert+arch*.711),
-                   (.928*w,vert+arch*.23),(.99*w,vert+.003),(w,vert+.005)]
+            shape=[(0,vert),(.241*w,vert),(.687*w,vert),(.99*w,vert+.003),(w,vert+.005)]
             if 1995<=d.year<=2021:
                 # The lateral reference plane is flat. Only the inboard edge of
                 # the step is bevelled; the outer shoulder must not form a tunnel.
@@ -110,6 +108,11 @@ def floor(d):
             exterior.append(row)
             under.append([(x,y,z-.013) for x,y,z in row])
         p.grid('weave',exterior,flip=s<0,tile=(6,19))
+        # Reference plane at the centreline. Use it for the chassis bond and
+        # the early flat-bottom sidepod returns, including the diffuser kick.
+        if s>0:
+            d.guide['floor']=[row[0][1:] for row in exterior]
+            d.guide['channels']=under
         p.grid('carbon',under,flip=s>0,shade=lambda p,u,v:.55+.36*u)
         p.grid('raw',[[b[-1],a[-1]] for a,b in zip(exterior,under)],flip=s>0)
         for k in (0,-1):
@@ -129,7 +132,7 @@ def floor(d):
             p.grid('carbon',[[(x,y,z-.008) for x,y,z in row] for row in rim],flip=s>0)
             p.hose('raw',rim[0],.0037,steps=6)
         if d.year>=1995:
-            passages=d.form.get('diffuserWays',6 if d.feature('extra-diffuser-strakes') else 5 if d.venturi else 4)
+            passages=d.form.get('diffuserWays',6 if d.feature('extra-diffuser-strakes') else 4)
             for j in range(1,passages):
                 outward=x0*(j/passages)
                 path=[]
@@ -142,17 +145,10 @@ def floor(d):
                 p.grid('carbon',[[(x+.004*s,y,z) for x,y,z in row] for row in path],flip=s<0)
                 if d.lod==0:
                     p.hose('raw',[r[0] for r in path],.0025,5)
-            if d.venturi:
-                for j in range(4):
-                    x=.347+j*.11
-                    path=[]
-                    for u in samples(7):
-                        path.append([(s*(x+.046*(1-u)**1.37),d.podY+u*.285-.182,z)
-                                     for z in (H-.008,H+.145+.048*u)])
-                    p.grid('weave',path,flip=s>0)
-                    p.grid('raw',[[(x+.004*s,y,z) for x,y,z in row] for row in path],flip=s<0)
-                    p.hose('carbon',[r[-1] for r in path],.0042,6)
-            if d.year>=2017 and d.lod<2:
+            if d.year==2021 and 'floor21' in d.form:
+                from paint.modern.turning import edge_devices
+                edge_devices(d,p,s,exterior)
+            elif d.year>=2017 and d.lod<2:
                 # Notched edge, fences and their stays. These are geometry, not painted lines.
                 y0=.54
                 y1=d.podY-.132
@@ -208,6 +204,75 @@ def floor(d):
                 p.rod('brushed',(0,yy,h-.0115),(0,yy,h-.004),.044,steps=20)
                 p.rod('shadow',(0,yy,h-.012),(0,yy,h-.0114),.024,steps=20)
                 p.rod('steel',(0,yy,h-.0124),(0,yy,h-.012),.013,steps=6)
+
+
+def floor_at(d,y):
+    line=d.guide['floor']
+    for (lo,z),(hi,h) in zip(line,line[1:]):
+        if y<=hi:
+            return mix(z,h,ratio(y,lo,hi))
+    return line[-1][1]
+
+
+def tray_z(d,x,y):
+    """Underside of the floor at a given lateral and longitudinal station.
+    Interpolate the actual loft in both directions. The inboard and outboard
+    lips of a diffuser have very different clearance to the suspension.
+    """
+    rows=d.guide['channels']
+    if not rows[0][0][1]<=y<=rows[-1][0][1]:
+        return 0.
+    x=abs(x)
+    i,j=0,len(rows)-1
+    while j-i>1:
+        k=(i+j)//2
+        if y<rows[k][0][1]:
+            j=k
+        else:
+            i=k
+    a,b=rows[i],rows[j]
+    f=ratio(y,a[0][1],b[0][1])
+    i,j=0,len(a)-1
+    def pos(k):
+        return mix(a[k][0],b[k][0],f)
+    if x>pos(j):
+        return 0.
+    while j-i>1:
+        k=(i+j)//2
+        if x<pos(k):
+            j=k
+        else:
+            i=k
+    return mix(mix(a[i][2],b[i][2],f),mix(a[j][2],b[j][2],f),ratio(x,pos(i),pos(j)))
+
+
+def land(d,ring):
+    """Set the local lower return down into the upper carbon laminate."""
+    return [(x,y,max(z,tray_z(d,x,y)+.005)) if z<.295 else (x,y,z) for x,y,z in ring]
+
+
+def lower_cell(d,p):
+    """Lower monocoque and sump follow the actual, raked reference plane.
+
+    The roll hoop and cockpit lofts terminate at independent bulkheads. Bridge
+    the daylight to the undertray without closing the undercuts or tunnels.
+    """
+    start=min(d.dashY+.012,d.guide['floor'][-1][0]-.003)
+    sections=[(.062,.087),(.236,.118),(.431,.151),(d.backY-.245,.159),
+              (d.backY-.047,.193),(d.headY+.233,.201),(start-.115,.166),(start,.084)]
+    spans=spline(sorted(sections),d.level(4,2,1))
+    ys=sorted({y for y,w in spans}|{y for y,_ in d.guide['floor'] if .062<y<start})
+    for s in SIDES:
+        rows=[]
+        for y in ys:
+            w=next(mix(a[1],b[1],ratio(y,a[0],b[0])) for a,b in zip(spans,spans[1:]) if a[0]<=y<=b[0])
+            z=floor_at(d,y)-.003
+            roof=max(.154,z+.03)
+            rows.append([(x*s,y,h) for x,h in ((0,z),(.91*w,z),(.978*w,z+.006),
+                         (w,z+.018),(w,roof-.011),(.965*w,roof),(0,roof))])
+        p.grid('weave',rows,flip=s>0,tile=(3.1,14.7),shade=lambda q,u,v:.47+.19*sin(pi*u))
+        for i in [0,-1]:
+            p.poly('carbon',rows[i],flip=(i==0)==(s<0))
 
 
 def pod_stations(d):
@@ -277,7 +342,9 @@ def pod_stations(d):
         form=[(f[0],w,f[2],f[3],f[4],max(.158,f[5]-.051),f[6]) for f,w in zip(form,widths)]
     if d.feature('short-upper-floor'):
         form=[(f[0]+max(0.,(k*.55-f[0])/(k*.55))*.22,*f[1:]) for f in form]
-    stations=spline(sorted(form),d.level(5,3,1))
+    # Keep vents, opening lips and mirror supports on individually measured
+    # shoulders by using their sections before interpolation.
+    stations=spline(sorted(d.form.get('podTrace',form)),d.level(5,3,1))
     for frac in d.form.get('sidePort',[])[:2]:
         target=frac*k
         for i,(a,b) in enumerate(zip(stations,stations[1:])):
@@ -289,6 +356,9 @@ def pod_stations(d):
 
 
 def pod_section(d,s,st):
+    if d.form.get('deltaRoof'):
+        from paint.classic.bodywork import modena_section
+        return modena_section(d,s,st)
     y,w,b,t,n,inner,scoop=st
     height=t-b
     size=w-inner
@@ -344,6 +414,9 @@ def side_cooling(d,p,s,rings,stations,uv):
     if a>=b:
         raise ValueError('Check radiator opening '+d.id)
     i,j=(11,16) if d.feature('delta-sidepods') else (10,16) if exposed else (11,15)
+    i,j=d.form.get('portSpan',(i,j))
+    if not 10<=i<j<=16:
+        raise ValueError('Check radiator height '+d.id)
     skin(rings[:a+1])
     skin(rings[b:])
     if i>10:
@@ -355,17 +428,21 @@ def side_cooling(d,p,s,rings,stations,uv):
     inset=d.form.get('portDepth',.019 if exposed else min(.087,length*.284))
     # Slightly canted core, front edge deeper than the rear edge.
     core=[[(x-s*inset*(.67+.421*k/(b-a)),y+.003,z) for x,y,z in row] for k,row in enumerate(edge)]
-    p.grid('brushed' if exposed else 'duct',core,flip=s<0,uv=lambda v,u,t:(v[1]*17,v[2]*18),
-           shade=lambda q,u,v:.413 if not exposed else .91)
+    material=d.form.get('portCore') or ('brushed' if exposed else 'duct')
+    shade=d.form.get('portShade',.91 if exposed else .413)
+    p.grid(material,core,flip=s<0,uv=lambda v,u,t:(v[1]*17,v[2]*18),
+           shade=lambda q,u,v:shade)
     for k in (0,-1):
         p.grid('graphite' if exposed else 'weave',[edge[k],core[k]],flip=(s<0)==(k==0),tile=(2,1))
         p.grid('matte',[[e[k],c[k]] for e,c in zip(edge,core)],flip=(s>0)==(k==0))
         if d.lod==0:
-            p.hose('steel' if exposed else 'pod',[e[k] for e in edge],.006 if exposed else .0035,6)
-            p.hose('brushed' if exposed else 'pod',edge[k],.006 if exposed else .0035,6)
+            p.hose(d.form.get('portLip','steel' if exposed else 'pod'),
+                   [e[k] for e in edge],.006 if exposed else .0035,6)
+            p.hose(d.form.get('portLip','brushed' if exposed else 'pod'),
+                   edge[k],.006 if exposed else .0035,6)
     if d.lod==2:
         return
-    ribs=int(length/(.014 if exposed and not d.lod else .035 if exposed else .065))
+    ribs=d.form.get('portRibs',int(length/(.014 if exposed and not d.lod else .035 if exposed else .065)))
     for k in range(1,1+ribs):
         ix=(k/(1+ribs))*(len(core)-1)
         at=int(ix)
@@ -391,7 +468,10 @@ def pods(d):
     if d.feature('detached-intakes'):
         stations=[st for st in stations if st[0]<d.podY-.239]
     for s in SIDES:
-        rings=[pod_section(d,s,st) for st in stations]
+        rings=[land(d,pod_section(d,s,st)) for st in stations]
+        if d.year<1996 and 'portShape' in d.form:
+            from paint.classic.bodywork import shape_cooling
+            shape_cooling(d,s,rings,stations)
         # Pick an anchor on the true deck for the secondary mirror stay.
         upper=rings[-4 if d.lod==0 else -3 if d.lod==1 else -2]
         pos=min(range(4,10),key=lambda j:abs(abs(upper[j][0])-d.form.get('mirrorX',.517)-.025))
@@ -407,6 +487,20 @@ def pods(d):
             return (prog if s>0 else 1-prog,high)
         side_cooling(d,p,s,rings,stations,poduv)
         p.grid('weave',[r[16:]+[r[0]] for r in rings],flip=s<0,tile=(4,9),shade=lambda q,u,v:.56+.19*(1-u))
+        if d.year<1995 and not d.feature('raised-pods','double-floor','short-upper-floor','delta-sidepods','exposed-radiators'):
+            # The carbon close-out is recessed below the painted flank. Taper
+            # into the undercut as it approaches the radiator mouth.
+            close=[]
+            for ring in rings:
+                x,y,z=ring[16]
+                base=floor_at(d,y)-.002
+                fade=smooth((y-.266)/.285)*(1-smooth((y-d.podY+.362)/.29))
+                w=min(abs(x)-.018,.16+(abs(x)-.173)*fade)
+                close.append([(s*xx,y,h) for xx,h in ((w-.027,base),(w-.014,base+.005),
+                              (w,base+.012),(w+.004,max(z+.014,base+.033)))])
+            p.grid('weave',close,flip=s>0,tile=(.7,13),shade=lambda q,u,v:.64-.18*u)
+            if not d.lod:
+                p.hose('raw',[r[1] for r in close],.0023,5)
         p.poly('carbon',rings[0],flip=s>0)
         last=rings[-1]
         xavg=(min(pnt[0] for pnt in last)+max(pnt[0] for pnt in last))*.5
@@ -458,7 +552,22 @@ def pods(d):
             p.grid(d.finish.side('@sill',s),[ring+[ring[0]] for ring in lip],flip=s<0,wrap=True,uv=at)
             xavg=s*(inner+breadth*aim)
         else:
-            p.grid(d.finish.side(d.form.get('inletTone','pod'),s),[ring+[ring[0]] for ring in lip],flip=s<0,wrap=True)
+            coat=d.finish.side(d.form.get('inletTone','pod'),s)
+            if d.form.get('inletLettering'):
+                # F2004M. The small white logotype is on the *front* of the
+                # upper lip, between the deck and the dark radiator duct.
+                # Follow the outer/inner corners of the open moulding. A
+                # free-standing decal would visibly separate at low angles.
+                if d.form.get('rearAux') or d.form.get('rearPlaneText'):
+                    raise ValueError(f'{d.id}: inlet print overlaps rear wing lettering')
+                p.grid(coat,[r[9:]+r[:4] for r in lip],flip=s<0)
+                def lip_uv(point,u,v):
+                    ring=lip[round(v*(len(lip)-1))]
+                    x=ratio(point[0],ring[3][0],ring[9][0])
+                    return (1-x if s>0 else x,(1,.851,.724,.129,0)[round(v*4)])
+                p.grid('@rearLogo',[r[3:10] for r in lip],flip=s<0,uv=lip_uv)
+            else:
+                p.grid(coat,[ring+[ring[0]] for ring in lip],flip=s<0,wrap=True)
         if d.feature('upper-rad-lip'):
             rim=[]
             for u in samples(d.level(16,9,5)):
@@ -543,20 +652,34 @@ def pods(d):
             for k in (0,-1):
                 p.poly('pod',lip[k],flip=(s<0)==(k<0))
             for f in (.21,.72):
-                p.box('graphite',(s*.398,mix(tail,end,f),.115),(.007,.189,.139),.003)
+                a=mix(tail,end,f)
+                foot=max(.0455,tray_z(d,.398,a-.0945)+.004)
+                p.box('graphite',(s*.398,a,(foot+.1845)*.5),(.007,.189,.1845-foot),.003)
         if d.feature('delta-sidepods'):
             p.box('scarlet',(s*.68,1.056,.059),(.074,1.261,.023),.007)
-        if 1999<=d.year<=2008 and d.lod<2:
-            # Small external deflector along the shoulder.
-            ya=d.podY-.12
-            w=d.podHalf
-            path=[(s*(w*.877),ya+.086,d.podTop-.264),(s*(w-.018),ya+.084,d.podTop-.062),
-                  (s*(w-.057),ya+.081,d.podTop+.059),(s*(w-.233),ya+.012,d.podTop+.099)]
-            shade=d.finish.side('pod',s)
-            up=[(x,y-.109,z+.013) for x,y,z in path]
-            p.grid(shade,[path,up],flip=s<0)
-            p.grid('carbon',[[(x-.004*s,y,z-.003) for x,y,z in row] for row in (path,up)],flip=s>0)
-            p.hose(shade,path,.005,6)
+        if 1999<=d.year<=2008 and d.lod<2 and d.form.get('radVane'):
+            # A short deflector on the radiator lip, only where photographed.
+            # Do not lay a second blade over a full-height shoulder fence.
+            setback,out,root,peak,chord,fold=d.form['radVane']
+            y=d.podY-setback
+            w,h=d.podHalf+out,d.podTop
+            shade=d.finish.side(d.form.get('radVaneTone','pod'),s)
+            stations_vane=spline([(0,w-.052,y-.024,h-root,chord*.738),
+                (.39,w-.006,y,h-.051,chord),(.619,w,y-.002,h-.006,chord*.968),
+                (.768,w-.012,y-.008,h+peak*.722,chord*.837),
+                (.843,w-.034,y-.016,h+peak*.928,chord*.681),
+                (1,w-fold,y-.037,h+peak,chord*.488)],d.level(4,2,1))
+            foil=[]
+            for u,beam,yy,zz,depth in stations_vane:
+                # The cap returns over the shoulder and leans aft. Build the
+                # thin wall around the local normal instead of a flat ribbon.
+                a=smooth((u-.608)/.28)*pi*.5
+                foil.append([(s*(beam+.0038*cos(v)*cos(a)),yy-depth*(1-sin(v))*.5,
+                              zz+.0038*cos(v)*sin(a)+.008*(1-sin(v)))
+                             for v in arc(d.level(14,8,4))])
+            p.grid(shade,foil,flip=s<0,wrap=True)
+            p.poly('carbon',foil[0][:-1],flip=s>0)
+            p.poly(shade,foil[-1][:-1],flip=s<0)
     d.podStations=stations
 
 
@@ -584,6 +707,7 @@ def cowl_shoulder(d,p,s,rings):
     for band in skin:
         x,y,z=band[-1]
         band.extend([(x*.955,y,z-.039),(x*.872,y,z-.052),(s*.058,y,z-.02)])
+        band[:]=land(d,band)
     p.grid('base',skin,flip=s<0)
     p.poly('shadow',skin[0],flip=s>0)
     p.poly('base',skin[-1],flip=s<0)
@@ -710,38 +834,176 @@ def periscope(d,p,s,tailpipe):
     tailpipe((s*span,at,h),width,.273,tilt)
 
 
+def transmission_case(d,p):
+    """Concave sill of the transmission between the two rear floor returns."""
+    stations=[(-.247,.079,.335),(-.222,.096,.362),(-.188,.111,.391),
+              (-.066,.122,.42),(.082,.122,.412),(.152,.121,.38),(.165,.102,.345)]
+    if d.id=='2011-williams-fw33':
+        stations=[(-.247,.066,.288),(-.222,.078,.284),(-.188,.089,.283),
+                  (-.068,.114,.297),(.053,.108,.287),(.121,.112,.299),(.165,.105,.32)]
+    rows=[]
+    for y,half,roof in spline(stations,d.level(4,2,1)):
+        base=max(.147,max(tray_z(d,x,y) for x in (0.,.041,.083,half))+.006)
+        row=[]
+        for a in arc(d.level(24,16,8)):
+            row.append((half*signed(sin(a),.567),y,mix(base,roof,.5+.5*signed(cos(a),.537))))
+        rows.append(row)
+    p.grid('raw',rows,wrap=True)
+    p.poly('graphite',rows[0][:-1],True)
+    p.poly('raw',rows[-1][:-1])
+    if not d.lod:
+        for k in (3,6,9,15,18,21):
+            p.hose('raw',[r[k] for r in rows],.0025,steps=6)
+
+
+def ground_effect_tail(d,p):
+    """Rear structure 2022–26, local frame fixed to the rear hub.
+
+    Use the reference plane for lamp height and the rear axle for the exhaust
+    station. The 2026 outlet moves forwards and has a lower maximum angle.
+    """
+    z=d.floorZ+.300
+    tip=d.tailY
+    # Taper the crash structure into the radio / lamp surround, rather than
+    # extending a gearbox-width beam to the rearmost surface.
+    stations=[(tip+.035,.053,z-.069,z+.069),(tip+.133,.056,z-.073,z+.074),
+              (tip+.338,.057,z-.085,z+.074),(-.235,.081,z-.112,z+.071),
+              (-.040,.122,z-.16,z+.069),(.103,.13,z-.156,z+.068)]
+    rows=[]
+    for y,h,lo,hi in spline(stations,d.level(4,2,1)):
+        lo=max(lo,tray_z(d,0.,y)+.004)
+        rows.append([(h*signed(sin(a),.466),y,(hi+lo)/2+(hi-lo)*.5*signed(cos(a),.415))
+                     for a in arc(d.level(24,12,8))])
+    p.grid('weave',rows,wrap=True,tile=(4,9))
+    p.poly('carbon',rows[0][:-1],True)
+    p.poly('carbon',rows[-1][:-1])
+    if not d.lod:
+        for s in SIDES:
+            p.hose('raw',[(s*width,y,mix(lo,hi,.57)) for y,width,lo,hi in stations],.0028,5)
+    if d.active:
+        from aero26 import rain_light
+        rain_light(d,p,tip+.05)
+    else:
+        # Fifteen recessed lenses, in a three by five array. The lamps on the
+        # two wing tips are separate and follow the endplate, see aero22.py.
+        p.box('carbon',(0,tip+.038,z),(.111,.055,.149),.011)
+        p.box('graphite',(0,tip+.012,z),(.093,.012,.132),.007)
+        p.box('matte',(0,tip+.008,z),(.081,.007,.123),.005)
+        if d.lod<2:
+            for i in (-1,0,1):
+                for j in range(-2,3):
+                    x,h=i*.023,z+j*.023
+                    if not d.lod:
+                        p.rod('steel',(x,tip+.0052,h),(x,tip+.0036,h),.0108,steps=12)
+                    p.rod('brake',(x,tip+.004,h),(x,tip+.0019,h),.0093,steps=d.level(12,7,5))
+                    p.rod('red',(x,tip+.002,h),(x,tip,h),.0062,steps=d.level(10,6,5))
+            for s in SIDES:
+                for t in SIDES:
+                    p.rod('alloy',(s*.047,tip+.013,z+t*.06),(s*.047,tip+.008,z+t*.06),.0025,steps=6)
+        else:
+            p.box('brake',(0,tip+.003,z),(.073,.006,.117))
+    # Cylindrical bore, thin rolled edge. Outer surface is heated titanium,
+    # shading into the unpolished collector towards the gearbox.
+    y=-.395 if d.active else -.5575
+    tilt=.029 if d.active else .038
+    h=d.floorZ+(.440 if d.active else .456)
+    ri=.052 if d.active else .057
+    outer=ri+.0019
+    n=d.level(40,20,12)
+    c=cos(tilt)
+    t=sin(tilt)
+    def ring(forward,r):
+        return [(sin(a)*r,y+forward*c+cos(a)*r*t,h-forward*t+cos(a)*r*c) for a in arc(n)]
+    length=.430 if d.active else .503
+    rims=[ring(u,r) for u,r in [(length,outer),(.225,outer),(.084,outer),(.03,outer),
+              (.007,outer),(0,outer),(0,ri),(.014,ri),(.098,ri),(length,ri)]]
+    for i,mat in enumerate(('burnt','blueSteel','brushed','blueSteel','brushed','alloy','burnt','matte','shadow')):
+        p.grid(mat,rims[i:i+2],flip=True,wrap=True,tile=(4,1))
+    p.poly('shadow',rims[-1][:-1],True)
+    # The rear cutout and small brackets surround, but do not plug, the pipe.
+    for s in SIDES:
+        x=s*.059
+        p.rod('graphite',(s*.051,y+.086,z+.056),(x,y+.068,h-.021),.008,.004,steps=7,oval=.41)
+    if not d.lod:
+        for off in (.068,.172):
+            p.hose('alloy',ring(off,outer+.0004)[:-1],.0012,5,closed=True)
+    transmission_case(d,p)
+
+
+def rear_lamp(d,p):
+    y=d.year
+    # In 2017–21 it is possible for the top of the endplate to project
+    # further aft than the light. The latter is on the gearbox extension.
+    fy=max(d.tailY,-.710) if y>=2017 else d.tailY
+    z=.414 if y<=1994 else d.floorZ+(.355 if y<=2006 else .300)
+    # Bring the box up to the lens instead of running the very wide early
+    # carrier through the modern tailpipes.
+    if y<=1994:
+        p.box('raw',(0,fy+.133,.337),(.147,.201,.141),.022)
+    p.rod('graphite',(0,fy+.106,.302),(0,fy+.034,z),.047,.048,steps=9)
+    if d.form.get('rainLens','disc' if y<1995 else 'cell')=='disc':
+        # Fluted lens in its own metal surround, with a central reflector.
+        p.rod('carbon',(0,fy+.061,z),(0,fy+.015,z),.066,.062,steps=d.level(24,16,10))
+        if not d.lod:
+            p.torus('steel',(0,fy+.013,z),.054,.0036,28,5,axis='y')
+        lens=[(fy+.023,.055),(fy+.009,.05),(fy+.006,.044),(fy+.004,.031),(fy,.02),(fy,.001)]
+        p.lathe('brake',(0,0,z),lens,d.level(32,18,10),axis='y',flip=True)
+        if not d.lod:
+            for j in range(5):
+                p.torus('red',(0,fy+.0039+.00165*j,z),.017+.007*j,.0019,22,4,axis='y')
+        return
+    tall=y>=2007
+    wide,height=(.09,.118) if tall else (.109,.105)
+    p.box('graphite',(0,fy+.029,z),(wide+.012,.05,height+.011),.008)
+    p.box('matte',(0,fy+.008,z),(wide,.009,height),.005)
+    if d.lod==2:
+        p.box('brake',(0,fy+.002,z),(wide*.81,.004,height*.88))
+        return
+    # Separate optical cells. The centres of the individual lenses coincide
+    # with the declared rear face along the longitudinal axis.
+    nx,ny=(3,5) if tall else (5,5)
+    for i in range(nx):
+        for j in range(ny):
+            x=(i-(nx-1)*.5)*wide*.698/(nx-1)
+            h=z+(j-(ny-1)*.5)*height*.773/(ny-1)
+            radius=min(.78*wide/nx,.90*height/ny)*.45
+            if not d.lod:p.rod('alloy',(x,fy+.004,h),(x,fy+.002,h),radius+.001,steps=9)
+            p.rod('brake',(x,fy+.003,h),(x,fy,h),radius,steps=8)
+    if not d.lod:
+        for i in SIDES:
+            for j in SIDES:
+                x,h=i*wide*.458,z+j*height*.427
+                p.rod('steel',(x,fy+.006,h),(x,fy+.001,h),.0029,steps=7)
+
+
 def plumbing(d):
     p=d.part('Transmission • exhaust')
-    y0=d.tailY+.035
-    p.box('carbon',(0,y0*.513,.336),(.157,abs(y0),.141),.026)
-    p.box('raw',(0,-.041,.253),(.244,.412,.209),.043)
+    if d.venturi:
+        ground_effect_tail(d,p)
+        return
+    y0=(max(d.tailY,-.71) if d.year>=2017 else d.tailY)+.035
+    if d.id=='2011-williams-fw33':
+        p.box('carbon',(0,y0*.513,.293),(.102,abs(y0),.099),.023)
+    else:
+        p.box('carbon',(0,y0*.513,.336),(.123 if d.year>=2007 else .147,abs(y0),.141),.026)
+    transmission_case(d,p)
     if d.feature('transverse-box'):
-        p.box('graphite',(0,-.064,.258),(.389,.268,.208),.051)
+        # Clear the crown of the central channel behind the differential.
+        bottom=max(.154,tray_z(d,0.,-.198)+.005)
+        p.box('graphite',(0,-.064,(bottom+.362)*.5),(.389,.268,.362-bottom),.051)
         for s in SIDES:
-            p.rod('brushed',(s*.162,-.069,.277),(s*.204,-.069,.277),.084,.072,steps=18)
+            hub=max(.277,tray_z(d,.162,-.11)+.09)
+            p.rod('brushed',(s*.162,-.069,hub),(s*.204,-.069,hub),.084,.072,steps=18)
             if not d.lod:
                 for a in arc(8)[:-1]:
-                    y,z=-.069+.059*sin(a),.277+.059*cos(a)
+                    y,z=-.069+.059*sin(a),hub+.059*cos(a)
                     p.rod('alloy',(s*.204,y,z),(s*.207,y,z),.004,steps=6)
-    tall=2009<=d.year<=2021
-    wide=.104 if tall else .123
-    height=.165 if tall else .122
-    p.box('graphite',(0,y0,.332),(wide,.049,height),.012)
-    # Rain light with individual lenses and bezel.
-    count=d.level(5,3,1)
-    if count==1:
-        p.box('brake',(0,y0-.027,.336),(.092,.014,.078))
-    else:
-        ny=count+2 if tall else count
-        nx=count-1 if tall else count
-        for i in range(nx):
-            for j in range(ny):
-                x=(i-(nx-1)*.5)*wide*.698/(nx-1)
-                z=.332+(j-(ny-1)*.5)*height*.773/(ny-1)
-                p.rod('red' if j%2==0 else 'brake',(x,y0-.022,z),(x,y0-.029,z),
-                      min(.041/count,.044/ny+.002),steps=8)
+    rear_lamp(d,p)
     def tailpipe(at,rad,dy,tilt):
         x,y,z=at
+        # Tangent to the upper face, including the bevel of blown exits.
+        lip=tray_z(d,x,y+tilt*rad)
+        if lip:z=max(z,lip+rad+.007)
         sections=[]
         for up,r in ((-1,rad*.872),(-.37,rad),(-.09,rad),(0,rad*1.011),(0,rad*.893),(-.6,rad*.87)):
             sections.append([(x+sin(a)*r,y-dy*up+cos(a)*r*tilt,z+up*dy*tilt+cos(a)*r)
@@ -750,41 +1012,38 @@ def plumbing(d):
             p.grid(mat,sections[k:k+2],flip=True,wrap=True)
         p.poly('shadow',sections[-1][:-1],True)
     if d.exhaust=='single' or d.year>=2014:
-        tailpipe((0,y0+.074,.475),.053,.643,.109)
+        # Select the actual outlet station instead of deriving it from the
+        # light or wing trailing edge. Hybrid-era exits have a slight upturn.
+        station=-.2275 if d.year>=2017 else -.1775 if d.year>=2014 else y0+.074
+        height=d.floorZ+.45 if d.year>=2014 else .475
+        tailpipe((0,station,height),.059,.55,.051)
         if 2016<=d.year<=2021:
             for s in SIDES:
-                tailpipe((s*.062,y0+.113,.437),.017,.538,.101)
+                tailpipe((s*.062,station,height-.063),.018,.538,.052)
     else:
         for s in SIDES:
             if d.exhaust in ('periscope','high'):
                 periscope(d,p,s,tailpipe)
             elif d.exhaust=='coanda':
                 tailpipe((s*.437,.559,.314),.032,.421,-.273)
-            elif d.exhaust=='blown' and not d.feature('central-exhaust'):
+            elif d.feature('central-exhaust'):
+                # Virgin MVR-02. Two long pipes turn inwards and the two
+                # tips finish side by side over the starter aperture.
+                x=s*.035
+                height=max(.203,tray_z(d,x,-.323)+.045)
+                tailpipe((x,-.323,height),.029,.064,-.096)
+                p.hose('burnt',[(x,-.263,height+.006),(s*.058,-.217,.228),
+                       (s*.116,-.148,.237),(s*.15,-.044,.236),(s*.188,.182,.241),
+                       (s*.211,.474,.306)],.028,steps=d.level(16,10,6))
+            elif d.exhaust=='blown':
                 tailpipe((s*.497,.426,.146),.037,.43,-.252)
             else:
                 tailpipe((s*.142,y0+.13,.225),.031,.714,.012)
                 if d.feature('quad-pipes'):
                     tailpipe((s*.208,y0+.144,.235),.029,.669,.016)
     if d.feature('exposed-engine'):
-        for s in SIDES:
-            p.box('graphite',(s*.163,.789,.482),(.127,.646,.154),.017)
-            cylinders=6 if 'V12' in d.engine else 5 if 'V10' in d.engine else 4
-            for k in range(cylinders):
-                y=.541+k*.488/(cylinders-1)
-                # Rolled bell rims and individual velocity stacks.
-                a=(s*.132,y,.511)
-                b=(s*.196,y,.693)
-                nr=d.level(20,12,8)
-                p.rod('brushed',a,b,.027,.039,steps=nr)
-                p.rod('alloy',b,(s*.201,y,.709),.039,.044,steps=nr)
-                p.rod('shadow',(s*.201,y,.709),(s*.2014,y,.71),.038,steps=nr)
-                if not d.lod:
-                    p.rod('brushed',(s*.139,y,.531),(s*.144,y,.551),.035,steps=16)
-                    p.hose('matte',[(s*.129,.544,.552),(s*.079,y-.021,.592),
-                            (s*.137,y,.593),(s*.162,y,.589)],.004,steps=6)
-                p.hose('burnt',[(s*.189,y,.502),(s*.296,y,.472),(s*.329,y-.061,.391),
-                                (s*.276,.431,.304),(s*.147,.226,.226)],.022,10)
+        from paint.classic.exposed import build as exposed_engine
+        exposed_engine(d,p)
     if d.feature('deck-trumpets'):
         for s in SIDES:
             p.box('matte',(s*.103,1.055,d.form['deck']-.018),(.123,.402,.134),.021)
@@ -795,6 +1054,6 @@ def plumbing(d):
 
 
 def flanks(d):
-    floor(d)
+    lower_cell(d,d.part('Lower safety cell'))
     pods(d)
     plumbing(d)

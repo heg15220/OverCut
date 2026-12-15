@@ -1,0 +1,333 @@
+{
+  "1991-ags-jh25b": {
+    "sources": ["https://en.wikipedia.org/wiki/AGS_JH25B",
+                "https://www.f1technical.net/f1db/cars/679/ags-jh25b",
+                "https://it.motorsport.com/f1/news/i-sei-team-che-non-sono-mai-andati-a-punti-nel-1991/5189999/",
+                "https://www.cr-images.de/events_gallery.php?event=1991_01&page=1"],
+    "spec": {"wheelbase":[2881,0],"trackFront":[1800,0],"trackRear":[1670,0],"height":[989,0]},
+    "nominal": {"length":[4472,0]},
+    "photo": {"front":[935,110,1],"rear":[405,105,1],"topR":[965,95,1],"wingF":[1430,65,2],"wingR":[1040,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://f1tcdn.net/f1db/cars/images/1991/agsjh25b.jpg","frame":[300,103],"grid":[800,12],"hubs":[176,157,706,157],"nearMinusFar":[-21,16],"frontPlate":[19,131,154],"rearPlate":[717,786,34],"tip":[15,167],"rollY":30,"tracks":[1800,1670],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":110,"rear":105,"topR":95},"roll":[424,30]},
+      "front": {"source":2,"src":"https://cdn-4.motorsport.com/images/mgl/6xEWo850/s8/fabrizio-barbazza-ags-jh25b-fo-1.jpg","frame":[1200,800],"grid":[500,80],"hubs":[72,375,159,423],"frontPlate":[94,339],"rearPlate":[218,381],"tracks":[1800,1670],"scaleBase":2881,"retain":{"wingF":65,"wingR":65}}
+    },
+    "note": "Se ha excluido una anchura declarada de 2236 mm, incompatible con las vías y el reglamento. La misma ficha da 4472 mm de largo. Implicaría un voladizo delantero de 1186 mm al fijar el trasero observado. La imagen de época de los colores blancos da unos 935 mm y las dos tomas húngaras con la decoración posterior (1991_01_011 y 012, 900 px) corroboran el orden de magnitud. En la 012 los centros se aproximan a x 342 y 715, con desfase delantero de 82 px y punta en x 175. Se usa la proyección de la versión blanca y se conserva la cifra de ficha como nominal."
+  },
+  "1991-ags-jh27": {
+    "sources": ["https://fr.wikipedia.org/wiki/AGS_JH27",
+                "https://x.com/Aldas001/status/1679412281749151744",
+                "https://ameblo.jp/kuro-hana0909/entry-12868006971.html",
+                "https://www.photo-finish.co.uk/product-page/portuguese-gp-estoril-1991-gabriele-tarquini-ags-jh26-%C2%A9-for-ags-02"],
+    "spec": {"wheelbase":[2900,0],"trackFront":[1800,0],"trackRear":[1670,0]},
+    "photo": {"front":[725,75,1],"rear":[430,75,1],"topR":[975,65,1],"roof":[990,75,1],"wingR":[1000,55,2],"wingF":[1405,85,3]},
+    "traces": {
+      "side": {"source":1,"src":"https://pbs.twimg.com/media/F052prLXoAAmDP5.jpg","frame":[1200,675],"grid":[800,106],"hubs":[150,160,610,144],"nearMinusFar":[-39,24],"frontPlate":[42,110,175],"rearPlate":[637,689,31],"tip":[62,174],"rollY":31,"tracks":[1800,1670],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":75,"rear":75,"topR":65,"roof":75},"roll":[409,31]},
+      "front": {"source":2,"src":"https://stat.ameba.jp/user_images/20240918/11/kuro-hana0909/b7/2d/j/o0976051915487711130.jpg","frame":[976,519],"grid":[500,31],"hubs":[61,453,100,447],"frontPlate":[99,421],"rearPlate":[174,381],"tracks":[1800,1670],"scaleBase":2900,"retain":{"wingR":55}},
+      "frontSpan": {"source":3,"src":"https://static.wixstatic.com/media/ded830_ff25d60c4f1b4c9aaead95a9e57e889e~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,84],"tracks":[1800,1670],"hubs":[175,687,234,674],"frontPlate":[223,632],"rearPlate":[0,0],"scaleBase":2900,"retain":{"wingF":85}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1991-benetton-b190b": {
+    "sources": ["https://en.wikipedia.org/wiki/Benetton_B190B",
+                "https://www.photo-finish.co.uk/product-page/brazilian-gp-sao-paulo-brazil-1991-roberto-moreno-benetton-benetton-03",
+                "https://www.photo-finish.co.uk/product-page/usa-gp-phoenix-arizona-usa-1991-nelson-piquet-benetton-b191-benetton-02-1"],
+    "spec": {"wheelbase":[2870,0],"trackFront":[1816,0],"trackRear":[1680,0]},
+    "photo": {"front":[1085,110,1],"rear":[400,110,1],"topR":[945,85,1],"roof":[1000,100,1],"wingF":[1420,70,2],"wingR":[1020,70,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_8706f40665744ccbb2799acbebb14dd0~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,165],"hubs":[539,201,126,197],"nearMinusFar":[-74,0],"frontPlate":[677,580,205],"rearPlate":[139,89,104],"tip":[735,232],"rollY":98,"tracks":[1816,1680],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":110,"rear":110,"topR":85,"roof":100},"roll":[392,98]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_060e7973ce264f5f8471367f733e961e~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,80],"hubs":[110,423,173,433],"frontPlate":[132,385],"rearPlate":[226,382],"tracks":[1816,1680],"scaleBase":2870,"retain":{"wingF":70,"wingR":70}}
+    },
+    "note": "Se utilizaron las vistas de los Grandes Premios de Brasil y Estados Unidos, antes del debut del B191."
+  },
+  "1991-benetton-b191": {
+    "sources": ["https://www.flyinglap.com.br/benetton-b191/",
+                "https://www.cr-images.de/events_gallery.php?event=1991_01&page=1",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/benetton/1135",
+                "https://porschecarshistory.com/wp-content/old/lib/magazines/AMS/91/ams-91-04.pdf#page=37"],
+    "spec": {"wheelbase":[2880,3],"trackFront":[1818,3],"trackRear":[1720,3],"rimF":[285.75,0],"rimR":[387.35,0],"width":[2140,3],"height":[950,3]},
+    "nominal": {"length":[4075,3]},
+    "photo": {"front":[1020,90,1],"rear":[485,90,1],"roof":[1010,90,1],"wingF":[1410,70,2],"wingR":[1000,70,2],"topR":[955,70,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1991/1991_01/1991_01_017_1991-08-11_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1991_01_017","hubs":[267,174,624,172],"nearMinusFar":[49,25],"frontPlate":[134,231,181],"rearPlate":[626,670,67],"tip":[114,168],"rollY":72,"tracks":[1818,1720],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":90,"rear":90,"roof":90},"roll":[413,72]},
+      "front": {"source":2,"src":"https://cdn-02.schlegelmilch.ch/full/e/b/2/0/eb20093ef86b1b620aa89eaf42efafa2.jpg","frame":[908,594],"grid":[500,63],"sample":"91AU-B080","hubs":[138,394,165,395],"frontPlate":[162,364],"rearPlate":[212,345],"tracks":[1818,1720],"scaleBase":2880,"retain":{"wingF":70,"wingR":70}},
+      "sideHeight": {"source":2,"src":"https://cdn-02.schlegelmilch.ch/full/d/6/6/9/d6695c92d699eaae8d200e024a7b19ff.jpg","frame":[1249,820],"grid":[800,101],"hubs":[546,179,73,194],"nearMinusFar":[-62,15],"rearPlate":[0,20,86],"tracks":[1818,1720],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"topR":70}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje. La longitud de 4075 mm en auto motor und sport es incompatible con la batalla y los dos voladizos de la foto. Se conserva como referencia sin imponerla. Se emplea un segundo perfil con menos distorsión para la cota superior del ala trasera."
+  },
+  "1991-brabham-bt59y": {
+    "sources": ["https://www.flyinglap.com.br/brabham-bt59y/",
+                "https://www.photo-finish.co.uk/product-page/brazilian-gp-sao-paulo-brazil-1991-mark-blundell-brabham-bt-brabham-02",
+                "https://www.photo-finish.co.uk/product-page/usa-gp-phoenix-arizona-usa-1991-mark-blundell-brabham-bt59y-brabham-02"],
+    "spec": {"wheelbase":[2895,0],"trackFront":[1803,0],"trackRear":[1676,0],"rimF":[304.8,0],"rimR":[406.4,0]},
+    "photo": {"front":[1085,110,1],"rear":[355,110,1],"topR":[935,85,1],"roof":[945,95,1],"wingF":[1425,65,2],"wingR":[1025,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_239d8edede754fe2a8cf287e57337ed4~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,176],"hubs":[542,171,99,161],"nearMinusFar":[-82,1],"frontPlate":[723,594,170],"rearPlate":[117,68,63],"tip":[749,199],"rollY":67,"tracks":[1803,1676],"spans":[1400,1000],"sections":[321,428],"diameters":[637,657],"retain":{"front":110,"rear":110,"topR":85,"roof":95},"roll":[395,67]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_2514d4b570dc403fba5c92258e769c29~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,87],"hubs":[113,429,170,443],"frontPlate":[136,391],"rearPlate":[234,399],"tracks":[1803,1676],"scaleBase":2895,"retain":{"wingF":65,"wingR":65}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1991-brabham-bt60y": {
+    "sources": ["https://www.flyinglap.com.br/brabham-bt60y/",
+                "https://www.cr-images.de/events_gallery.php?event=1991_01&page=1",
+                "https://www.gettyimages.com.au/detail/news-photo/martin-brundle-from-great-britain-driving-the-brabham-news-photo/2256424783"],
+    "spec": {"wheelbase":[2964,0],"trackFront":[1803,0],"trackRear":[1676,0],"rimF":[304.8,0],"rimR":[419.1,0]},
+    "photo": {"front":[1025,85,1],"rear":[530,85,1],"topR":[1020,75,1],"roof":[925,85,1],"wingF":[1365,65,2],"wingR":[1005,70,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1991/1991_01/1991_01_024_1991-08-11_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1991_01_024","hubs":[248,157,614,157],"nearMinusFar":[43,14],"frontPlate":[120,207,141],"rearPlate":[625,667,66],"tip":[98,160],"rollY":73,"tracks":[1803,1676],"spans":[1400,1000],"sections":[321,435],"diameters":[637,657],"retain":{"front":85,"rear":85,"topR":75,"roof":85},"roll":[411,73]},
+      "front": {"source":2,"src":"https://media.gettyimages.com/id/2256424783/photo/f1-grand-prix-of-belgium.jpg?s=594x594&w=0&k=20&c=jnI7RvY6b3RnxHnW9g_R-D6s7CJV7-AXNEvSTYBXop0=","frame":[594,413],"grid":[500,29],"sample":"2256424783","hubs":[63,370,65,323],"frontPlate":[109,349],"rearPlate":[114,267],"tracks":[1803,1676],"scaleBase":2964,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "Vías del BT60Y en FlyingLap, diferentes a las que publica la tabla francesa. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1991-coloni-c4": {
+    "sources": ["https://en.wikipedia.org/wiki/Coloni_C4",
+                "https://www.cr-images.de/events_gallery.php?event=1991_01&page=1",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1991-pedro-chaves-col-coloni-03"],
+    "spec": {"wheelbase":[2850,0],"trackFront":[1810,0],"trackRear":[1670,0]},
+    "photo": {"front":[970,90,1],"rear":[495,90,1],"topR":[995,75,1],"roof":[970,85,1],"wingF":[1420,65,2],"wingR":[1040,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1991/1991_01/1991_01_026_1991-08-11_w0900.webp","frame":[900,600],"grid":[800,159],"sample":"1991_01_026","hubs":[270,146,615,149],"nearMinusFar":[42,13],"frontPlate":[158,230,139],"rearPlate":[611,663,63],"tip":[130,153],"rollY":60,"tracks":[1810,1670],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":90,"rear":90,"topR":75,"roof":85},"roll":[425,60]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_4ca41ac6905b4c5aabca8a0d5fa1610d~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,57],"hubs":[64,420,133,430],"frontPlate":[92,380],"rearPlate":[192,375],"tracks":[1810,1670],"scaleBase":2850,"retain":{"wingF":65,"wingR":65}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1991-dallara-f191": {
+    "sources": ["https://en.wikipedia.org/wiki/Dallara_F191",
+                "https://www.cr-images.de/events_gallery.php?event=1991_01&page=1",
+                "https://commons.wikimedia.org/wiki/File:Emanuele_Pirro_1991_USA_(cropped).jpg",
+                "https://porschecarshistory.com/wp-content/old/lib/magazines/formula/2003/2003_02.pdf#page=36",
+                "https://it.wikipedia.org/wiki/Dallara_191"],
+    "spec": {"wheelbase":[2868,3],"trackFront":[1810,3],"trackRear":[1676,3]},
+    "photo": {"front":[920,90,1],"rear":[450,90,1],"topR":[1025,80,1],"roof":[975,90,1],"wingF":[1405,90,2],"wingR":[1025,100,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1991/1991_01/1991_01_019_1991-08-11_w0900.webp","frame":[900,600],"grid":[800,132],"sample":"1991_01_019","hubs":[268,161,601,152],"nearMinusFar":[39,20],"frontPlate":[154,236,170],"rearPlate":[602,642,63],"tip":[144,159],"rollY":69,"tracks":[1810,1676],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":90,"rear":90,"topR":80,"roof":90},"roll":[406,69]},
+      "front": {"source":2,"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Emanuele_Pirro_1991_USA_%28cropped%29.jpg/250px-Emanuele_Pirro_1991_USA_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail","frame":[250,112],"grid":[500,18],"hubs":[120,438,84,360],"frontPlate":[152,404],"rearPlate":[132,299],"tracks":[1810,1676],"scaleBase":2868,"retain":{"wingF":90,"wingR":100}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje. La retrospectiva de Scuderia Italia y la ficha italiana coinciden en 2868 mm con vías de 1810 y 1676. La inglesa ofrece 2950, 1805 y 1675."
+  },
+  "1991-ferrari-642": {
+    "sources": ["https://www.f1technical.net/f1db/cars/687/ferrari-642-f1-91",
+                "https://es.pinterest.com/pin/ferrari-642-diseado-por-steve-nichols-y-jean-claude-migeot-para-la-temporada-de-1991--1050253575582855661/",
+                "https://www.photo-finish.co.uk/product-page/usa-gp-phoenix-arizona-usa-1991-alain-prost-ferrari-642-©-f-ferrari-03",
+                "https://rmsothebys.com/auctions/mc26/lots/r0020-1991-ferrari-642/"],
+    "spec": {"wheelbase":[2881,0],"trackFront":[1800,0],"trackRear":[1675,0],"length":[4400,0],"width":[2130,0],"height":[1004,0]},
+    "photo": {"front":[1160,105,1],"rear":[385,105,1],"roof":[1030,95,1],"wingF":[1450,60,2],"wingR":[1015,65,2],"topR":[1000,75,3]},
+    "traces": {
+      "side": {"source":1,"src":"https://i.pinimg.com/originals/85/e8/4f/85e84f244d59c3a576c5cf88c7d5292c.jpg","frame":[1350,759],"grid":[800,116],"sample":"1J 1991","hubs":[507,138,84,110],"nearMinusFar":[-114,14],"frontPlate":[686,593,149],"rearPlate":[124,60,17],"tip":[739,174],"rollY":8,"tracks":[1800,1675],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":105,"rear":105,"roof":95},"roll":[357,8]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_12b02e785e754c138e8b41ad502716e7~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,100],"hubs":[115,426,164,437],"frontPlate":[140,395],"rearPlate":[221,385],"tracks":[1800,1675],"scaleBase":2881,"retain":{"wingF":60,"wingR":65}},
+      "axial": {"source":3,"src":"https://cdn.rmsothebys.com/a/c/f/3/c/8/acf3c877487b31e5f082d46c11f7b5e7eb2a333f.webp","frame":[768,576],"grid":[800,146],"tracks":[1800,1675],"peak":[395,68],"groundRear":[[225,275],[572,275]],"retain":{"topR":75}}
+    },
+    "note": "F1technical y la ficha francesa coinciden en 2881 mm. La inglesa utiliza una cifra diferente. La foto de presentación produce una escala vertical incierta y se omite su estimación de altura. Se emplea una fotografía de zaga para la altura del alerón. La perspectiva entre el eje trasero y las placas queda dentro del margen de estimación."
+  },
+  "1991-ferrari-642-2": {
+    "sources": ["https://www.lapledger.org/cars/ferrari-642-2",
+                "https://www.photo-finish.co.uk/product-page/san-marino-grand-prix-imola-italy-1991-alain-prost-ferra-ferrari-03",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1991-alain-prost-ferr-ferrari-03",
+                "https://www.salracing.com/story/2026/4/1991-ferrari-642",
+                "https://rmsothebys.com/auctions/mc26/lots/r0020-1991-ferrari-642/"],
+    "spec": {"wheelbase":[2830,0]},
+    "photo": {"front":[1050,125,1],"topR":[960,95,1],"roof":[955,115,1],"wingF":[1430,110,2],"wingR":[1020,110,2],"trackFront":[1825,95,2],"trackRear":[1675,150,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_7d9f4772ec914fb5ba60450db0bf31ba~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,170],"hubs":[489,211,97,205],"nearMinusFar":[-101,16],"frontPlate":[647,555,219],"rearPlate":[126,80,106],"tip":[689,233],"rollY":106,"tracks":[1825,1675],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":125,"topR":95,"roof":115},"roll":[359,106]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_1644f7c6ccd341f3a31437a7827c4b65~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,64],"hubs":[55,381,88,364],"frontPlate":[85,347],"rearPlate":[134,300],"tracks":[1825,1675],"scaleBase":2830,"retain":{"wingF":110,"wingR":110}},
+      "trackFront": {"source":2,"src":"https://static.wixstatic.com/media/ded830_1644f7c6ccd341f3a31437a7827c4b65~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[770,76],"tyres":[[83,126,300],[587,126,300]],"diameter":637,"deflection":7,"retain":{"trackFront":95}},
+      "trackRear": {"source":2,"src":"https://static.wixstatic.com/media/ded830_1644f7c6ccd341f3a31437a7827c4b65~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[770,76],"tyres":[[121,111,279],[554,113,281]],"diameter":657,"deflection":7,"retain":{"trackRear":150}}
+    },
+    "note": "Lap Ledger identifica la revisión 642/2 con 2830 mm. El dato de la batalla es secundario y no se ha podido confirmar en un plano de fábrica. Solo se mide el paquete aerodinámico de la segunda versión en fotografías tomadas de Imola en adelante. Se descartan las imágenes modernas del chasis 125. La huella trasera queda parcialmente oculta. Se prolonga la silueta detrás del tren delantero y se amplía el margen de la vía trasera."
+  },
+  "1991-ferrari-643": {
+    "sources": ["https://made-in-maranello.fr/it/modello/ferrari-f1-643",
+                "https://www.cr-images.de/events_gallery.php?event=1991_01&page=1",
+                "https://www.grandprix247.com/formula-1-news/ferrari-643-that-got-prost-fired-is-up-for-auction-f1-history"],
+    "spec": {"wheelbase":[2881,0],"trackFront":[1800,0],"trackRear":[1675,0],"length":[4400,0],"width":[2130,0],"height":[1004,0]},
+    "photo": {"front":[1040,90,1],"rear":[485,90,1],"topR":[960,80,1],"roof":[950,90,1],"wingF":[1415,70,2],"wingR":[1010,75,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1991/1991_01/1991_01_030_1991-08-11_w0900.webp","frame":[900,600],"grid":[800,154],"sample":"1991_01_030","hubs":[305,164,613,160],"nearMinusFar":[31,16],"frontPlate":[198,272,154],"rearPlate":[612,656,86],"tip":[177,180],"rollY":85,"tracks":[1800,1675],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":90,"rear":90,"topR":80,"roof":90},"roll":[443,85]},
+      "front": {"source":2,"src":"https://s3-newsifier.ams3.digitaloceanspaces.com/grandprix247.com/images/2025-11/9d3dee62d6a22ca451aa3d196f327cb2b57b07c5.webp","frame":[750,501],"grid":[500,77],"hubs":[62,437,98,392],"frontPlate":[94,406],"rearPlate":[157,331],"tracks":[1800,1675],"scaleBase":2881,"retain":{"wingF":70,"wingR":75}}
+    },
+    "note": "Las medidas del 643 se cotejaron con la ficha francesa. Mitorosso atribuye otra batalla al mismo monoplaza."
+  },
+  "1991-fondmetal-fa1m-e": {
+    "sources": ["https://fr.wikipedia.org/wiki/Fondmetal_FA1M-E",
+                "https://fondmetal.com/en/auto-f1/fa1me/"],
+    "spec": {"wheelbase":[2850,0],"trackFront":[1800,0],"trackRear":[1680,0]},
+    "photo": {"front":[850,80,1],"rear":[420,80,1],"topR":[930,90,1],"roof":[960,100,1],"wingF":[1430,80,1],"wingR":[1060,85,1]},
+    "traces": {
+      "side": {"source":1,"src":"https://fondmetal.com/wp-content/uploads/2025/09/fa1me-2-1024x614.webp","frame":[1023,614],"grid":[800,114],"hubs":[214,202,677,178],"nearMinusFar":[55,84],"frontPlate":[80,165,186],"rearPlate":[674,730,55],"tip":[46,191],"rollY":43,"tracks":[1800,1680],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":80,"rear":80,"topR":90,"roof":100},"roll":[423,43]},
+      "front": {"source":1,"src":"https://fondmetal.com/wp-content/uploads/2025/09/fa1me-0.webp","frame":[2000,1080],"grid":[500,36],"hubs":[110,307,214,388],"frontPlate":[107,266],"rearPlate":[256,365],"tracks":[1800,1680],"scaleBase":2850,"retain":{"wingF":80,"wingR":85}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1991-fondmetal-fomet-1": {
+    "sources": ["https://www.cr-images.de/events_gallery.php?event=1991_01&page=1",
+                "https://fondmetal.com/en/auto-f1/fomet-1/",
+                "https://fr.wikipedia.org/wiki/Fondmetal_F1"],
+    "spec": {"wheelbase":[2875,2],"trackFront":[1800,2],"trackRear":[1680,2]},
+    "photo": {"front":[910,140,0],"rear":[425,140,0],"topR":[945,125,0],"roof":[930,85,0],"wingF":[1405,90,1],"wingR":[1000,95,1]},
+    "traces": {
+      "side": {"source":0,"src":"https://www.cr-images.de/images/1991/1991_01/1991_01_032_1991-08-11_w0900.webp","frame":[900,600],"grid":[800,154],"sample":"1991_01_032","hubs":[267,159,629,150],"nearMinusFar":[45,12],"frontPlate":[158,224,161],"rearPlate":[632,670,66],"tip":[128,180],"rollY":70,"tracks":[1800,1680],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"diametersPx":[79,84],"retain":{"front":140,"rear":140,"topR":125,"roof":85},"roll":[422,70]},
+      "front": {"source":1,"src":"https://fondmetal.com/wp-content/uploads/2025/09/fomet-1-1-1024x683.webp","frame":[1024,683],"grid":[500,63],"hubs":[84,430,88,385],"frontPlate":[124,401],"rearPlate":[146,321],"tracks":[1800,1680],"scaleBase":2875,"retain":{"wingF":90,"wingR":95}}
+    },
+    "note": "La historia de Fondmetal describe el alargamiento de la batalla, sin publicar la cota absoluta. La toma frontal del archivo del equipo se distingue de las fotos de exposición del GR01. La ficha francesa específica del monoplaza de 1991 indica 2875 mm, dentro del margen de la estimación por diámetros de 2920 ± 265 mm. Las vías proceden de esa misma fuente secundaria."
+  },
+  "1991-footwork-a11c": {
+    "sources": ["https://www.flyinglap.com.br/footwork-a11c/",
+                "https://www.photo-finish.co.uk/product-page/usa-gp-phoenix-arizona-usa-1991-alex-caffi-footwork-fa12-%C2%A9-footwork-03",
+                "https://www.photo-finish.co.uk/product-page/usa-gp-phoenix-arizona-usa-1991-michele-alboreto-footwork-f-footwork",
+                "https://porschecarshistory.com/wp-content/old/lib/magazines/AMS/91/ams-91-05.pdf#page=37"],
+    "spec": {"wheelbase":[2864,3],"trackFront":[1803,3],"trackRear":[1651,3],"rimF":[279.4,0],"rimR":[406.4,0],"length":[4407,3]},
+    "photo": {"topR":[955,100,1],"roof":[975,115,1],"wingF":[1425,60,2],"wingR":[965,60,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_95e88bb1492f43e080dec36db8769959~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,202],"hubs":[533,198,139,201],"nearMinusFar":[-104,18],"frontPlate":[676,583,200],"rearPlate":[177,126,103],"tip":[708,213],"rollY":92,"tracks":[1803,1651],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"diametersPx":[98,93],"retain":{"topR":100,"roof":115},"roll":[401,92]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_c1860a13f9dc43e689939069cb5a07fd~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,325],"grid":[500,14],"hubs":[127,438,138,414],"frontPlate":[162,410],"rearPlate":[196,357],"tracks":[1803,1651],"scaleBase":2864,"retain":{"wingF":60,"wingR":60}}
+    },
+    "note": "Se usa Phoenix, donde el FA12 aún no había debutado, aunque la etiqueta del archivo indica FA12. La ficha de época del A11C en auto motor und sport separa su batalla de 2864 mm de los 2921 mm de FlyingLap. El escorzo de la imagen de Phoenix acorta ambos extremos. Se han usado las cotas publicadas para la longitud y la batalla."
+  },
+  "1991-footwork-fa12": {
+    "sources": ["https://fr.wikipedia.org/wiki/Footwork_FA12",
+                "https://ameblo.jp/rito350gt/entry-12661327624.html",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1991-michele-alboreto-footwork-01",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1991-michele-alboreto-footwork-04"],
+    "spec": {"wheelbase":[2920,0],"trackFront":[1800,0]},
+    "photo": {"front":[885,70,1],"rear":[440,70,1],"topR":[1005,65,1],"roof":[985,70,1],"wingF":[1365,110,2],"wingR":[1020,110,2],"trackRear":[1680,105,3]},
+    "traces": {
+      "side": {"source":1,"src":"https://stat.ameba.jp/user_images/20210309/16/rito350gt/38/12/j/o1000065114907794183.jpg?caw=800","frame":[800,521],"grid":[800,178],"hubs":[200,206,618,198],"nearMinusFar":[-25,9],"frontPlate":[78,165,212],"rearPlate":[625,688,96],"tip":[99,225],"rollY":101,"tracks":[1800,1680],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":70,"rear":70,"topR":65,"roof":70},"roll":[411,101]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_ae815d527dc04a4491a7d1394be5a9d5~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,77],"hubs":[72,426,113,409],"frontPlate":[104,382],"rearPlate":[173,350],"tracks":[1800,1680],"scaleBase":2920,"retain":{"wingF":110,"wingR":110}},
+      "trackRear": {"source":3,"src":"https://static.wixstatic.com/media/ded830_a9b40f8b462f4f7eb064dbd02c9e731a~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[770,71],"tyres":[[96,146,306],[510,151,311]],"diameter":657,"deflection":7,"retain":{"trackRear":105}}
+    },
+    "note": "Se descarta la vía posterior publicada de 1760 mm por su incompatibilidad con la cubierta y el ancho máximo. Se estima la vía posterior con el neumático exterior visible en otra toma de Mónaco."
+  },
+  "1991-footwork-fa12c": {
+    "sources": ["https://www.flyinglap.com.br/footwork-fa12c/",
+                "https://www.cr-images.de/events_gallery.php?event=1991_01&page=1",
+                "https://www.photo-finish.co.uk/product-page/australian-gp-adelaide-south-australia-1991-alex-caffi-foo-footwork-02"],
+    "spec": {"trackFront":[1816,0],"trackRear":[1676,0],"rimF":[292.1,0],"rimR":[414.02,0]},
+    "photo": {"wheelbase":[2980,275,1],"front":[875,145,1],"rear":[520,145,1],"topR":[995,125,1],"roof":[1015,135,1],"wingF":[1405,65,2],"wingR":[995,70,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1991/1991_01/1991_01_037_1991-08-11_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1991_01_037","hubs":[256,195,619,190],"nearMinusFar":[44,14],"frontPlate":[141,222,201],"rearPlate":[614,670,102],"tip":[134,211],"rollY":99,"tracks":[1816,1676],"spans":[1400,1000],"sections":[308,430],"diameters":[637,657],"diametersPx":[78,82],"retain":{"wheelbase":275,"front":145,"rear":145,"topR":125,"roof":135},"roll":[409,99]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_eaa278a9628d484099ebe83a3fcc4e0b~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,80],"hubs":[107,422,144,408],"frontPlate":[137,388],"rearPlate":[204,359],"tracks":[1816,1676],"scaleBase":2980,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "Las vías del FA12C y las anchuras de su llanta corresponden a la versión Cosworth. La estimación de la batalla por diámetros tiene mayor incertidumbre. La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1991-leyton-house-cg911": {
+    "sources": ["https://en.wikipedia.org/wiki/Leyton_House_CG911",
+                "https://www.flyinglap.com.br/leyton-house-cg911/",
+                "https://www.cr-images.de/events_gallery.php?event=1991_01&page=1",
+                "https://exclusivecarregistry.com/details/leyton-house/cg901/95386",
+                "https://ameblo.jp/kuro-hana0909/entry-12328540354.html"],
+    "spec": {"wheelbase":[2790,0],"trackFront":[1780,0],"trackRear":[1650,0],"rimF":[292.1,1],"rimR":[414.02,1]},
+    "photo": {"front":[995,85,2],"rear":[470,85,2],"topR":[990,75,2],"roof":[955,85,2],"wingR":[975,60,3],"wingF":[1380,80,4]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1991/1991_01/1991_01_046_1991-08-11_w0900.webp","frame":[900,600],"grid":[800,148],"sample":"1991_01_046","hubs":[270,155,598,158],"nearMinusFar":[27,21],"frontPlate":[148,231,150],"rearPlate":[598,646,74],"tip":[142,171],"rollY":70,"tracks":[1780,1650],"spans":[1400,1000],"sections":[308,430],"diameters":[637,657],"retain":{"front":85,"rear":85,"topR":75,"roof":85},"roll":[426,70]},
+      "front": {"source":3,"src":"https://exclusivecarregistry.com/images/cars/preview/thumb_95386.jpg","frame":[922,691],"grid":[500,104],"hubs":[85,433,77,381],"frontPlate":[113,407],"rearPlate":[139,317],"tracks":[1780,1650],"scaleBase":2790,"retain":{"wingR":60}},
+      "frontSpan": {"source":4,"src":"https://stat.ameba.jp/user_images/20171115/12/kuro-hana0909/e8/59/j/o0736054714070866597.jpg","frame":[736,547],"grid":[800,177],"tracks":[1780,1650],"hubs":[132,646,202,654],"frontPlate":[176,581],"rearPlate":[0,0],"scaleBase":2790,"retain":{"wingF":80}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1991-ligier-js35": {
+    "sources": ["https://en.wikipedia.org/wiki/Ligier_JS35",
+                "https://www.photo-finish.co.uk/product-page/brazilian-gp-sao-paulo-brazil-1991-thierry-boutsen-ligier-j-ligier-02",
+                "https://www.photo-finish.co.uk/product-page/usa-gp-phoenix-arizona-usa-1991-erik-comas-ligier-js35-%C2%A9-f-ligier-02"],
+    "spec": {"wheelbase":[2900,0],"trackFront":[1830,0],"trackRear":[1650,0]},
+    "photo": {"front":[1010,95,1],"rear":[400,95,1],"topR":[930,105,1],"wingF":[1460,65,2],"wingR":[1005,70,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://static.wixstatic.com/media/ded830_37a4ebaf1eba40c4be97d04131a43ae3~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[800,176],"hubs":[225,231,708,216],"nearMinusFar":[50,93],"frontPlate":[47,176,211],"rearPlate":[699,761,91],"tip":[52,202],"rollY":72,"tracks":[1830,1650],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":95,"rear":95,"topR":105},"roll":[435,72]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_ffca37f1795e486994cc81587ebb8f00~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,70],"hubs":[107,430,161,427],"frontPlate":[128,393],"rearPlate":[217,377],"tracks":[1830,1650],"scaleBase":2900,"retain":{"wingF":65,"wingR":70}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1991-ligier-js35b": {
+    "sources": ["https://www.flyinglap.com.br/ligier-js35b/",
+                "https://www.cr-images.de/events_gallery.php?event=1991_01&page=1",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/ligier/1150"],
+    "spec": {"wheelbase":[2900,0],"trackFront":[1830,0],"trackRear":[1650,0]},
+    "nominal": {"rimF":[304.8,0],"rimR":[457.2,0]},
+    "photo": {"front":[920,80,1],"rear":[470,80,1],"topR":[995,70,1],"roof":[970,80,1],"wingF":[1425,125,2],"wingR":[1005,135,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1991/1991_01/1991_01_049_1991-08-11_w0900.webp","frame":[900,600],"grid":[800,138],"sample":"1991_01_049","hubs":[267,169,616,165],"nearMinusFar":[17,20],"frontPlate":[153,240,165],"rearPlate":[624,668,78],"tip":[149,175],"rollY":78,"tracks":[1830,1650],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":80,"rear":80,"topR":70,"roof":80},"roll":[425,78]},
+      "front": {"source":2,"src":"https://cdn-00.schlegelmilch.ch/full/e/7/f/4/e7f4cd5d8fdee8495063bacb9095d711.jpg","frame":[908,607],"grid":[500,77],"sample":"91IT-B147","hubs":[216,310,219,305],"frontPlate":[227,301],"rearPlate":[232,284],"tracks":[1830,1650],"scaleBase":2900,"retain":{"wingF":125,"wingR":135}}
+    },
+    "note": "FlyingLap conserva 2900 mm. El archivo de maquetas Le Garage de Tony señala 2950 mm. La anchura delantera de 12 pulgadas nombrada como llanta no deja margen para las pestañas y flancos de la rueda completa. Conservarla solo en nominal evita exceder la anchura disponible. La anchura trasera de 18 pulgadas nombrada como llanta no deja margen para las pestañas y flancos de la rueda completa. Conservarla solo en nominal evita exceder la anchura disponible."
+  },
+  "1991-lola-lc91": {
+    "sources": ["https://en.wikipedia.org/wiki/Lola_LC91",
+                "https://www.cr-images.de/events_gallery.php?event=1991_01&page=2",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1991-eric-barnard-lar-lola-04"],
+    "spec": {"wheelbase":[2850,0],"trackFront":[1810,0],"trackRear":[1620,0]},
+    "photo": {"front":[885,90,1],"rear":[495,90,1],"topR":[985,75,1],"roof":[970,85,1],"wingF":[1450,60,2],"wingR":[980,60,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1991/1991_01/1991_01_053_1991-08-11_w0900.webp","frame":[900,600],"grid":[800,159],"sample":"1991_01_053","hubs":[291,136,618,134],"nearMinusFar":[34,22],"frontPlate":[185,265,126],"rearPlate":[624,666,51],"tip":[171,142],"rollY":48,"tracks":[1810,1620],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":90,"rear":90,"topR":75,"roof":85},"roll":[440,48]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_93ee5a17136e4243b6e4217335122692~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,74],"hubs":[104,436,134,417],"frontPlate":[134,404],"rearPlate":[190,360],"tracks":[1810,1620],"scaleBase":2850,"retain":{"wingF":60,"wingR":60}}
+    },
+    "note": "Batalla como escala del perfil. Las envergaduras se contrastan en otra toma y pueden variar con el reglaje."
+  },
+  "1991-lotus-102b": {
+    "sources": ["https://fr.wikipedia.org/wiki/Lotus_102B",
+                "https://www.flyinglap.com.br/lotus-102b/",
+                "https://www.cr-images.de/events_gallery.php?event=1991_01&page=2",
+                "https://www.formulapassion.it/motorsport/storia/f1-matricole-mika-hakkinen-1991-lotus-judd-phoenix",
+                "https://porschecarshistory.com/wp-content/old/lib/magazines/AMS/91/ams-91-04.pdf#page=37",
+                "https://www.aomori-museum.jp/assets/uploads/2022/03/1646665399-0583efce5a216d447a32d2199ac2c0c7.pdf#page=35",
+                "https://schlegelmilch.ch/gallery/motor-racing/880/teams/1127/lotus/1152"],
+    "spec": {"wheelbase":[2950,4],"trackFront":[1800,4],"trackRear":[1640,4],"rimF":[292.1,1],"rimR":[414.02,1],"length":[4340,4]},
+    "nominal": {"width":[2150,4]},
+    "photo": {"front":[880,75,2],"rear":[485,75,2],"topR":[1035,70,2],"roof":[955,75,2],"wingR":[965,55,3],"wingF":[1405,95,6]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1991/1991_01/1991_01_057_1991-08-11_w0900.webp","frame":[900,600],"grid":[800,159],"sample":"1991_01_057","hubs":[231,141,575,146],"nearMinusFar":[1,22],"frontPlate":[128,206,148],"rearPlate":[576,631,58],"tip":[133,152],"rollY":57,"tracks":[1800,1640],"spans":[1400,1000],"sections":[308,430],"diameters":[637,657],"retain":{"front":75,"rear":75,"topR":70,"roof":75},"roll":[378,57]},
+      "front": {"source":3,"src":"https://storage.googleapis.com/fp-media/1/2018/09/Hakkinen-1991-666x443.jpg","frame":[666,443],"grid":[500,76],"hubs":[96,456,91,412],"frontPlate":[143,440],"rearPlate":[160,348],"tracks":[1800,1640],"scaleBase":2950,"retain":{"wingR":55}},
+      "frontSpan": {"source":6,"src":"https://cdn-02.schlegelmilch.ch/full/7/c/8/a/7c8abbb491279337400c18f2f74b7124.jpg","frame":[908,594],"grid":[800,135],"tracks":[1800,1640],"hubs":[181,525,276,591],"frontPlate":[195,467],"rearPlate":[0,0],"scaleBase":2950,"retain":{"wingF":95}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación. Longitud y ancho coinciden con la pieza 5-015 de la exposición de Aomori. La vía trasera de auto motor und sport prevalece sobre los 1650 mm de la ficha francesa. El ancho redondeado se registra como nominal. Las vías y gargantas conservan prioridad para dimensionar el flanco."
+  },
+  "1991-minardi-m191": {
+    "sources": ["https://en.wikipedia.org/wiki/Minardi_M191",
+                "https://www.flyinglap.com.br/minardi-m191/",
+                "https://www.cr-images.de/events_gallery.php?event=1991_01&page=2"],
+    "spec": {"wheelbase":[2990,0],"trackFront":[1800,0],"trackRear":[1640,0],"rimF":[292.1,1],"rimR":[414.02,1]},
+    "photo": {"front":[860,85,2],"rear":[535,85,2],"topR":[970,75,2],"roof":[990,85,2],"wingF":[1400,110,2],"wingR":[1015,120,2]},
+    "traces": {
+      "side": {"source":2,"src":"https://www.cr-images.de/images/1991/1991_01/1991_01_073_1991-08-11_w0900.webp","frame":[900,600],"grid":[800,175],"sample":"1991_01_073","hubs":[246,127,579,129],"nearMinusFar":[27,22],"frontPlate":[145,220,130],"rearPlate":[592,631,51],"tip":[142,140],"rollY":41,"tracks":[1800,1640],"spans":[1400,1000],"sections":[308,430],"diameters":[637,657],"retain":{"front":85,"rear":85,"topR":75,"roof":85},"roll":[391,41]},
+      "front": {"source":2,"src":"https://www.cr-images.de/images/1991/1991_01/1991_01_072_1991-08-11_w0900.webp","frame":[900,600],"grid":[500,47],"sample":"1991_01_072","hubs":[191,305,212,311],"frontPlate":[201,291],"rearPlate":[234,295],"tracks":[1800,1640],"scaleBase":2990,"retain":{"wingF":110,"wingR":120}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  },
+  "1991-modena-291": {
+    "sources": ["https://auta5p.eu/lang/en/katalog/auto.php?idf=Lamborghini-Modena-291-F1-18854",
+                "https://www.cr-images.de/events_gallery.php?event=1991_01&page=1",
+                "https://www.photo-finish.co.uk/product-page/monaco-grand-prix-monte-carlo-monaco-1991-nicola-larini-mo-modena-01",
+                "https://www.motorsdb.com/fiche-technique/auto/48093/Lamborghini-Modena-291-1991",
+                "https://en.wikipedia.org/wiki/Lambo_291"],
+    "spec": {"wheelbase":[2915,0],"trackFront":[1825,0],"trackRear":[1680,0]},
+    "photo": {"front":[820,80,1],"rear":[480,80,1],"topR":[995,70,1],"roof":[970,80,1],"wingF":[1445,60,2],"wingR":[995,65,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1991/1991_01/1991_01_042_1991-08-11_w0900.webp","frame":[900,600],"grid":[800,180],"sample":"1991_01_042","hubs":[238,128,576,134],"nearMinusFar":[16,19],"frontPlate":[147,213,130],"rearPlate":[585,627,52],"tip":[134,139],"rollY":45,"tracks":[1825,1680],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":80,"rear":80,"topR":70,"roof":80},"roll":[395,45]},
+      "front": {"source":2,"src":"https://static.wixstatic.com/media/ded830_ae903e6201b24acf9c68117d6d435d0d~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg","frame":[500,328],"grid":[500,57],"hubs":[83,437,128,431],"frontPlate":[113,400],"rearPlate":[191,369],"tracks":[1825,1680],"scaleBase":2915,"retain":{"wingF":60,"wingR":65}}
+    },
+    "note": "Las vías y la batalla coinciden en Auta5P, MotorsDB y la ficha inglesa del 291."
+  },
+  "1991-tyrrell-020": {
+    "sources": ["https://global.honda/en/F1/machine/1991_TyrrellHonda020/",
+                "https://www.cr-images.de/events_gallery.php?event=1991_01&page=2",
+                "https://thejudge13.com/2015/02/19/f1-history-1991-tyrrell-020-so-nearyet-so-far/",
+                "https://www.mikipress.com/wp/wp-content/uploads/2024/04/812.pdf#page=9"],
+    "spec": {"wheelbase":[2940,0],"trackFront":[1800,0],"trackRear":[1670,0],"length":[4450,3],"height":[1000,3]},
+    "nominal": {"width":[2150,3]},
+    "photo": {"front":[935,80,1],"rear":[465,80,1],"topR":[920,75,1],"roof":[950,80,1],"wingF":[1425,75,2],"wingR":[1030,80,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1991/1991_01/1991_01_076_1991-08-11_w0900.webp","frame":[900,600],"grid":[800,170],"sample":"1991_01_076","hubs":[251,138,595,134],"nearMinusFar":[20,24],"frontPlate":[141,227,136],"rearPlate":[601,644,57],"tip":[131,132],"rollY":49,"tracks":[1800,1670],"spans":[1400,1000],"sections":[302,428],"diameters":[637,657],"retain":{"front":80,"rear":80,"topR":75,"roof":80},"roll":[413,49]},
+      "front": {"source":2,"src":"https://i0.wp.com/thejudge13.com/wp-content/uploads/2015/02/stefano-modena-1991.jpg?ssl=1","frame":[800,533],"grid":[500,76],"hubs":[136,377,177,382],"frontPlate":[154,350],"rearPlate":[220,345],"tracks":[1800,1670],"scaleBase":2940,"retain":{"wingF":75,"wingR":80}}
+    },
+    "note": "La ficha de Honda da 2940 mm, con vías de 1800 y 1670 mm. Miki Press indica 2930 mm de batalla. Prevalece Honda. El ancho redondeado se registra como nominal. Las vías y gargantas conservan prioridad para dimensionar el flanco."
+  },
+  "1991-williams-fw14": {
+    "sources": ["https://www.flyinglap.com.br/williams-fw14/",
+                "https://www.cr-images.de/events_gallery.php?event=1991_01&page=2",
+                "https://www.salracing.com/story/2022/4/the-1991-williams-fw14"],
+    "spec": {"wheelbase":[2817,0],"trackFront":[1739,0],"trackRear":[1617,0],"rimF":[292.1,0],"rimR":[414.02,0]},
+    "photo": {"front":[845,85,1],"rear":[470,85,1],"topR":[1000,75,1],"roof":[920,85,1],"wingF":[1350,75,2],"wingR":[945,85,2]},
+    "traces": {
+      "side": {"source":1,"src":"https://www.cr-images.de/images/1991/1991_01/1991_01_081_1991-08-11_w0900.webp","frame":[900,557],"grid":[800,117],"sample":"1991_01_081","hubs":[267,164,570,164],"nearMinusFar":[-16,19],"frontPlate":[179,247,164],"rearPlate":[589,625,86],"tip":[205,163],"rollY":89,"tracks":[1739,1617],"spans":[1400,1000],"sections":[308,430],"diameters":[637,657],"retain":{"front":85,"rear":85,"topR":75,"roof":85},"roll":[421,89]},
+      "front": {"source":2,"src":"https://images.squarespace-cdn.com/content/v1/52744b67e4b0782c048b666f/1648953784661-1ZWN0VEEF6G2102XVLW4/1991-Williams-FW14-_4.jpg","frame":[2400,1600],"grid":[500,73],"hubs":[124,372,145,345],"frontPlate":[148,350],"rearPlate":[190,305],"tracks":[1739,1617],"scaleBase":2817,"retain":{"wingF":75,"wingR":85}}
+    },
+    "note": "La sección exterior de la cubierta se ha ajustado para alojar la garganta publicada y las pestañas. Es una estimación."
+  }
+}

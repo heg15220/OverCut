@@ -1,0 +1,10 @@
+# Preserve byte-for-byte copies of the Formula index and audit delivered in Releases.
+overcut/frontend/src/modules/overcutManager/data/formula-assets.json text eol=lf
+docs/manager/validation/monoplazas-medidas.csv text eol=lf
+
+# These sources are hashed as bytes by the Formula scene and packing cache.
+tools/assets/formula/**/*.py text eol=lf
+tools/assets/formula/pack.mjs text eol=lf
+tools/assets/formula/envelopes.json text eol=lf
+tools/assets/formula/sections.json text eol=lf
+overcut/frontend/src/modules/overcutManager/data/balance/formula-tyres.json text eol=lf

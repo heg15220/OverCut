@@ -47,6 +47,7 @@ tools/assets/node_modules/
 tools/assets/atlas/**/node_modules/
 # Caché binaria local del render de comprobación de Blender
 /optix7cache.db
+/tools/assets/formula/optix7cache.db
 # GLB/KTX2 generados, servidos por nginx; manager-assets.json y splines.json en src/ sí se versionan
 overcut/frontend/public/manager-assets/
 # Bytecode de los scripts de Blender

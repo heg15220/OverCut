@@ -1,0 +1,1746 @@
+{
+  "2024-alpine-a524": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf",
+      "https://www.carmagazine.co.uk/car-news/first-official-pictures/alpine/a524-f1-car/",
+      "https://www.f1-fansite.com/f1-wallpaper/2024-alpine-a524-f1-car-launch-photos/"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3600,
+        105,
+        2
+      ],
+      "topR": [
+        950,
+        50,
+        2
+      ],
+      "wingF": [
+        1980,
+        65,
+        3
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "3d438b8ac33e2060",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          315.8,
+          354,
+          67.1
+        ],
+        "rear": [
+          987,
+          354.1,
+          67.2
+        ],
+        "nose": [
+          115,
+          381
+        ],
+        "tail": [
+          1079.5,
+          267
+        ],
+        "roof": [
+          650,
+          222.5
+        ],
+        "wingTop": [
+          1057.5,
+          244.4
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "wingR",
+          "height"
+        ],
+        "error": 1.26,
+        "plate": [
+          [
+            217,
+            394
+          ],
+          [
+            217,
+            328
+          ],
+          [
+            198,
+            333
+          ],
+          [
+            174,
+            332
+          ],
+          [
+            163,
+            339
+          ],
+          [
+            146,
+            365
+          ],
+          [
+            131,
+            380
+          ],
+          [
+            123,
+            394
+          ],
+          [
+            133,
+            399
+          ]
+        ],
+        "rearWingEdge": [
+          1079.5,
+          267
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "2273d9f66192c10d",
+        "source": 3,
+        "width": 840,
+        "front": [
+          245,
+          237
+        ],
+        "rear": [
+          638,
+          237
+        ],
+        "diameterF": [
+          [
+            204.5,
+            145
+          ],
+          [
+            285.2,
+            145
+          ]
+        ],
+        "diameterR": [
+          [
+            597,
+            323
+          ],
+          [
+            678,
+            323
+          ]
+        ],
+        "wingF": [
+          [
+            169,
+            128
+          ],
+          [
+            169,
+            344
+          ]
+        ],
+        "wingR": [
+          [
+            698,
+            165
+          ],
+          [
+            698,
+            308
+          ]
+        ],
+        "frontOutline": [
+          [
+            110,
+            237
+          ],
+          [
+            148,
+            132
+          ],
+          [
+            198,
+            133
+          ],
+          [
+            199,
+            338
+          ],
+          [
+            148,
+            341
+          ]
+        ],
+        "rearOutline": [
+          [
+            672,
+            167
+          ],
+          [
+            732,
+            166
+          ],
+          [
+            732,
+            308
+          ],
+          [
+            672,
+            305
+          ]
+        ],
+        "error": 1.12
+      }
+    },
+    "note": "Launch render. The side projection compresses the wing tip relative to the hubs. Black wing shoe sweeps into the endplate ahead of the Microsoft panel. Wing plan and axle spacing cross-checked against the separate overhead picture. The horizontal plan overstates or obscures the curled tip, so its projected rear width is excluded.",
+    "loftGuide": {
+      "photos": [
+        "3d438b8ac33e2060",
+        "2273d9f66192c10d"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/tech-analysis-why-theres-more-to-alpines-new-a524-car-than-meets-the-eye.42VSKfSV5w64oez4uZDA7B",
+      "note": "Broad blue upper ribbon as seen in plan. The shoulders continue nearly straight towards the spoon, widening around the single-digit panel. The dark aperture below the raised Castrol fairing leaves a narrow section towards the fin. Oblique wheel perspective shortens the apparent length of the nose in the side view.",
+      "xaAheadMm": 92
+    }
+  },
+  "2024-aston-martin-amr24": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf",
+      "https://www.dazn.com/es-ES/news/motor/aston-martin-explica-por-que-coche-mundial-f1-2024-fuerte-evolucion-2023-aspecto-bastante-diferente/1fsmjoukoxnky1040cr6jjsyrk",
+      "https://www.motor.es/formula-1/analisis-tecnico-aston-martin-amr24-f1-fernando-alonso-2024100305.html"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3550,
+        120,
+        2
+      ],
+      "height": [
+        1125,
+        60,
+        2
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "1f640c327daa8267",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          265,
+          401.5,
+          73.9
+        ],
+        "rear": [
+          998.5,
+          400.8,
+          74.9
+        ],
+        "nose": [
+          57,
+          425
+        ],
+        "tail": [
+          1114,
+          286
+        ],
+        "roof": [
+          650,
+          243
+        ],
+        "wingTop": [
+          1077,
+          271
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR",
+          "wingR",
+          "wingF"
+        ],
+        "error": 1.34,
+        "plate": [
+          [
+            162,
+            439
+          ],
+          [
+            164,
+            370
+          ],
+          [
+            129,
+            372
+          ],
+          [
+            117,
+            376
+          ],
+          [
+            100,
+            386
+          ],
+          [
+            88,
+            401
+          ],
+          [
+            78,
+            416
+          ],
+          [
+            70,
+            434
+          ],
+          [
+            88,
+            440
+          ]
+        ],
+        "rearWingEdge": [
+          1114,
+          286
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "2541d27180257500",
+        "source": 3,
+        "width": 840,
+        "front": [
+          649,
+          272.5
+        ],
+        "rear": [
+          152.5,
+          272.5
+        ],
+        "diameterF": [
+          [
+            596.5,
+            159
+          ],
+          [
+            700,
+            159
+          ]
+        ],
+        "diameterR": [
+          [
+            100.5,
+            380
+          ],
+          [
+            203,
+            380
+          ]
+        ],
+        "wingF": [
+          [
+            754,
+            139
+          ],
+          [
+            754,
+            406
+          ]
+        ],
+        "wingR": [
+          [
+            63,
+            180
+          ],
+          [
+            63,
+            362
+          ]
+        ],
+        "frontOutline": [
+          [
+            816,
+            273
+          ],
+          [
+            769,
+            141
+          ],
+          [
+            707,
+            150
+          ],
+          [
+            707,
+            393
+          ],
+          [
+            769,
+            403
+          ]
+        ],
+        "rearOutline": [
+          [
+            31,
+            180
+          ],
+          [
+            109,
+            183
+          ],
+          [
+            111,
+            361
+          ],
+          [
+            31,
+            364
+          ]
+        ],
+        "error": 1.32
+      }
+    },
+    "note": "Green launch car. Longitudinal foreshortening affects both extremities, not the visible reference tyres as strongly. Overhead photograph is the Green car shown on the white background, including the drag-reduction actuator. The horizontal plan overstates or obscures the curled tip, so its projected rear width is excluded. The dark outer diveplane cannot be resolved to its full span.",
+    "loftGuide": {
+      "photos": [
+        "1f640c327daa8267",
+        "2541d27180257500"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/gallery-every-angle-of-aston-martins-new-challenger-the-amr24.3ACvw0eNwQvqDwPqLc85So",
+      "note": "Rounded emerald short nose. The plan view separates the taper of the white sponsor panel from the darker blade. Keep the centre of the first element exposed with the nose landing on the second. The serrated cooling strips flank the narrow spine above the tall shoulders.",
+      "xaAheadMm": 81
+    }
+  },
+  "2024-ferrari-sf-24": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf",
+      "https://www.autocarindia.com/motor-sports-news/ferrari-2024-f1-racer-revealed-what8217s-new-430674",
+      "https://www.as-web.jp/f1/1040965/attachment/asimg_ggnluk9wiaed6_g_2e65cb4df879956"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3590,
+        105,
+        2
+      ],
+      "height": [
+        1115,
+        55,
+        2
+      ],
+      "wingF": [
+        1960,
+        60,
+        3
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "119fe721b63e1f6d",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          929.4,
+          479.2,
+          73.6
+        ],
+        "rear": [
+          193.8,
+          480,
+          74
+        ],
+        "nose": [
+          1130,
+          498
+        ],
+        "tail": [
+          85,
+          385
+        ],
+        "roof": [
+          548,
+          325
+        ],
+        "wingTop": [
+          116,
+          353
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR",
+          "wingR"
+        ],
+        "error": 1.27,
+        "plate": [
+          [
+            1037,
+            514
+          ],
+          [
+            1037,
+            452
+          ],
+          [
+            1051,
+            454
+          ],
+          [
+            1079,
+            460
+          ],
+          [
+            1094,
+            466
+          ],
+          [
+            1111,
+            482
+          ],
+          [
+            1121,
+            499
+          ],
+          [
+            1125,
+            511
+          ],
+          [
+            1111,
+            514
+          ]
+        ],
+        "rearWingEdge": [
+          85,
+          385
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "6cafe26082c48007",
+        "source": 3,
+        "width": 840,
+        "front": [
+          626.7,
+          250
+        ],
+        "rear": [
+          128.7,
+          250
+        ],
+        "diameterF": [
+          [
+            576,
+            137
+          ],
+          [
+            677,
+            137
+          ]
+        ],
+        "diameterR": [
+          [
+            78.5,
+            366
+          ],
+          [
+            178.7,
+            366
+          ]
+        ],
+        "wingF": [
+          [
+            721,
+            114
+          ],
+          [
+            721,
+            386
+          ]
+        ],
+        "wingR": [
+          [
+            59,
+            164
+          ],
+          [
+            59,
+            337
+          ]
+        ],
+        "frontOutline": [
+          [
+            805,
+            250
+          ],
+          [
+            753,
+            113
+          ],
+          [
+            692,
+            114
+          ],
+          [
+            693,
+            387
+          ],
+          [
+            754,
+            386
+          ]
+        ],
+        "rearOutline": [
+          [
+            25,
+            163
+          ],
+          [
+            98,
+            166
+          ],
+          [
+            98,
+            335
+          ],
+          [
+            25,
+            337
+          ]
+        ],
+        "error": 1.1
+      }
+    },
+    "note": "Low resolution launch image with a dark red backdrop. Thin carbon shoe below the Santander plate and the forward-most blade are hard to separate. Compare the overhead studio rendering for nose and blade sweep. The horizontal plan overstates or obscures the curled tip, so its projected rear width is excluded.",
+    "loftGuide": {
+      "photos": [
+        "119fe721b63e1f6d",
+        "6cafe26082c48007"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/tech-analysis-whats-new-on-ferraris-sf-24-with-the-2024-challenger-a-big.5xRmOCcG6nZT70IxSXpPPR",
+      "note": "Broad carmine tip and gentle turn over the upper front wishbones. The top view resolves the change in width near the number panel more clearly than the dark studio background. A narrow central crest sits inside wider cooling haunches below the yellow and white edge line.",
+      "xaAheadMm": 76
+    }
+  },
+  "2024-haas-vf-24": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf",
+      "https://www.raceteq.com/en/articles/2024/03/the-major-formula-1-technical-changes-for-2024",
+      "https://www.autoweek.com/racing/formula-1/a46624540/first-look-haas-f1-team-reveals-vf-24-predicts-towards-the-back-of-the-grid-start-to-season/"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3580,
+        130,
+        3
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "4e1f506d869ecb37",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          343,
+          608.5,
+          76.8
+        ],
+        "rear": [
+          1044.4,
+          599.5,
+          75.6
+        ],
+        "nose": [
+          30,
+          631
+        ],
+        "tail": [
+          1154,
+          498
+        ],
+        "roof": [
+          681,
+          429
+        ],
+        "wingTop": [
+          1060,
+          452
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR",
+          "height",
+          "wingR",
+          "wingF"
+        ],
+        "error": 1.8,
+        "plate": [
+          [
+            235,
+            649
+          ],
+          [
+            236,
+            584
+          ],
+          [
+            186,
+            583
+          ],
+          [
+            180,
+            585
+          ],
+          [
+            169,
+            601
+          ],
+          [
+            156,
+            622
+          ],
+          [
+            149,
+            643
+          ],
+          [
+            151,
+            647
+          ],
+          [
+            187,
+            652
+          ]
+        ],
+        "rearWingEdge": [
+          1154,
+          498
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "1c9ae5e18146c622",
+        "source": 3,
+        "width": 840,
+        "front": [
+          648.6,
+          234.2
+        ],
+        "rear": [
+          118.8,
+          234.2
+        ],
+        "diameterF": [
+          [
+            595,
+            355
+          ],
+          [
+            701,
+            355
+          ]
+        ],
+        "diameterR": [
+          [
+            65,
+            354
+          ],
+          [
+            172,
+            354
+          ]
+        ],
+        "useWheelbase": true,
+        "wingF": [
+          [
+            750,
+            95
+          ],
+          [
+            750,
+            374
+          ]
+        ],
+        "wingR": [
+          [
+            60,
+            148
+          ],
+          [
+            60,
+            318
+          ]
+        ],
+        "frontOutline": [
+          [
+            828,
+            234
+          ],
+          [
+            781,
+            95
+          ],
+          [
+            718,
+            96
+          ],
+          [
+            718,
+            375
+          ],
+          [
+            781,
+            374
+          ]
+        ],
+        "rearOutline": [
+          [
+            22,
+            148
+          ],
+          [
+            99,
+            151
+          ],
+          [
+            99,
+            317
+          ],
+          [
+            22,
+            320
+          ]
+        ],
+        "error": 1.12
+      }
+    },
+    "note": "Trackside perspective, far front tyre behind the white endplate. Use the orthogonal launch view for wheelbase. The ground projection of the 20 car and studio 27 have complementary views of the base chassis. The side panel follows the painted racing assembly. The horizontal plan overstates or obscures the curled tip, so its projected rear width is excluded. The dark outer diveplane cannot be resolved to its full span.",
+    "loftGuide": {
+      "photos": [
+        "4e1f506d869ecb37",
+        "1c9ae5e18146c622"
+      ],
+      "comparison": "https://www.haasf1team.com/news/moneygram-haas-f1-team-showcases-vf-24-design-livery",
+      "note": "Dark nose framed by a broadening white V. The first blade supports the narrow carbon lip and the rising rear edge of the white band determines the end of the taper. The high intake contracts sharply above the curved shoulder. Shakedown and track photographs differ in number and air outlet area.",
+      "xaAheadMm": 88
+    }
+  },
+  "2024-kick-sauber-c44": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf",
+      "https://www.zhou-guanyu.com/en/news/detail/206",
+      "https://de.motorsport.com/f1/news/valtteri-bottas-und-sauber-mit-hohen-erwartungen-in-die-saison-2024-24020513/3402236/"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3505,
+        105,
+        2
+      ],
+      "rear": [
+        775,
+        50,
+        2
+      ],
+      "height": [
+        1150,
+        55,
+        2
+      ],
+      "wingR": [
+        1205,
+        60,
+        3
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "d99dbe6d6242508e",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          301.7,
+          675.5,
+          64.4
+        ],
+        "rear": [
+          929.8,
+          672.5,
+          64.7
+        ],
+        "nose": [
+          101,
+          703
+        ],
+        "tail": [
+          1069.4,
+          657
+        ],
+        "roof": [
+          666,
+          532
+        ],
+        "wingTop": [
+          1039,
+          560.5
+        ],
+        "skip": [
+          "front",
+          "topR",
+          "wingF"
+        ],
+        "error": 1.18,
+        "plate": [
+          [
+            219,
+            709
+          ],
+          [
+            218,
+            650
+          ],
+          [
+            166,
+            651
+          ],
+          [
+            157,
+            655
+          ],
+          [
+            148,
+            673
+          ],
+          [
+            138,
+            694
+          ],
+          [
+            132,
+            711
+          ],
+          [
+            145,
+            714
+          ],
+          [
+            192,
+            710
+          ]
+        ],
+        "rearWingEdge": [
+          1061,
+          585
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "e59493d910d5817b",
+        "source": 3,
+        "width": 840,
+        "front": [
+          634,
+          279
+        ],
+        "rear": [
+          124,
+          279
+        ],
+        "diameterF": [
+          [
+            583,
+            160
+          ],
+          [
+            686,
+            160
+          ]
+        ],
+        "diameterR": [
+          [
+            72,
+            397
+          ],
+          [
+            175,
+            397
+          ]
+        ],
+        "wingF": [
+          [
+            733,
+            139
+          ],
+          [
+            733,
+            417
+          ]
+        ],
+        "wingR": [
+          [
+            68,
+            192
+          ],
+          [
+            68,
+            367
+          ]
+        ],
+        "frontOutline": [
+          [
+            815,
+            280
+          ],
+          [
+            769,
+            142
+          ],
+          [
+            700,
+            143
+          ],
+          [
+            700,
+            417
+          ],
+          [
+            769,
+            417
+          ]
+        ],
+        "rearOutline": [
+          [
+            21,
+            190
+          ],
+          [
+            97,
+            193
+          ],
+          [
+            97,
+            363
+          ],
+          [
+            21,
+            367
+          ]
+        ],
+        "error": 1.25
+      }
+    },
+    "note": "Bahrain shakedown. The rain light alone projects beyond the Stake endplate in this image. The arched diveplane grows from the aft panel lip. Overhead nose footprint is the launch concept and checked separately. The dark outer diveplane cannot be resolved to its full span.",
+    "loftGuide": {
+      "photos": [
+        "d99dbe6d6242508e",
+        "e59493d910d5817b"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/tech-analysis-how-kick-saubers-c44-moves-further-than-ever-towards-a-red.7DsHOA1B2VezuuQnwVTrgt",
+      "note": "Narrow wedge picked out by green edge stripes, with more curvature below the solitary flat plaque than at the visible redirection over the axle. A rectangular green block around the cooling gills is flanked by a higher, much thinner black dorsal section and a rounded lower return.",
+      "xaAheadMm": 85
+    }
+  },
+  "2024-mclaren-mcl38": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf",
+      "https://motorsport.uol.com.br/f1/news/f1-saiba-truque-da-mclaren-para-nao-entregar-mudanca-importante-em-novo-carro/10575798/",
+      "https://www.f1technical.net/forum/viewtopic.php?start=210&t=31567"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3565,
+        110,
+        2
+      ],
+      "height": [
+        1085,
+        55,
+        2
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "f5eeced20776b111",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          943,
+          395.1,
+          74.9
+        ],
+        "rear": [
+          197.5,
+          399.7,
+          75.6
+        ],
+        "nose": [
+          1143,
+          432
+        ],
+        "tail": [
+          86,
+          296
+        ],
+        "roof": [
+          534,
+          245.5
+        ],
+        "wingTop": [
+          116,
+          270
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR"
+        ],
+        "error": 1.29,
+        "plate": [
+          [
+            1044,
+            437
+          ],
+          [
+            1044,
+            369
+          ],
+          [
+            1086,
+            369
+          ],
+          [
+            1096,
+            371
+          ],
+          [
+            1108,
+            381
+          ],
+          [
+            1121,
+            398
+          ],
+          [
+            1138,
+            423
+          ],
+          [
+            1141,
+            438
+          ],
+          [
+            1135,
+            441
+          ]
+        ],
+        "rearWingEdge": [
+          86,
+          296
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "00eb5a5574788168",
+        "source": 3,
+        "width": 840,
+        "front": [
+          589,
+          188
+        ],
+        "rear": [
+          131,
+          189
+        ],
+        "diameterF": [
+          [
+            542,
+            230
+          ],
+          [
+            635,
+            230
+          ]
+        ],
+        "diameterR": [
+          [
+            85,
+            229
+          ],
+          [
+            175.5,
+            229
+          ]
+        ],
+        "frontOutline": [
+          [
+            757,
+            190
+          ],
+          [
+            726,
+            100
+          ],
+          [
+            662,
+            97
+          ],
+          [
+            653,
+            261
+          ],
+          [
+            726,
+            277
+          ]
+        ],
+        "rearOutline": [
+          [
+            39,
+            93
+          ],
+          [
+            106,
+            98
+          ],
+          [
+            100,
+            184
+          ],
+          [
+            40,
+            178
+          ]
+        ],
+        "error": 1.38
+      }
+    },
+    "note": "Launch car, separate RaceFans work photographed during testing. The nose, wing span and lamp are foreshortened. The pale floor reflection ends below the black sole of the VELO panel.",
+    "loftGuide": {
+      "photos": [
+        "f5eeced20776b111",
+        "00eb5a5574788168"
+      ],
+      "comparison": "https://www.mclaren.com/racing/formula-1/2024/mclaren-mcl38-technical-specification/",
+      "note": "Narrow upper face, papaya ending in a pointed transition into the dark cap. The lower surface tightens earlier than the flat middle of the nose. A low papaya rear outlet descends from the dark area behind the driver. Oblique overhead helps identify boundaries, not exact lateral distances.",
+      "xaAheadMm": 75
+    }
+  },
+  "2024-mercedes-f1-w15": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf",
+      "https://www.formula1.com/en/latest/article/gallery-every-angle-of-the-new-mercedes-w15-challenger.5tCeyYLld8ReOpck6CXMbD",
+      "https://au.motorsport.com/f1/news/mercedes-not-tempted-to-write-off-2025-for-new-rules-headstart/10661075/",
+      "https://www.formula1.com/en/latest/article/tech-analysis-how-mercedes-have-targeted-their-key-weaknesses-through-the.01qX10KtcigWQeyCCLAYvm",
+      "https://swiatwyscigow.pl/aktualnosci/f1/29870/mercedes-amg-prezentuje-nowy-bolid-f1-na-sezon-2025"
+    ],
+    "derived": {"wheelbase": [3575, 135, 4]},
+    "derivation": {"wheelbase": [[3590, 2], [-15, 5]]},
+    "chassisContinuity": "Hughes reports the same cockpit position, gearbox and wheelbase on the W15 and W16. No official millimetre figure. The two measured intervals overlap at 3455?3585 mm. Retain the better corroborated W15 estimate with a 15 mm downward adjustment for the shorter W16 studio projection. Retain the larger uncertainty and both independent raw readings. Both head stations use their mean at XR +1928 mm.",
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3590,
+        135,
+        2
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "3d68d6c550a257db",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          321.5,
+          391.4,
+          67.4
+        ],
+        "rear": [
+          996,
+          390.5,
+          67.8
+        ],
+        "nose": [
+          103,
+          390
+        ],
+        "tail": [
+          1101,
+          313
+        ],
+        "roof": [
+          679,
+          212.3
+        ],
+        "wingTop": [
+          1045,
+          225
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "height",
+          "topR"
+        ],
+        "error": 1.53,
+        "plate": [
+          [
+            224,
+            429
+          ],
+          [
+            224,
+            363
+          ],
+          [
+            206,
+            365
+          ],
+          [
+            185,
+            370
+          ],
+          [
+            168,
+            379
+          ],
+          [
+            147,
+            404
+          ],
+          [
+            135,
+            427
+          ],
+          [
+            147,
+            432
+          ]
+        ],
+        "rearWingEdge": [
+          1101,
+          313
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "1ffb2b9cd25021be",
+        "source": 3,
+        "width": 840,
+        "front": [
+          330,
+          257
+        ],
+        "rear": [
+          675.6,
+          293
+        ],
+        "diameterF": [
+          [
+            296.8,
+            334
+          ],
+          [
+            365.5,
+            341
+          ]
+        ],
+        "diameterR": [
+          [
+            640.7,
+            364
+          ],
+          [
+            710,
+            371
+          ]
+        ],
+        "frontOutline": [
+          [
+            199,
+            262
+          ],
+          [
+            235,
+            181
+          ],
+          [
+            284,
+            176
+          ],
+          [
+            277,
+            347
+          ],
+          [
+            225,
+            346
+          ]
+        ],
+        "rearOutline": [
+          [
+            705,
+            244
+          ],
+          [
+            751,
+            233
+          ],
+          [
+            753,
+            336
+          ],
+          [
+            709,
+            334
+          ]
+        ],
+        "error": 1.25
+      }
+    },
+    "note": "W15 studio gallery has a reflective floor and the opposing front wheel is higher in the image. Overhead running car cross-checks the side projection within two percent; the visible vane and oblique endplate determine the side silhouette. Antennae omitted from height.",
+    "loftGuide": {
+      "photos": [
+        "3d68d6c550a257db",
+        "1ffb2b9cd25021be"
+      ],
+      "comparison": "https://www.motorsport.com/f1/news/front-wing-legality-trick-new-mercedes-f1-car/10575788/",
+      "note": "The silver centre contracts into a high narrow chin, mounted on the next element above the main plane. Retain the very thin, exposed inner section of the top flap as on the launch specification. The engine shoulders spread below the INEOS inlet then taper separately to a low outlet.",
+      "xaAheadMm": 89
+    }
+  },
+  "2024-williams-fw46": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf",
+      "https://motorsport.uol.com.br/f1/news/f1-williams-apresenta-o-fw46-seu-carro-de-2024-em-nova-york-veja/10572554/",
+      "https://www.motorsport.com/f1/news/bahrain-f1-testing-tech-photos-explained-day-2/10578903/"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3500,
+        110,
+        2
+      ],
+      "height": [
+        1110,
+        55,
+        2
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "2331ea26014ad11c",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          277.7,
+          455,
+          74
+        ],
+        "rear": [
+          993.6,
+          451.4,
+          73.3
+        ],
+        "nose": [
+          62,
+          481
+        ],
+        "tail": [
+          1105,
+          350
+        ],
+        "roof": [
+          662,
+          299.8
+        ],
+        "wingTop": [
+          1076,
+          324
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR"
+        ],
+        "error": 1.29,
+        "plate": [
+          [
+            183,
+            493
+          ],
+          [
+            183,
+            425
+          ],
+          [
+            148,
+            426
+          ],
+          [
+            137,
+            428
+          ],
+          [
+            118,
+            436
+          ],
+          [
+            100,
+            456
+          ],
+          [
+            87,
+            476
+          ],
+          [
+            81,
+            492
+          ],
+          [
+            84,
+            497
+          ]
+        ],
+        "rearWingEdge": [
+          1105,
+          350
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "df2058d210a22c83",
+        "source": 3,
+        "width": 840,
+        "front": [
+          621,
+          337
+        ],
+        "rear": [
+          110,
+          337
+        ],
+        "diameterF": [
+          [
+            568,
+            311
+          ],
+          [
+            671.5,
+            311
+          ]
+        ],
+        "diameterR": [
+          [
+            60.4,
+            310
+          ],
+          [
+            159,
+            310
+          ]
+        ],
+        "frontOutline": [
+          [
+            807,
+            259
+          ],
+          [
+            730,
+            135
+          ],
+          [
+            670,
+            133
+          ],
+          [
+            699,
+            345
+          ],
+          [
+            773,
+            364
+          ]
+        ],
+        "rearOutline": [
+          [
+            26,
+            117
+          ],
+          [
+            98,
+            119
+          ],
+          [
+            81,
+            270
+          ],
+          [
+            12,
+            270
+          ]
+        ],
+        "error": 1.48
+      }
+    },
+    "note": "Profile at the New York presentation with wide-angle perspective. The upper plank and the sponsor panel are black. At Bahrain the sidepod underwent changes, hence only the wing sweep and rear chassis datum are compared.",
+    "loftGuide": {
+      "photos": [
+        "2331ea26014ad11c",
+        "df2058d210a22c83"
+      ],
+      "comparison": "https://www.the-race.com/formula-1/williams-2024-f1-car-launch-gary-anderson-verdict/",
+      "note": "Broad blue nose and a red pinstripe that almost follows the edge before turning inwards at the W. In the oblique plan photograph both reference hubs are on the near side. Use the far suspension and cockpit as cross-checks. The white V extends into the vertical rear fin above a full dark shoulder.",
+      "xaAheadMm": 100
+    }
+  }
+}

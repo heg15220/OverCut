@@ -1,0 +1,630 @@
+{
+  "2023-alfa-romeo-c43": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://www.fia.com/sites/default/files/fia_2023_formula_1_technical_regulations_-_issue_7_-_2023-08-31.pdf",
+      "https://www.formula1.com/en/latest/article/analysis-what-we-learned-from-a-first-look-at-the-brand-new-alfa-romeo-c43.3IfC6XTlRn8Mee41Nu9295",
+      "https://sport.sky.it/formula-1/2023/02/07/alfa-romeo-formula-1-foto-presentazione",
+      "https://www.formula1.com/en/latest/article/first-look-alfa-romeo-show-off-2023-c43-f1-car-with-striking-new-livery.3eyobBgMrif9zCCJat7zTK"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3565,
+        105,
+        4
+      ],
+      "height": [
+        1105,
+        55,
+        3
+      ],
+      "wingF": [
+        1960,
+        55,
+        4
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "486e368c883d3323",
+        "source": 3,
+        "width": 1200,
+        "front": [
+          932.4,
+          397.6,
+          72.7
+        ],
+        "rear": [
+          189.3,
+          399.1,
+          73
+        ],
+        "nose": [
+          1135,
+          444
+        ],
+        "tail": [
+          94,
+          380
+        ],
+        "roof": [
+          537,
+          248
+        ],
+        "wingTop": [
+          99,
+          267
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR"
+        ],
+        "error": 1.28,
+        "plate": [
+          [
+            1031,
+            441
+          ],
+          [
+            1032,
+            373
+          ],
+          [
+            1098,
+            372
+          ],
+          [
+            1104,
+            373
+          ],
+          [
+            1116,
+            392
+          ],
+          [
+            1131,
+            427
+          ],
+          [
+            1135,
+            445
+          ],
+          [
+            1126,
+            447
+          ]
+        ],
+        "rearWingEdge": [
+          74,
+          294
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "28ea2a4bf02f88ec",
+        "source": 4,
+        "width": 1200,
+        "front": [
+          295.6,
+          338
+        ],
+        "rear": [
+          1006,
+          338
+        ],
+        "diameterF": [
+          [
+            224,
+            180
+          ],
+          [
+            367,
+            180
+          ]
+        ],
+        "diameterR": [
+          [
+            934,
+            492
+          ],
+          [
+            1078,
+            492
+          ]
+        ],
+        "useWheelbase": true,
+        "wingF": [
+          [
+            164,
+            142
+          ],
+          [
+            164,
+            533
+          ]
+        ],
+        "frontOutline": [
+          [
+            44,
+            338
+          ],
+          [
+            114,
+            146
+          ],
+          [
+            202,
+            146
+          ],
+          [
+            201,
+            529
+          ],
+          [
+            114,
+            528
+          ]
+        ],
+        "rearOutline": [
+          [
+            1053,
+            215
+          ],
+          [
+            1162,
+            212
+          ],
+          [
+            1162,
+            464
+          ],
+          [
+            1053,
+            461
+          ]
+        ],
+        "error": 1.07
+      }
+    },
+    "note": "Alfa launch side raster under-samples the tyre silhouette. Independent Formula 1 overhead rendering supplies the axle ratio using two complete rolling diameters. The actuator behind the rear plate masks the light.",
+    "loftGuide": {
+      "photos": [
+        "486e368c883d3323",
+        "28ea2a4bf02f88ec"
+      ],
+      "comparison": "https://www.the-race.com/formula-1/alfa-romeos-new-f1-nose-design-explained/",
+      "note": "Continuous red nose on the early specification with a short carbon lip in front of the white crest. Its straight upper edges curve into a round cap. The gill banks sit to either side of the upper engine fairing, above the wide flanks and below the area where the number is repeated on a thin blade. Later split-nose variations are not used.",
+      "xaAheadMm": 67
+    }
+  },
+  "2023-haas-vf-23": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://www.fia.com/sites/default/files/fia_2023_formula_1_technical_regulations_-_issue_7_-_2023-08-31.pdf",
+      "https://www.formula1.com/en/latest/article/analysis-the-key-design-features-revealed-by-haass-shakedown-runs-in-the-vf.REc809fV1FxQuzlX3Lxxu",
+      "https://www.ultimatecarpage.com/spec/8444/Haas-VF-23-Ferrari.html",
+      "https://www.motorsport.com/f1/news/the-detail-changes-that-stand-out-on-the-new-haas-f1-2023-car/10430776/",
+      "https://www.band.com.br/esportes/automobilismo/formula-1/noticias/f1-2023-haas-objetivo-pontos-16578843"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ],
+      "wheelbase": [
+        3600,
+        2
+      ],
+      "width": [
+        2000,
+        3
+      ]
+    },
+    "photo": {
+      "height": [
+        1125,
+        65,
+        4
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "09304649e1162e69",
+        "source": 4,
+        "width": 1200,
+        "front": [
+          948,
+          528.7,
+          81.7
+        ],
+        "rear": [
+          152,
+          569.2,
+          84.6
+        ],
+        "nose": [
+          1179,
+          531
+        ],
+        "tail": [
+          20,
+          476
+        ],
+        "roof": [
+          525,
+          373
+        ],
+        "wingTop": [
+          91,
+          420
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR"
+        ],
+        "error": 1.39,
+        "plate": [
+          [
+            1061,
+            568
+          ],
+          [
+            1060,
+            491
+          ],
+          [
+            1124,
+            491
+          ],
+          [
+            1131,
+            495
+          ],
+          [
+            1148,
+            518
+          ],
+          [
+            1166,
+            550
+          ],
+          [
+            1169,
+            561
+          ],
+          [
+            1161,
+            562
+          ]
+        ],
+        "rearWingEdge": [
+          14,
+          457
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "cd418e3a0dc430a4",
+        "source": 5,
+        "width": 1050,
+        "front": [
+          246,
+          291
+        ],
+        "rear": [
+          848,
+          281
+        ],
+        "diameterF": [
+          [
+            186,
+            427
+          ],
+          [
+            307,
+            427
+          ]
+        ],
+        "diameterR": [
+          [
+            789,
+            413
+          ],
+          [
+            910,
+            413
+          ]
+        ],
+        "frontOutline": [
+          [
+            57,
+            292
+          ],
+          [
+            114,
+            139
+          ],
+          [
+            190,
+            140
+          ],
+          [
+            188,
+            442
+          ],
+          [
+            113,
+            442
+          ]
+        ],
+        "rearOutline": [
+          [
+            901,
+            185
+          ],
+          [
+            979,
+            181
+          ],
+          [
+            980,
+            376
+          ],
+          [
+            904,
+            378
+          ]
+        ],
+        "error": 1.24
+      }
+    },
+    "note": "Haas shakedown. Formula 1 reports Haas and all teams other than Alfa at the maximum wheelbase, interpreted using FIA 3.4.2 for this chassis. The side view is strongly oblique, so neither the lamp nor the original wing projection is imposed. The second view resolves the sweep.",
+    "loftGuide": {
+      "photos": [
+        "09304649e1162e69",
+        "cd418e3a0dc430a4"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/analysis-the-key-design-features-revealed-by-haass-shakedown-runs-in-the-vf.REc809fV1FxQuzlX3Lxxu",
+      "note": "White upper spine tapering to the red mark under the two front wing elements. The white shoulders look wider than the central darker strip in plan. The lateral black fairing follows the high sidepods of the early race car. A flatter aft step distinguishes the upper fin from the sloping lower cover.",
+      "xaAheadMm": 77
+    }
+  },
+  "2023-williams-fw45": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://www.fia.com/sites/default/files/fia_2023_formula_1_technical_regulations_-_issue_7_-_2023-08-31.pdf",
+      "https://www.formula1.com/en/latest/article/analysis-the-key-design-features-revealed-by-haass-shakedown-runs-in-the-vf.REc809fV1FxQuzlX3Lxxu",
+      "https://www.williamsf1.com/articles/c15945d3-034a-4d7e-b972-e1c1bf21cbef/williams-mercedes-fw45-technical-specification",
+      "https://formula1-data.com/article/williams-f1-reveals-the-actual-new-2023-fw45-car",
+      "https://www.motorsport.com/f1/news/williams-not-wedded-to-mercedes-for-2026-f1-engine-supply/10448642/"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ],
+      "wheelbase": [
+        3600,
+        2
+      ],
+      "width": [
+        2000,
+        3
+      ]
+    },
+    "photo": {
+      "height": [
+        1125,
+        50,
+        4
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "0f65281fc05d078e",
+        "source": 4,
+        "width": 1200,
+        "front": [
+          960,
+          428,
+          79
+        ],
+        "rear": [
+          164.3,
+          431.3,
+          80
+        ],
+        "nose": [
+          1179,
+          473
+        ],
+        "tail": [
+          72,
+          433
+        ],
+        "roof": [
+          540,
+          261
+        ],
+        "wingTop": [
+          68,
+          290
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR"
+        ],
+        "error": 1.18,
+        "plate": [
+          [
+            1066,
+            473
+          ],
+          [
+            1066,
+            397
+          ],
+          [
+            1100,
+            397
+          ],
+          [
+            1124,
+            403
+          ],
+          [
+            1143,
+            414
+          ],
+          [
+            1166,
+            444
+          ],
+          [
+            1178,
+            471
+          ],
+          [
+            1175,
+            476
+          ],
+          [
+            1146,
+            478
+          ]
+        ],
+        "rearWingEdge": [
+          39,
+          314
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "f7f4640e15d3d13c",
+        "source": 5,
+        "width": 1050,
+        "front": [
+          790,
+          485
+        ],
+        "rear": [
+          132,
+          482
+        ],
+        "diameterF": [
+          [
+            724,
+            444
+          ],
+          [
+            855,
+            444
+          ]
+        ],
+        "diameterR": [
+          [
+            70,
+            433
+          ],
+          [
+            197,
+            433
+          ]
+        ],
+        "frontOutline": [
+          [
+            1022,
+            376
+          ],
+          [
+            918,
+            216
+          ],
+          [
+            867,
+            215
+          ],
+          [
+            865,
+            494
+          ],
+          [
+            971,
+            500
+          ]
+        ],
+        "rearOutline": [
+          [
+            37,
+            207
+          ],
+          [
+            129,
+            213
+          ],
+          [
+            109,
+            362
+          ],
+          [
+            22,
+            358
+          ]
+        ],
+        "error": 1.41
+      }
+    },
+    "note": "Williams publishes 2000 mm width and 970 mm overall height. The latter is below the top camera and does not specify the vertical datum; it cannot represent our whole mesh. Wheelbase based on F1 technical analysis and FIA 3.4.2. The rear wing side hides the lamp and the upper front Acronis panel determines the rolled leading edge.",
+    "loftGuide": {
+      "photos": [
+        "0f65281fc05d078e",
+        "f7f4640e15d3d13c"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/tech-analysis-williams-continue-red-bull-like-trend-with-fw45-design.6ba6Htqx4ogju1h3jXK0zc",
+      "note": "The red strip on the tub falls before the front axle into a broad dark nose with a relatively late tip radius. The photograph from above looks along the near tyres. The full blue cooling spine runs nearly to the rear axle, with a planar, stepped black fin above the narrow cyan line and a pronounced shoulder over the side gills.",
+      "xaAheadMm": 86
+    }
+  }
+}

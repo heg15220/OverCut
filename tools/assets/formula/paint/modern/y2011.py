@@ -1,14 +1,157 @@
 """Body graphics based on the photographs in research/modern/2011.json."""
 from livery import pin
 from paint.modern.marks import CARBON, PAPER, arc, icon, panel_seams, row, supplier, wash
+from paint.modern.projection import flank
+from paint.modern.lettering import Nib
 from math import cos, sin, tau
 
 
 def draw(b, part, d, c, l, alternate):
     painter = {
         'williams': fw33,
+        'virgin': mvr02,
     }.get(d.team)
     return painter(b, part, d, c) if painter else False
+
+
+def script(b,x,y,w,h,ink):
+    """Connected italic strokes and the sharp rising underline."""
+    pen=Nib(b,x,y,w,h,221,ink,-.069)
+    pen.trace((2,29,2),(24,17,26,12,30,17,8),(32,34,26,56,31,76,5),
+              (47,51,59,21,82,6,2))
+    pen.trace((69,45,7),(61,56,53,75,68,64,5),(72,62,81,53,87,48,3))
+    pen.dot(76,31,7)
+    pen.trace((82,61,6),(90,46,99,29,92,44,5),(93,43,105,34,116,31,2))
+    pen.trace((136,30,3),(120,23,96,55,109,55,6),(119,52,134,37,138,33,5),
+              (130,50,109,99,90,94,5),(80,88,102,70,128,60,2))
+    pen.trace((157,25,7),(143,46,138,58,162,36,3))
+    pen.dot(164,14,7)
+    pen.trace((171,23,6),(169,29,164,37,162,42,5),(176,32,193,10,188,28,5),
+              (183,44,195,34,215,19,3))
+    pen.trace((8,96,3),(53,76,147,50,219,43,5))
+
+
+def marussia(b,x,y,w,h):
+    icon(b,x,y,w,h,(
+        ((0,.17),(.128,.032),(.5,.317),(.868,.032),(1,.17),(.84,.71),(.5,.964),(.17,.71)),
+    ),'#173D79')
+    icon(b,x,y,w,h,(
+        ((.04,.179),(.501,.45),(.964,.177),(.743,.737),(.5,.814),(.259,.731)),
+    ),PAPER)
+    icon(b,x,y,w,h,(
+        ((.169,.429),(.505,.606),(.83,.412),(.758,.625),(.497,.817),(.244,.634)),
+    ),'#BF2327')
+
+
+def qnet(b,x,y,w,h):
+    b.word('QNET',x,y,w,h*.796,'bold',PAPER,stretch=True)
+    icon(b,x,y,w,h,(((.157,.13),(.32,.213),(.488,.164),(.297,.352)),),'#EC843B')
+
+
+def manor_side(b,d):
+    red,black,white,_=d.art['colors']
+    if b.layer=='pod':
+        wash(b,[(0,'#2C3039'),(.518,black),(.924,CARBON)])
+        end=arc((.759,.386),(.871,.388),(.926,.46),(.954,.659))
+        end+=arc((.954,.659),(.974,.759),(.993,.818),(1,.832))
+        b.path(end+[(1,0),(.782,0)],red)
+        pin(b,end,white,.022)
+        b.word('UST Global',.54,.339,.184,.043,'bold',white)
+    else:
+        wash(b,[(0,black),(.421,'#282B34'),(.606,black),(.771,CARBON)])
+        edge=arc((.029,.405),(.225,.216),(.471,.079),(.548,.17))
+        edge+=arc((.548,.17),(.601,.213),(.691,.324),(.794,.393))
+        b.path([(0,0),(.812,0)]+edge[::-1],red)
+        pin(b,edge,white,.021)
+        b.word('MARUSSIA',.38,.337,.325,.075,'fast',white,angle=4,stretch=True)
+        marussia(b,.606,.296,.079,.062)
+        b.word('UST Global',.422,.441,.165,.044,'bold',white,angle=4,stretch=True)
+        b.rect(.622,.03,.729,.113,white)
+        b.word('CSC',.675,.071,.091,.054,'bold','#951A17',stretch=True)
+        b.oval(.536,.215,.022,.049,white)
+        b.oval(.536,.215,.02,.045,black)
+        b.word('E',.536,.212,.017,.043,'regular',white)
+
+
+def mvr02(b,part,d,c):
+    red,black,white,_=d.art['colors']
+    if part in ('pod','cover','deck','fin'):
+        flank(b,part,d,manor_side,split=True)
+        if part=='cover':
+            # A narrow, red dorsal stripe runs aft from the hoop. Place its
+            # white hairline on the interpolated crown of the fitted cowl.
+            from surface import spline
+            peak=d.backbone
+            dz=peak-d.form['hoop']
+            lower=d.form['uvCowlSill']
+            xs=d.backY
+            stations=spline([(y,hi+weight*dz) for y,_,hi,_,_,_,weight in d.form['cowlTrace']],5)
+            seam=[((y-xs*.125)/(.875*xs),(peak+.024-z)/(peak+.004-lower))
+                  for y,z in stations if y<1.484]
+            b.path(seam+[(seam[-1][0],-.04),(seam[0][0],-.04)],red)
+            pin(b,seam,white,.009)
+    elif part=='nose':
+        b.clear(red)
+        b.path([(.028,0),(.972,0),(.991,1),(.009,1)],white)
+        b.path([(.083,0),(.917,0),(.952,.772),(.937,.825),(.063,.825),(.048,.772)],black)
+        for r,ink in ((.064,white),(.061,black)):
+            b.oval(.5,.465,r/b.aspect,r,ink)
+        b.word(d.number,.5,.466,.492,.087,'fast',white,stretch=True)
+        b.word('Quick',.499,.61,.535,.037,'bold',white,stretch=True)
+        supplier(b,.504,.667,.538,.023)
+        b.word('Q',.502,.732,.412,.081,'round',white)
+        b.word('Quantel',.499,.797,.53,.024,'regular',white,stretch=True)
+        marussia(b,.504,.872,.509,.053)
+        b.word('MARUSSIA',.5,.915,.594,.016,'fast',CARBON,stretch=True)
+        script(b,.5,.95,.409,.046,red)
+        b.oval(.5,.994,.138,.011,CARBON)
+        for x in (.438,.498,.562):
+            b.rect(x-.004,.983,x+.004,1,'#AAAEB2')
+        panel_seams(b,(.279,.551))
+    elif part=='tub':
+        b.clear(red)
+        edge=arc((0,.802),(.422,.746),(.683,.468),(1,.206))
+        b.path(edge+[(1,1),(0,1)],black)
+        pin(b,edge,white,.036)
+        b.path([(.691,0),(1,0),(1,.416),(.785,.26)],white)
+        b.word('Quantel',.629,.302,.109,.081,'bold',white)
+    elif part=='cockpit':
+        b.clear(red)
+        b.path([(0,0),(.361,0),(.177,.065),(.091,.077),(.012,.139),(0,.202)],white)
+        b.word('ARMIN',.674,.347,.166,.101,'bold',white,stretch=True)
+        b.word('STROM',.674,.432,.151,.044,'regular',white,stretch=True)
+        b.path([(0,.837),(.361,.879),(.56,.937),(1,.913),(1,1),(0,1)],black)
+        pin(b,[(0,.826),(.361,.86),(.56,.924),(1,.89)],white,.029)
+    elif part=='rearEnd':
+        b.clear(black)
+        b.path([(0,0),(1,0),(1,.331),(.349,.287),(0,.357)],red)
+        qnet(b,.564,.199,.721,.172)
+        b.word('Quantel',.466,.452,.736,.126,'round',white,stretch=True)
+        b.word(d.number,.181,.787,.17,.103,'fast',red,stretch=True)
+    elif part in ('flap','flapRear'):
+        b.clear(red if part=='flap' else black)
+        script(b,.5,.477,.761,.835,white)
+    elif part=='rearWing':
+        b.clear(red)
+        b.rect(0,.944,1,1,black)
+    elif part=='frontWing':
+        b.clear(black)
+        b.path([(0,.033),(.551,.041),(.881,.115),(1,.303),(1,.453),(0,.519)],red)
+        pin(b,[(0,.519),(.55,.469),(1,.453)],white,.042)
+        qnet(b,.344,.711,.501,.266)
+    elif part=='frontFlap':
+        b.clear(red)
+        b.path([(0,.035),(1,.543),(1,.727),(0,.364)],black)
+        qnet(b,.493,.479,.776,.636)
+    elif part=='frontEnd':
+        b.clear(black)
+        marussia(b,.785,.361,.244,.326)
+        script(b,.423,.433,.426,.541,white)
+        b.word('MARUSSIA VIRGIN RACING',.454,.81,.697,.082,'regular',white,stretch=True)
+        b.rect(0,.927,1,.954,'#B2B7BA')
+    else:
+        return False
+    return True
 
 
 def globe(b, x, y, h, field, ink):

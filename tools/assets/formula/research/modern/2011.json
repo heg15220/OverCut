@@ -19,7 +19,8 @@
       "frontEnd": "second",
       "rearEnd": "base",
       "mirror": "base",
-      "rim": "silver"
+      "rim": "silver",
+      "spanFlaps": true
     },
     "labels": {
       "side": "",
@@ -34,9 +35,8 @@
       "nose": "low",
       "intake": "oval",
       "pod": "rounded",
-      "fin": "none",
+      "fin": "cut",
       "exhaust": "blown",
-      "lengthM": 5.2,
       "widthM": 1.8,
       "wheelbaseM": 3.3
     },
@@ -154,7 +154,8 @@
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "second",
-      "rim": "dark"
+      "rim": "brushed",
+      "spanFlaps": true
     },
     "labels": {
       "side": "",

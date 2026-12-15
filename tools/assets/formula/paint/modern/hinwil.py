@@ -219,7 +219,16 @@ def anniversary(b, part, d, c):
         b.path(front+[(1,0),(1,.982)],white)
         tail=arc((.248,.132),(.255,.419),(.287,.826),(.328,.971))
         b.path(tail+[(.16,.981),(.122,.164)],white)
-        b.word('9',.353,.56,.148,.459,'fast',white,stretch=True)
+        # Squared competition number below the sloping shoulder, drawn on
+        # the uninterrupted part of the panel so the upper stroke stays whole.
+        w,h=.124,.265
+        x,y=.357,.676
+        sign=-1 if b.left else 1
+        num=[(.124,.017),(.941,.017),(.992,.114),(.936,.89),(.851,.987),
+             (.043,.987),(.059,.765),(.727,.765),(.738,.587),(.084,.587),
+             (.028,.527),(.06,.099)]
+        for points,ink in ((num,white),([(.281,.205),(.765,.205),(.762,.403),(.27,.403)],dark)):
+            b.path([(x+sign*w*(u-.5),y+h*(v-.5)) for u,v in points],ink)
         b.rect(0,.945,1,1,dark)
     elif part=='cockpit':
         b.clear(blue)
@@ -403,7 +412,8 @@ def c37(b, part, d, c):
         alpine_panel(b,part,dark)
     elif part=='flapRear':
         b.clear(red)
-        alpha_name(b,.495,.476,.676,.859)
+        from paint.modern.lettering import alfa
+        alfa(b,.495,.476,.676,.855,PAPER)
     else:
         return False
     return True

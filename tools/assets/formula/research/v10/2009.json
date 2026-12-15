@@ -19,7 +19,8 @@
       "frontEnd": "base",
       "rearEnd": "second",
       "mirror": "accent",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "WHYTE & MACKAY",
@@ -154,12 +155,13 @@
       "pod": "second",
       "cover": "base",
       "fin": "base",
-      "frontWing": "second",
+      "frontWing": "base",
       "rearWing": "second",
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "vodafone",
@@ -292,10 +294,10 @@
   },
   "2009-red-bull-rb5": {
     "colors": [
-      "#172540",
-      "#DB1931",
-      "#F6CA35",
-      "#111622"
+      "#12244E",
+      "#D91431",
+      "#FFBE11",
+      "#101529"
     ],
     "pattern": "stripes",
     "paint": {
@@ -310,16 +312,17 @@
       "frontEnd": "base",
       "rearEnd": "base",
       "mirror": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "Red Bull",
       "cover": "RENAULT",
       "nose": "Red Bull",
-      "rear": "Red Bull",
+      "rear": "GIVES YOU WINGS",
       "front": "Red Bull",
-      "endplate": "Red Bull",
-      "cockpit": "RAUCH"
+      "endplate": "Red Bull Cola",
+      "cockpit": "HANGAR-7"
     },
     "shape": {
       "nose": "narrow",
@@ -333,7 +336,7 @@
       "pushrod-front",
       "pullrod-rear"
     ],
-    "notes": "RB5. Morro delgado y alto con dos crestas longitudinales y punta amarilla. Salida de aire lateral de pequeño tamaño, zaga muy estrecha y baja con tirantes en lugar de empujadores. Las placas del ala trasera descienden hasta el difusor y llevan una lata de bebida inclinada. Detalles rojos, plata y azul claro sobre fondo azul marino. El toro rojo de perfil y ribete blanco ocupa el lateral de la aleta. El amarillo se concentra en la entrada de aire, la punta y el óvalo de Rauch. En los ensayos de Jerez se usa un dorsal provisional. Batalla estimada a partir de dos perfiles, 542/110 px y 468/98 px.",
+    "notes": "RB5 de Sebastian Vettel, Barcelona, mayo de 2009. Se escoge expresamente el #15 de España para carrocería y decoración compartidas. Los perfiles de Jerez se emplean para batalla y ejes. Del tres cuartos de José Mª Izquierdo Galiot se toman la curvatura del morro, los dos resaltes longitudinales, la entrada lateral, la zaga baja, el nervio vertical de la toma hasta el alerón y la pala que soporta el espejo. La placa trasera luce Red Bull Cola. El deflector bajo lleva Hangar-7, con el 15 sobre azul en el deflector exterior y en la nariz. El adhesivo azul y rojo se prolonga por los hombros y la punta es amarilla. Se conserva el modelo común sin nombre individual junto al habitáculo. El dorsal y el color de la cámara corresponden al fotograma elegido.",
     "wheelbaseEstimateM": 3.18,
     "sources": [
       {
@@ -445,8 +448,23 @@
         "url": "https://www.autosport.com/f1/news/the-2009-technical-preview-5079908/5079908/",
         "views": [],
         "note": "Comparación del perfil transversal y del difusor."
+      },
+      {
+        "url": "https://www.racefans.net/2009/02/09/red-bull-rb5-officially-revealed-pictures-2009-f1-cars/",
+        "views": [],
+        "note": "Presentación del RB5 en Jerez. Se elige el dorsal titular en lugar del de ensayos."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Vettel_Spain_2009.jpg",
+        "views": [
+          "front3q",
+          "detail",
+          "cockpit"
+        ],
+        "note": "José Mª Izquierdo Galiot, Vettel Spain 2009. Referencia de proporciones y decoración del GP de España. No se incorporan píxeles de la foto al modelo."
       }
-    ]
+    ],
+    "number": "15"
   },
   "2009-toyota-tf109": {
     "colors": [
@@ -492,7 +510,7 @@
       "pushrod-front",
       "pushrod-rear"
     ],
-    "notes": "TF109 con aleta recortada de mitad de temporada. Toma alta blanca y zaga compacta. El morro se curva en su extremo blanco sobre dos pilares unidos directamente a la sección central del plano principal. El rojo cubre el resto del cono y forma pinceladas largas que continúan sobre los pontones. Panasonic azul sobre blanco en el faldón y las dos alas, DENSO y TOYOTA en la aleta y Today Tomorrow TOYOTA sobre las placas traseras. Difusor de dos pisos, con salida central bajo el piloto luminoso trasero. La batalla de referencia publicada de 3,09 m resulta coherente con los 466 px entre centros para 704 de largo en el perfil de Australia. No es una cota oficial de Toyota.",
+    "notes": "TF109 con aleta recortada de mitad de temporada. Toma alta blanca y zaga compacta. El morro se curva en su extremo blanco sobre dos pilares unidos directamente a la sección central del plano principal. El rojo cubre el resto del cono y forma pinceladas largas que continúan sobre los pontones. Panasonic azul sobre blanco en el faldón y las dos alas, DENSO y TOYOTA en la aleta y Today Tomorrow TOYOTA sobre las placas traseras. Difusor de dos pisos, con salida central bajo el piloto luminoso trasero. La batalla de referencia publicada de 3,09 m resulta coherente con los 466 px entre centros para 704 de largo en el perfil de Australia. No es una cota oficial de Toyota. El trazo rojo llega al nervio vertical de la toma. El corte del lado trasero reproduce el recorte curvo observado en la aleta del perfil seleccionado.",
     "lengthM": 4.636,
     "widthM": 1.8,
     "wheelbaseEstimateM": 3.09,
@@ -587,7 +605,7 @@
   },
   "2009-williams-fw31": {
     "colors": [
-      "#15234C",
+      "#192C62",
       "#F8F9F9",
       "#84B7D7",
       "#10141D"
@@ -608,12 +626,12 @@
       "rim": "dark"
     },
     "labels": {
+      "nose": "Ridge Solutions",
       "side": "PHILIPS",
       "cover": "RBS",
-      "nose": "Bridgestone",
       "rear": "PHILIPS",
-      "front": "RBS",
-      "endplate": "HELLA",
+      "front": "at&t",
+      "endplate": "HELL ENERGY DRINK",
       "cockpit": "randstad"
     },
     "shape": {
@@ -629,7 +647,7 @@
       "pushrod-front",
       "pushrod-rear"
     ],
-    "notes": "FW31. Morro de perfil abombado en su parte inferior con dos pequeñas guías longitudinales. Ala delantera ancha con un solo flap y placas ORIS. Línea de hombros alta con la zona posterior recortada sobre las salidas. Blanco desde detrás de la antena delantera hasta el arco y una línea finísima a lo largo de los bordes del morro azul. Los laterales de los pontones y el plano posterior llevan PHILIPS en blanco. Emblema RBS en la cubierta y AirAsia al reverso del alerón. Difusor de dos pisos.",
+    "notes": "FW31. Morro de perfil abombado en su parte inferior con dos pequeñas guías longitudinales. Ala delantera ancha con un solo flap y placas ORIS. Línea de hombros alta con la zona posterior recortada sobre las salidas. Blanco desde detrás de la antena delantera hasta el arco y una línea finísima a lo largo de los bordes del morro azul. Los laterales de los pontones y el plano posterior llevan PHILIPS en blanco. Emblema RBS en la cubierta y AirAsia al reverso del alerón. Difusor de dos pisos. Decoración de la segunda parte del año con Ridge Solutions, PHILIPS y Thomson Reuters en el morro. Se mantiene la identificación del número 16 de la ficha. En Jerez, las derivas posteriores llevan COCAN 2010 Angola bajo HELL. Las placas ORIS de los extremos del ala anterior tienen una escotadura central y dos rótulos separados en el pie. La bandera blanca lateral se ensancha en el morro y la B de Bridgestone ocupa el lateral de cada soporte. El pequeño identificador blanco del plano más bajo queda sin atribución por su escala. Se distingue la tapa fija del freno delantero con flecha y RAYS. No gira junto a la llanta.",
     "wheelbaseM": 3.1,
     "sources": [
       {
@@ -735,6 +753,23 @@
         "url": "https://www.motorsport.com/f1/news/banned-f1-tech-double-diffusers/4793556/",
         "views": [],
         "note": "Configuración del difusor de dos niveles."
+      },
+      {
+        "url": "https://www.marketingweek.com/williams-f1-appoints-adam-eve/",
+        "views": [],
+        "note": "Ridge Solutions en el morro desde el GP de Mónaco de 2009."
+      },
+      {
+        "url": "https://www.record.pt/modalidades/motores/formula-1/detalhe/williams-toyota-com-patrocinio-angolano",
+        "views": [],
+        "note": "Patrocinio angoleño en el FW31. Se contrasta el pie de la placa en la vista lateral de Jerez."
+      },
+      {
+        "url": "https://www.cr-images.de/events_gallery.php?event=2009_25&page=4#2009_25_185",
+        "views": [
+          "side"
+        ],
+        "note": "Jerez, plano lateral en el que se lee COCAN 2010 ANGOLA y la rotulación de los dos alerones."
       }
     ]
   }

@@ -204,7 +204,7 @@ def works(b, part, d, c):
         if early:
             b.path(arc((-.016,.516),(.431,.412),(.658,.14),(.96,.0))+
                    arc((.96,.0),(.715,.068),(.524,.328),(-.016,.428)),yellow)
-            rhombus_type(b,.676,.492,.401,.208,white)
+            rhombus_type(b,.676,.458,.422,.224,white)
             b.path([(.913,0),(1,.027),(1,.966),(.958,.954),(.934,.65),(.88,.319)],yellow)
             b.word(d.number,.943,.172,.078,.099,'fast',dark,stretch=True)
             b.word('Computacenter',.946,.417,.088,.037,'regular',dark,stretch=True)

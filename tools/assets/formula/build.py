@@ -17,27 +17,61 @@ from finish import Finish
 from rolling import rolling
 from surface import Part
 from studio import setup, frame, render
+import metrology
 
 
 class Car(Design):
     def part(self,key,pivot=(0,0,0),parent=None):
         if key not in self.parts:
+            if self.lod and hasattr(self,'rig_origins'):
+                pivot=self.rig_origins.get(key,pivot)
             self.parts[key]=Part(self,key,pivot,parent)
         return self.parts[key]
+
+    def body(self):
+        from shell import shell
+        from wings import wings
+        from pit import cockpit
+        from custom import bodywork
+        self.parts={}
+        self.mounts={}
+        self.guide={}
+        self.aero_section={}
+        shell(self)
+        wings(self)
+        cockpit(self)
+        bodywork(self)
+
+    def fit(self):
+        self.lod=0
+        self.finish=Finish.layout(self)
+        self.body()
+        metrology.reconcile(self,self.body)
+        self.finish.mapping_for.cache_clear()
+        self.parts.clear()
 
     def assemble(self,lod,partial=False):
         self.lod=lod
         self.parts={}
         self.mounts={}
         if not partial:
-            from shell import shell
-            from wings import wings
-            from pit import cockpit
-            shell(self)
-            wings(self)
-            cockpit(self)
+            self.body()
+            if not hasattr(self,'as_built'):
+                metrology.reconcile(self,self.body)
+            elif lod==0:
+                # A paint hook may add material assignments, never move
+                # reference points after an inscription has been registered.
+                measured=metrology.station_bounds(self)
+                for field,value in measured.items():
+                    if abs(self.as_built[field]-value)>.0001:
+                        raise ValueError(f'{self.id} {field} changed during painting')
         # The inboard wishbones pick up the actual local profile of the nose.
         rolling(self)
+        if lod==0:
+            # Retessellating a curved foil can move an interpolated station by
+            # fractions of a mm. All levels must share the exact same pivots.
+            self.rig_origins={key:tuple(part.centre) for key,part in self.parts.items()
+                              if key.startswith(('front_flap_','rear_flap','wheel_','steering_wheel'))}
         objects={}
         for name,p in self.parts.items():
             parent=objects[p.parent.name] if p.parent else None
@@ -74,6 +108,7 @@ def glbpoint(p):
 
 def record(d,triangles,objects,art):
     import numpy as np
+    import cowling
     lows=[]
     highs=[]
     for o in objects.values():
@@ -91,9 +126,15 @@ def record(d,triangles,objects,art):
              'wheelRadiusM':{k:v[2] for k,v in d.wheels.items()},
              'wheelHubs':{k:glbpoint(v[0]) for k,v in d.wheels.items()},'noseZ':round(float(-hi[1]),4),
              'tailZ':round(float(-lo[1]),4),'floorM':round(float(lo[2]),5),'scaleApplied':1,'wheels':'nodes'}
-    return dict(id=d.id,year=d.year,teamRef=d.team,chassis=d.row['chassis'],number=d.number,
+    return dict(id=d.id,year=d.year,teamRef=d.team,chassis=d.row['chassis'],number=d.number,supplier=d.tyre,
                 metrics=metrics,triangles=triangles,profiles=d.profiles,mounts=d.mounts,
                 cockpit=d.cockpit,steering=getattr(d,'steering',None),
+                panels=sorted(d.drawn_panels),form=d.form,materials='period-2',
+                undertray=getattr(d,'undertray',None),
+                wing=getattr(d,'aero_section',{}),slot=getattr(d,'slot',None),
+                projectedAreaMm2=getattr(d,'plate_area',None),
+                engineCover=cowling.measurements(d) if hasattr(d,'cover') else None,
+                dimensions=metrology.report(d,metrics) if hasattr(d,'as_built') else None,
                 excluded=d.excluded,artworkHash=hashlib.sha256(
                     json.dumps(art,sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:16])
 
@@ -111,6 +152,8 @@ def build(key,args):
     work.mkdir(parents=True,exist_ok=True)
     reset()
     print('BUILD',key,flush=True)
+    if not args.rolling_only:
+        d.fit()
     d.finish=Finish(d,work/'textures')
     report=None
     for lod in args.levels:

@@ -1,6 +1,7 @@
 """Cockpit, mechanical steering and mirrors. The seated driver belongs to the game."""
 from math import cos, sin, pi, tau
 from surface import SIDES, arc, signed, spline, mix
+from instruments import layout, switches, external
 
 
 def bucket(d):
@@ -52,8 +53,10 @@ def bucket(d):
 def wheel(d):
     """Model the whole rim in its own local frame. The runtime turns it around glTF Z."""
     X,Y,Z=0,d.steerY,d.steerZ
-    circular=d.year<=1995
-    horseshoe=1996<=d.year<=2003
+    design=layout(d)
+    circular=design=='round'
+    horseshoe=design=='arch' or design=='segment' and d.year<=2000
+    dashboard=external(d)
     oled=d.year>=2014
     tilt=.222 if circular else .144 if horseshoe else .103
     pivot=(X,Y,Z)
@@ -141,18 +144,49 @@ def wheel(d):
                     fixed.rod('ceramic',(x+.78*r*cos(a),y-.015,z+.78*r*sin(a)),
                               (x+.89*r*cos(a),y-.015,z+.89*r*sin(a)),.0009,steps=4)
                 fixed.rod('red',(x,y-.016,z),(x-r*.61,y-.016,z+r*.39),.0016,.0007,6)
-        width,h,zc=.065,.022,.047
-        height=.003
+        if d.year<1992 and not d.paddles:
+            # Leave the three physical needles clear. The live gear and
+            # revs widget has its own small window above the tachometer.
+            width,h,zc=.052,.026,.076
+            height=-.019
+            fixed.box('graphite',world(0,zc,height-.01),(.073,.017,.041),.004)
+        else:
+            width,h,zc=.062,.031,.042
+            height=-.014
+        fixed.poly('@dash',[world(x*width,zc+z*h,height) for x,z in [(-.5,-.5),(.5,-.5),(.5,.5),(-.5,.5)]],
+                   uvs=[(0,0),(1,0),(1,1),(0,1)])
+        if not d.lod:
+            p.poly('@placard',[at(x*.036,z*.012,.0112) for x,z in [(-.5,-.5),(.5,-.5),(.5,.5),(-.5,.5)]],
+                   uvs=[(0,0),(1,0),(1,1),(0,1)])
     else:
         rimM=[.286,.215 if horseshoe else .188]
-        pad('weave',0,0,.181,.137,.016,.027,-.022)
-        pad('carbon',0,.042,.237,.064,.019,.014,-.017)
-        pad('carbon',0,-.052,.216,.041,.019,.014,-.009)
-        width,h,zc=(.104,.061,.025) if oled else (.089,.032,.033)
-        height=.027
-        pad('graphite',0,zc,width+.012,h+.011,.026,.004,.012)
-        p.poly('@dash',[at(x*width,zc+z*h,height) for x,z in [(-.5,-.5),(.5,-.5),(.5,.5),(-.5,.5)]],
-               uvs=[(0,0),(1,0),(1,1),(0,1)])
+        bridge=design in ('butterfly','bridge')
+        crown=.009 if horseshoe and dashboard else .024 if bridge else .071
+        # The lower centre of the yoke exposes the fixed dash behind it.
+        face=[(-.108,-.056),(-.091,-.071),(.091,-.071),(.108,-.056),(.108,.047),
+              (.097,.069),(.068,.063),(.049,crown),(-.049,crown),(-.068,.063),
+              (-.097,.069),(-.108,.047)]
+        panel('weave',face,-.022,.018)
+        p.poly('@placard',[at(x,z,.0186) for x,z in face],
+               uvs=[(.5+x/.216,.5+z/.144) for x,z in face])
+        if dashboard:
+            width,h,zc=(.107,.055,.070) if oled else (.094,.043,.053)
+            height=-.039
+            fixed.box('weave',world(0,zc,height-.024),(.162,.037,h+.038),.011)
+            fixed.box('lcd',world(0,zc,height-.011),(width+.015,.014,h+.009),.004)
+            fixed.poly('@dash',[world(x*width,zc+z*h,height) for x,z in [(-.5,-.5),(.5,-.5),(.5,.5),(-.5,.5)]],
+                       uvs=[(0,0),(1,0),(1,1),(0,1)])
+            if d.lod<2:
+                for i in range(-7,8):
+                    mat='green' if i<=-2 else 'red' if i<=3 else 'blue'
+                    fixed.rod(mat,world(.0069*i,zc+h/2+.011,height-.006),
+                              world(.0069*i,zc+h/2+.011,height+.001),.0025,steps=6)
+        else:
+            width,h,zc=(.104,.056,.025) if oled else (.089,.032,.033)
+            height=.027
+            pad('graphite',0,zc,width+.012,h+.009,.026,.004,.012)
+            p.poly('@dash',[at(x*width,zc+z*h,height) for x,z in [(-.5,-.5),(.5,-.5),(.5,.5),(-.5,.5)]],
+                   uvs=[(0,0),(1,0),(1,1),(0,1)])
         for s in SIDES:
             # Separate sculpted left and right grips with thumb recess, finger relief and paddles.
             stations=[(.075,-.063,.017),(.105,-.061,.019),(.119,-.048,.022),
@@ -161,6 +195,14 @@ def wheel(d):
             if horseshoe:
                 stations[0]=(.055,-.075,.016)
                 stations[-1]=(.063,.089,.015)
+            elif design=='butterfly':
+                stations[0]=(.065,-.043,.014)
+                stations[-1]=(.084,.047,.013)
+            elif d.team in ('ferrari','mclaren') and oled:
+                stations[0]=(.089,-.041,.014)
+                stations[1]=(.101,-.053,.019)
+                stations[3]=(.127,-.028,.019)
+                stations[-1]=(.067,.069,.015)
             path=[at(s*x,z,.002) for x,z,r in stations]
             p.hose('velvet',path,[r for x,z,r in stations],steps=d.level(16,9,5),hint=(0,1,0),oval=1.069)
             if d.lod<2:
@@ -169,9 +211,7 @@ def wheel(d):
                 if d.year>=2000:
                     pad('raw',s*.076,-.049,.064,.022,-.042,.006,-.05)
                     p.rod('graphite',at(0,-.015,-.048),at(s*.082,-.043,-.043),.011,.008,oval=.32)
-                for i,(x,z) in enumerate(((.068,.048),(.092,.04),(.073,.021),
-                                    (.074,-.005),(.068,-.029),(.086,-.051))):
-                    if horseshoe and i>=3: break
+                for i,(x,z) in enumerate(switches(d)):
                     cc=('red','green','amber','blue','teal','white')[(i+2*s)%6]
                     stud('matte',s*x,z,.013,.012,.010,d.level(16,8,5))
                     stud(cc,s*x,z,.024,.006,.0077,d.level(16,8,5),.0064)
@@ -180,9 +220,11 @@ def wheel(d):
                     for row in range(5):
                         pad('brushed',s*.105,.011+row*.0034,.013,.0013,.027,.0004,.022)
         if horseshoe:
-            p.hose('velvet',[at(.117*cos(a),.101*sin(a)) for a in arc(d.level(27,18,8),pi*.24,pi*.76)],.012)
+            p.hose('velvet',[at(.117*cos(a),.108*sin(a)) for a in arc(d.level(27,18,8),pi*.24,pi*.76)],.012)
+        if design=='bridge':
+            p.hose('weave',[at(.108*cos(a),-.063-.019*sin(a)) for a in arc(d.level(27,18,8),0,pi)],.01)
         if d.lod<2:
-            for i in range(-7,8):
+            for i in ([] if dashboard else range(-7,8)):
                 mat='green' if i<=-2 else 'red' if i<=3 else 'blue'
                 pad(mat,i*.0067,.063,.0049,.0049,.022,.001,.019)
             for i in range(-1,2):
@@ -201,7 +243,8 @@ def wheel(d):
     sx,sy,sz=world(0,zc,height)
     d.steering=dict(status='measured',method='design',confidence='high',
                    centre=centre,normal=axis,up=up,screen=[0,round(sz,6),round(-sy,6)],rimM=rimM,
-                   lcdM=[width,h],eyeBehindM=round(d.eyeBehind,5),node=dict(status='split',name=p.name,
+                   lcdM=[width,h],fixed=dashboard,layout=design,
+                   eyeBehindM=round(d.eyeBehind,5),node=dict(status='split',name=p.name,
                    pivot=centre,pivotShiftM=0,axis=axis,up=up,rimM=rimM))
 
 
@@ -219,9 +262,17 @@ def mirrors(d):
     for s in SIDES:
         x=dx*s
         coat=d.finish.side('mirror',s)
-        path=[(s*.248,y-.051,z-.107),(s*.30,y-.024,z-.046),
-              (x-s*.059,y+.01,z-.046),(x-s*.035,y+.018,z-.015)]
-        p.hose('carbon' if late else coat,path,[.014,.01,.009,.012],steps=d.level(12,7,5),oval=.53)
+        if d.id=='2009-red-bull-rb5':
+            # Barcelona. The mirror sits on the shoulder vane itself,
+            # without a bar running across the opening to the monocoque.
+            lead,edge,lift,roll=d.form['shoulderFence']
+            root=(s*(d.podHalf+edge-.052),d.podY+lead-.049,d.podTop+lift-.011)
+            p.rod(coat,root,(x+s*.056,y+.009,z-.014),.018,.012,
+                  steps=d.level(10,8,6),hint=(1,0,0),oval=1.97)
+        else:
+            path=[(s*.248,y-.051,z-.107),(s*.30,y-.024,z-.046),
+                  (x-s*.059,y+.01,z-.046),(x-s*.035,y+.018,z-.015)]
+            p.hose('carbon' if late else coat,path,[.014,.01,.009,.012],steps=d.level(12,7,5),oval=.53)
         if d.feature('mirror-spar'):
             from wings import section
             # W13. The upper side-impact spar is outside the radiator cover.
@@ -236,7 +287,7 @@ def mirrors(d):
                     tip=z-.064+.003*j
                     p.slab('carbon',[(xx,y+.032,tip-.018),(xx,y-.043,tip-.011),
                            (xx,y-.029,tip+.034),(xx,y+.01,tip+.029)],(s*.004,0,0),flip=s>0)
-        elif late or dx>.52:
+        elif late or dx>.52 and d.id!='2009-red-bull-rb5':
             ax,ay,az=d.guide['mirror'][s]
             p.rod('carbon',(ax,ay,az-.011),(x+s*.027,y+.015,z-.023),
                   .014,.009,hint=(1,0,0),oval=2.18)
@@ -248,8 +299,26 @@ def mirrors(d):
                     z+.5*tall*signed(sin(t),.51)*scale) for t in a]
         housing=[ring(h,r) for h,r in ((.071,.11),(.066,.54),(.046,.89),(.017,1.06),
                     (-.019,1.06),(-.027,1),(-.029,.909))]
-        p.grid(coat,housing,wrap=True)
-        p.poly(coat,housing[0][:-1],True)
+        if d.id=='2009-red-bull-rb5' or 'mirrorStamp' in d.form:
+            # Reuse an existing emblem on the curved housing. The centre
+            # is measured down from the top of the original painted panel.
+            tag,cx,cy,du,dv=d.form.get('mirrorStamp',('@number',.5,.5,1.,1.))
+            label=d.finish.side(tag,s)
+            if label.endswith('L'):
+                cx=1-cx
+            if not (du>0 and dv>0 and du/2<=cx<=1-du/2 and dv/2<=cy<=1-dv/2):
+                raise ValueError(f'{d.id} mirror artwork outside {label}')
+            def uv(point,u,v):
+                return (cx-du*(point[0]-x)/(width*1.1),1-cy+dv*(point[2]-z)/(tall*1.08))
+            start=len(p.pts)
+            p.grid(label,housing[:4],uv=uv,wrap=True)
+            p.poly(label,housing[0][:-1],True,[uv(q,0,0) for q in housing[0][:-1]])
+            p.sm[-1]=True
+            p.grid(coat,housing[3:],wrap=True)
+            p.continuous(start)
+        else:
+            p.grid(coat,housing,wrap=True)
+            p.poly(coat,housing[0][:-1],True)
         p.grid('rubber',[housing[-1],ring(-.029,.865),ring(-.018,.819)],wrap=True)
         p.poly('glass',ring(-.021,.858)[:-1])
         if late and d.lod<2:

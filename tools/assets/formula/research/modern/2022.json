@@ -20,7 +20,9 @@
       "rearEnd": "dark",
       "mirror": "second",
       "halo": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "uvCowlSill": 0.273,
+      "spanFlaps": true
     },
     "labels": {
       "side": "ORLEN",
@@ -169,7 +171,11 @@
       "rearEnd": "dark",
       "mirror": "dark",
       "halo": "second",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true,
+      "uvCowlSill": 0.295,
+      "frontFlap": "dark",
+      "flapRear": "dark"
     },
     "labels": {
       "side": "ALPHATAURI",
@@ -317,7 +323,10 @@
       "rearEnd": "dark",
       "mirror": "dark",
       "halo": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true,
+      "frontFlap": "second",
+      "flapRear": "dark"
     },
     "labels": {
       "side": "BWT",
@@ -473,7 +482,10 @@
       "rearEnd": "dark",
       "mirror": "dark",
       "halo": "dark",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true,
+      "frontFlap": "dark",
+      "flapRear": "dark"
     },
     "labels": {
       "side": "Cognizant",
@@ -642,7 +654,9 @@
       "rearEnd": "base",
       "mirror": "dark",
       "halo": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "uvCowlSill": 0.266,
+      "spanFlaps": true
     },
     "labels": {
       "side": "HAAS",
@@ -665,7 +679,7 @@
       "pullrod-rear",
       "cooling-louvres"
     ],
-    "notes": "VF-22 de Magnussen con el blanco, rojo y negro de carrera tras la retirada de Uralkali. Longitud completa de nariz, filete rojo grueso que envuelve la punta de carbono y prosigue por debajo de las bocas hasta encontrarse con el rojo del rótulo HAAS. Boca superior triangular y ranuras laterales en el arco. El pontón de la revisión húngara tiene borde exterior alto y grupo negro de lamas sobre la depresión. Cola de bordes rojos, 20 blanco perfilado en el morro y HAAS blanco sobre rojo delante. Placas traseras de fondo blanco con 1&1 azul y reverso de ala negro con HAAS blanco.",
+    "notes": "VF-22 de Magnussen en la librea blanca, roja y negra posterior a la salida de Uralkali. El rojo de la nariz rodea la punta de carbono y prosigue bajo las bocas hasta las letras inclinadas del pontón. Boca superior triangular y ranuras laterales en el arco. El pontón tras la revisión húngara tiene borde exterior alto y grupo negro de lamas sobre la depresión. Cola de bordes rojos, 20 blanco perfilado en el morro y HAAS rojo sobre blanco delante del perfil posterior. Placas traseras blancas con 1&1 azul y reverso de ala negro con HAAS blanco. Se usa la variante previa a la colocación de MoneyGram en el morro.",
     "number": "20",
     "sources": [
       {
@@ -789,7 +803,10 @@
       "rearEnd": "dark",
       "mirror": "dark",
       "halo": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true,
+      "frontFlap": "base",
+      "flapRear": "dark"
     },
     "labels": {
       "side": "VELO",
@@ -797,7 +814,7 @@
       "nose": "DELL",
       "rear": "McLaren",
       "front": "VELO",
-      "endplate": "OKX",
+      "endplate": "alteryx",
       "cockpit": "Tezos"
     },
     "shape": {
@@ -920,6 +937,11 @@
         "url": "https://www.ultimatecarpage.com/spec/8264/McLaren-MCL36-Mercedes.html",
         "views": [],
         "note": "Confirmación del esquema de suspensiones."
+      },
+      {
+        "url": "https://www.mclaren.com/racing/partners/okx/mclaren-racing-announces-okx-a-primary-partner-mclaren-formula-1-team//",
+        "views": [],
+        "note": "La colaboración comenzó en Miami. La placa de Imola aún no lleva OKX."
       }
     ]
   },
@@ -938,13 +960,15 @@
       "pod": "base",
       "cover": "base",
       "fin": "base",
-      "frontWing": "accent",
-      "rearWing": "accent",
+      "frontWing": "dark",
+      "rearWing": "dark",
       "frontEnd": "dark",
       "rearEnd": "dark",
-      "mirror": "accent",
+      "mirror": "dark",
       "halo": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "uvCowlSill": 0.266,
+      "spanFlaps": true
     },
     "labels": {
       "side": "PETRONAS",
@@ -1252,7 +1276,10 @@
       "rearEnd": "dark",
       "mirror": "dark",
       "halo": "base",
-      "rim": "dark"
+      "rim": "dark",
+      "spanFlaps": true,
+      "frontFlap": "dark",
+      "flapRear": "dark"
     },
     "labels": {
       "side": "Dorilton.",
@@ -1389,6 +1416,11 @@
         "url": "https://www.ultimatecarpage.com/spec/8269/Williams-FW44-Mercedes.html",
         "views": [],
         "note": "Disposición de los elementos de suspensión."
+      },
+      {
+        "url": "https://www.formula1.com/en/latest/article/tech-analysis-williams-continue-red-bull-like-trend-with-fw45-design.6ba6Htqx4ogju1h3jXK0zc",
+        "views": [],
+        "note": "Comparación del canal de entrada y el borde exterior con la versión FW45."
       }
     ]
   }

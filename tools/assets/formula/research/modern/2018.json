@@ -20,8 +20,10 @@
       "rearEnd": "base",
       "mirror": "white",
       "halo": "base",
-      "rim": "dark",
-      "sill": "dark"
+      "rim": "matte",
+      "sill": "dark",
+      "uvCowlSill": 0.289,
+      "spanFlaps": true
     },
     "labels": {
       "side": "BWT",
@@ -164,7 +166,8 @@
       "rearEnd": "accent",
       "mirror": "base",
       "halo": "dark",
-      "rim": "silver"
+      "rim": "steel",
+      "spanFlaps": true
     },
     "labels": {
       "side": "HAAS",
@@ -310,8 +313,9 @@
       "rearEnd": "base",
       "mirror": "dark",
       "halo": "dark",
-      "rim": "dark",
-      "sill": "dark"
+      "rim": "black",
+      "sill": "dark",
+      "spanFlaps": true
     },
     "labels": {
       "side": "DELL Technologies",
@@ -447,7 +451,7 @@
       "rearEnd": "dark",
       "mirror": "accent",
       "halo": "dark",
-      "rim": "silver",
+      "rim": "steel",
       "sill": "dark",
       "spanFlaps": true
     },
@@ -616,7 +620,7 @@
       "rearEnd": "base",
       "mirror": "base",
       "halo": "base",
-      "rim": "dark",
+      "rim": "black",
       "sill": "base",
       "spanFlaps": true
     },
@@ -755,7 +759,7 @@
       "rearEnd": "accent",
       "mirror": "base",
       "halo": "base",
-      "rim": "silver",
+      "rim": "graphite",
       "sill": "base",
       "spanFlaps": true,
       "uvCowlSill": 0.282
@@ -913,7 +917,7 @@
       "rearEnd": "dark",
       "mirror": "base",
       "halo": "base",
-      "rim": "dark"
+      "rim": "black"
     },
     "labels": {
       "side": "Rexona",

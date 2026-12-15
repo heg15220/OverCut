@@ -9,12 +9,15 @@ from paint.modern.brackley import turbo
 from paint.modern.silverstone import silver
 from paint.modern.marks import CARBON, PAPER, arc, icon, panel_seams, row, supplier, wash
 from paint.modern.scuderia import hybrid
+from paint.modern.trim import trim
 
 
 def draw(b, part, d, c, l, alternate):
+    if trim(b,part,d,c):
+        return True
     painter = {
         'ferrari': hybrid,
-        'force-india': silver,
+        'force-india': vjm08,
         'lotus-f1': e23,
         'marussia': mr03b,
         'mclaren': mp430,
@@ -25,6 +28,21 @@ def draw(b, part, d, c, l, alternate):
         'williams': martini,
     }.get(d.team)
     return painter(b, part, d, c) if painter else False
+
+
+def vjm08(b, part, d, c):
+    painted=silver(b,part,d,c)
+    if d.id=='2015-force-india-vjm08':
+        # Montreal, June 2015 (dcc1506ju26 and dcd1504ju241). Bare carbon
+        # wraps the tip below the F1 mark. The later twin ducts stay unchanged.
+        if part=='nose':
+            lip=arc((0,.909),(.232,1.005),(.768,1.005),(1,.909))
+            b.path(lip+[(1,1),(0,1)],CARBON)
+        elif part=='tub':
+            # Match both side charts to the edge of the silver crown.
+            cheek=arc((.909,0),(.906,.198),(.866,.395),(.844,1))
+            b.path(cheek+[(1,1),(1,0)],CARBON)
+    return painted
 
 
 def pdvsa(b, x, y, w, h, red, stacked=False, outline=False):
@@ -221,11 +239,14 @@ def mr03b(b, part, d, c):
         low=arc((0,.751),(.181,.816),(.773,.816),(1,.751))
         b.path(low+[(1,1),(0,1)],orange)
         b.word('MANOR',.5,.934,.319,.013,'fast',white,stretch=True)
-        b.path([(0,.949),(.307,.972),(.732,.972),(1,.949),(1,1),(0,1)],dark)
+        b.path([(0,.993),(.307,.999),(.732,.999),(1,.993),(1,1),(0,1)],dark)
     elif part=='frontEnd':
         b.clear('#F6381D')
         b.path([(0,.941),(1,.918),(1,1),(0,1)],dark)
     elif part=='rearEnd':
+        # Suzuka and Abu Dhabi: only the outer chart is painted. The inner
+        # face samples the plain rearEnd swatch when the atlas is packed.
+        c['rearEnd']=dark
         b.clear(orange)
         b.rect(0,0,1,.311,blue)
         b.rect(0,.302,1,.35,white)

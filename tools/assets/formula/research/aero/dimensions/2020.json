@@ -1,0 +1,68 @@
+{
+  "2020-alphatauri-at01": {
+    "sources": [
+      "https://www.cr-images.de/events_gallery.php?event=2020_13&page=5#2020_13_219"
+    ],
+    "tipCheck": {
+      "sha256": "7db0d663291e7380f23cd4d88026e601b117cd1b73d4f7c6d4b159a0f7ca5815",
+      "frame": [
+        551,
+        287
+      ],
+      "feetPx": [
+        211,
+        440
+      ],
+      "outsidePx": [
+        212,
+        438
+      ],
+      "allowance": 85,
+      "note": "Segunda lectura frontal del extremo curvado del patín respecto a los hombros delanteros. Tolerancia ampliada por perspectiva y deformación."
+    }
+  },
+  "2020-haas-vf-20": {
+    "sources": [
+      "https://www.cr-images.de/events_gallery.php?event=2020_05&page=2#2020_05_074"
+    ],
+    "tipCheck": {
+      "sha256": "0b0f75eff40869e30827fe727c8303c3f16744b0567e9a0c84d2bda0e211f087",
+      "frame": [
+        551,
+        287
+      ],
+      "feetPx": [
+        141,
+        406
+      ],
+      "outsidePx": [
+        146,
+        403
+      ],
+      "allowance": 85,
+      "note": "Segunda lectura frontal del extremo curvado del patín respecto a los hombros delanteros. Tolerancia ampliada por perspectiva y deformación."
+    }
+  },
+  "2020-racing-point-rp20": {
+    "sources": [
+      "https://www.formula1.com/en/latest/article/odds-and-betting-lines-for-the-sakhir-gp-with-hamilton-absent-whos-favourite.51Pm87TlzV3xbnmYjmjU9o"
+    ],
+    "tipCheck": {
+      "sha256": "957300d3693d32141ff16f5dc3d7c1a7a2ad50dffb69d84c2f98e41cbf23e8e4",
+      "frame": [
+        551,
+        287
+      ],
+      "feetPx": [
+        63,
+        491
+      ],
+      "outsidePx": [
+        67,
+        490
+      ],
+      "allowance": 65,
+      "note": "Segunda lectura frontal del extremo curvado del patín respecto a los hombros delanteros. Tolerancia ampliada por perspectiva y deformación."
+    }
+  }
+}

@@ -1,0 +1,763 @@
+{
+  "2025-haas-vf-25": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/documents/fia_2025_formula_1_technical_regulations_-_issue_03_-_2025-04-07.pdf",
+      "https://www.formula1.com/en/teams/haas",
+      "https://www.formula1.com/en/latest/article/what-the-teams-said-friday-in-emilia-romagna-2025.5ldn5LvjvLOjI2E16kLZgU"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3560,
+        85,
+        2
+      ],
+      "height": [
+        1165,
+        45,
+        2
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "3f2ac89525e6f8e4",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          901.6,
+          184.6,
+          78.9
+        ],
+        "rear": [
+          124.9,
+          186.5,
+          78.2
+        ],
+        "nose": [
+          1199.5,
+          214
+        ],
+        "tail": [
+          0,
+          92
+        ],
+        "roof": [
+          510,
+          10
+        ],
+        "wingTop": [
+          28,
+          50.4
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR"
+        ],
+        "error": 1.04,
+        "plate": [
+          [
+            1009,
+            229
+          ],
+          [
+            1009,
+            153
+          ],
+          [
+            1064,
+            158
+          ],
+          [
+            1080,
+            171
+          ],
+          [
+            1097,
+            196
+          ],
+          [
+            1113,
+            226
+          ],
+          [
+            1106,
+            228
+          ]
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "431b1bf2b3b6ecec",
+        "source": 3,
+        "width": 960,
+        "front": [
+          679,
+          345
+        ],
+        "rear": [
+          176,
+          338
+        ],
+        "frontOutline": [
+          [
+            877,
+            328
+          ],
+          [
+            827,
+            190
+          ],
+          [
+            757,
+            181
+          ],
+          [
+            757,
+            491
+          ],
+          [
+            827,
+            474
+          ]
+        ],
+        "rearOutline": [
+          [
+            71,
+            221
+          ],
+          [
+            133,
+            225
+          ],
+          [
+            140,
+            389
+          ],
+          [
+            71,
+            395
+          ]
+        ],
+        "error": 1.4
+      }
+    },
+    "note": "Formula 1 season profile; raster cropped on its rightmost nose pixel and no aft lamp visible. Front wing shoe corresponds to the long, low arrow on the raised outboard panel. Imola aerial is oblique to the axle chord, used for planform only. The apparent rear foil height in the launch side cutout has conflicting camera and endplate edges.",
+    "loftGuide": {
+      "photos": [
+        "3f2ac89525e6f8e4",
+        "431b1bf2b3b6ecec"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/tech-analysis-whats-changed-with-haas-vf-25-and-are-they-set-for-a-massive.nymZx9e5kZuUeKnxX2hh9",
+      "note": "Long white upper nose between narrow red pinstripes. Broad upper surface near the suspension with a very shallow shoulder break, then a late roller at the main plane. The dark shoulder of the engine cover runs some distance below the white-edged sail. The exhaust end rounds down below the number panel.",
+      "xaAheadMm": 84
+    }
+  },
+  "2025-kick-sauber-c45": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/documents/fia_2025_formula_1_technical_regulations_-_issue_03_-_2025-04-07.pdf",
+      "https://www.formula1.com/en/drivers/gabriel-bortoleto",
+      "https://fansbrands.cz/blogs/news/sokujici-odhaleni-proc-hulkenberg-v-sauberu-zaostava-1"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3535,
+        100,
+        2
+      ],
+      "rear": [
+        750,
+        45,
+        2
+      ],
+      "height": [
+        1190,
+        50,
+        2
+      ],
+      "topR": [
+        915,
+        45,
+        2
+      ],
+      "wingF": [
+        1975,
+        80,
+        3
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "feb579eaa19c4d32",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          276.8,
+          430.5,
+          74
+        ],
+        "rear": [
+          1008.3,
+          431.8,
+          74.9
+        ],
+        "nose": [
+          22,
+          454
+        ],
+        "tail": [
+          1165.5,
+          406
+        ],
+        "roof": [
+          698,
+          259
+        ],
+        "wingTop": [
+          1154,
+          316
+        ],
+        "skip": [
+          "front"
+        ],
+        "error": 1.16,
+        "plate": [
+          [
+            180,
+            474
+          ],
+          [
+            180,
+            400
+          ],
+          [
+            167,
+            400
+          ],
+          [
+            129,
+            402
+          ],
+          [
+            111,
+            407
+          ],
+          [
+            104,
+            415
+          ],
+          [
+            91,
+            437
+          ],
+          [
+            79,
+            473
+          ]
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "1815e66cea42308e",
+        "source": 3,
+        "width": 960,
+        "front": [
+          748,
+          320
+        ],
+        "rear": [
+          166.2,
+          319.7
+        ],
+        "wingF": [
+          [
+            822,
+            159
+          ],
+          [
+            822,
+            484
+          ]
+        ],
+        "frontOutline": [
+          [
+            937,
+            320
+          ],
+          [
+            884,
+            170
+          ],
+          [
+            818,
+            166
+          ],
+          [
+            815,
+            473
+          ],
+          [
+            884,
+            467
+          ]
+        ],
+        "rearOutline": [
+          [
+            31,
+            213
+          ],
+          [
+            120,
+            214
+          ],
+          [
+            119,
+            422
+          ],
+          [
+            31,
+            427
+          ]
+        ],
+        "error": 1.4
+      }
+    },
+    "note": "On-track side view. Front projection is shortened by the relative positions of the wing and the nearest wheel. Dark outer diveplane measured beyond the green flap. Underexposure on the upper edge adds uncertainty. Plate traced to the separate rear notch.",
+    "loftGuide": {
+      "photos": [
+        "feb579eaa19c4d32",
+        "1815e66cea42308e"
+      ],
+      "comparison": "https://www.formula1.com/en/latest/article/tech-analysis-how-sauber-combined-evolution-and-revolution-with-their-c45.1AcdOqm1pIy0xA6Bvb2RmO",
+      "note": "Narrow green nose with a late fall and a softly rounded end. A black blade leaves an opening above the rear of the main fairing. Separate shoulders rise below the narrow top intake. Photograph angle, perspective and the tarmac behind the front tyre obscure the lower skin.",
+      "xaAheadMm": 68
+    }
+  },
+  "2025-mercedes-f1-w16": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/documents/fia_2025_formula_1_technical_regulations_-_issue_03_-_2025-04-07.pdf",
+      "https://swiatwyscigow.pl/aktualnosci/f1/29870/mercedes-amg-prezentuje-nowy-bolid-f1-na-sezon-2025",
+      "https://espanol.motorsport.com/f1/news/f1-mercedes-explica-grandes-problemas-ralentizaron-w16/10786539/",
+      "https://www.formula1.com/en/latest/article/tech-analysis-how-mercedes-have-targeted-their-key-weaknesses-through-the.01qX10KtcigWQeyCCLAYvm",
+      "https://www.formula1.com/en/latest/article/gallery-every-angle-of-the-new-mercedes-w15-challenger.5tCeyYLld8ReOpck6CXMbD"
+    ],
+    "derived": {"wheelbase": [3575, 135, 4]},
+    "derivation": {"wheelbase": [[3590, 5], [-15, 2]]},
+    "chassisContinuity": "Hughes reports the same cockpit position, gearbox and wheelbase on the W15 and W16. No official millimetre figure. The two measured intervals overlap at 3455?3585 mm. Retain the better corroborated W15 estimate with a 15 mm downward adjustment for the shorter W16 studio projection. Retain the larger uncertainty and both independent raw readings. Both head stations use their mean at XR +1928 mm.",
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3475,
+        110,
+        2
+      ],
+      "height": [
+        1105,
+        55,
+        2
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "14a8576a2f47eac7",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          310.4,
+          469.2,
+          69.5
+        ],
+        "rear": [
+          982.7,
+          469.4,
+          69.7
+        ],
+        "nose": [
+          104,
+          492
+        ],
+        "tail": [
+          1089.5,
+          376
+        ],
+        "roof": [
+          658,
+          325.7
+        ],
+        "wingTop": [
+          1063,
+          350.5
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "topR"
+        ],
+        "error": 1.33,
+        "plate": [
+          [
+            211,
+            511
+          ],
+          [
+            209,
+            444
+          ],
+          [
+            186,
+            445
+          ],
+          [
+            165,
+            452
+          ],
+          [
+            151,
+            463
+          ],
+          [
+            135,
+            485
+          ],
+          [
+            122,
+            507
+          ],
+          [
+            127,
+            514
+          ]
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "dfec9bc4acb3924c",
+        "source": 3,
+        "width": 960,
+        "front": [
+          234,
+          318
+        ],
+        "rear": [
+          744,
+          325
+        ],
+        "frontOutline": [
+          [
+            77,
+            333
+          ],
+          [
+            103,
+            447
+          ],
+          [
+            178,
+            451
+          ],
+          [
+            204,
+            179
+          ],
+          [
+            167,
+            177
+          ]
+        ],
+        "rearOutline": [
+          [
+            784,
+            206
+          ],
+          [
+            857,
+            209
+          ],
+          [
+            824,
+            352
+          ],
+          [
+            776,
+            339
+          ]
+        ]
+      }
+    },
+    "note": "Studio side view. Far wheel vanes are displaced inboard, indicating a short lens. Nose and rear span of this view are foreshortened. The opposite-side paddock aerial is suitable for the outlines and the pull-rod station only. Camera height and rear aero height are displaced relative to the axle, so only the approximate camera height is carried through.",
+    "loftGuide": {
+      "photos": [
+        "14a8576a2f47eac7",
+        "dfec9bc4acb3924c"
+      ],
+      "comparison": "https://www.the-race.com/formula-1/mercedes-2025-f1-car-w16-gary-anderson-technical-analysis/",
+      "note": "The very narrow silver upper nose travels to the leading element rather than the previous W15 slot. A raised black fin follows the falling edge of the star field with two much fuller side shoulders beneath. The short lens enlarges both wheels, so the apparent vertical taper is unreliable near the end. Moved the driver and rear of cockpit 24 mm aft within the photographed eye position interval to accommodate the minimum A to C distance.",
+      "xaAheadMm": 98
+    }
+  },
+  "2025-racing-bulls-vcarb-02": {
+    "sources": [
+      "https://press.pirelli.com/a-look-into-the-future-of-formula-1-with-new-18-inch-tyres-for-2022-cars/",
+      "https://api.fia.com/sites/default/files/documents/fia_2025_formula_1_technical_regulations_-_issue_03_-_2025-04-07.pdf",
+      "https://it.motorsport.com/f1/news/f1-piola-racing-bulls-vcarb-02-ora-lanima-e-red-bull/10697629/",
+      "https://www.planetf1.com/features/racing-bulls-vcarb-02-uncovered-more-than-meets-the-eye-for-red-bull-sister-team"
+    ],
+    "spec": {
+      "nominalF": [
+        305,
+        0
+      ],
+      "nominalR": [
+        405,
+        0
+      ],
+      "diamF": [
+        720,
+        0
+      ],
+      "diamR": [
+        720,
+        0
+      ]
+    },
+    "photo": {
+      "wheelbase": [
+        3595,
+        105,
+        2
+      ],
+      "height": [
+        1085,
+        50,
+        2
+      ],
+      "topR": [
+        950,
+        45,
+        2
+      ],
+      "wingF": [
+        1995,
+        65,
+        3
+      ]
+    },
+    "anchors": {
+      "side": {
+        "sha256Prefix": "5849abb6a9beb43e",
+        "source": 2,
+        "width": 1200,
+        "front": [
+          929,
+          447.4,
+          75.2
+        ],
+        "rear": [
+          181.1,
+          447.4,
+          74.6
+        ],
+        "nose": [
+          1144,
+          478
+        ],
+        "tail": [
+          60,
+          349
+        ],
+        "roof": [
+          534,
+          297
+        ],
+        "wingTop": [
+          86,
+          325
+        ],
+        "skip": [
+          "front",
+          "rear",
+          "width"
+        ],
+        "error": 1.23,
+        "plate": [
+          [
+            1035,
+            490
+          ],
+          [
+            1035,
+            420
+          ],
+          [
+            1060,
+            420
+          ],
+          [
+            1078,
+            424
+          ],
+          [
+            1094,
+            431
+          ],
+          [
+            1106,
+            438
+          ],
+          [
+            1118,
+            455
+          ],
+          [
+            1129,
+            478
+          ],
+          [
+            1130,
+            489
+          ],
+          [
+            1124,
+            492
+          ]
+        ]
+      },
+      "plan": {
+        "sha256Prefix": "e4d33eb5b9ee7576",
+        "source": 3,
+        "width": 960,
+        "front": [
+          235,
+          270
+        ],
+        "rear": [
+          795,
+          270
+        ],
+        "wingF": [
+          [
+            133,
+            114
+          ],
+          [
+            133,
+            425
+          ]
+        ],
+        "breadth": [
+          [
+            795,
+            114
+          ],
+          [
+            795,
+            426
+          ]
+        ],
+        "frontOutline": [
+          [
+            36,
+            270
+          ],
+          [
+            90,
+            115
+          ],
+          [
+            162,
+            115
+          ],
+          [
+            162,
+            425
+          ],
+          [
+            91,
+            425
+          ]
+        ],
+        "rearOutline": [
+          [
+            832,
+            171
+          ],
+          [
+            918,
+            171
+          ],
+          [
+            918,
+            370
+          ],
+          [
+            832,
+            370
+          ]
+        ],
+        "error": 1.22
+      }
+    },
+    "note": "Studio side projection, non-zero eye distance. Compare tip and lamp to the independent overhead image. Dark notch in the front endplate inset is a diveplane. The curved outboard ends of the upper rear foil and the tip lights are distinct. The apparent rear width exceeds the static envelope marginally, so it remains diagnostic only.",
+    "loftGuide": {
+      "photos": [
+        "5849abb6a9beb43e",
+        "e4d33eb5b9ee7576"
+      ],
+      "comparison": "https://www.autosport.com/f1/news/analysis-how-racing-bulls-renewed-its-latest-charge-to-lead-the-midfield-order/10697342/",
+      "note": "White tub and yellow nose. The yellow patch shrinks by a small radius in front of the widening white shoulders. Front slope increases late towards the rounded tip. The black rear cooling fairing is broader than the white upper spine. The two breaks behind the driver define the slope over the red bull and the aft edge by the number.",
+      "xaAheadMm": 77
+    }
+  }
+}
